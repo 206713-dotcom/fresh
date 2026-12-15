@@ -74,7 +74,7 @@ ART['t10-antibodies'] = (() => {
   for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + .2; b += knob(vx + vr * Math.cos(a), vy + vr * Math.sin(a), Math.cos(a), Math.sin(a), 't', '#5fb5a8', '#2f7a70'); }
   b += antibody(548, 66, 48);
   b += `<path d="M565 56l10 10M575 56l-10 10" stroke="#c8443a" stroke-width="2.6" stroke-linecap="round"/>`;
-  b += N(616, 182, 'the antibody does not fit,', 'middle', {fill: INK}) + N(616, 198, 'so a different one is needed', 'middle', {fill: INK});
+  b += N(616, 192, 'the antibody does not fit,', 'middle', {fill: INK}) + N(616, 208, 'so a different one is needed', 'middle', {fill: INK});
   b += `<line x1="24" y1="248" x2="696" y2="248" stroke="#e3ece6" stroke-width="1.2"/>`;
   // 4 phagocytosis
   b += H(360, 276, '4  A phagocyte engulfs and digests the marked pathogen');

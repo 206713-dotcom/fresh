@@ -170,8 +170,8 @@
       const A = axes(g, lay.gr, { min: 0, max: 100, ticks: [0, 20, 40, 60, 80, 100], label: 'Light intensity (arbitrary units)' }, { min: 0, max: 100, ticks: [0, 20, 40, 60, 80, 100], label: 'Rate of photosynthesis (arbitrary units)' });
       [[4, 15], [4, 25], [10, 15], [10, 25]].forEach(([co, T]) => { if (co === S.co2 && T === S.temp) return; fpath(g, A, x => rate(x, capOf(co, T)), 0, 100, 'rgba(19,44,39,.2)', 1.6, [5, 5], 80); });
       fpath(g, A, x => rate(x), 0, 100, C.leaf, 3.4);
-      txt(g, `${S.co2 === 10 ? '0.1' : '0.04'}% CO₂, ${S.temp} °C`, A.X(100), A.Y(100 * cp) - 11, C.g, 11.5, 'right', 600);
-      const lim = limiter(); txt(g, 'light limits', A.X(16) + 8, A.Y(rate(16)) + 12, C.ink3, 11, 'left', 600);
+      txt(g, `— ${S.co2 === 10 ? '0.1' : '0.04'}% CO₂, ${S.temp} °C`, A.b.x + 8, A.b.y + 4, C.g, 11.5, 'left', 600); txt(g, '- - other conditions', A.b.x + 8, A.b.y + 19, C.ink3, 11, 'left');
+      const lim = limiter(); txt(g, 'light limits', A.X(16) + 8, A.Y(rate(16)) + 14, C.ink3, 11, 'left', 600);
       if (cp * 100 < 80) txt(g, S.co2 === 4 ? 'CO₂ limits' : S.temp === 15 ? 'temperature limits' : '', A.X(70), A.Y(100 * cp) + 13, C.ink3, 11, 'center', 600);
       const y = rate(l); guide(g, A, l, y); pt(g, A.X(l), A.Y(y)); tag(V, A.X(l), A.Y(y), f0(y) + (lim === 'light' ? ' (light limiting)' : ''), C.g);
       // pondweed in a beaker beside a lamp
@@ -285,7 +285,7 @@
     const grid = body.querySelector('.punnett'), read = body.querySelector('.read'), par = body.querySelector('[data-par]');
     const Md = () => MODES[S.mode];
     function pars() { const m = Md(); par.innerHTML = `<label><span>${m.l1}</span>${sel('p1', m.p1, S.p1)}</label><label style="margin-top:10px"><span>${m.l2}</span>${sel('p2', m.p2 || m.p1, S.p2)}</label>`; }
-    function cells() { const m = Md(), g1 = m.al(S.p1), g2 = m.al(S.p2); return { g1, g2, cells: g1.map(a => g2.map(b => (S.mode === 'sex' ? [a, b] : [a, b].sort(m.sort)).join(''))) }; }
+    function cells() { const m = Md(), g1 = m.al(S.p1), g2 = m.al(S.p2); return { g1, g2, cells: g1.map(a => g2.map(b => ([a, b].sort(m.sort)).join(''))) }; }
     function ui() {
       const m = Md(), { g1, g2, cells: cs } = cells(), flat = cs.flat(), phs = flat.map(m.ph), n = k => flat.filter(x => x === k).length, np = k => phs.filter(x => x === k).length;
       const geno = [...new Set(flat)].sort((a, b) => m.al(a).map(x => 'AaᴬᴮᴼᴺⁿY'.indexOf(x.slice(-1))).join('') < m.al(b).map(x => 'AaᴬᴮᴼᴺⁿY'.indexOf(x.slice(-1))).join('') ? -1 : 1);
@@ -293,12 +293,12 @@
       grid.innerHTML = `<table class="pq"><caption style="caption-side:top;font:500 13px var(--display);color:var(--ink-3);padding-bottom:4px">Gametes from ${m.l2.toLowerCase()} →</caption><tr><th style="font-size:12px;color:var(--ink-3)">${m.l1}<br>↓</th>${g2.map(b => `<th>${b}</th>`).join('')}</tr>${g1.map((a, i) => `<tr><th>${a}</th>${cs[i].map(x => { const c = m.col[m.ph(x)]; return `<td style="background:${c[0]};color:${c[1]};font-size:${x.length > 3 ? 21 : 26}px" title="${m.ph(x)}">${x}</td>`; }).join('')}</tr>`).join('')}</table><p class="pq-key" style="flex-wrap:wrap;justify-content:center">${order.map(k => `<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:${m.col[k][0]};border:1px solid ${m.col[k][1]}"></i>${k}</span>`).join('')}</p>`;
       const tot = S.kids.length, tally = order.map(k => { const e = np(k) / 4, a = tot ? S.kids.filter(x => x === k).length : 0; return `<div><span>${k}<br><i><b style="width:${tot ? a / tot * 100 : 0}%;background:${m.col[k][1]}"></b><s style="width:${e * 100}%"></s></i></span><span style="text-align:right">${tot ? `${a} of ${tot}` : '–'}<br><span class="sub">expected ${f0(e * 100)}%</span></span></div>`; }).join('');
       const test = S.mode === 'dom' && (S.p1 === 'aa' || S.p2 === 'aa') && S.p1 !== S.p2;
-      setH(read, `<span>Genotypes</span><span class="big" style="font-size:24px">${geno.map(k => n(k) + ' ' + k).join(' : ')}</span><span><b>Phenotypes:</b> ${order.map(k => `${np(k)} ${k.replace(' phenotype', '').toLowerCase()}`).join(' : ')}</span><span><b>Probability of each square:</b> 1 in 4 (25%)</span>${test ? '<span class="sub">Crossing with aa is a test cross: any recessive offspring show that the other parent is heterozygous (Aa).</span>' : ''}${S.mode === 'abo' ? '<span class="sub">Iᴬ and Iᴮ are codominant; both are dominant to Iᴼ.</span>' : ''}${S.mode === 'sex' ? '<span class="sub">Sons get their only X chromosome from their mother, so one recessive allele makes a son colour blind.</span>' : ''}<div class="mdl-tally">${tally}</div><span class="sub">${tot ? 'Black lines: the expected proportion. Fertilisation is random, so small families rarely match the ratio exactly.' : 'Press “Have 20 offspring” to see how real families compare with the ratio.'}</span>`);
+      setH(read, `<span>Genotypes</span><span class="big" style="font-size:24px">${geno.map(k => n(k) + ' ' + k).join(' : ')}</span><span><b>Phenotypes:</b> ${order.map(k => `${np(k)} ${k.replace(' phenotype', '').replace(/^\w/, ch => ch.toLowerCase())}`).join(' : ')}</span><span><b>Probability of each square:</b> 1 in 4 (25%)</span>${test ? '<span class="sub">Crossing with aa is a test cross: any recessive offspring show that the other parent is heterozygous (Aa).</span>' : ''}${S.mode === 'abo' ? '<span class="sub">Iᴬ and Iᴮ are codominant; both are dominant to Iᴼ.</span>' : ''}${S.mode === 'sex' ? '<span class="sub">Sons get their only X chromosome from their mother, so one recessive allele makes a son colour blind.</span>' : ''}<div class="mdl-tally">${tally}</div><span class="sub">${tot ? 'Black lines: the expected proportion. Fertilisation is random, so small families rarely match the ratio exactly.' : 'Press “Have 20 offspring” to see how real families compare with the ratio.'}</span>`);
     }
     body.addEventListener('change', e => { const k = e.target.dataset.k; if (!k) return; S[k] = e.target.value; S.kids = []; ui(); });
     body.addEventListener('click', e => {
       const b = e.target.closest('[data-seg] button'); if (b) { [...b.parentElement.children].forEach(c => { c.classList.toggle('is-on', c === b); c.setAttribute('aria-pressed', c === b); }); S.mode = b.dataset.v; S.p1 = Md().d1; S.p2 = Md().d2; S.kids = []; pars(); ui(); return; }
-      if (e.target.closest('[data-kids]')) { const m = Md(), { g1, g2 } = cells(); for (let i = 0; i < 20; i++) { const a = g1[Math.random() * 2 | 0], c2 = g2[Math.random() * 2 | 0]; S.kids.push(m.ph(S.mode === 'sex' ? a + c2 : [a, c2].sort(m.sort).join(''))); } ui(); }
+      if (e.target.closest('[data-kids]')) { const m = Md(), { g1, g2 } = cells(); for (let i = 0; i < 20; i++) { const a = g1[Math.random() * 2 | 0], c2 = g2[Math.random() * 2 | 0]; S.kids.push(m.ph([a, c2].sort(m.sort).join(''))); } ui(); }
       if (e.target.closest('[data-clear]')) { S.kids = []; ui(); }
     });
     pars(); ui();
@@ -318,7 +318,7 @@
     const PL = player(body, S, 't', 60, 14, ui);
     const L = loop(V, (dt, tt) => {
       PL.adv(dt); const { g, w, h } = V; g.clearRect(0, 0, w, h); const t = (sh.t += (S.t - sh.t) * cl(dt * (S.play ? 30 : 7))), lay = split(V);
-      const A = axes(g, lay.gr, { min: 0, max: 60, ticks: [0, 10, 20, 30, 40, 50, 60], label: 'Time / hours' }, { min: 0, max: 100, ticks: [0, 20, 40, 60, 80, 100], label: 'Yeast cells / million per cm³' });
+      const A = axes(g, lay.gr, { min: 0, max: 60, ticks: [0, 10, 20, 30, 40, 50, 60], label: 'Time / hours' }, { min: 0, max: 112, ticks: [0, 20, 40, 60, 80, 100], label: 'Yeast cells / million per cm³' });
       const bd = bounds(), names = A.b.w > 300 ? ['Lag', 'Log', 'Stationary', 'Death'] : ['Lag', 'Log', 'Stat.', 'Death'], xs = [0, ...bd, 60];
       bd.forEach(b => { g.save(); g.strokeStyle = C.line; g.setLineDash([3, 5]); g.beginPath(); g.moveTo(A.X(b), A.b.y); g.lineTo(A.X(b), A.b.y + A.b.h); g.stroke(); g.restore(); });
       names.forEach((n, i) => { const mid = (Math.max(0, xs[i]) + Math.min(60, xs[i + 1])) / 2; if (xs[i + 1] - xs[i] > 3) txt(g, n, A.X(mid), A.b.y + 8, phase(t)[0].startsWith(['Lag', 'Exp', 'Sta', 'Dea'][i]) ? C.ink : C.ink3, 11.5, 'center', 600); });
@@ -377,7 +377,7 @@
       moths.forEach(m => { if (m.eaten && !RM && S.anim === 0 && m.fade > 0) { /* tapped: fade out */ m.fade = Math.max(0, m.fade - dt * 2.5); } if (m.eaten && S.anim > 0) m.fade = Math.min(m.fade, Math.max(0, S.anim)); if (m.eaten && RM) m.fade = 0; if (m.fade <= 0.01) return; const x = bark.x + m.x * bark.w, y = bark.y + m.y * bark.h; g.save(); g.globalAlpha = m.fade; g.translate(x, y); g.rotate(m.a * 0.6); g.scale(k, k); g.fillStyle = m.dark ? '#26231f' : '#ece6d2'; g.strokeStyle = m.dark ? 'rgba(0,0,0,.5)' : 'rgba(90,80,60,.45)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, -2); g.quadraticCurveTo(-13, -9, -14, 4); g.quadraticCurveTo(-6, 6, 0, 3); g.quadraticCurveTo(6, 6, 14, 4); g.quadraticCurveTo(13, -9, 0, -2); g.fill(); g.stroke(); g.fillStyle = m.dark ? '#111' : '#9c9483'; g.fillRect(-1.2, -4, 2.4, 9); g.restore(); if (m.eaten) { g.strokeStyle = C.red; g.lineWidth = 2; circ(g, x, y, 15 * k); g.stroke(); } });
       g.restore();
       const eaten = moths.filter(m => m.eaten).length; txt(g, `${eaten ? eaten + ' of 10 eaten' : 'Tap a moth to eat it'}`, bark.x + 10, bark.y + bark.h - 12, S.bark === 'dark' ? '#f3eedc' : C.ink, 12, 'left', 600);
-      const n = Math.max(10, S.hist.length - 1), A = axes(g, gr, { min: 0, max: n, ticks: Array.from({ length: 6 }, (_, i) => Math.round(i * n / 5)), label: 'Generation' }, { min: 0, max: 100, ticks: [0, 25, 50, 75, 100], label: 'Dark moths / %' });
+      const n = Math.max(10, S.hist.length - 1), A = axes(g, gr, { min: 0, max: n, ticks: Array.from({ length: Math.floor(n / Math.ceil(n / 5)) + 1 }, (_, i) => i * Math.ceil(n / 5)), label: 'Generation' }, { min: 0, max: 100, ticks: [0, 25, 50, 75, 100], label: 'Dark moths / %' });
       spath(g, A, S.hist.map((_, i) => i), S.hist.map(v => v * 100), C.g, 3);
       S.hist.forEach((v, i) => { pt(g, A.X(i), A.Y(v * 100), i === S.hist.length - 1 ? C.gold : C.g, i === S.hist.length - 1 ? 5.5 : 3.5); });
       const lv = S.hist[S.hist.length - 1]; tag(V, A.X(S.hist.length - 1), A.Y(lv * 100), `${f0(lv * 100)}% dark`, C.ink, lv > 0.7);
@@ -551,7 +551,7 @@
       // labels
       const T2 = (s, x, y, col = C.ink2, al = 'center', wgt = 600) => { const [a, b] = U(x, y); txt(g, s, a, b, col, fs, al, wgt); };
       T2('Vena cava', 0.18, 0.02, dB); T2('Aorta', 0.6, 0.02, dR); T2('Pulmonary vein', 0.84, 0.02, dR); T2('Pulmonary artery', 0.425, 0.065, dB);
-      T2('Right atrium', 0.215, 0.33); T2('Left atrium', 0.785, 0.33);
+      T2('Right atrium', 0.215, 0.35); T2('Left atrium', 0.785, 0.35);
       T2('Right', 0.25, 0.76); T2('ventricle', 0.25, 0.8); T2('Left', 0.735, 0.76); T2('ventricle', 0.735, 0.8);
       // timeline of one beat
       const tl = { x: Math.max(16, (w - 460) / 2), y: oy + size + 14, w: Math.min(w - 32, 460), h: 16 }; const names = ['Atria', 'Ventricles', 'Relaxed and filling'];
@@ -660,7 +660,7 @@
       // surroundings
       const ix = w - 12, fs = narrow ? 11 : 12; txt(g, S.light > 0.5 ? 'bright light' : 'dim light', ix, 16, S.light > 0.5 ? '#a37a12' : C.ink3, fs, 'right', 600); txt(g, `${S.temp} °C · humidity ${S.hum}%`, ix, 34, C.ink3, fs, 'right');
       if (S.light > 0.5) { g.fillStyle = '#f3cf5a'; circ(g, ix - (narrow ? 82 : 96), 16, 7); g.fill(); }
-      if (S.wind > 1) { const fx = stemX + Math.min(130, w * 0.3), fy = h * 0.3, ang = RM ? 0.3 : t * 9; g.strokeStyle = C.ink3; g.lineWidth = 1.2; for (let k = 0; k < 3; k++) { const a = ang + k * TAU / 3; g.beginPath(); g.ellipse(fx + Math.cos(a) * 8, fy + Math.sin(a) * 8, 8, 3, a, 0, TAU); g.stroke(); } txt(g, 'fan', fx, fy + 22, C.ink3, 11, 'center'); g.strokeStyle = 'rgba(79,134,198,.35)'; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(fx - 18, fy - 10 + k * 10); g.lineTo(fx - 50, fy - 10 + k * 10); g.stroke(); } }
+      if (S.wind > 1) { const fx = narrow ? stemX + 130 : w * 0.44, fy = narrow ? h * 0.2 : h * 0.24, ang = RM ? 0.3 : t * 9; g.strokeStyle = C.ink3; g.lineWidth = 1.2; for (let k = 0; k < 3; k++) { const a = ang + k * TAU / 3; g.beginPath(); g.ellipse(fx + Math.cos(a) * 8, fy + Math.sin(a) * 8, 8, 3, a, 0, TAU); g.stroke(); } txt(g, 'fan', fx, fy + 22, C.ink3, 11, 'center'); g.strokeStyle = 'rgba(79,134,198,.35)'; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(fx - 18, fy - 10 + k * 10); g.lineTo(fx - 50, fy - 10 + k * 10); g.stroke(); } }
       // a stoma, close up
       const sx = narrow ? w - 48 : w * 0.62, sy = narrow ? h * 0.36 : h * 0.42, open = S.light > 0.5 ? 1 : 0.25; rr(g, sx - 40, sy - 42, 80, 76, 10); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = C.line; g.lineWidth = 1; g.stroke(); txt(g, open > 0.5 ? 'stoma: open' : 'stoma: closing', sx, sy - 30, C.ink2, 11, 'center', 600); txt(g, 'magnified', sx, sy + 24, C.ink3, 10, 'center'); [-1, 1].forEach(sd => { g.fillStyle = '#7fbf6a'; g.strokeStyle = C.g; g.lineWidth = 1.2; g.beginPath(); g.ellipse(sx + sd * (6 + 5 * open), sy, 7, 15, 0, 0, TAU); g.fill(); g.stroke(); }); g.fillStyle = '#26402f'; g.beginPath(); g.ellipse(sx, sy, Math.max(0.6, 4.5 * open), 11, 0, 0, TAU); g.fill();
       if (!RM) txt(g, `time: ${f1(mins)} min`, x1 - 15 - 25 * scale, capY - 40, C.ink2, 12, 'center', 600); txt(g, 'water vapour', leaves[1].x + 34, leaves[1].y + 30, C.blue, 11, 'left', 600);
@@ -734,7 +734,7 @@
       g.fillStyle = 'rgba(79,163,95,.12)'; g.fillRect(A.b.x, A.Y(7), A.b.w, A.Y(4) - A.Y(7)); txt(g, 'normal range', A.b.x + A.b.w - 4, A.Y(5.5), C.g, 11, 'right', 600);
       if (S.who === 't1') { g.save(); g.setLineDash([3, 4]); g.strokeStyle = C.red; g.beginPath(); g.moveTo(A.b.x, A.Y(10)); g.lineTo(A.b.x + A.b.w, A.Y(10)); g.stroke(); g.restore(); txt(g, 'glucose in urine above this', A.b.x + 6, A.Y(10) - 9, C.red, 11, 'left', 600); }
       const ev = (x, s2, col) => { g.save(); g.setLineDash([2, 3]); g.strokeStyle = col; g.beginPath(); g.moveTo(A.X(x), A.b.y); g.lineTo(A.X(x), A.b.y + A.b.h); g.stroke(); g.restore(); txt(g, s2, A.X(x) + 4, A.b.y + 8, col, 11, 'left', 600); };
-      ev(1, 'meal', '#b5612f'); if (S.ex) { g.fillStyle = 'rgba(232,135,90,.09)'; g.fillRect(A.X(4), A.b.y, A.X(5) - A.X(4), A.b.h); txt(g, 'exercise', A.X(4.5), A.b.y + 22, '#b5612f', 11, 'center', 600); } if (S.who === 'inj') ev(50 / 60, 'insulin', C.blue);
+      ev(1, 'meal', '#b5612f'); if (S.ex) { g.fillStyle = 'rgba(232,135,90,.09)'; g.fillRect(A.X(4), A.b.y, A.X(5) - A.X(4), A.b.h); txt(g, 'exercise', A.X(4.5), A.b.y + 22, '#b5612f', 11, 'center', 600); } if (S.who === 'inj') { ev(50 / 60, '', C.blue); txt(g, 'injection', A.X(50 / 60) - 4, A.b.y + 24, C.blue, 11, 'right', 600); }
       spath(g, A, s.ts, s.Gs, 'rgba(19,44,39,.18)', 3); spath(g, A, s.ts, s.Gs, C.red, 3.2, null, t); const G = at(s.Gs, t); cursor(g, A, t); pt(g, A.X(t), A.Y(G)); tag(V, A.X(t), A.Y(G), `${f1(G)} mmol/dm³`, C.red);
       const B = axes(g, { x: 0, y: h - hb, w, h: hb }, { min: 0, max: 6, ticks: [0, 1, 2, 3, 4, 5, 6], label: 'Time / hours' }, { min: 0, max: 5, ticks: [0, 5], label: 'Hormones' }, { t: 10 });
       spath(g, B, s.ts, s.Is.map(v => Math.min(5, v)), C.blue, 2.4); spath(g, B, s.ts, s.Ns.map(v => Math.min(5, v)), C.p, 2.4); cursor(g, B, t);
@@ -755,7 +755,7 @@
       for (let i = 0; i <= 1200; i++) { const t = i * 0.1, E = S.meet; let a = 0;
         if (S.first === 'vac') a += resp(t, 4, 14, 1, 12); if (S.first === 'pas') a += 2.2 * Math.exp(-t / 10) * sm(t / 0.6);
         a += S.first === 'vac' ? resp(t - E, 1, 6, 6, 30) : resp(t - E, 4, 14, 1.4, 14);
-        if (t >= E && i > 0 && Math.abs(t - E) < 0.05) P = 1; if (P > 0) { P *= Math.exp((1.2 - 1.5 * a) * 0.1); if (P < 0.3) P = 0; P = Math.min(P, 1e6); } peak = Math.max(peak, P);
+        if (t >= E && i > 0 && Math.abs(t - E) < 0.05) P = 1; if (P > 0) { P *= Math.exp((1.2 - 2.5 * a) * 0.1); if (P < 1) P = 0; P = Math.min(P, 1e6); } peak = Math.max(peak, P);
         ts.push(t); As.push(a); Ps.push(P); }
       ser = { ts, As, Ps, peak }; return ser;
     }
@@ -792,7 +792,7 @@
     function reset() { bugs = Array.from({ length: N }, (_, i) => { const [x, y] = spot(); return { x, y, res: i === 0, st: 0, k: 1 }; }); S.round = 0; S.hist = [pr()]; S.used = []; last = null; }
     const pr = () => bugs.filter(b => b.res && b.st !== 2).length / Math.max(1, bugs.filter(b => b.st !== 2).length);
     function kill() { let ks = 0, kr = 0; bugs.forEach(b => { const p = S.abx ? (b.res ? 0 : 0.95) : 0.3; if (Math.random() < p) { b.st = 2; b.res ? kr++ : ks++; } }); last = { ks, kr, abx: S.abx }; }
-    function grow() { const live = bugs.filter(b => b.st !== 2); bugs = live.map(b => ({ ...b, st: 0, k: 1 })); while (bugs.length < N) { const par = live[Math.random() * live.length | 0], [x, y] = spot(); bugs.push({ x: cl(par.x + (x - par.x) * 0.35, -0.92, 0.92), y: cl(par.y + (y - par.y) * 0.35, -0.92, 0.92), res: par.res || Math.random() < 0.003, st: 1, k: RM ? 1 : 0 }); } S.round++; S.hist.push(pr()); S.used.push(last.abx); }
+    function grow() { const live = bugs.filter(b => b.st !== 2); bugs = live.map(b => ({ ...b, st: 0, k: 1 })); while (bugs.length < N) { const par = live[Math.random() * live.length | 0], [x, y] = spot(); bugs.push({ x, y, res: par.res || Math.random() < 0.003, st: 1, k: RM ? 1 : 0 }); } S.round++; S.hist.push(pr()); S.used.push(last.abx); }
     reset();
     function ui() {
       const p = pr(); setH(read, `<span>After round ${S.round}</span><span class="big">${f0(p * 100)}% resistant</span>${last ? `<span class="sub">Last round: ${last.ks} non-resistant and ${last.kr} resistant dots died</span>` : ''}<span>${!last ? 'At the start one bacterium (orange) has a mutation that makes it resistant. Choose a round with or without the antibiotic.' : last.abx ? 'The antibiotic killed most of the non-resistant bacteria. The resistant ones survived and reproduced, passing on the resistance, so a bigger proportion of the population is now resistant.' : 'With no antibiotic, resistant and non-resistant bacteria die and reproduce at about the same rate, so the proportion stays about the same: there is no selection for resistance.'}</span>${p > 0.9 ? '<span class="sub">The antibiotic no longer works against this population, as with MRSA.</span>' : ''}`);
@@ -831,7 +831,7 @@
     const RF = seeded(3), fishes = Array.from({ length: 6 }, () => [RF(), RF(), RF()]), weed = Array.from({ length: 9 }, () => [RF(), RF()]);
     function series() {
       if (key === String(S.amt)) return ser; key = String(S.amt); let N = 0.1, A = 0.05, D = 0.05, P = 1, B = 0.05, O = 1, F = 1; const rows = [];
-      for (let s = -1000; s <= 1200; s++) { const t = s * 0.01, inflow = t >= 1 && t < 2 ? S.amt * 1.2 : 0, L = 1 - 0.9 * A;
+      for (let s = -4000; s <= 1200; s++) { const t = s * 0.01, inflow = t >= 1 && t < 2 ? S.amt * 1.2 : 0, L = 1 - 0.9 * A;
         const dA = 2.4 * A * (N / (N + 0.25)) * (1 - A) - 0.35 * A, dN = inflow - 0.9 * A * N / (N + 0.25) + 0.05 * (0.1 - N) + 0.08 * B * D, pd = 1.4 * Math.max(0, 0.8 - L) * P;
         const dD = 0.35 * A + pd - 0.8 * B * D / (D + 0.2) - 0.02 * D, dB = 1.4 * B * D / (D + 0.2) - 0.35 * B + 0.004, dO = (0.25 + 0.6 * P * L) * (1 - O) - 1.3 * B * O, dF = -3 * Math.max(0, 0.45 - O) * F;
         N += dN * 0.01; A += dA * 0.01; D += dD * 0.01; P = Math.max(0, P - pd * 0.01); B += dB * 0.01; O += dO * 0.01; F = Math.max(0, F + dF * 0.01);
@@ -877,15 +877,15 @@
       diffusion: 'Diffusion across a membrane', cardiac: 'The cardiac cycle', breathing: 'Breathing in and out', transpire: 'Transpiration and the potometer', pupil: 'The pupil reflex', glucose: 'Controlling blood glucose', immunity: 'Vaccination and immunity', resistance: 'Antibiotic resistance', eutroph: 'Eutrophication' },
     list: [['diffusion', 'Diffusion'], ['transpire', 'Transpiration'], ['cardiac', 'Cardiac cycle'], ['breathing', 'Breathing'], ['immunity', 'Vaccination'], ['pupil', 'Pupil reflex'], ['glucose', 'Blood glucose'], ['resistance', 'Antibiotic resistance'], ['eutroph', 'Eutrophication']],
     lessons: {
-      diffusion: ['lesson-t03', 'lesson-t03-detail-diffusion', 'lesson-gis-y10-diffusion'],
-      transpire: ['lesson-t08', 'lesson-t08-detail-vascular', 'lesson-gis-y10-transpiration', 'lesson-gis-y10-measuring-transpiration'],
-      cardiac: ['lesson-t09', 'lesson-t09-detail-circulation', 'lesson-gis-y11-heart', 'lesson-gis-y11-cardiac-cycle'],
-      breathing: ['lesson-t11', 'lesson-t11-detail-ventilation', 'lesson-gis-y11-breathing-system', 'lesson-gis-y11-ventilation'],
-      immunity: ['lesson-t10', 'lesson-t10-detail-immunity', 'lesson-gis-y10-active-immunity', 'lesson-gis-y10-vaccination'],
-      pupil: ['lesson-t14-detail-nerves', 'lesson-t14-detail-feedback', 'lesson-gis-y11-eye', 'lesson-gis-y11-pupil-accommodation'],
-      glucose: ['lesson-t14', 'lesson-t14-detail-hormones', 'lesson-gis-y11-blood-glucose'],
-      resistance: ['lesson-t15', 'lesson-t15-detail-drugs', 'lesson-gis-y10-antibiotics', 'lesson-t18-detail-resistance'],
-      eutroph: ['lesson-t20', 'lesson-t20-detail-eutrophication', 'lesson-gis-y10-eutrophication', 'lesson-gis-y10-pollution-land-water'],
+      diffusion: ['lesson-t03-detail-diffusion', 'lesson-gis-y10-diffusion'],
+      transpire: ['lesson-t08-detail-vascular', 'lesson-gis-y10-transpiration', 'lesson-gis-y10-measuring-transpiration'],
+      cardiac: ['lesson-gis-y11-heart', 'lesson-gis-y11-cardiac-cycle'],
+      breathing: ['lesson-t11-detail-ventilation', 'lesson-gis-y11-breathing-system', 'lesson-gis-y11-ventilation'],
+      immunity: ['lesson-t10-detail-immunity', 'lesson-gis-y10-active-immunity', 'lesson-gis-y10-vaccination'],
+      pupil: ['lesson-t14-detail-nerves', 'lesson-gis-y11-eye', 'lesson-gis-y11-pupil-accommodation'],
+      glucose: ['lesson-gis-y11-blood-glucose'],
+      resistance: ['lesson-t15-detail-drugs', 'lesson-gis-y10-antibiotics', 'lesson-t18-detail-resistance'],
+      eutroph: ['lesson-t20-detail-eutrophication', 'lesson-gis-y10-eutrophication', 'lesson-gis-y10-pollution-land-water'],
     },
     mount(name, el) { try { M[name](el); } catch (e) { el.remove(); console.error('model ' + name, e); } },
     clear() { kills.forEach(k => { try { k(); } catch (e) { } }); kills.clear(); },

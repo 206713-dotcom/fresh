@@ -91,7 +91,7 @@ ART['t13-kidney'] = (() => {
   b += L(410, 356, 'start', x + 118, y + 150, 'ureter', {size: 14, note: 'to the bladder'});
   b += L(14, 24, 'start', gx - 4, gy + 2, 'one nephron', {size: 14, note: 'shown in white', via: [9, 158]});
   const defs = rad(p + 'cor', '#d6776c', '#a8453b', .4, .4, .8) + lin(p + 'med', '#c45a50', '#8f3a31') + rad(p + 'pel', '#fbeaa8', '#e6c35a', .45, .4, .8);
-  return {title: 'Inside a kidney (Extended)', caption: 'A kidney cut lengthways has an outer cortex and an inner medulla. Each kidney contains about a million nephrons: the glomerulus and Bowman’s capsule of each lie in the cortex, and the loop of Henle reaches into the medulla. Urine collects in the pelvis and leaves through the ureter.',
+  return {title: 'Inside a kidney (Extended)', caption: 'A kidney cut lengthways has an outer cortex and an inner medulla. The kidney is made of many nephrons: the glomerulus and Bowman’s capsule of each lie in the cortex, and the loop of Henle reaches into the medulla. Urine collects in the pelvis and leaves through the ureter.',
     svg: svg(432, 'A kidney cut lengthways: the outer cortex, the inner medulla in cone-shaped pyramids, the pelvis leading into the ureter, the renal artery and renal vein, and one nephron drawn in white running from the cortex into the medulla', defs, b),
     lessons: ['lesson-gis-y11-kidney', 'lesson-t13-detail-nephron', 'lesson-t13-detail-urinary']};
 })();

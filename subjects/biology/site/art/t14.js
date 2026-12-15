@@ -446,45 +446,43 @@ ART['t14-adrenaline'] = (() => {
   const p = 't14-ad-';
   let b = '';
   // adrenal gland on a kidney
-  b += `<path d="M70 120C30 120 30 216 70 216C92 216 96 196 88 182Q82 168 88 154C96 140 92 120 70 120Z" fill="url(#${p}kid)" stroke="#7d2a22" stroke-width="2"/>`;
-  b += `<path d="M48 124C46 104 64 88 82 92C98 96 100 114 90 126C80 120 60 118 48 124Z" fill="url(#${p}adr)" stroke="#b8803a" stroke-width="1.8"/>`;
-  b += L(140, 70, 'start', 80, 100, 'adrenal gland', {size: 14, note: 'on top of each kidney'});
-  b += N(40, 238, 'kidney', 'start');
+  b += `<g transform="translate(0 50)"><path d="M70 110C30 110 30 206 70 206C92 206 96 186 88 172Q82 158 88 144C96 130 92 110 70 110Z" fill="url(#${p}kid)" stroke="#7d2a22" stroke-width="2"/>`;
+  b += `<path d="M48 114C46 94 64 78 82 82C98 86 100 104 90 116C80 110 60 108 48 114Z" fill="url(#${p}adr)" stroke="#b8803a" stroke-width="1.8"/></g>`;
+  b += L(70, 70, 'middle', 72, 140, 'adrenal gland', {size: 14});
+  b += T(58, 286, 'kidney', 'middle', {size: 13.5}) + N(20, 312, 'an adrenal gland', 'start') + N(20, 328, 'sits on top of', 'start') + N(20, 344, 'each kidney', 'start');
   // blood vessel carrying adrenaline
-  b += tube('M96 150C150 150 170 150 200 150V420', RED, 12, '#9b2a22');
-  b += [[200, 190], [200, 250], [200, 310], [200, 370], [150, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="#f6e2a4"/>`).join('');
-  b += `<g transform="translate(186 300) rotate(-90)">${T(0, 0, 'adrenaline in the blood', 'middle', {size: 13, w: 600, fill: '#9b2a22'})}</g>`;
+  b += tube('M98 152H176M176 74V384', RED, 10, '#9b2a22');
+  b += [[176, 110], [176, 236], [176, 316], [134, 152]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="#f6e2a4"/>`).join('');
+  b += `<g transform="translate(160 290) rotate(-90)">${T(0, 0, 'adrenaline in the blood', 'middle', {size: 13, w: 600, fill: '#9b2a22'})}</g>`;
   // targets
-  const card = (y, icon, t, n, ext) => `<rect x="224" y="${y - 30}" width="236" height="60" rx="14" fill="#fff" stroke="${ext ? '#efd29b' : '#cfe0d6'}" stroke-width="1.4"/>` + icon + T(290, y - 4, t, 'start', {w: 600, size: 14}) + N(290, y + 14, n, 'start', {size: 12.5}) + A(206, y, 222, y, '#9b2a22', 2, 7);
-  const heart = `<path d="M256 ${86 + 10}C246 ${86} 236 ${86 - 12} 244 ${86 - 18}C250 ${86 - 22} 256 ${86 - 16} 256 ${86 - 12}C256 ${86 - 16} 262 ${86 - 22} 268 ${86 - 18}C276 ${86 - 12} 266 ${86} 256 ${86 + 10}Z" fill="#e05a50" stroke="#9b2a22" stroke-width="1.2"/>`;
-  b += card(90, heart, 'heart rate rises', 'more blood to the muscles');
-  const lungs = `<path d="M252 164c-10 -2 -16 8 -16 20c0 8 6 10 14 6zM262 164c10 -2 16 8 16 20c0 8 -6 10 -14 6z" fill="#f4b3a7" stroke="#b4625c" stroke-width="1.2"/><path d="M257 152v12" stroke="#c7a99a" stroke-width="3"/>`;
-  b += card(176, lungs, 'breathing rate rises', 'more oxygen taken in');
-  const eye = `<path d="M240 262Q257 250 274 262Q257 274 240 262Z" fill="#fff" stroke="#6f8a9c" stroke-width="1.3"/><circle cx="257" cy="262" r="6" fill="#5a8fd0"/><circle cx="257" cy="262" r="4" fill="#11161c"/>`;
-  b += card(262, eye, 'pupils widen', 'more light enters the eyes');
-  const liver = `<path d="M240 342C246 330 272 330 278 338C280 344 268 352 252 356C244 358 238 350 240 342Z" fill="#a8453b" stroke="#6b2a1c" stroke-width="1.2"/>`;
-  b += card(348, liver, 'blood glucose rises', 'liver: glycogen → glucose (Extended)', true);
-  b += N(342, 410, 'more glucose and oxygen reach the muscles', 'middle', {fill: INK});
+  const card = (y, icon, t, n, ext) => `<rect x="198" y="${y - 30}" width="256" height="60" rx="14" fill="#fff" stroke="${ext ? '#efd29b' : '#cfe0d6'}" stroke-width="1.4"/>` + icon + T(264, y - 4, t, 'start', {w: 600, size: 14}) + N(264, y + 14, n, 'start', {size: 12.5}) + A(182, y, 196, y, '#9b2a22', 2, 7) + (ext ? T(446, y - 14, 'Extended', 'end', {size: 11, fill: '#9a6a08', w: 600}) : '');
+  const hy = 86;
+  const heart = `<path d="M230 ${hy + 10}C220 ${hy} 210 ${hy - 12} 218 ${hy - 18}C224 ${hy - 22} 230 ${hy - 16} 230 ${hy - 12}C230 ${hy - 16} 236 ${hy - 22} 242 ${hy - 18}C250 ${hy - 12} 240 ${hy} 230 ${hy + 10}Z" fill="#e05a50" stroke="#9b2a22" stroke-width="1.2"/>`;
+  b += card(80, heart, 'heart rate rises', 'more blood to the muscles');
+  const lungs = `<path d="M226 158c-10 -2 -16 8 -16 20c0 8 6 10 14 6zM236 158c10 -2 16 8 16 20c0 8 -6 10 -14 6z" fill="#f4b3a7" stroke="#b4625c" stroke-width="1.2"/><path d="M231 146v12" stroke="#c7a99a" stroke-width="3"/>`;
+  b += card(166, lungs, 'breathing rate rises', 'more oxygen taken in');
+  const eye = `<path d="M214 252Q231 240 248 252Q231 264 214 252Z" fill="#fff" stroke="#6f8a9c" stroke-width="1.3"/><circle cx="231" cy="252" r="6" fill="#5a8fd0"/><circle cx="231" cy="252" r="4" fill="#11161c"/>`;
+  b += card(252, eye, 'pupils widen', 'more light enters the eyes');
+  const liver = `<path d="M214 332C220 320 246 320 252 328C254 334 242 342 226 346C218 348 212 340 214 332Z" fill="#a8453b" stroke="#6b2a1c" stroke-width="1.2"/>`;
+  b += card(338, liver, 'blood glucose rises', 'liver turns glycogen into glucose', true);
+  b += N(326, 400, 'More glucose and oxygen reach the muscles', 'middle', {fill: INK}) + N(326, 416, 'for respiration: ready for fight or flight.', 'middle', {fill: INK});
   // nervous v hormonal
-  const tx = 482, cw = [74, 74, 74];
-  b += `<rect x="${tx}" y="20" width="222" height="396" rx="16" fill="#f7fbf8" stroke="#cfe0d6" stroke-width="1.2"/>`;
-  b += T(tx + 111, 46, 'Nerves and hormones', 'middle', {w: 600, size: 14.5});
-  const rows = [['', 'nervous', 'hormonal'], ['signal', 'electrical', 'chemical'], ['', 'impulses', 'hormones'], ['carried', 'along', 'in the'], ['', 'neurones', 'blood'], ['speed', 'very fast', 'slower'], ['lasts', 'short time', 'longer'], ['acts on', 'one precise', 'one or more'], ['', 'place', 'target organs']];
-  rows.forEach((r, i) => {
-    const y = 76 + i * 34 - (r[0] === '' && i > 0 ? 16 : 0) + (i > 0 ? 0 : 0);
-  });
-  let y = 78;
+  const tx = 472;
+  b += `<rect x="${tx}" y="20" width="232" height="372" rx="16" fill="#f7fbf8" stroke="#cfe0d6" stroke-width="1.2"/>`;
+  b += T(tx + 116, 46, 'Nerves and hormones', 'middle', {w: 600, size: 14.5});
+  let y = 76;
   const groups = [[['', 'nervous', 'hormonal']], [['signal', 'electrical', 'chemicals:'], ['', 'impulses', 'hormones']], [['carried', 'along', 'in the'], ['', 'neurones', 'blood']], [['speed', 'very fast', 'slower']], [['lasts', 'a short time', 'longer']], [['acts on', 'one precise', 'one or more'], ['', 'place', 'target organs']]];
   groups.forEach((gr, gi) => {
+    const hd = gi === 0;
     gr.forEach((r, k) => {
-      b += T(tx + 12, y + k * 16, r[0], 'start', {size: 12.5, w: 600, fill: NOTE}) + T(tx + 106, y + k * 16, r[1], 'middle', {size: gi === 0 ? 13.5 : 12.5, w: gi === 0 ? 600 : 500, fill: gi === 0 ? '#5d3f98' : INK}) + T(tx + 172, y + k * 16, r[2], 'middle', {size: gi === 0 ? 13.5 : 12.5, w: gi === 0 ? 600 : 500, fill: gi === 0 ? '#9b2a22' : INK});
+      b += T(tx + 10, y + k * 16, r[0], 'start', {size: 11.5, w: 600, fill: NOTE}) + T(tx + 112, y + k * 16, r[1], 'middle', {size: hd ? 13.5 : 12, w: hd ? 600 : 500, fill: hd ? '#5d3f98' : INK}) + T(tx + 186, y + k * 16, r[2], 'middle', {size: hd ? 13.5 : 12, w: hd ? 600 : 500, fill: hd ? '#9b2a22' : INK});
     });
     y += gr.length * 16 + 26;
-    if (gi < groups.length - 1) b += `<path d="M${tx + 10} ${y - 20}H${tx + 212}" stroke="#e3ece6" stroke-width="1"/>`;
+    if (gi < groups.length - 1) b += `<path d="M${tx + 10} ${y - 20}H${tx + 222}" stroke="#e3ece6" stroke-width="1"/>`;
   });
   const defs = rad(p + 'kid', '#d9786d', '#9b3d33', .4, .35, .8) + rad(p + 'adr', '#fbe6b0', '#e6b860', .45, .4, .8);
   return {title: 'Adrenaline: ready for action', caption: 'In a frightening or exciting situation the adrenal glands secrete adrenaline into the blood. It raises the heart rate and breathing rate and widens the pupils. Extended: it also raises the blood glucose concentration, so more glucose and oxygen reach the muscles for respiration. Hormones act more slowly than nerves but for longer.',
-    svg: svg(432, 'An adrenal gland on top of a kidney releasing adrenaline into the blood, which carries it to the heart, lungs, eyes and liver: heart rate and breathing rate rise, pupils widen and blood glucose rises; beside it, a comparison of nervous and hormonal control', defs, b),
+    svg: svg(428, 'An adrenal gland on top of a kidney releasing adrenaline into the blood, which carries it to the heart, lungs, eyes and liver: heart rate and breathing rate rise, pupils widen and blood glucose rises; beside it, a comparison of nervous and hormonal control', defs, b),
     lessons: ['lesson-gis-y11-hormones', 'lesson-t14-detail-hormones', 'lesson-t14']};
 })();
 
