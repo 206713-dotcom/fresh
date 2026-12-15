@@ -5,7 +5,8 @@ The course is Cambridge IGCSE Literature in English 0475. Each lesson page is la
 What earns the marks, an exam-style question, Check yourself and flashcards.
 
 Files live in `english-study-desk/course/`. Run `node english-study-desk/course/check.mjs` after
-writing: it must print `ok` for every file and no errors.
+writing: it must print `ok` for every file and no errors. `node english-study-desk/course/check.mjs <dir>/<name>.json`
+checks one draft file in place of the repo's file of that name.
 
 ## 1. Lesson files: `<topic>.json`
 
@@ -54,6 +55,8 @@ illustrative ones); mistakes 3–5; marks 4–6; exam.plan 5–8; check 6–8; c
   - `{"fig": "cast", "title": "…", "centre": ["Sampath", "note"], "people": [["Ammachi", "how they relate", "optional link"], …]}`: 2–8 people round one character.
   - `{"fig": "flow", "title": "…", "steps": ["…", "…", "…"]}`: 3–6 steps of cause and effect.
   - `{"fig": "contrast", "title": "…", "left": ["Heading", ["point", "point"]], "right": ["Heading", ["point", "point"]]}`: two sides, 2–5 points each.
+  - `{"fig": "scale", "title": "…", "ends": ["No power", "Full power"], "points": [["Hermia", 15, "short note"], …]}`: 2–6 points placed 0–100 along a line between two ends.
+  - `{"fig": "annot", "q": "exact quotation", "ref": "Lysander, 1.1", "notes": [["words in q", "method", "effect"], …]}`: an annotated quotation, 1–4 notes; each note's words are highlighted in the quotation and numbered. The quotation follows the rules below: for the novel and the play it must be in their sources in the repo, for a skills lesson in that lesson's own text or in `poem-notes/`.
 
 Only `**bold**` is allowed as markup. No HTML.
 
@@ -86,8 +89,10 @@ overlay adds only what those files lack:
 }
 ```
 
-`figs` (optional, 1–3 `flow` or `contrast` diagrams as in section 1) shows how the poem moves: under
+`figs` (optional, 1–4 `flow`, `contrast` or `scale` diagrams as in section 1) shows how the poem moves: under
 Form and structure in the poem's lesson and as "How the poem moves" on Review the set poems (`#poems`).
+`annots` (optional, 1–4 `annot` blocks) are its key lines annotated: "Close up: annotated quotations" in the
+lesson and "Key lines, annotated" on `#poems`; each quotation must be in the poem's own notes or `quotes`.
 Quotations in them follow the rules below.
 
 ## Rules (accuracy first)

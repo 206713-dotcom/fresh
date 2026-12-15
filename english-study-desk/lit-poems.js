@@ -28,7 +28,7 @@ const LitPoems = (() => {
 
   async function data(set) {
     const [v, file] = SETS[set], poems = anthologySets[set].poems;
-    const [over, ...notes] = await Promise.all([get(`course/${file}.json?v=2`).catch(() => ({ poems: {} })), ...poems.map((_, i) => get(`poem-notes/${set}-${i}.json?v=2`).catch(() => null))]);
+    const [over, ...notes] = await Promise.all([get(`course/${file}.json?v=3`).catch(() => ({ poems: {} })), ...poems.map((_, i) => get(`poem-notes/${set}-${i}.json?v=2`).catch(() => null))]);
     return poems.map(([poet, title], i) => { const key = `${set}/${i}`, n = notes[i] || {}, o = over.poems?.[key] || {}; return { i, key, v, poet, title: n.title || title, n, o, big: bigOf(n), lesson: `${v}-${i}` }; });
   }
 
@@ -63,6 +63,7 @@ const LitPoems = (() => {
             ${(n.themes || []).length ? `<h4>Themes</h4><ul>${n.themes.map(t => `<li><b>${esc(t.name)}:</b> ${inl(t.desc)}</li>`).join("")}</ul>` : ""}</div>
         </div>
         ${(o.figs || []).length && typeof LitFigs === "object" ? `<h4>How the poem moves</h4>${o.figs.map(LitFigs.html).join("")}` : ""}
+        ${(o.annots || []).length && typeof LitFigs === "object" ? `<h4>Key lines, annotated</h4>${o.annots.map(LitFigs.html).join("")}` : ""}
         ${n.examFocus ? `<p class="lc-box lc-tip"><span>In the exam</span>${inl(n.examFocus)}</p>` : ""}
         ${(o.links || []).length ? `<h4>Links to other poems</h4><ul class="lp-links">${o.links.map(([k, why]) => { const [s, i] = k.split("/"), x = anthologySets[s]?.poems[+i]; return x ? `<li><a href="#poems/${s}" data-jump="${s === p.key.split("/")[0] ? i : ""}"><b>${esc(x[1])}</b></a> <span>${inl(why)}</span></li>` : ""; }).join("")}</ul>` : ""}
         <div class="lc-row"><a class="lc-btn" href="#l/${p.lesson}">Full lesson</a><a class="lc-btn ghost" href="#poem/${p.key}">Poem page and quiz</a><a class="lc-btn ghost" href="#cards/${p.v}">Flashcards</a></div>

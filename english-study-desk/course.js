@@ -3,7 +3,7 @@
    Lesson content: course/<topic>.json (lessons) and course/poems-<set>.json (poem overlays on poem-notes/ and poem-quiz/).
    Progress: localStorage "lit-course" {done:{id:at}, best:{id:score}, draft:{id:text}, seen:{id:at}}. */
 const LitCourse = (() => {
-  const V = 3;
+  const V = 4;
   const STAGES = [
     { id: "poetry", name: "Poetry", paper: "Paper 1", dot: "#1e8a4f", blurb: "Songs of Ourselves, poem by poem, and how to write about poetry.", topics: ["v1", "v2", "v3", "pskills"] },
     { id: "prose", name: "Prose", paper: "Paper 1", dot: "#2f7fc4", blurb: "Hullabaloo in the Guava Orchard chapter by chapter and part by part, then characters, themes and exam technique.", topics: ["hbc", "hb", "hbs", "prskills"] },
@@ -71,6 +71,7 @@ const LitCourse = (() => {
       { h: "Context", b: [n.context] },
       { h: "Form and structure", b: [n.form, ...(o.figs || [])] },   // figs: how the poem moves, and its turn
       { h: "Line by line", lines: n.notes || [], b: [] },
+      ...(o.annots?.length ? [{ h: "Close up: annotated quotations", b: o.annots }] : []),   // annots: key lines with their methods marked
       { h: "Themes", b: [{ table: [["Theme", "What the poem shows"], ...(n.themes || []).map(x => [x.name, x.desc])] }] },
     ];
     if (o.links?.length) sections.push({ h: "Connections", links: o.links, b: [] });
@@ -88,8 +89,8 @@ const LitCourse = (() => {
     if (b.warn) return `<p class="lc-box lc-warn"><span>Watch out</span>${inl(b.warn)}</p>`;
     if (b.tip) return `<p class="lc-box lc-tip"><span>Exam tip</span>${inl(b.tip)}</p>`;
     if (b.eg) return `<div class="lc-box lc-eg"><span>${esc(b.label || "Worked example")}</span><p>${inl(b.eg)}</p></div>`;
+    if (b.fig) return typeof LitFigs === "object" ? LitFigs.html(b) : "";   // before q: an annotated quotation has one
     if (b.q) return `<blockquote class="lc-quote"><p>${esc(b.q)}</p>${b.ref ? `<cite>${esc(b.ref)}</cite>` : ""}</blockquote>`;
-    if (b.fig) return typeof LitFigs === "object" ? LitFigs.html(b) : "";
     return "";
   }
   function linksHtml(links) {
@@ -114,7 +115,7 @@ const LitCourse = (() => {
   }
   const crumbs = parts => `<nav class="lc-crumbs" aria-label="Breadcrumb">${parts.map(([h, x]) => h ? `<a href="${h}">${esc(x)}</a>` : `<span>${esc(x)}</span>`).join('<i aria-hidden="true">›</i>')}</nav>`;
   const words = s => String(s || "").split(/\s+/).filter(Boolean).length;
-  const textOf = b => typeof b === "string" ? b : b.ul || b.ol ? (b.ul || b.ol).join(" ") : b.table ? b.table.flat().join(" ") : b.key || b.warn || b.tip || b.eg || b.q || "";
+  const textOf = b => typeof b === "string" ? b : b.ul || b.ol ? (b.ul || b.ol).join(" ") : b.table ? b.table.flat().join(" ") : b.key || b.warn || b.tip || b.eg || (b.fig ? "" : b.q) || "";
 
   function lessonHtml(l, d) {
     const t = T[l.topic], stage = STAGE_OF[t.stage], s = st();

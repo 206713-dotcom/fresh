@@ -4,6 +4,8 @@
      cast      {fig, title, centre:[name, note], people:[[name, note, link to the centre]]}   who matters, around one person
      flow      {fig, title, steps:[text, ...]}             one thing leading to the next
      contrast  {fig, title, left:[heading, [points]], right:[heading, [points]]}   two sides set against each other
+     annot     {fig, title, q, ref, notes:[[words in q, method, effect]]}   a quotation annotated: its words highlighted and numbered
+     scale     {fig, title, ends:[left, right], points:[[label, 0–100, note]]}   where things sit between two ends
    Built from HTML and CSS (text stays sharp and readable on phones); the cast's lines are drawn after layout, again on resize.
    Scenes: LitFigs.scenes(n) are stills from the chapter's illustrated film (set-text-art.js), painted when they come near. */
 const LitFigs = (() => {
@@ -36,7 +38,29 @@ const LitFigs = (() => {
     return `<figure class="lf lf-contrast"><div class="lf-sides">${side(b.left || ["", []], "is-l")}<i aria-hidden="true">vs</i>${side(b.right || ["", []], "is-r")}</div>${cap(b.title)}</figure>`;
   }
 
-  const KINDS = { timeline, cast, flow, contrast };
+  // an annotated quotation: each note's words are highlighted in its own colour and numbered, the notes listed below
+  function annot(b) {
+    const notes = (b.notes || []).slice(0, 4), words = String(b.q || "");
+    const spans = [];   // [start, end, note index] of each note's words, first match, no overlaps
+    const low = words.toLowerCase().replace(/[‘’]/g, "'");
+    notes.forEach(([w], i) => { const t = String(w).toLowerCase().replace(/[‘’]/g, "'"); let at = low.indexOf(t); while (at >= 0 && spans.some(([a, z]) => at < z && at + t.length > a)) at = low.indexOf(t, at + 1); if (at >= 0 && t) spans.push([at, at + t.length, i]); });
+    spans.sort((x, y) => x[0] - y[0]);
+    let out = "", k = 0;
+    for (const [a, z, i] of spans) { out += esc(words.slice(k, a)) + `<mark class="lf-m${i}">${esc(words.slice(a, z))}<sup>${i + 1}</sup></mark>`; k = z; }
+    out += esc(words.slice(k));
+    return `<figure class="lf lf-annot"><div class="lf-aq"><p class="lf-aquote">${out}</p>${b.ref ? `<span class="lf-aref">${esc(b.ref)}</span>` : ""}</div>
+      <ol class="lf-anotes">${notes.map(([w, m, e], i) => `<li class="lf-m${i}"><span>${i + 1}</span><p><b>${inl(m)}</b> <q>${esc(w)}</q> ${inl(e)}</p></li>`).join("")}</ol>${cap(b.title)}</figure>`;
+  }
+
+  // a scale: points placed between two ends (tone, power, freedom…), each with a short note
+  function scale(b) {
+    const [l, r] = b.ends || ["", ""], pts = (b.points || []).slice(0, 6);
+    return `<figure class="lf lf-scale"><div class="lf-ends"><b>${inl(l)}</b><b>${inl(r)}</b></div>
+      <div class="lf-bar" aria-hidden="true">${pts.map(([, v], i) => { const x = Math.max(0, Math.min(100, +v || 0)), near = pts.slice(0, i).filter(([, u]) => Math.abs((+u || 0) - x) < 6).length; return `<i style="--x:${x}%;--y:${near * 28}px">${i + 1}</i>`; }).join("")}</div>
+      <ol class="lf-pts">${pts.map(([lab, v, note], i) => `<li><span>${i + 1}</span><p><b>${inl(lab)}</b> ${inl(note || "")}</p></li>`).join("")}</ol>${cap(b.title)}</figure>`;
+  }
+
+  const KINDS = { timeline, cast, flow, contrast, annot, scale };
   const html = b => (KINDS[b.fig] ? KINDS[b.fig](b) : "");
 
   // the cast's spokes: from the centre card to each card, under the cards

@@ -338,3 +338,25 @@ body[data-lit-route="course"] #page .crumb { margin: 0; }
   .ln-cast li { grid-template-columns: 1fr; gap: 4px; }
   .ln-track a { font-size: 9px; line-height: 18px; }
 }
+/* annotated quotation (lit-figs.js annot) */
+.lf-annot { --a0: #f2c14e; --a1: #7cc4ff; --a2: #8fdc7a; --a3: #ff9f80; }
+.lf-aq { padding: 16px 18px; border-radius: 12px; background: #fbf7ec; color: #1d1a14; box-shadow: 0 6px 18px -10px rgba(0, 0, 0, .35); }
+#page .lf-aquote { margin: 0; font: italic 400 clamp(18px, 2.3vw, 22px)/1.7 "Source Serif 4", Georgia, serif; color: #1d1a14; }
+.lf-aquote mark { color: inherit; padding: 0 .12em; border-radius: 4px; background: color-mix(in srgb, var(--c) 45%, transparent); box-shadow: inset 0 -2px 0 var(--c); }
+.lf-aquote sup { font: 700 11px/1 Jost, system-ui, sans-serif; font-style: normal; margin-left: 2px; color: #1d1a14; }
+.lf-aref { display: block; margin-top: 4px; font: 500 13px/1.3 Jost, system-ui, sans-serif; color: #8a6d3b; }
+.lf-m0 { --c: var(--a0); } .lf-m1 { --c: var(--a1); } .lf-m2 { --c: var(--a2); } .lf-m3 { --c: var(--a3); }
+.lf-anotes { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.lf-anotes li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--gallery-card); border: 1px solid var(--gallery-line); border-left: 4px solid var(--c); }
+.lf-anotes li > span, .lf-pts li > span { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c, var(--gallery-accent)); color: #1d1a14; font: 700 12px/1 Jost, system-ui, sans-serif; }
+#page .lf-anotes p, #page .lf-pts p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+.lf-anotes q { font-style: italic; }
+/* scale (lit-figs.js scale) */
+.lf-ends { display: flex; justify-content: space-between; gap: 12px; font: 600 14px/1.3 Jost, system-ui, sans-serif; }
+.lf-ends b:last-child { text-align: right; }
+.lf-bar { position: relative; height: 34px; margin: 30px 12px 14px; }
+.lf-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; transform: translateY(-50%); border-radius: 9px; background: linear-gradient(90deg, #7cc4ff, #f2c14e, #ff9f80); opacity: .75; }
+.lf-bar i { position: absolute; left: var(--x); top: 50%; transform: translate(-50%, calc(-50% - var(--y, 0px))); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--gallery-card); border: 2px solid var(--gallery-ink); color: var(--gallery-ink); font: 700 12px/1 Jost, system-ui, sans-serif; font-style: normal; }
+.lf-pts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 14px; }
+.lf-pts li { display: flex; gap: 10px; align-items: flex-start; }
+.lf-pts li > span { background: var(--gallery-inset); color: var(--gallery-ink); }
