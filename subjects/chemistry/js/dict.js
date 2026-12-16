@@ -171,7 +171,7 @@
 .dx-list a b{font-size:14.5px}.dx-list a span{font-size:12.5px;color:var(--ink-3);line-height:1.35}
 .dx-card{position:sticky;top:84px;padding:22px 24px}.dx-card h2{font-size:30px;margin:4px 0 10px}.dx-card h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:18px 0 6px}
 .dx-def{font-size:17px;line-height:1.55}.dx-card ul{margin:0;padding-left:20px;line-height:1.6}.dx-ex{background:rgba(217,165,32,.1);border:1px solid rgba(217,165,32,.35);border-radius:10px;padding:8px 12px;font-weight:600;margin:0}
-.dx-see,.dx-lec{display:flex;flex-wrap:wrap;gap:6px}
+.dx-see,.dx-lec{display:flex;flex-wrap:wrap;gap:6px}.dx-lec .chip{height:auto;min-height:32px;padding-top:5px;padding-bottom:5px;white-space:normal;max-width:100%;line-height:1.3}
 @media (max-width:820px){.dx-main{grid-template-columns:minmax(0,1fr)}.dx-list{max-height:42vh}.dx-card{position:static}}
 .fc-meta{display:flex;justify-content:space-between;max-width:640px;margin:6px auto 8px;font-size:13px;color:var(--ink-3)}.fc-lv{letter-spacing:2px;color:#1f8a4c}
 .fc-card{display:block;width:100%;max-width:640px;min-height:280px;margin:0 auto;padding:30px 28px;text-align:left;border:1px solid var(--line-2);border-radius:22px;cursor:pointer;font:inherit;color:inherit;background:#fff;box-shadow:0 10px 30px rgba(10,36,64,.08);transition:transform .25s}
