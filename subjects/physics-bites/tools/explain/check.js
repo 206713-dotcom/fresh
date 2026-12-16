@@ -1,9 +1,10 @@
 /* Physics Bites: checks the video explanations in data/ex/<id>.js against the lessons in data/l/<id>.js.
-   node tools/explain/check.js [id ...]     (no ids: every lesson) */
+   node tools/explain/check.js [id ...]     (no ids: every lesson; PB_OUT=<dir> reads the lessons built there) */
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 global.window = {};
-const ids = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(path.join(ROOT, 'data', 'l')).map((f) => f.replace(/\.js$/, ''));
+const LD = path.join(process.env.PB_OUT || path.join(ROOT, 'data'), 'l');
+const ids = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(LD).map((f) => f.replace(/\.js$/, ''));
 const errs = [], missing = [];
 const E = (id, m) => errs.push(id + ': ' + m);
 const plain = (s) => String(s).replace(/<[^>]+>/g, '');
@@ -12,16 +13,18 @@ const tags = (id, at, s) => {
   for (const t of ['b', 'i', 'sub', 'sup', 'span']) { const o = (s.match(new RegExp('<' + t + '[ >]', 'g')) || []).length, c = (s.match(new RegExp('</' + t + '>', 'g')) || []).length; if (o !== c) E(id, `${at}: unbalanced <${t}>`); }
 };
 for (const id of ids) {
-  const lf = path.join(ROOT, 'data', 'l', id + '.js'), xf = path.join(ROOT, 'data', 'ex', id + '.js');
+  const lf = path.join(LD, id + '.js'), xf = path.join(ROOT, 'data', 'ex', id + '.js');
   if (!fs.existsSync(lf)) { E(id, 'no lesson'); continue; }
   if (!fs.existsSync(xf)) { missing.push(id); continue; }
   eval(fs.readFileSync(lf, 'utf8'));
   try { eval(fs.readFileSync(xf, 'utf8')); } catch (e) { E(id, 'does not load: ' + e.message); continue; }
   const L = window.PB_L[id], X = (window.PB_EX || {})[id];
   if (!X || !Array.isArray(X.sec)) { E(id, `sets no PB_EX['${id}'].sec`); continue; }
-  if (X.sec.length !== L.sec.length) E(id, `${X.sec.length} entries for ${L.sec.length} sections`);
+  // sections added for the syllabus (add) carry their own ex and leg (tools/syllabus); data/ex covers the others, in order
+  const nOwn = L.sec.filter((s) => !s.add).length; let k = 0;
+  if (X.sec.length !== nOwn) E(id, `${X.sec.length} entries for ${nOwn} sections`);
   L.sec.forEach((s, i) => {
-    const x = X.sec[i] || {}, at = `sec[${i}] "${plain(s.h)}"`;
+    const x = s.add ? s : X.sec[k++] || {}, at = `sec[${i}] "${plain(s.h)}"`;
     if (!Array.isArray(x.ex) || x.ex.length < 2 || x.ex.length > 4) E(id, at + ': ex needs 2 to 4 sentences');
     (x.ex || []).forEach((t, j) => {
       if (typeof t !== 'string' || !/[.!?]["”’)]?$/.test(plain(t).trim())) E(id, `${at}.ex[${j}] must be a sentence ending in a full stop`);

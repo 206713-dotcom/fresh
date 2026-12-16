@@ -117,7 +117,10 @@
     // a chapter is a mark on the timeline (no title card: the screens carry their own headings)
     const chap = (title, art) => { ch++; chArt = art || (ch % 2 ? art1 : art0); chapters.push({ title, at: S.length }); };
     const add = (s) => { s.ch = ch; s.art = s.art || chArt; S.push(s); };
-    const EX = ((window.PB_EX || {})[t.id] || {}).sec || [];
+    const EX0 = ((window.PB_EX || {})[t.id] || {}).sec || [];
+    // sections added for the syllabus (add) bring their own explanation; the others take data/ex's in order (o, as data/demo counts them)
+    const EX = []; { let j = 0; (L.sec || []).forEach((sec) => { EX.push(sec.add ? { ex: sec.ex || [], leg: sec.leg || [], o: -1 } : Object.assign({ o: j }, EX0[j++] || {})); }); }
+    const nOrig = EX.filter((x) => x.o >= 0).length;
     const DEMO = (window.PB_DEMO || {})[t.id] || [];
 
     /* what has been taught so far: every question asked is about words the video has already explained */
@@ -195,11 +198,12 @@
         beats: [{ say: 'Here is what each letter stands for.' }].concat(xs.leg.map((g) => ({ html: `${g.s} is ${g.m}${g.u ? ', in ' + g.u : ''}.`, say: symSay(g.s) + ' is ' + sayOf(g.m) + (g.us ? ', measured in ' + g.us : '') + '.' }))) });
       // the same idea again, in plainer and more specific words
       if ((xs.ex || []).length) add({ k: 'explain', head: sec.h, mode: xs.ex.reduce((a, h) => a + plainOf(h).length, 0) > 300 ? 'bg' : 'side', beats: [{ say: 'In other words.' }].concat(xs.ex.map((h) => ({ html: h, say: sayOf(h) }))) });
+      if (sec.beyond) add({ k: 'box', tone: 'tip', beats: [{ html: sec.beyond + ': good to know, but not examined.', say: sayOf(sec.beyond) + '. Good to know, but it is not examined.' }] });
       if (sec.box) add({ k: 'box', tone: 'tip', beats: sentences(sec.box).map(balance).map((h) => ({ html: h, say: sayOf(h) })) });
       if (sec.warn) add({ k: 'box', tone: 'warn', beats: sentences(sec.warn).map(balance).map((h) => ({ html: h, say: sayOf(h) })) });
       if (i === 1 && t.sim && PB.sims[t.sim]) add({ k: 'sim', sim: t.sim, beats: [{ say: 'Now try it yourself. Play with the simulation under the video, then press continue.' }] });
       // the idea shown working: a simulation or a moving graph, driven while the narrator explains what to watch and why
-      DEMO.filter((d) => Math.min(d.after, (L.sec || []).length - 1) === i).forEach(demoScene);
+      DEMO.filter((d) => Math.min(d.after, nOrig - 1) === xs.o).forEach(demoScene);
       teach(secTxt[i]);
       ask(pick({ j: i + 1, maxD: 1 }) || pick({ j: i + 1, maxD: 2 }), ['Quick check. Answer in the chat.', 'Your turn: try this one.', 'Let us check that has sunk in.', 'Pause and think. Answer in the chat.'][i % 4]);
     });

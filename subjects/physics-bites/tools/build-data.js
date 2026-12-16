@@ -5,7 +5,7 @@
            cq-*.js (two questions per topic), svideos.js (20-second clips).
    Writes: data/index.js (every topic, small), data/gcse.js and data/alevel.js (ideas and questions), data/ks3q.js (basics for the level test). */
 const fs = require('fs'), path = require('path');
-const TW = path.join(__dirname, '../../physics/js'), OUT = path.join(__dirname, '../data');
+const TW = path.join(__dirname, '../../physics/js'), OUT = process.env.PB_OUT || path.join(__dirname, '../data');   // PB_OUT: build somewhere else to test
 const read = (f) => fs.readFileSync(path.join(TW, f), 'utf8');
 
 global.window = global;
@@ -16,10 +16,30 @@ for (const f of ['cq-ks3.js', 'cq-gcse.js', 'cq-alevel.js', 'guide-gcse.js', 'gu
 WL.xqBank = {}; WL.xqDef = (id, list) => { WL.xqBank[id] = list; };
 for (const f of ['notes-school.js', 'derive.js', 'deep-gcse.js', 'deep-alevel.js']) eval(read(f));
 for (const f of fs.readdirSync(path.join(TW, 'xq'))) if (f !== 'index.js') eval(read('xq/' + f));
+/* Twistor's Cambridge edition: the sections the 0625 and 9702 syllabuses need that the older notes lacked (marked cam),
+   the parts that go beyond them (marked beyond), and the IGCSE magnetism topic (0625 4.1) */
+eval(read('tw-cambridge.js'));
+/* Physics Bites' own additions for the syllabus statements still missing (tools/syllabus/README.md): extra sections
+   at the end of a lesson, each with its own "In other words", and corrections to the text */
+const SYL = {};
+for (const f of fs.readdirSync(path.join(__dirname, 'syllabus')).filter((f) => f.endsWith('.js'))) {
+  const m = require(path.join(__dirname, 'syllabus', f));
+  for (const id in m) {   // a topic may have additions in more than one file: they are joined in file order
+    const a = (SYL[id] = SYL[id] || { sec: [], fix: [], cam: {} }), b = m[id];
+    a.sec = a.sec.concat(b.sec || []); a.fix = a.fix.concat(b.fix || []); Object.assign(a.cam, b.cam || {});
+  }
+}
+const swap = (o, fx) => { if (typeof o === 'string') return fx.reduce((a, [x, y]) => a.split(x).join(y), o); if (Array.isArray(o)) return o.map((v) => swap(v, fx)); if (o && typeof o === 'object') { for (const k in o) o[k] = swap(o[k], fx); } return o; };
+for (const id in SYL) {
+  const fx = SYL[id].fix || []; if (!fx.length) continue;
+  for (const [x] of fx) { const all = JSON.stringify([WL.notes[id], WL.guide[id], WL.deep[id], WL.derive[id]]); if (!all.includes(x) && !all.includes(JSON.stringify(x).slice(1, -1))) throw new Error(`tools/syllabus: "${x.slice(0, 60)}" is not in ${id}`); }
+  for (const B of [WL.notes, WL.guide, WL.deep, WL.derive]) if (B[id]) B[id] = swap(B[id], fx);
+}
 
 /* Order and the outline topics (title, summary) */
 const cx = read('curriculum-x.js');
 const ORDER = eval('(' + cx.match(/const ORDER = (\{[\s\S]*?\n  \});/)[1] + ')');
+if (!ORDER.gcse.includes('gcse-magnets')) ORDER.gcse.splice(ORDER.gcse.indexOf('gcse-static'), 0, 'gcse-magnets');   // 0625 4.1 comes before static
 const meta = {};
 for (const m of cx.matchAll(/add\('(gcse|alevel)', '([A-Z])', \[([\s\S]*?)\n  \]\);/g)) {
   for (const r of m[3].matchAll(/\['([a-z0-9-]+)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'/g)) meta[r[1]] = { strand: m[2], title: r[2], summary: r[3] };
@@ -119,11 +139,22 @@ function tex(src) {
 const rich = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
 
 const index = { gcse: [], alevel: [] }, content = { gcse: {}, alevel: {} };
+/* the sections added for the syllabus (Twistor's cam ones and tools/syllabus), also shown as key ideas in Learn */
+function addedSecs(id) {
+  const n = WL.notes[id] || {}, own = (SYL[id] || {}).sec || [];
+  const fromTw = WL.guide[id] ? (n.sec || []).filter((x) => x.cam) : [];
+  return fromTw.concat(own);
+}
+function addedIdeas(id) {
+  return addedSecs(id).map((x) => { const it = { h: richTex(x.h), p: [].concat(x.p || [], x.list && x.list.length ? [x.list.join(' ')] : []).map(richTex) }; if (x.eq) it.f = texSafe(x.eq); return it; });
+}
 for (const stage of ['gcse', 'alevel']) {
   for (const id of ORDER[stage]) {
     const m = meta[id];
     if (!m) throw new Error('No title for ' + id);
-    const g = WL.guide[id], qs = WL.cq[id];
+    // a topic with notes but no guide of its own (gcse-magnets) takes its key ideas from the notes
+    const nt = WL.notes[id];
+    const g = WL.guide[id] || (nt && nt.sec ? { s: nt.sec.map((x) => [x.h, [].concat(x.p || [], x.list && x.list.length ? [x.list.join(' ')] : [])]) } : null), qs = WL.cq[id];
     if (!g || !qs) throw new Error('Missing guide or questions for ' + id);
     const v = WL.svideos[id];
     index[stage].push({ id, s: m.strand, t: unq(m.title), d: unq(m.summary), v: v ? Math.round(v.dur) : 0, sim: SIM[id] || '' });
@@ -133,7 +164,7 @@ for (const stage of ['gcse', 'alevel']) {
         if (o.e) it.f = tex(o.e);
         if (o.x) it.x = { q: rich(o.x[0]), s: o.x[1].map(rich), a: rich(o.x[2]) };
         return it;
-      }),
+      }).concat(addedIdeas(id)),
       qs: qs.map((q) => ({ q: q.q, o: q.o, a: q.a, w: q.w, e: q.e }))
     };
   }
@@ -142,7 +173,7 @@ const ks3 = [];
 for (const id of ORDER.ks3) for (const q of WL.cq[id] || []) ks3.push({ id, q: q.q, o: q.o, a: q.a, w: q.w, e: q.e });
 
 /* $…$ inside text, **bold** around it */
-let texFails = 0;
+var texFails = 0;
 function richTex(t) {
   if (t == null) return '';
   return String(t).split(/(\$[^$]+\$)/).map((part) => {
@@ -150,18 +181,21 @@ function richTex(t) {
     return rich(part);
   }).join('');
 }
-const texSafe = (src) => { try { return tex(src); } catch (e) { texFails++; if (texFails < 15) console.warn('TeX:', e.message.slice(0, 120)); return rich(src.replace(/\\[a-zA-Z]+/g, ' ')); } };
+function texSafe(src) { try { return tex(src); } catch (e) { texFails++; if (texFails < 15) console.warn('TeX:', e.message.slice(0, 120)); return rich(src.replace(/\\[a-zA-Z]+/g, ' ')); } }
 const lessons = {}, bank = { gcse: {}, alevel: {} };
 for (const stage of ['gcse', 'alevel']) for (const id of ORDER[stage]) {
   const n = WL.notes[id] || {}, dv = WL.derive[id], dp = WL.deep[id] || {};
   lessons[id] = {
     big: richTex(n.big),
-    sec: (n.sec || []).map((s) => {
+    sec: (n.sec || []).concat(((SYL[id] || {}).sec || []).map((x) => Object.assign({ own: true }, x))).map((s) => {
       // a section's list (rules, steps) and any text after it are part of its notes too
       const o = { h: richTex(s.h), p: [].concat(s.p || [], s.list && s.list.length ? [s.list.join(' ')] : [], s.after || []).map(richTex) };
       if (s.eq) o.eq = texSafe(s.eq);
       if (s.box) o.box = richTex(s.box);
       if (s.warn) o.warn = richTex(s.warn);
+      if (s.beyond) o.beyond = s.beyond;
+      // added for the syllabus: not in data/ex (its own ex and leg, if any, come with it)
+      if (s.cam || s.own) { const c = s.cam ? ((SYL[id] || {}).cam || {})[s.h] || {} : s; o.add = 1; if (c.ex) o.ex = c.ex; if (c.leg) o.leg = c.leg; }
       return o;
     }),
     derive: dv ? dv.steps.map((x) => ({ say: richTex(x.say), eq: x.tex ? texSafe(x.tex) : '', why: richTex(x.why) })) : [],

@@ -20,7 +20,7 @@ const ROOT = path.resolve(__dirname, '../..');
       const say = (m) => out.push(m);
       if (!Array.isArray(D) || !D.length) return { out: ['no demos for ' + id], secs: 0 };
       if (D.length > 4) say('more than 4 demos');
-      const nsec = L && L.sec ? L.sec.length : 99;
+      const nsec = L && L.sec ? L.sec.filter((s) => !s.add).length : 99;   // after counts the lesson's own sections, not those added for the syllabus
       let secs = 0;
       const host = document.createElement('div'); host.style.width = '820px'; document.body.appendChild(host);
       D.forEach((d, di) => {
