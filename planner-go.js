@@ -49,6 +49,18 @@
   const named = (tid) => { const [sid, i] = String(tid).split(':'), s = BY[sid]; return s && /^\d+$/.test(i) && s.topics[+i] ? s.topics[+i].split(' | ')[0] : ''; };
   const OWN = 'In progress on Fresh. Revise this one on your own for now.';
 
+  // a topic whose pages are marked `each` (one poem per session, say) gives each of its sessions one page in turn,
+  // or one group of pages (pages with the same `group`, such as chapters 1 to 3), by the session's place among the
+  // plan's sessions of that topic (by day, then plan order)
+  function turn(T, x, tid) {
+    if (!T || !T.pages.each || T.pages.length < 2) return T;
+    const groups = [];
+    T.pages.forEach((p, k) => { const g = p.group || `#${k}`, last = groups[groups.length - 1]; if (last && last.g === g) last.pages.push(p); else groups.push({ g, pages: [p] }); });
+    const mine = plan().filter((y) => hasTopics(y) && y.t.includes(tid)).map((y, k) => [y, k]).sort((a, b) => (String(a[0].d) < String(b[0].d) ? -1 : String(a[0].d) > String(b[0].d) ? 1 : a[1] - b[1]));
+    const n = Math.max(0, mine.findIndex(([y]) => y.id === x.id));
+    return Object.assign({}, T, { pages: groups[n % groups.length].pages });
+  }
+
   /* ---------- the links under a session ---------- */
   function link(url, text, sid, tid, set, name) {
     return `<a href="${esc(url)}" target="_blank" rel="noopener" data-go="${esc(sid)}|${esc(tid)}"${set ? ` data-goset="${esc(JSON.stringify(set))}"` : ''}>${esc(text)}<span class="visually-hidden">: ${esc(name)}, opens in a new tab</span></a>`;
@@ -56,7 +68,7 @@
   function html(x) {
     if (!hasTopics(x)) return '';
     const rows = x.t.map((tid) => {
-      const T = topic(tid);
+      const T = turn(topic(tid), x, tid);
       if (!T) { const name = named(tid); return name ? `<p class="pg-t pg-own">${x.t.length > 1 ? `<i>${esc(name)}</i>` : ''}<span>${OWN}</span></p>` : ''; }
       const a = (url, text, set) => link(url, text, x.id, tid, set, T.name);
       // flashcards and a video where the site has them: beside each page when its pages have their own,

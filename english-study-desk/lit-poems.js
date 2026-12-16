@@ -1,4 +1,4 @@
-/* Review the set poems (#poems, #poems/<set>): which poems are set for the student's exam year, then each one reviewed.
+/* Review the set poems (#poems, #poems/<set>, #poems/v1-7 opened at that poem): which poems are set for the student's exam year, then each one reviewed.
    Built from what the course already has: poem-notes/<set>-<n>.json (summary, context, form, themes, exam focus) and the
    course overlays course/poems-<v>.json (first look, key quotations with method and effect, links between poems).
    Sections: the poems at a glance, a themes grid (which poems share a big theme), poem by poem, pairs to compare, and
@@ -88,6 +88,9 @@ const LitPoems = (() => {
   }
 
   async function page(root, sub) {
+    // #poems/v1-7 (the poem's lesson id; the Planner's poem sessions) opens that set at that poem
+    const one = /^(v\d)-(\d+)$/.exec(sub || ""), at = one ? one[2] : null;
+    if (one) sub = Object.keys(SETS).find(k => SETS[k][0] === one[1]) || "";
     const y = year(), sets = setsFor(y), set = SETS[sub] ? sub : (sets.includes(SCHOOL) ? SCHOOL : sets[0]) || SCHOOL;
     document.title = "Review the set poems | Literature Desk";
     root.innerHTML = `<div class="lc-page lp-page"><p class="lc-small">Loading the poems…</p></div>`;
@@ -119,6 +122,8 @@ const LitPoems = (() => {
     });
     if (typeof LitFigs === "object") LitFigs.wire(root);
     $(".page-title", root)?.focus({ preventScroll: true });
+    const d = at !== null && $(`#lp-${at}`, root);
+    if (d) { d.open = true; requestAnimationFrame(() => d.scrollIntoView({ block: "start" })); }
   }
   return { page };
 })();
