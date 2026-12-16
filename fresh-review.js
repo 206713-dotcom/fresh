@@ -44,13 +44,13 @@
 
   // ---------- questions still wrong ----------
   const M = [
-    // Elements: the "My mistakes" set; a full-marks answer takes a question out
+    // Elements: the "My mistakes" set (a full-marks answer takes a question out), opened as the site's own list
     () => {
       const set = arr(read('el-sets')).find(s => s && s.id === 'mistakes');
       return arr(set && set.items).map(it => {
         const lesson = it.k === 'bank' ? String(it.q || '').split(':')[0] : it.t;
         const topic = topicName('maths', lesson) || topicName('addmaths', lesson) || pretty(lesson);
-        return { sub: 'mathematics', text: '', topic, at: 0, href: `subjects/elements/#t/${lesson}/practise` };
+        return { sub: 'mathematics', text: '', topic, at: 0, href: 'subjects/elements/#plan/sets/mistakes' };
       });
     },
     // Physics: wrong and partly right answers, with the question; three right answers in a row fix one
@@ -72,13 +72,13 @@
       return { sub: 'biology', text: '', topic: t ? topicName('biology', 't' + t) : '', at: +m.last || 0, href: 'subjects/biology/index.html#mistakes' };
     }),
     // Computer Science guided practice: answers under 60% waiting to come back
-    () => arr(obj(read('fresh:igcse-cs:guided:v1')).redo).map(r => ({ sub: 'computer-science', text: '', topic: pretty(String(r.id || '').split(':')[1]), at: 0, href: 'subjects/igcse-cs/#/guided' })),
+    () => arr(obj(read('fresh:igcse-cs:guided:v1')).redo).map(r => { const t = String(r.id || '').split(':')[1] || ''; return { sub: 'computer-science', text: '', topic: /^\d+$/.test(t) ? `Topic ${t}` : pretty(t), at: 0, href: 'subjects/igcse-cs/#/guided' }; }),
     // English: the Mistake notebook (notes the student keeps)
     () => arr(read('fresh-english-0500:mistakes')).filter(m => m && !m.resolved).map(m => ({ sub: 'first-language-english', text: plain(m.excerpt || m.next || m.feedback), topic: m.skill || '', at: 0, href: 'subjects/english-language.html#notebook' })),
     // Literature: every multiple-choice question still wrong (english-study-desk/mistakes.js)
-    () => Object.values(obj(read('english-study-desk:mistakes'))).filter(m => m && m.q).map(m => ({ sub: 'literature-in-english', text: plain(m.q), topic: m.where || '', at: +m.at || 0, href: 'english-study-desk/index.html#mistakes' })),
+    () => Object.values(obj(read('english-study-desk:mistakes'))).filter(m => m && m.q && Array.isArray(m.options)).map(m => ({ sub: 'literature-in-english', text: plain(m.q), topic: m.where || '', at: +m.at || 0, href: 'english-study-desk/index.html#mistakes' })),
     // History: quiz questions still wrong (a right answer deletes one)
-    () => Object.values(obj(obj(read('fresh.history.0470.v1')).quizMistakes)).map(m => ({ sub: 'history', text: plain(m && m.question), topic: '', at: 0, href: 'subjects/history.html#history-quiz/missed' })),
+    () => Object.values(obj(obj(read('fresh.history.0470.v1')).quizMistakes)).map(m => ({ sub: 'history', text: plain(m && m.question), topic: pretty(m && m.id), at: 0, href: 'subjects/history.html#history-quiz/missed' })),
     // Design & Technology: multiple choice questions whose last answer was wrong
     () => Object.entries(obj(read('dt.mcq'))).filter(([, r]) => r && r.lastOk === false).map(([id, r]) => ({ sub: 'design-and-technology', text: '', topic: topicName('dt', id) || '', at: +r.last || 0, href: 'subjects/design-and-technology/index.html#practise/mcq/mistakes' })),
     // Music: the latest try at a question was short of full marks
@@ -148,6 +148,8 @@
     () => deck('business', Object.values(obj(read('biz.cards'))), v => (v ? +v.due : null), 'subjects/business/learn/index.html#flashcards'),
     () => deck('design-and-technology', Object.values(obj(read('dt.cards'))), v => (v ? +v.due : null), 'subjects/design-and-technology/index.html#revise/cards'),
     () => deck('history', Object.values(obj(obj(read('fresh.history.0470.v1')).flashcardRatings)), v => (v ? +v.due : null), 'subjects/history.html#history-flashcards/due'),
+    // Literature (subjects/fresh-cards.js, storeKey lit-cards): cards rated at least once, due in ms
+    () => deck('literature-in-english', Object.values(obj(read('lit-cards'))), v => (v ? +v.due : null), 'english-study-desk/index.html#cards'),
     () => deck('chinese', Object.values(obj(read('xy.cards'))), v => (v ? +v.due : null), 'subjects/mandarin/index.html#flashcards'),
   ];
   function cards() {
@@ -159,7 +161,10 @@
   // ---------- Elements' "Welcome back" questions due today (a spaced question per lesson studied) ----------
   function welcomeBack() {
     const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
-    return Object.values(obj(read('el-back'))).filter(o => o && +o.done < +o.need && (!o.due || dayMs(o.due) <= t)).length;
+    // as EL.back.due() does: every studied lesson (el-rev) without a question yet starts one at its review date
+    const BK = Object.assign({}, obj(read('el-back')));
+    Object.entries(obj(read('el-rev'))).forEach(([id, r]) => { if (!BK[id] && r) BK[id] = { need: 2, done: 0, due: r.due }; });
+    return Object.values(BK).filter(o => o && +o.done < +o.need && (!o.due || dayMs(o.due) <= t)).length;
   }
 
   window.FreshReview = { mistakes, cards, welcomeBack };
