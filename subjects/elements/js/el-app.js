@@ -6,9 +6,10 @@
   /* every lesson has a lecture: three drawn by hand, the rest built from the lesson by el-lectkit.js and played as thirty-minute Vertex Maths videos with questions in between (js/vx/) */
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
-  const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 10 });
+  /* minutes of each lesson's Watch: the board lectures run about 17; Further Maths plays short videos (see watch) */
+  const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '36');
+  const V = (EL.V = '37');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -314,7 +315,7 @@
     if (tab === 'explore') tab = '';   /* Explore was a step for a few days; its scene now sits behind the title */
     tab = tab || (hasLec ? 'watch' : 'learn');
     const sp = steps(id);
-    const STEPS = [['watch', 'Watch', hasLec ? LEN[id] + '-minute lecture' : 'Lecture coming soon'], ['learn', 'Learn', 'Key ideas and examples'], ['practise', 'Practise', gen ? 'Endless questions' : wr ? 'Written questions' : 'Coming soon'], ['revise', 'Revise', 'Study methods and games']];
+    const STEPS = [['watch', 'Watch', hasLec ? (EL.byId[id].b === 'fm' && !HAND[id] ? 'Short videos' : LEN[id] + '-minute lecture') : 'Lecture coming soon'], ['learn', 'Learn', 'Key ideas and examples'], ['practise', 'Practise', gen ? 'Endless questions' : wr ? 'Written questions' : 'Coming soon'], ['revise', 'Revise', 'Study methods and games']];
     view.innerHTML = `
       <header class="lp" id="lp">
         <div class="lp-x3" aria-hidden="true"></div>
@@ -397,7 +398,7 @@
     }
     function mountRead() {
       const rp = (EL.P.rp = EL.P.rp || {});
-      host.innerHTML = '';
+      host.innerHTML = ''; pane.querySelectorAll('.vx-list').forEach((x) => x.remove());
       const r = vx.Rd.mountReader(host, {
         video: vx.r.video, page: rp[t.id] || 0,
         picture: (cv, pic, sec) => EL.lec.ideaDraw(cv, pic.id, pic.i, sec),
@@ -424,16 +425,30 @@
       const vt = (EL.P.vt = EL.P.vt || {});
       let actT = 0, saved = 0;
       host.innerHTML = '';
+      /* a lesson in parts plays as a playlist of short videos (one per idea, then practice and the summary), each with
+         its own narration (<id>.<n>); the list sits under the player, and the next part plays when one ends */
+      const parts = vx.r.parts, vp = (EL.P.vp = EL.P.vp || {});
+      const pi = parts ? Math.min(parts.length - 1, vp[t.id] || 0) : 0;
+      const vid = parts ? `${t.id}.${parts[pi].n}` : t.id, off = parts ? parts.slice(0, pi).reduce((n, p) => n + p.est, 0) : 0;
+      const toPart = (i, go) => { vp[t.id] = i; EL.save(); if (lecture) { lecture.destroy(); lecture = null; } const box = $('#vx-ask'); if (box) { box.hidden = true; box.innerHTML = ''; } mountPlayer(go); };
+      pane.querySelectorAll('.vx-list').forEach((x) => x.remove());
+      if (parts) {
+        const mins = (s) => `${Math.max(1, Math.round(s / 60))} min`;
+        const list = document.createElement('ol'); list.className = 'vx-list'; list.setAttribute('aria-label', 'The videos in this lesson');
+        list.innerHTML = parts.map((p, i) => `<li><button type="button" data-i="${i}"${i === pi ? ' aria-current="true"' : ''}><span class="vx-list-n">${i + 1}</span><span class="vx-list-t">${esc(p.title.replace(/^Part \d+: /, ''))}</span><span class="vx-list-m">${(vt[`${t.id}.${p.n}`] || 0) > 20 ? 'Started · ' : ''}${mins(p.est)}</span></button></li>`).join('');
+        list.querySelectorAll('button').forEach((b) => { b.onclick = () => { if (+b.dataset.i !== pi) toPart(+b.dataset.i, true); }; });
+        ($('#vx-ask') || host).after(list);
+      }
       lecture = vx.P.mountPlayer(host, {
-        topicId: t.id, title: t.title, video: vx.r.video, narrationBase: 'audio/vx/', audioBase: VX_MEDIA, initialT: vt[t.id] || 0, settings: set,
+        topicId: vid, title: parts ? `${t.title} · ${pi + 1} of ${parts.length}` : t.title, video: parts ? parts[pi].video : vx.r.video, narrationBase: 'audio/vx/', audioBase: VX_MEDIA, initialT: vt[vid] || 0, settings: set,
         /* the lecture's own pictures, drawn in as the idea is explained */
         picture: (cv, pic, sec) => EL.lec.ideaDraw(cv, pic.id, pic.i, sec),
         onProgress: (sec) => {
           EL.act.lecture(true); clearTimeout(actT); actT = setTimeout(() => EL.act.lecture(false), 3000);
-          vt[t.id] = Math.round(sec); EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, Math.round(sec));
+          vt[vid] = Math.round(sec); EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, Math.round(off + sec));
           if (Date.now() - saved > 15000) { saved = Date.now(); EL.rev.add(t.id); EL.save(); }
         },
-        onComplete: () => { vt[t.id] = 0; EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, 301); EL.save(); EL.rev.add(t.id); refreshSteps(t.id); if (tf) tf.open(); },
+        onComplete: () => { vt[vid] = 0; if (parts && pi < parts.length - 1) { toPart(pi + 1, true); return; } if (parts) vp[t.id] = 0; EL.P.w[t.id] = Math.max(EL.P.w[t.id] || 0, 301); EL.save(); EL.rev.add(t.id); refreshSteps(t.id); if (tf) tf.open(); },
         onSettings: (n) => { set = { ...set, ...n }; try { localStorage.setItem('el-vx', JSON.stringify(set)); } catch (e) {} },
         /* a "Your turn" question: the video stops and the checked question card opens under it */
         onAsk: (a) => {

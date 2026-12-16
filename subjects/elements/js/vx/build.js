@@ -238,7 +238,10 @@ export function buildVideo(EL, id) {
   const n = c => (c === 1 ? '' : 's');
   const outline = [`${t.k.length} key idea${n(t.k.length)}`, nFormulas && `${nFormulas} formula${n(nFormulas)} taken apart, part by part`, nEx && `${nEx} worked example${n(nEx)}, each with a pause to try it`, nAsk && `${nAsk} question${n(nAsk)} for you to answer, checked as you go`, solved.length && 'an exam question solved in full, with the reason for every step', nq && `${nq} quick-fire question${n(nq)}`, t.x && 'the usual trap', 'a summary'].filter(Boolean);
   const open = scenes[0] && scenes[0].chapter === 'Overview' ? scenes[0].beats : null;
-  if (open && open.length > 1) open[open.length - 1].do.push({text: 'In this video', tone: 'accent'}, {list: outline});
+  const avParts = AV ? AV.scenes.filter(x => x.part) : [];
+  if (open && open.length > 1) open[open.length - 1].do.push(...(avParts.length
+    ? [{text: `This lesson comes as ${avParts.length + 1} short videos: one for each idea, then practice and a summary. They are listed under the player.`, tone: 'accent'}]
+    : [{text: 'In this video', tone: 'accent'}, {list: outline}]));
   /* the written form of each sentence, with its maths, for reading it instead (js/vx/read.js): the lecture's own texts,
      matched to their spoken form. Not part of the narration's hash. */
   const shown = new Map(), seen = new Set(), norm = x => String(x).replace(/\s+/g, ' ').trim().toLowerCase();
@@ -262,5 +265,20 @@ export function buildVideo(EL, id) {
     const w = /^((?:First|Then|Next|So|Now|Finally), (?:that )?|So the answer is |Answer: )([\s\S]*?)\.?$/.exec(b.say || ''), x = w && maths.get(norm(w[2]));
     if (x) b.t = /^(So the answer is|Answer:)/.test(w[1]) ? `${w[1]}$${x}$.` : `${w[1].replace(/,? (that )?$/, '')} $${x}$`;
   }));
-  return {video: {scenes}, src};
+  /* a lesson in parts (its own script) is also cut into short videos, as a playlist: one per part (the opening goes
+     with the first), then the rest of the lesson (formulas taken apart, solved in full, Your turn, quick fire, the
+     summary) as the last. Each has its own narration file, <id>.<n>, cut from the lesson's one recording. */
+  let parts = null;
+  if (avParts.length) {
+    parts = [];
+    scenes.forEach(sc => {
+      const title = /^Part \d+: /.test(sc.chapter) ? sc.chapter : 'Practice and summary';
+      let cur = parts[parts.length - 1];
+      if (sc.chapter === 'Overview' || !cur || (cur.title && cur.title !== title)) parts.push(cur = {title: sc.chapter === 'Overview' ? null : title, scenes: []});
+      else if (!cur.title) cur.title = title;
+      cur.scenes.push(sc);
+    });
+    parts = parts.map((p, i) => ({n: i + 1, title: p.title || 'Introduction', video: {scenes: p.scenes}, est: Math.round(len(p.scenes))}));
+  }
+  return {video: {scenes}, src, parts};
 }

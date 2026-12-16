@@ -3,6 +3,7 @@
 //   node .elements-narration/vx.mjs <recordings dir> <out dir> [--stats | --cues]
 // --cues writes vcues.json: every sentence each video says, once, to record as <id>.v.flac (EL_EXTRA=v node render.mjs).
 // Each video's MP3 is cut from its own recording (voice am_fenrir since December 2026).
+// A lesson in parts (its own video script) is cut as one short video per part, <id>.<n>, as a playlist.
 // Writes <out>/<id>.mp3 (to the media repo, subjects/elements/audio/vx/) and subjects/elements/audio/vx/<id>.json
 // ({v, voice, speed, hash, total, beats: [{s, d, speech}]}, the Vertex narration format) for every lecture whose
 // recording is complete and current. Without recordings, --stats prints each video's estimated length.
@@ -46,8 +47,7 @@ const VOICE_FX = 'highpass=f=70,acompressor=threshold=0.1:ratio=2.5:attack=5:rel
 const AUDIO_V = 3;   // the timings and MP3 format: a video made before is made again
 for (const id of Object.keys(LEC.all).sort()) {
   const r = buildVideo(EL, id); if (!r) { rows.push([id, 'not composed']); continue; }
-  const { video, src } = r, beats = video.scenes.flatMap((s) => s.beats);
-  const estT = compileVideo(video, null).total;
+  const beats = r.video.scenes.flatMap((s) => s.beats), estT = compileVideo(r.video, null).total;
   /* every sentence the video says, once: recorded together as <id>.v.flac (EL_EXTRA=v node render.mjs) */
   const want = [...new Set(beats.map((b) => b.say).filter((w) => typeof w === 'string' && w.trim()))];
   vcues[id] = { sig: fnv(want.join('\n')), beats: want };
@@ -56,6 +56,10 @@ for (const id of Object.keys(LEC.all).sort()) {
   const extra = (k, C) => { const J = `${recDir}/${id}.${k}.json`, M = `${recDir}/${id}.${k}.flac`; if (!C[id] || !existsSync(J) || !existsSync(M)) return null; const j = JSON.parse(readFileSync(J, 'utf8')); return j.sig === C[id].sig ? { M, at: new Map(C[id].beats.map((w, n) => [w, j.b[n]])) } : null; };
   const Y = extra('v', VC), ready = Y && want.every((w) => Y.at.has(w));
   if (!ready) { rows.push([id, Math.round(estT), 'no recording']); skipped++; continue; }
+  /* a lesson in parts is cut as its short videos (<id>.<n>), all from the lesson's one recording */
+  const lid = id;
+  for (const [vid, video] of r.parts ? r.parts.map((p) => [`${id}.${p.n}`, p.video]) : [[id, r.video]]) {
+  const beats = video.scenes.flatMap((s) => s.beats), estT = compileVideo(video, null).total, id = vid;
   const hash = await narrationHash(video, VOICE);
   /* timings as Vertex's narrate.py makes them: speech = audio + GAP, d = max(speech, min) + try */
   let s = 0; const tb = [], parts = [];
@@ -83,8 +87,9 @@ for (const id of Object.keys(LEC.all).sort()) {
   execFileSync('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', String(RATE), '-ac', '1', '-i', 'pipe:0', '-map_metadata', '-1',
     '-af', VOICE_FX, '-ac', '1', '-ar', '16000', '-c:a', 'libmp3lame', '-abr', '1', '-b:a', '24k', `${outDir}/${id}.tmp.mp3`], { input: Buffer.from(track.buffer, track.byteOffset, track.byteLength), maxBuffer: 1 << 30 });
   renameSync(`${outDir}/${id}.tmp.mp3`, `${outDir}/${id}.mp3`);
-  writeFileSync(json, JSON.stringify({ v: 1, a: AUDIO_V, voice: VOICE, speed: JSON.parse(readFileSync(`${recDir}/${id}.v.json`, 'utf8')).speed, hash, total, beats: tb }) + '\n');
+  writeFileSync(json, JSON.stringify({ v: 1, a: AUDIO_V, voice: VOICE, speed: JSON.parse(readFileSync(`${recDir}/${lid}.v.json`, 'utf8')).speed, hash, total, beats: tb }) + '\n');
   made++;
+  }
 }
 if (CUES) { writeFileSync(fileURLToPath(new URL('vcues.json', import.meta.url)), JSON.stringify(vcues)); const w = Object.values(vcues).reduce((a, c) => a + c.beats.join(' ').split(/\s+/).length, 0); console.log(`${Object.keys(vcues).length} videos, ${w} words to record`); }
 else if (STATS) { const n = rows.filter((r) => typeof r[2] === 'number'); console.log(rows.map((r) => r.join(' ')).join('\n')); console.log('recorded videos:', n.length, 'mean real s', Math.round(n.reduce((a, r) => a + r[2], 0) / (n.length || 1)), 'mean est s', Math.round(n.reduce((a, r) => a + r[1], 0) / (n.length || 1))); }
