@@ -56,7 +56,7 @@ const SITES = {
   economics: { src: ['subjects/economics'], some: true, on: () => find(text('subjects/economics/catalog.js'), /"id":(\d{4}),"title"/g), linked: () => linked('economics', /^l(\d{4})/g) },
   history: { src: ['subjects/history.js', 'subjects/history-content.js'], some: true, on: () => find(text('subjects/history.js'), /^ {2}'?([\w-]+)'?: \[/gm), linked: () => linked('history', /^history-quiz\/([\w-]+)/g) },
   english: { src: ['subjects/english-language.html', 'subjects/english'], some: true, on: () => find(files('subjects/english').map(text).join('\n') + text('subjects/english-language.html'), /["']([a-z][\w-]*)["']/g),
-    linked: () => uniq([...pages('english').map((p) => p.task).filter(Boolean), ...pages('english').flatMap((p) => find(p.notes, /skill=([\w-]+)/g)), ...hashes('english')]) },
+    linked: () => uniq([...pages('english').map((p) => p.task).filter(Boolean), ...pages('english').flatMap((p) => find(p.notes, /skill=([\w-]+)/g)), ...hashes('english').map((h) => h.replace(/^l\//, ''))]) },
   literature: { src: ['english-study-desk'], some: true, on: () => find(files('english-study-desk').map(text).join('\n'), /["']?\b([a-z][\w-]*)\b["']?(?=["':,])/g), linked: () => linked('literature', /\/([\w-]+)$/g) },
 };
 const name = { mandarin: 'the Xinyu site', chinese2: 'the Xinyu site', chinese1: 'the Xinyu site' };

@@ -514,3 +514,10 @@ body.rv-printing .pg { display: none !important; }
   .pr-pop, .ps-slot.is-flash .ps-sess { animation: none; }
   .ps-switch::before, .ps-switch i { transition: none; }
 }
+/* a session's checklist (planner-go.js `todo`): what to do, ticked as you go */
+.pg-do { margin: .15rem 0 0; padding: 0; list-style: none; display: grid; gap: .2rem; font-size: .84rem; line-height: 1.35; }
+.pg-do label { display: flex; gap: .45rem; align-items: flex-start; cursor: pointer; }
+.pg-do input { margin-top: .15rem; accent-color: var(--leaf); flex: none; }
+.pg-do input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+.pg-do label { font-weight: 500; color: var(--ink); }
+.pg-do input[type="checkbox"] { appearance: auto; -webkit-appearance: checkbox; width: 1rem; height: 1rem; min-width: 0; min-height: 0; margin: .12rem 0 0; padding: 0; border: 0; background: none; box-shadow: none; }

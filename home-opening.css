@@ -226,3 +226,8 @@
 @media (prefers-reduced-motion: reduce) {
   .fresh-home .festive-lights i { animation: none; }
 }
+/* the GIS Points button grows with the number, so a big balance never runs over "GIS Points" (smaller type on phones) */
+.fresh-home .home-points { width: auto; min-width: min(100%, 22rem); max-width: 100%; grid-template-columns: auto auto minmax(0, 1fr) auto; }
+.fresh-home .home-points-label { white-space: nowrap; }
+.fresh-home .home-points strong { justify-self: end; white-space: nowrap; font-size: clamp(1rem, 4.2vw, 1.3rem); }
+@media (max-width: 360px) { .fresh-home .home-points-label small, .fresh-home .home-points-arrow { display: none; } .fresh-home .home-points { gap: .5rem; } }

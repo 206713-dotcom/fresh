@@ -196,6 +196,8 @@
     if (x.k === 'own') return x.p || 'My own session';
     if (x.k === 'paper') return `${x.p}: past paper`;
     if (x.k === 'review') return 'Review your stuck and nearly topics';
+    const own = x.k === 'topic' && window.FreshGo && window.FreshGo.title ? window.FreshGo.title(x) : '';   // "Revise The Cockroach"
+    if (own) return own;
     const n = x.t.map(topicName);
     return (x.k === 'more' ? 'Exam questions: ' : '') + (n.length > 2 ? `${n.slice(0, 2).join(' · ')} +${n.length - 2} more` : n.join(' · '));
   }
@@ -206,6 +208,8 @@
     if (x.k === 'more') return 'Exam-style questions on this topic, marked with the mark scheme. Rewrite anything you got wrong.';
     return 'Read your notes, make flashcards or a mind map, then try 5 to 10 exam questions without notes.';
   }
+  // a subject's own mock of a paper on Fresh, where planner-links.js names one (`papers`)
+  const mockOf = (x) => { const L = (window.FRESH_PLANNER_LINKS || {})[x.s]; return (L && L.papers && L.papers[x.p]) || ''; };
   const pastPapers = (s) => s.cam ? `https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-${s.cam}/past-papers/` : '';
   // clock times: each session's time slot (planner-slots.js). Without that file: the day's start time, then one
   // session after another with a break between.
@@ -221,10 +225,10 @@
     return `<li class="rv-s${x.done ? ' is-done' : ''}${late ? ' is-late' : ''}" style="--hue:${s.hue}">
       <label class="rv-tick"><input type="checkbox" data-sdone="${x.id}"${x.done ? ' checked' : ''}><span class="visually-hidden">Done: ${esc(label(x))}</span></label>
       <div class="rv-s-main"><span class="rv-s-sub">${at != null ? `<time>${clock(at)}</time> · ` : ''}${esc(s.name)}${late ? ' · missed' : ''}${x.pin && x.k !== 'own' ? ' · moved' : ''}</span><b>${esc(label(x))}</b>
-        ${(x.k === 'topic' || x.k === 'more') && leftOut(x.t).length ? `<small class="rv-left">Leave out: ${esc(leftOut(x.t).join(', '))}</small>` : ''}
+        ${(x.k === 'topic' || x.k === 'more') && !(window.FreshGo && window.FreshGo.title && window.FreshGo.title(x)) && leftOut(x.t).length ? `<small class="rv-left">Leave out: ${esc(leftOut(x.t).join(', '))}</small>` : ''}
         ${opts.full && hint(x) ? `<small>${esc(hint(x))}</small>` : ''}
         ${x.done && (x.k === 'topic' || x.k === 'more') ? `<span class="rv-rate" role="group" aria-label="How did it go?">${[[3, 'Got it'], [2, 'Nearly'], [1, 'Still stuck']].map(([v, l]) => `<button type="button" class="rv-r${v}${x.r === v ? ' is-on' : ''}" data-rate="${x.id}|${v}" aria-pressed="${x.r === v}">${l}</button>`).join('')}</span>` : ''}
-        ${go}<span class="rv-links">${!go && x.s !== 'other' && s.url ? `<a href="${esc(s.url)}">Revise on Fresh</a>` : ''}${pastPapers(s) && (x.k === 'paper' || opts.full) ? `<a href="${pastPapers(s)}" target="_blank" rel="noopener">Past papers</a>` : ''}</span>
+        ${go}<span class="rv-links">${!go && x.s !== 'other' && s.url ? `<a href="${esc(s.url)}">Revise on Fresh</a>` : ''}${x.k === 'paper' && mockOf(x) ? `<a href="${esc(mockOf(x))}" target="_blank" rel="noopener">Mock paper on Fresh</a>` : ''}${pastPapers(s) && (x.k === 'paper' || opts.full) ? `<a href="${pastPapers(s)}" target="_blank" rel="noopener">Past papers</a>` : ''}</span>
       </div>
       <details class="rv-edit"><summary aria-label="Change this session">⋯</summary><div class="rv-edit-box">
         <label>Move to<input type="date" data-move="${x.id}" value="${x.d}" min="${t}"></label>

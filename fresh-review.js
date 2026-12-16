@@ -3,7 +3,8 @@
 // on a site, and nothing is sent anywhere. Used by the Dashboard (dashboard.js).
 //
 //   FreshReview.mistakes()  [{ sub, text, topic, at (ms or 0), href }]   questions still wrong
-//   FreshReview.cards()     [{ sub, due, week, total, href, pre }]        flashcard decks: due now, due in 7 days, all
+//   FreshReview.cards()     [{ sub, due, week, total, href, pre, label }] flashcard decks: due now, due in 7 days, all
+//                            label: which deck, where a subject has more than one
 //                            pre: [key, value] to save before opening href, where a site reads its deck from storage
 // sub is the homepage's subject id (fresh-progress.js). A site that keeps no record adds nothing.
 // When a site changes how it saves these, change its reader here (and the Planner if its keys change: AGENTS.md).
@@ -44,13 +45,13 @@
 
   // ---------- questions still wrong ----------
   const M = [
-    // Elements: the "My mistakes" set; a full-marks answer takes a question out
+    // Elements: the "My mistakes" set (a full-marks answer takes a question out), opened as the site's own list
     () => {
       const set = arr(read('el-sets')).find(s => s && s.id === 'mistakes');
       return arr(set && set.items).map(it => {
         const lesson = it.k === 'bank' ? String(it.q || '').split(':')[0] : it.t;
         const topic = topicName('maths', lesson) || topicName('addmaths', lesson) || pretty(lesson);
-        return { sub: 'mathematics', text: '', topic, at: 0, href: `subjects/elements/#t/${lesson}/practise` };
+        return { sub: 'mathematics', text: '', topic, at: 0, href: 'subjects/elements/#plan/sets/mistakes' };
       });
     },
     // Physics: wrong and partly right answers, with the question; three right answers in a row fix one
@@ -72,13 +73,13 @@
       return { sub: 'biology', text: '', topic: t ? topicName('biology', 't' + t) : '', at: +m.last || 0, href: 'subjects/biology/index.html#mistakes' };
     }),
     // Computer Science guided practice: answers under 60% waiting to come back
-    () => arr(obj(read('fresh:igcse-cs:guided:v1')).redo).map(r => ({ sub: 'computer-science', text: '', topic: pretty(String(r.id || '').split(':')[1]), at: 0, href: 'subjects/igcse-cs/#/guided' })),
+    () => arr(obj(read('fresh:igcse-cs:guided:v1')).redo).map(r => { const t = String(r.id || '').split(':')[1] || ''; return { sub: 'computer-science', text: '', topic: /^\d+$/.test(t) ? `Topic ${t}` : pretty(t), at: 0, href: 'subjects/igcse-cs/#/guided' }; }),
     // English: the Mistake notebook (notes the student keeps)
     () => arr(read('fresh-english-0500:mistakes')).filter(m => m && !m.resolved).map(m => ({ sub: 'first-language-english', text: plain(m.excerpt || m.next || m.feedback), topic: m.skill || '', at: 0, href: 'subjects/english-language.html#notebook' })),
     // Literature: every multiple-choice question still wrong (english-study-desk/mistakes.js)
-    () => Object.values(obj(read('english-study-desk:mistakes'))).filter(m => m && m.q).map(m => ({ sub: 'literature-in-english', text: plain(m.q), topic: m.where || '', at: +m.at || 0, href: 'english-study-desk/index.html#mistakes' })),
+    () => Object.values(obj(read('english-study-desk:mistakes'))).filter(m => m && m.q && Array.isArray(m.options)).map(m => ({ sub: 'literature-in-english', text: plain(m.q), topic: m.where || '', at: +m.at || 0, href: 'english-study-desk/index.html#mistakes' })),
     // History: quiz questions still wrong (a right answer deletes one)
-    () => Object.values(obj(obj(read('fresh.history.0470.v1')).quizMistakes)).map(m => ({ sub: 'history', text: plain(m && m.question), topic: '', at: 0, href: 'subjects/history.html#history-quiz/missed' })),
+    () => Object.values(obj(obj(read('fresh.history.0470.v1')).quizMistakes)).map(m => ({ sub: 'history', text: plain(m && m.question), topic: pretty(m && m.id), at: 0, href: 'subjects/history.html#history-quiz/missed' })),
     // Design & Technology: multiple choice questions whose last answer was wrong
     () => Object.entries(obj(read('dt.mcq'))).filter(([, r]) => r && r.lastOk === false).map(([id, r]) => ({ sub: 'design-and-technology', text: '', topic: topicName('dt', id) || '', at: +r.last || 0, href: 'subjects/design-and-technology/index.html#practise/mcq/mistakes' })),
     // Music: the latest try at a question was short of full marks
@@ -90,11 +91,23 @@
     // Economics: the revision lab's mistakes (a right answer deletes one)
     () => Object.values(obj(read('ecbiz-revision-mistakes'))).map(m => ({ sub: 'economics', text: plain(m && m.text), topic: '', at: 0, href: `subjects/economics/index.html${m && /^#/.test(m.href) ? m.href : '#tool/revision-mistakes'}` })),
     // Business: questions missed until answered right on two different days
-    () => Object.values(obj(read('ecbiz_mcq_wrong'))).filter(Boolean).map(m => ({ sub: 'business', text: '', topic: '', at: +m.missedAt || 0, href: 'subjects/business/learn/index.html#tool/drill/wrong' })),
-    // SAT: the last answer was wrong
-    () => Object.entries(obj(read('fresh-sat-attempts-v1'))).filter(([, a]) => a && a.last === 'w').map(([id]) => ({ sub: 'sat', text: '', topic: pretty(id.replace(/-\d+$/, '')), at: 0, href: 'subjects/sat/' })),
+    // (an older save is an array of ids), and the Boss battle's review list; the section is read from the id as the site does
+    () => {
+      const SEC = ['', 'Understanding business activity', 'People in business', 'Marketing', 'Operations management', 'Financial information and decisions', 'External influences on business activity'];
+      const sec = id => SEC[+((/^\s*([1-6])(?:\.|\s|$)/.exec(id) || /(?:^|_)U([1-6])(?:_|$)/i.exec(id) || /(?:^|_)S(?:EC(?:TION)?)?([1-6])(?:_|$)/i.exec(id) || [])[1] || 0)] || '';
+      const w = read('ecbiz_mcq_wrong'), W = Array.isArray(w) ? Object.fromEntries(w.filter(x => typeof x === 'string').map(id => [id, {}])) : obj(w), Rv = obj(read('ecbiz_mcq_review'));
+      const out = Object.entries(W).filter(([, m]) => m).map(([id, m]) => ({ sub: 'business', text: '', topic: sec(id), at: +m.missedAt || 0, href: 'subjects/business/learn/index.html#tool/drill/wrong' }));
+      Object.entries(Rv).forEach(([id, m]) => { if (m && typeof m === 'object' && !W[id]) out.push({ sub: 'business', text: plain(m.question), topic: SEC[+m.unit] || sec(id), at: +m.missedAt || 0, href: 'subjects/business/learn/index.html#tool/review' }); });
+      return out;
+    },
+    // SAT: the last answer was wrong (older answers kept only as "tried" in the progress record count too, as on the site)
+    () => {
+      const a = obj(read('fresh-sat-attempts-v1')), p = obj(read('fresh-sat-progress-v2'));
+      return [...new Set([...Object.keys(a), ...Object.keys(p)])].filter(id => (a[id] ? a[id].last === 'w' : p[id] === 'tried'))
+        .map(id => ({ sub: 'sat', text: '', topic: pretty(id.replace(/-\d+$/, '')), at: 0, href: 'subjects/sat/#dashboard' }));
+    },
     // GCSE PE: the review list
-    () => arr(read('fresh:pe:aqa:missed')).map(k => ({ sub: 'gcse-pe', text: '', topic: pretty(String(k).split('|')[0]), at: 0, href: 'subjects/physical-education/index.html#/review' })),
+    () => arr(read('fresh:pe:aqa:missed')).map(k => String(k).split('|')[0]).map(id => ({ sub: 'gcse-pe', text: '', topic: topicName('pe', id) || pretty(id), at: 0, href: 'subjects/physical-education/index.html#/review' })),
     // Beyond: the last answer was wrong
     () => {
       const out = [];
@@ -126,10 +139,10 @@
 
   // ---------- flashcards that are due ----------
   // a deck from a map of cards; due(card) gives its due time in ms (or null for a card with none)
-  const deck = (sub, cards, due, href, pre) => {
+  const deck = (sub, cards, due, href, pre, label) => {
     const t = now(); let n = 0, w = 0, total = 0;
     cards.forEach(c => { const d = due(c); if (d == null) return; total++; if (d <= t) n++; else if (d <= t + 7 * DAY) w++; });
-    return total ? { sub, due: n, week: w, total, href, pre } : null;
+    return total ? { sub, due: n, week: w, total, href, pre, label } : null;
   };
   const C = [
     // Elements (fresh-revise.js): the lesson with most cards due opens
@@ -144,10 +157,14 @@
     () => deck('biology', Object.values(obj(obj(read('fresh-biology-v1')).reviews)), v => (v ? +v.due : null), 'subjects/biology/index.html#flashcards', ['bio.fcstart', JSON.stringify('due')]),
     () => deck('coordinated-science', Object.entries(obj(read('fresh:coordsci:rev'))).filter(([k]) => k !== '_p').map(([, v]) => v), v => (Array.isArray(v) ? +v[1] : null), 'subjects/coordinated-science/index.html#/revise'),
     () => deck('computer-science', Object.entries(obj(read('fresh:igcse-cs:rev'))).filter(([k]) => k !== '_p').map(([, v]) => v), v => (Array.isArray(v) ? +v[1] : null), 'subjects/igcse-cs/#/revise'),
-    () => deck('economics', Object.values(obj(read('econ.cards'))), v => (v ? +v.due : null), 'subjects/economics/index.html#tool/flashcard-review'),
+    // Economics has two: the site's flashcards (#flashcards) and the revision lab's review (#tool/flashcard-review)
+    () => deck('economics', Object.values(obj(read('econ.cards'))), v => (v ? +v.due : null), 'subjects/economics/index.html#flashcards', null, 'Flashcards'),
+    () => deck('economics', Object.values(obj(read('ecbiz-revision-flashcard-review'))), v => (v && v.due != null ? +v.due : null), 'subjects/economics/index.html#tool/flashcard-review', null, 'Revision lab'),
     () => deck('business', Object.values(obj(read('biz.cards'))), v => (v ? +v.due : null), 'subjects/business/learn/index.html#flashcards'),
     () => deck('design-and-technology', Object.values(obj(read('dt.cards'))), v => (v ? +v.due : null), 'subjects/design-and-technology/index.html#revise/cards'),
     () => deck('history', Object.values(obj(obj(read('fresh.history.0470.v1')).flashcardRatings)), v => (v ? +v.due : null), 'subjects/history.html#history-flashcards/due'),
+    // Literature (subjects/fresh-cards.js, storeKey lit-cards): cards rated at least once, due in ms
+    () => deck('literature-in-english', Object.values(obj(read('lit-cards'))), v => (v ? +v.due : null), 'english-study-desk/index.html#cards'),
     () => deck('chinese', Object.values(obj(read('xy.cards'))), v => (v ? +v.due : null), 'subjects/mandarin/index.html#flashcards'),
   ];
   function cards() {
@@ -159,7 +176,10 @@
   // ---------- Elements' "Welcome back" questions due today (a spaced question per lesson studied) ----------
   function welcomeBack() {
     const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
-    return Object.values(obj(read('el-back'))).filter(o => o && +o.done < +o.need && (!o.due || dayMs(o.due) <= t)).length;
+    // as EL.back.due() does: every studied lesson (el-rev) without a question yet starts one at its review date
+    const BK = Object.assign({}, obj(read('el-back')));
+    Object.entries(obj(read('el-rev'))).forEach(([id, r]) => { if (!BK[id] && r) BK[id] = { need: 2, done: 0, due: r.due }; });
+    return Object.values(BK).filter(o => o && +o.done < +o.need && (!o.due || dayMs(o.due) <= t)).length;
   }
 
   window.FreshReview = { mistakes, cards, welcomeBack };

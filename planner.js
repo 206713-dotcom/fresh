@@ -8,7 +8,7 @@
      { subject: 'Biology Paper 4', date: 'YYYY-MM-DD', time: '09:00', year: 'Y11' }  (time and year are optional) */
   const SCHOOL_EXAMS = [];
 
-  const SUBJECTS = ['Mathematics', 'English Language', 'English Literature', 'Biology', 'Chemistry', 'Physics', 'Computer Science', 'Design & Technology', 'Geography', 'History', 'Sociology', 'Economics', 'Business Studies', 'Digital SAT', 'Python', 'Other'];
+  const SUBJECTS = ['Mathematics', 'English Language', 'English Literature', 'Biology', 'Chemistry', 'Physics', 'Computer Science', 'Design & Technology', 'Geography', 'History', 'Sociology', 'Economics', 'Business Studies', 'Additional Mathematics', 'Co-ordinated Sciences', 'Physical Education', 'Music', 'Mandarin Chinese', 'Chinese as a Second Language', 'First Language Chinese', 'IELTS', 'Digital SAT', 'Python', 'Other'];
   const KEY = 'fresh:planner';
 
   /* ---------- pure helpers (tested in tests/planner.test.mjs) ---------- */

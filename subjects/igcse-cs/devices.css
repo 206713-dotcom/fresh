@@ -190,3 +190,6 @@
   .cs-table :is(th, td) { padding: .45rem .55rem; }
   .cs-flowchart { gap: 1.25rem .6rem; }
 }
+
+/* long addresses and code words in the notes wrap instead of pushing the page wider than a phone */
+.learn .notes :is(h2, h3, h4, p, li, td) { overflow-wrap: anywhere; }

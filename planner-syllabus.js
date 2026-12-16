@@ -20,7 +20,12 @@
     maths: { groups: [[0, 'Number'], [8, 'Algebra and graphs'], [20, 'Coordinate geometry'], [21, 'Geometry'], [25, 'Mensuration'], [27, 'Trigonometry'], [31, 'Transformations and vectors'], [33, 'Probability'], [35, 'Statistics']] },
     addmaths: { off: [10, 13, 16] },
     english: { groups: [[0, 'Paper 1: reading'], [4, 'Paper 2: writing']] },
-    literature: { groups: [[0, 'Poetry'], [2, 'Prose'], [4, 'Drama'], [6, 'Skills']], off: [4, 5, 7], papersOff: [1] },
+    // Literature: each set poem (Volume 1) and each Hullabaloo chapter is a part, so a student can leave out the ones not
+    // studied yet; the Planner's sessions then go round only those left in (planner-links.js `part`, planner-go.js)
+    literature: { groups: [[0, 'Poetry'], [2, 'Prose'], [4, 'Drama'], [6, 'Skills']], off: [4, 5, 7], papersOff: [1], subs: {
+      0: ['Song: Love Armed', 'A Different History', 'The Chimney-Sweeper', 'Where I Come From', 'Report to Wordsworth', 'Lament', 'The Cockroach', 'Follower', 'Storyteller', 'Before the Sun', 'A Married State', 'from An Essay on Man', 'Carpet-weavers, Morocco', 'Sonnet 18', 'Hunting Snake'],
+      2: Array.from({ length: 25 }, (_, i) => `Chapter ${i + 1}`),
+    } },
     biology: { groups: [[21, PRACTICAL]], off: ['3.2', '15.2', '15.3', '15.4', 16, 17], subs: {
       0: ['Characteristics of living organisms', 'Classification and binomial names', 'Dichotomous keys', 'Features of the kingdoms, vertebrates and arthropods', 'Viruses'],
       1: ['Animal, plant and bacterial cells', 'Specialised cells', 'Tissues, organs and organ systems', 'Size of specimens and magnification'],

@@ -176,3 +176,46 @@ test('a link can set the pane its page opens on, and old links are forgotten', (
   P.put('fresh:revision', { plan: [] }); P.go.check();
   assert.deepEqual(JSON.parse(P.store.get('fresh:planner-go')).trips, {});
 });
+
+test('Literature sessions go through the poems and chapters in order, whatever the student has finished', () => {
+  const plan = [0, 1, 2].map((k) => session(`s${k}`, 'literature', ['literature:0'], { d: `2026-12-0${k + 1}` }))
+    .concat([0, 1].map((k) => session(`h${k}`, 'literature', ['literature:2'], { d: `2026-12-0${k + 1}` })));
+  for (const P of [page(plan), page(plan, { 'lit-course': { done: { 'v1-6': 1, 'hbc-4': 1 } } })]) {
+    assert.match(P.go.html(plan[0]), /<i>Song: Love Armed<\/i>/);
+    assert.match(P.go.html(plan[1]), /<i>A Different History<\/i>/);
+    assert.match(P.go.html(plan[2]), /<i>The Chimney-Sweeper<\/i>/);
+    assert.match(P.go.html(plan[3]), /l\/hbc-1"/); assert.match(P.go.html(plan[3]), /l\/hbc-3"/); assert.doesNotMatch(P.go.html(plan[3]), /l\/hbc-4"/);
+    assert.match(P.go.html(plan[4]), /l\/hbc-4"/); assert.match(P.go.html(plan[4]), /l\/hbc-6"/);
+    assert.doesNotMatch(P.go.html(plan[0]), /From what you have finished/);
+  }
+});
+
+test('English sessions carry a checklist of what to do, ticked on the Planner and kept per session', () => {
+  const plan = [0, 1].map((k) => session(`e${k}`, 'english', ['english:1'], { d: `2026-12-0${k + 1}` }));
+  const P = page(plan, { 'fresh:plan-steps': { 'e0|english:1': [0, 3] } });
+  const one = P.go.html(plan[0]);
+  assert.match(one, /<i>Q2\(a\): Summary<\/i>/);
+  assert.match(one, /class="pg-do"/);
+  assert.match(one, /data-step="e0\|english:1\|0" checked/);
+  assert.match(one, /Write a full summary on the Practice Desk, timed: 20 minutes/);
+  assert.doesNotMatch(one, /data-step="e0\|english:1\|1" checked/);
+  // the next session takes the next lesson, with its own list
+  assert.match(P.go.html(plan[1]), /<i>Q2\(b\): Writer’s attitude<\/i>.*Practise on the Practice Desk, timed: 7 minutes/s);
+  // the paper sessions open the site's own mocks
+  assert.ok(P.links.english.papers['Paper 1 (reading)'].endsWith('#paper-mocks'));
+});
+
+test('Literature sessions say what to do, and skip the poems and chapters left out of the topic checklist', () => {
+  const plan = [0, 1].map((k) => session(`s${k}`, 'literature', ['literature:0'], { d: `2026-12-0${k + 1}` }))
+    .concat([session('h0', 'literature', ['literature:2'])]);
+  // only The Cockroach (6) and Follower (7) left in; chapters 1 to 3 left out
+  const out = Object.fromEntries([...Array.from({ length: 15 }, (_, n) => n).filter((n) => n !== 6 && n !== 7).map((n) => `literature:0.${n}`), 'literature:2.0', 'literature:2.1', 'literature:2.2'].map((id) => [id, 4]));
+  const P = page(plan);
+  P.put('fresh:revision', { plan, topics: { literature: out } });
+  assert.equal(P.go.title(plan[0]), 'Revise The Cockroach');
+  assert.equal(P.go.title(plan[1]), 'Revise Follower');
+  assert.equal(P.go.title(plan[2]), 'Revise Hullabaloo chapters 4 to 6');
+  // finishing a poem on the site does not change the order
+  P.put('lit-course', { done: { 'v1-7': 1 } });
+  assert.equal(P.go.title(plan[0]), 'Revise The Cockroach');
+});

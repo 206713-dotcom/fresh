@@ -46,13 +46,51 @@
     14: [el('am-diff', 'Differentiation'), el('am-diffapp', 'Applications')],
   });
 
-  /* ---------- English Language: a task on the Practice Desk, marked as reviewed or handed in ---------- */
+  /* ---------- English Language: an Exam technique lesson for one question part, then that task on the Practice Desk ----------
+     Each session of a topic takes its next lesson in turn (`each`). It ticks when that topic's lesson is passed (Check yourself,
+     3 of 4, saved in fresh-english-0500:technique) after the link was opened, or a Practice Desk task is reviewed or handed in. */
   const EN = 'subjects/english-language.html?from=planner', enKey = 'fresh-english-0500:';
-  const en = (task, notes) => Object.assign(pg('', notes ? EN + notes : '', `${EN}&task=${task}#practice`), { task });
+  const TQ = 'subjects/english/technique.html?from=planner#l/';
+  // a lesson, its Practice Desk task, and the session's checklist (`todo`, ticked on the Planner: planner-go.js)
+  const tq = (lid, name, task, todo) => Object.assign(pg(name, TQ + lid, task ? `${EN}&task=${task}#practice` : ''), { task: task || '', lid, todo });
   const english = {
-    topics: { 0: [en('comprehension', '#topic-1')], 1: [en('summary', '#topic-3')], 2: [en('language', '#topic-2')], 3: [en('extended')], 4: [en('directed', '&skill=directed#workshop')], 5: [en('evaluation', '&skill=evaluate-survey#workshop')], 6: [en('descriptive', '&skill=descriptive#workshop')], 7: [en('narrative', '&skill=narrative-choice#workshop')], 8: [Object.assign(pg('', `${EN}#notebook`, null), { task: '' })] },
-    need: 1, unit: 'task reviewed', whole: true, quiet: [8],   // the notebook saves no task
-    count: (pages) => pages.filter((x) => { try { return localStorage.getItem(`${enKey}review:${x.task}`) === '1' || num(obj(J(`${enKey}submitted:${x.task}`)).submittedAt) > 0; } catch { return false; } }).length,
+    topics: {
+      0: Object.assign([
+        tq('p1-overview', 'Paper 1 at a glance', 'comprehension', ['Read Paper 1 at a glance: the four questions, which text each uses, the time plan', 'Write your own 2-hour plan on a card and keep it for the mock', 'Do the lesson’s Check yourself (3 of 4 ticks this session)', 'Practise Q1 on the Practice Desk, timed: 25 minutes']),
+        tq('p1-q1-retrieve', 'Q1: Give and Identify', 'comprehension', ['Read the Give and Identify lesson: method and model answer', 'Do Your turn: one point per mark, as short as it can be', 'Do the Check yourself (3 of 4 ticks this session)', 'Practise Q1’s short parts on the Practice Desk, timed: about 1 minute a mark']),
+        tq('p1-q1-ownwords', 'Q1: In your own words', 'comprehension', ['Read the In your own words lesson', 'Do Your turn: change every key word, keep the meaning exact', 'Do the Check yourself (3 of 4 ticks this session)', 'Practise Q1 on the Practice Desk, timed: 1 to 2 minutes a mark']),
+        tq('p1-q1-explain', 'Q1: Explain and suggest', 'comprehension', ['Read the Explain and suggest lesson: point, detail, explanation', 'Do Your turn: one developed point for each mark pair', 'Do the Check yourself (3 of 4 ticks this session)', 'Practise Q1 on the Practice Desk, timed: 25 minutes for the whole question'])], { each: true }),
+      1: Object.assign([
+        tq('p1-q2a-summary', 'Q2(a): Summary', 'summary', ['Read the Q2(a) Summary lesson: select, group, own words', 'Do Your turn, then count your words', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full summary on the Practice Desk, timed: 20 minutes, 120 words or fewer']),
+        tq('p1-q2b-attitude', 'Q2(b): Writer’s attitude', 'summary', ['Read the Q2(b) Writer’s attitude lesson', 'Do Your turn: name the attitude precisely, then prove it', 'Do the Check yourself (3 of 4 ticks this session)', 'Practise on the Practice Desk, timed: 7 minutes'])], { each: true }),
+      2: Object.assign([
+        tq('p1-q3abc-short', 'Q3(a)–(c): Short language questions', 'language', ['Read the Q3(a)–(c) lesson', 'Do Your turn: one precise meaning for each word, in context', 'Do the Check yourself (3 of 4 ticks this session)', 'Practise on the Practice Desk, timed: 15 minutes']),
+        tq('p1-q3d-effects', 'Q3(d): Writer’s effects', 'language', ['Read the Q3(d) Writer’s effects lesson: meaning, then effect', 'Do Your turn: three choices, each explained in context', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full Q3(d) on the Practice Desk, timed: 20 minutes, about 200–250 words'])], { each: true }),
+      3: [tq('p1-q4-extended', 'Q4: Extended response', 'extended', ['Read the Q4 Extended response lesson: every bullet, in the right voice', 'Plan Your turn in 5 minutes: one line for each bullet, with details from the text', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full Q4 on the Practice Desk, timed: 35 minutes, about 250–300 words'])],
+      4: Object.assign([
+        tq('p2-overview', 'Paper 2 at a glance', 'directed', ['Read Paper 2 at a glance: Q1(a), Q1(b), the composition, the time plan', 'Write your own 2-hour plan on a card and keep it for the mock', 'Do the Check yourself (3 of 4 ticks this session)', 'Plan a directed writing answer on the Practice Desk: 10 minutes']),
+        tq('p2-q1b-letter-speech', 'Q1(b): Letters and speeches', 'directed', ['Read the Letters and speeches lesson: audience, purpose, register', 'Do Your turn: an opening for each form', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full Q1(b) on the Practice Desk, timed: 45 minutes, about 250–350 words']),
+        tq('p2-q1b-article-report', 'Q1(b): Articles and reports', 'directed', ['Read the Articles and reports lesson: headline, sections, recommendations', 'Do Your turn', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full Q1(b) on the Practice Desk, timed: 45 minutes, about 250–350 words'])], { each: true }),
+      5: Object.assign([
+        tq('p2-q1a', 'Q1(a): The reading question', 'evaluation', ['Read the Q1(a) lesson: answer exactly what is asked, briefly', 'Do Your turn', 'Do the Check yourself (3 of 4 ticks this session)', 'Practise on the Practice Desk, timed: 10 minutes']),
+        tq('p2-q1b-evaluate', 'Q1(b): Evaluating ideas', 'evaluation', ['Read the Evaluating ideas lesson: weigh both texts, then decide', 'Do Your turn: a plan that takes ideas from both texts', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full evaluation on the Practice Desk, timed: 45 minutes'])], { each: true }),
+      6: Object.assign([
+        tq('p2-descriptive', 'Descriptive composition', 'descriptive', ['Read the Descriptive composition lesson: describe, don’t tell a story', 'Plan Your turn in 5 minutes: viewpoint, moment, a shape', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full description on the Practice Desk, timed: 1 hour, about 350–450 words']),
+        tq('p2-descriptive-craft', 'Building a description', 'descriptive', ['Read the Building a description lesson: paragraph by paragraph', 'Do Your turn: plan in 5 minutes, then write the opening', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full description on the Practice Desk, timed: 1 hour'])], { each: true }),
+      7: Object.assign([
+        tq('p2-narrative', 'Narrative composition', 'narrative', ['Read the Narrative composition lesson: one key moment, a small cast', 'Plan Your turn in 5 minutes: opening, problem, turning point, ending', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full story on the Practice Desk, timed: 1 hour, about 350–450 words']),
+        tq('p2-narrative-craft', 'Openings, tension and endings', 'narrative', ['Read the Openings, tension and endings lesson', 'Do Your turn: two openings, then pick the stronger', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full story on the Practice Desk, timed: 1 hour'])], { each: true }),
+      8: Object.assign([
+        tq('spag-punctuation', 'Punctuation', '', ['Read the Punctuation lesson and fix its passage yourself first', 'Do the Check yourself (3 of 4 ticks this session)', 'Proofread your last Practice Desk answer for comma splices and apostrophes', 'Write your three most common slips in the Mistake notebook']),
+        tq('spag-sentences', 'Sentences and words', '', ['Read the Sentences and words lesson', 'Do Your turn: rewrite the flat paragraph', 'Do the Check yourself (3 of 4 ticks this session)', 'Rewrite one paragraph of an old answer with varied sentences and sharper words'])], { each: true }),
+    },
+    // past papers: the Language Studio's own mock papers, sat timed
+    papers: { 'Paper 1 (reading)': `${EN}#paper-mocks`, 'Paper 2 (directed writing and composition)': `${EN}#paper-mocks` },
+    need: 1, unit: 'lesson or task done', whole: true,
+    count: (pages, since) => pages.filter((x) => { try {
+      if (x.lid && num(obj(obj(J(`${enKey}technique`)).done)[x.lid]) > (num(since) || 0)) return true;
+      return !!x.task && (localStorage.getItem(`${enKey}review:${x.task}`) === '1' || num(obj(J(`${enKey}submitted:${x.task}`)).submittedAt) > 0);
+    } catch { return false; } }).length,
   };
 
   /* ---------- English Literature: the English Study Desk, a short quiz per skill or set text ---------- */
@@ -61,13 +99,18 @@
   // the set poems GIS studies (Volume 1), one poem per session in turn (`each`): its review and its lesson
   // (whose Check yourself ticks the session), then for language and form its lesson and the Volume 1 quiz
   const POEMS = ['Song: Love Armed', 'A Different History', 'The Chimney-Sweeper', 'Where I Come From', 'Report to Wordsworth', 'Lament', 'The Cockroach', 'Follower', 'Storyteller', 'Before the Sun', 'A Married State', 'from An Essay on Man', 'Carpet-weavers, Morocco', 'Sonnet 18', 'Hunting Snake'];
-  const poems = (notes, quiz) => Object.assign(POEMS.map((name, n) => pg(name, LIT + notes(n), LIT + quiz(n))), { each: true });
+  // `title` names what a session is for: "Revise The Cockroach" (planner-go.js; it becomes the session's heading)
+  const poems = (notes, quiz, title) => Object.assign(POEMS.map((name, n) => Object.assign(pg(name, LIT + notes(n), LIT + quiz(n)), { part: [`literature:0.${n}`] })), { each: true, title });
+  // "Chapter 4", "Chapter 5", "Chapter 6" -> "chapters 4 to 6"; "Chapter 4", "Chapter 9" -> "chapters 4 and 9"
+  const chapterList = (n) => { const k = n.map((x) => +String(x).replace(/\D/g, '')).filter(Boolean); return k.length === 1 ? `chapter ${k[0]}` : k.length > 2 && k.every((v, i) => !i || v === k[i - 1] + 1) ? `chapters ${k[0]} to ${k[k.length - 1]}` : `chapters ${k.slice(0, -1).join(', ')} and ${k[k.length - 1]}`; };
   // Hullabaloo, run through in order: three chapters a session (the last session takes 22 to 25), each chapter's
   // lesson ticking the session; key passages and quotations go part by part, then the passage question
-  const chapters = () => Object.assign(Array.from({ length: 25 }, (_, i) => Object.assign(pg(`Chapter ${i + 1}`, `${LIT}l/hbc-${i + 1}`), { group: `ch${Math.min(7, Math.floor(i / 3))}` })), { each: true });
-  const parts = () => Object.assign(['Chapters 1–5', 'Chapters 6–11', 'Chapters 12–17', 'Chapters 18–21', 'Chapters 22–25', 'The passage question'].map((name, n) => pg(name, `${LIT}l/${n < 5 ? `hb-${n + 1}` : 'hb-passage'}`, `${LIT}quotes/hullabaloo`)), { each: true });
+  const chapters = () => Object.assign(Array.from({ length: 25 }, (_, i) => Object.assign(pg(`Chapter ${i + 1}`, `${LIT}l/hbc-${i + 1}`), { group: `ch${Math.min(7, Math.floor(i / 3))}`, part: [`literature:2.${i}`] })), { each: true, title: (n) => `Revise Hullabaloo ${chapterList(n)}` });
+  // the chapters each part covers (for the topic checklist)
+  const SPAN = [[1, 5], [6, 11], [12, 17], [18, 21], [22, 25], [1, 25]];
+  const parts = () => Object.assign(['Chapters 1–5', 'Chapters 6–11', 'Chapters 12–17', 'Chapters 18–21', 'Chapters 22–25', 'The passage question'].map((name, n) => Object.assign(pg(name, `${LIT}l/${n < 5 ? `hb-${n + 1}` : 'hb-passage'}`, `${LIT}quotes/hullabaloo`), { part: Array.from({ length: SPAN[n][1] - SPAN[n][0] + 1 }, (_, k) => `literature:2.${SPAN[n][0] + k - 1}`) })), { each: true, title: (n) => (n[0] === 'The passage question' ? 'Practise the Hullabaloo passage question' : `Hullabaloo ${n[0].toLowerCase()}: key passages and quotations`) });
   const literature = {
-    topics: { 0: poems((n) => `poems/v1-${n}`, (n) => `l/v1-${n}`), 1: poems((n) => `l/v1-${n}`, () => 'mcq/volume-1'), 2: chapters(), 3: parts(), 4: [lit('t/mds', 'mcq/midsummer')], 5: [lit('l/stagecraft', 'practice/drama')], 6: [lit('l/context-intent', 'practice/reading')], 7: [lit('t/unseen', 'practice/unseen')], 8: [lit('t/essays', 'practice/writing')] },
+    topics: { 0: poems((n) => `poems/v1-${n}`, (n) => `l/v1-${n}`, (n) => `Revise ${n.join(' and ')}`), 1: poems((n) => `l/v1-${n}`, () => 'mcq/volume-1', (n) => `${n.join(' and ')}: language and form`), 2: chapters(), 3: parts(), 4: [lit('t/mds', 'mcq/midsummer')], 5: [lit('l/stagecraft', 'practice/drama')], 6: [lit('l/context-intent', 'practice/reading')], 7: [lit('t/unseen', 'practice/unseen')], 8: [lit('t/essays', 'practice/writing')] },
     need: 1, unit: 'quiz checked', quiet: [3],   // topic 3's quotation practice saves nothing
     count: () => num(obj(obj(J('english-study-desk-v1')).activity).quizSubmissions),
   };
