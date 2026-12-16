@@ -65,8 +65,12 @@ export function buildVideo(EL, id) {
   const pictureOf = (viz, i) => (viz && !figureOf(viz) ? {id, i} : null);
   const beatsOf = (s, first, rest) => s.lines.map((l, i) => ({say: l.say, g: l.g, do: i === 0 ? first : (rest && rest(l, i)) || []}));
 
-  /* the opening */
-  of('hook').slice(0, 1).forEach(s => {
+  /* the opening. A lesson with its own script opens in its first part ("So today, we're going to…"), so its opening
+     here is only the title and what the lesson holds, said once */
+  const avOwn = EL.lec.specs && EL.lec.specs[id] && EL.lec.specs[id].video, avN = avOwn ? (avOwn.scenes || []).filter(x => x.part).length : 0;
+  if (avN) scene('Overview', 'board', null, [{say: `${t.title}. This lesson comes as ${avN + 1} short videos: one for each idea, then practice and a summary.`, g: null, pause: 0.8,
+    do: [{title: t.title}, ...(t.ref ? [{text: String(t.ref), tone: 'muted'}] : []), {text: `This lesson comes as ${avN + 1} short videos: one for each idea, then practice and a summary. They are listed under the player.`, tone: 'accent'}]}]);
+  else of('hook').slice(0, 1).forEach(s => {
     const f = figureOf(s.vx.viz), pic = pictureOf(s.vx.viz, -1);
     scene('Overview', f || pic ? 'split' : 'board', f && f.figure, beatsOf(s, [{title: t.title}, ...(t.ref ? [{text: String(t.ref), tone: 'muted'}] : []), ...(f ? [{draw: f.items}] : [])]), pic);
   });
@@ -239,9 +243,7 @@ export function buildVideo(EL, id) {
   const outline = [`${t.k.length} key idea${n(t.k.length)}`, nFormulas && `${nFormulas} formula${n(nFormulas)} taken apart, part by part`, nEx && `${nEx} worked example${n(nEx)}, each with a pause to try it`, nAsk && `${nAsk} question${n(nAsk)} for you to answer, checked as you go`, solved.length && 'an exam question solved in full, with the reason for every step', nq && `${nq} quick-fire question${n(nq)}`, t.x && 'the usual trap', 'a summary'].filter(Boolean);
   const open = scenes[0] && scenes[0].chapter === 'Overview' ? scenes[0].beats : null;
   const avParts = AV ? AV.scenes.filter(x => x.part) : [];
-  if (open && open.length > 1) open[open.length - 1].do.push(...(avParts.length
-    ? [{text: `This lesson comes as ${avParts.length + 1} short videos: one for each idea, then practice and a summary. They are listed under the player.`, tone: 'accent'}]
-    : [{text: 'In this video', tone: 'accent'}, {list: outline}]));
+  if (open && open.length > 1 && !avParts.length) open[open.length - 1].do.push({text: 'In this video', tone: 'accent'}, {list: outline});
   /* the written form of each sentence, with its maths, for reading it instead (js/vx/read.js): the lecture's own texts,
      matched to their spoken form. Not part of the narration's hash. */
   const shown = new Map(), seen = new Set(), norm = x => String(x).replace(/\s+/g, ' ').trim().toLowerCase();

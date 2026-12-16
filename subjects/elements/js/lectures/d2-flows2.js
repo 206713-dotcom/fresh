@@ -281,6 +281,8 @@ EL.lec.compose({
         do: [{text: 'Maximum flow $=$ minimum cut, with backward arcs subtracting $l$.', id: 'thm', tone: 'good'}, {box: 'thm'}]},
       {say: "Let's find the maximum flow here. Start from the feasible flow we checked: value ten.",
         do: [{clear: 'board'}, {title: 'Find the maximum'}, {draw: flow([3, 7, 3, 6, 4], 'f')}, {math: '\\text{value} = 10', id: 'v'}]},
+      {say: "Where did that first flow come from? By inspection. A good start is to put every arc at its lower capacity, then add flow where a vertex doesn't balance, until every vertex does.",
+        do: [{text: 'A first flow: lower capacities first, then balance each vertex.', tone: 'muted'}]},
       {say: "Now look for routes with room to spare. Forwards along an arc, the spare is the upper capacity minus the flow.",
         do: [{math: '\\text{forward spare} = u - \\text{flow}', id: 'fs'}]},
       {say: "And backwards? You can only take flow out of an arc down to its lower capacity. So the backward spare is the flow minus the lower capacity, not the whole flow.", pause: 1.2,

@@ -459,6 +459,8 @@ EL.lec.compose({
           do: [{highlight: 'm5'}]},
         {say: "Is the most negative always the very best choice? Not quite. The saving also depends on how many units can move. But the rule is simple, and it's the one you must use.",
           do: [{text: 'The rule: always the most negative index.', tone: 'accent'}]},
+        {say: "And if two cells tie for the most negative index? Choose either one. Both lead to an optimal plan in the end.",
+          do: [{text: 'A tie for most negative: choose either.', tone: 'muted'}]},
         {say: "Now the other question. When do we stop?",
           do: [{clear: 'board'}, {title: 'When to stop'}]},
         {say: "If no index is negative, there's no cell that would save anything. The plan is optimal, and you stop.", pause: 1.2,

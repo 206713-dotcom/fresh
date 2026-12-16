@@ -29,7 +29,8 @@ const ctx = { console, Math, JSON, Date, setTimeout, clearTimeout, setInterval: 
 ctx.window = ctx; ctx.katex = { renderToString: (s) => s };
 vm.createContext(ctx);
 for (const f of ['el-core.js', 'el-store.js', 'el-curriculum.js', 'el-practice.js', 'el-q.js', 'el-lecture.js', 'el-lectkit.js']) vm.runInContext(readFileSync(ROOT + 'js/' + f, 'utf8'), ctx, { filename: f });
-for (const f of readdirSync(ROOT + 'js/lectures').sort()) vm.runInContext(readFileSync(ROOT + 'js/lectures/' + f, 'utf8'), ctx, { filename: f });
+/* a lecture file that does not load (one being written) is left out, and said so, rather than stopping every video */
+for (const f of readdirSync(ROOT + 'js/lectures').sort()) try { vm.runInContext(readFileSync(ROOT + 'js/lectures/' + f, 'utf8'), ctx, { filename: f }); } catch (e) { console.error(`${f} left out: ${e.message}`); }
 vm.runInContext(readFileSync(ROOT + 'js/el-deep.js', 'utf8'), ctx, { filename: 'el-deep.js' });
 for (const f of readdirSync(ROOT + 'js/deep').sort()) vm.runInContext(readFileSync(ROOT + 'js/deep/' + f, 'utf8'), ctx, { filename: f });
 const EL = ctx.EL, LEC = EL.lec;
