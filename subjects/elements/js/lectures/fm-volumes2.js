@@ -205,7 +205,7 @@ EL.lec.compose({
 
 /* The lesson's own video, in short parts (one syllabus point each): see js/vx/build.js. */
 (() => {
-  const C = (cx, cy, r, color) => ({param: [`${cx} + ${r}*cos(t)`, `${cy} + ${r}*sin(t)`], t: [0, 6.2832], color});
+  const C = (cx, cy, r, color) => ({param: [cx + ' + ' + r + '*cos(t)', cy + ' + ' + r + '*sin(t)'], t: [0, 6.2832], color});
   EL.lec.specs['fm-volumes2'].video = { asks: 2, scenes: [
     { part: 'Squared trig functions', k: [0], layout: 'split',
       figure: { view: [-0.3, 3.5, -1.3, 1.3], axes: true, grid: false, equal: false },
