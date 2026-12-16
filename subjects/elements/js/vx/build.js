@@ -80,7 +80,9 @@ export function buildVideo(EL, id) {
   const AV = (EL.lec.specs && EL.lec.specs[id] && EL.lec.specs[id].video) || null;
   /* a scene with a `part` is one short part of the lesson (one syllabus point, as in a playlist): its own chapter */
   const avScene = sc => scene(sc.part ? `Part ${AV.scenes.filter(x => x.part).indexOf(sc) + 1}: ${sc.part}` : sc.chapter || 'Key ideas', sc.layout || (sc.figure ? 'split' : 'board'), sc.figure || null,
-    (sc.beats || []).map(b => ({...b, do: b.do || [], g: null, pause: b.pause ?? PAUSE})));
+    (sc.beats || []).map(b => ({...b, do: (b.do || []).map(texAnswer), g: null, pause: b.pause ?? PAUSE})));
+  /* an answer written as bare TeX is shown as maths (the board reads answers as text with $…$ in it) */
+  function texAnswer(a) { return a && typeof a.answer === 'string' && !a.answer.includes('$') && /\\[a-zA-Z]|\^|_/.test(a.answer) ? {...a, answer: '$' + a.answer + '$'} : a; }
   const avTeach = AV ? AV.scenes.filter((sc, i) => AV.scenes.slice(0, i + 1).every(x => x.part || (x.chapter || 'Key ideas') === 'Key ideas')) : [];
   const avRest = AV ? AV.scenes.slice(avTeach.length) : [];
   /* every key idea, with its picture drawn as it is explained, and the idea boxed once it has been said */
