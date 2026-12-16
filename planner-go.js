@@ -70,6 +70,19 @@
     return Object.assign({}, T, { pages: groups[n % groups.length].pages, from });
   }
 
+  /* ---------- a session's checklist ticks: { "<session>|<topic>": [step numbers] } ---------- */
+  const SKEY = 'fresh:plan-steps';
+  const steps = () => { try { const o = JSON.parse(localStorage.getItem(SKEY)); return o && typeof o === 'object' ? o : {}; } catch { return {}; } };
+  const stepsOf = (sid, tid) => { const v = steps()[`${sid}|${tid}`]; return Array.isArray(v) ? v.map(Number) : []; };
+  function tickStep(el) {
+    const [sid, tid, k] = el.dataset.step.split('|'), o = steps(), key = `${sid}|${tid}`, on = new Set(Array.isArray(o[key]) ? o[key].map(Number) : []);
+    if (el.checked) on.add(+k); else on.delete(+k);
+    if (on.size) o[key] = [...on].sort(); else delete o[key];
+    const ids = new Set(plan().map((y) => y.id)); Object.keys(o).forEach((x) => { if (!ids.has(x.split('|')[0])) delete o[x]; });   // forget removed sessions
+    try { localStorage.setItem(SKEY, JSON.stringify(o)); } catch { /* the tick stays on screen only */ }
+  }
+  document.addEventListener('change', (e) => { if (e.target && e.target.matches && e.target.matches('input[data-step]')) tickStep(e.target); });
+
   /* ---------- the links under a session ---------- */
   function link(url, text, sid, tid, set, name) {
     return `<a href="${esc(url)}" target="_blank" rel="noopener" data-go="${esc(sid)}|${esc(tid)}"${set ? ` data-goset="${esc(JSON.stringify(set))}"` : ''}>${esc(text)}<span class="visually-hidden">: ${esc(name)}, opens in a new tab</span></a>`;
@@ -91,7 +104,10 @@
       }).join('') + (cards ? a(cards, 'Flashcards', T.pages[0].cset) : '') + (video ? a(video, 'Video') : '');
       const st = x.done ? null : state(x.id, tid);
       const from = T.from || '';
-      return `<p class="pg-t">${x.t.length > 1 ? `<i>${esc(T.name)}</i>` : ''}${links}${T.tracked && !x.done ? `<em class="pg-n${st && st.ok ? ' is-ok' : ''}" data-gon="${esc(x.id)}|${esc(tid)}">${esc(chip(st))}</em>` : ''}</p>${from ? `<small class="pg-auto">${esc(from)}</small>` : ''}`;
+      // what to do in this session, ticked here (fresh:plan-steps, by session): pages with a `todo`
+      const todo = T.pages.flatMap((p) => p.todo || []), ticks = stepsOf(x.id, tid);
+      const list = todo.length ? `<ol class="pg-do" aria-label="What to do in this session">${todo.map((t, k) => `<li><label><input type="checkbox" data-step="${esc(x.id)}|${esc(tid)}|${k}"${ticks.includes(k) || x.done ? ' checked' : ''}${x.done ? ' disabled' : ''}> <span>${esc(t)}</span></label></li>`).join('')}</ol>` : '';
+      return `<p class="pg-t">${x.t.length > 1 ? `<i>${esc(T.name)}</i>` : ''}${links}${T.tracked && !x.done ? `<em class="pg-n${st && st.ok ? ' is-ok' : ''}" data-gon="${esc(x.id)}|${esc(tid)}">${esc(chip(st))}</em>` : ''}</p>${list}${from ? `<small class="pg-auto">${esc(from)}</small>` : ''}`;
     }).join('');
     if (!rows) return '';
     const self = !x.done && x.t.every((tid) => { const T = topic(tid); return T && T.tracked; });

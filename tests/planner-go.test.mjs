@@ -194,3 +194,18 @@ test('Literature sessions go round the poems and chapters the student has finish
   assert.match(P.go.html(plan[3]), /l\/hbc-4"/); assert.doesNotMatch(P.go.html(plan[3]), /l\/hbc-5"/);
   assert.match(P.go.html(plan[4]), /l\/hbc-9"/);
 });
+
+test('English sessions carry a checklist of what to do, ticked on the Planner and kept per session', () => {
+  const plan = [0, 1].map((k) => session(`e${k}`, 'english', ['english:1'], { d: `2026-12-0${k + 1}` }));
+  const P = page(plan, { 'fresh:plan-steps': { 'e0|english:1': [0, 3] } });
+  const one = P.go.html(plan[0]);
+  assert.match(one, /<i>Q2\(a\): Summary<\/i>/);
+  assert.match(one, /class="pg-do"/);
+  assert.match(one, /data-step="e0\|english:1\|0" checked/);
+  assert.match(one, /Write a full summary on the Practice Desk, timed: 20 minutes/);
+  assert.doesNotMatch(one, /data-step="e0\|english:1\|1" checked/);
+  // the next session takes the next lesson, with its own list
+  assert.match(P.go.html(plan[1]), /<i>Q2\(b\): Writer’s attitude<\/i>.*Practise on the Practice Desk, timed: 7 minutes/s);
+  // the paper sessions open the site's own mocks
+  assert.ok(P.links.english.papers['Paper 1 (reading)'].endsWith('#paper-mocks'));
+});
