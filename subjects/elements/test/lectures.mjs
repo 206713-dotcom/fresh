@@ -68,6 +68,15 @@ function checkAV(V, t, out) {
             if (!ty) return out.push(`${w}: figure item not recognised: ${JSON.stringify(it).slice(0, 80)}`);
             if (it.id) ids.add(it.id);
             if (ty === 'fn' && !exprOk(it.fn)) out.push(`${w}: fn does not parse: ${it.fn}`);
+            /* a curve that gives no number anywhere in view draws nothing (a parameter called c2 is read as c times 2) */
+            const vw = (sc.figure && sc.figure.view) || [-10, 10, -10, 10], live = (f, sc0) => { for (let k = 0; k <= 40; k++) { const v = f({...sc0, x: vw[0] + (vw[1] - vw[0]) * k / 40, t: k / 40 * 6.283}); if (Number.isFinite(v)) return true; } return false; };
+            if (ty === 'fn' && exprOk(it.fn)) { const f = compileExpr(String(it.fn)), d = Array.isArray(it.domain) ? it.domain : null;
+              const ok = d ? (() => { for (let k = 0; k <= 40; k++) { const v = f({...(it.params || {}), x: d[0] + (d[1] - d[0]) * k / 40}); if (Number.isFinite(v)) return true; } return false; })() : live(f, it.params || {});
+              if (!ok) out.push(`${w}: fn gives no number anywhere, so nothing is drawn: ${it.fn} (a parameter name must be one letter or a Greek name)`); }
+            if (ty === 'param' && Array.isArray(it.param) && it.param.every(exprOk)) { const [a, b] = Array.isArray(it.t) ? it.t : [0, 6.283];
+              const f = compileExpr(String(it.param[0])), g = compileExpr(String(it.param[1])); let ok = false;
+              for (let k = 0; k <= 40 && !ok; k++) { const sc0 = {...(it.params || {}), t: a + (b - a) * k / 40}; ok = Number.isFinite(f(sc0)) && Number.isFinite(g(sc0)); }
+              if (!ok) out.push(`${w}: param gives no point anywhere, so nothing is drawn: ${it.param}`); }
             if (ty === 'param' && !(Array.isArray(it.param) && it.param.every(exprOk))) out.push(`${w}: param does not parse: ${it.param}`);
             if (ty === 'shade' && !(exprOk(it.shade.fn ?? '0') && exprOk(it.shade.to2 ?? '0'))) out.push(`${w}: shade does not parse`);
             if (it.label != null && typeof it.label === 'string') texIn(it.label).forEach((y) => { const m = bad(y); if (m) out.push(`${w} label: ${m}`); });
