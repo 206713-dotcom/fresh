@@ -5,11 +5,11 @@
    light on phones. js/video.js gives every sentence the picture its words call for (PB.pics.match), keeps it while the
    next sentences say nothing new, and falls back to the topic's diagram (js/art.js) where nothing matches. The spoken
    words are not changed, so the recorded narration still fits.
-   Pictures are defined in js/pics-a.js and js/pics-b.js (IGCSE) and js/pics-c.js (A Level) with
+   Pictures are defined in js/pics-a.js and js/pics-b.js (IGCSE), js/pics-c.js (A Level) and js/pics-d.js (Olympiad) with
    PB.pics.def(id, words, draw, rank): words is a regular expression tried on the sentence in lower case (the first picture
    defined that matches wins, so the more particular ones come first); rank 'early' is tried before all the others (A Level's
-   pictures, whose words are narrower), true (broad, catching whole topics) only after every other. draw(t, s, k) draws in
-   a 100 × 100 box, t seconds after the picture came on, s the sentence, k the kit. The files load in that order. */
+   pictures, whose words are narrower; in IGCSE videos only after IGCSE's), 'oly' first of all in Olympiad videos, true
+   (broad, catching whole topics) only after every other. draw(t, s, k) draws in a 100 × 100 box, t seconds after the picture came on, s the sentence, k the kit. The files load in that order. */
 (function () {
   const PB = (window.PB = window.PB || {});
   const TAU = Math.PI * 2;
@@ -63,14 +63,17 @@
   const LIST = [], BY = {};
   PB.pics = {
     K,
-    def(id, words, draw, rank) { const p = { id, re: words, draw, rank: rank === 'early' ? 0 : rank ? 2 : 1 }; LIST.push(p); BY[id] = p; },
+    def(id, words, draw, rank) { const p = { id, re: words, draw, rank: rank === 'oly' ? -1 : rank === 'early' ? 0 : rank ? 2 : 1 }; LIST.push(p); BY[id] = p; },
     has: (id) => !!BY[id],
     get ids() { return LIST.map((p) => p.id); },
     // the picture a sentence calls for, or null
-    // (in an IGCSE video, basic, the A Level pictures wait until the IGCSE ones have had their turn)
-    match(text, basic) {
+    // lvl is the video's course: 'ig', 'al' or 'ol' (true means 'ig'). A Level pictures ('early') come first in A Level and
+    // Olympiad videos, Olympiad ones ('oly') first in Olympiad videos; elsewhere they wait until the others have had their turn.
+    match(text, lvl) {
+      if (lvl === true) lvl = 'ig';
+      const rk = (p) => p.rank === -1 ? (lvl === 'ol' ? -1 : 1) : p.rank === 0 && lvl === 'ig' ? 1 : p.rank;
       const s = String(text || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').toLowerCase();
-      for (let r = 0; r < 3; r++) for (const p of LIST) if ((basic && !p.rank ? 1 : p.rank) === r && p.re.test(s)) return p.id;
+      for (let r = -1; r < 3; r++) for (const p of LIST) if (rk(p) === r && p.re.test(s)) return p.id;
       return null;
     },
     paint(id, ctx, w, h, t, s) {
