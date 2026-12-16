@@ -320,7 +320,7 @@
      on through the screens of one section of notes, and the scene's first picture fills the sentences before it.
      Boxes and mistakes that name something get the picture beside them. Anything else keeps the topic's diagram. */
   const PIC_KIND = { text: 1, eq: 1, explain: 1, box: 1, mistake: 1 };
-  function givePictures(S) {
+  function givePictures(S, basic) {
     if (!PB.pics) return;
     let carry = null, carryCh = -1;
     S.forEach((s) => {
@@ -328,7 +328,7 @@
       if (s.ch !== carryCh) carry = null;
       let cur = (s.k === 'text' || s.k === 'eq' || s.k === 'explain') ? carry : null, first = null;
       const own = s.k === 'mistake' ? [s.a, s.b] : null;
-      s.beats.forEach((b, i) => { const m = PB.pics.match((own ? own[Math.min(i, 1)] : '') + ' ' + (b.html || '') + ' ' + (b.say || '')); if (m) { cur = m; if (!first) first = m; } b.pic = cur; });
+      s.beats.forEach((b, i) => { const m = PB.pics.match((own ? own[Math.min(i, 1)] : '') + ' ' + (b.html || '') + ' ' + (b.say || ''), basic); if (m) { cur = m; if (!first) first = m; } b.pic = cur; });
       const lead = first || cur; if (!lead) return;
       s.beats.forEach((b) => { if (!b.pic) b.pic = lead; });
       s.pic = lead; if (s.k === 'box' || s.k === 'mistake') s.mode = 'side';
@@ -364,7 +364,7 @@
     const saved = store.get('pb-vid', {}), mine = saved[t.id] || null;
     REC = null;
     const { S, chapters } = compose(t, deps.L, deps.D, deps.X || [], mine);
-    givePictures(S);
+    givePictures(S, /^gcse-/.test(t.id));
     // the recorded narration (Kokoro, voice af_heart, as Vertex Maths): audio/<id>.js gives each sentence's clip in the MP3
     const rec = (window.PB_AUD || {})[t.id];
     REC = rec && rec.m ? rec : null;
