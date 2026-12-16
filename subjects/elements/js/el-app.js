@@ -4,7 +4,7 @@
 (function () {
   const EL = window.EL, $ = EL.$, $$ = EL.$$, esc = EL.esc;
   /* every lesson has a lecture: three drawn by hand, the rest built from the lesson by el-lectkit.js and played as thirty-minute Vertex Maths videos with questions in between (js/vx/) */
-  const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
+  const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   /* minutes of each lesson's Watch: the board lectures run about 17; Further Maths plays short videos (see watch) */
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
