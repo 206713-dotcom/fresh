@@ -52,29 +52,23 @@
   // a topic whose pages are marked `each` (one poem per session, say) gives each of its sessions one page in turn,
   // or one group of pages (pages with the same `group`, such as chapters 1 to 3), by the session's place among the
   // plan's sessions of that topic (by day, then plan order)
-  // When the list can tell which pages the student has finished (`done`, the Literature Desk's poems and chapters),
-  // its sessions go round the finished ones only, so revision stays on what has been studied; until then, all in order.
+  // Always in order, whatever the student has finished on the site (Linze's choice, 16 December 2026).
   function turn(T, x, tid) {
     if (!T || !T.pages.each) return T;
     const base = T.pages;
-    let pages = base, from = '';
+    let pages = base;
     // parts the student left out of the topic checklist (a poem, a chapter: `part`, rated 4) are skipped
     if (pages.some((p) => Array.isArray(p.part))) {
       const st = (((read(RKEY) || {}).topics || {})[tid.split(':')[0]]) || {}, out = (id) => +st[id] === 4;
       const kept = pages.filter((p) => !Array.isArray(p.part) || !p.part.every(out));
       if (kept.length) pages = kept;
     }
-    if (typeof base.done === 'function') {
-      const fin = pages.filter((p) => { try { return base.done(p); } catch { return false; } });
-      if (fin.length) pages = fin;
-      from = fin.length ? 'From what you have finished: a new one each session.' : '';
-    }
-    if (pages.length < 2) return Object.assign({}, T, { pages, from });
+    if (pages.length < 2) return Object.assign({}, T, { pages });
     const groups = [];
     pages.forEach((p, k) => { const g = p.group || `#${k}`, last = groups[groups.length - 1]; if (last && last.g === g) last.pages.push(p); else groups.push({ g, pages: [p] }); });
     const mine = plan().filter((y) => hasTopics(y) && y.t.includes(tid)).map((y, k) => [y, k]).sort((a, b) => (String(a[0].d) < String(b[0].d) ? -1 : String(a[0].d) > String(b[0].d) ? 1 : a[1] - b[1]));
     const n = Math.max(0, mine.findIndex(([y]) => y.id === x.id));
-    return Object.assign({}, T, { pages: groups[n % groups.length].pages, from });
+    return Object.assign({}, T, { pages: groups[n % groups.length].pages });
   }
 
   /* ---------- a session's own title: what to do in it ("Revise The Cockroach"), where its topic's list says (`title`) ---------- */
@@ -118,11 +112,10 @@
         return (p.notes ? a(p.notes, p.name || (p.both ? 'Notes and questions' : 'Notes'), p.nset) : '') + (p.quiz ? a(p.quiz, p.name ? `Questions: ${p.name}` : 'Questions', p.qset) : '') + more(p);
       }).join('') + (cards ? a(cards, 'Flashcards', T.pages[0].cset) : '') + (video ? a(video, 'Video') : '');
       const st = x.done ? null : state(x.id, tid);
-      const from = T.from || '';
       // what to do in this session, ticked here (fresh:plan-steps, by session): pages with a `todo`
       const todo = T.pages.flatMap((p) => p.todo || []), ticks = stepsOf(x.id, tid);
       const list = todo.length ? `<ol class="pg-do" aria-label="What to do in this session">${todo.map((t, k) => `<li><label><input type="checkbox" data-step="${esc(x.id)}|${esc(tid)}|${k}"${ticks.includes(k) || x.done ? ' checked' : ''}${x.done ? ' disabled' : ''}> <span>${esc(t)}</span></label></li>`).join('')}</ol>` : '';
-      return `<p class="pg-t">${x.t.length > 1 ? `<i>${esc(T.name)}</i>` : ''}${links}${T.tracked && !x.done ? `<em class="pg-n${st && st.ok ? ' is-ok' : ''}" data-gon="${esc(x.id)}|${esc(tid)}">${esc(chip(st))}</em>` : ''}</p>${list}${from ? `<small class="pg-auto">${esc(from)}</small>` : ''}`;
+      return `<p class="pg-t">${x.t.length > 1 ? `<i>${esc(T.name)}</i>` : ''}${links}${T.tracked && !x.done ? `<em class="pg-n${st && st.ok ? ' is-ok' : ''}" data-gon="${esc(x.id)}|${esc(tid)}">${esc(chip(st))}</em>` : ''}</p>${list}`;
     }).join('');
     if (!rows) return '';
     const self = !x.done && x.t.every((tid) => { const T = topic(tid); return T && T.tracked; });
