@@ -18,7 +18,9 @@ module.exports = {
     // corrections to Twistor's text, as it reaches Physics Bites: [exact old text, new text]
     fix: [['old words', 'new words']],
     // "In other words" for Twistor's own Cambridge sections (tw-cambridge.js), by their heading
-    cam: { 'Distance–time graphs': { ex: ['…', '…'], leg: [ … ] } }
+    cam: { 'Distance–time graphs': { ex: ['…', '…'], leg: [ … ] } },
+    // practice questions to leave out (tools/build-practice.js), by the start of the question
+    drop: ['Does the photoelectric effect on its own prove']
   }
 };
 ```

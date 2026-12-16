@@ -24,11 +24,20 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': 
 const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
 const pretty = (u) => String(u || '').replace(/\^(-?\d+)/g, (_, e) => e.split('').map((c) => SUP[c]).join(''));
 const lev = (l) => Math.min(3, Math.max(1, l || 2));
+/* questions Physics Bites leaves out (tools/syllabus/*.js, drop: the start of each question), where the model answer
+   goes against what the syllabus expects */
+const DROP = {};
+for (const f of fs.readdirSync(path.join(__dirname, 'syllabus')).filter((f) => f.endsWith('.js'))) {
+  const m = require(path.join(__dirname, 'syllabus', f));
+  for (const id in m) DROP[id] = (DROP[id] || []).concat(m[id].drop || []);
+}
+const dropped = (id, q) => (DROP[id] || []).some((d) => String(q).startsWith(d));
 
 const out = { gcse: {}, alevel: {} }, count = { n: 0, m: 0, w: 0 };
 for (const stage of ['gcse', 'alevel']) for (const id of ORDER[stage]) {
   const list = [];
   for (const p of (WL.notes[id] || {}).probs || []) {
+    if (dropped(id, p.q)) continue;
     let segs = String(p.a).split(/;\s*/).map((x) => x.trim()).filter(Boolean);
     // one long worded answer: each sentence is a point
     if (segs.length === 1 && !G.numbers(segs[0]).length) segs = segs[0].split(/(?<=[.!?])\s+(?=[A-Z])/).map((x) => x.trim()).filter(Boolean);
@@ -44,6 +53,7 @@ for (const stage of ['gcse', 'alevel']) for (const id of ORDER[stage]) {
     }
   }
   for (const w of WL.written[id] || []) {
+    if (dropped(id, w.q)) continue;
     list.push({ t: 'w', d: lev(w.l), q: esc(w.q), a: esc(w.a), ms: (w.k || []).map(esc) }); count.w++;
   }
   if (list.length) out[stage][id] = list;
