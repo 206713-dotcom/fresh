@@ -58,8 +58,12 @@
   /* ---------- English Literature: the English Study Desk, a short quiz per skill or set text ---------- */
   const LIT = 'english-study-desk/index.html?from=planner#';
   const lit = (notes, quiz) => pg('', LIT + notes, quiz ? LIT + quiz : '');
+  // the set poems GIS studies (Volume 1), one poem per session in turn (`each`): its review and its lesson
+  // (whose Check yourself ticks the session), then for language and form its lesson and the Volume 1 quiz
+  const POEMS = ['Song: Love Armed', 'A Different History', 'The Chimney-Sweeper', 'Where I Come From', 'Report to Wordsworth', 'Lament', 'The Cockroach', 'Follower', 'Storyteller', 'Before the Sun', 'A Married State', 'from An Essay on Man', 'Carpet-weavers, Morocco', 'Sonnet 18', 'Hunting Snake'];
+  const poems = (notes, quiz) => Object.assign(POEMS.map((name, n) => pg(name, LIT + notes(n), LIT + quiz(n))), { each: true });
   const literature = {
-    topics: { 0: [lit('poems', 'mcq/volume-1')], 1: [lit('t/pskills', 'mcq/poetry')], 2: [lit('t/hbc', 'mcq/hullabaloo')], 3: [lit('l/hb-passage', 'quotes/hullabaloo')], 4: [lit('t/mds', 'mcq/midsummer')], 5: [lit('l/stagecraft', 'practice/drama')], 6: [lit('l/context-intent', 'practice/reading')], 7: [lit('t/unseen', 'practice/unseen')], 8: [lit('t/essays', 'practice/writing')] },
+    topics: { 0: poems((n) => `poems/v1-${n}`, (n) => `l/v1-${n}`), 1: poems((n) => `l/v1-${n}`, () => 'mcq/volume-1'), 2: [lit('t/hbc', 'mcq/hullabaloo')], 3: [lit('l/hb-passage', 'quotes/hullabaloo')], 4: [lit('t/mds', 'mcq/midsummer')], 5: [lit('l/stagecraft', 'practice/drama')], 6: [lit('l/context-intent', 'practice/reading')], 7: [lit('t/unseen', 'practice/unseen')], 8: [lit('t/essays', 'practice/writing')] },
     need: 1, unit: 'quiz checked', quiet: [3],   // topic 3's quotation practice saves nothing
     count: () => num(obj(obj(J('english-study-desk-v1')).activity).quizSubmissions),
   };
