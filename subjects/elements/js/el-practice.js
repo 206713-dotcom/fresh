@@ -159,7 +159,80 @@
     return { q: `Two similar solids have surface areas $${a * a}\\ \\text{cm}^2$ and $${b * b}\\ \\text{cm}^2$. The smaller has volume $${V}\\ \\text{cm}^3$. Find the volume of the larger.`, how: one, nums: [V * (b / a) ** 3], tol: 1e-4, a: rd(V * (b / a) ** 3, 3) + '',
       sol: [`\\text{area ratio } ${a * a} : ${b * b} \\Rightarrow \\text{length ratio } ${a} : ${b}`, `\\text{volume ratio } ${a ** 3} : ${b ** 3}`, `V = ${V} \\times \\dfrac{${b ** 3}}{${a ** 3}} = ${rd(V * (b / a) ** 3, 3)}`] };
   };
+  /* ig-angles: angle facts, parallel lines, polygons and symmetry */
+  const igAngList = (a) => a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const igAngName = { 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon', 7: 'heptagon', 8: 'octagon' };
+  const igAngSym = [['an isosceles triangle', 1, 1, 'the line through the vertex and the middle of the base', 'only a full turn'], ['an equilateral triangle', 3, 3, 'one line through each vertex', 'every third of a turn'],
+    ['a rectangle', 2, 2, 'the two lines through the middles of opposite sides', 'every half turn'], ['a rhombus', 2, 2, 'the two diagonals', 'every half turn'], ['a square', 4, 4, 'the two diagonals and the two lines through the middles of opposite sides', 'every quarter turn'],
+    ['a kite', 1, 1, 'the long diagonal only', 'only a full turn'], ['a parallelogram', 0, 2, 'none: folding never matches the halves', 'every half turn'], ['an isosceles trapezium', 1, 1, 'the line through the middles of the parallel sides', 'only a full turn'],
+    ['a regular pentagon', 5, 5, 'one line through each vertex', 'every fifth of a turn'], ['a regular hexagon', 6, 6, 'three through opposite vertices and three through the middles of opposite sides', 'every sixth of a turn'], ['a regular octagon', 8, 8, 'four through opposite vertices and four through the middles of opposite sides', 'every eighth of a turn']];
+  const igAngSolid = [['a cuboid whose edges are three different lengths', 3, 'one plane parallel to each pair of opposite faces'], ['a cube', 9, '3 planes parallel to the faces and 6 through opposite edges'],
+    ['a square-based pyramid with its vertex directly above the centre of the base', 4, '2 planes through opposite edges of the base and 2 through the middles of opposite base edges'],
+    ['a prism whose cross-section is an equilateral triangle', 4, '3 planes along the length, one through each edge, and 1 across the middle'], ['a prism whose cross-section is a regular hexagon', 7, '6 planes along the length and 1 across the middle'],
+    ['a cuboid with two square faces and four longer rectangular faces', 5, '4 planes along the length, as for a square, and 1 across the middle']];
   G['ig-angles'] = (r) => {
+    const m = r.int(0, 8);
+    if (m === 1) {
+      const n = r.int(5, 20), S = (n - 2) * 180;
+      if (r() < 0.5) return { q: `Find the sum of the interior angles of a polygon with $${n}$ sides.`, how: one, nums: [S], a: `${S}^\\circ`, sol: [`\\text{sum} = (n - 2) \\times 180^\\circ`, `= (${n} - 2) \\times 180^\\circ = ${n - 2} \\times 180^\\circ = ${S}^\\circ`] };
+      return { q: `The interior angles of a polygon add up to $${S}^\\circ$. How many sides does the polygon have?`, how: one, nums: [n], a: String(n), sol: [`(n - 2) \\times 180 = ${S}`, `n - 2 = ${S} \\div 180 = ${n - 2}`, `n = ${n}`] };
+    }
+    if (m === 2) {
+      const n = r.int(4, 8), S = (n - 2) * 180, mean = Math.round(S / n);
+      let as = [], x = 0;
+      for (let t = 0; t < 60; t++) { as = Array.from({ length: n - 1 }, () => mean + r.int(-25, 25)); x = S - as.reduce((p, v) => p + v, 0); if (x > 40 && x < 178 && !as.includes(x)) break; }
+      if (!(x > 40 && x < 178)) return G['ig-angles'](r);
+      const sum = S - x;
+      return { q: `The interior angles of a ${igAngName[n]} are ${igAngList(as.map((v) => `$${v}^\\circ$`).concat('$x^\\circ$'))}. Find $x$.`, how: one, nums: [x], a: `x = ${x}`,
+        sol: [`\\text{A ${igAngName[n]} has ${n} sides, so the angles add up to } (${n} - 2) \\times 180^\\circ = ${S}^\\circ`, `${as.join(' + ')} = ${sum}`, `x = ${S} - ${sum} = ${x}`] };
+    }
+    if (m === 3) {
+      const k = r.int(0, 2);
+      if (k === 1) { const as = [r.int(40, 130), r.int(40, 130), r.int(30, 100)], sum = as[0] + as[1] + as[2];
+        if (sum > 320) return G['ig-angles'](r);
+        return { q: `Four angles meet at a point. Three of them are ${igAngList(as.map((v) => `$${v}^\\circ$`))}. Find the fourth angle, $x$.`, how: one, nums: [360 - sum], a: `x = ${360 - sum}`,
+          sol: [`\\text{Angles around a point add up to } 360^\\circ`, `x = 360 - (${as.join(' + ')}) = 360 - ${sum} = ${360 - sum}`] }; }
+      const a = r.int(25, 95), b = r.int(20, 150 - a), x = 180 - a - b;
+      return k ? { q: `Two angles of a triangle are $${a}^\\circ$ and $${b}^\\circ$. Find the third angle.`, how: one, nums: [x], a: `${x}^\\circ`, sol: [`\\text{The angles in a triangle add up to } 180^\\circ`, `180 - ${a} - ${b} = ${x}^\\circ`] }
+        : { q: `Three angles lie together on a straight line. Two of them are $${a}^\\circ$ and $${b}^\\circ$. Find the third angle, $x$.`, how: one, nums: [x], a: `x = ${x}`, sol: [`\\text{Angles on a straight line add up to } 180^\\circ`, `x = 180 - ${a} - ${b} = ${x}`] };
+    }
+    if (m === 4) {
+      const p = r.int(2, 4), x = r.int(12, 35), c = 180 - (p + 2) * x;
+      if (c === 0) return G['ig-angles'](r);
+      const tri = r() < 0.5, last = `(x ${c < 0 ? '-' : '+'} ${Math.abs(c)})^\\circ`;
+      return { q: `${tri ? 'The three angles of a triangle are' : 'Three angles lie together on a straight line. They are'} $x^\\circ$, $${p}x^\\circ$ and $${last}$. Find $x$.`, how: one, nums: [x], a: `x = ${x}`,
+        sol: [`\\text{${tri ? 'The angles in a triangle' : 'Angles on a straight line'} add up to } 180^\\circ`, `x + ${p}x + x ${c < 0 ? '-' : '+'} ${Math.abs(c)} = 180`, `${p + 2}x = 180 ${c < 0 ? '+' : '-'} ${Math.abs(c)} = ${(p + 2) * x}`, `x = ${(p + 2) * x} \\div ${p + 2} = ${x}`] };
+    }
+    if (m === 5) {
+      let a = r.int(35, 145); if (a === 90) a = 72;
+      const kind = r.pick(['alternate', 'corresponding', 'co-interior', 'vertically opposite', 'next to it on the straight line']);
+      if (kind === 'vertically opposite' || kind === 'next to it on the straight line') { const v = kind === 'vertically opposite' ? a : 180 - a;
+        return { q: `Two straight lines cross. One of the four angles they make is $${a}^\\circ$. Find the angle ${kind === 'vertically opposite' ? 'vertically opposite to it' : 'next to it, on the same straight line'}.`, how: one, nums: [v], a: `${v}^\\circ`,
+          sol: kind === 'vertically opposite' ? [`\\text{Vertically opposite angles are equal}`, `\\text{angle} = ${a}^\\circ`] : [`\\text{Angles on a straight line add up to } 180^\\circ`, `180 - ${a} = ${v}^\\circ`] }; }
+      const v = kind === 'co-interior' ? 180 - a : a;
+      return { q: `Two parallel lines are crossed by a transversal. One of the angles it makes is $${a}^\\circ$. Find ${kind === 'corresponding' ? 'the corresponding angle' : `the angle ${kind} to it`}.`, how: one, nums: [v], a: `${v}^\\circ`,
+        sol: kind === 'co-interior' ? [`\\text{Co-interior angles add up to } 180^\\circ`, `180 - ${a} = ${v}^\\circ`] : [`\\text{${kind === 'alternate' ? 'Alternate' : 'Corresponding'} angles are equal}`, `\\text{angle} = ${a}^\\circ`] };
+    }
+    if (m === 6) {
+      if (r() < 0.5) { const A = 2 * r.int(10, 70), B = (180 - A) / 2;
+        return { q: `Triangle $ABC$ is isosceles, with $AB = AC$ and angle $BAC = ${A}^\\circ$. Find angle $ABC$.`, how: one, nums: [B], a: `${B}^\\circ`,
+          sol: [`AB = AC, \\text{ so the base angles } ABC \\text{ and } ACB \\text{ are equal}`, `ABC + ACB = 180 - ${A} = ${180 - A}`, `ABC = ${180 - A} \\div 2 = ${B}^\\circ`] }; }
+      const B = r.int(25, 85), A = 180 - 2 * B;
+      return { q: `Triangle $PQR$ is isosceles, with $PQ = PR$ and angle $PQR = ${B}^\\circ$. Find angle $QPR$.`, how: one, nums: [A], a: `${A}^\\circ`,
+        sol: [`PQ = PR, \\text{ so angle } PRQ = PQR = ${B}^\\circ`, `QPR = 180 - 2 \\times ${B} = ${A}^\\circ`] };
+    }
+    if (m === 7) {
+      if (r() < 0.6) { const [s, l, o, why, turn] = r.pick(igAngSym);
+        return { q: `Write down the number of lines of symmetry and the order of rotational symmetry of ${s}.`, how: 'Type the number of lines, then the order, separated by a comma.', ordered: true, nums: [l, o], a: `${l} \\text{ lines},\\ \\text{order } ${o}`,
+          sol: [`\\text{Lines of symmetry: ${why}, so } ${l}`, `\\text{It looks the same after ${turn}, so the order is } ${o}`] }; }
+      const [s, p, why] = r.pick(igAngSolid);
+      return { q: `How many planes of symmetry does ${s} have?`, how: one, nums: [p], a: String(p), sol: [`\\text{${why}}`, `\\text{planes of symmetry} = ${p}`] };
+    }
+    if (m === 8) {
+      const n = r.pick([8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45]), E = 360 / n, I = 180 - E;
+      if (r() < 0.5) return { q: `Each interior angle of a regular polygon is $${I}^\\circ$. How many sides does it have?`, how: one, nums: [n], a: String(n), sol: [`\\text{exterior} = 180 - ${I} = ${E}^\\circ`, `n = 360 \\div ${E} = ${n}`] };
+      return { q: `Find the size of one exterior angle of a regular polygon with $${n}$ sides.`, how: one, nums: [E], a: `${E}^\\circ`, sol: [`\\text{The exterior angles add up to } 360^\\circ`, `360 \\div ${n} = ${E}^\\circ`] };
+    }
     const n = r.pick([5, 6, 8, 9, 10, 12, 15, 18, 20]);
     return r() < 0.5 ? { q: `Find the size of one interior angle of a regular polygon with $${n}$ sides.`, how: one, nums: [180 - 360 / n], a: `${180 - 360 / n}^\\circ`, sol: [`\\text{exterior} = 360 \\div ${n} = ${360 / n}^\\circ`, `\\text{interior} = 180 - ${360 / n} = ${180 - 360 / n}^\\circ`] }
       : { q: `Each exterior angle of a regular polygon is $${360 / n}^\\circ$. How many sides does it have?`, how: one, nums: [n], a: String(n), sol: [`n = 360 \\div ${360 / n} = ${n}`] };
@@ -186,8 +259,62 @@
     return r() < 0.5 ? { q: `A right-angled triangle has shorter sides $${a}$ cm and $${b}$ cm. Find the hypotenuse to 3 significant figures.`, how: sf3, nums: [Math.hypot(a, b)], tol: 0.005, a: EL.sig(Math.hypot(a, b), 3) + '', sol: [`c = \\sqrt{${a}^2 + ${b}^2} = \\sqrt{${a * a + b * b}}`] }
       : { q: `In a right-angled triangle the side opposite angle $\\theta$ is $${a}$ cm and the adjacent side is $${b}$ cm. Find $\\theta$ in degrees, to 1 decimal place.`, how: dp(1), nums: [Math.atan(a / b) / deg], tol: 0.06, a: rd(Math.atan(a / b) / deg, 1) + '^\\circ', sol: [`\\tan\\theta = \\dfrac{${a}}{${b}}`, `\\theta = \\tan^{-1}\\left(\\dfrac{${a}}{${b}}\\right) = ${rd(Math.atan(a / b) / deg, 1)}^\\circ`] };
   };
+  /* ig-trigfun: exact values, the graphs of sine, cosine and tangent, and equations from 0° to 360° */
+  /* every x from 0° to 360° with sin x, cos x or tan x equal to v */
+  const igTfSolve = (fn, v) => { const a = fn === 'sin' ? Math.asin(v) / deg : fn === 'cos' ? Math.acos(v) / deg : Math.atan(v) / deg;
+    const b = fn === 'sin' ? [a, 180 - a] : fn === 'cos' ? [a, 360 - a] : [a, a + 180, a + 360];
+    return [...new Set(b.map((x) => rd(((x % 360) + 360) % 360, 6)))].filter((x) => x >= 0 && x <= 360).sort((p, q) => p - q); };
+  const igTfDeg = (xs) => xs.map((x) => (Math.abs(x - Math.round(x)) < 1e-6 ? String(Math.round(x)) : rd(x, 1).toFixed(1)) + '^\\circ').join(',\\ ');
+  const igTfSym = { sin: 'x \\text{ and } 180^\\circ - x', cos: 'x \\text{ and } 360^\\circ - x', tan: 'x \\text{ and } x + 180^\\circ' };
+  /* exact values with rational products: [term, its value written out, p, q] */
+  const igTfTerms = [['\\sin 30^\\circ', '\\tfrac12', 1, 2], ['\\cos 60^\\circ', '\\tfrac12', 1, 2], ['\\tan 45^\\circ', '1', 1, 1], ['\\sin 90^\\circ', '1', 1, 1], ['\\cos 0^\\circ', '1', 1, 1], ['\\cos 90^\\circ', '0', 0, 1],
+    ['\\sin 60^\\circ \\cos 30^\\circ', '\\tfrac{\\sqrt3}{2} \\times \\tfrac{\\sqrt3}{2}', 3, 4], ['\\sin 45^\\circ \\cos 45^\\circ', '\\tfrac{\\sqrt2}{2} \\times \\tfrac{\\sqrt2}{2}', 1, 2], ['\\tan 60^\\circ \\tan 30^\\circ', '\\sqrt3 \\times \\tfrac{\\sqrt3}{3}', 1, 1],
+    ['\\sin 60^\\circ \\tan 60^\\circ', '\\tfrac{\\sqrt3}{2} \\times \\sqrt3', 3, 2], ['\\cos 30^\\circ \\tan 30^\\circ', '\\tfrac{\\sqrt3}{2} \\times \\tfrac{\\sqrt3}{3}', 1, 2], ['\\tan 30^\\circ \\sin 60^\\circ', '\\tfrac{\\sqrt3}{3} \\times \\tfrac{\\sqrt3}{2}', 1, 2]];
   G['ig-trigfun'] = (r) => {
-    const [fn, k, a] = r.pick([['\\sin', '\\tfrac12', 30], ['\\sin', '\\tfrac{\\sqrt3}{2}', 60], ['\\cos', '\\tfrac12', 60], ['\\cos', '\\tfrac{\\sqrt2}{2}', 45], ['\\sin', '-\\tfrac12', -30], ['\\cos', '-\\tfrac12', 120]]);
+    const m = r.int(0, 5);
+    if (m === 1) {
+      const i = r.int(0, igTfTerms.length - 1); let j = r.int(0, igTfTerms.length - 2); if (j >= i) j++;
+      const [t1, w1, p1, q1] = igTfTerms[i], [t2, w2, p2, q2] = igTfTerms[j], c1 = r.pick([1, 2, 3, 4, 6]), c2 = r.pick([1, 2, 3, 4]), s = r() < 0.6 ? 1 : -1;
+      const cf = (c, t) => (c === 1 ? t : `${c}${t}`), num = c1 * p1 * q2 + s * c2 * p2 * q1, den = q1 * q2;
+      return { q: `Without using a calculator, find the exact value of $${cf(c1, t1)} ${s < 0 ? '-' : '+'} ${cf(c2, t2)}$.`, how: one, nums: [num / den], a: F(num, den),
+        sol: [`= ${c1 === 1 ? w1 : `${c1}\\left(${w1}\\right)`} ${s < 0 ? '-' : '+'} ${c2 === 1 ? w2 : `${c2}\\left(${w2}\\right)`}`, `= ${F(c1 * p1, q1)} ${s < 0 ? '-' : '+'} ${F(c2 * p2, q2)}`, `= ${F(num, den)}`] };
+    }
+    if (m === 2) {
+      const [k, a] = r.pick([['1', 45], ['\\sqrt3', 60], ['\\tfrac{\\sqrt3}{3}', 30], ['-1', -45], ['-\\sqrt3', -60], ['-\\tfrac{\\sqrt3}{3}', -30]]), s = igTfSolve('tan', Math.tan(a * deg));
+      return { q: `Solve $\\tan x = ${k}$ for $0^\\circ \\le x \\le 360^\\circ$.`, how: 'Type both angles in degrees, separated by a comma.', nums: s, a: igTfDeg(s),
+        sol: [`\\text{Principal value } x = ${a}^\\circ`, `\\tan x \\text{ repeats every } 180^\\circ \\text{ (asymptotes at } 90^\\circ \\text{ and } 270^\\circ\\text{)}`, `x = ${igTfDeg(s)}`] };
+    }
+    if (m === 3) {
+      if (r() < 0.6) {
+        const fn = r.pick(['sin', 'cos']), a = r.pick([2, 4, 6]), v = r.pick([0.5, -0.5]), b = r.nz(-5, 5), c = b + a * v, s = igTfSolve(fn, v);
+        return { q: `Solve $${a}\\${fn} x ${b < 0 ? '-' : '+'} ${Math.abs(b)} = ${c}$ for $0^\\circ \\le x \\le 360^\\circ$.`, how: 'Type both angles in degrees, separated by a comma.', nums: s, a: igTfDeg(s),
+          sol: [`${a}\\${fn} x = ${c} ${b < 0 ? '+' : '-'} ${Math.abs(b)} = ${a * v}`, `\\${fn} x = ${v < 0 ? '-' : ''}\\tfrac12`, `\\text{Principal value } ${(fn === 'sin' ? Math.asin(v) : Math.acos(v)) / deg}^\\circ, \\text{ then use } ${igTfSym[fn]}`, `x = ${igTfDeg(s)}`] };
+      }
+      const [eq, fn, k, v] = r.pick([['2\\sin x = \\sqrt3', 'sin', '\\tfrac{\\sqrt3}{2}', Math.sqrt(3) / 2], ['2\\cos x + \\sqrt3 = 0', 'cos', '-\\tfrac{\\sqrt3}{2}', -Math.sqrt(3) / 2], ['\\sqrt2\\sin x = 1', 'sin', '\\tfrac{1}{\\sqrt2} = \\tfrac{\\sqrt2}{2}', Math.SQRT1_2],
+        ['\\sqrt2\\cos x + 1 = 0', 'cos', '-\\tfrac{\\sqrt2}{2}', -Math.SQRT1_2], ['\\sqrt3\\tan x = 1', 'tan', '\\tfrac{1}{\\sqrt3} = \\tfrac{\\sqrt3}{3}', 1 / Math.sqrt(3)], ['\\tan x + 1 = 0', 'tan', '-1', -1], ['2\\sin x + \\sqrt3 = 0', 'sin', '-\\tfrac{\\sqrt3}{2}', -Math.sqrt(3) / 2], ['2\\cos x = \\sqrt2', 'cos', '\\tfrac{\\sqrt2}{2}', Math.SQRT1_2]]);
+      const s = igTfSolve(fn, v), p = rd((fn === 'sin' ? Math.asin(v) : fn === 'cos' ? Math.acos(v) : Math.atan(v)) / deg, 6);
+      return { q: `Solve $${eq}$ for $0^\\circ \\le x \\le 360^\\circ$.`, how: 'Type both angles in degrees, separated by a comma.', nums: s, a: igTfDeg(s),
+        sol: [`\\${fn} x = ${k}`, `\\text{Principal value } ${p}^\\circ, \\text{ then use } ${igTfSym[fn]}`, `x = ${igTfDeg(s)}`] };
+    }
+    if (m === 4) {
+      const fn = r.pick(['sin', 'cos', 'tan']), sg = r() < 0.6 ? 1 : -1;
+      const v = sg * (fn === 'tan' ? r.pick([1.2, 1.5, 1.8, 2.2, 2.4, 2.5, 2.8, 3, 3.5, 4, 4.5, 0.5, 0.6, 0.7, 0.8, 0.9]) : r.pick([0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.9, 0.15, 0.25, 0.35, 0.45, 0.65, 0.75, 0.85]));
+      const s = igTfSolve(fn, v), p = (fn === 'sin' ? Math.asin(v) : fn === 'cos' ? Math.acos(v) : Math.atan(v)) / deg, P2 = rd(p, 2).toFixed(2), o = (x) => rd(x, 2).toFixed(2) + '^\\circ';
+      const more = fn === 'cos' ? [`\\text{The graph is symmetrical about } 180^\\circ\\text{: } 360^\\circ - ${P2}^\\circ = ${o(360 - p)}`]
+        : fn === 'sin' ? (p >= 0 ? [`\\text{The graph is symmetrical about } 90^\\circ\\text{: } 180^\\circ - ${P2}^\\circ = ${o(180 - p)}`] : [`${P2}^\\circ \\text{ is outside the range: use } 180^\\circ - x \\text{ and } 360^\\circ + x`, `180^\\circ + ${rd(-p, 2).toFixed(2)}^\\circ = ${o(180 - p)},\\quad 360^\\circ - ${rd(-p, 2).toFixed(2)}^\\circ = ${o(360 + p)}`])
+        : (p >= 0 ? [`\\tan x \\text{ repeats every } 180^\\circ\\text{: } ${P2}^\\circ + 180^\\circ = ${o(p + 180)}`] : [`${P2}^\\circ \\text{ is outside the range; } \\tan x \\text{ repeats every } 180^\\circ`, `${P2}^\\circ + 180^\\circ = ${o(p + 180)},\\quad ${P2}^\\circ + 360^\\circ = ${o(p + 360)}`]);
+      return { q: `Solve $\\${fn} x = ${v}$ for $0^\\circ \\le x \\le 360^\\circ$, giving your answers correct to 1 decimal place.`, how: 'Type both angles in degrees, separated by a comma, to 1 decimal place.', nums: s, dp: 1, a: igTfDeg(s),
+        sol: [`\\text{Calculator: } \\${fn}^{-1}(${v}) = ${P2}^\\circ`].concat(more, [`x = ${igTfDeg(s)}`]) };
+    }
+    if (m === 5) {
+      const k = r.int(0, 3);
+      if (k === 0) { const a = r.int(5, 85); return { q: `Find the angle $x$, where $90^\\circ < x < 180^\\circ$, such that $\\sin x = \\sin ${a}^\\circ$.`, how: one, nums: [180 - a], a: `${180 - a}^\\circ`, sol: [`\\sin x = \\sin(180^\\circ - x)`, `x = 180 - ${a} = ${180 - a}^\\circ`] }; }
+      if (k === 1) { const a = r.int(95, 175); return { q: `Find the angle $x$, where $0^\\circ < x < 90^\\circ$, such that $\\sin x = \\sin ${a}^\\circ$.`, how: one, nums: [180 - a], a: `${180 - a}^\\circ`, sol: [`\\sin x = \\sin(180^\\circ - x)`, `x = 180 - ${a} = ${180 - a}^\\circ`] }; }
+      let a = r.int(5, 175); if (a === 90) a = 80;
+      if (k === 2) return { q: `Find the angle $x$, where $180^\\circ < x < 360^\\circ$, such that $\\cos x = \\cos ${a}^\\circ$.`, how: one, nums: [360 - a], a: `${360 - a}^\\circ`, sol: [`\\cos x = \\cos(360^\\circ - x)`, `x = 360 - ${a} = ${360 - a}^\\circ`] };
+      return { q: `Find the angle $x$, where $180^\\circ < x < 360^\\circ$, such that $\\tan x = \\tan ${a}^\\circ$.`, how: one, nums: [a + 180], a: `${a + 180}^\\circ`, sol: [`\\tan x \\text{ repeats every } 180^\\circ`, `x = ${a} + 180 = ${a + 180}^\\circ`] };
+    }
+    const [fn, k, a] = r.pick([['\\sin', '\\tfrac12', 30], ['\\sin', '\\tfrac{\\sqrt3}{2}', 60], ['\\cos', '\\tfrac12', 60], ['\\cos', '\\tfrac{\\sqrt2}{2}', 45], ['\\sin', '-\\tfrac12', -30], ['\\cos', '-\\tfrac12', 120], ['\\sin', '\\tfrac{\\sqrt2}{2}', 45], ['\\cos', '\\tfrac{\\sqrt3}{2}', 30], ['\\cos', '-\\tfrac{\\sqrt2}{2}', 135], ['\\sin', '-\\tfrac{\\sqrt3}{2}', -60]]);
     const s = fn === '\\sin' ? [a < 0 ? 180 - a : a, a < 0 ? 360 + a : 180 - a] : [a, 360 - a];
     return { q: `Solve $${fn} x = ${k}$ for $0^\\circ \\le x \\le 360^\\circ$.`, how: 'Type both angles in degrees, separated by a comma.', nums: s, a: s.map((v) => v + '^\\circ').join(',\\ '),
       sol: [`\\text{Principal value } ${a}^\\circ`, fn === '\\sin' ? `\\text{Use symmetry: } x \\text{ and } 180^\\circ - x` : `\\text{Use symmetry: } x \\text{ and } 360^\\circ - x`, `x = ${s.join('^\\circ,\\ ')}^\\circ`] };
@@ -231,7 +358,66 @@
     const f = r.int(5, 40), tot = r.pick([60, 72, 90, 120, 180]);
     return { q: `In a pie chart of $${tot}$ people, a category has $${Math.min(f, tot - 1)}$ people. Find the angle of its sector.`, how: one, nums: [(Math.min(f, tot - 1) / tot) * 360], tol: 1e-3, a: rd((Math.min(f, tot - 1) / tot) * 360, 2) + '^\\circ', sol: [`\\dfrac{${Math.min(f, tot - 1)}}{${tot}} \\times 360^\\circ`] };
   };
+  /* ig-cumfreq: cumulative frequency tables and reading the median, quartiles, percentiles and IQR */
+  const igCfCtx = [{ v: 't', s0: 0, w: 10, what: 'the times, $t$ minutes, taken by', who: 'runners' }, { v: 'm', s0: 100, w: 20, what: 'the masses, $m$ grams, of', who: 'apples' },
+    { v: 'h', s0: 0, w: 5, what: 'the heights, $h$ cm, of', who: 'seedlings' }, { v: 'x', s0: 0, w: 20, what: 'the marks, $x$, of', who: 'students' }, { v: 'l', s0: 20, w: 5, what: 'the lengths, $l$ cm, of', who: 'fish' }, { v: 'd', s0: 0, w: 4, what: 'the distances, $d$ km, travelled to school by', who: 'students' }];
+  const igCfStats = [['median', 1, 2, '\\tfrac12'], ['lower quartile', 1, 4, '\\tfrac14'], ['upper quartile', 3, 4, '\\tfrac34'], ['90th percentile', 9, 10, '0.9'], ['10th percentile', 1, 10, '0.1'], ['80th percentile', 8, 10, '0.8'], ['20th percentile', 2, 10, '0.2'], ['60th percentile', 6, 10, '0.6'], ['40th percentile', 4, 10, '0.4']];
+  /* tot split into k classes, more in the middle classes than at the ends, each at least 1 */
+  const igCfParts = (r, tot, k) => { if (k === 0) return []; const wt = Array.from({ length: k }, (_, i) => (1 + Math.min(i, k - 1 - i)) * (0.5 + r())), W = wt.reduce((a, b) => a + b);
+    const f = wt.map((x) => 1 + Math.floor(((tot - k) * x) / W)); f[Math.floor((k - 1) / 2)] += tot - f.reduce((a, b) => a + b); return f; };
+  const igCfCum = (f) => { let s = 0; return f.map((x) => (s += x)); };
+  const igCfTable = (c, n, cf) => `The cumulative frequency table shows ${c.what} $${n}$ ${c.who}: ${cf.map((y, i) => `$${c.v} \\le ${c.s0 + (i + 1) * c.w}$: $${y}$`).join('; ')}.`;
   G['ig-cumfreq'] = (r) => {
+    const m = r.int(0, 6), c = r.pick(igCfCtx), up = (i) => c.s0 + (i + 1) * c.w;
+    if (m === 1) {
+      const k = 5, f = igCfParts(r, r.int(30, 70), k), n = f.reduce((a, b) => a + b), cf = igCfCum(f);
+      const tab = `The table shows ${c.what} $${n}$ ${c.who}: ${f.map((y, i) => `$${up(i - 1)} < ${c.v} \\le ${up(i)}$: $${y}$`).join('; ')}.`;
+      if (r() < 0.5) return { q: `${tab} Find the cumulative frequencies, in order.`, how: 'Type the cumulative frequencies in order, separated by commas.', ordered: true, nums: cf, a: cf.join(',\\ '),
+        sol: [`\\text{Keep a running total: } ${f[0]},\\quad ${cf[0]} + ${f[1]} = ${cf[1]},\\quad ${cf[1]} + ${f[2]} = ${cf[2]}`, `${cf[2]} + ${f[3]} = ${cf[3]},\\quad ${cf[3]} + ${f[4]} = ${cf[4]}`, `\\text{Check: the last one is the total, } ${n}`] };
+      const i = r.int(1, k - 1);
+      return { q: `${tab} A cumulative frequency diagram is drawn. Write down the coordinates of the point plotted for the class $${up(i - 1)} < ${c.v} \\le ${up(i)}$.`, how: 'Type x, y separated by a comma.', ordered: true, nums: [up(i), cf[i]], a: `(${up(i)}, ${cf[i]})`,
+        sol: [`\\text{cumulative frequency} = ${f.slice(0, i + 1).join(' + ')} = ${cf[i]}`, `\\text{Plot it at the upper class boundary, } ${up(i)}`, `(${up(i)}, ${cf[i]})`] };
+    }
+    if (m === 2 || m === 3) {
+      const n = m === 3 ? r.pick([40, 50, 80, 100, 200]) : r.int(4, 15) * 10, k = 5, cf = igCfCum(igCfParts(r, n, k)), b = r.int(0, k - 2);
+      if (m === 3) { const over = r() < 0.5, cnt = over ? n - cf[b] : cf[b], pc = rd((cnt / n) * 100, 4);
+        return { q: `${igCfTable(c, n, cf)} What percentage of the ${c.who} have $${c.v} ${over ? '>' : '\\le'} ${up(b)}$?`, how: 'Type the percentage as a number.', nums: [pc], a: `${pc}\\%`,
+          sol: (over ? [`${c.v} \\le ${up(b)}\\text{: } ${cf[b]}, \\text{ so } ${c.v} > ${up(b)}\\text{: } ${n} - ${cf[b]} = ${cnt}`] : [`\\text{Read the table at } ${c.v} = ${up(b)}\\text{: } ${cf[b]}`]).concat([`\\dfrac{${cnt}}{${n}} \\times 100 = ${pc}\\%`]) }; }
+      if (r() < 0.5) return { q: `${igCfTable(c, n, cf)} How many of the ${c.who} have $${c.v} > ${up(b)}$?`, how: one, nums: [n - cf[b]], a: String(n - cf[b]),
+        sol: [`\\text{The table counts the values up to } ${up(b)}\\text{: } ${cf[b]}`, `\\text{more than } ${up(b)}\\text{: } ${n} - ${cf[b]} = ${n - cf[b]}`] };
+      const e = r.int(b + 1, k - 1);
+      return { q: `${igCfTable(c, n, cf)} How many of the ${c.who} have $${up(b)} < ${c.v} \\le ${up(e)}$?`, how: one, nums: [cf[e] - cf[b]], a: String(cf[e] - cf[b]),
+        sol: [`${c.v} \\le ${up(e)}\\text{: } ${cf[e]},\\quad ${c.v} \\le ${up(b)}\\text{: } ${cf[b]}`, `${cf[e]} - ${cf[b]} = ${cf[e] - cf[b]}`] };
+    }
+    if (m === 4) {
+      const n = r.pick([40, 60, 80, 100, 120, 200]), [lab, p, q, mul] = r.pick(igCfStats), T = (n * p) / q, k = 5;
+      let bs = []; for (let b = 0; b <= k - 2; b++) if (T >= b + 1 && n - T >= k - 1 - b) bs.push(b);
+      const pref = Math.round((T / n) * k) - 1, near = bs.filter((b) => b > 0 && Math.abs(b - pref) <= 1);
+      const b = r.pick(near.length ? near : bs), cf = igCfCum(igCfParts(r, T, b + 1).concat(igCfParts(r, n - T, k - 1 - b)));
+      return { q: `${igCfTable(c, n, cf)} A cumulative frequency curve is drawn through these points. Use it to find the ${lab}.`, how: one, nums: [up(b)], a: String(up(b)),
+        sol: [`\\text{${lab} at } ${mul} \\times ${n} = ${T}`, `\\text{The cumulative frequency is } ${T} \\text{ at } ${c.v} = ${up(b)}, \\text{ a plotted point}`, `\\text{${lab}} = ${up(b)}`] };
+    }
+    if (m === 5) {
+      const n = r.pick([40, 60, 80, 100, 120, 200]), k = 6, bL = r.int(0, 2), bU = r.int(bL + 1, 4);
+      const cf = igCfCum(igCfParts(r, n / 4, bL + 1).concat(igCfParts(r, n / 2, bU - bL), igCfParts(r, n / 4, k - 1 - bU)));
+      return { q: `${igCfTable(c, n, cf)} A cumulative frequency curve is drawn through these points. Use it to find the interquartile range.`, how: one, nums: [up(bU) - up(bL)], a: String(up(bU) - up(bL)),
+        sol: [`Q_1 \\text{ at } \\tfrac14 \\times ${n} = ${n / 4}\\text{, so } Q_1 = ${up(bL)}`, `Q_3 \\text{ at } \\tfrac34 \\times ${n} = ${(3 * n) / 4}\\text{, so } Q_3 = ${up(bU)}`, `\\text{IQR} = ${up(bU)} - ${up(bL)} = ${up(bU) - up(bL)}`] };
+    }
+    if (m === 6) {
+      const n = r.pick([40, 60, 80, 100, 120, 200]), [lab, p, q, mul] = r.pick(igCfStats.slice(0, 4)), T = (n * p) / q, k = 5;
+      for (let t = 0; t < 40; t++) {
+        const j = Math.min(k - 2, Math.max(1, Math.floor((T / n) * k))), f = r.int(4, Math.max(5, Math.round(n / 3))), d = r.int(1, f - 1), c0 = T - d;
+        if ((d * c.w * 10) % f || c0 < 2 * j || n - c0 - f < 2 * (k - 1 - j)) continue;
+        const cf = igCfCum(igCfParts(r, c0, j).concat([f], igCfParts(r, n - c0 - f, k - 1 - j))), L = up(j - 1), x = rd(L + (d * c.w) / f, 4);
+        return { q: `${igCfTable(c, n, cf)} A cumulative frequency graph is drawn by joining these points with straight lines. Use it to estimate the ${lab}.`, how: one, nums: [x], a: String(x),
+          sol: [`\\text{${lab} at } ${mul} \\times ${n} = ${T}`, `${T} \\text{ lies between } (${L}, ${c0}) \\text{ and } (${L + c.w}, ${c0 + f})`, `${c.v} = ${L} + \\dfrac{${T} - ${c0}}{${c0 + f} - ${c0}} \\times ${c.w} = ${L} + \\dfrac{${d}}{${f}} \\times ${c.w}`, `= ${x}`] };
+      }
+      return G['ig-cumfreq'](r);
+    }
+    if (m === 0 && r() < 0.6) {
+      const n = r.pick([40, 60, 80, 100, 120, 200]), [lab, p, q, mul] = r.pick(igCfStats.filter((s) => s[0] !== 'upper quartile')), T = (n * p) / q;
+      return { q: `A cumulative frequency curve shows $${n}$ values. At what cumulative frequency do you read the ${lab}?`, how: one, nums: [T], a: String(T), sol: [`${mul} \\times ${n} = ${T}`] };
+    }
     const n = r.pick([40, 60, 80, 100, 120, 200]);
     return { q: `A cumulative frequency curve shows $${n}$ values. At what cumulative frequency do you read the upper quartile?`, how: one, nums: [(3 * n) / 4], a: String((3 * n) / 4), sol: [`\\tfrac34 \\times ${n} = ${(3 * n) / 4}`] };
   };
@@ -793,8 +979,62 @@
     return { q: `Find the centre and radius of the circle $x^2 + y^2 ${D < 0 ? '-' : '+'} ${Math.abs(D)}x ${E < 0 ? '-' : '+'} ${Math.abs(E)}y ${Fc < 0 ? '-' : '+'} ${Math.abs(Fc)} = 0$. Type the centre's coordinates, then the radius.`, how: 'Type a, b, r separated by commas.', ordered: true, nums: [a, b, rr], a: `(${a}, ${b}),\\ r = ${rr}`,
       sol: [`(x ${a < 0 ? '+' : '-'} ${Math.abs(a)})^2 + (y ${b < 0 ? '+' : '-'} ${Math.abs(b)})^2 = ${rr * rr}`, `\\text{centre } (${a}, ${b}),\\ r = ${rr}`] };
   };
+  /* ma-param helpers: "2 + 5\cos t", "(x - 2)", " + 3" and a coefficient that drops a 1 */
+  const mpLin_ = (c, k, fn) => (c === 0 ? '' : `${c} + `) + `${k === 1 ? '' : k}${fn}`;
+  const mpSh_ = (s, v) => (v === 0 ? s : `(${s} ${v > 0 ? '-' : '+'} ${Math.abs(v)})`);
+  const mpK_ = (v) => (v === 0 ? '' : v < 0 ? ` - ${-v}` : ` + ${v}`);
+  const mpC_ = (p, q) => { const s = F(p, q); return s === '1' ? '' : s; };
+  const mpT_ = (v, s) => (v === 0 ? '' : `${v < 0 ? ' - ' : ' + '}${Math.abs(v) === 1 ? '' : Math.abs(v)}${s}`);
   G['ma-param'] = (r) => {
-    const a = r.int(2, 5), b = r.int(1, 4);
+    const kind = r.int(0, 6);
+    if (kind === 1) { /* a circle: centre and radius */
+      const a = r.int(-6, 6), b = r.int(-6, 6), rr = r.int(2, 9);
+      return { q: `A curve has parametric equations $x = ${mpLin_(a, rr, '\\cos t')}$, $y = ${mpLin_(b, rr, '\\sin t')}$, $0 \\le t < 2\\pi$. Show that the curve is a circle, and find its centre and radius. Type the centre's coordinates, then the radius.`, how: 'Type a, b, r separated by commas.', ordered: true, nums: [a, b, rr], a: `(${a}, ${b}),\\ r = ${rr}`,
+        sol: [`\\cos t = \\dfrac{x${mpK_(-a)}}{${rr}},\\quad \\sin t = \\dfrac{y${mpK_(-b)}}{${rr}}`, `\\cos^2 t + \\sin^2 t = 1 \\Rightarrow ${mpSh_('x', a)}^2 + ${mpSh_('y', b)}^2 = ${rr * rr}`, `\\text{centre } (${a}, ${b}),\\ \\text{radius } ${rr}`] };
+    }
+    if (kind === 2) { /* a trigonometric parameter: use an identity */
+      const a = r.int(2, 5), b = r.int(1, 6), v = r.int(0, 3);
+      const [xt, yt, how2, expr, ans] = [
+        [`${a}\\sin t`, `${b}\\cos 2t`, `\\cos 2t = 1 - 2\\sin^2 t = 1 - \\dfrac{2x^2}{${a * a}}`, `${b}-${2 * b}*x^2/${a * a}`, `${b} - ${mpC_(2 * b, a * a)}x^2`],
+        [`${a}\\cos t`, `${b}\\cos 2t`, `\\cos 2t = 2\\cos^2 t - 1 = \\dfrac{2x^2}{${a * a}} - 1`, `${2 * b}*x^2/${a * a}-${b}`, `${mpC_(2 * b, a * a)}x^2 - ${b}`],
+        [`${a}\\tan t`, `${b}\\sec^2 t`, `\\sec^2 t = 1 + \\tan^2 t = 1 + \\dfrac{x^2}{${a * a}}`, `${b}+${b}*x^2/${a * a}`, `${b} + ${mpC_(b, a * a)}x^2`],
+        [`${a}\\cos t`, `${b}\\sin^2 t`, `\\sin^2 t = 1 - \\cos^2 t = 1 - \\dfrac{x^2}{${a * a}}`, `${b}-${b}*x^2/${a * a}`, `${b} - ${mpC_(b, a * a)}x^2`]][v];
+      return { q: `A curve has parametric equations $x = ${xt}$, $y = ${yt}$. Find a Cartesian equation of the curve in the form $y = f(x)$.`, how: ex(), expr, a: `y = ${ans}`,
+        sol: [`${v === 2 ? '\\tan' : v === 0 ? '\\sin' : '\\cos'} t = \\dfrac{x}{${a}}`, how2, `y = ${b === 1 ? '' : b}\\left(${how2.split('=').pop().trim()}\\right) = ${ans}`] };
+    }
+    if (kind === 3) { /* a reciprocal curve */
+      const a = r.int(1, 4), p = r.int(-4, 4), b = r.int(1, 6);
+      return { q: `A curve has parametric equations $x = ${a === 1 ? '' : a}t${mpK_(p)}$, $y = \\dfrac{${b}}{t}$, $t \\ne 0$. Find a Cartesian equation of the curve in the form $y = f(x)$.`, how: ex(), expr: `${a * b}/(x-(${p}))`, a: `y = \\dfrac{${a * b}}{x${mpK_(-p)}}`,
+        sol: [`t = \\dfrac{x${mpK_(-p)}}{${a}}`, `y = ${b} \\div \\dfrac{x${mpK_(-p)}}{${a}}`, `y = \\dfrac{${a * b}}{x${mpK_(-p)}}`] };
+    }
+    if (kind === 4) { /* meeting a line */
+      const t1 = r.int(-4, 4), t2 = t1 + 2 * r.nz(-3, 3); if (t2 < -5 || t2 > 5) return G['ma-param'](r);
+      const s = (t1 + t2) / 2, pr = t1 * t2, yTerm = s === 0 ? '' : `${s > 0 ? ' - ' : ' + '}${Math.abs(s) === 1 ? '' : Math.abs(s)}y`;
+      const [u, w] = t1 < t2 ? [t1, t2] : [t2, t1];
+      return { q: `The curve $C$ has parametric equations $x = t^2$, $y = 2t$. Find the coordinates of the points where $C$ meets the line $x${yTerm}${mpK_(pr)} = 0$.`, how: 'Type both points, e.g. (4, 4), (1, -2).', nums: [u * u, 2 * u, w * w, 2 * w], a: `(${u * u}, ${2 * u}),\\ (${w * w}, ${2 * w})`,
+        sol: [`t^2${s === 0 ? '' : `${s > 0 ? ' - ' : ' + '}${Math.abs(s) === 1 ? '' : Math.abs(s)}(2t)`}${mpK_(pr)} = 0`, `${P([1, -2 * s, pr], 't')} = 0 \\Rightarrow ${mpSh_('t', u)}${mpSh_('t', w)} = 0`, `t = ${u} \\text{ or } t = ${w}`, `(${u * u}, ${2 * u}) \\text{ and } (${w * w}, ${2 * w})`] };
+    }
+    if (kind === 5) { /* modelling: constant velocity */
+      if (r() < 0.5) {
+        const T = r.int(2, 8), qv = r.int(1, 5), y0 = qv * T, p = r.nz(-4, 6), x0 = r.int(-10, 10), X = x0 + p * T;
+        return { q: `A particle moves in a plane so that its position at time $t$ seconds is given by $x = ${x0 === 0 ? mpT_(p, 't').replace(' + ', '').replace(' - ', '-') : x0 + mpT_(p, 't')}$, $y = ${y0} - ${qv === 1 ? '' : qv}t$ (in metres). Find the time when the particle crosses the $x$-axis, and the value of $x$ there.`, how: 'Type t, then x, separated by a comma.', ordered: true, nums: [T, X], a: `t = ${T},\\ x = ${X}`,
+          sol: [`\\text{On the } x\\text{-axis, } y = 0`, `${y0} - ${qv === 1 ? '' : qv}t = 0 \\Rightarrow t = ${T}`, `x = ${x0} + ${sq(p)} \\times ${T} = ${X}`] };
+      }
+      const T = r.int(2, 6), p = r.nz(-4, 5), qv = r.nz(-4, 5), x0 = r.int(-8, 8), y0 = r.int(-8, 8), t2 = r.int(1, 12); if (t2 === T) return G['ma-param'](r);
+      return { q: `A boat moves with constant velocity. At time $t = 0$ hours it is at $(${x0}, ${y0})$ and at $t = ${T}$ it is at $(${x0 + p * T}, ${y0 + qv * T})$, where distances are in km. Find its position at $t = ${t2}$.`, how: 'Type x, y separated by a comma.', ordered: true, nums: [x0 + p * t2, y0 + qv * t2], a: `(${x0 + p * t2}, ${y0 + qv * t2})`,
+        sol: [`\\text{Each hour: } \\dfrac{${p * T}}{${T}} = ${p} \\text{ in } x,\\ \\dfrac{${qv * T}}{${T}} = ${qv} \\text{ in } y`, `x = ${x0}${mpT_(p, 't')},\\quad y = ${y0}${mpT_(qv, 't')}`, `t = ${t2}: (${x0 + p * t2}, ${y0 + qv * t2})`] };
+    }
+    if (kind === 6) { /* the domain of the Cartesian form */
+      if (r() < 0.5) {
+        const p = r.int(-5, 5), m = r.int(1, 4), n = r.int(1, 4), c = r.int(-3, 3), hi = p + Math.max(m, n) ** 2;
+        return { q: `A curve has parametric equations $x = t^2${mpK_(p)}$, $y = 3t${mpK_(c)}$, $-${m} \\le t \\le ${n}$. Find the domain of the Cartesian equation of the curve: type the least and the greatest value of $x$.`, how: 'Type the least value, then the greatest, separated by a comma.', ordered: true, nums: [p, hi], a: `${p} \\le x \\le ${hi}`,
+          sol: [`t^2 \\text{ is least at } t = 0 \\text{, so the least } x \\text{ is } ${p}`, `t^2 \\text{ is greatest at } t = ${m >= n ? -m : n}: \\ x = ${Math.max(m, n) ** 2}${mpK_(p)} = ${hi}`, `${p} \\le x \\le ${hi}`] };
+      }
+      const p = r.int(-5, 5), k = r.int(2, 6), sin = r() < 0.5;
+      return { q: `A curve has parametric equations $x = ${p === 0 ? '' : `${p} + `}${k}\\${sin ? 'sin' : 'cos'} t$, $y = ${sin ? '\\cos' : '\\sin'} t$, $0 \\le t \\le ${sin ? '\\pi' : '\\tfrac{\\pi}{2}'}$. Find the domain of the Cartesian equation of the curve: type the least and the greatest value of $x$.`, how: 'Type the least value, then the greatest, separated by a comma.', ordered: true, nums: [p, p + k], a: `${p} \\le x \\le ${p + k}`,
+        sol: [`\\text{For } 0 \\le t \\le ${sin ? '\\pi' : '\\tfrac{\\pi}{2}'}: \\ 0 \\le \\${sin ? 'sin' : 'cos'} t \\le 1`, `${p} \\le x \\le ${p} + ${k} = ${p + k}`] };
+    }
+    const a = r.int(2, 6), b = r.int(1, 7);
     return { q: `A curve has $x = ${a}t$, $y = t^2 + ${b}$. Find the Cartesian equation in the form $y = f(x)$.`, how: ex(), expr: `x^2/${a * a}+${b}`, a: `y = \\dfrac{x^2}{${a * a}} + ${b}`, sol: [`t = \\dfrac{x}{${a}}`, `y = \\left(\\dfrac{x}{${a}}\\right)^2 + ${b}`] };
   };
   G['ma-binomial'] = (r) => {
@@ -808,7 +1048,76 @@
     return { q: `A geometric series has first term $${a}$ and common ratio $${rr}$. Find its sum to infinity.`, how: one, nums: [a / (1 - rr)], tol: 1e-4, a: rd(a / (1 - rr), 4) + '', sol: [`S_\\infty = \\dfrac{a}{1 - r} = \\dfrac{${a}}{1 - (${rr})} = ${rd(a / (1 - rr), 4)}`] };
   };
   G['ma-trigratio'] = (r) => G['ig-sincos'](r);
+  /* ma-trig1: angles in all four quadrants, exact values, the two identities and trigonometric equations */
+  /* every u in [lo, hi) degrees with sin u, cos u or tan u equal to v */
+  const maT1Roots = (fn, v, lo, hi) => {
+    if (fn !== 'tan' && Math.abs(v) > 1 + 1e-12) return [];
+    const w = fn === 'tan' ? v : Math.max(-1, Math.min(1, v)), a = (fn === 'sin' ? Math.asin(w) : fn === 'cos' ? Math.acos(w) : Math.atan(w)) / deg;
+    const base = fn === 'sin' ? [a, 180 - a] : fn === 'cos' ? [a, -a] : [a], per = fn === 'tan' ? 180 : 360, out = [];
+    base.forEach((b) => { for (let u = b - per * (Math.ceil((b - lo) / per) + 1); u < hi + per; u += per) if (u > lo - 1e-7 && u < hi - 1e-7) out.push(+rd(u, 6) || 0); });
+    return [...new Set(out)].sort((p, q) => p - q); };
+  const maT1Deg = (xs) => (xs.length ? xs.map((x) => (Math.abs(x - Math.round(x)) < 1e-6 ? String(Math.round(x)) : rd(x, 1).toFixed(1)) + '^\\circ').join(',\\ ') : '\\text{no solutions}');
+  const maT1Exact = (fn, v) => { const t = [[0.5, '\\tfrac12'], [Math.SQRT1_2, '\\tfrac{\\sqrt2}{2}'], [Math.sqrt(3) / 2, '\\tfrac{\\sqrt3}{2}'], [1, '1'], [0, '0'], [Math.sqrt(3), '\\sqrt3'], [1 / Math.sqrt(3), '\\tfrac{1}{\\sqrt3}']].find((e) => Math.abs(Math.abs(v) - e[0]) < 1e-9);
+    return t ? (v < 0 && t[0] ? '-' : '') + t[1] : String(rd(v, 4)); };
+  const maT1Terms = (ts) => { let s = ''; ts.forEach(([c, sym]) => { if (!c) return; const a = Math.abs(c); s += (s ? (c < 0 ? ' - ' : ' + ') : c < 0 ? '-' : '') + (a === 1 && sym ? '' : a) + sym; }); return s || '0'; };
+  /* the factor (b f - a) for the root a/b of a quadratic in f */
+  const maT1Fac = ([a, b], f) => (a === 0 ? f : `(${b === 1 ? '' : b}${f} ${a < 0 ? '+' : '-'} ${Math.abs(a)})`);
+  const maT1How = 'Type every solution in degrees, separated by commas.';
   G['ma-trig1'] = (r) => {
+    const m = r.int(0, 7);
+    if (m === 1) {
+      const k = r.pick([1, 1, 2, 3]), kx = k === 1 ? 'x' : k + 'x';
+      if (k === 1 && r() < 0.5) { const v = r.pick([-4, -3, -2.5, -1.5, -0.8, -0.4, 0.3, 0.6, 1.2, 1.5, 2, 2.5, 3, 4, 5]), xs = maT1Roots('tan', v, 0, 360), p = Math.atan(v) / deg;
+        return { q: `Solve $\\tan x = ${v}$ for $0^\\circ \\le x < 360^\\circ$, giving your answers to 1 decimal place.`, how: maT1How + ' Give them to 1 decimal place.', nums: xs, dp: 1, a: maT1Deg(xs),
+          sol: [`\\text{Principal value: } \\tan^{-1}(${v}) = ${rd(p, 2).toFixed(2)}^\\circ`, `\\tan \\text{ repeats every } 180^\\circ\\text{: add or subtract } 180^\\circ \\text{ to stay in the interval}`, `x = ${maT1Deg(xs)}`] }; }
+      const [v, tex] = r.pick([[1, '1'], [Math.sqrt(3), '\\sqrt3'], [1 / Math.sqrt(3), '\\tfrac{1}{\\sqrt3}'], [-1, '-1'], [-Math.sqrt(3), '-\\sqrt3'], [-1 / Math.sqrt(3), '-\\tfrac{1}{\\sqrt3}']]);
+      const us = maT1Roots('tan', v, 0, 360 * k), xs = us.map((u) => rd(u / k, 6)), p = rd(Math.atan(v) / deg, 6);
+      return { q: `Solve $\\tan ${kx} = ${tex}$ for $0^\\circ \\le x < 360^\\circ$.`, how: maT1How, nums: xs, tol: 0.01, a: maT1Deg(xs),
+        sol: [`\\text{Principal value: } ${kx} = ${p}^\\circ`].concat(k > 1 ? [`0^\\circ \\le ${kx} < ${360 * k}^\\circ\\text{, and } \\tan \\text{ repeats every } 180^\\circ`, `${kx} = ${maT1Deg(us)}`, `x = ${maT1Deg(xs)}`] : [`\\text{Add } 180^\\circ\\text{: } x = ${maT1Deg(xs)}`]) };
+    }
+    if (m === 2) {
+      const fn = r.pick(['sin', 'cos']), s = r() < 0.5 ? 1 : -1, al = r.pick([10, 15, 20, 25, 30, 40, 45, 50, 60, 70, 80]);
+      const [v, tex] = r.pick([[0.5, '\\tfrac12'], [-0.5, '-\\tfrac12'], [Math.SQRT1_2, '\\tfrac{\\sqrt2}{2}'], [Math.sqrt(3) / 2, '\\tfrac{\\sqrt3}{2}'], [-Math.sqrt(3) / 2, '-\\tfrac{\\sqrt3}{2}'], [-Math.SQRT1_2, '-\\tfrac{\\sqrt2}{2}']]);
+      const lo = s * al, us = maT1Roots(fn, v, lo, 360 + lo), xs = us.map((u) => rd(u - lo, 6)), arg = `x ${s < 0 ? '-' : '+'} ${al}^\\circ`, p = rd((fn === 'sin' ? Math.asin(v) : Math.acos(v)) / deg, 6);
+      return { q: `Solve $\\${fn}(${arg}) = ${tex}$ for $0^\\circ \\le x < 360^\\circ$.`, how: maT1How, nums: xs, tol: 0.01, a: maT1Deg(xs),
+        sol: [`\\text{Shift the interval: } ${lo}^\\circ \\le ${arg} < ${360 + lo}^\\circ`, `\\text{Principal value } ${p}^\\circ\\text{; the other from } ${fn === 'sin' ? '180^\\circ - ' + p + '^\\circ' : '360^\\circ - ' + p + '^\\circ'}`, `${arg} = ${maT1Deg(us)}`, `x = ${maT1Deg(xs)}`] };
+    }
+    if (m === 3 || m === 4) {
+      const fn = m === 4 ? 'cos' : r.pick(['sin', 'cos']), f = `\\${fn}\\theta`, f2 = `\\${fn}^2\\theta`, roots = [[1, 2], [-1, 2], [1, 1], [-1, 1], [0, 1], [2, 1], [-2, 1], [3, 1], [-3, 2], [3, 2]];
+      const r1 = r.pick(roots.slice(0, 5)); let r2 = r.pick(roots);
+      while (r2[0] * r1[1] === r1[0] * r2[1] || (m === 4 && r1[0] * r2[1] + r2[0] * r1[1] === 0)) r2 = r.pick(roots);
+      const A = r1[1] * r2[1], B = -(r1[1] * r2[0] + r2[1] * r1[0]), C = r1[0] * r2[0];
+      const vals = [r1, r2].map(([a, b]) => a / b), xs = [...new Set(vals.flatMap((v) => maT1Roots(fn, v, 0, 360)))].sort((p, q) => p - q);
+      const each = [r1, r2].map(([a, b]) => `${f} = ${F(a, b)}` + (Math.abs(a / b) > 1 ? `\\text{: no solutions, since } -1 \\le ${f} \\le 1` : `\\text{: } \\theta = ${maT1Deg(maT1Roots(fn, a / b, 0, 360))}`));
+      const facs = [r1, r2].sort((p, q) => (p[0] === 0 ? -1 : q[0] === 0 ? 1 : 0)).map((x) => maT1Fac(x, f)).join('');
+      const quad = maT1Terms([[A, f2], [B, f], [C, '']]);
+      if (m === 3) return { q: `Solve $${quad} = 0$ for $0^\\circ \\le \\theta < 360^\\circ$.`, how: maT1How, nums: xs, tol: 0.01, a: maT1Deg(xs),
+        sol: [`\\text{A quadratic in } ${f}\\text{: } ${facs} = 0`].concat(each, [`\\theta = ${maT1Deg(xs)}`]) };
+      /* A cos^2 + B cos + C = 0 written with sin^2: A sin^2 - B cos - (A + C) = 0 */
+      return { q: `Solve $${maT1Terms([[A, '\\sin^2\\theta'], [-B, '\\cos\\theta'], [-(A + C), '']])} = 0$ for $0^\\circ \\le \\theta < 360^\\circ$.`, how: maT1How, nums: xs, tol: 0.01, a: maT1Deg(xs),
+        sol: [`\\text{Use } \\sin^2\\theta = 1 - \\cos^2\\theta\\text{: } ${A === 1 ? '' : A}(1 - \\cos^2\\theta)${maT1Terms([[1, 'Z'], [-B, '\\cos\\theta'], [-(A + C), '']]).slice(1)} = 0`, `${quad} = 0 \\quad\\Rightarrow\\quad ${facs} = 0`].concat(each, [`\\theta = ${maT1Deg(xs)}`]) };
+    }
+    if (m === 5) {
+      let a = r.int(1, 7), b = r.nz(-9, 9); if (Math.abs(a) === Math.abs(b)) b = b < 0 ? b - 1 : b + 1;
+      const xs = maT1Roots('tan', b / a, 0, 360);
+      return { q: `Solve $${a === 1 ? '' : a}\\sin\\theta = ${b}\\cos\\theta$ for $0^\\circ \\le \\theta < 360^\\circ$, giving your answers to 1 decimal place.`, how: maT1How + ' Give them to 1 decimal place.', nums: xs, dp: 1, a: maT1Deg(xs),
+        sol: [`\\cos\\theta = 0 \\text{ would make } \\sin\\theta = \\pm 1\\text{, which does not fit, so divide by } \\cos\\theta`, `\\tan\\theta = ${F(b, a)}`, `\\text{Principal value } ${rd(Math.atan(b / a) / deg, 2).toFixed(2)}^\\circ\\text{; add } 180^\\circ \\text{ as needed}`, `\\theta = ${maT1Deg(xs)}`] };
+    }
+    if (m === 6) {
+      const [p, q, h] = r.pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [4, 3, 5], [12, 5, 13], [20, 21, 29]]), Q = r.int(1, 4), giv = r.pick(['sin', 'cos']), want = r.pick([giv === 'sin' ? 'cos' : 'sin', 'tan']);
+      const sS = Q <= 2 ? 1 : -1, sC = Q === 1 || Q === 4 ? 1 : -1, sin = [sS * p, h], cos = [sC * q, h], g = giv === 'sin' ? sin : cos;
+      const rng = ['0^\\circ < \\theta < 90^\\circ', '90^\\circ < \\theta < 180^\\circ', '180^\\circ < \\theta < 270^\\circ', '270^\\circ < \\theta < 360^\\circ'][Q - 1];
+      const o = giv === 'sin' ? cos : sin, other = giv === 'sin' ? 'cos' : 'sin', ans = want === 'tan' ? [sin[0], cos[0]] : o;
+      return { q: `Given that $\\${giv}\\theta = ${F(g[0], h)}$ and $${rng}$, find the exact value of $\\${want}\\theta$.`, how: one, nums: [ans[0] / ans[1]], a: F(ans[0], ans[1]),
+        sol: [`\\${other}^2\\theta = 1 - \\${giv}^2\\theta = 1 - \\tfrac{${g[0] * g[0]}}{${h * h}} = \\tfrac{${o[0] * o[0]}}{${h * h}}`, `\\text{For } ${rng}\\text{, } \\${other}\\theta ${o[0] > 0 ? '> 0' : '< 0'}\\text{, so } \\${other}\\theta = ${F(o[0], h)}`].concat(want === 'tan' ? [`\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta} = \\dfrac{${F(sin[0], h)}}{${F(cos[0], h)}} = ${F(sin[0], cos[0])}`] : []) };
+    }
+    if (m === 7) {
+      const fn = r.pick(['sin', 'cos', 'tan']), ref = r.pick([30, 45, 60]), Q = r.int(2, 4), ang = r() < 0.15 ? -ref * r.pick([1, 5, 7]) / (1) : [0, ref, 180 - ref, 180 + ref, 360 - ref][Q];
+      const v = fn === 'sin' ? Math.sin(ang * deg) : fn === 'cos' ? Math.cos(ang * deg) : Math.tan(ang * deg), pos = v > 0;
+      const a0 = ((ang % 360) + 360) % 360, quad = a0 < 90 ? 1 : a0 < 180 ? 2 : a0 < 270 ? 3 : 4;
+      return { q: `Find the exact value of $\\${fn}(${ang}^\\circ)$.`, how: one, nums: [v], a: maT1Exact(fn, v),
+        sol: (ang < 0 ? [`${ang}^\\circ \\text{ is the same angle as } ${a0}^\\circ`] : []).concat([`${a0}^\\circ \\text{ is in quadrant ${quad}, where } \\${fn} \\text{ is ${pos ? 'positive' : 'negative'}}`, `\\text{Its angle to the } x\\text{-axis is } ${ref}^\\circ`, `\\${fn}(${ang}^\\circ) = ${pos ? '' : '-'}\\${fn} ${ref}^\\circ = ${maT1Exact(fn, v)}`]) };
+    }
     /* solve sin(kx) = c or cos(kx) = c on 0 ≤ x < 360 */
     const k = r.pick([1, 1, 2]), sin = r() < 0.5, [c, tex] = r.pick([[0.5, '\\tfrac12'], [Math.sqrt(3) / 2, '\\tfrac{\\sqrt3}{2}'], [Math.SQRT1_2, '\\tfrac{\\sqrt2}{2}'], [-0.5, '-\\tfrac12']]);
     const p = (sin ? Math.asin(c) : Math.acos(c)) / deg, base = sin ? [p, 180 - p] : [p, 360 - p], xs = [];
@@ -853,14 +1162,153 @@
     const Fn = (x) => (a * x ** 3) / 3 + (b * x * x) / 2, v = Fn(hi) - Fn(lo);
     return { q: `Evaluate $\\displaystyle\\int_{${lo}}^{${hi}} (${P([a, b, 0])})\\,dx$.`, how: one, nums: [v], tol: 1e-4, a: rd(v, 4) + '', sol: [`\\left[\\tfrac{${a}}{3}x^3 + \\tfrac{${b}}{2}x^2\\right]_{${lo}}^{${hi}}`, `= ${rd(Fn(hi), 4)} - (${rd(Fn(lo), 4)}) = ${rd(v, 4)}`] };
   };
+  /* ma-int2 helpers: a coefficient that drops a 1, and the trapezium rule's curves */
+  const miC_ = (p, q) => { const s = F(p, q); return s === '1' ? '' : s === '-1' ? '-' : s; };
+  const miCurves_ = [
+    ['\\sqrt{1 + x^2}', (x) => Math.sqrt(1 + x * x)], ['\\dfrac{1}{1 + x^2}', (x) => 1 / (1 + x * x)], ['\\ln(1 + x)', (x) => Math.log(1 + x)],
+    ['e^{-x^2}', (x) => Math.exp(-x * x)], ['\\sqrt{x^3 + 1}', (x) => Math.sqrt(x ** 3 + 1)], ['xe^{-x}', (x) => x * Math.exp(-x)], ['\\dfrac{x}{x + 1}', (x) => x / (x + 1)]];
   G['ma-int2'] = (r) => {
-    const k = r.int(1, 4);
-    return { q: `Find $\\displaystyle\\int x e^{${k}x}\\,dx$. (Leave out $+c$.)`, how: ex(), expr: `x*e^(${k}x)/${k}-e^(${k}x)/${k * k}`, diffConst: true, a: `\\dfrac{x}{${k}}e^{${k}x} - \\dfrac{1}{${k * k}}e^{${k}x} + c`,
-      sol: [`u = x,\\ \\dfrac{dv}{dx} = e^{${k}x} \\Rightarrow v = \\tfrac{1}{${k}}e^{${k}x}`, `\\int = \\tfrac{x}{${k}}e^{${k}x} - \\int \\tfrac{1}{${k}}e^{${k}x}dx`, `= \\tfrac{x}{${k}}e^{${k}x} - \\tfrac{1}{${k * k}}e^{${k}x} + c`] };
+    const kind = r.int(0, 11);
+    if (kind === 1) { /* the reverse chain rule */
+      const a = r.int(2, 5), b = r.nz(-6, 6), n = r.int(3, 7), d = a * (n + 1);
+      return { q: `Find $\\displaystyle\\int (${P([a, b])})^{${n}}\\,dx$. (Leave out $+c$.)`, how: ex(), expr: `(${a}x+(${b}))^${n + 1}/${d}`, diffConst: true, a: `\\dfrac{(${P([a, b])})^{${n + 1}}}{${d}} + c`,
+        sol: [`\\displaystyle\\int (ax + b)^n\\,dx = \\dfrac{(ax + b)^{n+1}}{a(n + 1)} + c`, `= \\dfrac{(${P([a, b])})^{${n + 1}}}{${a} \\times ${n + 1}} + c`, `= \\dfrac{(${P([a, b])})^{${n + 1}}}{${d}} + c`] };
+    }
+    if (kind === 2) { /* f'(x)/f(x) */
+      const k = r.int(1, 8), c = r.int(1, 9);
+      if (r() < 0.5) return { q: `Find $\\displaystyle\\int \\dfrac{${k === 1 ? '' : k}x}{x^2 + ${c}}\\,dx$. (Leave out $+c$.)`, how: ex(), expr: `${k}/2*ln(x^2+${c})`, diffConst: true, a: `${miC_(k, 2)}\\ln(x^2 + ${c}) + c`,
+        sol: [`\\dfrac{d}{dx}(x^2 + ${c}) = 2x`, `\\dfrac{${k === 1 ? '' : k}x}{x^2 + ${c}} = ${F(k, 2)} \\times \\dfrac{2x}{x^2 + ${c}}`, `\\displaystyle\\int \\dfrac{f'(x)}{f(x)}\\,dx = \\ln|f(x)| + c \\Rightarrow ${miC_(k, 2)}\\ln(x^2 + ${c}) + c`] };
+      return { q: `Find $\\displaystyle\\int \\dfrac{${k === 1 ? '' : k}e^x}{e^x + ${c}}\\,dx$. (Leave out $+c$.)`, how: ex(), expr: `${k}*ln(e^x+${c})`, diffConst: true, a: `${k === 1 ? '' : k}\\ln(e^x + ${c}) + c`,
+        sol: [`\\dfrac{d}{dx}(e^x + ${c}) = e^x`, `\\text{The top is } ${k === 1 ? '' : `${k} \\times `}\\text{the derivative of the bottom}`, `${k === 1 ? '' : k}\\ln(e^x + ${c}) + c`] };
+    }
+    if (kind === 3) { /* standard trigonometric integrals */
+      const A = r.int(1, 6), k = r.int(2, 5);
+      if (r() < 0.3) return { q: `Find $\\displaystyle\\int ${A === 1 ? '' : A}\\sec^2 ${k}x\\,dx$. (Leave out $+c$.)`, how: ex(), expr: `${A}/${k}*tan(${k}x)`, diffConst: true, a: `${miC_(A, k)}\\tan ${k}x + c`,
+        sol: [`\\displaystyle\\int \\sec^2 kx\\,dx = \\dfrac{1}{k}\\tan kx + c`, `${A} \\times \\dfrac{1}{${k}}\\tan ${k}x = ${miC_(A, k)}\\tan ${k}x + c`] };
+      const B = r.int(1, 6), m = r.int(2, 5);
+      return { q: `Find $\\displaystyle\\int (${A === 1 ? '' : A}\\cos ${k}x + ${B === 1 ? '' : B}\\sin ${m}x)\\,dx$. (Leave out $+c$.)`, how: ex(), expr: `${A}/${k}*sin(${k}x)-${B}/${m}*cos(${m}x)`, diffConst: true, a: `${miC_(A, k)}\\sin ${k}x - ${miC_(B, m)}\\cos ${m}x + c`,
+        sol: [`\\displaystyle\\int \\cos kx\\,dx = \\dfrac{1}{k}\\sin kx,\\quad \\int \\sin kx\\,dx = -\\dfrac{1}{k}\\cos kx`, `${A} \\times \\dfrac{1}{${k}}\\sin ${k}x - ${B} \\times \\dfrac{1}{${m}}\\cos ${m}x`, `= ${miC_(A, k)}\\sin ${k}x - ${miC_(B, m)}\\cos ${m}x + c`] };
+    }
+    if (kind === 4) { /* use an identity first */
+      const A = r.pick([1, 2, 4, 6]), k = r.int(1, 3), v = r.int(0, 2), kx = k === 1 ? 'x' : `${k}x`;
+      if (v === 2) return { q: `Find $\\displaystyle\\int ${A === 1 ? '' : A}\\tan^2 ${kx}\\,dx$. (Leave out $+c$.)`, how: ex(), expr: `${A}/${k}*tan(${k}x)-${A}x`, diffConst: true, a: `${miC_(A, k)}\\tan ${kx} - ${A === 1 ? '' : A}x + c`,
+        sol: [`\\tan^2 ${kx} = \\sec^2 ${kx} - 1`, `\\displaystyle\\int ${A === 1 ? '' : A}(\\sec^2 ${kx} - 1)\\,dx`, `= ${miC_(A, k)}\\tan ${kx} - ${A === 1 ? '' : A}x + c`] };
+      const s = v === 0, fn = s ? 'sin' : 'cos';
+      return { q: `Find $\\displaystyle\\int ${A === 1 ? '' : A}\\${fn}^2 ${kx}\\,dx$. (Leave out $+c$.)`, how: ex(), expr: `${A}x/2${s ? '-' : '+'}${A}/${4 * k}*sin(${2 * k}x)`, diffConst: true, a: `${miC_(A, 2)}x ${s ? '-' : '+'} ${miC_(A, 4 * k)}\\sin ${2 * k}x + c`,
+        sol: [`\\${fn}^2 ${kx} = \\tfrac12(1 ${s ? '-' : '+'} \\cos ${2 * k}x)`, `\\displaystyle\\int ${F(A, 2)}(1 ${s ? '-' : '+'} \\cos ${2 * k}x)\\,dx = ${F(A, 2)}\\left(x ${s ? '-' : '+'} \\tfrac{1}{${2 * k}}\\sin ${2 * k}x\\right)`, `= ${miC_(A, 2)}x ${s ? '-' : '+'} ${miC_(A, 4 * k)}\\sin ${2 * k}x + c`] };
+    }
+    if (kind === 5) { /* substitution, with the limits changed */
+      const m = r.int(1, 2), c = r.int(1, 3), n = r.int(2, 3), U = m * m + c, num = U ** (n + 1) - c ** (n + 1), den = 2 * (n + 1);
+      return { q: `Use the substitution $u = x^2 + ${c}$ to find the exact value of $\\displaystyle\\int_0^{${m}} x(x^2 + ${c})^{${n}}\\,dx$.`, how: one, nums: [num / den], a: F(num, den),
+        sol: [`\\dfrac{du}{dx} = 2x \\Rightarrow x\\,dx = \\tfrac12\\,du`, `x = 0 \\Rightarrow u = ${c},\\quad x = ${m} \\Rightarrow u = ${U}`, `\\displaystyle\\int_{${c}}^{${U}} \\tfrac12u^{${n}}\\,du = \\left[\\dfrac{u^{${n + 1}}}{${den}}\\right]_{${c}}^{${U}}`, `= \\dfrac{${U ** (n + 1)} - ${c ** (n + 1)}}{${den}} = ${F(num, den)}`] };
+    }
+    if (kind === 6) { /* by parts with ln x */
+      const n = r.int(0, 2), b = r.int(2, 5), N = n + 1, v = (b ** N * Math.log(b)) / N - (b ** N - 1) / (N * N);
+      const xn = n === 0 ? '' : n === 1 ? 'x' : 'x^2', vv = n === 0 ? 'x' : `\\dfrac{x^{${N}}}{${N}}`;
+      return { q: `Use integration by parts to find $\\displaystyle\\int_1^{${b}} ${xn}\\ln x\\,dx$, giving your answer to 3 significant figures.`, how: sf3, sf: 3, nums: [v], tol: 0.005, a: EL.sig(v, 3) + '',
+        sol: [`u = \\ln x,\\ \\dfrac{dv}{dx} = ${xn || '1'} \\Rightarrow \\dfrac{du}{dx} = \\dfrac1x,\\ v = ${vv}`, `\\displaystyle\\int ${xn}\\ln x\\,dx = ${vv}\\ln x - \\int ${n === 0 ? '1' : (n === 1 ? '\\dfrac{x}{2}' : `\\dfrac{x^{${n}}}{${N}}`)}\\,dx = ${vv}\\ln x - ${n === 0 ? 'x' : `\\dfrac{x^{${N}}}{${N * N}}`}`, `\\left[${vv}\\ln x - ${n === 0 ? 'x' : `\\dfrac{x^{${N}}}{${N * N}}`}\\right]_1^{${b}} = ${F(b ** N, N)}\\ln ${b} - ${F(b ** N - 1, N * N)}`, `= ${EL.sig(v, 4)}`] };
+    }
+    if (kind === 7) { /* partial fractions, then logarithms */
+      const p = r.int(0, 4), q = r.int(1, 5), A = r.int(1, 5), B = r.int(1, 5); if (p === q) return G['ma-int2'](r);
+      const lo = r.int(1, 2), hi = lo + r.int(1, 3), v = A * Math.log((hi + p) / (lo + p)) + B * Math.log((hi + q) / (lo + q));
+      const bp = p === 0 ? 'x' : `(x + ${p})`, bq = `(x + ${q})`;
+      return { q: `Use partial fractions to find $\\displaystyle\\int_{${lo}}^{${hi}} \\dfrac{${P([A + B, A * q + B * p])}}{${bp}${bq}}\\,dx$, giving your answer to 3 significant figures.`, how: sf3, sf: 3, nums: [v], tol: 0.005, a: EL.sig(v, 3) + '',
+        sol: [`\\dfrac{${P([A + B, A * q + B * p])}}{${bp}${bq}} = \\dfrac{${A}}{${p === 0 ? 'x' : `x + ${p}`}} + \\dfrac{${B}}{x + ${q}}`, `\\left[${A === 1 ? '' : A}\\ln ${p === 0 ? 'x' : `(x + ${p})`} + ${B === 1 ? '' : B}\\ln(x + ${q})\\right]_{${lo}}^{${hi}}`, `= ${A === 1 ? '' : A}\\ln\\dfrac{${hi + p}}{${lo + p}} + ${B === 1 ? '' : B}\\ln\\dfrac{${hi + q}}{${lo + q}} = ${EL.sig(v, 4)}`] };
+    }
+    if (kind === 8) { /* the trapezium rule */
+      const [tex, f] = r.pick(miCurves_), a = r.int(0, 1), [h, n] = r.pick([[0.5, 4], [0.25, 4], [0.5, 3], [0.5, 2], [1, 3], [0.25, 2]]), b = a + h * n;
+      const ys = Array.from({ length: n + 1 }, (_, i) => f(a + i * h)), v = (h / 2) * (ys[0] + ys[n] + 2 * ys.slice(1, n).reduce((s, y) => s + y, 0));
+      return { q: `Use the trapezium rule with $${n}$ strips to estimate $\\displaystyle\\int_{${a}}^{${b}} ${tex}\\,dx$, giving your answer to 3 significant figures.`, how: sf3, sf: 3, nums: [v], tol: 0.005, a: EL.sig(v, 3) + '',
+        sol: [`h = \\dfrac{${b} - ${a}}{${n}} = ${h}`, `y = ${ys.map((y) => rd(y, 4)).join(',\\ ')}`, `\\tfrac{${h}}{2}\\left[${rd(ys[0], 4)} + ${rd(ys[n], 4)} + 2(${ys.slice(1, n).map((y) => rd(y, 4)).join(' + ')})\\right]`, `= ${EL.sig(v, 4)}`] };
+    }
+    if (kind === 9) { /* separable differential equations */
+      const v2 = r.int(0, 3);
+      if (v2 === 0) { const k = r.pick([0.1, 0.2, 0.3, 0.5, -0.1, -0.2, -0.4]), y0 = r.int(2, 50), X = r.int(1, 6), Y = y0 * Math.exp(k * X);
+        return { q: `Solve $\\dfrac{dy}{dx} = ${k}y$, given that $y = ${y0}$ when $x = 0$, and find $y$ when $x = ${X}$, to 3 significant figures.`, how: sf3, sf: 3, nums: [Y], tol: 0.005, a: EL.sig(Y, 3) + '',
+          sol: [`\\displaystyle\\int \\dfrac1y\\,dy = \\int ${k}\\,dx \\Rightarrow \\ln y = ${k}x + c`, `y = Ae^{${k}x},\\ x = 0: A = ${y0}`, `y = ${y0}e^{${rd(k * X, 2)}} = ${EL.sig(Y, 4)}`] }; }
+      if (v2 === 1) { const k = r.pick([0.1, 0.2, 0.4, 0.5, 1, -0.5, -1]), y0 = r.int(2, 20), X = r.pick([0.5, 1, 1.5, 2]), Y = y0 * Math.exp((k * X * X) / 2);
+        return { q: `Solve $\\dfrac{dy}{dx} = ${k === 1 ? '' : k === -1 ? '-' : k}xy$, given that $y = ${y0}$ when $x = 0$, and find $y$ when $x = ${X}$, to 3 significant figures.`, how: sf3, sf: 3, nums: [Y], tol: 0.005, a: EL.sig(Y, 3) + '',
+          sol: [`\\displaystyle\\int \\dfrac1y\\,dy = \\int ${k === 1 ? '' : k === -1 ? '-' : k}x\\,dx \\Rightarrow \\ln y = ${rd(k / 2, 2)}x^2 + c`, `y = Ae^{${rd(k / 2, 2)}x^2},\\ A = ${y0}`, `y = ${y0}e^{${rd((k * X * X) / 2, 4)}} = ${EL.sig(Y, 4)}`] }; }
+      if (v2 === 2) { const [y0, X, Y] = r.pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [6, 8, 10], [8, 6, 10], [8, 15, 17], [7, 24, 25]]);
+        return { q: `Solve $\\dfrac{dy}{dx} = \\dfrac{x}{y}$, $y > 0$, given that $y = ${y0}$ when $x = 0$, and find $y$ when $x = ${X}$.`, how: one, nums: [Y], a: String(Y),
+          sol: [`\\displaystyle\\int y\\,dy = \\int x\\,dx \\Rightarrow \\tfrac12y^2 = \\tfrac12x^2 + c`, `y^2 = x^2 + ${y0 * y0}`, `x = ${X}: y^2 = ${X * X + y0 * y0} \\Rightarrow y = ${Y}`] }; }
+      const k = r.int(2, 3), x0 = r.int(1, 2), y0 = r.int(1, 5), X = x0 * r.int(2, 3), Y = y0 * (X / x0) ** k;
+      return { q: `Solve $\\dfrac{dy}{dx} = \\dfrac{${k}y}{x}$, for $x, y > 0$, given that $y = ${y0}$ when $x = ${x0}$, and find $y$ when $x = ${X}$.`, how: one, nums: [Y], a: String(Y),
+        sol: [`\\displaystyle\\int \\dfrac1y\\,dy = \\int \\dfrac{${k}}{x}\\,dx \\Rightarrow \\ln y = ${k}\\ln x + c`, `y = Ax^{${k}},\\ ${y0} = A(${x0})^{${k}} \\Rightarrow A = ${F(y0, x0 ** k)}`, `y = ${F(y0, x0 ** k)} \\times ${X}^{${k}} = ${Y}`] };
+    }
+    if (kind === 10) { /* the area under a parametric curve */
+      const p = r.int(1, 4), q = r.int(1, 5), T = r.int(1, 4), num = 2 * p * q * T ** 3;
+      return { q: `A curve has parametric equations $x = ${p === 1 ? '' : p}t^2$, $y = ${q === 1 ? '' : q}t$, $t \\ge 0$. Find the exact area of the region bounded by the curve, the $x$-axis and the line $x = ${p * T * T}$.`, how: one, nums: [num / 3], a: F(num, 3),
+        sol: [`\\dfrac{dx}{dt} = ${2 * p}t;\\ x = ${p * T * T} \\Rightarrow t = ${T}`, `\\text{Area} = \\displaystyle\\int_0^{${T}} y\\dfrac{dx}{dt}\\,dt = \\int_0^{${T}} ${2 * p * q}t^2\\,dt`, `= \\left[\\dfrac{${2 * p * q}t^3}{3}\\right]_0^{${T}} = ${F(num, 3)}`] };
+    }
+    if (kind === 11) { /* the limit of a sum */
+      const k = r.int(1, 6), c = r.int(0, 2), d = c + r.int(1, 3), num = k * (d ** 3 - c ** 3);
+      return { q: `Write $\\displaystyle\\lim_{\\delta x \\to 0}\\sum_{x = ${c}}^{${d}} ${k === 1 ? '' : k}x^2\\,\\delta x$ as an integral, and find its exact value.`, how: one, nums: [num / 3], a: F(num, 3),
+        sol: [`\\displaystyle\\lim_{\\delta x \\to 0}\\sum f(x)\\,\\delta x = \\int_{${c}}^{${d}} ${k === 1 ? '' : k}x^2\\,dx`, `= \\left[\\dfrac{${k === 1 ? '' : k}x^3}{3}\\right]_{${c}}^{${d}} = \\dfrac{${k * d ** 3} - ${k * c ** 3}}{3}`, `= ${F(num, 3)}`] };
+    }
+    const k = r.int(1, 5), kx = k === 1 ? 'x' : `${k}x`, ov = k === 1 ? '' : `\\tfrac{1}{${k}}`;
+    return { q: `Find $\\displaystyle\\int x e^{${kx}}\\,dx$. (Leave out $+c$.)`, how: ex(), expr: `x*e^(${k}x)/${k}-e^(${k}x)/${k * k}`, diffConst: true, a: k === 1 ? 'xe^{x} - e^{x} + c' : `\\dfrac{x}{${k}}e^{${k}x} - \\dfrac{1}{${k * k}}e^{${k}x} + c`,
+      sol: [`u = x,\\ \\dfrac{dv}{dx} = e^{${kx}} \\Rightarrow v = ${ov}e^{${kx}}`, `\\int = ${k === 1 ? 'x' : `\\tfrac{x}{${k}}`}e^{${kx}} - \\int ${ov}e^{${kx}}\\,dx`, `= ${k === 1 ? 'x' : `\\tfrac{x}{${k}}`}e^{${kx}} - ${k === 1 ? '' : `\\tfrac{1}{${k * k}}`}e^{${kx}} + c`] };
   };
+  /* ma-numeric: a function with one root, its derivative, a rearrangement x = g(x), and the root itself */
+  const mnFn_ = (r) => { let o = mnFn1_(r); for (let i = 0; i < 20 && Math.abs(o.root * 10 - Math.round(o.root * 10)) < 0.05; i++) o = mnFn1_(r); return o; };
+  const mnStart_ = (o) => { const R = o.root, c = [Math.floor(R), Math.ceil(R), Math.floor(R * 2) / 2, Math.ceil(R * 2) / 2].filter((x) => x > 0 && Math.abs(x - R) >= 0.1).sort((a, b) => Math.abs(a - R) - Math.abs(b - R)); return c.length ? c[0] : rd(R + 0.3, 1); };
+  const mnFn1_ = (r) => {
+    const kind = r.int(0, 4);
+    let o;
+    if (kind === 0) { const p = r.int(1, 6), q = r.int(3, 30); o = { tex: `x^3 + ${p === 1 ? '' : p}x - ${q}`, f: (x) => x ** 3 + p * x - q, d: (x) => 3 * x * x + p, dtex: `3x^2 + ${p}`, g: (x) => Math.cbrt(q - p * x), gtex: `\\sqrt[3]{${q} - ${p === 1 ? '' : p}x_n}`, lo: 0, hi: 10 }; }
+    else if (kind === 1) { const k = r.int(2, 9); o = { tex: `e^x + x - ${k}`, f: (x) => Math.exp(x) + x - k, d: (x) => Math.exp(x) + 1, dtex: 'e^x + 1', g: (x) => Math.log(k - x), gtex: `\\ln(${k} - x_n)`, lo: 0, hi: k }; }
+    else if (kind === 2) { const k = r.int(2, 6); o = { tex: `\\ln x + x - ${k}`, f: (x) => Math.log(x) + x - k, d: (x) => 1 / x + 1, dtex: '\\dfrac{1}{x} + 1', g: (x) => k - Math.log(x), gtex: `${k} - \\ln x_n`, lo: 1, hi: k }; }
+    else if (kind === 3) { const k = r.int(3, 30); o = { tex: `x^4 + x - ${k}`, f: (x) => x ** 4 + x - k, d: (x) => 4 * x ** 3 + 1, dtex: '4x^3 + 1', g: (x) => Math.pow(k - x, 0.25), gtex: `\\sqrt[4]{${k} - x_n}`, lo: 0, hi: 3 }; }
+    else { const a = r.int(1, 4); o = { tex: `${a === 1 ? '' : a}x - \\cos x`, f: (x) => a * x - Math.cos(x), d: (x) => a + Math.sin(x), dtex: `${a} + \\sin x`, g: (x) => Math.cos(x) / a, gtex: a === 1 ? '\\cos x_n' : `\\dfrac{\\cos x_n}{${a}}`, lo: 0, hi: 1.6, rad: true }; }
+    let lo = o.lo, hi = o.hi; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (o.f(m) < 0) lo = m; else hi = m; }
+    o.root = (lo + hi) / 2;
+    const h = 1e-6; o.gd = Math.abs((o.g(o.root + h) - o.g(o.root - h)) / (2 * h));
+    return o;
+  };
+  const mnRad_ = (o) => (o.rad ? ', where $x$ is in radians' : '');
   G['ma-numeric'] = (r) => {
-    const c = r.int(2, 12), x0 = Math.round(Math.cbrt(c) * 10) / 10 || 1, x1 = x0 - (x0 ** 3 - c) / (3 * x0 * x0);
-    return { q: `Apply one step of the Newton–Raphson method to $f(x) = x^3 - ${c}$, starting from $x_0 = ${x0}$. Give $x_1$ to 4 decimal places.`, how: dp(4), nums: [x1], tol: 6e-5, a: rd(x1, 4) + '', sol: [`f'(x) = 3x^2`, `x_1 = ${x0} - \\dfrac{${x0}^3 - ${c}}{3(${x0})^2} = ${rd(x1, 5)}`] };
+    const kind = r.int(0, 6);
+    if (kind === 1) { /* a change of sign */
+      const o = mnFn_(r), a = Math.floor(o.root * 10) / 10, b = rd(a + 0.1, 1), fa = o.f(a), fb = o.f(b);
+      if (Math.abs(fa) < 0.002 || Math.abs(fb) < 0.002) return G['ma-numeric'](r);
+      return { q: `$f(x) = ${o.tex}$${mnRad_(o)}. Find $f(${rd(a, 1)})$ and $f(${b})$, each to 3 decimal places, and hence show that $f(x) = 0$ has a root between $${rd(a, 1)}$ and $${b}$.`, how: 'Type both values to 3 decimal places, separated by a comma.', ordered: true, dp: 3, nums: [fa, fb], tol: 6e-4, a: `f(${rd(a, 1)}) = ${rd(fa, 3).toFixed(3)},\\ f(${b}) = ${rd(fb, 3).toFixed(3)}`,
+        sol: [`f(${rd(a, 1)}) = ${rd(fa, 3).toFixed(3)}`, `f(${b}) = ${rd(fb, 3).toFixed(3)}`, `\\text{There is a change of sign and } f \\text{ is continuous, so there is a root between } ${rd(a, 1)} \\text{ and } ${b}`] };
+    }
+    if (kind === 2 || kind === 3) { /* iteration: three steps, or on to the root */
+      let o = mnFn_(r); for (let i = 0; i < 6 && o.gd > 0.75; i++) o = mnFn_(r);
+      if (o.gd > 0.75) return G['ma-numeric'](r);
+      const x0 = mnStart_(o), xs = [x0]; for (let i = 0; i < 3; i++) xs.push(o.g(xs[i]));
+      const lead = `The equation $${o.tex} = 0$${mnRad_(o)}${o.rad ? ',' : ''} can be rearranged as $x = ${o.gtex.replace(/x_n/g, 'x')}$.`;
+      if (kind === 2) return { q: `${lead} Use the iteration $x_{n+1} = ${o.gtex}$ with $x_0 = ${x0}$ to find $x_1$, $x_2$ and $x_3$, each to 4 decimal places.`, how: 'Type x₁, x₂, x₃ to 4 decimal places, separated by commas.', ordered: true, dp: 4, nums: xs.slice(1), tol: 6e-5, a: xs.slice(1).map((v, i) => `x_${i + 1} = ${rd(v, 4).toFixed(4)}`).join(',\\ '),
+        sol: [`x_1 = ${o.gtex.replace(/x_n/g, `(${x0})`)} = ${rd(xs[1], 5)}`, `x_2 = ${rd(xs[2], 5)}\\ \\text{(keep the full value each time)}`, `x_3 = ${rd(xs[3], 5)}`, `x_1 = ${rd(xs[1], 4).toFixed(4)},\\ x_2 = ${rd(xs[2], 4).toFixed(4)},\\ x_3 = ${rd(xs[3], 4).toFixed(4)}`] };
+      const z = o.root * 1000; if (Math.abs(z - Math.floor(z) - 0.5) < 0.08) return G['ma-numeric'](r);
+      return { q: `${lead} Use the iteration $x_{n+1} = ${o.gtex}$ with $x_0 = ${x0}$ repeatedly to find the root, correct to 3 decimal places.`, how: dp(3), dp: 3, nums: [o.root], tol: 6e-4, a: rd(o.root, 3).toFixed(3),
+        sol: [`x_1 = ${rd(xs[1], 4)},\\ x_2 = ${rd(xs[2], 4)},\\ x_3 = ${rd(xs[3], 4)},\\ \\ldots`, `\\text{The iterates settle at } ${rd(o.root, 5)}`, `\\text{Check: } f(${rd(rd(o.root, 3) - 0.0005, 4)}) \\text{ and } f(${rd(rd(o.root, 3) + 0.0005, 4)}) \\text{ have opposite signs}`, `\\text{root} = ${rd(o.root, 3).toFixed(3)}`] };
+    }
+    if (kind === 4) { /* Newton–Raphson on other functions, two steps */
+      const o = mnFn_(r), x0 = mnStart_(o), x1 = x0 - o.f(x0) / o.d(x0), x2 = x1 - o.f(x1) / o.d(x1);
+      return { q: `$f(x) = ${o.tex}$${mnRad_(o)}. Use the Newton–Raphson method with $x_0 = ${x0}$ to find $x_1$ and $x_2$, each to 4 decimal places.`, how: 'Type x₁, x₂ to 4 decimal places, separated by a comma.', ordered: true, dp: 4, nums: [x1, x2], tol: 6e-5, a: `x_1 = ${rd(x1, 4).toFixed(4)},\\ x_2 = ${rd(x2, 4).toFixed(4)}`,
+        sol: [`f'(x) = ${o.dtex}`, `x_1 = ${x0} - \\dfrac{f(${x0})}{f'(${x0})} = ${x0} - \\dfrac{${rd(o.f(x0), 5)}}{${rd(o.d(x0), 5)}} = ${rd(x1, 5)}`, `x_2 = x_1 - \\dfrac{f(x_1)}{f'(x_1)} = ${rd(x2, 5)}`] };
+    }
+    if (kind === 5) { /* where Newton–Raphson fails */
+      if (r() < 0.5) {
+        const k = r.int(1, 4), c = r.nz(-9, 9);
+        return { q: `$f(x) = x^3 - ${3 * k * k}x ${c < 0 ? '-' : '+'} ${Math.abs(c)}$. Find the two values of $x_0$ for which the Newton–Raphson method fails at the first step.`, how: nums, nums: [k, -k], a: `x_0 = \\pm ${k}`,
+          sol: [`f'(x) = 3x^2 - ${3 * k * k}`, `\\text{The method divides by } f'(x_0) \\text{, so it fails where } f'(x_0) = 0`, `3x^2 = ${3 * k * k} \\Rightarrow x = \\pm ${k}`] };
+      }
+      const a = 3 * r.int(1, 3), b = r.nz(-9, 9);
+      return { q: `$f(x) = x^3 - ${a}x^2 ${b < 0 ? '-' : '+'} ${Math.abs(b)}$. Find the two values of $x_0$ for which the Newton–Raphson method fails at the first step.`, how: nums, nums: [0, (2 * a) / 3], a: `x_0 = 0,\\ x_0 = ${(2 * a) / 3}`,
+        sol: [`f'(x) = 3x^2 - ${2 * a}x = x(3x - ${2 * a})`, `\\text{The tangent is horizontal where } f'(x_0) = 0 \\text{, so it never meets the } x\\text{-axis}`, `x_0 = 0 \\text{ or } x_0 = ${(2 * a) / 3}`] };
+    }
+    if (kind === 6) { /* the interval [n, n + 1] */
+      const o = mnFn_(r), n = Math.floor(o.root); if (Math.abs(o.f(n)) < 1e-9 || Math.abs(o.root - n) < 1e-6) return G['ma-numeric'](r);
+      return { q: `The equation $${o.tex} = 0$${mnRad_(o)}${o.rad ? ',' : ''} has exactly one positive root, $\\alpha$. Find the integer $n$ such that $n < \\alpha < n + 1$.`, how: one, nums: [n], a: `n = ${n}`,
+        sol: [`f(${n}) = ${rd(o.f(n), 3)} < 0`, `f(${n + 1}) = ${rd(o.f(n + 1), 3)} > 0`, `\\text{Change of sign, and } f \\text{ is continuous, so } ${n} < \\alpha < ${n + 1}`] };
+    }
+    let c = r.int(2, 30); while (Number.isInteger(Math.cbrt(c))) c = r.int(2, 30);
+    const x0 = Math.round(Math.cbrt(c) * 10) / 10 || 1, x1 = x0 - (x0 ** 3 - c) / (3 * x0 * x0);
+    return { q: `Apply one step of the Newton–Raphson method to $f(x) = x^3 - ${c}$, starting from $x_0 = ${x0}$. Give $x_1$ to 4 decimal places.`, how: dp(4), dp: 4, nums: [x1], tol: 6e-5, a: rd(x1, 4).toFixed(4), sol: [`f'(x) = 3x^2`, `x_1 = ${x0} - \\dfrac{${x0}^3 - ${c}}{3(${x0})^2} = ${rd(x1, 5)}`] };
   };
   G['ma-vectors'] = (r) => {
     const a = r.nz(-6, 6), b = r.nz(-6, 6), c = r.nz(-6, 6);
@@ -959,45 +1407,351 @@
     else { const kk = 3; v = -(a ** kk) / 6; f = a < 0 ? `\\sin(${ax})` : `\\sin ${ax}`; return { q: `Find the coefficient of $x^3$ in the Maclaurin series of $${f}$.`, how: one, nums: [v], tol: 1e-6, a: F(-(a ** 3), 6), sol: [`\\sin u = u - \\tfrac{u^3}{3!} + \\cdots,\\ u = ${ax}`, `-\\tfrac{(${a})^3}{6} = ${F(-(a ** 3), 6)}`] }; }
     return { q: `Find the coefficient of $x^{${k}}$ in the Maclaurin series of $${f}$.`, how: one, nums: [v], tol: 1e-6, a: kind === 0 ? F(a ** k, fact) : F((k % 2 ? 1 : -1) * a ** k, k), sol: [kind === 0 ? `e^{u} = \\sum \\tfrac{u^r}{r!},\\ u = ${ax}` : `\\ln(1 + u) = u - \\tfrac{u^2}{2} + \\tfrac{u^3}{3} - \\cdots,\\ u = ${ax}`, `${tex} = ${kind === 0 ? F(a ** k, fact) : F((k % 2 ? 1 : -1) * a ** k, k)}`] };
   };
+  /* fm-calc, fm-volumes, fm-volumes2, fm-polar, fm-hyper helpers: p/q of a unit such as \pi as TeX, the hint for
+     exact answers, a coefficient that drops a 1, a fraction string that drops a 1, and a value to 3 s.f. as text */
+  const fmvPi_ = (p, q = 1, u = '\\pi') => { const g = EL.gcd(p, q); p /= g; q /= g; const n = (p === 1 ? '' : p) + u; return q === 1 ? n : `\\tfrac{${n}}{${q}}`; };
+  const fmvHow_ = (eg) => `Type an exact answer such as ${eg}, or a number to 3 significant figures.`;
+  const fmvC_ = (c, v) => (c === 1 ? v : c + v);
+  const fmvK_ = (s, v) => (s === '1' ? v : s + v);
+  const fmvS3_ = (v) => (Math.abs(v) >= 100 ? String(EL.sig(v, 3)) : v.toPrecision(3));
   G['fm-calc'] = (r) => {
-    const mode = r.int(0, 2);
-    if (mode === 0) { const k = r.int(2, 6); return { q: `Evaluate the improper integral $\\displaystyle\\int_0^{\\infty} e^{-${k}x}\\,dx$.`, how: one, nums: [1 / k], a: F(1, k), sol: [`\\int_0^t e^{-${k}x}dx = \\tfrac{1}{${k}}\\left(1 - e^{-${k}t}\\right)`, `\\text{As } t \\to \\infty:\\ \\tfrac{1}{${k}}`] }; }
-    if (mode === 1) { const a = r.int(2, 6); return { q: `Find the mean value of $f(x) = x^2$ on the interval $[0, ${a}]$.`, how: one, nums: [(a * a) / 3], a: F(a * a, 3), sol: [`\\tfrac{1}{${a}}\\int_0^{${a}} x^2\\,dx = \\tfrac{1}{${a}} \\cdot \\tfrac{${a}^3}{3} = ${F(a * a, 3)}`] }; }
-    const a = r.int(1, 5); return { q: `Evaluate $\\displaystyle\\int_0^{${a}} \\frac{1}{${a * a} + x^2}\\,dx$, to 4 decimal places.`, how: dp(4), nums: [Math.PI / (4 * a)], tol: 6e-5, a: `\\tfrac{\\pi}{${4 * a}}`, sol: [`\\left[\\tfrac{1}{${a}}\\arctan\\tfrac{x}{${a}}\\right]_0^{${a}} = \\tfrac{1}{${a}} \\cdot \\tfrac{\\pi}{4}`] };
+    const mode = r.int(0, 5);
+    if (mode === 0) { const k = r.int(2, 6), c = r.pick([1, 1, 2, 3, 4]), cs = c === 1 ? '' : c;
+      return { q: `Evaluate the improper integral $\\displaystyle\\int_0^{\\infty} ${cs}e^{-${k}x}\\,dx$.`, how: one, nums: [c / k], a: F(c, k),
+        sol: [`\\int_0^t ${cs}e^{-${k}x}\\,dx = ${F(c, k)}\\left(1 - e^{-${k}t}\\right)`, `\\text{As } t \\to \\infty,\\ e^{-${k}t} \\to 0, \\text{ so the integral is } ${F(c, k)}`] }; }
+    if (mode === 1) {
+      const f = r.int(0, 4);
+      if (f === 0) { const a = r.int(2, 6); return { q: `Find the mean value of $f(x) = x^2$ on the interval $[0, ${a}]$.`, how: one, nums: [(a * a) / 3], a: F(a * a, 3), sol: [`\\tfrac{1}{${a}}\\int_0^{${a}} x^2\\,dx = \\tfrac{1}{${a}} \\cdot \\tfrac{${a}^3}{3} = ${F(a * a, 3)}`] }; }
+      if (f === 1) { const a = r.int(2, 6); return { q: `Find the mean value of $f(x) = x^3$ on the interval $[0, ${a}]$.`, how: one, nums: [a ** 3 / 4], a: F(a ** 3, 4),
+        sol: [`\\text{Mean value} = \\tfrac{1}{${a} - 0}\\int_0^{${a}} x^3\\,dx`, `= \\tfrac{1}{${a}}\\left[\\tfrac{x^4}{4}\\right]_0^{${a}} = \\tfrac{1}{${a}} \\cdot \\tfrac{${a ** 4}}{4}`, `= ${F(a ** 3, 4)}`] }; }
+      if (f === 2) { const b = r.int(2, 6), a = b * b; return { q: `Find the mean value of $f(x) = \\sqrt{x}$ on the interval $[0, ${a}]$.`, how: one, nums: [(2 * b) / 3], a: F(2 * b, 3),
+        sol: [`\\text{Mean value} = \\tfrac{1}{${a}}\\int_0^{${a}} x^{\\frac12}\\,dx`, `= \\tfrac{1}{${a}}\\left[\\tfrac23x^{\\frac32}\\right]_0^{${a}} = \\tfrac{1}{${a}} \\cdot \\tfrac23 \\cdot ${b ** 3}`, `= ${F(2 * b, 3)}`] }; }
+      if (f === 3) { const n = r.int(3, 9), v = Math.log(n) / (n - 1); return { q: `Find the mean value of $f(x) = \\dfrac{1}{x}$ on the interval $[1, ${n}]$, giving your answer to 3 significant figures.`, how: sf3, sf: 3, nums: [v], a: v.toPrecision(3),
+        sol: [`\\text{Mean value} = \\tfrac{1}{${n} - 1}\\int_1^{${n}} \\tfrac{1}{x}\\,dx = \\tfrac{1}{${n - 1}}\\left[\\ln x\\right]_1^{${n}}`, `= \\tfrac{\\ln ${n}}{${n - 1}} = ${EL.sig(v, 4)}`] }; }
+      const a = r.int(2, 5); return { q: `Find the exact mean value of $f(x) = \\dfrac{1}{${a * a} + x^2}$ on the interval $[0, ${a}]$.`, how: fmvHow_('pi/16'), sf: 3, nums: [Math.PI / (4 * a * a)], a: fmvPi_(1, 4 * a * a),
+        sol: [`\\text{Mean value} = \\tfrac{1}{${a}}\\int_0^{${a}} \\dfrac{1}{${a * a} + x^2}\\,dx`, `= \\tfrac{1}{${a}}\\left[\\tfrac{1}{${a}}\\arctan\\tfrac{x}{${a}}\\right]_0^{${a}} = \\tfrac{1}{${a * a}}\\arctan 1`, `= \\tfrac{1}{${a * a}} \\cdot \\tfrac{\\pi}{4} = ${fmvPi_(1, 4 * a * a)}`] };
+    }
+    if (mode === 2) { const a = r.int(1, 5); return { q: `Evaluate $\\displaystyle\\int_0^{${a}} \\frac{1}{${a * a} + x^2}\\,dx$, to 4 decimal places.`, how: dp(4), nums: [Math.PI / (4 * a)], tol: 6e-5, a: `\\tfrac{\\pi}{${4 * a}}`, sol: [`\\left[\\tfrac{1}{${a}}\\arctan\\tfrac{x}{${a}}\\right]_0^{${a}} = \\tfrac{1}{${a}} \\cdot \\tfrac{\\pi}{4}`] }; }
+    if (mode === 3) {
+      const f = r.int(0, 4);
+      if (f <= 1) { const n = f + 2, a = r.int(1, 5), c = r.int(1, 6), k = c * (n - 1), xp = n === 2 ? 'x' : 'x^2', tp = n === 2 ? 't' : 't^2', v = F(c, a ** (n - 1));
+        return { q: `Evaluate $\\displaystyle\\int_{${a}}^{\\infty} \\frac{${k}}{x^{${n}}}\\,dx$.`, how: one, nums: [c / a ** (n - 1)], a: v,
+          sol: [`\\int_{${a}}^{t} ${fmvC_(k, `x^{-${n}}`)}\\,dx = \\left[-\\dfrac{${c}}{${xp}}\\right]_{${a}}^{t} = ${v} - \\dfrac{${c}}{${tp}}`, `\\text{As } t \\to \\infty,\\ \\dfrac{${c}}{${tp}} \\to 0`, `\\text{so the integral is } ${v}`] }; }
+      if (f === 2) { const b = r.int(1, 5), k = r.int(1, 4); return { q: `Evaluate $\\displaystyle\\int_0^{${b * b}} \\frac{${k}}{\\sqrt{x}}\\,dx$.`, how: one, nums: [2 * k * b], a: String(2 * k * b),
+        sol: [`\\text{The integrand is undefined at } x = 0, \\text{ so integrate from } t \\text{ and let } t \\to 0^+`, `\\int_t^{${b * b}} ${fmvC_(k, 'x^{-\\frac12}')}\\,dx = \\left[${2 * k}\\sqrt{x}\\right]_t^{${b * b}} = ${2 * k * b} - ${2 * k}\\sqrt{t}`, `\\text{As } t \\to 0^+,\\ ${2 * k}\\sqrt{t} \\to 0, \\text{ so the integral is } ${2 * k * b}`] }; }
+      if (f === 3) { const k = r.int(1, 6), kx = fmvC_(k, 'x^2'), kt = fmvC_(k, 't^2'); return { q: `Evaluate $\\displaystyle\\int_0^{\\infty} xe^{-${kx}}\\,dx$.`, how: one, nums: [1 / (2 * k)], a: F(1, 2 * k),
+        sol: [`\\int_0^{t} xe^{-${kx}}\\,dx = \\left[-\\tfrac{1}{${2 * k}}e^{-${kx}}\\right]_0^{t}`, `= \\tfrac{1}{${2 * k}}\\left(1 - e^{-${kt}}\\right)`, `\\text{As } t \\to \\infty,\\ e^{-${kt}} \\to 0, \\text{ so the integral is } \\tfrac{1}{${2 * k}}`] }; }
+      const n = r.int(1, 6); return { q: `Use partial fractions to evaluate $\\displaystyle\\int_1^{\\infty} \\frac{${n}}{x(x + ${n})}\\,dx$.`, how: fmvHow_('ln 3'), sf: 3, nums: [Math.log(n + 1)], a: `\\ln ${n + 1}`,
+        sol: [`\\dfrac{${n}}{x(x + ${n})} = \\dfrac{1}{x} - \\dfrac{1}{x + ${n}}`, `\\int_1^{t} = \\left[\\ln\\dfrac{x}{x + ${n}}\\right]_1^{t} = \\ln\\dfrac{t}{t + ${n}} - \\ln\\dfrac{1}{${n + 1}}`, `\\text{As } t \\to \\infty,\\ \\dfrac{t}{t + ${n}} \\to 1, \\text{ so } \\ln\\dfrac{t}{t + ${n}} \\to 0`, `\\text{The integral is } \\ln ${n + 1}`] };
+    }
+    if (mode === 4) {
+      const f = r.int(0, 4), k = r.int(2, 5), a = r.int(3, 7);
+      if (f === 0) return { q: `Differentiate $y = \\arctan(${k}x)$.`, how: ex(), expr: `${k}/(1+${k * k}x^2)`, a: `\\dfrac{${k}}{1 + ${k * k}x^2}`,
+        sol: [`\\dfrac{d}{dx}\\arctan u = \\dfrac{1}{1 + u^2}\\cdot\\dfrac{du}{dx}, \\text{ with } u = ${k}x`, `\\dfrac{dy}{dx} = \\dfrac{1}{1 + (${k}x)^2} \\times ${k} = \\dfrac{${k}}{1 + ${k * k}x^2}`] };
+      if (f === 1 || f === 2) { const cos = f === 2, s = cos ? '-' : ''; return { q: `Differentiate $y = \\${cos ? 'arccos' : 'arcsin'}\\left(\\dfrac{x}{${a}}\\right)$, simplifying your answer.`, how: ex(), expr: `${s}1/sqrt(${a * a}-x^2)`, a: `${s}\\dfrac{1}{\\sqrt{${a * a} - x^2}}`,
+        sol: [`\\dfrac{d}{dx}\\${cos ? 'arccos' : 'arcsin'} u = ${s}\\dfrac{1}{\\sqrt{1 - u^2}}\\cdot\\dfrac{du}{dx}, \\text{ with } u = \\dfrac{x}{${a}}`, `\\dfrac{dy}{dx} = ${s}\\dfrac{1}{\\sqrt{1 - \\frac{x^2}{${a * a}}}} \\times \\dfrac{1}{${a}}`, `= ${s}\\dfrac{1}{\\sqrt{${a * a} - x^2}}`] }; }
+      if (f === 3) { const n = r.int(2, 3), d = n === 2 ? 'x' : 'x^2'; return { q: `Differentiate $y = \\arctan(x^${n})$.`, how: ex(), expr: `${n}x^${n - 1}/(1+x^${2 * n})`, a: `\\dfrac{${n}${d}}{1 + x^{${2 * n}}}`,
+        sol: [`u = x^${n},\\ \\dfrac{du}{dx} = ${n}${d}`, `\\dfrac{dy}{dx} = \\dfrac{1}{1 + (x^${n})^2} \\times ${n}${d} = \\dfrac{${n}${d}}{1 + x^{${2 * n}}}`] }; }
+      const m = k - 1, mx = fmvC_(m, 'x'), at = m === 1 ? '\\arctan x' : `\\arctan(${m}x)`;
+      return { q: `Differentiate $y = x${m === 1 ? '\\arctan x' : `\\arctan(${m}x)`}$.`, how: ex(), expr: `arctan(${m}x)+${m}x/(1+${m * m}x^2)`, a: `${at} + \\dfrac{${mx}}{1 + ${fmvC_(m * m, 'x^2')}}`,
+        sol: [`\\text{Product rule: } \\dfrac{dy}{dx} = 1 \\cdot ${at} + x \\cdot \\dfrac{${m}}{1 + ${fmvC_(m * m, 'x^2')}}`, `= ${at} + \\dfrac{${mx}}{1 + ${fmvC_(m * m, 'x^2')}}`] };
+    }
+    if (r() < 0.5) { const b = r.int(2, 4), a = r.pick([1, 2, 3, 4, 5].filter((x) => x !== b && EL.gcd(x, b) === 1));
+      return { q: `Find the exact value of $\\displaystyle\\int_0^{${F(a, b)}} \\frac{1}{${a * a} + ${b * b}x^2}\\,dx$.`, how: fmvHow_('pi/12'), sf: 3, nums: [Math.PI / (4 * a * b)], a: fmvPi_(1, 4 * a * b),
+        sol: [`\\dfrac{1}{${a * a} + ${b * b}x^2} = \\dfrac{1}{${b * b}}\\cdot\\dfrac{1}{${F(a * a, b * b)} + x^2}`, `\\int \\dfrac{1}{${a * a} + ${b * b}x^2}\\,dx = \\dfrac{1}{${b * b}}\\cdot\\dfrac{${b}}{${a}}\\arctan\\dfrac{${b}x}{${a}} = \\dfrac{1}{${a * b}}\\arctan\\dfrac{${b}x}{${a}}`, `= \\dfrac{1}{${a * b}}\\left(\\arctan 1 - \\arctan 0\\right) = \\dfrac{1}{${a * b}}\\cdot\\dfrac{\\pi}{4}`, `= ${fmvPi_(1, 4 * a * b)}`] }; }
+    const b = r.int(2, 4), a = r.pick([1, 2, 3, 4, 5, 6, 7].filter((x) => EL.gcd(x, b) === 1));
+    return { q: `Find the exact value of $\\displaystyle\\int_0^{${F(a, 2 * b)}} \\frac{1}{\\sqrt{${a * a} - ${b * b}x^2}}\\,dx$.`, how: fmvHow_('pi/12'), sf: 3, nums: [Math.PI / (6 * b)], a: fmvPi_(1, 6 * b),
+      sol: [`\\sqrt{${a * a} - ${b * b}x^2} = ${b}\\sqrt{${F(a * a, b * b)} - x^2}`, `\\int \\dfrac{1}{${b}\\sqrt{${F(a * a, b * b)} - x^2}}\\,dx = \\dfrac{1}{${b}}\\arcsin\\dfrac{${b}x}{${a}}`, `= \\dfrac{1}{${b}}\\left(\\arcsin\\tfrac12 - \\arcsin 0\\right) = \\dfrac{1}{${b}}\\cdot\\dfrac{\\pi}{6}`, `= ${fmvPi_(1, 6 * b)}`] };
   };
   G['fm-volumes'] = (r) => {
-    const a = r.int(1, 4), h = r.int(1, 3);
-    /* y = a sqrt(x) from 0 to h, rotated: V = pi ∫ a² x dx = pi a² h²/2 */
-    return { q: `The region under $y = ${a}\\sqrt{x}$ from $x = 0$ to $x = ${h}$ is rotated $2\\pi$ about the $x$-axis. Find the volume (3 s.f.).`, how: sf3, nums: [(Math.PI * a * a * h * h) / 2], tol: 0.005, a: `${F(a * a * h * h, 2)}\\pi`, sol: [`V = \\pi\\int_0^{${h}} ${a * a}x\\,dx = \\pi\\left[\\tfrac{${a * a}}{2}x^2\\right]_0^{${h}} = ${F(a * a * h * h, 2)}\\pi`] };
+    const t = r.int(0, 5), H = fmvHow_('8pi/3');
+    if (t === 0) { const a = r.int(1, 4), h = r.int(1, 4);
+      /* y = a sqrt(x) from 0 to h, rotated: V = pi ∫ a² x dx = pi a² h²/2 */
+      return { q: `The region under $y = ${a}\\sqrt{x}$ from $x = 0$ to $x = ${h}$ is rotated $2\\pi$ about the $x$-axis. Find the volume (3 s.f.).`, how: sf3, nums: [(Math.PI * a * a * h * h) / 2], tol: 0.005, a: `${F(a * a * h * h, 2)}\\pi`, sol: [`V = \\pi\\int_0^{${h}} ${a * a}x\\,dx = \\pi\\left[\\tfrac{${a * a}}{2}x^2\\right]_0^{${h}} = ${F(a * a * h * h, 2)}\\pi`] }; }
+    if (t === 1) { const m = r.int(1, 3), c = r.int(0, 4), h = r.int(1, 3), mx = fmvC_(m, 'x');
+      if (!c) { const N = m * m * h ** 3; return { q: `The region bounded by the line $y = ${mx}$, the $x$-axis and the line $x = ${h}$ is rotated through $2\\pi$ about the $x$-axis to form a cone. Find the exact volume of the cone.`, how: H, sf: 3, nums: [(Math.PI * N) / 3], a: fmvPi_(N, 3),
+        sol: [`V = \\pi\\int_0^{${h}} ${fmvC_(m * m, 'x^2')}\\,dx = \\pi\\left[${fmvK_(F(m * m, 3), 'x^3')}\\right]_0^{${h}}`, `= ${fmvPi_(N, 3)}`, `\\text{Check: } \\tfrac13\\pi r^2h \\text{ with } r = ${m * h},\\ h = ${h} \\text{ gives } ${fmvPi_(N, 3)}`] }; }
+      const N = m * m * h ** 3 + 3 * m * c * h * h + 3 * c * c * h;
+      return { q: `The region bounded by the line $y = ${mx} + ${c}$, the coordinate axes and the line $x = ${h}$ is rotated through $2\\pi$ about the $x$-axis. Find the exact volume of the solid formed.`, how: H, sf: 3, nums: [(Math.PI * N) / 3], a: fmvPi_(N, 3),
+        sol: [`V = \\pi\\int_0^{${h}} (${mx} + ${c})^2\\,dx = \\pi\\int_0^{${h}} \\left(${P([m * m, 2 * m * c, c * c])}\\right)dx`, `= \\pi\\left[${fmvK_(F(m * m, 3), 'x^3')} + ${fmvC_(m * c, 'x^2')} + ${fmvC_(c * c, 'x')}\\right]_0^{${h}}`, `= \\pi\\left(${F(m * m * h ** 3, 3)} + ${m * c * h * h} + ${c * c * h}\\right) = ${fmvPi_(N, 3)}`] };
+    }
+    if (t === 2) { const k = r.int(1, 4), d = r.int(0, 2), Hh = r.int(1, 6), top = d + Hh, yd = d ? `y - ${d}` : 'y', x2 = k === 1 ? yd : `\\tfrac{${yd}}{${k}}`, x2i = k === 1 && d ? `(${yd})` : x2;
+      return { q: `The region bounded by the curve $y = ${fmvC_(k, 'x^2')}${d ? ' + ' + d : ''}$, the $y$-axis and the line $y = ${top}$, for $x \\ge 0$, is rotated through $2\\pi$ about the $y$-axis. Find the exact volume of the solid formed.`, how: fmvHow_('9pi/2'), sf: 3, nums: [(Math.PI * Hh * Hh) / (2 * k)], a: fmvPi_(Hh * Hh, 2 * k),
+        sol: [`x^2 = ${x2}`, `V = \\pi\\int_{${d}}^{${top}} x^2\\,dy = \\pi\\int_{${d}}^{${top}} ${x2i}\\,dy`, `= \\pi\\left[\\tfrac{${d ? `(${yd})^2` : 'y^2'}}{${2 * k}}\\right]_{${d}}^{${top}} = \\pi \\cdot \\tfrac{${Hh * Hh}}{${2 * k}}`, `= ${fmvPi_(Hh * Hh, 2 * k)}`] }; }
+    if (t === 3) { const k = r.int(1, 4), a = r.int(2, 6);
+      return { q: `The region bounded by the curve $y = \\dfrac{${k}}{x}$, the $x$-axis and the lines $x = 1$ and $x = ${a}$ is rotated through $2\\pi$ about the $x$-axis. Find the exact volume of the solid formed.`, how: H, sf: 3, nums: [(Math.PI * k * k * (a - 1)) / a], a: fmvPi_(k * k * (a - 1), a),
+        sol: [`V = \\pi\\int_1^{${a}} \\dfrac{${k * k}}{x^2}\\,dx`, `= \\pi\\left[-\\dfrac{${k * k}}{x}\\right]_1^{${a}}`, `= \\pi\\left(${k * k} - ${F(k * k, a)}\\right) = ${fmvPi_(k * k * (a - 1), a)}`] }; }
+    if (t === 4) { const a = r.int(1, 3), n = r.int(1, 3), L = a * n * n, ax = fmvC_(a, 'x^2');
+      return { q: `The region bounded by the curve $y = ${ax}$, the $y$-axis and the line $y = ${L}$ is rotated through $2\\pi$ about the $x$-axis. Find the exact volume of the solid formed.`, how: H, sf: 3, nums: [(4 * Math.PI * a * a * n ** 5) / 5], a: fmvPi_(4 * a * a * n ** 5, 5),
+        sol: [`\\text{The curve meets } y = ${L} \\text{ where } ${ax} = ${L}, \\text{ so } x = ${n}`, `\\text{Cylinder: } \\pi(${L})^2(${n}) = ${fmvPi_(L * L * n)}`, `\\text{Under the curve: } \\pi\\int_0^{${n}} ${fmvC_(a * a, 'x^4')}\\,dx = \\pi\\left[${fmvK_(F(a * a, 5), 'x^5')}\\right]_0^{${n}} = ${fmvPi_(a * a * n ** 5, 5)}`, `V = ${fmvPi_(L * L * n)} - ${fmvPi_(a * a * n ** 5, 5)} = ${fmvPi_(4 * a * a * n ** 5, 5)}`] }; }
+    const k = r.int(2, 6), Hh = r.int(5, 12), obj = r.pick(['bowl', 'glass', 'vase']), v = (Math.PI * k * Hh * Hh) / 2;
+    return { q: `The inside of a ${obj} is modelled by rotating the curve $y = \\tfrac{1}{${k}}x^2$, for $0 \\le y \\le ${Hh}$, through $2\\pi$ about the $y$-axis, with units in centimetres. Find the capacity of the ${obj} in millilitres, to 3 significant figures.`, how: sf3, sf: 3, nums: [v], a: `${fmvS3_(v)}\\text{ ml}`,
+      sol: [`x^2 = ${k}y`, `V = \\pi\\int_0^{${Hh}} ${k}y\\,dy = \\pi\\left[${fmvK_(F(k, 2), 'y^2')}\\right]_0^{${Hh}} = ${fmvPi_(k * Hh * Hh, 2)}`, `= ${EL.sig(v, 4)} \\text{ cm}^3, \\text{ and } 1 \\text{ cm}^3 = 1 \\text{ ml}`, `\\text{Capacity} \\approx ${fmvS3_(v)} \\text{ ml}`] };
   };
   G['fm-vectors'] = (r) => {
     const a = r.nz(-4, 4), b = r.nz(-4, 4), c = r.nz(-4, 4), d = r.int(-9, 9), x = r.int(-4, 4), y = r.int(-4, 4), z = r.int(-4, 4);
     const v = Math.abs(a * x + b * y + c * z - d) / Math.sqrt(a * a + b * b + c * c);
     return { q: `Find the distance from $(${x}, ${y}, ${z})$ to the plane $${a}x ${b < 0 ? '-' : '+'} ${Math.abs(b)}y ${c < 0 ? '-' : '+'} ${Math.abs(c)}z = ${d}$, to 3 s.f.`, how: sf3, nums: [v], tol: 0.005, a: EL.sig(v, 3) + '', sol: [`\\dfrac{|${a}(${x}) + ${b}(${y}) + ${c}(${z}) - ${d}|}{\\sqrt{${a * a + b * b + c * c}}}`] };
   };
+  /* fm-polar: angles with cos and sin as [n, k, d] = n√k/d, and r times such a value as TeX */
+  const fmpAng_ = [['\\tfrac{\\pi}{6}', [1, 3, 2], [1, 1, 2]], ['\\tfrac{\\pi}{4}', [1, 2, 2], [1, 2, 2]], ['\\tfrac{\\pi}{3}', [1, 1, 2], [1, 3, 2]], ['\\tfrac{2\\pi}{3}', [-1, 1, 2], [1, 3, 2]], ['\\tfrac{3\\pi}{4}', [-1, 2, 2], [1, 2, 2]],
+    ['\\tfrac{5\\pi}{6}', [-1, 3, 2], [1, 1, 2]], ['-\\tfrac{\\pi}{3}', [1, 1, 2], [-1, 3, 2]], ['-\\tfrac{3\\pi}{4}', [-1, 2, 2], [-1, 2, 2]], ['-\\tfrac{5\\pi}{6}', [-1, 3, 2], [-1, 1, 2]], ['\\tfrac{\\pi}{2}', [0, 1, 1], [1, 1, 1]]];
+  const fmpSv_ = (R, [n, k, d]) => { let p = R * n, q = d; if (!p) return '0'; const g = EL.gcd(p, q); p /= g; q /= g; if (k === 1) return F(p, q); const b = (Math.abs(p) === 1 ? '' : Math.abs(p)) + `\\sqrt{${k}}`; return (p < 0 ? '-' : '') + (q === 1 ? b : `\\tfrac{${b}}{${q}}`); };
   G['fm-polar'] = (r) => {
-    const a = r.int(1, 5);
-    return { q: `Find the area enclosed by the curve $r = ${a}(1 + \\cos\\theta)$, $0 \\le \\theta < 2\\pi$, to 3 s.f.`, how: sf3, nums: [1.5 * Math.PI * a * a], tol: 0.005, a: `${F(3 * a * a, 2)}\\pi`, sol: [`\\tfrac12\\int_0^{2\\pi} ${a * a}(1 + \\cos\\theta)^2 d\\theta`, `= \\tfrac{${a * a}}{2}\\left(2\\pi + 0 + \\pi\\right) = ${F(3 * a * a, 2)}\\pi`] };
+    const t = r.int(0, 6), th = '\\theta';
+    if (t === 0) { const a = r.int(1, 5);
+      return { q: `Find the area enclosed by the curve $r = ${a}(1 + \\cos\\theta)$, $0 \\le \\theta < 2\\pi$, to 3 s.f.`, how: sf3, nums: [1.5 * Math.PI * a * a], tol: 0.005, a: `${F(3 * a * a, 2)}\\pi`, sol: [`\\tfrac12\\int_0^{2\\pi} ${a * a}(1 + \\cos\\theta)^2 d\\theta`, `= \\tfrac{${a * a}}{2}\\left(2\\pi + 0 + \\pi\\right) = ${F(3 * a * a, 2)}\\pi`] }; }
+    if (t === 1) { const c = r.int(2, 8), d = r.int(1, c - 1), fn = r.pick(['cos', 'sin']), N = 2 * c * c + d * d;
+      return { q: `Find the exact area enclosed by the curve $r = ${c} + ${fmvC_(d, `\\${fn}\\theta`)}$, $0 \\le \\theta < 2\\pi$.`, how: fmvHow_('33pi/2'), sf: 3, nums: [(Math.PI * N) / 2], a: fmvPi_(N, 2),
+        sol: [`A = \\tfrac12\\int_0^{2\\pi} (${c} + ${fmvC_(d, `\\${fn}\\theta`)})^2\\,d\\theta = \\tfrac12\\int_0^{2\\pi} \\left(${c * c} + ${2 * c * d}\\${fn}\\theta + ${fmvC_(d * d, `\\${fn}^2\\theta`)}\\right)d\\theta`, `\\int_0^{2\\pi}\\${fn}\\theta\\,d\\theta = 0 \\text{ and } \\int_0^{2\\pi}\\${fn}^2\\theta\\,d\\theta = \\pi`, `A = \\tfrac12\\left(${2 * c * c}\\pi + ${fmvC_(d * d, '\\pi')}\\right) = ${fmvPi_(N, 2)}`] }; }
+    if (t === 2) {
+      if (r() < 0.5) { const R = r.int(2, 8), [tx, cs, sn] = r.pick(fmpAng_), X = fmpSv_(R, cs), Y = fmpSv_(R, sn), val = ([n, k, d]) => (R * n * Math.sqrt(k)) / d, at = tx[0] === '-' ? `\\left(${tx}\\right)` : tx;
+        return { q: `The point $P$ has polar coordinates $\\left(${R}, ${tx}\\right)$. Find the Cartesian coordinates of $P$.`, how: 'Type x, y separated by a comma. Exact forms such as 2sqrt(3) are fine.', ordered: true, nums: [val(cs), val(sn)], a: `\\left(${X}, ${Y}\\right)`,
+          sol: [`x = r\\cos\\theta = ${R}\\cos${at} = ${X}`, `y = r\\sin\\theta = ${R}\\sin${at} = ${Y}`] }; }
+      const [p, q, R] = r.pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17], [6, 8, 10], [8, 6, 10]]), sx = r.pick([1, -1]), sy = r.pick([1, -1]), x = sx * p, y = sy * q, al = Math.atan2(q, p), T = Math.atan2(y, x);
+      const quad = sx > 0 && sy > 0 ? `\\text{The point is in the first quadrant, so } \\theta = ${EL.sig(al, 4)}` : sx < 0 && sy > 0 ? `\\text{The point is in the second quadrant, so } \\theta = \\pi - ${EL.sig(al, 4)} = ${EL.sig(T, 4)}` : sx < 0 ? `\\text{The point is in the third quadrant, so } \\theta = -(\\pi - ${EL.sig(al, 4)}) = ${EL.sig(T, 4)}` : `\\text{The point is in the fourth quadrant, so } \\theta = -${EL.sig(al, 4)}`;
+      return { q: `The point $Q$ has Cartesian coordinates $(${x}, ${y})$. Find its polar coordinates $(r, \\theta)$, where $r > 0$ and $-\\pi < \\theta \\le \\pi$, giving $\\theta$ to 3 significant figures.`, how: 'Type r, θ separated by a comma, with θ in radians to 3 significant figures.', ordered: true, sf: 3, nums: [R, T], a: `\\left(${R}, ${T.toPrecision(3)}\\right)`,
+        sol: [`r = \\sqrt{(${x})^2 + (${y})^2} = \\sqrt{${R * R}} = ${R}`, `\\arctan\\dfrac{${q}}{${p}} = ${EL.sig(al, 4)}`, quad] };
+    }
+    if (t === 3) {
+      if (r() < 0.6) { const k = r.int(1, 5), [bt, nu, de] = r.pick([['\\tfrac{\\pi}{2}', 1, 48], ['\\pi', 1, 6], ['2\\pi', 8, 6]]);
+        return { q: `Find the exact area swept out by the radius of the spiral $r = ${fmvC_(k, th)}$ as $\\theta$ increases from $0$ to $${bt}$.`, how: fmvHow_('pi^3/6'), sf: 3, nums: [(k * k * nu * Math.PI ** 3) / de], a: fmvPi_(k * k * nu, de, '\\pi^3'),
+          sol: [`A = \\tfrac12\\int_0^{${bt}} ${fmvC_(k * k, '\\theta^2')}\\,d\\theta = ${fmvK_(F(k * k, 6), '\\left[\\theta^3\\right]')}_0^{${bt}}`, `= ${fmvK_(F(k * k, 6), `\\left(${bt}\\right)^3`)} = ${fmvPi_(k * k * nu, de, '\\pi^3')}`] }; }
+      const a = r.int(1, 4), b = r.pick([0.5, 1, 1.5, 2]), v = (a * a * (Math.exp(2 * b) - 1)) / 4;
+      return { q: `Find the area swept out by the radius of the curve $r = ${fmvC_(a, 'e^{\\theta}')}$ as $\\theta$ increases from $0$ to $${b}$, giving your answer to 3 significant figures.`, how: sf3, sf: 3, nums: [v], a: fmvS3_(v),
+        sol: [`A = \\tfrac12\\int_0^{${b}} ${fmvC_(a * a, 'e^{2\\theta}')}\\,d\\theta = ${fmvK_(F(a * a, 4), '\\left[e^{2\\theta}\\right]')}_0^{${b}}`, `= ${fmvK_(F(a * a, 4), `\\left(e^{${2 * b}} - 1\\right)`)} = ${EL.sig(v, 4)}`] };
+    }
+    if (t === 4) {
+      if (r() < 0.65) { const a = r.int(1, 6), n = r.int(2, 5), cos = r() < 0.5, fn = cos ? 'cos' : 'sin', lo = cos ? `-\\frac{\\pi}{${2 * n}}` : '0', hi = cos ? `\\frac{\\pi}{${2 * n}}` : `\\frac{\\pi}{${n}}`;
+        return { q: `Find the exact area of one loop of the curve $r = ${fmvC_(a, `\\${fn} ${n}\\theta`)}$.`, how: fmvHow_('pi/8'), sf: 3, nums: [(Math.PI * a * a) / (4 * n)], a: fmvPi_(a * a, 4 * n),
+          sol: [`\\text{One loop: } ${lo} \\le \\theta \\le ${hi}`, `A = \\tfrac12\\int_{${lo}}^{${hi}} ${fmvC_(a * a, `\\${fn}^2 ${n}\\theta`)}\\,d\\theta = ${fmvK_(F(a * a, 4), `\\int_{${lo}}^{${hi}} (1 ${cos ? '+' : '-'} \\cos ${2 * n}\\theta)\\,d\\theta`)}`, `= ${fmvK_(F(a * a, 4), `\\left[\\theta ${cos ? '+' : '-'} \\tfrac{1}{${2 * n}}\\sin ${2 * n}\\theta\\right]_{${lo}}^{${hi}}`)} = ${fmvK_(F(a * a, 4), `\\cdot\\tfrac{\\pi}{${n}}`).replace(/^\\cdot/, '')}`, `= ${fmvPi_(a * a, 4 * n)}`] }; }
+      const a = r.int(1, 6), cos = r() < 0.5, fn = cos ? 'cos' : 'sin', lo = cos ? '-\\frac{\\pi}{4}' : '0', hi = cos ? '\\frac{\\pi}{4}' : '\\frac{\\pi}{2}';
+      return { q: `Find the total area enclosed by the curve $r^2 = ${fmvC_(a * a, `\\${fn} 2\\theta`)}$.`, how: one, nums: [a * a], a: String(a * a),
+        sol: [`r^2 \\ge 0 \\text{ for } ${lo} \\le \\theta \\le ${hi} \\text{, one loop; the other loop is the same by symmetry}`, `\\text{One loop: } \\tfrac12\\int_{${lo}}^{${hi}} ${fmvC_(a * a, `\\${fn} 2\\theta`)}\\,d\\theta = ${fmvK_(F(a * a, 2), `\\left[${cos ? '' : '-'}\\tfrac12${cos ? '\\sin' : '\\cos'} 2\\theta\\right]_{${lo}}^{${hi}}`)} = ${F(a * a, 2)}`, `\\text{Total area} = 2 \\times ${F(a * a, 2)} = ${a * a}`] };
+    }
+    if (t === 5) { const k = r.int(2, 8), sin = r() < 0.5, fn = sin ? 'sin' : 'cos', b = r.int(0, 2), k2 = k * k, sg = sin ? '-' : '+';
+      const [bt, inner, den, val, half] = [['\\tfrac{\\pi}{4}', `\\pi ${sg} 2`, 16, Math.PI + (sin ? -2 : 2), '\\tfrac12'], ['\\tfrac{\\pi}{3}', `4\\pi ${sg} 3\\sqrt{3}`, 48, 4 * Math.PI + (sin ? -1 : 1) * 3 * Math.sqrt(3), '\\tfrac{\\sqrt{3}}{4}'], ['\\tfrac{\\pi}{2}', '', 8, Math.PI, '']][b];
+      const ans = inner ? fmvK_(F(k2, den), `\\left(${inner}\\right)`) : fmvPi_(k2, 8);
+      return { q: `Find the exact area swept out by the radius of the curve $r = ${k}\\${fn}\\theta$ as $\\theta$ increases from $0$ to $${bt}$.`, how: fmvHow_('(pi - 2)/4'), sf: 3, nums: [(k2 * val) / den], a: ans,
+        sol: [`A = \\tfrac12\\int_0^{${bt}} ${k2}\\${fn}^2\\theta\\,d\\theta = ${fmvK_(F(k2, 4), `\\int_0^{${bt}} (1 ${sg === '-' ? '-' : '+'} \\cos 2\\theta)\\,d\\theta`)}`, `= ${fmvK_(F(k2, 4), `\\left[\\theta ${sg} \\tfrac12\\sin 2\\theta\\right]_0^{${bt}}`)}`, `= ${fmvK_(F(k2, 4), `\\left(${bt}${half ? ` ${sg} ${half}` : ''}\\right)`)} = ${ans}`] }; }
+    const s = r.int(0, 2);
+    if (s === 0) { const a = r.int(1, 6), par = r() < 0.5, A = a === 1 ? '' : a, cv = a === 1 ? '1 + \\cos\\theta' : `${a}(1 + \\cos\\theta)`;
+      const sol = par ? [`y = r\\sin\\theta = ${A}(\\sin\\theta + \\sin\\theta\\cos\\theta) = ${A}\\left(\\sin\\theta + \\tfrac12\\sin 2\\theta\\right)`, `\\dfrac{dy}{d\\theta} = ${A}(\\cos\\theta + \\cos 2\\theta) = 0 \\Rightarrow 2\\cos^2\\theta + \\cos\\theta - 1 = 0`, `(2\\cos\\theta - 1)(\\cos\\theta + 1) = 0, \\text{ and } 0 < \\theta < \\pi, \\text{ so } \\cos\\theta = \\tfrac12`, `\\theta = \\tfrac{\\pi}{3},\\ r = ${A}\\left(1 + \\tfrac12\\right) = ${F(3 * a, 2)}`]
+        : [`x = r\\cos\\theta = ${A}(\\cos\\theta + \\cos^2\\theta)`, `\\dfrac{dx}{d\\theta} = ${A}(-\\sin\\theta - 2\\sin\\theta\\cos\\theta) = -${A}\\sin\\theta(1 + 2\\cos\\theta) = 0`, `\\sin\\theta \\ne 0 \\text{ for } 0 < \\theta < \\pi, \\text{ so } \\cos\\theta = -\\tfrac12`, `\\theta = \\tfrac{2\\pi}{3},\\ r = ${A}\\left(1 - \\tfrac12\\right) = ${F(a, 2)}`];
+      return { q: `Find the polar coordinates of the point on the curve $r = ${cv}$, $0 < \\theta < \\pi$, where the tangent is ${par ? 'parallel' : 'perpendicular'} to the initial line.`, how: 'Type r, θ separated by a comma: exact forms such as pi/3, or numbers to 3 significant figures.', ordered: true, sf: 3,
+        nums: par ? [1.5 * a, Math.PI / 3] : [a / 2, (2 * Math.PI) / 3], a: par ? `\\left(${F(3 * a, 2)}, \\tfrac{\\pi}{3}\\right)` : `\\left(${F(a, 2)}, \\tfrac{2\\pi}{3}\\right)`, sol }; }
+    if (s === 1) { const [p, q] = r.pick([[3, 2], [5, 3], [5, 4], [7, 4], [7, 5], [4, 3], [6, 5], [7, 6], [9, 5], [8, 5]]), T = Math.acos(-p / (2 * q));
+      return { q: `Find the polar coordinates of the point on the curve $r = ${p} + ${q}\\cos\\theta$, $0 < \\theta < \\pi$, where the tangent is perpendicular to the initial line. Give $\\theta$ to 3 significant figures.`, how: 'Type r, θ separated by a comma, with θ in radians to 3 significant figures.', ordered: true, sf: 3, nums: [p / 2, T], a: `\\left(${F(p, 2)}, ${T.toPrecision(3)}\\right)`,
+        sol: [`x = r\\cos\\theta = ${p}\\cos\\theta + ${q}\\cos^2\\theta`, `\\dfrac{dx}{d\\theta} = -${p}\\sin\\theta - ${2 * q}\\sin\\theta\\cos\\theta = -\\sin\\theta(${p} + ${2 * q}\\cos\\theta) = 0`, `\\sin\\theta \\ne 0, \\text{ so } \\cos\\theta = -${F(p, 2 * q)} \\text{ and } \\theta = ${EL.sig(T, 4)}`, `r = ${p} + ${q}\\left(-${F(p, 2 * q)}\\right) = ${F(p, 2)}`] }; }
+    const [q, p] = r.pick([[1, 3], [1, 4], [1, 5], [2, 5], [2, 7], [1, 6], [3, 7], [3, 8], [2, 9]]), c = q / (p - q), T = Math.acos(c);
+    return { q: `The curves $r = ${p}\\cos\\theta$ and $r = ${q === 1 ? '1 + \\cos\\theta' : `${q}(1 + \\cos\\theta)`}$ meet at the point $P$, where $0 < \\theta < \\tfrac{\\pi}{2}$. Find the polar coordinates of $P$, giving $\\theta$ to 3 significant figures.`, how: 'Type r, θ separated by a comma, with θ in radians to 3 significant figures.', ordered: true, sf: 3, nums: [p * c, T], a: `\\left(${F(p * q, p - q)}, ${T.toPrecision(3)}\\right)`,
+      sol: [`${p}\\cos\\theta = ${q === 1 ? '1 + \\cos\\theta' : `${q}(1 + \\cos\\theta)`} \\Rightarrow ${fmvC_(p - q, '\\cos\\theta')} = ${q}`, `\\cos\\theta = ${F(q, p - q)},\\ \\theta = ${EL.sig(T, 4)}`, `r = ${p} \\times ${F(q, p - q)} = ${F(p * q, p - q)}`] };
   };
+  /* fm-hyper: a cosh x + b sinh x = c, each giving two rational values of e^x; a fraction n/d with d ≤ 5; ln(n/d) as TeX */
+  const fmhEq_ = [[4, -1, 8], [4, 1, 8], [5, -2, 11], [5, -1, 7], [5, 1, 7], [6, -2, 9], [6, 2, 9], [7, -5, 5], [7, -3, 11], [7, -2, 9], [7, -1, 8], [7, 1, 8], [7, 2, 9], [7, 3, 11], [7, 5, 5], [8, -7, 4],
+    [8, -4, 7], [8, 1, 12], [8, 4, 7], [8, 7, 4], [9, -7, 6], [9, -6, 7], [9, -3, 11], [9, -1, 12], [9, 1, 12], [9, 3, 11], [9, 6, 7], [9, 7, 6], [3, -1, 3], [5, -1, 5], [3, 1, 3], [4, -2, 4]];
+  const fmhRat_ = (v) => { for (let d = 1; d <= 5; d++) { const n = Math.round(v * d); if (Math.abs(n - v * d) < 1e-9) { const g = EL.gcd(n, d); return [n / g, d / g]; } } return null; };
+  const fmhLn_ = (n, d) => { const g = EL.gcd(n, d); n /= g; d /= g; return n === d ? '0' : d === 1 ? `\\ln ${n}` : n === 1 ? `-\\ln ${d}` : `\\ln\\tfrac{${n}}{${d}}`; };
   G['fm-hyper'] = (r) => {
-    const k = r.int(2, 9), x = Math.log(k + Math.sqrt(k * k - 1));
-    return { q: `Solve $\\cosh x = ${k}$, giving both answers to 3 s.f.`, how: 'Type both values, separated by a comma.', sf: 3, nums: [x, -x], a: `x = \\pm\\ln(${k} + \\sqrt{${k * k - 1}})`, sol: [`x = \\pm\\operatorname{arcosh} ${k} = \\pm\\ln\\left(${k} + \\sqrt{${k * k - 1}}\\right) = \\pm ${EL.sig(x, 4)}`] };
+    const t = r.int(0, 6);
+    if (t === 0) { const k = r.int(2, 9), x = Math.log(k + Math.sqrt(k * k - 1));
+      return { q: `Solve $\\cosh x = ${k}$, giving both answers to 3 s.f.`, how: 'Type both values, separated by a comma.', sf: 3, nums: [x, -x], a: `x = \\pm\\ln(${k} + \\sqrt{${k * k - 1}})`, sol: [`x = \\pm\\operatorname{arcosh} ${k} = \\pm\\ln\\left(${k} + \\sqrt{${k * k - 1}}\\right) = \\pm ${EL.sig(x, 4)}`] }; }
+    if (t === 1) {
+      if (r() < 0.5) { const c = r.int(1, 3), m = r.int(1, 9), S = m * m + c * c, x = Math.asinh(m / c), lnT = c === 1 ? `\\ln\\left(${m} + \\sqrt{${S}}\\right)` : `\\ln\\left(\\dfrac{${m} + \\sqrt{${S}}}{${c}}\\right)`;
+        if (EL.gcd(m, c) !== 1) return G['fm-hyper'](r);
+        return { q: `Solve $${c === 1 ? '' : c}\\sinh x = ${m}$, giving your answer to 3 significant figures.`, how: sf3, sf: 3, nums: [x], a: `x = ${lnT} = ${x.toPrecision(3)}`,
+          sol: [`\\sinh x = ${F(m, c)}, \\text{ and } \\sinh \\text{ is one-to-one, so there is one solution}`, `x = \\operatorname{arsinh}${F(m, c)} = \\ln\\left(${F(m, c)} + \\sqrt{${F(m * m, c * c)} + 1}\\right)`, `= ${lnT} = ${EL.sig(x, 4)}`] }; }
+      const [p, q] = r.pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [5, 7]]), x = 0.5 * Math.log((q + p) / (q - p)), Kt = F(q + p, q - p);
+      return { q: `Solve $\\tanh x = ${F(p, q)}$, giving your answer in the form $\\tfrac12\\ln k$.`, how: fmvHow_('1/2 ln 3'), sf: 3, nums: [x], a: `x = \\tfrac12\\ln ${Kt}`,
+        sol: [`x = \\operatorname{artanh}${F(p, q)} = \\tfrac12\\ln\\left(\\dfrac{1 + ${F(p, q)}}{1 - ${F(p, q)}}\\right)`, `= \\tfrac12\\ln\\left(\\dfrac{${F(q + p, q)}}{${F(q - p, q)}}\\right) = \\tfrac12\\ln ${Kt}`] };
+    }
+    if (t === 2) {
+      if (r() < 0.55) { const n = r.int(2, 9), fn = r.pick(['sinh', 'cosh', 'tanh']), e = `e^{\\ln ${n}}`, ei = `e^{-\\ln ${n}}`, fr = `\\frac{1}{${n}}`;
+        const [v, top] = fn === 'sinh' ? [F(n * n - 1, 2 * n), `\\dfrac{${e} - ${ei}}{2} = \\dfrac{${n} - ${fr}}{2}`] : fn === 'cosh' ? [F(n * n + 1, 2 * n), `\\dfrac{${e} + ${ei}}{2} = \\dfrac{${n} + ${fr}}{2}`] : [F(n * n - 1, n * n + 1), `\\dfrac{${e} - ${ei}}{${e} + ${ei}} = \\dfrac{${n} - ${fr}}{${n} + ${fr}}`];
+        const num = fn === 'sinh' ? (n * n - 1) / (2 * n) : fn === 'cosh' ? (n * n + 1) / (2 * n) : (n * n - 1) / (n * n + 1);
+        return { q: `Find the exact value of $\\${fn}(\\ln ${n})$.`, how: one, nums: [num], a: v, sol: [`\\${fn}(\\ln ${n}) = ${top}`, `= ${v}`] }; }
+      const [p, q, h] = r.pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17], [7, 24, 25], [24, 7, 25]]);
+      return { q: `Given that $\\sinh x = ${F(p, q)}$, find the exact values of $\\cosh x$ and $\\tanh x$.`, how: 'Type cosh x, then tanh x, separated by a comma. Fractions like 5/4 are fine.', ordered: true, nums: [h / q, p / h], a: `\\cosh x = ${F(h, q)},\\ \\tanh x = ${F(p, h)}`,
+        sol: [`\\cosh^2x = 1 + \\sinh^2x = 1 + ${F(p * p, q * q)} = ${F(h * h, q * q)}`, `\\cosh x \\ge 1, \\text{ so } \\cosh x = ${F(h, q)}`, `\\tanh x = \\dfrac{\\sinh x}{\\cosh x} = \\dfrac{${F(p, q)}}{${F(h, q)}} = ${F(p, h)}`] };
+    }
+    if (t === 3) { const [a, b, c] = r.pick(fmhEq_), A = a + b, B = a - b, D = Math.sqrt(c * c - a * a + b * b), [n1, d1] = fmhRat_((c + D) / A), [n2, d2] = fmhRat_((c - D) / A), k = A / (d1 * d2);
+      const fac = (n, d) => `(${fmvC_(d, 'u')} - ${n})`, eq = `${a}\\cosh x ${b < 0 ? '-' : '+'} ${fmvC_(Math.abs(b), '\\sinh x')} = ${c}`;
+      return { q: `Solve $${eq}$, giving your answers in terms of natural logarithms.`, how: 'Type both values separated by a comma, exactly (such as ln 2, -ln 3) or to 3 significant figures.', sf: 3, nums: [Math.log(n1 / d1), Math.log(n2 / d2)], a: `x = ${fmhLn_(n1, d1)},\\ x = ${fmhLn_(n2, d2)}`,
+        sol: [`${a}\\cdot\\dfrac{e^x + e^{-x}}{2} ${b < 0 ? '-' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b) + '\\cdot'}\\dfrac{e^x - e^{-x}}{2} = ${c}`, `${fmvC_(A, 'e^x')} + ${fmvC_(B, 'e^{-x}')} = ${2 * c}`, `\\text{Multiply by } e^x \\text{ and let } u = e^x: \\ ${P([A, -2 * c, B], 'u')} = 0`,
+          `${k === 1 ? '' : k}${fac(n1, d1)}${fac(n2, d2)} = 0, \\text{ so } e^x = ${F(n1, d1)} \\text{ or } e^x = ${F(n2, d2)}`, `x = ${fmhLn_(n1, d1)} \\text{ or } x = ${fmhLn_(n2, d2)}`] }; }
+    if (t === 4) { const f = r.int(0, 4), k = r.int(2, 4);
+      if (f === 0) { const A = r.int(1, 4), B = r.int(1, 4), m = r.int(2, 4), y = `${fmvC_(A, `\\sinh ${k}x`)} + ${fmvC_(B, `\\cosh ${m}x`)}`;
+        return { q: `Differentiate $y = ${y}$.`, how: ex(), expr: `${A * k}cosh(${k}x)+${B * m}sinh(${m}x)`, a: `${A * k}\\cosh(${k}x) + ${B * m}\\sinh(${m}x)`,
+          sol: [`\\dfrac{d}{dx}\\sinh ${k}x = ${k}\\cosh ${k}x, \\quad \\dfrac{d}{dx}\\cosh ${m}x = ${m}\\sinh ${m}x`, `\\dfrac{dy}{dx} = ${A * k}\\cosh ${k}x + ${B * m}\\sinh ${m}x`] }; }
+      if (f === 1) return { q: `Differentiate $y = x^2\\cosh ${k}x$.`, how: ex(), expr: `2x*cosh(${k}x)+${k}x^2*sinh(${k}x)`, a: `2x\\cosh(${k}x) + ${k}x^2\\sinh(${k}x)`,
+        sol: [`\\text{Product rule with } u = x^2,\\ v = \\cosh ${k}x`, `\\dfrac{dy}{dx} = 2x\\cosh ${k}x + x^2 \\cdot ${k}\\sinh ${k}x`, `= 2x\\cosh ${k}x + ${k}x^2\\sinh ${k}x`] };
+      if (f === 2) { const kk = k - 1, kx = fmvC_(kk, 'x');
+        return { q: `Differentiate $y = \\ln(\\cosh ${kx})$.`, how: ex(), expr: `${kk}tanh(${kk}x)`, a: `${kk === 1 ? '' : kk}\\tanh(${kx})`,
+          sol: [`\\dfrac{dy}{dx} = \\dfrac{1}{\\cosh ${kx}} \\times ${kk === 1 ? '\\sinh x' : `${kk}\\sinh ${kx}`}`, `= ${kk === 1 ? '' : kk}\\tanh ${kx}`] }; }
+      if (f === 3) { const kk = k - 1, kx = fmvC_(kk, 'x');
+        return { q: `Differentiate $y = e^{${kx}}\\sinh x$.`, how: ex(), expr: `e^(${kk}x)*(${kk}sinh(x)+cosh(x))`, a: `e^{${kx}}\\left(${fmvC_(kk, '\\sinh(x)')} + \\cosh(x)\\right)`,
+          sol: [`\\text{Product rule with } u = e^{${kx}},\\ v = \\sinh x`, `\\dfrac{dy}{dx} = ${fmvC_(kk, `e^{${kx}}`)}\\sinh x + e^{${kx}}\\cosh x`, `= e^{${kx}}\\left(${fmvC_(kk, '\\sinh x')} + \\cosh x\\right)`] }; }
+      const kk = k - 1, kx = fmvC_(kk, 'x');
+      return { q: `Differentiate $y = \\sinh^2 ${kx}$.`, how: ex(), expr: `${2 * kk}sinh(${kk}x)cosh(${kk}x)`, a: `${kk === 1 ? '' : kk}\\sinh(${2 * kk}x)`,
+        sol: [`\\text{Chain rule: } \\dfrac{dy}{dx} = 2\\sinh ${kx} \\times ${kk === 1 ? '\\cosh x' : `${kk}\\cosh ${kx}`}`, `= ${2 * kk}\\sinh ${kx}\\cosh ${kx}`, `= ${kk === 1 ? '' : kk}\\sinh ${2 * kk}x, \\text{ since } \\sinh 2u = 2\\sinh u\\cosh u`] };
+    }
+    if (t === 5) { const [p, q, h] = r.pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17]]), m = r.int(1, 2), M = m * q;
+      if (r() < 0.5) return { q: `Find the exact value of $\\displaystyle\\int_0^{${m * p}} \\frac{1}{\\sqrt{x^2 + ${M * M}}}\\,dx$.`, how: fmvHow_('ln 2'), sf: 3, nums: [Math.log((p + h) / q)], a: fmhLn_(p + h, q),
+        sol: [`\\int \\dfrac{1}{\\sqrt{x^2 + ${M}^2}}\\,dx = \\operatorname{arsinh}\\dfrac{x}{${M}}`, `= \\operatorname{arsinh}${F(p, q)} - 0 = \\ln\\left(${F(p, q)} + \\sqrt{${F(p * p, q * q)} + 1}\\right)`, `= \\ln\\left(${F(p, q)} + ${F(h, q)}\\right) = ${fmhLn_(p + h, q)}`] };
+      return { q: `Find the exact value of $\\displaystyle\\int_{${M}}^{${m * h}} \\frac{1}{\\sqrt{x^2 - ${M * M}}}\\,dx$.`, how: fmvHow_('ln 2'), sf: 3, nums: [Math.log((h + p) / q)], a: fmhLn_(h + p, q),
+        sol: [`\\int \\dfrac{1}{\\sqrt{x^2 - ${M}^2}}\\,dx = \\operatorname{arcosh}\\dfrac{x}{${M}}`, `= \\operatorname{arcosh}${F(h, q)} - \\operatorname{arcosh}1 = \\ln\\left(${F(h, q)} + \\sqrt{${F(h * h, q * q)} - 1}\\right) - 0`, `= \\ln\\left(${F(h, q)} + ${F(p, q)}\\right) = ${fmhLn_(h + p, q)}`] }; }
+    const k = r.int(1, 2), n = k === 1 ? r.int(2, 5) : r.int(2, 3), N = n ** k, kx = fmvC_(k, 'x'), kl = k === 1 ? `\\ln ${n}` : `2\\ln ${n}`;
+    if (r() < 0.5) return { q: `Find the gradient of the curve $y = \\tanh ${kx}$ at the point where $x = \\ln ${n}$.`, how: one, nums: [(4 * k * N * N) / (N * N + 1) ** 2], a: F(4 * k * N * N, (N * N + 1) ** 2),
+      sol: [`\\dfrac{dy}{dx} = ${k === 1 ? '' : k}\\operatorname{sech}^2 ${kx}`, `\\cosh(${kl}) = ${k === 1 ? '' : `\\cosh(\\ln ${N}) = `}\\tfrac12\\left(${N} + \\tfrac{1}{${N}}\\right) = ${F(N * N + 1, 2 * N)}`, `\\dfrac{dy}{dx} = ${k === 1 ? '' : `${k} \\times `}\\left(${F(2 * N, N * N + 1)}\\right)^2 = ${F(4 * k * N * N, (N * N + 1) ** 2)}`] };
+    const cosh = r() < 0.5, v = cosh ? F(N * N - 1, 2 * k * N) : F((N - 1) ** 2, 2 * k * N), val = cosh ? (N * N - 1) / (2 * k * N) : (N - 1) ** 2 / (2 * k * N), co = k === 1 ? '' : '\\tfrac12';
+    return { q: `Find the exact value of $\\displaystyle\\int_0^{\\ln ${n}} \\${cosh ? 'cosh' : 'sinh'} ${kx}\\,dx$.`, how: one, nums: [val], a: v,
+      sol: [`\\int \\${cosh ? 'cosh' : 'sinh'} ${kx}\\,dx = ${co}\\${cosh ? 'sinh' : 'cosh'} ${kx}`, cosh ? `= ${co}\\sinh(${kl}) - 0 = ${co}\\cdot\\tfrac12\\left(${N} - \\tfrac{1}{${N}}\\right)`.replace('\\cdot', k === 1 ? '' : '\\cdot') : `= ${co}\\left(\\cosh(${kl}) - \\cosh 0\\right) = ${co}\\left(\\tfrac12\\left(${N} + \\tfrac{1}{${N}}\\right) - 1\\right)`, `= ${v}`] };
   };
   G['fm-de'] = (r) => {
     const p = r.nz(-5, 4), q = r.nz(-5, 4); if (p === q) return G['fm-de'](r);
     return { q: `Find the roots of the auxiliary equation for $y'' ${-(p + q) < 0 ? '-' : '+'} ${Math.abs(p + q)}y' ${p * q < 0 ? '-' : '+'} ${Math.abs(p * q)}y = 0$.`, how: nums, nums: [p, q], a: `m = ${p},\\ ${q}`, sol: [`m^2 ${-(p + q) < 0 ? '-' : '+'} ${Math.abs(p + q)}m ${p * q < 0 ? '-' : '+'} ${Math.abs(p * q)} = 0`, `(m - ${p})(m - ${q}) = 0`, `y = Ae^{${p}x} + Be^{${q}x}`] };
   };
+  /* fp1-tform: values of t = tan(θ/2) as p/q, a coefficient without a written 1, and expressions written in t */
+  const fpTform_T = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [2, 1], [3, 1], [3, 2], [5, 2], [4, 3], [5, 3], [1, 6], [5, 6], [1, 7], [3, 7]];
+  const fpTform_co = (v, s) => (v === 1 ? s : v === -1 ? '-' + s : v + s);
+  const fpTform_lin = (a, b) => `${fpTform_co(a, 't')} ${b < 0 ? '-' : '+'} ${Math.abs(b)}`;
+  const fpTform_rt = (n) => (Number.isInteger(Math.sqrt(n)) ? String(Math.sqrt(n)) : `\\sqrt{${n}}`);
+  const fpTform_ID = [
+    ['\\dfrac{1 - \\cos\\theta}{\\sin\\theta}', 't', 't', ['\\dfrac{(1 + t^2) - (1 - t^2)}{2t} = \\dfrac{2t^2}{2t}']],
+    ['\\dfrac{1 + \\cos\\theta}{\\sin\\theta}', '1/t', '\\dfrac{1}{t}', ['\\dfrac{(1 + t^2) + (1 - t^2)}{2t} = \\dfrac{2}{2t}']],
+    ['\\dfrac{\\sin\\theta}{1 + \\cos\\theta}', 't', 't', ['\\dfrac{2t}{(1 + t^2) + (1 - t^2)} = \\dfrac{2t}{2}']],
+    ['\\dfrac{1 - \\cos\\theta}{1 + \\cos\\theta}', 't^2', 't^2', ['\\dfrac{(1 + t^2) - (1 - t^2)}{(1 + t^2) + (1 - t^2)} = \\dfrac{2t^2}{2}']],
+    ['\\sec\\theta + \\tan\\theta', '(1+t)/(1-t)', '\\dfrac{1 + t}{1 - t}', ['\\dfrac{1 + \\sin\\theta}{\\cos\\theta} = \\dfrac{(1 + t^2) + 2t}{1 - t^2}', '= \\dfrac{(1 + t)^2}{(1 - t)(1 + t)}']],
+    ['\\sec\\theta - \\tan\\theta', '(1-t)/(1+t)', '\\dfrac{1 - t}{1 + t}', ['\\dfrac{1 - \\sin\\theta}{\\cos\\theta} = \\dfrac{(1 + t^2) - 2t}{1 - t^2}', '= \\dfrac{(1 - t)^2}{(1 - t)(1 + t)}']],
+    ['\\operatorname{cosec}\\theta + \\cot\\theta', '1/t', '\\dfrac{1}{t}', ['\\dfrac{1 + \\cos\\theta}{\\sin\\theta} = \\dfrac{(1 + t^2) + (1 - t^2)}{2t} = \\dfrac{2}{2t}']],
+    ['\\operatorname{cosec}\\theta - \\cot\\theta', 't', 't', ['\\dfrac{1 - \\cos\\theta}{\\sin\\theta} = \\dfrac{(1 + t^2) - (1 - t^2)}{2t} = \\dfrac{2t^2}{2t}']],
+    ['\\dfrac{\\cos\\theta}{1 + \\sin\\theta}', '(1-t)/(1+t)', '\\dfrac{1 - t}{1 + t}', ['\\dfrac{1 - t^2}{(1 + t^2) + 2t} = \\dfrac{(1 - t)(1 + t)}{(1 + t)^2}']],
+    ['\\dfrac{1 + \\sin\\theta}{1 - \\sin\\theta}', '((1+t)/(1-t))^2', '\\dfrac{(1 + t)^2}{(1 - t)^2}', ['\\dfrac{(1 + t^2) + 2t}{(1 + t^2) - 2t} = \\dfrac{(1 + t)^2}{(1 - t)^2}']]
+  ];
   G['fp1-tform'] = (r) => {
-    const t = r.int(1, 4) / r.pick([2, 3, 1]);
-    return { q: `If $t = \\tan\\frac{\\theta}{2} = ${rd(t, 4)}$, find $\\sin\\theta$ (3 s.f.).`, how: sf3, nums: [(2 * t) / (1 + t * t)], tol: 0.005, a: EL.sig((2 * t) / (1 + t * t), 3) + '', sol: [`\\sin\\theta = \\dfrac{2t}{1 + t^2}`] };
+    const fam = r.int(0, 5);
+    if (fam === 1) {
+      /* exact sin, cos or tan from t = p/q */
+      const [p, q] = r.pick(fpTform_T), fn = r.pick(['sin', 'cos', 'tan']), T = F(p, q), S = p * p + q * q;
+      let [n, d, f] = fn === 'sin' ? [2 * p * q, S, '\\dfrac{2t}{1 + t^2}'] : fn === 'cos' ? [q * q - p * p, S, '\\dfrac{1 - t^2}{1 + t^2}'] : [2 * p * q, q * q - p * p, '\\dfrac{2t}{1 - t^2}'];
+      if (d < 0) { n = -n; d = -d; }
+      const top = fn === 'cos' ? `1 - \\left(${T}\\right)^2` : `2 \\times ${T}`, bot = `${fn === 'tan' ? '1 -' : '1 +'} \\left(${T}\\right)^2`;
+      return { q: `Given that $\\tan\\frac{\\theta}{2} = ${T}$, use the $t$-formulae to find the exact value of $\\${fn}\\theta$.`, how: one, nums: [n / d], a: F(n, d),
+        sol: [`\\${fn}\\theta = ${f}, \\quad t = ${T}`, `= \\dfrac{${top}}{${bot}}`, q === 1 ? `= ${F(n, d)}` : `\\text{Multiply top and bottom by } ${q * q}: \\ \\dfrac{${n}}{${d}}${EL.gcd(n, d) > 1 ? ` = ${F(n, d)}` : ''}`] };
+    }
+    if (fam === 2) {
+      /* back from cos θ or tan θ to t */
+      const [p, q] = r.pick(fpTform_T);
+      if (p > q || r() < 0.5) {
+        const g = EL.gcd(q * q - p * p, q * q + p * p), A = (q * q - p * p) / g, B = (q * q + p * p) / g;
+        return { q: `Given that $\\cos\\theta = ${F(A, B)}$ and $0 < \\theta < \\pi$, use the $t$-formula for $\\cos\\theta$ to find the exact value of $\\tan\\frac{\\theta}{2}$.`, how: one, nums: [p / q], a: F(p, q),
+          sol: [`\\dfrac{1 - t^2}{1 + t^2} = ${F(A, B)}`, `${B}(1 - t^2) = ${A < 0 ? `-${fpTform_co(-A, '(1 + t^2)')}` : fpTform_co(A, '(1 + t^2)')} \\Rightarrow ${fpTform_co(B + A, 't^2')} = ${B - A}`, `t^2 = ${F(B - A, B + A)}`, `0 < \\tfrac{\\theta}{2} < \\tfrac{\\pi}{2} \\text{, so } t > 0: \\ t = ${F(p, q)}`] };
+      }
+      const g = EL.gcd(2 * p * q, q * q - p * p), m = (2 * p * q) / g, n = (q * q - p * p) / g;
+      return { q: `Given that $\\tan\\theta = ${F(m, n)}$ and $0 < \\theta < \\tfrac{\\pi}{2}$, use the $t$-formula for $\\tan\\theta$ to find the exact value of $\\tan\\frac{\\theta}{2}$.`, how: one, nums: [p / q], a: F(p, q),
+        sol: [`\\dfrac{2t}{1 - t^2} = ${F(m, n)} \\Rightarrow ${2 * n}t = ${fpTform_co(m, '(1 - t^2)')}`, `${fpTform_co(m, 't^2')} + ${2 * n}t - ${m} = 0`, `(${fpTform_lin(q, -p)})(${fpTform_lin(p, q)}) = 0`, `0 < \\tfrac{\\theta}{2} < \\tfrac{\\pi}{4} \\text{, so } t > 0: \\ t = ${F(p, q)}`] };
+    }
+    if (fam === 3) {
+      /* a cos θ + b sin θ = c through a quadratic in t, with θ = π checked on its own */
+      let a, b, c, D;
+      do { a = r.nz(-5, 5); b = r.nz(-5, 5); c = r() < 0.3 ? -a : r.int(-5, 5); D = a * a + b * b - c * c; } while (D < 0);
+      const A2 = a + c, C0 = c - a, sD = Math.sqrt(D), ex = Number.isInteger(sD), sgn = A2 < 0 ? -1 : 1;
+      let ts = A2 === 0 ? [C0 / (2 * b)] : [(b + sD) / A2, (b - sD) / A2];
+      ts = ts.filter((t, i) => ts.findIndex((u) => Math.abs(u - t) < 1e-12) === i);
+      const th = ts.map((t) => { const v = 2 * Math.atan(t); return v < -1e-12 ? v + 2 * Math.PI : Math.abs(v) < 1e-12 ? 0 : v; });
+      if (A2 === 0) th.push(Math.PI);
+      th.sort((x, y) => x - y);
+      const lhs = ex2([a, '\\cos\\theta'], [b, '\\sin\\theta']), show = (v) => (v === 0 ? '0' : v === Math.PI ? '\\pi' : v.toPrecision(3));
+      const tTeX = A2 === 0 ? `t = ${F(C0, 2 * b)}` : ex ? `t = ${[...new Set([F(b + sD, A2), F(b - sD, A2)])].join(',\\ ')}` : `t = \\dfrac{${2 * b * sgn} \\pm \\sqrt{${4 * D}}}{${2 * A2 * sgn}} = ${ts.map((t) => rd(t, 4)).join(',\\ ')}`;
+      return { q: `Use the substitution $t = \\tan\\frac{\\theta}{2}$ to solve $${lhs} = ${c}$ for $0 \\le \\theta < 2\\pi$. Give your answers in radians to 3 significant figures.`, how: 'Type every solution in radians, to 3 s.f., separated by commas.', sf: 3, nums: th, tol: 0.005, a: `\\theta = ${th.map(show).join(',\\ ')}`,
+        sol: [`${fpTform_co(a, '(1 - t^2)')} ${b < 0 ? '-' : '+'} ${2 * Math.abs(b)}t = ${c === 0 ? '0' : fpTform_co(c, '(1 + t^2)')}`, `${ex2([A2 * sgn, 't^2'], [-2 * b * sgn, 't'], [C0 * sgn, ''])} = 0`, tTeX,
+          `\\theta = 2\\arctan t${ts.some((t) => t < 0) ? ' \\text{ (add } 2\\pi \\text{ to a negative angle)}' : ''}: \\ \\theta = ${th.filter((v) => A2 !== 0 || v !== Math.PI).map(show).join(',\\ ')}`,
+          A2 === 0 ? `\\theta = \\pi: \\ ${-a} = ${c} \\text{, so } \\theta = \\pi \\text{ is a solution too}` : `\\theta = \\pi: \\ ${-a} \\ne ${c} \\text{, so it is not a solution}`] };
+    }
+    if (fam === 4) {
+      /* write an expression in t */
+      const [X, e, A, mid] = r.pick(fpTform_ID);
+      return { q: `Given that $t = \\tan\\frac{\\theta}{2}$, express $${X}$ in terms of $t$, in its simplest form.`, how: ex('t'), expr: e, vars: ['t'], a: A,
+        sol: [`\\sin\\theta = \\dfrac{2t}{1 + t^2},\\ \\cos\\theta = \\dfrac{1 - t^2}{1 + t^2} \\text{; multiply top and bottom by } 1 + t^2`, `${X} = ${mid[0]}`].concat(mid.slice(1), [`= ${A}`]) };
+    }
+    if (fam === 5) {
+      /* the Weierstrass substitution in a definite integral */
+      const a = r.int(2, 6), b = r.nz(1 - a, a - 1), sin = r() < 0.5, R = a * a - b * b, rt = fpTform_rt(R);
+      const v = sin ? (2 / Math.sqrt(R)) * (Math.atan((a + b) / Math.sqrt(R)) - Math.atan(b / Math.sqrt(R))) : (2 / Math.sqrt(R)) * Math.atan(Math.sqrt((a - b) / (a + b)));
+      const f = sin ? '\\sin' : '\\cos', k2 = Number.isInteger(Math.sqrt(R)) ? F(2, Math.sqrt(R)) : `\\dfrac{2}{${rt}}`, den = sin ? ex2([a, 't^2'], [2 * b, 't'], [a, '']) : ex2([a + b, ''], [a - b, 't^2']);
+      return { q: `Use the substitution $t = \\tan\\frac{x}{2}$ to evaluate $\\displaystyle\\int_0^{\\pi/2} \\dfrac{1}{${a} ${b < 0 ? '-' : '+'} ${fpTform_co(Math.abs(b), f)} x}\\,dx$, giving your answer to 3 significant figures.`, how: sf3, sf: 3, nums: [v], tol: 0.005, a: v.toPrecision(3),
+        sol: [`dx = \\dfrac{2}{1 + t^2}\\,dt, \\text{ and } x = 0 \\to \\tfrac{\\pi}{2} \\text{ gives } t = 0 \\to 1`,
+          `${a} ${b < 0 ? '-' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b) + ' \\cdot '}${sin ? '\\dfrac{2t}{1 + t^2}' : '\\dfrac{1 - t^2}{1 + t^2}'} = \\dfrac{${den}}{1 + t^2}`,
+          `\\text{So the integral is } \\displaystyle\\int_0^1 \\dfrac{2}{${den}}\\,dt`,
+          sin ? `= \\left[${k2}\\arctan\\dfrac{${fpTform_co(a, 't')} ${b < 0 ? '-' : '+'} ${Math.abs(b)}}{${rt}}\\right]_0^1` : `= \\left[${k2}\\arctan\\left(t\\sqrt{${F(a - b, a + b)}}\\right)\\right]_0^1`,
+          `= ${v.toPrecision(3)}`] };
+    }
+    const t = r.int(1, 9) / r.pick([1, 2, 4, 5, 10]), s = (2 * t) / (1 + t * t);
+    return { q: `If $t = \\tan\\frac{\\theta}{2} = ${rd(t, 4)}$, find $\\sin\\theta$ (3 s.f.).`, how: sf3, sf: 3, nums: [s], tol: 0.005, a: s.toPrecision(3),
+      sol: [`\\sin\\theta = \\dfrac{2t}{1 + t^2}`, `= \\dfrac{2 \\times ${rd(t, 4)}}{1 + ${rd(t, 4)}^2} = \\dfrac{${rd(2 * t, 4)}}{${rd(1 + t * t, 4)}}`, `= ${s.toPrecision(3)}`] };
   };
   G['fp2-number'] = (r) => {
     const a = r.int(30, 400), b = r.int(20, 300);
     return { q: `Use Euclid’s algorithm to find $\\gcd(${a}, ${b})$.`, how: one, nums: [EL.gcd(a, b)], a: String(EL.gcd(a, b)), sol: [`\\text{Repeat } a = qb + r \\text{ with } (a, b) \\to (b, r) \\text{ until } r = 0`] };
   };
+  /* fs1-poisson helpers: P(X = k) and P(X ≤ k) for Po(l), and a probability to 4 d.p. */
+  const fpP_ = (l, k) => { let v = Math.exp(-l); for (let i = 1; i <= k; i++) v *= l / i; return v; };
+  const fpC_ = (l, k) => { let s = 0; for (let i = 0; i <= k; i++) s += fpP_(l, i); return s; };
+  const fp4_ = (v) => rd(v, 4).toFixed(4);
+  const fpOk_ = (v) => v > 0.0006 && v < 0.9994;
+  const fpQ_ = (v, sol, q) => ({ q, how: dp(4), dp: 4, nums: [v], tol: 6e-5, a: fp4_(v), sol });
   G['fs1-poisson'] = (r) => {
-    const l = r.pick([1.5, 2, 2.5, 3, 4]), k = r.int(0, 5), v = (Math.exp(-l) * l ** k) / [1, 1, 2, 6, 24, 120][k];
-    return { q: `$X \\sim \\text{Po}(${l})$. Find $P(X = ${k})$ to 4 decimal places.`, how: dp(4), nums: [v], tol: 6e-5, a: rd(v, 4) + '', sol: [`\\dfrac{e^{-${l}}(${l})^{${k}}}{${k}!} = ${rd(v, 5)}`] };
+    const kind = r.int(0, 8), L = [1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8];
+    if (kind === 1) { /* P(X ≤ k) */
+      const l = r.pick(L), k = r.int(1, 8), v = fpC_(l, k); if (!fpOk_(v)) return G['fs1-poisson'](r);
+      return fpQ_(v, [`P(X \\le ${k}) = \\displaystyle\\sum_{x = 0}^{${k}} \\dfrac{e^{-${l}}(${l})^x}{x!}`, `= ${fp4_(v)}`], `$X \\sim \\text{Po}(${l})$. Find $P(X \\le ${k})$, to 4 decimal places.`);
+    }
+    if (kind === 2) { /* P(X ≥ k) and P(X > k) */
+      const l = r.pick(L), k = r.int(1, 8), strict = r() < 0.4, lo = strict ? k : k - 1, v = 1 - fpC_(l, lo); if (!fpOk_(v)) return G['fs1-poisson'](r);
+      return fpQ_(v, [`P(X ${strict ? '>' : '\\ge'} ${k}) = 1 - P(X \\le ${lo})`, `= 1 - ${fp4_(fpC_(l, lo))} = ${fp4_(v)}`], `$X \\sim \\text{Po}(${l})$. Find $P(X ${strict ? '>' : '\\ge'} ${k})$, to 4 decimal places.`);
+    }
+    if (kind === 3) { /* between two values */
+      const l = r.pick(L), a = r.int(1, 5), b = a + r.int(1, 5), ls = r() < 0.5, lo = ls ? a : a - 1, v = fpC_(l, b) - fpC_(l, lo);
+      if (!fpOk_(v)) return G['fs1-poisson'](r);
+      return fpQ_(v, [`P(${a} ${ls ? '<' : '\\le'} X \\le ${b}) = P(X \\le ${b}) - P(X \\le ${lo})`, `= ${fp4_(fpC_(l, b))} - ${fp4_(fpC_(l, lo))} = ${fp4_(v)}`], `$X \\sim \\text{Po}(${l})$. Find $P(${a} ${ls ? '<' : '\\le'} X \\le ${b})$, to 4 decimal places.`);
+    }
+    if (kind === 4) { /* scale the rate to the interval */
+      const [what, per, unit, mults, noun] = r.pick([['Calls arrive at a call centre', 'hour', 'hours', [2, 3, 0.5], 'calls'], ['Emails arrive in an inbox', 'hour', 'hours', [2, 4, 0.5], 'emails'], ['Flaws occur in a roll of cloth', 'metre', 'metres', [2, 3, 5], 'flaws'], ['Cars pass a checkpoint', 'minute', 'minutes', [2, 3, 5], 'cars'], ['Typing errors occur in a report', 'page', 'pages', [2, 3, 4], 'typing errors']]);
+      const rate = r.pick([0.5, 1, 1.5, 2, 2.5, 3]), m = r.pick(mults), l = rd(rate * m, 4), w = r.int(0, 2), k = r.int(1, 6);
+      const one1 = noun.replace(/s$/, ''), nk = k === 1 ? one1 : noun, ask = w === 0 ? `exactly $${k}$ ${nk}` : w === 1 ? `at most $${k}$ ${nk}` : `at least one ${one1}`;
+      const v = w === 0 ? fpP_(l, k) : w === 1 ? fpC_(l, k) : 1 - fpP_(l, 0); if (!fpOk_(v)) return G['fs1-poisson'](r);
+      const n = m === 0.5 ? (per === 'hour' ? '30 minutes' : 'half a ' + per) : `${m} ${unit}`;
+      return fpQ_(v, [`\\text{Rate } ${rate} \\text{ per ${per}, so in ${n}: } X \\sim \\text{Po}(${l})`, w === 0 ? `P(X = ${k}) = \\dfrac{e^{-${l}}(${l})^{${k}}}{${k}!}` : w === 1 ? `P(X \\le ${k}) = \\displaystyle\\sum_{x = 0}^{${k}} \\dfrac{e^{-${l}}(${l})^x}{x!}` : `P(X \\ge 1) = 1 - P(X = 0) = 1 - e^{-${l}}`, `= ${fp4_(v)}`],
+        `${what} at random, at an average rate of $${rate}$ per ${per}. Find the probability of ${ask} in ${n}, to 4 decimal places.`);
+    }
+    if (kind === 5) { /* adding independent Poisson variables */
+      const a = r.pick([0.5, 1, 1.5, 2, 2.5, 3]), b = r.pick([0.5, 1, 1.5, 2, 3, 3.5]), l = rd(a + b, 2), k = r.int(1, 6), le = r() < 0.5, v = le ? fpC_(l, k) : fpP_(l, k);
+      if (!fpOk_(v)) return G['fs1-poisson'](r);
+      return fpQ_(v, [`X + Y \\sim \\text{Po}(${a} + ${b}) = \\text{Po}(${l})`, le ? `P(X + Y \\le ${k}) = \\displaystyle\\sum_{x = 0}^{${k}} \\dfrac{e^{-${l}}(${l})^x}{x!}` : `P(X + Y = ${k}) = \\dfrac{e^{-${l}}(${l})^{${k}}}{${k}!}`, `= ${fp4_(v)}`],
+        `$X \\sim \\text{Po}(${a})$ and $Y \\sim \\text{Po}(${b})$ are independent. Find $P(X + Y ${le ? '\\le' : '='} ${k})$, to 4 decimal places.`);
+    }
+    if (kind === 6) { /* the Poisson approximation to the binomial */
+      const n = r.pick([100, 150, 200, 250, 300, 400, 500]), p = r.pick([0.005, 0.01, 0.015, 0.02]), l = rd(n * p, 4); if (l > 8) return G['fs1-poisson'](r);
+      const k = r.int(0, 5), le = r() < 0.6, v = le ? fpC_(l, k) : fpP_(l, k); if (!fpOk_(v)) return G['fs1-poisson'](r);
+      return fpQ_(v, [`n \\text{ is large and } p \\text{ is small, so } X \\approx \\text{Po}(${n} \\times ${p}) = \\text{Po}(${l})`, le ? `P(X \\le ${k}) \\approx \\displaystyle\\sum_{x = 0}^{${k}} \\dfrac{e^{-${l}}(${l})^x}{x!}` : `P(X = ${k}) \\approx \\dfrac{e^{-${l}}(${l})^{${k}}}{${k}!}`, `= ${fp4_(v)}`],
+        `$X \\sim B(${n}, ${p})$. Use a suitable Poisson approximation to estimate $P(X ${le ? '\\le' : '='} ${k})$, to 4 decimal places.`);
+    }
+    if (kind === 7) { /* finding λ */
+      if (r() < 0.5) { const n = r.int(1, 6);
+        return { q: `$X \\sim \\text{Po}(\\lambda)$ and $P(X = ${n}) = P(X = ${n + 1})$. Find $\\lambda$.`, how: one, nums: [n + 1], a: `\\lambda = ${n + 1}`,
+          sol: [`\\dfrac{e^{-\\lambda}\\lambda^{${n}}}{${n}!} = \\dfrac{e^{-\\lambda}\\lambda^{${n + 1}}}{${n + 1}!}`, `1 = \\dfrac{\\lambda}{${n + 1}}`, `\\lambda = ${n + 1}`] }; }
+      const p0 = r.pick([0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.45]), l = -Math.log(p0);
+      return { q: `$X \\sim \\text{Po}(\\lambda)$ and $P(X = 0) = ${p0}$. Find $\\lambda$, to 3 significant figures.`, how: sf3, sf: 3, nums: [l], tol: 0.005, a: `\\lambda = ${EL.sig(l, 3)}`,
+        sol: [`P(X = 0) = e^{-\\lambda} = ${p0}`, `\\lambda = -\\ln ${p0} = ${EL.sig(l, 4)}`] };
+    }
+    if (kind === 8) { /* a Poisson probability inside a binomial one */
+      const l = r.pick([0.5, 1, 1.5, 2, 2.5]), d = r.pick([5, 6, 7]), j = r.int(1, 3), p = fpP_(l, 0), v = C(d, j) * p ** j * (1 - p) ** (d - j);
+      if (!fpOk_(v)) return G['fs1-poisson'](r);
+      return fpQ_(v, [`P(\\text{no faults on a day}) = e^{-${l}} = ${rd(p, 5)}`, `Y \\sim B(${d}, ${rd(p, 5)})`, `P(Y = ${j}) = \\dbinom{${d}}{${j}}(${rd(p, 5)})^{${j}}(${rd(1 - p, 5)})^{${d - j}} = ${fp4_(v)}`],
+        `The number of faults reported on a computer network each day follows $\\text{Po}(${l})$. Find the probability that, in a period of $${d}$ days, there are exactly $${j}$ days with no faults, to 4 decimal places.`);
+    }
+    const l = r.pick(L), k = r.int(0, 6), v = fpP_(l, k); if (!fpOk_(v)) return G['fs1-poisson'](r);
+    return { q: `$X \\sim \\text{Po}(${l})$. Find $P(X = ${k})$ to 4 decimal places.`, how: dp(4), dp: 4, nums: [v], tol: 6e-5, a: fp4_(v), sol: [`\\dfrac{e^{-${l}}(${l})^{${k}}}{${k}!} = ${rd(v, 5)}`] };
   };
   G['fm1-coll1'] = (r) => {
     const m1 = r.int(1, 5), m2 = r.int(1, 5), u1 = r.int(2, 8), u2 = -r.int(0, 6), e = r.pick([0.2, 0.4, 0.5, 0.6]);
@@ -1117,7 +1871,73 @@
     return { q: `Find the coefficient of $x^{${k}}$ in the expansion of $(1 ${b < 0 ? '-' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}x)^{${nt}}$, and state the values of $x$ for which it is valid. (Type the coefficient.)`, how: one, nums: [v], tol: 1e-6, a: fracOf(v),
       sol: [`\\dfrac{n(n - 1)${k === 3 ? '(n - 2)' : ''}}{${k}!}(${b}x)^{${k}} \\text{ with } n = ${nt}`, `= ${fracOf(v)}x^{${k}}`, `\\text{Valid for } |${b}x| < 1, \\text{ i.e. } |x| < ${F(1, Math.abs(b))}`] };
   };
+  /* ma-trigfun: sec, cosec and cot, their graphs, the identities with sec^2 and cosec^2, and the inverse functions */
+  const maTfSurd = (v) => { const t = [[0, '0'], [0.5, '\\tfrac12'], [Math.SQRT1_2, '\\tfrac{\\sqrt2}{2}'], [Math.sqrt(3) / 2, '\\tfrac{\\sqrt3}{2}'], [1, '1'], [2, '2'], [Math.SQRT2, '\\sqrt2'], [2 / Math.sqrt(3), '\\tfrac{2\\sqrt3}{3}'], [Math.sqrt(3), '\\sqrt3'], [1 / Math.sqrt(3), '\\tfrac{\\sqrt3}{3}']].find((e) => Math.abs(Math.abs(v) - e[0]) < 1e-9);
+    return t ? (v < 0 && t[0] ? '-' : '') + t[1] : String(v); };
+  /* k pi / d in its simplest form */
+  const maTfPi = (k, d) => { const g = EL.gcd(Math.abs(k), d); k /= g; d /= g; if (k === 0) return '0'; const top = `${k < 0 ? '-' : ''}${Math.abs(k) === 1 ? '' : Math.abs(k)}\\pi`; return d === 1 ? top : `${k < 0 ? '-' : ''}\\tfrac{${Math.abs(k) === 1 ? '' : Math.abs(k)}\\pi}{${d}}`; };
+  const maTfDeg = (xs) => xs.map((x) => (Math.abs(x - Math.round(x)) < 1e-6 ? String(Math.round(x)) : rd(x, 1).toFixed(1)) + '^\\circ').join(',\\ ');
+  const maTfName = { sec: '\\sec', cosec: '\\operatorname{cosec}', cot: '\\cot', tan: '\\tan' };
+  const maTfTriples = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [4, 3, 5], [12, 5, 13], [15, 8, 17], [20, 21, 29]];
   G['ma-trigfun'] = (r) => {
+    const m = r.int(0, 6);
+    if (m === 1) {
+      const fn = r.pick(['sec', 'cosec', 'cot']), d = r.pick([3, 4, 6]), k = r.int(1, 2 * d - 1), x = (k * Math.PI) / d;
+      const base = fn === 'sec' ? 'cos' : fn === 'cosec' ? 'sin' : 'tan', bv = fn === 'sec' ? Math.cos(x) : fn === 'cosec' ? Math.sin(x) : Math.tan(x);
+      if (Math.abs(bv) < 1e-9 || Math.abs(bv) > 1e6) return G['ma-trigfun'](r);
+      const v = 1 / bv, ang = maTfPi(k, d);
+      return { q: `Find the exact value of $${maTfName[fn]}\\left(${ang}\\right)$.`, how: one, nums: [v], a: maTfSurd(v),
+        sol: [`${maTfName[fn]}\\,x = \\dfrac{1}{\\${base} x}`, `\\${base}\\left(${ang}\\right) = ${maTfSurd(bv)}`, `${maTfName[fn]}\\left(${ang}\\right) = \\dfrac{1}{${maTfSurd(bv)}} = ${maTfSurd(v)}`] };
+    }
+    if (m === 2) {
+      const sec = r() < 0.5, fn = sec ? '\\sec' : '\\operatorname{cosec}', t = sec ? '\\tan' : '\\cot', base = sec ? 'cos' : 'sin', pool = [2, -2, 1, -1, 0, 3, -3];
+      const s1 = r.pick(pool.slice(0, 4)); let s2 = r.pick(pool); while (s2 === s1 || s2 === -s1) s2 = r.pick(pool);
+      const Bq = -(s1 + s2), Cq = s1 * s2 + 1, rt = (s) => { if (s === 0) return []; const v = 1 / s, a = (sec ? Math.acos(v) : Math.asin(v)) / deg, b = sec ? [a, 360 - a] : [a, 180 - a]; return [...new Set(b.map((x) => +rd(((x % 360) + 360) % 360, 6) || 0))].sort((u, w) => u - w); };
+      const xs = [...new Set([s1, s2].flatMap(rt))].sort((p, q) => p - q), exact = xs.every((x) => Math.abs(x - Math.round(x)) < 1e-6);
+      const lhs = `${t}^2\\theta${Bq ? ` ${Bq < 0 ? '-' : '+'} ${Math.abs(Bq) === 1 ? '' : Math.abs(Bq)}${fn}\\theta` : ''}${Cq ? ` ${Cq < 0 ? '-' : '+'} ${Math.abs(Cq)}` : ''}`;
+      const fac = (s) => (s === 0 ? `${fn}\\theta` : `(${fn}\\theta ${s < 0 ? '+' : '-'} ${Math.abs(s)})`), facs = [s1, s2].sort((p, q) => (p === 0 ? -1 : q === 0 ? 1 : 0)).map(fac).join('');
+      const each = [s1, s2].map((s) => (s === 0 ? `${fn}\\theta = 0\\text{: no solutions, since } |${fn}\\theta| \\ge 1` : `${fn}\\theta = ${s} \\Rightarrow \\${base}\\theta = ${F(1, s)}\\text{: } \\theta = ${maTfDeg(rt(s))}`));
+      return { q: `Solve $${lhs} = 0$ for $0^\\circ \\le \\theta < 360^\\circ$${exact ? '' : ', giving your answers to 1 decimal place where they are not exact'}.`, how: 'Type every solution in degrees, separated by commas.', nums: xs, ...(exact ? { tol: 0.01 } : { dp: 1 }), a: maTfDeg(xs),
+        sol: [`${t}^2\\theta = ${fn}^2\\theta - 1`, `${fn}^2\\theta${Bq ? ` ${Bq < 0 ? '-' : '+'} ${Math.abs(Bq) === 1 ? '' : Math.abs(Bq)}${fn}\\theta` : ''}${s1 * s2 ? ` ${s1 * s2 < 0 ? '-' : '+'} ${Math.abs(s1 * s2)}` : ''} = 0 \\quad\\Rightarrow\\quad ${facs} = 0`].concat(each, [`\\theta = ${maTfDeg(xs)}`]) };
+    }
+    if (m === 3) {
+      const [p, q, h] = r.pick(maTfTriples), Q = r.int(1, 4), sS = Q <= 2 ? 1 : -1, sC = Q === 1 || Q === 4 ? 1 : -1;
+      const rng = ['0^\\circ < x < 90^\\circ', '90^\\circ < x < 180^\\circ', '180^\\circ < x < 270^\\circ', '270^\\circ < x < 360^\\circ'][Q - 1];
+      if (r() < 0.5) { const want = r.pick(['cot', 'sec']), cot = [sC * q, sS * p], sec = [h, sC * q], ans = want === 'cot' ? cot : sec;
+        return { q: `Given that $\\operatorname{cosec} x = ${F(sS * h, p)}$ and $${rng}$, find the exact value of $${maTfName[want]}\\,x$.`, how: one, nums: [ans[0] / ans[1]], a: F(ans[0], ans[1]),
+          sol: [`\\cot^2 x = \\operatorname{cosec}^2 x - 1 = \\tfrac{${h * h}}{${p * p}} - 1 = \\tfrac{${q * q}}{${p * p}}`, `\\text{For } ${rng}\\text{, } \\cot x ${sC * sS > 0 ? '> 0' : '< 0'}\\text{, so } \\cot x = ${F(cot[0], cot[1])}`].concat(want === 'sec' ? [`\\cos x = \\cot x \\sin x = ${F(cot[0], cot[1])} \\times ${F(sS * p, h)} = ${F(sC * q, h)}`, `\\sec x = ${F(h, sC * q)}`] : []) }; }
+      const tan = [sS * p, sC * q];
+      return { q: `Given that $\\sec x = ${F(sC * h, q)}$ and $${rng}$, find the exact value of $\\tan x$.`, how: one, nums: [tan[0] / tan[1]], a: F(tan[0], tan[1]),
+        sol: [`\\tan^2 x = \\sec^2 x - 1 = \\tfrac{${h * h}}{${q * q}} - 1 = \\tfrac{${p * p}}{${q * q}}`, `\\text{For } ${rng}\\text{, } \\tan x ${tan[0] * tan[1] > 0 ? '> 0' : '< 0'}`, `\\tan x = ${F(tan[0], tan[1])}`] };
+    }
+    if (m === 4) {
+      const fn = r.pick(['arcsin', 'arccos', 'arctan']), b = fn.slice(3);
+      const v = r.pick(fn === 'arctan' ? [1, -1, Math.sqrt(3), -Math.sqrt(3), 1 / Math.sqrt(3), -1 / Math.sqrt(3)] : [0.5, -0.5, Math.SQRT1_2, -Math.SQRT1_2, Math.sqrt(3) / 2, -Math.sqrt(3) / 2, 1, -1]);
+      const ans = fn === 'arcsin' ? Math.asin(v) : fn === 'arccos' ? Math.acos(v) : Math.atan(v), ref = Math.abs(fn === 'arcsin' ? Math.asin(v) : fn === 'arccos' ? Math.acos(Math.abs(v)) : Math.atan(v));
+      const at = maTfPi(Math.round((ans * 12) / Math.PI), 12), rt = maTfPi(Math.round((ref * 12) / Math.PI), 12), vt = maTfSurd(v);
+      const rng = { arcsin: '\\left[-\\tfrac{\\pi}{2}, \\tfrac{\\pi}{2}\\right]', arccos: '[0, \\pi]', arctan: '\\left(-\\tfrac{\\pi}{2}, \\tfrac{\\pi}{2}\\right)' }[fn];
+      return { q: `Find the exact value of $\\${fn}\\left(${vt}\\right)$, in radians.`, how: 'Type the angle in radians; pi is fine, e.g. 2pi/3.', nums: [ans], a: at,
+        sol: [`\\${fn} \\text{ gives the angle in } ${rng}`, `\\${b}\\left(${rt}\\right) = ${maTfSurd(Math.abs(v))}`].concat(v < 0 ? [fn === 'arccos' ? `\\cos(\\pi - x) = -\\cos x\\text{, so the angle is } \\pi - ${rt}` : `\\${b}(-x) = -\\${b}\\,x\\text{, so the angle is } -${rt}`] : [], [`\\${fn}\\left(${vt}\\right) = ${at}`]) };
+    }
+    if (m === 5) {
+      const [p, q, h] = r.pick(maTfTriples), s = r() < 0.4 ? -1 : 1;
+      const [outer, val] = r.pick([['cos', 'arcsin'], ['tan', 'arcsin'], ['sin', 'arccos'], ['tan', 'arccos'], ['sin', 'arctan'], ['cos', 'arctan']]);
+      const inner = val === 'arctan' ? [s * p, q] : [s * p, h];
+      /* alpha has sin = sp/h (arcsin), cos = sp/h (arccos) or tan = sp/q (arctan); the third side of the triangle is q (or h) */
+      const [num, den] = val === 'arcsin' ? (outer === 'cos' ? [q, h] : [s * p, q]) : val === 'arccos' ? (outer === 'sin' ? [q, h] : [s * q, p]) : outer === 'sin' ? [s * p, h] : [q, h];
+      const where = val === 'arccos' ? (s < 0 ? '\\tfrac{\\pi}{2} < \\alpha < \\pi' : '0 < \\alpha < \\tfrac{\\pi}{2}') : s < 0 ? '-\\tfrac{\\pi}{2} < \\alpha < 0' : '0 < \\alpha < \\tfrac{\\pi}{2}';
+      return { q: `Find the exact value of $\\${outer}\\left(\\${val}\\left(${F(inner[0], inner[1])}\\right)\\right)$.`, how: one, nums: [num / den], a: F(num, den),
+        sol: [`\\text{Let } \\alpha = \\${val}\\left(${F(inner[0], inner[1])}\\right)\\text{, so } \\${val.slice(3)}\\alpha = ${F(inner[0], inner[1])} \\text{ and } ${where}`, `\\text{Use a right-angled triangle with sides } ${p}, ${q}, ${h}\\text{, since } ${p}^2 + ${q}^2 = ${h}^2`,
+          `\\${outer}\\alpha \\text{ is ${num < 0 ? 'negative' : 'positive'} here, so } \\${outer}\\alpha = ${F(num, den)}`] };
+    }
+    if (m === 6) {
+      const fn = r.pick(['sec', 'cosec']), a = r.int(1, 5), b = r.nz(-6, 6), p = b - a, q = b + a;
+      if (r() < 0.4) { const [t, u, v] = r.pick([[[3, 4, 5], 'tan', 'sec'], [[4, 3, 5], 'tan', 'sec'], [[5, 12, 13], 'cot', 'cosec'], [[8, 15, 17], 'cot', 'cosec'], [[12, 5, 13], 'tan', 'sec'], [[7, 24, 25], 'cot', 'cosec']]), [x, y, z] = t;
+        return { q: `Given that $${maTfName[u]}\\,\\theta = ${F(x, y)}$, find the exact value of $${maTfName[v]}^2\\theta$.`, how: one, nums: [(z * z) / (y * y)], a: F(z * z, y * y),
+          sol: [`${maTfName[v]}^2\\theta = 1 + ${maTfName[u]}^2\\theta`, `= 1 + \\tfrac{${x * x}}{${y * y}} = ${F(z * z, y * y)}`] }; }
+      return { q: `The range of $y = ${a === 1 ? '' : a}${maTfName[fn]}\\,x ${b < 0 ? '-' : '+'} ${Math.abs(b)}$ is $y \\le p$ or $y \\ge q$. Find $p$ and $q$.`, how: 'Type p, q separated by a comma.', ordered: true, nums: [p, q], a: `p = ${p},\\ q = ${q}`,
+        sol: [`${maTfName[fn]}\\,x \\le -1 \\text{ or } ${maTfName[fn]}\\,x \\ge 1`].concat(a === 1 ? [] : [`${a}${maTfName[fn]}\\,x \\le ${-a} \\text{ or } ${a}${maTfName[fn]}\\,x \\ge ${a}`], [`y \\le ${-a} ${b < 0 ? '-' : '+'} ${Math.abs(b)} = ${p} \\text{ or } y \\ge ${a} ${b < 0 ? '-' : '+'} ${Math.abs(b)} = ${q}`]) };
+    }
     if (r() < 0.5) { const [f, v, ans, base] = r.pick([['\\sec', '2', [60, 300], '\\cos'], ['\\sec', '-2', [120, 240], '\\cos'], ['\\operatorname{cosec}', '2', [30, 150], '\\sin'], ['\\operatorname{cosec}', '-2', [210, 330], '\\sin'], ['\\cot', '1', [45, 225], '\\tan'], ['\\cot', '\\sqrt3', [30, 210], '\\tan'], ['\\cot', '-1', [135, 315], '\\tan'], ['\\sec', '\\sqrt2', [45, 315], '\\cos']]);
       return { q: `Solve $${f}\\theta = ${v}$ for $0^\\circ \\le \\theta < 360^\\circ$.`, how: 'Type every solution in degrees, separated by commas.', nums: ans, a: ans.map((x) => x + '^\\circ').join(',\\ '),
         sol: [`${base}\\theta = \\dfrac{1}{${v}}`, `\\theta = ${ans.join('^\\circ,\\ ')}^\\circ`] }; }
@@ -1171,12 +1991,42 @@
       sol: [`${M}\\begin{pmatrix} ${x} \\\\ ${y} \\end{pmatrix} = \\begin{pmatrix} ${a * x + b * y} \\\\ ${c * x + d * y} \\end{pmatrix}`] };
   };
   G['fm-volumes2'] = (r) => {
-    if (r() < 0.6) { const k = r.pick([0.5, 1, 1.5, 2]), a = r.pick([1, 2, 0.5]), v = (Math.PI * (Math.exp(2 * k * a) - 1)) / (2 * k), ek = (k === 1 ? '' : k) + 'x', k2 = 2 * k, e2 = (k2 === 1 ? '' : k2) + 'x';
-      return { q: `The region under $y = e^{${ek}}$ from $x = 0$ to $x = ${a}$ is rotated through $2\\pi$ about the $x$-axis. Find the volume, to 3 s.f.`, how: sf3, nums: [v], a: EL.sig(v, 3) + '',
+    const t = r.int(0, 7), H = fmvHow_('8pi/3');
+    if (t === 0) { const k = r.pick([0.5, 1, 1.5, 2]), a = r.pick([1, 2, 0.5]), v = (Math.PI * (Math.exp(2 * k * a) - 1)) / (2 * k), ek = (k === 1 ? '' : k) + 'x', k2 = 2 * k, e2 = (k2 === 1 ? '' : k2) + 'x';
+      return { q: `The region under $y = e^{${ek}}$ from $x = 0$ to $x = ${a}$ is rotated through $2\\pi$ about the $x$-axis. Find the volume, to 3 s.f.`, how: sf3, sf: 3, nums: [v], a: fmvS3_(v),
         sol: [`V = \\pi\\int_0^{${a}} e^{${e2}}\\,dx`, `= \\pi\\left[${k2 === 1 ? '' : `\\tfrac{1}{${k2}}`}e^{${e2}}\\right]_0^{${a}} = ${EL.sig(v, 4)}`] }; }
+    if (t === 2) { const a = r.int(1, 4), b = r.int(0, 2), p = a * a, [bt, tn, s3, q] = [['\\tfrac{\\pi}{6}', 1 / Math.sqrt(3), true, 3], ['\\tfrac{\\pi}{4}', 1, false, 1], ['\\tfrac{\\pi}{3}', Math.sqrt(3), true, 1]][b];
+      const g = EL.gcd(p, q), pp = p / g, qq = q / g, body = `${pp === 1 ? '' : pp}${s3 ? '\\sqrt{3}\\,' : ''}\\pi`, ans = qq === 1 ? body : `\\tfrac{${body}}{${qq}}`;
+      return { q: `The region bounded by the curve $y = ${fmvC_(a, '\\sec x')}$, the coordinate axes and the line $x = ${bt}$ is rotated through $2\\pi$ about the $x$-axis. Find the exact volume of the solid formed.`, how: fmvHow_('sqrt(3)pi'), sf: 3, nums: [Math.PI * p * tn], a: ans,
+        sol: [`V = \\pi\\int_0^{${bt}} ${fmvC_(p, '\\sec^2x')}\\,dx`, `= \\pi\\left[${fmvC_(p, '\\tan x')}\\right]_0^{${bt}} = ${fmvC_(p, '\\pi')}\\tan ${bt}`, `= ${ans}`] }; }
+    if (t === 3) { const a = r.int(1, 4), k = r.int(1, 3), kx = fmvC_(k, 'x'), lim = `\\tfrac{\\pi}{${2 * k}}`, h = fmvPi_(a * a, 2);
+      return { q: `The region bounded by the curve $y = ${fmvC_(a, `\\cos ${kx}`)}$, for $0 \\le x \\le ${lim}$, and the coordinate axes is rotated through $2\\pi$ about the $x$-axis. Find the exact volume of the solid formed.`, how: fmvHow_('pi^2/4'), sf: 3, nums: [(a * a * Math.PI * Math.PI) / (4 * k)], a: fmvPi_(a * a, 4 * k, '\\pi^2'),
+        sol: [`V = \\pi\\int_0^{${lim}} ${fmvC_(a * a, `\\cos^2 ${kx}`)}\\,dx = ${h}\\int_0^{${lim}} (1 + \\cos ${2 * k}x)\\,dx`, `= ${h}\\left[x + \\tfrac{1}{${2 * k}}\\sin ${2 * k}x\\right]_0^{${lim}}`, `= ${h} \\cdot ${lim} = ${fmvPi_(a * a, 4 * k, '\\pi^2')}`] }; }
+    if (t === 4) { const k = r.int(1, 3), A = r.pick([0.5, 1, 1.5, 2]), cosh = r() < 0.5, fn = cosh ? 'cosh' : 'sinh', sg = cosh ? '+' : '-', v = ((Math.PI * k * k) / 2) * (Math.sinh(2 * A) / 2 + (cosh ? A : -A)), h = fmvPi_(k * k, 2);
+      return { q: `The region bounded by the curve $y = ${fmvC_(k, `\\${fn} x`)}$, ${cosh ? 'the coordinate axes' : 'the $x$-axis'} and the line $x = ${A}$ is rotated through $2\\pi$ about the $x$-axis. Find the volume of the solid formed, to 3 significant figures.`, how: sf3, sf: 3, nums: [v], a: fmvS3_(v),
+        sol: [`\\${fn}^2x = \\tfrac12(\\cosh 2x ${sg} 1)`, `V = \\pi\\int_0^{${A}} ${fmvC_(k * k, `\\${fn}^2x`)}\\,dx = ${h}\\int_0^{${A}} (\\cosh 2x ${sg} 1)\\,dx`, `= ${h}\\left[\\tfrac12\\sinh 2x ${sg} x\\right]_0^{${A}}`, `= ${h}\\left(\\tfrac12\\sinh ${2 * A} ${sg} ${A}\\right) = ${EL.sig(v, 4)}`] }; }
+    if (t === 5) { const s = r.int(0, 2);
+      if (s === 0) { const p = r.int(1, 3), q = r.int(1, 3), T = r.int(1, 3), N = p * q * q * T ** 4;
+        return { q: `A curve has parametric equations $x = ${fmvC_(p, 't^2')}$, $y = ${fmvC_(q, 't')}$, for $0 \\le t \\le ${T}$. The region between the curve, the $x$-axis and the line $x = ${p * T * T}$ is rotated through $2\\pi$ about the $x$-axis. Find the exact volume of the solid formed.`, how: H, sf: 3, nums: [(Math.PI * N) / 2], a: fmvPi_(N, 2),
+          sol: [`\\dfrac{dx}{dt} = ${fmvC_(2 * p, 't')}`, `V = \\pi\\int_0^{${T}} y^2\\dfrac{dx}{dt}\\,dt = \\pi\\int_0^{${T}} (${fmvC_(q * q, 't^2')})(${fmvC_(2 * p, 't')})\\,dt = \\pi\\int_0^{${T}} ${fmvC_(2 * p * q * q, 't^3')}\\,dt`, `= \\pi\\left[${fmvK_(F(p * q * q, 2), 't^4')}\\right]_0^{${T}} = ${fmvPi_(N, 2)}`] }; }
+      if (s === 1) { const p = r.int(1, 3), q = r.int(1, 3), T = r.int(1, 3), N = p * p * q * T ** 4;
+        return { q: `A curve has parametric equations $x = ${fmvC_(p, 't')}$, $y = ${fmvC_(q, 't^2')}$, for $0 \\le t \\le ${T}$. The region between the curve, the $y$-axis and the line $y = ${q * T * T}$ is rotated through $2\\pi$ about the $y$-axis. Find the exact volume of the solid formed.`, how: H, sf: 3, nums: [(Math.PI * N) / 2], a: fmvPi_(N, 2),
+          sol: [`\\dfrac{dy}{dt} = ${fmvC_(2 * q, 't')}`, `V = \\pi\\int_0^{${T}} x^2\\dfrac{dy}{dt}\\,dt = \\pi\\int_0^{${T}} (${fmvC_(p * p, 't^2')})(${fmvC_(2 * q, 't')})\\,dt = \\pi\\int_0^{${T}} ${fmvC_(2 * p * p * q, 't^3')}\\,dt`, `= \\pi\\left[${fmvK_(F(p * p * q, 2), 't^4')}\\right]_0^{${T}} = ${fmvPi_(N, 2)}`] }; }
+      const a = r.int(2, 6), b = r.pick([1, 2, 3, 4].filter((x) => x !== a)), N = 4 * a * b * b;
+      return { q: `The curve with parametric equations $x = ${a}\\cos t$, $y = ${fmvC_(b, '\\sin t')}$, for $0 \\le t \\le \\pi$, and the $x$-axis enclose a region. It is rotated through $2\\pi$ about the $x$-axis. Find the exact volume of the solid formed.`, how: H, sf: 3, nums: [(Math.PI * N) / 3], a: fmvPi_(N, 3),
+        sol: [`\\dfrac{dx}{dt} = -${a}\\sin t;\\ x = -${a} \\text{ at } t = \\pi \\text{ and } x = ${a} \\text{ at } t = 0`, `V = \\pi\\int_{\\pi}^{0} ${fmvC_(b * b, '\\sin^2t')}(-${a}\\sin t)\\,dt = ${a * b * b}\\pi\\int_0^{\\pi} \\sin^3t\\,dt`, `\\int_0^{\\pi} \\sin^3t\\,dt = \\int_0^{\\pi} (1 - \\cos^2t)\\sin t\\,dt = \\left[-\\cos t + \\tfrac13\\cos^3t\\right]_0^{\\pi} = \\tfrac43`, `V = ${a * b * b}\\pi \\cdot \\tfrac43 = ${fmvPi_(N, 3)}`] };
+    }
+    if (t === 6) { const k = r.int(1, 4);
+      if (r() < 0.5) return { q: `The region bounded by the line $y = ${fmvC_(k, 'x')}$ and the curve $y = x^2$ is rotated through $2\\pi$ about the $x$-axis. Find the exact volume of the solid formed.`, how: H, sf: 3, nums: [(2 * Math.PI * k ** 5) / 15], a: fmvPi_(2 * k ** 5, 15),
+        sol: [`\\text{They meet where } x^2 = ${fmvC_(k, 'x')}, \\text{ so } x = 0 \\text{ and } x = ${k}`, `V = \\pi\\int_0^{${k}} \\left(${fmvC_(k * k, 'x^2')} - x^4\\right)dx`, `= \\pi\\left[${fmvK_(F(k * k, 3), 'x^3')} - \\tfrac15x^5\\right]_0^{${k}} = \\pi\\left(${F(k ** 5, 3)} - ${F(k ** 5, 5)}\\right)`, `= ${fmvPi_(2 * k ** 5, 15)}`] };
+      return { q: `The region bounded by the curve $y = ${fmvC_(k, '\\sqrt{x}')}$ and the line $y = x$ is rotated through $2\\pi$ about the $x$-axis. Find the exact volume of the solid formed.`, how: H, sf: 3, nums: [(Math.PI * k ** 6) / 6], a: fmvPi_(k ** 6, 6),
+        sol: [`\\text{They meet where } ${fmvC_(k, '\\sqrt{x}')} = x, \\text{ so } x = 0 \\text{ and } x = ${k * k}`, `V = \\pi\\int_0^{${k * k}} \\left(${fmvC_(k * k, 'x')} - x^2\\right)dx`, `= \\pi\\left[${fmvK_(F(k * k, 2), 'x^2')} - \\tfrac13x^3\\right]_0^{${k * k}} = \\pi\\left(${F(k ** 6, 2)} - ${F(k ** 6, 3)}\\right)`, `= ${fmvPi_(k ** 6, 6)}`] }; }
+    if (t === 7) { const a = r.int(1, 3), n = r.int(2, 5), L = fmvC_(a, `\\ln ${n}`), e = a === 1 ? '2y' : `\\frac{2y}{${a}}`;
+      return { q: `The region bounded by the curve $y = ${fmvC_(a, '\\ln x')}$, the coordinate axes and the line $y = ${L}$ is rotated through $2\\pi$ about the $y$-axis. Find the exact volume of the solid formed.`, how: fmvHow_('3pi/2'), sf: 3, nums: [(Math.PI * a * (n * n - 1)) / 2], a: fmvPi_(a * (n * n - 1), 2),
+        sol: [`x = e^{${a === 1 ? 'y' : `\\frac{y}{${a}}`}}, \\text{ so } x^2 = e^{${e}}`, `V = \\pi\\int_0^{${L}} e^{${e}}\\,dy = ${fmvPi_(a, 2)}\\left[e^{${e}}\\right]_0^{${L}}`, `= ${fmvPi_(a, 2)}\\left(${n * n} - 1\\right) = ${fmvPi_(a * (n * n - 1), 2)}`] }; }
     const A = r.int(1, 5), v = (A * A * Math.PI * Math.PI) / 2;
-    return { q: `The region under $y = ${A === 1 ? '' : A}\\sin x$ for $0 \\le x \\le \\pi$ is rotated through $2\\pi$ about the $x$-axis. Find the exact volume.`, how: 'Type an exact form such as 9pi^2/2, or a number to 3 significant figures.', sf: 3, nums: [v], a: `\\tfrac{${A * A === 1 ? '' : A * A}\\pi^2}{2}`,
-      sol: [`V = \\pi\\int_0^\\pi ${A * A === 1 ? '' : A * A}\\sin^2x\\,dx = \\tfrac{${A * A === 1 ? '' : A * A}\\pi}{2}\\int_0^\\pi(1 - \\cos 2x)\\,dx`, `= \\tfrac{${A * A === 1 ? '' : A * A}\\pi}{2} \\cdot \\pi = \\tfrac{${A * A === 1 ? '' : A * A}\\pi^2}{2}`] };
+    return { q: `The region under $y = ${A === 1 ? '' : A}\\sin x$ for $0 \\le x \\le \\pi$ is rotated through $2\\pi$ about the $x$-axis. Find the exact volume.`, how: 'Type an exact form such as 9pi^2/2, or a number to 3 significant figures.', sf: 3, nums: [v], a: fmvPi_(A * A, 2, '\\pi^2'),
+      sol: [`V = \\pi\\int_0^\\pi ${A * A === 1 ? '' : A * A}\\sin^2x\\,dx = ${fmvPi_(A * A, 2)}\\int_0^\\pi(1 - \\cos 2x)\\,dx`, `= ${fmvPi_(A * A, 2)} \\cdot \\pi = ${fmvPi_(A * A, 2, '\\pi^2')}`] };
   };
   G['fm-demodel'] = (r) => {
     if (r() < 0.5) { const k = r.int(2, 30), T = (2 * Math.PI) / Math.sqrt(k); return { q: `A particle moves so that $\\ddot x = -${k}x$. Find the period of the motion, to 3 s.f.`, how: sf3, nums: [T], a: EL.sig(T, 3) + '', sol: [`\\omega^2 = ${k}`, `T = \\dfrac{2\\pi}{\\sqrt{${k}}} = ${EL.sig(T, 4)}`] }; }
@@ -1211,12 +2061,102 @@
     return { q: `Find the set of values of $x$ for which $\\dfrac{x}{x - ${a}} > ${k}$.`, how: 'The answer is an interval a < x < b. Type a and b, separated by a comma.', nums: [a, hi], ordered: true, a: `${a} < x < ${F(k * a, k - 1)}`,
       sol: [`\\dfrac{x}{x - ${a}} - ${k} > 0 \\Rightarrow \\dfrac{${P([1 - k, k * a])}}{x - ${a}} > 0`, `\\text{Critical values } x = ${a} \\text{ and } x = ${F(k * a, k - 1)}`, `\\text{A sign table gives } ${a} < x < ${F(k * a, k - 1)}`] };
   };
+  /* fp1-taylor: k!, a power of (x − a) or of a multiple of x, a coefficient times a power, and polynomials with fraction coefficients */
+  const fpTaylor_f = [1, 1, 2, 6, 24, 120];
+  const fpTaylor_pw = (v, n) => (n === 1 ? v : /^[a-z]$/.test(v) ? `${v}^{${n}}` : `(${v})^{${n}}`);
+  const fpTaylor_cf = (n, d, v) => (n * d < 0 ? '-' : '') + (Math.abs(n) === Math.abs(d) ? v : F(Math.abs(n), Math.abs(d)) + v);
+  const fpTaylor_poly = (cs, v = 'x') => { let s = ''; cs.forEach(([n, d], i) => { if (!n) return; const neg = n * d < 0, g = EL.gcd(n, d), N = Math.abs(n / g), M = Math.abs(d / g);
+    const mag = M === 1 ? (N === 1 && i ? '' : String(N)) : `\\tfrac{${N}}{${M}}`; s += (s ? (neg ? ' - ' : ' + ') : neg ? '-' : '') + mag + (i ? fpTaylor_pw(v, i) : ''); }); return s || '0'; };
+  /* exact sin and cos at the angles used: [numerator, denominator, number under the root] */
+  const fpTaylor_ang = [['\\tfrac{\\pi}{6}', [1, 2, 1], [1, 2, 3]], ['\\tfrac{\\pi}{4}', [1, 2, 2], [1, 2, 2]], ['\\tfrac{\\pi}{3}', [1, 2, 3], [1, 2, 1]], ['\\tfrac{\\pi}{2}', [1, 1, 1], [0, 1, 1]], ['\\pi', [0, 1, 1], [-1, 1, 1]], ['\\tfrac{2\\pi}{3}', [1, 2, 3], [-1, 2, 1]]];
+  const fpTaylor_surd = (n, d, s) => { const g = EL.gcd(n, d); n /= g; d /= g; if (s === 1) return F(n, d); const top = `${Math.abs(n) === 1 ? '' : Math.abs(n)}\\sqrt{${s}}`; return (n < 0 ? '-' : '') + (d === 1 ? top : `\\dfrac{${top}}{${d}}`); };
   G['fp1-taylor'] = (r) => {
-    if (r() < 0.5) { const k = r.int(1, 5), s = k % 2 ? 1 : -1; return { q: `Find the coefficient of $(x - 1)^{${k}}$ in the Taylor series of $\\ln x$ about $x = 1$.`, how: one, nums: [s / k], a: F(s, k),
-      sol: [`\\ln x = \\ln\\bigl(1 + (x - 1)\\bigr) = (x - 1) - \\tfrac{(x - 1)^2}{2} + \\tfrac{(x - 1)^3}{3} - \\cdots`, `\\text{Coefficient} = ${F(s, k)}`] }; }
-    const k = r.int(1, 6);
-    return { q: `Use series expansions to find $\\displaystyle\\lim_{x \\to 0} \\dfrac{1 - \\cos ${k === 1 ? '' : k}x}{x^2}$.`, how: one, nums: [(k * k) / 2], a: F(k * k, 2),
-      sol: [`\\cos ${k === 1 ? '' : k}x = 1 - \\tfrac{(${k}x)^2}{2} + \\cdots`, `\\dfrac{1 - \\cos ${k === 1 ? '' : k}x}{x^2} = \\tfrac{${k * k}}{2} + O(x^2) \\to ${F(k * k, 2)}`] };
+    const fam = r.int(0, 5);
+    if (fam === 2) {
+      /* a polynomial rewritten in powers of (x − a) */
+      const n = r.int(3, 5), a = r.nz(-3, 3), k = r.int(1, n - 1), dk = fpTaylor_f[n] / fpTaylor_f[n - k], v = (dk * a ** (n - k)) / fpTaylor_f[k];
+      return { q: `Find the coefficient of $${fpTaylor_pw(`x ${sg(-a)}`, k)}$ in the Taylor series of $x^{${n}}$ about $x = ${a}$.`, how: one, nums: [v], a: String(v),
+        sol: [`f^{(${k})}(x) = ${dk}${fpTaylor_pw('x', n - k)}`, `f^{(${k})}(${a}) = ${dk} \\times ${n - k === 1 ? sq(a) : `${sq(a)}^{${n - k}}`} = ${dk * a ** (n - k)}`, k === 1 ? `\\text{Coefficient} = f'(${a}) = ${v}` : `\\text{Coefficient} = \\dfrac{f^{(${k})}(${a})}{${k}!} = \\dfrac{${dk * a ** (n - k)}}{${fpTaylor_f[k]}} = ${v}`] };
+    }
+    if (fam === 3) {
+      /* a coefficient of 1/x, √x, sin x or cos x about a point other than 0 */
+      const kind = r.int(0, 2), k = r.int(1, 3);
+      if (kind === 0) { const a = r.pick([1, 2, 3, 4, -1, -2]), s = k % 2 ? -1 : 1, d = a ** (k + 1), num = s * fpTaylor_f[k];
+        return { q: `Find the coefficient of $(x ${sg(-a)})^{${k}}$ in the Taylor series of $\\dfrac{1}{x}$ about $x = ${a}$.`, how: one, nums: [s / d], a: F(s, d),
+          sol: [`f^{(${k})}(x) = ${s < 0 ? '-' : ''}\\dfrac{${fpTaylor_f[k]}}{x^{${k + 1}}}`, `f^{(${k})}(${a}) = ${F(num, d)}`, `\\text{Coefficient} = \\dfrac{f^{(${k})}(${a})}{${k}!} = ${F(s, d)}`] }; }
+      if (kind === 1) { const m = r.int(1, 4), a = m * m, D = [[1, 2], [-1, 4], [3, 8]][k - 1], val = [D[0], D[1] * m ** (2 * k - 1)], c = F(val[0], val[1] * fpTaylor_f[k]);
+        const der = ['\\tfrac12x^{-1/2}', '-\\tfrac14x^{-3/2}', '\\tfrac38x^{-5/2}'][k - 1];
+        return { q: `Find the coefficient of $(x - ${a})^{${k}}$ in the Taylor series of $\\sqrt{x}$ about $x = ${a}$.`, how: one, nums: [val[0] / (val[1] * fpTaylor_f[k])], a: c,
+          sol: [`f^{(${k})}(x) = ${der}`, `f^{(${k})}(${a}) = ${F(val[0], val[1])}`, `\\text{Coefficient} = \\dfrac{f^{(${k})}(${a})}{${k}!} = ${c}`] }; }
+      let A, fn, val;
+      do { A = r.pick(fpTaylor_ang); fn = r.pick(['sin', 'cos']); const sgn = fn === 'sin' ? [1, -1, -1][k - 1] : [-1, -1, 1][k - 1], useSin = fn === 'sin' ? k === 2 : k !== 2, b = useSin ? A[1] : A[2]; val = [sgn * b[0], b[1], b[2]]; } while (!val[0]);
+      const der = fn === 'sin' ? ['\\cos x', '-\\sin x', '-\\cos x'][k - 1] : ['-\\sin x', '-\\cos x', '\\sin x'][k - 1], c = fpTaylor_surd(val[0], val[1] * fpTaylor_f[k], val[2]);
+      return { q: `Find the coefficient of $\\left(x - ${A[0]}\\right)^{${k}}$ in the Taylor series of $\\${fn} x$ about $x = ${A[0]}$.`, how: one, nums: [(val[0] / (val[1] * fpTaylor_f[k])) * Math.sqrt(val[2])], a: c,
+        sol: [`f^{(${k})}(x) = ${der}`, `f^{(${k})}\\left(${A[0]}\\right) = ${fpTaylor_surd(val[0], val[1], val[2])}`, `\\text{Coefficient} = \\dfrac{f^{(${k})}(${A[0]})}{${k}!} = ${c}`] };
+    }
+    if (fam === 4) {
+      /* an estimate from the first few terms */
+      const kind = r.int(0, 2);
+      let q, E, sol, h = r.pick([0.1, 0.2, 0.3, -0.1, -0.2, 0.05]);
+      if (kind === 0) { const m = r.pick([2, 3, 4, 5, 10]), a = m * m, X = rd(a + h, 4); E = m + h / (2 * m) - (h * h) / (8 * m ** 3);
+        q = `Use the Taylor series of $\\sqrt{x}$ about $x = ${a}$, up to the term in $(x - ${a})^2$, to estimate $\\sqrt{${X}}$. Give your answer to 5 decimal places.`;
+        sol = [`\\sqrt{x} \\approx ${m} + \\dfrac{x - ${a}}{${2 * m}} - \\dfrac{(x - ${a})^2}{${8 * m ** 3}}`, `x - ${a} = ${h}`, `\\sqrt{${X}} \\approx ${m} ${h < 0 ? '-' : '+'} \\dfrac{${Math.abs(h)}}{${2 * m}} - \\dfrac{${sq(h)}^2}{${8 * m ** 3}} = ${rd(E, 5).toFixed(5)}`]; }
+      else if (kind === 1) { const X = rd(1 + h, 4); E = h - (h * h) / 2 + h ** 3 / 3;
+        q = `Use the Taylor series of $\\ln x$ about $x = 1$, up to the term in $(x - 1)^3$, to estimate $\\ln ${X}$. Give your answer to 5 decimal places.`;
+        sol = [`\\ln x \\approx (x - 1) - \\tfrac12(x - 1)^2 + \\tfrac13(x - 1)^3`, `x - 1 = ${h}`, `\\ln ${X} \\approx ${h} - \\tfrac12${sq(h)}^2 + \\tfrac13${sq(h)}^3 = ${rd(E, 5).toFixed(5)}`]; }
+      else { const a = r.pick([2, 4, 5]), X = rd(a + h, 4); E = 1 / a - h / a ** 2 + (h * h) / a ** 3;
+        q = `Use the Taylor series of $\\dfrac{1}{x}$ about $x = ${a}$, up to the term in $(x - ${a})^2$, to estimate $\\dfrac{1}{${X}}$. Give your answer to 5 decimal places.`;
+        sol = [`\\dfrac{1}{x} \\approx \\dfrac{1}{${a}} - \\dfrac{x - ${a}}{${a * a}} + \\dfrac{(x - ${a})^2}{${a ** 3}}`, `x - ${a} = ${h}`, `\\dfrac{1}{${X}} \\approx \\dfrac{1}{${a}} ${h < 0 ? '+' : '-'} \\dfrac{${Math.abs(h)}}{${a * a}} + \\dfrac{${sq(h)}^2}{${a ** 3}} = ${rd(E, 5).toFixed(5)}`]; }
+      if (Math.abs(((Math.abs(E) * 1e5) % 1) - 0.5) < 1e-6) return G['fp1-taylor'](r);   /* a tie at the 5th place would round either way */
+      return { q, how: dp(5), dp: 5, nums: [E], tol: 6e-6, a: rd(E, 5).toFixed(5), sol };
+    }
+    if (fam === 5) {
+      /* a series solution of a differential equation, up to x³ */
+      const kind = r.int(0, 2);
+      let q, cs, sol;
+      if (kind === 0) { let a, b, c; do { a = r.nz(-3, 3); b = r.nz(-3, 3); c = r.nz(-3, 3); } while (a + b * b * c === 0); const y2 = a + b * b * c, y3 = b * y2;
+        cs = [[c, 1], [b * c, 1], [y2, 2], [y3, 6]];
+        q = `Find the series solution of $\\dfrac{dy}{dx} = ${ex2([a, 'x'], [b, 'y'])}$, given that $y = ${c}$ when $x = 0$, in ascending powers of $x$ up to and including the term in $x^3$.`;
+        sol = [`y'(0) = ${ex2([a, '(0)'], [b, `(${c})`])} = ${b * c}`, `y'' = ${ex2([a, ''], [b, "y'"])} \\Rightarrow y''(0) = ${y2}`, `y''' = ${tm(b, "y''", true)} \\Rightarrow y'''(0) = ${y3}`]; }
+      else if (kind === 1) { let p, qq; do { p = r.nz(-3, 3); qq = r.nz(-3, 3); } while (p + qq === 0); const c = r.int(1, 3), d = r.nz(-2, 2), y2 = -qq * c, y3 = -(p + qq) * d;
+        cs = [[c, 1], [d, 1], [y2, 2], [y3, 6]];
+        q = `Find the series solution of $\\dfrac{d^2y}{dx^2} ${tm(p, 'x\\dfrac{dy}{dx}')} ${tm(qq, 'y')} = 0$, given that $y = ${c}$ and $\\dfrac{dy}{dx} = ${d}$ when $x = 0$, in ascending powers of $x$ up to and including the term in $x^3$.`;
+        sol = [`y'' = ${ex2([-p, "xy'"], [-qq, 'y'])} \\Rightarrow y''(0) = ${y2}`, `\\text{Differentiate: } y''' = ${ex2([-p - qq, "y'"], [-p, "xy''"])} \\Rightarrow y'''(0) = ${y3}`]; }
+      else { const m = r.pick([1, 2]), c = r.pick([1, -1, 2, -2]), y1 = c * c, y2 = m === 1 ? 1 + 2 * c * y1 : 2 * c * y1, y3 = m === 1 ? 2 * y1 * y1 + 2 * c * y2 : 2 + 2 * y1 * y1 + 2 * c * y2;
+        cs = [[c, 1], [y1, 1], [y2, 2], [y3, 6]];
+        q = `Find the series solution of $\\dfrac{dy}{dx} = ${m === 1 ? 'x' : 'x^2'} + y^2$, given that $y = ${c}$ when $x = 0$, in ascending powers of $x$ up to and including the term in $x^3$.`;
+        sol = [`y'(0) = ${sq(c)}^2 = ${y1}`, `y'' = ${m === 1 ? '1' : '2x'} + 2yy' \\Rightarrow y''(0) = ${y2}`, `y''' = ${m === 1 ? '' : '2 + '}2(y')^2 + 2yy'' \\Rightarrow y'''(0) = ${y3}`]; }
+      const P3 = fpTaylor_poly(cs);
+      return { q, how: ex(), expr: cs.map(([n, d], i) => `(${n}/${d})*x^${i}`).join('+'), a: `y = ${P3}`,
+        sol: sol.concat([`y = y(0) + y'(0)x + \\dfrac{y''(0)}{2!}x^2 + \\dfrac{y'''(0)}{3!}x^3`, `y = ${P3}`]) };
+    }
+    if (fam === 1) {
+      /* a limit from series */
+      const kind = r.int(0, 8), a = r.int(1, kind === 2 || kind === 3 || kind === 5 ? 4 : 5);
+      let b = r.int(1, 4); if (kind >= 6 && b === a) b = a === 1 ? 2 : a - 1;
+      const ax = a === 1 ? 'x' : `${a}x`, bx = b === 1 ? 'x' : `${b}x`, P = (n) => fpTaylor_pw(ax, n), dv = (n) => `\\text{Divide by } x^${n} \\text{ and let } x \\to 0`;
+      const L = [
+        [`\\dfrac{1 - \\cos ${ax}}{x^2}`, (a * a) / 2, F(a * a, 2), [`\\cos ${ax} = 1 - \\dfrac{${P(2)}}{2} + \\dfrac{${P(4)}}{24} - \\cdots`, `\\dfrac{1 - \\cos ${ax}}{x^2} = ${F(a * a, 2)} - ${fpTaylor_cf(a ** 4, 24, 'x^2')} + \\cdots \\to ${F(a * a, 2)}`]],
+        [`\\dfrac{e^{${ax}} - 1 - ${ax}}{x^2}`, (a * a) / 2, F(a * a, 2), [`e^{${ax}} = 1 + ${ax} + \\dfrac{${P(2)}}{2} + \\dfrac{${P(3)}}{6} + \\cdots`, `e^{${ax}} - 1 - ${ax} = ${fpTaylor_cf(a * a, 2, 'x^2')} + ${fpTaylor_cf(a ** 3, 6, 'x^3')} + \\cdots`, `${dv(2)}: \\ ${F(a * a, 2)}`]],
+        [`\\dfrac{${ax} - \\sin ${ax}}{x^3}`, a ** 3 / 6, F(a ** 3, 6), [`\\sin ${ax} = ${ax} - \\dfrac{${P(3)}}{6} + \\dfrac{${P(5)}}{120} - \\cdots`, `${ax} - \\sin ${ax} = ${fpTaylor_cf(a ** 3, 6, 'x^3')} - ${fpTaylor_cf(a ** 5, 120, 'x^5')} + \\cdots`, `${dv(3)}: \\ ${F(a ** 3, 6)}`]],
+        [`\\dfrac{\\tan ${ax} - ${ax}}{x^3}`, a ** 3 / 3, F(a ** 3, 3), [`\\tan ${ax} = ${ax} + \\dfrac{${P(3)}}{3} + \\cdots`, `\\tan ${ax} - ${ax} = ${fpTaylor_cf(a ** 3, 3, 'x^3')} + \\cdots`, `${dv(3)}: \\ ${F(a ** 3, 3)}`]],
+        [`\\dfrac{${ax} - \\ln(1 + ${ax})}{x^2}`, (a * a) / 2, F(a * a, 2), [`\\ln(1 + ${ax}) = ${ax} - \\dfrac{${P(2)}}{2} + \\dfrac{${P(3)}}{3} - \\cdots`, `${ax} - \\ln(1 + ${ax}) = ${fpTaylor_cf(a * a, 2, 'x^2')} - ${fpTaylor_cf(a ** 3, 3, 'x^3')} + \\cdots`, `${dv(2)}: \\ ${F(a * a, 2)}`]],
+        [`\\dfrac{${ax} - \\arctan ${ax}}{x^3}`, a ** 3 / 3, F(a ** 3, 3), [`\\arctan ${ax} = ${ax} - \\dfrac{${P(3)}}{3} + \\cdots`, `${ax} - \\arctan ${ax} = ${fpTaylor_cf(a ** 3, 3, 'x^3')} - \\cdots`, `${dv(3)}: \\ ${F(a ** 3, 3)}`]],
+        [`\\dfrac{1 - \\cos ${ax}}{x\\sin ${bx}}`, (a * a) / (2 * b), F(a * a, 2 * b), [`1 - \\cos ${ax} = ${fpTaylor_cf(a * a, 2, 'x^2')} - \\cdots`, `x\\sin ${bx} = ${fpTaylor_cf(b, 1, 'x^2')} - \\cdots`, `\\text{Divide top and bottom by } x^2 \\text{ and let } x \\to 0: \\ \\dfrac{${a * a}}{${2 * b}}${EL.gcd(a * a, 2 * b) > 1 ? ` = ${F(a * a, 2 * b)}` : ''}`]],
+        [`\\dfrac{e^{${ax}} - 1}{\\sin ${bx}}`, a / b, F(a, b), [`e^{${ax}} - 1 = ${ax} + \\cdots`, `\\sin ${bx} = ${bx} - \\cdots`, `\\text{Divide top and bottom by } x \\text{ and let } x \\to 0: \\ ${F(a, b)}`]],
+        [`\\dfrac{\\ln(1 + ${ax})}{e^{${bx}} - 1}`, a / b, F(a, b), [`\\ln(1 + ${ax}) = ${ax} - \\cdots`, `e^{${bx}} - 1 = ${bx} + \\cdots`, `\\text{Divide top and bottom by } x \\text{ and let } x \\to 0: \\ ${F(a, b)}`]]
+      ][kind];
+      if (kind === 0) return { q: `Use series expansions to find $\\displaystyle\\lim_{x \\to 0} \\dfrac{1 - \\cos ${a === 1 ? '' : a}x}{x^2}$.`, how: one, nums: [(a * a) / 2], a: F(a * a, 2),
+        sol: [`\\cos ${a === 1 ? '' : a}x = 1 - \\tfrac{(${a}x)^2}{2} + \\cdots`, `\\dfrac{1 - \\cos ${a === 1 ? '' : a}x}{x^2} = \\tfrac{${a * a}}{2} + O(x^2) \\to ${F(a * a, 2)}`] };
+      return { q: `Use series expansions to find $\\displaystyle\\lim_{x \\to 0} ${L[0]}$.`, how: one, nums: [L[1]], a: L[2], sol: L[3] };
+    }
+    /* a coefficient in the Taylor series of ln x about x = a */
+    const a = r.pick([1, 1, 2, 3, 4]), k = r.int(1, a === 1 ? 5 : 3), s = k % 2 ? 1 : -1;
+    if (a === 1) return { q: `Find the coefficient of $(x - 1)^{${k}}$ in the Taylor series of $\\ln x$ about $x = 1$.`, how: one, nums: [s / k], a: F(s, k),
+      sol: [`\\ln x = \\ln\\bigl(1 + (x - 1)\\bigr) = (x - 1) - \\tfrac{(x - 1)^2}{2} + \\tfrac{(x - 1)^3}{3} - \\cdots`, `\\text{Coefficient} = ${F(s, k)}`] };
+    const d = k * a ** k;
+    return { q: `Find the coefficient of $(x - ${a})^{${k}}$ in the Taylor series of $\\ln x$ about $x = ${a}$.`, how: one, nums: [s / d], a: F(s, d),
+      sol: [`f^{(${k})}(x) = ${s < 0 ? '-' : ''}\\dfrac{${fpTaylor_f[k - 1]}}{${fpTaylor_pw('x', k)}}`, `f^{(${k})}(${a}) = ${F(s * fpTaylor_f[k - 1], a ** k)}`, `\\text{Coefficient} = \\dfrac{f^{(${k})}(${a})}{${k}!} = ${F(s, d)}`] };
   };
   G['fp1-calc'] = (r) => {
     if (r() < 0.5) { const a = r.int(2, 7), b = r.int(2, 9); return { q: `Use L'Hôpital's rule to find $\\displaystyle\\lim_{x \\to 0}\\dfrac{e^{${a}x} - 1}{${b}x}$.`, how: one, nums: [a / b], a: F(a, b),
@@ -1266,12 +2206,88 @@
     return { q: `Find the eigenvalues of $\\begin{pmatrix} ${a} & ${b} \\\\ ${c} & ${d} \\end{pmatrix}$.`, how: nums, nums: [l1, l2], a: `\\lambda = ${l1},\\ ${l2}`,
       sol: [`\\det\\begin{pmatrix} ${a} - \\lambda & ${b} \\\\ ${c} & ${d} - \\lambda \\end{pmatrix} = 0`, `\\lambda^2 ${tm(-(a + d), '\\lambda')} ${sg(a * d - b * c)} = 0`, `\\lambda = ${l1},\\ ${l2}`] };
   };
+  /* fp2-integ: an exact multiple of π, a coefficient without a written 1, and exact or 4 d.p. answers */
+  const fp2Integ_pi = (n, d) => { const g = EL.gcd(n, d); n /= g; d /= g; const top = `${Math.abs(n) === 1 ? '' : Math.abs(n)}\\pi`; return (n < 0 ? '-' : '') + (d === 1 ? top : `\\dfrac{${top}}{${d}}`); };
+  const fp2Integ_co = (v, s) => (v === 1 ? s : v + s);
+  const fp2Integ_piHow = 'Type a number; you may use pi, e.g. 2pi/3.';
+  const fp2Integ_4 = (v) => rd(v, 4).toFixed(4);
   G['fp2-integ'] = (r) => {
-    if (r() < 0.5) { const a = r.pick([3, 8, 15, 24]), s = (2 / 3) * ((1 + a) ** 1.5 - 1); return { q: `Find the length of the curve $y = \\tfrac23x^{3/2}$ from $x = 0$ to $x = ${a}$.`, how: one, nums: [s], tol: 1e-6, a: fracOf(s),
-      sol: [`\\dfrac{dy}{dx} = x^{1/2}`, `s = \\int_0^{${a}}\\sqrt{1 + x}\\,dx = \\left[\\tfrac23(1 + x)^{3/2}\\right]_0^{${a}} = ${fracOf(s)}`] }; }
-    const n = r.int(2, 4), seq = [Math.E - 1]; for (let k = 1; k <= n; k++) seq.push(Math.E - k * seq[k - 1]);
-    return { q: `$I_n = \\displaystyle\\int_0^1 x^ne^x\\,dx$ satisfies $I_n = e - nI_{n-1}$. Find $I_{${n}}$, to 4 decimal places.`, how: dp(4), nums: [seq[n]], tol: 6e-5, a: rd(seq[n], 4) + '',
-      sol: [`I_0 = e - 1 = ${rd(seq[0], 5)}`].concat(seq.slice(1).map((v, k) => `I_${k + 1} = e - ${k + 1}I_${k} = ${rd(v, 5)}`)) };
+    const fam = r.int(0, 5);
+    if (fam === 0) {
+      /* arc length of y = (2/3)x^(3/2) */
+      const ends = [0, 3, 8, 15, 24, 35], i = r.int(0, 4), j = r.int(i + 1, 5), p = ends[i], q = ends[j], P = Math.sqrt(1 + p), Q = Math.sqrt(1 + q), s = (2 * (Q ** 3 - P ** 3)) / 3;
+      return { q: `Find the length of the curve $y = \\tfrac23x^{3/2}$ from $x = ${p}$ to $x = ${q}$.`, how: one, nums: [s], tol: 1e-6, a: F(2 * (Q ** 3 - P ** 3), 3),
+        sol: [`\\dfrac{dy}{dx} = x^{1/2}, \\text{ so } 1 + \\left(\\dfrac{dy}{dx}\\right)^2 = 1 + x`, `s = \\displaystyle\\int_{${p}}^{${q}}\\sqrt{1 + x}\\,dx = \\left[\\tfrac23(1 + x)^{3/2}\\right]_{${p}}^{${q}}`, `= \\tfrac23\\left(${Q}^3 - ${P}^3\\right) = ${F(2 * (Q ** 3 - P ** 3), 3)}`] };
+    }
+    if (fam === 1) {
+      /* I_n = e − nI_{n−1}, for ∫x^n e^x or ∫(ln x)^n */
+      const n = r.int(2, 6), ln = r() < 0.4, seq = [Math.E - 1]; for (let k = 1; k <= n; k++) seq.push(Math.E - k * seq[k - 1]);
+      const I = ln ? 'J' : 'I';
+      return { q: ln ? `$J_n = \\displaystyle\\int_1^e (\\ln x)^n\\,dx$ satisfies $J_n = e - nJ_{n-1}$ for $n \\ge 1$. Find $J_{${n}}$, to 4 decimal places.` : `$I_n = \\displaystyle\\int_0^1 x^ne^x\\,dx$ satisfies $I_n = e - nI_{n-1}$. Find $I_{${n}}$, to 4 decimal places.`, how: dp(4), dp: 4, nums: [seq[n]], tol: 6e-5, a: fp2Integ_4(seq[n]),
+        sol: [`${I}_0 = ${ln ? '\\displaystyle\\int_1^e 1\\,dx' : '\\displaystyle\\int_0^1 e^x\\,dx'} = e - 1 = ${rd(seq[0], 5)}`].concat(seq.slice(1).map((v, k) => `${I}_${k + 1} = e - ${k ? k + 1 : ''}${I}_${k} = ${rd(v, 5)}`)) };
+    }
+    if (fam === 2) {
+      /* using a reduction formula that is given */
+      const kind = r.int(0, 2);
+      if (kind === 0) { const fn = r.pick(['sin', 'cos']), n = r.int(2, 8), ev = n % 2 === 0; let N = 1, D = ev ? 2 : 1; const st = [ev ? 'I_0 = \\tfrac{\\pi}{2}' : 'I_1 = 1'];
+        for (let k = ev ? 2 : 3; k <= n; k += 2) { N *= k - 1; D *= k; st.push(`I_{${k}} = \\tfrac{${k - 1}}{${k}}I_{${k - 2}} = ${ev ? fp2Integ_pi(N, D) : F(N, D)}`); }
+        return { q: `$I_n = \\displaystyle\\int_0^{\\pi/2}\\${fn}^n x\\,dx$ satisfies $nI_n = (n - 1)I_{n-2}$ for $n \\ge 2$. Find the exact value of $I_{${n}}$.`, how: ev ? fp2Integ_piHow : one, nums: [ev ? (N / D) * Math.PI : N / D], a: ev ? fp2Integ_pi(N, D) : F(N, D),
+          sol: [`I_n = \\tfrac{n - 1}{n}I_{n-2}`].concat(st) }; }
+      if (kind === 1) { const n = r.int(2, 7), ev = n % 2 === 0; let R = 0, s = 1, v = ev ? Math.PI / 4 : Math.log(2) / 2; const base = ev ? '\\tfrac{\\pi}{4}' : '\\tfrac12\\ln 2', st = [`I_${ev ? 0 : 1} = ${base}`];
+        for (let k = ev ? 2 : 3; k <= n; k += 2) { R = 1 / (k - 1) - R; s = -s; v = 1 / (k - 1) - v; st.push(`I_{${k}} = ${k === 2 ? '1' : `\\tfrac{1}{${k - 1}}`} - I_{${k - 2}} = ${s > 0 ? `${base} ${R < 0 ? '-' : '+'} ${fracOf(Math.abs(R))}` : `${fracOf(R)} - ${base}`}`); }
+        return { q: `$I_n = \\displaystyle\\int_0^{\\pi/4}\\tan^n x\\,dx$ satisfies $I_n = \\dfrac{1}{n - 1} - I_{n-2}$ for $n \\ge 2$. Find $I_{${n}}$, to 4 decimal places.`, how: dp(4), dp: 4, nums: [v], tol: 6e-5, a: fp2Integ_4(v),
+          sol: st.concat([`= ${fp2Integ_4(v)}`]) }; }
+      const n = r.int(2, 5), I = [1, 1]; for (let k = 2; k <= n; k++) I.push(k * (Math.PI / 2) ** (k - 1) - k * (k - 1) * I[k - 2]);
+      const st = [`I_${n % 2} = 1`]; for (let k = 2 + (n % 2); k <= n; k += 2) st.push(`I_{${k}} = ${k}\\left(\\tfrac{\\pi}{2}\\right)^{${k - 1}} - ${k * (k - 1)}I_{${k - 2}} = ${rd(I[k], 5)}`);
+      return { q: `$I_n = \\displaystyle\\int_0^{\\pi/2} x^n\\sin x\\,dx$ satisfies $I_n = n\\left(\\tfrac{\\pi}{2}\\right)^{n-1} - n(n - 1)I_{n-2}$ for $n \\ge 2$. Find $I_{${n}}$, to 4 decimal places.`, how: dp(4), dp: 4, nums: [I[n]], tol: 6e-5, a: fp2Integ_4(I[n]),
+        sol: st.concat([`I_{${n}} = ${fp2Integ_4(I[n])} \\text{ to 4 d.p.}`]) };
+    }
+    if (fam === 3) {
+      /* arc length of other curves y = f(x) */
+      const kind = r.int(0, 2);
+      if (kind === 0) { const p = r.int(1, 3), q = r.int(p + 1, 4), Fx = (x) => x ** 3 / 6 - 1 / (2 * x), s = Fx(q) - Fx(p);
+        return { q: `Find the length of the curve $y = \\dfrac{x^3}{6} + \\dfrac{1}{2x}$ from $x = ${p}$ to $x = ${q}$.`, how: one, nums: [s], tol: 1e-6, a: fracOf(s),
+          sol: [`\\dfrac{dy}{dx} = \\dfrac{x^2}{2} - \\dfrac{1}{2x^2}`, `1 + \\left(\\dfrac{dy}{dx}\\right)^2 = \\left(\\dfrac{x^2}{2} + \\dfrac{1}{2x^2}\\right)^2`, `s = \\displaystyle\\int_{${p}}^{${q}}\\left(\\dfrac{x^2}{2} + \\dfrac{1}{2x^2}\\right)dx = \\left[\\dfrac{x^3}{6} - \\dfrac{1}{2x}\\right]_{${p}}^{${q}}`, `= ${fracOf(s)}`] }; }
+      if (kind === 1) { const a = r.int(1, 3), k = r.int(2, 5), s = (a * (k * k - 1)) / (2 * k), xa = a === 1 ? 'x' : `\\tfrac{x}{${a}}`;
+        return { q: `Find the length of the curve $y = ${a === 1 ? '' : a}\\cosh ${xa}$ from $x = 0$ to $x = ${a === 1 ? '' : a}\\ln ${k}$.`, how: one, nums: [s], tol: 1e-6, a: fracOf(s),
+          sol: [`\\dfrac{dy}{dx} = \\sinh ${xa}, \\text{ and } 1 + \\sinh^2 ${xa} = \\cosh^2 ${xa}`, `s = \\displaystyle\\int_0^{${a === 1 ? '' : a}\\ln ${k}}\\cosh ${xa}\\,dx = \\left[${a === 1 ? '' : a}\\sinh ${xa}\\right]_0^{${a === 1 ? '' : a}\\ln ${k}}`, `= ${a === 1 ? '' : a}\\sinh(\\ln ${k}) = ${a === 1 ? '' : a}\\cdot\\tfrac12\\left(${k} - \\tfrac{1}{${k}}\\right) = ${fracOf(s)}`] }; }
+      const p = r.int(1, 3), q = r.int(p + 1, 6), s = (q * q - p * p) / 4 + Math.log(q / p) / 2;
+      return { q: `Find the length of the curve $y = \\dfrac{x^2}{4} - \\dfrac{\\ln x}{2}$ from $x = ${p}$ to $x = ${q}$, giving your answer to 3 significant figures.`, how: sf3, sf: 3, nums: [s], tol: 0.005, a: s.toPrecision(3),
+        sol: [`\\dfrac{dy}{dx} = \\dfrac{x}{2} - \\dfrac{1}{2x}, \\text{ so } 1 + \\left(\\dfrac{dy}{dx}\\right)^2 = \\left(\\dfrac{x}{2} + \\dfrac{1}{2x}\\right)^2`, `s = \\displaystyle\\int_{${p}}^{${q}}\\left(\\dfrac{x}{2} + \\dfrac{1}{2x}\\right)dx = \\left[\\dfrac{x^2}{4} + \\dfrac{\\ln x}{2}\\right]_{${p}}^{${q}}`, `= ${F(q * q - p * p, 4)} + \\tfrac12\\ln ${fracOf(q / p)} = ${s.toPrecision(3)}`] };
+    }
+    if (fam === 4) {
+      /* arc length in parametric or polar form */
+      const kind = r.int(0, 3), a = r.int(1, 4), A = a === 1 ? '' : String(a);
+      if (kind === 0) { const [bT, m] = r.pick([['\\tfrac{2\\pi}{3}', 1], ['\\pi', 2], ['\\tfrac{4\\pi}{3}', 3], ['2\\pi', 4]]), s = 2 * a * m;
+        return { q: `A cycloid has parametric equations $x = ${A}(t - \\sin t)$, $y = ${A}(1 - \\cos t)$. Find the length of the arc from $t = 0$ to $t = ${bT}$.`, how: one, nums: [s], a: String(s),
+          sol: [`\\dfrac{dx}{dt} = ${A}(1 - \\cos t),\\ \\dfrac{dy}{dt} = ${A}\\sin t`, `\\left(\\dfrac{dx}{dt}\\right)^2 + \\left(\\dfrac{dy}{dt}\\right)^2 = ${fp2Integ_co(a * a, '(2 - 2\\cos t)')} = ${4 * a * a}\\sin^2\\tfrac{t}{2}`, `s = \\displaystyle\\int_0^{${bT}} ${2 * a}\\sin\\tfrac{t}{2}\\,dt = \\left[-${4 * a}\\cos\\tfrac{t}{2}\\right]_0^{${bT}}`, `= ${s}`] }; }
+      if (kind === 1) { const whole = r() < 0.5, s = whole ? 6 * a : (3 * a) / 2;
+        return { q: `Find the length of ${whole ? 'the whole curve' : 'the arc'} $x = ${A}\\cos^3 t$, $y = ${A}\\sin^3 t$, ${whole ? '$0 \\le t \\le 2\\pi$' : 'from $t = 0$ to $t = \\tfrac{\\pi}{2}$'}.`, how: one, nums: [s], a: F(2 * s, 2),
+          sol: [`\\dfrac{dx}{dt} = -${3 * a}\\cos^2 t\\sin t,\\ \\dfrac{dy}{dt} = ${3 * a}\\sin^2 t\\cos t`, `\\left(\\dfrac{dx}{dt}\\right)^2 + \\left(\\dfrac{dy}{dt}\\right)^2 = ${9 * a * a}\\sin^2 t\\cos^2 t`, `\\displaystyle\\int_0^{\\pi/2} ${3 * a}\\sin t\\cos t\\,dt = \\left[${F(3 * a, 2)}\\sin^2 t\\right]_0^{\\pi/2} = ${F(3 * a, 2)}`].concat(whole ? [`\\text{By symmetry, four equal arcs: } s = 4 \\times ${F(3 * a, 2)} = ${6 * a}`] : []) }; }
+      if (kind === 2) { const [bT, half, val, vT] = r.pick([['\\tfrac{\\pi}{3}', '\\tfrac{\\pi}{6}', 2 * a, String(2 * a)], ['\\tfrac{\\pi}{2}', '\\tfrac{\\pi}{4}', 2 * a * Math.SQRT2, `${2 * a}\\sqrt{2}`], ['\\tfrac{2\\pi}{3}', '\\tfrac{\\pi}{3}', 2 * a * Math.sqrt(3), `${2 * a}\\sqrt{3}`], ['\\pi', '\\tfrac{\\pi}{2}', 4 * a, String(4 * a)], ['2\\pi', '', 8 * a, String(8 * a)]]);
+        const whole = !half;
+        return { q: whole ? `Find the length of the whole cardioid $r = ${A}(1 + \\cos\\theta)$, $0 \\le \\theta < 2\\pi$.` : `Find the length of the cardioid $r = ${A}(1 + \\cos\\theta)$ from $\\theta = 0$ to $\\theta = ${bT}$.`, how: one, nums: [val], a: vT,
+          sol: [`r^2 + \\left(\\dfrac{dr}{d\\theta}\\right)^2 = ${fp2Integ_co(a * a, '(1 + \\cos\\theta)^2')} + ${fp2Integ_co(a * a, '\\sin^2\\theta')} = ${2 * a * a}(1 + \\cos\\theta) = ${4 * a * a}\\cos^2\\tfrac{\\theta}{2}`,
+            whole ? `\\text{By symmetry, } s = 2\\displaystyle\\int_0^{\\pi} ${2 * a}\\cos\\tfrac{\\theta}{2}\\,d\\theta = 2\\left[${4 * a}\\sin\\tfrac{\\theta}{2}\\right]_0^{\\pi}` : `s = \\displaystyle\\int_0^{${bT}} ${2 * a}\\cos\\tfrac{\\theta}{2}\\,d\\theta = \\left[${4 * a}\\sin\\tfrac{\\theta}{2}\\right]_0^{${bT}}`,
+            whole ? `= 2 \\times ${4 * a} = ${8 * a}` : `= ${4 * a}\\sin ${half} = ${vT}`] }; }
+      const [bT, B] = r.pick([['\\sqrt{3}', 2], ['2\\sqrt{2}', 3], ['\\sqrt{15}', 4]]), s = (2 * a * (B ** 3 - 1)) / 3;
+      return { q: `A curve has parametric equations $x = ${A}t^2$, $y = ${F(2 * a, 3)}t^3$. Find the length of the curve from $t = 0$ to $t = ${bT}$.`, how: one, nums: [s], tol: 1e-6, a: F(2 * a * (B ** 3 - 1), 3),
+        sol: [`\\dfrac{dx}{dt} = ${2 * a}t,\\ \\dfrac{dy}{dt} = ${2 * a}t^2`, `\\sqrt{\\left(\\dfrac{dx}{dt}\\right)^2 + \\left(\\dfrac{dy}{dt}\\right)^2} = ${2 * a}t\\sqrt{1 + t^2}`, `s = \\displaystyle\\int_0^{${bT}} ${2 * a}t\\sqrt{1 + t^2}\\,dt = \\left[${F(2 * a, 3)}(1 + t^2)^{3/2}\\right]_0^{${bT}}`, `= ${F(2 * a, 3)}\\left(${B}^3 - 1\\right) = ${F(2 * a * (B ** 3 - 1), 3)}`] };
+    }
+    /* the area of a surface of revolution */
+    const kind = r.int(0, 3);
+    if (kind === 0) { const [n, d, hy] = r.pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17]]), h = r.int(1, 6), N = n * hy * h * h, Dn = d * d;
+      return { q: `The line $y = ${F(n, d)}x$, $0 \\le x \\le ${h}$, is rotated through $2\\pi$ radians about the $x$-axis. Find the exact area of the curved surface formed.`, how: fp2Integ_piHow, nums: [(N / Dn) * Math.PI], a: fp2Integ_pi(N, Dn),
+        sol: [`\\dfrac{dy}{dx} = ${F(n, d)}, \\ \\sqrt{1 + \\left(${F(n, d)}\\right)^2} = ${F(hy, d)}`, `S = 2\\pi\\displaystyle\\int_0^{${h}} ${F(n, d)}x \\cdot ${F(hy, d)}\\,dx = 2\\pi \\cdot ${F(n * hy, Dn)}\\left[\\tfrac{x^2}{2}\\right]_0^{${h}}`, `= ${fp2Integ_pi(N, Dn)}`] }; }
+    if (kind === 1) { const [c, b] = r.pick([[1, 2], [1, 6], [1, 12], [2, 3], [2, 8], [2, 15], [4, 5], [4, 12]]), q4 = (c * c) / 4, S3 = ((b + q4) ** 1.5 - q4 ** 1.5) * 4 * c, C = c === 1 ? '' : String(c);
+      return { q: `The curve $y = ${C}\\sqrt{x}$, $0 \\le x \\le ${b}$, is rotated through $2\\pi$ radians about the $x$-axis. Find the exact area of the surface formed.`, how: fp2Integ_piHow, nums: [(S3 / 3) * Math.PI], a: fp2Integ_pi(Math.round(S3), 3),
+        sol: [`y\\sqrt{1 + \\left(\\dfrac{dy}{dx}\\right)^2} = ${C}\\sqrt{x}\\sqrt{1 + \\dfrac{${c * c}}{4x}} = ${C}\\sqrt{x + ${F(c * c, 4)}}`, `S = 2\\pi\\displaystyle\\int_0^{${b}} ${C}\\sqrt{x + ${F(c * c, 4)}}\\,dx = ${fp2Integ_pi(4 * c, 3)}\\left[\\left(x + ${F(c * c, 4)}\\right)^{3/2}\\right]_0^{${b}}`, `= ${fp2Integ_pi(4 * c, 3)}\\left(${fracOf((b + q4) ** 1.5)} - ${fracOf(q4 ** 1.5)}\\right) = ${fp2Integ_pi(Math.round(S3), 3)}`] }; }
+    if (kind === 2) { const R = r.int(2, 6), p = r.int(-R, R - 1), q = r.int(p + 1, R), N = 2 * R * (q - p);
+      return { q: `The curve $y = \\sqrt{${R * R} - x^2}$, $${p} \\le x \\le ${q}$, is rotated through $2\\pi$ radians about the $x$-axis. Find the exact area of the surface formed.`, how: fp2Integ_piHow, nums: [N * Math.PI], a: fp2Integ_pi(N, 1),
+        sol: [`\\dfrac{dy}{dx} = -\\dfrac{x}{y}, \\text{ so } y\\sqrt{1 + \\dfrac{x^2}{y^2}} = \\sqrt{y^2 + x^2} = ${R}`, `S = 2\\pi\\displaystyle\\int_{${p}}^{${q}} ${R}\\,dx = ${2 * R}\\pi\\left(${q} - ${sq(p)}\\right)`, `= ${fp2Integ_pi(N, 1)}`] }; }
+    const [bT, B] = r.pick([['\\sqrt{2}', 3], ['\\sqrt{6}', 5], ['2\\sqrt{3}', 7]]), N = B ** 3 - 1;
+    return { q: `The curve $y = x^2$, $0 \\le x \\le ${bT}$, is rotated through $2\\pi$ radians about the $y$-axis. Find the exact area of the surface formed.`, how: fp2Integ_piHow, nums: [(N / 6) * Math.PI], a: fp2Integ_pi(N, 6),
+      sol: [`\\text{About the } y\\text{-axis the radius is } x: \\ S = 2\\pi\\displaystyle\\int x\\,ds = 2\\pi\\int_0^{${bT}} x\\sqrt{1 + 4x^2}\\,dx`, `= 2\\pi\\left[\\tfrac{1}{12}(1 + 4x^2)^{3/2}\\right]_0^{${bT}}`, `= \\tfrac{\\pi}{6}\\left(${B}^3 - 1\\right) = ${fp2Integ_pi(N, 6)}`] };
   };
 
   /* ---------- Further Statistics ---------- */
@@ -1330,12 +2346,79 @@
     const Sxx = r.int(50, 500), Syy = r.int(50, 500), Sxy = rd((r.nz(-95, 95) / 100) * Math.sqrt(Sxx * Syy), 1), rr = Sxy / Math.sqrt(Sxx * Syy);
     return { q: `$S_{xx} = ${Sxx}$, $S_{yy} = ${Syy}$ and $S_{xy} = ${Sxy}$. Find the product moment correlation coefficient, to 3 s.f.`, how: sf3, nums: [rr], a: EL.sig(rr, 3) + '', sol: [`r = \\dfrac{${Sxy}}{\\sqrt{${Sxx} \\times ${Syy}}} = ${EL.sig(rr, 4)}`] };
   };
+  /* fs2-cont helpers: the density n x^(n-1) / a^n on [0, a], written simply */
+  const fcPdf_ = (n, a) => { const c = F(n, a ** n); return `${c === '1' ? '' : c}${n === 1 ? '' : n === 2 ? 'x' : `x^{${n - 1}}`}`; };
   G['fs2-cont'] = (r) => {
-    const a = r.int(1, 6), t = r.int(0, 2);
+    const kind = r.int(0, 9);
+    if (kind === 3) { /* find k for other densities */
+      const a = r.int(2, 6), v = r.int(0, 3);
+      if (v === 0) return { q: `$f(x) = kx(${a} - x)$ for $0 \\le x \\le ${a}$, and $0$ otherwise, is a probability density function. Find $k$.`, how: one, nums: [6 / a ** 3], a: F(6, a ** 3),
+        sol: [`\\displaystyle\\int_0^{${a}} k(${a}x - x^2)\\,dx = k\\left[\\dfrac{${a}x^2}{2} - \\dfrac{x^3}{3}\\right]_0^{${a}}`, `= k\\left(${F(a ** 3, 2)} - ${F(a ** 3, 3)}\\right) = ${F(a ** 3, 6)}k = 1`, `k = ${F(6, a ** 3)}`] };
+      if (v === 1) { const c = r.int(1, 4), den = a * a + 2 * c * a;
+        return { q: `$f(x) = k(x + ${c})$ for $0 \\le x \\le ${a}$, and $0$ otherwise, is a probability density function. Find $k$.`, how: one, nums: [2 / den], a: F(2, den),
+          sol: [`\\displaystyle\\int_0^{${a}} k(x + ${c})\\,dx = k\\left[\\dfrac{x^2}{2} + ${c}x\\right]_0^{${a}}`, `= k\\left(${F(a * a, 2)} + ${c * a}\\right) = ${F(den, 2)}k = 1`, `k = ${F(2, den)}`] }; }
+      if (v === 2) return { q: `$f(x) = kx^3$ for $0 \\le x \\le ${a}$, and $0$ otherwise, is a probability density function. Find $k$.`, how: one, nums: [4 / a ** 4], a: F(4, a ** 4),
+        sol: [`\\displaystyle\\int_0^{${a}} kx^3\\,dx = \\dfrac{k(${a})^4}{4} = ${F(a ** 4, 4)}k = 1`, `k = ${F(4, a ** 4)}`] };
+      return { q: `$f(x) = \\dfrac{k}{x^2}$ for $1 \\le x \\le ${a}$, and $0$ otherwise, is a probability density function. Find $k$.`, how: one, nums: [a / (a - 1)], a: F(a, a - 1),
+        sol: [`\\displaystyle\\int_1^{${a}} kx^{-2}\\,dx = k\\left[-\\dfrac1x\\right]_1^{${a}} = k\\left(1 - \\tfrac{1}{${a}}\\right)`, `${F(a - 1, a)}k = 1 \\Rightarrow k = ${F(a, a - 1)}`] };
+    }
+    if (kind === 4) { /* a probability as an area */
+      const n = r.int(1, 3) + 1, a = r.int(2, 6), lo = r.int(0, a - 1), hi = r.int(lo + 1, a); if (lo === 0 && hi === a) return G['fs2-cont'](r);
+      const num = hi ** n - lo ** n, den = a ** n, ask = lo === 0 ? `X < ${hi}` : hi === a ? `X > ${lo}` : `${lo} < X < ${hi}`;
+      return { q: `$X$ has probability density function $f(x) = ${fcPdf_(n, a)}$ for $0 \\le x \\le ${a}$, and $0$ otherwise. Find $P(${ask})$.`, how: one, nums: [num / den], a: F(num, den),
+        sol: [`P(${ask}) = \\displaystyle\\int_{${lo}}^{${hi}} ${fcPdf_(n, a)}\\,dx = \\left[\\dfrac{x^{${n}}}{${den}}\\right]_{${lo}}^{${hi}}`, `= \\dfrac{${hi ** n} - ${lo ** n}}{${den}} = ${F(num, den)}`] };
+    }
+    if (kind === 5) { /* the variance */
+      const n = r.int(2, 4), a = r.int(1, 6), vn = n * a * a, vd = (n + 1) ** 2 * (n + 2);
+      return { q: `$X$ has probability density function $f(x) = ${fcPdf_(n, a)}$ for $0 \\le x \\le ${a}$, and $0$ otherwise. Find $\\operatorname{Var}(X)$.`, how: one, nums: [vn / vd], a: F(vn, vd),
+        sol: [`E(X) = \\displaystyle\\int_0^{${a}} x f(x)\\,dx = ${F(n * a, n + 1)}`, `E(X^2) = \\displaystyle\\int_0^{${a}} x^2 f(x)\\,dx = ${F(n * a * a, n + 2)}`, `\\operatorname{Var}(X) = ${F(n * a * a, n + 2)} - \\left(${F(n * a, n + 1)}\\right)^2 = ${F(vn, vd)}`] };
+    }
+    if (kind === 6) { /* the continuous uniform distribution */
+      const a = r.int(-5, 6), w = r.int(2, 12), b = a + w, v = r.int(0, 2);
+      if (v === 0) return { q: `$X$ is uniformly distributed on $[${a}, ${b}]$. Find $E(X)$ and $\\operatorname{Var}(X)$.`, how: 'Type E(X), then Var(X), separated by a comma.', ordered: true, nums: [(a + b) / 2, (w * w) / 12], a: `E(X) = ${F(a + b, 2)},\\ \\operatorname{Var}(X) = ${F(w * w, 12)}`,
+        sol: [`E(X) = \\dfrac{${a} + ${sq(b)}}{2} = ${F(a + b, 2)}`, `\\operatorname{Var}(X) = \\dfrac{(${b} - ${sq(a)})^2}{12} = ${EL.gcd(w * w, 12) > 1 ? `\\dfrac{${w * w}}{12} = ` : ''}${F(w * w, 12)}`] };
+      if (v === 1) { const c = r.int(a, b - 1), d = r.int(c + 1, b); if (c === a && d === b) return G['fs2-cont'](r);
+        return { q: `$X$ is uniformly distributed on $[${a}, ${b}]$. Find $P(${c} < X < ${d})$.`, how: one, nums: [(d - c) / w], a: F(d - c, w),
+          sol: [`f(x) = \\dfrac{1}{${w}} \\text{ for } ${a} \\le x \\le ${b}`, `P(${c} < X < ${d}) = \\dfrac{${d} - ${sq(c)}}{${w}} = ${F(d - c, w)}`] }; }
+      const h = r.int(1, 6), m = r.int(-4, 8);
+      return { q: `$X$ is uniformly distributed on $[a, b]$, with $E(X) = ${m}$ and $\\operatorname{Var}(X) = ${F(h * h, 3)}$. Find $a$ and $b$.`, how: 'Type a, then b, separated by a comma.', ordered: true, nums: [m - h, m + h], a: `a = ${m - h},\\ b = ${m + h}`,
+        sol: [`\\dfrac{a + b}{2} = ${m} \\Rightarrow a + b = ${2 * m}`, `\\dfrac{(b - a)^2}{12} = ${F(h * h, 3)} \\Rightarrow (b - a)^2 = ${4 * h * h} \\Rightarrow b - a = ${2 * h}`, `a = ${m - h},\\ b = ${m + h}`] };
+    }
+    if (kind === 7) { /* from the cumulative distribution function */
+      const n = r.int(2, 3), a = r.int(2, 5), den = a ** n, Fx = `\\dfrac{x^{${n}}}{${den}}`, lead = `$X$ has cumulative distribution function $F(x) = 0$ for $x < 0$, $F(x) = ${Fx}$ for $0 \\le x \\le ${a}$, and $F(x) = 1$ for $x > ${a}$.`;
+      if (r() < 0.5) { const [pc, name] = r.pick([[0.75, 'upper quartile'], [0.25, 'lower quartile'], [0.9, '90th percentile'], [0.1, '10th percentile'], [0.8, '80th percentile']]), v = a * pc ** (1 / n);
+        return { q: `${lead} Find the ${name} of $X$, to 3 significant figures.`, how: sf3, sf: 3, nums: [v], tol: 0.005, a: EL.sig(v, 3) + '',
+          sol: [`F(q) = ${pc} \\Rightarrow \\dfrac{q^{${n}}}{${den}} = ${pc}`, `q^{${n}} = ${rd(pc * den, 4)}`, `q = ${n === 2 ? `\\sqrt{${rd(pc * den, 4)}}` : `\\sqrt[3]{${rd(pc * den, 4)}}`} = ${EL.sig(v, 4)}`] }; }
+      const lo = r.int(0, a - 1), hi = r.int(lo + 1, a); if (lo === 0 && hi === a) return G['fs2-cont'](r);
+      return { q: `${lead} Find $P(${lo} < X \\le ${hi})$.`, how: one, nums: [(hi ** n - lo ** n) / den], a: F(hi ** n - lo ** n, den),
+        sol: [`P(${lo} < X \\le ${hi}) = F(${hi}) - F(${lo})`, `= \\dfrac{${hi ** n}}{${den}} - \\dfrac{${lo ** n}}{${den}} = ${F(hi ** n - lo ** n, den)}`] };
+    }
+    if (kind === 8) { /* the mode */
+      const a = r.int(2, 9), v = r.int(0, 2);
+      if (v === 0) return { q: `$X$ has probability density function $f(x) = kx^2(${a} - x)$ for $0 \\le x \\le ${a}$, and $0$ otherwise, where $k$ is a positive constant. Find the mode of $X$.`, how: one, nums: [(2 * a) / 3], a: F(2 * a, 3),
+        sol: [`f'(x) = k(${2 * a}x - 3x^2) = kx(${2 * a} - 3x)`, `f'(x) = 0 \\Rightarrow x = ${F(2 * a, 3)} \\ (\\text{not } 0 \\text{, where } f = 0)`, `\\text{mode} = ${F(2 * a, 3)}`] };
+      if (v === 1) return { q: `$X$ has probability density function $f(x) = kx(${a} - x)^2$ for $0 \\le x \\le ${a}$, and $0$ otherwise, where $k$ is a positive constant. Find the mode of $X$.`, how: one, nums: [a / 3], a: F(a, 3),
+        sol: [`f'(x) = k\\left[(${a} - x)^2 - 2x(${a} - x)\\right] = k(${a} - x)(${a} - 3x)`, `f'(x) = 0 \\Rightarrow x = ${F(a, 3)} \\ (\\text{at } x = ${a},\\ f = 0)`, `\\text{mode} = ${F(a, 3)}`] };
+      const m = a / Math.sqrt(3);
+      return { q: `$X$ has probability density function $f(x) = kx(${a * a} - x^2)$ for $0 \\le x \\le ${a}$, and $0$ otherwise, where $k$ is a positive constant. Find the mode of $X$, to 3 significant figures.`, how: sf3, sf: 3, nums: [m], tol: 0.005, a: EL.sig(m, 3) + '',
+        sol: [`f'(x) = k(${a * a} - 3x^2)`, `f'(x) = 0 \\Rightarrow x^2 = ${F(a * a, 3)},\\ x = \\dfrac{${a}}{\\sqrt3}`, `\\text{mode} = ${EL.sig(m, 4)}`] };
+    }
+    if (kind === 9) { /* expectations of functions of X */
+      const a = r.int(2, 6), v = r.int(0, 2), pdf = fcPdf_(2, a), lead = `$X$ has probability density function $f(x) = ${pdf}$ for $0 \\le x \\le ${a}$, and $0$ otherwise.`;
+      if (v === 0) { const c = r.nz(-4, 5), d = r.int(-6, 6), num = 2 * a * c + 3 * d, Y = `${c === 1 ? '' : c === -1 ? '-' : c}X${d === 0 ? '' : d < 0 ? ` - ${-d}` : ` + ${d}`}`;
+        return { q: `${lead} Find $E(${Y})$.`, how: one, nums: [num / 3], a: F(num, 3),
+          sol: [`E(X) = \\displaystyle\\int_0^{${a}} x \\cdot ${pdf}\\,dx = ${F(2 * a, 3)}`, `E(${Y}) = ${c === 1 ? '' : c === -1 ? '-' : c}E(X)${d === 0 ? '' : d < 0 ? ` - ${-d}` : ` + ${d}`}`, `= ${c} \\times ${F(2 * a, 3)}${d === 0 ? '' : d < 0 ? ` - ${-d}` : ` + ${d}`} = ${F(num, 3)}`] }; }
+      if (v === 1) return { q: `${lead} Find $E\\left(\\dfrac{1}{X}\\right)$.`, how: one, nums: [2 / a], a: F(2, a),
+        sol: [`E\\left(\\dfrac1X\\right) = \\displaystyle\\int_0^{${a}} \\dfrac1x \\cdot ${pdf}\\,dx = \\int_0^{${a}} ${F(2, a * a)}\\,dx`, `= ${F(2, a * a)} \\times ${a} = ${F(2, a)}`] };
+      const c = r.int(2, 5);
+      return { q: `${lead} Find $\\operatorname{Var}(${c}X)$.`, how: one, nums: [(c * c * a * a) / 18], a: F(c * c * a * a, 18),
+        sol: [`E(X) = ${F(2 * a, 3)},\\quad E(X^2) = \\displaystyle\\int_0^{${a}} x^2 \\cdot ${pdf}\\,dx = ${F(a * a, 2)}`, `\\operatorname{Var}(X) = ${F(a * a, 2)} - \\left(${F(2 * a, 3)}\\right)^2 = ${F(a * a, 18)}`, `\\operatorname{Var}(${c}X) = ${c * c} \\times ${F(a * a, 18)} = ${F(c * c * a * a, 18)}`] };
+    }
+    const a = r.int(1, 6), t = kind;
     if (t === 0) return { q: `$f(x) = kx^2$ for $0 \\le x \\le ${a}$ (and 0 otherwise) is a probability density function. Find $k$.`, how: one, nums: [3 / a ** 3], a: F(3, a ** 3), sol: [`\\int_0^{${a}} kx^2\\,dx = \\dfrac{k(${a})^3}{3} = 1`, `k = ${F(3, a ** 3)}`] };
     if (t === 1) return { q: `$X$ has probability density function $f(x) = \\dfrac{3x^2}{${a ** 3}}$ for $0 \\le x \\le ${a}$. Find $E(X)$.`, how: one, nums: [(3 * a) / 4], a: F(3 * a, 4), sol: [`E(X) = \\int_0^{${a}} x \\cdot \\dfrac{3x^2}{${a ** 3}}\\,dx = \\dfrac{3}{${a ** 3}} \\cdot \\dfrac{${a}^4}{4} = ${F(3 * a, 4)}`] };
     const m = a / Math.SQRT2;
-    return { q: `$X$ has probability density function $f(x) = \\dfrac{2x}{${a * a}}$ for $0 \\le x \\le ${a}$. Find the median of $X$, to 3 s.f.`, how: sf3, nums: [m], a: EL.sig(m, 3) + '', sol: [`F(m) = \\dfrac{m^2}{${a * a}} = \\tfrac12`, `m = \\dfrac{${a}}{\\sqrt2} = ${EL.sig(m, 4)}`] };
+    return { q: `$X$ has probability density function $f(x) = \\dfrac{2x}{${a * a}}$ for $0 \\le x \\le ${a}$. Find the median of $X$, to 3 s.f.`, how: sf3, sf: 3, nums: [m], a: EL.sig(m, 3) + '', sol: [`F(m) = \\dfrac{m^2}{${a * a}} = \\tfrac12`, `m = \\dfrac{${a}}{\\sqrt2} = ${EL.sig(m, 4)}`] };
   };
   G['fs2-combo'] = (r) => {
     /* the difference of the means stays within 1.8 standard deviations, so the answer is never a bare 0.000 or 1.000 */

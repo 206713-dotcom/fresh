@@ -118,6 +118,64 @@ EL.lec.compose({
    "a": "\\text{proved}"
   },
   {
+   "q": "Let $f(n) = 6^n - 1$. In a proof that $f(n)$ is divisible by $5$, find $f(k + 1) - 6f(k)$.",
+   "steps": [
+    "f(k + 1) - 6f(k) = 6^{k+1} - 1 - 6^{k+1} + 6",
+    "= 5"
+   ],
+   "a": "5",
+   "say": [
+    "Multiply out six times f of k, and the powers of six cancel.",
+    "That leaves five, a multiple of five, which is just what the proof needs."
+   ]
+  },
+  {
+   "q": "In a proof by induction of a formula for $\\sum_{r=1}^n r(r + 2)$, which term do you add to the sum of the first $k$ terms to get the sum of the first $k + 1$ terms?",
+   "steps": [
+    "\\sum_{r=1}^{k+1} r(r + 2) = \\sum_{r=1}^{k} r(r + 2) + (k + 1)(k + 3)"
+   ],
+   "a": "(k + 1)(k + 3)",
+   "say": [
+    "Put r equal to k plus one in the general term: k plus one, times k plus three."
+   ]
+  },
+  {
+   "q": "You are proving $\\sum_{r=1}^n r^2 = \\frac16n(n + 1)(2n + 1)$ by induction. What must the sum of the first $k + 1$ terms come to?",
+   "steps": [
+    "\\text{Replace } n \\text{ by } k + 1: \\ \\tfrac16(k + 1)(k + 2)\\bigl(2(k + 1) + 1\\bigr)",
+    "= \\tfrac16(k + 1)(k + 2)(2k + 3)"
+   ],
+   "a": "\\tfrac16(k + 1)(k + 2)(2k + 3)",
+   "say": [
+    "Write the formula with k plus one in place of n.",
+    "Tidy the last bracket to two k plus three. That's the target to aim for."
+   ]
+  },
+  {
+   "q": "Given that $\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}^k = \\begin{pmatrix} 1 & 2k \\\\ 0 & 1 \\end{pmatrix}$, find $\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}^{k+1}$.",
+   "steps": [
+    "\\begin{pmatrix} 1 & 2k \\\\ 0 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & 2 + 2k \\\\ 0 & 1 \\end{pmatrix}",
+    "= \\begin{pmatrix} 1 & 2(k + 1) \\\\ 0 & 1 \\end{pmatrix}"
+   ],
+   "a": "\\begin{pmatrix} 1 & 2k + 2 \\\\ 0 & 1 \\end{pmatrix}",
+   "say": [
+    "Multiply the assumed matrix by one more copy, row by column.",
+    "The top right entry is two k plus two, which is two lots of k plus one."
+   ]
+  },
+  {
+   "q": "In a proof that $\\dfrac{d^n}{dx^n}\\left(xe^x\\right) = (x + n)e^x$, differentiate $(x + k)e^x$.",
+   "steps": [
+    "\\dfrac{d}{dx}\\bigl((x + k)e^x\\bigr) = e^x + (x + k)e^x",
+    "= (x + k + 1)e^x"
+   ],
+   "a": "(x + k + 1)e^x",
+   "say": [
+    "Use the product rule: the derivative of x plus k is one, so you get e to the x, plus x plus k, times e to the x.",
+    "Take out e to the x, and you're left with x plus k plus one. That's the formula for k plus one."
+   ]
+  },
+  {
    "q": "Prove by induction that $2^n > n$ for every positive integer $n$.",
    "steps": [
     "n = 1: \\ 2 > 1",
@@ -158,6 +216,240 @@ EL.lec.compose({
     "\\text{True for } n = 1 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n"
    ],
    "a": "\\text{proved}"
+  },
+  {
+   "q": "Prove by induction that $\\sum_{r=1}^n r(r + 1) = \\frac13n(n + 1)(n + 2)$ for every positive integer $n$.",
+   "steps": [
+    "n = 1: \\ \\text{LHS} = 1 \\times 2 = 2, \\ \\text{RHS} = \\tfrac13(1)(2)(3) = 2",
+    "\\text{Assume } \\sum_{r=1}^k r(r + 1) = \\tfrac13k(k + 1)(k + 2)",
+    "\\sum_{r=1}^{k+1} r(r + 1) = \\tfrac13k(k + 1)(k + 2) + (k + 1)(k + 2)",
+    "= \\tfrac13(k + 1)(k + 2)(k + 3) \\text{, the formula with } n = k + 1",
+    "\\text{True for } n = 1 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n \\in \\mathbb Z^+"
+   ],
+   "a": "\\text{proved}",
+   "say": [
+    "When n is one, both sides come to two, so it's true.",
+    "Now assume it's true for n equals k.",
+    "Add on the next term: k plus one, times k plus two.",
+    "Take out k plus one, times k plus two, and what's left is a third of k plus three. That's the formula with k plus one in place of n.",
+    "So it's true for one, and true for k means true for k plus one. By induction, it's true for every positive integer."
+   ]
+  },
+  {
+   "q": "Prove by induction that $6^n + 4$ is divisible by $5$ for every positive integer $n$.",
+   "steps": [
+    "n = 1: \\ 6 + 4 = 10 = 5 \\times 2",
+    "\\text{Assume } f(k) = 6^k + 4 \\text{ is divisible by } 5",
+    "f(k + 1) - 6f(k) = 6^{k+1} + 4 - 6^{k+1} - 24 = -20",
+    "f(k + 1) = 6f(k) - 20 = 6f(k) - 5 \\times 4 \\text{, divisible by } 5",
+    "\\text{True for } n = 1 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n \\in \\mathbb Z^+"
+   ],
+   "a": "\\text{proved}",
+   "say": [
+    "Six plus four is ten, which is five times two.",
+    "Assume f of k is a multiple of five.",
+    "Take away six lots of f of k, so the powers of six cancel. That leaves minus twenty.",
+    "So f of k plus one is six f of k, minus twenty, and both parts are multiples of five.",
+    "Then the full conclusion: true for one, and true for k gives true for k plus one, so true for all positive integers."
+   ]
+  },
+  {
+   "q": "Prove by induction that $\\begin{pmatrix} 2 & 1 \\\\ 0 & 1 \\end{pmatrix}^n = \\begin{pmatrix} 2^n & 2^n - 1 \\\\ 0 & 1 \\end{pmatrix}$ for every positive integer $n$.",
+   "steps": [
+    "n = 1: \\ \\begin{pmatrix} 2 & 2 - 1 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 2 & 1 \\\\ 0 & 1 \\end{pmatrix} \\text{, true}",
+    "\\text{Assume } \\begin{pmatrix} 2 & 1 \\\\ 0 & 1 \\end{pmatrix}^k = \\begin{pmatrix} 2^k & 2^k - 1 \\\\ 0 & 1 \\end{pmatrix}",
+    "\\begin{pmatrix} 2^k & 2^k - 1 \\\\ 0 & 1 \\end{pmatrix}\\begin{pmatrix} 2 & 1 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 2^{k+1} & 2^k + 2^k - 1 \\\\ 0 & 1 \\end{pmatrix}",
+    "= \\begin{pmatrix} 2^{k+1} & 2^{k+1} - 1 \\\\ 0 & 1 \\end{pmatrix} \\text{, the formula with } n = k + 1",
+    "\\text{True for } n = 1 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n \\in \\mathbb Z^+"
+   ],
+   "a": "\\text{proved}",
+   "say": [
+    "With n equal to one, the formula gives two, one, nought, one: the matrix itself.",
+    "Assume it's true for n equals k.",
+    "Multiply by one more copy of the matrix. The top right entry is two to the k, plus two to the k, minus one.",
+    "Two lots of two to the k make two to the k plus one, so it's the formula with k plus one in place of n.",
+    "Then write the full conclusion."
+   ]
+  },
+  {
+   "q": "A sequence has $u_1 = 3$ and $u_{n+1} = 3u_n - 2$. Prove by induction that $u_n = 2 \\times 3^{n-1} + 1$ for every positive integer $n$.",
+   "steps": [
+    "n = 1: \\ 2 \\times 3^0 + 1 = 3 = u_1",
+    "\\text{Assume } u_k = 2 \\times 3^{k-1} + 1",
+    "u_{k+1} = 3u_k - 2 = 3\\left(2 \\times 3^{k-1} + 1\\right) - 2 = 2 \\times 3^k + 1",
+    "\\text{This is the formula with } n = k + 1",
+    "\\text{True for } n = 1 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n \\in \\mathbb Z^+"
+   ],
+   "a": "\\text{proved}",
+   "say": [
+    "When n is one, the formula gives two times one, plus one, which is three. That matches the first term.",
+    "Assume the formula works for the k th term.",
+    "Use the recurrence: three times u k, minus two. The three goes into the power, and three minus two leaves one.",
+    "So we get two times three to the k, plus one, the formula for the next term.",
+    "And that completes the proof by induction."
+   ]
+  },
+  {
+   "q": "Prove by induction that $3^n > 2n + 1$ for every integer $n \\ge 2$.",
+   "steps": [
+    "n = 2: \\ 3^2 = 9 > 5 = 2(2) + 1",
+    "\\text{Assume } 3^k > 2k + 1 \\text{ for some } k \\ge 2",
+    "3^{k+1} = 3 \\times 3^k > 3(2k + 1) = 6k + 3",
+    "6k + 3 > 2k + 3 = 2(k + 1) + 1 \\text{, since } k > 0",
+    "\\text{True for } n = 2 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n \\ge 2"
+   ],
+   "a": "\\text{proved}",
+   "say": [
+    "The statement starts at two, so check n equals two: nine is more than five.",
+    "Assume it's true for some k, at least two.",
+    "Three to the k plus one is three times three to the k, which is more than three times two k plus one.",
+    "And six k plus three is certainly more than two k plus three, which is two times k plus one, plus one.",
+    "So true for two, and true for k gives true for k plus one. It's true for every whole number from two upwards."
+   ]
+  },
+  {
+   "q": "Prove by induction that $\\dfrac{d^n}{dx^n}\\left(\\dfrac{1}{x}\\right) = \\dfrac{(-1)^n n!}{x^{n+1}}$ for every positive integer $n$.",
+   "steps": [
+    "n = 1: \\ \\dfrac{d}{dx}\\left(x^{-1}\\right) = -x^{-2} = \\dfrac{(-1)^1 1!}{x^2}",
+    "\\text{Assume } \\dfrac{d^k}{dx^k}\\left(\\dfrac1x\\right) = (-1)^k k!\\,x^{-(k+1)}",
+    "\\dfrac{d^{k+1}}{dx^{k+1}}\\left(\\dfrac1x\\right) = (-1)^k k! \\times \\bigl(-(k + 1)\\bigr)x^{-(k+2)}",
+    "= \\dfrac{(-1)^{k+1}(k + 1)!}{x^{k+2}} \\text{, the formula with } n = k + 1",
+    "\\text{True for } n = 1 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n \\in \\mathbb Z^+"
+   ],
+   "a": "\\text{proved}",
+   "say": [
+    "Differentiate once: minus one over x squared, and the formula gives the same.",
+    "Assume the k th derivative is minus one to the k, times k factorial, over x to the k plus one.",
+    "Differentiate that once more. The power comes down as minus k plus one, and the power drops by one.",
+    "The extra minus sign makes minus one to the k plus one, and k plus one times k factorial is k plus one factorial.",
+    "So true for one, and true for k gives true for k plus one. Done by induction."
+   ]
+  },
+  {
+   "q": "Prove by induction that $\\sum_{r=1}^n (2r - 1) = n^2$ for every positive integer $n$.",
+   "steps": [
+    "n = 1: \\ 2(1) - 1 = 1 = 1^2",
+    "\\text{Assume } \\sum_{r=1}^k (2r - 1) = k^2",
+    "\\sum_{r=1}^{k+1} (2r - 1) = k^2 + \\bigl(2(k + 1) - 1\\bigr) = k^2 + 2k + 1",
+    "= (k + 1)^2 \\text{, the formula with } n = k + 1",
+    "\\text{True for } n = 1 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n \\in \\mathbb Z^+"
+   ],
+   "a": "\\text{proved}",
+   "say": [
+    "The first odd number is one, and one squared is one.",
+    "Assume the first k odd numbers add up to k squared.",
+    "The next odd number is two k plus one, so the total is k squared plus two k plus one.",
+    "That's k plus one, all squared: exactly the formula for k plus one.",
+    "So it's true for every positive integer."
+   ]
+  },
+  {
+   "q": "Prove by induction that $n^3 + 2n$ is divisible by $3$ for every positive integer $n$.",
+   "steps": [
+    "n = 1: \\ 1 + 2 = 3",
+    "\\text{Assume } k^3 + 2k = 3m",
+    "(k + 1)^3 + 2(k + 1) = k^3 + 3k^2 + 3k + 1 + 2k + 2",
+    "= (k^3 + 2k) + 3(k^2 + k + 1) = 3\\left(m + k^2 + k + 1\\right)",
+    "\\text{True for } n = 1 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n \\in \\mathbb Z^+"
+   ],
+   "a": "\\text{proved}",
+   "say": [
+    "One plus two is three, so it's true for one.",
+    "Assume k cubed plus two k is three times some whole number m.",
+    "Expand k plus one, cubed, and add two k plus two.",
+    "Group the k cubed plus two k together. Everything else has a factor of three, so the whole thing is a multiple of three.",
+    "Then write the full conclusion."
+   ]
+  },
+  {
+   "q": "Prove by induction that $\\begin{pmatrix} 5 & -8 \\\\ 2 & -3 \\end{pmatrix}^n = \\begin{pmatrix} 4n + 1 & -8n \\\\ 2n & 1 - 4n \\end{pmatrix}$ for every positive integer $n$.",
+   "steps": [
+    "n = 1: \\ \\begin{pmatrix} 5 & -8 \\\\ 2 & -3 \\end{pmatrix} \\text{ on both sides}",
+    "\\text{Assume } \\begin{pmatrix} 5 & -8 \\\\ 2 & -3 \\end{pmatrix}^k = \\begin{pmatrix} 4k + 1 & -8k \\\\ 2k & 1 - 4k \\end{pmatrix}",
+    "\\begin{pmatrix} 4k + 1 & -8k \\\\ 2k & 1 - 4k \\end{pmatrix}\\begin{pmatrix} 5 & -8 \\\\ 2 & -3 \\end{pmatrix} = \\begin{pmatrix} 4k + 5 & -8k - 8 \\\\ 2k + 2 & -4k - 3 \\end{pmatrix}",
+    "= \\begin{pmatrix} 4(k + 1) + 1 & -8(k + 1) \\\\ 2(k + 1) & 1 - 4(k + 1) \\end{pmatrix}",
+    "\\text{True for } n = 1 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n \\in \\mathbb Z^+"
+   ],
+   "a": "\\text{proved}",
+   "say": [
+    "With n equal to one, the formula gives five, minus eight, two, minus three: the matrix itself.",
+    "Assume it's true for n equals k.",
+    "Multiply by one more copy, row by column. Take your time with the signs here.",
+    "Each entry is the formula with k plus one in place of n.",
+    "Then write the full conclusion."
+   ]
+  },
+  {
+   "q": "A sequence has $u_1 = 1$ and $u_{n+1} = \\dfrac{u_n}{u_n + 1}$. Prove by induction that $u_n = \\dfrac{1}{n}$ for every positive integer $n$.",
+   "steps": [
+    "n = 1: \\ \\tfrac11 = 1 = u_1",
+    "\\text{Assume } u_k = \\tfrac1k",
+    "u_{k+1} = \\dfrac{\\frac1k}{\\frac1k + 1} = \\dfrac{1}{1 + k}",
+    "\\text{This is the formula with } n = k + 1",
+    "\\text{True for } n = 1 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n \\in \\mathbb Z^+"
+   ],
+   "a": "\\text{proved}",
+   "say": [
+    "One over one is one, which is the first term.",
+    "Assume the k th term is one over k.",
+    "Put that into the recurrence, then multiply top and bottom by k. You get one over one plus k.",
+    "That's the formula for the next term.",
+    "So by induction, it's true for every positive integer."
+   ]
+  },
+  {
+   "q": "Prove by induction that $n! > 2^n$ for every integer $n \\ge 4$.",
+   "steps": [
+    "n = 4: \\ 4! = 24 > 16 = 2^4",
+    "\\text{Assume } k! > 2^k \\text{ for some } k \\ge 4",
+    "(k + 1)! = (k + 1) \\times k! > (k + 1) \\times 2^k",
+    "k + 1 > 2, \\text{ so } (k + 1) \\times 2^k > 2 \\times 2^k = 2^{k+1}",
+    "\\text{True for } n = 4 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n \\ge 4"
+   ],
+   "a": "\\text{proved}",
+   "say": [
+    "It starts at four. Four factorial is twenty four, and two to the four is sixteen. True.",
+    "Assume k factorial is more than two to the k, for some k at least four.",
+    "k plus one factorial is k plus one, times k factorial, so it's more than k plus one, times two to the k.",
+    "And k plus one is more than two, so that's more than two to the k plus one.",
+    "So true for four, and true for k gives true for k plus one. It's true for every whole number from four upwards."
+   ]
+  },
+  {
+   "q": "Prove by induction that $\\sum_{r=1}^n r \\times 2^{r-1} = (n - 1)2^n + 1$ for every positive integer $n$.",
+   "steps": [
+    "n = 1: \\ \\text{LHS} = 1 \\times 2^0 = 1, \\ \\text{RHS} = 0 \\times 2 + 1 = 1",
+    "\\text{Assume } \\sum_{r=1}^k r \\times 2^{r-1} = (k - 1)2^k + 1",
+    "\\sum_{r=1}^{k+1} r \\times 2^{r-1} = (k - 1)2^k + 1 + (k + 1)2^k = 2k \\times 2^k + 1",
+    "= k \\times 2^{k+1} + 1 = \\bigl((k + 1) - 1\\bigr)2^{k+1} + 1",
+    "\\text{True for } n = 1 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n \\in \\mathbb Z^+"
+   ],
+   "a": "\\text{proved}",
+   "say": [
+    "When n is one, both sides come to one.",
+    "Assume the formula works for k terms.",
+    "Add on the next term, k plus one times two to the k. Together with k minus one lots of two to the k, that's two k lots of two to the k.",
+    "And two k times two to the k is k times two to the k plus one, which is the formula with k plus one in place of n.",
+    "Then the full conclusion."
+   ]
+  },
+  {
+   "q": "Prove by induction that $3^{2n+2} - 8n - 9$ is divisible by $64$ for every positive integer $n$.",
+   "steps": [
+    "n = 1: \\ 3^4 - 8 - 9 = 64",
+    "\\text{Assume } f(k) = 3^{2k+2} - 8k - 9 \\text{ is divisible by } 64",
+    "f(k + 1) - 9f(k) = 3^{2k+4} - 8k - 17 - 3^{2k+4} + 72k + 81 = 64k + 64",
+    "f(k + 1) = 9f(k) + 64(k + 1) \\text{, divisible by } 64",
+    "\\text{True for } n = 1 \\text{, and true for } k \\Rightarrow \\text{ true for } k + 1 \\text{, so true for all } n \\in \\mathbb Z^+"
+   ],
+   "a": "\\text{proved}",
+   "say": [
+    "Eighty one, minus eight, minus nine, is sixty four. True for one.",
+    "Assume f of k is a multiple of sixty four.",
+    "Take away nine lots of f of k, so the powers of three cancel. What's left is sixty four k plus sixty four.",
+    "So f of k plus one is nine f of k, plus sixty four times k plus one. Both parts are multiples of sixty four.",
+    "Then write the full conclusion."
+   ]
   }
  ]
 });

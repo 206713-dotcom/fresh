@@ -36,6 +36,53 @@ run('el-deep.js'); for (const f of readdirSync(ROOT + 'js/deep').sort()) run('de
 const LEC = EL.lec;
 const { buildVideo } = await import(pathToFileURL(ROOT + 'js/vx/build.js'));
 const { compileVideo } = await import(pathToFileURL(ROOT + 'js/vx/video/engine.js'));
+const { itemType } = await import(pathToFileURL(ROOT + 'js/vx/video/figure.js'));
+const { compile: compileExpr } = await import(pathToFileURL(ROOT + 'js/vx/expr.js'));
+/* a lesson's own video script (`video` on its lecture spec): spoken words plain, TeX renders, the pictures' items and
+   expressions are real, every animate and highlight names something drawn, and its parts cover every key point */
+function checkAV(V, t, out) {
+  if (!Array.isArray(V.scenes) || !V.scenes.length) return out.push('video script has no scenes');
+  const covered = new Set();
+  V.scenes.forEach((sc, si) => {
+    const where = `video ${sc.part ? 'part "' + sc.part + '"' : 'scene ' + (si + 1)}`;
+    if (sc.part) { if (!Array.isArray(sc.k) || !sc.k.length) out.push(`${where}: no k (the key points it teaches)`); (sc.k || []).forEach((i) => { if (!(i >= 0 && i < t.k.length)) out.push(`${where}: key point ${i} does not exist`); covered.add(i); }); }
+    const ids = new Set(), fig = sc.figure && sc.layout !== 'board';
+    const exprOk = (e) => { try { const f = compileExpr(String(e)); return typeof f === 'function'; } catch (x) { return false; } };
+    if (sc.figure && !(Array.isArray(sc.figure.view) && sc.figure.view.length === 4 && sc.figure.view.every(Number.isFinite))) out.push(`${where}: figure.view must be [x0, x1, y0, y1]`);
+    (sc.beats || []).forEach((b, bi) => {
+      const w = `${where} beat ${bi + 1}`;
+      if (typeof b.say !== 'string' || !b.say.trim()) out.push(`${w}: no say`);
+      else if (/[$\\{}^_=+<>|*/]/.test(b.say)) out.push(`${w}: say has symbols the voice cannot read: ${b.say.slice(0, 80)}`);
+      if (b.t) texIn(b.t).forEach((x) => { const m = bad(x); if (m) out.push(`${w} t: ${m}`); });
+      (b.do || []).forEach((a) => {
+        for (const key of ['math']) if (a[key] != null) { const m = bad(String(a[key])); if (m) out.push(`${w} math: ${m}`); }
+        for (const key of ['text', 'title', 'try', 'answer']) if (a[key] != null) texIn(a[key]).forEach((x) => { const m = bad(x); if (m) out.push(`${w} ${key}: ${m}`); });
+        if (a.list) a.list.forEach((x) => texIn(x).forEach((y) => { const m = bad(y); if (m) out.push(`${w} list: ${m}`); }));
+        if (a.table) a.table.flat().forEach((x) => texIn(x).forEach((y) => { const m = bad(y); if (m) out.push(`${w} table: ${m}`); }));
+        if (a.replace != null && a.math != null) { const m = bad(String(a.math)); if (m) out.push(`${w} replace: ${m}`); }
+        if (a.id) ids.add(a.id);
+        if (a.draw != null) {
+          if (!fig) out.push(`${w}: draw in a scene with no figure (give the scene a figure and layout 'split' or 'figure')`);
+          [].concat(a.draw).forEach((it) => {
+            const ty = itemType(it);
+            if (!ty) return out.push(`${w}: figure item not recognised: ${JSON.stringify(it).slice(0, 80)}`);
+            if (it.id) ids.add(it.id);
+            if (ty === 'fn' && !exprOk(it.fn)) out.push(`${w}: fn does not parse: ${it.fn}`);
+            if (ty === 'param' && !(Array.isArray(it.param) && it.param.every(exprOk))) out.push(`${w}: param does not parse: ${it.param}`);
+            if (ty === 'shade' && !(exprOk(it.shade.fn ?? '0') && exprOk(it.shade.to2 ?? '0'))) out.push(`${w}: shade does not parse`);
+            if (it.label != null && typeof it.label === 'string') texIn(it.label).forEach((y) => { const m = bad(y); if (m) out.push(`${w} label: ${m}`); });
+            if (ty === 'label' && it.text != null) texIn(it.text).forEach((y) => { const m = bad(y); if (m) out.push(`${w} label: ${m}`); });
+          });
+        }
+        for (const key of ['animate', 'highlight', 'box', 'strike', 'fade', 'replace']) {
+          const ref = key === 'animate' ? a.animate && a.animate.id : a[key];
+          if (a[key] != null && !(key === 'replace' && false) && !ids.has(ref)) out.push(`${w}: ${key} names "${ref}", which nothing before it has as id`);
+        }
+      });
+    });
+  });
+  if (V.scenes.some((sc) => sc.part)) t.k.forEach((k, i) => { if (!covered.has(i)) out.push(`video: no part teaches key point ${i + 1}: ${String(k).slice(0, 70)}`); });
+}
 
 /* every $…$ and $$…$$ in a string, and the string itself when it is all TeX */
 const texIn = (s) => [...String(s).matchAll(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g)].map((m) => m[1] || m[2]);
@@ -58,6 +105,7 @@ for (const id of ids) {
   Object.keys(spec.iv || {}).forEach((i) => { if (+i >= t.k.length) out.push(`picture for idea ${+i + 1}, which does not exist`); });
   let mins = '?';
   try { const r = buildVideo(EL, id); mins = r ? (compileVideo(r.video, null).total / 60).toFixed(1) : 'none'; } catch (e) { out.push('video does not build: ' + e.message); }
+  if (spec.video) checkAV(spec.video, t, out);
   problems += out.length;
   console.log(`${id}: ${t.k.length} key points, ${(spec.examples || []).length} authored examples, video ${mins} min${out.length ? '\n  ✗ ' + out.join('\n  ✗ ') : ''}`);
   if (SAY) (spec.examples || []).forEach((e, i) => console.log(`  example ${i + 1} is read as: ${LEC.speakText(e.q)} | ${(e.steps || []).map((s, j) => (e.say && e.say[j]) || LEC.speakText('$' + s + '$')).join(' | ')}`));

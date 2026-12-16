@@ -8,7 +8,7 @@
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 10 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '35');
+  const V = (EL.V = '36');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -360,12 +360,13 @@
     }
     pane.innerHTML = `<div class="tf-slot" id="tf-w"></div><div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><div class="vx-ask" id="vx-ask" hidden></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with Voice and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p>${after}`;
     const host = $('#lec-host'), note = $('.lec-note', pane), slot = $('#tf-w');
-    /* a lecture built by the kit plays as a Vertex Maths video (js/vx/): about thirty minutes, with recorded narration
-       from the media repo; the three drawn by hand keep the board player, with its recorded narration looked up first,
+    /* Further Maths: a lecture built by the kit plays as a Vertex Maths video (js/vx/), with recorded narration from the
+       media repo. The other courses play the 17-minute board lecture (js/el-lecture.js, the browser's voice), Linze's
+       choice in December 2026; the three drawn by hand keep the board player too, with its recorded narration looked up first,
        so a tap on Play can start its sound (phones allow sound only from a tap) */
     let vx = null;
     const loaded = EL.loadLecture(t.id).then((s) => {
-      if (s && s.composed) return Promise.all([import(`./vx/video/player.js?v=${V}`), import(`./vx/build.js?v=${V}`), import(`./vx/read.js?v=${V}`), EL.deep.load(t.id).catch(() => null)]).then(([P, B, Rd]) => { vx = { P, Rd, r: B.buildVideo(EL, t.id) }; return s; });
+      if (s && s.composed && t.b === 'fm') return Promise.all([import(`./vx/video/player.js?v=${V}`), import(`./vx/build.js?v=${V}`), import(`./vx/read.js?v=${V}`), EL.deep.load(t.id).catch(() => null)]).then(([P, B, Rd]) => { vx = { P, Rd, r: B.buildVideo(EL, t.id) }; return s; });
       return s && EL.lec.rec ? EL.lec.rec(s).then(() => s) : s;
     });
     let tf = null, mounted = false;
@@ -476,7 +477,7 @@
       let go = null; try { go = JSON.parse(sessionStorage.getItem('el-vx-go')); sessionStorage.removeItem('el-vx-go'); } catch (e) {}
       if (go && go.id === t.id) {
         const p = lecture;
-        p.settled().then(() => { const c = p.timeline && p.timeline.chapters.find((x) => x.title === go.ch); if (c && lecture === p) p.seek(c.t); });
+        p.settled().then(() => { const c = p.timeline && (p.timeline.chapters.find((x) => x.title === go.ch) || p.timeline.chapters.find((x) => /^Part /.test(x.title))); if (c && lecture === p) p.seek(c.t); });
         note.innerHTML = 'The video starts at the worked examples. When you have watched one or two, <a href="#back">go back to your Welcome back questions</a> and try another.';
       }
       if (play) lecture.play();
