@@ -46,13 +46,29 @@
     14: [el('am-diff', 'Differentiation'), el('am-diffapp', 'Applications')],
   });
 
-  /* ---------- English Language: a task on the Practice Desk, marked as reviewed or handed in ---------- */
+  /* ---------- English Language: an Exam technique lesson for one question part, then that task on the Practice Desk ----------
+     Each session of a topic takes its next lesson in turn (`each`). It ticks when that topic's lesson is passed (Check yourself,
+     3 of 4, saved in fresh-english-0500:technique) after the link was opened, or a Practice Desk task is reviewed or handed in. */
   const EN = 'subjects/english-language.html?from=planner', enKey = 'fresh-english-0500:';
-  const en = (task, notes) => Object.assign(pg('', notes ? EN + notes : '', `${EN}&task=${task}#practice`), { task });
+  const TQ = 'subjects/english/technique.html?from=planner#l/';
+  const tq = (lid, name, task) => Object.assign(pg(name, TQ + lid, task ? `${EN}&task=${task}#practice` : ''), { task: task || '', lid });
   const english = {
-    topics: { 0: [en('comprehension', '#topic-1')], 1: [en('summary', '#topic-3')], 2: [en('language', '#topic-2')], 3: [en('extended')], 4: [en('directed', '&skill=directed#workshop')], 5: [en('evaluation', '&skill=evaluate-survey#workshop')], 6: [en('descriptive', '&skill=descriptive#workshop')], 7: [en('narrative', '&skill=narrative-choice#workshop')], 8: [Object.assign(pg('', `${EN}#notebook`, null), { task: '' })] },
-    need: 1, unit: 'task reviewed', whole: true, quiet: [8],   // the notebook saves no task
-    count: (pages) => pages.filter((x) => { try { return localStorage.getItem(`${enKey}review:${x.task}`) === '1' || num(obj(J(`${enKey}submitted:${x.task}`)).submittedAt) > 0; } catch { return false; } }).length,
+    topics: {
+      0: Object.assign([tq('p1-overview', 'Paper 1 at a glance', 'comprehension'), tq('p1-q1-retrieve', 'Q1: Give and Identify', 'comprehension'), tq('p1-q1-ownwords', 'Q1: In your own words', 'comprehension'), tq('p1-q1-explain', 'Q1: Explain and suggest', 'comprehension')], { each: true }),
+      1: Object.assign([tq('p1-q2a-summary', 'Q2(a): Summary', 'summary'), tq('p1-q2b-attitude', 'Q2(b): Writer’s attitude', 'summary')], { each: true }),
+      2: Object.assign([tq('p1-q3abc-short', 'Q3(a)–(c): Short language questions', 'language'), tq('p1-q3d-effects', 'Q3(d): Writer’s effects', 'language')], { each: true }),
+      3: [tq('p1-q4-extended', 'Q4: Extended response', 'extended')],
+      4: Object.assign([tq('p2-overview', 'Paper 2 at a glance', 'directed'), tq('p2-q1b-letter-speech', 'Q1(b): Letters and speeches', 'directed'), tq('p2-q1b-article-report', 'Q1(b): Articles and reports', 'directed')], { each: true }),
+      5: Object.assign([tq('p2-q1a', 'Q1(a): The reading question', 'evaluation'), tq('p2-q1b-evaluate', 'Q1(b): Evaluating ideas', 'evaluation')], { each: true }),
+      6: Object.assign([tq('p2-descriptive', 'Descriptive composition', 'descriptive'), tq('p2-descriptive-craft', 'Building a description', 'descriptive')], { each: true }),
+      7: Object.assign([tq('p2-narrative', 'Narrative composition', 'narrative'), tq('p2-narrative-craft', 'Openings, tension and endings', 'narrative')], { each: true }),
+      8: Object.assign([tq('spag-punctuation', 'Punctuation'), tq('spag-sentences', 'Sentences and words')], { each: true }),
+    },
+    need: 1, unit: 'lesson or task done', whole: true,
+    count: (pages, since) => pages.filter((x) => { try {
+      if (x.lid && num(obj(obj(J(`${enKey}technique`)).done)[x.lid]) > (num(since) || 0)) return true;
+      return !!x.task && (localStorage.getItem(`${enKey}review:${x.task}`) === '1' || num(obj(J(`${enKey}submitted:${x.task}`)).submittedAt) > 0);
+    } catch { return false; } }).length,
   };
 
   /* ---------- English Literature: the English Study Desk, a short quiz per skill or set text ---------- */
