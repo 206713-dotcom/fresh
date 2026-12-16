@@ -58,7 +58,7 @@
   const mine = () => { const m = read('fresh-me'); return m && Array.isArray(m.subjects) ? m.subjects.filter(id => BY[id]) : []; };
 
   // ---------- the Planner's files, loaded once when needed ----------
-  const FILES = ['revision-data.js?v=6', 'planner-syllabus.js?v=4', 'planner-slots.js?v=2', 'planner-links.js?v=15', 'mock-date.js?v=1', 'revision.js?v=10'];
+  const FILES = ['revision-data.js?v=6', 'planner-syllabus.js?v=4', 'planner-slots.js?v=2', 'planner-links.js?v=16', 'mock-date.js?v=1', 'revision.js?v=10'];
   let loading = null;
   const load = () => loading || (loading = FILES.reduce((p, src) => p.then(() => new Promise((ok, no) => {
     const el = document.createElement('script');

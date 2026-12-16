@@ -61,11 +61,16 @@
   // the set poems GIS studies (Volume 1), one poem per session in turn (`each`): its review and its lesson
   // (whose Check yourself ticks the session), then for language and form its lesson and the Volume 1 quiz
   const POEMS = ['Song: Love Armed', 'A Different History', 'The Chimney-Sweeper', 'Where I Come From', 'Report to Wordsworth', 'Lament', 'The Cockroach', 'Follower', 'Storyteller', 'Before the Sun', 'A Married State', 'from An Essay on Man', 'Carpet-weavers, Morocco', 'Sonnet 18', 'Hunting Snake'];
-  const poems = (notes, quiz) => Object.assign(POEMS.map((name, n) => pg(name, LIT + notes(n), LIT + quiz(n))), { each: true });
+  // what the student has finished on the Literature Desk (lit-course.done, by lesson id): sessions go through those first
+  // (`done` on an `each` list, planner-go.js), so revision stays on the poems and chapters already studied in class
+  const litDone = (ids) => { try { const d = obj(obj(J('lit-course')).done); return ids.some((id) => d[id]); } catch { return false; } };
+  const poems = (notes, quiz) => Object.assign(POEMS.map((name, n) => Object.assign(pg(name, LIT + notes(n), LIT + quiz(n)), { lid: [`v1-${n}`] })), { each: true, done: (p) => litDone(p.lid) });
   // Hullabaloo, run through in order: three chapters a session (the last session takes 22 to 25), each chapter's
   // lesson ticking the session; key passages and quotations go part by part, then the passage question
-  const chapters = () => Object.assign(Array.from({ length: 25 }, (_, i) => Object.assign(pg(`Chapter ${i + 1}`, `${LIT}l/hbc-${i + 1}`), { group: `ch${Math.min(7, Math.floor(i / 3))}` })), { each: true });
-  const parts = () => Object.assign(['Chapters 1–5', 'Chapters 6–11', 'Chapters 12–17', 'Chapters 18–21', 'Chapters 22–25', 'The passage question'].map((name, n) => pg(name, `${LIT}l/${n < 5 ? `hb-${n + 1}` : 'hb-passage'}`, `${LIT}quotes/hullabaloo`)), { each: true });
+  const chapters = () => Object.assign(Array.from({ length: 25 }, (_, i) => Object.assign(pg(`Chapter ${i + 1}`, `${LIT}l/hbc-${i + 1}`), { group: `ch${Math.min(7, Math.floor(i / 3))}`, lid: [`hbc-${i + 1}`] })), { each: true, done: (p) => litDone(p.lid) });
+  // a part counts as finished when its own lesson or any of its chapters is done
+  const SPAN = [[1, 5], [6, 11], [12, 17], [18, 21], [22, 25], [1, 25]];
+  const parts = () => Object.assign(['Chapters 1–5', 'Chapters 6–11', 'Chapters 12–17', 'Chapters 18–21', 'Chapters 22–25', 'The passage question'].map((name, n) => Object.assign(pg(name, `${LIT}l/${n < 5 ? `hb-${n + 1}` : 'hb-passage'}`, `${LIT}quotes/hullabaloo`), { lid: [n < 5 ? `hb-${n + 1}` : 'hb-passage', ...Array.from({ length: SPAN[n][1] - SPAN[n][0] + 1 }, (_, k) => `hbc-${SPAN[n][0] + k}`)] })), { each: true, done: (p) => litDone(p.lid) });
   const literature = {
     topics: { 0: poems((n) => `poems/v1-${n}`, (n) => `l/v1-${n}`), 1: poems((n) => `l/v1-${n}`, () => 'mcq/volume-1'), 2: chapters(), 3: parts(), 4: [lit('t/mds', 'mcq/midsummer')], 5: [lit('l/stagecraft', 'practice/drama')], 6: [lit('l/context-intent', 'practice/reading')], 7: [lit('t/unseen', 'practice/unseen')], 8: [lit('t/essays', 'practice/writing')] },
     need: 1, unit: 'quiz checked', quiet: [3],   // topic 3's quotation practice saves nothing

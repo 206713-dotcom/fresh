@@ -52,13 +52,22 @@
   // a topic whose pages are marked `each` (one poem per session, say) gives each of its sessions one page in turn,
   // or one group of pages (pages with the same `group`, such as chapters 1 to 3), by the session's place among the
   // plan's sessions of that topic (by day, then plan order)
+  // When the list can tell which pages the student has finished (`done`, the Literature Desk's poems and chapters),
+  // its sessions go round the finished ones only, so revision stays on what has been studied; until then, all in order.
   function turn(T, x, tid) {
-    if (!T || !T.pages.each || T.pages.length < 2) return T;
+    if (!T || !T.pages.each) return T;
+    let pages = T.pages, from = '';
+    if (typeof pages.done === 'function') {
+      const fin = pages.filter((p) => { try { return pages.done(p); } catch { return false; } });
+      if (fin.length) pages = fin;
+      from = fin.length ? 'From what you have finished: a new one each session.' : 'Going in order. Finish lessons on the site and sessions will revise those instead.';
+    }
+    if (pages.length < 2) return Object.assign({}, T, { pages, from });
     const groups = [];
-    T.pages.forEach((p, k) => { const g = p.group || `#${k}`, last = groups[groups.length - 1]; if (last && last.g === g) last.pages.push(p); else groups.push({ g, pages: [p] }); });
+    pages.forEach((p, k) => { const g = p.group || `#${k}`, last = groups[groups.length - 1]; if (last && last.g === g) last.pages.push(p); else groups.push({ g, pages: [p] }); });
     const mine = plan().filter((y) => hasTopics(y) && y.t.includes(tid)).map((y, k) => [y, k]).sort((a, b) => (String(a[0].d) < String(b[0].d) ? -1 : String(a[0].d) > String(b[0].d) ? 1 : a[1] - b[1]));
     const n = Math.max(0, mine.findIndex(([y]) => y.id === x.id));
-    return Object.assign({}, T, { pages: groups[n % groups.length].pages });
+    return Object.assign({}, T, { pages: groups[n % groups.length].pages, from });
   }
 
   /* ---------- the links under a session ---------- */
@@ -81,7 +90,8 @@
         return (p.notes ? a(p.notes, p.name || (p.both ? 'Notes and questions' : 'Notes'), p.nset) : '') + (p.quiz ? a(p.quiz, p.name ? `Questions: ${p.name}` : 'Questions', p.qset) : '') + more(p);
       }).join('') + (cards ? a(cards, 'Flashcards', T.pages[0].cset) : '') + (video ? a(video, 'Video') : '');
       const st = x.done ? null : state(x.id, tid);
-      return `<p class="pg-t">${x.t.length > 1 ? `<i>${esc(T.name)}</i>` : ''}${links}${T.tracked && !x.done ? `<em class="pg-n${st && st.ok ? ' is-ok' : ''}" data-gon="${esc(x.id)}|${esc(tid)}">${esc(chip(st))}</em>` : ''}</p>`;
+      const from = T.from || '';
+      return `<p class="pg-t">${x.t.length > 1 ? `<i>${esc(T.name)}</i>` : ''}${links}${T.tracked && !x.done ? `<em class="pg-n${st && st.ok ? ' is-ok' : ''}" data-gon="${esc(x.id)}|${esc(tid)}">${esc(chip(st))}</em>` : ''}</p>${from ? `<small class="pg-auto">${esc(from)}</small>` : ''}`;
     }).join('');
     if (!rows) return '';
     const self = !x.done && x.t.every((tid) => { const T = topic(tid); return T && T.tracked; });

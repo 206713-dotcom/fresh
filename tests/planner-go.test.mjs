@@ -176,3 +176,21 @@ test('a link can set the pane its page opens on, and old links are forgotten', (
   P.put('fresh:revision', { plan: [] }); P.go.check();
   assert.deepEqual(JSON.parse(P.store.get('fresh:planner-go')).trips, {});
 });
+
+test('Literature sessions go round the poems and chapters the student has finished, in order until then', () => {
+  const plan = [0, 1, 2].map((k) => session(`s${k}`, 'literature', ['literature:0'], { d: `2026-12-0${k + 1}` }))
+    .concat([0, 1].map((k) => session(`h${k}`, 'literature', ['literature:2'], { d: `2026-12-0${k + 1}` })));
+  // nothing finished: in order, with the hint
+  let P = page(plan);
+  assert.match(P.go.html(plan[0]), /<i>Song: Love Armed<\/i>/);
+  assert.match(P.go.html(plan[1]), /<i>A Different History<\/i>/);
+  assert.match(P.go.html(plan[0]), /Going in order/);
+  // poems 7 (The Cockroach) and 14 (Hunting Snake) and chapters 4 and 9 finished: only those, in turn
+  P = page(plan, { 'lit-course': { done: { 'v1-6': 1, 'v1-14': 1, 'hbc-4': 1, 'hbc-9': 1 } } });
+  assert.match(P.go.html(plan[0]), /<i>The Cockroach<\/i>/);
+  assert.match(P.go.html(plan[1]), /<i>Hunting Snake<\/i>/);
+  assert.match(P.go.html(plan[2]), /<i>The Cockroach<\/i>/);
+  assert.match(P.go.html(plan[0]), /From what you have finished/);
+  assert.match(P.go.html(plan[3]), /l\/hbc-4"/); assert.doesNotMatch(P.go.html(plan[3]), /l\/hbc-5"/);
+  assert.match(P.go.html(plan[4]), /l\/hbc-9"/);
+});
