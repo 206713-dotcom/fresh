@@ -59,6 +59,8 @@
     A = P.activity(); T = P.timerLogs(); S = P.sessions(); L = P.strengthLog();
     planToHome = {};
     P.subjects.forEach(s => { const p = P.planId(s.id); if (p) planToHome[p] = s.id; });
+    // all three Chinese courses are Chinese, whichever one the student follows now
+    ['mandarin', 'chinese1', 'chinese2'].forEach(p => { planToHome[p] = 'chinese'; });
   }
   const timeOn = (d, id) => Math.max(((A.time[d] || {})[id] || 0) / 60, (T[d] || {})[id] || 0);
   const pointsOn = (d, id) => (A.points[d] || {})[id] || 0;
