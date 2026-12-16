@@ -184,7 +184,6 @@ test('Literature sessions go round the poems and chapters the student has finish
   let P = page(plan);
   assert.match(P.go.html(plan[0]), /<i>Song: Love Armed<\/i>/);
   assert.match(P.go.html(plan[1]), /<i>A Different History<\/i>/);
-  assert.match(P.go.html(plan[0]), /Going in order/);
   // poems 7 (The Cockroach) and 14 (Hunting Snake) and chapters 4 and 9 finished: only those, in turn
   P = page(plan, { 'lit-course': { done: { 'v1-6': 1, 'v1-14': 1, 'hbc-4': 1, 'hbc-9': 1 } } });
   assert.match(P.go.html(plan[0]), /<i>The Cockroach<\/i>/);
@@ -208,4 +207,19 @@ test('English sessions carry a checklist of what to do, ticked on the Planner an
   assert.match(P.go.html(plan[1]), /<i>Q2\(b\): Writer’s attitude<\/i>.*Practise on the Practice Desk, timed: 7 minutes/s);
   // the paper sessions open the site's own mocks
   assert.ok(P.links.english.papers['Paper 1 (reading)'].endsWith('#paper-mocks'));
+});
+
+test('Literature sessions say what to do, and skip the poems and chapters left out of the topic checklist', () => {
+  const plan = [0, 1].map((k) => session(`s${k}`, 'literature', ['literature:0'], { d: `2026-12-0${k + 1}` }))
+    .concat([session('h0', 'literature', ['literature:2'])]);
+  // only The Cockroach (6) and Follower (7) left in; chapters 1 to 3 left out
+  const out = Object.fromEntries([...Array.from({ length: 15 }, (_, n) => n).filter((n) => n !== 6 && n !== 7).map((n) => `literature:0.${n}`), 'literature:2.0', 'literature:2.1', 'literature:2.2'].map((id) => [id, 4]));
+  const P = page(plan);
+  P.put('fresh:revision', { plan, topics: { literature: out } });
+  assert.equal(P.go.title(plan[0]), 'Revise The Cockroach');
+  assert.equal(P.go.title(plan[1]), 'Revise Follower');
+  assert.equal(P.go.title(plan[2]), 'Revise Hullabaloo chapters 4 to 6');
+  // finished on the site and left in: the finished one comes first
+  P.put('lit-course', { done: { 'v1-7': 1 } });
+  assert.equal(P.go.title(plan[0]), 'Revise Follower');
 });

@@ -152,12 +152,14 @@
     if (x.k === 'own') return x.p || 'My own session';
     if (x.k === 'paper') return `${x.p}: past paper`;
     if (x.k === 'review') return 'Review your stuck and nearly topics';
+    const own = ownTitle(x); if (own) return own;   // "Revise The Cockroach" (planner-go.js)
     const n = (Array.isArray(x.t) ? x.t : []).map((id) => topicName(R, id));
     return (x.k === 'more' ? 'Exam questions: ' : '') + (n.length > 2 ? `${n.slice(0, 2).join(' · ')} +${n.length - 2} more` : n.join(' · '));
   }
-  // the parts of a session's topics that the student left out of their mocks
+  const ownTitle = (x) => { try { return x.k === 'topic' && window.FreshGo && window.FreshGo.title ? window.FreshGo.title(x) : ''; } catch { return ''; } };
+  // the parts of a session's topics that the student left out of their mocks (not when the session names its own part)
   function leftHtml(R, x) {
-    if (x.k !== 'topic' && x.k !== 'more') return '';
+    if ((x.k !== 'topic' && x.k !== 'more') || ownTitle(x)) return '';
     const out = (Array.isArray(x.t) ? x.t : []).flatMap((id) => SYL.left(R.topics[x.s], id));
     return out.length ? `<small class="ps-left">Leave out: ${esc(out.join(', '))}</small>` : '';
   }

@@ -56,11 +56,18 @@
   // its sessions go round the finished ones only, so revision stays on what has been studied; until then, all in order.
   function turn(T, x, tid) {
     if (!T || !T.pages.each) return T;
-    let pages = T.pages, from = '';
-    if (typeof pages.done === 'function') {
-      const fin = pages.filter((p) => { try { return pages.done(p); } catch { return false; } });
+    const base = T.pages;
+    let pages = base, from = '';
+    // parts the student left out of the topic checklist (a poem, a chapter: `part`, rated 4) are skipped
+    if (pages.some((p) => Array.isArray(p.part))) {
+      const st = (((read(RKEY) || {}).topics || {})[tid.split(':')[0]]) || {}, out = (id) => +st[id] === 4;
+      const kept = pages.filter((p) => !Array.isArray(p.part) || !p.part.every(out));
+      if (kept.length) pages = kept;
+    }
+    if (typeof base.done === 'function') {
+      const fin = pages.filter((p) => { try { return base.done(p); } catch { return false; } });
       if (fin.length) pages = fin;
-      from = fin.length ? 'From what you have finished: a new one each session.' : 'Going in order. Finish lessons on the site and sessions will revise those instead.';
+      from = fin.length ? 'From what you have finished: a new one each session.' : '';
     }
     if (pages.length < 2) return Object.assign({}, T, { pages, from });
     const groups = [];
@@ -68,6 +75,14 @@
     const mine = plan().filter((y) => hasTopics(y) && y.t.includes(tid)).map((y, k) => [y, k]).sort((a, b) => (String(a[0].d) < String(b[0].d) ? -1 : String(a[0].d) > String(b[0].d) ? 1 : a[1] - b[1]));
     const n = Math.max(0, mine.findIndex(([y]) => y.id === x.id));
     return Object.assign({}, T, { pages: groups[n % groups.length].pages, from });
+  }
+
+  /* ---------- a session's own title: what to do in it ("Revise The Cockroach"), where its topic's list says (`title`) ---------- */
+  function title(x) {
+    if (!hasTopics(x) || x.t.length !== 1) return '';
+    const T0 = topic(x.t[0]);
+    if (!T0 || typeof T0.pages.title !== 'function') return '';
+    try { return String(T0.pages.title(turn(T0, x, x.t[0]).pages.map((p) => p.name)) || ''); } catch { return ''; }
   }
 
   /* ---------- a session's checklist ticks: { "<session>|<topic>": [step numbers] } ---------- */
@@ -167,5 +182,5 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) later(); });
   document.addEventListener('DOMContentLoaded', later);
 
-  window.FreshGo = { html, check, state };
+  window.FreshGo = { html, check, state, title };
 })();
