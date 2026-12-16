@@ -188,6 +188,7 @@
   .vp-layer { padding: calc(var(--u) * 4); }
   .vs-text .flow { font-size: calc(var(--u) * 3); }
   .vp-layer.m-side { padding-right: calc(var(--u) * 4); }
+  .vp-layer.has-pic { align-items: flex-start; padding-bottom: 44%; }   /* the sentence's picture is drawn under the words */
   .vs-text .flow .b:not(.now) { display: none; }
   .vs-text .flow { font-size: max(12.5px, calc(var(--u) * 3.6)) !important; }
   .vs-text .flow, .vs-box p, .vs-der .say, .vs-work ol, .vs-keys ol, .vs-try .wq, .vs-q .qq { font-size: max(11.5px, calc(var(--u) * 2.9)); }

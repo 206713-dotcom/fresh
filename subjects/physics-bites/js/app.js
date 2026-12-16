@@ -29,7 +29,7 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   /* ---------- loading: content comes in when it is first needed ---------- */
-  const V = '10', scripts = {};
+  const V = '11', scripts = {};
   function script(src) {
     return (scripts[src] = scripts[src] || new Promise((ok, no) => {
       const s = document.createElement('script'); s.src = src + (src.includes('?') ? '' : '?v=' + V);
@@ -43,7 +43,7 @@
   const needPq = (stage) => (stage === 'gcse' || stage === 'alevel' ? script('data/pq-' + stage + '.js').catch(() => null) : Promise.resolve(null));
   const needGen = (stage) => script('js/gen-kit.js').then(() => script('js/gen-' + stage + '.js')).catch(() => null);
   const needLesson = (id) => script('data/l/' + id + '.js').then(() => window.PB_L[id]);
-  const needVideo = () => Promise.all([script('js/art.js'), script('js/grade.js'), script('js/pb-ai.js'), script('js/video.js')]);
+  const needVideo = () => Promise.all([script('js/art.js'), script('js/grade.js'), script('js/pb-ai.js'), script('js/video.js'), script('js/pics.js').then(() => script('js/pics-a.js')).then(() => script('js/pics-b.js'))]);
   PB.app = { esc, store, shuffle, need, needBank, needPq, needKs3, needGen, needLesson, script, TOPIC, COURSES, STRANDS, HUES, IDX, app, done };
 
   /* ---------- black or white screen: the page head sets it before drawing (pb-theme); the button flips it ---------- */

@@ -316,6 +316,25 @@
     }
     return '';
   }
+  /* each sentence gets the picture its words call for (js/pics.js): kept while the next sentences name nothing new, carried
+     on through the screens of one section of notes, and the scene's first picture fills the sentences before it.
+     Boxes and mistakes that name something get the picture beside them. Anything else keeps the topic's diagram. */
+  const PIC_KIND = { text: 1, eq: 1, explain: 1, box: 1, mistake: 1 };
+  function givePictures(S) {
+    if (!PB.pics) return;
+    let carry = null, carryCh = -1;
+    S.forEach((s) => {
+      if (!PIC_KIND[s.k]) { carry = null; return; }
+      if (s.ch !== carryCh) carry = null;
+      let cur = (s.k === 'text' || s.k === 'eq' || s.k === 'explain') ? carry : null, first = null;
+      const own = s.k === 'mistake' ? [s.a, s.b] : null;
+      s.beats.forEach((b, i) => { const m = PB.pics.match((own ? own[Math.min(i, 1)] : '') + ' ' + (b.html || '') + ' ' + (b.say || '')); if (m) { cur = m; if (!first) first = m; } b.pic = cur; });
+      const lead = first || cur; if (!lead) return;
+      s.beats.forEach((b) => { if (!b.pic) b.pic = lead; });
+      s.pic = lead; if (s.k === 'box' || s.k === 'mistake') s.mode = 'side';
+      carry = s.beats[s.beats.length - 1].pic; carryCh = s.ch;
+    });
+  }
   const MODE = { title: 'full', plan: 'full', demo: 'plain', text: 'side', eq: 'side', legend: 'bg', explain: 'side', box: 'bg', derive: 'bg', try: 'bg', worked: 'bg', mistake: 'bg', keys: 'bg', q: 'bg', sim: 'full', end: 'full' };
 
   /* ---------- the player ---------- */
@@ -345,6 +364,7 @@
     const saved = store.get('pb-vid', {}), mine = saved[t.id] || null;
     REC = null;
     const { S, chapters } = compose(t, deps.L, deps.D, deps.X || [], mine);
+    givePictures(S);
     // the recorded narration (Kokoro, voice af_heart, as Vertex Maths): audio/<id>.js gives each sentence's clip in the MP3
     const rec = (window.PB_AUD || {})[t.id];
     REC = rec && rec.m ? rec : null;
@@ -396,7 +416,7 @@
     let W = 0, H = 0, dpr = 1;
     function size() { const r = stage.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); stage.style.setProperty('--u', (W / 100) + 'px'); }
     const ro = new ResizeObserver(() => { size(); }); ro.observe(stage); size();
-    let tArt = 0, lastNow = 0, visible = true;
+    let tArt = 0, lastNow = 0, visible = true, tPic = 0, curPic = null;
     const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) kick(); }); io.observe(stage);
     function draw(now) {
       raf = 0; if (!alive) return;
@@ -404,7 +424,14 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
       const s = S[si]; let mode = s.mode || MODE[s.k] || 'bg'; if (mode === 'side' && W < 560) mode = 'bg';
-      if (mode === 'side') { ctx.save(); ctx.translate(W * 0.56, H * 0.1); PB.art.paint(s.art, ctx, W * 0.41, H * 0.74, tArt); ctx.restore(); }
+      const pb = s.pic && (s.beats[Math.max(0, bi)] || s.beats[s.beats.length - 1]), pic = pb && pb.pic;
+      if (pic !== curPic) { curPic = pic; tPic = 0; } else tPic += dt;
+      if (pic && PB.pics) {   // the sentence's own picture, beside the words (under them on a phone)
+        const txt = (pb.html || '') + ' ' + (pb.say || '');
+        if (W < 560) { ctx.save(); ctx.translate(W * 0.06, H * 0.42); PB.pics.paint(pic, ctx, W * 0.88, H * 0.56, tPic, txt); ctx.restore(); }
+        else { ctx.save(); ctx.translate(W * 0.55, H * 0.08); PB.pics.paint(pic, ctx, W * 0.42, H * 0.84, tPic, txt); ctx.restore(); }
+      }
+      else if (mode === 'side') { ctx.save(); ctx.translate(W * 0.56, H * 0.1); PB.art.paint(s.art, ctx, W * 0.41, H * 0.74, tArt); ctx.restore(); }
       else if (mode === 'full') { ctx.save(); ctx.globalAlpha = W < 560 ? 0.08 : 0.3; ctx.translate(W * 0.58, H * 0.14); PB.art.paint(s.art, ctx, W * 0.38, H * 0.72, tArt); ctx.restore(); }
       else if (mode !== 'plain') { ctx.save(); ctx.globalAlpha = 0.1; ctx.translate(W * 0.55, H * 0.15); PB.art.paint(s.art, ctx, W * 0.42, H * 0.7, tArt); ctx.restore(); }
       // the timeline
@@ -422,7 +449,7 @@
     function showScene() {
       const s = S[si];
       lay.innerHTML = layer(s, t);
-      lay.className = 'vp-layer m-' + (s.mode || MODE[s.k] || 'bg');
+      lay.className = 'vp-layer m-' + (s.mode || MODE[s.k] || 'bg') + (s.pic ? ' has-pic' : '');
       if (s.k === 'end') { const el = lay.querySelector('#vpEndScore'); if (el) el.textContent = asked ? `You got ${right} of ${asked} questions right.` : 'Questions you answer are counted here.'; }
       if (simStop && s.k !== 'sim') { simStop(); simStop = null; under.innerHTML = ''; }
       if (demoStop) { demoStop(); demoStop = null; }
