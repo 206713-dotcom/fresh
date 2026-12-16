@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Physics Bites | Fresh</title>
+<meta name="description" content="IGCSE, A Level and Olympiad physics: long video lessons that stop for questions, a random level test, exam prep with mark schemes, and simulations.">
+<meta name="theme-color" content="#0c0e26">
+<script>/* the night screen unless the student chose white (pb-theme), as Twistor */ (function () { var t = null; try { t = localStorage.getItem('pb-theme'); } catch (e) {} if (t === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name="theme-color"]').content = '#f6f6fb'; } })();</script>
+<link rel="icon" href="../../fresh.svg">
+<script>
+/* The entrance film plays on the first visit of a session with no address, or when opened with #enter (not for reduced motion). */
+(function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { seen = !!sessionStorage.getItem('pb.intro'); } catch (e) {}
+  if (!still && (h === 'enter' || (!h && !seen))) document.documentElement.classList.add('intro'); if (h === 'enter') history.replaceState(null, '', location.pathname + '#home'); })();
+</script>
+<link rel="stylesheet" href="../chemistry/fonts.css">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
+<link rel="stylesheet" href="pb.css?v=10">
+<link rel="stylesheet" href="video.css?v=9">
+<link rel="stylesheet" href="tw.css?v=1">
+<link rel="stylesheet" href="../../gis-points.css?v=6">
+<script src="../../gis-points.js?v=9"></script>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div id="introSky"></div><canvas id="introGL"></canvas><p id="introCap"><b></b><span></span></p><button type="button" id="introSkip" tabindex="-1">Skip</button></div>
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#home">Physics Bites</a>
+</nav>
+<header class="top">
+  <div class="wrap">
+    <a class="pb-home" href="#home">Physics Bites</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#igcse" data-nav="igcse">IGCSE</a>
+      <a href="#alevel" data-nav="alevel">A Level</a>
+      <a href="#olympiad" data-nav="olympiad">Olympiad</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="#videos" data-nav="videos">Videos</a>
+      <a href="#practice" data-nav="practice">Practice</a>
+      <a href="#exam" data-nav="exam">Exam prep</a>
+      <a href="#level" data-nav="level">Level test</a>
+      <a href="#sims" data-nav="sims">Simulations</a>
+    </nav>
+    <button type="button" class="pb-ib theme-b" id="pb-theme" aria-pressed="false" aria-label="White screen" title="White screen"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></g><path class="i-moon" d="M19.6 14.7A7.6 7.6 0 0 1 9.3 4.4a7.7 7.7 0 1 0 10.3 10.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+    <a class="pb-cont" id="pb-cont" href="#igcse">Start</a>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<noscript><p class="wrap">Physics Bites needs JavaScript to run.</p></noscript>
+<script src="js/intro.js?v=8"></script>
+<script src="data/index.js?v=8"></script>
+<script src="data/olympiad-index.js?v=8"></script>
+<script src="js/sim-kit.js?v=8"></script>
+<script src="js/sims-a.js?v=8"></script>
+<script src="js/sims-b.js?v=8"></script>
+<script src="js/sim-plot.js?v=8"></script>
+<script src="js/home-model.js?v=8"></script>
+<script src="js/exam.js?v=11"></script>
+<script src="js/app.js?v=11"></script>
+</body>
+</html>
