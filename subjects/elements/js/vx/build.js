@@ -188,6 +188,12 @@ export function buildVideo(EL, id) {
     }
     if (!addAsk()) break;
   }
+  /* then the lesson's own written examples the lecture had no room for (where the generator runs out, or there is none) */
+  for (const q of (L.more || []).filter(q => q.seed == null && !lecQ.has(q.q) && q.sol && q.sol.length)) {
+    const beats = example(fresh(q, nEx + 1), nEx + 1);
+    if (len([{beats}]) > room()) break;
+    extra.push({chapter: 'Worked examples', beats}); nEx++;
+  }
   extra.push(...solved);
   let nq = 0;
   for (const s of qs) { extra.push({chapter: 'Quick fire', beats: quick(s, nq + 1)}); nq++; }
