@@ -26,3 +26,10 @@ test('every subject that earns GIS Points is counted under a homepage subject on
   assert.ok(ids.length > 10);
   for (const id of ids) assert.ok(home.has(homeIds[id] || id), `${id} has a homepage subject`);
 });
+
+test('every subject the Planner Timer offers is counted under a homepage subject on the Dashboard', () => {
+  const timer = JSON.parse(/const SUBJECTS = (\[[^\]]+\])/.exec(read('planner.js'))[1].replace(/'/g, '"'));
+  const map = /const TIMER = (\{[^}]+\})/.exec(read('fresh-progress.js'))[1].replace(/'/g, '"');
+  const TIMER = JSON.parse(map);
+  for (const name of timer) assert.ok(TIMER[name], `the Timer's ${name} has a Dashboard subject`);
+});

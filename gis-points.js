@@ -210,7 +210,8 @@
     return transaction(subject, wallet => wallet.adjust(amount, label, claim)).catch(() => false);
   }
 
-  function mountReview(example, subject, claim) {
+  // was: a subject name this was once claimed under (History's practice was filed under its heading), so it is not paid twice
+  function mountReview(example, subject, claim, was) {
     const label = document.createElement("label");
     label.className = "gisp-review";
     const answer = document.createElement("textarea");
@@ -224,7 +225,7 @@
     done.type = "button";
     done.className = "gisp-practice";
     const refresh = () => {
-      done.disabled = window.FreshPoints.hasClaim(subject, claim);
+      done.disabled = window.FreshPoints.hasClaim(subject, claim) || (!!was && was !== subject && window.FreshPoints.hasClaim(was, claim));
       done.textContent = done.disabled ? "Response reviewed ✓" : "Mark response reviewed · +10 GIS Points";
     };
     done.addEventListener("click", async () => {
@@ -234,6 +235,7 @@
         return;
       }
       done.disabled = true;
+      if (was && was !== subject && window.FreshPoints.hasClaim(was, claim)) { refresh(); return; }
       const awarded = await earn(subject, 10, "Written response reviewed", claim);
       refresh();
       status.textContent = awarded ? "You earned 10 GIS Points." : done.disabled ? "Already reviewed." : "Could not save points. Please try again.";
@@ -470,21 +472,29 @@
     render();
     button.hidden = false;
 
+    // the page's subject: its heading when that names a subject, else the subject whose page this is (History's heading is a sentence)
+    const pageSubject = () => {
+      const h = (document.querySelector("h1")?.textContent || "").trim();
+      if (subjectIds.has(h)) return h;
+      const file = location.pathname.split("/").pop();
+      const own = subjects.find(([, , url]) => url && url.split(/[?#]/)[0] === file);
+      return own ? own[1] : h || "Quick revision";
+    };
     for (const answer of document.querySelectorAll(".topic[id] .practice details:not([data-gisp-recap])")) {
       const topic = answer.closest(".topic");
       const claim = location.pathname + "#" + topic.id;
-      const subject = document.querySelector("h1")?.textContent || "Quick revision";
+      const subject = pageSubject(), was = (document.querySelector("h1")?.textContent || "Quick revision");
       const done = document.createElement("button");
       done.type = "button";
       done.className = "gisp-practice";
       function refresh() {
-        done.disabled = window.FreshPoints.hasClaim(subject, claim);
+        done.disabled = window.FreshPoints.hasClaim(subject, claim) || window.FreshPoints.hasClaim(was, claim);
         done.textContent = done.disabled ? "Practice completed ✓" : "Mark practice complete · +5 GIS Points";
       }
       refresh();
       done.addEventListener("click", async () => {
         done.disabled = true;
-        await earn(subject, 5, "Quick practice completed", claim);
+        if (!window.FreshPoints.hasClaim(was, claim)) await earn(subject, 5, "Quick practice completed", claim);
         refresh();
       });
       window.addEventListener(changeEvent, refresh);
@@ -492,8 +502,7 @@
     }
     for (const recap of document.querySelectorAll(".topic[id] [data-gisp-recap]")) {
       const topic = recap.closest(".topic");
-      const subject = document.querySelector("h1").textContent;
-      mountReview(recap, subject, "recap:" + topic.id);
+      mountReview(recap, pageSubject(), "recap:" + topic.id, document.querySelector("h1")?.textContent);
     }
     void transaction("Fresh", () => {}).catch(() => {});
   }

@@ -133,7 +133,7 @@
     return out;
   }
   // the Planner's Timer (planner.js, fresh:planner): minutes by day and subject, its subject names turned into home ids
-  const TIMER = { 'Mathematics': 'mathematics', 'English Language': 'first-language-english', 'English Literature': 'literature-in-english', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Computer Science': 'computer-science', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Economics': 'economics', 'Business Studies': 'business', 'Digital SAT': 'sat', 'Python': 'python', 'Other': 'other' };
+  const TIMER = { 'Mathematics': 'mathematics', 'English Language': 'first-language-english', 'English Literature': 'literature-in-english', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Computer Science': 'computer-science', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Economics': 'economics', 'Business Studies': 'business', 'Additional Mathematics': 'mathematics', 'Co-ordinated Sciences': 'coordinated-science', 'Physical Education': 'gcse-pe', 'Music': 'music', 'Mandarin Chinese': 'chinese', 'Chinese as a Second Language': 'chinese', 'First Language Chinese': 'chinese', 'IELTS': 'ielts', 'Digital SAT': 'sat', 'Python': 'python', 'Other': 'other' };
   function timerLogs() {
     const o = read('fresh:planner') || {}, out = {};
     (Array.isArray(o.logs) ? o.logs : []).forEach(l => {
