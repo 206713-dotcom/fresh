@@ -50,12 +50,15 @@
   const OWN = 'In progress on Fresh. Revise this one on your own for now.';
 
   // a topic whose pages are marked `each` (one poem per session, say) gives each of its sessions one page in turn,
-  // by the session's place among the plan's sessions of that topic (by day, then plan order)
+  // or one group of pages (pages with the same `group`, such as chapters 1 to 3), by the session's place among the
+  // plan's sessions of that topic (by day, then plan order)
   function turn(T, x, tid) {
     if (!T || !T.pages.each || T.pages.length < 2) return T;
+    const groups = [];
+    T.pages.forEach((p, k) => { const g = p.group || `#${k}`, last = groups[groups.length - 1]; if (last && last.g === g) last.pages.push(p); else groups.push({ g, pages: [p] }); });
     const mine = plan().filter((y) => hasTopics(y) && y.t.includes(tid)).map((y, k) => [y, k]).sort((a, b) => (String(a[0].d) < String(b[0].d) ? -1 : String(a[0].d) > String(b[0].d) ? 1 : a[1] - b[1]));
     const n = Math.max(0, mine.findIndex(([y]) => y.id === x.id));
-    return Object.assign({}, T, { pages: [T.pages[n % T.pages.length]] });
+    return Object.assign({}, T, { pages: groups[n % groups.length].pages });
   }
 
   /* ---------- the links under a session ---------- */
