@@ -88,3 +88,158 @@ EL.lec.compose({
   }
  ]
 });
+
+/* The video, written by hand in short parts, one syllabus point each (js/vx/build.js uses it in place of the lecture's own scenes). */
+(function () {
+  const R = String.raw;
+  /* the mean of n dice, drawn as a histogram whose area is 1 (bar width 1/n), so it can sit under a normal curve */
+  const dice = n => { let p = [1]; for (let j = 0; j < n; j++) { const q = new Array(p.length + 6).fill(0); p.forEach((v, i) => { for (let f = 1; f <= 6; f++) q[i + f] += v / 6; }); p = q; } return p; };
+  const hist = n => {
+    const p = dice(n), pts = [], w = 1 / n;
+    for (let k = n; k <= 6 * n; k++) { const x = k / n, h = +(n * p[k]).toFixed(4); pts.push([+(x - w / 2).toFixed(4), h], [+(x + w / 2).toFixed(4), h]); }
+    return [[pts[0][0], 0], ...pts, [pts[pts.length - 1][0], 0]];
+  };
+  const normal = (m, v, col, id) => ({id, fn: 'exp(-(x - m)^2/(2*v))/sqrt(2*pi*v)', params: {m, v}, color: col || 'yellow'});
+  EL.lec.specs['fs1-clt'].video = { asks: 2, scenes: [
+
+    { part: 'Averages pile up', k: [0, 4], layout: 'split',
+      figure: { view: [0.4, 6.6, -0.03, 1.2], axes: 'x', ticks: 1 },
+      beats: [
+        { say: "So today, we're going to meet one of the most surprising results in all of statistics. And by the end, you'll be able to find, approximately, the probability that the mean of a large sample lands anywhere you like, whatever the population looks like.",
+          do: [{title: 'Averages pile up'}] },
+        { say: "Start with one roll of a dice. Every face is equally likely, so the picture is completely flat. Nothing like a bell.",
+          do: [{draw: {id: 'h1', poly: hist(1), fill: true, color: 'blue'}}, {text: '$n = 1$: flat', tone: 'muted'}] },
+        { say: "Now roll two dice and take their mean. Suddenly the middle is more likely than the ends. Why? Because there are lots of ways to average three and a half, but only one way to average one: double one.",
+          do: [{fade: 'h1'}, {draw: {id: 'h2', poly: hist(2), fill: true, color: 'blue'}}, {text: '$n = 2$: a triangle', tone: 'muted'}] },
+        { say: "Five dice. Now it's rounding off into a hump.",
+          do: [{fade: 'h2'}, {draw: {id: 'h5', poly: hist(5), fill: true, color: 'blue'}}, {text: '$n = 5$: a hump', tone: 'muted'}] },
+        { say: "Twenty dice. It's narrow, and it's shaped like a bell. In fact, here's a normal curve laid on top. It fits almost perfectly.",
+          do: [{fade: 'h5'}, {draw: {id: 'h20', poly: hist(20), fill: true, color: 'blue'}}, {draw: normal(3.5, 35 / 12 / 20, 'yellow', 'nc'), at: 1.5}, {text: '$n = 20$: a bell', tone: 'muted'}], pause: 1.2 },
+        { say: "And that's the central limit theorem. Take a large sample from any distribution at all, with mean mu and variance sigma squared. Then the sample mean is approximately normal, with mean mu and variance sigma squared over n.", t: R`For large $n$, $\bar X \approx N\left(\mu, \frac{\sigma^2}{n}\right)$, whatever the population.`,
+          do: [{clear: 'board'}, {math: R`\bar X \approx N\left(\mu, \ \frac{\sigma^2}{n}\right)`, id: 'clt'}, {box: 'clt'}], pause: 1.4 },
+        { say: "Any distribution. Flat, skewed, lumpy, it doesn't matter. Averaging irons out the shape. That's why the normal distribution turns up everywhere.", do: [{text: 'The population can have any shape.', tone: 'accent'}] },
+        { say: "Notice two things in the pictures. The centre never moved: it stayed at three and a half, the population mean. But the spread kept shrinking. Averages are less spread out than single values.", t: R`The centre stays at $\mu = 3.5$; the spread shrinks.`,
+          do: [{list: [R`Centre: always $\mu$.`, R`Spread: $\frac{\sigma^2}{n}$, shrinking as $n$ grows.`, 'Shape: closer to normal as $n$ grows.']}] },
+        { say: "And it's an approximation. The bigger the sample, the better it gets. With two dice it was a triangle, not a bell. A common rule of thumb is that n should be at least thirty or so.",
+          do: [{text: 'The approximation improves as $n$ grows: "large" means about $30$ or more.', id: 'big'}] },
+        { say: "Your turn to think. A population has mean twenty and variance eighteen. For a sample of fifty, what's the approximate distribution of the sample mean?",
+          do: [{clear: 'board'}, {try: 'Pause the video and try: $\\mu = 20$, $\\sigma^2 = 18$, $n = 50$. Distribution of $\\bar X$?', seconds: 20}] },
+        { say: "Approximately normal, with mean twenty and variance eighteen over fifty, which is nought point three six.", t: R`$\bar X \approx N(20, 0.36)$`,
+          do: [{answer: R`$\bar X \approx N\left(20, \frac{18}{50}\right) = N(20, 0.36)$`}], pause: 1.4 },
+        { say: "The mistake: thinking the population itself becomes normal. It doesn't. One dice roll is still flat. It's the mean of many that's normal.",
+          do: [{text: 'For large $n$, $X$ becomes normal.', id: 'bad'}, {strike: 'bad'}] },
+        { say: "So: the mean of a large sample is approximately normal, centred on mu, with variance sigma squared over n.",
+          do: [{text: R`Large $n$: $\bar X \approx N\left(\mu, \frac{\sigma^2}{n}\right)$, from any population.`, id: 'take'}, {box: 'take'}], pause: 1.4 }
+      ] },
+
+    { part: 'Why the variance is sigma squared over n', k: [0], layout: 'split',
+      figure: { view: [34, 46, -0.05, 0.85], axes: 'x', ticks: 2 },
+      beats: [
+        { say: "Where does sigma squared over n come from? Let's build it, then use it.",
+          do: [{title: 'Why the variance is $\\sigma^2/n$'}] },
+        { say: "The sample mean is the total divided by n. And the total is n independent values added up.", t: R`$\bar X = \frac{X_1 + X_2 + \dots + X_n}{n}$`,
+          do: [{math: R`\bar X = \frac{X_1 + X_2 + \dots + X_n}{n}`, id: 'm'}] },
+        { say: "For the total, the means add: n mu. And because the values are independent, the variances add too: n sigma squared.", t: R`The total has mean $n\mu$ and variance $n\sigma^2$.`,
+          do: [{math: R`E(\textstyle\sum X) = n\mu, \qquad \operatorname{Var}(\textstyle\sum X) = n\sigma^2`, id: 't'}] },
+        { say: "Now divide by n. The mean divides by n, giving mu. But the variance divides by n squared, because scaling by a scales the variance by a squared. So n sigma squared over n squared is sigma squared over n.", t: R`$E(\bar X) = \mu$, $\operatorname{Var}(\bar X) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}$.`,
+          do: [{math: R`E(\bar X) = \mu, \qquad \operatorname{Var}(\bar X) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}`, id: 'v'}, {box: 'v'}], pause: 1.4 },
+        { say: "So the standard deviation of the mean is sigma over root n. Four times the sample halves the spread.", t: R`The standard deviation of $\bar X$ is $\frac{\sigma}{\sqrt n}$.`,
+          do: [{math: R`\text{sd of } \bar X = \frac{\sigma}{\sqrt n}`, id: 'sd'}] },
+        { say: "Those two facts are true for any n. What the central limit theorem adds is the shape: for large n, it's normal.", do: [{text: 'Mean and variance: any $n$. Normal shape: large $n$.', tone: 'muted'}] },
+        { say: "Let's use it. Batteries last forty hours on average, with standard deviation six hours. A sample of thirty six is tested. Find the probability that their mean life is under thirty eight and a half hours.",
+          do: [{clear: 'board'}, {text: '$\\mu = 40$, $\\sigma = 6$, $n = 36$. Find $P(\\bar X < 38.5)$.', tone: 'accent'}] },
+        { say: "The variance of the mean is thirty six over thirty six, which is one. So X bar is approximately normal with mean forty and variance one.", t: R`$\bar X \approx N\left(40, \frac{36}{36}\right) = N(40, 1)$`,
+          do: [{math: R`\bar X \approx N\left(40, \tfrac{6^2}{36}\right) = N(40, 1)`, id: 'e1'}, {draw: [normal(40, 1, 'blue', 'n1'), {shade: {fn: 'exp(-(x - 40)^2/2)/sqrt(2*pi)', to2: '0', from: 34, to: 38.5}, color: 'orange', id: 'sh'}]}] },
+        { say: "Standardise: thirty eight and a half minus forty, over one, is minus one point five.", t: R`$z = \frac{38.5 - 40}{1} = -1.5$`,
+          do: [{math: R`P(\bar X < 38.5) = P\left(Z < \tfrac{38.5 - 40}{1}\right) = P(Z < -1.5)`, id: 'e2'}] },
+        { say: "And P of Z less than minus one point five is nought point nought six six eight.", t: R`$P(Z < -1.5) = 0.0668$`,
+          do: [{math: R`= 0.0668`, id: 'e3'}, {box: 'e3'}], pause: 1.4 },
+        { say: "Your turn. Same batteries, but a sample of sixty four. Find the probability that the mean life is more than forty one hours.",
+          do: [{clear: 'board'}, {try: 'Pause the video and try: $\\mu = 40$, $\\sigma = 6$, $n = 64$. Find $P(\\bar X > 41)$.', seconds: 30}] },
+        { say: "The standard deviation of the mean is six over eight, nought point seven five. So z is one over nought point seven five, one point three three. And P of Z greater than that is about nought point nought nine one two.", t: R`$\frac{6}{8} = 0.75$, $z = 1.33$, $P \approx 0.0912$.`,
+          do: [{answer: R`$\bar X \approx N(40, 0.75^2)$; $P\left(Z > \frac{1}{0.75}\right) \approx 0.0912$`}], pause: 1.4 },
+        { say: "The mistake that sinks this question: dividing sigma by n instead of root n. Or using sigma squared over n as if it were the standard deviation.",
+          do: [{math: R`\text{sd of } \bar X = \frac{6}{64}`, id: 'bad'}, {strike: 'bad'}] },
+        { say: "So the variance of the mean is sigma squared over n, and the standard deviation is sigma over root n.",
+          do: [{text: R`$\operatorname{Var}(\bar X) = \frac{\sigma^2}{n}$, so the sd is $\frac{\sigma}{\sqrt n}$.`, id: 'take'}, {box: 'take'}], pause: 1.4 }
+      ] },
+
+    { part: 'First find the mean and variance', k: [1], layout: 'board',
+      beats: [
+        { say: "In exam questions, nobody hands you mu and sigma squared. You have to find them from the population first. Then the central limit theorem does the rest.",
+          do: [{title: 'First find $\\mu$ and $\\sigma^2$'}] },
+        { say: "Here's your toolkit. A table: use E of X and E of X squared. A dice or any discrete uniform: the mean is the middle. Binomial: n p, and n p times one minus p. Poisson: lambda, twice. Geometric: one over p, and one minus p over p squared.",
+          do: [{table: [['population', '$\\mu$', '$\\sigma^2$'], ['a table', '$\\sum xP$', '$E(X^2) - \\mu^2$'], ['$B(m, p)$', '$mp$', '$mp(1 - p)$'], ['$\\text{Po}(\\lambda)$', '$\\lambda$', '$\\lambda$'], ['$\\text{Geo}(p)$', '$\\frac1p$', '$\\frac{1 - p}{p^2}$']], id: 'tk'}], pause: 1.2 },
+        { say: "Let's do one from a table. A family has nought, one or two pets with probabilities nought point five, nought point three and nought point two. Fifty families are chosen at random. Find the probability that their mean number of pets is more than nought point eight.",
+          do: [{clear: 'board'}, {table: [['$x$', '0', '1', '2'], ['$P(X = x)$', '0.5', '0.3', '0.2']]}, {text: '$n = 50$. Find $P(\\bar X > 0.8)$.', tone: 'accent'}] },
+        { say: "Step one, the mean: nought point three plus nought point four, which is nought point seven.", t: R`$\mu = 0.3 + 0.4 = 0.7$`,
+          do: [{math: R`\mu = 0(0.5) + 1(0.3) + 2(0.2) = 0.7`}] },
+        { say: "Step two, the variance. E of X squared is nought point three plus nought point eight, one point one. Take away nought point seven squared, and sigma squared is nought point six one.", t: R`$E(X^2) = 1.1$, so $\sigma^2 = 1.1 - 0.49 = 0.61$.`,
+          do: [{math: R`\sigma^2 = 1.1 - 0.7^2 = 0.61`}] },
+        { say: "Step three, the central limit theorem. Fifty is large, so X bar is approximately normal with mean nought point seven and variance nought point six one over fifty, which is nought point nought one two two.", t: R`$\bar X \approx N\left(0.7, \frac{0.61}{50}\right) = N(0.7, 0.0122)$`,
+          do: [{math: R`\bar X \approx N\left(0.7, \ \tfrac{0.61}{50}\right) = N(0.7, \ 0.0122)`}] },
+        { say: "Step four, standardise. Nought point one over root nought point nought one two two is about nought point nine oh five. And P of Z above that is about nought point one eight three.", t: R`$z = \frac{0.1}{\sqrt{0.0122}} \approx 0.905$, $P(Z > 0.905) \approx 0.183$.`,
+          do: [{math: R`P\left(Z > \tfrac{0.8 - 0.7}{\sqrt{0.0122}}\right) = P(Z > 0.905) \approx 0.183`, id: 'a'}, {box: 'a'}], pause: 1.4 },
+        { say: "Notice: nobody's number of pets is normal. It's nought, one or two. But the mean of fifty families is.", do: [] },
+        { say: "Your turn. A fair dice is rolled forty times. Find, approximately, the probability that the mean score is more than four. The variance of one roll is thirty five over twelve.", t: R`$n = 40$, $\mu = 3.5$, $\sigma^2 = \frac{35}{12}$. Find $P(\bar X > 4)$.`,
+          do: [{clear: 'board'}, {try: 'Pause the video and try: $40$ dice rolls, $\\sigma^2 = \\frac{35}{12}$. Find $P(\\bar X > 4)$.', seconds: 30}] },
+        { say: "X bar is approximately normal with mean three point five and variance thirty five over four eighty, about nought point nought seven two nine. So z is nought point five over nought point two seven, about one point eight five, and the probability is about nought point nought three two.", t: R`$\bar X \approx N(3.5, 0.0729)$, $z \approx 1.85$, $P \approx 0.032$.`,
+          do: [{answer: R`$\bar X \approx N\left(3.5, \frac{35}{480}\right)$; $P(Z > 1.85) \approx 0.032$`}], pause: 1.4 },
+        { say: "The slip here is using the variance of one value, and forgetting to divide by n. Always ask: is this about one value, or about a mean?",
+          do: [{math: R`\bar X \approx N(0.7, \ 0.61)`, id: 'bad'}, {strike: 'bad'}] },
+        { say: "So find the population's mean and variance first, then divide the variance by n.",
+          do: [{text: 'Find $\\mu$ and $\\sigma^2$ of the population first, then divide $\\sigma^2$ by $n$.', id: 'take'}, {box: 'take'}], pause: 1.4 }
+      ] },
+
+    { part: 'The mean of a Poisson sample', k: [2], layout: 'split',
+      figure: { view: [4.4, 7.6, -0.1, 1.05], axes: 'x', ticks: 0.5 },
+      beats: [
+        { say: "Poisson populations come up all the time in this topic, and there's a neat shortcut. For a Poisson, the mean and variance are both lambda.",
+          do: [{title: 'The mean of a Poisson sample'}, {math: R`X \sim \text{Po}(\lambda): \quad \mu = \lambda, \quad \sigma^2 = \lambda`}] },
+        { say: "So the central limit theorem says X bar is approximately normal, with mean lambda and variance lambda over n.", t: R`$\bar X \approx N\left(\lambda, \frac{\lambda}{n}\right)$`,
+          do: [{math: R`\bar X \approx N\left(\lambda, \ \frac{\lambda}{n}\right)`, id: 'r'}, {box: 'r'}], pause: 1.4 },
+        { say: "Here's an example. Emails arrive at a rate of six an hour, modelled by Poisson six. Over a sample of thirty hours, find the probability that the mean per hour is less than five and a half.", t: R`$X \sim \text{Po}(6)$, $n = 30$. Find $P(\bar X < 5.5)$.`,
+          do: [{clear: 'board'}, {text: '$X \\sim \\text{Po}(6)$, $n = 30$. Find $P(\\bar X < 5.5)$.', tone: 'accent'}] },
+        { say: "The variance of the mean is six over thirty, nought point two. So X bar is approximately normal with mean six and variance nought point two.", t: R`$\bar X \approx N(6, 0.2)$`,
+          do: [{math: R`\bar X \approx N\left(6, \tfrac{6}{30}\right) = N(6, 0.2)`}, {draw: [normal(6, 0.2, 'blue', 'n1'), {shade: {fn: 'exp(-(x - 6)^2/0.4)/sqrt(0.4*pi)', to2: '0', from: 4.4, to: 5.5}, color: 'orange', id: 'sh'}]}] },
+        { say: "Standardise: five and a half minus six, over root nought point two. That's minus nought point five over nought point four four seven, which is minus one point one two.", t: R`$z = \frac{5.5 - 6}{\sqrt{0.2}} \approx -1.118$`,
+          do: [{math: R`z = \frac{5.5 - 6}{\sqrt{0.2}} \approx -1.118`}] },
+        { say: "So the probability is about nought point one three two.", t: R`$P(Z < -1.118) \approx 0.132$`,
+          do: [{math: R`P(\bar X < 5.5) \approx P(Z < -1.118) \approx 0.132`, id: 'a'}, {box: 'a'}], pause: 1.4 },
+        { say: "Why does this matter? Because a single hour's count is lumpy and skewed: whole numbers only. But the thirty-hour average is smooth and normal. That's the theorem doing its job.", do: [] },
+        { say: "Your turn. A Poisson three population. A sample of sixty is taken. Find the probability that the sample mean is more than three point three.", t: R`$X \sim \text{Po}(3)$, $n = 60$. Find $P(\bar X > 3.3)$.`,
+          do: [{clear: 'board'}, {try: 'Pause the video and try: $\\text{Po}(3)$, $n = 60$. Find $P(\\bar X > 3.3)$.', seconds: 30}] },
+        { say: "The variance is three over sixty, nought point nought five, so the standard deviation is nought point two two four. z is nought point three over that, about one point three four. So the probability is about nought point nought nine.", t: R`$\bar X \approx N(3, 0.05)$, $z \approx 1.34$, $P \approx 0.0899$.`,
+          do: [{answer: R`$\bar X \approx N(3, 0.05)$; $P(Z > 1.342) \approx 0.0899$`}], pause: 1.4 },
+        { say: "The slip: using root lambda as the variance, or forgetting that lambda is also the variance. For a Poisson, both mean and variance are lambda, and only the variance gets divided by n.",
+          do: [{math: R`\bar X \approx N\left(\tfrac{\lambda}{n}, \ \lambda\right)`, id: 'bad'}, {strike: 'bad'}] },
+        { say: "So for a Poisson sample, X bar is approximately normal with mean lambda and variance lambda over n.",
+          do: [{text: R`$\text{Po}(\lambda)$: $\bar X \approx N\left(\lambda, \frac{\lambda}{n}\right)$.`, id: 'take'}, {box: 'take'}], pause: 1.4 }
+      ] },
+
+    { part: 'Totals', k: [3], layout: 'board',
+      beats: [
+        { say: "Sometimes the question is about a total, not a mean. How much does a hundred bags weigh altogether? The good news: the total is approximately normal too.",
+          do: [{title: 'Totals'}] },
+        { say: "The total is just n times the mean. So it has mean n mu, and variance n squared times sigma squared over n, which is n sigma squared.", t: R`$\sum X = n\bar X$, so its mean is $n\mu$ and its variance $n^2 \cdot \frac{\sigma^2}{n} = n\sigma^2$.`,
+          do: [{math: R`\sum X \approx N(n\mu, \ n\sigma^2)`, id: 'r'}, {box: 'r'}], pause: 1.4 },
+        { say: "Notice the difference. For a mean, the variance gets smaller as n grows. For a total, it gets bigger. A hundred bags vary more in total than one bag does.", do: [{list: [R`Mean: variance $\frac{\sigma^2}{n}$, shrinking.`, R`Total: variance $n\sigma^2$, growing.`]}] },
+        { say: "Here's one. Checked bags on a flight have mean mass eighteen kilograms and standard deviation five. The hold takes a hundred bags and is safe up to eighteen fifty kilograms. Find the probability that a hundred bags are over that.",
+          do: [{clear: 'board'}, {text: '$\\mu = 18$, $\\sigma = 5$, $n = 100$. Find $P(\\text{total} > 1850)$.', tone: 'accent'}] },
+        { say: "The total has mean a hundred times eighteen, which is eighteen hundred. Its variance is a hundred times twenty five, which is two thousand five hundred, so its standard deviation is fifty.", t: R`Mean $1800$, variance $2500$, standard deviation $50$.`,
+          do: [{math: R`T \approx N(1800, \ 2500), \quad \text{sd} = 50`}] },
+        { say: "Eighteen fifty is exactly one standard deviation above the mean. So the probability is P of Z greater than one, which is nought point one five eight seven.", t: R`$P(T > 1850) = P(Z > 1) = 0.1587$`,
+          do: [{math: R`P(T > 1850) = P\left(Z > \tfrac{1850 - 1800}{50}\right) = P(Z > 1) = 0.1587`, id: 'a'}, {box: 'a'}], pause: 1.4 },
+        { say: "And you could have done it with the mean instead. A total over eighteen fifty is the same as a mean over eighteen and a half. The mean has standard deviation five over ten, a half, and eighteen and a half is again one standard deviation up. Same answer.", t: R`Same as $\bar X > 18.5$: $z = \frac{0.5}{0.5} = 1$.`,
+          do: [{math: R`P(\bar X > 18.5) = P\left(Z > \tfrac{0.5}{0.5}\right) = P(Z > 1)`}] },
+        { say: "Your turn. Bags of rice have mean mass one point oh two kilograms and standard deviation nought point oh three. Find the probability that fifty bags weigh less than fifty point eight kilograms in total.",
+          do: [{clear: 'board'}, {try: 'Pause the video and try: $\\mu = 1.02$, $\\sigma = 0.03$, $n = 50$. Find $P(\\text{total} < 50.8)$.', seconds: 30}] },
+        { say: "The total has mean fifty one and variance fifty times nought point nought nought nought nine, which is nought point nought four five. So z is minus nought point two over nought point two one two, about minus nought point nine four. The probability is about nought point one seven three.", t: R`$T \approx N(51, 0.045)$, $z \approx -0.943$, $P \approx 0.173$.`,
+          do: [{answer: R`$T \approx N(51, 0.045)$; $P(Z < -0.943) \approx 0.173$`}], pause: 1.4 },
+        { say: "The trap: giving the total a variance of n squared sigma squared, as if it were one bag multiplied by fifty. Fifty different bags aren't the same as one bag fifty times over.",
+          do: [{math: R`\operatorname{Var}(T) = 50^2 \times 0.03^2`, id: 'bad'}, {strike: 'bad'}] },
+        { say: "So a total of n values is approximately normal with mean n mu and variance n sigma squared.",
+          do: [{text: R`Total: $\sum X \approx N(n\mu, n\sigma^2)$.`, id: 'take'}, {box: 'take'}], pause: 1.4 }
+      ] }
+  ] };
+})();
