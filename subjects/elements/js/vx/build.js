@@ -70,8 +70,18 @@ export function buildVideo(EL, id) {
     const f = figureOf(s.vx.viz), pic = pictureOf(s.vx.viz, -1);
     scene('Overview', f || pic ? 'split' : 'board', f && f.figure, beatsOf(s, [{title: t.title}, ...(t.ref ? [{text: String(t.ref), tone: 'muted'}] : []), ...(f ? [{draw: f.items}] : [])]), pic);
   });
+  /* a lesson with its own video script (`video` in its lecture file, made by hand): its scenes teach the key ideas and
+     work the examples, each picture built up as it is said. Its first scenes (chapter Key ideas) come before the
+     formulas taken apart, the rest after them; then a few Your turn questions, quick fire, the trap and the summary. */
+  const AV = (EL.lec.specs && EL.lec.specs[id] && EL.lec.specs[id].video) || null;
+  /* a scene with a `part` is one short part of the lesson (one syllabus point, as in a playlist): its own chapter */
+  const avScene = sc => scene(sc.part ? `Part ${AV.scenes.filter(x => x.part).indexOf(sc) + 1}: ${sc.part}` : sc.chapter || 'Key ideas', sc.layout || (sc.figure ? 'split' : 'board'), sc.figure || null,
+    (sc.beats || []).map(b => ({...b, do: b.do || [], g: null, pause: b.pause ?? PAUSE})));
+  const avTeach = AV ? AV.scenes.filter((sc, i) => AV.scenes.slice(0, i + 1).every(x => x.part || (x.chapter || 'Key ideas') === 'Key ideas')) : [];
+  const avRest = AV ? AV.scenes.slice(avTeach.length) : [];
   /* every key idea, with its picture drawn as it is explained, and the idea boxed once it has been said */
-  of('idea').forEach(s => {
+  if (AV) avTeach.forEach(avScene);
+  else of('idea').forEach(s => {
     const f = figureOf(s.vx.viz), pic = pictureOf(s.vx.viz, s.vx.i), b = beatsOf(s, [{title: `Key idea ${s.vx.i + 1}`}, {text: s.vx.k, id: 'k'}, ...(f ? [{draw: f.items}] : [])]);
     const last = b[b.length - 1]; last.do = [...last.do, {box: 'k'}]; last.pause = KEY;
     scene('Key ideas', f || pic ? 'split' : 'board', f && f.figure, b, pic);
@@ -174,13 +184,20 @@ export function buildVideo(EL, id) {
     if ((nAsk || nEx > 2) && len([{beats}]) > room()) return false;
     take++; nAsk++; extra.push({chapter: 'Worked examples', beats}); return true;
   };
-  for (const s of exs) {
+  if (AV) {
+    avRest.forEach(sc => { extra.push({chapter: sc.chapter || 'Worked examples', sc}); if ((sc.chapter || 'Worked examples') === 'Worked examples') nEx++; });
+    for (let k = 0; k < (AV.asks ?? 3) && take < pool.length; k++) {
+      const q = pool[take++]; nAsk++;
+      extra.push({chapter: 'Your turn', beats: ask(asking(q, nAsk), nAsk, q)});
+    }
+  }
+  if (!AV) for (const s of exs) {
     const beats = example(s, nEx + 1);
     if (nEx >= 2 && len([{beats}]) > room()) break;
     extra.push({chapter: 'Worked examples', beats}); nEx++;
     addAsk();
   }
-  while (take < pool.length) {
+  while (!AV && take < pool.length) {
     if (pool.length - take >= 2) {
       const q = pool[take], beats = example(fresh(q, nEx + 1), nEx + 1);
       if (len([{beats}]) > room()) break;
@@ -189,7 +206,7 @@ export function buildVideo(EL, id) {
     if (!addAsk()) break;
   }
   /* then the lesson's own written examples the lecture had no room for (where the generator runs out, or there is none) */
-  for (const q of (L.more || []).filter(q => q.seed == null && !lecQ.has(q.q) && q.sol && q.sol.length)) {
+  if (!AV) for (const q of (L.more || []).filter(q => q.seed == null && !lecQ.has(q.q) && q.sol && q.sol.length)) {
     const beats = example(fresh(q, nEx + 1), nEx + 1);
     if (len([{beats}]) > room()) break;
     extra.push({chapter: 'Worked examples', beats}); nEx++;
@@ -197,7 +214,7 @@ export function buildVideo(EL, id) {
   extra.push(...solved);
   let nq = 0;
   for (const s of qs) { extra.push({chapter: 'Quick fire', beats: quick(s, nq + 1)}); nq++; }
-  extra.forEach(x => scene(x.chapter, 'board', null, x.beats));
+  extra.forEach(x => (x.sc ? avScene(x.sc) : scene(x.chapter, 'board', null, x.beats)));
   tail.forEach(x => scene(...x));
   /* quick checks (js/el-mc.js): where the video has gone on for a while with nothing to answer, it stops at the end
      of a scene for a question with four answers to tap. A beat's own field, so the narration does not change. */
