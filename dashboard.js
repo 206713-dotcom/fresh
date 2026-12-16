@@ -170,7 +170,7 @@
       <button type="button" class="db-x" data-del-task="${esc(x.id)}" aria-label="Delete: ${esc(x.text)}">×</button></li>`));
     const dueDecks = CARDS.filter(c => c.due > 0).sort((a, b) => b.due - a.due);
     dueDecks.slice(0, dueDecks.length > 3 ? 2 : 3).forEach(c => items.push(`<li class="db-do is-link"><span class="db-do-ico" aria-hidden="true">⟲</span>
-      <span class="db-do-dot" style="background:${hueOf(c.sub)}"></span><span class="db-do-main"><b>Review ${plural(c.due, 'flashcard')} in ${esc(subName(c.sub))}</b><small>Due now${c.week ? ` · ${c.week} more this week` : ''}</small></span>
+      <span class="db-do-dot" style="background:${hueOf(c.sub)}"></span><span class="db-do-main"><b>Review ${plural(c.due, 'flashcard')} in ${esc(subName(c.sub))}${c.label ? ` (${esc(c.label)})` : ''}</b><small>Due now${c.week ? ` · ${c.week} more this week` : ''}</small></span>
       <a class="db-btn-q" href="${esc(c.href)}"${c.pre ? ` data-pre="${esc(JSON.stringify(c.pre))}"` : ''}>Review</a></li>`));
     if (dueDecks.length > 3) { const rest = dueDecks.slice(2), n = rest.reduce((x, c) => x + c.due, 0); items.push(`<li class="db-do is-link"><span class="db-do-ico" aria-hidden="true">⟲</span><span class="db-do-dot is-many"></span><span class="db-do-main"><b>Review ${plural(n, 'flashcard')} in ${rest.length} more subjects</b><small>${esc(rest.map(c => subName(c.sub)).join(', '))}</small></span><a class="db-btn-q" href="#cards">See all</a></li>`); }
     const bySub = {}; MIS.forEach(m => { (bySub[m.sub] = bySub[m.sub] || []).push(m); });
@@ -226,14 +226,14 @@
   // ---------- Flashcards ----------
   function cardsTab() {
     const due = CARDS.reduce((a, c) => a + c.due, 0), week = CARDS.reduce((a, c) => a + c.week, 0), total = CARDS.reduce((a, c) => a + c.total, 0);
-    if (!CARDS.length) return `<section class="db-card"><h2>Flashcards</h2><p class="db-empty">No flashcards studied yet. Cards you study on a subject's site come back here when they are due.</p><p class="db-note">Spaced flashcards: Mathematics, Physics, Chemistry, Biology, Coordinated Science, Computer Science, Economics, Business, Design &amp; Technology, History and Chinese.</p></section>`;
+    if (!CARDS.length) return `<section class="db-card"><h2>Flashcards</h2><p class="db-empty">No flashcards studied yet. Cards you study on a subject's site come back here when they are due.</p><p class="db-note">Spaced flashcards: Mathematics, Literature, Physics, Chemistry, Biology, Coordinated Science, Computer Science, Economics, Business, Design &amp; Technology, History and Chinese.</p></section>`;
     return `<section class="db-card db-cards" aria-labelledby="db-cards-h">
       <div class="db-card-top"><h2 id="db-cards-h">${due ? `${fmtNum(due)} cards due now` : 'All caught up'}</h2><span class="db-note">${fmtNum(week)} more due this week · ${fmtNum(total)} cards in all</span></div>
       <ul class="db-decks">${CARDS.slice().sort((a, b) => b.due - a.due || b.week - a.week).map(c => `<li class="${c.due ? 'is-due' : ''}">
-        <span class="db-subj"><i style="background:${hueOf(c.sub)}"></i>${esc(subName(c.sub))}</span>
+        <span class="db-subj"><i style="background:${hueOf(c.sub)}"></i>${esc(subName(c.sub))}${c.label ? ` · ${esc(c.label)}` : ''}</span>
         <b>${fmtNum(c.due)}<small> due</small></b>
         <span class="db-meter" role="img" aria-label="${c.due} of ${c.total} due"><span style="width:${(c.due / c.total * 100).toFixed(1)}%;background:${hueOf(c.sub)}"></span></span>
-        <span class="db-note">${c.week ? `${c.week} more this week · ` : ''}${fmtNum(c.total)} cards</span>
+        <span class="db-note">${c.week ? `${c.week} more this week · ` : ''}${plural(c.total, 'card')}</span>
         <a class="${c.due ? 'db-btn' : 'db-btn-q'}" href="${esc(c.href)}"${c.pre ? ` data-pre="${esc(JSON.stringify(c.pre))}"` : ''}>${c.due ? 'Review now' : 'Open cards'} →</a></li>`).join('')}</ul>
     </section>`;
   }
