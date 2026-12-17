@@ -197,7 +197,12 @@
       if (sec.eq && (xs.leg || []).length) add({ k: 'legend', head: sec.h, eq: sec.eq, leg: xs.leg,
         beats: [{ say: 'Here is what each letter stands for.' }].concat(xs.leg.map((g) => ({ html: `${g.s} is ${g.m}${g.u ? ', in ' + g.u : ''}.`, say: symSay(g.s) + ' is ' + sayOf(g.m) + (g.us ? ', measured in ' + g.us : '') + '.' }))) });
       // the same idea again, in plainer and more specific words
-      if ((xs.ex || []).length) add({ k: 'explain', head: sec.h, mode: xs.ex.reduce((a, h) => a + plainOf(h).length, 0) > 300 ? 'bg' : 'side', beats: [{ say: 'In other words.' }].concat(xs.ex.map((h) => ({ html: h, say: sayOf(h) }))) });
+      // (split like the notes, so the words always fit beside the picture and never run under it)
+      if ((xs.ex || []).length) {
+        const parts = [[]]; let len = 0;
+        xs.ex.forEach((h) => { const n = plainOf(h).length; if (parts[parts.length - 1].length && len + n > 400) { parts.push([]); len = 0; } parts[parts.length - 1].push(h); len += n; });
+        parts.forEach((pt, j) => add({ k: 'explain', head: sec.h, cont: j > 0, beats: (j ? [] : [{ say: 'In other words.' }]).concat(pt.map((h) => ({ html: h, say: sayOf(h) }))) }));
+      }
       if (sec.beyond) add({ k: 'box', tone: 'tip', beats: [{ html: sec.beyond + ': good to know, but not examined.', say: sayOf(sec.beyond) + '. Good to know, but it is not examined.' }] });
       if (sec.box) add({ k: 'box', tone: 'tip', beats: sentences(sec.box).map(balance).map((h) => ({ html: h, say: sayOf(h) })) });
       if (sec.warn) add({ k: 'box', tone: 'warn', beats: sentences(sec.warn).map(balance).map((h) => ({ html: h, say: sayOf(h) })) });
@@ -306,7 +311,7 @@
       case 'text': return `<div class="vs vs-text"><p class="kick">${s.head}</p><p class="flow">${s.beats.map((b, i) => B(i, b.html, '', 'span')).join(' ')}</p></div>`;
       case 'eq': return `<div class="vs vs-eq"><p class="kick">${s.head}</p>${B(1, s.eq, 'big m')}</div>`;
       case 'legend': return `<div class="vs vs-leg${s.leg.length > 5 ? ' many' : ''}"><p class="kick">${s.head} · what the letters mean</p><div class="m big">${s.eq}</div><ul>${s.leg.map((g, i) => `<li class="b" data-b="${i + 1}"><span class="sym m">${g.s}</span><span class="mean">${g.m}</span>${g.u ? `<span class="unit">${g.u}</span>` : ''}</li>`).join('')}</ul></div>`;
-      case 'explain': return `<div class="vs vs-ex"><p class="kick"><span class="bulb" aria-hidden="true"></span>In other words</p><div class="flow">${s.beats.slice(1).map((b, i) => B(i + 1, b.html, '', 'p')).join('')}</div></div>`;
+      case 'explain': { const o = s.cont ? 0 : 1; return `<div class="vs vs-ex"><p class="kick"><span class="bulb" aria-hidden="true"></span>In other words</p><div class="flow">${s.beats.slice(o).map((b, i) => B(i + o, b.html, '', 'p')).join('')}</div></div>`; }
       case 'box': return `<div class="vs vs-box ${s.tone}"><span class="ic">${s.tone === 'warn' ? '!' : '★'}</span><p>${s.beats.map((b, i) => B(i, b.html, 'in', 'span')).join(' ')}</p></div>`;
       case 'derive': return `<div class="vs vs-der"><p class="kick">Derivation · step ${s.i + 1} of ${s.n}</p>${B(0, s.d.say, 'say', 'p')}${s.d.eq ? B(1, s.d.eq, 'big m') : ''}${s.d.why ? B(s.d.eq ? 2 : 1, s.d.why, 'why', 'p') : ''}</div>`;
       case 'try': return `<div class="vs vs-try"><p class="kick">Try it first</p><p class="wq">${s.q.html}</p><p class="go">Work it out, then answer in the chat</p></div>`;
@@ -374,7 +379,7 @@
     REC = rec && rec.m ? rec : null;
     let aud = null, audPoll = 0;
     if (REC) { aud = new Audio(MEDIA + 'subjects/physics-bites/audio/' + t.id + '.mp3?h=' + (REC.h || '')); aud.preload = 'auto'; }
-    PB.video.last = { id: t.id, says: S.flatMap((s) => s.beats.map((b) => b.say || '')) };
+    PB.video.last = { id: t.id, says: S.flatMap((s) => s.beats.map((b) => b.say || '')), scenes: S };
     // the timeline: where each scene starts
     const starts = []; let tot = 0; S.forEach((s) => { starts.push(tot); tot += sceneSecs(s); });
     const nQ = S.filter((s) => s.k === 'q' || (s.k === 'try' && s.q.n != null)).length;
