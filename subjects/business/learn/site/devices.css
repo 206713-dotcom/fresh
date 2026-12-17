@@ -128,7 +128,7 @@ body .bb-flag-card { max-height: calc(100dvh - 32px); }
   .lecture.biz-lecture { grid-template-columns: minmax(0, 1fr) 200px; gap: 22px; }
   .lecture.biz-lecture .rail.toc { display: block; }
 }
-@media (max-width: 1000px) and (min-width: 901px) { .lecture.biz-lecture { grid-template-columns: minmax(0, 820px); } }
+@media (max-width: 1000px) and (min-width: 901px) { .lecture.biz-lecture { grid-template-columns: minmax(0, 1fr) 200px; } .lecture.biz-lecture .rail.toc { display: block; } }
 
 /* ---------- phones: less nested padding so text columns are not squeezed ---------- */
 @media (max-width: 620px) {
