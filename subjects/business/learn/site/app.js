@@ -68,7 +68,7 @@
       L.mcqCodes = l.syllabusCodes;
     });
   }
-  const getJSON = f => fetch(DATA + f + '?v=biz-T6').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
+  const getJSON = f => fetch(DATA + f + '?v=biz-T7').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   const toVideo = (v, syl) => ({ id: v.video_id, code: v.chapter_code, unit: v.unit_number || +String(v.video_id).replace(/^VID_U(\d).*/, '$1'), title: v.video_title, chapter: v.chapter_title, secs: v.target_duration_sec, scenes: (v.scenes || []).map(s => s.on_screen_title).filter(Boolean), goals: v.learning_objectives || [], syl: !!syl });
   /* The two full catalogues are never part of boot. Only the Videos route fetches them; a missing
      syllabus file must never take the whole library down, so it degrades to the manifest alone. */
