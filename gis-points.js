@@ -66,7 +66,7 @@
     ["chinese", "Chinese", "mandarin/index.html", "Finish a Chinese lesson or check", "Mandarin", "Xinyu"],
     ["ielts", "IELTS", "ielts/index.html", "Finish an IELTS lesson or practice test"],
     ["design-and-technology", "Design & Technology", "design-and-technology/", "Answer a question or finish a lesson in Blueprint", "RM Revise", "Design and Technology", "Blueprint"],
-    ["dt-graphics", "DT graphics", "dt-graphics/", "Finish a DT graphics lecture or question"],
+    ["dt-graphics", "Design and Technology Graphics Product", "dt-graphics/", "Finish a lecture or question in Design and Technology Graphics Product", "DT graphics"],
     ["geography", "Geography", "geography.html", "Complete a quick practice"],
     ["history", "History", "history.html", "Complete a quick practice"],
     ["sociology", "Sociology", "sociology.html", "Mark a lecture done"],
