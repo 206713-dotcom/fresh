@@ -47,7 +47,7 @@ body { background: var(--lab-bg); color: var(--lab-ink); font: 400 15px/1.55 Jos
 html.dark .lab-stage { background: #0d1613; }
 .lab-stage { touch-action: none; -webkit-user-select: none; user-select: none; }
 .lab-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
-.lab-stage canvas[hidden], .lab-poster[hidden], .lab-load[hidden], .lab-enter[hidden], .lab-hud[hidden], .lab-read[hidden], .lab-prompt[hidden], .lab-card[hidden], .lab-stick[hidden], .lab-budget-msg[hidden], .lab-pill[hidden] { display: none; }
+.lab-stage canvas[hidden], .lab-poster[hidden], .lab-load[hidden], .lab-enter[hidden], .lab-hud[hidden], .lab-read[hidden], .lab-prompt[hidden], .lab-card[hidden], .lab-stick[hidden], .lab-budget-msg[hidden], .lab-pill[hidden], .lab-guide[hidden], .lab-guidebtn[hidden] { display: none; }
 .lab-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .lab-vig { position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 52%, rgba(18, 12, 6, .42) 100%); }
@@ -87,6 +87,35 @@ html.dark .lab-stage { background: #0d1613; }
 .lab-r-ticks { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; padding-top: 6px; border-top: 1px dashed var(--lab-line); font-size: 12px; }
 .lab-r-ticks .on { color: var(--lab-green); font-weight: 500; }
 .lab-r-ticks .bad { color: var(--lab-red); font-weight: 500; }
+/* The guide: every choice with its price. Always visible on wide screens (top right, under the
+   budget bar, opposite the readout); under 700 px it becomes a bottom sheet from the Choices button. */
+.lab-guide { position: absolute; z-index: 3; right: 10px; top: calc(10px + var(--bar-h, 52px) + 8px); box-sizing: border-box;
+  width: 232px; max-height: calc(100% - var(--bar-h, 52px) - 28px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 12px; padding: 9px 10px 10px;
+  font-size: 12.5px; color: var(--lab-ink2); font-variant-numeric: tabular-nums; }
+.lab-guide-kicker { margin: 0 0 6px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lab-green); font-weight: 600; }
+.lab-guide-group { display: grid; gap: 4px; margin: 0 0 8px; }
+.lab-guide-head { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--lab-ink2); font-weight: 500; }
+.lab-g-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 1px 8px; width: 100%; box-sizing: border-box;
+  border: 1px solid var(--lab-line); border-radius: 9px; padding: 5px 8px; background: none; color: var(--lab-ink);
+  cursor: pointer; font: 500 12.5px/1.25 Jost, system-ui, sans-serif; text-align: left; }
+.lab-g-row:hover:not(.off):not(.sel) { border-color: var(--lab-green); }
+.lab-g-cost { font-weight: 500; color: var(--lab-green); font-variant-numeric: tabular-nums; }
+.lab-g-name i { font-style: normal; color: var(--lab-green); }
+.lab-g-row.sel { border-color: var(--lab-green); background: rgba(47, 122, 85, .10); }
+html.dark .lab-g-row.sel { background: rgba(111, 195, 148, .14); }
+.lab-g-row.off { cursor: not-allowed; border-style: dashed; color: var(--lab-ink2); opacity: .8; }
+.lab-g-row.off .lab-g-cost { color: var(--lab-ink2); text-decoration: line-through; }
+.lab-g-why { grid-column: 1 / -1; font-size: 10.5px; line-height: 1.3; font-weight: 400; color: var(--lab-ink2); }
+.lab-guide-oc { margin: 2px 0 0; padding: 6px 8px; border-radius: 8px; border-left: 3px solid var(--lab-oak); background: var(--lab-amber-bg);
+  color: var(--lab-ink); font-size: 11.5px; line-height: 1.35; }
+.lab-guide-oc[hidden] { display: none; }
+.lab-guide-oc .lab-oc-label { margin-bottom: 2px; font-size: 9.5px; }
+.lab-guide-oc p { margin: 0; }
+.lab-sheet-head { display: none; }
+.lab-guidebtn { position: absolute; z-index: 4; right: 8px; top: calc(var(--bar-h, 56px) + 16px); border: 1px solid rgba(243, 233, 216, .5);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; background: rgba(20, 14, 8, .68); color: #f3e9d8;
+  font: 500 13px Jost, system-ui, sans-serif; }
 .lab-pill { position: absolute; z-index: 4; left: 50%; bottom: 64px; transform: translateX(-50%); border: 1px solid rgba(243, 233, 216, .5);
   border-radius: 999px; padding: 8px 16px; cursor: pointer; white-space: nowrap; background: rgba(20, 14, 8, .68); color: #f3e9d8;
   font: 500 13px Jost, system-ui, sans-serif; transition: opacity .7s ease; }
@@ -183,6 +212,15 @@ html.dark .lab-reset { color: #10201a; }
   .lab-prompt { left: auto; right: 12px; bottom: 22px; transform: none; max-width: calc(100% - 160px); }
   .lab-prompt button { white-space: normal; line-height: 1.3; text-align: left; }
 }
+/* Medium desktop widths: a slightly narrower station card so it clears the guide on the right.
+   Below 922 px a centred card would reach the guide (stage width under 890 px), so it docks to the
+   left instead (covering only the readout, whose figures it repeats) and the guide stays fully visible. */
+@media (min-width: 700px) and (max-width: 1024px) {
+  .lab-card { width: min(390px, calc(100% - 24px)); }
+}
+@media (min-width: 700px) and (max-width: 921.98px) {
+  .lab-card { left: 10px; transform: none; width: min(390px, calc(100% - 262px)); }
+}
 /* Under 700 px the readout leaves the top corner and becomes one compact line at the bottom of the
    stage, to the right of the thumbstick (which stays bottom left), with the three ticks as dots. */
 @media (max-width: 699.98px) {
@@ -200,6 +238,21 @@ html.dark .lab-reset { color: #10201a; }
   .lab-b-dots i { display: block; box-sizing: border-box; width: 5px; height: 5px; border-radius: 50%; border: 1.5px solid var(--lab-ink2); opacity: .55; }
   .lab-b-dots i.on { background: var(--lab-green); border-color: var(--lab-green); opacity: 1; }
   .lab-b-dots i.bad { background: var(--lab-red); border-color: var(--lab-red); opacity: 1; }
+  /* the guide becomes a bottom sheet above the thumbstick (stick top is 132 px from the stage bottom)
+     and the readout bar, opened from the Choices button. A column flex so the opportunity-cost line,
+     when there is one, sits right under the Choices head where it is seen without scrolling. */
+  .lab-guide { display: none; }
+  .lab-guide.open { display: flex; flex-direction: column; position: absolute; z-index: 6; left: 8px; right: 8px; top: auto; width: auto;
+    bottom: 140px; max-height: calc(100% - 204px); padding: 10px 11px 11px; border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(10, 8, 4, .28); }
+  .lab-guide.open > * { flex: none; }
+  .lab-guide.open .lab-guide-kicker { display: none; }
+  .lab-guide.open .lab-sheet-head { order: -2; }
+  .lab-guide.open .lab-guide-oc { order: -1; margin: 0 0 8px; }
+  .lab-sheet-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 6px; }
+  .lab-sheet-head span { font: 500 15px Jost, system-ui, sans-serif; color: var(--lab-ink); }
+  .lab-sheet-close { border: 1px solid var(--lab-line); border-radius: 999px; background: none; color: var(--lab-ink); padding: 3px 12px; cursor: pointer; font: 500 12px Jost, system-ui, sans-serif; }
+  .lab-g-row { padding: 6px 9px; font-size: 13px; }
 }
 /* Narrow phones (360-375 px and below): keep the bottom bar clear of the thumbstick at bottom left. */
 @media (max-width: 379.98px) {
@@ -235,7 +288,7 @@ html.dark .lab-reset { color: #10201a; }
   </header>
 
   <div class="lab-stage" id="labStage">
-    <canvas id="labCanvas" aria-label="A walkable 3D bakery. Move with W A S D or the arrow keys, look with the mouse, and visit the three stations to choose ingredients and packaging within a £1.00 budget." role="img"></canvas>
+    <canvas id="labCanvas" aria-label="A walkable 3D bakery. Move with W A S D or the arrow keys, look with the mouse, and turn towards the ingredients shelf, the packaging stack or the oven to open a station. The Choices panel lists every option with its price." role="img"></canvas>
     <img id="labPoster" class="lab-poster" alt="A seeded loaf on a wooden board with a paper bag, a printed box and a gift tin." hidden>
     <div class="lab-vig" aria-hidden="true"></div>
     <div class="lab-load" id="labLoad"><span class="lab-bar"><i id="labBarI"></i></span><span id="labLoadTxt">Opening the bakery…</span></div>
@@ -252,6 +305,8 @@ html.dark .lab-reset { color: #10201a; }
       </div>
     </div>
     <div class="lab-read" id="labRead" aria-live="polite" hidden></div>
+    <button type="button" class="lab-guidebtn" id="labGuideBtn" aria-expanded="false" aria-controls="labGuide" hidden>Choices</button>
+    <aside class="lab-guide" id="labGuide" aria-label="Choices" hidden></aside>
     <button type="button" class="lab-pill" id="labPill" hidden>Click to look around</button>
     <div class="lab-prompt" id="labPrompt" hidden><button type="button" id="labPromptBtn"></button></div>
     <div class="lab-card" id="labCard" hidden></div>
@@ -262,6 +317,6 @@ html.dark .lab-reset { color: #10201a; }
   <p class="lab-back"><a href="../index.html#l1-1">← Back to lesson 1.1 · Business activity, added value &amp; economic sectors</a></p>
 </main>
 
-<script defer src="lab.js?v=lab-11"></script>
+<script defer src="lab.js?v=lab-12"></script>
 </body>
 </html>

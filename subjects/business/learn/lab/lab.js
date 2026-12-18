@@ -3,9 +3,18 @@
  * A teaching tool, not a game: no score, no timer, no XP, no collectibles, nothing to win. The room
  * (site/models/bakery.glb) is the hook; the job is to spend £1.00 per loaf on bought-in materials
  * to build a £2.50 loaf that earns at least £1.20 of added value. Only Plain (£0.80) plus the paper
- * bag (£0.20) fits the budget, so every other choice is refused at the station and names what it
- * gave up (the next best alternative forgone). The wages card on the shelf (£0.55) is a decoy: it
- * is not a bought-in material, and counting it turns the budget bar red until it is removed.
+ * bag (£0.20) fits the budget, so every other choice is refused and names what it gave up (the next
+ * best alternative forgone). The wages card on the shelf (£0.55) is a decoy: it is not a bought-in
+ * material, and counting it turns the budget bar red until it is removed.
+ *
+ * One working spot: the player stands at the centre of a 4 m x 4 m clear patch, facing the oven
+ * 2.08 m ahead, with the ingredients shelf 2.0 m to the left and the packaging stack 2.0 m to the
+ * right on the counter. The station reach is 2.2 m and only the station being faced opens, so a
+ * station is reached by turning towards it (no walking needed). The guide lists all six choices
+ * with prices: always visible on wide screens, a bottom sheet from the Choices button under 700 px.
+ * Selecting in the guide or in a station panel updates the same state (guide, readout, budget bar,
+ * station panel, prompt); both stay in step.
+ *
  * three.js is pinned to 0.187.0 through the import map in lab/index.html — the same pin and the same
  * loaf.png poster fallback as the lesson's configurator in site/views/added-value-3d.js. If the
  * module, the .glb or WebGL fails, the canvas is swapped for the poster and the page keeps its
@@ -26,6 +35,7 @@
   const budgetBox = $('labBudget'), spentEl = $('labSpent'), leftLbl = $('labLeftLbl'), leftEl = $('labLeft');
   const budgetFill = $('labBudgetFill'), budgetMsg = $('labBudgetMsg');
   const cardBox = $('labCard'), stick = $('labStick'), knob = $('labStickKnob'), pill = $('labPill');
+  const guideBox = $('labGuide'), guideBtn = $('labGuideBtn');
 
   /* The lesson's own numbers (data/lessons.json 1.1): price £2.50, buyer's budget £1.00 per loaf for
      bought-in materials, target at least £1.20 of added value. Money in whole pence so the working is
@@ -53,17 +63,20 @@
     { id: 'energy', solid: 'oven', title: 'The oven', kicker: 'Syllabus 1.1 · Added value',
       prompt: 'The oven · energy £0.10 (not bought-in)' },
   ];
-  const GLB = '../site/models/bakery.glb?v=lab-7', POSTER = '../site/models/loaf.png?v=lab-1';
-  const ROOM = { hx: 6, hz: 4.5 }, R = 0.3, EYE = 1.6, SPEED = 2.2, REACH = 1.5;
-  /* Spawn: 1.5 m further into the room than the old start (z 4.13 vs 3.3), turned about 25 degrees
-     off the back wall (22 degree yaw, toward the shelf) and tipped down slightly so the first frame
-     has foreground depth: ingredients shelf on the left, oven glow on the right, counter in the
-     middle distance. Nothing important is behind the player at spawn. */
-  const SPAWN = { x: 2.45, z: 4.13, yaw: 22 * Math.PI / 180, pitch: -10 * Math.PI / 180 };
+  const GLB = '../site/models/bakery.glb?v=lab-8', POSTER = '../site/models/loaf.png?v=lab-1';
+  const ROOM = { hx: 6, hz: 4.5 }, R = 0.3, EYE = 1.6, SPEED = 2.2, REACH = 2.2, FACING = 0.5;
+  /* One working spot: spawn at the centre of the 4 m x 4 m clear patch (x,z in -2..2), facing -Z.
+     The shelf sits 2.00 m to the left, the packaging stack 2.02 m to the right (on the counter) and
+     the oven 2.08 m straight ahead, so every station is inside the 2.2 m reach from here and opens
+     by turning towards it. The slight downward pitch keeps the floor and the oven base in frame. */
+  const SPAWN = { x: 0, z: 0, yaw: 0, pitch: -10 * Math.PI / 180 };
   /* The price board face: one 512 px wide canvas, drawn once. One big line, "ALL LOAVES £2.50",
      larger than the shop name above it, so nothing in the room contradicts the £2.50 price. */
   const BOARD = { w: 512, h: 176, title: 'HEARTH & GRAIN', price: 'ALL LOAVES £2.50' };
   const isTouch = () => !!(window.matchMedia && (matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints || 0) > 0));
+  /* Under 700 px the guide is a bottom sheet opened from the Choices button; at 700 px and up it is
+     always visible in the corner. The same CSS breakpoint switches the readout to its bottom bar. */
+  const sheetMode = () => !!(window.matchMedia && matchMedia('(max-width: 699.98px)').matches);
   const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const money = p => '£' + (p / 100).toFixed(2);
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -162,10 +175,66 @@
     if (h > 0) stage.style.setProperty('--bar-h', h + 'px');
   }
 
+  /* ---------- the guide: every choice with its price, always in step with the station panels ---------- */
+  /* What picking (cat, id) would make bought-in in total: the choice itself, whatever is chosen in
+     the other group, and the wages decoy if it has been counted. Over £1.00 means the row is greyed
+     out in the guide and the station panel refuses it with the same arithmetic. */
+  function afford(cat, id) {
+    const otherCat = cat === 'ing' ? 'pack' : 'ing';
+    const total = costOf(cat, id) + (pick[otherCat] ? costOf(otherCat, pick[otherCat]) : 0) + (wages ? WAGES : 0);
+    return { total, ok: total <= BUDGET };
+  }
+  function whyNot(cat, id, total) {
+    const otherCat = cat === 'ing' ? 'pack' : 'ing';
+    const other = opt(otherCat, pick[otherCat]);
+    const bits = [];
+    if (other) bits.push(cap(other.name) + ' ' + money(other.cost));
+    if (wages) bits.push('wages ' + money(WAGES));
+    if (!bits.length) return money(total) + ' on its own is over the ' + money(BUDGET) + ' budget.';
+    return 'With ' + bits.join(' + ') + ': ' + money(total) + ', over the ' + money(BUDGET) + ' budget.';
+  }
+  function guideHTML() {
+    let h = `<div class="lab-sheet-head"><span>Choices</span><button type="button" class="lab-sheet-close" data-gclose>Close</button></div>
+      <p class="lab-guide-kicker">Choices</p>`;
+    for (const [cat, label] of [['ing', 'Ingredients'], ['pack', 'Packaging']]) {
+      h += `<div class="lab-guide-group" role="group" aria-label="${label}"><span class="lab-guide-head">${label}</span>`;
+      for (const it of OPTIONS[cat].items) {
+        const chosen = pick[cat] === it.id;
+        const a = afford(cat, it.id);
+        const off = !chosen && !a.ok;
+        h += `<button type="button" class="lab-g-row${chosen ? ' sel' : ''}${off ? ' off' : ''}" data-gpick="${cat}:${it.id}" aria-pressed="${chosen}"${off ? ' disabled' : ''}>`
+          + `<span class="lab-g-name">${cap(it.name)}${chosen ? ' <i aria-hidden="true">✓</i>' : ''}</span><b class="lab-g-cost">${money(it.cost)}</b>`
+          + (off ? `<span class="lab-g-why">${whyNot(cat, it.id, a.total)}</span>` : '')
+          + `</button>`;
+      }
+      h += `</div>`;
+    }
+    h += `<div class="lab-guide-oc"${fb.oc ? '' : ' hidden'}><span class="lab-oc-label">Opportunity cost · next best alternative forgone</span><p>${fb.oc || ''}</p></div>`;
+    return h;
+  }
+  function guide() { guideBox.innerHTML = guideHTML(); }
+
+  let sheetOpen = false;
+  function syncGuide() {
+    const phone = sheetMode();
+    if (!phone) sheetOpen = false;
+    guideBox.classList.toggle('open', sheetOpen);
+    guideBtn.setAttribute('aria-expanded', sheetOpen ? 'true' : 'false');
+    guideBtn.hidden = !phone || !!open || sheetOpen || hud.hidden || dead;
+  }
+  function openSheet() {
+    if (!sheetMode() || open) return;
+    sheetOpen = true; syncGuide();
+  }
+  function closeSheet() {
+    if (!sheetOpen) return;
+    sheetOpen = false; syncGuide();
+  }
+
   function renderAll() {
-    readout(); budgetBar();
+    readout(); budgetBar(); guide();
     if (open) cardBox.innerHTML = open === 'decision' ? decisionHTML() : stationHTML(open);
-    syncBar();
+    syncBar(); syncGuide();
   }
 
   /* ---------- the station panel ---------- */
@@ -232,7 +301,7 @@
   }
 
   function revealCard() {
-    cardBox.hidden = false; promptBox.hidden = true; stick.hidden = true; hidePill();
+    cardBox.hidden = false; promptBox.hidden = true; stick.hidden = true; hidePill(); closeSheet();
     if (document.pointerLockElement === canvas && document.exitPointerLock) document.exitPointerLock();
   }
 
@@ -261,6 +330,7 @@
   function closeCard() {
     open = null; fb = { refuse: '', oc: '' }; cardBox.hidden = true;
     if (isTouch()) stick.hidden = false; else showPill();   /* desktop: small pill, fades after 4 s */
+    syncGuide();
   }
   function showDecision() {
     open = 'decision';
@@ -284,6 +354,8 @@
   }
   function undo(cat) {
     pick[cat] = null; fb = { refuse: '', oc: '' };
+    /* undoing from the guide while the decision panel is open closes it: the pair is no longer complete */
+    if (open === 'decision') { open = null; cardBox.hidden = true; if (isTouch()) stick.hidden = false; else showPill(); }
     renderAll();
   }
   function setWages(on) {
@@ -326,6 +398,18 @@
     const wagesBtn = e.target.closest('[data-wages]');
     if (wagesBtn) setWages(wagesBtn.dataset.wages === 'add');
   });
+  /* the guide: a row picks that option (or undoes it if already chosen); greyed rows are disabled */
+  guideBox.addEventListener('click', e => {
+    if (e.target.closest('[data-gclose]')) { closeSheet(); return; }
+    const row = e.target.closest('[data-gpick]');
+    if (!row || row.disabled) return;
+    const [cat, id] = row.dataset.gpick.split(':');
+    if (pick[cat] === id) { undo(cat); return; }
+    const a = afford(cat, id);
+    if (!a.ok) return;
+    attempt(cat, id);
+  });
+  guideBtn.addEventListener('click', () => { if (sheetOpen) closeSheet(); else openSheet(); });
 
   /* ---------- three.js: imported only when the page starts ---------- */
   let THREE = null, renderer = null, scene = null, camera = null;
@@ -338,6 +422,7 @@
     dead = true; cancelAnimationFrame(raf);
     canvas.hidden = true; loadBox.hidden = true; enterBtn.hidden = true; stick.hidden = true;
     promptBox.hidden = true; hud.hidden = true; readBox.hidden = true; cardBox.hidden = true; hidePill();
+    sheetOpen = false; guideBox.hidden = true; guideBox.classList.remove('open'); guideBtn.hidden = true;
     poster.src = POSTER; poster.hidden = false;
   }
 
@@ -425,20 +510,24 @@
     }
     if (!colliders.length) throw new Error('bakery.glb has no colliders');
 
-    /* One warm key light inside the room (ceiling and walls do not cast, so the room stays lit),
-       one soft hemisphere fill, plus low warm point lights under the three pendant lamps. The oven
+    /* One warm key light (from the front left, casting shadows on desktop), a soft fill from the
+       front right so the shelf front (+X) and oven front (+Z) both read, one hemisphere fill, and
+       low warm point lights under the three pendant lamps that now hang over the counter. The oven
        mouth, pendant bulbs and window panes carry their own emissive glow in the model. */
     scene.add(new THREE.HemisphereLight(0xfff3e2, 0x6b4f35, 0.95));
     const key = new THREE.DirectionalLight(0xffd9ad, 2.2);
-    key.position.set(-4.2, 3.0, 3.6);
-    key.target.position.set(0.4, 0.6, -1.6); scene.add(key.target);
+    key.position.set(-3.6, 3.1, 3.4);
+    key.target.position.set(0.2, 0.7, -0.9); scene.add(key.target);
     if (!isTouch()) {
       key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
       key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
       const c = key.shadow.camera; c.left = -8; c.right = 8; c.top = 7; c.bottom = -7; c.near = 0.5; c.far = 18;
     }
     scene.add(key);
-    [[-1.5, 1.15], [0, 1.15], [1.5, 1.15]].forEach(([x, z]) => {
+    const fill = new THREE.DirectionalLight(0xffe4c4, 0.9);
+    fill.position.set(4.2, 2.6, 2.6);
+    fill.target.position.set(-0.8, 0.9, -0.4); scene.add(fill.target); scene.add(fill);
+    [[2.475, -0.25], [2.475, 1.25], [2.475, 2.75]].forEach(([x, z]) => {
       const p = new THREE.PointLight(0xffc98a, 2.6, 4.0, 2);
       p.position.set(x, 2.28, z); scene.add(p);
     });
@@ -503,7 +592,7 @@
       });
     }
 
-    loadBox.hidden = true; hud.hidden = false; readBox.hidden = false;
+    loadBox.hidden = true; hud.hidden = false; readBox.hidden = false; guideBox.hidden = false;
     renderAll();
     if (isTouch()) stick.hidden = false; else enterBtn.hidden = false;
     loop();
@@ -549,17 +638,38 @@
     camera.position.set(player.x, EYE + bob, player.z);
     camera.rotation.set(player.pitch, player.yaw, 0);
 
-    /* the nearest station whose solid is within 1.5 m of the player */
-    near = null; let best = REACH;
+    /* The station the player is facing within the 2.2 m reach: turning towards a station is enough
+       to bring up its prompt, no walking needed. Each station's nearest point on its box gives the
+       direction; the most directly faced station wins, and a station behind or beside the view is
+       ignored until the player turns towards it. */
+    near = null;
+    const fx = -Math.sin(player.yaw), fz = -Math.cos(player.yaw);
+    let best = -Infinity;
     for (const s of STATIONS) {
       const b = stationBoxes[s.solid]; if (!b) continue;
       const d = boxDist(b, player.x, player.z);
-      if (d <= best) { best = d; near = s; }
+      if (d > REACH) continue;
+      const px = cl(player.x, b.minX, b.maxX), pz = cl(player.z, b.minZ, b.maxZ);
+      let dx = px - player.x, dz = pz - player.z;
+      const m = Math.hypot(dx, dz);
+      if (m < 1e-6) { dx = fx; dz = fz; } else { dx /= m; dz /= m; }
+      const dot = fx * dx + fz * dz;
+      if (dot < FACING) continue;
+      const score = dot * 2 - d * 0.25;
+      if (score > best) { best = score; near = s; }
     }
     if (near && !open) {
       promptBox.hidden = false;
-      promptBtn.textContent = (isTouch() ? '' : 'E · ') + near.prompt + (isTouch() ? ' — tap' : '');
+      promptBtn.textContent = (isTouch() ? '' : 'E · ') + promptText(near) + (isTouch() ? ' — tap' : '');
     } else promptBox.hidden = true;
+  }
+
+  /* The prompt in the room reflects the choice made for that station, whether it came from the
+     station panel or from the guide. */
+  function promptText(s) {
+    if (s.id === 'ingredients') { const o = opt('ing', pick.ing); if (o) return `Ingredients shelf · ${cap(o.name)} ${money(o.cost)} chosen ✓`; }
+    if (s.id === 'packaging') { const o = opt('pack', pick.pack); if (o) return `Packaging stack · ${cap(o.name)} ${money(o.cost)} chosen ✓`; }
+    return s.prompt;
   }
 
   function loop() {
@@ -584,7 +694,7 @@
     const k = e.key.toLowerCase();
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
     if (k === 'e') { if (open) closeCard(); else if (near) openCard(near); return; }
-    if (k === 'escape') { if (open) closeCard(); else if (document.pointerLockElement === canvas && document.exitPointerLock) document.exitPointerLock(); return; }
+    if (k === 'escape') { if (sheetOpen) { closeSheet(); return; } if (open) closeCard(); else if (document.pointerLockElement === canvas && document.exitPointerLock) document.exitPointerLock(); return; }
     keys[k] = true;
   });
   addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
@@ -648,11 +758,26 @@
     get spawn() { return { x: SPAWN.x, z: SPAWN.z, yaw: +SPAWN.yaw.toFixed(3), pitch: +SPAWN.pitch.toFixed(3) }; },
     get board() { return { width: BOARD.w, height: BOARD.h, price: BOARD.price, title: BOARD.title }; },
     get pill() { return { hidden: pill.hidden, fade: pill.classList.contains('fade'), text: pill.innerText.trim(), opacity: pill.hidden ? 0 : +getComputedStyle(pill).opacity }; },
+    get guide() {
+      const rows = [...guideBox.querySelectorAll('.lab-g-row')].map(b => ({ pick: b.dataset.gpick, chosen: b.classList.contains('sel'), off: b.classList.contains('off'), disabled: b.disabled, name: b.querySelector('.lab-g-name').innerText.trim(), cost: b.querySelector('.lab-g-cost').innerText.trim(), why: b.querySelector('.lab-g-why') ? b.querySelector('.lab-g-why').innerText.trim() : '' }));
+      const ocEl = guideBox.querySelector('.lab-guide-oc p');
+      return { hidden: guideBox.hidden, open: guideBox.classList.contains('open'), sheetMode: sheetMode(), rows, oc: ocEl ? ocEl.innerText.trim() : '', text: guideBox.innerText.replace(/\n+/g, ' | ') };
+    },
+    get guideBtn() { const b = guideBtn.getBoundingClientRect(); return { hidden: guideBtn.hidden, text: guideBtn.innerText.trim(), expanded: guideBtn.getAttribute('aria-expanded'), x: Math.round(b.left), y: Math.round(b.top), w: Math.round(b.width), h: Math.round(b.height), right: Math.round(b.right), bottom: Math.round(b.bottom) }; },
+    get prompt() { return promptBox.hidden ? '' : promptBtn.innerText.trim(); },
+    get reach() { return REACH; },
+    get facing() { return FACING; },
+    get sheet() { return sheetOpen; },
     get touch() { return isTouch(); },
     get shadows() { return renderer ? renderer.shadowMap.enabled : null; },
     get pixelRatio() { return renderer ? renderer.getPixelRatio() : null; },
     get state() { return { ing: pick.ing, pack: pick.pack, wages: wages, spent: spent(), open: this.open, card: cardBox.hidden ? '' : cardBox.innerText }; },
   };
+
+  if (window.matchMedia) {
+    const mq = matchMedia('(max-width: 699.98px)');
+    if (mq.addEventListener) mq.addEventListener('change', () => { syncGuide(); });
+  }
 
   start();
 })();
