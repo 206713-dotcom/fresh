@@ -93,3 +93,15 @@
 #paper-mock-app textarea { width:100%; }
 #paper-mock-app [data-clock], #paper-mock-app output { display:block; margin-block:.45rem; }
 #paper-mock-app [hidden] { display:none !important; }
+
+
+.language-ai-panel { margin-top: 1.25rem; }
+.language-ai-panel [data-language-ai-result],
+.language-ai-panel [data-language-ai-answer] { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--line, #c8d3cc); }
+.language-ai-answer-text { white-space: pre-wrap; line-height: 1.65; }
+.past-paper-downloads { margin-block: 1rem; }
+.past-paper-downloads ul { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; padding-left: 1.2rem; }
+.past-paper-model { display: grid; gap: .75rem; margin-top: 1.5rem; }
+.past-paper-model label { display: grid; gap: .35rem; }
+.past-paper-model textarea { width: 100%; max-width: 100%; }
+.past-paper-model pre { white-space: pre-wrap; font: inherit; line-height: 1.6; }

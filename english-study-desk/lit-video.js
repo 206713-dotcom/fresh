@@ -608,8 +608,25 @@ const LitVideo = (() => {
       side.querySelector(".vl-story").addEventListener("click", e => { e.target.closest(".vl-filmnote").remove(); story(); });
     } else current = player(box, v);
     const btns = [...document.querySelectorAll("#page .vl-side [data-ch]")];
-    btns.forEach(b => b.addEventListener("click", () => { if (side.classList.contains("is-film")) return; current.seek(v.chapters[+b.dataset.ch].t0); box.scrollIntoView({behavior: "smooth", block: "start"}); }));
-    box.addEventListener("vl-chapter", e => btns.forEach((b, k) => b.classList.toggle("is-on", k === e.detail)));
+    const sideText = side.querySelector("[data-side-text]");
+    const updateSideText = k => {
+      const chapter = v.chapters[k];
+      if (!chapter || !sideText) return;
+      sideText.querySelector("b").textContent = chapter.t;
+      sideText.querySelector("p").textContent = chapter.sub || "This part develops the ideas and examples in the video.";
+    };
+    updateSideText(0);
+    btns.forEach(b => b.addEventListener("click", () => {
+      const k = +b.dataset.ch;
+      if (side.classList.contains("is-film")) side.querySelector(".vl-story")?.click();
+      current.seek(v.chapters[k].t0);
+      updateSideText(k);
+      box.scrollIntoView({behavior: "smooth", block: "start"});
+    }));
+    box.addEventListener("vl-chapter", e => {
+      btns.forEach((b, k) => b.classList.toggle("is-on", k === e.detail));
+      updateSideText(e.detail);
+    });
     const doneB = document.querySelector("#page [data-done]");
     const paint = () => { const done = setTextPathStore.read(id).done[v.key]; doneB.className = (done ? "secondary" : "primary") + " vl-done"; doneB.textContent = done ? "Done ✓" : "Mark " + unitName(id) + " done"; };
     doneB.onclick = () => { setTextPathStore.update(id, st => { if (st.done[v.key]) delete st.done[v.key]; else st.done[v.key] = Date.now(); }); paint(); };

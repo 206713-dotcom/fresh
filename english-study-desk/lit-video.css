@@ -122,3 +122,25 @@ body[data-edition="literature"] #page .vl-path-intro { margin-top: 0; }
 body[data-edition="literature"] #page .vl-side.is-film h4, body[data-edition="literature"] #page .vl-side.is-film ol { display: none; }
 body[data-edition="literature"] #page .vl-filmnote { margin: 0 0 12px; font: 400 15px/1.45 var(--gallery-display, "Jost", sans-serif); color: var(--gallery-ink); }
 body[data-edition="literature"] #page .vl-story { display: inline; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; font: inherit; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+
+/* Chapter descriptions make the literature video sidebar useful before and during playback. */
+body[data-edition="literature"] #page .vl-side-text {
+  margin: 12px 0 14px;
+  padding: 12px 12px 10px;
+  border: 1px solid var(--vl-line);
+  border-radius: 12px;
+  background: rgba(255,255,255,.045);
+}
+body[data-edition="literature"] #page .vl-side-text b {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--gallery-accent);
+  font: 600 .82rem/1.35 var(--gallery-display, "Jost", sans-serif);
+}
+body[data-edition="literature"] #page .vl-side-text p {
+  margin: 0;
+  color: var(--gallery-ink);
+  font-size: .88rem;
+  line-height: 1.45;
+}
