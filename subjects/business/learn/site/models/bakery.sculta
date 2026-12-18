@@ -133,13 +133,18 @@ prop_basket_2 = gcyl(-4.35, 1.265, -4.2, 0.20, 0.24) | mat("basket", (0.58, 0.40
 prop_loaf_shelf_1 = gloaf(-3.95, 1.27, -4.2, 0.12) | mat("bread", (0.62, 0.40, 0.18), roughness=0.85);
 prop_loaf_shelf_2 = gloaf(-3.60, 1.27, -4.2, 0.12) | mat("bread", (0.62, 0.40, 0.18), roughness=0.85);
 prop_loaf_shelf_3 = gloaf(-3.25, 1.27, -4.2, 0.12) | mat("bread", (0.62, 0.40, 0.18), roughness=0.85);
-prop_tin_1 = gcyl(-2.85, 1.265, -4.2, 0.10, 0.24) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_tin_1 = gcyl(-2.72, 2.165, -4.2, 0.10, 0.24) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
 
 # fourth shelf: tins and printed boxes
 prop_tin_2 = gcyl(-4.4, 1.765, -4.2, 0.11, 0.24) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
 prop_tin_3 = gcyl(-4.05, 1.765, -4.2, 0.11, 0.24) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
 prop_box_1 = gbox(-3.55, 1.785, -4.2, 0.40, 0.28, 0.28) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
 prop_box_2 = gbox(-3.05, 1.765, -4.2, 0.36, 0.24, 0.26) | mat("lime", (0.72, 0.84, 0.50), roughness=0.8);
+
+# wages card on the shelf next to the ingredients (the decoy: £0.55, not a bought-in material)
+prop_wages_card = gbox(-2.68, 1.315, -4.16, 0.32, 0.34, 0.03) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
+prop_wages_card_1 = gtext("WAGES", -2.68, 1.355, -4.14, 0.05, 0.015) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
+prop_wages_card_2 = gtext("0.55", -2.68, 1.265, -4.14, 0.06, 0.015) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
 
 # top shelf: basket and a lime plant
 prop_basket_top = gcyl(-4.2, 2.155, -4.2, 0.22, 0.22) | mat("basket", (0.58, 0.40, 0.22), roughness=0.85);

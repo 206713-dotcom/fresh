@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob: https://gc.zgo.at; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' blob: https://junyi-chai.github.io; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="EcBiz Business 3D lab: walk the Hearth & Grain bakery and see where a £2.50 loaf's added value comes from.">
+<meta name="description" content="EcBiz Business 3D lab: walk the Hearth &amp; Grain bakery and spend £1.00 per loaf on bought-in materials to earn at least £1.20 of added value.">
 <title>3D lab · EcBiz Business</title>
 <link rel="icon" href="../../../../fresh.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f3f2ef">
@@ -27,11 +27,15 @@
   --lab-bg: #f3f2ef; --lab-panel: #fffefa; --lab-ink: #142a23; --lab-ink2: #3f5a50;
   --lab-line: rgba(20, 42, 35, .16); --lab-green: #2f7a55; --lab-lime: #cfe2b0;
   --lab-oak: #8a5a33; --lab-card: #fffefa;
+  --lab-red: #b3261e; --lab-red-bg: rgba(179, 38, 30, .09); --lab-red-panel: #fdf1ef;
+  --lab-amber: #8a5a12; --lab-amber-bg: rgba(138, 90, 18, .09);
 }
 html.dark {
   --lab-bg: #16211c; --lab-panel: #1b2822; --lab-ink: #e8f0eb; --lab-ink2: #b8c9c0;
   --lab-line: rgba(232, 240, 235, .18); --lab-green: #6fc394; --lab-lime: #2f4a3c;
   --lab-oak: #a97a4d; --lab-card: #16211c;
+  --lab-red: #ff9a8d; --lab-red-bg: rgba(255, 154, 141, .12); --lab-red-panel: #2c1b18;
+  --lab-amber: #e8c27a; --lab-amber-bg: rgba(232, 194, 122, .10);
 }
 html, body { margin: 0; padding: 0; overscroll-behavior: none; }
 body { background: var(--lab-bg); color: var(--lab-ink); font: 400 15px/1.55 Jost, system-ui, sans-serif; }
@@ -43,7 +47,7 @@ body { background: var(--lab-bg); color: var(--lab-ink); font: 400 15px/1.55 Jos
 html.dark .lab-stage { background: #0d1613; }
 .lab-stage { touch-action: none; -webkit-user-select: none; user-select: none; }
 .lab-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
-.lab-stage canvas[hidden], .lab-poster[hidden], .lab-load[hidden], .lab-enter[hidden], .lab-read[hidden], .lab-prompt[hidden], .lab-card[hidden], .lab-stick[hidden] { display: none; }
+.lab-stage canvas[hidden], .lab-poster[hidden], .lab-load[hidden], .lab-enter[hidden], .lab-hud[hidden], .lab-read[hidden], .lab-prompt[hidden], .lab-card[hidden], .lab-stick[hidden], .lab-budget-msg[hidden] { display: none; }
 .lab-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .lab-vig { position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 52%, rgba(18, 12, 6, .42) 100%); }
@@ -55,28 +59,95 @@ html.dark .lab-stage { background: #0d1613; }
   border: 1px solid rgba(243, 233, 216, .5); border-radius: 14px; padding: 14px 22px; cursor: pointer;
   background: rgba(20, 14, 8, .62); color: #f3e9d8; font: 500 17px Jost, system-ui, sans-serif; }
 .lab-enter span { font-size: 12.5px; font-weight: 400; color: rgba(243, 233, 216, .82); }
-.lab-read { position: absolute; z-index: 3; top: 12px; left: 12px; display: grid; gap: 3px; min-width: 190px;
+.lab-hud { position: absolute; z-index: 3; top: 10px; left: 10px; right: 10px; display: flex; flex-direction: column; gap: 8px;
+  align-items: flex-start; pointer-events: none; }
+.lab-hud > * { pointer-events: auto; }
+.lab-budget { align-self: stretch; background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 12px;
+  padding: 8px 12px; color: var(--lab-ink2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.lab-budget-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
+.lab-budget-row b { color: var(--lab-ink); font-weight: 500; }
+.lab-budget-label b { color: var(--lab-green); }
+.lab-budget-track { display: block; height: 6px; margin-top: 6px; border-radius: 999px; background: var(--lab-line); overflow: hidden; }
+.lab-budget-track i { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--lab-green); transition: width .18s; }
+.lab-budget.over { border-color: var(--lab-red); background: var(--lab-red-panel); color: var(--lab-red); }
+.lab-budget.over .lab-budget-row b, .lab-budget.over .lab-budget-label b { color: var(--lab-red); }
+.lab-budget.over .lab-budget-track i { background: var(--lab-red); }
+.lab-budget-msg { margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--lab-red); }
+.lab-budget-msg button { margin-left: 4px; border: 1px solid var(--lab-red); border-radius: 999px; background: none; color: var(--lab-red);
+  padding: 2px 10px; cursor: pointer; font: 500 12px Jost, system-ui, sans-serif; white-space: nowrap; }
+.lab-read { display: grid; gap: 3px; min-width: 190px; max-width: 220px;
   background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 12px; padding: 10px 12px;
   font-size: 13px; color: var(--lab-ink2); font-variant-numeric: tabular-nums; }
 .lab-r-row { display: flex; justify-content: space-between; gap: 14px; }
 .lab-r-row b { font-weight: 500; color: var(--lab-ink); }
 .lab-r-big b { font-size: 19px; font-weight: 500; color: var(--lab-green); }
+.lab-r-bad b { color: var(--lab-red); }
 .lab-r-ticks { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; padding-top: 6px; border-top: 1px dashed var(--lab-line); font-size: 12px; }
 .lab-r-ticks .on { color: var(--lab-green); font-weight: 500; }
+.lab-r-ticks .bad { color: var(--lab-red); font-weight: 500; }
 .lab-prompt { position: absolute; z-index: 4; left: 50%; bottom: 18px; transform: translateX(-50%); }
 .lab-prompt button { border: 1px solid rgba(243, 233, 216, .5); border-radius: 999px; padding: 9px 18px; cursor: pointer;
   background: rgba(20, 14, 8, .68); color: #f3e9d8; font: 500 14px Jost, system-ui, sans-serif; }
-.lab-card { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(400px, calc(100% - 32px));
-  background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 14px; padding: 16px 18px;
-  color: var(--lab-ink2); font-size: 14px; }
+.lab-card { position: absolute; z-index: 5; left: 50%; top: calc(var(--bar-h, 60px) + 20px); transform: translateX(-50%); box-sizing: border-box;
+  width: min(430px, calc(100% - 24px)); max-height: calc(100% - var(--bar-h, 60px) - 30px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 14px; padding: 14px 16px;
+  color: var(--lab-ink2); font-size: 14px; box-shadow: 0 10px 30px rgba(10, 8, 4, .22); }
 .lab-card-kicker { margin: 0 0 2px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lab-green); font-weight: 500; }
 .lab-card h2 { margin: 0 0 4px; font: 500 18px Jost, system-ui, sans-serif; color: var(--lab-ink); }
 .lab-card-cost { margin: 0 0 8px; font-size: 22px; font-weight: 500; color: var(--lab-green); font-variant-numeric: tabular-nums; }
-.lab-card p { margin: 0 0 8px; }
+.lab-card p { margin: 0 0 7px; }
+.lab-card-lead { font-size: 13px; color: var(--lab-ink2); }
+.lab-card-lead b { color: var(--lab-ink); font-weight: 500; }
 .lab-card-sentence { padding: 8px 10px; border-left: 3px solid var(--lab-green); border-radius: 6px; background: rgba(47, 122, 85, .08); color: var(--lab-ink); }
 html.dark .lab-card-sentence { background: rgba(111, 195, 148, .1); }
-.lab-card .lab-close { margin-top: 4px; border: 1px solid var(--lab-line); border-radius: 999px; background: none;
-  color: var(--lab-ink); padding: 7px 16px; cursor: pointer; font: 500 13.5px Jost, system-ui, sans-serif; }
+.lab-choices { display: grid; gap: 5px; margin: 0 0 7px; }
+.lab-choice { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%;
+  border: 1px solid var(--lab-line); border-radius: 10px; padding: 9px 12px; background: none; color: var(--lab-ink);
+  cursor: pointer; font: 500 14px Jost, system-ui, sans-serif; text-align: left; }
+.lab-choice b { font-weight: 500; color: var(--lab-green); font-variant-numeric: tabular-nums; }
+.lab-choice:hover { border-color: var(--lab-green); }
+.lab-choice.sel { border-color: var(--lab-green); background: rgba(47, 122, 85, .10); }
+html.dark .lab-choice.sel { background: rgba(111, 195, 148, .14); }
+.lab-undo { display: inline-block; margin: 0 0 8px; border: none; background: none; padding: 0; color: var(--lab-green);
+  cursor: pointer; font: 500 12.5px Jost, system-ui, sans-serif; text-decoration: underline; }
+.lab-refuse { padding: 8px 10px; border-radius: 8px; border-left: 3px solid var(--lab-red); background: var(--lab-red-bg);
+  color: var(--lab-red); font-weight: 500; font-size: 13px; line-height: 1.4; }
+.lab-oc { margin: 0 0 7px; padding: 7px 10px; border-radius: 8px; border-left: 3px solid var(--lab-oak); background: var(--lab-amber-bg);
+  color: var(--lab-ink); font-size: 13px; line-height: 1.4; }
+.lab-oc-label { display: block; margin-bottom: 3px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--lab-amber); font-weight: 500; }
+.lab-oc-label .lab-oc-short { display: none; }
+.lab-oc p { margin: 0; }
+.lab-decoy { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 7px; padding: 7px 10px;
+  border: 1px dashed var(--lab-line); border-radius: 10px; }
+.lab-decoy.counted { border-color: var(--lab-red); background: var(--lab-red-bg); }
+.lab-decoy-title { display: block; font-size: 13px; font-weight: 500; color: var(--lab-ink); }
+.lab-decoy-sub { display: block; font-size: 12px; color: var(--lab-ink2); }
+.lab-decoy-btn { border: 1px solid var(--lab-line); border-radius: 999px; background: none; color: var(--lab-ink); padding: 5px 12px;
+  cursor: pointer; font: 500 12.5px Jost, system-ui, sans-serif; white-space: nowrap; }
+.lab-decoy.counted .lab-decoy-btn { border-color: var(--lab-red); color: var(--lab-red); }
+.lab-wages-note { margin: 0 0 7px; padding: 7px 10px; border-radius: 8px; border-left: 3px solid var(--lab-red); background: var(--lab-red-bg);
+  color: var(--lab-red); font-size: 12.5px; line-height: 1.4; }
+.lab-working { display: grid; gap: 4px; margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--lab-line); border-radius: 10px;
+  background: rgba(47, 122, 85, .05); font-size: 13px; font-variant-numeric: tabular-nums; }
+html.dark .lab-working { background: rgba(111, 195, 148, .06); }
+.lab-w-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.lab-w-row b { font-weight: 500; color: var(--lab-ink); white-space: nowrap; }
+.lab-w-total { padding-top: 4px; border-top: 1px dashed var(--lab-line); }
+.lab-w-big b { font-size: 18px; color: var(--lab-green); }
+.lab-w-pass b { color: var(--lab-green); }
+.lab-w-fail b { color: var(--lab-red); }
+.lab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px; }
+.lab-reset { border: 1px solid var(--lab-green); border-radius: 999px; background: var(--lab-green); color: #fff; padding: 8px 18px;
+  cursor: pointer; font: 500 13.5px Jost, system-ui, sans-serif; }
+html.dark .lab-reset { color: #10201a; }
+.lab-decision-back { color: var(--lab-green); font-weight: 500; font-size: 13.5px; text-decoration: none; }
+.lab-decision-back:hover { text-decoration: underline; }
+.lab-see { margin: 0 0 8px; border: 1px solid var(--lab-green); border-radius: 999px; background: none; color: var(--lab-green);
+  padding: 7px 14px; cursor: pointer; font: 500 13px Jost, system-ui, sans-serif; }
+.lab-card .lab-close { margin-top: 2px; border: 1px solid var(--lab-line); border-radius: 999px; background: none;
+  color: var(--lab-ink); padding: 6px 15px; cursor: pointer; font: 500 13.5px Jost, system-ui, sans-serif; }
+.lab-card .lab-close-quiet { display: block; margin: 8px 0 0; border: none; background: none; padding: 0; color: var(--lab-ink2);
+  font-weight: 400; font-size: 12.5px; text-decoration: underline; }
 .lab-stick { position: absolute; z-index: 2; left: 18px; bottom: 18px; width: 112px; height: 112px; border-radius: 50%;
   border: 1px solid rgba(243, 233, 216, .4); background: rgba(20, 14, 8, .35); touch-action: none; }
 .lab-stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
@@ -88,7 +159,24 @@ html.dark .lab-card-sentence { background: rgba(111, 195, 148, .1); }
 @media (max-width: 640px) {
   .lab-head h1 { font-size: 24px; }
   .lab-stage { height: min(64vh, 520px); }
-  .lab-read { min-width: 160px; font-size: 12px; padding: 8px 10px; }
+  .lab-hud { top: 8px; left: 8px; right: 8px; gap: 6px; }
+  .lab-budget { padding: 7px 10px; font-size: 12px; }
+  .lab-budget-row { gap: 2px 10px; }
+  .lab-read { min-width: 0; max-width: 196px; font-size: 11.5px; line-height: 1.35; gap: 2px; padding: 7px 9px; }
+  .lab-r-big b { font-size: 17px; }
+  .lab-r-ticks { font-size: 11px; gap: 2px 6px; margin-top: 3px; padding-top: 4px; }
+  .lab-card { left: 8px; right: 8px; width: auto; transform: none; top: calc(var(--bar-h, 56px) + 18px);
+    max-height: calc(100% - var(--bar-h, 56px) - 26px); padding: 12px 13px; font-size: 13px; }
+  .lab-card h2 { font-size: 17px; }
+  .lab-card-lead { display: none; }
+  .lab-choice { padding: 7px 11px; }
+  .lab-choices { margin-bottom: 6px; }
+  .lab-undo { margin-bottom: 6px; }
+  .lab-refuse, .lab-oc, .lab-wages-note { padding: 7px 9px; margin-bottom: 6px; font-size: 12.5px; line-height: 1.38; }
+  .lab-decoy { padding: 6px 9px; margin-bottom: 6px; }
+  .lab-card .lab-close { padding: 6px 14px; }
+  .lab-oc-label .lab-oc-long { display: none; }
+  .lab-oc-label .lab-oc-short { display: inline; }
   .lab-prompt { left: auto; right: 12px; bottom: 22px; transform: none; max-width: calc(100% - 160px); }
   .lab-prompt button { white-space: normal; line-height: 1.3; text-align: left; }
 }
@@ -103,25 +191,36 @@ html.dark .lab-card-sentence { background: rgba(111, 195, 148, .1); }
 <main class="lab-main">
   <header class="lab-head">
     <h1>3D lab</h1>
-    <p>Walk around the bakery. Everything you can see costs money.</p>
+    <p>Walk the Hearth &amp; Grain bakery. You have £1.00 per loaf for bought-in materials — spend it to earn at least £1.20 of added value on a £2.50 loaf.</p>
   </header>
 
   <div class="lab-stage" id="labStage">
-    <canvas id="labCanvas" aria-label="A walkable 3D bakery. Move with W A S D or the arrow keys, look with the mouse, and visit the three stations to see what a loaf costs." role="img"></canvas>
+    <canvas id="labCanvas" aria-label="A walkable 3D bakery. Move with W A S D or the arrow keys, look with the mouse, and visit the three stations to choose ingredients and packaging within a £1.00 budget." role="img"></canvas>
     <img id="labPoster" class="lab-poster" alt="A seeded loaf on a wooden board with a paper bag, a printed box and a gift tin." hidden>
     <div class="lab-vig" aria-hidden="true"></div>
     <div class="lab-load" id="labLoad"><span class="lab-bar"><i id="labBarI"></i></span><span id="labLoadTxt">Opening the bakery…</span></div>
     <button type="button" class="lab-enter" id="labEnter" hidden>Click to walk in<span>WASD or arrows to move · mouse to look · Esc to release</span></button>
-    <div class="lab-read" id="labRead" hidden aria-live="polite"></div>
+    <div class="lab-hud" id="labHud" hidden>
+      <div class="lab-budget" id="labBudget">
+        <div class="lab-budget-row">
+          <span class="lab-budget-label">Budget <b>£1.00</b></span>
+          <span>Spent <b id="labSpent">£0.00</b></span>
+          <span><span id="labLeftLbl">Left</span> <b id="labLeft">£1.00</b></span>
+        </div>
+        <span class="lab-budget-track" aria-hidden="true"><i id="labBudgetFill"></i></span>
+        <p class="lab-budget-msg" id="labBudgetMsg" role="alert" hidden></p>
+      </div>
+      <div class="lab-read" id="labRead" aria-live="polite"></div>
+    </div>
     <div class="lab-prompt" id="labPrompt" hidden><button type="button" id="labPromptBtn"></button></div>
     <div class="lab-card" id="labCard" hidden></div>
     <div class="lab-stick" id="labStick" hidden aria-hidden="true"><i id="labStickKnob"></i></div>
   </div>
 
-  <p class="lab-note">Added value is the selling price minus the cost of bought-in materials and components. Exam tip: wages, rent, energy and advertising are never deducted when calculating added value — they are paid out of it, not taken off the price first.</p>
+  <p class="lab-note">Added value is the selling price minus the cost of bought-in materials and components. Opportunity cost is the value of the next best alternative forgone. Exam tip: wages, rent, energy and advertising are never deducted when calculating added value — they are paid out of it, not taken off the price first.</p>
   <p class="lab-back"><a href="../index.html#l1-1">← Back to lesson 1.1 · Business activity, added value &amp; economic sectors</a></p>
 </main>
 
-<script defer src="lab.js?v=lab-8"></script>
+<script defer src="lab.js?v=lab-9"></script>
 </body>
 </html>
