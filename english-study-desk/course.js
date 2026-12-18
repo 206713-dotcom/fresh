@@ -129,7 +129,7 @@ const LitCourse = (() => {
     if (d.quotes?.length) sec("Key quotations", `<div class="lc-tablewrap"><table class="lc-table lc-qt"><thead><tr><th>Quotation</th><th>${t.set ? "Method" : "Where"}</th><th>${t.set ? "Effect" : "What it shows"}</th></tr></thead><tbody>${d.quotes.map(([a, b, c]) => `<tr><td class="lc-th"><q>${esc(a)}</q></td><td>${inl(b)}</td><td>${inl(c)}</td></tr>`).join("")}</tbody></table></div>`);
     if (d.mistakes?.length) sec("Watch out", `<ul class="lc-wo">${d.mistakes.map(([a, b]) => `<li><p class="lc-weak"><span>Weak</span>${inl(a)}</p><p class="lc-better"><span>Better</span>${inl(b)}</p></li>`).join("")}</ul>`);
     if (d.marks?.length) sec("What earns the marks", `<p>What examiners reward in 0475 answers on this, and what it looks like on the page.</p><button type="button" class="lc-btn ghost small" data-mstest aria-pressed="false">Test yourself: hide the right-hand side</button><dl class="lc-ms">${d.marks.map(([a, b]) => `<div><dt>${inl(a)}</dt><dd>${inl(b)}</dd></div>`).join("")}</dl>`);
-    if (d.exam) sec("Exam-style question", examHtml(l, d.exam, s));
+    if (d.exam) sec("Exam-style question", examHtml(l, d.exam, s, t));
     if (d.check?.length) sec("Check yourself", checkHtml(l, d.check, s));
     if (d.cards?.length) sec("Flashcards", `<p>${d.cards.length} cards from this lesson. Say the answer before you flip.</p><div class="lc-minicards">${d.cards.slice(0, 4).map(([f, b]) => `<button type="button" class="lc-mini" data-flip><span>${inl(f)}</span><span hidden>${inl(b)}</span></button>`).join("")}</div><a class="lc-btn" href="#cards/${t.id}">Study all Topic ${t.n} cards →</a>`);
     const read = Math.max(3, Math.round((words(d.first) + (d.sections || []).reduce((n, x) => n + (x.lines ? x.lines.reduce((m, y) => m + words(y.meaning) + words(y.cue), 0) : x.b.reduce((m, b) => m + words(textOf(b)), 0)), 0)) / 200));
@@ -151,10 +151,25 @@ const LitCourse = (() => {
       <aside class="lc-rail lc-toc" aria-label="In this lesson"><div class="lc-railbox"><h4>In this lesson</h4>${names.map((n, i) => `<a href="#l/${l.id}" data-sec="${i + 1}">${i + 1}. ${esc(n)}</a>`).join("")}</div></aside></div>`;
   }
 
-  function examHtml(l, e, s) {
+  function textAccessHtml(l, t) {
+    if (!t.text) return "";
+    if (t.text === "midsummer") {
+      return '<div class="lc-source-access"><h3>Open the original play</h3><p><a href="https://www.folger.edu/explore/shakespeares-works/a-midsummer-nights-dream/read/" target="_blank" rel="noopener">Read the complete play at the Folger Shakespeare Library</a>. Find the scene that best supports your answer to this question.</p></div>';
+    }
+    if (t.text === "hullabaloo") {
+      const excerptId = "lit-source-passage:" + l.id;
+      let saved = "";
+      try { saved = localStorage.getItem(excerptId) || ""; } catch {}
+      const focus = l.topic === "hbc" && l.k ? "Chapter " + l.k : l.name;
+      return '<div class="lc-source-access"><h3>Use the original novel</h3><p>Keep your copy open at ' + esc(focus || "the relevant section") + '. Use the question focus to find a moment that supports your interpretation. <a href="https://groveatlantic.com/book/hullabaloo-in-the-guava-orchard/" target="_blank" rel="noopener">Publisher book page</a> · <a href="https://books.google.com/books?id=6OLkzAEACAAJ" target="_blank" rel="noopener">Google Books preview / availability</a>.</p><label>Paste a short passage from your copy<textarea class="lc-write" rows="4" maxlength="4000" data-source-passage="' + esc(l.id) + '" aria-label="Passage from your copy">' + esc(saved) + '</textarea></label><p class="lc-small" data-source-status aria-live="polite">This passage is saved only on this device.</p></div>';
+    }
+    return "";
+  }
+
+  function examHtml(l, e, s, t) {
     const draft = s.draft[l.id] || "";
     return `<div class="lc-exam">
-      <p class="lc-exam-q">${e.ref ? `<span class="lc-ref">${esc(e.ref)}</span>` : ""}${inl(e.q)}<b class="lc-mk">[25]</b></p>
+      <p class="lc-exam-q">${e.ref ? `<span class="lc-ref">${esc(e.ref)}</span>` : ""}${inl(e.q)}<b class="lc-mk">[25]</b></p>${textAccessHtml(l, t)}
       <p class="lc-hint">About 45 minutes in the exam. Plan for five minutes, then write. Your draft saves on this device.</p>
       <textarea class="lc-write" rows="9" placeholder="Write your answer here…" aria-label="Your answer">${esc(draft)}</textarea>
       <p class="lc-wc" aria-live="polite">${words(draft)} words</p>
@@ -215,6 +230,19 @@ const LitCourse = (() => {
     if (ta) {
       let tm = 0;
       ta.addEventListener("input", () => { $(".lc-wc", root).textContent = words(ta.value) + " words"; clearTimeout(tm); tm = setTimeout(() => put(s => { if (ta.value.trim()) s.draft[l.id] = ta.value; else delete s.draft[l.id]; }), 400); });
+      root.addEventListener("input", e => {
+        const field = e.target.closest("[data-source-passage]");
+        if (!field) return;
+        const status = field.closest(".lc-source-access").querySelector("[data-source-status]");
+        try {
+          const key = "lit-source-passage:" + field.dataset.sourcePassage;
+          if (field.value.trim()) localStorage.setItem(key, field.value);
+          else localStorage.removeItem(key);
+          if (status) status.textContent = "Passage saved only on this device.";
+        } catch {
+          if (status) status.textContent = "Passage remains available until you leave this page.";
+        }
+      });
       root.addEventListener("change", e => {
         if (!e.target.matches("[data-ao]")) return;
         const n = $$("[data-ao]:checked", root).length, w = words(ta.value);
