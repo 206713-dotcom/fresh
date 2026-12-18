@@ -1,19 +1,23 @@
 /* EcBiz Business — the 3D lab: a walkable bakery room for lesson 1.1, as a decision exercise.
  *
  * A teaching tool, not a game: no score, no timer, no XP, no collectibles, nothing to win. The room
- * (site/models/bakery.glb) is the hook; the job is to spend £1.00 per loaf on bought-in materials
- * to build a £2.50 loaf that earns at least £1.20 of added value. Only Plain (£0.80) plus the paper
- * bag (£0.20) fits the budget, so every other choice is refused and names what it gave up (the next
- * best alternative forgone). The wages card on the shelf (£0.55) is a decoy: it is not a bought-in
- * material, and counting it turns the budget bar red until it is removed.
+ * (site/models/bakery.glb) is the hook; the job is to spend £1.25 per loaf on bought-in materials
+ * to build a £2.50 loaf that earns at least £1.20 of added value. Plain (£0.80) plus the paper bag
+ * (£0.20) and Sourdough (£1.05) plus the paper bag (£0.20) both fit and clear the target; Seeded
+ * (£0.95) plus the printed box (£0.35) is £1.30 and is refused with its reason, which is the
+ * trade-off the exercise wants. The wages card on the shelf (£0.55) is a decoy: it is not a
+ * bought-in material, and counting it turns the budget bar red until it is removed. Energy (£0.10)
+ * is a running cost: once the oven has been visited the working shows it as "Energy (not deducted)"
+ * and it never counts towards bought-in.
  *
- * One working spot: the player stands at the centre of a 4 m x 4 m clear patch, facing the oven
- * 2.08 m ahead, with the ingredients shelf 2.0 m to the left and the packaging stack 2.0 m to the
- * right on the counter. The station reach is 2.2 m and only the station being faced opens, so a
- * station is reached by turning towards it (no walking needed). The guide lists all six choices
- * with prices: always visible on wide screens, a bottom sheet from the Choices button under 700 px.
- * Selecting in the guide or in a station panel updates the same state (guide, readout, budget bar,
- * station panel, prompt); both stay in step.
+ * One working spot: the player stands at the centre of a 4 m x 4 m clear patch, turned 40 degrees
+ * left of the old straight-at-the-oven view: ingredients shelf and its wages card on the left, the
+ * counter and price board ahead, the oven glow at the right edge. The station reach is 2.2 m and
+ * only the station being faced opens, so a station is reached by turning towards it (no walking
+ * needed). The guide lists all six choices with prices: always visible on wide screens (docked left
+ * under the readout), a bottom sheet from the Choices button under 700 px. Selecting in the guide
+ * or in a station panel updates the same state (guide, readout, budget bar, station panel, prompt);
+ * both stay in step.
  *
  * three.js is pinned to 0.187.0 through the import map in lab/index.html — the same pin and the same
  * loaf.png poster fallback as the lesson's configurator in site/views/added-value-3d.js. If the
@@ -37,10 +41,10 @@
   const cardBox = $('labCard'), stick = $('labStick'), knob = $('labStickKnob'), pill = $('labPill');
   const guideBox = $('labGuide'), guideBtn = $('labGuideBtn');
 
-  /* The lesson's own numbers (data/lessons.json 1.1): price £2.50, buyer's budget £1.00 per loaf for
+  /* The lesson's own numbers (data/lessons.json 1.1): price £2.50, buyer's budget £1.25 per loaf for
      bought-in materials, target at least £1.20 of added value. Money in whole pence so the working is
      exact. Energy (£0.10) is a running cost, never bought in, so it is never deducted. */
-  const PRICE = 250, BUDGET = 100, TARGET = 120, WAGES = 55;
+  const PRICE = 250, BUDGET = 125, TARGET = 120, WAGES = 55, ENERGY = 10;
   const SENTENCE = 'Added value is the selling price minus the cost of bought-in materials and components.';
   const WAGES_LINE = 'Wages are not a bought-in material. Added value is selling price minus bought-in materials and components only, so wages, rent, energy and advertising are never deducted.';
   const OPTIONS = {
@@ -65,11 +69,14 @@
   ];
   const GLB = '../site/models/bakery.glb?v=lab-8', POSTER = '../site/models/loaf.png?v=lab-1';
   const ROOM = { hx: 6, hz: 4.5 }, R = 0.3, EYE = 1.6, SPEED = 2.2, REACH = 2.2, FACING = 0.5;
-  /* One working spot: spawn at the centre of the 4 m x 4 m clear patch (x,z in -2..2), facing -Z.
-     The shelf sits 2.00 m to the left, the packaging stack 2.02 m to the right (on the counter) and
-     the oven 2.08 m straight ahead, so every station is inside the 2.2 m reach from here and opens
-     by turning towards it. The slight downward pitch keeps the floor and the oven base in frame. */
-  const SPAWN = { x: 0, z: 0, yaw: 0, pitch: -10 * Math.PI / 180 };
+  /* One working spot: spawn at the centre of the 4 m x 4 m clear patch (x,z in -2..2). The old
+     spawn faced -Z straight at the oven; the yaw is turned 40 degrees left of that, keeping the
+     position, so the first frame is the ingredients shelf and its wages card on the left, the
+     counter and price board ahead and the oven glow at the right edge. The shelf sits 2.00 m to the
+     left, the packaging stack 2.02 m to the right (on the counter) and the oven 2.08 m ahead, so
+     every station is inside the 2.2 m reach from here and opens by turning towards it. The slight
+     downward pitch keeps the floor and the oven base in frame. */
+  const SPAWN = { x: 0, z: 0, yaw: 40 * Math.PI / 180, pitch: -10 * Math.PI / 180 };
   /* The price board face: one 512 px wide canvas, drawn once. One big line, "ALL LOAVES £2.50",
      larger than the shop name above it, so nothing in the room contradicts the £2.50 price. */
   const BOARD = { w: 512, h: 176, title: 'HEARTH & GRAIN', price: 'ALL LOAVES £2.50' };
@@ -84,7 +91,7 @@
 
   /* ---------- the decision: one ingredient, one packaging, and the wages decoy ---------- */
   const pick = { ing: null, pack: null };
-  let wages = false, lastChoice = null;
+  let wages = false, energySeen = false, lastChoice = null;
   let open = null;                       /* the station whose panel is open, or 'decision' */
   let fb = { refuse: '', oc: '' };       /* the feedback lines shown in the open station panel */
 
@@ -94,41 +101,46 @@
   function bothDone() { return !!(pick.ing && pick.pack && spent() <= BUDGET); }
 
   /* The opportunity cost of a choice: what was given up, the next best alternative, with the pounds
-     that make the reason plain. The three lines the brief asks for appear word for word:
-       - gift tin at £0.90: gave up the printed box, which would have left £0.55 for better ingredients
-       - Sourdough at £1.05: refused; at £1.05 it leaves nothing for packaging
-       - Seeded £0.95 then bag £0.20: gave up the printed box; together with Seeded it would be £1.30 */
+     that make the reason plain, all against the £1.25 budget. At £1.25 Plain + bag (£1.00) and
+     Sourdough + bag (£1.25) are both working answers; Seeded + printed box (£1.30) is refused. */
   function ocLine(cat, id) {
     const I = cat === 'ing' ? id : pick.ing;
     const P = cat === 'pack' ? id : pick.pack;
     if (cat === 'ing') {
-      if (id === 'sourdough') return 'You gave up Sourdough. At £1.05 it leaves nothing for packaging.';
+      if (id === 'sourdough') {
+        if (P === 'bag') return 'You gave up Seeded. With the paper bag it would have been £1.15, £0.10 under budget and £0.10 more added value.';
+        if (P === 'box') return 'You gave up the paper bag. With Sourdough the paper bag would have been £1.25, exactly the budget; the printed box takes it to £1.40.';
+        if (P === 'tin') return 'You gave up the paper bag. With Sourdough the paper bag would have been £1.25, exactly the budget; the gift tin takes it to £1.95.';
+        return 'You gave up Seeded. At £1.05 Sourdough leaves £0.20 for packaging — exactly enough for the paper bag.';
+      }
       if (id === 'plain') {
-        if (P === 'bag') return 'You gave up Seeded. Together they would have been £1.15, over budget.';
-        if (P === 'box') return 'You gave up Plain. With the printed box it would have been £1.15, over budget.';
-        if (P === 'tin') return 'You gave up Plain. With the gift tin it would have been £1.70, over budget.';
-        return 'You gave up Seeded. At £0.95 it leaves only £0.05 for packaging, and the cheapest bag is £0.20.';
+        if (P === 'bag') return 'You gave up Seeded. With the paper bag it would have been £1.15, still within the £1.25 budget.';
+        if (P === 'box') return 'You gave up Seeded. With the printed box it would have been £1.30, over the £1.25 budget.';
+        if (P === 'tin') return 'You gave up Seeded. With the gift tin it would have been £1.85, over the £1.25 budget.';
+        return 'You gave up Seeded. At £0.95 it leaves £0.30 for packaging, so with the paper bag it would have been £1.15.';
       }
       if (id === 'seeded') {
-        if (P === 'bag') return 'You gave up Seeded. With the paper bag it would have been £1.15, over budget.';
-        if (P === 'box') return 'You gave up Seeded. With the printed box it would have been £1.30, over budget.';
-        if (P === 'tin') return 'You gave up Seeded. With the gift tin it would have been £1.85, over budget.';
-        return 'You gave up the paper bag. At £0.95 it leaves only £0.05, and the cheapest bag is £0.20.';
+        if (P === 'bag') return 'You gave up Sourdough. With the paper bag it would have been £1.25, exactly the budget.';
+        if (P === 'box') return 'You gave up the paper bag. With Seeded it would have been £1.15, within the £1.25 budget; the printed box takes it to £1.30.';
+        if (P === 'tin') return 'You gave up the paper bag. With Seeded it would have been £1.15, within the £1.25 budget; the gift tin takes it to £1.85.';
+        return 'You gave up Sourdough. At £1.05 it leaves £0.20 for packaging — exactly enough for the paper bag.';
       }
     } else {
       if (id === 'tin') {
-        if (!I) return 'You gave up the printed box. That £0.90 could have bought the box and still left £0.55 for better ingredients.';
-        return 'You gave up the gift tin. At £0.90 it leaves only £0.10 for ingredients, and Plain alone is £0.80.';
+        if (!I) return 'You gave up the printed box. At £0.35 the box would have left £0.90 for ingredients, enough for Plain; the gift tin at £0.90 leaves only £0.35.';
+        return 'You gave up the printed box. At £0.90 the gift tin leaves only £0.35 for ingredients, and Plain alone is £0.80.';
       }
       if (id === 'box') {
-        if (!I) return 'You gave up the paper bag. At £0.20 the bag would have left £0.80 for ingredients, enough for Plain; the box leaves only £0.65.';
-        if (I === 'plain') return 'You gave up the printed box. With Plain it would have been £1.15, over budget.';
-        if (I === 'seeded') return 'You gave up the printed box. With Seeded it would have been £1.30, over budget.';
+        if (!I) return 'You gave up the paper bag. At £0.20 the bag would have left £1.05 for ingredients, enough for Sourdough; the box leaves only £0.90.';
+        if (I === 'plain') return 'You gave up the paper bag. With Plain it would have been £1.00, leaving £0.25 of budget and £0.15 more added value.';
+        if (I === 'seeded') return 'You gave up the paper bag. With Seeded it would have been £1.15, within the £1.25 budget; the printed box takes it to £1.30.';
+        if (I === 'sourdough') return 'You gave up the paper bag. With Sourdough it would have been £1.25, exactly the budget; the printed box takes it to £1.40.';
       }
       if (id === 'bag') {
-        if (!I) return 'You gave up the printed box. At £0.35 the box would have left only £0.65 for ingredients, and Plain alone is £0.80.';
-        if (I === 'plain') return 'You gave up the printed box. Together they would have been £1.15, over budget.';
-        if (I === 'seeded') return 'You gave up the printed box. Together they would have been £1.30, over budget.';
+        if (!I) return 'You gave up the printed box. At £0.35 the box would have left £0.90 for ingredients, enough for Plain only; the bag leaves £1.05, enough for Sourdough.';
+        if (I === 'plain') return 'You gave up the printed box. With Plain it would have been £1.15, still within the £1.25 budget.';
+        if (I === 'seeded') return 'You gave up the printed box. With Seeded it would have been £1.30, over the £1.25 budget.';
+        if (I === 'sourdough') return 'You gave up the printed box. With Sourdough it would have been £1.40, over the £1.25 budget.';
       }
     }
     return '';
@@ -142,6 +154,7 @@
        at the bottom of the stage on screens under 700 px (CSS chooses which one is shown). */
     readBox.setAttribute('aria-label', `Selling price ${money(PRICE)}, bought-in ${money(bought)}, added value ${money(av)}, ${pct}% of price.`
       + ` Ingredients: ${i ? cap(i.name) : 'not chosen'}. Packaging: ${p ? cap(p.name) : 'not chosen'}.`
+      + (energySeen ? ` Energy ${money(ENERGY)} not deducted.` : '')
       + (wages ? ` Wages counted ${money(WAGES)} — not bought-in.` : ''));
     readBox.innerHTML = `<div class="lab-read-full">
       <span class="lab-r-row"><span>Selling price</span><b>${money(PRICE)}</b></span>
@@ -151,10 +164,11 @@
       <span class="lab-r-ticks">
         <span class="${i ? 'on' : ''}">${i ? '✓ Ingredients: ' + cap(i.name) + ' ' + money(i.cost) : '○ Ingredients not chosen'}</span>
         <span class="${p ? 'on' : ''}">${p ? '✓ Packaging: ' + cap(p.name) + ' ' + money(p.cost) : '○ Packaging not chosen'}</span>
+        ${energySeen ? '<span class="on">✓ Energy (not deducted)</span>' : ''}
         ${wages ? `<span class="bad">✗ Wages counted ${money(WAGES)} — not bought-in</span>` : ''}
       </span>
     </div>
-    <div class="lab-read-bar" aria-hidden="true"><span class="lab-b-num">${money(PRICE)}</span><span class="lab-b-op">−</span><span class="lab-b-num${wages ? ' bad' : ''}">${money(bought)}</span><span class="lab-b-op">=</span><b class="lab-b-av">${money(av)}</b><span class="lab-b-pct">${pct}%</span><span class="lab-b-dots"><i class="${i ? 'on' : ''}"></i><i class="${p ? 'on' : ''}"></i><i class="${wages ? 'bad' : ''}"></i></span></div>`;
+    <div class="lab-read-bar" aria-hidden="true"><span class="lab-b-num">${money(PRICE)}</span><span class="lab-b-op">−</span><span class="lab-b-num${wages ? ' bad' : ''}">${money(bought)}</span><span class="lab-b-op">=</span><b class="lab-b-av">${money(av)}</b><span class="lab-b-pct">${pct}%</span><span class="lab-b-dots"><i class="${i ? 'on' : ''}"></i><i class="${p ? 'on' : ''}"></i><i class="${energySeen ? 'on' : ''}"></i><i class="${wages ? 'bad' : ''}"></i></span></div>`;
   }
 
   function budgetBar() {
@@ -168,16 +182,21 @@
     budgetMsg.innerHTML = wages ? `${WAGES_LINE} <button type="button" data-wages="remove">Remove it</button>` : '';
   }
 
-  /* Keep the open card below the budget bar, whatever height the bar is (it grows when wages are counted). */
+  /* Keep the open card below the budget bar, whatever height the bar is (it grows when wages are
+     counted), and keep the left-docked guide under the readout as the readout grows a tick line. */
   function syncBar() {
     if (budgetBox.hidden || hud.hidden) return;
     const h = Math.ceil(budgetBox.getBoundingClientRect().height);
     if (h > 0) stage.style.setProperty('--bar-h', h + 'px');
+    if (!readBox.hidden && readBox.getBoundingClientRect().height > 0) {
+      const top = Math.ceil(readBox.getBoundingClientRect().bottom - stage.getBoundingClientRect().top + 8);
+      if (top > 0) stage.style.setProperty('--guide-top', top + 'px');
+    }
   }
 
   /* ---------- the guide: every choice with its price, always in step with the station panels ---------- */
   /* What picking (cat, id) would make bought-in in total: the choice itself, whatever is chosen in
-     the other group, and the wages decoy if it has been counted. Over £1.00 means the row is greyed
+     the other group, and the wages decoy if it has been counted. Over £1.25 means the row is greyed
      out in the guide and the station panel refuses it with the same arithmetic. */
   function afford(cat, id) {
     const otherCat = cat === 'ing' ? 'pack' : 'ing';
@@ -287,6 +306,7 @@
         <span class="lab-w-row"><span>Selling price</span><b>${money(PRICE)}</b></span>
         <span class="lab-w-row"><span>Less ingredients (${cap(i.name)})</span><b>− ${money(i.cost)}</b></span>
         <span class="lab-w-row"><span>Less packaging (${p.name})</span><b>− ${money(p.cost)}</b></span>
+        <span class="lab-w-row lab-w-energy${energySeen ? '' : ' lab-w-skipped'}"><span>${energySeen ? 'Energy (not deducted)' : 'Energy — oven not visited (not deducted)'}</span><b>${energySeen ? money(ENERGY) : '—'}</b></span>
         <span class="lab-w-row lab-w-total"><span>Bought-in materials</span><b>${money(bought)}</b></span>
         <span class="lab-w-row lab-w-big"><span>Added value = ${money(PRICE)} − ${money(bought)}</span><b>${money(av)}</b></span>
         <span class="lab-w-row"><span>Added value % of price = ${money(av)} ÷ ${money(PRICE)}</span><b>${pct}%</b></span>
@@ -323,6 +343,7 @@
 
   function openCard(s) {
     open = s; fb = { refuse: '', oc: '' };
+    if (s.id === 'energy') energySeen = true;
     if (s.id === 'ingredients' && pick.ing) fb.oc = ocLine('ing', pick.ing);
     if (s.id === 'packaging' && pick.pack) fb.oc = ocLine('pack', pick.pack);
     renderAll(); cardBox.scrollTop = 0; revealCard();
@@ -376,7 +397,7 @@
     renderAll();
   }
   function reset() {
-    pick.ing = null; pick.pack = null; wages = false; lastChoice = null;
+    pick.ing = null; pick.pack = null; wages = false; energySeen = false; lastChoice = null;
     fb = { refuse: '', oc: '' }; open = null; cardBox.hidden = true;
     player.x = SPAWN.x; player.z = SPAWN.z; player.yaw = SPAWN.yaw; player.pitch = SPAWN.pitch;
     renderAll();
@@ -765,6 +786,7 @@
     },
     get guideBtn() { const b = guideBtn.getBoundingClientRect(); return { hidden: guideBtn.hidden, text: guideBtn.innerText.trim(), expanded: guideBtn.getAttribute('aria-expanded'), x: Math.round(b.left), y: Math.round(b.top), w: Math.round(b.width), h: Math.round(b.height), right: Math.round(b.right), bottom: Math.round(b.bottom) }; },
     get prompt() { return promptBox.hidden ? '' : promptBtn.innerText.trim(); },
+    get energySeen() { return energySeen; },
     get reach() { return REACH; },
     get facing() { return FACING; },
     get sheet() { return sheetOpen; },

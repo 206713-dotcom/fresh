@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob: https://gc.zgo.at; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' blob: https://junyi-chai.github.io; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="EcBiz Business 3D lab: walk the Hearth &amp; Grain bakery and spend £1.00 per loaf on bought-in materials to earn at least £1.20 of added value.">
+<meta name="description" content="EcBiz Business 3D lab: walk the Hearth &amp; Grain bakery and spend £1.25 per loaf on bought-in materials to earn at least £1.20 of added value.">
 <title>3D lab · EcBiz Business</title>
 <link rel="icon" href="../../../../fresh.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f3f2ef">
@@ -87,10 +87,13 @@ html.dark .lab-stage { background: #0d1613; }
 .lab-r-ticks { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; padding-top: 6px; border-top: 1px dashed var(--lab-line); font-size: 12px; }
 .lab-r-ticks .on { color: var(--lab-green); font-weight: 500; }
 .lab-r-ticks .bad { color: var(--lab-red); font-weight: 500; }
-/* The guide: every choice with its price. Always visible on wide screens (top right, under the
-   budget bar, opposite the readout); under 700 px it becomes a bottom sheet from the Choices button. */
-.lab-guide { position: absolute; z-index: 3; right: 10px; top: calc(10px + var(--bar-h, 52px) + 8px); box-sizing: border-box;
-  width: 232px; max-height: calc(100% - var(--bar-h, 52px) - 28px); overflow-y: auto; overscroll-behavior: contain;
+/* The guide: every choice with its price. Always visible on wide screens, docked left under the
+   readout (top set from the readout's height by syncBar) so it never sits over the price board
+   ahead; under 700 px it becomes a bottom sheet from the Choices button. Its Close control belongs
+   to that phone sheet only: on desktop the guide is always on and cannot be closed, so the Close
+   control is hidden entirely. */
+.lab-guide { position: absolute; z-index: 3; left: 10px; right: auto; top: var(--guide-top, 194px); box-sizing: border-box;
+  width: 220px; max-height: calc(100% - var(--guide-top, 194px) - 10px); overflow-y: auto; overscroll-behavior: contain;
   background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 12px; padding: 9px 10px 10px;
   font-size: 12.5px; color: var(--lab-ink2); font-variant-numeric: tabular-nums; }
 .lab-guide-kicker { margin: 0 0 6px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lab-green); font-weight: 600; }
@@ -167,6 +170,8 @@ html.dark .lab-choice.sel { background: rgba(111, 195, 148, .14); }
 html.dark .lab-working { background: rgba(111, 195, 148, .06); }
 .lab-w-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .lab-w-row b { font-weight: 500; color: var(--lab-ink); white-space: nowrap; }
+.lab-w-energy span, .lab-w-energy b { color: var(--lab-ink2); font-weight: 400; }
+.lab-w-skipped span, .lab-w-skipped b { font-style: italic; }
 .lab-w-total { padding-top: 4px; border-top: 1px dashed var(--lab-line); }
 .lab-w-big b { font-size: 18px; color: var(--lab-green); }
 .lab-w-pass b { color: var(--lab-green); }
@@ -212,14 +217,17 @@ html.dark .lab-reset { color: #10201a; }
   .lab-prompt { left: auto; right: 12px; bottom: 22px; transform: none; max-width: calc(100% - 160px); }
   .lab-prompt button { white-space: normal; line-height: 1.3; text-align: left; }
 }
-/* Medium desktop widths: a slightly narrower station card so it clears the guide on the right.
+/* Medium desktop widths: a slightly narrower station card so it clears the left-docked guide.
    Below 922 px a centred card would reach the guide (stage width under 890 px), so it docks to the
-   left instead (covering only the readout, whose figures it repeats) and the guide stays fully visible. */
+   right instead and the guide stays fully visible. */
+@media (min-width: 700px) {
+  .lab-guide .lab-sheet-head, .lab-guide .lab-sheet-close { display: none; }
+}
 @media (min-width: 700px) and (max-width: 1024px) {
   .lab-card { width: min(390px, calc(100% - 24px)); }
 }
 @media (min-width: 700px) and (max-width: 921.98px) {
-  .lab-card { left: 10px; transform: none; width: min(390px, calc(100% - 262px)); }
+  .lab-card { left: auto; right: 10px; transform: none; width: min(390px, calc(100% - 262px)); }
 }
 /* Under 700 px the readout leaves the top corner and becomes one compact line at the bottom of the
    stage, to the right of the thumbstick (which stays bottom left), with the three ticks as dots. */
@@ -284,7 +292,7 @@ html.dark .lab-reset { color: #10201a; }
 <main class="lab-main">
   <header class="lab-head">
     <h1>3D lab</h1>
-    <p>Walk the Hearth &amp; Grain bakery. You have £1.00 per loaf for bought-in materials — spend it to earn at least £1.20 of added value on a £2.50 loaf.</p>
+    <p>Walk the Hearth &amp; Grain bakery. You have £1.25 per loaf for bought-in materials — spend it to earn at least £1.20 of added value on a £2.50 loaf.</p>
   </header>
 
   <div class="lab-stage" id="labStage">
@@ -296,9 +304,9 @@ html.dark .lab-reset { color: #10201a; }
     <div class="lab-hud" id="labHud" hidden>
       <div class="lab-budget" id="labBudget">
         <div class="lab-budget-row">
-          <span class="lab-budget-label">Budget <b>£1.00</b></span>
+          <span class="lab-budget-label">Budget <b>£1.25</b></span>
           <span>Spent <b id="labSpent">£0.00</b></span>
-          <span><span id="labLeftLbl">Left</span> <b id="labLeft">£1.00</b></span>
+          <span><span id="labLeftLbl">Left</span> <b id="labLeft">£1.25</b></span>
         </div>
         <span class="lab-budget-track" aria-hidden="true"><i id="labBudgetFill"></i></span>
         <p class="lab-budget-msg" id="labBudgetMsg" role="alert" hidden></p>
@@ -317,6 +325,6 @@ html.dark .lab-reset { color: #10201a; }
   <p class="lab-back"><a href="../index.html#l1-1">← Back to lesson 1.1 · Business activity, added value &amp; economic sectors</a></p>
 </main>
 
-<script defer src="lab.js?v=lab-12"></script>
+<script defer src="lab.js?v=lab-13"></script>
 </body>
 </html>
