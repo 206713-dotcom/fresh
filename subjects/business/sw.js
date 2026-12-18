@@ -15,7 +15,7 @@
  * on activate and the new worker takes over immediately.
  */
 'use strict';
-const CACHE_VERSION = 'v46';
+const CACHE_VERSION = 'v47';
 const PREFIX = 'ecbiz-business-';
 const ASSETS_CACHE = PREFIX + CACHE_VERSION + '-assets';
 const DATA_CACHE = PREFIX + CACHE_VERSION + '-data';
@@ -97,6 +97,8 @@ const OWNED_CACHES = new Set([
   'ecbiz-business-v44-data',
   'ecbiz-business-v45-assets',
   'ecbiz-business-v45-data',
+  'ecbiz-business-v46-assets',
+  'ecbiz-business-v46-data',
 ]);
 
 function openCache(name) {
