@@ -604,7 +604,7 @@ const LitVideo = (() => {
       side.classList.add("is-film");
       const meta = document.querySelector("#page .vl-meta"), was = meta?.textContent;
       if (meta) meta.textContent = "Lesson film · the teacher talks you through the chapter · " + v.questions + " questions after it";
-      side.insertAdjacentHTML("afterbegin", `<p class="vl-filmnote">A teacher talks you through the chapter. <button type="button" class="vl-story">Story version</button> tells it with the illustrated scenes instead.</p>`);
+      side.insertAdjacentHTML("afterbegin", `<p class="vl-filmnote">A teacher talks you through the chapter. Choose a part to open that point in the illustrated story, or use <button type="button" class="vl-story">Story version</button> to start at the beginning.</p>`);
       side.querySelector(".vl-story").addEventListener("click", e => { e.target.closest(".vl-filmnote").remove(); story(); });
     } else current = player(box, v);
     const btns = [...document.querySelectorAll("#page .vl-side [data-ch]")];

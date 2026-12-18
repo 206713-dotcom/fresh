@@ -83,7 +83,7 @@ export function mountEnglishLocalAI(host, editor, getTask, isLocked) {
     busy = true;
     setDisabled();
     result.hidden = true;
-    modelOutput.hidden = true;
+    modelSection.hidden = true;
     try {
       report("Loading the on-device model. The first download is about 1.1 GB…");
       const criteria = task.criteria.map(([name, max, guidance]) => ({ name, max, guidance }));
@@ -133,7 +133,7 @@ export function mountEnglishLocalAI(host, editor, getTask, isLocked) {
     busy = true;
     setDisabled();
     result.hidden = true;
-    modelOutput.hidden = true;
+    modelSection.hidden = true;
     try {
       report("Loading the on-device model. The first download is about 1.1 GB…");
       const words = task.target?.[0] > 0 ? task.target.join("–") : "";
