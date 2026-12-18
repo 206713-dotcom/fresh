@@ -44,11 +44,11 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <link rel="stylesheet" href="../photo-ocr/photo-ocr.css?v=1">
 <script src="../photo-ocr/answer-import.js?v=1" defer></script>
 <script src="self-mark.js?v=1" defer></script>
-<script type="module" src="english/study.mjs?v=self-mark-1"></script>
+<script type="module" src="english/study.mjs?v=local-ai-pastpapers-1"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="english/devices.css?v=devices1">
 <link rel="stylesheet" href="english/theme.css?v=en1">
-<link rel="stylesheet" href="english/workspace.css?v=study-enhancements">
+<link rel="stylesheet" href="english/workspace.css?v=local-ai-pastpapers-1">
 <link rel="stylesheet" href="../study-workspaces/bridge.css">
 <link rel="stylesheet" href="history.css">
 <link rel="stylesheet" href="history-devices.css">
@@ -112,6 +112,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
       <a class="tool on-sky" href="#workshop">Skills</a>
       <a class="tool on-sky" href="#notebook">Tracker</a>
       <a class="tool on-sky" href="#paper-mocks">Mock exams</a>
+      <a class="tool on-sky" href="#past-papers">Past papers</a>
       <div class="xp">
         <button type="button" class="xp-btn" aria-expanded="false" aria-controls="history-explore"><span class="xp-orb" aria-hidden="true"><svg class="gallery-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 6 7-3 7H9l-3-7 6-7Zm0 0v7m-3 7-1 4h8l-1-4"></path><circle cx="12" cy="12" r="1.6"></circle></svg></span><span class="xp-lbl">Explore</span><svg class="xp-car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <nav class="xp-panel" id="history-explore" aria-label="Explore First Language English" inert>
@@ -276,7 +277,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
         <div class="hm-card history-panel"><header><p class="kicker">Study resources</p><h2>Continue studying</h2><p id="home-practice-detail">Choose a task from the Practice Desk.</p><p id="home-completion"></p><p id="continue-detail"></p></header>
         <div class="hm-row"><a class="history-action" id="home-resume-practice" href="#practice">Start practising</a><a class="history-home-chip" href="#revision-library">Revision library</a><a class="history-home-chip" href="english-competitions.html">English competitions</a></div></div></section>
     <footer class="hm-foot" aria-label="First Language English tools">
-      <a href="#revision-library">All topics</a><a href="#workshop">Skills</a><a href="#practice">Exam practice</a><a href="#paper-mocks">Mock exams</a><a href="#quizzes">MCQs</a><a href="#notebook">Review</a><a href="#syllabus-checklist">Checklist</a><a href="#course-guide">Exam guide</a><a href="#history-settings">Course settings</a><a href="../index.html#subjects">All subjects</a><a href="../privacy.html">Privacy notice</a>
+      <a href="#revision-library">All topics</a><a href="#workshop">Skills</a><a href="#practice">Exam practice</a><a href="#paper-mocks">Mock exams</a><a href="#past-papers">Past papers</a><a href="#quizzes">MCQs</a><a href="#notebook">Review</a><a href="#syllabus-checklist">Checklist</a><a href="#course-guide">Exam guide</a><a href="#history-settings">Course settings</a><a href="../index.html#subjects">All subjects</a><a href="../privacy.html">Privacy notice</a>
     </footer>
   </div>
 </section>
@@ -343,10 +344,49 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
         <fieldset aria-label="Checks for this question"></fieldset><output></output></div>
       <div id="criteria"></div><p class="note" id="rubric-version"></p><a id="specimen-scheme">Cambridge specimen mark scheme</a>
     </details>
+    <section class="panel language-ai-panel" id="english-local-ai" aria-labelledby="language-ai-title" data-exam-help>
+      <h3 id="language-ai-title">Optional on-device AI</h3>
+      <p>On the first use, this downloads a model of about 1.1 GB. After it is cached, marking and model answers run on this device; your writing is not sent away. The estimate is experimental, so compare it with the Cambridge mark scheme.</p>
+      <div class="actions"><button type="button" data-language-ai-mark>Mark this response with local AI</button><button type="button" data-language-ai-model>Generate a model answer</button></div>
+      <p data-language-ai-status role="status"></p>
+      <div data-language-ai-result hidden></div>
+      <section data-language-ai-answer hidden><h4>Model answer</h4><p>Check source-based details against the text before using this as a model.</p><div class="language-ai-answer-text"></div></section>
+    </section>
   </section>
   <section class="section history-section" id="paper-mocks" aria-labelledby="paper-mocks-title">
     <h2 id="paper-mocks-title">Full-paper mocks</h2>
     <div id="paper-mock-app"></div>
+  </section>
+  <section class="section history-section" id="past-papers" aria-labelledby="past-papers-title">
+    <h2 id="past-papers-title">Past papers and mark schemes</h2>
+    <p>Download these Cambridge University Press & Assessment PDFs for offline practice. Each set has the question paper, reading insert and published mark scheme. Use the mark scheme after completing the paper; Cambridge does not publish a full model script for these papers in this public set.</p>
+    <div class="panel past-paper-downloads">
+      <h3>May/June 2024 · Variant 11 · Paper 1 Reading</h3>
+      <ul>
+        <li><a href="https://www.cambridgeinternational.org/Images/521350-june-2024-question-paper-11.pdf" target="_blank" rel="noreferrer">Download question paper (PDF)</a></li>
+        <li><a href="https://www.cambridgeinternational.org/Images/521344-june-2024-insert-paper-11.pdf" target="_blank" rel="noreferrer">Download reading insert (PDF)</a></li>
+        <li><a href="https://www.cambridgeinternational.org/Images/521328-june-2024-mark-scheme-paper-11.pdf" target="_blank" rel="noreferrer">Download published mark scheme (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="panel past-paper-downloads">
+      <h3>May/June 2024 · Variant 21 · Paper 2 Directed Writing and Composition</h3>
+      <ul>
+        <li><a href="https://www.cambridgeinternational.org/Images/521351-june-2024-question-paper-21.pdf" target="_blank" rel="noreferrer">Download question paper (PDF)</a></li>
+        <li><a href="https://www.cambridgeinternational.org/Images/521345-june-2024-insert-paper-21.pdf" target="_blank" rel="noreferrer">Download reading insert (PDF)</a></li>
+        <li><a href="https://www.cambridgeinternational.org/Images/521329-june-2024-mark-scheme-paper-21.pdf" target="_blank" rel="noreferrer">Download published mark scheme (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="panel past-paper-model" id="past-paper-model">
+      <h3>Generate an on-device model answer</h3>
+      <p>Paste a past-paper question and, for a reading task, its source text. You can also paste the relevant mark-scheme guidance. The answer is created locally and can be downloaded as a text file.</p>
+      <label>Question and instructions<textarea data-paper-ai-question rows="4" maxlength="6000"></textarea></label>
+      <label>Source text, if needed<textarea data-paper-ai-source rows="6" maxlength="6000"></textarea></label>
+      <label>Mark-scheme points or rubric (optional)<textarea data-paper-ai-rubric rows="4" maxlength="6000"></textarea></label>
+      <div class="actions"><button type="button" data-paper-ai-generate>Generate model answer on this device</button><button type="button" data-paper-ai-download disabled>Download model answer</button></div>
+      <p data-paper-ai-status role="status"></p><pre data-paper-ai-answer aria-live="polite"></pre>
+    </div>
+    <p class="resources"><a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/">Open Cambridge’s official 0500 past-paper archive</a> · <a href="https://www.cambridgeinternational.org/Images/718783-2027-2029-syllabus.pdf">2027–2029 syllabus and assessment format</a></p>
+    <p class="note">These June 2024 papers use an earlier paper format. Use them to practise skills and the current 2027–2029 specimen materials for the format you will sit.</p>
   </section>
   <section class="section history-section" id="workshop" aria-labelledby="skills-map">
     <div class="map-banner"><h2 id="skills-map">Skills Map</h2><p>Practise a skill, write your own response and compare three worked examples.</p></div>

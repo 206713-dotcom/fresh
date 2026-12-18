@@ -9,6 +9,7 @@ import { wireSectionQuiz } from './section-quiz.mjs?v=integrated';
 import { readAttempt, timeRemaining } from './exam.mjs';
 import { mountSelfMark } from './self-mark.mjs';
 import { mountPaperMocks } from './paper-mocks.mjs?v=paper-catalogue';
+import { mountEnglishLocalAI, mountPastPaperModelAnswer } from './local-ai.mjs?v=1';
 
 const get = id => document.getElementById(id);
 const select = get('task');
@@ -41,6 +42,8 @@ groupedQuestions(select, tasks, exercise => [
 ]);
 
 const showSelfMark = mountSelfMark(get('self-mark-checks'), editor, read, write);
+const localAI = mountEnglishLocalAI(get('english-local-ai'), editor, () => task, examActive);
+mountPastPaperModelAnswer(get('past-paper-model'));
 
 function updateWords() {
   const count = countWords(editor.value);
@@ -141,6 +144,7 @@ practiceEvidence.addEventListener('toggle', refreshPracticeEvidence);
 
 function showTask() {
   task = tasks.find(item => item.id === select.value) ?? tasks[0];
+  localAI.clear();
   get('task-title').textContent = task.title;
   get('task-meta').textContent = (task.paper === 'p1' ? 'Paper 1' : 'Paper 2') + ' · Question ' + task.number + ' · ' + task.marks + ' practice marks';
   renderQuestionPrompt(get('prompt'), task.prompt);
@@ -301,6 +305,7 @@ function showAttempt() {
   resetPhoto();
   get('desk-clear').disabled = editor.readOnly;
   showSelfMark(task, attempt);
+  localAI.setLocked(Boolean(attempt));
   editor.spellcheck = !attempt;
   editor.setAttribute('autocorrect', attempt ? 'off' : 'on');
   get('exam-start').hidden = Boolean(attempt);
