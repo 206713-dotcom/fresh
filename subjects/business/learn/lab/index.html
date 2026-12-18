@@ -47,7 +47,7 @@ body { background: var(--lab-bg); color: var(--lab-ink); font: 400 15px/1.55 Jos
 html.dark .lab-stage { background: #0d1613; }
 .lab-stage { touch-action: none; -webkit-user-select: none; user-select: none; }
 .lab-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
-.lab-stage canvas[hidden], .lab-poster[hidden], .lab-load[hidden], .lab-enter[hidden], .lab-hud[hidden], .lab-read[hidden], .lab-prompt[hidden], .lab-card[hidden], .lab-stick[hidden], .lab-budget-msg[hidden] { display: none; }
+.lab-stage canvas[hidden], .lab-poster[hidden], .lab-load[hidden], .lab-enter[hidden], .lab-hud[hidden], .lab-read[hidden], .lab-prompt[hidden], .lab-card[hidden], .lab-stick[hidden], .lab-budget-msg[hidden], .lab-pill[hidden] { display: none; }
 .lab-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .lab-vig { position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 52%, rgba(18, 12, 6, .42) 100%); }
@@ -75,9 +75,11 @@ html.dark .lab-stage { background: #0d1613; }
 .lab-budget-msg { margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--lab-red); }
 .lab-budget-msg button { margin-left: 4px; border: 1px solid var(--lab-red); border-radius: 999px; background: none; color: var(--lab-red);
   padding: 2px 10px; cursor: pointer; font: 500 12px Jost, system-ui, sans-serif; white-space: nowrap; }
-.lab-read { display: grid; gap: 3px; min-width: 190px; max-width: 220px;
-  background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 12px; padding: 10px 12px;
+.lab-read { position: absolute; z-index: 3; left: 10px; top: calc(10px + var(--bar-h, 52px) + 8px); box-sizing: border-box;
+  min-width: 190px; max-width: 220px; background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 12px; padding: 10px 12px;
   font-size: 13px; color: var(--lab-ink2); font-variant-numeric: tabular-nums; }
+.lab-read-full { display: grid; gap: 3px; }
+.lab-read-bar { display: none; }
 .lab-r-row { display: flex; justify-content: space-between; gap: 14px; }
 .lab-r-row b { font-weight: 500; color: var(--lab-ink); }
 .lab-r-big b { font-size: 19px; font-weight: 500; color: var(--lab-green); }
@@ -85,6 +87,10 @@ html.dark .lab-stage { background: #0d1613; }
 .lab-r-ticks { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; padding-top: 6px; border-top: 1px dashed var(--lab-line); font-size: 12px; }
 .lab-r-ticks .on { color: var(--lab-green); font-weight: 500; }
 .lab-r-ticks .bad { color: var(--lab-red); font-weight: 500; }
+.lab-pill { position: absolute; z-index: 4; left: 50%; bottom: 64px; transform: translateX(-50%); border: 1px solid rgba(243, 233, 216, .5);
+  border-radius: 999px; padding: 8px 16px; cursor: pointer; white-space: nowrap; background: rgba(20, 14, 8, .68); color: #f3e9d8;
+  font: 500 13px Jost, system-ui, sans-serif; transition: opacity .7s ease; }
+.lab-pill.fade { opacity: 0; pointer-events: none; }
 .lab-prompt { position: absolute; z-index: 4; left: 50%; bottom: 18px; transform: translateX(-50%); }
 .lab-prompt button { border: 1px solid rgba(243, 233, 216, .5); border-radius: 999px; padding: 9px 18px; cursor: pointer;
   background: rgba(20, 14, 8, .68); color: #f3e9d8; font: 500 14px Jost, system-ui, sans-serif; }
@@ -162,9 +168,6 @@ html.dark .lab-reset { color: #10201a; }
   .lab-hud { top: 8px; left: 8px; right: 8px; gap: 6px; }
   .lab-budget { padding: 7px 10px; font-size: 12px; }
   .lab-budget-row { gap: 2px 10px; }
-  .lab-read { min-width: 0; max-width: 196px; font-size: 11.5px; line-height: 1.35; gap: 2px; padding: 7px 9px; }
-  .lab-r-big b { font-size: 17px; }
-  .lab-r-ticks { font-size: 11px; gap: 2px 6px; margin-top: 3px; padding-top: 4px; }
   .lab-card { left: 8px; right: 8px; width: auto; transform: none; top: calc(var(--bar-h, 56px) + 18px);
     max-height: calc(100% - var(--bar-h, 56px) - 26px); padding: 12px 13px; font-size: 13px; }
   .lab-card h2 { font-size: 17px; }
@@ -179,6 +182,43 @@ html.dark .lab-reset { color: #10201a; }
   .lab-oc-label .lab-oc-short { display: inline; }
   .lab-prompt { left: auto; right: 12px; bottom: 22px; transform: none; max-width: calc(100% - 160px); }
   .lab-prompt button { white-space: normal; line-height: 1.3; text-align: left; }
+}
+/* Under 700 px the readout leaves the top corner and becomes one compact line at the bottom of the
+   stage, to the right of the thumbstick (which stays bottom left), with the three ticks as dots. */
+@media (max-width: 699.98px) {
+  .lab-prompt { bottom: 50px; }
+  .lab-read { left: auto; top: auto; right: 8px; bottom: 14px; min-width: 0; max-width: none; padding: 5px 8px;
+    border-radius: 999px; font-size: 11px; line-height: 1; }
+  .lab-read-full { display: none; }
+  .lab-read-bar { display: flex; align-items: center; gap: 4px; white-space: nowrap; color: var(--lab-ink2); font-variant-numeric: tabular-nums; }
+  .lab-b-num { color: var(--lab-ink); font-weight: 500; }
+  .lab-b-num.bad { color: var(--lab-red); }
+  .lab-b-op { color: var(--lab-ink2); }
+  .lab-b-av { color: var(--lab-green); font-weight: 600; font-size: 12px; }
+  .lab-b-pct { margin-left: 1px; }
+  .lab-b-dots { display: inline-flex; align-items: center; gap: 3px; margin-left: 2px; }
+  .lab-b-dots i { display: block; box-sizing: border-box; width: 5px; height: 5px; border-radius: 50%; border: 1.5px solid var(--lab-ink2); opacity: .55; }
+  .lab-b-dots i.on { background: var(--lab-green); border-color: var(--lab-green); opacity: 1; }
+  .lab-b-dots i.bad { background: var(--lab-red); border-color: var(--lab-red); opacity: 1; }
+}
+/* Narrow phones (360-375 px and below): keep the bottom bar clear of the thumbstick at bottom left. */
+@media (max-width: 379.98px) {
+  .lab-read { bottom: 12px; padding: 4px 8px; }
+  .lab-read-bar { gap: 3px; }
+  .lab-b-op { display: none; }
+  .lab-b-pct { margin-left: 0; }
+  .lab-b-dots { margin-left: 1px; gap: 2px; }
+  .lab-b-dots i { width: 4px; height: 4px; border-width: 1px; }
+}
+@media (max-width: 349.98px) {
+  .lab-read { right: 6px; padding: 4px 6px; font-size: 10px; }
+  .lab-read-bar { gap: 2px; }
+  .lab-b-av { font-size: 10.5px; }
+}
+@media (max-width: 329.98px) {
+  .lab-read { padding: 3px 5px; font-size: 9px; }
+  .lab-b-av { font-size: 9.5px; }
+  .lab-b-dots i { width: 3.5px; height: 3.5px; }
 }
 </style>
 </head>
@@ -210,8 +250,9 @@ html.dark .lab-reset { color: #10201a; }
         <span class="lab-budget-track" aria-hidden="true"><i id="labBudgetFill"></i></span>
         <p class="lab-budget-msg" id="labBudgetMsg" role="alert" hidden></p>
       </div>
-      <div class="lab-read" id="labRead" aria-live="polite"></div>
     </div>
+    <div class="lab-read" id="labRead" aria-live="polite" hidden></div>
+    <button type="button" class="lab-pill" id="labPill" hidden>Click to look around</button>
     <div class="lab-prompt" id="labPrompt" hidden><button type="button" id="labPromptBtn"></button></div>
     <div class="lab-card" id="labCard" hidden></div>
     <div class="lab-stick" id="labStick" hidden aria-hidden="true"><i id="labStickKnob"></i></div>
@@ -221,6 +262,6 @@ html.dark .lab-reset { color: #10201a; }
   <p class="lab-back"><a href="../index.html#l1-1">← Back to lesson 1.1 · Business activity, added value &amp; economic sectors</a></p>
 </main>
 
-<script defer src="lab.js?v=lab-9"></script>
+<script defer src="lab.js?v=lab-11"></script>
 </body>
 </html>

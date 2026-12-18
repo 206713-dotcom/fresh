@@ -187,11 +187,10 @@ price_board_frame = [
   gbox(-1.99, 2.35, -4.45, 0.08, 1.0, 0.10),
   gbox(1.09, 2.35, -4.45, 0.08, 1.0, 0.10)
 ] | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
-price_board_header = gbox(-0.45, 2.72, -4.43, 2.84, 0.16, 0.02) | mat("lime", (0.72, 0.84, 0.50), roughness=0.8);
-price_board_title = gtext("HEARTH AND GRAIN", -0.45, 2.68, -4.415, 0.115, 0.02) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
-price_board_line_1 = gtext("PLAIN 2.50", -0.45, 2.43, -4.425, 0.115, 0.02) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
-price_board_line_2 = gtext("SEEDED 2.90", -0.45, 2.24, -4.425, 0.115, 0.02) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
-price_board_line_3 = gtext("SOURDOUGH 3.20", -0.45, 2.05, -4.425, 0.115, 0.02) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
+# The board face is lettered by a 512 px wide canvas texture drawn in lab/lab.js, so the sign reads
+# "ALL LOAVES £2.50" in one line (including the £, which text3d cannot draw) and never contradicts
+# the £2.50 selling price the lab uses.
+price_board_face = gbox(-0.45, 2.35, -4.435, 2.98, 0.98, 0.01) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
 prop_wall_shelf = [
   gbox(-0.45, 1.28, -4.44, 1.0, 0.05, 0.22),
   gbox(-0.80, 1.22, -4.46, 0.06, 0.12, 0.18),
@@ -313,6 +312,47 @@ prop_stool_2 = [
   gcyl(1.35, 0.64, 2.35, 0.19, 0.06),
   gcyl(1.35, 0.305, 2.35, 0.045, 0.61)
 ] | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+
+# ---------------- delivery props near the spawn point (front middle of the room) ----------------
+# The sack trolley stands just ahead of the spawn (about 0.9 m, inside the first frame on phone and
+# desktop); the delivery pile sits against the front wall to the player's left. Every piece keeps
+# its nearest edge at z >= 2.99, which leaves a clear 1.36 m walking lane between the props and the
+# counter front (z = 1.625) and a walk-through corridor between the crate stack and the trolley.
+# All bottoms sit on the floor so lab.js gives each one a collider and a contact shadow.
+
+# sack trolley: toe plate, upright frame, handle, two wheels and a loaded sack
+prop_trolley_base = gbox(2.40, 0.08, 3.20, 0.44, 0.16, 0.42) | mat("iron", (0.11, 0.16, 0.14), metallic=0.2, roughness=0.55);
+prop_trolley_rail_1 = gbox(2.25, 0.64, 3.40, 0.05, 0.96, 0.05) | mat("iron", (0.11, 0.16, 0.14), metallic=0.2, roughness=0.55);
+prop_trolley_rail_2 = gbox(2.55, 0.64, 3.40, 0.05, 0.96, 0.05) | mat("iron", (0.11, 0.16, 0.14), metallic=0.2, roughness=0.55);
+prop_trolley_bar_1 = gbox(2.40, 0.42, 3.40, 0.34, 0.04, 0.04) | mat("iron", (0.11, 0.16, 0.14), metallic=0.2, roughness=0.55);
+prop_trolley_bar_2 = gbox(2.40, 0.78, 3.40, 0.34, 0.04, 0.04) | mat("iron", (0.11, 0.16, 0.14), metallic=0.2, roughness=0.55);
+prop_trolley_handle = gbox(2.40, 1.15, 3.40, 0.42, 0.06, 0.08) | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+prop_trolley_wheel_1 = gsph(2.20, 0.07, 3.42, 0.07, segs=10) | mat("iron", (0.11, 0.16, 0.14), metallic=0.2, roughness=0.55);
+prop_trolley_wheel_2 = gsph(2.60, 0.07, 3.42, 0.07, segs=10) | mat("iron", (0.11, 0.16, 0.14), metallic=0.2, roughness=0.55);
+prop_trolley_sack = gbox(2.40, 0.37, 3.18, 0.36, 0.42, 0.30) | mat("cream", (0.94, 0.90, 0.80), roughness=0.9);
+prop_trolley_sack_neck = gbox(2.40, 0.63, 3.18, 0.24, 0.12, 0.22) | mat("paper", (0.92, 0.86, 0.74), roughness=0.85);
+
+# stack of two crates
+prop_crate_stack_1 = gbox(0.80, 0.22, 3.85, 0.64, 0.44, 0.46) | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+prop_crate_stack_1_label = gbox(0.80, 0.22, 4.086, 0.26, 0.14, 0.012) | mat("lime", (0.72, 0.84, 0.50), roughness=0.8);
+prop_crate_stack_2 = gbox(0.84, 0.57, 3.85, 0.54, 0.26, 0.40) | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+
+# stool
+prop_stool_near = [
+  gcyl(0.24, 0.64, 3.62, 0.19, 0.06),
+  gcyl(0.24, 0.305, 3.62, 0.045, 0.61)
+] | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+
+# flour sack on the floor
+prop_sack_near = gbox(-0.20, 0.20, 3.92, 0.44, 0.40, 0.40) | mat("cream", (0.94, 0.90, 0.80), roughness=0.9);
+prop_sack_near_neck = gbox(-0.20, 0.46, 3.92, 0.30, 0.14, 0.30) | mat("paper", (0.92, 0.86, 0.74), roughness=0.85);
+prop_sack_near_label = gbox(-0.20, 0.21, 4.126, 0.24, 0.14, 0.012) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
+
+# bread basket on the floor
+prop_bread_basket = gcyl(-0.78, 0.11, 3.74, 0.26, 0.22, segs=16) | mat("basket", (0.58, 0.40, 0.22), roughness=0.85);
+prop_bread_basket_loaf_1 = gloaf(-0.88, 0.25, 3.72, 0.09) | mat("bread", (0.62, 0.40, 0.18), roughness=0.85);
+prop_bread_basket_loaf_2 = gloaf(-0.70, 0.25, 3.68, 0.09) | mat("bread", (0.62, 0.40, 0.18), roughness=0.85);
+prop_bread_basket_loaf_3 = gloaf(-0.78, 0.27, 3.86, 0.09) | mat("bread", (0.62, 0.40, 0.18), roughness=0.85);
 
 # windowsill plants (left and right)
 prop_sill_pot_1 = gcyl(-5.78, 1.07, -0.6, 0.09, 0.14) | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);

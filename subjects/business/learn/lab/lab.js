@@ -25,7 +25,7 @@
   const enterBtn = $('labEnter'), hud = $('labHud'), readBox = $('labRead'), promptBox = $('labPrompt'), promptBtn = $('labPromptBtn');
   const budgetBox = $('labBudget'), spentEl = $('labSpent'), leftLbl = $('labLeftLbl'), leftEl = $('labLeft');
   const budgetFill = $('labBudgetFill'), budgetMsg = $('labBudgetMsg');
-  const cardBox = $('labCard'), stick = $('labStick'), knob = $('labStickKnob');
+  const cardBox = $('labCard'), stick = $('labStick'), knob = $('labStickKnob'), pill = $('labPill');
 
   /* The lesson's own numbers (data/lessons.json 1.1): price £2.50, buyer's budget £1.00 per loaf for
      bought-in materials, target at least £1.20 of added value. Money in whole pence so the working is
@@ -53,8 +53,16 @@
     { id: 'energy', solid: 'oven', title: 'The oven', kicker: 'Syllabus 1.1 · Added value',
       prompt: 'The oven · energy £0.10 (not bought-in)' },
   ];
-  const GLB = '../site/models/bakery.glb?v=lab-6', POSTER = '../site/models/loaf.png?v=lab-1';
+  const GLB = '../site/models/bakery.glb?v=lab-7', POSTER = '../site/models/loaf.png?v=lab-1';
   const ROOM = { hx: 6, hz: 4.5 }, R = 0.3, EYE = 1.6, SPEED = 2.2, REACH = 1.5;
+  /* Spawn: 1.5 m further into the room than the old start (z 4.13 vs 3.3), turned about 25 degrees
+     off the back wall (22 degree yaw, toward the shelf) and tipped down slightly so the first frame
+     has foreground depth: ingredients shelf on the left, oven glow on the right, counter in the
+     middle distance. Nothing important is behind the player at spawn. */
+  const SPAWN = { x: 2.45, z: 4.13, yaw: 22 * Math.PI / 180, pitch: -10 * Math.PI / 180 };
+  /* The price board face: one 512 px wide canvas, drawn once. One big line, "ALL LOAVES £2.50",
+     larger than the shop name above it, so nothing in the room contradicts the £2.50 price. */
+  const BOARD = { w: 512, h: 176, title: 'HEARTH & GRAIN', price: 'ALL LOAVES £2.50' };
   const isTouch = () => !!(window.matchMedia && (matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints || 0) > 0));
   const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const money = p => '£' + (p / 100).toFixed(2);
@@ -117,7 +125,13 @@
   function readout() {
     const bought = spent(), av = PRICE - bought, pct = Math.round(av / PRICE * 100);
     const i = opt('ing', pick.ing), p = opt('pack', pick.pack);
-    readBox.innerHTML = `<span class="lab-r-row"><span>Selling price</span><b>${money(PRICE)}</b></span>
+    /* The same numbers in two shapes: the full corner panel on wide screens, and a single-line bar
+       at the bottom of the stage on screens under 700 px (CSS chooses which one is shown). */
+    readBox.setAttribute('aria-label', `Selling price ${money(PRICE)}, bought-in ${money(bought)}, added value ${money(av)}, ${pct}% of price.`
+      + ` Ingredients: ${i ? cap(i.name) : 'not chosen'}. Packaging: ${p ? cap(p.name) : 'not chosen'}.`
+      + (wages ? ` Wages counted ${money(WAGES)} — not bought-in.` : ''));
+    readBox.innerHTML = `<div class="lab-read-full">
+      <span class="lab-r-row"><span>Selling price</span><b>${money(PRICE)}</b></span>
       <span class="lab-r-row${wages ? ' lab-r-bad' : ''}"><span>Bought-in</span><b>${money(bought)}</b></span>
       <span class="lab-r-row lab-r-big"><span>Added value</span><b>${money(av)}</b></span>
       <span class="lab-r-row"><span>Added value % of price</span><b>${pct}%</b></span>
@@ -125,7 +139,9 @@
         <span class="${i ? 'on' : ''}">${i ? '✓ Ingredients: ' + cap(i.name) + ' ' + money(i.cost) : '○ Ingredients not chosen'}</span>
         <span class="${p ? 'on' : ''}">${p ? '✓ Packaging: ' + cap(p.name) + ' ' + money(p.cost) : '○ Packaging not chosen'}</span>
         ${wages ? `<span class="bad">✗ Wages counted ${money(WAGES)} — not bought-in</span>` : ''}
-      </span>`;
+      </span>
+    </div>
+    <div class="lab-read-bar" aria-hidden="true"><span class="lab-b-num">${money(PRICE)}</span><span class="lab-b-op">−</span><span class="lab-b-num${wages ? ' bad' : ''}">${money(bought)}</span><span class="lab-b-op">=</span><b class="lab-b-av">${money(av)}</b><span class="lab-b-pct">${pct}%</span><span class="lab-b-dots"><i class="${i ? 'on' : ''}"></i><i class="${p ? 'on' : ''}"></i><i class="${wages ? 'bad' : ''}"></i></span></div>`;
   }
 
   function budgetBar() {
@@ -216,8 +232,24 @@
   }
 
   function revealCard() {
-    cardBox.hidden = false; promptBox.hidden = true; stick.hidden = true;
+    cardBox.hidden = false; promptBox.hidden = true; stick.hidden = true; hidePill();
     if (document.pointerLockElement === canvas && document.exitPointerLock) document.exitPointerLock();
+  }
+
+  /* ---------- the bottom-centre "Click to look around" pill (desktop, after a card closes) ---------- */
+  let pillTimer = 0, pillFade = 0, everIn = false;
+  function hidePill() {
+    clearTimeout(pillTimer); clearTimeout(pillFade);
+    pill.hidden = true; pill.classList.remove('fade');
+  }
+  function showPill() {
+    if (isTouch()) return;
+    clearTimeout(pillTimer); clearTimeout(pillFade);
+    pill.hidden = false; pill.classList.remove('fade');
+    pillTimer = setTimeout(() => {
+      pill.classList.add('fade');
+      pillFade = setTimeout(() => { pill.hidden = true; pill.classList.remove('fade'); }, reduce() ? 0 : 750);
+    }, 4000);
   }
 
   function openCard(s) {
@@ -228,7 +260,7 @@
   }
   function closeCard() {
     open = null; fb = { refuse: '', oc: '' }; cardBox.hidden = true;
-    if (isTouch()) stick.hidden = false; else enterBtn.hidden = false;   /* desktop: click to walk in again */
+    if (isTouch()) stick.hidden = false; else showPill();   /* desktop: small pill, fades after 4 s */
   }
   function showDecision() {
     open = 'decision';
@@ -274,9 +306,9 @@
   function reset() {
     pick.ing = null; pick.pack = null; wages = false; lastChoice = null;
     fb = { refuse: '', oc: '' }; open = null; cardBox.hidden = true;
-    player.x = 0; player.z = 3.3; player.yaw = 0; player.pitch = 0;
+    player.x = SPAWN.x; player.z = SPAWN.z; player.yaw = SPAWN.yaw; player.pitch = SPAWN.pitch;
     renderAll();
-    if (isTouch()) stick.hidden = false; else enterBtn.hidden = false;
+    if (isTouch()) stick.hidden = false; else showPill();
   }
 
   cardBox.addEventListener('click', e => {
@@ -298,14 +330,14 @@
   /* ---------- three.js: imported only when the page starts ---------- */
   let THREE = null, renderer = null, scene = null, camera = null;
   let colliders = [], stationBoxes = {}, raf = 0, dead = false;
-  const player = { x: 0, z: 3.3, yaw: 0, pitch: 0 };
+  const player = { x: SPAWN.x, z: SPAWN.z, yaw: SPAWN.yaw, pitch: SPAWN.pitch };
   const keys = {}; let stickVec = { x: 0, y: 0 }, bob = 0, bobPhase = 0, near = null;
   let locked = false, frames = 0, fpsT = 0, fps = 0;
 
   function fallback() {
     dead = true; cancelAnimationFrame(raf);
     canvas.hidden = true; loadBox.hidden = true; enterBtn.hidden = true; stick.hidden = true;
-    promptBox.hidden = true; hud.hidden = true; cardBox.hidden = true;
+    promptBox.hidden = true; hud.hidden = true; readBox.hidden = true; cardBox.hidden = true; hidePill();
     poster.src = POSTER; poster.hidden = false;
   }
 
@@ -321,6 +353,29 @@
     g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  /* The price board face: one 512 px wide canvas texture, drawn once. A lime header with the shop
+     name, then one big line, "ALL LOAVES £2.50", larger than the rest so the board never contradicts
+     the £2.50 selling price the maths uses. Anisotropic filtering keeps it crisp at close range. */
+  function boardTexture() {
+    const c = document.createElement('canvas'); c.width = BOARD.w; c.height = BOARD.h;
+    const g = c.getContext('2d');
+    g.fillStyle = '#1c4632'; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = '#c6da90'; g.fillRect(13, 12, c.width - 26, 28);
+    g.fillStyle = '#173a29'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '600 20px Georgia, "Times New Roman", serif';
+    g.fillText(BOARD.title, c.width / 2, 27);
+    g.fillStyle = '#f8f1dd';
+    let px = 66;
+    for (;;) { g.font = `700 ${px}px Georgia, "Times New Roman", serif`; if (g.measureText(BOARD.price).width <= c.width - 44 || px <= 24) break; px -= 2; }
+    g.fillText(BOARD.price, c.width / 2, 112);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
     return tex;
   }
 
@@ -388,6 +443,13 @@
       p.position.set(x, 2.28, z); scene.add(p);
     });
 
+    /* the price board face: the 512 px canvas texture on a plane just in front of the board */
+    const boardFace = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 1.031),
+      new THREE.MeshStandardMaterial({ map: boardTexture(), roughness: 0.86, metalness: 0 }));
+    boardFace.name = 'price_board_lettering';
+    boardFace.position.set(-0.45, 2.35, -4.428);
+    scene.add(boardFace);
+
     camera = new THREE.PerspectiveCamera(70, stage.clientWidth / stage.clientHeight, 0.05, 60);
     camera.position.set(player.x, EYE, player.z);
     camera.rotation.order = 'YXZ';
@@ -431,8 +493,8 @@
     if (!isTouch()) {
       document.addEventListener('pointerlockchange', () => {
         locked = document.pointerLockElement === canvas;
-        if (locked) enterBtn.hidden = true;
-        else if (!open) enterBtn.hidden = false;
+        if (locked) { everIn = true; hidePill(); enterBtn.hidden = true; }
+        else if (!open) { if (everIn) showPill(); else enterBtn.hidden = false; }
       });
       document.addEventListener('mousemove', e => {
         if (!locked) return;
@@ -441,7 +503,7 @@
       });
     }
 
-    loadBox.hidden = true; hud.hidden = false;
+    loadBox.hidden = true; hud.hidden = false; readBox.hidden = false;
     renderAll();
     if (isTouch()) stick.hidden = false; else enterBtn.hidden = false;
     loop();
@@ -528,6 +590,7 @@
   addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
   addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
   enterBtn.addEventListener('click', requestLock);
+  pill.addEventListener('click', requestLock);
   canvas.addEventListener('click', () => { if (!isTouch() && !open) requestLock(); });
   promptBtn.addEventListener('click', e => { e.preventDefault(); if (near) openCard(near); });
 
@@ -581,6 +644,10 @@
     get near() { return near ? near.id : null; },
     get open() { return open === 'decision' ? 'decision' : (open ? open.id : null); },
     get colliders() { return colliders.length; },
+    get boxes() { return colliders.map(b => ({ name: b.name, minX: +b.minX.toFixed(3), maxX: +b.maxX.toFixed(3), minZ: +b.minZ.toFixed(3), maxZ: +b.maxZ.toFixed(3) })); },
+    get spawn() { return { x: SPAWN.x, z: SPAWN.z, yaw: +SPAWN.yaw.toFixed(3), pitch: +SPAWN.pitch.toFixed(3) }; },
+    get board() { return { width: BOARD.w, height: BOARD.h, price: BOARD.price, title: BOARD.title }; },
+    get pill() { return { hidden: pill.hidden, fade: pill.classList.contains('fade'), text: pill.innerText.trim(), opacity: pill.hidden ? 0 : +getComputedStyle(pill).opacity }; },
     get touch() { return isTouch(); },
     get shadows() { return renderer ? renderer.shadowMap.enabled : null; },
     get pixelRatio() { return renderer ? renderer.getPixelRatio() : null; },
