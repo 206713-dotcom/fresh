@@ -360,3 +360,11 @@ body[data-lit-route="course"] #page .crumb { margin: 0; }
 .lf-pts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 14px; }
 .lf-pts li { display: flex; gap: 10px; align-items: flex-start; }
 .lf-pts li > span { background: var(--gallery-inset); color: var(--gallery-ink); }
+
+
+/* Original text access alongside literature exam answers */
+.lc-source-access { margin: 12px 0 18px; padding: 14px 16px; border: 1px solid var(--gallery-line); border-left: 3px solid var(--gallery-accent); border-radius: 12px; background: var(--gallery-card); }
+.lc-source-access h3 { margin: 0 0 6px; font: 600 16px/1.35 Jost, system-ui, sans-serif; }
+.lc-source-access p { margin: 6px 0; font: 400 14px/1.55 Jost, system-ui, sans-serif; }
+.lc-source-access label { display: block; margin-top: 10px; font: 500 14px/1.5 Jost, system-ui, sans-serif; }
+.lc-source-access .lc-write { display: block; margin-top: 6px; }
