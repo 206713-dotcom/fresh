@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob: https://gc.zgo.at; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' blob: https://junyi-chai.github.io; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="EcBiz Business 3D lab: walk the Hearth & Grain bakery and see where a £2.50 loaf's added value comes from.">
+<title>3D lab · EcBiz Business</title>
+<link rel="icon" href="../../../../fresh.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3f2ef">
+<link rel="stylesheet" href="../site/fonts.css?v=biz-7">
+<link rel="stylesheet" href="../../../../fresh-subject-header.css?v=2">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }
+</script>
+<script>
+/* The theme shop saves its theme id under ecbiz_theme; only "midnight" is dark, and it is the same
+   html.dark class theme-shop.js puts on <html> everywhere else. Read here, before first paint, so
+   the room page opens in the theme the student chose. */
+(function () { try { if (/midnight/.test(localStorage.getItem('ecbiz_theme') || '')) document.documentElement.classList.add('dark'); } catch (e) { } })();
+</script>
+<style>
+/* Self-contained on purpose (the idea copied from the Chemistry lab page): the room page keeps its
+   own light/dark palette in the site's forest-green and cream, so nothing here depends on the
+   single-page app's CSS. */
+:root {
+  --lab-bg: #f3f2ef; --lab-panel: #fffefa; --lab-ink: #142a23; --lab-ink2: #3f5a50;
+  --lab-line: rgba(20, 42, 35, .16); --lab-green: #2f7a55; --lab-lime: #cfe2b0;
+  --lab-oak: #8a5a33; --lab-card: #fffefa;
+}
+html.dark {
+  --lab-bg: #16211c; --lab-panel: #1b2822; --lab-ink: #e8f0eb; --lab-ink2: #b8c9c0;
+  --lab-line: rgba(232, 240, 235, .18); --lab-green: #6fc394; --lab-lime: #2f4a3c;
+  --lab-oak: #a97a4d; --lab-card: #16211c;
+}
+html, body { margin: 0; padding: 0; overscroll-behavior: none; }
+body { background: var(--lab-bg); color: var(--lab-ink); font: 400 15px/1.55 Jost, system-ui, sans-serif; }
+.lab-main { max-width: 1080px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-left, 0px)) 40px max(16px, env(safe-area-inset-right, 0px)); }
+.lab-head h1 { margin: 10px 0 2px; font: 500 30px/1.15 Jost, system-ui, sans-serif; letter-spacing: -.01em; }
+.lab-head p { margin: 0 0 14px; color: var(--lab-ink2); font-size: 15.5px; }
+.lab-stage { position: relative; height: min(72vh, 660px); min-height: 320px; border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--lab-line); background: #20160e; }
+html.dark .lab-stage { background: #0d1613; }
+.lab-stage { touch-action: none; -webkit-user-select: none; user-select: none; }
+.lab-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.lab-stage canvas[hidden], .lab-poster[hidden], .lab-load[hidden], .lab-enter[hidden], .lab-read[hidden], .lab-prompt[hidden], .lab-card[hidden], .lab-stick[hidden] { display: none; }
+.lab-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.lab-vig { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 52%, rgba(18, 12, 6, .42) 100%); }
+.lab-load { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; justify-items: center;
+  color: #f3e9d8; font-size: 14px; text-align: center; padding: 0 20px; }
+.lab-bar { display: block; width: min(260px, 60vw); height: 6px; border-radius: 999px; background: rgba(243, 233, 216, .22); overflow: hidden; }
+.lab-bar i { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--lab-lime); transition: width .2s; }
+.lab-enter { position: absolute; z-index: 4; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; gap: 6px; justify-items: center;
+  border: 1px solid rgba(243, 233, 216, .5); border-radius: 14px; padding: 14px 22px; cursor: pointer;
+  background: rgba(20, 14, 8, .62); color: #f3e9d8; font: 500 17px Jost, system-ui, sans-serif; }
+.lab-enter span { font-size: 12.5px; font-weight: 400; color: rgba(243, 233, 216, .82); }
+.lab-read { position: absolute; z-index: 3; top: 12px; left: 12px; display: grid; gap: 3px; min-width: 190px;
+  background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 12px; padding: 10px 12px;
+  font-size: 13px; color: var(--lab-ink2); font-variant-numeric: tabular-nums; }
+.lab-r-row { display: flex; justify-content: space-between; gap: 14px; }
+.lab-r-row b { font-weight: 500; color: var(--lab-ink); }
+.lab-r-big b { font-size: 19px; font-weight: 500; color: var(--lab-green); }
+.lab-r-ticks { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; padding-top: 6px; border-top: 1px dashed var(--lab-line); font-size: 12px; }
+.lab-r-ticks .on { color: var(--lab-green); font-weight: 500; }
+.lab-prompt { position: absolute; z-index: 4; left: 50%; bottom: 18px; transform: translateX(-50%); }
+.lab-prompt button { border: 1px solid rgba(243, 233, 216, .5); border-radius: 999px; padding: 9px 18px; cursor: pointer;
+  background: rgba(20, 14, 8, .68); color: #f3e9d8; font: 500 14px Jost, system-ui, sans-serif; }
+.lab-card { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(400px, calc(100% - 32px));
+  background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 14px; padding: 16px 18px;
+  color: var(--lab-ink2); font-size: 14px; }
+.lab-card-kicker { margin: 0 0 2px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lab-green); font-weight: 500; }
+.lab-card h2 { margin: 0 0 4px; font: 500 18px Jost, system-ui, sans-serif; color: var(--lab-ink); }
+.lab-card-cost { margin: 0 0 8px; font-size: 22px; font-weight: 500; color: var(--lab-green); font-variant-numeric: tabular-nums; }
+.lab-card p { margin: 0 0 8px; }
+.lab-card-sentence { padding: 8px 10px; border-left: 3px solid var(--lab-green); border-radius: 6px; background: rgba(47, 122, 85, .08); color: var(--lab-ink); }
+html.dark .lab-card-sentence { background: rgba(111, 195, 148, .1); }
+.lab-card .lab-close { margin-top: 4px; border: 1px solid var(--lab-line); border-radius: 999px; background: none;
+  color: var(--lab-ink); padding: 7px 16px; cursor: pointer; font: 500 13.5px Jost, system-ui, sans-serif; }
+.lab-stick { position: absolute; z-index: 2; left: 18px; bottom: 18px; width: 112px; height: 112px; border-radius: 50%;
+  border: 1px solid rgba(243, 233, 216, .4); background: rgba(20, 14, 8, .35); touch-action: none; }
+.lab-stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+  background: rgba(243, 233, 216, .75); }
+.lab-note { margin: 16px 0 0; color: var(--lab-ink2); font-size: 14px; max-width: 70ch; }
+.lab-back { margin: 10px 0 0; }
+.lab-back a { color: var(--lab-green); font-weight: 500; text-decoration: none; }
+.lab-back a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .lab-head h1 { font-size: 24px; }
+  .lab-stage { height: min(64vh, 520px); }
+  .lab-read { min-width: 160px; font-size: 12px; padding: 8px 10px; }
+  .lab-prompt { left: auto; right: 12px; bottom: 22px; transform: none; max-width: calc(100% - 160px); }
+  .lab-prompt button { white-space: normal; line-height: 1.3; text-align: left; }
+}
+</style>
+</head>
+<body>
+<nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="../index.html">EcBiz Business</a>
+</nav>
+
+<main class="lab-main">
+  <header class="lab-head">
+    <h1>3D lab</h1>
+    <p>Walk around the bakery. Everything you can see costs money.</p>
+  </header>
+
+  <div class="lab-stage" id="labStage">
+    <canvas id="labCanvas" aria-label="A walkable 3D bakery. Move with W A S D or the arrow keys, look with the mouse, and visit the three stations to see what a loaf costs." role="img"></canvas>
+    <img id="labPoster" class="lab-poster" alt="A seeded loaf on a wooden board with a paper bag, a printed box and a gift tin." hidden>
+    <div class="lab-vig" aria-hidden="true"></div>
+    <div class="lab-load" id="labLoad"><span class="lab-bar"><i id="labBarI"></i></span><span id="labLoadTxt">Opening the bakery…</span></div>
+    <button type="button" class="lab-enter" id="labEnter" hidden>Click to walk in<span>WASD or arrows to move · mouse to look · Esc to release</span></button>
+    <div class="lab-read" id="labRead" hidden aria-live="polite"></div>
+    <div class="lab-prompt" id="labPrompt" hidden><button type="button" id="labPromptBtn"></button></div>
+    <div class="lab-card" id="labCard" hidden></div>
+    <div class="lab-stick" id="labStick" hidden aria-hidden="true"><i id="labStickKnob"></i></div>
+  </div>
+
+  <p class="lab-note">Added value is the selling price minus the cost of bought-in materials and components. Exam tip: wages, rent, energy and advertising are never deducted when calculating added value — they are paid out of it, not taken off the price first.</p>
+  <p class="lab-back"><a href="../index.html#l1-1">← Back to lesson 1.1 · Business activity, added value &amp; economic sectors</a></p>
+</main>
+
+<script defer src="lab.js?v=lab-8"></script>
+</body>
+</html>

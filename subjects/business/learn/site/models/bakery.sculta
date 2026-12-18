@@ -1,0 +1,320 @@
+# Hearth and Grain bakery - walkable room for EcBiz Business 3D lab (lesson 1.1).
+# Modelled in Sculta (Z-up); exported to glTF (Y-up): sculta (x, y, z) -> gltf (x, z, -y).
+# The helpers below take glTF coordinates (X right, Y up, Z toward the viewer) so the
+# layout matches the room constants in lab/lab.js: 12 m x 9 m, 3.2 m ceiling.
+
+def gbox(x, y, z, sx, sy, sz) = box(sx, sz, sy, at=(x, -z, y));
+def gcyl(x, y, z, r, h, segs=12) = cyl(r, h, segs=segs, at=(x, -z, y));
+def gsph(x, y, z, r, segs=12) = sphere(r, segs=segs, at=(x, -z, y));
+def gloaf(x, y, z, r=0.12) = sphere(r, segs=12) | scale(1.5, 0.9, 0.85) | move(x, -z, y);
+def gtext(s, x, y, z, h=0.12, d=0.02) = text3d(s, height=h, depth=d) | rot(90, 0, 0) | move(x, -z, y);
+
+# ---------------- room shell ----------------
+floor = gbox(0, -0.06, 0, 12.2, 0.12, 9.2) | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+floor_seams = [
+  gbox(-5, 0.004, 0, 0.025, 0.008, 9), gbox(-4, 0.004, 0, 0.025, 0.008, 9),
+  gbox(-3, 0.004, 0, 0.025, 0.008, 9), gbox(-2, 0.004, 0, 0.025, 0.008, 9),
+  gbox(-1, 0.004, 0, 0.025, 0.008, 9), gbox(0, 0.004, 0, 0.025, 0.008, 9),
+  gbox(1, 0.004, 0, 0.025, 0.008, 9), gbox(2, 0.004, 0, 0.025, 0.008, 9),
+  gbox(3, 0.004, 0, 0.025, 0.008, 9), gbox(4, 0.004, 0, 0.025, 0.008, 9),
+  gbox(5, 0.004, 0, 0.025, 0.008, 9),
+  gbox(0, 0.004, -3.2, 12, 0.008, 0.025), gbox(0, 0.004, -1.1, 12, 0.008, 0.025),
+  gbox(0, 0.004, 1.0, 12, 0.008, 0.025), gbox(0, 0.004, 3.1, 12, 0.008, 0.025)
+] | mat("oak-dark", (0.38, 0.24, 0.12), roughness=0.82);
+
+ceiling = gbox(0, 3.26, 0, 12.2, 0.12, 9.2) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
+beams = [
+  gbox(0, 3.05, -3.2, 12, 0.16, 0.18), gbox(0, 3.05, -1.1, 12, 0.16, 0.18),
+  gbox(0, 3.05, 1.0, 12, 0.16, 0.18), gbox(0, 3.05, 3.1, 12, 0.16, 0.18)
+] | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+
+# Walls, thickness 0.16, inner faces at x=+-6 and z=+-4.5. Two window openings and a door.
+wall_back = [
+  gbox(-1.005, 1.6, -4.58, 10.31, 3.2, 0.16),
+  gbox(5.705, 1.6, -4.58, 0.91, 3.2, 0.16),
+  gbox(4.7, 2.7, -4.58, 1.1, 1.0, 0.16)
+] | mat("cream", (0.94, 0.90, 0.80), roughness=0.9);
+wall_front = gbox(0, 1.6, 4.58, 12.32, 3.2, 0.16) | mat("cream", (0.94, 0.90, 0.80), roughness=0.9);
+wall_left = [
+  gbox(-6.08, 1.6, -2.94, 0.16, 3.2, 3.28),
+  gbox(-6.08, 1.6, 2.94, 0.16, 3.2, 3.28),
+  gbox(-6.08, 0.475, 0, 0.16, 0.95, 2.6),
+  gbox(-6.08, 2.825, 0, 0.16, 0.75, 2.6)
+] | mat("cream", (0.94, 0.90, 0.80), roughness=0.9);
+wall_right = [
+  gbox(6.08, 1.6, -2.94, 0.16, 3.2, 3.28),
+  gbox(6.08, 1.6, 2.94, 0.16, 3.2, 3.28),
+  gbox(6.08, 0.475, 0, 0.16, 0.95, 2.6),
+  gbox(6.08, 2.825, 0, 0.16, 0.75, 2.6)
+] | mat("cream", (0.94, 0.90, 0.80), roughness=0.9);
+
+# Forest green wainscot panels, 0.9 m high, with an oak cap rail.
+wainscot = [
+  gbox(-0.925, 0.44, -4.485, 10.15, 0.88, 0.03),
+  gbox(5.625, 0.44, -4.485, 0.75, 0.88, 0.03),
+  gbox(0, 0.44, 4.485, 12, 0.88, 0.03),
+  gbox(-5.985, 0.44, 0, 0.03, 0.88, 9.0),
+  gbox(5.985, 0.44, 0, 0.03, 0.88, 9.0)
+] | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
+wainscot_rail = [
+  gbox(-0.925, 0.91, -4.475, 10.15, 0.05, 0.06),
+  gbox(5.625, 0.91, -4.475, 0.75, 0.05, 0.06),
+  gbox(0, 0.91, 4.475, 12, 0.05, 0.06),
+  gbox(-5.975, 0.91, 0, 0.06, 0.05, 9.0),
+  gbox(5.975, 0.91, 0, 0.06, 0.05, 9.0)
+] | mat("oak-dark", (0.38, 0.24, 0.12), roughness=0.82);
+
+# ---------------- two windows (left and right walls) ----------------
+window_left_glass = gbox(-6.01, 1.70, 0, 0.03, 1.42, 2.52) | mat("daylight", (1.0, 0.95, 0.84), emissive=(0.92, 0.84, 0.62), roughness=0.25);
+window_right_glass = gbox(6.01, 1.70, 0, 0.03, 1.42, 2.52) | mat("daylight", (1.0, 0.95, 0.84), emissive=(0.92, 0.84, 0.62), roughness=0.25);
+window_left_frame = [
+  gbox(-5.94, 2.45, 0, 0.14, 0.12, 2.8),
+  gbox(-5.90, 0.95, 0, 0.28, 0.10, 2.9),
+  gbox(-5.94, 1.70, -1.30, 0.14, 1.5, 0.12),
+  gbox(-5.94, 1.70, 1.30, 0.14, 1.5, 0.12)
+] | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+window_right_frame = [
+  gbox(5.94, 2.45, 0, 0.14, 0.12, 2.8),
+  gbox(5.90, 0.95, 0, 0.28, 0.10, 2.9),
+  gbox(5.94, 1.70, -1.30, 0.14, 1.5, 0.12),
+  gbox(5.94, 1.70, 1.30, 0.14, 1.5, 0.12)
+] | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+window_mullions = [
+  gbox(-5.97, 1.70, 0, 0.06, 1.4, 0.05),
+  gbox(-5.97, 1.70, 0, 0.06, 0.05, 2.5),
+  gbox(5.97, 1.70, 0, 0.06, 1.4, 0.05),
+  gbox(5.97, 1.70, 0, 0.06, 0.05, 2.5)
+] | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+
+# ---------------- door (back wall, right) ----------------
+door = gbox(4.7, 1.09, -4.50, 1.06, 2.14, 0.06) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
+door_frame = [
+  gbox(4.09, 1.1, -4.44, 0.12, 2.3, 0.14),
+  gbox(5.31, 1.1, -4.44, 0.12, 2.3, 0.14),
+  gbox(4.7, 2.25, -4.44, 1.34, 0.12, 0.14)
+] | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+door_glass = gbox(4.7, 1.55, -4.465, 0.62, 0.60, 0.025) | mat("daylight", (1.0, 0.95, 0.84), emissive=(0.92, 0.84, 0.62), roughness=0.25);
+door_plate = gbox(4.7, 0.16, -4.46, 1.0, 0.20, 0.02) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_door_handle = gbox(5.12, 1.05, -4.42, 0.06, 0.22, 0.06) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_door_knob = gsph(5.12, 1.05, -4.36, 0.05, segs=10) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_door_mat = gbox(4.7, 0.011, -3.95, 1.0, 0.022, 0.55) | mat("lime", (0.72, 0.84, 0.50), roughness=0.85);
+
+# ---------------- ingredients shelf (back wall, left) ----------------
+shelf = [
+  gbox(-4.76, 1.025, -4.22, 0.08, 2.05, 0.42),
+  gbox(-2.44, 1.025, -4.22, 0.08, 2.05, 0.42),
+  gbox(-3.6, 1.025, -4.40, 2.4, 2.05, 0.04),
+  gbox(-3.6, 0.12, -4.22, 2.3, 0.05, 0.36),
+  gbox(-3.6, 0.62, -4.22, 2.3, 0.05, 0.36),
+  gbox(-3.6, 1.12, -4.22, 2.3, 0.05, 0.36),
+  gbox(-3.6, 1.62, -4.22, 2.3, 0.05, 0.36),
+  gbox(-3.6, 2.02, -4.22, 2.3, 0.05, 0.36)
+] | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+
+# bottom shelf: flour sacks
+prop_flour_sack_1 = gbox(-4.4, 0.355, -4.2, 0.40, 0.42, 0.28) | mat("cream", (0.94, 0.90, 0.80), roughness=0.9);
+prop_flour_sack_2 = gbox(-3.9, 0.325, -4.2, 0.36, 0.36, 0.28) | mat("kraft", (0.78, 0.65, 0.45), roughness=0.85);
+prop_flour_sack_3 = gbox(-3.35, 0.345, -4.2, 0.44, 0.40, 0.30) | mat("paper", (0.92, 0.86, 0.74), roughness=0.85);
+prop_flour_scoop = gbox(-2.85, 0.265, -4.2, 0.16, 0.24, 0.20) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+
+# second shelf: seed jars and a basket
+prop_jar_1 = gcyl(-4.4, 0.775, -4.2, 0.11, 0.26) | mat("amber", (0.78, 0.55, 0.25), roughness=0.35);
+prop_jar_2 = gcyl(-4.05, 0.775, -4.2, 0.11, 0.26) | mat("amber", (0.78, 0.55, 0.25), roughness=0.35);
+prop_jar_3 = gcyl(-3.7, 0.775, -4.2, 0.11, 0.26) | mat("amber", (0.78, 0.55, 0.25), roughness=0.35);
+prop_jar_4 = gcyl(-3.35, 0.775, -4.2, 0.11, 0.26) | mat("amber", (0.78, 0.55, 0.25), roughness=0.35);
+prop_jar_lid_1 = gcyl(-4.4, 0.925, -4.2, 0.115, 0.04) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_jar_lid_2 = gcyl(-4.05, 0.925, -4.2, 0.115, 0.04) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_jar_lid_3 = gcyl(-3.7, 0.925, -4.2, 0.115, 0.04) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_jar_lid_4 = gcyl(-3.35, 0.925, -4.2, 0.115, 0.04) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_basket_1 = gcyl(-2.85, 0.765, -4.2, 0.18, 0.24) | mat("basket", (0.58, 0.40, 0.22), roughness=0.85);
+
+# third shelf: basket of loaves and a brass tin
+prop_basket_2 = gcyl(-4.35, 1.265, -4.2, 0.20, 0.24) | mat("basket", (0.58, 0.40, 0.22), roughness=0.85);
+prop_loaf_shelf_1 = gloaf(-3.95, 1.27, -4.2, 0.12) | mat("bread", (0.62, 0.40, 0.18), roughness=0.85);
+prop_loaf_shelf_2 = gloaf(-3.60, 1.27, -4.2, 0.12) | mat("bread", (0.62, 0.40, 0.18), roughness=0.85);
+prop_loaf_shelf_3 = gloaf(-3.25, 1.27, -4.2, 0.12) | mat("bread", (0.62, 0.40, 0.18), roughness=0.85);
+prop_tin_1 = gcyl(-2.85, 1.265, -4.2, 0.10, 0.24) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+
+# fourth shelf: tins and printed boxes
+prop_tin_2 = gcyl(-4.4, 1.765, -4.2, 0.11, 0.24) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_tin_3 = gcyl(-4.05, 1.765, -4.2, 0.11, 0.24) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_box_1 = gbox(-3.55, 1.785, -4.2, 0.40, 0.28, 0.28) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
+prop_box_2 = gbox(-3.05, 1.765, -4.2, 0.36, 0.24, 0.26) | mat("lime", (0.72, 0.84, 0.50), roughness=0.8);
+
+# top shelf: basket and a lime plant
+prop_basket_top = gcyl(-4.2, 2.155, -4.2, 0.22, 0.22) | mat("basket", (0.58, 0.40, 0.22), roughness=0.85);
+prop_plant_shelf_pot = gcyl(-3.3, 2.125, -4.2, 0.10, 0.16) | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+prop_plant_shelf_leaf = gsph(-3.3, 2.30, -4.2, 0.16, segs=10) | mat("leaf", (0.45, 0.62, 0.26), roughness=0.8);
+
+# ---------------- oven (back wall, right) ----------------
+oven = [
+  gbox(2.5, 0.85, -4.06, 2.0, 1.40, 0.72),
+  gbox(2.5, 1.60, -4.05, 2.12, 0.10, 0.82),
+  gbox(1.58, 0.075, -4.36, 0.12, 0.15, 0.12),
+  gbox(3.42, 0.075, -4.36, 0.12, 0.15, 0.12),
+  gbox(1.58, 0.075, -3.76, 0.12, 0.15, 0.12),
+  gbox(3.42, 0.075, -3.76, 0.12, 0.15, 0.12)
+] | mat("iron", (0.11, 0.16, 0.14), metallic=0.2, roughness=0.55);
+solid_oven_trim = [
+  gbox(2.5, 1.60, -3.635, 2.12, 0.04, 0.03),
+  gbox(2.5, 1.22, -3.655, 1.0, 0.05, 0.05),
+  gcyl(1.75, 1.35, -3.66, 0.045, 0.05),
+  gcyl(2.0, 1.35, -3.66, 0.045, 0.05),
+  gcyl(2.25, 1.35, -3.66, 0.045, 0.05)
+] | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+solid_oven_doorframe = gbox(2.5, 0.82, -3.685, 1.32, 0.76, 0.03) | mat("iron", (0.11, 0.16, 0.14), metallic=0.2, roughness=0.55);
+oven_glow = gbox(2.5, 0.82, -3.66, 1.10, 0.55, 0.03) | mat("oven-glow", (1.0, 0.55, 0.20), emissive=(1.0, 0.42, 0.08), roughness=0.5);
+
+# oven top props
+prop_kettle = gcyl(1.95, 1.77, -4.05, 0.16, 0.24) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_kettle_lid = gsph(1.95, 1.91, -4.05, 0.05, segs=10) | mat("iron", (0.11, 0.16, 0.14), metallic=0.2, roughness=0.55);
+prop_oven_tray = gbox(2.85, 1.68, -4.05, 0.70, 0.05, 0.50) | mat("iron", (0.11, 0.16, 0.14), metallic=0.2, roughness=0.55);
+prop_oven_bread_1 = gloaf(2.72, 1.75, -4.05, 0.09) | mat("bread-light", (0.74, 0.52, 0.26), roughness=0.85);
+prop_oven_bread_2 = gloaf(3.02, 1.75, -4.05, 0.09) | mat("bread-light", (0.74, 0.52, 0.26), roughness=0.85);
+prop_herb_pot = gcyl(3.35, 1.72, -4.15, 0.10, 0.14) | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+prop_herb_leaf = gsph(3.35, 1.87, -4.15, 0.14, segs=10) | mat("leaf", (0.45, 0.62, 0.26), roughness=0.8);
+
+# ---------------- price board (back wall, centre) ----------------
+price_board = gbox(-0.45, 2.35, -4.47, 3.0, 1.0, 0.06) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
+price_board_frame = [
+  gbox(-0.45, 2.89, -4.45, 3.16, 0.08, 0.10),
+  gbox(-0.45, 1.81, -4.45, 3.16, 0.08, 0.10),
+  gbox(-1.99, 2.35, -4.45, 0.08, 1.0, 0.10),
+  gbox(1.09, 2.35, -4.45, 0.08, 1.0, 0.10)
+] | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+price_board_header = gbox(-0.45, 2.72, -4.43, 2.84, 0.16, 0.02) | mat("lime", (0.72, 0.84, 0.50), roughness=0.8);
+price_board_title = gtext("HEARTH AND GRAIN", -0.45, 2.68, -4.415, 0.115, 0.02) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
+price_board_line_1 = gtext("PLAIN 2.50", -0.45, 2.43, -4.425, 0.115, 0.02) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
+price_board_line_2 = gtext("SEEDED 2.90", -0.45, 2.24, -4.425, 0.115, 0.02) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
+price_board_line_3 = gtext("SOURDOUGH 3.20", -0.45, 2.05, -4.425, 0.115, 0.02) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
+prop_wall_shelf = [
+  gbox(-0.45, 1.28, -4.44, 1.0, 0.05, 0.22),
+  gbox(-0.80, 1.22, -4.46, 0.06, 0.12, 0.18),
+  gbox(-0.10, 1.22, -4.46, 0.06, 0.12, 0.18)
+] | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+prop_wall_basket = gcyl(-0.45, 1.425, -4.42, 0.20, 0.24) | mat("basket", (0.58, 0.40, 0.22), roughness=0.85);
+
+# ---------------- counter ----------------
+counter = gbox(0, 0.485, 1.125, 4.6, 0.87, 0.85) | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+solid_counter_panel = gbox(0, 0.48, 1.56, 4.3, 0.72, 0.04) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
+counter_stripe = gbox(0, 0.76, 1.585, 4.3, 0.05, 0.015) | mat("lime", (0.72, 0.84, 0.50), roughness=0.8);
+counter_kick = gbox(0, 0.08, 1.575, 4.4, 0.06, 0.03) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+solid_counter_top = gbox(0, 0.955, 1.125, 4.85, 0.07, 1.0) | mat("cream", (0.94, 0.90, 0.80), roughness=0.6);
+
+# packaging station: a stack of bags and boxes on the counter
+stack = [
+  gbox(-1.45, 1.12, 1.15, 0.50, 0.26, 0.42),
+  gbox(-1.05, 1.12, 1.15, 0.50, 0.26, 0.42),
+  gbox(-1.25, 1.40, 1.15, 0.56, 0.28, 0.44)
+] | mat("kraft", (0.78, 0.65, 0.45), roughness=0.85);
+prop_bag_1 = gbox(-2.0, 1.22, 1.15, 0.12, 0.42, 0.30) | mat("paper", (0.92, 0.86, 0.74), roughness=0.85);
+prop_bag_2 = gbox(-2.14, 1.20, 1.15, 0.10, 0.38, 0.30) | mat("cream", (0.94, 0.90, 0.80), roughness=0.9);
+prop_tin_stack_1 = gcyl(-1.25, 1.62, 1.15, 0.12, 0.16) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_tin_stack_2 = gcyl(-1.05, 1.60, 1.15, 0.10, 0.12) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_printed_box = gbox(-0.72, 1.14, 1.10, 0.30, 0.30, 0.36) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
+prop_printed_label = gbox(-0.72, 1.14, 0.912, 0.20, 0.10, 0.012) | mat("lime", (0.72, 0.84, 0.50), roughness=0.8);
+
+# counter centre and right: tray of loaves, scale, till, jars, chalk sign
+prop_tray = gbox(0.15, 1.02, 1.05, 1.20, 0.05, 0.55) | mat("oak-dark", (0.38, 0.24, 0.12), roughness=0.82);
+prop_counter_loaf_1 = gloaf(-0.25, 1.13, 1.05, 0.105) | mat("bread", (0.62, 0.40, 0.18), roughness=0.85);
+prop_counter_loaf_2 = gloaf(0.12, 1.13, 1.05, 0.105) | mat("bread", (0.62, 0.40, 0.18), roughness=0.85);
+prop_counter_loaf_3 = gloaf(0.48, 1.13, 1.05, 0.105) | mat("bread", (0.62, 0.40, 0.18), roughness=0.85);
+prop_scale = [
+  gbox(0.95, 1.05, 1.15, 0.34, 0.12, 0.34),
+  gcyl(0.95, 1.15, 1.15, 0.16, 0.04)
+] | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_register = gbox(1.65, 1.12, 1.10, 0.50, 0.26, 0.44) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_register_top = gbox(1.65, 1.30, 1.12, 0.42, 0.12, 0.36) | mat("iron", (0.11, 0.16, 0.14), metallic=0.2, roughness=0.55);
+prop_register_keys = gbox(1.65, 1.37, 1.14, 0.30, 0.02, 0.20) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
+prop_jar_counter = gcyl(1.25, 1.11, 1.35, 0.09, 0.24) | mat("amber", (0.78, 0.55, 0.25), roughness=0.35);
+prop_jar_counter_lid = gcyl(1.25, 1.245, 1.35, 0.095, 0.035) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_chalk_sign = gbox(0.75, 1.15, 1.38, 0.32, 0.32, 0.04) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
+prop_chalk_line_1 = gbox(0.75, 1.20, 1.356, 0.22, 0.03, 0.012) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
+prop_chalk_line_2 = gbox(0.75, 1.12, 1.356, 0.22, 0.03, 0.012) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
+prop_paper_bags = gbox(-0.62, 1.02, 1.30, 0.40, 0.05, 0.30) | mat("paper", (0.92, 0.86, 0.74), roughness=0.85);
+
+# ---------------- pendant lamps over the counter ----------------
+lamp_cords = [
+  gcyl(-1.5, 2.87, 1.15, 0.012, 0.66),
+  gcyl(0, 2.87, 1.15, 0.012, 0.66),
+  gcyl(1.5, 2.87, 1.15, 0.012, 0.66)
+] | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+lamp_shades = [
+  cone(0.30, 0.05, 0.24, segs=16, at=(-1.5, -1.15, 2.42)),
+  cone(0.30, 0.05, 0.24, segs=16, at=(0, -1.15, 2.42)),
+  cone(0.30, 0.05, 0.24, segs=16, at=(1.5, -1.15, 2.42))
+] | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
+lamp_bulbs = [
+  gsph(-1.5, 2.33, 1.15, 0.09, segs=10),
+  gsph(0, 2.33, 1.15, 0.09, segs=10),
+  gsph(1.5, 2.33, 1.15, 0.09, segs=10)
+] | mat("lamp-glow", (1.0, 0.88, 0.60), emissive=(1.0, 0.72, 0.32), roughness=0.4);
+
+# ---------------- front wall bench and wall decor ----------------
+solid_front_bench = [
+  gbox(-1.6, 0.42, 4.25, 2.0, 0.08, 0.45),
+  gbox(-2.52, 0.19, 4.07, 0.08, 0.38, 0.08),
+  gbox(-0.68, 0.19, 4.07, 0.08, 0.38, 0.08),
+  gbox(-2.52, 0.19, 4.43, 0.08, 0.38, 0.08),
+  gbox(-0.68, 0.19, 4.43, 0.08, 0.38, 0.08)
+] | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+prop_basket_bench = gcyl(-2.1, 0.57, 4.25, 0.20, 0.22) | mat("basket", (0.58, 0.40, 0.22), roughness=0.85);
+prop_bench_jar_1 = gcyl(-1.5, 0.59, 4.25, 0.10, 0.26) | mat("amber", (0.78, 0.55, 0.25), roughness=0.35);
+prop_bench_jar_2 = gcyl(-1.2, 0.59, 4.25, 0.10, 0.26) | mat("amber", (0.78, 0.55, 0.25), roughness=0.35);
+prop_bench_loaf = gloaf(-0.85, 0.56, 4.25, 0.11) | mat("bread", (0.62, 0.40, 0.18), roughness=0.85);
+
+prop_clock_face = cyl(0.21, 0.04, segs=20) | rot(90, 0, 0) | move(1.2, -4.46, 2.35) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
+prop_clock_rim = torus(0.24, 0.035, segs=24, rings=8) | rot(90, 0, 0) | move(1.2, -4.46, 2.35) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_menu_board = gbox(2.6, 1.95, 4.46, 0.9, 0.65, 0.04) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
+prop_menu_header = gbox(2.6, 2.17, 4.43, 0.76, 0.10, 0.015) | mat("lime", (0.72, 0.84, 0.50), roughness=0.8);
+prop_menu_line_1 = gbox(2.6, 1.98, 4.43, 0.68, 0.035, 0.012) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
+prop_menu_line_2 = gbox(2.6, 1.84, 4.43, 0.52, 0.035, 0.012) | mat("cream-light", (0.97, 0.94, 0.86), roughness=0.9);
+
+# ---------------- floor props, corners and edges ----------------
+prop_barrel_1 = gcyl(-5.2, 0.425, 3.5, 0.36, 0.85, segs=16) | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+prop_barrel_hoop_1 = gcyl(-5.2, 0.20, 3.5, 0.37, 0.05, segs=16) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_barrel_hoop_2 = gcyl(-5.2, 0.65, 3.5, 0.37, 0.05, segs=16) | mat("brass", (0.82, 0.64, 0.28), metallic=0.55, roughness=0.32);
+prop_crate_1 = gbox(-4.2, 0.27, 3.9, 0.75, 0.54, 0.55) | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+prop_crate_1_label = gbox(-4.2, 0.27, 3.61, 0.30, 0.18, 0.012) | mat("lime", (0.72, 0.84, 0.50), roughness=0.8);
+prop_sack_floor_1 = gbox(-5.35, 0.24, 2.55, 0.50, 0.48, 0.40) | mat("cream", (0.94, 0.90, 0.80), roughness=0.9);
+prop_sack_floor_2 = gbox(4.55, 0.23, 3.95, 0.50, 0.46, 0.40) | mat("cream", (0.94, 0.90, 0.80), roughness=0.9);
+prop_sack_floor_3 = gbox(-5.45, 0.23, -4.05, 0.50, 0.46, 0.40) | mat("paper", (0.92, 0.86, 0.74), roughness=0.85);
+prop_crate_left = gbox(-5.45, 0.25, -3.1, 0.60, 0.50, 0.55) | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+
+prop_plant_1 = gcyl(-4.75, 0.17, 4.15, 0.20, 0.34) | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+prop_plant_1_leaf_1 = gsph(-4.75, 0.55, 4.15, 0.26, segs=10) | mat("leaf", (0.45, 0.62, 0.26), roughness=0.8);
+prop_plant_1_leaf_2 = gsph(-4.62, 0.76, 4.08, 0.18, segs=10) | mat("lime", (0.72, 0.84, 0.50), roughness=0.8);
+prop_plant_2 = gcyl(5.4, 0.17, 3.1, 0.20, 0.34) | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+prop_plant_2_leaf_1 = gsph(5.4, 0.55, 3.1, 0.26, segs=10) | mat("leaf", (0.45, 0.62, 0.26), roughness=0.8);
+prop_plant_2_leaf_2 = gsph(5.28, 0.76, 3.16, 0.18, segs=10) | mat("lime", (0.72, 0.84, 0.50), roughness=0.8);
+
+prop_crate_2 = gbox(5.25, 0.27, 3.85, 0.80, 0.54, 0.60) | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+prop_delivery_box_1 = gbox(5.3, 0.72, 3.85, 0.60, 0.36, 0.50) | mat("kraft", (0.78, 0.65, 0.45), roughness=0.85);
+prop_delivery_box_2 = gbox(4.4, 0.19, 3.75, 0.55, 0.38, 0.45) | mat("kraft", (0.78, 0.65, 0.45), roughness=0.85);
+prop_milk_crate = gbox(3.4, 0.18, 3.95, 0.50, 0.36, 0.40) | mat("forest", (0.13, 0.33, 0.22), roughness=0.72);
+prop_bottle_1 = gcyl(3.25, 0.50, 3.95, 0.05, 0.28) | mat("paper", (0.92, 0.86, 0.74), roughness=0.6);
+prop_bottle_2 = gcyl(3.40, 0.50, 3.95, 0.05, 0.28) | mat("paper", (0.92, 0.86, 0.74), roughness=0.6);
+prop_bottle_3 = gcyl(3.55, 0.50, 3.95, 0.05, 0.28) | mat("paper", (0.92, 0.86, 0.74), roughness=0.6);
+
+prop_broom_handle = gcyl(-3.3, 0.65, 4.38, 0.025, 1.3) | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+prop_broom_head = gbox(-3.3, 0.12, 4.32, 0.30, 0.24, 0.12) | mat("kraft", (0.78, 0.65, 0.45), roughness=0.85);
+prop_basket_floor = gcyl(5.55, 0.20, -3.7, 0.22, 0.40) | mat("basket", (0.58, 0.40, 0.22), roughness=0.85);
+
+prop_stool_1 = [
+  gcyl(-0.75, 0.64, 2.35, 0.19, 0.06),
+  gcyl(-0.75, 0.305, 2.35, 0.045, 0.61)
+] | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+prop_stool_2 = [
+  gcyl(1.35, 0.64, 2.35, 0.19, 0.06),
+  gcyl(1.35, 0.305, 2.35, 0.045, 0.61)
+] | mat("oak", (0.56, 0.36, 0.19), roughness=0.78);
+
+# windowsill plants (left and right)
+prop_sill_pot_1 = gcyl(-5.78, 1.07, -0.6, 0.09, 0.14) | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+prop_sill_plant_1 = gsph(-5.78, 1.21, -0.6, 0.12, segs=10) | mat("leaf", (0.45, 0.62, 0.26), roughness=0.8);
+prop_sill_pot_2 = gcyl(-5.78, 1.07, 0.6, 0.09, 0.14) | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+prop_sill_plant_2 = gsph(-5.78, 1.21, 0.6, 0.12, segs=10) | mat("lime", (0.72, 0.84, 0.50), roughness=0.8);
+prop_sill_pot_3 = gcyl(5.78, 1.07, -0.6, 0.09, 0.14) | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+prop_sill_plant_3 = gsph(5.78, 1.21, -0.6, 0.12, segs=10) | mat("leaf", (0.45, 0.62, 0.26), roughness=0.8);
+prop_sill_pot_4 = gcyl(5.78, 1.07, 0.6, 0.09, 0.14) | mat("oak-light", (0.68, 0.47, 0.26), roughness=0.75);
+prop_sill_plant_4 = gsph(5.78, 1.21, 0.6, 0.12, segs=10) | mat("lime", (0.72, 0.84, 0.50), roughness=0.8);
