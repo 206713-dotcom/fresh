@@ -2019,6 +2019,28 @@
       if (n) stillImage(stillUrl(root, id, n));
     }
   }
+  /* ---------- per-scene callouts ----------
+     A scene entry in a video's visual file may list short callouts that point at objects in the still:
+     [{ "label": "Open at six", "x": 0.285, "y": 0.43, "side": "left" }]. x and y are fractions of the
+     image (0..1); side is the side the pill sits on (left, right, top or bottom). The canvas draws a dot
+     on the anchor, a thin leader line and the label in a rounded pill. Nothing is baked into the image.
+     A label has one to four words; a scene shows up to four and, on a stage narrower than 480 px, stops
+     at two when a third would collide. Every pill stays inside the frame (4% inset and below the
+     header), so it never covers the caption band or the progress bar (both sit outside the canvas). */
+  var CALLOUT_SIDES = { left: 1, right: 1, top: 1, bottom: 1 };
+  function calloutList(ov) {
+    var raw = ov && Array.isArray(ov.callouts) ? ov.callouts : [], out = [], i;
+    for (i = 0; i < raw.length && out.length < 4; i++) {
+      var co = raw[i];
+      if (!co || typeof co.label !== "string") continue;
+      var label = co.label.replace(/\s+/g, " ").trim().split(" ").slice(0, 4).join(" ");
+      var x = Number(co.x), y = Number(co.y);
+      if (!label || !isFinite(x) || !isFinite(y)) continue;
+      out.push({ label: label, x: Math.max(0, Math.min(1, x)), y: Math.max(0, Math.min(1, y)),
+        side: CALLOUT_SIDES[co.side] ? co.side : "right" });
+    }
+    return out;
+  }
   var CAN_OPUS = false;
   try { CAN_OPUS = !!document.createElement("audio").canPlayType('audio/webm; codecs="opus"'); } catch (e) {}
   function fetchBlob(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.blob(); }); }
@@ -2129,7 +2151,8 @@
       return { video: video && video.video_id, scene: idx + 1, local: +local.toFixed(2), sceneLength: L[idx] && +L[idx].toFixed(2), position: video ? +pos().toFixed(2) : 0, total: +total.toFixed(2),
         playing: playing, ended: ended, voice: voiceOn, speed: speed, narration: narr.mode + ":" + narr.state, audioTime: +aud.currentTime.toFixed(2), audioPaused: aud.paused, caption: capText,
         layout: (LAYOUTS && LAYOUTS[idx]) || "",
-        still: stillName(VIS && VIS.scenes ? VIS.scenes[String(idx)] : null) };
+        still: stillName(VIS && VIS.scenes ? VIS.scenes[String(idx)] : null),
+        callouts: calloutList(VIS && VIS.scenes ? VIS.scenes[String(idx)] : null).map(function (co) { return co.label; }) };
     };
     /* Resume / playlist state. `currentId` changes when Next/Previous swaps the video in place, so the
        cleanup returned to the caller stays valid (we never re-mount a second player). */
@@ -2355,6 +2378,62 @@
       ctx.fillStyle = top; ctx.fillRect(0, 0, W, 126);
       ctx.restore();
     }
+    function drawCallouts(now) {
+      var ov = VIS && VIS.scenes ? VIS.scenes[String(idx)] : null;
+      var list = calloutList(ov);
+      if (!list.length) return;
+      var a = REDUCED ? 1 : ease((now - stillAt) / 400);
+      if (a <= 0) return;
+      /* the pill font grows with the stage so the label stays readable on a phone (about 10.5 CSS px
+         at a 360 px stage, 17 logical px on a desktop stage) */
+      var k = cssW > 0 ? Math.max(1, Math.min(2.4, 10.5 * W / (17 * cssW))) : 1;
+      var fs = Math.round(17 * k), padX = Math.round(fs * .62), ph = Math.round(fs * 1.9), rad = ph / 2;
+      var gap = Math.round(fs * 2.2), lw = Math.max(2.2, fs * .14), dotR = Math.max(7, fs * .24);
+      var M = Math.ceil(W * .04), XMAX = W - M, YMIN = 126, YMAX = Math.floor(H - H * .04) - 12;
+      var narrow = cssW > 0 && cssW < 480;
+      var placed = [], i, j;
+      ctx.save();
+      ctx.globalAlpha = a;
+      for (i = 0; i < list.length; i++) {
+        var co = list[i];
+        setFont(ctx, fs, 800);
+        var tw = ctx.measureText(co.label).width;
+        var pw = Math.min(XMAX - M, Math.ceil(tw) + padX * 2);
+        var ax = co.x * W, ay = co.y * H, rx, ry;
+        if (co.side === "left") { rx = ax - gap - pw; ry = ay - ph / 2; }
+        else if (co.side === "top") { rx = ax - pw / 2; ry = ay - gap - ph; }
+        else if (co.side === "bottom") { rx = ax - pw / 2; ry = ay + gap; }
+        else { rx = ax + gap; ry = ay - ph / 2; }
+        rx = Math.max(M, Math.min(XMAX - pw, rx));
+        ry = Math.max(YMIN, Math.min(YMAX - ph, ry));
+        var hit = false;
+        for (j = 0; j < placed.length; j++) {
+          var p = placed[j];
+          if (rx < p[0] + p[2] + 6 && rx + pw + 6 > p[0] && ry < p[1] + p[3] + 6 && ry + ph + 6 > p[1]) { hit = true; break; }
+        }
+        if (hit) { if (narrow) break; else continue; }
+        placed.push([rx, ry, pw, ph]);
+        /* leader line from the near edge of the pill to the anchor, then the dot on the anchor */
+        var px = rx + pw / 2, py = ry + ph / 2, sx, sy;
+        if (co.side === "left" && rx + pw <= ax) { sx = rx + pw; sy = py; }
+        else if (co.side === "right" && rx >= ax) { sx = rx; sy = py; }
+        else if (co.side === "top" && ry + ph <= ay) { sx = px; sy = ry + ph; }
+        else if (co.side === "bottom" && ry >= ay) { sx = px; sy = ry; }
+        else { sx = px; sy = py; }
+        ctx.strokeStyle = hexA(P.accent, .9); ctx.lineWidth = lw; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ax, ay); ctx.stroke();
+        dot(ctx, ax, ay, dotR * 2, hexA(P.accent, .22));
+        dot(ctx, ax, ay, dotR + Math.max(1, lw * .6), DARK);
+        dot(ctx, ax, ay, dotR, P.accent);
+        ctx.fillStyle = "rgba(0,0,0,.35)"; rr(ctx, rx + 1, ry + 3, pw, ph, rad); ctx.fill();
+        ctx.fillStyle = "rgba(11,28,22,.93)"; rr(ctx, rx, ry, pw, ph, rad); ctx.fill();
+        ctx.strokeStyle = hexA(P.accent, .85); ctx.lineWidth = Math.max(2, fs * .11); rr(ctx, rx, ry, pw, ph, rad); ctx.stroke();
+        setFont(ctx, fs, 800);
+        ctx.fillStyle = P.ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(co.label, px, py + fs * .05, pw - padX);
+      }
+      ctx.restore();
+    }
     function draw(now) {
       if (!video || !pxW) return;
       ctx.setTransform(pxW / W, 0, 0, pxH / H, 0, 0);
@@ -2377,21 +2456,32 @@
            entry for this scene) every line below is the untouched original behaviour */
         var ov = VIS && VIS.scenes ? VIS.scenes[String(idx)] : null;
         if (ov && ov.spec) spec = ov.spec;
+        var callouts = calloutList(ov);
         var full = (ov && ov.layout) ? ov.layout === "full"
-          : (ov && ov.spec) ? fullWidth(spec)
+          : (ov && (ov.spec || ov.specRegion)) ? fullWidth(spec)
           : (!SPECS[key] || !!spec.cols || !!spec.recap || !!spec.evalr || !!spec.steps);
+        if (callouts.length) full = true;   /* the still and its callouts carry the frame: no label column */
         var sig = currentId + "|" + scenes.length + "|" + (VIS ? 1 : 0);
         if (sig !== layoutSig) { layoutSig = sig; LAYOUTS = listLayoutsFor(currentId, scenes, VIS); }
         var lay = LAYOUTS && LAYOUTS[idx] || "";
         var labelFit = !!(ov && (ov.labelFit === true || (ov.spec && ov.spec.labelFit === true)));
         var R = { x: 49, y: 130, w: full ? W - 98 : W - 400, h: 546 };
+        if (ov && ov.specRegion) {
+          var sr = ov.specRegion;
+          R = { x: Math.max(0, +sr.x || 0), y: Math.max(0, +sr.y || 0), w: Math.max(80, +sr.w || W - 98), h: Math.max(60, +sr.h || 200) };
+        }
         ctx.save();
         var z = REDUCED ? 1 : 1 + .035 * p;
         if (z !== 1) { ctx.translate(W / 2, H * .56); ctx.scale(z, z); ctx.translate(-W / 2, -H * .56); }
-        try { if (!drawSpec(ctx, spec, R, p, spoken, lay, listHash(video.video_id + ":" + idx))) dSteps(ctx, R, p, autoSpec(scene).steps || { items: [] }); }
-        catch (e) { ctx.restore(); ctx.save(); if (window.console) console.warn("BizVideo scene", key, e); }
-        if (!full) labelCards(ctx, scene.on_screen_labels, W - 340, 132, 300, p, activeLabel(scene, spoken), labelFit);
+        /* hideSpec: a callout makes the point, so the generic bullet card that repeats it is not drawn;
+           numbers stay canvas-drawn as before, in the scene's own specRegion when the file gives one */
+        if (!(ov && ov.hideSpec === true)) {
+          try { if (!drawSpec(ctx, spec, R, p, spoken, lay, listHash(video.video_id + ":" + idx)) && !callouts.length) dSteps(ctx, R, p, autoSpec(scene).steps || { items: [] }); }
+          catch (e) { ctx.restore(); ctx.save(); if (window.console) console.warn("BizVideo scene", key, e); }
+          if (!full && !callouts.length) labelCards(ctx, scene.on_screen_labels, W - 340, 132, 300, p, activeLabel(scene, spoken), labelFit);
+        }
         ctx.restore();
+        drawCallouts(now);
         drawHeader(ctx, video, scene, idx, started || playing ? p : 0, lt);
         rawText(ctx, "EcBiz Business", W - 49, H - 24, 14, "rgba(246,241,223,.32)", 500, "right");
       }

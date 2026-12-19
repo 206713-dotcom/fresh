@@ -3,7 +3,22 @@
   "video_id": "VID_U1_0101",
   "scenes": {
     "0": {
-      "still": "scene-01.jpg"
+      "still": "scene-01.jpg",
+      "hideSpec": true,
+      "callouts": [
+        {
+          "label": "Open at six",
+          "x": 0.285,
+          "y": 0.43,
+          "side": "left"
+        },
+        {
+          "label": "Already stocked",
+          "x": 0.355,
+          "y": 0.605,
+          "side": "left"
+        }
+      ]
     },
     "1": {
       "still": "scene-02.jpg",
@@ -32,7 +47,22 @@
           "note": "Opportunity cost is never the thing you chose, it is the value of what you gave up"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "hideSpec": true,
+      "callouts": [
+        {
+          "label": "Three sacks left",
+          "x": 0.26,
+          "y": 0.55,
+          "side": "left"
+        },
+        {
+          "label": "Nearly empty",
+          "x": 0.56,
+          "y": 0.8,
+          "side": "bottom"
+        }
+      ]
     },
     "2": {
       "still": "scene-03.jpg",
@@ -60,7 +90,27 @@
           },
           "note": "Opportunity cost is £150, the forgone ciabatta, not the £240 she earned"
         }
-      }
+      },
+      "specRegion": {
+        "x": 49,
+        "y": 488,
+        "w": 1182,
+        "h": 200
+      },
+      "callouts": [
+        {
+          "label": "One slot",
+          "x": 0.33,
+          "y": 0.42,
+          "side": "left"
+        },
+        {
+          "label": "Two orders",
+          "x": 0.62,
+          "y": 0.56,
+          "side": "top"
+        }
+      ]
     },
     "3": {
       "still": "scene-04.jpg",
@@ -91,10 +141,52 @@
           "note": "Business activity combines all four factors of production"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "hideSpec": true,
+      "callouts": [
+        {
+          "label": "Land",
+          "x": 0.245,
+          "y": 0.4,
+          "side": "top"
+        },
+        {
+          "label": "Labour",
+          "x": 0.385,
+          "y": 0.48,
+          "side": "top"
+        },
+        {
+          "label": "Capital",
+          "x": 0.62,
+          "y": 0.47,
+          "side": "top"
+        },
+        {
+          "label": "Enterprise",
+          "x": 0.83,
+          "y": 0.67,
+          "side": "bottom"
+        }
+      ]
     },
     "4": {
-      "still": "scene-05.jpg"
+      "still": "scene-05.jpg",
+      "hideSpec": true,
+      "callouts": [
+        {
+          "label": "Combined",
+          "x": 0.3,
+          "y": 0.68,
+          "side": "bottom"
+        },
+        {
+          "label": "Output",
+          "x": 0.46,
+          "y": 0.5,
+          "side": "top"
+        }
+      ]
     },
     "5": {
       "still": "scene-06.jpg",
@@ -123,7 +215,27 @@
           "note": "Wages are not deducted"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "specRegion": {
+        "x": 49,
+        "y": 488,
+        "w": 1182,
+        "h": 188
+      },
+      "callouts": [
+        {
+          "label": "Selling price",
+          "x": 0.41,
+          "y": 0.41,
+          "side": "top"
+        },
+        {
+          "label": "Bought in",
+          "x": 0.69,
+          "y": 0.4,
+          "side": "top"
+        }
+      ]
     },
     "6": {
       "still": "scene-07.jpg",
@@ -188,10 +300,51 @@
           "note": "Nicer packaging and cheaper suppliers push the same gap even wider"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "specRegion": {
+        "x": 49,
+        "y": 430,
+        "w": 1182,
+        "h": 258
+      },
+      "callouts": [
+        {
+          "label": "Brand",
+          "x": 0.386,
+          "y": 0.42,
+          "side": "top"
+        },
+        {
+          "label": "Packaging",
+          "x": 0.611,
+          "y": 0.5,
+          "side": "top"
+        },
+        {
+          "label": "Quality",
+          "x": 0.83,
+          "y": 0.52,
+          "side": "top"
+        }
+      ]
     },
     "7": {
-      "still": "scene-08.jpg"
+      "still": "scene-08.jpg",
+      "hideSpec": true,
+      "callouts": [
+        {
+          "label": "Added value",
+          "x": 0.2,
+          "y": 0.36,
+          "side": "left"
+        },
+        {
+          "label": "Wages, rent, energy",
+          "x": 0.73,
+          "y": 0.5,
+          "side": "top"
+        }
+      ]
     },
     "8": {
       "still": "scene-09.jpg",
@@ -226,7 +379,22 @@
           "note": "That single day is business activity from start to finish"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "hideSpec": true,
+      "callouts": [
+        {
+          "label": "Cash in",
+          "x": 0.35,
+          "y": 0.43,
+          "side": "top"
+        },
+        {
+          "label": "Queue",
+          "x": 0.55,
+          "y": 0.73,
+          "side": "bottom"
+        }
+      ]
     },
     "9": {
       "still": "scene-10.jpg"
