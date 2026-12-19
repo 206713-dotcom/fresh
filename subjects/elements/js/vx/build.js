@@ -103,8 +103,9 @@ export function buildVideo(EL, id) {
       F.d.slice(0, 5).forEach(([st, why], k) => b.push({say: `${k ? '' : 'Where it comes from. '}${say(why)}`, t: `${k ? '' : 'Where it comes from. '}${why}`, g: null,
         do: [...(k === 0 ? [{clear: 'board'}, {math: paint(F.f), id: 'f2'}, {text: 'Where it comes from', tone: 'accent'}] : []), {math: paint(st), id: 'd' + k, note: paint(why)}, {highlight: 'd' + k}]}));
     } else if (F.d) {
+      /* each sentence of the derivation is written as it is said, and stays lit while it is the one being read */
       sentencesOf(F.d).slice(0, 4).forEach((x, k) => b.push({say: `${k ? '' : 'Where it comes from. '}${say(x)}`, t: `${k ? '' : 'Where it comes from. '}${x}`, g: null,
-        do: k === 0 ? [{clear: 'board'}, {math: paint(F.f), id: 'f2'}, {text: 'Where it comes from', tone: 'accent'}, {text: paint(F.d), id: 'dt'}] : []}));
+        do: [...(k === 0 ? [{clear: 'board'}, {math: paint(F.f), id: 'f2'}, {text: 'Where it comes from', tone: 'accent'}] : []), {text: paint(x), id: 'dt' + k}, {highlight: 'dt' + k}]}));
     }
     if (F.u) b.push({say: `Use it for ${lower(say(F.u))}`.replace(/([^.!?])$/, '$1.'), t: `Use it for ${lower(String(F.u))}`.replace(/([^.!?])$/, '$1.'), g: null, pause: KEY, do: [{text: `Use it for ${lower(paint(F.u))}`, tone: 'muted', id: 'u'}]});
     /* the video stops after the formula and its simulation (js/el-prove.js) opens under it; a beat's own field, so
@@ -125,8 +126,15 @@ export function buildVideo(EL, id) {
     solved.push({chapter: 'Solved in full', beats: b});
   }
   const tail = [];
-  of('trap').forEach(s => { const b = beatsOf(s, [{title: 'The usual trap'}, {text: s.vx.x, tone: 'accent', id: 'x'}]); b[b.length - 1].do.push({box: 'x'}); b[b.length - 1].pause = KEY; tail.push(['Summary', 'board', null, b]); });
-  of('sum').forEach(s => tail.push(['Summary', 'board', null, beatsOf(s, [{title: 'Summary'}, {list: s.vx.k}])]));
+  /* the trap is written as it is named, lit while it is explained and boxed at the end; the summary's list comes up
+     as it is read, and the last words (what to do next) are written too, so nothing is said over an unchanged board */
+  of('trap').forEach(s => {
+    const trap = {text: s.vx.x, tone: 'accent', id: 'x'}, n = s.lines.length;
+    const b = beatsOf(s, n > 1 ? [{title: 'The usual trap'}] : [{title: 'The usual trap'}, trap], (l, i) => i === 1 ? [trap] : [{highlight: 'x'}]);
+    b[b.length - 1].do.push({box: 'x'}); b[b.length - 1].pause = KEY; tail.push(['Summary', 'board', null, b]);
+  });
+  of('sum').forEach(s => tail.push(['Summary', 'board', null, beatsOf(s, s.lines.length > 1 ? [{title: 'Summary'}] : [{title: 'Summary'}, {list: s.vx.k, id: 'k'}],
+    (l, i) => i === 1 ? [{list: s.vx.k, id: 'k'}] : [{text: String(l.say), tone: 'muted'}])]));
 
   /* a worked example: the question, a pause to try it, then the working line by line and the answer boxed */
   const example = (s, n) => {
