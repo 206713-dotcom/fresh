@@ -257,7 +257,7 @@
   };
 
   L.clear = function () {
-    tweens.clear(); bubblers.clear(); flames.clear(); held = null; sel = null; busy = false; heldFree = false; stopWalk(false);
+    tweens.clear(); bubblers.clear(); flames.clear(); held = null; sel = null; hov = null; busy = false; heldFree = false; stopWalk(false);
     for (const k in STATIONS) STATIONS[k].used = 0;
     world.traverse(o => {
       if (o.geometry) o.geometry.dispose();
@@ -510,7 +510,8 @@
     mesh(jet, glass, 0, 1.6, 0, g);
     const lc = mesh(new T.CylinderGeometry(R * 0.85, R * 0.85, 1, 12), lm, 0, 0, 0, g); lc.renderOrder = 1;
     const t = { g, kind: 'burette', mouth: V(0, 7.2, 0), liqMat: lm, c: newContents(), reading: null, per, top0, y0, hit: [0.5, 7.3, 0.5, -0.2], blobW: 1.6, blobD: 1.4, tipY: 1.44 };
-    t.setLevel = () => { const r = t.reading; lc.visible = r !== null; if (r === null) return; const ly = top0 - r * t.per; lc.scale.y = ly - 1.75; lc.position.y = 1.75 + (ly - 1.75) / 2; };
+    // reads the reading of the thing it is called on (L.add copies these parts into a new object)
+    t.setLevel = function () { const r = this.reading; lc.visible = r != null; if (r == null) return; const ly = top0 - r * per; lc.scale.y = ly - 1.75; lc.position.y = 1.75 + (ly - 1.75) / 2; };
     return t;
   };
 
@@ -928,18 +929,24 @@
     t.home.copy(pos); t.homeRY = me.yaw; setBlob(t); L.sound('clink');
     L.P && L.P.onDrop && L.P.onDrop(t); refresh();
   }
-  function crowded(pos, t) {
-    for (const o of things.values()) { if (o === t || o.off) continue; const q = o.home.clone().add(offOf(o, o.ringDX || 0, 0)); if (Math.hypot(q.x - pos.x, q.z - pos.z) < 0.6) return true; }
+  function crowded(pos, t, gap) {
+    for (const o of things.values()) { if (o === t || o.off) continue; const q = o.home.clone().add(offOf(o, o.ringDX || 0, 0)); if (Math.hypot(q.x - pos.x, q.z - pos.z) < (gap || 0.6)) return true; }
     return false;
   }
   // "Put it down": on the bench in front of you, or back where it came from
   async function putDownHere() {
     if (!held) return;
     const r = canvas.getBoundingClientRect();
-    for (const fy of [0.55, 0.68, 0.8, 0.45]) {
-      const s = surfAt(r.left + r.width * 0.5, r.top + r.height * fy);
-      if (s && s.top !== undefined && Math.hypot(s.p.x - me.x, s.p.z - me.z) <= REACH) return placeHeld(s.p, s.top);
+    // to the side of your view first, so it does not stand in front of what you are working on
+    const spots = [[0.82, 0.72], [0.18, 0.72], [0.82, 0.58], [0.18, 0.58], [0.5, 0.82], [0.5, 0.55], [0.5, 0.68], [0.5, 0.45]];
+    let fallback = null;
+    for (const [fx, fy] of spots) {
+      const s = surfAt(r.left + r.width * fx, r.top + r.height * fy);
+      if (!s || s.top === undefined || Math.hypot(s.p.x - me.x, s.p.z - me.z) > REACH) continue;
+      if (!crowded(s.p, held, 0.9)) return placeHeld(s.p, s.top);
+      fallback = fallback || s;
     }
+    if (fallback) return placeHeld(fallback.p, fallback.top);
     const t = held; held = null; heldFree = false; refresh();
     busy = true; await L.moveTo(t, t.home.clone().add(V(0, 0.5, 0)), 0, 520, t.homeRY); await L.moveTo(t, t.home, 0, 220, t.homeRY); busy = false;
     setBlob(t); toast(`Put back where it was: walk to a bench and tap its top to put things down there.`);
@@ -981,7 +988,7 @@
     let h = '', acts = [];
     if (held) {
       h = `<p class="now-k">Holding</p><p class="now-t">${esc(held.name)}</p><p class="now-d">${P.holdHint ? P.holdHint(held) : 'Tap where you want to use it.'}</p>`;
-      acts = (P.heldActions ? P.heldActions(held) : []).concat([{ label: 'Put it down', fn: () => putDown(), ghost: true }]);
+      acts = (P.heldActions ? P.heldActions(held) : []).concat([{ label: 'Put it down', fn: () => putDownHere(), ghost: true }]);
     } else if (sel) {
       h = `<p class="now-k">Selected</p><p class="now-t">${esc(sel.name)}</p><p class="now-d">${P.describe ? P.describe(sel) : ''}</p>`;
       acts = P.actions ? P.actions(sel) : [];

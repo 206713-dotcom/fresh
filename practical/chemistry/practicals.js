@@ -155,7 +155,7 @@
         return true;
       }
       if (t.id === 'bun') {
-        if (!t.lit) { L.toast('Light the Bunsen burner first: select it and press Light.'); return true; }
+        if (!t.lit) { L.toast('Light the Bunsen burner first: put the loop down, tap the burner and press Light it.'); return true; }
         if (!t.air) { L.toast('Open the air hole first. You need a blue, non-luminous flame, or the yellow flame hides the colour.'); return true; }
         const fp = L.flamePoint(t).add(V(-0.1, -0.12, 0));
         await L.toolTo(h, fp.clone().add(V(-0.4, 0.2, 0)), -0.25, 380); await L.toolTo(h, fp, -0.25, 300);
@@ -191,7 +191,7 @@
       if (this.mode !== 'x') return ui.extra('');
       const e = ui.extra('<div class="card" id="qz"></div>'), s = this.S.secret;
       quiz(e.querySelector('#qz'), 'Which ion is in solid X?', FLAMES.map(f => ({ id: f.id, html: f.ion })), s.id,
-        `Yes: a ${s.word} flame shows ${s.ion}.`, 'Not that one. Compare the flame colour with the list in the method, then try again.');
+        `Yes: ${/^[aeiou]/.test(s.word) ? 'an' : 'a'} ${s.word} flame shows ${s.ion}.`, 'Not that one. Compare the flame colour with the six known salts (press Six known salts), then try again.');
     },
   };
   function bunsenActions(t) {
@@ -315,6 +315,7 @@
       }
       if (h.id === 'lit') {
         if (!tubeOK(t)) return false;
+        if (!t.s.ion) { L.toast('This tube is empty. Hold the paper at the mouth of a tube you are testing.'); return true; }
         await paperTo(h, 0xd9534f, 10);
         await toMouth(h, t, false, -0.35); await L.wait(500);
         if (t.s.gas === 'NH3') {
@@ -412,7 +413,7 @@
       if (h.id === 'lw') {
         if (!tubeOK(t)) return false;
         const s = t.s, gas = s.gasUntil > now() ? s.gas : null;
-        if (!gas) { L.toast('No gas is coming off this tube.'); return true; }
+        if (!gas) { L.toast(s.gas ? 'The fizzing has stopped, so no more gas is coming off. Use a fresh tube: add the acid, then bring the limewater straight away.' : 'No gas is coming off this tube.'); return true; }
         if (h.c.ppt > 0.05) await L.fill(h, { ppt: 0 }, 300);
         const plug = L.mouthWorld(t).add(V(0, -0.08, 0)), pos = plug.clone().sub(h.plug);
         await L.moveTo(h, pos.clone().add(V(0, 0.6, 0)), 0, 420); await L.moveTo(h, pos, 0, 300);
@@ -424,6 +425,7 @@
       }
       if (h.id === 'lit') {
         if (!tubeOK(t)) return false;
+        if (!t.s.ion) { L.toast('This tube is empty. Hold the paper at the mouth of a tube you are testing.'); return true; }
         await paperTo(h, 0xd9534f, 10);
         await toMouth(h, t, false, -0.35); await L.wait(500);
         const gas = t.s.gasUntil > now() ? t.s.gas : null;
@@ -446,10 +448,11 @@
       }
       if (!s.ion) { L.toast('Pour some of the sample into this tube first.'); return true; }
       const fizzIfCarbonate = async () => {
-        if (s.id === 'co3' && !s.co3gone) { s.co3gone = true; s.gas = 'CO2'; s.gasUntil = now() + 40000; L.bubbles(t, 0.95, 40000); return true; }
+        if (s.id === 'co3' && !s.co3gone) { s.co3gone = true; s.gas = 'CO2'; s.gasUntil = now() + 90000; L.bubbles(t, 0.95, 90000); return true; }
         return false;
       };
       if (h.id === 'hcl' || h.id === 'hno3') {
+        if (s[h.id]) { L.toast('You have already added that acid to this tube. Use a fresh tube for another test.'); return true; }
         await L.pour(h, t, { during: () => L.fill(t, { level: t.c.level + 0.18 }, 500) });
         s[h.id] = true;
         const fz = await fizzIfCarbonate();
@@ -490,6 +493,7 @@
         return true;
       }
       if (h.id === 'naoh') {
+        if (s.naoh) { L.toast('You have already added sodium hydroxide to this tube.'); return true; }
         await L.pour(h, t, { drops: 5, during: () => L.fill(t, { level: t.c.level + 0.15 }, 600) });
         s.naoh = true;
         L.toast(s.al ? 'Sodium hydroxide added.' : 'Sodium hydroxide added. Now add aluminium foil, then warm carefully.');
@@ -709,7 +713,7 @@
       return '';
     },
     actions(t) { return t.id === 'fl' && this.S.flask ? [{ label: 'Empty and wash', ghost: true, fn: () => this.washFlask() }] : []; },
-    async washFlask() { const S = this.S, f = L.get('fl'); await L.fill(f, { level: 0, col: CLEAR, a: 0 }, 450); S.flask = false; S.ind = null; S.added = 0; this.extra(); },
+    async washFlask() { const S = this.S, f = L.get('fl'); await L.fill(f, { level: 0, col: CLEAR, a: 0 }, 450); S.flask = false; S.ind = null; S.added = 0; if (S.reading != null) S.init = S.reading; this.extra(); },
     colour() {
       const S = this.S, v = S.added, n = S.need;
       if (S.ind === 'mo') return v < n - 0.025 ? [0xf2c21b, 0.8] : v <= n + 0.05 ? [0xf08a24, 0.82] : [0xe0402e, 0.85];
@@ -718,18 +722,19 @@
     },
     async fillBurette(h, t) {
       const S = this.S;
-      t.c.level = 6.6;
+      t.c.level = 6.6; t.c.col.set(0xbfdcef); t.c.a = 0.45; L.look(t);   // the same pale blue as the magnified scale
       const start = 50;
       S.init = Math.round(Math.random() * 30) * 0.05; S.added = 0;
-      await L.pour(h, t, { during: () => L.tween(1300, k => { S.reading = start + (S.init - start) * k; t.setLevel(); }) });
-      S.reading = S.init; t.setLevel();
+      await L.pour(h, t, { during: () => L.tween(1300, k => { S.reading = start + (S.init - start) * k; t.reading = S.reading; t.setLevel(); }) });
+      S.reading = S.init; t.reading = S.reading; t.setLevel();
       ui.obs({ what: 'Burette filled with hydrochloric acid', see: `initial reading: ${S.init.toFixed(2)} cm³` });
       this.tickNext(0); this.extra();
     },
     async apply(h, t) {
       const S = this.S;
       if (h.id === 'acid' && t.id === 'bur') {
-        if (S.reading != null && S.added === 0) { L.toast('The burette is already filled.'); return true; }
+        if (S.added > 0) { L.toast('Finish this titration first: record the end-point, then press Set up the next titration (or empty and wash the flask).'); return true; }
+        if (S.reading != null && S.reading <= 1.5) { L.toast('The burette is already filled.'); return true; }
         await this.fillBurette(h, t); return true;
       }
       if (h.id === 'alk' && t.id === 'fl') {
@@ -752,9 +757,11 @@
     // run acid in: dv cm³ over ms
     flowTo(dv) {
       const S = this.S, f = L.get('fl'), b = L.get('bur');
-      S.added = Math.round((S.added + dv) * 1000) / 1000; S.reading = S.init + S.added;
-      if (S.reading > 50) { S.reading = 50; }
-      b.setLevel();
+      dv = Math.min(dv, 50 - (S.init + S.added));
+      if (dv <= 0.0005) { if (!S.emptyTold) { S.emptyTold = true; L.toast('The burette is empty (50.00 cm³). Empty and wash the flask, then refill the burette with the acid.'); } return; }
+      S.emptyTold = false;
+      S.added = Math.round((S.added + dv) * 1000) / 1000; S.reading = Math.min(50, S.init + S.added);
+      b.reading = S.reading; b.setLevel();
       const [c, a] = this.colour(); f.c.col.set(c); f.c.a = a; f.c.level = 0.27 + S.added * 0.0095; L.look(f); L.kick();
       this.showReading();
     },
@@ -814,8 +821,8 @@
       await L.fill(f, { level: 0.27 }, 600); S.flask = true; S.added = 0;
       S.ind = ind; const [c, a] = this.colour(); await L.fill(f, { col: c, a }, 400);
       const start = S.reading; S.init = Math.round(Math.random() * 30) * 0.05;
-      await L.tween(800, k => { S.reading = start + (S.init - start) * k; b.setLevel(); });
-      S.reading = S.init; b.setLevel();
+      await L.tween(800, k => { S.reading = start + (S.init - start) * k; b.reading = S.reading; b.setLevel(); });
+      S.reading = S.init; b.reading = S.reading; b.setLevel();
       ui.obs({ what: 'Next titration set up', see: `flask washed, 25.0 cm³ of alkali and indicator added; burette refilled, initial reading ${S.init.toFixed(2)} cm³` });
       this.extra();
     },
