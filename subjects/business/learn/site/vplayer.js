@@ -66,7 +66,15 @@
     if (mw) c.fillText(String(s), x, y, mw); else c.fillText(String(s), x, y);
   }
   /* Same legibility floor as the workspace player: nothing smaller than 16px on the 1280 x 720 frame. */
-  function T(c, s, x, y, size, col, wt, al, mw) { var z = size < 16 ? 16 : (size < 18 ? 18 : size); rawText(c, s, x, y, z, col, wt, al, mw); }
+  /* legibility floor: nothing drawn below 10 CSS px on a 390-wide canvas (33 logical at 390) */
+  function minFontSize(c) {
+    var w = 0;
+    try { if (c && c.canvas && c.canvas.getBoundingClientRect) w = c.canvas.getBoundingClientRect().width; } catch (e) {}
+    if (!w || w <= 0) return 16;
+    var cpl = w / W;
+    return Math.max(16, Math.ceil(10 / cpl));
+  }
+  function T(c, s, x, y, size, col, wt, al, mw) { var lo = minFontSize(c); var z = size < lo ? lo : (size < 18 ? 18 : size); rawText(c, s, x, y, z, col, wt, al, mw); }
   var wrapCache = new Map();
   function wrap(c, str, maxW, size, wt) {
     var key = size + "|" + wt + "|" + Math.round(maxW) + "|" + str;
@@ -164,6 +172,191 @@
   function pic(c, name, x, y, s, col) {
     var f = ICON[name] || ICON.bulbF;
     c.save(); c.translate(x, y); f(c, s, col); c.restore();
+  }
+  /* ---- callout icon cards: one flat vector icon per callout label, drawn on the card
+     (replaces the 2.5x magnified crop; the icon is drawn, not cropped) ---- */
+  function drawCalloutIcon(ctx, co, R, cw, ch) {
+    var label = co.label;
+    var cx = R.x + cw / 2, cy = R.y + ch / 2;
+    var u = Math.max(10, Math.min(cw, ch) * 0.42);
+    ctx.save();
+    ctx.translate(cx, cy);
+    function F(x, y, w, h, col) { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); }
+    function RR(x, y, w, h, r, col) { rr(ctx, x, y, w, h, r); ctx.fill(); }
+    function C(x, y, r, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); }
+    function L(x1, y1, x2, y2, col, w) { ctx.strokeStyle = col; ctx.lineWidth = w || 1; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+    function T(s, x, y, size, col, wt) { ctx.fillStyle = col; setFont(ctx, size, wt); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y); }
+    function icOpenAtSix(ctx, u) {
+      F(-0.85 * u, -0.5 * u, 1.7 * u, 0.55 * u, hexA(P.accent, .95));
+      L(-0.95 * u, -0.5 * u, 0, -1.0 * u, hexA(P.accent, .95));
+      L(0.95 * u, -0.5 * u, 0, -1.0 * u, hexA(P.accent, .95));
+      T("OPEN", 0, 0.35 * u, Math.max(0.3 * u, 12), P.ink, 700);
+    }
+    function icAlreadyStocked(ctx, u) {
+      F(-1.2 * u, -0.2 * u, 2.4 * u, 0.14 * u, hexA(P.warn, .95));
+      L(-1.0 * u, -0.2 * u, -1.0 * u, 0.3 * u, hexA(P.warn, .95));
+      L(1.0 * u, -0.2 * u, 1.0 * u, 0.3 * u, hexA(P.warn, .95));
+      C(-0.75 * u, 0.15 * u, 0.2 * u, hexA(P.good, .95));
+      C(-0.25 * u, 0.15 * u, 0.2 * u, hexA(P.good, .95));
+      C(0.25 * u, 0.15 * u, 0.2 * u, hexA(P.good, .95));
+      C(0.75 * u, 0.15 * u, 0.2 * u, hexA(P.good, .95));
+    }
+    function icThreeSacks(ctx, u) {
+      for (var i = 0; i < 3; i++) {
+        var x = (i - 1) * 0.9 * u;
+        F(x - 0.3 * u, -1.1 * u, 0.6 * u, 1.1 * u, hexA(P.accent, .95));
+        F(x - 0.3 * u, -1.1 * u, 0.6 * u, 0.2 * u, hexA(P.good, .95));
+      }
+    }
+    function icNearlyEmpty(ctx, u) {
+      F(-0.3 * u, -1.1 * u, 0.6 * u, 1.1 * u, hexA(P.accent, .95));
+      F(-0.3 * u, -0.95 * u, 0.6 * u, 0.2 * u, hexA(P.good, .95));
+    }
+    function icOneSlot(ctx, u) {
+      F(-0.9 * u, -0.35 * u, 1.8 * u, 0.7 * u, hexA(P.accent, .95));
+      L(-0.9 * u, -0.1 * u, 0.9 * u, -0.1 * u, P.ink, 1.5 * u / 60);
+      F(-0.2 * u, 0.15 * u, 0.4 * u, 0.12 * u, P.ink);
+    }
+    function icTwoOrders(ctx, u) {
+      F(-0.95 * u, -0.5 * u, 0.8 * u, 1.0 * u, hexA(P.accent, .95));
+      F(0.15 * u, -0.5 * u, 0.8 * u, 1.0 * u, hexA(P.good, .95));
+      L(-0.5 * u, -0.2 * u, -0.1 * u, -0.2 * u, P.ink);
+      L(0.35 * u, -0.2 * u, 0.8 * u, -0.2 * u, P.ink);
+      L(-0.5 * u, 0.2 * u, -0.1 * u, 0.2 * u, P.ink);
+      L(0.35 * u, 0.2 * u, 0.8 * u, 0.2 * u, P.ink);
+    }
+    function icLand(ctx, u) {
+      F(-0.6 * u, -0.6 * u, 0.6 * u, 1.2 * u, hexA(P.warn, .95));
+      L(-0.5 * u, -0.6 * u, -0.5 * u, -0.1 * u, hexA(P.warn, .95));
+      L(0.5 * u, -0.6 * u, 0.5 * u, -0.1 * u, hexA(P.warn, .95));
+      L(0.5 * u, -0.55 * u, 0.5 * u, 0.3 * u, hexA(P.good, .95));
+      C(0.5 * u, -0.4 * u, 0.12 * u, hexA(P.good, .95));
+      C(0.5 * u, -0.2 * u, 0.12 * u, hexA(P.good, .95));
+    }
+    function icLabour(ctx, u) {
+      C(0, -0.75 * u, 0.24 * u, hexA(P.accent, .95));
+      RR(-0.34 * u, -0.35 * u, 0.68 * u, 0.7 * u, 0.2 * u, hexA(P.accent, .95));
+      L(-0.4 * u, -0.3 * u, -0.6 * u, 0.1 * u, hexA(P.accent, .95));
+      L(0.4 * u, -0.3 * u, 0.6 * u, 0.1 * u, hexA(P.accent, .95));
+      L(-0.22 * u, 0.0 * u, -0.22 * u, 0.45 * u, hexA(P.accent, .95));
+      L(0.22 * u, 0.0 * u, 0.22 * u, 0.45 * u, hexA(P.accent, .95));
+    }
+    function icCapital(ctx, u) {
+      F(-0.9 * u, -0.3 * u, 1.8 * u, 0.6 * u, hexA(P.accent, .95));
+      C(0, -0.7 * u, 0.28 * u, hexA(P.good, .95));
+      L(0, -0.7 * u, 0, -0.55 * u, P.ink);
+      L(-0.9 * u, -0.3 * u, -0.9 * u, 0.05 * u, hexA(P.accent, .95));
+      L(0.9 * u, -0.3 * u, 0.9 * u, 0.05 * u, hexA(P.accent, .95));
+    }
+    function icEnterprise(ctx, u) {
+      F(-0.9 * u, -0.7 * u, 1.8 * u, 1.4 * u, hexA(P.accent, .95));
+      L(-0.6 * u, -0.5 * u, -0.6 * u, 0.5 * u, P.ink);
+      L(0, -0.5 * u, 0, 0.5 * u, P.ink);
+      L(0.6 * u, -0.5 * u, 0.6 * u, 0.5 * u, P.ink);
+      C(-0.6 * u, 0.1 * u, 0.15 * u, hexA(P.good, .95));
+      C(0, 0.1 * u, 0.15 * u, hexA(P.warn, .95));
+      C(0.6 * u, 0.1 * u, 0.15 * u, hexA(P.bad, .95));
+    }
+    function icCombined(ctx, u) {
+      F(-1.0 * u, -0.5 * u, 0.5 * u, 1.0 * u, hexA(P.warn, .95));
+      F(-0.5 * u, -0.4 * u, 0.5 * u, 0.8 * u, hexA(P.accent, .95));
+      F(0, -0.6 * u, 0.5 * u, 0.6 * u, hexA(P.good, .95));
+      F(0.5 * u, -0.3 * u, 0.5 * u, 1.2 * u, hexA(P.bad, .95));
+      F(0.7 * u, -0.3 * u, 0.3 * u, 0.6 * u, hexA(P.warn, .95));
+      L(0.7 * u, -0.3 * u, 1.0 * u, 0, hexA(P.warn, .95));
+      L(0.7 * u, 0.0 * u, 1.0 * u, 0, hexA(P.warn, .95));
+      L(0.7 * u, -0.3 * u, 0.7 * u, 0, hexA(P.warn, .95));
+      L(0.7 * u, -0.15 * u, 1.0 * u, 0.15 * u, hexA(P.warn, .95));
+    }
+    function icOutput(ctx, u) {
+      F(-1.1 * u, -0.15 * u, 2.2 * u, 0.3 * u, hexA(P.warn, .95));
+      C(-0.7 * u, 0.1 * u, 0.25 * u, hexA(P.good, .95));
+      C(0, 0.1 * u, 0.25 * u, hexA(P.good, .95));
+      C(0.7 * u, 0.1 * u, 0.25 * u, hexA(P.good, .95));
+    }
+    function icSellingPrice(ctx, u) {
+      F(-0.7 * u, -0.6 * u, 1.4 * u, 1.2 * u, hexA(P.accent, .95));
+      C(-0.4 * u, -0.8 * u, 0.25 * u, P.ink);
+      T("£", 0, 0.1 * u, Math.max(0.4 * u, 12), P.ink, 700);
+    }
+    function icBoughtIn(ctx, u) {
+      F(-0.9 * u, -0.6 * u, 1.8 * u, 1.2 * u, hexA(P.accent, .95));
+      L(-0.6 * u, -0.3 * u, -0.6 * u, 0.4 * u, P.ink);
+      L(0, -0.3 * u, 0, 0.4 * u, P.ink);
+      L(0.6 * u, -0.3 * u, 0.6 * u, 0.4 * u, P.ink);
+    }
+    function icBrand(ctx, u) {
+      F(-0.85 * u, -0.5 * u, 1.7 * u, 0.55 * u, hexA(P.accent, .95));
+      L(-0.95 * u, -0.5 * u, 0, -1.0 * u, hexA(P.accent, .95));
+      L(0.95 * u, -0.5 * u, 0, -1.0 * u, hexA(P.accent, .95));
+      T("Fern & Flour", 0, 0.35 * u, Math.max(0.22 * u, 12), P.ink, 700);
+    }
+    function icQuality(ctx, u) {
+      C(0, 0, 0.9 * u, hexA(P.muted, .95));
+      C(0, 0, 0.6 * u, hexA(P.accent, .95));
+      C(0, 0, 0.3 * u, hexA(P.good, .95));
+      L(-0.2 * u, 0, 0.2 * u, 0, P.ink);
+      L(0, -0.2 * u, 0, 0.2 * u, P.ink);
+      L(-0.2 * u, 0, 0, 0.2 * u, P.ink);
+      L(0.2 * u, 0, 0, -0.2 * u, P.ink);
+    }
+    function icPackaging(ctx, u) {
+      F(-0.9 * u, -0.5 * u, 1.8 * u, 1.0 * u, hexA(P.accent, .95));
+      L(-0.9 * u, -0.1 * u, 0.9 * u, 0.9 * u, P.ink, 0.08 * u);
+      L(-0.9 * u, 0.1 * u, 0.9 * u, -0.9 * u, P.ink, 0.08 * u);
+    }
+    function icAddedValue(ctx, u) {
+      F(-0.5 * u, -0.1 * u, 0.4 * u, 0.4 * u, hexA(P.accent, .95));
+      F(0.1 * u, -0.9 * u, 0.4 * u, 1.2 * u, hexA(P.good, .95));
+      L(-0.1 * u, -0.5 * u, -0.1 * u, 0.5 * u, hexA(P.muted, .95));
+    }
+    function icWages(ctx, u) {
+      C(-0.9 * u, 0, 0.22 * u, hexA(P.warn, .95));
+      C(-0.3 * u, 0, 0.22 * u, hexA(P.bad, .95));
+      C(0.3 * u, 0, 0.22 * u, hexA(P.good, .95));
+    }
+    function icQueue(ctx, u) {
+      for (var i = 0; i < 3; i++) {
+        var x = -0.8 * u + i * 0.6 * u;
+        C(x, -0.6 * u, 0.16 * u, hexA(P.accent, .95));
+        F(x - 0.12 * u, -0.4 * u, 0.24 * u, 0.6 * u, hexA(P.accent, .95));
+      }
+    }
+    function icCashIn(ctx, u) {
+      F(-0.9 * u, -0.2 * u, 0.8 * u, 1.2 * u, hexA(P.accent, .95));
+      L(-0.7 * u, -0.2 * u, -0.7 * u, 0.1 * u, P.ink);
+      F(-0.6 * u, -0.9 * u, 0.3 * u, 0.2 * u, hexA(P.good, .95));
+      F(-0.2 * u, -0.9 * u, 0.3 * u, 0.2 * u, hexA(P.warn, .95));
+      F(0.2 * u, -0.9 * u, 0.3 * u, 0.2 * u, hexA(P.bad, .95));
+      L(-0.6 * u, -0.8 * u, -0.6 * u, -0.2 * u, hexA(P.good, .95));
+      L(-0.2 * u, -0.8 * u, -0.2 * u, -0.2 * u, hexA(P.warn, .95));
+      L(0.2 * u, -0.8 * u, 0.2 * u, -0.2 * u, hexA(P.bad, .95));
+    }
+    switch (label) {
+      case "Open at six": icOpenAtSix(ctx, u); break;
+      case "Already stocked": icAlreadyStocked(ctx, u); break;
+      case "Three sacks left": icThreeSacks(ctx, u); break;
+      case "Nearly empty": icNearlyEmpty(ctx, u); break;
+      case "One slot": icOneSlot(ctx, u); break;
+      case "Two orders": icTwoOrders(ctx, u); break;
+      case "Land": icLand(ctx, u); break;
+      case "Labour": icLabour(ctx, u); break;
+      case "Capital": icCapital(ctx, u); break;
+      case "Enterprise": icEnterprise(ctx, u); break;
+      case "Combined": icCombined(ctx, u); break;
+      case "Output": icOutput(ctx, u); break;
+      case "Selling price": icSellingPrice(ctx, u); break;
+      case "Bought in": icBoughtIn(ctx, u); break;
+      case "Brand": icBrand(ctx, u); break;
+      case "Quality": icQuality(ctx, u); break;
+      case "Packaging": icPackaging(ctx, u); break;
+      case "Added value": icAddedValue(ctx, u); break;
+      case "Wages, rent, energy": icWages(ctx, u); break;
+      case "Queue": icQueue(ctx, u); break;
+      case "Cash in": icCashIn(ctx, u); break;
+      default: break;
+    }
+    ctx.restore();
   }
   /* label -> concept picture (the same rules as the workspace player) */
   var AUTO_ICON = [
@@ -2033,8 +2226,9 @@
      [{ "label": "Open at six", "x": 0.68, "y": 0.215, "side": "right", "cue": 0 }]. x and y are fractions
      of the image (0..1); side is the outer third the card sits in (left or right); cue is the zero-based
      caption line of the scene the callout belongs to. The card appears with that caption line: a 250 ms
-     scale from 0.9 to 1, then a 200 ms fade when the line changes. The card is a 2.5x magnified crop
-     of the still around the anchor, with a hairline border, a soft shadow, the label underneath in the
+     scale from 0.9 to 1, then a 200 ms fade when the line changes. The card is a small drawn
+     icon card (flat vector art for the label, ~120 CSS px at 1440, scaled down on phone) with a hairline
+     border, a soft shadow, the label underneath in the
      site font, and a thin leader line from the card to the anchor dot. Nothing is baked into the image.
      A label has one to four words; a scene shows up to four cards. Cards sit in the outer thirds of the
      frame, inside the 4% inset and below the heading, so they never cover the caption band or the
@@ -2431,7 +2625,9 @@
       /* card geometry: 220x150 CSS px on a 1244 px stage (1440 viewport), 130x92 on 389 px (390 viewport) */
       var cpl = cssW > 0 ? cssW / W : 1;
       var t01 = Math.max(0, Math.min(1, (cssW - 389) / (1244 - 389)));
-      var cw = (130 + 90 * t01) / cpl, ch = (92 + 58 * t01) / cpl;
+      /* one small square icon card: ~120 CSS px at 1440, scaled down on phone */
+      var cardCss = Math.round(120 * (0.5 + 0.5 * t01));
+      var cw = cardCss / cpl, ch = cardCss / cpl;
       var fsCss = cssW > 0 && cssW < 480 ? 11.5 : 11.5 + 5.5 * t01;
       var fs = Math.round(fsCss / cpl);
       var M = Math.ceil(W * .04), XMAX = W - M;
@@ -2439,11 +2635,6 @@
       var YMIN = headH + 10, YMAX = Math.floor(H - H * .04) - 8;
       var colPad = 12, thirdW = W / 3;
       var labGap = Math.round(fs * .42), labH = Math.round(fs * 1.75), bh = ch + labGap + labH;
-      var cropW = cw / 2.5, cropH = ch / 2.5;
-      var img = stillImage(stillUrl(root, currentId, stillName(ov)));
-      var imgOk = img && img.complete && img.naturalWidth;
-      var isc = imgOk ? Math.max(W / img.naturalWidth, H / img.naturalHeight) : 1;
-      var ox = imgOk ? (W - img.naturalWidth * isc) / 2 : 0, oy = imgOk ? (H - img.naturalHeight * isc) / 2 : 0;
       var dotR = Math.max(5.5, 4.5 / cpl * .8);
       var px1 = 1 / cpl;   /* one CSS pixel in logical units */
       /* 1. which cards are visible: matches the caption line (cue), 250 ms scale in, 200 ms fade out */
@@ -2457,7 +2648,7 @@
           var k = instant ? 1 : ease((now - st.start) / 250);
           v = k; sc = .9 + .1 * k;
         } else {
-          if (st.on) { st.on = false; st.hideAt = instant ? now - 1000 : now; }
+          if (st.on) { st.on = false; st.hideAt = instant ? now - 1000 : now + 400; }
           if (st.hideAt && !instant && now - st.hideAt < 200) v = 1 - ease((now - st.hideAt) / 200);
           else { st.hideAt = 0; v = 0; }
         }
@@ -2526,7 +2717,7 @@
         dot(ctx, ax, ay, dotR + Math.max(1.2, 1.6 * px1), "rgba(11,28,22,.85)");
         dot(ctx, ax, ay, dotR, P.accent);
       }
-      /* 4. cards: 2.5x magnified crop, hairline border, soft shadow, label underneath */
+      /* 4. cards: hairline border, soft shadow, drawn icon, label underneath */
       ctx.globalAlpha = 1;
       for (i = 0; i < live.length; i++) {
         var L2 = live[i], R = L2.rect;
@@ -2540,15 +2731,11 @@
         ctx.fillStyle = "rgba(8,20,15,.10)"; rr(ctx, R.x - 7 * px1, R.y + 9 * px1, cw + 14 * px1, ch + 10 * px1, rad + 7 * px1); ctx.fill();
         ctx.fillStyle = "rgba(8,20,15,.16)"; rr(ctx, R.x - 2.5 * px1, R.y + 5 * px1, cw + 5 * px1, ch + 7 * px1, rad + 2.5 * px1); ctx.fill();
         ctx.fillStyle = "#10251f"; rr(ctx, R.x, R.y, cw, ch, rad); ctx.fill();
-        if (imgOk) {
-          var fx = Math.max(0, Math.min(W - cropW, L2.ax - cropW / 2));
-          var fy = Math.max(0, Math.min(H - cropH, L2.ay - cropH / 2));
-          var sxp = (fx - ox) / isc, syp = (fy - oy) / isc, swp = cropW / isc, shp = cropH / isc;
-          ctx.save();
-          rr(ctx, R.x, R.y, cw, ch, rad); ctx.clip();
-          ctx.drawImage(img, sxp, syp, swp, shp, R.x, R.y, cw, ch);
-          ctx.restore();
-        }
+        /* the card shows a drawn icon for its label, not a piece of the still */
+        ctx.save();
+        rr(ctx, R.x, R.y, cw, ch, rad); ctx.clip();
+        drawCalloutIcon(ctx, L2.co, R, cw, ch);
+        ctx.restore();
         ctx.strokeStyle = "rgba(11,28,22,.55)"; ctx.lineWidth = Math.max(1, 1.3 * px1);
         rr(ctx, R.x, R.y, cw, ch, rad); ctx.stroke();
         ctx.strokeStyle = "rgba(246,241,223,.42)"; ctx.lineWidth = Math.max(.8, .8 * px1);
