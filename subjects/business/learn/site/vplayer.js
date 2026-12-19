@@ -1988,6 +1988,37 @@
       VIS_CACHE[id] = v; return v;
     }, function () { VIS_MISS[id] = 1; return null; });
   }
+  /* ---------- per-scene background stills ----------
+     A scene entry in a video's visual file may name a still ("still": "scene-01.jpg"). It is drawn
+     behind the scene content with a 45% dark scrim over it, fades in over 400 ms at the scene start
+     and holds to the scene end. A missing, invalid or not-yet-loaded still draws nothing, so the
+     video never waits on an image and videos without stills render exactly as before. */
+  var STILL_IMG = {};
+  function stillName(ov) {
+    var n = ov && typeof ov.still === "string" ? ov.still : "";
+    return /^[A-Za-z0-9_.-]+\.jpg$/.test(n) ? n : "";
+  }
+  function stillUrl(root, id, name) {
+    return root + "data/video-visuals/" + encodeURIComponent(id) + "/" + encodeURIComponent(name);
+  }
+  function stillImage(url) {
+    var img = STILL_IMG[url];
+    if (!img) {
+      img = new Image();
+      img.decoding = "async";
+      img.src = url;
+      STILL_IMG[url] = img;
+    }
+    return img;
+  }
+  function preloadStills(root, id, vis) {
+    var sc = vis && vis.scenes;
+    if (!sc) return;
+    for (var k in sc) {
+      var n = stillName(sc[k]);
+      if (n) stillImage(stillUrl(root, id, n));
+    }
+  }
   var CAN_OPUS = false;
   try { CAN_OPUS = !!document.createElement("audio").canPlayType('audio/webm; codecs="opus"'); } catch (e) {}
   function fetchBlob(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.blob(); }); }
@@ -2097,7 +2128,8 @@
     el.bizVideoState = function () {
       return { video: video && video.video_id, scene: idx + 1, local: +local.toFixed(2), sceneLength: L[idx] && +L[idx].toFixed(2), position: video ? +pos().toFixed(2) : 0, total: +total.toFixed(2),
         playing: playing, ended: ended, voice: voiceOn, speed: speed, narration: narr.mode + ":" + narr.state, audioTime: +aud.currentTime.toFixed(2), audioPaused: aud.paused, caption: capText,
-        layout: (LAYOUTS && LAYOUTS[idx]) || "" };
+        layout: (LAYOUTS && LAYOUTS[idx]) || "",
+        still: stillName(VIS && VIS.scenes ? VIS.scenes[String(idx)] : null) };
     };
     /* Resume / playlist state. `currentId` changes when Next/Previous swaps the video in place, so the
        cleanup returned to the caller stays valid (we never re-mount a second player). */
@@ -2105,7 +2137,7 @@
     var dead = false, video = null, audioIndex = null, bg = null, scenes = [], sents = [], weights = [];
     var VIS = null;   /* this video's own visual file, when it has one */
     var idx = 0, local = 0, playing = false, ended = false, endStart = 0, visible = true, scrubbing = false;
-    var L = [], O = [], total = 0, measured = {}, clipBad = {}, blobs = {}, fadeAt = 0;
+    var L = [], O = [], total = 0, measured = {}, clipBad = {}, blobs = {}, fadeAt = 0, stillAt = -1e9;
     var raf = 0, lastTick = 0, lastFrame = 0, capText = null, quizShown = false, started = false, seenOnScreen = false, playStart = 0;
     var narr = { token: 0, idx: -1, mode: "none", state: "idle", sent: 0, waitStart: 0, src: "", guard: 0 };
     var pxW = 0, pxH = 0, cssW = 0, cssH = 0;
@@ -2269,8 +2301,9 @@
     }
 
     /* ---------- captions ---------- */
-    function setScene(i) {
+    function setScene(i, t) {
       idx = i;
+      stillAt = t == null ? -1e9 : t;   /* instant when loading or seeking, 400 ms fade at a scene cut */
       sents = sentences(scenes[i].voiceover_script);
       weights = sents.map(function (s) { return Math.max(1, wordCount(s)); });
     }
@@ -2299,6 +2332,29 @@
       if (pw !== pxW || ph !== pxH) { pxW = canvas.width = snap.width = pw; pxH = canvas.height = snap.height = ph; return true; }
       return false;
     }
+    function drawStill(now) {
+      var ov = VIS && VIS.scenes ? VIS.scenes[String(idx)] : null;
+      var name = stillName(ov);
+      if (!name) return;
+      var img = stillImage(stillUrl(root, currentId, name));
+      if (!img.complete || !img.naturalWidth) return;
+      var a = REDUCED ? 1 : ease((now - stillAt) / 400);
+      if (a <= 0) return;
+      /* cover-fit: fills the frame without stretching if the aspect differs */
+      var s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+      var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      ctx.globalAlpha = a * .45;
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, W, H);
+      /* the same top gradient the plain backdrop carries, so the title stays as readable */
+      var top = ctx.createLinearGradient(0, 0, 0, 126);
+      top.addColorStop(0, "rgba(8,22,17,.92)"); top.addColorStop(1, "rgba(8,22,17,0)");
+      ctx.fillStyle = top; ctx.fillRect(0, 0, W, 126);
+      ctx.restore();
+    }
     function draw(now) {
       if (!video || !pxW) return;
       ctx.setTransform(pxW / W, 0, 0, pxH / H, 0, 0);
@@ -2309,6 +2365,7 @@
         var scene = scenes[idx], p = Math.max(0, Math.min(1, local / L[idx])), lt = local;
         if (!started && !playing) { p = 1; lt = 9; }   // poster: the first scene fully drawn until play is pressed
         ctx.drawImage(bg, 0, 0, W, H);
+        drawStill(now);
         if (!REDUCED) {
           var t = pos(), gx = W * (.62 + .2 * Math.sin(t * .05)), gy = H * (.55 + .18 * Math.cos(t * .041));
           var gl = ctx.createRadialGradient(gx, gy, 0, gx, gy, 520);
@@ -2407,7 +2464,7 @@
       if (pxW) { sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.drawImage(canvas, 0, 0); fadeAt = REDUCED ? 0 : now; }
       saveProgress(video, scenes[idx].scene_number, pos(), false);
       if (idx + 1 >= scenes.length) { finish(now); return; }
-      setScene(idx + 1); local = 0; capText = null;
+      setScene(idx + 1, now); local = 0; capText = null;
       startNarr(0);
     }
     function finish(now) {
@@ -2688,13 +2745,15 @@
       Object.keys(blobs).forEach(function (k) { blobs[k].then(function (u) { URL.revokeObjectURL(u); }, function () {}); });
       blobs = {}; blobUrls = {}; measured = {}; clipBad = {};
       playing = false; ended = false; started = false; seenOnScreen = false;
-      idx = 0; local = 0; capText = null; uiPos = -1; uiScene = -1; fadeAt = 0; playStart = 0; endStart = 0;
+      idx = 0; local = 0; capText = null; uiPos = -1; uiScene = -1; fadeAt = 0; stillAt = -1e9; playStart = 0; endStart = 0;
       VIS = null;
       /* the video's own visual file is fetched alongside the data; it can only change the
          picture, never a start/end time, the voiceover, captions or the narration clips */
       loadVisuals(root, currentId).then(function (v) {
         if (dead || tok !== loadToken || !v) return;
         VIS = v;
+        preloadStills(root, currentId, v);
+        if (playing) stillAt = performance.now();
         if (!playing) render();
       });
       quizHide();

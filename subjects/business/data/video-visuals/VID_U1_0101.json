@@ -2,7 +2,11 @@
   "schema": 1,
   "video_id": "VID_U1_0101",
   "scenes": {
+    "0": {
+      "still": "scene-01.jpg"
+    },
     "1": {
+      "still": "scene-02.jpg",
       "spec": {
         "flow": {
           "steps": [
@@ -31,6 +35,7 @@
       "layout": "full"
     },
     "2": {
+      "still": "scene-03.jpg",
       "spec": {
         "hbars": {
           "items": [
@@ -58,6 +63,7 @@
       }
     },
     "3": {
+      "still": "scene-04.jpg",
       "spec": {
         "reveal": {
           "items": [
@@ -87,7 +93,11 @@
       },
       "layout": "full"
     },
+    "4": {
+      "still": "scene-05.jpg"
+    },
     "5": {
+      "still": "scene-06.jpg",
       "spec": {
         "stat": {
           "items": [
@@ -116,6 +126,7 @@
       "layout": "full"
     },
     "6": {
+      "still": "scene-07.jpg",
       "spec": {
         "matrix": {
           "cols": [
@@ -179,7 +190,11 @@
       },
       "layout": "full"
     },
+    "7": {
+      "still": "scene-08.jpg"
+    },
     "8": {
+      "still": "scene-09.jpg",
       "spec": {
         "timeline": {
           "items": [
@@ -212,6 +227,9 @@
         }
       },
       "layout": "full"
+    },
+    "9": {
+      "still": "scene-10.jpg"
     }
   }
 }

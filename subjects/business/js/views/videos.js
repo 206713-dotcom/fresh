@@ -605,64 +605,7 @@
     for (var y = 150; y < H - 120; y += 74) { ctx.beginPath(); ctx.moveTo(34, y); ctx.lineTo(W - 34, y); ctx.stroke(); }
     ctx.restore();
   }
-  /* ---------------------------------------------------------- scene stills
-     Optional 3D stills, one per scene. A still is painted straight after the
-     base gradient so it sits behind every existing layer (glows, motifs,
-     title band, footer, diagrams, labels and captions), with a 45% dark
-     scrim over it so captions and diagrams keep their contrast. Each still
-     fades in over 400 ms at the scene start and holds to the scene end.
-     Videos without an entry render exactly as before. */
-  var SCENE_STILLS = {
-    VID_U1_0101: [
-      "data/video-visuals/VID_U1_0101/scene-01.jpg",
-      "data/video-visuals/VID_U1_0101/scene-02.jpg",
-      "data/video-visuals/VID_U1_0101/scene-03.jpg",
-      "data/video-visuals/VID_U1_0101/scene-04.jpg",
-      "data/video-visuals/VID_U1_0101/scene-05.jpg",
-      "data/video-visuals/VID_U1_0101/scene-06.jpg",
-      "data/video-visuals/VID_U1_0101/scene-07.jpg",
-      "data/video-visuals/VID_U1_0101/scene-08.jpg",
-      "data/video-visuals/VID_U1_0101/scene-09.jpg",
-      "data/video-visuals/VID_U1_0101/scene-10.jpg"
-    ]
-  };
-  var STILL_FADE_SEC = .4, STILL_SCRIM = .45, stillImages = {};
-  function loadStill(src) {
-    var img = stillImages[src];
-    if (!img) {
-      if (typeof Image === "undefined") return null;
-      img = new Image();
-      img.decoding = "async";
-      stillImages[src] = img;
-      img.src = src;
-    }
-    return img;
-  }
-  function preloadStills(video) {
-    var list = video && SCENE_STILLS[video.video_id];
-    if (!list) return;
-    for (var i = 0; i < list.length; i++) loadStill(list[i]);
-  }
-  function drawSceneStill(ctx, W, H, video, scene, local) {
-    var list = video && SCENE_STILLS[video.video_id];
-    var src = list && list[(scene.scene_number || 0) - 1];
-    if (!src) return;
-    var img = loadStill(src);
-    if (!img || !img.complete || !img.naturalWidth) return;
-    var a = REDUCED_MOTION ? 1 : ease(Math.min(1, Math.max(0, local) / STILL_FADE_SEC));
-    if (a <= 0) return;
-    /* Cover-fit: fills the frame without stretching if the aspect differs. */
-    var s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
-    var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-    ctx.save();
-    ctx.globalAlpha = a;
-    ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
-    ctx.globalAlpha = a * STILL_SCRIM;
-    ctx.fillStyle = "#000000";
-    ctx.fillRect(0, 0, W, H);
-    ctx.restore();
-  }
-  function drawBackdrop(ctx, W, H, t, art, scene, video, stillLocal) {
+  function drawBackdrop(ctx, W, H, t, art, scene, video) {
     var local = Math.max(0, t - scene.start_sec);
     var dur = Math.max(1, scene.end_sec - scene.start_sec);
     /* The playhead can be a hair below zero on the first animation frame (rAF
@@ -679,9 +622,6 @@
       W * (1 + Math.cos(ang)) / 2, H * (1 + Math.sin(ang)) / 2);
     g.addColorStop(0, PALETTE.bg); g.addColorStop(.52, PALETTE.bg2); g.addColorStop(1, PALETTE.panel);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    /* Scene still sits under every existing layer; stillLocal is the true
-       scene-local time (t here carries the per-video seed offset). */
-    drawSceneStill(ctx, W, H, video, scene, stillLocal == null ? local : stillLocal);
 
     var sceneShift = (hashStr(video.video_id + ":" + scene.scene_number) % 5);
     var lead = ((base + sceneShift) % 2 === 0) ? PALETTE.accent : PALETTE.accent2;
@@ -2746,7 +2686,7 @@
     var art = artFor(video, scene);
     var vt = scene.visual_type || "", layout = ad.layout || "";
     applyTheme(video.unit_number);
-    drawBackdrop(ctx, W, H, t + seedOffset(video.video_id) * 7, art, scene, video, local);
+    drawBackdrop(ctx, W, H, t + seedOffset(video.video_id) * 7, art, scene, video);
     drawEnergy(ctx, W, H, scene, Math.max(0, t - (scene.start_sec || 0)), video);
 
     /* The slow camera push-in is limited to the diagram layer. */
@@ -4961,7 +4901,6 @@
 
   function openPlayer(video) {
     if (!video) return;
-    preloadStills(video);
     hydrateProgress();
     closePlayer();
     ensureStyles();
@@ -5336,11 +5275,6 @@
       };
     }
     installNav();
-    /* Warm the scene stills (if any) once the page is idle, so the first
-       scene opens with its still already decoded. */
-    setTimeout(function () {
-      Object.keys(SCENE_STILLS).forEach(function (id) { preloadStills({ video_id: id }); });
-    }, 0);
     /* Prefetch both catalogues so the chapter study view can show its "watch
        video" action (including point videos) without first visiting the library. */
     loadCatalogues().then(function () {
