@@ -8,15 +8,17 @@
       "callouts": [
         {
           "label": "Open at six",
-          "x": 0.285,
-          "y": 0.43,
-          "side": "left"
+          "x": 0.68,
+          "y": 0.215,
+          "side": "right",
+          "cue": 0
         },
         {
           "label": "Already stocked",
-          "x": 0.355,
-          "y": 0.605,
-          "side": "left"
+          "x": 0.34,
+          "y": 0.68,
+          "side": "left",
+          "cue": 0
         }
       ]
     },
@@ -52,15 +54,17 @@
       "callouts": [
         {
           "label": "Three sacks left",
-          "x": 0.26,
-          "y": 0.55,
-          "side": "left"
+          "x": 0.37,
+          "y": 0.64,
+          "side": "left",
+          "cue": 1
         },
         {
           "label": "Nearly empty",
-          "x": 0.56,
-          "y": 0.8,
-          "side": "bottom"
+          "x": 0.6,
+          "y": 0.85,
+          "side": "right",
+          "cue": 1
         }
       ]
     },
@@ -100,15 +104,17 @@
       "callouts": [
         {
           "label": "One slot",
-          "x": 0.33,
-          "y": 0.42,
-          "side": "left"
+          "x": 0.455,
+          "y": 0.49,
+          "side": "left",
+          "cue": 0
         },
         {
           "label": "Two orders",
-          "x": 0.62,
-          "y": 0.56,
-          "side": "top"
+          "x": 0.7,
+          "y": 0.54,
+          "side": "right",
+          "cue": 1
         }
       ]
     },
@@ -146,27 +152,31 @@
       "callouts": [
         {
           "label": "Land",
-          "x": 0.245,
-          "y": 0.4,
-          "side": "top"
+          "x": 0.225,
+          "y": 0.58,
+          "side": "left",
+          "cue": 1
         },
         {
           "label": "Labour",
-          "x": 0.385,
-          "y": 0.48,
-          "side": "top"
+          "x": 0.395,
+          "y": 0.55,
+          "side": "left",
+          "cue": 2
         },
         {
           "label": "Capital",
-          "x": 0.62,
-          "y": 0.47,
-          "side": "top"
+          "x": 0.615,
+          "y": 0.64,
+          "side": "right",
+          "cue": 3
         },
         {
           "label": "Enterprise",
-          "x": 0.83,
-          "y": 0.67,
-          "side": "bottom"
+          "x": 0.84,
+          "y": 0.64,
+          "side": "right",
+          "cue": 4
         }
       ]
     },
@@ -176,15 +186,17 @@
       "callouts": [
         {
           "label": "Combined",
-          "x": 0.3,
-          "y": 0.68,
-          "side": "bottom"
+          "x": 0.635,
+          "y": 0.57,
+          "side": "left",
+          "cue": 0
         },
         {
           "label": "Output",
-          "x": 0.46,
-          "y": 0.5,
-          "side": "top"
+          "x": 0.765,
+          "y": 0.69,
+          "side": "right",
+          "cue": 5
         }
       ]
     },
@@ -225,15 +237,17 @@
       "callouts": [
         {
           "label": "Selling price",
-          "x": 0.41,
-          "y": 0.41,
-          "side": "top"
+          "x": 0.425,
+          "y": 0.565,
+          "side": "left",
+          "cue": 1
         },
         {
           "label": "Bought in",
-          "x": 0.69,
-          "y": 0.4,
-          "side": "top"
+          "x": 0.655,
+          "y": 0.53,
+          "side": "right",
+          "cue": 2
         }
       ]
     },
@@ -310,21 +324,24 @@
       "callouts": [
         {
           "label": "Brand",
-          "x": 0.386,
-          "y": 0.42,
-          "side": "top"
+          "x": 0.425,
+          "y": 0.59,
+          "side": "left",
+          "cue": 1
         },
         {
           "label": "Packaging",
-          "x": 0.611,
-          "y": 0.5,
-          "side": "top"
+          "x": 0.595,
+          "y": 0.57,
+          "side": "left",
+          "cue": 3
         },
         {
           "label": "Quality",
-          "x": 0.83,
-          "y": 0.52,
-          "side": "top"
+          "x": 0.77,
+          "y": 0.61,
+          "side": "right",
+          "cue": 1
         }
       ]
     },
@@ -334,15 +351,17 @@
       "callouts": [
         {
           "label": "Added value",
-          "x": 0.2,
-          "y": 0.36,
-          "side": "left"
+          "x": 0.27,
+          "y": 0.07,
+          "side": "left",
+          "cue": 1
         },
         {
           "label": "Wages, rent, energy",
-          "x": 0.73,
-          "y": 0.5,
-          "side": "top"
+          "x": 0.595,
+          "y": 0.46,
+          "side": "right",
+          "cue": 2
         }
       ]
     },
@@ -384,20 +403,23 @@
       "callouts": [
         {
           "label": "Cash in",
-          "x": 0.35,
-          "y": 0.43,
-          "side": "top"
+          "x": 0.6,
+          "y": 0.375,
+          "side": "right",
+          "cue": 4
         },
         {
           "label": "Queue",
-          "x": 0.55,
-          "y": 0.73,
-          "side": "bottom"
+          "x": 0.185,
+          "y": 0.4,
+          "side": "left",
+          "cue": 0
         }
       ]
     },
     "9": {
-      "still": "scene-10.jpg"
+      "still": "scene-10.jpg",
+      "pushIn": 1.06
     }
   }
 }
