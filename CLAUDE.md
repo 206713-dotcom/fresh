@@ -131,9 +131,12 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 ### Python (PyQuest, subjects/pyquest)
 - Styled like Elements (the owner's choice): sticky top bar instead of a sidebar, big titles on black, light grey reading sections with white tiles, soft blue buttons, sun/moon white screen (`pq-theme.js`, key `pq-theme`). The look lives in pq-elements.css, loaded last; code editors stay dark on both screens.
 - Pseudocode (#pseudo): runs Cambridge 0478 and 9618 pseudocode in the browser (pseudocode.js: lexer, parser, interpreter, trace table, translation to Python; page in pseudocode-ui.js). INPUT re-runs the program from the start with the inputs so far. Errors name the line and give a hint. Run `node` on a quick script importing pseudocode.js after changing it.
+- The pseudocode page also has Steps (step through the run line by line: the next line is lit in the editor, with the variables and output so far) and Share (a link `?ps=<base64url>#pseudo` that opens a program; the student's own program is kept under Examples, "Your other program"). Pasting several lines into INPUT answers several INPUTs.
+- IGCSE CS uses the same interpreter (subjects/igcse-cs/exam/run.mjs, loaded only when needed): Run on every pseudocode editor in the Exam Practice Desk, and ▶ Run on notes examples that run as they stand, opening them in PyQuest. When changing pseudocode.js, bump `pseudocode.js?v=` in both pseudocode-ui.js and run.mjs.
 
 ### Computer Science (subjects/igcse-cs)
 - Content is enough. Work is on visuals, motion and a Key terms section.
+- Pseudocode is run with PyQuest's interpreter (see Python above): the Exam Practice Desk's pseudocode editors have Run, and the home page and the Computer Science page link to the runner.
 
 ### Since 1958: Beyond
 - The Fresh copy of the team's Since 1958 project. No mention of "NASA Space Apps Challenge" or "Abandoned but not Forgotten".

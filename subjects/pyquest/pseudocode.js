@@ -15,6 +15,7 @@ export const BUILTINS = ['LENGTH', 'LCASE', 'UCASE', 'TO_UPPER', 'TO_LOWER', 'SU
 const BUILTIN_SET = new Set(BUILTINS);
 const MAX_STEPS = 3000000;
 const MAX_OUT = 4000;
+const MAX_LOG = 5000;
 
 export class PseudoError extends Error {
   constructor(line, message, hint = '') { super(message); this.line = line; this.hint = hint; }
@@ -492,6 +493,7 @@ export function run(prog, opt = {}) {
   const disk = {...(opt.files || {})};
   const events = [];
   const trace = [];
+  const log = []; // one entry per statement reached, for stepping through the run
   const notes = new Map();
   const handles = new Map();
   let inPos = 0, steps = 0, outCount = 0, depth = 0;
@@ -499,7 +501,13 @@ export function run(prog, opt = {}) {
   const routines = prog.routines;
 
   const note = (key, line, text) => { if (!notes.has(key)) notes.set(key, {line, text}); };
-  const tick = line => { if (++steps > MAX_STEPS) fail(line, 'The program ran for too long, so it was stopped.', 'Check that every loop can end: does the condition ever change?'); };
+  const tick = line => {
+    if (log.length < MAX_LOG) {
+      const last = log[log.length - 1];
+      if (!last || last.line !== line || last.tr !== trace.length || last.ev !== events.length) log.push({line, tr: trace.length, ev: events.length});
+    }
+    if (++steps > MAX_STEPS) fail(line, 'The program ran for too long, so it was stopped.', 'Check that every loop can end: does the condition ever change?');
+  };
   const lookup = (env, name) => { const key = name.toLowerCase(); for (let e = env; e; e = e.parent) if (e.vars.has(key)) return e.vars.get(key); return null; };
   const record = (line, name, v) => { if (trace.length < 6000) trace.push({line, name, v: fmt(v)}); };
   const out = (line, s) => {
@@ -885,7 +893,7 @@ export function run(prog, opt = {}) {
     if (h.mode !== 'READ') disk[name] = h.lines.map(l => l + '\n').join('');
     if (status === 'done') note('open:' + name, 0, `"${name}" was not closed. End with CLOSEFILE "${name}".`);
   }
-  return {status, events, error, need, trace, notes: [...notes.values()], files: disk, steps};
+  return {status, events, error, need, trace, log, notes: [...notes.values()], files: disk, steps};
 }
 
 /* ---------------- trace table ---------------- */

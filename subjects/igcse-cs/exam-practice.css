@@ -173,3 +173,29 @@ body:has(.page-igcse) .side-bottom .fresh-python-back { display: none; }
   .cs-igcse .cs-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .cs-igcse .cs-tabs a { display: grid; place-items: center; text-align: center; }
 }
+
+/* running pseudocode (exam/run.mjs, with PyQuest's interpreter) */
+.cs-editor-tools button.cs-run { border-color: var(--c-mint, #3ef0b0); background: var(--c-mint, #3ef0b0); color: #06281c; font-weight: 700; }
+.cs-editor-tools button.cs-run:hover { background: #7ef3c5; }
+.cs-editor-tools button.cs-run:disabled { opacity: .6; cursor: wait; }
+.cs-run-out { margin: 0 .8rem .8rem; border: 1px solid #2b3750; border-radius: .6rem; background: #05080f; color: #e0ecfa; font: .92rem/1.55 var(--c-mono, ui-monospace, monospace); }
+.cs-run-out.stale { opacity: .55; }
+.cs-run-con { max-height: 18rem; overflow: auto; padding: .7rem .85rem; white-space: pre-wrap; word-break: break-word; }
+.cs-run-con:empty { display: none; }
+.cs-run-echo { color: var(--c-mint, #3ef0b0); }
+.cs-run-foot { display: grid; gap: .4rem; padding: .6rem .85rem .75rem; border-top: 1px solid #1c2638; }
+.cs-run-foot p { margin: 0; }
+.cs-run-ask { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.cs-run-ask label { color: #fff; font-weight: 700; }
+.cs-run-ask input { flex: 1; min-width: 8rem; min-height: 44px; padding: 0 .7rem; border: 1px solid #647595; border-radius: .4rem; background: #0b1020; color: #fff; font: 1rem var(--c-mono, ui-monospace, monospace); }
+.cs-run-ask input:focus-visible { outline: 2px solid var(--c-mint, #3ef0b0); outline-offset: 1px; }
+.cs-run-err { color: #ffb4ab; }
+.cs-run-line { margin-inline-end: .2rem; padding: .1rem .45rem; border: 1px solid #ff8a7f; border-radius: .35rem; background: transparent; color: #ffb4ab; font: inherit; cursor: pointer; }
+.cs-run-done { color: var(--c-mint, #3ef0b0); }
+.cs-run-tip { color: #9fb0c8; font-size: .85rem; }
+.cs-run-more { justify-self: start; color: #8fd3ff; font-size: .85rem; }
+.code figcaption .code-run { margin-inline-start: auto; padding: 5px 10px; border-radius: 6px; background: var(--c-mint, #3ef0b0); color: #06281c; font: 700 11px/1 var(--c-mono, ui-monospace, monospace); text-decoration: none; text-transform: none; letter-spacing: 0; }
+.code figcaption .code-run:hover { background: #7ef3c5; }
+.cs-launch-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; margin-block: 1.2rem 2rem; }
+.cs-igcse .cs-launch-pair .cs-desk-launch { margin: 0; }
+.cs-desk-icon { min-width: 2.6em; text-align: center; }
