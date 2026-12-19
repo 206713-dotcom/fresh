@@ -153,7 +153,7 @@ EL.lec.compose({
   const act = a => { const [i, j, l] = ACTS.find(x => x[2][0] === a); return [arc(i, j), {label: LBL[a], text: '$' + a + '\\,(' + l.slice(2, -1) + ')$', anchor: 'c', color: 'blue', id: 'L' + a}]; };
   const network = () => nodes('1234567').concat(...'ABCDEFGH'.split('').map(act), [arc(3, 4, '', {dashed: true, color: 'muted'})]);
   /* event times in two boxes by each node: early | late */
-  const TP = {1: [0.6, 6.05], 2: [2.8, 9.45], 3: [6.05, 5.6], 4: [4.2, 0.75], 5: [7.4, 0.75], 6: [7.6, 9.45], 7: [9.75, 3.95]};
+  const TP = {1: [0.6, 6.05], 2: [2.8, 9.45], 3: [6.35, 4.95], 4: [4.2, 0.75], 5: [7.4, 0.75], 6: [7.6, 9.45], 7: [9.75, 3.95]};
   /* the early time on the left, the late time (drawn in the backward pass) on the right */
   const times = (n, e, l) => l == null ? {label: [TP[n][0] - 0.5, TP[n][1]], text: '$\\boxed{' + e + '}$', anchor: 'c', color: 'yellow', id: 'e' + n}
     : {label: [TP[n][0] + 0.5, TP[n][1]], text: '$\\boxed{' + l + '}$', anchor: 'c', color: 'orange', id: 'l' + n};

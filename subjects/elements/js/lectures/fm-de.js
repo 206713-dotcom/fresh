@@ -428,7 +428,7 @@ EL.lec.compose({
           t: "Complementary function: $(m + 3)(m - 2) = 0$, so $y_c = Ae^{2x} + Be^{-3x}$.",
           do: [{math: 'y_c = Ae^{2x} + Be^{-3x}', id: 'cf', note: 'complementary function'}, {draw: {fn: 'A*exp(2*x) + B*exp(-3*x)', domain: [-0.55, 0.85], params: {A: 1, B: 1}, color: 'green', label: '$y_c$', labelAt: 0.8, anchor: 'w', id: 'ycf'}}, {animate: {id: 'ycf', to: {params: {A: 0.5, B: 2}}, dur: 2.5}, at: 1.5}] },
         { say: "Then find any one function that produces twelve e to the x on the right. That's called a particular integral.",
-          do: [{math: 'y_p = ?', id: 'pi', note: 'particular integral'}, {draw: {label: [-1.4, -4.5], text: 'one curve with $12e^x$ on the right: $y_p$', anchor: 'e', id: 'piq'}}] },
+          do: [{math: 'y_p = ?', id: 'pi', note: 'particular integral'}, {draw: {label: [0.8, -4.6], text: '$y_p$ for $12e^x$', anchor: 'c', id: 'piq'}}] },
         { say: "So why add them? Put the C F into the left side, and you get nought. Put the P I in, and you get twelve e to the x. So their sum gives nought plus twelve e to the x. Exactly what we want.",
           t: "The left side turns $y_c$ into $0$ and $y_p$ into $12e^x$, so $y_c + y_p$ gives $12e^x$.",
           do: [{math: 'y = y_c + y_p', id: 'gs'}, {box: 'gs'}, {highlight: 'ycf'}], pause: 1.5 },
