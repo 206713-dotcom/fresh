@@ -66,6 +66,7 @@
     ["chinese", "Chinese", "mandarin/index.html", "Finish a Chinese lesson or check", "Mandarin", "Xinyu"],
     ["ielts", "IELTS", "ielts/index.html", "Finish an IELTS lesson or practice test"],
     ["design-and-technology", "Design & Technology", "design-and-technology/", "Answer a question or finish a lesson in Blueprint", "RM Revise", "Design and Technology", "Blueprint"],
+    ["dt-graphics", "Design and Technology Graphics Product", "dt-graphics/", "Finish a lecture or question in Design and Technology Graphics Product", "DT graphics"],
     ["geography", "Geography", "geography.html", "Complete a quick practice"],
     ["history", "History", "history.html", "Complete a quick practice"],
     ["sociology", "Sociology", "sociology.html", "Mark a lecture done"],
@@ -83,7 +84,7 @@
   // Points earned, by day and subject, for the Dashboard (dashboard.html). Kept with the study time below in
   // fresh:activity:v1 under the homepage's subject ids.
   const activityKey = "fresh:activity:v1";
-  const homeIds = {"english-language": "first-language-english", "english-literature": "literature-in-english", "business-studies": "business", "five-in-a-row": "extracurricular"};
+  const homeIds = {"english-language": "first-language-english", "english-literature": "literature-in-english", "business-studies": "business", "five-in-a-row": "extracurricular", "dt-graphics": "design-and-technology"};
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
   function recordSubject(totals, subject, amount) {
@@ -542,6 +543,7 @@
     [/^\/subjects\/(igcse-cs|computer-science)\b/, "computer-science"],
     [/^\/subjects\/(pyquest|python)\b/, "python"],
     [/^\/subjects\/design-and-technology\//, "design-and-technology"],
+    [/^\/subjects\/dt-graphics\//, "dt-graphics"],
     [/^\/subjects\/geography\b/, "geography"],
     [/^\/subjects\/history\b/, "history"],
     [/^\/subjects\/sociology\b/, "sociology"],

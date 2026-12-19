@@ -121,6 +121,7 @@ function timedView() {
         </div>
       </details>
       <p id="timed-skill" class="timed-skill"></p>
+      <aside id="timed-source-access" class="example" hidden></aside>
       <div id="timed-passage" data-reading-glossary="passage-definitions" class="example model" hidden></div>
       <details class="reading-glossary" id="passage-definitions" hidden><summary>Words in context</summary></details>
       <p id="hullabaloo-links" hidden><a href="#timed/bank-hullabaloo">Browse 400 chapter questions</a> · <a href="https://www.litcharts.com/lit/hullabaloo-in-the-guava-orchard/quotes" target="_blank" rel="noopener">Chapter quotation reference on LitCharts (another website, opens in a new tab)</a></p>
@@ -234,28 +235,46 @@ function wireTimed(section) {
     poemReader.open = Boolean(text);
   }
 
+  function hullabalooPassageKey(item = currentItem()) {
+    const scope = item.chapter || item.scope || ("question-" + (session.question + 1));
+    return "hullabaloo/" + (item.chapter || "scope/" + encodeURIComponent(scope));
+  }
+
   function showPassage() {
     const item = currentItem();
     const passage = $("#timed-passage");
-    const chapter = item.chapter;
-    const extract = chapter ? savedPoemText("hullabaloo/" + chapter) : "";
-    passage.hidden = !item.passage;
+    const isNovel = session.topic === "hullabaloo";
+    const extract = isNovel ? savedPoemText(hullabalooPassageKey(item)) : "";
+    passage.hidden = !item.passage && !extract;
     passage.textContent = (item.passage || "") + (extract ? "\n\nPassage from your copy\n" + extract : "");
     renderReadingGlossary($("#passage-definitions"), passage.textContent);
-    $("#hullabaloo-extract").hidden = !chapter;
-    $("#hullabaloo-links").hidden = !chapter;
+    const source = $("#timed-source-access");
+    source.hidden = !["hullabaloo", "midsummer"].includes(session.topic);
+    source.innerHTML = session.topic === "hullabaloo"
+      ? '<h3>Keep the novel beside your answer</h3><p>Use the question focus below to find the relevant moment in your copy. You can add a short extract below so it stays beside the question.</p><p><a href="https://groveatlantic.com/book/hullabaloo-in-the-guava-orchard/" target="_blank" rel="noopener">Publisher book page</a> · <a href="https://books.google.com/books?id=6OLkzAEACAAJ" target="_blank" rel="noopener">Google Books preview / availability</a></p>'
+      : session.topic === "midsummer"
+        ? '<h3>Read the play beside your answer</h3><p>Open the complete play text at the Folger Shakespeare Library. The question focus is shown below.</p><p><a href="https://www.folger.edu/explore/shakespeares-works/a-midsummer-nights-dream/read/" target="_blank" rel="noopener">Open the full play at Folger</a></p>'
+        : "";
+    if (!source.hidden) {
+      const focus = document.createElement("p");
+      const label = document.createElement("strong");
+      label.textContent = "Question focus: ";
+      focus.append(label, document.createTextNode(item.scope || item.prompt || ""));
+      source.append(focus);
+    }
+    $("#hullabaloo-extract").hidden = !isNovel;
+    $("#hullabaloo-links").hidden = !isNovel;
     $("#hullabaloo-extract").open = false;
     $("#hullabaloo-extract-input").value = extract;
-    $("#hullabaloo-extract-help").textContent = chapter
-      ? "Paste a short passage from Chapter " + chapter + ". It will appear with the question and stay on this device."
+    $("#hullabaloo-extract-help").textContent = isNovel
+      ? "Paste a short passage from your copy that matches this question. It will appear with the question and stay on this device."
       : "";
     $("#hullabaloo-extract-status").textContent = "";
   }
 
   function updateExtract(text) {
-    const chapter = currentItem().chapter;
-    if (!chapter) return;
-    const savedLocally = savePoemText("hullabaloo/" + chapter, text);
+    if (session.topic !== "hullabaloo") return;
+    const savedLocally = savePoemText(hullabalooPassageKey(), text);
     showPassage();
     $("#hullabaloo-extract").open = true;
     $("#hullabaloo-extract-status").textContent = text

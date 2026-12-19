@@ -81,7 +81,7 @@ const codeBlock = (code, lang) => {
   if (!code) return '';
   const l = String(lang || 'example').toLowerCase(), plain = l === 'text';
   const lines = String(code).replace(/\n+$/, '').split('\n');
-  return `<figure class="code"><figcaption><span class="code-lang">${esc(lang || 'example')}</span></figcaption><pre><code>${lines.map(x => `<span class="cl">${plain ? esc(x) : highlight(x, l)}</span>`).join('')}</code></pre></figure>`;
+  return `<figure class="code"${l === 'pseudocode' ? ' data-lang="pseudocode"' : ''}><figcaption><span class="code-lang">${esc(lang || 'example')}</span></figcaption><pre><code>${lines.map(x => `<span class="cl">${plain ? esc(x) : highlight(x, l)}</span>`).join('')}</code></pre></figure>`;
 };
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 const pad2 = n => String(n).padStart(2, '0');
@@ -288,11 +288,18 @@ function home() {
       <div class="topic-grid">${TOPICS.filter(t => t.paper === 2).map(card).join('')}</div></section>
   </section>
 
-  <a class="cs-desk-launch" href="${href('exam')}">
-    <span class="cs-desk-icon" aria-hidden="true">&gt;_</span>
-    <span><strong>Exam Practice Desk</strong><small>Practise pseudocode, 15-mark scenarios, trace tables, SQL and more.</small></span>
-    <span class="cs-desk-arrow" aria-hidden="true">→</span>
-  </a>
+  <div class="cs-launch-pair">
+    <a class="cs-desk-launch" href="${href('exam')}">
+      <span class="cs-desk-icon" aria-hidden="true">&gt;_</span>
+      <span><strong>Exam Practice Desk</strong><small>Practise pseudocode, 15-mark scenarios, trace tables, SQL and more.</small></span>
+      <span class="cs-desk-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="cs-desk-launch" href="../pyquest/index.html#pseudo">
+      <span class="cs-desk-icon" aria-hidden="true">▶</span>
+      <span><strong>Pseudocode runner</strong><small>Run your own pseudocode, step through it line by line, and see its trace table and Python.</small></span>
+      <span class="cs-desk-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
 
   <section class="how lp-how">
     <h2>How a topic works</h2>
@@ -538,7 +545,7 @@ function render(focus = false) {
   if (route.page === 'exam') {
     const work = document.getElementById('cs-practice-work');
     const section = route.section;
-    import('./exam/practice.mjs?v=self-mark-2').then(({mountPractice}) => {
+    import('./exam/practice.mjs?v=run-2').then(({mountPractice}) => {
       if (!work.isConnected) return;
       work.replaceChildren();
       mountPractice(work, section);
@@ -546,6 +553,7 @@ function render(focus = false) {
       if (work.isConnected) work.textContent = 'The questions could not load. Reload this page to try again.';
     }).finally(() => work.removeAttribute('aria-busy'));
   }
+  if (app.querySelector('figure.code[data-lang="pseudocode"]')) import('./exam/run.mjs?v=2').then(m => m.markRunnable(app)).catch(() => {});
   if (route.page === 'terms') mountTerms(app, () => render());
   if (route.page === 'revise') mountRevise(app, TOPICS, () => TOPICS.map(t => [t.id, topicStats(t).mastery]).sort((a, b) => a[1] - b[1]).map(x => x[0]), (n, label, claim) => earn(n, label, claim));
   if (route.page === 'test') mountTests(app, TOPICS, (tid, qi) => { const key = `${tid}:${qi}`; if (!store.mcq[key]) { store.mcq[key] = 1; save(); earn(3, 'IGCSE question correct', 'mcq/' + key); } });

@@ -139,6 +139,9 @@
     ['sheets', 'Chapter sheets', 'Printable one-page sheets for each section.', 'Revision'],
     ['formulas', 'Formulas', 'All 17 syllabus formulas with live search.', 'Revision'],
     ['boss', 'Boss battle', 'Beat six Business bosses with the question bank and earn GIS Points.', 'Play and focus'],
+    /* The 3D lab is its own page (learn/lab/), not a tool page inside the app: t[4] carries its real
+       address so the Tools card and the chip row link straight to it. */
+    ['lab3d', '3D lab', 'Walk the Hearth & Grain bakery: ingredients, packaging and energy, what the £2.50 loaf is made of.', 'Play and focus', 'lab/'],
     ['focus', 'Study space', 'A focus timer and a calm study room with ambient sound.', 'Play and focus'],
     ['themes', 'Theme shop', 'Five site themes; unlock with GIS Points.', 'Play and focus'],
   ];
@@ -147,11 +150,11 @@
      are pinned by tests/tools-nav.test.mjs. tour.js appends this card to the
      Tools page's "Also here" row instead, in the same .toolcard style. */
   const TOUR = { name: 'tour', title: 'Take the tour', description: 'A quick, skippable look at where everything lives.' };
-  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mock exams', marker: 'Local AI', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', formulas: 'Formulas', boss: 'Boss battle', focus: 'Study space', themes: 'Themes' };
+  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mock exams', marker: 'Local AI', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', formulas: 'Formulas', boss: 'Boss battle', lab3d: '3D lab', focus: 'Study space', themes: 'Themes' };
   const ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' };
   const info = name => list.find(t => t[0] === name);
   const crumbs = title => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a><span><a href="#tools">Tools</a></span><span>${esc(title)}</span></nav>`;
-  const jump = name => `<nav class="bt-jump" aria-label="Tools">${list.map(t => `<a class="chip${t[0] === name ? ' is-on' : ''}" href="#tool/${t[0]}"${t[0] === name ? ' aria-current="page"' : ''}>${esc(CHIP[t[0]] || t[1])}</a>`).join('')}<a class="chip bt-jump-all" href="#tools">All tools</a></nav>`;
+  const jump = name => `<nav class="bt-jump" aria-label="Tools">${list.map(t => `<a class="chip${t[0] === name ? ' is-on' : ''}" href="${t[4] || '#tool/' + t[0]}"${t[0] === name ? ' aria-current="page"' : ''}>${esc(CHIP[t[0]] || t[1])}</a>`).join('')}<a class="chip bt-jump-all" href="#tools">All tools</a></nav>`;
   const navHtml = name => {
     const t = info(name);
     if (!t) return '';

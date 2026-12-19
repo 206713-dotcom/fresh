@@ -2,7 +2,7 @@ import {LESSONS, QUIZZES, QUESTS} from './lessons.js';
 import {LESSON_DEPTH} from './lesson-depth.js';
 import {EXTRA_EXERCISES} from './lesson-practice.js';
 import {lessonPreview, challengePreview} from './task-visuals.js';
-import {pseudoView, initPseudo} from './pseudocode-ui.js?v=1';
+import {pseudoView, initPseudo} from './pseudocode-ui.js?v=2';
 // Keep existing questions at the same positions so prior progress remains valid.
 import {startSocial, stopSocial, socialState, lookupFriendCode, sendFriendRequest, acceptFriend, removeFriend, blockStudent, unblockStudent, renameProfile, getNickname, friends, incoming, outgoing, openChat, closeChat, sendMessage, reportMessage} from './social.js';
 import {initializeLogin, signUpStudent, signInStudent, signInAdmin, signOutStudent, changeOwnPassword, sendStaffResetEmail, authConfigured, friendlyAuthError, looksLikeSchoolPassword} from './auth.js';

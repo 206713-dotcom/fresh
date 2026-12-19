@@ -3,6 +3,7 @@ import { pythonModels } from './python-models.mjs';
 import { books } from './skills.mjs';
 import { wireCodeEditor } from './editor.mjs';
 import { markPoints } from './mark-points.mjs?v=6';
+import { runPanel } from './run.mjs?v=2';
 
 
 
@@ -60,7 +61,13 @@ function editor(label, key, language) {
   if (!language) return { wrapper, input };
   const shell = node('div');
   shell.className = 'cs-editor';
-  shell.append(wireCodeEditor(input, language), wrapper);
+  const tools = wireCodeEditor(input, language);
+  shell.append(tools, wrapper);
+  if (language === 'Pseudocode') {
+    const run = runPanel(input);
+    tools.append(run.button);
+    shell.append(run.box);
+  }
   return { wrapper: shell, input };
 }
 

@@ -416,8 +416,17 @@
   const MAP = { 'l1-1': ['addedValue'], 'l3-3': ['plc'], 'l4-3': ['breakEven', 'scale'], 'l5-2': ['cashFlow'], 'l5-3': ['income'], 'l5-4': ['ratios'], 'l6-1': ['cycle'], 'l6-2': ['exchange'] };
   const NAMES = { addedValue: 'Added value', breakEven: 'Break-even chart', scale: 'Economies and diseconomies of scale', cashFlow: 'Cash-flow forecast', income: 'Income statement', ratios: 'Ratio analysis', plc: 'The product life cycle', cycle: 'The business cycle', exchange: 'Exchange rates and trade' };
   window.Models = {
-    has: lid => !!MAP[lid], list: lid => MAP[lid] || [], count: Object.keys(NAMES).length,
+    has: lid => !!MAP[lid], list: lid => MAP[lid] || [], get count() { return Object.keys(NAMES).length; },
     all: () => Object.keys(NAMES).map(k => ({ name: k, title: NAMES[k], lectures: Object.keys(MAP).filter(l => MAP[l].includes(k)) })),
+    /* A model that lives in its own file (the 3D added-value configurator in views/added-value-3d.js) registers
+       here. fn(root, addKill) builds the .fig like any M.<name> model; addKill(teardown) puts the teardown in
+       the same set Models.clear() runs, so a WebGL renderer and its observers die on navigation too. The model
+       is appended to the END of its lessons' list and of NAMES: saved order never moves. */
+    register(name, title, fn, lessons) {
+      M[name] = el => fn(el, kill => kills.add(kill));
+      NAMES[name] = title;
+      (lessons || []).forEach(lid => { if (!MAP[lid]) MAP[lid] = []; if (!MAP[lid].includes(name)) MAP[lid].push(name); });
+    },
     /* Canvases are sized when a model is drawn, so redraw the model (keeping its slider and button settings)
        when its box changes width: rotating a phone or iPad, resizing a window, opening a side panel. */
     mount(name, el) {

@@ -75,7 +75,7 @@ test('navHtml("themes") generates correct breadcrumb with "Business > Tools > Th
   // Check tab row
   assert.match(html, /<nav class="bt-jump" aria-label="Tools">/, 'has bt-jump nav');
   // Every tool should be present as a chip
-  const toolNames = ['Progress', 'Checklist', 'Review', 'Achievements', 'Mock exams', 'Local AI', 'Past papers', 'Challenge', 'Drill', 'Compare', 'Sheets', 'Formulas', 'Boss battle', 'Study space', 'Themes', 'All tools'];
+  const toolNames = ['Progress', 'Checklist', 'Review', 'Achievements', 'Mock exams', 'Local AI', 'Past papers', 'Challenge', 'Drill', 'Compare', 'Sheets', 'Formulas', 'Boss battle', '3D lab', 'Study space', 'Themes', 'All tools'];
   for (const name of toolNames) {
     assert.match(html, new RegExp(`>${name}</a>`), `tab row includes ${name}`);
   }
@@ -114,9 +114,11 @@ test('Tab row lists tools in the same order as BizTools.list', { skip }, () => {
   const BT = ctx.window.BizTools;
 
   const html = BT.nav.navHtml('progress');
-  // Extract chip hrefs in order
-  const chipMatches = [...html.matchAll(/href="#tool\/([^"]+)"/g)].map(m => m[1]);
-  const expectedOrder = BT.list.map(t => t[0]);
+  /* Chip hrefs in order inside the tab row only. A list entry's fifth field is its real address when it
+     is a page of its own (the 3D lab lives at learn/lab/), so compare against that, not just #tool/. */
+  const jumpHtml = html.slice(html.indexOf('<nav class="bt-jump"'));
+  const chipMatches = [...jumpHtml.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+  const expectedOrder = [...BT.list.map(t => t[4] || '#tool/' + t[0]), '#tools'];
   // Compare arrays element by element
   assert.equal(chipMatches.length, expectedOrder.length, 'Same number of chips');
   for (let i = 0; i < expectedOrder.length; i++) {
@@ -192,7 +194,7 @@ for (const pageName of ['themes', 'boss']) {
     assert.equal(crumb.querySelector('[href="#business"]') !== null, true, 'breadcrumb starts at Business');
     assert.equal(crumb.querySelector('[href="#tools"]') !== null, true, 'breadcrumb links to Tools');
     const chips = view.querySelectorAll('.bt-jump .chip');
-    assert.equal(chips.length, 16, 'all 15 tools plus All tools');
+    assert.equal(chips.length, 17, 'all 16 tools plus All tools');
     assert.equal(chips[chips.length - 1].getAttribute('href'), '#tools', 'All tools is last');
     assert.equal(chips.filter(c => c.classList.contains('is-on')).length, 1, 'exactly one current tab');
     assert.equal(view.querySelector('.bt-jump [aria-current="page"]') !== null, true, 'current tab marked for a11y');
