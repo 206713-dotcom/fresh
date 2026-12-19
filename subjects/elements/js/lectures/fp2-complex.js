@@ -207,6 +207,8 @@ EL.lec.compose({
   /* w = 1/z for z on |z - 1| = 1 */
   const zc = (deg) => { const t = deg * Math.PI / 180; return [r3(1 + Math.cos(t)), r3(Math.sin(t))]; };
   const inv = ([x, y]) => { const m = x * x + y * y; return [r3(x / m), r3(-y / m)]; };
+  /* the image under 1/z of the circle with centre (a, b) and radius r, when it misses 0: [centre, radius] */
+  const inv2 = (a, b, r) => { const m = a * a + b * b - r * r; return [[r3(a / m), r3(-b / m)], r3(r / Math.abs(m))]; };
   const invTo = (from, to, dur) => along(from, to, dur, (deg, d) => [{animate: {id: 'zz', to: {point: zc(deg)}, dur: d}}, {animate: {id: 'ww', to: {point: inv(zc(deg))}, dur: d}}]);
 
   EL.lec.specs['fp2-complex'].video = { asks: 2, scenes: [
@@ -215,10 +217,11 @@ EL.lec.compose({
       figure: { view: [-2.4, 2.4, -0.9, 2.9], axes: true, equal: true },
       beats: [
         { say: "So today, we're going to draw sets of complex numbers, and then bend the whole plane with a function. And by the end, you'll be able to sketch arcs, circles and regions in the Argand diagram, and find where a transformation sends them.",
-          do: [{title: 'Loci and transformations'}] },
+          do: [{title: 'Loci and transformations'}, {draw: [{arc: [[0, 1], 1.414, -45, 225], id: 'pv1', color: 'orange'}, {circle: [[1.6, 2.2], 0.35], id: 'pv2', color: 'blue'}], at: 3},
+            {animate: {id: 'pv2', to: {circle: [[-1.6, 2.2], 0.5]}, dur: 2}, at: 6}] },
         { say: "You already know that arg of z minus a equals theta is a half line from a. Now let's make it harder. What points z satisfy arg of z minus one over z plus one equals pi by four?",
           t: R`Which $z$ satisfy $\arg\left(\dfrac{z - 1}{z + 1}\right) = \dfrac{\pi}{4}$?`,
-          do: [{math: R`\arg\left(\frac{z - 1}{z + 1}\right) = \frac{\pi}{4}`, id: 'q0'}, {draw: [{point: [1, 0], id: 'A', label: '$1$'}, {point: [-1, 0], id: 'B', label: '$-1$'}]}] },
+          do: [{fade: 'pv1', at: 0}, {fade: 'pv2', at: 0}, {math: R`\arg\left(\frac{z - 1}{z + 1}\right) = \frac{\pi}{4}`, id: 'q0'}, {draw: [{point: [1, 0], id: 'A', label: '$1$'}, {point: [-1, 0], id: 'B', label: '$-1$'}]}] },
         { say: "Here's the key. The argument of a quotient is the difference of the arguments. So it's arg of z minus one, take away arg of z plus one.",
           t: R`$\arg\left(\frac{z - 1}{z + 1}\right) = \arg(z - 1) - \arg(z + 1)$`,
           do: [{math: R`= \arg(z - 1) - \arg(z + 1)`, id: 'q1'}] },
@@ -270,7 +273,8 @@ EL.lec.compose({
           t: R`$z = 1$: $2 = 2 \times 1$. $\ z = -3$: $6 = 2 \times 3$.`, do: [...apTo(170, 360, 1.8), {math: R`z = 1: \ 2 = 2(1); \quad z = -3: \ 6 = 2(3)`, id: 'ck'}] },
         { say: "So why a circle every time? When k isn't one, squaring gives x squared and y squared with the same coefficient on both sides, and different coefficients overall. They don't cancel, so you always get a circle. When k is one, they cancel and leave a straight line.",
           do: [{clear: 'board'}, {math: R`|z - a| = k|z - b|, \ k \ne 1: \text{ a circle}`, id: 'k'}, {box: 'k'}], pause: 1.4 },
-        { say: "Notice the circle surrounds the point it's closer to. Here z is closer to nought, so nought is inside.", do: [{text: 'The circle encloses the point $z$ stays nearer to', tone: 'muted'}] },
+        { say: "Notice the circle surrounds the point it's closer to. Here z is closer to nought, so nought is inside.",
+          do: [{text: 'The circle encloses the point $z$ stays nearer to', tone: 'muted'}, {highlight: 'ap'}, {draw: [{label: [-0.2, -0.6], text: '$0$ inside', color: 'blue', id: 'in0'}, {label: [3, -0.6], text: '$3$ outside', color: 'green', id: 'out3'}], at: 3}] },
         { say: "Your turn. Find the centre and radius of the locus mod z plus one equals three mod z minus one.",
           t: R`Your turn: $|z + 1| = 3|z - 1|$.`, do: [{clear: 'board'}, {try: R`Pause the video and try: the centre and radius of $|z + 1| = 3|z - 1|$.`, seconds: 45}] },
         { say: "Square: x plus one squared plus y squared equals nine lots of x minus one squared plus y squared. That simplifies to x squared plus y squared minus two and a half x plus one equals zero. So the centre is one and a quarter, and the radius is three quarters.",
@@ -294,7 +298,9 @@ EL.lec.compose({
         { say: "The real part between one and four is a vertical strip. Where they overlap is a triangle, with corners one, four, and four plus three i.",
           do: [{draw: [{line: [[4, 0], [4, 1]], id: 'x4', color: 'green'}, {poly: [[1, 0], [4, 0], [4, 3]], id: 'reg', fill: true, color: 'green'}]}] },
         { say: "Now the edges. These inequalities allow equality, so the edges are included, drawn solid. A strict inequality would make an edge dashed.",
-          do: [{text: 'Less than or equal: solid edge. Strictly less: dashed.', tone: 'good'}] },
+          do: [{text: 'Less than or equal: solid edge. Strictly less: dashed.', tone: 'good'},
+            {draw: [{seg: [[1, 0], [4, 0]], id: 'ed1', color: 'white'}, {seg: [[4, 0], [4, 3]], id: 'ed2', color: 'white'}, {seg: [[1, 0], [4, 3]], id: 'ed3', color: 'white'}, {label: [2.6, -0.45], text: R`$\le$: solid, included`, id: 'edl'}], at: 0.5},
+            {draw: [{seg: [[0, 3.6], [1, 3.6]], id: 'eds', color: 'muted', dashed: true}, {label: [1.15, 3.6], text: R`$<$: dashed`, anchor: 'e', color: 'muted', id: 'edsl'}], at: 5}] },
         { say: "But here's a subtle one. The point one itself isn't in the region. z minus one is nought there, and nought has no argument.",
           do: [{draw: {circle: [[1, 0], 0.08], id: 'hole', color: 'white'}}, {text: R`$z = 1$ is excluded: $\arg 0$ is undefined`, tone: 'muted'}] },
         { say: "Exam questions often ask for the area. This triangle has base three and height three, so the area is four and a half.",
@@ -305,7 +311,9 @@ EL.lec.compose({
         { say: "It's a quarter of the disc of radius two, in the second quadrant. A quarter of four pi is pi.", t: R`$\frac14\pi(2)^2 = \pi$`,
           do: [{answer: R`$\tfrac14 \times \pi \times 2^2 = \pi$`}], pause: 1.4 },
         { say: "The slip: shading the wrong side, or the whole line through one instead of the half line. Arg always gives half lines, starting at the point.",
-          do: [{clear: 'board'}, {title: 'Watch out'}, {text: R`$\arg(z - 1) = \theta$ is a half line from $1$, not a whole line`, tone: 'accent'}] },
+          do: [{clear: 'board'}, {title: 'Watch out'}, {text: R`$\arg(z - 1) = \theta$ is a half line from $1$, not a whole line`, tone: 'accent'},
+            {clear: 'figure'}, {draw: [{line: [[1, 0], [2, 1]], id: 'wl', color: 'pink', dashed: true}, {seg: [[1, 0], [4.6, 3.6]], id: 'wh', color: 'blue', label: R`$\arg(z - 1) = \tfrac{\pi}{4}$`, anchor: 'nw', labelAt: 0.6},
+              {point: [1, 0], id: 'w1', label: '$1$', anchor: 'se'}, {label: [0.2, -0.55], text: 'not this part', color: 'pink', id: 'wlt'}]}] },
         { say: "So the line to keep. Inequalities in arg give a wedge between half lines; inequalities in the real or imaginary part give strips. Shade the overlap, and say which edges are included.",
           do: [{text: 'Arg: a wedge from the point. Re or Im: a strip. Solid for $\\le$, dashed for $<$.', id: 'take'}, {box: 'take'}], pause: 1.6 }
       ] },
@@ -336,7 +344,8 @@ EL.lec.compose({
         { say: "Its real part is v. So real part of z equals one becomes v equals one: the line, imaginary part of w equals one.",
           t: R`$\text{Re}(z) = v = 1$: the line $\text{Im}(w) = 1$.`,
           do: [{math: R`v = 1: \ \text{Im}(w) = 1`, id: 'e3'}, {box: 'e3'}, {draw: {line: [[1, 0], [1, 1]], id: 'lw', color: 'orange'}}, {animate: {id: 'lw', to: {line: [[0, 1], [1, 1]]}, dur: 1.6}, at: 1.2}], pause: 1.4 },
-        { say: "And that makes sense. Multiplying by i turns the plane a quarter turn, so the vertical line becomes horizontal, and adding two slides it along it.", do: [] },
+        { say: "And that makes sense. Multiplying by i turns the plane a quarter turn, so the vertical line becomes horizontal, and adding two slides it along it.",
+          do: [{draw: {arc: [[0, 0], 1, 0, 90], id: 'qt', color: 'white', label: 'quarter turn', anchor: 'sw'}}, {draw: {vector: [[0.3, 1.4], [2.3, 1.4]], id: 'sl', color: 'green', label: '$+2$', anchor: 'n'}, at: 5.5}] },
         { say: "Your turn. Find the image of mod z minus one equals one under w equals three z plus two i.",
           t: R`Your turn: image of $|z - 1| = 1$ under $w = 3z + 2i$.`,
           do: [{clear: 'board'}, {try: R`Pause the video and try: the image of $|z - 1| = 1$ under $w = 3z + 2i$.`, seconds: 40}] },
@@ -402,15 +411,18 @@ EL.lec.compose({
         { say: "Watch a point go round the circle, and its image slide along the line. As z comes near the origin, w races off to infinity.",
           do: [{draw: [{point: zc(60), id: 'zz', color: 'blue', label: '$z$'}, {point: inv(zc(60)), id: 'ww', color: 'orange', label: '$w$'}]}, ...invTo(60, 130, 2.6)], pause: 0.8 },
         { say: "And that's the rule of thumb. A circle through the origin goes to a line. The origin itself has no image, which is why the line goes on forever.",
-          do: [{text: 'Circle through $0$ $\\to$ line', tone: 'good', id: 'r1'}] },
+          do: [{text: 'Circle through $0$ $\\to$ line', tone: 'good', id: 'r1'}, {highlight: 'cz'}, {highlight: 'lw'}, {draw: {point: [0, 0], id: 'o0', color: 'pink', label: 'no image', anchor: 'se'}, at: 4}] },
         { say: "And the other way round. A line not through the origin goes to a circle through the origin. A circle not through the origin goes to another circle. And a line through the origin goes to a line through the origin.",
-          do: [{list: ['line not through $0$ $\\to$ circle through $0$', 'circle not through $0$ $\\to$ circle', 'line through $0$ $\\to$ line through $0$']}] },
+          do: [{list: ['line not through $0$ $\\to$ circle through $0$', 'circle not through $0$ $\\to$ circle', 'line through $0$ $\\to$ line through $0$']},
+            {clear: 'figure'}, {draw: [{line: [[2, 0], [2, 1]], id: 'g1', color: 'green'}, {circle: [[0.25, 0], 0.25], id: 'g1w', color: 'green'}], at: 0.5},
+            {draw: [{circle: [[1.5, 1.2], 0.3], id: 'g2', color: 'pink'}, {circle: inv2(1.5, 1.2, 0.3), id: 'g2w', color: 'pink'}], at: 5},
+            {draw: [{line: [[0, 0], [1, 1]], id: 'g3', color: 'yellow', dashed: true}, {line: [[0, 0], [1, -1]], id: 'g3w', color: 'yellow'}], at: 9}] },
         { say: "Your turn. Find the image of the line, imaginary part of z equals one, under w equals one over z.",
           t: R`Your turn: the image of $\text{Im}(z) = 1$ under $w = \frac1z$.`,
-          do: [{clear: 'board'}, {try: R`Pause the video and try: the image of $\text{Im}(z) = 1$ under $w = \dfrac1z$.`, seconds: 50}] },
+          do: [{clear: 'board'}, {clear: 'figure'}, {draw: {line: [[0, 1], [1, 1]], id: 'ty', color: 'blue', label: R`$\text{Im}(z) = 1$`}}, {try: R`Pause the video and try: the image of $\text{Im}(z) = 1$ under $w = \dfrac1z$.`, seconds: 50}] },
         { say: "z is one over w, which is u minus i v over u squared plus v squared. Its imaginary part is minus v over u squared plus v squared. Set that to one: u squared plus v squared plus v equals zero. So u squared, plus v plus a half all squared, equals a quarter. A circle, centre minus a half i, radius a half, through the origin, which isn't reached.",
           t: R`$-\dfrac{v}{u^2 + v^2} = 1 \Rightarrow u^2 + \left(v + \tfrac12\right)^2 = \tfrac14$`,
-          do: [{answer: R`$\left|w + \tfrac12 i\right| = \tfrac12$, $w \ne 0$`}], pause: 1.4 },
+          do: [{draw: {circle: [[0, -0.5], 0.5], id: 'tyw', color: 'orange', label: R`$\left|w + \tfrac12 i\right| = \tfrac12$`}, at: 12}, {answer: R`$\left|w + \tfrac12 i\right| = \tfrac12$, $w \ne 0$`}], pause: 1.4 },
         { say: "The slip: writing one over x plus i y as one over x plus one over i y. Division doesn't split over addition. Multiply by the conjugate instead.",
           do: [{clear: 'board'}, {title: 'Watch out'}, {math: R`\frac{1}{x + iy} = \frac1x + \frac{1}{iy}`, id: 'bad'}, {strike: 'bad'}, {math: R`\frac{1}{x + iy} = \frac{x - iy}{x^2 + y^2}`, id: 'ok'}, {highlight: 'ok'}] },
         { say: "So the line to keep. w equals one over z sends circles and lines to circles and lines. Anything through the origin becomes a line, and lines not through the origin become circles through it.",
