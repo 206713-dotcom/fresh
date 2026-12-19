@@ -482,7 +482,7 @@
     text('direct current', 26, 14, C.ink, 3.4, 'center', 600); text('alternating current', 74, 14, C.ink, 3.4, 'center', 600);
     line(6, 50, 46, 50, C.faint, 0.4); line(54, 50, 94, 50, C.faint, 0.4);
     path((g) => { g.moveTo(6, 34); g.lineTo(46, 34); }, C.blue, 0.8); wave(54, 94, 50, 16, 20, t * 4, C.orange, 0.8);
-    text('one way, steady', 26, 70, C.soft, 3); text('back and forth, 50 times a second', 74, 70, C.soft, 3);
+    text('one way, steady', 26, 70, C.soft, 3); text('back and forth, 50 cycles a second', 74, 70, C.soft, 3);
   });
 
   /* ================= magnetism and electromagnetism ================= */

@@ -558,7 +558,7 @@
     if (res != null && m != null) return { R: [], L: [], m, res, dec };
     return null;
   };
-  def('resultant', /^(?!.*(centre|circle|tangent|bend|wire|beam|wave|charge|u-tube|column|coil)).*(resultant force|net force|forces along the same line|add with signs|unbalanced force|balanced forces|forces (are )?balanced|against \d+ n of|the resultant is|tug of war|driving force)/, (t, s) => {
+  def('resultant', /^(?!.*(\bkw\b|power|centre|circle|tangent|bend|wire|beam|wave|charge|u-tube|column|coil)).*(resultant force|net force|forces along the same line|add with signs|unbalanced force|balanced forces|forces (are )?balanced|against \d+ n of|the resultant is|tug of war|driving force)/, (t, s) => {
     const v = read('resultant', t, s, resRead), bare = !v && hasNum(s), x0 = 42;
     ground(64);
     if (v && !v.R.length && !v.L.length) {   // only the resultant: a braking car
@@ -584,7 +584,17 @@
     alpha(ph(t, 3.6, 4.2), () => text(Math.abs(net) < 1e-9 && !bare ? 'no resultant force: a steady speed (or still)' : v && v.m != null ? 'a = ' + nf(Math.abs(net)) + ' ÷ ' + nf(v.m) + ' = ' + nf(Math.abs(net) / v.m) + ' m/s²' : 'a resultant force makes it accelerate', 50, 92, C.soft, 3.2));
   });
 
-  def('friction', /^(?!.*(orbit|satellite|space station|projectile|optimum angle|reynolds|\bre\b)).*(friction|drag|air resistance|streamlin|rough surface|surfaces rub)/, (t) => {
+  def('friction', /^(?!.*(orbit|satellite|space station|projectile|optimum angle|reynolds|\bre\b)).*(friction|drag|air resistance|streamlin|rough surface|surfaces rub)/, (t, s) => {
+    if (/\bkw\b|power|steady speed|constant speed|top speed/.test(s)) {   // keeping up a speed: the driving force matches the drag, and power = F v
+      const vM = s.match(/(\d[\d.]*) ?m\/s/), fM = s.match(/(\d[\d,.]*) ?n of/), v = vM ? parseFloat(vM[1]) : null, F = fM ? parseFloat(fM[1].replace(/,/g, '')) : null;
+      const x = 34 + (t * 6) % 30;
+      line(4, 66, 96, 66, C.soft, 0.4); car(x + 8, 65, C.blue, 1.1);
+      arrow(x + 20, 58, x + 34, 58, C.green, 1, 2.4); text(F != null ? nf(F) + ' N' : 'driving force', x + 27, 53, C.green, 3.2);
+      arrow(x - 4, 58, x - 18, 58, C.red, 1, 2.4); text(F != null ? nf(F) + ' N drag' : 'drag', x - 11, 53, C.red, 3.2);
+      text('steady speed: driving force = drag, no resultant', 50, 80, C.ink, 3.3);
+      alpha(ph(t, 1.2, 2), () => text(F != null && v != null ? 'power = F v = ' + nf(F) + ' × ' + nf(v) + ' = ' + nf(F * v / 1000) + ' kW' : 'power = driving force × speed', 50, 88, C.green, 3.4));
+      return;
+    }
     const p = cyc(t, 5), tt = p * 5, v0 = 14, a = 3, x = 10 + Math.min(v0 * v0 / (2 * a), v0 * tt - 0.5 * a * tt * tt) * 1.6, v = Math.max(0, v0 - a * tt);
     rect(4, 64, 92, 4, 'rgba(200,149,90,.25)'); for (let i = 6; i < 96; i += 3) line(i, 64, i + 1.2, 62.8, C.wood, 0.3);
     rect(x, 48, 16, 16, 'rgba(255,255,255,.08)', C.ink, 0.6, 1);
