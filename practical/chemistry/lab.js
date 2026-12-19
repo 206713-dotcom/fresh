@@ -792,8 +792,8 @@
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
     if (ptrs.size === 1) {
       moved += Math.abs(dx) + Math.abs(dy);
-      // swipe right to look right
-      if (moved > 6) { lt = null; me.yaw -= dx * 0.0042 / zoom; me.pitch = clamp(me.pitch + dy * 0.0036 / zoom, -1.35, 0.7); kick(); }
+      // swipe right to look right, swipe down to look down
+      if (moved > 6) { lt = null; me.yaw -= dx * 0.0042 / zoom; me.pitch = clamp(me.pitch - dy * 0.0036 / zoom, -1.35, 0.7); kick(); }
     } else if (ptrs.size === 2) { setZoom(zoom0 * pd() / pinch0); }
   });
   const up = e => {
