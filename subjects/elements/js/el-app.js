@@ -9,7 +9,7 @@
   /* minutes of each lesson's Watch: the board lectures run about 17; Further Maths plays short videos (see watch) */
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '38');
+  const V = (EL.V = '39');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
