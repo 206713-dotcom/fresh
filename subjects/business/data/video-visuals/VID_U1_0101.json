@@ -22,8 +22,8 @@
         }
       ],
       "camera": {
-        "move": "push",
-        "amount": 0.075
+        "move": "driftLeft",
+        "amount": 0.22
       }
     },
     "1": {
@@ -72,8 +72,8 @@
         }
       ],
       "camera": {
-        "move": "driftUp",
-        "amount": 0.075
+        "move": "panUp",
+        "amount": 0.22
       }
     },
     "2": {
@@ -126,8 +126,8 @@
         }
       ],
       "camera": {
-        "move": "pull",
-        "amount": 0.075
+        "move": "tilt",
+        "amount": 0.22
       }
     },
     "3": {
@@ -192,8 +192,8 @@
         }
       ],
       "camera": {
-        "move": "panLeft",
-        "amount": 0.075
+        "move": "panDown",
+        "amount": 0.22
       }
     },
     "4": {
@@ -216,8 +216,8 @@
         }
       ],
       "camera": {
-        "move": "driftDown",
-        "amount": 0.075
+        "move": "push",
+        "amount": 0.22
       },
       "spec": {
         "reveal": {
@@ -299,8 +299,8 @@
         }
       ],
       "camera": {
-        "move": "panRight",
-        "amount": 0.075
+        "move": "driftUp",
+        "amount": 0.22
       }
     },
     "6": {
@@ -397,8 +397,8 @@
         }
       ],
       "camera": {
-        "move": "driftRight",
-        "amount": 0.075
+        "move": "pull",
+        "amount": 0.22
       }
     },
     "7": {
@@ -421,8 +421,8 @@
         }
       ],
       "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
+        "move": "panLeft",
+        "amount": 0.22
       }
     },
     "8": {
@@ -477,16 +477,16 @@
         }
       ],
       "camera": {
-        "move": "panUp",
-        "amount": 0.075
+        "move": "driftDown",
+        "amount": 0.22
       }
     },
     "9": {
       "still": "scene-10.jpg",
       "pushIn": 1.06,
       "camera": {
-        "move": "tilt",
-        "amount": 0.075
+        "move": "panRight",
+        "amount": 0.22
       }
     }
   }

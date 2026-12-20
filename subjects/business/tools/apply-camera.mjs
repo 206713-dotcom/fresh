@@ -17,7 +17,7 @@ const root = process.cwd();
 const dir = path.join(root, 'data/video-visuals');
 /* same order as CAMERA_MOVES in vplayer.js */
 const ORDER = ['push', 'driftUp', 'pull', 'panLeft', 'driftDown', 'panRight', 'driftRight', 'driftLeft', 'panUp', 'tilt', 'panDown'];
-const AMOUNT = 0.075;
+const AMOUNT = 0.22;
 
 function hashStr(s) {
   let h = 2166136261;
@@ -47,7 +47,7 @@ for (const f of readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
     const sc = j.scenes[String(i)] = j.scenes[String(i)] || {};
     const legacy = sc.pushIn != null && !(sc.camera && typeof sc.camera === 'object');
     const cur = sc.camera && typeof sc.camera === 'object' ? sc.camera.move : legacy ? 'push' : '';
-    if (cur && !seen.has(cur)) { seen.add(cur); continue; }
+    if (cur && !seen.has(cur) && +((sc.camera || {}).amount) === AMOUNT) { seen.add(cur); continue; }
     let move = '';
     for (let t = 0; t < ORDER.length; t++) {
       const cand = ORDER[(i + off + t) % ORDER.length];
@@ -55,7 +55,7 @@ for (const f of readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
     }
     if (!move) move = ORDER[(i + off) % ORDER.length];
     seen.add(move);
-    sc.camera = { move: move, amount: (sc.camera && +sc.camera.amount) || AMOUNT };
+    sc.camera = { move: move, amount: AMOUNT };
     dirty = true; scenes++;
   }
   if (dirty) { writeFileSync(file, JSON.stringify(j, null, 2) + '\n'); changed++; }

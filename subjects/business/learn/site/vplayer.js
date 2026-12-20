@@ -73,8 +73,158 @@
     var amount = m && isFinite(+m.amount) ? +m.amount : 0;
     if (!move && ov && isFinite(+ov.pushIn)) { move = "push"; amount = Math.max(0, +ov.pushIn - 1); }
     if (CAMERA_MOVES.indexOf(move) < 0) move = CAMERA_MOVES[(hashStr(String(seed)) + (sceneNo | 0) * CAMERA_ROTATE) % CAMERA_MOVES.length];
-    amount = Math.max(.02, Math.min(.12, amount || .06));
+    amount = Math.max(.02, Math.min(.35, amount || .22));
     return { move: move, amount: amount };
+  }
+  /* The camera's offset at a scene progress p (0 first frame .. 1 last frame), in frame
+     pixels: { z (scale), dx, dy }. Background layers are drawn through the same camera at
+     PARALLAX (0.4) of it, so they move slower than the foreground and the frame reads as
+     depth instead of one flat card sliding. */
+  var PARALLAX = .5;
+  function cameraAt(cam, p, W_, H_) {
+    /* mostly linear: an eased camera crawls at both ends of every scene, which is exactly
+       where a settled build leaves the frame almost still. A third of the ease keeps the
+       move from starting and stopping abruptly while the travel stays steady throughout. */
+    var q = Math.max(0, Math.min(1, p)), e = q * (2 - q) * .35 + q * .65, amt = cam.amount, dx = 0, dy = 0, z = 1;
+    if (cam.move === "push") z = 1 + amt * e;
+    else if (cam.move === "pull") z = 1 + amt * (1 - e);
+    else if (cam.move === "driftLeft") { z = 1 + amt * .5; dx = W_ * .4 * amt * (e - .5); }
+    else if (cam.move === "driftRight") { z = 1 + amt * .5; dx = -W_ * .4 * amt * (e - .5); }
+    else if (cam.move === "driftUp") { z = 1 + amt * .5; dy = H_ * .4 * amt * (e - .5); }
+    else if (cam.move === "driftDown") { z = 1 + amt * .5; dy = -H_ * .4 * amt * (e - .5); }
+    else if (cam.move === "panLeft") { z = 1 + amt * .7; dx = W_ * .3 * amt * e; }
+    else if (cam.move === "panRight") { z = 1 + amt * .7; dx = -W_ * .3 * amt * e; }
+    else if (cam.move === "panUp") { z = 1 + amt * .7; dy = H_ * .3 * amt * e; }
+    else if (cam.move === "panDown") { z = 1 + amt * .7; dy = -H_ * .3 * amt * e; }
+    else { z = 1 + amt * .6; dy = H_ * .25 * amt * (e - .5); dx = W_ * .15 * amt * (e - .5); }   /* tilt */
+    return { z: z, dx: dx, dy: dy };
+  }
+  function camDepth(c, cx, cy, cam, k) {
+    var z = 1 + (cam.z - 1) * k;
+    c.translate(cx + cam.dx * k, cy + cam.dy * k); c.scale(z, z); c.translate(-cx, -cy);
+  }
+
+  /* The continuous element: one thing moves in every scene for its whole duration, not
+     just at its entrance. Each move is a pure function of p, so 1x and 1.5x play alike and
+     a seek lands on the same frame. A scene names its own ("motion": "scan"); otherwise one
+     is picked by hash from the moves that suit what it draws (see autoMotion). */
+  var MOTION_KINDS = ["scan", "count", "grow", "sweep", "orbit", "pulse"];
+  /* the motion a scene gets when its file names none: what fits what it draws */
+  function autoMotion(spec) {
+    if (spec.series) return "grow";
+    if (spec.hbars || spec.stat || spec.matrix) return "count";
+    if (spec.timeline || spec.flow || spec.reveal || spec.steps) return "scan";
+    return "sweep";
+  }
+  /* Draws the scene's one continuous element at progress p. `items` are where the scene's
+     content sits (rects in frame coordinates) so the motion follows it; `accent` is the
+     colour. Returns the motion's own description for the debug snapshot. Every branch is a
+     function of p alone and moves on every frame, first to last. */
+  function drawMotion(c, kind, p, items, accent, seed, accent2) {
+    var i, it, n = items.length || 1, cyc = p * n, live = Math.min(n - 1, Math.floor(cyc)), f = cyc - live;
+    var h = hashStr(String(seed)) % 360;
+    c.save(); c.lineCap = "round"; c.lineJoin = "round";
+    if (kind === "count") {
+      /* a number counting up beside the live item, and a bar filling under it */
+      it = items[live] || items[0] || { x: W / 2, y: H / 2, w: 200, h: 40 };
+      var v = Math.round(f * 100);
+      var col = accent;
+      c.globalAlpha = .9;
+      T(c, String(v), it.x + it.w - 8, it.y - 12, 22, col, 850, "right");
+      c.fillStyle = hexA(col, .25); rr(c, it.x, it.y + it.h + 4, it.w, 5, 3); c.fill();
+      c.fillStyle = col; rr(c, it.x, it.y + it.h + 4, Math.max(2, it.w * f), 5, 3); c.fill();
+    } else if (kind === "grow") {
+      /* a column rising out of the baseline, then the next, cycling through the scene */
+      it = items[live] || items[0] || { x: W / 2, y: H / 2, w: 120, h: 200 };
+      var bh = (it.h || 160) * (.25 + .75 * ease(f));
+      c.globalAlpha = .85; c.fillStyle = hexA(accent, .8);
+      rr(c, it.x + it.w / 2 - 18, it.y + it.h - bh, 36, bh, 8); c.fill();
+      c.globalAlpha = .5; dot(c, it.x + it.w / 2, it.y + it.h - bh, 10, accent);
+    } else if (kind === "sweep") {
+      /* a highlight sweeping across the frame, left to right, once per pass */
+      var x = -140 + (W + 280) * ((p * 2) % 1);
+      var g = c.createLinearGradient(x - 140, 0, x + 140, 0);
+      g.addColorStop(0, hexA(accent, 0)); g.addColorStop(.5, hexA(accent, .16)); g.addColorStop(1, hexA(accent, 0));
+      c.fillStyle = g; c.fillRect(x - 140, 126, 280, H - 160);
+    } else if (kind === "orbit") {
+      /* a small marker circling the live item */
+      it = items[live] || items[0] || { x: W / 2, y: H / 2, w: 160, h: 80 };
+      var ang = p * Math.PI * 4 + h * Math.PI / 180;
+      var rx = Math.max(30, it.w / 2 + 16), ry = Math.max(24, it.h / 2 + 14);
+      var ox = it.x + it.w / 2 + Math.cos(ang) * rx, oy = it.y + it.h / 2 + Math.sin(ang) * ry;
+      c.globalAlpha = .9; dot(c, ox, oy, 9, accent); dot(c, ox, oy, 18, hexA(accent, .18));
+    } else if (kind === "pulse") {
+      /* a ring breathing out from the live item */
+      it = items[live] || items[0] || { x: W / 2, y: H / 2, w: 160, h: 80 };
+      var k = (p * 3) % 1;
+      c.globalAlpha = (1 - k) * .7;
+      c.strokeStyle = accent; c.lineWidth = 3;
+      rr(c, it.x - 8 - k * 26, it.y - 8 - k * 18, it.w + 16 + k * 52, it.h + 16 + k * 36, 16 + k * 10); c.stroke();
+    } else {
+      /* scan: a solid band running down the scene's content. Hard edges and a real alpha
+         mean the whole strip flips between frames as it travels, not just a soft fringe. */
+      it = items[live] || { x: 49, y: 130, w: W - 98, h: 546 };
+      for (i = 0; i < n; i++) {
+        var o = items[i]; if (!o) continue;
+        var on = i === live;
+        if (on) { c.globalAlpha = .45; c.fillStyle = hexA(accent, .5); rr(c, o.x - 6, o.y - 3, o.w + 12, o.h * f, 10); c.fill(); }
+        c.globalAlpha = on ? 1 : .35;
+        c.fillStyle = on ? hexA(accent, .9) : hexA(accent, .3);
+        rr(c, o.x - 6, o.y - 3 + (o.h || 30) * (on ? f : 1), o.w + 12, on ? 8 : 2, 3); c.fill();
+      }
+      var sy = 130 + ((H - 190) * ((p * n) % 1)), bandH = 150;
+      c.globalAlpha = .26; c.fillStyle = accent; c.fillRect(49, sy - bandH / 2, W - 98, bandH);
+      c.globalAlpha = .9; c.fillStyle = accent; c.fillRect(49, sy - 2, W - 98, 4);
+      /* and a hard-edged column crossing it the other way, twice per scene */
+      var sx = -260 + (W + 520) * ((p * 2) % 1);
+      c.globalAlpha = .18; c.fillStyle = accent2 || accent; c.fillRect(sx, 130, 200, H - 190);
+      c.globalAlpha = .7; c.fillRect(sx + 98, 130, 4, H - 190);
+    }
+    /* a travelling accent on the live item's frame: a band running around the perimeter,
+       so even a settled scene has a moving mark from first frame to last */
+    it = items[live] || items[0] || { x: 49, y: 130, w: W - 98, h: 200 };
+    var per = 2 * (it.w + it.h), u0 = (p * 3.5 + h) % 1, ulen = Math.min(per * .35, 260);
+    c.globalAlpha = .85; c.strokeStyle = hexA(accent, .5); c.lineWidth = 22; c.setLineDash([ulen, per - ulen]);
+    c.lineDashOffset = -u0 * per;
+    rr(c, it.x - 4, it.y - 4, it.w + 8, it.h + 8, 14); c.stroke();
+    c.globalAlpha = 1; c.strokeStyle = accent; c.lineWidth = 4;
+    rr(c, it.x - 4, it.y - 4, it.w + 8, it.h + 8, 14); c.stroke();
+    c.setLineDash([]);
+    /* a bright marker riding the same perimeter, so the eye has one point to follow */
+    var pos = u0 * per, mx, my;
+    if (pos < it.w) { mx = it.x + pos; my = it.y; }
+    else if (pos < it.w + it.h) { mx = it.x + it.w; my = it.y + pos - it.w; }
+    else if (pos < 2 * it.w + it.h) { mx = it.x + it.w - (pos - it.w - it.h); my = it.y + it.h; }
+    else { mx = it.x; my = it.y + it.h - (pos - 2 * it.w - it.h); }
+    c.globalAlpha = 1; dot(c, mx, my, 6, accent);
+    c.restore();
+    return kind;
+  }
+  /* Where a scene's content sits, as rects the motion can follow: one per list row, tile,
+     table row or timeline point. Falls back to the whole content box. */
+  function motionItems(spec, R, scene) {    var out = [], i, n = 0, listy = spec.reveal || spec.flow || spec.steps;
+    if (listy) n = (listy.items || listy.steps || []).length;
+    else if (spec.stat) n = (spec.stat.items || []).length;
+    else if (spec.matrix) n = (spec.matrix.rows || []).length;
+    else if (spec.timeline) n = (spec.timeline.items || []).length;
+    else if (spec.hbars) n = (spec.hbars.items || []).length;
+    else if (spec.series) n = (spec.series.xlabels || spec.series.x || []).length > 4 ? 4 : 1;
+    else if (spec.recap) n = (spec.recap.labels || []).length;
+    else if (spec.evalr) n = (spec.evalr.labels || []).length;
+    else if (spec.cols) n = spec.cols.length;
+    if (!n) n = Math.min(4, Math.max(1, (scene.on_screen_labels || []).length));
+    var rowH = Math.min(120, R.h / n);
+    for (i = 0; i < n; i++) out.push({ x: R.x, y: R.y + i * rowH + rowH * .15, w: R.w, h: Math.max(72, rowH * .6) });
+    return out;
+  }
+  /* How much of the frame a scene's content can brighten: the share of the frame its
+     content rects cover. A scene below DARK_THIN has almost nothing bright in it, so the
+     3% window target is reported for it rather than enforced. */
+  var DARK_THIN = .25;
+  function contentShare(R, items) {
+    var area = 0;
+    for (var i = 0; i < items.length; i++) area += Math.min(R.w, items[i].w) * Math.min(R.h, items[i].h);
+    return Math.min(1, area / (W * H));
   }
 
   /* ---------------------------------------------------------------- drawing primitives */
@@ -143,6 +293,22 @@
     if (stroke) { c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); }
   }
   function cardBox(c, x, y, w, h, col, r) { box(c, x, y, w, h, hexA(P.panel, .95), col, r == null ? 18 : r); }
+
+  /* a value counting up: "£300" -> "£0 ... £300" over k (0..1), keeping the prefix, suffix
+     and any grouping so a counted figure reads exactly like the final one. Non-numeric
+     values are returned unchanged, so a label like "Low" or "Strong brand" never flickers. */
+  function countText(s, k) {
+    var str = String(s);
+    var m = str.match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
+    if (!m) return str;
+    var dec = (m[2].split(".")[1] || "").length;
+    var target = parseFloat(m[2].replace(/,/g, ""));
+    if (!isFinite(target)) return str;
+    var v = target * Math.max(0, Math.min(1, k));
+    var body = dec ? v.toFixed(dec) : String(Math.round(v));
+    if (m[2].indexOf(",") >= 0) body = body.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return m[1] + body + m[3];
+  }
   function badge(c, x, y, r, col, label, size) {
     c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
     T(c, label, x, y + 1, size || 18, DARK, 900, "center");
@@ -1247,8 +1413,17 @@
       c.fillStyle = hexA(P.ink, .1); rr(c, x0, cy - bh / 2, x1 - x0, bh, bh / 2); c.fill();
       if (bw > 2) { c.fillStyle = barFill(c, x0, cy - bh / 2, bw, bh, col); rr(c, x0, cy - bh / 2, bw, bh, bh / 2); c.fill(); }
       if (d.hl && bw > 2) { c.strokeStyle = P.ink; c.lineWidth = 2; rr(c, x0, cy - bh / 2, bw, bh, bh / 2); c.stroke(); }
+      /* a highlight running along the bar for the whole scene, so a bar keeps moving after it grows */
+      if (bw > 24) {
+        var hx = x0 + ((p * 3 + k * .37) % 1) * bw;
+        var hg = c.createLinearGradient(hx - 60, 0, hx + 60, 0);
+        hg.addColorStop(0, hexA(P.ink, 0)); hg.addColorStop(.5, hexA(P.ink, .38)); hg.addColorStop(1, hexA(P.ink, 0));
+        c.save(); rr(c, x0, cy - bh / 2, bw, bh, bh / 2); c.clip();
+        c.fillStyle = hg; c.fillRect(hx - 60, cy - bh / 2, 120, bh); c.restore();
+      }
       if (t > .4) fade(c, (t - .4) / .6, function () {
-        T(c, numFmt(val, o), x1 + 14, cy, fitSize(c, numFmt(val, o), 84, 20, 16, 850), d.hl ? col : P.ink, 850, "left", 84);
+        var shown = numFmt(val, o), txt = countText(shown, Math.min(1, (t - .4) / .6));
+        T(c, txt, x1 + 14, cy, fitSize(c, shown, 84, 20, 16, 850), d.hl ? col : P.ink, 850, "left", 84);
       });
     });
     if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 16, R.w - 20, P.warn);
@@ -1348,6 +1523,12 @@
       var y = top + headH + i * rowH, t = staggered(p, i, nR);
       if (i % 2 === 0) { c.fillStyle = hexA(P.ink, .035); c.fillRect(R.x, y, R.w, rowH); }
       line(c, R.x, y + rowH, R.x + R.w, y + rowH, hexA(P.ink, .1), 1);
+      /* a fill sweeping across the row, repeating for the whole scene, and the row's
+         own text counting up: a table is thin and dark, so its content moves too */
+      var sw = ((p * nR * 2) - i) % 1; if (sw < 0) sw += 1;
+      var fw = R.w * Math.max(0, Math.min(1, sw * 1.4));
+      c.fillStyle = hexA(P.accent, .07 + .05 * (1 - Math.abs(sw - .5) * 2));
+      c.fillRect(R.x, y + 2, fw, rowH - 4);
       fade(c, t, function () {
         var lf = fitLines(c, r.l, firstW - 28, 2, 18, 16, 800);
         drawBlock(c, lf.lines, R.x + 18, y + rowH / 2, firstW - 34, lf.size, P.ink, 800, "left");
@@ -1360,7 +1541,8 @@
               rr(c, cx - colW / 2 + 8, y + 8, colW - 16, rowH - 16, 10); c.fill();
             });
           }
-          var cf = fitLines(c, obj.t || "", colW - 26, 2, 17, 16, obj.hl ? 850 : 700);
+          var shown = countText(obj.t || "", t);
+          var cf = fitLines(c, shown, colW - 26, 2, 17, 16, obj.hl ? 850 : 700);
           drawBlock(c, cf.lines, cx, y + rowH / 2, colW - 26, cf.size, col, obj.hl ? 850 : 700, "center");
         });
       });
@@ -1383,11 +1565,18 @@
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 14);
         cardBox(c, x, y, w, h, col, 20);
+        /* the card's own number counts up with its reveal, and a fill sweeps across the
+           card for the rest of the scene: a stat tile is mostly empty panel, so it moves */
         var vs = fitSize(c, String(it.v), w - 48, 62, 28, 900);
-        T(c, String(it.v), x + w / 2, y + h * .38, vs, col, 900, "center", w - 38);
+        T(c, countText(it.v, t), x + w / 2, y + h * .38, vs, col, 900, "center", w - 38);
         lines(c, it.l, x + w / 2, y + h * .62, w - 44, 19, P.ink, 800, "center", 2);
         if (it.s) T(c, it.s, x + w / 2, y + h - 24, 16, P.muted, 650, "center", w - 36);
         if (it.delta) T(c, it.delta, x + w - 18, y + 20, 16, C(it.deltac || (it.c === "bad" ? "bad" : "good")), 850, "right", w / 2);
+        var sw2 = ((p * 2.5) - i * .25) % 1; if (sw2 < 0) sw2 += 1;
+        c.save(); rr(c, x + 1, y + 1, w - 2, h - 2, 19); c.clip();
+        c.globalAlpha = .1; c.fillStyle = col; c.fillRect(x, y, w * sw2, h);
+        c.globalAlpha = .5; c.fillRect(x + w * sw2 - 2, y, 4, h);
+        c.restore();
         c.restore();
       });
     });
@@ -1421,6 +1610,12 @@
         var y = cardY + (h - total) / 2 + lf.size * .78;
         lf.lines.forEach(function (ln, j) { T(c, ln, cx, y + j * (lf.size + 4), lf.size, P.ink, 850, "center", w - 28); });
         if (sf) sf.lines.forEach(function (ln, j) { T(c, ln, cx, y + lf.lines.length * (lf.size + 4) + 10 + j * (sf.size + 4), sf.size, P.muted, 650, "center", w - 32); });
+        /* a fill sweeping across the card, repeating all scene long */
+        var sw3 = ((p * n * 1.5) - i) % 1; if (sw3 < 0) sw3 += 1;
+        c.save(); rr(c, cx - w / 2, cardY, w, h, 16); c.clip();
+        c.globalAlpha = .08; c.fillStyle = col; c.fillRect(cx - w / 2, cardY, w, h * sw3);
+        c.globalAlpha = .6; c.fillRect(cx - w / 2, cardY + h * sw3 - 1.5, w, 3);
+        c.restore();
       });
       if (i) fade(c, t, function () {
         var px = R.x + w / 2 + (i - 1) * (w + gap), mx = (px + cx) / 2;
@@ -2379,6 +2574,17 @@
     try { aud.preservesPitch = true; } catch (e) {}
 
     var self = { pause: function () { pause(); }, el: el };
+    /* test hook: render the scene at an exact moment (t = seconds from the video start)
+       into the canvas, without playing, so the motion check can sample frames at any
+       spacing. Read-only for the video: it sets the clock, draws, and returns. */
+    el.bizRenderAt = function (t) {
+      if (!video || !pxW) return null;
+      var at = locate(Math.max(0, Math.min(total - .01, t)));
+      if (at.i !== idx || !sents.length) setScene(at.i, -1e9);
+      idx = at.i; local = at.local; started = true; playing = false;
+      fitCanvas(); draw(performance.now());
+      return { scene: idx + 1, local: +local.toFixed(2), progress: +(local / L[idx]).toFixed(3) };
+    };
     /* read-only snapshot for debugging: document.querySelector(".bv").bizVideoState() */
     el.bizVideoState = function () {
       return { video: video && video.video_id, scene: idx + 1, local: +local.toFixed(2), sceneLength: L[idx] && +L[idx].toFixed(2), position: video ? +pos().toFixed(2) : 0, total: +total.toFixed(2),
@@ -2615,28 +2821,18 @@
       /* the camera: one transform tweened from the scene's first frame to its last */
       var cam = cameraFor(ov, idx, video ? video.video_id : currentId);
       var pp = (started || playing) ? Math.max(0, Math.min(1, local / L[idx])) : 0;
-      var e = ease(pp), amt = cam.amount, dx = 0, dy = 0, z = 1;
-      if (cam.move === "push") z = 1 + amt * e;
-      else if (cam.move === "pull") z = 1 + amt * (1 - e);
-      else if (cam.move === "driftLeft") { z = 1 + amt * .5; dx = dw * .4 * amt * (e - .5); }
-      else if (cam.move === "driftRight") { z = 1 + amt * .5; dx = -dw * .4 * amt * (e - .5); }
-      else if (cam.move === "driftUp") { z = 1 + amt * .5; dy = dh * .4 * amt * (e - .5); }
-      else if (cam.move === "driftDown") { z = 1 + amt * .5; dy = -dh * .4 * amt * (e - .5); }
-      else if (cam.move === "panLeft") { z = 1 + amt * .7; dx = dw * .3 * amt * e; }
-      else if (cam.move === "panRight") { z = 1 + amt * .7; dx = -dw * .3 * amt * e; }
-      else if (cam.move === "panUp") { z = 1 + amt * .7; dy = dh * .3 * amt * e; }
-      else if (cam.move === "panDown") { z = 1 + amt * .7; dy = -dh * .3 * amt * e; }
-      else { z = 1 + amt * .6; dy = dh * .25 * amt * (e - .5); dx = dw * .15 * amt * (e - .5); }   /* tilt */
-      if (REDUCED) { z = 1; dx = 0; dy = 0; }
+      var at = cameraAt(cam, pp, W, H);
+      if (REDUCED) at = { z: 1, dx: 0, dy: 0 };
       ctx.save();
       ctx.globalAlpha = a;
-      if (z !== 1 || dx || dy) { ctx.translate(W / 2 + dx, H * .5 + dy); ctx.scale(z, z); ctx.translate(-W / 2, -H * .5); }
+      camDepth(ctx, W / 2, H * .5, at, 1);
       ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
       ctx.restore();
       /* Light scrim: 22% across the whole frame, a soft bottom fade behind the caption band and a
          small soft gradient behind the scene heading, so text keeps its contrast without dimming
-         the whole picture. */
+         the whole picture. Drawn in the background layer's depth so it shares its parallax. */
       ctx.save();
+      if (!REDUCED) camDepth(ctx, W / 2, H * .5, at, PARALLAX);
       ctx.globalAlpha = a * .22; ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, W, H);
       ctx.globalAlpha = a;
       var bot = ctx.createLinearGradient(0, H - 190, 0, H);
@@ -2813,13 +3009,28 @@
       else {
         var scene = scenes[idx], p = Math.max(0, Math.min(1, local / L[idx])), lt = local;
         if (!started && !playing) { p = 1; lt = 9; }   // poster: the first scene fully drawn until play is pressed
+        /* the backdrop is the far layer: it takes the same camera at PARALLAX of its strength */
+        var camNow = cameraFor(VIS && VIS.scenes ? VIS.scenes[String(idx)] : null, idx, video.video_id);
+        var camAt = cameraAt(camNow, started || playing ? p : 0, W, H);
+        ctx.save();
+        if (!REDUCED) camDepth(ctx, W / 2, H / 2, camAt, PARALLAX);
         ctx.drawImage(bg, 0, 0, W, H);
+        ctx.restore();
         drawStill(now);
         if (!REDUCED) {
           var t = pos(), gx = W * (.62 + .2 * Math.sin(t * .05)), gy = H * (.55 + .18 * Math.cos(t * .041));
           var gl = ctx.createRadialGradient(gx, gy, 0, gx, gy, 520);
           gl.addColorStop(0, hexA(P.accent, .1)); gl.addColorStop(1, hexA(P.accent, 0));
           ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+          /* a second, faster-moving glow, and a slow third: the frame itself never sits still */
+          var gx2 = W * (.3 + .2 * Math.cos(t * .11)), gy2 = H * (.4 + .2 * Math.sin(t * .09));
+          var gl2 = ctx.createRadialGradient(gx2, gy2, 0, gx2, gy2, 380);
+          gl2.addColorStop(0, hexA(P.accent2, .07)); gl2.addColorStop(1, hexA(P.accent2, 0));
+          ctx.fillStyle = gl2; ctx.fillRect(0, 0, W, H);
+          var gx3 = W * (.5 + .25 * Math.sin(t * .03 + 1)), gy3 = H * (.5 + .22 * Math.cos(t * .023 + 2));
+          var gl3 = ctx.createRadialGradient(gx3, gy3, 0, gx3, gy3, 460);
+          gl3.addColorStop(0, hexA(P.accent, .08)); gl3.addColorStop(1, hexA(P.accent, 0));
+          ctx.fillStyle = gl3; ctx.fillRect(0, 0, W, H);
         }
         var spoken = updateCaption(), key = video.video_id + ":" + idx, spec = SPECS[key] || autoSpec(scene);
         /* the video's own visual file may replace this scene's diagram; with no file (or no
@@ -2851,6 +3062,9 @@
           if (!full && !callouts.length) labelCards(ctx, scene.on_screen_labels, W - 340, 132, 300, p, activeLabel(scene, spoken), labelFit);
         }
         ctx.restore();
+        /* the continuous element: always moving, over the diagram and under the cards */
+        var motion = (ov && typeof ov.motion === "string" && MOTION_KINDS.indexOf(ov.motion) >= 0) ? ov.motion : autoMotion(spec);
+        drawMotion(ctx, motion, started || playing ? p : (lt / Math.max(1, L[idx])), motionItems(spec, R, scene), P.accent, video.video_id + ":" + idx, P.accent2);
         drawCallouts(now);
         drawHeader(ctx, video, scene, idx, started || playing ? p : 0, lt, !!(ov && stillName(ov)), cssW);
         rawText(ctx, "EcBiz Business", W - 49, H - 24, 14, "rgba(246,241,223,.32)", 500, "right");
@@ -3296,7 +3510,15 @@
       layouts: listLayoutsFor,
       /* the camera is pure math over the scene progress, so the motion check can read it */
       camera: cameraFor,
+      cameraAt: cameraAt,
+      parallax: PARALLAX,
       cameraMoves: CAMERA_MOVES,
+      motions: MOTION_KINDS,
+      autoMotion: autoMotion,
+      motionItems: motionItems,
+      contentShare: contentShare,
+      darkThin: DARK_THIN,
+      countText: countText,
       stagger: staggered
     }
   };
