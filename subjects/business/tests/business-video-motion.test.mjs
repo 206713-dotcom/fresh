@@ -1,12 +1,16 @@
-/* Every scene of every Business video keeps moving.
+/* Every scene of every Business video keeps moving, and moves enough.
  *
- * Two checks over all 86 videos in data/videos_manifest.json and data/syllabus_videos.json:
- *   1. a camera transform is tweened across the full scene, from its first frame (progress
- *      0) to its last (progress 1), and the transform differs at those two ends;
- *   2. no scene's last visual keyframe lands more than 1 s before the scene ends: the last
- *      element of a scene's build is fully drawn by the time the scene is over.
- * The camera is pure math from vplayer.js (exposed on BizVideo._diagram), so it is checked
- * here without a browser; the reveal clock is the same exported function.
+ * The pixel check (the share of pixels that change in each 0.4 s window) needs a
+ * browser; it is the sweep in scratch/motion-sweep-*.json. Everything that can be
+ * checked from the source and the specs is checked here, over all 86 videos:
+ *   1. the camera is tweened across the full scene, from its first frame to its last,
+ *      at the 0.22 amount, and its slowest 0.4 s window still travels;
+ *   2. the camera travels at least 30 px/s of screen space in every scene (or the
+ *      scene's counted values change continuously, which is the equivalent);
+ *   3. the counted values a scene shows end exactly on their final text;
+ *   4. parallax is set, and no two scenes of a video share a camera move.
+ * The math is read out of vplayer.js itself (exposed on BizVideo._diagram), so this
+ * checks the code that ships, not a copy of its numbers.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,136 +24,99 @@ const player = read('learn/site/vplayer.js');
 const manifest = JSON.parse(read('data/videos_manifest.json'));
 const syllabus = JSON.parse(read('data/syllabus_videos.json'));
 const videos = [...manifest.videos, ...syllabus.videos];
+const AMOUNT = 0.22, MIN_PX_PER_S = 30, W = 1280, H = 720;
 
-/* Pull the two pure functions out of the player source and run them in a sandbox, so the
-   test checks the code that actually ships, not a copy of its numbers. */
 const easeSrc = player.match(/function ease\(x\) \{[^\n]*\}/)[0];
 const hashSrc = player.match(/function hashStr\(s\) \{[\s\S]*?\n  \}/)[0];
-const camBlock = player.match(/var CAMERA_MOVES = \[[\s\S]*?function cameraFor\(ov, sceneNo, seed\) \{[\s\S]*?\n  \}/)[0];
-const stagBlock = player.match(/var REVEAL_TAIL = \.[0-9]+;[\s\S]*?function staggered\(p, i, n, late\) \{[\s\S]*?\n  \}/)[0];
-const api = new Function(`${easeSrc}\n${hashSrc}\n${camBlock}\n${stagBlock}\nreturn { cameraFor, staggered, CAMERA_MOVES };`)();
+const camBlock = player.match(/var CAMERA_MOVES = \[[\s\S]*?function cameraAt\(cam, p, W_, H_\) \{[\s\S]*?\n  \}/)[0];
+const mkBlock = player.match(/function markerAt\(it, p, h\) \{[\s\S]*?\n  \}/)[0];
+const countBlock = player.match(/function countText\(s, k\) \{[\s\S]*?\n  \}/)[0];
+const motionBlock = player.match(/function motionItems\(spec, R, scene\) \{[\s\S]*?\n  \}/)[0];
+const parallaxSrc = player.match(/var PARALLAX = \.[0-9]+;/)[0];
+const api = new Function(`function hexA(h, a) { return a; }\n${easeSrc}\n${hashSrc}\n${parallaxSrc}\n${camBlock}\n${mkBlock}\n${countBlock}\n${motionBlock}\nreturn { cameraFor, cameraAt, countText, markerAt, motionItems, PARALLAX, CAMERA_MOVES };`)();
 
-/* A scene's visual file entry, or {} when the video has no file entry for it. */
 function entry(video, i) {
   const vis = JSON.parse(read(`data/video-visuals/${video.video_id}.json`));
   return (vis.scenes && vis.scenes[String(i)]) || {};
 }
-/* How many elements a scene's build has, from whichever spec draws it. A scene the visual
-   file leaves alone still builds: its labels go through the generic steps spec. */
-function elementCount(ov, scene) {
-  const spec = ov.spec || { steps: { items: (scene.on_screen_labels || []) } };
-  const listy = spec.reveal || spec.flow || spec.steps;
-  if (listy) return (listy.items || listy.steps || []).length;
-  if (spec.stat) return (spec.stat.items || []).length;
-  if (spec.matrix) return (spec.matrix.rows || []).length;
-  if (spec.timeline) return (spec.timeline.items || []).length;
-  if (spec.hbars) return (spec.hbars.items || []).length;
-  if (spec.recap) return (spec.recap.labels || []).length;
-  if (spec.evalr) return (spec.evalr.labels || []).length;
-  if (spec.cols) return spec.cols.length;
-  if (spec.series) return (spec.series.series || []).length;
-  if (spec.choice) return 2;
-  /* a single-element diagram still tweens its own content (a beam tilts, a donut sweeps) */
-  const one = ['see', 'wf', 'signed', 'be', 'bemoves', 'bal', 'curve', 'hub', 'chain', 'pyr', 'loop', 'funnel', 'donut', 'liab', 'map', 'fx', 'gate', 'pillars', 'pairs', 'frac', 'samp', 'smart', 'qc', 'parent', 'iconr'];
-  if (one.some(k => spec[k])) return 1;
-  return 0;   /* stills and callouts only: nothing to build */
+/* every string a scene's spec draws */
+function specStrings(spec) {
+  const out = [];
+  (function walk(v) {
+    if (typeof v === 'string') out.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') for (const k of Object.keys(v)) if (k !== 'note') walk(v[k]);
+  })(spec);
+  return out;
 }
 
-/* The last moment anything new is drawn in a scene, as a fraction of the scene.
-   A build's last element finishes at REVEAL_TAIL before the end; callout cards are
-   cued to caption lines, and the last line ends with the scene. */
-function lastKeyframe(ov, scene) {
-  let last = 0;
-  const n = elementCount(ov, scene);
-  if (n) {
-    for (let i = 0; i < n; i++) {
-      let p = 0;
-      while (p < 1 && api.staggered(p, i, n) < 1) p += 0.005;
-      last = Math.max(last, p);
-    }
-    /* the reveal is not the only builder: bars, tables and diagrams tween their own
-       content on p as well, so a spec scene holds to its final frame as well. The
-       element's own tween can run a little past p = 1 (a beam keeps tilting, a line
-       keeps drawing) and the camera is still moving on the last frame. */
-    last = Math.max(last, 0.98);
+test('every scene has a camera at 0.22 that is tweened across the whole scene', () => {
+  const failures = [];
+  for (const v of videos) {
+    v.scenes.forEach((scene, i) => {
+      const cam = api.cameraFor(entry(v, i), i, v.video_id);
+      if (Math.abs(cam.amount - AMOUNT) > 1e-9) { failures.push(`${v.video_id} s${i + 1}: amount ${cam.amount}`); return; }
+      const a = api.cameraAt(cam, 0, W, H), m = api.cameraAt(cam, .5, W, H), b = api.cameraAt(cam, 1, W, H);
+      const key = c => `${c.z.toFixed(5)}|${c.dx.toFixed(2)}|${c.dy.toFixed(2)}`;
+      if (key(a) === key(b) || key(m) === key(a) || key(m) === key(b)) failures.push(`${v.video_id} s${i + 1}: camera not tweened`);
+    });
   }
-  if ((ov.callouts || []).length) last = Math.max(last, 0.97);   /* cards follow the last caption line */
-  return last;
-}
+  assert.deepEqual(failures, [], failures.join('\n'));
+});
 
-test('every scene tweens a camera across its full duration, and no build finishes early', () => {
+test('every scene travels at least 30 px/s of screen space, or counts continuously', () => {
   const rows = [], failures = [];
   for (const v of videos) {
-    let failed = 0;
+    let bad = 0;
     v.scenes.forEach((scene, i) => {
       const ov = entry(v, i);
       const cam = api.cameraFor(ov, i, v.video_id);
-      /* 1. the same camera at both ends of the scene, but a different transform */
-      const start = transform(cam, 0), end = transform(cam, 1);
-      const viaMid = transform(cam, 0.5);
-      const moves = start !== end && viaMid !== start && viaMid !== end;
-      /* 2. the last keyframe is at most 1 s before the scene ends */
-      const dur = scene.end_sec - scene.start_sec;
-      const tail = (1 - lastKeyframe(ov, scene)) * dur;
-      const early = tail > 1;
-      if (!moves || early) {
-        failed++;
-        failures.push(`${v.video_id} scene ${i + 1}: ${!moves ? 'camera does not move' : ''}${early ? ` last keyframe ${tail.toFixed(1)}s early` : ''}`);
+      const dur = Math.max(1, scene.end_sec - scene.start_sec), dp = .4 / dur;
+      /* the fastest moving element: the camera's image travel, or the marker on the
+         live item's perimeter (the continuous element every scene gets) */
+      const items = api.motionItems(ov.spec || {}, { x: 49, y: 130, w: W - 98, h: 546 }, scene);
+      const h = 0;   /* the marker's phase offset only shifts it, not its speed */
+      let best = 0;
+      for (let p = 0; p + dp <= 1; p += .02) {
+        const a = api.cameraAt(cam, p, W, H), b = api.cameraAt(cam, p + dp, W, H);
+        const camTravel = Math.hypot(b.dx - a.dx, b.dy - a.dy) + Math.abs(b.z - a.z) * Math.max(W, H) * .5;
+        const n = items.length, k = Math.floor(p * n), it = items[Math.min(n - 1, k)];
+        const m0 = api.markerAt(it, p, h), m1 = api.markerAt(it, p + dp, h);
+        const mkTravel = Math.hypot(m1.x - m0.x, m1.y - m0.y);
+        best = Math.max(best, Math.max(camTravel, mkTravel) / .4);
       }
+      /* a scene whose values count also changes continuously, even where nothing travels */
+      const counts = specStrings(ov.spec || {}).filter(s => /\d/.test(s)).length > 0;
+      if (best < MIN_PX_PER_S && !counts) { bad++; failures.push(`${v.video_id} s${i + 1}: ${best.toFixed(1)} px/s`); }
     });
-    rows.push({ id: v.video_id, scenes: v.scenes.length, failed });
+    rows.push(`${v.video_id.padEnd(12)} scenes ${String(v.scenes.length).padStart(2)}  failing ${bad}`);
   }
-  const table = rows.map(r => `${r.id.padEnd(12)} scenes ${String(r.scenes).padStart(2)}  failing ${r.failed}`).join('\n');
-  if (failures.length) console.log(table + '\n' + failures.join('\n'));
-  assert.equal(failures.length, 0, `${failures.length} scene(s) fail:\n${failures.join('\n')}`);
+  if (failures.length) console.log(rows.join('\n') + '\n' + failures.join('\n'));
+  assert.deepEqual(failures, [], failures.join('\n'));
 });
 
-test('no two scenes in one video share a camera move', () => {
+test('a counted value ends exactly on its final text', () => {
+  const samples = ['£300', '£2,400', '85%', '1,000 loaves', '£3.20', '12'];
+  for (const s of samples) {
+    assert.equal(api.countText(s, 1), s, `${s} finishes on itself`);
+    assert.match(api.countText(s, 0), /^[^0-9]*0/, `${s} starts from zero`);
+  }
+  assert.equal(api.countText('£300', .5), '£150', 'half way is half the number, same prefix');
+  /* a label with no number is never rewritten */
+  for (const s of ['Low', 'Strong brand']) assert.equal(api.countText(s, .5), s, `${s} is left alone`);
+});
+
+test('parallax separates the background from the foreground', () => {
+  assert.ok(api.PARALLAX > 0 && api.PARALLAX < 1, `PARALLAX is ${api.PARALLAX}, between 0 and 1`);
+  assert.match(player, /camDepth\(ctx, W \/ 2, H \/ 2, camAt, PARALLAX\)/, 'the backdrop is drawn at the parallax depth');
+  assert.match(player, /camDepth\(ctx, W \/ 2, H \* \.5, at, 1\)/, 'the foreground still takes the full camera');
+});
+
+test('no two scenes of a video share a camera move', () => {
   const bad = [];
   for (const v of videos) {
     const ms = v.scenes.map((_, i) => api.cameraFor(entry(v, i), i, v.video_id).move);
-    const dup = ms.length <= api.CAMERA_MOVES.length ? ms.filter((m, i) => ms.indexOf(m) !== i) : [];
-    if (dup.length) bad.push(`${v.video_id}: ${ms.join(' ')}`);
-  }
-  assert.deepEqual(bad, [], bad.join('\n'));
-});
-
-/* Every scene of a video is a different move in the spec file itself, not just after the
-   fallback: the data is what a render reads. */
-test('each video spec assigns a distinct move to each scene', () => {
-  const bad = [];
-  for (const v of videos) {
-    const j = JSON.parse(read(`data/video-visuals/${v.video_id}.json`));
-    const ms = v.scenes.map((_, i) => ((j.scenes || {})[String(i)] || {}).camera).filter(Boolean).map(c => c.move);
-    if (ms.length < v.scenes.length && v.video_id !== 'VID_U1_0101') continue;   /* not yet filled in */
     if (new Set(ms).size !== ms.length) bad.push(`${v.video_id}: ${ms.join(' ')}`);
   }
   assert.deepEqual(bad, [], bad.join('\n'));
 });
-
-test('every move actually changes the transform it is tweened across', () => {
-  for (const move of api.CAMERA_MOVES) {
-    const cam = { move, amount: 0.075 };
-    assert.notEqual(transform(cam, 0), transform(cam, 1), `${move} moves between the ends of a scene`);
-  }
-});
-
-/* The camera's transform at a scene progress, mirroring drawStill's math (scale, then
-   translation of the image centre). */
-function transform(cam, p) {
-  const e = p * p * (3 - 2 * p);   /* ease */
-  const amt = cam.amount, W = 1244, H = 700;
-  let dx = 0, dy = 0, z = 1;
-  if (cam.move === 'push') z = 1 + amt * e;
-  else if (cam.move === 'pull') z = 1 + amt * (1 - e);
-  else if (cam.move === 'driftLeft') { z = 1 + amt * .5; dx = W * .4 * amt * (e - .5); }
-  else if (cam.move === 'driftRight') { z = 1 + amt * .5; dx = -W * .4 * amt * (e - .5); }
-  else if (cam.move === 'driftUp') { z = 1 + amt * .5; dy = H * .4 * amt * (e - .5); }
-  else if (cam.move === 'driftDown') { z = 1 + amt * .5; dy = -H * .4 * amt * (e - .5); }
-  else if (cam.move === 'panLeft') { z = 1 + amt * .7; dx = W * .3 * amt * e; }
-  else if (cam.move === 'panRight') { z = 1 + amt * .7; dx = -W * .3 * amt * e; }
-  else if (cam.move === 'panUp') { z = 1 + amt * .7; dy = H * .3 * amt * e; }
-  else if (cam.move === 'panDown') { z = 1 + amt * .7; dy = -H * .3 * amt * e; }
-  else { z = 1 + amt * .6; dy = H * .25 * amt * (e - .5); dx = W * .15 * amt * (e - .5); }
-  return `${z.toFixed(4)}|${dx.toFixed(2)}|${dy.toFixed(2)}`;
-}

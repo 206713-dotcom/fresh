@@ -86,17 +86,17 @@
        where a settled build leaves the frame almost still. A third of the ease keeps the
        move from starting and stopping abruptly while the travel stays steady throughout. */
     var q = Math.max(0, Math.min(1, p)), e = q * (2 - q) * .35 + q * .65, amt = cam.amount, dx = 0, dy = 0, z = 1;
-    if (cam.move === "push") z = 1 + amt * e;
-    else if (cam.move === "pull") z = 1 + amt * (1 - e);
-    else if (cam.move === "driftLeft") { z = 1 + amt * .5; dx = W_ * .4 * amt * (e - .5); }
-    else if (cam.move === "driftRight") { z = 1 + amt * .5; dx = -W_ * .4 * amt * (e - .5); }
-    else if (cam.move === "driftUp") { z = 1 + amt * .5; dy = H_ * .4 * amt * (e - .5); }
-    else if (cam.move === "driftDown") { z = 1 + amt * .5; dy = -H_ * .4 * amt * (e - .5); }
-    else if (cam.move === "panLeft") { z = 1 + amt * .7; dx = W_ * .3 * amt * e; }
-    else if (cam.move === "panRight") { z = 1 + amt * .7; dx = -W_ * .3 * amt * e; }
-    else if (cam.move === "panUp") { z = 1 + amt * .7; dy = H_ * .3 * amt * e; }
-    else if (cam.move === "panDown") { z = 1 + amt * .7; dy = -H_ * .3 * amt * e; }
-    else { z = 1 + amt * .6; dy = H_ * .25 * amt * (e - .5); dx = W_ * .15 * amt * (e - .5); }   /* tilt */
+    if (cam.move === "push") z = 1 + amt * 2.2 * e;
+    else if (cam.move === "pull") z = 1 + amt * 2.2 * (1 - e);
+    else if (cam.move === "driftLeft") { z = 1 + amt * .5; dx = W_ * 1.2 * amt * (e - .5); }
+    else if (cam.move === "driftRight") { z = 1 + amt * .5; dx = -W_ * 1.2 * amt * (e - .5); }
+    else if (cam.move === "driftUp") { z = 1 + amt * .5; dy = H_ * 1.2 * amt * (e - .5); }
+    else if (cam.move === "driftDown") { z = 1 + amt * .5; dy = -H_ * 1.2 * amt * (e - .5); }
+    else if (cam.move === "panLeft") { z = 1 + amt * .7; dx = W_ * 1.4 * amt * e; }
+    else if (cam.move === "panRight") { z = 1 + amt * .7; dx = -W_ * 1.4 * amt * e; }
+    else if (cam.move === "panUp") { z = 1 + amt * .7; dy = H_ * 1.4 * amt * e; }
+    else if (cam.move === "panDown") { z = 1 + amt * .7; dy = -H_ * 1.4 * amt * e; }
+    else { z = 1 + amt * .6; dy = H_ * 1.0 * amt * (e - .5); dx = W_ * 1.0 * amt * (e - .5); }   /* tilt */
     return { z: z, dx: dx, dy: dy };
   }
   function camDepth(c, cx, cy, cam, k) {
@@ -191,14 +191,20 @@
     rr(c, it.x - 4, it.y - 4, it.w + 8, it.h + 8, 14); c.stroke();
     c.setLineDash([]);
     /* a bright marker riding the same perimeter, so the eye has one point to follow */
-    var pos = u0 * per, mx, my;
-    if (pos < it.w) { mx = it.x + pos; my = it.y; }
-    else if (pos < it.w + it.h) { mx = it.x + it.w; my = it.y + pos - it.w; }
-    else if (pos < 2 * it.w + it.h) { mx = it.x + it.w - (pos - it.w - it.h); my = it.y + it.h; }
-    else { mx = it.x; my = it.y + it.h - (pos - 2 * it.w - it.h); }
-    c.globalAlpha = 1; dot(c, mx, my, 6, accent);
+    var mk = markerAt(it, p, h);
+    c.globalAlpha = 1; dot(c, mk.x, mk.y, 6, accent);
     c.restore();
     return kind;
+  }
+  /* The marker's position on the live item's perimeter at progress p: the one element
+     that travels the whole scene long. Shared with the motion check. */
+  function markerAt(it, p, h) {
+    var per = 2 * (it.w + it.h), u0 = ((p * 3.5) + (h || 0) / 360) % 1, pos = u0 * per, x, y;
+    if (pos < it.w) { x = it.x + pos; y = it.y; }
+    else if (pos < it.w + it.h) { x = it.x + it.w; y = it.y + pos - it.w; }
+    else if (pos < 2 * it.w + it.h) { x = it.x + it.w - (pos - it.w - it.h); y = it.y + it.h; }
+    else { x = it.x; y = it.y + it.h - (pos - 2 * it.w - it.h); }
+    return { x: x, y: y };
   }
   /* Where a scene's content sits, as rects the motion can follow: one per list row, tile,
      table row or timeline point. Falls back to the whole content box. */
@@ -3519,6 +3525,7 @@
       contentShare: contentShare,
       darkThin: DARK_THIN,
       countText: countText,
+      markerAt: markerAt,
       stagger: staggered
     }
   };
