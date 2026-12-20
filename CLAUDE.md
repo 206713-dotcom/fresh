@@ -138,6 +138,11 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - Content is enough. Work is on visuals, motion and a Key terms section.
 - Pseudocode is run with PyQuest's interpreter (see Python above): the Exam Practice Desk's pseudocode editors have Run, and the home page and the Computer Science page link to the runner.
 
+### Fresh Practical (practical/)
+- 3D labs where students do the IGCSE practicals themselves: Chemistry (practical/chemistry, 0620) and Physics (practical/physics, 0625), both listed on practical/index.html. One engine, practical/chemistry/lab.js (three.js r128 in practical/vendor), serves both: Physics loads it and lab.css from ../chemistry. When changing lab.js, bump `lab.js?v=` in both index.html files and check both labs.
+- Physics practicals (practical/physics/physics.js) end the Paper 5/6 way: analogue readings are typed from a magnified scale and checked to about one division, digital ones are recorded for the student, then a results table, a graph with a line of best fit and its gradient, and an answer checked against the student's own graph, then the lab's true value. Hidden values change every visit.
+- They are separate from Twistor's practicals (subjects/physics/js/labs.js): do not link Twistor to them, or change Twistor for them, without its maintainer.
+
 ### Since 1958: Beyond
 - The Fresh copy of the team's Since 1958 project. No mention of "NASA Space Apps Challenge" or "Abandoned but not Forgotten".
 - Credit Semin Cheon and Ian Lee as its makers.

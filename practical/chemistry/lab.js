@@ -268,6 +268,18 @@
     things.clear(); hits = []; ring.visible = false; tag.hidden = true; kick();
   };
 
+  // take one thing out of the room (a kit tray once it is unpacked)
+  L.remove = function (id) {
+    const t = things.get(id); if (!t) return;
+    if (held === t) { held = null; heldFree = false; }
+    if (sel === t) { sel = null; ring.visible = false; }
+    if (hov === t) hov = null;
+    hits = hits.filter(h => h.userData.t !== t);
+    if (t.blob) { world.remove(t.blob); t.blob.geometry.dispose(); t.blob.material.dispose(); }
+    world.remove(t.g); t.g.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+    things.delete(id); refresh();
+  };
+
   /* --- liquids: every vessel has t.c = { level, col, a, ppt, pcol } and a setLevel(level) --- */
   const C = h => (h instanceof T.Color ? h.clone() : new T.Color(h));
   function newContents(o) { o = o || {}; return { level: o.level || 0, col: C(o.col ?? 0xeaf3f8), a: o.a || 0, ppt: o.ppt || 0, pcol: C(o.pcol ?? 0xffffff) }; }
@@ -994,7 +1006,7 @@
       h = `<p class="now-k">Selected</p><p class="now-t">${esc(sel.name)}</p><p class="now-d">${P.describe ? P.describe(sel) : ''}</p>`;
       acts = P.actions ? P.actions(sel) : [];
     } else {
-      h = `<p class="now-d">${P.idle || 'Tap something to pick it up or use it.'}</p><p class="now-where">Reagent bottles are on the bench by the left wall, apparatus by the right wall, fume cupboards behind you. Your bench is the middle of the front row.</p>`;
+      h = `<p class="now-d">${P.idle || 'Tap something to pick it up or use it.'}</p><p class="now-where">${P.where || 'Reagent bottles are on the bench by the left wall, apparatus by the right wall, fume cupboards behind you. Your bench is the middle of the front row.'}</p>`;
     }
     nowEl.innerHTML = h + (acts.length ? '<div class="now-acts"></div>' : '');
     if (acts.length) {
