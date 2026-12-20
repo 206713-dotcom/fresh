@@ -1951,6 +1951,65 @@
     c.restore();
   }
 
+  /* ---------------------------------------------------------- scene stills
+     Optional 3D stills, one per scene. A still is painted straight after the
+     base backdrop so it sits behind every existing layer (glow, diagrams,
+     labels, title band and captions), with a 45% dark scrim over it so the
+     cards stay readable. Each still fades in over 400 ms at the scene start
+     and holds to the scene end. Videos with no entry render exactly as before
+     and never request a scene-*.jpg. Paths are relative to data/video-visuals/. */
+  var SCENE_STILLS = {
+    VID_U1_0101: [
+      "VID_U1_0101/scene-01.jpg",
+      "VID_U1_0101/scene-02.jpg",
+      "VID_U1_0101/scene-03.jpg",
+      "VID_U1_0101/scene-04.jpg",
+      "VID_U1_0101/scene-05.jpg",
+      "VID_U1_0101/scene-06.jpg",
+      "VID_U1_0101/scene-07.jpg",
+      "VID_U1_0101/scene-08.jpg",
+      "VID_U1_0101/scene-09.jpg",
+      "VID_U1_0101/scene-10.jpg"
+    ]
+  };
+  var STILL_FADE_SEC = .4, STILL_SCRIM = .45, stillImages = {};
+  function loadStill(root, src) {
+    var url = new URL("data/video-visuals/" + src, root).href;
+    var img = stillImages[url];
+    if (!img) {
+      if (typeof Image === "undefined") return null;
+      img = new Image();
+      img.decoding = "async";
+      stillImages[url] = img;
+      img.src = url;
+    }
+    return img;
+  }
+  function preloadStills(video, root) {
+    var list = video && SCENE_STILLS[video.video_id];
+    if (!list) return;
+    for (var i = 0; i < list.length; i++) loadStill(root, list[i]);
+  }
+  function drawSceneStill(ctx, w, h, video, scene, local, root) {
+    var list = video && SCENE_STILLS[video.video_id];
+    var src = list && list[(scene.scene_number || 0) - 1];
+    if (!src) return;
+    var img = loadStill(root, src);
+    if (!img || !img.complete || !img.naturalWidth) return;
+    var a = REDUCED ? 1 : ease(Math.min(1, Math.max(0, local) / STILL_FADE_SEC));
+    if (a <= 0) return;
+    /* Cover-fit: fills the frame without stretching if the aspect differs. */
+    var s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+    var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    ctx.globalAlpha = a * STILL_SCRIM;
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+  }
+
   /* ---------------------------------------------------------------- data */
   var dataPromise = null;
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
@@ -2309,6 +2368,9 @@
         var scene = scenes[idx], p = Math.max(0, Math.min(1, local / L[idx])), lt = local;
         if (!started && !playing) { p = 1; lt = 9; }   // poster: the first scene fully drawn until play is pressed
         ctx.drawImage(bg, 0, 0, W, H);
+        /* The still sits under every existing layer; lt is the true scene-local
+           time (it holds the completed poster frame before play). */
+        drawSceneStill(ctx, W, H, video, scene, lt, root);
         if (!REDUCED) {
           var t = pos(), gx = W * (.62 + .2 * Math.sin(t * .05)), gy = H * (.55 + .18 * Math.cos(t * .041));
           var gl = ctx.createRadialGradient(gx, gy, 0, gx, gy, 520);
@@ -2708,6 +2770,7 @@
         if (dead || tok !== loadToken) return;
         video = d.by[currentId];
         if (!video) { msgEl.textContent = "That video was not found."; return; }
+        preloadStills(video, root);
         audioIndex = d.audio;
         var list = Object.keys(d.by).map(function (k) { return d.by[k]; });   /* manifest first, then syllabus points */
         if (opts.playlist && opts.playlist.length) {
