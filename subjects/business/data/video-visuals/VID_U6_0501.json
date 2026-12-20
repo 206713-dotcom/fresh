@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U6_0501",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "flow": {
@@ -34,17 +28,7 @@
           "note": "At Brewline the group uses all three routes"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
-    },
-    "2": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -78,11 +62,7 @@
           "note": "Managers now face a decision, not a debate"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -116,11 +96,7 @@
           "note": "Changing is £400 a week cheaper than resisting"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -155,17 +131,7 @@
           "note": "Each filter adds influence: a small group struggles against a firm selling only to other businesses"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -204,11 +170,7 @@
           "note": "A pressure group can be a critic today and an advert tomorrow"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -255,17 +217,7 @@
           "note": "Each route ends in a decision on the manager's desk"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

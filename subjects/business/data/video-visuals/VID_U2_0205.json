@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U2_0205",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "reveal": {
@@ -36,11 +30,7 @@
           "note": "Ribble Valley members elect a workplace representative: their shop steward"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -74,11 +64,7 @@
           "note": "The steward calls head office when a matter is bigger than one shift"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -126,11 +112,7 @@
           "note": "That difference is bargaining power"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -164,11 +146,7 @@
           "note": "If talks break down: industrial action, and no pay while striking"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -202,17 +180,7 @@
           "note": "Priya keeps £33.50 a week after the £2.50 fee"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -249,23 +217,7 @@
           ]
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

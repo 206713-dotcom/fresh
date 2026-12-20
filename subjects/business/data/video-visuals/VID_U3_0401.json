@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U3_0401",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "reveal": {
@@ -31,11 +25,7 @@
           "note": "That protection gives people confidence when they spend"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -59,11 +49,7 @@
           "note": "Misleading: the claim is false, or leaves customers confused"
         }
       },
-      "layout": "split",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "split"
     },
     "3": {
       "spec": {
@@ -97,11 +83,7 @@
           "note": "Legal controls break the chain by requiring accurate promotion"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -153,11 +135,7 @@
           "note": "Keep the receipt: it shows where and when the product was bought"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -182,17 +160,7 @@
           "note": "Prevention is cheaper than fixing complaints later"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -219,17 +187,7 @@
           "note": "Legal rules become everyday marketing habits"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U2_0201",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "reveal": {
@@ -36,17 +30,7 @@
           "note": "Each area has a job; together they serve the customer"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
-    },
-    "2": {
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -105,11 +89,7 @@
           "note": "Tall: close control, slow messages. Flat: quick decisions, wide workloads."
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -144,11 +124,7 @@
           "note": "Short chain reaches the owner directly: fewer links, faster decisions"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -173,11 +149,7 @@
           "note": "Count the direct report lines, not everyone below them"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -226,17 +198,7 @@
           "note": "Flexible working changes when and where people work"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -264,17 +226,7 @@
           "note": "Now every worker knows their manager; a complaint reaches the right person quickly"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U1_01",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "hbars": {
@@ -26,15 +20,11 @@
               "sub": "forgone option"
             }
           ],
-          "prefix": "£",
-          "note": "Opportunity cost = £180: the option given up, not money spent"
+          "prefix": "\u00a3",
+          "note": "Opportunity cost = \u00a3180: the option given up, not money spent"
         }
       },
-      "layout": "split",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "split"
     },
     "2": {
       "spec": {
@@ -89,11 +79,7 @@
           "note": "All four combine to make one deck"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -127,43 +113,35 @@
           "note": "Output rises from 4 to 10 decks a week, but repetition can reduce motivation and create dependence between workers"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
         "stat": {
           "items": [
             {
-              "v": "£480",
+              "v": "\u00a3480",
               "l": "Selling price",
               "s": "per custom deck",
               "c": "accent"
             },
             {
-              "v": "£170",
+              "v": "\u00a3170",
               "l": "Bought-in materials",
               "s": "fibreglass, resin, tail-pad kit",
               "c": "bad"
             },
             {
-              "v": "£310",
+              "v": "\u00a3310",
               "l": "Added value",
-              "s": "£480 minus £170",
+              "s": "\u00a3480 minus \u00a3170",
               "c": "good"
             }
           ],
           "note": "Wages are not deducted"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -190,26 +168,10 @@
               "c": "good"
             }
           ],
-          "note": "A £50 price rise lifts added value from £310 to £360"
+          "note": "A \u00a350 price rise lifts added value from \u00a3310 to \u00a3360"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

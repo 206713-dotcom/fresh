@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U4_0102",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "flow": {
@@ -33,11 +27,7 @@
           "note": "Customised and high quality, but a high unit cost and slow output"
         }
       },
-      "layout": "split",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "split"
     },
     "2": {
       "spec": {
@@ -65,11 +55,7 @@
           "note": "Specialist equipment is shared across batches"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -94,11 +80,7 @@
           "note": "Lowest cost per unit, but one breakdown stops the whole line"
         }
       },
-      "layout": "split",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "split"
     },
     "4": {
       "spec": {
@@ -150,11 +132,7 @@
           "note": "As volume rises, customisation and flexibility fall"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -182,23 +160,7 @@
           "note": "The set-up cost is shared across more units"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -228,17 +190,7 @@
           "note": "Standard product, high volume, steady demand: flow production wins"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

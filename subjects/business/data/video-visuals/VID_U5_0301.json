@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U5_0301",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "stat": {
@@ -34,11 +28,7 @@
           "note": "Subtract every cost from revenue: £18,000 - £14,500 = £3,500"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -81,11 +71,7 @@
           "note": "Costs, not sales, decide the result"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -118,17 +104,7 @@
           "note": "Break one link and Priya earns nothing at all"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
-    "4": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -175,17 +151,7 @@
           "note": "Internal finance needs no interest and no bank permission"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -215,11 +181,7 @@
           "note": "Profit decides whether outside money arrives"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -254,17 +216,7 @@
           "note": "Her savings run out, so profit is essential, not optional"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

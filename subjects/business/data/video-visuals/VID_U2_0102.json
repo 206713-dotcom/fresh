@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U2_0102",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "reveal": {
@@ -36,11 +30,7 @@
           "note": "Each clause names one promise"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -74,11 +64,7 @@
           "note": "Written figures mean nobody argues about pay or time off later"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -125,11 +111,7 @@
           "note": "In a tribunal, the signed page is the evidence both sides answer to"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -163,11 +145,7 @@
           "note": "If a clause clashes with the law, the law wins"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -202,11 +180,7 @@
           "note": "Fair steps break the chain"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -231,35 +205,7 @@
           "note": "The new floor adds £160 a week to the wage bill"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
-    },
-    "10": {
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

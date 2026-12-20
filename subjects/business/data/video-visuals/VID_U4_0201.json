@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U4_0201",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "matrix": {
@@ -56,11 +50,7 @@
           "note": "Human-led is mechanisation; no hand on the tool is automation"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -88,11 +78,7 @@
           "note": "Change the drawing and the next part changes, with no new tooling"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -142,11 +128,7 @@
           "note": "Print the prototype, then machine the winner"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -176,11 +158,7 @@
           "note": "Three times the customers in the same half hour, from the same two staff"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -212,17 +190,7 @@
           "note": "More served at peak lifts takings, with no second unit and no extra staff"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -252,23 +220,7 @@
           "note": "Repetitive work goes, and so does variety"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

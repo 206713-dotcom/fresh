@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U2_0401",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "reveal": {
@@ -41,11 +35,7 @@
           "note": "That single fact pulls all five results"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -99,11 +89,7 @@
           "note": "Same building, same ovens, different attitude"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -127,11 +113,7 @@
           "note": "Twelve bakers and three ovens each: the 36-tray gap comes from care, not longer hours"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -165,11 +147,7 @@
           "note": "Every shift saved keeps output and saves the cost of cover"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -223,11 +201,7 @@
           "note": "Fewer rejects protect the price, the reputation and the customer"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -261,29 +235,7 @@
           "note": "Keeping staff is far cheaper than replacing them"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U3_0307",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "reveal": {
@@ -31,11 +25,7 @@
           "note": "Two main advantages: more sales and risk spread across markets"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -63,11 +53,7 @@
           "note": "Risk is spread, not removed: less dependent on one set of customers"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -115,11 +101,7 @@
           "note": "Miss these and sales can disappoint; entry costs may be wasted"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -149,11 +131,7 @@
           "note": "Get reliable local advice: mistakes can be expensive"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -181,17 +159,7 @@
           "note": "Checking takes time and money; skipping it can cost far more"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -225,17 +193,7 @@
           "note": "If any stage fails, pause and fix the gap before entering"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

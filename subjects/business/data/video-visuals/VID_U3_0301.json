@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U3_0301",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "reveal": {
@@ -36,11 +30,7 @@
           "note": "Image keeps repeat sales when competition grows"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -68,17 +58,7 @@
           "note": "The brown bottle fails job 2: the rival's can is easier to notice"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "3": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -112,11 +92,7 @@
           "note": "The curve rises, flattens, then drops"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -165,11 +141,7 @@
           "note": "Horizontal axis time, vertical axis sales: read the shape first, then respond"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -199,17 +171,7 @@
           "note": "Each route aims to lift sales and delay decline"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -243,17 +205,7 @@
           "note": "It attacks the shelf problem and keeps the existing brand name"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

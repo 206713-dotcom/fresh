@@ -2,18 +2,6 @@
   "schema": 1,
   "video_id": "VID_U4_0101",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
-    },
-    "1": {
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
-    },
     "2": {
       "spec": {
         "stat": {
@@ -33,18 +21,14 @@
             {
               "v": "70",
               "l": "Bikes per employee",
-              "s": "1,050 ÷ 15",
+              "s": "1,050 \u00f7 15",
               "c": "good"
             }
           ],
-          "note": "Report the units: bikes per person per week — a number without units loses the mark"
+          "note": "Report the units: bikes per person per week \u2014 a number without units loses the mark"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -54,23 +38,19 @@
               "l": "Bramley",
               "v": 70,
               "c": "accent",
-              "sub": "1,050 ÷ 15"
+              "sub": "1,050 \u00f7 15"
             },
             {
               "l": "Sister plant",
               "v": 84,
               "c": "good",
               "hl": true,
-              "sub": "1,260 ÷ 15"
+              "sub": "1,260 \u00f7 15"
             }
           ],
           "max": 100,
           "note": "14 more bikes per employee: less labour cost in every bike"
         }
-      },
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
       }
     },
     "4": {
@@ -101,11 +81,7 @@
           "note": "Every link in that chain pulls the next one along"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -153,11 +129,7 @@
           "note": "Just-in-time saves storage and cash, but depends on the supplier"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -191,17 +163,7 @@
           "note": "Many small changes, repeated, lift output per employee"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -230,16 +192,6 @@
           "suffix": " days",
           "note": "Frames: six times the tyres stock, because frames arrive slowly"
         }
-      },
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
       }
     }
   }

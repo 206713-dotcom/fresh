@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U4_04",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "hbars": {
@@ -48,11 +42,7 @@
           "note": "Every quantitative factor here can be measured in money"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -77,11 +67,7 @@
           "note": "Hard to price, but impossible to ignore"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -146,11 +132,7 @@
           "note": "£450,000 a year is the number to beat"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -178,11 +160,7 @@
           "note": "Based on today's demand, Site A wins on cost by £50,000"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -207,11 +185,7 @@
           "note": "Site B is now £10,000 cheaper"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -244,23 +218,7 @@
           "note": "Transport rises with distance, so the cheaper site changes"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

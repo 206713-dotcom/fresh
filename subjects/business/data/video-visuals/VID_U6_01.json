@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U6_01",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "matrix": {
@@ -69,11 +63,7 @@
           "note": "Demand, output and employment move together, and the loop repeats"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -102,11 +92,7 @@
           ]
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -140,11 +126,7 @@
           "note": "Two falling quarters: the new frame line is delayed"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -193,11 +175,7 @@
           "note": "Fiscal policy: tax and spending to influence demand"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -232,17 +210,7 @@
           "note": "Lower rates would reverse both effects"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -277,17 +245,7 @@
           "note": "Match spending to the stage of the cycle"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

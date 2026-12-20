@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U3_0306",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "reveal": {
@@ -36,11 +30,7 @@
           "note": "Every element carries weight, and every one shifts the others"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -70,11 +60,7 @@
           "note": "One mismatched element dragged the other three down with it"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -122,17 +108,7 @@
           "note": "Nothing about the drink changed, only the blend around it"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
-    },
-    "4": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -157,11 +133,7 @@
           "note": "Revenue up by £1,500 a week on the same £2.50 and recipe"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -191,17 +163,7 @@
           "note": "Four agreed elements, one customer, so the repeat purchase is simple"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -229,17 +191,7 @@
           "note": "Three hundred pounds less revenue, with costs unchanged"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

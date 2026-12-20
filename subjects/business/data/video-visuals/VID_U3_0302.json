@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U3_0302",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "flow": {
@@ -31,11 +25,7 @@
           "note": "Quick and covers costs, but never asks what buyers will pay or what rivals charge"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -67,11 +57,7 @@
           "note": "Matching £21 avoids a price war, but a copied price can sit below your own cost"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -99,11 +85,7 @@
           "note": "Share climbs fast, but profit is thin and a price rise later upsets buyers"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -139,11 +121,7 @@
           "note": "Skimming earns quickly, but can look overpriced and invites competition"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -171,17 +149,7 @@
           "note": "Pennine Air fills planes and earns more on busy days, but passengers who compare receipts can feel cheated"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -211,23 +179,7 @@
           "note": "Every filter removes methods that cannot work: for the PureLoop, skimming survives"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

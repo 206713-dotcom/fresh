@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U4_0401",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "matrix": {
@@ -56,11 +50,7 @@
           "note": "Naming each cost correctly is the first step to using cost data well"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -85,11 +75,7 @@
           "note": "Flip the formula and the same two figures return £3.00 a candle"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -160,11 +146,7 @@
           "note": "The gap between the total cost and fixed cost lines is the variable cost"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -192,11 +174,7 @@
           "note": "Mia's price must beat £4.50 a candle"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -223,11 +201,7 @@
           "note": "Drummond costs £0.20 a kilogram less on every candle Mia pours"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -261,29 +235,7 @@
           "note": "Raise the price, trim the variable cost, or stop the tin"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U4_0403",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "flow": {
@@ -36,11 +30,7 @@
           "note": "Break-even is where total revenue exactly equals total costs"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -56,11 +46,7 @@
           "zones": false
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -85,23 +71,7 @@
           "note": "£24,000 ÷ £6 = 4,000 bottles: quicker than reading the chart"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
-    },
-    "4": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
-    },
-    "5": {
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -145,11 +115,7 @@
           "note": "A wide gap gives the owner time to react before losses begin"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -173,23 +139,7 @@
           "note": "Cheaper materials lift contribution again; each change moves the lines"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

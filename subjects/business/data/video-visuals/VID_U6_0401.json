@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U6_0401",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "flow": {
@@ -34,11 +28,7 @@
           "note": "Child labour: school-age children, long hours, very little pay"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -64,17 +54,7 @@
           "note": "The fair wage adds £2 an hour: better morale, fewer leavers, higher costs"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "3": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -104,11 +84,7 @@
           "note": "It may narrow the choice and cost more, but avoids supporting harmful practice"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -148,11 +124,7 @@
           ]
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -187,23 +159,7 @@
           "note": "Together these benefits can support sales even when costs are higher"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

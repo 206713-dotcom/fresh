@@ -50,59 +50,6 @@
   /* ---------------------------------------------------------------- easing */
   function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
   function stage(p, i, n) { return ease(p * (n + 1) - i * 0.9 - 0.15); }
-  /* Reveal clock for a scene with n elements. The first arrives almost at once, the last
-     finishes as the scene ends (REVEAL_TAIL leaves a short hold), so a build never goes
-     still in the middle of its own scene. `late` pulls the whole build later, for a scene
-     whose voice only reaches its content part way through. */
-  var REVEAL_TAIL = .04;
-  function staggered(p, i, n, late) {
-    var l0 = Math.max(0, Math.min(.5, late || 0));
-    if (n <= 1) return ease((p - l0) / (1 - l0 - REVEAL_TAIL));
-    var s = l0 + (1 - l0 - REVEAL_TAIL) * i / (n - 1);
-    return ease((p - s) / .2);
-  }
-  /* The camera: one continuous move per scene, from the scene's first frame to its last.
-     A scene may name its own in data/video-visuals/<ID>.json ("camera": {move, amount});
-     otherwise one is picked by hash so neighbouring scenes differ. Eleven moves, and no
-     video has more than eleven scenes, so every scene of a video can have its own. */
-  var CAMERA_MOVES = ["push", "pull", "driftLeft", "driftRight", "driftUp", "driftDown", "panLeft", "panRight", "panUp", "panDown", "tilt"];
-  var CAMERA_ROTATE = 8;   /* 8 and 11 share no factor, so 11 scenes always get 11 different moves */
-  function cameraFor(ov, sceneNo, seed) {
-    var m = ov && typeof ov.camera === "object" && ov.camera ? ov.camera : null;
-    var move = m && typeof m.move === "string" ? m.move : "";
-    var amount = m && isFinite(+m.amount) ? +m.amount : 0;
-    if (!move && ov && isFinite(+ov.pushIn)) { move = "push"; amount = Math.max(0, +ov.pushIn - 1); }
-    if (CAMERA_MOVES.indexOf(move) < 0) move = CAMERA_MOVES[(hashStr(String(seed)) + (sceneNo | 0) * CAMERA_ROTATE) % CAMERA_MOVES.length];
-    amount = Math.max(.02, Math.min(.35, amount || .075));
-    return { move: move, amount: amount };
-  }
-  /* The camera's offset at a scene progress p (0 first frame .. 1 last frame), in frame
-     pixels: { z (scale), dx, dy }. Background layers are drawn through the same camera at
-     PARALLAX (0.4) of it, so they move slower than the foreground and the frame reads as
-     depth instead of one flat card sliding. */
-  var PARALLAX = .5;
-  function cameraAt(cam, p, W_, H_) {
-    /* mostly linear: an eased camera crawls at both ends of every scene, which is exactly
-       where a settled build leaves the frame almost still. A third of the ease keeps the
-       move from starting and stopping abruptly while the travel stays steady throughout. */
-    var q = Math.max(0, Math.min(1, p)), e = q * (2 - q) * .35 + q * .65, amt = cam.amount, dx = 0, dy = 0, z = 1;
-    if (cam.move === "push") z = 1 + amt * e;
-    else if (cam.move === "pull") z = 1 + amt * (1 - e);
-    else if (cam.move === "driftLeft") { z = 1 + amt * .5; dx = W_ * .5 * amt * (e - .5); }
-    else if (cam.move === "driftRight") { z = 1 + amt * .5; dx = -W_ * .5 * amt * (e - .5); }
-    else if (cam.move === "driftUp") { z = 1 + amt * .5; dy = H_ * .5 * amt * (e - .5); }
-    else if (cam.move === "driftDown") { z = 1 + amt * .5; dy = -H_ * .5 * amt * (e - .5); }
-    else if (cam.move === "panLeft") { z = 1 + amt * .7; dx = W_ * .5 * amt * e; }
-    else if (cam.move === "panRight") { z = 1 + amt * .7; dx = -W_ * .5 * amt * e; }
-    else if (cam.move === "panUp") { z = 1 + amt * .7; dy = H_ * .5 * amt * e; }
-    else if (cam.move === "panDown") { z = 1 + amt * .7; dy = -H_ * .5 * amt * e; }
-    else { z = 1 + amt * .6; dy = H_ * .4 * amt * (e - .5); dx = W_ * .4 * amt * (e - .5); }   /* tilt */
-    return { z: z, dx: dx, dy: dy };
-  }
-  function camDepth(c, cx, cy, cam, k) {
-    var z = 1 + (cam.z - 1) * k;
-    c.translate(cx + cam.dx * k, cy + cam.dy * k); c.scale(z, z); c.translate(-cx, -cy);
-  }
 
   /* ---------------------------------------------------------------- drawing primitives */
   function rr(c, x, y, w, h, r) {
@@ -119,15 +66,7 @@
     if (mw) c.fillText(String(s), x, y, mw); else c.fillText(String(s), x, y);
   }
   /* Same legibility floor as the workspace player: nothing smaller than 16px on the 1280 x 720 frame. */
-  /* legibility floor: nothing drawn below 10 CSS px on a 390-wide canvas (33 logical at 390) */
-  function minFontSize(c) {
-    var w = 0;
-    try { if (c && c.canvas && c.canvas.getBoundingClientRect) w = c.canvas.getBoundingClientRect().width; } catch (e) {}
-    if (!w || w <= 0) return 16;
-    var cpl = w / W;
-    return Math.max(16, Math.ceil(10 / cpl));
-  }
-  function T(c, s, x, y, size, col, wt, al, mw) { var lo = minFontSize(c); var z = size < lo ? lo : (size < 18 ? 18 : size); rawText(c, s, x, y, z, col, wt, al, mw); }
+  function T(c, s, x, y, size, col, wt, al, mw) { var z = size < 16 ? 16 : (size < 18 ? 18 : size); rawText(c, s, x, y, z, col, wt, al, mw); }
   var wrapCache = new Map();
   function wrap(c, str, maxW, size, wt) {
     var key = size + "|" + wt + "|" + Math.round(maxW) + "|" + str;
@@ -170,22 +109,6 @@
     if (stroke) { c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); }
   }
   function cardBox(c, x, y, w, h, col, r) { box(c, x, y, w, h, hexA(P.panel, .95), col, r == null ? 18 : r); }
-
-  /* a value counting up: "£300" -> "£0 ... £300" over k (0..1), keeping the prefix, suffix
-     and any grouping so a counted figure reads exactly like the final one. Non-numeric
-     values are returned unchanged, so a label like "Low" or "Strong brand" never flickers. */
-  function countText(s, k) {
-    var str = String(s);
-    var m = str.match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
-    if (!m) return str;
-    var dec = (m[2].split(".")[1] || "").length;
-    var target = parseFloat(m[2].replace(/,/g, ""));
-    if (!isFinite(target)) return str;
-    var v = target * Math.max(0, Math.min(1, k));
-    var body = dec ? v.toFixed(dec) : String(Math.round(v));
-    if (m[2].indexOf(",") >= 0) body = body.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    return m[1] + body + m[3];
-  }
   function badge(c, x, y, r, col, label, size) {
     c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
     T(c, label, x, y + 1, size || 18, DARK, 900, "center");
@@ -241,236 +164,6 @@
   function pic(c, name, x, y, s, col) {
     var f = ICON[name] || ICON.bulbF;
     c.save(); c.translate(x, y); f(c, s, col); c.restore();
-  }
-  /* ---- callout icon cards: one flat vector icon per callout label, drawn on the card
-     (replaces the 2.5x magnified crop; the icon is drawn, not cropped) ---- */
-  function drawCalloutIcon(ctx, co, R, cw, ch) {
-    var label = co.label;
-    var cx = R.x + cw / 2, cy = R.y + ch / 2;
-    var u = Math.max(10, Math.min(cw, ch) * 0.42);
-    ctx.save();
-    ctx.translate(cx, cy);
-    function F(x, y, w, h, col) { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); }
-    function RR(x, y, w, h, r, col) { rr(ctx, x, y, w, h, r); ctx.fill(); }
-    function C(x, y, r, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); }
-    function L(x1, y1, x2, y2, col, w) { ctx.strokeStyle = col; ctx.lineWidth = w || 1; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
-    function T(s, x, y, size, col, wt) { ctx.fillStyle = col; setFont(ctx, size, wt); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y); }
-    function icOpenAtSix(ctx, u) {
-      F(-0.85 * u, -0.5 * u, 1.7 * u, 0.55 * u, hexA(P.accent, .95));
-      L(-0.95 * u, -0.5 * u, 0, -1.0 * u, hexA(P.accent, .95));
-      L(0.95 * u, -0.5 * u, 0, -1.0 * u, hexA(P.accent, .95));
-      T("OPEN", 0, 0.35 * u, Math.max(0.3 * u, 12), P.ink, 700);
-    }
-    function icAlreadyStocked(ctx, u) {
-      F(-1.2 * u, -0.2 * u, 2.4 * u, 0.14 * u, hexA(P.warn, .95));
-      L(-1.0 * u, -0.2 * u, -1.0 * u, 0.3 * u, hexA(P.warn, .95));
-      L(1.0 * u, -0.2 * u, 1.0 * u, 0.3 * u, hexA(P.warn, .95));
-      C(-0.75 * u, 0.15 * u, 0.2 * u, hexA(P.good, .95));
-      C(-0.25 * u, 0.15 * u, 0.2 * u, hexA(P.good, .95));
-      C(0.25 * u, 0.15 * u, 0.2 * u, hexA(P.good, .95));
-      C(0.75 * u, 0.15 * u, 0.2 * u, hexA(P.good, .95));
-    }
-    function icThreeSacks(ctx, u) {
-      for (var i = 0; i < 3; i++) {
-        var x = (i - 1) * 0.9 * u;
-        F(x - 0.3 * u, -1.1 * u, 0.6 * u, 1.1 * u, hexA(P.accent, .95));
-        F(x - 0.3 * u, -1.1 * u, 0.6 * u, 0.2 * u, hexA(P.good, .95));
-      }
-    }
-    function icNearlyEmpty(ctx, u) {
-      F(-0.3 * u, -1.1 * u, 0.6 * u, 1.1 * u, hexA(P.accent, .95));
-      F(-0.3 * u, -0.95 * u, 0.6 * u, 0.2 * u, hexA(P.good, .95));
-    }
-    function icOneSlot(ctx, u) {
-      F(-0.9 * u, -0.35 * u, 1.8 * u, 0.7 * u, hexA(P.accent, .95));
-      L(-0.9 * u, -0.1 * u, 0.9 * u, -0.1 * u, P.ink, 1.5 * u / 60);
-      F(-0.2 * u, 0.15 * u, 0.4 * u, 0.12 * u, P.ink);
-    }
-    function icTwoOrders(ctx, u) {
-      F(-0.95 * u, -0.5 * u, 0.8 * u, 1.0 * u, hexA(P.accent, .95));
-      F(0.15 * u, -0.5 * u, 0.8 * u, 1.0 * u, hexA(P.good, .95));
-      L(-0.5 * u, -0.2 * u, -0.1 * u, -0.2 * u, P.ink);
-      L(0.35 * u, -0.2 * u, 0.8 * u, -0.2 * u, P.ink);
-      L(-0.5 * u, 0.2 * u, -0.1 * u, 0.2 * u, P.ink);
-      L(0.35 * u, 0.2 * u, 0.8 * u, 0.2 * u, P.ink);
-    }
-    function icLand(ctx, u) {
-      F(-0.6 * u, -0.6 * u, 0.6 * u, 1.2 * u, hexA(P.warn, .95));
-      L(-0.5 * u, -0.6 * u, -0.5 * u, -0.1 * u, hexA(P.warn, .95));
-      L(0.5 * u, -0.6 * u, 0.5 * u, -0.1 * u, hexA(P.warn, .95));
-      L(0.5 * u, -0.55 * u, 0.5 * u, 0.3 * u, hexA(P.good, .95));
-      C(0.5 * u, -0.4 * u, 0.12 * u, hexA(P.good, .95));
-      C(0.5 * u, -0.2 * u, 0.12 * u, hexA(P.good, .95));
-    }
-    function icLabour(ctx, u) {
-      C(0, -0.75 * u, 0.24 * u, hexA(P.accent, .95));
-      RR(-0.34 * u, -0.35 * u, 0.68 * u, 0.7 * u, 0.2 * u, hexA(P.accent, .95));
-      L(-0.4 * u, -0.3 * u, -0.6 * u, 0.1 * u, hexA(P.accent, .95));
-      L(0.4 * u, -0.3 * u, 0.6 * u, 0.1 * u, hexA(P.accent, .95));
-      L(-0.22 * u, 0.0 * u, -0.22 * u, 0.45 * u, hexA(P.accent, .95));
-      L(0.22 * u, 0.0 * u, 0.22 * u, 0.45 * u, hexA(P.accent, .95));
-    }
-    function icCapital(ctx, u) {
-      F(-0.9 * u, -0.3 * u, 1.8 * u, 0.6 * u, hexA(P.accent, .95));
-      C(0, -0.7 * u, 0.28 * u, hexA(P.good, .95));
-      L(0, -0.7 * u, 0, -0.55 * u, P.ink);
-      L(-0.9 * u, -0.3 * u, -0.9 * u, 0.05 * u, hexA(P.accent, .95));
-      L(0.9 * u, -0.3 * u, 0.9 * u, 0.05 * u, hexA(P.accent, .95));
-    }
-    function icEnterprise(ctx, u) {
-      F(-0.9 * u, -0.7 * u, 1.8 * u, 1.4 * u, hexA(P.accent, .95));
-      L(-0.6 * u, -0.5 * u, -0.6 * u, 0.5 * u, P.ink);
-      L(0, -0.5 * u, 0, 0.5 * u, P.ink);
-      L(0.6 * u, -0.5 * u, 0.6 * u, 0.5 * u, P.ink);
-      C(-0.6 * u, 0.1 * u, 0.15 * u, hexA(P.good, .95));
-      C(0, 0.1 * u, 0.15 * u, hexA(P.warn, .95));
-      C(0.6 * u, 0.1 * u, 0.15 * u, hexA(P.bad, .95));
-    }
-    function icCombined(ctx, u) {
-      F(-1.0 * u, -0.5 * u, 0.5 * u, 1.0 * u, hexA(P.warn, .95));
-      F(-0.5 * u, -0.4 * u, 0.5 * u, 0.8 * u, hexA(P.accent, .95));
-      F(0, -0.6 * u, 0.5 * u, 0.6 * u, hexA(P.good, .95));
-      F(0.5 * u, -0.3 * u, 0.5 * u, 1.2 * u, hexA(P.bad, .95));
-      F(0.7 * u, -0.3 * u, 0.3 * u, 0.6 * u, hexA(P.warn, .95));
-      L(0.7 * u, -0.3 * u, 1.0 * u, 0, hexA(P.warn, .95));
-      L(0.7 * u, 0.0 * u, 1.0 * u, 0, hexA(P.warn, .95));
-      L(0.7 * u, -0.3 * u, 0.7 * u, 0, hexA(P.warn, .95));
-      L(0.7 * u, -0.15 * u, 1.0 * u, 0.15 * u, hexA(P.warn, .95));
-    }
-    function icOutput(ctx, u) {
-      F(-1.1 * u, -0.15 * u, 2.2 * u, 0.3 * u, hexA(P.warn, .95));
-      C(-0.7 * u, 0.1 * u, 0.25 * u, hexA(P.good, .95));
-      C(0, 0.1 * u, 0.25 * u, hexA(P.good, .95));
-      C(0.7 * u, 0.1 * u, 0.25 * u, hexA(P.good, .95));
-    }
-    function icSellingPrice(ctx, u) {
-      F(-0.7 * u, -0.6 * u, 1.4 * u, 1.2 * u, hexA(P.accent, .95));
-      C(-0.4 * u, -0.8 * u, 0.25 * u, P.ink);
-      T("£", 0, 0.1 * u, Math.max(0.4 * u, 12), P.ink, 700);
-    }
-    function icBoughtIn(ctx, u) {
-      F(-0.9 * u, -0.6 * u, 1.8 * u, 1.2 * u, hexA(P.accent, .95));
-      L(-0.6 * u, -0.3 * u, -0.6 * u, 0.4 * u, P.ink);
-      L(0, -0.3 * u, 0, 0.4 * u, P.ink);
-      L(0.6 * u, -0.3 * u, 0.6 * u, 0.4 * u, P.ink);
-    }
-    function icBrand(ctx, u) {
-      F(-0.85 * u, -0.5 * u, 1.7 * u, 0.55 * u, hexA(P.accent, .95));
-      L(-0.95 * u, -0.5 * u, 0, -1.0 * u, hexA(P.accent, .95));
-      L(0.95 * u, -0.5 * u, 0, -1.0 * u, hexA(P.accent, .95));
-      T("Fern & Flour", 0, 0.35 * u, Math.max(0.22 * u, 12), P.ink, 700);
-    }
-    function icQuality(ctx, u) {
-      C(0, 0, 0.9 * u, hexA(P.muted, .95));
-      C(0, 0, 0.6 * u, hexA(P.accent, .95));
-      C(0, 0, 0.3 * u, hexA(P.good, .95));
-      L(-0.2 * u, 0, 0.2 * u, 0, P.ink);
-      L(0, -0.2 * u, 0, 0.2 * u, P.ink);
-      L(-0.2 * u, 0, 0, 0.2 * u, P.ink);
-      L(0.2 * u, 0, 0, -0.2 * u, P.ink);
-    }
-    function icPackaging(ctx, u) {
-      F(-0.9 * u, -0.5 * u, 1.8 * u, 1.0 * u, hexA(P.accent, .95));
-      L(-0.9 * u, -0.1 * u, 0.9 * u, 0.9 * u, P.ink, 0.08 * u);
-      L(-0.9 * u, 0.1 * u, 0.9 * u, -0.9 * u, P.ink, 0.08 * u);
-    }
-    function icAddedValue(ctx, u) {
-      F(-0.5 * u, -0.1 * u, 0.4 * u, 0.4 * u, hexA(P.accent, .95));
-      F(0.1 * u, -0.9 * u, 0.4 * u, 1.2 * u, hexA(P.good, .95));
-      L(-0.1 * u, -0.5 * u, -0.1 * u, 0.5 * u, hexA(P.muted, .95));
-    }
-    function icWages(ctx, u) {
-      C(-0.9 * u, 0, 0.22 * u, hexA(P.warn, .95));
-      C(-0.3 * u, 0, 0.22 * u, hexA(P.bad, .95));
-      C(0.3 * u, 0, 0.22 * u, hexA(P.good, .95));
-    }
-    function icQueue(ctx, u) {
-      for (var i = 0; i < 3; i++) {
-        var x = -0.8 * u + i * 0.6 * u;
-        C(x, -0.6 * u, 0.16 * u, hexA(P.accent, .95));
-        F(x - 0.12 * u, -0.4 * u, 0.24 * u, 0.6 * u, hexA(P.accent, .95));
-      }
-    }
-    function icCashIn(ctx, u) {
-      F(-0.9 * u, -0.2 * u, 0.8 * u, 1.2 * u, hexA(P.accent, .95));
-      L(-0.7 * u, -0.2 * u, -0.7 * u, 0.1 * u, P.ink);
-      F(-0.6 * u, -0.9 * u, 0.3 * u, 0.2 * u, hexA(P.good, .95));
-      F(-0.2 * u, -0.9 * u, 0.3 * u, 0.2 * u, hexA(P.warn, .95));
-      F(0.2 * u, -0.9 * u, 0.3 * u, 0.2 * u, hexA(P.bad, .95));
-      L(-0.6 * u, -0.8 * u, -0.6 * u, -0.2 * u, hexA(P.good, .95));
-      L(-0.2 * u, -0.8 * u, -0.2 * u, -0.2 * u, hexA(P.warn, .95));
-      L(0.2 * u, -0.8 * u, 0.2 * u, -0.2 * u, hexA(P.bad, .95));
-    }
-    switch (label) {
-      case "Open at six": icOpenAtSix(ctx, u); break;
-      case "Already stocked": icAlreadyStocked(ctx, u); break;
-      case "Three sacks left": icThreeSacks(ctx, u); break;
-      case "Nearly empty": icNearlyEmpty(ctx, u); break;
-      case "One slot": icOneSlot(ctx, u); break;
-      case "Two orders": icTwoOrders(ctx, u); break;
-      case "Land": icLand(ctx, u); break;
-      case "Labour": icLabour(ctx, u); break;
-      case "Capital": icCapital(ctx, u); break;
-      case "Enterprise": icEnterprise(ctx, u); break;
-      case "Combined": icCombined(ctx, u); break;
-      case "Output": icOutput(ctx, u); break;
-      case "Selling price": icSellingPrice(ctx, u); break;
-      case "Bought in": icBoughtIn(ctx, u); break;
-      case "Brand": icBrand(ctx, u); break;
-      case "Quality": icQuality(ctx, u); break;
-      case "Packaging": icPackaging(ctx, u); break;
-      case "Added value": icAddedValue(ctx, u); break;
-      case "Wages, rent, energy": icWages(ctx, u); break;
-      case "Queue": icQueue(ctx, u); break;
-      case "Cash in": icCashIn(ctx, u); break;
-      default: break;
-    }
-    ctx.restore();
-  }
-  /* ---- objects ----
-     A scene entry in a video's visual file may name the concrete things its voice talks
-     about: [{ "icon": "field", "label": "Land", "at": .12, "sub": "wheat fields" }]. Each is
-     drawn at once as the object itself (the player's own icon set, same palette and shapes),
-     in the content area, with its label on it and no connector line. `at` is the moment the
-     voice names it, as a fraction of the scene; a list without `at` spreads across the
-     scene in order. A scene with objects does not also draw the abstract spec, so nothing
-     points at empty space. */
-  function objectList(ov) {
-    var raw = ov && Array.isArray(ov.objects) ? ov.objects : [], out = [];
-    for (var i = 0; i < raw.length && out.length < 6; i++) {
-      var o = raw[i];
-      if (!o || typeof o.icon !== "string") continue;
-      var at = Number(o.at);
-      out.push({ icon: o.icon, label: String(o.label || ""), sub: String(o.sub || ""), c: o.c || CYCLE5[i % 5], at: isFinite(at) ? Math.max(0, Math.min(.95, at)) : null });
-    }
-    var timed = out.filter(function (o) { return o.at != null; }).length;
-    if (!timed) out.forEach(function (o, k) { o.at = out.length > 1 ? .08 + .78 * k / (out.length - 1) : .1; });
-    else out.forEach(function (o, k) { if (o.at == null) o.at = .08 + .8 * k / Math.max(1, out.length - 1); });
-    return out;
-  }
-  /* draws the objects of a scene, each arriving at its `at` with the 250 ms scale-in, one
-     across the top of the content area and the rest in a row below, sized to the region */
-  function drawObjects(c, list, p, R) {
-    if (!list.length) return;
-    var cols = list.length <= 3 ? list.length : Math.ceil(list.length / 2);
-    var rows = Math.ceil(list.length / cols);
-    var cellW = R.w / cols, cellH = Math.min(R.h / Math.max(1, rows), 240);
-    list.forEach(function (o, k) {
-      var a = ease((p - o.at) / .12);
-      if (a <= 0) return;
-      var cc = k % cols, rw = Math.floor(k / cols);
-      var cx = R.x + cellW * (cc + .5), cy = R.y + cellH * (rw + .5) - 8;
-      var s = Math.min(cellW, cellH) * .2;
-      c.save();
-      c.globalAlpha = a;
-      c.translate(cx, cy); c.scale(.9 + .1 * a, .9 + .1 * a);
-      /* a soft disc behind the object, the same one the diagrams use behind their icons */
-      dot(c, 0, 0, s * 1.6, hexA(C(o.c), .12));
-      pic(c, o.icon, 0, 0, s, C(o.c));
-      if (o.label) T(c, o.label, 0, s * 2.0, 20, P.ink, 850, "center", cellW - 16);
-      if (o.sub) T(c, o.sub, 0, s * 2.0 + 24, 16, P.muted, 650, "center", cellW - 16);
-      c.restore();
-    });
   }
   /* label -> concept picture (the same rules as the workspace player) */
   var AUTO_ICON = [
@@ -1078,7 +771,7 @@
   function dSmart(c, R, p, o) {
     var n = o.items.length, gap = 24, w = (R.w - gap * (n - 1)) / n, h = R.h - 40;
     o.items.forEach(function (it, i) {
-      var x = R.x + i * (w + gap), y = R.y + 20, t = staggered(p, i, n), col = C(["accent", "good", "warn", "accent2"][i % 4]);
+      var x = R.x + i * (w + gap), y = R.y + 20, t = stage(p, i, n), col = C(["accent", "good", "warn", "accent2"][i % 4]);
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 20);
         cardBox(c, x, y, w, h, col, 24);
@@ -1095,7 +788,7 @@
       T(c, title, R.x + 10, y - 60, 22, col, 900, "left");
       var n = 4, w = 160, gap = (R.w - 20 - w * n) / (n - 1);
       ["Design", "Make", "Assemble", "Final product"].forEach(function (s, i) {
-        var x = R.x + 10 + i * (w + gap), t = staggered(p, i, n);
+        var x = R.x + 10 + i * (w + gap), t = stage(p, i, n);
         fade(c, t, function () {
           cardBox(c, x, y - 36, w, 72, col, 16); T(c, s, x + w / 2, y, 20, P.ink, 800, "center", w - 12);
           if (i < n - 1) arrow(c, x + w + 6, y, x + w + gap - 6, y, hexA(P.ink, .6), 3);
@@ -1156,7 +849,7 @@
     var w = Math.min(300, (R.w - gap * (per - 1)) / per), h = rows === 2 ? (R.h - 40) / 2 - 10 : Math.min(R.h - 40, 340);
     items.forEach(function (it, i) {
       var r = Math.floor(i / per), cc = i % per, rowN = Math.min(per, n - r * per), totalW = rowN * w + (rowN - 1) * gap;
-      var x = R.x + (R.w - totalW) / 2 + cc * (w + gap), y = R.y + (rows === 2 ? r * (h + 20) : (R.h - h) / 2 - 10), t = staggered(p, i, n), col = C(CYCLE5[i % 5]);
+      var x = R.x + (R.w - totalW) / 2 + cc * (w + gap), y = R.y + (rows === 2 ? r * (h + 20) : (R.h - h) / 2 - 10), t = stage(p, i, n), col = C(CYCLE5[i % 5]);
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 14);
         cardBox(c, x, y, w, h, col, 22);
@@ -1178,7 +871,7 @@
     var w = (R.w - gap * (cols - 1)) / cols, h = (R.h - 20 - gap * (rows - 1)) / rows, oy = 0;
     if (rows === 1 && h > 320) { oy = (h - 320) / 2; h = 320; }
     items.forEach(function (it, i) {
-      var cc = i % cols, r = Math.floor(i / cols), x = R.x + cc * (w + gap), y = R.y + 10 + oy + r * (h + gap), t = staggered(p, i, n), col = C(["accent", "warn", "good", "accent2"][i % 4]);
+      var cc = i % cols, r = Math.floor(i / cols), x = R.x + cc * (w + gap), y = R.y + 10 + oy + r * (h + gap), t = stage(p, i, n), col = C(["accent", "warn", "good", "accent2"][i % 4]);
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 14);
         cardBox(c, x, y, w, h, col, 22);
@@ -1237,7 +930,7 @@
     pic(c, "quest", cx, cy, 70, DARK); T(c, "RECAP", cx, cy + 162, 22, C("accent"), 900, "center");
     var x0 = R.x + 370, w = R.w - 370, h = Math.min(130, (R.h - 30 - 18 * (n - 1)) / n), top = R.y + (R.h - (h * n + 18 * (n - 1))) / 2;
     o.labels.forEach(function (l, i) {
-      var y = top + i * (h + 18), a = staggered(p, i, n), col = C(["accent", "good", "warn", "accent2"][i % 4]);
+      var y = top + i * (h + 18), a = stage(p, i, n), col = C(["accent", "good", "warn", "accent2"][i % 4]);
       fade(c, a, function () {
         c.save(); c.translate((1 - a) * 30, 0);
         cardBox(c, x0, y, w, h, col, 18);
@@ -1335,10 +1028,8 @@
       c.fillStyle = hexA(P.ink, .1); rr(c, x0, cy - bh / 2, x1 - x0, bh, bh / 2); c.fill();
       if (bw > 2) { c.fillStyle = barFill(c, x0, cy - bh / 2, bw, bh, col); rr(c, x0, cy - bh / 2, bw, bh, bh / 2); c.fill(); }
       if (d.hl && bw > 2) { c.strokeStyle = P.ink; c.lineWidth = 2; rr(c, x0, cy - bh / 2, bw, bh, bh / 2); c.stroke(); }
-      /* the value counts up only while it is being revealed (its own row's cue) */
-      if (t > 0) fade(c, Math.min(1, t * 1.6), function () {
-        var shown = numFmt(val, o), txt = countText(shown, Math.min(1, t * 1.15));
-        T(c, txt, x1 + 14, cy, fitSize(c, shown, 84, 20, 16, 850), d.hl ? col : P.ink, 850, "left", 84);
+      if (t > .4) fade(c, (t - .4) / .6, function () {
+        T(c, numFmt(val, o), x1 + 14, cy, fitSize(c, numFmt(val, o), 84, 20, 16, 850), d.hl ? col : P.ink, 850, "left", 84);
       });
     });
     if (o.note) noteText(c, o.note, R.x + R.w / 2, R.y + R.h - 16, R.w - 20, P.warn);
@@ -1435,18 +1126,9 @@
       T(c, cl.h || "", cx, top + headH / 2, fitSize(c, cl.h || "", colW - 18, 18, 16, 850), col, 850, "center", colW - 18);
     });
     rows.forEach(function (r, i) {
-      var y = top + headH + i * rowH, t = staggered(p, i, nR);
+      var y = top + headH + i * rowH, t = stage(p, i, nR);
       if (i % 2 === 0) { c.fillStyle = hexA(P.ink, .035); c.fillRect(R.x, y, R.w, rowH); }
       line(c, R.x, y + rowH, R.x + R.w, y + rowH, hexA(P.ink, .1), 1);
-      /* while this row is the one arriving, a fill crosses it once and its values count
-         up; after that the row is settled and only the camera moves */
-      var live = t > 0 && t < 1;
-      if (live) {
-        c.fillStyle = hexA(P.accent, .09);
-        c.fillRect(R.x, y + 2, R.w * t, rowH - 4);
-        c.fillStyle = hexA(P.accent, .8);
-        c.fillRect(R.x + R.w * t - 2, y + 2, 4, rowH - 4);
-      }
       fade(c, t, function () {
         var lf = fitLines(c, r.l, firstW - 28, 2, 18, 16, 800);
         drawBlock(c, lf.lines, R.x + 18, y + rowH / 2, firstW - 34, lf.size, P.ink, 800, "left");
@@ -1459,8 +1141,7 @@
               rr(c, cx - colW / 2 + 8, y + 8, colW - 16, rowH - 16, 10); c.fill();
             });
           }
-          var shown = countText(obj.t || "", t);
-          var cf = fitLines(c, shown, colW - 26, 2, 17, 16, obj.hl ? 850 : 700);
+          var cf = fitLines(c, obj.t || "", colW - 26, 2, 17, 16, obj.hl ? 850 : 700);
           drawBlock(c, cf.lines, cx, y + rowH / 2, colW - 26, cf.size, col, obj.hl ? 850 : 700, "center");
         });
       });
@@ -1479,14 +1160,12 @@
     var top = R.y + 9 + Math.max(0, (R.h - 18 - noteH - (h * rows2 + gap * (rows2 - 1))) / 2);
     items.forEach(function (it, i) {
       var cc = i % cols, rw = Math.floor(i / cols), x = R.x + cc * (w + gap), y = top + rw * (h + gap);
-      var t = staggered(p, i, n), col = C(it.c || CYCLE5[i % 5]);
+      var t = stage(p, i, n), col = C(it.c || CYCLE5[i % 5]);
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 14);
         cardBox(c, x, y, w, h, col, 20);
-        /* the card's own number counts up with its reveal, while that figure is being
-           explained; nothing keeps moving after the count is done */
         var vs = fitSize(c, String(it.v), w - 48, 62, 28, 900);
-        T(c, countText(it.v, t), x + w / 2, y + h * .38, vs, col, 900, "center", w - 38);
+        T(c, String(it.v), x + w / 2, y + h * .38, vs, col, 900, "center", w - 38);
         lines(c, it.l, x + w / 2, y + h * .62, w - 44, 19, P.ink, 800, "center", 2);
         if (it.s) T(c, it.s, x + w / 2, y + h - 24, 16, P.muted, 650, "center", w - 36);
         if (it.delta) T(c, it.delta, x + w - 18, y + 20, 16, C(it.deltac || (it.c === "bad" ? "bad" : "good")), 850, "right", w / 2);
@@ -1512,7 +1191,7 @@
     var railY = R.y + 34 + off, cardY = railY + 44;
     line(c, R.x + 12, railY, R.x + R.w - 12, railY, hexA(P.ink, .2), 3);
     items.forEach(function (it, i) {
-      var cx = R.x + w / 2 + i * (w + gap), t = staggered(p, i, n), col = C(it.c || CYCLE5[i % 5]);
+      var cx = R.x + w / 2 + i * (w + gap), t = stage(p, i, n), col = C(it.c || CYCLE5[i % 5]);
       fade(c, t, function () {
         dot(c, cx, railY, 12, col);
         dot(c, cx, railY, 5, DARK);
@@ -1710,7 +1389,7 @@
     var tp = listTagPlan(c, items, wTot, LIST_TAG), tagW = tp.tagW;
     var plan = listPlan(c, items, wTot - tagW, rowH - 14 - tp.extra, 24);
     items.forEach(function (it, i) {
-      var y = R.y + 4 + i * (rowH + gap), cy = y + rowH / 2, t = staggered(p, i, n), on = i === active;
+      var y = R.y + 4 + i * (rowH + gap), cy = y + rowH / 2, t = stage(p, i, n), on = i === active;
       var col = C(it.c || CYCLE5[i % 5]);
       if (i < n - 1) line(c, R.x + 4, y + rowH + gap / 2, R.x + R.w - 6, y + rowH + gap / 2, hexA(P.ink, .1), 1);
       fade(c, t, function () {
@@ -1735,7 +1414,7 @@
     var plan = listPlan(c, items, wMin - tagW, rowH - 14 - tp.extra, 22);
     items.forEach(function (it, i) {
       var x = R.x + 6 + i * step, y = R.y + 5 + i * (rowH + gap), cy = y + rowH / 2;
-      var t = staggered(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
+      var t = stage(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
       var textX = x + 20, wTot = R.x + R.w - textX - 8;
       fade(c, t, function () {
         c.save(); c.translate((1 - t) * 12, 0);
@@ -1767,7 +1446,7 @@
     items.forEach(function (it, i) {
       var x = R.x + (i % 2) * (colW + 56), rw = Math.floor(i / 2);
       var y = R.y + 5 + rw * (rowH + gap), cy = y + rowH / 2;
-      var t = staggered(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
+      var t = stage(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 12);
         badge(c, x + 16, cy, 15, col, i + 1, 16);
@@ -1789,7 +1468,7 @@
     line(c, cx0, railY, cxN, railY, hexA(P.ink, .16), 3);
     line(c, cx0, railY, cx0 + (cxN - cx0) * Math.min(1, (active + .5) / n), railY, P.accent, 3);
     items.forEach(function (it, i) {
-      var cx = R.x + colW / 2 + i * (colW + gap), t = staggered(p, i, n), on = i === active;
+      var cx = R.x + colW / 2 + i * (colW + gap), t = stage(p, i, n), on = i === active;
       var col = C(it.c || CYCLE5[i % 5]);
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 12);
@@ -1810,7 +1489,7 @@
     var off = Math.max(0, (avail - (92 + plan.need)) / 2);
     var chipY = R.y + 36 + off, textTop = chipY + 34;
     items.forEach(function (it, i) {
-      var cx = R.x + colW / 2 + i * (colW + gap), t = staggered(p, i, n), on = i === active;
+      var cx = R.x + colW / 2 + i * (colW + gap), t = stage(p, i, n), on = i === active;
       var col = C(it.c || CYCLE5[i % 5]);
       if (i < n - 1) fade(c, t, function () {
         arrow(c, cx + 26, chipY, cx + colW / 2 + gap - 22, chipY, hexA(P.ink, .45), 3);
@@ -1837,7 +1516,7 @@
     var small = listPlan(c, items, wTot - tagW, rowH - 10 - tp.extra, 22);
     var big = listPlan(c, [items[active]], wTot - tagW, rowH - 10 - tp.extra, 28);
     items.forEach(function (it, i) {
-      var y = R.y + 4 + i * (rowH + gap), cy = y + rowH / 2, t = staggered(p, i, n), on = i === active;
+      var y = R.y + 4 + i * (rowH + gap), cy = y + rowH / 2, t = stage(p, i, n), on = i === active;
       var col = C(it.c || CYCLE5[i % 5]);
       fade(c, t, function () {
         var ns = on ? Math.max(26, Math.min(58, rowH * .5)) : 24;
@@ -2237,31 +1916,22 @@
     c.fillStyle = top; c.fillRect(0, 0, W, 126);
     return cv;
   }
-  /* Heading inside the canvas. Below 700 px wide (phones) the heading and kicker shrink so the
-     picture below them gets more of the stage height; the caption band outside is unchanged. */
-  var HEADER_H = 112, HEADER_H_SMALL = 84;
-  function compactHeader(cssW) { return cssW > 0 && cssW < 700; }
-  function drawHeader(c, video, scene, idx, p, local, stillOn, cssW) {
-    var compact = compactHeader(cssW);
-    var kickY = compact ? 20 : 30, titleY = compact ? 50 : 70, progY = compact ? 72 : 104;
-    var kickS = compact ? 12 : 15, titleS = compact ? 29 : 40;
-    var chipY = compact ? 9 : 16, chipH = compact ? 24 : 30, chipS = compact ? 11 : 15;
+  function drawHeader(c, video, scene, idx, p, local) {
     var reveal = REDUCED ? 1 : ease(local / .5);
     c.save(); c.globalAlpha = reveal; c.translate((1 - reveal) * -14, 0);
     var kick = ((video.chapter_code ? video.chapter_code + "  ·  " : "") + (video.chapter_title || "")).toUpperCase();
-    if ("letterSpacing" in c) c.letterSpacing = compact ? "1.2px" : "2px";
-    rawText(c, kick, 49, kickY, kickS, "#f3d77a", 600, "left", 900);
+    if ("letterSpacing" in c) c.letterSpacing = "2px";
+    rawText(c, kick, 49, 30, 15, "#f3d77a", 600, "left", 900);
     if ("letterSpacing" in c) c.letterSpacing = "0px";
-    rawText(c, scene.on_screen_title || video.video_title, 47, titleY, titleS, P.ink, 500, "left", W - 300);
+    rawText(c, scene.on_screen_title || video.video_title, 47, 70, 40, P.ink, 500, "left", W - 300);
     c.restore();
     var label = "Scene " + (idx + 1) + " of " + video.scenes.length;
-    setFont(c, chipS, 600); var lw = c.measureText(label).width + (compact ? 24 : 30);
-    box(c, W - 49 - lw, chipY, lw, chipH, stillOn ? "rgba(8,22,17,.5)" : "rgba(246,241,223,.08)", stillOn ? "rgba(246,241,223,.28)" : "rgba(246,241,223,.16)", chipH / 2, true);
-    rawText(c, label, W - 49 - lw / 2, chipY + chipH / 2 + 1, chipS, P.muted, 600, "center");
-    if (stillOn) { c.fillStyle = "rgba(8,22,17,.42)"; rr(c, 49, progY, W - 98, 4, 2); c.fill(); }
-    c.fillStyle = stillOn ? "rgba(246,241,223,.34)" : "rgba(246,241,223,.12)"; rr(c, 49, progY, W - 98, 4, 2); c.fill();
+    setFont(c, 15, 600); var lw = c.measureText(label).width + 30;
+    box(c, W - 49 - lw, 16, lw, 30, "rgba(246,241,223,.08)", "rgba(246,241,223,.16)", 15, true);
+    rawText(c, label, W - 49 - lw / 2, 32, 15, P.muted, 600, "center");
+    c.fillStyle = "rgba(246,241,223,.12)"; rr(c, 49, 104, W - 98, 4, 2); c.fill();
     var g = c.createLinearGradient(49, 0, W - 49, 0); g.addColorStop(0, P.accent); g.addColorStop(1, "#e4eeb2");
-    c.fillStyle = g; rr(c, 49, progY, Math.max(4, (W - 98) * p), 4, 2); c.fill();
+    c.fillStyle = g; rr(c, 49, 104, Math.max(4, (W - 98) * p), 4, 2); c.fill();
   }
   function drawEndCard(c, video, bg, elapsed) {
     c.drawImage(bg, 0, 0, W, H);
@@ -2317,64 +1987,6 @@
       if (!ok) { VIS_MISS[id] = 1; return null; }
       VIS_CACHE[id] = v; return v;
     }, function () { VIS_MISS[id] = 1; return null; });
-  }
-  /* ---------- per-scene background stills ----------
-     A scene entry in a video's visual file may name a still ("still": "scene-01.jpg"). It is drawn
-     behind the scene content with a 45% dark scrim over it, fades in over 400 ms at the scene start
-     and holds to the scene end. A missing, invalid or not-yet-loaded still draws nothing, so the
-     video never waits on an image and videos without stills render exactly as before. */
-  var STILL_IMG = {};
-  function stillName(ov) {
-    var n = ov && typeof ov.still === "string" ? ov.still : "";
-    return /^[A-Za-z0-9_.-]+\.jpg$/.test(n) ? n : "";
-  }
-  function stillUrl(root, id, name) {
-    return root + "data/video-visuals/" + encodeURIComponent(id) + "/" + encodeURIComponent(name);
-  }
-  function stillImage(url) {
-    var img = STILL_IMG[url];
-    if (!img) {
-      img = new Image();
-      img.decoding = "async";
-      img.src = url;
-      STILL_IMG[url] = img;
-    }
-    return img;
-  }
-  function preloadStills(root, id, vis) {
-    var sc = vis && vis.scenes;
-    if (!sc) return;
-    for (var k in sc) {
-      var n = stillName(sc[k]);
-      if (n) stillImage(stillUrl(root, id, n));
-    }
-  }
-  /* ---------- per-scene callouts ----------
-     A scene entry in a video's visual file may list short callouts that point at objects in the still:
-     [{ "label": "Open at six", "x": 0.68, "y": 0.215, "side": "right", "cue": 0 }]. x and y are fractions
-     of the image (0..1); side is the outer third the card sits in (left or right); cue is the zero-based
-     caption line of the scene the callout belongs to. The card appears with that caption line: a 250 ms
-     scale from 0.9 to 1, then a 200 ms fade when the line changes. The card is a small drawn
-     icon card (flat vector art for the label, ~120 CSS px at 1440, scaled down on phone) with a hairline
-     border, a soft shadow, the label underneath in the
-     site font, and a thin leader line from the card to the anchor dot. Nothing is baked into the image.
-     A label has one to four words; a scene shows up to four cards. Cards sit in the outer thirds of the
-     frame, inside the 4% inset and below the heading, so they never cover the caption band or the
-     progress bar (both sit outside the canvas). */
-  function calloutList(ov) {
-    var raw = ov && Array.isArray(ov.callouts) ? ov.callouts : [], out = [], i;
-    for (i = 0; i < raw.length && out.length < 4; i++) {
-      var co = raw[i];
-      if (!co || typeof co.label !== "string") continue;
-      var label = co.label.replace(/\s+/g, " ").trim().split(" ").slice(0, 4).join(" ");
-      var x = Number(co.x), y = Number(co.y), cue = Math.floor(Number(co.cue));
-      if (!label || !isFinite(x) || !isFinite(y)) continue;
-      x = Math.max(0, Math.min(1, x)); y = Math.max(0, Math.min(1, y));
-      if (!isFinite(cue) || cue < 0) cue = 0;
-      var side = (co.side === "right" || (co.side !== "left" && x >= .5)) ? "right" : "left";
-      out.push({ label: label, x: x, y: y, side: side, cue: cue });
-    }
-    return out;
   }
   var CAN_OPUS = false;
   try { CAN_OPUS = !!document.createElement("audio").canPlayType('audio/webm; codecs="opus"'); } catch (e) {}
@@ -2481,27 +2093,11 @@
     try { aud.preservesPitch = true; } catch (e) {}
 
     var self = { pause: function () { pause(); }, el: el };
-    /* test hook: render the scene at an exact moment (t = seconds from the video start)
-       into the canvas, without playing, so the motion check can sample frames at any
-       spacing. Read-only for the video: it sets the clock, draws, and returns. */
-    el.bizRenderAt = function (t) {
-      if (!video || !pxW) return null;
-      var at = locate(Math.max(0, Math.min(total - .01, t)));
-      if (at.i !== idx || !sents.length) setScene(at.i, -1e9);
-      idx = at.i; local = at.local; started = true; playing = false;
-      fitCanvas(); draw(performance.now());
-      return { scene: idx + 1, local: +local.toFixed(2), progress: +(local / L[idx]).toFixed(3) };
-    };
     /* read-only snapshot for debugging: document.querySelector(".bv").bizVideoState() */
     el.bizVideoState = function () {
       return { video: video && video.video_id, scene: idx + 1, local: +local.toFixed(2), sceneLength: L[idx] && +L[idx].toFixed(2), position: video ? +pos().toFixed(2) : 0, total: +total.toFixed(2),
         playing: playing, ended: ended, voice: voiceOn, speed: speed, narration: narr.mode + ":" + narr.state, audioTime: +aud.currentTime.toFixed(2), audioPaused: aud.paused, caption: capText,
-        layout: (LAYOUTS && LAYOUTS[idx]) || "",
-        still: stillName(VIS && VIS.scenes ? VIS.scenes[String(idx)] : null),
-        callouts: calloutList(VIS && VIS.scenes ? VIS.scenes[String(idx)] : null).map(function (co) { return co.label; }),
-        captionLine: ended ? -1 : captionIdx(),
-        activeCallouts: ended ? [] : calloutList(VIS && VIS.scenes ? VIS.scenes[String(idx)] : null).filter(function (co) { return co.cue === captionIdx(); }).map(function (co) { return co.label; }),
-        cards: lastCards.slice() };
+        layout: (LAYOUTS && LAYOUTS[idx]) || "" };
     };
     /* Resume / playlist state. `currentId` changes when Next/Previous swaps the video in place, so the
        cleanup returned to the caller stays valid (we never re-mount a second player). */
@@ -2509,11 +2105,10 @@
     var dead = false, video = null, audioIndex = null, bg = null, scenes = [], sents = [], weights = [];
     var VIS = null;   /* this video's own visual file, when it has one */
     var idx = 0, local = 0, playing = false, ended = false, endStart = 0, visible = true, scrubbing = false;
-    var L = [], O = [], total = 0, measured = {}, clipBad = {}, blobs = {}, fadeAt = 0, stillAt = -1e9;
+    var L = [], O = [], total = 0, measured = {}, clipBad = {}, blobs = {}, fadeAt = 0;
     var raf = 0, lastTick = 0, lastFrame = 0, capText = null, quizShown = false, started = false, seenOnScreen = false, playStart = 0;
     var narr = { token: 0, idx: -1, mode: "none", state: "idle", sent: 0, waitStart: 0, src: "", guard: 0 };
     var pxW = 0, pxH = 0, cssW = 0, cssH = 0;
-    var cardAnim = [], cardAnimScene = -1, lastCards = [];   /* per-callout cue state and the last drawn card rects */
     var LAYOUTS = null, layoutSig = "";   /* per-scene numbered-list treatment, built once per video */
     var voiceOn = prefs.voice, ccOn = prefs.cc, speed = prefs.speed, ccAllowed = true;
 
@@ -2674,9 +2269,8 @@
     }
 
     /* ---------- captions ---------- */
-    function setScene(i, t) {
+    function setScene(i) {
       idx = i;
-      stillAt = t == null ? -1e9 : t;   /* instant when loading or seeking, 400 ms fade at a scene cut */
       sents = sentences(scenes[i].voiceover_script);
       weights = sents.map(function (s) { return Math.max(1, wordCount(s)); });
     }
@@ -2705,233 +2299,18 @@
       if (pw !== pxW || ph !== pxH) { pxW = canvas.width = snap.width = pw; pxH = canvas.height = snap.height = ph; return true; }
       return false;
     }
-    /* ---------- camera ----------
-       Every scene gets a continuous camera move across its whole duration, so no scene
-       is ever a still picture: a slow push in, a slow pull out, a drift along one axis
-       or a slow pan. The move for a scene is its own "camera" in data/video-visuals/<ID>.json
-       ({"move":"push","amount":.06}) or, when the file does not name one, is picked from the
-       scene's content: one of the moves below, rotated by a stable hash of the video id and
-       the scene number, so no two scenes of a video share a move (CAMERA_ROTATE). The old
-       "pushIn" entry is read as a push of that amount, so older files mean what they did.
-       The math lives at module scope (cameraFor) so the motion check reads the same code. */
-    function drawStill(now) {
-      var ov = VIS && VIS.scenes ? VIS.scenes[String(idx)] : null;
-      var name = stillName(ov);
-      if (!name) return;
-      var img = stillImage(stillUrl(root, currentId, name));
-      if (!img.complete || !img.naturalWidth) return;
-      var a = REDUCED ? 1 : ease((now - stillAt) / 400);
-      if (a <= 0) return;
-      /* cover-fit: fills the frame without stretching if the aspect differs */
-      var s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
-      var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-      /* the camera: one transform tweened from the scene's first frame to its last */
-      var cam = cameraFor(ov, idx, video ? video.video_id : currentId);
-      var pp = (started || playing) ? Math.max(0, Math.min(1, local / L[idx])) : 0;
-      var at = cameraAt(cam, pp, W, H);
-      if (REDUCED) at = { z: 1, dx: 0, dy: 0 };
-      ctx.save();
-      ctx.globalAlpha = a;
-      camDepth(ctx, W / 2, H * .5, at, 1);
-      ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
-      ctx.restore();
-      /* Light scrim: 22% across the whole frame, a soft bottom fade behind the caption band and a
-         small soft gradient behind the scene heading, so text keeps its contrast without dimming
-         the whole picture. Drawn in the background layer's depth so it shares its parallax. */
-      ctx.save();
-      if (!REDUCED) camDepth(ctx, W / 2, H * .5, at, PARALLAX);
-      ctx.globalAlpha = a * .22; ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, W, H);
-      ctx.globalAlpha = a;
-      var bot = ctx.createLinearGradient(0, H - 190, 0, H);
-      bot.addColorStop(0, "rgba(8,22,17,0)"); bot.addColorStop(.55, "rgba(8,22,17,.36)"); bot.addColorStop(1, "rgba(8,22,17,.7)");
-      ctx.fillStyle = bot; ctx.fillRect(0, H - 190, W, 190);
-      ctx.save();
-      ctx.translate(330, 50); ctx.scale(1, .26);
-      var hd = ctx.createRadialGradient(0, 0, 0, 0, 0, 520);
-      hd.addColorStop(0, "rgba(8,22,17,.8)"); hd.addColorStop(.55, "rgba(8,22,17,.42)"); hd.addColorStop(1, "rgba(8,22,17,0)");
-      ctx.fillStyle = hd; ctx.fillRect(-560, -560, 1120, 1120);
-      ctx.restore();
-      ctx.restore();
-    }
-    function coversPoint(x, y, w, h, px, py, pad) {
-      return px > x - pad && px < x + w + pad && py > y - pad && py < y + h + pad;
-    }
-    function drawCallouts(now) {
-      lastCards = [];
-      var ov = VIS && VIS.scenes ? VIS.scenes[String(idx)] : null;
-      var list = calloutList(ov);
-      if (!list.length) return;
-      var a = REDUCED ? 1 : ease((now - stillAt) / 400);
-      if (a <= 0) return;
-      if (cardAnimScene !== idx || cardAnim.length !== list.length) {
-        cardAnim = list.map(function () { return { on: false, start: 0, hideAt: 0 }; });
-        cardAnimScene = idx;
-      }
-      var line = captionIdx(), maxCue = -1, i;
-      for (i = 0; i < list.length; i++) maxCue = Math.max(maxCue, list[i].cue);
-      var instant = !playing || !started || REDUCED;
-      /* card geometry: 220x150 CSS px on a 1244 px stage (1440 viewport), 130x92 on 389 px (390 viewport) */
-      var cpl = cssW > 0 ? cssW / W : 1;
-      var t01 = Math.max(0, Math.min(1, (cssW - 389) / (1244 - 389)));
-      /* one small square icon card: ~120 CSS px at 1440, scaled down on phone */
-      var cardCss = Math.round(120 * (0.5 + 0.5 * t01));
-      var cw = cardCss / cpl, ch = cardCss / cpl;
-      var fsCss = cssW > 0 && cssW < 480 ? 11.5 : 11.5 + 5.5 * t01;
-      var fs = Math.round(fsCss / cpl);
-      var M = Math.ceil(W * .04), XMAX = W - M;
-      var headH = compactHeader(cssW) ? HEADER_H_SMALL : HEADER_H;
-      var YMIN = headH + 10, YMAX = Math.floor(H - H * .04) - 8;
-      var colPad = 12, thirdW = W / 3;
-      var labGap = Math.round(fs * .42), labH = Math.round(fs * 1.75), bh = ch + labGap + labH;
-      var dotR = Math.max(5.5, 4.5 / cpl * .8);
-      var px1 = 1 / cpl;   /* one CSS pixel in logical units */
-      /* 1. which cards are visible: matches the caption line (cue), 250 ms scale in, 200 ms fade out */
-      var vis = [], placed = [];
-      for (i = 0; i < list.length; i++) {
-        var co = list[i], st = cardAnim[i], on = line >= 0 && co.cue === line;
-        /* a callout whose cue is past the scene's last line would never be drawn: it
-           arrives with the last line instead, so nothing the file lists is silently lost */
-        if (line >= 0 && co.cue > maxCue) on = on || line === maxCue;
-        /* a card stays once it has appeared: a later line does not take the earlier points away */
-        if (on) st.seen = true;
-        var v = 0, sc = 1;
-        if (on || (st.seen && line >= 0)) {
-          if (!st.on || instant) { st.on = true; st.start = instant ? now - 1000 : now; }
-          st.hideAt = 0;
-          var k = instant ? 1 : ease((now - st.start) / 250);
-          v = k; sc = .9 + .1 * k;
-        } else {
-          if (st.on) { st.on = false; st.hideAt = instant ? now - 1000 : now + 400; }
-          if (st.hideAt && !instant && now - st.hideAt < 200) v = 1 - ease((now - st.hideAt) / 200);
-          else { st.hideAt = 0; v = 0; st.seen = false; }
-        }
-        vis.push({ co: co, v: v, sc: sc });
-      }
-      /* 2. placement: outer thirds only, below the heading and inside the 4% inset; prefer a slot
-            that does not cover the anchor, then the other outer third; never overlap another card */
-      function colX(left, co) {
-        var gapPx = 30 * px1, ax = co.x * W, x;
-        if (left) x = Math.min(thirdW - colPad - cw, ax - cw - gapPx);
-        else x = Math.max(2 * thirdW + colPad, ax + gapPx);
-        return Math.max(M, Math.min(XMAX - cw, x));
-      }
-      function tryPlace(co, left, placed) {
-        var ax = co.x * W, ay = co.y * H, x = colX(left, co);
-        var ys = [YMIN, YMAX - bh, Math.max(YMIN, Math.min(YMAX - bh, ay - ch / 2))];
-        var pad = dotR + 26 * px1, best = null;
-        for (var j = 0; j < ys.length; j++) {
-          var y = ys[j], clash = false;
-          for (var q = 0; q < placed.length; q++) {
-            var p = placed[q];
-            if (x < p.x + p.w + 8 && x + cw + 8 > p.x && y < p.y + p.h + 8 && y + bh + 8 > p.y) { clash = true; break; }
-          }
-          if (clash) continue;
-          if (!coversPoint(x, y, cw, bh, ax, ay, pad)) return { x: x, y: y };
-          if (!best) best = { x: x, y: y };
-        }
-        return best;
-      }
-      var live = [];
-      for (i = 0; i < vis.length; i++) if (vis[i].v > 0.001) live.push(vis[i]);
-      var padA = dotR + 26 * px1;
-      for (i = 0; i < live.length; i++) {
-        var co2 = live[i].co, pref = co2.side !== "right";
-        var p1 = tryPlace(co2, pref, placed);
-        if (p1 && coversPoint(p1.x, p1.y, cw, bh, co2.x * W, co2.y * H, padA)) {
-          var p2 = tryPlace(co2, !pref, placed);
-          if (p2 && !coversPoint(p2.x, p2.y, cw, bh, co2.x * W, co2.y * H, padA)) p1 = p2;
-        } else if (!p1) {
-          p1 = tryPlace(co2, !pref, placed);
-        }
-        if (!p1) continue;
-        placed.push({ x: p1.x, y: p1.y, w: cw, h: bh });
-        live[i].rect = p1;
-      }
-      /* 3. leaders and anchor dots first, so the cards sit above the line ends */
-      ctx.save();
-      for (i = 0; i < live.length; i++) {
-        var lc = live[i], rc = lc.rect;
-        if (!rc) continue;
-        var cxc = rc.x + cw / 2, cyc = rc.y + ch / 2, ax = lc.co.x * W, ay = lc.co.y * H;
-        lc.ax = ax; lc.ay = ay;
-        var dx = ax - cxc, dy = ay - cyc, tl = 1;
-        if (Math.abs(dx) > 1e-3) tl = Math.min(tl, (cw / 2) / Math.abs(dx));
-        if (Math.abs(dy) > 1e-3) tl = Math.min(tl, (ch / 2) / Math.abs(dy));
-        var sx0 = cxc + dx * tl, sy0 = cyc + dy * tl;
-        var dl = Math.sqrt(dx * dx + dy * dy) || 1;
-        var ex = ax - dx / dl * (dotR + 3 * px1), ey = ay - dy / dl * (dotR + 3 * px1);
-        ctx.globalAlpha = a * lc.v;
-        ctx.lineCap = "round";
-        ctx.strokeStyle = "rgba(11,28,22,.55)"; ctx.lineWidth = Math.max(2.4, 2.6 * px1);
-        ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(ex, ey); ctx.stroke();
-        ctx.strokeStyle = hexA(P.accent, .98); ctx.lineWidth = Math.max(1.2, 1.4 * px1);
-        ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(ex, ey); ctx.stroke();
-        dot(ctx, ax, ay, dotR * 2.2, hexA(P.accent, .22));
-        dot(ctx, ax, ay, dotR + Math.max(1.2, 1.6 * px1), "rgba(11,28,22,.85)");
-        dot(ctx, ax, ay, dotR, P.accent);
-      }
-      /* 4. cards: hairline border, soft shadow, drawn icon, label underneath */
-      ctx.globalAlpha = 1;
-      for (i = 0; i < live.length; i++) {
-        var L2 = live[i], R = L2.rect;
-        if (!R) continue;
-        var ca = a * L2.v;
-        if (ca <= 0.001) continue;
-        var ccx = R.x + cw / 2, ccy = R.y + ch / 2, rad = 14 * px1;
-        ctx.save();
-        ctx.globalAlpha = ca;
-        if (L2.sc !== 1) { ctx.translate(ccx, ccy); ctx.scale(L2.sc, L2.sc); ctx.translate(-ccx, -ccy); }
-        ctx.fillStyle = "rgba(8,20,15,.10)"; rr(ctx, R.x - 7 * px1, R.y + 9 * px1, cw + 14 * px1, ch + 10 * px1, rad + 7 * px1); ctx.fill();
-        ctx.fillStyle = "rgba(8,20,15,.16)"; rr(ctx, R.x - 2.5 * px1, R.y + 5 * px1, cw + 5 * px1, ch + 7 * px1, rad + 2.5 * px1); ctx.fill();
-        ctx.fillStyle = "#10251f"; rr(ctx, R.x, R.y, cw, ch, rad); ctx.fill();
-        /* the card shows a drawn icon for its label, not a piece of the still */
-        ctx.save();
-        rr(ctx, R.x, R.y, cw, ch, rad); ctx.clip();
-        drawCalloutIcon(ctx, L2.co, R, cw, ch);
-        ctx.restore();
-        ctx.strokeStyle = "rgba(11,28,22,.55)"; ctx.lineWidth = Math.max(1, 1.3 * px1);
-        rr(ctx, R.x, R.y, cw, ch, rad); ctx.stroke();
-        ctx.strokeStyle = "rgba(246,241,223,.42)"; ctx.lineWidth = Math.max(.8, .8 * px1);
-        rr(ctx, R.x + 1.2 * px1, R.y + 1.2 * px1, cw - 2.4 * px1, ch - 2.4 * px1, Math.max(1, rad - 1.2 * px1)); ctx.stroke();
-        setFont(ctx, Math.round(fs), 700);
-        var tw = Math.min(cw - 10 * px1, ctx.measureText(L2.co.label).width);
-        var lwid = Math.min(cw, Math.ceil(tw) + Math.round(fs * 1.05));
-        var lx = R.x + (cw - lwid) / 2, ly = R.y + ch + labGap;
-        ctx.fillStyle = "rgba(11,28,22,.92)"; rr(ctx, lx, ly, lwid, labH, labH / 2); ctx.fill();
-        ctx.strokeStyle = hexA(P.accent, .7); ctx.lineWidth = Math.max(1, 1.1 * px1); rr(ctx, lx, ly, lwid, labH, labH / 2); ctx.stroke();
-        ctx.fillStyle = P.ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(L2.co.label, lx + lwid / 2, ly + labH / 2 + fs * .04, lwid - Math.round(fs * .7));
-        ctx.restore();
-      }
-      ctx.restore();
-      /* record the drawn cards for the read-only debug snapshot */
-      for (i = 0; i < live.length; i++) {
-        if (!live[i].rect) continue;
-        lastCards.push({ label: live[i].co.label, cue: live[i].co.cue, x: +live[i].rect.x.toFixed(1), y: +live[i].rect.y.toFixed(1),
-          w: +cw.toFixed(1), h: +bh.toFixed(1), alpha: +live[i].v.toFixed(2), scale: +live[i].sc.toFixed(2) });
-      }
-    }
     function draw(now) {
       if (!video || !pxW) return;
       ctx.setTransform(pxW / W, 0, 0, pxH / H, 0, 0);
       ctx.globalAlpha = 1;
       setUnit(video.unit_number);
-      if (ended) { drawEndCard(ctx, video, bg, (now - endStart) / 1000); fadeAt = 0; lastCards = []; }
+      if (ended) { drawEndCard(ctx, video, bg, (now - endStart) / 1000); fadeAt = 0; }
       else {
         var scene = scenes[idx], p = Math.max(0, Math.min(1, local / L[idx])), lt = local;
         if (!started && !playing) { p = 1; lt = 9; }   // poster: the first scene fully drawn until play is pressed
-        /* the backdrop is the far layer: it takes the same camera at PARALLAX of its strength */
-        var camNow = cameraFor(VIS && VIS.scenes ? VIS.scenes[String(idx)] : null, idx, video.video_id);
-        var camAt = cameraAt(camNow, started || playing ? p : 0, W, H);
-        ctx.save();
-        if (!REDUCED) camDepth(ctx, W / 2, H / 2, camAt, PARALLAX);
         ctx.drawImage(bg, 0, 0, W, H);
-        ctx.restore();
-        drawStill(now);
         if (!REDUCED) {
-          /* one soft glow, drifting with the camera: part of the scene's depth, not a
-             second motion of its own */
-          var gx = W * .62 + camAt.dx * PARALLAX, gy = H * .55 + camAt.dy * PARALLAX;
+          var t = pos(), gx = W * (.62 + .2 * Math.sin(t * .05)), gy = H * (.55 + .18 * Math.cos(t * .041));
           var gl = ctx.createRadialGradient(gx, gy, 0, gx, gy, 520);
           gl.addColorStop(0, hexA(P.accent, .1)); gl.addColorStop(1, hexA(P.accent, 0));
           ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
@@ -2941,37 +2320,22 @@
            entry for this scene) every line below is the untouched original behaviour */
         var ov = VIS && VIS.scenes ? VIS.scenes[String(idx)] : null;
         if (ov && ov.spec) spec = ov.spec;
-        var callouts = calloutList(ov);
         var full = (ov && ov.layout) ? ov.layout === "full"
-          : (ov && (ov.spec || ov.specRegion)) ? fullWidth(spec)
+          : (ov && ov.spec) ? fullWidth(spec)
           : (!SPECS[key] || !!spec.cols || !!spec.recap || !!spec.evalr || !!spec.steps);
-        if (callouts.length) full = true;   /* the still and its callouts carry the frame: no label column */
         var sig = currentId + "|" + scenes.length + "|" + (VIS ? 1 : 0);
         if (sig !== layoutSig) { layoutSig = sig; LAYOUTS = listLayoutsFor(currentId, scenes, VIS); }
         var lay = LAYOUTS && LAYOUTS[idx] || "";
         var labelFit = !!(ov && (ov.labelFit === true || (ov.spec && ov.spec.labelFit === true)));
-        var objects = objectList(ov);
         var R = { x: 49, y: 130, w: full ? W - 98 : W - 400, h: 546 };
-        if (ov && ov.specRegion) {
-          var sr = ov.specRegion;
-          R = { x: Math.max(0, +sr.x || 0), y: Math.max(0, +sr.y || 0), w: Math.max(80, +sr.w || W - 98), h: Math.max(60, +sr.h || 200) };
-        }
         ctx.save();
         var z = REDUCED ? 1 : 1 + .035 * p;
         if (z !== 1) { ctx.translate(W / 2, H * .56); ctx.scale(z, z); ctx.translate(-W / 2, -H * .56); }
-        /* objects replace the abstract diagram: the things the voice names are drawn, and
-           nothing points at empty space. hideSpec: a callout makes the point, so the generic
-           bullet card that repeats it is not drawn; numbers stay canvas-drawn as before. */
-        if (objects.length) {
-          drawObjects(ctx, objects, p, R);
-        } else if (!(ov && ov.hideSpec === true)) {
-          try { if (!drawSpec(ctx, spec, R, p, spoken, lay, listHash(video.video_id + ":" + idx)) && !callouts.length) dSteps(ctx, R, p, autoSpec(scene).steps || { items: [] }); }
-          catch (e) { ctx.restore(); ctx.save(); if (window.console) console.warn("BizVideo scene", key, e); }
-          if (!full && !callouts.length) labelCards(ctx, scene.on_screen_labels, W - 340, 132, 300, p, activeLabel(scene, spoken), labelFit);
-        }
+        try { if (!drawSpec(ctx, spec, R, p, spoken, lay, listHash(video.video_id + ":" + idx))) dSteps(ctx, R, p, autoSpec(scene).steps || { items: [] }); }
+        catch (e) { ctx.restore(); ctx.save(); if (window.console) console.warn("BizVideo scene", key, e); }
+        if (!full) labelCards(ctx, scene.on_screen_labels, W - 340, 132, 300, p, activeLabel(scene, spoken), labelFit);
         ctx.restore();
-        drawCallouts(now);
-        drawHeader(ctx, video, scene, idx, started || playing ? p : 0, lt, !!(ov && stillName(ov)), cssW);
+        drawHeader(ctx, video, scene, idx, started || playing ? p : 0, lt);
         rawText(ctx, "EcBiz Business", W - 49, H - 24, 14, "rgba(246,241,223,.32)", 500, "right");
       }
       if (fadeAt) {
@@ -3043,7 +2407,7 @@
       if (pxW) { sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.drawImage(canvas, 0, 0); fadeAt = REDUCED ? 0 : now; }
       saveProgress(video, scenes[idx].scene_number, pos(), false);
       if (idx + 1 >= scenes.length) { finish(now); return; }
-      setScene(idx + 1, now); local = 0; capText = null;
+      setScene(idx + 1); local = 0; capText = null;
       startNarr(0);
     }
     function finish(now) {
@@ -3324,15 +2688,13 @@
       Object.keys(blobs).forEach(function (k) { blobs[k].then(function (u) { URL.revokeObjectURL(u); }, function () {}); });
       blobs = {}; blobUrls = {}; measured = {}; clipBad = {};
       playing = false; ended = false; started = false; seenOnScreen = false;
-      idx = 0; local = 0; capText = null; uiPos = -1; uiScene = -1; fadeAt = 0; stillAt = -1e9; playStart = 0; endStart = 0;
+      idx = 0; local = 0; capText = null; uiPos = -1; uiScene = -1; fadeAt = 0; playStart = 0; endStart = 0;
       VIS = null;
       /* the video's own visual file is fetched alongside the data; it can only change the
          picture, never a start/end time, the voiceover, captions or the narration clips */
       loadVisuals(root, currentId).then(function (v) {
         if (dead || tok !== loadToken || !v) return;
         VIS = v;
-        preloadStills(root, currentId, v);
-        if (playing) stillAt = performance.now();
         if (!playing) render();
       });
       quizHide();
@@ -3412,14 +2774,7 @@
       auto: autoSpec,
       specs: SPECS,
       full: fullWidth,
-      layouts: listLayoutsFor,
-      /* the camera is pure math over the scene progress, so the motion check can read it */
-      camera: cameraFor,
-      cameraAt: cameraAt,
-      parallax: PARALLAX,
-      cameraMoves: CAMERA_MOVES,
-      countText: countText,
-      stagger: staggered
+      layouts: listLayoutsFor
     }
   };
 })();

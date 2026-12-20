@@ -2,18 +2,6 @@
   "schema": 1,
   "video_id": "VID_U3_0304",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
-    },
-    "1": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
     "2": {
       "spec": {
         "matrix": {
@@ -67,11 +55,7 @@
           "note": "Launches usually need both"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -101,11 +85,7 @@
           "note": "The catch: ignored mail reaches nobody"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -170,11 +150,7 @@
           "note": "An extra £4,800, yet £18 less on every unit"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -214,11 +190,7 @@
           "note": "Buyers learn to wait: an offer buys a spike, not a habit"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -254,17 +226,7 @@
           "note": "Cost per thousand: social media is cheapest at £10"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -294,17 +256,7 @@
           "note": "Match the method to the customers"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U3_0101",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "flow": {
@@ -40,25 +34,15 @@
           "note": "A need written down clearly tells the business what to build"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
         "matrix": {
           "cols": [
             "",
-            {
-              "h": "Old wide bottle",
-              "c": "bad"
-            },
-            {
-              "h": "New slim bottle",
-              "c": "good"
-            }
+            { "h": "Old wide bottle", "c": "bad" },
+            { "h": "New slim bottle", "c": "good" }
           ],
           "rows": [
             {
@@ -104,11 +88,7 @@
           "note": "Marketing only works when the offer matches the need"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -143,11 +123,7 @@
           "note": "Browsers become buyers, buyers become regulars who keep coming back"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -184,17 +160,7 @@
           "note": "22 extra regulars in four months"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
-    "5": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -229,11 +195,7 @@
           "note": "Relationships are the bridge between one sale and a lifetime of them"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -267,29 +229,7 @@
           "note": "Anticipating change means acting before the need shifts"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
-    "10": {
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

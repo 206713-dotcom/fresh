@@ -28,11 +28,7 @@
           "note": "Raw milk, processed cheese, then a retail service"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "1": {
       "spec": {
@@ -62,11 +58,7 @@
           "note": "Other sectors depend on the primary sector for raw materials"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -100,11 +92,7 @@
           "note": "Construction and car building are secondary activity too"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -155,11 +143,7 @@
           "note": "The retailer creates value by placing goods near shoppers"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -190,11 +174,7 @@
           "note": "Value grows at each stage: £2.00, £3.20, £4.50"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -228,23 +208,7 @@
           "note": "Incomes rise and demand shifts, so employment moves to tertiary work"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

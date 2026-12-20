@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U2_0402",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "reveal": {
@@ -41,11 +35,7 @@
           "note": "Keep the two lists apart, and always say which one you are using"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -73,11 +63,7 @@
           "note": "Piece-rate pays per unit made: £7 for every frame"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -125,11 +111,7 @@
           "note": "Past 80 frames piece-rate pays more; a slow week cuts the pay"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -160,17 +142,7 @@
           "note": "Three methods link extra cash to results"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
-    "5": {
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -211,11 +183,7 @@
           ]
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -243,23 +211,7 @@
           "note": "Recognition must be fair and sincere, or it backfires"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

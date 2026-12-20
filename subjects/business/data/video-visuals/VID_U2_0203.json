@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U2_0203",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "flow": {
@@ -31,17 +25,7 @@
           "note": "Clear instructions and fast decisions, but skilled workers resent being left out"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
-    },
-    "2": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -55,26 +39,15 @@
             {
               "l": "Who decides",
               "cells": [
-                {
-                  "t": "One person decides",
-                  "c": "warn"
-                },
-                {
-                  "t": "Manager consults, group agrees",
-                  "c": "good",
-                  "hl": true
-                }
+                { "t": "One person decides", "c": "warn" },
+                { "t": "Manager consults, group agrees", "c": "good", "hl": true }
               ]
             },
             {
               "l": "Direction of ideas",
               "cells": [
                 "Downwards, to the team",
-                {
-                  "t": "Up as well as down",
-                  "c": "accent",
-                  "hl": true
-                }
+                { "t": "Up as well as down", "c": "accent", "hl": true }
               ]
             },
             {
@@ -88,11 +61,7 @@
           "note": "Democratic builds commitment and better ideas, but consulting fifteen people takes time"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -127,11 +96,7 @@
           "note": "Hands-off suits skilled, self-disciplined staff; without them, deadlines slip"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -159,11 +124,7 @@
           "note": "In an emergency, or with brand new staff, autocratic direction is the quickest safe answer"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -173,13 +134,13 @@
               "l": "Autocratic",
               "v": 12,
               "c": "accent",
-              "sub": "12 decisions × 1 hour"
+              "sub": "12 decisions \u00d7 1 hour"
             },
             {
               "l": "Democratic",
               "v": 24,
               "c": "good",
-              "sub": "4 decisions × 6 hours"
+              "sub": "4 decisions \u00d7 6 hours"
             }
           ],
           "suffix": " hours",
@@ -187,17 +148,7 @@
           "note": "Speed is not the same as quality: the fitters accepted the slower decisions far more readily"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -222,17 +173,7 @@
           "note": "The filters reveal the fitting style"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

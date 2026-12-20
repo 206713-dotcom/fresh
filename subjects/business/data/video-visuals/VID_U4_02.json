@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U4_02",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "hbars": {
@@ -38,11 +32,7 @@
           "note": "Fixed £2,000 plus variable £2,000 gives total cost £4,000"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -51,20 +41,10 @@
             {
               "l": "Average cost",
               "c": "accent",
-              "values": [
-                8,
-                5,
-                4.5,
-                5.5
-              ]
+              "values": [8, 5, 4.5, 5.5]
             }
           ],
-          "xlabels": [
-            "400",
-            "800",
-            "1,200",
-            "1,600"
-          ],
+          "xlabels": ["400", "800", "1,200", "1,600"],
           "ymax": 8,
           "yprefix": "£",
           "ydecimals": 0,
@@ -83,11 +63,7 @@
           "note": "At 1,600 loaves the average climbs back to £5.50"
         }
       },
-      "layout": "split",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "split"
     },
     "3": {
       "spec": {
@@ -115,11 +91,7 @@
           "note": "At 500 loaves profit is zero: revenue equals total cost"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -136,17 +108,7 @@
           "zones": false
         }
       },
-      "layout": "split",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "5": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "split"
     },
     "6": {
       "spec": {
@@ -167,23 +129,7 @@
           "profitQ": 700
         }
       },
-      "layout": "split",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "split"
     }
   }
 }

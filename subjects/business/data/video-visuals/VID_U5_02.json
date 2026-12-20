@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U5_02",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "reveal": {
@@ -41,11 +35,7 @@
           "note": "Closing balance = opening balance + net cash flow"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -109,11 +99,7 @@
           "note": "The balance rises, then dips: £16,000 then £11,000"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -155,11 +141,7 @@
           "note": "Net flows: +£8,000, -£5,000, -£10,000, -£5,000 = -£12,000; £8,000 minus £12,000 = -£4,000"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -184,11 +166,7 @@
           "note": "Profit measures performance over a period; cash measures survival this week"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -222,23 +200,7 @@
           "note": "Working capital = £20,000 - £15,000 = £5,000; too little risks insolvency, too much sits idle"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

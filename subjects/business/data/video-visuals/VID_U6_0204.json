@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U6_0204",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "matrix": {
@@ -50,11 +44,7 @@
           "note": "Up or down decides who gains and who loses"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -82,11 +72,7 @@
           "note": "Cut prices to win customers, or keep prices for a bigger margin"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -114,17 +100,7 @@
           "note": "Less competitive against local makers; sales and profits under pressure"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
-    },
-    "4": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -152,11 +128,7 @@
           "note": "The same movement strikes Merrison twice, from two directions"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -191,11 +163,7 @@
           "note": "Depreciation flips every effect you have seen"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -245,23 +213,7 @@
           "note": "Direction is everything; nothing here needs a calculator"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

@@ -34,11 +34,7 @@
           "note": "One dataset drives five ratios: liquidity for survival, profitability for earning power"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "1": {
       "spec": {
@@ -63,11 +59,7 @@
           ]
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -92,11 +84,7 @@
           ]
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -121,11 +109,7 @@
           ]
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -154,10 +138,6 @@
           "suffix": "%",
           "note": "Overheads take 25 percentage points, leaving 15% profit"
         }
-      },
-      "camera": {
-        "move": "push",
-        "amount": 0.075
       }
     },
     "5": {
@@ -183,11 +163,7 @@
           ]
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -231,23 +207,7 @@
           "note": "A lender may feel safe while an owner seeks higher returns"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

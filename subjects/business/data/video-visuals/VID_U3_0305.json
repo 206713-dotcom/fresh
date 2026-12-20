@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U3_0305",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "flow": {
@@ -36,11 +30,7 @@
           "note": "Seats sell before the box office opens, with no queue and no counter staff"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -84,11 +74,7 @@
           "note": "Internet banking uses a computer; mobile banking does the same jobs on a phone"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -122,11 +108,7 @@
           "note": "Ecommerce trading never pauses for a break"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -151,17 +133,7 @@
           "note": "84 extra trading hours a week, and buyers reached well beyond the town"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
-    },
-    "5": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -191,17 +163,7 @@
           "note": "The code or parcel arrives without a journey"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -235,17 +197,7 @@
           "note": "Customers helped quickly often return, and the chain runs the other way"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

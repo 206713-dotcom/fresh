@@ -2,18 +2,6 @@
   "schema": 1,
   "video_id": "VID_U2_01",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
-    "1": {
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
-    },
     "2": {
       "spec": {
         "flow": {
@@ -46,11 +34,7 @@
           "note": "Work faster, earn more — but critics say quality can suffer"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -71,11 +55,7 @@
           }
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -119,11 +99,7 @@
           "note": "Financial rewards lift effort fast; non-financial methods build responsibility at low cost"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -153,11 +129,7 @@
           "note": "Because, therefore, so is the chain examiners reward"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -194,23 +166,7 @@
           "note": "Counters move together over the eight weeks"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

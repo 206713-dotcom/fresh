@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U5_0101",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "hbars": {
@@ -39,11 +33,7 @@
           "note": "Without it the bakery never opens: the first need for finance"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -93,11 +83,7 @@
           "note": "Long-term needs are large and planned; short-term needs arrive every week"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -137,17 +123,7 @@
           "note": "The need for finance never stops"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
-    },
-    "4": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -175,11 +151,7 @@
           "note": "Priya has £4,500 of working capital tied up in day-to-day trading"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -215,11 +187,7 @@
           "note": "Long-term sums are large and occasional; short-term sums are smaller but constant"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -256,23 +224,7 @@
           "note": "A busy bakery can still get into trouble when money is not there on the day a bill falls due"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

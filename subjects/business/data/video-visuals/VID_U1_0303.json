@@ -2,18 +2,6 @@
   "schema": 1,
   "video_id": "VID_U1_0303",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
-    "1": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
-    },
     "2": {
       "spec": {
         "matrix": {
@@ -66,11 +54,7 @@
           "note": "External growth costs far more than growing slowly"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -105,17 +89,7 @@
           "note": "Forty plus fifteen plus fifteen gives seventy, and she bought no other business"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
-    },
-    "4": {
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -149,17 +123,7 @@
           "note": "Same stage is horizontal; a different stage is vertical"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -190,11 +154,7 @@
           "note": "Seventy bikes a week may force a second workshop; the personal touch sold the first forty"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -223,11 +183,7 @@
           ]
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "9": {
       "spec": {
@@ -255,17 +211,7 @@
           "note": "Same firm, three different reasons behind three choices"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
-    },
-    "10": {
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

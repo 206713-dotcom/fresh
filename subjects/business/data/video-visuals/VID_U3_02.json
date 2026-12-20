@@ -2,25 +2,13 @@
   "schema": 1,
   "video_id": "VID_U3_02",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "matrix": {
           "cols": [
             "",
-            {
-              "h": "Primary: fieldwork",
-              "c": "accent"
-            },
-            {
-              "h": "Secondary: desk research",
-              "c": "accent2"
-            }
+            { "h": "Primary: fieldwork", "c": "accent" },
+            { "h": "Secondary: desk research", "c": "accent2" }
           ],
           "rows": [
             {
@@ -40,41 +28,23 @@
             {
               "l": "Also called",
               "cells": [
-                {
-                  "t": "Field research",
-                  "c": "accent",
-                  "hl": true
-                },
-                {
-                  "t": "Desk research",
-                  "c": "accent2",
-                  "hl": true
-                }
+                { "t": "Field research", "c": "accent", "hl": true },
+                { "t": "Desk research", "c": "accent2", "hl": true }
               ]
             }
           ],
           "note": "One stream is fresh and specific; the other is quick and cheap"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
         "matrix": {
           "cols": [
             "",
-            {
-              "h": "Fieldwork",
-              "c": "accent"
-            },
-            {
-              "h": "Desk research",
-              "c": "accent2"
-            }
+            { "h": "Fieldwork", "c": "accent" },
+            { "h": "Desk research", "c": "accent2" }
           ],
           "rows": [
             {
@@ -101,59 +71,29 @@
             {
               "l": "The catch",
               "cells": [
-                {
-                  "t": "A poor sample can bias it",
-                  "c": "bad"
-                },
-                {
-                  "t": "May be outdated, not specific to this city",
-                  "c": "bad"
-                }
+                { "t": "A poor sample can bias it", "c": "bad" },
+                { "t": "May be outdated, not specific to this city", "c": "bad" }
               ]
             }
           ],
           "note": "The right mix matters more than any single method"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
         "reveal": {
           "items": [
-            {
-              "l": "Questionnaire",
-              "s": "a set of questions collecting primary data",
-              "c": "accent"
-            },
-            {
-              "l": "Interviews and focus groups",
-              "s": "a representative group discusses products and promotions",
-              "c": "accent2"
-            },
-            {
-              "l": "Leading question",
-              "s": "“Don't you love our menu?” pushes people to agree",
-              "c": "bad"
-            },
-            {
-              "l": "Neutral question",
-              "s": "“How often would you order lunch?” gives cleaner data",
-              "c": "good"
-            }
+            { "l": "Questionnaire", "s": "a set of questions collecting primary data", "c": "accent" },
+            { "l": "Interviews and focus groups", "s": "a representative group discusses products and promotions", "c": "accent2" },
+            { "l": "Leading question", "s": "“Don't you love our menu?” pushes people to agree", "c": "bad" },
+            { "l": "Neutral question", "s": "“How often would you order lunch?” gives cleaner data", "c": "good" }
           ],
           "note": "Bad wording distorts every chart that follows"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -163,11 +103,7 @@
           "note": "Quota instead sorts the grid into age bands and takes ten from each"
         }
       },
-      "layout": "split",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "split"
     },
     "5": {
       "spec": {
@@ -177,48 +113,20 @@
           "note": "Bias misleads, however polished the chart looks"
         }
       },
-      "layout": "split",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "split"
     },
     "6": {
       "spec": {
         "hbars": {
           "items": [
-            {
-              "l": "Would order lunch",
-              "v": 240,
-              "c": "accent",
-              "hl": true,
-              "sub": "60% of the sample"
-            },
-            {
-              "l": "Prefer dinner",
-              "v": 96,
-              "c": "warn"
-            },
-            {
-              "l": "Unsure",
-              "v": 64,
-              "c": "muted"
-            }
+            { "l": "Would order lunch", "v": 240, "c": "accent", "hl": true, "sub": "60% of the sample" },
+            { "l": "Prefer dinner", "v": 96, "c": "warn" },
+            { "l": "Unsure", "v": 64, "c": "muted" }
           ],
           "note": "400 of 8,000 workers: loaded wording lifts lunch to 78%, so trust the neutral survey"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

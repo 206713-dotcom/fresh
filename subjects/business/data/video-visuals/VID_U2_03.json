@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U2_03",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "flow": {
@@ -47,11 +41,7 @@
           "note": "Skip job analysis and a vague advert pulls the wrong people"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -101,11 +91,7 @@
           "note": "Internal is quicker and cheaper; external widens the talent pool"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -140,11 +126,7 @@
           "note": "Match your recommendation to evidence in the case, then justify it"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -174,11 +156,7 @@
           "note": "These rules raise employer costs but improve fairness and retention"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -208,11 +186,7 @@
           "note": "On-the-job is cheap and immediate; off-the-job is broader but expensive"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -246,23 +220,7 @@
           "note": "Priya knew the cafés, so induction was short and cheaper"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U3_0303",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "matrix": {
@@ -60,11 +54,7 @@
           "note": "The right route affects cost, control and customer reach"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -99,11 +89,7 @@
           "note": "The big advantage is control; the disadvantage is workload"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -131,11 +117,7 @@
           "note": "The shop takes a margin; the reach is usually worth it"
         }
       },
-      "layout": "split",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "split"
     },
     "4": {
       "spec": {
@@ -169,17 +151,7 @@
           "note": "Saves time and storage, but takes its own margin and sits between maker and customer"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
-    "5": {
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -207,17 +179,7 @@
           "note": "£40 + £10 = £50: one margin only, because no wholesaler is used"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -270,17 +232,7 @@
           "note": "A margin is lost, but the owner is freed to make more lamps"
         }
       },
-      "layout": "split",
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "split"
     }
   }
 }

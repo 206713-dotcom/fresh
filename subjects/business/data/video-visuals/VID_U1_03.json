@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U1_03",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "flow": {
@@ -31,11 +25,7 @@
           "note": "A written plan secures finance, tests assumptions and reduces risk"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -64,11 +54,7 @@
           "note": "No single measure is perfect: exam answers compare at least two"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -125,11 +111,7 @@
           "note": "Every measure grew: sales jumped most, and value added rose too"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -159,11 +141,7 @@
           "note": "Lower risk than a takeover and control is kept, but slower"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -213,11 +191,7 @@
           "note": "Same industry, same stage: more market share and bargaining power"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -244,17 +218,7 @@
           "note": "Control of supply and customers, but poor communication, less control and the firm may lack manufacturing skill"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

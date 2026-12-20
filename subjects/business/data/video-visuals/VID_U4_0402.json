@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U4_0402",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "series": {
@@ -47,11 +41,7 @@
           "note": "Savings depend on managing the larger operation well"
         }
       },
-      "layout": "split",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "split"
     },
     "2": {
       "spec": {
@@ -81,11 +71,7 @@
           "note": "Purchasing economies: larger orders, lower supplier prices"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -135,23 +121,7 @@
           "note": "Marketing economies spread one advert across more units of output"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
-    },
-    "4": {
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
-    },
-    "5": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -201,11 +171,7 @@
           "note": "Productive equipment raises capacity and spreads its cost over many loaves"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "tilt",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -256,11 +222,7 @@
           "note": "Size brings delay, confusion and weaker supervision, so costs rise again"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -290,23 +252,7 @@
           "note": "Poor communication and weak coordination both raise cost per unit"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
-    },
-    "10": {
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

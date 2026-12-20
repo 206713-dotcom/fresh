@@ -2,18 +2,6 @@
   "schema": 1,
   "video_id": "VID_U1_0304",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "panDown",
-        "amount": 0.075
-      }
-    },
-    "1": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
     "2": {
       "spec": {
         "matrix": {
@@ -69,11 +57,7 @@
           "note": "Decisions get made too late, or not at all"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -103,11 +87,7 @@
           "note": "£10,000 in the bank covers five months of the gap"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -145,11 +125,7 @@
           "note": "Every oven kept the old recipe, so loaves went in the bin"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -184,11 +160,7 @@
           "note": "A suitable product is one buyers actually want"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -222,11 +194,7 @@
           "note": "When local spending falls, demand falls with it"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "7": {
       "spec": {
@@ -283,23 +251,7 @@
           "note": "Price cuts only work while the money lasts"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
-    },
-    "8": {
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
-    },
-    "9": {
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

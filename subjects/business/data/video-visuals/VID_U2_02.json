@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U2_02",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "matrix": {
@@ -69,11 +63,7 @@
           "note": "Two middle layers slide away, so each supervisor must coach eight people instead of three"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -128,11 +118,7 @@
           "note": "Eight loaders is the largest span that still allows a daily safety check"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -162,11 +148,7 @@
           "note": "Delegation develops staff and speeds decisions"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -195,11 +177,7 @@
           "note": "Redundancy removes a job; dismissal concerns conduct or capability"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -243,11 +221,7 @@
           "note": "The style must fit urgency, risk and skill"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "6": {
       "spec": {
@@ -302,17 +276,7 @@
           "note": "Both sides must prepare evidence"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "8": {
       "spec": {
@@ -348,11 +312,7 @@
           "note": "One decision creates both a benefit and a cost"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }

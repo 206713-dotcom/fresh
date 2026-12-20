@@ -2,12 +2,6 @@
   "schema": 1,
   "video_id": "VID_U1_04",
   "scenes": {
-    "0": {
-      "camera": {
-        "move": "push",
-        "amount": 0.075
-      }
-    },
     "1": {
       "spec": {
         "reveal": {
@@ -36,11 +30,7 @@
           "note": "No separate legal identity, so limited liability never protects a sole trader"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftUp",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "2": {
       "spec": {
@@ -74,11 +64,7 @@
           "note": "An agreement sets out profit shares and responsibilities; it is always recommended"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "pull",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "3": {
       "spec": {
@@ -128,11 +114,7 @@
           "note": "Personal savings protected; the trade-off is more paperwork and published accounts"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "4": {
       "spec": {
@@ -167,11 +149,7 @@
           "note": "Growth brings scrutiny as well as funds"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "driftDown",
-        "amount": 0.075
-      }
+      "layout": "full"
     },
     "5": {
       "spec": {
@@ -223,23 +201,7 @@
           "note": "The franchisor expands with less capital"
         }
       },
-      "layout": "full",
-      "camera": {
-        "move": "panRight",
-        "amount": 0.075
-      }
-    },
-    "6": {
-      "camera": {
-        "move": "driftRight",
-        "amount": 0.075
-      }
-    },
-    "7": {
-      "camera": {
-        "move": "driftLeft",
-        "amount": 0.075
-      }
+      "layout": "full"
     }
   }
 }
