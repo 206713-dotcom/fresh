@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U4_03",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "matrix": {
@@ -47,7 +53,11 @@
           "note": "The gate catches defects; the loop of checks prevents them"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -72,7 +82,11 @@
           "note": "Problems are caught early, so fewer faulty units reach the gate"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -97,7 +111,11 @@
           "note": "That gap sets a target rather than a guess"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -112,20 +130,24 @@
             {
               "v": "100",
               "l": "Defective units",
-              "s": "2,000 \u00d7 5%",
+              "s": "2,000 × 5%",
               "c": "bad"
             },
             {
-              "v": "\u00a31,200",
+              "v": "£1,200",
               "l": "Rework bill a week",
-              "s": "100 \u00d7 \u00a312 each",
+              "s": "100 × £12 each",
               "c": "warn"
             }
           ],
-          "note": "So the weekly rework bill is \u00a31,200"
+          "note": "So the weekly rework bill is £1,200"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -168,11 +190,11 @@
               "l": "Rework cost a week",
               "cells": [
                 {
-                  "t": "\u00a31,200",
+                  "t": "£1,200",
                   "c": "bad"
                 },
                 {
-                  "t": "\u00a3480",
+                  "t": "£480",
                   "c": "good",
                   "hl": true
                 }
@@ -181,19 +203,23 @@
             {
               "l": "Saved a week",
               "cells": [
-                "\u2014",
+                "—",
                 {
-                  "t": "\u00a3720",
+                  "t": "£720",
                   "c": "good",
                   "hl": true
                 }
               ]
             }
           ],
-          "note": "\u00a3720 a week saved, which is \u00a336,000 across 50 working weeks"
+          "note": "£720 a week saved, which is £36,000 across 50 working weeks"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -221,7 +247,23 @@
           "note": "Prevention stops defects upstream"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     }
   }
 }

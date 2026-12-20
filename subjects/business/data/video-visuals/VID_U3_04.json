@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U3_04",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -35,7 +41,11 @@
           "note": "Marketing works when the message follows the customer, not the factory"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -68,6 +78,10 @@
             }
           ]
         }
+      },
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
       }
     },
     "3": {
@@ -103,7 +117,11 @@
           "note": "The gains are real, and so are the costs of learning a new market"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -146,7 +164,11 @@
           "note": "They protect local producers but raise prices and reduce choice"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -176,7 +198,11 @@
           "note": "Clearleaf rewrites its pack claims before shipping"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -206,7 +232,17 @@
           "note": "A short-term expense becomes long-term protection"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     }
   }
 }

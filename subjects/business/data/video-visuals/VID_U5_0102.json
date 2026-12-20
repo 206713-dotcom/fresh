@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U5_0102",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -30,7 +36,11 @@
           "note": "No interest to pay, but the amount is limited by what the business holds"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -65,7 +75,11 @@
           "note": "Borrowed money is repaid with interest; shares can mean sharing ownership and control"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -114,7 +128,11 @@
           "note": "The overdraft is flexible but expensive; trade credit is often free but easily stretched too far"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -145,7 +163,11 @@
           "note": "Hire purchase costs more in total, but you own the oven"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -194,7 +216,23 @@
           "note": "Debt costs interest; equity can cost a slice of ownership"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "8": {
       "spec": {
@@ -235,7 +273,17 @@
           "note": "Internal money gives £6,600, so a small bank loan fills the £3,000 gap"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     }
   }
 }

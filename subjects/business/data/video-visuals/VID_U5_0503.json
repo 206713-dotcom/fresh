@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U5_0503",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "matrix": {
@@ -40,7 +46,11 @@
           "note": "Internal users work inside the business"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -65,7 +75,17 @@
           "note": "Unlike owners, they rely on published figures"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
+    },
+    "3": {
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -106,7 +126,11 @@
           "note": "Rising profit rewards the money put in, so owners and investors add capital"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -140,7 +164,11 @@
           "note": "Rising profit supports the loan; falling profit may kill it"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -174,7 +202,11 @@
           "note": "Accounts are historical: they show the past, not this month"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -202,7 +234,23 @@
           "note": "Window dressing: the accounts look better than the truth"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     }
   }
 }

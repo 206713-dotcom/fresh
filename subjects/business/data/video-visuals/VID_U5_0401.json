@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U5_0401",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "matrix": {
@@ -55,7 +61,11 @@
           "note": "Every item at Pennine Pedals lands in one of these four buckets"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -97,7 +107,11 @@
           "note": "Non-current assets are kept and used; current assets turn into cash within a year"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -119,7 +133,11 @@
           "note": "Long deadlines sit far along the timeline"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -147,7 +165,11 @@
           "note": "Working capital = current assets minus current liabilities"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -203,7 +225,11 @@
           "note": "Add them: total assets £120,000 against total liabilities £53,000"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -231,7 +257,23 @@
           "note": "Only current liabilities come off: the long-term bank loan stays in"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     }
   }
 }

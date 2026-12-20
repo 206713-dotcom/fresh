@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U1_0301",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -35,7 +41,11 @@
           "note": "Priya shows every one of these in her first year"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -69,7 +79,11 @@
           "note": "Eight key elements, written before trading begins"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -120,7 +134,11 @@
           "note": "A plan turns intentions into numbers you can check"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -153,7 +171,11 @@
           "note": "The plan tests the idea and persuades others to back it"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -193,7 +215,17 @@
           "note": "Savings + grant + loan = £17,000, so £3,000 is still missing"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -227,7 +259,23 @@
           "note": "Encouraging enterprise is an aim governments pay to support"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     }
   }
 }

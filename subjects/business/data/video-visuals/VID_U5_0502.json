@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U5_0502",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "hbars": {
@@ -25,7 +31,11 @@
           "note": "Liquidity: can the business pay each short-term debt as it falls due?"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -53,7 +63,11 @@
           "note": "Above 1 : 1, Rillside owns more short-term resources than it owes"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -81,7 +95,11 @@
           "note": "How fast an asset becomes cash is what liquidity measures"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -110,6 +128,10 @@
           },
           "note": "Below 1 : 1, inventory must be sold before every debt can be paid"
         }
+      },
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
       }
     },
     "5": {
@@ -167,7 +189,11 @@
           "note": "Inventory drives the gap between the two ratios"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -218,7 +244,29 @@
           "note": "£12,000 of inventory becomes cash; current assets stay £80,000"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     }
   }
 }

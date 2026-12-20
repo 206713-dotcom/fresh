@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U2_0301",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -29,7 +35,11 @@
           ]
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -63,7 +73,11 @@
           "note": "Internal communication links everyone who works in the business"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -106,7 +120,17 @@
           ]
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
+    },
+    "4": {
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -155,7 +179,11 @@
           ]
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -205,7 +233,11 @@
           "note": "Neither method is best always: judge the message first"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -239,7 +271,23 @@
           "note": "One day, many methods"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     }
   }
 }

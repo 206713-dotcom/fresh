@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U2_0202",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -35,7 +41,11 @@
           "note": "A loop, not a list: controlling sends the plan round again"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -63,7 +73,11 @@
           "note": "Planning looks forward, not back"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -110,7 +124,11 @@
           "note": "Same plan, different organising"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -140,7 +158,11 @@
           "note": "Good coordination stops small clashes becoming late deliveries"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -170,7 +192,23 @@
           "note": "Without commanding, the best written plan stays on the wall"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "8": {
       "spec": {
@@ -204,7 +242,17 @@
           "note": "Controlling: measure, find the cause, correct it"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     }
   }
 }

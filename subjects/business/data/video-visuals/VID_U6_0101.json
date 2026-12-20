@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U6_0101",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "flow": {
@@ -34,7 +40,17 @@
           "note": "The slump is the lowest point of the wave"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
+    "2": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -99,7 +115,11 @@
           "note": "Same business, same coffee, opposite decisions in every column"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -135,7 +155,11 @@
           "note": "Cups a week: the bars trace the exact shape of the cycle"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -195,7 +219,11 @@
           "note": "The chain runs both ways: jobs and spending rise and fall together"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -225,7 +253,11 @@
           "note": "Rapid inflation in a boom, or falling prices in a slump, are the dangerous corners"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -259,7 +291,23 @@
           "note": "Growth also attracts new rivals, and an overheated boom sends costs climbing"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     }
   }
 }

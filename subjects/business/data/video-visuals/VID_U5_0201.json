@@ -2,41 +2,76 @@
   "schema": 1,
   "video_id": "VID_U5_0201",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "matrix": {
           "cols": [
             "Cash movement",
-            { "h": "Cash inflow", "c": "good" },
-            { "h": "Cash outflow", "c": "bad" }
+            {
+              "h": "Cash inflow",
+              "c": "good"
+            },
+            {
+              "h": "Cash outflow",
+              "c": "bad"
+            }
           ],
           "rows": [
             {
               "l": "Customers",
               "cells": [
-                { "t": "Receipts arrive", "c": "good", "hl": true },
-                { "t": "—", "c": "muted" }
+                {
+                  "t": "Receipts arrive",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "—",
+                  "c": "muted"
+                }
               ]
             },
             {
               "l": "Suppliers",
               "cells": [
-                { "t": "—", "c": "muted" },
-                { "t": "Payments out", "c": "bad" }
+                {
+                  "t": "—",
+                  "c": "muted"
+                },
+                {
+                  "t": "Payments out",
+                  "c": "bad"
+                }
               ]
             },
             {
               "l": "Wages, rent, energy, loan repayments",
               "cells": [
-                { "t": "—", "c": "muted" },
-                { "t": "Paid when due", "c": "bad" }
+                {
+                  "t": "—",
+                  "c": "muted"
+                },
+                {
+                  "t": "Paid when due",
+                  "c": "bad"
+                }
               ]
             }
           ],
           "note": "Net cash flow = total inflows minus total outflows for one month, and it can be negative"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -66,7 +101,11 @@
           "note": "Owners watch cash flow as closely as profit"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -100,7 +139,11 @@
           "note": "Two simple formulas hold the whole forecast together"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -134,7 +177,11 @@
           "note": "May closes at £1,100: the balance falls by £2,400 but stays positive"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -165,7 +212,23 @@
           "note": "Net cash flow -£2,500, so June closes at -£1,400: the bakery needs an overdraft"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "8": {
       "spec": {
@@ -217,7 +280,17 @@
           "note": "Moving the oven to July lifts May to £2,900 and keeps June positive"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     }
   }
 }

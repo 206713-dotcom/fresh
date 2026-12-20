@@ -50,6 +50,32 @@
   /* ---------------------------------------------------------------- easing */
   function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
   function stage(p, i, n) { return ease(p * (n + 1) - i * 0.9 - 0.15); }
+  /* Reveal clock for a scene with n elements. The first arrives almost at once, the last
+     finishes as the scene ends (REVEAL_TAIL leaves a short hold), so a build never goes
+     still in the middle of its own scene. `late` pulls the whole build later, for a scene
+     whose voice only reaches its content part way through. */
+  var REVEAL_TAIL = .04;
+  function staggered(p, i, n, late) {
+    var l0 = Math.max(0, Math.min(.5, late || 0));
+    if (n <= 1) return ease((p - l0) / (1 - l0 - REVEAL_TAIL));
+    var s = l0 + (1 - l0 - REVEAL_TAIL) * i / (n - 1);
+    return ease((p - s) / .2);
+  }
+  /* The camera: one continuous move per scene, from the scene's first frame to its last.
+     A scene may name its own in data/video-visuals/<ID>.json ("camera": {move, amount});
+     otherwise one is picked by hash so neighbouring scenes differ. Eleven moves, and no
+     video has more than eleven scenes, so every scene of a video can have its own. */
+  var CAMERA_MOVES = ["push", "pull", "driftLeft", "driftRight", "driftUp", "driftDown", "panLeft", "panRight", "panUp", "panDown", "tilt"];
+  var CAMERA_ROTATE = 8;   /* 8 and 11 share no factor, so 11 scenes always get 11 different moves */
+  function cameraFor(ov, sceneNo, seed) {
+    var m = ov && typeof ov.camera === "object" && ov.camera ? ov.camera : null;
+    var move = m && typeof m.move === "string" ? m.move : "";
+    var amount = m && isFinite(+m.amount) ? +m.amount : 0;
+    if (!move && ov && isFinite(+ov.pushIn)) { move = "push"; amount = Math.max(0, +ov.pushIn - 1); }
+    if (CAMERA_MOVES.indexOf(move) < 0) move = CAMERA_MOVES[(hashStr(String(seed)) + (sceneNo | 0) * CAMERA_ROTATE) % CAMERA_MOVES.length];
+    amount = Math.max(.02, Math.min(.12, amount || .06));
+    return { move: move, amount: amount };
+  }
 
   /* ---------------------------------------------------------------- drawing primitives */
   function rr(c, x, y, w, h, r) {
@@ -964,7 +990,7 @@
   function dSmart(c, R, p, o) {
     var n = o.items.length, gap = 24, w = (R.w - gap * (n - 1)) / n, h = R.h - 40;
     o.items.forEach(function (it, i) {
-      var x = R.x + i * (w + gap), y = R.y + 20, t = stage(p, i, n), col = C(["accent", "good", "warn", "accent2"][i % 4]);
+      var x = R.x + i * (w + gap), y = R.y + 20, t = staggered(p, i, n), col = C(["accent", "good", "warn", "accent2"][i % 4]);
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 20);
         cardBox(c, x, y, w, h, col, 24);
@@ -981,7 +1007,7 @@
       T(c, title, R.x + 10, y - 60, 22, col, 900, "left");
       var n = 4, w = 160, gap = (R.w - 20 - w * n) / (n - 1);
       ["Design", "Make", "Assemble", "Final product"].forEach(function (s, i) {
-        var x = R.x + 10 + i * (w + gap), t = stage(p, i, n);
+        var x = R.x + 10 + i * (w + gap), t = staggered(p, i, n);
         fade(c, t, function () {
           cardBox(c, x, y - 36, w, 72, col, 16); T(c, s, x + w / 2, y, 20, P.ink, 800, "center", w - 12);
           if (i < n - 1) arrow(c, x + w + 6, y, x + w + gap - 6, y, hexA(P.ink, .6), 3);
@@ -1042,7 +1068,7 @@
     var w = Math.min(300, (R.w - gap * (per - 1)) / per), h = rows === 2 ? (R.h - 40) / 2 - 10 : Math.min(R.h - 40, 340);
     items.forEach(function (it, i) {
       var r = Math.floor(i / per), cc = i % per, rowN = Math.min(per, n - r * per), totalW = rowN * w + (rowN - 1) * gap;
-      var x = R.x + (R.w - totalW) / 2 + cc * (w + gap), y = R.y + (rows === 2 ? r * (h + 20) : (R.h - h) / 2 - 10), t = stage(p, i, n), col = C(CYCLE5[i % 5]);
+      var x = R.x + (R.w - totalW) / 2 + cc * (w + gap), y = R.y + (rows === 2 ? r * (h + 20) : (R.h - h) / 2 - 10), t = staggered(p, i, n), col = C(CYCLE5[i % 5]);
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 14);
         cardBox(c, x, y, w, h, col, 22);
@@ -1064,7 +1090,7 @@
     var w = (R.w - gap * (cols - 1)) / cols, h = (R.h - 20 - gap * (rows - 1)) / rows, oy = 0;
     if (rows === 1 && h > 320) { oy = (h - 320) / 2; h = 320; }
     items.forEach(function (it, i) {
-      var cc = i % cols, r = Math.floor(i / cols), x = R.x + cc * (w + gap), y = R.y + 10 + oy + r * (h + gap), t = stage(p, i, n), col = C(["accent", "warn", "good", "accent2"][i % 4]);
+      var cc = i % cols, r = Math.floor(i / cols), x = R.x + cc * (w + gap), y = R.y + 10 + oy + r * (h + gap), t = staggered(p, i, n), col = C(["accent", "warn", "good", "accent2"][i % 4]);
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 14);
         cardBox(c, x, y, w, h, col, 22);
@@ -1123,7 +1149,7 @@
     pic(c, "quest", cx, cy, 70, DARK); T(c, "RECAP", cx, cy + 162, 22, C("accent"), 900, "center");
     var x0 = R.x + 370, w = R.w - 370, h = Math.min(130, (R.h - 30 - 18 * (n - 1)) / n), top = R.y + (R.h - (h * n + 18 * (n - 1))) / 2;
     o.labels.forEach(function (l, i) {
-      var y = top + i * (h + 18), a = stage(p, i, n), col = C(["accent", "good", "warn", "accent2"][i % 4]);
+      var y = top + i * (h + 18), a = staggered(p, i, n), col = C(["accent", "good", "warn", "accent2"][i % 4]);
       fade(c, a, function () {
         c.save(); c.translate((1 - a) * 30, 0);
         cardBox(c, x0, y, w, h, col, 18);
@@ -1319,7 +1345,7 @@
       T(c, cl.h || "", cx, top + headH / 2, fitSize(c, cl.h || "", colW - 18, 18, 16, 850), col, 850, "center", colW - 18);
     });
     rows.forEach(function (r, i) {
-      var y = top + headH + i * rowH, t = stage(p, i, nR);
+      var y = top + headH + i * rowH, t = staggered(p, i, nR);
       if (i % 2 === 0) { c.fillStyle = hexA(P.ink, .035); c.fillRect(R.x, y, R.w, rowH); }
       line(c, R.x, y + rowH, R.x + R.w, y + rowH, hexA(P.ink, .1), 1);
       fade(c, t, function () {
@@ -1353,7 +1379,7 @@
     var top = R.y + 9 + Math.max(0, (R.h - 18 - noteH - (h * rows2 + gap * (rows2 - 1))) / 2);
     items.forEach(function (it, i) {
       var cc = i % cols, rw = Math.floor(i / cols), x = R.x + cc * (w + gap), y = top + rw * (h + gap);
-      var t = stage(p, i, n), col = C(it.c || CYCLE5[i % 5]);
+      var t = staggered(p, i, n), col = C(it.c || CYCLE5[i % 5]);
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 14);
         cardBox(c, x, y, w, h, col, 20);
@@ -1384,7 +1410,7 @@
     var railY = R.y + 34 + off, cardY = railY + 44;
     line(c, R.x + 12, railY, R.x + R.w - 12, railY, hexA(P.ink, .2), 3);
     items.forEach(function (it, i) {
-      var cx = R.x + w / 2 + i * (w + gap), t = stage(p, i, n), col = C(it.c || CYCLE5[i % 5]);
+      var cx = R.x + w / 2 + i * (w + gap), t = staggered(p, i, n), col = C(it.c || CYCLE5[i % 5]);
       fade(c, t, function () {
         dot(c, cx, railY, 12, col);
         dot(c, cx, railY, 5, DARK);
@@ -1582,7 +1608,7 @@
     var tp = listTagPlan(c, items, wTot, LIST_TAG), tagW = tp.tagW;
     var plan = listPlan(c, items, wTot - tagW, rowH - 14 - tp.extra, 24);
     items.forEach(function (it, i) {
-      var y = R.y + 4 + i * (rowH + gap), cy = y + rowH / 2, t = stage(p, i, n), on = i === active;
+      var y = R.y + 4 + i * (rowH + gap), cy = y + rowH / 2, t = staggered(p, i, n), on = i === active;
       var col = C(it.c || CYCLE5[i % 5]);
       if (i < n - 1) line(c, R.x + 4, y + rowH + gap / 2, R.x + R.w - 6, y + rowH + gap / 2, hexA(P.ink, .1), 1);
       fade(c, t, function () {
@@ -1607,7 +1633,7 @@
     var plan = listPlan(c, items, wMin - tagW, rowH - 14 - tp.extra, 22);
     items.forEach(function (it, i) {
       var x = R.x + 6 + i * step, y = R.y + 5 + i * (rowH + gap), cy = y + rowH / 2;
-      var t = stage(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
+      var t = staggered(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
       var textX = x + 20, wTot = R.x + R.w - textX - 8;
       fade(c, t, function () {
         c.save(); c.translate((1 - t) * 12, 0);
@@ -1639,7 +1665,7 @@
     items.forEach(function (it, i) {
       var x = R.x + (i % 2) * (colW + 56), rw = Math.floor(i / 2);
       var y = R.y + 5 + rw * (rowH + gap), cy = y + rowH / 2;
-      var t = stage(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
+      var t = staggered(p, i, n), on = i === active, col = C(it.c || CYCLE5[i % 5]);
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 12);
         badge(c, x + 16, cy, 15, col, i + 1, 16);
@@ -1661,7 +1687,7 @@
     line(c, cx0, railY, cxN, railY, hexA(P.ink, .16), 3);
     line(c, cx0, railY, cx0 + (cxN - cx0) * Math.min(1, (active + .5) / n), railY, P.accent, 3);
     items.forEach(function (it, i) {
-      var cx = R.x + colW / 2 + i * (colW + gap), t = stage(p, i, n), on = i === active;
+      var cx = R.x + colW / 2 + i * (colW + gap), t = staggered(p, i, n), on = i === active;
       var col = C(it.c || CYCLE5[i % 5]);
       fade(c, t, function () {
         c.save(); c.translate(0, (1 - t) * 12);
@@ -1682,7 +1708,7 @@
     var off = Math.max(0, (avail - (92 + plan.need)) / 2);
     var chipY = R.y + 36 + off, textTop = chipY + 34;
     items.forEach(function (it, i) {
-      var cx = R.x + colW / 2 + i * (colW + gap), t = stage(p, i, n), on = i === active;
+      var cx = R.x + colW / 2 + i * (colW + gap), t = staggered(p, i, n), on = i === active;
       var col = C(it.c || CYCLE5[i % 5]);
       if (i < n - 1) fade(c, t, function () {
         arrow(c, cx + 26, chipY, cx + colW / 2 + gap - 22, chipY, hexA(P.ink, .45), 3);
@@ -1709,7 +1735,7 @@
     var small = listPlan(c, items, wTot - tagW, rowH - 10 - tp.extra, 22);
     var big = listPlan(c, [items[active]], wTot - tagW, rowH - 10 - tp.extra, 28);
     items.forEach(function (it, i) {
-      var y = R.y + 4 + i * (rowH + gap), cy = y + rowH / 2, t = stage(p, i, n), on = i === active;
+      var y = R.y + 4 + i * (rowH + gap), cy = y + rowH / 2, t = staggered(p, i, n), on = i === active;
       var col = C(it.c || CYCLE5[i % 5]);
       fade(c, t, function () {
         var ns = on ? Math.max(26, Math.min(58, rowH * .5)) : 24;
@@ -2566,6 +2592,15 @@
       if (pw !== pxW || ph !== pxH) { pxW = canvas.width = snap.width = pw; pxH = canvas.height = snap.height = ph; return true; }
       return false;
     }
+    /* ---------- camera ----------
+       Every scene gets a continuous camera move across its whole duration, so no scene
+       is ever a still picture: a slow push in, a slow pull out, a drift along one axis
+       or a slow pan. The move for a scene is its own "camera" in data/video-visuals/<ID>.json
+       ({"move":"push","amount":.06}) or, when the file does not name one, is picked from the
+       scene's content: one of the moves below, rotated by a stable hash of the video id and
+       the scene number, so no two scenes of a video share a move (CAMERA_ROTATE). The old
+       "pushIn" entry is read as a push of that amount, so older files mean what they did.
+       The math lives at module scope (cameraFor) so the motion check reads the same code. */
     function drawStill(now) {
       var ov = VIS && VIS.scenes ? VIS.scenes[String(idx)] : null;
       var name = stillName(ov);
@@ -2577,16 +2612,25 @@
       /* cover-fit: fills the frame without stretching if the aspect differs */
       var s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
       var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-      /* optional slow push in on the still (scene 10: 1.0 -> 1.06 across the scene) */
-      var pin = ov && isFinite(+ov.pushIn) ? Math.max(1, Math.min(1.2, +ov.pushIn)) : 1;
-      var z = 1;
-      if (pin > 1 && L[idx]) {
-        var pp = (started || playing) ? Math.max(0, Math.min(1, local / L[idx])) : 0;
-        z = REDUCED ? 1 : 1 + (pin - 1) * pp;
-      }
+      /* the camera: one transform tweened from the scene's first frame to its last */
+      var cam = cameraFor(ov, idx, video ? video.video_id : currentId);
+      var pp = (started || playing) ? Math.max(0, Math.min(1, local / L[idx])) : 0;
+      var e = ease(pp), amt = cam.amount, dx = 0, dy = 0, z = 1;
+      if (cam.move === "push") z = 1 + amt * e;
+      else if (cam.move === "pull") z = 1 + amt * (1 - e);
+      else if (cam.move === "driftLeft") { z = 1 + amt * .5; dx = dw * .4 * amt * (e - .5); }
+      else if (cam.move === "driftRight") { z = 1 + amt * .5; dx = -dw * .4 * amt * (e - .5); }
+      else if (cam.move === "driftUp") { z = 1 + amt * .5; dy = dh * .4 * amt * (e - .5); }
+      else if (cam.move === "driftDown") { z = 1 + amt * .5; dy = -dh * .4 * amt * (e - .5); }
+      else if (cam.move === "panLeft") { z = 1 + amt * .7; dx = dw * .3 * amt * e; }
+      else if (cam.move === "panRight") { z = 1 + amt * .7; dx = -dw * .3 * amt * e; }
+      else if (cam.move === "panUp") { z = 1 + amt * .7; dy = dh * .3 * amt * e; }
+      else if (cam.move === "panDown") { z = 1 + amt * .7; dy = -dh * .3 * amt * e; }
+      else { z = 1 + amt * .6; dy = dh * .25 * amt * (e - .5); dx = dw * .15 * amt * (e - .5); }   /* tilt */
+      if (REDUCED) { z = 1; dx = 0; dy = 0; }
       ctx.save();
       ctx.globalAlpha = a;
-      if (z !== 1) { ctx.translate(W / 2, H * .5); ctx.scale(z, z); ctx.translate(-W / 2, -H * .5); }
+      if (z !== 1 || dx || dy) { ctx.translate(W / 2 + dx, H * .5 + dy); ctx.scale(z, z); ctx.translate(-W / 2, -H * .5); }
       ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
       ctx.restore();
       /* Light scrim: 22% across the whole frame, a soft bottom fade behind the caption band and a
@@ -2641,8 +2685,10 @@
       var vis = [], placed = [], i;
       for (i = 0; i < list.length; i++) {
         var co = list[i], st = cardAnim[i], on = line >= 0 && co.cue === line;
+        /* a card stays once it has appeared: a later line does not take the earlier points away */
+        if (on) st.seen = true;
         var v = 0, sc = 1;
-        if (on) {
+        if (on || (st.seen && line >= 0)) {
           if (!st.on || instant) { st.on = true; st.start = instant ? now - 1000 : now; }
           st.hideAt = 0;
           var k = instant ? 1 : ease((now - st.start) / 250);
@@ -2650,7 +2696,7 @@
         } else {
           if (st.on) { st.on = false; st.hideAt = instant ? now - 1000 : now + 400; }
           if (st.hideAt && !instant && now - st.hideAt < 200) v = 1 - ease((now - st.hideAt) / 200);
-          else { st.hideAt = 0; v = 0; }
+          else { st.hideAt = 0; v = 0; st.seen = false; }
         }
         vis.push({ co: co, v: v, sc: sc });
       }
@@ -3247,7 +3293,11 @@
       auto: autoSpec,
       specs: SPECS,
       full: fullWidth,
-      layouts: listLayoutsFor
+      layouts: listLayoutsFor,
+      /* the camera is pure math over the scene progress, so the motion check can read it */
+      camera: cameraFor,
+      cameraMoves: CAMERA_MOVES,
+      stagger: staggered
     }
   };
 })();

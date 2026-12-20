@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U1_0201",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "flow": {
@@ -28,7 +34,11 @@
           "note": "Resources to finished product: a chain of three links"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -84,7 +94,11 @@
           "note": "Judge each firm by its main work"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -136,7 +150,11 @@
           "note": "A second division: ownership, not the kind of work"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -164,7 +182,11 @@
           "note": "The same bean passes through all three sectors to your cup"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -192,7 +214,17 @@
           "note": "One firm, three sectors: a business can span them all"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -227,7 +259,17 @@
           "note": "So these businesses sit in the public sector, not the private one"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     }
   }
 }

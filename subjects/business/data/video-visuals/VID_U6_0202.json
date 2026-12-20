@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U6_0202",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "matrix": {
@@ -44,7 +50,11 @@
           "note": "One business, many countries: the UK is home, Malaysia and Spain are hosts"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -78,7 +88,11 @@
           "note": "Owning operations abroad is what makes it an MNC"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -107,7 +121,17 @@
           "note": "Profit per bike: £60 at home, £90 in Malaysia. £30 more, so £600,000 on 20,000 bikes"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
+    "4": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -137,7 +161,11 @@
           "note": "Investment the host country did not have to pay for itself"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -171,7 +199,11 @@
           "note": "Each figure is a different advantage flowing into the host country"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -201,7 +233,23 @@
           "note": "Not all the profit stays local: some is repatriated"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     }
   }
 }

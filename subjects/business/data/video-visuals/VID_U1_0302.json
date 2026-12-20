@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U1_0302",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "flow": {
@@ -34,7 +40,11 @@
           "note": "Profit is not a method of measuring business size"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -68,7 +78,11 @@
           "note": "On both rulers the factory dwarfs the stall"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -93,7 +107,11 @@
           "note": "Over ten times bigger than the stall on this ruler"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -118,7 +136,11 @@
           "note": "One method makes a business look giant while another calls it modest"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -160,7 +182,11 @@
           "note": "The larger business by sales earned the smaller profit: profit is not a size measure"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -199,7 +225,29 @@
           "note": "Each measure works best inside one industry; comparing across industries misleads"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     }
   }
 }

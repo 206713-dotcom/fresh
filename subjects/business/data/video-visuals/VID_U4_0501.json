@@ -2,41 +2,77 @@
   "schema": 1,
   "video_id": "VID_U4_0501",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "matrix": {
           "cols": [
             "Effect",
-            { "h": "Poor quality", "c": "bad" },
-            { "h": "Consistent quality", "c": "good" }
+            {
+              "h": "Poor quality",
+              "c": "bad"
+            },
+            {
+              "h": "Consistent quality",
+              "c": "good"
+            }
           ],
           "rows": [
             {
               "l": "The customer",
               "cells": [
-                { "t": "Complaint, refund, replacement", "c": "bad" },
-                { "t": "Loyalty and repeat orders", "c": "good", "hl": true }
+                {
+                  "t": "Complaint, refund, replacement",
+                  "c": "bad"
+                },
+                {
+                  "t": "Loyalty and repeat orders",
+                  "c": "good",
+                  "hl": true
+                }
               ]
             },
             {
               "l": "Reputation",
               "cells": [
-                { "t": "An angry review pushes buyers away", "c": "bad" },
-                { "t": "Reputation protected", "c": "good" }
+                {
+                  "t": "An angry review pushes buyers away",
+                  "c": "bad"
+                },
+                {
+                  "t": "Reputation protected",
+                  "c": "good"
+                }
               ]
             },
             {
               "l": "Price",
               "cells": [
-                { "t": "Cutting price to win sales", "c": "bad" },
-                { "t": "A higher price instead of a cut", "c": "good", "hl": true }
+                {
+                  "t": "Cutting price to win sales",
+                  "c": "bad"
+                },
+                {
+                  "t": "A higher price instead of a cut",
+                  "c": "good",
+                  "hl": true
+                }
               ]
             }
           ],
           "note": "Quality protects revenue and reputation, and keeps Kestrel out of price wars"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -70,7 +106,11 @@
           "note": "Rework time adds to the cost of every faulty bottle"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -98,7 +138,17 @@
           "note": "Detection, not prevention: the fault has already been made"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
+    "4": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -132,7 +182,17 @@
           "note": "Standards are built in, so far fewer bottles fail"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -164,7 +224,11 @@
           "note": "QA costs £9,500 a year, so Kestrel saves £4,500 net over 50 production weeks"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     },
     "8": {
       "spec": {
@@ -193,7 +257,17 @@
           ]
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     }
   }
 }

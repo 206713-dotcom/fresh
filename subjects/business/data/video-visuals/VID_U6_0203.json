@@ -2,6 +2,18 @@
   "schema": 1,
   "video_id": "VID_U6_0203",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
+    },
+    "1": {
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
     "2": {
       "spec": {
         "matrix": {
@@ -50,7 +62,11 @@
           "note": "Nobody agreed to it: both land outside the deal"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -84,7 +100,11 @@
           "note": "One route choice, £7,800 a year carried by the café"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -119,7 +139,11 @@
           "note": "Sunridge pays none of it: that is the price of an external cost"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -147,7 +171,11 @@
           "note": "Benefits third parties receive free"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -175,7 +203,17 @@
           "note": "The business saves and the town pays more"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "8": {
       "spec": {
@@ -206,7 +244,17 @@
           "note": "Some effects are still left unpriced"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     }
   }
 }

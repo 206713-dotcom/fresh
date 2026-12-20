@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U6_0301",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -24,7 +30,11 @@
           ]
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -57,7 +67,17 @@
           "note": "Growing sales meant using far more of the lake"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
+    "3": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -105,7 +125,11 @@
           "note": "The drink is the same, yet less water, plastic and fuel is used"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -136,7 +160,11 @@
           "note": "Looking after the environment protects the brand and the profit"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -179,7 +207,11 @@
           "note": "Each rule adds to costs"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -213,7 +245,23 @@
           "note": "Cost per bottle rises from 42p to 45p, so profit is squeezed"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     }
   }
 }

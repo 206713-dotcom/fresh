@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U6_02",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "hbars": {
@@ -31,7 +37,11 @@
           "note": "The price of cocoa excludes the damage, so the market overproduces"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -59,7 +69,11 @@
           "note": "The firm gains too: trained workers make fewer mistakes"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -107,7 +121,11 @@
           "note": "One weak pillar tilts the platform"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -131,7 +149,11 @@
           "note": "Cheaper inputs lift short-term margin but may hide child labour"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -165,7 +187,17 @@
           "note": "Ignoring concerns can escalate reputational damage and invite legal action"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -195,7 +227,17 @@
           "note": "Costs rise, but sales hold and the town keeps clean water"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     }
   }
 }

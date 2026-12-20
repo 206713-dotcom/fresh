@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U2_0101",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -35,7 +41,11 @@
           "note": "Every hire follows the same sequence of stages"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -87,7 +97,17 @@
           "note": "Two papers: one sets out the work, the other the person who fits it"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
+    },
+    "3": {
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -150,7 +170,11 @@
           "note": "Internal is quick and cheap; external brings fresh ideas for a price"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -184,7 +208,11 @@
           "note": "Step by step the pile shrinks from forty to four"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -214,7 +242,11 @@
           "note": "Combining tests and interview notes gives a fairer, more reliable choice"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -277,7 +309,17 @@
           "note": "Priya's proven skill makes her the safer choice"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     }
   }
 }

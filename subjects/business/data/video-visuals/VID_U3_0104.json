@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U3_0104",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -35,7 +41,11 @@
           "note": "Market segmentation: groups of buyers with similar needs"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -67,7 +77,17 @@
           "note": "Each band buys differently; all four total 20,000 buyers"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
+    },
+    "3": {
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -97,7 +117,11 @@
           "note": "Smallest group, biggest revenue"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -125,7 +149,17 @@
           "note": "Weather, terrain and travel differ, so each branch stocks differently"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -150,7 +184,11 @@
           ]
         }
       },
-      "layout": "split"
+      "layout": "split",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     },
     "8": {
       "spec": {
@@ -178,7 +216,23 @@
           "note": "Revenue exceeds the extra cost, so the segment pays"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
+    },
+    "10": {
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     }
   }
 }

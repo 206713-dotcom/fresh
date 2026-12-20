@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U5_04",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "hbars": {
@@ -42,7 +48,11 @@
           "note": "Non-current £180,000 + current £50,000 = total assets £230,000"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -69,9 +79,16 @@
           ],
           "prefix": "£",
           "max": 230000,
-          "ref": { "v": 230000, "l": "Total assets £230,000" },
+          "ref": {
+            "v": 230000,
+            "l": "Total assets £230,000"
+          },
           "note": "Total liabilities £110,000: owners' equity is still to be added"
         }
+      },
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
       }
     },
     "3": {
@@ -106,7 +123,11 @@
           "note": "£40,000 + £70,000 + £120,000 = £230,000: the scale levels perfectly"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -140,7 +161,11 @@
           "note": "Check: £180,000 of non-current assets + £10,000 working capital = £190,000"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -155,7 +180,10 @@
               "l": "Assets counted",
               "cells": [
                 "£50,000 current assets",
-                { "t": "£26,000, stock removed", "c": "warn" }
+                {
+                  "t": "£26,000, stock removed",
+                  "c": "warn"
+                }
               ]
             },
             {
@@ -168,15 +196,39 @@
             {
               "l": "Ratio",
               "cells": [
-                { "t": "1.25:1", "c": "good", "hl": true },
-                { "t": "0.65:1", "c": "bad", "hl": true }
+                {
+                  "t": "1.25:1",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "0.65:1",
+                  "c": "bad",
+                  "hl": true
+                }
               ]
             }
           ],
           "note": "Stock is 48% of current assets (£24,000 of £50,000), so liquid cover is weaker"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     }
   }
 }

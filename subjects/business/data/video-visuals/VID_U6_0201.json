@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U6_0201",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "flow": {
@@ -28,7 +34,11 @@
           "note": "Events in one place are felt in another"
         }
       },
-      "layout": "split"
+      "layout": "split",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -58,7 +68,11 @@
           "note": "Two big forces pushed globalisation forward"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -95,7 +109,17 @@
           "note": "Two more forces deepened the links between economies"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
+    "4": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -120,7 +144,11 @@
           "note": "A 10% tariff adds £10: the import price becomes £110"
         }
       },
-      "layout": "split"
+      "layout": "split",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -153,7 +181,11 @@
           ]
         }
       },
-      "layout": "split"
+      "layout": "split",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -207,7 +239,17 @@
           "note": "Meridian faces a smaller, pricier import threat"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     }
   }
 }

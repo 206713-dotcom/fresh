@@ -2,6 +2,18 @@
   "schema": 1,
   "video_id": "VID_U3_03",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
+    "1": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
+    },
     "2": {
       "spec": {
         "series": {
@@ -37,6 +49,10 @@
           ],
           "note": "Read the curve before acting: launch spending early, differentiation at maturity, cost control late"
         }
+      },
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
       }
     },
     "3": {
@@ -67,7 +83,11 @@
           "note": "Choose the extension that fits the segment"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -94,7 +114,11 @@
           }
         ]
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -138,7 +162,11 @@
           "note": "Premium Nimbus One: skimming recovers costs first, then promotion can follow"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -168,7 +196,11 @@
           "note": "Direct keeps control; indirect widens reach. Ecommerce adds delivery, returns and security costs"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -198,7 +230,17 @@
           "note": "Information builds understanding, persuasion lifts desire, offers trigger action"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     }
   }
 }

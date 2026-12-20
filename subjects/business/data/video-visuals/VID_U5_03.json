@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U5_03",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "stat": {
@@ -28,7 +34,11 @@
           "note": "£120,000 − £45,000 = £75,000 gross profit"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -54,7 +64,11 @@
           ]
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -88,7 +102,11 @@
           "note": "Retained profit funds a second van or a wider stock of fencing materials"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -118,7 +136,11 @@
           "note": "Compare with last year's statement before the problem becomes a crisis"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -149,7 +171,17 @@
           "note": "Revenue can grow while profit shrinks if costs rise faster"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -184,7 +216,11 @@
           "note": "Clear for one period; a single year never tells the whole story"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     }
   }
 }

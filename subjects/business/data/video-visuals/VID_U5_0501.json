@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U5_0501",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "matrix": {
@@ -44,7 +50,11 @@
           "note": "Brackwell's profit is nearly three times bigger; Alderleaf keeps more of every pound"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -79,7 +89,11 @@
           "note": "Both ratios come from the same funnel of numbers"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -108,7 +122,17 @@
           "note": "62.5p kept from every £1 of sales before expenses"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
+    },
+    "4": {
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -134,7 +158,11 @@
           "note": "A bigger return from every pound invested"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -185,7 +213,11 @@
           "note": "Profit up, but capital up faster, so ROCE falls to 20%"
         }
       },
-      "layout": "split"
+      "layout": "split",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -233,7 +265,23 @@
           "note": "Ratios make a tiny firm and a chain comparable"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     }
   }
 }

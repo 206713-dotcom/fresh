@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U1_0401",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -35,7 +41,11 @@
           "note": "The business and the owner are the same in law"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -82,7 +92,11 @@
           "note": "Partners share the capital, the work and the profit"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -116,7 +130,11 @@
           "note": "The owners' personal assets are protected"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -150,7 +168,11 @@
           "note": "More capital as it grows, but a PLC faces costly setup and strict public disclosure"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -206,7 +228,23 @@
           "note": "The chain grows fast without spending its own capital"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "8": {
       "spec": {
@@ -234,7 +272,23 @@
           "note": "Loyal community support, but social goals can raise costs"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
+    "10": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     }
   }
 }

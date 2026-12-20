@@ -20,7 +20,11 @@
           "side": "left",
           "cue": 0
         }
-      ]
+      ],
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     },
     "1": {
       "still": "scene-02.jpg",
@@ -66,7 +70,11 @@
           "side": "right",
           "cue": 1
         }
-      ]
+      ],
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "2": {
       "still": "scene-03.jpg",
@@ -116,7 +124,11 @@
           "side": "right",
           "cue": 1
         }
-      ]
+      ],
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "3": {
       "still": "scene-04.jpg",
@@ -178,7 +190,11 @@
           "side": "right",
           "cue": 4
         }
-      ]
+      ],
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "4": {
       "still": "scene-05.jpg",
@@ -198,7 +214,39 @@
           "side": "right",
           "cue": 5
         }
-      ]
+      ],
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      },
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Land supplies the materials",
+              "s": "flour, premises",
+              "c": "good"
+            },
+            {
+              "l": "Labour brings the skill",
+              "s": "the bakers and their long early hours",
+              "c": "accent"
+            },
+            {
+              "l": "Capital provides the ovens",
+              "s": "equipment that does the work",
+              "c": "warn"
+            },
+            {
+              "l": "Enterprise sets the plan",
+              "s": "and carries the risk",
+              "c": "accent2"
+            }
+          ],
+          "note": "Every factor combined deliberately"
+        }
+      },
+      "layout": "full"
     },
     "5": {
       "still": "scene-06.jpg",
@@ -249,7 +297,11 @@
           "side": "right",
           "cue": 2
         }
-      ]
+      ],
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "6": {
       "still": "scene-07.jpg",
@@ -343,7 +395,11 @@
           "side": "right",
           "cue": 1
         }
-      ]
+      ],
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "7": {
       "still": "scene-08.jpg",
@@ -363,7 +419,11 @@
           "side": "right",
           "cue": 2
         }
-      ]
+      ],
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "8": {
       "still": "scene-09.jpg",
@@ -415,11 +475,19 @@
           "side": "left",
           "cue": 1
         }
-      ]
+      ],
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "9": {
       "still": "scene-10.jpg",
-      "pushIn": 1.06
+      "pushIn": 1.06,
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     }
   }
 }

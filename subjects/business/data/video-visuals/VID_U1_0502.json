@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U1_0502",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "matrix": {
@@ -38,7 +44,11 @@
           "note": "Shareholders are owners of a limited company"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -63,7 +73,11 @@
           "note": "Same bakery, three separate wish lists."
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -101,7 +115,17 @@
           "note": "One decision can reward one group and punish another."
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
+    "4": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -129,7 +153,11 @@
           "note": "Both sides cannot win."
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -159,7 +187,17 @@
           "note": "One staff grievance became a customer and owner problem."
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "8": {
       "spec": {
@@ -193,7 +231,17 @@
           "note": "Every stakeholder acted, so each one shaped the outcome."
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     }
   }
 }

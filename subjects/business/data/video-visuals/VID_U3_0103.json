@@ -2,6 +2,18 @@
   "schema": 1,
   "video_id": "VID_U3_0103",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
+    },
+    "1": {
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
+    },
     "2": {
       "spec": {
         "matrix": {
@@ -58,7 +70,11 @@
           "note": "Broad and cheap, or small and specialised: neither choice is automatically better"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -92,7 +108,11 @@
           "note": "Brightline shifts fifty times the volume; Cairn Edge charges more than five times as much for each pair"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -122,7 +142,17 @@
           "note": "Buyers are scattered across the country, so losing one customer means almost nothing"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
+    "5": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -144,7 +174,11 @@
           ]
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -174,7 +208,11 @@
           "note": "A niche rests on so few buyers that one change in fashion or one large entrant can undo years of work"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "8": {
       "spec": {
@@ -202,7 +240,17 @@
           "note": "A niche suits skill and closeness to customers; a mass market needs scale and finance"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     }
   }
 }

@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U1_0501",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -25,7 +31,11 @@
           "note": "An objective is a target the business works towards"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -73,7 +83,11 @@
           "note": "Two objectives, two very different moods"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -107,7 +121,11 @@
           "note": "The doors stay open"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -136,7 +154,11 @@
           "note": "Without a written goal there is nothing to compare the number with"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -158,7 +180,11 @@
           "note": "Growth is written down and checked against last year"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -186,7 +212,35 @@
           "note": "Market share is the part of total market sales one business holds"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
+    },
+    "10": {
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     }
   }
 }

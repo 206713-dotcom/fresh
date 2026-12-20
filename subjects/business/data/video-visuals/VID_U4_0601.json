@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U4_0601",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -35,7 +41,11 @@
           "note": "Each factor changes running costs, so firms compare sites"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -69,7 +79,11 @@
           "note": "A busy unit with higher rent can beat a cheap quiet one"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -123,7 +137,11 @@
           "note": "Kestrel can accept a longer commute; Cedar and Steam cannot"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -150,7 +168,11 @@
           "note": "Site B saves £60,000 a year, even after £60,000 of extra freight"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -213,7 +235,23 @@
           "note": "Labour costs, taxes, incentives, infrastructure and market size pull in different directions"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "8": {
       "spec": {
@@ -247,7 +285,17 @@
           "note": "The extra £9,000 buys thousands of potential customers every day"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     }
   }
 }

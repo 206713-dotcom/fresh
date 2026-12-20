@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U5_01",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -35,7 +41,11 @@
           "note": "Short-term: stock and bills, under one year. Long-term: machinery, many years."
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -65,7 +75,11 @@
           "note": "One source cannot fund both: the need splits into two streams"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -101,7 +115,11 @@
           "note": "Limit: savings are finite, and spent profit is less cash for emergencies"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -131,7 +149,11 @@
           "note": "Large sums come quickly, but interest and repayment continue when sales fall"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -184,7 +206,11 @@
           "note": "Neither source is free: choose on duration, cost and legal form"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -212,7 +238,17 @@
           "note": "Each source is matched to its purpose, so refinancing risk falls"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     }
   }
 }

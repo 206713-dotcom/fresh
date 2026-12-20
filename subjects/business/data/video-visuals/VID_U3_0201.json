@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U3_0201",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -25,7 +31,11 @@
           "note": "Evidence guides the recipe, the price and the launch date"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -77,7 +87,11 @@
           "note": "Both kinds support the same decision"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -111,7 +125,11 @@
           "note": "A bigger sample is more reliable, but it costs more time and money"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -165,7 +183,17 @@
           "note": "Each method answers a different question"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
+    },
+    "5": {
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -199,7 +227,23 @@
           "note": "Quick to reach, but collected for someone else's purpose"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "9": {
       "spec": {
@@ -230,7 +274,17 @@
           "note": "80 replies tallied: the mid price recipe goes ahead"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
+    "10": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     }
   }
 }

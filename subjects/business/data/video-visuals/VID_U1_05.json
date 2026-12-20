@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U1_05",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -35,7 +41,11 @@
           "note": "Each part is clear, so progress can be tracked"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -92,7 +102,11 @@
           "note": "A stakeholder has a direct interest in the firm"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -127,7 +141,11 @@
           "note": "A decision that helps one group may harm another"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -161,7 +179,11 @@
           "note": "The hospital renews the contract; the pressures pull in opposite directions"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -195,7 +217,23 @@
           "note": "A SMART target set today may be replaced next year"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     }
   }
 }

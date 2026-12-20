@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U4_0301",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "hbars": {
@@ -31,7 +37,11 @@
           "note": "Power now comes from sunlight and wind, not fuel that runs out"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -75,7 +85,11 @@
           "note": "Reusing keeps the item; recycling makes new material"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -109,7 +123,11 @@
           "note": "Fewer resources bought, and less thrown away"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "4": {
       "spec": {
@@ -139,7 +157,17 @@
           "note": "Fail a test and the idea is rejected: the refillable glass bottle passes"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
+    },
+    "5": {
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
     },
     "6": {
       "spec": {
@@ -206,7 +234,17 @@
           "note": "The £4,800 outlay is repaid by month 12"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
+    },
+    "7": {
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
     },
     "8": {
       "spec": {
@@ -234,7 +272,17 @@
           "note": "Both goods and services are produced differently, and savings have covered the spend"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
+    },
+    "9": {
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
     }
   }
 }

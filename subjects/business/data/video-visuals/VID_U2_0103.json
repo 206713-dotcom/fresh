@@ -2,6 +2,12 @@
   "schema": 1,
   "video_id": "VID_U2_0103",
   "scenes": {
+    "0": {
+      "camera": {
+        "move": "driftDown",
+        "amount": 0.075
+      }
+    },
     "1": {
       "spec": {
         "reveal": {
@@ -30,7 +36,11 @@
           "note": "Training pays the business: fewer mistakes, less waste"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "panRight",
+        "amount": 0.075
+      }
     },
     "2": {
       "spec": {
@@ -74,7 +84,11 @@
           "note": "Ferngate gains a safer team; Nova gains confidence and skills"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "driftRight",
+        "amount": 0.075
+      }
     },
     "3": {
       "spec": {
@@ -108,7 +122,17 @@
           "note": "Induction turns a stranger into someone who knows where everything is"
         }
       },
-      "layout": "split"
+      "layout": "split",
+      "camera": {
+        "move": "driftLeft",
+        "amount": 0.075
+      }
+    },
+    "4": {
+      "camera": {
+        "move": "panUp",
+        "amount": 0.075
+      }
     },
     "5": {
       "spec": {
@@ -142,7 +166,17 @@
           "note": "Learning by doing, or coaching: the real work carries on while she learns"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "tilt",
+        "amount": 0.075
+      }
+    },
+    "6": {
+      "camera": {
+        "move": "panDown",
+        "amount": 0.075
+      }
     },
     "7": {
       "spec": {
@@ -176,7 +210,17 @@
           "note": "None of the four is behind the counter while they sit in class"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "push",
+        "amount": 0.075
+      }
+    },
+    "8": {
+      "camera": {
+        "move": "driftUp",
+        "amount": 0.075
+      }
     },
     "9": {
       "spec": {
@@ -204,7 +248,17 @@
           "note": "A routine job suits learning by doing; a new technique suits the classroom"
         }
       },
-      "layout": "full"
+      "layout": "full",
+      "camera": {
+        "move": "pull",
+        "amount": 0.075
+      }
+    },
+    "10": {
+      "camera": {
+        "move": "panLeft",
+        "amount": 0.075
+      }
     }
   }
 }
