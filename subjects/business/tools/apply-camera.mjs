@@ -17,7 +17,7 @@ const root = process.cwd();
 const dir = path.join(root, 'data/video-visuals');
 /* same order as CAMERA_MOVES in vplayer.js */
 const ORDER = ['push', 'driftUp', 'pull', 'panLeft', 'driftDown', 'panRight', 'driftRight', 'driftLeft', 'panUp', 'tilt', 'panDown'];
-const AMOUNT = 0.22;
+const AMOUNT = 0.075;
 
 function hashStr(s) {
   let h = 2166136261;

@@ -5,7 +5,7 @@
     "0": {
       "camera": {
         "move": "driftRight",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "1": {
@@ -41,7 +41,7 @@
       "layout": "full",
       "camera": {
         "move": "driftLeft",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "2": {
@@ -86,7 +86,7 @@
       "layout": "split",
       "camera": {
         "move": "panUp",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "3": {
@@ -118,7 +118,7 @@
       "layout": "full",
       "camera": {
         "move": "tilt",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "4": {
@@ -139,13 +139,13 @@
       "layout": "split",
       "camera": {
         "move": "panDown",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "5": {
       "camera": {
         "move": "push",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "6": {
@@ -170,19 +170,19 @@
       "layout": "split",
       "camera": {
         "move": "driftUp",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "7": {
       "camera": {
         "move": "pull",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "8": {
       "camera": {
         "move": "panLeft",
-        "amount": 0.22
+        "amount": 0.075
       }
     }
   }

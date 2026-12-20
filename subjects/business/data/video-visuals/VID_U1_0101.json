@@ -4,76 +4,98 @@
   "scenes": {
     "0": {
       "still": "scene-01.jpg",
-      "hideSpec": true,
-      "callouts": [
+      "objects": [
         {
-          "label": "Open at six",
-          "x": 0.68,
-          "y": 0.215,
-          "side": "right",
-          "cue": 1
+          "icon": "shop",
+          "label": "Fern & Flour",
+          "sub": "a Sheffield bakery",
+          "c": "accent",
+          "at": 0.02
         },
         {
-          "label": "Already stocked",
-          "x": 0.34,
-          "y": 0.68,
-          "side": "left",
-          "cue": 0
+          "icon": "cartF",
+          "label": "Halved delivery",
+          "sub": "not enough flour",
+          "c": "bad",
+          "at": 0.18
+        },
+        {
+          "icon": "factory",
+          "label": "One oven",
+          "sub": "only one batch at a time",
+          "c": "warn",
+          "at": 0.24
+        },
+        {
+          "icon": "doc",
+          "label": "Wedding order",
+          "sub": "due the same night",
+          "c": "accent2",
+          "at": 0.3
+        },
+        {
+          "icon": "scale",
+          "label": "Maya must choose",
+          "sub": "what to bake, what to give up",
+          "c": "good",
+          "at": 0.45
         }
       ],
       "camera": {
         "move": "driftLeft",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "1": {
       "still": "scene-02.jpg",
-      "spec": {
-        "flow": {
-          "steps": [
-            {
-              "l": "Factors are limited",
-              "s": "only so much flour, staff time and one oven",
-              "tag": "limit",
-              "c": "warn"
-            },
-            {
-              "l": "Maya must choose",
-              "s": "she cannot bake everything",
-              "tag": "choice",
-              "c": "accent"
-            },
-            {
-              "l": "Next best alternative forgone",
-              "s": "that forgone option is the opportunity cost",
-              "tag": "cost",
-              "c": "bad"
-            }
-          ],
-          "note": "Opportunity cost is never the thing you chose, it is the value of what you gave up"
-        }
-      },
-      "layout": "full",
-      "hideSpec": true,
-      "callouts": [
+      "objects": [
         {
-          "label": "Three sacks left",
-          "x": 0.37,
-          "y": 0.64,
-          "side": "left",
-          "cue": 1
+          "icon": "field",
+          "label": "Land",
+          "sub": "limited flour",
+          "c": "good",
+          "at": 0.04
         },
         {
-          "label": "Nearly empty",
-          "x": 0.6,
-          "y": 0.85,
-          "side": "right",
-          "cue": 1
+          "icon": "people",
+          "label": "Labour",
+          "sub": "limited staff time",
+          "c": "accent",
+          "at": 0.12
+        },
+        {
+          "icon": "factory",
+          "label": "Capital",
+          "sub": "one oven",
+          "c": "warn",
+          "at": 0.2
+        },
+        {
+          "icon": "scale",
+          "label": "Maya must choose",
+          "sub": "she cannot bake everything",
+          "c": "bad",
+          "at": 0.38
+        },
+        {
+          "icon": "cartF",
+          "label": "Forgone option",
+          "sub": "the next best alternative",
+          "c": "warn",
+          "at": 0.62
+        },
+        {
+          "icon": "coinF",
+          "label": "Opportunity cost",
+          "sub": "the value of what she gave up",
+          "c": "good",
+          "at": 0.8
         }
       ],
+      "layout": "full",
       "camera": {
         "move": "panUp",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "2": {
@@ -127,126 +149,91 @@
       ],
       "camera": {
         "move": "tilt",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "3": {
       "still": "scene-04.jpg",
-      "spec": {
-        "reveal": {
-          "items": [
-            {
-              "l": "Land: natural resources",
-              "s": "the wheat fields that grew Maya's flour",
-              "c": "good"
-            },
-            {
-              "l": "Labour: human effort",
-              "s": "Maya and her two bakers",
-              "c": "accent"
-            },
-            {
-              "l": "Capital: man-made resources",
-              "s": "the ovens, the mixers, the money that bought them",
-              "c": "warn"
-            },
-            {
-              "l": "Enterprise: risk taking",
-              "s": "organises the other three into one productive plan",
-              "c": "accent2"
-            }
-          ],
-          "note": "Business activity combines all four factors of production"
-        }
-      },
-      "layout": "full",
-      "hideSpec": true,
-      "callouts": [
+      "objects": [
         {
+          "icon": "field",
           "label": "Land",
-          "x": 0.225,
-          "y": 0.58,
-          "side": "left",
-          "cue": 1
+          "sub": "wheat fields, natural resources",
+          "c": "good",
+          "at": 0.12
         },
         {
+          "icon": "people",
           "label": "Labour",
-          "x": 0.395,
-          "y": 0.55,
-          "side": "left",
-          "cue": 2
+          "sub": "Maya and her two bakers",
+          "c": "accent",
+          "at": 0.32
         },
         {
+          "icon": "factory",
           "label": "Capital",
-          "x": 0.615,
-          "y": 0.64,
-          "side": "right",
-          "cue": 3
+          "sub": "ovens, mixers, the money that bought them",
+          "c": "warn",
+          "at": 0.52
         },
         {
+          "icon": "bulbF",
           "label": "Enterprise",
-          "x": 0.84,
-          "y": 0.64,
-          "side": "right",
-          "cue": 4
+          "sub": "risk taking, organising the rest",
+          "c": "accent2",
+          "at": 0.74
         }
       ],
+      "layout": "full",
       "camera": {
         "move": "panDown",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "4": {
       "still": "scene-05.jpg",
-      "hideSpec": true,
-      "callouts": [
+      "objects": [
         {
-          "label": "Combined",
-          "x": 0.635,
-          "y": 0.57,
-          "side": "left",
-          "cue": 4
+          "icon": "field",
+          "label": "Land in",
+          "sub": "ingredients and premises",
+          "c": "good",
+          "at": 0.3
         },
         {
-          "label": "Output",
-          "x": 0.765,
-          "y": 0.69,
-          "side": "right",
-          "cue": 5
+          "icon": "people",
+          "label": "Labour in",
+          "sub": "baking skill, long hours",
+          "c": "accent",
+          "at": 0.42
+        },
+        {
+          "icon": "factory",
+          "label": "Capital in",
+          "sub": "the ovens and equipment",
+          "c": "warn",
+          "at": 0.52
+        },
+        {
+          "icon": "bulbF",
+          "label": "Enterprise directs",
+          "sub": "sets the plan, carries the risk",
+          "c": "accent2",
+          "at": 0.62
+        },
+        {
+          "icon": "cartF",
+          "label": "Saleable loaves",
+          "sub": "the output they combine into",
+          "c": "good",
+          "at": 0.84
         }
       ],
+      "layout": "full",
       "camera": {
         "move": "push",
-        "amount": 0.22
-      },
-      "spec": {
-        "reveal": {
-          "items": [
-            {
-              "l": "Land supplies the materials",
-              "s": "flour, premises",
-              "c": "good"
-            },
-            {
-              "l": "Labour brings the skill",
-              "s": "the bakers and their long early hours",
-              "c": "accent"
-            },
-            {
-              "l": "Capital provides the ovens",
-              "s": "equipment that does the work",
-              "c": "warn"
-            },
-            {
-              "l": "Enterprise sets the plan",
-              "s": "and carries the risk",
-              "c": "accent2"
-            }
-          ],
-          "note": "Every factor combined deliberately"
-        }
-      },
-      "layout": "full"
+        "amount": 0.075
+      }
     },
     "5": {
       "still": "scene-06.jpg",
@@ -300,7 +287,7 @@
       ],
       "camera": {
         "move": "driftUp",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "6": {
@@ -398,95 +385,124 @@
       ],
       "camera": {
         "move": "pull",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "7": {
       "still": "scene-08.jpg",
-      "hideSpec": true,
-      "callouts": [
+      "objects": [
         {
+          "icon": "coinF",
           "label": "Added value",
-          "x": 0.27,
-          "y": 0.07,
-          "side": "left",
-          "cue": 1
+          "sub": "£260 created",
+          "c": "good",
+          "at": 0.1
         },
         {
-          "label": "Wages, rent, energy",
-          "x": 0.595,
-          "y": 0.46,
-          "side": "right",
-          "cue": 2
+          "icon": "people",
+          "label": "Wages and rent",
+          "sub": "running costs to pay",
+          "c": "warn",
+          "at": 0.28
+        },
+        {
+          "icon": "bulbF",
+          "label": "Energy and insurance",
+          "sub": "more costs before profit",
+          "c": "bad",
+          "at": 0.34
+        },
+        {
+          "icon": "chartF",
+          "label": "Profit",
+          "sub": "what is left, maybe tiny",
+          "c": "accent",
+          "at": 0.6
+        },
+        {
+          "icon": "scale",
+          "label": "Useful to weigh decisions",
+          "sub": "where value is made and lost",
+          "c": "accent2",
+          "at": 0.82
         }
       ],
+      "layout": "full",
       "camera": {
         "move": "panLeft",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "8": {
       "still": "scene-09.jpg",
-      "spec": {
-        "timeline": {
-          "items": [
-            {
-              "when": "Dawn",
-              "l": "Accepts an opportunity cost",
-              "s": "chooses her bake from limited options",
-              "c": "warn"
-            },
-            {
-              "when": "Morning",
-              "l": "Combines the four factors",
-              "s": "land, labour, capital, enterprise",
-              "c": "accent"
-            },
-            {
-              "when": "Afternoon",
-              "l": "Baked, branded, priced",
-              "s": "the loaves are ready",
-              "c": "accent2"
-            },
-            {
-              "when": "Evening",
-              "l": "Added value realised",
-              "s": "the takings show what she created",
-              "c": "good"
-            }
-          ],
-          "note": "That single day is business activity from start to finish"
-        }
-      },
-      "layout": "full",
-      "hideSpec": true,
-      "callouts": [
+      "objects": [
         {
-          "label": "Cash in",
-          "x": 0.6,
-          "y": 0.375,
-          "side": "right",
-          "cue": 4
+          "icon": "clock",
+          "label": "Dawn",
+          "sub": "accepts an opportunity cost",
+          "c": "warn",
+          "at": 0.12
         },
         {
-          "label": "Queue",
-          "x": 0.185,
-          "y": 0.4,
-          "side": "left",
-          "cue": 1
+          "icon": "people",
+          "label": "Morning",
+          "sub": "combines the four factors",
+          "c": "accent",
+          "at": 0.34
+        },
+        {
+          "icon": "factory",
+          "label": "Afternoon",
+          "sub": "baked, branded, priced",
+          "c": "accent2",
+          "at": 0.56
+        },
+        {
+          "icon": "coinF",
+          "label": "Evening",
+          "sub": "added value realised",
+          "c": "good",
+          "at": 0.78
         }
       ],
+      "layout": "full",
       "camera": {
         "move": "driftDown",
-        "amount": 0.22
+        "amount": 0.075
       }
     },
     "9": {
       "still": "scene-10.jpg",
-      "pushIn": 1.06,
+      "spec": {
+        "steps": {
+          "items": [
+            {
+              "t": "Special loaf sells for £3.60",
+              "i": "coinF",
+              "c": "accent"
+            },
+            {
+              "t": "Bought-in ingredients cost £1.50",
+              "i": "cartF",
+              "c": "bad"
+            },
+            {
+              "t": "Added value = £2.10",
+              "i": "chartF",
+              "c": "good"
+            },
+            {
+              "t": "Name one lever to raise it",
+              "i": "bulbF",
+              "c": "accent2"
+            }
+          ]
+        }
+      },
+      "layout": "full",
       "camera": {
         "move": "panRight",
-        "amount": 0.22
+        "amount": 0.075
       }
     }
   }
