@@ -1,7 +1,8 @@
 import {LESSONS, QUIZZES, QUESTS} from './lessons.js';
 import {LESSON_DEPTH} from './lesson-depth.js';
-import {EXTRA_EXERCISES} from './lesson-practice.js';
+import {EXTRA_EXERCISES} from './lesson-practice.js?v=2';
 import {lessonPreview, challengePreview} from './task-visuals.js';
+import {explainError, outputDifference, onlyPrintsLiterals} from './py-errors.js?v=1';
 import {pseudoView, initPseudo} from './pseudocode-ui.js?v=2';
 // Keep existing questions at the same positions so prior progress remains valid.
 import {startSocial, stopSocial, socialState, lookupFriendCode, sendFriendRequest, acceptFriend, removeFriend, blockStudent, unblockStudent, renameProfile, getNickname, friends, incoming, outgoing, openChat, closeChat, sendMessage, reportMessage} from './social.js';
@@ -85,6 +86,7 @@ let worker = null;
 let workerReady = false;
 let runId = 0;
 let runTimer = null;
+let waitingInput = null; // a run paused at input(), waiting for the student's answer
 let toastTimer = null;
 let cloudStatus = 'device';
 let cloudReady = false;
@@ -475,6 +477,7 @@ async function submitAuthForm(event){
 
 function render(){
   if (user && page === 'home' && current?.context === 'home') return;
+  waitingInput = null;   // a redraw replaces the output, and with it any box input() was waiting in
   // the Pseudocode page keeps its own state: redrawing it while someone types would move the caret
   if (user && page === 'pseudo' && $('ps-code')) return;
   if(!user){$('app').innerHTML=loginGate();return;}
@@ -858,6 +861,7 @@ function editor(value, context) {
     </div>
     <p id="editor-output-label" class="editor-output-label">Output</p>
     <div id="output" class="output" role="status" aria-labelledby="editor-output-label">Click Run code to start.</div>
+    <div id="run-help" class="run-help" hidden></div>
     <div id="feedback"></div>`;
 }
 function lessonView(){const l=LESSONS[lessonIndex];if(!l)return learnView();
@@ -909,11 +913,24 @@ function questCards(limit=QUESTS.length){return `<div class="lesson-grid quest-g
 function questsView(){return `<div class="page-head"><div><h1>Python Challenges</h1><p>Choose a challenge below. Click its card to open the Python editor, write your function and press Check answer.</p></div><span class="tag">${data.questDone.length}/${QUESTS.length} cleared</span></div>${questCards()}`;}
 function questView(){const q=QUESTS[questIndex];const code=data.drafts['quest-'+q.id]??q.starter;return `<div class="page-head"><div><div class="eyebrow">HARD QUEST · ${'★'.repeat(q.difficulty)}</div><h1>${escapeHTML(q.title)}</h1></div><button class="btn btn-light" type="button" data-nav="quests">All quests</button></div><div class="lesson-layout"><div class="guide"><section class="panel"><span class="tag">${escapeHTML(q.topic)}</span><h2 style="margin-top:14px">Mission</h2><p class="task-text">${escapeHTML(q.prompt)}</p><p class="muted">${q.checks} hidden checks · +120 XP</p>${taskPreviewHTML(challengePreview(q.id))}</section><section class="panel"><h2>Small hints 💡</h2><p class="muted">Reveal one at a time.</p><div id="quest-hints">${q.hints.map((x,i)=>`<p class="hint-step" ${i>slotBuff(gameState().wallet?.equipped,'head')?'hidden':''}>${i+1}. ${escapeHTML(x)}</p>`).join('')}</div><button class="btn btn-quiet" type="button" data-action="quest-hint">Reveal hint</button></section></div><section class="panel">${editor(code,'quest')}</section></div>`;}
 function hintForQuiz(q){return `Think about this topic: ${q.question.split(' ').slice(0,5).join(' ')}. Eliminate choices that contradict the definition.`;}
-function feedbackHint(task,error,out,isQuest){
-  if(error){if(/IndentationError|unindent/.test(error))return 'Python uses indentation to group code. Check the spaces after a colon.';if(/SyntaxError/.test(error))return 'Check colons, brackets and quotation marks on the line Python highlights.';if(/NameError/.test(error))return 'A variable or function name is missing or spelt differently. Check capital letters.';if(/TypeError/.test(error))return 'Check your data types and how arguments are passed to the function.';return 'Read the last error line, then test one smaller example.';}
-  if(isQuest)return (task.hints?.[0] || 'Try empty inputs, boundary values and a short test case.')+(slotBuff(gameState().wallet?.equipped,'head')>0&&task.hints?.[1]?' Extra gear hint: '+task.hints[1]:'');
+function feedbackHint(task,error,out,isQuest,testFail=null){
+  const gear=slotBuff(gameState().wallet?.equipped,'head')>0;
+  if(error)return 'Your code stopped with an error, so it could not be checked. Fix the line named under the output, then check again.';
+  if(isQuest){
+    let said='';
+    if(testFail?.number){
+      const which=`Check ${testFail.number} of ${testFail.total}`;
+      said=testFail.type==='AssertionError'?`${which} failed: ${testFail.check.replace(/^assert\s+/,'')} is not true for your code. `:`${which} (${testFail.check.replace(/^assert\s+/,'')}) stopped with ${testFail.last}. `;
+    }
+    return said+(task.hints?.[0] || 'Try empty inputs, boundary values and a short test case.')+(gear&&task.hints?.[1]?' Extra gear hint: '+task.hints[1]:'');
+  }
   if(!out)return 'Your code ran but printed nothing. Use print() to show the result.';
-  return (task.hint || 'Compare your output with the required answer, including spaces and punctuation.')+(slotBuff(gameState().wallet?.equipped,'head')>0&&task.explain?' Extra gear hint: '+task.explain:'');
+  const d=outputDifference(out,task.expected);
+  let said='';
+  if(d?.missing!==undefined)said=`Line ${d.line} of the output is missing: it should be "${d.missing}". `;
+  else if(d?.extra!==undefined)said=`Your program prints an extra line ${d.line}: "${d.extra}". `;
+  else if(d)said=`Line ${d.line} of your output is "${d.got}" but should be "${d.want}".${d.spaces?' Only the spaces differ.':d.caps?' Check the capital letters.':''} `;
+  return said+(task.hint || 'Compare your output with the required answer, including spaces and punctuation.')+(gear&&task.explain?' Extra gear hint: '+task.explain:'');
 }
 async function requestAIHint(){
   const box=$('ai-response');if(!box)return;box.textContent='Preparing a hint…';
@@ -1193,7 +1210,7 @@ function focusPageHeading() {
   heading.focus({preventScroll: true});
 }
 function showPage(next,hash=next){
-  if(current)stopWorker();
+  if(current)stopWorker();waitingInput=null;
   page=next;
   if(location.hash!=='#'+hash)history.pushState(null,'','#'+hash);
   render();
@@ -1223,7 +1240,7 @@ function syncLocation(){
   let hash;
   try{hash=decodeURIComponent(location.hash.slice(1));}catch{hash='';}
   if(hash==='igcse'){location.replace(igcseSite);return;}
-  if(current)stopWorker();
+  if(current)stopWorker();waitingInput=null;
   if(adminRole){
     page=hash==='account'?'account':'admin';
     render();
@@ -1259,47 +1276,113 @@ function syncLocation(){
 }
 
 window.addEventListener('hashchange',syncLocation);
-function refresh(){if(current&&document.getElementById('code-input'))return;render();}
+function refresh(){if((current||waitingInput)&&document.getElementById('code-input'))return;render();}
 function codeForTask(){if(page==='quest')return {...QUESTS[questIndex],kind:'quest'};return page==='lesson'?currentLessonTask():labTask();}
 function editorValue(){return $('code-input')?.value || '';}
-function reset(){if(current)stopWorker();const task=codeForTask();const code=task?.starter??defaults().labCode;const key=page==='quest'?'quest-'+task.id:page==='lesson'?lessonDraftKey(task.id,activeExercise):task?'lab-'+task.id:null;if(key)data.drafts[key]=code;else data.labCode=code;save(key?{type:'draft',key,value:code}:{type:'lab',value:code});$('code-input').value=code;$('output').classList.remove('error');$('output').textContent='Click Run code to start.';$('feedback').innerHTML='';}
+function reset(){if(current)stopWorker();const task=codeForTask();const code=task?.starter??defaults().labCode;const key=page==='quest'?'quest-'+task.id:page==='lesson'?lessonDraftKey(task.id,activeExercise):task?'lab-'+task.id:null;if(key)data.drafts[key]=code;else data.labCode=code;save(key?{type:'draft',key,value:code}:{type:'lab',value:code});$('code-input').value=code;$('output').classList.remove('error');$('output').textContent='Click Run code to start.';showRunHelp(null);$('feedback').innerHTML='';}
 function ensureWorker(){
   if(worker)return;
   workerReady=false;
-  worker=new Worker('python-worker.js');
+  worker=new Worker('python-worker.js?v=2');
   worker.onmessage=handleWorker;
   worker.onerror=()=>{finishError('The Python runner could not start. Reload PyQuest and try again.');stopWorker();};
 }
 function stopWorker(){
   clearTimeout(runTimer);
   worker?.terminate();
-  worker=null;workerReady=false;current=null;
+  worker=null;workerReady=false;current=null;waitingInput=null;
   if($('stop-code'))$('stop-code').hidden=true;
 }
-function finishError(message){if($('output')){$('output').textContent=message;$('output').classList.add('error');}notify(message);current=null;}
-function run(check = false, example = null) {
+function finishError(message,hint=''){
+  const sofar=current?.partial?String(current.partial).split('\n').slice(-40).join('\n'):'';
+  if($('output')){$('output').textContent=(sofar?sofar+'\n\n':'')+message;$('output').classList.add('error');}
+  if(hint)showRunHelp({title:'Endless loop?',hint});
+  notify(message);current=null;
+}
+// The short explanation under the output: what went wrong, on which line, and a hint.
+function showRunHelp(info){
+  const box=$('run-help');if(!box)return;
+  box.replaceChildren();box.hidden=!info;
+  if(!info)return;
+  const head=document.createElement('p');head.className='run-help-head';
+  const title=document.createElement('strong');title.textContent=info.title;head.append(title);
+  if(info.line&&info.inEditor){
+    const go=document.createElement('button');go.type='button';go.className='btn btn-light btn-small';go.textContent=`Show line ${info.line}`;
+    go.addEventListener('click',()=>selectEditorLine(info.line));head.append(go);
+  }
+  const hint=document.createElement('p');hint.textContent=info.hint;
+  box.append(head,hint);
+}
+function selectEditorLine(n){
+  const area=$('code-input');if(!area)return;
+  const lines=area.value.split('\n');if(n<1||n>lines.length)return;
+  const start=lines.slice(0,n-1).reduce((sum,l)=>sum+l.length+1,0);
+  area.focus({preventScroll:true});area.setSelectionRange(start,start+lines[n-1].length);
+  const lh=parseFloat(getComputedStyle(area).lineHeight)||24;
+  area.scrollTop=Math.max(0,(n-3)*lh);
+  area.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function errorHelp(error,inEditor){
+  const info=explainError(error);if(!info||!info.type)return null;
+  const title=(info.line?`Line ${info.line}: `:'')+info.type;
+  return {title,line:info.line,inEditor,hint:info.hint||'Read the last line of the message above: it names the problem.'};
+}
+function run(check = false, example = null, again = null) {
   if(current){notify('Python is already running.');return;}
   const output = $('output');
   if (!output) return;
-  const code = example ?? editorValue();
-  const task = example === null ? codeForTask() : null;
+  // again: the same run once more with one more answer for input().
+  const code = again ? again.code : example ?? editorValue();
+  const task = again ? again.task : example === null ? codeForTask() : null;
   ensureWorker();
-  current={id:++runId,task,check,lessonStep:activeExercise,lessonId:page==='lesson'?LESSONS[lessonIndex]?.id:null,context:page};
-  if (example === null) {
+  current=again?{...again,id:++runId,partial:''}:{id:++runId,task,check,example,code,inputs:[],seed:Math.floor(Math.random()*1e9),lessonStep:activeExercise,lessonId:page==='lesson'?LESSONS[lessonIndex]?.id:null,context:page,partial:''};
+  waitingInput=null;
+  if (example === null && !again) {
     data.runs++;
     save({type:'run'});
     $('feedback').replaceChildren();
   }
+  showRunHelp(null);
   output.classList.remove('error');
   output.textContent = workerReady ? 'Running…' : 'Starting Python…';
   $('stop-code').hidden=false;
-  worker.postMessage({type:'run',requestId:current.id,code,tests:check&&task?.kind==='quest'?task.tests:null});
+  worker.postMessage({type:'run',requestId:current.id,code,inputs:current.inputs,seed:current.seed,tests:current.check&&task?.kind==='quest'?task.tests:null});
   clearTimeout(runTimer);runTimer=setTimeout(()=>{finishError('Python took too long to start or finish.');stopWorker();},45000);
+}
+// input() was reached: show what the program printed, then a box for the answer.
+function askForInput(running,msg){
+  const output=$('output');if(!output)return;
+  waitingInput=running;
+  output.classList.remove('error');output.replaceChildren();
+  if(msg.output)output.append(msg.output+'\n');
+  const form=document.createElement('form');form.className='py-input';
+  const label=document.createElement('label');label.htmlFor='py-input-field';label.textContent=msg.prompt||'';
+  const field=document.createElement('input');field.id='py-input-field';field.type='text';field.autocomplete='off';field.spellcheck=false;
+  field.setAttribute('autocapitalize','off');field.enterKeyHint='send';if(!msg.prompt)field.setAttribute('aria-label','Your answer');
+  const send=document.createElement('button');send.type='submit';send.className='btn btn-primary btn-small';send.textContent='Enter';
+  form.append(label,field,send);
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(waitingInput!==running)return;
+    run(running.check,running.example,{...running,inputs:[...running.inputs,field.value]});
+  });
+  output.append(form);
+  showRunHelp({title:'Your program is waiting for input',hint:'Type an answer and press Enter. input() always gives text: use int() or float() to turn it into a number.'});
+  field.focus({preventScroll:true});
+  form.scrollIntoView({block:'nearest'});
 }
 function handleWorker({data:msg}){
   if(msg.type==='ready'){workerReady=true;return;}
   if(msg.type==='load-error'){finishError('Could not load the bundled Python runtime. Try refreshing PyQuest.');stopWorker();return;}
-  if(msg.type==='running'){if(current?.id===msg.requestId){clearTimeout(runTimer);runTimer=setTimeout(()=>{finishError('Python took too long. Check for an endless loop.');stopWorker();},11000);}return;}
+  if(msg.type==='running'){if(current?.id===msg.requestId){clearTimeout(runTimer);runTimer=setTimeout(()=>{finishError('Python stopped your program after 10 seconds.','The program did not finish. A while loop whose condition never becomes False runs for ever: check that something inside the loop changes the variable in its condition. Recursion with no base case can do the same.');stopWorker();},11000);}return;}
+  if(msg.type==='partial'){if(current){current.partial=msg.output;if($('output')&&msg.output)$('output').textContent=msg.output;}return;}
+  if(msg.type==='input'){
+    if(!current||current.id!==msg.requestId)return;
+    clearTimeout(runTimer);const running=current;current=null;
+    if($('stop-code'))$('stop-code').hidden=true;
+    if(running.inputs.length>=200){finishError('Too many inputs.');return;}
+    askForInput(running,msg);return;
+  }
   if(msg.type!=='result'||!current||current.id!==msg.requestId)return;
   clearTimeout(runTimer);
   const running=current;current=null;
@@ -1307,9 +1390,15 @@ function handleWorker({data:msg}){
   if(!$('output'))return;
   $('stop-code').hidden=true;
   $('output').classList.toggle('error',!!error);$('output').textContent=error?([out,error].filter(Boolean).join('\n')):out||'(No output)';
+  showRunHelp(error?errorHelp(error,running.example===null):null);
   if(!running.check||!running.task)return;
   const isQuest=running.task.kind==='quest';
   const good=isQuest?(!error&&msg.testsPassed===true):(!error&&out===running.task.expected.trim());
+  // The two practice exercises after the core task must be worked out, not typed out.
+  if(good&&!isQuest&&running.context==='lesson'&&running.lessonStep>0&&onlyPrintsLiterals(running.code)){
+    $('feedback').innerHTML='<div class="feedback bad">💡 Right output, but your program only prints the answer. Work it out with code (variables, a loop, a function…) as the task asks, so it would still be right with other values.</div>';
+    return;
+  }
   if(good){
     if(running.context==='lab'){
       $('feedback').innerHTML='<div class="feedback">Correct output.</div>';
@@ -1346,7 +1435,7 @@ function handleWorker({data:msg}){
       updateTotals();
     }
   }
-  else { const h=feedbackHint(running.task,error,out,isQuest); $('feedback').innerHTML='<div class="feedback bad">💡 '+escapeHTML(h)+onlineHint+'</div>'; }
+  else { const h=feedbackHint(running.task,error,out,isQuest,msg.testFail); $('feedback').innerHTML='<div class="feedback bad">💡 '+escapeHTML(h)+onlineHint+'</div>'; }
 }
 function quizCheck(){
   if(quizChecked||quizChoice===null)return;
@@ -1407,7 +1496,7 @@ function handle(action){switch(action){
   case 'ai-hint':void requestAIHint();return;
   case 'run':run(false);return;
   case 'check':run(true);return;
-  case 'stop-code':stopWorker();$('output').textContent='Run stopped.';return;
+  case 'stop-code':{const sofar=current?.partial||'';stopWorker();showRunHelp(null);$('output').textContent=(sofar?sofar+'\n\n':'')+'Run stopped.';return;}
   case 'reset':reset();return;
   case 'hint': {
     const hint = $('hint-text');
