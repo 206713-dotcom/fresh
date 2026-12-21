@@ -1,8 +1,8 @@
 /* Blueprint revise: flashcards (FreshCards), quick notes for every syllabus subtopic, the glossary, RM Revise's memory
    hooks, and the search index used by the search palette and page. */
-import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, edTag, lessonsNow, sheetNo, subtopicsNow, cardsNow, filmsNow, glossNow, mcqNow, writtenNow, points, idCmp, paperOf } from './core.js?v=5';
-import { cleanups, crumbs, head, rich, unitChip, FIG, techFigHtml, figTitle } from './ui.js?v=5';
-import { mockSearch } from './mock.js?v=5';
+import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, edTag, lessonsNow, sheetNo, subtopicsNow, cardsNow, filmsNow, glossNow, mcqNow, writtenNow, points, idCmp, paperOf } from './core.js?v=9';
+import { cleanups, crumbs, head, rich, unitChip, FIG, techFigHtml, figTitle } from './ui.js?v=9';
+import { mockSearch } from './mock.js?v=9';
 
 let V = null;
 const crumbR = t => crumbs([['#revise', 'Revise'], ['', t]]);

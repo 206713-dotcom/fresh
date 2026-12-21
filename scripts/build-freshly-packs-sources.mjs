@@ -254,17 +254,21 @@ function economics(ROOT, R) {
 function business(ROOT, R) {
   const Z = 'subjects/business/learn/index.html', P = collector(ROOT, 'Business', { site: 'EcBiz Business' });
   const L = R.json('subjects/business/data/lessons.json'), G = R.json('subjects/business/data/glossary.json');
-  const OLD = R.literalAfter('subjects/business/learn/site/app.js', 'const OLD');
-  const bizByOld = {}, byTopic = {};
-  const secs = Object.values(L);
-  for (const sec of secs) for (const l of sec.lessons) {
-    const u = Z + '#l' + l.id.replace('.', '-');
-    for (const o of OLD[l.id] || []) bizByOld[o] = bizByOld[o] || u;
-    for (const c of l.syllabusCodes || []) byTopic[c] = byTopic[c] || u;
-  }
+  const byTopic = {};
+  const secs = Object.values(L), lessons = secs.flatMap(sec => sec.lessons);
+  for (const l of lessons) for (const c of l.syllabusCodes || []) byTopic[c] = byTopic[c] || Z + '#l' + l.id.replace('.', '-');
+  // the lesson that owns a 0264 code, as codeOwner in learn/site/app.js: an exact code, else the longest parent code
+  const owner = code => {
+    const s = String(code || '').split(' ')[0];
+    if (byTopic[s]) return byTopic[s];
+    let best = null;
+    for (const l of lessons) for (const c of l.syllabusCodes || []) if (s.startsWith(c + '.') && (!best || c.length > best.c.length)) best = { u: Z + '#l' + l.id.replace('.', '-'), c };
+    return best && best.u;
+  };
+  const termUrl = g => owner(g.syllabusRef) || Z + '#terms';
   const uT = (topic, section) => byTopic[topic] || byTopic[String(topic).split('.').slice(0, 2).join('.')] || (section && secs.some(s => String(s.code) === String(section)) ? Z + '#s' + section : Z + '#business');
   // 1. key terms
-  for (const g of G) P.add('def', g.term, g.definition, bizByOld[String(g.syllabusRef || '').split(' ')[0]] || Z + '#terms');
+  for (const g of G) P.add('def', g.term, g.definition, termUrl(g));
   // 2. lessons: key ideas with their notes, exam tips, worked practice
   for (const sec of secs) {
     P.add('note', `Section ${sec.code}: ${sec.title}`, sec.description, Z + '#s' + sec.code);
@@ -291,7 +295,7 @@ function business(ROOT, R) {
   }
   // 4. comparisons (purpose, advantages, disadvantages) and syllabus points with their mark schemes
   for (const c of R.json('subjects/business/data/compare-notes-static.json')) P.add('note', `${c.name}: advantages and disadvantages`, `${c.name}. Purpose: ${joinS(c.purpose)} Advantages: ${joinS(c.advantages)} Disadvantages: ${joinS(c.disadvantages)}`, uT(c.topic, c.section));
-  for (const g of G) if (g.examAdvice) P.add('ms', `${g.term}: exam advice`, `${g.term}. Exam advice: ${sentence(g.examAdvice)}${g.exampleContext ? ' Example: ' + sentence(g.exampleContext) : ''}`, bizByOld[String(g.syllabusRef || '').split(' ')[0]] || Z + '#terms');
+  for (const g of G) if (g.examAdvice) P.add('ms', `${g.term}: exam advice`, `${g.term}. Exam advice: ${sentence(g.examAdvice)}${g.exampleContext ? ' Example: ' + sentence(g.exampleContext) : ''}`, termUrl(g));
   for (const s of R.json('subjects/business/data/syllabus-static.json')) if (s.markScheme) P.add('ms', `${s.subtopicCode} ${s.subtopicTitle}: ${s.text}`, `${s.subtopicTitle}: ${sentence(s.text)} ${String(s.markScheme).replace(/\n+/g, '. ')}`, uT(s.topicCode, s.sectionCode));
   // 5. Paper 1 model answers for the definition questions (one per term)
   if (R.has('subjects/business/data/paper1.json')) {

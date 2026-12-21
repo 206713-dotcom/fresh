@@ -89,7 +89,7 @@ const cards = [...home.matchAll(/<li class="card (\w+)"[^>]*?(?:data-aliases="([
   .map(m => ({ group: m[1], aliases: (m[2] || '').split('|').filter(Boolean), url: m[3], code: m[4], name: decode(m[5]).trim(), desc: decode(m[6]).trim(), label: decode(m[7]).trim() }));
 if (cards.length < 13) throw new Error('index.html: expected 13 subject cards, found ' + cards.length);
 const GROUP = { technology: 'Maths & technology', science: 'Sciences', humanities: 'English & humanities', business: 'Business & economics' };
-const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Coordinated Science': 'coordinated-science', 'GCSE PE': 'physical-education', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Music': 'music', 'Economics': 'economics', 'Business': 'business' };
+const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Coordinated Science': 'coordinated-science', 'GCSE PE': 'physical-education', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Music': 'music', 'Economics': 'economics', 'Business': 'business', 'Chinese': 'mandarin', 'IELTS': 'ielts', 'Design and Technology Graphics Product': 'dt-graphics' };
 // Extra facts per subject the homepage card does not carry: the site's own name, where its pages live (to know "this page"),
 // more names students use, and the levels or tiers it covers.
 const SITE = {
@@ -110,6 +110,9 @@ const SITE = {
   music: { site: 'Score Room', prefix: ['subjects/music/'], aka: ['music', 'igcse music', 'score room', 'listening', 'notation', 'composing', '0410'], levels: 'Cambridge IGCSE Music 0410: notation and theory chapters, a listening lab, exam-style practice and a score writer.' },
   economics: { site: 'EcBiz Economics', prefix: ['subjects/economics/', 'subjects/economics.html', 'subjects/economics-games.html'], aka: ['economics', 'econ', 'econs', 'eco', 'ecbiz economics', '0455'] },
   sat: { site: 'Fresh SAT', prefix: ['subjects/sat/'], aka: ['sat', 'digital sat', 'college board', 'bluebook', 'sat prep', 'test prep'], levels: 'The Digital SAT: Reading and Writing, and Math.' },
+  mandarin: { site: 'Xinyu', prefix: ['subjects/mandarin/', 'subjects/mandarin.html'], aka: ['chinese', 'mandarin', 'mandarin chinese', 'xinyu', 'first language chinese', 'chinese as a second language', 'second language chinese', '0509', '0523', '0547'], levels: 'Cambridge IGCSE First Language Chinese 0509, Chinese as a Second Language 0523 and Mandarin Chinese 0547, Year 9 to Year 11, chosen on the start screen.' },
+  ielts: { site: 'IELTS', prefix: ['subjects/ielts/', 'subjects/ielts-test/'], aka: ['ielts', 'ielts academic', 'band score', 'test room', 'ielts test room'], levels: 'IELTS Academic: lessons for every question type, and full practice tests in the IELTS Test Room.' },
+  'dt-graphics': { site: 'Graphics Product', prefix: ['subjects/dt-graphics/'], aka: ['dt graphics', 'graphics', 'graphic products', 'graphics product', 'design and technology graphics'], levels: 'Cambridge IGCSE Design & Technology 0445, Graphic Products: Paper 1, Paper 4 and the project.' },
   business: { site: 'EcBiz Business', prefix: ['subjects/business/', 'subjects/business.html'], aka: ['business', 'business studies', 'biz', 'bs', 'ecbiz business', 'ecbiz', '0450', '0264'] },
 };
 // A term to suggest ("Find osmosis") on each subject's pages; each must be in that subject's searchable items (checked below).
@@ -400,17 +403,19 @@ econ.catalog.forEach((c, ci) => {
 
 // Business: lessons.json and glossary.json, linked the way the site links them
 const blessons = json('subjects/business/data/lessons.json'), bgloss = json('subjects/business/data/glossary.json');
-const OLD = literalAfter('subjects/business/learn/site/app.js', 'const OLD');
-const bizByOld = {};
+// a key term opens the lesson that owns its 0264 code, as codeOwner in learn/site/app.js: an exact code, else the longest parent code
+const bizLessons = Object.values(blessons).flatMap(sec => sec.lessons);
+const bizOwner = code => {
+  const s = String(code || '').split(' ')[0], exact = bizLessons.find(l => (l.syllabusCodes || []).includes(s));
+  let best = exact ? { l: exact } : null;
+  if (!best) for (const l of bizLessons) for (const c of l.syllabusCodes || []) if (s.startsWith(c + '.') && (!best || c.length > best.c.length)) best = { l, c };
+  return best && Z + '#l' + best.l.id.replace('.', '-');
+};
 Object.values(blessons).forEach(sec => {
   add('P', 'business', `Section ${sec.code}: ${sec.title}`, sec.description, Z + '#s' + sec.code);
-  sec.lessons.forEach(l => {
-    const url = Z + '#l' + l.id.replace('.', '-');
-    add('L', 'business', l.title, l.objective, url);
-    for (const o of OLD[l.id] || []) bizByOld[o] = bizByOld[o] || url;
-  });
+  sec.lessons.forEach(l => add('L', 'business', l.title, l.objective, Z + '#l' + l.id.replace('.', '-')));
 });
-bgloss.forEach(g => add('T', 'business', g.term, g.definition, bizByOld[String(g.syllabusRef || '').split(' ')[0]] || Z + '#terms', 130));
+bgloss.forEach(g => add('T', 'business', g.term, g.definition, bizOwner(g.syllabusRef) || Z + '#terms', 130));
 
 // Sociology: tree.json lectures, plus the !def and !study cards in src/*.txt
 for (const st of stree.stages) for (const t of st.topics) {
