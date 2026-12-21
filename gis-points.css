@@ -17,8 +17,9 @@
 }
 .gisp-star { color: #087458; font-size: 1.05rem; }
 .gisp-button:hover, .gisp-practice:hover { background: #dff5ec; }
-/* on touch phones Freshly tucks the floating buttons away while you read down the page (html.fresh-tuck) */
-html.fresh-tuck .gisp-floating { transform: translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; }
+/* on touch phones Freshly tucks the floating buttons away while you read down the page or type (html.fresh-tuck),
+   and this one alone while it would cover one of the page's controls (html.fresh-cover-gp) */
+html.fresh-tuck .gisp-floating, html.fresh-cover-gp .gisp-floating { transform: translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; }
 .gisp-floating { transition: transform .22s ease, opacity .22s ease; }
 .gisp-floating {
   position: fixed;

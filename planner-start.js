@@ -27,10 +27,10 @@
   const mondayOf = (k) => addDays(k, -((parseDay(k).getDay() + 6) % 7));
   const isDay = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
   const fmtMin = (m) => { const h = Math.floor(m / 60); return h ? `${h}h${m % 60 ? ' ' + (m % 60) + 'm' : ''}` : `${m}m`; };
-  // the sessions that fit from a day up to (not on) the end day, leaving out the days in `off`
+  // the sessions that fit from a day up to (not on) the end day, leaving out the days in `off` and Christmas Day (as revision.js does)
   function slotsFor(days, from, end, len = LEN, brk = BRK, off) {
     let sessions = 0, used = 0; const out = new Set(off || []);
-    for (let d = from, i = 0; d < end && i < 400; d = addDays(d, 1), i++) { const k = out.has(d) ? 0 : Math.floor(((days[parseDay(d).getDay()] || 0) + brk) / (len + brk)); sessions += k; if (k) used++; }
+    for (let d = from, i = 0; d < end && i < 400; d = addDays(d, 1), i++) { const k = out.has(d) || d.slice(5) === '12-25' ? 0 : Math.floor(((days[parseDay(d).getDay()] || 0) + brk) / (len + brk)); sessions += k; if (k) used++; }
     return { sessions, days: used };
   }
   // free days (the last setup question): the hours a day a student can pick, and the days the calendar shows
@@ -561,7 +561,9 @@
 
   function open(first) {
     const R = getR(), t = today(), keep = Object.keys(R.subs).filter((id) => BY[id]);
-    const mine = A.mine.length ? A.mine : keep;
+    // the first time, the subjects the student chose on the homepage (fresh-me, read through fresh-progress.js) are ticked
+    const P = window.FreshProgress, me = P && P.read('fresh-me'), home = me && Array.isArray(me.subjects) ? [...new Set(me.subjects.map(P.planId).filter((id) => id && BY[id]))] : [];
+    const mine = A.mine.length ? A.mine : keep.length ? keep : home;
     W = { mine: new Set(mine), mode: A.mode, weeks: A.weeks, pace: A.pace, hours: A.hours, spread: A.spread, off: new Set(A.off), days: new Set(), pri: Object.assign({}, A.pri), plan: new Set(A.plan.length ? A.plan : keep),
       mock: A.mode === 'mocks' && A.end > t ? A.end : isDay(R.setup.mock) && R.setup.mock > t && !isOwn() ? R.setup.mock : GIS_MOCKS.from > t ? GIS_MOCKS.from : '' };
     Object.assign(W, { skip: new Set(), conf: {}, conf0: {}, pap: {}, preset: {}, init: new Set(), seen4: false });   // question 4, filled by initMocks()
