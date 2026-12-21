@@ -162,6 +162,12 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - Sociology: flashcards use spaced repetition (Review: Again/Hard/Good/Easy, due days, ten new cards a day, saved in `soc.fcSR`); Browse all keeps the plain deck.
 - SAT: Maths questions with ids ending `-M<n>` were generated with their answers computed, and checked again independently.
 
+### GCSE PE (subjects/physical-education)
+- Labelled diagrams (figs.js, drawn in code as inline SVG, loaded only on a Learn tab that has one) sit under their note by heading, with Hide labels to test yourself; `FIGGED` in pe.js counts them per topic, and tests/pe-study.test.mjs checks both.
+
+### Coordinated Science (subjects/coordinated-science)
+- New questions and worked examples are only ever added at the end of each list: saved answers are keyed by topic and position (`fresh:coordsci:v1`). Supplement items are marked `sup`.
+
 ### Fresh Practical (practical/)
 - 3D labs where students do the IGCSE practicals themselves: Chemistry (practical/chemistry, 0620) and Physics (practical/physics, 0625), both listed on practical/index.html. One engine, practical/chemistry/lab.js (three.js r128 in practical/vendor), serves both: Physics loads it and lab.css from ../chemistry. When changing lab.js, bump `lab.js?v=` in both index.html files and check both labs.
 - Physics practicals (practical/physics/physics.js) end the Paper 5/6 way: analogue readings are typed from a magnified scale and checked to about one division, digital ones are recorded for the student, then a results table, a graph with a line of best fit and its gradient, and an answer checked against the student's own graph, then the lab's true value. Hidden values change every visit.
