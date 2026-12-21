@@ -119,6 +119,7 @@ for (const T of tests) {
   if (!(S.part1 || []).length || S.part1.reduce((a, x) => a + x.qs.length, 0) < 8) say(t, 'speaking part 1 needs at least 8 questions');
   if (!S.part2 || !S.part2.card || (S.part2.points || []).length < 3) say(t, 'speaking part 2 needs a card and at least 3 points');
   if ((S.part3 || []).length < 5) say(t, 'speaking part 3 needs at least 5 questions');
+  if (S.part2 && S.part2.model) { const w = wc(S.part2.model); if (w < 200 || w > 300) say(t, `speaking part 2 model is ${w} words (200 to 300)`); }
   console.log(`${t}: listening ${nL}, reading ${nR}`);
 }
 if (!tests.length) { console.log('no tests found'); process.exitCode = 1; }

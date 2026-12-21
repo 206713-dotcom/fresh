@@ -387,7 +387,16 @@ In conclusion, although early schooling has practical attractions, I believe chi
     part2: {
       card: 'Describe a place you like to visit in your free time.',
       points: ['where this place is', 'how often you go there', 'what you do there', 'and explain why you like visiting this place.'],
-      follow: ['Do your friends like this place too?', 'Would you recommend it to a visitor to your area?']
+      follow: ['Do your friends like this place too?', 'Would you recommend it to a visitor to your area?'],
+      model: `A place I really like going to in my free time is a small botanical garden on the edge of my city. It isn't famous at all, and a lot of people who live nearby have never even been inside.
+
+I go there about twice a month, usually on a Sunday morning, because that's when it's quietest. It only takes me twenty minutes on the bus, which makes it easy to get to.
+
+What do I do there? Well, not very much, and that's partly the point. I usually walk slowly round the paths, and there's a big glasshouse full of tropical plants that's warm even in winter, so I often sit in there and read for an hour. Sometimes I take my sketchbook and try to draw some of the stranger plants, although I'm not a very good artist. There's also a little café by the pond, and I normally finish with a hot chocolate there.
+
+The main reason I like it is that it's so calm. My week is usually busy with school and exams, and there's always noise at home because I have two younger brothers. In the garden, though, nobody expects anything from me, and I find that after a couple of hours there I can think much more clearly.
+
+I also like the fact that it changes with the seasons. Every time I go, something different is in flower, so it never feels quite the same twice. I suppose it's become my way of switching off.`
     },
     part3: [
       'Why do you think some places attract large numbers of tourists while others do not?',

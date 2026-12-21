@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const here = new URL('.', import.meta.url), require = createRequire(import.meta.url), Guide = require('./js/parse.js');
-const V = '2';   // bump with app.js's fetch of data/tree.json when the lesson text changes, so browsers fetch it again
+const V = '3';   // bump with app.js's fetch of data/tree.json when the lesson text changes, so browsers fetch it again
 
 const OUTLINE = [
   { id: 'found', hash: 'foundations', label: 'Foundations', zh: '基础', years: 'Start here', spec: 'Sounds, characters, first sentences', sub: 'Pinyin and tones, how characters are written and built, and your first sentences', source: 'Covers what the whole course rests on: the sound system, stroke order and radicals, and Part 1 basics of the 0547 grammar list.', files: ['src/foundations.txt'], topics: [

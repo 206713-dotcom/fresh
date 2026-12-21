@@ -170,13 +170,13 @@
         ${I && I.lang === 'fl' ? '' : `<a class="hm-card panel hm-go" href="#level"><p class="kicker">Level test</p><h2>How good is your Chinese?</h2><p>Say how confident you feel, from 1 to 10. The test starts there, gets harder when you are right and easier when you are not, and ends with your level and where to start.</p><span class="chip">Take the level test ${ARROW}</span></a>`}
         <a class="hm-card panel hm-go" href="#videos"><p class="kicker">Video lessons</p><h2>Watch, listen, say it back.</h2><p>Every lesson as a video: each idea explained, every new word and example said aloud, then pauses for you to speak and quick checks.</p><span class="chip">Browse the videos ${ARROW}</span></a>
       </section>
-      <section class="hm-sec"><header><p class="kicker">The exam</p><h2>${P.title}</h2><p>${esc(P.sub)}</p></header>
+      <section class="hm-sec"><header><p class="kicker">The exam</p><h2>${P.title}</h2><p>${esc(P.sub)} <a class="chip" href="#mocks">Sit a full mock paper ${ARROW}</a></p></header>
         <div class="hm-papers" style="--n:${P.list.length}">${P.list.map(p => `<a class="hm-paper panel" href="#${p[4]}"><b>${p[0]}</b><h3>${p[1]}</h3><small>${p[2]}</small><p>${p[3]}</p></a>`).join('')}</div></section>
       <section class="hm-sec"><header><p class="kicker">Inside every lesson</p><h2>How a lesson works.</h2></header>
         <ol class="hm-how">${[['First look', 'The whole lesson in a few sentences, before any detail.'], ['Notes', 'Every idea in order, with example sentences you can listen to.'], ['New words', 'Characters, pinyin and meaning. They all go into Vocabulary and Flashcards.'], ['What earns the marks', 'The phrases examiners reward, with a mode that hides them so you can test yourself.'], ['Check yourself', 'Original exam-style questions, marked here on your device.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
       <section class="hm-sec"><header><p class="kicker">${M.length === 1 ? 'Your course' : 'The parts of your course'}</p><h2>Start where you are.</h2></header><div id="hmResume"></div>
         <div class="hm-stages" id="hmStages"></div></section>
-      <footer class="hm-foot"><a href="#mandarin">All lessons</a><a href="#videos">Videos</a><a href="#level">Level test</a><a href="#vocabulary">Vocabulary</a><a href="#flashcards">Flashcards</a><a href="#${P.list[0][4]}">Exam papers</a><a href="#start" data-track>Change course</a><a href="#about">About this site</a><a href="${FRESH_HOME}">Fresh home</a></footer>`;
+      <footer class="hm-foot"><a href="#mandarin">All lessons</a><a href="#videos">Videos</a><a href="#level">Level test</a><a href="#vocabulary">Vocabulary</a><a href="#flashcards">Flashcards</a><a href="#${P.list[0][4]}">Exam papers</a><a href="#mocks">Mock papers</a><a href="#start" data-track>Change course</a><a href="#about">About this site</a><a href="${FRESH_HOME}">Fresh home</a></footer>`;
     if (!host._on) host._on = 1, host.addEventListener('click', e => {
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else hmWord(); Snd.tick(); return; }
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) {
@@ -349,6 +349,20 @@
   /* ---------- marking ---------- */
   // keeps letters with tone marks and Chinese characters, so "学生" and "xuéshēng" can both be looked for
   const norm = s => ' ' + String(s).toLowerCase().replace(/[^a-z0-9%À-ɏ㐀-鿿]+/g, ' ').trim() + ' ';
+  // Copying the passage back is not an answer. The copied runs (8 or more characters of the question's own text, not in the
+  // model answer) are taken out before marking when they make up most of the answer and more than a lifted phrase would need.
+  function unlift(t, src, model) {
+    const Q = norm(src), Mo = norm(model || ''), runs = [], n = t.replace(/ /g, '').length;
+    for (let i = 0; i < t.length;) {
+      if (t[i] === ' ') { i++; continue; }
+      let L = 0; while (i + L < t.length && Q.includes(t.slice(i, i + L + 1))) L++;
+      if (L >= 8 && !Mo.includes(t.slice(i, i + L).trim())) { runs.push([i, L]); i += L; } else i++;
+    }
+    const c = runs.reduce((a, r) => a + t.slice(r[0], r[0] + r[1]).replace(/ /g, '').length, 0), m = Mo.replace(/ /g, '').length;
+    if (!c || c < 0.6 * n || c <= Math.max(16, 1.2 * m)) return { t, cut: 0 };
+    let out = t; runs.slice().reverse().forEach(([i, L]) => { out = out.slice(0, i) + ' '.repeat(L) + out.slice(i + L); });
+    return { t: ' ' + out.replace(/\s+/g, ' ').trim() + ' ', cut: c };
+  }
   function hit(text, keys) {
     if (!keys) return false;
     return keys.split(' & ').every(grp => { grp = grp.trim(); const neg = grp[0] === '!'; if (neg) grp = grp.slice(1);
@@ -368,9 +382,9 @@
     if (kind === 'q' && act) {
       const q = rec.q[i], txt = $('textarea', qEl).value.trim(), model = `<p style="margin-top:8px"><b>Model answer.</b> <span lang="zh-CN">${inline(q.a)}</span></p>`;
       if (act.dataset.act === 'model' || !txt) { fb.hidden = false; fb.className = 'fb'; fb.innerHTML = `<b>Mark scheme${q.p.length > q.k ? `: any ${q.k} from` : ''}</b><ul class="pts">${q.p.map(p => `<li>${inline(p[0])}</li>`).join('')}</ul>${model}`; return true; }
-      const t = norm(txt), hits = q.p.map(p => hit(t, p[1])), score = Math.min(q.k, hits.filter(Boolean).length);
+      const lift = unlift(norm(txt), q.q, q.a), t = lift.t, hits = q.p.map(p => hit(t, p[1])), score = Math.min(q.k, hits.filter(Boolean).length);
       if (score > 0) void reward(10, 'Written practice marked');
-      fb.hidden = false; fb.className = 'fb ' + (score === q.k ? 'ok' : score ? '' : 'no'); fb.innerHTML = `<b>${score} out of ${q.k}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}<ul class="pts">${q.p.map((p, k) => `<li class="${hits[k] ? 'hit' : 'miss'}">${inline(p[0])}</li>`).join('')}</ul>${model}<p style="margin-top:6px;color:var(--ink-3);font-size:14px">Marked by looking for key words and characters, so check your answer against the model as well. A wrong character can still be counted here; in the exam it may not be.</p>`; Snd.tick(score === q.k);
+      fb.hidden = false; fb.className = 'fb ' + (score === q.k ? 'ok' : score ? '' : 'no'); fb.innerHTML = `<b>${score} out of ${q.k}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}<ul class="pts">${q.p.map((p, k) => `<li class="${hits[k] ? 'hit' : 'miss'}">${inline(p[0])}</li>`).join('')}</ul>${lift.cut ? '<p style="margin-top:6px"><b>Long stretches copied from the question were not counted.</b> Lift only the words that answer: the examiner credits those, not the passage written out again.</p>' : ''}${model}<p style="margin-top:6px;color:var(--ink-3);font-size:14px">Marked by looking for key words and characters, so check your answer against the model as well. A wrong character can still be counted here; in the exam it may not be.</p>`; Snd.tick(score === q.k);
       return true;
     }
     return false;
@@ -395,6 +409,15 @@
     }
   });
 
+  // mock papers: js/mock.js is loaded only when they are opened
+  let mockJs = null;
+  function mockView(h) {
+    if (window.XYMock) return window.XYMock.view(h);
+    view.innerHTML = '<div class="page"><p class="def-wait">Opening the mock papers…</p></div>';
+    mockJs = mockJs || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/mock.js?v=1'; s.onload = ok; s.onerror = () => { mockJs = null; no(); }; document.head.append(s); });
+    mockJs.then(() => { const now = decodeURIComponent(location.hash.slice(1)); if (now === h) window.XYMock.view(h); }, () => { view.innerHTML = '<div class="page"><p class="def-wait">The mock papers did not load. Check your connection, then reload.</p></div>'; });
+  }
+
   /* ---------- router ---------- */
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
@@ -404,9 +427,10 @@
     startHide(); let st = null;
     if (h === 'mandarin') vHome(); else if (h === 'about') vAbout(); else if (h === 'vocabulary') vVocab(); else if (h === 'flashcards' || h.startsWith('flashcards/')) vCards(h);
     else if (h === 'videos') window.XYV.hub(); else if (h.startsWith('video/') && BY[h.slice(6)]) { window.XYV.view(BY[h.slice(6)]); st = BY[h.slice(6)].stage.hash; } else if (h === 'level' || h.startsWith('level/')) window.XYLevel.view(h);
+    else if (h === 'mocks' || h.startsWith('mock/')) { mockView(h); st = 'mocks'; }
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h]); st = BY[h].stage.hash; } else vHome();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
-    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', h === a.dataset.tool || h.startsWith(a.dataset.tool + '/')));
+    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', h === a.dataset.tool || h.startsWith(a.dataset.tool + '/') || (a.dataset.tool === 'mocks' && h.startsWith('mock/'))));
     window.scrollTo(0, 0);
   }
 
@@ -463,11 +487,11 @@
     window.addEventListener('resize', () => { size(); draw(0); }); draw(0); if (!still) requestAnimationFrame(frame);
   }
 
-  window.XY = { mine, others, blocks, inline, plain, esc, store, done, ALL, BY, cur: () => CUR, stageData, lectData, allData, crumbs, sayBtn, toast, hue, plural, tick: ok => Snd.tick(ok), onLeave: f => cleanups.push(f), glyphOf: L => GLYPH[L.topic.domain] || '文', get IDX() { return IDX; } };
+  window.XY = { norm, hit, unlift, mine, others, blocks, inline, plain, esc, store, done, ALL, BY, cur: () => CUR, stageData, lectData, allData, crumbs, sayBtn, toast, hue, plural, tick: ok => Snd.tick(ok), onLeave: f => cleanups.push(f), glyphOf: L => GLYPH[L.topic.domain] || '文', get IDX() { return IDX; } };
 
   /* ---------- boot ---------- */
   async function boot() {
-    try { const r = await fetch('data/tree.json?v=2'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
+    try { const r = await fetch('data/tree.json?v=3'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lesson list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
     paint(true); petals(); window.addEventListener('hashchange', route); route();

@@ -104,7 +104,7 @@
     const repeated = Object.entries(freq).filter(([k, v]) => v >= Math.max(5, n / 45) && k.length > 3 && !given.has(k)).sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 3);
     const overLink = LINK.filter(l => count(low, new RegExp('\\b' + l + '\\b', 'g')) >= 4 && l.length > 3).slice(0, 2);
     const copied = o.prompt ? (() => { const p = new Set(WORDS(o.prompt).filter(x => !COMMON.has(x))); return content.length ? content.filter(x => p.has(x)).length / content.length : 0; })() : 0;
-    const M = { task, words: n, sentences: sents.length, paragraphs: paras.length, links, linkCount: links.length, ttr, long: long.size, longShare: n ? long.size / n : 0, avgSent, complexPer, slips, slipRate: n ? slips / n * 100 : 0, repeated, overLink, copied,
+    const M = { longWords: [...long].slice(0, 12), task, words: n, sentences: sents.length, paragraphs: paras.length, links, linkCount: links.length, ttr, long: long.size, longShare: n ? long.size / n : 0, avgSent, complexPer, slips, slipRate: n ? slips / n * 100 : 0, repeated, overLink, copied,
       overview: OVERVIEW.test(text), position: POSITION.test(text), conclusion: CONCLUDE.test(text), example: EXAMPLE.test(text), figures: count(text, /\d+(?:[.,]\d+)?\s*%?/g), compares: count(text, COMPARE), trends: count(text, TREND) };
     const min = o.min || (task === 'w1' ? 150 : task === 'w2' ? 250 : 0);
     M.min = min; M.short = min ? n < min : false;
@@ -194,6 +194,46 @@
     lr: 'Lexical Resource: 9 wide range, natural and sophisticated; 8 wide range used fluently, skilful less common items, rare errors; 7 sufficient range for flexibility, some less common items and awareness of collocation, occasional errors; 6 adequate range, some errors in word choice or spelling that do not impede; 5 limited range, noticeable errors that may cause difficulty; 4 basic vocabulary, repetitive or inappropriate; 3 very limited.',
     gra: 'Grammatical Range and Accuracy: 9 wide range, error-free apart from slips; 8 wide range, majority of sentences error-free; 7 variety of complex structures, frequent error-free sentences, some errors persist; 6 mix of simple and complex forms, some errors that rarely reduce communication; 5 limited range, complex sentences attempted but less accurate, frequent errors; 4 very limited range, errors predominate; 3 errors distort meaning.'
   };
+  // the descriptor for one band of one criterion: descAt('w1', 'ta', 6) gives 'has an overview, key features covered …'
+  function descAt(task, k, band) {
+    const key = k === 'ta' ? (task === 'w1' ? 'ta1' : 'ta2') : k === 'cc' && task === 's' ? 'fc' : k, s = DESC[key], b = Math.max(3, Math.min(9, Math.floor(band)));
+    if (!s) return ''; const part = s.slice(s.indexOf(':') + 1).split(';').map(x => x.trim()).find(x => x.startsWith(b + ' '));
+    return part ? part.slice(String(b).length + 1).replace(/\.$/, '') : '';
+  }
+  // what was counted, criterion by criterion, in plain words: { ta: [..], cc: [..], lr: [..], gra: [..] }
+  function evidence(M) {
+    const E = { ta: [], cc: [], lr: [], gra: [] }, t = M.task, yes = (v, a, b) => v ? a : b;
+    if (!M.words) return E;
+    if (t === 'w1') {
+      E.ta.push(`${M.words} words (at least ${M.min} asked).`, yes(M.overview, 'An overview sentence was found.', 'No overview sentence was found (one that starts “Overall,” or “In general,”).'), `${M.figures} figure${M.figures === 1 ? '' : 's'} from the chart quoted, ${M.compares} comparison${M.compares === 1 ? '' : 's'} made.`);
+      if (M.position) E.ta.push('It gives a personal opinion, which a Task 1 report should not.');
+    } else if (t === 'w2') {
+      E.ta.push(`${M.words} words (at least ${M.min} asked).`, yes(M.position, 'Your own position is stated.', 'No clear statement of your own position was found.'), yes(M.conclusion, 'There is a conclusion.', 'No conclusion was found.'), yes(M.example, 'Ideas are supported with an example.', 'No example was found (“For example, …”).'));
+    } else {
+      E.cc.push(`Part 1 and Part 3 answers average ${Math.round(M.avgAnswer || 0)} words (a full answer is usually 30 to 60).`, `Part 2 talk: ${M.part2Words || 0} words (two minutes is about 230 to 260).`);
+      if (M.unanswered) E.cc.push(`${M.unanswered} question${M.unanswered === 1 ? '' : 's'} left almost unanswered.`);
+    }
+    if (t !== 's') E.cc.push(`${M.paragraphs} paragraph${M.paragraphs === 1 ? '' : 's'}.`);
+    E.cc.push(M.links.length ? `${M.links.length} different linking word${M.links.length === 1 ? '' : 's'}: ${M.links.slice(0, 8).join(', ')}${M.links.length > 8 ? ', …' : ''}.` : 'No linking words were found.');
+    if (M.overLink.length) E.cc.push(`Used again and again: ${M.overLink.join(', ')}.`);
+    E.lr.push(`Range: ${Math.round(M.ttr * 100)} different words in every 100 (in the first 200 words; about 55 or more is good).`, M.longWords && M.longWords.length ? `Less common words, such as: ${M.longWords.slice(0, 6).join(', ')}.` : 'Few longer, less common words.');
+    if (M.repeated.length) E.lr.push(`Repeated often: ${M.repeated.join(', ')}.`);
+    E.gra.push(`${M.sentences} sentence${M.sentences === 1 ? '' : 's'}, ${Math.round(M.avgSent)} words long on average.`, `About ${Math.round(M.complexPer * 10) / 10} joined or complex structures (which, although, because, if …) per sentence.`, M.slips ? `${M.slips} slip${M.slips === 1 ? '' : 's'} an examiner would notice (capitals, repeated words, common errors).` : 'No common slips were found by the checks.');
+    return E;
+  }
+  // slips that can be pointed to in the text, each with its fix: [{ found, fix, why }]
+  const FIXES = [['alot', 'a lot', 'two words'], ['dont', "don't", 'apostrophe'], ['cant', "can't", 'apostrophe'], ['wont', "won't", 'apostrophe'], ['didnt', "didn't", 'apostrophe'], ['doesnt', "doesn't", 'apostrophe'], ['isnt', "isn't", 'apostrophe'], ['informations', 'information', 'uncountable: no plural'], ['advices', 'advice', 'uncountable: no plural'], ['researches', 'research', 'uncountable as a noun'], ['knowledges', 'knowledge', 'uncountable: no plural'], ['equipments', 'equipment', 'uncountable: no plural'], ['childrens', "children's or children", 'children is already plural'], ['peoples are', 'people are', 'people is already plural'], ['he have', 'he has', 'he, she and it take has'], ['she have', 'she has', 'he, she and it take has'], ['it have', 'it has', 'he, she and it take has'], ['people is', 'people are', 'people is plural'], ['people was', 'people were', 'people is plural'], ['they was', 'they were', 'they takes were'], ['they has', 'they have', 'they takes have'], ['he don\'t', "he doesn't", 'he, she and it take does'], ['there is many', 'there are many', 'many is plural'], ['more better', 'better', 'better is already a comparative'], ['more easier', 'easier', 'easier is already a comparative'], ['much people', 'many people', 'people is countable'], ['less people', 'fewer people', 'people is countable'], ["didn't went", "didn't go", 'the base form after did'], ['must to', 'must', 'no to after must'], ['can to', 'can', 'no to after can'], ['discuss about', 'discuss', 'discuss takes no about'], ['emphasize on', 'emphasise', 'no on after emphasise'], ['an university', 'a university', '“university” starts with a “you” sound']];
+  function slipsIn(text, task) {
+    text = String(text || ''); const out = [], seen = new Set(), add = (found, fix, why) => { const k = found.toLowerCase(); if (seen.has(k) || out.length >= 8) return; seen.add(k); out.push({ found, fix, why }); };
+    FIXES.forEach(([w, fix, why]) => { const m = new RegExp('\\b' + w.replace(/'/g, "['’]") + '\\b', 'i').exec(text); if (m) add(m[0], fix, why); });
+    let m; const rep = /\b([a-z]+)\s+\1\b/gi; while ((m = rep.exec(text))) if (!/^(that|had|very)$/i.test(m[1])) add(m[0], m[1], 'the word is written twice');
+    if (task !== 's') {
+      const low = /(^|[.!?]\s+)([a-z][a-z']*)/g; while ((m = low.exec(text))) if (m[2] !== 'i') add(m[2] + ' …', m[2][0].toUpperCase() + m[2].slice(1) + ' …', 'a sentence starts with a capital letter');
+      if (/\bi\b(?!['’.])/.test(text)) add('i', 'I', 'I is always a capital letter');
+      const sp = /(\w+)\s+([,.;])/.exec(text); if (sp) add(sp[0], sp[1] + sp[2], 'no space before a comma or full stop');
+    }
+    return out;
+  }
   const schema = task => ({ type: 'object', properties: Object.assign({}, ...CRIT[task].map(c => ({ [c[0]]: { type: 'integer', minimum: 1, maximum: 9 } })), {
     strengths: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: 2 }, improve: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 3 } }),
     required: CRIT[task].map(c => c[0]).concat(['strengths', 'improve']) });
@@ -259,7 +299,7 @@
     return out.sort((a, b) => b.weight - a.weight).filter(x => !seen.has(x.id) && seen.add(x.id)).slice(0, 6).map(x => ({ id: x.id, why: x.why }));
   }
 
-  const api = { questions, checkText, markSection, measure, tips, CRIT, aiPrompt, aiRead, blend, taskBand, writingBand, study, WORDS, LET, half };
+  const api = { questions, checkText, markSection, measure, tips, evidence, slipsIn, descAt, CRIT, aiPrompt, aiRead, blend, taskBand, writingBand, study, WORDS, LET, half };
   root.IELTSScore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
