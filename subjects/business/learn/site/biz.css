@@ -594,3 +594,10 @@ html.dark:root body .start .live-note div { background: var(--card); color: var(
 html.dark:root body .fresh-subject-bar { background: var(--paper); border-bottom-color: var(--line); color: var(--ink); }
 html.dark:root body .fresh-subject-bar .fresh-subject-return:hover { color: color-mix(in srgb, var(--green) 55%, #fff); }
 html.dark:root body .fresh-subject-bar a:focus-visible { outline-color: var(--green); }
+
+/* ---------- live models: unselected segmented buttons in Midnight ----------
+   biz.css gives .ctl .seg button a white background; in Midnight the text is
+   var(--ink-2), so an unselected pill would be light text on white. Keep the
+   control group and its unselected buttons on the dark card surface. */
+html.dark:root body .ctl .seg { background: rgba(232, 240, 235, .06); }
+html.dark:root body .ctl .seg button:not(.is-on) { background: var(--card); color: var(--ink); border-color: var(--line); }
