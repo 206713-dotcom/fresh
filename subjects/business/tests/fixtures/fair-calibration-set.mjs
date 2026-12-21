@@ -11,6 +11,7 @@
  * table script (node subjects/business/tests/fixtures/fair-calibration-set.mjs [ref]).
  */
 import { readFileSync } from 'node:fs';
+import { paper2Bank } from './paper2-bank.mjs';
 import { runInNewContext } from 'node:vm';
 import { execFileSync } from 'node:child_process';
 
@@ -18,7 +19,7 @@ const dataDir = new URL('../../data/', import.meta.url);
 const markerPath = new URL('../../js/views/ai-marker.js', import.meta.url);
 
 function loadData(file) {
-  return JSON.parse(readFileSync(new URL(file, dataDir), 'utf8')).map(s =>
+  return (file === 'paper2.json' ? paper2Bank() : JSON.parse(readFileSync(new URL(file, dataDir), 'utf8'))).map(s =>
     Object.assign({}, s, { questions: typeof s.questions === 'string' ? JSON.parse(s.questions) : s.questions }));
 }
 

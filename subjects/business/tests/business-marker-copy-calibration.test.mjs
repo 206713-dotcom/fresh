@@ -5,6 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { paper2Bank } from './fixtures/paper2-bank.mjs';
 import { execFileSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
 
@@ -58,7 +59,7 @@ if (GIT !== null) {
 }
 
 function loadData(file) {
-  const raw = JSON.parse(readFileSync(new URL(file, dataDir), 'utf8'));
+  const raw = file === 'paper2.json' ? paper2Bank() : JSON.parse(readFileSync(new URL(file, dataDir), 'utf8'));
   return raw.map(item => {
     const q = item.questions;
     return Object.assign({}, item, { questions: typeof q === 'string' ? JSON.parse(q) : q });

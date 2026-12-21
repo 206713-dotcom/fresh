@@ -14,6 +14,8 @@ let rawTotal = 0;
 let gzipTotal = 0;
 for (const file of readdirSync(dataDir)) {
   if (!file.endsWith('.json')) continue;
+  // the 31 MB Paper 1 bank is read only by tests and build scripts; the site reads data/paper1.sections
+  if (file === 'paper1.json') continue;
   const path = join(dataDir, file);
   if (!statSync(path).isFile()) continue;
   const raw = readFileSync(path);
