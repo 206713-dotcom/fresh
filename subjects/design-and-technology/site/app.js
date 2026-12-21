@@ -254,10 +254,10 @@ function vFilms(arg) {
   const F = filmsNow();
   view.innerHTML = `<div class="page films-page">${head('Watch', 'Lesson films', F.length ? `${plural(F.length, 'short narrated film')}, drawn live and narrated by your device's voice. Each one is part of a lesson sheet.` : 'The films arrive with the lesson sheets.')}
     <div class="screen" id="screen" hidden></div>
-    ${UNITS.map(u => { const fs = F.filter(f => f.unit === u.key); return fs.length ? `<section class="film-unit" style="--hue:${u.hue}"><h2>${u.n} · ${esc(u.title)}</h2><div class="film-grid">${fs.map(f => { const l = D.byId[f.lesson]; return `<button type="button" class="film-tile" data-play="${esc(f.id)}"><canvas data-poster="${esc(f.id)}" aria-hidden="true"></canvas><span class="ft-play" aria-hidden="true">▶</span><b>${esc(f.title)}</b><span>${l ? sheetNo(l) + ' · ' + esc(l.title) : ''} · ${plural(f.scenes.length, 'scene')}</span>${edTag(f)}</button>`; }).join('')}</div></section>` : ''; }).join('')}
+    ${UNITS.map(u => { const fs = F.filter(f => f.unit === u.key); return fs.length ? `<section class="film-unit" style="--hue:${u.hue}"><h2>${u.n} · ${esc(u.title)}</h2><div class="film-grid">${fs.map(f => { const l = D.byId[f.lesson]; return `<button type="button" class="film-tile" data-play="${esc(f.id)}"><span class="ft-pic"><canvas data-poster="${esc(f.id)}" aria-hidden="true"></canvas><span class="ft-play" aria-hidden="true">▶</span></span><b>${esc(f.title)}</b><span>${l ? sheetNo(l) + ' · ' + esc(l.title) : ''} · ${plural(f.scenes.length, 'scene')}</span>${edTag(f)}</button>`; }).join('')}</div></section>` : ''; }).join('')}
     ${F.length ? '' : '<div class="empty-sheet"><b>No films yet.</b><p>Films are being made for the lessons. Come back soon.</p></div>'}</div>`;
   // posters: the first scene, drawn once when it scrolls into view
-  const io = window.IntersectionObserver ? new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; io.unobserve(en.target); const f = F.find(x => x.id === en.target.dataset.poster); if (f && window.DTFilms) try { window.DTFilms.frame(en.target, f.scenes[0], { dark: true, u: 0.999, t: 2 }); } catch (e) { } }), { rootMargin: '200px' }) : null;
+  const io = window.IntersectionObserver ? new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; io.unobserve(en.target); const f = F.find(x => x.id === en.target.dataset.poster); if (f && window.DTFilms) try { window.DTFilms.frame(en.target, f.scenes[0], { dark: true, u: 0.999, t: 2, w: 560 }); } catch (e) { } }), { rootMargin: '200px' }) : null;
   $$('canvas[data-poster]', view).forEach(c => io ? io.observe(c) : null); if (io) cleanups.push(() => io.disconnect());
   let stop = null; const play = id => { const f = F.find(x => x.id === id); if (!f) return; if (stop) stop(); const s = $('#screen'); s.hidden = false; s.innerHTML = `<div class="screen-head"><b>${esc(f.title)}</b>${D.byId[f.lesson] ? `<a class="chip" href="#${esc(f.lesson)}">Open the lesson</a>` : ''}<button type="button" class="chip" data-close>Close</button></div><div class="screen-film"></div>`; stop = window.DTFilms.mount($('.screen-film', s), f); s.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); const b = $('.film-big', s); if (b) b.focus({ preventScroll: true }); };
   view.querySelector('.films-page').addEventListener('click', ev => { const t = ev.target.closest('[data-play]'); if (t) play(t.dataset.play); if (ev.target.closest('[data-close]')) { if (stop) stop(); stop = null; $('#screen').hidden = true; } });
@@ -416,9 +416,9 @@ function route(keepScroll) {
     else if (a === 'exams' || a === 'exam' || a === 'mocks' || a === 'mock') { nav = 'exams'; vExams(view); }
     else if (a === 'practise' || a === 'practice') { nav = b === 'mock' || b === 'mocks' || b === 'paper' ? 'exams' : 'practise'; vPractise(view, b || '', c); }
     else if (a === 'revise') { nav = 'revise'; vRevise(view, b || '', c); }
-    else if (a === 'films') { nav = 'films'; vFilms(b); }
+    else if (a === 'films') { nav = 'revise'; vFilms(b); }   // films sit with Revise (its tabs), so the rail stays short
     else if (a === 'lab' || a === 'workshop') { nav = ['exam', 'success', 'cheats'].includes(b) ? 'exams' : 'lab'; vLab(b, c); }
-    else if (a === 'me') { nav = b === 'shop' ? 'shop' : b === 'leaderboard' ? 'ranks' : 'me'; vMe(b, c); }
+    else if (a === 'me') { nav = 'me'; vMe(b, c); }   // the shop and leaderboard are Me's tabs
     else if (a === 'search') { vSearch(h.slice(7)); }
     else if (a === 'lesson' && D.byId[b]) { nav = 'learn'; vLesson(D.byId[b]); }
     else if (D.byId[h]) { nav = 'learn'; if (inEd(D.byId[h])) vLesson(D.byId[h]); else notThisYear(D.byId[h]); }
@@ -429,7 +429,7 @@ function route(keepScroll) {
     if (!view.children.length) view.innerHTML = `<div class="page"><div class="empty-sheet"><b>This page could not be drawn.</b><p>Try again, or go back to the <a href="#learn">syllabus map</a>.</p></div></div>`;
   }
   // not while sitting a mock paper: nothing to tap away from by mistake
-  TABAT = (a === 'practise' || a === 'practice' || a === 'revise' || a === 'me') && !((b === 'mock' || b === 'mocks') && c) ? [a, b] : null;
+  TABAT = a === 'films' ? ['revise', 'films'] : (a === 'practise' || a === 'practice' || a === 'revise' || a === 'me') && !((b === 'mock' || b === 'mocks') && c) ? [a, b] : null;
   try { if (TABAT) secTabs(...TABAT); } catch (e) { }
   $$('#rail [data-nav]').forEach(x => { const on = x.dataset.nav === nav; x.classList.toggle('is-on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   document.body.dataset.route = a || 'start';

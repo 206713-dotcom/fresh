@@ -444,10 +444,12 @@ button.kw-chip { cursor: help; border-bottom: 2px dotted var(--warm); } button.k
 .film-unit { margin-top: 24px; } .film-unit h2 { font-size: 19px; margin-bottom: 10px; color: var(--ink); }
 .film-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
 .film-tile { position: relative; display: grid; gap: 4px; text-align: left; padding: 0 0 12px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow); color: var(--ink); }
-.film-tile canvas { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; background: #0a2342; margin-bottom: 6px; }
-.film-tile b, .film-tile > span:not(.ft-play), .film-tile .ed-tag { margin: 0 12px; }
-.film-tile b { font-size: 15.5px; } .film-tile > span:not(.ft-play) { font-size: 13px; color: var(--ink-3); }
-.ft-play { position: absolute; left: 12px; top: 12px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .92); color: var(--ink); font-size: 14px; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .5); }
+.film-tile .ft-pic { position: relative; display: block; margin: 0 0 6px; }
+.film-tile canvas { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; background: #0a2342; }
+.film-tile b, .film-tile > span:not(.ft-pic), .film-tile .ed-tag { margin: 0 12px; }
+.film-tile b { font-size: 15.5px; margin-right: 56px; } .film-tile > span:not(.ft-pic) { font-size: 13px; color: var(--ink-3); }
+/* the play button sits on the poster's lower edge, clear of the title drawn on it */
+.ft-play { position: absolute; right: 12px; bottom: -20px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .92); color: var(--ink); font-size: 14px; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .5); }
 .film-tile:hover { border-color: var(--blue); } .film-tile:hover .ft-play { background: var(--warm); color: #fff; }
 .screen { margin-bottom: 20px; } .screen-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; } .screen-head b { flex: 1; font-size: 18px; }
 .film { border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, #0c2a4d, #081d38); color: #eaf3ff; border: 1px solid rgba(124, 196, 255, .18); box-shadow: 0 2px 6px rgba(5, 20, 45, .2), 0 24px 50px -20px rgba(5, 30, 70, .55); }
@@ -459,6 +461,8 @@ button.kw-chip { cursor: help; border-bottom: 2px dotted var(--warm); } button.k
 .film-stage canvas { display: block; width: 100%; cursor: pointer; }
 .film-big { position: absolute; left: 16px; bottom: 16px; width: 56px; height: 56px; border-radius: 50%; border: 0; display: grid; place-items: center; background: linear-gradient(135deg, #ffa05a, #ffd76b); color: #0a2342; font-size: 19px; box-shadow: 0 10px 26px -8px rgba(255, 160, 90, .8); }
 .film-big[hidden] { display: none; }
+/* on a phone the stage is short: a smaller button in the corner keeps clear of the words drawn on the first frame */
+@media (max-width: 599px) { .film-big { left: 10px; bottom: 10px; width: 44px; height: 44px; font-size: 16px; } }
 .film-cap { min-height: 3.2em; padding: 12px 18px 4px; font-size: 16.5px; line-height: 1.5; color: #eaf3ff; }
 .film-ctl { display: flex; align-items: center; gap: 12px; padding: 6px 14px 12px; }
 .film-pp { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(124, 196, 255, .35); background: rgba(124, 196, 255, .12); color: #fff; font-size: 13px; }

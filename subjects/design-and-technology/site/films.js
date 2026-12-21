@@ -248,7 +248,7 @@
     const ro = window.ResizeObserver ? new ResizeObserver(() => { size(); paint(0.999); }) : null; if (ro) ro.observe(canvas);
     return () => { dead = true; cancelAnimationFrame(raf); if (io) io.disconnect(); if (ro) ro.disconnect(); };
   }
-  // one frame of one scene, for checking the drawings: DTFilms.frame(canvas, scene, { u: 0.9, dark: true, t: 2 })
-  function frame(canvas, scene, o = {}) { const d = Math.min(devicePixelRatio || 1, 2), W = canvas.clientWidth || 640, H = canvas.clientHeight || Math.round(W * 9 / 16); canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); const g = canvas.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); const keep = P; P = o.dark ? THEME.dark : THEME.light; try { paintBg(g, W, H, o.dark ? (o.t || 0) : null); DRAW[scene.kind](g, W, H, scene, o.u == null ? 0.999 : o.u, o.dark ? (o.t || 2) : null); } finally { P = keep; } }
+  // one frame of one scene, for checking the drawings: DTFilms.frame(canvas, scene, { u: 0.9, dark: true, t: 2 }); w: lay it out as on a screen that wide and let CSS shrink it (posters), so small tiles keep the film's own spacing
+  function frame(canvas, scene, o = {}) { const cw = canvas.clientWidth || 640, W = o.w || cw, H = o.w ? Math.round(W * 9 / 16) : (canvas.clientHeight || Math.round(W * 9 / 16)), d = o.w ? Math.min(2, Math.max(1, cw * (devicePixelRatio || 1) / W)) : Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); const g = canvas.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); const keep = P; P = o.dark ? THEME.dark : THEME.light; try { paintBg(g, W, H, o.dark ? (o.t || 0) : null); DRAW[scene.kind](g, W, H, scene, o.u == null ? 0.999 : o.u, o.dark ? (o.t || 2) : null); } finally { P = keep; } }
   window.DTFilms = { mount, still, frame, VOICED, kinds: Object.keys(DRAW), _stopOthers(me) { PLAYERS.forEach(f => { if (f !== me) f(); }); } };
 })();
