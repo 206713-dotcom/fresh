@@ -355,10 +355,17 @@
   let LPRAC = null; const PAPER = {};
   const loadLessonPractice = () => LPRAC || (LPRAC = fetch('data/lesson-practice.json').then(r => { if (!r.ok) throw new Error('practice'); return r.json(); }).catch(e => { LPRAC = null; throw e; }));
   const loadPaper = n => PAPER[n] || (PAPER[n] = getJSON(`paper${n}.json`).catch(e => { delete PAPER[n]; throw e; }));
+  /* Hand-picked cases (data/featured-p1.json, featured-p2.json, made by tools/featured-cases.cjs): a short set of the most
+     realistic cases, read by hand, shown first. They are exact copies of bank cases, so answers and bookmarks carry over. */
+  const FEAT = {};
+  const loadFeatured = n => FEAT[n] || (FEAT[n] = getJSON(`featured-p${n}.json`).then(d => (d && d.cases) || []).catch(e => { delete FEAT[n]; throw e; }));
   function writtenDone(id, r) { if (r && r.totalScore > 0) points(5, 'Written answer marked', 'biz-written:' + id); }
   function vPractice(paper) {
     document.title = 'Exam practice · EcBiz Business';
-    const P = Object.assign({ unit: '1', at: {}, q: '' }, store.get('biz.pr', {}));
+    const saved = store.get('biz.pr', null);
+    /* New visitors start on the hand-picked cases; a section someone already chose is kept. */
+    const P = Object.assign({ unit: 'best', p2set: 'best', at: {}, q: '' }, saved || {});
+    if (!P.at || typeof P.at !== 'object') P.at = {};
     /* A saved search (P.q) would otherwise filter/hide cases the moment the
        practice page loads in a new session, before the student has typed
        anything in this visit. Clear it so the first load always shows every
@@ -368,7 +375,8 @@
       <div id="prBank">
       <div id="prAi"></div>
       <div class="quiz-top pr-top"><span class="seg" id="prPaper"><a class="${paper === 1 ? 'is-on' : ''}" href="#practice">Paper 1 · <span id="prN1">cases</span></a><a class="${paper === 2 ? 'is-on' : ''}" href="#practice/p2">Paper 2 · <span id="prN2">case studies</span></a></span><span class="quiz-score" id="prCount"></span></div>
-      ${paper === 1 ? `<div class="quiz-top"><span class="seg" id="prUnit">${SECS.map(T => `<button type="button" data-v="${T.n}" class="${T.n === P.unit ? 'is-on' : ''}">Section ${T.n}</button>`).join('')}</span></div>` : ''}
+      ${paper === 1 ? `<div class="quiz-top"><span class="seg" id="prUnit"><button type="button" data-v="best" class="pr-best${P.unit === 'best' ? ' is-on' : ''}">Hand-picked</button>${SECS.map(T => `<button type="button" data-v="${T.n}" class="${T.n === P.unit ? 'is-on' : ''}">Section ${T.n}</button>`).join('')}</span></div>` : `<div class="quiz-top"><span class="seg" id="prSet"><button type="button" data-v="best" class="pr-best${P.p2set !== 'all' ? ' is-on' : ''}">Hand-picked</button><button type="button" data-v="all" class="${P.p2set === 'all' ? 'is-on' : ''}">All case studies</button></span></div>`}
+      <p class="pr-note" id="prNote"></p>
       <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous</button><button type="button" class="chip" data-nav="1">Next →</button><button type="button" class="chip" data-nav="r">Random case</button><span class="grow"></span><input type="search" id="prFind" placeholder="Find a case: a word or topic" aria-label="Find a case" value="${esc(P.q || '')}"><label class="pr-jump"><span>Case</span><input type="number" id="prJump" min="1" inputmode="numeric" placeholder="#" aria-label="Jump to case number"><button type="button" class="chip" data-jump-go>Go</button></label></div>
       <div id="prCase"><p class="def-wait">Loading ${paper === 1 ? 'the Paper 1 cases' : 'the Paper 2 case studies'}… The first time takes a few seconds.</p></div>
       <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous case</button><button type="button" class="chip" data-nav="1">Next case →</button><span class="grow"></span><a class="chip" href="#tool/mocks">Timed mock exams ${ARROW}</a></div>
@@ -392,40 +400,52 @@
       let cur = null;
       const save = () => store.set('biz.pr', P);
       const doneN = () => Object.keys(store.get('biz.written', {})).length;
-      const countFor = () => (ALL && typeof ALL.caseCount === 'function') ? ALL.caseCount(P.unit) : Number((ALL && ALL.total) || 0);
+      const best = () => paper === 1 ? P.unit === 'best' : P.p2set !== 'all';
+      const key = () => paper === 1 ? 'p1-' + P.unit : best() ? 'p2-best' : 'p2';
+      let feat = [];
+      const countFor = () => best() ? feat.length : (ALL && typeof ALL.caseCount === 'function') ? ALL.caseCount(P.unit) : Number((ALL && ALL.total) || 0);
+      const caseAt = i => best() ? Promise.resolve(feat[i] || null) : ALL.caseAt(P.unit, i);
+      const note = () => { const el = $('#prNote'); if (!el) return; el.innerHTML = best() ? `<b>Hand-picked:</b> ${feat.length ? feat.length + ' ' : ''}of the most realistic cases${paper === 1 ? ', six from each section' : ''}, checked by hand. The ${paper === 1 ? 'sections hold all 6,000' : 'full bank holds 3,000'} machine-made practice cases.` : `Machine-made practice cases. For the most realistic ones, choose <b>Hand-picked</b>.`; };
       /* A search still needs the whole bank; navigation by number does not. */
       let list = null;
       function searchList() {
         const q = (P.q || '').toLowerCase().trim();
         if (!q) return null;
+        if (best()) return feat.filter(s => JSON.stringify(s).toLowerCase().includes(q));
         return (ALL.filter ? ALL.filter(s => (paper === 2 || String(s.unit).startsWith('Unit ' + P.unit + ':')) && JSON.stringify(s).toLowerCase().includes(q)) : []);
       }
       function paintCase(sc, i, n, label) {
         $('#prCount').innerHTML = n ? `Case <b>${i + 1}</b> of ${Number(n).toLocaleString('en-GB')} · ${doneN()} answers marked` : '';
-        $('#prCase').innerHTML = sc ? `<div class="case-box panel"><div class="case-head"><h2>${label}</h2><span class="code-chip">${esc(sc.scenario_id)}</span></div>${BizPractice.setHtml(sc, paper)}</div>` : '<p class="def-wait">No cases match. Try another word.</p>';
+        $('#prCase').innerHTML = sc ? `<div class="case-box panel"><div class="case-head"><h2>${label}</h2>${best() ? '<span class="pr-tag">Hand-picked</span>' : ''}<span class="code-chip">${esc(sc.scenario_id)}</span></div>${BizPractice.setHtml(sc, paper)}</div>` : '<p class="def-wait">No cases match. Try another word.</p>';
       }
+      const label = i => best() ? 'Hand-picked case ' + (i + 1) : paper === 1 ? 'Section ' + esc(P.unit) + ' case ' + (i + 1) : 'Case study ' + (i + 1);
       function draw() {
-        const k = paper === 1 ? 'p1-' + P.unit : 'p2';
+        if (best() && !feat.length) {
+          loadFeatured(paper).then(a => { feat = a; if (!feat.length) { if (paper === 1) P.unit = '1'; else P.p2set = 'all'; } note(); draw(); }, () => { if (paper === 1) P.unit = '1'; else P.p2set = 'all'; note(); draw(); });
+          return;
+        }
+        note();
+        const k = key();
         const q = (P.q || '').toLowerCase().trim();
         if (q) {
           list = searchList();
           let i = Math.min(P.at[k] || 0, Math.max(0, (list || []).length - 1)); P.at[k] = i; save();
           cur = list && list[i];
-          paintCase(cur, i, (list || []).length, paper === 1 ? 'Section ' + esc(P.unit) + ' case ' + (i + 1) : 'Case study ' + (i + 1));
+          paintCase(cur, i, (list || []).length, label(i));
           return;
         }
         list = null;
         const n = countFor() || 1;
         let i = Math.min(P.at[k] || 0, Math.max(0, n - 1)); P.at[k] = i; save();
-        if (!ALL || typeof ALL.caseAt !== 'function') return;
-        ALL.caseAt(P.unit, i).then(sc => {
-          if (!location.hash.startsWith('#practice') || P.at[k] !== i) return;
+        if (!best() && (!ALL || typeof ALL.caseAt !== 'function')) return;
+        caseAt(i).then(sc => {
+          if (!location.hash.startsWith('#practice') || P.at[k] !== i || key() !== k) return;
           cur = sc;
-          paintCase(sc, i, n, paper === 1 ? 'Section ' + esc(P.unit) + ' case ' + (i + 1) : 'Case study ' + (i + 1));
+          paintCase(sc, i, n, label(i));
         });
       }
       const step = d => {
-        const k = paper === 1 ? 'p1-' + P.unit : 'p2';
+        const k = key();
         const n = list ? list.length : countFor();
         if (!n) return;
         P.at[k] = d === 'r' ? Math.random() * n | 0 : Math.max(0, Math.min(n - 1, (P.at[k] || 0) + d));
@@ -434,19 +454,20 @@
       const goTo = () => {
         const box = $('#prJump'), n = list ? list.length : countFor();
         const want = Math.max(1, Math.min(n || 1, parseInt(box.value, 10) || 1));
-        P.at[paper === 1 ? 'p1-' + P.unit : 'p2'] = want - 1; box.value = ''; draw();
+        P.at[key()] = want - 1; box.value = ''; draw();
         window.scrollTo({ top: $('#prPaper').getBoundingClientRect().top + scrollY - 80 });
       };
       $('.page', view).addEventListener('click', e => {
         const n = e.target.closest('[data-nav]'); if (n) step(n.dataset.nav === 'r' ? 'r' : +n.dataset.nav);
         if (e.target.closest('[data-jump-go]')) goTo();
         const u = e.target.closest('#prUnit button'); if (u) { P.unit = u.dataset.v; $$('#prUnit button').forEach(b => b.classList.toggle('is-on', b === u)); P.at['p1-' + P.unit] = 0; save(); draw(); }
+        const v = e.target.closest('#prSet button'); if (v) { P.p2set = v.dataset.v; $$('#prSet button').forEach(b => b.classList.toggle('is-on', b === v)); save(); draw(); }
       });
       const jumpBox = $('#prJump');
       if (jumpBox) jumpBox.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); goTo(); } });
       /* A lazy-bank finish calls p2Redraw(), which fires a synthetic #prFind input event. Read the
          flag now (before the debounce) so the redraw keeps the position the navigation just set. */
-      let tmr = 0; $('#prFind').addEventListener('input', e => { const redo = !!e.__p2redo; clearTimeout(tmr); tmr = setTimeout(() => { P.q = e.target.value; const k = paper === 1 ? 'p1-' + P.unit : 'p2'; if (!redo) P.at[k] = 0; draw(); }, 250); });
+      let tmr = 0; $('#prFind').addEventListener('input', e => { const redo = !!e.__p2redo; clearTimeout(tmr); tmr = setTimeout(() => { P.q = e.target.value; const k = key(); if (!redo) P.at[k] = 0; draw(); }, 250); });
       BizPractice.wire($('#prCase'), id => { if (!cur) return; const q = cur.questions.find(x => BizPractice.qid(cur, x) === id); return q && [cur, q, paper]; }, writtenDone);
       if (window.BizFlagBookmark) cleanups.push(window.BizFlagBookmark.mount($('#prCase')));
       draw();
