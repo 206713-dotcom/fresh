@@ -27,7 +27,8 @@
   const SPELL = [[/sulph/g, 'sulf'], [/colour/g, 'color'], [/vapour/g, 'vapor'], [/fibre/g, 'fiber'], [/centre/g, 'center'], [/\b(kilo|centi|milli|nano)?metre/g, '$1meter'], [/litre/g, 'liter'],
     [/aluminum/g, 'aluminium'], [/programme/g, 'program'], [/haem/g, 'hem'], [/oestr/g, 'estr'], [/foet/g, 'fet'], [/behaviour/g, 'behavior'], [/neighbour/g, 'neighbor'], [/yz(e|ed|es|ing)\b/g, 'ys$1'], [/\bgrey/g, 'gray']];
   const PHRASE = [[/\b(?:go|goes|going|went) up\b/g, 'increase'], [/\b(?:go|goes|going|went) down\b/g, 'decrease'], [/\bspeeds? up\b/g, 'faster'], [/\bslows? down\b/g, 'slower'], [/\bmore than one\b/g, 'multiple'],
-    [/\bcannot\b/g, 'can not'], [/n['’]t\b/g, ' not']];
+    [/\bcannot\b/g, 'can not'], [/n['’]t\b/g, ' not'],
+    [/\b(?:send|sends|sent|sending)\b((?: \w+){0,3}?) again\b/g, 'resend$1'], [/\b(?:timer|time) (?:runs|run|ran|running) out\b/g, 'timeout'], [/\btimes? out\b/g, 'timeout']];
   /* One spelling for what a student may type and what a mark scheme prints: lower case, subscripts and superscripts
      as plain digits (CO₂ = CO2, Cu²⁺ = Cu2+, 10⁸ = 10^8), British and American spellings, 72 000 000 = 72,000,000,
      0010 0101 = 00100101, and the signs of pseudocode as words (← and := assign, < less, > more, + add). */
@@ -85,7 +86,7 @@
     'decrease decreases decreased decreasing fall falls fell drop drops low lower less few fewer small smaller reduce reduces reduced reduction below under',
     'fast faster quick quicker quickly rapid rapidly speedy',
     'slow slower slowly',
-    'highest largest biggest greatest maximum max', 'lowest smallest fewest minimum min least', 'lose loses lost loss', 'error mistake fault', 'human person people', 'easy easier easily simple simpler', 'output print display', 'remove removal delete erase', 'send sent transmit transmission transfer',
+    'highest largest biggest greatest maximum max', 'lowest smallest fewest minimum min least', 'lose loses lost loss', 'error mistake fault', 'human person people', 'easy easier easily simple simpler', 'output print display', 'remove removal delete erase', 'send sent transmit transmission transfer', 'resend resent retransmit retransmitted',
     'store storage save saved hold held keep kept', 'loop iteration iterate repeat repeated repetition', 'condition compare comparison check test', 'assign set initialise initialize', 'total sum', 'average mean avg',
     'count counter tally cnt', 'add plus increment', 'temperature temp', 'number num', 'character char', 'string str', 'integer int', 'boolean bool', 'address addr', 'message msg', 'index idx', 'information info', 'transport carry carries carried', 'same equal identical', 'particle molecule', 'make create produce form generate', 'need require', 'allow enable permit', 'prevent stop avoid block',
     'oxidation oxidise oxidize', 'absorb absorption', 'condense condensation', 'respire respiration', 'transpire transpiration', 'combine combination', 'collide collision', 'divide division', 'expand expansion',
@@ -260,6 +261,22 @@
     }
     return out;
   }
+  /* What an answer says without what it denies. A not, never or no (not NOT or NOR in capitals, which are logic,
+     and not "not only" or "no matter") denies its whole clause, which ends at a comma or a word that starts another
+     (and, but, because, so, which…): "binary search does not need sorted data" does not make the point "binary search
+     needs sorted data". */
+  const CLAUSE = /([.!?;:,\n()]|\b(?:and|or|but|whereas|however|although|though|while|because|so|since|as|that|which|who|where|therefore|instead|unlike|yet|if|when|whereby)\b)/i;
+  const DENY = /\b(?:not|never|no|cannot|none|neither|nor)\b|n['’]t\b/i;
+  function undenied(raw) {
+    return String(raw == null ? '' : raw).split(CLAUSE).map((piece, i) => {
+      if (i % 2) return piece;
+      const m = DENY.exec(piece); if (!m) return piece;
+      const after = piece.slice(m.index + m[0].length);
+      if (/^[A-Z]{2,}$/.test(m[0]) || /^\s*(?:gate|only|just|matter|longer than|later than|more than|less than|fewer than)\b/i.test(after) || (/^no$/i.test(m[0]) && /^\s*(?:\.|of\b)/i.test(after))) return piece;
+      return ' ';
+    }).join('');
+  }
+  const NOT = key('not');
   // does the answer make this point, by key words? { hit, near: how much of the point's best alternative is there }
   function match(point, b) {
     let near = 0, hit = false;
@@ -268,6 +285,11 @@
       if (!a.groups.length) continue;
       const r = passes(a, b); near = Math.max(near, r.n / a.groups.length);
       if (!r.ok) continue;
+      // made only in words the answer denies: not made (unless the point itself says not)
+      if (b.raw != null && !a.groups.some(g => g.any.includes(NOT))) {
+        const free = b.free || (b.free = Object.assign(bag(undenied(b.raw)), { raw: null }));
+        if (!passes(a, free).ok) continue;
+      }
       /* The point says which way (higher) and the answer also says the opposite (lower) somewhere: an answer that
          swaps the two would have every key word. So one sentence has to make the point and name what it is about. */
       const ways = a.groups.filter(g => g.crit && OPP[g.any[0]]).map(g => g.any[0]);

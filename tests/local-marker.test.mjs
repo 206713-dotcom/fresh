@@ -147,6 +147,20 @@ test('key words alone give sensible marks', () => {
   assert.equal(sci(CAR, '(a) a = 18/6 = 3 m/s2 (b) 54 + 180 + 36 = 270 m (c) 270/20 = 13.5 m/s').score, 6);
   assert.equal(sci(CAR, '(a) 108 (b) 18 x 25 = 450 m (c) 22.5 m/s').score, 0);
 });
+test('a point said with not, never or no is not made; NOT, NOR and "not only" are not denials', () => {
+  const one = (w, i) => ({ ...w, markScheme: [w.markScheme[i]], marks: 1 });
+  const ARQ = find(CS, 'Describe how automatic repeat query');
+  const WEB = find(CS, 'Describe how a web page is located');
+  assert.equal(cs(one(HEX, 0), 'Hex is not shorter than binary.').score, 0);
+  assert.equal(cs(one(HEX, 1), 'Humans do not find it easier to read.').score, 0);
+  assert.equal(cs(one(WEB, 1), 'The DNS server never searches for the IP address.').score, 0);
+  assert.equal(cs(one(WEB, 1), 'The DNS looks up the IP address that matches the domain name in its database.').score, 1);
+  assert.equal(cs(one(HEX, 0), 'Hex is shorter than binary, so you do not need as many digits.').score, 1, 'a denial in another clause leaves the point');
+  assert.equal(cs(one(HEX, 0), 'Not only is hex shorter than binary, it is easier to read.').score, 1);
+  assert.equal(cs(one(ARQ, 1), 'If there is no error, the receiver sends a positive acknowledgement back to the sender.').score, 1, 'the point says no too');
+  assert.equal(cs(one(ARQ, 4), 'If the timer runs out with no acknowledgement then the sender sends the data again.').score, 1, 'sends again is resent');
+  assert.equal(bits(cs(TRUTH, 'A B C X\n000 0\n001 0\n010 1\n011 0\n100 1\n101 0\n110 1\n111 0\nX = (A OR B) AND (NOT C)')), 'YYYY');
+});
 test('a truth table is checked row by row, exactly', () => {
   const rows = x => 'A B C X\n' + ['000', '001', '010', '011', '100', '101', '110', '111'].map((r, i) => [...r, x[i]].join(' ')).join('\n');
   assert.equal(bits(cs(TRUTH, rows('00101010'))), 'YYYY');
