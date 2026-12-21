@@ -151,3 +151,17 @@ button { cursor: pointer; } [hidden] { display: none !important; }
   .speak .ask { font-size: 20px; }
 }
 @media (pointer: coarse) { .gap input, .match select { height: 40px; font-size: 16px; } .gap i { height: 40px; } .pal button { width: 36px; height: 36px; } .write textarea, .speak textarea { font-size: 17px; } }
+
+/* Writing and Speaking feedback: each criterion with its reasons, slips to fix, and the answer beside the model */
+.why { display: grid; gap: 8px; }
+.why-c { border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; background: #fbfdfc; }
+.why-c > summary { cursor: pointer; display: flex; align-items: baseline; gap: 12px; padding: 10px 0; list-style-position: outside; }
+.why-c > summary b { font: 300 24px/1 var(--display); color: var(--accent-2); min-width: 2.2em; } .why-c > summary span { font-weight: 500; }
+.why-c[open] { padding-bottom: 12px; } .why-c h5 { font: 500 13px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 10px 0 4px; }
+.lvl { margin: 4px 0; font: 400 15px/1.5 var(--body); color: var(--ink-2); } .lvl i { font-style: normal; font-family: var(--display); font-weight: 500; color: var(--ink); } .lvl.next { padding: 8px 12px; border-radius: 10px; background: var(--tint); margin-top: 10px; }
+.ev { margin: 0; padding-left: 20px; display: grid; gap: 3px; font-size: 15px; color: var(--ink-2); }
+.fix { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; } .fix li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; padding: 8px 12px; border-radius: 10px; background: var(--bad-tint); }
+.fix s { color: var(--bad); text-decoration-thickness: 1.5px; } .fix b { color: var(--good); font-weight: 600; } .fix small { color: var(--ink-3); font-size: 13.5px; flex-basis: 100%; }
+@media (min-width: 621px) { .fix small { flex-basis: auto; } }
+.cmp-wrap { overflow-x: auto; } .cmp { border-collapse: collapse; width: 100%; max-width: 520px; font-size: 14.5px; } .cmp th, .cmp td { border-bottom: 1px solid var(--line-2); padding: 6px 10px; text-align: left; } .cmp thead th { font-weight: 500; color: var(--ink-3); font-size: 13px; } .cmp tbody th { font-weight: 400; color: var(--ink-2); } .cmp td { font-variant-numeric: tabular-nums; font-weight: 500; }
+.ext { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .ext li { display: grid; gap: 2px; padding: 8px 12px; border-left: 3px solid var(--warn); background: #fffaf1; border-radius: 0 10px 10px 0; } .ext span { font: 400 15px/1.45 var(--body); color: var(--ink-2); } .ext small { color: var(--ink-3); }

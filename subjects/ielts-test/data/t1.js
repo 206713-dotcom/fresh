@@ -514,6 +514,15 @@
         `what his or her lessons were like`,
         `and explain how this teacher has influenced you.`
       ],
+      model: `The teacher I'd like to talk about is Mrs Okafor, who taught me history for two years when I was about fourteen.
+
+Before her lessons, I honestly thought history was just a list of dates to memorise, and I wasn't very interested. But from the very first lesson she did things differently. She'd usually start with a single object, like an old letter or a photograph, and ask us what we could work out from it before she told us anything. So instead of being given the answers, we felt like detectives putting a story together.
+
+Her lessons were lively, but they were also quite demanding. She never accepted an answer like "because it was important". She'd always ask, "How do you know?" and make us point to the evidence. At the time I found that a bit frustrating, to be honest, because it meant we couldn't get away with vague answers.
+
+Looking back, though, that question is exactly how she influenced me. I've got into the habit of asking where information comes from, whether it's a news story online or a claim someone makes in a discussion. It's made me much more careful about what I believe, and I think it's helped me in subjects that have nothing to do with history, like science.
+
+She also showed me that a teacher can be strict and kind at the same time. She remembered everyone's names in the first week, and she always had time to talk after class. If I ever become a teacher myself, I'd like to be like her.`,
       follow: [
         `Are you still in contact with this teacher?`,
         `Do your friends feel the same way about this teacher?`

@@ -1,4 +1,4 @@
-/* Fresh IELTS Test Room: the page. Tests are data (data/t1.js, t2.js); marking is js/score.js.
+/* Fresh IELTS Test Room: the page. Tests are data (data/t1.js, t2.js, t3.js); marking is js/score.js.
    #home            the tests, a test in progress, past results
    #run             the section being sat (Listening, Reading, Writing or Speaking), kept in "ielts.run" so a reload resumes
    #result/<id>     bands, what to study next (links into ../ielts), and every answer reviewed
@@ -350,11 +350,31 @@
   let TREE = null;
   const tree = () => TREE || (TREE = fetch('../ielts/data/tree.json?v=1').then(x => x.json()).then(t => { const by = {}; t.stages.forEach(S => S.topics.forEach(Tp => Tp.lectures.forEach(L => { by[L.id] = { title: L.title, code: L.code, stage: S.label }; }))); return by; }).catch(() => ({})));
   const CRITN = task => SC.CRIT[task];
-  function critHtml(task, x) {
-    return `<div class="crit">${CRITN(task).map(([k, name]) => `<div><b>${fmtBand(x.bands[k])}</b><span>${name}</span></div>`).join('')}${task === 's' ? '<div class="na"><b>–</b><span>Pronunciation (cannot be judged here)</span></div>' : ''}</div>
-      <p class="by">${x.ai ? 'Marked by the AI on your device, with the counted measures.' : 'Quick estimate from counted measures.'}</p>
+  // criterion by criterion: the band, what it looks like, what was counted, what to do, and what the next band needs
+  function critHtml(task, x, text, D) {
+    const crit = CRITN(task), E = SC.evidence(x.M), slips = SC.slipsIn(text, task), low = crit.map(c => c[0]).sort((a, b) => x.bands[a] - x.bands[b])[0];
+    const tipsFor = k => x.M.tips.filter(t => (task === 's' && t.c === 'ta' ? 'cc' : t.c) === k);
+    return `<div class="crit">${crit.map(([k, name]) => `<div><b>${fmtBand(x.bands[k])}</b><span>${name}</span></div>`).join('')}${task === 's' ? '<div class="na"><b>–</b><span>Pronunciation (cannot be judged here)</span></div>' : ''}</div>
+      <p class="by">${x.ai ? 'Marked by the AI on your device, with the counted measures.' : 'Quick estimate from counted measures. Open each criterion to see why, and what to do.'}</p>
       ${x.ai && x.ai.strengths.length ? `<h4>What you did well</h4><ul class="fb good">${x.ai.strengths.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
-      ${(x.ai && x.ai.improve.length) || x.M.tips.length ? `<h4>How to improve</h4><ul class="fb">${x.M.tips.map(t => `<li>${esc(t.t)}</li>`).join('')}${x.ai ? x.ai.improve.map(s => `<li class="ai">${esc(s)}</li>`).join('') : ''}</ul>` : ''}`;
+      <div class="why">${crit.map(([k, name]) => { const b = x.bands[k], f = Math.floor(b), now = x.M.words ? SC.descAt(task, k, b) : '', next = x.M.words && f < 9 ? SC.descAt(task, k, Math.max(f + 1, 4)) : '', mine = tipsFor(k);
+        return `<details class="why-c"${k === low ? ' open' : ''}><summary><b>${fmtBand(b)}</b><span>${name}</span></summary>
+          ${now ? `<p class="lvl"><i>Band ${Math.max(3, f)} looks like:</i> ${esc(now)}.</p>` : ''}
+          ${(E[k] || []).length ? `<h5>What was counted</h5><ul class="ev">${E[k].map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
+          ${mine.length ? `<h5>To raise it</h5><ul class="fb">${mine.map(t => `<li>${esc(t.t)}</li>`).join('')}</ul>` : ''}
+          ${next ? `<p class="lvl next"><i>Band ${Math.max(f + 1, 4)} needs:</i> ${esc(next)}.</p>` : ''}</details>`; }).join('')}</div>
+      ${x.ai && x.ai.improve.length ? `<h4>The AI's suggestions</h4><ul class="fb">${x.ai.improve.map(s => `<li class="ai">${esc(s)}</li>`).join('')}</ul>` : ''}
+      ${slips.length ? `<h4>Things to fix in your answer</h4><ul class="fix">${slips.map(s => `<li><s>${esc(s.found)}</s><span aria-hidden="true">→</span><b>${esc(s.fix)}</b><small>${esc(s.why)}</small></li>`).join('')}</ul>` : ''}
+      ${D && D.model && task !== 's' ? cmpHtml(task, x.M, D) : ''}`;
+  }
+  // the answer's measures beside the model answer's, so the gap is easy to see
+  function cmpHtml(task, M, D) {
+    const Mm = SC.measure(D.model, task, { prompt: D.prompt, labels: D.chart ? D.chart.x.concat(D.chart.series.map(s => s.name)) : [] }), yn = v => v ? 'yes' : 'no';
+    const rows = [['Words', M.words, Mm.words], ['Paragraphs', M.paragraphs, Mm.paragraphs]].concat(task === 'w1'
+      ? [['An overview', yn(M.overview), yn(Mm.overview)], ['Figures quoted', M.figures, Mm.figures], ['Comparisons', M.compares, Mm.compares]]
+      : [['Your position stated', yn(M.position), yn(Mm.position)], ['A conclusion', yn(M.conclusion), yn(Mm.conclusion)], ['An example', yn(M.example), yn(Mm.example)]],
+      [['Different linking words', M.linkCount, Mm.linkCount], ['Less common words', M.long, Mm.long], ['Complex structures per sentence', Math.round(M.complexPer * 10) / 10, Math.round(Mm.complexPer * 10) / 10]]);
+    return `<h4>Your answer beside the band 8 model</h4><div class="cmp-wrap"><table class="cmp"><thead><tr><th></th><th>Yours</th><th>Model</th></tr></thead><tbody>${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
   }
   function reviewHtml(T, sk, res, r) {
     const parts = sk === 'L' ? T.listening.parts : T.reading.passages, WHY = { blank: 'not answered', limit: 'over the word limit', spelling: 'spelling', wrong: '' };
@@ -378,11 +398,14 @@
       <section class="tr-card study"><h2>What to study next</h2>${r.study.length ? `<ol>${r.study.map(s => { const L = by[s.id]; return `<li><a href="${LESSONS}#${s.id}"><b>${L ? esc(L.stage + ' ' + L.code) : esc(s.id)}</b><span>${L ? esc(L.title) : 'Open the lesson'}</span><small>${esc(s.why)}</small></a></li>`; }).join('')}</ol><p class="muted">The same list is on the IELTS lessons home page.</p>` : '<p>Nothing stood out as weak. Try the other test, or look at the answers you lost below.</p>'}</section>
       ${['L', 'R'].filter(k => C[k]).map(k => `<section class="tr-card"><h2>${NAME[k]} <i class="score">${C[k].raw} / 40 · band ${fmtBand(C[k].band)}</i></h2><ul class="types">${typeRows(C[k])}</ul>${reviewHtml(T, k, C[k], r)}</section>`).join('')}
       ${C.W ? `<section class="tr-card"><h2>Writing <i class="score">band ${fmtBand(C.W.band)}</i></h2><p class="muted">Task 2 counts twice as much as Task 1.</p>
-        ${[['t1', 'Task 1', 'w1', T.writing.task1], ['t2', 'Task 2', 'w2', T.writing.task2]].map(([key, name, task, D]) => `<div class="wtask"><h3>${name} <i class="score">band ${fmtBand(C.W[key].band)} · ${C.W[key].M.words} words</i></h3>${critHtml(task, C.W[key])}
+        ${[['t1', 'Task 1', 'w1', T.writing.task1], ['t2', 'Task 2', 'w2', T.writing.task2]].map(([key, name, task, D]) => `<div class="wtask"><h3>${name} <i class="score">band ${fmtBand(C.W[key].band)} · ${C.W[key].M.words} words</i></h3>${critHtml(task, C.W[key], r.ans.W[key], D)}
           <details class="rev"><summary>Your answer</summary><div class="ans">${para(r.ans.W[key]) || '<p><em>Nothing written.</em></p>'}</div></details>
           <details class="rev"><summary>The task${task === 'w1' ? ' and its main features' : ' and ideas you could use'}</summary><div class="ans">${para(D.prompt)}${task === 'w1' ? chart(D.chart) : ''}<ul>${(task === 'w1' ? D.features : D.ideas).map(f => `<li>${esc(f)}</li>`).join('')}</ul></div></details>
           <details class="rev"><summary>A band 8 model answer</summary><div class="ans">${para(D.model)}</div></details></div>`).join('')}</section>` : ''}
-      ${C.S ? `<section class="tr-card"><h2>Speaking <i class="score">band ${fmtBand(C.S.band)}</i></h2>${critHtml('s', C.S)}
+      ${C.S ? `<section class="tr-card"><h2>Speaking <i class="score">band ${fmtBand(C.S.band)}</i></h2>${critHtml('s', C.S, C.S.answers.map(a => a.text).join('\n'))}
+        ${(() => { const short = C.S.answers.filter(a => a.part !== 2).sort((a, b) => SC.WORDS(a.text).length - SC.WORDS(b.text).length).filter(a => SC.WORDS(a.text).length < 30).slice(0, 3);
+          return short.length ? `<h4>Answers to extend</h4><p class="muted">Your shortest answers. Say more each time: answer, give a reason, add an example or a time you remember.</p><ul class="ext">${short.map(a => `<li><b>${esc(a.q)}</b><span>${esc(a.text) || '<em>No answer.</em>'}</span><small>${SC.WORDS(a.text).length} words</small></li>`).join('')}</ul>` : ''; })()}
+        ${T.speaking.part2.model ? `<details class="rev"><summary>A band 8 model Part 2 talk</summary><div class="ans"><p><b>${esc(T.speaking.part2.card)}</b></p>${para(T.speaking.part2.model)}</div></details>` : ''}
         <details class="rev"><summary>Your answers</summary><div class="ans">${C.S.answers.map(a => `<p><b>Part ${a.part}. ${esc(a.q)}</b><br>${esc(a.text) || '<em>No answer.</em>'}</p>`).join('')}</div></details></section>` : ''}
       <p class="tr-row end"><a class="btn" href="#home">Back to the Test Room</a><a class="btn ghost" href="${LESSONS}#ielts">Go to the lessons</a></p></div>`;
     if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
