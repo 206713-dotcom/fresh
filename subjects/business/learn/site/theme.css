@@ -101,18 +101,38 @@ html.lx-on:root body .stage-pick a::before { width: 4px; }
 html.lx-on:root body .stage-pick a:hover { background: #fff; border-color: rgba(47, 107, 84, .38); transform: translateY(-2px); }
 html.lx-on:root body .made-by { border-radius: 999px; }
 
-/* ---------- Live models page: one stage with model tabs (layout only, so it is not scoped to html.lx-on) ---------- */
+/* ---------- Live models page: one stage with model tabs grouped by section (layout only, so it is not scoped to html.lx-on) ---------- */
 .dg-live { padding: 18px; margin: 22px 0 32px; display: grid; gap: 14px; }
-.dg-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.dg-tabs { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.dg-group { display: grid; gap: 4px; min-width: 0; }
+.dg-ghead { margin: 0; font: inherit; }
+.dg-gbtn { display: flex; align-items: center; gap: 7px; width: 100%; padding: 0; border: 0; background: none; color: var(--ink-2); font: 600 11.5px/1.35 var(--display); letter-spacing: .045em; text-align: left; cursor: pointer; }
+.dg-gbtn:focus-visible { outline: 2px solid var(--accent, var(--lx-ledger)); outline-offset: 2px; border-radius: 4px; }
+.dg-gtitle { min-width: 0; }
+.dg-gcount { flex: none; padding: 2px 6px; border-radius: 999px; background: color-mix(in srgb, currentColor 11%, transparent); font-size: 10.5px; line-height: 1.25; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dg-gchev { flex: none; margin-left: auto; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .18s ease; opacity: .75; }
+.dg-group.is-open .dg-gchev { transform: rotate(45deg); }
+.dg-gchips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
 .dg-tabs .chip { height: auto; min-height: 34px; padding-block: 5px; }
 .dg-stage .fig { margin: 0; }
 .dg-used { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 14px; color: var(--lx-ink-2); }
 .dg-used:empty { display: none; }
 .dg-used a { color: var(--lx-ledger); font-weight: 500; }
+/* Wide screens: the grouped chips sit beside the model so the selected model is above the fold without scrolling. */
+@media (min-width: 1180px) {
+  .dg-live { grid-template-columns: 480px minmax(0, 1fr); column-gap: 22px; align-items: start; }
+  .dg-tabs { grid-column: 1; grid-row: 1 / span 2; }
+  .dg-stage { grid-column: 2; grid-row: 1; min-width: 0; }
+  .dg-used { grid-column: 2; grid-row: 2; }
+}
+/* Narrow screens: one group open at a time, the others behind their heading and count. */
+@media (max-width: 1179px) {
+  .dg-ghead { padding: 1px 0; }
+  .dg-gbtn { padding: 5px 0; }
+  .dg-group:not(.is-open) .dg-gchips { display: none; }
+}
 @media (max-width: 700px) {
   .dg-live { padding: 12px; }
-  .dg-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
-  .dg-tabs .chip { flex: none; white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
