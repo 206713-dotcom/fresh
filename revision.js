@@ -91,6 +91,7 @@
 
   /* ---------- how much time a day has ---------- */
   function minutesOn(d, st = R.setup) {
+    if (d.slice(5) === '12-25') return 0;   // Christmas Day is never booked
     if (st.off && st.off.includes(d)) return 0;   // not a free day
     const b = st.busy.find((x) => d >= x.from && d <= x.to); if (b) return b.min;
     return st.days[parseDay(d).getDay()] || 0;
@@ -265,10 +266,10 @@
         <span class="rv-quick"><button type="button" class="pl-chip" data-preset="light">Light</button><button type="button" class="pl-chip" data-preset="steady">Steady</button><button type="button" class="pl-chip" data-preset="intense">Intense</button></span>
         <div class="rv-week-grid">${WEEK.map((i) => `<label class="rv-wd${i === 0 || i === 6 ? ' is-we' : ''}"><span>${DAYN[i].slice(0, 3)}</span><select name="day${i}" aria-label="Study time on ${DAYN[i]}">${minOpts(st.days[i])}</select></label>`).join('')}</div>
         <div class="rv-fields rv-times"><label>School days: start at<input type="time" name="tWd" value="${st.tWd}" required></label><label>Weekends: start at<input type="time" name="tWe" value="${st.tWe}" required></label></div></section>
-      <section class="pl-card"><h2>3 · Busy days and holidays</h2><p class="pl-note rv-tip">Add days with no study (a trip, Christmas) or a different amount of time (more in the holidays). They override your week.</p>
+      <section class="pl-card"><h2>3 · Busy days and holidays</h2><p class="pl-note rv-tip">Add days with no study (a trip, a family day) or a different amount of time (more in the holidays). They override your week. Christmas Day is always left free.</p>
         <ul class="rv-busy">${st.busy.map((b) => `<li><b>${b.why ? esc(b.why) : 'Busy'}</b><span>${nice(b.from)}${b.to !== b.from ? ' to ' + nice(b.to) : ''} · ${b.min ? fmtMin(b.min) + ' a day' : 'no study'}</span><button type="button" class="pl-x" data-delbusy="${b.id}" aria-label="Remove ${esc(b.why || 'busy days')}">×</button></li>`).join('') || '<li class="pl-empty">None yet.</li>'}</ul>
         <div class="rv-busy-add"><label>From<input type="date" id="rvBFrom" min="${t}"></label><label>To<input type="date" id="rvBTo" min="${t}"></label><label>Study time<select id="rvBMin">${minOpts(0)}</select></label><label>What<input id="rvBWhy" maxlength="60" placeholder="e.g. Family trip"></label><button type="button" class="pl-btn pl-btn-2" data-act="addbusy">Add</button></div>
-        <span class="rv-quick"><button type="button" class="pl-chip" data-hol="xmas">Christmas Day off</button><button type="button" class="pl-chip" data-hol="ny">New Year’s Day off</button></span>
+        <span class="rv-quick"><button type="button" class="pl-chip" data-hol="ny">New Year’s Day off</button></span>
         <p class="pl-note rv-tip rv-off">${(() => { const n = st.off.filter((d) => d >= t).length; return n ? `<b>${n} day${n === 1 ? '' : 's'}</b> marked as not free on your calendar.` : 'Away for a few days? Mark them on a calendar.'; })()} <button type="button" class="pl-chip" data-ps="days">Choose my free days</button></p></section>
       <section class="pl-card"><h2>4 · Your subjects</h2><p class="pl-note rv-tip">Tick each subject you sit. Set how much work it needs, its mock date if you know it (so it finishes in time) and the papers you sit.</p>
         <ul class="rv-subs">${SUBJ.map((s) => { const v = on[s.id]; return `<li class="rv-sub${v ? ' is-on' : ''}" style="--hue:${s.hue}">
@@ -471,6 +472,13 @@
       if (!confirm(`Replace the schedule in this browser with the backup (${d.plan.length} sessions)?`)) return; R = d; save(); render(); say('Backup loaded.'); } catch { say('That file is not a Fresh revision schedule backup.'); }
   }
   window.addEventListener('storage', (e) => { if (e.key === KEY) { try { R = clean(JSON.parse(e.newValue)); } catch { R = fresh(); } render(); } });
+  // a timetable made before Christmas Day was left free is rebuilt once around it, as "Rebuild my timetable" does
+  // (what is done, pinned or the student's own stays), keeping the past as it was
+  if (R.plan.some((x) => !kept(x) && x.d.slice(5) === '12-25' && x.d >= today())) {
+    const past = R.plan.filter((x) => !kept(x) && x.d < today());
+    build(); R.plan = past.concat(R.plan).sort((a, b) => a.d.localeCompare(b.d) || (kept(b) - kept(a))); save();
+    setTimeout(() => say('Christmas Day is now left free: your timetable was rebuilt around it.'), 800);
+  }
   render();
   // a new day: the day view moves on by itself
   let day = today(); setInterval(() => { if (today() !== day) { if (cur === day) cur = today(); day = today(); render(); } }, 60000);

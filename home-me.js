@@ -58,6 +58,11 @@
   const levelName = id => (LEVELS.find(l => l[0] === id) || [])[1] || '';
   const suggestLevel = year => (year <= 9 ? 'ks3' : year <= 11 ? 'igcse' : 'alevel');
 
+  // the student's subjects: theirs from here, or the ones they chose in the Planner until they pick here
+  // (FreshProgress.mine, fresh-progress.js, which the Dashboard reads too, so all three show the same subjects)
+  const chosen = me => (me && Array.isArray(me.subjects) && me.subjects.length ? [...me.subjects]
+    : window.FreshProgress ? window.FreshProgress.mine().filter(id => byId[id]) : []);
+
   // ---------- "Your subjects" row and the directory order ----------
   function greeting() {
     const hr = new Date().getHours();
@@ -65,7 +70,7 @@
   }
   function render() {
     const me = load();
-    const picked = (me && me.subjects || []).map(id => byId[id]).filter(Boolean);
+    const picked = chosen(me).map(id => byId[id]).filter(Boolean);
     // directory: the student's subjects first, marked, in the order the cards were written
     const pickedIds = new Set(picked.map(s => s.id));
     const order = [...SUBJECTS].sort((a, b) => (pickedIds.has(b.id) - pickedIds.has(a.id)) || a.order - b.order);
@@ -112,7 +117,7 @@
   function open(at = 0) {
     if (dialog) return;
     const me = load() || {};
-    draft = { year: me.year || null, level: me.level || null, subjects: [...(me.subjects || [])] };
+    draft = { year: me.year || null, level: me.level || null, subjects: chosen(me) };
     lastFocus = document.activeElement;
     dialog = h('div', { class: 'me-modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'me-q' });
     dialog.addEventListener('keydown', onKey);

@@ -462,7 +462,7 @@
   if (G.top !== G || G.__freshlyLoaded) return;   // never inside frames (Economics' tools open old pages in frames)
   G.__freshlyLoaded = true;
 
-  const VERSION = '12';
+  const VERSION = '13';
   const me = document.currentScript || document.getElementById('freshly-boot') || document.querySelector('script[src*="freshly/freshly.js"]');
   if (!me || !me.src) return;
   const BASE = new URL('./', me.src);           // …/freshly/
@@ -602,6 +602,13 @@
       else placeIdle = setTimeout(place, 160);
       if (!tuckQueued) { tuckQueued = true; requestAnimationFrame(() => { tuckQueued = false; tuck(); }); }
     }, { passive: true });
+    // a box inside the page that scrolls on its own (a test's passage, a side panel): check once it stops
+    let innerIdle = 0;
+    document.addEventListener('scroll', e => { if (e.target !== document) { clearTimeout(innerIdle); innerIdle = setTimeout(place, 160); } }, { passive: true, capture: true });
+    // a tap usually changes the view (Enter, Start, a tab): check as soon as it has drawn, and once more after
+    addEventListener('click', e => { if (e.target !== host) { checkSoon(120); setTimeout(place, 700); } }, { passive: true, capture: true });
+    addEventListener('focusin', checkTyping, true);
+    addEventListener('focusout', () => setTimeout(checkTyping, 0), true);
     setInterval(() => { if (!document.hidden) place(); }, 1500);
     // a site that adds its bottom bar or side rail after loading: move at once, not on the next check
     if (G.ResizeObserver) { const ro = new ResizeObserver(() => { if (!placeQueued) { placeQueued = true; requestAnimationFrame(() => { placeQueued = false; place(); }); } }); ro.observe(document.body); }
@@ -611,51 +618,99 @@
     maybeNudge();
   }
 
-  /* ---------- on touch phones the floating buttons step aside while you read down the page, and whenever they
-     would cover one of the page's own controls (a tab, a play button, a link) where the page has stopped ---------- */
-  let lastY = 0, tucked = false, scrollTuck = false, covered = false;
+  /* ---------- on touch phones the floating buttons (Ask Freshly, GIS Points, Game) step aside while you read down the
+     page, while you type in a box (the keyboard lifts them over it), and each one whenever it would cover one of the
+     page's own controls (a tab, a play button, a link, a writing box, a video), wherever that control sits: in the page,
+     in a full-screen start screen or in a bar. Checked when scrolling stops, after a tap, on resize, on a change of
+     view and every 1.5 s; never frame by frame. ---------- */
+  let lastY = 0, tucked = false, scrollTuck = false, typing = false;
+  const covered = { fy: false, gp: false, game: false };
   const smallMQ = matchMedia('(max-width: 760px) and (pointer: coarse)');
-  const CTRL = 'a[href], button, summary, input, select, textarea, label, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])';
+  const CTRL = 'a[href], button, summary, input, select, textarea, label, video, audio[controls], iframe, [contenteditable=""], [contenteditable="true"], [role="button"], [role="tab"], [role="link"], [role="slider"], [role="switch"], [role="checkbox"], [role="radio"], [role="option"], [role="menuitem"], [onclick], [tabindex]:not([tabindex="-1"])';
+  const STRONG = 'a[href], button, summary, input, select, textarea, label, video, audio, iframe, [role="button"], [role="tab"], [role="link"], [role="slider"], [role="switch"], [role="checkbox"], [role="radio"], [role="option"], [role="menuitem"]';
+  const TEXTY = 'textarea, select, [contenteditable=""], [contenteditable="true"], input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="number"], input[type="tel"], input[type="url"], input[type="password"]';
+  const gispEl = () => document.querySelector('.gisp-floating');
+  const gameEl = () => document.querySelector('[data-fresh-float="game"]');
   // where a fixed button sits when it is showing (its position whether or not it has stepped aside)
+  // (a page may zoom one: Business makes Freshly smaller on phones)
   function home(el) {
-    const w = el.offsetWidth, ht = el.offsetHeight; if (!w || !ht) return null;
+    if (!el) return null;
+    const z = el.currentCSSZoom || 1, w = el.offsetWidth * z, ht = el.offsetHeight * z; if (!w || !ht) return null;
     const cs = getComputedStyle(el), vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
-    const l = cs.left !== 'auto' ? parseFloat(cs.left) : vw - parseFloat(cs.right) - w, t = cs.top !== 'auto' ? parseFloat(cs.top) : vh - parseFloat(cs.bottom) - ht;
+    const l = cs.left !== 'auto' ? parseFloat(cs.left) * z : vw - parseFloat(cs.right) * z - w, t = cs.top !== 'auto' ? parseFloat(cs.top) * z : vh - parseFloat(cs.bottom) * z - ht;
     return isFinite(l) && isFinite(t) ? { l, t, r: l + w, b: t + ht } : null;
   }
-  // a control of the page (not one in a fixed bar, which place() already keeps clear) under any of these boxes
-  function controlUnder(boxes, skip) {
-    for (const r of boxes) {
-      if (!r) continue;
-      for (const x of [r.l + 8, (r.l + r.r) / 2, r.r - 8]) for (const y of [r.t + 8, (r.t + r.b) / 2, r.b - 8]) {
-        let list = [];
-        try { list = document.elementsFromPoint(x, y); } catch (e) { }
-        for (const el of list) {
-          if (el === host || el === document.body || el === document.documentElement || (skip && skip.contains(el))) continue;
-          const c = el.closest && el.closest(CTRL);
-          if (c && !fixedAncestor(c)) return true;
-          break;
+  // one of the floating buttons, or what they open
+  function ours(el) {
+    if (el === host) return true;
+    const g = gispEl(), game = gameEl();
+    return !!((g && g.contains(el)) || (game && game.contains(el)) || (el.closest && el.closest('.gisp-dialog')));
+  }
+  // a control of the page whose top layer is under this box (points every 24 px or less, 4 px in from the edges)
+  function controlUnder(r) {
+    if (!r) return false;
+    const vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
+    const cols = Math.max(3, Math.ceil((r.r - r.l) / 24) + 1), xs = [], ys = [r.t + 4, (r.t + r.b) / 2, r.b - 4];
+    for (let i = 0; i < cols; i++) xs.push(r.l + 4 + (r.r - r.l - 8) * i / (cols - 1));
+    for (const x of xs) for (const y of ys) {
+      if (x < 0 || y < 0 || x >= vw || y >= vh) continue;
+      let list = [];
+      try { list = document.elementsFromPoint(x, y); } catch (e) { }
+      for (const el of list) {
+        if (ours(el)) continue;
+        if (el === document.body || el === document.documentElement) break;
+        // a canvas counts when a tap starts it (a film, a simulation): it shows a pointer
+        const c = (el.closest && el.closest(CTRL)) || (el.tagName === 'CANVAS' && getComputedStyle(el).cursor === 'pointer' ? el : null);
+        if (c) {
+          // a whole region made focusable (a lesson player, a scroll box), a label round a section, a frame or a canvas
+          // that fills the screen is not a tap target in itself; a button, a link, a video or a box to write in always is
+          const cr = c.getBoundingClientRect(), huge = cr.width >= vw * 0.85 && cr.height >= vh * 0.5;
+          if (!huge || (c.matches(STRONG) && !c.matches('label, iframe, canvas'))) return true;
         }
+        break;
       }
     }
     return false;
   }
   function checkCover() {
-    const g = document.querySelector('.gisp-floating');
-    const now = smallMQ.matches && !!launcher && !(panel && !panel.hidden) && controlUnder([home(launcher), g && home(g)], g);
-    if (now !== covered) { covered = now; applyTuck(); }
+    const on = smallMQ.matches && !!launcher && !(panel && !panel.hidden);
+    const now = {
+      fy: on && controlUnder(home(launcher)),
+      gp: on && controlUnder(home(gispEl())),
+      game: on && controlUnder(home(gameEl())),
+    };
+    let changed = false;
+    for (const k in now) if (now[k] !== covered[k]) { covered[k] = now[k]; changed = true; }
+    if (changed) applyTuck();
+    // the page drew a control under the hello after it appeared (a start screen sliding in): it goes, and comes back later
+    if (nudge && on) { const r = nudge.getBoundingClientRect(); if (controlUnder({ l: r.left, t: r.top, r: r.right, b: r.bottom })) { dropNudge(); if (nudgeAgain++ < 2) { store.write({ nudged: false }); maybeNudge(1); } } }
   }
+  let nudgeAgain = 0;
   function applyTuck() {
-    const want = scrollTuck || covered;
-    if (want !== tucked) { tucked = want; document.documentElement.classList.toggle('fresh-tuck', tucked); if (host) host.classList.toggle('is-tucked', tucked); if (tucked) dropNudge(); }
+    const all = scrollTuck || typing, root = document.documentElement;
+    root.classList.toggle('fresh-tuck', all);
+    root.classList.toggle('fresh-cover-gp', covered.gp);
+    root.classList.toggle('fresh-cover-game', covered.game);
+    const want = all || covered.fy;
+    if (want !== tucked) { tucked = want; if (host) host.classList.toggle('is-tucked', tucked); }
+    if (tucked) dropNudge();
   }
   function tuck() {
-    const y = scrollY, small = smallMQ.matches;
+    const y = scrollY, small = smallMQ.matches, was = scrollTuck;
     const nearEnd = y + innerHeight > document.documentElement.scrollHeight - 140;
     scrollTuck = small && !(panel && !panel.hidden) && !nearEnd && y > 160 && y > lastY + 4 ? true : (y < lastY - 4 || nearEnd || !small || (panel && !panel.hidden) ? false : scrollTuck);
     lastY = y;
+    if (was && !scrollTuck) checkCover();   // coming back: not over a control
     applyTuck();
   }
+  // typing in one of the page's boxes: on phones the keyboard lifts the floating buttons over it
+  function checkTyping() {
+    const a = document.activeElement;
+    const now = smallMQ.matches && !!a && a !== host && !!(a.matches && a.matches(TEXTY)) && !(a.matches('input, select') && a.readOnly) && !ours(a);
+    if (now !== typing) { typing = now; applyTuck(); }
+  }
+  let coverSoon = 0;
+  function checkSoon(ms) { clearTimeout(coverSoon); coverSoon = setTimeout(place, ms); }
 
   /* ---------- placement: bottom-left, above any bottom tab bar, beside any left rail ---------- */
   let placeQueued = false, lastPlace = '', compact = false;
@@ -665,9 +720,21 @@
     }
     return null;
   }
+  // the Game button stands just above GIS Points, wherever the page has put that (some lift it over a bottom bar)
+  let lastGame = '';
+  function placeGame() {
+    const game = gameEl(), g = home(gispEl());
+    if (!game) return;
+    const b = g ? Math.round(innerHeight - g.t + 8) + 'px' : '';
+    if (b !== lastGame) { lastGame = b; game.style.bottom = b || 'calc(max(.85rem, env(safe-area-inset-bottom)) + 3.3rem)'; }
+  }
   function place() {
     if (!host || !launcher) return;
+    placed();
+    placeGame();
     checkCover();
+  }
+  function placed() {
     const vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
     const gap = vw < 640 ? 12 : 16;
     let lift = 0, shift = 0;
@@ -676,7 +743,7 @@
       let list = [];
       try { list = document.elementsFromPoint(x, y); } catch (e) { }
       for (const el of list) {
-        if (el === host || el === document.body || el === document.documentElement) continue;
+        if (ours(el) || el === document.body || el === document.documentElement) continue;
         const f = fixedAncestor(el); if (!f || seen.has(f)) continue; seen.add(f);
         const r = f.getBoundingClientRect(), cs = getComputedStyle(f);
         if (cs.visibility === 'hidden' || +cs.opacity === 0 || r.width < 1 || r.height < 1) continue;
@@ -737,8 +804,9 @@
         h('button', { type: 'button', class: 'fy-nudge-x', 'aria-label': 'Dismiss', onclick: () => dropNudge() }, svg(ICON.close)));
       nudge.addEventListener('click', e => { if (!e.target.closest('.fy-nudge-x')) { dropNudge(); toggle(true); } });
       shadow.append(nudge); lastPlace = ''; place();
+      if (!nudge) return;   // place() found it over a control and tries again later
       const r = nudge.getBoundingClientRect();
-      if (controlUnder([{ l: r.left, t: r.top, r: r.right, b: r.bottom }])) { dropNudge(); return later(); }
+      if (controlUnder({ l: r.left, t: r.top, r: r.right, b: r.bottom })) { dropNudge(); return later(); }
       store.write({ nudged: true });
       setTimeout(dropNudge, 9000);
     }, tries ? 4000 : 3500);

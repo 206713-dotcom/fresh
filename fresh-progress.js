@@ -2,6 +2,7 @@
 // the Dashboard (dashboard.js), so both show the same numbers. Nothing here is sent anywhere.
 //
 //   subjects        the homepage's subjects (the ids home-me.js saves in fresh-me), with the Planner's subject for each
+//   mine()          the student's subjects: the homepage's (fresh-me), or the Planner's (fresh:plan-start) until those are set
 //   strength(id)    how strong the student is in a subject and each of its topics, from their own ratings
 //                   (fresh:strength), the Planner's ratings (fresh:revision, fresh:plan-start) and the practice each site
 //                   saves (read as the Planner reads it, planner-links.js). Needs load() first.
@@ -55,10 +56,19 @@
     const p = planId(id), S = (window.FRESH_REVISION_SUBJECTS || []).find(s => s.id === p);
     return (S && S.hue) || '#486e57';
   };
-  const mine = () => { const m = read('fresh-me'); return m && Array.isArray(m.subjects) ? m.subjects.filter(id => BY[id]) : []; };
+  // the subjects the student chose in the Planner (fresh:plan-start; an older timetable only has fresh:revision), as home ids
+  const plannerMine = () => {
+    const a = read('fresh:plan-start'), r = read('fresh:revision'), subs = r && r.setup && r.setup.subs;
+    const ids = a && Array.isArray(a.mine) && a.mine.length ? a.mine : subs && typeof subs === 'object' ? Object.keys(subs) : [];
+    const out = [];
+    ids.forEach(p => { const s = SUBJECTS.find(x => x.plan === p || (x.plan === 'chinese' && ['mandarin', 'chinese1', 'chinese2'].includes(p))); if (s && !out.includes(s.id)) out.push(s.id); });
+    return out;
+  };
+  // one list everywhere: the homepage's choice, or the Planner's while the homepage has none
+  const mine = () => { const m = read('fresh-me'), own = m && Array.isArray(m.subjects) ? m.subjects.filter(id => BY[id]) : []; return own.length ? own : plannerMine(); };
 
   // ---------- the Planner's files, loaded once when needed ----------
-  const FILES = ['revision-data.js?v=7', 'planner-syllabus.js?v=5', 'planner-slots.js?v=2', 'planner-links.js?v=19', 'mock-date.js?v=1', 'revision.js?v=12'];
+  const FILES = ['revision-data.js?v=7', 'planner-syllabus.js?v=5', 'planner-slots.js?v=2', 'planner-links.js?v=20', 'mock-date.js?v=1', 'revision.js?v=13'];
   let loading = null;
   const load = () => loading || (loading = FILES.reduce((p, src) => p.then(() => new Promise((ok, no) => {
     const el = document.createElement('script');

@@ -47,8 +47,10 @@
       @media (pointer:coarse){button{min-height:44px}}
     </style><button type="button" aria-label="Open Fresh Game: subject games"><i>▶</i>Game</button>`;
     s.querySelector('button').addEventListener('click', open);
-    // follow the site's own "tuck away while scrolling" state, as the GIS Points button does
-    new MutationObserver(() => b.classList.toggle('tuck', document.documentElement.classList.contains('fresh-tuck')))
+    // step aside with the others (html.fresh-tuck: reading down the page or typing) and on its own when it would cover
+    // one of the page's controls (html.fresh-cover-game); Freshly (freshly/freshly.js) decides both and keeps it above GIS Points
+    b.dataset.freshFloat = 'game';
+    new MutationObserver(() => { const c = document.documentElement.classList; b.classList.toggle('tuck', c.contains('fresh-tuck') || c.contains('fresh-cover-game')); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     document.body.append(b);
   }
