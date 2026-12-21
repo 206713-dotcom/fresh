@@ -6,7 +6,7 @@ function hubKeyRange(){const w=Math.min(innerWidth,1200);return w<520?[60,76]:w<
 function sectionCount(k){
  if(k==='learn')return lessons.filter(l=>l.group==='Theory essentials').length+' chapters';
  if(k==='areas')return '7 areas';
- if(k==='listen')return Object.keys(DRILLS).length+' drills · '+Object.keys(SIMS).length+' sims';
+ if(k==='listen')return Object.keys(DRILLS).length+AURAL_DRILLS.length+' drills · extracts';
  if(k==='create')return 'Compose · perform';
  return 'Paper 1 · 70 marks';
 }
@@ -14,6 +14,7 @@ const TILE_ART={
  desk:'<g>'+Array.from({length:10},(_,i)=>'<rect x="'+(20+i*26)+'" y="40" width="24" height="100" rx="3" fill="#fff" stroke="rgba(19,32,74,.25)"/>').join('')+[1,2,4,5,6,8,9].map(i=>'<rect x="'+(20+i*26-8)+'" y="40" width="15" height="60" rx="2" fill="#13204a"/>').join('')+'<rect x="72" y="40" width="24" height="100" rx="3" fill="#ffd27a"/><rect x="124" y="40" width="24" height="100" rx="3" fill="#ffd27a"/><rect x="176" y="40" width="24" height="100" rx="3" fill="#ffd27a"/></g>',
  ear:'<g fill="none" stroke="#219a7f" stroke-width="4" stroke-linecap="round">'+[0,1,2,3].map(i=>'<path d="M'+(150+i*22)+' '+(50-i*4)+'q'+(30+i*8)+' '+(40+i*4)+' 0 '+(80+i*8)+'" opacity="'+(1-i*.2)+'"/>').join('')+'</g><circle cx="110" cy="90" r="26" fill="#219a7f"/><path d="M104 78v24l18-12z" fill="#fff"/>',
  sims:'<path d="M10 90q20-60 40 0t40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#3f51d6" stroke-width="4"/><path d="M10 90q10-30 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#c0405e" stroke-width="3" opacity=".6"/>',
+ aural:'<g stroke="rgba(19,32,74,.55)" stroke-width="1.6">'+[0,1,2,3,4].map(i=>'<path d="M18 '+(58+i*14)+'h264"/>').join('')+'<path d="M100 58v56M190 58v56M282 58v56"/></g><g fill="#13204a">'+[[40,107],[62,100],[124,93],[146,86],[210,93],[250,100]].map(([x,y])=>'<ellipse cx="'+x+'" cy="'+y+'" rx="7" ry="5" transform="rotate(-18 '+x+' '+y+')"/><path d="M'+(x+6)+' '+y+'v-34" stroke="#13204a" stroke-width="2"/>').join('')+'</g><rect x="156" y="44" width="28" height="84" rx="7" fill="#fff6df" stroke="#d0880c" stroke-width="2" stroke-dasharray="5 4"/><text x="170" y="94" text-anchor="middle" font-size="22" fill="#d0880c" font-family="Jost,sans-serif">?</text><circle cx="236" cy="150" r="20" fill="#219a7f"/><path d="M231 140v20l15-10z" fill="#fff"/>',
  exam:'<rect x="70" y="24" width="150" height="130" rx="10" fill="#fff" stroke="rgba(19,32,74,.2)"/><g stroke="rgba(19,32,74,.3)" stroke-width="5" stroke-linecap="round"><path d="M92 56h90M92 80h70M92 104h84M92 128h50"/></g><circle cx="214" cy="140" r="26" fill="#7a4fc4"/><path d="M202 140l8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
 };
 function hubHome(){
@@ -26,7 +27,7 @@ function hubHome(){
  '<section class="home-block"><div class="tiles">'+[
    ['desk','Theory desk','Keyboard, staff, chords in any key and the circle of fifths.','Learn','desk'],
    ['ear','Ear gym','Seven drills from intervals to texture, with explanations.','Listen','ear'],
-   ['sims','Simulations','The orchestra, sound waves, rhythm, texture, form and chords.','Listen','sims'],
+   ['aural','Listening workshop','New music every time, with Paper 1’s question types: rhythm, notes, cadences, keys, devices.','Listen','aural'],
    ['exam','Exam','How Paper 1 works, exam technique and exam-style listening.','Exam','exam']
   ].map(([h,t,d,k,a])=>'<a class="tile" href="#'+h+'"><div class="tile-art"><svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+TILE_ART[a]+'</svg></div><div class="tile-body"><small>'+k+'</small><h2>'+t+'</h2><p>'+d+'</p><span class="go">Open →</span></div></a>').join('')+'</div></section>'+
  '<section class="home-block"><div class="block-head"><h2>The exam at a glance</h2><a href="#exam">How it works</a></div><div class="weights">'+
