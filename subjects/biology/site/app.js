@@ -6,6 +6,7 @@ import { topics, lessons, questions, cards as bioCards, glossary, papers } from 
 import { defaults, valid, KEY, mistakes as logMistakes } from '../src/state.js';
 import { renderLessonVisual } from '../src/curriculum/lesson-visuals.js';
 import { ART_MAP, ART_REPLACES } from './art/map.js?v=1';
+import { keyMark, canCheck, isNote } from './bmark.js?v=1';   // short written answers marked at once by their mark-scheme points
 import { notesSections, sqParts, sqHtml, sqMarks, fillArt, inline, figHtml } from './sq.js?v=1';   // subtopic lessons and exam-style questions (site/sub/)   // the drawn diagrams each lesson has (site/art/; the drawings load when a lesson opens)
 
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -250,7 +251,7 @@ const asWritten = q => ({ q: q.stem.replace(/\s*\[\d+\]\s*$/, ''), marks: q.max,
 // no AI on this device yet: say so as the student starts their first written answer, not after they have written it.
 // Once a visit. "Not now" goes straight back to the answer box, which is never locked
 const offerAI = box => { markerGate(); return MK() ? MK().gate().offer(box) : Promise.resolve(); };
-document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.wq textarea')) setTimeout(offerAI, 0, e.target); });   // after the browser has finished moving the focus
+document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.wq:not([data-short]) textarea')) setTimeout(offerAI, 0, e.target); });   // after the browser has finished moving the focus; short answers are checked without the AI
 // start the model while the student writes their first answer, so marking does not wait for it
 document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.wq textarea') && markerOn()) MK().load().catch(() => { }); });
 // one answer at a time: { score, via: 'ai' | 'rules' | 'keywords', reason, points: [{ hit }] }
@@ -264,23 +265,40 @@ function aiMark(card, q, answer) {
   });
   marking = job.catch(() => { }); return job;
 }
-// the mark scheme under an answer, as ticks: hits are the points ticked, r the AI's result (none: the student marks it)
+// the mark scheme under an answer, as ticks: hits are the points ticked, r the marker's result (none: the student marks it).
+// "max 3" and "any two from" lines are notes, not points to tick.
+const pointText = p => String(p).replace(/\s*;\s*$/, '');
 function schemeHtml(q, hits, r) {
-  const title = r && r.via === 'ai' ? 'Marked by the AI marker' : r && r.via === 'rules' ? 'No marks yet' : 'Compare your answer with the mark scheme';
-  const say = r && r.via === 'ai' ? (hits.some(Boolean) ? 'The points you made are ticked. If one is wrong, change the tick and save.' : 'None of these points were found in your answer. If you did make one, tick it and save.') : r && r.via === 'rules' ? esc(r.reason) : (r && r.reason ? 'The AI marker could not finish, so mark this one yourself. ' : '') + `Tick each point your answer makes, then save.${(q.rubric || []).length > q.max ? ` The most you can get is ${plural(q.max, 'mark')}.` : ''}`;
-  return `<div class="wr"><div class="wr-sec"><h5>${title}</h5><p class="hm-note" style="margin:0 0 8px">${say}</p><ul class="rub">${(q.rubric || []).map((p, i) => `<li><label><input type="checkbox" data-rp="${i}"${hits[i] ? ' checked' : ''}><span>${esc(p)}</span></label></li>`).join('')}</ul></div><div class="wq-row"><button type="button" class="btn small" data-bsave>Save my mark</button><span class="rub-score"></span></div>${q.explanation ? `<details class="wr-model"><summary>Why</summary><p>${esc(q.explanation)}</p></details>` : ''}</div>`;
+  const keys = r && r.via === 'keys', pts = (q.rubric || []).filter(p => !isNote(p)), missing = keys ? (q.rubric || []).filter((p, i) => !isNote(p) && !hits[i]) : [];
+  const title = r && r.via === 'ai' ? 'Marked by the AI marker' : keys ? `Checked: ${Math.min(q.max, hits.filter(Boolean).length)} / ${plural(q.max, 'mark')}` : r && r.via === 'rules' ? 'No marks yet' : 'Compare your answer with the mark scheme';
+  const say = r && r.via === 'ai' ? (hits.some(Boolean) ? 'The points you made are ticked. If one is wrong, change the tick and save.' : 'None of these points were found in your answer. If you did make one, tick it and save.')
+    : keys ? (hits.filter(Boolean).length >= q.max ? 'Every mark is there. ' : missing.length ? `Still to make${pts.length > q.max ? ' (any of them)' : ''}: ${missing.slice(0, 3).map(p => `<q>${esc(pointText(p))}</q>`).join(', ')}. ` : '') + 'Your answer was checked for each point’s key words. If you made a point in other words, tick it and save.'
+    : r && r.via === 'rules' ? esc(r.reason) : (r && r.reason ? 'The AI marker could not finish, so mark this one yourself. ' : '') + `Tick each point your answer makes, then save.${pts.length > q.max ? ` The most you can get is ${plural(q.max, 'mark')}.` : ''}`;
+  const tag = i => !keys || isNote(q.rubric[i]) ? '' : hits[i] ? '<em class="rub-tag ok">Found</em>' : r.denied && r.denied[i] ? '<em class="rub-tag no">You said not</em>' : '<em class="rub-tag no">Missing</em>';
+  return `<div class="wr"><div class="wr-sec"><h5>${title}</h5><p class="hm-note" style="margin:0 0 8px">${say}</p><ul class="rub">${(q.rubric || []).map((p, i) => isNote(p) ? `<li class="rub-note">${esc(pointText(p))}</li>` : `<li><label><input type="checkbox" data-rp="${i}"${hits[i] ? ' checked' : ''}><span>${esc(pointText(p))} ${tag(i)}</span></label></li>`).join('')}</ul></div><div class="wq-row"><button type="button" class="btn small" data-bsave>Save my mark</button><span class="rub-score"></span></div>${q.explanation ? `<details class="wr-model"><summary>Why</summary><p>${esc(q.explanation)}</p></details>` : ''}</div>`;
 }
 // draw the mark scheme under a card's answer, for the student to compare and tick
 function selfMark(card, q, r) { $('.wq-result', card).innerHTML = schemeHtml(q, [], r); tally(card, q); }
+// a short answer (up to 3 marks), marked at once by its points' key words (site/bmark.js) and saved; the ticks can be changed
+// An answer that breaks a fair-play rule (blank, copied, off the topic) is sent back to be written again; in a mock it scores 0.
+function keyCheck(card, q, mock) {
+  const ta = $('textarea', card), st = $('.wq-status', card), r = keyMark(q, ta.value.trim());
+  if (r.flag === 'none') { selfMark(card, q); return; }
+  const zero = ['blank', 'short', 'copy', 'offtopic'].includes(r.flag);
+  if (zero && !mock) { $('.wq-result', card).innerHTML = ''; st.textContent = r.reason; ta.focus(); return; }
+  st.textContent = zero ? r.reason : '';
+  $('.wq-result', card).innerHTML = schemeHtml(q, r.hits, { via: 'keys', denied: r.denied }); tally(card, q);
+  $('[data-bsave]', card).click();
+}
 // mark a card's answer with the AI and save the mark; if the AI cannot, the student marks it. An answer that breaks a
 // fair-play rule (off the topic, the question copied) is sent back to be written again; in a mock it scores 0.
 async function autoMark(card, q, mock) {
-  const ta = $('textarea', card), st = $('.wq-status', card), btns = $$('[data-bmark], [data-bself]', card), answer = ta.value.trim();
+  const ta = $('textarea', card), st = $('.wq-status', card), btns = $$('[data-bmark], [data-bself], [data-bkey]', card), answer = ta.value.trim();
   if (card.dataset.busy || !answer) return;
   card.dataset.busy = '1'; btns.forEach(b => { b.disabled = true; }); ta.readOnly = true; $('.wq-result', card).innerHTML = ''; st.innerHTML = '<i class="wq-spin" aria-hidden="true"></i>The AI marker is checking your answer against each mark-scheme point…';
   let r = null; try { r = await aiMark(card, q, answer); } catch (e) { r = { via: 'keywords', reason: 'failed' }; }
   delete card.dataset.busy; btns.forEach(b => { b.disabled = false; }); ta.readOnly = false; st.textContent = '';
-  if (r.via === 'keywords') { if (card.isConnected) selfMark(card, q, r); return; }
+  if (r.via === 'keywords') { if (card.isConnected) { if (canCheck(q)) keyCheck(card, q, mock); else selfMark(card, q, r); } return; }
   if (r.via === 'rules' && !mock) { st.textContent = r.reason; return; }
   $('.wq-result', card).innerHTML = schemeHtml(q, r.points.map(p => p.hit), r); tally(card, q);
   $('[data-bsave]', card).click();   // saved at once; a changed tick can be saved again
@@ -291,7 +309,7 @@ function qHtml(q, n) {
   if (q.type === 'mcq') return `<div class="q bq" data-bq="${esc(q.id)}">${head}<div class="opts">${q.options.map(o => `<button type="button" data-bo="${esc(o.id)}">${esc(o.text)}</button>`).join('')}</div><div class="fb" hidden></div></div>`;
   if (q.type === 'numeric') return `<div class="q bq" data-bq="${esc(q.id)}">${head}<div class="wq-row"><input type="number" step="any" class="pr-select" aria-label="Your answer" data-bn><button type="button" class="btn small" data-bcheck>Check</button></div><div class="fb" hidden></div></div>`;
   markerGate();
-  return `<div class="q bq wq panel" data-bq="${esc(q.id)}">${head}<textarea rows="${q.max >= 4 ? 6 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer || '' : '')}</textarea><div class="wq-row"><button type="button" class="btn small" data-bself>Mark it myself</button><button type="button" class="btn small ghost" data-bmark>Mark with AI</button><span class="wq-status" aria-live="polite"></span></div><div class="wq-result"></div></div>`;
+  return `<div class="q bq wq panel" data-bq="${esc(q.id)}"${canCheck(q) ? ' data-short' : ''}>${head}<textarea rows="${q.max >= 4 ? 6 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer || '' : '')}</textarea><div class="wq-row">${canCheck(q) ? '<button type="button" class="btn small" data-bkey>Check my answer</button>' : '<button type="button" class="btn small" data-bself>Mark it myself</button>'}<button type="button" class="btn small ghost" data-bmark>Mark with AI</button><span class="wq-status" aria-live="polite"></span></div><div class="wq-result"></div></div>`;
 }
 function record(q, score, answer) {
   const all = PR(); all[q.id] = { score, max: q.max, answer: answer || '', at: Date.now() }; store.set('bio.practice', all);
@@ -306,11 +324,11 @@ function wirePractice(root, find) {
     const o = e.target.closest('[data-bo]');
     if (o && !o.disabled) { const ok = o.dataset.bo === q.correct; $$('[data-bo]', card).forEach(b => { b.disabled = true; if (b.dataset.bo === q.correct) b.classList.add('is-right'); else if (b === o) b.classList.add('is-wrong'); }); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q.explanation || '')}${ok ? '' : reviseLink(q)}`; record(q, ok ? q.max : 0); return; }
     if (e.target.closest('[data-bcheck]')) { const v = Number($('[data-bn]', card).value), ok = Number.isFinite(v) && Math.abs(v - q.correct) <= (q.tolerance || 0); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> The answer is ${esc(q.correct)}. ${esc(q.explanation || '')}${ok ? '' : reviseLink(q)}`; record(q, ok ? q.max : 0, String(v)); return; }
-    const self = e.target.closest('[data-bself]');
-    if (self || e.target.closest('[data-bmark]')) {
+    const self = e.target.closest('[data-bself]'), keyed = e.target.closest('[data-bkey]');
+    if (self || keyed || e.target.closest('[data-bmark]')) {
       const ta = $('textarea', card), answer = ta.value.trim(), st = $('.wq-status', card); if (!answer) { st.textContent = 'Write an answer first.'; ta.focus(); return; }
       st.textContent = '';
-      if (!self && markerOn()) autoMark(card, q); else selfMark(card, q);
+      if (keyed || (!self && !markerOn() && canCheck(q))) keyCheck(card, q); else if (!self && markerOn()) autoMark(card, q); else selfMark(card, q);
       return;
     }
     if (e.target.closest('[data-bsave]')) { const sc = tally(card, q); record(q, sc, $('textarea', card).value.trim()); const b = $('[data-bsave]', card); b.textContent = 'Saved ✓'; b.disabled = true; }
@@ -435,8 +453,11 @@ function vTopic(t) {
 // films: one per topic
 function vFilms() {
   document.title = 'Films · Fresh Biology';
-  const ts = topics.filter(t => filmOf(t) || subFilms(t).length || lessonsOf(t).some(l => filmsOfLesson(l).length)), nSub = ts.reduce((a, t) => a + subFilms(t).length, 0);
-  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Films']])}<header class="page-head"><h1>Films</h1><p>${(() => { const n = ts.reduce((a, t) => a + (filmOf(t) ? 1 : 0) + lessonsOf(t).reduce((b, l) => b + filmsOfLesson(l).length, 0), 0); return n ? `${nSub ? plural(nSub, 'subtopic video') + ', one for each syllabus subtopic so far, and ' : ''}${plural(n, 'short narrated film')} across the 21 syllabus topics. Only one plays at a time, the captions are real text and the full script is underneath.` : 'The films are on their way.'; })()}</p></header>${ts.length > 3 ? `<div class="filterbar film-jump"><select class="pr-select" id="filmJump" aria-label="Jump to a topic's films"><option value="">Jump to a topic…</option>${ts.map(t => `<option value="${t.id}">Topic ${t.n} · ${esc(t.name)}</option>`).join('')}</select></div>` : ''}${ts.map(t => `<section class="film-topic" id="films-${t.id}"><h2><a href="#${t.id}">Topic ${t.n} · ${esc(t.name)}</a></h2>${subFilms(t).length ? `<h3 class="film-sub-h">Subtopic videos</h3><div class="films-grid film-subs">${subFilms(t).map((f, k) => `<div><div data-sfilm="${t.id}|${k}"></div><p class="hm-note" style="margin-top:8px">${f.lessonId && BY[f.lessonId] ? `<a href="#${f.lessonId}">Lesson: ${esc(BY[f.lessonId].title)}</a>` : ''}</p></div>`).join('')}</div><h3 class="film-sub-h">More films</h3>` : ''}<div class="films-grid">${filmOf(t) ? `<div><div data-tfilm="${t.id}"></div><p class="hm-note" style="margin-top:8px">The whole topic</p></div>` : ''}${lessonsOf(t).flatMap(l => filmsOfLesson(l).map((f, k) => `<div><div data-lfilm="${l.id}|${k}"></div><p class="hm-note" style="margin-top:8px"><a href="#${l.id}">${num(l)} ${esc(l.title)}</a></p></div>`)).join('')}</div></section>`).join('')}</div>`;
+  // a film shared by two lessons of a topic is listed once, under the first
+  const lessonFilms = t => { const seen = new Set(); return lessonsOf(t).flatMap(l => filmsOfLesson(l).map((f, k) => ({ l, f, k }))).filter(x => !seen.has(x.f.title) && seen.add(x.f.title)); };
+  const ts = topics.filter(t => filmOf(t) || subFilms(t).length || lessonFilms(t).length), nSub = ts.reduce((a, t) => a + subFilms(t).length, 0), subTs = ts.filter(t => subFilms(t).length).map(t => t.n);
+  const tList = ns => ns.length > 1 ? `Topics ${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}` : `Topic ${ns[0]}`;
+  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Films']])}<header class="page-head"><h1>Films</h1><p>${(() => { const n = ts.reduce((a, t) => a + (filmOf(t) ? 1 : 0) + lessonFilms(t).length, 0); return n ? `${plural(n, 'short narrated film')} across the 21 syllabus topics${nSub ? `, and ${plural(nSub, 'subtopic video')}, each on one syllabus subtopic (so far for ${tList(subTs)}; the other topics' subtopic videos are still being made)` : ''}. Only one plays at a time, the captions are real text and the full script is underneath.` : 'The films are on their way.'; })()}</p></header>${ts.length > 3 ? `<div class="filterbar film-jump"><select class="pr-select" id="filmJump" aria-label="Jump to a topic's films"><option value="">Jump to a topic…</option>${ts.map(t => `<option value="${t.id}">Topic ${t.n} · ${esc(t.name)}</option>`).join('')}</select></div>` : ''}${ts.map(t => `<section class="film-topic" id="films-${t.id}"><h2><a href="#${t.id}">Topic ${t.n} · ${esc(t.name)}</a></h2>${subFilms(t).length ? `<h3 class="film-sub-h">Subtopic videos</h3><div class="films-grid film-subs">${subFilms(t).map((f, k) => `<div><div data-sfilm="${t.id}|${k}"></div><p class="hm-note" style="margin-top:8px">${f.lessonId && BY[f.lessonId] ? `<a href="#${f.lessonId}">Lesson: ${esc(BY[f.lessonId].title)}</a>` : ''}</p></div>`).join('')}</div><h3 class="film-sub-h">More films</h3>` : ''}<div class="films-grid">${filmOf(t) ? `<div><div data-tfilm="${t.id}"></div><p class="hm-note" style="margin-top:8px">The whole topic</p></div>` : ''}${lessonFilms(t).map(({ l, k }) => `<div><div data-lfilm="${l.id}|${k}"></div><p class="hm-note" style="margin-top:8px"><a href="#${l.id}">${num(l)} ${esc(l.title)}</a></p></div>`).join('')}</div></section>`).join('')}</div>`;
   const mountOne = el => { if (el.dataset.on) return; el.dataset.on = '1';
     if (el.dataset.tfilm) { const t = TOPIC[el.dataset.tfilm], f = filmOf(t), v = BioFilms.VOICED[t.id]; cleanups.push(BioFilms.mount(el, f, v ? { voice: v, base: `audio/${t.id}/` } : {})); }
     else if (el.dataset.lfilm) { const [lid, k] = el.dataset.lfilm.split('|'); cleanups.push(BioFilms.mount(el, filmsOfLesson(BY[lid])[+k])); }
@@ -851,13 +872,13 @@ function stagePick() {
 }
 // the three lots of start-up data and the tools module are fetched together, not one lot after another
 const bootExtra = Promise.all(topics.map(t => fetch(`site/extra/${t.id}.json?v=2`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA[t.id] = d; }).catch(() => { })));
-const bootTools = import('./tools.js?v=8'); bootTools.catch(() => { });
+const bootTools = import('./tools.js?v=9'); bootTools.catch(() => { });
 await Promise.all([bootExtra, fetch('site/extra/syllabus.json?v=2').then(r => r.ok ? r.json() : null).then(d => { if (d) { SYLLABUS = d.objectives || []; SUBTOPICS = d.subtopics || null; } }).catch(() => { }),
   fetch('site/films2/index.json?v=1').then(r => r.ok ? r.json() : { topics: [] }).then(ix => Promise.all((ix.topics || []).map(id => fetch(`site/films2/${id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === id) FILMS2[id] = d; }).catch(() => { })))).catch(() => { }),
   fetch(`site/sub/index.json?v=${SUB_V}`).then(r => r.ok ? r.json() : null).then(d => { SUBIX0 = d; }).catch(() => { }),
   ...topics.map(t => fetch(`site/extra2/${t.id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA2[t.id] = d; }).catch(() => { }))]);
 mergeExtra(); mergeSubs(SUBIX0);
-try { const m = await bootTools; TOOLS = m.createTools({ view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, selfMark, autoMark, markerOn, offerAI, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab,
+try { const m = await bootTools; TOOLS = m.createTools({ view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, selfMark, autoMark, keyCheck, canCheck, markerOn, offerAI, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab,
     // exam-style structured questions for the Paper 3 and 4 mocks: whole questions, their parts, and their context and figures
     sqPool: () => Object.values(SUBD).flatMap(d => d.questions || []), sqPartsOf: q => (q.parts || []).map((p, i) => SQP.get(sqParts(q, '')[i].id)).filter(Boolean), sqMarks,
     sqContext: id => { const q = Object.values(SUBD).flatMap(d => d.questions || []).find(x => x.id === id); return q ? `<p class="sq-intro">${inline(q.intro)}</p>${(q.figs || []).map(figHtml).join('')}` : ''; },

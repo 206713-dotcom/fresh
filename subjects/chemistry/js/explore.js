@@ -18,8 +18,7 @@
     ] },
     { t: 'Look up', c: '#16a37f', items: [
       ['⚛️', 'Periodic Table', 'All 118 elements, with data', '#periodic-table'],
-      ['🔎', 'Dictionary', 'Every term and exact definition', '#dictionary'],
-      ['🤖', 'Ask Tutor', 'Ask a question, any time', 'tutor']
+      ['🔎', 'Dictionary', 'Every term and exact definition', '#dictionary']
     ] },
     { t: 'You and your class', c: '#8b5cf6', items: [
       ['📈', 'Tracker', 'Your record and progress', '#record'],
@@ -37,7 +36,7 @@
       <div class="xp-panel" id="xp-panel" role="menu" aria-label="Everything on Quilio">
         <button type="button" class="xp-x" aria-label="Close">×</button><div class="xp-head"><div><span class="xp-k">Everything on Quilio</span><h3>Where do you want to go?</h3></div>
           <div class="xp-stages">${STAGES.map(s => `<a role="menuitem" href="${s[1]}" style="--c:${s[2]};--i:${n++}">${s[0]}</a>`).join('')}</div></div>
-        <div class="xp-grid">${GROUPS.map(g => `<section class="xp-col" style="--c:${g.c}"><h4 style="--i:${n++}">${g.t}</h4>${g.items.map(it => `<a role="menuitem" class="xp-it" href="${it[3] === 'tutor' ? '#' : it[3]}"${it[3] === 'tutor' ? ' data-xp="tutor"' : ''} style="--i:${n++}"><span class="xp-ic">${it[0]}</span><span class="xp-tx"><b>${it[1]}</b><small>${it[2]}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>`).join('')}</section>`).join('')}</div>
+        <div class="xp-grid">${GROUPS.map(g => `<section class="xp-col" style="--c:${g.c}"><h4 style="--i:${n++}">${g.t}</h4>${g.items.map(it => `<a role="menuitem" class="xp-it" href="${it[3]}" style="--i:${n++}"><span class="xp-ic">${it[0]}</span><span class="xp-tx"><b>${it[1]}</b><small>${it[2]}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>`).join('')}</section>`).join('')}</div>
       </div>`;
     wrap.insertAdjacentHTML('beforeend', '<div class="xp-dim" aria-hidden="true"></div>');
     host.insertBefore(wrap, host.querySelector('a[href="#teach"]'));
@@ -53,7 +52,6 @@
     new MutationObserver(() => lock(wrap.classList.contains('is-open'))).observe(wrap, { attributes: true, attributeFilter: ['class'] });
     wrap.addEventListener('click', e => {
       const a = e.target.closest('a'); if (!a) return;
-      if (a.dataset.xp === 'tutor') { e.preventDefault(); const f = document.querySelector('.lt2-fab'); if (f) f.click(); }
       set(false);
     });
     document.addEventListener('click', e => { if (!wrap.contains(e.target)) set(false); });

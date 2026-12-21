@@ -39,3 +39,18 @@
   .start-main { grid-template-columns: minmax(0, 1000px) 1fr; }
   .start h1 { font-size: clamp(48px, 5.8vw, 72px); }
 }
+
+/* Phones: tables fit the screen where they can, and any that are still wider scroll inside their own box,
+   with a soft shadow at the edge that still has more to show. The page itself never scrolls sideways. */
+@media (max-width: 620px) {
+  .notes table { font-size: 13.5px; line-height: 1.4; }
+  .notes th, .notes td { padding: 7px 8px; }
+  .notes th { white-space: normal; }
+  .tb-wrap { -webkit-overflow-scrolling: touch;
+    background: linear-gradient(90deg, #fff 30%, rgba(255, 255, 255, 0)) left / 28px 100% no-repeat local,
+      linear-gradient(270deg, #fff 30%, rgba(255, 255, 255, 0)) right / 28px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(10, 36, 64, .18), rgba(10, 36, 64, 0)) left / 12px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(10, 36, 64, .18), rgba(10, 36, 64, 0)) right / 12px 100% no-repeat scroll #fff; }
+  .tr-hist, .emp-t { display: block; max-width: 100%; overflow-x: auto; }
+  .eq, .svgbox, .pt-scroll { max-width: 100%; }
+}
