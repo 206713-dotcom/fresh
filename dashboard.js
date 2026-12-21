@@ -145,9 +145,9 @@
   function todayStrip(list) {
     const t = today(), mins = list.reduce((a, id) => a + timeOn(t, id), 0), pts = list.reduce((a, id) => a + pointsOn(t, id), 0);
     const due = CARDS.reduce((a, c) => a + c.due, 0), M = window.FreshMockDate, toMock = M && M.status && M.status() === 'future' ? M.daysToMock() : null;
-    const left = (S[t] || []).filter(x => !x.done).length + myTasks().filter(x => !x.done && x.date <= t).length;
+    const left = P.leftToday().left;
     todayEl.innerHTML = `
-      <a class="db-chip" href="#do"><b>${left}</b><span>to do today</span></a>
+      <a class="db-chip" href="#do"><b>${left}</b><span>left today</span></a>
       <a class="db-chip" href="#progress"><b>${fmtMin(mins)}</b><span>studied today</span></a>
       <a class="db-chip" href="#cards"><b>${fmtNum(due)}</b><span>flashcards due</span></a>
       <a class="db-chip" href="#mistakes"><b>${fmtNum(MIS.length)}</b><span>mistakes to fix</span></a>
