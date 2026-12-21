@@ -154,10 +154,40 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Create a tiny quiz score calculator with correct and incorrect answers, then report a percentage. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Ask how many quiz questions were answered correctly, then how many were wrong (two input() calls, each turned into a whole number). Print the percentage correct, rounded to a whole number with round(). Typing 7 and then 3 should print 70. PyQuest checks it by typing its own answers into your input() calls, so work the answer out from what is typed.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "70",
-      "hint": "Watch out for this common mistake: Trying to combine input, conditions and output in one complicated statement before testing each piece."
+      "hint": "correct = int(input(\"Correct: \")), and the same for wrong. The percentage is correct / (correct + wrong) * 100; print(round(...)) it. Watch out: \"7\" + \"3\" is \"73\", so convert before adding.",
+      "cases": [
+        {
+          "inputs": [
+            "7",
+            "3"
+          ],
+          "expected": "70"
+        },
+        {
+          "inputs": [
+            "9",
+            "1"
+          ],
+          "expected": "90"
+        },
+        {
+          "inputs": [
+            "1",
+            "2"
+          ],
+          "expected": "33"
+        },
+        {
+          "inputs": [
+            "0",
+            "4"
+          ],
+          "expected": "0"
+        }
+      ]
     }
   ],
   "while": [
@@ -170,10 +200,34 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Double a number starting at 1 until it reaches at least 100 and print the result. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Ask for a number of tickets with input(). While the answer is not a whole number (use isdigit()) or is below 1 or above 6, print Choose 1 to 6 and ask again. Then print Cost: and the price at 4 each. Typing two, then 9, then 3 should print Choose 1 to 6 twice and then Cost: 12. PyQuest checks it by typing its own answers into your input() calls, so work the answer out from what is typed.",
       "starter": "# Independent practice: write your complete solution here.\n",
-      "expected": "128",
-      "hint": "Watch out for this common mistake: Forgetting to change the variable used in the condition, causing an endless loop."
+      "expected": "Choose 1 to 6\nChoose 1 to 6\nCost: 12",
+      "hint": "Keep the answer as text first: text = input(\"Tickets: \"). The loop condition is not text.isdigit() or int(text) < 1 or int(text) > 6; inside the loop, print the message and ask again. After the loop, tickets = int(text). Watch out: forgetting to ask again inside the loop makes it run for ever.",
+      "cases": [
+        {
+          "inputs": [
+            "two",
+            "9",
+            "3"
+          ],
+          "expected": "Choose 1 to 6\nChoose 1 to 6\nCost: 12"
+        },
+        {
+          "inputs": [
+            "6"
+          ],
+          "expected": "Cost: 24"
+        },
+        {
+          "inputs": [
+            "0",
+            "-1",
+            "1"
+          ],
+          "expected": "Choose 1 to 6\nChoose 1 to 6\nCost: 4"
+        }
+      ]
     }
   ],
   "booleans": [
@@ -314,10 +368,33 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Ask a user to supply a number and show a clear message if conversion fails (test with preset strings first). Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Ask for a decimal number with float(input(...)). If float() raises ValueError, print Not a number and ask again. Once it works, print the number doubled. Typing abc and then 4.5 should print Not a number and then 9.0. PyQuest checks it by typing its own answers into your input() calls, so work the answer out from what is typed.",
       "starter": "# Independent practice: write your complete solution here.\n",
-      "expected": "9\nInvalid",
-      "hint": "Watch out for this common mistake: Using bare except for every error, which can hide programming mistakes."
+      "expected": "Not a number\n9.0",
+      "hint": "Use while True: with try: value = float(input(\"Number: \")) and break inside it, and except ValueError: print(\"Not a number\"). After the loop, print(value * 2). Watch out: a bare except catches every error and can hide real mistakes.",
+      "cases": [
+        {
+          "inputs": [
+            "abc",
+            "4.5"
+          ],
+          "expected": "Not a number\n9.0"
+        },
+        {
+          "inputs": [
+            "2"
+          ],
+          "expected": "4.0"
+        },
+        {
+          "inputs": [
+            "",
+            "x1",
+            "0.25"
+          ],
+          "expected": "Not a number\nNot a number\n0.5"
+        }
+      ]
     }
   ],
   "modules": [
@@ -742,14 +819,41 @@ export const EXTRA_EXERCISES = {
       "prompt": "Type out the second worked example (under Go deeper in the lesson notes) yourself, without copying and pasting, and run it. Before you run it, predict what each line will print.",
       "starter": "# Study the second worked example in the lesson notes (Go deeper).\n# Type it below yourself, then press Check answer.\n",
       "expected": "one\none\ntwo",
-      "hint": "StringIO offers a file-style interface over a string. readline() reads one line, read() consumes the remaining content and seek(0) rewinds. Use it to practise safe file processing."
+      "hint": "Open notes.txt with \"w\" and write both lines, then open it again to read. readline() reads one line; seek(0) goes back to the start, so read() then gives the whole file."
     },
     {
       "title": "Independent challenge",
-      "prompt": "Read all lines from StringIO and count how many there are. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "names.txt already holds some names, one per line. Ask for three more names with input() and add each to the end of the file (open it with \"a\", and write \"\\n\" after each name). Then open the file again, read it and print every line numbered from 1. With Mia in the file and Ana, Ben and Cy typed, it should print 1 Mia, 2 Ana, 3 Ben and 4 Cy on separate lines. PyQuest checks it with other files and names too.",
       "starter": "# Independent practice: write your complete solution here.\n",
-      "expected": "3",
-      "hint": "Watch out for this common mistake: Assuming read() starts from the beginning after you already read a line."
+      "expected": "1 Mia\n2 Ana\n3 Ben\n4 Cy",
+      "hint": "with open(\"names.txt\", \"a\") as f: then, three times, f.write(input(\"Name: \") + \"\\n\"). To print, open the file again, loop over its lines with a counter, and print(number, line.strip()). Watch out: \"w\" would empty the file and lose the names already in it.",
+      "files": {
+        "names.txt": "Mia\n"
+      },
+      "cases": [
+        {
+          "inputs": [
+            "Ana",
+            "Ben",
+            "Cy"
+          ],
+          "files": {
+            "names.txt": "Mia\n"
+          },
+          "expected": "1 Mia\n2 Ana\n3 Ben\n4 Cy"
+        },
+        {
+          "inputs": [
+            "Zoe",
+            "Max",
+            "Lee"
+          ],
+          "files": {
+            "names.txt": "Tom\nUma\n"
+          },
+          "expected": "1 Tom\n2 Uma\n3 Zoe\n4 Max\n5 Lee"
+        }
+      ]
     }
   ],
   "binary-search-idea": [

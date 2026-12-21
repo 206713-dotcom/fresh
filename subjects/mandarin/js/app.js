@@ -414,7 +414,7 @@
   function mockView(h) {
     if (window.XYMock) return window.XYMock.view(h);
     view.innerHTML = '<div class="page"><p class="def-wait">Opening the mock papers…</p></div>';
-    mockJs = mockJs || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/mock.js?v=1'; s.onload = ok; s.onerror = () => { mockJs = null; no(); }; document.head.append(s); });
+    mockJs = mockJs || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/mock.js?v=2'; s.onload = ok; s.onerror = () => { mockJs = null; no(); }; document.head.append(s); });
     mockJs.then(() => { const now = decodeURIComponent(location.hash.slice(1)); if (now === h) window.XYMock.view(h); }, () => { view.innerHTML = '<div class="page"><p class="def-wait">The mock papers did not load. Check your connection, then reload.</p></div>'; });
   }
 

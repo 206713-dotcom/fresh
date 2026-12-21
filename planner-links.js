@@ -334,7 +334,7 @@
       xyt('grammar-t3', 'Comparing', ['g-3-1']), xyt('grammar-t4', 'Special sentences', ['g-4-1', 'g-4-2']), xyt('grammar-t5', 'Linking ideas', ['g-5-1'])],
     7: [xy('e-1-1', 'Paper 1: Listening')], 8: [xy('e-1-2', 'Paper 2: Reading')],
     9: [xy('e-3-1', 'The form and 80–100 characters'), xy('e-3-2', 'The 150-character email or blog')],
-    10: [xy('e-2-1', 'The role play'), xy('e-2-2', 'Topic conversations')],
+    10: [xy('e-2-1', 'The role play'), xy('e-2-2', 'Topic conversations'), pg('Speaking practice', `${XY}mock/0547-3`, null)],
   });
   const chinese2 = xinyu({
     0: [xy('sl-5-1', 'Young people, education and society')], 1: [xy('sl-5-1', 'Young people, education and society')],
@@ -342,7 +342,7 @@
     4: [xy('sl-1-1', 'Exercises 1 and 3: forms and matching')], 5: [xy('sl-1-2', 'Exercise 2: short answers and what is implied')],
     6: [xy('sl-2-1', 'Exercise 4: the 100–120 character email')], 7: [xy('sl-2-2', 'Exercise 5: articles, reports and reviews')],
     8: [xy('sl-3-1', 'Short answers and gap-fill'), xy('sl-3-2', 'Correcting notes and discussions')],
-    9: [xy('sl-4-1', 'The presentation'), xy('sl-4-2', 'The conversations')],
+    9: [xy('sl-4-1', 'The presentation'), xy('sl-4-2', 'The conversations'), pg('Speaking practice', `${XY}mock/0523-3`, null)],
     10: [xy('sl-6-1', 'Characters and punctuation'), pg('All the words', `${XY}vocabulary`, null)],
     11: [xy('sl-2-3', 'Linking ideas and the right register'), xyt('grammar', 'Grammar lessons', ['g-1-1', 'g-1-2', 'g-2-1', 'g-2-2', 'g-3-1', 'g-4-1', 'g-4-2', 'g-5-1'])],
   });

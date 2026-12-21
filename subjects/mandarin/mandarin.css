@@ -290,3 +290,13 @@ html.intro #intro { background: #f8f0e2 radial-gradient(90vmax 70vmax at 50% 40%
 
 /* six tools in the bar (with Mock papers): icons only below 1440px so the bar fits */
 @media (max-width: 1440px) { .bar .tool span { display: none; } }
+/* Speaking practice (js/mock.js) */
+.mk-cardx { padding: 14px 16px; border-radius: 14px; background: #fffaf4; border: 1px dashed var(--line-2); margin: 0 0 14px; font-size: 15.5px; } .mk-cardx b { display: block; font: 600 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; } .mk-cardx ul { margin: 0 0 6px; padding-left: 20px; font: 400 17px/1.6 var(--zh); } .mk-cardx p { margin: 4px 0 0; color: var(--ink-2); }
+.mk-ask { display: grid; gap: 6px; justify-items: start; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); margin: 0 0 14px; } .mk-ask details { width: 100%; font-size: 14.5px; color: var(--ink-3); } .mk-ask details summary { cursor: pointer; }
+.mk-askzh, .mk-said p[lang] { font: 400 20px/1.5 var(--zh); margin: 0; } .mk-ask .py, .mk-said .py, .mk-yours .py { display: block; margin: 0; } .mk-ask .sub, .mk-said .sub { margin: 0; color: var(--ink-2); font-size: 15px; }
+.mk-said { padding: 10px 14px; border-radius: 12px; background: var(--tint, #fff4ec); margin: 6px 0 8px; } .mk-said p[lang] { font-size: 18px; }
+.mk-speak textarea.mk-w { min-height: 200px; } .mk-speak textarea.mk-short { min-height: 110px; } .mk-speak textarea { width: 100%; font: 400 17px/1.6 var(--zh); }
+.mk-sprow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 8px; } .mk-aloud { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; cursor: pointer; } .mk-aloud input { width: 18px; height: 18px; }
+#mkMic.is-live { border-color: var(--accent); color: var(--accent); }
+.mk-prep { font: 500 28px var(--display); color: var(--accent); margin: 8px 0 0; }
+.mk-yours .py + .sub { margin-bottom: 10px; }
