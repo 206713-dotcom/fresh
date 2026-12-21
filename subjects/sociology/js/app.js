@@ -378,31 +378,94 @@
     }).catch(() => { $('#dictBox').innerHTML = '<p class="def-wait">The dictionary did not load. Check your connection.</p>'; });
   }
 
+  /* Flashcards with spaced repetition. Each card's schedule is kept in soc.fcSR on this device:
+     { c: { id: [due day, interval in days, ease, reviews, lapses] }, n: [day, new cards started that day], m: 'review' | 'browse' }.
+     Again brings a card back in this session; Hard, Good and Easy push it further away each time it is remembered. */
+  const SR_NEW = 10;
+  const srDay = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); };
+  const srLoad = () => { const s = store.get('soc.fcSR', null); return s && typeof s === 'object' && s.c && typeof s.c === 'object' ? s : { c: {}, n: [0, 0], m: 'review' }; };
+  function srNext(st, r) {
+    const [, i = 0, e = 2.5, n = 0] = st || [];
+    if (r === 0) return { i: 0, e: Math.max(1.3, e - .2), n: 0 };
+    const hard = n === 0 ? 1 : Math.max(1, Math.round(i * 1.2));
+    const good = n === 0 ? 1 : n === 1 ? Math.max(hard + 1, 3) : Math.max(hard + 1, Math.round(i * e));
+    const easy = n === 0 ? 4 : Math.max(good + 1, Math.round(i * e * 1.3));
+    return r === 1 ? { i: hard, e: Math.max(1.3, e - .15), n: n + 1 } : r === 2 ? { i: good, e, n: n + 1 } : { i: easy, e: e + .15, n: n + 1 };
+  }
+  const srWhen = d => d <= 0 ? 'again today' : d === 1 ? 'tomorrow' : d < 31 ? `in ${d} days` : d < 365 ? `in ${Math.round(d / 30)} mo` : `in ${Math.round(d / 365)} yr`;
   function vCards() {
     document.title = 'Flashcards · Fresh Sociology';
     let stage = store.get('soc.fcStage', 'igcse'); if (stage !== 'mine' && !STAGE[stage]) stage = IDX.stages[0].id;
-    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Flashcards']])}<header class="page-head"><h1>Flashcards</h1><p>Every definition on the site, one card at a time, plus cards you make yourself. Say the definition out loud, then flip the card to check. Keys: space to flip, arrows to move.</p></header>
-      <div class="quiz-top"><span class="seg" id="fcStage">${IDX.stages.map(S => `<button type="button" data-v="${S.id}" class="${S.id === stage ? 'is-on' : ''}">${S.label}</button>`).join('')}<button type="button" data-v="mine" class="${stage === 'mine' ? 'is-on' : ''}">My cards</button></span><button type="button" class="chip" id="fcShuffle">Shuffle</button></div>
+    const SR = srLoad(); let mode = SR.m === 'browse' ? 'browse' : 'review';
+    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Flashcards']])}<header class="page-head"><h1>Flashcards</h1><p>Every definition on the site, plus cards you make yourself. Say the answer out loud, flip the card, then say how well you knew it: cards you find hard come back sooner, cards you know well wait longer. Keys: space to flip, 1 to 4 to rate, arrows to move when browsing.</p></header>
+      <div class="quiz-top"><span class="seg" id="fcStage">${IDX.stages.map(S => `<button type="button" data-v="${S.id}" class="${S.id === stage ? 'is-on' : ''}">${S.label}</button>`).join('')}<button type="button" data-v="mine" class="${stage === 'mine' ? 'is-on' : ''}">My cards</button></span><span class="seg" id="fcMode"><button type="button" data-m="review" class="${mode === 'review' ? 'is-on' : ''}">Review</button><button type="button" data-m="browse" class="${mode === 'browse' ? 'is-on' : ''}">Browse all</button></span><button type="button" class="chip" id="fcShuffle"${mode === 'review' ? ' hidden' : ''}>Shuffle</button></div>
+      <div class="fc-stats" id="fcStats" aria-live="polite"></div>
       <div class="fc-wrap"><button type="button" class="fc" id="fc" aria-live="polite"><div class="fc-in"><div class="fc-face fc-front"><span class="fc-meta"></span><b>Loading…</b></div><div class="fc-face fc-back"><span class="fc-meta"></span><span></span></div></div></button>
-      <div class="fc-ctl"><button type="button" class="chip" data-fc="-1">← Back</button><span class="fc-count" id="fcCount"></span><button type="button" class="chip" data-fc="1">Next →</button></div></div>
+      <div class="fc-rate" id="fcRate" role="group" aria-label="How well did you know it?" hidden>${['Again', 'Hard', 'Good', 'Easy'].map((t, r) => `<button type="button" data-rate="${r}" class="fc-r${r}"><b>${t}</b><small></small></button>`).join('')}</div>
+      <p class="fc-hint" id="fcHint" hidden>Flip the card, then rate how well you knew it.</p>
+      <div class="fc-done panel" id="fcDone" hidden></div>
+      <div class="fc-ctl" id="fcCtl"><button type="button" class="chip" data-fc="-1">← Back</button><span class="fc-count" id="fcCount"></span><button type="button" class="chip" data-fc="1">Next →</button></div></div>
       <section class="fc-make panel" aria-labelledby="fcMakeH"><h2 id="fcMakeH">Make your own cards</h2><p>Write a term or question on the front and the answer on the back. Your cards are saved on this device only. Study them under <b>My cards</b>.</p>
         <form id="fcForm"><label>Front<input id="fcFront" maxlength="200" required autocomplete="off"></label><label>Back<textarea id="fcBack" maxlength="600" rows="3" required></textarea></label><button class="btn" type="submit">Add card</button></form>
         <ol class="fc-mine" id="fcMine"></ol></section></div>`;
-    let deck = [], at = 0;
-    const show = () => { const c = $('#fc'); if (!c) return; c.classList.remove('is-flip'); if (!deck.length) { $('.fc-front b', c).textContent = stage === 'mine' ? 'No cards yet. Make one below.' : 'No cards yet for this stage.'; $$('.fc-meta', c).forEach(m => m.textContent = ''); $('#fcCount').textContent = ''; return; } const [d, L] = deck[at]; $('.fc-front b', c).innerHTML = inline(d[0]); $$('.fc-meta', c).forEach(m => m.textContent = L ? `${L.stage.label} ${L.code} · ${L.title}` : 'My card'); setTimeout(() => { $('.fc-back span:last-child', c).innerHTML = inline(d[1]); }, 120); $('#fcCount').textContent = `${at + 1} of ${deck.length}`; };
+    let all = [], deck = [], at = 0, extra = 0;
+    const cid = ([d, L]) => (L ? L.id : 'my') + '|' + d[0];
+    const saveSR = () => store.set('soc.fcSR', SR);
+    const newToday = () => SR.n && SR.n[0] === srDay() ? SR.n[1] : 0;
+    const counts = () => { const t = srDay(); let due = 0, fresh = 0, known = 0; all.forEach(c => { const s = SR.c[cid(c)]; if (!s) fresh++; else if (s[0] <= t) due++; else known++; }); return { due, fresh, known }; };
+    const stats = () => { const k = counts(), el = $('#fcStats'); if (!el) return; el.innerHTML = all.length ? `<span><b>${k.due}</b> due today</span><span><b>${Math.min(k.fresh, Math.max(0, SR_NEW + extra - newToday()))}</b> new today</span><span><b>${k.known}</b> waiting for later</span><span><b>${k.fresh}</b> not seen yet</span>` : ''; };
+    /* The review queue: cards due today (most overdue first), then up to ten new cards a day in course order. */
+    const queue = () => { const t = srDay(), due = all.filter(c => { const s = SR.c[cid(c)]; return s && s[0] <= t; }).sort((a, b) => SR.c[cid(a)][0] - SR.c[cid(b)][0]); const left = Math.max(0, SR_NEW + extra - newToday()); return due.concat(all.filter(c => !SR.c[cid(c)]).slice(0, left)); };
+    const face = (c, card) => { const [d, L] = card; $('.fc-front b', c).innerHTML = inline(d[0]); $$('.fc-meta', c).forEach(m => m.textContent = L ? `${L.stage.label} ${L.code} · ${L.title}` : 'My card'); setTimeout(() => { $('.fc-back span:last-child', c).innerHTML = inline(d[1]); }, 120); };
+    const previews = card => { const s = SR.c[cid(card)]; $$('#fcRate [data-rate]').forEach(b => { const r = +b.dataset.rate; $('small', b).textContent = r === 0 ? 'now' : srWhen(srNext(s, r).i); }); };
+    const show = () => {
+      const c = $('#fc'); if (!c) return; c.classList.remove('is-flip'); stats();
+      const review = mode === 'review';
+      $('#fcCtl').hidden = review; $('#fcRate').hidden = true; $('#fcDone').hidden = true; c.hidden = false; $('#fcHint').hidden = !review || !deck.length;
+      if (!deck.length) {
+        if (review && all.length) {
+          const k = counts(), t = srDay(); let soon = Infinity; all.forEach(x => { const s = SR.c[cid(x)]; if (s && s[0] > t) soon = Math.min(soon, s[0]); });
+          c.hidden = true; $('#fcHint').hidden = true; $('#fcDone').hidden = false;
+          $('#fcDone').innerHTML = `<h2>All done for today</h2><p>${k.known ? `${plural(k.known, 'card')} ${k.known === 1 ? 'is' : 'are'} waiting for a later day${soon < Infinity ? `; the next ${soon - t === 1 ? 'comes back tomorrow' : 'comes back ' + srWhen(soon - t)}` : ''}.` : 'Come back tomorrow for your next cards.'} Spacing reviews out is what makes them stick.</p><div class="hm-row">${k.fresh ? `<button type="button" class="btn small" data-fcmore>Learn ${Math.min(SR_NEW, k.fresh)} more new cards</button>` : ''}<button type="button" class="chip" data-fcmode="browse">Browse all cards</button></div>`;
+          $('#fcCount').textContent = ''; return;
+        }
+        $('.fc-front b', c).textContent = stage === 'mine' ? 'No cards yet. Make one below.' : 'No cards yet for this stage.'; $$('.fc-meta', c).forEach(m => m.textContent = ''); $('#fcCount').textContent = ''; return;
+      }
+      face(c, deck[at]); if (review) previews(deck[at]);
+      $('#fcCount').textContent = `${at + 1} of ${deck.length}`;
+    };
+    const flip = () => { const c = $('#fc'); if (!c || c.hidden || !deck.length) return; c.classList.toggle('is-flip'); if (mode === 'review') { const on = c.classList.contains('is-flip'); $('#fcRate').hidden = !on; $('#fcHint').hidden = on; } Snd.tick(); };
+    const rate = r => {
+      if (mode !== 'review' || !deck.length || !$('#fc').classList.contains('is-flip')) return;
+      const card = deck[at], id = cid(card), t = srDay(), old = SR.c[id];
+      if (!old) SR.n = [t, newToday() + 1];
+      const nx = srNext(old, r); SR.c[id] = [t + nx.i, nx.i, Math.round(nx.e * 100) / 100, nx.n, ((old && old[4]) || 0) + (r === 0 ? 1 : 0)]; saveSR();
+      deck.splice(at, 1); if (r === 0) deck.splice(Math.min(deck.length, at + 3), 0, card);
+      if (at >= deck.length) at = 0; show(); Snd.tick(); if (r > 0) points(1, 'Flashcard reviewed', 'soc-fc:' + id + ':' + t);
+    };
+    const build = () => { deck = mode === 'review' ? queue() : all.slice(); at = 0; show(); };
     const mine = () => store.get('soc.myCards', []);
     const list = () => { $('#fcMine').innerHTML = mine().map((c, i) => `<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span><button type="button" class="chip" data-del="${i}" aria-label="Delete card: ${esc(c[0])}">Delete</button></li>`).join(''); };
-    const load = () => stage === 'mine' ? (deck = mine().map(c => [c, null]), at = 0, show()) : stageData(STAGE[stage]).then(() => { if (!here('flashcards')) return; deck = STAGE[stage].all.flatMap(L => (L.defs || []).map(d => [d, L])); at = 0; show(); }).catch(() => { });
-    $('#fcStage').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stage = b.dataset.v; store.set('soc.fcStage', stage); $$('#fcStage button').forEach(x => x.classList.toggle('is-on', x === b)); load(); });
+    const load = () => stage === 'mine' ? (all = mine().map(c => [c, null]), build()) : stageData(STAGE[stage]).then(() => { if (!here('flashcards')) return; all = STAGE[stage].all.flatMap(L => (L.defs || []).map(d => [d, L])); build(); }).catch(() => { });
+    $('#fcStage').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stage = b.dataset.v; store.set('soc.fcStage', stage); $$('#fcStage button').forEach(x => x.classList.toggle('is-on', x === b)); extra = 0; load(); });
+    const setMode = m => { mode = m; SR.m = m; saveSR(); $$('#fcMode button').forEach(x => x.classList.toggle('is-on', x.dataset.m === m)); $('#fcShuffle').hidden = m === 'review'; build(); };
+    $('#fcMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
     $('#fcShuffle').addEventListener('click', () => { for (let i = deck.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [deck[i], deck[j]] = [deck[j], deck[i]]; } at = 0; show(); Snd.tick(); });
-    $('#fc').addEventListener('click', () => { $('#fc').classList.toggle('is-flip'); Snd.tick(); });
-    view.addEventListener('click', e => { const b = e.target.closest('[data-fc]'); if (!b || !deck.length) return; at = (at + +b.dataset.fc + deck.length) % deck.length; show(); });
-    const key = e => { if (!here('flashcards') || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; if (e.key === ' ') { e.preventDefault(); $('#fc').classList.toggle('is-flip'); } if (e.key === 'ArrowRight' && deck.length) { at = (at + 1) % deck.length; show(); } if (e.key === 'ArrowLeft' && deck.length) { at = (at - 1 + deck.length) % deck.length; show(); } };
+    $('#fc').addEventListener('click', flip);
+    const onClick = e => {
+      const r = e.target.closest('[data-rate]'); if (r) { rate(+r.dataset.rate); return; }
+      if (e.target.closest('[data-fcmore]')) { extra += SR_NEW; build(); return; }
+      const m = e.target.closest('[data-fcmode]'); if (m) { setMode(m.dataset.fcmode); return; }
+      const b = e.target.closest('[data-fc]'); if (!b || !deck.length) return; at = (at + +b.dataset.fc + deck.length) % deck.length; show();
+    };
+    view.addEventListener('click', onClick); cleanups.push(() => view.removeEventListener('click', onClick));
+    const key = e => { if (!here('flashcards') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return; if (e.key === ' ') { e.preventDefault(); flip(); } if (mode === 'review' && /^[1-4]$/.test(e.key)) rate(+e.key - 1); if (mode === 'browse' && e.key === 'ArrowRight' && deck.length) { at = (at + 1) % deck.length; show(); } if (mode === 'browse' && e.key === 'ArrowLeft' && deck.length) { at = (at - 1 + deck.length) % deck.length; show(); } };
     document.addEventListener('keydown', key); cleanups.push(() => document.removeEventListener('keydown', key));
     $('#fcForm').addEventListener('submit', e => { e.preventDefault(); const f = $('#fcFront').value.trim(), b = $('#fcBack').value.trim(); if (!f || !b) return; store.set('soc.myCards', [...mine(), [f, b]]); $('#fcFront').value = $('#fcBack').value = ''; $('#fcFront').focus(); list(); if (stage === 'mine') load(); Snd.tick(); });
     $('#fcMine').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; const all = mine(); all.splice(+b.dataset.del, 1); store.set('soc.myCards', all); list(); if (stage === 'mine') load(); });
     list(); load();
   }
+
 
   function vQuiz() {
     document.title = 'Quick quiz · Fresh Sociology';
