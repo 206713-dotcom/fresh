@@ -56,7 +56,7 @@ export function setupTechniqueQuiz({read,write}) {
 
   function render() {
     const topic = techniqueTopics[Number(select.value)];
-    get('quiz-to-practice').href = '?task='+encodeURIComponent(topic.task)+'#practice';
+    get('quiz-to-practice').href = 'english/desk.html#t/'+encodeURIComponent(topic.task);
     const setCount = techniqueSetCount(topic);
     const setIndex = Number(set.value);
     const exercise = techniqueSet(topic, setIndex);

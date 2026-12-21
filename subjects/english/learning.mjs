@@ -1,5 +1,5 @@
 import { chooseDifferent, groupedQuestions, setupClearWriting, setupNewQuestion } from './question-controls.mjs?v=question-bank';
-import { countWords, tasks } from './practice.mjs?v=question-bank';
+import { countWords, tasks } from './practice.mjs?v=desk-1';
 import { labPassages, notebookExercises } from './tool-questions.mjs?v=question-bank';
 
 const objectives = [
@@ -299,7 +299,7 @@ export function setupNotebook(read, write, currentTask) {
       link.href = item.skill in reading ? '?passage=' + reading[item.skill] + '#reading-lab' :
         '?skill=' + writing[item.skill] + '#workshop';
       const desk = element('a', 'Try a timed question');
-      desk.href = '?task=' + encodeURIComponent(objective[2]) + '#practice';
+      desk.href = 'english/desk.html#t/' + encodeURIComponent(objective[2]);
       links.append(link, desk);
       const buttons = document.createElement('div');
       buttons.className = 'actions';
@@ -429,7 +429,7 @@ export function setupLearningTools({ read, write }) {
     const label = element('label',id + ' · ' + title);
     label.htmlFor = box.id;
     const link = element('a','Practise');
-    link.href = '?task=' + encodeURIComponent(exercise) + '#practice';
+    link.href = 'english/desk.html#t/' + encodeURIComponent(exercise);
     link.setAttribute('aria-label','Practise ' + title.toLowerCase());
     const row = document.createElement('div');
     row.append(box,label,link);
