@@ -115,6 +115,13 @@ About **6 per topic**, mixing Core and Extended (`tier`), covering every subtopi
   with units. For calculations: `correct working ;` then the answer with unit `;`. You may list more points than
   marks (the page caps at `max`; add `max N` wording in the last point if useful), but never fewer.
 - `explanation`: a full model answer that would score full marks.
+- Written answers of every length are checked at once against the `rubric` by key words (`site/bmark.js`): each point a
+  mark, up to `max`. In a long part (4 marks or more) a point must be made within a sentence or two, with the words that
+  tell it apart from the other points, so write each point so that it stands alone ("left atrium then left ventricle",
+  not "then the other side"). Run `node subjects/biology/test/marks.mjs` after adding questions.
+- A part marked by levels (rare in 0610) adds `"levels": [{ "level": 3, "marks": [5, 6], "text": "…" }, …]` from the
+  top level down; its `rubric` is then the indicative content. The page suggests a level from the points found, as a
+  guide, and the student chooses the mark.
 - Questions add no facts beyond the syllabus; data in figures must be plausible.
 
 ## cards (real flashcards, not questions)

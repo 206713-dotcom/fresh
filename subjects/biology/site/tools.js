@@ -339,7 +339,8 @@ export function createTools(ctx) {
     rv.addEventListener('click', e => {
       if (!e.target.closest('[data-bsave]')) return; const card = e.target.closest('[data-bq]'), wrap = e.target.closest('[data-wr]'); if (!card || !wrap) return;
       const q = find(card.dataset.bq); if (!q) return;
-      const ticks = $$('[data-rp]', card).filter(x => x.checked).map(x => +x.dataset.rp), n = Math.min(q.max, ticks.length);
+      const lvm = $('[data-lvmark]', card); if (lvm && lvm.value === '') return;   // a mark by levels: the one the student chose
+      const ticks = $$('[data-rp]', card).filter(x => x.checked).map(x => +x.dataset.rp), n = lvm ? Math.min(q.max, +lvm.value) : Math.min(q.max, ticks.length);
       const S = L(), x = S.attempts.find(y => y.id === a.id); if (!x) return;
       x.marks = x.marks || {}; x.ticks = x.ticks || {}; x.marks[q.id] = n; x.ticks[q.id] = ticks; const ta = $('textarea', card); if (ta) x.responses[q.id] = ta.value.trim();
       logMistakes(S, x, q.id); save(S); a.marks[q.id] = n; a.ticks[q.id] = ticks;
@@ -350,6 +351,7 @@ export function createTools(ctx) {
       const q = find(w.dataset.wr), card = $('[data-bq]', w), ta = $('textarea', w); if (!q || !card || !ta) return;
       ta.value = a.responses[q.id] || ''; ctx.selfMark(card, q);
       const saved = a.marks[q.id], tk = a.ticks[q.id];
+      const lvm = $('[data-lvmark]', w); if (lvm && saved != null) lvm.value = String(saved);
       if (Array.isArray(tk)) { $$('[data-rp]', w).forEach(c => { c.checked = tk.includes(+c.dataset.rp); }); const c0 = $('[data-rp]', w); if (c0) c0.dispatchEvent(new Event('change', { bubbles: true })); }
       if (saved != null) { const b = $('[data-bsave]', w); if (b) { b.textContent = 'Saved ✓'; b.disabled = true; } $('[data-wstate]', w).textContent = `Saved: ${saved} / ${q.max}. Change the ticks to re-mark it.`; }
       else { $('[data-wstate]', w).textContent = 'Not marked yet.'; if (ctx.markerOn()) ctx.autoMark(card, q, true); else if (ctx.canCheck && ctx.canCheck(q)) ctx.keyCheck(card, q, true); }   // the AI marks them in turn, if it is on this device; short answers are checked by their points' key words
