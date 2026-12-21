@@ -12,7 +12,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../../', V = '2', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc_8ioC7F7BED2YTUUcIjAxT7wgwqNl1rlnFD_5AycTYJHChg/viewform';
+  const FRESH_HOME = '../../', V = '3', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc_8ioC7F7BED2YTUUcIjAxT7wgwqNl1rlnFD_5AycTYJHChg/viewform';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar'), startEl = $('#start'), KW = window.GeoKw, GEO = window.GEO;
   let IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], FIGS = {}, FIGL = [], files = {}, CUR = null, cleanups = [];
@@ -91,6 +91,12 @@
     return scripts[src];
   }
   const caseData = id => script(`data/cases/${id}.js`).then(() => GEO.cases[id]);
+  // a case study's exam question answered at each level (data/levels.js): Level 1 for its example, Level 2 from its own model, Level 3 the model
+  const caseLevels = (C, id, d) => {
+    const LV = GEO.levels, l1 = LV && d && LV.dse[d.ref], l2 = LV && LV.cases[id]; if (!l1 || !l2) return '';
+    const band = n => (C.exam.levels.find(l => l[0].startsWith('Level ' + n)) || ['Level ' + n])[0];
+    return `<h3>Answers at each level</h3><div class="lvls">${[l1, l2, C.exam.model].map((a, k) => `<div class="lvl lvl-${k + 1}"><span class="lvl-tag">${esc(band(k + 1))}${k === 2 ? ' · full-mark answer' : ''}</span><div class="lvl-a">${k === 2 ? a : `<p>${a}</p>`}</div><p class="lvl-why"><b>Why it is Level ${k + 1}.</b> ${LV.why[k + 1]}</p></div>`).join('')}</div>`;
+  };
   const worldReady = () => script('js/world.js');
 
   /* ---------- maps (equirectangular: x = lon + 180, y = 90 − lat) ---------- */
@@ -259,7 +265,7 @@
   function quizHtml(rec) {
     let h = '';
     rec.c.forEach((q, i) => { h += `<div class="q" data-k="c" data-i="${i}"><div class="q-top"><p>${inline(q.q)}</p><i>1 mark</i></div><div class="opts">${q.o.map((o, k) => `<button type="button" data-o="${k}">${inline(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`; });
-    rec.q.forEach((q, i) => { h += `<div class="q" data-k="q" data-i="${i}"><div class="q-top"><p>${inline(q.q)}</p><i>${plural(q.k, 'mark')}</i></div><textarea id="qq-${i}" aria-label="Your answer" placeholder="Write your answer, then have it marked."></textarea><div class="q-in"><button type="button" class="btn small" data-act="mark">Mark my answer</button><button type="button" class="chip" data-act="model">Show mark scheme</button></div><div class="fb" hidden></div></div>`; });
+    rec.q.forEach((q, i) => { h += `<div class="q" data-k="q" data-i="${i}"><div class="q-top"><p>${inline(q.q)}</p><i>${plural(q.k, 'mark')}</i></div><textarea id="qq-${i}" aria-label="Your answer" placeholder="Write your answer, then have it marked."></textarea><div class="q-in"><button type="button" class="btn small" data-act="mark">Mark my answer</button><button type="button" class="chip" data-act="model">${q.lv ? 'Mark scheme and levels' : 'Show mark scheme'}</button></div><div class="fb" hidden></div>${q.lv ? '<div class="lvls" hidden></div>' : ''}</div>`; });
     return h;
   }
 
@@ -348,7 +354,7 @@
     const d = dseOf(m.dse), L = lessonOfDse(d.ref);
     document.title = `${m.title} · Geography | Fresh`;
     view.innerHTML = `<div class="page gc"><p class="def-wait">Loading ${esc(m.title)}…</p></div>`;
-    const [C] = await Promise.all([caseData(id), worldReady()]);
+    const [C] = await Promise.all([caseData(id), worldReady(), script('data/levels.js')]);
     if (!here('c/' + id)) return;
     const my = mine()[d.ref] === id, others = d.options.filter(o => o !== id);
     const src = s => (s && s.length ? `<sup class="gc-cite">${s.map(i => `<a href="#c/${id}" data-src="${i + 1}">${i + 1}</a>`).join(',')}</sup>` : '');
@@ -370,7 +376,7 @@
         <section class="gc-exam panel" id="gc-exam"><h2>Exam question</h2><p class="gc-exq">${C.exam.q} <b>[${C.exam.m}]</b></p>
           <label class="gc-hint" for="gcAns">Write your answer first. It stays in this browser.</label>
           <textarea id="gcAns" rows="8" data-id="${id}" placeholder="Name the place, give the numbers, then evaluate.">${esc(ans)}</textarea>
-          <details class="gc-ms"><summary>Mark scheme and a full-mark answer</summary><table class="gc-levels">${C.exam.levels.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table><h3>A full-mark answer</h3><p>${C.exam.model}</p></details></section>
+          <details class="gc-ms"><summary>${caseLevels(C, id, d) ? 'Mark scheme and answers at each level' : 'Mark scheme and a full-mark answer'}</summary><table class="gc-levels">${C.exam.levels.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>${caseLevels(C, id, d) || `<h3>A full-mark answer</h3><p>${C.exam.model}</p>`}</details></section>
         <section class="gc-sources" id="gc-sources"><h2>Sources</h2><ol>${C.sources.map((s, i) => `<li id="src-${i + 1}">${esc(s.t)}. <i>${esc(s.org)}</i>${s.date ? `, ${esc(s.date)}` : ''}. <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https:\/\/(www\.)?/, '').slice(0, 60))}${s.url.length > 68 ? '…' : ''}</a></li>`).join('')}</ol>
           ${C.checked ? `<p class="gc-checked">${esc(C.checked)}</p>` : '<p class="gc-hint">This case study is new and is waiting for its second check.</p>'}
           <p class="report-row">${reportBtn(`Case study ${id}: ${m.title}`)}</p></section>
@@ -431,11 +437,13 @@
       fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${inline(q.y)}`; return true;
     }
     if (kind === 'q' && act) {
-      const q = rec.q[i], txt = $('textarea', qEl).value.trim(), model = `<p style="margin-top:8px"><b>Model answer.</b> ${inline(q.a)}</p>`;
+      const q = rec.q[i], txt = $('textarea', qEl).value.trim(), lv = $('.lvls', qEl), model = lv ? '' : `<p style="margin-top:8px"><b>Model answer.</b> ${inline(q.a)}</p>`;
+      // a 6-mark question: an answer at each level, with why it sits there (the model answer is the Level 3 one)
+      if (lv && lv.hidden) { lv.hidden = false; lv.innerHTML = `<h4>Answers at each level</h4><p class="lvls-sub">Longer answers are marked in levels: the more points you develop and the better you weigh them up, the higher the level. Which one is yours closest to?</p>${[q.lv[0], q.lv[1], [q.a, q.l3]].map(([a, w], k) => `<div class="lvl lvl-${k + 1}"><span class="lvl-tag">Level ${k + 1}${k === 2 ? ' · model answer' : ''}</span><p class="lvl-a">${inline(a)}</p><p class="lvl-why"><b>Why it is Level ${k + 1}.</b> ${inline(w)}</p></div>`).join('')}`; }
       if (act.dataset.act === 'model' || !txt) { fb.hidden = false; fb.className = 'fb'; fb.innerHTML = `<b>Mark scheme${q.p.length > q.k ? `: any ${q.k} from` : ''}</b><ul class="pts">${q.p.map(p => `<li>${inline(p[0])}</li>`).join('')}</ul>${model}`; return true; }
       const t = KW.norm(txt), hits = q.p.map(p => KW.hit(t, p[1])), score = Math.min(q.k, hits.filter(Boolean).length); tried(CUR.L.id, kind + i);
       if (score > 0) earn(10, 'Written practice marked', key);
-      fb.hidden = false; fb.className = 'fb ' + (score === q.k ? 'ok' : score ? '' : 'no'); fb.innerHTML = `<b>${score} out of ${q.k}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}<ul class="pts">${q.p.map((p, k) => `<li class="${hits[k] ? 'hit' : 'miss'}">${inline(p[0])}</li>`).join('')}</ul>${model}<p style="margin-top:6px;color:var(--ink-3);font-size:14px">Marked by looking for key words, so check your answer against the model as well.</p>`;
+      fb.hidden = false; fb.className = 'fb ' + (score === q.k ? 'ok' : score ? '' : 'no'); fb.innerHTML = `<b>${score} out of ${q.k}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}<ul class="pts">${q.p.map((p, k) => `<li class="${hits[k] ? 'hit' : 'miss'}">${inline(p[0])}</li>`).join('')}</ul>${model}<p style="margin-top:6px;color:var(--ink-3);font-size:14px">Marked by looking for key words, so check your answer against the ${lv ? 'answers at each level below' : 'model'} as well.</p>`;
       return true;
     }
     return false;
@@ -526,7 +534,7 @@
 
   /* ---------- boot ---------- */
   async function boot() {
-    try { const r = await fetch('data/tree.json?v=2'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
+    try { const r = await fetch('data/tree.json?v=3'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lesson list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
     ALL.forEach(L => (L.fg || []).forEach(([id, t, k]) => { const x = { id, t, k, L }; FIGS[id] = x; FIGL.push(x); SEARCH.push({ fig: id, L, t, k: 4, hay: `${t} ${k === 'sim' ? 'simulation' : 'diagram'} ${L.title}`.toLowerCase() }); }));

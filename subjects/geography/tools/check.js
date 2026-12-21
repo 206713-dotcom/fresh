@@ -17,6 +17,8 @@
        checked: ''                                                   the fact-checker's note, e.g. 'Checked 2026-12-13: …'
      };
 
+   data/levels.js (answers at each level under each case study's mark scheme; format at its top) is checked too.
+
    Text may use <b> <i> <em> <strong> <sub> <sup> <br> <p> and nothing else. Never ${. */
 const fs = require('fs');
 const path = require('path');
@@ -85,6 +87,24 @@ for (const [id, m] of Object.entries(G.meta)) {
   else e.levels.forEach((l, i) => { text(`${W} exam.levels[${i}][0]`, l && l[0]); text(`${W} exam.levels[${i}][1]`, l && l[1]); });
   if (typeof C.checked === 'string' && C.checked.trim()) checked++;
   else if (final) err(W, 'has not been fact-checked (checked is empty)');
+}
+
+// ---------- answers at each level (data/levels.js) ----------
+// Level 1 for each example names nothing and gives no figures; Level 2 for each case is made only of its model's sentences.
+const flat = (x) => String(x || '').replace(/<\/?p>/g, ' ').replace(/\s+/g, ' ').trim();
+const LVF = path.join(ROOT, 'data/levels.js');
+if (!fs.existsSync(LVF)) err('data/levels.js', 'missing');
+else {
+  try { load(LVF); } catch (e) { err('data/levels.js', 'does not run: ' + e.message); }
+  const LV = G.levels || {};
+  [1, 2, 3].forEach((k) => text(`levels.js why[${k}]`, (LV.why || {})[k]));
+  G.dse.forEach((d) => { const a = (LV.dse || {})[d.ref]; text(`levels.js dse['${d.ref}']`, a); if (/\d/.test(a || '')) err(`levels.js dse['${d.ref}']`, 'a Level 1 answer gives no figures'); });
+  for (const id of Object.keys(G.meta)) {
+    const C = G.cases[id], a = (LV.cases || {})[id]; if (!C) continue;
+    text(`levels.js cases['${id}']`, a); if (!a) continue;
+    const model = flat(C.exam && C.exam.model);
+    flat(a).split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/).forEach((s) => { if (!model.includes(s)) err(`levels.js cases['${id}']`, `sentence not in the model answer: "${s.slice(0, 60)}"`); });
+  }
 }
 
 if (final) missing.forEach((m) => err(m, 'missing'));

@@ -584,3 +584,12 @@ html.intro #intro.mol { background: radial-gradient(80vmax 70vmax at 55% 45%, #0
 /* subtopic videos (site/films2) */
 .film-sub-h { font: 500 13px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin: 14px 0 8px; }
 .film-subs { margin-bottom: 6px; }
+
+/* short answers checked by their mark-scheme points (site/bmark.js): each point says whether it was found */
+.rub-tag { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; font: 600 11px/1.6 var(--display); letter-spacing: .05em; text-transform: uppercase; font-style: normal; white-space: nowrap; vertical-align: 1px; }
+.rub-tag.ok { background: var(--good-tint, #e3f6ec); color: var(--good, #16935a); } .rub-tag.no { background: var(--bad-tint, #fdeceb); color: var(--bad, #cf4338); }
+.rub .rub-note { padding-left: 30px; font: italic 400 13.5px/1.45 var(--body); color: var(--ink-3); }
+.wr-sec .hm-note q { color: var(--ink); font-style: normal; }
+
+/* exam-style questions: a wide figure scrolls inside its own box instead of widening the question (phones) */
+.sq-body { grid-template-columns: minmax(0, 1fr); }

@@ -320,7 +320,7 @@ export function createTools(ctx) {
       if (blank) return `<article class="q bt-rq is-no" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${q.label ? `<b>${esc(q.label)}</b> ` : ''}${esc(q.stem)}</p><i>0 / ${Number(q.max) || 0}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p><div class="fb no"><b>Not answered.</b> The mark scheme looks for:</div><ul class="bt-points">${(q.rubric || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="hm-note">${revise(q)}</p></article>`;
       return `<div class="bt-wr" id="rq-${i}" data-wr="${esc(q.id)}">${ctx.qHtml(q, i + 1)}<p class="bt-wstate" data-wstate aria-live="polite"></p><p class="hm-note">${revise(q)}</p></div>`;
     };
-    const root = paint('exams', [['#exams', 'Exam centre'], ['', 'Results']], `${head(`Results · ${fmtDate(a.submitted)}${a.paper ? ` · Paper ${a.paper}` : ''}`, esc(attemptName(a)), 'Multiple choice and calculations are marked. Compare each written answer with the mark scheme, tick your points and save. If the AI marker is on this device, it does this for you. Your score updates as you go, and anything short of full marks goes into your mistakes notebook.')}
+    const root = paint('exams', [['#exams', 'Exam centre'], ['', 'Results']], `${head(`Results · ${fmtDate(a.submitted)}${a.paper ? ` · Paper ${a.paper}` : ''}`, esc(attemptName(a)), 'Multiple choice and calculations are marked. Short written answers (up to 3 marks) are checked for you against the mark scheme; change a tick if a point was missed and save. Compare each longer answer with the mark scheme, tick your points and save. If the AI marker is on this device, it does this for you. Your score updates as you go, and anything short of full marks goes into your mistakes notebook.')}
       <div class="rec-grid" id="btSum"></div>
       <section class="block"><h2>Score by topic</h2><div id="btTopics"></div></section>
       <section class="block"><h2>Your answers</h2><nav class="bt-qnav" aria-label="Jump to a question">${a.items.map((q, i) => `<button type="button" data-goq="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`).join('')}</nav><div class="bt-review bt-plain" id="btReview">${a.items.map(item).join('')}</div></section>
@@ -352,7 +352,7 @@ export function createTools(ctx) {
       const saved = a.marks[q.id], tk = a.ticks[q.id];
       if (Array.isArray(tk)) { $$('[data-rp]', w).forEach(c => { c.checked = tk.includes(+c.dataset.rp); }); const c0 = $('[data-rp]', w); if (c0) c0.dispatchEvent(new Event('change', { bubbles: true })); }
       if (saved != null) { const b = $('[data-bsave]', w); if (b) { b.textContent = 'Saved ✓'; b.disabled = true; } $('[data-wstate]', w).textContent = `Saved: ${saved} / ${q.max}. Change the ticks to re-mark it.`; }
-      else { $('[data-wstate]', w).textContent = 'Not marked yet.'; if (ctx.markerOn()) ctx.autoMark(card, q, true); }   // the AI marks them in turn, if it is on this device
+      else { $('[data-wstate]', w).textContent = 'Not marked yet.'; if (ctx.markerOn()) ctx.autoMark(card, q, true); else if (ctx.canCheck && ctx.canCheck(q)) ctx.keyCheck(card, q, true); }   // the AI marks them in turn, if it is on this device; short answers are checked by their points' key words
     });
     root.addEventListener('click', e => {
       const g = e.target.closest('[data-goq]'); if (g) { const el = $('#rq-' + g.dataset.goq, root); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }

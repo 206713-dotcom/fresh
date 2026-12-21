@@ -193,3 +193,16 @@
   .gfig-head b { font-size: 16px; }
   .gfig-sl { flex-basis: 100%; }
 }
+
+/* 6-mark questions: an answer at each level, with why it sits there (Level 3 is the model answer) */
+.lvls { margin-top: 12px; display: grid; gap: 10px; }
+.lvls h4 { font: 600 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--hue); margin: 0; }
+.lvls-sub { margin: -4px 0 2px; font: 400 14.5px/1.5 var(--body); color: var(--ink-2); }
+.lvl { padding: 12px 14px 12px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--lc, var(--ink-3)); }
+.lvl-1 { --lc: #c9a227; } .lvl-2 { --lc: #4f8fbf; } .lvl-3 { --lc: var(--good); }
+.lvl-tag { display: inline-block; font: 600 12px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--lc); margin-bottom: 4px; }
+.lvl-a { margin: 0; font: 400 15.5px/1.55 var(--body); color: var(--ink); }
+.lvl-why { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); font: 400 14.5px/1.5 var(--body); color: var(--ink-2); }
+.lvl-why b { color: var(--ink); font-weight: 600; }
+.lvl-a p { margin: 0; } .lvl-a p + p { margin-top: 8px; }
+div.lvl-a { font: 400 15.5px/1.55 var(--body); color: var(--ink); }

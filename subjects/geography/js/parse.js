@@ -1,7 +1,8 @@
 /* Fresh Geography (copied from Quilio, by way of IELTS): reads lesson text files into records.
    A file holds many lessons. Each starts with "== id" ("==+ id" adds to a lesson begun in another file) and has:
    S: first look; <<< notes >>>; F: key terms or formulas (pattern :: meaning); W: watch-outs; M: quick questions (question :: answer);
-   C: multiple choice; N: numeric; Q: written (+ mark points :: key words, A: model answer).
+   C: multiple choice; N: numeric; Q: written (+ mark points :: key words, A: model answer). A 6-mark question also has
+   answers at each level: "L1: a Level 1 answer || why it is Level 1", "L2: … || …" and "L3: why the model answer is Level 3".
    Inside the notes: ## and ### headings, "- " lists, | tables |, $$ … $$, "> example | comment", "!def term | meaning",
    "!key/!warn/!exam/!note/!analogy text" boxes, "!case 1.3.8" (the case studies to choose from for that detailed specific example),
    "!fig <id>" (a diagram or simulation from js/figs/, drawn by js/fig.js).
@@ -58,6 +59,8 @@
       } else if (L.startsWith('Q: ')) { const mm = /^Q:\s*\[(\d+)\]\s*(.*)$/.exec(L); if (mm) { lastQ = { k: +mm[1], q: mm[2], p: [], a: '' }; cur.q.push(lastQ); } }
       else if (L.startsWith('+ ') && lastQ) { const k = L.indexOf(' :: '); lastQ.p.push(k < 0 ? [L.slice(2).trim(), ''] : [L.slice(2, k).trim(), L.slice(k + 4).trim()]); }
       else if (L.startsWith('A: ') && lastQ) lastQ.a = L.slice(3).trim();
+      else if ((m = /^L([12]): (.*)$/.exec(L)) && lastQ) { const p = m[2].split(' || '); if (p.length !== 2 && warn) warn.push(cur.id + ': L' + m[1] + ' needs "answer || why"'); (lastQ.lv || (lastQ.lv = []))[+m[1] - 1] = [p[0].trim(), (p[1] || '').trim()]; }
+      else if (L.startsWith('L3: ') && lastQ) lastQ.l3 = L.slice(4).trim();
       i++;
     }
     return G;

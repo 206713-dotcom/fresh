@@ -262,6 +262,9 @@ Q: [6] A student wants to choose 30 houses on a housing estate for an environmen
 + Systematic weakness: a repeating pattern can bias it :: pattern|same type|bias
 + Stratified weakness: the size of each group must be known :: need to know|must know|information|takes time|complicat
 A: Random: give every house a number from a map and pick 30 using a random number generator. By chance the houses chosen may cluster in one part of the estate and miss other parts. Systematic: survey every fifth house along each street until 30 are chosen. If the houses follow a repeating pattern, such as a corner house every fifth plot, the sample could be biased. Stratified: split the houses into types, such as detached, terraced and flats, and survey each type in proportion to how common it is. You must know how many houses of each type there are, which takes time to find out.
+L1: Random sampling picks houses by chance. Systematic sampling picks every few houses. || Two methods are described very simply, with no weakness and no stratified sampling.
+L2: Random: number every house and pick 30 with a random number generator, but the houses may cluster in one part of the estate. Systematic: survey every fifth house along each street. || Two methods are applied to the estate and one weakness is given, but stratified sampling and the weakness of systematic sampling are missing.
+L3: All three methods are applied to the housing estate in practical detail, each with a clear weakness.
 
 == f2-1
 S: A **questionnaire** asks many people the same questions, so the answers can be counted and compared; an **interview** asks one or a few people in more depth. A good questionnaire depends on its **layout**, the **format of questions**, their **wording** and their **number**, and then on **where, when and whom** you ask.
@@ -381,6 +384,9 @@ Q: [6] A student wants to find out where shoppers in a town centre have travelle
 + Answers recorded on a sheet :: tally|tick|record|sheet
 + Working safely in pairs :: pair|group|adult
 A: They should stand at several locations in the town centre, such as the main square and the entrances to shopping centres, where it is safe on the pavement. The survey should be done on a weekday and at the weekend, in the morning and the afternoon. Use systematic sampling, asking every 10th person, until at least 30 people have answered. A pilot survey first would check that the questions are clear. Each surveyor introduces themselves politely, explains the purpose and wears a badge. Answers are recorded with ticks on a sheet showing the date, time and location, and students work in pairs.
+L1: Ask people in town where they came from. || A simple statement with no detail of where, when or how to ask.
+L2: Stand in several places in the town centre, such as the main square. Ask every 10th person until at least 30 people have answered, and record the answers on a sheet. || There is some method (locations, sampling, sample size), but timing, a pilot survey, safety and politeness are missing.
+L3: A full method: several safe locations, different days and times, systematic sampling, a sample of at least 30, a pilot survey, polite introductions and a recording sheet.
 Q: [2] Give two reasons why people may give inaccurate answers to a questionnaire.
 + They forget :: forget|remember|memory
 + They are not honest, or give the answer they think is wanted :: lie|honest|embarrass|impress|wants
@@ -644,6 +650,9 @@ Q: [6] A student's hypothesis is: "Pedestrian numbers decrease with distance fro
 + Repeat and use the mean :: repeat|average|mean|several times
 + Measure each site's distance from the centre :: map|gps|tape|trundle|measure
 A: Choose sites by systematic sampling, every 100 metres along a transect from the centre of the CBD outwards, and measure each site's distance from the centre on a map. All groups count at the same time, for the same length of time: 10 minutes timed with a stopwatch. Use a clicker or a tally to count pedestrians crossing an imaginary line. Record the results on a recording sheet with the date, time, location and recorder. Repeat the counts at three times of day and use the mean.
+L1: Count the people walking past at different places. || A simple idea with no sampling, timing or recording, so the method could not be repeated.
+L2: Choose sites every 100 metres along a line from the centre of the CBD. Count pedestrians at each site for 10 minutes using a tally. || There is a workable method, but it does not say all counts are made at the same time, how results are recorded, or that counts are repeated.
+L3: A method someone else could repeat: systematic sites along a transect, distances measured, counts at the same time and for the same length, recording sheets and repeated counts averaged.
 
 == f2-4
 S: An **environmental quality survey** scores a place against set **criteria**, such as litter, noise and green space, so judgements become numbers that can be compared. A **bi-polar survey** scores each criterion on a scale between two **opposite** descriptions. A **land use survey** records what each building or plot is used for, using **categories and a key** on a base map.
@@ -778,3 +787,6 @@ Q: [6] A student's hypothesis is: "Environmental quality improves with distance 
 + A suitable graph or map :: scatter|line graph|choropleth|bar graph
 + A best-fit line to show the trend :: best fit|trend
 A: Choose sites by systematic sampling, every 200 m along a transect from the town centre outwards. At each site carry out a bi-polar survey with criteria such as litter, noise, graffiti and green space, scored from -3 to +3. All sites are surveyed on the same day at the same time, by the same people, and their totals are averaged to give a mean score. A noise meter measures noise in decibels. The mean score is plotted against distance on a scatter graph, and a best-fit line shows the trend.
+L1: Look at how nice each area is and draw a graph. || Vague collection and presentation, with no sampling, criteria or named graph.
+L2: At sites every 200 m from the town centre, carry out a bi-polar survey of litter, noise and graffiti, scored from -3 to +3. Draw a graph of the results. || Collection is explained, but the presentation is not named (a scatter graph against distance) and fairness (same day, same people, mean score) is missing.
+L3: It explains systematic sampling, a bi-polar survey with criteria and scores, fair testing and a mean score, then a scatter graph against distance with a best-fit line.
