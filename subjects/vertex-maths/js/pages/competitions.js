@@ -111,16 +111,16 @@ function readiness(c, level, state) {
 
 /** The simulator papers for this contest, with your best score on each. */
 function mockPapers(c) {
-  const papers = PAPERS.filter(p => p.contest === c.id || (c.id === 'aime' && p.id === 'aime'));
+  const papers = PAPERS.filter(p => p.contest === c.id && !p.source?.startsWith('bank'));
   if (!papers.length) return null;
   const past = history();
   return h('section', {class: 'card card-pad ct-mocks', 'aria-labelledby': 'ct-m'},
     h('h2', {id: 'ct-m'}, 'Sit a mock paper'),
-    h('p', {class: 'muted'}, 'Timed, scored with the real rules, and new every time.'),
+    h('p', {class: 'muted'}, 'Timed, scored with the real rules, and new every time. ', h('a', {href: `#/past-papers`}, 'Official past papers'), ' · ', h('a', {href: '#/mock/history'}, 'My mock tests')),
     h('ul', {class: 'ct-next'}, papers.map(p => {
       const mine = past.filter(a => a.paperId === p.id);
       const best = mine.reduce((m, a) => Math.max(m, a.score / a.max), -1);
-      return h('li', null, h('a', {href: '#/mock'}, h('span', null, p.name, h('span', {class: 'muted small'}, ` · ${p.questions} questions, ${p.minutes} min`)),
+      return h('li', null, h('a', {href: `#/mock/for/${c.id}`}, h('span', null, p.name, h('span', {class: 'muted small'}, ` · ${plural(p.questions, p.style === 'proof' ? 'problem' : 'question')}, ${p.minutes} min`)),
         h('span', {class: 'muted small tnum'}, best >= 0 ? `best ${Math.round(best * 100)}% · ${plural(mine.length, 'try', 'tries')}` : 'not tried')));
     })));
 }

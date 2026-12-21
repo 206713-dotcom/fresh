@@ -40,7 +40,7 @@ function fillIcons(scope = document) {
 }
 
 const NAV_OF = {home: 'home', topics: 'topics', topic: 'topics', 'unit-check': 'topics', test: 'test', 'test-run': 'test', 'test-result': 'test', path: 'path', review: 'review', formulas: 'formulas', gear: 'gear', me: 'me',
-  problems: 'problems', problem: 'problems', mock: 'mock', 'mock-run': 'mock', 'mock-result': 'mock', 'mock-print': 'mock', 'mock-challenge': 'mock', drill: 'drill', cards: 'formulas', competitions: 'competitions', contest: 'competitions', imo: 'imo', lab: 'lab'};
+  problems: 'problems', problem: 'problems', mock: 'mock', 'mock-run': 'mock', 'mock-result': 'mock', 'mock-print': 'mock', 'mock-challenge': 'mock', 'mock-history': 'mock-history', 'past-papers': 'past-papers', drill: 'drill', cards: 'formulas', competitions: 'competitions', contest: 'competitions', imo: 'imo', lab: 'lab'};
 
 function markNav(name) {
   const key = NAV_OF[name] || 'home';
@@ -245,6 +245,8 @@ const LOADERS = {
   'mock-result': () => import('./pages/mock.js'),
   'mock-print': () => import('./pages/mock.js'),
   'mock-challenge': () => import('./pages/mock.js'),
+  'mock-history': () => import('./pages/mock.js'),
+  'past-papers': () => import('./pages/papers.js'),
   drill: () => import('./pages/drill.js'),
   cards: () => import('./pages/cards.js')
 };

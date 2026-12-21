@@ -476,3 +476,57 @@ html.intro body { overflow: hidden; }
   #introEq { top: 9vh; left: 16px; font-size: 14px; }
   #introHud { top: auto; bottom: 22px; left: 16px; right: auto; font-size: 10.5px; }
 }
+
+/* ---------- Mock papers: competition filter, feedback, self-marking; My mock tests; Past papers ---------- */
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+button.chip { cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.mk-fb { display: grid; gap: 10px; margin: 0; padding-left: 18px; list-style: none; }
+.mk-fb li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; line-height: 1.5; }
+.fb-ic { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--panel-2); color: var(--ink-2); }
+.fb-good .fb-ic { background: #e4f4ea; color: #13804d; }
+.fb-work .fb-ic { background: #fde8dc; color: #a8431a; }
+.mk-work { width: 100%; min-height: 180px; resize: vertical; font: 400 15px/1.5 var(--body); }
+.mk-given { margin: 10px 0; }
+.mk-given summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+.mk-given-text { margin: 8px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--panel-2); white-space: pre-wrap; font: 400 14px/1.5 var(--body); max-height: 320px; overflow: auto; }
+.mk-sol { margin-top: 12px; padding: 14px 16px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+.mk-markbox { margin-top: 12px; }
+.mk-self { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.mk-mark { min-width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font: 500 15px var(--display); cursor: pointer; }
+.mk-mark:hover { border-color: var(--accent); }
+.mk-mark[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.mk-rubric { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.mk-rubric b { display: inline-block; min-width: 2.2em; color: var(--ink); }
+.mh-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+.mh-tile { display: grid; gap: 2px; padding: 14px 16px; }
+.mh-k { color: var(--muted); font: 500 12px/1.4 var(--display); letter-spacing: .1em; text-transform: uppercase; }
+.mh-tile b { font: 300 30px/1.1 var(--display); color: var(--ink); }
+.mh-chart { position: relative; min-height: 200px; }
+.mh-chart svg { display: block; overflow: visible; }
+.mh-grid { stroke: var(--line); stroke-width: 1; }
+.mh-ax { fill: var(--muted); font: 400 12px var(--display); }
+.mh-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.mh-dot { fill: var(--accent); stroke: #fff; stroke-width: 2; }
+.mh-hit { fill: transparent; }
+.mh-chart a:focus-visible { outline: none; }
+.mh-chart a:focus-visible .mh-dot, .mh-chart a:hover .mh-dot { r: 6; }
+.mh-tip { position: absolute; transform: translate(-50%, -100%); padding: 6px 10px; border-radius: 8px; background: var(--navy); color: #fff; font: 500 12.5px/1.3 var(--display); white-space: nowrap; pointer-events: none; }
+.pp-card { margin-bottom: 16px; scroll-margin-top: 90px; }
+.pp-card > p { margin: 8px 0 12px; max-width: 70ch; }
+.pp-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.pp-top h2 { margin: 0; font-size: 24px; }
+.pp-top .muted { margin: 2px 0 0; }
+.pp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px 28px; margin-top: 18px; }
+.pp-series h3 { margin: 0 0 6px; font-size: 17px; font-weight: 500; }
+.pp-years { margin: 0; padding: 0; list-style: none; }
+.pp-year { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 2px 0; border-bottom: 1px solid var(--line); }
+.pp-links { display: flex; gap: 4px; }
+.pp-links a { display: inline-grid; place-items: center; min-width: 36px; min-height: 30px; padding: 0 8px; border-radius: 8px; font-weight: 500; }
+.pp-links a:hover { background: var(--tint); }
+.pp-older { margin-top: 8px; }
+.pp-older summary { cursor: pointer; color: var(--accent); font-weight: 500; padding: 4px 0; }
+.pp-mock { margin: 16px 0 0; }
+.pp-mock a { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+@media (max-width: 760px) { .mh-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mh-tile b { font-size: 24px; } }
+.ct-mocks .muted a, .mk-fb a, .mk-note a { text-decoration: underline; text-underline-offset: 2px; }
