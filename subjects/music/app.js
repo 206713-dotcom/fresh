@@ -215,6 +215,16 @@ function exam(){
  '<section class="panel"><h3>Practice · Hear a sequence</h3><p>Listen twice. Describe what happens to the melodic idea in the second half and how you know. This is an original exercise.</p>'+playButton('exam','Play extract')+'<p id="audio-status" aria-live="polite"></p><label for="response">Your answer</label><textarea id="response" placeholder="Describe the change and give evidence."></textarea><details><summary>Show model answer</summary><p>An ascending sequence. The second half restates the same rhythmic and melodic pattern at a higher pitch level. The first group begins on C, and the second begins a perfect fourth higher on F. The contour and rhythm match.</p></details></section>'+
  '<section class="panel"><h3>Practise with Cambridge materials</h3><p>Use the current specimen paper with its insert and audio. Mark it afterwards and record whether each lost mark came from an unfamiliar term, a missed listening cue or a vague description.</p>'+sourceLinks(['papers','specimen','cam','update'])+'</section></article>';
 }
+// The Listening workshop (#aural) is loaded only when it is opened: aural.js and aural.css
+let auralLoading=null;
+function auralShell(){return '<div id="au-root" class="inner sr-page"><p class="small muted">Loading the Listening workshop…</p></div>';}
+function auralSetup(part){
+ auralLoading||=new Promise((ok,no)=>{
+  const l=document.createElement('link');l.rel='stylesheet';l.href='aural.css?v=1';document.head.append(l);
+  const s=document.createElement('script');s.src='aural.js?v=1';s.onload=ok;s.onerror=()=>{auralLoading=null;no();};document.head.append(s);
+ });
+ auralLoading.then(()=>{const r=document.querySelector('#au-root');if(r)AURAL.mount(r,part);}).catch(()=>{const r=document.querySelector('#au-root');if(r)r.innerHTML='<p>The Listening workshop could not load. Check your connection, then <a href="#aural">try again</a>.</p>';});
+}
 function render(){
  const full=location.hash.slice(1);
  if(full==='main'){main.focus();return;}
@@ -226,7 +236,7 @@ function render(){
  simCleanup();
  const l=lessons.find(item=>item.id===id);
  const studioRoutes={
-  'explore':[explorationHome],review:[reviewPage,setupReview],eras:[periodPage,setupPeriods],mock:[mockPage,setupMock],listening:[listeningPage,setupListening],instruments:[instrumentPage,setupInstruments],ensembles:[ensemblePage,setupEnsembles],
+  'explore':[explorationHome],review:[reviewPage,setupReview],eras:[periodPage,setupPeriods],mock:[mockPage,setupMock],listening:[listeningPage,setupListening],aural:[auralShell,()=>auralSetup(part)],instruments:[instrumentPage,setupInstruments],ensembles:[ensemblePage,setupEnsembles],
   challenges:[challengePage,setupChallenges],examcoach:[examCoachPage,setupExamCoach],repertoire:[repertoirePage,setupRepertoire],
   ear:[earPage,setupEar],desk:[deskPage,setupDesk],timeline:[timelinePage,setupTimeline],world:[worldPage],glossary:[glossaryPage,setupGlossary],
   notation:[notationPage,setupNotation],quiz:[()=>quizPage(part),()=>setupQuiz(part)],forms:[formsPage,setupForms],composing:[composingPage],performing:[performingPage],technique:[techniquePage],sims:[simsPage],

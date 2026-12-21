@@ -67,7 +67,7 @@ function earPage(){
  '<div class="sr-gym-grid"><nav class="sr-drills" aria-label="Drills">'+Object.entries(DRILLS).map(([k,d])=>'<button type="button" data-drill="'+k+'" aria-pressed="'+(k===ear.drill)+'"><strong>'+d.name+'</strong><span>'+d.sub+'</span>'+(best[k]?'<em>Best streak '+best[k]+'</em>':'')+'</button>').join('')+'</nav>'+
  '<section class="sr-stage" aria-live="polite"><div class="sr-stage-top"><h2 id="ear-prompt"></h2><div id="ear-level"></div></div><button type="button" class="sr-play" id="ear-play" aria-label="Play the example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><p class="small muted" id="ear-hint">Press play. You can play it as many times as you like.</p>'+
  '<div class="sr-opts" id="ear-opts"></div><div id="ear-feedback"></div><div class="row sr-stage-foot"><span id="ear-score" class="small"></span><button type="button" class="secondary" id="ear-next">Next question</button></div></section></div>'+
- '<p class="small muted">Wrong answers go to your <a href="#review">Question Bank</a>, so you can review them later.</p></article>';
+ '<p class="small muted">Wrong answers go to your <a href="#review">Question Bank</a>, so you can review them later.</p><p class="small sr-gym-more">Ready for whole pieces? The <a href="#aural">Listening workshop</a> asks Paper 1’s question types: complete the rhythm, fill in notes, spot the bar, name the cadence, key and device.</p></article>';
 }
 function setupEar(){
  const $=s=>document.querySelector(s);
