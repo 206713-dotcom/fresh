@@ -104,12 +104,8 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
     const batch = element('div', '', 'history-mock-batch');
     const batchStatus = element('p');
     batchStatus.setAttribute('role', 'status');
-    const markSelected = action('Mark selected answers on this device', assessSelected);
-    markSelected.dataset.aiMark = '';
-    if (!navigator.gpu) {
-      markSelected.disabled = true;
-      batchStatus.textContent = 'Use the marking guidance on this browser. On-device marking requires WebGPU.';
-    }
+    // marking is the student's own, against each part's mark scheme: it works in every browser
+    const markSelected = action('Add up my marks for the selected questions', assessSelected);
     batch.append(markSelected, batchStatus);
     output.append(header, status, batch);
     const groups = [];

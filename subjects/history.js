@@ -236,6 +236,81 @@ function action(text, handler) {
   return button;
 }
 
+/* ---------- the lessons (history-lessons/<topic>.json, format in FORMAT.md there): the story of each section, its
+   key dates, why it matters, a model 10-mark answer with what each paragraph earns, and a common mistake; a timeline
+   of the whole topic goes under the overview. Loaded when the topic opens; the key facts stay as they were. ---------- */
+const lessonCache = {};
+function addLessons(id, notes) {
+  const got = lessonCache[id] ??= fetch('history-lessons/' + id + '.json?v=1').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  got.then((L) => {
+    if (!L || !Array.isArray(L.sections) || notes.dataset.topic !== id || notes.querySelector('.history-lesson')) return;
+    const timeline = element('section', '', 'history-timeline-block');
+    timeline.append(element('h3', 'Timeline'));
+    const key = element('ul', '', 'history-tl-key');   // which section each dot belongs to
+    L.sections.forEach((s, i) => { const li = element('li', s.title); li.dataset.part = String(i % 4); key.append(li); });
+    timeline.append(key);
+    const line = element('ol', '', 'history-tl');
+    // in date order across the sections: year, then month, then day ("30 January 1933", "1925–1926", "May–July 1933")
+    const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    const when = (t) => { const s = String(t), y = +(s.match(/\d{4}/) || [9999])[0], m = s.toLowerCase().match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/), d = s.match(/^(\d{1,2})\s/);
+      return y * 10000 + (m ? MONTHS.indexOf(m[1]) + 1 : 0) * 100 + (d ? +d[1] : 0); };
+    L.sections.flatMap((s, i) => (s.dates || []).map(([at, what], k) => ({ at, what, i, k, t: when(at) })))
+      .sort((a, b) => a.t - b.t || a.i - b.i || a.k - b.k)
+      .forEach(({ at, what, i }) => {
+        const item = element('li', '', 'history-tl-item');
+        item.dataset.part = String(i % 4);
+        item.title = L.sections[i].title;
+        item.append(element('b', at), element('span', what));
+        line.append(item);
+      });
+    timeline.append(line);
+    const firstSection = notes.querySelector('.history-note-section');
+    if (firstSection) notes.insertBefore(timeline, firstSection);
+    L.sections.forEach((s, i) => {
+      const box = notes.querySelector('.history-note-section[data-lesson="' + i + '"]');
+      if (!box) return;
+      const facts = box.querySelector('.history-key-facts');
+      const lesson = element('div', '', 'history-lesson');
+      const story = element('div', '', 'history-story');
+      for (const para of String(s.story || '').split(/\n\s*\n/)) story.append(element('p', para));
+      lesson.append(story);
+      if (Array.isArray(s.points) && s.points.length) {
+        const points = element('ul', '', 'history-points');
+        for (const { k, t } of s.points) {
+          const li = element('li');
+          li.dataset.kind = k;
+          li.append(element('b', k), element('span', t));
+          points.append(li);
+        }
+        lesson.append(element('h4', 'Why it matters'), points);
+      }
+      box.insertBefore(lesson, facts);
+      if (facts) box.insertBefore(element('h4', 'Key facts'), facts);
+      if (s.model && Array.isArray(s.model.paras)) {
+        const model = element('details', '', 'history-model');
+        model.append(element('summary', 'A model 10-mark answer, marked'));
+        model.append(element('p', s.model.q, 'history-model-q'));
+        const paras = element('ol', '', 'history-model-paras');
+        for (const { text, note } of s.model.paras) {
+          const li = element('li');
+          li.append(element('p', text), element('small', note));
+          paras.append(li);
+        }
+        model.append(paras, element('p', s.model.level, 'history-model-level'));
+        box.append(model);
+      }
+      if (s.mistake) {
+        const fix = element('div', '', 'history-fix');
+        const not = element('p', '', 'history-fix-not'), yes = element('p', '', 'history-fix-yes');
+        not.append(element('b', 'Not this'), document.createTextNode(s.mistake.not));
+        yes.append(element('b', 'Write this'), document.createTextNode(s.mistake.write));
+        fix.append(not, yes, element('small', s.mistake.why));
+        box.append(fix);
+      }
+    });
+  });
+}
+
 function reveal(label, text) {
   const details = element('details');
   details.append(element('summary', label), element('p', text));
@@ -301,11 +376,12 @@ function openTopic(id, sectionId = '') {
     notes.replaceChildren(element('p', overview), toolLinks(id, 'notes'));
     for (const [index, { title: sectionTitle, facts }] of studyTopics[id].entries()) {
       const section = element('section', '', 'history-note-section');
+      section.dataset.lesson = String(index);
       const subheading = element('h3', sectionTitle);
       subheading.id = 'history-note-section-' + (index + 1);
       subheading.tabIndex = -1;
       section.append(subheading);
-      const evidence = element('dl');
+      const evidence = element('dl', '', 'history-key-facts');
       for (const { answer, explanation } of facts) {
         evidence.append(element('dt', answer), element('dd', explanation));
       }
@@ -325,6 +401,7 @@ function openTopic(id, sectionId = '') {
       list.insertBefore(shortcut, argumentLink);
       notes.append(overview);
     }
+    addLessons(id, notes);
     if (id === 'versailles') versaillesLesson(notes);
     const source = galleryObject(id);
     if (source) {
@@ -1422,7 +1499,7 @@ function renderPractice(focus) {
   mocks.addEventListener('history-open', () => {
     if (loaded) return;
     loaded = Promise.all([
-      import('./history-mock-view.js?v=self-mark-1'),
+      import('./history-mock-view.js?v=self-mark-2'),
       import('./history-mocks.js?v=source-desk')
     ]).then(([{ renderMockExams }, { paperOneMocks, paperTwoMocks }]) => {
       const exams = [...paperOneMocks, ...paperTwoMocks, ...(state.course.route === '3' ? [] : paperFourMocks)];

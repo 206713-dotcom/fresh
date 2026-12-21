@@ -279,3 +279,6 @@ body.history-gallery {
 
 .history-gallery .history-topic-title, .history-gallery .history-topic-cue { color: var(--gallery-ink); }
 .history-gallery #history-exhibit-dialog :focus-visible { outline-color: var(--gallery-accent); }
+
+/* headings and sections the page moves focus to (tabindex -1) get no outline box: they are not controls */
+.history-gallery [tabindex="-1"]:focus { outline: none; }
