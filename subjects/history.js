@@ -310,8 +310,66 @@ function addLessons(id, notes) {
         fix.append(not, yes, element('small', s.mistake.why));
         box.append(fix);
       }
+      box.append(checkYourself(id, i, L.sections));
     });
   });
+}
+
+/* Check yourself at the end of each lesson: its five recall questions, answered one tap at a time, each with the
+   reason. They count in the MCQ totals and missed ones go into Review, as in the quiz; 4 of 5 ticks the lesson
+   (`lessonsDone`, "<topic>/<n>"), shown on the Topics page. Then the way on: the next lesson or Build an argument. */
+function checkYourself(id, index, sections) {
+  const wrap = element('section', '', 'history-check');
+  const rows = recallQuestions.filter((row) => row[0] === id && row[5] === index);
+  const key = id + '/' + index;
+  const result = element('p', '', 'history-check-result');
+  result.setAttribute('role', 'status');
+  if (rows.length) {
+    wrap.append(element('h4', 'Check yourself'), element('p', rows.length + ' quick questions on this lesson. Tap an answer.', 'history-check-lede'));
+    let answered = 0, right = 0;
+    rows.forEach(([, question, choices, correct, explanation], n) => {
+      const card = element('div', '', 'history-check-q');
+      card.append(element('p', (n + 1) + '. ' + question, 'history-check-stem'));
+      const options = element('div', '', 'history-check-options');
+      const why = element('p', '', 'history-check-why');
+      why.hidden = true;
+      choices.forEach((choice, c) => {
+        const button = element('button', choice);
+        button.type = 'button';
+        button.addEventListener('click', () => {
+          const ok = c === correct;
+          for (const other of options.children) other.disabled = true;
+          button.classList.add(ok ? 'is-right' : 'is-wrong');
+          options.children[correct].classList.add('is-right');
+          why.textContent = (ok ? 'Right. ' : 'Not quite: ' + choices[correct] + '. ') + explanation;
+          why.hidden = false;
+          const stats = state.quizStats[id] ??= { attempted: 0, correct: 0 };
+          stats.attempted++;
+          const mistake = recallKey(id, question);
+          if (ok) { stats.correct++; right++; delete state.quizMistakes[mistake]; }
+          else state.quizMistakes[mistake] = { id, question, chosen: choice };
+          if (++answered === rows.length) {
+            const passed = right >= Math.min(4, rows.length);
+            if (passed) (state.lessonsDone ??= {})[key] = true;
+            result.textContent = right + ' of ' + rows.length + (passed ? ' right. Lesson done.' : ' right. Read the lesson again, then try the MCQs for this topic.');
+            result.classList.toggle('is-done', passed);
+          }
+          save();
+          renderReview();
+        });
+        options.append(button);
+      });
+      card.append(options, why);
+      wrap.append(card);
+    });
+    if (state.lessonsDone?.[key]) { result.textContent = 'Done before. Try them again any time.'; result.classList.add('is-done'); }
+    wrap.append(result);
+  }
+  const next = index + 1 < sections.length
+    ? link('Next: ' + (index + 2) + '. ' + sections[index + 1].title + ' →', '#history-topic-' + id + '/section-' + (index + 2), 'history-next')
+    : link('Next: Build an argument →', '#history-topic-' + id + '/argument', 'history-next');
+  wrap.append(next);
+  return wrap;
 }
 
 function reveal(label, text) {
@@ -694,7 +752,8 @@ function topicCard(id, title) {
   const head = element('div', '', 'history-topic-head');
   const titleLink = link(title, '#history-topic-' + id, 'history-topic-title');
   const lessons = studyTopics[id] || [];
-  head.append(titleLink, element('span', state.completed[id] ? 'Studied' : lessons.length + ' lessons', 'history-topic-count'));
+  const done = lessons.filter((_, index) => state.lessonsDone?.[id + '/' + index]).length;
+  head.append(titleLink, element('span', state.completed[id] ? 'Studied' : done ? done + ' of ' + lessons.length + ' lessons done' : lessons.length + ' lessons', 'history-topic-count'));
   body.append(head);
   if (preview) body.append(element('p', preview, 'history-topic-preview'));
   const list = element('ol', '', 'history-topic-lessons');
@@ -702,6 +761,7 @@ function topicCard(id, title) {
     const li = element('li');
     const a = link('', '#history-topic-' + id + '/section-' + (index + 1));
     a.append(element('span', '', 'history-topic-dot'), element('b', number + '.' + (index + 1)), element('span', section.title));
+    if (state.lessonsDone?.[id + '/' + index]) li.classList.add('is-done');
     li.append(a);
     list.append(li);
   });
@@ -759,9 +819,11 @@ function renderTopics() {
   const studied = allTopics.filter(([id]) => state.completed[id]).length;
   const bar = byId('history-topics-bar');
   if (bar) {
-    byId('history-topics-done').textContent = studied + ' of ' + allTopics.length + ' topics studied';
-    bar.style.width = (100 * studied / allTopics.length) + '%';
-    byId('history-topics-sum').textContent = allTopics.length + ' topics · ' + allTopics.reduce((n, [id]) => n + (studyTopics[id] || []).length, 0) + ' lessons';
+    const lessonCount = allTopics.reduce((n, [id]) => n + (studyTopics[id] || []).length, 0);
+    const lessonsDone = Object.keys(state.lessonsDone || {}).length;
+    byId('history-topics-done').textContent = lessonsDone + ' of ' + lessonCount + ' lessons done';
+    bar.style.width = (100 * lessonsDone / lessonCount) + '%';
+    byId('history-topics-sum').textContent = studied + ' of ' + allTopics.length + ' topics marked studied';
   }
   if (!count) output.append(element('p', 'No matching topics. Try another search or choose a different topic group.'));
 }
