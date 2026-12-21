@@ -8,13 +8,21 @@
    - a letter the point names (student R, vessel C) must be in the answer;
    - in a calculation, the right answer earns the working marks too, as Cambridge mark schemes allow;
    - "max 3" and "any two from" lines are notes, not points.
-   Longer answers (4 marks and more) are still marked by the student against the mark scheme.
-   keyMark(q, answer) -> { score, max, hits: [per rubric line], denied: [per rubric line], flag, reason } */
+   Longer answers (4 marks and more) are marked the same way, point by point up to the part's marks ("max 4"), and more
+   carefully, since a long answer holds many key words:
+   - a point has to be made within one or two sentences next to each other, not from words scattered over the answer;
+   - where points differ only in a word or two (right atrium / left atrium, oxygen in / carbon dioxide out, sensory /
+     motor neurone), that word has to be there: the other point's sentence does not earn this one;
+   A question marked by levels (`levels` on the part, format in site/sub/FORMAT.md) is not given a mark: its points are
+   its indicative content, and levelGuide() suggests a level and a mark from the points found, as a guide the student
+   confirms.
+   keyMark(q, answer) -> { score, max, hits: [per rubric line], denied: [per rubric line], flag, reason, level } */
 const LM = () => globalThis.LocalMarker || null;
 export const SHORT_MAX = 3;
 const NOTE = /^\s*(?:max(?:imum)?\.?\s*\d+|any\s+(?:one|two|three|four|five|\d)\b[^;]*?(?:from|of)?\s*:?)\s*;?\s*$/i;
 export const isNote = p => NOTE.test(String(p == null ? '' : p));
-export const canCheck = q => !!LM() && !!q && q.type === 'written' && q.max <= SHORT_MAX && (q.rubric || []).some(p => !isNote(p));
+export const canCheck = q => !!LM() && !!q && q.type === 'written' && (q.rubric || []).some(p => !isNote(p));
+export const isLong = q => !!q && q.max > SHORT_MAX;
 
 // word families the shared marker does not join, and a few fixed phrasings, as one spelling for answer and point alike
 const FAM = [
@@ -93,6 +101,60 @@ const result = p => /\d/.test(p) && !working(p);
 // "A has the largest clear zone": a lone letter as the answer, not "A bacterium …"
 const letterIn = (l, raw) => new RegExp('(?:^|[^A-Za-z])' + l + '(?:$|[^A-Za-z])').test(raw) && (l !== 'A' || /(?:^|[^A-Za-z])A(?:$|[^A-Za-z\s]|\s+(?:is|has|was|had|because|shows|would|will|does|did|grew|gives|as)\b|\s*$)/.test(raw));
 
+/* ---------- long answers ---------- */
+// the sentences of an answer, each alone and with the one after it ("It", "This" … start no new sentence of their own)
+function windows(raw) {
+  const ss = [];
+  for (const x of String(raw).replace(/\be\.\s?g\.?/gi, 'eg').replace(/\bi\.\s?e\.?/gi, 'ie').split(/(?<=[.!?;])\s+|\n+/)) {
+    if (!x.trim()) continue;
+    if (ss.length && /^\s*(?:it|they|this|these|that|those|so|therefore|which|and|also|because|thus|hence|as a result)\b/i.test(x)) ss[ss.length - 1] += ' ' + x; else ss.push(x);
+  }
+  const out = ss.map(text => ({ text, pair: false })); for (let i = 0; i + 1 < ss.length; i++) out.push({ text: ss[i] + ' ' + ss[i + 1], pair: true });
+  return out;
+}
+// the key words a text uses, spelled as the shared marker spells a point's (a formula beside its name). A point's words
+// in brackets are optional, so they are left out; an answer's all count
+const formula = s => s.replace(/\bco[2₂]\b/gi, 'CO2 carbon dioxide').replace(/\bcarbon dioxide\b/gi, 'carbon dioxide CO2');
+function keysOf(text, point) {
+  const L = LM(), out = new Set(), t = formula(bio(text));
+  for (const a of L.derive(point ? t : t.replace(/[/()[\]:]/g, ' '))) for (const g of a.groups || []) for (const k of g.any || []) out.add(k);
+  return out;
+}
+// "Continuous: caused by genes": the shared marker drops a label before a colon; here it has to be said too (not
+// "Advantage:", "one use from:" and the like, which only say what kind of point it is)
+const LEAD = /^\s*([A-Za-z][\w -]{0,30}?)\s*:\s+\S/;
+const META = /^(?:dis)?advantages?$|^(?:one|any|max|control|example|reason|explanation|similarity|difference|feature|method|use|result|conclusion)\b/i;
+/* Which ways of a long answer's points are really made. A way counts where one sentence, or two side by side, earns it
+   (a short way of one or two key words, in one sentence) and also has:
+   - a key word of its own if it has any (one no other point uses), and its label's words ("Continuous:");
+   - where another point is earned in the same sentences, a key word that tells this one from it ("left" for left
+     atrium beside right atrium; "carbon dioxide" for CO₂ out beside O₂ in; "sensory" beside motor neurone). */
+function longOk(lines, ok, w, raw) {
+  const L = LM(), K = lines.map(l => l.map(x => keysOf(x, true))), lineKeys = K.map(ks => new Set(ks.flatMap(set => [...set])));
+  const at = []; lines.forEach((l, k) => l.forEach((x, i) => at.push([k, i, x])));
+  const ws = windows(raw).map(v => ({ ...v, r: L.instant(w, 'It is ' + bio(v.text), {}), keys: keysOf(v.text) }));
+  ws.forEach(v => { v.lines = new Set(at.filter((y, j) => v.r.hits[j]).map(y => y[0])); });
+  return ok.map((yes, j) => {
+    const [k, i, x] = at[j]; if (!yes || /^\s*\(?[A-Z]\)?\s*$/.test(x)) return yes;
+    const mine = K[k][i], own = [...mine].filter(y => lineKeys.every((s, m) => m === k || !s.has(y)));
+    const m = LEAD.exec(x), lead = m && !META.test(m[1]) ? [...keysOf(m[1])] : [];
+    return ws.some(v => v.r.hits[j] && (!v.pair || mine.size > 2) && (!own.length || own.some(y => v.keys.has(y))) && lead.every(y => v.keys.has(y))
+      && [...v.lines].every(n => { if (n === k) return true; const diff = [...mine].filter(y => !lineKeys[n].has(y)); return !diff.length || diff.some(y => v.keys.has(y)); }));
+  });
+}
+/* A question marked by levels: levels [{ level, marks: [lo, hi], text }] from the top down, its rubric the indicative
+   content. The level suggested follows the share of the indicative points found; it is a guide, never the mark. */
+export function levelGuide(q, found) {
+  const lv = (q.levels || []).slice().sort((a, b) => b.level - a.level), pts = (q.rubric || []).filter(p => !isNote(p)).length;
+  if (!lv.length || !pts) return null;
+  const share = found / Math.max(1, Math.min(pts, q.max)), top = lv[0].level;
+  const want = found === 0 ? 0 : Math.max(1, Math.min(top, Math.ceil(share * top - 1e-9)));
+  const L = lv.find(x => x.level === want);
+  if (!L) return { level: 0, mark: 0, lo: 0, hi: 0, text: 'No creditable content.' };
+  const [lo, hi] = L.marks, inBand = Math.min(1, Math.max(0, share * top - (want - 1)));
+  return { level: want, mark: Math.round(lo + (hi - lo) * inBand), lo, hi, text: L.text || '' };
+}
+
 export function keyMark(q, answer) {
   const L = LM(), rub = q.rubric || [], max = q.max || 0;
   const none = (flag, reason) => ({ score: 0, max, hits: rub.map(() => false), denied: rub.map(() => false), flag, reason });
@@ -127,6 +189,10 @@ export function keyMark(q, answer) {
     const yes = L.instant(w, 'It is ' + bio(affirmed(raw)), {});
     flat.forEach((x, j) => { if (ok[j] && !NEG.test(x) && !yes.hits[j]) { ok[j] = false; neg[j] = true; } });
   }
+  // a long answer: each point made within a sentence or two, with the words that tell it from the others
+  if (max > SHORT_MAX && lines.length > 1) {
+    longOk(lines, ok, w, raw).forEach((y, j) => { ok[j] = y; });
+  }
   const hits = lines.map((l, k) => owner.some((o, j) => o === k && ok[j]));
   const denied = lines.map((l, k) => !hits[k] && owner.some((o, j) => o === k && neg[j]));
   // labelled parts, label by label: "A left ventricle", "B septum"
@@ -141,5 +207,6 @@ export function keyMark(q, answer) {
   }
   // a calculation with the right answer earns its working marks
   if (firsts.some((p, k) => result(p) && hits[k])) firsts.forEach((p, k) => { if (working(p)) hits[k] = true; });
-  return { score: Math.min(max, hits.filter(Boolean).length), max, hits: pack(hits), denied: pack(denied), flag: r.flag || '', reason: r.flag ? r.reason : '' };
+  const score = Math.min(max, hits.filter(Boolean).length);
+  return { score, max, hits: pack(hits), denied: pack(denied), flag: r.flag || '', reason: r.flag ? r.reason : '', level: q.levels ? levelGuide(q, score) : null };
 }

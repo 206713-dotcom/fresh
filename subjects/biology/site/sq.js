@@ -60,7 +60,7 @@ export function sqParts(q, lessonId) {
   return (q.parts || []).map(p => {
     const base = { id: `${q.id}-${slug(p.label)}`, sq: q.id, label: p.label, topicId: tid, lessonId, tier: q.tier, stem: p.stem, max: p.max, explanation: p.explanation || '', fig: p.fig || '', lead: p.lead || '' };
     if (p.type === 'mcq') return { ...base, type: 'mcq', options: p.options.map((t, i) => ({ id: String(i), text: t })), correct: String(p.correct) };
-    return { ...base, type: 'written', rubric: p.rubric || [] };
+    return { ...base, type: 'written', rubric: p.rubric || [], ...(p.levels ? { levels: p.levels } : {}) };   // a part marked by levels keeps them
   });
 }
 export const sqMarks = q => (q.parts || []).reduce((a, p) => a + (p.max || 0), 0);

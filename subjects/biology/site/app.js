@@ -6,8 +6,8 @@ import { topics, lessons, questions, cards as bioCards, glossary, papers } from 
 import { defaults, valid, KEY, mistakes as logMistakes } from '../src/state.js';
 import { renderLessonVisual } from '../src/curriculum/lesson-visuals.js';
 import { ART_MAP, ART_REPLACES } from './art/map.js?v=1';
-import { keyMark, canCheck, isNote } from './bmark.js?v=1';   // short written answers marked at once by their mark-scheme points
-import { notesSections, sqParts, sqHtml, sqMarks, fillArt, inline, figHtml } from './sq.js?v=1';   // subtopic lessons and exam-style questions (site/sub/)   // the drawn diagrams each lesson has (site/art/; the drawings load when a lesson opens)
+import { keyMark, canCheck, isNote, isLong } from './bmark.js?v=2';   // written answers marked at once by their mark-scheme points
+import { notesSections, sqParts, sqHtml, sqMarks, fillArt, inline, figHtml } from './sq.js?v=2';   // subtopic lessons and exam-style questions (site/sub/)   // the drawn diagrams each lesson has (site/art/; the drawings load when a lesson opens)
 
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -275,20 +275,31 @@ function schemeHtml(q, hits, r) {
     : keys ? (hits.filter(Boolean).length >= q.max ? 'Every mark is there. ' : missing.length ? `Still to make${pts.length > q.max ? ' (any of them)' : ''}: ${missing.slice(0, 3).map(p => `<q>${esc(pointText(p))}</q>`).join(', ')}. ` : '') + 'Your answer was checked for each point’s key words. If you made a point in other words, tick it and save.'
     : r && r.via === 'rules' ? esc(r.reason) : (r && r.reason ? 'The AI marker could not finish, so mark this one yourself. ' : '') + `Tick each point your answer makes, then save.${pts.length > q.max ? ` The most you can get is ${plural(q.max, 'mark')}.` : ''}`;
   const tag = i => !keys || isNote(q.rubric[i]) ? '' : hits[i] ? '<em class="rub-tag ok">Found</em>' : r.denied && r.denied[i] ? '<em class="rub-tag no">You said not</em>' : '<em class="rub-tag no">Missing</em>';
-  return `<div class="wr"><div class="wr-sec"><h5>${title}</h5><p class="hm-note" style="margin:0 0 8px">${say}</p><ul class="rub">${(q.rubric || []).map((p, i) => isNote(p) ? `<li class="rub-note">${esc(pointText(p))}</li>` : `<li><label><input type="checkbox" data-rp="${i}"${hits[i] ? ' checked' : ''}><span>${esc(pointText(p))} ${tag(i)}</span></label></li>`).join('')}</ul></div><div class="wq-row"><button type="button" class="btn small" data-bsave>Save my mark</button><span class="rub-score"></span></div>${q.explanation ? `<details class="wr-model"><summary>Why</summary><p>${esc(q.explanation)}</p></details>` : ''}</div>`;
+  return `<div class="wr"><div class="wr-sec"><h5>${q.levels ? (keys ? `Checked: ${plural(hits.filter(Boolean).length, 'point')} of the indicative content` : 'Compare your answer with the indicative content') : title}</h5><p class="hm-note" style="margin:0 0 8px">${q.levels ? 'This question is marked by levels: the points below are what a good answer may include. Tick the ones you made.' : say}</p><ul class="rub">${(q.rubric || []).map((p, i) => isNote(p) ? `<li class="rub-note">${esc(pointText(p))}</li>` : `<li><label><input type="checkbox" data-rp="${i}"${hits[i] ? ' checked' : ''}><span>${esc(pointText(p))} ${tag(i)}</span></label></li>`).join('')}</ul></div>${q.levels ? levelsHtml(q, keys ? r.level : null) : ''}<div class="wq-row"><button type="button" class="btn small" data-bsave>Save my mark</button><span class="rub-score"></span></div>${q.explanation ? `<details class="wr-model"><summary>Why</summary><p>${esc(q.explanation)}</p></details>` : ''}</div>`;
+}
+/* A question marked by levels: the level descriptions, the level the points found suggest (a guide, never the mark),
+   and the student's own choice of mark, which is what is saved. */
+function levelsHtml(q, g) {
+  const lv = q.levels.slice().sort((a, b) => b.level - a.level), pick = g ? g.mark : null;
+  const opts = [...Array(q.max + 1).keys()].reverse().map(m => { const L = lv.find(x => m >= x.marks[0] && m <= x.marks[1]); return `<option value="${m}"${m === pick ? ' selected' : ''}>${plural(m, 'mark')}${L ? ` · Level ${L.level}` : ''}</option>`; }).join('');
+  return `<div class="wr-sec wr-levels"><h5>Levels</h5><ul class="rub">${lv.map(x => `<li class="rub-note"><b>Level ${x.level} (${x.marks[0]}–${x.marks[1]} marks)</b> ${esc(x.text || '')}</li>`).join('')}<li class="rub-note"><b>0 marks</b> No creditable content.</li></ul>
+    <p class="hm-note" style="margin:8px 0">${g ? `A guide from the points found: <b>${g.level ? `Level ${g.level} (${g.lo}–${g.hi} marks)` : 'no level yet'}</b>, about ${plural(g.mark, 'mark')}. It is not your mark: read the levels, then choose it yourself.` : 'Read the levels, then choose your mark.'}</p>
+    <label class="wr-lvpick">Your mark <select class="pr-select" data-lvmark>${pick == null ? '<option value="" selected>Choose…</option>' : ''}${opts}</select></label></div>`;
 }
 // draw the mark scheme under a card's answer, for the student to compare and tick
 function selfMark(card, q, r) { $('.wq-result', card).innerHTML = schemeHtml(q, [], r); tally(card, q); }
-// a short answer (up to 3 marks), marked at once by its points' key words (site/bmark.js) and saved; the ticks can be changed
-// An answer that breaks a fair-play rule (blank, copied, off the topic) is sent back to be written again; in a mock it scores 0.
+// a written answer, marked at once by its points' key words (site/bmark.js) and saved; the ticks can be changed. A long
+// answer is marked the same way up to its marks; one marked by levels gets a suggested level, and the student chooses
+// and saves the mark. An answer that breaks a fair-play rule (blank, copied, off the topic) is sent back to be written
+// again; in a mock it scores 0.
 function keyCheck(card, q, mock) {
   const ta = $('textarea', card), st = $('.wq-status', card), r = keyMark(q, ta.value.trim());
   if (r.flag === 'none') { selfMark(card, q); return; }
   const zero = ['blank', 'short', 'copy', 'offtopic'].includes(r.flag);
   if (zero && !mock) { $('.wq-result', card).innerHTML = ''; st.textContent = r.reason; ta.focus(); return; }
   st.textContent = zero ? r.reason : '';
-  $('.wq-result', card).innerHTML = schemeHtml(q, r.hits, { via: 'keys', denied: r.denied }); tally(card, q);
-  $('[data-bsave]', card).click();
+  $('.wq-result', card).innerHTML = schemeHtml(q, r.hits, { via: 'keys', denied: r.denied, level: r.level }); tally(card, q);
+  if (!q.levels) $('[data-bsave]', card).click();
 }
 // mark a card's answer with the AI and save the mark; if the AI cannot, the student marks it. An answer that breaks a
 // fair-play rule (off the topic, the question copied) is sent back to be written again; in a mock it scores 0.
@@ -301,7 +312,7 @@ async function autoMark(card, q, mock) {
   if (r.via === 'keywords') { if (card.isConnected) { if (canCheck(q)) keyCheck(card, q, mock); else selfMark(card, q, r); } return; }
   if (r.via === 'rules' && !mock) { st.textContent = r.reason; return; }
   $('.wq-result', card).innerHTML = schemeHtml(q, r.points.map(p => p.hit), r); tally(card, q);
-  $('[data-bsave]', card).click();   // saved at once; a changed tick can be saved again
+  if (!q.levels) $('[data-bsave]', card).click();   // saved at once; a changed tick can be saved again (a mark by levels the student chooses)
 }
 function qHtml(q, n) {
   const prev = PR()[q.id], T = TOPIC[q.topicId];
@@ -309,7 +320,7 @@ function qHtml(q, n) {
   if (q.type === 'mcq') return `<div class="q bq" data-bq="${esc(q.id)}">${head}<div class="opts">${q.options.map(o => `<button type="button" data-bo="${esc(o.id)}">${esc(o.text)}</button>`).join('')}</div><div class="fb" hidden></div></div>`;
   if (q.type === 'numeric') return `<div class="q bq" data-bq="${esc(q.id)}">${head}<div class="wq-row"><input type="number" step="any" class="pr-select" aria-label="Your answer" data-bn><button type="button" class="btn small" data-bcheck>Check</button></div><div class="fb" hidden></div></div>`;
   markerGate();
-  return `<div class="q bq wq panel" data-bq="${esc(q.id)}"${canCheck(q) ? ' data-short' : ''}>${head}<textarea rows="${q.max >= 4 ? 6 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer || '' : '')}</textarea><div class="wq-row">${canCheck(q) ? '<button type="button" class="btn small" data-bkey>Check my answer</button>' : '<button type="button" class="btn small" data-bself>Mark it myself</button>'}<button type="button" class="btn small ghost" data-bmark>Mark with AI</button><span class="wq-status" aria-live="polite"></span></div><div class="wq-result"></div></div>`;
+  return `<div class="q bq wq panel" data-bq="${esc(q.id)}"${canCheck(q) && !isLong(q) ? ' data-short' : ''}>${head}<textarea rows="${q.max >= 4 ? 6 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer || '' : '')}</textarea><div class="wq-row">${canCheck(q) ? '<button type="button" class="btn small" data-bkey>Check my answer</button>' : '<button type="button" class="btn small" data-bself>Mark it myself</button>'}<button type="button" class="btn small ghost" data-bmark>Mark with AI</button><span class="wq-status" aria-live="polite"></span></div><div class="wq-result"></div></div>`;
 }
 function record(q, score, answer) {
   const all = PR(); all[q.id] = { score, max: q.max, answer: answer || '', at: Date.now() }; store.set('bio.practice', all);
@@ -331,11 +342,15 @@ function wirePractice(root, find) {
       if (keyed || (!self && !markerOn() && canCheck(q))) keyCheck(card, q); else if (!self && markerOn()) autoMark(card, q); else selfMark(card, q);
       return;
     }
-    if (e.target.closest('[data-bsave]')) { const sc = tally(card, q); record(q, sc, $('textarea', card).value.trim()); const b = $('[data-bsave]', card); b.textContent = 'Saved ✓'; b.disabled = true; }
+    if (e.target.closest('[data-bsave]')) { const lvm = $('[data-lvmark]', card); if (lvm && lvm.value === '') { lvm.focus(); return; } const sc = tally(card, q); record(q, sc, $('textarea', card).value.trim()); const b = $('[data-bsave]', card); b.textContent = 'Saved ✓'; b.disabled = true; }
   });
-  root.addEventListener('change', e => { const card = e.target.closest('[data-bq]'); if (card && e.target.matches('[data-rp]')) { tally(card, find(card.dataset.bq)); const b = $('[data-bsave]', card); if (b) { b.disabled = false; b.textContent = 'Save my mark'; } } });
+  root.addEventListener('change', e => { const card = e.target.closest('[data-bq]'); if (card && e.target.matches('[data-rp], [data-lvmark]')) { tally(card, find(card.dataset.bq)); const b = $('[data-bsave]', card); if (b) { b.disabled = false; b.textContent = 'Save my mark'; } } });
 }
-function tally(card, q) { const n = Math.min(q.max, $$('[data-rp]:checked', card).length), el = $('.rub-score', card); if (el) el.innerHTML = `<b>${n} / ${q.max}</b> marks`; return n; }
+// the mark: the ticked points up to the part's marks, or for a question marked by levels the mark the student chose
+function tally(card, q) {
+  const lv = $('[data-lvmark]', card), n = lv ? (lv.value === '' ? null : Math.min(q.max, +lv.value)) : Math.min(q.max, $$('[data-rp]:checked', card).length), el = $('.rub-score', card);
+  if (el) el.innerHTML = n == null ? 'Choose your mark' : `<b>${n} / ${q.max}</b> marks`; return n == null ? 0 : n;
+}
 
 /* ---------- start screen ---------- */
 let lv = null, lvTimer = 0, lvHold = 0;
@@ -457,7 +472,7 @@ function vFilms() {
   const lessonFilms = t => { const seen = new Set(); return lessonsOf(t).flatMap(l => filmsOfLesson(l).map((f, k) => ({ l, f, k }))).filter(x => !seen.has(x.f.title) && seen.add(x.f.title)); };
   const ts = topics.filter(t => filmOf(t) || subFilms(t).length || lessonFilms(t).length), nSub = ts.reduce((a, t) => a + subFilms(t).length, 0), subTs = ts.filter(t => subFilms(t).length).map(t => t.n);
   const tList = ns => ns.length > 1 ? `Topics ${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}` : `Topic ${ns[0]}`;
-  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Films']])}<header class="page-head"><h1>Films</h1><p>${(() => { const n = ts.reduce((a, t) => a + (filmOf(t) ? 1 : 0) + lessonFilms(t).length, 0); return n ? `${plural(n, 'short narrated film')} across the 21 syllabus topics${nSub ? `, and ${plural(nSub, 'subtopic video')}, each on one syllabus subtopic (so far for ${tList(subTs)}; the other topics' subtopic videos are still being made)` : ''}. Only one plays at a time, the captions are real text and the full script is underneath.` : 'The films are on their way.'; })()}</p></header>${ts.length > 3 ? `<div class="filterbar film-jump"><select class="pr-select" id="filmJump" aria-label="Jump to a topic's films"><option value="">Jump to a topic…</option>${ts.map(t => `<option value="${t.id}">Topic ${t.n} · ${esc(t.name)}</option>`).join('')}</select></div>` : ''}${ts.map(t => `<section class="film-topic" id="films-${t.id}"><h2><a href="#${t.id}">Topic ${t.n} · ${esc(t.name)}</a></h2>${subFilms(t).length ? `<h3 class="film-sub-h">Subtopic videos</h3><div class="films-grid film-subs">${subFilms(t).map((f, k) => `<div><div data-sfilm="${t.id}|${k}"></div><p class="hm-note" style="margin-top:8px">${f.lessonId && BY[f.lessonId] ? `<a href="#${f.lessonId}">Lesson: ${esc(BY[f.lessonId].title)}</a>` : ''}</p></div>`).join('')}</div><h3 class="film-sub-h">More films</h3>` : ''}<div class="films-grid">${filmOf(t) ? `<div><div data-tfilm="${t.id}"></div><p class="hm-note" style="margin-top:8px">The whole topic</p></div>` : ''}${lessonFilms(t).map(({ l, k }) => `<div><div data-lfilm="${l.id}|${k}"></div><p class="hm-note" style="margin-top:8px"><a href="#${l.id}">${num(l)} ${esc(l.title)}</a></p></div>`).join('')}</div></section>`).join('')}</div>`;
+  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Films']])}<header class="page-head"><h1>Films</h1><p>${(() => { const n = ts.reduce((a, t) => a + (filmOf(t) ? 1 : 0) + lessonFilms(t).length, 0); return n ? `${plural(n, 'short narrated film')} across the 21 syllabus topics${nSub ? `, and ${plural(nSub, 'subtopic video')}, ${subTs.length >= topics.length ? 'one for every syllabus subtopic' : `each on one syllabus subtopic (so far for ${tList(subTs)}; the other topics' subtopic videos are still being made)`}` : ''}. They are read aloud by your device's own voice (none is recorded yet), and the captions are real text with the full script underneath, so every film works without sound. Only one plays at a time.` : 'The films are on their way.'; })()}</p></header>${ts.length > 3 ? `<div class="filterbar film-jump"><select class="pr-select" id="filmJump" aria-label="Jump to a topic's films"><option value="">Jump to a topic…</option>${ts.map(t => `<option value="${t.id}">Topic ${t.n} · ${esc(t.name)}</option>`).join('')}</select></div>` : ''}${ts.map(t => `<section class="film-topic" id="films-${t.id}"><h2><a href="#${t.id}">Topic ${t.n} · ${esc(t.name)}</a></h2>${subFilms(t).length ? `<h3 class="film-sub-h">Subtopic videos</h3><div class="films-grid film-subs">${subFilms(t).map((f, k) => `<div><div data-sfilm="${t.id}|${k}"></div><p class="hm-note" style="margin-top:8px">${f.lessonId && BY[f.lessonId] ? `<a href="#${f.lessonId}">Lesson: ${esc(BY[f.lessonId].title)}</a>` : ''}</p></div>`).join('')}</div><h3 class="film-sub-h">More films</h3>` : ''}<div class="films-grid">${filmOf(t) ? `<div><div data-tfilm="${t.id}"></div><p class="hm-note" style="margin-top:8px">The whole topic</p></div>` : ''}${lessonFilms(t).map(({ l, k }) => `<div><div data-lfilm="${l.id}|${k}"></div><p class="hm-note" style="margin-top:8px"><a href="#${l.id}">${num(l)} ${esc(l.title)}</a></p></div>`).join('')}</div></section>`).join('')}</div>`;
   const mountOne = el => { if (el.dataset.on) return; el.dataset.on = '1';
     if (el.dataset.tfilm) { const t = TOPIC[el.dataset.tfilm], f = filmOf(t), v = BioFilms.VOICED[t.id]; cleanups.push(BioFilms.mount(el, f, v ? { voice: v, base: `audio/${t.id}/` } : {})); }
     else if (el.dataset.lfilm) { const [lid, k] = el.dataset.lfilm.split('|'); cleanups.push(BioFilms.mount(el, filmsOfLesson(BY[lid])[+k])); }
@@ -872,9 +887,9 @@ function stagePick() {
 }
 // the three lots of start-up data and the tools module are fetched together, not one lot after another
 const bootExtra = Promise.all(topics.map(t => fetch(`site/extra/${t.id}.json?v=2`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA[t.id] = d; }).catch(() => { })));
-const bootTools = import('./tools.js?v=9'); bootTools.catch(() => { });
+const bootTools = import('./tools.js?v=10'); bootTools.catch(() => { });
 await Promise.all([bootExtra, fetch('site/extra/syllabus.json?v=2').then(r => r.ok ? r.json() : null).then(d => { if (d) { SYLLABUS = d.objectives || []; SUBTOPICS = d.subtopics || null; } }).catch(() => { }),
-  fetch('site/films2/index.json?v=1').then(r => r.ok ? r.json() : { topics: [] }).then(ix => Promise.all((ix.topics || []).map(id => fetch(`site/films2/${id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === id) FILMS2[id] = d; }).catch(() => { })))).catch(() => { }),
+  fetch('site/films2/index.json?v=2').then(r => r.ok ? r.json() : { topics: [] }).then(ix => Promise.all((ix.topics || []).map(id => fetch(`site/films2/${id}.json?v=2`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === id) FILMS2[id] = d; }).catch(() => { })))).catch(() => { }),
   fetch(`site/sub/index.json?v=${SUB_V}`).then(r => r.ok ? r.json() : null).then(d => { SUBIX0 = d; }).catch(() => { }),
   ...topics.map(t => fetch(`site/extra2/${t.id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA2[t.id] = d; }).catch(() => { }))]);
 mergeExtra(); mergeSubs(SUBIX0);
