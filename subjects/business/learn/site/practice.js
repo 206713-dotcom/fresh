@@ -990,14 +990,12 @@
       } catch (e) { }
       bank.section = initialSection(cfg, idx, at);
       const first = loadChunk(cfg, bank.section);
-      /* A text search needs every chunk. A unit filter only needs the chunks
-         that actually hold that unit's cases — which is more than the first
-         one: Paper 1's 1,000 Section 1 cases are spread across ~20 chunks. */
+      /* A text search needs every chunk. Browsing by number does not: caseAt()
+         fetches just the chunk that holds the case on screen (about 100 KB), so
+         opening a section no longer downloads all ~60 chunks (27 MB) that its
+         cases are spread across. */
       const needAll = !!q.trim();
-      const needUnit = paper === 1;
-      const after = needAll ? first.then(() => bank.loadAll())
-        : needUnit ? first.then(() => bank.loadUnit(savedUnit()))
-          : first;
+      const after = needAll ? first.then(() => bank.loadAll()) : first;
       return after.then(() => {
         bank.rebuild();
         /* app.js only reads .ok and .json() from the fetch response. */
@@ -1047,12 +1045,7 @@
       const nav = e.target.closest('.case-nav [data-nav]');
       const bank = activeBank();
       if (!bank || bank.loading) return;
-      if (unit) {
-        if (bank.cfg.paper !== 1 || bank.full) return;
-        /* Load just the chunks that hold the newly chosen section's cases. */
-        bank.loadUnit(unit.dataset.v).then(() => { status(1, ''); setTimeout(redraw, 0); });
-        return;
-      }
+      if (unit) return; /* app.js fetches the one chunk it needs through caseAt() */
       if (nav) {
         setTimeout(() => { if (bank && !bank.full) bank.prefetch(); }, 0);
       }

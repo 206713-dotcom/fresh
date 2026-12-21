@@ -483,3 +483,18 @@ html { scroll-padding-top: calc(var(--bar-h, var(--bar)) + 14px); }
   html .workbook-ticks input, html .checklist-filter input { width: 22px; height: 22px; }
   html .checklist-filter { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 }
+
+/* Go deeper (lesson-deep.js): Not this / Write this pairs, the exam tip and wide tables that scroll inside themselves */
+.deep { display: grid; gap: 14px; }
+.deep > p { margin: 0; }
+.deep .deep-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.deep .deep-table .syllabus-table { min-width: 460px; }
+.deep .deep-h { font: 500 13px/1.3 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--hue); margin: 6px 0 0; }
+.deep-nw { display: grid; gap: 10px; }
+.deep-nw .nw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.deep-nw .nw p { margin: 0; padding: 10px 12px; border-radius: 12px; font-size: 15.5px; line-height: 1.5; }
+.deep-nw .nw p b { display: block; font: 600 11.5px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.deep-nw .nw-no { background: #fbeee9; color: #5c2a1c; } .deep-nw .nw-no b { color: #a8432c; }
+.deep-nw .nw-yes { background: #e8f3ea; color: #1d4a2c; } .deep-nw .nw-yes b { color: #22703f; }
+.call.deep-tip { background: #f3f1e4; border-left-color: #b08a1e; } .call.deep-tip .lbl { color: #8a6a12; }
+@media (max-width: 620px) { .deep-nw .nw { grid-template-columns: minmax(0, 1fr); } .econ-fig.deep-fig svg.figure { font-size: 19px; } }
