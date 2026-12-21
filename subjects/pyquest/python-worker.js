@@ -25,24 +25,38 @@ function partial() {
 // _PQNeedInput, the page asks the student, and the program runs again from the start
 // with every answer (as the pseudocode page does). random is seeded the same way on
 // each of those runs, so the program does the same thing again.
+// When an answer is checked, the page types its own test answers (quiet: the prompts
+// and answers are not echoed, so only what the program prints is compared).
+// Each run starts in an empty folder (/pq) holding only the task's own files, so a
+// program that writes a file and runs again for input() finds what it found the first time.
 const setup = `
-import builtins, sys, random
+import builtins, sys, random, os, shutil
 class _PQNeedInput(BaseException):
     pass
 _pq_answers = []
+_pq_quiet = [False]
 def _pq_input(prompt=''):
     prompt = str(prompt)
     if _pq_answers:
         answer = _pq_answers.pop(0)
-        sys.stdout.write(prompt + answer + '\\n')
+        if not _pq_quiet[0]:
+            sys.stdout.write(prompt + answer + '\\n')
         return answer
     sys.stdout.write(prompt + '\\n')
     sys.stdout.flush()
     raise _PQNeedInput(prompt)
 builtins.input = _pq_input
-def _pq_start(answers, seed):
+def _pq_start(answers, seed, quiet=False, files=None):
     _pq_answers[:] = [str(a) for a in answers]
+    _pq_quiet[0] = bool(quiet)
     random.seed(seed)
+    os.chdir('/')
+    shutil.rmtree('/pq', ignore_errors=True)
+    os.makedirs('/pq')
+    os.chdir('/pq')
+    for name, text in dict(files or {}).items():
+        with open(os.path.basename(str(name)), 'w') as f:
+            f.write(str(text))
 `;
 
 async function loadRuntime() {
@@ -117,7 +131,8 @@ onmessage = async ({data}) => {
   lastPartial = 0;
   try {
     const py = await initialize();
-    py.globals.get('_pq_start')(py.toPy(answers), seed);
+    const files = data.files && typeof data.files === 'object' ? data.files : {};
+    py.globals.get('_pq_start')(py.toPy(answers), seed, !!data.quiet, py.toPy(files));
     globals = py.toPy({});
     postMessage({type: 'running', requestId});
     try {

@@ -10,7 +10,7 @@ const core = {
   functions: [{Call: 'double(9)', number: '9'}, 'Inside the function, multiply the parameter by 2.', 'Return the doubled value to the caller, then print it.'],
   dictionary: [{student: '{"name": "Mia", "score": 95}', Key: '"score"'}, 'Look up the score key in the dictionary. Print the value stored under it.'],
   strings: [{word: '"python"'}, 'Make an uppercase version of the string. Print the new string.'],
-  project: [{points: '40', bonus: '15', 'Level-up threshold': '50'}, 'Add the points and bonus to get 55.', '55 reaches the threshold. Print the level-up message with that total.'],
+  project: [{'First input()': 'Points', 'Second input()': 'Bonus', 'Level-up threshold': '50'}, 'input() gives text: turn each answer into a number with int().', 'Add the two numbers. Compare the total with 50 and print Level up! or Keep going! with the total.'],
   while: [{count: '3', 'Keep looping while': 'count > 0'}, 'Print the current count and subtract 1 after each pass. Stop when the count reaches 0.'],
   booleans: [{points: '15', lives: '2', 'Required checks': 'points ≥ 10 and lives > 0'}, 'Check the two comparisons separately. Both are true.', 'Combine them with and and print the Boolean result.'],
   tuples: [{colours: '("red", "green", "blue")'}, 'Read the item at the end of the tuple. Its value is blue.'],
@@ -47,7 +47,7 @@ const core = {
   'dict-comprehension': [{Keys: '1, 2, 3', 'Value for each key': 'Its square'}, 'For each number, use the number as the key and its square as the value. Print the completed dictionary.'],
   'regex-intro': [{Text: '"A12 B3"', Matches: 'Groups of digits'}, 'Scan the text for consecutive digits. Keep the two matched groups as strings.'],
   'classes-init': [{Class: 'Book', Title: '"Python"'}, 'Pass the title into the constructor. Save it as an attribute of the new book.', 'Read and print the title attribute.'],
-  'file-like': [{Text: 'cat\ndog', 'Target line': 'First'}, 'Make a file-like object from the string and read the first line.', 'Print cat as the result.'],
+  'file-like': [{File: 'scores.txt', 'Each line': 'one score'}, 'Open the file and take its lines one at a time. Turn each line into a number with int() and add it to the total.', 'After the loop, print the total.'],
   'binary-search-idea': [{numbers: '[2, 4, 6, 8, 10]', Length: '5'}, 'Use integer division by 2 to get the middle index, 2.', 'Read the item at index 2 and print it.'],
   'enumerate-plus': [{colours: '["red", "blue"]', 'First index': '0'}, 'Take one index and colour at a time. Print the pair before going to the next item.'],
   'zip-plus': [{Names: '["A", "B"]', Marks: '[90, 80]'}, 'Pair the first name with the first mark, then the second name with the second mark. Print each pair.'],
@@ -77,8 +77,8 @@ const independent = {
   functions: [{'First call': 'area_rectangle(5, 3)', 'Second call': 'area_rectangle(7, 2)'}, 'Use the same function for both calls. Each call returns its width multiplied by its height.', 'Print the two returned areas on separate lines.'],
   dictionary: [{'Example scores': '{"Maths": 80, "Python": 90, "English": 75}', Update: 'English → 85'}, 'Replace the English score and add the three updated scores.', 'Divide by 3 and display the average as 85.'],
   strings: [{Text: '"  hello WORLD  "'}, 'Remove spaces from both ends.', 'Change the remaining words to title case and print the result.'],
-  project: [{'Example correct': '7', Incorrect: '3'}, 'Add the answer counts to find the total of 10.', 'Divide correct answers by the total and multiply by 100. Display the percentage as 70.'],
-  while: [{'Starting number': '1', Threshold: '100'}, 'Double the number as long as it is below 100.', 'The last value below the threshold is 64. Doubling it gives 128, so stop and print that value.'],
+  project: [{'First input()': 'Correct answers', 'Second input()': 'Wrong answers'}, 'Turn both answers into numbers. Add them to find how many questions there were.', 'Divide the correct answers by that total, multiply by 100 and print it rounded with round().'],
+  while: [{'input()': 'Number of tickets', Allowed: '1 to 6', Price: '4 each'}, 'Ask once. While the answer is not all digits, or is below 1 or above 6, print Choose 1 to 6 and ask again.', 'After the loop, turn the answer into a number and print Cost: with the price.'],
   booleans: [{'Has pass': 'True', 'Safety check complete': 'True'}, 'Both conditions have to pass. Combine them and print the result for this example.'],
   tuples: [{RGB: '(120, 60, 240)'}, 'Unpack the three positions into red, green and blue. Print their values in that order.'],
   sets: [{Word: '"banana"'}, 'Keep one of each letter. The distinct letters are b, a and n.', 'Count the distinct letters.'],
@@ -87,7 +87,7 @@ const independent = {
   'nested-loops': [{Rows: '4', 'Columns per row': '3', Character: '#'}, 'Build a row of three characters inside the outer loop. Print four complete rows.'],
   sorting: [{Names: '["Zoe", "Amy", "Kai"]'}, 'Order the names alphabetically and print the list.', 'Order them in reverse and print the second list.'],
   comprehensions: [{Range: '1 through 9', 'Keep': 'Odd numbers'}, 'Keep 1, 3, 5, 7 and 9. Cube each retained value and collect the results.'],
-  exceptions: [{'Example inputs': '"9", "oops"'}, 'Convert the first string and print its number.', 'When the second conversion raises ValueError, catch it and print Invalid.'],
+  exceptions: [{'input()': 'A decimal number'}, 'Inside while True, try float(input(...)). If it works, break out of the loop.', 'When float() raises ValueError, print Not a number and the loop asks again. After the loop, print the number doubled.'],
   modules: [{Radius: '3', Formula: 'π × radius²'}, 'Square the radius and multiply it by math.pi. Display the area to two decimal places.'],
   randomness: [{'Example seed': '2', 'Sample': '10 choices from [0, 1]', Heads: '1'}, 'Use a seeded draw to make all ten choices repeatable.', 'Count the 1s. With this example, seven of the flips are heads.'],
   enumerate: [{Tasks: '["code", "test", "save"]', 'First number': '1'}, 'Start the enumeration at 1 and print one numbered task per line.'],
@@ -114,7 +114,7 @@ const independent = {
   'dict-comprehension': [{Range: '1 through 5'}, 'Produce one key–value pair for each number. The key is the number and the value is its square.'],
   'regex-intro': [{'Example sentence': '"I like coding and reading."'}, 'Find whole words that end in ing. Keep the matches in the order they appear.'],
   'classes-init': [{'Example first book': 'Python · 200 pages', 'Second book': 'Maths · 180 pages'}, 'Give each book its own title and pages attributes.', 'Print the first book’s page count and the second book’s title.'],
-  'file-like': [{'Example text': 'cat\ndog\nbird'}, 'Read all lines from the file-like object. Count the three entries.'],
+  'file-like': [{File: 'names.txt', 'input()': 'Three names'}, 'Open names.txt with "a" and write each name typed, followed by \\n.', 'Open the file again to read it. Print every line with its number, starting at 1.'],
   'binary-search-idea': [{numbers: '[10, 20, 30, 40, 50]', Target: '40'}, 'The first middle value is 30. Because 40 is larger, search the right half.', 'The next middle value is 40. Print each middle value encountered.'],
   'enumerate-plus': [{Players: '["Mia", "Jo", "Kai"]', 'First number': '1'}, 'Number the names in order, starting at 1. Print each position and name.'],
   'zip-plus': [{Names: '["Mia", "Kai"]', Marks: '[9, 7]'}, 'Pair names and marks in the same positions. Use the names as dictionary keys.'],
@@ -179,8 +179,26 @@ const buildSteps = (plan, output, lineLabel) => {
   return steps;
 };
 
+// A task checked with test runs (cases): what each test types into input() and which
+// files it makes, the steps, then the output each test should print.
+function casePreview(task, plan) {
+  const tests = task.cases.map((test, i) => {
+    const typed = test.inputs.length ? test.inputs.map(a => a === '' ? '(empty)' : a).join(' · ') : '';
+    const files = Object.entries(test.files || {}).map(([name, text]) => name + ': ' + String(text).trim().split('\n').join(', ')).join('; ');
+    return ['Test ' + (i + 1), [typed && 'types ' + typed, files].filter(Boolean).join(', with ') || 'types nothing'];
+  });
+  const [values, ...notes] = plan || [];
+  return [
+    {phase: 'start', title: 'What PyQuest checks with', values: Object.fromEntries(tests), note: 'Your program has to work for every test, so work the answer out from what it is given.'},
+    ...(values ? [{phase: 'work', title: 'What the program uses', values}] : []),
+    ...notes.map(note => ({phase: 'work', title: 'Work it out', note})),
+    {phase: 'result', title: 'Expected output for each test', outputLabel: 'Console', output: task.cases.map((test, i) => '# Test ' + (i + 1) + '\n' + test.expected).join('\n\n')}
+  ];
+}
+
 export function lessonPreview(lesson, task = lesson, exercise = 0, worked = '') {
   if (typeof task.expected !== 'string') return [];
+  if (task.cases?.length) return casePreview(task, exercise === 2 ? independent[lesson.id] : exercise === 0 ? core[lesson.id] : null);
   const plan = exercise === 2 ? independent[lesson.id] : core[lesson.id];
   let steps;
   if (exercise === 1 && worked) {
