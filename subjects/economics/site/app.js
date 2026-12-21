@@ -365,7 +365,30 @@
     deckWire(view, cards);
     wireDiagrams(view);
     loadLessonPractice(lessonView, pts);
+    mountDeep(lessonView);
     if (window.IntersectionObserver) { const links = $$('.rail.toc a'), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: '-80px 0px -70% 0px' }); $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect()); }
+  }
+  /* Go deeper (lesson-deep.js, loaded with the first lesson that has one): a fuller explanation, a diagram,
+     a worked example, common mistakes as Not this / Write this, and an exam tip, added as the notes' last section. */
+  function deepHtml(d, n) {
+    const fig = f => f ? window.econDeepFigure(f) : '';
+    const table = t => t ? `<div class="deep-table"><table class="syllabus-table"><thead><tr>${t[0].map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+    return `<h2 id="sec-${n}" data-secno="${n}"><i>${n}</i><span>Go deeper</span></h2><div class="deep">${d.steps.map(p => `<p>${esc(p)}</p>`).join('')}${fig(d.fig)}${fig(d.fig2)}${table(d.table)}
+      ${d.ex ? `<div class="call exam"><span class="lbl">Worked example · ${esc(d.ex[0])}</span>${esc(d.ex[1])}</div>` : ''}
+      ${d.not && d.not.length ? `<h3 class="deep-h">Common mistakes</h3><div class="deep-nw">${d.not.map(([no, yes]) => `<div class="nw"><p class="nw-no"><b>Not this</b>${esc(no)}</p><p class="nw-yes"><b>Write this</b>${esc(yes)}</p></div>`).join('')}</div>` : ''}
+      ${d.tip ? `<div class="call deep-tip"><span class="lbl">Exam tip</span>${esc(d.tip)}</div>` : ''}</div>`;
+  }
+  function mountDeep(lessonView) {
+    const show = () => {
+      if (CUR !== lessonView || !window.lessonDeep) return;
+      const d = window.lessonDeep[lessonView.L.num], notes = $('.notes', view);
+      if (!d || !notes || $('.deep', notes)) return;
+      const n = notes.querySelectorAll('h2[data-secno]').length + 1;
+      notes.insertAdjacentHTML('beforeend', deepHtml(d, n));
+      const chips = $('.sec-chips', view); if (chips) chips.insertAdjacentHTML('beforeend', `<button type="button" class="chip" data-sec="${n}">${n}. Go deeper</button>`);
+      const toc = $('.rail.toc .rail-box', view); if (toc) toc.insertAdjacentHTML('beforeend', `<a href="#${lessonView.L.id}" data-sec="${n}"><span>${n}. Go deeper</span></a>`);
+    };
+    if (window.lessonDeep) show(); else loadQuestionScript('lesson-deep.js?v=2').then(show, () => { });
   }
   function loadLessonPractice(lessonView, points) {
     const { L } = lessonView;
