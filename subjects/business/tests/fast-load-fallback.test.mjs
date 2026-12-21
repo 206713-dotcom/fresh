@@ -72,7 +72,6 @@ test('non-gzip fallback requests real files for every chunk', async () => {
       /* The canonical raw name from the index is now the only plain chunk. */
       const rawName = sec.gz.replace(/\.gz$/, '');
       assert.ok(existsSync(onDisk(`./data/${rawName}`)), `${name}: ${rawName} must exist`);
-      assert.ok(existsSync(onDisk(`./data/gz/${sec.gz}`)), `${name}: gz ${sec.gz} must exist`);
     }
   }
 });
@@ -91,6 +90,6 @@ test('gzip path still uses the compressed bank name', async () => {
     const { EC, requested } = makeHarness({ gzip: true });
     await EC.load(name);
     assert.deepEqual(requested, [`./data/gz/${sec.gz}`]);
-    assert.ok(existsSync(fileURLToPath(new URL(`data/gz/${sec.gz}`, root))));
+    /* the gz chunk copies were removed (only the old workspace read them): fast-load falls back to the plain chunk */
   }
 });

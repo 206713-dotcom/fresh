@@ -403,15 +403,19 @@
     return `<div class="wq-case">${para(c.main_stem)}${c.appendix_1_marketing_ops ? `<h6>Appendix 1</h6>${para(caseText(c.appendix_1_marketing_ops))}` : ''}${c.appendix_2_financial_data ? `<h6>Appendix 2</h6>${table(c.appendix_2_financial_data)}` : ''}${c.appendix_3_external_environment ? `<h6>Appendix 3</h6>${para(caseText(c.appendix_3_external_environment))}` : ''}</div>`;
   }
   const qid = (sc, q) => sc.scenario_id + ':' + (q.part || q.number);
-  /* 181 Paper 2 questions store only sub_parts — show them as numbered text
-     rather than a blank prompt. The source data is never rewritten. */
+  /* A Paper 2 question in parts is marked as its numbered parts; a part with no text is left out, and a
+     question with no text at all is not shown (setHtml). The card also shows the question's lead-in (shown). */
   const questionText = q => {
     if (!q) return '';
-    const parts = q.sub_parts;
-    if (Array.isArray(parts) && parts.length) {
-      return parts.map((sp, i) => `${sp.part || '(' + (i + 1) + ')'} ${sp.question_text || ''}${sp.marks != null ? ' [' + sp.marks + ' marks]' : ''}`).join('\n');
+    const parts = Array.isArray(q.sub_parts) ? q.sub_parts.filter(sp => sp && String(sp.question_text || '').trim()) : [];
+    if (parts.length) {
+      return parts.map((sp, i) => `${sp.part || '(' + (i + 1) + ')'} ${sp.question_text}${sp.marks != null ? ' [' + sp.marks + ' marks]' : ''}`).join('\n');
     }
-    return String(q.question_text || '');
+    return String(q.question_text || '').trim();
+  };
+  const shown = q => {
+    const t = questionText(q), stem = Array.isArray(q.sub_parts) && q.sub_parts.length ? String(q.question_text || '').trim() : '';
+    return stem && stem !== t ? stem + '\n' + t : t;
   };
   /* F6a: wire the optional AO legend chips for one question card. Chips start
      off (marking-view owns that state); the wireAoChips teardown is retained so
@@ -467,16 +471,16 @@
     const text = draft ? draft.text : prev ? prev.answer : '';
     const hint = draft && draft.at ? `<span class="wq-draft-hint">draft saved ${hhmm(draft.at)}</span>` : `<span class="wq-draft-hint" hidden></span>`;
     return `<div class="wq panel" data-wq="${esc(id)}"><div class="wq-top"><span class="tag">Paper ${paper} · ${q.mark_value} marks</span>${timerHtml()}${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.mark_value}</span>` : ''}</div>
-      <p class="wq-q"><b>${esc(label)}</b> ${esc(questionText(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>${mv('helpChip', questionText(q))}${window.BizExaminerPanel ? '<div data-ep-slot></div>' : ''}
+      <p class="wq-q"><b>${esc(label)}</b> ${esc(shown(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>${mv('helpChip', questionText(q))}${window.BizExaminerPanel ? '<div data-ep-slot></div>' : ''}
       <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}${window.BizPhotoAnswer?.markup() || ''}
       <div class="wq-row">${window.SelfMark ? '<button type="button" class="btn small" data-wq-self>Mark it myself</button>' : ''}<button type="button" class="${window.SelfMark ? 'chip' : 'btn small'}" data-wq-mark>Mark it for me</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><button type="button" class="chip" data-bp-clear-draft${draft ? '' : ' hidden'}>Clear draft</button>${hint}<span class="wq-status" aria-live="polite"></span></div>
-      <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(k.replace(/_/g, ' ').replace(/\bmax (\d+)/, '(max $1)'))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${para(q.model_answer)}</details></div><div class="wq-result"></div>${historyHtml(id)}</div>`;
+      <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(k.replace(/_/g, ' ').replace(/\bmax (\d+)/, '(max $1)'))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}${String(q.model_answer || '').trim() ? `<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${para(q.model_answer)}</details>` : ''}</div><div class="wq-result"></div>${historyHtml(id)}</div>`;
   }
   function setHtml(sc, paper) {
     const key = String((sc && sc.scenario_id) || '') + ':' + paper;
     const cached = Object.keys(setCache); if (cached.length > 80) delete setCache[cached[0]];
     setCache[key] = { sc: sc, paper: paper };
-    const layout = getLayout(), cy = caseHtml(sc, paper), qs = (sc.questions || []).map(q => questionHtml(sc, q, paper)).join('');
+    const layout = getLayout(), cy = caseHtml(sc, paper), qs = (sc.questions || []).filter(q => questionText(q)).map(q => questionHtml(sc, q, paper)).join('');
     const attrs = `data-bp-scenario="${esc(sc.scenario_id)}" data-bp-paper="${esc(paper)}"`;
     if (layout === 'split') {
       return `<div class="bp-layout bp-split" ${attrs}>${layoutBarHtml(layout)}<div class="bp-grid"><aside class="bp-case" aria-label="Case study"><div class="bp-case-head"><b>Case study</b><button type="button" data-bp-case-toggle aria-expanded="false">Show case</button></div><div class="bp-case-body">${cy}</div></aside><div class="bp-questions">${qs}</div></div></div>`;
