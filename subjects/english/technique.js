@@ -62,7 +62,7 @@
           <p class="xt-count" aria-live="polite">${words(draft)} words</p>
           <p class="xt-sub">Check your answer</p><ul class="xt-check">${l.tryit.checklist.map((c, i) => `<li><label><input type="checkbox" data-tick="${i}"> ${esc(c)}</label></li>`).join('')}</ul>
           <details class="xt-sample"><summary>Show a sample answer</summary><div>${paras(l.tryit.sample)}</div></details>
-          ${l.practice ? `<p class="xt-more">More like this: <a href="../english-language.html?task=${esc(l.practice)}#practice">${esc(TASK[l.practice] || 'Exam practice')} on the Practice Desk</a>, marked against the mark scheme.</p>` : ''}</section>
+          ${l.practice ? `<p class="xt-more">More like this: <a href="desk.html#t/${esc(l.practice)}">${esc(TASK[l.practice] || 'Exam practice')} on the Practice Desk</a>, marked against the mark scheme.</p>` : ''}</section>
         <section class="xt-sec xt-quiz"><h2>Check yourself</h2><p class="xt-sub">Get three of four right and this lesson is marked done.</p>
           ${l.check.map((c, i) => `<div class="xt-mcq" data-i="${i}"><p>${i + 1}. ${esc(c.q)}</p><div class="xt-opts">${c.options.map((o, j) => `<button type="button" data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="xt-why" hidden>${esc(c.why)}</p></div>`).join('')}
           <p class="xt-score" aria-live="polite"></p><button type="button" class="xt-btn ghost" data-retry hidden>Try again</button></section>

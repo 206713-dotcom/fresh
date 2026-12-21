@@ -10,7 +10,30 @@ test('every practice task has a unique ID, known paper and consistent mark alloc
     assert.ok(task.timing > 0 && task.example && task.prompt);
   }
   assert.deepEqual(tasks.find(task => task.id === 'summary').target, [0, 120]);
-  assert.deepEqual(tasks.filter(task => task.marks === 40 && !task.group).map(task => task.number), ['2', '3', '4', '5']);
+  // the ids the Fresh Planner and older links open
+  for (const id of ['comprehension', 'summary', 'language', 'extended', 'directed', 'evaluation', 'descriptive', 'narrative'])
+    assert.ok(tasks.some(task => task.id === id), id);
+  assert.equal(tasks.filter(task => task.marks === 40).length, 8);
+});
+
+test('the Practice Desk bank passes its own check (marks, quotations, model answers, point-spotting)', async () => {
+  const { execFileSync } = await import('node:child_process');
+  assert.match(execFileSync(process.execPath, ['subjects/english/desk-check.mjs'], { encoding: 'utf8' }), /All checks passed/);
+});
+
+test('marking help: points, copied wording, quotations and own words', async () => {
+  const { pointsFound, copiedRuns, quotations, keptWords, matches } = await import('../subjects/english/desk-mark.mjs');
+  const { TASKS, texts } = await import('../subjects/english/desk-bank.mjs');
+  assert.ok(matches('She did not wait for them.', 'not=+wait'));
+  assert.ok(!matches('She noted the wait.', 'not=+wait'));
+  const q1 = TASKS.find(task => task.id === 'comprehension').parts;
+  for (const part of q1) assert.equal(pointsFound(part.q, part.pts).filter(Boolean).length, 0, 'copying the question earns nothing: ' + part.q);
+  assert.deepEqual(keptWords('The hardest thing is guessing.', ['guess', 'hardest']), ['guess', 'hardest']);
+  const storm = texts.storm.body;
+  assert.deepEqual(copiedRuns('The river shouldered through the arch, carrying branches like broken oars.', storm), ['The river shouldered through the arch carrying branches like broken oars']);
+  assert.deepEqual(copiedRuns('“shouldered through the arch, carrying branches” is strong.', storm, { quotesOk: true }), []);
+  const qs = quotations('“shouldered through the arch” and “like the rungs of a ladder” and “roaring waves”', storm, [1, 5]);
+  assert.deepEqual(qs.map(q => [q.found, q.para]), [[true, 1], [true, 5], [false, 0]]);
 });
 
 test('word counts handle punctuation, contractions and blank drafts', () => {
@@ -43,8 +66,8 @@ test('evaluation reports error and agreement while rejecting leaked passage grou
   const input = {
     rubricVersion, markerVersion:'test model', calibrationGroups:['training'],
     cases:[
-      { id:'a', task:'comprehension', passageGroup:'test A', reference:'fixture A', human:[1,3,0,0,0,0], model:[1,1,0,0,0,0], repeat:[1,1,0,0,0,0] },
-      { id:'b', task:'comprehension', passageGroup:'test B', reference:'fixture B', human:[1,2,0,0,0,0], model:[1,2,0,0,0,0], repeat:[1,3,0,0,0,0] },
+      { id:'a', task:'comprehension', passageGroup:'test A', reference:'fixture A', human:[1,2,1,0,0,0,0,0], model:[1,1,0,0,0,0,0,0], repeat:[1,1,0,0,0,0,0,0] },
+      { id:'b', task:'comprehension', passageGroup:'test B', reference:'fixture B', human:[1,2,0,0,0,0,0,0], model:[1,2,0,0,0,0,0,0], repeat:[1,1,1,0,0,0,0,0] },
     ],
   };
   assert.deepEqual(evaluateMarking(input).tasks.comprehension, {
@@ -52,7 +75,7 @@ test('evaluation reports error and agreement while rejecting leaked passage grou
     meanAbsoluteError:1, meanSignedError:-1, repeatCases:2, repeatExact:1,
   });
   assert.throws(() => evaluateMarking({ ...input, calibrationGroups:['test A'] }), /held-out/);
-  assert.throws(() => evaluateMarking({ ...input, cases:[{ ...input.cases[0], model:[2,0,0,0,0,0] }] }), /criterion marks/);
+  assert.throws(() => evaluateMarking({ ...input, cases:[{ ...input.cases[0], model:[2,0,0,0,0,0,0,0] }] }), /criterion marks/);
 });
 
 test('the expanded bank has 400 questions per workspace and valid timed-task links', async () => {
@@ -69,11 +92,12 @@ test('the expanded bank has 400 questions per workspace and valid timed-task lin
 });
 
 test('section banks have 400 written tasks and 5,000 answerable MCQs in each section', async () => {
-  const { essayCount, quizCount, languageSections, literatureSections, literatureEssayTopic, quizQuestion } =
+  const { essayCount, quizCount, languageSections, literatureSections, literatureEssayTopic, quizQuestion, languageEssays } =
     await import('../subjects/english/large-practice.mjs');
   for (const [course, sections] of [['language', languageSections], ['literature', literatureSections]]) {
     for (const [section, title] of Object.entries(sections)) {
-      const written = course === 'language' ? tasks.filter(task => task.group === 'Section bank · ' + title)
+      // the Language Practice Desk now has a short, written bank (desk-bank.mjs); these generated sets feed the quizzes and Literature
+      const written = course === 'language' ? languageEssays().filter(task => task.group === 'Section bank · ' + title)
         : literatureEssayTopic(section).questions;
       assert.equal(written.length, essayCount);
       assert.equal(new Set(written.map(task => task.prompt)).size, essayCount);
@@ -127,16 +151,13 @@ test('generated English passages have enough material for multi-point analysis',
   }
 });
 
-test('Question 1 has 400 distinct six-part sets with answers that total 20 marks', () => {
-  const bank = tasks.filter(task => task.group === 'Question 1 · Comprehension (A–F)');
-  assert.equal(bank.length, 400);
-  assert.equal(new Set(bank.map(task => task.prompt)).size, 400);
-  for (const task of [...bank, tasks.find(task => task.id === 'comprehension')]) {
-    const letters = text => [...text.matchAll(/^\(([a-f])\)/gm)].map(match => match[1]).join('');
-    assert.equal(letters(task.prompt), 'abcdef');
-    assert.equal(letters(task.example), 'abcdef');
-    assert.deepEqual(task.criteria.map(([, marks]) => marks), [1, 4, 2, 2, 6, 5]);
-    assert.ok(countWords(task.source) >= 240);
+test('every Question 1 task has short parts that total 20 marks, each with a model answer', async () => {
+  const { TASKS } = await import('../subjects/english/desk-bank.mjs');
+  const bank = TASKS.filter(task => task.part === 'p1q1');
+  assert.ok(bank.length >= 3);
+  for (const task of bank) {
+    assert.equal(task.parts.reduce((total, part) => total + part.m, 0), 20);
+    assert.ok(task.parts.every(part => part.a && part.pts.length >= part.m));
   }
 });
 

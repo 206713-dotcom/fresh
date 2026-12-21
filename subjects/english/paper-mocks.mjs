@@ -1,7 +1,7 @@
 import { renderQuestionPrompt } from './question-parts.mjs';
 import { timeRemaining } from './exam.mjs';
 import { paperMocks } from './paper-mock-data.mjs?v=paper-catalogue';
-import { countWords, papers } from './practice.mjs?v=section-bank';
+import { countWords, papers } from './practice.mjs?v=desk-1';
 
 const duration = 120 * 60 * 1000;
 const storageKey = paper => 'paper-mock:' + paper.id;

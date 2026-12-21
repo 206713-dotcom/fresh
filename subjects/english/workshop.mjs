@@ -129,7 +129,7 @@ export function setupWorkshop(read, write) {
     get('map-write-brief').textContent = item.brief;
     draft.value = read('workshop:' + item.id) ?? '';
     status.textContent = draft.value ? 'Revision restored' : '';
-    get('workshop-practice').href = '?task=' + (item.task ?? item.id) + '#practice';
+    get('workshop-practice').href = 'english/desk.html#t/' + encodeURIComponent(item.task ?? item.id);
     get('workshop-versions').replaceChildren(...item.versions.map(([name,text,explanation]) => {
       const article = document.createElement('article');
       for (const [tag,value] of [['h3',name],['p',text],['p',explanation]]) {
