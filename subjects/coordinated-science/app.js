@@ -1,9 +1,9 @@
 // Fresh Coordinated Science: Cambridge IGCSE Co-ordinated Sciences (Double Award) 0654.
 // Biology, chemistry and physics in syllabus order, with Core and Supplement content, practice, written answers,
 // flashcards, key terms and tests. Same engine as Fresh IGCSE Computer Science, laid out like the other science sites.
-import {BIO} from './content-bio.js';
-import {CHEM} from './content-chem.js';
-import {PHYS} from './content-phys.js';
+import {BIO} from './content-bio.js?v=2';
+import {CHEM} from './content-chem.js?v=2';
+import {PHYS} from './content-phys.js?v=2';
 import {buildTerms, termsPage, mountTerms} from './terms.js?v=2';
 import {mountFx} from './fx.js';
 import {revisePage, mountRevise, dueCount} from './revise.js?v=3';
