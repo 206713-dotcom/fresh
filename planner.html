@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="planner.css?v=1">
   <link rel="stylesheet" href="revision.css?v=4">
   <link rel="stylesheet" href="planner-start.css?v=18">
+  <link rel="stylesheet" href="gis-points.css?v=8">
+  <script src="gis-points.js?v=23"></script>
+  <script src="fresh-class.js?v=2" data-subject="any" defer></script>
   <!-- first visit: cover the page straight away, so the setup does not flash in after it (planner-start.js) -->
   <script>try{var s=JSON.parse(localStorage.getItem('fresh:plan-start')||'null'),r=localStorage.getItem('fresh:revision')||'';if(!(s&&(s.done||s.skipped))&&!/"plan":\[\{/.test(r)){document.documentElement.classList.add('ps-first');setTimeout(function(){if(!window.FreshStart)document.documentElement.classList.remove('ps-first')},5000)}}catch(e){}</script>
   <script defer src="revision-data.js?v=7"></script>
@@ -22,8 +25,8 @@
   <script defer src="revision.js?v=13"></script>
   <script defer src="planner-remind.js?v=2"></script>
   <script defer src="mock-date.js?v=1"></script>
-  <script defer src="fresh-progress.js?v=14"></script>
-  <script defer src="planner-start.js?v=22"></script>
+  <script defer src="fresh-progress.js?v=15"></script>
+  <script defer src="planner-start.js?v=23"></script>
 </head>
 <body class="planner">
   <a class="skip" href="#main">Skip to content</a>

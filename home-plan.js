@@ -98,7 +98,7 @@
       const list = todayList.length ? todayList : next ? plan.filter(x => x.d === next.d) : [];
       const name = sid => ((window.FRESH_REVISION_SUBJECTS || []).find(s => s.id === sid) || {}).name || '';
       const hue = sid => ((window.FRESH_REVISION_SUBJECTS || []).find(s => s.id === sid) || {}).hue || '#486e57';
-      const auto = read(AUTO);
+      const auto = read(AUTO), left = P.leftToday();   // the same count as the Planner and the Dashboard
       return `<div class="sp-plan is-ready">
         <div class="sp-plan-top">
           <div><p class="sp-k">${kind === 'auto' ? 'Built for you from your strengths' : 'Your Planner'}</p>
@@ -106,7 +106,7 @@
           <a class="me-btn me-btn-main" href="planner.html">Open Planner</a>
         </div>
         ${list.length ? `<ol class="sp-sessions">${list.slice(0, 4).map(x => `<li><i style="background:${esc(hue(x.s))}"></i><b>${esc(name(x.s))}</b><span>${esc(FR ? FR.label(x) : '')}</span></li>`).join('')}</ol>` : ''}
-        <p class="sp-note">${plan.length} session${plan.length === 1 ? '' : 's'} left${kind === 'auto' ? ` · updates itself when your strengths change${auto && auto.at ? ` · last built ${esc(nice(auto.at))}` : ''}` : ''}</p>
+        <p class="sp-note">${left.left} left today · ${left.plan} session${left.plan === 1 ? '' : 's'} left in the whole plan${kind === 'auto' ? ` · updates itself when your strengths change${auto && auto.at ? ` · last built ${esc(nice(auto.at))}` : ''}` : ''}</p>
       </div>`;
     }
     const left = subs.filter(d => !d.enough);

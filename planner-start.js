@@ -191,11 +191,14 @@
     // whole days to GIS_MOCKS.from; a student's own end date stays plan-relative.
     const end = R.setup.mock, own = isOwn();
     const left = isDay(end) ? (!own && end === GIS_MOCKS.from && MOCK_DATE.daysToMock ? MOCK_DATE.daysToMock() : between(t, end)) : 0;
-    const mine = R.plan.filter((x) => x.d === t), done = R.plan.filter((x) => x.done).length, pct = Math.round(done / R.plan.length * 100);
-    const next = R.plan.find((x) => !x.done && x.d > t), len = +R.setup.len || LEN;
+    const done = R.plan.filter((x) => x.done).length, pct = Math.round(done / R.plan.length * 100);
+    // "left today": the same count as the homepage and the Dashboard (fresh-progress.js), from the lists on screen here
+    const FPr = window.FreshProgress, tasks = window.FreshPlanner ? FP().tasks.all() : [];
+    const L = FPr ? FPr.leftToday(R.plan, tasks) : (() => { const m = R.plan.filter((x) => x.d === t), s = m.filter((x) => !x.done).length; return { left: s, sessions: s, todos: 0, today: m.length, done: m.length - s }; })();
+    const next = R.plan.find((x) => !x.done && x.d > t);
     el.className = 'ps-band';
     el.innerHTML = `<div class="ps-stat ps-stat-main"><b>${left > 0 ? left : left === 0 ? 'Today' : '✓'}</b><span>${left > 0 ? `day${left === 1 ? '' : 's'} ${own ? 'left in your plan' : 'to your mocks'}` : left === 0 ? (own ? 'your plan ends' : 'your mocks start') : (own ? 'Your plan has finished' : 'Your mocks have started')}</span><small>${isDay(end) ? nice(end, { weekday: 'long', day: 'numeric', month: 'long' }) : ''}</small></div>
-      <div class="ps-stat"><b>${mine.length}</b><span>session${mine.length === 1 ? '' : 's'} today</span><small>${mine.length ? `${mine.filter((x) => x.done).length} done · ${fmtMin(mine.length * len)}` : next ? `Next: ${esc(BY[next.s].name)}, ${nice(next.d)}` : 'Nothing left to do'}</small></div>
+      <div class="ps-stat"><b>${L.left}</b><span>left today</span><small>${L.left ? [L.sessions && plural(L.sessions, 'session'), L.todos && plural(L.todos, 'to-do'), L.done && `${L.done} done`].filter(Boolean).join(' · ') : L.today ? 'All done for today' : next ? `Next: ${esc(BY[next.s].name)}, ${nice(next.d)}` : 'Nothing left to do'}</small></div>
       <div class="ps-stat"><b>${pct}%</b><span>of your plan done</span><small>${done} of ${plural(R.plan.length, 'session')}</small><i class="ps-prog"><i style="width:${pct}%"></i></i></div>`;
   }
 

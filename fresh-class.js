@@ -6,12 +6,19 @@
 //   plus a Questions tab where the teacher sees every question, edits, picks or draws a random set.
 // Privacy: no names, no accounts, no server. Only a best score per game is kept in this browser.
 // Add to a page with:  <script src="(path to the Fresh root)/fresh-class.js" data-subject="<id>" defer></script>
+// (data-subject="any" on a page that is not one subject's: the Game asks which subject first.)
 (() => {
   const me = document.currentScript;
   if (!me || window.FreshClass) return;
   const root = new URL('./', me.src);
   const V = '1';
-  const subject = me.dataset.subject;
+  let subject = me.dataset.subject;
+  // On a page that is not one subject's (the Planner, Fresh Practical, Since 1958): data-subject="any" asks which
+  // subject first, the student's own subjects (fresh-me) at the top, and asks again each time the Game is opened.
+  const any = subject === 'any';
+  const PACKS = [['mathematics', 'Mathematics'], ['english-language', 'First Language English'], ['english-literature', 'Literature in English'],
+    ['biology', 'Biology'], ['chemistry', 'Chemistry'], ['computer-science', 'Computer Science'], ['geography', 'Geography'], ['history', 'History'],
+    ['economics', 'Economics'], ['business-studies', 'Business Studies'], ['sociology', 'Sociology'], ['design-and-technology', 'Design & Technology'], ['sat', 'SAT']];
   const packs = {};
   let waiting = null;
 
@@ -69,12 +76,52 @@
 
   async function open() {
     if (host) { host.hidden = false; lockScroll(true); ui.dialog.focus(); resumeRaid(); return; }
-    try { pack = await load(); } catch { alert('Fresh Game could not load. Check your connection and try again.'); return; }
+    if (any && subject === 'any') return choose();
+    try { pack = await load(); } catch { if (any) subject = 'any'; alert('Fresh Game could not load. Check your connection and try again.'); return; }
     build();
   }
   function close() {
     host.hidden = true; lockScroll(false); stopLoop(); if (mini) intro(mini.id);
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (any) { stopMini(); host.remove(); host = shadow = pack = game = null; ui = {}; subject = 'any'; }   // asks again next time
+  }
+
+  // ---------- which subject (data-subject="any") ----------
+  function choose() {
+    const HOME = { 'first-language-english': 'english-language', 'literature-in-english': 'english-literature', business: 'business-studies' };
+    let own = [];
+    try {
+      const P = window.FreshProgress, m = P ? null : JSON.parse(localStorage.getItem('fresh-me'));
+      own = (P ? P.mine() : Array.isArray(m && m.subjects) ? m.subjects : []).map((id) => HOME[id] || id);
+    } catch {}
+    const list = PACKS.filter(([id]) => own.includes(id)).concat(PACKS.filter(([id]) => !own.includes(id)));
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;inset:0;z-index:2147483000';
+    const s = box.attachShadow({ mode: 'open' });
+    s.innerHTML = `<style>
+      .bg{position:fixed;inset:0;background:rgba(6,16,13,.55);display:grid;place-items:center;padding:16px}
+      section{outline:none;font:400 .95rem/1.4 system-ui,sans-serif;width:min(30rem,100%);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;
+        padding:1.2rem;border-radius:1.1rem;background:#192e28;color:#fffefa;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+      header{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem} h2{flex:1;margin:0;font:700 1.15rem/1.2 system-ui,sans-serif}
+      p{margin:0 0 .8rem;opacity:.8} ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.45rem}
+      button{font:600 .9rem/1.2 system-ui,sans-serif;color:inherit;cursor:pointer;border-radius:.7rem;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
+      li button{width:100%;min-height:44px;padding:.55rem .8rem;text-align:left} li button:hover{background:rgba(255,255,255,.14)}
+      li button small{display:block;font-weight:500;font-size:.72rem;opacity:.7} .x{width:44px;height:44px;font-size:1rem}
+      button:focus-visible{outline:3px solid #9fd8b9;outline-offset:2px}
+    </style><div class="bg"><section role="dialog" aria-modal="true" aria-labelledby="fc-pick" tabindex="-1">
+      <header><h2 id="fc-pick">Fresh Game</h2><button class="x" type="button" data-x aria-label="Close" title="Close (Esc)">✕</button></header>
+      <p>Which subject would you like to play?</p>
+      <ul>${list.map(([id, name]) => `<li><button type="button" data-id="${id}">${esc(name)}${own.includes(id) ? '<small>Your subject</small>' : ''}</button></li>`).join('')}</ul>
+    </section></div>`;
+    const done = () => { box.remove(); lockScroll(false); };
+    s.querySelector('.bg').addEventListener('click', (e) => {
+      if (e.target.classList.contains('bg') || e.target.closest('[data-x]')) return done();
+      const b = e.target.closest('[data-id]'); if (!b) return;
+      done(); subject = b.dataset.id; open();
+    });
+    s.addEventListener('keydown', (e) => { if (e.key === 'Escape') done(); });
+    document.body.append(box); lockScroll(true);
+    s.querySelector('section').focus();
   }
   let oldOverflow = '';
   function lockScroll(on) {
