@@ -599,3 +599,10 @@ html.dark:root body .fresh-subject-bar a:focus-visible { outline-color: var(--gr
 .seg .pr-best::before { content: "★"; margin-right: 5px; color: #b08a1e; }
 .seg .pr-best.is-on::before { color: inherit; }
 .pr-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: #f3ecd4; color: #6f5310; font: 600 12px/1 var(--display); letter-spacing: .02em; margin-left: auto; }
+
+/* ---------- live models: unselected segmented buttons in Midnight ----------
+   biz.css gives .ctl .seg button a white background; in Midnight the text is
+   var(--ink-2), so an unselected pill would be light text on white. Keep the
+   control group and its unselected buttons on the dark card surface. */
+html.dark:root body .ctl .seg { background: rgba(232, 240, 235, .06); }
+html.dark:root body .ctl .seg button:not(.is-on) { background: var(--card); color: var(--ink); border-color: var(--line); }

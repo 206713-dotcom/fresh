@@ -599,9 +599,35 @@
   function vModels() {
     document.title = 'Live models · EcBiz Business';
     const all = Models.all();
+    /* Group the chips under the six syllabus sections, using the section names the rest of the site shows. */
+    const secOf = m => { const L = (m.lectures || []).map(id => BY[id]).find(Boolean); return L ? L.sec : null; };
+    const groups = SECS.map(T => ({ T, items: all.filter(m => secOf(m) === T) })).filter(g => g.items.length);
+    const loose = all.filter(m => !secOf(m));
+    if (loose.length) groups.push({ T: null, items: loose });
+    const first = all[0] && all[0].name;
+    /* Narrow screens show one group at a time: the selected model's group starts open, and tapping a heading
+       opens that group (closing the others). Wide screens show all six groups beside the model and the
+       headings are plain labels, not controls. */
+    const compact = window.matchMedia ? window.matchMedia('(max-width: 1179px)') : { matches: false };
+    const groupMeta = groups.map(g => {
+      const n = g.T ? g.T.n : 'other', gid = 'dgGroup' + n;
+      const label = g.T ? `Section ${esc(g.T.n)} · ${esc(g.T.title)}` : 'More live models';
+      return { g, n, gid, label };
+    });
+    const headHtml = ({ g, gid, label }) => compact.matches
+      ? `<button type="button" class="dg-gbtn" data-dg-toggle aria-expanded="true" aria-controls="${gid}"><span class="dg-gtitle">${label}</span><span class="dg-gcount" aria-label="${g.items.length} models">${g.items.length}</span><span class="dg-gchev" aria-hidden="true"></span></button>`
+      : `<span class="dg-gstatic"><span class="dg-gtitle">${label}</span><span class="dg-gcount" aria-label="${g.items.length} models">${g.items.length}</span></span>`;
+    const tabsHtml = groupMeta.map(meta => `<div class="dg-group is-open" data-dg-group="${esc(meta.n)}"><h3 class="dg-ghead">${headHtml(meta)}</h3><div class="dg-gchips" id="${meta.gid}">${meta.g.items.map(m => `<button type="button" class="chip${m.name === first ? ' is-on' : ''}" data-sim="${esc(m.name)}">${esc(m.title)}</button>`).join('')}</div></div>`).join('');
     view.innerHTML = `<div class="page dg-page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>${all.length} live models. Each one turns a Business formula or diagram into something you can change: pick one, move the controls and watch the numbers follow.</p></header>
-      <section class="dg-live panel" aria-label="Live model"><div class="dg-tabs" role="group" aria-label="Choose a live model">${all.map((m, i) => `<button type="button" class="chip${i ? '' : ' is-on'}" data-sim="${m.name}">${esc(m.title)}</button>`).join('')}</div><div class="dg-stage" id="dgStage"></div><p class="dg-used" id="dgUsed"></p></section></div>`;
-    const stage = $('#dgStage'), used = $('#dgUsed');
+      <section class="dg-live panel" aria-label="Live model"><div class="dg-tabs" role="group" aria-label="Choose a live model">${tabsHtml}</div><div class="dg-stage" id="dgStage"></div><p class="dg-used" id="dgUsed"></p></section></div>`;
+    const tabs = $('.dg-tabs', view), stage = $('#dgStage'), used = $('#dgUsed');
+    const groupEls = $$('.dg-group', tabs);
+    const setOpen = (g, on) => { g.classList.toggle('is-open', on); const b = $('.dg-gbtn', g); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+    const renderHeads = () => groupEls.forEach((el, i) => {
+      const head = $('.dg-ghead', el), meta = groupMeta[i];
+      if (compact.matches && !$('.dg-gbtn', head)) head.innerHTML = headHtml(meta);
+      else if (!compact.matches && !$('.dg-gstatic', head)) head.innerHTML = headHtml(meta);
+    });
     const show = name => {
       Models.clear();
       stage.innerHTML = '<div></div>';
@@ -610,8 +636,40 @@
       used.innerHTML = ls.length ? `<span>In the notes:</span> ${ls.map(id => `<a href="#${id}">${BY[id].num} · ${esc(BY[id].title)}</a>`).join('')}` : '';
       $$('[data-sim]', view).forEach(b => b.classList.toggle('is-on', b.dataset.sim === name));
     };
-    $('.dg-tabs', view).addEventListener('click', e => { const b = e.target.closest('[data-sim]'); if (b) show(b.dataset.sim); });
-    show(all[0].name);
+    /* On compact screens, tapping a chip brings the model card into view; the offset clears any sticky header. */
+    const revealStage = () => {
+      let offset = 12;
+      [$('.bar'), $('.fresh-subject-bar')].forEach(el => {
+        if (!el) return;
+        const pos = getComputedStyle(el).position;
+        if (pos !== 'sticky' && pos !== 'fixed') return;
+        const bottom = el.getBoundingClientRect().bottom;
+        if (bottom > 0) offset = Math.max(offset, bottom + 12);
+      });
+      const top = stage.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    };
+    const syncGroups = () => {
+      renderHeads();
+      if (compact.matches) {
+        const on = $('[data-sim].is-on', tabs), g = on && on.closest('.dg-group');
+        groupEls.forEach(x => setOpen(x, x === g));
+      } else groupEls.forEach(x => setOpen(x, true));
+    };
+    tabs.addEventListener('click', e => {
+      const b = e.target.closest('[data-sim]');
+      if (b) { show(b.dataset.sim); if (compact.matches) revealStage(); return; }
+      if (!compact.matches) return;
+      const t = e.target.closest('[data-dg-toggle]'); if (!t) return;
+      const g = t.closest('.dg-group'), open = !g.classList.contains('is-open');
+      if (open) groupEls.forEach(x => setOpen(x, x === g));
+      else setOpen(g, open);
+    });
+    if (compact.addEventListener) compact.addEventListener('change', syncGroups);
+    else if (compact.addListener) compact.addListener(syncGroups);
+    cleanups.push(() => { if (compact.removeEventListener) compact.removeEventListener('change', syncGroups); else if (compact.removeListener) compact.removeListener(syncGroups); });
+    show(first);
+    syncGroups();
   }
   function vFilms() {
     document.title = 'Videos · EcBiz Business';
