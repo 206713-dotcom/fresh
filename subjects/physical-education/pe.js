@@ -45,6 +45,9 @@ const T = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
 const inPaper = (p) => TOPICS.filter((t) => t.paper === p || t.paper === 0);
 const hueOf = (t) => (t.paper === 2 ? 'p2c' : t.paper === 1 ? 'p1c' : 'neac');
 const paperName = (t) => (t.paper ? 'Paper ' + t.paper : 'Both papers');
+// labelled diagrams per topic: [how many, the first one's id]; figs.js holds the drawings
+const FIGGED = { skeleton: [2, 'skeleton'], joints: [1, 'movements'], muscles: [2, 'muscles'], heart: [3, 'heart'], breathing: [3, 'lungs'], energy: [1, 'epoc'], levers: [1, 'levers'],
+  planes: [1, 'planes'], injury: [1, 'zones'], skills: [1, 'continua'], info: [1, 'ipmodel'], mental: [1, 'invertedu'], commercial: [1, 'golden'], data: [1, 'charts'] };
 
 // ------------------------------------------------------------ storage
 const K = 'fresh:pe:aqa:';
@@ -192,7 +195,7 @@ async function home() {
       <div>
         <span class="kicker">AQA GCSE Physical Education · 8582</span>
         <h1>Train the theory like you train the body.</h1>
-        <p class="lead">Both theory papers, topic by topic: clear notes, key terms, quick quizzes and exam questions with full mark schemes. Every lap of the track is one topic.</p>
+        <p class="lead">Both theory papers, topic by topic: clear notes with labelled diagrams, key terms, quick quizzes and exam questions with full mark schemes. Every lap of the track is one topic.</p>
         <div class="hero-actions">${resume}</div>
       </div>
       <div class="panel lap"><div class="lap-head"><h2>Your lap</h2><span>Tap a lane to open a topic</span></div>${lapSvg()}
@@ -273,7 +276,7 @@ async function topicPage(id, tab = 'learn') {
       <hr><div class="rail-extra"><a href="#/p${P}">${PAPERS[P].short} overview</a><a href="#/terms">All key terms</a></div></nav>
     <article class="panel sheet">
       <nav class="crumbs" aria-label="Breadcrumbs"><a href="#/">PE</a>${t.paper ? `<a href="#/p${t.paper}">Paper ${t.paper}</a>` : '<span>Both papers</span>'}<span>${t.n}</span></nav>
-      <div class="chips"><span class="chip hue">AQA ${t.sec === 'data' ? '3.1.4 and 3.2.4' : t.sec}</span><span class="chip">${x.minutes} min read</span><span class="chip">${data.terms.length} key terms</span><span class="chip">${data.mcq.length + data.exam.length} questions</span>${data.spec?.length ? `<a class="chip" href="#/t/${id}#spec">AQA checklist ${(load('spec', {})[id] || []).length}/${data.spec.length}</a>` : ''}${d.has(id) ? '<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ Done</span>' : ''}</div>
+      <div class="chips"><span class="chip hue">AQA ${t.sec === 'data' ? '3.1.4 and 3.2.4' : t.sec}</span><span class="chip">${x.minutes} min read</span><span class="chip">${data.terms.length} key terms</span><span class="chip">${data.mcq.length + data.exam.length} questions</span>${FIGGED[id] ? `<a class="chip" href="#/t/${id}#fig-${FIGGED[id][1]}">${FIGGED[id][0]} labelled diagram${FIGGED[id][0] > 1 ? 's' : ''}</a>` : ''}${data.spec?.length ? `<a class="chip" href="#/t/${id}#spec">AQA checklist ${(load('spec', {})[id] || []).length}/${data.spec.length}</a>` : ''}${d.has(id) ? '<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ Done</span>' : ''}</div>
       <h1>${esc(t.title)}</h1>
       <div class="first-look"><span class="kicker">First look</span><p>${rich(data.look)}</p></div>
       <nav class="tabs" aria-label="Sections">${tabs.map(([k, label, n]) => `<a href="#/t/${id}${k === 'learn' ? '' : '/' + k}"${k === tab ? ' aria-current="page"' : ''}>${label}${n ? ` <small>${n}</small>` : ''}</a>`).join('')}</nav>
@@ -324,6 +327,22 @@ function learnTab(box, data, t) {
     <section class="terms-block" id="terms"><h2>Key terms</h2><dl class="terms">${data.terms.map(([a, b]) => `<dt id="term-${slug(a)}">${rich(a)}</dt><dd>${rich(b)}</dd>`).join('')}</dl>
       <p style="margin-top:14px"><a class="btn small" href="#/terms/cards?topic=${t.id}">Flashcards for this topic</a> <a class="btn small main" href="#/t/${t.id}/quiz">Quick quiz</a></p></section>`;
   wireSpec(box, data, t);
+  addFigs(box, data, t);
+}
+// labelled diagrams (figs.js, loaded only when a topic has one), each under the note it belongs to
+async function addFigs(box, data, t) {
+  if (!FIGGED[t.id]) return;
+  let F; try { F = await import('./figs.js?v=1'); } catch { return; }
+  if (!box.isConnected) return;
+  for (const f of F.figsFor(t.id)) {
+    const k = data.notes.findIndex((n) => plain(n.h) === f.note), sec = k >= 0 && box.querySelector(`#s-${k + 1}`);
+    if (!sec) continue;
+    const at = sec.querySelector('.box');
+    at ? at.insertAdjacentHTML('beforebegin', F.figHtml(f)) : sec.insertAdjacentHTML('beforeend', F.figHtml(f));
+  }
+  F.wireFigs(box);
+  const anchor = location.hash.split('#')[2];
+  if (anchor) document.getElementById(anchor)?.scrollIntoView();
 }
 
 function quizTab(box, data, t, only) {

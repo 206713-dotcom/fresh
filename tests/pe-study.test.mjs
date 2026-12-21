@@ -64,3 +64,23 @@ test('random question selection respects pool boundaries and skips the current q
   assert.equal(randomQuestionIndex(4, 2, () => 0.50), 1);
   assert.equal(randomQuestionIndex(4, 2, () => 0.99), 3);
 });
+
+test('every labelled diagram sits under a real note, and the topic page counts them right', async () => {
+  const { FIGS } = await import('../subjects/physical-education/figs.js');
+  const counted = Object.fromEntries([...app.match(/const FIGGED = \{([^}]+)\}/)[1].matchAll(/(\w+): \[(\d+), '([a-z]+)'\]/g)].map((m) => [m[1], [+m[2], m[3]]]));
+  const plain = (s) => String(s).replace(/<[^>]+>/g, '');
+  assert.equal(new Set(FIGS.map((f) => f.id)).size, FIGS.length, 'figure ids are unique');
+  for (const f of FIGS) {
+    const t = JSON.parse(read(`data/topics/${f.topic}.json`));
+    assert.ok(t.notes.some((n) => plain(n.h) === f.note), `${f.id}: no note "${f.note}" in ${f.topic}`);
+    const svg = f.draw();
+    assert.match(svg, /^<svg viewBox="0 0 \d+ \d+"/, f.id);
+    assert.ok(!/NaN|undefined/.test(svg), `${f.id}: drawing has NaN or undefined`);
+  }
+  for (const [topic, [n, first]] of Object.entries(counted)) {
+    const mine = FIGS.filter((f) => f.topic === topic);
+    assert.equal(mine.length, n, `${topic}: FIGGED count`);
+    assert.equal(mine[0].id, first, `${topic}: FIGGED first figure`);
+  }
+  assert.deepEqual(Object.keys(counted).sort(), [...new Set(FIGS.map((f) => f.topic))].sort());
+});

@@ -396,3 +396,31 @@ dl.terms dd { font: 400 16px/1.55 var(--body); color: var(--ink-2); }
 .spec li input { flex: none; width: 18px; height: 18px; margin-top: 3px; accent-color: var(--ok); }
 .spec li input:checked + span { color: var(--muted); }
 a.chip:hover { color: var(--ink); background: var(--tint-2); }
+
+/* ------------------------------------------------ diagrams (figs.js) */
+.pe-fig { margin: 18px 0 4px; padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgb(36 57 44 / .05); }
+.pe-fig figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pe-fig figcaption b { font: 500 16px/1.3 var(--display); color: var(--ink); }
+.pe-fig .fig-hide { min-height: 36px; }
+.pe-fig .fig-hide[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.fig-scroll { margin: 10px -4px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fig-scroll svg { display: block; width: 100%; min-width: min(var(--minw, 480px), 640px); height: auto; margin: 0 auto; max-width: 720px; }
+.pe-fig .fig-cap { margin-top: 8px; color: var(--muted); font: 400 14.5px/1.5 var(--display); }
+.pe-fig .fig-how { display: block; margin-top: 2px; color: var(--faint); font-size: 13.5px; }
+.pe-fig svg text { font-family: var(--display); font-size: 15px; fill: var(--ink); }
+.pe-fig svg text.sm { font-size: 13.5px; fill: var(--muted); }
+.pe-fig svg text.xs { font-size: 12px; fill: var(--muted); }
+.pe-fig svg text.ttl { font-size: 16px; font-weight: 500; }
+.pe-fig svg text.em { font-size: 14.5px; font-weight: 500; fill: var(--ink-2); }
+.pe-fig svg text.ax { font-size: 14px; fill: var(--ink-2); }
+.pe-fig .lb text { font-weight: 500; }
+.pe-fig .lb .ld { fill: none; stroke: #61725d; stroke-width: 1.3; }
+.pe-fig .lb .ldot { fill: #61725d; }
+.pe-fig .lb .lbx { fill: none; stroke: none; }
+.pe-fig.quiz .lb { cursor: pointer; }
+.pe-fig.quiz .lb:not(.show) text { fill: transparent; }
+.pe-fig.quiz .lb:not(.show) .lbx { fill: var(--tint); stroke: var(--line-2); stroke-dasharray: 4 3; }
+.pe-fig.quiz .lb.show .lbx { fill: var(--ok-soft); }
+@media (max-width: 600px) { .pe-fig { padding: 12px 10px 10px; margin-left: -4px; margin-right: -4px; } }
+.fig-scroll.wide { background: linear-gradient(90deg, #fff 70%, rgb(255 255 255 / 0)) left / 18px 100% no-repeat local, linear-gradient(270deg, #fff 70%, rgb(255 255 255 / 0)) right / 18px 100% no-repeat local, linear-gradient(90deg, rgb(36 57 44 / .12), rgb(36 57 44 / 0)) left / 10px 100% no-repeat scroll, linear-gradient(270deg, rgb(36 57 44 / .12), rgb(36 57 44 / 0)) right / 10px 100% no-repeat scroll; }
+.pe-fig .fig-swipe { margin-top: 4px; color: var(--faint); font: 400 13px/1.4 var(--display); }
