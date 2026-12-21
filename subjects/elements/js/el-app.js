@@ -149,12 +149,23 @@
 
   /* ---------- the bar on every page: your courses, the study pages, the calculators, and Continue ---------- */
   function navbar(b, sec) {
+    // the courses sit in one menu (on phones the study pages too), so the bar fits on one line at every width
     const cl = $('.gn-courses');
     if (cl) {
       const list = EL.my.chosen() ? EL.my.courses() : EL.books.map((x) => x.id);
-      cl.innerHTML = list.map((id) => `<a href="#book/${id}" data-b="${id}">${esc(book(id).short)}</a>`).join('') + '<a href="#courses" class="gn-add" data-s="courses" title="Choose your courses" aria-label="Choose your courses">+</a>';
+      const pages = $$('.gn-links a').map((a) => `<a href="${a.getAttribute('href')}" data-s="${a.dataset.s}">${esc(a.textContent)}</a>`).join('');
+      const wide = b ? book(b).short : 'Courses', narrow = b ? book(b).short : sec && PAGE_T[sec] ? PAGE_T[sec] : 'Menu';
+      cl.open = false;
+      cl.innerHTML = `<summary class="gn-cb${b ? ' on' : ''}" aria-label="Courses and pages"><span class="gn-cb-w">${esc(wide)}</span><span class="gn-cb-n">${esc(narrow)}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.6 6 7.6l3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="gn-cm"><p>Your courses</p>${list.map((id) => `<a href="#book/${id}" data-b="${id}"><b>${esc(book(id).short)}</b><span>${esc(book(id).board)}</span></a>`).join('')}<a href="#courses" class="gn-cm-add" data-s="courses">Choose your courses</a><div class="gn-cm-pages"><p>Study pages</p>${pages}</div></div>`;
+      if (!cl.dataset.wired) {
+        cl.dataset.wired = '1';
+        cl.addEventListener('click', (e) => { if (e.target.closest('.gn-cm a')) cl.open = false; });
+        document.addEventListener('click', (e) => { if (cl.open && !cl.contains(e.target)) cl.open = false; });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cl.open) { cl.open = false; $('summary', cl).focus(); } });
+      }
     }
-    $$('.gn-links a').forEach((a) => { const on = (a.dataset.b && a.dataset.b === b) || (a.dataset.s && a.dataset.s === sec); a.classList.toggle('on', !!on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $$('.gn-links a, .gn-cm a').forEach((a) => { const on = (a.dataset.b && a.dataset.b === b) || (a.dataset.s && a.dataset.s === sec); a.classList.toggle('on', !!on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const tl = $('.gn-tools'); if (tl && !tl.firstChild && EL.tools) tl.innerHTML = EL.tools.buttons();
     const go = $('#gn-go'), last = EL.P.last && EL.byId[EL.P.last];
     if (!go) return;

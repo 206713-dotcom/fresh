@@ -43,6 +43,14 @@
 :root[data-theme="light"] .gn-links a { color: rgba(29,29,31,.72); }
 :root[data-theme="light"] .gn-links a:hover, :root[data-theme="light"] .gn-links a.on { color: #000; }
 :root[data-theme="light"] .gn-sep { background: rgba(0,0,0,.14); }
+:root[data-theme="light"] .gn-cb { color: rgba(29,29,31,.8); }
+:root[data-theme="light"] .gn-cb:hover, :root[data-theme="light"] .gn-courses[open] .gn-cb, :root[data-theme="light"] .gn-cb.on { color: #000; background: rgba(0,0,0,.06); }
+:root[data-theme="light"] .gn-cm { background: rgba(255,255,255,.98); box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 14px 34px rgba(0,0,0,.14); }
+:root[data-theme="light"] .gn-cm a { color: #1d1d1f; }
+:root[data-theme="light"] .gn-cm a:hover { background: rgba(0,0,0,.05); }
+:root[data-theme="light"] .gn-cm a.on { background: rgba(0,113,227,.1); }
+:root[data-theme="light"] .gn-cm-pages { border-top-color: rgba(0,0,0,.1); }
+:root[data-theme="light"] .gn-cm .gn-cm-add { color: var(--blue); }
 :root[data-theme="light"] .gn-tools .tb-b, :root[data-theme="light"] .gn-search { color: rgba(29,29,31,.72); }
 :root[data-theme="light"] .gn-tools .tb-b:hover, :root[data-theme="light"] .gn-search:hover { color: #000; background: rgba(0,0,0,.06); }
 

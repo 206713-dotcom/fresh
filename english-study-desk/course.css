@@ -368,3 +368,40 @@ body[data-lit-route="course"] #page .crumb { margin: 0; }
 .lc-source-access p { margin: 6px 0; font: 400 14px/1.55 Jost, system-ui, sans-serif; }
 .lc-source-access label { display: block; margin-top: 10px; font: 500 14px/1.5 Jost, system-ui, sans-serif; }
 .lc-source-access .lc-write { display: block; margin-top: 6px; }
+
+/* Check my essay (lit-essay.js): a counted read and the student's own AO check, never a mark */
+.lc-er-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0; }
+.lc-er-go .lc-small { flex: 1 1 220px; margin: 0; }
+.lc-er:empty { display: none; }
+.lc-er { display: grid; gap: 12px; margin: 4px 0 16px; padding: 14px; min-width: 0; border-radius: 14px; background: var(--gallery-field); border: 1px solid var(--gallery-line); }
+#page .lc-er p { margin: 0; }
+.lc-er-band { display: grid; gap: 2px; }
+.lc-er-band span { font: 600 11px Jost, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gallery-accent); }
+.lc-er-band b { font: 500 1.35rem/1.25 Jost, system-ui, sans-serif; } .lc-er-band small { font-size: .9rem; font-weight: 400; color: var(--gallery-muted); }
+.lc-er-cap { padding: 8px 12px; border-radius: 10px; background: rgba(208, 96, 58, .08); font-size: .96rem; }
+.lc-er-aos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lc-er-aos li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
+.lc-er-aos b { font-weight: 600; } .lc-er-aos em { font: 500 13px Jost, system-ui, sans-serif; font-style: normal; color: var(--gallery-accent); margin-left: 4px; }
+#page .lc-er-aos p { font-size: .96rem; line-height: 1.5; margin-top: 2px; }
+.lc-er-aos s { color: var(--gallery-muted); }
+.lc-er-meter { display: flex; gap: 3px; margin-top: 5px; }
+.lc-er-meter i { width: 9px; height: 16px; border-radius: 3px; background: var(--gallery-inset); border: 1px solid var(--gallery-line); }
+.lc-er-meter[data-v="1"] i:nth-child(-n+1), .lc-er-meter[data-v="2"] i:nth-child(-n+2), .lc-er-meter[data-v="3"] i { background: var(--gallery-accent); border-color: var(--gallery-accent); }
+.lc-er-qs summary { cursor: pointer; font-weight: 500; }
+.lc-er-qs ul { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.lc-er-qs li { display: flex; gap: 10px; align-items: baseline; font-family: "Source Serif 4", Georgia, serif; overflow-wrap: anywhere; }
+.lc-er-qs li span { flex: none; font: 600 11px/1.9 Jost, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 0 8px; border-radius: 99px; border: 1px solid var(--gallery-line); }
+.lc-er-qs li.is-match span, .lc-er-qs li.is-word span { color: #23794a; border-color: rgba(47, 158, 91, .5); background: rgba(47, 158, 91, .1); }
+.lc-er-qs li.is-miss span { color: #a5492a; border-color: rgba(208, 96, 58, .5); background: rgba(208, 96, 58, .08); }
+.lc-er-map { display: grid; gap: 6px; }
+.lc-er-map > div { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font: 400 13.5px/1.4 Jost, system-ui, sans-serif; color: var(--gallery-muted); padding: 6px 10px; border-radius: 10px; background: var(--gallery-card); border: 1px solid var(--gallery-line); }
+.lc-er-map b { color: var(--gallery-ink); font-weight: 600; }
+.lc-er-map .is-ok { color: #23794a; } .lc-er-map .is-no { color: #a5492a; }
+#page .lc-er h4, #page .lc-tick-h { font: 500 16px Jost, system-ui, sans-serif; margin: 4px 0 0; }
+.lc-er-next { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.lc-tick { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 8px 0; }
+.lc-tick fieldset { margin: 0; min-width: 0; padding: 10px 12px; border: 1px solid var(--gallery-line); border-radius: 12px; display: grid; gap: 6px; }
+.lc-tick legend { padding: 0 4px; font: 500 14px Jost, system-ui, sans-serif; } .lc-tick legend b { color: var(--gallery-accent); }
+#page .lc-tick label { display: flex; gap: 10px; align-items: flex-start; text-align: left; margin: 0; font-weight: 400; grid-template-columns: none; justify-content: flex-start; }
+#page .lc-tick input { flex: none; width: 18px; height: 18px; margin: 4px 0 0; accent-color: var(--gallery-accent); }
+@media (max-width: 560px) { .lc-er { padding: 12px 10px; } .lc-er-aos li { gap: 8px; } .lc-tick { grid-template-columns: minmax(0, 1fr); } }
