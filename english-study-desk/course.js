@@ -166,18 +166,32 @@ const LitCourse = (() => {
     return "";
   }
 
+  // the student's own check, against the four assessment objectives of 0475
+  const TICKS = [
+    ["AO1", "Knowledge of the text, backed by close reference", [["a1", "Every point is backed by a quotation or a close reference to a moment in the text."], ["a2", "My quotations are short (a few words) and built into my own sentences."]]],
+    ["AO2", "Understanding beyond the surface", [["b1", "I explain what the words suggest, not just what happens."], ["b2", "I explore ideas or attitudes, and offer another reading at least once."]]],
+    ["AO3", "The writer's methods and their effects", [["c1", "I name the writer's methods: word choices, imagery, sound, structure, form or staging."], ["c2", "For each method, I explain its effect on the reader or audience."]]],
+    ["AO4", "A personal response to the question", [["d1", "My opening answers the question with my own view."], ["d2", "Every paragraph comes back to the question's key words."], ["d3", "My points build to a conclusion, across the passage or text, not one corner of it."]]]
+  ];
+  let essayJs = null;   // lit-essay.js, loaded the first time a student opens Check my essay
+  const needEssay = () => essayJs || (essayJs = new Promise((ok, no) => { if (typeof LitEssay === "object") return ok(); const sc = document.createElement("script"); sc.src = "lit-essay.js?v=1"; sc.onload = ok; sc.onerror = () => { essayJs = null; no(new Error("lit-essay.js")); }; document.head.appendChild(sc); }));
   function examHtml(l, e, s, t) {
     const draft = s.draft[l.id] || "";
     return `<div class="lc-exam">
       <p class="lc-exam-q">${e.ref ? `<span class="lc-ref">${esc(e.ref)}</span>` : ""}${inl(e.q)}<b class="lc-mk">[25]</b></p>${textAccessHtml(l, t)}
       <p class="lc-hint">About 45 minutes in the exam. Plan for five minutes, then write. Your draft saves on this device.</p>
-      <textarea class="lc-write" rows="9" placeholder="Write your answer here…" aria-label="Your answer">${esc(draft)}</textarea>
+      <textarea class="lc-write" data-essay rows="9" placeholder="Write your answer here, with a blank line between paragraphs…" aria-label="Your answer">${esc(draft)}</textarea>
       <p class="lc-wc" aria-live="polite">${words(draft)} words</p>
-      <div class="lc-row"><button type="button" class="lc-btn ghost" data-reveal="plan">What a strong answer could say</button><button type="button" class="lc-btn ghost" data-reveal="model">Model paragraph</button><button type="button" class="lc-btn ghost" data-reveal="self">Mark it myself</button><a class="lc-btn ghost" href="#timed">Timed practice →</a></div>
+      <div class="lc-row"><button type="button" class="lc-btn ghost" data-reveal="plan">What a strong answer could say</button><button type="button" class="lc-btn ghost" data-reveal="model">Model paragraph</button><button type="button" class="lc-btn ghost" data-reveal="self">Check my essay</button><a class="lc-btn ghost" href="#timed">Timed practice →</a></div>
       <div class="lc-reveal" data-panel="plan" hidden><h3>Points a strong answer could make</h3><ul>${(e.plan || []).map(p => `<li>${inl(p)}</li>`).join("")}</ul><p class="lc-small">These are ideas, not a checklist: examiners reward any well-supported reading.</p></div>
       <div class="lc-reveal" data-panel="model" hidden><h3>A strong paragraph</h3><p class="lc-model">${inl(e.model || "")}</p></div>
-      <div class="lc-reveal" data-panel="self" hidden><h3>Mark it myself</h3><p class="lc-small">Tick what your answer really does. Be strict: a point counts only if a quotation or close reference backs it.</p>
-        <ul class="lc-selfmark">${[["ao1", "I show detailed knowledge of the text, with well-chosen quotations or close reference."], ["ao2", "I go beyond what happens: deeper meanings, attitudes and ideas."], ["ao3", "I analyse how the writer's words, structure and form create effects."], ["ao4", "My answer is a personal, sustained argument that answers the question all the way through."], ["plan", "I made at least three of the points a strong answer could make, or other points as strong."]].map(([k, x]) => `<li><label><input type="checkbox" data-ao="${k}"> ${x}</label></li>`).join("")}</ul>
+      <div class="lc-reveal" data-panel="self" hidden><h3>Check my essay</h3>
+        <p class="lc-small">Two guides, neither of them a mark: a read of your essay for what can be counted fairly, and your own check against the four things Cambridge marks (AO1 to AO4).</p>
+        <div class="lc-er-go"><button type="button" class="lc-btn small" data-essay-read>Read my essay</button><span class="lc-small" data-essay-note aria-live="polite">Quotations, methods, explanations, paragraphs, length and links to the question. Nothing leaves this device.</span></div>
+        <div class="lc-er" aria-live="polite"></div>
+        <h4 class="lc-tick-h">Check it yourself</h4>
+        <p class="lc-small">Tick only what your answer really does. Be strict: a point counts only if a quotation or close reference backs it.</p>
+        <div class="lc-tick">${TICKS.map(([k, n, xs]) => `<fieldset><legend><b>${k}</b> ${esc(n)}</legend>${xs.map(([id, x]) => `<label><input type="checkbox" data-ao="${id}"> ${esc(x)}</label>`).join("")}</fieldset>`).join("")}</div>
         <p class="lc-level" aria-live="polite"></p></div>
     </div>`;
   }
@@ -226,10 +240,10 @@ const LitCourse = (() => {
       }
     }
     // exam draft, word count and self-marking
-    const ta = $(".lc-write", root);
+    const ta = $("[data-essay]", root);
     if (ta) {
       let tm = 0;
-      ta.addEventListener("input", () => { $(".lc-wc", root).textContent = words(ta.value) + " words"; clearTimeout(tm); tm = setTimeout(() => put(s => { if (ta.value.trim()) s.draft[l.id] = ta.value; else delete s.draft[l.id]; }), 400); });
+      ta.addEventListener("input", () => { $(".lc-wc", root).textContent = words(ta.value) + " words"; const er = $(".lc-er", root); if (er && er.childElementCount) $("[data-essay-note]", root).textContent = "Your essay has changed since this read: read it again."; clearTimeout(tm); tm = setTimeout(() => put(s => { if (ta.value.trim()) s.draft[l.id] = ta.value; else delete s.draft[l.id]; }), 400); });
       root.addEventListener("input", e => {
         const field = e.target.closest("[data-source-passage]");
         if (!field) return;
@@ -243,11 +257,28 @@ const LitCourse = (() => {
           if (status) status.textContent = "Passage remains available until you leave this page.";
         }
       });
+      // the student's ticks: a level of their own, on the year's scale (the top levels only if every tick is true)
       root.addEventListener("change", e => {
         if (!e.target.matches("[data-ao]")) return;
-        const n = $$("[data-ao]:checked", root).length, w = words(ta.value);
-        const lv = n === 5 && w >= 450 ? "Level 7–8 (about 21–25 marks)" : n >= 4 ? "Level 5–6 (about 15–20 marks)" : n >= 2 ? "Level 3–4 (about 8–14 marks)" : n ? "Level 1–2 (about 1–7 marks)" : "";
-        $(".lc-level", root).textContent = lv ? `A rough guide: ${lv}.${w < 350 && n >= 4 ? " Answers under about 400 words rarely sustain an argument at the top levels." : ""}` : "";
+        const n = $$("[data-ao]:checked", root).length, all = $$("[data-ao]", root).length, w = words(ta.value);
+        if (!n) { $(".lc-level", root).textContent = ""; return; }
+        const L = n === all ? (w >= 450 ? 7 : 6) : Math.min(6, 1 + Math.round(n * 5 / all));
+        needEssay().then(() => {
+          const b = LitEssay.band(L, examYear(), true);
+          $(".lc-level", root).textContent = `Your ticks suggest about ${b.name} (${b.range} marks).${n === all ? " If every tick is honestly true, ask your teacher whether it reaches the top: that needs insight a checklist cannot see." : ""}${w < 350 && n >= all - 2 ? " Answers under about 400 words rarely sustain an argument at the top levels." : ""}`;
+        }).catch(() => { });
+      });
+      // the read: counted on this device, set against the level descriptors
+      root.addEventListener("click", e => {
+        const go = e.target.closest("[data-essay-read]"); if (!go) return;
+        const note = $("[data-essay-note]", root), out = $(".lc-er", root);
+        go.disabled = true; note.textContent = "Reading…";
+        let extra = ""; try { extra = localStorage.getItem("lit-source-passage:" + l.id) || ""; } catch { }
+        const poet = d.poet || (t.text === "hullabaloo" ? "Kiran Desai" : t.text === "midsummer" ? "William Shakespeare" : "");
+        needEssay().then(() => LitEssay.read(ta.value, { id: l.id, topic: l.topic, set: t.set || "", textKey: t.text || "", d, getJSON, version: V, q: d.exam.q, poet, extra }))
+          .then(r => { out.innerHTML = LitEssay.html(r, examYear()); note.textContent = "Read just now. Change your essay and read it again as often as you like."; go.textContent = "Read it again"; })
+          .catch(() => { note.textContent = "The read could not open. Check your connection and try again."; })
+          .finally(() => { go.disabled = false; });
       });
     }
     // contents highlight
