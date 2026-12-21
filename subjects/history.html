@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="history.css?v=field-contrast">
 <script type="module" src="history-opening.js?v=planner-1"></script>
 <script src="self-mark.js?v=1"></script>
-<script type="module" src="history.js?v=lessons-1"></script>
+<script type="module" src="history.js?v=quilio-1"></script>
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 
 <link rel="stylesheet" href="../fresh-subject-header.css?v=2">
@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="history-workspace.css?v=gallery-unified">
 <link rel="stylesheet" href="chemistry/fonts.css?v=quilio-2711">
 <link rel="stylesheet" href="history-landing.css?v=continuous-print">
+<link rel="stylesheet" href="history-quilio.css?v=1">
 </head>
 <body class="history-gallery">
 
@@ -258,8 +259,15 @@
 <section class="history-section history-view" id="history-topics" hidden>
   <div class="history-topic-intro">
     <div>
-      <h2 id="history-topics-title" class="history-index-title" tabindex="-1">Topics</h2>
-      <p>Choose a topic or search the notes by event, person or keyword.</p>
+      <nav class="history-crumbs" aria-label="Where you are"><a href="#history-home">History</a><span>›</span><span>Topics</span></nav>
+      <p class="history-rail-eyebrow">Cambridge IGCSE History 0470</p>
+      <h2 id="history-topics-title" class="history-index-title" tabindex="-1">Every topic, lesson by lesson.</h2>
+      <p>Pick a topic, then a lesson. Each one tells the story, gives the key dates and facts, and shows a marked model answer. Or search the notes by event, person or keyword.</p>
+    </div>
+    <div class="history-topics-progress">
+      <span id="history-topics-done"></span>
+      <span class="history-topics-track"><i id="history-topics-bar"></i></span>
+      <span id="history-topics-sum"></span>
     </div>
     <div class="history-topic-controls">
       <label class="history-writing" for="history-topic-scope">Topic group
@@ -282,11 +290,14 @@
 <section class="history-section history-view" id="history-notes" aria-labelledby="history-notes-title" hidden>
   <a class="gallery-button history-notes-back" href="#history-topics"><span aria-hidden="true">←</span> Back to topics</a>
   <div class="history-lecture">
-    <aside id="history-lesson-rail" class="history-lesson-rail" aria-label="Lesson navigation"></aside>
+    <aside id="history-lesson-rail" class="history-lesson-rail" aria-label="Topics in this group"></aside>
     <article class="history-card history-notes-card">
+      <nav id="history-notes-crumbs" class="history-crumbs" aria-label="Where you are"></nav>
+      <p id="history-notes-meta" class="history-notes-meta"></p>
       <h2 id="history-notes-title" tabindex="-1"></h2>
       <div id="history-notes-content"></div>
     </article>
+    <aside id="history-lesson-toc" class="history-lesson-toc" aria-label="In this topic"></aside>
   </div>
 </section>
 <section class="history-section history-view" id="history-practice" hidden>

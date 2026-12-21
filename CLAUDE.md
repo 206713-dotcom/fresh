@@ -111,6 +111,7 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 ### History (The Gallery, subjects/history.html)
 - Each topic page teaches (asked for by Linze, December 2026): every section has a lesson in subjects/history-lessons/<topic>.json (the story, key dates, why it matters, a model 10-mark answer marked paragraph by paragraph, Not this / Write this; format in FORMAT.md there), shown above the section's key facts, with a timeline of the whole topic in date order. Accuracy first: only well-established facts that agree with history-study-*.js. Run `node subjects/history-lessons/check.mjs` after changing them.
 - Written answers are marked by the student against the mark scheme and levels; nothing needs WebGPU.
+- Laid out like Quilio (asked for by Linze, December 2026) in the Gallery's own walnut and parchment (subjects/history-quilio.css, loaded last): Topics shows each topic as a numbered card with its lessons; a topic page has its group's topics on the left, the card in the middle (trail, a first look, the lessons as chips, the timeline, then each lesson numbered) and "In this topic" on the right, lit as the student reads. `#history-topic-<id>/section-<n>` still opens a lesson (the Planner uses it).
 
 ### Biology
 - Follows the school's GIS Biology Google Site curriculum, by Year 9/10/11 and Term 1/2/3, to Cambridge IGCSE mark-scheme standard.
