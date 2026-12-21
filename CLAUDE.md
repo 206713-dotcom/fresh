@@ -108,6 +108,10 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 ### First Language English (Language Studio, subjects/english-language.html)
 - Exam technique (subjects/english/technique.html, asked for by Linze, December 2026): one lesson per question part of the 0500 2027–2029 papers (Paper 1 Q1 short parts, Q2(a) summary, Q2(b) attitude, Q3(a)–(c), Q3(d), Q4; Paper 2 Q1(a), Q1(b) evaluating and the four forms, descriptive and narrative composition; accuracy), each with the method, an original text and annotated model answer, Not this / Write this, a try-it and Check yourself (3 of 4 marks it done, saved in `fresh-english-0500:technique`). Lessons are subjects/english/technique/*.json (format in FORMAT.md there; run `node subjects/english/technique/check.mjs`). The Planner's English sessions take a topic's lessons in turn and tick from them or the Practice Desk task.
 
+### History (The Gallery, subjects/history.html)
+- Each topic page teaches (asked for by Linze, December 2026): every section has a lesson in subjects/history-lessons/<topic>.json (the story, key dates, why it matters, a model 10-mark answer marked paragraph by paragraph, Not this / Write this; format in FORMAT.md there), shown above the section's key facts, with a timeline of the whole topic in date order. Accuracy first: only well-established facts that agree with history-study-*.js. Run `node subjects/history-lessons/check.mjs` after changing them.
+- Written answers are marked by the student against the mark scheme and levels; nothing needs WebGPU.
+
 ### Biology
 - Follows the school's GIS Biology Google Site curriculum, by Year 9/10/11 and Term 1/2/3, to Cambridge IGCSE mark-scheme standard.
 

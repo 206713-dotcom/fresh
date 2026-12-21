@@ -38,3 +38,4 @@
 .history-notes-card .history-tl-key { list-style: none; margin: 0 0 .7rem; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .82rem; color: var(--gallery-muted, #5c5a52); }
 .history-tl-key li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: .35rem; border-radius: 50%; background: var(--gallery-accent, #8a5a1f); }
 .history-tl-key li[data-part="1"]::before { background: #2f6b58; } .history-tl-key li[data-part="2"]::before { background: #8a2f3b; } .history-tl-key li[data-part="3"]::before { background: #4a4f8f; }
+.history-notes-card .history-model-paras { padding: 0 1rem; }
