@@ -103,7 +103,7 @@ window.EconArt = (() => {
   ART.skills = ART.clock;
   const CHAPTER = ['farm', 'market', 'factory', 'bank', 'town', 'harbour', 'clock'];
   const svg = (box, body, cls) => `<svg class="${cls}" viewBox="${box}" aria-hidden="true" focusable="false">${body}</svg>`;
-  const pic = name => svg('-8 0 496 300', (ART[name] || ART.crane)(), 'lk-pic lk-pic-' + name);
+  const pic = name => svg('-8 0 496 300', (ART[name] || ART.crane)(), 'lk-pic');
 
   /* the whole town, for the home page: the sea on the left, the quay, and the streets climbing to the bank and the fields */
   const place = (i, x, y, s) => `<a href="#c${i + 1}" tabindex="-1" class="lk-place">${g(x, y, s, ART[CHAPTER[i]](false))}</a>`;
@@ -158,6 +158,7 @@ window.EconArt = (() => {
       if (!head) return;
       const band = document.createElement('div');
       band.className = 'lk-band';
+      band.dataset.pic = name;
       band.innerHTML = '<div class="lk-band-in"></div>' + pic(name);
       const crumbs = head.previousElementSibling;
       head.before(band);

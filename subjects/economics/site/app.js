@@ -304,7 +304,7 @@
   const crumbs = parts => `<nav class="crumbs" aria-label="Breadcrumb">${parts.map((p, i) => i === 0 ? `<a href="${p[0]}">${p[1]}</a>` : `<span>${p[0] ? `<a href="${p[0]}">${p[1]}</a>` : esc(p[1])}</span>`).join('')}</nav>`;
   const hue = T => `--hue:var(--ch${T.i});--sky:var(--sky${T.i});--gnd:var(--gnd${T.i})`;
   // the coloured band at the top of a page: its title on the left and a drawing (look-art.js) standing on the ground at the right
-  const band = (pic, inner, style = '') => `<div class="lk-band" style="${style}"><div class="lk-band-in">${inner}</div>${EconArt.pic(pic)}</div>`;
+  const band = (pic, inner, style = '') => `<div class="lk-band" data-pic="${pic}" style="${style}"><div class="lk-band-in">${inner}</div>${EconArt.pic(pic)}</div>`;
   function vBoard() {
     document.title = 'Lessons · EcBiz Economics';
     const last = BY[store.get('econ.last', '')];
@@ -613,7 +613,7 @@
   function vTools() {
     document.title = 'Tools · EcBiz Economics';
     view.innerHTML = `<div class="page">${band('crane', `${crumbs([['#economics', 'Lessons'], ['', 'Tools']])}<header class="page-head"><h1>Tools</h1></header>`)}
-      ${TOOLBOX.map(([g, ts]) => `<section class="tool-group"><h2>${esc(g)}</h2><div class="toolrow">${ts.map(t => `<a class="toolcard panel" href="#tool/${t[0]}"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join('')}</div></section>`).join('')}</div>`;
+      ${TOOLBOX.map(([g, ts]) => `<section class="tool-group"><h2>${esc(g)}</h2><div class="toolrow">${ts.map(t => `<a class="toolcard panel" href="#tool/${t[0]}"><span class="lk-scene">${EconArt.pic(EconArt.toolPic(t[0]))}</span><b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join('')}</div></section>`).join('')}</div>`;
   }
   function vTool(rest) {
     const [page] = rest.split('/');
