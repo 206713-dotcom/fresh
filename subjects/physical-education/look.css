@@ -281,3 +281,5 @@ p.empty { margin: 0 auto; padding: 60px 26px; font-size: 20px; }
 @media print { .band .scene, .stad, .bar { display: none; } }
 /* the opening film runs on the same clay track */
 :root { --gallery-bg: #bfe0e6; --gallery-card: #ffffff; --gallery-deep: #a9421f; --gallery-accent: #c8522d; --gallery-action: #a9421f; --gallery-night: #1d5a3a; --gallery-gold: #ffd24a; --gallery-ink: #14261b; --gallery-wash: #fbf0cf; --gallery-inset: #8f3518; }
+/* phones: a long word in a key term wraps instead of widening the page */
+@media (max-width: 760px) { dl.terms { grid-template-columns: minmax(0, 1fr); } dl.terms :is(dt, dd) { overflow-wrap: anywhere; } }

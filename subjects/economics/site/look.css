@@ -413,3 +413,4 @@ a:hover > .lk-scene .lk-pic { transform: scale(1.04); }
 }
 @media (prefers-reduced-motion: reduce) { .lk-pic, .lk-signs a, .btn, .lk-place { transition: none !important; transform: none; } .lk-signs a { transform: translate(-50%, -50%) !important; } a:hover > .lk-scene .lk-pic { transform: none; } }
 
+.lect-nav a, .lect-nav b { min-width: 0; overflow-wrap: anywhere; }

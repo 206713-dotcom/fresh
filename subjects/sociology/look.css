@@ -279,3 +279,4 @@ a.rec-card:nth-child(-n + 4) { background: var(--hue); color: #fff; } a.rec-card
 .sres b, .search [role="listbox"] b, .search b { font-size: 13px !important; }
 /* The lesson figures (figs/place.js) go under the first visible heading with the right words. This title is not one of the notes, so it has no box of its own and they pass over it. */
 .band-lecture h1 { display: contents; } .band-lecture h1 + * { margin-top: 0; }
+@media (max-width: 420px) { .cov-t :is(td, th) { overflow-wrap: anywhere; } .scale .pin b { padding-inline: 5px; } }
