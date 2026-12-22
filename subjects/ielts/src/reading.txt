@@ -341,6 +341,13 @@ In one more kind of completion you get the first half of each sentence and a lis
 | C when it is used to build with. | yes | no: builders have used it for centuries |
 !def sentence endings | a task where you match the first half of a sentence to the ending that makes it true according to the passage
 !warn An ending can be true in the passage and still be wrong, because it belongs to a different first half.
+## Labelling a diagram
+Sometimes the gaps are **labels on a drawing**: a machine, a building or a natural process described in one part of the passage. It is completion with a picture. The same word limit applies.
+- Follow the **arrows** and the numbers on the drawing. They show which part of the passage to read, and in what order.
+- Find the sentence for each part with **place words**: *at the base*, *above*, *through*, *between*, *connected to*.
+- The labels usually describe one or two paragraphs only, so scan for the name of the machine or process first.
+!def diagram label completion | a completion task where you copy words from the passage onto the labels of a drawing
+!warn Leave out words the drawing already prints, such as "water" beside "______ water".
 ## Checking your answer
 - Count the words against the limit.
 - Read the whole sentence: singular or plural, and article, must fit.

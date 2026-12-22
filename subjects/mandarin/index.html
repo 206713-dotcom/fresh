@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Xinyu: Cambridge IGCSE Mandarin Chinese (0547) on Fresh. Pinyin and tones, characters, topic areas A to E, the grammar list and all four papers.">
 <title>Xinyu Mandarin | Fresh</title>
-<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="fonts.css?v=2">
 <link rel="stylesheet" href="app.css?v=3">
 <link rel="stylesheet" href="mandarin.css?v=8">
 <script>
@@ -21,6 +21,8 @@
 </script>
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
+<link rel="stylesheet" href="look.css?v=1">
+<script src="../../figs/place.js?v=2" data-subject="mandarin" defer></script>
 </head>
 <body>
 
@@ -50,7 +52,7 @@
   <a class="fresh-subject-title" href="#start">Xinyu</a>
 </nav>
  <div class="hero">
-  <canvas id="toneCv" role="img" aria-label="The pitch of the four Mandarin tones, drawn on a five-level scale."></canvas>
+  <div class="pano-box" id="pano"></div>
   <div class="start-top">
     <span class="grow" style="flex:1"></span>
     <a class="tool on-sky" href="#level">Level test</a>
@@ -63,17 +65,21 @@
   <div class="start-main">
     <div class="start-copy">
       <p class="eyebrow" id="startEyebrow">Mandarin Chinese · Cambridge IGCSE</p>
-      <h1>Hear it, write it, <span class="zh-h">说出来</span>.</h1>
+      <h1>Hear it, write it,<br><span class="zh-h">说出来</span>.</h1>
       <p class="lede">Every tone, every stroke, every text type the syllabus names, and the wording that scores in every paper.</p>
       <p class="track-now" id="trackNow"></p>
-      <nav class="stage-pick" id="stagePick" aria-label="Choose where to start"></nav>
       <div class="start-cta">
         <a class="btn" href="#mandarin">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn ghost" id="knStart" href="../key-notes/#mandarin">Key notes</a>
       </div>
     </div>
-  </div>
-  <div class="start-foot">
+    <div class="tone-scroll" role="group" aria-label="The live tone model"><div class="tone-paper">
+      <canvas id="toneCv" role="img" aria-label="The pitch of the four Mandarin tones, drawn on a five-level scale."></canvas>
+    <div class="orb-ctl">
+      <p class="orb-name" id="toneName" aria-live="polite"></p>
+      <div class="orb-chips" id="toneChips" role="group" aria-label="Choose a tone"></div>
+      <p class="orb-key tone-acts"><button type="button" class="chip" id="toneHum">Hear the pitch</button><button type="button" class="chip" id="toneSay">Say it</button><button type="button" class="chip" id="toneNext">Another syllable</button></p>
+    </div>
     <details class="live-note">
       <summary>Live model: what you are looking at</summary>
       <div>
@@ -82,12 +88,9 @@
         <p>Honest caveats: real voices do not land exactly on these numbers. In a sentence the third tone usually only dips (21) and does not rise again, and two third tones together change (see Foundations 1.2).</p>
       </div>
     </details>
-    <div class="orb-ctl">
-      <p class="orb-name" id="toneName" aria-live="polite"></p>
-      <div class="orb-chips" id="toneChips" role="group" aria-label="Choose a tone"></div>
-      <p class="orb-key tone-acts"><button type="button" class="chip" id="toneHum">Hear the pitch</button><button type="button" class="chip" id="toneSay">Say it</button><button type="button" class="chip" id="toneNext">Another syllable</button></p>
-    </div>
+    </div></div>
   </div>
+  <nav class="stage-pick" id="stagePick" aria-label="Choose where to start"></nav>
   <a class="scroll-cue" href="#start" data-jump="homeMore">A word, a question and where to start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
  </div>
  <div class="home-more" id="homeMore"></div>
@@ -112,13 +115,14 @@
 
 <main id="view" tabindex="-1" hidden></main>
 
-<script defer src="js/tones.js?v=1"></script>
+<script defer src="js/art.js?v=1"></script>
+<script defer src="js/tones.js?v=2"></script>
 <script defer src="js/intro.js?v=1"></script>
 <script defer src="js/parse.js?v=2"></script>
-<script defer src="js/video.js?v=2"></script>
+<script defer src="js/video.js?v=3"></script>
 <script defer src="js/level-bank.js?v=1"></script>
-<script defer src="js/level.js?v=2"></script>
-<script defer src="js/track.js?v=1"></script>
-<script defer src="js/app.js?v=8"></script>
+<script defer src="js/level.js?v=3j"></script>
+<script defer src="js/track.js?v=2j"></script>
+<script defer src="js/app.js?v=9"></script>
 </body>
 </html>

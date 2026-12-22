@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="draw.css?v=1">
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
+<link rel="stylesheet" href="look.css?v=2">
+<script src="../../figs/place.js?v=2" data-subject="ielts" defer></script>
 </head>
 <body>
 
@@ -48,6 +50,7 @@
     <a class="tool on-sky" href="#glossary">Glossary</a>
     <a class="tool on-sky sky-more" href="#flashcards">Flashcards</a>
   </div>
+  <div class="scene" id="scene" aria-hidden="true"></div>
   <div class="start-main">
     <div class="start-copy">
       <p class="eyebrow">IELTS Academic · Listening, Reading, Writing, Speaking</p>
@@ -59,12 +62,12 @@
         <a class="btn ghost" href="../ielts-test/index.html">Take a practice test</a>
       </div>
     </div>
-    <div class="band-card panel" id="bandCard" aria-label="Band calculator">
-      <p class="kicker">Band calculator</p>
-      <p class="band-big"><b id="bandOverall">6.5</b><span>overall band</span></p>
-      <div class="band-rows" id="bandRows"></div>
-      <p class="band-note" id="bandNote"></p>
-    </div>
+  </div>
+  <div class="band-card" id="bandCard" aria-label="Band calculator">
+    <p class="kicker">Band calculator</p>
+    <p class="band-big"><b id="bandOverall">6.5</b><span>overall band</span></p>
+    <div class="band-rows" id="bandRows"></div>
+    <p class="band-note" id="bandNote"></p>
   </div>
   <div class="start-foot">
     <details class="live-note">
@@ -74,8 +77,8 @@
         <p>Listening and Reading are marked out of 40. The number of right answers for each band shown here is approximate: the real conversion changes a little from one test to the next.</p>
       </div>
     </details>
+    <a class="scroll-cue" href="#start" data-jump="homeMore">What to study next, and where to start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
-  <a class="scroll-cue" href="#start" data-jump="homeMore">What to study next, and where to start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
  </div>
  <div class="home-more" id="homeMore"></div>
 </section>
@@ -100,6 +103,7 @@
 <script defer src="js/shared.js?v=2"></script>
 <script defer src="js/draw.js?v=1"></script>
 <script defer src="js/figs.js?v=1"></script>
-<script defer src="js/app.js?v=2"></script>
+<script defer src="js/art.js?v=1"></script>
+<script defer src="js/app.js?v=3"></script>
 </body>
 </html>

@@ -237,7 +237,7 @@
      (hole: [x, y, rx, ry], fractions of the canvas). */
   A.paint = function (cv, o, from, to) {
     const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return false;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(w * dpr), H = Math.round(h * dpr), ctx = cv.getContext('2d');
+    const dpr = Math.min((window.devicePixelRatio || 1) * (cv.currentCSSZoom || 1), 2), W = Math.round(w * dpr), H = Math.round(h * dpr), ctx = cv.getContext('2d');
     if (from == null || cv.width !== W || cv.height !== H) { if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } from = 0; }
     if (!from && !o.keep) ctx.clearRect(0, 0, W, H);
     to = to == null ? 1 : to;
@@ -268,17 +268,17 @@
       { fig: 'hopf', t: 2.6, yaw: 0.55, pitch: 0.3, dist: 21, fov: 0.8, alpha: 0.9, pan: 0.6, fade: 0.14, hole: [0.5, 0.47, 0.29, 0.36] }],
     end: [{ fig: 'rope', t: 3, yaw: 0.3, pitch: 0.45, dist: 21, fov: 0.8, alpha: 0.75, pan: -0.6, fade: 0.16, hole: [0.5, 0.5, 0.3, 0.42] },
       { fig: 'cy', t: 14, yaw: -0.5, pitch: 0.35, dist: 20, fov: 0.8, alpha: 0.75, pan: 0.6, fade: 0.16, hole: [0.5, 0.5, 0.3, 0.42] }],
-    courses: { fig: 'cy', t: 22, yaw: 0.4, pitch: 0.3, dist: 22, fov: 0.8, alpha: 0.85 },
-    study: { fig: 'sh', t: 10.5, yaw: 0.3, pitch: 0.25, dist: 18, fov: 0.8, alpha: 0.9 },
-    review: { fig: 'klein', t: 4, yaw: 0.8, pitch: 0.15, dist: 21, fov: 0.8, alpha: 0.85, lift: 0.5 },
-    tests: { fig: 'cell600', t: 6, yaw: 0.2, pitch: 0.2, dist: 21, fov: 0.8, alpha: 0.85 },
-    plan: { fig: 'drum', t: 1.4, yaw: 0.3, pitch: 0.55, dist: 21, fov: 0.8, alpha: 0.9 },
-    sets: { fig: 'rope', t: 2, yaw: 0.2, pitch: 0.5, dist: 22, fov: 0.8, alpha: 0.85 },
-    activity: { fig: 'zeta', t: 3, yaw: 0.6, pitch: 0.75, dist: 23, fov: 0.8, alpha: 0.9 }
+    courses: { fig: 'cy', t: 22, yaw: 0.4, pitch: 0.3, dist: 18.5, fov: 0.8, alpha: 0.85 },
+    study: { fig: 'sh', t: 10.5, yaw: 0.3, pitch: 0.25, dist: 15.1, fov: 0.8, alpha: 0.9 },
+    review: { fig: 'klein', t: 4, yaw: 0.8, pitch: 0.15, dist: 17.6, fov: 0.8, alpha: 0.85, lift: 0.5 },
+    tests: { fig: 'cell600', t: 6, yaw: 0.2, pitch: 0.2, dist: 17.6, fov: 0.8, alpha: 0.85 },
+    plan: { fig: 'drum', t: 1.4, yaw: 0.3, pitch: 0.55, dist: 17.6, fov: 0.8, alpha: 0.9 },
+    sets: { fig: 'rope', t: 2, yaw: 0.2, pitch: 0.5, dist: 18.5, fov: 0.8, alpha: 0.85 },
+    activity: { fig: 'zeta', t: 3, yaw: 0.6, pitch: 0.75, dist: 19.3, fov: 0.8, alpha: 0.9 }
   };
   const LESSON = ['rope', 'klein', 'sh', 'drum', 'cell600', 'cy', 'hopf', 'zeta'];
   A.forLesson = (id) => { let h = 0; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return 'lesson-' + LESSON[h % LESSON.length]; };
-  A.PRESET.hopf = { fig: 'hopf', t: 2.6, yaw: 0.55, pitch: 0.3, dist: 21, fov: 0.8, alpha: 0.9 };
+  A.PRESET.hopf = { fig: 'hopf', t: 2.6, yaw: 0.55, pitch: 0.3, dist: 18, fov: 0.8, alpha: 0.9 };
   LESSON.forEach((f, i) => { const base = A.PRESET[{ rope: 'sets', klein: 'review', sh: 'study', drum: 'plan', cell600: 'tests', cy: 'courses', hopf: 'hopf', zeta: 'activity' }[f]]; A.PRESET['lesson-' + f] = Object.assign({}, base, { t: base.t + 3 * i + 1, alpha: (base.alpha || 1) * 0.8 }); });
 
   /* draw every canvas[data-art] inside root; the one marked data-reveal draws itself in the first time. Returns a function

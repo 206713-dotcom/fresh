@@ -9,7 +9,12 @@
   /* each page's header has a still line drawing from the film at its right (el-art.js) */
   const ART = { 'Your courses': 'courses', Study: 'study', Review: 'review', 'Welcome back': 'review', Tests: 'tests', 'Test result': 'tests', 'Level test': 'tests', Plan: 'plan', 'Question set': 'sets', Practise: 'sets', Activity: 'activity' };
   const head = (k, t, sub, extra = '') => `<header class="ph" id="ph"><canvas class="ph-art" data-art="${ART[k] || 'study'}" aria-hidden="true"></canvas><div class="ph-in"><p class="ph-k">${k}</p><h1 class="ph-t">${t}</h1>${sub ? `<p class="ph-sub">${sub}</p>` : ''}${extra}</div></header>`;
-  const body = (html) => `<div class="pb"><div class="pb-in">${html}</div></div>`;
+  const body = (html, k = '') => `<div class="pb${k ? ' ' + k : ''}"><div class="pb-in">${html}</div></div>`;
+  /* a card with nothing in it yet, or a set just finished: a small drawing beside the words */
+  const es = (art, html, k = 'card') => `<div class="${k} es"><span class="es-d" aria-hidden="true">${EL.draw.small(art)}</span><div class="es-b">${html}</div></div>`;
+  /* the lessons in today's round, beside the question on wide screens: [id, state], the one being done marked */
+  const round = (host, title, list, k) => { if (host) host.innerHTML = `<h2 class="rd-h">${title}</h2><ol class="rd">${list.map(([id, st], i) => `<li class="${i === k ? 'on' : ''}${st ? ' ' + st : ''}"><span class="rd-n">${esc(EL.num(id))}</span><span class="rd-t">${esc((EL.byId[id] || {}).title || '')}</span></li>`).join('')}</ol>`; };
+  const strong = (r) => (r >= 0.8 ? 'hi' : r >= 0.5 ? 'mid' : 'lo');
   const mine = () => (EL.my.courses().length ? EL.my.courses() : EL.books.map((b) => b.id));
   EL.studied = (id) => !!(EL.P.r[id] || (EL.P.w[id] || 0) > 60 || (EL.P.p[id] && EL.P.p[id][1]) || EL.rev.has(id));
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -26,12 +31,13 @@
         <div class="cs-list">${EL.books.map((b) => `
           <label class="cs-c"><input type="checkbox" name="c" value="${b.id}"${cur.includes(b.id) ? ' checked' : ''}>
             <span class="cs-tick" aria-hidden="true"></span>
+            <span class="cs-art" aria-hidden="true">${EL.draw.course(b.id)}</span>
             <span class="cs-b"><span class="cs-k">${esc(b.board)}</span><span class="cs-t">${esc(b.title)}</span><span class="cs-u">${EL.chapters[b.id].length} units · ${EL.ofBook(b.id).length} lessons</span></span></label>`).join('')}</div>
         <fieldset class="cs-opt card" id="cs-opt"><legend class="card-h">Your Further Mathematics options</legend>
           <p>Students take Core Pure and two optional papers. Tick yours, or leave them all ticked if you have not chosen yet.</p>
           <div class="chips">${EL.options().map(([u, name]) => `<label class="chip"><input type="checkbox" name="o" value="${u}"${!opts.length || opts.includes(u) ? ' checked' : ''}><span>${esc(name.replace(/ · Paper (\w+)$/, ' ($1)'))}</span></label>`).join('')}</div></fieldset>
         <p class="cs-go"><button class="pill big" type="submit">Save my courses</button><span class="cs-msg" aria-live="polite"></span></p>
-      </form>`);
+      </form>`, 'p-courses');
     const f = $('#cs'), optBox = $('#cs-opt');
     const sync = () => { optBox.hidden = !f.querySelector('input[name=c][value=fm]').checked; };
     f.addEventListener('change', sync); sync();
@@ -80,23 +86,24 @@
         </div>
         <p class="rq-go"><button type="button" class="pill big" id="rq-go">Give me a question</button><span class="rq-msg muted" aria-live="polite"></span></p>
         <div id="rq-q"></div>
+        <div class="rq-d" aria-hidden="true">${[...new Set(cs.flatMap((b) => EL.chapters[b].map(([u]) => EL.draw.unit(b, u))))].slice(0, 12).map((d) => `<span>${d}</span>`).join('')}</div>
       </section>
       <div class="grid2">
         <section class="card" aria-labelledby="rv-h">
           <h2 class="card-h" id="rv-h">Review</h2>
           ${due.length ? `<p><b>${due.length}</b> lesson${due.length === 1 ? ' is' : 's are'} due. Recall the key ideas from memory, then check.</p><ul class="mini">${due.slice(0, 4).map((id) => `<li>${esc(EL.num(id))} ${esc(EL.byId[id].title)}</li>`).join('')}${due.length > 4 ? `<li class="muted">and ${due.length - 4} more</li>` : ''}</ul><p><a class="pill" href="#study/review">Start reviewing</a></p>`
-            : `<p>Nothing is due today.</p><p class="muted">A lesson joins your review list the day after you first study it, and comes back just before you would forget it.</p>`}
+            : es('spiral', '<p>Nothing is due today.</p><p class="muted">A lesson joins your review list the day after you first study it, and comes back just before you would forget it.</p>', 'es-in')}
         </section>
         <section class="card" aria-labelledby="tp-h">
           <h2 class="card-h" id="tp-h">Today’s plan</h2>
-          ${plan ? todayHtml(plan, 4) + `<p><a class="ax-link dark" href="#plan">Open the plan ${chev}</a></p>` : `<p>No plan yet.</p><p class="muted">Set your exam date and the days you can study, and Elements spreads the lessons out for you.</p><p><a class="pill" href="#plan">Make a plan</a></p>`}
+          ${plan ? todayHtml(plan, 4) + `<p><a class="ax-link dark" href="#plan">Open the plan ${chev}</a></p>` : es('throwing', '<p>No plan yet.</p><p class="muted">Set your exam date and the days you can study, and Elements spreads the lessons out for you.</p><p><a class="pill" href="#plan">Make a plan</a></p>', 'es-in')}
         </section>
       </div>
-      <section class="card" aria-labelledby="ms-h">
+      <section class="card qsets" aria-labelledby="ms-h">
         <h2 class="card-h" id="ms-h">Your question sets</h2>
         <ul class="sets">${sets.map((s) => `<li><a href="#plan/sets/${s.id}"><span class="sets-n">${esc(s.name)}</span><span class="sets-c">${s.items.length} question${s.items.length === 1 ? '' : 's'}</span></a>${s.items.length ? `<a class="pill small" href="#plan/sets/${s.id}/go">Practise</a>` : ''}</li>`).join('')}</ul>
         <p class="muted">Save any question with the bookmark beside it. Questions you get wrong go into My mistakes until you get them right.</p>
-      </section>`);
+      </section>`, 'p-study');
     const keep = () => EL.put('el-study', pref);
     segPick($('.filters', view), 'b', (v) => { pref.b = v; keep(); });
     segPick($('.filters', view), 'd', (v) => { pref.d = +v; keep(); });
@@ -140,10 +147,11 @@
   /* review: recall first, then rate */
   function review(view) {
     const ids = EL.rev.due(); let k = 0;
-    view.innerHTML = head('Review', 'From memory first.', 'Say or write down everything you remember about each lesson. Then check it against the key ideas and say how well you knew them.') + body('<div id="rv"></div>');
+    view.innerHTML = head('Review', 'From memory first.', 'Say or write down everything you remember about each lesson. Then check it against the key ideas and say how well you knew them.') + body(ids.length ? '<div class="rd-w"><div id="rv"></div><aside class="card rd-side" id="rd" aria-label="Due today"></aside></div>' : '<div id="rv"></div>');
     const host = $('#rv');
     const next = () => {
-      if (k >= ids.length) { host.innerHTML = `<div class="card"><h2 class="card-h">All done for today.</h2><p>${ids.length} lesson${ids.length === 1 ? '' : 's'} reviewed. Each comes back when you are about to forget it.</p><p><a class="pill" href="#study">Back to Study</a></p></div>`; return; }
+      round($('#rd'), 'Due today', ids.map((id, i) => [id, i < k ? 'done' : '']), k);
+      if (k >= ids.length) { host.innerHTML = es('rose', `<h2 class="card-h">All done for today.</h2><p>${ids.length} lesson${ids.length === 1 ? '' : 's'} reviewed. Each comes back when you are about to forget it.</p><p><a class="pill" href="#study">Back to Study</a></p>`); return; }
       const t = EL.byId[ids[k]];
       host.innerHTML = `<article class="card rv-c"><p class="rv-n">${k + 1} of ${ids.length} · ${esc(book(t.b).short)} · Lesson ${esc(EL.num(t.id))}</p><h2 class="card-h">${esc(t.title)}</h2>
         <p class="rv-p">From memory: what are the ${t.k.length} key ideas of this lesson? Include any formulae.</p>
@@ -155,7 +163,7 @@
       $('#rv-show').onclick = () => { $('.rv-a').hidden = false; $('#rv-show').parentNode.hidden = true; };
       $('.rv-r').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const due = EL.rev.rate(t.id, +b.dataset.r); EL.toast('Back on ' + EL.dayName(due)); k++; next(); scrollTo(0, 0); };
     };
-    if (!ids.length) host.innerHTML = '<div class="card"><h2 class="card-h">Nothing is due.</h2><p>Lessons join your review list the day after you first study them.</p><p><a class="pill" href="#study">Back to Study</a></p></div>';
+    if (!ids.length) host.innerHTML = es('spiral', '<h2 class="card-h">Nothing is due.</h2><p>Lessons join your review list the day after you first study them.</p><p><a class="pill" href="#study">Back to Study</a></p>');
     else next();
   }
 
@@ -175,14 +183,16 @@
   P.back = function (view) {
     const r = EL.backRun();
     const save = () => EL.put('el-back-run', r);
-    view.innerHTML = head('Welcome back', 'Welcome back.', 'A few questions on lessons you have studied before. Answer from memory first: remembering is what makes it stick.', r && r.k < r.list.length ? '<p class="wb-later"><a class="ax-link" href="#">Later ›</a></p>' : '') + body('<div id="wb"></div>');
+    view.innerHTML = head('Welcome back', 'Welcome back.', 'A few questions on lessons you have studied before. Answer from memory first: remembering is what makes it stick.', r && r.k < r.list.length ? '<p class="wb-later"><a class="ax-link" href="#">Later ›</a></p>' : '') + body(r && r.k < r.list.length ? '<div class="rd-w"><div id="wb"></div><aside class="card rd-side" id="rd" aria-label="Today’s questions"></aside></div>' : '<div id="wb"></div>');
     const host = $('#wb');
-    if (!r) { host.innerHTML = `<div class="card"><h2 class="card-h">Nothing is waiting today.</h2><p>Lessons join Welcome back the day after you first study them, and each comes back 2 to 5 times, more often when it is hard.</p><p><a class="pill" href="#">Back home</a></p></div>`; return; }
+    if (!r) { host.innerHTML = es('spiral', '<h2 class="card-h">Nothing is waiting today.</h2><p>Lessons join Welcome back the day after you first study them, and each comes back 2 to 5 times, more often when it is hard.</p><p><a class="pill" href="#">Back home</a></p>'); return; }
     save();
+    const side = () => round($('#rd'), 'Today’s questions', r.list.map((x) => [x.id, x.res || '']), r.k);
     const next = () => {
+      side();
       if (r.k >= r.list.length) {
         const first = r.list.filter((x) => x.res === 'right').length;
-        host.innerHTML = `<div class="card"><h2 class="card-h">That is everything for today.</h2><p>${first} of ${r.list.length} right at the first go. ${first < r.list.length ? 'The ones you missed come back tomorrow, and once more after that. ' : ''}Each lesson comes back 2 to 5 times in all, more often when it is hard.</p><p><a class="pill" href="#">Back home</a></p></div>`;
+        host.innerHTML = es('rose', `<h2 class="card-h">That is everything for today.</h2><p>${first} of ${r.list.length} right at the first go. ${first < r.list.length ? 'The ones you missed come back tomorrow, and once more after that. ' : ''}Each lesson comes back 2 to 5 times in all, more often when it is hard.</p><p><a class="pill" href="#">Back home</a></p>`);
         return;
       }
       const x = r.list[r.k], t = EL.byId[x.id];
@@ -194,10 +204,10 @@
         next: r.k + 1 < r.list.length ? 'Next question' : 'Finish',
         onNext: () => { r.k++; save(); next(); scrollTo(0, 0); },
         /* right at the first go spaces the lesson out; anything else brings it back tomorrow */
-        onDone: (sc, it) => { EL.record(it, sc); if (x.res == null) { x.res = sc.got === sc.of ? 'right' : 'wrong'; EL.back.mark(x.id, x.res === 'right'); save(); } },
+        onDone: (sc, it) => { EL.record(it, sc); if (x.res == null) { x.res = sc.got === sc.of ? 'right' : 'wrong'; EL.back.mark(x.id, x.res === 'right'); save(); side(); } },
         /* wrong twice (or the answer shown): the worked examples in the video, then another question like it */
         onMiss: () => {
-          if (x.res == null) { x.res = 'wrong'; EL.back.mark(x.id, false); save(); }
+          if (x.res == null) { x.res = 'wrong'; EL.back.mark(x.id, false); save(); side(); }
           const video = (EL.lectureIds || []).includes(x.id);
           help.hidden = false;
           help.innerHTML = `<h2 class="card-h">Not yet, and that is fine.</h2><p>${video ? 'Watch the worked examples in this lesson’s video, then try another question like this one.' : 'Read the worked examples in this lesson’s notes, then try another question like this one.'}</p>
@@ -229,10 +239,12 @@
     const live = getRun(), hist = EL.tests.all();
     view.innerHTML = head('Tests', 'Test yourself.', 'Choose the topics, the number of questions and how hard, and whether to race the clock. Typed answers are marked for you; written parts you mark against the mark scheme.') + body(`
       ${live ? `<div class="card tr-live"><p><b>A test is in progress.</b> ${esc(live.title)}</p><p><a class="pill" href="#test/run">Go back to it</a> <button type="button" class="ax-link dark" id="tb-drop">Abandon it</button></p></div>` : ''}
+      <div class="col-a">
       ${(() => { const r = lvAll()[0], run = EL.get('el-level-run', null); return `<section class="card lvx-card" aria-labelledby="lvx-h">
         <span class="lv-ic" aria-hidden="true">20</span>
         <div><p class="lvx-k">${r ? `Your last level: <b>${esc(r.grade)}</b> in ${esc(book(r.b).short)}` : 'Start here'}</p><h2 class="card-h" id="lvx-h">Level test: find your level in 20 questions</h2><p>The questions get harder or easier as you answer. At the end you get a rough grade, your strongest and weakest units, and the lessons to start with.</p></div>
         <div class="lvx-go"><a class="pill big" href="${run ? '#test/level/run' : '#test/level'}">${run ? 'Resume the level test' : r ? 'Take it again' : 'Take the level test'}</a>${r ? '<a class="ax-link" href="#test/level/r/0">See your last result</a>' : ''}</div></section>`; })()}
+      </div><div class="col-m">
       ${paperList(cs)}
       <form class="card tbf" id="tbf" novalidate>
         <h2 class="card-h">Make a test</h2>
@@ -245,7 +257,8 @@
         <div class="row"><span class="lbl">Calculator</span><label class="sw"><input type="checkbox" id="tb-calc"${cfg.calc ? ' checked' : ''}><span class="sw-t" aria-hidden="true"></span><span>Allowed</span></label></div>
         <p class="tb-go"><button class="pill big" type="submit">Start the test</button><span class="tb-msg muted" aria-live="polite"></span></p>
       </form>
-      <section class="card" aria-labelledby="th-h"><h2 class="card-h" id="th-h">Past tests</h2>${hist.length ? `<ol class="th">${hist.map((r, i) => `<li><a href="#test/r/${i}"><span class="th-d">${esc(EL.dayName(r.when))}</span><span class="th-t">${esc(r.title)}</span><span class="th-s">${r.of ? Math.round((100 * r.got) / r.of) + '%' : '–'}${r.pending ? ' <small>so far</small>' : ''}</span>${chev}</a></li>`).join('')}</ol>` : '<p class="muted">Your results will appear here.</p>'}</section>`);
+      </div>
+      <section class="card past" aria-labelledby="th-h"><h2 class="card-h" id="th-h">Past tests</h2>${hist.length ? `<ol class="th">${hist.map((r, i) => `<li><a href="#test/r/${i}"><span class="th-d">${esc(EL.dayName(r.when))}</span><span class="th-t">${esc(r.title)}</span><span class="th-b ${strong(r.of ? r.got / r.of : 0)}" aria-hidden="true"><i style="width:${r.of ? ((100 * r.got) / r.of).toFixed(1) : 0}%"></i></span><span class="th-s">${r.of ? Math.round((100 * r.got) / r.of) + '%' : '–'}${r.pending ? ' <small>so far</small>' : ''}</span>${chev}</a></li>`).join('')}</ol>` : es('bars', '<p class="muted">Your results will appear here.</p>', 'es-in')}</section>`, 'p-test');
     const f = $('#tbf');
     if ($('#tb-drop')) $('#tb-drop').onclick = () => { putRun(null); builder(view, pre); };
     /* a past-paper style paper: written now, timed like the real one */
@@ -313,7 +326,7 @@
     if (!ps.length) return '';
     return `<section class="card pp" aria-labelledby="pp-h"><h2 class="card-h" id="pp-h">Past-paper style papers</h2>
       <p class="pp-p">A whole paper written fresh each time, with the length, marks and time of the real Cambridge paper. Typed answers are marked for you; the rest you mark against the mark scheme.</p>
-      <ul class="pp-l">${ps.map((p) => `<li><button type="button" class="pp-b" data-p="${p.id}"><b>${esc(p.code)}</b><span>${esc(p.name)}</span><small>${hours(p.mins)}, ${p.marks} marks${p.calc ? '' : ', no calculator'}</small></button></li>`).join('')}</ul>
+      <ul class="pp-l">${ps.map((p) => `<li><button type="button" class="pp-b" data-p="${p.id}"><span class="pp-d" aria-hidden="true">${EL.draw.paper(p.id)}</span><b>${esc(p.code)}</b><span>${esc(p.name)}</span><small>${hours(p.mins)}, ${p.marks} marks${p.calc ? '' : ', no calculator'}</small></button></li>`).join('')}</ul>
       <p class="pp-msg muted" aria-live="polite"></p></section>`;
   }
   /* questions for a test: exam questions from each lesson in turn (easier first), topped up with generated ones */
@@ -344,9 +357,9 @@
     view.innerHTML = `<div class="tr" id="tr">
       <div class="tr-bar"><div class="tr-in"><span class="tr-t">${esc(R.title)}</span><span class="tr-calc">${R.cfg.calc ? '' : 'Non-calculator'}</span><span class="tr-clock" id="tr-clock" role="timer" aria-live="off"></span><button type="button" class="pill small" id="tr-end">Finish</button></div></div>
       ${body(`<nav class="tr-nav" id="tr-nav" aria-label="Questions">${R.items.map((_, i) => `<button type="button" data-i="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`).join('')}</nav>
-        <div id="tr-q"></div>
+        <div class="tr-m"><div id="tr-q"></div>
         <p class="tr-pn"><button type="button" class="ax-link dark" id="tr-prev">‹ Previous</button><button type="button" class="pill" id="tr-next">Next question</button></p>
-        <div class="card tr-sure" id="tr-sure" hidden><h2 class="card-h">Finish the test?</h2><p id="tr-sure-p"></p><p><button type="button" class="pill" id="tr-yes">Finish and mark it</button> <button type="button" class="ax-link dark" id="tr-no">Keep going</button></p></div>`)}
+        <div class="card tr-sure" id="tr-sure" hidden><h2 class="card-h">Finish the test?</h2><p id="tr-sure-p"></p><p><button type="button" class="pill" id="tr-yes">Finish and mark it</button> <button type="button" class="ax-link dark" id="tr-no">Keep going</button></p></div></div>`, 'p-run')}
     </div>`;
     const host = $('#tr-q');
     let ctrl = null;
@@ -410,17 +423,18 @@
     const used = clock(r.used), lim = r.lim ? ` of ${clock(r.lim)}` : '';
     view.innerHTML = head('Test result', esc(r.title), `${esc(EL.dayName(r.when, true))} · ${r.items.length} questions · ${used}${lim}${r.timeUp ? ' · time ran out' : ''}${r.calc ? '' : ' · no calculator'}`) + body(`
       <section class="card res" id="res"></section>
+      <div class="col-m">
       <h2 class="sec-t">The questions</h2>
       <p class="sec-p">Typed answers are already marked. For every other part, read the mark scheme and give yourself the marks you earned.</p>
       <div id="res-q">${r.items.map((_, k) => `<div class="res-i" id="rq-${k}"></div>`).join('')}</div>
-      <p class="nextstep"><a class="pill" href="#test">Back to tests</a></p>`);
+      <p class="nextstep"><a class="pill" href="#test">Back to tests</a></p></div>`, 'p-res');
     const sum = () => {
       score(r); EL.tests.set(i, r);
       const pc = r.of ? Math.round((100 * r.got) / r.of) : 0, per = {};
       r.items.forEach((it, k) => { const x = EL.qOf(it), id = x.t, o = per[id] || (per[id] = [0, 0]); o[1] += x.tm; o[0] += r.st[k].got.reduce((a, g) => a + (g || 0), 0); });
-      $('#res').innerHTML = `<div class="res-top"><p class="res-big"><b>${r.got}</b><span> / ${r.of}</span></p><p class="res-pc">${pc}%${r.pending ? ' so far' : ''}</p></div>
-        ${r.pending ? `<p class="res-wait">${r.pending} part${r.pending === 1 ? '' : 's'} still to mark below.</p>` : '<p class="res-wait done">Fully marked.</p>'}
-        <ul class="res-by">${Object.entries(per).map(([id, [g, o]]) => `<li><span class="rb-t">${esc(EL.num(id))} ${esc(EL.byId[id].title)}</span><span class="rb-bar" aria-hidden="true"><i style="width:${((100 * g) / Math.max(1, o)).toFixed(1)}%"></i></span><span class="rb-n">${g}/${o}</span></li>`).join('')}</ul>
+      $('#res').innerHTML = `<div class="res-top"><span class="res-ring">${EL.draw.ring(r.of ? r.got / r.of : 0, pc + '%', r.pending ? 'so far' : '')}</span><div><p class="res-big"><b>${r.got}</b><span> / ${r.of}</span><small class="sr"> marks, ${pc}%${r.pending ? ' so far' : ''}</small></p>
+        ${r.pending ? `<p class="res-wait">${r.pending} part${r.pending === 1 ? '' : 's'} still to mark below.</p>` : '<p class="res-wait done">Fully marked.</p>'}</div></div>
+        <ul class="res-by">${Object.entries(per).map(([id, [g, o]]) => `<li><span class="rb-t">${esc(EL.num(id))} ${esc(EL.byId[id].title)}</span><span class="rb-bar ${strong(g / Math.max(1, o))}" aria-hidden="true"><i style="width:${((100 * g) / Math.max(1, o)).toFixed(1)}%"></i></span><span class="rb-n">${g}/${o}</span></li>`).join('')}</ul>
         <p class="res-go"><a class="pill" href="#test/new/${r.b}">Make another test</a></p>`;
     };
     r.items.forEach((it, k) => { EL.qcard($('#rq-' + k), it, { mode: 'review', num: `Question ${k + 1}`, state: r.st[k], uid: 'r' + k, onChange: sum }); });
@@ -493,7 +507,7 @@
     let b = live ? live.b : EL.get('el-level-b', cs[0]); if (!cs.includes(b)) b = cs[0];
     view.innerHTML = head('Level test', 'Find your level.', 'Twenty questions from across a course. They get harder when you are right and easier when you are not, so the test finds your level quickly.') + body(`
       ${live ? `<div class="card tr-live"><p><b>Your level test is paused</b> at question ${live.resp.length + 1} of ${LV.n} (${esc(book(live.b).short)}).</p><p><a class="pill" href="#test/level/run">Resume</a> <button type="button" class="ax-link dark" id="lvx-drop">Start again</button></p></div>` : ''}
-      <section class="card"><h2 class="card-h">What to expect</h2>
+      <section class="card lvx-what"><h2 class="card-h">What to expect</h2>
         <ul class="lvx-list">
           <li><b>About 20 to 30 minutes.</b> Twenty questions, one at a time, from every unit of the course.</li>
           <li><b>It adapts to you.</b> Questions get harder or easier as you go.</li>
@@ -502,11 +516,11 @@
           <li><b>No marks until the end.</b> Then you see every answer with its working.</li>
           <li><b>You can stop</b> and come back later.</li>
         </ul></section>
-      ${live ? '' : `<section class="card"><h2 class="card-h">Which course?</h2>
+      ${live ? '' : `<section class="card lvx-which"><h2 class="card-h">Which course?</h2>
         <div class="row">${seg('Course', 'b', cs.map((x) => [x, esc(book(x).short)]), b)}</div>
         <p class="tb-go"><button type="button" class="pill big" id="lvx-go">Start the level test</button><span class="tb-msg muted" aria-live="polite"></span></p></section>`}
-      <section class="card" aria-labelledby="lvh-h"><h2 class="card-h" id="lvh-h">Your results</h2>${hist.length ? `<ol class="th">${hist.map((r, i) => `<li><a href="#test/level/r/${i}"><span class="th-d">${esc(EL.dayName(r.when))}</span><span class="th-t">${esc(book(r.b) ? book(r.b).title : r.b)}</span><span class="th-s">${r.grade === 'U' ? 'below E' : 'Grade ' + esc(r.grade)}</span>${chev}</a></li>`).join('')}</ol>` : '<p class="muted">Your results will appear here: a rough grade, your units from strongest to weakest, and where to start.</p>'}</section>
-      <p class="nextstep"><a class="ax-link dark" href="#test">‹ All tests</a></p>`);
+      <section class="card lvx-past" aria-labelledby="lvh-h"><h2 class="card-h" id="lvh-h">Your results</h2>${hist.length ? `<ol class="th">${hist.map((r, i) => `<li><a href="#test/level/r/${i}"><span class="th-d">${esc(EL.dayName(r.when))}</span><span class="th-t">${esc(book(r.b) ? book(r.b).title : r.b)}</span><span class="th-s">${r.grade === 'U' ? 'below E' : 'Grade ' + esc(r.grade)}</span>${chev}</a></li>`).join('')}</ol>` : es('normal', '<p class="muted">Your results will appear here: a rough grade, your units from strongest to weakest, and where to start.</p>', 'es-in')}</section>
+      <p class="nextstep"><a class="ax-link dark" href="#test">‹ All tests</a></p>`, 'p-level');
     if ($('#lvx-drop')) $('#lvx-drop').onclick = () => { lvPut(null); levelIntro(view); };
     const go = $('#lvx-go'); if (!go) return;
     segPick(view, 'b', (v) => { b = v; EL.put('el-level-b', v); });
@@ -525,7 +539,7 @@
       <div class="tr-bar"><div class="tr-in"><span class="tr-t">Level test · ${esc(book(R.b).short)}</span><span class="lvx-prog" aria-hidden="true"><i></i></span><span class="tr-clock lvx-n"></span><a class="pill small" href="#test/level" title="Your answers so far are kept">Stop for now</a></div></div>
       ${body(`<div id="lvx-q"></div>
         <p class="lvx-msg" aria-live="polite"></p>
-        <p class="tr-pn"><button type="button" class="ax-link dark" id="lvx-idk">I don't know</button><button type="button" class="pill" id="lvx-next">Next question</button></p>`)}
+        <p class="tr-pn"><button type="button" class="ax-link dark" id="lvx-idk">I don't know</button><button type="button" class="pill" id="lvx-next">Next question</button></p>`, 'p-lvrun')}
     </div>`;
     const host = $('#lvx-q'), msg = $('.lvx-msg'), next = $('#lvx-next'), idk = $('#lvx-idk');
     let ctrl = null, busy = false;
@@ -577,15 +591,15 @@
     const fmt1 = (v) => (Math.round(v * 10) / 10).toString();
     view.innerHTML = head('Level test', 'Your result.', `${esc(B.title)} · ${esc(EL.dayName(r.when, true))} · ${r.resp.length} questions`) + body(`
       <section class="card lvx-hero"><p class="lvx-g" aria-hidden="true"><small>Grade</small><b>${r.grade === 'U' ? '&lt;E' : esc(r.grade)}</b></p>
-        <div><p class="lvx-h">${esc(headline)}</p>${range ? `<p>${esc(range)}</p>` : ''}<p class="muted">A rough estimate from ${r.resp.length} questions (${fmt1(right)} answered right), not an exam grade. It sharpens as you practise; take the test again in a few weeks to see how you have moved.</p></div></section>
-      <section class="card"><h2 class="card-h">By unit, strongest first</h2>
-        <ul class="res-by">${units.map(([u, [g, n]]) => `<li><span class="rb-t">${esc(uname(u))}</span><span class="rb-bar" aria-hidden="true"><i style="width:${((100 * g) / n).toFixed(1)}%"></i></span><span class="rb-n">${fmt1(g)} of ${n}</span></li>`).join('')}</ul></section>
-      ${missed.length ? `<section class="card"><h2 class="card-h">Where to start</h2><p class="muted">The lessons behind the questions you missed, easiest first.</p>
-        <ol class="lvx-path">${missed.map((id) => `<li><span class="lvx-t">${esc(EL.num(id))} ${esc(EL.byId[id].title)}</span><span class="lvx-a"><a class="ax-link dark" href="#t/${id}">Watch</a><a class="ax-link dark" href="#t/${id}/practise">Practise</a></span></li>`).join('')}</ol></section>` : '<section class="card"><h2 class="card-h">Every question right</h2><p>Try a past-paper style paper under Tests to stretch yourself.</p></section>'}
+        <div><p class="lvx-h">${esc(headline)}</p>${range ? `<p>${esc(range)}</p>` : ''}<p class="muted">A rough estimate from ${r.resp.length} questions (${fmt1(right)} answered right), not an exam grade. It sharpens as you practise; take the test again in a few weeks to see how you have moved.</p></div>${EL.draw.scale(r.grade, r.lo, r.hi)}</section>
+      <section class="card lvx-units"><h2 class="card-h">By unit, strongest first</h2>
+        <ul class="res-by">${units.map(([u, [g, n]]) => `<li><span class="rb-t">${esc(uname(u))}</span><span class="rb-bar ${strong(g / n)}" aria-hidden="true"><i style="width:${((100 * g) / n).toFixed(1)}%"></i></span><span class="rb-n">${fmt1(g)} of ${n}</span></li>`).join('')}</ul></section>
+      ${missed.length ? `<section class="card lvx-start"><h2 class="card-h">Where to start</h2><p class="muted">The lessons behind the questions you missed, easiest first.</p>
+        <ol class="lvx-path">${missed.map((id) => `<li><span class="lvx-t">${esc(EL.num(id))} ${esc(EL.byId[id].title)}</span><span class="lvx-a"><a class="ax-link dark" href="#t/${id}">Watch</a><a class="ax-link dark" href="#t/${id}/practise">Practise</a></span></li>`).join('')}</ol></section>` : '<section class="card lvx-start"><h2 class="card-h">Every question right</h2><p>Try a past-paper style paper under Tests to stretch yourself.</p></section>'}
       <h2 class="sec-t">Your answers</h2>
       <p class="sec-p">Each question with your answer, the mark scheme and the working.</p>
       <div id="lvx-rev">${r.items.map((_, k) => `<div class="res-i" id="lv-${k}"></div>`).join('')}</div>
-      <p class="nextstep"><a class="pill" href="#test/level">Take it again with new questions</a> <a class="ax-link dark" href="#test">All tests</a></p>`);
+      <p class="nextstep"><a class="pill" href="#test/level">Take it again with new questions</a> <a class="ax-link dark" href="#test">All tests</a></p>`, 'p-lvres');
     r.items.forEach((it, k) => { const st = JSON.parse(JSON.stringify(r.st[k] || {})); if (r.resp[k] && r.resp[k].idk) st.ans = (st.ans || []).map(() => ''); EL.qcard($('#lv-' + k), it, { mode: 'review', typed: true, num: `Question ${k + 1}${r.resp[k] && r.resp[k].idk ? ' · I don\'t know' : ''}`, state: st.ans ? st : undefined, uid: 'lr' + k, save: true }); });
   }
 
@@ -595,14 +609,14 @@
   P.plan = function (view, sub, a, b) {
     if (sub === 'sets') return sets(view, a, b);
     const p = EL.plan.get();
-    view.innerHTML = head('Plan', p ? 'Your revision plan.' : 'Plan your revision.', p ? `Exam on ${esc(EL.dayName(p.exam, true))}.` : 'Set your exam date and the days you can study. The lessons are spread out for you, with the last stretch kept for revision and topic tests.', tabs('plan')) + body(p ? planView(p) : planForm());
+    view.innerHTML = head('Plan', p ? 'Your revision plan.' : 'Plan your revision.', p ? `Exam on ${esc(EL.dayName(p.exam, true))}.` : 'Set your exam date and the days you can study. The lessons are spread out for you, with the last stretch kept for revision and topic tests.', tabs('plan')) + body(p ? planView(p) : planForm(), p ? 'p-plan' : 'p-form');
     if (!p) bindForm(view); else bindPlan(view, p);
   };
   function planForm() {
     const cs = mine(), wd = [1, 2, 3, 4, 5], soon = EL.dayAdd(EL.day(), 2);
     /* the school's mocks, while they are still ahead (mock-date.js, never written here); for the A Level courses alone, eight weeks */
     const M = window.FreshMockDate, mock = M && M.span.from >= soon && cs.some((b) => ['ig', 'ic', 'am'].includes(b)) ? M.span.from : '', d0 = mock || EL.dayAdd(EL.day(), 56);
-    return `<form class="card pf" id="pf">
+    return `<form class="card pf" id="pf"><span class="pf-d" aria-hidden="true">${EL.draw.small('throwing')}</span>
       <h2 class="card-h">Make a plan</h2>
       <div class="row"><label class="lbl" for="pf-date">Exam date</label><input type="date" id="pf-date" min="${soon}" value="${d0}" required>${mock ? `<span class="muted">The school mocks start on ${esc(EL.dayName(mock))}. Change it if your exam is another day.</span>` : ''}</div>
       <div class="row"><span class="lbl">Courses</span><div class="seg multi" role="group" aria-label="Courses">${cs.map((b) => `<button type="button" data-c="${b}" aria-pressed="true">${esc(book(b).short)}</button>`).join('')}</div></div>
@@ -640,15 +654,15 @@
     const behind = Object.keys(p.days).filter((d) => d < t).reduce((s, d) => s + p.days[d].filter((x, i) => !p.done[d + ':' + i] && !(x.k === 'lesson' && EL.state(x.id) === 'qed')).length, 0);
     const up = Object.keys(p.days).sort().filter((d) => d > t);
     const dayBlock = (d) => `<li class="pd"><p class="pd-h">${esc(EL.dayName(d))}</p><ul class="tks">${p.days[d].map((x, i) => taskHtml(p, d, x, i)).join('')}</ul></li>`;
-    return `<section class="card pv-top">
+    return `<div class="col-a"><section class="card pv-top">
         <div class="pv-n"><p><b>${Math.max(0, left)}</b> day${left === 1 ? '' : 's'} to go</p><p class="pv-pc">${a} of ${n} tasks done</p></div>
         <span class="pv-bar" aria-hidden="true"><i style="width:${((100 * a) / Math.max(1, n)).toFixed(1)}%"></i></span>
         ${behind ? `<p class="pv-late">${behind} task${behind === 1 ? '' : 's'} from earlier days ${behind === 1 ? 'is' : 'are'} not done. Replanning spreads ${behind === 1 ? 'it' : 'them'} over the days that are left.</p>` : ''}
         <p class="pv-go"><button type="button" class="pill quiet" id="pv-re">Replan from today</button> <button type="button" class="ax-link dark" id="pv-del">Delete the plan</button></p>
         <div class="card pv-sure" id="pv-sure" hidden><p>Delete this plan? Your ticks go with it.</p><p><button type="button" class="pill" id="pv-yes">Delete it</button> <button type="button" class="ax-link dark" id="pv-no">Keep it</button></p></div>
       </section>
-      <section class="card"><h2 class="card-h">Today · ${esc(EL.dayName(t))}</h2>${todayHtml(p)}</section>
-      <section class="card"><h2 class="card-h">Coming up</h2>${up.length ? `<ol class="pds">${up.slice(0, 7).map(dayBlock).join('')}</ol>${up.length > 7 ? `<details class="pd-more"><summary>Show the whole plan (${up.length - 7} more days)</summary><ol class="pds">${up.slice(7).map(dayBlock).join('')}</ol></details>` : ''}` : '<p class="muted">Nothing else before the exam.</p>'}</section>`;
+      <section class="card"><h2 class="card-h">Today · ${esc(EL.dayName(t))}</h2>${todayHtml(p)}</section></div>
+      <section class="card pv-up"><h2 class="card-h">Coming up</h2>${up.length ? `<ol class="pds">${up.slice(0, 7).map(dayBlock).join('')}</ol>${up.length > 7 ? `<details class="pd-more"><summary>Show the whole plan (${up.length - 7} more days)</summary><ol class="pds">${up.slice(7).map(dayBlock).join('')}</ol></details>` : ''}` : '<p class="muted">Nothing else before the exam.</p>'}</section>`;
   }
   function bindPlan(view, p) {
     bindToday(view);
@@ -667,8 +681,8 @@
       view.innerHTML = head('Question set', esc(s.name), `${s.items.length} question${s.items.length === 1 ? '' : 's'}${s.auto ? ' · questions leave this set once you get them right' : ''}`, tabs('sets')) + body(`
         <div class="card"><p class="set-go">${s.items.length ? `<a class="pill" href="#plan/sets/${s.id}/go">Practise this set</a>` : ''}${s.auto ? '' : ` <button type="button" class="ax-link dark" id="set-ren">Rename</button> <button type="button" class="ax-link dark" id="set-del">Delete the set</button>`}</p>
           <form id="set-rf" hidden><label class="sr" for="set-rn">Name</label><input id="set-rn" value="${esc(s.name)}" maxlength="60"> <button class="pill small" type="submit">Save</button></form>
-          ${s.items.length ? `<ol class="set-l">${s.items.map((it, k) => { const x = EL.qOf(it); return x ? `<li><span class="lv lv${x.d}">${EL.LEVEL[x.d]}</span><span class="set-b"><span class="set-t">${esc(EL.num(x.t))} ${esc(EL.byId[x.t].title)}</span><span class="set-p">${esc(preview(it))}</span></span><button type="button" class="ax-link dark" data-k="${k}">Remove</button></li>` : ''; }).join('')}</ol>` : '<p class="muted">Empty for now. Use the bookmark on any question to save it here.</p>'}
-        </div>`);
+          ${s.items.length ? `<ol class="set-l">${s.items.map((it, k) => { const x = EL.qOf(it); return x ? `<li><span class="lv lv${x.d}">${EL.LEVEL[x.d]}</span><span class="set-b"><span class="set-t">${esc(EL.num(x.t))} ${esc(EL.byId[x.t].title)}</span><span class="set-p">${esc(preview(it))}</span></span><button type="button" class="ax-link dark" data-k="${k}">Remove</button></li>` : ''; }).join('')}</ol>` : es('pascal', '<p class="muted">Empty for now. Use the bookmark on any question to save it here.</p>', 'es-in')}
+        </div>`, 'p-set');
       view.querySelectorAll('[data-k]').forEach((b) => (b.onclick = () => { EL.sets.drop(s.id, s.items[+b.dataset.k]); sets(view, id); }));
       if ($('#set-ren')) { $('#set-ren').onclick = () => { $('#set-rf').hidden = false; $('#set-rn').focus(); }; $('#set-rf').onsubmit = (e) => { e.preventDefault(); EL.sets.rename(s.id, $('#set-rn').value.trim() || s.name); sets(view, id); }; }
       if ($('#set-del')) $('#set-del').onclick = () => { EL.sets.remove(s.id); location.hash = '#plan/sets'; };
@@ -676,17 +690,17 @@
     }
     const L = EL.sets.all();
     view.innerHTML = head('Plan', 'Your question sets.', 'Collect questions to come back to: hard ones, favourites, a list for the night before. My mistakes fills itself.', tabs('sets')) + body(`
-      <div class="sets-g">${L.map((x) => `<article class="card set-c"><h2 class="card-h"><a href="#plan/sets/${x.id}">${esc(x.name)}</a></h2><p class="muted">${x.items.length} question${x.items.length === 1 ? '' : 's'}</p><p>${x.items.length ? `<a class="pill small" href="#plan/sets/${x.id}/go">Practise</a> ` : ''}<a class="ax-link dark" href="#plan/sets/${x.id}">Open ${chev}</a></p></article>`).join('')}
-        <form class="card set-c set-new" id="set-new"><h2 class="card-h">New set</h2><label class="sr" for="sn">Name</label><input id="sn" placeholder="e.g. Before the mock" maxlength="60"><p><button class="pill small" type="submit">Create</button></p></form></div>`);
+      <div class="sets-g">${L.map((x) => `<article class="card set-c"><span class="set-d" aria-hidden="true">${EL.draw.small(x.auto ? 'spiral' : ['pascal', 'waves', 'network', 'conics', 'halves', 'rose'][[...x.id].reduce((a, c) => a + c.charCodeAt(0), 0) % 6])}</span><h2 class="card-h"><a href="#plan/sets/${x.id}">${esc(x.name)}</a></h2><p class="muted">${x.items.length} question${x.items.length === 1 ? '' : 's'}</p><p>${x.items.length ? `<a class="pill small" href="#plan/sets/${x.id}/go">Practise</a> ` : ''}<a class="ax-link dark" href="#plan/sets/${x.id}">Open ${chev}</a></p></article>`).join('')}
+        <form class="card set-c set-new" id="set-new"><h2 class="card-h">New set</h2><label class="sr" for="sn">Name</label><input id="sn" placeholder="e.g. Before the mock" maxlength="60"><p><button class="pill small" type="submit">Create</button></p></form></div>`, 'p-sets');
     $('#set-new').onsubmit = (e) => { e.preventDefault(); const n = $('#sn').value.trim(); if (!n) return; const nid = EL.sets.create(n); location.hash = '#plan/sets/' + nid; };
   }
   async function practiseSet(view, s) {
     const items = s.items.slice(); let k = 0, got = 0, of = 0;
     await Promise.all(items.filter((it) => it.k === 'bank').map((it) => EL.bank.load(it.q.split(':')[0])));
-    view.innerHTML = head('Practise', esc(s.name), `${items.length} question${items.length === 1 ? '' : 's'}, in order`, tabs('sets')) + body('<div id="sp"></div>');
+    view.innerHTML = head('Practise', esc(s.name), `${items.length} question${items.length === 1 ? '' : 's'}, in order`, tabs('sets')) + body('<div id="sp"></div>', 'p-setgo');
     const host = $('#sp');
     const next = () => {
-      if (k >= items.length) { host.innerHTML = `<div class="card"><h2 class="card-h">Set finished.</h2><p>${got} of ${of} marks.</p><p><a class="pill" href="#plan/sets/${s.id}">Back to the set</a></p></div>`; return; }
+      if (k >= items.length) { host.innerHTML = es('rose', `<h2 class="card-h">Set finished.</h2><p>${got} of ${of} marks.</p><p><a class="pill" href="#plan/sets/${s.id}">Back to the set</a></p>`); return; }
       const it = items[k];
       EL.qcard(host, it, { num: `${k + 1} of ${items.length}`, next: k === items.length - 1 ? 'Finish' : 'Next question', onNext: () => { k++; next(); scrollTo(0, 0); }, onDone: (sc) => { got += sc.got; of += sc.of; EL.record(it, sc); }, focus: true });
     };
@@ -703,7 +717,7 @@
       <section class="card chart" aria-labelledby="c2"><h2 class="card-h" id="c2">Questions answered each day</h2><div class="ch" id="ch-q"></div></section>
       <section class="card chart" aria-labelledby="c3"><h2 class="card-h" id="c3">Time by course</h2><div id="ac-by"></div></section>
       <details class="card tbl"><summary>Show the numbers as a table</summary><div id="ac-tbl"></div></details>
-      <section class="card" aria-labelledby="c4"><h2 class="card-h" id="c4">Keep your progress</h2><div id="ac-keep"></div></section>`);
+      <section class="card keep" aria-labelledby="c4"><h2 class="card-h" id="c4">Keep your progress</h2><div id="ac-keep"></div></section>`, 'p-act');
     /* a backup file of everything Elements keeps in this browser (../../fresh-tools.js) */
     const KEEP = { site: 'elements', name: 'Elements', prefixes: ['el-'], btn: 'pill', btn2: 'btn ghost' };
     if (window.FreshBackup) { const k = $('#ac-keep'); k.innerHTML = FreshBackup.card(KEEP); FreshBackup.wire(k, KEEP); }
@@ -730,7 +744,7 @@
     /* the scale: two to five whole-number steps of 1, 2 or 5 times a power of ten, so every tick is a whole number */
     const scale = (m) => { for (let p = 1; ; p *= 10) for (const f of [1, 2, 5]) { const step = f * p, nt = Math.max(2, Math.ceil(m / step)); if (nt <= 5) return { top: nt * step, nt }; } };
     const draw = () => {
-      const W = Math.max(280, host.clientWidth), H = 220, L = 40, Bm = 26, T = 12, n = D.length, { top, nt } = scale(Math.max(...vals, 0)), band = (W - L - 4) / n, bw = Math.max(2, Math.min(24, band - 2));
+      const W = Math.max(280, host.clientWidth), H = innerWidth >= 1200 ? 280 : 220, L = 40, Bm = 26, T = 12, n = D.length, { top, nt } = scale(Math.max(...vals, 0)), band = (W - L - 4) / n, bw = Math.max(2, Math.min(24, band - 2));
       const Y = (v) => T + (H - T - Bm) * (1 - v / top);
       let s = '';
       for (let k = 0; k <= nt; k++) { const v = (top * k) / nt, y = Math.round(Y(v)) + 0.5; s += `<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" class="ch-g"/><text x="${L - 8}" y="${y + 4}" class="ch-y">${Number(v.toFixed(1))}</text>`; }
@@ -750,7 +764,7 @@
       const d = D[i]; tip.innerHTML = ''; const b = document.createElement('b'); b.textContent = tipText(vals[i], d); const sm = document.createElement('span'); sm.textContent = EL.dayName(d.d, true); tip.append(b, sm);
       tip.hidden = false; const x = geo.L + geo.band * (i + 0.5); tip.style.left = EL.clamp(x, 70, host.clientWidth - 70) + 'px';
     };
-    svg.addEventListener('pointermove', (e) => { const r = svg.getBoundingClientRect(), i = Math.floor((e.clientX - r.left - geo.L) / geo.band); show(i); });
+    svg.addEventListener('pointermove', (e) => { const r = svg.getBoundingClientRect(), i = Math.floor(((e.clientX - r.left) * (host.clientWidth / Math.max(1, r.width)) - geo.L) / geo.band); show(i); });
     svg.addEventListener('pointerleave', () => show(-1));
     host.tabIndex = 0; host.setAttribute('aria-label', 'Chart. Use the arrow keys to read each day.');
     host.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(EL.clamp((cur < 0 ? D.length : cur) + (e.key === 'ArrowRight' ? 1 : -1), 0, D.length - 1)); } });

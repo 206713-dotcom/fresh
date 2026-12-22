@@ -2,7 +2,7 @@
 // One loop capped at 30 fps; it stops when off screen or when the tab is hidden, and draws a still frame under reduced motion.
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const W = 600, H = 380;
-const C = {ink: '#14261d', dim: 'rgba(20, 38, 29, .45)', faint: 'rgba(20, 38, 29, .12)', bio: '#2f8f4e', chem: '#d9772b', phys: '#5a55d6', sans: '"Avenir Next", "Segoe UI", system-ui, sans-serif'};
+const C = {ink: '#14261d', dim: 'rgba(20, 38, 29, .7)', faint: 'rgba(20, 38, 29, .12)', bio: '#2f8f4e', chem: '#d9772b', phys: '#5a55d6', sans: '"Avenir Next", "Segoe UI", system-ui, sans-serif'};
 
 export const SCENES = [
   {id: 'particles', name: 'States of matter', strand: 'chem', find: /states of matter|particle/i, what: 'The same particles as a solid, a liquid and a gas. Heating gives them more kinetic energy: they vibrate harder, slide past each other, then move quickly and randomly far apart. The temperature line pauses while the state changes.'},
@@ -13,7 +13,13 @@ export const SCENES = [
 ];
 
 const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-function txt(g, s, x, y, {size = 13, color = C.ink, align = 'center', weight = 600} = {}) { g.font = `${weight} ${size}px ${C.sans}`; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+let small = false;   // on a phone the drawing is about half size, so its words are drawn bigger and kept inside the frame
+function txt(g, s, x, y, {size = 13, color = C.ink, align = 'center', weight = 600} = {}) {
+  if (small) size = Math.max(size, 20);
+  g.font = `${weight} ${size}px ${C.sans}`; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle';
+  if (small) { const w = g.measureText(s).width, l = align === 'left' ? x : align === 'right' ? x - w : x - w / 2; x += Math.max(0, 6 - l) - Math.max(0, l + w - (W - 6)); }
+  g.fillText(s, x, y);
+}
 function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); }
 function dot(g, x, y, r, fill) { g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fillStyle = fill; g.fill(); }
 
@@ -22,7 +28,7 @@ let P = null;
 function particles(g, t) {
   const cyc = t % 15, phase = cyc < 4 ? 0 : cyc < 5.5 ? .5 : cyc < 9.5 ? 1 : cyc < 11 ? 1.5 : 2;   // solid, melting, liquid, boiling, gas
   const box = {x: 40, y: 40, w: 330, h: 290};
-  if (!P) P = Array.from({length: 36}, (_, i) => ({gx: i % 6, gy: Math.floor(i / 6), x: 0, y: 0, vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2}));
+  if (!P) P = Array.from({length: 36}, (_, i) => ({gx: i % 6, gy: Math.floor(i / 6), x: box.x + 95 + i % 6 * 28, y: box.y + box.h - 30 - (5 - Math.floor(i / 6)) * 28, vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2}));
   const s = phase >= 2 ? 2 : phase >= 1 ? 1 : 0;
   rr(g, box.x, box.y, box.w, box.h, 16); g.fillStyle = 'rgba(217, 119, 43, .05)'; g.fill(); g.strokeStyle = 'rgba(217, 119, 43, .35)'; g.lineWidth = 2; g.stroke();
   for (const p of P) {
@@ -40,7 +46,7 @@ function particles(g, t) {
     if (!p.x) { p.x = homeX; p.y = homeY; }
     dot(g, p.x, p.y, 10, s === 2 ? 'rgba(217, 119, 43, .75)' : '#d9772b');
   }
-  txt(g, ['SOLID', 'MELTING', 'LIQUID', 'BOILING', 'GAS'][phase * 2], box.x + box.w / 2, 24, {size: 13, color: C.chem, weight: 800});
+  txt(g, ['Solid', 'Melting', 'Liquid', 'Boiling', 'Gas'][phase * 2], box.x + box.w / 2, 24, {size: 13, color: C.chem, weight: 800});
   // heating curve
   const gx = 400, gy = 60, gw = 170, gh = 230;
   g.strokeStyle = C.dim; g.lineWidth = 1.5; g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx, gy + gh); g.lineTo(gx + gw, gy + gh); g.stroke();
@@ -50,7 +56,7 @@ function particles(g, t) {
   g.strokeStyle = C.chem; g.beginPath(); let last = pts[0];
   for (let i = 0; i < pts.length; i++) { const [a, b] = pts[i]; if (a <= cyc || !i) { i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b)); last = pts[i]; } else { const [a0, b0] = pts[i - 1]; const v = b0 + (b - b0) * (cyc - a0) / (a - a0); g.lineTo(X(cyc), Y(v)); last = [cyc, v]; break; } }
   g.stroke(); dot(g, X(last[0]), Y(last[1]), 6, C.chem);
-  txt(g, 'melting point', gx + gw - 2, Y(.3) - 10, {size: 10, color: C.dim, align: 'right'}); txt(g, 'boiling point', gx + gw - 2, Y(.7) - 10, {size: 10, color: C.dim, align: 'right'});
+  txt(g, small ? 'melts' : 'melting point', gx + gw - 2, Y(.3) + 12, {size: 10, color: C.dim, align: 'right'}); txt(g, small ? 'boils' : 'boiling point', gx + gw - 2, Y(.7) + 12, {size: 10, color: C.dim, align: 'right'});
 }
 
 /* ---------- diffusion across a membrane ---------- */
@@ -74,7 +80,7 @@ function diffusion(g, t) {
     dot(g, p.x, p.y, p.big ? 9 : 6, p.big ? 'rgba(90, 85, 214, .7)' : C.bio);
   }
   txt(g, `left: ${left}`, 170, 24, {size: 13, color: C.bio, weight: 800}); txt(g, `right: ${right}`, 430, 24, {size: 13, color: C.bio, weight: 800});
-  txt(g, 'partially permeable membrane', mx, 346, {size: 11, color: C.dim});
+  txt(g, 'partially permeable membrane', mx, small ? 342 : 346, {size: 11, color: C.dim});
   txt(g, left - right > 6 ? 'net movement →  (down the concentration gradient)' : 'equilibrium: movement both ways, no net change', W / 2, 366, {size: 12, color: C.ink, weight: 700});
 }
 
@@ -83,7 +89,7 @@ const ELEMENTS = [['H', 'Hydrogen', 1, 0], ['C', 'Carbon', 6, 6], ['O', 'Oxygen'
 function atom(g, t) {
   const k = Math.floor(t / 4) % ELEMENTS.length, [sym, name, Z, N] = ELEMENTS[k], f = Math.min(1, (t % 4) / .8);
   const shells = []; let left = Z; for (const cap of [2, 8, 8, 2]) { if (left <= 0) break; shells.push(Math.min(cap, left)); left -= cap; }
-  const cx = 210, cy = 190;
+  const cx = 210, cy = 190, n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
   shells.forEach((n, i) => {
     const r = 52 + i * 38;
     g.strokeStyle = 'rgba(217, 119, 43, .3)'; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, r, 0, 6.283); g.stroke();
@@ -91,15 +97,21 @@ function atom(g, t) {
   });
   const nuc = Math.min(14, Z + N);
   for (let i = 0; i < nuc; i++) { const a = i * 2.4, rr2 = 5 * Math.sqrt(i); dot(g, cx + Math.cos(a) * rr2, cy + Math.sin(a) * rr2, 7, i % 2 ? '#c94f4f' : '#8a8f98'); }
-  txt(g, sym, 455, 120, {size: 64, color: C.chem, weight: 800});
-  txt(g, name, 455, 170, {size: 16, color: C.ink, weight: 700});
-  txt(g, `${Z} protons · ${N} neutrons · ${Z} electrons`, 455, 205, {size: 12, color: C.dim});
-  txt(g, `Electron configuration  ${shells.join(',')}`, 455, 240, {size: 14, color: C.phys, weight: 800});
   const group = sym === 'Ar' ? 'VIII (0)' : sym === 'H' ? '–' : ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][shells[shells.length - 1] - 1];
-  txt(g, `Group ${group} · Period ${shells.length}`, 455, 272, {size: 13, color: C.ink});
-  dot(g, 380, 330, 6, '#c94f4f'); txt(g, 'proton', 392, 330, {size: 11, color: C.dim, align: 'left'});
-  dot(g, 450, 330, 6, '#8a8f98'); txt(g, 'neutron', 462, 330, {size: 11, color: C.dim, align: 'left'});
-  dot(g, 530, 330, 6, C.phys); txt(g, 'electron', 542, 330, {size: 11, color: C.dim, align: 'left'});
+  if (small) {
+    txt(g, sym, 470, 70, {size: 64, color: C.chem, weight: 800});
+    [[name, C.ink], [n(Z, 'proton'), C.dim], [n(N, 'neutron'), C.dim], [n(Z, 'electron'), C.dim], [shells.join(','), C.phys], [`Group ${group}`, C.ink], [`Period ${shells.length}`, C.ink]].forEach(([l, color], i) => txt(g, l, 470, 122 + i * 26, {size: 20, color, weight: color === C.dim ? 600 : 800}));
+  } else {
+    txt(g, sym, 455, 120, {size: 64, color: C.chem, weight: 800});
+    txt(g, name, 455, 170, {size: 16, color: C.ink, weight: 700});
+    txt(g, `${n(Z, 'proton')} · ${n(N, 'neutron')} · ${n(Z, 'electron')}`, 455, 205, {size: 12, color: C.dim});
+    txt(g, `Electron configuration  ${shells.join(',')}`, 455, 240, {size: 14, color: C.phys, weight: 800});
+    txt(g, `Group ${group} · Period ${shells.length}`, 455, 272, {size: 13, color: C.ink});
+  }
+  const [lp, ln, le] = small ? [300, 392, 494] : [380, 450, 530];
+  dot(g, lp, 330, 6, '#c94f4f'); txt(g, 'proton', lp + 12, 330, {size: 11, color: C.dim, align: 'left'});
+  dot(g, ln, 330, 6, '#8a8f98'); txt(g, 'neutron', ln + 12, 330, {size: 11, color: C.dim, align: 'left'});
+  dot(g, le, 330, 6, C.phys); txt(g, 'electron', le + 12, 330, {size: 11, color: C.dim, align: 'left'});
 }
 
 /* ---------- transverse wave ---------- */
@@ -163,6 +175,7 @@ function paint(sec) {
   const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
   if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
   const s = Math.min(w / W, h / H);
+  small = s / dpr < .75;
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
   g.setTransform(s, 0, 0, s, (w - W * s) / 2, (h - H * s) / 2);
   DRAW[id](g, sec - t0);
@@ -176,7 +189,7 @@ export function mountScene(host, id) {
   io?.disconnect(); ro?.disconnect();
   P = null; D = null;
   active = {canvas, g: canvas.getContext('2d'), id: DRAW[id] ? id : 'particles', t0: performance.now() / 1000, on: true};
-  if (RM.matches) { paint(active.t0 + 6); return; }
+  if (RM.matches) { for (let i = 0; i < 90; i++) paint(active.t0 + (active.id === 'particles' ? 2 : 6)); return; }   // one still picture
   io = new IntersectionObserver(es => { for (const e of es) active.on = e.isIntersecting; kick(); });
   io.observe(host);
   ro = new ResizeObserver(() => paint(performance.now() / 1000)); ro.observe(canvas);

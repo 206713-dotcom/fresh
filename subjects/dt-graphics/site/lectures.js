@@ -3998,7 +3998,7 @@ M.prot=function(){var s="";s+=Rc(40,150,260,20,"#e6dcc0",DK,0,1.8)+Rc(40,138,260
 M.selffin=function(){var s="";s+=T(120,24,"Painted surface","middle","font-weight:700")+Rc(40,84,160,44,"#f3c9bb",DK,0,1.8)+Rc(40,70,160,14,"#d2552f",DK,0,1.8)+T(120,60,"paint on the top only","middle","font-size:11px")+T(120,152,"scratch shows the material","middle","font-size:11px")+Pa("M110 70l10 14","none","#fff",3);
  s+=T(360,24,"Self-finishing","middle","font-weight:700")+Rc(280,70,160,58,"#6f9a6a",DK,0,1.8)+T(360,104,"colour all the way through","middle","font-size:11px;fill:#fff")+T(360,152,"no paint or varnish needed","middle","font-size:11px")+Pa("M350 70l10 14","none","#fff",3);
  s+=T(240,200,"Examples: polypropylene, acrylic, foil-covered board","middle","font-size:12px")+T(240,218,"They are shiny or coloured as supplied","middle","font-size:11px");return s};
-M.safe1=function(){var s="";s+=Rc(30,26,260,176,"#7fa889",DK,6,2)+Rc(60,70,200,100,"#f4ecd2",DK,0,1.6)+Rc(90,98,170,22,"#cfd6dc",DK,0,2)+Ci(108,109,8,"#f2c9a0",DK,1.4)+Ci(130,109,8,"#f2c9a0",DK,1.4)+T(150,90,"fingers behind the rule","middle","font-size:10px")+dL(90,120,260,120,2.2,0,DR)+Pa("M150 120l-10 22","none",DK,2.4)+Pa("M240 150l-80 -26","none",DK,0)+dL(240,60,160,60,2,0,DK,AR)+T(200,52,"pull the knife away from the body","middle","font-size:10px");
+M.safe1=function(){var s="";s+=Rc(30,26,260,176,"#7fa889",DK,6,2)+Rc(60,70,200,100,"#f4ecd2",DK,0,1.6)+Rc(90,98,170,22,"#cfd6dc",DK,0,2)+Ci(108,109,8,"#f2c9a0",DK,1.4)+Ci(130,109,8,"#f2c9a0",DK,1.4)+T(150,90,"fingers behind the rule","middle","font-size:10px")+dL(90,120,260,120,2.2,0,DR)+Pa("M150 120l-10 22","none",DK,2.4)+Pa("M240 150l-80 -26","none",DK,0)+dL(240,60,160,60,2,0,DK,AR)+T(200,52,"pull the knife away from the body","middle","font-size:11px;fill:#fff");
  s+=dNum(316,50,1)+T(334,54,"Use a cutting mat","start")+dNum(316,92,2)+T(334,96,"Metal safety rule","start")+dNum(316,134,3)+T(334,138,"Sharp, new blade","start")+dNum(316,176,4)+T(334,180,"Cap or retract after use","start");return s};
 M.safe2=function(){var s="";s+=Rc(40,60,220,120,"#dfe4e8",DK,8,2)+Rc(70,82,160,60,"rgba(188,217,242,.5)",DK,4,1.6,"stroke-dasharray='5 3'")+T(150,118,"guard in place","middle","font-size:11px")+Ci(88,158,14,DR,DK,2)+T(88,162,"STOP","middle","font-size:8px;fill:#fff;font-weight:700")+Rc(180,152,60,18,"#fff",DK,3,1.4)+T(210,165,"extraction","middle","font-size:9px")+Pa("M240 70h40","none",DK,0)+Rc(40,180,220,12,"#9aa5af",DK,0,1.6);
  s+=dNum(294,48,1)+T(312,52,"Guard stays on","start")+dNum(294,90,2)+T(312,94,"Know where the","start")+T(312,108,"emergency stop is","start")+dNum(294,142,3)+T(312,146,"Hair tied back,","start")+T(312,160,"no loose sleeves","start")+dNum(294,194,4)+T(312,198,"One person at a time","start");return s};
@@ -5142,19 +5142,119 @@ var Ci=function(x,y,r,f,s,sw,ex){return "<circle cx='"+x+"' cy='"+y+"' r='"+r+"'
 var Pa=function(d,f,s,sw,ex){return "<path d='"+d+"' fill='"+(f||"none")+"' stroke='"+(s||DK)+"' stroke-width='"+(sw===0?0:(sw||1.6))+"' stroke-linejoin='round' stroke-linecap='round'"+(ex||"")+"/>"};
 var T=function(x,y,t,a,st){return dT(x,y,t,a,st)};
 var AR=" marker-end='url(#dta)'";
-var B="font-weight:700;font-size:12px",S="font-size:10.5px";
+var B="font-weight:700;font-size:14px",S="font-size:12.5px";
 var COL=["#cfe3f5","#cfe5c9","#f3e6b0","#e5d7f2","#f3c9bb"];
-/* cards: title, n columns [head,[lines]], foot */
-var cards=function(title,cols,foot){var n=cols.length,gap=8,w=Math.floor((460-gap*(n-1))/n),s=T(240,18,title,"middle","font-weight:700;font-size:13px");
- cols.forEach(function(c,i){var x=10+i*(w+gap);s+=Rc(x,30,w,164,"#fffdf5",DK,10,1.8)+Rc(x,30,w,28,COL[i%5],DK,10,1.8)+T(x+w/2,49,c[0],"middle",B);c[1].forEach(function(t,j){s+=T(x+w/2,80+j*21,t,"middle",S)})});
- return s+T(240,220,foot,"middle","font-size:11.5px")};
+/* small pictures for the cards and steps below, 40 by 40; what is before ~ is filled, the rest is only a line */
+var IC={"User":"M20 6a6.5 6.5 0 1 0 .01 0zM7 35c0-9 5-13 13-13s13 4 13 13z",
+"Client":"M4 12h32v18H4z~M20 15a6 6 0 1 0 .01 0zM8 16v10M32 16v10",
+"Place":"M20 5c-8 0-12 6-12 12 0 8 12 18 12 18s12-10 12-18c0-6-4-12-12-12z~M20 12a5 5 0 1 0 .01 0z",
+"Context":"M20 5c-8 0-12 6-12 12 0 8 12 18 12 18s12-10 12-18c0-6-4-12-12-12z~M20 12a5 5 0 1 0 .01 0z",
+"Need":"M5 6h30v21H20l-8 8v-8H5z~M16 13a4 4 0 1 1 5 4l-1 1.5M20 22.5v.5",
+"Research":"M16 5a11 11 0 1 0 .01 0z~M24 24l11 11",
+"Brief":"M9 4h16l7 7v25H9z~M25 4v7h7M14 18h13M14 23h13M14 28h8",
+"Product":"M20 5l14 7v16l-14 7-14-7V12z~M6 12l14 7 14-7M20 19v16",
+"Feedback":"M4 6h22v15H14l-6 6v-6H4z~M30 14h6v14h-4v6l-6-6H16v-2",
+"Primary":"M6 6h28v20H18l-8 8v-8H6z~M12 13h16M12 19h10",
+"Secondary":"M4 8c6-3 12-2 16 1 4-3 10-4 16-1v24c-6-3-12-2-16 1-4-3-10-4-16-1z~M20 9v24",
+"Analysis":"M8 22h6v12H8zM17 14h6v20h-6zM26 6h6v28h-6z",
+"Specification":"M8 5h24v30H8z~M13 14l2 2 4-4M22 14h6M13 24l2 2 4-4M22 24h6",
+"Compare":"M5 14h13v16H5zM22 14h13v16H22z~M8 7h20l-4-4M32 36H12l4 3",
+"Brainstorm":"M20 4a11 11 0 0 0-6 20c1 1 1.5 3 1.5 5h9c0-2 .5-4 1.5-5a11 11 0 0 0-6-20z~M16 33h8M17.5 36h5",
+"Colour":"M14 6a9 9 0 1 0 .01 0zM26 6a9 9 0 1 0 .01 0zM20 16a9 9 0 1 0 .01 0z",
+"Shape":"M4 20h14v14H4zM27 18a8 8 0 1 0 .01 0zM14 4l8 12H6z",
+"Texture":"M5 5h30v30H5z~M5 15L15 5M5 25L25 5M5 35L35 5M15 35l20-20M25 35l10-10",
+"Appearance":"M20 5a15 15 0 1 0 .01 0z~M12 14c2-3 5-5 8-5",
+"Camera":"M4 12h8l3-5h10l3 5h8v20H4z~M20 15a7 7 0 1 0 .01 0z",
+"Render":"M4 7h32v26H4z~M4 28l9-10 7 7 5-5 11 11M27 11a3 3 0 1 0 .01 0z",
+"Photo":"M4 12h8l3-5h10l3 5h8v20H4z~M20 15a7 7 0 1 0 .01 0z",
+"Safety":"M20 4l14 5v10c0 9-6 14-14 17C12 33 6 28 6 19V9z~M13 20l5 5 9-10",
+"Fair":"M3 26a6 5 0 0 0 13 0zM24 26a6 5 0 0 0 13 0z~M20 5v30M12 35h16M9.5 10h21M9.5 10L3 26M9.5 10L16 26M30.5 10L24 26M30.5 10L37 26",
+"Law":"M9 4h16l7 7v25H9z~M20 17a4.5 4.5 0 1 0 .01 0zM17 25l-2 8 5-3 5 3-2-8",
+"Flowchart":"M12 3h16v8H12zM20 15l9 6-9 6-9-6zM12 31h16v7H12z~M20 11v4M20 27v4",
+"Gantt chart":"M8 6h12v6H8zM14 17h13v6H14zM22 28h13v6H22z~M4 3v34h33",
+"CAD":"M4 6h32v22H4z~M14 36h12M20 28v8M13 21l7-10 7 10z",
+"Drawings":"M4 6h32v28H4z~M9 12h11v8H9zM24 12h7v8h-7zM9 25h11",
+"Details":"M8 12h24v18H8z~M8 6h24M8 4v4M32 4v4M12 6l-3 0",
+"Methods":"M20 13a7 7 0 1 0 .01 0z~M20 5v5M20 30v5M5 20h5M30 20h5M9 9l4 4M27 27l4 4M31 9l-4 4M13 27l-4 4",
+"Sketch":"M27 4l9 9-20 20-11 3 3-11z~M23 8l9 9",
+"Model":"M20 5l14 7v16l-14 7-14-7V12z~M6 12l14 7 14-7M20 19v16",
+"Exploratory":"M6 14l14-7 14 7-14 7z~M6 14v13l14 7 14-7V14M20 21v13",
+"Prototype":"M20 5l14 7v16l-14 7-14-7V12z~M6 12l14 7 14-7M20 19v16M13 8.5l14 7",
+"Help":"M20 4a16 16 0 1 0 .01 0z~M15 15a5 5 0 1 1 7 5c-1.5 1-2 2-2 4M20 28.5v.5",
+"Stages":"M4 28h9v8H4zM15 18h9v18h-9zM26 8h9v28h-9z",
+"Tools":"M8 5l5 5-1 5-5 1-4-4c-1 6 3 10 9 8l15 15 6-6-15-15c2-6-2-10-8-9z",
+"Checks":"M20 4a16 16 0 1 0 .01 0z~M12 20l6 6 10-12",
+"Check":"M20 4a16 16 0 1 0 .01 0z~M12 20l6 6 10-12",
+"Test":"M9 5h22v30H9z~M14 14l3 3 5-6M14 25l3 3 5-6",
+"Note":"M8 5h24v20l-9 9H8z~M23 34v-9h9M13 13h14M13 19h10",
+"Improve":"M20 5l11 12h-6v17H15V17H9z",
+"Accuracy":"M20 4a16 16 0 1 0 .01 0z~M20 11a9 9 0 1 0 .01 0zM20 17a3 3 0 1 0 .01 0z",
+"Quality":"M20 4l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z",
+"Sustainability":"M34 6C18 6 7 12 7 23c0 6 4 10 10 10C28 33 34 22 34 6z~M6 36c4-9 11-15 19-20",
+"Size":"M4 14h32v12H4z~M10 14v5M16 14v7M22 14v5M28 14v7",
+"Card":"M6 9l22-3 6 6v22L12 36l-6-6z~M6 9l6 6 22-3M12 15v21",
+"Wood":"M12 9a8 11 0 1 0 .01 0z~M12 9h16c5 0 8 5 8 11s-3 11-8 11H12M12 14a4 6 0 1 0 .01 0z",
+"Metal":"M5 8h30v8h-11v8h11v8H5v-8h11v-8H5z",
+"Plastic":"M16 4h8v7l5 6v18H11V17l5-6z~M11 22h18M16 11h8",
+"Corrugated":"M4 9h32v4H4zM4 27h32v4H4z~M4 26c4 0 4-12 8-12s4 12 8 12 4-12 8-12 4 12 8 12",
+"Foam board":"M4 10h32v20H4z~M4 14h32M4 26h32M10 18v.5M17 22v.5M24 18v.5M31 22v.5",
+"Solid white":"M4 15h32v10H4z",
+"Hardwood":"M20 4c-8 0-13 5-13 11s5 10 13 10 13-4 13-10S28 4 20 4z~M20 17v20M20 26l5-5",
+"Softwood":"M20 3l11 14h-6l8 12H7l8-12H9z~M20 29v8",
+"Boards":"M4 9h32v5H4zM4 17h32v5H4zM4 25h32v5H4z",
+"Mild steel":"M4 25l4-9h7l5-7h9l5 9 4 2v7H4z~M12 24a4 4 0 1 0 .01 0zM29 24a4 4 0 1 0 .01 0z",
+"High carbon":"M17 4h7v14h-7zM17 18h7v13l-7 5z",
+"Cast iron":"M5 12h13v14H5zM24 12h11v22H24z~M18 20h6M5 34h30",
+"Stainless":"M4 14h32v8c0 7-4 10-10 10H14C8 32 4 29 4 22z~M20 14V7c0-3 6-3 6 0",
+"Aluminium":"M12 8c0-3 16-3 16 0v24c0 3-16 3-16 0z~M12 8c0 3 16 3 16 0M12 14h16",
+"Copper":"M5 16h22v8H5z~M27 17l9-6M27 20h10M27 23l9 6",
+"Brass":"M6 16h18c5 0 7 3 7 7v3h-7c0-3-1-3-3-3H6z~M15 16V9M9 9h12M27.5 31v4",
+"Bronze":"M20 5a15 15 0 1 0 .01 0z~M20 13a7 7 0 1 0 .01 0z",
+"Thermoplastic":"M5 28c8 0 8-14 15-14s7 14 15 14v6c-10 0-10-13-15-13S15 34 5 34z~M14 9c0-3 3-2 3-5M22 9c0-3 3-2 3-5",
+"Thermosetting":"M8 16h24v18H8z~M13 16v-5a7 7 0 0 1 14 0v5M20 23v5",
+"Composites":"M5 10h30v20H5z~M5 17h30M5 24h30M12 10v20M20 10v20M28 10v20",
+"Smart":"M16 4h8v18a8 8 0 1 1-8 0z~M20 12v14",
+"Temporary":"M12 5h16v7H12zM17 12h6v18l-3 6-3-6z~M17 17l6 2M17 22l6 2M17 27l6 2",
+"Permanent":"M4 18h32v6H4zM4 24h32v6H4z~M14 18c0-7 12-7 12 0",
+"3D print":"M13 21h14v13H13z~M5 36V4h30v32zM20 4v9l-3 0 3 5 3-5h-3",
+"Laser cut":"M4 30h32v5H4z~M20 4v26M14 4h12v7H14zM15 26l-3-3M25 26l3-3",
+"CNC":"M4 28h32v7H4zM14 4h12v10H14z~M20 14v14M17 18l6 2M17 23l6 2",
+"Reverse":"M4 8h18v4H4zM18 28h18v4H18z~M20 10v20M20 20v.5M8 5L4 10l4 5M32 25l4 5-4 5",
+"Parallel":"M6 8h22v4H6zM12 28h22v4H12z~M9 10l6 20M25 10l6 20",
+"Bell crank":"M8 5h6v20h20v6H8z~M11 28v.5M11 9V3M31 28h6",
+"Rotary":"M20 12a8 8 0 1 0 .01 0z~M6 20a14 14 0 1 1 5 11M6 34l5-3 4 4",
+"Linear":"M8 14h12v12H8z~M24 20h12l-5-5M36 20l-5 5M4 31h32",
+"Reciprocating":"M14 13h12v12H14z~M10 19H3l4-4M3 19l4 4M30 19h7l-4-4M37 19l-4 4M4 31h32",
+"Oscillating":"M29 26a5 5 0 1 0 .01 0z~M20 4l9 23M8 28c6 9 10 9 14 9M8 28l-1 6",
+"LDR":"M10 17h20v9H10z~M3 21.5h7M30 21.5h7M12 4l5 8M19 4l5 8",
+"Thermistor":"M10 15h20v10H10z~M3 20h7M30 20h7M8 30h6L29 9",
+"Switches":"M9 23a3 3 0 1 0 .01 0zM31 23a3 3 0 1 0 .01 0z~M2 26h4M34 26h4M11 24L28 12",
+"Pot":"M8 20h24v9H8z~M2 24.5h6M32 24.5h6M20 4v13M16 12l4 5 4-5",
+"LED":"M12 10l16 10-16 10z~M4 20h8M28 20h8M28 10v20M27 7l5-5M32 10l5-5",
+"Buzzer":"M8 16a12 12 0 0 1 24 0v4H8z~M14 20v14M26 20v14M34 8l4-3M35 14h4",
+"Motor":"M20 5a15 15 0 1 0 .01 0z~M14 27V14l6 8 6-8v13",
+"Relay":"M5 9h12v22H5z~M5 15l12-4M5 22l12-4M5 29l12-4M23 30h4M27 30l6-14M33 12h4",
+"Fillet":"M5 5h15a15 15 0 0 1 15 15v15H5z",
+"Chamfer":"M5 5h17l13 13v17H5z",
+"Shell":"M5 5h30v30H5z~M11 5v24h18V5",
+"Hole":"M5 9h30v22H5z~M20 14a6 6 0 1 0 .01 0z"};
+var pic=function(k,x,y,s,f){var p=(IC[k]||"").split("~");return p[0]?"<g transform='translate("+x+" "+y+") scale("+s+")'>"+Pa(p[0],f,DK,1.7)+(p[1]?Pa(p[1],"none",DK,1.7):"")+"</g>":""};
+/* cards: title, n rows [head,[lines]], foot. Big enough to read on a phone. A line that starts with a small letter carries on the one before. */
+var cards=function(title,cols,foot){var n=cols.length,gap=6,h=Math.floor((178-gap*(n-1))/n),s=T(240,17,title,"middle","font-weight:700;font-size:15px");
+ cols.forEach(function(c,i){var y=26+i*(h+gap),lines=[""];
+  c[1].forEach(function(t,j){var add=(j?(/^[a-z]/.test(t)?" ":" \u00b7 "):"")+t,k=lines.length-1;if((lines[k]+add).length>54){lines.push(t)}else lines[k]+=add});
+  var k=Math.min(1.25,(h-10)/40),two=n<4&&h>50,m=y+h/2;
+  s+=Rc(10,y,460,h,"#fffdf5",DK,10,1.6)+Pa("M20 "+y+"h52v"+h+"h-52a10 10 0 0 1-10-10v-"+(h-20)+"a10 10 0 0 1 10-10z",COL[i%5],DK,1.6)+pic(c[0],41-20*k,m-20*k,k,"#fff");
+  if(two){var y0=m-(lines.length>1?12:5);s+=T(86,y0,c[0],"start","font-weight:700;font-size:15px");lines.forEach(function(t,j){s+=T(86,y0+18+j*16,t,"start","font-size:14px")})}
+  else{s+=T(82,m+5,c[0],"start","font-weight:700;font-size:14px");var z=lines.length>1?-3:5;lines.forEach(function(t,j){s+=T(184,m+z+j*16,t,"start","font-size:13.5px")})}});
+ return s+T(240,226,foot,"middle","font-size:13.5px")};
 /* flow: title, steps [head,sub], foot */
-var flow=function(title,st,foot){var n=st.length,gap=14,w=Math.floor((460-gap*(n-1))/n),s=T(240,18,title,"middle","font-weight:700;font-size:13px");
- st.forEach(function(c,i){var x=10+i*(w+gap);s+=Rc(x,64,w,96,COL[i%5],DK,10,1.8)+dNum(x+14,80,i+1)+T(x+w/2,114,c[0],"middle",B)+T(x+w/2,134,c[1],"middle",S);if(i<n-1)s+=dL(x+w+1,112,x+w+gap-1,112,1.6,0,DK,AR)});
- return s+T(240,200,foot,"middle","font-size:11.5px")};
+var flow=function(title,st,foot){var n=st.length,gap=20,w=Math.floor((460-gap*(n-1))/n),s=T(240,18,title,"middle","font-weight:700;font-size:15px");
+ st.forEach(function(c,i){var x=10+i*(w+gap);s+=Rc(x,38,w,146,COL[i%5],DK,12,1.8)+pic(c[0],x+w/2-28,52,1.4,"#fff")+dNum(x+16,54,i+1)+T(x+w/2,134,c[0],"middle","font-weight:700;font-size:15px")+T(x+w/2,158,c[1],"middle","font-size:13px");if(i<n-1)s+=dL(x+w+2,111,x+w+gap-2,111,2,0,DK,AR)});
+ return s+T(240,214,foot,"middle","font-size:13.5px")};
 var M={};
 M.p1user=function(){return cards("People and place",[["User",["Age and needs","Abilities","Likes and habits"]],["Client",["Pays for it","Wants it by a date","Sets a budget"]],["Place",["Where it is used","Climate","Culture and law"]]],"Ask who uses it, who pays and where it is used")};
-M.p1ergo=function(){var s=T(240,18,"Ergonomics and anthropometrics","middle","font-weight:700;font-size:13px");
+M.p1ergo=function(){var s=T(240,18,"Ergonomics and anthropometrics","middle","font-weight:700;font-size:15px");
  s+=Ci(90,70,16,"#fffdf5",DK,1.8)+Pa("M90 86v62M90 100l-26 22M90 100l26 22M90 148l-18 44M90 148l18 44","none",DK,2.4);
  s+=dL(142,54,142,192,1.4,"4 3",DR)+T(150,126,"height","start",S)+dL(60,206,120,206,1.4,"4 3",DR)+T(90,222,"reach","middle",S);
  s+=Rc(200,48,260,150,"#fffdf5",DK,10,1.8)+T(330,70,"Anthropometrics: body sizes","middle",B);
@@ -5162,32 +5262,32 @@ M.p1ergo=function(){var s=T(240,18,"Ergonomics and anthropometrics","middle","fo
  return s};
 M.p1aes=function(){return cards("Aesthetics",[["Colour",["Warm or cool","Contrast","Mood and brand"]],["Shape",["Curved or sharp","Symmetry","Proportion"]],["Texture",["Smooth or rough","Pattern","Finish and feel"]]],"Aesthetics: how a product looks, feels, sounds and smells")};
 M.p1safe=function(){return cards("Safe and fair",[["Safety",["No sharp edges","Small parts warning","Safety standards"]],["Fair",["Fair pay","Fair trade","No child labour"]],["Law",["Kitemark / CE","Copyright","Design registration"]]],"Designers must follow laws and think about people")};
-M.p1sust=function(){var s=T(240,18,"The 6 Rs of sustainability","middle","font-weight:700;font-size:13px");
+M.p1sust=function(){var s=T(240,18,"The 6 Rs of sustainability","middle","font-weight:700;font-size:15px");
  var R=["Reduce","Reuse","Recycle","Repair","Rethink","Refuse"];
  R.forEach(function(r,i){var x=14+(i%3)*154,y=40+Math.floor(i/3)*76;s+=Rc(x,y,146,62,COL[i%5],DK,12,1.8)+T(x+73,y+38,r,"middle","font-weight:700;font-size:14px")});
- s+=T(240,228,"Use fewer resources and make less waste","middle","font-size:11.5px");
+ s+=T(240,228,"Use fewer resources and make less waste","middle","font-size:13.5px");
  return s};
 M.p1ident=function(){return flow("Identify the problem",[["Need","what is missing"],["Research","user and market"],["Brief","what to design"]],"Identify a need, research it, then write a design brief")};
-M.p1spec=function(){var s=T(240,18,"Design specification","middle","font-weight:700;font-size:13px");
+M.p1spec=function(){var s=T(240,18,"Design specification","middle","font-weight:700;font-size:15px");
  s+=Rc(60,34,360,170,"#fffdf5",DK,10,1.8);
  [["Function","what it must do"],["Size","height, width, weight"],["Materials","safe and suitable"],["Cost","within budget"],["Safety","meets standards"]].forEach(function(r,i){s+=T(78,62+i*30,r[0],"start",B)+T(190,62+i*30,r[1],"start",S);if(i)s+=dL(70,48+i*30,410,48+i*30,.8,"3 3","#999")});
- return s+T(240,224,"A specification is a list of requirements a design can be tested against","middle","font-size:11px")};
-M.p1prop=function(){var s=T(240,18,"Design proposals","middle","font-weight:700;font-size:13px");
- [0,1,2].forEach(function(i){var x=14+i*154;s+=Rc(x,34,146,110,"#fffdf5",DK,8,1.8)+Rc(x+30,56,86,56,COL[i],DK,6,1.6)+T(x+73,134,"Idea "+(i+1),"middle",B)});
- s+=T(240,172,"Sketch several ideas, add notes and compare them","middle",S)+Rc(130,184,220,30,"#e7f7e9",DG,10,1.6)+T(240,204,"Choose the best against the specification","middle",S);
+ return s+T(240,224,"A specification is a list of requirements a design can be tested against","middle","font-size:13px")};
+M.p1prop=function(){var s=T(240,18,"Design proposals","middle","font-weight:700;font-size:15px");
+ [0,1,2].forEach(function(i){var x=14+i*154;s+=Rc(x,34,146,110,"#fffdf5",DK,8,1.8)+Pa(["M"+(x+38)+" 108h64v-8h-34l-18-44-10 4 16 40z","M"+(x+34)+" 108l40-56 10 7-26 38h38v11z","M"+(x+34)+" 108V84h20V58h12v26h34v24z"][i],COL[i],DK,1.8)+T(x+73,134,"Idea "+(i+1),"middle",B)});
+ s+=T(240,172,"Sketch several ideas, add notes and compare them","middle",S)+Rc(96,184,288,30,"#e7f7e9",DG,10,1.6)+T(240,204,"Choose the best against the specification","middle",S);
  return s};
 M.p1devel=function(){return flow("Developing a design",[["Model","test the idea"],["Test","with users"],["Improve","change the design"]],"Models and tests lead to a better final design")};
-M.p1plan=function(){var s=T(240,18,"Planning the making","middle","font-weight:700;font-size:13px");
+M.p1plan=function(){var s=T(240,18,"Planning the making","middle","font-weight:700;font-size:15px");
  s+=Rc(10,32,460,30,"#e8eef7",DK,6,1.4)+T(30,52,"Task","start",B);["W1","W2","W3","W4"].forEach(function(h,i){s+=T(162+i*85,52,h,"middle",B)});
  [["Marking out",0],["Cutting",1],["Joining",2],["Finishing",3]].forEach(function(r,i){var y=70+i*34;s+=T(30,y+19,r[0],"start",S)+Rc(120+r[1]*85,y+4,85,22,COL[i],DK,6,1.4)+dL(20,y+31,460,y+31,.6,"3 3","#aaa")});
- return s+T(240,224,"Gantt chart: tasks against time","middle","font-size:11.5px")};
+ return s+T(240,224,"Gantt chart: tasks against time","middle","font-size:13.5px")};
 M.p1eval=function(){return flow("Evaluating",[["Test","against spec"],["Feedback","from users"],["Improve","next version"]],"Evaluate the product and say how it could be improved")};
-M.p1sketch=function(){var s=T(240,18,"Sketch with annotations","middle","font-weight:700;font-size:13px");
+M.p1sketch=function(){var s=T(240,18,"Sketch with annotations","middle","font-weight:700;font-size:15px");
  s+=Pa("M70 160l50-40h90l-50 40z","#eaf2fb",DK,1.8)+Pa("M70 160h90v26h-90z","#cfe3f5",DK,1.8)+Pa("M160 160l50-40v26l-50 40z","#b9d3ee",DK,1.8);
  s+=dL(190,124,300,70,1.2,0,DR,AR)+T(304,74,"Material: aluminium","start",S);
  s+=dL(120,176,300,140,1.2,0,DR,AR)+T(304,144,"Rubber feet: no sliding","start",S)+dL(140,130,300,104,1.2,0,DR,AR)+T(304,108,"Slot fits phone","start",S);
- return s+T(240,224,"Notes explain materials, sizes and how it works","middle","font-size:11.5px")};
-M.p1ortho=function(){var s=T(240,16,"Orthographic (third angle)","middle","font-weight:700;font-size:13px");
+ return s+T(240,224,"Notes explain materials, sizes and how it works","middle","font-size:13.5px")};
+M.p1ortho=function(){var s=T(240,16,"Orthographic (third angle)","middle","font-weight:700;font-size:15px");
  s+=Rc(60,30,100,50,"#fffdf5",DK,0,1.8)+T(78,58,"Plan","middle",S)+dL(96,30,96,80,1.2,"5 3",DK)+dL(124,30,124,80,1.2,"5 3",DK);
  s+=Rc(60,96,100,70,"#cfe3f5",DK,0,1.8)+Ci(110,131,14,"none",DK,1.4,"")+T(110,180,"Front","middle",S);
  s+=Rc(180,96,50,70,"#cfe3f5",DK,0,1.8)+T(205,180,"End","middle",S)+dL(180,117,230,117,1.2,"5 3",DK)+dL(180,145,230,145,1.2,"5 3",DK);
@@ -5196,27 +5296,27 @@ M.p1ortho=function(){var s=T(240,16,"Orthographic (third angle)","middle","font-
  s+=Rc(270,40,190,150,"#fffdf5",DK,10,1.6)+T(365,62,"Rules","middle",B);
  ["Views line up","Dashed: hidden detail","Chain: centres","Dimensions in mm","State the scale"].forEach(function(t,i){s+=T(284,88+i*21,t,"start",S)});
  return s};
-M.p1iso=function(){var s=T(130,18,"Isometric","middle","font-weight:700;font-size:13px")+T(370,18,"Exploded","middle","font-weight:700;font-size:13px");
+M.p1iso=function(){var s=T(130,18,"Isometric","middle","font-weight:700;font-size:15px")+T(370,18,"Exploded","middle","font-weight:700;font-size:15px");
  s+=Pa("M60 130l60-30 60 30v50l-60 30-60-30z","#cfe3f5",DK,1.8)+Pa("M60 130l60 30 60-30M120 160v50","none",DK,1.8);
  s+=dL(120,210,186,210,1,"4 3",DR)+Pa("M154 210a34 34 0 0 0-3.6-15.2","none",DR,1.4)+T(160,204,"30°","start",S);
  s+=Rc(310,126,100,18,"#f3e6b0",DK,2,1.6)+Rc(320,86,80,18,"#cfe5c9",DK,2,1.6)+Rc(310,46,100,18,"#cfe3f5",DK,2,1.6)+Rc(318,176,84,18,"#e5d7f2",DK,2,1.6);
  [[64,86],[104,126],[144,176]].forEach(function(p){s+=dL(360,p[0]+16,360,p[1]-2,1.2,"4 3",DR,AR)});
- return s+T(240,226,"Guide lines show how parts fit together","middle","font-size:11.5px")};
-M.p1net=function(){var s=T(240,18,"Net of a box","middle","font-weight:700;font-size:13px");
+ return s+T(240,226,"Guide lines show how parts fit together","middle","font-size:13.5px")};
+M.p1net=function(){var s=T(240,18,"Net of a box","middle","font-weight:700;font-size:15px");
  var X=72,Y=46,w=50,h=44;
  s+=Rc(X,Y,w,h,"#cfe3f5",DK,0,1.8)+Rc(X,Y+h,w,h,"#cfe5c9",DK,0,1.8)+Rc(X,Y+2*h,w,h,"#cfe3f5",DK,0,1.8)+Rc(X-w,Y+h,w,h,"#f3e6b0",DK,0,1.8)+Rc(X+w,Y+h,w,h,"#f3e6b0",DK,0,1.8)+Rc(X+2*w,Y+h,w,h,"#cfe5c9",DK,0,1.8);
  s+=Pa("M"+(X+3*w)+" "+(Y+h+8)+"l12 4v28l-12 4z","#e5d7f2",DK,1.4)+T(X+3*w+16,Y+h+26,"tab","start",S);
  s+=dL(X,Y+h,X+w,Y+h,1.2,"4 3",DR)+dL(X,Y+2*h,X+w,Y+2*h,1.2,"4 3",DR);[0,1,2,3].forEach(function(i){s+=dL(X+i*w,Y+h,X+i*w,Y+2*h,1.2,"4 3",DR)});
  s+=Rc(300,70,160,100,"#fffdf5",DK,10,1.6)+dL(314,98,350,98,1.8,0,DK)+T(358,102,"cut line","start",S)+dL(314,124,350,124,1.6,"4 3",DR)+T(358,128,"fold line","start",S)+T(314,152,"Tabs are glued","start",S);
- return s+T(240,226,"All faces and matching edges must be present","middle","font-size:11.5px")};
+ return s+T(240,226,"All faces and matching edges must be present","middle","font-size:13.5px")};
 M.p1chart=function(){return cards("Planning tools",[["Flowchart",["Steps in order","Diamond = decision","Rectangle = process"]],["Gantt chart",["Tasks vs time","Shows overlaps","Keeps to schedule"]],["CAD",["Accurate","Easy to change","Sends file to CAM"]]],"Use charts to plan and CAD to draw and share designs")};
 M.p1model=function(){return flow("Modelling",[["Exploratory","quick, cheap"],["Test","find problems"],["Prototype","near final"]],"Models find problems before the final product is made")};
-M.p1mark=function(){var s=T(240,18,"Marking out tools","middle","font-weight:700;font-size:13px");
+M.p1mark=function(){var s=T(240,18,"Marking out tools","middle","font-weight:700;font-size:15px");
  s+=Rc(20,40,200,26,"#f3e6b0",DK,2,1.6);for(var i=0;i<10;i++)s+=dL(30+i*19,40,30+i*19,i%2?50:58,1,0);
  s+=T(120,84,"Rule: measure from the datum edge","middle",S);
  s+=Rc(240,40,220,150,"#fffdf5",DK,10,1.6);[["Card","pencil, set square"],["Wood","marking knife, gauge"],["Metal","scriber, punch"],["Plastic","felt pen on film"]].forEach(function(r,i){s+=T(254,66+i*30,r[0],"start",B)+T(320,66+i*30,r[1],"start",S)});
  s+=Pa("M40 140h160v40H40z","#e8eef7",DK,1.6)+dL(40,140,40,180,2.6,0,DR)+T(120,166,"datum edge","middle",S);
- return s+T(240,224,"Match the marking tool to the material","middle","font-size:11.5px")};
+ return s+T(240,224,"Match the marking tool to the material","middle","font-size:13.5px")};
 M.p1cut=function(){return cards("Cutting tools",[["Card",["Scissors","Craft knife","Guillotine"]],["Wood",["Tenon saw","Coping saw","Chisel"]],["Metal",["Hacksaw","Tin snips","File"]],["Plastic",["Coping saw","Laser cutter","File"]]],"CNC and laser cutters follow CAD files")};
 M.p1form=function(){return cards("Forming",[["Card",["Score","Fold"]],["Plastic",["Line bend","Vacuum form","Injection mould"]],["Wood",["Laminate","Steam bend"]],["Metal",["Bend in vice","Cast in mould"]]],"Forming shapes a material without cutting it")};
 M.p1join=function(){return cards("Joining",[["Temporary",["Screws","Nuts and bolts","Knock-down","Clips"]],["Permanent",["Adhesive","Rivets","Soldering","Welding"]]],"Can it come apart? Choose temporary or permanent")};
@@ -5227,49 +5327,49 @@ M.p1ferrous=function(){return cards("Ferrous metals",[["Mild steel",["Tough","We
 M.p1nonferrous=function(){return cards("Non-ferrous metals",[["Aluminium",["Light","Resists rust","Cans"]],["Copper",["Conducts","Ductile","Wires"]],["Brass",["Copper + zinc","Hard-wearing","Taps"]],["Bronze",["Copper + tin","Strong","Bearings"]]],"Non-ferrous = no iron, so no rust")};
 M.p1plastic=function(){return cards("Plastics",[["Thermoplastic",["Softens when hot","Can be reshaped","Acrylic, PVC, PE"]],["Thermosetting",["Sets permanently","Heat resistant","Epoxy, melamine"]]],"Thermoplastics can be recycled by reheating")};
 M.p1smart=function(){return cards("Composites and smart",[["Composites",["GRP: glass + resin","Carbon fibre","Reinforced concrete"]],["Smart",["Thermochromic","Photochromic","Shape memory alloy"]]],"Smart materials respond to a change around them")};
-M.p1struct=function(){var s=T(240,18,"Structure types","middle","font-weight:700;font-size:13px");
+M.p1struct=function(){var s=T(240,18,"Structure types","middle","font-weight:700;font-size:15px");
  s+=Pa("M60 150c-30-30 0-80 40-80s70 50 40 80z","#cfe3f5",DK,1.8)+T(100,176,"Shell","middle",B)+T(100,192,"egg, can","middle",S);
  s+=Pa("M200 150l40-80 40 80zM200 150h80M220 110h40","none",DK,2)+T(240,176,"Frame","middle",B)+T(240,192,"pylon, bike","middle",S);
  s+=Rc(340,100,80,50,"#e5d7f2",DK,0,1.8)+Rc(340,70,80,30,"#f3e6b0",DK,0,1.8)+T(380,176,"Mass","middle",B)+T(380,192,"dam, wall","middle",S);
- return s+T(240,224,"Choose the type to suit the loads","middle","font-size:11.5px")};
-M.p1load=function(){var s=T(240,18,"Static and dynamic loads","middle","font-weight:700;font-size:13px");
+ return s+T(240,224,"Choose the type to suit the loads","middle","font-size:13.5px")};
+M.p1load=function(){var s=T(240,18,"Static and dynamic loads","middle","font-weight:700;font-size:15px");
  s+=Rc(20,110,200,12,"#cfe3f5",DK,2,1.8)+dL(40,122,40,160,2,0,DK)+dL(200,122,200,160,2,0,DK)+Rc(100,76,40,34,"#f3e6b0",DK,2,1.6)+dL(120,50,120,74,1.8,0,DR,AR)+T(120,44,"static","middle",B);
  s+=Rc(260,110,200,12,"#cfe3f5",DK,2,1.8)+dL(280,122,280,160,2,0,DK)+dL(440,122,440,160,2,0,DK)+Ci(330,96,12,"#f3e6b0",DK,1.6)+dL(330,50,330,80,1.8,0,DR,AR)+Pa("M360 96h30","none",DG,1.6,AR)+T(360,44,"dynamic","middle",B);
  s+=T(120,190,"does not change","middle",S)+T(360,190,"moves or changes","middle",S);
- return s+T(240,224,"Add a factor of safety to the biggest load","middle","font-size:11.5px")};
-M.p1force=function(){var s=T(240,18,"Forces on structures","middle","font-weight:700;font-size:13px");
- var f=function(x,name,drw){return Rc(x,34,88,150,"#fffdf5",DK,10,1.6)+T(x+44,56,name,"middle",B)+drw};
+ return s+T(240,224,"Add a factor of safety to the biggest load","middle","font-size:13.5px")};
+M.p1force=function(){var s=T(240,18,"Forces on structures","middle","font-weight:700;font-size:15px");
+ var f=function(x,name,drw){return Rc(x,34,88,150,"#fffdf5",DK,10,1.6)+T(x+44,56,name,"middle","font-weight:700;font-size:12.5px")+drw};
  s+=f(10,"Tension",Rc(32,92,44,24,"#cfe3f5",DK,2,1.6)+dL(30,104,12,104,1.8,0,DR,AR)+dL(78,104,96,104,1.8,0,DR,AR));
  s+=f(104,"Compression",Rc(126,92,44,24,"#cfe3f5",DK,2,1.6)+dL(112,104,124,104,1.8,0,DR,AR)+dL(184,104,172,104,1.8,0,DR,AR));
  s+=f(198,"Shear",Rc(220,92,44,24,"#cfe3f5",DK,2,1.6)+dL(232,80,232,92,1.8,0,DR,AR)+dL(254,128,254,116,1.8,0,DR,AR));
  s+=f(292,"Bending",Pa("M314 110q22 14 44 0","none",DK,3)+dL(336,76,336,98,1.8,0,DR,AR));
  s+=f(386,"Torsion",Ci(430,108,18,"#cfe3f5",DK,1.6)+Pa("M414 96a18 18 0 0 1 28 0","none",DR,1.8,AR));
  s+=T(54,158,"pull","middle",S)+T(148,158,"push","middle",S)+T(242,158,"slide","middle",S)+T(336,158,"bow","middle",S)+T(430,158,"twist","middle",S);
- return s+T(240,212,"Pick materials to suit each force","middle","font-size:11.5px")};
-M.p1reinf=function(){var s=T(240,18,"Making frames stiffer","middle","font-weight:700;font-size:13px");
+ return s+T(240,212,"Pick materials to suit each force","middle","font-size:13.5px")};
+M.p1reinf=function(){var s=T(240,18,"Making frames stiffer","middle","font-weight:700;font-size:15px");
  s+=Pa("M40 70h110v90H40z","none",DK,3)+T(95,184,"Can collapse","middle",S)+Pa("M170 160l30-12","none",DR,1.6,AR);
  s+=Pa("M220 70h110v90H220z","none",DK,3)+Pa("M220 70l110 90","none",DG,3)+T(275,184,"Brace: triangles","middle",S);
  s+=Pa("M360 140l20-30 20 30 20-30 20 30","none",DK,3)+T(410,184,"Corrugated","middle",S);
- return s+T(240,220,"A triangle cannot change shape","middle","font-size:11.5px")};
-M.p1lever=function(){var s=T(240,18,"Three classes of lever","middle","font-weight:700;font-size:13px");
+ return s+T(240,220,"A triangle cannot change shape","middle","font-size:13.5px")};
+M.p1lever=function(){var s=T(240,18,"Three classes of lever","middle","font-weight:700;font-size:15px");
  var L=function(y,name,fx,lx,ex,down){return Rc(20,y,440,6,"#cfe3f5",DK,2,1.6)+Pa("M"+fx+" "+(y+6)+"l-8 16h16z",DG,DK,1.4)+dL(lx,y-26,lx,y-2,1.8,0,DK,AR)+T(lx+8,y-14,"L","start",S)+dL(ex,down?y-26:y-2,ex,down?y-2:y-26,1.8,0,DR,AR)+T(ex+8,y-14,"E","start",S)+T(460,y+24,name,"end",B)};
- s+=L(66,"1st class: fulcrum in the middle",240,100,380,1)+L(130,"2nd class: load in the middle",70,230,420)+L(194,"3rd class: effort in the middle",50,420,250);
+ s+=L(66,"1st: fulcrum in the middle",240,100,380,1)+L(130,"2nd: load in the middle",70,230,420)+L(194,"3rd: effort in the middle",50,420,250);
  return s+T(240,232,"F = green triangle (fulcrum), L = load, E = effort","middle",S)};
 M.p1link=function(){return cards("Linkages",[["Reverse",["Output moves","opposite way","Pop-up cards"]],["Parallel",["Parts stay","parallel","Toolbox trays"]],["Bell crank",["Turns motion","by 90°","Cycle brakes"]]],"Bars, pivots and a fixed pivot on the frame")};
-M.p1gear=function(){var s=T(240,18,"Gears: ratio = driven / driver","middle","font-weight:700;font-size:13px");
+M.p1gear=function(){var s=T(240,18,"Gears: ratio = driven / driver","middle","font-weight:700;font-size:15px");
  var G=function(cx,cy,r,n,f){var d="";for(var i=0;i<n;i++){var a=i*2*Math.PI/n;d+=dL(cx+r*Math.cos(a),cy+r*Math.sin(a),cx+(r+7)*Math.cos(a),cy+(r+7)*Math.sin(a),4,0,DK)}return d+Ci(cx,cy,r,f,DK,1.8)+Ci(cx,cy,5,DK,DK,1)};
  s+=G(92,112,18,10,"#cfe3f5")+G(178,112,56,30,"#cfe5c9");
  s+=Pa("M66 92a34 34 0 0 1 42-10","none",DR,1.8,AR)+Pa("M212 38a82 82 0 0 0-52-6","none",DR,1.8,AR);
  s+=T(78,162,"Driver 20","middle",B)+T(178,196,"Driven 60","middle",B);
- s+=Rc(310,60,150,100,"#fffdf5",DK,10,1.6)+T(385,84,"Driver 20 teeth","middle",S)+T(385,102,"Driven 60 teeth","middle",S)+T(385,128,"Ratio 3 : 1","middle","font-weight:700;font-size:13px")+T(385,148,"slower, more torque","middle",S);
- return s+T(240,226,"Meshed gears turn opposite ways","middle","font-size:11.5px")};
-M.p1pulley=function(){var s=T(240,18,"Belt and chain drives","middle","font-weight:700;font-size:13px");
+ s+=Rc(310,60,150,100,"#fffdf5",DK,10,1.6)+T(385,84,"Driver 20 teeth","middle",S)+T(385,102,"Driven 60 teeth","middle",S)+T(385,128,"Ratio 3 : 1","middle","font-weight:700;font-size:15px")+T(385,148,"slower, more torque","middle",S);
+ return s+T(240,226,"Meshed gears turn opposite ways","middle","font-size:13.5px")};
+M.p1pulley=function(){var s=T(240,18,"Belt and chain drives","middle","font-weight:700;font-size:15px");
  s+=Ci(110,100,26,"#cfe3f5",DK,1.8)+Ci(260,100,44,"#cfe5c9",DK,1.8)+dL(110,74,260,56,1.8,0,DK)+dL(110,126,260,144,1.8,0,DK);
  s+=T(110,100,"30","middle",B)+T(260,100,"90","middle",B)+T(110,170,"driver","middle",S)+T(260,170,"driven","middle",S);
  s+=Rc(340,50,124,110,"#fffdf5",DK,10,1.6)+T(402,74,"Belt: can slip","middle",S)+T(402,96,"Chain: no slip","middle",S)+T(402,124,"VR = 90 / 30 = 3","middle",B)+T(402,144,"output 3x slower","middle",S);
- return s+T(240,214,"Larger driven wheel: slower, more torque","middle","font-size:11.5px")};
+ return s+T(240,214,"Larger driven wheel: slower, more torque","middle","font-size:13.5px")};
 M.p1motion=function(){return cards("Types of motion",[["Rotary",["Turns round","Wheel"]],["Linear",["Straight line","Sliding door"]],["Reciprocating",["Back and forth","Saw"]],["Oscillating",["Swings","Pendulum"]]],"Cams, cranks and rack and pinion convert motion")};
-M.p1sym=function(){var s=T(240,18,"Circuit symbols","middle","font-weight:700;font-size:13px");
+M.p1sym=function(){var s=T(240,18,"Circuit symbols","middle","font-weight:700;font-size:15px");
  var Q=function(x,y,name,d){return Rc(x,y,104,70,"#fffdf5",DK,8,1.4)+d+T(x+52,y+62,name,"middle",S)};
  s+=Q(14,32,"Cell",dL(62,50,62,70,3.6,0)+dL(72,42,72,78,1.8,0)+dL(40,60,62,60,1.8,0)+dL(72,60,94,60,1.8,0));
  s+=Q(128,32,"Switch",dL(144,66,176,66,1.8,0)+dL(176,66,196,48,1.8,0)+dL(196,66,210,66,1.8,0));
@@ -5279,110 +5379,110 @@ M.p1sym=function(){var s=T(240,18,"Circuit symbols","middle","font-weight:700;fo
  s+=Q(128,118,"Buzzer",Ci(180,150,16,"none",DK,1.8)+T(180,155,"B","middle",B));
  s+=Q(242,118,"Motor",Ci(294,150,16,"none",DK,1.8)+T(294,155,"M","middle",B));
  s+=Q(356,118,"Transistor",Ci(408,150,18,"none",DK,1.8)+dL(398,138,398,162,2,0)+dL(398,146,414,136,1.6,0)+dL(398,156,414,166,1.6,0));
- return s+T(240,224,"V = I x R: voltage = current x resistance","middle","font-size:11.5px")};
+ return s+T(240,224,"V = I x R: voltage = current x resistance","middle","font-size:13.5px")};
 M.p1input=function(){return cards("Input components",[["LDR",["Senses light","Bright: low R","Dark: high R"]],["Thermistor",["Senses heat","NTC: hot, low R"]],["Switches",["Push to make","Reed switch","Microswitch"]],["Pot",["Variable resistor","Volume control"]]],"Inputs change resistance or open and close the circuit")};
 M.p1output=function(){return cards("Output components",[["LED",["Light","Needs resistor"]],["Buzzer",["Sound","Alarms"]],["Motor",["Movement","Needs transistor"]],["Relay",["Switches big","current"]]],"Outputs turn electricity into light, sound or movement")};
-M.p1trans=function(){var s=T(240,18,"Transistor as a switch","middle","font-weight:700;font-size:13px");
+M.p1trans=function(){var s=T(240,18,"Transistor as a switch","middle","font-weight:700;font-size:15px");
  s+=Ci(160,110,34,"#fffdf5",DK,1.8)+dL(144,90,144,130,3,0)+dL(144,102,170,84,2,0)+dL(144,118,170,138,2,0)+Pa("M170 138l-8-2 4 8z",DK,DK,1)+dL(100,110,144,110,1.8,0)+dL(170,84,170,50,1.8,0)+dL(170,138,170,176,1.8,0);
  s+=T(100,100,"base","end",S)+T(180,56,"collector","start",S)+T(180,182,"emitter","start",S);
  s+=Rc(290,50,170,120,"#fffdf5",DK,10,1.6)+T(375,74,"Small base current","middle",S)+T(375,92,"switches a large","middle",S)+T(375,110,"collector current","middle",S)+T(375,140,"PIC: input, process,","middle",S)+T(375,156,"output","middle",S);
- return s+T(240,214,"Use a base resistor to protect it","middle","font-size:11.5px")};
-M.p1loop=function(){var s=T(240,18,"Open and closed loop","middle","font-weight:700;font-size:13px");
+ return s+T(240,214,"Use a base resistor to protect it","middle","font-size:13.5px")};
+M.p1loop=function(){var s=T(240,18,"Open and closed loop","middle","font-weight:700;font-size:15px");
  var b=function(x,y,t,c){return Rc(x,y,92,34,c,DK,8,1.6)+T(x+46,y+22,t,"middle",B)};
  s+=T(16,44,"Open","start",B)+b(40,54,"Input",COL[0])+b(190,54,"Process",COL[1])+b(340,54,"Output",COL[2])+dL(134,71,188,71,1.6,0,DK,AR)+dL(284,71,338,71,1.6,0,DK,AR);
  s+=T(16,128,"Closed","start",B)+b(40,138,"Input",COL[0])+b(190,138,"Process",COL[1])+b(340,138,"Output",COL[2])+dL(134,155,188,155,1.6,0,DK,AR)+dL(284,155,338,155,1.6,0,DK,AR)+Pa("M386 172v22h-296v-22","none",DR,1.6,AR)+T(240,208,"Feedback sensor","middle",S);
- return s+T(240,230,"Feedback makes control more accurate","middle","font-size:11.5px")};
+ return s+T(240,230,"Feedback makes control more accurate","middle","font-size:13.5px")};
 M.p2choose=function(){return cards("Choosing a project",[["User",["Real person","Can answer questions"]],["Context",["Where and why","it is used"]],["Size",["Time and tools","Makeable"]]],"A good project: real user, clear context, right size")};
-M.p2rules=function(){var s=T(240,18,"How the 100 marks are shared","middle","font-weight:700;font-size:13px");
+M.p2rules=function(){var s=T(240,18,"How the 100 marks are shared","middle","font-weight:700;font-size:15px");
  [["Investigating",15,0],["Designing",35,1],["Making",38,2],["Testing",12,3]].forEach(function(r,i){var y=40+i*38;s+=T(14,y+19,r[0],"start",B)+Rc(120,y+2,r[1]*8.6,26,COL[i],DK,6,1.6)+T(124+r[1]*8.6,y+20,String(r[1]),"start",B)});
- return s+T(240,214,"Own work only: acknowledge any AI use","middle","font-size:11.5px")};
+ return s+T(240,214,"Own work only: acknowledge any AI use","middle","font-size:13.5px")};
 M.p2invest=function(){return cards("Investigation",[["Primary",["Questionnaire","Interview","Observation"]],["Secondary",["Books and websites","Standards","Catalogues"]],["Analysis",["Existing products","Function, cost","Sustainability"]]],"Finish each part with a conclusion")};
 M.p2brief=function(){return flow("Design brief",[["User","who it is for"],["Product","what to make"],["Context","where it is used"]],"A short statement of the problem, not the solution")};
-M.p2spec=function(){var s=T(240,18,"Specification points","middle","font-weight:700;font-size:13px");
+M.p2spec=function(){var s=T(240,18,"Specification points","middle","font-weight:700;font-size:15px");
  s+=Rc(40,34,400,150,"#fffdf5",DK,10,1.8);
  [["Size","width under 200 mm"],["Strength","holds 2 kg"],["Safety","no sharp edges"],["Cost","materials under 5 pounds"],["Sustain.","recycled card used"]].forEach(function(r,i){s+=T(58,62+i*28,r[0],"start",B)+T(150,62+i*28,r[1],"start",S)});
- return s+T(240,214,"Make each point measurable so it can be tested","middle","font-size:11.5px")};
+ return s+T(240,214,"Make each point measurable so it can be tested","middle","font-size:13.5px")};
 M.p2ideas=function(){return flow("Generating ideas",[["Brainstorm","many ideas"],["Sketch","annotated"],["Compare","with the spec"]],"15 marks: a range of different, creative ideas")};
-M.p2devel=function(){var s=T(240,18,"Development cycle","middle","font-weight:700;font-size:13px");
+M.p2devel=function(){var s=T(240,18,"Development cycle","middle","font-weight:700;font-size:15px");
  [["Model",60,60],["Test",260,60],["Feedback",260,140],["Change",60,140]].forEach(function(b,i){s+=Rc(b[1],b[2],130,44,COL[i],DK,10,1.8)+T(b[1]+65,b[2]+27,b[0],"middle",B)});
  s+=dL(192,82,258,82,1.6,0,DK,AR)+dL(324,106,324,138,1.6,0,DK,AR)+dL(258,162,192,162,1.6,0,DK,AR)+dL(124,138,124,106,1.6,0,DK,AR);
- return s+T(240,214,"Repeat until the problem is solved, recording reasons","middle","font-size:11.5px")};
+ return s+T(240,214,"Repeat until the problem is solved, recording reasons","middle","font-size:13.5px")};
 M.p2final=function(){return cards("Final design proposal",[["Drawings",["Pictorial in colour","Working drawing"]],["Details",["Dimensions in mm","Materials, parts list"]],["Methods",["How it is made","Finishes"]]],"Clear enough for someone else to make it")};
 M.p2plan=function(){return flow("Production plan",[["Stages","in order"],["Tools","and materials"],["Checks","quality control"]],"10 marks: step by step with times and safety")};
 M.p2skills=function(){return cards("Making skills",[["Accuracy",["Datum edge","Measure twice"]],["Quality",["Neat joints","Smooth finish"]],["Safety",["PPE","Guards, clamps"]]],"28 marks: the largest part of the project")};
-M.p2risk=function(){var s=T(240,18,"Risk assessment","middle","font-weight:700;font-size:13px");
+M.p2risk=function(){var s=T(240,18,"Risk assessment","middle","font-weight:700;font-size:15px");
  s+=Rc(20,34,440,150,"#fffdf5",DK,8,1.6)+Rc(20,34,440,28,"#e8eef7",DK,8,1.6);
  [["Hazard",30],["Harm",150],["Control",290]].forEach(function(h){s+=T(h[1],53,h[0],"start",B)});
  [["Band saw","cut fingers","guard, push stick"],["Soldering iron","burns","use a stand"],["MDF dust","lung harm","extraction, mask"]].forEach(function(r,i){var y=84+i*34;r.forEach(function(t,j){s+=T([30,150,290][j],y,t,"start",S)});if(i<2)s+=dL(26,y+14,454,y+14,.6,"3 3","#aaa")});
- return s+T(240,214,"Name the hazard, the harm and the control","middle","font-size:11.5px")};
+ return s+T(240,214,"Name the hazard, the harm and the control","middle","font-size:13.5px")};
 M.p2record=function(){return flow("Recording making",[["Photo","dated"],["Note","what and why"],["Check","measure"]],"The product is not submitted, so evidence is vital")};
-M.p2test=function(){var s=T(240,18,"Testing against the specification","middle","font-weight:700;font-size:13px");
+M.p2test=function(){var s=T(240,18,"Testing against the specification","middle","font-weight:700;font-size:15px");
  s+=Rc(20,34,440,150,"#fffdf5",DK,8,1.6)+Rc(20,34,440,28,"#e8eef7",DK,8,1.6);
  [["Requirement",30],["Test",170],["Result",340]].forEach(function(h){s+=T(h[1],53,h[0],"start",B)});
- [["holds 2 kg","load with 2 kg","pass"],["width < 200 mm","measure","pass"],["stable","push test","fail"]].forEach(function(r,i){var y=84+i*34;s+=T(30,y,r[0],"start",S)+T(170,y,r[1],"start",S)+T(340,y,r[2],"start","font-weight:700;font-size:11px;fill:"+(r[2]==="pass"?DG:DR));if(i<2)s+=dL(26,y+14,454,y+14,.6,"3 3","#aaa")});
- return s+T(240,214,"Ask the user for feedback too","middle","font-size:11.5px")};
+ [["holds 2 kg","load with 2 kg","pass"],["width < 200 mm","measure","pass"],["stable","push test","fail"]].forEach(function(r,i){var y=84+i*34;s+=T(30,y,r[0],"start",S)+T(170,y,r[1],"start",S)+T(340,y,r[2],"start","font-weight:700;font-size:13px;fill:"+(r[2]==="pass"?DG:DR));if(i<2)s+=dL(26,y+14,454,y+14,.6,"3 3","#aaa")});
+ return s+T(240,214,"Ask the user for feedback too","middle","font-size:13.5px")};
 M.p2eval=function(){return cards("Evaluation",[["Specification",["Point by point","Evidence"]],["Sustainability",["Materials, waste","Repair, recycle"]],["Improve",["Specific changes","With reasons"]]],"Judge the product and say what you would change")};
-M.p3what=function(){var s=T(240,18,"Fusion = CAD + CAM","middle","font-weight:700;font-size:13px");
+M.p3what=function(){var s=T(240,18,"Fusion = CAD + CAM","middle","font-weight:700;font-size:15px");
  s+=Rc(20,44,170,90,COL[0],DK,12,1.8)+T(105,84,"CAD","middle","font-weight:700;font-size:16px")+T(105,106,"design on screen","middle",S);
  s+=Rc(290,44,170,90,COL[1],DK,12,1.8)+T(375,84,"CAM","middle","font-weight:700;font-size:16px")+T(375,106,"prepare to make","middle",S);
  s+=T(240,96,"+","middle","font-weight:700;font-size:22px")+dL(105,136,105,166,1.6,0,DK,AR)+dL(375,136,375,166,1.6,0,DK,AR);
  s+=Rc(20,168,170,34,"#fffdf5",DK,8,1.6)+T(105,190,"3D model, drawing, render","middle",S)+Rc(290,168,170,34,"#fffdf5",DK,8,1.6)+T(375,190,"3D printer, laser, CNC","middle",S);
- return s+T(240,226,"Saved in the cloud; free for eligible students","middle","font-size:11.5px")};
-M.p3ui=function(){var s=T(240,14,"The Fusion screen","middle","font-weight:700;font-size:13px");
+ return s+T(240,226,"Saved in the cloud; free for eligible students","middle","font-size:13.5px")};
+M.p3ui=function(){var s=T(240,14,"The Fusion screen","middle","font-weight:700;font-size:15px");
  s+=Rc(20,24,440,190,"#fffdf5",DK,6,1.8)+Rc(20,24,440,28,COL[0],DK,6,1.4)+T(240,43,"Toolbar: Sketch, Extrude, Fillet ...","middle",S);
  s+=Rc(20,52,90,132,COL[1],DK,0,1.4)+T(65,72,"Browser","middle",B)+T(65,90,"bodies","middle",S)+T(65,106,"sketches","middle",S)+T(65,122,"components","middle",S);
  s+=Rc(110,52,350,132,"#ffffff",DK,0,1.4)+T(260,120,"Canvas: the 3D view","middle",B);
  s+=Rc(406,58,48,40,COL[3],DK,4,1.4)+T(430,82,"ViewCube","middle","font-size:9.5px");
  s+=Rc(20,184,440,30,COL[2],DK,6,1.4)+T(240,203,"Timeline: every step in order","middle",S);
  return s};
-M.p3sketch=function(){var s=T(240,18,"Sketch to profile","middle","font-weight:700;font-size:13px");
+M.p3sketch=function(){var s=T(240,18,"Sketch to profile","middle","font-weight:700;font-size:15px");
  s+=Rc(30,60,120,80,"#fffdf5",DK,0,1.6)+Pa("M50 120l30-40h50v40z","none",DK,2.2)+T(90,160,"1 Draw on a plane","middle",S);
  s+=dL(158,100,196,100,1.6,0,DK,AR);
  s+=Rc(200,60,120,80,"#fffdf5",DK,0,1.6)+Pa("M220 120l30-40h50v40z",COL[0],DK,2.2)+T(260,160,"2 Closed profile","middle",S);
  s+=dL(328,100,366,100,1.6,0,DK,AR);
  s+=Pa("M380 120l30-40h40v40z",COL[1],DK,2)+Pa("M380 120v22h70v-22M450 120l0 22",COL[1],DK,2)+T(410,160,"3 Solid","middle",S);
- return s+T(240,206,"Only closed profiles can be extruded","middle","font-size:11.5px")};
-M.p3dim=function(){var s=T(240,18,"Dimensions and constraints","middle","font-weight:700;font-size:13px");
+ return s+T(240,206,"Only closed profiles can be extruded","middle","font-size:13.5px")};
+M.p3dim=function(){var s=T(240,18,"Dimensions and constraints","middle","font-weight:700;font-size:15px");
  s+=Rc(40,70,150,70,"none","#3b82f6",0,2.4)+T(115,160,"blue: not fixed","middle",S);
  s+=Rc(260,70,150,70,"none",DK,0,2.4)+dL(260,56,410,56,1.2,0,DR,AR)+dL(410,56,260,56,1.2,0,DR,AR)+T(335,50,"80 mm","middle",B)+T(335,160,"black: fully constrained","middle",S);
  s+=T(240,196,"Parallel  Perpendicular  Equal  Tangent","middle",S);
- return s+T(240,224,"Constraints control relationships; dimensions set sizes","middle","font-size:11.5px")};
-M.p3extrude=function(){var s=T(240,18,"Extrude and revolve","middle","font-weight:700;font-size:13px");
+ return s+T(240,224,"Constraints control relationships; dimensions set sizes","middle","font-size:13.5px")};
+M.p3extrude=function(){var s=T(240,18,"Extrude and revolve","middle","font-weight:700;font-size:15px");
  s+=Pa("M40 100l40-34h70l-40 34z","#eaf2fb",DK,1.8)+Pa("M110 100l40-34v50l-40 34z","#b9d3ee",DK,1.8)+Rc(40,100,70,50,COL[0],DK,0,1.8)+dL(75,125,132,77,2,0,DR,AR)+T(100,176,"Extrude: straight","middle",B);
  s+=Pa("M290 70v90","none",DR,1.8,"")+Pa("M290 70h40q16 40 0 90h-40z",COL[1],DK,2)+Pa("M290 70h-40q-16 40 0 90h40z","none",DK,1.4,' stroke-dasharray="4 3"')+T(290,176,"Revolve: round","middle",B);
  s+=T(400,100,"Join","start",S)+T(400,118,"Cut","start",S)+T(400,136,"New Body","start",S)+T(400,154,"Intersect","start",S);
- return s+T(240,214,"Pick the operation each time","middle","font-size:11.5px")};
+ return s+T(240,214,"Pick the operation each time","middle","font-size:13.5px")};
 M.p3fillet=function(){return cards("Finishing features",[["Fillet",["Rounded edge","Add last"]],["Chamfer",["Flat bevel","Angled edge"]],["Shell",["Hollow solid","Set wall thickness"]],["Hole",["Exact size","Counterbore"]]],"Fillets and chamfers go on after the main shape")};
-M.p3pattern=function(){var s=T(240,18,"Mirror and pattern","middle","font-weight:700;font-size:13px");
+M.p3pattern=function(){var s=T(240,18,"Mirror and pattern","middle","font-weight:700;font-size:15px");
  s+=Pa("M70 70h60v60h-60z",COL[0],DK,1.8)+Pa("M200 70h-60v60h60z",COL[0],DK,1.8,' stroke-dasharray="4 3"')+dL(135,60,135,140,1.4,"5 3",DR)+T(135,160,"Mirror","middle",B);
  for(var i=0;i<3;i++)for(var j=0;j<3;j++)s+=Ci(280+i*26,80+j*26,8,COL[2],DK,1.6);
  s+=T(306,160,"Rectangular","middle",B);
  for(var k=0;k<6;k++){var a=k*Math.PI/3;s+=Ci(410+28*Math.cos(a),104+28*Math.sin(a),7,COL[3],DK,1.6)}
  s+=T(410,160,"Circular","middle",B);
- return s+T(240,206,"Copies stay linked to the original feature","middle","font-size:11.5px")};
-M.p3joint=function(){var s=T(240,18,"Components and joints","middle","font-weight:700;font-size:13px");
+ return s+T(240,206,"Copies stay linked to the original feature","middle","font-size:13.5px")};
+M.p3joint=function(){var s=T(240,18,"Components and joints","middle","font-weight:700;font-size:15px");
  s+=Rc(50,110,150,60,COL[0],DK,4,1.8)+T(125,146,"Box (grounded)","middle",S)+Pa("M50 110l90-50","none",DK,5)+Ci(50,110,7,"#fff",DK,1.8)+T(100,70,"Lid","middle",B)+Pa("M70 90a30 30 0 0 1 -14 14","none",DR,1.6,AR);
  s+=Rc(270,40,190,140,"#fffdf5",DK,10,1.6)+["Rigid: fixed","Revolute: hinge","Slider: slides","Ball: any turn"].map(function(t,i){return T(286,70+i*28,t,"start",S)}).join("");
- return s+T(240,212,"Ground one part, then test the movement","middle","font-size:11.5px")};
-M.p3param=function(){var s=T(240,18,"Timeline and parameters","middle","font-weight:700;font-size:13px");
+ return s+T(240,212,"Ground one part, then test the movement","middle","font-size:13.5px")};
+M.p3param=function(){var s=T(240,18,"Timeline and parameters","middle","font-weight:700;font-size:15px");
  s+=Rc(20,44,440,34,COL[2],DK,6,1.6);["Sketch","Extrude","Fillet","Shell"].forEach(function(t,i){s+=Rc(34+i*100,52,84,18,"#fffdf5",DK,4,1.2)+T(76+i*100,65,t,"middle","font-size:10px")});
  s+=Rc(60,110,170,80,"#fffdf5",DK,8,1.6)+T(145,132,"Parameters","middle",B)+T(145,152,"Width = 80 mm","middle",S)+T(145,172,"Height = 90 mm","middle",S);
  s+=dL(232,150,290,150,1.6,0,DK,AR)+Rc(294,120,120,60,COL[0],DK,6,1.8)+T(354,154,"model updates","middle",S);
- return s+T(240,220,"Change one value and the whole model follows","middle","font-size:11.5px")};
+ return s+T(240,220,"Change one value and the whole model follows","middle","font-size:13.5px")};
 M.p3render=function(){return flow("From model to render",[["Appearance","materials, colour"],["Camera","view, light"],["Render","save image"]],"Use realistic colours and a plain background")};
-M.p3drawing=function(){var s=T(240,18,"Drawing from a model","middle","font-weight:700;font-size:13px");
+M.p3drawing=function(){var s=T(240,18,"Drawing from a model","middle","font-weight:700;font-size:15px");
  s+=Rc(20,30,440,180,"#fffdf5",DK,2,1.8)+Rc(40,50,110,70,COL[0],DK,0,1.6)+T(95,136,"Front","middle",S)+Rc(40,148,110,40,COL[0],DK,0,1.6)+T(95,200,"Plan","middle",S)+Rc(180,50,50,70,COL[0],DK,0,1.6)+T(205,136,"End","middle",S);
  s+=Pa("M290 140l30-14 30 14v30l-30 14-30-14z",COL[0],DK,1.6)+T(320,200,"Isometric","middle",S);
  s+=dL(40,44,150,44,1,0,DR,AR)+T(95,40,"80","middle","font-size:9.5px");
  s+=Rc(380,168,70,36,"none",DK,0,1.4)+T(415,184,"Title block","middle","font-size:9.5px")+T(415,198,"1:2","middle","font-size:9.5px");
  return s};
 M.p3make=function(){return cards("Making from Fusion",[["3D print",["Save as Mesh","STL or 3MF","Slicer"]],["Laser cut",["Flat sketch","Save as DXF","Check scale"]],["CNC",["Manufacture","Toolpaths","Simulate first"]]],"Check units, scale and thickness before exporting")};
-M.p3stand=function(){var s=T(240,18,"Phone stand: sketch to prototype","middle","font-weight:700;font-size:13px");
+M.p3stand=function(){var s=T(240,18,"Phone stand: sketch to prototype","middle","font-weight:700;font-size:15px");
  s+=Pa("M40 160h110v-14l-10 0-42-84-18 8 36 76h-76z",COL[0],DK,2)+T(95,184,"1 Sketch","middle",S);
  s+=Pa("M200 160h90l16-14h-70l-36-82-26 8 26 88z",COL[1],DK,2)+Pa("M200 160l16-14","none",DK,1.4)+T(250,184,"2 Extrude, slot, fillet","middle",S);
  s+=Pa("M370 160h70l12-10h-60l-30-70-20 8 28 72z",COL[2],DK,2)+T(410,184,"3 Render, print","middle",S);
  s+=dL(150,110,194,110,1.6,0,DK,AR)+dL(310,110,354,110,1.6,0,DK,AR);
- return s+T(240,220,"Test with a phone, then edit the timeline","middle","font-size:11.5px")};
+ return s+T(240,220,"Test with a phone, then edit the timeline","middle","font-size:13.5px")};
 M.p3tips=function(){return cards("Shortcuts",[["Sketch",["L line","R rectangle","C circle","D dimension"]],["Model",["E extrude","F fillet","Q press pull","M move"]],["Help",["S search","Ctrl Z undo","Check timeline","Save versions"]]],"Shortcuts can change: check the S menu")};
 return M};
 

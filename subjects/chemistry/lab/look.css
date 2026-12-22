@@ -1,0 +1,13 @@
+/* Chem Lab Bench: readable text at every size, and panels that grow on wide screens. Loaded last; js/ styles are added to the head, so sizes here are !important. */
+html .brand span, html .tb, html .zoomv, html .pal .card span, .card small, html .tab, .shelfnote, .toast, .hz, .crow, .crow span:last-child, select.tsel, .muted, .hint, .tog, .act, .rangerow output, dl.ro dd, .mount, kbd, .keys, html .back, html .search, .bin, #bin,
+.eqbar, .eqbar code, .tk-btn, .tk-btn span, .xp-tag, .xp-how summary, .now button, .l3-tag, .l3-hint, .l3-name span, .l3-acts button, .l3-acts kbd, .l3-how, .l3-how kbd, .l3-how > button, .l3-insp .l3-care, #bView3d, .tk-win > header b, .tk-b, .tk-in, .tt-tab, .tt-bar button, .tt td.sec .ce, .tk-tab th, .tk-keys button, .tk-menu h5, .tk-grid button, .tk-ov .ang, .tk-win p, .tk-win div[style*="font-size"], .hud,
+#condPane :is(small, .cp-sw, .lab, .now, .lim, .cp-cat, .cp-btn, .cp-note, .cp-warn, .hd b, .st, .eqn, .cp-req span, .cp-why, .cp-empty, .cp-pre button),
+#insp :is(p, li, small, code, td, th, .xp-go, .xp-seg button, .xp-ex b, .xp-topic summary i) { font-size: 13px !important; }
+#insp .xp-topic summary, #insp .xp > p { font-size: 14px !important; }
+.ph h2, .cat h3, html .cath, .i-cat, .i-lab, .cp-sec > h4, .tk-menu h5 { font-size: 13.5px !important; letter-spacing: 0 !important; text-transform: none !important; }
+.cp-btn[aria-pressed="true"] { box-shadow: none !important; }
+#bin { min-width: 56px; }
+@media (min-width: 1500px) { .app { grid-template-columns: 300px minmax(0, 1fr) 350px; } }
+@media (min-width: 2200px) { .app { grid-template-columns: 420px minmax(0, 1fr) 480px; } .pal > *, .insp > *, header.app-head, .app > header { zoom: 1.3; } }
+@media (max-width: 640px) { .pal .card { flex-basis: 96px !important; width: 96px !important; } }
+.l3-how > button { letter-spacing: 0 !important; text-transform: none !important; }

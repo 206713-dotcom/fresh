@@ -132,7 +132,7 @@
 
   /* a picture on the black board: graphs, points, shapes, strips and bars, in the lecture's chalk colours */
   function draw(cv, fig) {
-    const dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth || 320, H = cv.clientHeight || 220;
+    const dpr = Math.min(2, (window.devicePixelRatio || 1) * (cv.currentCSSZoom || 1)), W = cv.clientWidth || 320, H = cv.clientHeight || 220;
     if (cv.width !== Math.round(W * dpr)) cv.width = Math.round(W * dpr);
     if (cv.height !== Math.round(H * dpr)) cv.height = Math.round(H * dpr);
     const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);

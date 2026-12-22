@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="history.css?v=field-contrast">
 <script type="module" src="history-opening.js?v=planner-1"></script>
 <script src="self-mark.js?v=1"></script>
-<script type="module" src="history.js?v=quiz-2"></script>
+<script type="module" src="history.js?v=look-1j"></script>
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 
 <link rel="stylesheet" href="../fresh-subject-header.css?v=2">
@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="chemistry/fonts.css?v=quilio-2711">
 <link rel="stylesheet" href="history-landing.css?v=continuous-print">
 <link rel="stylesheet" href="history-quilio.css?v=5">
+<link rel="stylesheet" href="history-look.css?v=2">
+<script src="../figs/place.js?v=2" data-subject="history" defer></script>
 </head>
 <body class="history-gallery">
 
@@ -70,7 +72,7 @@
 <main id="main" tabindex="-1">
 <section id="history-home" class="history-view start" aria-labelledby="history-title">
   <div class="history-course-hero">
-    <canvas id="orb" aria-hidden="true"></canvas>
+    <svg class="room-floor" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="room-boards" d="M0 0h1600v200H0Z"/><path class="room-joins" d="M800-120 0 52M800-120 0 110M800-120-60 200M800-120 100 200M800-120 260 200M800-120 420 200M800-120 570 200M800-120 720 200M800-120 880 200M800-120 1030 200M800-120 1180 200M800-120 1340 200M800-120 1500 200M800-120 1660 200M800-120 1600 110M800-120 1600 52M0 26h1600M0 66h1600M0 122h1600"/></svg>
     <div class="start-top">
       <a class="dev-btn" href="#history-settings">Course settings</a>
       <span class="history-home-spacer"></span>
@@ -88,18 +90,6 @@
         </nav>
         <div class="xp-dim" aria-hidden="true"></div>
       </div>
-      <a class="lab-card" href="../study-workspaces/?subject=history#paper2">
-        <span class="lab-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none">
-          <defs><radialGradient id="history-paper-glow"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe3f8" stop-opacity="0"/></radialGradient></defs>
-          <circle cx="60" cy="60" r="56" fill="url(#history-paper-glow)"/>
-          <path d="M35 27h37l13 13v49H35z" fill="#fbfdff" stroke="#0a2440" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M72 27v13h13M45 48h25M45 58h19M45 68h13" stroke="#0a2440" stroke-width="2.4" stroke-linecap="round"/>
-          <circle class="history-lens" cx="76" cy="73" r="13" fill="#8fcbfa" fill-opacity=".7" stroke="#1673dc" stroke-width="2.4"/>
-          <path class="history-lens" d="m86 83 10 10" stroke="#1673dc" stroke-width="3" stroke-linecap="round"/>
-          <circle class="lab-p p1" cx="93" cy="40" r="3" fill="#f09a2e"/><circle class="lab-p p2" cx="101" cy="31" r="2.2" fill="#f09a2e"/>
-        </svg></span>
-        <span class="lab-txt"><span class="lab-kick">2027 · Document questions</span><b>Paper 2 source practice</b><span class="lab-sub">Read the source and answer</span><span class="lab-go">Open source desk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-      </a>
     </div>
     <div class="start-main">
       <div class="start-copy">
@@ -114,13 +104,20 @@
         </div>
       </div>
     </div>
-    <div class="start-foot">
-      <details class="live-note"><summary>Live timeline</summary><div><p>Choose a date to reveal an illustrated archive card. Swipe across the illustration or use the date buttons to move between events.</p></div></details>
+    <div class="start-wall">
+      <ul class="hang" id="history-hang" aria-label="Pictures in date order"></ul>
       <div class="orb-ctl">
-        <p class="orb-name" id="history-orb-name" aria-live="polite"></p>
+        <button type="button" class="hang-step" id="history-hang-back" aria-label="Earlier picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
         <div class="orb-chips" id="history-orb-chips" role="group" aria-label="Choose a year"></div>
-        <p class="orb-key"><span><i style="background:#63452f"></i>Context</span><span><i style="background:#854636"></i>Selected event</span><span>swipe to browse</span></p>
+        <button type="button" class="hang-step" id="history-hang-on" aria-label="Later picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+        <p class="orb-name" id="history-orb-name" aria-live="polite"></p>
       </div>
+    </div>
+    <div class="start-foot">
+      <a class="lab-card" href="../study-workspaces/?subject=history#paper2">
+        <span class="lab-art" data-art="paper2" aria-hidden="true"></span>
+        <span class="lab-txt"><span class="lab-kick">2027 · Document questions</span><b>Paper 2 source practice</b><span class="lab-sub">Read the source and answer</span><span class="lab-go">Open source desk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
     </div>
     <a class="scroll-cue" href="#history-home-more">Try a timeline and a question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
@@ -129,28 +126,31 @@
       <div><b>12</b><span>Core topics</span></div><div><b>5</b><span>Depth studies</span></div><div><b>3</b><span>Assessment components</span></div>
       <div><b id="history-recall-count">—</b><span>Recall questions</span></div><div><b id="history-written-count">—</b><span>Structured questions</span></div><div><b>2027</b><span>Exam year</span></div>
     </section>
-    <section class="hm-sec" aria-labelledby="history-timeline-title">
+    <section class="hm-sec hm-line" aria-labelledby="history-timeline-title">
       <header><p class="kicker">Interactive timelines</p><h2 id="history-timeline-title">Put events in order.</h2><p>Choose a period and move through its turning points to see how one event led to another.</p></header>
       <div class="seg" id="history-timeline-tabs" role="group" aria-label="Choose a period"></div>
       <div id="history-timeline" class="fig"></div>
       <p class="hm-note"><a id="history-timeline-lesson" href="#history-topics">Open the lesson <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </section>
+    <section class="hm-sec hm-wall" aria-labelledby="history-collection-title">
       <div class="gallery-sectionhead">
-    <h2>Explore the collection</h2>
+    <h2 id="history-collection-title">Explore the collection</h2>
+    <a class="history-home-chip" href="#history-topics">See every topic</a>
   </div>
   <div class="gallery-collection">
     <a class="gallery-exhibit" data-exhibit href="#history-topic-league">
-      <small>Room 01 / 1920</small>
-      <svg class="art" viewBox="0 0 400 230" role="img" aria-label="Stylized league illustration" xmlns="http://www.w3.org/2000/svg"><path d="M20 20h360v190H20z" fill="none" stroke="#e4cda4" opacity=".18"/><path d="M29 29h342v172H29z" fill="none" stroke="#e4cda4" opacity=".12"/><circle cx="200" cy="113" r="72" fill="none" stroke="#e4cda4" stroke-width="2"/><ellipse cx="200" cy="113" rx="36" ry="72" fill="none" stroke="#e4cda4" stroke-width="1.7"/><path d="M128 113h144M137 78h126M137 148h126M200 41v144" stroke="#e4cda4" stroke-width="1.7"/><path d="M122 186q-65-32-51-104m207 104q65-32 51-104" fill="none" stroke="#c89d67" stroke-width="3"/><ellipse cx="82" cy="104" rx="6" ry="12" transform="rotate(-30 82 104)" fill="#c89d67"/><ellipse cx="318" cy="104" rx="6" ry="12" transform="rotate(30 318 104)" fill="#c89d67"/><ellipse cx="87" cy="116" rx="6" ry="12" transform="rotate(-37 87 116)" fill="#c89d67"/><ellipse cx="313" cy="116" rx="6" ry="12" transform="rotate(37 313 116)" fill="#c89d67"/><ellipse cx="92" cy="128" rx="6" ry="12" transform="rotate(-44 92 128)" fill="#c89d67"/><ellipse cx="308" cy="128" rx="6" ry="12" transform="rotate(44 308 128)" fill="#c89d67"/><ellipse cx="97" cy="140" rx="6" ry="12" transform="rotate(-51 97 140)" fill="#c89d67"/><ellipse cx="303" cy="140" rx="6" ry="12" transform="rotate(51 303 140)" fill="#c89d67"/><ellipse cx="102" cy="152" rx="6" ry="12" transform="rotate(-58 102 152)" fill="#c89d67"/><ellipse cx="298" cy="152" rx="6" ry="12" transform="rotate(58 298 152)" fill="#c89d67"/><ellipse cx="107" cy="164" rx="6" ry="12" transform="rotate(-65 107 164)" fill="#c89d67"/><ellipse cx="293" cy="164" rx="6" ry="12" transform="rotate(65 293 164)" fill="#c89d67"/><path d="M160 198h80" stroke="#e4cda4" stroke-width="2"/></svg>
+      <small>1920</small>
+      <span class="hx-frame" data-art="league" aria-hidden="true"></span>
       <div><h3>The League of Nations</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
     </a>
     <a class="gallery-exhibit" data-exhibit href="#history-topic-usa">
-      <small>Room 02 / 1929</small>
-      <svg class="art" viewBox="0 0 400 230" role="img" aria-label="Stylized economy illustration" xmlns="http://www.w3.org/2000/svg"><path d="M20 20h360v190H20z" fill="none" stroke="#e4cda4" opacity=".18"/><path d="M29 29h342v172H29z" fill="none" stroke="#e4cda4" opacity=".12"/><path d="M72 42v155h260M88 80h235M88 120h235M88 160h235" stroke="#e4cda4" opacity=".35" fill="none"/><path d="M82 72l38 15 32-9 32 42 32-15 36 52 36-9 34 29" fill="none" stroke="#c89d67" stroke-width="5"/><path d="M96 197v-29h25v29m15 0v-43h25v43m15 0v-20h25v20m15 0v-12h25v12" fill="#384643"/><circle cx="310" cy="58" r="21" fill="#384643" stroke="#e4cda4"/><text x="310" y="65" text-anchor="middle" font-size="20" fill="#e4cda4" font-family="Georgia">$</text></svg>
+      <small>1929</small>
+      <span class="hx-frame" data-art="usa" aria-hidden="true"></span>
       <div><h3>The Great Depression</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
     </a>
     <a class="gallery-exhibit" data-exhibit href="#history-topic-outbreak-1939">
-      <small>Room 03 / 1939</small>
-      <svg class="art" viewBox="0 0 400 230" role="img" aria-label="Stylized war illustration" xmlns="http://www.w3.org/2000/svg"><path d="M20 20h360v190H20z" fill="none" stroke="#e4cda4" opacity=".18"/><path d="M29 29h342v172H29z" fill="none" stroke="#e4cda4" opacity=".12"/><path d="M54 194h292M77 194v-62h42v62m12 0V99h56v95m10 0v-42h36v42m12 0v-80h54v80m9 0v-35h25v35" fill="#384643" stroke="#e4cda4" stroke-width="2"/><path d="M159 99V68m113 46V82M141 115h32m-32 15h32m-32 15h32m81-15h36m-36 15h36" stroke="#e4cda4" stroke-width="2"/><path d="M50 51l80 20 44-17 79 24 87-25" fill="none" stroke="#c89d67" stroke-width="3" stroke-dasharray="7 5"/><path d="M327 45l13 8-12 11" stroke="#c89d67" stroke-width="3" fill="none"/></svg>
+      <small>1939</small>
+      <span class="hx-frame" data-art="outbreak-1939" aria-hidden="true"></span>
       <div><h3>The Outbreak of War</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
     </a>
   </div>
@@ -169,18 +169,18 @@
         <span><strong>The Paris Peace Conference</strong><small>27 May 1919</small></span>
         <a href="https://commons.wikimedia.org/wiki/File:The_Big_Four.jpg">Bain News Service / Library of Congress</a>
       </figcaption>
-      <div hidden><svg class="art" viewBox="0 0 400 230" role="img" aria-label="Stylized treaty illustration" xmlns="http://www.w3.org/2000/svg"><path d="M20 20h360v190H20z" fill="none" stroke="#e4cda4" opacity=".18"/><path d="M29 29h342v172H29z" fill="none" stroke="#e4cda4" opacity=".12"/><path d="M53 196h294M77 185h246M85 169h230M102 102h196v66H102z" fill="#384643" stroke="#e4cda4" stroke-width="2"/><path d="M90 103l110-57 110 57z" fill="#c89d67" stroke="#e4cda4" stroke-width="2"/><path d="M120 113v47m40-47v47m40-47v47m40-47v47m40-47v47" stroke="#e4cda4" stroke-width="12"/><path d="M181 79h38" stroke="#e4cda4" stroke-width="3"/><circle cx="200" cy="75" r="5" fill="#e4cda4"/><path d="M40 198h320" stroke="#e4cda4" stroke-width="2"/><path d="M260 39l55-10 9 56-55 10z" fill="#6b5f48" stroke="#e4cda4" stroke-width="1.5"/><path d="M272 48l38-7m-36 15 38-7m-36 15 25-5" stroke="#e4cda4" stroke-width="1.6"/><circle cx="308" cy="74" r="8" fill="#c89d67"/></svg></div></figure>
+      <div hidden><span data-art="versailles"></span></div></figure>
       </article>
     </section>
-    <section class="hm-sec" aria-labelledby="history-2027-title">
+    <section class="hm-sec hm-papers" aria-labelledby="history-2027-title">
       <div class="hm-card history-panel"><header><p class="kicker">2027 assessment</p><h2 id="history-2027-title">Choose a paper</h2><p>Paper 1 and Paper 2 are compulsory. Your school enters you for either Component 3 coursework or Paper 4.</p></header>
         <div class="gallery-workbench">
   <section class="gallery-papers history-panel" aria-labelledby="gallery-papers-title">
     <h3 id="gallery-papers-title">Papers and coursework</h3>
     <nav class="gallery-paper-links" aria-label="History exam papers">
-      <a href="#history-paper-1"><strong>Paper 1</strong><span>Structured questions<small>2 hours · 60 marks</small></span></a>
-      <a href="#history-paper-2"><strong>Paper 2</strong><span>Document questions<small>1 hour 45 minutes · 40 marks</small></span></a>
-      <a id="gallery-route" href="#history-paper-4">
+      <a href="#history-paper-1"><span class="paper-art" data-art="paper1" aria-hidden="true"></span><strong>Paper 1</strong><span>Structured questions<small>2 hours · 60 marks</small></span></a>
+      <a href="#history-paper-2"><span class="paper-art" data-art="paper2" aria-hidden="true"></span><strong>Paper 2</strong><span>Document questions<small>1 hour 45 minutes · 40 marks</small></span></a>
+      <a id="gallery-route" href="#history-paper-4"><span class="paper-art" data-art="paper4" aria-hidden="true"></span>
         <strong id="gallery-route-title">Paper 4</strong>
         <span><span id="gallery-route-description">Depth-study practice</span><small id="gallery-route-time">1 hour · 40 marks</small></span>
       </a>
@@ -245,11 +245,11 @@
       <section class="gallery-studyroom" aria-labelledby="history-studyroom-title">
     <div class="gallery-sectionhead"><h2 id="history-studyroom-title">History studyroom</h2></div>
 <nav class="history-quick" aria-label="Study shortcuts">
-  <a id="history-resume" class="history-panel" href="#history-topics"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><strong id="history-resume-label">Browse topics</strong><span>Find a Core topic or depth study.</span></a>
-  <a class="history-panel" href="#history-skills"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-skills"></use></svg><strong>Practise historical skills</strong><span>Work on causes, sources, and explanations.</span></a>
-  <a class="history-panel" href="#history-practice"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><strong>Open exam practice</strong><span>Draft answers or sit a mock exam.</span></a>
-  <a class="history-panel" href="#history-quiz"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-quiz"></use></svg><strong>Take an MCQ quiz</strong><span>Check recall and save missed topics for review.</span></a>
-  <a class="history-panel" href="#history-review"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-review"></use></svg><strong>Review your work</strong><span>Study flashcards and revisit flagged topics.</span></a>
+  <a id="history-resume" class="history-panel" href="#history-topics"><span class="quick-art" data-art="revolutions" aria-hidden="true"></span><strong id="history-resume-label">Browse topics</strong><span>Find a Core topic or depth study.</span></a>
+  <a class="history-panel" href="#history-skills"><span class="quick-art" data-art="causes" aria-hidden="true"></span><strong>Practise historical skills</strong><span>Work on causes, sources, and explanations.</span></a>
+  <a class="history-panel" href="#history-practice"><span class="quick-art" data-art="paper1" aria-hidden="true"></span><strong>Open exam practice</strong><span>Draft answers or sit a mock exam.</span></a>
+  <a class="history-panel" href="#history-quiz"><span class="quick-art" data-art="quiz" aria-hidden="true"></span><strong>Take an MCQ quiz</strong><span>Check recall and save missed topics for review.</span></a>
+  <a class="history-panel" href="#history-review"><span class="quick-art" data-art="review" aria-hidden="true"></span><strong>Review your work</strong><span>Study flashcards and revisit flagged topics.</span></a>
 </nav></section>
     </section>
     <footer class="hm-foot" aria-label="History tools">
@@ -259,13 +259,14 @@
 </section>
 
 <section class="history-section history-view" id="history-topics" hidden>
-  <div class="history-topic-intro">
-    <div>
+  <div class="history-topic-intro hall">
+    <div class="hall-words">
       <nav class="history-crumbs" aria-label="Where you are"><a href="#history-home">History</a><span>›</span><span>Topics</span></nav>
       <p class="history-rail-eyebrow">Cambridge IGCSE History 0470</p>
       <h2 id="history-topics-title" class="history-index-title" tabindex="-1">Every topic, lesson by lesson.</h2>
       <p>Pick a topic, then a lesson. Each one tells the story, gives the key dates and facts, and shows a marked model answer. Or search the notes by event, person or keyword. Revising? The <a href="key-notes/#history">Key notes</a> give each lesson on one card.</p>
     </div>
+    <div class="hall-salon" aria-hidden="true"><span class="hx-frame" data-art="revolutions"></span><span class="hx-frame" data-art="versailles"></span><span class="hx-frame" data-art="russia"></span></div>
     <div class="history-topics-progress">
       <span id="history-topics-done"></span>
       <span class="history-topics-track"><i id="history-topics-bar"></i></span>
@@ -291,20 +292,31 @@
 </section>
 <section class="history-section history-view" id="history-notes" aria-labelledby="history-notes-title" hidden>
   <a class="gallery-button history-notes-back" href="#history-topics"><span aria-hidden="true">←</span> Back to topics</a>
+  <header class="hall" id="history-notes-hall">
+    <div class="hall-words">
+      <nav id="history-notes-crumbs" class="history-crumbs" aria-label="Where you are"></nav>
+      <h2 id="history-notes-title" tabindex="-1"></h2>
+      <p id="history-notes-meta" class="history-notes-meta"></p>
+    </div>
+    <span class="hx-frame hall-picture" data-art="versailles" aria-hidden="true"></span>
+    <p class="hall-label" id="history-notes-picture"></p>
+  </header>
   <div class="history-lecture">
     <aside id="history-lesson-rail" class="history-lesson-rail" aria-label="Topics in this group"></aside>
     <article class="history-card history-notes-card">
-      <nav id="history-notes-crumbs" class="history-crumbs" aria-label="Where you are"></nav>
-      <p id="history-notes-meta" class="history-notes-meta"></p>
-      <h2 id="history-notes-title" tabindex="-1"></h2>
       <div id="history-notes-content"></div>
     </article>
     <aside id="history-lesson-toc" class="history-lesson-toc" aria-label="In this topic"></aside>
   </div>
 </section>
 <section class="history-section history-view" id="history-practice" hidden>
+  <header class="hall">
+    <div class="hall-words">
   <h2><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><span>Exam practice</span></h2>
   <p>Practise with original questions, then mark your answer against its mark scheme and levels. Everything stays on this device.</p>
+    </div>
+    <span class="hx-frame hall-picture" data-art="paper1" aria-hidden="true"></span>
+  </header>
   <nav class="history-practice-nav" aria-label="Choose a history practice paper">
     <a class="history-action history-action-secondary" href="#history-practice">All papers</a>
     <a class="history-action history-action-secondary" href="#history-paper-1">Paper 1</a>
@@ -322,8 +334,13 @@
   </nav>
 </section>
 <section class="history-section history-view" id="history-coursework" aria-labelledby="history-coursework-title" hidden>
+  <header class="hall">
+    <div class="hall-words">
   <h2 id="history-coursework-title" tabindex="-1"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><span>Coursework help</span></h2>
   <p>Plan a Cambridge IGCSE History Component 3 essay. Use your teacher’s approved question, timetable and submission guidance. Use the stage below that matches your progress.</p>
+    </div>
+    <span class="hx-frame hall-picture" data-art="paper4" aria-hidden="true"></span>
+  </header>
   <div class="history-panel history-coursework-year">
     <label for="history-coursework-year"><strong>Exam year</strong></label>
     <select id="history-coursework-year">
@@ -367,13 +384,23 @@
   </div>
 </section>
 <section class="history-section history-view" id="history-quiz" aria-labelledby="history-quiz-title" hidden>
+  <header class="hall">
+    <div class="hall-words">
   <nav id="history-quiz-crumbs" class="history-crumbs" aria-label="Where you are" hidden></nav>
   <h2 id="history-quiz-title"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-quiz"></use></svg><span>Multiple-choice quiz</span></h2>
   <p id="history-quiz-lede">Choose a topic. Answer one question at a time and see why, then find out which lessons to go back to.</p>
+    </div>
+    <span class="hx-frame hall-picture" data-art="quiz" aria-hidden="true"></span>
+  </header>
   <div id="history-quiz-list"></div>
 </section>
 <section class="history-section history-view" id="history-review" hidden>
+  <header class="hall">
+    <div class="hall-words">
   <h2><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-review"></use></svg><span>Review</span></h2>
+    </div>
+    <span class="hx-frame hall-picture" data-art="review" aria-hidden="true"></span>
+  </header>
   <div class="history-review-panel">
     <p id="history-progress"></p>
     <h3>Flagged for review</h3>
@@ -392,23 +419,29 @@
   </nav>
 </section>
 <section class="history-section history-view" id="history-flashcards" aria-labelledby="history-flashcards-title" hidden>
+  <header class="hall">
+    <div class="hall-words">
   <h2 id="history-flashcards-title"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><span>Flashcards</span></h2>
+    </div>
+    <span class="hx-frame hall-picture" data-art="cards" aria-hidden="true"></span>
+  </header>
   <div id="history-flashcards-list"></div>
 </section>
 <noscript><p>Enable JavaScript to use the studyroom tools. The revision exercises below are available now.</p></noscript>
 <section class="history-view history-section" id="history-skills" aria-labelledby="revision" hidden>
-  <div class="history-topic-intro history-skills-intro">
-    <div>
+  <div class="history-topic-intro history-skills-intro hall">
+    <div class="hall-words">
       <h2 id="revision" class="history-index-title">Historical skills</h2>
       <p>Choose a skill and write your answer. Compare it with the model, then mark it yourself with the scheme.</p>
+      <a class="gallery-button" href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-history-0470/">Find your syllabus</a>
     </div>
-    <a class="gallery-button" href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-history-0470/">Find your syllabus</a>
+    <span class="hx-frame hall-picture" data-art="compare" aria-hidden="true"></span>
   </div>
   <nav aria-label="Jump to a historical skill">
     <ul class="history-topic-grid history-skills-grid">
       <li data-skill="causes">
         <a class="history-topic-button" href="#topic-1" aria-labelledby="history-skill-label-1">
-          <span class="history-topic-art" aria-hidden="true"><svg class="gallery-icon" focusable="false"><use href="#gallery-icon-movement"></use></svg></span>
+          <span class="history-topic-art" data-art="causes" aria-hidden="true"></span>
           <span class="history-topic-caption">
             <strong class="history-topic-title" id="history-skill-label-1">Causes</strong>
             <span class="history-topic-preview">Distinguish long-term causes from short-term triggers.</span>
@@ -418,7 +451,7 @@
       </li>
       <li data-skill="sources">
         <a class="history-topic-button" href="#topic-2" aria-labelledby="history-skill-label-2">
-          <span class="history-topic-art" aria-hidden="true"><svg class="gallery-icon" focusable="false"><use href="#gallery-icon-skills"></use></svg></span>
+          <span class="history-topic-art" data-art="paper2" aria-hidden="true"></span>
           <span class="history-topic-caption">
             <strong class="history-topic-title" id="history-skill-label-2">Source evaluation</strong>
             <span class="history-topic-preview">Judge what a source can tell you and where its limits lie.</span>
@@ -428,7 +461,7 @@
       </li>
       <li data-skill="comparison">
         <a class="history-topic-button" href="#topic-3" aria-labelledby="history-skill-label-3">
-          <span class="history-topic-art" aria-hidden="true"><svg class="gallery-icon" focusable="false"><use href="#gallery-icon-rivalry"></use></svg></span>
+          <span class="history-topic-art" data-art="compare" aria-hidden="true"></span>
           <span class="history-topic-caption">
             <strong class="history-topic-title" id="history-skill-label-3">Comparing explanations</strong>
             <span class="history-topic-preview">Weigh competing explanations and support your judgement.</span>

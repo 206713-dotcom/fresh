@@ -6,87 +6,100 @@
 <script src="../fresh-class.js?v=1" data-subject="computer-science" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06271f">
 <meta name="description" content="Practise algorithms, data representation and logic.">
 <title>Computer Science | Fresh</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
-
 <link rel="stylesheet" href="../fresh-subject-header.css?v=2">
-<style>
-/* phone and iPad touch sizes for this page (additive; look comes from style.css) */
-@media (pointer: coarse) {
-  .back, .fresh-subject-bar .fresh-subject-action, .track-secondary { display: inline-flex; align-items: center; min-height: 44px; }
-  .back { margin-block: 1rem .5rem; }
-  summary { display: flex; align-items: center; min-height: 44px; }
-  .contents li a, .contents > a, .footer a { display: inline-block; padding-block: .7rem; }
-}
-@media (max-width: 560px), (max-height: 500px) and (pointer: coarse) {
-  .eyebrow { font-size: .78rem; }
-  .card-link, .track-option .code, .contents > a, .footer a, .fresh-subject-bar .fresh-subject-action { font-size: .9rem; }
-}
-.subject-hero a.cs-desk-entry { background: #0b1020; color: #dcfbef; border: 1px solid #55a78d; }
-.subject-hero a.cs-desk-entry:hover { background: #203857; }
-.cs-desk-entry span { font-family: ui-monospace, monospace; color: #3ef0b0; }
-</style>
+<link rel="stylesheet" href="chemistry/fonts.css">
+<link rel="stylesheet" href="igcse-cs/start.css?v=2">
+<link rel="modulepreload" href="igcse-cs/look-art.js?v=1">
 </head>
-<body>
+<body class="cl">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../fresh-bright.svg" width="36" height="36" alt=""></a>
   <span class="fresh-subject-title">Computer Science</span>
   <a class="fresh-subject-action" href="../#subjects">All subjects</a>
 </nav>
-<main id="main" class="wrap">
-<a class="back" href="../index.html#subjects">← All subjects</a>
-<section class="subject-hero technology">
-  <div><p class="eyebrow">Maths &amp; technology · CAMBRIDGE 0478</p>
-  <h1>Computer Science</h1><p>Practise algorithms, data representation and logic.</p>
-  <a class="button" href="python.html">Practise Python with PyQuest <span aria-hidden="true">→</span></a>
-  <a class="button cs-desk-entry" href="igcse-cs/#/exam"><span aria-hidden="true">&gt;_</span> Exam Practice Desk <span aria-hidden="true">→</span></a>
-  <a class="button cs-desk-entry" href="pyquest/index.html#pseudo"><span aria-hidden="true">▶</span> Pseudocode runner <span aria-hidden="true">→</span></a>
-  <a class="button cs-desk-entry" href="key-notes/#computer-science">Key notes <span aria-hidden="true">→</span></a></div>
-  <span class="symbol" aria-hidden="true">‹/›</span>
-</section>
-<div class="study-layout">
-  <nav class="contents" aria-label="On this page">
-    <p class="eyebrow">ON THIS PAGE</p><ol><li><a href="#topic-1">Binary</a></li><li><a href="#topic-2">Trace tables</a></li><li><a href="#topic-3">Boolean logic</a></li></ol>
-    <a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/subjects/">Find your syllabus ↗</a>
-  </nav>
-  <section class="study" aria-labelledby="revision">
+<main id="main">
+<section class="cl-hero"><div class="cl-in">
+  <div class="cl-copy">
+    <p class="cl-small">Cambridge 0478</p>
+    <h1>Computer Science</h1>
+    <p class="cl-lead">Practise algorithms, data representation and logic.</p>
+    <p class="cl-acts"><a class="cl-btn sun" href="igcse-cs/">IGCSE Computer Science <span aria-hidden="true">→</span></a>
+    <a class="cl-btn" href="python.html">Python with PyQuest <span aria-hidden="true">→</span></a></p>
+  </div>
+  <div class="cl-board" id="cl-board"><p class="cl-cap" aria-hidden="true">Tap a part of the board to open it.</p></div>
+</div></section>
+
+<section class="cl-go" aria-label="Where to go"><div class="cl-in">
+  <div class="cl-tile cl-igcse">
+    <a class="cl-main" href="igcse-cs/"><strong>IGCSE Computer Science</strong><small>Notes, simulations, questions and tests for all ten topics.</small><span class="cl-arrow" aria-hidden="true">→</span></a>
+    <ul class="cl-topics">
+      <li><a href="igcse-cs/#/topic/1" data-art="1">Data representation</a></li>
+      <li><a href="igcse-cs/#/topic/2" data-art="2">Data transmission</a></li>
+      <li><a href="igcse-cs/#/topic/3" data-art="3">Hardware</a></li>
+      <li><a href="igcse-cs/#/topic/4" data-art="4">Software</a></li>
+      <li><a href="igcse-cs/#/topic/5" data-art="5">The internet and its uses</a></li>
+      <li><a href="igcse-cs/#/topic/6" data-art="6">Automated and emerging technologies</a></li>
+      <li><a href="igcse-cs/#/topic/7" data-art="7">Algorithm design and problem-solving</a></li>
+      <li><a href="igcse-cs/#/topic/8" data-art="8">Programming</a></li>
+      <li><a href="igcse-cs/#/topic/9" data-art="9">Databases</a></li>
+      <li><a href="igcse-cs/#/topic/10" data-art="10">Boolean logic</a></li>
+    </ul>
+  </div>
+  <a class="cl-tile cl-py" href="python.html"><span class="cl-art" data-art="python" data-field="#1b5cb4"></span><span><strong>Practise Python with PyQuest</strong><small>Lessons, and a Python editor that runs in the browser.</small></span><span class="cl-arrow" aria-hidden="true">→</span></a>
+  <a class="cl-tile cl-exam" href="igcse-cs/#/exam"><span class="cl-art" data-art="exam" data-field="#ab2f45"></span><span><strong>Exam Practice Desk</strong><small>Pseudocode, 15-mark scenarios, trace tables, SQL and more.</small></span></a>
+  <a class="cl-tile cl-run" href="pyquest/index.html#pseudo"><span class="cl-art" data-art="runner" data-field="#a44217"></span><span><strong>Pseudocode runner</strong><small>Run your own pseudocode and step through it line by line.</small></span></a>
+  <a class="cl-tile cl-notes" href="key-notes/#computer-science"><span class="cl-art" data-art="notes" data-field="#5d6812"></span><span><strong>Key notes</strong><small>One card for each part of the syllabus.</small></span></a>
+</div></section>
+
+<section class="cl-study" aria-labelledby="revision"><div class="cl-in">
+  <div class="cl-study-head">
     <h2 id="revision">Revision notes</h2>
     <p>Try each question before revealing the answer. Check your exam-year syllabus for the full topic list.</p>
-    <article class="topic" id="topic-1">
-  <p class="eyebrow">TOPIC 01</p>
-  <h3>Binary</h3>
-  <p>Each binary place represents a power of two. From the right, the first four place values are 1, 2, 4 and 8.</p>
-  <div class="practice"><strong>Quick practice</strong><p>Convert binary 1011 to decimal.</p>
-    <details><summary>Reveal answer</summary><p>8 + 0 + 2 + 1 = 11.</p></details>
+    <nav class="contents" aria-label="On this page"><a href="#topic-1">Binary</a><a href="#topic-2">Trace tables</a><a href="#topic-3">Boolean logic</a>
+      <a class="out" href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/subjects/">Find your syllabus ↗</a></nav>
   </div>
-</article>
-<article class="topic" id="topic-2">
-  <p class="eyebrow">TOPIC 02</p>
-  <h3>Trace tables</h3>
-  <p>A trace table records how variables change as an algorithm runs. Track one loop iteration at a time.</p>
-  <div class="practice"><strong>Quick practice</strong><p>Start total at 0. Add 2, then 4, then 6 in a loop. List total after each iteration.</p>
-    <details><summary>Reveal answer</summary><p>The running totals are 2, 6 and 12.</p></details>
-  </div>
-</article>
-<article class="topic" id="topic-3">
-  <p class="eyebrow">TOPIC 03</p>
-  <h3>Boolean logic</h3>
-  <p>An AND operation is true only when both inputs are true. OR is true when at least one input is true. NOT reverses its input.</p>
-  <div class="practice"><strong>Quick practice</strong><p>Evaluate NOT(A AND B) when A is true and B is false.</p>
-    <details><summary>Reveal answer</summary><p>A AND B is false. NOT false is true.</p></details>
-  </div>
-</article>
-    <a class="button next" href="design-and-technology/">Next subject · Design &amp; Technology <span aria-hidden="true">→</span></a>
-  </section>
-</div>
+  <article class="cl-note" id="topic-1" style="--f:#0a7566;--s:#d9f0ea">
+    <span class="cl-art" data-art="1"></span>
+    <div class="cl-text"><h3>Binary</h3>
+      <p>Each binary place represents a power of two. From the right, the first four place values are 1, 2, 4 and 8.</p></div>
+    <div class="practice"><strong>Quick practice</strong><p>Convert binary 1011 to decimal.</p>
+      <details><summary>Reveal answer</summary><p>8 + 0 + 2 + 1 = 11.</p></details></div>
+  </article>
+  <article class="cl-note" id="topic-2" style="--f:#a44217;--s:#fae5da">
+    <span class="cl-art" data-art="7"></span>
+    <div class="cl-text"><h3>Trace tables</h3>
+      <p>A trace table records how variables change as an algorithm runs. Track one loop iteration at a time.</p></div>
+    <div class="practice"><strong>Quick practice</strong><p>Start total at 0. Add 2, then 4, then 6 in a loop. List total after each iteration.</p>
+      <details><summary>Reveal answer</summary><p>The running totals are 2, 6 and 12.</p></details></div>
+  </article>
+  <article class="cl-note" id="topic-3" style="--f:#ab2f45;--s:#fae1e4">
+    <span class="cl-art" data-art="10"></span>
+    <div class="cl-text"><h3>Boolean logic</h3>
+      <p>An AND operation is true only when both inputs are true. OR is true when at least one input is true. NOT reverses its input.</p></div>
+    <div class="practice"><strong>Quick practice</strong><p>Evaluate NOT(A AND B) when A is true and B is false.</p>
+      <details><summary>Reveal answer</summary><p>A AND B is false. NOT false is true.</p></details></div>
+  </article>
+  <a class="cl-btn next" href="design-and-technology/">Next subject · Design &amp; Technology <span aria-hidden="true">→</span></a>
+</div></section>
 </main>
-<footer class="wrap footer">
+<footer class="cl-foot"><div class="cl-in">
   <span>Fresh · Independent IGCSE revision</span>
   <a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/subjects/">Cambridge subject directory ↗</a>
   <a href="../privacy.html">Privacy notice</a>
-</footer>
+</div></footer>
+<script type="module">
+import {art, startBoard} from './igcse-cs/look-art.js?v=1';
+const GO = {igcse: ['igcse-cs/', 'IGCSE Computer Science'], python: ['python.html', 'Python with PyQuest'], exam: ['igcse-cs/#/exam', 'Exam Practice Desk'], runner: ['pyquest/index.html#pseudo', 'Pseudocode runner'], notes: ['key-notes/#computer-science', 'Key notes']};
+const box = document.getElementById('cl-board'), cap = box.querySelector('.cl-cap'), rest = cap.textContent;
+cap.insertAdjacentHTML('beforebegin', startBoard({href: n => GO[n][0], title: n => GO[n][1], label: 'A circuit board: each part opens a part of the site'}));
+for (const e of ['pointerover', 'focusin', 'pointerleave', 'focusout']) box.addEventListener(e, x => { const n = x.type === 'pointerleave' || x.type === 'focusout' ? '' : x.target.closest('.lk-part')?.dataset.n; cap.textContent = n ? GO[n][1] : rest; });
+for (const e of document.querySelectorAll('[data-art]')) e.insertAdjacentHTML('afterbegin', `<span class="cl-pic">${art(e.dataset.art, e.dataset.field)}</span>`);
+</script>
 </body>
 </html>

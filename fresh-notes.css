@@ -1,0 +1,5 @@
+/* Key words in lesson notes, marked the way Chemistry marks them: a little heavier, with a line of highlighter under the word.
+   Shared by the subjects whose own styles did not have it (loaded by figs/place.js). A site can choose its colour with --fresh-mark. */
+.fresh-key,
+.history-story strong,
+section.note > p > b, section.note > ul b, section.note > p strong { font-weight: 600; color: var(--fresh-mark-ink, inherit); background: linear-gradient(transparent 60%, var(--fresh-mark, rgba(240, 154, 46, .32)) 0); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
