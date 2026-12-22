@@ -44,6 +44,11 @@ const LitCourse = (() => {
   const KEY = "lit-course";
   const st = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "{}"); return v && typeof v === "object" ? Object.assign({ done: {}, best: {}, draft: {}, seen: {} }, v) : { done: {}, best: {}, draft: {}, seen: {} }; } catch { return { done: {}, best: {}, draft: {}, seen: {} }; } };
   const put = f => { const s = st(); f(s); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { } return s; };
+  // lessons marked done on the site before the course (twelve skills lessons with the same ids) count here too, once
+  try {
+    const old = (JSON.parse(localStorage.getItem("english-study-desk-v1") || "{}").lessons || []).filter(id => LESSONS[id]);
+    if (old.length && !st().old) put(s => { s.old = 1; old.forEach(id => { s.done[id] = s.done[id] || Date.now(); }); });
+  } catch { }
   const examYear = () => { try { return JSON.parse(localStorage.getItem("english-study-desk-v1") || "{}").examYear || 2027; } catch { return 2027; } };
   const yearsOf = t => T[t].set ? anthologySets[T[t].set]?.years || [] : T[t].text ? (textLibrary[T[t].text]?.years || []) : [];
   const forYear = t => { const y = yearsOf(t); return !y.length || y.includes(examYear()); };
@@ -206,6 +211,10 @@ const LitCourse = (() => {
     const t = T[l.topic];
     if (typeof LitFigs === "object") LitFigs.wire(root);
     put(s => { s.seen[l.id] = Date.now(); });
+    // root (#page) stays when the lesson changes, so this lesson's listeners must go with it: two lessons' listeners
+    // answering one tap marked the wrong lesson and lost the question
+    const leave = new AbortController(), { signal } = leave;
+    cleanup.push(() => leave.abort());
     // section jumps
     root.addEventListener("click", e => {
       const a = e.target.closest("[data-sec]");
@@ -216,12 +225,12 @@ const LitCourse = (() => {
       const fl = e.target.closest("[data-flip]"); if (fl) { const [a1, b1] = fl.children; a1.hidden = !a1.hidden; b1.hidden = !b1.hidden; fl.classList.toggle("is-back"); return; }
       const rv = e.target.closest("[data-reveal]");
       if (rv) { const p = $(`[data-panel="${rv.dataset.reveal}"]`, root); p.hidden = !p.hidden; rv.classList.toggle("is-on", !p.hidden); return; }
-      const done = e.target.closest("[data-done]");
+      const done = e.target.closest("button[data-done]");
       if (done) { const s = put(x => { if (x.done[l.id]) delete x.done[l.id]; else x.done[l.id] = Date.now(); }); done.className = "lc-btn" + (s.done[l.id] ? " ghost" : ""); done.textContent = s.done[l.id] ? "Done ✓ (tap to undo)" : "Mark this lesson done"; $$(`.lc-rail a[href="#l/${l.id}"]`, root).forEach(a => a.classList.toggle("is-done", !!s.done[l.id])); return; }
       const o = e.target.closest(".lc-opts button");
       if (o) return answer(o);
       if (e.target.closest("[data-retry]")) { $$(".lc-q", root).forEach(q => { delete q.dataset.done; $$("button", q).forEach(b => { b.disabled = false; delete b.dataset.result; }); $(".lc-why", q).hidden = true; }); $(".lc-score", root).textContent = ""; e.target.hidden = true; }
-    });
+    }, { signal });
     function answer(b) {
       const q = b.closest(".lc-q"); if (q.dataset.done) return;
       const right = +b.dataset.o === +q.dataset.a, x = d.check[+q.dataset.i];
@@ -256,7 +265,7 @@ const LitCourse = (() => {
         } catch {
           if (status) status.textContent = "Passage remains available until you leave this page.";
         }
-      });
+      }, { signal });
       // the student's ticks: a level of their own, on the year's scale (the top levels only if every tick is true)
       root.addEventListener("change", e => {
         if (!e.target.matches("[data-ao]")) return;
@@ -267,7 +276,7 @@ const LitCourse = (() => {
           const b = LitEssay.band(L, examYear(), true);
           $(".lc-level", root).textContent = `Your ticks suggest about ${b.name} (${b.range} marks).${n === all ? " If every tick is honestly true, ask your teacher whether it reaches the top: that needs insight a checklist cannot see." : ""}${w < 350 && n >= all - 2 ? " Answers under about 400 words rarely sustain an argument at the top levels." : ""}`;
         }).catch(() => { });
-      });
+      }, { signal });
       // the read: counted on this device, set against the level descriptors
       root.addEventListener("click", e => {
         const go = e.target.closest("[data-essay-read]"); if (!go) return;
@@ -279,7 +288,7 @@ const LitCourse = (() => {
           .then(r => { out.innerHTML = LitEssay.html(r, examYear()); note.textContent = "Read just now. Change your essay and read it again as often as you like."; go.textContent = "Read it again"; })
           .catch(() => { note.textContent = "The read could not open. Check your connection and try again."; })
           .finally(() => { go.disabled = false; });
-      });
+      }, { signal });
     }
     // contents highlight
     if (window.IntersectionObserver) {
@@ -373,6 +382,20 @@ const LitCourse = (() => {
   }
   const hash = s => { let h = 5381; for (const c of String(s)) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
 
+  // where the student is, for My progress and the home page: each topic set for their year, what is next, drafts, last lesson
+  function progress() {
+    // GIS studies Volume 1, so another volume's poems count only once the student has opened one
+    const s = st(), mine = id => forYear(id) && (!T[id].set || id === "v1" || T[id].lessons.some(x => s.seen[x[0]] || s.done[x[0]]));
+    const topics = ORDER.filter(mine).map(id => {
+      const t = T[id], done = t.lessons.filter(x => s.done[x[0]]).length, next = t.lessons.find(x => !s.done[x[0]]);
+      return { id, name: t.name, done, total: t.lessons.length, next: next && { id: next[0], title: next[1] }, dot: STAGE_OF[t.stage].dot };
+    });
+    const last = Object.entries(s.seen).filter(([id]) => LESSONS[id]).sort((a, b) => b[1] - a[1])[0];
+    return { topics, done: topics.reduce((n, t) => n + t.done, 0), total: topics.reduce((n, t) => n + t.total, 0), started: ALL.some(l => s.done[l.id] || s.seen[l.id]),
+      drafts: Object.entries(s.draft).filter(([id, x]) => LESSONS[id] && String(x).trim()).map(([id, x]) => ({ id, title: LESSONS[id].title, words: words(x) })),
+      last: last && { id: last[0], at: last[1], title: LESSONS[last[0]].title, poet: LESSONS[last[0]].poet || "" } };
+  }
+
   /* ---------- router: return true when the course handled the route ---------- */
   function render(raw, sub) {
     cleanup.forEach(f => { try { f(); } catch { } }); cleanup = [];
@@ -385,7 +408,6 @@ const LitCourse = (() => {
     const page = $("#page");
     $("#home").hidden = true; page.hidden = false;
     document.body.dataset.litRoute = "course";
-    $$(".gallery-links a").forEach(a => { if (a.hash === (raw === "cards" ? "#cards" : "#course")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (raw === "course") { document.title = (sub ? STAGE_OF[sub].name : "Course") + " | Literature Desk"; page.innerHTML = courseHtml(sub); return true; }
     if (raw === "t") { document.title = T[sub].name + " | Literature Desk"; page.innerHTML = topicHtml(sub); return true; }
     if (raw === "cards") { document.title = "Flashcards | Literature Desk"; cardsPage(page, sub); return true; }
@@ -403,5 +425,5 @@ const LitCourse = (() => {
     return true;
   }
 
-  return { render, STAGES, T, LESSONS, ALL, ORDER, load, st, count: () => ({ lessons: ALL.length, topics: ORDER.length }) };
+  return { render, STAGES, T, LESSONS, ALL, ORDER, load, st, progress, count: () => ({ lessons: ALL.length, topics: ORDER.length }) };
 })();

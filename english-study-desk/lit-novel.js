@@ -112,7 +112,7 @@ const LitNovel = (() => {
     const crumbs = `<nav class="lc-crumbs" aria-label="Breadcrumb"><a href="#course">Literature</a><i aria-hidden="true">›</i><a href="#course/prose">Prose</a><i aria-hidden="true">›</i><span>Review the novel</span></nav>`;
     const sec = (n, h, html) => `<section class="lc-sec"><h2><span>${n}</span>${esc(h)}</h2>${html}</section>`;
     root.innerHTML = `<div class="lc-page lp-page ln-page">${crumbs}
-      <header class="lc-head"><p class="lc-kicker">Paper 2 · Prose · Kiran Desai</p><h1 class="page-title" tabindex="-1">Review the novel</h1>
+      <header class="lc-head"><p class="lc-kicker">Paper 1 · Prose · Kiran Desai</p><h1 class="page-title" tabindex="-1">Review the novel</h1>
         <p><i>Hullabaloo in the Guava Orchard</i> as a whole: the story in five parts, how each theme runs through it, who matters where, the quotations to learn and a quick test. For the exam you need the <b>whole</b> novel in your head, so you can link a passage to what comes before and after.</p>
         <div class="lc-row"><a class="lc-btn" href="#t/hbc">Chapter by chapter</a><a class="lc-btn ghost" href="#videos">Chapter videos</a><a class="lc-btn ghost" href="#t/hbs">Characters, themes and essays</a></div></header>
       ${sec(1, "The novel at a glance", `<p>Twenty-five chapters in five parts. Tap a chapter for its lesson and film.</p>${glance(C, s.done || {})}`)}

@@ -91,16 +91,19 @@ let timerInterval;
 function timedView() {
   const textOptions = Object.entries(timedTopics).filter(([id])=>Object.hasOwn(textLibrary,id))
     .map(([id, topic]) => '<option value="'+id+'">'+topic.title+'</option>').join("");
-  const banks = Object.entries(timedTopics).filter(([id])=>id.startsWith("bank-"))
-    .map(([id,topic])=>'<a class="secondary" href="#timed/'+id+'">'+topic.title+'</a>').join("");
+  // set texts first, then unseen skills; the larger banks and the other volumes sit under More questions
+  const years = id => anthologySets[id]?.years.includes(saved.examYear);
+  const more = Object.entries(timedTopics).filter(([id])=>id.startsWith("bank-") && id !== "bank-hullabaloo" || id !== "volume-1" && years(id))
+    .map(([id,topic])=>'<a class="secondary" data-bank="'+id+'" href="#timed/'+id+'">'+topic.title+'</a>').join("");
   return `<section class="panel timed-workspace" aria-label="Writing workspace">
     <div class="actions timed-modes" aria-label="Practice section">
+      <a class="secondary" data-bank="volume-1" href="#timed/volume-1">Set poems</a>
+      <a class="secondary" id="text-mode" href="#timed/texts">Novel and play</a>
+      ${timedTopics["bank-hullabaloo"] ? '<a class="secondary" data-bank="bank-hullabaloo" href="#timed/bank-hullabaloo">Hullabaloo by chapter</a>' : ""}
       <a class="secondary" id="poetry-mode" href="#timed/poetry">Poetry skills</a>
-      <a class="secondary" id="anthology-mode" href="#anthology">Songs of Ourselves</a>
       <a class="secondary" id="unseen-mode" href="#timed/unseen">Unseen prose</a>
-      <a class="secondary" id="text-mode" href="#timed/texts">Set-text skills</a>
     </div>
-    ${banks ? '<div class="actions timed-modes" aria-label="Section essay banks">'+banks+'</div>' : ''}
+    <details class="timed-more"><summary>More questions</summary><div class="actions timed-modes" aria-label="More question banks">${more}<a class="secondary" href="#anthology">All the poems</a></div></details>
     <label id="text-choice" hidden>Choose a text
       <select id="timed-topic">${textOptions}</select>
     </label>
@@ -362,7 +365,11 @@ function wireTimed(section) {
       $("#timed-poem").append(" · ", notes);
     }
     showPoem();
-    $("#anthology-mode").toggleAttribute("aria-current",Boolean(question.text));
+    for (const bank of document.querySelectorAll(".timed-modes [data-bank]")) {
+      const on = bank.dataset.bank === session.topic;
+      bank.toggleAttribute("aria-current", on);
+      if (on && bank.closest("details")) bank.closest("details").open = true;
+    }
     showPassage();
     const chapterBank = session.topic === "bank-hullabaloo";
     $("#hullabaloo-chapter-choice").hidden = !chapterBank;

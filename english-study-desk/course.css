@@ -119,6 +119,8 @@ body[data-lit-route="course"] #page .crumb { margin: 0; }
   .lc-lecture { grid-template-columns: minmax(0, 1fr); padding: 14px 10px 50px; } .lc-lecture > .lc-rail:first-child { position: static; max-height: none; order: 2; }
   .lc-stagepick { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lc-llist { grid-template-columns: minmax(0, 1fr); }
 }
+/* one column: the topic page already lists its lessons, so the rail under it keeps only Go to */
+@media (max-width: 900px) { .lc-topicpage > .lc-rail:first-child :is(h4:first-child, a:not(.lc-go)) { display: none; } }
 @media (max-width: 620px) {
   .lc-sheet { padding: 22px 16px 28px; border-radius: 16px; } .lc-opts { grid-template-columns: minmax(0, 1fr); } .lc-wo li, .lc-ms div { grid-template-columns: minmax(0, 1fr); }
   .lc-topic { grid-template-columns: 60px 1fr; } .lc-tno b { font-size: 30px; } .lc-nav { grid-template-columns: minmax(0, 1fr); } .lc-nav a:last-child { text-align: left; }
