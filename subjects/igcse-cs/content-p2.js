@@ -2,6 +2,8 @@
 // Topics 7-10: Algorithm design and problem-solving, Programming, Databases, Boolean logic.
 // Pseudocode follows Cambridge 0478 conventions. Truth tables and SQL results were generated
 // and checked programmatically.
+import {MORE_P2} from './written-p2.js';
+
 export const PAPER2 = [
   {
     "id": "7",
@@ -5895,3 +5897,6 @@ export const PAPER2 = [
     ]
   }
 ];
+
+// more written questions, added after each topic's own (saved marks are kept by position)
+for (const t of PAPER2) t.written.push(...(MORE_P2[t.id] || []));

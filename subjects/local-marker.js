@@ -183,6 +183,8 @@
     if (m) return { rows: [[m[1], m[3]], [m[2], m[4]]] };
     m = /^((?:[a-z]\s*=\s*[01]\s*,?\s*){2,})(?:gives|:|→)\s*[a-z]\s*=\s*([01])\s*$/i.exec(p);
     if (m) return { rows: [[m[1].replace(/[^01]/g, ''), m[2]]] };
+    m = /^([A-Z])\s*=\s*([A-Z()\s]*\b(?:AND|OR|NOT|NAND|NOR|XOR)\b[A-Z()\s]*?)(?:,\s*with .*)?$/.exec(p);
+    if (m) { const t = gatesOf(m[2]); if (t) return { out: m[1], tree: t }; }
     m = /^([a-z]) column:\s*([01](?:\s*,\s*[01])+)\s*$/i.exec(p);
     if (m) return { col: m[1].toLowerCase(), seq: m[2].replace(/[^01]/g, '') };
     // a trace table's column, "Total column: 0, 9, 21 (no change for 4)", and one row of a table to complete, "Row “Pass 1”: 3, 7, 2"
@@ -191,6 +193,21 @@
     m = /^row [“"]([^”"]+)[”"]:\s*(.+)$/i.exec(p);
     return m ? { row: cell(m[1]), vals: m[2].split(' / ').map(cell) } : null;
   }
+  /* A logic expression, "X = (A NOR B) AND (NOT C)", is read as its gates: extra brackets and the order of a gate's two
+     inputs do not matter, a different gate or grouping does. One spelling of the tree, or null when it cannot be read. */
+  function gatesOf(text) {
+    const toks = String(text).toUpperCase().replace(/\bEOR\b/g, 'XOR').match(/[A-Z]+|[()]/g) || [];
+    if (!toks.length || toks.some(t => t.length > 1 && !/^(?:AND|OR|NOT|NAND|NOR|XOR)$/.test(t))) return null;
+    let p = 0;
+    const level = (ops, next) => () => { let a = next(); while (a && ops.includes(toks[p])) { const op = toks[p++], b = next(); a = b ? '(' + [a, b].sort().join(op) + ')' : null; } return a; };
+    const one = () => { const k = toks[p++]; if (k === 'NOT') { const a = one(); return a ? '!' + a : null; } if (k === '(') { const a = or(); return toks[p++] === ')' ? a : null; } return k && /^[A-Z]$/.test(k) ? k : null; };
+    const and = level(['AND', 'NAND'], one), xor = level(['XOR'], and), or = level(['OR', 'NOR'], xor), t = or();
+    return p === toks.length ? t : null;
+  }
+  const exprHit = (a, raw) => String(raw || '').split(/[\n;,]|\.\s|\.$/).some(l => {
+    const m = /(?:^|[^A-Za-z])([A-Za-z])\s*=\s*(.+)$/.exec(l), own = l.replace(/^\s*\([a-h]\)\s*/, '');
+    return m && m[1].toUpperCase() === a.out ? gatesOf(m[2]) === a.tree : gatesOf(own) === a.tree;
+  }) ? 1 : 0;
   // one cell of a table as text: no quotes, commas or case, "half-duplex" = "half duplex", −1 = -1, 7.0 = 7
   const cell = s => String(s).toLowerCase().replace(/[“”"‘’'`]/g, '').replace(/[−–](?=\d)/g, '-').replace(/([a-z])-(?=[a-z])/g, '$1 ').replace(/[,|]+/g, ' ').replace(/(\d)\.0+(?!\d)/g, '$1').replace(/\s+/g, ' ').trim();
   const NONE = /^[-–—.]*$/;   // a cell left blank, or dashed: no change
@@ -200,7 +217,7 @@
     const lines = String(raw || '').split(/\n|;/);
     if (a.row) return lines.some(l => {
       const t = cell(l); if (!t.startsWith(a.row) && !(/[a-z]{3}/.test(a.row) && t.includes(a.row))) return false;
-      const rest = t.slice(t.indexOf(a.row) + a.row.length).replace(/^\s*(?:[:=→]|->|is an?\b|is\b|gives\b)\s*/, '').replace(/[.\s]+$/, '');
+      const rest = t.slice(t.indexOf(a.row) + a.row.length).replace(/^\s*(?:[:=→]|->|is\b|gives\b)?\s*(?:(?:an?|the) )?/, '').replace(/[.\s]+$/, '');
       return a.vals.some(v => rest === v || (/[a-z]{3}/.test(v) && (' ' + rest + ' ').includes(' ' + v + ' ') && rest.split(' ').length <= v.split(' ').length + 3));
     }) ? 1 : 0;
     const same = x => { const r = runs(x), v = a.vals; return [r, r.slice(1)].some(y => y.join('|') === v.join('|')) || (v.length > 2 && r.join('|') === v.slice(1).join('|')); };   // the row of starting values may be left out
@@ -208,7 +225,7 @@
       const edge = /^\s*\|/.test(lines[i]), head = cellsOf(lines[i], edge), at = head.indexOf(a.colOf);
       if (at >= 0 && head.length > 1) {
         const pipes = lines[i].includes('|'), col = [];
-        for (const l of lines.slice(i + 1)) { if (!l.trim()) break; const cs = cellsOf(l, edge), c = pipes || cs.length >= head.length - 1 ? cs : null; if (!c) break; col.push(c[at] || ''); }
+        for (const l of lines.slice(i + 1)) { if (!l.trim() || (pipes && !l.includes('|'))) break; const cs = cellsOf(l, edge), c = pipes || cs.length >= head.length - 1 ? cs : null; if (!c) break; col.push(c[at] || ''); }
         if (same(col)) return 1;
       }
       const own = new RegExp('^\\s*' + a.colOf.replace(/ /g, '\\s*') + '\\s*(?:column)?\\s*[:=]\\s*(.+)$', 'i').exec(lines[i]);   // Total: 0, 9, 21
@@ -218,6 +235,7 @@
   }
   function truthHit(a, b) {
     if (a.vals) return tableHit(a, b.raw);
+    if (a.tree) return exprHit(a, b.raw);
     if (a.rows) return count(a.rows.map(r => b.rows.some(x => x.length > r[0].length && x.startsWith(r[0]) && x.endsWith(r[1])))) / a.rows.length;
     const at = b.head.indexOf(a.col), cols = b.rows.filter(x => !b.head.length || x.length === b.head.length);
     const reads = i => cols.length === a.seq.length && cols.map(x => x[i] || '').join('') === a.seq;
@@ -276,7 +294,7 @@
     }
     for (const [f, name] of NAMED) { if (set.has(f)) name.forEach(w => set.add(w)); else if (name.every(w => set.has(w))) set.add(f); }
     // the lines of a truth table: each line's 0s and 1s in order, and the letters that head the columns
-    const lines = String(raw == null ? '' : raw).split(/[\n;]/), rows = lines.map(l => (l.match(/\b[01]+\b/g) || []).join('')).filter(r => r.length >= 2);
+    const lines = String(raw == null ? '' : raw).split(/[\n;]/), rows = lines.map(l => /\s–\s*$/.test(l) ? '' : (l.match(/\b[01]+\b/g) || []).join('')).filter(r => r.length >= 2);
     const head = (lines.find(l => /^[\s|]*[A-Za-z](?:[\s|,]+[A-Za-z])+[\s|]*$/.test(l)) || '').toLowerCase().match(/[a-z]/g) || [];
     return { set, nums, rows, head };
   }
@@ -312,7 +330,7 @@
   function match(point, b) {
     let near = 0, hit = false;
     for (const a of derive(point)) {
-      if (a.rows || a.col || a.vals) { near = truthHit(a, b); hit = near === 1; continue; }
+      if (a.rows || a.col || a.vals || a.tree) { near = truthHit(a, b); hit = near === 1; continue; }
       if (!a.groups.length) continue;
       const r = passes(a, b); near = Math.max(near, r.n / a.groups.length);
       if (!r.ok) continue;
@@ -475,9 +493,9 @@
     if (zero && !near) return done('rules', base.reason);
     if (asks) {
       try {
-        // rows and columns of a table are checked exactly, never by the AI
-        const list = w.markScheme.map((p, i) => ({ i, point: p })).filter(it => !derive(it.point).some(a => a.rows || a.col || a.vals));
-        if (!list.length && !zero) return done('keywords', 'Every row and column of the table was checked exactly.');
+        // rows and columns of a table, and logic expressions, are checked exactly, never by the AI
+        const list = w.markScheme.map((p, i) => ({ i, point: p })).filter(it => !derive(it.point).some(a => a.rows || a.col || a.vals || a.tree));
+        if (!list.length && !zero) return done('keywords', 'Every point was checked exactly.');
         const out = await askPoints(w, answer, list, o, Infinity);
         out.forEach((v, i) => { points[i].asked = true; points[i].by = 'ai'; points[i].hit = v; });
         if (near) base.flag = null;

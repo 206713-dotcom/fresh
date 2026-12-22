@@ -1,6 +1,8 @@
 // Cambridge IGCSE Computer Science (0478, 2026–2028) – Paper 1: Computer Systems, topics 1–6
 // Original study content. Schema: see app renderer (topics → subtopics/notes/keyTerms/worked/mistakes/examTips, questions, written).
 
+import {MORE_P1} from './written-p1.js';
+
 export const PAPER1 = [
   {
     id: '1', paper: 1, emoji: '🔢',
@@ -1588,3 +1590,6 @@ export const PAPER1 = [
     ]
   }
 ];
+
+// more written questions, added after each topic's own (saved marks are kept by position)
+for (const t of PAPER1) t.written.push(...(MORE_P1[t.id] || []));
