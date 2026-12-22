@@ -20,7 +20,7 @@
 
   /* ---------------- the far end: a tall window over the garden ---------------- */
   (function end() {
-    const z = ROOM.z0, w = 34; plane(170, 80, basic({ map: skyTex() }), 0, 24, z - 40, 0).userData.mir = true;
+    const z = ROOM.z0, w = 34; plane(170, 80, basic({ map: skyTex() }), 0, 24, z - 40, 0).userData.mir = V(0, 0, -3);
     P.box(w, 3.4, 1, 0, 1.7, z - 0.4, 0xf1eee2).box(w, 3, 1, 0, 30.5, z - 0.4, 0xf1eee2);
     for (let i = 0; i <= 6; i++) P.box(i % 6 ? 0.35 : 1.4, 26, 0.7, -w / 2 + i * w / 6, 16, z - 0.3, 0xf6f7f5, 'satin'); [11, 20].forEach(y => P.box(w, 0.35, 0.7, 0, y, z - 0.3, 0xf6f7f5, 'satin')); P.box(w, 0.5, 2, 0, 3.6, z + 0.6, C.oak, 'satin');
     // light coming in over the floor
@@ -76,7 +76,7 @@
     for (let i = 0; i < n; i++) { const z = z0 + (i + 0.5) * w; P.box(3, 18.6, w - 0.08, x + k * 1.5, 9.9, z, cols[i % 5], 'satin'); [14.6, 5.4].forEach(y => { P.box(0.12, 8.7, w - 0.4, x + k * 3.05, y, z, cols[i % 5], 'satin').box(0.16, 1, 0.22, x + k * 3.14, y - 0.4, z + 1, C.steel, 'metal').box(0.06, 0.8, 1.3, x + k * 3.13, y + 2.6, z, 0xf6f5ee); for (let q = 0; q < 3; q++) P.box(0.05, 0.12, 1.5, x + k * 3.13, y + 3.6 - q * 0.3, z, 0x1d3027); }); }
     P.box(3.2, 0.5, n * w + 0.2, x + k * 1.6, 19.4, z0 + n * w / 2, C.oak, 'satin').box(2.8, 0.7, n * w, x + k * 1.4, 0.35, z0 + n * w / 2, 0x26332c); solids.push([Math.min(x, x + k * 3.2), Math.max(x, x + k * 3.2), z0, z0 + n * w]); ao(x + k * 1.6, z0 + n * w / 2, 3, n * w); strip(x + k * 1.6, 19.78, z0 + n * w / 2, n * w, side < 0 ? Math.PI / 2 : -Math.PI / 2, 0.01);
   }
-  lockers(1, 20, 14); lockers(-1, -16, 10); lockers(1, -60, 13);
+  lockers(1, 20, 14); lockers(-1, -16, 10); lockers(1, -60, 9);
   function bench(side, z, len) { const x = (side < 0 ? X0 : X1) - side * 2.2; P.box(2.8, 0.45, len, x, 4.6, z, C.oak, 'satin'); [-0.4, 0.4].forEach(k => P.box(2.2, 4.4, 0.4, x, 2.2, z + k * len, 0x26332c, 'metal')); solids.push([x - 1.4, x + 1.4, z - len / 2, z + len / 2]); ao(x, z, 2.6, len); }
   bench(-1, 60, 12); bench(1, -24, 9); bench(-1, -64, 12); plant(X0 + 3, 70, 1.15); plant(X1 - 3, 72, 1.2); plant(X0 + 3, -54, 1);
   const board = (side, z, w, h, y, paint) => { const x = side < 0 ? X0 : X1, k = -side; P.box(0.4, h + 0.8, w + 0.8, x + k * 0.2, y, z, C.oak, 'satin'); plane(w, h, basic({ map: tex(1024, Math.round(1024 * h / w), paint) }), x + k * 0.43, y, z, k * Math.PI / 2); };

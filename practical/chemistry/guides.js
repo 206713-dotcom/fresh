@@ -112,8 +112,8 @@
   insoluble('cuoh', 'Copper(II) hydroxide', 'cuso4', 'naoh', 'Cu(OH)2', 'Cu²⁺ + 2OH⁻ → Cu(OH)₂');
 
   /* ---------------- the mystery solution ---------------- */
-  const X = K.by.x; if (X) guide(T4, 'mystery', 'What is solution X?', 'A different solution every visit. Test it like a practical exam', ['goggles', 'x', 'rack', 'tube*3', 'naoh', 'nh3'], [
-    ...rackUp(3),  { t: 'Test it with sodium hydroxide and with ammonia', s: 'Use a fresh tube for each test: a few drops, then excess.', f: 'x', ok: () => did(/sodium hydroxide/) && did(/ammonia/) },
+  const X = K.by.x; if (X) guide(T4, 'mystery', 'What is solution X?', 'A different solution every visit. Test it like a practical exam', ['goggles', 'x', 'rack', 'tube*4', 'naoh', 'nh3'], [
+    ...rackUp(4), { t: 'Test it with sodium hydroxide and with ammonia', s: 'Use a fresh tube for each test: a few drops, then excess.', f: 'x', ok: () => did(/sodium hydroxide/) && did(/ammonia/) },
     { t: 'Which cation is in X?', quiz: () => ({ q: 'Use your notebook.', a: ['Al³⁺', 'Ca²⁺', 'Cu²⁺', 'Fe²⁺', 'Fe³⁺', 'Zn²⁺', 'NH₄⁺'], r: X.cat }) },
     { t: 'Now find the anion', s: 'Fetch dilute nitric acid, silver nitrate and barium nitrate, and use fresh tubes: acidify, then add one of them.', f: () => L.whereIs(!L.has('hno3') ? 'hno3' : !L.has('agno3') ? 'agno3' : 'bano3'), ok: () => did(/silver nitrate/) && did(/barium nitrate/) },
     { t: 'Which anion is in X?', quiz: () => ({ q: 'Use your notebook.', a: ['Cl⁻', 'Br⁻', 'I⁻', 'SO₄²⁻', 'NO₃⁻'], r: X.an }) }], ['Reload the page for a new solution X']);

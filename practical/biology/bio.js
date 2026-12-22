@@ -67,7 +67,7 @@
     if (amt(v, 'yeast') > 1e-7 && amt(v, 'glucose') > 1e-7) { const e = Math.min(amt(v, 'glucose'), dt * amt(v, 'yeast') * 0.03 * BIO.tempRate(v.T)); if (e > 1e-7) { take('glucose', e); v.gas.CO2 = (v.gas.CO2 || 0) + e * 2; recs.push({ eq: '', why: 'yeast respires: glucose → alcohol + carbon dioxide', ext: e, rate: 'slow', key: 'yeast' }); } }
     return recs;
   };
-  const step0 = C.step; C.step = function (v, dt) { const a = BIO.step(v, dt); return a.concat(step0(v, dt)); };
+  const step0 = C.step; C.step = function (v, dt) { const a = BIO.step(v, dt); const r = step0(v, dt); if (v.T > 78 && conc(v, 'ethanol') > 0 && v.m.ethanol > v.vol * 0.5) v.T = 78; return a.concat(r); };   // ethanol boils at 78 °C
   // DCPIP loses its colour at once
   const instant = v => { const e = Math.min(amt(v, 'DCPIP'), amt(v, 'vitC')); if (e > 1e-8) { v.m.DCPIP -= e; v.m.vitC -= e; ['DCPIP', 'vitC'].forEach(k => { if (v.m[k] < 1e-8) delete v.m[k]; }); return [{ eq: '', why: 'vitamin C is present', ext: e, key: 'dcpip' }]; } return []; };
   ['transfer'].forEach(f => { const g = C[f]; C[f] = function (s, d, k, o) { const r = g(s, d, k, o); return r.concat(instant(d)); }; });
@@ -91,7 +91,7 @@
     return r[0] || null;
   };
   C.look = function (v) { const l = look0(v), s = BIO.shows(v); if (s) { l.col = s.col; l.a = s.op; l.w = s.w; } for (const p of l.pieces) void p; return l; };
-  const snap0 = C.snap; C.snap = v => { const s = snap0(v), q = BIO.shows(v); s.id = q && q.id; s.w = v.vol > 0.01 ? (q ? q.w : 'colourless') : null; s.food = Object.keys(v.m).some(k => SO[k] && SO[k].food); s.oil = v.vol > 0.05 && conc(v, 'lipid') > 0.004 && conc(v, 'ethanol') < 0.02; return s; };
+  const snap0 = C.snap; C.snap = v => { const s = snap0(v), q = BIO.shows(v); s.id = q && q.id; s.w = v.vol > 0.01 ? (q ? q.w : 'colourless') : null; s.cloud = conc(v, 'starch') + conc(v, 'protein') > 0.0005; s.food = Object.keys(v.m).some(k => SO[k] && SO[k].food); s.oil = v.vol > 0.05 && conc(v, 'lipid') > 0.004 && conc(v, 'ethanol') < 0.02; return s; };
 
   const MEAN = { starch: 'starch is present', iodine: 'there is no starch', purple: 'protein is present', emulsion: 'fat or oil is present', dcpip: 'vitamin C is present' };
   const desc0 = C.describe;
@@ -112,8 +112,8 @@
     } else if (has('dcpip')) { see.push('the blue DCPIP turns colourless'); W(MEAN.dcpip); }
     else if (a.id && !b.id) see.push(`the liquid turns from ${a.w} to colourless`);
     if (b.oil && !a.oil && b.id !== 'emulsion') see.push('oil floats in a layer on top');
-    if (a.food && !b.food && !see.length) see.push('the food breaks up in the water');
-    const dT = b.T - a.T; if (o.temp !== false && Math.abs(dT) >= 6) see.push(`the mixture ${dT > 0 ? 'warms' : 'cools'} to ${Math.round(b.T / 5) * 5} °C`);
+    if (a.food && !b.food && !see.length) see.push((b.cloud ? 'the food breaks up in the water' : 'the solid dissolves'));
+    const dT = b.T - a.T; if (o.temp !== false && Math.abs(dT) >= 6) see.push(`the ${b.id || a.id || b.cloud || has('yeast') ? 'mixture' : 'liquid'} ${dT > 0 ? 'warms' : 'cools'} to ${Math.round(b.T / 5) * 5} °C`);
     if (!see.length) see.push('no visible change');
     return { see: see.join('; '), why, gases: [], formed: [], gone: [] };
   };

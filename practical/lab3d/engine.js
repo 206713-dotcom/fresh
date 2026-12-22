@@ -208,12 +208,12 @@
   function floorOf(map, o) {
     o = o || {}; const m = std({ map, roughness: o.rough || 0.3, envMapIntensity: 0.55, transparent: !coarse });
     if (!coarse) m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
-      float gz = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))); gl_FragColor.a = 1.0 - (${(o.shine || 0.1).toFixed(2)} + ${(o.edge || 0.42).toFixed(2)} * gz * gz * gz);`); };
+      float gz = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))); gl_FragColor.a = 1.0 - (${(o.shine || 0.1).toFixed(2)} + ${(o.edge || 0.3).toFixed(2)} * gz * gz * gz);`); };
     const f = plane(ROOM.x1 - ROOM.x0, ROOM.z1 - ROOM.z0, m, (ROOM.x0 + ROOM.x1) / 2, 0, (ROOM.z0 + ROOM.z1) / 2, 0, -Math.PI / 2); f.receiveShadow = true; f.userData.floor = true; return f;
   }
   function mirror() {
     if (coarse) return; const g = new T.Group(); g.scale.y = -1; g.position.y = -0.02;
-    room.children.forEach(o => { if (!o.isMesh || o.userData.floor || o.isInstancedMesh && !o.userData.mir) return; const m = o.material; if (m.transparent && !o.userData.mir) return; const c = o.clone(); c.castShadow = false; c.receiveShadow = false; g.add(c); });
+    room.children.forEach(o => { if (!o.isMesh || o.userData.floor || o.isInstancedMesh && !o.userData.mir) return; const m = o.material; if (m.transparent && !o.userData.mir) return; const c = o.clone(); c.castShadow = false; c.receiveShadow = false; if (o.userData.mir && o.userData.mir.isVector3) c.position.add(o.userData.mir); g.add(c); });
     g.traverse(o => { o.matrixAutoUpdate = false; o.updateMatrix(); }); scene.add(g); W.mirror = g;
   }
   const wallTex = base => tex(8, 256, (g, a, b) => { g.fillStyle = base; g.fillRect(0, 0, a, b); const r = g.createLinearGradient(0, 0, 0, b); r.addColorStop(0, 'rgba(40,50,44,.26)'); r.addColorStop(0.12, 'rgba(40,50,44,0)'); r.addColorStop(0.82, 'rgba(40,50,44,0)'); r.addColorStop(1, 'rgba(40,50,44,.28)'); g.fillStyle = r; g.fillRect(0, 0, a, b); });
@@ -224,17 +224,21 @@
   }
   function ceiling(spots, w, d) {
     const X = ROOM.x1 - ROOM.x0, Z = ROOM.z1 - ROOM.z0, ct = tex(256, 256, (g, a, b) => { g.fillStyle = '#f6f6f1'; g.fillRect(0, 0, a, b); speckle(g, a, b, 1500, ['rgba(120,120,110,.18)'], 2); g.strokeStyle = '#d3d5cd'; g.lineWidth = 5; g.strokeRect(0, 0, a, b); }, { repeat: [X / 6.2, Z / 6] });
-    plane(X, Z, std({ map: ct, roughness: 1, emissive: 0x6a695f, envMapIntensity: 0.8 }), (ROOM.x0 + ROOM.x1) / 2, ROOM.H, (ROOM.z0 + ROOM.z1) / 2, 0, Math.PI / 2);
+    plane(X, Z, std({ map: ct, roughness: 1, emissive: 0x85847a, envMapIntensity: 0.8 }), (ROOM.x0 + ROOM.x1) / 2, ROOM.H, (ROOM.z0 + ROOM.z1) / 2, 0, Math.PI / 2);
     const lp = new T.InstancedMesh(new T.PlaneGeometry(w || 6.1, d || 5.9), basic({ color: 0xfffdf6 }), spots.length); spots.forEach(([x, z], i) => lp.setMatrixAt(i, W.mat4(x, ROOM.H - 0.05, z, Math.PI / 2))); lp.userData.mir = true; room.add(lp);
   }
   const skirting = c => { const w = ROOM.x1 - ROOM.x0, d = ROOM.z1 - ROOM.z0, xc = (ROOM.x0 + ROOM.x1) / 2, zc = (ROOM.z0 + ROOM.z1) / 2; P.box(w, 1.1, 0.3, xc, 0.55, ROOM.z0 + 0.15, c, 'satin').box(w, 1.1, 0.3, xc, 0.55, ROOM.z1 - 0.15, c, 'satin').box(0.3, 1.1, d, ROOM.x0 + 0.15, 0.55, zc, c, 'satin').box(0.3, 1.1, d, ROOM.x1 - 0.15, 0.55, zc, c, 'satin'); };
+  // the garden outside: sky, far hills, a line of trees, a lawn and flower beds. The horizon is at eye level
   function skyTex() {
-    return tex(1024, 512, (g, a, b) => {
-      const r = g.createLinearGradient(0, 0, 0, b); r.addColorStop(0, '#5aa7e6'); r.addColorStop(0.5, '#a9d8f2'); r.addColorStop(0.78, '#fbf0d6'); r.addColorStop(1, '#eef5ee'); g.fillStyle = r; g.fillRect(0, 0, a, b);
-      g.filter = 'blur(9px)'; for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.ellipse(rnd() * a, 50 + rnd() * 160, 50 + rnd() * 90, 12 + rnd() * 18, 0, 0, 7); g.fill(); }
-      g.filter = 'blur(6px)'; g.fillStyle = '#7fa7a0'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(i * 130, b - 90, 130, 60 + rnd() * 40, 0, 0, 7); g.fill(); }
-      g.filter = 'blur(3px)'; for (let i = 0; i < 130; i++) { g.fillStyle = ['#4f8a45', '#3b7340', '#76ab58', '#2f6138', '#9cc46a'][(rnd() * 5) | 0]; g.beginPath(); g.arc(rnd() * a, b - 36 - rnd() * rnd() * 110, 18 + rnd() * 36, 0, 7); g.fill(); }
-      g.fillStyle = '#7fb35f'; g.fillRect(0, b - 46, a, 46);
+    const k = coarse ? 0.5 : 1; return tex(2048 * k, 1024 * k, (g, a, b) => {
+      g.scale(k, k); a = 2048; b = 1024; const hz = 610, blob = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }, any = q => q[(rnd() * q.length) | 0];
+      let r = g.createLinearGradient(0, 0, 0, hz); r.addColorStop(0, '#4f9fe0'); r.addColorStop(0.6, '#a5d6f1'); r.addColorStop(1, '#fdf1d3'); g.fillStyle = r; g.fillRect(0, 0, a, b);
+      g.filter = `blur(${11 * k}px)`; for (let i = 0; i < 11; i++) { const x = rnd() * a, y = 150 + rnd() * 250, s = 0.6 + rnd() * 0.8; for (let q = 0; q < 7; q++) { g.fillStyle = `rgba(255,255,255,${0.55 + rnd() * 0.4})`; g.beginPath(); g.ellipse(x + (q - 3) * 34 * s, y - Math.sin(q / 6 * Math.PI) * 26 * s, 48 * s, 24 * s, 0, 0, 7); g.fill(); } }
+      g.filter = `blur(${3 * k}px)`; [['#9dbfcb', 70, 0.0031, 0], ['#7fae9f', 44, 0.0052, 2]].forEach(([c, h, f, p]) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, hz + 10); for (let x = 0; x <= a; x += 16) g.lineTo(x, hz - h * (0.75 + 0.4 * Math.sin(x * f + p) + 0.15 * Math.sin(x * f * 3))); g.lineTo(a, hz + 10); g.fill(); });
+      r = g.createLinearGradient(0, hz, 0, b); r.addColorStop(0, '#a9cf6d'); r.addColorStop(0.35, '#7dba50'); r.addColorStop(1, '#4f9440'); g.fillStyle = r; g.fillRect(0, hz - 4, a, b - hz + 4);
+      g.filter = `blur(${2 * k}px)`; for (let i = 0; i < 30; i++) { const x = i * 72 + rnd() * 40, s = 0.7 + rnd() * 0.75, y = hz + 14 + s * 10; g.fillStyle = 'rgba(40,80,40,.25)'; g.beginPath(); g.ellipse(x + 26, y + 5, 62 * s, 9 * s, 0, 0, 7); g.fill(); g.fillStyle = '#6b4a30'; g.fillRect(x - 5 * s, y - 62 * s, 10 * s, 66 * s); [['#2c6437', 0, 0, 1], ['#3f8544', -8, -10, 0.82], ['#69aa4e', -17, -22, 0.55], ['#9ccb62', -24, -31, 0.28]].forEach(([c, dx, dy, q]) => { for (let n = 0; n < 13; n++) blob(x + dx * s + (rnd() - 0.5) * 78 * s * q, y - 96 * s + dy * s + (rnd() - 0.5) * 78 * s * q, 21 * s * (0.6 + q * 0.5), c); }); }
+      g.fillStyle = 'rgba(255,255,255,.07)'; for (let i = -6; i < 22; i += 2) { g.beginPath(); g.moveTo(a / 2 + (i - 8) * 90, hz + 26); g.lineTo(a / 2 + (i - 7) * 90, hz + 26); g.lineTo(a / 2 + (i - 7) * 330, b); g.lineTo(a / 2 + (i - 8) * 330, b); g.fill(); }
+      for (let i = 0; i < 420; i++) blob(rnd() * a, 742 + rnd() * 46, 13 + rnd() * 13, any(['#2f6b38', '#3d8243', '#57994a'])); for (let i = 0; i < 520; i++) blob(rnd() * a, 728 + rnd() * 50, 4 + rnd() * 4, any(['#f7d44c', '#ef7f9c', '#ffffff', '#c98be0', '#f2994a', '#74b356'])); g.filter = 'none';
     });
   }
   const DOORW = 9.6;

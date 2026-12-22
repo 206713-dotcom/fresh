@@ -530,7 +530,9 @@
   let pending = null;
   // stand square in front of a thing, on the side nearest to you
   function goto(p) {
-    let b = null, d = 1e9; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([x, z]) => { for (let r = 7.5; r < 13; r += 0.75) { const a = p.x + x * r, c = p.z + z * r; if (!W.free(a, c)) continue; const q = Math.hypot(a - me.x, c - me.z) + r; if (q < d) { d = q; b = [a, c]; } break; } });
+    // things on a wall shelf are reached from the front, never from the end of the shelf
+    const R = W.ROOM, sides = p.z > R.z1 - 7 ? [[0, -1]] : p.z < R.z0 + 7 ? [[0, 1]] : p.x < R.x0 + 7 ? [[1, 0]] : p.x > R.x1 - 7 ? [[-1, 0]] : [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    let b = null, d = 1e9; sides.forEach(([x, z]) => { for (let r = 7.5; r < 13; r += 0.75) { const a = p.x + x * r, c = p.z + z * r; if (!W.free(a, c)) continue; const q = Math.hypot(a - me.x, c - me.z) + r; if (q < d) { d = q; b = [a, c]; } break; } });
     if (b) W.walkTo(b[0], b[1], 0.6, p); else W.walkTo(p.x, p.z, 9, p);
   }
   const near = a => a.dist <= REACH - 1.5;
@@ -561,9 +563,16 @@
 
   /* ---------------- notebook, messages ---------------- */
   const notes = L.notes = []; const seen = $('#seen'), toastEl = $('#toast'); let seenT = 0, toastT = 0;
+  // add to a note that is still going on: keep only the last temperature, and run colour changes together
+  function joined(old, now) {
+    let a = old.split(/; (?:then )?/), b = now.split('; '); if (b.some(s => /^the (mixture|liquid) (warms|cools) to/.test(s))) a = a.filter(s => !/^the (mixture|liquid) (warms|cools) to/.test(s));
+    b = b.filter(s => { const m = /^(the .+? turns from .+? to )(.+)$/.exec(s), i = m ? a.findIndex(q => q.startsWith(m[1])) : -1; if (i >= 0) { if (!a[i].endsWith(m[2])) a[i] = a[i].replace(', then ', ', ') + ', then ' + m[2]; return false; } return !a.includes(s); });
+    return a.concat(b).join('; ');
+  }
   function note(a, see, why, prev) {
+    a = a.replace(/\b(solution|food) x\b/i, '$1 X');
     if (L.quiet && L.quiet()) why = (why || []).filter(w => w.eq);      // a guide is about to ask about it
-    let n = prev; if (n) { n.see += '; then ' + see; n.why = n.why.concat(why || []); } else { n = { a, see, why: why || [] }; notes.unshift(n); if (notes.length > 80) notes.pop(); }
+    let n = prev; if (n) { n.see = joined(n.see, see); n.why = n.why.concat(why || []); } else { n = { a, see, why: why || [] }; notes.unshift(n); if (notes.length > 80) notes.pop(); }
     show(a, see, why); drawNotes(); L.changed(); return n;
   }
   const whyH = why => (why || []).filter(w => w.eq || w.w).map(w => `<li>${w.eq ? `<b>${fm(w.eq)}</b>` : ''}${w.w ? `<span>${esc(w.w)}</span>` : ''}</li>`).join('');

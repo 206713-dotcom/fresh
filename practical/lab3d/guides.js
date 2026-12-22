@@ -48,7 +48,7 @@
   function draw() {
     if (!g) return; card.hidden = false; const s = g.steps[n], N1 = g.steps.length;
     if (!s) {
-      L.find(null); card.innerHTML = `<header><small>${esc(g.t)}</small><button type="button" data-g="x" aria-label="Close the guide">×</button></header><h2>Done!</h2>${g.end ? `<ul class="end">${g.end.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}<div class="g-acts"><button type="button" class="pri" data-g="book">Choose another guide</button><button type="button" data-g="x">Explore freely</button></div>`; L.snd('done');
+      L.find(null); card.innerHTML = `<header><small>${esc(g.t)}</small><button type="button" data-g="x" aria-label="Close the guide">×</button></header><h2>Done!</h2>${g.end ? `<ul class="end">${g.end.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}<div class="g-acts">${window.EXAM && window.EXAM.for(g.id) ? '<button type="button" class="pri" data-g="exam">Try the exam question</button>' : ''}<button type="button" data-g="book">Choose another guide</button><button type="button" data-g="x">Explore freely</button></div>`; L.snd('done');
       try { const k = 'fresh:lab3d:done', d = JSON.parse(localStorage.getItem(k) || '{}'); d[g.id] = 1; localStorage.setItem(k, JSON.stringify(d)); } catch (e) { /* private window */ } sub = 'end'; return;
     }
     let f = s.f, name = '', body = '';
@@ -71,7 +71,7 @@
   L.on(check); setInterval(() => { if (g && g.steps[n] && !D.hidden) check(); }, 700);
   card.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const a = b.dataset.g; if (b.dataset.a != null) { const q = g.steps[n].quiz(), i = +b.dataset.a; if (q.a[i] === q.r) { L.toast('Correct.', 'ok'); go(n + 1); } else { wrong.add(i); draw(); } return; }
-    if (a === 'x') stop(); if (a === 'go') L.goTo(); if (a === 'back') go(n - 1); if (a === 'skip') go(n + 1); if (a === 'min') card.classList.toggle('min'); if (a === 'book') openBook();
+    if (a === 'x') stop(); if (a === 'go') L.goTo(); if (a === 'back') go(n - 1); if (a === 'skip') go(n + 1); if (a === 'min') card.classList.toggle('min'); if (a === 'book') openBook(); if (a === 'exam') window.EXAM.open(window.EXAM.for(g.id).id);
   });
 
   /* ---------------- lists and drawers ---------------- */
@@ -104,7 +104,7 @@
   L.open = function (o) {
     GROUPS = o.groups; first = o.first; home = o.board; const alias = o.alias || {}, h = location.hash.slice(1), id = alias[h] || h; W.board(home[0], home[1]);
     if (id && G.some(x => x.id === id)) { hideStart(); start(id); }
-    window.addEventListener('hashchange', () => { const k = alias[location.hash.slice(1)] || location.hash.slice(1); if (k && (!g || g.id !== k)) { hideStart(); start(k); } });
+    window.addEventListener('hashchange', () => { const k = alias[location.hash.slice(1)] || location.hash.slice(1); if (G.some(x => x.id === k) && (!g || g.id !== k)) { hideStart(); start(k); } });
   };
   L.guideKit = { guide, amt, conc, ves, did, bun, V, spot, put, placed, PUT, setBunsen, rackUp, out, inOne, K, C, L, W };
   L.guides = G; L.start = start; L.guideAt = () => (g ? [g.id, n, g.steps.length] : null);

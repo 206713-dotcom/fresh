@@ -25,7 +25,7 @@
     });
     wins.forEach(c => beam(x - 0.3, c, ww - 1.5, sill + 0.6, head - 1));
     // outside
-    plane(210, 90, basic({ map: skyTex() }), x + 46, 24, 0, -Math.PI / 2).userData.mir = true;
+    plane(210, 90, basic({ map: skyTex() }), x + 46, 24, 0, -Math.PI / 2).userData.mir = V(3, 0, 0);      // its reflection stands a little further back
     skirting(0x5f7a69);
   })();
 
@@ -54,7 +54,7 @@
     g.fillStyle = '#f8d3c2'; g.strokeStyle = '#c9785a'; g.lineWidth = 6; g.beginPath(); g.ellipse(250, 340, 180, 190, 0, 0, 7); g.fill(); g.stroke(); nuc(240, 330); org(140, 280, 0.5); org(330, 450, -0.4); org(180, 460, 0.9); org(350, 250, 1.2);
     box(610, 120, 300, 440, 26, '#e3efc6', '#6f9a45', 16); box(624, 134, 272, 412, 18, null, '#c9785a', 4); box(690, 230, 140, 210, 40, '#cfe6ef', '#86b3c4', 4); nuc(685, 495);
     [[660, 180], [740, 170], [850, 190], [865, 290], [860, 400], [850, 500], [655, 290], [655, 380]].forEach(([x, y]) => { g.fillStyle = '#4b9a3f'; g.beginPath(); g.ellipse(x, y, 25, 15, 0.4, 0, 7); g.fill(); }); org(775, 505, 0.2);
-    g.font = `600 25px ${FONT}`; [['nucleus', 286, 330, 446, 290], ['cytoplasm', 370, 370, 446, 370], ['cell membrane', 416, 420, 446, 450], ['cell wall', 918, 170, 950, 170], ['chloroplast', 888, 290, 950, 270], ['vacuole', 826, 340, 950, 370], ['cell membrane', 894, 440, 950, 470]].forEach(([t, x, y, X, Y]) => { g.strokeStyle = '#3a2a20'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); g.fillStyle = '#2c211a'; g.fillText(t, X + 6, Y + 9); });
+    g.font = `600 24px ${FONT}`; [['nucleus', 286, 330, 428, 290], ['cytoplasm', 370, 370, 428, 370], ['cell membrane', 416, 420, 428, 450], ['cell wall', 918, 170, 950, 170], ['chloroplast', 888, 290, 950, 270], ['vacuole', 826, 340, 950, 370], ['cell membrane', 894, 440, 950, 470]].forEach(([t, x, y, X, Y]) => { g.strokeStyle = '#3a2a20'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); g.fillStyle = '#2c211a'; g.fillText(t, X + 6, Y + 9); });
   }
   (function front() {
     const z = ROOM.z0;
@@ -166,6 +166,16 @@
     strip(xc, 14.22, z - 1.1, len - 0.6, Math.PI, 5); strip(xc, 19.42, z - 1.1, len - 0.6, Math.PI, 4.6);
     solids.push([x0, x1, z - 6.6, z]); ao(xc, z - 3, len, 6);
     sign('Apparatus', xc, 25, z - 0.2, Math.PI, 26, { h: 3.6 });
+    // a long banner on each side of the sign
+    const ban = (X, paint) => { P.box(27.4, 5, 0.2, X, 25, z - 0.1, C.oakD, 'satin'); plane(27, 4.6, basic({ map: tex(1536, 262, paint) }), X, 25, z - 0.24, Math.PI); }, head = (g, a, b, t) => { g.fillStyle = '#fbfaf2'; g.fillRect(0, 0, a, b); g.fillStyle = '#203e32'; g.font = `800 40px ${FONT}`; g.textAlign = 'left'; g.fillText(t, 28, 52); g.textAlign = 'center'; };
+    const row = (t, L, cols) => (g, a, b) => { head(g, a, b, t); const w = (a - 56) / L.length; L.forEach((s, i) => { g.fillStyle = cols[i % cols.length]; g.beginPath(); g.roundRect(30 + i * w, 78, w - 8, 156, 14); g.fill(); const [p, q] = [].concat(s); g.fillStyle = '#fff'; g.font = `800 ${q ? 62 : 34}px ${FONT}`; g.fillText(p, 26 + i * w + w / 2, q ? 162 : 168); if (q) { g.font = `600 ${L.length > 9 ? 22 : 25}px ${FONT}`; g.fillText(q, 26 + i * w + w / 2, 208); } }); };
+    if (BIO) {
+      ban(xc + 28, row('Seven characteristics of living things', [['M', 'movement'], ['R', 'respiration'], ['S', 'sensitivity'], ['G', 'growth'], ['R', 'reproduction'], ['E', 'excretion'], ['N', 'nutrition']], ['#2f7a57', '#c2622d', '#3d6fb0', '#6f9a2b', '#a8488a', '#b8862a', '#2d8f96']));
+      ban(xc - 28, row('From cell to organism', ['cell', 'tissue', 'organ', 'organ system', 'organism'], ['#7a4a22', '#94602f', '#5f7d2e', '#3b7a45', '#203e32']));
+    } else {
+      ban(xc + 28, row('Reactivity series: most reactive first', [['K', 'potassium'], ['Na', 'sodium'], ['Ca', 'calcium'], ['Mg', 'magnesium'], ['Al', 'aluminium'], ['C', 'carbon'], ['Zn', 'zinc'], ['Fe', 'iron'], ['H', 'hydrogen'], ['Cu', 'copper'], ['Ag', 'silver'], ['Au', 'gold']], ['#b32d1f', '#c4452a', '#d1602f', '#cf7a2b', '#c08f2a', '#4a4f52', '#8a9a34', '#5f8c3c', '#6d7680', '#a8653a', '#7d868c', '#b8952c']));
+      ban(xc - 28, row('The pH scale with universal indicator', [...Array(14)].map((x, i) => [String(i + 1), i === 0 ? 'acid' : i === 6 ? 'neutral' : i === 13 ? 'alkali' : ' ']), ['#c8201c', '#d9371d', '#e5571f', '#ea7a1f', '#e39a1c', '#b8a81f', '#3f9b3a', '#238a5a', '#1d7f86', '#2367ab', '#2c4fb0', '#3f3aa6', '#54309c', '#5f2688']));
+    }
   })();
 
   /* under the windows: side bench with sinks and plants */
@@ -176,6 +186,29 @@
     [-16, 26].forEach(z => sink(x - 3.2, z, 3.6, 5.2, -1, 0, x - 1, z));
     [[-5, 1], [8, 1.2], [36, 0.9]].forEach(([z, s]) => { P.cyl(0.8 * s, 0.6 * s, 1.3 * s, x - 1.6, TOP + 0.65 * s, z, 0xb8683f); for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.35 + (i % 4) * 0.24; P.ball(0.55 * s, x - 1.6 + Math.cos(a) * r * s, TOP + (1.6 + (i % 5) * 0.34) * s, z + Math.sin(a) * r * s, [0x4b8a4e, 0x3d7544, 0x67a35c][i % 3], 'matte', 0.7); } });
     solids.push([x - 6.4, x, z0, z1]); ao(x - 3, zc, 6, len);
+    // models on show at the back of the bench, each with a name card
+    const X = x - 2, Y = TOP, card = (t, z) => plane(4.6, 0.85, basic({ map: tex(346, 64, (g, a, b) => { g.fillStyle = '#fdfcf4'; g.fillRect(0, 0, a, b); g.fillStyle = '#203e32'; g.font = `800 34px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, a / 2, b / 2 + 2, a - 16); }) }), X - 1.75, Y + 0.45, z, -Math.PI / 2);
+    const stand = (z, h) => P.cyl(1, 1.15, 0.3, X, Y + 0.15, z, C.oakD, 'satin').cyl(0.07, 0.07, h, X, Y + h / 2 + 0.2, z, C.steel, 'metal');
+    if (!BIO) {
+      // ball-and-stick molecules: [element, along the bench, up], then the bonds between them
+      const E1 = { H: [0.42, 0xf4f4ef], O: [0.62, 0xd63a2e], C: [0.62, 0x2e3335], N: [0.62, 0x3b62c4], Cl: [0.72, 0x5cb548] };
+      const mol = (z, y, name, atoms, bonds) => { stand(z, y - 0.4); bonds.forEach(([i, j, k]) => { const p = atoms[i], q = atoms[j], dz = q[1] - p[1], dy = q[2] - p[2], dx = (q[3] || 0) - (p[3] || 0), l = Math.hypot(dz, dy, dx), v = V(dx, dy, dz).normalize(), e = new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(V(0, 1, 0), v)); for (let n = 0; n < (k || 1); n++) { const o = k > 1 ? (n - (k - 1) / 2) * 0.3 : 0; P.cyl(0.1, 0.1, l, X + ((p[3] || 0) + (q[3] || 0)) / 2 + (Math.abs(dy) > 0.1 ? o : 0), Y + y + (p[2] + q[2]) / 2 + (Math.abs(dy) > 0.1 ? 0 : o), z + (p[1] + q[1]) / 2, 0xb9bfc2, 'satin', { rx: e.x, ry: e.y, rz: e.z }); } }); atoms.forEach(([k, a, b, d]) => P.ball(E1[k][0], X + (d || 0), Y + y + b, z + a, E1[k][1], 'satin')); card(name, z); };
+      mol(-25, 2.6, 'water, H₂O', [['O', 0, 0.3], ['H', -1.1, -0.5], ['H', 1.1, -0.5]], [[0, 1], [0, 2]]);
+      mol(-10, 2.6, 'methane, CH₄', [['C', 0, 0], ['H', 0, 1.4], ['H', -1.25, -0.5, 0.3], ['H', 1.25, -0.5, 0.3], ['H', 0, -0.5, -1.3]], [[0, 1], [0, 2], [0, 3], [0, 4]]);
+      mol(1.4, 2.4, 'carbon dioxide, CO₂', [['C', 0, 0], ['O', -1.6, 0], ['O', 1.6, 0]], [[0, 1, 2], [0, 2, 2]]);
+      mol(31, 2.8, 'ethanol, C₂H₅OH', [['C', -1, 0], ['C', 0.5, 0.3], ['O', 1.6, -0.6], ['H', 2.5, -0.1], ['H', -1.6, 1], ['H', -1.9, -0.6, 0.4], ['H', -0.9, -0.8, -1], ['H', 0.6, 1.2, 0.7], ['H', 0.6, 1.1, -0.9]], [[0, 1], [1, 2], [2, 3], [0, 4], [0, 5], [0, 6], [1, 7], [1, 8]]);
+      // universal indicator from pH 1 to 13
+      P.box(1.4, 0.4, 9.6, X, Y + 0.2, 16.5, C.oak, 'satin'); [0xd9271c, 0xec6a1f, 0xf4b51e, 0xd9d62a, 0x4fae3a, 0x1f8f7a, 0x2c62c0, 0x5a2d9c].forEach((k, i) => { const z = 12.8 + i * 1.06; P.cyl(0.38, 0.38, 2.3, X, Y + 1.5, z, k, 'satin').cyl(0.42, 0.42, 1, X, Y + 3.1, z, 0xf2fafa, 'glass').cyl(0.3, 0.36, 0.4, X, Y + 3.7, z, 0x9a6b3c); }); card('universal indicator', 16.5);
+    } else {
+      // DNA: two strands and the pairs of bases between them
+      stand(1.4, 1.2); for (let i = 0; i < 27; i++) { const a = i * 0.42, y = Y + 1.3 + i * 0.27, r = 1.1, k = [[0xe5533d, 0x3f9b4f], [0x3b7fd0, 0xf0b52a]][(i * 7) % 5 > 2 ? 1 : 0]; [0, 1].forEach(s => { const q = a + s * Math.PI; P.ball(0.26, X + Math.cos(q) * r, y, 1.4 + Math.sin(q) * r, s ? 0x2f5a48 : 0xf2efe2, 'satin'); P.cyl(0.09, 0.09, r, X + Math.cos(q) * r / 2, y, 1.4 + Math.sin(q) * r / 2, k[s], 'satin', { rx: Math.PI / 2, rz: 0, ry: 0 }); }); } card('DNA', 1.4);
+      // an animal cell cut open
+      P.cyl(1.5, 1.7, 0.3, X, Y + 0.15, -25, C.oakD, 'satin').ball(2.1, X + 0.7, Y + 1.7, -25, 0xf2b9a0, 'satin', 0.72).ball(0.85, X - 0.95, Y + 1.85, -25.2, 0xa9639a, 'satin').ball(0.3, X - 1.62, Y + 2.1, -25.3, 0x6f3465, 'satin'); [[-1.3, 0.9, 1], [-1.2, 2.5, 0.9], [-1.25, 1.1, -1.2], [-1.1, 2.7, -1]].forEach(([a, b, d]) => P.ball(0.3, X + a, Y + b, -25 + d, 0xe2824a, 'satin', 0.6)); card('animal cell', -25);
+      // seedlings, one day older in each pot
+      P.box(1.8, 0.24, 9.6, X, Y + 0.12, 16.5, 0xe9ebe6, 'satin'); for (let i = 0; i < 6; i++) { const z = 12.6 + i * 1.55, h = 0.25 + i * 0.42; P.cyl(0.6, 0.46, 0.9, X, Y + 0.7, z, 0xb8683f, 'satin').cyl(0.55, 0.55, 0.05, X, Y + 1.14, z, 0x4a3526); if (i) P.cyl(0.06, 0.08, h, X, Y + 1.1 + h / 2, z, 0x8fbf5c); for (let q = 0; q < i; q++) P.add(new T.SphereGeometry(1, 8, 6), W.mat4(X, Y + 1.1 + h * (0.45 + q * 0.13), z + (q % 2 ? 0.3 : -0.3), 0, 0, 0, 0.16, 0.05, 0.32), 0x5ea34f); } card('seedlings, day 1 to 6', 16.5);
+      // a plant under a bell jar
+      P.cyl(1.7, 1.8, 0.35, X, Y + 0.18, -10, C.oakD, 'satin').cyl(0.7, 0.5, 0.8, X, Y + 0.75, -10, 0x3f7058, 'satin').lathe([[1.5, 0], [1.5, 2.6], [1.3, 3.5], [0.7, 4.1], [0, 4.3]], X, Y + 0.35, -10, 0xe8f3f2, 'glass', 30).ball(0.2, X, Y + 4.85, -10, 0xe8f3f2, 'glass'); for (let q = 0; q < 12; q++) { const a = q * 2.4; P.add(new T.SphereGeometry(1, 8, 6), W.mat4(X + Math.cos(a) * 0.5, Y + 1.4 + q * 0.14, -10 + Math.sin(a) * 0.5, 0.3 * Math.sin(a), -a, 0.5, 0.5, 0.05, 0.22), q % 2 ? 0x3d8246 : 0x6fb356); } card('photosynthesis', -10);
+    }
   })();
 
   /* door, coats, fire safety, posters */

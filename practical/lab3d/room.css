@@ -134,7 +134,7 @@ dialog::backdrop { background: rgba(16, 32, 25, .5); }
 .start button { display: block; width: 100%; min-height: 54px; margin-top: .5rem; border: 0; border-radius: .9rem; background: var(--paper); font-weight: 750; font-size: 1.02rem; } .start button:hover { background: #e0e8d9; } .start .pri { background: var(--brand); color: #fff; } .start .pri:hover { background: #2b5243; }
 .start .how { margin: 1.1rem 0 0; font-size: .88rem; } body:not(.in) .dock, body:not(.in) .top, body:not(.in) .stick, body:not(.in) .mouse { visibility: hidden; }
 
-.mouse { position: absolute; left: .8rem; bottom: .8rem; min-height: 40px; padding: 0 1rem; border: 0; border-radius: 999px; background: rgba(252, 253, 249, .95); box-shadow: var(--sh); font-weight: 700; } .locked .mouse { display: none; }
+.mouse { position: absolute; left: .8rem; bottom: 4.6rem; min-height: 40px; padding: 0 1rem; border: 0; border-radius: 999px; background: rgba(252, 253, 249, .95); box-shadow: var(--sh); font-weight: 700; } .locked .mouse { display: none; }
 .stick { display: none; position: absolute; left: 1rem; bottom: 128px; width: 116px; height: 116px; border-radius: 50%; background: rgba(252, 253, 249, .5); border: 2px solid rgba(252, 253, 249, .85); touch-action: none; }
 .stick i { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: var(--card); box-shadow: 0 4px 14px rgba(14, 30, 22, .35); }
 .k-touch { display: none; }
@@ -170,3 +170,29 @@ dialog::backdrop { background: rgba(16, 32, 25, .5); }
 .scope .obj { display: flex; justify-content: center; gap: .4rem; margin: 1.6rem 0 .6rem; }
 .scope .obj button { min-height: 42px; padding: 0 1rem; border: 0; border-radius: 999px; background: var(--paper); font-weight: 700; } .scope .obj [aria-pressed="true"] { background: var(--brand); color: #fff; }
 .scope label { display: flex; align-items: center; gap: .8rem; font-weight: 700; } .scope input { flex: 1; height: 34px; accent-color: #486e57; } .scope p { margin: .3rem 0 0; min-height: 2.8em; color: var(--muted); } .scope p b { color: var(--brand); }
+
+/* exam questions */
+#exam { width: min(860px, calc(100vw - 1.4rem)); }
+#exam .d-top .back { border: 0; background: none; padding: .4rem 0; font-weight: 700; color: var(--moss); text-decoration: underline; text-underline-offset: 3px; } #exam .d-top h2 { flex: 1; }
+.x-note { margin: 0 0 .9rem; color: var(--muted); }
+.x-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .6rem; }
+.x-list button { display: grid; gap: .15rem; align-content: start; padding: .85rem 1rem; border: 0; border-radius: .9rem; background: var(--paper); text-align: left; } .x-list button:hover { background: var(--lime); }
+.x-list span { color: var(--muted); font-size: .9rem; } .x-list i { margin-top: .3rem; font-style: normal; font-weight: 700; font-size: .84rem; color: var(--moss); } .x-list .has { color: #3f7a12; }
+.x-ctx { padding: .3rem 0 .4rem; } .x-ctx p { margin: 0 0 .5rem; } .x-ctx ul, .x-ms ul { margin: 0 0 .6rem; padding-left: 1.2rem; }
+.x-tab { overflow-x: auto; margin: .5rem 0 .8rem; } .x-tab table { border-collapse: collapse; background: #fff; } .x-tab th, .x-tab td { padding: .36rem .7rem; border: 1px solid #9db09f; text-align: center; } .x-tab th { background: var(--paper); font-weight: 700; }
+.x-row { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; } .x-row figure { margin: 0; text-align: center; } .x-row figcaption { font-weight: 700; font-size: .86rem; color: var(--muted); }
+.x-fig { margin: .4rem 0 .7rem; } #exam svg { max-width: 100%; height: auto; font: 14px system-ui, sans-serif; fill: var(--ink); }
+.x-q { padding: 1rem 0; border-top: 1px solid var(--rule); } .x-h { display: grid; grid-template-columns: 1.9rem 1fr auto; gap: .2rem; margin-bottom: .55rem; } .x-h em { font-style: normal; font-weight: 700; padding-left: .8rem; }
+.x-q > :not(.x-h) { margin-left: 2.1rem; }
+.x-q textarea { width: calc(100% - 2.1rem); padding: .6rem .75rem; border: 1px solid #9db09f; border-radius: .6rem; background: #fff; color: inherit; font: inherit; font-size: 16px; resize: vertical; user-select: text; }
+.x-nums { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; } .x-nums label { display: flex; align-items: center; gap: .45rem; } .x-nums input { width: 5.6rem; min-height: 42px; padding: 0 .7rem; border: 1px solid #9db09f; border-radius: .6rem; background: #fff; color: inherit; font: inherit; font-size: 16px; }
+.x-pick { display: flex; flex-wrap: wrap; gap: .45rem; } .x-pick button { min-height: 42px; padding: .3rem 1rem; border: 1px solid #9db09f; border-radius: .7rem; background: #fff; text-align: left; } .x-pick [aria-pressed="true"] { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); font-weight: 700; }
+.x-q .yes, .x-pick .yes { border-color: #4d8a1c; background: #e9f3d3; color: inherit; } .x-q .no, .x-pick .no { border-color: #b4472f; background: #fae6df; color: inherit; }
+.x-tip { margin: 0 0 .4rem; color: var(--muted); } .x-plot { max-width: 520px; } .x-plot svg { display: block; width: 100%; } .x-plot[data-plot] svg { cursor: crosshair; }
+.x-go { display: block; margin-top: .7rem; min-height: 42px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 700; }
+.x-ms { margin-top: .7rem; padding: .8rem 1rem; border-radius: .8rem; background: var(--paper); } .x-ms p { margin: 0 0 .4rem; } .x-ms p:last-child { margin: 0; } .x-ms ul { list-style: none; padding: 0; } .x-ms label { display: flex; gap: .6rem; padding: .3rem 0; cursor: pointer; } .x-ms input { flex: none; width: 20px; height: 20px; margin: .05rem 0 0; accent-color: #486e57; }
+.x-why { color: var(--muted); } .x-m { font-weight: 800; color: var(--brand); }
+.x-end { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .8rem 0; border-top: 1px solid var(--rule); background: var(--card); } .x-end strong { flex: 1; font-size: 1.08rem; color: var(--brand); white-space: nowrap; } .x-end div { display: flex; gap: .45rem; } .x-end button { min-height: 42px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: var(--paper); font-weight: 700; } .x-end .pri { background: var(--brand); color: #fff; }
+@media (max-width: 560px) { .x-plot svg { font-size: 19px !important; } .x-end button { padding: 0 .85rem; } #exam .d-top { flex-wrap: wrap; gap: .2rem .8rem; } #exam .d-top .back { order: 3; width: 100%; text-align: left; padding: 0 0 .5rem; } .x-q > :not(.x-h) { margin-left: 0; } .x-q textarea { width: 100%; } .x-tab th, .x-tab td { padding: .3rem .45rem; font-size: .88rem; } }
+/* on a phone the tray needs the whole width, so the floating Fresh buttons wait outside until you leave the room */
+@media (max-width: 760px) { body.in > .gisp-floating, body.in > #freshly-root, body.in > [data-fresh-float] { display: none !important; } }
