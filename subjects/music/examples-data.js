@@ -64,7 +64,7 @@ const AGAINST=[
  {n:'Anacrusis',cap:'The tune starts with an upbeat, before the first strong beat. The last bar is one beat shorter to make up for it.',time:'3/4',pick:1,key:1,bpm:120,parts:[P('D4:q,o:upbeat | G4:h B4:q | D5:h B4:q | A4:q C5:q A4:q | G4:h','violin'),LH('r:q | G2:q,ac B3+D4:q B3+D4:q | G2:q,ac B3+D4:q B3+D4:q | D3:q,ac F#3+C4:q F#3+C4:q | G2+D3+B3:h')]},
  {n:'Hemiola',cap:'Two bars of ordinary 3/4, then two bars that sound like three groups of two beats (1, 2, 3), then the final chord.',tell:'Triple time, then three longer groups of two beats just before the end.',time:'3/4',bpm:138,parts:[P('G5:h E5:q | F5:h D5:q | E5:h,ac,b:1,/b F5:q,ac,~,b:2 | F5:q,/b D5:h,ac,b:3,/b | C5:h.'),LH('C3:q,ac E3+G3:q E3+G3:q | D3:q,ac F3+A3:q F3+A3:q | C3+G3:h,ac F3+A3:q,ac,~ | F3+A3:q G2+B3:h,ac | C3+G3:h.')]},
  {n:'Cross-rhythm',cap:'Three even notes in the right hand against two in the left, on every beat.',tell:'Three even notes against two, on every beat.',time:'2/4',bpm:66,parts:[P('G5:e3 E5:e3 C5:e3 G5:e3 E5:e3 C5:e3 | A5:e3 F5:e3 C5:e3 G5:e3 D5:e3 B4:e3 | C5:h'),LH('C3:e G3:e C3:e G3:e | F2:e C3:e G2:e D3:e | C3:h')]},
- {n:'Polyrhythm',cap:'Three patterns at once, each keeping its own rhythm: off-beats on top, the steady beat, and a low 3 + 3 + 2.',tell:'Three drum patterns at once, each with its own rhythm.',bpm:108,group:[1,1,1,1],parts:[P('y:e r:e y:e y:e r:e y:e r:e y:e | y:e r:e y:e y:e r:e y:e r:e y:e','clave','drum','High',.8),P('x:q x:q x:q x:q | x:q x:q x:q x:q','woodblock','drum','Beat',.7),P('o:q. o:q. o:q | o:q. o:q. o:q','woodblock','drum','Low',1.4)],order:[0,1,0,1]}
+ {n:'Polyrhythm',cap:'Three patterns at once, each keeping its own rhythm: a syncopated pattern on top, the steady beat, and a low 3 + 3 + 2.',tell:'Three drum patterns at once, each with its own rhythm.',bpm:108,group:[1,1,1,1],parts:[P('y:e r:e y:e y:e r:e y:e r:e y:e | y:e r:e y:e y:e r:e y:e r:e y:e','clave','drum','High',.8),P('x:q x:q x:q x:q | x:q x:q x:q x:q','woodblock','drum','Beat',.7),P('o:q. o:q. o:q | o:q. o:q. o:q','woodblock','drum','Low',1.4)],order:[0,1,0,1]}
 ];
 const BEAT=n=>P(Array(n).fill('o:q o:q o:q o:q').join(' | '),'woodblock','drum','Beat',.5);
 const HABANERA={n:'Habanera',cap:'2/4. The left hand plays long–short–short–short: dotted quaver, semiquaver, quaver, quaver.',time:'2/4',key:-1,bpm:63,parts:[P('F5:q E5:e D5:e | C#5:q. E5:e | G5:q F5:e E5:e | D5:h','violin'),LH('D3:e. A3:s D4:e A3:e | A2:e. E3:s A3:e E3:e | A2:e. E3:s A3:e E3:e | D3:e. A3:s D3:q')]};
@@ -75,7 +75,7 @@ const TALA={v:[{n:'Tīntāl',cap:'Sixteen beats in four groups of four. Claps ma
 const IQA={v:[{n:'Maqsūm',cap:'One cycle of eight quavers: dum tak (rest) tak dum (rest) tak (rest). Low dum below the line, high tak above it.',bpm:104,rep:[[0,0]],parts:[P('o:e,u:dum y:e,u:tak r:e y:e,u:tak o:e,u:dum r:e y:e,u:tak r:e','woodblock','drum')],order:[0,0,0]}]};
 const TUNE='C5:q E5:e D5:e C5:q G4:q | A4:q C5:e B4:e A4:q B4:q | C5:h G4:h | C5:w';
 const speed=(n,bpm,cap)=>({n,cap,bpm,fixed:true,parts:[P(TUNE.split(' | ').slice(0,2).join(' | ')+' | C5:w')]});
-const SPEEDS=[speed('Largo',44,'Very slow and broad: 44 beats a minute here.'),speed('Andante',80,'A walking pace: 80 beats a minute here.'),speed('Allegro',138,'Fast and lively: 138 beats a minute here.'),speed('Presto',208,'Very fast: 208 beats a minute here.')];
+const SPEEDS=[speed('Largo',44,'Very slow and broad: 44 beats a minute here.'),speed('Andante',80,'A walking pace: 80 beats a minute here.'),speed('Allegro',138,'Fast and lively: 138 beats a minute here.'),speed('Presto',184,'Very fast: 184 beats a minute here.')];
 const CHANGES=[
  {n:'Steady',cap:'The beat stays the same all the way through.',bpm:112,parts:[P(TUNE)]},
  {n:'Accelerando',cap:'Gradually getting faster. The beats come closer and closer together.',bpm:80,bpmTo:190,parts:[P(TUNE)]},
@@ -142,7 +142,7 @@ const PLAIN='G4:q A4:q B4:h | D5:q B4:q A4:h | G4:w',FLOWER='G5:e E5:e A5:e B5:e
 const HETERO={n:'Heterophonic',cap:'Both play the same tune at the same time. The violin keeps it plain while the flute decorates it, an octave higher.',tell:'The same tune in two versions at once, one of them decorated.',key:1,bpm:76,parts:[P(FLOWER,'flute','treble','Flute: decorated'),P(PLAIN,'violin','treble','Violin: plain',.9)]};
 const LINES=[
  {n:'Polyphonic',cap:'Two independent tunes. When one holds a long note, the other keeps moving.',tell:'Two different tunes at once, each with its own rhythm.',bpm:84,parts:[P('E5:q. D5:e C5:q D5:q | E5:q F5:q D5:h | C5:w','violin'),P('C3:e D3:e E3:e F3:e A3:e G3:e F3:e G3:e | C4:e B3:e A3:e G3:e B3:e G3:e F3:e D3:e | C3:w','cello','bass')]},
- {n:'Canon',cap:'Strict imitation: the clarinet plays the flute’s whole tune, one bar later and an octave lower.',tell:'The second part copied the whole tune, one bar behind.',bpm:108,parts:[P('C5:q E5:q D5:q B4:q | E5:q G5:q F5:q D5:q | C5:q C5:q G4:h | E5:q C5:q B4:h | C5:w','flute','treble','Flute'),P('R | C4:q E4:q D4:q B3:q | E4:q G4:q F4:q D4:q | C4:q C4:q G3:h | C4:w','clarinet','treble','Clarinet')]},
+ {n:'Canon',cap:'Strict imitation: the clarinet copies the flute note for note, one bar later and an octave lower, until they finish together.',tell:'The second part copied the first note for note, one bar behind.',bpm:108,parts:[P('C5:q E5:q D5:q B4:q | E5:q G5:q F5:q D5:q | C5:q C5:q G4:h | E5:q C5:q B4:h | C5:w','flute','treble','Flute'),P('R | C4:q E4:q D4:q B3:q | E4:q G4:q F4:q D4:q | C4:q C4:q G3:h | C4:w','clarinet','treble','Clarinet')]},
  HETERO,
  {n:'Antiphonal',cap:'Two groups take turns, one answering the other, and join only for the last chord.',tell:'Two groups took turns to answer each other.',key:1,bpm:104,parts:[P('B4+D5:q B4+D5:q C5+E5:h | R | A4+C5:q A4+C5:q B4+D5:h | R | B4+D5:w','violin','treble','Group 1'),P('R | B3+D4:q B3+D4:q C4+E4:h | R | A3+C4:q A3+C4:q B3+D4:h | G3+D4:w','clarinet','treble','Group 2')]}
 ];
@@ -207,7 +207,7 @@ const TECH=[
 const WORDS=[
  {n:'Syllabic',cap:'One note for each syllable, so the words are easy to follow. Played on the flute.',key:1,bpm:92,parts:[P('D5:q,u:Morn- B4:q,u:ing C5:q,u:light D5:q,u:is | E5:q,u:on D5:q,u:the B4:h,u:hill','flute')]},
  {n:'Melismatic',cap:'Eight notes on the first syllable of “Morning”, and three on “light”.',key:1,bpm:92,parts:[P('D5:e,u:Morn-,( E5:e D5:e C5:e B4:e C5:e D5:e E5:e,) | D5:q,u:ing B4:e,u:light,( A4:e G4:h,)','flute')]},
- {n:'Word-painting',cap:'The tune climbs to its highest note on “high”, then steps down through “fall down low”.',key:1,bpm:92,parts:[P('G4:q,u:Climb B4:q,u:up G5:h,u:high | F#5:q,u:then D5:q,u:fall B4:q,u:down G4:q,u:low','flute')]}
+ {n:'Word-painting',cap:'The tune climbs to its highest note on “high”, then drops through “fall down low”.',key:1,bpm:92,parts:[P('G4:q,u:Climb B4:q,u:up G5:h,u:high | F#5:q,u:then D5:q,u:fall B4:q,u:down G4:q,u:low','flute')]}
 ];
 
 // ------------------------------------------------------------------ form
@@ -221,7 +221,7 @@ const FORMS=[
  {n:'Rondo: ABACA',cap:'A keeps coming back in C major. Between its returns come two different episodes: B in A minor and C in F major.',tell:'The opening came back twice, with a different episode each time.',bpm:138,parts:form(FA,FB,FA,FC,FA)}
 ];
 const RITORNELLO=[
- {n:'Ritornello and episode',cap:'All the violins play the ritornello in G. The soloist’s episode moves to a new key, and part of the ritornello returns there, in D.',hide:true,key:1,bpm:104,parts:[
+ {n:'Ritornello and episode',cap:'All the violins play the ritornello in G. The soloist’s episode moves to a new key, and the ritornello returns there, in D.',hide:true,key:1,bpm:104,parts:[
   P('G4:e,@f,b:Ritornello B4:e D5:e D5:e E5:e D5:e C5:e B4:e | A4:e B4:e C5:e A4:e B4:q G4:q,/b | R | R | D5:e,b:Ritornello_in_D F#5:e A5:e A5:e B5:e A5:e G5:e F#5:e | E5:e F#5:e G5:e E5:e F#5:q D5:q,/b','violin','treble','Violins'),
   P('R | R | D5:s,b:Episode B4:s G4:s B4:s D5:s G5:s D5:s B4:s E5:s B4:s G4:s B4:s E5:s G5:s E5:s B4:s | C#5:s A4:s E4:s A4:s C#5:s E5:s G5:s E5:s F#5:e D5:e D5:q,/b | R | R','violin','treble','Solo violin',.9),
   P('G2+B3+D4:q G3+B3:q C3+G3:q G2+D3:q | D3+F#3+C4:q D3+A3:q G2+D3+B3:h | G2+D3+B3:h E3+G3+B3:h | A2+E3+C#4:h D3+F#3+A3:h | D3+A3:q D3+F#3:q G2+D3+B3:q D3+A3:q | A2+E3+C#4:h D3+F#3+A3:h','harpsichord','bass','Continuo',.9)]},
@@ -242,7 +242,7 @@ const VARS=[
 ];
 const MINUET=[
  {n:'Minuet',cap:'A stately dance in 3/4, loud and full. It is played before the trio and again after it.',time:'3/4',bpm:116,parts:[P('G5:q,@f E5:q C5:q | F5:q D5:q B4:q | C5:q E5:q D5:q | C5:h.'),LH('C3:q,@f E3+G3:q E3+G3:q | G2:q D3+F3:q D3+F3:q | C3:q E3+G3:q G2+F3:q | C3+G3:h.')]},
- {n:'Trio',cap:'The contrast: softer, smoother, fewer instruments and a new key, F major.',time:'3/4',key:-1,bpm:116,parts:[P('A5:h,@p G5:q | F5:h. | Bb5:q A5:q G5:q | F5:h.','flute','treble','Flute'),P('F4:e,@p C5:e A4:e C5:e E4:e C5:e | F4:e C5:e A4:e C5:e A4:e C5:e | D4:e Bb4:e F4:e C5:e E4:e C5:e | F4:h.','clarinet','treble','Clarinet')]}
+ {n:'Trio',cap:'The contrast: softer, smoother, for just two wind instruments, and in a new key, F major.',time:'3/4',key:-1,bpm:116,parts:[P('A5:h,@p G5:q | F5:h. | Bb5:q A5:q G5:q | F5:h.','flute','treble','Flute'),P('F4:e,@p C5:e A4:e C5:e E4:e C5:e | F4:e C5:e A4:e C5:e A4:e C5:e | D4:e Bb4:e F4:e C5:e E4:e C5:e | F4:h.','clarinet','treble','Clarinet')]}
 ];
 const V1='G4:e,b:Verse_1 A4:e B4:q D5:q B4:q | C5:q A4:q G4:h,/b',VB='G2+D3+B3:w | D3+F#3+C4:h G2+D3+B3:h';
 const CALL={n:'Call and response',cap:'The leader sings a line alone and the group answers in chords.',tell:'One leader, answered each time by a group.',bpm:108,parts:[P('E5:q,b:Call G5:q E5:e D5:e C5:q,/b | R | D5:q,b:Call F5:q D5:e C5:e B4:q,/b | R','trumpet','treble','Leader'),P('R | G4+C5+E5:q,b:Response G4+B4+D5:q E4+G4+C5:h,/b | R | F4+B4+D5:q,b:Response D4+G4+B4:q E4+G4+C5:h,/b','piano','treble','Group')]};
@@ -366,7 +366,7 @@ const TUMBAO='r:q. G2:e,~ G2:q F2:q,~ | F2:q. C3:e,~ C3:q G2:q,~ | G2:q. D3:e,~ 
 const MONTUNO='E4+E5:e,ac G4:e C5:e E4+E5:q,ac G4:e C5:e E4+E5:e,ac | F4+F5:e,ac A4:e C5:e F4+F5:q,ac A4:e C5:e F4+F5:e,ac | F4+F5:e,ac G4:e B4:e F4+F5:q,ac G4:e B4:e F4+F5:e,ac | E4+E5:e,ac G4:e C5:e E4+E5:q,ac G4:e C5:q';
 const CLV='x:q. x:q. x:q | r:q x:q x:h | x:q. x:q. x:q | r:q x:q x:h';
 const SALSA=[
- {n:'Tumbao bass',cap:'After the first bar the bass never plays on beat 1. It enters on the “and” of 2 and on 4, ahead of the new chord.',bpm:112,parts:[P(TUMBAO,'piano','bass','Bass',1.3),BEAT(4)]},
+ {n:'Tumbao bass',cap:'The bass never plays on beat 1. It enters on the “and” of 2 and on 4, ahead of the new chord.',bpm:112,parts:[P(TUMBAO,'piano','bass','Bass',1.3),BEAT(4)]},
  {n:'Piano montuno',cap:'A repeated, syncopated pattern of octaves and broken chords. Only the notes change with the chord.',bpm:112,parts:[P(MONTUNO,'piano','treble','Piano'),BEAT(4)]},
  {n:'All together',cap:'Clave, montuno and tumbao at once. Each has its own rhythm and they lock together: a polyrhythm.',bpm:112,parts:[P(CLV,'clave','drum','3-2 clave'),P(MONTUNO,'piano','treble','Piano',.8),P(TUMBAO,'piano','bass','Bass',1.3)]},
  as(CALL,'Call and response',{cap:'The lead singer’s line is answered by the coro each time.'})
@@ -382,7 +382,7 @@ const SIZHU=[
  as(HETERO,'Heterophony',{cap:'The violin (for an erhu) keeps the tune plain while the flute (for a dizi) “adds flowers” to the same tune.'}),
  {n:'Tune with chords',cap:'For comparison: Western-style chords under the tune. A sizhu ensemble does not do this.',tell:'Chords supported the tune, which is not what a sizhu ensemble does.',key:1,bpm:76,parts:[P(PLAIN,'violin'),LH('G2+D3+B3:h,u:I E3+G3+B3:h,u:vi | G2+D3+B3:h,u:I D3+F#3+A3:h,u:V | G2+D3+B3:w,u:I')]}
 ];
-const CH='Eb4+Ab4+C5:e',LO='D3+A3:e';
+const CH='D4+Eb4+Ab4:e',LO='D3+A3:e';
 const hits=on=>[0,1,2,3].map(b=>[0,1,2,3].map(i=>CH+(on.includes(b*4+i)?',ac':'')+(b*4+i===0?',@mp':'')).join(' ')).join(' | ');
 const low=on=>[0,1,2,3].map(b=>[0,1,2,3].map(i=>on.includes(b*4+i)?LO:'r:e').join(' ')).join(' | ');
 const RITE=[
@@ -392,7 +392,7 @@ const RITE=[
 const LEIT=[
  {n:'Heroic',cap:'The motif in C major on a trumpet, loud, with firm chords.',tell:'Major, loud, on the trumpet.',bpm:112,parts:[P('C5:q,@f E5:e. D5:s A5:h | G5:w','trumpet'),LH('C3+E3+G3:h,@f,u:I F3+A3+C4:h,u:IV | C3+E3+G3:w,u:I')]},
  {n:'Sad',cap:'The same rhythm and shape in C minor, slow and soft on a violin.',tell:'Minor, slow and soft, on the violin.',key:-3,minor:true,bpm:54,parts:[P('C5:q,@p Eb5:e. D5:s Ab5:h | G5:w','violin'),LH('C3+Eb3+G3:h,@p,u:i F3+Ab3+C4:h,u:iv | C3+Eb3+G3:w,u:i')]},
- {n:'In danger',cap:'Down to a low cello, with the notes a semitone apart trembling above it.',tell:'Low cello, with a dissonant tremolo above.',key:-3,bpm:84,parts:[P('G4:w,@p,trem,< | Ab4:w,trem,!','violin','treble','Violins',.7),P('C3:q,@f Eb3:e. D3:s Ab3:h | G3:w','cello','bass','Cello',1.1)]}
+ {n:'In danger',cap:'Down to a low cello, under a trembling high note that clashes with it and creeps up a semitone.',tell:'Low cello, with a dissonant tremolo above.',key:-3,bpm:84,parts:[P('G4:w,@p,trem,< | Ab4:w,trem,!','violin','treble','Violins',.7),P('C3:q,@f Eb3:e. D3:s Ab3:h | G3:w','cello','bass','Cello',1.1)]}
 ];
 const LB='D3:e A3:e D3:e A3:e D3:e A3:e D3:e A3:e | Bb2:e F3:e Bb2:e F3:e C3:e G3:e C3:e G3:e',LC='F4+A4+D5:w | F4+Bb4+D5:h E4+G4+C5:h',LM='A5:q. G5:e F5:h | D5:q F5:q E5:h';
 const lay=(n,k,cap)=>({n,cap,key:-1,bpm:116,order:[0,1,0,1],parts:[P(LM,'flute','treble','Tune'),P(LC,'piano','treble','Chords',.7),P(LB,'piano','bass','Bass')].slice(3-k)});
