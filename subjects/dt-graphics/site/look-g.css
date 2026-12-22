@@ -8,6 +8,11 @@
 .pbar2 { height: 10px; border-radius: 2px; } .pbar2 i { border-radius: 2px; }
 .foot { padding-inline: var(--gut); } .foot p { max-width: 90ch; margin-inline: 0; font-size: var(--fs-xs); }
 
+/* ---------- home ---------- */
+.home-grid { gap: clamp(26px, 3vw, 80px); padding: clamp(20px, 2.8vw, 70px); }
+.about { gap: clamp(22px, 2.6vw, 64px); } .about p { font-size: var(--fs); } .tunnel { border-radius: var(--r); } .tunnel p { font-size: var(--fs-xs); }
+@media (min-width: 1600px) { .home-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); column-gap: var(--gap); } .home-in > :nth-child(-n + 2) { grid-column: 1 / -1; } .home-in > :nth-child(3) { grid-row: 3; grid-column: 1; } .home-in > :nth-child(4) { grid-row: 4; grid-column: 1; } .home-in > :nth-child(5) { grid-row: 3; grid-column: 2; } .home-in > :nth-child(6) { grid-row: 4; grid-column: 2; } }
+
 /* a group of lectures */
 .pcdesc { font-size: calc(var(--fs) * 1.05); max-width: 78ch; margin-bottom: var(--gap); }
 details.more { border: 0; border-radius: var(--r); box-shadow: 0 0 0 1px var(--line); margin: 0 0 var(--gap); overflow: hidden; } details.more summary { font-size: var(--fs); color: var(--ink); min-height: 52px; padding: 13px clamp(16px, 1.5vw, 30px); } details.more[open] > summary { background: var(--t1); } details.more > .pcdesc { padding: 14px clamp(16px, 1.5vw, 30px) 16px; font-size: var(--fs); } details.more summary .hint { margin-left: 10px; font-weight: 500; }
@@ -98,3 +103,8 @@ table.tb { font-size: var(--fs-s); } .tb th { background: var(--ink); font: 620 
 
 @media (max-width: 760px) { .gi { grid-template-columns: minmax(0, 1fr); } .qres, .card:has(> .res) { padding-right: 116px; } .qres > .art, .res > .art { width: 104px; } }
 @media (max-width: 699px) { .spec-title .ltabs { max-width: none; } .fcin, .fc.flip .fcin { padding: 20px; } .side { margin: 0 0 14px; } }
+
+/* the diagrams' own words and the Sketchboard grow with the screen too */
+.lyb, .lyex, .mt, .hgb { font-size: var(--fs-s); } #view .card div[style*="14.5px"] { font-size: var(--fs) !important; }
+.sktask, .sktools, .skopts, .skchk, .skhx { border-radius: var(--r); } .skcv { border-radius: 4px; box-shadow: none; } .sknl, .skgl { font-size: max(13px, var(--fs-xs)); letter-spacing: 0; text-transform: none; } .skt em { font-size: 13px; } .skt, .skt2, .skse, .skseg { border-radius: 4px; }
+.sktc b { font-size: var(--h3); } .sktc p, .skck { font-size: var(--fs-s); }

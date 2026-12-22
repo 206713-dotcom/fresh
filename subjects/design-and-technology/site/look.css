@@ -42,6 +42,7 @@
 .bh > * { grid-column: 1; margin-block: 0; max-width: 44em; }
 .bh > .kicker { color: #fff; opacity: .86; margin-bottom: clamp(8px, .8vw, 16px); }
 .bh h1 { font-size: var(--h1); font-weight: 700; line-height: 1; letter-spacing: -.045em; text-wrap: balance; color: #fff; overflow-wrap: break-word; }
+@media (min-width: 2200px) { :root { --rail: 112px; } .rail-nav a, .rail-search { font-size: 15px !important; } .rail .ico { width: 27px; height: 27px; } }
 .bh > .lede, .bh > p:not(.kicker), .bh .spec-title .lede { margin-top: clamp(12px, 1.1vw, 24px); color: #e6eefb; max-width: 40em; }
 .bh > .lede a, .bh > .lede b { color: #fff; }
 .bh > .bh-art { grid-column: 2; grid-row: auto; position: absolute; inset: 0; max-width: none; overflow: visible; }
@@ -97,12 +98,30 @@ html .job:not(.has-art) > .job-n { width: auto; min-width: 40px; height: 40px; p
 .full > :nth-child(6n + 4) { --tint: var(--t5); } .full > :nth-child(6n + 5) { --tint: var(--t4); } .full > :nth-child(6n) { --tint: var(--t6); }
 .full { gap: var(--gap) !important; }
 /* wide cards: the drawing beside the words */
-.is-side > :is(.job, .tool-card, .rec, .unit-tile, .has-art), .is-side > li > a.reg-tile { display: grid; grid-template-columns: minmax(120px, 40%) minmax(0, 1fr); column-gap: clamp(14px, 1.4vw, 30px); align-content: center; grid-auto-rows: auto; }
-.is-side :is(.job, .tool-card, .rec, .unit-tile, .reg-tile) > .art { grid-column: 1; grid-row: 1 / span 9; aspect-ratio: auto; min-height: clamp(130px, 11vw, 260px); margin: calc(-1 * clamp(14px, 1.1vw, 24px)) 0 calc(-1 * clamp(15px, 1.2vw, 26px)) calc(-1 * clamp(14px, 1.15vw, 26px)); }
-.is-side :is(.job, .tool-card, .rec, .unit-tile, .reg-tile).has-art > :not(.art):not(.job-n):not(i) { grid-column: 2; }
+.is-side > :is(.job, .tool-card, .rec, .unit-tile, .reg-tile).has-art, .is-side > li > a.reg-tile { justify-content: center; min-height: clamp(150px, 11.5vw, 280px); padding-left: calc(40% + clamp(14px, 1.3vw, 30px)); }
+.is-side :is(.job, .tool-card, .rec, .unit-tile, .reg-tile) > .art { position: absolute; left: 0; top: 0; bottom: 0; width: 40%; aspect-ratio: auto; margin: 0; }
 .is-side :is(.job, .unit-tile) small { margin-top: 2px; }
-.is-one > :is(.job, .tool-card, .rec, .unit-tile), .is-one > li > a.reg-tile { grid-template-columns: clamp(96px, 30%, 170px) minmax(0, 1fr); padding-block: 13px; }
-.is-one :is(.job, .tool-card, .rec, .unit-tile, .reg-tile) > .art { min-height: 96px; margin: -13px 0 -13px -14px; }
+.is-one > :is(.job, .tool-card, .rec, .unit-tile, .reg-tile).has-art, .is-one > li > a.reg-tile { min-height: 108px; padding-block: 13px; padding-left: calc(clamp(96px, 30%, 170px) + 14px); }
+.is-one :is(.job, .tool-card, .rec, .unit-tile, .reg-tile) > .art { width: clamp(96px, 30%, 170px); }
+
+/* ---------- home: the drawing sheet grows with the screen, and the cards under it fill their rows ---------- */
+.home { max-width: none; padding-inline: calc(var(--gut) - 8px); }
+.home-h { font-size: clamp(42px, 5.4vw + 4px, 142px); }
+.home .lede, .home-copy .lede { font-size: calc(var(--fs) * 1.1); margin-block: clamp(16px, 1.3vw, 32px); max-width: 38em; }
+.home-daily { border-radius: var(--r); box-shadow: none; padding: clamp(12px, 1vw, 24px) clamp(14px, 1.2vw, 28px); margin-bottom: clamp(10px, .9vw, 20px); } .home-daily .hd-n { border-radius: 4px; } .home-daily .hd-t b { font-size: var(--h3); } .home-daily .hd-t span { font-size: var(--fs-s); opacity: 1; } .home-daily .hd-s { opacity: 1; }
+.home-ml, .home-mis { font-size: var(--fs-s); }
+.home-quick { gap: 10px; max-width: none; } .home-quick a, .ed-pick button { border-radius: var(--r); padding: clamp(12px, 1vw, 24px) clamp(14px, 1.1vw, 26px); } .home-quick a b { font-size: calc(var(--fs) * .98); } .ed-pick b { font-size: var(--h3); } .ed-pick span { font-size: max(13px, var(--fs-xs)); }
+.bom { font-size: var(--fs-s); } .bom th, .bom td { padding-block: clamp(5px, .42vw, 11px); }
+.title-block dd { font-size: var(--fs-s); } .title-block > div { padding: clamp(8px, .7vw, 16px) clamp(12px, 1vw, 24px); }
+.hero-stage, .net-stage { border-radius: var(--r); } .hero-ctl .chip { border-radius: var(--r); }
+.home-next { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(22px, 2vw, 44px); }
+.home-next > :nth-child(2) { --tint: var(--t2); } .home-next > :nth-child(3) { --tint: var(--t3); } .home-next > :nth-child(4) { --tint: var(--t5); }
+.next-card > .kicker { margin: 0; } .next-card > .kicker::before { display: none; }
+.home-next > .next-card.qod { grid-column: 1 / -1; border: 0; border-radius: var(--r); background: var(--paper); box-shadow: 0 0 0 1px var(--line); padding: clamp(18px, 1.9vw, 44px); }
+@media (min-width: 900px) { .home-next > .qod { display: grid; grid-template-columns: minmax(0, 1fr); } .home-next > .qod .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); display: grid; } .home-next > .qod .q-text { font-size: calc(var(--h3) * 1.2); } }
+@media (max-width: 1020px) { .home-next { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .home-next { grid-template-columns: minmax(0, 1fr); } .home-next > .next-card:not(.qod) { justify-content: center; min-height: 108px; padding-left: 122px; } .home-next > .next-card:not(.qod) > .art { position: absolute; left: 0; top: 0; bottom: 0; width: 108px; aspect-ratio: auto; margin: 0; } }
+@media (min-width: 1800px) and (max-width: 2199px) { .home-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- the syllabus map ---------- */
 .paper-jump { gap: var(--gap); margin: 0 0 8px; }
