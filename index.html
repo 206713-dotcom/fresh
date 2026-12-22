@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="home-mascot.css?v=9">
 <link rel="stylesheet" href="home-me.css?v=10">
 <link rel="stylesheet" href="practical/home-band.css?v=1">
-<link rel="stylesheet" href="krillion/home-section.css?v=1">
+<link rel="stylesheet" href="krillion/home-section.css?v=2">
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fresh-avatar.css?v=9" data-fresh-avatar-css>
@@ -42,6 +42,7 @@
 <script defer src="home-plan.js?v=3"></script>
 <script defer src="home-me.js?v=5"></script>
 <script defer src="home-flow.js?v=5"></script>
+<script defer src="krillion/home.js?v=1"></script>
 </head>
 <body class="fresh-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -318,21 +319,24 @@
   </div>
 </section>
 <section class="krill-home" id="krillion" aria-labelledby="krill-title">
+  <canvas class="krill-surf" aria-hidden="true"></canvas>
+  <h2 id="krill-title">Krillion</h2>
   <div class="wrap">
-    <div class="krill-dive">
-      <div>
-        <h2 id="krill-title">Krillion</h2>
-        <p class="krill-say">Any right answer counts, but the rarer it is, the deeper you dive. Seven new questions a day for each subject.</p>
-        <a class="krill-go" href="krillion/">Dive in <span aria-hidden="true">&nbsp;→</span></a>
-      </div>
-      <div class="krill-eg">
-        <span class="krill-line" aria-hidden="true"></span>
-        <span class="krill-swim" aria-hidden="true"><svg viewBox="0 0 120 70"><g fill="none" stroke="#f0704a" stroke-width="1.6" stroke-linecap="round"><path d="M92 26C112 8 92 0 70 2M94 28C108 20 114 26 118 32M80 40l4 10-6 6M74 41l3 10-6 6M68 41l3 10-6 6M58 42l1 9-5 5M49 44l0 8-5 5M40 47l-1 7-5 4"/></g><path fill="#f0704a" d="M27 45L8 40 5 47l14 2-14 6 5 6 18-9z"/><g fill="#ff9d72"><ellipse cx="32" cy="46" rx="8" ry="6"/><ellipse cx="41" cy="41" rx="8" ry="8"/><ellipse cx="51" cy="37" rx="8.500" ry="9"/><ellipse cx="61" cy="34" rx="9" ry="10"/><path d="M96 28C92 17 74 15 60 20c-7 3-6 17 0 20 13 5 30 2 36-12z"/></g><g fill="none" stroke="#c9522f" stroke-width="1.200"><path d="M36 41c-3 4-2 8 0 10M46 34c-3 5-3 10 0 12M56 30c-3 5-3 10 0 13"/></g><path fill="#ffd9c2" d="M91 24c-7-6-18-6-29-2 8 0 20 0 27 5z"/><circle cx="87" cy="28" r="5.200" fill="#14242c"/><circle cx="88.600" cy="26.200" r="1.600" fill="#fff"/></svg></span>
-        <p>Name an enzyme.</p>
-        <ol><li><b>Amylase</b><span>100 m</span></li><li><b>Pepsin</b><span>350 m</span></li><li><b>DNA polymerase</b><span>800 m</span></li><li><b>Rubisco</b><span>1,000 m</span></li></ol>
-      </div>
+    <div class="krill-top">
+      <p class="krill-say">Any right answer counts, but the rarer it is, the deeper you dive. Seven new questions a day in every subject.</p>
+      <a class="krill-go" href="krillion/">Dive in</a>
+    </div>
+    <div class="krill-eg">
+      <p>Name an enzyme.</p>
+      <ol>
+        <li style="--c:#bfe8b2"><canvas data-krill="1" aria-hidden="true"></canvas><b>Amylase</b><span>100 m</span></li>
+        <li style="--c:#8fd488"><canvas data-krill="3" aria-hidden="true"></canvas><b>Pepsin</b><span>350 m</span></li>
+        <li style="--c:#ff8fae"><canvas data-krill="6" aria-hidden="true"></canvas><b>DNA polymerase</b><span>800 m</span></li>
+        <li style="--c:#ffd75e"><canvas data-krill="8" aria-hidden="true"></canvas><b class="krill-hid" role="img" aria-label="One in a Krillion: a secret answer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><span>1,000 m</span></li>
+      </ol>
     </div>
   </div>
+  <svg class="krill-bed" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 52C140 18 260 20 400 46s260 34 420 8 260-34 380-2v38H0Z"/></svg>
 </section>
 <section class="fx-about" aria-labelledby="fx-about-title" data-pin>
   <div class="wrap fx-pin">

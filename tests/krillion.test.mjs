@@ -52,7 +52,7 @@ test('the homepage opens Krillion, and Krillion leads back', () => {
 test('the top percent: always the same for the same dive, better the deeper it is, and like a class of students', () => {
   const C = createRequire(import.meta.url)('../krillion/curve.js');
   for (const s of SUBS) {
-    const qs = banks[s.id].slice(0, 7), c = C.of(qs, s.id), again = C.of(qs, s.id); let last = 101;
+    const qs = (s.from || [s.id]).flatMap((id) => banks[id].filter((q) => !s.from || q.shared)).slice(0, 7), c = C.of(qs, s.id), again = C.of(qs, s.id); let last = 101;
     for (let m = 0; m <= C.MAX; m += 50) { const p = c.top(m); assert.equal(p, again.top(m)); assert.ok(p <= last && p >= 0, `${s.id} ${m}`); last = p; }
     assert.ok(c.top(2100) > 35 && c.top(2100) < 65, `${s.id}: seven middling answers are about average`); assert.ok(c.top(3500) < 15 && c.top(5000) < 1, s.id);
   }

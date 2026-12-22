@@ -1,5 +1,6 @@
 // Krillion: the sea behind the page, and what happens in it. One canvas, one loop, paused when the tab is hidden.
-//   KrillSea.scroll(0..1)  the menu: how far down the page the student has scrolled is how deep the water is
+//   KrillSea.scroll(0..1, px)  the menu: how far down the page the student has scrolled is how deep the water is
+//   KrillSea.plunge() -> Promise   the start of a dive, through the surface
 //   KrillSea.dive(from, to, on) -> Promise   the krill swims down (metres)
 //   KrillSea.meet(tier, onTitle) -> Promise  plays that rarity's moment (moments.js); a tap jumps to the name, then ends it
 (function () {
@@ -11,7 +12,7 @@
   // water colours: metres, top of the screen, bottom of the screen
   const WATER = [[0, [43, 138, 128], [18, 88, 90]], [400, [24, 104, 104], [12, 66, 75]], [1000, [15, 74, 83], [8, 44, 56]], [2500, [9, 46, 60], [5, 26, 38]], [4500, [6, 27, 42], [4, 14, 25]], [7000, [5, 14, 28], [2, 6, 14]]];
   const LIFE = [[150, 1], [700, 2], [1600, 3], [2600, 4], [4200, 5], [9e9, 5]];                             // who drifts by in the distance, by depth
-  let W = 0, H = 0, D = 1, depth = 0, menu = true, vel = 0, t = 0, last = 0, act = null, dark = 0, flash = 0, flashRgb = '255,255,255', shake = 0, alone = false, slow = 0, lean = false;
+  let W = 0, H = 0, D = 1, depth = 0, menu = true, vel = 0, t = 0, last = 0, act = null, dark = 0, flash = 0, flashRgb = '255,255,255', shake = 0, alone = false, slow = 0, lean = false, rush = 0, way = 0;
   const snow = Array.from({ length: still ? 26 : 60 }, () => ({ x: Math.random(), y: Math.random(), z: .3 + Math.random() * .7, s: Math.random() * TAU }));
   const drift = Array.from({ length: 5 }, (_, i) => ({ x: Math.random(), y: .12 + i * .18, v: (.008 + Math.random() * .012) * (i % 2 ? 1 : -1), s: .22 + Math.random() * .3 }));
   let bits = [];
@@ -27,6 +28,26 @@
   }
   const scale = () => Math.min(1.35, Math.max(.85, W / 620));
   const home = () => ({ x: W * .5, y: H * (menu ? .3 : W < 700 ? .74 : .72), s: scale() });
+
+  // ---------- the rock walls at both sides, and what grows on them ----------
+  const hash = (n) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+  const rock = (y, k) => .5 + .27 * Math.sin(y * .006 + k * 2.1) + .16 * Math.sin(y * .017 + k * 5.3) + .09 * Math.sin(y * .049 + k);
+  const tint = (m, up) => { let i = 0; while (i < WATER.length - 2 && m > WATER[i + 1][0]) i++; const a = WATER[i], b = WATER[i + 1], p = clamp((m - a[0]) / (b[0] - a[0])); return a[2].map((v, j) => Math.round(mix(v, b[2][j], p) * up)).join(); };
+  function plant(i, side, x, y, s, col) {              // kelp near the surface, coral lower down, small lights in the dark
+    const h = hash(i), dir = side ? -1 : 1, sway = Math.sin(t * .9 + i) * 7; c.save(); c.translate(x, y); c.scale(s * dir, s); c.strokeStyle = c.fillStyle = `rgb(${col})`; c.lineCap = 'round';
+    if (depth < 750) for (let k = 0; k < 3; k++) { const l = 90 + k * 34 + h * 50, u = 16 + k * 15; c.lineWidth = 6 - k; c.beginPath(); c.moveTo(-8, k * 7); c.bezierCurveTo(u, -l * .3, u + sway, -l * .6, u + 5 + sway * 2, -l); c.stroke(); for (let q = .3; q < 1; q += .17) { c.beginPath(); c.ellipse(u + sway * q * 2 + 7, -l * q, 9, 3.6, -.7, 0, TAU); c.fill(); } }
+    else if (depth < 2000) for (let k = -2; k < 3; k++) { c.lineWidth = 7; c.beginPath(); c.moveTo(-10, k * 3); c.quadraticCurveTo(14, k * 9, 40 + h * 18 - Math.abs(k) * 6, k * 21 + sway * .3); c.moveTo(20, k * 12); c.lineTo(34, k * 12 - 14); c.stroke(); }
+    else for (let k = 0; k < 4; k++) { const u = 12 + k * 13 + sway * .2, v = -16 + ((k * 23 + h * 40) % 40), rgb = ['181,164,255', '143,212,136', '255,215,94', '122,184,242'][(i + k) & 3], a = .55 + .35 * Math.sin(t * 1.4 + k * 2 + i); c.lineWidth = 2.5; c.beginPath(); c.moveTo(-10, v * .6); c.quadraticCurveTo(u * .5, v * .7, u, v); c.stroke(); c.fillStyle = `rgba(${rgb},${a * .22})`; c.beginPath(); c.arc(u, v, 10, 0, TAU); c.fill(); c.fillStyle = `rgba(${rgb},${a})`; c.beginPath(); c.arc(u, v, 3.4, 0, TAU); c.fill(); }
+    c.restore();
+  }
+  function walls() {
+    const room = Math.max(0, (W - (menu ? 1060 : 690)) / 2), wide = Math.min(330, Math.max(W < 700 ? 24 : 46, room * .8)), at = menu ? way : way * 1.15;
+    for (const [k, far, up] of [[0, .55, .82], [1, 1, .56]]) {
+      const off = at * far, col = tint(depth, up); if (k) for (let i = Math.floor((off - 60) / 210); i <= (off + H + 170) / 210; i++) { const side = i & 1, y = i * 210 - off + hash(i) * 60, w = wide * rock(y + off, side + 2) * .8; plant(i, side, side ? W - w : w, y, Math.min(1.25, Math.max(.55, wide / 150)), tint(depth, .74)); }
+      c.fillStyle = `rgb(${col})`;
+      for (const side of [0, 1]) { c.beginPath(); c.moveTo(side ? W : 0, -20); for (let y = -20; y <= H + 24; y += 22) { const w = wide * rock(y + off, side + k * 2) * (k ? .8 : 1.25); c.lineTo(side ? W - w : w, y); } c.lineTo(side ? W : 0, H + 24); c.closePath(); c.fill(); }
+    }
+  }
 
   // ---------- drawing kit ----------
   const sprites = {}, glows = {}, buf = document.createElement('canvas'), bx = buf.getContext('2d'), buf2 = document.createElement('canvas'), by = buf2.getContext('2d');
@@ -89,6 +110,7 @@
       for (let i = 0; i < 6; i++) { const x = W * (.08 + i * .18) + Math.sin(t * .22 + i * 1.7) * 34, w = 34 + (i % 3) * 24, l = H * (.75 + (i % 2) * .2); const r = c.createLinearGradient(0, 0, 0, l); r.addColorStop(0, `rgba(228,238,178,${.17 * sun})`); r.addColorStop(1, 'rgba(228,238,178,0)'); c.fillStyle = r; c.beginPath(); c.moveTo(x, -10); c.lineTo(x + w, -10); c.lineTo(x + w * 2.2 - 120, l); c.lineTo(x - w - 120, l); c.fill(); }
     }
     if (!act) { const who = LIFE.find((l) => depth < l[0])[1]; for (const f of drift) { f.x += f.v * dt; f.y -= vel * .0004 * f.s * dt; if (f.y < -.15) { f.y = 1.15; f.x = Math.random(); } if (f.x > 1.15) f.x = -.15; if (f.x < -.15) f.x = 1.15; c.globalAlpha = .1 + f.s * .3; C.flat = true; creature(who, f.x * W, f.y * H, f.s * scale(), 0, f.v < 0, t * .7 + f.s * 40); C.flat = false; } }
+    walls();
     for (const s of snow) {                                                                                 // drifting specks: they rush up as the krill dives
       s.y -= (vel * .00062 * s.z + .012 * s.z) * dt; if (s.y < -.12) { s.y = 1.05; s.x = Math.random(); }
       const x = (s.x + Math.sin(t * .3 + s.s) * .012) * W, y = s.y * H, streak = Math.min(150, vel * .05 * s.z);
@@ -124,7 +146,7 @@
   function loop(now) {
     raf = 0; const real = (now - last) / 1000 || 0, dt = Math.min(.1, real); last = now; t += dt;
     if (!lean && real < .3) { slow = mix(slow, real, .04); if (slow > .034) { lean = true; size(); } }        // a phone that can't keep up gets half the fish and fewer pixels
-    if (dive) stepDive(now); paint(dt); go();
+    if (dive) stepDive(now); else if (rush) { vel = rush; rush *= Math.pow(.09, dt); if (rush < 40) rush = vel = 0; } if (!menu) way += vel * dt; paint(dt); go();
   }
   function go() { if (!raf && !still && !document.hidden) raf = requestAnimationFrame(loop); }
   let dive = null;
@@ -139,8 +161,8 @@
   window.KrillSea = {
     still, oncue: null,
     hideKrill(v) { alone = v; if (still) paint(); },
-    scroll(p) { menu = true; depth = p * 6600; if (still) paint(); },
-    at(m) { menu = false; alone = false; depth = m; vel = 0; act = null; dive = null; bits = []; flash = 0; if (still) paint(); },
+    scroll(p, y) { menu = true; depth = p * 6600; way = y * .45; if (still) paint(); },
+    at(m) { menu = false; alone = false; depth = way = m; vel = rush = 0; act = null; dive = null; bits = []; flash = 0; if (still) paint(); },
     dive(from, to, on) {
       if (still || document.hidden) { depth = to; on(to); paint(); return Promise.resolve(); }
       pd = from; pt = 0; menu = false; return new Promise((done) => { dive = { from, to, on, done, t0: performance.now(), ms: 900 + (to - from) * 1.3 }; go(); });
@@ -148,6 +170,10 @@
     meet(tier, onTitle) {
       if (still) { paint(); const k = home(); creature(tier, k.x, k.y - 96, k.s * 1.4); onTitle?.(); return new Promise((d) => setTimeout(d, 1600)); }
       return new Promise((done) => { act = { tier, s: 0, o: {}, done, onTitle }; go(); });
+    },
+    plunge() {                                        // through the surface: bubbles, and the water rushing up
+      alone = false; if (still) { paint(); return Promise.resolve(); } const k = home(); rush = 1500; for (let i = 0; i < 46; i++) bits.push({ x: k.x + (Math.random() - .5) * Math.min(W, 460), y: k.y - 40 + Math.random() * 160, vx: (Math.random() - .5) * 60, vy: -260 - Math.random() * 520, r: 2 + Math.random() * 11, life: 1, fade: .6, rgb: '223,241,230', kind: 'bubble', a: 0 });
+      go(); return new Promise((d) => setTimeout(d, 950));
     },
     // a small still picture of a creature, for the lists
     icon(canvas, tier, px) { const d = Math.min(devicePixelRatio || 1, 2), x = canvas.getContext('2d'); canvas.width = px * d; canvas.height = px * d; x.scale(d, d); x.translate(px / 2, px / 2); const s = px / [0, 100, 104, 128, 138, 112, 150, 140, 128][tier]; x.scale(s, s); x.translate([0, 0, -4, -4, -14, -2, -4, -4, -4][tier], [0, 0, 0, -4, 0, 2, 0, 4, 8][tier]); C.flat = true; C.draw(x, tier, 1.3); C.flat = false; },
