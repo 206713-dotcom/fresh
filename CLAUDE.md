@@ -193,6 +193,8 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 ### Design & Technology (Blueprint, subjects/design-and-technology)
 - A lesson opens one part at a time (`#<lesson id>/<n>`; the plain address resumes at the saved place, `dt.place`), each part ending with the question its section names in `ask`; "Show the whole sheet on one page" keeps the long view. Check yourself must keep offering every multiple-choice question, as the Planner ticks from them. Content format: site/content/FORMAT.md.
 
+- The look of the pages inside Blueprint and DT Graphics is site/look.css (shared; Graphics adds its site/look-g.css), with a drawing on every heading, card and lesson: site/art.js holds the drawings (built with art-kit.js), and the maps at the top of site/dress.js say which page shows which. A new lesson needs a line in those maps; both files load only when a drawing nears the screen.
+
 ### GCSE PE (subjects/physical-education)
 - Labelled diagrams (figs.js, drawn in code as inline SVG, loaded only on a Learn tab that has one) sit under their note by heading, with Hide labels to test yourself; `FIGGED` in pe.js counts them per topic, and tests/pe-study.test.mjs checks both. Every topic has at least one. New ones are drawn 360 wide with `tall()`, so they fit a phone without swiping.
 - `ck` in a note (data/topics/*.json) is the number of the quiz question shown under it as a Quick check; add quiz questions at the end so these keep pointing at the right one.

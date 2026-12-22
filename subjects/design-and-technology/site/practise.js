@@ -1,9 +1,9 @@
 /* Blueprint practise: multiple-choice sets, written exam questions marked on the device, timed mini papers in the
    style of Paper 1 and Paper 3, and RM Revise's challenge questions. */
-import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, paperOf, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow, legacyBests, points, still } from './core.js?v=10';
-import { cleanups, mcqHtml, answerMcq, writtenHtml, markWritten, renderResult, crumbs, head, where, countWords, MCQ } from './ui.js?v=10';
-import { vMock } from './mock.js?v=10';
-import { vWeak, weakSummary } from './weak.js?v=10';
+import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, paperOf, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow, legacyBests, points, still } from './core.js?v=11';
+import { cleanups, mcqHtml, answerMcq, writtenHtml, markWritten, renderResult, crumbs, head, where, countWords, MCQ } from './ui.js?v=11';
+import { vMock } from './mock.js?v=11';
+import { vWeak, weakSummary } from './weak.js?v=11';
 
 const qPaper = q => q.lesson && D.byId[q.lesson] ? paperOf(D.byId[q.lesson]) : q.paper || (UNIT[q.unit] || {}).paper || 'p1';
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -76,7 +76,7 @@ function vMcq(arg) {
       <label class="chk"><input type="checkbox" id="mNew"> <span>Only ones I have not tried or got wrong</span></label>
       <button class="btn" type="submit">Start ${ARROW}</button><span class="setup-n" id="mCount" aria-live="polite"></span>
     </form>
-    <div id="session"></div></div>`;
+    <div id="session"><h2 class="sec-h">Or start with a unit</h2><div class="unit-strip">${UNITS.map(u => `<a class="unit-tile" href="#practise/mcq/${u.key}" style="--hue:${u.hue}"><b>${u.n} · ${esc(u.title)}</b><span>${plural(all.filter(q => q.unit === u.key).length, 'question')}</span></a>`).join('')}</div></div></div>`;
   const sc = $('#mScope'), src = $('#mSrc'), nn = $('#mN'), nw = $('#mNew');
   sc.value = [...sc.options].some(o => o.value === pre) ? pre : 'all'; src.value = (ui.mcq || {}).src || 'all'; nn.value = String((ui.mcq || {}).n || 10); nw.checked = !!(ui.mcq || {}).fresh;
   const pool = () => { const M = mcqMap(), s = sc.value; if (s === 'daily') return dailySet(); return all.filter(q => (s === 'all' ? q.src !== 'challenge' : s === 'mistakes' ? !!(M[q.id] && !M[q.id].lastOk) : s === 'challenge' ? q.src === 'challenge' : UNIT[s] ? q.unit === s && q.src !== 'challenge' : q.lesson === s) && (s === 'challenge' || s === 'mistakes' || src.value === 'all' || q.src === src.value) && (!nw.checked || !M[q.id] || !M[q.id].lastOk)); };
@@ -194,7 +194,7 @@ function vPaper(p) {
   twoStep($('#restart'), 'Press again to clear this paper', () => { S = build(p); save(); vPaper(p); });
   const fin = $('#finish'); let armed = 0;
   fin.addEventListener('click', () => {
-    const empty = $('.wq textarea', V).filter(t => !t.value.trim()).length;
+    const empty = $$('.wq textarea', V).filter(t => !t.value.trim()).length;
     if (empty && Date.now() - armed > 4000) { armed = Date.now(); fin.textContent = `${plural(empty, 'question')} without an answer: press again to finish`; return; }
     clearInterval(tm); const secs = Math.round((Date.now() - S.start) / 1000); let score = 0; const items = [];
     $$('.wq', V).forEach(box => { const q = D.written.find(x => x.id === box.dataset.wq), ta = $('textarea', box); let a; if (ta.value.trim().split(/\s+/).length >= 2) a = markWritten(box, true); else { a = { t: Date.now(), a: '', ticks: q.scheme.map(() => false), score: 0, max: q.marks }; renderResult(box, q, null, a); } ta.readOnly = true; score += a.score; items.push({ id: q.id, score: a.score, max: q.marks }); });
