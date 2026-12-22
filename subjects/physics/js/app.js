@@ -1118,7 +1118,9 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
     const sub = { watch: `<span data-tlmin>${lm ? lm + ' min lecture' : 'the lecture'}</span>`, revise: 'Study methods and games', read: NOTES[id] ? 'Notes and examples' : 'Notes soon', derive: n.steps ? n.steps.length + ' steps' : 'Outline', practise: np ? (sc.tried ? `${sc.ok} of ${np} right` : np + ' problems') : 'Soon' };
     return `<ol class="study" role="tablist" aria-label="Steps in this topic">${STEPS.map(([k, p, t], i) => `<li class="${s[k] ? 'done' : ''}" role="presentation"><button type="button" role="tab" id="tt-${p}" data-pane="${p}" aria-controls="pane-${p}" aria-selected="${p === cur}"><i aria-hidden="true">${s[k] ? '✓' : i + 1}</i><span><b>${t}</b><small>${sub[k]}</small></span>${s[k] ? '<span class="sr"> (done)</span>' : ''}</button></li>`).join('')}</ol>`;
   }
-  const refreshStudy = (id) => { const el = $('.study', view); if (!el || !nodes[id]) return; const on = el.querySelector('[aria-selected="true"]'); el.outerHTML = studyHTML(id, nodes[id], on ? on.dataset.pane : 'lesson'); };
+  const refreshStudy = (id) => { const el = $('.study', view); if (!el || !nodes[id]) return; const on = el.querySelector('[aria-selected="true"]'); el.outerHTML = studyHTML(id, nodes[id], on ? on.dataset.pane : 'lesson'); seeStep(); };
+  /* on phones the steps scroll sideways: bring the open one into view */
+  const seeStep = () => { const el = $('.study', view), b = el && el.querySelector('[aria-selected="true"]'); if (!b) return; const r = b.getBoundingClientRect(), w = el.getBoundingClientRect(); if (r.left < w.left || r.right > w.right) el.scrollLeft += r.left - w.left - (w.width - r.width) / 2; };
   /* the unit a topic belongs to, grouped as its stage page groups it: a numbered Cambridge syllabus topic, or (Key Stage 3)
      a strand. The list down the left shows the unit; the AS & A Level syllabus topics hold one to three lessons each, so
      there it shows the whole of AS (topics 1–11) or of A Level (12–25), with each syllabus topic as a heading. */
@@ -1309,7 +1311,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
       if (pn === 'revise' && !rv && WL.x3) { rv = WL.x3.revise($('#tw-rv', view), reviseData()); scenes.push({ destroy() { if (rv) rv(); } }); }
     };
     const showPane = (pn) => {
-      $$('.study [role=tab]', view).forEach((b) => b.setAttribute('aria-selected', b.dataset.pane === pn));
+      $$('.study [role=tab]', view).forEach((b) => b.setAttribute('aria-selected', b.dataset.pane === pn)); seeStep();
       PANES.forEach((k) => { const el = document.getElementById('pane-' + k); if (el) el.hidden = k !== pn; });
       opened(pn);
       try { localStorage.setItem('wl-pane', pn); } catch (er) {}
