@@ -2,7 +2,7 @@
 // Topics 7-10: Algorithm design and problem-solving, Programming, Databases, Boolean logic.
 // Pseudocode follows Cambridge 0478 conventions. Truth tables and SQL results were generated
 // and checked programmatically.
-import {MORE_P2} from './written-p2.js';
+import {MORE_P2} from './written-p2.js?v=1';
 
 export const PAPER2 = [
   {
@@ -1670,6 +1670,7 @@ export const PAPER2 = [
         "sub": "7.6",
         "q": "Complete a trace table for the algorithm below using the input data 9, 4, 12, 7, and state the output.",
         "code": "Count ← 0\nTotal ← 0\nFOR Index ← 1 TO 4\n    INPUT Value\n    IF Value MOD 3 = 0\n      THEN\n        Total ← Total + Value\n        Count ← Count + 1\n    ENDIF\nNEXT Index\nOUTPUT Total, \" \", Count",
+        "table": {"head": ["Index", "Value", "Total", "Count", "OUTPUT"], "rows": [["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""]]},
         "marks": 4,
         "markScheme": [
           "Index column: 1, 2, 3, 4",
@@ -5774,6 +5775,7 @@ export const PAPER2 = [
       {
         "sub": "10.4",
         "q": "Complete the truth table for the logic expression X = (A OR B) AND (NOT C). Show the 8 rows in order.",
+        "table": {"num": true, "head": ["A", "B", "C", "A OR B", "NOT C", "X"], "rows": [["0", "0", "0", "", "", ""], ["0", "0", "1", "", "", ""], ["0", "1", "0", "", "", ""], ["0", "1", "1", "", "", ""], ["1", "0", "0", "", "", ""], ["1", "0", "1", "", "", ""], ["1", "1", "0", "", "", ""], ["1", "1", "1", "", "", ""]]},
         "marks": 4,
         "markScheme": [
           "Rows 000 and 001: X = 0, 0",
@@ -5798,10 +5800,11 @@ export const PAPER2 = [
       {
         "sub": "10.5",
         "q": "A water pump P switches on (P = 1) if the tank is not full (F = 0) and the pump switch is on (S = 1), or if the manual override is on (M = 1). (a) Write a logic expression for P. (b) Complete the truth table for inputs F, S and M.",
+        "table": {"num": true, "head": ["F", "S", "M", "P"], "rows": [["0", "0", "0", ""], ["0", "0", "1", ""], ["0", "1", "0", ""], ["0", "1", "1", ""], ["1", "0", "0", ""], ["1", "0", "1", ""], ["1", "1", "0", ""], ["1", "1", "1", ""]]},
         "marks": 7,
         "markScheme": [
-          "(a) NOT F used for \"tank not full\"",
-          "(a) (NOT F) AND S grouped in brackets",
+          "(a) NOT F (the tank is not full)",
+          "(a) NOT F joined to S with AND",
           "(a) … OR M, giving P = ((NOT F) AND S) OR M",
           "(b) Rows 000, 001: P = 0, 1",
           "(b) Rows 010, 011: P = 1, 1",
@@ -5824,6 +5827,7 @@ export const PAPER2 = [
       {
         "sub": "10.4",
         "q": "In a logic circuit, A and B are the inputs to an AND gate (output P). B and C are the inputs to an XOR gate (output Q). P and Q are the inputs to a NOR gate whose output is X. (a) Write the logic expression for X. (b) Complete the truth table.",
+        "table": {"num": true, "head": ["A", "B", "C", "P", "Q", "X"], "rows": [["0", "0", "0", "", "", ""], ["0", "0", "1", "", "", ""], ["0", "1", "0", "", "", ""], ["0", "1", "1", "", "", ""], ["1", "0", "0", "", "", ""], ["1", "0", "1", "", "", ""], ["1", "1", "0", "", "", ""], ["1", "1", "1", "", "", ""]]},
         "marks": 5,
         "markScheme": [
           "(a) X = (A AND B) NOR (B XOR C)",
@@ -5838,11 +5842,12 @@ export const PAPER2 = [
         "sub": "10.1",
         "q": "Complete the truth table for P = NOT (A AND B) and Q = (NOT A) AND (NOT B). State whether P and Q are equivalent, and explain your answer.",
         "table": {
+          "num": true,
           "head": [
             "A",
             "B",
-            "P = NOT (A AND B)",
-            "Q = (NOT A) AND (NOT B)"
+            "P",
+            "Q"
           ],
           "rows": [
             [

@@ -40,7 +40,7 @@ export const inputsOf = (n, s = []) => { if (n.v) { if (!s.includes(n.v)) s.push
 
 // the standard symbols, drawn in a box 60 wide and 48 tall centred on (0, 0)
 const SHAPE = {
-  AND: 'M-30 -24H6A24 24 0 0 1 6 24H-30Z', OR: 'M-30 -24C-8 -24 14 -19 30 0C14 19 -8 24 -30 24Q-13 0 -30 -24Z', NOT: 'M-24 -22L20 0L-24 22Z',
+  AND: 'M-30 -24H6A24 24 0 0 1 6 24H-30Z', OR: 'M-30 -24C-8 -24 14 -19 30 0C14 19 -8 24 -30 24Q-13 0 -30 -24Z', NOT: 'M-24 -18L20 0L-24 18Z',
 };
 SHAPE.NAND = SHAPE.AND; SHAPE.NOR = SHAPE.OR; SHAPE.XOR = SHAPE.OR;
 const PIN = {AND: -30, NAND: -30, OR: -23, NOR: -23, XOR: -31, NOT: -24};

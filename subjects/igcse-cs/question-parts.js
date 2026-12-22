@@ -1,5 +1,6 @@
 // What a written question can show between its text and its answer box, for the Written tab and Guided practice:
 //   circuit: 'X = (A NOR B) AND (B XOR C)'   the logic circuit, drawn (circuit.js)
+//   data:    {head, rows}                    a table to read, e.g. a database table
 //   table:   {head, rows}                    a table; its empty cells ('') are boxes to fill in
 // What is typed in the boxes is written into the answer box as a small text table, so the draft, both kinds of
 // marking and the model answer all work on one answer, and a student may type the table there instead.
@@ -22,8 +23,8 @@ function findTable(t, answer) {
   return {lines, at, n, cells};
 }
 
-export const circuitHtml = w => w.circuit ? `<figure class="cq-fig">${circuitSvg(w.circuit)}</figure>` : '';
-export function tableHtml(w, draft, disabled) {
+const circuitHtml = w => w.circuit ? `<figure class="cq-fig">${circuitSvg(w.circuit)}</figure>` : '';
+function tableHtml(w, draft, disabled) {
   const t = w.table;
   if (!t || !Array.isArray(t.head)) return '';
   const fill = toFill(t), had = fill && findTable(t, draft);
@@ -31,6 +32,12 @@ export function tableHtml(w, draft, disabled) {
     : `<input data-fill="${i}-${j}" value="${esc(had ? had.cells[i][j] : '')}" aria-label="${esc(`${plain(t.head[j])}, ${plain(t.rows[i][0]) || 'row ' + (i + 1)}`)}"${t.num ? ' inputmode="numeric"' : ''} autocomplete="off" autocapitalize="off" spellcheck="false"${disabled ? ' disabled' : ''}>`;
   return `<div class="table-wrap${fill ? ' cq-fill' + (t.num ? ' is-num' : '') : ''}"><table><thead><tr>${t.head.map(h => `<th scope="col">${inline(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r, i) => `<tr>${r.map((c, j) => `<td>${cell(c, i, j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${fill ? '<p class="cq-tip">Fill in the table. It is copied into your answer below.</p>' : ''}`;
 }
+const dataHtml = (w, H) => w.data ? `<div class="cq-data">${H.table(w.data)}</div>` : '';
+// everything under a question's text; `H` is the page's own drawing: {table, codeBlock, draft, disabled}
+export const questionParts = (w, H) => circuitHtml(w) + dataHtml(w, H) + H.codeBlock(w.code, 'given') + tableHtml(w, H.draft, H.disabled);
+// the same to look at only, with the empty cells left empty (flashcards)
+export const shownParts = (w, H) => circuitHtml(w) + dataHtml(w, H) + H.codeBlock(w.code, 'given') + H.table(w.table);
+export const modelParts = (w, codeBlock) => (w.model ? codeBlock(w.model, 'model answer') : '') + (w.modelCircuit ? `<figure class="cq-fig">${circuitSvg(w.modelCircuit)}</figure>` : '');
 // call on every input event: writes the filled cells into the answer box of the same question
 export function onFill(e, questionOf) {
   const input = e.target.closest?.('[data-fill]');

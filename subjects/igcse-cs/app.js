@@ -1,16 +1,17 @@
 import {practiceSections, practiceView} from './exam/view.mjs?v=editor';
-import {PAPER1} from './content-p1.js?v=2';
-import {PAPER2} from './content-p2.js?v=3';
+import {PAPER1} from './content-p1.js?v=3';
+import {PAPER2} from './content-p2.js?v=4';
 import {TOOLS, mountTool} from './tools.js?v=cs-4';
 import {buildTerms, termsPage, mountTerms} from './terms.js?v=2';
 import {mountFx} from './fx.js';
-import {revisePage, mountRevise, dueCount} from './revise.js?v=3';
+import {revisePage, mountRevise, dueCount} from './revise.js?v=4';
 import {SCENES, mountScene, unmountScene} from './scenes.js';
 import {SIMS, mountSim} from './sims.js?v=cs-4';
 import {diagramFor} from './diagrams.js?v=4';
-import {guidedPage, mountGuided} from './guided.js?v=8';
+import {guidedPage, mountGuided} from './guided.js?v=9';
 import {figuresAt, hasFigures} from './figures.js?v=2';
 import {testsPage, mountTests} from './tests.js?v=2';
+import {modelParts, mountCode, onFill, questionParts, isCode} from './question-parts.js?v=1';
 
 const TOPICS = [...PAPER1, ...PAPER2];
 const ALLTOOLS = [...SIMS, ...TOOLS];
@@ -133,7 +134,7 @@ function parse() {
   if (parts[0] === 'topic' && topicById(parts[1])) {
     const t = topicById(parts[1]);
     const tab = ['learn', 'practice', 'written', 'cards'].includes(parts[2]) ? parts[2] : 'learn';
-    const sub = t.subtopics.find(s => s.id === parts[3])?.id || (tab === 'practice' ? 'all' : t.subtopics[0].id);
+    const sub = t.subtopics.find(s => s.id === parts[3])?.id || (tab === 'practice' || tab === 'written' ? 'all' : t.subtopics[0].id);
     return {page: 'topic', topic: t.id, tab, sub};
   }
   if (parts[0] === 'exam') return {page: 'exam', section: Object.hasOwn(practiceSections, parts[1]) ? parts[1] : 'pseudocode'};
@@ -344,7 +345,7 @@ function topicPage() {
   const tabs = [['learn', 'Learn', ''], ['practice', 'Practice', t.questions.length], ['written', 'Written', t.written.length], ['cards', 'Flashcards', t.subtopics.reduce((n, x) => n + (x.keyTerms || []).length, 0)]];
   const idx = TOPICS.indexOf(t), prev = TOPICS[idx - 1], next = TOPICS[idx + 1];
   const sub = t.subtopics.find(x => x.id === route.sub);
-  const where = route.tab === 'learn' && sub ? `Lesson ${esc(sub.id)} · ${t.subtopics.indexOf(sub) + 1} of ${t.subtopics.length}` : route.tab === 'practice' ? (sub ? `Practice · ${esc(sub.id)}` : 'Practice · all sections') : route.tab === 'written' ? 'Written answers' : 'Flashcards';
+  const where = route.tab === 'learn' && sub ? `Lesson ${esc(sub.id)} · ${t.subtopics.indexOf(sub) + 1} of ${t.subtopics.length}` : route.tab === 'practice' ? (sub ? `Practice · ${esc(sub.id)}` : 'Practice · all sections') : route.tab === 'written' ? (sub ? `Written · ${esc(sub.id)}` : 'Written · all sections') : 'Flashcards';
   const pagerCard = (x, dir) => x ? `<a class="cs-pager-card ${dir}" href="${href('topic', x.id)}"><small>${dir === 'prev' ? '← Previous topic' : 'Next topic →'}</small><strong><span>${pad2(x.id)}</span>${esc(x.title)}</strong></a>` : '<span></span>';
   return `<header class="topic-head cs-head t-${esc(t.id)}">
     <p class="crumbs"><a href="#/">Computer Science</a><span>Paper ${t.paper}</span><span>Topic ${esc(t.id)}</span></p>
@@ -406,7 +407,8 @@ function learn(t) {
       </div>
       <div class="next-row">
         ${subQs ? `<a class="btn" href="${href('topic', t.id, 'practice', sub.id)}">Practise ${subQs} questions on ${esc(sub.id)}</a>` : ''}
-        ${nextSub ? `<a class="btn btn-quiet" href="${href('topic', t.id, 'learn', nextSub.id)}">Next: ${esc(nextSub.id)} ${esc(nextSub.title)} →</a>` : `<a class="btn btn-quiet" href="${href('topic', t.id, 'written')}">Try the written questions →</a>`}
+        <a class="btn btn-quiet" href="${href('topic', t.id, 'written', sub.id)}">Written questions on ${esc(sub.id)}</a>
+        ${nextSub ? `<a class="btn btn-quiet" href="${href('topic', t.id, 'learn', nextSub.id)}">Next: ${esc(nextSub.id)} ${esc(nextSub.title)} →</a>` : ''}
       </div>
     </article>
   </div>`;
@@ -424,9 +426,10 @@ function quizFor(t, sub) {
   }
   return quiz;
 }
+const lessonChips = (t, tab) => `<div class="chips"><a href="${href('topic', t.id, tab, 'all')}" class="${route.sub === 'all' ? 'on' : ''}">All sections</a>${t.subtopics.map(x => `<a href="${href('topic', t.id, tab, x.id)}" class="${route.sub === x.id ? 'on' : ''}">${esc(x.id)} ${esc(x.title)}</a>`).join('')}</div>`;
 function practice(t) {
   const z = quizFor(t, route.sub);
-  const chips = `<div class="chips"><a href="${href('topic', t.id, 'practice', 'all')}" class="${route.sub === 'all' ? 'on' : ''}">All sections</a>${t.subtopics.map(x => `<a href="${href('topic', t.id, 'practice', x.id)}" class="${route.sub === x.id ? 'on' : ''}">${esc(x.id)} ${esc(x.title)}</a>`).join('')}</div>`;
+  const chips = lessonChips(t, 'practice');
   if (!z.order.length) return chips + '<p class="empty">No questions for this section yet.</p>';
   if (z.at >= z.order.length) {
     return chips + `<section class="card done-card"><p class="eyebrow">Round complete</p><h2>${z.firstTry} / ${z.order.length} right first time</h2>
@@ -448,7 +451,16 @@ function practice(t) {
   </section>`;
 }
 
+// answers being written, kept in this browser so that a reload or a phone closing the page does not lose them
+const DRAFT_KEY = 'fresh:igcse-cs:drafts:v1';
 let drafts = {};
+try { drafts = {...JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}')}; } catch { /* storage unavailable */ }
+function draft(key, text) {
+  if (text) drafts[key] = text; else delete drafts[key];
+  clearTimeout(draft.t); draft.t = setTimeout(keepDrafts, 400);
+}
+function keepDrafts() { clearTimeout(draft.t); draft.t = 0; try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch { /* storage unavailable */ } }
+window.addEventListener('pagehide', () => { if (draft.t) keepDrafts(); });
 // Written answers are marked on the student's device by ../local-marker.js: key words at once, then the local AI
 // (the one Chemistry uses) checks the points they missed, if the student has downloaded it.
 const marker = window.LocalMarker || {mount() {}, note: () => '',   // if that script did not load, the mark scheme is still there to read
@@ -461,14 +473,15 @@ marker.mount({topics: TOPICS, name: 'Computer Science', reader: 'cs', aiAll: tru
   if (!document.activeElement?.matches('textarea')) render();   // not while the next answer is being typed
 }});
 function written(t) {
-  return `<p class="intro">Write your answer as you would in the exam. Then mark it yourself with the mark scheme, or get a quick mark by key words.</p>${marker.note()}
+  return `<p class="intro">Write your answer as you would in the exam. Then mark it yourself with the mark scheme, or get a quick mark by key words.</p>${lessonChips(t, 'written')}${marker.note()}
   ${t.written.map((w, i) => {
+    if (route.sub !== 'all' && w.sub !== route.sub) return '';
     const key = `${t.id}:${i}`, score = store.written[key];
     return `<section class="card written" id="w-${i}">
       <div class="quiz-top"><span class="chip">${esc(w.sub)}</span><span class="marks">[${w.marks} mark${w.marks > 1 ? 's' : ''}]</span></div>
-      <h2>${inline(w.q).replace(/\n/g, '<br>')}</h2>${codeBlock(w.code, 'given')}${table(w.table)}
-      <textarea rows="${Math.min(14, 3 + w.marks)}" data-draft="${esc(key)}" placeholder="Your answer…" aria-label="Your answer">${esc(drafts[key] || '')}</textarea>
-      ${marker.block({key, w, points: w.markScheme.map(inline), model: w.model ? codeBlock(w.model, 'model answer') : '', saved: score})}
+      <h2>${inline(w.q).replace(/\n/g, '<br>')}</h2>${questionParts(w, {table, codeBlock, draft: drafts[key]})}
+      <textarea rows="${Math.min(14, 3 + w.marks)}" data-draft="${esc(key)}"${isCode(w) ? ' data-code' : ''} placeholder="Your answer…" aria-label="Your answer">${esc(drafts[key] || '')}</textarea>
+      ${marker.block({key, w, points: w.markScheme.map(inline), model: modelParts(w, codeBlock), saved: score})}
     </section>`;
   }).join('')}`;
 }
@@ -554,8 +567,9 @@ function render(focus = false) {
     }).finally(() => work.removeAttribute('aria-busy'));
   }
   if (app.querySelector('figure.code[data-lang="pseudocode"]')) import('./exam/run.mjs?v=2').then(m => m.markRunnable(app)).catch(() => {});
+  if (route.page === 'topic' && route.tab === 'written') mountCode(app).catch(() => {});
   if (route.page === 'terms') mountTerms(app, () => render());
-  if (route.page === 'revise') mountRevise(app, TOPICS, () => TOPICS.map(t => [t.id, topicStats(t).mastery]).sort((a, b) => a[1] - b[1]).map(x => x[0]), (n, label, claim) => earn(n, label, claim));
+  if (route.page === 'revise') mountRevise(app, TOPICS, () => TOPICS.map(t => [t.id, topicStats(t).mastery]).sort((a, b) => a[1] - b[1]).map(x => x[0]), (n, label, claim) => earn(n, label, claim), {codeBlock, table});
   if (route.page === 'test') mountTests(app, TOPICS, (tid, qi) => { const key = `${tid}:${qi}`; if (!store.mcq[key]) { store.mcq[key] = 1; save(); earn(3, 'IGCSE question correct', 'mcq/' + key); } });
   if (route.page === 'guided') mountGuided(app, TOPICS, {inline, codeBlock, table,
     onMcq: (tid, qi) => { const key = `${tid}:${qi}`; if (!store.mcq[key]) { store.mcq[key] = 1; save(); earn(3, 'IGCSE question correct', 'mcq/' + key); } },
@@ -587,8 +601,9 @@ app.addEventListener('change', e => {
   }
 });
 app.addEventListener('input', e => {
+  if (route.page === 'topic' && onFill(e, ta => { const [id, i] = ta.dataset.draft.split(':'); return topicById(id).written[i]; })) return;
   const d = e.target.closest('[data-draft]');
-  if (d) drafts[d.dataset.draft] = d.value;
+  if (d) draft(d.dataset.draft, d.value);
 });
 app.addEventListener('click', async e => {
   const t = route.topic && topicById(route.topic);
