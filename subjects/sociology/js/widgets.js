@@ -10,7 +10,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u, ez = u => { u = cl(u); return u * u * (3 - 2 * u); };
   const pct = x => Math.round(x * 100) + '%';
-  function cv(canvas, h) { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(260, canvas.clientWidth || canvas.parentElement.clientWidth || 600); canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
+  function cv(canvas, h) { const dpr = Math.min((window.devicePixelRatio || 1) * (canvas.currentCSSZoom || 1), 2), w = Math.max(260, canvas.clientWidth || canvas.parentElement.clientWidth || 600); canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
   function loop(canvas, step) {
     let on = false, raf = 0, last = 0, dead = false; const still = reduce();
     const tick = t => { if (!on || dead) return; const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t; step(dt, t / 1000); raf = requestAnimationFrame(tick); };
@@ -175,7 +175,7 @@
       read.innerHTML = `<span>${age < 5 ? 'Early childhood: primary socialisation' : age < 18 ? 'Childhood and youth: secondary socialisation' : age < 65 ? 'Adulthood: socialisation never stops' : 'Later life: new roles such as retirement'}</span><span class="big" style="font-size:22px">${top.join(' and ')}</span><span><b style="color:${a[1]}">${a[0]}</b> (${a[2].toLowerCase()}): ${esc(a[3])}</span><span style="font-size:13px">Click a petal to read about that agent.</span>`; }
     sl.addEventListener('input', () => { age = +sl.value; play = false; ui(); L.poke(); });
     body.querySelector('[data-a=play]').addEventListener('click', () => { age = 0; play = true; });
-    c.addEventListener('click', e => { const r = c.getBoundingClientRect(), x = e.clientX - r.left - w / 2, y = e.clientY - r.top - h / 2; let a = Math.atan2(y, x) + Math.PI / 2; if (a < 0) a += TAU; sel = Math.round(a / (TAU / AGENTS.length)) % AGENTS.length; ui(); L.poke(); });
+    c.addEventListener('click', e => { const r = c.getBoundingClientRect(), k = r.width / w || 1, x = (e.clientX - r.left) / k - w / 2, y = (e.clientY - r.top) / k - h / 2; let a = Math.atan2(y, x) + Math.PI / 2; if (a < 0) a += TAU; sel = Math.round(a / (TAU / AGENTS.length)) % AGENTS.length; ui(); L.poke(); });
     let acc = 0;
     const L = loop(c, (dt, t) => {
       if (play) { acc += dt; if (acc > 0.12) { acc = 0; age++; sl.value = age; ui(); if (age >= 80) play = false; } }

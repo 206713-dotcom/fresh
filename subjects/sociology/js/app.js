@@ -322,6 +322,7 @@
       ${nq ? `<section class="block"><h2>Check yourself</h2><p class="sub">Original questions in the exam style, marked here on your device.</p><div class="quiz">${quizHtml(rec)}</div></section>` : ''}
       <div class="done-row"><p>${isDone ? 'You have finished this lecture.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <nav class="lect-nav" aria-label="Lectures">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${prev.code} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${next.code} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${S.label}</small><b>Back to all topics</b></a>`}</nav>`;
+    if (window.SocLook) SocLook.sections($('.notes', view));
     const kept = drafts()[L.id] || {}; $$('.quiz textarea', view).forEach(t => { if (kept[t.id]) { t.value = kept[t.id]; countWords(t); } });
     $$('[data-fig]', view).forEach(el => Widgets.mount(el.dataset.fig, el));
     $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, el.dataset.film)));
@@ -358,7 +359,7 @@
     const draw = () => {
       const q = ($('#stFilter') || {}).value ? $('#stFilter').value.trim().toLowerCase() : '';
       const list = STUDIES.filter(x => (!only || x.L.stage.id === only) && (!q || plain(x.s.slice(1).join(' ') + ' ' + x.L.title).toLowerCase().includes(q)));
-      $('#stGrid').innerHTML = list.length ? list.map(({ L, s }) => `<div class="study" style="${hue(L.stage)}">${avatar(s, L)}<div><h4>${inline(s[1])}<small>${inline(s[2])}</small></h4><p>${inline(s[3])}</p>${s[4] ? `<p class="ev">${inline(s[4])}</p>` : ''}<a class="from" href="#${L.id}">${L.stage.label} ${L.code} · ${esc(L.title)}</a></div></div>`).join('') : '<p class="def-wait">No study matches. Try one word, such as “Willis” or “labelling”.</p>';
+      $('#stGrid').innerHTML = list.length ? list.map(({ L, s }) => `<div class="study" style="${window.Rooms ? Rooms.style(Rooms.key(L.topic)) : hue(L.stage)}">${avatar(s, L)}<div><h4>${inline(s[1])}<small>${inline(s[2])}</small></h4><p>${inline(s[3])}</p>${s[4] ? `<p class="ev">${inline(s[4])}</p>` : ''}<a class="from" href="#${L.id}">${L.stage.label} ${L.code} · ${esc(L.title)}</a></div></div>`).join('') : '<p class="def-wait">No study matches. Try one word, such as “Willis” or “labelling”.</p>';
     };
     allData().then(() => { if (here('studies')) draw(); }).catch(() => { $('#stGrid').innerHTML = '<p class="def-wait">The studies did not load. Check your connection.</p>'; });
     $('#stFilter').addEventListener('input', draw);
@@ -633,23 +634,6 @@
   };
   document.addEventListener('click', e => { if (e.target.closest('.snd')) Snd.toggle(); });
 
-  /* ---------- behind every page: a faint, drifting social network ---------- */
-  function air() {
-    const c = $('#air'), g = c.getContext('2d'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, M = []; let W = 0, H = 0, last = 0;
-    const COLS = ['72,110,87', '232,135,90', '138,110,230'];
-    function size() { const d = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; c.width = Math.round(W * d); c.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); }
-    size(); for (let i = 0; i < 46; i++) M.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 12, vy: (Math.random() - .5) * 9, r: 2 + Math.random() * 2.5, c: COLS[i % 3] });
-    function draw(dt) {
-      g.clearRect(0, 0, W, H);
-      for (const m of M) { m.x += m.vx * dt; m.y += m.vy * dt; if (m.x < -20) m.x = W + 20; if (m.x > W + 20) m.x = -20; if (m.y < -20) m.y = H + 20; if (m.y > H + 20) m.y = -20; }
-      g.lineWidth = 1;
-      for (let i = 0; i < M.length; i++) for (let j = i + 1; j < M.length; j++) { const a = M[i], b = M[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 170) { g.strokeStyle = `rgba(32,62,50,${(1 - d / 170) * 0.13})`; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); } }
-      for (const m of M) { g.fillStyle = `rgba(${m.c},.32)`; g.beginPath(); g.arc(m.x, m.y, m.r, 0, 6.283); g.fill(); }
-    }
-    function frame(t) { requestAnimationFrame(frame); if (document.hidden || !startEl.hidden || t - last < 33) return; const dt = Math.min(.1, (t - last) / 1000); last = t; draw(dt); }
-    window.addEventListener('resize', () => { size(); draw(0); }); draw(0); if (!still) requestAnimationFrame(frame);
-  }
-
   window.SOC = { plain, inline, esc, store, done, ALL, BY, STAGE, stageData, blocks, crumbs, points, plural, here, ARROW, onLeave: f => cleanups.push(f), get IDX() { return IDX; } };
 
   /* ---------- boot ---------- */
@@ -659,7 +643,7 @@
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
     $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lecture')}</i></a>`).join('');
     $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
-    air(); window.addEventListener('hashchange', route); route();
+    window.addEventListener('hashchange', route); route();
     window.dispatchEvent(new Event('fresh-science-ready'));
     setTimeout(() => IDX.stages.reduce((p, S) => p.then(() => stageData(S)).catch(() => { }), Promise.resolve()), 1800);
   }
