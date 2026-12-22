@@ -18,6 +18,10 @@ function readPaper(read, paper) {
 export function mountPaperMocks(host, read, write, questionExamActive) {
   host.innerHTML = `
     <p>${paperMocks.length} original practice papers for the 2027–2029 format. Each paper has 80 marks and one two-hour timer.</p>
+    <div class="ls-covers" data-covers role="group" aria-label="Paper 1 or Paper 2">
+      <button type="button" data-kind="p1" data-part="p1q1"><span aria-hidden="true">1</span><span><b>Paper 1</b><small>Reading. Three texts, four questions of 20 marks.</small></span></button>
+      <button type="button" data-kind="p2" data-part="p2q1b"><span aria-hidden="true">2</span><span><b>Paper 2</b><small>Directed writing, 40 marks, and one composition, 40 marks.</small></span></button>
+    </div>
     <div class="actions">
       <label>Choose a paper <select data-paper></select></label>
       <button type="button" data-start>Start paper</button>
@@ -181,6 +185,8 @@ export function mountPaperMocks(host, read, write, questionExamActive) {
     const running = active();
     document.documentElement.toggleAttribute('data-paper-active', running);
     paperSelect.disabled = running;
+    get('[data-covers]').hidden = running;
+    for (const cover of host.querySelectorAll('[data-kind]')) cover.setAttribute('aria-pressed', String(cover.dataset.kind === paper.kind));
     get('[data-paper-workspace]').hidden = !attempt;
     start.hidden = running;
     start.textContent = attempt ? 'Start a new attempt' : 'Start paper';
@@ -196,6 +202,17 @@ export function mountPaperMocks(host, read, write, questionExamActive) {
       tick();
     }
   }
+
+  // a cover chooses the next paper of its kind that has not been tried
+  const covers = [...host.querySelectorAll('[data-kind]')];
+  for (const cover of covers) cover.addEventListener('click', () => {
+    const own = paperMocks.filter(item => item.kind === cover.dataset.kind);
+    if (paper.kind !== cover.dataset.kind) {
+      paper = own.find(item => !attempts.get(item.id)) || own[0];
+      showPaper();
+    }
+    paperSelect.focus();
+  });
 
   paperSelect.onchange = () => {
     paper = paperMocks.find(item => item.id === paperSelect.value);
