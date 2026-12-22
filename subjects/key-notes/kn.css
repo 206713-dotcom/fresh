@@ -103,6 +103,7 @@ html.night .kn-tag { color: color-mix(in srgb, var(--hue2) 45%, #fff); }
 @media print {
   body > *:not(main) { display: none !important; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .kn-topic > summary { outline: 0 !important; }
   body, html.night body { background: #fff; } .fresh-subject-bar, .kn-crumbs, .kn-tools, .kn-found, .kn-card footer, .kn-lede { display: none !important; }
+  .kn-art, .kn-first svg, .kn-side { display: none !important; }
   main { max-width: none; padding: 0; } .kn-topic { border: 0; } .kn-topic:not([open]) { display: none; } .kn-topic > summary { min-height: 0; padding: 6px 0; break-after: avoid; } .kn-topic > summary::after { display: none; }
   .kn-grid { display: block; columns: 2; padding: 0; border: 0; background: none; } .kn-card { display: block; padding: 8px 10px; margin-bottom: 8px; } .kn-card li { font-size: 10.5pt; }
 }

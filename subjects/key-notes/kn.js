@@ -3,7 +3,7 @@
    Notes are data/<subject>.json, format in FORMAT.md; a topic's cards are drawn when it is first opened. */
 (() => {
   'use strict';
-  const V = 1, SUBJECTS = window.KN_SUBJECTS, main = document.getElementById('main'), root = document.documentElement;
+  const V = 2, SUBJECTS = window.KN_SUBJECTS, ART = window.KN_ART || {}, main = document.getElementById('main'), root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem('kn-' + k)); return v == null ? d : v; } catch { return d; } }, set(k, v) { try { localStorage.setItem('kn-' + k, JSON.stringify(v)); } catch { /* private window */ } } };
@@ -57,39 +57,49 @@
   }
 
   /* ---------- a subject ---------- */
-  function subjectView(s, d) {
+  const art = s => ART[s.id] ? `<svg class="kn-art" viewBox="0 0 240 160" aria-hidden="true" focusable="false">${ART[s.id]}</svg>` : '';
+  // where the topics are listed down the side, a first visit opens on the first topic's cards (now.auto), not on closed bars
+  const roomy = matchMedia('(min-width: 1200px)');
+  const openIds = () => store.get('open:' + now.s.id, null) || (now.auto ? [now.auto] : []);
+  const seen = () => { const ids = $$('.kn-topic[open]:not([hidden])').map(x => x.dataset.t); $$('.kn-side a').forEach(a => a.classList.toggle('is-open', ids.includes(a.dataset.go))); };
+  function subjectView(s, d, at) {
     const hasExt = d.topics.some(t => t.subs.some(x => x.points.some(p => p.ext)));
     now = { s, d, ext: !hasExt || store.get('ext', true) };
+    if (!at && roomy.matches && !store.get('open:' + s.id, null)) now.auto = (d.topics.find(t => t.subs.some(x => shown(x).length)) || {}).id;
     document.title = `${s.name} Key Notes | Fresh`;
-    const open = store.get('open:' + s.id, []), subs = d.topics.flatMap(t => t.subs);
+    const open = openIds(), subs = d.topics.flatMap(t => t.subs);
     const extName = d.ext || 'Extended';
-    let group = '';
-    main.innerHTML = `<header class="kn-head"><nav class="kn-crumbs" aria-label="Breadcrumb"><a href="#">All subjects</a><a href="${esc(s.href)}">${esc(s.site)}</a></nav>
+    let group = '', sideGroup = '';
+    const live = d.topics.filter(t => t.subs.some(x => shown(x).length));
+    main.innerHTML = `<header class="kn-head"><div class="kn-hero"><nav class="kn-crumbs" aria-label="Breadcrumb"><a href="#">All subjects</a><a href="${esc(s.href)}">${esc(s.site)}</a></nav>
       <p class="kn-kick">${esc(s.name)} · ${esc(d.syllabus || s.code)}</p><h1>${esc(d.title || s.name + ' key notes')}</h1>
-      <p class="kn-lede">${esc(d.intro || 'Every part of the syllabus, the facts you need.')} ${plural(subs.length, 'card')}, in syllabus order.</p></header>
+      <p class="kn-lede">${esc(d.intro || 'Every part of the syllabus, the facts you need.')} ${plural(subs.length, 'card')}, in syllabus order.</p></div>${art(s)}</header>
       <div class="kn-tools"><input type="search" id="knFind" placeholder="Find a fact or key word" aria-label="Search these key notes" autocomplete="off">
       ${hasExt ? `<span class="kn-seg" role="group" aria-label="Which points to show"><button type="button" data-ext="0" aria-pressed="${!now.ext}">Core</button><button type="button" data-ext="1" aria-pressed="${now.ext}">${esc(extName)}</button></span>` : ''}
       <button type="button" data-do="open">Open all</button><button type="button" data-do="close">Close all</button><button type="button" data-do="print">Print</button><button type="button" data-do="night" aria-pressed="${root.classList.contains('night')}">Dark</button></div>
       <p class="kn-found" id="knFound" role="status"></p>
-      <div class="kn-list">${d.topics.map(t => {
+      <div class="kn-layout"><nav class="kn-side" aria-label="Topics">${live.map(t => `${t.group && t.group !== sideGroup ? `<b>${esc(sideGroup = t.group)}</b>` : ''}<a href="#${esc(s.id)}/${esc(t.id)}" data-go="${esc(t.id)}"><i>${esc(t.n || t.id)}</i>${esc(t.name)}</a>`).join('')}</nav><div class="kn-list">${d.topics.map(t => {
         const cards = t.subs.filter(x => shown(x).length), n = cards.reduce((a, x) => a + shown(x).length, 0); if (!cards.length) return '';
         const g = t.group && t.group !== group ? `<h2 class="kn-group">${esc(group = t.group)}</h2>` : '';
-        return `${g}<details class="kn-topic" data-t="${esc(t.id)}"${open.includes(t.id) ? ' open' : ''}><summary><b>${esc(t.n || t.id)}</b><span>${esc(t.name)}</span><i>${plural(cards.length, 'card')} · ${plural(n, 'point')}</i></summary><div class="kn-grid"></div></details>`;
-      }).join('')}</div>`;
-    $$('.kn-topic[open]').forEach(fill);
+        return `${g}<details class="kn-topic" data-t="${esc(t.id)}"${open.includes(t.id) ? ' open' : ''}><summary><b>${esc(t.n || t.id)}</b><span>${esc(t.name)}</span><i>${plural(cards.length, 'card')} · ${plural(n, 'point')}</i></summary><div class="kn-grid" style="--n:${cards.length}"></div></details>`;
+      }).join('')}</div></div>`;
+    $$('.kn-topic[open]').forEach(fill); seen();
   }
   main.addEventListener('toggle', e => {
     const el = e.target; if (!el.classList || !el.classList.contains('kn-topic')) return;
     if (el.open) fill(el);
-    if (!$('#knFind').value.trim()) store.set('open:' + now.s.id, $$('.kn-topic[open]').map(x => x.dataset.t));
+    seen(); if ($('#knFind').value.trim()) return;
+    const ids = $$('.kn-topic[open]').map(x => x.dataset.t); if (now.auto && ids.join() === now.auto) return;
+    now.auto = null; store.set('open:' + now.s.id, ids);
   }, true);
   main.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]'); if (go && go.hash === location.hash) { e.preventDefault(); goTo(go.dataset.go); return; }
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.ext) { store.set('ext', b.dataset.ext === '1'); const q = $('#knFind').value; subjectView(now.s, now.d); $('#knFind').value = q; find(); $(`[data-ext="${b.dataset.ext}"]`).focus(); return; }
     const k = b.dataset.do, all = $$('.kn-topic');
     if (k === 'open' || k === 'close') all.forEach(x => { x.open = k === 'open'; });
     if (k === 'night') { const on = root.classList.toggle('night'); b.setAttribute('aria-pressed', on); try { localStorage.setItem('kn-night', on ? '1' : '0'); } catch { /* private window */ } }
-    if (k === 'print') { const vis = all.filter(x => !x.hidden); if (!vis.some(x => x.open)) vis.forEach(x => { x.open = true; }); vis.filter(x => x.open).forEach(fill); setTimeout(() => window.print(), 80); }
+    if (k === 'print') { const vis = all.filter(x => !x.hidden); if (now.auto || !vis.some(x => x.open)) vis.forEach(x => { x.open = true; }); vis.filter(x => x.open).forEach(fill); setTimeout(() => window.print(), 80); }
   });
   // every word typed must be on the card
   function find() {
@@ -97,10 +107,11 @@
     if (words.length) $$('.kn-topic').forEach(el => {
       const hits = topicById(el.dataset.t).subs.filter(x => shown(x).length && words.every(w => textOf(x).includes(w))).map(x => 'c-' + x.code);
       n += hits.length; el.hidden = !hits.length; if (!hits.length) return;
-      fill(el); el.open = true; $$('.kn-card', el).forEach(c => { c.hidden = !hits.includes(c.id); });
+      fill(el); el.open = true; $$('.kn-card', el).forEach(c => { c.hidden = !hits.includes(c.id); }); $('.kn-grid', el).style.setProperty('--n', hits.length);
     });
-    else { const open = store.get('open:' + now.s.id, []); $$('.kn-topic').forEach(el => { el.hidden = false; el.open = open.includes(el.dataset.t); $$('.kn-card', el).forEach(c => { c.hidden = false; }); }); }
+    else { const open = openIds(); $$('.kn-topic').forEach(el => { el.hidden = false; el.open = open.includes(el.dataset.t); const all = $$('.kn-card', el); all.forEach(c => { c.hidden = false; }); if (all.length) $('.kn-grid', el).style.setProperty('--n', all.length); }); }
     $$('.kn-group').forEach(h => { let x = h.nextElementSibling, any = false; while (x && !x.classList.contains('kn-group')) { any = any || !x.hidden; x = x.nextElementSibling; } h.hidden = !any; });
+    seen();
     $('#knFound').textContent = !words.length ? '' : n ? `${plural(n, 'card')} found` : 'Nothing found. Try one key word.';
   }
   let wait; main.addEventListener('input', e => { if (e.target.id === 'knFind') { clearTimeout(wait); wait = setTimeout(find, 120); } });
@@ -115,8 +126,8 @@
   /* ---------- every subject ---------- */
   function hubView() {
     now = null; document.title = 'Key Notes | Fresh';
-    main.innerHTML = `<header class="kn-head"><p class="kn-kick">Key notes</p><h1>Pick a subject.</h1><p class="kn-lede">Short, exam-ready points for every part of the syllabus, the words to use, and the mistake to avoid.</p></header>
-      ${[...new Set(SUBJECTS.map(s => s.area))].map(a => `<section class="kn-area"><h2 class="kn-group">${esc(a)}</h2><div class="kn-tiles">${SUBJECTS.filter(s => s.area === a).map(s => `<a class="kn-tile" style="--tile:${s.hue}" href="${esc(s.own || '#' + s.id)}"><b>${esc(s.name)}</b><span>${esc(s.code)} · ${esc(s.site)}</span></a>`).join('')}</div></section>`).join('')}`;
+    main.innerHTML = `<header class="kn-head kn-first"><div class="kn-hero"><p class="kn-kick">Key notes</p><h1>Pick a subject.</h1><p class="kn-lede">Short, exam-ready points for every part of the syllabus, the words to use, and the mistake to avoid.</p></div>${window.KN_BOX || ''}</header><div class="kn-areas">
+      ${[...new Set(SUBJECTS.map(s => s.area))].map(a => { const own = SUBJECTS.filter(s => s.area === a); return `<section class="kn-area" data-n="${own.length}"><h2 class="kn-group">${esc(a)}</h2><div class="kn-tiles">${own.map(s => `<a class="kn-tile" style="--tile:${s.hue}" href="${esc(s.own || '#' + s.id)}"><b>${esc(s.name)}</b><span>${esc(s.code)} · ${esc(s.site)}</span>${art(s)}</a>`).join('')}</div></section>`; }).join('')}</div>`;
   }
 
   /* ---------- the address ---------- */
@@ -139,7 +150,7 @@
       catch { main.innerHTML = '<p class="kn-wait">The notes could not be loaded. Check your connection and reload. <a href="#">All subjects</a></p>'; return; }
       if (!location.hash.slice(1).startsWith(id)) return;   // moved on while loading
     }
-    subjectView(s, data[id]); scrollTo(0, 0); goTo(at);
+    subjectView(s, data[id], at); scrollTo(0, 0); goTo(at);
   }
   addEventListener('hashchange', route);
   $('[data-skip]').addEventListener('click', e => { e.preventDefault(); main.focus(); });
