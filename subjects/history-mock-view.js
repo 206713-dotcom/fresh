@@ -27,7 +27,7 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
   const recommended = exams.find((exam) => exam.year === state.course.year && exam.series === state.course.series)?.id;
   const { field, select } = topicSelector(exams.map(({ id, label }) => [id, label]), 'Choose a mock',
     recommended || state.mockExam);
-  const output = element('div');
+  const output = element('div', '', 'history-mock-paper');
   wrapper.append(field, output);
   let tick;
   const archives = state.mockArchive ??= {};
@@ -41,9 +41,12 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
     clearInterval(tick);
     const exam = exams.find(({ id }) => id === select.value);
     const run = state.mockRuns[exam.id];
-    const summary = element('p', exam.minutes + ' minutes · ' + exam.marks + ' marks');
-    const instruction = element('p', instructions[exam.paper]);
-    output.replaceChildren(summary, instruction);
+    // the front of the paper: its name, the time and marks, and what to do
+    const cover = element('header', '', 'history-mock-cover');
+    const summary = element('p', '', 'history-mock-terms');
+    summary.append(element('span', exam.minutes + ' minutes'), element('span', exam.marks + ' marks'));
+    cover.append(element('h4', exam.label), summary, element('p', instructions[exam.paper]));
+    output.replaceChildren(cover);
     if (exam.year && exam.year !== state.course.year) {
       output.append(element('p', 'Extra practice for ' + exam.year + '. Check your course settings for your prescribed topic.'));
     }
@@ -160,7 +163,9 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
           const scheme = reveal('Marking guidance (' + letter + ')', guidance);
           const task = makeHistoryTask(exam.paper, part, { background: group.background, sources });
           const assessment = markingPanel(answer, task);
-          item.append(element('p', prompt + ' [' + marks + ']'), answer, assessment.panel, scheme);
+          const question = element('p', prompt + ' ', 'history-mock-prompt');
+          question.append(element('b', '[' + marks + ']'));
+          item.append(question, answer, assessment.panel, scheme);
           if (run.finished && group.topic) {
             scheme.append(link('Review with the source annotation desk',
               '../study-workspaces/?subject=history&pack=' + encodeURIComponent(group.topic) +
