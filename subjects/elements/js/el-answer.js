@@ -151,6 +151,15 @@
   const NUM_KEYS = [['−', '-'], ['√', '√'], ['π', 'π']];
   const EXPR_KEYS = [['a²', '^2'], ['aⁿ', '^'], ['√', '√('], ['π', 'π'], ['(', '('], [')', ')'], ['/', '/']];
   const box = (cls, label, id) => `<input class="q-in qa-b${cls ? ' ' + cls : ''}"${id ? ` id="${id}"` : ''} inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(label)}">`;
+  /* the row of keys shows while its box is in use. Pressing a button elsewhere takes the focus before the click lands, and
+     hiding the row at that moment moved the button away from under the mouse, so the row stays until the press is over */
+  if (document.addEventListener) {
+    let held = null;
+    const open = () => { const a = document.activeElement; held = a && a.closest && a.closest('.qa-f, .q-form'); if (held) held.classList.add('qa-open'); };
+    const shut = () => { const h = held; held = null; if (h) setTimeout(() => h.classList.remove('qa-open'), 80); };
+    document.addEventListener('pointerdown', open, true);
+    ['pointerup', 'pointercancel'].forEach((ev) => document.addEventListener(ev, shut, true));
+  }
   const keys = (list, focusOnly) => `<span class="qa-keys${focusOnly ? ' qa-fo' : ''}" role="group" aria-label="Maths keys">${list.map(([l, v]) => `<button type="button" tabindex="-1" data-ins="${esc(v)}" aria-label="Type ${esc(l)}">${esc(l)}</button>`).join('')}</span>`;
   /* o: { id, boxed } → { kind, html, mount(form, raw, typed) → control } */
   EL.ansRow = function (p, o = {}) {

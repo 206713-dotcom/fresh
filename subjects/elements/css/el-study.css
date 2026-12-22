@@ -402,6 +402,17 @@
 [data-theme="light"] .lv-home { background: #fff; color: #1d1d1f; box-shadow: inset 0 0 0 1px rgba(0,113,227,.45); }
 [data-theme="light"] .lv-home:hover { background: #f5f5f7; }
 @media (max-width: 560px) { .lv-home { flex-wrap: wrap; } .lv-home .pill { width: 100%; } }
+/* one thing to do next, first on the home page */
+.lv-home.nx { padding: 18px 18px 18px 22px; background: rgba(41,151,255,.13); box-shadow: inset 0 0 0 1.5px var(--blue); }
+.lv-home.nx:hover { background: rgba(41,151,255,.2); }
+.nx .lv-b { gap: 4px; }
+.nx-k { color: var(--blue); font: 600 13px var(--sf); }
+.nx .lv-k { font-size: 20px; letter-spacing: -.01em; }
+.nx .lv-t { color: var(--txt); }
+[data-theme="light"] .lv-home.nx { background: #eef5ff; box-shadow: inset 0 0 0 1.5px #0071e3; }
+[data-theme="light"] .lv-home.nx:hover { background: #e2eeff; }
+[data-theme="light"] .nx-k { color: #0066cc; }
+[data-theme="light"] .nx .lv-t { color: #424245; }
 .lvx-list { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
 .lvx-prog { flex: 1 1 auto; max-width: 260px; height: 6px; border-radius: 3px; background: #e3e3e8; overflow: hidden; }
 .lvx-prog i { display: block; height: 100%; width: 0; background: var(--blue-l); border-radius: 3px; transition: width .3s ease; }
@@ -630,7 +641,7 @@
 .qa-vec { display: inline-flex; flex-direction: column; gap: 4px; padding: 3px 7px; border: 2px solid var(--ink); border-top-color: transparent; border-bottom-color: transparent; border-radius: 14px; }
 .qa-keys { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
 .qa-keys.qa-fo { display: none; }
-.qa-f:focus-within .qa-keys.qa-fo, .q-form:focus-within .qa-keys.qa-fo { display: flex; }
+.qa-f:focus-within .qa-keys.qa-fo, .q-form:focus-within .qa-keys.qa-fo, .qa-open .qa-keys.qa-fo { display: flex; }
 .qa-keys button { min-width: 44px; min-height: 38px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--rule); background: #fff; color: var(--ink); font: 500 17px var(--sf); cursor: pointer; touch-action: manipulation; }
 .qa-keys button:hover { border-color: var(--blue-l); }
 .qa-done .qa-keys { display: none !important; }
@@ -705,3 +716,5 @@
 .fx-pv > summary { display: inline-flex; list-style: none; cursor: pointer; }
 .fx-pv > summary::-webkit-details-marker { display: none; }
 .fx-pv[open] > summary { margin-bottom: 14px; }
+/* the sign of an inequality, chosen by the student: x [> v] [4] */
+.qp-f .qa select.qa-rel, .q-form .qa select.qa-rel { width: 3.6em; min-width: 3.6em; padding: 0 6px; text-align: center; text-align-last: center; cursor: pointer; }
