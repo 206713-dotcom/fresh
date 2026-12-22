@@ -2,7 +2,7 @@
 /* Checks every case in the Paper 1 bank (data/paper1.json) for faults a student would meet. It changes nothing.
      node subjects/business/tools/check-paper1.mjs             counts, with a few examples of each fault
      node subjects/business/tools/check-paper1.mjs --all sums  every case with one fault
-     node subjects/business/tools/check-paper1.mjs --write     also rewrites data/paper1-left-out.json, the cases the site skips
+     node subjects/business/tools/check-paper1.mjs --write     also rewrites left_out in data/paper1-index.json, the cases the site skips
    A case in LEAVE_OUT's kinds of fault stays in the bank (saved answers and bookmarks still open it) but the sections,
    mocks and lessons no longer offer it. These are computer checks. Passing them does not mean that a person has read a case. */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -149,6 +149,8 @@ console.log(`\n${NEW.length} new cases (data/new-cases-p1.json): ${bad.length ? 
 if (bad.length) process.exitCode = 1;
 if (process.argv.includes('--write')) {
   const pos = bank.flatMap((c, i) => out.has(c.scenario_id) ? [i + 1] : []);
-  writeFileSync(data('paper1-left-out.json'), JSON.stringify({ note: 'Paper 1 cases the site does not offer, by their place in the bank (1 = first). Made by tools/check-paper1.mjs --write.', cases: pos }) + '\n');
-  console.log(`Wrote data/paper1-left-out.json (${pos.length} cases).`);
+  const f = data('paper1-index.json'), was = readFileSync(f, 'utf8').replace(/^  "left_out": .*\n/m, '');
+  /* one line, by place in the bank (1 = first) */
+  writeFileSync(f, was.replace(/^  "chunkSize": .*\n/m, l => `${l}  "left_out": [${pos}],\n`));
+  console.log(`Wrote left_out in data/paper1-index.json (${pos.length} cases).`);
 }

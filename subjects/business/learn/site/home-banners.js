@@ -198,7 +198,7 @@
         '<header><p class="kicker">At a glance</p><h2>Study utilities.</h2></header>' +
         '<div class="bhb-counts">' +
           '<a class="chip" href="' + ROUTES.lessons + '"><b>24</b> Lessons</a>' +
-          '<a class="chip" href="' + ROUTES.practice + '"><b>6,000</b> Paper 1 cases</a>' +
+          '<a class="chip" href="' + ROUTES.practice + '"><b>4,000+</b> Paper 1 cases</a>' +
           '<a class="chip" href="' + ROUTES.paper2 + '"><b>3,000</b> Paper 2 case studies</a>' +
           '<a class="chip" href="' + ROUTES.drill + '"><b>12,000</b> MCQs</a>' +
           '<a class="chip" href="' + ROUTES.review + '"><b data-bhb-review-count hidden>0</b> Review</a>' +

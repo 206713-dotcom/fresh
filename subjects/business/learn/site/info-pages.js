@@ -285,7 +285,7 @@
         'resource. Always check the official syllabus and mark scheme.</div>' +
       block('What is official and what is practice', bullets([
         'The verified archive links to inspected Cambridge and Cambridge-branded PDFs and records where each item came from. It holds 189 verified questions and 31 verified case studies, each with syllabus, year, series, paper and question number plus source and mark-scheme status fields. This is the closest thing to the real exam in the app.',
-        'The large practice banks — 12,000 MCQs, 6,000 Paper 1 scenario sets and 3,000 Paper 2 cases — are Cambridge-style questions written for revision. They follow the syllabus, command words and mark-scheme shape, but they are not past papers and should not be quoted as official. Most of this content was generated with Gemini using Cambridge model answers as the basis, then structured, checked and edited.',
+        'The large practice banks — 12,000 MCQs, over 4,000 Paper 1 cases and 3,000 Paper 2 cases — are Cambridge-style questions written for revision. They follow the syllabus, command words and mark-scheme shape, but they are not past papers and should not be quoted as official. Most of this content was generated with Gemini using Cambridge model answers as the basis, then structured, checked and edited.',
         'The AI examiner produces practice feedback, not an official grade. It can be harsh, generous or wrong: use the mark scheme, the model answer and your teacher’s judgement. Marking and the fixed rule scans run on your device.',
         'Lesson, glossary and chapter-summary material is original teaching copy mapped to the 0264 syllabus and the Sixth Edition textbook sequence. It is a study aid, not a replacement for the textbook or your teacher.',
         'Question flags and notes you add are local notes for you on this device.'
@@ -454,7 +454,7 @@
         'Guided lessons and one-page sheets you can read and rate.',
         'Live models you can change and watch update.',
         'Key terms and flashcards for quick recall.',
-        'Paper 1 and Paper 2 practice: 6,000 Paper 1 cases, 3,000 Paper 2 case studies and 12,000 multiple-choice questions.',
+        'Paper 1 and Paper 2 practice: over 4,000 Paper 1 cases, 3,000 Paper 2 case studies and 12,000 multiple-choice questions.',
         'Mock exams, the syllabus checklist and a diagnostic test to find gaps.',
         'Progress saved on this device, and Boss Battle for drilling questions as a game.'
       ])) +
