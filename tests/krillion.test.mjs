@@ -48,3 +48,13 @@ test('the homepage opens Krillion, and Krillion leads back', () => {
   assert.match(home, /id="krillion"[\s\S]*?href="krillion\/"/); assert.match(page, /href="\.\.\/" aria-label="Back to the Fresh homepage"/);
   for (const m of page.matchAll(/(?:src|href)="([^"#:]+?)(?:\?[^"]*)?"/g)) assert.ok(existsSync(new URL(m[1], new URL('krillion/', root))), m[1]);
 });
+
+test('the top percent: always the same for the same dive, better the deeper it is, and like a class of students', () => {
+  const C = createRequire(import.meta.url)('../krillion/curve.js');
+  for (const s of SUBS) {
+    const qs = banks[s.id].slice(0, 7), c = C.of(qs, s.id), again = C.of(qs, s.id); let last = 101;
+    for (let m = 0; m <= C.MAX; m += 50) { const p = c.top(m); assert.equal(p, again.top(m)); assert.ok(p <= last && p >= 0, `${s.id} ${m}`); last = p; }
+    assert.ok(c.top(2100) > 35 && c.top(2100) < 65, `${s.id}: seven middling answers are about average`); assert.ok(c.top(3500) < 15 && c.top(5000) < 1, s.id);
+  }
+  assert.equal(C.say(0), 'Top 0.1%'); assert.equal(C.say(.34), 'Top 0.3%'); assert.equal(C.say(12.4), 'Top 12%'); assert.equal(C.say(100), 'Top 99%');
+});

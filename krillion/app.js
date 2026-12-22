@@ -190,17 +190,24 @@
     stop(); document.body.className = 'is-game is-end'; Sea.at(r.m); Sea.hideKrill(true); scrollTo(0, 0);
     let sum = 0; const rows = r.got.map((g, i) => { sum += g.t ? RARITY[g.t].pts * 10 : 0; const R = RARITY[g.t]; return `<li style="--c:${R ? R.col : '#8aa39a'}">${g.t ? `<canvas data-t="${g.t}" data-px="52" aria-hidden="true"></canvas>` : '<span class="miss" aria-hidden="true">–</span>'}<span><small>${esc(qs[r.ids[i]] ? qs[r.ids[i]].q : '')}</small><b>${g.t ? esc(cap(g.a)) : 'No answer'}</b></span><em>${g.t ? '+' + num(R.pts * 10) + ' m' : '0 m'}<small>${num(sum)} m</small></em></li>`; }).join('');
     const rare = r.got.filter((g) => g.t === 8).length;
-    app.innerHTML = `<div class="card end"><p class="kick">${s.name} · ${r.daily ? `dive ${dayNo() + 1}` : 'practice dive'}</p><p class="total"><b data-count>${num(r.m)}</b> m</p><h1>${zone(r.m)}</h1>
+    app.innerHTML = `<div class="card end"><p class="kick">${s.name} · ${r.daily ? `dive ${dayNo() + 1}` : 'practice dive'}</p><p class="total"><b data-count>${num(r.m)}</b> m</p><h1>${zone(r.m)}</h1><div class="curve" data-curve></div>
       <p class="tags">${x.best ? '<span>New best</span>' : ''}${rare ? `<span class="gold">${rare} one in a krillion</span>` : ''}${x.pts ? `<span class="lime">+${x.pts} GIS Points</span>` : ''}</p>
       <ol class="log">${rows}</ol>
       <div class="acts"><button class="btn big" data-more>Practice dive</button><button class="btn ghost" data-copy>Copy result</button><a class="btn ghost" href="#">Other subjects</a></div>
       <p class="small">${r.daily ? `Next ${s.name} dive in ${untilNext()}.` : 'Practice dives don’t earn GIS Points. The daily one does.'}</p></div>`;
+    let top = ''; const box = $('[data-curve]');       // drawn a moment later, so the page is up before the made-up divers go in
+    setTimeout(() => { if (!box.isConnected) return; const C = window.KrillCurve.of(r.ids.map((i) => qs[i]).filter(Boolean), s.id + r.ids.join()); top = window.KrillCurve.say(C.top(r.m)); box.innerHTML = curve(C, r.m, top); }, 60);
     icons(); $('[data-more]').onclick = () => practice(s, qs);
     $('[data-copy]').onclick = async (e) => {
-      const t = `Krillion on Fresh: ${s.name}${r.daily ? ' #' + (dayNo() + 1) : ''}\n${num(r.m)} m, ${zone(r.m)}\n${r.got.map((g) => ['⬛', '🟢', '🐟', '🐢', '🔵', '🟣', '🦑', '🟠', '🦐'][g.t]).join('')}\ngisfresh.me/krillion`;
+      const t = `Krillion on Fresh: ${s.name}${r.daily ? ' #' + (dayNo() + 1) : ''}\n${num(r.m)} m, ${zone(r.m)}${top ? ` (${top.toLowerCase()}, estimated)` : ''}\n${r.got.map((g) => ['⬛', '🟢', '🐟', '🐢', '🔵', '🟣', '🦑', '🟠', '🦐'][g.t]).join('')}\ngisfresh.me/krillion`;
       try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied ✓'; } catch { e.target.textContent = 'Couldn’t copy'; }
     };
     if (!Sea.still) { const el = $('[data-count]'), t0 = performance.now(); (function up(n) { const p = Math.min(1, (n - t0) / 900); el.textContent = num(r.m * (1 - Math.pow(1 - p, 3))); if (p < 1 && el.isConnected) requestAnimationFrame(up); })(t0); }
+  }
+  function curve(C, m, top) {                           // how deep 12,000 made-up divers got on these questions, shallow to deep, with this dive marked
+    const n = 71, y = C.line(n), pt = (i) => `${(i / (n - 1) * 300).toFixed(1)} ${(84 - y[i] * 74).toFixed(1)}`, x = Math.min(1, m / window.KrillCurve.MAX), k = x * (n - 1), i = Math.floor(k), h = 84 - (y[i] + ((y[i + 1] ?? y[i]) - y[i]) * (k - i)) * 74, all = y.map((_, j) => pt(j)).join('L');
+    return `<p class="pct">${top}</p><svg viewBox="-8 0 316 90" role="img" aria-label="A curve of how deep simulated divers got. You are at ${num(m)} metres, ${top.toLowerCase()}."><defs><clipPath id="kc"><rect class="past" x="-8" width="${(x * 300 + 8).toFixed(1)}" height="90"/></clipPath></defs><path class="hill" d="M0 84L${all}L300 84Z"/><path class="hill mine" clip-path="url(#kc)" d="M0 84L${all}L300 84Z"/><path class="edge" d="M${all}"/><g class="me"><path d="M${(x * 300).toFixed(1)} 84V${h.toFixed(1)}"/><circle cx="${(x * 300).toFixed(1)}" cy="${h.toFixed(1)}" r="6"/></g></svg>
+      <p class="ends"><span>0 m</span><span>7,000 m</span></p><p class="small">An estimate: we simulated 12,000 students answering these same questions. They aren’t real players.</p>`;
   }
   const untilNext = () => { const n = new Date(), e = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), min = Math.max(1, Math.round((e - n) / 6e4)); return min >= 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min} min`; };
 
