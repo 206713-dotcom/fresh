@@ -1,5 +1,6 @@
 // The Pseudocode page of PyQuest: an editor with highlighting, Run, Output / Trace table / Python, example programs,
 // a quick reference and text files for OPENFILE. The program, its inputs and its files stay in this browser.
+import {pic} from './pq-art.js?v=1';
 import {parse, run, toPython, traceTable, EXAMPLES, BUILTINS, PseudoError} from './pseudocode.js?v=2';
 
 const CODE_KEY = 'pq-pseudo-code';
@@ -74,11 +75,11 @@ const REF = [
 
 export function pseudoView() {
   const ex = EXAMPLES.find(e => e.code === S.code);
-  return `<div class="page-head pq-hero"><div>
+  return `<div class="page-head pq-hero pq-top"><div>
       <p class="pq-k">Pseudocode</p>
       <h1>Write it. Run it.</h1>
       <p>Cambridge IGCSE 0478 and A Level 9618 pseudocode. Run your program, check it with a trace table, and see the same program in Python.</p>
-    </div></div>
+    </div>${pic('clipboard', 'pq-top-art')}</div>
   <div class="ps">
     <section class="ps-card ps-edit" aria-labelledby="ps-ed-h">
       <div class="ps-bar">
