@@ -575,7 +575,7 @@
     const found = hit.filter((t) => !denied.includes(t)), missing = k.filter((t) => !found.includes(t));
     const cov = k.length ? found.length / k.length : 0, num = numberCheck(p, ans), wc = words(ans).length;
     let verdict;
-    if (kind(p) === 'numeric' && num) verdict = num.ok ? (mixed(p) && cov < 0.4 ? 'partial' : num.bare.length ? 'partial' : 'correct') : num.hits || num.order ? 'partial' : 'incorrect';
+    if (kind(p) === 'numeric' && num) verdict = num.ok ? (mixed(p) && k.length && cov < 0.4 ? 'partial' : num.bare.length ? 'partial' : 'correct') : num.hits || num.order ? 'partial' : 'incorrect';
     else verdict = cov >= 0.6 && wc >= 4 ? 'correct' : cov >= 0.3 ? 'partial' : 'incorrect';
     /* a written answer that says something wrong, or only lists the key words, is not right because the words are there */
     const mean = kind(p) === 'written' ? meaning(p, ans) : { issues: [], list: false };
