@@ -10,5 +10,7 @@ window.AL_SUBJECTS = [
   { id: 'further-mathematics', name: 'Further Mathematics', code: 'A Level', board: '', area: 'Maths and technology', hue: '#5a55d6', site: 'Elements', own: '../elements/#book/fm' },
   { id: 'economics', name: 'Economics', code: '9708', board: 'Cambridge International', area: 'Business', hue: '#17634a', hue2: '#a8741c', site: 'EcBiz Economics', href: '../economics/index.html', years: 'exams 2026 to 2028', figs: true,
     papers: [['Paper 1', '1 h', 30, 'AS: multiple choice'], ['Paper 2', '2 h', 60, 'AS: one data response, one micro essay and one macro essay'], ['Paper 3', '1 h 15 min', 30, 'A Level: multiple choice'], ['Paper 4', '2 h', 60, 'A Level: one data response and two essays']] },
+  { id: 'business', name: 'Business', code: '9609', board: 'Cambridge International', area: 'Business', hue: '#1f5a3c', hue2: '#a8741c', site: 'EcBiz Business', href: '../business/learn/index.html', years: 'exams 2026 to 2028', figs: true,
+    papers: [['Paper 1', '1 h 15 min', 40, 'AS: short answers and one two-part essay'], ['Paper 2', '1 h 30 min', 60, 'AS: two data response questions'], ['Paper 3', '1 h 45 min', 60, 'A Level: decision-making, on one case study'], ['Paper 4', '1 h 15 min', 40, 'A Level: strategy, two essay questions on one case study']] },
   { id: 'sociology', name: 'Sociology', code: '9699', board: 'Cambridge International', area: 'Humanities', hue: '#b0492f', site: 'Fresh Sociology', own: '../sociology/index.html#as' },
 ];

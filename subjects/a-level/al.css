@@ -1,39 +1,33 @@
-/* Fresh A Level. A subject's colours come from js/subjects.js (--hue, --hue2); html.night is the dark screen.
+/* Fresh A Level. Used inside the shadow root embed.js makes, so it touches nothing of the site. The subject's colours come from
+   js/subjects.js (--hue, --hue2); the type and the ink (--ui, --serif, --ink) are read from the site; .night is a dark site.
    Wide screens: the notes' sections stand side by side, so lines stay short and nothing is left empty. */
-:root {
+:host {
   --ui: "Jost", "Avenir Next", "Century Gothic", system-ui, sans-serif; --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   --hue: #1d4a2d; --hue2: #7a5ad6; --card: #fff; --ink: #1b211e; --ink-2: #505a54; --line: rgba(20, 30, 26, .16);
   --ground: color-mix(in srgb, var(--hue) 5%, #fbfaf6); --wash: color-mix(in srgb, var(--hue) 17%, #fbfaf6); --tint: color-mix(in srgb, var(--hue) 9%, #fff); --pen: color-mix(in srgb, var(--hue) 19%, #fff);
   --on: var(--hue); --on2: var(--hue2); --c2: #3a5fb5; --c3: #8a6a12; --good: #1f7a45; --bad: #b3372a; --warn: #fff3e9; --warn-line: #efcdb6;
 }
-html.night {
+:host(.night) {
   color-scheme: dark; --card: #1a1e1c; --ink: #eceeea; --ink-2: #b4bcb6; --line: rgba(255, 255, 255, .18); --ground: #101312; --wash: color-mix(in srgb, var(--hue) 30%, #101312);
   --tint: color-mix(in srgb, var(--hue) 25%, #1a1e1c); --pen: color-mix(in srgb, var(--hue) 58%, #1a1e1c); --on: color-mix(in srgb, var(--hue) 45%, #fff); --on2: color-mix(in srgb, var(--hue2) 50%, #fff);
   --c2: #9db7f5; --c3: #e6c766; --good: #7fd4a0; --bad: #ff9d90; --warn: #2d211a; --warn-line: #5b3d2c;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
-body { margin: 0; min-height: 100vh; color: var(--ink); background: linear-gradient(var(--wash), var(--ground) 460px) no-repeat var(--ground); font: 400 17.5px/1.58 var(--serif); }
+:host { color: var(--ink); font: 400 17.5px/1.58 var(--serif); -webkit-text-size-adjust: 100%; }
 main { display: block; max-width: 1360px; margin: 0 auto; padding: 22px clamp(14px, 3vw, 40px) 130px; outline: none; }
 a { color: var(--on); } :focus-visible { outline: 3px solid var(--on); outline-offset: 2px; } [hidden] { display: none !important; }
 sup, sub { font-size: .72em; line-height: 0; } code, pre { font: 500 .86em/1.6 var(--mono); font-variant-ligatures: none; } code { padding: 1px 5px; border-radius: 5px; background: var(--tint); }
 pre { margin: 14px 0; padding: 14px 16px; border-radius: 12px; background: var(--tint); overflow-x: auto; } pre code { padding: 0; background: none; font-size: 1em; }
-.al-skip { position: absolute; left: -999px; } .al-skip:focus { left: 12px; top: 60px; z-index: 5; padding: 10px 14px; background: var(--card); }
 .al-wait { padding: 60px 14px; text-align: center; color: var(--ink-2); }
 h1, h2, h3, h4 { font-family: var(--ui); text-wrap: balance; overflow-wrap: break-word; }
-h1 { margin: 4px 0 10px; font-weight: 400; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.04; letter-spacing: -.02em; }
+h1 { margin: 4px 0 10px; font-weight: var(--head-weight, 400); font-size: clamp(34px, 4.6vw, 62px); line-height: 1.04; letter-spacing: -.02em; }
 .al-lede { margin: 0 0 20px; max-width: 40em; font-size: 1.08em; color: var(--ink-2); }
 .al-kick { margin: 0; font: 500 16px var(--ui); color: var(--on); }
 .al-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px; margin-bottom: 26px; font: 500 15px var(--ui); } .al-crumbs a, .al-crumbs span { padding: 9px 0; } .al-crumbs span { color: var(--ink-2); }
-.al-night { margin-left: auto; min-height: 40px; padding: 0 15px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: var(--ink); font: 500 15px var(--ui); cursor: pointer; }
 .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 8px 20px; border: 1px solid var(--hue); border-radius: 23px; background: var(--hue); color: #fff; font: 500 16px/1.25 var(--ui); text-decoration: none; cursor: pointer; }
 .btn.soft { background: var(--card); border-color: var(--line); color: var(--ink); } .btn:hover { filter: brightness(1.08); } .btn.soft:hover { border-color: var(--on); }
 .al-go { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
 
-.al-area { margin: 34px 0 12px; font-weight: 500; font-size: 22px; }
-.al-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 12px; }
-.al-tile { display: grid; align-content: end; gap: 2px; min-height: 148px; padding: 18px 20px; border-radius: 18px; background: var(--tile); color: #fff; text-decoration: none; }
-.al-tile b { font: 500 25px/1.1 var(--ui); } .al-tile span, .al-tile i { font: 400 15px/1.35 var(--ui); } .al-tile:hover { filter: brightness(1.1); }
 
 .al-head { margin-bottom: 34px; } .al-papers { max-width: 860px; } .al-papers summary, .al-w summary { padding: 10px 0; font: 500 16px var(--ui); color: var(--on); cursor: pointer; }
 .al-level > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 38px 0 14px; padding-top: 16px; border-top: 2px solid var(--on); } .al-level h2 { margin: 0; font-weight: 500; font-size: 30px; } .al-level header p { margin: 0; color: var(--ink-2); }
@@ -43,7 +37,7 @@ h1 { margin: 4px 0 10px; font-weight: 400; font-size: clamp(34px, 4.6vw, 62px); 
 .al-topic a i { flex: none; min-width: 2.5em; font: 500 15px var(--ui); color: var(--on); font-variant-numeric: tabular-nums; } .al-topic a span { flex: 1; min-width: 0; font: 500 17px/1.3 var(--ui); } .al-topic small { display: block; font: 400 15px/1.4 var(--serif); color: var(--ink-2); } .al-topic em { font: 500 14px var(--ui); color: var(--on2); } .al-topic .done em { color: var(--good); }
 
 .al-lesson { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: clamp(24px, 3vw, 56px); align-items: start; }
-.al-side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; font: 400 16px/1.3 var(--ui); } .al-side b { display: block; margin-bottom: 8px; font-weight: 500; font-size: 18px; } .al-side ol { margin: 0; padding: 0; list-style: none; }
+.al-side { position: sticky; top: calc(var(--top, 0px) + 16px); max-height: calc(100vh - var(--top, 0px) - 32px); overflow: auto; font: 400 16px/1.3 var(--ui); } .al-side b { display: block; margin-bottom: 8px; font-weight: 500; font-size: 18px; } .al-side ol { margin: 0; padding: 0; list-style: none; }
 .al-side a { display: flex; gap: 10px; padding: 9px 12px; border-radius: 10px; color: inherit; text-decoration: none; } .al-side a i { font-style: normal; color: var(--on); font-variant-numeric: tabular-nums; } .al-side a:hover { background: var(--tint); } .al-side a[aria-current] { background: var(--hue); color: #fff; } .al-side a[aria-current] i { color: inherit; } .al-side a.done::after { content: "✓"; margin-left: auto; color: var(--good); } .al-side a.done[aria-current]::after { color: inherit; }
 .al-first { max-width: 44em; margin: 0 0 34px; font-size: 1.2em; line-height: 1.5; color: var(--ink-2); }
 .al-notes > section { max-width: 800px; margin-bottom: 38px; } .al-notes h2, .al-two h2, .al-check h2 { margin: 0 0 12px; font-weight: 500; font-size: 27px; line-height: 1.15; } .al-notes h3 { margin: 24px 0 6px; font-weight: 500; font-size: 20px; }
@@ -74,17 +68,17 @@ blockquote { margin: 0 0 16px; font-size: 1.2em; font-style: italic; } cite { di
 .zh { --ui: "Source Serif 4", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", serif; --serif: "Source Serif 4", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", serif; }
 
 @media (max-width: 900px) { .al-lesson { grid-template-columns: minmax(0, 1fr); } .al-side { position: static; max-height: none; } .al-side b { display: none; } .al-side ol { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; } .al-side li { flex: none; max-width: 230px; } .al-side a { border: 1px solid var(--line); background: var(--card); height: 100%; } }
-@media (max-width: 560px) { body { font-size: 17px; } .al-flow { grid-template-columns: 1fr; gap: 22px; } .al-flow li + li::before { left: 50%; top: -11px; translate: -50% -50%; rotate: 90deg; } .al-fig { padding: 13px 11px; } th, td { padding: 9px 11px; } .al-topics { columns: auto; } .al-go .btn { flex: 1 1 100%; justify-content: center; text-align: center; } }
+@media (max-width: 560px) { :host { font-size: 17px; } .al-flow { grid-template-columns: 1fr; gap: 22px; } .al-flow li + li::before { left: 50%; top: -11px; translate: -50% -50%; rotate: 90deg; } .al-fig { padding: 13px 11px; } th, td { padding: 9px 11px; } .al-topics { columns: auto; } .al-go .btn { flex: 1 1 100%; justify-content: center; text-align: center; } }
 @media (max-width: 600px) { .al-tb.many thead { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; } .al-tb.many tr, .al-tb.many th, .al-tb.many td { display: block; } .al-tb.many tr { padding: 10px 13px 12px; } .al-tb.many tr + tr { border-top: 1px solid var(--line); } .al-tb.many tbody tr > * { border: 0; padding: 0; min-width: 0; } .al-tb.many tbody th { font-size: 1.05em; } .al-tb.many td:empty { display: none; } .al-tb.many td::before { content: attr(data-h) ": "; font: 500 .92em var(--ui); color: var(--on); } }
 @media (min-width: 1100px) { main > .al-check .al-qs { grid-template-columns: 1fr 1fr; align-items: start; } main > .al-check .al-qs > li { max-width: none; } }
 @media (min-width: 1500px) { main { max-width: min(2300px, 94vw); } .al-lesson { grid-template-columns: 270px minmax(0, 1fr); } .al-notes { columns: 2; column-gap: 52px; margin-bottom: 38px; } .al-notes > section { max-width: none; } .al-notes h2 { break-after: avoid; } .al-notes .al-fig, .al-notes .al-tb, .al-notes .al-call, .al-notes .al-def, .al-notes .al-study, .al-notes .al-eq { break-inside: avoid; }
   .al-qs { grid-template-columns: 1fr 1fr; align-items: start; } .al-qs > li { max-width: none; } [data-written] { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; align-items: start; } .al-w { margin: 0; max-width: none; } }
-@media (min-width: 2200px) { body { font-size: 20px; } main { max-width: 92vw; } .al-lesson { grid-template-columns: 330px minmax(0, 1fr); } .al-side { font-size: 18px; } }
-@media print { .fresh-subject-bar, .al-crumbs, .al-side, .al-go, .al-check { display: none !important; } body { background: #fff; } .al-lesson { display: block; } }
+@media (min-width: 2200px) { :host { font-size: 20px; } main { max-width: 92vw; } .al-lesson { grid-template-columns: 330px minmax(0, 1fr); } .al-side { font-size: 18px; } }
+@media print { .al-crumbs, .al-side, .al-go, .al-check { display: none !important; } .al-lesson { display: block; } }
 
 /* the drawings in figs/ */
 .al-fig svg text.s { font-size: 13px; fill: var(--ink-2); } .al-fig svg text.b { font-weight: 600; font-size: 15px; } .al-fig svg text.hot { font-weight: 600; fill: var(--on2); } .al-fig svg text.w { fill: #fff; font-weight: 600; } .al-fig svg text.big { font-size: 30px; }
-html.night .al-fig svg text.w { fill: #101312; }
+:host(.night) .al-fig svg text.w { fill: #101312; }
 .f0 { fill: var(--card); } .f1 { fill: var(--tint); } .f2 { fill: var(--pen); } .f3 { fill: var(--on); } .g1 { fill: color-mix(in srgb, var(--on2) 22%, var(--card)); } .g3 { fill: var(--on2); } .ink { fill: var(--ink); } .nof { fill: none; } .v1 { fill: color-mix(in srgb, var(--c2) 32%, var(--card)); } .v2 { fill: color-mix(in srgb, #d0392e 34%, var(--card)); }
 .ln { stroke: var(--ink); stroke-width: 1.3; } path.ln:not([class*="f"], [class*="g"], [class*="v"]) { fill: none; } .ld { stroke: var(--ink-2); stroke-width: 1; fill: none; } .la, .la2 { fill: none; stroke: var(--on); stroke-width: 3.4; stroke-linecap: round; } .la2 { stroke-width: 2; } .lb, .lb2 { fill: none; stroke: var(--on2); stroke-width: 3.4; stroke-linecap: round; } .lb2 { stroke-width: 2; }
 .dash { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 4 4; } .dash2 { stroke-dasharray: 6 5; } .ar { fill: none; stroke: var(--on); stroke-width: 2; } .sp { fill: none; stroke: var(--ink-2); stroke-width: .8; }
