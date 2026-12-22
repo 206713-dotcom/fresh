@@ -15,6 +15,8 @@
   const FRESH_HOME = '../../', V = '8', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc_8ioC7F7BED2YTUUcIjAxT7wgwqNl1rlnFD_5AycTYJHChg/viewform';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar'), startEl = $('#start'), KW = window.GeoKw, GEO = window.GEO;
+  const qBox = $('#q'), fitQ = () => { const w = qBox.clientWidth; qBox.placeholder = w > 290 ? 'Search lessons, terms and places' : w > 205 ? 'Search lessons and terms' : 'Search'; };
+  window.addEventListener('resize', fitQ);
   let IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], FIGS = {}, FIGL = [], files = {}, CUR = null, cleanups = [];
   const done = new Set(store.get('geo.done', []));
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -33,6 +35,7 @@
   const earn = (n, label, key) => { try { const P = window.FreshPoints; if (P && !(P.hasClaim && P.hasClaim('Geography', key))) void P.earn('Geography', n, label, key); } catch (e) { } };
   const mine = () => store.get('geo-mine', {});
   const dseOf = ref => GEO.dse.find(d => d.ref === ref);
+  const cutAt = t => t.length < 160 || /[.!?]$/.test(t) ? t : t.replace(/[\s,;:]*\S*$/, '') + '…';   // the build cuts a long first sentence at 160 characters
   const lessonOfDse = ref => BY['s' + ref.split('.').slice(0, 2).join('-')];
 
   /* ---------- text ---------- */
@@ -163,7 +166,7 @@
     const L = $('#land'); if (getComputedStyle(L).overflowX === 'auto') L.scrollLeft = (L.scrollWidth - L.clientWidth) * .62;
   }
   function startShow() { startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; if (!$('#land').children.length) landIn(); heroCard(); homeMore(); }
-  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; }
+  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; fitQ(); }
   function paint() {
     $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('') + '<a href="#cases" class="tab-cases">Case studies</a><a href="#mocks" class="tab-cases">Mock papers</a>';
   }
@@ -269,7 +272,7 @@
     document.title = `${T.title} · Geography | Fresh`;
     view.innerHTML = pageOf(artOf(T), hero(artOf(T), `<div class="page-head"><p class="kicker">${S.label}, topic ${T.n}</p><h1>${esc(T.title)}</h1><p>${plural(T.lectures.length, 'lesson')} and ${T.lectures.reduce((a, l) => a + l.ns, 0)} ideas${exs.length ? `, and ${exs.length === 1 ? '1 case study' : exs.length + ' case studies'} to choose` : ''}. Work through them in order.</p></div>
         <div class="stage-meta">${segs(T.lectures)}<span>${T.lectures.filter(l => done.has(l.id)).length} of ${T.lectures.length} lessons done</span></div>`, { crumbs: crumbs([['#geography', 'Geography'], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]]) }), `
-      <div class="cards n${T.lectures.length}">${T.lectures.map(l => `<a class="lcard" href="#${l.id}"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="lcard-done"><span class="tick is-done">${TICK}</span>Done</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${(l.secs || []).map(x => `<li>${inline(x)}</li>`).join('')}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.nd, 'term')}</span><span>${plural(l.q, 'question')}</span>${l.fg && l.fg.length ? `<span>${plural(l.fg.length, 'diagram')}</span>` : ''}</div></a>`).join('')}</div>
+      <div class="cards n${T.lectures.length}">${T.lectures.map(l => `<a class="lcard" href="#${l.id}"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="lcard-done"><span class="tick is-done">${TICK}</span>Done</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(cutAt(l.blurb))}</p><ul data-secs="${l.id}">${(l.secs || []).map(x => `<li>${inline(x)}</li>`).join('')}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.nd, 'term')}</span><span>${plural(l.q, 'question')}</span>${l.fg && l.fg.length ? `<span>${plural(l.fg.length, 'diagram')}</span>` : ''}</div></a>`).join('')}</div>
       ${exs.length ? `<section class="block"><h2>Case studies in this topic</h2>${exs.map(dseBlock).join('')}</section>` : ''}
       <nav class="lect-nav has-pics" aria-label="Topics">${prev ? `<a href="#${prev.hash}" style="${hue(prev)}">${pic(artOf(prev))}<span><small>Previous topic</small><b>${prev.n} ${esc(prev.title)}</b></span></a>` : '<span></span>'}${next ? `<a href="#${next.hash}" style="${hue(next)}">${pic(artOf(next))}<span><small>Next topic</small><b>${next.n} ${esc(next.title)}</b></span></a>` : '<span></span>'}</nav>`, 'pg-topic');
     stageData(S).then(() => { if (here(T.hash)) $$('[data-secs]', view).forEach(ul => { const l = BY[ul.dataset.secs]; if (l && l.secs && !ul.children.length) ul.innerHTML = l.secs.map(x => `<li>${inline(x)}</li>`).join(''); }); }).catch(() => { });
