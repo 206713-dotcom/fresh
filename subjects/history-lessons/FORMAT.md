@@ -11,7 +11,7 @@ history-study-depths.js). Check with `node subjects/history-lessons/check.mjs`.
   "sections": [                      // one per section, in the same order and with the same titles as history-study-*.js
     {
       "title": "France and the February Revolution",
-      "story": "Paragraphs separated by \n\n. 250–380 words. Tells what happened and why, in order, as a good teacher would explain it: causes, events, results.",
+      "story": "Paragraphs separated by \n\n. 250–380 words. Tells what happened and why, in order, as a good teacher would explain it: causes, events, results. Mark 6–12 key words **like this** the first time they come up: people, events, treaties, terms.",
       "dates": [["February 1848", "Louis-Philippe abdicates; the Second Republic is proclaimed"]],   // 4–7, in order
       "points": [{ "k": "Cause", "t": "One sentence" }],   // 3–5; k is Cause, Consequence, Turning point, Significance or Debate
       "model": {

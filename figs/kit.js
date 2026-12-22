@@ -273,7 +273,7 @@
       tools.appendChild(r);
     }
     /* text is about 13 px on every screen: the figure's own text size changes the other way as it is drawn larger or smaller */
-    const fit = () => { const w = svg.clientWidth || W, s = w / W; svg.style.setProperty('--k', clamp(13.4 / (14.5 * s), .7, 1.28).toFixed(3)); };
+    const fit = () => { const w = svg.clientWidth || W, s = w / W; svg.style.setProperty('--k', clamp((13.4 + Math.max(0, w - 480) * .012) / (14.5 * s), .7, 1.28).toFixed(3)); };
     fit(); let ro = null; if (root.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(stage); stops.push(() => ro.disconnect()); }
     const stop = () => { stops.splice(0).forEach(s => { try { s(); } catch (x) { } }); };
     return stop;
