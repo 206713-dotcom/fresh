@@ -32,9 +32,9 @@
           },
           {
             name: 'Revision notes',
-            desc: 'Key points for every topic, read inside its lesson. Opens lesson 1.1 — its Key points are part-way down the page.',
+            desc: 'Revision notes for every topic: purpose, advantages and disadvantages, with a syllabus summary for each section.',
             icon: '🗒️',
-            hrefs: { workspace: '?open=lessons', learn: '#l1-1' },
+            hrefs: { workspace: '?open=lessons', learn: '#tool/compare' },
             sites: ['workspace', 'learn']
           },
           {

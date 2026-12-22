@@ -108,14 +108,14 @@ body .bb-flag-card { max-height: calc(100dvh - 32px); }
 @media (max-width: 620px) {
   .bar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 4px; padding-top: 10px; padding-bottom: 10px; }
   .bar .grow { display: none; }
-  .bar .search { grid-column: 1 / span 5; max-width: none; min-width: 0; }
+  .bar .search { grid-row: 1; grid-column: 1 / span 6; max-width: none; min-width: 0; }
   /* Explore shares row 1 with search, so no control is stranded on a third row */
   .bar > .biz-explore { grid-row: 1; grid-column: 6 / -1; justify-self: end; min-width: 0; }
   .bar .search input { height: 44px; padding-left: 40px; }
   .bar .search svg { left: 14px; }
   .results { left: 0; right: 0; width: auto; max-height: 60dvh; }
   .results a { grid-template-columns: 52px minmax(0, 1fr); min-height: 44px; }
-  .bar .tool { flex-direction: column; justify-content: center; gap: 2px; height: auto; min-height: 50px; padding: 5px 0 4px; border-radius: 14px; font-size: 10.5px; line-height: 1.1; min-width: 0; }
+  .bar .tool { grid-row: 2; flex-direction: column; justify-content: center; gap: 2px; height: auto; min-height: 50px; padding: 5px 0 4px; border-radius: 14px; font-size: 10.5px; line-height: 1.1; min-width: 0; }
   .bar .tool span { display: block !important; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .bar .tool svg { width: 19px; height: 19px; }
   .tabs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; }

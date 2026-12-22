@@ -105,6 +105,11 @@ test('Explore pill is icon-only with an accessible name at 400px and below', () 
   assert.match(pill.body, /grid-row:\s*1/);
   assert.match(pill.body, /grid-column:\s*6\s*\/\s*-1/,
     'the pill shares the search row instead of taking a third row');
+  const search = ruleWith(phone.body, '.bar .search', 'grid-column');
+  assert.ok(search, 'the phone header sizes the search box');
+  assert.match(search.body, /grid-column:\s*1\s*\/\s*span\s*6/,
+    'search fills row 1 up to the Explore pill so the gap matches the 8px row gap');
+  assert.match(search.body, /grid-row:\s*1/, 'search is pinned to row 1 beside the Explore pill');
 });
 
 test('old-workspace Explore panel is viewport-anchored, not pill-anchored', () => {

@@ -31,7 +31,7 @@
      whose code matches one of its syllabusCodes (an exact code wins over a
      parent prefix). */
 
-  let D = null, SECS = [], LESSONS = [], BY = {}, TOP = {}, GL = new Map(), GLID = {}, VIDEOS = null;
+  let D = null, SECS = [], LESSONS = [], BY = {}, TOP = {}, GL = new Map(), GLID = {}, VIDEOS = null, SHEET_LESSON = {};
   /* Which lesson owns a 0264 code: an exact syllabus code wins, otherwise the
      longest matching parent code does. */
   const codeOwner = code => {
@@ -56,6 +56,11 @@
     }));
     SECS.forEach(T => TOP[T.hash] = T);
     const allSheets = d.sheets.flatMap(sh => sh.blocks);
+    /* A one-page sheet block carries its 0264 sub-topic code, but the number a
+       student sees on its card must be the number of the lesson that owns it —
+       the same number as that lesson's own header (Lesson 1.1, not 1.2). */
+    SHEET_LESSON = {};
+    allSheets.forEach(b => { const o = codeOwner(b.code); if (o && BY[o]) SHEET_LESSON[b.code] = BY[o].num; });
     LESSONS.forEach(L => {
       const l = L.raw, codes2 = l.syllabusCodes.filter(c => c.split('.').length === 2), sub3 = l.syllabusCodes.filter(c => c.split('.').length === 3);
       L.sheets = allSheets.filter(b => codeOwner(b.code) === L.id);
@@ -186,7 +191,7 @@
   const LAB = [['breakEven', 'Break-even', 'l4-3'], ['cashFlow', 'Cash flow', 'l5-2'], ['addedValue', 'Added value', 'l1-1'], ['plc', 'Product life cycle', 'l3-3'], ['income', 'Income statement', 'l5-3'], ['ratios', 'Ratios', 'l5-4'], ['scale', 'Economies of scale', 'l4-3'], ['cycle', 'Business cycle', 'l6-1'], ['exchange', 'Exchange rates', 'l6-2']];
   let homeBuilt = false, labAt = 0, hmQ = null, sheetAt = 0;
   function labMount() { const host = $('#hmFig'); if (!host) return; const [name, , lid] = LAB[labAt], L = BY[lid]; host.innerHTML = '<div></div>'; Models.mount(name, host.firstChild); $('#hmFigLink').innerHTML = L ? `This model lives in <a href="#${L.id}">${L.num} · ${esc(L.title)}</a>, with the notes that explain it.` : ''; $$('#hmLabTabs button').forEach((b, i) => b.classList.toggle('is-on', i === labAt)); }
-  function sheetMount() { const host = $('#hmSheet'); if (!host) return; const all = LESSONS.flatMap(L => L.sheets.map(b => [b, L])); const [b, L] = all[sheetAt % all.length]; host.innerHTML = window.Sheets.block(b, b.code); $('#hmSheetLink').innerHTML = `From <a href="#${L.id}">${L.num} · ${esc(L.title)}</a>`; }
+  function sheetMount() { const host = $('#hmSheet'); if (!host) return; const all = LESSONS.flatMap(L => L.sheets.map(b => [b, L])); const [b, L] = all[sheetAt % all.length]; host.innerHTML = window.Sheets.block(b, L.num); $('#hmSheetLink').innerHTML = `From <a href="#${L.id}">${L.num} · ${esc(L.title)}</a>`; }
   async function hmQuestion() {
     const box = $('#hmQ'); if (!box) return; box.innerHTML = '<p class="def-wait">Finding a question…</p>';
     try { const n = 1 + (Math.random() * 6 | 0), Q = mFilter(await loadSection(n)), q = Q[Math.random() * Q.length | 0]; hmQ = q;
@@ -316,7 +321,7 @@
       <div id="lessonFilms"></div>${Models.list(L.id).map(m => `<div class="fig" data-fig="${m}"></div>`).join('')}
       <div class="notes">
         ${l.concepts.map(c => `${H(c.lead)}<p>${rich(c.text)}</p>${c.note ? `<div class="call key"><span class="lbl">Remember</span>${esc(c.note)}</div>` : ''}`).join('')}
-        ${L.sheets.length ? `${H('On one page')}<div class="sheets">${L.sheets.map(b => window.Sheets.block(b, b.code)).join('')}</div>` : ''}
+        ${L.sheets.length ? `${H('On one page')}<div class="sheets">${L.sheets.map(b => window.Sheets.block(b, L.num)).join('')}</div>` : ''}
         ${L.rev.length ? `${H('Key points')}${L.rev.map(r => `<p class="sub-codes">${esc(r.topic)} · ${esc(r.title)}</p><div class="kp-grid">${r.points.map((p, i) => `<div class="kp"><b>${i + 1}</b><span>${esc(p)}</span></div>`).join('')}</div>`).join('')}` : ''}
         ${L.cmp.length ? `${H('Weigh it up')}<p>Exam answers that analyse and evaluate need both sides. Open any method to see its purpose, advantages and disadvantages.</p><div class="cmp-list">${L.cmp.map(cmpHtml).join('')}</div>` : ''}
         <div id="word-drop-container"></div>
@@ -568,34 +573,6 @@
     }
   }
 
-  /* 404: the same hero markup and classes as learn/404.html, inlined so no page is fetched at runtime. */
-  function v404() {
-    document.title = 'Page not found — EcBiz Business';
-    view.innerHTML = `<section class="start nf-404" aria-label="Page not found">
-      <nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
-        <a class="fresh-subject-logo" href="../../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../../fresh-bright.svg" width="36" height="36" alt=""></a>
-        <a class="fresh-subject-title" href="#start">EcBiz Business</a>
-      </nav>
-      <div class="hero">
-        <div class="start-top">
-          <span class="grow" style="flex:1"></span>
-          <a class="tool on-sky" href="#practice">Practice</a>
-          <a class="tool on-sky" href="#films">Videos</a>
-          <a class="tool on-sky" href="#business">Lessons</a>
-        </div>
-        <div class="start-main"><div class="start-copy">
-          <p class="eyebrow">404 · Page not found</p>
-          <h1>That page isn't <em>here.</em></h1>
-          <p class="lede">That address doesn't lead to a lesson. The link may have moved, or the page may have been renamed — everything is still where you left it.</p>
-          <div class="start-cta">
-            <a class="btn" href="#business">Back to lessons ${ARROW}</a>
-            <a class="btn ghost" href="#films">Concept videos</a>
-            <a class="btn ghost" href="#practice">Exam practice</a>
-          </div>
-        </div></div>
-      </div>
-    </section>`;
-  }
   function vModels() {
     document.title = 'Live models · EcBiz Business';
     const all = Models.all();
@@ -794,20 +771,26 @@
   }
 
   /* ---------- router ---------- */
+  /* Old bookmark names with no view of their own: each goes to the real route
+     that now holds that content. */
+  const HASH_ALIAS = { videos: 'films', formulas: 'tool/formulas', mocks: 'tool/mocks', boss: 'tool/boss', 'boss-battle': 'tool/boss' };
+  function replaceHash(h) { try { history.replaceState(null, '', '#' + h); } catch (e) { try { location.hash = h; } catch (e2) { } } }
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    let h = decodeURIComponent(location.hash.slice(1));
+    if (HASH_ALIAS[h]) { h = HASH_ALIAS[h]; replaceHash(h); }
     Models.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeTerm();
-    if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
+    if (h === 'enter') { replaceHash('start'); }
     updateNav(h);
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide();
+    let handled = true;
     if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'diagnostic') { document.title = 'Diagnostic test · EcBiz Business'; const stop = window.BizDiagnostic && window.BizDiagnostic.mount(view); if (typeof stop === 'function') cleanups.push(stop); } else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (h === 'tools') vTools(); else if (h === 'pastpapers' || h === 'tool/pastpapers') vPastPapers();
     else if (h === 'export' || h === 'sources' || h === 'help' || h.indexOf('info/') === 0) {
       const page = h.indexOf('info/') === 0 ? h.slice(5) : h;
       if (window.BizInfoPages && window.BizInfoPages.isPage(page)) {
         const stopInfo = window.BizInfoPages.mount(view, page);
         if (typeof stopInfo === 'function') cleanups.push(stopInfo);
-      } else v404();
+      } else handled = false;
     }
     else if (h.startsWith('video/')) {
       const vid = decodeURIComponent(h.slice(6));
@@ -823,8 +806,11 @@
       const stop = window.BizQuizAliases.apply(view, { alias: h });
       if (typeof stop === 'function') cleanups.push(stop);
     }
-    else if (h.startsWith('tool/')) { const rest = h.slice(5); if (knownTool(toolName(rest))) vTool(rest); else v404(); }
-    else if (TOP[h]) vSection(TOP[h]); else if (BY[h]) vLesson(BY[h]); else v404();
+    else if (h.startsWith('tool/')) { const rest = h.slice(5); if (knownTool(toolName(rest))) vTool(rest); else handled = false; }
+    else if (TOP[h]) vSection(TOP[h]); else if (BY[h]) vLesson(BY[h]); else handled = false;
+    /* Anything that matches no route lands on the home screen with the canonical
+       hash in the address bar, never an empty shell. */
+    if (!handled) { replaceHash('start'); updateNav('start'); return startShow(); }
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + (BY[h] ? BY[h].sec.hash : h)));
     window.scrollTo(0, 0);
   }
@@ -880,6 +866,6 @@
       if (window.BizDialogKeys) window.BizDialogKeys.mount(document, {});
     } catch (e) { }
     dispatchEvent(new Event('fresh-science-ready'));
-    window.BIZ = { LESSONS, BY, SECS, loadSection, loadVideos, loadLessonVideos };
+    window.BIZ = { LESSONS, BY, SECS, sheetLesson: SHEET_LESSON, loadSection, loadVideos, loadLessonVideos };
   }).catch(fail);
 })();

@@ -450,12 +450,17 @@ html[data-theme="midnight"] .pr-select option { background: var(--card); color: 
   .dx-why { padding-left: 36px; font-size: 12.5px; }
 }
 
-/* Room under the last card for the fixed Freshly mascot and GIS Points pill.
-   One clearance value drives every Business scroll container so a new route
-   cannot forget it; phones raise it for the taller stack of fixed controls
-   (Class button stacked over the GIS Points pill).
-   Desktop measured at 1280x900: the Class button starts 108px above the bottom
-   edge, so 120px leaves the last line of the footer 12px clear. */
+/* Room under the last card for the fixed Freshly mascot, GIS Points pill and
+   Game pill. One clearance value drives every Business scroll container so a
+   new route cannot forget it; phones raise it for the taller stack of fixed
+   controls (Game pill stacked 8px above the GIS Points pill).
+   Desktop measured at 1440x900: the Game pill starts 104px above the bottom
+   edge, so 120px leaves the footer's last line 16px clear.
+   Phones measured at 390x844: the Game pill is 44px tall on a coarse pointer
+   with its bottom 50px above the edge, so its top sits 94px above the bottom;
+   before freshly.js anchors it to GIS Points it falls back to the default
+   CSS bottom of 13.6px + 3.3rem (top 110px above the edge). 132px clears both
+   with a 22-38px gap. */
 :root { --float-clearance: calc(120px + env(safe-area-inset-bottom, 0px)); }
 .start, #homeMore, #view { padding-bottom: var(--float-clearance); }
 /* The footer is appended to <body> after #view, so its own bottom padding is
@@ -470,7 +475,7 @@ html[data-theme="midnight"] .pr-select option { background: var(--card); color: 
    is set by freshly.js; the mascot lives in a shadow root, so it is scaled from
    the host element and hidden from the host's own class). */
 @media (max-width: 600px) {
-  :root { --float-clearance: calc(124px + env(safe-area-inset-bottom, 0px)); }
+  :root { --float-clearance: calc(132px + env(safe-area-inset-bottom, 0px)); }
   #freshly-root { zoom: .82; }
   .gisp-floating.gisp-button {
     font-size: .72rem;
