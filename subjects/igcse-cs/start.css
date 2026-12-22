@@ -33,7 +33,7 @@ a.cl-tile:hover { translate: 0 -5px; box-shadow: 0 30px 44px -26px rgba(6, 39, 3
 .cl-tile strong { display: block; font: 600 clamp(25px, 2.2vw, 33px)/1.08 var(--disp); letter-spacing: -.02em; }
 .cl-tile small { display: block; margin-top: 8px; color: rgba(255, 255, 255, .93); font: 400 17px/1.45 var(--text); }
 .cl-tile .cl-art { width: min(270px, 84%); margin: 10px auto 12px; }
-.cl-exam { --f: #ab2f45; } .cl-run { --f: #b04a1b; } .cl-notes { --f: #5d6812; }
+.cl-exam { --f: #ab2f45; } .cl-run { --f: #a44217; } .cl-notes { --f: #5d6812; }
 .cl-igcse { grid-column: span 4; padding: 30px; background: #0a7566; }
 .cl-py { --f: #1b5cb4; justify-content: flex-end; }
 .cl-py .cl-art { width: min(340px, 96%); margin: auto; }

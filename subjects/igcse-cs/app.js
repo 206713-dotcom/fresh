@@ -600,7 +600,7 @@ dress(app);
 for (const type of ['pointerover', 'focusin']) app.addEventListener(type, e => {
   const cap = app.querySelector('[data-boardcap]'); if (!cap) return;
   const n = e.target.closest?.('.lk-board .lk-part')?.dataset.n;
-  if (n) cap.textContent = `Topic ${n}: ${topicById(n).title}`; else if (!e.target.closest?.('.lk-board')) cap.textContent = 'Every part is a topic. Tap one to open it.';
+  if (n) cap.textContent = `Topic ${n}: ${topicById(n).title} · ${topicStats(topicById(n)).mastery}%`; else if (!e.target.closest?.('.lk-board')) cap.textContent = 'Every part is a topic. Tap one to open it.';
 });
 
 app.addEventListener('change', e => {

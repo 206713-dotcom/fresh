@@ -3,7 +3,7 @@
 //   art(name)          one part on its plate: '1' to '10', or cards, terms, tools, test, guided, exam, class, runner, notes, python
 //   board({href, of})  the whole board; each part links to its topic, and its track fills up with the student's mastery
 // Colours for the pages (the field behind a drawing) are in look.css as --f; TOPIC here is the same list.
-export const TOPIC = {1: '#0a7566', 2: '#0b6a8c', 3: '#276f38', 4: '#4650ac', 5: '#1b5cb4', 6: '#5d6812', 7: '#b04a1b', 8: '#8d3672', 9: '#875d06', 10: '#ab2f45'};
+export const TOPIC = {1: '#0a7566', 2: '#0b6a8c', 3: '#276f38', 4: '#4650ac', 5: '#1b5cb4', 6: '#5d6812', 7: '#a44217', 8: '#8d3672', 9: '#875d06', 10: '#ab2f45'};
 const DEEP = '#0c4a3f', IVORY = '#f7f2e2', INK = '#0d2b27', GOLD = '#f2b340', MINT = '#7ce3c1', STEEL = '#cfdcd8';
 
 const C = .8660254, S = .5, U = 20;
@@ -123,7 +123,7 @@ const TOPICS_BOARD = {W: 59.6, H: 36.8, fingers: [11, 22],
 // the first page of the subject: a processor with the four other places around it
 const START_BOARD = {W: 50, H: 27, fingers: [9, 20],
   place: {exam: [2.4, 2], runner: [2.4, 15], igcse: [16.4, 4.9, 1.72], python: [37.6, 2], notes: [37.6, 15]},
-  col: {exam: '#ab2f45', runner: '#b04a1b', igcse: '#0a7566', python: '#1b5cb4', notes: '#5d6812'},
+  col: {exam: '#ab2f45', runner: '#a44217', igcse: '#0a7566', python: '#1b5cb4', notes: '#5d6812'},
   track: {exam: 'M12.4 7H14.2L15.2 8H16.4', runner: 'M12.4 20H14.2L15.2 19H16.4', python: 'M37.6 7H35.6L34.6 8H33.6', notes: 'M37.6 20H35.6L34.6 19H33.6'},
   free: ['M12.4 10H13.6L15 11.4H16.4', 'M33.6 11.6H35.2L36.4 10.4H37.6', 'M22 1.4V4.9', 'M25 1.4V4.9', 'M28 1.4V4.9', 'M22 25.6V22.1', 'M25 25.6V22.1', 'M28 25.6V22.1', 'M12.4 17H13.4L14.6 15.8H16.4', 'M33.6 15.8H35.4L36.4 17H37.6'],
   caps: [[31.4, 2.6], [18.4, 24.4]], chips: [[13.4, 12.6], [13.4, 14.2], [34.6, 12.8], [34.6, 14.4]], ram: []};
@@ -155,7 +155,7 @@ export function dress(root) {
   const go = () => {
     const [page = 'home', topic] = location.hash.replace(/^#\/?/, '').split('/');
     document.body.dataset.page = PAGE[page] || page === 'topic' ? page : 'home';
-    for (const h of root.querySelectorAll('.topic-head:not(.lk-head), .fcx-head:not(.lk-head), .ac-head:not(.lk-head), .cs-hero:not(.lk-head)')) {
+    for (const h of root.querySelectorAll('.topic-head:not(.lk-head), .fcx-head:not(.lk-head), .ac-head:not(.lk-head), .ac-do-head:not(.lk-head), .cs-hero:not(.lk-head)')) {
       h.classList.add('lk-head');
       const n = (page === 'topic' || page === 'activities') && TOPIC[topic] ? topic : PAGE[page];
       if (n) h.insertAdjacentHTML('beforeend', `<div class="lk-art">${art(n)}</div>`);
