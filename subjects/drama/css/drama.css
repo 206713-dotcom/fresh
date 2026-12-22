@@ -23,7 +23,7 @@
 .topic-glyph { font: 300 28px/1 var(--display); color: var(--hue); opacity: .8; }
 .tabs .tab-cases { --hue: var(--clay); }
 @media (min-width: 981px) and (max-width: 1640px) { .bar { gap: 8px; } .bar .tool svg { display: none; } }
-@media (min-width: 981px) and (max-width: 1400px) { .bar .tool[data-tool="diagrams"], .bar .tool[data-tool="flashcards"] { display: none; } .bar .search { min-width: 130px; } }   /* what is hidden here is on the Drama page too */
+@media (min-width: 981px) and (max-width: 1520px) { .bar .tool[data-tool="diagrams"], .bar .tool[data-tool="flashcards"] { display: none; } .bar .search { min-width: 130px; } }   /* what is hidden here is on the Drama page too */
 @media (min-width: 981px) and (max-width: 1250px) { .bar .tool[data-tool="glossary"] { display: none; } .bar .search { min-width: 110px; } }
 @media (min-width: 981px) and (max-width: 1120px) { .bar .tool[href*="key-notes"] { display: none; } }
 #view > .page > .crumbs, #view > .page > .crumbs a, #view .page-head > .kicker { color: #4a2a59; }
