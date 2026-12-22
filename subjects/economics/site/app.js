@@ -386,7 +386,10 @@
       const d = window.lessonDeep[lessonView.L.num], notes = $('.notes', view);
       if (!d || !notes || $('.deep', notes)) return;
       const n = notes.querySelectorAll('h2[data-secno]').length + 1;
+      // a page opened at its flashcards (#l2881/cards), or already read past the notes, stays where it is
+      const after = $('#lesson-flashcards'), was = after ? after.getBoundingClientRect().top : innerHeight;
       notes.insertAdjacentHTML('beforeend', deepHtml(d, n));
+      if (was < innerHeight / 2) window.scrollBy({ top: after.getBoundingClientRect().top - was, behavior: 'instant' });
       const chips = $('.sec-chips', view); if (chips) chips.insertAdjacentHTML('beforeend', `<button type="button" class="chip" data-sec="${n}">${n}. Go deeper</button>`);
       const toc = $('.rail.toc .rail-box', view); if (toc) toc.insertAdjacentHTML('beforeend', `<a href="#${lessonView.L.id}" data-sec="${n}"><span>${n}. Go deeper</span></a>`);
     };
@@ -828,7 +831,7 @@
     if (h === 'economics') vBoard(); else if (h === 'models') vDiagrams(); else if (h === 'films') vExamples(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (page === 'practice') vPractice(params); else if (h === 'tools') vTools(); else if (h.startsWith('tool/')) vTool(h.slice(5));
     else if (TOP[h]) vChapter(TOP[h]); else if (BY[page]) {
       vLesson(BY[page]);
-      if (params[0] === 'cards') $('#lesson-flashcards')?.scrollIntoView({ block: 'start' });
+      if (params[0] === 'cards') $('#lesson-flashcards')?.scrollIntoView({ behavior: 'instant', block: 'start' });
     } else vBoard();
 
   }

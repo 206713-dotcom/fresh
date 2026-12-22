@@ -69,6 +69,8 @@ svg { max-width: 100%; } [hidden] { display: none !important; }
   #view { margin-left: 0; padding-bottom: calc(var(--tab) + 14px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (min-width: 700px) and (max-width: 959px) { .rail-nav .wide-only { display: grid; } }
+/* GIS Points sits above the tab bar, as in Blueprint */
+@media (max-width: 959px) { .gisp-floating { bottom: calc(var(--tab) + 10px + env(safe-area-inset-bottom, 0px)) !important; } }
 
 /* ---------- pages ---------- */
 #view.is-loading { display: grid; place-items: center; color: var(--ink-3); font: 550 15px var(--sans); }

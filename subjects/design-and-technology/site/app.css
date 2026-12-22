@@ -45,10 +45,11 @@ svg { max-width: 100%; }
 .yr.unset { animation: yrPulse 2.4s ease-in-out 3; }
 @keyframes yrPulse { 50% { box-shadow: 0 0 0 4px rgba(232, 119, 26, .28); } }
 @media (max-width: 1100px) { .dt-bar .fresh-subject-title .long { display: none; } }
+@media (max-width: 900px) { .yr button .long { display: none; } .yr button .short { display: inline; } }
 @media (max-width: 760px) {
   .dt-bar { grid-template-columns: 44px minmax(0, 1fr) auto !important; gap: 6px; }
   .dt-bar .fresh-subject-title { grid-column: 2; justify-self: start; }
-  .yr button { padding: 6px 8px; } .yr button .long { display: none; } .yr button .short { display: inline; }
+  .yr button { padding: 6px 8px; }
 }
 
 /* ---------- the rail: down the left on wide screens, a tab bar along the foot on phones ---------- */

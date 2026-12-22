@@ -476,6 +476,7 @@ code, kbd, pre, .sample, .output { font-family: var(--mono); }
 .ps-vars tr.new td { background: rgba(0, 113, 227, .1); color: var(--ink); font-weight: 600; }
 .ps-step-out { max-height: 260px; overflow: auto; }
 @media (max-width: 640px) { .ps-step-grid { grid-template-columns: 1fr; } .ps-hl .l.cur { box-shadow: -46px 0 0 rgba(10, 132, 255, .22); } }
+@media (max-width: 480px) { .seg button { flex: 1 1 auto; padding: 0 8px; } #ps-fname { flex: 1 1 0; min-width: 0; } }
 
 /* Under the output: what went wrong, on which line, with a hint (py-errors.js); and the box input() asks in. */
 .pq-shell .run-help { margin-top: 10px; padding: 12px 16px; border-radius: 14px; background: #fff7e8; color: var(--ink); font-size: 14px; line-height: 1.5; }
