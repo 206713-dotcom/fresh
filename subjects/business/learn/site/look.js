@@ -64,7 +64,10 @@
     const flush = () => { if (run.length % 2) run[run.length - 1].classList.add('is-wide'); run = []; };
     all.forEach(b => { const wide = b.querySelector('.sheets, .kp-grid, .cmp-list, .syl, #word-drop-container, figure, .fig, .call.exam') || b.textContent.length > 900; if (wide) { b.classList.add('is-wide'); flush(); } else run.push(b); }); flush();
   }
-  function lessonArt(a, cls) { a.dataset.lk = '1'; const id = (a.getAttribute('href') || '').slice(1), t = A.thumb(id); if (t) { a.classList.add(cls || 'has-th', tone(id[1])); a.prepend(el('lk-th', t)); } }
+  function lessonArt(a, cls) { a.dataset.lk = '1'; const id = (a.getAttribute('href') || '').slice(1), t = A.thumb(id); if (t) { a.classList.add(cls || 'has-th', tone(id[1])); a.prepend(el('lk-th', t)); }
+    /* on a phone the four lessons are a row to swipe: start it at the lesson that is open */
+    if (a.matches('.lesson-steps .is-on')) requestAnimationFrame(() => { a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft; });
+  }
   function toolArt(a) {
     a.dataset.lk = '1'; const h = (a.getAttribute('href') || '').replace(/^#/, ''); let r = /^lab\//.test(h) || /\/lab\//.test(h) ? 'shop' : a.dataset.tour != null || h === 'tour' ? 'reception' : roomFor(h);
     if (/^tool\/(checklist|compare|sheets)\/[1-6]/.test(h)) r = TOOL[h.split('/')[1]];
