@@ -325,7 +325,7 @@
       <div class="done-row"><p>${isDone ? 'You have finished this lecture.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <nav class="lect-nav" aria-label="Lectures">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${prev.code} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${next.code} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${S.label}</small><b>Back to all topics</b></a>`}</nav>`;
     const kept = drafts()[L.id] || {}; $$('.quiz textarea', view).forEach(t => { if (kept[t.id]) { t.value = kept[t.id]; countWords(t); } });
-    $$('[data-fig]', view).forEach(el => Widgets.mount(el.dataset.fig, el));
+    $$('.fig[data-fig]', view).forEach(el => Widgets.mount(el.dataset.fig, el));
     $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, el.dataset.film)));
     if (window.IntersectionObserver) {
       const links = $$('.rail.toc a'), io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { const n = e.target.dataset.secno; links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === n)); } }); }, { rootMargin: '-80px 0px -70% 0px' });
