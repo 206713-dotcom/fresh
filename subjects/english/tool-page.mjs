@@ -1,4 +1,4 @@
-import { setupNotebook, setupReadingLab, setupStudyDisplay, setupTheme } from './learning.mjs?v=question-bank-2';
+import { setupNotebook, setupReadingLab, setupStudyDisplay, setupTheme } from './learning.mjs?v=look-1';
 import { tasks } from './practice.mjs?v=question-bank-2';
 import { read, write } from './storage.mjs';
 

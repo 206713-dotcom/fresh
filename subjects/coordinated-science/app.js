@@ -13,7 +13,7 @@ import {SCENES, mountScene, unmountScene} from './scenes.js?v=3';
 import {diagramFor} from './diagrams.js?v=4';
 import {TOOLS, TRY, mountTool, presetEquation} from './tools.js?v=3';
 import {mountSim} from './sims.js?v=2';
-import {mediaFor, mountMedia, hasMedia} from './media.js?v=4';
+import {mediaFor, mountMedia, hasMedia} from './media.js?v=5';
 import {practicalsPage, practicalFor, PRACTICALS} from './practicals-page.js?v=3';
 
 const TOPICS = [...BIO.map(t => ({...t, strand: 'bio'})), ...CHEM.map(t => ({...t, strand: 'chem'})), ...PHYS.map(t => ({...t, strand: 'phys'}))];

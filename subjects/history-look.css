@@ -367,11 +367,13 @@ body.history-gallery {
 .history-gallery .history-topic-lessons b { font-size: .95rem; }
 .history-gallery .history-topic-lessons li:hover a { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 /* two left over in the last row share it; one takes it all, both with the picture beside its label */
+@media (min-width: 1101px) {
 .history-gallery #history-topic-list :is(li.history-topic-row:nth-child(3n + 1):nth-last-child(2), li.history-topic-row:nth-child(3n + 2):last-child) { grid-column: span 3; }
 .history-gallery #history-topic-list li.history-topic-row:nth-child(3n + 1):last-child { grid-column: 1 / -1; display: grid; grid-template-columns: min(42%, 27rem) minmax(0, 1fr); gap: 0 1.8rem; align-items: center; }
 .history-gallery #history-topic-list li.history-topic-row:nth-child(3n + 1):last-child > .history-search-excerpt { grid-column: 2; }
 .history-gallery #history-topic-list li.history-topic-row:nth-child(3n + 1):last-child > .history-topic-body { margin-top: 0; }
 .history-gallery #history-topic-list :is(li.history-topic-row:nth-child(3n + 1):nth-last-child(2), li.history-topic-row:nth-child(3n + 2):last-child) .hx-frame { aspect-ratio: 2 / 1; }
+}
 .history-gallery #history-topic-list .history-search-excerpt { margin: .6rem 0 0; padding: .7rem .9rem; border-radius: 4px; background: #fdf1d8; color: #3a2416; font-size: .98rem; }
 
 /* ---------- a topic ---------- */
@@ -712,8 +714,8 @@ body.history-gallery {
   .history-gallery #history-topic-list .hx-frame > .hx-art { outline-width: 1px; box-shadow: 0 0 0 2px #e9cd92; }
   .history-gallery .history-topic-num .history-topic-plate { bottom: -7px; min-width: 28px; padding: 1px 7px; font-size: .95rem; }
   .history-gallery #history-topic-list li.history-topic-row:nth-child(n) > .history-topic-body { display: contents; }
-  .history-gallery #history-topic-list .history-topic-head { grid-column: 2; align-self: center; display: grid; gap: .15rem; }
-  .history-gallery #history-topic-list a.history-topic-title { font-size: 1.2rem; }
+  .history-gallery #history-topic-list .history-topic-head { grid-column: 2; align-self: center; display: grid; grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .history-gallery #history-topic-list a.history-topic-title { font-size: 1.2rem; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
   .history-gallery #history-topic-list .history-topic-preview { display: none; }
   .history-gallery #history-topic-list .history-topic-lessons { grid-column: 1 / -1; margin-top: .85rem; }
   .history-gallery #history-topic-list .history-topic-lessons a { grid-template-columns: 1.1rem 1.8rem minmax(0, 1fr); min-height: 40px; padding-block: .35rem; font-size: .98rem; }
