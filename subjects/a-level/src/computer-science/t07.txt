@@ -1,0 +1,54 @@
+# 7 | AS | Ethics and ownership
+
+== 7.1 | Ethics, licences and AI | What a computing professional should do, who owns software and what AI changes.
+S: Software affects lives, so those who make it need more than technical skill. Law protects its owners, licences say what others may do, and AI raises new questions.
+<<<
+## Why ethics?
+!def Ethics | Moral principles that guide how people behave.
+A programmer may meet a boss who wants to hide a fault, collect data without asking, or release software that has not been tested.
+**Professional bodies** such as the **BCS** (British Computer Society) and the **IEEE** (Institute of Electrical and Electronics Engineers) publish codes of conduct. Members agree to act in the public interest, be honest, keep up their skills, respect privacy and not take on work beyond their ability.
+| Acting ethically | Acting unethically |
+| users trust the product | users harmed, data leaked |
+| colleagues work well together | staff leave, legal action |
+| the profession is respected | the company loses its reputation |
+
+## Copyright
+!def Copyright | The legal right of the creator of a work to control how it is copied, shared and sold.
+It protects the time and money spent on software, and gives companies a reason to create more. Copying without permission is **software piracy**.
+
+## Software licences
+| Licence | Cost | Source code | You may |
+| **Free Software (FSF)** | often none | given | run, study, change and share it, usually under the same licence |
+| **Open Source Initiative** | often none | given | change and share it, under the terms of its licence |
+| **Shareware** | free for a trial | not given | try it, then pay to go on or for all features |
+| **Commercial** | paid | not given | use it as the licence says, for example on one computer |
+"Free" in free software means **freedom**, not price.
+!eg A school with no money wants a word processor it can translate: **free or open source**. A small firm wants users to try before they buy: **shareware**. A company that must protect its idea and earn from it: **commercial**.
+
+## Artificial intelligence
+!def Artificial intelligence (AI) | Computer systems that do tasks that normally need human intelligence, such as recognising, deciding or learning.
+**Uses:** medical images, driverless vehicles, translation, fraud detection, weather, recommendations, chatbots.
+| Impact | Benefits | Problems |
+| **Social** | better diagnosis, help for disabled people | bias, false information, loss of privacy |
+| **Economic** | higher productivity, new industries | some jobs disappear, power for a few firms |
+| **Environmental** | saves energy in buildings, better farming | large data centres use much electricity and water |
+**Who is responsible** if a driverless car causes an accident: the owner, the maker or the programmer?
+>>>
+W: Free software is about freedom to use, change and share. It may still be sold.
+W: Shareware is not open source. The source code is not given.
+W: Ethics is not the same as law. Something can be legal and still wrong.
+M: Reason to join a professional body :: a **code of conduct** and **ethical guidance**, plus **training** and status
+M: Difference between open source and shareware :: open source gives the **source code**; shareware is a **trial** without it
+M: Reason for copyright law :: protects the **creator's work** from being **copied without permission**
+C: A program works for 30 days, then asks for payment. What kind of licence is this? | open source | *shareware | free software | public domain | It is a trial.
+C: Which licence suits a company that wants others to improve its code and share the results? | commercial | shareware | *open source | none | Others can see and change the source.
+C: A programmer finds a bug that could harm patients, but the launch is tomorrow. What is the ethical action? | say nothing | fix it after launch | *tell the manager and ask for the launch to be delayed | tell a newspaper first | The public interest comes first.
+C: Which is an environmental cost of AI? | bias | job losses | *electricity used by data centres | false information | Training large models takes much power.
+Q: [6] A hospital wants to use AI to decide which patients are seen first. Discuss one benefit, one social risk and one ethical question.
++ benefit: faster, or finds urgent cases earlier :: faster|quick|earlier|urgent
++ explained: large amounts of data, saves lives or staff time :: data|lives|staff time|doctors
++ risk: bias in training data :: bias|unfair
++ explained: some groups are judged wrongly :: group|wrongly|older|women|ethnic|less accurate
++ question: who is responsible for a mistake :: responsib|blame|accountable
++ explained: hospital, maker, doctor should check :: maker|programmer|doctor should|human|check
+A: AI can compare a patient's data with thousands of past cases and pick out urgent ones faster, which could save lives. But if the training data came mostly from one group, the system may be biased and judge others wrongly. If it makes a mistake, it is not clear who is responsible: the hospital, the maker or the doctor. A doctor should therefore check each decision.

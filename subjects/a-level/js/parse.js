@@ -87,18 +87,22 @@
   }
 
   /* ---------- marking by key words ----------
-     "a|b" either · "a & b" both · "=word" the whole word only · "!word" must not be there */
+     "a|b" either · "a & b" both · "=word" the whole word only · "!word" must not be there ·
+     "~x<=4" program code, compared with its signs, whatever the spaces and capitals */
   const SUBS = '₀₁₂₃₄₅₆₇₈₉₊₋⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻', PLAIN = '0123456789+-0123456789+-';
   const norm = s => ' ' + [...String(s)].map(c => { const k = SUBS.indexOf(c); return k < 0 ? c : PLAIN[k]; }).join('').toLowerCase()
     .replace(/[*_^{}]/g, '').replace(/[’']/g, '').replace(/(\d),(?=\d{3})/g, '$1').replace(/[^\p{L}\p{N}%.+]+/gu, ' ').replace(/\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
-  function hit(t, keys) {
+  const code = s => String(s).toLowerCase().replace(/[`\s]/g, '').replace(/<-|:=/g, '←').replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/[“”']/g, '"');
+  const read = s => norm(s) + '\u0001' + code(s);
+  function hit(both, keys) {
+    const [t, c = ''] = both.split('\u0001');
     return !!keys && keys.split(' & ').every(g => {
       g = g.trim(); const no = g[0] === '!'; if (no) g = g.slice(1);
-      const any = g.split('|').some(k => { k = k.trim(); const whole = k[0] === '='; const w = norm(whole ? k.slice(1) : k).trim(); return w && t.includes(whole ? ' ' + w + ' ' : w); });
+      const any = g.split('|').some(k => { k = k.trim(); if (k[0] === '~') return c.includes(code(k.slice(1))); const whole = k[0] === '='; const w = norm(whole ? k.slice(1) : k).trim(); return w && t.includes(whole ? ' ' + w + ' ' : w); });
       return no ? !any : any;
     });
   }
-  const mark = (q, answer) => { const t = norm(answer), hits = q.p.map(p => hit(t, p[1])); return { hits, score: Math.min(q.k, hits.filter(Boolean).length) }; };
+  const mark = (q, answer) => { const t = read(answer), hits = q.p.map(p => hit(t, p[1])); return { hits, score: Math.min(q.k, hits.filter(Boolean).length) }; };
 
   function lint(g) {
     const out = [], say = s => out.push(g.id + ': ' + s);

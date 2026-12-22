@@ -1,0 +1,236 @@
+# 20 | A2 | Further programming
+
+== 20.1a | Programming paradigms | Four ways to think about a program. (Syllabus 20.1, low-level, imperative and declarative)
+S: A paradigm is a style of programming. Low-level code speaks to the machine, imperative code gives steps, object-oriented code models things, and declarative code states facts and asks questions.
+<<<
+## What a paradigm is
+!def Programming paradigm | A way or style of programming, with its own ideas about how a program is built.
+| Paradigm | You write | Example |
+| **Low-level** | instructions for one processor | assembly language |
+| **Imperative (procedural)** | steps that change variables | Python, VB, Pascal |
+| **Object-oriented** | classes and objects that work together | Java, Python, VB |
+| **Declarative** | what is true and what you want | Prolog, SQL |
+
+## Low-level
+Uses the addressing modes of topic 4: **immediate, direct, indirect, indexed, relative**. Used for device drivers, embedded systems and code that must be very fast or small.
+
+## Imperative
+Statements run in order and change the program's state. It uses variables, sequence, selection, iteration, procedures and functions.
+
+## Declarative
+!def Fact | Something known to be true.
+!def Rule | A statement that something is true if other things are true.
+!def Goal | A question for the program to satisfy, using its facts and rules.
+```
+parent(aina, bala).
+parent(bala, chen).
+parent(bala, devi).
+female(aina).
+female(devi).
+
+grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+sister(X, Y) :- parent(P, X), parent(P, Y), female(X).
+```
+**Facts** and names begin with a small letter, **variables** with a capital. `:-` means "if" and a comma means "and". Each ends with a full stop.
+| Goal | Answer |
+| `parent(bala, W).` | W = chen, W = devi |
+| `grandparent(aina, W).` | W = chen, W = devi |
+| `parent(chen, bala).` | false |
+To satisfy a goal, the system looks through facts and rules for values that make it true. If one try fails, it goes back and tries another (**backtracking**).
+!note The rule for sister above also says that devi is her own sister. A full rule would add that X and Y are different.
+>>>
+W: SQL is declarative: you say what you want, not how to find it.
+W: In the facts, order matters. parent(aina, bala) says Aina is the parent of Bala.
+W: A capital letter makes a variable. Writing Chen in a fact would not name a person.
+M: Imperative programming :: a **sequence of statements** that **change the state** of variables
+M: Declarative programming :: states **facts and rules**; the system finds how to **satisfy the goal**
+M: Why low-level programming is still used :: **direct control of hardware**, and **fast, compact** code
+C: Which paradigm does SQL belong to? | low-level | object-oriented | *declarative | imperative | It says what, not how.
+C: likes(sam, tea). likes(mia, tea). likes(sam, cake). What does likes(X, tea) return? | tea | *X = sam, X = mia | X = sam only | true | Both facts match.
+C: Which rule says that X can vote if X is a citizen and an adult? | vote(X), citizen(X), adult(X). | *vote(X) :- citizen(X), adult(X). | citizen(X) :- vote(X). | vote(x) = citizen, adult. | "If" and "and".
+C: Which is best written in a low-level language? | a web shop | *a driver for a new sensor | a report | a school timetable | It must control the hardware.
+Q: [4] Facts: teaches(lim, maths). teaches(roy, art). studies(zara, maths). studies(omar, maths). studies(omar, art). Write a rule taught_by(S, T) that is true if student S is taught by teacher T, and give the result of taught_by(omar, T).
++ head of rule with :- :: ~taught_by(s,t):-
++ studies(S, X) :: ~studies(s,
++ teaches(T, X) with the same variable :: ~teaches(t,
++ T = lim and T = roy :: ~t=lim & ~t=roy
+A: `taught_by(S, T) :- studies(S, X), teaches(T, X).`
+A: The goal gives T = lim and T = roy.
+
+== 20.1b | Object-oriented programming | Classes, inheritance and polymorphism, with code that runs. (Syllabus 20.1, OOP)
+S: Object-oriented programs are made of objects that keep their data private and offer methods to use it. Classes can inherit from each other, so common code is written once.
+<<<
+## The words
+!def Class | A template that defines the attributes and methods of a type of object.
+!def Object | An instance of a class, with its own values.
+!def Encapsulation | Keeping attributes and the methods that use them together in a class, with the attributes hidden from outside.
+| Word | Meaning |
+| **Attribute (property)** | data held by an object |
+| **Method** | a procedure or function that belongs to a class |
+| **Constructor** | the method that runs when an object is made and sets its first values |
+| **Getter** | a method that returns the value of a private attribute |
+| **Setter** | a method that changes one, and can check the new value first |
+
+## A class
+```python
+class Account:
+    # private __number : string
+    # private __balance : real
+    def __init__(self, number, balance):
+        self.__number = number
+        self.__balance = balance
+
+    def get_balance(self):
+        return self.__balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance = self.__balance + amount
+
+    def month_end(self):
+        pass
+
+first = Account("A101", 250.0)
+first.deposit(50)
+print(first.get_balance())          # 300.0
+```
+In Python the two underscores make an attribute private. In the exam, add a comment that gives each attribute's data type.
+
+## Inheritance and polymorphism
+!def Inheritance | A child class takes the attributes and methods of its parent class and can add its own.
+!def Polymorphism | A method with the same name behaves differently in different classes.
+```python
+class Savings(Account):
+    # private __rate : real
+    def __init__(self, number, balance, rate):
+        super().__init__(number, balance)
+        self.__rate = rate
+
+    def month_end(self):             # overrides the parent's method
+        self.deposit(self.get_balance() * self.__rate / 12)
+```
+A program can go through a list of accounts and call `month_end()` on each, without asking what kind it is.
+
+## Containment
+!def Containment (aggregation) | One class holds objects of another class as attributes.
+!eg A Library **has** Books, so it contains them. A Novel **is a** Book, so it inherits from Book. Ask: "has a" or "is a"?
+
+## Class diagram
+| **Account** |
+| − Number : STRING |
+| − Balance : REAL |
+| + Constructor() |
+| + GetBalance() |
+| + Deposit() |
+− is private, + is public.
+**Benefits of OOP:** code is re-used, data is protected, classes can be tested alone and changed without breaking the rest.
+>>>
+W: A class is the plan. An object is the thing made from it.
+W: In a child's constructor, call the parent's constructor for the inherited attributes.
+W: Outside the class use the getter. A private attribute cannot be read directly.
+M: Encapsulation :: **attributes and methods** are kept in **one class**, and attributes are **private**, reached only through methods
+M: Inheritance :: a **child class** has the **attributes and methods of the parent class**
+M: Polymorphism :: the child class **redefines** a method of the parent, so the **same call** acts differently
+C: Which relationship should use inheritance? | a car and its engine | *a car and a vehicle | a team and its players | a school and its rooms | A car is a vehicle.
+C: Why are attributes made private? | to save memory | *so they can be changed only through methods that check them | to make programs faster | so the class cannot be used | It protects the data.
+C: What does a constructor do? | deletes an object | returns an attribute | *sets the first values of a new object | prints the class | It runs when the object is made.
+C: Shape has a method area(). Circle and Square each have their own version. What is this? | containment | encapsulation | *polymorphism | recursion | Same name, different behaviour.
+Q: [6] Write a class Player with private attributes name and score. The constructor takes the name and sets the score to 0. Include a method that adds points and a getter for the score.
++ class header :: ~classplayer:|~classplayer{|public class
++ constructor with a parameter for the name :: __init__|public new|public player & name
++ private attributes set :: ~self.__name|~privatename|~this.name=|~me.name=
++ score set to 0 :: ~score=0|~score←0
++ method adds the points to the score :: ~score+|~score=score+|~+=
++ getter returns the score :: return & score
+A: `class Player:`
+A: `def __init__(self, name):`
+A: `self.__name = name    # string`
+A: `self.__score = 0    # integer`
+A: `def add_points(self, points):`
+A: `self.__score = self.__score + points`
+A: `def get_score(self):`
+A: `return self.__score`
+
+== 20.2 | Files and exceptions | Records in files, and programs that do not crash. (Syllabus 20.2)
+S: Real programs read and write files, find records by position, and meet errors they cannot prevent. Exception handling lets them recover.
+<<<
+## Text files in Python
+```python
+file = open("scores.txt", "r")
+for line in file:
+    line = line.strip()
+    name, mark = line.split(",")
+    print(name, int(mark))
+file.close()
+```
+| Mode | Letter |
+| read | "r" |
+| write (wipes the old file) | "w" |
+| append | "a" |
+
+## Records: serial and sequential files
+A **serial** file: append each new record at the end. A **sequential** file: to add a record, copy to a new file until you reach its place, write the new record, then copy the rest.
+!flow Adding to a sequential file | open old file to read, new file to write | copy records with a smaller key | write the new record | copy the rest | close both, rename the new file
+
+## Random files in pseudocode
+```
+DECLARE Pupil : StudentRecord
+OPENFILE "students.dat" FOR RANDOM
+Address ← Hash(Pupil.ID)
+SEEK "students.dat", Address
+PUTRECORD "students.dat", Pupil
+CLOSEFILE "students.dat"
+```
+**SEEK** moves to an address. **PUTRECORD** writes a record there and **GETRECORD** reads one.
+
+## Exceptions
+!def Exception | An unexpected event that stops a program from running normally.
+!def Exception handling | Code that runs when an exception occurs, so that the program can recover or end tidily.
+**Causes:** file does not exist, division by zero, text where a number is expected, index outside an array, lost connection.
+```python
+try:
+    file = open("scores.txt", "r")
+    total = 0
+    count = 0
+    for line in file:
+        total = total + int(line)
+        count = count + 1
+    file.close()
+    print(total / count)
+except FileNotFoundError:
+    print("There is no file with that name.")
+except ValueError:
+    print("A line in the file is not a whole number.")
+except ZeroDivisionError:
+    print("The file is empty.")
+```
+**When to use it:** for events outside your control. If you can test for the problem first, such as an empty box, a simple IF may be clearer.
+Do not hide errors: say what went wrong and what the user can do.
+>>>
+W: Opening with "w" wipes the file at once, even if you write nothing.
+W: Put in the try block only the code that may fail.
+W: A line read from a file is a string that ends with a new line. Use strip() and int().
+M: Exception :: an **unexpected event** during running that **disrupts** the normal flow of the program
+M: Why exception handling is used :: the program **does not crash**; it gives a **useful message** and can continue
+M: SEEK :: moves the file pointer to the **address** of a record in a **random file**
+C: What does open("log.txt", "a") do? | reads the file | wipes the file | *lets you add to the end | deletes it | "a" is append.
+C: int("twelve") raises which exception in Python? | FileNotFoundError | *ValueError | ZeroDivisionError | none | The text is not a number.
+C: How is one record added to a sequential file in the right place? | write at the end | SEEK and write | *copy to a new file, putting the record in its place | sort the disk | Records cannot be pushed apart.
+C: Which event is the best reason for exception handling? | a FOR loop ends | *a network connection fails while reading | a variable is 0 at the start | a function returns | It is outside the program's control.
+Q: [6] Write program code that asks the user for a file name, counts the lines in the file and outputs the number. If the file does not exist, the program must output a suitable message.
++ inputs the file name :: input(|readline(
++ try block :: try
++ opens the file for reading :: open(|streamreader|filereader
++ loop counts the lines :: ~+1|~+=1
++ except or catch block :: except|catch
++ message that says the file was not found :: not found|no file|no such|cannot find|not there
+A: `filename = input("File name: ")`
+A: `try:`
+A: `file = open(filename, "r")`
+A: `count = 0`
+A: `for line in file:`
+A: `count = count + 1`
+A: `file.close()`
+A: `print(count)`
+A: `except FileNotFoundError:`
+A: `print("The file was not found.")`

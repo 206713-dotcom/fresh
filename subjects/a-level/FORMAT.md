@@ -12,7 +12,7 @@ One folder a subject (`src/<subject>/`), one text file a topic, read by `js/pars
 | `W: …` | Watch out: a common mistake and the right idea. |
 | `M: prompt :: wording` | What earns the marks, scoring words in `**bold**`. |
 | `C: question \| *right \| wrong \| wrong \| wrong \| why` | Multiple choice: four options, one starred, in any order. |
-| `Q: [4] question` | Written answer, marked by key words: one `+ point :: keys` a mark (or more), then `A: model answer`. |
+| `Q: [4] question` | Written answer, marked by key words: one `+ point :: keys` a mark (or more), then `A: model answer` (one `A:` for each line). A key that starts with `~` is program code, compared with its signs: `~x<=4`. |
 | `E: [20] question` | Essay, marked by the student: `+ plan point` lines, then `A: model paragraph`. |
 
 Each on one line. `**bold**`, `*italic*`, `x^{2}`, `H_{2}O`, `` `code` `` and `[[top|bottom]]` (a fraction) work everywhere.

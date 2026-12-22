@@ -1,0 +1,236 @@
+# 8 | AS | Databases
+
+== 8.1a | Relational databases | Tables, keys and relationships. (Syllabus 8.1, first part)
+S: Storing data in separate files repeats it and lets copies disagree. A relational database stores each fact once and joins tables through keys.
+<<<
+## Problems with files
+**Data redundancy:** the same data is stored several times. **Data inconsistency:** copies no longer agree. **Data dependence:** changing the file's structure means changing every program that uses it. Reports need new programs, and security is all or nothing.
+
+## The relational model
+!def Relational database | A database in which data is held in tables that are linked by keys.
+| Term | Meaning |
+| **Entity** | something about which data is stored, such as a student |
+| **Table** | holds the data of one entity |
+| **Record, tuple** | one row: data about one example |
+| **Field, attribute** | one column: one item of data |
+| **Candidate key** | any attribute, or smallest set, that could be the primary key |
+| **Primary key** | the chosen key: unique for every record |
+| **Secondary key** | a candidate key not chosen as the primary key |
+| **Foreign key** | an attribute that is the primary key of another table and links the two |
+!def Referential integrity | Every foreign key value must match an existing primary key value, so that there are no links to nothing.
+!def Indexing | Building a smaller table of values and record positions so that searches are faster.
+An index speeds up searches but takes space and must be updated when data changes.
+
+## Relationships
+| Type | Example |
+| **One-to-one** | country and capital |
+| **One-to-many** | one class has many students |
+| **Many-to-many** | students and clubs |
+A **many-to-many** relationship cannot be stored directly. Add a **link table** in between, which makes two one-to-many relationships.
+!fig erd | An entity-relationship diagram. The "crow's foot" marks the many side.
+```
+STUDENT(StudentID, Name, DateOfBirth)
+CLUB(ClubID, ClubName, Room)
+MEMBERSHIP(StudentID, ClubID, DateJoined)
+```
+In MEMBERSHIP the primary key is StudentID and ClubID together (a **composite key**), and each is also a foreign key.
+>>>
+W: A foreign key is a primary key in another table, not in its own.
+W: Many-to-many needs a link table. Do not leave it in a final design.
+W: The foreign key goes on the "many" side.
+M: Foreign key :: an attribute that is the **primary key of another table**, used to **link** the tables
+M: How a relational database reduces redundancy :: data is **stored once** in one table and **linked** by keys
+M: Referential integrity :: a **foreign key** cannot hold a value with **no matching primary key**
+C: One author writes many books and each book has one author. Where does the foreign key go? | AUTHOR | *BOOK | both | a link table | On the many side.
+C: Which attribute is the best primary key for a table of patients? | surname | date of birth | *hospital number | town | It is unique.
+C: A record in ORDER refers to a customer that does not exist. What has been broken? | normalisation | *referential integrity | indexing | data type | The foreign key has no match.
+C: Which pair has a many-to-many relationship? | person and passport | school and its head | *actors and films | mother and child | Actors make many films and films have many actors.
+Q: [4] A library lets members borrow many books, and over time each book is borrowed by many members. Explain why a third table is needed and give its attributes.
++ relationship is many-to-many :: many-to-many|many to many
++ cannot be stored directly, or would repeat data :: cannot|repeat|redundan|directly
++ link table such as LOAN with MemberID and BookID as foreign keys :: MemberID & BookID
++ another attribute such as date borrowed :: date
+A: Members and books have a many-to-many relationship, which cannot be stored directly without repeating data. A link table is needed: LOAN(MemberID, BookID, DateBorrowed, DateReturned). MemberID and BookID are foreign keys, so there are two one-to-many relationships.
+
+== 8.1b | Normalisation | First, second and third normal form, one step at a time. (Syllabus 8.1, normalisation)
+S: Normalisation breaks data into tables so that each fact is stored once. Each normal form removes one kind of problem.
+<<<
+## The rules
+!def First normal form (1NF) | No repeating groups of attributes: each field holds one value.
+!def Second normal form (2NF) | In 1NF, and every non-key attribute depends on the whole of the primary key: no partial dependencies.
+!def Third normal form (3NF) | In 2NF, and no non-key attribute depends on another non-key attribute: no transitive dependencies.
+!note Remember: every attribute depends on **the key, the whole key and nothing but the key**.
+
+## A worked example
+A shop stores its orders like this:
+| OrderID | Date | CustID | CustName | Items (ProductID, Name, Quantity) |
+| 501 | 3 May | C7 | Aina | (P2, Pen, 4), (P9, Bag, 1) |
+| 502 | 4 May | C3 | Ravi | (P2, Pen, 10) |
+**To 1NF:** the items repeat. Put them in another table, with the order's key.
+```
+ORDER(OrderID, Date, CustID, CustName)
+ORDERLINE(OrderID, ProductID, ProductName, Quantity)
+```
+**To 2NF:** in ORDERLINE the key is OrderID with ProductID. ProductName depends only on ProductID, which is **part** of the key. Move it out.
+```
+ORDER(OrderID, Date, CustID, CustName)
+ORDERLINE(OrderID, ProductID, Quantity)
+PRODUCT(ProductID, ProductName)
+```
+**To 3NF:** in ORDER, CustName depends on CustID, which is **not** the key. Move it out.
+```
+ORDER(OrderID, Date, CustID)
+CUSTOMER(CustID, CustName)
+ORDERLINE(OrderID, ProductID, Quantity)
+PRODUCT(ProductID, ProductName)
+```
+
+## Explaining "is it in 3NF?"
+Check in order: any repeating groups? any attribute that depends on only part of a composite key? any attribute that depends on another non-key attribute? A table with a **single-attribute key** in 1NF is automatically in 2NF.
+**Why normalise?** less repeated data, no update mistakes, smaller files, data integrity. **Cost:** more tables, so queries need joins.
+>>>
+W: Partial dependency is only possible when the primary key is composite.
+W: 3NF is about non-key attributes that depend on other non-key attributes.
+W: When you move attributes to a new table, leave the key behind as a foreign key.
+M: 1NF :: **no repeating groups** of attributes
+M: Why a table is not in 2NF :: a non-key attribute **depends on only part of the primary key**
+M: Why a table is not in 3NF :: a **non-key attribute depends on another non-key attribute**
+C: EMPLOYEE(EmpID, Name, DeptID, DeptName). Which form does it break? | 1NF | 2NF | *3NF | none | DeptName depends on DeptID, a non-key attribute.
+C: RESULT(StudentID, ExamID, ExamTitle, Mark) has the key StudentID and ExamID. Which is a partial dependency? | Mark | *ExamTitle | StudentID | none | It depends on ExamID alone.
+C: A field holds "red, blue, green". Which normal form is broken? | *1NF | 2NF | 3NF | none | It holds more than one value.
+C: What is a cost of normalisation? | more redundancy | lost data | *queries may need several tables joined | no primary keys | Data is spread across tables.
+Q: [5] BOOKING(BookingID, GuestID, GuestPhone, RoomNo, RoomType, Nights) has the primary key BookingID. Explain why it is not in 3NF and give a design that is.
++ GuestPhone depends on GuestID, not on the key :: GuestPhone depends|phone depends
++ RoomType depends on RoomNo, not on the key :: RoomType depends|room type depends
++ these are transitive or non-key dependencies :: transitive|non-key
++ tables GUEST(GuestID, GuestPhone) and ROOM(RoomNo, RoomType) :: GUEST(GuestID & ROOM(RoomNo
++ BOOKING(BookingID, GuestID, RoomNo, Nights) :: GuestID, RoomNo, Nights
+A: GuestPhone depends on GuestID and RoomType depends on RoomNo. GuestID and RoomNo are not the primary key, so these are non-key (transitive) dependencies. Design: BOOKING(BookingID, GuestID, RoomNo, Nights), GUEST(GuestID, GuestPhone), ROOM(RoomNo, RoomType). GuestID and RoomNo are foreign keys in BOOKING.
+
+== 8.2 | Database management systems | The software between the data and everyone who uses it.
+S: A DBMS controls all access to a database. It keeps data and programs independent, enforces rules and gives each user only what they should see.
+<<<
+## What it is
+!def Database management system (DBMS) | Software that creates, maintains and controls access to a database.
+| Problem with files | How a DBMS helps |
+| **Redundancy** | data is stored once and shared |
+| **Inconsistency** | one copy is updated for everyone; rules are enforced |
+| **Dependence** | programs ask the DBMS, so the storage can change without rewriting them |
+| **Poor security** | each user has their own rights and view |
+
+## Its features
+!def Data dictionary | Data about the database: names of tables and fields, data types, keys, relationships, validation rules and access rights.
+**Data modelling** describes the structure of the data and how it is linked.
+!def Logical schema | The design of the whole database, its tables, attributes and relationships, without saying how it is stored on a particular system.
+**Data integrity:** validation rules, data types, primary keys and referential integrity.
+**Data security:** user names and passwords, access rights, automatic backup, encryption, and **views**, which show a user only some of the fields or records.
+!eg In a hospital, a receptionist's view has the name and appointment time but not the diagnosis.
+
+## Tools
+| Tool | Use |
+| **Developer interface** | create tables, forms, reports and menus; write SQL |
+| **Query processor** | takes a query, checks it, plans how to carry it out and returns the result |
+>>>
+W: The DBMS is software. The database is the data it manages.
+W: The data dictionary holds data about the data, not the data itself.
+W: "It is more secure" needs a reason: name access rights, views, backup or encryption.
+M: Data dictionary :: stores **metadata**, such as field names, **data types** and validation rules
+M: Role of the query processor :: **interprets and executes** queries written in **SQL**
+M: How a DBMS removes data dependence :: programs access data **through the DBMS**, so **structure can change** without changing them
+C: Which would be found in a data dictionary? | a customer's address | *the data type of each field | a backup of the data | a photo | It describes the structure.
+C: What does a view do? | copies the database | *shows a user only selected data | speeds up the disk | removes redundancy | It is a security feature too.
+C: Two users change the same record at the same time. Which software deals with this? | compiler | *DBMS | web browser | defragmenter | It controls access.
+C: What does a logical schema describe? | disk sectors | *tables, attributes and relationships | the office network | the user's password | It does not depend on storage.
+Q: [4] Explain two ways a DBMS protects the data of an online shop.
++ access rights or user accounts :: access rights|account|password|log in
++ so staff can see or change only what they need :: only|staff|need
++ automatic backup :: backup|back up
++ so data can be recovered after a failure; or encryption or views :: recover|restore|encrypt|view
+A: The DBMS gives each user an account with access rights, so warehouse staff can see orders but not payment details: they see only what they need. It also makes automatic backups, so data can be restored after a hardware failure.
+
+== 8.3 | SQL | One language to build tables and to question them.
+S: SQL is the standard language of relational databases. DDL statements build the structure, and DML statements ask questions and change the data.
+<<<
+## Data definition language
+!def Data definition language (DDL) | Statements that create, change or remove the structure of a database.
+```
+CREATE DATABASE School;
+
+CREATE TABLE STUDENT (
+  StudentID CHARACTER(5),
+  Name VARCHAR(30),
+  DateOfBirth DATE,
+  Height REAL,
+  Boarder BOOLEAN,
+  ClassID CHARACTER(3),
+  PRIMARY KEY (StudentID),
+  FOREIGN KEY (ClassID) REFERENCES CLASS(ClassID)
+);
+
+ALTER TABLE STUDENT ADD Email VARCHAR(50);
+```
+**Data types:** CHARACTER, VARCHAR(n), BOOLEAN, INTEGER, REAL, DATE, TIME. VARCHAR stores only as many characters as are used.
+
+## Data manipulation language
+!def Data manipulation language (DML) | Statements that search for, add, change or delete data.
+```
+SELECT Name, Height
+FROM STUDENT
+WHERE Height > 1.7 AND Boarder = TRUE
+ORDER BY Name ASC;
+```
+**ORDER BY** sorts: ASC for rising, DESC for falling. Text goes in quotation marks.
+
+## Counting and grouping
+```
+SELECT ClassID, COUNT(StudentID)
+FROM STUDENT
+GROUP BY ClassID;
+```
+This gives one row for each class with its number of students. **SUM** and **AVG** add up and average a numeric field.
+
+## Two tables
+```
+SELECT STUDENT.Name, CLASS.Teacher
+FROM STUDENT INNER JOIN CLASS
+ON STUDENT.ClassID = CLASS.ClassID
+WHERE CLASS.Year = 12;
+```
+**INNER JOIN** gives only rows that match in both tables. Write the table's name before a field that is in both.
+
+## Changing the data
+```
+INSERT INTO CLASS (ClassID, Teacher, Year)
+VALUES ("12B", "Ms Lim", 12);
+
+UPDATE STUDENT
+SET ClassID = "12B"
+WHERE StudentID = "S0417";
+
+DELETE FROM STUDENT
+WHERE StudentID = "S0092";
+```
+!warn UPDATE or DELETE without WHERE changes **every** record in the table.
+>>>
+W: DDL is about structure, DML about data. INSERT is DML.
+W: GROUP BY makes one row for each group. ORDER BY only sorts.
+W: A join needs its condition. Without it, every row is matched with every other.
+M: Difference between DDL and DML :: DDL **creates or changes the structure**; DML **queries or changes the data**
+M: INNER JOIN :: returns records with **matching values in both tables**
+M: Role of WHERE :: selects only the records that **meet the condition**
+C: Which statement adds a new field to an existing table? | INSERT INTO | UPDATE | *ALTER TABLE | CREATE TABLE | It changes the structure.
+C: Which finds the average price in the table PRODUCT? | SELECT COUNT(Price) FROM PRODUCT; | *SELECT AVG(Price) FROM PRODUCT; | AVG Price; | SELECT Price FROM AVG; | AVG works on a numeric field.
+C: Which clause sorts results from highest mark to lowest? | GROUP BY Mark | WHERE Mark DESC | *ORDER BY Mark DESC | SORT Mark | DESC means falling.
+C: What does DELETE FROM CLASS; do? | deletes the table's structure | *deletes every record in CLASS | nothing | deletes one record | There is no WHERE.
+Q: [6] BOOK(BookID, Title, AuthorID, Price) and AUTHOR(AuthorID, AuthorName, Country). Write SQL to show the title and author name of every book that costs less than 20 by an author from Japan, in order of title.
++ SELECT Title, AuthorName :: SELECT & Title & AuthorName
++ FROM BOOK INNER JOIN AUTHOR (or both tables listed) :: INNER JOIN|FROM BOOK, AUTHOR
++ join condition :: BOOK.AuthorID = AUTHOR.AuthorID|AUTHOR.AuthorID = BOOK.AuthorID
++ Price < 20 :: Price < 20|Price<20
++ Country = "Japan" :: Country = "Japan"|Country = 'Japan'|Country="Japan"
++ ORDER BY Title :: ORDER BY Title|ORDER BY BOOK.Title
+A: `SELECT BOOK.Title, AUTHOR.AuthorName`
+A: `FROM BOOK INNER JOIN AUTHOR`
+A: `ON BOOK.AuthorID = AUTHOR.AuthorID`
+A: `WHERE Price < 20 AND Country = "Japan"`
+A: `ORDER BY Title;`

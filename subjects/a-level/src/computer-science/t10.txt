@@ -1,0 +1,228 @@
+# 10 | AS | Data types and structures
+
+== 10.1 | Data types, records and arrays | Choosing how to hold data, then sorting and searching it. (Syllabus 10.1, 10.2)
+S: The right type and structure make a program shorter and safer. Records join data of different types, and arrays hold many values of the same type under one name.
+<<<
+## Data types
+| Type | Holds | Example |
+| **INTEGER** | whole numbers | 42 |
+| **REAL** | numbers with a decimal part | 3.75 |
+| **CHAR** | one character | 'A' |
+| **STRING** | text | "Kuala Lumpur" |
+| **BOOLEAN** | TRUE or FALSE | TRUE |
+| **DATE** | a date | 12/05/2027 |
+A telephone number is a **STRING**: it may start with 0 and you never do sums with it.
+
+## Records
+!def Record | A structure that holds related items of different data types under one name.
+```
+TYPE StudentRecord
+  DECLARE Name : STRING
+  DECLARE Age : INTEGER
+  DECLARE Boarder : BOOLEAN
+ENDTYPE
+
+DECLARE Pupil : StudentRecord
+Pupil.Name ← "Aina"
+Pupil.Age ← 17
+```
+
+## Arrays
+!def Array | A structure that holds a fixed number of values of the same data type, each reached by its index.
+**Index:** the position. **Lower bound** and **upper bound:** the first and last index.
+```
+DECLARE Marks : ARRAY[1:30] OF INTEGER
+DECLARE Seats : ARRAY[1:10, 1:20] OF BOOLEAN
+DECLARE Class : ARRAY[1:30] OF StudentRecord
+Marks[5] ← 78
+Seats[3, 12] ← TRUE
+Class[1].Name ← "Ravi"
+```
+Use a **1D** array for a list, and a **2D** array for a table with rows and columns.
+
+## Linear search
+```
+Found ← FALSE
+Index ← 1
+WHILE Index <= 30 AND Found = FALSE
+  IF Marks[Index] = Wanted
+    THEN Found ← TRUE
+    ELSE Index ← Index + 1
+  ENDIF
+ENDWHILE
+```
+It looks at each item in turn and stops when it finds the item or reaches the end.
+
+## Bubble sort
+```
+Last ← 30
+REPEAT
+  Swapped ← FALSE
+  FOR Index ← 1 TO Last - 1
+    IF Marks[Index] > Marks[Index + 1]
+      THEN
+        Temp ← Marks[Index]
+        Marks[Index] ← Marks[Index + 1]
+        Marks[Index + 1] ← Temp
+        Swapped ← TRUE
+    ENDIF
+  NEXT Index
+  Last ← Last - 1
+UNTIL Swapped = FALSE OR Last = 1
+```
+!eg 5 2 8 1: after the first pass 2 5 1 **8**, after the second 2 1 **5 8**, after the third **1 2 5 8**.
+>>>
+W: The inner loop goes to Last − 1. Going to Last would compare with an item that does not exist.
+W: A swap needs a temporary variable. Without it one value is lost.
+W: An array holds one data type. For mixed types use a record.
+M: Why a record is used :: to hold **related data of different types** under **one identifier**
+M: Why stop a bubble sort early :: if **no swaps** were made in a pass, the list is **already sorted**
+M: Index :: the **position** of an **element** in an array
+C: Which data type is best for a postcode such as "50480"? | INTEGER | REAL | *STRING | BOOLEAN | No sums are done and a zero at the start must be kept.
+C: DECLARE Grid : ARRAY[0:4, 0:9] OF CHAR. How many elements does it hold? | 36 | 40 | *50 | 13 | 5 rows and 10 columns.
+C: What is the list 7 3 9 2 after one pass of a rising bubble sort? | 2 3 7 9 | *3 7 2 9 | 3 7 9 2 | 7 3 2 9 | 7 and 3 swap, then 9 and 2.
+C: How many comparisons does a linear search of 200 items need in the worst case? | 8 | 100 | *200 | 40 000 | The item is last or missing.
+Q: [5] Seats is a 2D array [1:10, 1:20] OF BOOLEAN, where TRUE means taken. Write pseudocode that counts the free seats and outputs the number.
++ count set to 0 :: ~←0|~=0
++ outer loop for 10 rows :: ~←1to10|~=1to10
++ inner loop for 20 seats :: ~←1to20|~=1to20
++ tests the element and adds 1 :: IF & ~+1
++ outputs the count after the loops :: NEXT & OUTPUT Free|OUTPUT Count|OUTPUT Total|OUTPUT Number
+A: `Free ← 0`
+A: `FOR Row ← 1 TO 10`
+A: `FOR Seat ← 1 TO 20`
+A: `IF Seats[Row, Seat] = FALSE THEN Free ← Free + 1 ENDIF`
+A: `NEXT Seat`
+A: `NEXT Row`
+A: `OUTPUT Free`
+
+== 10.3 | Text files | Keep data after the program ends.
+S: Variables disappear when a program stops. Files keep data on disk, to be read again later or by another program.
+<<<
+## Why files?
+Data stays when the power is off, can be used by other programs, can be larger than memory, and need not be typed again.
+
+## Opening
+| Mode | What it does |
+| **READ** | read from the start; the file must exist |
+| **WRITE** | creates a new file, and **wipes** an old one with the same name |
+| **APPEND** | adds to the end |
+
+## Writing
+```
+OPENFILE "names.txt" FOR WRITE
+FOR Index ← 1 TO 5
+  INPUT Name
+  WRITEFILE "names.txt", Name
+NEXT Index
+CLOSEFILE "names.txt"
+```
+
+## Reading to the end
+```
+Count ← 0
+OPENFILE "names.txt" FOR READ
+WHILE NOT EOF("names.txt")
+  READFILE "names.txt", Line
+  OUTPUT Line
+  Count ← Count + 1
+ENDWHILE
+CLOSEFILE "names.txt"
+```
+!def EOF | A function that returns TRUE when there are no more lines to read in a file.
+Test for the end **before** you read, so an empty file causes no error.
+
+## Several items on one line
+Text files hold lines of text. To store a name and a mark, join them with a separator, then split them again.
+```
+WRITEFILE "marks.txt", Name & "," & NUM_TO_STR(Mark)
+```
+To split: search for the comma, take the characters before it for the name and those after it for the mark, and use STR_TO_NUM.
+**To change or delete a line:** copy every line you want to keep to a new file, with the change, then use the new file in place of the old one.
+>>>
+W: Opening an existing file FOR WRITE destroys its contents. Use APPEND to add.
+W: Close the file. Data may be lost if you do not.
+W: READFILE reads one whole line at a time.
+M: Why files are needed :: data is **stored permanently**, so it can be used **after the program ends**
+M: Purpose of APPEND mode :: adds data to the **end** of a file **without deleting** what is there
+M: Why test EOF before reading :: avoids an **error** when there are **no more lines**
+C: A log must keep all earlier entries. Which mode should be used? | READ | WRITE | *APPEND | EOF | It adds to the end.
+C: What does READFILE "a.txt", X put in X? | the whole file | *the next line | one character | the file's name | One line at a time.
+C: How would you delete one line from a text file? | open it for APPEND | *copy all the other lines to a new file | use DELETE FROM | set the line to 0 | Lines cannot be removed in place.
+C: Which loop is best for reading a file of unknown length? | FOR | *WHILE NOT EOF | FOR ... STEP | CASE | It stops at the end and copes with an empty file.
+Q: [6] The file "temps.txt" holds one temperature on each line. Write pseudocode that outputs how many are below zero and the total number of lines.
++ opens the file for reading :: OPENFILE & READ
++ sets counters to 0 :: ~←0|~=0
++ loops until the end of the file :: EOF
++ reads a line and changes it to a number :: READFILE & STR_TO_NUM
++ counts values below zero and all lines :: ~<0 & ~+1
++ closes the file and outputs both counts :: CLOSEFILE & OUTPUT
+A: `Below ← 0`
+A: `Lines ← 0`
+A: `OPENFILE "temps.txt" FOR READ`
+A: `WHILE NOT EOF("temps.txt")`
+A: `READFILE "temps.txt", Line`
+A: `Lines ← Lines + 1`
+A: `IF STR_TO_NUM(Line) < 0 THEN Below ← Below + 1 ENDIF`
+A: `ENDWHILE`
+A: `CLOSEFILE "temps.txt"`
+A: `OUTPUT Below, Lines`
+
+== 10.4 | Stacks, queues and linked lists | Three abstract data types and how arrays can hold them.
+S: An abstract data type says what you can do with data, not how it is stored. Stacks, queues and linked lists differ in where you may add and remove.
+<<<
+## Abstract data types
+!def Abstract data type (ADT) | A collection of data and a set of operations on that data.
+
+## Stack
+!def Stack | A list in which items are added and removed only at the top: last in, first out (LIFO).
+**Operations:** push, pop. **Uses:** undo, returning from procedures, reversing a list, saving registers in an interrupt.
+```
+PROCEDURE Push(Item : STRING)
+  IF Top = 10
+    THEN OUTPUT "Stack is full"
+    ELSE
+      Top ← Top + 1
+      Stack[Top] ← Item
+  ENDIF
+ENDPROCEDURE
+```
+Pop checks that Top is not 0, returns Stack[Top] and takes 1 from Top. **Top** starts at 0.
+
+## Queue
+!def Queue | A list in which items join at the rear and leave from the front: first in, first out (FIFO).
+**Uses:** print jobs, keyboard buffer, customers waiting.
+Two pointers: **Front** and **Rear**. In a plain array, space at the front is wasted after items leave. A **circular queue** goes back to the start:
+```
+Rear ← Rear + 1
+IF Rear > 10 THEN Rear ← 1 ENDIF
+```
+Keep a count of items, so that you can tell a full queue from an empty one.
+
+## Linked list
+!def Linked list | A set of nodes, each holding data and a pointer to the next node.
+!fig linkedlist | A linked list in order of name, and the arrays that hold it.
+A **start pointer** gives the first node. The last node's pointer is a **null pointer**, such as 0 or −1. A **free list** links the unused nodes.
+**To insert in order:** take a node from the free list, store the data, find the node before its place, copy that node's pointer into the new one, then point that node to the new one.
+**To delete:** find the node, make the one before it point past it, and return the node to the free list.
+| | Array | Linked list |
+| **Insert or delete** | other items must move | only pointers change |
+| **Reach item 50** | at once | follow 49 pointers |
+>>>
+W: A stack is LIFO, a queue is FIFO. A queue at a shop is fair, a pile of plates is not.
+W: Check for full before adding and for empty before removing.
+W: When you insert into a linked list, set the new node's pointer first, or the rest of the list is lost.
+M: Stack :: **last in, first out**, with one pointer to the **top**
+M: Benefit of a circular queue :: **re-uses** the space left when items are removed from the **front**
+M: Benefit of a linked list over an array :: items can be inserted or deleted by **changing pointers**, **without moving** other data
+C: A, B, C are pushed on an empty stack, then one is popped and D is pushed. What is at the top? | A | B | C | *D | C leaves and D goes on top.
+C: Which ADT suits documents waiting for a printer? | stack | *queue | tree | record | First in, first out.
+C: Front = 9 and three items leave a circular queue of size 10 (1 to 10). What is Front now? | 12 | 3 | *2 | 1 | 10, 1, 2.
+C: What marks the end of a linked list? | the start pointer | the free list | *a null pointer | the top | It points to nothing.
+Q: [5] A linked list holds names in alphabetical order. Describe how a new name is inserted between two existing nodes.
++ take a free node and store the name in it :: free
++ follow pointers from the start until the place is found :: start pointer|follow|traverse|each node
++ find the node before the new position :: before|previous
++ the new node's pointer is set to the previous node's pointer value :: new node's pointer|new node points|pointer of the new
++ the previous node's pointer is set to the new node :: points to the new|point to the new|set to the new
+A: Take a node from the free list and store the name in it. From the start pointer, follow the pointers until the node before the new position is found. The new node's pointer is set to the value of that previous node's pointer, so it leads to the next name. Then the previous node is changed to point to the new node.
