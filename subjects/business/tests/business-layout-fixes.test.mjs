@@ -47,14 +47,14 @@ test('org chart: supervisor boxes have a clear gap and the span label is below t
 
 test('study utilities chips show the real counts with a visible gap', () => {
   assert.match(banners, /<b>24<\/b> Lessons/, '24 lessons');
-  assert.match(banners, /<b>6,000<\/b> Paper 1 cases/, '6,000 Paper 1 cases');
+  assert.match(banners, /<b>4,000\+<\/b> Paper 1 cases/, 'the Paper 1 cases on offer (the bank check leaves some of the 6,000 out)');
   assert.match(banners, /<b>3,000<\/b> Paper 2 case studies/, '3,000 Paper 2 case studies');
   assert.match(banners, /<b>12,000<\/b> MCQs/, '12,000 MCQs');
   assert.doesNotMatch(banners, /Sets 1.{0,3}100/, 'the stale Sets 1-100 label is gone');
   assert.match(banners, /\.bhb-counts \.chip\{display:inline-flex;align-items:baseline;gap:6px\}/,
     'number and label are separated by a real flex gap');
   assert.match(banners, /<b data-bhb-review-count hidden>0<\/b> Review/, 'review badge stays hidden until counted');
-  assert.match(banners, /ROUTES\.practice \+ '"><b>6,000<\/b> Paper 1 cases/, 'Paper 1 chip links to #practice');
+  assert.match(banners, /ROUTES\.practice \+ '"><b>4,000\+<\/b> Paper 1 cases/, 'Paper 1 chip links to #practice');
   assert.match(banners, /ROUTES\.paper2 \+ '"><b>3,000<\/b> Paper 2 case studies/, 'Paper 2 chip links to ROUTES.paper2');
 });
 

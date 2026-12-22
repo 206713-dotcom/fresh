@@ -97,6 +97,12 @@
     return Object.prototype.hasOwnProperty.call(ROUTES, name) ? ROUTES[name] : null;
   }
   function isAlias(input) { return !!resolve(input); }
+  /* What a drill link asks for after its name: the section ('1'..'6') in #tool/drill/3 or #tool/open=drill&section=3,
+     or 'wrong' in #tool/drill/wrong. */
+  function drillArg(input) {
+    var s = String(input == null ? '' : input), m = /drill\/([1-6]|wrong)\b/i.exec(s) || /[?&](?:section|unit)=([1-6])\b/i.exec(s);
+    return m ? m[1].toLowerCase() : '';
+  }
   function canonicalHash(input) {
     var r = resolve(input);
     return r ? r.hash : null;
@@ -178,7 +184,7 @@
     var hasHost = !!(host && typeof host.appendChild === 'function' && typeof host.querySelector === 'function');
     var tools = window.BizTools;
     if (hasHost && tools && typeof tools.render === 'function' && !opts.navigate) {
-      var stop = tools.render(route.tool, host, opts.arg != null ? opts.arg : (mode || ''));
+      var stop = tools.render(route.tool, host, opts.arg != null ? opts.arg : (mode || (route.tool === 'drill' ? drillArg(alias) : '')));
       selectMode(host, mode);
       return (typeof stop === 'function') ? stop : noop;
     }
