@@ -28,7 +28,7 @@ let P = null;
 function particles(g, t) {
   const cyc = t % 15, phase = cyc < 4 ? 0 : cyc < 5.5 ? .5 : cyc < 9.5 ? 1 : cyc < 11 ? 1.5 : 2;   // solid, melting, liquid, boiling, gas
   const box = {x: 40, y: 40, w: 330, h: 290};
-  if (!P) P = Array.from({length: 36}, (_, i) => ({gx: i % 6, gy: Math.floor(i / 6), x: 0, y: 0, vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2}));
+  if (!P) P = Array.from({length: 36}, (_, i) => ({gx: i % 6, gy: Math.floor(i / 6), x: box.x + 95 + i % 6 * 28, y: box.y + box.h - 30 - (5 - Math.floor(i / 6)) * 28, vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2}));
   const s = phase >= 2 ? 2 : phase >= 1 ? 1 : 0;
   rr(g, box.x, box.y, box.w, box.h, 16); g.fillStyle = 'rgba(217, 119, 43, .05)'; g.fill(); g.strokeStyle = 'rgba(217, 119, 43, .35)'; g.lineWidth = 2; g.stroke();
   for (const p of P) {
@@ -189,7 +189,7 @@ export function mountScene(host, id) {
   io?.disconnect(); ro?.disconnect();
   P = null; D = null;
   active = {canvas, g: canvas.getContext('2d'), id: DRAW[id] ? id : 'particles', t0: performance.now() / 1000, on: true};
-  if (RM.matches) { paint(active.t0 + 6); return; }
+  if (RM.matches) { for (let i = 0; i < 90; i++) paint(active.t0 + (active.id === 'particles' ? 2 : 6)); return; }   // one still picture
   io = new IntersectionObserver(es => { for (const e of es) active.on = e.isIntersecting; kick(); });
   io.observe(host);
   ro = new ResizeObserver(() => paint(performance.now() / 1000)); ro.observe(canvas);
