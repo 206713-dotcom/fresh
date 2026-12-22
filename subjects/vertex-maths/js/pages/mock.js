@@ -1,7 +1,9 @@
 // Contest simulator pages:
-//   #/mock               choose a paper (AMC 8/10/12, AIME, UKMT Challenges, Sprint), full or short; history
-//   #/mock/run           the timed paper: one question at a time, navigator, flags, auto-submit at time-up
-//   #/mock/result/<n>    score with the contest's rules, by-unit breakdown, every question reviewed
+//   #/mock[/for/<contest>]  choose a paper for any competition, full or short; recent papers
+//   #/mock/run              the timed paper: one question at a time, navigator, flags, auto-submit at time-up
+//   #/mock/result/<n>       score with the contest's rules, feedback, by-unit breakdown, every question reviewed;
+//                           olympiad papers are marked here by the student against the full solutions
+//   #/mock/history          My mock tests: every paper sat, the score trend and overall feedback
 import {h, icon, clear, plural, toast, celebrate, confirmDialog, fmtDate, relDay} from '../ui.js';
 import {rich, texHtml} from '../tex.js';
 import {kindHint} from '../check.js';
@@ -9,11 +11,12 @@ import {drawFigureStatic} from '../video/figure.js';
 import {answerField} from '../components/answer-pad.js';
 import {COURSES, UNITS, STRANDS, allTopics, topicMeta} from '../catalog.js';
 import {loadTopic} from '../topics.js';
-import {PROBLEMS} from '../../data/problems.js';
+import {PROBLEMS, CONTESTS} from '../../data/problems.js';
 import * as cp from '../contest-progress.js';
 import {href} from '../router.js';
 import {localDate} from '../store.js';
-import {PAPERS, paperById, paperShape, buildPaper, scoreAttempt, correctText, history, saveResult, readDraft, writeDraft, clearDraft, dailySeed, dailyStatus, scoringText} from '../mock.js';
+import {PAPERS, paperById, paperShape, buildPaper, scoreAttempt, correctText, history, saveResult, updateResult, readDraft, writeDraft, clearDraft, dailySeed, dailyStatus, scoringText, seenKeys, markSeen, FULL} from '../mock.js';
+import {attemptFeedback, overallFeedback} from '../mock-feedback.js';
 
 const LEVEL_NAME = {junior: 'Junior', intermediate: 'Intermediate', senior: 'Senior', olympiad: 'Olympiad'};
 const UNIT_TONE = u => STRANDS[UNITS[u]?.strand]?.tone || 'violet';
@@ -33,6 +36,7 @@ export async function render(view, ctx) {
   if (name === 'mock-result') return result(view, ctx);
   if (name === 'mock-print') return printable(view, ctx);
   if (name === 'mock-challenge') return challenge(view, ctx);
+  if (name === 'mock-history') return historyPage(view, ctx);
   return landing(view, ctx);
 }
 
@@ -55,54 +59,74 @@ function landing(view, ctx) {
     seg.append(b);
   }
 
-  const GROUPS = [
-    ['Contest-style papers', 'Fresh questions from the topic banks every time, in each contest’s format.', p => !p.source && p.id !== 'sprint'],
-    ['Hand-written papers', 'Problems from the problem bank, written in the style of each contest.', p => p.source === 'bank'],
-    ['Quick practice', 'Short and sharp, at your level.', p => p.id === 'sprint']
-  ];
+  const groups = paperGroups();
+  let only = ctx.params?.contest && groups.some(g => g.id === ctx.params.contest) ? ctx.params.contest : 'all';
+  const chips = h('div', {class: 'chip-row mk-filter', role: 'group', 'aria-label': 'Competition'});
+  for (const g of [{id: 'all', name: 'All competitions'}, ...groups]) {
+    const b = h('button', {type: 'button', class: 'chip', dataset: {g: g.id}, 'aria-pressed': String(g.id === only)}, g.name);
+    b.addEventListener('click', () => { only = g.id; for (const x of chips.children) x.setAttribute('aria-pressed', String(x.dataset.g === only)); draw(); });
+    chips.append(b);
+  }
   function draw() {
     clear(grid);
-    for (const [title, sub, test] of GROUPS) {
+    for (const g of groups) {
+      if (only !== 'all' && only !== g.id) continue;
       const list = h('div', {class: 'mk-grid'});
-      grid.append(h('section', {class: 'mk-group'}, h('div', {class: 'section-head'}, h('h2', null, title), h('span', {class: 'muted small'}, sub)), list));
-      for (const p of PAPERS.filter(x => !x.daily && test(x))) cardInto(list, p);
+      grid.append(h('section', {class: 'mk-group', id: `mk-${g.id}`}, h('div', {class: 'section-head'}, h('h2', null, g.name), h('span', {class: 'muted small'}, g.sub)), list));
+      for (const p of g.papers) cardInto(list, p);
     }
   }
   function cardInto(grid, p) {
     {
       const {n, minutes} = paperShape(p, short);
       const mine = p.level === level || (p.id === 'aime' && level === 'olympiad') || p.id === 'sprint';
+      const proof = p.style === 'proof';
       const best = past.filter(a => a.paperId === p.id && !!a.short === short).reduce((m, a) => Math.max(m, a.score / a.max), -1);
       const start = h('button', {type: 'button', class: 'btn btn-primary btn-sm', dataset: {paper: p.id}}, icon('play', 16), 'Start');
       start.addEventListener('click', () => begin(p, short, ctx, start));
       grid.append(h('article', {class: `card mk-card${mine ? ' is-mine' : ''}`},
         h('div', {class: 'mk-top'},
-          h('span', {class: 'mk-badge'}, p.source === 'bank' ? 'Problem bank' : p.contest === 'ukmt' ? 'UKMT' : p.contest === 'amc' ? 'MAA' : p.contest === 'aime' ? 'MAA' : 'Vertex'),
+          h('span', {class: 'mk-badge'}, p.source === 'bank' ? 'Problem bank' : ORG[p.contest] ?? 'Vertex'),
           p.level ? h('span', {class: 'chip chip-sm chip-muted'}, LEVEL_NAME[p.level]) : h('span', {class: 'chip chip-sm chip-muted'}, 'Any level'),
           mine && p.id !== 'sprint' ? h('span', {class: 'chip chip-sm chip-accent'}, 'Your level') : null),
-        h('h3', {class: 'mk-name'}, p.name, p.contest === 'ukmt' ? h('span', {class: 'muted mk-sub'}, ' (UKMT style)') : null),
-        h('p', {class: 'mk-facts tnum'}, icon('list', 15), plural(n, 'question'), h('span', {'aria-hidden': 'true'}, ' · '), icon('clock', 15), `${minutes} min`),
-        p.source === 'bank' ? h('p', {class: 'muted small'}, p.style === 'choice' ? `${p.rules} ${scoringText(p, n)}` : p.rules) : h('p', {class: 'muted small'}, (p.id === 'sprint' ? 'Typed answers, getting harder as you go. ' : p.style === 'choice' ? (p.contest === 'ukmt' ? 'UKMT style, 5 choices each. ' : '5 choices each. ') : '') + scoringText(p, n)),
+        h('h3', {class: 'mk-name'}, p.name, p.contest === 'ukmt' && !proof ? h('span', {class: 'muted mk-sub'}, ' (UKMT style)') : null),
+        h('p', {class: 'mk-facts tnum'}, icon('list', 15), plural(n, proof ? 'problem' : 'question'), h('span', {'aria-hidden': 'true'}, ' · '), icon('clock', 15), fmtMinutes(minutes)),
+        p.source === 'bank' ? h('p', {class: 'muted small'}, p.style === 'choice' ? `${p.rules} ${scoringText(p, n)}` : p.rules)
+          : proof || p.family ? h('p', {class: 'muted small'}, `${p.rules} ${scoringText(p, n)}`)
+          : h('p', {class: 'muted small'}, (p.id === 'sprint' ? 'Typed answers, getting harder as you go. ' : p.style === 'choice' ? (p.contest === 'ukmt' ? 'UKMT style, 5 choices each. ' : '5 choices each. ') : '') + scoringText(p, n)),
         h('div', {class: 'mk-foot'}, best >= 0 ? h('span', {class: 'muted small tnum'}, `Best ${Math.round(best * 100)}%`) : h('span', {class: 'muted small'}, 'Not tried yet'),
-          h('span', {class: 'btn-row'}, h('a', {class: 'btn btn-ghost btn-sm', href: `#/mock/print/${p.id}${short ? '-short' : ''}`, title: 'A printable paper with an answer key'}, icon('download', 16), h('span', {class: 'sr-only'}, `Print a ${p.name} paper`), 'Print'), start))));
+          h('span', {class: 'btn-row'}, h('a', {class: 'btn btn-ghost btn-sm', href: `#/mock/print/${p.id}${short ? '-short' : ''}`, title: proof ? 'A printable paper with full solutions' : 'A printable paper with an answer key'}, icon('download', 16), h('span', {class: 'sr-only'}, `Print a ${p.name} paper`), 'Print'), start))));
     }
   }
 
   view.append(...[
     h('header', {class: 'page-head'},
       h('div', null, h('h1', null, 'Contest simulator'),
-        h('p', {class: 'lead'}, 'Sit a timed paper in the style of a real competition, scored with its own rules. Every paper is new: the questions come fresh from the topic question banks, getting harder as you go.')),
+        h('p', {class: 'lead'}, 'A timed mock paper for every competition, scored with its own rules. Every paper is new: fresh numbers every time, and questions you have already met in a mock are only used again once the rest run out.')),
       seg),
     draft ? resumeCard(draft, ctx) : null,
-    dailyCard(ctx),
-    grid,
     past.length ? historySection(past) : null,
+    dailyCard(ctx),
+    chips,
+    grid,
     strategySection(),
-    h('p', {class: 'muted small mk-note'}, icon('info', 14), ' Papers imitate each contest’s format and scoring; questions are original practice, not official problems. Official past papers are linked from each ',
-      h('a', {href: '#/competitions'}, 'competition page'), '.')
+    h('p', {class: 'muted small mk-note'}, icon('info', 14), ' Papers imitate each contest’s format and scoring; questions are original practice, not official problems. For the real thing, see ',
+      h('a', {href: '#/past-papers'}, 'official past papers'), '.')
   ].filter(Boolean));
   draw();
+  if (only !== 'all') queueMicrotask(() => chips.scrollIntoView({block: 'start'}));
   return null;
+}
+
+const ORG = {amc: 'MAA', aime: 'MAA', usamo: 'MAA', ukmt: 'UKMT', kangaroo: 'Kangaroo', australian: 'AMT', euclid: 'CEMC', imo: 'IMO'};
+const fmtMinutes = m => (m >= 120 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
+/** The papers, grouped by competition (in the competitions' own order), then hand-written and quick papers. */
+export function paperGroups() {
+  const order = ['amc', 'aime', 'usamo', 'ukmt', 'kangaroo', 'australian', 'euclid', 'imo'];
+  const out = [...CONTESTS].sort((x, y) => order.indexOf(x.id) - order.indexOf(y.id)).map(c => ({id: c.id, name: c.name, sub: c.full, papers: PAPERS.filter(p => !p.daily && !p.source?.startsWith('bank') && p.id !== 'sprint' && p.contest === c.id)}));
+  out.push({id: 'bank', name: 'Hand-written papers', sub: 'Problems from the problem bank, written in each contest’s style.', papers: PAPERS.filter(p => p.source === 'bank')});
+  out.push({id: 'quick', name: 'Quick practice', sub: 'Short and sharp, at your level.', papers: PAPERS.filter(p => p.id === 'sprint')});
+  return out.filter(g => g.papers.length);
 }
 
 /** Today's Daily five: start it, or see today's score; the streak of days in a row. */
@@ -169,30 +193,40 @@ function resumeCard(d, ctx) {
 
 function historySection(past) {
   return h('section', {class: 'section', 'aria-labelledby': 'mk-h'},
-    h('div', {class: 'section-head'}, h('h2', {id: 'mk-h'}, 'Your papers')),
-    h('ol', {class: 'card mk-hist'}, past.slice(0, 12).map((a, i) => {
-      const p = paperById(a.paperId);
-      const pct = a.max ? a.score / a.max : 0;
-      return h('li', null, h('a', {href: `#/mock/result/${i}`},
-        h('strong', null, p?.name ?? a.paperId, a.short ? h('span', {class: 'muted'}, ' · short') : null),
-        h('span', {class: 'mk-bar', 'aria-hidden': 'true'}, h('span', {style: `width:${Math.round(pct * 100)}%`})),
-        h('span', {class: 'tnum'}, `${a.score} / ${a.max}`),
-        h('span', {class: 'muted small'}, relDay(a.at)),
-        icon('chevron', 16)));
-    })));
+    h('div', {class: 'section-head'}, h('h2', {id: 'mk-h'}, 'Your recent papers'),
+      h('a', {class: 'btn btn-ghost btn-sm', href: '#/mock/history'}, `All ${plural(past.length, 'paper')} and feedback`, icon('chevron', 16))),
+    histList(past.slice(0, 5), past));
 }
+/** A list of attempts, each linking to its result. */
+function histList(list, past) {
+  return h('ol', {class: 'card mk-hist'}, list.map(a => {
+    const p = paperById(a.paperId);
+    const pct = a.max ? a.score / a.max : 0;
+    const open = proofOpen(a);
+    return h('li', null, h('a', {href: `#/mock/result/${past.indexOf(a)}`},
+      h('strong', null, p?.name ?? a.paperId, a.short ? h('span', {class: 'muted'}, ' · short') : null),
+      h('span', {class: 'mk-bar', 'aria-hidden': 'true'}, h('span', {style: `width:${Math.round(pct * 100)}%`})),
+      h('span', {class: 'tnum'}, open ? 'to mark' : `${a.score} / ${a.max}`),
+      h('span', {class: 'muted small'}, relDay(a.at)),
+      icon('chevron', 16)));
+  }));
+}
+/** Olympiad problems not yet marked by the student. */
+const proofOpen = a => (a.items ?? []).filter(it => it.style === 'proof' && it.self == null).length;
 
 async function begin(paper, short, ctx, btn, {seed = null, level: forced = null} = {}) {
   if (readDraft() && !(await confirmDialog({title: 'Start a new paper?', text: 'You have a paper in progress. Starting a new one discards it.', confirm: 'Start new paper', danger: true}))) return;
   btn.disabled = true;
   btn.replaceChildren(icon('refresh', 16), 'Building…');
   try {
-    const metas = paper.source === 'bank' ? [] : allTopics().filter(m => !paper.tiers || paper.tiers.includes(m.tier));
+    const metas = paper.source ? [] : allTopics().filter(m => !paper.tiers || paper.tiers.includes(m.tier));
     const topics = [];
     for (const meta of metas) { try { topics.push({meta, module: await loadTopic(meta.id)}); } catch { /* offline: skip */ } }
     const level = forced || ctx.store.get().courseId;
-    const built = buildPaper(paper, topics, {short, level, ...(paper.daily ? {seed: dailySeed(level)} : seed !== null ? {seed} : {})});
+    const fresh = !paper.daily && seed === null;   // a challenge or the Daily five must be exactly the shared paper
+    const built = buildPaper(paper, topics, {short, level, ...(paper.daily ? {seed: dailySeed(level)} : seed !== null ? {seed} : {}), seen: fresh ? seenKeys() : null});
     if (!built || !built.items.length) throw new Error('no items');
+    if (fresh) markSeen(built.items.map(it => it.poolKey || it.key));
     writeDraft({...built, level, answers: built.items.map(() => null), flags: built.items.map(() => false), at: 0});
     ctx.go('#/mock/run');
   } catch (e) {
@@ -245,7 +279,14 @@ function run(view, ctx) {
     let figure = null;
     if (it.figure) { figure = h('div', {class: 'q-figure'}); try { drawFigureStatic(figure, it.figure); } catch { figure = null; } }
     let answerEl;
-    if (paper.style === 'choice') {
+    const style = it.style || paper.style;
+    if (style === 'proof') {
+      const ta = h('textarea', {class: 'input mk-work', id: 'mk-in', rows: '9', maxlength: '20000', spellcheck: 'false',
+        placeholder: 'Write your full solution on paper. Notes typed here stay on this device and appear next to the solution when you mark your work.'});
+      ta.value = d.answers[d.at] ?? '';
+      ta.addEventListener('input', () => { d.answers[d.at] = ta.value.trim() ? ta.value : null; save(); drawNav(); });
+      answerEl = h('div', {class: 'mk-typed'}, h('label', {class: 'pq-label', for: 'mk-in'}, 'Your working (optional)'), ta);
+    } else if (style === 'choice') {
       answerEl = h('div', {class: 'mk-choices', role: 'radiogroup', 'aria-label': 'Answer choices'});
       it.choices.forEach((c, k) => {
         const on = Number(d.answers[d.at]) === k && d.answers[d.at] !== null;
@@ -256,7 +297,7 @@ function run(view, ctx) {
       });
     } else {
       // the right boxes and maths keys for the answer (answer-pad.js); AIME-style papers keep one plain box
-      const integer = paper.style === 'integer';
+      const integer = style === 'integer';
       let ready = false;
       const pad = answerField(integer ? {type: 'number', value: 0} : it.answer, {id: 'mk-in', cls: 'mk-input', inputmode: integer ? 'numeric' : 'text',
         maxlength: integer ? '3' : '60', placeholder: integer ? '000 to 999' : kindHint(it.answer), exact: it.answer?.type === 'number' && !!it.answer.exact,
@@ -272,11 +313,11 @@ function run(view, ctx) {
     const flag = h('button', {type: 'button', class: `btn btn-ghost btn-sm${d.flags[d.at] ? ' is-on' : ''}`, 'aria-pressed': String(!!d.flags[d.at])}, icon('alert', 16), d.flags[d.at] ? 'Flagged' : 'Flag for later');
     flag.addEventListener('click', () => { d.flags[d.at] = !d.flags[d.at]; save(); show(d.at); drawNav(); });
     slot.append(h('article', {class: 'card card-pad mk-q'},
-      h('div', {class: 'mk-qhead'}, h('span', {class: 'mk-qn tnum'}, `Question ${d.at + 1} of ${n}`), h('span', {class: 'chip chip-sm chip-muted tnum'}, plural(it.marks, 'mark')), h('span', {class: 'run-spacer'}), flag),
+      h('div', {class: 'mk-qhead'}, h('span', {class: 'mk-qn tnum'}, `${style === 'proof' ? 'Problem' : 'Question'} ${d.at + 1} of ${n}`), h('span', {class: 'chip chip-sm chip-muted tnum'}, plural(it.marks, 'mark')), h('span', {class: 'run-spacer'}), flag),
       h('div', {class: 'mk-prompt', html: it.html ? it.prompt : rich(it.prompt)}), figure, answerEl,
       h('div', {class: 'btn-row mk-move'},
         h('button', {type: 'button', class: 'btn btn-ghost', disabled: d.at === 0, on: {click: () => show(d.at - 1)}}, icon('chevron-left', 18), 'Previous'),
-        paper.style === 'choice' && d.answers[d.at] !== null ? h('button', {type: 'button', class: 'btn btn-ghost', on: {click: () => { d.answers[d.at] = null; save(); show(d.at); drawNav(); }}}, 'Clear answer') : null,
+        style === 'choice' && d.answers[d.at] !== null ? h('button', {type: 'button', class: 'btn btn-ghost', on: {click: () => { d.answers[d.at] = null; save(); show(d.at); drawNav(); }}}, 'Clear answer') : null,
         (() => { const nxt = d.answers.findIndex((x, j) => j !== d.at && (x === null || x === '')); return nxt >= 0 ? h('button', {type: 'button', class: 'btn btn-ghost', on: {click: () => show(nxt)}}, `Next unanswered (${nxt + 1})`) : null; })(),
         d.at < n - 1 ? h('button', {type: 'button', class: 'btn btn-primary', on: {click: () => show(d.at + 1)}}, 'Next', icon('chevron', 18))
           : h('button', {type: 'button', class: 'btn btn-primary', on: {click: () => finish(false)}}, icon('check', 18), 'Finish paper'))));
@@ -288,14 +329,18 @@ function run(view, ctx) {
     if (done) return;
     if (!timeUp) {
       const blank = d.answers.filter(a => a === null || a === '').length;
-      if (!(await confirmDialog({title: 'Finish the paper?', text: blank ? `${plural(blank, 'question')} still blank.${paper.scoring.blank ? ` A blank scores ${paper.scoring.blank} here.` : ''}` : 'You have answered every question.', confirm: 'Finish and see my score'}))) return;
+      const ask = paper.style === 'proof'
+        ? {title: 'Finish the paper?', text: 'Next you see a full solution to each problem and mark your own work.', confirm: 'Finish and mark my work'}
+        : {title: 'Finish the paper?', text: blank ? `${plural(blank, 'question')} still blank.${paper.scoring.blank ? ` A blank scores ${paper.scoring.blank} here.` : ''}` : 'You have answered every question.', confirm: 'Finish and see my score'};
+      if (!(await confirmDialog(ask))) return;
     }
     done = true;
     const s = scoreAttempt(paper, d.items, d.answers);
     const used = Math.min(Date.now(), end) - d.started;
     const res = {paperId: paper.id, short: !!d.short, seed: typeof d.seed === 'number' ? d.seed : null, level: d.level ?? null, at: Date.now(), minutes: d.minutes, used, score: s.score, max: s.max,
-      correct: s.correct, wrong: s.wrong, blank: s.blank, byUnit: s.byUnit, timeUp: !!timeUp,
-      items: d.items.map((it, i) => ({prompt: it.prompt, figure: it.figure, choices: it.choices, correct: it.correct, answer: it.answer, solution: it.solution,
+      correct: s.correct, wrong: s.wrong, blank: s.blank, toMark: s.toMark, byUnit: s.byUnit, timeUp: !!timeUp,
+      items: d.items.map((it, i) => ({key: it.poolKey || it.key, kind: it.kind, id: it.id, style: it.style || paper.style, html: !!it.html, prompt: it.prompt, figure: it.figure,
+        choices: it.choices, correct: it.correct, answer: it.answer, solution: it.solution, ...(it.style === 'proof' ? {hints: it.hints ?? [], self: null} : {}),
         topic: it.topic, topicTitle: it.topicTitle, unit: it.unit, marks: it.marks, given: d.answers[i], ok: s.perItem[i].ok, got: s.perItem[i].got}))};
     saveResult(res);
     clearDraft();
@@ -330,8 +375,8 @@ function run(view, ctx) {
   ctx.onCleanup(() => clearInterval(timer));
   finishBtn.addEventListener('click', () => finish(false));
   const keys = e => {
-    if (paper.style !== 'choice' || e.target.closest?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
-    const k = LETTERS.indexOf(e.key.toUpperCase());
+    if (e.target.closest?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = (d.items[d.at].style || paper.style) === 'choice' ? LETTERS.indexOf(e.key.toUpperCase()) : -1;
     if (k >= 0 && k < d.items[d.at].choices.length) { e.preventDefault(); slot.querySelector(`.mk-choice[data-k="${k}"]`)?.click(); }
     else if (e.key === 'ArrowRight' && d.at < n - 1) show(d.at + 1);
     else if (e.key === 'ArrowLeft' && d.at > 0) show(d.at - 1);
@@ -346,58 +391,114 @@ function run(view, ctx) {
 
 function result(view, ctx) {
   const past = history();
-  const a = past[ctx.params.n];
-  ctx.setTitle('Paper results', [{label: 'Contest simulator', href: '#/mock'}]);
+  const idx = ctx.params.n;
+  const a = past[idx];
+  ctx.setTitle('Paper results', [{label: 'Contest simulator', href: '#/mock'}, {label: 'My mock tests', href: '#/mock/history'}]);
   if (!a) {
     view.append(h('div', {class: 'empty-state'}, icon('clipboard', 28), h('h1', null, 'No result here'), h('a', {class: 'btn btn-primary', href: '#/mock'}, 'Contest simulator')));
     return null;
   }
   const paper = paperById(a.paperId);
+  const proof = paper?.style === 'proof';
+  const open = proofOpen(a);
   const pct = a.max ? a.score / a.max : 0;
   const same = past.filter(x => x.paperId === a.paperId && !!x.short === !!a.short);
   const prev = same[same.indexOf(a) + 1];
-  const units = Object.entries(a.byUnit || {}).sort(([x], [y]) => Object.keys(UNITS).indexOf(x) - Object.keys(UNITS).indexOf(y));
-  const weakest = units.filter(([, u]) => u.n).sort(([, x], [, y]) => x.correct / x.n - y.correct / y.n)[0];
-  const missed = (a.items || []).filter(it => !it.ok);
+  const units = Object.entries(a.byUnit || {}).filter(([, u]) => u.n).sort(([x], [y]) => Object.keys(UNITS).indexOf(x) - Object.keys(UNITS).indexOf(y));
+  const missed = (a.items || []).filter(it => it.ok === false && topicMeta(it.topic));
   const weakTopic = missed.length ? Object.entries(missed.reduce((m, it) => ((m[it.topic] = (m[it.topic] || 0) + 1), m), {})).sort((x, y) => y[1] - x[1])[0][0] : null;
 
+  /** The student marks an olympiad problem: rescore, save, redraw. */
+  const mark = (i, k) => {
+    const it = a.items[i];
+    it.self = k;
+    const s = scoreAttempt(paper, a.items, a.items.map(x => x.given));
+    a.items.forEach((x, j) => { x.ok = s.perItem[j].ok; x.got = s.perItem[j].got; });
+    Object.assign(a, {score: s.score, max: s.max, correct: s.correct, wrong: s.wrong, blank: s.blank, toMark: s.toMark, byUnit: s.byUnit});
+    updateResult(idx, a);
+    if (k === it.marks && it.kind === 'bank') { const pr = PROBLEMS.find(x => x.id === it.id); if (pr) cp.complete(pr, 'solved'); }
+    const y = window.scrollY;
+    clear(view); result(view, ctx);
+    window.scrollTo(0, y);
+    view.querySelectorAll('.mk-self')[i]?.children[k]?.focus({preventScroll: true});
+  };
+
+  const notes = attemptFeedback(a, past);
   view.append(...[
     h('section', {class: 'result-hero card'},
-      h('div', {class: 'rh-grade', 'aria-hidden': 'true'}, h('span', {class: 'rh-label'}, 'Score'), h('span', {class: 'rh-big tnum'}, String(a.score))),
+      h('div', {class: 'rh-grade', 'aria-hidden': 'true'}, h('span', {class: 'rh-label'}, open ? 'To mark' : 'Score'), h('span', {class: 'rh-big tnum'}, open ? String(open) : String(a.score))),
       h('div', {class: 'rh-body'},
         h('p', {class: 'eyebrow'}, `${paper?.name ?? a.paperId}${a.short ? ' · short paper' : ''} · ${fmtDate(a.at)}`),
-        h('h1', null, `${a.score} out of ${a.max}`),
-        h('p', {class: 'rh-range tnum'}, `${a.correct} correct · ${a.wrong} wrong · ${a.blank} blank · ${Math.round(pct * 100)}%`),
-        h('p', {class: 'muted'}, `${a.timeUp ? 'Time ran out' : `Finished in ${fmtClock(a.used)}`} of ${a.minutes} minutes.`,
-          prev ? ` Last time: ${prev.score} / ${prev.max}${a.score > prev.score ? ' — up!' : '.'}` : ''))),
-    units.length ? h('section', {class: 'section', 'aria-labelledby': 'mr-u'},
+        h('h1', null, open ? `Mark your ${plural(open, 'solution')}` : `${a.score} out of ${a.max}`),
+        proof ? h('p', {class: 'rh-range tnum'}, open ? `${a.score} of ${a.max} marks so far, from the problems you have marked.` : `${Math.round(pct * 100)}%, self-marked against the full solutions.`)
+          : h('p', {class: 'rh-range tnum'}, `${a.correct} correct · ${a.wrong} wrong · ${a.blank} blank · ${Math.round(pct * 100)}%`),
+        h('p', {class: 'muted'}, `${a.timeUp ? 'Time ran out' : `Finished in ${fmtClock(a.used)}`} of ${fmtMinutes(a.minutes)}.`,
+          prev && !open ? ` Last time: ${prev.score} / ${prev.max}${a.score > prev.score ? ' — up!' : '.'}` : ''))),
+    notes.length ? h('section', {class: 'section', 'aria-labelledby': 'mr-f'},
+      h('div', {class: 'section-head'}, h('h2', {id: 'mr-f'}, 'Feedback')),
+      feedbackList(notes)) : null,
+    units.length && !open ? h('section', {class: 'section', 'aria-labelledby': 'mr-u'},
       h('div', {class: 'section-head'}, h('h2', {id: 'mr-u'}, 'By unit')),
       h('div', {class: 'card card-pad mr-units'}, units.map(([u, s]) => h('div', {class: `mr-unit tone-${UNIT_TONE(u)}`},
         h('span', {class: 'mr-name'}, UNITS[u]?.name ?? u),
         h('span', {class: 'mk-bar', 'aria-hidden': 'true'}, h('span', {style: `width:${Math.round(s.correct / s.n * 100)}%`})),
-        h('span', {class: 'tnum'}, `${s.correct} / ${s.n}`))),
-        weakest && weakTopic ? h('p', {class: 'muted small'}, `Weakest unit: ${UNITS[weakest[0]]?.name}. Most missed topic: `, h('a', {href: href('topic', {id: weakTopic})}, topicMeta(weakTopic)?.title ?? weakTopic), '.') : null)) : null,
+        h('span', {class: 'tnum'}, `${s.correct} / ${s.n}`))))) : null,
     h('div', {class: 'btn-row result-actions'},
-      h('a', {class: 'btn btn-primary', href: '#/mock'}, icon('refresh', 18), 'Another paper'),
+      h('a', {class: 'btn btn-primary', href: paper?.contest ? `#/mock/for/${paper.contest}` : '#/mock'}, icon('refresh', 18), 'Another paper'),
+      h('a', {class: 'btn btn-secondary', href: '#/mock/history'}, icon('list', 18), 'My mock tests'),
       challengeButton(a),
       weakTopic ? h('a', {class: 'btn btn-secondary', href: href('topic', {id: weakTopic, tab: 'practise'})}, icon('target', 18), 'Practise the topic I missed most') : null),
-    h('section', {class: 'section', 'aria-labelledby': 'mr-r'},
-      h('div', {class: 'section-head'}, h('h2', {id: 'mr-r'}, 'Review every question')),
-      h('ol', {class: 'answers'}, (a.items || []).map((it, i) => reviewItem(paper, it, i))))
+    a.items ? h('section', {class: 'section', 'aria-labelledby': 'mr-r'},
+      h('div', {class: 'section-head'}, h('h2', {id: 'mr-r'}, proof ? 'Solutions and marking' : 'Review every question')),
+      h('ol', {class: 'answers'}, a.items.map((it, i) => ((it.style || paper?.style) === 'proof' ? proofItem(it, i, mark) : reviewItem(paper, it, i)))))
+      : h('p', {class: 'muted small'}, `The questions of older papers are not kept: only your ${FULL} most recent papers can be reviewed question by question.`)
   ].filter(Boolean));
   return null;
 }
 
+/** Feedback notes as a list: good, to work on, tips. */
+function feedbackList(notes) {
+  const ic = {good: 'check', work: 'target', tip: 'info'};
+  return h('ul', {class: 'card card-pad mk-fb'}, notes.map(nt => h('li', {class: `fb-${nt.tone}`},
+    h('span', {class: 'fb-ic', 'aria-hidden': 'true'}, icon(ic[nt.tone] || 'info', 16)),
+    h('span', null, h('span', {class: 'sr-only'}, nt.tone === 'good' ? 'Going well: ' : nt.tone === 'work' ? 'To work on: ' : 'Tip: '), nt.text,
+      nt.links?.length ? [' ', ...nt.links.flatMap((l, k) => [k ? ', ' : '', h('a', {href: l.href}, l.label)]), '.'] : null))));
+}
+
+const RUBRIC = {
+  7: [[7, 'Complete and correct'], [5, 'Complete, with a small gap or slip'], [3, 'Real progress: the key idea, carried part of the way'], [1, 'A useful start: a special case or a good reformulation'], [0, 'No real progress']],
+  10: [[10, 'Complete and correct'], [7, 'Complete, with a small gap or slip'], [4, 'Real progress: the key idea, carried part of the way'], [1, 'A useful start: a special case or a good reformulation'], [0, 'No real progress']]
+};
+/** An olympiad problem after the paper: your working, the full solution, and buttons to mark your own work. */
+function proofItem(it, i, mark) {
+  const rub = RUBRIC[it.marks] ?? RUBRIC[7];
+  const marks = h('div', {class: 'mk-self', role: 'group', 'aria-label': `Your mark for problem ${i + 1}, out of ${it.marks}`},
+    Array.from({length: it.marks + 1}, (_, k) => h('button', {type: 'button', class: 'mk-mark tnum', 'aria-pressed': String(it.self === k), on: {click: () => mark(i, k)}}, String(k))));
+  return h('li', {class: `ans ${it.self == null ? '' : it.ok ? 'is-right' : 'is-wrong'}`},
+    h('div', {class: 'ans-head'}, h('span', {class: 'ans-n tnum'}, String(i + 1)),
+      it.self == null ? h('span', {class: 'oc oc-idk'}, icon('minus', 15), 'Not marked yet') : h('span', {class: `oc ${it.ok ? 'oc-right' : 'oc-wrong'}`}, icon(it.ok ? 'check' : 'x', 15), `${it.self} / ${it.marks}`),
+      h('span', {class: 'run-spacer'}), h('span', {class: 'muted small'}, it.topicTitle)),
+    h('div', {class: 'ans-prompt', html: it.html ? it.prompt : rich(it.prompt)}),
+    it.given ? h('details', {class: 'mk-given'}, h('summary', null, 'Your working'), h('pre', {class: 'mk-given-text'}, it.given)) : null,
+    h('div', {class: 'mk-sol'}, h('h3', {class: 'side-h'}, 'A full solution'),
+      h('ol', {class: 'solution'}, (it.solution || []).map(x => h('li', {html: it.html ? x : rich(x)})))),
+    h('div', {class: 'mk-markbox'},
+      h('h3', {class: 'side-h'}, `Your mark, out of ${it.marks}`), marks,
+      h('ul', {class: 'mk-rubric muted small'}, rub.map(([k, t]) => h('li', null, h('b', {class: 'tnum'}, k === it.marks ? String(k) : k === 0 ? '0' : `${k}+`), ' ', t)))));
+}
+
 function reviewItem(paper, it, i) {
+  const style = it.style || paper?.style;
   const outcome = it.ok === null ? h('span', {class: 'oc oc-idk'}, icon('minus', 15), 'Blank') : it.ok ? h('span', {class: 'oc oc-right'}, icon('check', 15), 'Correct') : h('span', {class: 'oc oc-wrong'}, icon('x', 15), 'Incorrect');
   const right = correctText(paper, it);
-  const givenHtml = it.ok === null ? '<em>blank</em>' : paper.style === 'choice' ? `${LETTERS[it.given]}: ${choiceHtml(it.choices[it.given])}` : rich(String(it.given));
-  const rightHtml = paper.style === 'choice' ? `${right.letter}: ${choiceHtml(it.choices[it.correct])}` : (right.tex ? texHtml(right.tex) : rich(right.text));
+  const givenHtml = it.ok === null ? '<em>blank</em>' : style === 'choice' ? `${LETTERS[it.given]}: ${choiceHtml(it.choices[it.given])}` : rich(String(it.given));
+  const rightHtml = style === 'choice' ? `${right.letter}: ${choiceHtml(it.choices[it.correct])}` : (right.tex ? texHtml(right.tex) : rich(right.text));
   const sol = h('div', {class: 'reveal', hidden: true}, h('ol', {class: 'solution'}, (it.solution || []).map(s => h('li', {html: it.html ? s : rich(s)}))));
   const solBtn = h('button', {type: 'button', class: 'btn btn-ghost btn-sm', 'aria-expanded': 'false'}, icon('eye', 16), 'Worked solution');
   solBtn.addEventListener('click', () => { sol.hidden = !sol.hidden; solBtn.setAttribute('aria-expanded', String(!sol.hidden)); });
   let figure = null;
   if (it.figure) { figure = h('div', {class: 'q-figure'}); try { drawFigureStatic(figure, it.figure); } catch { figure = null; } }
+  const t = topicMeta(it.topic);
   return h('li', {class: `ans ${it.ok ? 'is-right' : 'is-wrong'}`},
     h('div', {class: 'ans-head'}, h('span', {class: 'ans-n tnum'}, String(i + 1)), outcome, h('span', {class: 'muted small tnum'}, `${it.got} / ${it.marks}`), h('span', {class: 'run-spacer'}), h('span', {class: 'muted small'}, it.topicTitle)),
     h('div', {class: 'ans-prompt', html: it.html ? it.prompt : rich(it.prompt)}), figure,
@@ -405,9 +506,110 @@ function reviewItem(paper, it, i) {
       h('div', null, h('dt', null, 'Your answer'), h('dd', {html: givenHtml})),
       h('div', null, h('dt', null, 'Correct answer'), h('dd', {html: rightHtml}))),
     h('div', {class: 'ans-actions'}, it.solution?.length ? solBtn : null,
-      h('a', {class: 'btn btn-ghost btn-sm', href: href('topic', {id: it.topic, tab: 'watch'})}, icon('play', 16), 'Watch the video'),
-      h('a', {class: 'btn btn-ghost btn-sm', href: href('topic', {id: it.topic, tab: 'practise'})}, icon('target', 16), 'Practise this topic')),
+      t ? h('a', {class: 'btn btn-ghost btn-sm', href: href('topic', {id: t.id, tab: 'watch'})}, icon('play', 16), 'Watch the video') : null,
+      t ? h('a', {class: 'btn btn-ghost btn-sm', href: href('topic', {id: t.id, tab: 'practise'})}, icon('target', 16), 'Practise this topic') : null),
     sol);
+}
+
+// ------------------------------------------------------------------------------------------ my mock tests
+
+/** The group (competition, hand-written or quick) an attempt belongs to. */
+function groupOf(a) {
+  const p = paperById(a.paperId);
+  if (!p) return 'quick';
+  if (p.source === 'bank') return 'bank';
+  return p.daily || p.id === 'sprint' ? 'quick' : p.contest;
+}
+
+/** #/mock/history: every paper sat, filtered by competition, with the trend and overall feedback. */
+function historyPage(view, ctx) {
+  ctx.setTitle('My mock tests', [{label: 'Contest simulator', href: '#/mock'}]);
+  const past = history();
+  view.append(h('header', {class: 'page-head'}, h('div', null, h('h1', null, 'My mock tests'),
+    h('p', {class: 'lead'}, 'Every paper you have sat on this device, how your scores are moving, and what to work on next.'))));
+  if (!past.length) {
+    view.append(h('div', {class: 'empty-state'}, icon('clipboard', 28), h('h2', null, 'No mock papers yet'),
+      h('p', {class: 'muted'}, 'Sit a paper and it appears here with its feedback.'), h('a', {class: 'btn btn-primary', href: '#/mock'}, 'Choose a paper')));
+    return null;
+  }
+  const groups = paperGroups().filter(g => past.some(a => groupOf(a) === g.id));
+  let only = 'all';
+  const chips = h('div', {class: 'chip-row mk-filter', role: 'group', 'aria-label': 'Competition'});
+  for (const g of [{id: 'all', name: 'All papers'}, ...groups]) {
+    const b = h('button', {type: 'button', class: 'chip', dataset: {g: g.id}, 'aria-pressed': String(g.id === only)}, g.name);
+    b.addEventListener('click', () => { only = g.id; for (const x of chips.children) x.setAttribute('aria-pressed', String(x.dataset.g === only)); draw(); });
+    chips.append(b);
+  }
+  const body = h('div', {class: 'mh-body'});
+  let ro = null;
+  ctx.onCleanup(() => ro?.disconnect());
+  function draw() {
+    clear(body); ro?.disconnect();
+    const list = past.filter(a => only === 'all' || groupOf(a) === only);
+    const marked = list.filter(a => a.max && !proofOpen(a));
+    const avg = marked.length ? Math.round(100 * marked.reduce((t, a) => t + a.score / a.max, 0) / marked.length) : null;
+    const best = marked.reduce((m, a) => (!m || a.score / a.max > m.score / m.max ? a : m), null);
+    const mins = Math.round(list.reduce((t, a) => t + (a.used || 0), 0) / 60000);
+    body.append(
+      h('div', {class: 'mh-tiles'},
+        tile('Papers sat', String(list.length)),
+        tile('Time spent', mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60} min` : `${mins} min`),
+        tile('Average score', avg === null ? '—' : `${avg}%`),
+        tile('Best paper', best ? `${Math.round(100 * best.score / best.max)}%` : '—', best ? `${paperById(best.paperId)?.name ?? ''}, ${fmtDate(best.at)}` : '')));
+    if (marked.length >= 2) {
+      const box = h('div', {class: 'mh-chart'});
+      body.append(h('section', {class: 'section', 'aria-labelledby': 'mh-t'},
+        h('div', {class: 'section-head'}, h('h2', {id: 'mh-t'}, 'Score trend'), h('span', {class: 'muted small'}, `Percentage of the marks on each paper, oldest on the left${marked.length > 30 ? ' (last 30 papers)' : ''}.`)),
+        h('div', {class: 'card card-pad'}, box)));
+      const pts = marked.slice(0, 30).reverse();
+      let w = 0;
+      ro = new ResizeObserver(es => { const nw = Math.round(es[0].contentRect.width); if (nw && nw !== w) { w = nw; trendChart(box, pts, past, w); } });
+      ro.observe(box);
+    }
+    const notes = overallFeedback(list);
+    if (notes.length) body.append(h('section', {class: 'section', 'aria-labelledby': 'mh-f'},
+      h('div', {class: 'section-head'}, h('h2', {id: 'mh-f'}, 'What to work on'), h('span', {class: 'muted small'}, `From your ${plural(Math.min(list.length, 200), 'paper')}${only === 'all' ? '' : ` in ${groups.find(g => g.id === only)?.name}`}.`)),
+      feedbackList(notes)));
+    body.append(h('section', {class: 'section', 'aria-labelledby': 'mh-a'},
+      h('div', {class: 'section-head'}, h('h2', {id: 'mh-a'}, 'Every paper'), h('span', {class: 'muted small'}, 'Open one for its feedback and every question reviewed.')),
+      histList(list, past)));
+  }
+  view.append(chips, body);
+  draw();
+  return null;
+}
+const tile = (k, v, sub = '') => h('div', {class: 'card mh-tile'}, h('span', {class: 'mh-k'}, k), h('b', {class: 'tnum'}, v), sub ? h('span', {class: 'muted small'}, sub) : null);
+
+/** A line of percentage scores (oldest first) in an SVG drawn at the box's width; hover or focus a point for details. */
+function trendChart(box, pts, past, W) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+  const H = 200, L = 40, R = 14, T = 12, B = 26;
+  const x = i => L + (pts.length === 1 ? 0 : i * (W - L - R) / (pts.length - 1));
+  const y = v => T + (1 - v) * (H - T - B);
+  const svg = el('svg', {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Score trend over ${pts.length} papers, from ${Math.round(100 * pts[0].score / pts[0].max)}% to ${Math.round(100 * pts.at(-1).score / pts.at(-1).max)}%.`});
+  for (const v of [0, 0.5, 1]) {
+    svg.append(el('line', {x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'mh-grid'}));
+    const t = el('text', {x: L - 8, y: y(v) + 4, 'text-anchor': 'end', class: 'mh-ax'}); t.textContent = `${v * 100}%`; svg.append(t);
+  }
+  const fmt = a => new Date(a.at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
+  for (const [i, anchor] of [[0, 'start'], [pts.length - 1, 'end']]) { const t = el('text', {x: x(i), y: H - 6, 'text-anchor': anchor, class: 'mh-ax'}); t.textContent = fmt(pts[i]); svg.append(t); }
+  svg.append(el('polyline', {points: pts.map((a, i) => `${x(i)},${y(a.score / a.max)}`).join(' '), class: 'mh-line'}));
+  const tip = h('div', {class: 'mh-tip', hidden: true});
+  const show = (a, i) => {
+    tip.textContent = `${paperById(a.paperId)?.name ?? a.paperId}${a.short ? ' (short)' : ''} · ${fmt(a)} · ${a.score} / ${a.max} (${Math.round(100 * a.score / a.max)}%)`;
+    tip.hidden = false;
+    const half = tip.offsetWidth / 2;
+    tip.style.left = `${Math.min(Math.max(x(i), half), W - half)}px`; tip.style.top = `${y(a.score / a.max) - 12}px`;
+  };
+  pts.forEach((a, i) => {
+    const g = el('a', {href: `#/mock/result/${past.indexOf(a)}`, 'aria-label': `${paperById(a.paperId)?.name ?? a.paperId}, ${fmt(a)}: ${Math.round(100 * a.score / a.max)}%`});
+    g.append(el('circle', {cx: x(i), cy: y(a.score / a.max), r: 12, class: 'mh-hit'}), el('circle', {cx: x(i), cy: y(a.score / a.max), r: 4, class: 'mh-dot'}));
+    g.addEventListener('pointerenter', () => show(a, i)); g.addEventListener('focus', () => show(a, i));
+    g.addEventListener('pointerleave', () => { tip.hidden = true; }); g.addEventListener('blur', () => { tip.hidden = true; });
+    svg.append(g);
+  });
+  box.replaceChildren(svg, tip);
 }
 
 export const MOCK_LEVELS = COURSES;
@@ -421,16 +623,16 @@ async function printable(view, ctx) {
   const paper = paperById(short ? raw.slice(0, -6) : raw);
   ctx.setTitle('Printable paper', [{label: 'Contest simulator', href: '#/mock'}]);
   if (!paper) { view.append(h('div', {class: 'empty-state'}, h('h1', null, 'No such paper'), h('a', {class: 'btn btn-primary', href: '#/mock'}, 'Contest simulator'))); return null; }
-  const metas = allTopics().filter(m => !paper.tiers || paper.tiers.includes(m.tier));
+  const metas = paper.source ? [] : allTopics().filter(m => !paper.tiers || paper.tiers.includes(m.tier));
   const topics = [];
   for (const meta of metas) { try { topics.push({meta, module: await loadTopic(meta.id)}); } catch { /* skip */ } }
   if (!ctx.isCurrent()) return null;
   const level = ctx.store.get().courseId;
-  let built = buildPaper(paper, topics, {short, level});
+  let built = buildPaper(paper, topics, {short, level, seen: seenKeys()});
   const head = h('header', {class: 'page-head no-print'},
     h('div', null, h('h1', null, `Printable ${paper.name} paper`), h('p', {class: 'lead'}, 'A fresh paper with an answer key on the last page. Print it, or save it as a PDF.')),
     h('div', {class: 'btn-row'},
-      h('button', {type: 'button', class: 'btn btn-secondary', on: {click: () => { built = buildPaper(paper, topics, {short, level}); draw(); }}}, icon('refresh', 18), 'New questions'),
+      h('button', {type: 'button', class: 'btn btn-secondary', on: {click: () => { built = buildPaper(paper, topics, {short, level, seen: seenKeys()}); draw(); }}}, icon('refresh', 18), 'New questions'),
       h('button', {type: 'button', class: 'btn btn-primary', on: {click: () => print()}}, icon('download', 18), 'Print or save as PDF')));
   const sheet = h('div', {class: 'mk-print'});
   view.append(head, sheet);
@@ -447,14 +649,16 @@ async function printable(view, ctx) {
         return h('li', {class: 'mkp-q'},
           h('div', {class: 'mkp-prompt', html: it.html ? it.prompt : rich(it.prompt)}),
           h('span', {class: 'mkp-marks'}, `[${plural(it.marks, 'mark')}]`), figure,
-          paper.style === 'choice'
+          it.style === 'choice'
             ? h('ol', {class: 'mkp-choices'}, it.choices.map((c, k) => h('li', null, h('strong', null, `${LETTERS[k]} `), h('span', {html: choiceHtml(c)}))))
+            : it.style === 'proof' ? h('p', {class: 'mkp-line'}, 'Write a full solution on separate paper.')
             : h('p', {class: 'mkp-line'}, 'Answer: ____________________'));
       })),
-      h('section', {class: 'mkp-key'}, h('h2', null, `Answer key — ${paper.name} practice paper`),
+      h('section', {class: 'mkp-key'}, h('h2', null, `${paper.style === 'proof' ? 'Solutions' : 'Answer key'} — ${paper.name} practice paper`),
         h('ol', null, built.items.map((it, i) => {
+          if (it.style === 'proof') return h('li', null, h('ol', {class: 'solution'}, (it.solution || []).map(x => h('li', {html: x}))));
           const right = correctText(paper, it);
-          return h('li', null, h('span', {html: paper.style === 'choice' ? `<strong>${right.letter}</strong> ${choiceHtml(it.choices[it.correct])}` : (right.tex ? texHtml(right.tex) : rich(right.text))}),
+          return h('li', null, h('span', {html: it.style === 'choice' ? `<strong>${right.letter}</strong> ${choiceHtml(it.choices[it.correct])}` : (right.tex ? texHtml(right.tex) : rich(right.text))}),
             h('span', {class: 'mkp-topic'}, ` — ${it.topicTitle}`));
         }))));
   }

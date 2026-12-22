@@ -1,5 +1,10 @@
 // Contest simulator: timed mock papers in the style of real competitions, built from the topic question
-// pools (static questions and seeded generators), with each contest's own scoring. Pure module (no DOM).
+// pools (static questions and seeded generators) and the hand-written problem bank, with each contest's own
+// scoring. Pure module (no DOM) apart from the localStorage helpers at the end.
+//
+// Every paper is new: generated questions get fresh numbers, and questions you have already met in a mock
+// (kept in SEEN_KEY) are only used again once the unseen ones run out. Olympiad papers (style 'proof') are
+// written out on paper and marked by the student against the full solution.
 //
 //   PAPERS                      paper definitions (questions, minutes, answer style, scoring, difficulty ramp)
 //   buildPaper(paper, topics, {seed, short})  → {paperId, seed, short, started, minutes, items:[…]}
@@ -14,8 +19,21 @@ import {PROBLEMS} from '../data/problems.js';
 
 export const MOCK_KEY = 'vertex.v2.mocks';
 export const DRAFT_KEY = 'vertex.v2.mock-draft';
+export const SEEN_KEY = 'vertex.v2.mock-seen';
 
 const ukmtMarks = (i, n) => (i < Math.round(n * 0.6) ? 5 : 6);
+const thirds = (i, n, a, b, c) => (i < Math.round(n / 3) ? a : i < Math.round(2 * n / 3) ? b : c);
+/** Kangaroo: three sections worth 3, 4 and 5 points. */
+const kangarooMarks = (i, n) => thirds(i, n, 3, 4, 5);
+/** Australian AMC: how many of the last questions take an integer answer (5 of 30). */
+export const ausIntegers = n => (n >= 30 ? 5 : Math.max(1, Math.round(n / 6)));
+/** Australian AMC marks: choice questions 3, 4 then 5 (10, 10 and 5 of 25); integer questions 6 to 10. */
+const ausMarks = (i, n) => {
+  const ni = ausIntegers(n), nc = n - ni;
+  if (i < nc) return i < Math.round(nc * 0.4) ? 3 : i < Math.round(nc * 0.8) ? 4 : 5;
+  return ni === 1 ? 8 : Math.round(6 + 4 * (i - nc) / (ni - 1));
+};
+const PROOF_TRACKS = ['British Mathematical Olympiad', 'IMO Prep', 'USAJMO / USAMO Prep', 'Euclid'];
 
 /**
  * Papers. `ramp` is the item difficulty (the level test's b scale: Junior topics ≈ −1, Olympiad ≈ 2.3)
@@ -43,6 +61,45 @@ export const PAPERS = [
   {id: 'aime', name: 'AIME', contest: 'aime', level: 'senior', questions: 15, minutes: 180, style: 'integer',
     tiers: ['contest', 'advanced', 'olympiad'], ramp: [0.6, 2.9],
     scoring: {correct: 1, blank: 0, wrong: 0}, rules: '15 questions in 3 hours. Every answer is an integer from 0 to 999. 1 point each.'},
+  {id: 'usajmo', name: 'USAJMO (one day)', contest: 'usamo', level: 'olympiad', questions: 3, minutes: 270, style: 'proof', source: 'proof',
+    plan: ['Warm-up', 'Intermediate', 'Challenge'], tracks: ['USAJMO / USAMO Prep', 'IMO Prep'],
+    scoring: {correct: 7, blank: 0, wrong: 0}, rules: 'One day of the USA Junior Mathematical Olympiad: 3 problems in 4½ hours, full written proofs, 7 points each.'},
+  {id: 'usamo', name: 'USAMO (one day)', contest: 'usamo', level: 'olympiad', questions: 3, minutes: 270, style: 'proof', source: 'proof',
+    plan: ['Intermediate', 'Challenge', 'Challenge'], tracks: ['USAJMO / USAMO Prep', 'IMO Prep'],
+    scoring: {correct: 7, blank: 0, wrong: 0}, rules: 'One day of the USA Mathematical Olympiad: 3 problems in 4½ hours, full written proofs, 7 points each.'},
+  {id: 'bmo1', name: 'BMO Round 1', contest: 'ukmt', level: 'olympiad', questions: 6, minutes: 210, style: 'proof', source: 'proof',
+    plan: ['Warm-up', 'Warm-up', 'Intermediate', 'Intermediate', 'Challenge', 'Challenge'], tracks: ['British Mathematical Olympiad', 'Euclid', 'IMO Prep'],
+    scoring: {correct: 10, blank: 0, wrong: 0}, rules: 'British Mathematical Olympiad Round 1 style: 6 problems in 3½ hours, full written solutions, 10 marks each.'},
+  {id: 'bmo2', name: 'BMO Round 2', contest: 'ukmt', level: 'olympiad', questions: 4, minutes: 210, style: 'proof', source: 'proof',
+    plan: ['Intermediate', 'Intermediate', 'Challenge', 'Challenge'], tracks: ['British Mathematical Olympiad', 'IMO Prep'],
+    scoring: {correct: 10, blank: 0, wrong: 0}, rules: 'British Mathematical Olympiad Round 2 style: 4 problems in 3½ hours, full written proofs, 10 marks each.'},
+  {id: 'imo', name: 'IMO (one day)', contest: 'imo', level: 'olympiad', questions: 3, minutes: 270, style: 'proof', source: 'proof',
+    plan: ['Intermediate', 'Challenge', 'Challenge'], tracks: ['IMO Prep', 'USAJMO / USAMO Prep'],
+    scoring: {correct: 7, blank: 0, wrong: 0}, rules: 'One day of the International Mathematical Olympiad: 3 problems in 4½ hours, full written proofs, 7 points each.'},
+  {id: 'kangaroo-56', name: 'Kangaroo · Grades 5–6', contest: 'kangaroo', family: 'kangaroo', level: 'junior', questions: 30, minutes: 75, style: 'choice', choices: 5,
+    tiers: ['foundation', 'contest'], ramp: [-2, 0.3], marks: kangarooMarks, mix: {tracks: ['Math Kangaroo'], share: 0.2},
+    scoring: {blank: 0, wrong: 0}, rules: 'Math Kangaroo style: 30 multiple-choice questions in 75 minutes, in three sections worth 3, 4 and 5 points.'},
+  {id: 'kangaroo-78', name: 'Kangaroo · Grades 7–8', contest: 'kangaroo', family: 'kangaroo', level: 'junior', questions: 30, minutes: 75, style: 'choice', choices: 5,
+    tiers: ['foundation', 'contest'], ramp: [-1.7, 0.7], marks: kangarooMarks, mix: {tracks: ['Math Kangaroo'], share: 0.2},
+    scoring: {blank: 0, wrong: 0}, rules: 'Math Kangaroo style: 30 multiple-choice questions in 75 minutes, in three sections worth 3, 4 and 5 points.'},
+  {id: 'kangaroo-910', name: 'Kangaroo · Grades 9–10', contest: 'kangaroo', family: 'kangaroo', level: 'intermediate', questions: 30, minutes: 75, style: 'choice', choices: 5,
+    tiers: ['foundation', 'contest', 'advanced'], ramp: [-1.2, 1.3], marks: kangarooMarks, mix: {tracks: ['Math Kangaroo'], share: 0.2},
+    scoring: {blank: 0, wrong: 0}, rules: 'Math Kangaroo style: 30 multiple-choice questions in 75 minutes, in three sections worth 3, 4 and 5 points.'},
+  {id: 'kangaroo-1112', name: 'Kangaroo · Grades 11–12', contest: 'kangaroo', family: 'kangaroo', level: 'senior', questions: 30, minutes: 75, style: 'choice', choices: 5,
+    tiers: ['contest', 'advanced', 'olympiad'], ramp: [-0.6, 2], marks: kangarooMarks, mix: {tracks: ['Math Kangaroo'], share: 0.2},
+    scoring: {blank: 0, wrong: 0}, rules: 'Math Kangaroo style: 30 multiple-choice questions in 75 minutes, in three sections worth 3, 4 and 5 points.'},
+  {id: 'aus-junior', name: 'Australian AMC · Junior', contest: 'australian', family: 'australian', level: 'junior', questions: 30, minutes: 75, style: 'mixed', choices: 5,
+    tiers: ['foundation', 'contest'], ramp: [-1.8, 0.9], marks: ausMarks, mix: {tracks: ['Australian AMC'], share: 0.2},
+    scoring: {blank: 0, wrong: 0}, rules: 'Australian Mathematics Competition style, Junior division (Years 7–8): 25 multiple-choice questions, then 5 with integer answers from 0 to 999, in 75 minutes.'},
+  {id: 'aus-intermediate', name: 'Australian AMC · Intermediate', contest: 'australian', family: 'australian', level: 'intermediate', questions: 30, minutes: 75, style: 'mixed', choices: 5,
+    tiers: ['foundation', 'contest', 'advanced'], ramp: [-1.2, 1.5], marks: ausMarks, mix: {tracks: ['Australian AMC'], share: 0.2},
+    scoring: {blank: 0, wrong: 0}, rules: 'Australian Mathematics Competition style, Intermediate division (Years 9–10): 25 multiple-choice questions, then 5 with integer answers from 0 to 999, in 75 minutes.'},
+  {id: 'aus-senior', name: 'Australian AMC · Senior', contest: 'australian', family: 'australian', level: 'senior', questions: 30, minutes: 75, style: 'mixed', choices: 5,
+    tiers: ['contest', 'advanced', 'olympiad'], ramp: [-0.5, 2.3], marks: ausMarks, mix: {tracks: ['Australian AMC'], share: 0.2},
+    scoring: {blank: 0, wrong: 0}, rules: 'Australian Mathematics Competition style, Senior division (Years 11–12): 25 multiple-choice questions, then 5 with integer answers from 0 to 999, in 75 minutes.'},
+  {id: 'euclid', name: 'Euclid', contest: 'euclid', family: 'euclid', level: 'senior', questions: 10, minutes: 150, style: 'typed',
+    tiers: ['contest', 'advanced', 'olympiad'], ramp: [-0.3, 2.4], mix: {tracks: ['Euclid'], share: 0.6},
+    scoring: {correct: 10, blank: 0, wrong: 0}, rules: 'Waterloo Euclid style: 10 questions in 2½ hours, 10 marks each. Here each is marked on its final answer.'},
   {id: 'bank-junior', name: 'Hand-written Junior paper', contest: null, level: 'junior', questions: 15, minutes: 45, style: 'choice', choices: 5, source: 'bank',
     tracks: ['AMC 8', 'UKMT Junior', 'Math Kangaroo'],
     scoring: {correct: 1, blank: 0, wrong: 0}, rules: 'Hand-written AMC 8, UKMT Junior and Kangaroo-style problems from the problem bank, easiest first.'},
@@ -70,12 +127,17 @@ export const paperById = id => PAPERS.find(p => p.id === id) ?? null;
 /** The short version of a paper: 10 questions (AIME 5), time scaled, same ramp and scoring. */
 export function paperShape(paper, short) {
   if (!short || paper.id === 'sprint' || paper.daily) return {n: paper.questions, minutes: paper.minutes};
+  if (paper.style === 'proof') { const n = Math.max(1, Math.round(paper.questions / 3)); return {n, minutes: Math.max(45, Math.round(paper.minutes * n / paper.questions))}; }
   const n = paper.style === 'integer' ? 5 : 10;
   return {n, minutes: Math.max(10, Math.round(paper.minutes * n / paper.questions))};
 }
 
 /** The scoring rules in words, for a paper of n questions. */
 export function scoringText(paper, n) {
+  if (paper.style === 'proof') return `Write full solutions on paper. ${paper.scoring.correct} marks a problem: when you finish, you see a full solution and mark your own work.`;
+  if (paper.family === 'kangaroo') { const a = Math.round(n / 3), b = Math.round(2 * n / 3); return `Questions 1–${a} score 3 points, ${a + 1}–${b} score 4 and ${b + 1}–${n} score 5. No penalty for a wrong answer here (some countries take off a quarter of the points).`; }
+  if (paper.family === 'australian') { const nc = n - ausIntegers(n); return `Questions 1–${nc} are multiple choice (3, 4, then 5 marks); ${nc + 1}–${n} need an integer from 0 to 999 (6 to 10 marks). No penalty for a wrong answer.`; }
+  if (paper.family === 'euclid') return `${paper.scoring.correct} marks a question, for the final answer. Exact forms such as fractions and surds are accepted.`;
   if (paper.marks) { const k = Math.round(n * 0.6); return `Questions 1–${k} score 5 marks and ${k + 1}–${n} score 6. No penalty for a wrong answer.`; }
   if (paper.scoring.blank) return `${paper.scoring.correct} points for a correct answer, ${paper.scoring.blank} for a blank, 0 for a wrong answer, so guessing is a choice.`;
   if (paper.style === 'integer') return 'Every answer is an integer from 0 to 999. 1 point each.';
@@ -88,12 +150,24 @@ export const marksFor = (paper, i, n) => (paper.marks ? paper.marks(i, n) : pape
 const isAimeAnswer = a => a?.type === 'number' && Number.isInteger(a.value) && a.value >= 0 && a.value <= 999 && !a.unit && !a.form;
 const isNumeric = a => a?.type === 'number' && Number.isFinite(a.value);
 
-/** Whether a pool entry suits a paper's answer style (checked on a sample instance). */
-function suits(paper, q) {
+/** The answer style of question i of n: a paper's own style, or (Australian AMC) choice then integer. */
+export function itemStyle(paper, i, n) {
+  if (paper.style !== 'mixed') return paper.style;
+  return i >= n - ausIntegers(n) ? 'integer' : 'choice';
+}
+/** Whether a question instance suits an answer style. */
+function suits(style, q) {
   if (!q?.answer) return false;
-  if (paper.style === 'integer') return isAimeAnswer(q.answer);
-  if (paper.style === 'choice') return (q.answer.type === 'mcq' && q.answer.choices?.length >= 4) || isNumeric(q.answer);
+  if (style === 'integer') return isAimeAnswer(q.answer);
+  if (style === 'choice') return (q.answer.type === 'mcq' && q.answer.choices?.length >= 4) || isNumeric(q.answer);
   return q.answer.type !== 'text';
+}
+/** Whether a hand-written bank problem suits an answer style. */
+function bankSuits(style, p) {
+  if (style === 'choice') return p.format === 'choice' && p.choices?.length === 5;
+  if (style === 'integer') return p.format === 'integer' && Number.isInteger(p.answer) && p.answer >= 0 && p.answer <= 999;
+  if (style === 'typed') return p.format === 'integer' || p.format === 'exact';
+  return p.format === 'proof';
 }
 
 // ---------------------------------------------------------------- distractors
@@ -156,12 +230,15 @@ function itemChoices(q, r) {
 
 /**
  * Build a paper from loaded topic modules (`topics`: array of {meta, module}).
- * Picks one item per position, aiming at the ramp's difficulty, spreading units and topics.
+ * Picks one item per position, aiming at the ramp's difficulty, spreading units and topics, and avoiding
+ * questions in `seen` (keys met in earlier mocks) while unseen ones remain. Papers with `mix` swap some
+ * positions for hand-written bank problems of their contest, placed by difficulty.
  */
-export function buildPaper(paper, topics, {seed = Date.now() >>> 0, short = false, level = null} = {}) {
+export function buildPaper(paper, topics, {seed = Date.now() >>> 0, short = false, level = null, seen = null} = {}) {
   const r = new R(`mock|${paper.id}|${seed}`);
   const {n, minutes} = paperShape(paper, short);
-  if (paper.source === 'bank') return buildBankPaper(paper, r, {n, minutes, seed, short});
+  if (paper.source === 'bank') return buildBankPaper(paper, r, {n, minutes, seed, short, seen});
+  if (paper.source === 'proof') return buildProofPaper(paper, r, {n, minutes, seed, short, seen});
   let ramp = paper.ramp;
   if ((paper.id === 'sprint' || paper.daily) && level) ramp = {junior: [-1.8, 0.2], intermediate: [-1, 1.2], senior: [0, 2.2], olympiad: [0.8, 2.9]}[level] ?? ramp;
   const pool = [];
@@ -170,90 +247,151 @@ export function buildPaper(paper, topics, {seed = Date.now() >>> 0, short = fals
     for (const e of questionPool(module)) {
       let sample;
       try { sample = e.make(e.kind === 'gen' ? 1 : 0); } catch { continue; }
-      if (!suits(paper, sample)) continue;
-      pool.push({...e, topic: meta.id, unit: meta.unit, title: meta.title, b: itemB(meta.tier, e.level)});
+      const styles = new Set(['choice', 'integer', 'typed'].filter(st => suits(st, sample)));
+      if (![...new Set([itemStyle(paper, 0, n), itemStyle(paper, n - 1, n)])].some(st => styles.has(st))) continue;
+      pool.push({...e, styles, topic: meta.id, unit: meta.unit, title: meta.title, b: itemB(meta.tier, e.level)});
     }
   }
   if (!pool.length) return null;
   const used = new Set(), perTopic = new Map(), perUnit = new Map();
   const maxPerTopic = Math.max(2, Math.ceil(n / 9));
+  const stale = e => (seen?.has(e.key) ? (e.kind === 'gen' ? 0.5 : 3) : 0);
   const items = [];
   for (let i = 0; i < n; i++) {
+    const style = itemStyle(paper, i, n);
     const target = ramp[0] + (ramp[1] - ramp[0]) * (n === 1 ? 0 : i / (n - 1));
-    const scored = pool.filter(e => !used.has(e.key) && (perTopic.get(e.topic) || 0) < maxPerTopic)
-      .map(e => ({e, d: Math.abs(e.b - target) + 0.35 * (perUnit.get(e.unit) || 0) + 0.25 * (perTopic.get(e.topic) || 0) + r.next() * 0.6}))
-      .sort((a, b) => a.d - b.d);
-    const pick = scored[0]?.e ?? pool[r.int(0, pool.length - 1)];
+    const fits = pool.filter(e => e.styles.has(style));
+    const scored = fits.filter(e => !used.has(e.key) && (perTopic.get(e.topic) || 0) < maxPerTopic)
+      .map(e => ({e, d: Math.abs(e.b - target) + 0.35 * (perUnit.get(e.unit) || 0) + 0.25 * (perTopic.get(e.topic) || 0) + stale(e) + r.next() * 0.6}))
+      .sort((x, y) => x.d - y.d);
+    const pick = scored[0]?.e ?? (fits.length ? fits[r.int(0, fits.length - 1)] : null);
+    if (!pick) break;
     used.add(pick.key);
     perTopic.set(pick.topic, (perTopic.get(pick.topic) || 0) + 1);
     perUnit.set(pick.unit, (perUnit.get(pick.unit) || 0) + 1);
     let q = null;
     for (let tries = 0; tries < 6 && !q; tries++) {
       const s = pick.kind === 'gen' ? r.int(1, 2 ** 31 - 2) : 0;
-      try { const inst = pick.make(s); if (suits(paper, inst)) q = {...inst, seed: s}; } catch { /* try another seed */ }
+      try { const inst = pick.make(s); if (suits(style, inst)) q = {...inst, seed: s}; } catch { /* try another seed */ }
     }
     if (!q) { i--; used.add(pick.key); if (used.size >= pool.length) break; continue; }
-    const item = {key: q.key, kind: pick.kind, id: pick.id, seed: q.seed, topic: pick.topic, unit: pick.unit, topicTitle: pick.title,
+    const item = {key: q.key, poolKey: pick.key, kind: pick.kind, id: pick.id, seed: q.seed, style, topic: pick.topic, unit: pick.unit, topicTitle: pick.title,
       level: q.level, b: pick.b, prompt: q.prompt, figure: q.figure ?? null, answer: q.answer, solution: q.solution ?? [], hint: q.hint ?? '',
       marks: marksFor(paper, i, n)};
-    if (paper.style === 'choice') Object.assign(item, itemChoices(q, r));
+    if (style === 'choice') Object.assign(item, itemChoices(q, r));
     items.push(item);
   }
+  if (paper.mix) mixInBank(paper, items, r, seen);
   return {paperId: paper.id, seed, short, started: Date.now(), minutes, items};
 }
 
 const LEVEL_ORDER = ['Warm-up', 'Intermediate', 'Challenge'];
-/** A paper of hand-written problems from the bank: choice problems (or AIME integers), easiest first. */
-function buildBankPaper(paper, r, {n, minutes, seed, short}) {
-  const ok = p => paper.style === 'integer' ? p.format === 'integer' && p.answer >= 0 && p.answer <= 999
-    : paper.style === 'typed' ? p.format === 'integer' || p.format === 'exact'
-    : p.format === 'choice' && p.choices?.length === 5;
-  const pool = PROBLEMS.filter(p => (!paper.tracks || paper.tracks.includes(p.track)) && ok(p));
-  const picked = r.shuffle([...pool]).slice(0, n).sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
-  const items = picked.map((p, i) => ({
-    key: `bank|${p.id}`, kind: 'bank', id: p.id, seed: 0, topic: p.topicId, unit: {number: 'number', algebra: 'algebra', combinatorics: 'combinatorics', geometry: 'geometry'}[p.topic] ?? 'proof',
+const BANK_UNIT = {number: 'number', algebra: 'algebra', combinatorics: 'combinatorics', geometry: 'geometry'};
+/** A paper item from a hand-written bank problem. */
+function bankItem(p, style, marks) {
+  return {key: `bank|${p.id}`, poolKey: `bank|${p.id}`, kind: 'bank', id: p.id, seed: 0, style, topic: p.topicId ?? null, unit: BANK_UNIT[p.topic] ?? 'proof',
     topicTitle: p.track, level: LEVEL_ORDER.indexOf(p.level) + 1, b: 0, html: true, prompt: p.prompt, figure: p.figure ?? null,
-    answer: p.format === 'exact' ? p.answer : p.format === 'integer' ? {type: 'number', value: p.answer} : null, solution: p.solution, hint: p.hints?.[0] ?? '',
-    marks: marksFor(paper, i, n),
-    ...(paper.style === 'choice' ? {choices: p.choices.map(c => ({html: c})), correct: p.answer} : {})
-  }));
+    answer: p.format === 'exact' ? p.answer : p.format === 'integer' ? {type: 'number', value: p.answer} : null,
+    solution: p.solution ?? [], hint: p.hints?.[0] ?? '', marks,
+    ...(style === 'proof' ? {hints: p.hints ?? [], self: null} : {}),
+    ...(style === 'choice' ? {choices: p.choices.map(c => ({html: c})), correct: p.answer} : {})};
+}
+/** Bank problems, shuffled, the ones not met in a mock before first. */
+const freshFirst = (list, r, seen) => r.shuffle([...list]).sort((x, y) => (seen?.has(`bank|${x.id}`) ? 1 : 0) - (seen?.has(`bank|${y.id}`) ? 1 : 0));
+
+/** Swap a share of a generated paper's items for hand-written problems of its contest, placed by level. */
+function mixInBank(paper, items, r, seen) {
+  const n = items.length, want = Math.round(n * paper.mix.share);
+  const band = {'Warm-up': [0, 0.45], Intermediate: [0.3, 0.8], Challenge: [0.6, 1]};
+  const taken = new Set();
+  for (const p of freshFirst(PROBLEMS.filter(x => paper.mix.tracks.includes(x.track)), r, seen)) {
+    if (taken.size >= want) break;
+    const [lo, hi] = band[p.level] ?? [0, 1];
+    const slots = items.map((_, i) => i).filter(i => !taken.has(i) && i >= Math.floor(lo * (n - 1)) && i <= Math.ceil(hi * (n - 1)) && bankSuits(items[i].style, p));
+    if (!slots.length) continue;
+    const i = slots[r.int(0, slots.length - 1)];
+    items[i] = bankItem(p, items[i].style, items[i].marks);
+    taken.add(i);
+  }
+}
+
+/** A paper of hand-written problems from the bank: choice problems (or AIME integers), easiest first. */
+function buildBankPaper(paper, r, {n, minutes, seed, short, seen}) {
+  const pool = PROBLEMS.filter(p => (!paper.tracks || paper.tracks.includes(p.track)) && bankSuits(paper.style, p) && (paper.style !== 'choice' || p.format === 'choice'));
+  const picked = freshFirst(pool, r, seen).slice(0, n).sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
+  const items = picked.map((p, i) => bankItem(p, paper.style, marksFor(paper, i, n)));
+  return {paperId: paper.id, seed, short, started: Date.now(), minutes, items};
+}
+
+/** An olympiad paper: written proofs from the bank, one per position of the paper's difficulty plan. */
+function buildProofPaper(paper, r, {n, minutes, seed, short, seen}) {
+  const plan = paper.plan, m = plan.length;
+  const at = n === 1 ? [Math.floor((m - 1) / 2)] : Array.from({length: n}, (_, i) => Math.round(i * (m - 1) / (n - 1)));
+  const pool = PROBLEMS.filter(p => p.format === 'proof' && PROOF_TRACKS.includes(p.track));
+  const used = new Set(), items = [];
+  for (const [i, k] of at.entries()) {
+    const want = LEVEL_ORDER.indexOf(plan[k]);
+    const best = pool.filter(p => !used.has(p.id))
+      .map(p => ({p, d: 2 * Math.abs(LEVEL_ORDER.indexOf(p.level) - want) + (seen?.has(`bank|${p.id}`) ? 3 : 0) + (paper.tracks.includes(p.track) ? 0 : 0.8) + r.next()}))
+      .sort((x, y) => x.d - y.d)[0];
+    if (!best) break;
+    used.add(best.p.id);
+    items.push(bankItem(best.p, 'proof', marksFor(paper, i, n)));
+  }
   return {paperId: paper.id, seed, short, started: Date.now(), minutes, items};
 }
 
 // ---------------------------------------------------------------- scoring
 
-/** Is a response right? Choice papers: the chosen index; typed: check.js. Blank → null. */
+/** Is a response right? Choice: the chosen index; typed: check.js; proof: the student's own mark. Blank → null. */
 export function isRight(paper, item, ans) {
+  const style = item.style || paper.style;
+  if (style === 'proof') return item.self == null ? null : item.self >= Math.ceil(item.marks * 0.7);
   if (ans === null || ans === undefined || ans === '') return null;
-  if (paper.style === 'choice') return Number(ans) === item.correct;
-  if (paper.style === 'integer' && !/^\s*\d{1,3}\s*$/.test(String(ans))) return false;
+  if (style === 'choice') return Number(ans) === item.correct;
+  if (style === 'integer' && !/^\s*\d{1,3}\s*$/.test(String(ans))) return false;
   return !!check(item.answer, String(ans)).correct;
 }
 
 export function scoreAttempt(paper, items, answers) {
-  let score = 0, max = 0, correct = 0, wrong = 0, blank = 0;
+  let score = 0, max = 0, correct = 0, wrong = 0, blank = 0, toMark = 0;
   const byUnit = {};
   const perItem = items.map((it, i) => {
+    const proof = (it.style || paper.style) === 'proof';
     const ok = isRight(paper, it, answers[i]);
     const marks = it.marks;
     max += marks;
     let got = 0;
-    if (ok === null) { blank++; got = paper.scoring.blank ?? 0; } else if (ok) { correct++; got = marks; } else { wrong++; got = paper.scoring.wrong ?? 0; }
+    if (proof) { if (it.self == null) toMark++; else { got = it.self; if (ok) correct++; else wrong++; } }
+    else if (ok === null) { blank++; got = paper.scoring.blank ?? 0; } else if (ok) { correct++; got = marks; } else { wrong++; got = paper.scoring.wrong ?? 0; }
     score += got;
-    const u = (byUnit[it.unit] ??= {n: 0, correct: 0});
-    u.n++; if (ok) u.correct++;
+    if (!proof || it.self != null) { const u = (byUnit[it.unit] ??= {n: 0, correct: 0}); u.n++; if (ok) u.correct++; }
     return {ok, got};
   });
-  return {score: Math.round(score * 10) / 10, max, correct, wrong, blank, perItem, byUnit};
+  return {score: Math.round(score * 10) / 10, max, correct, wrong, blank, toMark, perItem, byUnit};
 }
 
 /** Text of the correct answer for review. */
 export function correctText(paper, item) {
-  if (paper.style === 'choice') {
+  const style = item.style || paper.style;
+  if (style === 'proof') return {text: null, tex: null};
+  if (style === 'choice') {
     const c = item.choices[item.correct];
     return {letter: 'ABCDE'[item.correct], text: c.text ?? null, tex: c.tex ?? null, rich: c.rich ?? null};
   }
   return {text: answerText(item.answer), tex: answerTex(item.answer)};
+}
+
+/** Accuracy by thirds of the paper and the topics missed: kept with each attempt for feedback. */
+export function attemptStats(items) {
+  const n = items.length, thirds = [[0, 0], [0, 0], [0, 0]], miss = {};
+  items.forEach((it, i) => {
+    if (it.ok === null) return;
+    const t = thirds[Math.min(2, Math.floor(3 * i / Math.max(1, n)))];
+    t[1]++; if (it.ok) t[0]++;
+    else if (it.topic) miss[it.topic] = (miss[it.topic] || 0) + 1;
+  });
+  return {thirds, miss};
 }
 
 // ---------------------------------------------------------------- storage
@@ -261,16 +399,37 @@ export function correctText(paper, item) {
 const readJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) ?? 'null'); return v ?? d; } catch { return d; } };
 const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 
-/** Finished attempts, newest first (kept: 40). */
+/** How many finished attempts are kept (newest first), and how many keep every question for review. */
+export const KEEP = 200, FULL = 30;
+/** Finished attempts, newest first. */
 export const history = () => { const h = readJSON(MOCK_KEY, []); return Array.isArray(h) ? h : []; };
-export function saveResult(result) {
-  const h = [result, ...history()].slice(0, 40);
-  writeJSON(MOCK_KEY, h);
-  return h;
+const withStats = a => (a.items ? {...a, stats: attemptStats(a.items)} : a);
+/** Older attempts keep their score, units and stats, but not the questions (they take most of the space). */
+const compact = a => { const {items, ...rest} = a; return rest; };
+function store(h) {
+  const list = h.slice(0, KEEP).map((a, i) => (i < FULL ? a : compact(a)));
+  if (!writeJSON(MOCK_KEY, list)) writeJSON(MOCK_KEY, list.map((a, i) => (i < 8 ? a : compact(a))));
+  return list;
 }
+export function saveResult(result) { return store([withStats(result), ...history()]); }
+/** Replace attempt i (self-marking an olympiad paper changes its score). */
+export function updateResult(i, a) { const h = history(); if (!h[i]) return h; h[i] = withStats(a); return store(h); }
 export const readDraft = () => { const d = readJSON(DRAFT_KEY, null); return d && Array.isArray(d.items) && paperById(d.paperId) ? d : null; };
 export const writeDraft = d => writeJSON(DRAFT_KEY, d);
 export const clearDraft = () => { try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ } };
+
+/** Keys of questions met in a mock in the last `days` days. */
+export function seenKeys(days = 180) {
+  const m = readJSON(SEEN_KEY, {}), cut = Date.now() - days * 864e5;
+  return new Set(Object.keys(m && typeof m === 'object' ? m : {}).filter(k => m[k] >= cut));
+}
+/** Remember the questions of a paper just built, so the next papers use others. */
+export function markSeen(keys) {
+  const m = readJSON(SEEN_KEY, {}), t = Date.now();
+  const all = m && typeof m === 'object' && !Array.isArray(m) ? m : {};
+  for (const k of keys) if (k) all[k] = t;
+  writeJSON(SEEN_KEY, Object.fromEntries(Object.entries(all).sort((x, y) => y[1] - x[1]).slice(0, 3000)));
+}
 
 /** The local date (YYYY-MM-DD) of a timestamp. */
 export const dayOf = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
