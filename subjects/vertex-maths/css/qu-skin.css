@@ -536,6 +536,7 @@ button.chip { cursor: pointer; }
 .mk-img { display: block; max-width: min(100%, 360px); height: auto; margin: 14px 0 18px; }
 .ans .mk-img { max-width: min(100%, 300px); margin: 8px 0 12px; }
 .mk-cimg { display: block; max-width: 140px; height: auto; }
+.mk-cimg.is-wide { max-width: 100%; }
 .mk-credit { margin: 14px 0 0; }
 .mk-credit a, .mk-realstart a.btn-ghost { text-decoration: underline; text-underline-offset: 2px; }
 .mk-years { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }

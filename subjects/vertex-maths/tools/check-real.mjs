@@ -22,11 +22,15 @@ const err = (id, msg) => { bad++; console.log(`✗ ${id}: ${msg}`); };
 
 function tex(id, where, s) {
   if (typeof s !== 'string') return;
-  const parts = s.split(/(?<!\\)\$/);
+  // Display maths $$…$$ first, then inline $…$ in what is left.
+  const pieces = [];
+  const rest = s.replace(/(?<!\\)\$\$([\s\S]*?)(?<!\\)\$\$/g, (m, x) => { pieces.push([x, true]); return ' '; });
+  const parts = rest.split(/(?<!\\)\$/);
   if (parts.length % 2 === 0) return err(id, `${where}: odd number of $`);
-  for (let i = 1; i < parts.length; i += 2) {
-    try { katex.renderToString(parts[i], {throwOnError: true, macros: {...(TEX_MACROS || {})}}); }
-    catch (e) { err(id, `${where}: TeX "${parts[i]}" — ${e.message.split('\n')[0]}`); }
+  for (let i = 1; i < parts.length; i += 2) pieces.push([parts[i], false]);
+  for (const [x, displayMode] of pieces) {
+    try { katex.renderToString(x, {throwOnError: true, displayMode, macros: {...(TEX_MACROS || {})}}); }
+    catch (e) { err(id, `${where}: TeX "${x}" — ${e.message.split('\n')[0]}`); }
   }
 }
 

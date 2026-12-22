@@ -44,12 +44,16 @@ export default [
   start-on-25 rule: `correct: [5 ×15, 6 ×10]`, `wrong: [0 ×15, -1 ×5, -2 ×5]`). `start` is the marks everyone
   starts with (0 if none). Proof papers: `correct` is the marks per problem.
 - `paper`, `solutions`: links to the organiser's PDFs.
+- `permission`: leave out when the organiser allowed the paper on Vertex (UKMT). `false` drops "used with permission"
+  from the credit line (the IMO papers).
+- `first`: the number the paper gives its first question, when not 1 (IMO Day 2 is Problems 4–6: `first: 4`).
 
 Each question
 - `q`: the question exactly as printed, word for word. Maths in `$…$` (KaTeX), `\n` between paragraphs. Write
   `\\` for a TeX backslash inside the JS string. Keep the paper's spelling, names and units.
 - `img`: the diagram's file name (no `.png`), shown under the question, when there is one.
-- `c`: choice papers: the five options A–E, each a string (`$…$` for maths) or `{img: 'q24a'}` for a picture.
+- `c`: choice papers: the five options A–E, each a string (`$…$` for maths) or `{img: 'q24a'}` for a picture
+  (`{img: 'q13a', wide: true}` for a long strip, shown the full width of the answer).
 - `a`: choice papers: the index of the right option (A = 0 … E = 4); integer papers: the number. Always from the
   official solutions or answer key, never worked out alone.
 - `t`: the Vertex topic it practises most (an id from `js/catalog.js`, e.g. `ge-areas`), for feedback.

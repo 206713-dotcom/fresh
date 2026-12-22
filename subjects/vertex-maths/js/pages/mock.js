@@ -29,13 +29,15 @@ const fmtClock = ms => {
   const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
   return (hh ? `${hh}:${String(mm).padStart(2, '0')}` : String(mm)) + ':' + String(ss).padStart(2, '0');
 };
-const choiceHtml = c => (c.img ? `<img class="mk-cimg" src="${c.img}" alt="a picture option">` : c.html != null ? c.html : c.tex ? texHtml(`\\displaystyle ${c.tex}`) : rich(c.rich ?? c.text ?? ''));
+const choiceHtml = c => (c.img ? `<img class="mk-cimg${c.wide ? ' is-wide' : ''}" src="${c.img}" alt="a picture option">` : c.html != null ? c.html : c.tex ? texHtml(`\\displaystyle ${c.tex}`) : rich(c.rich ?? c.text ?? ''));
 /** A question's text: HTML as written, or rich text (with $TeX$), a paragraph per line. */
 const promptHtml = it => (it.html ? it.prompt : String(it.prompt ?? '').split('\n').map(p => `<p class="mk-p">${rich(p)}</p>`).join(''));
 /** A real paper's diagram (cut from the official paper). */
-const pic = (it, i) => (it.img ? h('img', {class: 'mk-img', src: it.img, alt: `Diagram for question ${i + 1}`, loading: 'lazy'}) : null);
+/** A question's number as printed (IMO Day 2 runs 4–6). */
+const qn = (it, i) => it?.num ?? i + 1;
+const pic = (it, i) => (it.img ? h('img', {class: 'mk-img', src: it.img, alt: `Diagram for question ${qn(it, i)}`, loading: 'lazy'}) : null);
 /** The credit a real paper carries wherever its questions are shown. */
-const credit = p => (p?.real ? h('p', {class: 'muted small mk-credit'}, `Questions © ${p.real.org}, used with permission. `,
+const credit = p => (p?.real ? h('p', {class: 'muted small mk-credit'}, `Questions © ${p.real.org}${p.real.permission === false ? '' : ', used with permission'}. `,
   h('a', {href: p.real.paper, target: '_blank', rel: 'noopener'}, 'The original paper'), p.real.solutions ? [' · ', h('a', {href: p.real.solutions, target: '_blank', rel: 'noopener'}, 'official solutions')] : null, '.') : null);
 
 export async function render(view, ctx) {
@@ -122,7 +124,7 @@ function landing(view, ctx) {
     realBox,
     grid,
     strategySection(),
-    h('p', {class: 'muted small mk-note'}, icon('info', 14), ' Competition papers imitate each contest’s format and scoring with original practice questions. Real past papers are the official papers, used with permission; for every year, see ',
+    h('p', {class: 'muted small mk-note'}, icon('info', 14), ' Competition papers imitate each contest’s format and scoring with original practice questions. Real past papers are the official papers, written out question by question (UKMT’s with its permission); for every year, see ',
       h('a', {href: '#/past-papers'}, 'past papers'), '.')
   ].filter(Boolean));
   draw();
@@ -131,6 +133,9 @@ function landing(view, ctx) {
 }
 
 /** Real past papers on the landing page: one card per series, a button per year (with your best score). */
+/** A paper's series without its year: "Senior Mathematical Challenge", "International Mathematical Olympiad, Day 1". */
+const seriesName = m => m.name.replace(String(m.year), '').replace(/\s+,/, ',').replace(/\s{2,}/g, ' ').trim();
+
 function realSection(past, only = 'all') {
   const list = REAL.filter(p => only === 'all' || p.contest === only);
   if (!list.length) return null;
@@ -138,7 +143,7 @@ function realSection(past, only = 'all') {
   for (const p of list) {
     const key = `${p.contest}|${p.real.series}`;
     let s = series.find(x => x.key === key);
-    if (!s) series.push(s = {key, name: p.name.replace(/\s*\d{4}$/, ''), contest: p.contest, level: p.level, n: p.questions, minutes: p.minutes, style: p.style, papers: []});
+    if (!s) series.push(s = {key, name: seriesName(p.real), contest: p.contest, level: p.level, n: p.questions, minutes: p.minutes, style: p.style, papers: []});
     s.papers.push(p);
   }
   const bestOf = p => past.filter(a => a.paperId === p.id && a.max).reduce((m, a) => Math.max(m, a.score / a.max), -1);
@@ -173,12 +178,12 @@ function realStart(view, ctx) {
     h('header', {class: 'page-head'}, h('div', null,
       h('p', {class: 'eyebrow'}, `${paper.real.org} · ${fmtDate(new Date(`${paper.real.date}T12:00:00`).getTime())}`),
       h('h1', null, paper.name),
-      h('p', {class: 'lead'}, `The real paper, word for word. ${plural(paper.questions, proof ? 'problem' : 'question')} in ${fmtMinutes(paper.minutes)}, marked as the ${paper.real.org} marks it.`))),
+      h('p', {class: 'lead'}, `The real paper, word for word. ${plural(paper.questions, proof ? 'problem' : 'question')} in ${fmtMinutes(paper.minutes)}, ${proof ? 'and you mark your own work against full solutions.' : `marked as the ${paper.real.org} marks it.`}`))),
     h('section', {class: 'card card-pad mk-realstart'},
       h('h2', {class: 'side-h'}, 'Before you start'),
       h('ul', {class: 'mk-tips'},
         h('li', null, scoringText(paper, paper.questions)),
-        h('li', null, proof ? 'Write your solutions on paper. Afterwards you mark your own work.' : 'Have rough paper ready. Calculators are not allowed.'),
+        h('li', null, proof ? 'Calculators are not allowed. Be strict when you mark: a proof with a gap is not complete.' : 'Have rough paper ready. Calculators are not allowed.'),
         h('li', null, 'The clock starts when you press Start, and the paper is marked when time runs out.')),
       h('div', {class: 'btn-row'}, start, h('a', {class: 'btn btn-ghost', href: '#/mock#mk-real'}, 'Other papers'))),
     ...[mine.length ? h('section', {class: 'section', 'aria-labelledby': 'mk-ra'}, h('div', {class: 'section-head'}, h('h2', {id: 'mk-ra'}, 'Your attempts')), histList(mine, all)) : null,
@@ -329,7 +334,7 @@ function run(view, ctx) {
   view.append(
     h('h1', {class: 'sr-only'}, `${paper.name} paper`),
     h('div', {class: 'card mk-bar-top'},
-      h('div', null, h('strong', null, paper.real ? paper.short : paper.name, d.short ? ' · short' : ''), h('span', {class: 'muted small'}, ` ${plural(n, 'question')}`)),
+      h('div', null, h('strong', null, paper.real ? paper.short : paper.name, d.short ? ' · short' : ''), h('span', {class: 'muted small'}, ` ${plural(n, paper.style === 'proof' ? 'problem' : 'question')}`)),
       h('span', {class: 'mk-clock-wrap'}, icon('clock', 18), clock),
       finishBtn),
     h('div', {class: 'mk-layout'}, slot, h('aside', {class: 'card card-pad mk-side'}, h('h2', {class: 'side-h'}, 'Questions'), nav,
@@ -341,8 +346,8 @@ function run(view, ctx) {
     d.items.forEach((_, i) => {
       const done = d.answers[i] !== null && d.answers[i] !== '';
       nav.append(h('li', null, h('button', {type: 'button', class: `mk-nb${done ? ' is-done' : ''}${d.flags[i] ? ' is-flag' : ''}${i === d.at ? ' is-current' : ''}`,
-        'aria-label': `Question ${i + 1}${done ? ', answered' : ''}${d.flags[i] ? ', flagged' : ''}`, 'aria-current': i === d.at ? 'step' : null,
-        on: {click: () => show(i)}}, String(i + 1))));
+        'aria-label': `Question ${qn(d.items[i], i)}${done ? ', answered' : ''}${d.flags[i] ? ', flagged' : ''}`, 'aria-current': i === d.at ? 'step' : null,
+        on: {click: () => show(i)}}, String(qn(d.items[i], i)))));
     });
   }
 
@@ -388,7 +393,7 @@ function run(view, ctx) {
     const flag = h('button', {type: 'button', class: `btn btn-ghost btn-sm${d.flags[d.at] ? ' is-on' : ''}`, 'aria-pressed': String(!!d.flags[d.at])}, icon('alert', 16), d.flags[d.at] ? 'Flagged' : 'Flag for later');
     flag.addEventListener('click', () => { d.flags[d.at] = !d.flags[d.at]; save(); show(d.at); drawNav(); });
     slot.append(h('article', {class: 'card card-pad mk-q'},
-      h('div', {class: 'mk-qhead'}, h('span', {class: 'mk-qn tnum'}, `${style === 'proof' ? 'Problem' : 'Question'} ${d.at + 1} of ${n}`), h('span', {class: 'chip chip-sm chip-muted tnum'}, plural(it.marks, 'mark')), h('span', {class: 'run-spacer'}), flag),
+      h('div', {class: 'mk-qhead'}, h('span', {class: 'mk-qn tnum'}, it.num && it.num !== d.at + 1 ? `Problem ${it.num}` : `${style === 'proof' ? 'Problem' : 'Question'} ${d.at + 1} of ${n}`), h('span', {class: 'chip chip-sm chip-muted tnum'}, plural(it.marks, 'mark')), h('span', {class: 'run-spacer'}), flag),
       h('div', {class: 'mk-prompt', html: promptHtml(it)}), figure, pic(it, d.at), answerEl,
       h('div', {class: 'btn-row mk-move'},
         h('button', {type: 'button', class: 'btn btn-ghost', disabled: d.at === 0, on: {click: () => show(d.at - 1)}}, icon('chevron-left', 18), 'Previous'),
@@ -414,7 +419,7 @@ function run(view, ctx) {
     const used = Math.min(Date.now(), end) - d.started;
     const res = {paperId: paper.id, short: !!d.short, seed: typeof d.seed === 'number' ? d.seed : null, level: d.level ?? null, at: Date.now(), minutes: d.minutes, used, score: s.score, max: s.max,
       correct: s.correct, wrong: s.wrong, blank: s.blank, toMark: s.toMark, byUnit: s.byUnit, timeUp: !!timeUp,
-      items: d.items.map((it, i) => ({key: it.poolKey || it.key, kind: it.kind, id: it.id, style: it.style || paper.style, html: !!it.html, prompt: it.prompt, figure: it.figure, img: it.img ?? null,
+      items: d.items.map((it, i) => ({key: it.poolKey || it.key, kind: it.kind, id: it.id, style: it.style || paper.style, html: !!it.html, prompt: it.prompt, figure: it.figure, img: it.img ?? null, ...(it.num ? {num: it.num} : {}),
         choices: it.choices, correct: it.correct, answer: it.answer, solution: it.solution, ...(it.style === 'proof' ? {hints: it.hints ?? [], self: null} : {}),
         topic: it.topic, topicTitle: it.topicTitle, unit: it.unit, marks: it.marks, given: d.answers[i], ok: s.perItem[i].ok, got: s.perItem[i].got}))};
     saveResult(res);
@@ -542,16 +547,17 @@ function feedbackList(notes) {
 }
 
 const RUBRIC = {
+  5: [[5, 'Complete and correct'], [4, 'Complete, with a small gap or slip'], [2, 'Real progress: the key idea, carried part of the way'], [1, 'A useful start: a special case or a good reformulation'], [0, 'No real progress yet']],
   7: [[7, 'Complete and correct'], [5, 'Complete, with a small gap or slip'], [3, 'Real progress: the key idea, carried part of the way'], [1, 'A useful start: a special case or a good reformulation'], [0, 'No real progress']],
   10: [[10, 'Complete and correct'], [7, 'Complete, with a small gap or slip'], [4, 'Real progress: the key idea, carried part of the way'], [1, 'A useful start: a special case or a good reformulation'], [0, 'No real progress']]
 };
 /** An olympiad problem after the paper: your working, the full solution, and buttons to mark your own work. */
 function proofItem(it, i, mark) {
   const rub = RUBRIC[it.marks] ?? RUBRIC[7];
-  const marks = h('div', {class: 'mk-self', role: 'group', 'aria-label': `Your mark for problem ${i + 1}, out of ${it.marks}`},
+  const marks = h('div', {class: 'mk-self', role: 'group', 'aria-label': `Your mark for problem ${qn(it, i)}, out of ${it.marks}`},
     Array.from({length: it.marks + 1}, (_, k) => h('button', {type: 'button', class: 'mk-mark tnum', 'aria-pressed': String(it.self === k), on: {click: () => mark(i, k)}}, String(k))));
   return h('li', {class: `ans ${it.self == null ? '' : it.ok ? 'is-right' : 'is-wrong'}`},
-    h('div', {class: 'ans-head'}, h('span', {class: 'ans-n tnum'}, String(i + 1)),
+    h('div', {class: 'ans-head'}, h('span', {class: 'ans-n tnum'}, String(qn(it, i))),
       it.self == null ? h('span', {class: 'oc oc-idk'}, icon('minus', 15), 'Not marked yet') : h('span', {class: `oc ${it.ok ? 'oc-right' : 'oc-wrong'}`}, icon(it.ok ? 'check' : 'x', 15), `${it.self} / ${it.marks}`),
       h('span', {class: 'run-spacer'}), h('span', {class: 'muted small'}, it.topicTitle)),
     h('div', {class: 'ans-prompt', html: promptHtml(it)}), pic(it, i),
@@ -576,7 +582,7 @@ function reviewItem(paper, it, i) {
   if (it.figure) { figure = h('div', {class: 'q-figure'}); try { drawFigureStatic(figure, it.figure); } catch { figure = null; } }
   const t = topicMeta(it.topic);
   return h('li', {class: `ans ${it.ok ? 'is-right' : 'is-wrong'}`},
-    h('div', {class: 'ans-head'}, h('span', {class: 'ans-n tnum'}, String(i + 1)), outcome, h('span', {class: 'muted small tnum'}, `${it.got} / ${it.marks}`), h('span', {class: 'run-spacer'}), h('span', {class: 'muted small'}, it.topicTitle)),
+    h('div', {class: 'ans-head'}, h('span', {class: 'ans-n tnum'}, String(qn(it, i))), outcome, h('span', {class: 'muted small tnum'}, `${it.got} / ${it.marks}`), h('span', {class: 'run-spacer'}), h('span', {class: 'muted small'}, it.topicTitle)),
     h('div', {class: 'ans-prompt', html: promptHtml(it)}), figure, pic(it, i),
     h('dl', {class: 'ans-dl'},
       h('div', null, h('dt', null, 'Your answer'), h('dd', {html: givenHtml})),
@@ -722,7 +728,7 @@ async function printable(view, ctx) {
       h('ol', {class: 'mkp-qs'}, built.items.map((it, i) => {
         let figure = null;
         if (it.figure) { figure = h('div', {class: 'q-figure mkp-fig'}); try { drawFigureStatic(figure, it.figure); } catch { figure = null; } }
-        return h('li', {class: 'mkp-q'},
+        return h('li', {class: 'mkp-q', value: qn(it, i)},
           h('div', {class: 'mkp-prompt', html: promptHtml(it)}), pic(it, i),
           h('span', {class: 'mkp-marks'}, `[${plural(it.marks, 'mark')}]`), figure,
           it.style === 'choice'

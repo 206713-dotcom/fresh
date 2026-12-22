@@ -22,7 +22,7 @@ export async function render(view, ctx) {
   const onVertex = c => {
     const out = [];
     for (const p of REAL_PAPERS.filter(x => x.contest === c.id)) {
-      const name = p.name.replace(/\s*\d{4}$/, '');
+      const name = p.name.replace(String(p.year), '').replace(/\s+,/, ',').replace(/\s{2,}/g, ' ').trim();
       let s = out.find(x => x.name === name);
       if (!s) out.push(s = {name, papers: []});
       s.papers.push(p);
@@ -45,6 +45,6 @@ export async function render(view, ctx) {
       h('div', {class: 'btn-row'}, c.archives.map(a => h('a', {class: 'btn btn-secondary btn-sm', href: a.href, ...ext}, a.label, icon('arrow', 16)))),
       c.series.length || REAL_PAPERS.some(p => p.contest === c.id) ? h('div', {class: 'pp-grid'}, ...onVertex(c), ...c.series.map(series)) : null,
       h('p', {class: 'pp-mock'}, h('a', {href: `#/mock/for/${c.id}`}, icon('clock', 15), ' Sit a fresh mock paper in this format')))),
-    h('p', {class: 'muted small mk-note'}, icon('info', 14), ' The papers belong to the organisations that set them. Papers marked “on Vertex” are written out here with permission, to sit with the real timing and scoring; the rest link to the official copies (and, for the MAA’s contests, to the Art of Problem Solving wiki, which keeps every problem with solutions). Links open in a new tab.'));
+    h('p', {class: 'muted small mk-note'}, icon('info', 14), ' The papers belong to the organisations that set them. Papers marked “on Vertex” are written out here (UKMT’s with its permission), to sit with the real timing and scoring; the rest link to the official copies (and, for the MAA’s contests, to the Art of Problem Solving wiki, which keeps every problem with solutions). Links open in a new tab.'));
   return null;
 }

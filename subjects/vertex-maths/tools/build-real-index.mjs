@@ -9,11 +9,14 @@ const files = readdirSync(DIR).filter(f => f.endsWith('.js') && f !== 'index.js'
 const list = [];
 for (const f of files) {
   const m = await import(pathToFileURL(join(DIR, f)).href);
-  const {id, contest, series, name, short, year, date, level, minutes, style, scoring, org, paper, solutions} = m.meta;
-  list.push({id, contest, series, name, short, year, date, level, minutes, style, n: m.default.length, scoring, org, paper, solutions});
+  const {id, contest, series, name, short, year, date, level, minutes, style, scoring, org, paper, solutions, permission = true, first = 1} = m.meta;
+  list.push({id, contest, series, name, short, year, date, level, minutes, style, n: m.default.length, scoring, org, paper, solutions, permission, ...(first !== 1 ? {first} : {})});
 }
 const order = {junior: 0, intermediate: 1, senior: 2, olympiad: 3};
-list.sort((a, b) => a.contest.localeCompare(b.contest) || order[a.level] - order[b.level] || a.series.localeCompare(b.series) || b.year - a.year);
+// Easiest first; each Challenge before its follow-on Kangaroo; olympiads (BMO, then IMO) last.
+const SERIES = ['jmc', 'jk', 'imc', 'grey', 'pink', 'smc', 'sk', 'bmo1', 'bmo2', 'd1', 'd2'];
+const rank = p => { const i = SERIES.indexOf(p.series); return i < 0 ? SERIES.length : i; };
+list.sort((a, b) => order[a.level] - order[b.level] || rank(a) - rank(b) || a.series.localeCompare(b.series) || b.year - a.year);
 writeFileSync(join(DIR, 'index.js'),
   '// Real past papers: written by tools/build-real-index.mjs from data/real/<id>.js. Do not edit by hand.\n' +
   `export const REAL_PAPERS = ${JSON.stringify(list, null, 1)};\n`);

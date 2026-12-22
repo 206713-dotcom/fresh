@@ -170,7 +170,11 @@ export function scoringText(paper, n) {
 /** A real paper's scoring rules in words, from its own numbers. */
 function realScoringText(paper, n) {
   const sc = paper.real.scoring;
-  if (paper.style === 'proof') return `${at(sc.correct, 0)} marks a problem. Write full solutions on paper; when you finish you mark your own work.`;
+  if (paper.style === 'proof') {
+    const m = Array.from({length: n}, (_, i) => at(sc.correct, i));
+    const marks = m.every(x => x === m[0]) ? `${m[0]} marks a problem` : `Problems are worth ${m.join(', ')} marks`;
+    return `${marks}. Write full solutions on paper; when you finish you mark your own work.`;
+  }
   // runs of questions with the same marks and penalty, e.g. "Questions 1–15: 5 marks. Questions 16–20: 6 marks, −1 for a wrong answer."
   const runs = [];
   for (let i = 0; i < n; i++) {
@@ -387,12 +391,12 @@ export function buildRealPaper(paper, questions) {
   const m = paper.real, base = `img/real/${m.id}/`;
   const items = questions.map((q, i) => {
     const meta = topicMeta(q.t), st = q.style || m.style;   // a paper may end with typed answers (SMC 2026)
-    return {key: `real|${m.id}|${i + 1}`, kind: 'real', id: `${m.id}#${i + 1}`, seed: 0, style: st, topic: meta ? q.t : null, unit: meta?.unit ?? 'proof',
+    return {key: `real|${m.id}|${i + 1}`, kind: 'real', id: `${m.id}#${i + 1}`, seed: 0, style: st, num: (m.first ?? 1) + i, topic: meta ? q.t : null, unit: meta?.unit ?? 'proof',
       topicTitle: meta?.title ?? '', level: 0, b: 0, html: false, prompt: q.q, img: q.img ? `${base}${q.img}.png` : null, marks: marksFor(paper, i, questions.length),
       solution: m.style === 'proof' ? (q.s ?? []) : q.s ? [q.s] : [], hint: '',
       answer: st === 'integer' ? {type: 'number', value: q.a} : null,
       ...(m.style === 'proof' ? {hints: [], self: null} : {}),
-      ...(st === 'choice' ? {choices: q.c.map(c => (typeof c === 'string' ? {rich: c} : {img: `${base}${c.img}.png`})), correct: q.a} : {})};
+      ...(st === 'choice' ? {choices: q.c.map(c => (typeof c === 'string' ? {rich: c} : {img: `${base}${c.img}.png`, ...(c.wide ? {wide: true} : {})})), correct: q.a} : {})};
   });
   return {paperId: paper.id, seed: null, short: false, started: Date.now(), minutes: paper.minutes, items};
 }
