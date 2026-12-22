@@ -439,3 +439,7 @@ body[data-edition="literature"] .fresh-ink-footer button[aria-pressed="true"]:no
 
 /* style.css asks for Manrope, which this site does not load, so headings nothing else styles fell back to the system font */
 .history-gallery :where(h1, h2, h3) { font-family: var(--gallery-display); }
+
+/* Writing practice: the extra question banks, one tap in */
+body[data-edition="literature"] #page .timed-more { margin: -.2rem 0 1rem; }
+body[data-edition="literature"] #page .timed-more > summary { width: fit-content; cursor: pointer; font-weight: 600; color: var(--gallery-accent); }
