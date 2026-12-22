@@ -387,6 +387,9 @@ a:hover > .lk-scene .lk-pic { transform: scale(1.04); }
 .fcx-big small { text-transform: none; }
 .native-tool .mock-case-responses fieldset { border: 0; padding: 14px 0 0; } .native-tool .mock-case-responses legend { font: 600 21px var(--headline); padding: 0; }
 
+.econ-fig caption, .lm-fig caption, #view table caption { font-size: 14px; }
+@media (max-width: 700px) { .lk-band:not(:has(nav, .crumbs, .kicker)) { padding-top: 26px; } }
+
 /* ---------- tablets and phones ---------- */
 @media (max-width: 1023px) {
   .chap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
