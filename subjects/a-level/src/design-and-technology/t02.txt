@@ -1,0 +1,134 @@
+# 2 | AS | Communicating ideas
+
+== 2.1 | Sketching and pictorial drawing | Show a form that does not exist yet. (Topic 3)
+S: A pictorial drawing shows three faces at once. Choose the type that suits your purpose, and use light, line and notes to make it clear.
+<<<
+!fig pictorial
+## Types
+| Type | How | Use |
+| **Freehand** | quick, by eye | first ideas, details |
+| **Isometric** | verticals stay vertical; the other edges at **30°**; true lengths along the axes | parts, assembly |
+| **Planometric** | true plan turned to 45°/45° or 30°/60°, with verticals drawn up | rooms, kitchens |
+| **One-point perspective** | front face flat, depth to **one vanishing point** | interiors, front views |
+| **Two-point perspective** | two sets of edges to **two vanishing points** on the horizon; verticals vertical | realistic products |
+| **Exploded** | parts moved apart along their axis | how it goes together |
+| **Sectional** | cut open; cut faces **hatched** at 45° | inside, wall thickness |
+
+## Drawing in two-point perspective
+!flow Steps | draw the horizon and two points far apart | draw the front vertical edge, true height | join its ends to both points | choose the depths, draw verticals | complete the top | draw curves inside boxes
+
+## Making it clearer
+**Thick and thin line**: use a thick line where only one face of the edge can be seen. **Tone**: choose one light direction. **Texture**: grain for wood, sharp highlights for polished metal. **Colour**: enough to explain, not to hide.
+**A circle** on an isometric face is an **ellipse**.
+
+## Notes
+Write what the drawing cannot show: material, size, fixing, reason. "3 mm ABS ribs **stop the lid flexing**" is worth more than "ribs".
+>>>
+W: Isometric drawings have no vanishing points. Do not mix them with perspective.
+W: Vanishing points that are close together make a product look distorted.
+W: In a section, hatch only the solid parts that are cut, with different directions for different parts.
+M: Isometric drawing :: receding edges at **30°**, **true lengths** along three axes
+M: Exploded drawing :: parts **separated along their axes** to show **how they fit together**
+M: Thick and thin line rule :: **thick** where **only one of the two surfaces** of an edge is visible, **thin** where **both** are
+C: Which drawing would explain how a plug is assembled? | planometric | *exploded | one-point perspective | orthographic front view only | Parts moved apart.
+C: How many vanishing points does an isometric drawing have? | one | two | *none | three | Edges stay parallel.
+C: What shows wall thickness best? | a rendered view | *a sectional view | a logo | a plan of the room | Cut it open.
+C: Which is best for a kitchen layout seen from above? | exploded | *planometric | one side view | net | The true plan is kept.
+Q: [4] Give two advantages of a two-point perspective drawing over an isometric one, and one disadvantage.
++ looks realistic, like the eye sees :: realis|eye|natural
++ good for clients or presentation :: client|present|customer|market
++ shows form or proportion from a chosen view :: form|viewpoint|proportion|angle
++ disadvantage: not to scale, cannot be measured :: measure|scale|true length
++ disadvantage: slower or harder :: slow|time|difficult|skill
+A: Two-point perspective looks more realistic, because lines meet in the distance as the eye sees them. This makes it good for showing an idea to a client. It can also show the form from the angle that is most helpful. A disadvantage is that you cannot measure true lengths from it.
+
+== 2.2 | Working drawings and nets | Drawings that a stranger can build from. (Topic 3)
+S: An orthographic drawing gives exact shape and size. If you were not there, a workshop in another country should still make the right part.
+<<<
+!fig ortho
+## Views
+**Front**, **end** and **plan** are drawn in line with each other, so that sizes can be projected.
+| Projection | Plan is placed | View from the left is placed |
+| **Third angle** | **above** the front view | on the **left** |
+| **First angle** | **below** the front view | on the **right** |
+The symbol, a cone seen from the side and from its end, tells the reader which system is used.
+
+## Lines
+| Line | Meaning |
+| **thick continuous** | visible edges |
+| **thin continuous** | dimension and projection lines |
+| **short dashes** | hidden detail |
+| **chain line** (long, short) | centre line |
+
+## Dimensions
+In **millimetres**, without writing "mm" on every number. Place numbers above the line, read from the bottom or the right. Use **ø** for diameter and **R** for radius. Do not give the same size twice.
+**Scale**: 1:2 is half size; 2:1 is twice full size.
+**Tolerance**: 20 ±0.1 means anything from 19.9 to 20.1 is accepted.
+
+## Nets (developments)
+A net is the flat shape of a package. Show **cut lines** as continuous, **fold lines** as dashed, and **glue tabs**. Add the thickness of card for boxes that slide inside each other. Nets should **tessellate** on the sheet, so that less is wasted.
+>>>
+W: Do not mix first and third angle. Check the position of the plan.
+W: 1:5 makes the drawing smaller, and 5:1 makes it larger.
+W: Forgetting hidden detail or centre lines loses easy marks.
+M: Third angle projection :: the **plan is above** the front view and each side view is on **the side it is seen from**
+M: Tolerance :: the **permitted variation** in a size
+M: Why nets should tessellate :: to **reduce waste** and so **cost**
+C: What does a chain line show? | a hidden edge | *a centre line or axis | a fold | a cut | Long and short.
+C: A part is 40 mm long. How long is it on a 1:2 drawing? | 80 mm | *20 mm | 40 mm | 2 mm | Half size.
+C: A hole is ø8 ±0.1. Which is rejected? | 7.95 | 8.0 | 8.1 | *8.2 | Outside the limit.
+C: Which line shows a fold on a net? | thick continuous | *dashed | zigzag | dotted circle | Cut is continuous.
+Q: [4] Explain why an orthographic drawing is used when a part is made by an outside company.
++ exact dimensions and tolerances :: dimension|size|toleranc|accura
++ standard symbols, understood everywhere :: standard|convention|language|symbol
++ several views show all details :: view|front|plan|hidden
++ avoids mistakes, waste or questions :: mistake|error|waste|misunder
++ can be checked for quality :: check|quality|inspect
+A: An orthographic drawing gives exact dimensions and tolerances in several views, so nothing has to be guessed. It uses standard symbols and lines which are understood in any country. This reduces mistakes and waste, and the finished part can be checked against the drawing.
+
+== 2.3 | Planning and digital communication | Lists, charts and screens. (Topic 3)
+S: A design is not complete until others know what to cut, in which order and by when.
+<<<
+## Production documents
+| Document | Shows |
+| **Cutting list** | every part: name, number, material, length, width, thickness |
+| **Parts list or bill of materials** | also bought parts: screws, hinges, motors |
+| **Flowchart** | order of operations, with checks and loops |
+| **Gantt chart** | tasks against time, with overlaps |
+
+## Flowchart symbols
+**Oval**: start or stop. **Rectangle**: process. **Diamond**: decision, usually a **quality check**, with a "no" arrow that goes back. **Parallelogram**: input or output.
+!flow A check in a flowchart | cut the blank | is the length 120 ±0.5? | no: correct or reject | yes: drill
+
+## Gantt charts
+Tasks run down the side and weeks along the top. A bar shows start, length and finish. You can see which jobs can happen **at the same time**, and which must **wait**. Compare the plan with what really happened.
+
+## Digital tools
+| Tool | Strength |
+| **2D CAD** | accurate drawing, sent to a laser cutter |
+| **3D CAD** | turn, section, test and change a model |
+| **Rendering** | realistic pictures before a prototype exists |
+| **Photo editing, page layout** | presentation, packaging graphics |
+| **Shared files, video calls** | teams in several countries on one version |
+
+## Choosing for the audience
+Investor: rendered image and model. Machinist: working drawing. User: exploded picture without words.
+>>>
+W: A Gantt chart is not a list of dates. It must show how tasks overlap.
+W: A decision diamond needs two exits.
+W: In a cutting list, length runs along the grain of the wood.
+M: What a cutting list contains :: **part, quantity, material** and **length, width, thickness**
+M: Use of a Gantt chart :: to plan **tasks against time** and show **which overlap**
+M: Meaning of a diamond in a flowchart :: **a decision or check** with **yes and no** routes
+C: Which document shows that varnishing must wait for sanding and takes two days? | cutting list | *Gantt chart | net | section | Order and time.
+C: What should happen after "no" at a quality check? | stop for ever | *go back to correct, or reject | continue | change the brief | Feedback loop.
+C: Which would best help an investor imagine a product? | cutting list | *a photorealistic rendering | a flowchart | a tolerance table | It looks real.
+C: What is the advantage of shared cloud files? | no power needed | *everyone works on the latest version | they are always secret | they are three-dimensional | One version.
+Q: [5] Describe how a Gantt chart helps a student to manage a design project.
++ lists tasks with start and finish :: start|finish|tasks
++ shows overlap, tasks at the same time :: overlap|same time|parallel
++ shows order or dependence :: order|before|depend|wait
++ deadlines and progress visible :: deadline|progress|late|behind
++ plan ordering materials or booking machines :: material|machine|order
++ can be changed, compare planned and actual :: actual|adjust|compare|update
+A: A Gantt chart lists each task with its start and finish. The student can see which tasks overlap, such as writing the evaluation plan while glue dries, and which must wait. Materials can be ordered in time. During the project, the student compares progress with the plan and adjusts it if work falls behind the deadline.

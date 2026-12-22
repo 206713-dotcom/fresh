@@ -1,0 +1,189 @@
+# 7 | A2 | Industry, business and quantity production
+
+== 7.1 | Industrial practices | How firms organise design and manufacture. (Topic 13)
+S: Making one product well is a craft. Making a million that are all good, on time and at the right price needs systems.
+<<<
+## Concurrent engineering
+!flow Working in turn | design | engineering | tooling | production | marketing
+In **concurrent (simultaneous) engineering** these teams work **at the same time** and share one digital model. Problems of manufacture are found early, and the product reaches the market sooner. It needs good communication.
+
+## CIM
+**Computer integrated manufacture** links design, orders, stock, machines and delivery in one system. An order from a customer can start the machines without paper.
+
+## Layouts
+| System | How | For | Against |
+| **In-line (flow) assembly** | product passes stations | fast, low unit cost | one stop stops all; dull work |
+| **Cell production** | a team makes a whole unit in a U-shaped area | responsibility, flexible, less transport | training, needs balance |
+| **Flexible manufacturing** | CNC machines and robots switch between products | variety | very expensive |
+
+## Lean thinking
+Taiichi Ohno of Toyota described seven kinds of **waste**: overproduction, waiting, transport, over-processing, stock, movement, defects. **Kaizen** means continuous improvement: many small changes, suggested by the people who do the work.
+
+## Just in time
+Materials arrive when they are needed. **For:** little storage, little money tied up, fewer old parts. **Against:** a late lorry stops the factory; it depends on trusted suppliers. During the chip shortage of 2021 many car plants stopped, because they held little stock.
+
+## Logistics
+Moving and storing goods. Bar codes and RFID show where everything is. **Flat-pack** products save transport because less air is carried.
+>>>
+W: JIT does not mean "fast". It means at the right time, in the right quantity.
+W: Kaizen is not one big change.
+W: Concurrent engineering is about design teams; cell production is about making.
+M: Concurrent engineering :: design, engineering, production and marketing work **at the same time**, so **time to market is shorter**
+M: Kaizen :: **continuous small improvements**, involving **all workers**
+M: Main risk of just in time :: a **late delivery** can **stop production**, because there is **little stock**
+C: Which layout gives one team a whole product? | in-line | *cell production | one-off | CIM | Responsibility.
+C: Which is one of the seven wastes? | teamwork | *overproduction | training | testing by design | Ohno's list.
+C: What links orders, stock, CAD and machines? | JIT | *CIM | TQM | PVA | Computer integrated manufacture.
+C: Why does flat-pack help logistics? | better paint | *more units fit in each lorry | heavier boxes | longer life | Less air.
+Q: [6] Discuss the use of just-in-time production by a manufacturer of electric scooters.
++ low storage cost or space :: storage|warehouse|space
++ less money tied up :: money|capital|cash
++ quick change of model, less old stock :: model|obsolete|old
++ quality problems visible early :: quality|fault|defect
++ depends on suppliers and transport :: supplier|deliver|late|transport
++ production stops without batteries or chips :: stop|batter|chip|shortage
++ judgement: buffer for critical parts :: buffer|critical|overall|however
+A: With just in time the maker needs less storage space and has less money tied up in stock. When a new model is introduced, few old parts are left. Faulty parts are noticed quickly. However, the firm depends on its suppliers. A late delivery of batteries or chips would stop the whole line. Overall the system suits a scooter maker, but it should keep a small buffer of critical parts that come from far away.
+
+== 7.2 | Markets and the product life cycle | Who will buy it, for how long? (Topic 14)
+S: A good design can fail because it was shown to the wrong people, at the wrong price, or too late.
+<<<
+## Life cycle
+| Stage | Sales | Typical action |
+| **Introduction** | low, high cost | advertising, early users |
+| **Growth** | rise fast | more shops, competitors arrive |
+| **Maturity** | highest, flat | brand, small changes, price |
+| **Decline** | fall | extend, or stop |
+**Extension strategies**: new colour or style, new features, new market, new packaging, lower price, limited edition.
+
+## Market research
+**Primary**: surveys, interviews, focus groups, user trials. **Secondary**: sales data, reports, reviews. **Quantitative** gives numbers; **qualitative** gives reasons.
+**Segments**: age, income, place, lifestyle, needs. **Target market**: the group that you design for. **Niche**: a small, special group.
+
+## The 4 Ps
+| P | Decision | For a solar lamp |
+| **Product** | features, quality, design | three brightness levels, phone charger |
+| **Price** | relation to cost, rivals, value | below six months of kerosene |
+| **Place** | shops, online, agents | village shops |
+| **Promotion** | advertising, demonstration | evening trial at the school |
+
+## Brand
+A **brand** is a promise that people recognise: name, logo, colour, behaviour. It allows a higher price, and it is damaged by one dangerous product.
+
+## Sustainable business
+Longer guarantees, repair, leasing instead of selling: the maker then **wants** the product to last.
+>>>
+W: The product life cycle is about sales. The environmental life cycle is about impact. Do not confuse them.
+W: "Everyone" is not a target market.
+W: An extension strategy must match the reason for the decline.
+M: Four stages of the product life cycle :: **introduction, growth, maturity, decline**
+M: Qualitative and quantitative research :: qualitative: **opinions and reasons**; quantitative: **numbers**
+M: Two extension strategies :: **new features or style** and **a new market** (also price, packaging)
+C: When do most competitors enter? | introduction | *growth | decline | before launch | Success is visible.
+C: Which is secondary research? | a focus group | *a published sales report | a user trial | an interview | Already exists.
+C: Which "P" is choosing online sales only? | price | *place | product | promotion | Where people buy.
+C: What effect does leasing have on a designer? | make it weaker | *make it last and easy to repair | make it larger | none | The maker keeps the cost.
+Q: [6] Sales of a well-known electric toothbrush are falling. Explain three extension strategies that the company could use.
++ new feature or technology :: feature|app|sensor|timer|technology
++ reason for that :: because|so that|reason
++ restyle, colours, limited edition :: colour|style|edition|restyl
++ new market, e.g. children, new country :: children|market|countr|travel
++ price change, bundles :: price|bundle|discount|offer
++ promotion or packaging :: advert|packag|promot|dentist
+A: The company could add a new feature, such as a pressure sensor, because users worry about their gums and would have a reason to replace an old model. It could restyle the brush in new colours or a limited edition, so that it looks fresh on the shelf. It could also enter a new market with a small version for children, which adds buyers instead of asking the same ones again. A special offer on brush heads, promoted by dentists, would support this.
+
+== 7.3 | Scales of production and cost | One, a hundred, a million. (Topics 14 and 15)
+S: The quantity decides the process, the tools, the workers and the price. Fixed costs are shared by every unit that you make.
+<<<
+!fig unitcost
+## Scales
+| Scale | Tools | Workers | Unit cost | Example |
+| **One-off** | general | highly skilled | very high | a bridge, a wedding dress |
+| **Batch** | jigs, templates, some CNC | skilled, flexible | medium | furniture, bread |
+| **Mass** | special machines, lines | some skilled, many less skilled | low | cars, phones |
+| **Continuous** | automatic plant, day and night | few | very low | paper, plastic film |
+
+## Fixed and variable
+**Fixed costs** do not change with quantity: moulds, machines, rent. **Variable costs** rise with each unit: material, energy, packaging.
+**Total cost = fixed + variable per unit × quantity. Unit cost = total ÷ quantity.**
+| Units | Mould RM 40 000 | Material RM 2 each | Unit cost |
+| **1 000** | RM 40.00 each | RM 2 | **RM 42.00** |
+| **10 000** | RM 4.00 | RM 2 | **RM 6.00** |
+| **100 000** | RM 0.40 | RM 2 | **RM 2.40** |
+
+## Break-even
+Break-even quantity = fixed costs ÷ (selling price − variable cost). At a price of RM 10: 40 000 ÷ 8 = **5000 units**.
+
+## Economies of scale
+Cheaper materials in bulk, shared tooling, special machines. **But** large stock, less choice for the customer, and big losses if fashion changes. **Mass customisation** gives choice on a mass-produced base: sports shoes with colours chosen online.
+
+## Choosing a process
+A 3D-printed part costs nearly the same each time. Injection moulding is dear for ten parts and very cheap for ten thousand. Find the **crossing point**.
+>>>
+W: Tooling cost is not included in each unit fully. It is divided by the quantity.
+W: Batch does not mean small. A batch can be thousands.
+W: Low unit cost needs high sales. Say how many.
+M: Unit cost :: **total cost ÷ number made**
+M: Why unit cost falls with quantity :: the **fixed costs are shared** by more units
+M: Break-even formula :: **fixed costs ÷ (price − variable cost per unit)**
+C: Which scale suits school T-shirts for one sports day? | mass | *batch | continuous | one-off | A limited number, all alike.
+C: Fixed cost RM 6000, variable RM 3, quantity 2000. What is the unit cost? | RM 3 | RM 4.50 | *RM 6 | RM 9 | 3 + 3.
+C: Which is a variable cost? | the mould | rent | *plastic granules | the machine | Each unit uses more.
+C: What does mass customisation offer? | hand-made goods | *choice, with low cost | no choice | only one size | Digital orders.
+Q: [6] A company can 3D print a clip for $1.50 each, or injection mould it with a $9000 mould and $0.15 a clip. Calculate the quantity at which both cost the same, and advise the company.
++ sets costs equal: 1.50n = 9000 + 0.15n :: 9000 + 0.15|9000+0.15|equal
++ 1.35n = 9000 :: 1.35
++ about 6667 :: 666|6700|6,66
++ below this print :: below|fewer|less than
++ above this mould :: above|more than
++ other factor: time, design changes, material or finish :: change|time|finish|strength|lead
+A: The costs are equal when 1.50n = 9000 + 0.15n. So 1.35n = 9000 and n is about 6667 clips. Below this number, 3D printing is cheaper, and the design can still be changed. Above it, injection moulding is cheaper and much faster, with a better finish. I would print the first few hundred to test the market, and order the mould when sales are certain.
+
+== 7.4 | Models, prototypes and tools for quantity | Prove it, then repeat it. (Topic 15)
+S: Before production, prototypes answer questions. During production, jigs, formers and templates make every part the same.
+<<<
+## Models and prototypes
+| Kind | Question it answers |
+| **Sketch model** (card, foam) | Is the size right? Does it feel right? |
+| **Working model** (kit, breadboard) | Does the mechanism or circuit work? |
+| **CAD model, simulation** | Where is the stress? Does it fit? |
+| **Appearance model** | Do people like it? |
+| **Pre-production prototype** | Can we make it with real materials and processes? |
+
+## Specifications
+**Design specification**: what the product must do. **Manufacturing specification**: everything needed to make it, with drawings, materials, tolerances, finishes, assembly, quality checks.
+
+## Aids
+| Aid | Job | Example |
+| **Template** | drawn or cut round | shape of a chair leg |
+| **Jig** | **guides the tool** and holds the work | drilling jig with hardened bushes |
+| **Fixture** | **holds the work** in the right place; does not guide the tool | plate on a milling machine |
+| **Former** | gives shape when bending or laminating | curved seat |
+| **Pattern** | makes a sand mould | casting |
+| **Stop** | repeats a length | on a saw |
+
+## Good jigs
+Quick to load. Work fits only **one way** (Japanese makers call this *poka-yoke*, mistake-proofing). Space for chips. Hard-wearing where the tool touches. Safe hands.
+!flow Using a drilling jig | slide the part against the stops | clamp | drill through the bushes | release | clear the chips | check every tenth part with a gauge
+
+## When are they worth it?
+A jig costs time. It pays when that time is shared by enough parts, or when accuracy matters greatly.
+>>>
+W: A jig guides the tool. A fixture only holds.
+W: A prototype is not the finished product. Say what it tests.
+W: When you draw a jig, show how the part is located, held, guided and released.
+M: Difference between a jig and a fixture :: a jig **holds the work and guides the tool**; a fixture **only holds and locates**
+M: Manufacturing specification :: **all information needed to make** the product: drawings, materials, **tolerances**, processes, checks
+M: Poka-yoke :: **mistake-proof** design, for example a part that **fits only one way**
+C: Which aid is used to laminate a curved arm? | jig | *former | template | gauge | It gives shape.
+C: Which model tests how a handle feels? | simulation | *foam block model | circuit on a breadboard | rendering | Touch it.
+C: Why are hardened bushes used in a drilling jig? | for colour | *so the holes that guide the drill do not wear | to cool it | to weigh it down | Accuracy lasts.
+C: What is the main job of a pre-production prototype? | advertising | *to test making it with real processes | decoration | to be sold first | Find problems before tooling.
+Q: [5] Explain how a drilling jig would help to make 200 identical bookcase sides.
++ no marking out, saves time :: marking|time|quick
++ holes in same position, consistent :: same position|same place|consisten|accura
++ parts interchangeable, shelves fit :: interchang|fit|level|align
++ less skilled worker or fewer mistakes :: skill|mistake|error|waste
++ locates with stops, bushes guide drill :: stop|bush|guide|locat
++ cost of jig shared :: cost|shared
+A: Stops on the jig locate each side in the same position, and hardened bushes guide the drill. No marking out is needed, so work is much quicker. All holes are in line, and any shelf fits any side. A less skilled worker can use it with fewer mistakes and less waste. The cost of the jig is shared by 200 sides.

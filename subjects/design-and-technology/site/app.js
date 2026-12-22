@@ -48,6 +48,7 @@ function vStart() {
        <a href="#practise"><b>Practise</b><span>Quick questions and written answers, marked</span></a>
        <a href="#exams" class="is-exams"><b>Exams &amp; mocks</b><span>Mock plan, past papers and full mocks</span></a>
        <a href="#lab"><b>Workshop</b><span>Sketch, 3D views and labs</span></a>
+       <a href="#a-level"><b>A Level</b><span>Product Design 9705, for Years 12 and 13</span></a>
       </nav>`;
   view.innerHTML = `<section class="home">
    <div class="sheet home-sheet">
@@ -441,7 +442,7 @@ function jumpList() {
   const recent = store.get('dt.recent', []).map(id => D.byId[id]).filter(l => l && L.includes(l)).slice(0, 4);
   const G = [
     ...(recent.length ? [['Recent sheets', recent.map(l => ['#' + l.id, sheetNo(l) + ' ' + l.title])]] : []),
-    ['Go to', [['#start', 'Home'], ['#exams', 'Exams & mocks'], ['#learn', 'Syllabus map'], ...(next ? [['#' + next.id, 'Next sheet: ' + sheetNo(next) + ' ' + next.title]] : [])]],
+    ['Go to', [['#start', 'Home'], ['#exams', 'Exams & mocks'], ['#learn', 'Syllabus map'], ['#a-level', 'A Level Product Design'], ...(next ? [['#' + next.id, 'Next sheet: ' + sheetNo(next) + ' ' + next.title]] : [])]],
     ['Practise', [['#practise/mcq/daily', 'Today’s 10'], ['#practise/mcq', 'Quick questions'], ['#practise/written', 'Written answers'], ['#practise/weak', 'Weak spots'], ['#practise/mcq/mistakes', 'Redo my mistakes'], ['#practise/paper', 'Mini papers'], ['#practise/mock', 'Mock papers']]],
     ['Revise', [['#revise/cards', 'Flashcards'], ['#revise/notes', 'Quick notes'], ['#revise/glossary', 'Glossary'], ['#revise/hooks', 'Memory hooks'], ['#films', 'Films']]],
     ['You', [['#me', 'My record'], ['#me/profile', 'Master link (move my progress)'], ['#me/shop', 'Shop'], ['#me/leaderboard', 'Leaderboard'], ['#lab', 'Workshop']]]
@@ -495,6 +496,7 @@ const lessonAt = h => { const [a, b, c] = h.split('/'), [id, n] = a === 'lesson'
 const wantsFigs = h => { const [a, b] = h.split('/'); return !!lessonAt(h) || (a === 'revise' && b === 'notes') || ((a === 'practise' || a === 'practice') && b === 'mock'); };
 function route(keepScroll) {
   let h = hashNow();
+  if (/^a-level(\/|$)/.test(h)) { lastHash = h; return; }   // ../a-level/embed.js shows these
   if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } h = 'start'; }
   if (/(^|[#&?])(sync|card|class)=/.test(h)) loadLabs().catch(() => { });   // the workshop opens these links
   if (!FIG.ready && !FIG.late && wantsFigs(h)) { const at = location.hash; figsReady().then(() => { if (location.hash === at) route(keepScroll); }); return; }

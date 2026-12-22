@@ -1,0 +1,183 @@
+# 5 | AS | Making and finishing
+
+== 5.1 | Stages in making | Prepare, mark, shape, join, finish. (Topic 9)
+S: Every product in every material passes through the same stages. If you can name them, you can plan any process.
+<<<
+## The stages
+!flow From stock to product | preparation: choose, cut, square | marking and measuring | shaping: cut or form | joining and assembly | finishing | checking at each stage
+
+## Marking out
+| Tool | Wood | Metal | Plastic |
+| **Line** | pencil, marking knife | scriber and marking blue | marker or scriber on film |
+| **Right angle** | try square | engineer's square | either |
+| **Parallel line** | marking gauge | odd-leg calipers | either |
+| **Circle** | compasses | dividers | dividers |
+| **Hole centre** | bradawl | centre punch | masking tape and mark |
+| **Repeat shape** | template | template | template |
+
+## Measuring
+**Steel rule**: to about 0.5 mm. **Vernier or digital caliper**: about 0.02 to 0.05 mm. **Micrometer**: 0.01 mm. Work from one **datum**, an edge or point from which all sizes are measured. Errors then do not add up.
+
+## Work holding
+Vice, G-cramp, machine vice, toggle clamp, vacuum table. Good holding is accurate and safe.
+
+## Checking
+**Go/no-go gauge**: one end must fit, and the other must not. It is fast, and it needs no reading.
+
+## Planning a one-off
+Write each step with **tool, machine, time, check and safety**. Do holes before finishing. Do inside shapes before outside shapes, while there is material to hold.
+>>>
+W: Mark all sizes from the datum, not from the last mark.
+W: Leave the waste side: cut beside the line, not on it.
+W: Centre punch before drilling metal, or the drill will wander.
+M: Datum :: a **reference edge, face or point** from which **all measurements** are taken
+M: Why a centre punch is used :: to **stop the drill wandering** at the start
+M: How a go/no-go gauge works :: the **"go" end must fit**, the **"no-go" end must not**, so size is **within tolerance**
+C: Which tool marks a line parallel to a wood edge? | try square | *marking gauge | micrometer | bradawl | It slides along the edge.
+C: Which tool reads to 0.01 mm? | steel rule | tape | *micrometer | try square | Precision.
+C: What does working from a datum prevent? | dust | *errors building up | rust | waste of paint | One reference.
+C: Which would you do last? | drill holes | *apply varnish | mark out | saw to length | Finish at the end.
+Q: [4] Explain why measurements are taken from a datum when several holes are drilled along a strip.
++ one reference :: reference|same edge|one edge|same point
++ error in one does not affect the next :: error|mistake|add|accumulat|build up
++ holes line up with the other part :: line up|align|fit|match
++ faster to check or repeat :: check|repeat|jig|quick
+A: All holes are measured from the same edge, which is the reference. If one hole is slightly wrong, the error does not add to the next one. The holes therefore line up with those in the matching part. It is also quicker to check each position.
+
+== 5.2 | Wastage: cutting material away | Saws, drills, lathes, mills and lasers. (Topic 10)
+S: Wastage means shaping by removing material. It is accurate and flexible, but what you remove was paid for.
+<<<
+## Processes
+| Process | What moves | Makes |
+| **Sawing** | blade | straight or curved cuts |
+| **Drilling** | tool turns and moves down | round holes |
+| **Turning** (lathe) | **work** turns, tool moves along | cylinders, cones |
+| **Milling** | **tool** turns, work moves | flat faces, slots, pockets |
+| **Routing** | fast cutter moves over wood | edges, grooves, housings |
+| **Planing, chiselling** | edge | flat faces, joints |
+| **Abrading** | file, belt sander, abrasive paper | fine shape, smooth surface |
+| **Laser cutting** | light beam | thin sheet, engraving |
+| **Die cutting** | shaped blade | card, thin sheet |
+
+## Speed
+Large diameters and hard materials need **slower** rotation. **Coolant** takes away heat, washes away chips and gives a better surface. **Feed** is how fast the tool advances.
+
+## On the lathe
+**Facing**: flat end. **Parallel turning**: smaller diameter. **Taper turning**: cone. **Knurling**: pattern for grip. **Parting off**: cutting free. **Drilling**: from the tailstock.
+
+## Laser cutter
+Fast, precise, **no tool wear**, no clamping force. It suits acrylic, card and thin plywood. It leaves burnt edges on wood, cannot cut thick metal in a school, and must never cut PVC.
+
+## Sheet metal
+**Tin snips**, **guillotine**, **notcher**, **nibbler**. **Piercing** makes the hole that you want; **blanking** makes the piece that you want.
+>>>
+W: On a lathe the work turns; on a mill the tool turns.
+W: A laser removes a small width, the **kerf**. Allow for it in tight joints.
+W: Never leave the chuck key in the chuck.
+M: Difference between turning and milling :: turning: **work rotates**; milling: **cutter rotates**
+M: Kerf :: the **width of material removed** by a cut
+M: Three jobs of coolant :: **cools**, **lubricates**, **washes away chips**
+C: Which process makes a grip pattern on a metal handle? | facing | *knurling | milling | parting | Pressed diamond pattern.
+C: Which process suits 40 name badges in 3 mm acrylic? | turning | *laser cutting | forging | casting | Sheet, precise, quick.
+C: What should happen to drill speed for a larger bit? | faster | *slower | stay the same | reverse | Edge speed rises with diameter.
+C: In blanking, which part is kept? | the hole | *the piece cut out | the coolant | the die | Piercing keeps the sheet.
+Q: [5] Describe how a stepped aluminium knob with a central hole and a gripping surface would be made on a centre lathe.
++ held in chuck :: chuck
++ faced off :: faced|facing
++ parallel turned to diameters :: parallel|turn
++ centre drill and drill from tailstock :: drill|tailstock
++ knurled :: knurl
++ parted off, deburred :: part|deburr|file
+A: The bar is held in the three-jaw chuck and the end is faced. A tool turns the larger and then the smaller diameter by parallel turning. A knurling tool is pressed in to make the grip. A centre drill in the tailstock starts the hole, and a twist drill finishes it. Coolant is used throughout. Finally the knob is parted off and the edges are deburred.
+
+== 5.3 | Forming, adding and joining | Shape without waste. (Topic 10)
+S: Forming changes shape with heat or force. Addition builds a product by joining pieces or by adding layers.
+<<<
+!fig vacuum
+## Thermoplastic sheet
+**Vacuum forming**
+!flow Steps | clamp the sheet | heat until soft | blow a bubble to stretch it evenly | raise the mould | pump out the air: atmospheric pressure pushes the sheet down | cool, release, trim
+The mould needs a **draft angle** (about 3–5° or more), **rounded corners**, **vent holes**, a smooth surface and no undercuts.
+**Line bending**: a hot wire or strip heats one line; the sheet is bent on a former and held until cool.
+**Drape forming**: a hot sheet is laid over a former and held with cloth.
+
+## Wood
+**Laminating**: thin veneers and glue are pressed in a former. The grain follows the curve, so the shape is strong. **Steam bending** softens solid wood.
+
+## Metal
+**Folding**, **rolling**, **beating**. **Annealing** softens metal that has become work-hardened.
+
+## Joining
+| | Temporary | Permanent |
+| **Wood** | screws, knock-down fittings | glued joints: dowel, mortise and tenon, dovetail, finger |
+| **Metal** | nuts and bolts, machine screws | welding, brazing, rivets |
+| **Plastic** | snap-fits, screws into bosses | solvent cement, ultrasonic welding |
+**Adhesives**: **PVA** for wood; **epoxy** for unlike materials; **solvent cement** for acrylic; **contact adhesive** for large sheets; **hot melt** for models.
+
+## Additive manufacture
+**3D printing** builds a part in layers from a CAD file. **FDM** melts a filament; **SLA** hardens resin with light; **SLS** fuses powder with a laser.
+>>>
+W: The vacuum does not suck. Atmospheric pressure pushes.
+W: A deep mould makes thin corners. That is webbing or thinning: raise the radius and draft.
+W: Bend acrylic only when it is hot enough, or it cracks. Too hot, and it bubbles.
+M: Why a mould for vacuum forming has a draft angle :: so that the forming can be **released without damage**
+M: Why laminated wood is strong in a curve :: the **grain follows the curve** in **every layer**
+M: Annealing :: **heating and cooling** metal to **soften** it after work hardening
+C: What pushes the sheet over the mould? | the heater | *atmospheric pressure | a ram | water | Air has been removed below.
+C: Which adhesive joins steel to oak? | PVA | *epoxy | solvent cement | water | Unlike materials.
+C: Which joint has the strongest resistance to being pulled out of a drawer front? | butt | *dovetail | dowel | halving | Angled tails.
+C: Which 3D printing method uses a melted filament? | SLA | SLS | *FDM | CNC | Fused deposition modelling.
+Q: [6] With notes, describe how a tray for a chocolate box is vacuum formed from HIPS, and two features of the mould.
++ clamp and heat sheet :: clamp|heat|soft
++ mould raised :: raise|platen
++ air removed :: removes the air|air is|pump
++ atmospheric pressure forces sheet :: pressure|push|forc
++ cooled and trimmed :: cool|trim|cut
++ draft angle :: draft|taper|angle
++ vent holes or rounded corners :: vent|holes|round|radius
+A: The HIPS sheet is clamped above the mould and heated until it is soft. The mould is raised on the platen and the pump removes the air. Atmospheric pressure pushes the sheet tightly over the mould. It is cooled, released and trimmed with a cutter. The mould has a draft angle so that the tray comes off easily, and small vent holes in the deep corners so that no air is trapped.
+
+== 5.4 | Finishing and short-run printing | Protect, please, inform. (Topic 10)
+S: A finish protects a material, changes how it looks or feels, or carries information. Preparation decides the quality.
+<<<
+## Why finish?
+**Protection** from water, oxygen, UV, wear. **Appearance**: colour, shine. **Hygiene**: easy to clean. **Function**: grip, insulation, low friction.
+
+## By material
+| Material | Finishes |
+| **Wood** | oil, wax, varnish, stain, paint, preservative |
+| **Ferrous metal** | paint, **galvanising** (dipped in zinc), **powder coating**, plastic dip coating, plating |
+| **Aluminium** | **anodising**, powder coating, polishing |
+| **Plastic** | polishing edges, texture from the mould, vinyl |
+| **Paper and board** | varnish, UV varnish, lamination, embossing, foil blocking |
+
+## Preparation
+!flow Before you paint steel | remove rust and scale | degrease | key the surface with abrasive | primer | undercoat | top coats, rubbed down between
+
+## Powder coating
+Electrically charged powder is attracted to the earthed metal, and then melts and flows in an oven at about **180–200 °C**. It is tough, even, with little waste and no solvent.
+
+## Printing short runs
+| Process | How | Good for |
+| **Digital (inkjet, laser)** | no plates; every copy can differ | under a few hundred |
+| **Screen printing** | ink pushed through a mesh with a stencil | T-shirts, signs, bold colours |
+| **Vinyl cutting** | plotter cuts self-adhesive film | logos, windows |
+| **Sublimation** | heat turns dye to gas, into polyester | mugs, sportswear |
+>>>
+W: "Paint it" is not enough. Name the preparation, the finish and why.
+W: Galvanising is zinc on steel. Anodising is for aluminium.
+W: Screen printing needs one screen for each colour.
+M: Why surfaces are "keyed" :: a **slightly rough** surface helps the finish to **grip**
+M: Anodising :: an **electrolytic** process that **thickens the oxide layer** on **aluminium**
+M: Advantage of digital printing for 20 posters :: **no plates or screens**, so **low set-up cost**
+C: Which finish suits a steel garden gate for many years without care? | wax | *galvanising | anodising | varnish | Zinc protects even when scratched.
+C: What holds powder on the metal before baking? | glue | *electrostatic attraction | wax | vacuum | Opposite charges.
+C: Which process prints one bold colour on 60 cotton shirts? | lithography | *screen printing | gravure | sublimation on cotton | One screen.
+C: Which step comes first when painting steel? | top coat | primer | *clean and degrease | undercoat | Finish needs a clean surface.
+Q: [5] Recommend a finish for a mild steel bicycle rack in a coastal town. Justify your answer and explain the preparation.
++ galvanised or powder coated :: galvan|powder
++ keeps out water, oxygen, salt :: water|oxygen|salt|corro|rust
++ zinc protects when scratched, or tough coat :: scratch|sacrific|tough|chip
++ clean, degrease, remove rust :: clean|degrease|rust|pickl
++ low maintenance, colour :: maintenance|colour|repaint|years
+A: I would galvanise the rack, then powder coat it. Salt air makes steel rust quickly. The zinc keeps out water and oxygen, and it still protects the steel where a bicycle scratches it. The powder coat adds colour and a second tough barrier, so the rack needs little maintenance. Before dipping, the steel must be degreased and cleaned in acid to remove rust and scale.

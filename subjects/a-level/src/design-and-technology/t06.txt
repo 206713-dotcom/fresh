@@ -1,0 +1,192 @@
+# 6 | AS | Energy, control and technology
+
+== 6.1 | Energy sources and storage | What powers a product, and what it costs. (Topic 11)
+S: Every product needs energy to be made, and many need it to work. A designer chooses the source and reduces the need.
+<<<
+## Sources
+| Source | Kind | For | Against |
+| **Coal, oil, gas** | finite | steady, power on demand | CO₂, pollution |
+| **Nuclear** | finite | very low carbon in use, steady | waste, cost, safety |
+| **Solar** | renewable | silent, small or large scale | needs light, storage |
+| **Wind** | renewable | low running cost | variable, noise, view |
+| **Hydroelectric** | renewable | quick response, storage | floods valleys |
+| **Tidal, wave** | renewable | tides are predictable | few sites, salt water |
+| **Geothermal** | renewable | steady | special geology |
+| **Biomass** | renewable | uses waste | land, smoke |
+
+## Forms and changes
+**Kinetic**, **potential** (gravitational or elastic), **chemical**, **electrical**, **thermal**, **light**, **sound**. Energy is never destroyed, but some always becomes waste heat.
+**Efficiency = useful energy out ÷ energy in × 100%**
+
+## Storage in products
+| Store | Use |
+| **Alkaline cell** | clocks, remote controls; used once |
+| **Lithium-ion** | phones, tools: high energy for its mass; must be protected from damage and heat |
+| **Supercapacitor** | very fast charge; small store |
+| **Spring, elastic** | wind-up torch, toy |
+| **Flywheel** | smooths a machine |
+
+## Designing for less energy
+Automatic switch-off, LED light, insulation, lower mass, human power. A wind-up radio needs no battery and no socket: Trevor Baylis invented his in the early 1990s with places far from the electricity network in mind.
+>>>
+W: Renewable is not free of impact. Panels and turbines need materials.
+W: "Energy is lost" means that it becomes a form we cannot use.
+W: Give the unit: kWh or joules for energy, watts for power.
+M: Renewable source :: one that is **replaced naturally** as fast as it is **used**
+M: Efficiency formula :: **useful energy out ÷ total energy in × 100%**
+M: Why lithium-ion cells suit portable tools :: they store **much energy for their mass** and can be **recharged**
+C: Which renewable source is most predictable? | wind | solar | *tidal | wave | The moon keeps time.
+C: A motor uses 200 J and gives 150 J of movement. What is its efficiency? | 50% | *75% | 133% | 25% | 150 ÷ 200.
+C: Which store charges fastest? | lead-acid | alkaline | *supercapacitor | lithium-ion | But holds less.
+C: Which energy change happens in a wind-up torch? | light to kinetic | *elastic potential to kinetic to electrical to light | chemical to sound | thermal to light | Follow the chain.
+Q: [6] Evaluate solar power as the source for street lights in a Malaysian village.
++ no cable or grid needed :: grid|cable|wire
++ strong sun all year, low running cost :: sun|running cost|free
++ no emissions in use :: emission|carbon|pollut|co2
++ battery needed for the night :: battery|night|store|storage
++ rain, cloud, shade, dirt reduce output :: cloud|rain|shade|dirt
++ purchase cost, theft, maintenance :: initial|purchase|theft|maintenance|replace
++ judgement :: overall|suitable|however|therefore
+A: Solar lights need no cable to the grid, so they suit a remote village. Malaysia has strong sunlight all year, the running cost is low, and there are no emissions in use. However, a battery is needed for the night and must be replaced after some years. Clouds, shade and dirt reduce the output, and the initial price is high. Overall it is suitable if the panel is large enough for several cloudy days and somebody is trained to maintain it.
+
+== 6.2 | Mechanisms | Change force, speed, direction. (Topic 11)
+S: A mechanism takes an input motion and force, and gives the output that you need. You cannot get more work out than you put in.
+<<<
+## Kinds of motion
+**Linear**: straight. **Rotary**: round. **Reciprocating**: to and fro in a line. **Oscillating**: swinging.
+
+## Levers
+| Class | In the middle | Example |
+| **First** | fulcrum | scissors, crowbar |
+| **Second** | load | wheelbarrow, nutcracker |
+| **Third** | effort | tweezers, fishing rod |
+**Moment = force × distance from the pivot.** In balance: effort × its distance = load × its distance.
+**Mechanical advantage (MA) = load ÷ effort. Velocity ratio (VR) = distance moved by effort ÷ distance moved by load.** Efficiency = MA ÷ VR × 100%.
+
+## Gears and pulleys
+**Gear ratio = teeth on driven ÷ teeth on driver.** Driver 20, driven 60: ratio **3 : 1**. The output turns three times slower, with about three times the torque.
+An **idler** gear changes the direction and not the ratio. A **compound train** multiplies ratios. **Belts** run quietly and can slip; **toothed belts** and **chains** do not slip.
+
+## Changing motion
+| Mechanism | Changes |
+| **Rack and pinion** | rotary to linear |
+| **Cam and follower** | rotary to reciprocating |
+| **Crank and slider** | rotary to reciprocating, and back |
+| **Worm and wheel** | large reduction, turns the axis 90°, usually cannot be driven backwards |
+| **Bevel gears** | turn the axis 90° |
+| **Screw thread** | rotary to linear, large force |
+| **Linkages** | direction and size of movement |
+
+## Friction
+**Bearings** and **lubricant** reduce it; brakes and grips need it.
+>>>
+W: More force means less movement. No mechanism gives both.
+W: An idler does not change the gear ratio.
+W: Use distance from the pivot at right angles to the force.
+M: Gear ratio for a 15-tooth driver and a 45-tooth driven gear :: **45 ÷ 15 = 3**, so **3 : 1**, slower and stronger
+M: Which mechanism changes rotary to linear in a sliding gate :: **rack and pinion**
+M: Two features of a worm drive :: **large speed reduction** and it usually **cannot be driven backwards**
+C: What class of lever is a wheelbarrow? | first | *second | third | none | The load is in the middle.
+C: A 10-tooth gear at 300 rpm drives a 30-tooth gear. What is the output speed? | 900 rpm | *100 rpm | 30 rpm | 300 rpm | One third.
+C: Which gives a to-and-fro motion with pauses? | bevel gear | *shaped cam | chain | idler | The profile sets the dwell.
+C: Which drive never slips and links distant shafts? | flat belt | *chain | V-belt | friction wheel | Like a bicycle.
+Q: [5] A lever has an effort of 50 N acting 0.6 m from the pivot. The load is 0.15 m from the pivot. Calculate the largest load that can be balanced and the mechanical advantage. State one way to increase it.
++ moment 50 × 0.6 = 30 N m :: 30
++ load = 30 ÷ 0.15 :: 30 ÷|30 /|30/
++ 200 N :: 200
++ MA = 4 :: = 4|is 4|of 4
++ longer effort arm or load nearer pivot :: longer|closer|nearer|further
+A: The moment of the effort is 50 × 0.6 = 30 N m. The load is 30 ÷ 0.15 = 200 N. The mechanical advantage is 200 ÷ 50 = 4. It could be increased with a longer effort arm, or by moving the load nearer to the pivot.
+
+== 6.3 | Control systems | Input, process, output, and feedback. (Topic 11)
+S: Any controlled product can be described by a block diagram. The same picture works for a toaster, a lift and a factory.
+<<<
+!flow Open loop: a simple toaster | input: lever and timer | process: count time | output: heater
+!flow Closed loop: an oven | input: set 180 °C | process: compare with sensor | output: heater on or off | feedback: sensor measures again
+
+## Feedback
+**Negative feedback** reduces the difference between the wanted and the real value. It keeps things stable. **Open loop** has no check, and is cheaper and simpler.
+
+## Parts
+| Block | Component | Reacts to or does |
+| **Input** | switch, LDR, thermistor, microphone, infrared sensor | press, light, temperature, sound, presence |
+| **Process** | transistor, comparator, timer, logic gate, **microcontroller** | decide, count, delay |
+| **Driver** | transistor, relay | small signal controls large current |
+| **Output** | LED, motor, solenoid, buzzer | light, turn, push, sound |
+
+## Amplification
+A sensor gives a small signal. An **amplifier** or **transistor** makes it large enough to run an output.
+
+## Microcontroller
+A small programmable chip. One circuit does many jobs, because the **program** can be changed. There are fewer components, and the product is smaller. Against: it needs programming skill and is hard to repair.
+
+## Levels of control
+| Level | Person does | Example |
+| **Manual** | everything | hand drill |
+| **Semi-automatic** | loads and starts | pillar drill with power feed |
+| **Automatic** | watches over | CNC cell with robot loading |
+>>>
+W: A sensor is an input. A heater is an output.
+W: A thermistor changes resistance with temperature; an LDR with light.
+W: Feedback means that the output is measured and compared.
+M: Closed-loop system :: the **output is measured** and **fed back** to be **compared** with the wanted value
+M: Why a transistor is used before a motor :: a **small current** from the chip **controls a larger one**
+M: Advantage of a microcontroller :: **function can be changed by program**, with **fewer components**
+C: Which is an input component? | motor | *LDR | buzzer | LED | It senses light.
+C: Which product uses closed-loop control? | a torch | *an air conditioner with thermostat | a doorbell | a hand saw | It measures and compares.
+C: Which device pushes a bolt when current flows? | thermistor | *solenoid | LDR | capacitor | Electromagnet and plunger.
+C: What is semi-automatic? | no human at all | *a person loads, the machine works the cycle | hand tools only | remote work | Shared.
+Q: [6] Describe a control system for an automatic greenhouse window. Include input, process, output and feedback.
++ thermistor or temperature sensor :: thermistor|sensor
++ set value compared :: compare|set|threshold
++ microcontroller or comparator :: microcontroller|comparator|program
++ transistor or relay drives motor :: transistor|relay|driver|amplif
++ motor with worm or rack opens :: motor|rack|worm|gear
++ temperature falls and is measured again :: again|measured|falls|continu
+A: A thermistor senses the air temperature. A microcontroller compares the value with a set temperature, for example 28 °C. When it is higher, the chip switches a transistor, which allows a larger current to flow through a motor. The motor opens the window through a worm gear, which also holds it in place. As cooler air enters, the temperature falls. The sensor measures it again, and this feedback closes the window when the set value is reached.
+
+== 6.4 | Innovation and digital making | New ideas, better ideas, and machines that build them. (Topic 12)
+S: Some products appear because a technology makes them possible. Others appear because people want them. Most successful products need both.
+<<<
+## Words
+| Word | Meaning | Example |
+| **Invention** | something that did not exist | the first light bulb |
+| **Innovation** | an idea put to successful use, often improving something | cyclone in a vacuum cleaner |
+| **Evolution** | small improvements over many years | the bicycle, the telephone |
+**Technology push**: research creates a product before people ask for it (laser, microwave oven). **Market pull**: demand leads to it (lighter suitcases, lower-emission cars).
+
+## Protecting ideas
+**Patent**: how something works; usually up to 20 years. **Registered design**: how it looks. **Trademark**: name or logo. **Copyright**: writing, images, music, software, automatic in most countries.
+
+## CAD
+| For | Against |
+| fast changes, accurate, easy to copy | software and training cost |
+| tests and renders before making | data loss, viruses |
+| shared across the world, sent to CAM | good pictures may hide weak ideas |
+
+## CAM
+**Laser cutter, vinyl cutter, CNC router, CNC mill, CNC lathe, 3D printer.** The software makes a **toolpath** in **G-code**. **CNC** means computer numerical control.
+Benefits: same quality each time, complex shapes, runs day and night, less danger. Limits: high purchase cost, skilled programming, a stop if the machine fails, loss of hand skills.
+
+## Emerging technology
+**Additive manufacture** of spare parts and implants, **generative design** in which software grows a light structure, **AI**, **Internet of Things**, **virtual reality** to walk round a car before it is built, **robots** that work safely beside people.
+>>>
+W: An invention that nobody uses is not yet an innovation.
+W: A patent must be new. Showing your idea in public first can lose it.
+W: CAD is designing; CAM is making. Do not mix them.
+M: Technology push and market pull :: push: a **new technology** leads to products; pull: **customer demand** leads to them
+M: What a patent protects :: **how an invention works**, usually for up to **20 years**
+M: Toolpath :: the **route of the cutter or nozzle**, made from the CAD file and sent as **G-code**
+C: Which is market pull? | the discovery of the laser | *smaller washing machines for small flats | the first transistor | graphene | People asked.
+C: What protects a company's logo? | patent | *trademark | G-code | copyright only | Registered sign.
+C: Which is a CAM machine? | a digital camera | *a CNC router | a scanner | a monitor | It makes.
+C: What is generative design? | hand sketching | *software proposes forms from loads and limits | copying | group work | Often light, organic shapes.
+Q: [6] Discuss the effects of introducing CNC machines in a small furniture workshop.
++ accuracy and repeatability :: accura|repeat|consisten|identical
++ speed or longer hours :: fast|speed|hours|night
++ complex shapes, quick changes :: complex|change|custom
++ less waste through nesting :: waste|nest
++ high purchase and training cost :: cost|training|loan|expens
++ jobs or craft skills :: job|skill|craft|worker
++ risk when it breaks, maintenance :: break|maintenance|fail|stop
+A: CNC machines cut parts accurately and repeatedly, so less time is spent on fitting. They work fast, can run for long hours and can cut complex shapes that are easy to change for a customer. Software nests the parts, which reduces waste. On the other hand, the purchase and training are expensive for a small firm, and all production stops if the machine fails. Some hand skills may be lost, although workers can move to assembly and finishing.

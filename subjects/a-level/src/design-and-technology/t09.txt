@@ -1,0 +1,181 @@
+# 9 | A2 | Quality, digital systems and the A Level tasks
+
+== 9.1 | Quality systems | Right first time. (Topic 17)
+S: Quality means that a product does what was promised, every time. Finding bad products is expensive; preventing them is cheaper.
+<<<
+## Three ideas
+| | What | When | Example |
+| **Quality control (QC)** | checks products or parts | during and after | measuring every 20th shaft |
+| **Quality assurance (QA)** | plans and systems so that faults do not occur | before and throughout | supplier audits, training, records |
+| **Total quality management (TQM)** | everybody is responsible, all the time | always | next worker treated as a customer |
+
+## Control in practice
+!flow Statistical process control | take samples at fixed times | measure one dimension | plot on a chart | values drift to a limit: adjust | before faults are made
+**Tolerance**: 12.00 ±0.05 mm. **Gauges**: quick checks. **Critical control points**: the places where a mistake would matter most.
+**Visual inspection by camera** compares each product with a perfect image.
+
+## Testing products
+**Destructive** testing (crash, burst) uses samples. **Accelerated life** testing repeats years of use in weeks: a drawer opened 50 000 times by a machine. **User trials** find what engineers did not imagine.
+
+## Standards
+**ISO 9001**: quality management. **ISO 14001**: environmental management. National bodies, such as **SIRIM** in Malaysia or **BSI** in the UK, publish and test standards. A mark tells customers that a product was tested, and helps a firm to export.
+
+## The cost of poor quality
+Scrap, repair, returns, recall, injury, loss of trust. In 2016 Samsung stopped the Galaxy Note 7 after batteries caught fire: the cost was reported in **billions of US dollars**.
+>>>
+W: QC finds faults. QA prevents them. Use both words exactly.
+W: ISO 9001 certifies the system and not the product itself.
+W: Checking everything may be impossible: a match cannot be tested and then sold.
+M: Difference between QA and QC :: QA is a **system that prevents** faults; QC is **checking that finds** them
+M: Why samples are used in destructive testing :: tested products are **destroyed** and **cannot be sold**
+M: TQM :: **every worker** is responsible for **quality at every stage**
+C: Which is quality assurance? | measuring a finished part | *checking and approving suppliers before production | throwing scrap away | a customer return | Prevention.
+C: What does a control chart show? | profit | *whether a process drifts towards its limits | colours | workers' names | Act early.
+C: ISO 14001 is about what? | quality | *environmental management | plugs | screws | The other is 9001.
+C: Which test opens a hinge 100 000 times? | burst | *accelerated life | visual | tensile | Years in days.
+Q: [6] Explain how a manufacturer of children's cots can assure quality and safety.
++ standards for gaps, height, materials :: standard|iso|gap|sirim|bsi
++ check suppliers and materials, non-toxic :: supplier|toxic|paint|material
++ jigs, training, procedures :: jig|train|procedure
++ sampling dimensions during production :: sampl|dimension|gauge|measure
++ load, impact, life tests :: load|impact|strength test|life test|drop
++ records, batch numbers for recall :: record|batch|trace|recall
++ feedback from users :: feedback|complaint|instruction
+A: The cot must meet the national standard, for example for the gaps between the bars. Suppliers are checked, and paint is tested to be non-toxic. Workers are trained, and drilling jigs keep the bars in the right place. During production samples are measured with gauges. Finished cots are tested with loads and repeated impacts. Each cot has a batch number, so that it can be traced and recalled. Complaints from parents are recorded and lead to improvements.
+
+== 9.2 | Digital technology in design and manufacture | Solid models, toolpaths, tags and overlays. (Topic 18)
+S: Digital tools join design, testing, making, selling and service in one stream of data.
+<<<
+## Kinds of CAD model
+| Model | Holds | Use |
+| **Wireframe** | edges only | fast, early |
+| **Surface** | skin | car bodies, styling |
+| **Solid** | volume, mass | engineering, stress tests |
+| **Parametric** | sizes linked by rules | change one number, and all parts follow |
+
+## Virtual testing
+**FEA (finite element analysis)** divides a part into small elements and shows stress in colour. **CFD** shows the flow of air or liquid. Fewer physical prototypes are needed. Results depend on the data that you put in, so real tests are still required.
+
+## CAM, robots, 3D printing
+**CNC** repeats without tiring. **Robots** weld, paint, pack. **Rapid prototyping** gives a part tomorrow. **Rapid tooling** makes moulds quickly.
+
+## Tracking
+| | Bar code | QR code | **RFID** |
+| **Reading** | light, one at a time | camera | radio, many at once, no line of sight |
+| **Data** | little | more | can be changed |
+| **Cost** | almost none | almost none | higher per tag |
+**EPOS** tills send sales data at once, so stock is ordered automatically.
+
+## AR and VR
+**Augmented reality** places digital images on the real world: see a sofa in your room, or see the next assembly step on a machine. **Virtual reality** replaces the real world: walk through a kitchen before it is built.
+
+## Consider the effects
+Work from anywhere; small firms reach the world. But: security, copying of files, cost of updating, dependence, energy for data, and privacy when tags remain active.
+>>>
+W: AR adds to the real view. VR replaces it.
+W: FEA does not prove that a product is safe. It shows where to look.
+W: RFID needs no line of sight, but metal and liquids can disturb it.
+M: Difference between AR and VR :: AR **adds digital content to the real view**; VR **replaces it** with a virtual one
+M: Two advantages of RFID over bar codes :: **no line of sight** and **many tags read at once** (data can be rewritten)
+M: Parametric modelling :: dimensions are **linked**, so changing **one value updates** the model
+C: Which model can calculate mass? | wireframe | *solid | surface | sketch | It knows its volume.
+C: Which tool shows airflow round a helmet? | EPOS | *CFD | RFID | FEA | Computational fluid dynamics.
+C: Which is AR? | a film | *a phone shows a lamp standing on your real desk | a full virtual house in goggles | a bar code | Overlay.
+C: What does EPOS data help with? | welding | *automatic re-ordering of stock | sketching | tempering | Sales in real time.
+Q: [6] Discuss the benefits and limits of virtual testing with finite element analysis in the design of a bicycle frame.
++ shows areas of high stress :: stress|weak|colour
++ changes made quickly, optimise mass :: change|mass|light|optimis
++ fewer prototypes, saves time and money :: prototype|time|money|cost
++ dangerous or extreme loads possible :: danger|extreme|crash
++ depends on correct data and assumptions :: data|assum|accura|input
++ does not show weld defects, real use :: weld|defect|real|fatigue
++ need for skill or software; physical test still :: skill|software|physical|train
+A: FEA shows in colour where the stress is high, for example near the head tube. The designer can change the wall thickness quickly and reduce mass where it is not needed. Extreme loads can be tried without danger, and fewer prototypes save time and money. However, the result depends on correct data and assumptions about the loads. It does not show a poor weld or the way real riders behave. Trained staff and software are needed, and a physical fatigue test is still necessary before sale.
+
+== 9.3 | The Paper 3 design question | Forty marks, step by step. (Paper 3)
+S: The final question gives a situation and leads you through a design in parts. The marks for each part tell you how long to spend.
+<<<
+## The parts in the current format
+| Part | Marks | Usually asks for |
+| **(a)** | 12 | a range of ideas, with notes |
+| **(b)** | 3 | evaluation or selection |
+| **(c)** | 10 | development of the chosen idea with construction, materials, sizes |
+| **(d)** | 8 | a clear drawing of the solution, or details of manufacture |
+| **(e)** | 5 | explanation, for example of a process or quality |
+| **(f)** | 2 | a short point |
+Read the wording of your own paper: the order and the tasks can differ.
+
+## Three ideas that are different
+Change the **principle** and not the colour. For a bicycle rack in a small flat: (1) a pulley lifts it to the ceiling; (2) a post stands between floor and ceiling; (3) a wall hook folds flat. Each gets a sketch, a detail and notes about user, material and function.
+
+## Developing
+!flow Ask of every joint and surface | How is it held? | What if it is wet, dropped, or used by a child? | Which standard size fits? | How is it made in the quantity given? | What can be removed?
+
+## Quantity changes the answer
+For **one**, welded tube and hand finishing are right. For **50 000**, show injection moulding, pressing, snap-fits. Always look for the number in the question.
+
+## Time
+At about **1.5 minutes a mark**, 40 marks need about one hour. Use: read 3, ideas 18, evaluation 4, development 15, final drawing 12, rest 8.
+>>>
+W: Three versions of the same box are one idea.
+W: Notes that only name parts ("handle", "base") earn little. Say why.
+W: Do not leave (e) and (f) empty. They are quick marks.
+M: What makes ideas different :: they use **different principles** of working, not **different colours or sizes**
+M: What to add in development :: **materials, sizes, joints, construction** and **reasons**
+M: Why the production quantity matters :: it decides **the process, tools and materials**
+C: Which are truly different ideas for a book holder? | red, blue, green stands | *a folding wire stand, a clip on the desk edge, a weighted cushion | small, medium, large | oak, pine, ash | Principles.
+C: A 40-mark question in this paper needs about how long? | 20 minutes | *one hour | two hours | 10 minutes | 1.5 minutes a mark.
+C: Which note earns most? | "legs" | "strong legs" | *"25 mm steel tube legs, 1.5 mm wall, bent not welded, so there are fewer joints to fail" | "metal" | Size, material, reason.
+C: For 20 000 units, which joint suits a plastic case? | hand-cut dovetail | *snap-fits | nails | sewing | Moulded in.
+E: [12] Design a stand that holds a tablet computer for a cook in a busy kitchen. Describe three different ideas in notes. (Sketch them as well.)
++ three different principles: stands, hangs, clips
++ notes on material with a reason: wipe-clean, heat-resistant
++ stability and viewing angle, with sizes
++ use with wet hands; protection from splashes
++ storage when not in use
+A: Idea 1: a weighted wedge. A 220 mm wide base in cast aluminium, 600 g, with a slot at 70° holds a tablet up to 12 mm thick. A silicone strip underneath stops it sliding on a wet worktop. It has no moving parts and can go in a dishwasher.
+A: Idea 2: a shelf-edge clamp. A screw clamp opens to 40 mm and grips a shelf. An arm of two links with friction joints lets the cook bring the screen to eye level, and push it away from steam. The worktop stays free. The clamp pads are TPE so that wood is not marked.
+A: Idea 3: a magnetic wall rail. A stainless steel strip 400 mm long is fixed to the tiles. A folding polypropylene case with magnets hangs on it, and its clear front lets wet fingers use the touch screen. The case folds flat to 15 mm and goes in a drawer. All three keep the tablet away from spills, but only the second can be adjusted for users of different height.
+
+== 9.4 | The coursework projects | Component 2 and Component 4. (Coursework)
+S: Both projects reward a clear story: a real problem, decisions with reasons, a product that is tested, and an honest evaluation.
+<<<
+## Component 2: analyse and improve (AS)
+!flow About 45 hours | choose a product with a weakness that you can measure | analyse it, use it, test it | specify improvements | develop with models | make the improved product or part | test old and new in the same way
+Choose something small that you can handle: a bag clip, a lunch box, a lamp, a jar opener. The best evidence is a **before and after** measurement: "Opening time fell from 14 s to 6 s for five users above 65."
+
+## Component 4: design, realise and manufacture (A Level)
+!flow About 55 hours | a real user and context | research and specification | ideas and development | a finished prototype | testing with the user | plan for manufacture in quantity
+The last step is what makes it an A Level project: say how the product would be made in **thousands**, with processes, materials, jigs, quality checks and cost.
+
+## Evidence
+Photograph every stage, also the failures. Write short notes beside the picture. Date your models. Show **who** gave feedback, and **what you changed** because of it.
+
+## Common losses
+| Problem | Remedy |
+| **20 pages of copied research** | one page: findings and what they mean for the design |
+| **One idea, decided on day one** | explore, then choose with the specification |
+| **Beautiful product, no test** | plan the test before you make |
+| **"I am happy with it"** | measure against each point |
+
+## Your own work
+Say what help and which sources you used, including software and AI. Your teacher must be able to confirm that the work is yours.
+>>>
+W: Check the current marking criteria and page limits with your teacher before you begin.
+W: Do not choose a product that you cannot test safely.
+W: A large product is not worth more marks than a small, well-made one.
+M: Strongest evidence of improvement :: the **same test before and after**, with **numbers and real users**
+M: What the A Level project adds to a prototype :: a **plan for manufacture in quantity**, with **processes, checks and cost**
+M: What feedback must lead to :: a **recorded change** in the design
+C: Which is the best Component 2 subject? | a whole car | *a can opener that hurts weak hands | a famous chair to copy | a rocket | Small, testable.
+C: Which sentence belongs in an evaluation? | I like it. | *The hook held 6 kg but the specification asked for 8 kg; the joint needs a 5 mm rib. | It took a long time. | My friend helped. | Test, result, next step.
+C: When should a test be planned? | after hand-in | *before making | never | at the exhibition | So that you measure the right thing.
+C: What should photographs of failures show? | that you are careless | *how testing led to a better version | nothing | the weather | Iteration.
+Q: [5] Explain how a student could prove that a redesigned garden tool is better than the original.
++ same task and conditions for both :: same task|same condition|both
++ several target users :: users|gardener|people|participants
++ measure force, time, errors :: force|time|measure|newton
++ comfort rating or interview :: comfort|rating|interview|opinion
++ durability or cost compared :: durab|cost|strength|life
++ compare with specification, report limits :: specification|limit|honest|further
+A: The student should give both tools to several gardeners and ask them to do the same task in the same soil. The force needed can be measured with a newton meter, and the time with a watch. The users rate comfort from 1 to 5 and explain their choice. The strength and cost of the two tools are compared. Finally, each result is judged against the specification, and the student reports limits, such as the small number of testers.
