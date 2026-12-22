@@ -73,6 +73,7 @@ export function writingFacts(text, form) {
   const form_ = {};
   if (form === 'letter') { form_.greeting = /^(dear|to)\b/i.test(first); form_.signoff = /\b(yours|best wishes|kind regards|regards|with love|all my love|love|sincerely|faithfully)\b/i.test(paras.slice(-2).join(' ')); }
   if (form === 'speech') { form_.address = /\b(good (morning|afternoon|evening)|everyone|ladies|councillors|friends|fellow|thank you)\b/i.test(s); form_.you = (s.match(/\b(you|we|us|our)\b/gi) || []).length >= 4; }
+  if (form === 'article' || form === 'news') form_.title = countWords(first.split('\n')[0]) <= 14 && !/[.,;:]$/.test(first.split('\n')[0]);
   if (form === 'report') { form_.title = countWords(first.split('\n')[0]) <= 14 && !/[.!?]$/.test(first.split('\n')[0]); form_.headings = s.split('\n').filter((l) => l.trim() && countWords(l) <= 6 && !/[.!?,;:]$/.test(l.trim())).length >= 2; form_.recommend = /\b(recommend|suggest|propose|should)\b/i.test(s); }
   return {
     words: total, paragraphs: paras.length, sentences: sentences.length,

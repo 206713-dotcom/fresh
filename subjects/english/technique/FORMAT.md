@@ -42,7 +42,7 @@ Never state other numbers (assessment objective wording, band marks, exact part 
   "earns": ["What gains marks, one point per line"],                   // 3–5
   "tryit": { "question": "A new question on the same text [marks]", "checklist": ["Did you…?"], "sample": "A good sample answer, shown after they try" },
   "check": [ { "q": "Technique question", "options": ["a","b","c","d"], "answer": 0, "why": "One-sentence explanation" } ],  // exactly 4
-  "practice": "comprehension"          // optional: the Practice Desk task id (comprehension, summary, language, extended, directed, evaluation, descriptive, narrative)
+  "practice": "comprehension"          // optional: the Practice Desk task id (comprehension, summary, attitude, short-language, language, extended, directed, evaluation, descriptive, narrative)
 }
 ```
 Composition and directed-writing lessons may use "text" for the task's source text(s) or a short stimulus, and "model" for an annotated model opening or paragraph.

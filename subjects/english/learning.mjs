@@ -1,5 +1,5 @@
 import { chooseDifferent, groupedQuestions, setupClearWriting, setupNewQuestion } from './question-controls.mjs?v=question-bank';
-import { countWords, tasks } from './practice.mjs?v=desk-1';
+import { countWords, tasks } from './practice.mjs?v=desk-2';
 import { labPassages, notebookExercises } from './tool-questions.mjs?v=question-bank';
 
 const objectives = [

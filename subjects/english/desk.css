@@ -134,3 +134,34 @@
 }
 .dk h1, .dk h2 { scroll-margin-top: 5.5rem; }
 @media (max-width: 560px) { .dk h1, .dk h2 { scroll-margin-top: 7rem; } }
+
+/* home: jump to a question part, carry on with a draft */
+.dk-going { margin: 1rem 0 0; }
+.dk-jump { display: grid; gap: .45rem; margin: 1.2rem 0 0; }
+.dk-jump div { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.dk-jump b { flex: 0 0 4.2rem; font-size: .86rem; }
+.dk-jump a { min-height: 36px; padding: 0 .75rem; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: .88rem; font-weight: 700; text-decoration: none; }
+.dk-jump a:hover { border-color: var(--teal-2); }
+.dk-part { scroll-margin-top: 5rem; }
+
+/* the other questions on the same text */
+.dk-same { margin: 1.6rem 0 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--card); }
+.dk-same a { font-weight: 700; }
+
+/* one column: a bar that swaps between the text and your answer, instead of the page's own bar */
+.dk-flip { display: none; }
+@media (max-width: 1119px) {
+  .dk-task .xt-bar { position: static; }
+  .dk-flip { position: sticky; top: 0; z-index: 15; display: flex; gap: .3rem; margin: 1.2rem 0 -.6rem; padding: .4rem 0; background: var(--bg); }
+  .dk-flip button { flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: .8rem; background: var(--card); color: var(--teal); font: 700 .95rem var(--xt-sans); cursor: pointer; }
+  .dk-flip button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--card); }
+}
+@media (max-width: 560px) {
+  .dk-jump b { flex-basis: 100%; }
+  .dk-phead h3 { flex: 1 1 0; min-width: 0; }
+  .dk-les { order: 1; margin-left: auto; }
+  .dk-meta { order: 2; flex-basis: 100%; }
+  .dk-grid { gap: .45rem; }
+  .dk-card { padding: .55rem .8rem; row-gap: 0; box-shadow: none; }
+  .dk-part { scroll-margin-top: 6.5rem; }
+}

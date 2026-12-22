@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 const dir = new URL('./', import.meta.url);
 const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
-const ids = new Set(), errs = [], TASKS = ['comprehension', 'summary', 'language', 'extended', 'directed', 'evaluation', 'descriptive', 'narrative'];
+const ids = new Set(), errs = [], TASKS = ['comprehension', 'summary', 'attitude', 'short-language', 'language', 'extended', 'directed', 'evaluation', 'descriptive', 'narrative'];
 let n = 0;
 for (const f of files) {
   let list;
