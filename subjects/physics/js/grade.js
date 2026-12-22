@@ -108,6 +108,7 @@
   function unitOf(str) {
     const s = unitWords(norm(str)).replace(/\s*\^\s*/g, '^').replace(/\^\(\s*(-?\d+)\s*\)/g, '^$1').replace(/[*]/g, ' ').replace(/\s*\/\s*/g, ' / ').replace(/[()]/g, ' ').trim();
     if (!s) return null;
+    if (/^k?J\s*\/\s*k?g[\s\/]*°?\s*C$/.test(s)) return unitOf(s.replace(/[\s\/]*°?\s*C$/, ' K'));      // J/(kg °C), specific heat capacity: this C is a degree, not a coulomb
     let sign = 1, f = 1; const d = DIM(0, 0, 0, 0, 0, 0);
     for (const tk of s.split(/\s+/)) {
       if (tk === '/' || tk === 'per') { sign = -1; continue; }
