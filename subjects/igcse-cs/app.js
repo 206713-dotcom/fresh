@@ -1,6 +1,6 @@
 import {practiceSections, practiceView} from './exam/view.mjs?v=editor';
-import {PAPER1} from './content-p1.js?v=3';
-import {PAPER2} from './content-p2.js?v=4';
+import {PAPER1} from './content-p1.js?v=4';
+import {PAPER2} from './content-p2.js?v=5';
 import {TOOLS, mountTool} from './tools.js?v=cs-4';
 import {buildTerms, termsPage, mountTerms} from './terms.js?v=2';
 import {mountFx} from './fx.js';
@@ -558,7 +558,7 @@ function render(focus = false) {
   if (route.page === 'exam') {
     const work = document.getElementById('cs-practice-work');
     const section = route.section;
-    import('./exam/practice.mjs?v=run-3').then(({mountPractice}) => {
+    import('./exam/practice.mjs?v=run-4').then(({mountPractice}) => {
       if (!work.isConnected) return;
       work.replaceChildren();
       mountPractice(work, section);

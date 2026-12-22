@@ -61,8 +61,8 @@ test('there are at least three written questions for every lesson, and the old o
 
 test('mark points add up, the model answer earns every mark and a wrong answer earns few', () => {
   for (const [t, list] of Object.entries(MORE)) list.forEach((w, i) => {
-    const name = `${t}[${i}] ${w.q.slice(0, 70)}`, any = /^State four functions/.test(w.q);
-    if (any) assert.ok(w.markScheme.length > w.marks, name); else assert.equal(w.markScheme.length, w.marks, name);
+    const name = `${t}[${i}] ${w.q.slice(0, 70)}`, any = /State four|\b[Tt]wo (?:benefits|advantages|differences|ways)|Justify each choice/.test(w.q);   // more points than marks: any of them count
+    if (any) assert.ok(w.markScheme.length >= w.marks, name); else assert.equal(w.markScheme.length, w.marks, name);
     const right = mark(w, w.model);
     assert.equal(right.score, w.marks, `${name}\nmissed: ${w.markScheme.filter((p, k) => !right.hits[k]).join(' | ')} (${right.flag})`);
     const bad = WRONG[t][i] ?? wrongTable(w), r = mark(w, bad);
@@ -128,7 +128,7 @@ test('truth tables and circuits match their expressions', () => {
   assert.equal(n, 5);
   const gates = all.find(x => /^Each row of the table gives the outputs of one logic gate/.test(x.w.q)).w;
   gates.table.rows.forEach(([bits], i) => assert.equal(['00', '01', '10', '11'].map(p => value(parse(`A ${trueCell(gates, i, 1)} B`), { A: +p[0], B: +p[1] })).join(', '), bits));
-  const given = all.find(x => /uses one NOT gate and one other gate/.test(x.w.q)).w;
+  const given = all.find(x => /uses one NOT gate and one AND gate/.test(x.w.q)).w;
   given.table.rows.forEach(([a, b, x]) => assert.equal(value(parse('A AND (NOT B)'), { A: +a, B: +b }), +x));
 });
 

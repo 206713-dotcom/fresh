@@ -1,7 +1,7 @@
 import { drills, scenarios, writtenQuestions } from './questions.mjs';
 import { tables, flowcharts, sql } from './skills.mjs';
 import { moreScenarios } from './scenarios-more.mjs';
-import { moreDrills, moreSql, moreTraces, moreTruths } from './skills-more.mjs';
+import { moreDrills, moreSql, moreTraces, moreTruths } from './skills-more.mjs?v=2';
 import { generatedDrill, generatedScenario, generatedWritten, generatedTrace, generatedTruth, generatedFlowchart, generatedSql } from './generated.mjs';
 
 // `more` are originals added later. Drafts are saved by slot: the numbers the first originals and the generated questions

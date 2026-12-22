@@ -1,4 +1,4 @@
-import { banks, writtenBank, writtenMarks } from './bank.mjs?v=2';
+import { banks, writtenBank, writtenMarks } from './bank.mjs?v=3';
 import { pythonModels } from './python-models.mjs';
 import { books } from './skills.mjs';
 import { wireCodeEditor } from './editor.mjs';

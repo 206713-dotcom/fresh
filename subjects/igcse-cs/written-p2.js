@@ -27,7 +27,7 @@ export const MORE_P2 = {
     }),
     q('7.1', 4, 'Explain the difference between iterative testing during the coding stage and the final testing stage. Give one reason why each is needed.', [
       'Iterative testing tests each module while the program is being written',
-      'Errors are found and corrected early, before the modules are joined together / before more code depends on them',
+      'Errors are found and corrected early (before the modules are joined together) / bugs are fixed early / errors are fixed before more code depends on them',
       'Final testing tests the whole program after it is finished, using test data',
       'It checks that all the modules work together / that the program meets the requirements',
     ], 'Iterative testing tests each module while the program is being written. Errors are found and corrected early, before the modules are joined together. Final testing tests the whole program after it is finished, using a range of test data. It checks that all the modules work together and that the program meets its requirements.'),
@@ -78,7 +78,7 @@ export const MORE_P2 = {
       'Uses LENGTH (to check for exactly 6 characters)',
       'Uses SUBSTRING (to check that the first character is "P")',
       'A WHILE or REPEAT loop (that asks again until both rules are met)',
-      'Outputs an error message while the code is wrong',
+      'Outputs an error message (while the code is wrong) / outputs that the code is not valid / outputs invalid code',
       'Outputs "Accepted" (after the loop)',
     ], 'DECLARE Code : STRING\nOUTPUT "Enter the product code"\nINPUT Code\nWHILE LENGTH(Code) <> 6 OR SUBSTRING(Code, 1, 1) <> "P" DO\n    OUTPUT "Error: 6 characters, starting with P"\n    INPUT Code\nENDWHILE\nOUTPUT "Accepted"', {
       test: [{inputs: ['P123', 'Q12345', 'P12345'], out: ['Enter the product code', 'Error: 6 characters, starting with P', 'Error: 6 characters, starting with P', 'Accepted']}],
@@ -93,8 +93,8 @@ export const MORE_P2 = {
     }),
     q('7.5', 4, 'Marks from 0 to 100 inclusive should be accepted. A programmer writes the condition `IF Mark > 0 AND Mark < 100 THEN`. (a) Give two values that would show the error, and state what the program does with them. (b) Explain why testing with the mark 60 would not find the error. (c) Write the correct condition.', [
       '(a) The marks 0 and 100',
-      '(a) They are rejected, but they should be accepted',
-      '(b) 60 is normal data, so it is accepted by both the wrong condition and the correct one',
+      '(a) They are rejected (but they should be accepted) / they are not accepted',
+      '(b) The mark 60 is accepted by both conditions / it works with either condition / it is accepted by the wrong condition and the correct one',
       '(c) IF Mark >= 0 AND Mark <= 100 THEN',
     ], '(a) The marks 0 and 100. The program rejects them, but they should be accepted.\n(b) 60 is normal data in the middle of the range, so it is accepted by the wrong condition and by the correct one.\n(c) IF Mark >= 0 AND Mark <= 100 THEN'),
     q('7.6', 5, 'Complete the trace table for this algorithm when the input is 582. State the output, and state the purpose of the algorithm.', [
@@ -104,22 +104,22 @@ export const MORE_P2 = {
       'The output is 15',
       'Purpose: it adds up / finds the sum of the digits of the number',
     ], 'Loop   Digit   Total   Number\n1st   2   2   58\n2nd   8   10   5\n3rd   5   15   0\nThe output is 15.\nThe purpose of the algorithm is to find the sum of the digits of the number.', {
-      code: 'INPUT Number\nTotal ← 0\nWHILE Number > 0 DO\n    Digit ← Number MOD 10\n    Total ← Total + Digit\n    Number ← Number DIV 10\nENDWHILE\nOUTPUT Total',
+      code: 'INPUT Number\nTotal ← 0\nWHILE Number > 0 DO\n    Digit ← MOD(Number, 10)\n    Total ← Total + Digit\n    Number ← DIV(Number, 10)\nENDWHILE\nOUTPUT Total',
       table: {num: true, head: ['Loop', 'Digit', 'Total', 'Number'], rows: [['1st', '', '', ''], ['2nd', '', '', ''], ['3rd', '', '', '']]},
       probe: {inputs: ['582'], at: 'ENDWHILE', cols: ['Digit', 'Total', 'Number'], out: '15'},
     }),
-    q('7.6', 5, 'The input data for this algorithm is 14, 9, 21, 6, 18. Complete the trace table to show the values at the end of each time round the loop, and state the output.', [
+    q('7.6', 5, 'The input data for this algorithm is 14, 9, 21, 6, 18. Complete the trace table to show the values at the end of each time round the loop. State the output, and what it tells you about the data.', [
       'Value column: 14, 9, 21, 6, 18',
       'High column: 14, 14, 21, 21, 21',
       'Low column: 14, 9, 9, 6, 6',
-      'High and Low both start with the first value, 14 / Low changes only at 9 and 6, and High changes only at 21',
-      'The output is 15 (the range, 21 − 6)',
-    ], 'Count   Value   High   Low\n1   14   14   14\n2   9   14   9\n3   21   21   9\n4   6   21   6\n5   18   21   6\nHigh and Low both start with the first value, 14.\nThe output is 15, which is 21 − 6.', {
+      'The output is 15',
+      'It is the range of the data / the difference between the highest and the lowest values',
+    ], 'Count   Value   High   Low\n1   14   14   14\n2   9   14   9\n3   21   21   9\n4   6   21   6\n5   18   21   6\nThe output is 15.\nThis is the range of the data: the difference between the highest value, 21, and the lowest, 6.', {
       code: 'FOR Count ← 1 TO 5\n    INPUT Value\n    IF Count = 1\n      THEN\n        High ← Value\n        Low ← Value\n    ENDIF\n    IF Value > High\n      THEN\n        High ← Value\n    ENDIF\n    IF Value < Low\n      THEN\n        Low ← Value\n    ENDIF\nNEXT Count\nOUTPUT High - Low',
       table: {num: true, head: ['Count', 'Value', 'High', 'Low'], rows: ['1', '2', '3', '4', '5'].map(n => [n, '', '', ''])},
       probe: {inputs: ['14', '9', '21', '6', '18'], at: 'NEXT Count', cols: ['Value', 'High', 'Low'], out: '15'},
     }),
-    q('7.6', 6, 'The array `List[1:4]` holds 5, 2, 8, 1. This algorithm is one pass of a sort. Complete the trace table to show the array at the end of each time round the loop. State what the pass has done, and what must be added to sort the whole list.', [
+    q('7.6', 6, 'The array `List[1:4]` holds 5, 2, 8, 1. This algorithm is one pass of a sort. Complete the trace table to show the array at the end of each time round the loop. State what the pass has done. Then state what must be added to sort the whole list, and when the sorting can stop.', [
       'Row “1”: 2, 5, 8, 1',
       'Row “2”: 2, 5, 8, 1',
       'Row “3”: 2, 5, 1, 8',
@@ -133,10 +133,10 @@ export const MORE_P2 = {
     }),
     q('7.7', 4, 'This algorithm should keep asking for a password until the user types "sesame", counting the attempts, and then output the number of attempts. Identify the four errors and write a correction for each.', [
       'Line 02: Attempts should start at 0: Attempts ← 0',
-      'Line 05: the password must be read from the keyboard: INPUT Password',
+      'Line 05: input the password: INPUT Password',
       'Line 06: the counter must add 1 to itself: Attempts ← Attempts + 1',
       'Line 07: the loop should end when the password is correct: UNTIL Password = "sesame"',
-    ], 'Line 02: Attempts should start at 0: Attempts ← 0\nLine 05: the password must be read from the keyboard: INPUT Password\nLine 06: the counter must add 1 to itself: Attempts ← Attempts + 1\nLine 07: the loop should end when the password is correct: UNTIL Password = "sesame"', {
+    ], 'Line 02: Attempts should start at 0: Attempts ← 0\nLine 05: input the password: INPUT Password\nLine 06: the counter must add 1 to itself: Attempts ← Attempts + 1\nLine 07: the loop should end when the password is correct: UNTIL Password = "sesame"', {
       code: '01 DECLARE Password : STRING\n02 Attempts ← 1\n03 REPEAT\n04     OUTPUT "Enter the password"\n05     OUTPUT Password\n06     Attempts ← 1 + 1\n07 UNTIL Password <> "sesame"\n08 OUTPUT Attempts',
     }),
     q('7.7', 4, 'This algorithm inputs the heights of 25 students and outputs the average height of those who are taller than 150 cm. Four parts have been left out. Complete the table with the missing parts.', [
@@ -151,7 +151,7 @@ export const MORE_P2 = {
     q('7.7', 5, 'This algorithm in pseudocode outputs the total of ten numbers. Rewrite it so that it also counts how many of the numbers are greater than 50, ignores any negative number and asks for another in its place, and outputs the average of the ten numbers as well as the total and the count.', [
       'Initialises a counter to 0 before the loop',
       'A REPEAT or WHILE loop inputs the number again (while it is negative)',
-      'IF the number is greater than 50, adds 1 to the counter',
+      'IF the number is greater than 50 (adds 1 to the counter)',
       'Calculates the average as Total / 10 after the loop',
       'Outputs the total, the count and the average with messages',
     ], 'DECLARE Total, Number : REAL\nDECLARE Over50, Count : INTEGER\nTotal ← 0\nOver50 ← 0\nFOR Count ← 1 TO 10\n    REPEAT\n        INPUT Number\n    UNTIL Number >= 0\n    Total ← Total + Number\n    IF Number > 50\n      THEN\n        Over50 ← Over50 + 1\n    ENDIF\nNEXT Count\nOUTPUT "Total: ", Total\nOUTPUT "Greater than 50: ", Over50\nOUTPUT "Average: ", Total / 10', {
@@ -167,12 +167,12 @@ export const MORE_P2 = {
       '(d) DECLARE Paid : BOOLEAN',
     ], 'CONSTANT TaxRate ← 0.06\nDECLARE ItemCount : INTEGER\nDECLARE TotalPrice : REAL\nDECLARE Paid : BOOLEAN', {test: [{inputs: [], out: []}]}),
     q('8.1a', 4, 'Complete the table to show the result of each expression.', [
-      'Row “23 DIV 5”: 4',
-      'Row “23 MOD 5”: 3',
+      'Row “DIV(23, 5)”: 4',
+      'Row “MOD(23, 5)”: 3',
       'Row “2 ^ 3 + 1”: 9',
       'Row “NOT (7 > 3 AND 4 <> 4)”: TRUE',
-    ], 'Expression   Result\n23 DIV 5   4\n23 MOD 5   3\n2 ^ 3 + 1   9\nNOT (7 > 3 AND 4 <> 4)   TRUE', {
-      table: {head: ['Expression', 'Result'], rows: [['23 DIV 5', ''], ['23 MOD 5', ''], ['2 ^ 3 + 1', ''], ['NOT (7 > 3 AND 4 <> 4)', '']]}, evaluate: true,
+    ], 'Expression   Result\nDIV(23, 5)   4\nMOD(23, 5)   3\n2 ^ 3 + 1   9\nNOT (7 > 3 AND 4 <> 4)   TRUE', {
+      table: {head: ['Expression', 'Result'], rows: [['DIV(23, 5)', ''], ['MOD(23, 5)', ''], ['2 ^ 3 + 1', ''], ['NOT (7 > 3 AND 4 <> 4)', '']]}, evaluate: true,
     }),
     q('8.1b', 5, 'A car park has a menu: "C" for car costs 5, "M" for motorcycle costs 2 and "B" for bus costs 12. Any other letter is an error. Write an algorithm in pseudocode that inputs the letter and the number of hours and uses a CASE statement to work out the hourly charge. Output the total to pay, or an error message.', [
       'Inputs the letter and the number of hours',
@@ -195,9 +195,9 @@ export const MORE_P2 = {
     }),
     q('8.1b', 4, 'Rewrite this pseudocode so that it does exactly the same job with a WHILE loop instead of a FOR loop. Then state why a FOR loop is the better choice here.', [
       'Sets the counter to 1 before the loop: Number ← 1',
-      'WHILE Number <= 12 DO',
+      'WHILE Number <= 12 DO / WHILE Number < 13 DO',
       'Adds 1 to the counter inside the loop: Number ← Number + 1',
-      'A FOR loop is better because the number of repetitions is known in advance / the FOR loop changes the counter itself, so it cannot be forgotten',
+      'A FOR loop is better because the number of repetitions is known in advance / you know how many times it repeats / it is a count-controlled loop / the FOR loop changes the counter itself (so it cannot be forgotten)',
     ], 'Number ← 1\nWHILE Number <= 12 DO\n    OUTPUT Number * 7\n    Number ← Number + 1\nENDWHILE\nA FOR loop is better because the number of repetitions is known in advance.', {
       code: 'FOR Number ← 1 TO 12\n    OUTPUT Number * 7\nNEXT Number',
       test: [{upTo: 'ENDWHILE', inputs: [], out: Array.from({length: 12}, (_, i) => String((i + 1) * 7))}],
@@ -247,7 +247,7 @@ export const MORE_P2 = {
     q('8.2', 4, 'Write an algorithm in pseudocode that inputs ten names into an array, and then outputs the names in the reverse order to the order in which they were entered.', [
       'Declares an array with ten elements of type STRING: ARRAY[1:10] OF STRING',
       'A loop from 1 to 10 that inputs each name into the array',
-      'A second loop that counts from 10 down to 1: FOR Index ← 10 TO 1 STEP -1',
+      'A second loop that counts from 10 down to 1: FOR Index ← 10 TO 1 STEP -1 / a loop that outputs Names[11 − Index]',
       'Outputs the element of the array using the index: OUTPUT Names[Index]',
     ], 'DECLARE Names : ARRAY[1:10] OF STRING\nDECLARE Index : INTEGER\nFOR Index ← 1 TO 10\n    OUTPUT "Enter a name"\n    INPUT Names[Index]\nNEXT Index\nFOR Index ← 10 TO 1 STEP -1\n    OUTPUT Names[Index]\nNEXT Index', {
       test: [{inputs: [...'ABCDEFGHIJ'], out: [...Array(10).fill('Enter a name'), ...'JIHGFEDCBA']}],
@@ -267,7 +267,7 @@ export const MORE_P2 = {
       ],
     }),
     q('8.3', 3, 'A game stores the ten highest scores in a file. (a) Explain why a file is used instead of an array. (b) Explain why the file must be closed after the scores have been written.', [
-      '(a) The data in an array is lost when the program ends / when the power is turned off, because it is in RAM',
+      '(a) The data in an array is lost when the program ends / is lost when the power is turned off / an array is in RAM, so its data is lost',
       '(a) A file is stored permanently, so the scores can be read the next time the game runs',
       '(b) Closing the file makes sure that all the data is saved / lets another program or part of the program open it',
     ], '(a) An array is held in RAM, so its data is lost when the program ends. A file is stored permanently on secondary storage, so the scores can be read the next time the game runs.\n(b) Closing the file makes sure that all the data has been saved and that another program can open the file.'),
@@ -290,9 +290,9 @@ export const MORE_P2 = {
       'Row “Data type of Indoor”: Boolean',
     ], 'About PLANTS   Answer\nNumber of fields   6\nNumber of records   7\nData type of Price   real\nData type of Indoor   Boolean', {data: PLANTS, table: {head: ['About PLANTS', 'Answer'], rows: [['Number of fields', ''], ['Number of records', ''], ['Data type of Price', ''], ['Data type of Indoor', '']]}}),
     q('9.2', 3, 'A school wants to use the field Name as the primary key of its STUDENTS table. (a) Explain why Name is not suitable. (b) Suggest a suitable primary key and explain why it is better.', [
-      '(a) Two students may have the same name, so it is not unique',
-      '(b) A student ID / registration number field',
-      '(b) Every student has a different ID, so it identifies one record',
+      '(a) Two students may have the same name / the name is not unique',
+      '(b) A student ID field / StudentID / a registration number field',
+      '(b) Every student has a different ID / it is unique / it identifies one record',
     ], '(a) Two students may have the same name, so the field is not unique.\n(b) A student ID field would be suitable. Every student has a different ID, so it identifies one record only.'),
     q('9.3', 4, 'Using the PLANTS table, write an SQL query to display the Name and Price of every flower, with the cheapest first.', [
       'SELECT Name, Price',
@@ -303,7 +303,7 @@ export const MORE_P2 = {
     q('9.3', 4, 'This SQL query is run on the PLANTS table. (a) Write down the output of the query. (b) State what would change if DESC were changed to ASC.', [
       '(a) The plants shown are Mint, Tulip and Rose only',
       '(a) They are in the order Tulip, Rose, Mint',
-      '(a) Only the Name field is shown',
+      '(a) Only the Name field is shown (nothing else is listed)',
       '(b) The same names would be shown in alphabetical order / in the opposite order: Mint, Rose, Tulip',
     ], '(a) Tulip, Rose, Mint. Only the Name field is shown, with one name on each line.\n(b) The same names would be shown in alphabetical order, from A to Z: Mint, Rose, Tulip.', {
       data: PLANTS, code: 'SELECT Name\nFROM PLANTS\nWHERE Indoor = FALSE\nORDER BY Name DESC;', sql: {name: 'PLANTS', run: true, rows: [['Tulip'], ['Rose'], ['Mint']]},
@@ -318,7 +318,7 @@ export const MORE_P2 = {
     q('9.4', 4, 'Using the TRIPS table: (a) state the output of `SELECT COUNT(TripID) FROM TRIPS WHERE Days > 1;` (b) state the output of `SELECT SUM(Places) FROM TRIPS WHERE Full = FALSE;` (c) explain the difference between COUNT and SUM.', [
       '(a) 4',
       '(b) 140',
-      '(c) COUNT gives the number of records that meet the condition',
+      '(c) COUNT gives the number of records (that meet the condition)',
       '(c) SUM adds up the values in a numeric field',
     ], '(a) 4\n(b) 30 + 20 + 45 + 45 = 140\n(c) COUNT gives the number of records that meet the condition. SUM adds up the values in a numeric field.', {
       data: TRIPS, sql: {name: 'TRIPS', queries: [['SELECT COUNT(TripID) FROM TRIPS WHERE Days > 1;', 4], ['SELECT SUM(Places) FROM TRIPS WHERE Full = FALSE;', 140]]},
@@ -340,8 +340,8 @@ export const MORE_P2 = {
       '(c) NOR gate',
     ], '(a) X = (NOT A) AND (NOT B)\n(b)\nA   B   X\n0   0   1\n0   1   0\n1   0   0\n1   1   0\n(c) A NOR gate', {circuit: 'X = (NOT A) AND (NOT B)', table: truth(['A', 'B'], ['X'])}),
     q('10.1', 3, 'A machine has a safety guard sensor G (1 = guard closed) and a start button S (1 = pressed). Its motor should run only when the guard is closed and the button is pressed. (a) Name the logic gate that should connect G and S to the motor. (b) State how many of the four possible input combinations make the motor run. (c) Explain why an OR gate would be dangerous here.', [
-      '(a) AND gate',
-      '(b) 1 combination (G = 1 and S = 1)',
+      '(a) AND (gate)',
+      '(b) 1 (combination: G = 1 and S = 1) / only one combination',
       '(c) With an OR gate the motor would run when the button is pressed even if the guard is open',
     ], '(a) An AND gate\n(b) Only 1 combination, G = 1 and S = 1, makes the motor run.\n(c) With an OR gate the output is 1 when either input is 1, so the motor would run when the button is pressed even if the guard is open.'),
     q('10.2', 4, 'Each row of the table gives the outputs of one logic gate for the inputs 00, 01, 10 and 11, in that order. Complete the table to name each gate.', [
@@ -368,7 +368,7 @@ export const MORE_P2 = {
       'An AND gate joins the outputs of the two gates',
       'B is connected to both gates, the NOR and the XOR',
     ], 'A NOR gate has inputs A and B. An XOR gate has inputs B and C, so input B is connected to both the NOR gate and the XOR gate. The outputs of these two gates are the inputs of an AND gate. The output of the AND gate is X.', {modelCircuit: 'X = (A NOR B) AND (B XOR C)'}),
-    q('10.3', 3, 'The truth table shows the output of a logic circuit that uses one NOT gate and one other gate. (a) Write down the row of the table in which X = 1. (b) Write a logic expression for X.', [
+    q('10.3', 3, 'The truth table shows the output of a logic circuit that uses one NOT gate and one AND gate. (a) Write down the row of the table in which X = 1. (b) Write a logic expression for X.', [
       '(a) A = 1, B = 0 gives X = 1',
       '(b) NOT B',
       '(b) X = A AND (NOT B)',
@@ -386,7 +386,7 @@ export const MORE_P2 = {
       '(a) Rows 110, 111: X = 0, 1',
       '(b) X is always 0, because B is an input to both AND gates, so both outputs are 0',
     ], 'A   B   C   X\n0   0   0   0\n0   0   1   0\n0   1   0   1\n0   1   1   1\n1   0   0   0\n1   0   1   0\n1   1   0   0\n1   1   1   1\n(b) X is always 0, because B is an input to both AND gates, so both of their outputs are 0.', {circuit: 'X = ((NOT A) AND B) OR (B AND C)', table: truth(['A', 'B', 'C'], ['X'])}),
-    q('10.5', 6, 'A greenhouse has three inputs: H = 1 when it is hot, D = 1 when the soil is dry and N = 1 when it is night. The sprinkler W switches on (W = 1) when the soil is dry and it is not night, or when it is hot and the soil is dry. (a) Write a logic expression for W. (b) Complete the truth table.', [
+    q('10.5', 6, 'A greenhouse has three inputs: H = 1 when it is hot, D = 1 when the soil is dry and N = 1 when it is night. The sprinkler W switches on (W = 1) when the soil is dry and it is not night, or when it is hot and the soil is dry. (a) Write a logic expression for W. Do not simplify it. (b) Complete the truth table.', [
       '(a) NOT N joined to D with AND',
       '(a) W = (D AND (NOT N)) OR (H AND D)',
       '(b) Rows 000, 001: W = 0, 0',
@@ -394,10 +394,10 @@ export const MORE_P2 = {
       '(b) Rows 100, 101: W = 0, 0',
       '(b) Rows 110, 111: W = 1, 1',
     ], '(a) W = (D AND (NOT N)) OR (H AND D)\n(b)\nH   D   N   W\n0   0   0   0\n0   0   1   0\n0   1   0   1\n0   1   1   0\n1   0   0   0\n1   0   1   0\n1   1   0   1\n1   1   1   1', {table: truth(['H', 'D', 'N'], ['W']), expr: 'W = (D AND (NOT N)) OR (H AND D)'}),
-    q('10.5', 4, 'A light at the top of the stairs has two switches, A and B, and a power switch, P. The light L is on (L = 1) when the power is on (P = 1) and exactly one of A and B is on. (a) Write a logic expression for L. (b) State the value of L when A = 1, B = 1 and P = 1, and explain why. (c) Name the gates needed.', [
+    q('10.5', 4, 'A light at the top of the stairs has two switches, A and B, and a power switch, P. The light L is on (L = 1) when the power is on (P = 1) and exactly one of A and B is on. (a) Write a logic expression for L that uses only two gates. (b) State the value of L when A = 1, B = 1 and P = 1, and explain why. (c) Name the two gates.', [
       '(a) A XOR B (because exactly one switch must be on)',
       '(a) L = (A XOR B) AND P',
-      '(b) L is 0, because the XOR gate gives 0 when both switches are on',
+      '(b) L is 0, because the XOR gate gives 0 when both switches are on / XOR gives 0 when its inputs are the same',
       '(c) One XOR gate and one AND gate',
     ], '(a) L = (A XOR B) AND P. XOR is used because exactly one switch must be on.\n(b) L is 0. Both switches are on, so the XOR gate gives 0 and the AND gate gives 0.\n(c) One XOR gate and one AND gate.', {modelCircuit: 'L = (A XOR B) AND P'}),
   ],
