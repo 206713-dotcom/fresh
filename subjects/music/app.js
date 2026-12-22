@@ -223,7 +223,7 @@ function auralSetup(part){
   const l=document.createElement('link');l.rel='stylesheet';l.href='aural.css?v=2';document.head.append(l);
   const s=document.createElement('script');s.src='aural.js?v=1';s.onload=ok;s.onerror=()=>{auralLoading=null;no();};document.head.append(s);
  });
- auralLoading.then(()=>{const r=document.querySelector('#au-root');if(r)AURAL.mount(r,part);}).catch(()=>{const r=document.querySelector('#au-root');if(r)r.innerHTML='<p>The Listening workshop could not load. Check your connection, then <a href="#aural">try again</a>.</p>';});
+ auralLoading.then(()=>{const r=document.querySelector('#au-root');if(r){AURAL.mount(r,part);stageHead('aural');}}).catch(()=>{const r=document.querySelector('#au-root');if(r)r.innerHTML='<p>The Listening workshop could not load. Check your connection, then <a href="#aural">try again</a>.</p>';});
 }
 // The worked examples inside each chapter's notes: examples.js, examples-data.js and examples.css, loaded with the first chapter
 let examplesLoading=null;
@@ -259,6 +259,7 @@ function render(){
  const trail=crumbs(id);
  main.innerHTML=trail?'<div class="trail">'+trail+'</div>'+page:page;
  main.classList.toggle('is-home',!id||id==='home');
+ stageHead(id);
  navUpdate(id);
  if(l)examplesSetup(l.id);
  if(!id||id==='home')setupHub();

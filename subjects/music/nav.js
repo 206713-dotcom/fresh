@@ -65,14 +65,14 @@ function sectionPage(key){
  const s=SECTIONS[key];
  const list=(title,items)=>'<section class="map-col"><h2>'+title+'</h2><ol>'+items.map(([h,t,sub,c,n])=>'<li><a href="#'+h+'"'+(c?' style="--c:'+c+'"':'')+'><span class="n">'+(n??'')+'</span><span><strong>'+t+'</strong>'+(sub?'<small>'+sub+'</small>':'')+'</span></a></li>').join('')+'</ol></section>';
  let cols='';
- const theory=lessons.filter(l=>l.group==='Theory essentials');
- if(key==='learn')cols=list('Theory chapters',theory.map((l,i)=>[l.id,l.title,l.intro,'',i+1]))+list('Notation guide',NOTATION.map((n,i)=>['notation.'+n[0],n[1],'','',i+1]))+list('Forms and structure',FORMS.map((f,i)=>['forms.'+f.id,f.name,f.shape,'',i+1]));
- if(key==='areas')cols=list('The seven areas',AREA_ORDER.map(id=>[id,lessons.find(l=>l.id===id).title,AREAS[id].years,AREAS[id].color,AREAS[id].n]))+list('Focus works and starting points',AREA_ORDER.map(id=>[id,AREAS[id].focus,lessons.find(l=>l.id===id).title,AREAS[id].color,AREAS[id].n]))+list('Periods in order',ERAS.map((e,i)=>['timeline',e.name,e.from+'–'+(e.to===2026?'now':e.to),e.color,i+1]));
+ if(key==='learn')cols=list('Notation guide',NOTATION.map((n,i)=>['notation.'+n[0],n[1],'','',i+1]))+list('Forms and structure',FORMS.map((f,i)=>['forms.'+f.id,f.name,f.shape,'',i+1]));
+ if(key==='areas')cols=list('Focus works and starting points',AREA_ORDER.map(id=>[id,AREAS[id].focus,lessons.find(l=>l.id===id).title,AREAS[id].color,AREAS[id].n]))+list('Periods in order',ERAS.map((e,i)=>['timeline',e.name,e.from+'–'+(e.to===2026?'now':e.to),e.color,i+1]));
  if(key==='listen')cols=list('Listening workshop',[['aural.x','Exam-style extract','About ten marks, printed music'],...AURAL_DRILLS.map(([k,t,sub])=>['aural.'+k,t,sub])].map((x,i)=>[...x,'',i+1]))+list('Ear gym drills',Object.entries(DRILLS).map(([k,d],i)=>['ear.'+k,d.name,d.sub,'',i+1]))+list('Simulations',Object.entries(SIMS).map(([k,v],i)=>[k,v.name,v.sub,'',i+1]))+list('Listening rooms',['eras','instruments','ensembles','challenges'].map((k,i)=>[k,explorePages[k][0],explorePages[k][1],'',i+1]));
  if(key==='create')cols=list('Composing, step by step',COMPOSE_STEPS.map((c,i)=>['composing',c[0],c[1].split('. ')[0]+'.','',i+1]))+list('Tools for composing',[['sim-chords','Chord looper','Try progressions and improvise over them.'],['sim-beats','Beat lab','Build grooves in any metre.'],['sim-form','Form builder','Arrange sections and hear the shape.'],['compose','Compose','Write and hear your own score.']].map((x,i)=>[...x,'',i+1]))+list('Performing',PERFORM_STEPS.map((p,i)=>['performing',p[0],'','',i+1]));
  if(key==='exam')cols=list('The three components',[['technique','Paper 1 · Listening','40% · about 1 h 15 min · 70 marks'],['performing','Component 2 · Performing','30% · coursework · 50 marks'],['composing','Component 3 · Composing','30% · coursework · 50 marks']].map((x,i)=>[...x,'',i+1]))+list('Exam technique',TECHNIQUE.map((t,i)=>['technique',t[0],'','',i+1]))+list('Practise',[['quiz','Quiz room','Rounds of ten on any chapter'],['mock','Exam-style listening','Four extracts with mark schemes'],['examcoach','Paper 1 coach','The official specimen, guided'],['practice','Practice questions','Mixed topics with explanations'],['challenges','Listening challenges','Mystery timbres, era and style']].map((x,i)=>[...x,'',i+1]));
  return '<article class="hub-page"><p class="kicker">Score Room · '+s.name+'</p><h1>'+s.h+'</h1><p class="lede">'+s.lede+'</p>'+
-  '<div class="feature-row">'+s.cards.map(([h,t,d,ic])=>'<a href="#'+h+'">'+icon(ic)+'<strong>'+t+'</strong><small>'+d+'</small></a>').join('')+'</div>'+
+  (key==='areas'?areaCards():key==='learn'?chapterCards():'')+
+  '<div class="feature-row">'+s.cards.map(([h,t,d,ic])=>'<a href="#'+h+'" style="--wall:'+SRART.wall(h)+'"><span class="set-pic">'+SRART.scene(h)+'</span>'+icon(ic)+'<strong>'+t+'</strong><small>'+d+'</small></a>').join('')+'</div>'+
   '<div class="map-cols">'+cols+'</div></article>';
 }
 function navUpdate(id){
@@ -126,3 +126,39 @@ function searchSetup(){
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))box.hidden=true;});
  addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();q.focus();}});
 }
+
+// Every page opens on a set: its title and trail on the left, its instruments (art.js) on the stage beside them.
+function stageHead(id){
+ const h=main.querySelector('h1');
+ main.style.setProperty('--wall',SRART.wall(String(id||'learn').split('.')[0]));
+ if(!h||main.classList.contains('is-home')||h.closest('.set'))return;
+ // Listening practice brings its own set (listening.js): only the trail moves in
+ if(h.closest('.lp-room')){const t=main.querySelector('.trail');if(t)h.parentElement.prepend(t);return;}
+ const base=String(id).split('.')[0],box=document.createElement('div'),near=[],parent=h.parentElement;
+ box.className='set'+(lessons.some(l=>l.id===base)?' is-lesson':SECTIONS[base]?' is-section':'');
+ box.style.setProperty('--wall',SRART.wall(base));
+ box.innerHTML='<div class="set-in"><div class="set-copy"></div><div class="set-art">'+SRART.scene(base,'fit')+'</div></div>';
+ const before=h.previousElementSibling;
+ // the name of the site is already in the trail above
+ if(before?.matches('.eyebrow,.kicker')){if(/^Score Room/.test(before.textContent))before.remove();else near.push(before);}
+ near.push(h);
+ let n=h.nextElementSibling;
+ while(n&&(n.matches('.lede,.sr-focus')||parent.closest('.explore-hero'))){near.push(n);n=n.nextElementSibling;}
+ const copy=box.querySelector('.set-copy'),trail=main.querySelector('.trail'),hero=h.closest('.explore-hero,.au-hero');
+ if(trail)copy.append(trail);
+ copy.append(...near);
+ const start=hero?.querySelector('.au-start');if(start)copy.append(start);
+ if(hero)hero.remove();
+ main.prepend(box);
+}
+// Quick questions say in words if an answer was right: show it on the answers themselves too.
+document.addEventListener('click',e=>main.querySelectorAll('.answers').forEach(box=>{
+ const said=box.parentElement.querySelector('.feedback')?.textContent.trim()||'',ok=/^Correct\.( |$)/.test(said),no=said.startsWith('Correct answer: ');
+ if(!ok&&!no)box._pick=null;
+ else if(!box._pick&&box.contains(e.target))box._pick=e.target.closest('button');
+ box.querySelectorAll('button').forEach(b=>{
+  const pick=b===box._pick;
+  b.classList.toggle('right',ok&&pick||no&&said.startsWith('Correct answer: '+b.textContent.trim()+'.'));
+  b.classList.toggle('wrong',no&&pick);
+ });
+}));
