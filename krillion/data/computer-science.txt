@@ -1,0 +1,162 @@
+# Krillion: Computer Science (0478). Format at the top of ../match.js
+? Name an input device.
+~ An input device sends data into the computer; a sensor is an input device too.
+1: keyboard; mouse
+2: microphone | mic; touchscreen | touch screen; webcam | camera | digital camera; scanner
+3: barcode scanner | barcode reader; QR code scanner | QR code reader | QR scanner; joystick; sensor; game controller | gamepad | controller; trackpad | touchpad
+4: 2D scanner; 3D scanner; temperature sensor; fingerprint scanner | fingerprint reader | biometric scanner; motion sensor; light sensor; graphics tablet | drawing tablet; stylus
+5: pressure sensor; keypad; chip reader | card reader; button; remote control; GPS; light pen; acoustic sensor | sound sensor; infrared sensor; humidity sensor | moisture sensor; proximity sensor; gas sensor
+6: trackball | tracker ball; accelerometer; pH sensor; magnetic field sensor; RFID reader; VR controller; steering wheel; magnetic stripe reader; level sensor; flow sensor; gyroscope; facial recognition camera | face scanner; iris scanner | retina scanner
+7: optical mark reader | OMR; OCR | optical character recognition; NFC reader; punch card reader; light gun; dance mat; MIDI keyboard; data glove; foot pedal; smart card reader; concept keyboard
+8: magnetic ink character reader | MICR; digitiser; brain computer interface | EEG headset; Kinect; eye tracker; theremin; sip and puff switch | sip and puff; LiDAR; paper tape reader; Hall effect sensor; spacemouse | 3D mouse; braille keyboard; barometer; Wii Remote; thermocouple; strain gauge
+x: monitor | printer | speaker | projector | actuator :: That is an output device
+? Name an output device.
+~ An actuator turns an electrical signal into movement, for example in a motor or a valve.
+1: monitor | screen | display; printer; speaker | speakers | loudspeaker
+2: headphones | earphones; projector; laser printer; inkjet printer
+3: 3D printer; LED screen | LED display; LCD screen | LCD; actuator; touchscreen; digital light projector | DLP projector | DLP; motor; buzzer
+4: LCD projector; light | lights | lamp | bulb; LED; plotter; VR headset; TV | television; smartboard | interactive whiteboard; earbuds
+5: heater; robot arm | robotic arm; laser cutter; pump; valve; vibration motor | haptic | vibration; bell | alarm; fan
+6: OLED screen | OLED; 2D cutter; 3D cutter; CNC machine; solenoid; dot matrix printer; braille display | refreshable braille display; CRT monitor | CRT; servo; relay
+7: e ink display | e paper | electronic paper; photocopier; thermal printer; seven segment display; billboard; speech synthesiser; smart glasses | AR glasses; label printer; receipt printer
+8: braille embosser | braille printer; hologram | holographic display; card punch; nixie tube; daisy wheel printer; line printer; vinyl cutter; flip dot display; bone conduction headphones; teleprinter | teletype; electrotactile display; haptic suit; oscilloscope; dye sublimation printer
+x: keyboard | mouse | microphone | scanner | webcam :: That is an input device
+? Name a storage device, storage medium or type of memory.
+~ RAM is volatile and holds what is in use; ROM is non-volatile and holds the start-up instructions.
+1: RAM; USB | USB stick | memory stick | flash drive | pen drive | USB flash drive; hard drive | hard disk | HDD | hard disk drive; SSD | solid state drive
+2: ROM; CD; SD card | memory card; DVD; cloud | cloud storage
+3: Blu ray | blu ray disc; cache; register | registers; floppy disk; magnetic tape
+4: virtual memory; external hard drive; CD ROM; flash memory; optical disc | optical; magnetic storage | magnetic; CD-R; CD-RW
+5: DVD-R; DVD-RW; micro SD | micro SD card; server | file server; cassette | cassette tape; EEPROM; EPROM; secondary storage; primary memory; NAND | NAND flash; solid state
+6: DRAM | dynamic RAM; SRAM | static RAM; NAS | network attached storage; NOR; PROM; accumulator; punched card | punch card; NVMe | M.2; DVD-RAM; SIM card; data centre; smart card
+7: L1 cache; L2 cache; L3 cache; RAID; Zip disk | zip drive; DDR4 | DDR5 | DDR; paper tape | punched tape; VRAM; minidisc; LaserDisc; compact flash; SDRAM; HD DVD
+8: magnetic core memory | core memory; drum memory; DNA storage; mercury delay line | delay line; Williams tube; bubble memory; Jaz drive; holographic storage; memristor; MRAM; 3D XPoint | optane; FRAM; M-DISC | m disc; UMD; betamax; LTO; phase change memory; Google Drive; phonograph record | vinyl
+? Name a type of malware or a cyber security threat.
+~ Phishing tricks you with a message; pharming redirects you to a fake site without a click.
+1: virus; phishing; hacking
+2: worm; Trojan horse | trojan; spyware; malware
+3: ransomware; adware; brute force attack | brute force; DDoS | distributed denial of service | DoS | denial of service; pharming
+4: data interception | interception; social engineering; keylogger | keylogging; spam; identity theft | identity fraud
+5: SQL injection; packet sniffing | packet sniffer; botnet | bot; shoulder surfing; blagging | pretexting; man in the middle | man in the middle attack; scam; password cracking | weak password; hacker; cookies
+6: rootkit; backdoor; zero day | zero day exploit; insider threat; wardriving; spoofing | IP spoofing; cross site scripting | XSS; dictionary attack; cryptojacking; deepfake; data breach; smishing; vishing; credit card fraud
+7: spear phishing; logic bomb; cryptominer; DNS poisoning | DNS cache poisoning; scareware; clickjacking; credential stuffing; quishing; baiting; whaling; session hijacking; typosquatting; SIM swapping | sim swap; buffer overflow; skimming; polymorphic virus; macro virus
+8: evil twin; tailgating | piggybacking; watering hole attack; rainbow table; fork bomb; formjacking; juice jacking; side channel attack; supply chain attack; Stuxnet; WannaCry; dumpster diving; bluejacking | bluesnarfing; ILOVEYOU; Heartbleed; privilege escalation; Mirai; NotPetya; advanced persistent threat; keystroke injection | rubber ducky; prompt injection; Morris worm; zip bomb; time bomb; replay attack; cross site request forgery | CSRF
+? Name a way to keep data safe or secure.
+~ Security keeps out people who should not have access; validation and verification keep the data correct.
+1: password | strong password; antivirus | anti virus | antivirus software | anti malware; encryption; firewall
+2: backup | back up; two factor authentication | 2FA | two step verification; biometrics | fingerprint | face recognition | face ID; username
+3: proxy server | proxy; access levels | access rights | permissions; update software | automatic updates | updating software; SSL; HTTPS; VPN; anti spyware; PIN
+4: privacy settings; TLS; locks | lock the door | locked doors; checking the URL | check URL | checking spelling and tone; CCTV | cameras; authentication; CAPTCHA; private browsing; log out; do not click links | not opening attachments; training staff | education
+5: symmetric encryption; asymmetric encryption; security guard | security guards; passkey; digital certificate; digital signature; penetration testing; public key; private key; smart card | key card | swipe card; checksum; parity check; hashing; spam filter; IP blocking
+6: password manager; quarantine; RAID; air gap; audit log | logs; MAC address filtering; antivirus scan; sandbox | sandboxing; end to end encryption; ethical hacking; one time password | OTP | one time code; UPS | uninterruptible power supply; WPA2 | WPA3 | WPA; data masking; whitelisting; screen lock; Data Protection Act
+7: honeypot; intrusion detection system | IDS; salting | salt; RSA; AES; blockchain; security token | yubikey | hardware token; Tor; role based access control; bug bounty; tokenisation; Faraday cage; redundancy; zero trust; Caesar cipher
+8: quantum cryptography | quantum key distribution; steganography; least privilege | principle of least privilege; Diffie Hellman; Kerberos; Enigma; key escrow; port knocking; Vigenere cipher; one time pad; bcrypt; PGP | pretty good privacy; SHA 256 | SHA; elliptic curve cryptography; data diode; homomorphic encryption; zero knowledge proof; Shamirs secret sharing; canary token; shredding; degaussing
+? Name part of a CPU, or a register or bus.
+~ In the fetch stage the address goes from the PC to the MAR and the instruction comes back into the MDR, then the CIR.
+1: ALU | arithmetic logic unit | arithmetic and logic unit; control unit | CU; registers | register; cache
+2: program counter | PC; accumulator | ACC; MAR | memory address register; MDR | memory data register; core
+3: address bus; data bus; control bus; CIR | current instruction register; clock | system clock; bus | system bus
+4: MBR | memory buffer register; transistor | transistors; L1 cache; L2 cache; instruction set; microprocessor
+5: decoder | instruction decoder; L3 cache; logic gate | logic gates; status register | flag register | flags; interrupt; instruction register; heat sink; opcode; operand; dual core; quad core
+6: floating point unit | FPU; index register | IX; stack pointer; pipeline | pipelining; general purpose register; fan; pins; adder | full adder; silicon | silicon chip
+7: memory management unit | MMU; branch predictor | branch prediction; interrupt register; multiplexer; base register; hyper threading | thread; immediate access store; half adder; register file; carry flag; semiconductor
+8: translation lookaside buffer | TLB; reorder buffer; out of order execution; program status word; load store unit; barrel shifter; northbridge; vector unit | SIMD; link register; microcode; flip flop; reservation station; die; shift register; speculative execution
+? Name a data type, or a data structure.
+~ Store phone numbers as strings: a leading zero would be lost in an integer.
+1: integer | int; string | str; Boolean | bool
+2: real | float | floating point; character | char; array; list
+3: 2D array | two dimensional array; variable; constant; dictionary; file; table; record; text | alphanumeric
+4: date | date time | datetime; stack; queue; tuple; database; currency; 1D array | one dimensional array; number | numeric; double
+5: linked list; tree | binary tree; set; graph; pointer; decimal; field; byte; long; null; short; object
+6: enum | enumerated | enumeration; matrix; hash table | hash map; heap; vector; class; binary search tree; timestamp; blob; struct; complex; 3D array; varchar; void
+7: priority queue; circular queue | ring buffer; deque; unsigned integer | unsigned; adjacency matrix; adjacency list; doubly linked list; map; bit field | bit array | bitmap; generic; union; JSON
+8: trie; bloom filter; red black tree; B tree; skip list; AVL tree; segment tree; quadtree; frozenset; rope; Fibonacci heap; sparse matrix; disjoint set | union find; suffix tree; hypergraph; multiset; splay tree; octree; cons cell; tensor; associative array; bytearray
+? Name an algorithm, or a standard method of solution.
+~ A linear search works on any list; a binary search is faster but needs the list in order.
+1: bubble sort; linear search; binary search
+2: sorting | sort; searching | search; counting; totalling; merge sort
+3: insertion sort; finding maximum | maximum | max; finding minimum | minimum | min; average | mean | finding the average; quick sort | quicksort
+4: selection sort; Dijkstras algorithm | Dijkstra; Euclids algorithm | Euclidean algorithm; encryption | caesar cipher; PageRank | Google search; compression
+5: A* | A star; hashing; heap sort | heapsort; depth first search | DFS; breadth first search | BFS; run length encoding | RLE; recursion; sieve of Eratosthenes; RSA; bogo sort | bogosort; check digit
+6: bucket sort; radix sort; Huffman coding | Huffman; shell sort; greedy algorithm; genetic algorithm; minimax; random number generator; divide and conquer; backtracking; binary conversion; YouTube algorithm | TikTok algorithm | recommendation; counting sort; modulo 11 | mod 11
+7: Kruskals algorithm | Kruskal; Prims algorithm | Prim; cocktail sort | cocktail shaker sort; tim sort | timsort; backpropagation; gradient descent; Luhn algorithm | Luhn; dynamic programming; interpolation search; k nearest neighbours; flood fill; Monte Carlo; travelling salesman; LZW; Bellman Ford; quantum search | Grovers algorithm
+8: Shors algorithm; Floyd Warshall; Knuth Morris Pratt | KMP; comb sort; gnome sort; pancake sort | pancake sorting; Floyds cycle detection | tortoise and hare; stooge sort; Boyer Moore; simulated annealing; Fisher Yates shuffle | Fisher Yates; alpha beta pruning; Strassens algorithm; fast Fourier transform | FFT; Kadanes algorithm; topological sort; Ford Fulkerson; sleep sort; Smith Waterman; Bresenhams line algorithm | Bresenham; Rabin Karp; simplex; introsort; ant colony optimisation; Tarjans algorithm; Kahns algorithm; exponential search | jump search; k means
+? Name a programming language.
+~ A compiler translates the whole program at once; an interpreter translates and runs it a line at a time.
+1: Python; Java; JavaScript | JS
+2: C++; Scratch; HTML; C
+3: C# | C sharp; SQL; Swift; Visual Basic | VB | VB.NET; PHP; CSS; Ruby
+4: Rust; Kotlin; TypeScript; Go | Golang; R; assembly | assembly language; Lua; machine code; MATLAB
+5: Pascal | Delphi; BASIC; COBOL; Fortran; Perl; Haskell; Dart; Scala; Objective C; Bash | shell; Pseudocode; GDScript; XML
+6: Lisp; Logo; Julia; Prolog; Ada; ActionScript; F# | F sharp; Groovy; Clojure; Erlang; Elixir; Verilog; Arduino; Luau; PowerShell; ALGOL; Processing; Small Basic; Solidity
+7: Smalltalk; Scheme; OCaml; VHDL; Brainfuck; Zig; Nim; Racket; Simula; Eiffel; Apex; ABAP; Hack; CoffeeScript; Mojo; Forth; Wolfram; Tcl; LOLCODE; Elm; ML | Standard ML; Crystal; WebAssembly; PostScript; GLSL; LaTeX; Whitespace; BCPL; Modula 2; AWK; Blockly
+8: APL; Malbolge; Befunge; Plankalkul; Piet; INTERCAL; Shakespeare; Chef; SNOBOL; PL/I; Oberon; Ballerina; Idris; Agda; Coq; ArnoldC; Rockstar; J; K; Raku; Vala; Hy; Pony; Turing; D; Emojicode; Janet; Odin; Cobra; Cython; REBOL; Q sharp | Q#; Red; Occam; Chapel; PureScript; Unlambda; COMAL; MUMPS; FLOW MATIC; B; HolyC; Autocode
+? Name a logic gate, or a Boolean word.
+~ A NAND gate gives 0 only when both inputs are 1; any circuit can be built from NAND gates alone.
+1: AND; OR; NOT
+2: XOR | EOR | exclusive or; NAND
+3: NOR; true; false
+5: XNOR | exclusive nor | EXNOR; truth table; inverter; 1; 0
+6: input; output
+7: buffer; Boolean algebra; half adder
+8: NIMPLY; IMPLY | implication; Toffoli gate | toffoli; Fredkin gate | fredkin; De Morgans law; Karnaugh map; full adder; flip flop | SR latch; tautology; CNOT; Hadamard gate | hadamard; majority gate; tri state buffer; Schmitt trigger
+? Name something to do with networks or the internet: hardware, a protocol or an address.
+~ A MAC address is set by the manufacturer; an IP address is given by the network and can change.
+1: router; WiFi | wi fi; IP address; server; cable | ethernet cable; modem
+2: switch; URL; MAC address; HTTP; HTTPS; web browser | browser; hub; ethernet; ISP | internet service provider; network interface card | NIC
+3: LAN | local area network; WAN | wide area network; DNS | domain name server | domain name system; packet; FTP; cookies | cookie; HTML; IPv4; IPv6; firewall; website | web page; Bluetooth; fibre optic cable | fibre optic | optical fibre; web server
+4: TCP | TCP/IP; SMTP; packet switching; domain name; World Wide Web | WWW; search engine; wireless access point | access point; satellite; client; peer to peer; SSL; proxy server; packet header; copper cable; IoT | internet of things; VPN; host
+5: IP | internet protocol; POP3 | POP; IMAP; DHCP; TLS; trailer; payload; bridge; gateway; star topology | star; bus topology; ring topology; mesh | mesh network; 5G | 4G; bandwidth; dynamic IP address; static IP address; repeater | booster | range extender; UDP; hyperlink; packet sniffer; VoIP
+6: PAN | personal area network; circuit switching; twisted pair | twisted pair cable; coaxial cable | coaxial; subnet mask | subnet; NAT | network address translation; SSH; port; latency; ping; CDN; ICANN; backbone; undersea cable | submarine cable; MAN; Telnet; WLAN; intranet; extranet; Tor; load balancer; public IP address; private IP address; Li Fi
+7: SNMP; token ring; ARP; ICMP; NTP; CSMA/CD | CSMA CA; Zigbee; SSID; traceroute; MQTT; WebSocket; IRC; loopback address | localhost | 127.0.0.1; Cat 6 | Cat 5; patch panel; frame; OSI model; packet loss; BitTorrent; RFID; LoRa | LoRaWAN; QUIC; LDAP; RJ45
+8: BGP | border gateway protocol; ARPANET; OSPF; Gopher; IPsec; ALOHAnet; NSFNET; VLAN; TFTP; MPLS; Usenet | NNTP; FidoNet; subnet broadcast; anycast; FDDI; ISDN; X.25; avian carrier | IP over avian carriers; DOCSIS; SIP; thicknet | 10BASE5; Tim Berners Lee; vampire tap; DNSSEC; dark fibre; RIP; SOAP; WHOIS
+? Name a piece of system software, or a task an operating system does.
+~ The operating system manages files, memory, multitasking, peripherals, users and security, and handles interrupts.
+1: Windows; macOS | Mac OS; memory management | managing memory; Linux; iOS; Android
+2: file management | managing files; multitasking; antivirus; user interface | providing an interface | GUI; managing user accounts | user accounts; operating system
+3: security | managing security; handling interrupts | interrupts | interrupt handling; managing peripherals | peripheral management | drivers | device driver | device drivers; utility software | utilities; disk defragmenter | defragmentation | defragmenter; backup software | backup; platform for running applications | running applications; command line interface | CLI
+4: compiler; disk cleanup; firewall; Chrome OS; compression | file compression; bootloader; BIOS; Ubuntu; process management | processor management; interpreter; firmware; translator; watchOS
+5: scheduling; assembler; kernel; Unix; UEFI; paging | virtual memory; printer driver; linker; DOS | MS DOS; screensaver; logging in | password management; task manager; file explorer; disk formatter | formatting; error handling; spooling; iPadOS; tvOS
+6: Raspberry Pi OS | Raspbian; Debian; Fedora; load balancing | resource allocation; buffering; terminal | shell; disk checker; partitioning; registry editor; HarmonyOS; Kali Linux | Kali; Arch Linux | Arch; Windows XP | Windows 11 | Windows 95; system restore; graphics driver
+7: FreeBSD | BSD; Solaris; device manager; SteamOS; hypervisor | virtual machine; Red Hat; Symbian; Tizen; round robin; Blackberry OS; loader; context switching; deadlock prevention; FreeDOS; Mint | Linux Mint; Wear OS; systemd
+8: TempleOS; ReactOS; Haiku; BeOS; Plan 9; Multics; Minix; AmigaOS; OS/2; CP/M; VxWorks; QNX; Gentoo; GRUB; daemon | daemons; NeXTSTEP; Fuchsia; KaiOS; Hurd; z/OS; Inferno; garbage collection; semaphore; swappiness; VMS; FreeRTOS; cron
+? Name a validation check, verification check or error-checking method.
+~ Validation asks "is it sensible?"; verification asks "was it copied correctly?".
+1: range check; length check; presence check
+2: type check; format check; check digit; double entry | double entry check
+3: visual check | proofreading; parity check | parity | parity bit; checksum
+4: echo check; ARQ | automatic repeat request | automatic repeat query; parity block | parity block check; limit check
+5: even parity; odd parity; parity byte; spell check | spell checker; lookup check | look up; screen check
+6: consistency check; timeout; positive acknowledgement | acknowledgement; negative acknowledgement; uniqueness check | unique check
+7: CRC | cyclic redundancy check; ISBN | ISBN check; modulo 11 | mod 11; retransmission; cross field check; dry run
+8: Hamming code; Luhn algorithm; Reed Solomon | Reed Solomon code; hash total | hash check | hash; batch total; triple modular redundancy | majority voting; longitudinal redundancy check; forward error correction; LDPC; turbo code; hamming distance; Verhoeff algorithm; repetition code
+? Name something made of, or measured in, binary: a unit, a file type or a way of storing data.
+~ 1 KiB is 1024 bytes; 1 byte is 8 bits and a nibble is 4.
+1: bit; byte; gigabyte | GB; megabyte | MB; kilobyte | KB
+2: terabyte | TB; image | images; text; sound; JPEG | JPG; MP3; MP4; PNG; ASCII; video; hexadecimal
+3: nibble; Unicode; petabyte | PB; GIF; PDF; pixel | pixels; resolution; kibibyte | KiB; mebibyte | MiB; gibibyte | GiB; sample rate | sampling rate; colour depth; lossy | lossy compression; lossless | lossless compression; WAV
+4: tebibyte | TiB; exabyte | EB; bitmap | BMP; pebibyte | PiB; exbibyte | EiB; sample resolution | bit depth; two's complement; zettabyte; yottabyte; ZIP; metadata; overflow; run length encoding | RLE; vector | vector graphic; machine code
+5: MIDI; UTF 8; logical shift | binary shift; MOV; SVG; TXT; emoji; barcode | QR code; frame rate; AVI; TIFF; RAW; bit rate; character set; FLAC; CSV; DOCX | DOC; least significant bit; most significant bit; AAC
+6: zebibyte; yobibyte; floating point; sign and magnitude; WebP; HEIC; octal; ones complement; RGB; PSD; WMA; OGG; arithmetic shift; bitmask; UTF 16; RAR; EXE; MPEG; denary; decibel; base 2; BCD | binary coded decimal; PPTX; EPUB; MKV
+7: ronnabyte; quettabyte; crumb; word; Huffman coding; Gray code; mantissa; endian | endianness; exponent; AIFF; Nyquist | Nyquist theorem; EBCDIC; qubit; baud; DICOM; STL; IEEE 754; UTF 32; steganography; AVIF; AMR
+8: Baudot code | Baudot; trit; nat; shannon; excess 3 | excess three; brontobyte; fixed point; BinHex; Base64; Elias gamma coding; Braille; Bacons cipher; I Ching; Quite OK Image | QOI; TGA; delta encoding; NaN; bfloat16; doubleword; tryte
+? Name a word you would use when writing Cambridge pseudocode or a flowchart.
+~ A REPEAT … UNTIL loop always runs at least once; a WHILE loop may not run at all.
+1: IF; ELSE; INPUT; OUTPUT; THEN
+2: FOR; WHILE; REPEAT; UNTIL; ENDIF; NEXT; DECLARE; PRINT
+3: PROCEDURE; FUNCTION; CASE | CASE OF; RETURN; CALL; TO; DO; ENDWHILE; INTEGER; STRING; decision | diamond; start | stop | terminator; loop
+4: OTHERWISE; ENDCASE; CONSTANT; ARRAY; BOOLEAN; REAL; CHAR; AND; OR; NOT; process | rectangle; ENDPROCEDURE; ENDFUNCTION; STEP; variable; parallelogram; OF
+5: MOD; DIV; LENGTH; LCASE; UCASE; SUBSTRING; ROUND; RANDOM; OPENFILE; READFILE; WRITEFILE; CLOSEFILE; subroutine; selection; iteration; sequence; assignment | arrow; TRUE; FALSE; count | counter; total
+6: READ; WRITE; parameter; flow line; pre defined process | predefined process; nested; concatenation; indentation; condition controlled; count controlled; comment | comments; local variable; global variable
+7: identifier; argument; flag; sentinel; decomposition; abstraction; trace table; structure diagram; pre condition | precondition; post condition; dry run; module; pattern recognition
+8: BYVAL; BYREF; TYPE; ENDTYPE; EOF; APPEND; off page connector | connector; swimlane; stepwise refinement; top down design; Nassi Shneiderman diagram; Jackson structured programming; RND; ELSEIF; recursion; SEEK; GETRECORD; PUTRECORD
+? Name a use of robots, AI or automated systems, or a part of one.
+~ An expert system has a knowledge base, a rule base, an inference engine and an interface.
+1: ChatGPT | chatbot | chatbots; self driving car | driverless car | autonomous vehicle; factory | manufacturing | factories; car manufacturing | making cars | welding cars
+2: Siri | Alexa | voice assistant; robot vacuum | robot vacuum cleaner | roomba; surgery | surgical robot; drone | drones; sensor; face recognition | facial recognition; robot
+3: machine learning; actuator; traffic lights | traffic control; expert system | expert systems; agriculture | farming; microprocessor; central heating | thermostat; smart home; weather forecasting | weather station; games | gaming | chess; Google Translate | translation; medical diagnosis
+4: warehouse | Amazon warehouse; self parking | parking; greenhouse; knowledge base; inference engine; rule base; lift | elevator; security system | burglar alarm; space exploration | Mars rover; vending machine; washing machine; delivery robot | food delivery; street lights; autopilot; image recognition; recommendation system | recommendations; bomb disposal; nuclear power station; level crossing; packaging
+5: explanation system; neural network; painting cars | spray painting; milking cows | milking; restaurant robot | robot waiter; lawnmower | robot lawnmower; lighting; exoskeleton; fraud detection; plagiarism checker; milk | food processing; undersea exploration | underwater; crop spraying; art generation | image generation | Midjourney; prosthetic limb; fire detection; train | driverless train
+6: humanoid; deep learning; predictive text | autocorrect; mineral prospecting | oil prospecting; barrier | car park barrier; tax calculation; AlphaGo; Deep Blue; training data; chemical plant | chemical process; telepresence; search and rescue; pharmacy; pool cleaning; harvesting | fruit picking; stock trading | trading; natural language processing; airport check in | passport gate; Boston Dynamics
+7: AlphaFold | protein folding; reinforcement learning; route finding | satnav; computer vision; large language model | LLM; Turing test; digital twin; exam marking; animal classification; supervised learning; unsupervised learning; tidal barrier; sorting parcels; credit scoring; Perseverance; cobot; pipe inspection; training set
+8: ELIZA; MYCIN; Shakey; swarm robotics | swarm; DENDRAL; Unimate; perceptron; Canadarm; ASIMO; nanobots | nanobot; Sophia; beehive monitoring | robot bee; Asimovs laws | three laws of robotics; Watson; soft robotics; Stockfish; Karel; transformer; generative adversarial network | GAN; window cleaning; Da Vinci

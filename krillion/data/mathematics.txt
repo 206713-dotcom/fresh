@@ -1,0 +1,203 @@
+# Krillion: Mathematics (0580, with a little 0606 and beyond). Format at the top of ../match.js
+# Number lists marked with a rule in tests/krillion.test.mjs are checked to be complete.
+?= Give a prime number between 1 and 100.
+~ 1 is not prime, and 2 is the only even prime. There are 25 primes below 100.
+1: 2; 3; 5
+2: 7; 11; 13
+3: 17; 19; 23
+4: 29; 31; 97
+5: 37; 41; 43
+6: 47; 53; 61
+7: 59; 67; 71; 73
+8: 79; 83; 89
+x: 1 :: 1 has only one factor, so it is not prime
+x: 91 :: 91 = 7 × 13
+x: 51 :: 51 = 3 × 17
+x: 57 :: 57 = 3 × 19
+x: 87 :: 87 = 3 × 29
+?= Give a factor of 360.
+~ 360 = 2³ × 3² × 5, so it has 4 × 3 × 2 = 24 factors.
+1: 1; 360; 10; 2
+2: 180; 36; 5; 60
+3: 90; 6; 12; 3
+4: 4; 30; 9; 120
+5: 20; 18; 45
+6: 40; 15; 8
+7: 72
+8: 24
+x: 7 | 14 | 16 | 25 | 27 | 48 | 50 | 80 | 100 :: It does not divide 360 exactly
+?= Give a square number from 1 to 1000.
+~ Knowing the squares up to 15² by heart helps on the non-calculator paper.
+1: 1; 4; 9; 16; 25; 100
+2: 36; 49; 64; 81
+3: 121; 144; 400; 900
+4: 169; 196; 225; 625
+5: 256; 289
+6: 324; 361
+7: 441; 484; 576; 961
+8: 529; 676; 729; 784; 841
+x: 1000 :: 1000 is a cube (10³), not a square
+?= Give a cube number, positive and up to 10 000.
+~ Cubes keep the sign: (−2)³ = −8, so every number has exactly one real cube root.
+1: 1; 8; 27
+2: 64; 1000
+3: 125; 8000
+4: 216; 512
+5: 343; 729
+6: 1728; 3375
+7: 1331; 4096
+8: 2197; 2744; 4913; 5832; 6859; 9261
+?= Give a triangular number up to 300.
+~ The nth triangular number is ½n(n + 1): the sum of the first n whole numbers.
+1: 1; 3; 6
+2: 10; 15
+3: 21; 28
+4: 36; 45; 55
+5: 66; 78
+6: 91; 105; 120
+7: 136; 153; 171; 190; 210
+8: 231; 253; 276; 300
+?= Give a Fibonacci number below 10 000.
+~ Each term is the sum of the two before it, and the ratio of neighbours gets close to the golden ratio, 1.618….
+1: 1; 2; 3
+2: 5; 8
+3: 13; 21
+4: 34; 55
+5: 89; 144
+6: 233; 377
+7: 610; 987
+8: 0; 1597; 2584; 4181; 6765
+?= Give a power of 2 (2ⁿ, n a whole number from 0 up) below 100 000.
+~ 2⁰ = 1, and each step doubles: computers count in these.
+1: 2; 4; 8
+2: 16; 32; 64
+3: 128; 256
+4: 512; 1024
+5: 1; 2048
+6: 4096
+7: 8192; 16384
+8: 32768; 65536
+?= Give an angle, in degrees from 0 to 360, whose sine is exactly 0, ½, −½, 1 or −1.
+~ sin θ = ½ at 30° and 150°; the sine is negative from 180° to 360°.
+1: 90 | 90°; 30 | 30°
+2: 0 | 0°; 180 | 180°
+3: 360 | 360°
+4: 270 | 270°
+5: 150 | 150°
+7: 210 | 210°
+8: 330 | 330°
+x: 45 | 45° | 135 | 135° :: sin 45° = √2 / 2
+x: 60 | 60° | 120 | 120° :: sin 60° = √3 / 2
+?= Give the size, in degrees, of one interior angle of a regular polygon that is a whole number.
+~ Interior angle = 180° − 360° ÷ n, so n must divide 360.
+1: 90 | 90°; 60 | 60°
+2: 120 | 120°; 108 | 108°
+3: 135 | 135°
+4: 144 | 144°; 140 | 140°
+5: 150 | 150°
+6: 156 | 156°; 162 | 162°
+7: 160 | 160°; 165 | 165°; 170 | 170°; 168 | 168°
+8: 171 | 171°; 172 | 172°; 174 | 174°; 175 | 175°; 176 | 176°; 177 | 177°; 178 | 178°; 179 | 179°
+? Name a quadrilateral, triangle or other polygon.
+~ The exterior angles of any convex polygon add up to 360°.
+1: triangle; square; rectangle; pentagon; hexagon
+2: octagon; trapezium | trapezoid; rhombus; parallelogram; kite
+3: heptagon | septagon; decagon; nonagon; quadrilateral; equilateral triangle; isosceles triangle | isosceles; right angled triangle | right triangle
+4: scalene triangle | scalene; dodecagon; star; diamond
+5: hendecagon | undecagon; isosceles trapezium; arrowhead | dart | chevron; pentagram; acute triangle | acute angled triangle
+6: icosagon; obtuse triangle | obtuse angled triangle; oblong; hexagram; irregular pentagon
+7: tetradecagon; pentadecagon; hexadecagon; tridecagon | triskaidecagon; cyclic quadrilateral; concave quadrilateral | concave polygon; tetragon; trigon
+8: chiliagon; myriagon; megagon; heptadecagon; enneadecagon; octadecagon; hectogon; apeirogon; enneagon; heptagram; octagram; decagram; triacontagon
+x: circle | oval | ellipse | semicircle | sector :: Its boundary is curved, so it is not a polygon
+x: cube | sphere | cone | pyramid | prism | cylinder :: That is a 3D solid
+? Name a 3D solid.
+~ Prisms have the same cross-section all the way along: volume = area of cross-section × length.
+1: cube; sphere; cylinder; cone
+2: pyramid; cuboid | rectangular prism; triangular prism; prism
+3: square based pyramid | square pyramid; tetrahedron | triangular based pyramid | triangular pyramid; hemisphere; hexagonal prism
+4: pentagonal prism; octahedron; dodecahedron; icosahedron; frustum; ball
+5: torus | doughnut | donut; octagonal prism; hexagonal pyramid; pentagonal pyramid; polyhedron; truncated cone; ellipsoid; egg | ovoid
+6: parallelepiped; hexahedron; trapezoidal prism; decahedron; spheroid; heptagonal prism; decagonal prism
+7: antiprism; bipyramid; oblate spheroid; prolate spheroid; truncated icosahedron; cuboctahedron; stellated dodecahedron; spherical cap; capsule
+8: rhombicuboctahedron; icosidodecahedron; rhombic dodecahedron; gyrobifastigium; rhombicosidodecahedron; snub cube; paraboloid; hyperboloid; Reuleaux tetrahedron; gomboc; truncated octahedron; disphenoid; oloid
+x: square | circle | triangle | rectangle | hexagon :: That is a flat, 2D shape
+? Name an average, a measure of spread, or a statistical diagram.
+~ The interquartile range ignores the extremes, so an outlier hardly affects it.
+1: mean; median; mode; range; bar chart | bar graph
+2: pie chart; histogram; scatter graph | scatter diagram | scatter plot; line graph; pictogram
+3: interquartile range | IQR; cumulative frequency graph | cumulative frequency diagram | cumulative frequency curve; box plot | box and whisker plot | box and whisker diagram; stem and leaf diagram | stem and leaf; lower quartile | upper quartile | quartile | quartiles
+4: tally chart; frequency table; frequency polygon; Venn diagram; standard deviation; percentile; modal class; tree diagram; two way table
+5: variance; weighted mean; moving average; composite bar chart | stacked bar chart; dual bar chart | comparative bar chart; frequency diagram
+6: geometric mean; dot plot; radar chart | spider diagram; heat map | heatmap; area chart; decile; line of best fit; carroll diagram; time series graph | time series; population pyramid
+7: harmonic mean; mean absolute deviation | mean deviation; bubble chart; root mean square; choropleth map; midrange; mean difference; semi interquartile range; coefficient of variation; skewness
+8: kurtosis; violin plot; ogive; Pareto chart; Sankey diagram; Gini coefficient; trimmed mean; treemap; Lorenz curve; funnel plot; candlestick chart; rose diagram | coxcomb; median absolute deviation; Gini mean difference; QQ plot | Q Q plot; stemplot
+? Name a type of number or a set of numbers.
+~ Every integer is rational, because n = n/1; √2 and π are irrational.
+1: prime | prime number; integer | whole number; even; odd; fraction; decimal
+2: square | square number; negative; positive; rational; irrational; natural | natural number | counting number
+3: real | real number; cube | cube number; triangular | triangle number; recurring decimal | recurring; surd; mixed number; improper fraction
+4: imaginary; complex; reciprocal; composite; ordinal; percentage; terminating decimal; unit fraction; multiple; factor; Fibonacci; standard form
+5: perfect | perfect number; cardinal; binary; proper fraction; transcendental; zero; hexadecimal; roman numeral; common fraction | vulgar fraction
+6: algebraic; palindromic | palindrome; perfect square; perfect cube; twin prime; infinite; Mersenne prime; random; factorial; googol
+7: semiprime; happy number; pentagonal | pentagonal number; tetrahedral | tetrahedral number; coprime; Armstrong number | narcissistic; square free; transfinite; hexagonal number; octal
+8: abundant; deficient; amicable; sociable; quaternion; Carmichael number; Kaprekar number; Harshad number; Gaussian integer; hyperreal; surreal; taxicab number; Catalan number; Sophie Germain prime; vampire number; weird number; Bell number; highly composite; p adic | p adic number; lucky number; Lucas number; Fermat prime; smith number; emirp; dyadic rational; octonion; constructible
+? Name a word used in circle geometry, or a circle theorem.
+~ The angle at the centre is twice the angle at the circumference standing on the same arc.
+1: radius; diameter; circumference; centre | center
+2: tangent; chord; arc; sector; segment; pi; area
+3: semicircle | angle in a semicircle; cyclic quadrilateral; angle at the centre; alternate segment | alternate segment theorem
+4: angles in the same segment | same segment; tangent radius | tangent perpendicular to radius; right angle; major arc; minor arc; major sector; minor sector; quadrant; two tangents | equal tangents | tangents from an external point
+5: perpendicular bisector | perpendicular bisector of a chord; equal chords; point of contact; major segment; minor segment; isosceles triangle; subtend | subtended; bow tie | butterfly; concentric
+6: secant; radian; circumscribed | circumcircle; inscribed | incircle; disc | disk; opposite angles; arc length; compass | compasses; equidistant; locus; annulus | ring
+7: intersecting chords | intersecting chords theorem; Thales theorem | Thales; circumcentre; concyclic; incentre; exterior angle of a cyclic quadrilateral; tau; turn | revolution
+8: power of a point; tangent secant theorem; nine point circle; Ptolemys theorem | Ptolemy; sagitta; apothem; steradian; radical axis; excircle; osculating circle; lune; orthogonal circles; squaring the circle; Simson line; Apollonius circle; great circle
+? Name a method or formula for solving equations or finding sides and angles.
+~ The discriminant b² − 4ac tells you how many real roots a quadratic has.
+1: Pythagoras | Pythagoras theorem | Pythagorean theorem; quadratic formula; trigonometry | SOHCAHTOA; factorising | factorisation | factorise
+2: sine rule; cosine rule; completing the square; substitution; elimination
+3: simultaneous equations; expanding | expand; rearranging | rearrange; graph | graphically | drawing a graph; sine | sin; cosine | cos; tangent | tan; similar triangles | similarity
+4: trial and improvement | trial and error; balancing | balance method; inverse operations; half a b sin c | ab sin c; difference of two squares; cross multiplication | cross multiply; bearings
+5: iteration; angle sum | angles in a triangle; collecting like terms; discriminant; differentiation; logarithms | logs; factor theorem; scale drawing; parallel lines
+6: matrices | matrix; polynomial division | long division; remainder theorem; Pythagorean identity; double angle formula; trig identities; interval bisection | bisection; common factor; calculator
+7: Newton Raphson | Newtons method; synthetic division; Vietas formulas | Vieta; Herons formula; change of sign | sign change; tangent rule; compound angle formula; radian measure; integration
+8: Cramers rule; Gaussian elimination | row reduction; cubic formula | Cardanos formula; secant method; Cevas theorem | Ceva; Stewarts theorem; Menelaus | menelaus theorem; regula falsi | false position; Horners method; haversine formula; Lagrange multipliers; Laplace transform; integrating factor; Mollweides formula; Weierstrass substitution | t substitution
+? Name a transformation, a type of symmetry or something needed to describe one.
+~ Describe a rotation fully: angle, direction and centre.
+1: rotation; reflection; translation; enlargement
+2: line symmetry | reflective symmetry | mirror line; rotational symmetry; scale factor; vector | column vector; clockwise; anticlockwise | counterclockwise
+3: centre of enlargement; centre of rotation; stretch; angle | angle of rotation; order of rotational symmetry | order; image; line of symmetry
+4: object; negative scale factor | negative enlargement; fractional scale factor; congruent | congruence; similar | similarity; shear; tracing paper; direction; y = x; x axis; y axis
+5: plane of symmetry; identity; invariant | invariant point; inverse; combined transformation | combination; axis of symmetry; tessellation; origin; ray lines; pre image
+6: point symmetry; dilation; matrix; half turn; quarter turn; flip; turn; slide; invariant line; isometry; bisector
+7: glide reflection | glide; composition; affine transformation | affine; determinant; projection; bilateral symmetry; chirality | chiral
+8: homothety; circle inversion | inversion; dihedral group | dihedral; frieze pattern | frieze; wallpaper group; Mobius transformation; eigenvector; conformal map; group theory; orthogonal matrix; barycentric; screw axis; Penrose tiling; antisymmetry
+? Name a type of function, graph or curve.
+~ A graph's shape tells you its family: y = 1/x has two branches and two asymptotes.
+1: linear | straight line; quadratic | parabola; cubic
+2: exponential; reciprocal | hyperbola; sine | sin | sine wave; circle; cosine | cos; tangent | tan
+3: trigonometric; logarithmic | log | logarithm; polynomial; inverse | inverse function
+4: composite | composite function; square root; quartic; modulus | absolute value; speed time | velocity time; distance time; step; constant
+5: ellipse; piecewise; rational; natural logarithm | ln; secant | sec; quintic; one to one; cosecant | cosec; cotangent | cot; root; periodic; normal distribution | bell curve
+6: arcsin | inverse sine; arccos | inverse cosine; arctan | inverse tangent; gradient function | derivative; increasing; decreasing; even function | even; odd function | odd; many to one; power; growth; decay; spiral
+7: sinh | hyperbolic sine | hyperbolic; cosh | hyperbolic cosine; tanh | hyperbolic tangent; cardioid; floor | floor function; cycloid; catenary; parametric; polar curve | polar; logistic; sigmoid; helix; gamma function | gamma; ceiling
+8: Riemann zeta | zeta | zeta function; Dirac delta | delta function; Weierstrass function; lemniscate; Bessel function | bessel; Dirichlet function; Heaviside function; Cantor function | devils staircase; witch of Agnesi; astroid; rose curve; tractrix; brachistochrone; epicycloid; Lissajous curve | lissajous; Koch curve | koch snowflake; clothoid | euler spiral; strophoid; folium of Descartes; bijective | bijection; Hilbert curve; nephroid; error function; Collatz function; elliptic curve; Lambert W
+? Name a mathematician.
+~ Much older than its name: Babylonians knew Pythagoras' theorem over 1000 years before Pythagoras.
+1: Pythagoras; Einstein | Albert Einstein; Newton | Isaac Newton
+2: Euclid; Archimedes; Euler | Leonhard Euler; Fibonacci
+3: Gauss | Carl Friedrich Gauss; Pascal | Blaise Pascal; Alan Turing | Turing; Descartes | Rene Descartes; Fermat | Pierre de Fermat; Ramanujan | Srinivasa Ramanujan
+4: Riemann | Bernhard Riemann; Ada Lovelace | Lovelace; Leibniz | Gottfried Leibniz; Venn | John Venn; Galileo; John Nash | Nash; Terence Tao | Tao; Leonardo da Vinci | da Vinci; Stephen Hawking | Hawking
+5: Hypatia; Al-Khwarizmi | Khwarizmi; Bernoulli; Eratosthenes; Katherine Johnson; Fourier | Joseph Fourier; Lagrange; Laplace; Andrew Wiles | Wiles; Cantor | Georg Cantor; Hilbert | David Hilbert; Mandelbrot; Thales; Napier | John Napier; Hardy | G H Hardy; Boole | George Boole; Cauchy
+6: Emmy Noether | Noether; Galois | Evariste Galois; Mobius | August Mobius; Maryam Mirzakhani | Mirzakhani; Sophie Germain | Germain; Heron | Hero of Alexandria; Kurt Godel | Godel; Erdos | Paul Erdos; von Neumann | John von Neumann; Omar Khayyam | Khayyam; Aryabhata; Brahmagupta; Poincare; Perelman | Grigori Perelman; Diophantus; Bayes | Thomas Bayes; Abel | Niels Henrik Abel; Bertrand Russell | Russell; Goldbach; Florence Nightingale | Nightingale; Cayley; Poisson; John Conway | Conway; Ptolemy; Plato
+7: Sofia Kovalevskaya | Kovalevskaya; Mary Somerville | Somerville; Zu Chongzhi; Liu Hui; Bhaskara; Cardano | Gerolamo Cardano; Hamilton | William Rowan Hamilton; Jacobi; Chebyshev; Weierstrass; Dedekind; Viete | Vieta | Francois Viete; Markov; Kolmogorov; Penrose | Roger Penrose; Tartaglia; Lobachevsky; Minkowski; Hipparchus; Klein | Felix Klein; Legendre; Dirichlet; de Moivre | Abraham de Moivre; Grothendieck; Taylor | Brook Taylor; Maclaurin; Shannon | Claude Shannon; Karen Uhlenbeck | Uhlenbeck; Escher; Bolyai
+8: Maria Agnesi | Agnesi; Nilakantha; Madhava; Shiing-Shen Chern | Chern; Yau | Shing-Tung Yau; Emilie du Chatelet | du Chatelet; Seki Takakazu | Seki; Mary Cartwright | Cartwright; Julia Robinson; Dorothy Vaughan; Mary Jackson; Marjorie Rice; Banach; Nicolas Bourbaki | Bourbaki; Coxeter; Ngo Bao Chau; Maryna Viazovska | Viazovska; June Huh; Manjul Bhargava | Bhargava; Atiyah | Michael Atiyah; Lebesgue; Sylvester; Ibn al-Haytham | Alhazen; Hua Luogeng; Chen Jingrun; Al-Kashi; Apollonius; Artur Avila; Benjamin Banneker | Banneker; Oresme; Selberg; Serre; Frobenius; Stirling; Wallis | John Wallis; Robert Recorde | Recorde; William Oughtred | Oughtred
+? Name a word from the topic of probability or sets.
+~ P(A or B) = P(A) + P(B) − P(A and B); the last part is zero for mutually exclusive events.
+1: certain; impossible; likely; unlikely; union; intersection; Venn diagram
+2: dice; coin; event; outcome; chance; random; tree diagram; even chance | evens
+3: independent; element | member; complement; universal set; mutually exclusive; empty set | null set; conditional | conditional probability; subset; fair; expected frequency | expected value; relative frequency
+4: sample space; experimental probability | experiment; biased | bias; theoretical probability; combination; replacement | without replacement | with replacement; set; trial; cards | playing cards; possibility space | sample space diagram; fraction; counter | counters | marbles; spinner; permutation
+5: proper subset; dependent; disjoint; exhaustive; factorial; finite; infinite; frequency; set notation; lottery; natural numbers; and rule | multiplication rule; or rule | addition rule; probability scale; prediction
+6: Bayes theorem | Bayes; binomial | binomial distribution; normal distribution; cardinality; law of large numbers; odds; discrete; continuous; simulation; gamblers fallacy; expectation; random variable; Pascals triangle; Monty Hall problem | Monty Hall
+7: Poisson | Poisson distribution; power set; geometric distribution; de Morgans laws | de morgan; inclusion exclusion | inclusion exclusion principle; birthday problem | birthday paradox; symmetric difference; set difference; singleton; Cartesian product; variance; hypothesis test; Monte Carlo
+8: martingale; Markov chain; sigma algebra; Kolmogorov axioms; random walk; stochastic; central limit theorem; Russells paradox; Zermelo Fraenkel | ZFC; aleph null | aleph; hypergeometric distribution; Bertrands paradox; axiom of choice; Buffons needle; measure theory; pigeonhole principle; St Petersburg paradox; null hypothesis; bijection; derangement; uncountable; Benfords law
