@@ -252,11 +252,11 @@ GEO.cases["food-niger"] = {
     "Comprehensive description of causes and strategies, with place-specific detail (named regions, dates, figures) and a clear evaluation of how well the strategies have worked and for whom."
    ],
    [
-    "Level 2 (4–5 marks)",
+    "Level 2 (3–5 marks)",
     "Developed points on causes and strategies, with some reference to the named country. Evaluation is limited or one-sided."
    ],
    [
-    "Level 1 (1–3 marks)",
+    "Level 1 (1–2 marks)",
     "Simple statements about causes of food shortage or ways to grow more food. Little or no place-specific detail."
    ],
    [

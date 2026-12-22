@@ -294,11 +294,11 @@ GEO.cases["volcano-eyjafjallajokull-2010"] = {
     "Clear cause linked to the plate boundary, detailed local and international impacts with place-specific figures, and an evaluation of the responses that says what worked, what did not and for whom. The example is named and located."
    ],
    [
-    "Level 2 (4–5 marks)",
+    "Level 2 (3–5 marks)",
     "Developed points about the cause, impacts or responses with some place detail, but limited evaluation."
    ],
    [
-    "Level 1 (1–3 marks)",
+    "Level 1 (1–2 marks)",
     "Simple statements (ash came out, flights stopped) that could be about any volcano."
    ],
    [

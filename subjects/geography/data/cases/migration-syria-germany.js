@@ -297,11 +297,11 @@ GEO.cases["migration-syria-germany"] = {
     "Comprehensive, place-specific answer: named origin and destination; developed impacts on the migrants, the origin and the destination with figures; strategies explained and evaluated (what worked, what did not, for whom), including a sustainable one."
    ],
    [
-    "Level 2 (4–5 marks)",
+    "Level 2 (3–5 marks)",
     "Developed points on impacts and management with some place detail, but evaluation is limited or impacts cover only one group."
    ],
    [
-    "Level 1 (1–3 marks)",
+    "Level 1 (1–2 marks)",
     "Simple statements, such as “refugees need housing” or “they learn the language”, with little or no place detail."
    ],
    [

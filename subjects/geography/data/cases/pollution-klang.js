@@ -244,11 +244,11 @@ GEO.cases["pollution-klang"] = {
     "Comprehensive, place-specific answer: causes are developed with figures and named places, and strategies are evaluated (what worked, what did not, and for whom), including a sustainable strategy."
    ],
    [
-    "Level 2 (4–5 marks)",
+    "Level 2 (3–5 marks)",
     "Developed points on causes and strategies with some detail of the named river, but evaluation is limited or one-sided."
    ],
    [
-    "Level 1 (1–3 marks)",
+    "Level 1 (1–2 marks)",
     "Simple statements that could apply to any river; no real evaluation."
    ],
    [

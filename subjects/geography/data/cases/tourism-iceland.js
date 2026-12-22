@@ -261,11 +261,11 @@ GEO.cases["tourism-iceland"] = {
     "Comprehensive description of benefits and problems, with place-specific detail (named sites, dates, figures), and a clear evaluation of how well the strategies work and for whom."
    ],
    [
-    "Level 2 (4–5 marks)",
+    "Level 2 (3–5 marks)",
     "Developed points on benefits, problems and strategies, with some reference to the named country. Evaluation is limited or one-sided."
    ],
    [
-    "Level 1 (1–3 marks)",
+    "Level 1 (1–2 marks)",
     "Simple statements such as “tourism creates jobs” or “tourists damage the environment”. Little or no place-specific detail."
    ],
    [

@@ -3,16 +3,16 @@
    Lessons are text in src/*.txt (format at the top of js/parse.js); data/tree.json is the lesson list (build.mjs).
    Case studies: data/index.js (the sixteen detailed specific examples and the choices for each), data/cases/<id>.js.
    Hash routes: #start, #geography (all papers), #paper1 …, #paper1-t3 (a topic), #s3-2 (a lesson), #cases, #mine, #c/<id>,
-   #glossary, #flashcards, #about, #diagrams (every diagram and simulation), #fig/<id> (one of them on its own page).
+   #mocks, #mock/<paper> (js/mock.js, loaded only then), #glossary, #flashcards, #about, #diagrams (every diagram and simulation), #fig/<id> (one of them on its own page).
    Diagrams and simulations: "!fig <id>" in a lesson's notes; js/fig.js draws them from js/figs/<file>.js, loaded only when needed. The v1 routes #home and #t/<n>[/<ref>] still lead to the same place.
    Saved in this browser only: geo.done (finished lessons), geo.last (the last lesson), geo.cards (flashcards),
    geo.q {lesson: [questions answered]} (the Planner counts these), geo-mine {example: case study}, geo-r {case: [numbers shown]},
-   geo-ans {case: the student's exam answer}, and geo-q, the v1 site's quick questions (still counted by the Planner). */
+   geo-ans {case: the student's exam answer}, geo.mock.<paper> and geo.mocks (mock papers, js/mock.js), and geo-q, the v1 site's quick questions (still counted by the Planner). */
 (function () {
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../../', V = '3', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc_8ioC7F7BED2YTUUcIjAxT7wgwqNl1rlnFD_5AycTYJHChg/viewform';
+  const FRESH_HOME = '../../', V = '5', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc_8ioC7F7BED2YTUUcIjAxT7wgwqNl1rlnFD_5AycTYJHChg/viewform';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar'), startEl = $('#start'), KW = window.GeoKw, GEO = window.GEO;
   let IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], FIGS = {}, FIGL = [], files = {}, CUR = null, cleanups = [];
@@ -150,7 +150,7 @@
   function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; }
   function paint() {
     $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${esc(S.name)}</i><i>${plural(S.all.length, 'lesson')}</i></a>`).join('');
-    $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('') + '<a href="#cases" class="tab-cases">Case studies</a>';
+    $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('') + '<a href="#cases" class="tab-cases">Case studies</a><a href="#mocks" class="tab-cases">Mock papers</a>';
   }
 
   /* ---------- home, under the hero ---------- */
@@ -185,10 +185,11 @@
       </section>
       <section class="hm-sec"><header><p class="kicker">The exams</p><h2>Two papers, then Paper 4 or coursework.</h2><p>Everyone sits Paper 1 (physical) and Paper 2 (human). Then either the coursework or Paper 4, which asks about fieldwork. Map, graph and number skills come up on all of them.</p></header>
         <div class="hm-stages" id="hmStages"></div></section>
+      <section class="hm-sec"><div class="resume panel"><div><span class="kicker">Mock papers</span><b>Sit a full Paper 1, Paper 2 or Paper 4, with a timer you can pause, and see which lessons to go back to.</b></div><a class="btn small" href="#mocks">Choose a paper ${ARROW}</a></div></section>
       <section class="hm-sec"><header><p class="kicker">Inside every lesson</p><h2>How a lesson works.</h2></header>
         <ol class="hm-how">${[['First look', 'The whole lesson in a few sentences, before any detail.'], ['Notes', 'Every point of the syllabus, with the terms to know and the case studies to choose from.'], ['In the exam', 'How the section is asked, and what a full-mark answer looks like.'], ['Quick questions', 'Short questions to say the answer to, with a mode that hides the answers.'], ['Check yourself', 'Multiple choice and written questions in the Cambridge style, marked here.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
       <section class="hm-sec"><div id="hmResume"></div></section>
-      <footer class="hm-foot"><a href="#geography">All lessons</a><a href="#cases">Case studies</a><a href="#mine">My case studies</a><a href="#glossary">Glossary</a><a href="#flashcards">Flashcards</a><a href="#about">About this site</a><a href="${FRESH_HOME}">Fresh home</a></footer>`;
+      <footer class="hm-foot"><a href="#geography">All lessons</a><a href="#mocks">Mock papers</a><a href="#cases">Case studies</a><a href="#mine">My case studies</a><a href="#glossary">Glossary</a><a href="#flashcards">Flashcards</a><a href="#about">About this site</a><a href="${FRESH_HOME}">Fresh home</a></footer>`;
     host.addEventListener('click', e => {
       if (e.target.closest('[data-hm]')) { hmQuestion(); return; }
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) {
@@ -244,7 +245,7 @@
     const d = stageDone(S);
     view.innerHTML = `<div class="page" style="${hue(S)}">${crumbs([['#geography', 'Geography'], ['', S.label]])}
       <div class="stage-head"><header class="page-head" style="margin:0"><p class="kicker">${esc(S.years)} · ${esc(S.spec)}</p><h1>${S.label}: ${esc(S.name)}</h1><p>${esc(S.sub)}. ${esc(S.source)}</p></header>
-        <div class="stage-meta"><span>${d} of ${S.all.length} lessons done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span>${plural(S.topics.length, 'topic')} · ${S.all.reduce((a, l) => a + l.ns, 0)} ideas · ${S.all.reduce((a, l) => a + l.q, 0)} questions</span></div></div>
+        <div class="stage-meta">${S.id === 'sk' ? '' : `<a class="btn small ghost" href="#mock/${S.id}">Sit a mock ${S.label}</a>`}<span>${d} of ${S.all.length} lessons done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span>${plural(S.topics.length, 'topic')} · ${S.all.reduce((a, l) => a + l.ns, 0)} ideas · ${S.all.reduce((a, l) => a + l.q, 0)} questions</span></div></div>
       ${S.topics.map(T => `<section class="topic panel"><div class="topic-no"><b>${T.n}</b><span class="topic-glyph" aria-hidden="true">${esc(T.domain)}</span></div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lesson')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}
     </div>`;
   }
@@ -385,6 +386,20 @@
         <p class="gc-sh">On this page</p><a href="#c/${id}" data-jump="gc-facts">Key facts</a>${C.parts.map((p, i) => `<a href="#c/${id}" data-jump="gc-part-${i}">${esc(p.h)}</a>`).join('')}<a href="#c/${id}" data-jump="gc-recall">Learn the numbers</a><a href="#c/${id}" data-jump="gc-exam">Exam question</a><a href="#c/${id}" data-jump="gc-sources">Sources</a></aside></div></div>`;
   }
 
+  /* ---------- mock papers: everything they need is loaded only when one is opened ---------- */
+  const styles = {};
+  const style = href => styles[href] || (styles[href] = new Promise(ok => { const el = document.createElement('link'); el.rel = 'stylesheet'; el.href = `${href}?v=${V}`; el.onload = el.onerror = () => ok(true); document.head.appendChild(el); }));
+  let mockApp = null;
+  async function vMock(h) {
+    const id = h.startsWith('mock/') ? h.slice(5) : ''; document.title = 'Mock papers · Geography | Fresh';
+    view.innerHTML = '<div class="page"><p class="def-wait">Opening the mock papers…</p></div>';
+    const [ok] = await Promise.all([script('js/mock.js'), style('css/mock.css'), script('../../planner-syllabus.js'), script('../../mock-date.js')]); if (!here(h)) return;
+    if (!ok) { view.innerHTML = '<div class="page"><p class="def-wait">The mock papers did not load. Check your connection, then open them again.</p></div>'; return; }
+    mockApp = mockApp || { $, $$, esc, inline, plural, hue, crumbs, table, store, earn, mine, here, script, caseData, view, KW, GEO, BY, IDX, TICK, STAGE_BY: Object.fromEntries(IDX.stages.map(S => [S.id, S])),
+      mount: el => { let stop = null, off = false; if (!$('.gfig[data-fig]', el)) return null; script('js/fig.js').then(y => { if (y && !off) stop = window.GeoFig.mountAll(el); }); return () => { off = true; if (stop) stop(); }; } };
+    cleanups.push(window.GeoMock.leave); window.GeoMock.show(mockApp, id);
+  }
+
   /* ---------- glossary: every term on the site ---------- */
   function vGloss() {
     document.title = 'Glossary · Geography | Fresh';
@@ -511,6 +526,7 @@
     if (h === 'geography') vHome(); else if (h === 'about') vAbout(); else if (h === 'glossary') vGloss(); else if (h === 'flashcards') vCards();
     else if (h === 'diagrams') vFigs(); else if (h.startsWith('fig/')) vFig(h.slice(4));
     else if (h === 'cases') { vCases(); st = 'cases'; } else if (h === 'mine') { vMine(); st = 'cases'; } else if (h.startsWith('c/')) { vCase(h.slice(2)); st = 'cases'; }
+    else if (h === 'mocks' || h.startsWith('mock/')) { vMock(h); st = 'mocks'; }
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h], dse); st = BY[h].stage.hash; } else vHome();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', h === a.dataset.tool || (a.dataset.tool === 'diagrams' && h.startsWith('fig/'))));
@@ -534,7 +550,7 @@
 
   /* ---------- boot ---------- */
   async function boot() {
-    try { const r = await fetch('data/tree.json?v=3'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
+    try { const r = await fetch('data/tree.json?v=4'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lesson list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
     ALL.forEach(L => (L.fg || []).forEach(([id, t, k]) => { const x = { id, t, k, L }; FIGS[id] = x; FIGL.push(x); SEARCH.push({ fig: id, L, t, k: 4, hay: `${t} ${k === 'sim' ? 'simulation' : 'diagram'} ${L.title}`.toLowerCase() }); }));

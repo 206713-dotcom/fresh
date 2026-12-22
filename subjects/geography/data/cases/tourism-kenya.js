@@ -267,11 +267,11 @@ GEO.cases["tourism-kenya"] = {
     "Developed explanation of several reasons for growth and several strategies, with place-specific detail (dates, figures, places) and a clear evaluation of how sustainable each strategy is, what worked and for whom."
    ],
    [
-    "Level 2 (4–5 marks)",
+    "Level 2 (3–5 marks)",
     "Some developed points about reasons and strategies, with some detail about the named country or area; evaluation is brief or one-sided."
    ],
    [
-    "Level 1 (1–3 marks)",
+    "Level 1 (1–2 marks)",
     "Simple statements such as “it has wildlife” or “they protect the parks”, with little or no detail about the place and no evaluation."
    ],
    [
