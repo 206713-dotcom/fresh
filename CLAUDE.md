@@ -225,6 +225,12 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - Physics, Chemistry, Mathematics, Geography and Economics have no figures from here: they have their own (Economics loads words.js alone). Never add the line to Twistor without its maintainer.
 - Notes follow the official syllabus (asked for by Linze). The key-notes cards list every part of each one; when the exam board changes a syllabus, check the lessons against the new one.
 
+### A Level (subjects/a-level)
+- Cambridge International AS & A Level in eleven subjects (asked for by Linze, December 2026; 508 lessons): Biology 9700, Economics 9708, Business 9609, Computer Science 9618, Geography 9696, History 9489, English Literature 9695, Chinese 8238 and 9868, Music 9483, Design & Technology 9705 and Drama 9482. Maths, Chemistry, Physics and Sociology teach A Level on their own pages.
+- It is part of each subject's own site (Linze's choice): embed.js, one line in the site's page, opens it at `#a-level`, `#a-level/<lesson>`, `#a-level/cards` and `#a-level/test` under the site's own bar, in its fonts and colours, and loads nothing before that. Keep that line and the A Level link in the menu when redesigning a site; `data-hide`, `data-show`, `data-after` and `data-look` are explained at its top.
+- Lessons are text in src/<subject>/ (format in FORMAT.md), drawings in figs/<subject>.js. After changing them run `node subjects/a-level/build.mjs` and `node --test tests/a-level.test.mjs`. Leave out any fact that is not certain; set texts and set works change with the exam years in js/subjects.js.
+- The Planner does not list A Level: it is for the IGCSE mocks. Progress is saved in `fresh:alevel:v1`.
+
 ### Key Notes (subjects/key-notes)
 - One card for each part of the syllabus in every IGCSE subject, like Biology's quick revision notes (asked for by Linze, December 2026): exam-ready points, the key words marked, one Watch out, links to the lesson and its questions. One page at `#<subject>`, `#<subject>/<card code>`; subjects, colours and sites are in subjects.js. Biology and Design & Technology keep theirs on their own sites and are only linked.
 - Notes are data/<subject>.json (format in FORMAT.md). When a subject's teaching or syllabus changes, change its cards too. Run `node scripts/check-key-notes.mjs` and `node --test tests/key-notes.test.mjs`, and raise `V` in kn.js and its `?v=` in index.html.
