@@ -213,7 +213,9 @@
      Cambridge paper (0.357 for 5/14). Brackets round coordinates, "x =", units and degree signs are ignored. */
   EL.checkNums = function (q, src) {
     const { ps, got } = EL.reading(q, src), text = String(q.q || '');
-    if (got.length !== q.nums.length || got.some((x) => !isFinite(x))) return false;
+    /* a repeated root may be typed once: x = -4 for (x + 4)^2 = 0 */
+    const once = [...new Set(q.nums)], nums = !q.ordered && got.length === once.length ? once : q.nums;
+    if (got.length !== nums.length || got.some((x) => !isFinite(x))) return false;
     const t = q.tol || 1e-3;
     const near = (p, g, w) => {
       const m = /^[-+]?(\d*)(?:\.(\d*))?(?:e[-+]?\d+)?$/i.exec(p.replace(/[\s()]/g, '')), digits = m ? m[1] + (m[2] || '') : '';
@@ -234,10 +236,10 @@
       const sf = digits.replace(/^0+/, '').length;
       return t >= 1e-4 && sf >= 3 && !/irrational|all the (?:figures|digits)/i.test(text) && same(Number(w.toPrecision(Math.min(sf, 15))), g);
     };
-    if (q.ordered) { if (!got.every((g, k) => near(ps[k], g, q.nums[k]))) return false; }
+    if (q.ordered) { if (!got.every((g, k) => near(ps[k], g, nums[k]))) return false; }
     else {
-      const used = q.nums.map(() => false);
-      if (!got.every((g, k) => { const j = q.nums.findIndex((w, i) => !used[i] && near(ps[k], g, w)); if (j < 0) return false; used[j] = true; return true; })) return false;
+      const used = nums.map(() => false);
+      if (!got.every((g, k) => { const j = nums.findIndex((w, i) => !used[i] && near(ps[k], g, w)); if (j < 0) return false; used[j] = true; return true; })) return false;
     }
     return !EL.numIssue(q, ps, got);
   };
@@ -246,8 +248,9 @@
      as standard form, or a copy of the surd the question wants simplified. Says what to change, or returns ''. */
   EL.numIssue = function (p, ps, got) {
     const q = String(p.q || ''), a = String(p.a || ''), dec = (s) => /^[-+]?\d*\.?\d+$/.test(s.replace(/[\s()]/g, '')), ends = (v) => Math.abs(v * 1e4 - Math.round(v * 1e4)) < 1e-6;
+    const near = (g) => (p.n || p.nums || []).reduce((a, w) => (Math.abs(w - g) < Math.abs(a - g) ? w : a), Infinity);   /* the true value this one stands for */
     if (p.sf || p.dp != null || p.pm != null || /significant|decimal place/i.test(q)) return '';
-    if (/\bexact|surd form|as a surd|as a square root|(?:multiple|terms) of \$?\\pi|in the form [^.]*\\(?:sqrt|pi)/i.test(q) && ps.some((s, k) => dec(s) && !ends(got[k]))) return EXACT;
+    if (/\bexact|surd form|as a surd|as a square root|(?:multiple|terms) of \$?\\pi|in the form [^.]*\\(?:sqrt|pi)/i.test(q) && ps.some((s, k) => dec(s) && !ends(near(got[k])))) return EXACT;
     if (/\\[dt]?frac/.test(a) && !/\\sqrt|\\pi/.test(a) && /as a (?:single |simplified )?fraction|as a mixed number|fraction in its|lowest terms/i.test(q)) {
       if (ps.some((s, k) => dec(s) && !Number.isInteger(got[k]))) return 'The value is right, but the question asks for a fraction, not a decimal.';
       if (/simplest|lowest|simplif/i.test(q) && ps.some((s) => { const m = /(\d+)\)?\/\(?(\d+)/.exec(s.replace(/\s/g, '')); return m && gcd(+m[1], +m[2]) > 1; })) return 'The value is right, but the fraction can still be cancelled: divide the top and bottom by their highest common factor.';

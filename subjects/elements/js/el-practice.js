@@ -43,7 +43,7 @@
   G['ig-stdform'] = (r) => (r() < 0.4 ? igPowers(r) : igStdform(r));
   G['ig-accuracy'] = (r) => {
     const d = r.int(12, 48) * 10, t = r.int(25, 60) / 10;
-    return { q: `A car travels $${d}$ km, correct to the nearest 10 km, in $${t}$ hours, correct to 1 decimal place. Find the upper bound of its average speed in km/h.`, how: dp(2), nums: [(d + 5) / (t - 0.05)], tol: 0.01,
+    return { q: `A car travels $${d}$ km, correct to the nearest 10 km, in $${t.toFixed(1)}$ hours, correct to 1 decimal place. Find the upper bound of its average speed in km/h.`, how: dp(2), nums: [(d + 5) / (t - 0.05)], tol: 0.01,
       a: rd((d + 5) / (t - 0.05), 2) + '', sol: [`\\text{Upper bound of distance} = ${d + 5}`, `\\text{Lower bound of time} = ${rd(t - 0.05, 2)}`, `\\text{speed}_{\\max} = \\dfrac{${d + 5}}{${rd(t - 0.05, 2)}} = ${rd((d + 5) / (t - 0.05), 2)}`] };
   };
   G['ig-ratio'] = (r) => {
@@ -105,7 +105,7 @@
       /* a(x - p/a ...) keep simple: (ax - p)(x - q) */
       /* factorised completely: 2x^2 + 10x + 8 = 2(x + 4)(x + 1), never (2x + 8)(x + 1) */
       const co = [a, -(p + a * q), p * q], g = EL.gcd(a, p), f1 = P([a / g, -p / g]);
-      return { q: `Solve $${P(co)} = 0$ by factorising.`, how: nums, nums: [p / a, q], a: `x = ${F(p, a)} \\text{ or } x = ${q}`,
+      return { q: `Solve $${P(co)} = 0$ by factorising.`, how: nums, nums: [p / a, q], a: p / a === q ? `x = ${q}` : `x = ${F(p, a)} \\text{ or } x = ${q}`,
         sol: [`${P(co)} = ${g > 1 ? g : ''}(${f1})(${P([1, -q])})`, `${f1} = 0 \\Rightarrow x = ${F(p, a)}`, `${P([1, -q])} = 0 \\Rightarrow x = ${q}`] }; }
     if (mode === 1) { const b = r.nz(-6, 6) * 2, c = r.int(-9, 9);
       return { q: `Write $${P([1, b, c])}$ in the form $(x + p)^2 + q$. Type $p$ then $q$.`, how: 'Type p, q separated by a comma.', nums: [b / 2, c - b * b / 4], ordered: true, a: `(x ${b < 0 ? '-' : '+'} ${Math.abs(b / 2)})^2 ${c - b * b / 4 < 0 ? '-' : '+'} ${Math.abs(c - b * b / 4)}`,
@@ -129,10 +129,10 @@
       sol: [`\\text{Second difference } ${2 * a} \\Rightarrow ${a}n^2`, `\\text{Subtract } ${a}n^2 \\text{ and the rest is } ${P([b, c], 'n')}`, `u_n = ${P([a, b, c], 'n')}`] };
   };
   G['ig-prop'] = (r) => {
-    const k = r.int(2, 9), x1 = r.int(2, 5), x2 = r.int(6, 10), inv = r() < 0.5;
-    const y1 = inv ? k / (x1 * x1) : k * x1 * x1, y2 = inv ? k / (x2 * x2) : k * x2 * x2;
-    return { q: `$y$ is ${inv ? 'inversely proportional to the square of' : 'directly proportional to the square of'} $x$. When $x = ${x1}$, $y = ${rd(y1, 4)}$. Find $y$ when $x = ${x2}$.`, how: one, nums: [y2], tol: 1e-4, a: rd(y2, 4) + '',
-      sol: [inv ? `y = \\dfrac{k}{x^2}` : `y = kx^2`, `k = ${k}`, `y = ${rd(y2, 4)}`] };
+    const k = r.int(2, 9), x0 = r.int(2, 5), x2 = r.int(6, 10), inv = r() < 0.5, x1 = inv && x0 === 3 ? 4 : x0;   /* never a rounded y in the question */
+    const y1 = inv ? k / (x1 * x1) : k * x1 * x1, y2 = inv ? k / (x2 * x2) : k * x2 * x2, ans = inv ? F(k, x2 * x2) : String(y2);
+    return { q: `$y$ is ${inv ? 'inversely proportional to the square of' : 'directly proportional to the square of'} $x$. When $x = ${x1}$, $y = ${rd(y1, 4)}$. Find $y$ when $x = ${x2}$.`, how: one, nums: [y2], tol: 1e-4, a: ans,
+      sol: [inv ? `y = \\dfrac{k}{x^2}` : `y = kx^2`, `k = ${k}`, `y = ${ans}`] };
   };
   G['ig-graphs'] = (r) => {
     const a = r.nz(-3, 3), b = r.int(-5, 5), c = r.int(-9, 9), x = r.int(-3, 3);
@@ -339,6 +339,7 @@
   };
   G['ig-transform'] = (r) => {
     const x = r.int(-6, 6), y = r.int(-6, 6), k = r.pick([2, 3, -1, -2, 0.5]);
+    if (!x && !y) return G['ig-transform'](r);
     return { q: `The point $(${x}, ${y})$ is enlarged with centre $(0, 0)$ and scale factor $${k}$. Find the image. Type its coordinates.`, how: 'Type x, y separated by a comma.', ordered: true, nums: [k * x, k * y], a: `(${k * x}, ${k * y})`, sol: [`\\text{Multiply each coordinate by } ${k}`] };
   };
   G['ig-prob'] = (r) => {
