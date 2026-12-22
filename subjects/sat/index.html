@@ -2210,7 +2210,11 @@
     SKY.set(head ? head.dataset.shape : '', head && head.querySelector('.head-art'));
   }
   // the sky stays dark behind the page's head, then fades into the page
-  const deep = el => { skyBox.style.setProperty('--dark', el ? el.offsetTop + el.offsetHeight + 'px' : ''); };
+  const deep = el => {
+    // a section title right under the head is white too, so the dark part reaches under it
+    const end = el && el.getBoundingClientRect().bottom, sub = el && el !== hero && [...document.querySelectorAll('main .subhead')].map(s => s.getBoundingClientRect()).find(r => r.height && r.top >= end - 1 && r.top < end + 60);
+    skyBox.style.setProperty('--dark', el ? el.offsetTop + el.offsetHeight + (sub ? sub.bottom - end : 0) + 'px' : '');
+  };
   new ResizeObserver(() => { if (route.view === 'home') deep(hero); }).observe(hero);
   window.addEventListener('resize', () => { if (route.view !== 'home') deep([...document.querySelectorAll('main .head')].find(h => h.offsetParent)); });
   const SHORT = { info: 'Ideas', craft: 'Craft', expr: 'Expression', sec: 'Conventions', alg: 'Algebra', adv: 'Advanced', psda: 'Data', geo: 'Geometry' };
