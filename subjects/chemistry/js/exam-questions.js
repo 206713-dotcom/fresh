@@ -45,7 +45,7 @@
 
   /* ---------- the page ---------- */
   const doc = root.document, $ = (s, r) => (r || doc).querySelector(s), $$ = (s, r) => [...(r || doc).querySelectorAll(s)];
-  const G = () => root.GC, esc = s => G().esc(String(s)), KEY = 'qps.done', FILE = { igcse: 'data/exam-igcse.txt?v=1' };
+  const G = () => root.GC, esc = s => G().esc(String(s)), KEY = 'qps.done', FILE = { igcse: 'data/exam-igcse.txt?v=2' };
   const done = () => G().store.get(KEY, {}), loads = {};
   // every question of a stage, or [] where there are none (KS3, AS and A Level so far)
   function load(stage) { const f = FILE[stage]; if (!f) return Promise.resolve([]); return loads[stage] || (loads[stage] = fetch(f).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => parse(t, root.Guide)).catch(e => { delete loads[stage]; throw e; })); }
