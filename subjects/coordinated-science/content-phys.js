@@ -150,7 +150,7 @@ export const PHYS = [
             answer: '156 m'
           },
           {
-            q: 'A car’s velocity increases from 4.0 m/s to 16 m/s in 5.0 s. Calculate its acceleration. (Supplement)',
+            sup: true, q: 'A car’s velocity increases from 4.0 m/s to 16 m/s in 5.0 s. Calculate its acceleration.',
             steps: [
               'a = Δv / Δt.',
               'Δv = 16 − 4.0 = 12 m/s.',
@@ -159,14 +159,15 @@ export const PHYS = [
             answer: '2.4 m/s²'
           },
           {
-            q: 'A bus travelling at 15 m/s brakes and stops in 6.0 s. Calculate its acceleration and state what the sign means. (Supplement)',
+            sup: true, q: 'A bus travelling at 15 m/s brakes and stops in 6.0 s. Calculate its acceleration and state what the sign means.',
             steps: [
               'a = Δv / Δt = (0 − 15) / 6.0.',
               'a = −2.5 m/s².',
               'The minus sign shows it is a deceleration of 2.5 m/s².'
             ],
             answer: '−2.5 m/s² (a deceleration of 2.5 m/s²)'
-          }
+          },
+          { q: 'On a distance–time graph, a straight line goes from (4 s, 10 m) to (12 s, 58 m). Calculate the speed.', steps: ['Speed = gradient of a distance–time graph.', 'Gradient = change in distance ÷ change in time = (58 − 10) ÷ (12 − 4).', 'Speed = 48 ÷ 8 = 6.0 m/s.'], answer: '6.0 m/s' }
         ],
         mistakes: [
           'Reading a horizontal line on a speed–time graph as “at rest”. It means constant speed. Only a horizontal line on a distance–time graph means at rest.',
@@ -230,7 +231,8 @@ export const PHYS = [
               'g = 3.7 N/kg.'
             ],
             answer: '3.7 N/kg'
-          }
+          },
+          { q: 'A suitcase weighs 186 N on Earth. The airline allows a mass of 20 kg. Is the suitcase within the limit? (g = 9.8 N/kg)', steps: ['Rearrange g = W ÷ m to give m = W ÷ g.', 'm = 186 ÷ 9.8 = 18.98 kg.', 'Compare: 19 kg is less than 20 kg.'], answer: 'Yes. Its mass is 19 kg.' }
         ],
         mistakes: [
           'Giving weight in kg. Weight is a force, so its unit is N.',
@@ -285,7 +287,8 @@ export const PHYS = [
               'So the wood sinks in the oil.'
             ],
             answer: 'Oil density 0.92 g/cm³; the wood sinks.'
-          }
+          },
+          { q: 'A glass block measures 11.0 cm by 6.0 cm by 2.0 cm. Its mass is 330 g. Calculate its density.', steps: ['Volume = length × width × height = 11.0 × 6.0 × 2.0 = 132 cm³.', 'Density = mass ÷ volume = 330 ÷ 132.', 'Density = 2.5 g/cm³.'], answer: '2.5 g/cm³' }
         ],
         mistakes: [
           'Using the total reading in the measuring cylinder as the stone’s volume. Subtract the starting volume.',
@@ -354,7 +357,7 @@ export const PHYS = [
         ],
         worked: [
           {
-            q: 'A car of mass 800 kg has a driving force of 4000 N and total resistive forces of 1600 N. Calculate its acceleration. (Supplement)',
+            sup: true, q: 'A car of mass 800 kg has a driving force of 4000 N and total resistive forces of 1600 N. Calculate its acceleration.',
             steps: [
               'Resultant force = 4000 − 1600 = 2400 N forwards.',
               'F = m a, so a = F / m.',
@@ -363,7 +366,7 @@ export const PHYS = [
             answer: '3.0 m/s²'
           },
           {
-            q: 'A spring stretches by 4.0 cm when a load of 6.0 N is hung on it (within the limit of proportionality). Calculate the spring constant in N/m, and the extension for a load of 9.0 N. (Supplement)',
+            sup: true, q: 'A spring stretches by 4.0 cm when a load of 6.0 N is hung on it (within the limit of proportionality). Calculate the spring constant in N/m, and the extension for a load of 9.0 N.',
             steps: [
               'x = 4.0 cm = 0.040 m.',
               'k = F / x = 6.0 / 0.040 = 150 N/m.',
@@ -373,7 +376,7 @@ export const PHYS = [
             answer: 'k = 150 N/m; extension 6.0 cm'
           },
           {
-            q: 'A child of weight 400 N sits 1.5 m from the pivot of a see-saw. Where must a child of weight 300 N sit on the other side to balance it? (Supplement)',
+            sup: true, q: 'A child of weight 400 N sits 1.5 m from the pivot of a see-saw. Where must a child of weight 300 N sit on the other side to balance it?',
             steps: [
               'Principle of moments: clockwise moment = anticlockwise moment.',
               '400 × 1.5 = 300 × d.',
@@ -390,7 +393,8 @@ export const PHYS = [
               'moment = 5.0 N m.'
             ],
             answer: '5.0 N m'
-          }
+          },
+          { q: 'A box is pulled to the right with a force of 45 N. Friction is 18 N and air resistance is 2 N, both to the left. Find the resultant force and say what happens to the motion of the box.', steps: ['Add the forces that act in the same direction: 18 + 2 = 20 N to the left.', 'Take the smaller total from the larger: 45 − 20 = 25 N.', 'The larger total is to the right, so the resultant is to the right, and the box speeds up in that direction.'], answer: '25 N to the right; the box accelerates to the right.' }
         ],
         mistakes: [
           'Using one force in F = ma instead of the resultant force.',
@@ -506,7 +510,7 @@ export const PHYS = [
             answer: '600 W'
           },
           {
-            q: 'A 2.0 kg ball is dropped from 5.0 m. Ignoring air resistance, calculate the speed just before it hits the ground. (Supplement)',
+            sup: true, q: 'A 2.0 kg ball is dropped from 5.0 m. Ignoring air resistance, calculate the speed just before it hits the ground.',
             steps: [
               'Ep lost = m g Δh = 2.0 × 9.8 × 5.0 = 98 J.',
               'Ek gained = Ep lost = 98 J.',
@@ -516,14 +520,15 @@ export const PHYS = [
             answer: '9.9 m/s'
           },
           {
-            q: 'An electric motor takes in 800 J of energy and gives 600 J of useful kinetic energy. Calculate its efficiency. (Supplement)',
+            sup: true, q: 'An electric motor takes in 800 J of energy and gives 600 J of useful kinetic energy. Calculate its efficiency.',
             steps: [
               'efficiency = useful energy output ÷ total energy input × 100%.',
               'efficiency = 600 / 800 × 100%.',
               'efficiency = 75%.'
             ],
             answer: '75%'
-          }
+          },
+          { q: 'A 1200 kg car travels at 15 m/s. Calculate its kinetic energy. The brakes stop the car in a distance of 45 m. Calculate the average braking force.', steps: ['Ek = ½mv² = ½ × 1200 × 15² = ½ × 1200 × 225 = 135 000 J.', 'The brakes do work equal to the kinetic energy transferred: W = Fd.', 'F = W ÷ d = 135 000 ÷ 45 = 3000 N.'], answer: '135 000 J; 3000 N', sup: true }
         ],
         mistakes: [
           'Forgetting to square v in Ek = ½mv², or squaring the ½m as well.',
@@ -575,7 +580,8 @@ export const PHYS = [
               'p = 125 000 Pa.'
             ],
             answer: '125 000 Pa (1.25 × 10⁵ Pa)'
-          }
+          },
+          { q: 'The ice on a pond can support a pressure of 8000 Pa before it breaks. A skater weighs 560 N and one boot has an area of 0.025 m². Is it safe to stand on both feet? Is it safe on one foot?', steps: ['Both feet: area = 2 × 0.025 = 0.050 m². p = 560 ÷ 0.050 = 11 200 Pa.', 'One foot: p = 560 ÷ 0.025 = 22 400 Pa.', 'Compare each value with 8000 Pa. Both are greater.', 'Find a safe area: A = F ÷ p = 560 ÷ 8000 = 0.070 m². Lying on a board would spread the weight over more than this.'], answer: 'Neither is safe: 11 200 Pa and 22 400 Pa are both more than 8000 Pa. The weight must be spread over at least 0.070 m².' }
         ],
         mistakes: [
           'Forgetting to add up the areas of all feet, wheels or legs that touch the ground.',
@@ -616,7 +622,28 @@ export const PHYS = [
       { sub: 'P1.5', q: 'A spanner is 0.25 m long. A force of 40 N is applied at right angles at its end. What is the moment about the nut?', options: ['10 N m', '160 N m', '0.0063 N m', '40 N m'], correct: 0, hint: 'moment = force × perpendicular distance.', why: 'Moment = 40 × 0.25 = 10 N m.' },
       { sub: 'P1.6', q: 'A 2.0 kg book is lifted 1.5 m onto a shelf. How much gravitational potential energy does it gain? (g = 9.8 N/kg)', options: ['3.0 J', '13 J', '29 J', '59 J'], correct: 2, hint: 'ΔEp = mgΔh.', why: 'ΔEp = 2.0 × 9.8 × 1.5 = 29.4 J ≈ 29 J.', sup: true },
       { sub: 'P1.6', q: 'A motor does 1200 J of work in 4.0 s. What is its power?', options: ['300 W', '4800 W', '0.0033 W', '1200 W'], correct: 0, hint: 'P = W ÷ t.', why: 'P = 1200 ÷ 4.0 = 300 W.' },
-      { sub: 'P1.7', q: 'Why does a sharp knife cut more easily than a blunt one?', options: ['It has more force', 'Its edge has a smaller area, so the pressure is greater for the same force', 'Its edge has a larger area', 'It is made of a harder metal'], correct: 1, hint: 'p = F ÷ A.', why: 'The same force on a smaller area gives a greater pressure, so a sharp edge cuts more easily.' }
+      { sub: 'P1.7', q: 'Why does a sharp knife cut more easily than a blunt one?', options: ['It has more force', 'Its edge has a smaller area, so the pressure is greater for the same force', 'Its edge has a larger area', 'It is made of a harder metal'], correct: 1, hint: 'p = F ÷ A.', why: 'The same force on a smaller area gives a greater pressure, so a sharp edge cuts more easily.' },
+      { sub: 'P1.1', q: 'A student times 20 complete oscillations of a pendulum. The time is 28.0 s. What is the period?', options: ['0.71 s', '1.40 s', '2.80 s', '560 s'], correct: 1, hint: 'The period is the time for one oscillation.', why: 'Period = 28.0 ÷ 20 = 1.40 s.' },
+      { sub: 'P1.1', q: 'A measuring cylinder is read with the eye above the level of the liquid. What happens?', options: ['The meniscus becomes flat', 'The reading is still correct', 'The reading is wrong because of parallax error', 'The liquid expands'], correct: 2, hint: 'Where should your eye be?', why: 'The eye must be level with the bottom of the meniscus. Looking from above or below gives a parallax error.' },
+      { sub: 'P1.1', q: 'Which method gives the most accurate value for the thickness of one page of a book?', options: ['Measure 200 pages together and divide by 200', 'Measure one page with a ruler', 'Measure the length of the book and divide by the number of pages', 'Measure one page three times with a ruler and take the average'], correct: 0, hint: 'One page is much thinner than 1 mm.', why: 'A single page is too thin for the scale of a ruler. Measuring many together makes the reading large, so the error in one page is very small.' },
+      { sub: 'P1.1', q: 'Which instrument is best for measuring a time of about 0.05 s for a ball to pass a point?', options: ['A wall clock', 'A hand-held stop-watch', 'A calendar watch', 'An electronic timer with light gates'], correct: 3, hint: 'How long is a person’s reaction time?', why: 'Reaction time (about 0.2 s) is longer than the time being measured. Light gates start and stop the timer automatically.' },
+      { sub: 'P1.1', q: 'A car drives north at 20 m/s. Which quantity has been described?', options: ['A speed, which is a scalar', 'A velocity, which is a vector', 'An acceleration, which is a vector', 'A distance, which is a scalar'], correct: 1, hint: 'Size and direction are both given.', why: 'A size with a direction (20 m/s, north) is a velocity. Velocity is a vector.', sup: true },
+      { sub: 'P1.3', q: 'What is the weight of a 0.25 kg apple on Earth? (g = 9.8 N/kg)', options: ['0.026 N', '2.5 N', '39 N', '245 N'], correct: 1, hint: 'W = m × g', why: 'W = 0.25 × 9.8 = 2.45 N, which is 2.5 N to 2 significant figures.' },
+      { sub: 'P1.3', q: 'A spacecraft travels from the Earth to a planet where g is 3.7 N/kg. What happens to the mass and weight of its equipment?', options: ['The mass decreases and the weight stays the same', 'Both decrease', 'The mass stays the same and the weight decreases', 'Both stay the same'], correct: 2, hint: 'Mass is the quantity of matter.', why: 'The quantity of matter does not change, so the mass is the same. The gravitational force per kilogram is smaller, so the weight is less.' },
+      { sub: 'P1.3', q: 'What is the unit of gravitational field strength?', options: ['N/kg', 'N', 'kg', 'kg/N'], correct: 0, hint: 'g = W ÷ m. Put in the units.', why: 'Weight is in newtons and mass is in kilograms, so W ÷ m is in N/kg.' },
+      { sub: 'P1.3', q: 'An object weighs 24 N on a planet where the gravitational field strength is 6.0 N/kg. What is its mass?', options: ['0.25 kg', '4.0 kg', '18 kg', '144 kg'], correct: 1, hint: 'Rearrange g = W ÷ m.', why: 'm = W ÷ g = 24 ÷ 6.0 = 4.0 kg.' },
+      { sub: 'P1.3', q: 'A stone falls freely near the surface of Mars, where g = 3.7 N/kg. What is its acceleration?', options: ['37 m/s²', '9.8 m/s²', 'It depends on the mass of the stone', '3.7 m/s²'], correct: 3, hint: 'What is gravitational field strength equivalent to?', why: 'Gravitational field strength is equivalent to the acceleration of free fall, so 3.7 N/kg is the same as 3.7 m/s².', sup: true },
+      { sub: 'P1.4', q: 'What is the mass of 200 cm³ of oil of density 0.90 g/cm³?', options: ['0.0045 g', '18 g', '180 g', '222 g'], correct: 2, hint: 'm = ρ × V', why: 'm = 0.90 × 200 = 180 g.' },
+      { sub: 'P1.4', q: 'A metal has a density of 7.8 g/cm³. What is the volume of a 39 g piece?', options: ['0.20 cm³', '5.0 cm³', '31 cm³', '304 cm³'], correct: 1, hint: 'V = m ÷ ρ', why: 'V = 39 ÷ 7.8 = 5.0 cm³.' },
+      { sub: 'P1.4', q: 'A block has a mass of 120 g and a volume of 150 cm³. It is put into water of density 1.0 g/cm³. What happens?', options: ['It floats, because its density is 1.25 g/cm³', 'It floats, because its density is 0.80 g/cm³', 'It sinks, because its density is 1.25 g/cm³', 'It sinks, because its mass is more than 100 g'], correct: 1, hint: 'Work out the density of the block first.', why: 'ρ = 120 ÷ 150 = 0.80 g/cm³. This is less than the density of water, so the block floats.' },
+      { sub: 'P1.4', q: 'A copper cube is cut into two equal halves. What happens to the density of each half?', options: ['It depends on the shape of each half', 'It is twice as big', 'It stays the same as the whole cube', 'It is half as big'], correct: 2, hint: 'What happens to the mass and to the volume?', why: 'Each half has half the mass and half the volume, so mass ÷ volume is unchanged.' },
+      { sub: 'P1.6', q: 'A battery-powered fan is switched on. Which energy transfer is useful?', options: ['Chemical energy in the battery to kinetic energy of the blades', 'Kinetic energy of the blades to chemical energy in the battery', 'Nuclear energy to thermal energy', 'Elastic energy to gravitational potential energy'], correct: 0, hint: 'What does the fan do for you?', why: 'The battery stores chemical energy. An electric current transfers it to the kinetic energy store of the blades. Some is also wasted as thermal energy.' },
+      { sub: 'P1.6', q: 'An electric motor has a power of 250 W. How much energy does it transfer in 2.0 minutes?', options: ['125 J', '500 J', '15 000 J', '30 000 J'], correct: 3, hint: 'E = P × t. Change the time into seconds.', why: 'E = 250 × (2.0 × 60) = 250 × 120 = 30 000 J.' },
+      { sub: 'P1.6', q: 'The speed of a car doubles. What happens to its kinetic energy?', options: ['It stays the same', 'It doubles', 'It halves', 'It becomes four times as big'], correct: 3, hint: 'The equation has v².', why: 'Ek = ½mv². If v doubles, v² becomes four times as big, so Ek becomes four times as big.', sup: true },
+      { sub: 'P1.7', q: 'A box weighs 240 N. It rests on a face of area 0.30 m². What pressure does it put on the floor?', options: ['0.00125 Pa', '72 Pa', '240 Pa', '800 Pa'], correct: 3, hint: 'p = F ÷ A', why: 'p = 240 ÷ 0.30 = 800 Pa.' },
+      { sub: 'P1.7', q: 'The same brick can rest on any of its three faces. When is the pressure on the ground greatest?', options: ['The pressure is the same each time', 'When it rests on its smallest face', 'When it rests on its largest face', 'When it rests on its middle-sized face'], correct: 1, hint: 'The weight does not change.', why: 'The force is always the weight of the brick. The smallest area gives the greatest pressure, because p = F ÷ A.' },
+      { sub: 'P1.7', q: 'A pressure of 5000 Pa acts on a window of area 1.5 m². What force acts on the window?', options: ['0.0003 N', '3333 N', '5001.5 N', '7500 N'], correct: 3, hint: 'F = p × A', why: 'F = 5000 × 1.5 = 7500 N.' },
+      { sub: 'P1.7', q: 'A person walks on snow in snowshoes. Why does the person sink less?', options: ['The snowshoes increase the pressure on the snow', 'The weight acts on a smaller area, so the pressure is lower', 'The weight acts on a larger area, so the pressure is lower', 'The snowshoes reduce the weight of the person'], correct: 2, hint: 'What do snowshoes change?', why: 'The weight is the same but the area is larger, so the pressure on the snow is smaller.' }
     ],
     written: [
       { sub: 'P1.2', q: 'A car starts from rest and accelerates uniformly to 18 m/s in 6.0 s. It then travels at 18 m/s for 10 s, and then decelerates uniformly to rest in 4.0 s.\n(a) Calculate the acceleration in the first 6.0 s.\n(b) Calculate the total distance travelled.\n(c) Calculate the average speed for the whole journey.', marks: 6, markScheme: ['(a) a = Δv / Δt = 18 / 6.0 (C1)', 'a = 3.0 m/s² (A1)', '(b) area of first triangle = ½ × 6.0 × 18 = 54 m and rectangle = 10 × 18 = 180 m (C1)', 'last triangle = ½ × 4.0 × 18 = 36 m; total = 270 m (A1)', '(c) total time = 20 s; average speed = 270 / 20 (C1)', 'average speed = 13.5 m/s (A1) [ecf from (b)]'], model: '(a) a = 18 ÷ 6.0 = 3.0 m/s². (b) 54 + 180 + 36 = 270 m. (c) 270 ÷ 20 = 13.5 m/s.', sup: true },
@@ -625,8 +652,18 @@ export const PHYS = [
       { sub: 'P1.5', q: 'A uniform plank 4.0 m long is pivoted at its centre. A girl of weight 450 N sits 1.6 m to the left of the pivot. Her brother sits 1.8 m to the right of the pivot and the plank balances.\n(a) State the principle of moments.\n(b) Calculate the weight of the brother.', marks: 4, markScheme: ['(a) for an object in equilibrium, sum of clockwise moments = sum of anticlockwise moments (about the same point) (B1)', '(b) moment of girl = 450 × 1.6 = 720 N m (C1)', 'W × 1.8 = 720 (C1)', 'W = 400 N (A1)'], sup: true },
       { sub: 'P1.6', q: 'A pole-vaulter of mass 60 kg runs at 8.0 m/s and uses this speed to rise into the air.\n(a) Calculate her kinetic energy.\n(b) Assuming all this energy becomes gravitational potential energy, calculate the height her centre of gravity rises. (g = 9.8 N/kg)\n(c) Suggest why the real height is less.', marks: 5, markScheme: ['(a) Ek = ½ m v² = ½ × 60 × 8.0² (C1)', 'Ek = 1920 J (A1)', '(b) Δh = Ek / (m g) = 1920 / (60 × 9.8) (C1)', 'Δh = 3.3 m (A1) [ecf]', '(c) some energy transferred to thermal energy (by air resistance / friction) / not all kinetic energy is converted (she still moves forward over the bar) (B1)'], sup: true },
       { sub: 'P1.6', q: 'A town is choosing between a coal-fired power station and a wind farm. Give two advantages and two disadvantages of the wind farm compared with the coal-fired power station.', marks: 4, markScheme: ['Advantage: renewable / will not run out', 'Advantage: no CO₂ or polluting gases produced when generating / no fuel cost', 'Disadvantage: unreliable / no output when there is no wind or too much wind', 'Disadvantage: many turbines needed for same output / large land area / noise / visual impact / harm to birds'] },
-      { sub: 'P1.5', q: 'A uniform beam is pivoted at its centre. A 6.0 N weight hangs 0.40 m to the left of the pivot. Calculate where a 4.0 N weight must hang to balance the beam, and state the principle you used.', marks: 4, markScheme: ['Principle of moments: clockwise moment = anticlockwise moment (for equilibrium)', 'Anticlockwise moment = 6.0 × 0.40 = 2.4 N m', '4.0 × d = 2.4', 'd = 0.60 m to the right of the pivot'], model: '6.0 × 0.40 = 2.4 N m. 4.0 × d = 2.4, so d = 0.60 m to the right of the pivot.', sup: true },
-      { sub: 'P1.6', q: 'A 0.20 kg ball is dropped from a height of 5.0 m. Ignoring air resistance, calculate the speed with which it hits the ground. (g = 9.8 N/kg)', marks: 4, markScheme: ['ΔEp = mgΔh = 0.20 × 9.8 × 5.0 = 9.8 J', 'All GPE becomes kinetic energy: Ek = 9.8 J', '½ × 0.20 × v² = 9.8, so v² = 98', 'v = 9.9 m/s'], model: 'Ep = 0.20 × 9.8 × 5.0 = 9.8 J = ½ × 0.20 × v², so v² = 98 and v = 9.9 m/s.', sup: true }
+      { sub: 'P1.5', q: 'A uniform beam is pivoted at its centre. A 6.0 N weight hangs 0.40 m to the left of the pivot. Calculate where a 4.0 N weight must hang to balance the beam, and state the principle you used.', marks: 4, markScheme: ['Principle of moments: clockwise moment = anticlockwise moment (for equilibrium)', 'Anticlockwise moment = 6.0 × 0.40 = 2.4 N m', '4.0 × d = 2.4', 'd = 0.60 m to the right of the pivot'], model: 'Principle of moments: when the beam is balanced, clockwise moment = anticlockwise moment. Anticlockwise moment = 6.0 × 0.40 = 2.4 N m. 4.0 × d = 2.4, so d = 0.60 m to the right of the pivot.', sup: true },
+      { sub: 'P1.6', q: 'A 0.20 kg ball is dropped from a height of 5.0 m. Ignoring air resistance, calculate the speed with which it hits the ground. (g = 9.8 N/kg)', marks: 4, markScheme: ['ΔEp = mgΔh = 0.20 × 9.8 × 5.0 = 9.8 J', 'All GPE becomes kinetic energy: Ek = 9.8 J', '½ × 0.20 × v² = 9.8, so v² = 98', 'v = 9.9 m/s'], model: 'Ep = 0.20 × 9.8 × 5.0 = 9.8 J = ½ × 0.20 × v², so v² = 98 and v = 9.9 m/s.', sup: true },
+      { sub: 'P1.1', q: 'Describe how a student can use a stop-watch to find an accurate value for the period of a pendulum. Include how the period is calculated.', marks: 4, markScheme: ['Measure the total time for several oscillations (e.g. 20)', 'Divide the total time by the number of oscillations', 'Repeat and take an average', 'Start and stop timing as the bob passes the centre / use a marker (fiducial mark) / count from zero'], model: 'Let the pendulum swing and measure the total time for 20 complete oscillations with the stop-watch. Divide the total time by the number of oscillations, 20, to find the period. Repeat this and take an average. Start and stop timing as the bob passes the centre of its swing, next to a marker.' },
+      { sub: 'P1.1', q: '(a) State the difference between a scalar and a vector.\n(b) From this list, choose two scalars and two vectors: force, mass, temperature, velocity, energy, acceleration.', marks: 4, markScheme: ['(a) A scalar has magnitude / size only', 'A vector has magnitude and direction', '(b) Scalars: any two of mass, temperature, energy', 'Vectors: any two of force, velocity, acceleration'], model: 'A scalar has magnitude only. A vector has both magnitude and direction. Mass, temperature and energy are scalars. Force, velocity and acceleration are vectors.', sup: true },
+      { sub: 'P1.2', q: 'The table shows the distance of a cyclist from home during a journey.\n(a) State what the cyclist is doing between 60 s and 90 s. Explain how you know.\n(b) Calculate the speed of the cyclist during the first 60 s.\n(c) Calculate the average speed for the whole 150 s journey.', marks: 5, markScheme: ['(a) At rest / stationary / stopped', 'because the distance stays constant / the distance stays the same', '(b) Speed = 480 ÷ 60 = 8.0 m/s', '(c) Average speed = total distance ÷ total time = 780 ÷ 150', '= 5.2 m/s'], model: 'Between 60 s and 90 s she is stationary, because the distance stays the same at 480 m. In the first 60 s her speed is 480 ÷ 60 = 8.0 m/s. The average speed is the total distance divided by the total time, 780 ÷ 150 = 5.2 m/s.', table: { head: ['Time / s', 'Distance from home / m'], rows: [['0', '0'], ['30', '240'], ['60', '480'], ['90', '480'], ['120', '630'], ['150', '780']] } },
+      { sub: 'P1.3', q: 'A robot vehicle has a mass of 180 kg.\n(a) State the difference between mass and weight.\n(b) Calculate the weight of the robot on Earth. (g = 9.8 N/kg)\n(c) On another planet the robot weighs 666 N. Calculate the gravitational field strength there.', marks: 5, markScheme: ['(a) Mass is the quantity of matter in an object', 'Weight is the gravitational force on an object', '(b) W = 180 × 9.8 = 1764 N (accept 1760 or 1800)', '(c) g = W ÷ m = 666 ÷ 180', '= 3.7 N/kg'], model: 'Mass is the quantity of matter in an object. Weight is the gravitational force on it. On Earth W = mg = 180 × 9.8 = 1764 N. On the other planet g = W ÷ m = 666 ÷ 180 = 3.7 N/kg.' },
+      { sub: 'P1.3', q: 'An astronaut drops a hammer on the Moon, where the gravitational field strength is 1.6 N/kg. There is no air.\n(a) State the acceleration of the hammer.\n(b) The hammer has a mass of 0.80 kg. Calculate its weight on the Moon.\n(c) A feather is dropped at the same time from the same height. State which one lands first.', marks: 3, markScheme: ['(a) 1.6 m/s²', '(b) 0.80 × 1.6 = 1.28 N (accept 1.3)', '(c) They land at the same time / together'], model: 'The acceleration is 1.6 m/s². The weight is 0.80 × 1.6 = 1.28 N. The hammer and the feather land at the same time.', sup: true },
+      { sub: 'P1.4', q: 'An empty beaker has a mass of 85 g. A student pours 60 cm³ of a liquid into the beaker. The total mass is now 157 g.\n(a) Calculate the mass of the liquid.\n(b) Calculate the density of the liquid.\n(c) A plastic ball has a density of 1.05 g/cm³. State whether it floats or sinks in the liquid, and explain why.', marks: 5, markScheme: ['(a) 157 − 85 = 72 g', '(b) density = mass ÷ volume = 72 ÷ 60', '= 1.2 g/cm³', '(c) Floats', 'because its density is less than the density of the liquid'], model: 'The mass of the liquid is 157 − 85 = 72 g. Density = mass ÷ volume = 72 ÷ 60 = 1.2 g/cm³. The ball floats, because its density is less than the density of the liquid.' },
+      { sub: 'P1.6', q: 'A crane lifts a load of mass 500 kg through a vertical height of 12 m in 40 s. (g = 9.8 N/kg)\n(a) Calculate the gain in gravitational potential energy of the load.\n(b) Calculate the useful output power of the crane.\n(c) The input power of the crane is 2100 W. Calculate its efficiency.', marks: 6, markScheme: ['(a) ΔEp = mgΔh = 500 × 9.8 × 12', '= 58 800 J', '(b) P = ΔE ÷ t = 58 800 ÷ 40', '= 1470 W', '(c) efficiency = useful power output ÷ total power input (× 100%)', '1470 ÷ 2100 × 100 = 70%'], model: 'ΔEp = mgΔh = 500 × 9.8 × 12 = 58 800 J. The useful power is P = ΔE ÷ t = 58 800 ÷ 40 = 1470 W. The efficiency is the useful power output divided by the total power input: 1470 ÷ 2100 × 100 = 70%.', sup: true },
+      { sub: 'P1.6', q: 'A geothermal power station uses hot rocks under the ground to generate electricity.\n(a) Describe how the hot rocks are used to generate electricity.\n(b) Give one advantage of geothermal power compared with a gas-fired power station.', marks: 4, markScheme: ['(a) Water is pumped down and heated by the hot rocks to make steam', 'Steam turns a turbine', 'The turbine turns a generator', '(b) Renewable / no fuel is burned / little or no carbon dioxide released'], model: 'Cold water is pumped down to the hot rocks, where it is heated and turns into steam. The steam turns a turbine, and the turbine drives a generator that produces electricity. It is a renewable resource and it does not release carbon dioxide from burning fuel.' },
+      { sub: 'P1.7', q: 'A drawing pin is pushed into a board with a force of 20 N. The point of the pin has an area of 0.10 mm². The head of the pin has an area of 100 mm².\n(a) Calculate the pressure on the board, in N/mm².\n(b) Calculate the pressure on the student’s thumb, in N/mm².\n(c) Use your answers to explain why the pin goes into the board but does not hurt the thumb.', marks: 4, markScheme: ['(a) 20 ÷ 0.10 = 200 N/mm²', '(b) 20 ÷ 100 = 0.20 N/mm²', '(c) The point has a small area so the pressure on the board is large', 'The head has a large area so the pressure on the thumb is small'], model: 'The pressure on the board is 20 ÷ 0.10 = 200 N/mm². The pressure on the thumb is 20 ÷ 100 = 0.20 N/mm². The force is the same on both. The point has a very small area, so the pressure on the board is large. The head has a large area, so the pressure on the thumb is small.' },
+      { sub: 'P1.7', q: 'A tractor weighs 36 000 N. Each of its four tyres touches the ground over an area of 0.15 m².\n(a) Calculate the pressure of the tractor on the ground.\n(b) The farmer fits wider tyres. State and explain the effect on the pressure, and suggest why this is useful in a wet field.', marks: 4, markScheme: ['(a) Total area = 4 × 0.15 = 0.60 m²', 'p = 36 000 ÷ 0.60 = 60 000 Pa', '(b) Pressure decreases because the area is larger', 'so the tractor does not sink into the soft ground / mud'], model: 'The total area is 4 × 0.15 = 0.60 m². The pressure is p = F ÷ A = 36 000 ÷ 0.60 = 60 000 Pa. With wider tyres the pressure decreases, because the same weight acts on a larger area. This means that the tractor does not sink into the soft, wet ground.' }
     ]
   },
   {
@@ -692,7 +729,7 @@ export const PHYS = [
         ],
         worked: [
           {
-            q: 'A gas syringe is sealed and the plunger is pushed in slowly so the temperature stays the same. Explain why the pressure rises. (3 marks)',
+            sup: true, q: 'A gas syringe is sealed and the plunger is pushed in slowly so the temperature stays the same. Explain why the pressure rises. (3 marks)',
             steps: [
               'The same number of particles is squeezed into a smaller volume.',
               'So the particles hit the walls more often (more collisions per second on each unit area).',
@@ -903,7 +940,9 @@ export const PHYS = [
       { sub: 'P2.3', q: 'Explain how the water in a kettle is heated by convection when the heating element is at the bottom.', marks: 4, markScheme: ['Water near the element is heated / its particles move faster and further apart', 'This water expands and becomes less dense', 'So it rises', 'Cooler, denser water sinks to take its place', 'A convection current is set up that circulates the water'], sup: true },
       { sub: 'P2.3', q: 'Describe an experiment to show which of two surfaces, dull black or shiny silver, is the better emitter of thermal radiation.', marks: 4, markScheme: ['Use two identical containers, one dull black and one shiny silver (or a Leslie cube)', 'Fill with the same volume of hot water at the same starting temperature', 'Measure the temperature of each after equal times / measure radiation with an infrared detector at the same distance from each surface', 'The one that cools faster (or gives the higher detector reading) is the better emitter', 'Result: the dull black surface is the better emitter'], sup: true },
       { sub: 'P2.3', q: 'Explain, in terms of particles, how thermal energy is conducted along a metal rod more quickly than along a glass rod.', marks: 4, markScheme: ['At the hot end particles / atoms vibrate more (with more energy)', 'They pass energy to neighbouring particles (lattice vibrations), in both materials', 'Metals have delocalised / free electrons', 'which move quickly through the metal carrying energy, so conduction is faster'], sup: true },
-      { sub: 'P2.2', q: 'Describe two differences between boiling and evaporation.', marks: 2, markScheme: ['Boiling happens at one fixed temperature (the boiling point); evaporation happens at any temperature', 'Boiling happens throughout the liquid (bubbles form); evaporation only at the surface'], sup: true }
+      { sub: 'P2.2', q: 'Describe two differences between boiling and evaporation.', marks: 2, markScheme: ['Boiling happens at one fixed temperature (the boiling point); evaporation happens at any temperature', 'Boiling happens throughout the liquid (bubbles form); evaporation only at the surface'], sup: true },
+      { sub: 'P2.1', q: '(a) Compare the arrangement and the motion of the particles in a solid and in a liquid.\n(b) Smoke particles in air are seen to move in a random, jerky way. State what this tells us about the air.', marks: 4, markScheme: ['(a) Solid: particles in a regular pattern; liquid: arranged randomly / irregular', 'Solid: particles vibrate about fixed positions', 'Liquid: particles move around / slide past each other', '(b) Air is made of tiny / invisible particles that move (quickly and) randomly'], model: 'In a solid the particles are in a regular pattern and vibrate about fixed positions. In a liquid the arrangement is random, and the particles are still close together but can move around each other. The smoke shows that the air is made of tiny particles that move randomly and hit the smoke particles.' },
+      { sub: 'P2.2', q: 'A student heats a beaker of crushed ice at a steady rate and records the temperature.\n(a) State the temperature at which the ice melts, and how the table shows this.\n(b) Explain why the temperature does not change between 2 and 6 minutes, although the heater is still on.\n(c) Suggest what the temperature will be if the water is heated until it boils at normal atmospheric pressure.', marks: 5, markScheme: ['(a) Ice melts at 0 °C', 'The temperature stays constant (at 0 °C) while it melts', '(b) Energy is used to change the solid to a liquid / melt the ice', 'to overcome the forces between particles / the kinetic energy of the particles does not increase', '(c) 100 °C'], model: 'The ice melts at 0 °C, because the temperature stays constant at this value. Between 2 and 6 minutes the energy supplied is used to melt the ice, by overcoming the forces between the particles, so their kinetic energy does not increase. When the water boils the temperature will be 100 °C.', table: { head: ['Time / min', 'Temperature / °C'], rows: [['0', '−8'], ['1', '−4'], ['2', '0'], ['4', '0'], ['6', '0'], ['8', '14'], ['10', '28']] } }
     ]
   },
   {
@@ -978,7 +1017,8 @@ export const PHYS = [
               'λ = 3.0 m.'
             ],
             answer: '3.0 m'
-          }
+          },
+          { q: 'A fisherman sees that 8 wave crests pass his boat in 40 s. The crests are 6.0 m apart. Calculate the speed of the waves.', steps: ['Frequency = number of waves ÷ time = 8 ÷ 40 = 0.20 Hz.', 'The distance between neighbouring crests is the wavelength: 6.0 m.', 'v = f λ = 0.20 × 6.0 = 1.2 m/s.'], answer: '1.2 m/s' }
         ],
         mistakes: [
           'Measuring amplitude from trough to crest. That is twice the amplitude.',
@@ -1078,7 +1118,7 @@ export const PHYS = [
             answer: '65°'
           },
           {
-            q: 'Light passes from air into a plastic block. The angle of incidence is 40° and the angle of refraction is 25°. Calculate the refractive index. (Supplement)',
+            sup: true, q: 'Light passes from air into a plastic block. The angle of incidence is 40° and the angle of refraction is 25°. Calculate the refractive index.',
             steps: [
               'n = sin i / sin r.',
               'n = sin 40° / sin 25° = 0.643 / 0.423.',
@@ -1087,7 +1127,7 @@ export const PHYS = [
             answer: '1.52'
           },
           {
-            q: 'Light enters glass of refractive index 1.50 at an angle of incidence of 30°. Calculate the angle of refraction and the speed of light in the glass. (Speed in air = 3.0 × 10⁸ m/s.) (Supplement)',
+            sup: true, q: 'Light enters glass of refractive index 1.50 at an angle of incidence of 30°. Calculate the angle of refraction and the speed of light in the glass. (Speed in air = 3.0 × 10⁸ m/s.)',
             steps: [
               'sin r = sin i / n = sin 30° / 1.50 = 0.500 / 1.50 = 0.333.',
               'r = sin⁻¹(0.333) = 19.5°.',
@@ -1095,7 +1135,8 @@ export const PHYS = [
               'Speed in glass = 2.0 × 10⁸ m/s.'
             ],
             answer: 'r = 19.5°; speed = 2.0 × 10⁸ m/s'
-          }
+          },
+          { q: 'A 1.5 m tall girl stands 2.0 m in front of a plane mirror. State the height of her image and the distance between the girl and her image.', steps: ['The image in a plane mirror is the same size as the object, so it is 1.5 m tall.', 'The image is the same distance behind the mirror as the object is in front: 2.0 m behind.', 'Distance from girl to image = 2.0 + 2.0 = 4.0 m.'], answer: '1.5 m tall; 4.0 m from the girl' }
         ],
         mistakes: [
           'Measuring angles from the surface instead of the normal.',
@@ -1160,7 +1201,7 @@ export const PHYS = [
         ],
         worked: [
           {
-            q: 'A mobile phone uses microwaves of frequency 1.5 × 10⁹ Hz. Calculate their wavelength. (Speed = 3.0 × 10⁸ m/s.) (Supplement)',
+            sup: true, q: 'A mobile phone uses microwaves of frequency 1.5 × 10⁹ Hz. Calculate their wavelength. (Speed = 3.0 × 10⁸ m/s.)',
             steps: [
               'λ = v / f.',
               'λ = 3.0 × 10⁸ / 1.5 × 10⁹.',
@@ -1169,7 +1210,7 @@ export const PHYS = [
             answer: '0.20 m'
           },
           {
-            q: 'An X-ray has a wavelength of 1.0 × 10⁻¹⁰ m. Calculate its frequency. (Supplement)',
+            sup: true, q: 'An X-ray has a wavelength of 1.0 × 10⁻¹⁰ m. Calculate its frequency.',
             steps: [
               'f = v / λ.',
               'f = 3.0 × 10⁸ / 1.0 × 10⁻¹⁰.',
@@ -1284,7 +1325,13 @@ export const PHYS = [
       { sub: 'P3.2', q: 'Light enters a glass block along the normal. What happens to its direction?', options: ['It bends towards the normal', 'It bends away from the normal', 'It does not change direction', 'It is totally internally reflected'], correct: 2, hint: 'The angle of incidence is 0°.', why: 'Along the normal the angle of incidence is 0°, so the ray slows down but does not change direction.' },
       { sub: 'P3.2', q: 'Which colour of visible light has the longest wavelength?', options: ['Violet', 'Green', 'Blue', 'Red'], correct: 3, hint: 'ROYGBIV, from longest to shortest.', why: 'Red has the longest wavelength and lowest frequency in the visible spectrum; violet has the shortest wavelength.' },
       { sub: 'P3.3', q: 'Which use is matched to the correct region of the electromagnetic spectrum?', options: ['Ultraviolet: detecting fake bank notes', 'Gamma rays: TV remote controls', 'Radio waves: thermal imaging', 'X-rays: microwave ovens'], correct: 0, hint: 'Fake notes glow differently.', why: 'Ultraviolet is used to detect fake bank notes. Remote controls and thermal imaging use infrared, and microwave ovens use microwaves.' },
-      { sub: 'P3.4', q: 'Why can sound not travel through a vacuum?', options: ['Sound is an electromagnetic wave', 'A vacuum is too cold', 'Sound needs a medium (particles) to transmit its vibrations', 'Sound travels too fast'], correct: 2, hint: 'Sound is passed on by particles.', why: 'Sound is transmitted by vibrating particles; a vacuum has none. Light, an electromagnetic wave, does travel through a vacuum.' }
+      { sub: 'P3.4', q: 'Why can sound not travel through a vacuum?', options: ['Sound is an electromagnetic wave', 'A vacuum is too cold', 'Sound needs a medium (particles) to transmit its vibrations', 'Sound travels too fast'], correct: 2, hint: 'Sound is passed on by particles.', why: 'Sound is transmitted by vibrating particles; a vacuum has none. Light, an electromagnetic wave, does travel through a vacuum.' },
+      { sub: 'P3.3', q: 'Which list puts these in order of increasing frequency?', options: ['Radio, infrared, ultraviolet, gamma', 'Radio, ultraviolet, infrared, gamma', 'Infrared, radio, gamma, ultraviolet', 'Gamma, ultraviolet, infrared, radio'], correct: 0, hint: 'The longest wavelength has the lowest frequency.', why: 'Radio waves have the lowest frequency and gamma rays have the highest.' },
+      { sub: 'P3.3', q: 'Which radiation is used in security scanners at airports to see inside bags?', options: ['Ultraviolet', 'Microwaves', 'Radio waves', 'X-rays'], correct: 3, hint: 'It is also used to look at broken bones.', why: 'X-rays pass through soft materials but are absorbed by dense ones, so objects in a bag show up.' },
+      { sub: 'P3.3', q: 'Which property is the same for all electromagnetic waves?', options: ['Their frequency', 'Their speed in a vacuum', 'Their wavelength', 'The amount of damage they cause to cells'], correct: 1, hint: 'Light and radio signals leave a star together. When do they arrive?', why: 'All electromagnetic waves travel at the same high speed in a vacuum. Their frequencies and wavelengths are different.' },
+      { sub: 'P3.4', q: 'The frequency of a sound is increased, but its amplitude stays the same. How does the sound change?', options: ['It is louder with the same pitch', 'It has a lower pitch and is quieter', 'It has a higher pitch and the same loudness', 'It has a higher pitch and is louder'], correct: 2, hint: 'Frequency goes with pitch. Amplitude goes with loudness.', why: 'A higher frequency gives a higher pitch. The amplitude has not changed, so the loudness is the same.' },
+      { sub: 'P3.4', q: 'A bat makes a sound of frequency 45 kHz. Which statement is correct?', options: ['It is ultrasound, and humans cannot hear it', 'It is ultrasound, and humans can hear it', 'It is in the normal range of human hearing', 'It is too low for humans to hear'], correct: 0, hint: 'The highest frequency most people hear is 20 kHz.', why: '45 kHz is higher than 20 kHz, so it is ultrasound and is outside the range of human hearing.' },
+      { sub: 'P3.4', q: 'In which material does sound usually travel fastest?', options: ['Water', 'A vacuum', 'Air', 'Steel'], correct: 3, hint: 'Solids, liquids, gases: which has the closest, most strongly held particles?', why: 'In general, sound travels faster in solids than in liquids, and faster in liquids than in gases. It cannot travel through a vacuum.', sup: true }
     ],
     written: [
       { sub: 'P3.1', q: 'A boy makes waves on a long spring by moving one end from side to side 3 times every second. The distance between neighbouring crests is 0.40 m.\n(a) State the frequency of the waves.\n(b) Calculate the speed of the waves.\n(c) State whether these waves are transverse or longitudinal and explain your answer.', marks: 5, markScheme: ['(a) 3.0 Hz (B1)', '(b) v = f λ = 3.0 × 0.40 (C1)', 'v = 1.2 m/s (A1)', '(c) transverse (B1)', 'the coils vibrate at right angles to the direction the wave travels (B1)'], sup: true },
@@ -1293,7 +1340,10 @@ export const PHYS = [
       { sub: 'P3.3', q: 'Ultraviolet radiation and gamma radiation are both parts of the electromagnetic spectrum.\n(a) State one use of each.\n(b) Describe one harmful effect on people of excessive exposure to each.\n(c) State one property that both types of radiation have in common.', marks: 5, markScheme: ['(a) UV: detecting fake bank notes (B1)', '(a) gamma: detecting cancer / treating cancer / sterilising equipment (B1)', '(b) UV: damage to surface cells / skin cancer / eye damage or eye conditions (B1)', '(b) gamma: mutation of cells / damage to cells in the body / cancer (B1)', '(c) same speed in a vacuum / transverse / can travel through a vacuum / transfer energy (B1)'] },
       { sub: 'P3.4', q: 'Describe how two students could measure the speed of sound in air outdoors. Include the equipment, the measurements and how the result is calculated, and one way to make the result more accurate.', marks: 5, markScheme: ['Students stand a large measured distance apart (e.g. 200 m or more) / one stands a measured distance from a large wall', 'Distance measured with a tape measure / trundle wheel', 'One makes a loud sound with a visible action (pistol, cymbals, clap); the other starts a stopwatch on seeing it and stops it on hearing it / time from clap to echo', 'speed = distance ÷ time (or 2 × distance ÷ time for an echo)', 'Repeat and average / use a larger distance / swap positions to cancel wind effects'] },
       { sub: 'P3.4', q: 'A ship sends an ultrasound pulse to the sea bed and receives the echo 0.40 s later. Sound travels at 1500 m/s in sea water. Calculate the depth of the sea, and explain why you halve the distance.', marks: 3, markScheme: ['Distance = speed × time = 1500 × 0.40 = 600 m', 'The pulse travels down and back up / the time is for the round trip', 'Depth = 600 ÷ 2 = 300 m'], model: '1500 × 0.40 = 600 m for the round trip, so the depth is 300 m.' },
-      { sub: 'P3.2', q: 'Light travels from air into glass of refractive index 1.5 at an angle of incidence of 40°. Calculate the angle of refraction.', marks: 3, markScheme: ['n = sin i ÷ sin r', 'sin r = sin 40° ÷ 1.5 = 0.643 ÷ 1.5 = 0.429', 'r = 25° (25.4°)'], model: 'sin r = sin 40° ÷ 1.5 = 0.429, so r = 25°.', sup: true }
+      { sub: 'P3.2', q: 'Light travels from air into glass of refractive index 1.5 at an angle of incidence of 40°. Calculate the angle of refraction.', marks: 3, markScheme: ['n = sin i ÷ sin r', 'sin r = sin 40° ÷ 1.5 = 0.643 ÷ 1.5 = 0.429', 'r = 25° (25.4°)'], model: 'sin r = sin 40° ÷ 1.5 = 0.429, so r = 25°.', sup: true },
+      { sub: 'P3.1', q: 'In a ripple tank, 12 waves pass a point in 4.0 s. The distance from the first crest to the sixth crest is 10 cm.\n(a) Calculate the frequency of the waves.\n(b) Calculate the wavelength.\n(c) Calculate the speed of the waves in cm/s.', marks: 5, markScheme: ['(a) f = 12 ÷ 4.0 = 3.0 Hz', '(b) There are 5 wavelengths between the first and sixth crests', 'wavelength = 10 ÷ 5 = 2.0 cm', '(c) v = f λ = 3.0 × 2.0', '= 6.0 cm/s'], model: 'The frequency is 12 ÷ 4.0 = 3.0 Hz. There are 5 wavelengths between the first crest and the sixth crest, so the wavelength is 10 ÷ 5 = 2.0 cm. The speed is v = f λ = 3.0 × 2.0 = 6.0 cm/s.' },
+      { sub: 'P3.3', q: 'A hospital uses X-rays to take pictures of bones. The person who works the machine stands behind a lead screen.\n(a) Name one other use of X-rays.\n(b) Explain why the worker stands behind a screen but a patient can safely have one X-ray.\n(c) State the region of the electromagnetic spectrum with a frequency higher than that of X-rays.', marks: 4, markScheme: ['(a) Security scanners / airport scanning', '(b) X-rays can damage cells / cause mutations / cancer', 'The worker would be exposed many times / every day; the patient gets only a small dose', '(c) Gamma rays'], model: 'X-rays are also used in security scanners at airports. X-rays can damage cells and cause mutations that lead to cancer. The patient gets only one small dose, but the worker would be exposed many times every day. Gamma rays have a higher frequency than X-rays.' },
+      { sub: 'P3.4', q: 'A girl stands 170 m from a cliff. She claps her hands and hears the echo 1.0 s later.\n(a) State what is meant by an echo.\n(b) Calculate the speed of sound.\n(c) She walks closer to the cliff and claps again. State how the time between the clap and the echo changes.', marks: 4, markScheme: ['(a) Reflection of a sound wave', '(b) Distance travelled by the sound = 2 × 170 = 340 m', 'speed = 340 ÷ 1.0 = 340 m/s', '(c) The time is shorter / decreases'], model: 'An echo is the reflection of a sound wave. The sound travels to the cliff and back, so the distance is 2 × 170 = 340 m, and the speed is 340 ÷ 1.0 = 340 m/s. When she is closer to the cliff, the time is shorter.' }
     ]
   },
   {
@@ -1358,7 +1408,8 @@ export const PHYS = [
               'Steel is a permanent magnet: it is harder to magnetise but keeps its magnetism, which is what a fridge magnet needs.'
             ],
             answer: 'Soft iron magnetises and demagnetises easily, so an electromagnet can be switched off; steel keeps its magnetism, so it makes a permanent magnet.'
-          }
+          },
+          { q: 'A student strokes a steel needle with a magnet, then hangs it from a thread. It always comes to rest pointing in the same direction, and one end is repelled by the N pole of a magnet. What has happened to the needle, and what pole is that end? (3 marks)', steps: ['The needle was unmagnetised steel. It has become a permanent magnet, because steel keeps its magnetism.', 'Repulsion proves that the needle is a magnet, because only two magnets can repel.', 'Like poles repel, so the end that is repelled by an N pole is itself an N pole.'], answer: 'The needle is now a permanent magnet, and that end is an N pole.' }
         ],
         mistakes: [
           'Saying all metals are magnetic. Only iron, steel, nickel and cobalt (and some alloys) are.',
@@ -1442,7 +1493,7 @@ export const PHYS = [
         ],
         worked: [
           {
-            q: 'A current of 0.40 A flows through a lamp for 2.0 minutes. Calculate the charge that passes. (Supplement)',
+            sup: true, q: 'A current of 0.40 A flows through a lamp for 2.0 minutes. Calculate the charge that passes.',
             steps: [
               't = 2.0 × 60 = 120 s.',
               'Q = I t = 0.40 × 120.',
@@ -1460,7 +1511,7 @@ export const PHYS = [
             answer: '24 Ω'
           },
           {
-            q: 'A 2.0 m length of wire has a resistance of 4.0 Ω. Find the resistance of (a) 5.0 m of the same wire, (b) 2.0 m of the same metal with double the cross-sectional area. (Supplement)',
+            sup: true, q: 'A 2.0 m length of wire has a resistance of 4.0 Ω. Find the resistance of (a) 5.0 m of the same wire, (b) 2.0 m of the same metal with double the cross-sectional area.',
             steps: [
               '(a) R ∝ length: 5.0 m is 2.5 × as long, so R = 2.5 × 4.0 = 10 Ω.',
               '(b) R ∝ 1/area: double the area halves R, so R = 4.0 / 2 = 2.0 Ω.'
@@ -1484,7 +1535,8 @@ export const PHYS = [
               'Cost = 300 × 20 = 6000 cents.'
             ],
             answer: '6000 cents ($60)'
-          }
+          },
+          { q: 'A 230 V electric heater has a power of 1840 W. Calculate (a) the current and (b) the resistance of the heater.', steps: ['(a) P = IV, so I = P ÷ V = 1840 ÷ 230 = 8.0 A.', '(b) R = V ÷ I = 230 ÷ 8.0.', 'R = 28.75 Ω, which is 29 Ω to 2 significant figures.'], answer: '(a) 8.0 A, (b) 29 Ω' }
         ],
         mistakes: [
           'Saying positive charges move when a rod is rubbed. Only electrons move.',
@@ -1572,7 +1624,7 @@ export const PHYS = [
             answer: '0.50 A; 2.0 V and 4.0 V'
           },
           {
-            q: 'A 6.0 Ω and a 3.0 Ω resistor are connected in parallel across a 12 V supply. Calculate the combined resistance and the current from the supply. (Supplement)',
+            sup: true, q: 'A 6.0 Ω and a 3.0 Ω resistor are connected in parallel across a 12 V supply. Calculate the combined resistance and the current from the supply.',
             steps: [
               '1/R = 1/6.0 + 1/3.0 = 1/6.0 + 2/6.0 = 3/6.0.',
               'R = 6.0 / 3 = 2.0 Ω.',
@@ -1580,7 +1632,8 @@ export const PHYS = [
               'Check: branches carry 12/6.0 = 2.0 A and 12/3.0 = 4.0 A; 2.0 + 4.0 = 6.0 A ✓'
             ],
             answer: '2.0 Ω; 6.0 A'
-          }
+          },
+          { q: 'A 12 V battery is connected to a 24 Ω resistor and an 8.0 Ω resistor in parallel. Calculate the current in each resistor and the current from the battery.', steps: ['In a parallel circuit each branch has the full 12 V.', '24 Ω resistor: I = V ÷ R = 12 ÷ 24 = 0.50 A. 8.0 Ω resistor: I = 12 ÷ 8.0 = 1.5 A.', 'The current from the battery is the sum of the branch currents: 0.50 + 1.5 = 2.0 A.', 'Check: the combined resistance is 1 ÷ (1/24 + 1/8) = 6.0 Ω, and 12 ÷ 6.0 = 2.0 A.'], answer: '0.50 A, 1.5 A, and 2.0 A from the battery', sup: true }
         ],
         mistakes: [
           'Thinking current is “used up” by a lamp in series. The current is the same before and after each component.',
@@ -1725,7 +1778,7 @@ export const PHYS = [
         ],
         worked: [
           {
-            q: 'A transformer has 2000 turns on its primary and 100 turns on its secondary. The primary voltage is 230 V. Calculate the secondary voltage and state the type of transformer.',
+            sup: true, q: 'A transformer has 2000 turns on its primary and 100 turns on its secondary. The primary voltage is 230 V. Calculate the secondary voltage and state the type of transformer.',
             steps: [
               'Vp / Vs = Np / Ns, so Vs = Vp × Ns / Np.',
               'Vs = 230 × 100 / 2000.',
@@ -1734,7 +1787,7 @@ export const PHYS = [
             answer: '11.5 V; step-down'
           },
           {
-            q: 'The transformer above is 100% efficient and the secondary current is 2.0 A. Calculate the primary current.',
+            sup: true, q: 'The transformer above is 100% efficient and the secondary current is 2.0 A. Calculate the primary current.',
             steps: [
               'Ip × Vp = Is × Vs.',
               'Ip × 230 = 2.0 × 11.5 = 23 W.',
@@ -1743,7 +1796,7 @@ export const PHYS = [
             answer: '0.10 A'
           },
           {
-            q: 'A cable of resistance 5.0 Ω carries 200 A. Calculate the power lost. If the transmission voltage is increased 10 times for the same power, what is the new power loss?',
+            sup: true, q: 'A cable of resistance 5.0 Ω carries 200 A. Calculate the power lost. If the transmission voltage is increased 10 times for the same power, what is the new power loss?',
             steps: [
               'P = I² R = 200² × 5.0 = 40 000 × 5.0 = 200 000 W.',
               'Voltage × 10 means current ÷ 10: I = 20 A.',
@@ -1792,7 +1845,22 @@ export const PHYS = [
       { sub: 'P4.3', q: 'Three resistors of 2 Ω, 3 Ω and 5 Ω are connected in series. What is the combined resistance?', options: ['0.97 Ω', '5 Ω', '10 Ω', '30 Ω'], correct: 2, hint: 'In series, add them.', why: 'In series, R = 2 + 3 + 5 = 10 Ω.' },
       { sub: 'P4.4', q: 'What does a fuse do when the current is too large?', options: ['It increases the voltage', 'It earths the appliance', 'It melts and breaks the circuit', 'It stores the extra charge'], correct: 2, hint: 'It contains a thin wire.', why: 'The thin wire in a fuse heats up and melts when the current exceeds its rating, breaking the circuit and protecting the cable from overheating.' },
       { sub: 'P4.5', q: 'Which change would increase the e.m.f. induced when a magnet is pushed into a coil?', options: ['Pushing the magnet in more slowly', 'Using a coil with more turns', 'Using a weaker magnet', 'Holding the magnet still inside the coil'], correct: 1, hint: 'Faster change, more turns, stronger field.', why: 'More turns, a stronger magnet or moving it faster all increase the induced e.m.f. A stationary magnet induces no e.m.f.', sup: true },
-      { sub: 'P4.5', q: 'A transformer has 200 turns on the primary coil and 1000 turns on the secondary. The input is 12 V a.c. What is the output voltage?', options: ['2.4 V', '12 V', '60 V', '240 V'], correct: 2, hint: 'Vs = Vp × Ns ÷ Np.', why: 'Vs = 12 × 1000 ÷ 200 = 60 V. It is a step-up transformer.', sup: true }
+      { sub: 'P4.5', q: 'A transformer has 200 turns on the primary coil and 1000 turns on the secondary. The input is 12 V a.c. What is the output voltage?', options: ['2.4 V', '12 V', '60 V', '240 V'], correct: 2, hint: 'Vs = Vp × Ns ÷ Np.', why: 'Vs = 12 × 1000 ÷ 200 = 60 V. It is a step-up transformer.', sup: true },
+      { sub: 'P4.1', q: 'An iron nail touches the N pole of a strong magnet. What happens to the end of the nail that touches the magnet?', options: ['Nothing, because iron is not magnetic', 'It becomes an S pole by induced magnetism', 'It becomes positively charged', 'It becomes an N pole by induced magnetism'], correct: 1, hint: 'The nail is attracted. Which poles attract?', why: 'The magnet induces an opposite pole in the nearest end of the nail, so the nail is attracted.', sup: true },
+      { sub: 'P4.1', q: 'A student has three bars. Bar X attracts bar Y at both ends. Bar X repels one end of bar Z. Which bars are certainly magnets?', options: ['X only', 'X and Y', 'X and Z', 'Y and Z'], correct: 2, hint: 'Only one of attraction and repulsion proves that both are magnets.', why: 'Repulsion happens only between two magnets, so X and Z are both magnets. Y is attracted at both ends, so it is an unmagnetised magnetic material.' },
+      { sub: 'P4.3', q: 'A 6.0 Ω resistor and a 12 Ω resistor are connected in series to a 9.0 V battery. What is the current?', options: ['0.50 A', '0.75 A', '1.5 A', '2.0 A'], correct: 0, hint: 'Find the combined resistance first.', why: 'Total resistance = 6.0 + 12 = 18 Ω. I = V ÷ R = 9.0 ÷ 18 = 0.50 A.' },
+      { sub: 'P4.3', q: 'The current from a battery is 1.2 A. It splits between two branches. The current in one branch is 0.45 A. What is the current in the other branch?', options: ['0.45 A', '0.60 A', '0.75 A', '1.65 A'], correct: 2, hint: 'What goes into a junction must come out.', why: 'The sum of the currents entering a junction equals the sum leaving it: 1.2 − 0.45 = 0.75 A.', sup: true },
+      { sub: 'P4.3', q: 'Two lamps are in series with a 12 V battery. The voltage across the first lamp is 7.5 V. What is the voltage across the second lamp?', options: ['4.5 V', '7.5 V', '12 V', '19.5 V'], correct: 0, hint: 'The battery voltage is shared.', why: 'In a series circuit the voltage of the source is shared between the components: 12 − 7.5 = 4.5 V.' },
+      { sub: 'P4.3', q: 'One lamp in a series circuit breaks. What happens to the other lamps?', options: ['They all go out', 'They stay the same', 'They all get brighter', 'Only the lamp next to it goes out'], correct: 0, hint: 'Is there still a complete path for the current?', why: 'A series circuit has only one path. The broken lamp leaves a gap, so there is no current anywhere in the circuit.' },
+      { sub: 'P4.3', q: 'A 20 Ω resistor and a 30 Ω resistor are connected in parallel. Without working it out, which value could be the combined resistance?', options: ['12 Ω', '25 Ω', '30 Ω', '50 Ω'], correct: 0, hint: 'Compare it with the smaller resistor.', why: 'The combined resistance of two resistors in parallel is less than either resistor by itself, so it must be less than 20 Ω.' },
+      { sub: 'P4.4', q: 'A lamp has a current of 0.26 A. Fuses of 1 A, 5 A and 13 A are available. Which is best?', options: ['5 A', '13 A', 'No fuse is needed', '1 A'], correct: 3, hint: 'Choose the one just above the normal current.', why: 'The fuse rating should be a little higher than the normal current. A 5 A or 13 A fuse would let a dangerous current flow before it melted.' },
+      { sub: 'P4.4', q: 'Why is a hairdryer dangerous to use with wet hands?', options: ['Water melts the fuse', 'Water lets a current pass through the person more easily', 'Water turns a.c. into d.c.', 'Water makes the hairdryer use more power'], correct: 1, hint: 'Damp conditions are one of the hazards of mains electricity.', why: 'Water that is not pure conducts electricity and lowers the resistance of the skin, so a dangerous current could pass through the body.' },
+      { sub: 'P4.4', q: 'What is an advantage of a trip switch compared with a fuse?', options: ['It makes the appliance use less energy', 'It never switches off', 'It can be reset and used again', 'It works without a current'], correct: 2, hint: 'What must you do after a fuse has melted?', why: 'A trip switch opens quickly when the current is too large and can be reset. A fuse melts and must be replaced.' },
+      { sub: 'P4.4', q: 'A radio has a plastic case and no earth wire. Why is this safe?', options: ['The case is an insulator, so it cannot become live', 'The fuse is inside the case', 'The plastic conducts the current to the ground', 'The radio uses no current'], correct: 0, hint: 'This is called double insulation.', why: 'A plastic case does not conduct. Even if a live wire comes loose inside, a person who touches the case does not get a shock.' },
+      { sub: 'P4.5', q: 'A transformer has 500 turns on the primary coil and 25 turns on the secondary coil. The primary voltage is 240 V. What is the secondary voltage?', options: ['0.083 V', '12 V', '20 V', '4800 V'], correct: 1, hint: 'Vp ÷ Vs = Np ÷ Ns', why: 'Vs = Vp × Ns ÷ Np = 240 × 25 ÷ 500 = 12 V. There are fewer turns on the secondary, so it is a step-down transformer.', sup: true },
+      { sub: 'P4.5', q: 'Why does a transformer not work with direct current?', options: ['Direct current makes the turns ratio equal to one', 'Direct current cannot flow in a coil', 'Direct current melts the iron core', 'A steady current gives a magnetic field that does not change, so no e.m.f. is induced'], correct: 3, hint: 'What must the magnetic field in the core do?', why: 'An e.m.f. is induced in the secondary coil only when the magnetic field through it changes. Alternating current makes a field that changes all the time.', sup: true },
+      { sub: 'P4.5', q: 'What is the shape of the magnetic field around a long straight wire that carries a current?', options: ['Straight lines along the wire', 'Circles around the wire', 'Straight lines out from the wire like spokes', 'The same shape as the field of a bar magnet'], correct: 1, hint: 'Use the right-hand grip rule.', why: 'The field lines are circles with the wire at the centre. The field of a solenoid has the same shape as that of a bar magnet.', sup: true },
+      { sub: 'P4.5', q: 'A wire in a magnetic field feels an upward force when a current flows. The current and the magnetic field are both reversed. What is the direction of the force now?', options: ['Downwards', 'There is no force', 'Upwards', 'Along the wire'], correct: 2, hint: 'What does each reversal do on its own?', why: 'Reversing the current reverses the force. Reversing the field reverses it again. After both changes the force is in its first direction.', sup: true }
     ],
     written: [
       { sub: 'P4.2', q: 'A student wants to find the resistance of a length of wire.\n(a) Draw or describe the circuit she should use, including where the meters are connected.\n(b) She records a p.d. of 3.6 V and a current of 0.45 A. Calculate the resistance.\n(c) She now uses a wire of the same metal that is half the length and has twice the cross-sectional area. Predict its resistance.', marks: 6, markScheme: ['(a) wire in series with a cell/power supply and an ammeter (B1)', 'voltmeter connected in parallel across the wire (B1)', '(b) R = V / I = 3.6 / 0.45 (C1)', 'R = 8.0 Ω (A1)', '(c) half the length halves R; double the area halves R again (C1)', 'R = 2.0 Ω (A1) [ecf from (b)]'], sup: true },
@@ -1801,8 +1869,15 @@ export const PHYS = [
       { sub: 'P4.4', q: 'A washing machine has a metal case connected to the earth wire, and a fuse in the plug.\nExplain how the earth wire and the fuse together protect a user if the live wire comes loose and touches the case.', marks: 4, markScheme: ['The case would become live / the user would get an electric shock if they touched it', 'The earth wire provides a low-resistance path to earth', 'A large current flows (through the live wire and earth wire)', 'The fuse wire heats up and melts / the fuse blows, breaking the circuit', 'The case is no longer live / the supply is disconnected'] },
       { sub: 'P4.5', q: 'Describe how a simple a.c. generator produces an alternating e.m.f. Include the role of slip rings and brushes, and state two ways of increasing the peak e.m.f.', marks: 6, markScheme: ['A coil rotates in a magnetic field (between the poles of a magnet)', 'The sides of the coil cut the magnetic field lines, inducing an e.m.f.', 'The direction of the e.m.f. reverses every half turn (as each side moves up then down through the field), so it is alternating', 'Slip rings rotate with the coil and are connected to its ends', 'Brushes press on the slip rings to connect the coil to the external circuit without the wires twisting', 'Increase peak e.m.f.: turn the coil faster / use a stronger magnet / more turns on the coil (any two)'], sup: true },
       { sub: 'P4.5', q: 'A power station produces 50 MW. It is transmitted along cables of total resistance 8.0 Ω.\n(a) Calculate the current in the cables when the transmission voltage is 400 kV.\n(b) Calculate the power lost in the cables.\n(c) Explain why the power loss would be much greater if the electricity were transmitted at 25 kV.', marks: 5, markScheme: ['(a) I = P / V = 50 000 000 / 400 000 (C1)', 'I = 125 A (A1)', '(b) P = I² R = 125² × 8.0 = 125 000 W (125 kW) (A1)', '(c) at lower voltage the current must be larger for the same power (16 times larger, 2000 A) (B1)', 'power loss depends on I², so loss is 256 times greater (32 MW) (B1)'], sup: true },
-      { sub: 'P4.3', q: 'Two lamps are connected in parallel to a 6.0 V battery. The current in lamp A is 0.30 A and in lamp B 0.20 A. (a) State the p.d. across each lamp. (b) Calculate the current from the battery. (c) Calculate the resistance of lamp A.', marks: 4, markScheme: ['(a) 6.0 V across each lamp', '(b) 0.30 + 0.20 = 0.50 A', '(c) R = V ÷ I = 6.0 ÷ 0.30', '= 20 Ω'], model: '(a) 6.0 V each. (b) 0.50 A. (c) 6.0 ÷ 0.30 = 20 Ω.', sup: true },
-      { sub: 'P4.4', q: 'Explain why an appliance with a metal case must be earthed, and how the earth wire and fuse work together to make it safe.', marks: 4, markScheme: ['If the live wire touches the metal case, the case becomes live / a person touching it could get a shock', 'The earth wire gives a low-resistance path to earth', 'A large current flows (through the earth wire)', 'The fuse melts / circuit breaks, disconnecting the live supply'] }
+      { sub: 'P4.3', q: 'Two lamps are connected in parallel to a 6.0 V battery. The current in lamp A is 0.30 A and in lamp B 0.20 A. (a) State the p.d. across each lamp. (b) Calculate the current from the battery. (c) Calculate the resistance of lamp A.', marks: 4, markScheme: ['(a) 6.0 V across each lamp', '(b) 0.30 + 0.20 = 0.50 A', '(c) R = V ÷ I = 6.0 ÷ 0.30', '= 20 Ω'], model: '(a) The p.d. across each lamp is 6.0 V. (b) 0.30 + 0.20 = 0.50 A. (c) R = V ÷ I = 6.0 ÷ 0.30 = 20 Ω.', sup: true },
+      { sub: 'P4.4', q: 'Explain why an appliance with a metal case must be earthed, and how the earth wire and fuse work together to make it safe.', marks: 4, markScheme: ['If the live wire touches the metal case, the case becomes live / a person touching it could get a shock', 'The earth wire gives a low-resistance path to earth', 'A large current flows (through the earth wire)', 'The fuse melts / circuit breaks, disconnecting the live supply'] },
+      { sub: 'P4.1', q: 'You have three metal bars that look the same. One is a magnet, one is unmagnetised iron and one is copper.\nDescribe how you could identify each bar using only another bar magnet with its poles marked.', marks: 4, markScheme: ['Bring each pole of the marked magnet to each bar / test both ends', 'The magnet is the bar that is repelled at one end', 'The iron is attracted by both poles / at both ends', 'The copper is not attracted (or repelled) / no effect'], model: 'Bring each pole of the marked magnet close to both ends of each bar. The bar that is repelled by one of the poles is the magnet. The iron is attracted by both poles. The copper is not attracted at all, because it is not magnetic.' },
+      { sub: 'P4.1', q: 'An electromagnet is used in a scrapyard to lift old cars.\n(a) State one difference between an electromagnet and a permanent magnet.\n(b) Explain why the core is made of soft iron and not steel.\n(c) Suggest why the electromagnet would not lift an aluminium drinks can.\n(d) Name a metal, other than steel, that can be used for a permanent magnet or is attracted to a magnet.', marks: 5, markScheme: ['(a) An electromagnet can be switched on and off / works only when there is a current / its strength can be changed', '(b) Soft iron loses its magnetism easily / is a temporary magnet', 'so the car drops when the current is switched off; steel would stay magnetised', '(c) Aluminium is not a magnetic material', '(d) Nickel / cobalt / iron'], model: 'An electromagnet can be switched on and off, but a permanent magnet is always magnetic. Soft iron loses its magnetism easily, so the car is dropped when the current is switched off. Steel would stay magnetised. Aluminium is a non-magnetic material, so the can is not attracted. Nickel is attracted to a magnet.' },
+      { sub: 'P4.2', q: 'A phone charger is connected to a 5.0 V supply. The current in the cable is 2.0 A. The phone takes 1.5 hours to charge.\n(a) Calculate the power of the charger.\n(b) Calculate the energy transferred to the phone, in joules.\n(c) Calculate the energy in kWh.', marks: 5, markScheme: ['(a) P = IV = 2.0 × 5.0 = 10 W', '(b) Time = 1.5 × 3600 = 5400 s', 'E = P × t = 10 × 5400 = 54 000 J', '(c) Power = 0.010 kW', 'E = 0.010 × 1.5 = 0.015 kWh'], model: 'P = IV = 2.0 × 5.0 = 10 W. The time is 1.5 × 3600 = 5400 s, so the energy is E = Pt = 10 × 5400 = 54 000 J. In kilowatts the power is 0.010 kW, so the energy is 0.010 × 1.5 = 0.015 kWh.' },
+      { sub: 'P4.2', q: 'A student measures the current in a resistor at different voltages.\n(a) Calculate the resistance of the resistor at 2.0 V and at 6.0 V.\n(b) Describe the shape of the current–voltage graph for this resistor, and state what this shows about its resistance.\n(c) Predict the current when the voltage is 10 V.', marks: 5, markScheme: ['(a) 2.0 ÷ 0.10 = 20 Ω at 2.0 V', '6.0 ÷ 0.30 = 20 Ω at 6.0 V', '(b) A straight line through the origin', 'Resistance is constant / current is directly proportional to voltage', '(c) 10 ÷ 20 = 0.50 A'], model: 'At 2.0 V, R = V ÷ I = 2.0 ÷ 0.10 = 20 Ω. At 6.0 V, R = 6.0 ÷ 0.30 = 20 Ω. The graph is a straight line through the origin, which shows that the resistance is constant. At 10 V the current is 10 ÷ 20 = 0.50 A.', table: { head: ['Voltage / V', 'Current / A'], rows: [['0', '0'], ['2.0', '0.10'], ['4.0', '0.20'], ['6.0', '0.30'], ['8.0', '0.40']] }, sup: true },
+      { sub: 'P4.3', q: 'A set of 20 identical lamps for a party is connected in series to a 240 V supply. The current is 0.50 A.\n(a) Calculate the voltage across each lamp.\n(b) Calculate the resistance of one lamp.\n(c) Give one disadvantage of connecting the lamps in series, and state how they should be connected instead.', marks: 4, markScheme: ['(a) 240 ÷ 20 = 12 V', '(b) R = V ÷ I = 12 ÷ 0.50 = 24 Ω', '(c) If one lamp breaks they all go out / cannot be switched separately', 'Connect them in parallel'], model: 'The voltage is shared equally, so each lamp has 240 ÷ 20 = 12 V. The resistance is R = V ÷ I = 12 ÷ 0.50 = 24 Ω. In series, if one lamp breaks they all go out. They should be connected in parallel.' },
+      { sub: 'P4.4', q: 'An extension lead has a 13 A fuse. It is connected to the 230 V mains. A 2300 W heater and a 1150 W iron are both plugged into it.\n(a) Calculate the current in the heater and the current in the iron.\n(b) Explain what happens when both are switched on.\n(c) State what might happen to the cable if there were no fuse.', marks: 5, markScheme: ['(a) Heater: 2300 ÷ 230 = 10 A', 'Iron: 1150 ÷ 230 = 5.0 A', '(b) Total current = 15 A, which is greater than 13 A', 'so the fuse melts / blows and breaks the circuit', '(c) The cable overheats / the insulation melts / causes a fire'], model: 'The current in the heater is 2300 ÷ 230 = 10 A and in the iron it is 1150 ÷ 230 = 5.0 A. The total current is 15 A, which is greater than 13 A, so the fuse melts and breaks the circuit. Without a fuse the cable would overheat and could cause a fire.' },
+      { sub: 'P4.5', q: 'A transformer in a phone charger changes 230 V to 5.0 V. The primary coil has 1380 turns.\n(a) Calculate the number of turns on the secondary coil.\n(b) The current in the secondary coil is 1.84 A. The transformer is 100% efficient. Calculate the current in the primary coil.\n(c) State the material of the core, and explain why a transformer works only with alternating current.', marks: 6, markScheme: ['(a) Ns = Np × Vs ÷ Vp = 1380 × 5.0 ÷ 230', '= 30 turns', '(b) IpVp = IsVs, so Ip = 1.84 × 5.0 ÷ 230 = 0.040 A', '(c) Soft iron', 'a.c. produces a changing magnetic field (in the core)', 'which induces an e.m.f. in the secondary coil'], model: 'Ns = Np × Vs ÷ Vp = 1380 × 5.0 ÷ 230 = 30 turns. Since IpVp = IsVs, Ip = 1.84 × 5.0 ÷ 230 = 0.040 A. The core is made of soft iron. An alternating current produces a changing magnetic field in the core, and this changing field induces an e.m.f. in the secondary coil.', sup: true }
     ]
   },
   {
@@ -1977,7 +2052,7 @@ export const PHYS = [
             answer: '8.0 minutes'
           },
           {
-            q: 'Polonium-210 (²¹⁰₈₄Po) decays by alpha emission to lead (Pb). Write the decay equation. (Supplement)',
+            sup: true, q: 'Polonium-210 (²¹⁰₈₄Po) decays by alpha emission to lead (Pb). Write the decay equation.',
             steps: [
               'Alpha particle: ⁴₂α.',
               'Nucleon number: 210 − 4 = 206.',
@@ -1987,7 +2062,7 @@ export const PHYS = [
             answer: '²¹⁰₈₄Po → ²⁰⁶₈₂Pb + ⁴₂α'
           },
           {
-            q: 'Strontium-90 (⁹⁰₃₈Sr) decays by beta emission to yttrium (Y). Write the decay equation. (Supplement)',
+            sup: true, q: 'Strontium-90 (⁹⁰₃₈Sr) decays by beta emission to yttrium (Y). Write the decay equation.',
             steps: [
               'Beta particle: ⁰₋₁β. A neutron becomes a proton.',
               'Nucleon number unchanged: 90.',
@@ -1995,7 +2070,8 @@ export const PHYS = [
               '⁹⁰₃₈Sr → ⁹⁰₃₉Y + ⁰₋₁β.'
             ],
             answer: '⁹⁰₃₈Sr → ⁹⁰₃₉Y + ⁰₋₁β'
-          }
+          },
+          { q: 'A detector near a source records 510 counts/min. The background count rate is 30 counts/min. After 15 hours the detector records 90 counts/min. Calculate the half-life of the source.', steps: ['Take away the background from both readings: 510 − 30 = 480 and 90 − 30 = 60 counts/min.', 'Halve until you reach 60: 480 → 240 → 120 → 60. That is 3 half-lives.', 'Half-life = 15 ÷ 3 = 5.0 hours.'], answer: '5.0 hours' }
         ],
         mistakes: [
           'Saying gamma is the most ionising. Alpha is the most ionising; gamma is the most penetrating.',
@@ -2037,7 +2113,8 @@ export const PHYS = [
       { sub: 'P5.2', q: '(a) Radium-226 (²²⁶₈₈Ra) decays by alpha emission to radon (Rn). Write the decay equation.\n(b) Explain why the product is a different element.\n(c) Explain why alpha radiation is less dangerous outside the body than inside it.', marks: 6, markScheme: ['(a) ²²⁶₈₈Ra → ²²²₈₆Rn + ⁴₂α: correct nucleon numbers 222 and 4 (B1)', 'correct proton numbers 86 and 2 (B1)', '(b) the number of protons (proton number) has changed / decreased by 2 (B1)', '(c) outside: alpha is stopped by the dead outer layer of skin / a few cm of air, so it does not reach living cells (B1)', 'inside: it is absorbed by living cells close to the source (B1)', 'alpha is strongly ionising, so it causes a lot of damage / cell death / mutation / cancer (B1)'], sup: true },
       { sub: 'P5.2', q: 'Explain how a hospital worker who uses gamma sources can reduce the radiation dose she receives. Use the ideas of time, distance and shielding.', marks: 3, markScheme: ['Time: spend as little time as possible near the source / limit exposure time', 'Distance: keep as far from the source as possible / handle with tongs or remote handling', 'Shielding: use lead (or thick concrete) screens / store sources in lead-lined containers / wear a lead apron'] },
       { sub: 'P5.2', q: 'Describe the nature of alpha, beta and gamma radiation and compare their ionising effects.', marks: 4, markScheme: ['Alpha: helium nucleus / 2 protons and 2 neutrons', 'Beta: (fast-moving) electron (from the nucleus)', 'Gamma: electromagnetic radiation / wave', 'Alpha most ionising, then beta, gamma least ionising'] },
-      { sub: 'P5.2', q: 'Carbon-14 (¹⁴₆C) decays by beta emission to nitrogen. Write the decay equation and explain what happens in the nucleus.', marks: 3, markScheme: ['¹⁴₆C → ¹⁴₇N + ⁰₋₁e (β)', 'A neutron changes into a proton and an electron', 'The electron is emitted as the beta particle; proton number rises by 1, nucleon number unchanged'], sup: true }
+      { sub: 'P5.2', q: 'Carbon-14 (¹⁴₆C) decays by beta emission to nitrogen. Write the decay equation and explain what happens in the nucleus.', marks: 3, markScheme: ['¹⁴₆C → ¹⁴₇N + ⁰₋₁e (β)', 'A neutron changes into a proton and an electron', 'The electron is emitted as the beta particle; proton number rises by 1, nucleon number unchanged'], sup: true },
+      { sub: 'P5.1', q: 'An atom of iodine is written as ¹³¹₅₃I.\n(a) State the number of protons, neutrons and electrons in a neutral atom of this isotope.\n(b) State the relative charges of a proton and an electron.\n(c) Write, in nuclide notation, another isotope of iodine that has 74 neutrons.', marks: 5, markScheme: ['(a) 53 protons and 53 electrons', '131 − 53 = 78 neutrons', '(b) Proton +1', 'electron −1', '(c) ¹²⁷₅₃I / nucleon number 127 (53 + 74) and proton number 53'], model: 'There are 53 protons and 53 electrons, and 131 − 53 = 78 neutrons. The proton has a charge of +1 and the electron has a charge of −1. The other isotope has a nucleon number of 53 + 74 = 127 and a proton number of 53, so it is ¹²⁷₅₃I.' }
     ]
   },
   {
@@ -2192,14 +2269,15 @@ export const PHYS = [
             answer: '9.5 × 10¹⁵ m'
           },
           {
-            q: 'The Moon orbits the Earth at a radius of 3.84 × 10⁸ m with a period of 27.3 days. Calculate its orbital speed. (Supplement)',
+            sup: true, q: 'The Moon orbits the Earth at a radius of 3.84 × 10⁸ m with a period of 27.3 days. Calculate its orbital speed.',
             steps: [
               'T = 27.3 × 24 × 3600 = 2.36 × 10⁶ s.',
               'v = 2πr / T = 2 × 3.14 × 3.84 × 10⁸ / 2.36 × 10⁶.',
               'v = 2.41 × 10⁹ / 2.36 × 10⁶ = 1020 m/s.'
             ],
             answer: 'about 1.0 × 10³ m/s (1.0 km/s)'
-          }
+          },
+          { q: 'Saturn is 1.4 × 10¹² m from the Sun. The speed of light is 3.0 × 10⁸ m/s. Calculate the time, in minutes, for light from the Sun to reach Saturn.', steps: ['time = distance ÷ speed = 1.4 × 10¹² ÷ (3.0 × 10⁸).', 'time = 4670 s (to 3 significant figures).', 'Divide by 60: 4670 ÷ 60 = 78 minutes.'], answer: 'About 78 minutes' }
         ],
         mistakes: [
           'Calling a light-year a unit of time. It is a distance.',
@@ -2232,14 +2310,17 @@ export const PHYS = [
       { sub: 'P6.2', q: 'Light from the Sun takes about 500 s to reach the Earth. The speed of light is 3.0 × 10⁸ m/s. About how far is the Earth from the Sun?', options: ['1.5 × 10¹¹ m', '6.0 × 10⁵ m', '1.5 × 10⁸ m', '6.0 × 10¹⁰ m'], correct: 0, hint: 'distance = speed × time.', why: '3.0 × 10⁸ × 500 = 1.5 × 10¹¹ m.' },
       { sub: 'P6.2', q: 'What are the next stages in the life of a star about the mass of the Sun after its stable stage?', options: ['Red supergiant, supernova, black hole', 'Red giant, then white dwarf and planetary nebula', 'Protostar, then supernova', 'Neutron star, then red giant'], correct: 1, hint: 'Small-mass stars do not explode.', why: 'A star of about the Sun’s mass becomes a red giant, then a white dwarf with a planetary nebula. Large-mass stars become red supergiants and explode as supernovae.' },
       { sub: 'P6.2', q: 'What is the Milky Way?', options: ['A single star', 'A cloud of gas in the Solar System', 'The galaxy containing the Sun, made of many billions of stars', 'The only galaxy in the Universe'], correct: 2, hint: 'It is one of many.', why: 'The Milky Way is our galaxy, made up of many billions of stars; it is one of many billions of galaxies in the Universe, about 100 000 light-years across.' },
-      { sub: 'P6.2', q: 'How are stable stars like the Sun formed?', options: ['From the explosion of planets', 'By collisions between moons', 'From interstellar clouds of gas and dust pulled together by gravity, forming protostars', 'From black holes'], correct: 2, hint: 'Gravity pulls material together.', why: 'Stars form when gravitational attraction pulls together clouds of gas and dust, forming a protostar that becomes a stable star when fusion starts.' }
+      { sub: 'P6.2', q: 'How are stable stars like the Sun formed?', options: ['From the explosion of planets', 'By collisions between moons', 'From interstellar clouds of gas and dust pulled together by gravity, forming protostars', 'From black holes'], correct: 2, hint: 'Gravity pulls material together.', why: 'Stars form when gravitational attraction pulls together clouds of gas and dust, forming a protostar that becomes a stable star when fusion starts.' },
+      { sub: 'P6.1', q: 'Which of these is a dwarf planet?', options: ['Pluto', 'The Moon', 'Mercury', 'Neptune'], correct: 0, hint: 'It was once called the ninth planet.', why: 'Pluto is a minor planet called a dwarf planet. Neptune and Mercury are planets, and the Moon orbits the Earth.' },
+      { sub: 'P6.1', q: 'Which object in the Solar System is a star?', options: ['Venus', 'Pluto', 'Jupiter', 'The Sun'], correct: 3, hint: 'It gives out its own light.', why: 'The Sun is the only star in the Solar System. Planets are seen because they reflect sunlight.' }
     ],
     written: [
       { sub: 'P6.2', q: 'Mars is 2.3 × 10¹¹ m from the Sun and takes 687 days to orbit it.\n(a) Calculate the time light takes to travel from the Sun to Mars. (Speed of light = 3.0 × 10⁸ m/s)\n(b) Calculate the orbital speed of Mars.\n(c) State how the orbital speed of Mars compares with that of the Earth, and explain why.', marks: 6, markScheme: ['(a) t = d / v = 2.3 × 10¹¹ / 3.0 × 10⁸ (C1)', 't = 770 s (accept 767 s) (A1)', '(b) T = 687 × 24 × 3600 = 5.94 × 10⁷ s (C1)', 'v = 2πr / T = 2π × 2.3 × 10¹¹ / 5.94 × 10⁷ = 2.4 × 10⁴ m/s (A1)', '(c) Mars is slower than the Earth (B1)', 'because it is further from the Sun, where the Sun’s gravitational field is weaker (B1)'], sup: true },
       { sub: 'P6.2', q: 'Describe how a star like the Sun forms, and describe what will happen to it after it stops being a stable star.', marks: 5, markScheme: ['A cloud of gas and dust (in space / interstellar)', 'is pulled together by gravitational attraction', 'forming a protostar', '(it becomes stable when fusion of hydrogen into helium starts) / then it becomes a red giant', 'then a white dwarf and a planetary nebula'] },
       { sub: 'P6.2', q: '(a) State three things that the Big Bang Theory says about the Universe.\n(b) Explain how the material from a supernova can end up as part of a new solar system.', marks: 5, markScheme: ['(a) the Universe expanded from a single point of high density and temperature (B1)', 'the Universe is still expanding (B1)', 'the Universe is about 13.8 billion years old (B1)', '(b) a supernova throws out a nebula of gas and dust (B1)', 'gravity pulls this material together to form new stars with orbiting planets (B1)'], sup: true },
       { sub: 'P6.2', q: 'Explain why the planets orbit the Sun, and why Neptune orbits more slowly than the Earth.', marks: 4, markScheme: ['The Sun contains most of the mass of the Solar System', 'Gravitational attraction of the Sun keeps the planets in orbit', 'The Sun’s gravitational field is weaker further from the Sun', 'so orbital speed decreases with distance: Neptune is further away, so it moves more slowly'], sup: true },
-      { sub: 'P6.1', q: 'Name the eight planets in order from the Sun and state where the asteroid belt is.', marks: 3, markScheme: ['Mercury, Venus, Earth, Mars', 'Jupiter, Saturn, Uranus, Neptune (all in correct order)', 'Asteroid belt is between Mars and Jupiter'] }
+      { sub: 'P6.1', q: 'Name the eight planets in order from the Sun and state where the asteroid belt is.', marks: 3, markScheme: ['Mercury, Venus, Earth, Mars', 'Jupiter, Saturn, Uranus, Neptune (all in correct order)', 'Asteroid belt is between Mars and Jupiter'] },
+      { sub: 'P6.1', q: '(a) State what a planet orbits and what a moon orbits.\n(b) Name the two planets whose orbits are next to the orbit of the Earth.\n(c) State one difference between the four inner planets and the four outer planets.', marks: 4, markScheme: ['(a) A planet orbits the Sun / a star', 'A moon orbits a planet', '(b) Venus and Mars', '(c) Inner planets are small and rocky; outer planets are large and made of gas'], model: 'A planet orbits the Sun and a moon orbits a planet. The planets next to the Earth are Venus and Mars. The inner planets are small and rocky, but the outer planets are large and made of gas.' }
     ]
   }
 ];
