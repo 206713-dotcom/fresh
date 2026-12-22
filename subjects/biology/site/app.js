@@ -453,7 +453,7 @@ function vBoard() {
     ${last ? `<p class="in-band"><a class="btn" href="#${last.id}">Carry on: ${num(last)} ${esc(last.title)} ${ARROW}</a></p>` : ''}
     <div class="tiles">${topics.map(t => { const ls = lessonsOf(t), d = ls.filter(done).length; return topicTile(t, `${plural(ls.length, 'lesson')} · ${d} done`, d / Math.max(1, ls.length) * 100, t.n === 1); }).join('')}</div>
     <div class="setbands">${set('Practical skills', 'Paper 5 practical test · Paper 6 alternative to practical', 'cell', 'lab', [...BioLab.list.map(x => ['#lab/' + x.id, x.title, 'Topic ' + TOPIC[x.topic].n]), ['#practicals', 'Paper 6 question bank', '']])}
-      ${set('Exam papers', 'The six Cambridge 0610 papers', 'body', 'paper', papers.map(pp => ['#exams', pp.title, pp.marks + ' marks']))}</div>
+      ${set('Exam papers', 'The six Cambridge 0610 papers', 'fuel', 'paper', papers.map(pp => ['#exams', pp.title, pp.marks + ' marks']))}</div>
     <section class="qr" id="quick" aria-label="Quick revision notes"><header class="qr-head"><div><p class="kicker">Quick revision notes</p><h2>Every subtopic, the facts you need.</h2><p>Short, exam-ready points for each of the ${Object.keys(SUBS()).length || 61} syllabus subtopics, in syllabus order. ${extended() ? 'Extended points are marked.' : 'Showing Core points: switch to Extended for the Supplement points.'}</p></div><div class="qr-tools"><input type="search" id="qrFind" placeholder="Find a fact or key word" aria-label="Search the quick revision notes"><button type="button" class="chip" data-qr="open">Open all</button><button type="button" class="chip" data-qr="close">Close all</button><button type="button" class="chip" data-qr="print">Print</button></div></header><div class="qr-list" id="qrList"><p class="qr-wait">Loading the notes…</p></div></section>
     <div class="toolrow"><a class="toolcard panel" href="#start" style="${tone('leaf')}">${plate('t02')}<b>Biology home</b><span>A simulation, a question and a definition, on one page.</span></a><a class="toolcard panel" href="#level-test" style="${tone('mind')}">${plate('paper')}<b>Level Test</b><span>One question from each topic. Find out where to start.</span></a><a class="toolcard panel" href="#definitions" style="${tone('plant')}">${plate('book')}<b>Definitions</b><span>Every definition in the course, in one searchable list.</span></a><a class="toolcard panel" href="#lab" style="${tone('cell')}">${plate('lab')}<b>Biology Lab</b><span>Virtual investigations for Papers 5 and 6.</span></a></div></div>`;
   quickFill();
@@ -554,7 +554,7 @@ function vLevel() {
 }
 
 let CUR = null, cleanups = [];
-function deckHtml(cards) { return cards.length ? `<div class="mini-deck" data-deck><button type="button" class="fc" data-flip><div class="fc-in"><div class="fc-face fc-front"><span class="fc-meta">Flashcard</span><b></b></div><div class="fc-face fc-back"><span class="fc-meta">Answer</span><span></span></div></div></button><div class="fc-ctl"><button type="button" class="chip" data-deckmove="-1">← Back</button><span class="fc-count"></span><button type="button" class="chip" data-deckmove="1">Next →</button></div></div>` : ''; }
+function deckHtml(cards) { return cards.length ? `<div class="mini-deck" data-deck><button type="button" class="fc" data-flip><div class="fc-in"><div class="fc-face fc-front"><span class="fc-meta">Flashcard</span><b></b>${topicHere() ? topicPlate(topicHere()) : ''}</div><div class="fc-face fc-back"><span class="fc-meta">Answer</span><span></span></div></div></button><div class="fc-ctl"><button type="button" class="chip" data-deckmove="-1">← Back</button><span class="fc-count"></span><button type="button" class="chip" data-deckmove="1">Next →</button></div></div>` : ''; }
 function deckWire(root, cards) {
   const d = $('[data-deck]', root); if (!d) return; let at = 0;
   const show = () => { $('.fc', d).classList.remove('is-flip'); $('.fc-front b', d).textContent = cards[at][0]; setTimeout(() => { $('.fc-back span:last-child', d).textContent = cards[at][1]; }, 120); $('.fc-count', d).textContent = `${at + 1} of ${cards.length}`; };
@@ -728,7 +728,7 @@ const TOOLBOX = [
   ['Your progress', [['progress', 'Progress', 'Lessons, accuracy by topic, flashcards and mocks.', 1], ['mistakes', 'Mistakes notebook', 'Retry the questions you got wrong.', 1], ['planner', 'Study planner', 'A day-by-day plan up to your exam.', 0], ['coverage', 'Syllabus coverage', 'Every 0610 objective and the lessons that teach it.', 1]]],
   ['Settings', [['settings', 'Settings', 'Core or Extended, paper route, exam date, and your data.', 0]]],
 ];
-const TOOLART = { practicals: ['lab', 'cell'], lab: ['graph', 'eco'], exams: ['paper', 'body'], diagrams: ['label', 'plant'], progress: ['graph', 'cell'], mistakes: ['book', 'body'], planner: ['cards', 'gene'], coverage: ['paper', 'mind'], settings: ['lab', 'leaf'] };
+const TOOLART = { practicals: ['lab', 'cell'], lab: ['graph', 'eco'], exams: ['paper', 'fuel'], diagrams: ['label', 'plant'], progress: ['graph', 'cell'], mistakes: ['book', 'body'], planner: ['cards', 'gene'], coverage: ['paper', 'mind'], settings: ['lab', 'leaf'] };
 const TOOLNAMES = ['exams', 'diagrams', 'mistakes', 'progress', 'planner', 'coverage', 'settings', 'practicals'];
 let TOOLS = null;
 function vTools() {
@@ -935,14 +935,14 @@ function stagePick() {
 }
 // the three lots of start-up data and the tools module are fetched together, not one lot after another
 const bootExtra = Promise.all(topics.map(t => fetch(`site/extra/${t.id}.json?v=3`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA[t.id] = d; }).catch(() => { })));
-const bootTools = import('./tools.js?v=11'); bootTools.catch(() => { });
+const bootTools = import('./tools.js?v=12'); bootTools.catch(() => { });
 await Promise.all([bootExtra, fetch('site/extra/syllabus.json?v=2').then(r => r.ok ? r.json() : null).then(d => { if (d) { SYLLABUS = d.objectives || []; SUBTOPICS = d.subtopics || null; } }).catch(() => { }),
   fetch('site/films2/index.json?v=2').then(r => r.ok ? r.json() : { topics: [] }).then(ix => Promise.all((ix.topics || []).map(id => fetch(`site/films2/${id}.json?v=2`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === id) FILMS2[id] = d; }).catch(() => { })))).catch(() => { }),
   fetch('site/sub/where.json?v=1').then(r => r.ok ? r.json() : null).then(d => { if (d) WHERE = d; }).catch(() => { }),
   fetch(`site/sub/index.json?v=${SUB_V}`).then(r => r.ok ? r.json() : null).then(d => { SUBIX0 = d; }).catch(() => { }),
   ...topics.map(t => fetch(`site/extra2/${t.id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA2[t.id] = d; }).catch(() => { }))]);
 mergeExtra(); mergeSubs(SUBIX0);
-try { const m = await bootTools; TOOLS = m.createTools({ view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, selfMark, autoMark, keyCheck, canCheck, markerOn, offerAI, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab,
+try { const m = await bootTools; TOOLS = m.createTools({ plate, topicPlate, tone, view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, selfMark, autoMark, keyCheck, canCheck, markerOn, offerAI, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab,
     // exam-style structured questions for the Paper 3 and 4 mocks: whole questions, their parts, and their context and figures
     sqPool: () => Object.values(SUBD).flatMap(d => d.questions || []), sqPartsOf: q => (q.parts || []).map((p, i) => SQP.get(sqParts(q, '')[i].id)).filter(Boolean), sqMarks,
     sqContext: id => { const q = Object.values(SUBD).flatMap(d => d.questions || []).find(x => x.id === id); return q ? `<p class="sq-intro">${inline(q.intro)}</p>${(q.figs || []).map(figHtml).join('')}` : ''; },
