@@ -98,6 +98,9 @@
     return h;
   }
 
+  // each concept in a box of its own, so that a wide screen can set it in two columns (look.css)
+  const inSecs = h => h.split(/(?=<h2 id="sec-)/).map(x => x.startsWith('<h2 id="sec-') ? `<section class="n-sec">${x.replace('</h2>', '</h2><div class="n-body">')}</div></section>` : x).join('');
+
   /* ---------- data ---------- */
   // The lecture text of a stage lives in a few text files. They are fetched and read the first time the stage is needed.
   const texts = {}, parts = {};
@@ -277,7 +280,7 @@
     view.innerHTML = `<div class="page">
       <header class="page-head"><p class="kicker">Quilio</p><h1>Four stages, one straight path.</h1><p>Pick a stage, then a topic, then a lecture. Everything is numbered the way your syllabus numbers it.</p></header>
       ${last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : ''}
-      <div class="ps-cta"><a class="panel ps-cta-card" href="#videos"><b>🎬 Video lessons</b><span>A long, deep video for every topic, from the basics to A*. (The short films stay for revision.)</span></a><a class="panel ps-cta-card" href="#practice-sets"><b>✏️ Practice sets</b><span>Every topic in numbered sets of ten, with diagram questions. Great for class.</span></a><a class="panel ps-cta-card" href="#guided"><b>🎯 Guided practice</b><span>Endless exam questions from the topics you choose, aimed at your weakest lectures.</span></a><a class="panel ps-cta-card" href="#simulations"><b>🧪 Simulations</b><span>Live models to explore in class.</span></a></div>
+      <div class="ps-cta"><a class="panel ps-cta-card" href="#videos"><b>Video lessons</b><span>A long, deep video for every topic, from the basics to A*. (The short films stay for revision.)</span></a><a class="panel ps-cta-card" href="#practice-sets"><b>Practice sets</b><span>Every topic in numbered sets of ten, with diagram questions. Great for class.</span></a><a class="panel ps-cta-card" href="#guided"><b>Guided practice</b><span>Endless exam questions from the topics you choose, aimed at your weakest lectures.</span></a><a class="panel ps-cta-card" href="#simulations"><b>Simulations</b><span>Live models to explore in class.</span></a></div>
       <div class="board">${IDX.stages.map(S => { const d = stageDone(S); return `<section class="col panel" style="${hue(S)}" aria-label="${S.label}">
         <div class="col-head"><h2><a href="#${S.hash}">${S.label}</a></h2><p>${S.years} · ${esc(S.spec)}${S.code === 'KS3' ? '' : ' ' + S.code}</p></div>
         <div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div>
@@ -334,7 +337,7 @@
       <div class="sec-chips" role="group" aria-label="Jump to a concept">${L.secs.map((s, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(plain(s))}</button>`).join('')}</div>
       ${Films.of(L.id).map(n => `<div data-film="${n}"></div>`).join('')}
       ${figs.map(f => `<div class="fig" data-fig="${f}"></div>`).join('')}
-      <div class="notes">${blocks(rec.b)}</div>
+      <div class="notes">${inSecs(blocks(rec.b))}</div>
       ${rec.f.length ? `<section class="block"><h2>Formulas to know</h2><div class="formulas">${rec.f.map(f => `<div><span>${tex(f[0], false)}</span><span>${inline(f[1])}</span></div>`).join('')}</div></section>` : ''}
       ${rec.w.length ? `<section class="block"><h2>Watch out</h2><ul class="watch">${rec.w.map(w => `<li>${inline(w)}</li>`).join('')}</ul></section>` : ''}
       ${rec.m.length ? `<section class="block"><h2>What earns the marks <button type="button" class="chip" data-act="test" aria-pressed="false">Test yourself</button></h2><p class="sub">The wording that mark schemes reward. The highlighted words are the ones that score.</p><dl class="ms">${rec.m.map(m => `<div><dt>${inline(m[0])}</dt><dd>${inline(m[1])}</dd></div>`).join('')}</dl></section>` : ''}
@@ -534,6 +537,7 @@
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
     $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lecture')}</i></a>`).join('');
     $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
+    if (document.readyState === 'loading') await new Promise(ok => document.addEventListener('DOMContentLoaded', ok, { once: true }));   // the dictionary, flashcards and more are in the scripts after this one
     air(); window.addEventListener('hashchange', route); route();
     window.dispatchEvent(new Event('fresh-science-ready'));   // hides Fresh's loading screen and starts the entrance film
     // fetch the remaining stages quietly, one after another, so that search and the definitions list cover everything
