@@ -307,7 +307,7 @@ function spirometer() {
     ${ref(6.0, 120, x1)}${ref(1.2, 120, x1)}${ref(2.9, 120, xs)}${ref(2.4, 120, xs)}
     ${brk(150, 2.4, 2.9, C.red)}${brk(150, 2.9, 6.0, C.moss)}${brk(150, 1.2, 2.4, C.blue)}${brk(150, 0, 1.2, C.sand)}
     <path d="M${xs + 6} ${Y(0) - 4}V${y1 + 6}" stroke="${C.faint}" stroke-width="1.5" stroke-dasharray="5 5"/>
-    <g class="plain">${txt(xs + 12, Y(5.3), 'Exercise starts: breaths', 'start', 'sm')}${txt(xs + 12, Y(5.3) + 17, 'deeper and more often', 'start', 'sm')}</g>
+    <g class="plain">${txt(xs + 12, Y(4.75), 'Exercise starts: breaths', 'start', 'sm')}${txt(xs + 12, Y(4.75) + 17, 'deeper and more often', 'start', 'sm')}</g>
     <path d="${poly(pts)}" fill="none" stroke="${C.ink}" stroke-width="2.6" stroke-linejoin="round"/>`;
   const labels = [lab(140, Y(2.65) + 5, 'TV', null, null, 'end'), lab(140, Y(4.45) + 5, 'IRV', null, null, 'end'), lab(140, Y(1.8) + 5, 'ERV', null, null, 'end'), lab(140, Y(.6) + 5, 'RV', null, null, 'end'),
     lab(372, Y(5.2), 'Deepest breath in', 323, Y(5.6)), lab(372, Y(.6) + 5, 'Deepest breath out', 340, Y(1.3))];
@@ -342,7 +342,7 @@ function epoc() {
 
 /* ------------------------------------------------------------------ lever classes */
 function levers() {
-  const W = 700, H = 530, A = 'lv-a';
+  const W = 700, H = 544, A = 'lv-a';
   const tags = [];
   const row = (y, F, Lx, E, eUp, name, order, eg, ma) => {
     const tri = `<path d="M${F} ${y + 6}l-16 26h32z" fill="${C.sand}"/>`;
@@ -354,9 +354,9 @@ function levers() {
       ${dim(F, E, y + 68, 'effort arm')}${dim(F, Lx, y + 96, 'weight arm')}
       ${txt(400, y - 30, name, 'start', 'ttl')}${txt(400, y - 8, order, 'start')}${txt(400, y + 14, eg, 'start', 'sm')}${txt(400, y + 34, ma, 'start', 'sm')}</g>`;
   };
-  const body = row(72, 140, 330, 80, false, 'First class', 'Fulcrum in the middle: E – F – L', 'Elbow extension, e.g. a throw-in', 'Low mechanical advantage at the elbow') +
-    row(244, 80, 170, 340, true, 'Second class', 'Load in the middle: F – L – E', 'Ankle plantar flexion, e.g. rising onto toes', 'High mechanical advantage') +
-    row(416, 80, 340, 150, true, 'Third class', 'Effort in the middle: F – E – L', 'Elbow flexion, e.g. a bicep curl', 'Low mechanical advantage: speed and range');
+  const body = row(76, 140, 330, 80, false, 'First class', 'Fulcrum in the middle: E – F – L', 'Elbow extension, e.g. a throw-in', 'Low mechanical advantage at the elbow') +
+    row(248, 80, 170, 340, true, 'Second class', 'Load in the middle: F – L – E', 'Ankle plantar flexion, e.g. rising onto toes', 'High mechanical advantage') +
+    row(420, 80, 340, 150, true, 'Third class', 'Effort in the middle: F – E – L', 'Elbow flexion, e.g. a bicep curl', 'Low mechanical advantage: speed and range');
   return svg(W, H, body + tags.join(''), arrowDefs(A, C.moss));
 }
 

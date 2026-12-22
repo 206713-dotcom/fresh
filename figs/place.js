@@ -1,6 +1,7 @@
 /* Fresh figures: puts each subject's diagrams and simulations into its lessons (figs/kit.js draws them; the list is places.js,
    written by figs/build.mjs). A site needs one line, <script src="…/figs/place.js?v=1" data-subject="history" defer></script>.
-   It watches for the lesson being drawn, so the site's own code does not change. Nothing else loads until a lesson has a figure. */
+   It watches for the lesson being drawn, so the site's own code does not change. Nothing else loads until a lesson has a figure.
+   On a phone it also loads zoom.js, which fits the site's own wide drawings to the screen. */
 (() => {
   'use strict';
   const me = document.currentScript, base = new URL('.', me.src), V = '1', subject = me.dataset.subject;
@@ -45,6 +46,7 @@
     }
   }
   const soon = () => { if (!wait) wait = setTimeout(scan, 120); };
+  if (matchMedia('(max-width: 700px)').matches) js('zoom.js').catch(() => { });
   js('places.js').then(() => {
     list = (window.FRESH_FIGS || {})[subject] || []; if (!list.length) return;
     new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
