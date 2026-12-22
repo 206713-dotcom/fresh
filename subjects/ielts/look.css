@@ -164,6 +164,7 @@ h1, h2 { text-wrap: balance; }
   .voc-item { grid-template-columns: 24px minmax(120px, 190px) minmax(0, 1fr) auto; }
 }
 /* a tablet held upright: the words, then the scene under them */
+@media (max-width: 1180px) { .voc-list { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 621px) and (max-width: 980px) {
   .hero { display: flex; flex-direction: column; background: #0a4441; } .start-main { padding: 18px 40px 26px; } .start-top { padding: 16px 40px 0; } .scene { order: 2; flex: 1 1 380px; min-height: 340px; } .scene::after { background: linear-gradient(180deg, #0a4441, rgba(10, 68, 65, 0) 20%); }
   .band-card { order: 3; padding-left: 40px; padding-right: 40px; } .start-foot { order: 4; padding-left: 40px; padding-right: 40px; } .band.is-home .band-copy { max-width: 330px; } .start h1 { font-size: 62px; } .start .lede { font-size: 19px; max-width: 34em; }
@@ -192,4 +193,38 @@ h1, h2 { text-wrap: balance; }
   .voc-item { grid-template-columns: 24px minmax(0, 1fr); gap: 2px 12px; } .voc-item .en { grid-column: 2; } .fc { min-height: 300px; padding: 60px 22px 26px; }
 }
 @media (pointer: coarse) { .say { width: 44px; height: 44px; } }
+
+/* ---------- big screens: the pages fill the window, and everything on them grows with it (--z) ---------- */
+@media (min-width: 1300px) {
+  .page, .band-in, .lecture, .band.is-lesson .band-in, .band.is-home .band-in { max-width: none; padding-left: 3.4%; padding-right: 3.4%; }
+  .home-more > * { padding-left: 3.4%; padding-right: 3.4%; }
+  .bar { padding-left: 3.4%; padding-right: 3.4%; }
+}
+@media (min-width: 1700px) {
+  :root { --z: 1.08; }
+  .start > .hero, .home-more, #bar, #view { zoom: var(--z); }
+  #start > .fresh-subject-bar + .hero { min-height: calc((100svh - var(--fresh-subject-bar-height)) / var(--z)); }
+  .rail { max-height: calc(100vh / var(--z) - var(--bar) - 36px); }
+  .lecture { grid-template-columns: minmax(260px, 1fr) minmax(0, 4fr) minmax(240px, .9fr); gap: 36px; }
+  .rail { font-size: 15px; } .rail-box { padding: 18px 16px; }
+  .fc { max-width: 860px; min-height: 460px; } .fc-term { font-size: 64px; } .fc-en { font-size: 28px; }
+  .prose { max-width: none; display: block; columns: 2; column-gap: 60px; } .prose > * { margin-bottom: 16px; break-inside: avoid; } .prose > h2 { break-after: avoid; }
+  .stage-pick { grid-template-columns: repeat(4, 150px); }
+  /* a lesson's notes run in two columns under each heading, so lines stay short and tables sit beside the words */
+  .sheet { padding-left: 52px; padding-right: 52px; container: sheet / inline-size; }
+}
+@media (min-width: 1880px) { :root { --z: 1.12; } }
+@media (min-width: 2200px) { :root { --z: 1.2; } }
+@media (min-width: 2500px) { :root { --z: 1.28; } }
+@media (min-width: 3000px) { :root { --z: 1.5; } }
+@container sheet (min-width: 860px) {
+  .notes { display: block; columns: 2; column-gap: 44px; }
+  .notes > * { margin-bottom: 15px; } .notes > h2 { column-span: all; margin-bottom: 18px; } .notes > h2 ~ h2 { margin-top: 34px; }
+  .notes > :is(.call, .ex, .tb-wrap, .lesson-fig, .hear-bar, h3), .notes li { break-inside: avoid; } .notes > h3 { break-after: avoid; }
+  .notes > h2 + :is(.tb-wrap, .lesson-fig):has(+ h2), .notes > h2 + :is(.tb-wrap, .lesson-fig):last-child { column-span: all; }
+  .quiz, .watch, .formulas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .quiz { align-items: start; gap: 20px; }
+  .quiz > :last-child:nth-child(odd), .watch > :last-child:nth-child(odd), .formulas > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@container sheet (min-width: 860px) { .notes > .tb-wrap:has(th:nth-child(4)) { column-span: all; } }
+@container sheet (min-width: 860px) and (max-width: 1160px) { .notes > .tb-wrap:has(th:nth-child(3)) { column-span: all; } }
 @media print { .band::before, .band-art, .study-next::after { display: none; } .band { background: none; color: #000; } }

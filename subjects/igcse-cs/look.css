@@ -400,6 +400,7 @@ body.lk.sky.cs-igcse .fcx-go, body.lk.sky.cs-igcse .fcx-r { min-height: 50px; fo
 body.lk.sky.cs-igcse .kt-tools { border: 0; margin-top: -56px; position: relative; background: #fff; }
 body.lk.sky.cs-igcse .layout-top .main > .topic-head.kt-head.lk-head { padding-bottom: 78px; }
 body.lk.sky.cs-igcse .kt-views a, body.lk.sky.cs-igcse .kt-search input, body.lk.sky.cs-igcse .kt-filter select, body.lk.sky.cs-igcse .kt-test { font-size: 15.5px; }
+body.lk.sky.cs-igcse .kt-rail a { color: #d9ece4; font-size: 14px; }
 body.lk.sky.cs-igcse .kt-status { font-size: 15px; }
 body.lk.sky.cs-igcse .kt-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font: 600 clamp(24px, 2.4vw, 32px)/1.15 var(--q-display); letter-spacing: -.018em; }
 body.lk.sky.cs-igcse .kt-h .kt-cm { order: 1; font: 500 16px/1.3 var(--q-display); letter-spacing: 0; text-transform: none; color: var(--q-ink-2); }
@@ -528,7 +529,7 @@ body.lk.sky.cs-igcse .ac-sec-head h2 { font: 600 25px/1.2 var(--q-display); lett
 
 /* nothing smaller than 13 px */
 body.lk.sky.cs-igcse :is(.fcx-ring span, .fcx-dn b, .fcx-keys, .fcx-keys kbd, .kt-search kbd) { font-size: 13.5px; }
-body.lk.sky.cs-igcse .sim-bar small, body.lk.sky.cs-igcse .main :is(.reg, .sim2-stage, .tool) small, body.lk.sky.cs-igcse .tool sup { font-size: 13px; }
+body.lk.sky.cs-igcse .sim-bar small, body.lk.sky.cs-igcse .main :is(.reg, .sim2-stage, .tool) small, body.lk.sky.cs-igcse .tool sup, body.lk.sky.cs-igcse :is(.gp-pts small, .gp-stats span, .gp .chip, .ac h4, .ac-bank-label, .film-tag, .code-run, table.truth .work, .dg-hint, .picture figcaption span) { font-size: 13px; }
 body.lk.sky.cs-igcse .tool [style*="700 11px"] { font-size: 13px !important; }
 
 /* a class activity's score card: one phone screen, as students screenshot it */
@@ -538,6 +539,91 @@ body.lk.sky.cs-igcse .ac-result .ac-eyebrow { font-size: 15px; letter-spacing: 0
 body.lk.sky.cs-igcse .ac-result-title { font-size: 26px; }
 body.lk.sky.cs-igcse .ac-meta dt { font-size: 13px; letter-spacing: 0; text-transform: none; }
 @media (max-width: 640px) { body.lk.sky.cs-igcse .ac-result { padding-top: 14px; } body.lk.sky.cs-igcse .ac-result-card { padding: 18px; } body.lk.sky.cs-igcse .ac-result-title { font-size: 23px; } body.lk.sky.cs-igcse .ac-meta { grid-template-columns: auto auto auto; justify-content: space-between; } body.lk.sky.cs-igcse .ac-meta dd { white-space: nowrap; } }
+
+/* ---------- wide windows: the page fills them, and everything grows with the window ---------- */
+body.lk.sky.cs-igcse { --z: 1; }
+@media (min-width: 1700px) { body.lk.sky.cs-igcse { --z: 1.08; } }
+@media (min-width: 1880px) { body.lk.sky.cs-igcse { --z: 1.12; } }
+@media (min-width: 2200px) { body.lk.sky.cs-igcse { --z: 1.2; } }
+@media (min-width: 2500px) { body.lk.sky.cs-igcse { --z: 1.28; } }
+@media (min-width: 3000px) { body.lk.sky.cs-igcse { --z: 1.5; } }
+body.lk.sky.cs-igcse #app { zoom: var(--z); }
+body.lk.sky.cs-igcse .layout, body.lk.sky.cs-igcse .layout-top { min-height: calc((100dvh - var(--fresh-subject-bar-height, 54px)) / var(--z)); }
+body.lk.sky.cs-igcse .layout-top .main { padding-inline: clamp(16px, 4vw / var(--z), 110px); }
+body.lk.sky.cs-igcse .layout-top .main > *, body.lk.sky.cs-igcse .main-home > .lp, body.lk.sky.cs-igcse .main > .gp, body.lk.sky.cs-igcse .main > .ac, body.lk.sky.cs-igcse .main > #rv-root { max-width: none; }
+@media (min-width: 981px) {
+  body.lk.sky.cs-igcse .ide-side { max-height: calc(100vh / var(--z) - 92px); }
+}
+/* the lesson: films side by side, text in two columns, code, tables and drawings across both */
+body.lk.sky.cs-igcse .ide-doc .notes { max-width: none; container: csn / inline-size; }
+@container csn (min-width: 760px) {
+  body.lk.sky.cs-igcse .ide-doc .notes .objectives ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; }
+  body.lk.sky.cs-igcse .ide-doc .notes .watch:has(.film + .film) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  body.lk.sky.cs-igcse .ide-doc .notes .watch > .watch-h { grid-column: 1 / -1; }
+}
+@container csn (min-width: 850px) {
+  body.lk.sky.cs-igcse .ide-doc .notes .note { columns: 2; column-gap: 44px; }
+  body.lk.sky.cs-igcse .ide-doc .notes .note > :is(h3, h4, figure, div, .n-def) { column-span: all; }
+  body.lk.sky.cs-igcse .ide-doc .notes .note > p { orphans: 3; widows: 3; }
+  body.lk.sky.cs-igcse .ide-doc .notes .note > :is(.n-key, .n-labels), body.lk.sky.cs-igcse .ide-doc .notes .note li { break-inside: avoid; }
+}
+@media (min-width: 1700px) {
+  body.lk.sky.cs-igcse { --side-w: 330px; }
+  body.lk.sky.cs-igcse .ide-doc { padding: 40px 48px 44px; }
+}
+/* the first screen ends with the board, so the floating buttons stand on its green and not on the next section's words */
+@media (min-width: 981px) {
+  body.lk.sky.cs-igcse .lp > .lp-hero { box-sizing: border-box; min-height: min(calc((100svh - var(--fresh-subject-bar-height, 54px)) / var(--z) - 58px), 72vw / var(--z)); }
+}
+@media (min-width: 1700px) {
+  body.lk.sky.cs-igcse .lp-hero h1 { font-size: 84px; }
+  body.lk.sky.cs-igcse .lp-hero .lp-copy > p.lead { font-size: 21px; }
+  body.lk.sky.cs-igcse .ac:not(.ac-index) > *:not(.lk-head):not(.ac-form), body.lk.sky.cs-igcse .ac.ac-do { max-width: 1320px; }
+  body.lk.sky.cs-igcse .ac-kinds-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.lk.sky.cs-igcse .card.quiz.ts-live { max-width: 1500px; padding: 48px 56px; }
+  body.lk.sky.cs-igcse .ts-live h2 { font-size: 30px; max-width: 38em; }
+  body.lk.sky.cs-igcse .ts-live .option { min-height: 88px; font-size: 20px; }
+  body.lk.sky.cs-igcse .ts-live .option .letter { width: 48px; height: 48px; font-size: 20px; }
+  body.lk.sky.cs-igcse .ide-doc .fcx { max-width: none; }
+  body.lk.sky.cs-igcse .main .kt-rail a { flex: 1; }
+  body.lk.sky.cs-igcse .card.tool { zoom: 1.12; }
+  body.lk.sky.cs-igcse .main .fcx-page:is(.rvx-play, .rvx-done) { max-width: 1360px; margin-inline: auto; }
+  body.lk.sky.cs-igcse .rvx-play .fcx-big { max-width: 100%; width: 100%; min-height: 360px; }
+  body.lk.sky.cs-igcse .rvx-play .rvx-choices, body.lk.sky.cs-igcse .rvx-play .fcx-rate { width: 100%; max-width: 100%; }
+  body.lk.sky.cs-igcse .rvx-play .rvx-choice { min-height: 76px; font-size: 19px; }
+  body.lk.sky.cs-igcse .rvx-play .fcx-q { font-size: 28px; }
+}
+/* complete rows at every width: ten activities, four Paper 2 topics, six numbers */
+@media (min-width: 641px) { body.lk.sky.cs-igcse .main .ac-tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1240px) { body.lk.sky.cs-igcse .main .ac-tgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 901px) { body.lk.sky.cs-igcse .paper + .paper .topic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } body.lk.sky.cs-igcse .paper:first-of-type .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { body.lk.sky.cs-igcse .lp > .lp-stats { row-gap: 16px; } }
+body.lk.sky.cs-igcse :is(.lp-hero h1, .fcx-keys) { text-wrap: balance; }
+body.lk.sky.cs-igcse .ac:not(.ac-index) > .ac-form { max-width: none; }
+@media (min-width: 1880px) { body.lk.sky.cs-igcse .kt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.lk.sky.cs-igcse .kt-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  body.lk.sky.cs-igcse .kt-card :is(header, .kt-term, .kt-def), body.lk.sky.cs-igcse .kt-body.testing .kt-card .kt-peek { grid-column: 1; grid-row: auto; }
+  body.lk.sky.cs-igcse .kt-card .kt-def { margin-top: 5px; align-self: start; }
+}
+@media (min-width: 1500px) {
+  /* a marked test: the answers in two columns */
+  body.lk.sky.cs-igcse .ts-result .ts-bytopic { display: block; columns: 2; column-gap: 56px; }
+  body.lk.sky.cs-igcse .ts-result .ts-bytopic li { break-inside: avoid; }
+}
+@media (min-width: 561px) and (max-width: 1239px) { body.lk.sky.cs-igcse .cs-practice .cs-tabs { display: flex; flex-wrap: wrap; } body.lk.sky.cs-igcse .cs-practice .cs-tabs a { flex: 1 1 150px; } }
+@media (min-width: 981px) and (max-width: 1239px) { body.lk.sky.cs-igcse .cs-practice .cs-tabs { flex-wrap: nowrap; } body.lk.sky.cs-igcse .cs-practice .cs-tabs a { flex: 1 1 0; padding-inline: 6px; } }
+body.lk.sky.cs-igcse .card.tool code { font-size: max(13px, .9em); }
+@media (min-width: 1021px) and (max-width: 1190px) { body.lk.sky.cs-igcse .cs-bar .tb-link { padding-inline: 8px; font-size: 14px; } body.lk.sky.cs-igcse .topbar.cs-bar { padding-inline: 12px; gap: 6px; } body.lk.sky.cs-igcse .cs-bar .cs-tools { gap: 0; } }
+/* written questions and the exam desk: the question on the left, the answer on the right */
+@media (min-width: 1240px) {
+  body.lk.sky.cs-igcse .cs-practice .cs-question-position + div:not(:has(.cs-flowchart)) { columns: 2; column-gap: 44px; }
+  body.lk.sky.cs-igcse .cs-practice .cs-question-position + div :is(.cs-editor, .cs-table:has(input), label:has(.cs-output), p + :is(label, div):has(> textarea)) { break-before: column; display: block; margin-top: 0; }
+  body.lk.sky.cs-igcse .cs-practice .cs-question-position + div > :first-child, body.lk.sky.cs-igcse .cs-practice .cs-question-position + div > :is(article, div) > :first-child { margin-top: 0; }
+  body.lk.sky.cs-igcse .ide-doc .card.written { columns: 2; column-gap: 44px; }
+  body.lk.sky.cs-igcse .ide-doc .card.written > .quiz-top { column-span: all; }
+  body.lk.sky.cs-igcse .ide-doc .card.written > h2 { margin-top: 16px; }
+  body.lk.sky.cs-igcse .ide-doc .card.written > textarea { display: block; break-before: column; margin-top: 16px; min-height: 260px; }
+}
 
 @media (prefers-reduced-motion: reduce) { body.lk.sky.cs-igcse .lk-up, body.lk.sky.cs-igcse .tc-art .lk-svg, body.lk.sky.cs-igcse .topic-card, body.lk.sky.cs-igcse .cs-desk-launch { transition: none !important; } }
 @media print { body.lk.sky.cs-igcse .lk-art { display: none; } body.lk.sky.cs-igcse .lk-head { color: #000; border-image: none; min-height: 0 !important; } body.lk.sky.cs-igcse .lk-head * { color: #000 !important; } }

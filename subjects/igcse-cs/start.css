@@ -95,4 +95,22 @@ a.cl-tile:hover { translate: 0 -5px; box-shadow: 0 30px 44px -26px rgba(6, 39, 3
   .cl-note { grid-template-columns: minmax(0, 1fr); } .cl-note > .cl-art { grid-row: auto; padding: 0; } .cl-note .cl-pic { width: 210px; }
   .cl-text, .cl .practice { padding: 22px 20px; }
 }
+/* wide windows: the page fills them and grows with them */
+.cl { --z: 1; }
+@media (min-width: 1700px) { .cl { --z: 1.08; } }
+@media (min-width: 1880px) { .cl { --z: 1.12; } }
+@media (min-width: 2200px) { .cl { --z: 1.2; } }
+@media (min-width: 2500px) { .cl { --z: 1.28; } }
+@media (min-width: 3000px) { .cl { --z: 1.5; } }
+.cl > :is(main, footer) { zoom: var(--z); }
+@media (min-width: 1440px) { .cl-in { width: 92%; } }
+@media (min-width: 1700px) {
+  .cl-hero h1 { font-size: 118px; } .cl-lead { font-size: 23px; }
+  .cl-topics { gap: 14px; margin-top: 30px; } .cl-topics .cl-pic { max-width: 158px; } .cl-topics a { font-size: 17px; }
+  .cl-igcse { padding: 36px; }
+  .cl-note { grid-template-columns: 300px minmax(0, 1fr) minmax(0, 1fr); } .cl-text, .cl .practice { padding: 34px 44px; } .cl-text p, .cl .practice p { max-width: 38em; }
+}
+/* the first screen ends with the board, so the floating buttons stand on its green and not on the next section's words */
+@media (min-width: 861px) { .cl-hero { display: grid; align-items: center; min-height: min(calc((100svh - 54px) / var(--z)), 72vw / var(--z)); } }
+
 @media (prefers-reduced-motion: reduce) { .cl *, .cl { transition: none !important; } }
