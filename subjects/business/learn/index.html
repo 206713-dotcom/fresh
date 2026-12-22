@@ -56,6 +56,7 @@
 <link rel="stylesheet" href="site/luxe.css?v=lx16">
 <link rel="stylesheet" href="site/theme.css?v=mint-8">
 <link rel="stylesheet" href="site/tour.css?v=1">
+<link rel="stylesheet" href="site/look.css?v=1">
 </head>
 <body>
 <div id="ebIntro" aria-hidden="true"><div id="ebIntroSky"></div><canvas id="ebIntroGL"></canvas><p id="ebIntroCap"><b></b><span></span></p><button type="button" id="ebIntroSkip" tabindex="-1">Skip</button></div>
@@ -85,7 +86,7 @@
   <a class="fresh-subject-title" href="#start">EcBiz Business</a>
 </nav>
  <div class="hero">
-  <canvas id="town" role="img" aria-label="A live scene showing one business idea at a time: the chain of production, cash flow, break-even, the product life cycle, stakeholders and global trade."></canvas>
+  <div class="lk-hq" id="lkHq"></div>
   <div class="start-top">
     <span class="grow" style="flex:1"></span>
     <div class="biz-explore" data-explore>
@@ -104,7 +105,6 @@
       <p class="eyebrow">Cambridge IGCSE Business</p>
       <h1>Learn how businesses <em>work.</em></h1>
       <p class="lede"><span id="heroP1">4,000+</span> Paper 1 cases and <span id="heroP2">3,000</span> Paper 2 case studies, with your answers marked right here by a local AI using the Cambridge rules. Plus every lesson, formula and key term to learn from.</p>
-      <nav class="stage-pick chapters" id="stagePick" aria-label="Choose a section"></nav>
       <div class="start-cta">
         <a class="btn" href="#practice">Practise exam questions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn ghost" href="#business">Learn the topics</a>
@@ -114,6 +114,11 @@
       </div>
     </div>
   </div>
+  <nav class="stage-pick chapters" id="stagePick" aria-label="Choose a section"></nav>
+  <a class="scroll-cue" href="#start" data-jump="homeMore">Try a live model and a question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+ </div>
+ <div class="lk-live">
+  <canvas id="town" role="img" aria-label="A live scene showing one business idea at a time: the chain of production, cash flow, break-even, the product life cycle, stakeholders and global trade."></canvas>
   <div class="start-foot">
     <details class="live-note">
       <summary>Live scene: what you are looking at</summary>
@@ -128,7 +133,6 @@
       <p class="orb-key" id="twKey"></p>
     </div>
   </div>
-  <a class="scroll-cue" href="#start" data-jump="homeMore">Try a live model and a question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
  </div>
  <div class="home-more" id="homeMore"></div>
 </section>
@@ -161,6 +165,8 @@
 
 <script defer src="site/biz-photo-answer.js?v=biz-1"></script>
 <script defer src="site/luxe.js?v=lx6"></script>
+<script defer src="site/look-art.js?v=1"></script>
+<script defer src="site/look.js?v=1"></script>
 <script defer src="site/sheets.js?v=biz-17"></script>
 <script defer src="site/town.js?v=mint-9"></script>
 <script defer src="site/models.js?v=mint-11"></script>
@@ -183,7 +189,7 @@
 <script defer src="site/views/model-ethics.js?v=1"></script>
 <script defer src="../../../fresh-ai-gate.js?v=9"></script>
 <script defer src="../../self-mark.js?v=1"></script>
-<script defer src="site/practice.js?v=biz-32"></script>
+<script defer src="site/practice.js?v=biz-33"></script>
 <script defer src="site/events.js?v=biz-1"></script>
 <script defer src="site/history.js?v=biz-3"></script>
 <script defer src="site/marking-view.js?v=biz-3"></script>
@@ -216,9 +222,9 @@
 <script defer src="site/dialog-keys.js?v=biz-G23"></script>
 <script defer src="site/command-coach.js?v=biz-G23"></script>
 <script defer src="site/sw-register.js?v=biz-SW16"></script>
-<script defer src="site/diagnostic.js?v=biz-4"></script>
+<script defer src="site/diagnostic.js?v=biz-5"></script>
 <script defer src="../js/mcq-mastery.js?v=biz-mcq1"></script>
-<script defer src="site/app.js?v=mint-16"></script>
+<script defer src="site/app.js?v=mint-17"></script>
 <script defer src="site/tour.js?v=5"></script>
 <script defer src="site/float-guard.js?v=1"></script>
 </body>

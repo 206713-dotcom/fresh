@@ -46,7 +46,8 @@
     (document.head || document.documentElement).appendChild(l);
   }
   ensureCss();
-  function getLayout() { const v = store.get(LAYOUT_KEY, 'stacked'); return v === 'split' ? 'split' : 'stacked'; }
+  /* Until the student chooses, a computer shows the case beside its questions and a phone shows it above them. */
+  function getLayout() { const v = store.get(LAYOUT_KEY, typeof innerWidth === 'number' && innerWidth >= 1100 ? 'split' : 'stacked'); return v === 'split' ? 'split' : 'stacked'; }
   function setLayout(v) { if (v !== 'stacked' && v !== 'split') return false; store.set(LAYOUT_KEY, v); return true; }
 
   function drafts() { const v = store.get(DRAFTS_KEY, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }

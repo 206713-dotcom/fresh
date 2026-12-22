@@ -28,6 +28,7 @@ html.dark body { background: var(--paper); color: var(--ink); }
 html.dark .start { background: linear-gradient(180deg, #10251f 0, var(--paper) 100%); }
 html.dark .start .btn { background: var(--green); color: #fff; }
 html.dark .start .btn:hover { background: var(--accent); color: #fff; }
+html[lang]:root body .start .start-copy h1 { font: 400 clamp(38px, 4.4vw, 84px)/1.08 var(--body, Jost), sans-serif; }
 </style>
 <link rel="stylesheet" href="site/fonts.css?v=biz-7">
 <link rel="stylesheet" href="site/app.css?v=biz-8">
@@ -37,16 +38,17 @@ html.dark .start .btn:hover { background: var(--accent); color: #fff; }
 <link rel="stylesheet" href="site/tools.css?v=1">
 <link rel="stylesheet" href="../../science-loading.css?v=1">
 <link rel="stylesheet" href="../../../fresh-subject-header.css?v=2">
+<link rel="stylesheet" href="site/look.css?v=1">
 </head>
 <body>
 
+<section class="start" id="start" aria-label="Page not found">
 <nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <a class="fresh-subject-title" href="index.html">EcBiz Business</a>
 </nav>
-
-<section class="start" id="start" aria-label="Page not found">
   <div class="hero">
+    <div class="lk-hq" id="lkHq"></div>
     <div class="start-top">
       <span class="grow" style="flex:1"></span>
       <a class="tool on-sky" href="index.html#practice">Practice</a>
@@ -55,9 +57,9 @@ html.dark .start .btn:hover { background: var(--accent); color: #fff; }
     </div>
     <div class="start-main">
       <div class="start-copy">
-        <p class="eyebrow">404 · Page not found</p>
+        <p class="eyebrow">Page not found</p>
         <h1>That page isn't <em>here.</em></h1>
-        <p class="lede">That address doesn't lead to a lesson. The link may have moved, or the page may have been renamed — everything is still where you left it.</p>
+        <p class="lede">That address doesn't lead to a lesson. The link may have moved, or the page may have been renamed. Everything is still where you left it.</p>
         <div class="start-cta">
           <a class="btn" href="index.html#business">Back to lessons <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn ghost" href="index.html#films">Concept videos</a>
@@ -67,5 +69,9 @@ html.dark .start .btn:hover { background: var(--accent); color: #fff; }
     </div>
   </div>
 </section>
+<main id="view" hidden></main>
+<script src="site/look-art.js?v=1"></script>
+<script src="site/look.js?v=1"></script>
+<script>document.querySelectorAll('#lkHq a').forEach(function (a) { var h = a.getAttribute('href') || ''; if (h.charAt(0) === '#') a.setAttribute('href', 'index.html' + h); });</script>
 </body>
 </html>
