@@ -67,13 +67,15 @@
   }
   const CYC = ['#3f8f5f', '#e8875a', '#8a6ee6', '#c99a1e', '#4f86c6', '#c9657e'];
   function wrapText(t, max) { const w = String(t).split(/\s+/), out = []; let line = ''; for (const x of w) { if ((line + ' ' + x).trim().length > max && line) { out.push(line); line = x; } else line = (line + ' ' + x).trim(); } if (line) out.push(line); return out; }
+  // on a phone the ring is taller and narrower, so the words stay large enough to read
   function cycleSvg(items) {
-    const n = items.length, R = 128, cx = 260, cy = 175, W = 520, H = 350;
+    const n = items.length, small = innerWidth < 700, R = small ? (n > 4 ? 128 : 116) : 128, Ry = small ? 156 : R, W = small ? 400 : 520, H = small ? 440 : 350, cx = W / 2, cy = H / 2;
+    const z = small ? 16.5 : 14, lh = small ? 19.5 : 17, bw = small && n > 4 ? 130 : 150, max = small ? (n > 4 ? 14 : 16) : 18, gap = small ? 0.5 : 0.36;
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(items.map(plain).join(', then '))}, then back to the start"><defs><marker id="cyA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#6f877a"/></marker></defs>`;
-    s += `<g class="spin"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#dbe6c4" stroke-width="2" stroke-dasharray="3 7"/></g>`;
-    for (let i = 0; i < n; i++) { const a0 = -Math.PI / 2 + (i / n) * 2 * Math.PI + 0.36, a1 = -Math.PI / 2 + ((i + 1) / n) * 2 * Math.PI - 0.36; s += `<path d="M${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)} A${R} ${R} 0 0 1 ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)}" fill="none" stroke="#9bb39b" stroke-width="2" marker-end="url(#cyA)"/>`; }
-    items.forEach((t, i) => { const a = -Math.PI / 2 + (i / n) * 2 * Math.PI, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), lines = wrapText(plain(t), 18).slice(0, 4), bw = 150, bh = 22 + lines.length * 17, col = CYC[i % CYC.length];
-      s += `<g class="cyc-node"><rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="14" fill="#fff" stroke="${col}" stroke-width="2"/><circle cx="${x - bw / 2 + 2}" cy="${y - bh / 2 + 2}" r="11" fill="${col}"/><text x="${x - bw / 2 + 2}" y="${y - bh / 2 + 6.5}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">${i + 1}</text>${lines.map((l, k) => `<text x="${x}" y="${y - bh / 2 + 24 + k * 17}" text-anchor="middle" font-size="14" fill="#132c27">${esc(l)}</text>`).join('')}</g>`; });
+    s += small ? '' : `<g class="spin"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#dbe6c4" stroke-width="2" stroke-dasharray="3 7"/></g>`;
+    for (let i = 0; i < n; i++) { const a0 = -Math.PI / 2 + (i / n) * 2 * Math.PI + gap, a1 = -Math.PI / 2 + ((i + 1) / n) * 2 * Math.PI - gap; s += `<path d="M${cx + R * Math.cos(a0)} ${cy + Ry * Math.sin(a0)} A${R} ${Ry} 0 0 1 ${cx + R * Math.cos(a1)} ${cy + Ry * Math.sin(a1)}" fill="none" stroke="#9bb39b" stroke-width="2" marker-end="url(#cyA)"/>`; }
+    items.forEach((t, i) => { const a = -Math.PI / 2 + (i / n) * 2 * Math.PI, x = cx + R * Math.cos(a), y = cy + Ry * Math.sin(a), lines = wrapText(plain(t), max).slice(0, small ? 6 : 4), bh = 22 + lines.length * lh, col = CYC[i % CYC.length];
+      s += `<g class="cyc-node"><rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="14" fill="#fff" stroke="${col}" stroke-width="2"/><circle cx="${x - bw / 2 + 2}" cy="${y - bh / 2 + 2}" r="11" fill="${col}"/><text x="${x - bw / 2 + 2}" y="${y - bh / 2 + 6.5}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">${i + 1}</text>${lines.map((l, k) => `<text x="${x}" y="${y - bh / 2 + 24 + k * lh}" text-anchor="middle" font-size="${z}" fill="#132c27">${esc(l)}</text>`).join('')}</g>`; });
     return s + '</svg>';
   }
   // Labels on a spectrum are stacked in rows above the bar so they never overlap. Widths are estimated from the text
@@ -324,7 +326,7 @@
       <nav class="lect-nav" aria-label="Lectures">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${prev.code} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${next.code} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${S.label}</small><b>Back to all topics</b></a>`}</nav>`;
     if (window.SocLook) SocLook.sections($('.notes', view));
     const kept = drafts()[L.id] || {}; $$('.quiz textarea', view).forEach(t => { if (kept[t.id]) { t.value = kept[t.id]; countWords(t); } });
-    $$('[data-fig]', view).forEach(el => Widgets.mount(el.dataset.fig, el));
+    $$('.fig[data-fig]', view).forEach(el => Widgets.mount(el.dataset.fig, el));
     $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, el.dataset.film)));
     if (window.IntersectionObserver) {
       const links = $$('.rail.toc a'), io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { const n = e.target.dataset.secno; links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === n)); } }); }, { rootMargin: '-80px 0px -70% 0px' });

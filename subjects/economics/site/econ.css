@@ -508,3 +508,7 @@ html { scroll-padding-top: calc(var(--bar-h, var(--bar)) + 14px); }
 /* On phones the diagrams are drawn small, so their words are set larger to stay readable */
 @media (max-width: 620px) { .notes .econ-fig:not(.deep-fig) svg.figure { font-size: 16px; } }
 .notes .econ-fig:not(.deep-fig) svg.figure text { paint-order: stroke; stroke: #fcfefb; stroke-width: 3px; stroke-linejoin: round; }
+
+/* graphs in the multiple-choice questions fill the card; without a width they shrank to 300px and their words to 8px */
+.p1-figure { width: 100%; }
+.p1-graph-options .p1-figure { width: auto; }

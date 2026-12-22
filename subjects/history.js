@@ -184,7 +184,7 @@ function action(text, handler) {
 const lessonCache = {};
 let landed;   // where a link to one lesson put the page: the lessons arrive a moment later and push it down
 function addLessons(id, notes) {
-  const got = lessonCache[id] ??= fetch('history-lessons/' + id + '.json?v=2').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const got = lessonCache[id] ??= fetch('history-lessons/' + id + '.json?v=4').then((r) => (r.ok ? r.json() : null)).catch(() => null);
   got.then((L) => {
     if (!L || !Array.isArray(L.sections) || notes.dataset.topic !== id || notes.querySelector('.history-lesson')) return;
     // open on a wide screen; folded on a phone, where it would be several screens before the first lesson
@@ -223,7 +223,11 @@ function addLessons(id, notes) {
       const facts = box.querySelector('.history-key-facts');
       const lesson = element('div', '', 'history-lesson');
       const story = element('div', '', 'history-story');
-      for (const para of String(s.story || '').split(/\n\s*\n/)) story.append(element('p', para));
+      for (const para of String(s.story || '').split(/\n\s*\n/)) {
+        const p = element('p');   // **key words** are marked
+        para.split('**').forEach((t, n) => p.append(n % 2 ? element('strong', t) : t));
+        story.append(p);
+      }
       lesson.append(story);
       if (Array.isArray(s.points) && s.points.length) {
         const points = element('ul', '', 'history-points');
