@@ -41,7 +41,7 @@
     h.dataset.lk = '1'; const at = hash(), sec = (/^[sl]([1-6])/.exec(at) || [])[1], name = roomFor(at);
     if (h.classList.contains('lect-head')) {
       /* a lesson's header goes across the page, above its three columns */
-      const lec = h.closest('.lecture'); if (!lec) return; const crumbs = lec.querySelector('.sheet > .crumbs'), band = document.createElement('div');
+      const lec = h.closest('.lecture'); if (!lec) return; lec.classList.add(tone(sec)); const side = lec.querySelector('.rail.side'); if (side) side.removeAttribute('hidden'); const crumbs = lec.querySelector('.sheet > .crumbs'), band = document.createElement('div');
       band.className = 'lk-band lk-lesson ' + tone(sec); band.innerHTML = '<div class="lk-in"></div>'; band.setAttribute('style', lec.getAttribute('style') || '');
       if (crumbs) band.firstChild.append(crumbs); band.firstChild.append(h, el('lk-art', A.room(name))); lec.before(band);
       const th = A.thumb(at); if (th) h.querySelector('.lect-tags').after(el('lk-lt', th));
