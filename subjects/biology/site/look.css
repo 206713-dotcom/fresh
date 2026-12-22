@@ -320,3 +320,5 @@ body { background: #f3f0e2; } body::before { background: none; }
   .film-topic h2 { font-size: 21px; padding-right: 104px; } .film-topic h2 .plate { width: 104px; }
 }
 @media print { .band { background: none !important; color: #000; min-height: 0; } .band * { color: #000 !important; } .band-art { display: none; } .in-parts .lpart.sub-notes { columns: 1; } }
+/* The lesson figures (figs/place.js) go under the first visible heading with the right words. This title is not one of the notes, so it has no box of its own and they pass over it. */
+.band.is-lesson .lect-head h1 { display: contents; }

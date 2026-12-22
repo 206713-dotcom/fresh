@@ -264,3 +264,5 @@ body:has(.fc-page) { background: #5e1510; } .fc-page .def-wait, .fc-page .fc-sta
 }
 @media (prefers-reduced-motion: reduce) { .toolcard:hover, .lcard:hover, .mk-paper:hover, .hm-stage:hover, .hm-paper:hover, .hm-go:hover, .vl-card:hover, .topic:hover .topic-no .art { transform: none; } }
 @media print { .band-art, .pano-box { display: none; } .band { background: none; color: #000; } .band h1 { color: #000; } }
+/* The lesson figures (figs/place.js) go under the first visible heading with the right words. This title is not one of the notes, so it has no box of its own and they pass over it. */
+.band.is-lesson .page-head h1 { display: contents; }

@@ -457,3 +457,5 @@ mark.hl { padding: 0 .12em; border-radius: .2em; color: inherit; background: lin
 body.print-open { overflow: hidden; }
 @media (max-width: 760px) { .print-doc { padding: 1.2rem; } }
 @media print { body.print-open { overflow: visible; background: #fff; } body.print-open > *:not(#print-area) { display: none !important; } #print-area { position: static; overflow: visible; background: #fff; } .no-print { display: none !important; } .print-doc { max-width: none; margin: 0; padding: 0; box-shadow: none; } .fresh-subject-bar, .bar, .side, .sky { display: none !important; } }
+/* on a very wide screen a lesson figure grows with the page */
+@media (min-width: 2200px) { .skill > .fresh-fig { zoom: 1.3; } }
