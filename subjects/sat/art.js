@@ -1,7 +1,5 @@
-/* Fresh SAT, the look: "your seat in the hall".
-   Every page has a wall in its own colour, morning light from the right, a wooden desk edge and something real standing on it.
-   The desk edge is a ruler: 400 to 1600 on the first page and on a mock's result, questions correct on a skill's page.
-   Drawings only, as plain SVG; nothing here moves by itself or saves anything. Used by index.html (window.SATLook). */
+/* Fresh SAT, the drawings: one for each domain and each way of practising, as plain SVG (window.SATArt).
+   Nothing here moves or saves anything. The living picture behind the pages is sky.js. */
 (() => {
   'use strict';
   const INK = '#0b1a3c', GOLD = '#ffc93c', AMBER = '#d9921a', PAPER = '#fffaf0', SHADE = '#d9deeb', CORAL = '#ee6a4c', SKY = '#8fb4ff', ROYAL = '#2c5fd6', STEEL = '#c3cee3', IRON = '#7f8fb0';
@@ -118,92 +116,18 @@
       R(92, 20, 34, 18, ROYAL, 4) + P('M88 40h42l8 20v122a8 8 0 0 1-8 8H88a8 8 0 0 1-8-8V60z', '#bfe0ff') + P('M80 92h58v90a8 8 0 0 1-8 8H88a8 8 0 0 1-8-8z', '#6fb4f5') + P('M122 40h8l8 20v122a8 8 0 0 1-8 8h-8z', '#eaf5ff', 'opacity=".8"') + R(80, 110, 58, 34, '#fff') + S('M90 122h38M90 133h24', ROYAL, 4) +
       C(214, 156, 34, '#d7432f') + C(222, 152, 28, '#f0715a') + S('M214 124c0-10 4-16 12-20', '#5a3413', 5) + P('M218 116c10-14 24-14 32-10-6 12-20 16-32 10z', '#5fbf72')
   };
-  const at = (k, x, y, s = 1) => G(`translate(${x} ${y}) scale(${s})`, ART[k]);
-  // two or three things side by side, for the wide pages (640 x 220)
-  const WIDE = {
-    rw: at('info', 8, 26, .92) + at('sec', 292, 2, 1.04),
-    math: at('adv', 0, 6, 1) + at('geo', 318, 14, .96),
-    practice: at('laptop', 60, -8, 1.08) + at('timer', 388, 62, .72),
-    test: at('binder', 30, 2, 1.03) + at('grid', 300, 8, 1),
-    revise: at('info', 8, 26, .92) + at('alg', 312, 10, .98)
-  };
-  // which drawing a page or lesson uses
-  const art = (k, cls = '') => WIDE[k] ? `<svg class="lk-svg wide ${cls}" viewBox="0 0 640 206" aria-hidden="true" focusable="false">${WIDE[k]}</svg>`
-    : `<svg class="lk-svg ${cls}" viewBox="0 0 320 200" aria-hidden="true" focusable="false">${ART[k] || ART.laptop}</svg>`;
-
-  /* The desk edge as a ruler. marks: labels in order; at / from / to: 0 to 1 along it. */
-  const pc = v => (Math.max(0, Math.min(1, v)) * 100).toFixed(2) + '%';
-  function rule({ marks, ticks, fill, from, to, point, tag }) {
-    const n = marks.length - 1;
-    return `<div class="lk-rule" aria-hidden="true"><div class="lk-rule-in"><div class="lk-scale" style="--n:${ticks || n * 4};--big:${n}">
-      ${fill != null ? `<i class="lk-fill" style="width:${pc(fill)}"></i>` : ''}${from != null ? `<i class="lk-range" style="left:${pc(from)};width:${pc(to - from)}"></i>` : ''}
-      ${marks.map((m, i) => `<span class="${i % 2 ? 'odd' : ''}" style="left:${pc(i / n)}">${m}</span>`).join('')}
-      ${point != null ? `<b class="lk-point" style="left:${pc(point)}">${tag ? `<em>${tag}</em>` : ''}</b>` : ''}</div></div></div>`;
+  const art = (k, cls = '') => `<svg class="art ${cls}" viewBox="0 0 320 200" aria-hidden="true" focusable="false">${ART[k] || ART.laptop}</svg>`;
+  // progress as a row of answer bubbles, filled from the left
+  const row = (share, n = 20) => `<span class="bubs" aria-hidden="true">${range(n, i => `<i style="--f:${Math.round(Math.max(0, Math.min(1, share * n - i)) * 100)}%"></i>`)}</span>`;
+  // a score on its scale (400 to 1600 or 200 to 800), one bubble for each 50 or 25 points
+  function score(est, lo, hi, both = true) {
+    const a = both ? 400 : 200, z = both ? 1600 : 800, n = 25, k = v => (v - a) / (z - a) * (n - 1);
+    return `<div class="scale" aria-hidden="true"><div class="scale-row">${range(n, i => `<i class="${i <= k(est) + .01 ? 'on' : ''}${i >= k(lo) - .01 && i <= k(hi) + .01 ? ' near' : ''}"></i>`)}</div><div class="scale-marks">${[0, 1, 2, 3, 4, 5, 6].map(i => `<span>${a + (z - a) / 6 * i}</span>`).join('')}</div></div>`;
   }
-  const SCORE = [400, 600, 800, 1000, 1200, 1400, 1600], SECTION = [200, 300, 400, 500, 600, 700, 800];
-  const scoreRule = (est, lo, hi, both = true) => { const a = both ? SCORE : SECTION, k = v => (v - a[0]) / (a[6] - a[0]); return rule({ marks: a, from: lo && k(lo), to: hi && k(hi), point: est && k(est), tag: est ? '≈ ' + est : '' }); };
-  // questions correct, out of a round set of marks
-  function countRule(done, total) {
-    const step = [1, 2, 5, 10, 15, 20, 25, 50, 100, 200, 250, 500].find(s => total / s <= 7) || 500, marks = [];
-    for (let v = 0; v < total; v += step) marks.push(v);
-    // the marks are only even when the total is a round number of steps, so place each by its value
-    if (total - marks[marks.length - 1] < step * .45) marks.pop();
-    marks.push(total);
-    return `<div class="lk-rule count" aria-hidden="true"><div class="lk-rule-in"><div class="lk-scale" style="--n:${(total / step * 5).toFixed(3)};--big:${(total / step).toFixed(3)}"><i class="lk-fill" style="width:${pc(done / total)}"></i>${marks.map((v, i) => `<span class="${i % 2 ? 'odd' : ''}" style="left:${pc(v / total)}">${v}</span>`).join('')}${done ? `<b class="lk-point" style="left:${pc(done / total)}"></b>` : ''}</div></div></div>`;
-  }
-
-  /* The coloured wall at the top of a page. */
-  const band = ({ tone, pic, head, after = '', id }) => `<div class="band${WIDE[pic || tone] ? ' wide' : ''}"${id ? ` id="${id}"` : ''} data-tone="${tone}"><div class="band-text">${head}</div><div class="band-art">${art(pic || tone)}</div>${after || '<div class="lk-edge"></div>'}</div>`;
-
-  /* The modules of a mock, drawn to scale: [{sec, min, two}] */
+  // the modules of a mock, drawn to scale: [{sec, min, two}]
   function modules(list) {
-    const total = list.reduce((t, s) => t + s.min * (s.two ? 2 : 1), 0);
-    return `<span class="lk-mods" aria-hidden="true">${list.map(s => `<i class="${s.sec}" style="flex-grow:${(s.min / total * 100).toFixed(1)}"></i>${s.two ? `<i class="${s.sec} split" style="flex-grow:${(s.min / total * 100).toFixed(1)}"><u></u><u></u></i>` : ''}`).join('')}</span>`;
+    const total = list.reduce((t, s) => t + s.min * (s.two ? 2 : 1), 0), w = s => `style="flex-grow:${(s.min / total * 100).toFixed(1)}"`;
+    return `<span class="mods" aria-hidden="true">${list.map(s => `<i class="${s.sec}" ${w(s)}></i>${s.two ? `<i class="${s.sec} split" ${w(s)}><u></u><u></u></i>` : ''}`).join('')}</span>`;
   }
-
-  /* The first page: a test hall at eight in the morning. */
-  function hall() {
-    const win = (x, w) => { const m = x + w / 2; return P(`M${x - 14} 24h${w + 28}v322h${-w - 28}z`, '#0c1f49') + P(`M${x - 14} 24h14v322h-14z`, '#e9a23f') + R(x, 24, w, 312, 'url(#lk-sky)') + P(`M${x} 262c${w * .3}-26 ${w * .6}-8 ${w} -22v96H${x}z`, '#c96f3a', 'opacity=".55"') + P(`M${x} 296c${w * .35} -18 ${w * .7} 4 ${w} -12v52H${x}z`, '#7a4650', 'opacity=".75"') +
-      R(m - 4, 24, 8, 312, '#10275a') + [100, 180, 260].map(y => R(x, y, w, 6, '#10275a')).join('') + R(x - 24, 334, w + 48, 14, '#27468a') + R(x - 24, 334, w + 48, 4, '#ffd98a'); };
-    const seat = (x, y, s, o = 1) => G(`translate(${x} ${y}) scale(${s})`, `<g opacity="${o}">` + P('M-72 6L-150 74H-10L62 6z', '#06102b', 'opacity=".45"') + R(-58, 6, 5, 66, '#0a1838') + R(54, 6, 5, 66, '#0a1838') + P('M-66 0h132l8 8H-74z', '#ffd08a') + R(-74, 8, 148, 6, '#a5672c') +
-      R(-32, -40, 64, 40, '#091634', 3) + R(-28, -36, 56, 32, '#dfe9ff', 1) + R(-28, -36, 56, 6, '#5b82d8') + S('M-22 -22h18M-22 -15h14M6 -22h16M6 -15h16', '#8fa6d6', 2.5) + P('M-40 0h80l6 4h-92z', '#8d9bb8') +
-      R(-24, 26, 48, 34, '#27468a', 6) + R(-24, 26, 48, 5, '#ffc97a', 3) + R(-20, 60, 4, 24, '#27468a') + R(16, 60, 4, 24, '#27468a') + '</g>');
-    return `<svg class="lk-hall" viewBox="0 0 1600 640" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
-      <defs><linearGradient id="lk-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b4"/><stop offset=".55" stop-color="#ffcf74"/><stop offset="1" stop-color="#f79a4b"/></linearGradient>
-      <linearGradient id="lk-dim"><stop offset="0" stop-color="#0e2250"/><stop offset=".7" stop-color="#0e2250" stop-opacity=".9"/><stop offset="1" stop-color="#0e2250" stop-opacity="0"/></linearGradient>
-      <linearGradient id="lk-wood" x1="0" x2="1"><stop offset="0" stop-color="#8d5526"/><stop offset=".5" stop-color="#c98b48"/><stop offset="1" stop-color="#e6b06a"/></linearGradient></defs>
-      ${R(0, 0, 1600, 640, '#14306b')}${P('M0 392H1600V640H0z', '#0c1d45')}${P('M0 384H1600V394H0z', '#244384')}
-      ${win(900, 146)}${win(1130, 146)}${win(1360, 150)}
-      ${C(1452, 226, 34, '#fff6d8')}${R(1431, 24, 8, 312, '#10275a')}${R(1360, 180, 150, 6, '#10275a')}
-      ${['900 146', '1130 146', '1360 150'].map(s => { const [x, w] = s.split(' ').map(Number); return P(`M${x} 396h${w}L${x + w - 250} 545H${x - 290}z`, '#ffc45e', 'opacity=".26"'); }).join('')}
-      ${[850, 1300, 1400, 1500].map(x => seat(x, 408, .52, .8)).join('')}
-      ${[800, 1370, 1526].map(x => seat(x, 446, .86)).join('')}
-      ${R(0, 0, 860, 560, 'url(#lk-dim)')}
-      ${P('M0 540H1600V640H0z', 'url(#lk-wood)')}${P('M0 540H1600V544H0z', '#ffd9a0', 'opacity=".7"')}
-      <g stroke="#7d4a1c" stroke-width="2" opacity=".28" fill="none"><path d="M0 566C400 560 700 574 1600 562M0 592C500 600 900 584 1600 594M0 620C300 612 1100 626 1600 616"/></g>
-      ${P('M1350 540h150L1190 640H980z', '#ffe2a8', 'opacity=".5"')}${P('M1100 540h146L900 640H690z', '#ffe2a8', 'opacity=".42"')}
-      ${P('M1340 606L1258 634H640L806 606z', '#2a1408', 'opacity=".42"')}
-      ${R(846, 226, 468, 320, '#060e22', 16)}${P('M862 226h436a16 16 0 0 1 16 16v288', 'none', 'stroke="#ffd98a" stroke-width="4"')}
-      ${R(860, 240, 440, 290, '#fbfcff', 5)}${P('M865 240h430a5 5 0 0 1 5 5v31H860v-31a5 5 0 0 1 5-5z', '#17326f')}
-      ${T(878, 264, 'Module 1', 17, '#fff', 'font-weight="700"')}${R(1040, 246, 80, 24, GOLD, 12)}${T(1080, 264, '32:00', 17, INK, 'font-weight="800" text-anchor="middle"')}${R(1240, 253, 44, 10, '#4467b3', 5)}
-      ${P('M874 328h188v18H874zM874 350h140v18H874z', GOLD, 'opacity=".62"')}${range(8, i => S(`M880 ${293 + i * 22}h${[168, 178, 176, 128, 172, 180, 160, 96][i]}`, i === 2 || i === 3 ? INK : '#a9b5cf', 6))}
-      ${S('M1080 288v194', '#ccd6ea', 3)}${R(1096, 288, 26, 24, INK, 4)}${T(1109, 306, '9', 17, '#fff', 'font-weight="800" text-anchor="middle"')}${S('M1096 330h180M1096 346h112', INK, 6)}
-      ${range(4, i => R(1096, 362 + i * 32, 190, 25, i === 1 ? '#dce7ff' : '#fff', 7, `stroke="${i === 1 ? ROYAL : '#c5d0e6'}" stroke-width="2.5"`) + C(1111, 374.5 + i * 32, 8.5, i === 1 ? ROYAL : '#fff', `stroke="${i === 1 ? ROYAL : '#93a2c2'}" stroke-width="2"`) + T(1111, 379 + i * 32, 'ABCD'[i], 11.5, i === 1 ? '#fff' : '#4a5873', 'font-weight="800" text-anchor="middle"') + S(`M1130 ${374.5 + i * 32}h${[120, 96, 132, 80][i]}`, i === 1 ? '#3d5fae' : '#a9b5cf', 5))}
-      ${R(860, 496, 440, 34, '#e9eefa')}${R(1024, 502, 112, 22, INK, 11)}${T(1080, 518, 'Question 9 of 27', 12, '#fff', 'font-weight="700" text-anchor="middle"')}${R(1226, 502, 62, 22, GOLD, 11)}${T(1257, 518, 'Next', 13, INK, 'font-weight="800" text-anchor="middle"')}
-      ${P('M838 546h484l42 54H796z', '#d5ddec')}${P('M1284 546h38l42 54h-44z', '#f7f1e2')}${P('M884 551h392l18 26H866z', '#1a2a55')}<g stroke="#5a6fa5" stroke-width="2.5">${range(3, r => `<path d="M${880 - r * 5} ${557.5 + r * 7}H${1280 + r * 5}" stroke-dasharray="${20 + r * .6} 5"/>`)}</g>${P('M1024 581h112l5 15H1019z', '#b9c5da')}${P('M796 600h568v7a4 4 0 0 1-4 4H800a4 4 0 0 1-4-4z', '#8492b2')}
-      ${P('M560 566l186-8-34 66-206 6z', '#2a1408', 'opacity=".3"')}${P('M572 560l186-8-34 66-206 6z', PAPER)}${P('M752 552.200l6-.200-34 66-7 .200z', '#fff')}${S('M600 612L640 562M560 604L716 598', INK, 2.5)}${S('M582 575C596 618 640 622 690 566', CORAL, 4)}${S('M676 612h28M680 604h26', '#7f8fb0', 3)}
-      ${P('M560 640L742 584l-6 14L590 640z', '#2a1408', 'opacity=".25"')}${G('translate(584 630) rotate(-17)', pencil(140))}
-      ${P('M1392 616l58-6-60 26h-90z', '#2a1408', 'opacity=".35"')}${R(1404, 396, 40, 24, '#2c5fd6', 5)}${P('M1396 424h56l12 30v150a12 12 0 0 1-12 12h-56a12 12 0 0 1-12-12V454z', '#a9cdf6')}${P('M1384 488h80v116a12 12 0 0 1-12 12h-56a12 12 0 0 1-12-12z', '#5e9fe6')}${P('M1444 424h8l12 30v150a12 12 0 0 1-12 12h-6z', '#fff3d2', 'opacity=".9"')}${R(1384, 512, 80, 44, '#fff')}${S('M1398 528h50M1398 542h30', ROYAL, 5)}
-      ${P('M1488 578l92-3 34 48-104 5z', '#2a1408', 'opacity=".3"')}${P('M1500 572l84-3 32 46-96 5z', '#1a2a55')}${P('M1500 572l20 48v5l-20-47z', '#0a1530')}${P('M1508 576l72-2.5 6 9-74 3z', '#cfe6d4')}<g stroke="#e8edf9" stroke-width="5" stroke-dasharray="12 7"><path d="M1516 594l76-3M1521 602l78-3M1526 611l80-4"/></g>
-    </svg>`;
-  }
-
-  // the pages written in index.html: hang their picture on the wall
-  function dress() {
-    const hero = document.querySelector('.track-intro');
-    if (hero) hero.insertAdjacentHTML('afterbegin', hall());
-    document.querySelectorAll('.band[data-art]').forEach(b => { b.firstElementChild.classList.add('band-text'); if (WIDE[b.dataset.art]) b.classList.add('wide'); b.insertAdjacentHTML('beforeend', `<div class="band-art">${art(b.dataset.art)}</div><div class="lk-edge"></div>`); });
-    document.querySelectorAll('[data-pic]').forEach(b => { b.insertAdjacentHTML('afterbegin', art(b.dataset.pic)); });
-  }
-  window.SATLook = { art, band, rule, scoreRule, countRule, modules, dress, keys: Object.keys(ART).concat(Object.keys(WIDE)) };
+  window.SATArt = { art, row, score, modules, keys: Object.keys(ART) };
 })();
