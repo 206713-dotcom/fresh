@@ -38,6 +38,13 @@
             sites: ['workspace', 'learn']
           },
           {
+            name: 'A Level lessons',
+            desc: 'The whole Cambridge 9609 course: 46 lessons, each with questions and a model answer.',
+            icon: '🎓',
+            hrefs: { learn: '#a-level' },
+            sites: ['learn']
+          },
+          {
             name: 'Key notes',
             desc: 'One short card for each part of the syllabus, with the words to use and the mistake to avoid.',
             icon: '📌',

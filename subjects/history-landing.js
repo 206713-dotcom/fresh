@@ -47,7 +47,8 @@ const shortcuts = [
   ['Learn', '#405849', [
     ['Topics', 'Core and depth-study lessons', '#history-topics', 'topics'],
     ['Historical skills', 'Causes, sources and explanations', '#history-skills', 'skills'],
-    ['Exhibitions', 'Explore documents and artefacts', '#history-home-more', 'exhibitions']
+    ['Exhibitions', 'Explore documents and artefacts', '#history-home-more', 'exhibitions'],
+    ['A Level', 'Cambridge 9489, AS and A2 lessons', '#a-level', 'topics']
   ]],
   ['Practise', '#874635', [
     ['Exam practice', 'Structured and source questions', '#history-practice', 'practice'],

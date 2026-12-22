@@ -1,10 +1,11 @@
 /* Fresh A Level, inside a subject's own site. One line in the site's head puts the course there:
      <script src="../a-level/embed.js?v=1" data-subject="biology"></script>      (before the site's own scripts)
+   data-look: a page of the site whose type to copy, where the first <main> does not have it.
    and the site's menu links to #a-level. Addresses: #a-level (the topics), #a-level/4.1 (a lesson), #a-level/cards, #a-level/test.
    Nothing else is loaded until one of them opens. The page then stands where the site's own page was, under the site's own bar:
    its fonts, colours and light or dark screen are read from the site, so it follows them when they change. It lives in a shadow
    root, so the site's CSS and this page's CSS cannot disturb each other.
-   data-hide: what else of the site to put away while A Level is open. data-show: a bar the site keeps hidden on its start screen. */
+   data-after: where to stand, for a site that draws its own <main> anew on every page. data-hide: what else of the site to put away while A Level is open. data-show: a bar the site keeps hidden on its start screen. */
 (() => {
   'use strict';
   const V = 1, me = document.currentScript, base = new URL('.', me.src).href, id = me.dataset.subject, root = document.documentElement;
@@ -13,13 +14,13 @@
   let host = null, engine = null, title = '';
 
   const css = document.createElement('style');
-  css.textContent = `html.al-on :is(${HIDE}) { display: none !important; } ${SHOW ? `html.al-on :is(${SHOW})[hidden] { display: flex !important; }` : ''} html:not(.al-on) .al-host { display: none; } .al-host { display: block; min-height: 80vh; outline: none; }`;
+  css.textContent = `html.al-on :is(${HIDE}) { display: none !important; } html:not(.al-on) .al-host { display: none; } .al-host { display: block; min-height: 80vh; outline: none; }`;
   document.head.append(css);
 
   const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${base}${src}?v=${V}`; s.onload = ok; s.onerror = no; document.head.append(s); });
   // the site's own type and ink, read from a heading and a paragraph put for a moment where its pages go
   function look() {
-    const at = document.querySelector('main:not(.al-host)') || document.querySelector(me.dataset.hide || 'body') || document.body, h = document.createElement('h2'), p = document.createElement('p');
+    const at = document.querySelector(me.dataset.look || 'main:not(.al-host)') || document.querySelector(me.dataset.hide || 'body') || document.body, h = document.createElement('h2'), p = document.createElement('p');
     at.append(h, p); const H = getComputedStyle(h), P = getComputedStyle(p);
     const ink = P.color, n = (ink.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number), k = /^color\(srgb/.test(ink) ? 255 : 1, light = (n[0] * .3 + n[1] * .59 + n[2] * .11) * k > 140;
     host.style.setProperty('--ui', H.fontFamily); host.style.setProperty('--serif', P.fontFamily); host.style.setProperty('--head-weight', H.fontWeight); host.style.setProperty('--ink', ink);
@@ -31,7 +32,7 @@
     host = document.createElement('div'); host.className = 'al-host'; host.tabIndex = -1; host.id = 'a-level';
     const shade = host.attachShadow({ mode: 'open' });
     shade.innerHTML = `<link rel="stylesheet" href="${base}al.css?v=${V}"><main><p class="al-wait">Loading…</p></main>`;
-    const site = document.querySelector('main'); site ? site.after(host) : document.body.append(host);
+    const site = document.querySelector(me.dataset.after || 'main'); site ? site.after(host) : document.body.append(host);
     look();
     let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => root.classList.contains('al-on') && look(), 80); }).observe(root, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] });
     await Promise.all(['js/subjects.js', 'js/parse.js', 'js/draw.js', 'js/pen.js', 'js/app.js'].map(load));
@@ -47,6 +48,14 @@
   }
   // before the site's own listener, so that it leaves these addresses alone
   addEventListener('hashchange', e => { turn(); if (mine()) e.stopImmediatePropagation(); mark(); }, true);
-  const mark = () => { for (const a of document.querySelectorAll('a[href="#a-level"]')) mine() ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); };
-  turn(); ready(mark);
+  // one place lit in the site's menus: A Level while it is open. The site lights its own again when the student goes back to it.
+  const mark = () => {
+    const on = mine(); barOut();
+    for (const a of document.querySelectorAll('a[href="#a-level"]')) { on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); a.classList.toggle('is-on', on); a.classList.toggle('on', on); }
+    if (on) for (const a of document.querySelectorAll('header a:not([href="#a-level"]), nav a:not([href="#a-level"])')) { if (a.hasAttribute('aria-current')) a.removeAttribute('aria-current'); a.classList.remove('is-on', 'on'); }
+  };
+  // a bar the site hides on its start screen stays out while A Level is open; the site hides it again itself
+  const barOut = () => { const el = SHOW && document.querySelector(SHOW); if (el && el.hidden && mine()) el.hidden = false; return el; };
+  if (SHOW) ready(() => { const el = barOut(); if (el) new MutationObserver(barOut).observe(el, { attributes: true, attributeFilter: ['hidden'] }); });
+  turn(); ready(mark); addEventListener('load', () => setTimeout(mark, 300));
 })();
