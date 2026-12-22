@@ -65,7 +65,7 @@
     const extName = d.ext || 'Extended';
     let group = '';
     main.innerHTML = `<header class="kn-head"><nav class="kn-crumbs" aria-label="Breadcrumb"><a href="#">All subjects</a><a href="${esc(s.href)}">${esc(s.site)}</a></nav>
-      <p class="kn-kick">${esc(s.name)} · ${esc(d.syllabus || s.code)}</p><h1>${esc(d.title || 'Key notes')}</h1>
+      <p class="kn-kick">${esc(s.name)} · ${esc(d.syllabus || s.code)}</p><h1>${esc(d.title || s.name + ' key notes')}</h1>
       <p class="kn-lede">${esc(d.intro || 'Every part of the syllabus, the facts you need.')} ${plural(subs.length, 'card')}, in syllabus order.</p></header>
       <div class="kn-tools"><input type="search" id="knFind" placeholder="Find a fact or key word" aria-label="Search these key notes" autocomplete="off">
       ${hasExt ? `<span class="kn-seg" role="group" aria-label="Which points to show"><button type="button" data-ext="0" aria-pressed="${!now.ext}">Core</button><button type="button" data-ext="1" aria-pressed="${now.ext}">${esc(extName)}</button></span>` : ''}

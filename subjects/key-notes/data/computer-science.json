@@ -1,5 +1,5 @@
 {
- "syllabus": "Cambridge IGCSE 0478, exams 2026 to 2028",
+ "syllabus": "Cambridge IGCSE 0478, 2026 to 2028",
  "topics": [
   {
    "id": "t1",
@@ -436,7 +436,7 @@
        "t": "Example with even parity: 1011001 has four 1s, so the parity bit is 0 and 01011001 is sent."
       },
       {
-       "t": "Limit: if two bits change in the same byte, the number of 1s can still match the parity, so the error is missed."
+       "t": "Limit: if two bits change in the same byte, the number of 1s still matches the parity, so the error is missed."
       },
       {
        "t": "A parity block adds a parity byte for the columns. The row and the column with the wrong parity cross at the incorrect bit."
@@ -2366,10 +2366,10 @@
        "code": "OUTPUT DIV(17, 5)    // 3\nOUTPUT MOD(17, 5)    // 2"
       },
       {
-       "t": "Logical operators: `=`, `<`, `<=`, `>`, `>=` and `<>` (not equal to)."
+       "t": "Relational operators: `=`, `<`, `<=`, `>`, `>=` and `<>` (not equal to)."
       },
       {
-       "t": "Boolean operators: AND (both conditions true), OR (at least one true) and NOT (reverses a condition)."
+       "t": "Logical operators: AND (both conditions true), OR (at least one true) and NOT (reverses a condition)."
       }
      ],
      "terms": [
@@ -2468,8 +2468,8 @@
        "code": "OUTPUT UCASE(\"Hello\")   // HELLO\nOUTPUT LCASE(\"Hello\")   // hello"
       },
       {
-       "t": "To look at every character, loop from 1 to the length:",
-       "code": "FOR Index ← 1 TO LENGTH(Word)\n  Letter ← SUBSTRING(Word, Index, 1)\n  IF Letter = \"a\"\n    THEN\n      Count ← Count + 1\n  ENDIF\nNEXT Index"
+       "t": "To look at every character, loop from 1 to the length. This counts the letter a:",
+       "code": "Count ← 0\nFOR Index ← 1 TO LENGTH(Word)\n  Letter ← SUBSTRING(Word, Index, 1)\n  IF Letter = \"a\"\n    THEN\n      Count ← Count + 1\n  ENDIF\nNEXT Index"
       },
       {
        "t": "A library routine is ready-made, tested code that a program can call. You need MOD, DIV, ROUND and RANDOM."
@@ -3043,7 +3043,7 @@
        "t": "Use brackets to group the parts of the rule that belong together."
       },
       {
-       "t": "Example: the alarm X sounds if the system is on (S = 1) and the door is open (D = 1) or a window is open (W = 1)."
+       "t": "Example: the alarm X sounds if the system is on (S = 1) and at least one of these is open: the door (D = 1) or a window (W = 1)."
       },
       {
        "f": "X = S AND (D OR W)",

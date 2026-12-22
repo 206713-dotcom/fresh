@@ -1371,7 +1371,7 @@
        "t": "Average speed for a journey is total distance ÷ total time, including any stops."
       },
       {
-       "t": "A conversion graph is a straight line; read from one axis to the line, then to the other axis. For values off the graph, scale up."
+       "t": "A conversion graph is a straight line; read from one axis to the line, then to the other axis. For values off the graph, scale up only if the line passes through (0, 0)."
       },
       {
        "t": "On a speed–time graph the gradient is the acceleration, a negative gradient is a deceleration and a horizontal line is constant speed.",
@@ -1967,7 +1967,7 @@
       "segment",
       "vertices"
      ],
-     "watch": "A sector is a slice from the centre; a segment is cut off by a chord. A segment does not reach the centre unless the chord is a diameter.",
+     "watch": "A sector is a slice from the centre; a segment is cut off by a chord. A quarter of a circle is a sector, not a segment.",
      "links": [
       [
        "Geometrical terms, constructions and scale drawings",
@@ -2897,16 +2897,15 @@
        "t": "Reflections, rotations and translations give congruent images; an enlargement gives a similar image."
       },
       {
+       "f": "scale factor = [[image length|object length]]",
+       "t": "To find the centre of enlargement, draw lines through each point and its image and extend them until they meet."
+      },
+      {
        "t": "A negative scale factor puts the image on the other side of the centre, upside down. With −2, each distance is doubled.",
        "ext": true
       },
       {
        "t": "Reflection in y = x takes (a, b) to (b, a); reflection in y = −x takes (a, b) to (−b, −a).",
-       "ext": true
-      },
-      {
-       "f": "scale factor = [[image length|object length]]",
-       "t": "To find the centre of enlargement, draw lines through each point and its image and extend them until they meet.",
        "ext": true
       },
       {
@@ -3474,7 +3473,7 @@
        "t": "To estimate a value, read from one axis to the line of best fit, then to the other axis."
       },
       {
-       "t": "An estimate inside the range of the data is reliable; one far outside it (extrapolation) is not."
+       "t": "An estimate inside the range of the data is reliable if the correlation is strong; one far outside the range (extrapolation) is not."
       },
       {
        "t": "Correlation does not prove that one thing causes the other."

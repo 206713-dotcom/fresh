@@ -1,5 +1,5 @@
 {
-  "syllabus": "Cambridge IGCSE 0654 (2025–2027)",
+  "syllabus": "Cambridge IGCSE 0654, 2025 to 2027",
   "ext": "Supplement",
   "topics": [
     { "id": "B1", "n": "B1", "name": "Characteristics of living organisms", "group": "Biology", "subs": [
@@ -673,10 +673,10 @@
           {"t":"Liquid: particles are close together in an irregular arrangement and move around each other."},
           {"t":"Gas: particles are far apart in a random arrangement and move quickly in all directions."},
           {"t":"Melting is solid to liquid, freezing is liquid to solid, boiling and evaporating are liquid to gas, and condensing is gas to liquid."},
-          {"t":"Raising the temperature of a gas increases its volume. Raising the pressure decreases its volume."},
+          {"t":"Raising the temperature of a gas at constant pressure increases its volume. Raising the pressure at constant temperature decreases its volume."},
           {"t":"On a heating curve, temperature stays constant during a change of state, because the energy is used to overcome forces of attraction between particles.","ext":true},
           {"t":"A hotter gas has particles with more kinetic energy that hit the walls harder and more often, so at constant pressure the gas expands.","ext":true},
-          {"t":"Higher pressure pushes gas particles closer together, so the volume decreases.","ext":true}
+          {"t":"At constant temperature, higher pressure pushes gas particles closer together, so the volume decreases.","ext":true}
         ],
         "terms": ["regular arrangement","vibrate","irregular arrangement","far apart","forces of attraction","kinetic energy"],
         "watch": "Particles do not get bigger when heated. They move faster and further apart. Particles in a solid still vibrate, so never say they do not move.",
@@ -759,6 +759,7 @@
           {"t":"In dot-and-cross diagrams include lone pairs: 2 on O in H_{2}O, 1 on N in NH_{3}, 3 on Cl in HCl."},
           {"t":"Simple molecular compounds have low melting and boiling points and are poor conductors of electricity."},
           {"t":"O_{2} and CO_{2} (O=C=O) have double bonds, C_{2}H_{4} has a C=C double bond, and N_{2} has a triple bond (three shared pairs).","ext":true},
+          {"t":"Methanol, CH_{3}OH, has five single bonds: three C–H, one C–O and one O–H. The O atom also has two lone pairs.","ext":true},
           {"t":"Melting and boiling points are low because only weak intermolecular forces need to be overcome, not the strong covalent bonds.","ext":true},
           {"t":"They do not conduct electricity because they have no ions or delocalised electrons that are free to move.","ext":true}
         ],
@@ -843,7 +844,7 @@
           {"t":"Molten lead(II) bromide with inert electrodes: silvery molten lead at the cathode, red-brown bromine vapour at the anode."},
           {"t":"Concentrated aqueous sodium chloride: bubbles of hydrogen at the cathode, bubbles of pale yellow-green chlorine at the anode."},
           {"t":"Dilute sulfuric acid: hydrogen at the cathode, oxygen at the anode. Both are colourless gases seen as bubbles."},
-          {"t":"Electrons flow in the external circuit. In the electrolyte, positive ions move to the cathode and negative ions move to the anode.","ext":true},
+          {"t":"Electrons flow in the external circuit. In the electrolyte, positive ions move to the cathode and gain electrons; negative ions move to the anode and lose electrons.","ext":true},
           {"t":"Metals or hydrogen form at the cathode; non-metals other than hydrogen form at the anode. A molten binary compound gives its metal and its non-metal.","ext":true},
           {"t":"Aqueous copper(II) sulfate, carbon electrodes: pink-brown copper at the cathode, bubbles of oxygen at the anode, and the blue colour fades.","ext":true},
           {"t":"Aqueous copper(II) sulfate, copper electrodes: the cathode gains copper, the anode loses copper, and the blue colour stays the same.","ext":true},
@@ -1236,7 +1237,7 @@
           {"t":"Polymers are large molecules built up from many smaller molecules called monomers."},
           {"t":"Poly(ethene) is made from ethene monomers by addition polymerisation."},
           {"t":"In addition polymerisation the C=C double bonds open and the monomers join in a long chain. The polymer is the only product."},
-          {"f":"n CH_{2}=CH_{2} → –[CH_{2}–CH_{2}]–_{n}","t":"The repeat unit of an addition polymer has two carbons in the main chain, single bonds only, and a bond out of each end.","ext":true},
+          {"f":"n CH_{2}=CH_{2} → –[CH_{2}–CH_{2}]_{n}–","t":"The repeat unit of an addition polymer has two carbons in the main chain, single bonds only, and a bond out of each end.","ext":true},
           {"t":"To find the monomer, take the two main-chain carbons of the repeat unit with their side groups and put back the C=C.","ext":true},
           {"t":"In condensation polymerisation, monomers with two reactive groups join and a small molecule, usually water, is also made each time.","ext":true},
           {"t":"Nylon is a polyamide, made by condensation polymerisation of a dicarboxylic acid and a diamine.","ext":true},
@@ -1526,7 +1527,7 @@
         "points": [
           {"t":"Most solids, liquids and gases expand when they are heated at constant pressure, and contract when cooled."},
           {"t":"For the same rise in temperature, gases expand the most, then liquids, and solids the least."},
-          {"t":"Expansion happens because the particles move or vibrate more and take up more space."},
+          {"t":"Expansion happens because the particles move or vibrate more, so they are further apart on average."},
           {"t":"Uses: a liquid expands up the tube of a thermometer, and hot water loosens a metal jar lid.","ext":true},
           {"t":"In a bimetallic strip one metal expands more than the other, so the strip bends. It can switch a thermostat or fire alarm.","ext":true},
           {"t":"Problems: gaps are left in bridges and railway tracks so the metal can expand on hot days without buckling.","ext":true}
