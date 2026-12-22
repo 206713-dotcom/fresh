@@ -311,5 +311,7 @@
   }
   // one frame of one scene, for checking the drawings: BioFilms.frame(canvas, scene, { u: 0.9, dark: true, t: 2 })
   function frame(canvas, scene, o = {}) { const d = Math.min(devicePixelRatio || 1, 2), W = canvas.clientWidth || 640, H = canvas.clientHeight || Math.round(W * 9 / 16); canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); const g = canvas.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); const keep = P; P = o.dark ? THEME.dark : THEME.light; try { paintBg(g, W, H, o.dark ? (o.t || 0) : null); DRAW[scene.kind](g, W, H, scene, o.u == null ? 0.999 : o.u, o.dark ? (o.t || 2) : null); } finally { P = keep; } }
-  window.BioFilms = { mount, still, frame, VOICED, kinds: Object.keys(DRAW), _stopOthers(me) { PLAYERS.forEach(f => { if (f !== me) f(); }); } };
+  // how long a film is, from its script: '3:28'
+  const length = film => { const n = (film.scenes || []).filter(s => DRAW[s.kind]).reduce((a, s) => a + durOf(s), 0); return `${Math.floor(n / 60)}:${String(Math.round(n % 60)).padStart(2, '0')}`; };
+  window.BioFilms = { mount, length, still, frame, VOICED, kinds: Object.keys(DRAW), _stopOthers(me) { PLAYERS.forEach(f => { if (f !== me) f(); }); } };
 })();

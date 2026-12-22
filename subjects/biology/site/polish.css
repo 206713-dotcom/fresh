@@ -293,3 +293,88 @@ html.menu-open, html.zoom-open { overflow: hidden; }
   html section.col.panel ol li a { min-height: 44px; }
   html .seg button { min-width: 44px; min-height: 44px; }
 }
+
+/* ---------- a lesson one part at a time (site/parts.js) ---------- */
+.lpart.notes > h2, .lpart.block > h2 { scroll-margin-top: calc(var(--bar) + 80px); }
+.in-parts .lpart { border-top: 0; margin-top: 0; padding-top: 0; }
+.in-parts .lpart > h2 { margin-top: 0; justify-content: flex-start; align-items: baseline; font-size: 27px; }
+.in-parts .lpart.notes > h2 { padding-top: 16px; }
+.in-parts .lpart.block > h2 i { font-style: normal; font-size: 14px; font-weight: 500; color: var(--hue); }
+.in-parts h2[tabindex="-1"]:focus { outline: none; }
+.in-parts .lect-head { padding-bottom: 16px; margin-bottom: 16px; }
+.in-parts.is-later .lect-head { padding-bottom: 0; margin-bottom: 14px; border-bottom: 0; }
+.in-parts.is-later :is(.lect-tags, .first-look, .lesson-pager) { display: none; }
+.in-parts.is-later .lect-head h1 { font-size: 22px; }
+.watch-h { font: 500 19px/1.3 var(--display); color: var(--ink); margin: 14px 0 0; }
+.part-resume { margin: 0 0 12px; font: 400 15px/1.5 var(--body); color: var(--ink-2); }
+/* the films and the syllabus points: a line each, opened when wanted, so the notes start on the first screen or two */
+.film-rows, .syl-fold { border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+.film-rows h3 { font: 600 11.5px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0; padding: 11px 14px 3px; }
+.film-rows summary, .syl-fold > summary, .tb-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 14px; cursor: pointer; list-style: none; font: 500 15.5px/1.3 var(--display); color: var(--ink); }
+.film-rows summary::-webkit-details-marker, .syl-fold > summary::-webkit-details-marker, .tb-fold > summary::-webkit-details-marker { display: none; }
+.film-rows details + details { border-top: 1px solid var(--line-2); }
+.film-rows summary:hover, .syl-fold > summary:hover, .tb-fold > summary:hover { background: #f6f9ee; }
+.film-rows summary span, .syl-fold > summary span { flex: 1; min-width: 0; }
+.film-rows summary small, .syl-fold > summary small { font: 500 13px var(--display); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.film-rows summary i { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--fresh); color: #fbfde9; } .film-rows summary i svg { width: 15px; height: 15px; }
+.film-rows .film { margin: 4px 10px 12px; }
+.syl-fold > summary::after, .tb-fold > summary::after { content: ""; width: 8px; height: 8px; flex: none; margin: -4px 3px 0 auto; border: solid var(--ink-3); border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
+.syl-fold[open] > summary::after, .tb-fold[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.syl-fold .syl-box { padding: 4px 12px 12px; margin: 0; }
+.tb-fold { border: 1px solid var(--line); border-radius: 14px; background: #fbfcf6; min-width: 0; }
+.tb-fold > summary { border-radius: 14px; }
+.tb-fold .bio-table { margin: 0; padding: 4px 12px 12px; } .tb-fold .bio-table figcaption > b { display: none; }
+/* the question that ends a part, and the way on */
+.part-ask { display: grid; gap: 10px; margin-top: 10px; }
+.notes .part-ask h3 { margin: 0; font: 500 19px/1.3 var(--display); }
+.part-ask .q { margin: 0; } .part-ask .q-top p::before { content: none; }
+.recall { padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: #fff; font: 400 17px/1.5 var(--body); }
+.recall > p { font: 500 17px/1.4 var(--display); margin: 0; } .recall summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font: 500 15px var(--display); cursor: pointer; } .recall details p { margin: 2px 0 4px; }
+.part-end { display: flex; gap: 10px; margin-top: 12px; }
+.part-end .btn, .one-nav .btn { min-height: 48px; height: auto; }
+.part-end .pe-next { margin-left: auto; min-width: 0; max-width: 100%; padding: 6px 16px 6px 18px; white-space: normal; text-align: left; line-height: 1.25; }
+.part-end .pe-next small { font: inherit; opacity: .75; margin-right: 3px; }
+.part-end svg, .one-nav svg { flex: none; }
+.one-nav { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.one-nav p { margin: 0; text-align: center; font: 500 14.5px/1.3 var(--display); color: var(--ink-2); font-variant-numeric: tabular-nums; } .one-nav .btn:disabled { opacity: .35; cursor: default; }
+/* the list of parts: beside the lesson on wide screens, under the bar on phones */
+.rail.toc a[data-part], .pb-list a { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; color: var(--ink-2); line-height: 1.3; }
+.rail.toc a[data-part] b, .pb-list a b { display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid var(--line); border-radius: 50%; background: #fff; font: 600 12.5px var(--display); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rail.toc a.is-done b, .pb-list a.is-done b { background: #e7f1da; border-color: #b9d39a; color: #24603a; } .rail.toc a.is-done span::after { content: none; }
+.rail.toc a.is-on b, .pb-list a.is-on b { background: var(--fresh); border-color: var(--fresh); color: #fbfde9; }
+.pb-list a.is-on { background: #eef4e2; color: var(--ink); font-weight: 500; }
+.rail.toc .chip { margin-top: 8px; justify-self: start; white-space: normal; height: auto; min-height: 34px; text-align: left; }
+.part-bar { display: none; }
+@media (max-width: 980px) {
+  .part-bar { position: sticky; top: calc(var(--bar) + 4px); z-index: 30; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 0 4px; align-items: center; margin: 0 -8px 12px; padding: 4px; border: 1px solid var(--line); border-radius: 16px; background: #fffef8; box-shadow: 0 10px 22px -16px rgba(17, 48, 28, .6); }
+  .pb-a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--ink); } .pb-a:hover { background: #eef4e2; } .pb-a svg { width: 21px; height: 21px; } .pb-a[aria-disabled] { opacity: .25; }
+  .pb-t { display: grid; justify-items: center; gap: 1px; min-width: 0; min-height: 44px; padding: 2px 4px; border: 0; border-radius: 12px; background: none; color: var(--ink); cursor: pointer; }
+  .pb-t small { display: inline-flex; align-items: center; gap: 4px; font: 500 12.5px var(--display); color: var(--ink-3); font-variant-numeric: tabular-nums; } .pb-t small svg { width: 13px; height: 13px; } .pb-t[aria-expanded="true"] small svg { transform: rotate(180deg); }
+  .pb-t b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 15.5px/1.25 var(--display); }
+  .pb-m { grid-column: 1 / -1; height: 3px; margin: 3px 8px 1px; border-radius: 2px; background: var(--line-2); overflow: hidden; } .pb-m i { display: block; height: 100%; background: var(--fresh); }
+  .pb-list { position: absolute; left: -1px; right: -1px; top: calc(100% + 4px); display: grid; gap: 2px; padding: 8px; border: 1px solid var(--line); border-radius: 16px; background: #fffef8; box-shadow: 0 24px 50px -18px rgba(17, 48, 28, .6); max-height: calc(100vh - 220px); max-height: calc(100svh - 220px); overflow: auto; overscroll-behavior: contain; }
+  .pb-list a { min-height: 44px; } .pb-list .chip { margin: 8px 4px 4px; white-space: normal; justify-self: start; }
+}
+@media (max-width: 699px) {
+  .in-parts .lpart > h2 { font-size: 24px; }
+  .lcard-foot { flex-wrap: wrap; }
+}
+.lcard-foot .at-part { color: var(--accent); font-weight: 600; } .resume small { display: block; font: 400 14px var(--display); color: var(--ink-2); margin-top: 2px; }
+@media print { .part-bar, .part-end, .one-nav, .part-ask, .film-rows, .part-resume, .in-parts .rail { display: none !important; } .lpart[hidden], .lpart .quiz > [hidden] { display: grid !important; } }
+
+/* drawn diagrams: Enlarge sits above the drawing, clear of its labels */
+.zoom-btn.is-above { position: static; margin: 0 0 6px auto; display: flex; width: max-content; }
+
+/* tables in the notes with three columns or more: a phone shows each row as a card, as the summary tables do */
+@media (max-width: 600px) {
+  .nt-table table:has(th:nth-child(3)), .nt-table table:has(th:nth-child(3)) :is(tr, tbody th, td) { display: block; }
+  .nt-table table:has(th:nth-child(3)) thead { display: none; }
+  .nt-table table:has(th:nth-child(3)) { min-width: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+  .nt-table table:has(th:nth-child(3)) tbody { display: grid; gap: 10px; }
+  .nt-table table:has(th:nth-child(3)) tr { border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+  .nt-table table:has(th:nth-child(3)) tbody th { padding: 9px 14px; white-space: normal; background: #e7f1da; border: 0; font: 600 15px/1.35 var(--display); color: var(--ink); }
+  .nt-table table:has(th:nth-child(3)) td { padding: 8px 14px; border: 0; border-top: 1px solid var(--line-2); }
+  .nt-table table:has(th:nth-child(3)) td::before { content: attr(data-th); display: block; margin-bottom: 1px; font: 600 12px var(--display); color: var(--ink-3); }
+  .nt-table table:has(th:nth-child(3)) td[data-th=""]::before { content: none; }
+  .nt-table table:not(:has(th:nth-child(3))) { min-width: 0; } .nt-table table:not(:has(th:nth-child(3))) th { white-space: normal; }
+}
