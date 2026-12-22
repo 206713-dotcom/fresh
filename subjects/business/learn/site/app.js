@@ -167,14 +167,14 @@
   }, { passive: true });
 
   /* ---------- start screen ---------- */
-  let tw = null, twTimer = 0, twHold = 0;
+  let tw = null, twTimer = 0, twHold = 0, twSeen = !window.IntersectionObserver;
   function twLabel(id, o) {
     $('#twName').innerHTML = `<b>${esc(o.label)}</b>One big idea from the course, drawn live.`;
     $('#twSay').textContent = o.say;
     $('#twKey').innerHTML = o.key.map(k => `<span><i style="background:${k[1]}"></i>${esc(k[0])}</span>`).join('');
     $$('#twChips button').forEach(b => b.classList.toggle('is-on', b.dataset.v === id));
   }
-  function twCycle() { clearTimeout(twTimer); if (!tw || tw.reduce) return; twTimer = setTimeout(() => { if (startEl.hidden) return; if (Date.now() > twHold) tw.next(); twCycle(); }, 10000); }
+  function twCycle() { clearTimeout(twTimer); if (!tw || tw.reduce) return; twTimer = setTimeout(() => { if (startEl.hidden) return; if (twSeen && Date.now() > twHold) tw.next(); twCycle(); }, 10000); }
   function startShow() {
     startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; homeMore();
     if (!tw) {
@@ -182,8 +182,10 @@
       $('#twChips').innerHTML = Town.ORDER.map(k => `<button type="button" data-v="${k}">${esc(Town.IDEAS[k].label)}</button>`).join('');
       $('#twChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; twHold = Date.now() + 40000; tw.set(b.dataset.v); });
       tw.set('chain', true);
+      /* the scene has its own band under the building: it is drawn only while that band is on screen */
+      if (window.IntersectionObserver) new IntersectionObserver(es => { twSeen = es[es.length - 1].isIntersecting; if (twSeen && !startEl.hidden) tw.start(); else tw.stop(); }, { root: startEl, rootMargin: '80px 0px' }).observe($('#town'));
     }
-    tw.start(); twCycle();
+    if (twSeen) tw.start(); twCycle();
   }
   function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; if (tw) tw.stop(); clearTimeout(twTimer); }
 
@@ -847,6 +849,7 @@
 
   /* ---------- behind every page: drifting coins and boxes ---------- */
   (function air() {
+    if (getComputedStyle($('#air')).display === 'none') return;   /* look.css leaves them out: nothing drifts behind the reading */
     const c = $('#air'), g = c.getContext('2d'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, M = []; let W = 0, H = 0, last = 0;
     function size() { const d = Math.min(window.devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; c.width = Math.round(W * d); c.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); }
     size(); for (let i = 0; i < 24; i++) M.push({ x: Math.random() * W, y: Math.random() * H, vy: 6 + Math.random() * 10, r: 3 + Math.random() * 4, a: Math.random() * 6.28, box: i % 3 === 0 });
@@ -869,7 +872,7 @@
     }
     build({ lessons, sheets, rev, cmp, glossary, syl });
     SEARCH = LESSONS.flatMap(L => [{ L, t: L.title, k: 0 }, ...L.raw.concepts.map(c => ({ L, t: c.lead + ': ' + plain(c.text).slice(0, 90) + '…', k: 1 })), ...L.cards.map(g => ({ L, t: g.term, k: 2 }))]).map(x => ({ ...x, hay: (x.t + ' ' + x.L.num + ' ' + x.L.sec.short).toLowerCase() }));
-    $('#stagePick').innerHTML = SECS.map(T => `<a href="#${T.hash}" style="${hue(T)}"><b>Section ${T.n}</b><i>${esc(T.short)}</i></a>`).join('');
+    $('#stagePick').innerHTML = SECS.map(T => `<a href="#${T.hash}" style="${hue(T)}"><b aria-label="Section ${T.n}">${T.n}</b><i>${esc(T.short)}</i></a>`).join('');
     $('#tabs').innerHTML = SECS.map(T => `<a href="#${T.hash}" style="${hue(T)}" title="${esc(T.title)}">${T.n}</a>`).join('');
     /* B3: the hero's case counts come from the bank indexes, not from the copy. */
     Promise.all([getJSON('paper1-index.json').catch(() => null), getJSON('paper2-index.json').catch(() => null)]).then(([i1, i2]) => {
