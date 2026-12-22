@@ -15,6 +15,7 @@
       .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => SUB[c])
       .normalize('NFKC').replace(/\u2044/g, '/').replace(/[−–—]/g, '-').replace(/[×⋅·]/g, '*')
       .replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/(\d*\.?\d*)\s*(?:π|\bpi)\s*(?:\/\s*(\d+)\s*)?rad(?:ians?)?\b(?!\s*(?:\/|s\b))/g, (m, a, b) => (180 * (+a || 1)) / (+b || 1) + '°')      // π/2 rad is 90°
       .replace(/(?<=\d\s*(?:[a-zA-ZµμΩ]+(?:\^?-?\d)?\s+)*(?:[kc]?ms|k?m|cm|mm|s|kg|g|K|A|C|mol))-([1-4])(?![\d.\w])/g, '^-$1')       // typed without a raised minus: 12 m s-1
       .replace(/(?<=\d\s*(?:[kM]?g\s+)?[kc]?m)s\^\s*(-[1-4])(?![\d.\w])/g, ' s^$1')                                      // 12 ms^-1 is metres per second
       .replace(/\^\s*\{([^{}]*)\}/g, '^($1)')                                                   // 10^{14} is 10^(14)
@@ -211,6 +212,7 @@
       n.work = !model && !n.given && (/(?:[\p{L}\p{N})\]]\s*[+*/÷^]|\d\s*-)\s*$/u.test(before) || /^\s*(?:[+*/÷^=]|-\s*\d|→|=>|->)/.test(after) || /^[\s,]*(?:so|therefore|hence|thus|giving|which gives)\b/i.test(after));
     });
     /* what a written-out calculation comes to: "1.5 × 0.20 = 0.30 N m" */
+    if (model) N.forEach((n) => { n.aside = /\d[^;\n()]*\([^()]*$/.test(T.slice(0, n.at).replace(/\^\((-?\d+)\)/g, '^$1')); });
     if (!model) N.forEach((n) => { n.calc = /\d[^\n;,=]*[+*\/÷^-][^\n;,=]*=\s*$/.test(T.slice(0, n.at)); });
     const C = N.filter((n) => !n.given && !n.work);
     C.work = N.filter((n) => n.work);
@@ -244,7 +246,9 @@
   const sameQ = (a, b) => (a.u && b.u ? sameDim(a.u, b.u) && close(a.v * a.u.f, b.v * b.u.f) : !a.u && !b.u && close(a.v, b.v));
   function numberCheck(p, ans) {
     const given = nums(p.q || ''), E = [];
+    const also = [];                                 // "252 s (4.2 minutes)": a value in brackets after another is a remark, not a second part to answer
     readParts(p.a || '', given, null).forEach((e) => {
+      if (e.aside) { also.push(e); return; }
       const twin = E.find((x) => sameQ(e, x));       // the same quantity twice (3.97 × 10⁻¹⁹ J = 2.48 eV) is one part
       if (twin) { twin.lab = new Set([...twin.lab, ...e.lab]); return; }
       E.push(e);
@@ -306,6 +310,7 @@
       if (s.part != null) return;
       if (s.again != null) { if (!right(sameVal(s, E[s.again]))) extra.push(s); return; }
       if (parts.some((x) => right(x.r) && right(sameVal(s, x.e)))) return;      // the same value again, perhaps in another unit
+      if (also.some((e) => right(sameVal(s, e)))) return;
       if (s.calc && parts.some((x) => right(x.r) && x.s.at > s.at)) return;      // a step on the way to a right answer
       if (!s.lab.size) extra.push(s);
     });
