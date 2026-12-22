@@ -127,8 +127,8 @@
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     const unit = Math.max(1, Math.min(1.5, W / 1500));
     // the loose ones keep out of the words: beside the picture, or down the edges
-    const wide = W > 900, x0 = !box ? 0 : wide ? .5 : 0;
-    for (const [x, y, s, k, l] of strays) { const r = s * unit; if (box && (!wide ? Math.abs(y * H * .86 - box.y) > box.s * 1.3 : live && y * H * .86 > box.y + box.s * 1.2)) continue; g.globalAlpha = .14 + .02 * s; g.drawImage(sprites[k * 5 + (r > 6 ? l : 4)], (x0 + x * (1 - x0)) * W - r, y * H * .86 - r, r * 2, r * 2); }
+    const wide = W > 900, x0 = !box ? 0 : wide ? (live ? .5 : .64) : 0;
+    for (const [x, y, s, k, l] of strays) { const r = s * unit; if (box && (!wide ? Math.abs(y * H * .86 - box.y) > box.s * 1.3 || (!live && x < .62) : live && y * H * .86 > box.y + box.s * 1.2)) continue; g.globalAlpha = .14 + .02 * s; g.drawImage(sprites[k * 5 + (r > 6 ? l : 4)], (x0 + x * (1 - x0)) * W - r, y * H * .86 - r, r * 2, r * 2); }
     if (box && to) {
       const e = ease(mix), cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), base = Math.max(2.4, box.s * .031), pts = [];
       for (let i = 0; i < N; i++) {
