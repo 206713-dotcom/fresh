@@ -27,6 +27,7 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - Ask Pauling (AI tutor) and Research are removed from this copy.
 - Covers KS3, IGCSE, AS and A Level. KS3 must stay (a teacher asked for it).
 - Questions sit mostly at upper IGCSE Extended level, with some easier ones mixed in. Keep the hard ones.
+- Exam questions (structured, Paper 4 style, original) are in data/exam-igcse.txt (format at its top), shown first on each IGCSE topic's Practice sets page at `#practice-sets/<topic>/e<n>` (js/exam-questions.js). Best marks are saved by position in `qps.done`, so add new ones at the end of a topic and never reorder. Run `node --test tests/chemistry-exam-questions.test.mjs` after changing them.
 - Homework: no database, fully anonymous (no names or registration numbers). Teacher sends a link, students screenshot their own report. Students never see right/wrong. Questions appear in random order per student. Teachers section is locked with a shared teacher password. "Homework history" lists set homework with due date, assigned date and questions.
 - Chem Lab Bench opens inside the site (not a claude.ai link) from a slightly smaller card under the Lectures/Olympiad buttons.
 

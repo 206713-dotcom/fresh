@@ -1365,6 +1365,8 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line-2); 
 @media (max-width: 1099px) { .qpt-tab { top: 50%; bottom: auto; transform: translate(110%, -50%); grid-auto-flow: row; padding: 8px 6px; } .qpt-tab.is-in { transform: translate(0, -50%); } .qpt-lbl { writing-mode: vertical-rl; transform: rotate(180deg); } html.qpt-sheet .qpt-tab { top: auto; bottom: calc(60vh + 12px); transform: none; } }
 @media (max-width: 620px) { .qpt-tab .qpt-lbl { display: none; } .qpt-tab { padding: 6px 5px; border-radius: 12px 0 0 12px; } }
 /* the homework report is screenshotted: floating buttons (Freshly, tutor, points, Periodic Table) step aside while it is on screen */
+/* Finished: the count stops floating, so it never covers the results a student screenshots. */
+html.hw-report-on .hw-stick { position: static; }
 html.hw-report-on #freshly-root, html.hw-report-on .lt2-fab, html.hw-report-on .gisp-floating, html.hw-report-on .qpt-tab { display: none !important; }
 
 
