@@ -1,115 +1,124 @@
 /* Fresh SAT, the living picture: answer bubbles.
-   Fifteen hundred A B C D bubbles hang in the sky and gather into one shape for each domain of the test
+   A B C D bubbles hang in the sky and gather into one shape for each domain of the test
    (a book, a word, two links, a semicolon, crossing lines, a parabola, a dot plot, a cone), and into signs for the other pages.
    Gold bubbles are the filled-in answers. The first page's shape can be turned by dragging; it also sways by itself for a while
    and then rests. Everywhere else it is drawn once and left still. One canvas (#sky), no libraries. window.SATSky. */
 (() => {
   'use strict';
-  const TAU = Math.PI * 2, N = 1500, STRAY = 70;
+  const TAU = Math.PI * 2, N = 760, STRAY = 70;
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   // the same numbers every time, so a shape never looks different on the next visit
   const seeded = s => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 
-  /* ---------- shapes: n points [x, y, z, gold] in about -1..1, y down ---------- */
-  const fill = (n, f) => { const r = seeded(7), out = []; for (let i = 0; i < n; i++) out.push(f(r, i)); return out; };
-  // points inside a drawing (100 x 100 box); gold where it was painted red
-  function glyph(paint, depth = .16) {
-    return n => {
-      const c = document.createElement('canvas'), W = 140; c.width = c.height = W;
+  /* ---------- shapes: bubbles [x, y, z, gold, size, back, letter] in about -1..1, y down. They are set out evenly, like an answer
+     sheet, and never on top of each other, so the shape reads at once at any size. ---------- */
+  // a drawing in a 100 x 100 box (x from x0 to x1), gold where it is painted red: bubbles follow its outline, then fill it in rings
+  function glyph(paint, { gap = 3.3, thick = .13, x0 = 0, x1 = 100 } = {}) {
+    return () => {
+      const c = document.createElement('canvas'), k = 1.8, W = Math.round((x1 - x0) * k), H = 100 * k; c.width = W; c.height = H;
       const g = c.getContext('2d', { willReadFrequently: true });
-      g.scale(W / 100, W / 100); g.fillStyle = g.strokeStyle = '#00f'; g.lineCap = g.lineJoin = 'round'; paint(g);
-      const d = g.getImageData(0, 0, W, W).data, r = seeded(11), on = [];
-      for (let i = 0; i < W * W; i++) if (d[i * 4 + 3] > 120) on.push(i);
-      // spread evenly: keep the best of a few tries
-      const out = [], cell = new Map(), key = (x, y) => (x / 5 | 0) + ',' + (y / 5 | 0);
-      for (let k = 0; k < n; k++) {
-        let best = null, low = 1e9;
-        for (let t = 0; t < 5; t++) { const i = on[r() * on.length | 0], q = cell.get(key(i % W, i / W | 0)) || 0; if (q < low) { low = q; best = i; } }
-        const x = best % W, y = best / W | 0; cell.set(key(x, y), low + 1);
-        out.push([(x + r()) / W * 2.2 - 1.1, (y + r()) / W * 2.2 - 1.1, (r() - .5) * 2 * depth, d[best * 4] > 120 ? 1 : 0]);
+      g.scale(k, k); g.translate(-x0, 0); g.fillStyle = g.strokeStyle = '#00f'; g.lineCap = g.lineJoin = 'round'; paint(g);
+      const d = g.getImageData(0, 0, W, H).data, on = new Uint8Array(W * H), step = gap * k, out = [];
+      for (let i = 0; i < W * H; i++) if (d[i * 4 + 3] > 127) on[i] = d[i * 4] > 120 ? 2 : 1;
+      for (const ink of [1, 2]) {
+        const edge = [], inside = [], is = (x, y) => x >= 0 && y >= 0 && x < W && y < H && on[y * W + x] === ink;
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (is(x, y)) { inside.push([x, y, 0]); if (!is(x - 1, y) || !is(x + 1, y) || !is(x, y - 1) || !is(x, y + 1)) edge.push([x, y]); }
+        for (const p of inside) { let m = 1e9; for (const e of edge) { const a = p[0] - e[0], b = p[1] - e[1], q = a * a + b * b; if (q < m) m = q; } p[2] = Math.sqrt(m); }
+        // ring by ring from the outline in: walk along each ring, a bubble at every step
+        for (let deep = step * .42, ring = 0; ring < 12; ring++, deep += step * .88) {
+          let band = inside.filter(p => p[2] >= deep - .75 && (p[2] < deep + .75 || ring > 0 && p[2] < deep + step * .25)), last = null;
+          const clear = q => band = band.filter(p => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 >= (step * .93) ** 2);
+          for (const q of out) if (q[3] === ink - 1) clear(q);
+          while (band.length) {
+            let best = band[0], m = 1e9;
+            if (last) for (const p of band) { const q = (p[0] - last[0]) ** 2 + (p[1] - last[1]) ** 2 + Math.abs(p[2] - deep); if (q < m) { m = q; best = p; } }
+            out.push([best[0], best[1], 0, ink - 1]); clear(best); last = best;
+          }
+        }
       }
-      return out;
+      const at = (p, z, back) => [(p[0] / k + x0 - 50) * .022, (p[1] / k - 50) * .022, z, p[3], gap * .0104, back];
+      return [...out.map(p => at(p, -thick, 1)), ...out.map(p => at(p, thick, 0))];
     };
   }
   const text = (s, size, x = 50, y = 52) => g => { g.font = `600 ${size}px "Source Serif 4", Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); };
   const line = (g, w, pts, red) => { g.lineWidth = w; g.strokeStyle = red ? '#f00' : '#00f'; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); };
+  const range = (n, f) => Array.from({ length: n }, (_, i) => f(i, n > 1 ? i / (n - 1) : 0));
+  // n bubbles round a ring
+  const ring = (n, f, off = 0) => range(n, i => { const a = (i + off) / n * TAU; return f(Math.cos(a), Math.sin(a), i); });
+
+  // the page of the open book: how high it stands at u, from the fold (0) to the edge (1)
+  const page = u => .3 * Math.sin(Math.PI * Math.pow(u, .5)) - .06, leaf = (side, u, v, up = 0) => [side * (.03 + u * 1.12), (v - .5) * 1.62, page(u) + up];
 
   const SHAPES = {
-    // an open book, two lines of it marked
-    info: n => fill(n, (r, i) => {
-      const side = i % 2 ? 1 : -1, u = r(), v = r(), row = Math.floor(v * 9), text = i % 5;
-      const lift = u => .34 * Math.sin(Math.min(1, u * 1.15) * Math.PI) * .8 - .1 * u;
-      if (!text) { // the edge of the page
-        const e = r(), k = r() * 3 | 0, uu = k ? e : 1, vv = k === 1 ? 0 : k === 2 ? 1 : e;
-        return [side * uu * 1.12, (vv - .5) * 1.5 + .04, -lift(uu) + .12, 0];
-      }
-      const uu = .1 + u * .8, vv = (row + .5) / 9;
-      return [side * uu * 1.12, (vv - .5) * 1.38 + .04 + (r() - .5) * .03, -lift(uu) + .12, side < 0 && (row === 3 || row === 4) ? 1 : 0];
-    }),
-    craft: glyph(g => { g.fillStyle = '#00f'; text('A', 74, 34, 50)(g); g.fillStyle = '#f00'; text('a', 74, 77, 50)(g); }),
+    // an open answer book, two lines of it marked
+    info: () => [-1, 1].flatMap(side => range(8, row => range(8, col => {
+      const u = .1 + col * .103 + (col > 3 ? .07 : 0), [x, y, z] = leaf(side, u, (row + .95) / 8.9, .02);
+      return [x, y, z, side < 0 && (row === 2 || row === 3) ? 1 : 0, .049, 0, side < 0 ? 3 - col % 4 : col % 4];
+    })).flat()),
+    craft: glyph(g => { line(g, 8.5, [[-1, 88], [26, 14], [53, 88]]); line(g, 8.5, [[11, 64], [41, 64]]); g.strokeStyle = '#f00'; g.lineWidth = 8.5; g.beginPath(); g.ellipse(82, 66, 19, 22, 0, 0, TAU); g.stroke(); line(g, 8.5, [[101, 43], [101, 88]], true); }, { x0: -10, x1: 110, gap: 4 }),
     // two links of a chain
-    expr: n => fill(n, (r, i) => {
-      const gold = i % 2, a = r() * TAU, b = r() * TAU, t = .115;
-      const x = Math.cos(a) * (.56 + t * Math.cos(b)), y = Math.sin(a) * (.56 + t * Math.cos(b)) * .82, z = t * Math.sin(b);
-      return gold ? [x + .4, y, z, 1] : [x - .4, z, y, 0];
-    }),
-    sec: glyph(g => { g.fillStyle = '#f00'; g.beginPath(); g.arc(50, 25, 14, 0, TAU); g.fill(); g.fillStyle = '#00f'; g.beginPath(); g.arc(50, 63, 14, 0, TAU); g.fill(); g.beginPath(); g.moveTo(63, 58); g.bezierCurveTo(68, 78, 56, 91, 37, 97); g.lineTo(34, 90); g.bezierCurveTo(47, 85, 53, 78, 51, 68); g.fill(); }, .2),
+    expr: () => [0, 1].flatMap(gold => range(28, i => ring(7, (c, s) => {
+      const a = i / 28 * TAU, t = .115, x = Math.cos(a) * (.6 + t * c), y = Math.sin(a) * (.6 + t * c), z = t * s, k = gold ? .35 : 1.25;
+      return [x + (gold ? .42 : -.42), y * Math.cos(k) - z * Math.sin(k), (y * Math.sin(k) + z * Math.cos(k)), gold, .055];
+    }, i % 2 / 2)).flat()),
+    sec: glyph(g => { g.fillStyle = '#f00'; g.beginPath(); g.arc(50, 24, 15, 0, TAU); g.fill(); g.fillStyle = '#00f'; g.beginPath(); g.arc(50, 63, 15, 0, TAU); g.fill(); g.beginPath(); g.moveTo(64, 58); g.bezierCurveTo(70, 80, 57, 93, 37, 99); g.lineTo(33, 91); g.bezierCurveTo(47, 86, 53, 79, 51, 68); g.fill(); }, { gap: 3.8, thick: .16 }),
     // two lines that meet, on their axes
-    alg: n => fill(n, (r, i) => {
-      const k = i % 10, t = r() * 2 - 1, a = r() * TAU, w = .055 * Math.sqrt(r()), p = w * Math.cos(a), q = w * Math.sin(a);
-      if (k < 1) return [t * 1.1, .42, q * .4, 0]; if (k < 2) return [-.5, t, q * .4, 0];
-      if (i % 40 > 37) { const s = r() * TAU; return [.2 + .1 * Math.cos(s), -.105 + .1 * Math.sin(s), .1 * (r() - .5), 1]; }
-      return k < 6 ? [t * 1.05, -t * .78 + .05 + p, q, 0] : [t * 1.05, t * .52 - .21 + p, q, 1];
-    }),
-    // a paraboloid with one parabola of it marked
-    adv: n => fill(n, (r, i) => {
-      if (i % 4 === 0) { const x = r() * 2 - 1; return [x, .85 - 1.7 * x * x, 0, 1]; }
-      const ring = i % 3 === 0, q = ring ? (1 + (r() * 5 | 0)) / 5 : Math.sqrt(r()), a = r() * TAU;
-      return [q * Math.cos(a), .85 - 1.7 * q * q, q * Math.sin(a), 0];
-    }),
-    // a dot plot: one bubble for each result, heaped into a bell
-    psda: n => {
-      const cols = 15, out = [], r = seeded(5), h = Array.from({ length: cols }, (_, i) => Math.exp(-Math.pow((i - 7) / 3.1, 2) / 2)), sum = h.reduce((a, b) => a + b, 0), layers = 4;
-      const per = n / layers / sum;
-      for (let i = 0; i < cols; i++) { const m = Math.max(1, Math.round(h[i] * per)); for (let k = 0; k < m; k++) for (let z = 0; z < layers; z++) out.push([(i - 7) * .15, .86 - k * (1.72 / per) * 1, (z - 1.5) * .15, i === 7 ? 1 : 0]); }
-      while (out.length < n) { const p = out[r() * out.length | 0]; out.push(p.slice()); }
-      return out.slice(0, n);
+    alg: () => {
+      const cross = .26 / 1.3, up = x => .05 - x * .78, down = x => -.21 + x * .52;
+      return [...range(27, (i, t) => [t * 2.3 - 1.15, .42, 0, 0, .026]), ...range(26, (i, t) => [-.5, t * 2.1 - 1.05, 0, 0, .026]),
+        ...range(23, (i, t) => { const x = t * 2.2 - 1.1; return Math.abs(x - cross) < .09 ? null : [x, up(x), .05, 0, .056]; }), ...range(21, (i, t) => { const x = t * 2.2 - 1.1; return Math.abs(x - cross) < .1 ? null : [x, down(x), .05, 1, .056]; }),
+        [cross, up(cross), .1, 1, .1]].filter(Boolean);
     },
+    // a paraboloid with one parabola of it marked
+    adv: () => [...range(9, r => { const q = (r + 1) / 9, n = Math.max(6, Math.round(q * 40)); return ring(n, (c, s) => Math.abs(s) < .1 ? null : [q * c * .92, .8 - 1.45 * q * q, q * s * .92, 0, .045], .5); }).flat().filter(Boolean),
+      ...range(37, (i, t) => { const x = Math.sign(t - .5) * Math.pow(Math.abs(t * 2 - 1), .72); return [x * .95, .8 - 1.5 * x * x, 0, 1, .056]; })],
+    // a dot plot: one bubble for each result, heaped into a bell
+    psda: () => [1, 2, 4, 6, 9, 11, 12, 11, 9, 6, 4, 2, 1].flatMap((h, i) => range(h, k => [(i - 6) * .17, .8 - k * .143, .08, i === 6 ? 1 : 0, .062])).concat(range(41, (i, t) => [t * 2.3 - 1.15, .92, .08, 0, .02])),
     // a cone, its height and radius marked
-    geo: n => fill(n, (r, i) => {
-      const k = i % 10, u = r();
-      if (k === 0) return [0, .8 - 1.6 * u, 0, 1]; if (k === 1) return [u * .85, .8, 0, 1]; if (k === 2) return [.85 * u, -.8 + 1.6 * u, 0, 1];
-      const a = r() * TAU, q = k < 5 ? 1 : Math.sqrt(r());
-      return k < 4 ? [.85 * Math.cos(a), .8, .85 * Math.sin(a), 0] : [.85 * q * Math.cos(a), -.8 + 1.6 * q, .85 * q * Math.sin(a), 0];
-    }),
-    top: glyph(g => { g.fillStyle = '#00f'; text('16', 58, 27, 50)(g); g.fillStyle = '#f00'; text('00', 58, 74, 50)(g); }, .1),
-    tick: glyph(g => line(g, 17, [[16, 54], [40, 78], [86, 24]], true), .14),
-    clock: glyph(g => { g.lineWidth = 9; g.beginPath(); g.arc(50, 50, 40, 0, TAU); g.stroke(); line(g, 8, [[50, 52], [50, 26]], true); line(g, 8, [[50, 52], [68, 60]], true); }, .1),
-    play: glyph(g => { g.lineWidth = 7; g.beginPath(); g.arc(50, 50, 42, 0, TAU); g.stroke(); g.fillStyle = '#f00'; g.beginPath(); g.moveTo(40, 30); g.lineTo(72, 50); g.lineTo(40, 70); g.fill(); }, .1),
-    steps: glyph(g => { [[8, 26], [30, 44], [52, 62]].forEach(([x, h]) => g.fillRect(x, 92 - h, 17, h)); g.fillStyle = '#f00'; g.fillRect(74, 10, 17, 82); }, .12),
-    flag: glyph(g => { line(g, 6, [[26, 94], [26, 8]]); g.fillStyle = '#f00'; g.beginPath(); g.moveTo(31, 11); g.lineTo(88, 31); g.lineTo(31, 52); g.fill(); }, .12),
-    glass: glyph(g => { line(g, 7, [[22, 9], [78, 9]]); line(g, 7, [[22, 91], [78, 91]]); g.lineWidth = 5; [[28, 72], [72, 28]].forEach(([a, b]) => { g.beginPath(); g.moveTo(a, 13); g.bezierCurveTo(a, 40, b, 60, b, 87); g.stroke(); }); g.fillStyle = '#f00'; g.beginPath(); g.moveTo(33, 85); g.quadraticCurveTo(50, 56, 67, 85); g.fill(); g.fillRect(48.5, 46, 3, 24); g.beginPath(); g.moveTo(37, 30); g.lineTo(63, 30); g.lineTo(50, 46); g.fill(); }, .12)
+    geo: () => [...ring(44, (c, s) => [.86 * c, .8, .86 * s, 0, .042]), ...ring(14, (c, s) => range(13, (i, t) => { const q = .17 + t * .75; return [.86 * q * c, -.8 + 1.6 * q, .86 * q * s, 0, .036]; })).flat(),
+      ...range(17, (i, t) => [0, .8 - 1.52 * t, 0, 1, .05]), ...range(8, (i, t) => [.1 + t * .68, .8, 0, 1, .05]), [0, -.84, 0, 1, .07]],
+    top: glyph(g => { g.fillStyle = '#00f'; text('16', 74, 12, 52)(g); g.fillStyle = '#f00'; text('00', 74, 90, 52)(g); }, { x0: -32, x1: 134, gap: 3.4 }),
+    tick: glyph(g => line(g, 18, [[14, 54], [40, 80], [88, 22]], true), { gap: 4.2, thick: .16 }),
+    clock: glyph(g => { g.lineWidth = 11; g.beginPath(); g.arc(50, 50, 42, 0, TAU); g.stroke(); line(g, 8.4, [[50, 52], [50, 24]], true); line(g, 8.4, [[50, 52], [68, 61]], true); }, { gap: 3.7 }),
+    play: glyph(g => { g.lineWidth = 8; g.beginPath(); g.arc(50, 50, 43, 0, TAU); g.stroke(); g.fillStyle = '#f00'; g.beginPath(); g.moveTo(39, 27); g.lineTo(76, 50); g.lineTo(39, 73); g.fill(); }, { gap: 3.7 }),
+    steps: glyph(g => { [[4, 24], [28, 44], [52, 64]].forEach(([x, h]) => g.fillRect(x, 94 - h, 20, h)); g.fillStyle = '#f00'; g.fillRect(76, 10, 20, 84); }, { gap: 4.3, thick: .16 }),
+    flag: glyph(g => { line(g, 7.5, [[24, 95], [24, 7]]); g.fillStyle = '#f00'; g.beginPath(); g.moveTo(30, 9); g.lineTo(92, 32); g.lineTo(30, 56); g.fill(); }, { gap: 3.8 }),
+    glass: glyph(g => { line(g, 8, [[20, 7], [80, 7]]); line(g, 8, [[20, 93], [80, 93]]); g.lineWidth = 4; [[27, 73], [73, 27]].forEach(([a, b]) => { g.beginPath(); g.moveTo(a, 13); g.bezierCurveTo(a, 42, b, 58, b, 87); g.stroke(); }); g.fillStyle = '#f00'; g.beginPath(); g.moveTo(33, 86); g.quadraticCurveTo(50, 58, 67, 86); g.fill(); g.fillRect(48, 46, 4, 24); g.beginPath(); g.moveTo(36, 27); g.lineTo(64, 27); g.lineTo(50, 48); g.fill(); }, { gap: 3.6 })
   };
-  const made = {}, shape = k => made[k] || (made[k] = (SHAPES[k] || SHAPES.top)(N));
+  // every shape has N places; those it does not need have no size and wait where another bubble is
+  const made = {}, shape = k => {
+    if (made[k]) return made[k];
+    const p = (SHAPES[k] || SHAPES.top)(), r = seeded(3), out = p.slice(0, N); while (out.length < N) { const q = p[r() * p.length | 0]; out.push([q[0], q[1], q[2], q[3], 0, 0]); }
+    return made[k] = out;
+  };
+
+  // drawn under the bubbles: the pages of the book, so it reads as one
+  const curve = (side, v, up = 0) => range(15, (i, t) => leaf(side, t, v, up));
+  const SHEETS = { info: [[-.05, '#2a4b9d', 1], [0, '#c9d8f8', .3]].flatMap(([up, col, a]) => [-1, 1].map(side => ({ col, a, pts: [...curve(side, 0, up), ...curve(side, 1, up).reverse()] }))) };
 
   // how each shape is turned to be seen best: [round, tilt]
-  const POSE = { info: [-.34, -.5], alg: [-.3, .1], psda: [-.5, .22], geo: [-.42, -.2], adv: [-.42, .3] }, pose = k => POSE[k] || [-.3, .12];
+  const POSE = { info: [-.2, .5], alg: [-.24, .1], psda: [-.24, .08], geo: [-.42, -.34], adv: [-.42, -.38], expr: [-.1, -.1], top: [-.2, .08] }, pose = k => POSE[k] || [-.34, .1];
+  // the marked line shows through these
+  const FRONT = { adv: .5, geo: .5 };
+  // how wide a box a shape needs, in its own units
+  const WIDE = { top: 3.7, craft: 2.8, info: 2.65 }, TALL = { info: 1.95, craft: 2, expr: 1.9, top: 1.6 };
 
   /* ---------- the canvas ---------- */
   const cv = document.getElementById('sky'), g = cv.getContext('2d');
   const strays = (() => { const r = seeded(23); return Array.from({ length: STRAY }, () => [r(), Math.pow(r(), 1.5), 3 + 9 * r() * r(), r() < .16 ? 1 : 0, r() * 4 | 0]); })();
   let W = 0, H = 0, dpr = 1, box = null, from = null, to = null, cur = null, mix = 1, t0 = 0, ry = -.3, rx = .12, spin = 0, sway = 0, raf = 0, last = 0, live = false, until = 0, visible = true, name = '';
 
-  // each kind of bubble is drawn once, large, and copied from then on
-  const DOT = 72, sprites = [];
+  // each kind of bubble is drawn once, large, and copied from then on: pale or gold, six depths of light, a letter or none
+  const DOT = 64, SHADES = 6, sprites = [], blend = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)) + ')';
   function paintSprites() {
-    for (let k = 0; k < 2; k++) for (let l = 0; l < 5; l++) {
+    for (let k = 0; k < 2; k++) for (let d = 0; d < SHADES; d++) for (let l = 0; l < 5; l++) {
       const c = document.createElement('canvas'); c.width = c.height = DOT;
-      const x = c.getContext('2d'), m = DOT / 2;
-      x.beginPath(); x.arc(m, m, m - 5, 0, TAU);
-      if (k) { x.fillStyle = '#ffc93c'; x.fill(); } else { x.fillStyle = l < 4 ? '#e9effc' : '#dbe5fb'; x.fill(); x.lineWidth = 5; x.strokeStyle = '#7f9ddb'; x.stroke(); }
-      if (l < 4) { x.fillStyle = k ? '#12285a' : '#27499b'; x.font = '600 40px Jost, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ABCD'[l], m, m + 3); }
-      sprites[k * 5 + l] = c;
+      const x = c.getContext('2d'), m = DOT / 2, t = d / (SHADES - 1);
+      x.beginPath(); x.arc(m, m, m - 4, 0, TAU);
+      x.fillStyle = k ? blend([255, 201, 60], [138, 98, 22], t) : blend([240, 245, 255], [52, 84, 164], t); x.fill();
+      x.lineWidth = l < 4 ? 4 : 6; x.strokeStyle = k ? blend([196, 142, 10], [96, 68, 14], t) : blend([104, 138, 214], [30, 56, 124], t); x.stroke();
+      if (l < 4) { x.fillStyle = k ? blend([18, 40, 90], [60, 42, 8], t) : blend([39, 73, 155], [20, 42, 100], t); x.font = '600 36px Jost, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ABCD'[l], m, m + 3); }
+      sprites[(k * SHADES + d) * 5 + l] = c;
     }
   }
   function size() {
@@ -120,7 +129,7 @@
   function place(el) {
     if (!el) { box = null; return; }
     const a = el.getBoundingClientRect(), b = cv.getBoundingClientRect();
-    box = a.width ? { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, s: Math.min(a.width / 2.5, a.height / 2.25) } : null;
+    box = a.width ? { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, s: Math.min(a.width / (WIDE[name] || 2.5), a.height / (TALL[name] || 2.25)) } : null;
   }
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   function draw() {
@@ -128,17 +137,23 @@
     const unit = Math.max(1, Math.min(1.5, W / 1500));
     // the loose ones keep out of the words: beside the picture, or down the edges
     const wide = W > 900, x0 = !box ? 0 : wide ? (live ? .5 : .64) : 0;
-    for (const [x, y, s, k, l] of strays) { const r = s * unit; if (box && (!wide ? Math.abs(y * H * .86 - box.y) > box.s * 1.3 || (!live && x < .62) : live && y * H * .86 > box.y + box.s * 1.2)) continue; g.globalAlpha = .14 + .02 * s; g.drawImage(sprites[k * 5 + (r > 6 ? l : 4)], (x0 + x * (1 - x0)) * W - r, y * H * .86 - r, r * 2, r * 2); }
+    for (const [x, y, s, k, l] of strays) { const r = s * unit; if (box && (!wide ? Math.abs(y * H * .86 - box.y) > box.s * 1.3 || (!live && x < .62) : live && y * H * .86 > box.y + box.s * 1.2)) continue; g.globalAlpha = .14 + .02 * s; g.drawImage(sprites[k * SHADES * 5 + (r > 6 ? l : 4)], (x0 + x * (1 - x0)) * W - r, y * H * .86 - r, r * 2, r * 2); }
     if (box && to) {
-      const e = ease(mix), cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), base = Math.max(2.4, box.s * .031), pts = [];
-      for (let i = 0; i < N; i++) {
-        const a = from[i], b = to[i], x0 = a[0] + (b[0] - a[0]) * e, y0 = a[1] + (b[1] - a[1]) * e, z0 = a[2] + (b[2] - a[2]) * e;
-        cur[i] = [x0, y0, z0, b[3]];
-        const x = x0 * cy + z0 * sy, z1 = z0 * cy - x0 * sy, y = y0 * cx - z1 * sx, z = y0 * sx + z1 * cx, p = 3.4 / (3.4 - z);
-        pts.push([box.x + x * p * box.s, box.y + y * p * box.s, base * p * p * (b[3] ? 1.12 : i % 9 ? .86 : 1.5), z, b[3] * 5 + (i % 4)]);
+      const e = ease(mix), cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), pts = [];
+      const see = (x0, y0, z0) => { const x = x0 * cy + z0 * sy, z1 = z0 * cy - x0 * sy, y = y0 * cx - z1 * sx, z = y0 * sx + z1 * cx, p = 3.4 / (3.4 - z); return [box.x + x * p * box.s, box.y + y * p * box.s, z, p]; };
+      if (SHEETS[name] && mix > .6) for (const f of SHEETS[name]) {
+        g.globalAlpha = f.a * (mix - .6) / .4; g.fillStyle = f.col; g.beginPath();
+        f.pts.forEach((q, i) => { const [x, y] = see(...q); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.fill();
       }
-      pts.sort((a, b) => a[3] - b[3]);
-      for (const [x, y, r, z, k] of pts) { g.globalAlpha = Math.max(.3, Math.min(1, .74 + z * .42)); g.drawImage(sprites[r > 5.2 ? k : k > 4 ? 9 : 4], x - r, y - r, r * 2, r * 2); }
+      for (let i = 0; i < N; i++) {
+        const a = from[i], b = to[i], r = a[4] + (b[4] - a[4]) * e, at = [0, 1, 2].map(j => a[j] + (b[j] - a[j]) * e);
+        cur[i] = [at[0], at[1], at[2], b[3], r, b[5], b[6]]; if (r < .004) continue;
+        const [x, y, z, p] = see(...at), dim = b[5] ? SHADES - 1 : Math.max(0, Math.min(SHADES - 1, Math.round((.12 - z) * 4.2)));
+        pts.push([x, y, r * p * box.s, z + (b[3] && FRONT[name] || 0), (b[3] * SHADES + dim) * 5, b[6] ?? i % 4]);
+      }
+      pts.sort((a, b) => a[3] - b[3]); g.globalAlpha = 1;
+      const big = to.reduce((m, q) => m + q[4], 0) / to.filter(q => q[4]).length; // letters on all of them or on none
+      for (const [x, y, r, z, k, l] of pts) g.drawImage(sprites[k + (box.s * big > 5.2 ? l : 4)], x - r, y - r, r * 2, r * 2);
     }
     g.globalAlpha = 1;
   }
@@ -169,13 +184,12 @@
   }
   // kind: a key of SHAPES or '' for loose bubbles only; el: the empty box it should fill; turn: it may be dragged and turns by itself
   function set(kind, el, turn = false) {
-    size(); place(el);
-    const same = kind === name; name = kind; live = turn;
+    const same = kind === name; name = kind; live = turn; size(); place(el);
     if (!turn || !same) { [ry, rx] = pose(kind); spin = 0; sway = 0; } if (turn) rest(18000); else until = 0;
     if (kind && box) {
       const next = shape(kind);
       if (calm()) { from = to = next; cur = next.slice(); mix = 1; }
-      else if (!same || !to) { const r = seeded(3); from = cur ? cur.slice() : next.map(() => [(r() - .5) * 3.4, (r() - .5) * 2.6, (r() - .5) * 2, 0]); to = next; cur = cur || next.slice(); mix = 0; t0 = performance.now(); }
+      else if (!same || !to) { const r = seeded(3); from = cur ? cur.slice() : next.map(() => [(r() - .5) * 3.4, (r() - .5) * 2.6, (r() - .5) * 2, 0, .02]); to = next; cur = cur || next.slice(); mix = 0; t0 = performance.now(); }
     }
     draw(); wake();
   }
