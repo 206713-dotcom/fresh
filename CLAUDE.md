@@ -163,6 +163,7 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 
 ### Music (Score Room, subjects/music)
 - Listening workshop (#aural; aural.js and aural.css, loaded only when opened): original music generated in the browser from a seed (#aural.x<n> is always the same extract) and played through sound.js, with exam-style extracts (printed music engraved as SVG) and nine one-skill drills; question types: complete the rhythm, missing notes from the keyboard, tap the bar that differs, short answers marked by key words (a list of guesses scores 0), multiple choice. Saved in the browser only (`score-room-aural`). Run `node subjects/music/test/aural.js` after changing it.
+- Worked examples sit in the chapters' notes (examples-data.js, all original; format at the top of examples.js; loaded with the first chapter): one line of text per part gives both the printed music and the sound. Run `node subjects/music/test/examples.js` after changing them (`--list` shows notes without one) and bump the `?v=` in `examplesSetup` in app.js.
 
 ### Economics, Business, Sociology and SAT
 - Economics: every lesson ends with Go deeper (`lesson-deep.js`, loaded with the lesson page; format at its top): explanation, chain of reasoning, diagram (`econDeepFigure`) or table, worked example, Not this / Write this, exam tip. After changing it, bump `lesson-deep.js?v=` in site/app.js and run `node --test tests/economics-deep.test.mjs` (it works out every sum and checks the diagrams).

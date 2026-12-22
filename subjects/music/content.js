@@ -91,7 +91,7 @@ function picTempo(){
 function picClefs(){
  let s='';
  [['treble','\u{1D11E}',[['E4','F5'],'Lines E G B D F · spaces F A C E']],['bass','\u{1D122}',[['G2','A3'],'Lines G B D F A · spaces A C E G']],['alto','\u{1D121}',[['F3','G4'],'Middle line is middle C (viola)']]].forEach(([n,g,[[lo,hi],txt]],i)=>{
-  const x=10+i*190;s+=D.staff(x,x+170,24,9)+'<text class="clef" x="'+(x+4)+'" y="'+(24+9*({treble:4.17,bass:2.08,alto:3.42}[n]))+'" font-size="40" fill="currentColor">'+g+'</text>'+D.text(x+85,90,n[0].toUpperCase()+n.slice(1)+' clef',13,'middle','font-weight="600"')+D.text(x+85,106,txt,10.5,'middle','class="sub"');
+  const x=10+i*190;s+=D.staff(x,x+170,24,9)+'<text class="clef" x="'+(x+4)+'" y="'+(24+9*({treble:4.17,bass:3.87,alto:4.21}[n]))+'" font-size="40" fill="currentColor">'+g+'</text>'+D.text(x+85,90,n[0].toUpperCase()+n.slice(1)+' clef',13,'middle','font-weight="600"')+D.text(x+85,106,txt,10.5,'middle','class="sub"');
  });
  return svg(580,114,s,'Treble, bass and alto clefs');
 }
