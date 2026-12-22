@@ -164,6 +164,7 @@ h1, h2 { text-wrap: balance; }
   .voc-item { grid-template-columns: 24px minmax(120px, 190px) minmax(0, 1fr) auto; }
 }
 /* a tablet held upright: the words, then the scene under them */
+@media (max-width: 1180px) { .voc-list { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 621px) and (max-width: 980px) {
   .hero { display: flex; flex-direction: column; background: #0a4441; } .start-main { padding: 18px 40px 26px; } .start-top { padding: 16px 40px 0; } .scene { order: 2; flex: 1 1 380px; min-height: 340px; } .scene::after { background: linear-gradient(180deg, #0a4441, rgba(10, 68, 65, 0) 20%); }
   .band-card { order: 3; padding-left: 40px; padding-right: 40px; } .start-foot { order: 4; padding-left: 40px; padding-right: 40px; } .band.is-home .band-copy { max-width: 330px; } .start h1 { font-size: 62px; } .start .lede { font-size: 19px; max-width: 34em; }
