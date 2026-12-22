@@ -121,7 +121,7 @@
   function askSoon() {
     if (!TR() || !TR().needsAsk() || document.getElementById('trkAsk')) return;
     const go = () => { if (!startEl.hidden && TR().needsAsk() && !document.getElementById('trkAsk')) TR().ask(() => paint()); };
-    if (window.XYIntro && XYIntro.playing) window.addEventListener('xy-intro-done', () => setTimeout(go, 400), { once: true }); else setTimeout(go, 300);
+    if ((window.XYIntro && XYIntro.playing) || document.documentElement.classList.contains('intro')) window.addEventListener('xy-intro-done', () => setTimeout(go, 400), { once: true }); else setTimeout(go, 300);
   }
   // everything that depends on the course: the start screen's line, its parts, the tabs, the home sections
   function paint(first) {
