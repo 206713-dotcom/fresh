@@ -3,16 +3,16 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
+import { paper2Bank } from './fixtures/paper2-bank.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const readJSON = (p) => JSON.parse(read(p));
 const onDisk = (p) => fileURLToPath(new URL(p, root));
-const KB = 300 * 1024;
 
 const BANKS = [
   { paper: 1, size: 100, idx: readJSON('data/paper1-index.json'), mono: readJSON('data/paper1.json') },
-  { paper: 2, size: null, idx: readJSON('data/paper2-index.json'), mono: readJSON('data/paper2.json') }
+  { paper: 2, size: null, idx: readJSON('data/paper2-index.json'), mono: paper2Bank() }
 ];
 
 for (const bank of BANKS) {
@@ -53,14 +53,11 @@ for (const bank of BANKS) {
     assert.equal(pos - 1, mono.length);
   });
 
-  test(`paper ${p}: gz chunks exist and stay under 300 KB`, () => {
+  test(`paper ${p}: raw chunks stay small enough to load one at a time`, () => {
+    /* The gz copies were removed (only the old workspace's fast-load.js read them); the site fetches these. */
     for (const sec of idx.sections) {
-      const gz = onDisk(`data/gz/${sec.gz}`);
-      assert.ok(existsSync(gz), `${sec.gz} exists`);
-      const bytes = readFileSync(gz);
-      assert.ok(bytes.length > 0 && bytes.length < KB,
-        `${sec.gz} is ${bytes.length} bytes (must be < ${KB})`);
-      assert.equal(bytes.length, sec.gzBytes, 'index records the deterministic gz size');
+      const bytes = readFileSync(onDisk(`data/${prefix}.sections/${prefix}-section-${sec.n}.json`)).length;
+      assert.ok(bytes > 0 && bytes < 4 * 1024 * 1024, `chunk ${sec.n} is ${bytes} bytes`);
     }
   });
 }

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { paper2Bank } from './fixtures/paper2-bank.mjs';
 import { runInNewContext } from 'node:vm';
 
 const root = new URL('../', import.meta.url);
@@ -8,7 +9,7 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 
 const mocksSource = read('js/views/mocks.js');
 const paper1 = JSON.parse(read('data/paper1.json'));
-const paper2 = JSON.parse(read('data/paper2.json'));
+const paper2 = paper2Bank();
 
 const CONFIGS = ['paper1', 'paper2_full', 'paper1_full_exam', 'paper2_full_exam', 'paper2_short'];
 

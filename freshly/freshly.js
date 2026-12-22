@@ -462,7 +462,7 @@
   if (G.top !== G || G.__freshlyLoaded) return;   // never inside frames (Economics' tools open old pages in frames)
   G.__freshlyLoaded = true;
 
-  const VERSION = '13';
+  const VERSION = '14';
   const me = document.currentScript || document.getElementById('freshly-boot') || document.querySelector('script[src*="freshly/freshly.js"]');
   if (!me || !me.src) return;
   const BASE = new URL('./', me.src);           // …/freshly/
@@ -559,6 +559,8 @@
     const css = h('link', { rel: 'stylesheet', href: new URL('freshly.css?v=' + VERSION, BASE).href });
     css.addEventListener('load', () => { host.style.visibility = 'visible'; place(); });
     shadow.append(css);
+    // a page that keeps still unless the student asks (Elements: <html data-fresh-still>): no bobbing, blinking or popping in
+    if (document.documentElement.hasAttribute('data-fresh-still')) shadow.append(h('style', { text: '*, *::before, *::after { animation: none !important; }' }));
 
     launcher = h('button', { type: 'button', class: 'fy-launch', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'fy-panel', title: 'Ask Freshly, the Fresh helper', onclick: () => toggle() },
       svg(MASCOT, 'fy-mascot'), h('span', { class: 'fy-launch-label', text: 'Ask Freshly' }));
@@ -646,8 +648,9 @@
     const g = gispEl(), game = gameEl();
     return !!((g && g.contains(el)) || (game && game.contains(el)) || (el.closest && el.closest('.gisp-dialog')));
   }
-  // a control of the page whose top layer is under this box (points every 24 px or less, 4 px in from the edges)
-  function controlUnder(r) {
+  // a control of the page whose top layer is under this box (points every 24 px or less, 4 px in from the edges);
+  // small: only a control the box could hide (a tab, a button), not the corner of a large card
+  function controlUnder(r, small) {
     if (!r) return false;
     const vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
     const cols = Math.max(3, Math.ceil((r.r - r.l) / 24) + 1), xs = [], ys = [r.t + 4, (r.t + r.b) / 2, r.b - 4];
@@ -665,19 +668,21 @@
           // a whole region made focusable (a lesson player, a scroll box), a label round a section, a frame or a canvas
           // that fills the screen is not a tap target in itself; a button, a link, a video or a box to write in always is
           const cr = c.getBoundingClientRect(), huge = cr.width >= vw * 0.85 && cr.height >= vh * 0.5;
-          if (!huge || (c.matches(STRONG) && !c.matches('label, iframe, canvas'))) return true;
+          if ((!huge || (c.matches(STRONG) && !c.matches('label, iframe, canvas'))) && !(small && (cr.width > 360 || cr.height > 160))) return true;
         }
         break;
       }
     }
     return false;
   }
+  // (on a wide screen too, while the page is at its top, where a start screen keeps its controls, and only over a control
+  // the button could hide; further down, content scrolls past underneath as it does under any floating button)
   function checkCover() {
-    const on = smallMQ.matches && !!launcher && !(panel && !panel.hidden);
+    const wide = !smallMQ.matches, on = (!wide || scrollY < 10) && !!launcher && !(panel && !panel.hidden);
     const now = {
-      fy: on && controlUnder(home(launcher)),
-      gp: on && controlUnder(home(gispEl())),
-      game: on && controlUnder(home(gameEl())),
+      fy: on && controlUnder(home(launcher), wide),
+      gp: on && controlUnder(home(gispEl()), wide),
+      game: on && controlUnder(home(gameEl()), wide),
     };
     let changed = false;
     for (const k in now) if (now[k] !== covered[k]) { covered[k] = now[k]; changed = true; }
@@ -737,7 +742,8 @@
   function placed() {
     const vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
     const gap = vw < 640 ? 12 : 16;
-    let lift = 0, shift = 0;
+    // a page can keep a strip along the bottom for its own controls: --fresh-lift on body, in px (Since 1958)
+    let lift = parseFloat(getComputedStyle(document.body).getPropertyValue('--fresh-lift')) || 0, shift = 0;
     const seen = new Set();
     for (const x of [8, 30, 56]) for (const y of [vh - 4, vh - 26, vh - 52]) {
       let list = [];
@@ -799,7 +805,8 @@
     setTimeout(() => {
       if (!panel.hidden || store.read().nudged) return;
       const later = () => { if (tries < 15) maybeNudge(tries + 1); };
-      if (tucked || document.querySelector('[aria-modal="true"], dialog[open]')) return later();
+      // (a page may hide the buttons for a while: Elements does while its entrance screen is up)
+      if (tucked || getComputedStyle(host).visibility === 'hidden' || document.querySelector('[aria-modal="true"], dialog[open]')) return later();
       nudge = h('div', { class: 'fy-nudge', role: 'status' }, h('span', { text: 'Hi, I’m Freshly! Ask me where anything is on Fresh.' }),
         h('button', { type: 'button', class: 'fy-nudge-x', 'aria-label': 'Dismiss', onclick: () => dropNudge() }, svg(ICON.close)));
       nudge.addEventListener('click', e => { if (!e.target.closest('.fy-nudge-x')) { dropNudge(); toggle(true); } });

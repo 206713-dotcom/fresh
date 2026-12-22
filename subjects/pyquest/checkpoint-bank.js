@@ -204,7 +204,7 @@ export const CHECKPOINT_BANK = [
       "why": "Three characters, because the space counts."
     },
     {
-      "q": "Predict the output of the second worked example in lesson 10: Mini Project.",
+      "q": "Predict the output of the second worked example in lesson 10: User Input.",
       "a": [
         "League points: 14",
         "True",
@@ -1036,7 +1036,7 @@ export const CHECKPOINT_BANK = [
       "why": "As part of constructing a new instance."
     },
     {
-      "q": "Predict the output of the second worked example in lesson 47: Files with StringIO.",
+      "q": "Predict the output of the second worked example in lesson 47: Reading and Writing Files.",
       "a": [
         "5",
         "30",

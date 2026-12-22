@@ -39,24 +39,36 @@ test('every voiced Economics film has one clip per scene', () => {
 });
 
 test('every Business lesson finds its sheets, terms, videos and questions', () => {
+  // Since the move to 0264 labels (December 2026) every record carries its 0264 code, and a lesson owns the records
+  // whose code is one of its syllabusCodes, or else the longest of its codes that is a parent of it (codeOwner in app.js).
   const src = read('subjects/business/learn/site/app.js');
-  const pick = name => vm.runInNewContext('(' + new RegExp(`const ${name} = (\\{.*?\\});`).exec(src)[1] + ')');
-  const OLD = pick('OLD'), MCQ_NEW = pick('MCQ_NEW');
+  assert.match(src, /const codeOwner = code =>/, 'app.js decides ownership with codeOwner');
+  assert.match(src, /L\.mcqCodes = l\.syllabusCodes;/, 'a lesson’s questions are those with its own codes');
   const lessons = Object.values(json('subjects/business/data/lessons.json')).flatMap(s => s.lessons);
-  const videos = json('subjects/business/data/videos_manifest.json').videos;
+  const owner = code => {
+    const s = String(code || ''), exact = lessons.find(l => l.syllabusCodes.includes(s));
+    if (exact) return exact.id;
+    let best = null;
+    for (const l of lessons) for (const c of l.syllabusCodes) if (s.startsWith(c + '.') && (!best || c.length > best.c.length)) best = { id: l.id, c };
+    return best && best.id;
+  };
+  const videos = [...json('subjects/business/data/videos_manifest.json').videos, ...json('subjects/business/data/syllabus_videos.json').videos];
   const sheets = json('subjects/business/data/one-page-sheets.json').flatMap(s => s.blocks.map(b => b.code));
-  const glossary = json('subjects/business/data/glossary.json');
+  const glossary = json('subjects/business/data/glossary.json'), GL = new Map();
+  glossary.forEach(g => { const k = g.term.toLowerCase(); GL.set(k, g); GL.set(k.replace(/\s*\(.*\)$/, ''), g); });
+  const findTerm = t => { const k = t.toLowerCase(); return GL.get(k) || GL.get(k.replace(/s$/, '')) || GL.get(k.replace(/ies$/, 'y')) || GL.get(k + 's') || null; };
   assert.equal(lessons.length, 24);
+  for (const c of sheets) assert.ok(owner(c), `sheet ${c} belongs to a lesson`);
+  for (const v of videos) assert.ok(owner(v.chapter_code), `video ${v.video_id} (${v.chapter_code}) belongs to a lesson`);
   for (const l of lessons) {
-    assert.ok(OLD[l.id], `${l.id} is mapped to the older numbering`);
     const sec = l.id.split('.')[0], bank = json(`subjects/business/data/mcq-section${sec}.json`);
-    const codes = MCQ_NEW[l.id] || OLD[l.id];
-    assert.ok(bank.filter(q => codes.includes(String(q.chapter).split(' ')[0])).length >= 300, `${l.id} has its multiple-choice questions`);
-    for (const c of OLD[l.id]) {
-      assert.ok(sheets.includes(c), `${l.id}: sheet ${c} exists`);
-      assert.ok(videos.some(v => v.chapter_code === c && String(v.video_id).startsWith(`VID_U${sec}_`)), `${l.id}: video ${c} exists`);
-    }
-    if (OLD[l.id].length) assert.ok(OLD[l.id].some(c => glossary.some(g => String(g.syllabusRef).startsWith(c + ' '))), `${l.id} has glossary terms`);
+    // 6.3 (Business and the environment) has the fewest: old 6.2's items were not split (see a40d4dbb)
+    assert.ok(bank.filter(q => q.options && q.correctOption && l.syllabusCodes.includes(String(q.chapter).split(' ')[0])).length >= 150, `${l.id} has its multiple-choice questions`);
+    assert.ok(sheets.some(c => owner(c) === l.id), `${l.id} has a one-page sheet`);
+    assert.ok(videos.some(v => owner(v.chapter_code) === l.id && String(v.unit_number || String(v.video_id).replace(/^VID_U(\d).*/, '$1')) === sec), `${l.id} has a video`);
+    const own = glossary.filter(g => owner(String(g.syllabusRef || '').split(' ')[0]) === l.id);
+    const linked = l.concepts.flatMap(c => [...String(c.text).matchAll(/\[\[(.+?)\]\]/g)].map(m => findTerm(m[1]))).filter(Boolean);
+    assert.ok(own.length + linked.length, `${l.id} has glossary terms`);
     assert.ok(l.practice && Number.isInteger(l.practice.correctIndex), `${l.id} has its practice question`);
   }
 });

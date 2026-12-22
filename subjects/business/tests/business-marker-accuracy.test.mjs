@@ -4,13 +4,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { paper2Bank } from './fixtures/paper2-bank.mjs';
 import { runInNewContext } from 'node:vm';
 
 const markerPath = new URL('../js/views/ai-marker.js', import.meta.url);
 const dataDir = new URL('../data/', import.meta.url);
 
 function loadData(file) {
-  const raw = JSON.parse(readFileSync(new URL(file, dataDir), 'utf8'));
+  const raw = file === 'paper2.json' ? paper2Bank() : JSON.parse(readFileSync(new URL(file, dataDir), 'utf8'));
   return raw.map(item => Object.assign({}, item, {
     questions: typeof item.questions === 'string' ? JSON.parse(item.questions) : item.questions
   }));

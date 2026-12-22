@@ -9,6 +9,7 @@
 //   activity()      study time and GIS Points by day and subject (fresh:activity:v1, written by gis-points.js)
 //   sessions()      the Planner's sessions by day (fresh:revision)
 //   timerLogs()     minutes from the Planner's Timer by day (fresh:planner)
+//   leftToday()     what is left today, counted the same on the homepage, the Planner and the Dashboard
 //   logStrength()   keeps one strength reading per subject per day (fresh:strength-log), for the line over time
 (() => {
   const base = (document.currentScript && new URL('./', document.currentScript.src).href) || './';
@@ -68,7 +69,7 @@
   const mine = () => { const m = read('fresh-me'), own = m && Array.isArray(m.subjects) ? m.subjects.filter(id => BY[id]) : []; return own.length ? own : plannerMine(); };
 
   // ---------- the Planner's files, loaded once when needed ----------
-  const FILES = ['revision-data.js?v=7', 'planner-syllabus.js?v=5', 'planner-slots.js?v=2', 'planner-links.js?v=20', 'mock-date.js?v=1', 'revision.js?v=13'];
+  const FILES = ['revision-data.js?v=7', 'planner-syllabus.js?v=5', 'planner-slots.js?v=2', 'planner-links.js?v=21', 'mock-date.js?v=1', 'revision.js?v=13'];
   let loading = null;
   const load = () => loading || (loading = FILES.reduce((p, src) => p.then(() => new Promise((ok, no) => {
     const el = document.createElement('script');
@@ -153,6 +154,18 @@
     });
     return out;
   }
+  // What is left today, one count for the homepage, the Planner and the Dashboard ("N left today"): today's Planner
+  // sessions not yet done, plus the student's own to-dos (fresh:planner) not done that are due today or before.
+  // The Planner passes its own lists; the others read them from this browser.
+  //   { left, sessions (left today), todos (left), today (sessions today), done (of those), plan (sessions left in the whole plan) }
+  function leftToday(plan, tasks) {
+    const t = today();
+    if (!Array.isArray(plan)) { const R = read('fresh:revision'); plan = R && Array.isArray(R.plan) ? R.plan : []; }
+    if (!Array.isArray(tasks)) { const o = read('fresh:planner'); tasks = o && Array.isArray(o.tasks) ? o.tasks : []; }
+    const mine = plan.filter(x => x && x.d === t), sessions = mine.filter(x => !x.done).length;
+    const todos = tasks.filter(x => x && typeof x.text === 'string' && typeof x.date === 'string' && !x.done && x.date <= t).length;
+    return { left: sessions + todos, sessions, todos, today: mine.length, done: mine.length - sessions, plan: plan.filter(x => x && !x.done).length };
+  }
   const LOG = 'fresh:strength-log';
   function logStrength(scores) {   // scores: { homeId: number }
     const o = read(LOG) || {}, d = o.d && typeof o.d === 'object' ? o.d : {};
@@ -167,6 +180,6 @@
 
   window.FreshProgress = {
     subjects: SUBJECTS, byId: BY, planId, hueOf, mine, load, ratings, setRating, strength, strengthOf, word,
-    activity, sessions, timerLogs, logStrength, strengthLog, read, write, today, addDays, dayKey,
+    activity, sessions, timerLogs, leftToday, logStrength, strengthLog, read, write, today, addDays, dayKey,
   };
 })();

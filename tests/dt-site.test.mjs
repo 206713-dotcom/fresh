@@ -152,7 +152,9 @@ test('Blueprint fits phones, iPads and computers and is easy to find your way ar
   assert.match(app, /\['#learn\/' \+ u\.key, /, 'the unit crumb opens the map at that unit');
   assert.match(app, /vLearn\(b\)/);
   assert.match(app, /spy\(\$\('\.spec-index', view\), 'to'\)/);
-  for (const h of ['#practise"', '#practise/mock"', '#lab"']) assert.ok(app.includes(`<a href="${h}><b>`), `the start screen links to ${h}`);
+  for (const h of ['#practise"', '#exams"', '#lab"']) assert.match(app, new RegExp(`<a href="${h}(?: class="[^"]*")?><b>`), `the start screen links to ${h}`);
+  // the mock papers sit in the Exams & mocks hub the start screen opens
+  assert.match(read('subjects/design-and-technology/site/exams.js'), /\['#practise\/mock', /, 'Exams & mocks links to the mock papers');
   assert.match(app, /className = 'spec-pn lab-pn'/);
   // a page opened part-way down (a question set started from the map) keeps its place: the scroll resets before drawing
   assert.ok(app.indexOf('if (fresh) window.scrollTo(0, 0);') < app.indexOf("if (!h || a === 'start')"));

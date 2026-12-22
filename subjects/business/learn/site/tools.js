@@ -910,14 +910,15 @@
     function readDraft() { const d = S.get('finance_exam_draft', null); if (!isObj(d) || !cfg(d.examId)) return null; const age = Date.now() - num(d.savedAt); if (!num(d.savedAt) || Math.abs(age) > 7 * 864e5) return null; const l = num(d.deadline) ? Math.ceil((num(d.deadline) - Date.now()) / 1000) : num(d.timeLeft); return l > 0 ? d : null; }
     function saveDraft() { if (!exam || stage !== 'active') return; S.set('finance_exam_draft', { answers, deadline, timeLeft: left, currentIndex: cur, caseTab: 'narrative', examId: exam.id, showCaseStudy: true, savedAt: Date.now(), bt: exam.src }); }
     /* ---- building a paper, with the same rules as the workspace ---- */
+    const hasText = q => !!String(q.question_text || '').trim() || (q.sub_parts || []).some(sp => sp && String(sp.question_text || '').trim());
     function buildQ(paper, sc, q, label, extra) {
-      const sid = sc.scenario_id, parts = paper === 2 && Array.isArray(q.sub_parts) && q.sub_parts.length ? q.sub_parts.map((sp, i) => ({ id: sid + '-' + q.number + '-' + i, label: sp.part || '', marks: num(sp.marks), text: sp.question_text || '', model: sp.model_answer || '' })) : [{ id: sid + '-' + (q.part || q.number), label: '', marks: q.mark_value, text: q.question_text || '', model: q.model_answer || '' }];
+      const sid = sc.scenario_id, parts = paper === 2 && Array.isArray(q.sub_parts) && q.sub_parts.length ? q.sub_parts.map((sp, i) => ({ id: sid + '-' + q.number + '-' + i, label: sp.part || '', marks: num(sp.marks), text: sp.question_text || '', model: sp.model_answer || '' })) : [{ id: sid + '-' + (q.part || q.number), label: '', marks: q.mark_value, text: q.question_text || '', model: q.model_answer || '' }].filter(x => String(x.text).trim()); /* a part with no question is never shown */
       const id = sid + '-' + (q.part || q.number), cut = id.lastIndexOf('-');
       return Object.assign({ id, canonical: cut >= 0 ? id.slice(0, cut) + '_' + id.slice(cut + 1) : id, number: label, marks: q.mark_value, parts, scheme: flatScheme(q.mark_scheme), raw: q, sc, paper, doneId: paper === 1 ? sid + '_' + q.part : sid + '-' + q.number }, extra || {});
     }
     function fromPicks(c, picks, pool) {
       const by = {}; pool.forEach(s => by[s.scenario_id] = s); const qs = [];
-      picks.forEach((p, i) => { const sc = by[p[0]]; if (!sc) return; const q = (sc.questions || []).find(x => (x.part || x.number) === p[1]); if (!q) return;
+      picks.forEach((p, i) => { const sc = by[p[0]]; if (!sc) return; const q = (sc.questions || []).find(x => (x.part || x.number) === p[1]); if (!q || !hasText(q)) return;
         if (c.id === 'paper1_full_exam') { const k = [...new Set(picks.map(x => x[0]))].indexOf(p[0]); qs.push(buildQ(1, sc, q, `Question ${k + 1}(${q.part})`, { caseStem: sc.scenario_stem, caseLabel: `Case ${k + 1} · ${sc.scenario_id}` })); }
         else qs.push(buildQ(c.paper, sc, q, c.paper === 1 ? `Question ${i + 1} (${q.part})` : q.number)); });
       const sc0 = by[picks[0] && picks[0][0]] || {};

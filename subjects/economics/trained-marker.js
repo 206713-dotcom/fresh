@@ -1366,6 +1366,8 @@ function cleanFeedback(text, question, answer, score) {
   if (feedback.split(/\s+/).length < 10 && contentWords(feedback).every(word => schemeWords.has(word))) return '';
   if (!score && /^(?:good|great|well done|excellent|correct|you (?:have )?(?:clearly|correctly))\b/i.test(feedback)) return '';
   if (score === question.marks && /\b(?:does not|doesn't|fails to|missing|no (?:mark|credit)|incorrect)\b/i.test(feedback)) return '';
+  // at full marks, advice to do more ("Connect the point to …") was written for a lower mark
+  if (score === question.marks && /^(?:connect|explain|add|give|include|develop|link|analy[sz]e|evaluate|consider|mention|state|identify|expand|extend|discuss|show|support|try|make sure|remember to|you (?:could|should|need to|must))\b/i.test(feedback)) return '';
   return /[.!?]$/.test(feedback) ? feedback : feedback + '.';
 }
 

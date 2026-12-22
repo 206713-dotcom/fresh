@@ -1,7 +1,7 @@
 import {LESSONS, QUIZZES, QUESTS} from './lessons.js';
-import {LESSON_DEPTH} from './lesson-depth.js';
-import {EXTRA_EXERCISES} from './lesson-practice.js?v=2';
-import {lessonPreview, challengePreview} from './task-visuals.js';
+import {LESSON_DEPTH} from './lesson-depth.js?v=2';
+import {EXTRA_EXERCISES} from './lesson-practice.js?v=3';
+import {lessonPreview, challengePreview} from './task-visuals.js?v=2';
 import {explainError, outputDifference, onlyPrintsLiterals} from './py-errors.js?v=1';
 import {pseudoView, initPseudo} from './pseudocode-ui.js?v=2';
 // Keep existing questions at the same positions so prior progress remains valid.
@@ -886,6 +886,7 @@ function lessonView(){const l=LESSONS[lessonIndex];if(!l)return learnView();
       <div class="lesson-activity-tabs" role="group" aria-label="Choose an exercise">${activities.map((x,i)=>`<button type="button" data-exercise="${i}" class="${activeExercise===i?'current':''} ${marks[i]?'passed':''}" aria-pressed="${activeExercise===i}"><span class="exercise-number" aria-hidden="true">${marks[i]?'✓':i+1}</span>${i===0?'Core task':escapeHTML(x.title)}<span class="exercise-completion visually-hidden" ${marks[i]?'':'hidden'}>completed</span></button>`).join('')}</div>
       <div class="lesson-task-detail">
         <p>${escapeHTML(task.prompt)}</p>
+        ${taskFilesHTML(task)}
         ${taskPreviewHTML(lessonPreview(l, task, activeExercise, d?.worked), activeExercise > 0)}
         <button type="button" class="btn btn-quiet btn-small" data-action="hint" aria-controls="hint-text" aria-expanded="false">Show hint</button>
         <div id="hint-text" class="small-note" hidden>${escapeHTML(task.hint||l.hint)}</div>
@@ -896,15 +897,20 @@ function lessonView(){const l=LESSONS[lessonIndex];if(!l)return learnView();
     <aside class="guide lesson-reference" aria-labelledby="lesson-notes">
       <section class="panel lesson-teach-panel"><h2 id="lesson-notes" tabindex="-1">Lesson notes</h2><p class="concept">${escapeHTML(l.description)}</p><h3>First worked example</h3><pre class="sample">${escapeHTML(l.example)}</pre><p class="fineprint muted">Read each line and predict the output before you try the example.</p></section>
       ${d ? `<section class="panel lesson-teach-panel"><h2>Go deeper</h2><p class="concept">${escapeHTML(d.deep)}</p><h3>Second worked example</h3><pre class="sample">${escapeHTML(d.worked)}</pre><p class="lesson-mistake"><strong>Common mistake:</strong> ${escapeHTML(d.mistake)}</p></section>
+      ${d.more ? `<section class="panel lesson-teach-panel"><h2>${escapeHTML(d.more.title)}</h2><p class="concept">${escapeHTML(d.more.text)}</p><h3>Third worked example</h3><pre class="sample">${escapeHTML(d.more.code)}</pre><p class="fineprint muted">${escapeHTML(d.more.run)}</p></section>` : ''}
       <section class="panel lesson-teach-panel"><h2>Quick check</h2><details class="lesson-thinking"><summary>${escapeHTML(d.check)}</summary><p>${escapeHTML(d.answer)}</p></details><p class="muted">Explain your answer in your own words, then test it with code.</p></section>` : ''}
       <button type="button" class="btn btn-light lesson-section-link" data-jump-target="lesson-exercises">Back to exercises <span aria-hidden="true">↑</span></button>
     </aside>
   </div>`;
 }
 
+// The files a task makes for the program before it runs, shown as they start.
+function taskFilesHTML(task){
+  return Object.entries(task?.files||{}).map(([name,text])=>`<div class="target-output task-target-output"><strong>${escapeHTML(name)} (made for you)</strong><pre>${escapeHTML(String(text).replace(/\n$/,''))}</pre></div>`).join('');
+}
 function labTask(){return labSelection==='free'?null:LESSONS.find(l=>l.id===labSelection)||null;}
 function labView(){const l=labTask();const code=l?(data.drafts['lab-'+l.id]??l.starter):data.labCode;return `<div class="page-head"><div><h1>Code Lab</h1><p>Write Python. Press Run.</p></div><span class="tag">Python 3</span></div>
-  <div class="code-layout"><div class="guide"><section class="panel"><h2>Choose a challenge</h2><select id="lab-select" class="selector" aria-label="Select a challenge"><option value="free">✨ Free coding</option>${LESSONS.map(x=>`<option value="${x.id}" ${x.id===labSelection?'selected':''}>${x.emoji} ${escapeHTML(x.title)}</option>`).join('')}</select>${l?`<p class="task-text">${escapeHTML(l.prompt)}</p>${taskPreviewHTML(lessonPreview(l), true)}<button class="btn btn-quiet" type="button" data-action="hint">💡 Hint</button><div id="hint-text" class="small-note" hidden>${escapeHTML(l.hint)}</div>`:'<p class="muted">Build anything you like.</p>'}</section></div><section class="panel">${editor(code,'lab')}</section></div>`;}
+  <div class="code-layout"><div class="guide"><section class="panel"><h2>Choose a challenge</h2><select id="lab-select" class="selector" aria-label="Select a challenge"><option value="free">✨ Free coding</option>${LESSONS.map(x=>`<option value="${x.id}" ${x.id===labSelection?'selected':''}>${x.emoji} ${escapeHTML(x.title)}</option>`).join('')}</select>${l?`<p class="task-text">${escapeHTML(l.prompt)}</p>${taskFilesHTML(l)}${taskPreviewHTML(lessonPreview(l), true)}<button class="btn btn-quiet" type="button" data-action="hint">💡 Hint</button><div id="hint-text" class="small-note" hidden>${escapeHTML(l.hint)}</div>`:'<p class="muted">Build anything you like.</p>'}</section></div><section class="panel">${editor(code,'lab')}</section></div>`;}
 function quizView(){const n=QUIZZES.length;if(quizIndex>=n)return `<div class="quiz-shell"><div class="panel quiz-panel center"><div class="end-emoji">🏆</div><h2>Quiz complete!</h2><p class="muted">You got ${quizScore} out of ${n}.</p><div class="code-actions" style="justify-content:center"><button class="btn btn-primary" type="button" data-action="restart-quiz">Play again</button><button class="btn btn-light" type="button" data-nav="learn">Learn more</button></div></div></div>`;
  const q=QUIZZES[quizIndex];return `<div class="quiz-shell"><div class="page-head"><div><h1>Quick Quiz</h1><p>Choose the correct answer.</p></div></div><div class="quiz-progress"><span>Question ${quizIndex+1}/${n}</span><span>⚡ +20 XP for new correct answers</span></div><div class="progress-track"><div class="progress-fill" style="width:${quizIndex/n*100}%"></div></div><section class="panel quiz-panel"><h2>${escapeHTML(q.question)}</h2><div class="answers">${q.answers.map((a,i)=>`<button type="button" ${quizChecked?'disabled':''} data-choice="${i}" class="answer ${quizChecked?(i===q.correct?'correct':quizChoice===i?'wrong':''):quizChoice===i?'selected':''}"><span class="letter">${'ABCD'[i]}</span>${escapeHTML(a)}</button>`).join('')}</div>${quizChecked?`<div class="result">✅ Correct! ${escapeHTML(q.why)}</div>`:''}${quizFeedback?`<div class="feedback bad">💡 ${escapeHTML(quizFeedback)} ${onlineHint}</div>`:''}<div class="quiz-footer"><button type="button" class="btn btn-primary" data-action="${quizChecked?'next-question':'check-quiz'}" ${!quizChecked&&quizChoice===null?'disabled':''}>${quizChecked?(quizIndex===n-1?'See result →':'Next →'):'Check answer'}</button></div></section></div>`;
 }
@@ -1283,7 +1289,7 @@ function reset(){if(current)stopWorker();const task=codeForTask();const code=tas
 function ensureWorker(){
   if(worker)return;
   workerReady=false;
-  worker=new Worker('python-worker.js?v=2');
+  worker=new Worker('python-worker.js?v=3');
   worker.onmessage=handleWorker;
   worker.onerror=()=>{finishError('The Python runner could not start. Reload PyQuest and try again.');stopWorker();};
 }
@@ -1336,6 +1342,9 @@ function run(check = false, example = null, again = null) {
   const task = again ? again.task : example === null ? codeForTask() : null;
   ensureWorker();
   current=again?{...again,id:++runId,partial:''}:{id:++runId,task,check,example,code,inputs:[],seed:Math.floor(Math.random()*1e9),lessonStep:activeExercise,lessonId:page==='lesson'?LESSONS[lessonIndex]?.id:null,context:page,partial:''};
+  // A task with test runs (cases) is checked by typing each test's answers into input()
+  // for the student, quietly, and comparing what the program prints.
+  if(check&&!again&&task?.kind!=='quest'&&task?.cases?.length){current.caseIndex=0;current.quiet=true;current.inputs=task.cases[0].inputs.map(String);current.files=task.cases[0].files||null;current.passedOutputs=[];}
   waitingInput=null;
   if (example === null && !again) {
     data.runs++;
@@ -1344,9 +1353,9 @@ function run(check = false, example = null, again = null) {
   }
   showRunHelp(null);
   output.classList.remove('error');
-  output.textContent = workerReady ? 'Running…' : 'Starting Python…';
+  output.textContent = !workerReady ? 'Starting Python…' : current.quiet ? `Checking test ${current.caseIndex+1} of ${task.cases.length}…` : 'Running…';
   $('stop-code').hidden=false;
-  worker.postMessage({type:'run',requestId:current.id,code,inputs:current.inputs,seed:current.seed,tests:current.check&&task?.kind==='quest'?task.tests:null});
+  worker.postMessage({type:'run',requestId:current.id,code,inputs:current.inputs,quiet:!!current.quiet,files:current.files||task?.files||null,seed:current.seed,tests:current.check&&task?.kind==='quest'?task.tests:null});
   clearTimeout(runTimer);runTimer=setTimeout(()=>{finishError('Python took too long to start or finish.');stopWorker();},45000);
 }
 // input() was reached: show what the program printed, then a box for the answer.
@@ -1380,6 +1389,7 @@ function handleWorker({data:msg}){
     if(!current||current.id!==msg.requestId)return;
     clearTimeout(runTimer);const running=current;current=null;
     if($('stop-code'))$('stop-code').hidden=true;
+    if(running.quiet){caseFailed(running,msg.output,'',running.inputs.length?`your program asked for more answers than the test gives. It types ${typedList(running.inputs)}: one answer for each input() the task needs.`:'your program called input(), but this task needs no input().');return;}
     if(running.inputs.length>=200){finishError('Too many inputs.');return;}
     askForInput(running,msg);return;
   }
@@ -1392,8 +1402,19 @@ function handleWorker({data:msg}){
   $('output').classList.toggle('error',!!error);$('output').textContent=error?([out,error].filter(Boolean).join('\n')):out||'(No output)';
   showRunHelp(error?errorHelp(error,running.example===null):null);
   if(!running.check||!running.task)return;
+  if(running.quiet){
+    const test=running.task.cases[running.caseIndex];
+    if(error||out!==test.expected.trim()){caseFailed(running,out,error);return;}
+    const passedOutputs=[...running.passedOutputs,`${testLabel(test,running.caseIndex)}\n${out}`];
+    if(running.caseIndex+1<running.task.cases.length){
+      const next=running.caseIndex+1;
+      run(true,null,{...running,caseIndex:next,inputs:running.task.cases[next].inputs.map(String),files:running.task.cases[next].files||null,passedOutputs});
+      return;
+    }
+    $('output').textContent=passedOutputs.join('\n\n');
+  }
   const isQuest=running.task.kind==='quest';
-  const good=isQuest?(!error&&msg.testsPassed===true):(!error&&out===running.task.expected.trim());
+  const good=isQuest?(!error&&msg.testsPassed===true):running.quiet?true:(!error&&out===running.task.expected.trim());
   // The two practice exercises after the core task must be worked out, not typed out.
   if(good&&!isQuest&&running.context==='lesson'&&running.lessonStep>0&&onlyPrintsLiterals(running.code)){
     $('feedback').innerHTML='<div class="feedback bad">💡 Right output, but your program only prints the answer. Work it out with code (variables, a loop, a function…) as the task asks, so it would still be right with other values.</div>';
@@ -1436,6 +1457,40 @@ function handleWorker({data:msg}){
     }
   }
   else { const h=feedbackHint(running.task,error,out,isQuest,msg.testFail); $('feedback').innerHTML='<div class="feedback bad">💡 '+escapeHTML(h)+onlineHint+'</div>'; }
+}
+// The answers a test types into input(), for messages: "40 and 15", "nothing".
+function typedList(inputs){
+  const shown=inputs.map(a=>a===''?'(an empty answer)':a);
+  return !shown.length?'nothing':shown.length===1?shown[0]:shown.slice(0,-1).join(', ')+' and '+shown.at(-1);
+}
+// "Test 2 typed 20 and 10", "Test 1 with scores.txt holding 12, 7, 30".
+function testLabel(test,i){
+  const files=Object.entries(test.files||{}).map(([name,text])=>`${name} holding ${String(text).trim().split('\n').join(', ')||'nothing'}`);
+  const parts=[test.inputs.length||!files.length?`typed ${typedList(test.inputs)}`:'',files.length?`with ${files.join(' and ')}`:''].filter(Boolean);
+  return `Test ${i+1} ${parts.join(', ')}`;
+}
+// One test run of a task with cases went wrong: say which test, what it typed and what differs.
+function caseFailed(running,out,error,why=''){
+  const n=running.task.cases.length,test=running.task.cases[running.caseIndex];
+  const output=$('output');if(!output)return;
+  if($('stop-code'))$('stop-code').hidden=true;
+  output.classList.toggle('error',!!error);
+  output.textContent=`${testLabel(test,running.caseIndex)}\n`+([out,error].filter(Boolean).join('\n')||'(No output)');
+  showRunHelp(error?errorHelp(error,true):null);
+  let said;
+  if(why)said=`Test ${running.caseIndex+1}: ${why}`;
+  else if(error)said=`${testLabel(test,running.caseIndex)}: your program stopped with an error. Fix the line named under the output, then check again.`;
+  else{
+    const d=out?outputDifference(out,test.expected):null;
+    said=`${testLabel(test,running.caseIndex)} (${running.caseIndex+1} of ${n}). `;
+    if(!out)said+='Your program printed nothing. Use print() to show the result. ';
+    else if(d?.missing!==undefined)said+=`Line ${d.line} of the output is missing: it should be "${d.missing}". `;
+    else if(d?.extra!==undefined)said+=`Your program prints an extra line ${d.line}: "${d.extra}". Put each question inside input("…"): only what you print() is checked. `;
+    else if(d)said+=`Line ${d.line} of your output is "${d.got}" but should be "${d.want}".${d.spaces?' Only the spaces differ.':d.caps?' Check the capital letters.':''} `;
+    said+=running.caseIndex>0?'It passed the earlier tests, so check that it works out the answer from what it is given rather than from fixed values. ':'';
+    said+=running.task.hint||'';
+  }
+  $('feedback').innerHTML='<div class="feedback bad">💡 '+escapeHTML(said.trim())+'</div>';
 }
 function quizCheck(){
   if(quizChecked||quizChoice===null)return;

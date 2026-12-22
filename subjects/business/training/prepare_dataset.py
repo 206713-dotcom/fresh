@@ -172,6 +172,8 @@ def example(qtype, marks, section, question, context, scheme, student, label, so
 
 
 def load(name):
+    if name == "paper2.json":  # kept only as its chunks, listed in paper2-index.json
+        return [c for s in load("paper2-index.json")["sections"] for c in load(f"paper2.sections/paper2-section-{s['n']}.json")]
     with (DATA / name).open(encoding="utf-8") as fh:
         return json.load(fh)
 

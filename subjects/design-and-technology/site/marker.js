@@ -196,7 +196,8 @@
       for (const t of words(part)) {
         if (STOP.has(t.w) || NEG.has(t.w) || (t.w.length < 2 && !/[0-9]/.test(t.w))) continue;
         const c = canon(t.w); if (!c || STOP.has(c)) continue;
-        if (!seen.has(c)) seen.set(c, { c, w: k * (/^\d/.test(c) ? 1.5 : WEAK.has(t.w) || WEAK.has(c) ? 0.5 : 1) });
+        const weak = !/^\d/.test(c) && (WEAK.has(t.w) || WEAK.has(c));
+        if (!seen.has(c)) seen.set(c, { c, weak, w: k * (/^\d/.test(c) ? 1.5 : weak ? 0.5 : 1) });
       }
     };
     if (cut > 0) { take(src.slice(0, cut), 1); take(src.slice(cut), 0.5); } else take(src, 1);
@@ -260,12 +261,13 @@
     // words the question already uses ("mild steel", "the toy") need not be repeated: missing them costs nothing
     const own = asked ? T.filter(t => !asked.has(t.c)) : T, opt = own.length ? t => asked && asked.has(t.c) : () => false;
     const hasNeg = words(alt).some(t => NEG.has(t.w));
-    let got = 0, tot = 0; const used = [];
+    let got = 0, tot = 0, strong = false; const used = [];
     for (const t of T) {
       const hit = ans.find(a => (hasNeg || !a.neg) && (same(a.c, t.c) || same(a.raw, t.c)));
-      if (hit) { got += t.w; tot += t.w; used.push(hit); } else if (!opt(t)) tot += t.w;
+      if (hit) { got += t.w; tot += t.w; used.push(hit); if (!t.weak) strong = true; } else if (!opt(t)) tot += t.w;
     }
-    if (!tot) return null;
+    // weak words alone ("the product") never earn a point
+    if (!tot || !strong) return null;
     const n = own.length || T.length, need = n <= 2 ? 0.66 : n <= 4 ? 0.5 : 0.42;
     return got / tot >= need - 1e-9 ? { ratio: got / tot, used } : null;
   }
