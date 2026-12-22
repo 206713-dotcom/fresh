@@ -118,7 +118,7 @@
 
   /* ---------- data ---------- */
   function stageData(S) {
-    return files[S.id] || (files[S.id] = Promise.all(S.files.map(f => fetch(f + '?v=soc-15').then(r => { if (!r.ok) { console.warn('Sociology: missing', f, r.status); return ''; } return r.text(); }).catch(e => { console.warn('Sociology: failed', f, e); return ''; }))).then(texts => {
+    return files[S.id] || (files[S.id] = Promise.all(S.files.map(f => fetch(f + '?v=soc-16').then(r => { if (!r.ok) { console.warn('Sociology: missing', f, r.status); return ''; } return r.text(); }).catch(e => { console.warn('Sociology: failed', f, e); return ''; }))).then(texts => {
       const G = {}; texts.forEach(t => Guide.parseGuides(t, G));
       S.all.forEach(L => { const g = G[L.id]; if (!g) return; L.secs = g.b.filter(b => b[0] === 'h2').map(b => b[1]); L.defs = g.b.filter(b => b[0] === 'def').map(b => [b[1], b[2]]); L.studies = g.b.filter(b => b[0] === 'study');
         L.secs.forEach(x => SEARCH.push({ L, t: x, k: 1, hay: plain(x).toLowerCase() })); L.defs.forEach(d => SEARCH.push({ L, t: d[0], k: 2, hay: plain(d[0]).toLowerCase() }));
@@ -509,7 +509,7 @@
   }
 
   /* The mock papers' code, styles and text load only when #mocks or a paper is opened (js/mock.js). */
-  const MOCK_V = 'mock-1';
+  const MOCK_V = 'mock-2';
   let mockCode = null;
   const loadMock = () => mockCode || (mockCode = new Promise((ok, no) => {
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'mock.css?v=' + MOCK_V;

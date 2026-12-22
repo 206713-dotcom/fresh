@@ -60,11 +60,11 @@
     t: 'Fig. 2.2: The River Lenn at Lennbridge after two storms', k: 'dia', h: 500, c: 'Fictional data. The rainfall was the same in both storms. A cumec is one cubic metre of water a second.',
     draw(f) {
       const C = f.C, d = D(), a = GeoMock.axes(f, { x: [62, 620], y: [380, 66], xr: [0, 48], yr: [0, 80], ym: [10, 30, 50, 70], yt: [0, 20, 40, 60, 80], xt: Array.from({ length: 13 }, (_, i) => [i * 4, i % 2 ? '' : i * 4]), yl: 'Discharge (cumecs), rainfall (mm)', xl: 'Hours after the storm began' });
-      d.rain.forEach((v, i) => f.rect(a.X(i + 1) - 5, a.Y(v), 10, 380 - a.Y(v), { fill: C.cool, stroke: 'none', opacity: .55 }));
+      d.rain.forEach((v, i) => f.rect(a.X(i + 1) - 5, a.Y(v), 10, 380 - a.Y(v), { fill: '#93b4c3', stroke: 'none' }));
       f.line(62, a.Y(d.hydro.bank), 620, a.Y(d.hydro.bank), { stroke: C.bad, 'stroke-width': 1.8, 'stroke-dasharray': '7 5' }); f.text(618, a.Y(d.hydro.bank) - 8, 'Bankfull', { al: 'end', cls: 'sm halo' });
       f.path(f.smooth(d.hydro.before.map(p => [a.X(p[0]), a.Y(p[1])])), { stroke: C.moss, 'stroke-width': 3, 'stroke-dasharray': '9 5' });
       f.path(f.smooth(d.hydro.after.map(p => [a.X(p[0]), a.Y(p[1])])), { stroke: C.warm, 'stroke-width': 3.4 });
-      GeoMock.key(f, 40, 464, [[C.moss, 'Before', '9 5'], [C.warm, 'After', '']], 150); GeoMock.key(f, 350, 464, [[C.cool, 'Rainfall (both storms)']]);
+      GeoMock.key(f, 40, 464, [[C.moss, 'Before', '9 5'], [C.warm, 'After', '']], 150); GeoMock.key(f, 350, 464, [['#93b4c3', 'Rainfall (both storms)']]);
     },
   });
 
