@@ -9,7 +9,7 @@
   /* minutes of each lesson's Watch: the board lectures run about 17; Further Maths plays short videos (see watch) */
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '41');
+  const V = (EL.V = '42');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -174,14 +174,8 @@
     return lesson(best.t, best.why);
   }
   const steps = (id) => ({ watch: (EL.P.w[id] || 0) > 300, learn: !!EL.P.r[id], practise: EL.state(id) === 'qed', revise: EL.xr.has('v', id) });
-  /* line drawings for the courses */
-  const ART = {
-    ig: `<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="120" cy="120" r="60"/><circle cx="180" cy="120" r="60"/><path class="a" d="M120 120H180L150 68Z"/><circle class="d" cx="120" cy="120" r="3.5"/><circle class="d" cx="180" cy="120" r="3.5"/><circle class="d" cx="150" cy="68" r="3.5"/></svg>`,
-    ic: `<svg viewBox="0 0 300 200" aria-hidden="true"><path class="g" d="M60 160H240M60 160V30"/><path d="M90 150H210V60Z"/><path class="a" d="M90 150L210 60"/><path d="M196 150V136H210"/><circle class="d" cx="90" cy="150" r="3.5"/><circle class="d" cx="210" cy="150" r="3.5"/><circle class="d" cx="210" cy="60" r="3.5"/></svg>`,
-    am: `<svg viewBox="0 0 300 200" aria-hidden="true"><path class="g" d="M30 150H270M150 190V20"/><path d="M30 50Q50 110 70 150M230 150Q250 110 270 50"/><path class="a" d="M70 150Q150 -10 230 150"/><circle class="d" cx="70" cy="150" r="4"/><circle class="d" cx="230" cy="150" r="4"/></svg>`,
-    ma: `<svg viewBox="0 0 300 200" aria-hidden="true"><path d="M40 170C90 168 120 150 150 118S210 40 262 30"/><path class="a" d="M70 196L250 46"/><circle class="d" cx="160" cy="105" r="4"/><path class="g" d="M40 180H270M50 190V20"/></svg>`,
-    fm: `<svg viewBox="0 0 300 200" aria-hidden="true"><path class="g" d="M40 110H260M150 190V20"/><circle cx="150" cy="110" r="70"/><path class="a" d="M150 110L211 75"/><path d="M150 110L115 49"/><path class="a" d="M190 95A40 40 0 0 1 172 78"/><circle class="d" cx="211" cy="75" r="4"/><circle class="d" cx="115" cy="49" r="4"/></svg>`
-  };
+  /* line drawings for the courses and units: js/el-draw.js */
+  const ART = new Proxy({}, { get: (o, k) => EL.draw.course(k) });
 
   let io = [], cleanup = [], lecture = null;
   function teardown() {
@@ -323,6 +317,7 @@
     view.innerHTML = `
       <header class="cp" id="cp">
         <span class="cp-art" aria-hidden="true">${ART[b]}</span>
+        <div class="cp-b">
         <p class="cp-k">${esc(B.board)}</p>
         <h1 class="cp-t">${esc(B.title)}.</h1>
         <p class="cp-sub">${esc(B.blurb)}</p>
@@ -336,6 +331,7 @@
           ${b === 'am' ? '<a class="pill glass" href="#frequency/am">Past-paper frequency</a>' : ''}
           ${b === 'ig' || b === 'ic' ? '<a class="pill glass" href="../key-notes/#mathematics">Key notes</a>' : b === 'am' ? '<a class="pill glass" href="../key-notes/#additional-mathematics">Key notes</a>' : ''}
         </div>
+        </div>
       </header>
       <div class="cb">
         <div class="cb-in">
@@ -345,8 +341,8 @@
           </nav>
           <div class="units">${EL.chapters[b].map(([ch, name], i) => { const items = list.filter((t) => t.ch === ch), cc = counts(b, ch); return `
             <section class="unit" id="u-${ch}" aria-labelledby="uh-${ch}">
-              <header class="unit-h"><p class="unit-k">Unit ${i + 1}</p><h2 id="uh-${ch}">${esc(name)}</h2><p class="unit-c">${cc.n} lesson${cc.n > 1 ? 's' : ''} · ${cc.qed} mastered${EL.my.has(b) && items[0] && !EL.my.takes(items[0]) ? ' · <a href="#courses">not one of your options</a>' : ''}</p></header>
-              <ol class="lessons">${items.map((t) => { const lec = LECTURES.includes(t.id), sp = steps(t.id); return `
+              <header class="unit-h"><span class="unit-d" aria-hidden="true">${EL.draw.unit(b, ch)}</span><p class="unit-k">Unit ${i + 1}</p><h2 id="uh-${ch}">${esc(name)}</h2><p class="unit-c">${cc.n} lesson${cc.n > 1 ? 's' : ''} · ${cc.qed} mastered${EL.my.has(b) && items[0] && !EL.my.takes(items[0]) ? ' · <a href="#courses">not one of your options</a>' : ''}</p></header>
+              <ol class="lessons${items.length > 5 ? ' many' : ''}">${items.map((t) => { const lec = LECTURES.includes(t.id), sp = steps(t.id); return `
                 <li><a class="lr${t.id === n.id ? ' next' : ''}" href="#t/${t.id}">
                   <span class="lr-n">${EL.num(t.id)}</span>
                   ${dot(t.id)}
@@ -597,9 +593,9 @@
       ${Lz && Lz.hook ? `<p class="hook">${EL.mtext(esc(Lz.hook))}</p>` : ''}
       <h2 class="sec-t">Key ideas</h2>
       <ol class="ideas">${t.k.map((k, i) => `<li class="card idea${hasViz(i) ? ' has-viz' : ''}"><span class="idea-n">${i + 1}</span><div class="idea-m"><div class="idea-b">${EL.mtext(k)}</div>${words[i] ? `<p class="idea-x">${EL.mtext(esc(words[i]))}</p>` : ''}</div>${hasViz(i) ? `<canvas class="idea-viz" data-i="${i}" aria-hidden="true"></canvas>` : ''}</li>`).join('')}</ol>
-      ${dz && dz.f && dz.f.length ? `<h2 class="sec-t">Formulas, taken apart</h2><p class="sec-p">What every part means, where the formula comes from, and when to use it.</p>${EL.deep.formulas(dz.f)}` : ''}
-      ${ex.length ? `<h2 class="sec-t">Worked examples</h2><p class="sec-p">Try each one first. Then reveal the working a step at a time.</p>
-        ${ex.map((q, n) => `<div class="card ex" data-n="${n}"><p class="ex-k">Example ${n + 1}</p><div class="ex-q">${EL.mtext(q.q)}</div><ol class="ex-s">${q.sol.map((s) => `<li hidden>${EL.tex(s, true)}</li>`).join('')}<li class="ex-a" hidden>Answer: ${EL.tex(q.a)}</li></ol><button type="button" class="ax-link dark ex-go">Show the first step ${chev}</button></div>`).join('')}` : ''}
+      ${dz && dz.f && dz.f.length ? `<h2 class="sec-t">Formulas, taken apart</h2><p class="sec-p">What every part means, where the formula comes from, and when to use it.</p><div class="fxs">${EL.deep.formulas(dz.f)}</div>` : ''}
+      ${ex.length ? `<h2 class="sec-t">Worked examples</h2><p class="sec-p">Try each one first. Then reveal the working a step at a time.</p><div class="exs">
+        ${ex.map((q, n) => `<div class="card ex" data-n="${n}"><p class="ex-k">Example ${n + 1}</p><div class="ex-q">${EL.mtext(q.q)}</div><ol class="ex-s">${q.sol.map((s) => `<li hidden>${EL.tex(s, true)}</li>`).join('')}<li class="ex-a" hidden>Answer: ${EL.tex(q.a)}</li></ol><button type="button" class="ax-link dark ex-go">Show the first step ${chev}</button></div>`).join('')}</div>` : ''}
       ${!gen && wr ? `<h2 class="sec-t">A worked example</h2><div class="card ex"><div class="ex-q">${EL.mtext(wr[0].q)}</div><details><summary>Show a model answer</summary><div class="wq-a">${EL.mtext(wr[0].a)}</div></details></div>` : ''}
       ${dz && dz.s ? `<h2 class="sec-t">Solved in full</h2><p class="sec-p">An exam-style question with the reason for every step. Try it on paper first.</p>${EL.deep.solved(dz.s)}` : ''}
       ${hasSet ? `<h2 class="sec-t">Check yourself</h2><p class="sec-p">Fifteen questions, one at a time, from easy to exam-style. The last three come from earlier lessons, so you keep those fresh too. Each answer is checked straight away.</p><div class="pset" id="pset"></div>` : ''}
@@ -805,11 +801,14 @@
     const addMaths = c === 'am', core = c === 'core';
     const tab = (id, label) => `<a class="pill${id === c ? '' : ' glass'}" href="#papers/${id}"${id === c ? ' aria-current="page"' : ''}>${label}</a>`;
     view.innerHTML = `
-      <header class="cp">
+      <header class="cp cp-papers">
+        <canvas class="ph-art" data-art="hopf" aria-hidden="true"></canvas>
+        <div class="cp-b">
         <p class="cp-k">Cambridge IGCSE ${addMaths ? 'Additional Mathematics · 0606' : core ? 'Mathematics · 0580 Core' : 'Mathematics · 0580 Extended'}</p>
         <h1 class="cp-t">Past papers.</h1>
         <p class="cp-sub">See which concepts come up most and how many marks they have been worth since 2018. Open any concept for its questions in the real papers, with the mark schemes. They open on past-paper websites, in a new tab.</p>
         <div class="cp-row pp-row"><span class="pp-tabs" role="group" aria-label="Course">${tab('ig', 'IGCSE Extended')}${tab('core', 'IGCSE Core')}${tab('am', 'Add Maths')}</span><a class="pp-sit" href="#test">Sit a past-paper style paper</a></div>
+        </div>
       </header>
       <section class="frequency" aria-label="Skill frequency">
         <p class="frequency-status" role="status">Loading reviewed papers…</p>
@@ -845,7 +844,7 @@
     if (h[0] === 'book' && book(h[1])) bookPage(view, h[1]);
     else if (h[0] === 't' && EL.byId[h[1]]) topicPage(view, h[1], h[2], h[3]);
     else if (h[0] === 'papers' || h[0] === 'frequency') { sec = 'papers'; frequencyPage(view, h[1]); }
-    else if (PAGE_T[h[0]] && EL.pages[h[0]]) { sec = h[0]; EL.pages[h[0]](view, h[1], h[2], h[3]); }
+    else if (PAGE_T[h[0]] && EL.pages[h[0]]) { sec = h[0]; const r = EL.pages[h[0]](view, h[1], h[2], h[3]), at = location.hash; if (r && r.then && EL.art) r.then(() => { if (location.hash === at) cleanup.push(EL.art.mount(view)); }); }
     else if (welcome()) { location.replace('#back'); return; }
     else home(view);
     const cur = h[0] === 'book' ? h[1] : h[0] === 't' && EL.byId[h[1]] ? EL.byId[h[1]].b : '';
