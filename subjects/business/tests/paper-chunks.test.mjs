@@ -191,33 +191,49 @@ function makePracticeHarness(saved) {
 
 const flush = async () => { for (let i = 0; i < 8; i++) await new Promise(r => setImmediate(r)); };
 
-test('study site loads every Paper 1 chunk that holds the section, then prefetches the next near its end', async () => {
+/* Until 21 December 2026 opening a section fetched every chunk that holds one of its cases (about 27 MB over the six
+   sections). Now it fetches the chunk with the case on screen, each further case fetches its own, and only a search
+   loads the bank. */
+test('study site opens Paper 1 with one chunk, fetches others as cases are opened, and prefetches the next near its end', async () => {
   const p1 = readJSON('data/paper1-index.json');
   const unit = p1.unit_positions['1'];
+  const chunksOf = h => h.fetched.map(u => /paper1-section-(\d+)\.json/.exec(u)).filter(Boolean).map(m => +m[1]);
+  const chunkOf = g => p1.sections.find(s => g >= s.start && g <= s.end).n;
   const local = unit.findIndex(g => g >= p1.sections[0].end - 10);
   const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', at: { 'p1-1': local } }) });
   const resp = await h.api.lazyBank(1);
   assert.equal(resp.ok, true, `fetched: ${h.fetched.join(', ')}`);
   const bank = await resp.json();
   await flush();
-  const chunkFetches = h.fetched.filter(u => /paper1-section-\d+\.json/.test(u));
-  /* Section 1's 1,000 cases are spread over ~20 of the 60 chunks: loading only
-     chunk 1 is what made the page say "Case 1 of 17". */
-  const needed = new Set(unit.map(g => Math.ceil(g / p1.chunkSize)));
-  assert.equal(chunkFetches.length, needed.size,
-    `every chunk holding a Section 1 case is fetched (${needed.size} of ${p1.sections.length})`);
-  assert.ok(chunkFetches.length > 1 && chunkFetches.length < p1.sections.length,
-    'more than one chunk, but never the whole bank');
+  assert.deepEqual(chunksOf(h), [chunkOf(unit[local])], 'only the chunk with the case on screen');
+  assert.equal(bank.length, p1.sections[0].count);
+  /* The section is still whole: its size comes from the index, not from what is loaded ("Case 1 of 17" was the bug). */
   assert.equal(bank.total, 6000);
-  /* The count comes from the data, not from a literal: 1,000 cases in Section 1. */
   assert.equal(bank.caseCount('1'), unit.length);
-  assert.equal(bank.length, needed.size * p1.chunkSize,
-    'the lazy bank holds the loaded chunks (and nothing else)');
-  const inUnit = bank.filter(s => String(s.unit).startsWith('Unit 1:'));
-  assert.equal(inUnit.length, unit.length, 'every Section 1 case is loaded and filtered');
+
+  const far = unit.findIndex(g => chunkOf(g) > 10), g = unit[far], sec = p1.sections[chunkOf(g) - 1];
+  const sc = await bank.caseAt('1', far);
+  assert.equal(sc.scenario_id, readJSON(`data/${sec.raw}`)[g - sec.start].scenario_id, 'a case in another chunk opens');
+  assert.deepEqual(chunksOf(h), [1, sec.n], 'with one more chunk');
+  await bank.caseAt('1', far);
+  assert.equal(chunksOf(h).length, 2, 'and the chunk is kept');
+
+  bank.prefetch();
   await flush();
-  assert.ok(h.fetched.some(u => /paper1-section-2\.json/.test(u)),
-    'within 10 cases of the chunk end, the next chunk is prefetched');
+  assert.deepEqual(chunksOf(h), [1, sec.n, 2], 'within 10 cases of the chunk end, the next chunk is prefetched');
+  assert.ok(!h.fetched.some(u => /paper1\.json/.test(u)), 'the monolithic bank is never fetched');
+});
+
+test('study site loads all of Paper 1 for a search, and finds every case the section offers', async () => {
+  const p1 = readJSON('data/paper1-index.json'), unit = p1.unit_positions['1'], out = new Set(p1.left_out);
+  const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', q: 'bakery', at: {} }) });
+  const bank = await (await h.api.lazyBank(1)).json();
+  await flush();
+  assert.equal(new Set(h.fetched.filter(u => /paper1-section-\d+\.json/.test(u))).size, p1.sections.length);
+  const offered = unit.filter(g => !out.has(g)).length;
+  assert.ok(offered > 0 && offered < unit.length);
+  assert.equal(bank.filter(s => String(s.unit).startsWith('Unit 1:')).length, offered);
+  assert.equal(bank.kept('1').length, offered);
   assert.ok(!h.fetched.some(u => /paper1\.json/.test(u)), 'the monolithic bank is never fetched');
 });
 

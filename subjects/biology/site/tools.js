@@ -777,7 +777,7 @@ export function createTools(ctx) {
       if (e.target.closest('#stYes')) {
         const keep = L().prefs, fresh = defaults(); fresh.prefs = { ...fresh.prefs, ...keep };
         if (!save(fresh)) { msg('#stRMsg', 'Could not reset. Try again.'); return; }
-        try { ['bio.practice', 'bio.pr', 'bio.fcstart', 'bio.mis.filter', ...lsKeys('bio.lab.')].forEach(k => localStorage.removeItem(k)); } catch (er) { }
+        try { ['bio.practice', 'bio.pr', 'bio.fcstart', 'bio.mis.filter', 'bio.place', ...lsKeys('bio.lab.')].forEach(k => localStorage.removeItem(k)); } catch (er) { }
         $('#stConfirm', root).hidden = true; $('#stSizes', root).innerHTML = sizes().map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join(''); msg('#stRMsg', 'Your progress has been deleted.');
       }
     });

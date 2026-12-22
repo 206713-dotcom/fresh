@@ -48,7 +48,7 @@
 .au-staff{display:block;width:100%;height:auto;color:var(--ink);overflow:visible}
 .au-staff .clef{font-family:ScoreClefs,'Noto Music',serif}
 .au-staff .acc{font-family:'Noto Music','Segoe UI Symbol',serif}
-.au-staff .tsig{font:700 1em/1 var(--display)}
+.au-staff .tsig{font-family:Georgia,"Source Serif 4",serif;font-weight:700}
 .au-staff .bn{font-family:var(--display);opacity:.55}
 .au-staff .mk{font:italic 600 1em var(--body)}
 .au-barhit{fill:transparent;cursor:pointer;transition:fill .15s}

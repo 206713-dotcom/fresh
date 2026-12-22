@@ -29,6 +29,7 @@
   const words = arr => arr.join(' ').split(/\s+/).length;
   const pointsFor = id => lessonPoints[id] || foundationPoints[id] || [];
   const LESSONS = [], BY = {}, CH = [];
+  const DEEP_WORDS = 330; // about how long a Go deeper section is (lesson-deep.js, loaded later), so the reading time counts it
   catalog.forEach((c, ci) => {
     const T = { i: ci, n: ci < 6 ? String(ci + 1) : 'Skills', title: c.title, hash: 'c' + (ci + 1), groups: [], lessons: [] };
     c.groups.forEach(g => { const G = { title: g.title, lessons: [], code: ci < 6 ? `${ci + 1}.${T.groups.length + 1}` : '' }; T.groups.push(G);
@@ -36,7 +37,7 @@
         const e = explanations[l.id] || [l.title], note = syllabusNotes[l.id], pts = pointsFor(l.id);
         const text = [...e.slice(1), ...(note ? note.paragraphs : []), ...pts.map(p => p.join(' ')), ...(workedNotes[l.id] || [])];
         const L = { id: 'l' + l.id, num: l.id, title: l.title, source: l.url || 'https://www.savemyexams.com/igcse/economics/cie/25/revision-notes/', group: g.title, topic: T, code: `${T.n === 'Skills' ? 'S' : T.n}.${T.lessons.length + 1}`,
-          blurb: firstSentence(e[1] || ''), codes: note ? note.codes : [], mins: Math.max(3, Math.round(words(text) / 190)), np: pts.length, nc: (flashcardDecks[l.id] || []).length };
+          blurb: firstSentence(e[1] || ''), codes: note ? note.codes : [], mins: Math.max(3, Math.round((words(text) + DEEP_WORDS) / 190)), np: pts.length, nc: (flashcardDecks[l.id] || []).length };
         L.topics = [...new Set(L.codes.map(c => c.split('.').slice(0, 2).join('.')))];
         T.lessons.push(L); G.lessons.push(L); LESSONS.push(L); BY[L.id] = L;
       });
@@ -372,8 +373,9 @@
      a worked example, common mistakes as Not this / Write this, and an exam tip, added as the notes' last section. */
   function deepHtml(d, n) {
     const fig = f => f ? window.econDeepFigure(f) : '';
+    const chain = c => c ? `<section class="deep-chain"><h3 class="deep-h">Chain of reasoning</h3><p><b>${esc(c[0])}</b></p><ol>${c[1].map(t => `<li>${esc(t)}</li>`).join('')}</ol></section>` : '';
     const table = t => t ? `<div class="deep-table"><table class="syllabus-table"><thead><tr>${t[0].map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
-    return `<h2 id="sec-${n}" data-secno="${n}"><i>${n}</i><span>Go deeper</span></h2><div class="deep">${d.steps.map(p => `<p>${esc(p)}</p>`).join('')}${fig(d.fig)}${fig(d.fig2)}${table(d.table)}
+    return `<h2 id="sec-${n}" data-secno="${n}"><i>${n}</i><span>Go deeper</span></h2><div class="deep">${d.steps.map(p => `<p>${esc(p)}</p>`).join('')}${chain(d.chain)}${fig(d.fig)}${fig(d.fig2)}${table(d.table)}
       ${d.ex ? `<div class="call exam"><span class="lbl">Worked example · ${esc(d.ex[0])}</span>${esc(d.ex[1])}</div>` : ''}
       ${d.not && d.not.length ? `<h3 class="deep-h">Common mistakes</h3><div class="deep-nw">${d.not.map(([no, yes]) => `<div class="nw"><p class="nw-no"><b>Not this</b>${esc(no)}</p><p class="nw-yes"><b>Write this</b>${esc(yes)}</p></div>`).join('')}</div>` : ''}
       ${d.tip ? `<div class="call deep-tip"><span class="lbl">Exam tip</span>${esc(d.tip)}</div>` : ''}</div>`;
@@ -384,11 +386,14 @@
       const d = window.lessonDeep[lessonView.L.num], notes = $('.notes', view);
       if (!d || !notes || $('.deep', notes)) return;
       const n = notes.querySelectorAll('h2[data-secno]').length + 1;
+      // a page opened at its flashcards (#l2881/cards), or already read past the notes, stays where it is
+      const after = $('#lesson-flashcards'), was = after ? after.getBoundingClientRect().top : innerHeight;
       notes.insertAdjacentHTML('beforeend', deepHtml(d, n));
+      if (was < innerHeight / 2) window.scrollBy({ top: after.getBoundingClientRect().top - was, behavior: 'instant' });
       const chips = $('.sec-chips', view); if (chips) chips.insertAdjacentHTML('beforeend', `<button type="button" class="chip" data-sec="${n}">${n}. Go deeper</button>`);
       const toc = $('.rail.toc .rail-box', view); if (toc) toc.insertAdjacentHTML('beforeend', `<a href="#${lessonView.L.id}" data-sec="${n}"><span>${n}. Go deeper</span></a>`);
     };
-    if (window.lessonDeep) show(); else loadQuestionScript('lesson-deep.js?v=2').then(show, () => { });
+    if (window.lessonDeep) show(); else loadQuestionScript('lesson-deep.js?v=3').then(show, () => { });
   }
   function loadLessonPractice(lessonView, points) {
     const { L } = lessonView;
@@ -402,7 +407,12 @@
       moreQs();
       const pool = WRITTEN(bank);
       const related = pool.filter(q => L.topics.length ? L.topics.includes(q.topic) : q.c === L.topic.i);
-      const pick = seeded(related, L.num).sort((a, b) => a.marks - b.marks).slice(0, 3);
+      // one short, one 6-mark and one 8-mark question, each the closest to this lesson's own words
+      const plain = s => String(s).toLowerCase().match(/[a-z]{4,}/g) || [];
+      const own = new Set([L.title, ...points.map(p => p[0]), ...(syllabusNotes[L.num] ? [syllabusNotes[L.num].title] : [])].flatMap(plain).filter(w => !/^(what|which|with|when|from|that|does|have|and|causes|consequences|effects|policies|used|types|between|different|measures|change|changes)$/.test(w)).map(w => w.slice(0, 6)));
+      const fit = q => new Set(plain(q.q).map(w => w.slice(0, 6)).filter(w => own.has(w))).size;
+      const best = marks => seeded(related.filter(q => marks.includes(q.marks)), L.num).sort((a, b) => fit(b) - fit(a))[0];
+      const pick = [best([2]) || best([4]), best([6]), best([8])].filter(Boolean);
       if (!pick.length) {
         $('#lessonWrittenBlock').hidden = true;
         return;
@@ -821,7 +831,7 @@
     if (h === 'economics') vBoard(); else if (h === 'models') vDiagrams(); else if (h === 'films') vExamples(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (page === 'practice') vPractice(params); else if (h === 'tools') vTools(); else if (h.startsWith('tool/')) vTool(h.slice(5));
     else if (TOP[h]) vChapter(TOP[h]); else if (BY[page]) {
       vLesson(BY[page]);
-      if (params[0] === 'cards') $('#lesson-flashcards')?.scrollIntoView({ block: 'start' });
+      if (params[0] === 'cards') $('#lesson-flashcards')?.scrollIntoView({ behavior: 'instant', block: 'start' });
     } else vBoard();
 
   }

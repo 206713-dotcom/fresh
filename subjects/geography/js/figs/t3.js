@@ -318,7 +318,7 @@
       lay(Y(15), 'Under canopy', 'the understorey: younger trees and smaller species growing in shade.');
       lay(Y(4), 'Shrub layer', 'shrubs and young plants a few metres high, in deep shade.');
       f.label(476, Y(0) + 1, 'Forest floor', { at: [500, Y(0) + 16], d: 'dark and damp, as very little sunlight gets through. Covered in a thin layer of leaf litter that decomposes quickly.' });
-      f.label(178, Y(0.6), 'Buttress roots', { at: [204, 410], al: 'start', d: 'large roots that spread out from the base of a tall tree to support it in shallow soil.' });
+      f.label(178, Y(0.6), 'Buttress roots', { at: [204, 410], al: 'start', d: 'large roots that spread out from the base of a tall tree to support it, as its other roots are shallow.' });
       f.label(240, Y(12), 'Liana', { at: [300, Y(9)], al: 'start', d: 'a woody climber rooted in the ground that grows up trees to reach the light.' });
       f.label(194, Y(44), 'Epiphyte', { at: [262, Y(41.5)], al: 'start', d: 'a plant, such as an orchid or bromeliad, that grows on a branch high up to reach light and takes water from the air.' });
     }

@@ -118,7 +118,7 @@
 
   /* ---------- data ---------- */
   function stageData(S) {
-    return files[S.id] || (files[S.id] = Promise.all(S.files.map(f => fetch(f + '?v=soc-14').then(r => { if (!r.ok) { console.warn('Sociology: missing', f, r.status); return ''; } return r.text(); }).catch(e => { console.warn('Sociology: failed', f, e); return ''; }))).then(texts => {
+    return files[S.id] || (files[S.id] = Promise.all(S.files.map(f => fetch(f + '?v=soc-16').then(r => { if (!r.ok) { console.warn('Sociology: missing', f, r.status); return ''; } return r.text(); }).catch(e => { console.warn('Sociology: failed', f, e); return ''; }))).then(texts => {
       const G = {}; texts.forEach(t => Guide.parseGuides(t, G));
       S.all.forEach(L => { const g = G[L.id]; if (!g) return; L.secs = g.b.filter(b => b[0] === 'h2').map(b => b[1]); L.defs = g.b.filter(b => b[0] === 'def').map(b => [b[1], b[2]]); L.studies = g.b.filter(b => b[0] === 'study');
         L.secs.forEach(x => SEARCH.push({ L, t: x, k: 1, hay: plain(x).toLowerCase() })); L.defs.forEach(d => SEARCH.push({ L, t: d[0], k: 2, hay: plain(d[0]).toLowerCase() }));
@@ -242,7 +242,7 @@
         <h2>What is inside a lecture</h2>
         <ul><li><strong>First look:</strong> the whole lecture in a few sentences.</li><li><strong>Notes:</strong> every concept, with tables, diagrams and real-world examples from around the world.</li><li><strong>Key studies:</strong> who did what, what they found, and how to use and criticise it.</li><li><strong>Live models and films</strong> on the lectures marked Live or Film.</li><li><strong>What earns the marks:</strong> the wording that mark schemes reward, with a mode that hides the answers.</li><li><strong>Check yourself:</strong> ${nQ.toLocaleString('en-GB')} questions across the site: multiple choice, short answers marked on your device, and essay questions with plans and a guide to the levels.</li></ul>
         <h2>Honest notes</h2>
-        <ul>${IDX.stages.map(s => `<li><strong>${s.label}:</strong> ${esc(s.source)}</li>`).join('')}<li>IGCSE was checked point by point against the Cambridge IGCSE Sociology 0495 syllabus for 2025 to 2027, and AS and A Level against the Cambridge 9699 syllabus for 2027 and 2028. The <a href="#coverage">syllabus coverage</a> page lists every point and the lectures that teach it.</li><li>The questions are original, written in the Cambridge style. They are not past-paper questions, and the level guides are our own, not official mark schemes.</li><li>AS and A Level essays carry the marks of the 9699 papers: 26 for the essay on Papers 1, 2 and 3, and 35 for each Paper 4 essay. IGCSE extended questions are 15-mark practice essays; check a recent paper for the exact tariff of each part.</li><li>Short answers are marked by looking for key ideas, so always compare your answer with the model too.</li><li>Your ticks and scores are saved in this browser only. There are no accounts.</li><li>Found a mistake? Tell Fresh through the <a href="../../contacts.html">contacts page</a>.</li></ul>
+        <ul>${IDX.stages.map(s => `<li><strong>${s.label}:</strong> ${esc(s.source)}</li>`).join('')}<li>IGCSE was checked point by point against the Cambridge IGCSE Sociology 0495 syllabus for 2025 to 2027, and AS and A Level against the Cambridge 9699 syllabus for 2027 and 2028. The <a href="#coverage">syllabus coverage</a> page lists every point and the lectures that teach it.</li><li>The questions are original, written in the Cambridge style. They are not past-paper questions, and the level guides are our own, not official mark schemes.</li><li>AS and A Level essays carry the marks of the 9699 papers: 26 for the essay on Papers 1, 2 and 3, and 35 for each Paper 4 essay. IGCSE extended questions carry the marks of the 0495 papers: 10 for research methods (Paper 1, Question 1(d)) and 14 for the other topics (part (f)). The <a href="#mocks">mock papers</a> have every part of a question.</li><li>Short answers are marked by looking for key ideas, so always compare your answer with the model too.</li><li>Your ticks and scores are saved in this browser only. There are no accounts.</li><li>Found a mistake? Tell Fresh through the <a href="../../contacts.html">contacts page</a>.</li></ul>
       </div></div>`;
   }
 
@@ -257,7 +257,7 @@
         <div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div>
         <div class="col-stat"><span>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lecture')}</span><span>${d} done</span></div>
         <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`; }).join('')}</div>
-      <div class="toolrow"><a class="toolcard panel" href="#studies"><b>Key studies</b><span>Every study on the site, with what it found and how to use it.</span></a><a class="toolcard panel" href="#models"><b>Live models</b><span>Change a society and watch what happens: sampling, inequality, labelling and more.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>Every definition, as cards you can flip.</span></a><a class="toolcard panel" href="#quiz"><b>Quick quiz</b><span>Ten questions from any stage, marked as you go.</span></a><a class="toolcard panel" href="#coverage"><b>Syllabus coverage</b><span>Every Cambridge syllabus point, with the lectures that teach it.</span></a></div>
+      <div class="toolrow"><a class="toolcard panel" href="#studies"><b>Key studies</b><span>Every study on the site, with what it found and how to use it.</span></a><a class="toolcard panel" href="#models"><b>Live models</b><span>Change a society and watch what happens: sampling, inequality, labelling and more.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>Every definition, as cards you can flip.</span></a><a class="toolcard panel" href="#quiz"><b>Quick quiz</b><span>Ten questions from any stage, marked as you go.</span></a><a class="toolcard panel" href="#mocks"><b>Mock papers</b><span>Full IGCSE Paper 1 and Paper 2, with a timer, mark schemes and model answers.</span></a><a class="toolcard panel" href="#coverage"><b>Syllabus coverage</b><span>Every Cambridge syllabus point, with the lectures that teach it.</span></a></div>
     </div>`;
   }
 
@@ -267,7 +267,7 @@
     const d = stageDone(S);
     view.innerHTML = `<div class="page" style="${hue(S)}">${crumbs([['#sociology', 'Sociology'], ['', S.label]])}
       <div class="stage-head"><header class="page-head" style="margin:0"><p class="kicker">${S.years}</p><h1>${S.label} Sociology</h1><p>${esc(S.sub)}. ${esc(S.source)}</p></header>
-        <div class="stage-meta">${['igcse', 'as', 'alevel'].includes(S.id) ? `<a class="chip" href="#coverage" style="justify-self:start">Syllabus coverage ${ARROW}</a>` : ''}<span>${d} of ${S.all.length} lectures done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span>${plural(S.topics.length, 'topic')} · ${S.all.reduce((a, l) => a + (l.ns || 0), 0)} concepts · ${S.all.reduce((a, l) => a + (l.q || 0), 0)} questions</span></div></div>
+        <div class="stage-meta">${S.id === 'igcse' ? `<a class="chip" href="#mocks" style="justify-self:start">Mock papers ${ARROW}</a>` : ''}${['igcse', 'as', 'alevel'].includes(S.id) ? `<a class="chip" href="#coverage" style="justify-self:start">Syllabus coverage ${ARROW}</a>` : ''}<span>${d} of ${S.all.length} lectures done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span>${plural(S.topics.length, 'topic')} · ${S.all.reduce((a, l) => a + (l.ns || 0), 0)} concepts · ${S.all.reduce((a, l) => a + (l.q || 0), 0)} questions</span></div></div>
       ${S.topics.map(T => `<section class="topic panel"><div class="topic-no"><b>${T.n}</b>${icon(T.domain)}</div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lecture')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}
     </div>`;
   }
@@ -284,7 +284,8 @@
   }
 
   const LEVELS = {
-    15: [['13–15', 'Detailed, accurate knowledge of several views and studies, applied closely to the question. Sustained evaluation on both sides and a clear, justified conclusion.'], ['9–12', 'Good knowledge with some studies, mostly applied to the question. Some evaluation, perhaps one-sided or not fully developed.'], ['5–8', 'Some relevant knowledge, mostly descriptive. Little application or evaluation.'], ['1–4', 'A few basic points, loosely linked to the question.']],
+    10: [['8–10', 'Good knowledge. Two developed points on each side, in sociological terms, and a judgement that answers the question.'], ['4–7', 'Some knowledge and some developed points. May have no conclusion. An answer on one side only cannot get more than 5.'], ['1–3', 'Limited, common-sense or list-like points, often on one side.']],
+    14: [['12–14', 'Excellent knowledge of the debate. Three developed points with evidence on each side, and a balanced conclusion.'], ['8–11', 'Good knowledge. Both sides covered, with some points well developed, but it may lack balance.'], ['4–7', 'Some knowledge, partly developed. An answer on one side only cannot get more than 6.'], ['1–3', 'Limited knowledge. Short, list-like, often on one side, with no conclusion.']],
     26: [['21–26', 'Wide, detailed and accurate knowledge of theories, concepts and studies. Sharp interpretation and application to the question. Evaluation throughout, weighing views against each other and against evidence, leading to a justified conclusion.'], ['14–20', 'Good range of knowledge, clearly applied. Evaluation is explicit but may be uneven or limited to listing criticisms.'], ['7–13', 'Some relevant knowledge and studies, partly applied. Evaluation mostly sets views side by side rather than weighing them.'], ['1–6', 'Limited, sometimes inaccurate knowledge with little focus on the question and little or no evaluation.']],
     35: [['28–35', 'Wide, detailed and accurate knowledge of theories, concepts and studies, used with confidence. Sustained analysis and evaluation that weighs arguments and evidence throughout, with a well-supported conclusion that answers the question set.'], ['19–27', 'Good range of accurate knowledge, well applied. Clear evaluation of several views, though not always developed or balanced.'], ['10–18', 'Some relevant knowledge, partly applied; evaluation is limited or mostly lists criticisms.'], ['1–9', 'Limited knowledge with little focus on the question and little or no evaluation.']],
   };
@@ -321,6 +322,7 @@
       ${nq ? `<section class="block"><h2>Check yourself</h2><p class="sub">Original questions in the exam style, marked here on your device.</p><div class="quiz">${quizHtml(rec)}</div></section>` : ''}
       <div class="done-row"><p>${isDone ? 'You have finished this lecture.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <nav class="lect-nav" aria-label="Lectures">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${prev.code} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${next.code} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${S.label}</small><b>Back to all topics</b></a>`}</nav>`;
+    const kept = drafts()[L.id] || {}; $$('.quiz textarea', view).forEach(t => { if (kept[t.id]) { t.value = kept[t.id]; countWords(t); } });
     $$('[data-fig]', view).forEach(el => Widgets.mount(el.dataset.fig, el));
     $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, el.dataset.film)));
     if (window.IntersectionObserver) {
@@ -470,20 +472,25 @@
   function vQuiz() {
     document.title = 'Quick quiz · Fresh Sociology';
     let stage = store.get('soc.qzStage', 'igcse'); if (!STAGE[stage]) stage = IDX.stages[0].id;
-    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Quick quiz']])}<header class="page-head"><h1>Quick quiz</h1><p>Ten multiple-choice questions drawn from across a stage. Each one links back to the lecture it came from.</p></header>
-      <div class="quiz-top"><span class="seg" id="qzStage">${IDX.stages.map(S => `<button type="button" data-v="${S.id}" class="${S.id === stage ? 'is-on' : ''}">${S.label}</button>`).join('')}</span><button type="button" class="chip" id="qzNew">New quiz</button><span class="quiz-score" id="qzScore"></span></div>
+    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Quick quiz']])}<header class="page-head"><h1>Quick quiz</h1><p>Ten multiple-choice questions from a whole stage or one topic. Each one links back to the lecture it came from.</p></header>
+      <div class="quiz-top"><span class="seg" id="qzStage">${IDX.stages.map(S => `<button type="button" data-v="${S.id}" class="${S.id === stage ? 'is-on' : ''}">${S.label}</button>`).join('')}</span><span class="ctl qz-topic"><select id="qzTopic" aria-label="Choose a topic"></select></span><button type="button" class="chip" id="qzNew">New quiz</button><span class="quiz-score" id="qzScore"></span></div>
       <div class="quiz panel" style="padding:18px" id="qzBox"><p class="def-wait">Choosing questions…</p></div></div>`;
-    let Q = [], right = 0, answered = 0;
+    let Q = [], right = 0, answered = 0, topic = '';
+    const extra = T => /not examined/.test(T.title);   // IGCSE Media: asked only when it is chosen
+    const topics = () => { const Ts = STAGE[stage].topics; $('#qzTopic').innerHTML = `<option value="">${Ts.some(extra) ? 'All examined topics' : 'All topics'}</option>` + Ts.map(T => `<option value="${T.n}">${T.n} · ${esc(T.title)}</option>`).join(''); topic = ''; };
+    const from = () => STAGE[stage].topics.filter(T => topic ? T.n === topic : !extra(T)).flatMap(T => T.lectures);
     const score = () => { $('#qzScore').innerHTML = `<b>${right}</b> / ${answered} so far`; };
-    const make = () => stageData(STAGE[stage]).then(G => { if (!here('quiz')) return; const pool = STAGE[stage].all.flatMap(L => (G[L.id] ? G[L.id].c : []).map((q, k) => [L, q, k])); for (let i = pool.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [pool[i], pool[j]] = [pool[j], pool[i]]; } Q = pool.slice(0, 10); right = answered = 0; score();
+    const make = () => stageData(STAGE[stage]).then(G => { if (!here('quiz')) return; const pool = from().flatMap(L => (G[L.id] ? G[L.id].c : []).map((q, k) => [L, q, k])); for (let i = pool.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [pool[i], pool[j]] = [pool[j], pool[i]]; } Q = pool.slice(0, 10); right = answered = 0; score();
       $('#qzBox').innerHTML = Q.length ? Q.map(([L, q], i) => `<div class="q" data-qz="${i}"><div class="q-top"><p><span class="kicker" style="display:block;margin-bottom:4px;${hue(L.stage)}">${i + 1} · ${L.stage.label} ${L.code} ${esc(L.title)}</span>${inline(q.q)}</p><i>1 mark</i></div><div class="opts">${q.o.map((o, k) => `<button type="button" data-o="${k}">${inline(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('') : '<p class="def-wait">No questions yet for this stage.</p>'; }).catch(() => { });
-    $('#qzStage').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stage = b.dataset.v; store.set('soc.qzStage', stage); $$('#qzStage button').forEach(x => x.classList.toggle('is-on', x === b)); make(); });
+    $('#qzStage').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stage = b.dataset.v; store.set('soc.qzStage', stage); $$('#qzStage button').forEach(x => x.classList.toggle('is-on', x === b)); topics(); make(); });
+    $('#qzTopic').addEventListener('change', e => { topic = e.target.value; make(); });
     $('#qzNew').addEventListener('click', make);
     $('#qzBox').addEventListener('click', e => { const o = e.target.closest('[data-o]'), qEl = e.target.closest('[data-qz]'); if (!o || !qEl) return; const [L, q, qi] = Q[+qEl.dataset.qz], pick = +o.dataset.o, ok = pick === q.a; answered++; if (ok) right++; stats.c++; if (ok) stats.cr++; saveStats(); score();
       if (ok) points(3, 'Correct quiz answer', 'practice:' + L.id + ':c:' + qi);
       $$('.opts button', qEl).forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); }); const fb = $('.fb', qEl); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${inline(q.y)} <a href="#${L.id}">Read the lecture ${ARROW}</a>`; Snd.tick(ok);
-      if (answered === Q.length) { const pct = Math.round(right / Q.length * 100); $('#qzScore').innerHTML = `<b>${right}</b> / ${Q.length} · ${pct}%`; } });
-    make();
+      if (answered === Q.length) { const pct = Math.round(right / Q.length * 100); $('#qzScore').innerHTML = `<b>${right}</b> / ${Q.length} · ${pct}%`; $('#qzBox').insertAdjacentHTML('beforeend', `<div class="done-row"><p>You got ${right} out of ${Q.length}.</p><button type="button" class="btn small" data-qzmore>New quiz</button></div>`); } });
+    $('#qzBox').addEventListener('click', e => { if (e.target.closest('[data-qzmore]')) { make(); window.scrollTo(0, 0); } });
+    topics(); make();
   }
 
   // Every point of the Cambridge syllabus, in our own short words, with the lectures that teach it.
@@ -501,13 +508,28 @@
     }).catch(() => { const box = $(`[data-cov="${S.id}"]`); if (box) box.innerHTML = '<p class="def-wait">The coverage list for this stage is not available yet.</p>'; }));
   }
 
+  /* The mock papers' code, styles and text load only when #mocks or a paper is opened (js/mock.js). */
+  const MOCK_V = 'mock-2';
+  let mockCode = null;
+  const loadMock = () => mockCode || (mockCode = new Promise((ok, no) => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'mock.css?v=' + MOCK_V;
+    const css = new Promise(done => { l.onload = l.onerror = done; }), s = document.createElement('script'); s.src = 'js/mock.js?v=' + MOCK_V;
+    s.onload = () => css.then(ok); s.onerror = () => { mockCode = null; l.remove(); s.remove(); no(new Error('mock.js')); }; document.head.append(l, s);
+  }));
+  function vMock(h) {
+    document.title = 'Mock papers · Fresh Sociology';
+    view.innerHTML = '<div class="page"><p class="def-wait">Opening the mock papers…</p></div>';
+    loadMock().then(() => { if (here(h)) SocMock.open(h); }).catch(() => { if (here(h)) view.innerHTML = '<div class="page"><p class="def-wait">The mock papers did not load. Check your connection, then reload the page.</p></div>'; });
+  }
+
   function vRecord() {
     document.title = 'Your record · Fresh Sociology';
     view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Your record']])}<header class="page-head"><h1>Your record</h1><p>What you have done on this device. Nothing leaves your browser.</p></header>
       <div class="rec-grid">${IDX.stages.map(S => { const d = stageDone(S); return `<a class="rec-card panel" href="#${S.hash}" style="${hue(S)}"><span class="kicker">${S.label}</span><b>${d} / ${S.all.length}</b><span>lectures done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div></a>`; }).join('')}
         <div class="rec-card panel" style="--hue:var(--coral)"><span class="kicker">Multiple choice</span><b>${stats.cr} / ${stats.c}</b><span>answered correctly${stats.c ? ` · ${pc(stats.cr, stats.c)}%` : ''}</span></div>
         <div class="rec-card panel" style="--hue:var(--teal)"><span class="kicker">Written answers</span><b>${stats.qm} / ${stats.qk}</b><span>marks across ${plural(stats.q, 'marked answer')}</span></div>
-        <div class="rec-card panel" style="--hue:var(--violet)"><span class="kicker">Extended answers</span><b>${stats.e}</b><span>essays checked against a plan</span></div></div>
+        <div class="rec-card panel" style="--hue:var(--violet)"><span class="kicker">Extended answers</span><b>${stats.e}</b><span>essays checked against a plan</span></div>
+        ${Object.entries(store.get('soc.mocks', {})).filter(([, r]) => Array.isArray(r) && r[0]).map(([id, r]) => `<a class="rec-card panel" href="#mock/${id}" style="--hue:var(--igcse)"><span class="kicker">Mock · Paper ${id[1]} ${id[2].toUpperCase()}</span><b>${r[0].got} / ${r[0].out}</b><span>your last result</span></a>`).join('')}</div>
       <div class="hm-row" style="margin-top:22px"><button type="button" class="chip" data-act="reset-record">Clear my record on this device</button></div></div>`;
   }
 
@@ -530,9 +552,9 @@
       fb.hidden = false; fb.className = 'fb ' + (r.score === q.k ? 'ok' : r.score ? '' : 'no'); fb.innerHTML = `<b>${r.score} out of ${q.k}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}<ul class="pts">${q.p.map((p, k) => `<li class="${r.hits[k] ? 'hit' : 'miss'}">${inline(p[0])}</li>`).join('')}</ul>${model}<p style="margin-top:6px;color:var(--ink-3);font-size:14px">Marked by looking for key ideas, so check your answer against the model as well.</p>`; Snd.tick(r.score === q.k); return true;
     }
     if (kind === 'e' && act) {
-      const q = rec.e[i], txt = $('textarea', qEl).value.trim(), words = txt ? txt.split(/\s+/).length : 0, lv = LEVELS[q.k] || LEVELS[q.k >= 30 ? 35 : q.k >= 20 ? 26 : 15];
+      const q = rec.e[i], txt = $('textarea', qEl).value.trim(), words = txt ? txt.split(/\s+/).length : 0, lv = LEVELS[q.k] || LEVELS[q.k >= 30 ? 35 : q.k >= 20 ? 26 : q.k > 10 ? 14 : 10];
       const planHtml = `<b>A plan that would reach the top level</b><ol class="plan">${q.p.map(p => `<li>${inline(p[0])}</li>`).join('')}</ol><p style="margin-top:10px"><b>A strong opening.</b> ${inline(q.a)}</p><div class="levels"><p style="font-size:13px;color:var(--ink-3)">A guide to the levels (our own guide, not an official mark scheme):</p>${lv.map(l => `<div><b>${l[0]}</b><span>${esc(l[1])}</span></div>`).join('')}</div>`;
-      if (act.dataset.act === 'plan' || words < 60) { fb.hidden = false; fb.className = 'fb'; fb.innerHTML = (act.dataset.act === 'essay' && words < 60 ? `<p style="margin-bottom:8px"><b>Write a bit more first.</b> An answer for ${q.k} marks usually needs at least ${q.k >= 20 ? 600 : 350} words. Here is the plan to help.</p>` : '') + planHtml; return true; }
+      if (act.dataset.act === 'plan' || words < 60) { fb.hidden = false; fb.className = 'fb'; fb.innerHTML = (act.dataset.act === 'essay' && words < 60 ? `<p style="margin-bottom:8px"><b>Write a bit more first.</b> An answer for ${q.k} marks usually needs at least ${q.k >= 20 ? 600 : q.k > 10 ? 350 : 220} words. Here is the plan to help.</p>` : '') + planHtml; return true; }
       const cover = q.p.map(p => { const words = plain(p[0]).toLowerCase().match(/[a-z]{5,}/g) || []; const key = words.filter(w => !/^(their|there|which|about|would|could|should|these|those|where|while|other|after|before|being|because|reach|level|point|points|answer|question|define|explain|evaluate|conclusion)$/.test(w)); const t = Guide.norm(txt); return key.length ? key.filter(w => t.includes(' ' + w.slice(0, Math.max(5, w.length - 2)))).length / key.length >= 0.34 : false; });
       stats.e++; saveStats(); if (words >= 150) points(10, 'Essay practice checked', claim);
       fb.hidden = false; fb.className = 'fb'; fb.innerHTML = `<b>${words} words.</b> Here is how your essay lines up with a top-level plan. A tick means your essay seems to cover that point; check each one yourself.<ul class="pts">${q.p.map((p, k) => `<li class="${cover[k] ? 'hit' : 'miss'}">${inline(p[0])}</li>`).join('')}</ul><p style="margin-top:10px"><b>A strong opening.</b> ${inline(q.a)}</p><div class="levels"><p style="font-size:13px;color:var(--ink-3)">Now place your essay in a level (our own guide, not an official mark scheme):</p>${lv.map(l => `<div><b>${l[0]}</b><span>${esc(l[1])}</span></div>`).join('')}</div>`; Snd.tick(true); return true;
@@ -543,7 +565,13 @@
   startEl.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
   /* ---------- clicks inside the view ---------- */
-  view.addEventListener('input', e => { const t = e.target.closest('.q.essay textarea'); if (!t) return; const n = t.value.trim() ? t.value.trim().split(/\s+/).length : 0; $('.wc', t.closest('.q')).textContent = plural(n, 'word'); });
+  /* What is typed under Check yourself is kept on this device (soc.draft), so a reload or a look at another page loses nothing. */
+  const drafts = () => { const d = store.get('soc.draft', {}); return d && typeof d === 'object' ? d : {}; };
+  const countWords = t => { const wc = $('.wc', t.closest('.q')); if (wc) wc.textContent = plural(t.value.trim() ? t.value.trim().split(/\s+/).length : 0, 'word'); };
+  view.addEventListener('input', e => {
+    const t = e.target.closest('.q textarea'); if (!t || !CUR) return; countWords(t);
+    const d = drafts(); d[CUR.L.id] = { ...(d[CUR.L.id] || {}), [t.id]: t.value }; store.set('soc.draft', d);
+  });
   view.addEventListener('click', e => {
     const sec = e.target.closest('[data-sec]');
     if (sec) { e.preventDefault(); const h = $('#sec-' + sec.dataset.sec); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -551,7 +579,7 @@
     if (onQuiz(e)) return;
     const act = e.target.closest('[data-act]'); if (!act) { const dd = e.target.closest('.ms.is-test dd'); if (dd) dd.classList.add('is-open'); return; }
     if (act.dataset.act === 'retry') { e.preventDefault(); delete files[CUR ? CUR.L.stage.id : '']; route(); }
-    if (act.dataset.act === 'reset-record') { if (confirm('Clear your ticks and scores for Sociology on this device?')) { done.clear(); store.set('soc.done', []); Object.assign(stats, { c: 0, cr: 0, q: 0, qm: 0, qk: 0, e: 0 }); saveStats(); vRecord(); } }
+    if (act.dataset.act === 'reset-record') { if (confirm('Clear your ticks, scores and saved lecture answers for Sociology on this device? Mock papers are kept.')) { store.set('soc.draft', {}); done.clear(); store.set('soc.done', []); Object.assign(stats, { c: 0, cr: 0, q: 0, qm: 0, qk: 0, e: 0 }); saveStats(); vRecord(); } }
     if (act.dataset.act === 'test') { const ms = $('.ms', view), on = !ms.classList.contains('is-test'); ms.classList.toggle('is-test', on); $$('dd', ms).forEach(d => d.classList.remove('is-open')); act.textContent = on ? 'Show all answers' : 'Test yourself'; act.setAttribute('aria-pressed', on); act.classList.toggle('is-on', on); }
     if (act.dataset.act === 'done' && CUR) { const id = CUR.L.id; if (done.has(id)) done.delete(id); else done.add(id); store.set('soc.done', [...done]); const on = done.has(id); if (on) points(10, 'Lecture completed', 'lecture:' + id); act.textContent = on ? 'Done ✓ (undo)' : 'Mark as done'; act.classList.toggle('ghost', on); act.previousElementSibling.textContent = on ? 'You have finished this lecture.' : 'Read it, tried the questions, understood it?'; $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); }); Snd.tick(on); }
   });
@@ -563,10 +591,10 @@
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     if (!h || h === 'start' || h === 'enter' || h === 'home') return startShow();
     startHide(); let st = null;
-    if (h === 'sociology') vSoc(); else if (h === 'about-us') vAbout(); else if (h === 'models' || h === 'simulations') vModels(); else if (h === 'films') vFilms(); else if (h === 'studies') vStudies(); else if (h === 'dictionary' || h === 'definitions') vDict(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'coverage') vCoverage();
+    if (h === 'sociology') vSoc(); else if (h === 'about-us') vAbout(); else if (h === 'models' || h === 'simulations') vModels(); else if (h === 'films') vFilms(); else if (h === 'studies') vStudies(); else if (h === 'dictionary' || h === 'definitions') vDict(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'coverage') vCoverage(); else if (h === 'mocks' || h.startsWith('mock/')) { vMock(h); st = 'igcse'; }
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h]); st = BY[h].stage.hash; } else vSoc();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
-    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h === 'simulations' ? 'models' : h)));
+    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h === 'simulations' ? 'models' : h.startsWith('mock/') ? 'mocks' : h)));
     window.scrollTo(0, 0);
   }
 
@@ -622,7 +650,7 @@
     window.addEventListener('resize', () => { size(); draw(0); }); draw(0); if (!still) requestAnimationFrame(frame);
   }
 
-  window.SOC = { plain, inline, esc, store, done, ALL, BY, stageData, get IDX() { return IDX; } };
+  window.SOC = { plain, inline, esc, store, done, ALL, BY, STAGE, stageData, blocks, crumbs, points, plural, here, ARROW, onLeave: f => cleanups.push(f), get IDX() { return IDX; } };
 
   /* ---------- boot ---------- */
   async function boot() {

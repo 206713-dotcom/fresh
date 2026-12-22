@@ -7,8 +7,8 @@
      own-mark:<id>  "score/max", the last mark given      review:<id>  "1" once marked (the Fresh Planner ticks from it)
      submitted:<id> {task, answer, submittedAt, mark}, the answer as last marked (the Planner reads it too)
      desk-marks     {id: [[score, max, time], …]}         last-practice  the last task opened */
-import { TASKS, PARTS, LEVELS, texts } from './desk-bank.mjs?v=1';
-import { countWords, pointsFound, keptWords, copiedRuns, quotations, writingFacts } from './desk-mark.mjs?v=1';
+import { TASKS, PARTS, LEVELS, texts } from './desk-bank.mjs?v=2';
+import { countWords, pointsFound, keptWords, copiedRuns, quotations, writingFacts } from './desk-mark.mjs?v=2';
 
 const PRE = 'fresh-english-0500:';
 const root = document.getElementById('dk');
@@ -17,7 +17,7 @@ const put = (k, v) => { try { if (v == null) localStorage.removeItem(PRE + k); e
 const json = (k, d) => { try { return JSON.parse(get(k)) ?? d; } catch { return d; } };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const paras = (s) => String(s || '').split(/\n\s*\n/).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
-const italics = (s) => esc(s).replace(/\*([^*]+)\*/g, '<i>$1</i>');
+const italics = (s) => esc(s).replace(/\*([^*]+)\*/g, '<i>$1</i>').replace(/ (?=\((?:i|ii|iii)\) )/g, '<br>');   // (i), (ii), (iii) each on a line
 const PAPER = { 1: 'Paper 1 · Reading', 2: 'Paper 2 · Directed writing and composition' };
 const PAPER_BLURB = { 1: '2 hours · 80 marks · Text A, Text B and Text C', 2: '2 hours · 80 marks · directed writing and one composition' };
 
@@ -27,6 +27,14 @@ const srcKeys = (t) => t.texts || (t.text ? [t.text] : []);
 const source = (t) => srcKeys(t).map((k) => texts[k].body).join('\n\n');
 const title = (t) => t.title || (t.text ? texts[t.text].title : t.texts ? `${texts[t.texts[0]].title.replace(/:.*$/, '')} · ${texts[t.texts[1]].title}` : t.prompt.replace(/\s*\[\d+\]\s*$/, ''));
 const maxOf = (t) => (t.parts ? t.parts.reduce((n, p) => n + p.m, 0) : t.levels.reduce((n, k) => n + LEVELS[k].max, 0));
+// what a task card says before it is started: the kind of text, or the form to write in
+const FORMS = { letter: 'Write a letter', speech: 'Write a speech', report: 'Write a report', article: 'Write an article', journal: 'Write a journal entry', news: 'Write a newspaper report', interview: 'Write an interview' };
+const about = (t) => {
+  if (t.form) return FORMS[t.form];
+  if (t.text) { const k = texts[t.text].kind.replace(/^Text \w · /, ''); return k[0].toUpperCase() + k.slice(1); }
+  return t.texts ? 'Two texts' : /opening/i.test(t.modelNote || '') ? 'With a model opening' : 'With a full model answer';
+};
+const sameText = (t) => { const k = srcKeys(t).join(); return k ? TASKS.filter((x) => x !== t && srcKeys(x).join() === k) : []; };
 const minutes = (t) => t.minutes || partOf(t).minutes;
 const range = (s) => { const [lo, hi = lo] = String(s).split('–').map(Number); return [lo, hi]; };
 const marks = () => json('desk-marks', {}) || {};
@@ -58,16 +66,19 @@ function status(t) {
   if (m && m.length >= 2 && Number.isFinite(m[0])) return { kind: 'marked', text: `Marked ${m[0]}/${m[1]}` };
   const d = draftOf(t);
   if ((d.text || '').trim() || (d.parts || []).some((x) => x.trim())) return { kind: 'draft', text: 'Draft saved' };
-  return { kind: 'new', text: `${maxOf(t)} marks · ${minutes(t)} min` };
+  return { kind: 'new', text: t.warmup ? `${maxOf(t)} marks · ${minutes(t)} min` : about(t) };
 }
 
 /* ---------------- home ---------------- */
 function home(focus) {
   const done = TASKS.filter((t) => status(t).kind === 'marked').length;
-  const old = oldDrafts();
+  const old = oldDrafts(), last = TASKS.find((t) => t.id === get('last-practice')), going = last && status(last).kind === 'draft' ? last : null;
+  document.body.classList.remove('dk-task');
   root.innerHTML = `<header class="xt-head"><p class="xt-kicker">Cambridge IGCSE First Language English 0500 · 2027–2029</p>
     <h1>Practice Desk</h1>
     <p>Original exam-style tasks for every question part, each with its own text. Write your answer, check it, mark it yourself against the mark scheme or the levels, then compare it with a model answer. <b>${done} of ${TASKS.length} tasks marked.</b></p></header>
+    ${going ? `<p class="dk-going"><a class="xt-btn" href="#t/${esc(going.id)}">Carry on: ${esc(partOf(going).q)} · ${esc(title(going))} →</a></p>` : ''}
+    <nav class="dk-jump" aria-label="Question parts">${[1, 2].map((n) => `<div><b>Paper ${n}</b>${PARTS.filter((p) => p.paper === n).map((p) => `<a href="#p/${esc(p.id)}">${esc(/^Q/.test(p.q) ? p.q : p.name.replace(/ writing$/, ''))}</a>`).join('')}</div>`).join('')}</nav>
     <ol class="dk-how" aria-label="How a task works"><li><b>Write</b>Timed if you like. Your draft is kept in this browser.</li><li><b>Check</b>Word count, the points you seem to make, copied wording, quotations.</li><li><b>Mark</b>Against the mark scheme or the levels, honestly.</li><li><b>Compare</b>With a model answer and its mark scheme.</li></ol>
     ${[1, 2].map((n) => `<section class="xt-paper" id="paper-${n}"><div class="xt-ptop"><h2>${PAPER[n]}</h2><span>${PAPER_BLURB[n]}</span></div>
       ${PARTS.filter((p) => p.paper === n).map((p) => `<div class="dk-part" id="part-${p.id}"><div class="dk-phead"><span class="dk-q">${esc(p.q)}</span><h3>${esc(p.name)}</h3><span class="dk-meta">${p.marks} marks · ${p.minutes} min · ${esc(p.on)}</span><a class="dk-les" href="technique.html#l/${esc(p.lesson)}">Lesson</a></div>
@@ -96,8 +107,9 @@ function textBlock(k, numbered) {
 function task(t) {
   const p = partOf(t), list = tasksOf(p), k = list.indexOf(t), d = draftOf(t), s = status(t);
   put('last-practice', t.id);
+  document.body.classList.add('dk-task');
   const all = TASKS, at = all.indexOf(t), next = all[at + 1], prev = all[at - 1];
-  const keys = srcKeys(t), numbered = keys.length === 1;
+  const keys = srcKeys(t), numbered = keys.length === 1, same = sameText(t);
   root.innerHTML = `<div class="xt-lesson dk-lesson">
     <aside class="xt-rail dk-rail" aria-label="Question parts"><h4><a href="#">Practice Desk</a></h4>
       ${PARTS.map((q) => (q.paper === 2 && q === PARTS.find((x) => x.paper === 2) ? '<p class="dk-rp">Paper 2</p>' : q === PARTS[0] ? '<p class="dk-rp">Paper 1</p>' : '') + (q === p
@@ -108,6 +120,7 @@ function task(t) {
         <p class="xt-chips"><span>${maxOf(t)} marks</span><span>${minutes(t)} minutes</span>${t.target ? `<span>${t.target[0] ? `About ${t.target[0]}–${t.target[1]}` : `No more than ${t.target[1]}`} words</span>` : ''}${s.kind === 'marked' ? `<span class="is-ok">${esc(s.text)}</span>` : ''}</p></header>
       <section class="dk-look"><h2>First look</h2><p>${esc(p.look)}</p><ol>${p.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
         <p class="dk-row"><a href="technique.html#l/${esc(p.lesson)}">The ${esc(p.q)} lesson in Exam technique →</a></p></section>
+      <div class="dk-desk">${keys.length ? `<div class="dk-flip" role="group" aria-label="Move between the text and your answer"><button type="button" data-flip="texts">The text${keys.length > 1 ? 's' : ''}</button><button type="button" data-flip="answer">${t.parts ? 'The questions' : 'The task'}</button></div>` : ''}
       <div class="dk-work${keys.length ? '' : ' no-text'}">
         ${keys.length ? `<section class="dk-texts" aria-label="The text${keys.length > 1 ? 's' : ''}">${keys.map((x) => textBlock(x, numbered)).join('')}</section>` : ''}
         <section class="dk-answer" aria-label="Your answer">
@@ -121,10 +134,11 @@ function task(t) {
           <p class="dk-count" aria-live="polite"></p>
           <p class="dk-row dk-go"><button type="button" class="xt-btn" data-check>Check my answer</button><button type="button" class="xt-btn ghost" data-model>Show the model answer</button><button type="button" class="xt-btn ghost" data-dl>Download</button></p>
         </section>
-      </div>
+      </div></div>
       <section class="dk-check" hidden aria-labelledby="dk-check-h"><h2 id="dk-check-h" tabindex="-1">What the page can check</h2><p class="dk-note">These checks look for key words and patterns. They cannot judge meaning, so they can miss a point you made in your own words or count one you did not really make. Use them to look again, then mark it yourself.</p><div class="dk-found"></div></section>
       <section class="dk-mark" hidden aria-labelledby="dk-mark-h"><h2 id="dk-mark-h">Mark it yourself</h2><div class="dk-scheme"></div></section>
       <section class="dk-model" hidden aria-labelledby="dk-model-h"><h2 id="dk-model-h" tabindex="-1">${t.modelNote && /opening/i.test(t.modelNote) ? 'A model opening' : 'A model answer'}</h2>${modelHtml(t)}</section>
+      ${same.length ? `<p class="dk-same"><b>You know ${keys.length > 1 ? 'these texts' : 'this text'} now.</b> Use ${keys.length > 1 ? 'them' : 'it'} again: ${same.map((x) => `<a href="#t/${esc(x.id)}">${esc(partOf(x).q)} ${esc(partOf(x).name)}</a>`).join(' · ')}</p>` : ''}
       <nav class="xt-next">${prev ? `<a class="xt-btn ghost" href="#t/${esc(prev.id)}">← ${esc(partOf(prev).q)} · ${esc(title(prev))}</a>` : '<a class="xt-btn ghost" href="#">All tasks</a>'}${next ? `<a class="xt-btn" href="#t/${esc(next.id)}">Next: ${esc(partOf(next).q)} · ${esc(title(next))} →</a>` : '<a class="xt-btn" href="#">All tasks</a>'}</nav>
     </article></div>`;
   wireTask(t);
@@ -168,6 +182,24 @@ function wireTask(t) {
   };
   areas.forEach((x) => x.addEventListener('input', () => { saved = false; showCount(); clearTimeout(timer); timer = setTimeout(save, 400); }));
   showCount();
+
+  // phones: go from the text to your answer and back, each time to the place you left
+  const flips = [...root.querySelectorAll('[data-flip]')];
+  if (flips.length) {
+    const bar = root.querySelector('.dk-flip'), box = { texts: root.querySelector('.dk-texts'), answer: root.querySelector('.dk-answer') }, at = { texts: 0, answer: 0 };
+    const under = () => bar.offsetHeight + 8, top = (k) => box[k].getBoundingClientRect().top - under();
+    const here = () => (top('answer') <= 40 ? 'answer' : 'texts');
+    const show = () => flips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.flip === here())));
+    flips.forEach((b) => b.addEventListener('click', () => {
+      const from = here(), to = b.dataset.flip;
+      if (from !== to) at[from] = Math.max(0, -top(from));
+      scrollTo({ top: scrollY + top(to) + (from === to ? 0 : at[to]), behavior: 'instant' }); show();
+    }));
+    let wait = 0; const onScroll = () => { if (!wait) wait = setTimeout(() => { wait = 0; if (bar.isConnected) show(); }, 120); };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('hashchange', () => removeEventListener('scroll', onScroll), { once: true });
+    show();
+  }
 
   // the timer: counts down from the question's time; it never locks the answer
   const clock = root.querySelector('.dk-clock'), tb = root.querySelector('[data-timer]');
@@ -284,6 +316,7 @@ function checkHtml(t, a) {
     if (t.form === 'letter') out.push(item(fm.greeting && fm.signoff ? 'ok' : 'warn', `Letter: ${fm.greeting ? 'opens with a greeting' : 'no greeting found (Dear …)'}, ${fm.signoff ? 'ends with a sign-off' : 'no sign-off found (Yours …)'}.`));
     if (t.form === 'speech') out.push(item(fm.address && fm.you ? 'ok' : 'info', `Speech: ${fm.address ? 'addresses the audience' : 'try greeting your audience'}; ${fm.you ? 'talks directly to them (you, we, our)' : 'use “you” and “we” to involve them'}${f.questions ? `; ${f.questions} question${f.questions > 1 ? 's' : ''} to the audience` : ''}.`));
     if (t.form === 'report') out.push(item(fm.title && fm.recommend ? 'ok' : 'info', `Report: ${fm.title ? 'has a title line' : 'give it a clear title'}; ${fm.headings ? 'uses headings' : 'headings would help the reader'}; ${fm.recommend ? 'makes recommendations' : 'end with clear recommendations'}.`));
+    if (t.form === 'article' || t.form === 'news') out.push(item(fm.title ? 'ok' : 'info', `${t.form === 'news' ? 'Newspaper report' : 'Article'}: ${fm.title ? 'has a headline' : 'give it a headline on its own line'}.`));
     if (p.id === 'p2narr') out.push(item('info', f.speech ? `${f.speech} piece${f.speech > 1 ? 's' : ''} of speech. Check each has its own speech marks and a new line for a new speaker.` : 'No speech found. A few lines of dialogue can bring a character to life; it is not required.'));
     if (p.id === 'p2desc' && /\b(suddenly|then|next|after that|later)\b/gi.test(ans) && (ans.match(/\b(suddenly|then|next|after that|later)\b/gi) || []).length >= 5) out.push(item('info', 'Lots of time words (then, suddenly, later): check that this is a description, not a story.'));
   }

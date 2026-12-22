@@ -1,6 +1,6 @@
 /* Blueprint UI pieces shared by the pages: rich lesson text (key words in bold, glossary terms as buttons), the
    glossary popover, multiple-choice questions, written questions marked on the device, figures and films. */
-import { $, $$, esc, D, KEYS, store, recordMcq, points, writtenMap, mcqMap, UNIT, plural, TICK, edTag } from './core.js?v=9';
+import { $, $$, esc, D, KEYS, store, recordMcq, points, writtenMap, mcqMap, UNIT, plural, TICK, edTag } from './core.js?v=10';
 
 export const cleanups = [];
 export function clean() { cleanups.splice(0).forEach(f => { try { f(); } catch (e) { } }); }
@@ -40,7 +40,7 @@ export function openTerm(btn, key) {
   closeTerm(true); popFrom = btn; btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-controls', 'gpop');
   $('b', pop).textContent = g.term; $('p', pop).textContent = g.def;
   const a = $('a', pop), l = g.lesson && D.byId[g.lesson];
-  if (l && location.hash !== '#' + l.id) { a.hidden = false; a.href = '#' + l.id; a.textContent = 'Lesson: ' + l.title; } else if (!l) { a.hidden = false; a.href = '#revise/glossary/' + encodeURIComponent(g.key); a.textContent = 'All glossary terms'; } else a.hidden = true;
+  if (l && location.hash.split('/')[0] !== '#' + l.id) { a.hidden = false; a.href = '#' + l.id; a.textContent = 'Lesson: ' + l.title; } else if (!l) { a.hidden = false; a.href = '#revise/glossary/' + encodeURIComponent(g.key); a.textContent = 'All glossary terms'; } else a.hidden = true;
   pop.hidden = false;
   const r = btn.getBoundingClientRect(), pw = Math.min(340, innerWidth - 24); pop.style.width = pw + 'px';
   const ph = pop.offsetHeight, below = r.bottom + 8 + ph < innerHeight || r.top < ph + 16;
@@ -181,7 +181,7 @@ function ownIds(svg) {
 export function loadFigs() {
   if (FIG.p) return FIG.p;
   const map = fetch('site/data/figure-map.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
-  const lib = window.DTFig ? Promise.resolve() : new Promise(ok => { const s = document.createElement('script'); s.src = 'site/figures.js?v=1'; s.async = true; s.onload = s.onerror = () => ok(); document.head.appendChild(s); });
+  const lib = window.DTFig ? Promise.resolve() : new Promise(ok => { const s = document.createElement('script'); s.src = 'site/figures.js?v=2'; s.async = true; s.onload = s.onerror = () => ok(); document.head.appendChild(s); });
   FIG.p = Promise.all([map, lib]).then(([m]) => {
     SVGS.clear();
     const o = m && typeof m === 'object' && !Array.isArray(m) ? m : {}; FIG.map = {}; FIG.quick = {};

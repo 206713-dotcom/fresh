@@ -38,20 +38,39 @@ const EconPaper1View = (() => {
     } else {
       if (graph.guides) markup += ticks.map(([a,b]) =>
         segment([a,low],[a,b],'p1-guide') + segment([0,b],[a,b],'p1-guide')).join('');
-      const axisTicks = (axis, fn) => [...new Set(ticks.map(row => row[axis]))].map(fn).join('');
-      markup += axisTicks(0, a => a ? el(x(a),259,coordinate(a)) : '');
-      markup += axisTicks(1, b => b === low ? '' : el(60,y(b)+4,coordinate(b),'end'));
+      // Two values close together (30 and 32) keep their labels apart: each moves half of what is missing.
+      const axisTicks = (axis, scale, gap, draw) => {
+        const marks = [...new Set(ticks.map(row => row[axis]))].filter(value => axis ? value !== low : value)
+          .map(value => ({value, at: scale(value)})).sort((a, b) => a.at - b.at);
+        for (let pass = 0; pass < 4; pass++) for (let k = 1; k < marks.length; k++) {
+          const missing = gap - (marks[k].at - marks[k-1].at);
+          if (missing > .1) { marks[k-1].at -= missing/2; marks[k].at += missing/2; }
+        }
+        return marks.map(({value, at}) => draw(at, coordinate(value))).join('');
+      };
+      markup += axisTicks(0, x, 34, (at, value) => el(at,259,value));
+      markup += axisTicks(1, y, 17, (at, value) => el(60,at+4,value,'end'));
       if (graph.horizontal) markup += segment([0,graph.horizontal.value],[right,graph.horizontal.value],'p1-control') +
-        el(432,y(graph.horizontal.value)-7,graph.horizontal.label,'end');
+        el(74,y(graph.horizontal.value)-7,graph.horizontal.label,'start');
+      const named = []; // where each curve's name went, so two that end close together do not print over each other
+      const nameY = (at, line, label) => {
+        while (named.some(([px, py, end]) => Math.abs(py - line) < 16 && at < end && px < at + label.length * 9)) line -= 17;
+        named.push([at, line, at + label.length * 9]);
+        return line;
+      };
       markup += graph.lines.map((series, index) => {
-        const [a,b] = series.points.at(-1);
+        const [a,b] = series.points.at(-1), at = Math.min(432,x(a)+7);
         return '<polyline class="p1-curve p1-series-' + index + '" points="' +
           series.points.map(([a,b]) => x(a)+','+y(b)).join(' ') + '"/>' +
-          (series.label ? el(Math.min(432,x(a)+7),Math.max(32,y(b)-8),series.label,'start') : '');
+          (series.label ? el(at,nameY(at,Math.max(32,y(b)-8),series.label),series.label,'start') : '');
       }).join('');
-      markup += graph.points.map(({label, point:[a,b]}, index) =>
-        '<circle class="p1-point" cx="' + x(a) + '" cy="' + y(b) + '" r="3.1"/>' +
-        el(x(a)+7,y(b)+(index%2?15:-8),label,'start')).join('');
+      // E₁ and E₂: the left one is named on its left and the right one on its right, where no curve runs
+      const pair = graph.points.length === 2 && graph.points.every(({label}) => /^E/.test(label)) && graph.points[0].point[0] !== graph.points[1].point[0];
+      markup += graph.points.map(({label, point:[a,b]}, index) => {
+        const leftOne = pair && a < graph.points[1-index].point[0];
+        return '<circle class="p1-point" cx="' + x(a) + '" cy="' + y(b) + '" r="3.1"/>' +
+          (pair ? el(x(a)+(leftOne?-11:11),y(b)+5,label,leftOne?'end':'start') : el(x(a)+7,y(b)+(index%2?15:-8),label,'start'));
+      }).join('');
     }
     const lines = bars ? bars.series.map(({label,values}) => label + ': ' + values.map((n,k)=>bars.labels[k]+' '+n).join(', ')) :
       [...graph.lines.map(({label,points}) => (label || 'Curve') + ': ' + points.map(([a,b])=>coordinate(a)+', '+coordinate(b)).join('; ')),

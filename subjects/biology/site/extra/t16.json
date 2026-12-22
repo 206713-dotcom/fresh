@@ -376,7 +376,27 @@
         "Do not share needles / screen donated blood",
         "Prevents infected blood entering another person's bloodstream"
       ],
-      "explanation": "Using a condom during sexual intercourse acts as a barrier, so body fluids that may contain HIV are not exchanged. Not sharing needles, and screening donated blood, prevent infected blood from entering another person's bloodstream." }
+      "explanation": "Using a condom during sexual intercourse acts as a barrier, so body fluids that may contain HIV are not exchanged. Not sharing needles, and screening donated blood, prevent infected blood from entering another person's bloodstream." },
+    { "id": "x-t16-33", "lessonId": "lesson-gis-y11-menstrual-cycle", "type": "mcq", "tier": "supplement",
+      "stem": "Which structure secretes progesterone in the later part of pregnancy?",
+      "options": ["The pituitary gland", "The placenta", "The amniotic sac", "The cervix"],
+      "correct": 1,
+      "explanation": "The corpus luteum secretes progesterone at the start of pregnancy, and the placenta takes over. Progesterone maintains the lining of the uterus. The pituitary gland secretes FSH and LH." },
+    { "id": "x-t16-34", "lessonId": "lesson-gis-y11-menstrual-cycle", "type": "mcq", "tier": "core",
+      "stem": "What happens to the lining of the uterus in the days after menstruation ends?",
+      "options": ["It breaks down and leaves the body", "It releases an egg", "It stays thin until the next cycle", "It becomes thicker"],
+      "correct": 3,
+      "explanation": "After menstruation the lining becomes thicker, so it is ready to receive a fertilised egg. It breaks down during menstruation. Eggs are released by the ovaries, not by the uterus." },
+    { "id": "x-t16-35", "lessonId": "lesson-gis-y10-stis", "type": "mcq", "tier": "core",
+      "stem": "What may HIV infection lead to?",
+      "options": ["AIDS", "Cholera", "Scurvy", "Haemophilia"],
+      "correct": 0,
+      "explanation": "HIV infection may lead to AIDS. HIV attacks white blood cells, so the body is less able to fight other infections. Cholera is caused by a bacterium, and scurvy by a lack of vitamin C." },
+    { "id": "x-t16-36", "lessonId": "lesson-gis-y10-stis", "type": "mcq", "tier": "core",
+      "stem": "How does using a condom reduce the spread of STIs?",
+      "options": ["It kills the pathogens in the blood", "It gives active immunity", "It is a barrier that stops body fluids being passed on", "It cures the infection"],
+      "correct": 2,
+      "explanation": "A condom is a barrier between the partners, so body fluids that may contain pathogens are not passed on. It does not kill pathogens in the blood, cure an infection or make a person immune." }
   ],
   "film": {
     "title": "Making the next generation",

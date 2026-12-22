@@ -239,3 +239,18 @@ test('the marker knows synonyms, alternatives and negation', () => {
   assert.equal(M.mark('it is not ferrous and it will not rust', ['It rusts'], 1).score, 0);
   assert.equal(M.mark('Plywood layers have grain at right angles', ['Grain of each layer is at 90° to the next'], 1).score, 1);
 });
+
+test('a lesson opens one part at a time, keeps its place and still offers every question', () => {
+  const app = read('subjects/design-and-technology/site/app.js'), core = read('subjects/design-and-technology/site/core.js');
+  assert.match(core, /place: 'dt\.place'/);
+  assert.match(app, /const lessonAt = h =>/, '#<lesson>, #<lesson>/<part> and #lesson/<lesson> all open the lesson');
+  assert.match(app, /SHEET\.show\(les\.n\)/, 'another part of the same sheet is shown without drawing the page again');
+  assert.match(app, /data-whole="1"/); assert.match(app, /data-whole="0"/);
+  // Check yourself holds every multiple-choice question (the Planner ticks a session when all have been answered), and only one already right this visit is left out
+  assert.match(app, /<div class="check-mcq">\$\{mcq\.map\(/);
+  assert.match(app, /\.ask \.mcq\[data-done="right"\]/);
+  for (const u of UNITS) for (const l of JSON.parse(read(`subjects/design-and-technology/site/content/${u}.json`)).lessons) {
+    assert.ok(l.sections.filter(s => s.ask != null).length >= l.sections.length / 2, `${l.id}: at least half of its parts end with a question`);
+    for (const x of [...l.tables, ...l.diagrams]) assert.ok(Number.isInteger(x.after), `${l.id}: "${x.title}" says which section it follows`);
+  }
+});

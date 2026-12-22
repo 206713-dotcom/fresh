@@ -24,7 +24,7 @@
   const mRecord = (id, ok) => { if (!MASTERY || typeof MASTERY.record !== 'function') return; try { MASTERY.record(id, !!ok); } catch (e) { } };
   const mFilter = list => { if (!MASTERY || typeof MASTERY.filter !== 'function') return list; try { return MASTERY.filter(list, q => q && (q.id != null ? q.id : q.q)).items; } catch (e) { return list; } };
   const mNote = () => { if (!MASTERY || typeof MASTERY.noteHtml !== 'function') return ''; try { return MASTERY.noteHtml(MASTERY.hiddenCount(), 'hm-note'); } catch (e) { return ''; } };
-  const TOOLS = [['#practice', 'Paper 1 practice', '6,000 short-answer cases, marked here on your device by the local AI.'], ['#practice/p2', 'Paper 2 case studies', '3,000 full case studies with the longer analyse and evaluate questions, marked here.'], ['#tool/mocks', 'Mock exams', 'Timed Paper 1 and Paper 2 mocks.'], ['#tool/marker', 'AI marker', 'Paste any answer and get it marked against the Cambridge rules.'], ['#tool/checklist', 'Checklist', 'Rate every syllabus point and see what to revise next.'], ['../../key-notes/#business-studies', 'Key notes', 'One short card for each part of the syllabus, with the words to use and the mistake to avoid.'], ['#tool/boss', 'Boss battle', 'A revision game that uses the question bank.'], ['#tool/progress', 'Your progress', 'Saved answers, mock results and checklist ratings.'], ['#pastpapers', 'Verified past papers', 'Real Cambridge questions, mark schemes and links to the original PDFs.'], ['#diagnostic', 'Diagnostic test', '20-question placement test across all six sections. Shows your score, where to start, and your three weakest topics.']];
+  const TOOLS = [['#practice', 'Paper 1 practice', 'Over 4,000 short-answer cases, marked here on your device by the local AI.'], ['#practice/p2', 'Paper 2 case studies', '3,000 full case studies with the longer analyse and evaluate questions, marked here.'], ['#tool/mocks', 'Mock exams', 'Timed Paper 1 and Paper 2 mocks.'], ['#tool/marker', 'AI marker', 'Paste any answer and get it marked against the Cambridge rules.'], ['#tool/checklist', 'Checklist', 'Rate every syllabus point and see what to revise next.'], ['../../key-notes/#business-studies', 'Key notes', 'One short card for each part of the syllabus, with the words to use and the mistake to avoid.'], ['#tool/boss', 'Boss battle', 'A revision game that uses the question bank.'], ['#tool/progress', 'Your progress', 'Saved answers, mock results and checklist ratings.'], ['#pastpapers', 'Verified past papers', 'Real Cambridge questions, mark schemes and links to the original PDFs.'], ['#diagnostic', 'Diagnostic test', '20-question placement test across all six sections. Shows your score, where to start, and your three weakest topics.']];
 
   /* ---------- which content belongs to which lesson ----------
      Every content record now carries its 0264 code; a lesson owns the records
@@ -239,7 +239,7 @@
       setText('#hmVideoCount', (Models.count + (n > 0 ? n : 0)).toLocaleString('en-GB'));
     }).catch(() => setText('#hmVideoCount', Models.count.toLocaleString('en-GB')));
     Promise.all([getJSON('paper1-index.json').catch(() => null), getJSON('paper2-index.json').catch(() => null)]).then(([i1, i2]) => {
-      if (i1 && Number(i1.total)) setText('#hmP1Count', Number(i1.total).toLocaleString('en-GB') + ' Paper 1 cases');
+      if (i1 && offered1(i1)) setText('#hmP1Count', offered1(i1).toLocaleString('en-GB') + ' Paper 1 cases');
       if (i2 && Number(i2.total)) setText('#hmP2Count', Number(i2.total).toLocaleString('en-GB') + ' Paper 2 case studies');
     });
     host.addEventListener('click', e => {
@@ -331,7 +331,7 @@
       ${l.practice ? `<section class="block"><h2>Try it</h2><p class="sub">An exam-style question on this lesson, with the working and a model answer.</p>${practiceHtml(l.practice)}</section>` : ''}
       ${L.cards.length ? `<section class="block"><h2>Key terms</h2><p class="sub">Say the definition out loud, then flip the card.</p>${deckHtml(L.cards.map(g => [g.term, g.definition]))}</section>` : ''}
       <section class="block"><h2>Check yourself</h2><p class="sub">Multiple-choice questions from the Business question bank for this part of the syllabus.</p><div class="quiz" id="lessonQuiz"><p class="def-wait">Loading questions…</p></div><div class="hm-row"><button type="button" class="chip" data-more>More questions</button><a class="chip" href="#practice">Practice, marked by local AI ${ARROW}</a><a class="chip" href="#tool/checklist/${T.n}">Section ${T.n} checklist</a></div></section>
-      <section class="block" id="lessonCase"><h2>Exam practice</h2><p class="sub">Real Paper 1 cases on this lesson. Answer each part and the local AI marks it with the Cambridge rules.</p><div id="lessonCaseBody"><p class="def-wait">Loading the cases…</p></div><div class="hm-row"><a class="chip" href="#practice" data-prunit="${T.n}">More Section ${T.n} cases in Practice ${ARROW}</a></div></section>
+      <section class="block" id="lessonCase"><h2>Exam practice</h2><p class="sub">Practice cases on this lesson in the style of Paper 1. Answer each part, then mark it yourself or have it marked on your device.</p><div id="lessonCaseBody"><p class="def-wait">Loading the cases…</p></div><div class="hm-row"><a class="chip" href="#practice" data-prunit="${T.n}">More Section ${T.n} cases in Practice ${ARROW}</a></div></section>
       <div class="done-row"><p>${isDone ? 'You have finished this lesson.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></article>
       <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${secs.map((s, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${esc(s)}</span></a>`).join('')}</div></aside></div>`;
@@ -361,11 +361,15 @@
   const loadLessonPractice = () => LPRAC || (LPRAC = fetch('data/lesson-practice.json').then(r => { if (!r.ok) throw new Error('practice'); return r.json(); }).catch(e => { LPRAC = null; throw e; }));
   const loadPaper = n => PAPER[n] || (PAPER[n] = getJSON(`paper${n}.json`).catch(e => { delete PAPER[n]; throw e; }));
   /* Hand-picked cases (data/featured-p1.json, featured-p2.json, made by tools/featured-cases.cjs): a short set of the most
-     realistic cases, read by hand, shown first. They are exact copies of bank cases, so answers and bookmarks carry over. */
+     realistic cases, read by hand, shown first, exact copies of bank cases, so answers and bookmarks carry over. Paper 1
+     then has the cases written for Fresh (data/new-cases-p1.json, ids P1_NEW_...), tagged New and never "hand-picked". */
   const FEAT = {};
   const loadFeatured = n => FEAT[n] || (FEAT[n] = getJSON(`featured-p${n}.json`).then(d => (d && d.cases) || []).catch(e => { delete FEAT[n]; throw e; }));
+  const isNew = s => /^P1_NEW_/.test((s && s.scenario_id) || ''), unitOf = s => (/Unit\s+(\d)/.exec((s && s.unit) || '') || [])[1] || '';
+  /* Paper 1 cases on offer: the bank without the ones its check left out (left_out in paper1-index.json). */
+  const offered1 = i => Number(i.total) - ((i.left_out || []).length);
   function writtenDone(id, r) { if (r && r.totalScore > 0) points(5, 'Written answer marked', 'biz-written:' + id); }
-  function vPractice(paper) {
+  function vPractice(paper, pin) {
     document.title = 'Exam practice · EcBiz Business';
     const saved = store.get('biz.pr', null);
     /* New visitors start on the hand-picked cases; a section someone already chose is kept. */
@@ -380,7 +384,7 @@
       <div id="prBank">
       <div id="prAi"></div>
       <div class="quiz-top pr-top"><span class="seg" id="prPaper"><a class="${paper === 1 ? 'is-on' : ''}" href="#practice">Paper 1 · <span id="prN1">cases</span></a><a class="${paper === 2 ? 'is-on' : ''}" href="#practice/p2">Paper 2 · <span id="prN2">case studies</span></a></span><span class="quiz-score" id="prCount"></span></div>
-      ${paper === 1 ? `<div class="quiz-top"><span class="seg" id="prUnit"><button type="button" data-v="best" class="pr-best${P.unit === 'best' ? ' is-on' : ''}">Hand-picked</button>${SECS.map(T => `<button type="button" data-v="${T.n}" class="${T.n === P.unit ? 'is-on' : ''}">Section ${T.n}</button>`).join('')}</span></div>` : `<div class="quiz-top"><span class="seg" id="prSet"><button type="button" data-v="best" class="pr-best${P.p2set !== 'all' ? ' is-on' : ''}">Hand-picked</button><button type="button" data-v="all" class="${P.p2set === 'all' ? 'is-on' : ''}">All case studies</button></span></div>`}
+      ${paper === 1 ? `<div class="quiz-top"><span class="seg" id="prUnit"><button type="button" data-v="best" class="pr-best${P.unit === 'best' ? ' is-on' : ''}">Hand-picked and new</button>${SECS.map(T => `<button type="button" data-v="${T.n}" class="${T.n === P.unit ? 'is-on' : ''}">Section ${T.n}</button>`).join('')}</span></div>` : `<div class="quiz-top"><span class="seg" id="prSet"><button type="button" data-v="best" class="pr-best${P.p2set !== 'all' ? ' is-on' : ''}">Hand-picked</button><button type="button" data-v="all" class="${P.p2set === 'all' ? 'is-on' : ''}">All case studies</button></span></div>`}
       <p class="pr-note" id="prNote"></p>
       <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous</button><button type="button" class="chip" data-nav="1">Next →</button><button type="button" class="chip" data-nav="r">Random case</button><span class="grow"></span><input type="search" id="prFind" placeholder="Find a case: a word or topic" aria-label="Find a case" value="${esc(P.q || '')}"><label class="pr-jump"><span>Case</span><input type="number" id="prJump" min="1" inputmode="numeric" placeholder="#" aria-label="Jump to case number"><button type="button" class="chip" data-jump-go>Go</button></label></div>
       <div id="prCase"><p class="def-wait">Loading ${paper === 1 ? 'the Paper 1 cases' : 'the Paper 2 case studies'}… The first time takes a few seconds.</p></div>
@@ -389,7 +393,7 @@
     $('#prAi').innerHTML = BizPractice.panelHtml(); cleanups.push(BizPractice.mountPanel($('#prAi')));
     /* Headline counts come from the data files, never from a hard-coded claim. */
     Promise.all([getJSON('paper1-index.json').catch(() => null), getJSON('paper2-index.json').catch(() => null)]).then(([i1, i2]) => {
-      const n1 = i1 && Number(i1.total), n2 = i2 && Number(i2.total);
+      const n1 = i1 && offered1(i1), n2 = i2 && Number(i2.total);
       if (n1 && $('#prN1')) $('#prN1').textContent = n1.toLocaleString('en-GB') + ' cases';
       if (n2 && $('#prN2')) $('#prN2').textContent = n2.toLocaleString('en-GB') + ' case studies';
     });
@@ -406,11 +410,17 @@
       const save = () => store.set('biz.pr', P);
       const doneN = () => Object.keys(store.get('biz.written', {})).length;
       const best = () => paper === 1 ? P.unit === 'best' : P.p2set !== 'all';
-      const key = () => paper === 1 ? 'p1-' + P.unit : best() ? 'p2-best' : 'p2';
+      /* a search keeps its own place, so clearing it goes back to the case that was open */
+      const key = () => (paper === 1 ? 'p1-' + P.unit : best() ? 'p2-best' : 'p2') + ((P.q || '').trim() ? '-find' : '');
       let feat = [];
-      const countFor = () => best() ? feat.length : (ALL && typeof ALL.caseCount === 'function') ? ALL.caseCount(P.unit) : Number((ALL && ALL.total) || 0);
+      /* Paper 1 sections step over the cases the bank check left out. P.at keeps the case's place among all of the
+         section's cases, as it always has; what the student sees is its number among the cases that are offered. */
+      const kept = () => paper === 1 && !best() && !(P.q || '').trim() && ALL && typeof ALL.kept === 'function' ? ALL.kept(P.unit) : null;
+      const countFor = () => { const K = kept(); return K ? K.length : best() ? feat.length : (ALL && typeof ALL.caseCount === 'function') ? ALL.caseCount(P.unit) : Number((ALL && ALL.total) || 0); };
+      const rankOf = i => { const K = kept(); if (!K) return i; const r = K.findIndex(x => x >= i); return r < 0 ? K.length - 1 : r; };
+      const placeAt = r => { const K = kept(); return K ? K[Math.max(0, Math.min(K.length - 1, r))] : r; };
       const caseAt = i => best() ? Promise.resolve(feat[i] || null) : ALL.caseAt(P.unit, i);
-      const note = () => { const el = $('#prNote'); if (!el) return; el.innerHTML = best() ? `<b>Hand-picked:</b> ${feat.length ? feat.length + ' ' : ''}of the most realistic cases${paper === 1 ? ', six from each section' : ''}, checked by hand. The ${paper === 1 ? 'sections hold all 6,000' : 'full bank holds 3,000'} machine-made practice cases.` : `Machine-made practice cases. For the most realistic ones, choose <b>Hand-picked</b>.`; };
+      const note = () => { const el = $('#prNote'); if (!el) return; el.innerHTML = best() ? paper === 1 ? `<b>Hand-picked:</b> ${feat.length ? feat.filter(s => !isNew(s)).length + ' ' : ''}of the most realistic cases in the bank, six from each section. <b>New:</b> ${feat.length ? feat.filter(isNew).length + ' ' : ''}cases written for Fresh with AI, two for each section, not checked by a teacher. The sections hold ${(ALL && ALL.index ? offered1(ALL.index) : 4000).toLocaleString('en-GB')} machine-made cases.` : `<b>Hand-picked:</b> ${feat.length ? feat.length + ' ' : ''}of the most realistic cases, checked by hand. The full bank holds 3,000 machine-made practice cases.` : paper === 1 ? `Machine-made practice cases. A computer check has left out the ones that ask the same thing twice, copy another case or have a very short answer. For the best ones, choose <b>Hand-picked and new</b>.` : `Machine-made practice cases. For the most realistic ones, choose <b>Hand-picked</b>.`; };
       /* A search still needs the whole bank; navigation by number does not. */
       let list = null;
       function searchList() {
@@ -421,10 +431,17 @@
       }
       function paintCase(sc, i, n, label) {
         $('#prCount').innerHTML = n ? `Case <b>${i + 1}</b> of ${Number(n).toLocaleString('en-GB')} · ${doneN()} answers marked` : '';
-        $('#prCase').innerHTML = sc ? `<div class="case-box panel"><div class="case-head"><h2>${label}</h2>${best() ? '<span class="pr-tag">Hand-picked</span>' : ''}<span class="code-chip">${esc(sc.scenario_id)}</span></div>${BizPractice.setHtml(sc, paper)}</div>` : '<p class="def-wait">No cases match. Try another word.</p>';
+        $('#prCase').innerHTML = sc ? `<div class="case-box panel"><div class="case-head"><h2>${label}</h2>${isNew(sc) ? '<span class="pr-tag">New</span>' : best() && !pin ? '<span class="pr-tag">Hand-picked</span>' : ''}<span class="code-chip">${esc(sc.scenario_id)}</span></div>${BizPractice.setHtml(sc, paper)}</div>` : '<p class="def-wait">No cases match. Try another word.</p>';
       }
-      const label = i => best() ? 'Hand-picked case ' + (i + 1) : paper === 1 ? 'Section ' + esc(P.unit) + ' case ' + (i + 1) : 'Case study ' + (i + 1);
+      const label = (i, sc) => best() ? (paper === 1 ? 'Section ' + unitOf(sc) + ' case' : 'Hand-picked case ' + (i + 1)) : paper === 1 ? 'Section ' + esc(P.unit) + ' case ' + (i + 1) : 'Case study ' + (i + 1);
+      /* #practice/case/<id>: one case on its own, opened from a bookmark. Any other move goes back to the usual list. */
+      const unpin = () => { if (pin) { pin = ''; replaceHash(paper === 1 ? 'practice' : 'practice/p2'); } };
+      function drawPinned() {
+        const id = pin, show = sc => { if (pin !== id || !location.hash.startsWith('#practice')) return; cur = sc; if (!sc) { unpin(); draw(); return; } paintCase(sc, 0, 0, 'Saved case'); };
+        (isNew({ scenario_id: id }) ? loadFeatured(1).then(a => a.find(s => s.scenario_id === id)) : ALL.caseById ? ALL.caseById(id) : Promise.resolve(null)).then(show, () => show(null));
+      }
       function draw() {
+        if (pin) { note(); drawPinned(); return; }
         if (best() && !feat.length) {
           loadFeatured(paper).then(a => { feat = a; if (!feat.length) { if (paper === 1) P.unit = '1'; else P.p2set = 'all'; } note(); draw(); }, () => { if (paper === 1) P.unit = '1'; else P.p2set = 'all'; note(); draw(); });
           return;
@@ -436,43 +453,45 @@
           list = searchList();
           let i = Math.min(P.at[k] || 0, Math.max(0, (list || []).length - 1)); P.at[k] = i; save();
           cur = list && list[i];
-          paintCase(cur, i, (list || []).length, label(i));
+          paintCase(cur, i, (list || []).length, label(i, cur));
           return;
         }
         list = null;
-        const n = countFor() || 1;
-        let i = Math.min(P.at[k] || 0, Math.max(0, n - 1)); P.at[k] = i; save();
+        const n = countFor() || 1, r = Math.min(rankOf(P.at[k] || 0), Math.max(0, n - 1));
+        let i = placeAt(r); P.at[k] = i; save();
         if (!best() && (!ALL || typeof ALL.caseAt !== 'function')) return;
         caseAt(i).then(sc => {
           if (!location.hash.startsWith('#practice') || P.at[k] !== i || key() !== k) return;
           cur = sc;
-          paintCase(sc, i, n, label(i));
+          paintCase(sc, r, n, label(r, sc));
         });
       }
       const step = d => {
+        if (pin) { unpin(); draw(); return; }
         const k = key();
         const n = list ? list.length : countFor();
         if (!n) return;
-        P.at[k] = d === 'r' ? Math.random() * n | 0 : Math.max(0, Math.min(n - 1, (P.at[k] || 0) + d));
+        P.at[k] = placeAt(d === 'r' ? Math.random() * n | 0 : Math.max(0, Math.min(n - 1, rankOf(P.at[k] || 0) + d)));
         draw(); window.scrollTo({ top: $('#prPaper').getBoundingClientRect().top + scrollY - 80 });
       };
       const goTo = () => {
+        unpin();
         const box = $('#prJump'), n = list ? list.length : countFor();
         const want = Math.max(1, Math.min(n || 1, parseInt(box.value, 10) || 1));
-        P.at[key()] = want - 1; box.value = ''; draw();
+        P.at[key()] = placeAt(want - 1); box.value = ''; draw();
         window.scrollTo({ top: $('#prPaper').getBoundingClientRect().top + scrollY - 80 });
       };
       $('.page', view).addEventListener('click', e => {
         const n = e.target.closest('[data-nav]'); if (n) step(n.dataset.nav === 'r' ? 'r' : +n.dataset.nav);
         if (e.target.closest('[data-jump-go]')) goTo();
-        const u = e.target.closest('#prUnit button'); if (u) { P.unit = u.dataset.v; $$('#prUnit button').forEach(b => b.classList.toggle('is-on', b === u)); P.at['p1-' + P.unit] = 0; save(); draw(); }
-        const v = e.target.closest('#prSet button'); if (v) { P.p2set = v.dataset.v; $$('#prSet button').forEach(b => b.classList.toggle('is-on', b === v)); save(); draw(); }
+        const u = e.target.closest('#prUnit button'); if (u) { unpin(); P.unit = u.dataset.v; $$('#prUnit button').forEach(b => b.classList.toggle('is-on', b === u)); save(); draw(); }
+        const v = e.target.closest('#prSet button'); if (v) { unpin(); P.p2set = v.dataset.v; $$('#prSet button').forEach(b => b.classList.toggle('is-on', b === v)); save(); draw(); }
       });
       const jumpBox = $('#prJump');
       if (jumpBox) jumpBox.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); goTo(); } });
       /* A lazy-bank finish calls p2Redraw(), which fires a synthetic #prFind input event. Read the
          flag now (before the debounce) so the redraw keeps the position the navigation just set. */
-      let tmr = 0; $('#prFind').addEventListener('input', e => { const redo = !!e.__p2redo; clearTimeout(tmr); tmr = setTimeout(() => { P.q = e.target.value; const k = key(); if (!redo) P.at[k] = 0; draw(); }, 250); });
+      let tmr = 0; $('#prFind').addEventListener('input', e => { const redo = !!e.__p2redo; clearTimeout(tmr); tmr = setTimeout(() => { if (redo && pin) return; unpin(); P.q = e.target.value; if (!redo && P.q.trim()) P.at[key()] = 0; draw(); }, 250); });
       BizPractice.wire($('#prCase'), id => { if (!cur) return; const q = cur.questions.find(x => BizPractice.qid(cur, x) === id); return q && [cur, q, paper]; }, writtenDone);
       if (window.BizFlagBookmark) cleanups.push(window.BizFlagBookmark.mount($('#prCase')));
       draw();
@@ -784,7 +803,7 @@
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide();
     let handled = true;
-    if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'diagnostic') { document.title = 'Diagnostic test · EcBiz Business'; const stop = window.BizDiagnostic && window.BizDiagnostic.mount(view); if (typeof stop === 'function') cleanups.push(stop); } else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (h === 'tools') vTools(); else if (h === 'pastpapers' || h === 'tool/pastpapers') vPastPapers();
+    if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'diagnostic') { document.title = 'Diagnostic test · EcBiz Business'; const stop = window.BizDiagnostic && window.BizDiagnostic.mount(view); if (typeof stop === 'function') cleanups.push(stop); } else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (/^practice\/case\/P[12]_[A-Z0-9_]+$/.test(h)) vPractice(+h[15], h.slice(14)); else if (h === 'tools') vTools(); else if (h === 'pastpapers' || h === 'tool/pastpapers') vPastPapers();
     else if (h === 'export' || h === 'sources' || h === 'help' || h.indexOf('info/') === 0) {
       const page = h.indexOf('info/') === 0 ? h.slice(5) : h;
       if (window.BizInfoPages && window.BizInfoPages.isPage(page)) {
@@ -855,7 +874,7 @@
     /* B3: the hero's case counts come from the bank indexes, not from the copy. */
     Promise.all([getJSON('paper1-index.json').catch(() => null), getJSON('paper2-index.json').catch(() => null)]).then(([i1, i2]) => {
       const a = $('#heroP1'), b = $('#heroP2');
-      if (a && i1 && Number(i1.total)) a.textContent = Number(i1.total).toLocaleString('en-GB');
+      if (a && i1 && offered1(i1)) a.textContent = offered1(i1).toLocaleString('en-GB');
       if (b && i2 && Number(i2.total)) b.textContent = Number(i2.total).toLocaleString('en-GB');
     });
     addEventListener('hashchange', route); route();

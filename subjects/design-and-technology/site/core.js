@@ -15,7 +15,7 @@ export const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
   del(k) { try { localStorage.removeItem(k); } catch (e) { } },
 };
-export const KEYS = { edition: 'dt.edition', read: 'dt.read', mcq: 'dt.mcq', written: 'dt.written', drafts: 'dt.drafts', papers: 'dt.papers', cards: 'dt.cards', legacy: 'dt.legacy', ui: 'dt.ui', mocks: 'dt.mocks', mockrun: 'dt.mockrun' };
+export const KEYS = { edition: 'dt.edition', read: 'dt.read', mcq: 'dt.mcq', written: 'dt.written', drafts: 'dt.drafts', papers: 'dt.papers', cards: 'dt.cards', legacy: 'dt.legacy', ui: 'dt.ui', place: 'dt.place', mocks: 'dt.mocks', mockrun: 'dt.mockrun' };
 export const points = (amount, label, claim) => { try { if (window.FreshPoints) return window.FreshPoints.earn('Design & Technology', amount, label, claim); } catch (e) { } };
 
 /* ---------- the exam year ---------- */

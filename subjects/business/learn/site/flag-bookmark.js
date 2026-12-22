@@ -342,6 +342,8 @@
     if (!el || !el.getAttribute || el.getAttribute('data-bfb-done') === '1') return false;
     const id = questionIdOf(el, opts);
     if (!id) return false;
+    /* the past attempts box inside a question carries the same id: one bar per question */
+    if (el.parentElement && el.parentElement.closest('[data-bfb-id="' + id.replace(/["\\]/g, '\\$&') + '"]')) return false;
     el.setAttribute('data-bfb-done', '1');
     el.setAttribute('data-bfb-id', id);
     el.classList.add('bfb-card');
@@ -389,6 +391,11 @@
       el.hidden = only && !isBookmarked(el.getAttribute('data-bfb-id'));
     });
   }
+  /* A bookmark on a practice question opens its case; any other bookmark opens Exam practice. */
+  function caseHash(id) {
+    const m = /^P[12]_(?:U\d_)?(?:SET|NEW)_\d+/.exec(id);
+    return m ? '#practice/case/' + m[0] : '#practice';
+  }
   function toggleList(root) {
     let box = root.querySelector('[data-bfb-list-panel]');
     if (box) { box.parentNode.removeChild(box); return; }
@@ -399,7 +406,7 @@
     box.setAttribute('data-bfb-list-panel', '');
     box.innerHTML = '<p class="kicker" style="margin:0 0 8px">Bookmarked questions (' + ids.length + ')</p>' +
       (ids.length
-        ? '<div class="hm-row">' + ids.map(id => '<a class="chip" href="#practice" title="Bookmarked">' + esc(id) + '</a>').join('') + '</div>'
+        ? '<div class="hm-row">' + ids.map(id => '<a class="chip" href="' + esc(caseHash(id)) + '" title="Open this question">' + esc(id) + '</a>').join('') + '</div>'
         : '<p class="hm-note" style="margin:0">No bookmarks saved yet. Use ☆ Bookmark on any question.</p>');
     const bar = root.querySelector('[data-bfb-filter]');
     if (bar && bar.parentNode) bar.parentNode.insertBefore(box, bar.nextSibling);

@@ -21,11 +21,19 @@
   /* ---------- speech: the device's own English voice (a British one first), for the example lines ---------- */
   const Say = {
     voice() { if (!window.speechSynthesis) return null; const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); return vs.find(v => /en-GB/i.test(v.lang) && v.localService) || vs.find(v => /en-GB/i.test(v.lang)) || vs.find(v => v.localService) || vs[0] || null; },
-    say(text) { if (!window.speechSynthesis) return false; const v = this.voice(); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(text).replace(/\*\*/g, '')); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB'; u.rate = .95; speechSynthesis.speak(u); return true; }
+    say(text) { if (!window.speechSynthesis) return false; const v = this.voice(); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(text).replace(/\*\*/g, '')); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB'; u.rate = .95; speechSynthesis.speak(u); return true; },
+    // the lines of a recording: the second speaker gets another voice, or a lower pitch when the device has only one
+    lines(list) { if (!window.speechSynthesis) return; const a = this.voice(), vs = speechSynthesis.getVoices().filter(v => /^en[-_](GB|US|AU|IE)/i.test(v.lang) && v !== a), b = vs.find(v => a && v.lang === a.lang) || vs[0] || null; speechSynthesis.cancel();
+      list.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t), v = i % 2 ? b || a : a; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB'; u.rate = .92; if (i % 2 && !b) u.pitch = .8; speechSynthesis.speak(u); }); }
   };
   if (window.speechSynthesis) speechSynthesis.getVoices();
   const sayBtn = text => window.speechSynthesis ? `<button type="button" class="say" data-say="${esc(text)}" aria-label="Listen" title="Listen">${SPEAK}</button>` : '';
-  document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) Say.say(b.dataset.say); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-say],[data-lines]'); if (b) { if (b.dataset.lines) Say.lines(JSON.parse(b.dataset.lines)); else Say.say(b.dataset.say); } });
+  // "You hear: "…" "…"" in a Listening lesson: only the words of the recording are spoken, and "Listen first" can hide them
+  const HEAR = /(You hear[^:"“]*:?\s*)((?:"[^"]+"\s*)+)/, heardIn = s => { const m = HEAR.exec(s); return m ? m[2].match(/"[^"]+"/g).map(x => plain(x.slice(1, -1))) : null; };
+  const hearText = s => { const m = HEAR.exec(s); return m ? inline(s.slice(0, m.index) + m[1]) + `<span class="heard">${inline(m[2].trim())}</span> ` + inline(s.slice(m.index + m[0].length)) : inline(s); };
+  const hearBtn = list => window.speechSynthesis ? `<button type="button" class="say" data-lines="${esc(JSON.stringify(list))}" aria-label="Hear the recording" title="Hear the recording">${SPEAK}</button>` : '';
+  const showBtn = '<button type="button" class="chip show-w" data-act="words">Show the words</button>';
 
   /* ---------- text ---------- */
   function inline(s) {
@@ -49,7 +57,9 @@
         case 'p': h += `<p>${inline(b[1])}</p>`; break;
         case 'ul': h += `<ul>${b[1].map(x => `<li>${inline(x)}</li>`).join('')}</ul>`; break;
         case 'tb': h += table(b[1]); break;
-        case 'ex': h += `<div class="ex">${sayBtn(b[1])}<div><p class="ex-t">${inline(b[1])}</p>${b[2] ? `<p class="ex-n">${inline([b[2], b[3]].filter(Boolean).join(' | '))}</p>` : ''}</div></div>`; break;
+        case 'fig': { const f = (window.IELTS_FIGS || {})[b[1]]; if (f) h += `<div class="lesson-fig">${f.plan ? IELTSDraw.plan(f.plan) : IELTSDraw.chart(f)}</div>`; break; }
+        case 'ex': { const hd = heardIn(b[1]); if (hd) { h += `<div class="ex hearable">${hearBtn(hd)}<div><p class="ex-t">${hearText(b[1])}</p>${b[2] ? `<p class="ex-n">${inline([b[2], b[3]].filter(Boolean).join(' | '))}</p>` : ''}${showBtn}</div></div>`; break; } }
+        h += `<div class="ex">${sayBtn(b[1])}<div><p class="ex-t">${inline(b[1])}</p>${b[2] ? `<p class="ex-n">${inline([b[2], b[3]].filter(Boolean).join(' | '))}</p>` : ''}</div></div>`; break;
         case 'def': h += `<div class="call def"><span class="lbl">Term</span><b class="term">${esc(b[1])}</b> ${inline(b[2])}</div>`; break;
         default: h += `<div class="call ${b[0]}"><span class="lbl">${LBL[b[0]] || 'Note'}</span>${inline(b[1])}</div>`;
       }
@@ -215,8 +225,9 @@
 
   function quizHtml(rec) {
     let h = '';
-    rec.c.forEach((q, i) => { h += `<div class="q" data-k="c" data-i="${i}"><div class="q-top"><p>${inline(q.q)}</p><i>1 mark</i></div><div class="opts">${q.o.map((o, k) => `<button type="button" data-o="${k}">${inline(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`; });
-    rec.q.forEach((q, i) => { h += `<div class="q" data-k="q" data-i="${i}"><div class="q-top"><p>${inline(q.q)}</p><i>${plural(q.k, 'mark')}</i></div><textarea id="qq-${i}" aria-label="Your answer" placeholder="Write your answer, then have it marked."></textarea><div class="q-in"><button type="button" class="btn small" data-act="mark">Mark my answer</button><button type="button" class="chip" data-act="model">Show mark scheme</button></div><div class="fb" hidden></div></div>`; });
+    const ask = q => { const hd = heardIn(q.q); return hd ? `<p>${hearText(q.q)}</p>${hearBtn(hd)}` : `<p>${inline(q.q)}</p>`; }, cls = q => heardIn(q.q) ? 'q hearable' : 'q';
+    rec.c.forEach((q, i) => { h += `<div class="${cls(q)}" data-k="c" data-i="${i}"><div class="q-top">${ask(q)}<i>1 mark</i></div><div class="opts">${q.o.map((o, k) => `<button type="button" data-o="${k}">${inline(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`; });
+    rec.q.forEach((q, i) => { h += `<div class="${cls(q)}" data-k="q" data-i="${i}"><div class="q-top">${ask(q)}<i>${plural(q.k, 'mark')}</i></div><textarea id="qq-${i}" aria-label="Your answer" placeholder="Write your answer, then have it marked."></textarea><div class="q-in"><button type="button" class="btn small" data-act="mark">Mark my answer</button><button type="button" class="chip" data-act="model">Show mark scheme</button></div><div class="fb" hidden></div></div>`; });
     return h;
   }
 
@@ -237,6 +248,7 @@
     const isDone = done.has(L.id);
     $('#lectBody').innerHTML = `
       <div class="sec-chips" role="group" aria-label="Jump to an idea">${L.secs.map((s, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(plain(s))}</button>`).join('')}</div>
+      ${window.speechSynthesis && (rec.b.some(b => b[0] === 'ex' && heardIn(b[1])) || rec.c.concat(rec.q).some(q => heardIn(q.q))) ? `<div class="hear-bar panel"><span><b>Practise by listening</b><small>Hide the words of every recording in this lesson. Press the speaker, work out the answer, then show the words.</small></span><button type="button" class="chip" data-act="hear" aria-pressed="false">Hide the words</button></div>` : ''}
       <div class="notes">${blocks(rec.b)}</div>
       ${rec.f.length ? `<section class="block"><h2>Useful language</h2><div class="formulas">${rec.f.map(f => `<div><span class="pat">${inline(f[0])}</span><span>${inline(f[1])}</span></div>`).join('')}</div></section>` : ''}
       ${rec.w.length ? `<section class="block"><h2>Watch out</h2><ul class="watch">${rec.w.map(w => `<li>${inline(w)}</li>`).join('')}</ul></section>` : ''}
@@ -322,6 +334,8 @@
     if (onQuiz(e)) return;
     const act = e.target.closest('[data-act]'); if (!act) { const dd = e.target.closest('.ms.is-test dd'); if (dd) dd.classList.add('is-open'); return; }
     if (act.dataset.act === 'retry') { e.preventDefault(); route(); }
+    if (act.dataset.act === 'hear') { const sh = act.closest('.sheet'), on = sh.classList.toggle('hear-only'); $$('.hearable.is-shown', sh).forEach(x => x.classList.remove('is-shown')); act.setAttribute('aria-pressed', on); act.textContent = on ? 'Show all the words' : 'Hide the words'; }
+    if (act.dataset.act === 'words') act.closest('.hearable').classList.add('is-shown');
     if (act.dataset.act === 'test') { const ms = $('.ms', view), on = !ms.classList.contains('is-test'); ms.classList.toggle('is-test', on); $$('dd', ms).forEach(d => d.classList.remove('is-open')); act.textContent = on ? 'Show all answers' : 'Test yourself'; act.setAttribute('aria-pressed', on); act.classList.toggle('is-on', on); }
     if (act.dataset.act === 'done' && CUR) {
       const id = CUR.L.id; if (done.has(id)) done.delete(id); else done.add(id); store.set('ielts.done', [...done]); const on = done.has(id);
@@ -362,7 +376,7 @@
 
   /* ---------- boot ---------- */
   async function boot() {
-    try { const r = await fetch('data/tree.json?v=1'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
+    try { const r = await fetch('data/tree.json?v=2'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lesson list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
     paint(); window.addEventListener('hashchange', route); route();

@@ -4,6 +4,8 @@
    case, four questions that each ask something different, a judgement in the 8- and 12-mark model answers, British
    spelling, no real foreign country priced in pounds), then takes the best of each Paper 1 section and of Paper 2.
    The picks were then read by hand; EXCLUDE lists the ones that failed that reading.
+   Paper 1 then gets the cases in data/new-cases-p1.json at the end, so places saved among the picks stay right. Those were
+   written for Fresh, not picked from the bank, and the site tags them New.
    Run from the repo root: node subjects/business/tools/featured-cases.cjs */
 const fs = require('fs'), path = require('path');
 const DIR = path.join(__dirname, '..', 'data');
@@ -95,8 +97,9 @@ function run(PAPER) {
 
   const unitNo = s => +(/Unit\s+(\d)/.exec(s.unit) || [0, 9])[1];
   const cases = picks.map(r => r.s).sort((a, b) => PAPER === 'p1' ? unitNo(a) - unitNo(b) : 0);
+  if (PAPER === 'p1') cases.push(...JSON.parse(fs.readFileSync(path.join(DIR, 'new-cases-p1.json'), 'utf8')).cases);
   const file = path.join(DIR, `featured-${PAPER}.json`);
-  fs.writeFileSync(file, JSON.stringify({ note: `Hand-picked practice cases: exact copies of cases in the Paper ${PAPER.slice(1)} bank (ids match, so answers and bookmarks carry over). Made by tools/featured-cases.cjs.`, cases }));
+  fs.writeFileSync(file, JSON.stringify({ note: `Hand-picked practice cases: exact copies of cases in the Paper ${PAPER.slice(1)} bank (ids match, so answers and bookmarks carry over).${PAPER === 'p1' ? ' Cases with P1_NEW ids were written for Fresh and are not in the bank.' : ''} Made by tools/featured-cases.cjs.`, cases }));
   console.log(file, cases.length, 'cases', cases.map(c => c.scenario_id).join(' '));
 }
 run('p1'); run('p2');

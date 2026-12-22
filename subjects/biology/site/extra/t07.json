@@ -674,7 +674,27 @@
         "(To simple / reducing) sugar, so no starch left after 4 minutes"
       ],
       "explanation": "The blue-black colour shows that starch is present at the start. Amylase digests the starch to simple sugars, so after about 4 minutes no starch is left and the iodine stays orange-brown."
-    }
+    },
+    { "id": "x-t07-31", "lessonId": "lesson-gis-y9-teeth", "type": "mcq", "tier": "core",
+      "stem": "Which teeth are used mainly to bite off pieces of food?",
+      "options": ["Molars", "Incisors", "Premolars", "Canines"],
+      "correct": 1,
+      "explanation": "Incisors at the front of the mouth are chisel-shaped, for biting and cutting. Canines are pointed, for holding and tearing. Premolars and molars have broad surfaces, for crushing and grinding." },
+    { "id": "x-t07-32", "lessonId": "lesson-gis-y9-teeth", "type": "mcq", "tier": "core",
+      "stem": "How does the stomach carry out physical digestion?",
+      "options": ["Its acid changes proteins into amino acids", "It releases bile on to the food", "Its muscular walls churn the food", "It absorbs water from the food"],
+      "correct": 2,
+      "explanation": "The muscles in the stomach wall contract and relax to churn the food, which breaks it into smaller pieces and mixes it with gastric juice. This is physical digestion because the food molecules are not changed. Bile is released into the duodenum, not the stomach." },
+    { "id": "x-t07-33", "lessonId": "lesson-gis-y9-absorption", "type": "mcq", "tier": "core",
+      "stem": "In which part of the alimentary canal are nutrients absorbed into the blood?",
+      "options": ["The mouth", "The oesophagus", "The rectum", "The small intestine"],
+      "correct": 3,
+      "explanation": "The small intestine is the region where nutrients are absorbed. The oesophagus only carries food to the stomach, and the rectum stores faeces." },
+    { "id": "x-t07-34", "lessonId": "lesson-gis-y9-absorption", "type": "mcq", "tier": "core",
+      "stem": "Part of a patient's colon does not work properly. What is the most likely effect?",
+      "options": ["The faeces contain more water than usual", "Less protein is digested in the stomach", "Less starch is digested in the mouth", "No nutrients are absorbed into the blood"],
+      "correct": 0,
+      "explanation": "Most water is absorbed from the small intestine, but some is also absorbed from the colon. If the colon absorbs less water, more stays in the faeces. Digestion in the mouth and stomach is not changed, and nutrients are still absorbed in the small intestine." }
   ],
   "film": {
     "title": "From meal to molecule",

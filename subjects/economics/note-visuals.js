@@ -66,9 +66,9 @@ function drawMarket(id, shifted = true) {
   if (id===2875 || id===2877) {
     markers = '<path d="M54 118H230.5M174.5 118V195M230.5 118V195" class="graph-guide"/><circle cx="174.5" cy="118" r="4"/><circle cx="230.5" cy="118" r="4"/><text x="165" y="211">Q₀</text><text x="222" y="211">Q₁</text>';
   } else if (curves.includes('d') && curves.includes('s')) {
-    markers = '<path d="M54 118H174.5V195" class="graph-guide"/><circle cx="174.5" cy="118" r="4"/><text x="182" y="121">E</text>';
-    if (curves.includes('dRight')) markers += '<circle cx="202.5" cy="103.1" r="4"/><text x="207" y="94">E₁</text>';
-    if (curves.includes('sLeft')) markers += '<circle cx="146.4" cy="103" r="4"/><text x="136" y="92">E₁</text>';
+    markers = '<path d="M54 118H174.5V195" class="graph-guide"/><circle cx="174.5" cy="118" r="4"/><text x="187" y="123">E</text>';
+    if (curves.includes('dRight')) markers += '<circle cx="202.5" cy="103.1" r="4"/><text x="215" y="108">E₁</text>';
+    if (curves.includes('sLeft')) markers += '<circle cx="146.4" cy="103" r="4"/><text x="134" y="108" text-anchor="end">E₁</text>';
     if (id===2888 || id===2898) {
       const floor = id===2898;
       const y = floor ? 86 : 150;

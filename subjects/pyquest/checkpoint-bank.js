@@ -1,1443 +1,504 @@
-/* Eight questions per four-lesson group; answers also checked by Firestore rules. */
+// Eight questions for each group of four lessons, two a lesson in lesson order: question i of
+// group g belongs to lesson g * 4 + floor(i / 2). A question with `code` shows that program.
+// Options of a question with code are what it might print, one line of output per line.
+// tests/pyquest.test.mjs runs every program and compares its output with the marked answer.
+// (The online edition's Firestore rules hold their own copy of the answers. Fresh does not use
+// that edition; if it ever does, the rules must be updated from this file first.)
 export const CHECKPOINT_BANK = [
+  // Checkpoint 1
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 1: Hello, Python!.",
-      "a": [
-        "Score: 10",
-        "warm",
-        "Hello coder ↵ 5",
-        "2 17"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What changes if you remove the quotation marks around 2 + 3?",
-      "a": [
-        "Only the first true branch in the chain runs.",
-        "The right-hand side is calculated first, then stored under score.",
-        "3 and 2 respectively.",
-        "Python evaluates it as an expression instead of printing the literal text."
-      ],
-      "correct": 3,
-      "why": "Python evaluates it as an expression instead of printing the literal text."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 2: Variables.",
-      "a": [
-        "2 17",
-        "Hello coder ↵ 5",
-        "Score: 10",
-        "warm"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Why is score = score + 1 valid in Python?",
-      "a": [
-        "Python evaluates it as an expression instead of printing the literal text.",
-        "The right-hand side is calculated first, then stored under score.",
-        "3 and 2 respectively.",
-        "Only the first true branch in the chain runs."
-      ],
-      "correct": 1,
-      "why": "The right-hand side is calculated first, then stored under score."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 3: Python Maths.",
-      "a": [
-        "2 17",
-        "warm",
-        "Score: 10",
-        "Hello coder ↵ 5"
-      ],
-      "correct": 0,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What are 17 // 5 and 17 % 5?",
-      "a": [
-        "The right-hand side is calculated first, then stored under score.",
-        "Python evaluates it as an expression instead of printing the literal text.",
-        "Only the first true branch in the chain runs.",
-        "3 and 2 respectively."
-      ],
-      "correct": 3,
-      "why": "3 and 2 respectively."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 4: If & Else.",
-      "a": [
-        "Hello coder ↵ 5",
-        "2 17",
-        "warm",
-        "Score: 10"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What happens if two elif conditions could both be true?",
-      "a": [
-        "Only the first true branch in the chain runs.",
-        "Python evaluates it as an expression instead of printing the literal text.",
-        "The right-hand side is calculated first, then stored under score.",
-        "3 and 2 respectively."
-      ],
-      "correct": 0,
-      "why": "Only the first true branch in the chain runs."
-    }
+    {q: "What does this program print?",
+     code: "print(\"Total:\", 4 + 3)\nprint(\"4 + 3\")",
+     a: ["Total: 4 + 3\n4 + 3","Total: 7\n7","Total: 4 + 3\n7","Total: 7\n4 + 3"], correct: 3,
+     why: "The first print works out 4 + 3. In the second, 4 + 3 is inside quotation marks, so it is printed as text."},
+    {q: "What is the difference between print(2 + 3) and print(\"2 + 3\")?",
+     a: ["Both print 5","The first prints 5, the second prints 2 + 3","The first prints 2 + 3, the second prints 5","The second is an error, because text cannot hold numbers"], correct: 1,
+     why: "Without quotation marks Python works the sum out. With them it is text, printed as it is."},
+    {q: "What does this program print?",
+     code: "lives = 3\nlives = lives - 1\nlives - 1\nprint(lives)",
+     a: ["1","3","2","lives"], correct: 2,
+     why: "Line 2 stores 2 in lives. Line 3 works out 1 but does not store it anywhere, so lives is still 2."},
+    {q: "What does score = score + 1 do?",
+     a: ["Adds 1 to the value in score and stores the result in score","Nothing, because score cannot equal score + 1","Checks whether score is equal to score + 1","Makes a second variable called score + 1"], correct: 0,
+     why: "The right-hand side is worked out first, then stored under the name on the left. = stores a value; == compares."},
+    {q: "What does this program print?",
+     code: "sweets = 23\nprint(sweets // 4)\nprint(sweets % 4)",
+     a: ["5\n3","5.75\n3","3\n5","6\n3"], correct: 0,
+     why: "// gives the whole number of 4s in 23, which is 5. % gives what is left over: 23 - 20 = 3."},
+    {q: "Which line stores the remainder when total is divided by 12?",
+     a: ["left = total // 12","left = total / 12","left = total % 12","left = total * 12"], correct: 2,
+     why: "% gives the remainder, // the whole-number part of the division, and / a decimal answer."},
+    {q: "What does this program print?",
+     code: "mark = 65\nif mark >= 60:\n    print(\"Merit\")\nelif mark >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Retry\")",
+     a: ["Merit\nPass","Merit","Pass","Retry"], correct: 1,
+     why: "65 is at least 60, so the first block runs. The rest of the chain is then skipped, even though 65 is also at least 40."},
+    {q: "In an if, elif, elif, else chain, two of the conditions are true. What runs?",
+     a: ["The blocks under both true conditions","Only the block under the last true condition","The else block","Only the block under the first true condition"], correct: 3,
+     why: "Python tests the conditions from the top and runs the first true one, then leaves the chain."}
   ],
+  // Checkpoint 2
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 5: Loops.",
-      "a": [
-        "106.0",
-        "5 ↵ 3 ↵ 1",
-        "0 ↵ 5",
-        "9 3"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "How many times does range(2, 11, 2) iterate?",
-      "a": [
-        "A parameter is the variable in the definition; an argument is the supplied value at a call.",
-        "The final element in the list.",
-        "Five times: 2, 4, 6, 8 and 10.",
-        "get() returns a fallback when a key is missing; brackets raise KeyError."
-      ],
-      "correct": 2,
-      "why": "Five times: 2, 4, 6, 8 and 10."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 6: Lists.",
-      "a": [
-        "9 3",
-        "0 ↵ 5",
-        "5 ↵ 3 ↵ 1",
-        "106.0"
-      ],
-      "correct": 0,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What does names[-1] select?",
-      "a": [
-        "The final element in the list.",
-        "A parameter is the variable in the definition; an argument is the supplied value at a call.",
-        "Five times: 2, 4, 6, 8 and 10.",
-        "get() returns a fallback when a key is missing; brackets raise KeyError."
-      ],
-      "correct": 0,
-      "why": "The final element in the list."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 7: Functions.",
-      "a": [
-        "9 3",
-        "0 ↵ 5",
-        "106.0",
-        "5 ↵ 3 ↵ 1"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "How are a parameter and an argument different?",
-      "a": [
-        "get() returns a fallback when a key is missing; brackets raise KeyError.",
-        "A parameter is the variable in the definition; an argument is the supplied value at a call.",
-        "Five times: 2, 4, 6, 8 and 10.",
-        "The final element in the list."
-      ],
-      "correct": 1,
-      "why": "A parameter is the variable in the definition; an argument is the supplied value at a call."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 8: Dictionaries.",
-      "a": [
-        "106.0",
-        "0 ↵ 5",
-        "5 ↵ 3 ↵ 1",
-        "9 3"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Why is scores.get(\"Art\", 0) safer than scores[\"Art\"]?",
-      "a": [
-        "get() returns a fallback when a key is missing; brackets raise KeyError.",
-        "A parameter is the variable in the definition; an argument is the supplied value at a call.",
-        "Five times: 2, 4, 6, 8 and 10.",
-        "The final element in the list."
-      ],
-      "correct": 0,
-      "why": "get() returns a fallback when a key is missing; brackets raise KeyError."
-    }
+    {q: "What does this program print?",
+     code: "total = 0\nfor n in range(1, 5):\n    total = total + n\nprint(total)",
+     a: ["10","15","4","1\n3\n6\n10"], correct: 0,
+     why: "range(1, 5) gives 1, 2, 3 and 4, which add up to 10. print is not indented, so it runs once, after the loop."},
+    {q: "Which range gives 10, 8, 6, 4, 2?",
+     a: ["range(10, 2, -2)","range(2, 10, 2)","range(10, 0, -2)","range(10, 0, 2)"], correct: 2,
+     why: "It starts at 10, goes down in 2s and stops before 0. range(10, 2, -2) would stop at 4."},
+    {q: "What does this program print?",
+     code: "pets = [\"cat\", \"dog\", \"fish\"]\npets.append(\"bird\")\nprint(pets[2], len(pets))",
+     a: ["dog 4","fish 4","bird 4","fish 3"], correct: 1,
+     why: "Positions start at 0, so pets[2] is the third item, fish. append() adds one item, which makes 4."},
+    {q: "items is a list with five values. Which gives the last one?",
+     a: ["items[5]","items[len(items)]","items[1]","items[4]"], correct: 3,
+     why: "Five items have positions 0 to 4. items[5] and items[len(items)] are one past the end and cause an IndexError."},
+    {q: "What does this program print?",
+     code: "def half(n):\n    return n / 2\n\nhalf(10)\nprint(half(6) + 1)",
+     a: ["5.0\n4.0","4","4.0","5.0"], correct: 2,
+     why: "half(10) works out 5.0 but nothing prints it. half(6) returns 3.0, and 3.0 + 1 is 4.0. Dividing with / always gives a decimal."},
+    {q: "A function starts def area(w, h): and is called with area(3, 5). What are w and 3?",
+     a: ["w is a parameter and 3 is an argument","w is an argument and 3 is a parameter","Both are parameters","w is a return value and 3 is a parameter"], correct: 0,
+     why: "A parameter is the name in the def line. An argument is the value given when the function is called."},
+    {q: "What does this program print?",
+     code: "stock = {\"pen\": 4, \"cap\": 2}\nstock[\"pen\"] = stock[\"pen\"] - 1\nstock[\"bag\"] = 5\nprint(stock[\"pen\"], len(stock))",
+     a: ["4 3","3 2","4 2","3 3"], correct: 3,
+     why: "The value for pen goes from 4 to 3. bag is a new key, so the dictionary now has three keys."},
+    {q: "A dictionary called scores has no key \"Art\". What does scores.get(\"Art\", 0) do?",
+     a: ["Stops with a KeyError","Gives 0 and leaves the dictionary as it is","Adds \"Art\" to the dictionary with the value 0","Gives the first value in the dictionary"], correct: 1,
+     why: "get() gives the second value when the key is missing. scores[\"Art\"] would stop with a KeyError."}
   ],
+  // Checkpoint 3
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 9: String Tricks.",
-      "a": [
-        "League points: 14",
-        "True",
-        "1 ↵ 2 ↵ 4 ↵ 8",
-        "python"
-      ],
-      "correct": 3,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What is the length of \"a b\"?",
-      "a": [
-        "Three characters, because the space counts.",
-        "Boundary cases such as zero answers or the maximum score.",
-        "When repetition depends on a condition rather than a known count.",
-        "True, because True and False is False."
-      ],
-      "correct": 0,
-      "why": "Three characters, because the space counts."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 10: User Input.",
-      "a": [
-        "League points: 14",
-        "True",
-        "python",
-        "1 ↵ 2 ↵ 4 ↵ 8"
-      ],
-      "correct": 0,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What would you test after the normal case?",
-      "a": [
-        "True, because True and False is False.",
-        "Three characters, because the space counts.",
-        "Boundary cases such as zero answers or the maximum score.",
-        "When repetition depends on a condition rather than a known count."
-      ],
-      "correct": 2,
-      "why": "Boundary cases such as zero answers or the maximum score."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 11: While Loops.",
-      "a": [
-        "1 ↵ 2 ↵ 4 ↵ 8",
-        "League points: 14",
-        "True",
-        "python"
-      ],
-      "correct": 0,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "When is a while loop better than a for-range loop?",
-      "a": [
-        "When repetition depends on a condition rather than a known count.",
-        "Three characters, because the space counts.",
-        "Boundary cases such as zero answers or the maximum score.",
-        "True, because True and False is False."
-      ],
-      "correct": 0,
-      "why": "When repetition depends on a condition rather than a known count."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 12: True or False.",
-      "a": [
-        "True",
-        "python",
-        "1 ↵ 2 ↵ 4 ↵ 8",
-        "League points: 14"
-      ],
-      "correct": 0,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What is not (True and False)?",
-      "a": [
-        "When repetition depends on a condition rather than a known count.",
-        "True, because True and False is False.",
-        "Three characters, because the space counts.",
-        "Boundary cases such as zero answers or the maximum score."
-      ],
-      "correct": 1,
-      "why": "True, because True and False is False."
-    }
+    {q: "What does this program print?",
+     code: "word = \"Keyboard\"\nprint(word.upper())\nprint(word[0], len(word))",
+     a: ["KEYBOARD\nk 8","KEYBOARD\nK 8","Keyboard\nK 8","KEYBOARD\nK 7"], correct: 1,
+     why: "upper() gives a capital copy. word itself has not changed: its first letter is K and it has 8 letters."},
+    {q: "What is len(\"a b c\")?",
+     a: ["3","6","2","5"], correct: 3,
+     why: "Spaces are characters too: a, space, b, space, c."},
+    {q: "What does this program print?",
+     code: "age = \"15\"\nprint(age + \"1\")",
+     a: ["151","16","15 1","An error"], correct: 0,
+     why: "15 in quotation marks is text, and input() gives text in the same way, so + joins the two pieces. Use int(age) + 1 to get 16."},
+    {q: "A program accepts marks from 0 to 100. Which test values check the edges of the range?",
+     a: ["40, 55 and 70","50, typed four times","-1, 0, 100 and 101","\"ten\" and \"fifty\""], correct: 2,
+     why: "0 and 100 are the smallest and largest allowed, and -1 and 101 are just outside. Together they show the limits are right."},
+    {q: "What does this program print?",
+     code: "n = 20\ncount = 0\nwhile n > 3:\n    n = n // 2\n    count = count + 1\nprint(n, count)",
+     a: ["5 2","2 4","3 3","2 3"], correct: 3,
+     why: "n goes 20, 10, 5, 2. The loop runs three times, and stops because 2 is not greater than 3."},
+    {q: "Which job needs a while loop, not a for loop with range()?",
+     a: ["Printing the 7 times table up to 12","Asking for a password until it is right","Adding up the marks of 30 students","Printing a message five times"], correct: 1,
+     why: "Nobody knows how many tries the password will take, so the loop has to depend on a condition. The other jobs repeat a known number of times."},
+    {q: "What does this program print?",
+     code: "x = 7\nprint(x > 5 and x < 7)\nprint(x > 5 or x < 7)",
+     a: ["True\nTrue","False\nFalse","False\nTrue","True\nFalse"], correct: 2,
+     why: "x > 5 is True, but 7 < 7 is False. and needs both to be True; or needs only one."},
+    {q: "What is not (True and False)?",
+     a: ["True","False","None","An error"], correct: 0,
+     why: "True and False is False, because and needs both. not then turns False into True."}
   ],
+  // Checkpoint 4
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 13: Tuples.",
-      "a": [
-        "Mia: 85%",
-        "['A', 'B']",
-        "11",
-        "bd ↵ fedcba"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Can you assign position[0] = 9?",
-      "a": [
-        "The first three elements: indexes 0, 1 and 2.",
-        "The text 3.14.",
-        "No. Tuples are immutable.",
-        "It naturally prevents counting the same student twice."
-      ],
-      "correct": 2,
-      "why": "No. Tuples are immutable."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 14: Sets.",
-      "a": [
-        "bd ↵ fedcba",
-        "Mia: 85%",
-        "11",
-        "['A', 'B']"
-      ],
-      "correct": 3,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Why can a set be useful for attendance?",
-      "a": [
-        "No. Tuples are immutable.",
-        "The first three elements: indexes 0, 1 and 2.",
-        "The text 3.14.",
-        "It naturally prevents counting the same student twice."
-      ],
-      "correct": 3,
-      "why": "It naturally prevents counting the same student twice."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 15: Slicing.",
-      "a": [
-        "['A', 'B']",
-        "bd ↵ fedcba",
-        "Mia: 85%",
-        "11"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What does items[:3] include?",
-      "a": [
-        "The text 3.14.",
-        "The first three elements: indexes 0, 1 and 2.",
-        "It naturally prevents counting the same student twice.",
-        "No. Tuples are immutable."
-      ],
-      "correct": 1,
-      "why": "The first three elements: indexes 0, 1 and 2."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 16: F-Strings.",
-      "a": [
-        "11",
-        "bd ↵ fedcba",
-        "Mia: 85%",
-        "['A', 'B']"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What does {3.14159:.2f} produce?",
-      "a": [
-        "It naturally prevents counting the same student twice.",
-        "The text 3.14.",
-        "The first three elements: indexes 0, 1 and 2.",
-        "No. Tuples are immutable."
-      ],
-      "correct": 1,
-      "why": "The text 3.14."
-    }
+    {q: "What does this program print?",
+     code: "point = (4, 9)\nx, y = point\nprint(y - x, len(point))",
+     a: ["-5 2","5 1","5 2","13 2"], correct: 2,
+     why: "x is 4 and y is 9, so y - x is 5. The tuple holds two values."},
+    {q: "point = (4, 9). What does point[0] = 7 do?",
+     a: ["Stops with a TypeError, because a tuple cannot be changed","Changes point to (7, 9)","Changes point to (7, 4, 9)","Stops with an IndexError, because positions start at 1"], correct: 0,
+     why: "A tuple keeps the values it was made with. Use a list when values need to change."},
+    {q: "What does this program print?",
+     code: "codes = {3, 5, 3, 8, 5}\ncodes.add(8)\nprint(len(codes))",
+     a: ["5","6","4","3"], correct: 3,
+     why: "A set keeps each value once: 3, 5 and 8. Adding 8 again changes nothing."},
+    {q: "visits is a list of names, with a name repeated for each visit. Which gives the number of different people?",
+     a: ["len(visits)","len(set(visits))","set(len(visits))","visits.count(set)"], correct: 1,
+     why: "set(visits) keeps each name once, then len() counts them."},
+    {q: "What does this program print?",
+     code: "word = \"python\"\nprint(word[1:4])\nprint(word[-2:])",
+     a: ["pyt\non","yth\non","ytho\non","yth\nno"], correct: 1,
+     why: "word[1:4] takes positions 1, 2 and 3. word[-2:] takes the last two letters, in their usual order."},
+    {q: "items = [5, 6, 7, 8]. What is items[:2]?",
+     a: ["[5, 6, 7]","[7, 8]","7","[5, 6]"], correct: 3,
+     why: "With no start, the slice begins at position 0. It stops before position 2."},
+    {q: "What does this program print?",
+     code: "item = \"Juice\"\nprice = 2.5\nprint(f\"{item}: RM{price:.2f}\")",
+     a: ["Juice: RM2.50","Juice: RM2.5","item: RMprice","{item}: RM{price:.2f}"], correct: 0,
+     why: "The f before the quotation mark makes Python fill in the brackets. :.2f shows two decimal places."},
+    {q: "n = 4. What does f\"{n * 2} cups\" give?",
+     a: ["{n * 2} cups","n * 2 cups","8 cups","44 cups"], correct: 2,
+     why: "Python works out what is inside the brackets first, then puts the result in the text."}
   ],
+  // Checkpoint 5
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 17: Nested Loops.",
-      "a": [
-        "0",
-        "[9, 1, 4] ↵ [9, 4, 1]",
-        "[4, 16]",
-        "0 0 ↵ 0 1 ↵ 0 2 ↵ 1 0 ↵ 1 1 ↵ 1 2"
-      ],
-      "correct": 3,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "How many inner iterations occur for 4 rows and 3 columns?",
-      "a": [
-        "12.",
-        "After the for clause.",
-        "No, it creates and returns a new list.",
-        "ValueError."
-      ],
-      "correct": 0,
-      "why": "12."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 18: Sorting.",
-      "a": [
-        "[4, 16]",
-        "0",
-        "[9, 1, 4] ↵ [9, 4, 1]",
-        "0 0 ↵ 0 1 ↵ 0 2 ↵ 1 0 ↵ 1 1 ↵ 1 2"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Does sorted(values) modify values?",
-      "a": [
-        "12.",
-        "ValueError.",
-        "After the for clause.",
-        "No, it creates and returns a new list."
-      ],
-      "correct": 3,
-      "why": "No, it creates and returns a new list."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 19: List Comprehensions.",
-      "a": [
-        "0",
-        "[4, 16]",
-        "0 0 ↵ 0 1 ↵ 0 2 ↵ 1 0 ↵ 1 1 ↵ 1 2",
-        "[9, 1, 4] ↵ [9, 4, 1]"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Where does the if filter go in a basic list comprehension?",
-      "a": [
-        "No, it creates and returns a new list.",
-        "ValueError.",
-        "12.",
-        "After the for clause."
-      ],
-      "correct": 3,
-      "why": "After the for clause."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 20: Handle Errors.",
-      "a": [
-        "[9, 1, 4] ↵ [9, 4, 1]",
-        "0 0 ↵ 0 1 ↵ 0 2 ↵ 1 0 ↵ 1 1 ↵ 1 2",
-        "[4, 16]",
-        "0"
-      ],
-      "correct": 3,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What exception does int(\"cat\") raise?",
-      "a": [
-        "ValueError.",
-        "No, it creates and returns a new list.",
-        "After the for clause.",
-        "12."
-      ],
-      "correct": 0,
-      "why": "ValueError."
-    }
+    {q: "What does this program print?",
+     code: "for row in range(1, 3):\n    for col in range(1, 4):\n        print(row * col, end=\" \")\n    print()",
+     a: ["1 2 3 4\n2 4 6 8","1 2\n2 4\n3 6","1 2 3\n1 2 3","1 2 3\n2 4 6"], correct: 3,
+     why: "row is 1, then 2. For each row, col goes 1, 2, 3. end=\" \" keeps the numbers on one line, and print() starts the next."},
+    {q: "An outer loop runs 5 times, and the loop inside it runs 4 times. How many times does the inner block run?",
+     a: ["9","20","5","4"], correct: 1,
+     why: "The inner loop runs in full for each turn of the outer loop: 5 × 4 = 20."},
+    {q: "What does this program print?",
+     code: "nums = [6, 2, 9]\nsorted(nums)\nprint(nums)\nnums.sort()\nprint(nums)",
+     a: ["[2, 6, 9]\n[2, 6, 9]","[6, 2, 9]\n[6, 2, 9]","[6, 2, 9]\n[2, 6, 9]","[2, 6, 9]\n[9, 6, 2]"], correct: 2,
+     why: "sorted() gives a new list, which this program does not store. nums.sort() changes nums itself."},
+    {q: "Why is nums = nums.sort() a mistake?",
+     a: ["sort() gives back None, so nums becomes None","sort() puts the list in reverse order","sort() works only on text","sort() makes a new list and leaves nums unsorted"], correct: 0,
+     why: "sort() changes the list and returns nothing. Write nums.sort(), or nums = sorted(nums)."},
+    {q: "What does this program print?",
+     code: "words = [\"hi\", \"hello\", \"hey\"]\nprint([len(w) for w in words if len(w) > 2])",
+     a: ["[5, 3]","[2, 5, 3]","['hello', 'hey']","[3, 5]"], correct: 0,
+     why: "hi is left out because its length is not more than 2. The list then holds the lengths, in the original order."},
+    {q: "Which makes a list of the squares of the even numbers in nums?",
+     a: ["[n * n if n % 2 == 0 for n in nums]","[n * n for n in nums if n % 2 == 1]","[n * n for n in nums if n % 2 == 0]","[if n % 2 == 0: n * n for n in nums]"], correct: 2,
+     why: "The value comes first, then the for, then the if that chooses which items to use."},
+    {q: "What does this program print?",
+     code: "try:\n    print(\"A\")\n    n = int(\"7a\")\n    print(\"B\")\nexcept ValueError:\n    print(\"C\")\nprint(\"D\")",
+     a: ["A\nB\nD","A\nC\nD","C\nD","A\nC"], correct: 1,
+     why: "A is printed before the error. int(\"7a\") fails, so Python jumps to except and B is never printed. The program then carries on with D."},
+    {q: "Which error does int(\"cat\") cause?",
+     a: ["TypeError","NameError","SyntaxError","ValueError"], correct: 3,
+     why: "Text is the right type for int(), but the value cat cannot be read as a number."}
   ],
+  // Checkpoint 6
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 21: Modules.",
-      "a": [
-        "1 A ↵ 2 B",
-        "6",
-        "red",
-        "[('Kai', 8), ('Jo', 9)]"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Why use math.sqrt(49) instead of writing a square-root algorithm?",
-      "a": [
-        "The library provides a well-tested implementation.",
-        "It makes supposedly random results reproducible for debugging.",
-        "The first index is 1 instead of 0.",
-        "Normal zip() stops after two pairs."
-      ],
-      "correct": 0,
-      "why": "The library provides a well-tested implementation."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 22: Random Numbers.",
-      "a": [
-        "[('Kai', 8), ('Jo', 9)]",
-        "red",
-        "6",
-        "1 A ↵ 2 B"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Why should a test use a fixed seed sometimes?",
-      "a": [
-        "The library provides a well-tested implementation.",
-        "Normal zip() stops after two pairs.",
-        "It makes supposedly random results reproducible for debugging.",
-        "The first index is 1 instead of 0."
-      ],
-      "correct": 2,
-      "why": "It makes supposedly random results reproducible for debugging."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 23: Enumerate.",
-      "a": [
-        "[('Kai', 8), ('Jo', 9)]",
-        "1 A ↵ 2 B",
-        "6",
-        "red"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What does enumerate(items, start=1) change?",
-      "a": [
-        "The library provides a well-tested implementation.",
-        "It makes supposedly random results reproducible for debugging.",
-        "Normal zip() stops after two pairs.",
-        "The first index is 1 instead of 0."
-      ],
-      "correct": 3,
-      "why": "The first index is 1 instead of 0."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 24: Zip Lists.",
-      "a": [
-        "[('Kai', 8), ('Jo', 9)]",
-        "red",
-        "1 A ↵ 2 B",
-        "6"
-      ],
-      "correct": 0,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What happens if one list has two values and the other has four?",
-      "a": [
-        "The library provides a well-tested implementation.",
-        "The first index is 1 instead of 0.",
-        "It makes supposedly random results reproducible for debugging.",
-        "Normal zip() stops after two pairs."
-      ],
-      "correct": 3,
-      "why": "Normal zip() stops after two pairs."
-    }
+    {q: "What does this program print?",
+     code: "import math\nprint(math.ceil(4.2), math.floor(4.8))",
+     a: ["5 4","4 5","4 4","5 5"], correct: 0,
+     why: "ceil() goes up to the next whole number and floor() goes down, however close the number is to the other side."},
+    {q: "A program starts with from math import sqrt. How does it find the square root of 49?",
+     a: ["math.sqrt(49)","math(49)","sqrt(49)","sqrt.math(49)"], correct: 2,
+     why: "from math import sqrt brings in the name sqrt on its own. math.sqrt(49) needs import math."},
+    {q: "Which of these could this program print?",
+     code: "import random\nprint(random.randint(1, 6))",
+     a: ["0","6","7","2.5"], correct: 1,
+     why: "randint(1, 6) gives a whole number from 1 to 6, and both ends are included."},
+    {q: "Why use random.seed(4) while testing a program?",
+     a: ["The values become more random","Only four different values can come out","The program runs four times faster","The same random values come out on every run, so a mistake can be found again"], correct: 3,
+     why: "A fixed seed makes the random values repeat, which helps when you look for a mistake."},
+    {q: "What does this program print?",
+     code: "runners = [\"Ana\", \"Ben\", \"Cy\"]\nfor place, name in enumerate(runners, start=1):\n    if place != 2:\n        print(place, name)",
+     a: ["0 Ana\n2 Cy","1 Ana\n2 Cy","1 Ana\n3 Cy","1 Ana\n2 Ben\n3 Cy"], correct: 2,
+     why: "With start=1 the places are 1, 2 and 3. Place 2 is skipped, but Cy is still counted as 3."},
+    {q: "What does enumerate(items) give on each turn of a loop?",
+     a: ["A position, starting at 0, and the item there","Only the position","The item and how many times it appears","The item and its length"], correct: 0,
+     why: "It gives a pair, so the loop needs two names: for i, item in enumerate(items)."},
+    {q: "What does this program print?",
+     code: "names = [\"Kai\", \"Jo\", \"Lee\"]\nmarks = [8, 9, 4]\nfor name, mark in zip(names, marks):\n    if mark > 5:\n        print(name)",
+     a: ["Kai\nJo\nLee","Lee","8\n9","Kai\nJo"], correct: 3,
+     why: "zip() puts Kai with 8, Jo with 9 and Lee with 4. Only the first two marks are more than 5."},
+    {q: "a has 5 items and b has 3. How many pairs does zip(a, b) make?",
+     a: ["5","3","8","15"], correct: 1,
+     why: "zip() stops when the shorter list runs out."}
   ],
+  // Checkpoint 7
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 25: Set Operations.",
-      "a": [
-        "[1, 2] ↵ [1, 2, 3, 4]",
-        "1",
-        "10",
-        "flying"
-      ],
-      "correct": 0,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What is {1,2} & {2,3}?",
-      "a": [
-        "The inherited parent method.",
-        "It supplies the stopping case and returns 1.",
-        "{2}.",
-        "Each object stores its own instance state."
-      ],
-      "correct": 2,
-      "why": "{2}."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 26: Recursion.",
-      "a": [
-        "flying",
-        "1",
-        "[1, 2] ↵ [1, 2, 3, 4]",
-        "10"
-      ],
-      "correct": 3,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Why does factorial(0) need its own rule?",
-      "a": [
-        "{2}.",
-        "Each object stores its own instance state.",
-        "The inherited parent method.",
-        "It supplies the stopping case and returns 1."
-      ],
-      "correct": 3,
-      "why": "It supplies the stopping case and returns 1."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 27: Classes & Objects.",
-      "a": [
-        "1",
-        "[1, 2] ↵ [1, 2, 3, 4]",
-        "flying",
-        "10"
-      ],
-      "correct": 0,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Why are two Counter() instances separate?",
-      "a": [
-        "Each object stores its own instance state.",
-        "The inherited parent method.",
-        "{2}.",
-        "It supplies the stopping case and returns 1."
-      ],
-      "correct": 0,
-      "why": "Each object stores its own instance state."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 28: Inheritance.",
-      "a": [
-        "1",
-        "10",
-        "flying",
-        "[1, 2] ↵ [1, 2, 3, 4]"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "If a subclass does not override a method, which version runs?",
-      "a": [
-        "The inherited parent method.",
-        "It supplies the stopping case and returns 1.",
-        "{2}.",
-        "Each object stores its own instance state."
-      ],
-      "correct": 0,
-      "why": "The inherited parent method."
-    }
+    {q: "What does this program print?",
+     code: "a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(sorted(a & b))\nprint(sorted(a - b))",
+     a: ["[1, 2, 3, 4, 5]\n[1, 2]","[3, 4]\n[1, 2]","[3, 4]\n[5]","[3, 4]\n[1, 2, 5]"], correct: 1,
+     why: "a & b is what both sets share. a - b is what is in a but not in b."},
+    {q: "art and music are sets of student names. Which gives the students who do at least one of them?",
+     a: ["art & music","art - music","art ^ music","art | music"], correct: 3,
+     why: "| joins the two sets. & gives only those in both, and ^ leaves out those in both."},
+    {q: "What does this program print?",
+     code: "def count(n):\n    if n == 0:\n        return 0\n    return 2 + count(n - 1)\n\nprint(count(3))",
+     a: ["6","0","8","2"], correct: 0,
+     why: "count(3) is 2 + count(2), and so on down to count(0), which returns 0: 2 + 2 + 2 + 0 = 6."},
+    {q: "What happens if a recursive function has no base case?",
+     a: ["It returns 0","It runs once and ends","It keeps calling itself until Python stops it with a RecursionError","Python adds a base case"], correct: 2,
+     why: "The base case is what ends the calls. Without one there is always another call."},
+    {q: "What does this program print?",
+     code: "class Counter:\n    def __init__(self):\n        self.n = 0\n    def add(self):\n        self.n += 1\n\na = Counter()\nb = Counter()\na.add()\na.add()\nb.add()\nprint(a.n, b.n)",
+     a: ["3 3","1 1","2 2","2 1"], correct: 3,
+     why: "a and b are separate objects, and each keeps its own n."},
+    {q: "Inside a method, what is self?",
+     a: ["The class itself","The object the method was called on","The first value in the brackets of the call","A copy of the whole program"], correct: 1,
+     why: "In a.add(), self is a. Python passes it in for you."},
+    {q: "What does this program print?",
+     code: "class Animal:\n    def speak(self):\n        return \"hello\"\n    def legs(self):\n        return 4\n\nclass Bird(Animal):\n    def legs(self):\n        return 2\n\nb = Bird()\nprint(b.speak(), b.legs())",
+     a: ["hello 4","2","hello 2","An error, because Bird has no speak()"], correct: 2,
+     why: "Bird gets speak() from Animal. It has its own legs(), which is used instead of the one in Animal."},
+    {q: "Bird inherits from Animal and does not define move(). Animal does. What does Bird().move() do?",
+     a: ["Runs the move() in Animal","Stops with an AttributeError","Does nothing","Runs every method in Animal"], correct: 0,
+     why: "When a class does not have a method, Python looks for it in the parent class."}
   ],
+  // Checkpoint 8
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 29: Lambda Functions.",
-      "a": [
-        "[('B', 2), ('A', 4)]",
-        "[0, 1, 4, 9]",
-        "True",
-        "['ID-42', 'ID-7']"
-      ],
-      "correct": 0,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What is the main limitation of lambda?",
-      "a": [
-        "Its body is a single expression.",
-        "True, the Python boolean.",
-        "One or more consecutive digits.",
-        "They avoid storing every generated item at once."
-      ],
-      "correct": 0,
-      "why": "Its body is a single expression."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 30: Generators.",
-      "a": [
-        "True",
-        "[('B', 2), ('A', 4)]",
-        "[0, 1, 4, 9]",
-        "['ID-42', 'ID-7']"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Why are generators useful for large datasets?",
-      "a": [
-        "One or more consecutive digits.",
-        "They avoid storing every generated item at once.",
-        "True, the Python boolean.",
-        "Its body is a single expression."
-      ],
-      "correct": 1,
-      "why": "They avoid storing every generated item at once."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 31: Pattern Matching.",
-      "a": [
-        "[0, 1, 4, 9]",
-        "True",
-        "['ID-42', 'ID-7']",
-        "[('B', 2), ('A', 4)]"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What does \\d+ match?",
-      "a": [
-        "One or more consecutive digits.",
-        "They avoid storing every generated item at once.",
-        "True, the Python boolean.",
-        "Its body is a single expression."
-      ],
-      "correct": 0,
-      "why": "One or more consecutive digits."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 32: JSON Data.",
-      "a": [
-        "True",
-        "[('B', 2), ('A', 4)]",
-        "[0, 1, 4, 9]",
-        "['ID-42', 'ID-7']"
-      ],
-      "correct": 0,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What Python value does JSON true become?",
-      "a": [
-        "Its body is a single expression.",
-        "They avoid storing every generated item at once.",
-        "One or more consecutive digits.",
-        "True, the Python boolean."
-      ],
-      "correct": 3,
-      "why": "True, the Python boolean."
-    }
+    {q: "What does this program print?",
+     code: "people = [(\"Ann\", 14), (\"Bo\", 12), (\"Cam\", 16)]\nresult = sorted(people, key=lambda p: p[1], reverse=True)\nprint(result[0])",
+     a: ["('Bo', 12)","('Ann', 14)","('Cam', 16)","16"], correct: 2,
+     why: "The key takes the age, p[1], and reverse=True puts the largest first. The list still holds whole pairs."},
+    {q: "Which lambda does the same as def add(a, b): return a + b?",
+     a: ["lambda a, b: a + b","lambda a, b: return a + b","lambda (a + b)","lambda add: a + b"], correct: 0,
+     why: "The parameters go before the colon and one expression after it. There is no return."},
+    {q: "What does this program print?",
+     code: "def evens(n):\n    for i in range(n):\n        if i % 2 == 0:\n            yield i\n\nprint(list(evens(6)))",
+     a: ["[0, 2, 4, 6]","[2, 4, 6]","0","[0, 2, 4]"], correct: 3,
+     why: "range(6) goes from 0 to 5. yield gives each even number and carries on, unlike return, which would stop at 0."},
+    {q: "How is a generator different from a function that returns a list?",
+     a: ["It works only with numbers","It makes each value only when it is asked for","It makes every value first, then gives them together","It cannot be used in a for loop"], correct: 1,
+     why: "Because it holds one value at a time, it saves memory with a long run of data."},
+    {q: "What does this program print?",
+     code: "import re\ntext = \"Rooms 12, 7 and 305\"\nprint(re.findall(r\"\\d+\", text))",
+     a: ["['1', '2', '7', '3', '0', '5']","['12', '7', '305']","[12, 7, 305]","['12', '305']"], correct: 1,
+     why: "\\d+ matches one or more digits in a row, so each number stays whole. findall() gives text, not numbers."},
+    {q: "What does \\d match in a regular expression?",
+     a: ["The letter d","One or more digits","Any letter","One digit, such as 7"], correct: 3,
+     why: "\\d is a single digit. Add + to match one or more in a row."},
+    {q: "What does this program print?",
+     code: "import json\nbook = json.loads('{\"title\": \"Dune\", \"pages\": 412}')\nprint(book[\"pages\"] + 1)",
+     a: ["413","4121","412","An error, because 412 is text"], correct: 0,
+     why: "In the JSON, 412 has no quotation marks, so it becomes a number in Python."},
+    {q: "What does true in JSON become in Python?",
+     a: ["\"true\", a string","1, a number","True, the Boolean value","None"], correct: 2,
+     why: "JSON writes true and false in small letters. json.loads() turns them into True and False."}
   ],
+  // Checkpoint 9
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 33: Testing with Assert.",
-      "a": [
-        "3",
-        "10",
-        "['Kai, Jr', '9']",
-        "OK"
-      ],
-      "correct": 3,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What does a failing assert tell you?",
-      "a": [
-        "Each comparison halves the candidate range.",
-        "No. Runtime validation is separate.",
-        "A claimed condition is false for that test case.",
-        "CSV quoting rules can include commas inside a field."
-      ],
-      "correct": 2,
-      "why": "A claimed condition is false for that test case."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 34: CSV Data.",
-      "a": [
-        "3",
-        "10",
-        "OK",
-        "['Kai, Jr', '9']"
-      ],
-      "correct": 3,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Why use csv.reader instead of split(\",\")?",
-      "a": [
-        "CSV quoting rules can include commas inside a field.",
-        "No. Runtime validation is separate.",
-        "A claimed condition is false for that test case.",
-        "Each comparison halves the candidate range."
-      ],
-      "correct": 0,
-      "why": "CSV quoting rules can include commas inside a field."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 35: Binary Search.",
-      "a": [
-        "OK",
-        "['Kai, Jr', '9']",
-        "10",
-        "3"
-      ],
-      "correct": 3,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Why is binary search logarithmic?",
-      "a": [
-        "Each comparison halves the candidate range.",
-        "No. Runtime validation is separate.",
-        "CSV quoting rules can include commas inside a field.",
-        "A claimed condition is false for that test case."
-      ],
-      "correct": 0,
-      "why": "Each comparison halves the candidate range."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 36: Type Hints.",
-      "a": [
-        "OK",
-        "3",
-        "10",
-        "['Kai, Jr', '9']"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Will Python reject add(\"2\", \"3\") solely because of hints?",
-      "a": [
-        "No. Runtime validation is separate.",
-        "CSV quoting rules can include commas inside a field.",
-        "Each comparison halves the candidate range.",
-        "A claimed condition is false for that test case."
-      ],
-      "correct": 0,
-      "why": "No. Runtime validation is separate."
-    }
+    {q: "What does this program print?",
+     code: "def double(n):\n    return n * 2\n\nassert double(3) == 6\nassert double(0) == 0\nprint(\"Passed\")",
+     a: ["True\nTrue\nPassed","6\n0\nPassed","Nothing, because assert ends the program","Passed"], correct: 3,
+     why: "An assert that is true says nothing and lets the program carry on."},
+    {q: "What does an assert do when its condition is false?",
+     a: ["Prints False and carries on","Stops the program with an AssertionError","Corrects the value","Skips to the next function"], correct: 1,
+     why: "That is what makes it useful for testing: a wrong result cannot go unnoticed."},
+    {q: "What does this program print?",
+     code: "import csv, io\ndata = 'name,city\\n\"Lee, Jr\",Ipoh'\nrows = list(csv.reader(io.StringIO(data)))\nprint(len(rows), rows[1][0])",
+     a: ["3 Lee","2 Ipoh","2 Lee, Jr","2 Lee"], correct: 2,
+     why: "There are two lines, so two rows. The comma inside the quotation marks is part of the name."},
+    {q: "Why can line.split(\",\") go wrong on a line of a CSV file?",
+     a: ["A value in quotation marks can have a comma in it","split() removes the numbers","split() works only on spaces","CSV files have no commas"], correct: 0,
+     why: "split() cuts at every comma. csv.reader knows that a comma inside quotation marks belongs to the value."},
+    {q: "What does this program print?",
+     code: "a = [3, 6, 9, 12, 15, 18, 21]\nleft, right = 0, len(a) - 1\nlooked = []\nwhile left <= right:\n    mid = (left + right) // 2\n    looked.append(a[mid])\n    if a[mid] == 18:\n        break\n    if a[mid] < 18:\n        left = mid + 1\n    else:\n        right = mid - 1\nprint(looked)",
+     a: ["[12, 18]","[12, 15, 18]","[3, 6, 9, 12, 15, 18]","[12, 21, 18]"], correct: 0,
+     why: "The middle of positions 0 to 6 is 3, which holds 12. That is too small, so the search moves to positions 4 to 6. The middle is 5, which holds 18."},
+    {q: "At most, how many items does a binary search look at in a sorted list of 1000?",
+     a: ["1000","500","10","100"], correct: 2,
+     why: "Each look halves what is left: 1000, 500, 250, 125, 62, 31, 15, 7, 3, 1. That is 10 looks."},
+    {q: "What does this program print?",
+     code: "def join(a: int, b: int) -> int:\n    return a + b\n\nprint(join(\"2\", \"3\"))",
+     a: ["5","23","2 3","An error, because the values are not int"], correct: 1,
+     why: "Python does not check type hints when a program runs. The values are text, so + joins them."},
+    {q: "What are type hints for?",
+     a: ["Changing each value to the right type","Stopping the program when a type is wrong","Making the program run faster","Telling people and checking tools which types are expected"], correct: 3,
+     why: "They are notes in the code. Python itself does not act on them while the program runs."}
   ],
+  // Checkpoint 10
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 37: Bitwise Operators.",
-      "a": [
-        "0xff ↵ 255",
-        "0b1101 ↵ 13",
-        "0.67 ↵ 0.67",
-        "0b1000 ↵ 0b110"
-      ],
-      "correct": 3,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What is 1 XOR 1?",
-      "a": [
-        "It produces formatted text in the f-string.",
-        "0.",
-        "22.",
-        "10."
-      ],
-      "correct": 1,
-      "why": "0."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 38: Binary Conversion.",
-      "a": [
-        "0xff ↵ 255",
-        "0b1000 ↵ 0b110",
-        "0.67 ↵ 0.67",
-        "0b1101 ↵ 13"
-      ],
-      "correct": 3,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What is binary 10110 in denary?",
-      "a": [
-        "0.",
-        "10.",
-        "It produces formatted text in the f-string.",
-        "22."
-      ],
-      "correct": 3,
-      "why": "22."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 39: Hexadecimal.",
-      "a": [
-        "0xff ↵ 255",
-        "0b1000 ↵ 0b110",
-        "0.67 ↵ 0.67",
-        "0b1101 ↵ 13"
-      ],
-      "correct": 0,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What denary value does hex A stand for?",
-      "a": [
-        "22.",
-        "10.",
-        "It produces formatted text in the f-string.",
-        "0."
-      ],
-      "correct": 1,
-      "why": "10."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 40: Rounding and Format.",
-      "a": [
-        "0b1101 ↵ 13",
-        "0xff ↵ 255",
-        "0.67 ↵ 0.67",
-        "0b1000 ↵ 0b110"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Does :.2f return a float or a string?",
-      "a": [
-        "22.",
-        "It produces formatted text in the f-string.",
-        "0.",
-        "10."
-      ],
-      "correct": 1,
-      "why": "It produces formatted text in the f-string."
-    }
+    {q: "What does this program print?",
+     code: "print(6 & 3)\nprint(6 | 3)",
+     a: ["2\n7","7\n2","9\n9","2\n5"], correct: 0,
+     why: "6 is 110 and 3 is 011. & keeps the bits that are 1 in both: 010, which is 2. | keeps those that are 1 in either: 111, which is 7."},
+    {q: "What is 1 XOR 1?",
+     a: ["1","2","0","11"], correct: 2,
+     why: "XOR gives 1 only when the two bits are different."},
+    {q: "What does this program print?",
+     code: "print(bin(9))\nprint(int(\"1100\", 2))",
+     a: ["1001\n12","0b1001\n12","0b1001\n1100","0b1010\n12"], correct: 1,
+     why: "9 is 8 + 1, so 1001, and bin() puts 0b in front. 1100 is 8 + 4 = 12."},
+    {q: "What is binary 10110 in denary?",
+     a: ["20","26","13","22"], correct: 3,
+     why: "The place values are 16, 8, 4, 2, 1, so 10110 is 16 + 4 + 2 = 22."},
+    {q: "What does this program print?",
+     code: "print(hex(26))\nprint(int(\"1F\", 16))",
+     a: ["0x26\n31","0x1a\n16","0x1a\n31","0xa1\n31"], correct: 2,
+     why: "26 is 1 × 16 + 10, and 10 is a. 1F is 1 × 16 + 15 = 31."},
+    {q: "What is denary 45 in hexadecimal?",
+     a: ["2D","D2","213","2E"], correct: 0,
+     why: "45 is 2 × 16 + 13, and 13 is D."},
+    {q: "What does this program print?",
+     code: "x = 3.14159\nprint(round(x, 1))\nprint(f\"{x:.3f}\")",
+     a: ["3.1\n3.141","3\n3.142","3.2\n3.142","3.1\n3.142"], correct: 3,
+     why: "To 1 decimal place it is 3.1. To 3 places the next digit is 5, so 3.141 goes up to 3.142."},
+    {q: "price = 4.5. Which prints 4.50?",
+     a: ["print(round(price, 2))","print(f\"{price:.2f}\")","print(price * 1.00)","print(int(price))"], correct: 1,
+     why: "round() gives the number 4.5, with no extra zero. :.2f always shows two decimal places."}
   ],
+  // Checkpoint 11
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 41: Custom Sorting.",
-      "a": [
-        "['Apple', 'banana', 'pear']",
-        "{'Kai': 3, 'Mia': 3}",
-        "['a', 'cc', 'bbb']",
-        "True ↵ True"
-      ],
-      "correct": 0,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What does sorted(items, key=len) use for comparison?",
-      "a": [
-        "A colon.",
-        "The length of each element.",
-        "True (there is no counterexample in an empty iterable).",
-        "No, but it can contain expressions like comprehensions."
-      ],
-      "correct": 1,
-      "why": "The length of each element."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 42: Any and All.",
-      "a": [
-        "{'Kai': 3, 'Mia': 3}",
-        "True ↵ True",
-        "['a', 'cc', 'bbb']",
-        "['Apple', 'banana', 'pear']"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What is all([])?",
-      "a": [
-        "A colon.",
-        "No, but it can contain expressions like comprehensions.",
-        "The length of each element.",
-        "True (there is no counterexample in an empty iterable)."
-      ],
-      "correct": 3,
-      "why": "True (there is no counterexample in an empty iterable)."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 43: Lambda Functions.",
-      "a": [
-        "True ↵ True",
-        "['Apple', 'banana', 'pear']",
-        "['a', 'cc', 'bbb']",
-        "{'Kai': 3, 'Mia': 3}"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Can lambda contain a for loop statement?",
-      "a": [
-        "A colon.",
-        "No, but it can contain expressions like comprehensions.",
-        "The length of each element.",
-        "True (there is no counterexample in an empty iterable)."
-      ],
-      "correct": 1,
-      "why": "No, but it can contain expressions like comprehensions."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 44: Dictionary Comprehension.",
-      "a": [
-        "['Apple', 'banana', 'pear']",
-        "{'Kai': 3, 'Mia': 3}",
-        "True ↵ True",
-        "['a', 'cc', 'bbb']"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Which character separates key and value in a dict comprehension?",
-      "a": [
-        "The length of each element.",
-        "A colon.",
-        "True (there is no counterexample in an empty iterable).",
-        "No, but it can contain expressions like comprehensions."
-      ],
-      "correct": 1,
-      "why": "A colon."
-    }
+    {q: "What does this program print?",
+     code: "words = [\"pear\", \"fig\", \"banana\"]\nprint(sorted(words, key=len))",
+     a: ["['banana', 'fig', 'pear']","['fig', 'pear', 'banana']","['banana', 'pear', 'fig']","[3, 4, 6]"], correct: 1,
+     why: "key=len sorts by length, shortest first. The list still holds the words, not their lengths."},
+    {q: "scores is a list of (name, mark) pairs. Which puts the highest mark first?",
+     a: ["sorted(scores, key=lambda s: s[0], reverse=True)","sorted(scores, key=lambda s: s[1])","sorted(scores, reverse=True)","sorted(scores, key=lambda s: s[1], reverse=True)"], correct: 3,
+     why: "The mark is at position 1, and reverse=True puts the largest first. With no key, the pairs are sorted by name."},
+    {q: "What does this program print?",
+     code: "marks = [45, 72, 88]\nprint(any(m < 50 for m in marks))\nprint(all(m < 50 for m in marks))",
+     a: ["True\nFalse","True\nTrue","False\nFalse","False\nTrue"], correct: 0,
+     why: "45 is below 50, so any() is True. 72 and 88 are not, so all() is False."},
+    {q: "What is all([])?",
+     a: ["False, because there is nothing to check","None","True, because no item is false","An error, because the list is empty"], correct: 2,
+     why: "all() is False only when it finds a false item, and an empty list has none."},
+    {q: "What does this program print?",
+     code: "triple = lambda n: n * 3\nprint(triple(4))\nprint(triple(\"ab\"))",
+     a: ["12\nab3","43\nababab","12\nAn error","12\nababab"], correct: 3,
+     why: "With a number, * multiplies. With text, * 3 repeats it three times."},
+    {q: "What can the body of a lambda hold?",
+     a: ["Any number of lines","One expression","A for loop and a return","Only numbers"], correct: 1,
+     why: "For anything longer, write a function with def."},
+    {q: "What does this program print?",
+     code: "words = [\"to\", \"tea\", \"two\"]\nprint({w: len(w) for w in words if len(w) == 3})",
+     a: ["{'to': 2, 'tea': 3, 'two': 3}","{3: 'tea', 3: 'two'}","{'tea': 3, 'two': 3}","['tea', 'two']"], correct: 2,
+     why: "The word before the colon is the key and its length is the value. to has two letters, so it is left out."},
+    {q: "Which makes {1: 1, 2: 4, 3: 9}?",
+     a: ["{n: n * n for n in range(1, 4)}","{n * n: n for n in range(1, 4)}","{(n, n * n) for n in range(1, 4)}","{n: n * n for n in range(3)}"], correct: 0,
+     why: "The key n comes before the colon and its square after it. range(1, 4) gives 1, 2 and 3."}
   ],
+  // Checkpoint 12
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 45: Regular Expressions.",
-      "a": [
-        "30",
-        "5",
-        "['AB12', 'EF56']",
-        "one ↵ one ↵ two"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What does {2} mean in a regex?",
-      "a": [
-        "As part of constructing a new instance.",
-        "It moves the current position back to the beginning.",
-        "Exactly two repetitions of the preceding pattern.",
-        "Without ordering, comparing the middle gives no reason to discard a half."
-      ],
-      "correct": 2,
-      "why": "Exactly two repetitions of the preceding pattern."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 46: Object Initialization.",
-      "a": [
-        "['AB12', 'EF56']",
-        "one ↵ one ↵ two",
-        "5",
-        "30"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "When does __init__ run?",
-      "a": [
-        "Exactly two repetitions of the preceding pattern.",
-        "It moves the current position back to the beginning.",
-        "As part of constructing a new instance.",
-        "Without ordering, comparing the middle gives no reason to discard a half."
-      ],
-      "correct": 2,
-      "why": "As part of constructing a new instance."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 47: Reading and Writing Files.",
-      "a": [
-        "5",
-        "30",
-        "one ↵ one ↵ two",
-        "['AB12', 'EF56']"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Why might seek(0) be needed?",
-      "a": [
-        "As part of constructing a new instance.",
-        "It moves the current position back to the beginning.",
-        "Without ordering, comparing the middle gives no reason to discard a half.",
-        "Exactly two repetitions of the preceding pattern."
-      ],
-      "correct": 1,
-      "why": "It moves the current position back to the beginning."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 48: Binary Search Idea.",
-      "a": [
-        "one ↵ one ↵ two",
-        "['AB12', 'EF56']",
-        "30",
-        "5"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Why must the data be sorted first?",
-      "a": [
-        "Exactly two repetitions of the preceding pattern.",
-        "Without ordering, comparing the middle gives no reason to discard a half.",
-        "It moves the current position back to the beginning.",
-        "As part of constructing a new instance."
-      ],
-      "correct": 1,
-      "why": "Without ordering, comparing the middle gives no reason to discard a half."
-    }
+    {q: "What does this program print?",
+     code: "import re\nprint(re.findall(r\"[a-z]\\d{2}\", \"a12 b3 c45 D67\"))",
+     a: ["['a12', 'b3', 'c45']","['a12', 'c45', 'D67']","['a12', 'c45']","['12', '45', '67']"], correct: 2,
+     why: "The pattern is one small letter and then exactly two digits. b3 has one digit and D is a capital."},
+    {q: "Which pattern matches two capital letters followed by three digits, such as AB123?",
+     a: ["[A-Z]{2}\\d{3}","[a-z]{2}\\d{3}","[A-Z]\\d{2,3}","[A-Z]{3}\\d{2}"], correct: 0,
+     why: "The number in { } says how many times the part before it is repeated."},
+    {q: "What does this program print?",
+     code: "class Player:\n    def __init__(self, name, coins=5):\n        self.name = name\n        self.coins = coins\n\np = Player(\"Mia\")\nq = Player(\"Sam\", 8)\nprint(p.coins + q.coins)",
+     a: ["10","16","An error, because Mia has no coins","13"], correct: 3,
+     why: "Mia gets the default, 5. Sam is given 8. 5 + 8 = 13."},
+    {q: "When does __init__ run?",
+     a: ["Once, when the program starts","Each time an object is made from the class","When the object is printed","Only when you call it by name"], correct: 1,
+     why: "Player(\"Mia\") makes an object and runs __init__ to set it up."},
+    {q: "What does this program print?",
+     code: "with open(\"log.txt\", \"w\") as f:\n    f.write(\"one\\n\")\nwith open(\"log.txt\", \"a\") as f:\n    f.write(\"two\\n\")\nwith open(\"log.txt\") as f:\n    print(len(f.readlines()))",
+     a: ["1","2","0","6"], correct: 1,
+     why: "\"w\" starts the file with one line, and \"a\" adds a second line after it. readlines() gives a list of the lines."},
+    {q: "scores.txt already has data in it. What does open(\"scores.txt\", \"w\") do?",
+     a: ["Adds new lines after the old ones","Stops with an error, because the file exists","Opens the file for reading only","Empties the file, ready to write from the start"], correct: 3,
+     why: "\"w\" writes a new file over the old one. Use \"a\" to add to the end."},
+    {q: "What does this program print?",
+     code: "items = [5, 8, 12, 20, 31]\nmid = len(items) // 2\nif items[mid] < 20:\n    items = items[mid + 1:]\nprint(items)",
+     a: ["[20, 31]","[5, 8]","[12, 20, 31]","[5, 8, 12]"], correct: 0,
+     why: "The middle item, at position 2, is 12. That is less than 20, so 12 and everything before it can be left out."},
+    {q: "What must be true of a list before a binary search?",
+     a: ["It has an even number of items","It holds only numbers","It is in order","It has no more than 100 items"], correct: 2,
+     why: "If the list is not in order, the middle item says nothing about which half to leave out."}
   ],
+  // Checkpoint 13
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 49: Enumerate.",
-      "a": [
-        "12.35 ↵ 12.35",
-        "1 [2, 3] 4",
-        "10 X ↵ 11 Y",
-        "[(1, 'a'), (2, 'b')]"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What is the first number from enumerate(items, 5)?",
-      "a": [
-        "5.",
-        "Swaps the values.",
-        "No; use formatting when fixed digits are needed.",
-        "Two."
-      ],
-      "correct": 0,
-      "why": "5."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 50: Zip Two Lists.",
-      "a": [
-        "10 X ↵ 11 Y",
-        "12.35 ↵ 12.35",
-        "1 [2, 3] 4",
-        "[(1, 'a'), (2, 'b')]"
-      ],
-      "correct": 3,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "How many pairs does zip of lengths 3 and 2 produce?",
-      "a": [
-        "5.",
-        "Two.",
-        "Swaps the values.",
-        "No; use formatting when fixed digits are needed."
-      ],
-      "correct": 1,
-      "why": "Two."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 51: Unpacking Values.",
-      "a": [
-        "[(1, 'a'), (2, 'b')]",
-        "10 X ↵ 11 Y",
-        "1 [2, 3] 4",
-        "12.35 ↵ 12.35"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What does a, b = b, a do?",
-      "a": [
-        "Two.",
-        "Swaps the values.",
-        "No; use formatting when fixed digits are needed.",
-        "5."
-      ],
-      "correct": 1,
-      "why": "Swaps the values."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 52: Rounding Numbers.",
-      "a": [
-        "1 [2, 3] 4",
-        "10 X ↵ 11 Y",
-        "12.35 ↵ 12.35",
-        "[(1, 'a'), (2, 'b')]"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Does round(x,2) guarantee two printed decimal digits?",
-      "a": [
-        "Two.",
-        "No; use formatting when fixed digits are needed.",
-        "Swaps the values.",
-        "5."
-      ],
-      "correct": 1,
-      "why": "No; use formatting when fixed digits are needed."
-    }
+    {q: "What does this program print?",
+     code: "for n, letter in enumerate(\"cab\", start=5):\n    print(n, letter)",
+     a: ["5 a\n6 b\n7 c","0 c\n1 a\n2 b","5 cab","5 c\n6 a\n7 b"], correct: 3,
+     why: "The count starts at 5 and goes up by 1. The letters stay in the order of the word."},
+    {q: "names is a list. Which loop prints each name with its number in front, from 1?",
+     a: ["for name, n in enumerate(names, 1): print(n, name)","for n, name in enumerate(names, 1): print(n, name)","for n in names: print(1, n)","for n, name in enumerate(names): print(n, name)"], correct: 1,
+     why: "enumerate() gives the number first, then the item. Without the 1 the numbers start at 0."},
+    {q: "What does this program print?",
+     code: "a = [1, 2, 3]\nb = [4, 5, 6]\nprint([x * y for x, y in zip(a, b)])",
+     a: ["32","[4, 5, 6, 8, 10, 12, 12, 15, 18]","[4, 10, 18]","[5, 7, 9]"], correct: 2,
+     why: "zip() pairs the lists position by position: 1 × 4, 2 × 5 and 3 × 6."},
+    {q: "names and ages are lists. Which makes a dictionary with each name and its age?",
+     a: ["dict(zip(names, ages))","zip(dict(names, ages))","dict(names + ages)","{names: ages}"], correct: 0,
+     why: "zip() makes the pairs, and dict() turns each pair into a key and its value."},
+    {q: "What does this program print?",
+     code: "first, *rest = [9, 8, 7]\na, b = rest\na, b = b, a\nprint(first, a, b)",
+     a: ["9 7 8","9 8 7","7 8 9","9 7 7"], correct: 0,
+     why: "rest is [8, 7], so a is 8 and b is 7. a, b = b, a swaps them."},
+    {q: "What does a, b = [1, 2, 3] do?",
+     a: ["Makes a 1 and b 2, and drops the 3","Makes a 1 and b [2, 3]","Stops with a ValueError, because there are more values than names","Makes a [1, 2] and b 3"], correct: 2,
+     why: "The numbers must match. a, *b = [1, 2, 3] would put the extra values in b."},
+    {q: "What does this program print?",
+     code: "print(round(7.891, 1))\nprint(round(7.891))",
+     a: ["7.8\n7","7.9\n8","7.9\n7","7.89\n8"], correct: 1,
+     why: "To 1 decimal place 7.891 is 7.9. With no second number, round() gives the nearest whole number, 8."},
+    {q: "What does print(round(4.501, 2)) show?",
+     a: ["4.50","4.51","5","4.5"], correct: 3,
+     why: "The answer is a number, and numbers do not keep a zero on the end. Use f\"{4.501:.2f}\" to show 4.50."}
   ],
+  // Checkpoint 14
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 53: Minimum & Maximum.",
-      "a": [
-        "[('red', 2)]",
-        "No output",
-        "4 12",
-        "2"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What does max([3, 9, 2]) return?",
-      "a": [
-        "A Python list.",
-        "0.",
-        "9.",
-        "No, strings are immutable."
-      ],
-      "correct": 2,
-      "why": "9."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 54: Count Text Matches.",
-      "a": [
-        "4 12",
-        "2",
-        "No output",
-        "[('red', 2)]"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "Does count() change the original string?",
-      "a": [
-        "9.",
-        "0.",
-        "A Python list.",
-        "No, strings are immutable."
-      ],
-      "correct": 3,
-      "why": "No, strings are immutable."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 55: Collections Counter.",
-      "a": [
-        "4 12",
-        "[('red', 2)]",
-        "No output",
-        "2"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What value does Counter()[\"missing\"] return?",
-      "a": [
-        "No, strings are immutable.",
-        "A Python list.",
-        "0.",
-        "9."
-      ],
-      "correct": 2,
-      "why": "0."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 56: Read JSON.",
-      "a": [
-        "No output",
-        "4 12",
-        "2",
-        "[('red', 2)]"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What does loads return for a JSON array?",
-      "a": [
-        "0.",
-        "No, strings are immutable.",
-        "9.",
-        "A Python list."
-      ],
-      "correct": 3,
-      "why": "A Python list."
-    }
+    {q: "What does this program print?",
+     code: "temps = [21, 17, 25, 19]\nprint(max(temps) - min(temps))",
+     a: ["8","2","25","25 17"], correct: 0,
+     why: "The largest is 25 and the smallest is 17, and 25 - 17 = 8."},
+    {q: "What does max([\"fig\", \"pear\", \"apple\"], key=len) give?",
+     a: ["'pear'","5","'apple'","'fig'"], correct: 2,
+     why: "key=len compares the lengths, and apple is the longest. It gives the word, not its length."},
+    {q: "What does this program print?",
+     code: "text = \"Red red RED\"\nprint(text.count(\"red\"))\nprint(text.lower().count(\"red\"))",
+     a: ["3\n3","1\n3","1\n1","0\n3"], correct: 1,
+     why: "count() cares about capitals, so only the middle word matches. After lower() all three do."},
+    {q: "text = \"hello\". A line says text.upper() and nothing else. What is in text now?",
+     a: ["\"HELLO\"","\"Hello\"","None","\"hello\", because upper() gives a new string"], correct: 3,
+     why: "Strings never change in place. Write text = text.upper() to keep the result."},
+    {q: "What does this program print?",
+     code: "from collections import Counter\nc = Counter(\"banana\")\nprint(c[\"a\"], c[\"z\"])",
+     a: ["3 1","1 0","3 0","An error, because there is no z"], correct: 2,
+     why: "There are three a letters. A Counter gives 0 for something it has not seen."},
+    {q: "votes is a list of names. What does Counter(votes).most_common(1) give?",
+     a: ["A list holding the top name with its count","Only the top name","The total number of votes","The names that appear once"], correct: 0,
+     why: "The result looks like [('Mia', 7)]: a list with one pair in it."},
+    {q: "What does this program print?",
+     code: "import json\ndata = json.loads('{\"marks\": [6, 9, 4]}')\nprint(data[\"marks\"][1])",
+     a: ["6","[6, 9, 4]","marks","9"], correct: 3,
+     why: "data[\"marks\"] is the list [6, 9, 4], and position 1 is the second item."},
+    {q: "What do you give to json.loads()?",
+     a: ["A Python dictionary","A string of JSON text","A list of numbers","The name of a file"], correct: 1,
+     why: "loads means load from a string. It gives back Python values."}
   ],
+  // Checkpoint 15
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 57: Write JSON.",
-      "a": [
-        "[('A', 'B'), ('A', 'C'), ('B', 'C')]",
-        "{\"dark\": true, \"volume\": 3}",
-        "0b10010 ↵ 18",
-        "2026-01-08"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What JSON word represents Python True?",
-      "a": [
-        "0.",
-        "Six.",
-        "true.",
-        "16."
-      ],
-      "correct": 2,
-      "why": "true."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 58: Dates in Python.",
-      "a": [
-        "2026-01-08",
-        "[('A', 'B'), ('A', 'C'), ('B', 'C')]",
-        "0b10010 ↵ 18",
-        "{\"dark\": true, \"volume\": 3}"
-      ],
-      "correct": 0,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What does weekday() return for a Monday?",
-      "a": [
-        "0.",
-        "true.",
-        "16.",
-        "Six."
-      ],
-      "correct": 0,
-      "why": "0."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 59: Combinations.",
-      "a": [
-        "{\"dark\": true, \"volume\": 3}",
-        "0b10010 ↵ 18",
-        "[('A', 'B'), ('A', 'C'), ('B', 'C')]",
-        "2026-01-08"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "How many pairs can be formed from four different people?",
-      "a": [
-        "Six.",
-        "true.",
-        "0.",
-        "16."
-      ],
-      "correct": 0,
-      "why": "Six."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 60: Binary Conversion.",
-      "a": [
-        "{\"dark\": true, \"volume\": 3}",
-        "0b10010 ↵ 18",
-        "[('A', 'B'), ('A', 'C'), ('B', 'C')]",
-        "2026-01-08"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What is the value of binary 10000?",
-      "a": [
-        "Six.",
-        "true.",
-        "16.",
-        "0."
-      ],
-      "correct": 2,
-      "why": "16."
-    }
+    {q: "What does this program print?",
+     code: "import json\nprint(json.dumps({\"on\": True, \"name\": None}))",
+     a: ["{\"on\": True, \"name\": None}","{\"on\": true, \"name\": null}","{'on': True, 'name': None}","{\"on\": \"true\", \"name\": \"null\"}"], correct: 1,
+     why: "In JSON, True is true and None is null, with no quotation marks around them."},
+    {q: "What does json.dumps(settings) give back?",
+     a: ["A dictionary","A file saved on the computer","True, if it worked","A string of JSON text"], correct: 3,
+     why: "dumps means dump to a string. You can then print it or write it to a file."},
+    {q: "What does this program print?",
+     code: "from datetime import date, timedelta\nd = date(2026, 1, 30)\nprint(d + timedelta(days=3))",
+     a: ["2026-02-02","2026-01-33","2026-02-03","2026-02-01"], correct: 0,
+     why: "January has 31 days, so three days after 30 January is 2 February. The date class moves to the next month for you."},
+    {q: "What does weekday() give for a Monday?",
+     a: ["1","\"Monday\"","0","7"], correct: 2,
+     why: "weekday() counts from Monday = 0 to Sunday = 6."},
+    {q: "What does this program print?",
+     code: "from itertools import combinations\nteams = list(combinations([\"A\", \"B\", \"C\", \"D\"], 3))\nprint(len(teams))",
+     a: ["3","12","24","4"], correct: 3,
+     why: "Choosing 3 from 4 is the same as leaving one out, and there are 4 ways to do that. The order does not matter."},
+    {q: "How many different pairs can be made from five people?",
+     a: ["20","10","5","25"], correct: 1,
+     why: "5 × 4 = 20 counts each pair twice, once in each order, so there are 10."},
+    {q: "What does this program print?",
+     code: "print(bin(5 + 3))\nprint(int(\"111\", 2))",
+     a: ["0b1000\n111","0b101\n7","0b1000\n7","0b1001\n7"], correct: 2,
+     why: "5 + 3 is worked out first, and 8 is 1000 in binary. 111 is 4 + 2 + 1 = 7."},
+    {q: "What is the largest denary number that 8 bits can hold, starting from 0?",
+     a: ["255","256","128","8"], correct: 0,
+     why: "11111111 is 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255. There are 256 values, from 0 to 255."}
   ],
+  // Checkpoint 16
   [
-    {
-      "q": "Predict the output of the second worked example in lesson 61: Hexadecimal Conversion.",
-      "a": [
-        "code.py .py",
-        "[0, 3, 6, 9]",
-        "zero divisor",
-        "42 ↵ 0x2a"
-      ],
-      "correct": 3,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What is hexadecimal F in denary?",
-      "a": [
-        "When an argument has a valid type but unacceptable value.",
-        "15.",
-        "It filters which source items are included.",
-        ".pdf."
-      ],
-      "correct": 1,
-      "why": "15."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 62: Filtering Comprehensions.",
-      "a": [
-        "zero divisor",
-        "[0, 3, 6, 9]",
-        "code.py .py",
-        "42 ↵ 0x2a"
-      ],
-      "correct": 1,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What is the purpose of the final if condition?",
-      "a": [
-        ".pdf.",
-        "It filters which source items are included.",
-        "When an argument has a valid type but unacceptable value.",
-        "15."
-      ],
-      "correct": 1,
-      "why": "It filters which source items are included."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 63: Pathlib Basics.",
-      "a": [
-        "[0, 3, 6, 9]",
-        "zero divisor",
-        "42 ↵ 0x2a",
-        "code.py .py"
-      ],
-      "correct": 3,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "What does .suffix return for \"report.pdf\"?",
-      "a": [
-        "When an argument has a valid type but unacceptable value.",
-        "15.",
-        ".pdf.",
-        "It filters which source items are included."
-      ],
-      "correct": 2,
-      "why": ".pdf."
-    },
-    {
-      "q": "Predict the output of the second worked example in lesson 64: Raise Exceptions.",
-      "a": [
-        "42 ↵ 0x2a",
-        "code.py .py",
-        "zero divisor",
-        "[0, 3, 6, 9]"
-      ],
-      "correct": 2,
-      "why": "Trace the actual variable values and output in the worked example."
-    },
-    {
-      "q": "When would you raise ValueError?",
-      "a": [
-        "It filters which source items are included.",
-        "When an argument has a valid type but unacceptable value.",
-        "15.",
-        ".pdf."
-      ],
-      "correct": 1,
-      "why": "When an argument has a valid type but unacceptable value."
-    }
+    {q: "What does this program print?",
+     code: "print(int(\"A0\", 16))\nprint(hex(15))",
+     a: ["100\n0xf","10\n0xf","160\n0xf","160\n0x15"], correct: 2,
+     why: "A is 10, so A0 is 10 × 16 + 0 = 160. 15 is a single hexadecimal digit, f."},
+    {q: "Which binary number is hexadecimal C?",
+     a: ["1100","1010","1011","1101"], correct: 0,
+     why: "C is 12, and 12 is 8 + 4. Each hexadecimal digit stands for four bits."},
+    {q: "What does this program print?",
+     code: "nums = [4, 7, 10, 13]\nprint([n + 1 for n in nums if n % 2 == 1])",
+     a: ["[7, 13]","[5, 8, 11, 14]","[5, 11]","[8, 14]"], correct: 3,
+     why: "The if keeps the odd numbers, 7 and 13. Then 1 is added to each."},
+    {q: "names = [\"Al\", \"Bea\", \"Carlos\"]. Which gives only the names with more than 2 letters?",
+     a: ["[len(n) > 2 for n in names]","[n for n in names if len(n) > 2]","[n if len(n) > 2 for n in names]","[n for n in len(names) > 2]"], correct: 1,
+     why: "The if goes at the end and chooses which items to keep. The first wrong one gives a list of True and False."},
+    {q: "What does this program print?",
+     code: "from pathlib import PurePosixPath\np = PurePosixPath(\"school/python/test.txt\")\nprint(p.suffix, p.name)",
+     a: ["txt test",".txt test.txt","test.txt .txt",".txt school/python/test.txt"], correct: 1,
+     why: "suffix is the file extension, with its dot. name is the last part of the path."},
+    {q: "What does PurePosixPath(\"work/maths/q1.pdf\").parent give?",
+     a: ["q1.pdf","work",".pdf","work/maths"], correct: 3,
+     why: "parent is the path without its last part."},
+    {q: "What does this program print?",
+     code: "def check(age):\n    if age < 0:\n        raise ValueError(\"too low\")\n    return age\n\ntry:\n    print(check(3))\n    print(check(-1))\n    print(\"end\")\nexcept ValueError as e:\n    print(e)",
+     a: ["3\ntoo low","3\n-1\nend","3\ntoo low\nend","too low"], correct: 0,
+     why: "check(3) is fine and prints 3. check(-1) raises the error, so Python jumps to except and never prints end."},
+    {q: "When should a function raise a ValueError?",
+     a: ["When a variable name does not exist","When it has finished its work","When it is given the right type of value, but one it cannot use","When it is given no value at all"], correct: 2,
+     why: "An age of -1 is a whole number, but not a possible age. A wrong type is a TypeError instead."}
   ]
 ];

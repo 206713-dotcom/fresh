@@ -274,11 +274,11 @@ GEO.cases["volcano-fuego-2018"] = {
     "Detailed social and economic impacts with place-specific figures, and an evaluation of the responses that says what worked, what did not and for whom. The example is named and located."
    ],
    [
-    "Level 2 (4–5 marks)",
+    "Level 2 (3–5 marks)",
     "Developed points about the impacts or responses with some place detail, but limited evaluation."
    ],
    [
-    "Level 1 (1–3 marks)",
+    "Level 1 (1–2 marks)",
     "Simple statements (people died, homes were destroyed, people were evacuated) that could be about any volcano."
    ],
    [

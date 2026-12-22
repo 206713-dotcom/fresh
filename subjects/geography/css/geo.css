@@ -3,10 +3,15 @@
    and stay still for reduced motion until Play is pressed). */
 :root { --py: var(--body); --clay: #9a4f25; --moss: #4d6a35; --land: #e4dbc3; --land-e: #b9aa86; --water: #dfe9e6; }
 .start h1 .hl { color: #134850; }
+.start .eyebrow { color: #fdfbf3; } .start-top .tool:not(:hover) { color: var(--ink); }
+@media (max-width: 620px) { .start-top .tool:not(:hover) { color: #fdfbf3; } }
 .start-cta { display: flex; gap: 10px; flex-wrap: wrap; }
 .start .btn.ghost { background: rgba(255, 255, 255, .8); }
 .topic-glyph { font: 300 28px/1 var(--display); color: var(--hue); opacity: .8; }
 .tabs .tab-cases { --hue: var(--clay); }
+@media (min-width: 1181px) and (max-width: 1400px) { .bar { gap: 8px; } .bar .tool svg { display: none; } }   /* six tabs, four tools and the search on one line */
+/* the small print at the top of a page sits on the teal */
+#view > .page > .crumbs, #view > .page > .crumbs a, #view > .page > .crumbs a:hover, #view .page-head > .kicker { color: var(--ink); }
 
 /* ---------- start screen: the exams at a glance ---------- */
 .exam-card { pointer-events: auto; justify-self: end; align-self: center; width: min(380px, 100%); padding: 20px 22px; display: grid; gap: 12px; margin-right: clamp(0px, 4vw, 70px); }
@@ -129,6 +134,7 @@
   .voc-item { grid-template-columns: 1fr; gap: 2px; } .voc-item > a { display: none; }
   .start-top { gap: 4px; padding: 12px 12px; } .start-top .tool { padding: 0 10px; font-size: 13.5px; } .start-top .sky-notes { display: none; }
   .scroll-cue { display: none !important; }
+  .bar { column-gap: 8px; } .bar .grow { display: none; } .bar .search { flex-basis: 90px; }
   .gc-dse, .gc-part, .gc-recall, .gc-exam { padding: 14px 15px; }
   .gc-levels th { width: auto; white-space: normal; } .gc-levels tr { display: grid; }
   .gc-mine li { grid-template-columns: 1fr; }

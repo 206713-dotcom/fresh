@@ -5,7 +5,7 @@
   const QL = [['13–15', 'A wide range of the structures in the syllabus, used accurately; a wide range of vocabulary; very good pronunciation, fluency and intonation.'], ['10–12', 'A good range of structures and vocabulary, with some errors; good pronunciation and fluency.'], ['7–9', 'Some structures, with frequent errors; satisfactory pronunciation.'], ['4–6', 'Mostly basic words and patterns, with many errors; tones or sounds sometimes make the meaning unclear.'], ['1–3', 'Isolated words; errors make most of it hard to follow.'], ['0', 'Nothing creditable.']];
   (window.XY_MOCK = window.XY_MOCK || {})['0547-3'] = {
     id: '0547-3', zh: '口语', speak: true,
-    intro: ['About 10 minutes, 40 marks, after **10 minutes\' preparation** with the role-play card. In the exam your teacher is the examiner; here the device\'s Chinese voice asks the questions.', 'In the preparation time you study the card. You may **not** make notes.', 'A warm-up (not marked), then the **role play**: five questions in about 2 minutes, 2 marks each. Then **two topic conversations** of about 4 minutes each, marked together: 15 for Communication and 15 for Quality of Language.', 'Answer aloud. You can let the browser write down what you say, type your answer, or just say it and tick that you did. Then mark yourself against the checklist, the levels and the model answers.', 'This is **practice**. The levels are Xinyu\'s guide to how the syllabus describes the marking, not the official mark scheme, and your teacher gives the real mark.'],
+    intro: ['About 10 minutes, 40 marks, after **10 minutes\' preparation** with the role-play card. In the exam your teacher is the examiner; here the device\'s Chinese voice asks the questions.', 'In the preparation time you study the card. You may **not** make notes.', 'A warm-up (not marked), then the **role play**: five questions in about 2 minutes, 2 marks each. Then **two topic conversations** of about 4 minutes each, marked together: 15 for Communication and 15 for Quality of Language. One topic comes from Areas A and B, the other from C, D and E.', 'Answer aloud. You can let the browser write down what you say, type your answer, or just say it and tick that you did. Then mark yourself against the checklist, the levels and the model answers.', 'This is **practice**. The levels are Xinyu\'s guide to how the syllabus describes the marking, not the official mark scheme, and your teacher gives the real mark.'],
     prep: { mins: 10, sec: 1 },
     secs: [
       { h: 'Warm-up · 热身', note: 'Not marked. It helps you settle in: answer simply.', mins: 0.5, items: [
@@ -14,8 +14,8 @@
         { sp: 0, ask: '你今年多大？', apy: 'Nǐ jīnnián duō dà?', aen: 'How old are you this year?',
           p: [['your age, with 岁', '岁']], m: '我今年十五岁。', mpy: 'Wǒ jīnnián shíwǔ suì.', men: 'I\'m fifteen this year.' },
       ] },
-      { h: 'Role play · 角色扮演', note: 'Five questions, 2 marks each. Give exactly the information asked for, in a clear sentence.', mins: 2, L: 'e-2-1', lv: RP,
-        card: { h: 'Role-play card', lines: ['You are in a clothes shop in Shanghai, buying a birthday present for your mother.', 'Your teacher is the shop assistant and speaks first.', 'Be ready to say what you want and who it is for, the colour and the size, what you think of the price, and to ask a question of your own.'] },
+      { h: 'Role play · 角色扮演', note: 'Five questions, 2 marks each. Give exactly the information asked for, in a clear sentence. If a question has two parts, answer both.', mins: 2, L: 'e-2-1', lv: RP,
+        card: { h: 'Role-play card', lines: ['You are in a clothes shop in Shanghai, buying a birthday present for your mother.', 'Your teacher is the shop assistant and speaks first.', 'Help for this practice (the real card gives only the situation): be ready to say what you want and who it is for, the colour and the size, what you think of the price, and what you gave her last year.'] },
         items: [
           { sp: 2, ask: '你好！你想买什么？', apy: 'Nǐ hǎo! Nǐ xiǎng mǎi shénme?', aen: 'Hello! What would you like to buy?',
             p: [['the thing you want (a shirt, a scarf…)', '衬衫 | 围巾 | 裙子 | 衣服 | 帽子 | 毛衣 | 外套 | 鞋 | 包 | 裤子'], ['who it is for (给…买)', '给 | 妈妈 | 母亲']],
@@ -29,11 +29,11 @@
           { sp: 2, ask: '这件一百五十块，你觉得怎么样？', apy: 'Zhè jiàn yìbǎi wǔshí kuài, nǐ juéde zěnmeyàng?', aen: 'This one is 150 yuan. What do you think?',
             p: [['what you think of the price (贵 / 便宜 / 可以)', '贵 | 便宜 | 可以 | 不错']],
             m: '有点儿贵。有没有便宜一点儿的？', mpy: 'Yǒudiǎnr guì. Yǒu méiyǒu piányi yìdiǎnr de?', men: 'It\'s a bit expensive. Do you have a cheaper one?' },
-          { sp: 2, ask: '你还有什么问题吗？', apy: 'Nǐ hái yǒu shénme wèntí ma?', aen: 'Do you have any other questions?',
-            p: [['a question of your own (请问… / …吗？)', '请问 | 吗 | 几 | 多少 | 哪']],
-            m: '请问，如果妈妈不喜欢，可以换吗？', mpy: 'Qǐngwèn, rúguǒ māma bù xǐhuan, kěyǐ huàn ma?', men: 'Excuse me, if my mum doesn\'t like it, can I exchange it?' },
+          { sp: 2, ask: '去年妈妈过生日，你送了她什么？她喜欢吗？', apy: 'Qùnián māma guò shēngrì, nǐ sòng le tā shénme? Tā xǐhuan ma?', aen: 'What did you give your mum for her birthday last year? Did she like it?',
+            p: [['what you gave her, in the past (送了…)', '送了 | 买了 | 做了 | 送给'], ['whether she liked it (喜欢 / 高兴)', '喜欢 | 高兴 | 开心']],
+            m: '去年我送了她一条围巾，她非常喜欢。', mpy: 'Qùnián wǒ sòng le tā yì tiáo wéijīn, tā fēicháng xǐhuan.', men: 'Last year I gave her a scarf, and she loved it.' },
         ] },
-      { h: 'Topic conversation 1 · 学校生活', note: 'About 4 minutes. Develop every answer: say more than was asked, with a reason, a detail and another time (past or future).', mins: 4, L: 'e-2-2', items: [
+      { h: 'Topic conversation 1 · 学校生活', note: 'About 4 minutes. Develop every answer: say more than was asked, with a reason, a detail and another time (past or future). If you stop early, the examiner may ask 〈你能多说一点儿吗？〉 (can you say a bit more?). This topic is from Area D.', mins: 4, L: 'e-2-2', items: [
         { sp: 0, ask: '你在哪个学校上学？你的学校怎么样？', apy: 'Nǐ zài nǎge xuéxiào shàngxué? Nǐ de xuéxiào zěnmeyàng?', aen: 'Which school do you go to? What is your school like?',
           p: [['your school (在…上学)', '学校'], ['a description (大 / 漂亮 / 有…)', '大 | 漂亮 | 有 | 新'], ['an opinion (觉得)', '觉得 | 认为 | 喜欢']],
           m: '我在吉隆坡的一所国际学校上学。我们学校不太大，可是很漂亮，有一个很大的图书馆和一个游泳池。我觉得老师都很友好。', mpy: 'Wǒ zài Jílóngpō de yì suǒ guójì xuéxiào shàngxué. Wǒmen xuéxiào bú tài dà, kěshì hěn piàoliang, yǒu yí ge hěn dà de túshūguǎn hé yí ge yóuyǒngchí. Wǒ juéde lǎoshī dōu hěn yǒuhǎo.', men: 'I go to an international school in Kuala Lumpur. Our school isn\'t very big, but it\'s beautiful, with a big library and a swimming pool. I think the teachers are all very friendly.' },
@@ -53,7 +53,7 @@
           p: [['a plan (打算 / 想 / 将来 / 希望)', '打算 | 想 | 将来 | 希望 | 要'], ['a reason (因为)', '因为']],
           m: '中学毕业以后，我打算去英国上大学，学工程。我希望将来当一名工程师，因为我对设计很感兴趣。', mpy: 'Zhōngxué bìyè yǐhòu, wǒ dǎsuàn qù Yīngguó shàng dàxué, xué gōngchéng. Wǒ xīwàng jiānglái dāng yì míng gōngchéngshī, yīnwèi wǒ duì shèjì hěn gǎn xìngqù.', men: 'After secondary school I plan to go to university in the UK to study engineering. I hope to become an engineer, because I\'m very interested in design.' },
       ] },
-      { h: 'Topic conversation 2 · 假期和旅游', note: 'About 4 minutes, on a second topic. Keep developing: when, who with, why, and what you thought.', mins: 4, L: 'e-2-2', items: [
+      { h: 'Topic conversation 2 · 假期和旅游', note: 'About 4 minutes, on a second topic. Keep developing: when, who with, why, and what you thought. This topic is from Areas A and B.', mins: 4, L: 'e-2-2', items: [
         { sp: 0, ask: '你喜欢旅游吗？为什么？', apy: 'Nǐ xǐhuan lǚyóu ma? Wèishénme?', aen: 'Do you like travelling? Why?',
           p: [['yes or no (喜欢 / 不喜欢)', '喜欢'], ['a reason (因为)', '因为']],
           m: '我很喜欢旅游，因为可以看到不一样的风景，还可以吃到很多好吃的东西。', mpy: 'Wǒ hěn xǐhuan lǚyóu, yīnwèi kěyǐ kàndào bù yíyàng de fēngjǐng, hái kěyǐ chīdào hěn duō hǎochī de dōngxi.', men: 'I love travelling, because you see different scenery, and you can eat lots of good food too.' },

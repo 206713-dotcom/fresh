@@ -69,6 +69,7 @@
     const cs = mine(), due = EL.rev.due(), plan = EL.plan.get(), sets = EL.sets.all();
     const pref = Object.assign({ b: 'all', d: 0, from: 'studied' }, EL.get('el-study', {}));
     if (pref.b !== 'all' && !cs.includes(pref.b)) pref.b = 'all';
+    if (!EL.my.topics().some((t) => EL.studied(t.id))) pref.from = 'all';   /* nothing studied yet: a question on anything, not a dead end */
     view.innerHTML = head('Study', 'Keep it fresh.', 'One button for a random question from what you have learned, and the lessons that are due for a second look.') + body(`
       <section class="card rq" aria-labelledby="rq-h">
         <h2 class="card-h" id="rq-h">Random question</h2>
@@ -598,10 +599,12 @@
     if (!p) bindForm(view); else bindPlan(view, p);
   };
   function planForm() {
-    const cs = mine(), wd = [1, 2, 3, 4, 5], d0 = EL.dayAdd(EL.day(), 56);
+    const cs = mine(), wd = [1, 2, 3, 4, 5], soon = EL.dayAdd(EL.day(), 2);
+    /* the school's mocks, while they are still ahead (mock-date.js, never written here); for the A Level courses alone, eight weeks */
+    const M = window.FreshMockDate, mock = M && M.span.from >= soon && cs.some((b) => ['ig', 'ic', 'am'].includes(b)) ? M.span.from : '', d0 = mock || EL.dayAdd(EL.day(), 56);
     return `<form class="card pf" id="pf">
       <h2 class="card-h">Make a plan</h2>
-      <div class="row"><label class="lbl" for="pf-date">Exam date</label><input type="date" id="pf-date" min="${EL.dayAdd(EL.day(), 2)}" value="${d0}" required></div>
+      <div class="row"><label class="lbl" for="pf-date">Exam date</label><input type="date" id="pf-date" min="${soon}" value="${d0}" required>${mock ? `<span class="muted">The school mocks start on ${esc(EL.dayName(mock))}. Change it if your exam is another day.</span>` : ''}</div>
       <div class="row"><span class="lbl">Courses</span><div class="seg multi" role="group" aria-label="Courses">${cs.map((b) => `<button type="button" data-c="${b}" aria-pressed="true">${esc(book(b).short)}</button>`).join('')}</div></div>
       <div class="row"><span class="lbl">Lessons</span>${seg('Lessons', 'l', [['left', 'Not yet mastered'], ['all', 'Every lesson']], 'left')}</div>
       <div class="row"><span class="lbl">Study days</span><div class="seg multi" role="group" aria-label="Study days">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<button type="button" data-w="${d}" aria-pressed="${wd.includes(d)}">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d]}</button>`).join('')}</div></div>

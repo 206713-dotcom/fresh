@@ -1,18 +1,18 @@
 // Fresh Coordinated Science: Cambridge IGCSE Co-ordinated Sciences (Double Award) 0654.
 // Biology, chemistry and physics in syllabus order, with Core and Supplement content, practice, written answers,
 // flashcards, key terms and tests. Same engine as Fresh IGCSE Computer Science, laid out like the other science sites.
-import {BIO} from './content-bio.js?v=2';
-import {CHEM} from './content-chem.js?v=2';
-import {PHYS} from './content-phys.js?v=2';
+import {BIO} from './content-bio.js?v=4';
+import {CHEM} from './content-chem.js?v=4';
+import {PHYS} from './content-phys.js?v=4';
 import {buildTerms, termsPage, mountTerms} from './terms.js?v=2';
 import {mountFx} from './fx.js';
 import {revisePage, mountRevise, dueCount} from './revise.js?v=3';
 import {testsPage, mountTests} from './tests.js?v=2';
 import {SCENES, mountScene, unmountScene} from './scenes.js?v=2';
 import {diagramFor} from './diagrams.js?v=4';
-import {TOOLS, TRY, mountTool, presetEquation} from './tools.js?v=2';
+import {TOOLS, TRY, mountTool, presetEquation} from './tools.js?v=3';
 import {mountSim} from './sims.js?v=2';
-import {mediaFor, mountMedia, hasMedia} from './media.js?v=3';
+import {mediaFor, mountMedia, hasMedia} from './media.js?v=4';
 import {practicalsPage, practicalFor, PRACTICALS} from './practicals-page.js?v=2';
 
 const TOPICS = [...BIO.map(t => ({...t, strand: 'bio'})), ...CHEM.map(t => ({...t, strand: 'chem'})), ...PHYS.map(t => ({...t, strand: 'phys'}))];
@@ -93,7 +93,8 @@ function earn(amount, label, claim) {
 const EXT = () => store.tier !== 'core';
 const qIdx = t => t.questions.map((q, i) => i).filter(i => EXT() || !t.questions[i].sup);
 const wIdx = t => t.written.map((w, i) => i).filter(i => EXT() || !t.written[i].sup);
-const objs = s => [...s.objectives.map((o, k) => ({o, key: `${s.id}:${k}`, sup: false})), ...(EXT() ? (s.supplement || []).map((o, k) => ({o, key: `${s.id}:s${k}`, sup: true})) : [])];
+const REMARK = /^(All of .+ is Supplement content|There are no Core learning outcomes|Extended \(Supplement\) only)/;   // a remark, not something to tick
+const objs = s => [...s.objectives.map((o, k) => ({o, key: `${s.id}:${k}`, sup: false})).filter(x => !REMARK.test(x.o)), ...(EXT() ? (s.supplement || []).map((o, k) => ({o, key: `${s.id}:s${k}`, sup: true})) : [])];
 
 function topicStats(t) {
   const qs = qIdx(t), ws = wIdx(t);
@@ -111,7 +112,7 @@ function parse() {
   if (parts[0] === 'topic' && topicById(parts[1])) {
     const t = topicById(parts[1]);
     const tab = ['learn', 'practice', 'written', 'cards'].includes(parts[2]) ? parts[2] : 'learn';
-    const sub = t.subtopics.find(s => s.id === parts[3])?.id || (tab === 'practice' ? 'all' : t.subtopics[0].id);
+    const sub = t.subtopics.find(s => s.id === parts[3])?.id || (tab === 'practice' || tab === 'written' ? 'all' : t.subtopics[0].id);
     return {page: 'topic', topic: t.id, tab, sub};
   }
   if (parts[0] === 'revise') return {page: 'revise'};
@@ -321,7 +322,8 @@ function learn(t, st = topicStats(t)) {
   const ob = objs(sub), nSup = (sub.supplement || []).length, v = STRANDS[t.strand];
   const shown = sub.notes.filter(n => EXT() || !n.sup), words = shown.reduce((a, n) => a + String(n.body || '').split(/\s+/).length, 0);
   const film = hasMedia(sub.id), live = (TRY[sub.id] || []).some(id => TOOLS.find(x => x.id === id)?.sim);
-  const prevSub = t.subtopics[i - 1];
+  const prevSub = t.subtopics[i - 1], subW = wIdx(t).filter(k => t.written[k].sub === sub.id), subWm = subW.reduce((n, k) => n + t.written[k].marks, 0);
+  const none = !shown.length;   // an Extended-only lesson, opened on Core
   return `<div class="learn q-lecture">
     <aside class="q-rail" aria-label="Lessons in this topic"><div class="q-rail-box">
       <h4>${esc(t.id)} · Topic</h4>
@@ -336,11 +338,11 @@ function learn(t, st = topicStats(t)) {
     <article class="notes q-sheet">
       <nav class="q-crumbs" aria-label="You are here"><a href="#/">Coordinated Science</a><span><a href="#/${t.strand}">${esc(v.name)}</a></span><span><a href="${href('topic', t.id)}">${esc(t.id)} ${esc(t.title)}</a></span><span>${esc(sub.id)}</span></nav>
       <header class="q-head">
-        <div class="q-tags"><span class="q-tag">${esc(sub.id)}</span><span>${Math.max(2, Math.round(words / 200))} min read</span><span>${shown.length} sections</span>${subQs ? `<span>${subQs} questions</span>` : ''}${film ? '<span class="film-dot">Film</span>' : ''}${live ? '<span class="live-dot">Live</span>' : ''}</div>
+        <div class="q-tags"><span class="q-tag">${esc(sub.id)}</span><span>${none ? 'Extended only' : `${Math.max(2, Math.round(words / 200))} min read</span><span>${shown.length} sections`}</span>${subQs ? `<span>${subQs} questions</span>` : ''}${film && !none ? '<span class="film-dot">Film</span>' : ''}${live && !none ? '<span class="live-dot">Live</span>' : ''}</div>
         <h1>${esc(sub.title)}</h1>
         <div class="q-first"><b class="lbl">First look</b>${esc(t.summary)}</div>
       </header>
-      ${shown.length > 1 ? `<div class="q-chips">${shown.map((n, k) => `<button type="button" class="q-chip" data-jump="${k}">${k + 1}. ${esc(n.h)}</button>`).join('')}</div>` : ''}
+      ${none ? `<div class="tip-grid"><section class="callout callout-tip"><h3>You do not need this lesson for Core</h3><p>Everything in ${esc(sub.id)} is Supplement content, which is only in the Extended papers. If you are taking Extended, switch to it at the top of the page to see the notes and questions.</p></section></div>` : `${shown.length > 1 ? `<div class="q-chips">${shown.map((n, k) => `<button type="button" class="q-chip" data-jump="${k}">${k + 1}. ${esc(n.h)}</button>`).join('')}</div>` : ''}
       ${diagramFor(sub.id)}
       <details class="objectives q-obj" ${ob.length <= 4 ? 'open' : ''}><summary><span class="q-obj-h">You should be able to…</span><span class="q-obj-n"><b>${ob.filter(x => store.obj[x.key]).length}</b>/${ob.length} ticked</span><i class="q-obj-bar" style="--v:${ob.length ? Math.round(100 * ob.filter(x => store.obj[x.key]).length / ob.length) : 0}%"></i></summary><ul>${ob.map(x => `<li class="${x.sup ? 'is-sup' : ''}"><label><input type="checkbox" data-obj="${esc(x.key)}" ${store.obj[x.key] ? 'checked' : ''}><span>${x.sup ? supTag + ' ' : ''}${inline(x.o)}</span></label></li>`).join('')}</ul>
         <p class="fine">Tick an objective only when you could explain it to a friend without looking.${EXT() && nSup ? ' Points marked S are Supplement (Extended only).' : ''}${!EXT() && nSup ? ` ${nSup} Supplement point${nSup > 1 ? 's are' : ' is'} hidden: switch to Extended to see ${nSup > 1 ? 'them' : 'it'}.` : ''}</p></details>
@@ -362,6 +364,7 @@ function learn(t, st = topicStats(t)) {
       ${practicalFor(sub.id).map(p => `<a class="try-tool s-${p.strand}" href="${href('practicals', p.id)}"><span aria-hidden="true">🧪</span><span><strong>Practical: ${esc(p.title)}</strong><small>Method, variables, safety and exam questions.</small></span><b aria-hidden="true">→</b></a>`).join('')}
       ${(TRY[sub.id] || []).map(id => TOOLS.find(x => x.id === id)).filter(tl => !tl.sim).map(tl => { const id = tl.id; return `<a class="try-tool s-${tl.strand}" href="${href('tools', id, sub.id)}"><span aria-hidden="true">${tl.icon}</span><span><strong>Try it yourself: ${esc(tl.name)}</strong><small>${esc(tl.blurb)}</small></span><b aria-hidden="true">→</b></a>`; }).join('')}
       ${subQs ? `<a class="q-practise" href="${href('topic', t.id, 'practice', sub.id)}"><span><small>Check yourself</small><strong>Practise ${subQs} questions on ${esc(sub.id)}</strong></span><b aria-hidden="true">→</b></a>` : ''}
+      ${subW.length ? `<a class="q-practise is-write" href="${href('topic', t.id, 'written', sub.id)}"><span><small>Write it out</small><strong>${subW.length} written question${subW.length > 1 ? 's' : ''} on ${esc(sub.id)} · ${subWm} marks</strong></span><b aria-hidden="true">→</b></a>` : ''}`}
       <nav class="q-nav">${prevSub ? `<a href="${href('topic', t.id, 'learn', prevSub.id)}"><small>Previous</small>${esc(prevSub.id)} ${esc(prevSub.title)}</a>` : `<a href="#/${t.strand}"><small>Back to</small>All ${esc(v.name.toLowerCase())} topics</a>`}${nextSub ? `<a href="${href('topic', t.id, 'learn', nextSub.id)}"><small>Next</small>${esc(nextSub.id)} ${esc(nextSub.title)}</a>` : `<a href="${href('topic', t.id, 'written')}"><small>Next</small>Written questions on ${esc(t.id)}</a>`}</nav>
     </article>
   </div>`;
@@ -401,7 +404,12 @@ function practice(t) {
   </section>`;
 }
 
-const drafts = {};
+// answers being written are kept in this browser, so a reload or a closed tab does not lose them
+const DRAFTS = 'fresh:coordsci:drafts:v1';
+let drafts = {};
+try { drafts = JSON.parse(localStorage.getItem(DRAFTS) || '{}') || {}; } catch { /* storage unavailable */ }
+const keepDrafts = () => { clearTimeout(keepDrafts.t); keepDrafts.t = 0; try { localStorage.setItem(DRAFTS, JSON.stringify(drafts)); } catch { /* storage unavailable */ } };
+window.addEventListener('pagehide', () => { if (keepDrafts.t) keepDrafts(); });
 // Written answers are marked on the student's device by ../local-marker.js: key words at once, then the local AI
 // (the one Chemistry uses) checks the points they missed, if the student has downloaded it.
 const marker = window.LocalMarker || {mount() {}, note: () => '',   // if that script did not load, the mark scheme is still there to read
@@ -414,9 +422,12 @@ marker.mount({topics: TOPICS, name: 'Coordinated Science', saved: async (key, r)
   if (!document.activeElement?.matches('textarea')) render();   // not while the next answer is being typed
 }});
 function written(t) {
-  const list = wIdx(t);
-  if (!list.length) return '<p class="empty">No written questions at your tier for this topic yet.</p>';
-  return `<p class="intro">Write your answer as you would in the exam. Then mark it yourself with the mark scheme, or get a quick mark by key words.</p>${marker.note()}
+  const all = wIdx(t), count = id => all.filter(i => t.written[i].sub === id).length;
+  if (!all.length) return '<p class="empty">No written questions at your tier for this topic yet.</p>';
+  const chips = t.subtopics.length > 1 ? `<div class="chips"><a href="${href('topic', t.id, 'written', 'all')}" class="${route.sub === 'all' ? 'on' : ''}">All lessons · ${all.length}</a>${t.subtopics.filter(x => count(x.id)).map(x => `<a href="${href('topic', t.id, 'written', x.id)}" class="${route.sub === x.id ? 'on' : ''}">${esc(x.id)} ${esc(x.title)} · ${count(x.id)}</a>`).join('')}</div>` : '';
+  const list = route.sub === 'all' ? all : all.filter(i => t.written[i].sub === route.sub);
+  if (!list.length) return `${chips}<p class="empty">No written questions for this lesson at your tier yet.</p>`;
+  return `${chips}<p class="intro">Write your answer as you would in the exam. Then mark it yourself with the mark scheme, or get a quick mark by key words.</p>${marker.note()}
   ${list.map(i => {
     const w = t.written[i], key = `${t.id}:${i}`, score = store.written[key];
     return `<section class="card written" id="w-${i}">
@@ -478,6 +489,19 @@ function toolsPage() {
   ${back ? `<p><a class="btn btn-quiet" href="${href('topic', back.id, 'learn', route.from)}">← Back to ${esc(route.from)}</a></p>` : `<p><a class="btn btn-quiet" href="${href('topic', tl.topic)}">Learn the topic: ${esc(topicById(tl.topic).title)} →</a></p>`}`;
 }
 
+/* ---------------- search ---------------- */
+// a lesson picked from the list, its number, or any word: titles first, then key terms, note headings and objectives
+function findLesson(text) {
+  const all = TOPICS.flatMap(x => x.subtopics), low = v => String(v).toLowerCase().replace(/’/g, "'"), q = low(text).trim();
+  if (!q) return null;
+  const id = q.split(' · ')[0], hit = all.find(s => low(s.id) === id) || all.find(s => low(s.id) === `${id}.1`);
+  if (hit) return hit;
+  const words = q.split(/[^a-z0-9'²³-]+/).filter(Boolean), has = v => { const w = low(v); return words.length && words.every(x => new RegExp(`(^|[^a-z0-9])${x.replace(/[-']/g, '\\$&')}`).test(w)); };
+  const topic = TOPICS.find(x => has(x.title));
+  return all.find(s => low(s.title) === q) || all.find(s => has(s.title)) || all.find(s => s.keyTerms.some(k => has(k[0]))) || topic?.subtopics[0]
+    || all.find(s => s.notes.some(n => has(n.h))) || all.find(s => [...s.objectives, ...(s.supplement || [])].some(has)) || all.find(s => s.notes.some(n => has(n.body))) || null;
+}
+
 /* ---------------- render & events ---------------- */
 function render(focus = false) {
   route = parse();
@@ -491,7 +515,7 @@ function render(focus = false) {
   mountMedia(app);
   app.querySelectorAll('[data-jump]').forEach(b => { b.onclick = () => { const n = app.querySelectorAll('.notes > .note')[+b.dataset.jump]; if (n) n.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); }; });
   const qs = app.querySelector('[data-qsearch]');
-  if (qs) qs.onchange = () => { const id = qs.value.split(' · ')[0].trim(), tp = TOPICS.find(x => x.subtopics.some(y => y.id === id)); if (tp) location.hash = href('topic', tp.id, 'learn', id); };
+  if (qs) qs.onchange = () => { const s = findLesson(qs.value); if (s) location.hash = href('topic', s.id.split('.')[0], 'learn', s.id); else if (qs.value.trim()) toast(`No lesson found for “${qs.value.trim()}”`); };
   app.querySelectorAll('[data-live]').forEach(el => mountSim(el.dataset.live, el.querySelector('.live-root')));
   if (route.page === 'home') mountScene(app.querySelector('.lp-scene'), home.scene); else unmountScene();
   mountFx(app, focus);
@@ -517,7 +541,10 @@ app.addEventListener('change', e => {
 });
 app.addEventListener('input', e => {
   const d = e.target.closest('[data-draft]');
-  if (d) drafts[d.dataset.draft] = d.value;
+  if (d) {
+    if (d.value) drafts[d.dataset.draft] = d.value; else delete drafts[d.dataset.draft];
+    clearTimeout(keepDrafts.t); keepDrafts.t = setTimeout(keepDrafts, 400);
+  }
 });
 app.addEventListener('click', async e => {
   if (route.page === 'test') return; // tests.js handles its own clicks

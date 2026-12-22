@@ -8,7 +8,8 @@
 // - Written answers are marked on this device by ../local-marker.js: key words first, then the local AI checks the
 //   points they missed. The section opens only once the local AI is downloaded (the one Chemistry uses).
 // Everything is kept in this browser (localStorage); nothing is sent anywhere.
-import {banks} from './exam/bank.mjs';
+import {banks} from './exam/bank.mjs?v=3';
+import {isCode, modelParts, mountCode, onFill, questionParts} from './question-parts.js?v=1';
 
 const KEY = 'fresh:igcse-cs:guided:v1';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -153,7 +154,7 @@ export function mountGuided(root, TOPICS, hooks) {
   if (!pool.length) buildPool();
   st ||= load();
   box.onclick = click;
-  box.oninput = e => { if (e.target.matches('[data-gp-ans]') && cur) cur.draft = e.target.value; };
+  box.oninput = e => { if (cur?.item.w && onFill(e, () => cur.item.w)) return; if (e.target.matches('[data-gp-ans]') && cur) cur.draft = e.target.value; };
   box.onkeydown = key;
   box.onfocusin = e => { if (ai.phase === 'ready' && e.target.matches('textarea')) warm(); };
   if (ai.phase === 'checking') watchAI();
@@ -165,6 +166,7 @@ function draw() {
   if (!opened()) { box.innerHTML = lockPage(); paintLock(); return; }
   if (!cur || !chosen().has(cur.item.t)) next();
   box.innerHTML = head() + `<div class="gp-grid"><div class="gp-main">${question()}</div><aside class="gp-side" id="gp-side" aria-label="Your topics and settings">${side()}</aside></div>`;
+  mountCode(box).catch(() => {});
 }
 
 const head = () => `<header class="topic-head gp-head"><p class="crumbs"><a href="#/">Computer Science</a><span>Guided practice</span></p>
@@ -260,8 +262,8 @@ function question() {
       ${cur.done ? `<div class="gp-fb ${cur.result.got ? 'ok' : 'no'}"><b>${cur.result.got ? 'Correct.' : `Not quite. The output is ${esc(answer)}.`}</b> ${esc(explain)}</div>` : ''}`;
   } else {
     const w = item.w;
-    body = `<h2 tabindex="-1">${H.inline(w.q).replace(/\n/g, '<br>')}</h2>${H.codeBlock(w.code, 'given')}${H.table(w.table)}
-      <textarea rows="${Math.min(14, 3 + w.marks)}" data-gp-ans placeholder="Write your answer as you would in the exam…" aria-label="Your answer" ${cur.done || cur.busy ? 'disabled' : ''}>${esc(cur.draft)}</textarea>
+    body = `<h2 tabindex="-1">${H.inline(w.q).replace(/\n/g, '<br>')}</h2>${questionParts(w, {...H, draft: cur.draft, disabled: cur.done || cur.busy})}
+      <textarea rows="${Math.min(14, 3 + w.marks)}" data-gp-ans${isCode(w) && !cur.done && !cur.busy ? ' data-code' : ''} placeholder="Write your answer as you would in the exam…" aria-label="Your answer" ${cur.done || cur.busy ? 'disabled' : ''}>${esc(cur.draft)}</textarea>
       ${cur.done || cur.busy ? writtenResult(w) : `<div class="gp-act">${window.SelfMark ? '<button type="button" class="btn" data-gp="self">Mark it myself</button>' : ''}${ai.phase === 'none' || ai.phase === 'blocked' ? '' : `<button type="button" class="btn${window.SelfMark ? ' btn-quiet' : ''}" data-gp="mark">Mark with AI</button>`}<span class="gp-muted gp-small">${cur.empty ? 'Write an answer first.' : ''}</span></div>${cur.self ? selfPanel(w) : ''}`}`;
   }
   const nextBtn = cur.done ? `<div class="gp-next"><button type="button" class="btn" data-gp="next">Next question</button><span class="gp-muted gp-small">or press Enter</span></div>`
@@ -289,7 +291,7 @@ function writtenResult(w) {
   const said = p => p.by === 'self' ? '' : p.by === 'ai' ? (p.hit ? 'AI: found' : 'AI: not found') : p.hit ? who(p) : 'not found';
   return `<div class="gp-fb ${r.score >= r.max ? 'ok' : r.score ? 'part' : 'no'}"><b>${r.score}/${r.max} marks.</b> ${esc(by)}</div>
     <ul class="gp-pts">${r.points.map(p => `<li class="${p.hit ? 'hit' : ''}"><i aria-hidden="true">${p.hit ? '✓' : '·'}</i><span>${H.inline(p.text)}</span><small>${said(p)}</small></li>`).join('')}</ul>
-    ${w.model && !cur.busy ? `<details class="gp-model"><summary>Model answer</summary>${H.codeBlock(w.model, 'model answer')}</details>` : ''}`;
+    ${w.model && !cur.busy ? `<details class="gp-model"><summary>Model answer</summary>${modelParts(w, H.codeBlock)}</details>` : ''}`;
 }
 
 /* ---------------- answering ---------------- */

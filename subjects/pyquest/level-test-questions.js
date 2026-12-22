@@ -76,7 +76,7 @@ export function localDiagnosticFeedback(scores) {
   const strong=TOPICS.filter(t=>Number(scores?.[t.id]||0)>=3);
   const needs=studyPriority(scores).filter(t=>Number(scores?.[t.id]||0)<3);
   const summary=place.index>0
-    ? `Your answers suggest you can start further along the Python pathway. ${strong.length} topic area${strong.length===1?' looks':'s look'} comfortable so far. Your earlier lessons are available for revision without their checkpoints.`
+    ? `Your answers suggest you can start further along the Python pathway. ${strong.length} topic area${strong.length===1?' looks':'s look'} comfortable so far. Every lesson is open, so you can still go back to the earlier ones.`
     : `The test suggests beginning with Python foundations, then building step by step. This is only a short starting-point check, not a judgement of your ability.`;
   const steps=(needs.length?needs:studyPriority(scores).slice(0,3)).slice(0,3).map(t=>{
     const n=Number(scores?.[t.id]||0);

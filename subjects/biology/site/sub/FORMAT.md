@@ -132,3 +132,14 @@ About **35–60 per topic**, spread over every subtopic (`sub`). Short, one fact
 - Cover definitions (front: the term; back: the syllabus definition, may be longer), functions, locations,
   equations, comparisons as single facts, units, named examples, required practical results.
 - They must not be copies of the practice questions or of each other. `tier` core or supplement.
+
+## asks.json and where.json
+
+A lesson opens one part at a time (`site/parts.js`): each `##` section of the notes is a part, with its own diagrams.
+- `asks.json`: subtopic -> `##` heading (without `[Extended]`) -> the question that ends that part: the id of a
+  multiple-choice question of the lesson, or `c:` and the front of one of its cards to say from memory. A section on
+  Core content takes a Core question. Renaming a heading needs the same change here.
+- `where.json`: several subtopics can share an old lesson (`from`), so its diagrams (`art:`, `vis:`, `dia:`), tables
+  (`tab:`), questions (`q:`) and films (`film:`) would show in all of them; this lists the ones each belongs to. What is
+  not listed shows in every subtopic that shares the lesson.
+- `check.mjs` with no arguments checks both.

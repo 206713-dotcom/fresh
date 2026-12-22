@@ -114,6 +114,8 @@
   .site-nav a { padding-inline: .28rem; font-size: .78rem; }
   .brand { font-size: 1.15rem; }
 }
+/* the logo keeps its place, and Planner is not cut off (as on the Dashboard) */
+@media (max-width: 560px) { .planner .brand { flex: none; } .planner .site-nav .nav-beyond { display: none; } }
 @media (max-width: 640px) {
   .pl-tabs { width: 100%; }
   .pl-tabs button { flex: 1; padding-inline: .4rem; font-size: .88rem; }

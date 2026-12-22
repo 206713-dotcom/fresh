@@ -1,6 +1,11 @@
 /* Score Room, laid out like Quilio: a light sky, a glass bar with five sections, thin Jost headings and
    Source Serif reading text. Loaded after style.css (the base styles), which reads the variables below.
    Each area of study keeps one colour (--c) wherever it appears. */
+/* The bundled Jost puts the long mark of a, e, i, o and u over the next letter (rāga, maqām, Tīntāl): these letters come from Source Serif. */
+@font-face{font-family:'Jost';font-style:normal;font-weight:300;font-display:swap;src:url(../chemistry/fonts/source-serif-4-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(../chemistry/fonts/source-serif-4-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(../chemistry/fonts/source-serif-4-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B}
+@font-face{font-family:'Jost';font-style:normal;font-weight:600;font-display:swap;src:url(../chemistry/fonts/source-serif-4-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B}
 :root{
  --sky-1:#7d8cf0;--sky-2:#adb9f7;--sky-3:#dbe1fc;--sky-4:#f4f6fe;
  --ink:#0f1d45;--ink-2:#3a4870;--ink-3:#6b7799;--muted:#5d6990;
@@ -307,6 +312,8 @@ dl.two dd{margin:2px 0 0;font-family:var(--body);color:var(--ink-2)}
 .wave-ctl>button{align-self:flex-start}
 .wave-ctl>label{display:grid;gap:4px;font-weight:500;font-size:.92rem}
 .wave-ctl input[type=range]{width:100%}
+#score-import{display:block;width:100%;max-width:100%}
+.row>label:has(#score-import){max-width:100%;min-width:0}
 .harm{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0}
 .harm legend{font-size:.85rem;font-weight:500;padding:0 4px}
 #harm{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;justify-items:center}
@@ -729,9 +736,10 @@ html.mu-intro body::before{content:"";position:fixed;inset:0;z-index:2147483600;
 .lp-q-n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:700}
 .lp-q-m{font-weight:600;color:#c7b8ff;white-space:nowrap}
 .lp-score{margin:12px 0 0;padding:8px;border-radius:12px;background:#f7f5ef;color:#1d1b2e;overflow-x:auto}
-.lp-opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0 40px}
-.lp-opts button{padding:10px 16px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff0d;color:#fff;cursor:pointer;font:500 .96rem/1.25 var(--display)}
-.lp-opts button[aria-pressed="true"]{background:var(--c);border-color:var(--c)}
+/* the listening paper only: the learning path on each chapter has its own .lp-opts above, on white */
+.lp-room .lp-opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0 40px}
+.lp-room .lp-opts button{padding:10px 16px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff0d;color:#fff;cursor:pointer;font:500 .96rem/1.25 var(--display)}
+.lp-room .lp-opts button[aria-pressed="true"]{background:var(--c);border-color:var(--c)}
 .lp-q input,.lp-q textarea{display:block;width:calc(100% - 40px);margin:12px 0 0 40px;padding:11px 13px;border-radius:12px;border:1px solid #ffffff33;background:#0c0d1f;color:#fff;font:400 1rem/1.5 var(--display)}
 .lp-q input:focus,.lp-q textarea:focus{outline:2px solid var(--c);outline-offset:1px}
 .lp-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
@@ -750,7 +758,7 @@ html.mu-intro body::before{content:"";position:fixed;inset:0;z-index:2147483600;
 .lp-yours span,.lp-ms>span{display:block;font:600 .72rem/1.4 var(--display);letter-spacing:.1em;text-transform:uppercase;color:#a9acd0}
 .lp-ms ul{margin:.3em 0;padding-left:1.1em}.lp-ticks{list-style:none;padding:0!important}.lp-ticks label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
 .lp-model{padding:10px 12px;border-radius:10px;background:#ffffff0d}
-@media(max-width:760px){.lp-intro{grid-template-columns:1fr}.lp-intro-art{display:none}.lp-deck{grid-template-columns:1fr;grid-template-areas:"play" "dots" "viz" "media"}.lp-media{width:100%}.lp-opts,.lp-yours,.lp-ms{margin-left:0}.lp-q input,.lp-q textarea{width:100%;margin-left:0}}
+@media(max-width:760px){.lp-intro{grid-template-columns:1fr}.lp-intro-art{display:none}.lp-deck{grid-template-columns:1fr;grid-template-areas:"play" "dots" "viz" "media"}.lp-media{width:100%}.lp-room .lp-opts,.lp-yours,.lp-ms{margin-left:0}.lp-q input,.lp-q textarea{width:100%;margin-left:0}}
 @media(prefers-reduced-motion:reduce){.lp-intro-art i,.lp-stage.is-playing .lp-viz i{animation:none}}
 .feature-row a[href="#listening"]{grid-column:1/-1;padding:22px 24px;background:radial-gradient(120% 160% at 100% 0%,#3b2a7a,#14152b 70%);border-color:#2a2c52;color:#fff}
 .feature-row a[href="#listening"] strong{font-size:1.25rem;color:#fff}.feature-row a[href="#listening"] small{color:#d6d8f4}.feature-row a[href="#listening"] svg{color:#ffd36e}

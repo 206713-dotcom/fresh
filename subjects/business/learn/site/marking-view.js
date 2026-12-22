@@ -282,10 +282,12 @@
     });
     chips += '</div>';
     const body = str.trim() ? renderMatches(collectMatches(str, enabled, options)) : emptyPreview();
-    return '<div class="panel bm-live" data-bm-live style="padding:12px 14px;display:grid;gap:8px">' +
-      '<p class="kicker" style="margin:0">Live AO highlighting</p>' + chips +
+    /* closed until it is wanted: it is long on a phone, and every question has one */
+    const open = AO_ORDER.some(function (ao) { return !!enabled[ao]; });
+    return '<details class="panel bm-live" data-bm-live' + (open ? ' open' : '') + '>' +
+      '<summary class="kicker">Live AO highlighting</summary>' + chips +
       '<div class="wr-sec"><p class="am-card-note" style="margin:0 0 6px">Off by default. Switch on a legend chip to map your answer to AO1 Knowledge, AO2 Application, AO3 Analysis and AO4 Evaluation.</p>' +
-      '<div class="bm-live-body mark-scheme" data-bm-live-body data-bm-text="' + esc(str) + '">' + body + '</div></div></div>';
+      '<div class="bm-live-body mark-scheme" data-bm-live-body data-bm-text="' + esc(str) + '">' + body + '</div></div></details>';
   }
 
   function refreshLive(root, text) {

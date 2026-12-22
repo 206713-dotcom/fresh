@@ -199,12 +199,12 @@ test('G14: points badge and section revision pack are mounted', { skip }, () => 
     'the section pack must render the diagrams/consolidation <select> controls');
 });
 
-test('G14: utility counts (24 lessons, 6,000/3,000 cases, 12,000 MCQs) are mounted', { skip }, () => {
+test('G14: utility counts (24 lessons, 4,000+/3,000 cases, 12,000 MCQs) are mounted', { skip }, () => {
   const h = harness();
   mountBanners(h);
   const text = bodyText(h);
   assert.match(text, /\b24\b/, 'the 24 lessons count must be shown');
-  assert.match(text, /6,?000\s+Paper 1 cases/, 'the 6,000 Paper 1 case count must be shown');
+  assert.match(text, /4,?000\+\s+Paper 1 cases/, 'the Paper 1 cases on offer (6,000 less the ones the bank check leaves out) must be shown');
   assert.match(text, /3,?000\s+Paper 2 case studies/, 'the 3,000 Paper 2 case count must be shown');
   assert.match(text, /12,?000/, 'the 12,000 MCQ count must be shown');
 });

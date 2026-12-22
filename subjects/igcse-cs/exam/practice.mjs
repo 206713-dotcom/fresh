@@ -1,9 +1,10 @@
-import { banks, writtenBank, writtenMarks } from './bank.mjs';
+import { banks, writtenBank, writtenMarks } from './bank.mjs?v=3';
 import { pythonModels } from './python-models.mjs';
 import { books } from './skills.mjs';
 import { wireCodeEditor } from './editor.mjs';
 import { markPoints } from './mark-points.mjs?v=6';
 import { runPanel } from './run.mjs?v=2';
+import { circuitSvg } from '../circuit.js';
 
 
 
@@ -112,7 +113,7 @@ function mountBank(output, bank, render, extraControl) {
     status.textContent = 'Question ' + (index + 1).toLocaleString() + ' of ' + bank.length.toLocaleString();
     previous.disabled = index === 0;
     next.disabled = index === bank.length - 1;
-    body.replaceChildren(...render(bank.get(index), index));
+    body.replaceChildren(...render(bank.get(index), bank.slot(index)));
   }
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -163,6 +164,12 @@ function renderDrill([title, prompt, code, expected, solution], index) {
   return [body];
 }
 
+function testData(code) {
+  const box = node('div');
+  box.append(node('p', 'The arrays already hold data in the exam. To try your answer here, paste this above it and press Run.'), node('pre', code));
+  return box;
+}
+
 function questionView(task, coding, language) {
   const view = node('article');
   const draft = editor(coding ? 'Your solution' : 'Your answer', 'fresh:0478:' + task.id + (language === 'Python' ? ':python' : ''), coding ? language : undefined);
@@ -185,7 +192,7 @@ function questionView(task, coding, language) {
   const pointText = point => [].concat(point).join(' / ').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
   self.addEventListener('click', () => {
     if (!draft.input.value.trim()) { status.textContent = 'Write an answer first.'; draft.input.focus(); return; }
-    const id = 'desk:' + task.id, points = coding ? null : markPoints[task.id];
+    const id = 'desk:' + task.id, points = task.points ?? (coding ? null : markPoints[task.id]);
     status.textContent = '';
     window.SelfMark.start(id);
     results.innerHTML = window.SelfMark.html(id, {
@@ -195,6 +202,7 @@ function questionView(task, coding, language) {
     });
   });
   view.append(node('h3', task.title + ' · ' + task.marks + ' marks'), node('p', task.prompt),
+    ...(language === 'Pseudocode' && task.data ? [details('Test data to run your answer with', testData(task.data))] : []),
     draft.wrapper, actions, node('p', 'Write your answer, then tick the points it makes. Your draft stays on this device.'),
     status, results, details(coding ? 'Show ' + language + ' model answer' : 'Show model answer', node(coding ? 'pre' : 'p', model)),
     details('Show practice rubric', rubric));
@@ -246,21 +254,28 @@ function checkAnswers(entries) {
   return [check, status];
 }
 
-function renderTable(id, [, prompt, code, headers, rows, explanation]) {
+function renderTable(id, [, prompt, code, headers, rows, explanation, circuit]) {
   const entries = [];
   const table = dataTable(headers, rows, (value, row, column) => {
     const heading = headers[column];
     const trace = id === 'trace-tables';
-    if (trace ? heading === 'I' : !['X', 'Y', 'Q'].includes(heading)) return String(value);
+    if (trace ? column === 0 : !['X', 'Y', 'Q'].includes(heading)) return String(value);
     const input = node('input');
-    input.inputMode = 'numeric';
+    if (typeof value === 'number') input.inputMode = 'numeric';
     input.setAttribute('aria-label', heading + ', row ' + (row + 1));
     entries.push([input, value]);
     return input;
   });
   const worked = node('div');
   worked.append(dataTable(headers, rows), node('p', explanation));
-  return [node('p', prompt), node('pre', code), table, ...checkAnswers(entries), details('Show completed table', worked)];
+  const drawing = [];
+  if (circuit) {
+    const figure = node('figure');
+    figure.className = 'cq-fig';
+    figure.innerHTML = circuitSvg(circuit);
+    drawing.push(figure);
+  }
+  return [node('p', prompt), ...drawing, node('pre', code), table, ...checkAnswers(entries), details('Show completed table', worked)];
 }
 
 function renderFlowchart({ prompt, steps, explanation }) {
@@ -287,11 +302,12 @@ function renderFlowchart({ prompt, steps, explanation }) {
   return [node('p', prompt), chart, ...checkAnswers(entries), details('Show worked flowchart', solution)];
 }
 
-function renderSql([, prompt, query, headers, rows, source = books], index) {
+const booksTable = { name: 'Books', head: ['Title', 'Category', 'Price'] };
+function renderSql([, prompt, query, headers, rows, source = books, from = booksTable], index) {
   const draft = editor('Your SQL query', 'fresh:0478:sql:' + index, 'SQL');
   const worked = node('div');
   worked.append(node('pre', query), node('h3', 'Expected output'), dataTable(headers, rows));
-  return [node('p', prompt), node('h3', 'Books table'), dataTable(['Title', 'Category', 'Price'], source),
+  return [node('p', prompt), node('h3', from.name + ' table'), dataTable(from.head, source),
     draft.wrapper, details('Show model query and expected output', worked)];
 }
 

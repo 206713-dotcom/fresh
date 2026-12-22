@@ -1,0 +1,1668 @@
+{
+ "note": "Paper 1 cases written for Fresh with AI in December 2026 and checked by computer (tools/check-paper1.mjs). No teacher has checked them. tools/featured-cases.cjs adds them after the picked cases, and scripts/business-lesson-practice.mjs puts each on its lesson.",
+ "cases": [
+  {
+   "scenario_id": "P1_NEW_01",
+   "section": "1",
+   "unit": "Unit 1: Understanding Business Activity",
+   "chapter": "1.3 Enterprise, business growth and size",
+   "scenario_stem": "Nadia owns Bento Box, a sole trader business in Country X. She started it three years ago with $6,000 of her own savings, after noticing that students at two nearby schools had nowhere to buy a healthy lunch. She now sells 150 lunches a day at $4 each and works 60 hours a week with one part-time employee.\n\nA third school wants 90 lunches a day from next term. Nadia could buy a larger oven and a van for $14,000. Or she could buy Daily Deli, a rival with its own kitchen and four employees, for $45,000.",
+   "questions": [
+    {
+     "part": "a",
+     "mark_value": 2,
+     "question_text": "Define 'entrepreneur'.",
+     "model_answer": "A person who organises, operates and takes the risk for a new business venture [2].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "starts a business / runs a business / sets up a business / organises a business",
+       "takes the risk / takes risks"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": []
+     }
+    },
+    {
+     "part": "b",
+     "mark_value": 4,
+     "question_text": "Outline two characteristics of a successful entrepreneur that Nadia has shown.",
+     "model_answer": "Point 1: She spots opportunities [k]. She noticed that students at two schools had nowhere to buy a healthy lunch [app].\n\nPoint 2: She is hard-working [k]. She works 60 hours a week with only one part-time employee [app].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "spots opportunities or is innovative",
+       "hard-working",
+       "willing to take risks",
+       "independent, makes decisions alone"
+      ],
+      "application_max_2": [
+       "saw that students at two schools had nowhere to buy a healthy lunch",
+       "works 60 hours a week",
+       "put in $6,000 of her own savings",
+       "runs it as a sole trader"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "students",
+       "two schools",
+       "healthy lunch",
+       "60 hours",
+       "part-time employee",
+       "$6,000",
+       "savings",
+       "sole trader"
+      ]
+     }
+    },
+    {
+     "part": "c",
+     "mark_value": 6,
+     "question_text": "Explain two reasons why Nadia might want Bento Box to grow.",
+     "model_answer": "Point 1: Larger businesses can gain economies of scale [k]. Nadia would buy ingredients for 240 lunches a day instead of 150 [app], so suppliers may give her a discount and the average cost of each lunch falls [an].\n\nPoint 2: Growth spreads risk over more customers [k]. Bento Box depends on students at only two schools [app], so if one school opened its own canteen, sales to a third school would help the business to survive [an].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "economies of scale",
+       "spreads risk over more customers",
+       "higher revenue and profit",
+       "larger market share, more power over rivals"
+      ],
+      "application_max_2": [
+       "240 lunches a day instead of 150",
+       "depends on only two schools",
+       "90 extra lunches at $4 is $360 more revenue a day",
+       "could take customers from Daily Deli"
+      ],
+      "analysis_max_2": [
+       "lower average cost of each lunch, so more profit on each one",
+       "losing one school would no longer threaten survival",
+       "more profit to invest or for Nadia to live on"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "240 lunches",
+       "150 lunches",
+       "90 lunches",
+       "two schools",
+       "third school",
+       "$360",
+       "$4",
+       "students",
+       "Daily Deli"
+      ]
+     }
+    },
+    {
+     "part": "d",
+     "mark_value": 8,
+     "question_text": "Do you think Nadia should buy Daily Deli rather than the larger oven and van? Justify your answer.",
+     "model_answer": "For buying Daily Deli: A takeover is a fast way to grow [k]. Nadia would gain a kitchen and four employees at once [app], so she could supply the third school from next term and would have one rival fewer [an].\n\nAgainst: External growth costs more and is harder to manage [k]. Daily Deli costs $45,000, compared with $14,000 for the oven and van [app], so she would probably need a large loan, and the interest would reduce the profit made on $4 lunches [an].\n\nConclusion: Nadia should buy the oven and van [eval]. She only needs 90 more lunches a day, which the cheaper choice can supply, so borrowing for a whole business is a risk she does not need to take yet. The takeover would make more sense if several more schools asked for lunches [eval].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "external growth (a takeover) is fast and removes a rival",
+       "external growth is expensive and harder to manage",
+       "internal growth is cheaper and lets the owner keep control"
+      ],
+      "application_max_2": [
+       "gains a kitchen and four employees, ready for the third school next term",
+       "$45,000 against $14,000",
+       "only 90 more lunches a day are needed"
+      ],
+      "analysis_max_2": [
+       "can meet the new order in time and faces less competition",
+       "needs a large loan, so interest reduces profit",
+       "smaller risk to a business started with $6,000"
+      ],
+      "evaluation_max_2": [
+       "a clear choice that follows from the points made",
+       "a reason why one side matters more, such as only 90 more lunches a day being needed",
+       "what the decision depends on, such as whether more schools will order"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "Daily Deli",
+       "four employees",
+       "kitchen",
+       "$45,000",
+       "$14,000",
+       "oven",
+       "van",
+       "90 lunches",
+       "third school",
+       "next term"
+      ],
+      "deterministic_rules": {
+       "if_app_words_missing": "Cap AO2 Application score at 0",
+       "if_no_eval_word": "Cap AO4 Evaluation score at 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "scenario_id": "P1_NEW_02",
+   "section": "1",
+   "unit": "Unit 1: Understanding Business Activity",
+   "chapter": "1.5 Business objectives and stakeholder objectives",
+   "scenario_stem": "Coral Bay Ferries Ltd is a private limited company owned by three families. Its two ferries carry an average of 900 passengers a day between the mainland and a small island, at $5 a trip. It has 46 employees. The 1,200 people who live on the island have no other way to travel.\n\nHigher fuel prices have cut profit from $420,000 to $310,000 a year. To increase profit, the directors could stop the 6 a.m. sailing, which carries 35 passengers, to save $70,000 a year. Or they could raise the fare to $6.",
+   "questions": [
+    {
+     "part": "a",
+     "mark_value": 2,
+     "question_text": "Define 'stakeholder'.",
+     "model_answer": "A person or group with an interest in the activities and performance of a business [2].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "a person or group / anyone",
+       "interested in the business / affected by the business / with an interest in the business"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": []
+     }
+    },
+    {
+     "part": "b",
+     "mark_value": 4,
+     "question_text": "Outline two objectives, other than increasing profit, that Coral Bay Ferries Ltd might have.",
+     "model_answer": "Point 1: Providing a service to the community [k]. The 1,200 people who live on the island have no other way to travel [app].\n\nPoint 2: Growth [k]. The company could buy a third ferry so that it can carry more than 900 passengers a day [app].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "providing a service to the community",
+       "growth",
+       "survival, such as getting through a period of high costs"
+      ],
+      "application_max_2": [
+       "1,200 island residents have no other way to travel",
+       "buying a third ferry to carry more than 900 passengers a day",
+       "fuel prices have already cut profit to $310,000",
+       "the families may want to keep the business for their children"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "1,200",
+       "island",
+       "ferry",
+       "ferries",
+       "900 passengers",
+       "fuel",
+       "$310,000",
+       "three families"
+      ]
+     }
+    },
+    {
+     "part": "c",
+     "mark_value": 6,
+     "question_text": "Explain how two stakeholder groups might be affected if the fare is raised to $6.",
+     "model_answer": "Point 1: Customers would pay more [k]. Each trip would cost $1 more, and the 1,200 island residents have no other way to travel [app], so people who go to work by ferry would have less money left for other things [an].\n\nPoint 2: The owners could earn more [k]. With 900 passengers a day, the extra $1 could bring in up to $900 a day [app], so profit could rise and the three families could receive higher dividends [an].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "customers pay more",
+       "owners could earn more profit",
+       "employees may have more secure jobs",
+       "suppliers of fuel are more likely to be paid on time"
+      ],
+      "application_max_2": [
+       "$1 more a trip, with no other way to travel",
+       "up to $900 a day more from 900 passengers",
+       "46 employees",
+       "profit has fallen to $310,000"
+      ],
+      "analysis_max_2": [
+       "less money to spend on other things, or fewer trips",
+       "higher dividends, or money to replace a ferry",
+       "less reason to cut jobs, so better motivation"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "$6",
+       "$1",
+       "$5",
+       "1,200",
+       "island residents",
+       "900 passengers",
+       "$900",
+       "three families",
+       "46 employees",
+       "ferry"
+      ]
+     }
+    },
+    {
+     "part": "d",
+     "mark_value": 8,
+     "question_text": "Do you think the directors should stop the 6 a.m. sailing? Justify your answer.",
+     "model_answer": "For: Stopping a sailing cuts costs [k]. It would save $70,000 a year [app], which wins back almost two-thirds of the $110,000 fall in profit [an].\n\nAgainst: It would harm customers and the company's reputation [k]. The 35 passengers have no other way to reach the mainland early [app], so there could be complaints from islanders and bad publicity, and the directors would lose the goodwill of the people they depend on [an].\n\nConclusion: The directors should keep the 6 a.m. sailing and raise the fare instead [eval]. An extra $1 from 900 passengers could bring in up to $328,500 a year, much more than the $70,000 saved. Islanders have no other ferry, so most of them would still travel, and they would keep a sailing that they need for work [eval].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "fewer sailings means lower costs",
+       "a worse service harms customers and reputation",
+       "objectives of different stakeholders can conflict"
+      ],
+      "application_max_2": [
+       "saves $70,000 a year",
+       "35 passengers with no other way to travel early",
+       "profit fell by $110,000"
+      ],
+      "analysis_max_2": [
+       "wins back almost two-thirds of the fall in profit",
+       "complaints and bad publicity, so goodwill is lost",
+       "higher profit for owners is paid for by customers"
+      ],
+      "evaluation_max_2": [
+       "a clear choice that follows from the points made",
+       "compares it with the other way of raising profit, such as the fare rise",
+       "what the decision depends on, such as how many passengers would stop travelling"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "6 a.m.",
+       "$70,000",
+       "35 passengers",
+       "$110,000",
+       "$310,000",
+       "900 passengers",
+       "1,200",
+       "island",
+       "fare",
+       "$6"
+      ],
+      "deterministic_rules": {
+       "if_app_words_missing": "Cap AO2 Application score at 0",
+       "if_no_eval_word": "Cap AO4 Evaluation score at 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "scenario_id": "P1_NEW_03",
+   "section": "2",
+   "unit": "Unit 2: People in Business",
+   "chapter": "2.1.1 Recruiting and selecting employees",
+   "scenario_stem": "Orchid Hotel is a private limited company with 80 rooms and 64 employees. Its restaurant manager, who is in charge of 20 waiters, will leave in six weeks. Eight of the 20 waiters also left last year.\n\nThe assistant manager, Daniel, has worked at the hotel for seven years and knows the menu and the regular guests, but he has never prepared a budget. The human resources manager could promote Daniel and send him on a training course costing $1,800. Or she could advertise the job outside the hotel. The last time she did this it cost $2,500 and 140 people applied.",
+   "questions": [
+    {
+     "part": "a",
+     "mark_value": 2,
+     "question_text": "Define 'job description'.",
+     "model_answer": "A document that lists the tasks and responsibilities of a job [2].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "states the tasks / the duties / the responsibilities",
+       "of a job"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": []
+     }
+    },
+    {
+     "part": "b",
+     "mark_value": 4,
+     "question_text": "Outline two requirements that Orchid Hotel could include in the person specification for the restaurant manager's job.",
+     "model_answer": "Point 1: Experience of leading people [k]. The new manager will be in charge of 20 waiters [app].\n\nPoint 2: Number skills [k]. The manager will have to prepare the restaurant's budget [app].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "experience of leading people",
+       "number skills",
+       "communication skills",
+       "knowledge or qualifications for the job"
+      ],
+      "application_max_2": [
+       "in charge of 20 waiters",
+       "has to prepare the budget",
+       "has to deal with hotel guests",
+       "needs to know the restaurant menu"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "20 waiters",
+       "waiters",
+       "budget",
+       "guests",
+       "menu",
+       "restaurant",
+       "hotel"
+      ]
+     }
+    },
+    {
+     "part": "c",
+     "mark_value": 6,
+     "question_text": "Explain two benefits to Orchid Hotel of training its waiters.",
+     "model_answer": "Point 1: Training improves customer service [k]. Waiters who know the menu well can advise guests in the restaurant [app], so more guests come back or recommend the hotel, which increases revenue [an].\n\nPoint 2: Training can make employees feel valued and motivated [k]. Eight of the 20 waiters left last year [app], so if fewer leave, the hotel spends less on recruiting new ones [an].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "better customer service",
+       "employees feel valued, so motivation rises",
+       "fewer mistakes",
+       "employees can do more than one job"
+      ],
+      "application_max_2": [
+       "waiters can advise guests about the menu",
+       "eight of the 20 waiters left last year",
+       "80 rooms of hotel guests to serve"
+      ],
+      "analysis_max_2": [
+       "guests come back or recommend the hotel, so revenue rises",
+       "fewer leave, so recruitment costs fall",
+       "less food wasted and fewer refunds"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "waiters",
+       "20 waiters",
+       "eight",
+       "guests",
+       "menu",
+       "restaurant",
+       "80 rooms"
+      ]
+     }
+    },
+    {
+     "part": "d",
+     "mark_value": 8,
+     "question_text": "Do you think Orchid Hotel should promote Daniel rather than advertise the job outside the hotel? Justify your answer.",
+     "model_answer": "For promoting Daniel: Internal recruitment is quick and the hotel already knows the person [k]. Daniel has seven years at the hotel and knows the menu and the regular guests [app], so he could take over within six weeks and service would not suffer [an].\n\nAgainst: External recruitment gives a wider choice and brings in new ideas [k]. Last time 140 people applied, and some may already know how to prepare a budget, which Daniel does not [app], so an experienced outsider might control the restaurant's costs better at first [an].\n\nConclusion: The hotel should promote Daniel [eval]. The one thing he lacks can be taught on the $1,800 course, which costs $700 less than advertising, while an outsider would need time to learn about the hotel and its guests. The hotel must then also fill Daniel's old job [eval].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "internal recruitment is quick and the person is known",
+       "external recruitment gives a wider choice and new ideas",
+       "a promotion leaves another job to fill"
+      ],
+      "application_max_2": [
+       "seven years at the hotel, knows the menu and regular guests",
+       "140 people applied last time",
+       "$1,800 course against $2,500 to advertise",
+       "Daniel has never prepared a budget"
+      ],
+      "analysis_max_2": [
+       "can take over within six weeks, so service does not suffer",
+       "an experienced outsider may control costs better at first",
+       "promotion shows other employees that they can move up, so motivation rises"
+      ],
+      "evaluation_max_2": [
+       "a clear choice that follows from the points made",
+       "a reason why one side matters more, such as a budget being something that can be taught",
+       "what the decision depends on, such as whether the course can be finished within six weeks"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "Daniel",
+       "seven years",
+       "menu",
+       "regular guests",
+       "budget",
+       "$1,800",
+       "$2,500",
+       "140",
+       "six weeks",
+       "$700",
+       "waiters"
+      ],
+      "deterministic_rules": {
+       "if_app_words_missing": "Cap AO2 Application score at 0",
+       "if_no_eval_word": "Cap AO4 Evaluation score at 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "scenario_id": "P1_NEW_04",
+   "section": "2",
+   "unit": "Unit 2: People in Business",
+   "chapter": "2.2 Organisation and management",
+   "scenario_stem": "Volt Repairs Ltd is a private limited company that repairs phones in five shops. It has 60 employees: five shop managers, who each supervise 11 technicians.\n\nThe owner, Marcus, makes every decision himself, even staff rotas and discounts of less than $20. Shop managers often wait two days for him to reply, and two of the five resigned this year. Marcus knows this has to change. He could delegate these decisions to the shop managers. Or he could employ a regional manager, at a salary of $52,000 a year, to make them.",
+   "questions": [
+    {
+     "part": "a",
+     "mark_value": 2,
+     "question_text": "Define 'span of control'.",
+     "model_answer": "The number of employees who report directly to a manager [2].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "the number of employees / number of subordinates / how many workers",
+       "directly under one manager / report to one manager / controlled by one manager"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": []
+     }
+    },
+    {
+     "part": "b",
+     "mark_value": 4,
+     "question_text": "Outline two features of an autocratic leadership style that Marcus shows.",
+     "model_answer": "Point 1: The leader makes all the decisions [k]. Marcus even decides staff rotas and discounts of less than $20 [app].\n\nPoint 2: Employees are expected to wait for instructions [k]. Shop managers often wait two days for Marcus to reply [app].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "the leader makes all the decisions",
+       "employees wait for instructions and are not consulted",
+       "communication is mostly from the top down"
+      ],
+      "application_max_2": [
+       "decides rotas and discounts of less than $20",
+       "shop managers wait two days for a reply",
+       "managers of five shops have no say"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "rotas",
+       "discounts",
+       "$20",
+       "two days",
+       "shop managers",
+       "five shops",
+       "Marcus"
+      ]
+     }
+    },
+    {
+     "part": "c",
+     "mark_value": 6,
+     "question_text": "Explain two effects on Volt Repairs Ltd of each shop manager having a wide span of control.",
+     "model_answer": "Point 1: Managers have less time for each employee [k]. One shop manager supervises 11 technicians [app], so a badly repaired phone may not be noticed until the customer complains [an].\n\nPoint 2: Employees are often trusted to work with less supervision [k]. The technicians may decide for themselves how to repair a phone [app], so they feel trusted and may be better motivated [an].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "less time to supervise and support each employee",
+       "employees are trusted to work with less supervision",
+       "fewer levels of hierarchy, so a short chain of command"
+      ],
+      "application_max_2": [
+       "11 technicians for each shop manager",
+       "technicians decide how to repair a phone",
+       "only the shop managers are between Marcus and the technicians"
+      ],
+      "analysis_max_2": [
+       "mistakes are not noticed, so there are more complaints",
+       "employees feel trusted, so motivation rises",
+       "messages pass more quickly and are less likely to be changed"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "11 technicians",
+       "technicians",
+       "shop manager",
+       "phone",
+       "repair",
+       "repairs",
+       "five shops"
+      ]
+     }
+    },
+    {
+     "part": "d",
+     "mark_value": 8,
+     "question_text": "Do you think Marcus should delegate decisions to the shop managers rather than employ a regional manager? Justify your answer.",
+     "model_answer": "For delegating: Decisions are made more quickly by the people who know the shop [k]. Shop managers now wait two days for an answer about a rota or a small discount [app], so customers would be served faster, and managers who feel trusted are less likely to resign as two did this year [an].\n\nAgainst: Managers may make poor or different decisions [k]. Discounts could vary between the five shops [app], which may annoy customers and reduce profit, while one regional manager would treat every shop in the same way [an].\n\nConclusion: Marcus should delegate [eval]. A regional manager would cost $52,000 a year and add another level to the hierarchy, and shop managers would still have to wait for someone else to decide. Marcus can lower the risk by setting a limit, such as $20 on any discount, and training the managers first [eval].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "delegation speeds up decisions and motivates managers",
+       "managers may make poor or different decisions",
+       "a regional manager adds a level of hierarchy and a cost"
+      ],
+      "application_max_2": [
+       "two days for a decision on a rota or a small discount",
+       "two of the five shop managers resigned",
+       "five shops could offer different discounts",
+       "salary of $52,000 a year"
+      ],
+      "analysis_max_2": [
+       "customers are served faster and fewer managers leave",
+       "different prices annoy customers and reduce profit",
+       "a longer chain of command means messages still take time"
+      ],
+      "evaluation_max_2": [
+       "a clear choice that follows from the points made",
+       "compares it with the cost and effect of the regional manager",
+       "what the decision depends on, such as training or a limit on discounts"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "two days",
+       "rota",
+       "rotas",
+       "discount",
+       "discounts",
+       "$20",
+       "two of the five",
+       "resigned",
+       "$52,000",
+       "regional manager",
+       "five shops"
+      ],
+      "deterministic_rules": {
+       "if_app_words_missing": "Cap AO2 Application score at 0",
+       "if_no_eval_word": "Cap AO4 Evaluation score at 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "scenario_id": "P1_NEW_05",
+   "section": "3",
+   "unit": "Unit 3: Marketing",
+   "chapter": "3.1 Marketing and the market",
+   "scenario_stem": "Summit Soles is a partnership in Country X that makes walking boots without any leather. It sells 3,000 pairs a year at $140 each. Sales have grown by 25% a year, almost all to people aged 20 to 35 who live in cities.\n\nThe whole market for walking boots in Country X is worth $14 million a year. Two large businesses lead it, with leather boots from $70 a pair in 600 shops. The partners are deciding whether to launch a $75 boot for the mass market, which would need a new machine costing $200,000.",
+   "questions": [
+    {
+     "part": "a",
+     "mark_value": 2,
+     "question_text": "Define 'market share'.",
+     "model_answer": "The percentage of the total sales in a market that is made by one business [2].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "percentage of market sales / proportion of sales in the market",
+       "held by one business / one company has"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": []
+     }
+    },
+    {
+     "part": "b",
+     "mark_value": 4,
+     "question_text": "Outline two ways in which the market for walking boots could be segmented.",
+     "model_answer": "Point 1: By age [k]. Most of the people who buy from Summit Soles are aged 20 to 35 [app].\n\nPoint 2: By lifestyle [k]. Some people want walking boots made without any leather [app].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "by age",
+       "by lifestyle",
+       "by location",
+       "by income"
+      ],
+      "application_max_2": [
+       "people aged 20 to 35",
+       "people who want boots without leather",
+       "people who live in cities",
+       "some can pay $140, others want boots from $70"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "aged 20 to 35",
+       "20 to 35",
+       "leather",
+       "without leather",
+       "cities",
+       "$140",
+       "$70",
+       "boots"
+      ]
+     }
+    },
+    {
+     "part": "c",
+     "mark_value": 6,
+     "question_text": "Explain two benefits to Summit Soles of selling in a niche market.",
+     "model_answer": "Point 1: There is less competition [k]. The two large businesses sell leather boots, not boots without leather [app], so Summit Soles can charge $140 a pair, twice the $70 its rivals start at, and earn more profit on each pair [an].\n\nPoint 2: The business can meet the needs of a small group very well [k]. Customers aged 20 to 35 want boots made without leather [app], so they are likely to stay loyal and tell friends, which helps sales to keep growing [an].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "less competition",
+       "can meet the needs of a small group of customers very well",
+       "less money needed for promotion and production"
+      ],
+      "application_max_2": [
+       "large rivals sell leather boots",
+       "people aged 20 to 35 who want boots without leather",
+       "only 3,000 pairs a year"
+      ],
+      "analysis_max_2": [
+       "can charge $140, so more profit on each pair",
+       "loyal customers who recommend it, so sales keep growing",
+       "a small partnership can compete without large factories"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "leather",
+       "without leather",
+       "$140",
+       "$70",
+       "20 to 35",
+       "cities",
+       "3,000 pairs",
+       "25%",
+       "two large businesses"
+      ]
+     }
+    },
+    {
+     "part": "d",
+     "mark_value": 8,
+     "question_text": "Do you think Summit Soles should launch the $75 boot for the mass market? Justify your answer.",
+     "model_answer": "For: The mass market has many more customers [k]. Summit Soles has only 3% of a market worth $14 million [app], so a cheaper boot could greatly increase sales, and making more pairs could bring economies of scale [an].\n\nAgainst: Competition is much stronger in the mass market [k]. Two large businesses already sell boots from $70 in 600 shops [app], so a new $75 boot may not sell, and the $200,000 machine would be hard to pay for [an].\n\nConclusion: The partners should stay in the niche market for now [eval]. The machine costs almost half of their $420,000 yearly revenue. If sales grow by another 25%, they will sell 750 more pairs and earn $105,000 more revenue next year without facing the large rivals. They should think again only if growth in the niche slows down [eval].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "the mass market has more customers",
+       "competition is stronger in the mass market",
+       "a mass-market product could damage a special brand image"
+      ],
+      "application_max_2": [
+       "3% of a $14 million market",
+       "two large businesses with boots from $70 in 600 shops",
+       "$200,000 machine",
+       "sales growing by 25% a year at $140"
+      ],
+      "analysis_max_2": [
+       "higher sales and economies of scale",
+       "the boot may not sell, so the machine is not paid for",
+       "customers who pay $140 may no longer see the brand as special"
+      ],
+      "evaluation_max_2": [
+       "a clear choice that follows from the points made",
+       "a reason why one side matters more, such as growth of 25% a year without the risk",
+       "what the decision depends on, such as growth in the niche slowing down"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "$75",
+       "$14 million",
+       "3%",
+       "$70",
+       "600 shops",
+       "two large businesses",
+       "$200,000",
+       "machine",
+       "25%",
+       "$420,000",
+       "$140"
+      ],
+      "deterministic_rules": {
+       "if_app_words_missing": "Cap AO2 Application score at 0",
+       "if_no_eval_word": "Cap AO4 Evaluation score at 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "scenario_id": "P1_NEW_06",
+   "section": "3",
+   "unit": "Unit 3: Marketing",
+   "chapter": "3.3 Marketing mix",
+   "scenario_stem": "Mellow Ices Ltd makes ice cream in Country X and sells it to 40 independent shops. In May it will launch a dairy-free range. Each dairy-free tub costs $2.80 to make. Its main rival charges shops $5.00 for a similar tub.\n\nThe marketing manager wants to charge the 40 shops a low price of $4.00 a tub for the first three months, and $4.80 after that. A supermarket chain with 120 stores has also offered to stock the new range, but it will pay only $3.60 a tub.",
+   "questions": [
+    {
+     "part": "a",
+     "mark_value": 2,
+     "question_text": "Define 'penetration pricing'.",
+     "model_answer": "Setting a low price, below the prices of competitors, when a product enters a market, to win customers quickly [2].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "a low price / a price below competitors",
+       "to enter a market / to win customers / to gain market share"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": []
+     }
+    },
+    {
+     "part": "b",
+     "mark_value": 4,
+     "question_text": "Outline two methods of promotion that Mellow Ices Ltd could use for the new range.",
+     "model_answer": "Point 1: Free samples [k]. Shoppers in the 40 shops could taste the ice cream when it is launched in May [app].\n\nPoint 2: Advertising on social media [k]. The adverts could be shown to people who already buy dairy-free food [app].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "free samples",
+       "advertising on social media",
+       "point-of-sale displays",
+       "price reductions or special offers"
+      ],
+      "application_max_2": [
+       "shoppers in the 40 shops can taste the ice cream",
+       "aimed at people who buy dairy-free food",
+       "a display beside the shop's freezer",
+       "timed for the launch in May"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "40 shops",
+       "ice cream",
+       "May",
+       "dairy-free",
+       "freezer",
+       "tub",
+       "launch"
+      ]
+     }
+    },
+    {
+     "part": "c",
+     "mark_value": 6,
+     "question_text": "Explain two ways in which packaging could help Mellow Ices Ltd to sell the new range.",
+     "model_answer": "Point 1: Packaging protects the product [k]. A strong tub with a tight lid stops ice cream being damaged on the way to 40 shops [app], so fewer tubs are returned and customers get the quality they expect [an].\n\nPoint 2: Packaging gives information and makes the brand easy to recognise [k]. The words \"dairy-free\" can be printed clearly on the lid [app], so shoppers who are looking for it pick this tub from the freezer instead of the rival's [an].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "protects the product",
+       "gives information and shows the brand",
+       "attracts attention in the shop",
+       "makes the product easy to transport and store"
+      ],
+      "application_max_2": [
+       "ice cream on its way to 40 shops",
+       "\"dairy-free\" printed on the lid",
+       "next to the rival's tub in the freezer"
+      ],
+      "analysis_max_2": [
+       "fewer returns, and customers get the quality they expect",
+       "shoppers can find it and choose it instead of the rival's",
+       "customers remember it and buy it again"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "ice cream",
+       "tub",
+       "lid",
+       "freezer",
+       "dairy-free",
+       "40 shops",
+       "rival"
+      ]
+     }
+    },
+    {
+     "part": "d",
+     "mark_value": 8,
+     "question_text": "Do you think Mellow Ices Ltd should accept the supermarket chain's offer? Justify your answer.",
+     "model_answer": "For: A supermarket chain gives wide distribution [k]. It has 120 stores, three times as many as the 40 shops [app], so many more people would see the dairy-free range and sales could grow quickly [an].\n\nAgainst: A large buyer can demand a low price [k]. At $3.60 a tub Mellow Ices would make only $0.80 on each one, compared with $2.00 when shops pay $4.80 [app], so it must sell many more tubs to earn the same profit [an].\n\nConclusion: Mellow Ices should accept [eval]. If each store sold as many tubs as each shop does, 120 stores at $0.80 a tub would earn more in total than 40 shops at $2.00. This works only if the factory can make enough ice cream and the 40 shops carry on buying, so the company should check both before it signs [eval].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "wide distribution reaches more customers",
+       "a large buyer can demand a low price",
+       "relying on one large customer is a risk"
+      ],
+      "application_max_2": [
+       "120 stores compared with 40 shops",
+       "$3.60 a tub leaves $0.80, compared with $2.00 at $4.80",
+       "dairy-free range launching in May"
+      ],
+      "analysis_max_2": [
+       "more people see the range, so sales grow quickly",
+       "many more tubs must be sold to make the same profit",
+       "shops may stop buying if the supermarket sells it for less"
+      ],
+      "evaluation_max_2": [
+       "a clear choice that follows from the points made",
+       "compares total profit, not only profit on each tub",
+       "what the decision depends on, such as whether the factory can make enough"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "120 stores",
+       "40 shops",
+       "$3.60",
+       "$2.80",
+       "$4.80",
+       "$0.80",
+       "$2.00",
+       "tub",
+       "dairy-free",
+       "supermarket"
+      ],
+      "deterministic_rules": {
+       "if_app_words_missing": "Cap AO2 Application score at 0",
+       "if_no_eval_word": "Cap AO4 Evaluation score at 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "scenario_id": "P1_NEW_07",
+   "section": "4",
+   "unit": "Unit 4: Operations Management",
+   "chapter": "4.4 Costs, scale of production and break-even analysis",
+   "scenario_stem": "Paddle & Pine Ltd makes kayaks in a rented workshop. Its fixed costs are $96,000 a year, the variable cost of each kayak is $180 and the selling price is $420. It makes and sells 520 kayaks a year, which is the most the workshop can produce.\n\nThe directors could lease a moulding machine. It would add $24,000 a year to fixed costs, cut the variable cost to $140 a kayak and raise maximum output to 700. A chain of sports shops says it may buy 150 more kayaks a year, but it has not signed a contract.",
+   "questions": [
+    {
+     "part": "a",
+     "mark_value": 2,
+     "question_text": "Define 'variable cost'.",
+     "model_answer": "A cost that changes in line with the number of goods produced or sold [2].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "a cost that changes / costs that vary / a cost that rises",
+       "with output / with sales / as more is produced"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": []
+     }
+    },
+    {
+     "part": "b",
+     "mark_value": 4,
+     "question_text": "Outline two limitations of break-even analysis for Paddle & Pine Ltd.",
+     "model_answer": "Point 1: It assumes that everything produced is sold [k]. The chain of sports shops has not signed a contract for its 150 kayaks [app].\n\nPoint 2: It assumes that costs stay the same [k]. The price of materials could rise, so each kayak might cost more than $180 to make [app].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "assumes that all output is sold",
+       "assumes that costs and prices stay the same",
+       "fixed costs can change when output grows"
+      ],
+      "application_max_2": [
+       "no contract for the 150 extra kayaks",
+       "$180 variable cost could rise if materials cost more",
+       "the $420 price might have to be cut to sell more",
+       "leasing a machine adds $24,000 to fixed costs"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "150",
+       "sports shops",
+       "contract",
+       "$180",
+       "$420",
+       "materials",
+       "kayak",
+       "kayaks",
+       "$24,000"
+      ]
+     }
+    },
+    {
+     "part": "c",
+     "mark_value": 6,
+     "question_text": "Explain two ways in which Paddle & Pine Ltd could reduce its break-even output, other than by leasing the machine.",
+     "model_answer": "Point 1: It could raise its price [k]. Each kayak now sells for $420 and adds $240 towards fixed costs [app]. At a higher price each one adds more, so fewer than 400 need to be sold to cover all the costs [an].\n\nPoint 2: It could cut its fixed costs [k]. It could rent a cheaper workshop to bring costs below $96,000 a year [app]. Every $2,400 saved lowers the break-even output by 10 kayaks, because each kayak contributes $240 [an].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "raise the selling price",
+       "cut fixed costs",
+       "cut the variable cost of each unit"
+      ],
+      "application_max_2": [
+       "above $420, when each kayak contributes $240",
+       "a cheaper workshop, below $96,000 a year",
+       "cheaper materials, below $180 a kayak"
+      ],
+      "analysis_max_2": [
+       "each sale contributes more, so fewer than 400 are needed",
+       "every $2,400 saved lowers break-even by 10 kayaks",
+       "the margin of safety of 120 kayaks gets bigger"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "$420",
+       "$240",
+       "400",
+       "$96,000",
+       "$180",
+       "workshop",
+       "$2,400",
+       "kayak",
+       "kayaks"
+      ]
+     }
+    },
+    {
+     "part": "d",
+     "mark_value": 8,
+     "question_text": "Do you think Paddle & Pine Ltd should lease the moulding machine? Justify your answer.",
+     "model_answer": "For: A machine can cut the variable cost and increase output [k]. The variable cost would fall to $140 and output could rise from 520 to 700 kayaks [app]. If all 700 were sold, profit would be $76,000 instead of $28,800 [an].\n\nAgainst: Higher fixed costs increase the risk [k]. Fixed costs would be $120,000, so break-even output would rise from 400 to 429 kayaks [app]. If sales stayed at 520, profit would fall to $25,600 [an].\n\nConclusion: It should lease the machine only if the chain signs a contract [eval]. The machine saves $40 on each kayak, so more than 600 must be sold to cover the extra $24,000. With the 150 extra kayaks, sales would be 670 and profit $67,600. Without them the company would be worse off [eval].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "machines can cut the variable cost and increase output",
+       "higher fixed costs raise the risk if sales do not grow",
+       "leasing avoids paying the full price of a machine at once"
+      ],
+      "application_max_2": [
+       "variable cost falls from $180 to $140",
+       "output could rise from 520 to 700",
+       "fixed costs rise from $96,000 to $120,000",
+       "break-even output rises from 400 to 429"
+      ],
+      "analysis_max_2": [
+       "profit of $76,000 if all 700 are sold, against $28,800 now",
+       "profit falls to $25,600 if sales stay at 520"
+      ],
+      "evaluation_max_2": [
+       "a clear choice that follows from the figures",
+       "shows how many must be sold, such as more than 600",
+       "what the decision depends on, such as a signed contract for 150 kayaks"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "$140",
+       "$180",
+       "520",
+       "700",
+       "$24,000",
+       "$120,000",
+       "$96,000",
+       "429",
+       "400",
+       "150",
+       "contract",
+       "sports shops",
+       "$28,800"
+      ],
+      "deterministic_rules": {
+       "if_app_words_missing": "Cap AO2 Application score at 0",
+       "if_no_eval_word": "Cap AO4 Evaluation score at 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "scenario_id": "P1_NEW_08",
+   "section": "4",
+   "unit": "Unit 4: Operations Management",
+   "chapter": "4.5 Quality of goods and services",
+   "scenario_stem": "Bright Oak Toys Ltd makes 40,000 wooden toys a year for children under three. Two inspectors check every toy at the end of the production line. Last year 5% of the toys failed this check and were thrown away. Each toy costs $9 to make. Another 160 faulty toys were missed by the inspectors and reached customers.\n\nThe operations manager wants to change to quality assurance. This would mean training all 25 production workers, at a one-off cost of $15,000. The lease on the factory also ends next year, and the directors have found a site 30 km away, near the port, with a rent that is $3,000 a month lower.",
+   "questions": [
+    {
+     "part": "a",
+     "mark_value": 2,
+     "question_text": "Define 'quality control'.",
+     "model_answer": "Checking for faulty products, during or at the end of production, before they reach the customer [2].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "checking for faults / inspecting products / finding faults",
+       "before products reach customers / before they are sold / during or at the end of production"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": []
+     }
+    },
+    {
+     "part": "b",
+     "mark_value": 4,
+     "question_text": "Outline two factors that Bright Oak Toys Ltd should consider before it moves to the site near the port.",
+     "model_answer": "Point 1: The cost of the site [k]. The rent would be $36,000 a year lower [app].\n\nPoint 2: Whether it can keep its skilled workers [k]. Some of the 25 production workers may not want to travel 30 km [app].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "the cost of the site",
+       "keeping or finding skilled workers",
+       "transport links",
+       "the cost of moving"
+      ],
+      "application_max_2": [
+       "rent is $36,000 a year, or $3,000 a month, lower",
+       "25 production workers would have to travel 30 km",
+       "near the port, if wood is imported or toys are exported",
+       "machines have to be moved, so the production line stops"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "$36,000",
+       "$3,000",
+       "rent",
+       "30 km",
+       "25",
+       "workers",
+       "port",
+       "wood",
+       "toys"
+      ]
+     }
+    },
+    {
+     "part": "c",
+     "mark_value": 6,
+     "question_text": "Explain two effects on Bright Oak Toys Ltd of faulty toys reaching customers.",
+     "model_answer": "Point 1: Its reputation suffers [k]. The toys are for children under three, so parents care about safety [app]. They may tell others and buy from a different business, so sales fall [an].\n\nPoint 2: It has extra costs [k]. Customers who bought the 160 faulty toys can ask for a refund or a new toy, which costs $9 to make [app]. This reduces profit, and an injured child could lead to legal action that costs far more [an].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "damage to reputation",
+       "the cost of refunds and replacements",
+       "legal action under consumer protection laws",
+       "shops may stop stocking the products"
+      ],
+      "application_max_2": [
+       "toys for children under three, so parents care about safety",
+       "160 faulty toys, each costing $9 to replace",
+       "the two inspectors missed them"
+      ],
+      "analysis_max_2": [
+       "parents buy from other businesses, so sales fall",
+       "lower profit",
+       "fines or compensation could cost far more than the toys"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "children under three",
+       "children",
+       "parents",
+       "safety",
+       "160",
+       "$9",
+       "toys",
+       "inspectors"
+      ]
+     }
+    },
+    {
+     "part": "d",
+     "mark_value": 8,
+     "question_text": "Do you think Bright Oak Toys Ltd should replace quality control with quality assurance? Justify your answer.",
+     "model_answer": "For: Quality assurance tries to prevent faults at every stage of production [k]. Last year 2,000 toys costing $9 each were thrown away [app], so preventing these faults could save up to $18,000 a year, more than the $15,000 cost of training [an].\n\nAgainst: Quality assurance depends on every worker checking their own work [k]. All 25 production workers need training [app], so output will fall while they learn, and a careless worker could let a dangerous toy through if nobody checks it at the end [an].\n\nConclusion: The company should introduce quality assurance but keep one inspector [eval]. The training is paid for once, while the waste happens every year, so it soon pays for itself. But these toys are for children under three, so a final safety check is still worth its cost [eval].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "quality assurance prevents faults at every stage",
+       "it depends on training and on every worker",
+       "quality control finds faults only after the money has been spent"
+      ],
+      "application_max_2": [
+       "2,000 toys at $9 each were thrown away",
+       "25 production workers to train for $15,000",
+       "160 faulty toys were missed by the inspectors"
+      ],
+      "analysis_max_2": [
+       "could save up to $18,000 a year",
+       "output falls while workers are trained",
+       "workers who are given responsibility may be better motivated"
+      ],
+      "evaluation_max_2": [
+       "a clear choice that follows from the points made",
+       "a reason why one side matters more, such as training being paid for once and waste happening every year",
+       "what the decision depends on, such as the safety of children under three"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "2,000",
+       "$9",
+       "$18,000",
+       "$15,000",
+       "25",
+       "workers",
+       "160",
+       "children under three",
+       "two inspectors",
+       "inspector"
+      ],
+      "deterministic_rules": {
+       "if_app_words_missing": "Cap AO2 Application score at 0",
+       "if_no_eval_word": "Cap AO4 Evaluation score at 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "scenario_id": "P1_NEW_09",
+   "section": "5",
+   "unit": "Unit 5: Financial Information and Decisions",
+   "chapter": "5.2 Cash flow forecast",
+   "scenario_stem": "Lantern Events is a sole trader that runs 12 outdoor events a year. Its customers pay 60 days after each event. This is part of its cash flow forecast:\n\nApril: opening balance $4,000, cash inflows $12,000, cash outflows $21,000.\nMay: cash inflows $16,000, cash outflows $14,000.\nJune: cash inflows $38,000, cash outflows $17,000.\n\nThe April outflows include $8,000 to buy a stage. The bank has agreed an overdraft of up to $6,000. The owner could hire a stage instead, for $700 an event.",
+   "questions": [
+    {
+     "part": "a",
+     "mark_value": 2,
+     "question_text": "Define 'cash flow forecast'.",
+     "model_answer": "An estimate of the money a business expects to receive and to pay out over a future period, usually month by month [2].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "an estimate / a prediction / expected",
+       "cash inflows and outflows / money coming in and going out"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": []
+     }
+    },
+    {
+     "part": "b",
+     "mark_value": 4,
+     "question_text": "Outline two reasons why Lantern Events' actual cash flow may be different from its forecast.",
+     "model_answer": "Point 1: Customers may pay late [k]. Lantern Events already waits 60 days to be paid after each event [app].\n\nPoint 2: Demand may be lower than expected [k]. Bad weather could mean that an outdoor event in June is cancelled [app].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "customers may pay late",
+       "demand may be lower than expected",
+       "costs may rise"
+      ],
+      "application_max_2": [
+       "customers already have 60 days to pay",
+       "bad weather could cancel an outdoor event",
+       "April outflows could be more than $21,000"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "60 days",
+       "outdoor",
+       "weather",
+       "June",
+       "April",
+       "$38,000",
+       "$21,000",
+       "event",
+       "events"
+      ]
+     }
+    },
+    {
+     "part": "c",
+     "mark_value": 6,
+     "question_text": "Explain two ways in which Lantern Events could improve its cash flow in April, other than by using an overdraft.",
+     "model_answer": "Point 1: It could delay buying equipment [k]. The stage costs $8,000 in April [app]. Without it the closing balance would be $3,000 instead of a negative $5,000, so the business could pay its bills [an].\n\nPoint 2: It could ask customers to pay sooner [k]. They now have 60 days, but it could ask for a deposit before each event [app]. Cash would come in before the costs of the event have to be paid, so there is less risk of running out [an].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "delay or avoid buying equipment",
+       "ask customers to pay sooner",
+       "ask suppliers for longer to pay",
+       "put in more of the owner's savings"
+      ],
+      "application_max_2": [
+       "the stage costs $8,000 in April",
+       "customers have 60 days to pay",
+       "April outflows are $21,000 and inflows are only $12,000"
+      ],
+      "analysis_max_2": [
+       "closing balance of $3,000 instead of a negative $5,000",
+       "cash comes in before the costs of the event are paid",
+       "bills can be paid without borrowing"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "$8,000",
+       "stage",
+       "60 days",
+       "deposit",
+       "April",
+       "$5,000",
+       "$3,000",
+       "$21,000",
+       "$12,000"
+      ]
+     }
+    },
+    {
+     "part": "d",
+     "mark_value": 8,
+     "question_text": "Do you think Lantern Events should buy the stage in April and use the overdraft? Justify your answer.",
+     "model_answer": "For: An overdraft is a flexible way to cover a short-term shortage of cash [k]. The balance is forecast to be a negative $5,000 at the end of April and a negative $3,000 at the end of May, which is within the $6,000 limit [app]. By the end of June it is $18,000, so interest is paid for only a short time [an].\n\nAgainst: The bank can change or end an overdraft, and interest rates are often high [k]. At the end of April only $1,000 of the $6,000 is left [app], so if one customer pays late the business might not be able to pay its bills [an].\n\nConclusion: Lantern Events should hire a stage until June and buy one then [eval]. Hiring costs $700 an event, so buying at $8,000 is cheaper than hiring for all 12 events, at $8,400, but only slightly. That small saving is not worth the risk of running out of cash in April. By the end of June about $24,000 should be in the bank, even after hiring for three events, so the business could then buy a stage without borrowing [eval].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "an overdraft is flexible and covers a short-term shortage",
+       "overdrafts can be ended by the bank and interest can be high",
+       "hiring avoids a large payment at once"
+      ],
+      "application_max_2": [
+       "negative $5,000 in April and negative $3,000 in May, within the $6,000 limit",
+       "$18,000 by the end of June",
+       "only $1,000 of the overdraft left in April",
+       "hiring costs $700 an event"
+      ],
+      "analysis_max_2": [
+       "interest is paid for only a short time",
+       "one late payment could stop the business paying its bills",
+       "hiring for all 12 events costs $8,400, more than buying"
+      ],
+      "evaluation_max_2": [
+       "a clear choice that follows from the figures",
+       "compares the cost of buying with the cost of hiring",
+       "what the decision depends on, such as customers paying on time"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "$5,000",
+       "$3,000",
+       "$6,000",
+       "$18,000",
+       "$1,000",
+       "$8,000",
+       "$700",
+       "$8,400",
+       "June",
+       "April",
+       "60 days",
+       "overdraft"
+      ],
+      "deterministic_rules": {
+       "if_app_words_missing": "Cap AO2 Application score at 0",
+       "if_no_eval_word": "Cap AO4 Evaluation score at 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "scenario_id": "P1_NEW_10",
+   "section": "5",
+   "unit": "Unit 5: Financial Information and Decisions",
+   "chapter": "5.5 Analysis of accounts",
+   "scenario_stem": "Harvest Table Ltd is a private limited company that owns three restaurants. Its results for the last two years were:\n\nLast year: revenue $600,000, gross profit $390,000, profit $60,000, capital employed $300,000.\nThis year: revenue $700,000, gross profit $434,000, profit $35,000, capital employed $350,000.\n\nFood suppliers raised their prices this year, but the company kept its menu prices the same. The directors want to open a fourth restaurant. It would cost $250,000, which they would borrow from a bank at 8% interest a year.",
+   "questions": [
+    {
+     "part": "a",
+     "mark_value": 2,
+     "question_text": "Define 'profit margin'.",
+     "model_answer": "Profit as a percentage of revenue [2].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "profit as a percentage / profit divided by revenue",
+       "of revenue / sales revenue / of sales / times 100"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": []
+     }
+    },
+    {
+     "part": "b",
+     "mark_value": 4,
+     "question_text": "Outline why two different groups would be interested in the accounts of Harvest Table Ltd.",
+     "model_answer": "Point 1: Banks want to know whether a loan can be repaid [k]. The directors want to borrow $250,000 for a fourth restaurant [app].\n\nPoint 2: Shareholders want to know how much profit has been made [k]. Profit has fallen from $60,000 to $35,000, so their dividends could be cut [app].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "banks: can a loan be repaid?",
+       "shareholders: how much profit has been made?",
+       "suppliers: will they be paid?",
+       "employees: are their jobs safe?"
+      ],
+      "application_max_2": [
+       "the $250,000 loan for a fourth restaurant",
+       "profit fell from $60,000 to $35,000",
+       "food suppliers may give time to pay",
+       "staff in the three restaurants"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "$250,000",
+       "fourth restaurant",
+       "$60,000",
+       "$35,000",
+       "food suppliers",
+       "three restaurants",
+       "restaurant"
+      ]
+     }
+    },
+    {
+     "part": "c",
+     "mark_value": 6,
+     "question_text": "Explain two reasons why the profit margin of Harvest Table Ltd fell this year.",
+     "model_answer": "Point 1: The cost of sales rose [k]. Food suppliers raised their prices but menu prices stayed the same [app], so the gross profit margin fell from 65% to 62% and less of each $1 of sales was left as profit [an].\n\nPoint 2: Expenses rose faster than revenue [k]. They went up from $330,000 to $399,000, which is 57% of revenue instead of 55% [app], so a smaller share of the gross profit was kept as profit [an].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "cost of sales rose",
+       "expenses rose faster than revenue",
+       "selling prices did not rise with costs"
+      ],
+      "application_max_2": [
+       "food suppliers raised prices but menu prices stayed the same",
+       "expenses rose from $330,000 to $399,000",
+       "gross profit margin fell from 65% to 62%"
+      ],
+      "analysis_max_2": [
+       "less of each $1 of sales is left as profit",
+       "a smaller share of the gross profit is kept",
+       "the profit margin fell from 10% to 5%"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "food suppliers",
+       "menu prices",
+       "65%",
+       "62%",
+       "$330,000",
+       "$399,000",
+       "10%",
+       "5%",
+       "57%"
+      ]
+     }
+    },
+    {
+     "part": "d",
+     "mark_value": 8,
+     "question_text": "Do you think Harvest Table Ltd should open a fourth restaurant next year? Justify your answer.",
+     "model_answer": "For: A new restaurant could increase revenue [k]. Revenue grew by $100,000 this year [app], which shows that customers like the restaurants, and a bigger company may get lower prices from food suppliers [an].\n\nAgainst: The business is becoming less profitable [k]. The return on capital employed halved, from 20% to 10% [app]. Interest on the $250,000 loan would be $20,000 a year, which is more than half of this year's $35,000 profit, so a slow start could lead to a loss [an].\n\nConclusion: The directors should not open a fourth restaurant next year [eval]. Higher revenue has not brought higher profit, so another restaurant with the same problem would add debt without fixing it. They should first raise menu prices or find cheaper suppliers, and think again once the profit margin is back near 10% [eval].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "a new branch can increase revenue and bring economies of scale",
+       "borrowing is risky when profitability is falling",
+       "loan interest must be paid whatever the profit"
+      ],
+      "application_max_2": [
+       "revenue grew by $100,000",
+       "return on capital employed fell from 20% to 10%",
+       "$20,000 a year interest on $250,000",
+       "profit margin fell from 10% to 5%"
+      ],
+      "analysis_max_2": [
+       "may get lower prices from food suppliers",
+       "interest would take more than half of the $35,000 profit",
+       "a slow start could lead to a loss"
+      ],
+      "evaluation_max_2": [
+       "a clear choice that follows from the figures",
+       "a reason why one side matters more, such as higher revenue not bringing higher profit",
+       "what should change first, such as menu prices or suppliers"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "$100,000",
+       "20%",
+       "10%",
+       "$250,000",
+       "$20,000",
+       "$35,000",
+       "8%",
+       "menu prices",
+       "food suppliers",
+       "fourth restaurant"
+      ],
+      "deterministic_rules": {
+       "if_app_words_missing": "Cap AO2 Application score at 0",
+       "if_no_eval_word": "Cap AO4 Evaluation score at 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "scenario_id": "P1_NEW_11",
+   "section": "6",
+   "unit": "Unit 6: External Influences on Business Activity",
+   "chapter": "6.2 Business and the international economy",
+   "scenario_stem": "Canopy Chairs Ltd makes wooden garden chairs in Country X, where the currency is the dollar ($). It sells 8,000 chairs a year at home and exports 12,000 chairs a year to Country Y at $50 each. It also imports €360,000 of wood a year from Country Y.\n\nLast year $1 was worth €0.80. Now $1 is worth €0.90. The directors are considering opening a second factory, in Country Y, which would cost $900,000.",
+   "questions": [
+    {
+     "part": "a",
+     "mark_value": 2,
+     "question_text": "Define 'exchange rate'.",
+     "model_answer": "The price of one currency in terms of another currency [2].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "the price of one currency / the value of one currency / what one currency is worth",
+       "in terms of another currency / compared with another currency"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": []
+     }
+    },
+    {
+     "part": "b",
+     "mark_value": 4,
+     "question_text": "Outline two benefits to Canopy Chairs Ltd of selling to customers in another country.",
+     "model_answer": "Point 1: It reaches a larger market [k]. It sells 12,000 chairs a year in Country Y, more than the 8,000 it sells at home [app].\n\nPoint 2: It spreads risk [k]. If people in Country X buy fewer garden chairs, it still has customers in Country Y [app].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "a larger market, so more sales",
+       "spreads risk between countries",
+       "economies of scale from making more"
+      ],
+      "application_max_2": [
+       "12,000 chairs in Country Y and 8,000 at home",
+       "if sales fall in Country X, it still has Country Y",
+       "makes 20,000 chairs a year instead of 8,000"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "12,000",
+       "8,000",
+       "20,000",
+       "chairs",
+       "Country Y",
+       "Country X",
+       "garden"
+      ]
+     }
+    },
+    {
+     "part": "c",
+     "mark_value": 6,
+     "question_text": "Explain two effects on Canopy Chairs Ltd of the change in the exchange rate.",
+     "model_answer": "Point 1: Its exports become more expensive for customers in Country Y [k]. A $50 chair used to cost €40 and now costs €45 [app], so fewer chairs may be sold and export revenue could fall below $600,000 [an].\n\nPoint 2: Its imports become cheaper [k]. The €360,000 of wood used to cost $450,000 and now costs $400,000 [app], so the cost of making each chair falls and the profit on each chair sold at home rises [an].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "exports become more expensive abroad, because the dollar has appreciated",
+       "imports become cheaper"
+      ],
+      "application_max_2": [
+       "a $50 chair costs €45 instead of €40",
+       "€360,000 of wood costs $400,000 instead of $450,000"
+      ],
+      "analysis_max_2": [
+       "fewer exports, so revenue could fall below $600,000",
+       "lower costs, so more profit on each chair",
+       "could use the saving to cut the price abroad"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "€40",
+       "€45",
+       "$50",
+       "€360,000",
+       "$450,000",
+       "$400,000",
+       "wood",
+       "12,000",
+       "Country Y",
+       "$600,000"
+      ]
+     }
+    },
+    {
+     "part": "d",
+     "mark_value": 8,
+     "question_text": "Do you think Canopy Chairs Ltd should open the factory in Country Y? Justify your answer.",
+     "model_answer": "For: Producing in another country avoids problems caused by exchange rates [k]. The 12,000 chairs would be made and sold in euros, near the wood supplier [app], so a stronger dollar would no longer raise the price that customers in Country Y pay, and transport would cost less [an].\n\nAgainst: Setting up abroad is expensive and risky [k]. The factory costs $900,000, which is one and a half times a year's export revenue of $600,000 [app]. The directors would also have to learn new employment laws and train new workers, so mistakes could be costly [an].\n\nConclusion: The company should not open the factory yet [eval]. It could keep the price at €40 by charging about $44.44 a chair. That would lose about $66,700 a year, but $50,000 of this is covered by cheaper wood. The exchange rate may also change back, so a $900,000 factory is a big answer to what may be a short-term problem [eval].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "producing abroad avoids exchange rate problems and transport costs",
+       "setting up abroad is expensive and risky",
+       "laws, language and customs may be different"
+      ],
+      "application_max_2": [
+       "12,000 chairs made and sold in euros, near the wood supplier",
+       "$900,000 is one and a half times export revenue of $600,000",
+       "a $50 chair now costs €45 in Country Y"
+      ],
+      "analysis_max_2": [
+       "a stronger dollar no longer raises the price to customers",
+       "mistakes could be costly while directors learn new laws",
+       "jobs could be lost at the factory in Country X"
+      ],
+      "evaluation_max_2": [
+       "a clear choice that follows from the points made",
+       "compares it with a cheaper answer, such as cutting the export price",
+       "what the decision depends on, such as whether the exchange rate changes back"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "$900,000",
+       "12,000",
+       "Country Y",
+       "€40",
+       "€45",
+       "$600,000",
+       "$50,000",
+       "wood",
+       "euros",
+       "exchange rate"
+      ],
+      "deterministic_rules": {
+       "if_app_words_missing": "Cap AO2 Application score at 0",
+       "if_no_eval_word": "Cap AO4 Evaluation score at 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "scenario_id": "P1_NEW_12",
+   "section": "6",
+   "unit": "Unit 6: External Influences on Business Activity",
+   "chapter": "6.4 Business and ethical issues",
+   "scenario_stem": "Threadline plc sells school uniforms in 85 stores. It buys 1.5 million shirts a year from a supplier in Country Z for $3.20 each and sells them for $9.00. Last year it made a profit of $8.4 million.\n\nA newspaper has reported that the supplier pays its workers less than the legal minimum wage in Country Z. A pressure group has protested outside five of the stores and is asking parents not to buy from Threadline. The directors could change to a supplier that is checked by an independent fair-pay organisation, but its shirts cost $4.00 each.",
+   "questions": [
+    {
+     "part": "a",
+     "mark_value": 2,
+     "question_text": "Define 'pressure group'.",
+     "model_answer": "A group of people who act together to try to change the decisions of businesses or governments [2].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "a group of people / an organisation",
+       "tries to change a business / tries to influence a government / tries to change decisions"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": []
+     }
+    },
+    {
+     "part": "b",
+     "mark_value": 4,
+     "question_text": "Outline two actions that a pressure group could take against Threadline plc.",
+     "model_answer": "Point 1: It could organise a consumer boycott [k]. It can ask parents to buy school uniforms from other shops [app].\n\nPoint 2: It could use the media [k]. It can share the newspaper report about workers in Country Z online [app].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "organise a consumer boycott",
+       "use newspapers or social media",
+       "hold protests",
+       "ask the government to act"
+      ],
+      "application_max_2": [
+       "ask parents to buy uniforms from other shops",
+       "share the report about low pay in Country Z",
+       "protest outside more of the 85 stores",
+       "ask for a law on suppliers that pay below the minimum wage"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "parents",
+       "uniforms",
+       "newspaper",
+       "Country Z",
+       "85 stores",
+       "five",
+       "minimum wage",
+       "workers"
+      ]
+     }
+    },
+    {
+     "part": "c",
+     "mark_value": 6,
+     "question_text": "Explain two benefits to Threadline plc of treating workers in its supply chain fairly.",
+     "model_answer": "Point 1: It protects the brand image [k]. Parents would have no reason to join the boycott of its school uniforms [app], so the 85 stores keep their customers and revenue does not fall [an].\n\nPoint 2: It can make employees proud of the company [k]. Staff in the five stores with protests would no longer have to face angry crowds [app], so they are better motivated and less likely to leave, which cuts recruitment costs [an].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "protects or improves the brand image",
+       "motivates employees and helps recruitment",
+       "attracts investors who care about ethics",
+       "avoids legal problems"
+      ],
+      "application_max_2": [
+       "parents would have no reason to boycott its uniforms",
+       "staff in the stores would no longer face protests",
+       "as a plc it sells shares to the public",
+       "the supplier pays below the minimum wage in Country Z"
+      ],
+      "analysis_max_2": [
+       "customers stay, so revenue does not fall",
+       "employees stay longer, so recruitment costs fall",
+       "it is easier to raise money by selling shares"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "parents",
+       "boycott",
+       "uniforms",
+       "85 stores",
+       "five",
+       "protests",
+       "shares",
+       "plc",
+       "minimum wage"
+      ]
+     }
+    },
+    {
+     "part": "d",
+     "mark_value": 8,
+     "question_text": "Do you think Threadline plc should change to the supplier that charges $4.00 a shirt? Justify your answer.",
+     "model_answer": "For: Acting ethically protects reputation [k]. Parents are being asked not to buy, and five stores have already had protests [app]. Changing supplier would end the bad publicity, so Threadline could keep its customers [an].\n\nAgainst: Ethical suppliers often cost more [k]. Paying $0.80 more for each of 1.5 million shirts adds $1.2 million a year to costs [app], which is about 14% of the $8.4 million profit, so shareholders may receive lower dividends [an].\n\nConclusion: Threadline should change supplier [eval]. It would still make about $7.2 million if sales stayed the same, and it could win back some of the cost with a small price rise on a $9.00 shirt. Losing parents to other shops could cost more, because they often buy the rest of the uniform in the same place [eval].",
+     "mark_scheme": {
+      "knowledge_max_2": [
+       "acting ethically protects reputation",
+       "ethical suppliers often cost more",
+       "shareholders want profit, so objectives can conflict"
+      ],
+      "application_max_2": [
+       "protests at five stores, and parents asked not to buy",
+       "$0.80 more on 1.5 million shirts is $1.2 million a year",
+       "profit of $8.4 million"
+      ],
+      "analysis_max_2": [
+       "bad publicity ends, so customers stay",
+       "profit falls by about 14%, so dividends may be lower",
+       "workers in Country Z could lose jobs if the old supplier loses the order"
+      ],
+      "evaluation_max_2": [
+       "a clear choice that follows from the points made",
+       "a reason why one side matters more, such as profit still being about $7.2 million",
+       "what the decision depends on, such as how many parents join the boycott"
+      ]
+     },
+     "qwen_marking_keys": {
+      "valid_app_words": [
+       "$4.00",
+       "$3.20",
+       "$0.80",
+       "1.5 million",
+       "$1.2 million",
+       "$8.4 million",
+       "parents",
+       "five stores",
+       "protests",
+       "85 stores",
+       "$9.00"
+      ],
+      "deterministic_rules": {
+       "if_app_words_missing": "Cap AO2 Application score at 0",
+       "if_no_eval_word": "Cap AO4 Evaluation score at 0"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

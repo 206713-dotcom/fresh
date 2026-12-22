@@ -1151,6 +1151,61 @@
     return flattenScheme(sub);
   }
 
+  /* The two parts of a one-sentence definition that make two different scheme points, or null. The answer is cut just
+   * before the first word that belongs only to the later point. A part said with not or never does not count, unless
+   * the scheme says so too. */
+  function definitionHalves(answerText, matched) {
+    if (!matched || matched.length < 2) return null;
+    var SMALL = /^(?:the|and|for|with|from|that|this|its|are|was|has|have|which|who|one|into|than|when)$/;
+    var NOT = /\b(?:not|never|no|cannot|without)\b|n[\u2019']t\b/i;
+    if (NOT.test(answerText) && !NOT.test(matched.join(" "))) return null;
+    function stems(t) { return uniq(String(t).toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter(function (w) { return w.length >= 3 && !SMALL.test(w); }).map(stemWord)); }
+    var words = [], re = /[A-Za-z][A-Za-z'\u2019-]*/g, m;
+    while ((m = re.exec(answerText)) !== null) words.push({ at: m.index, stem: stemWord(m[0].toLowerCase().replace(/[^a-z]/g, "")) });
+    function firstOwn(mine, other) {
+      for (var i = 0; i < words.length; i++) {
+        var one = {}; one[words[i].stem] = true;
+        var hit = function (w) { return w === words[i].stem || synonymHit(one, w); };
+        if (words[i].stem.length >= 3 && mine.some(hit) && !other.some(hit)) return words[i].at;
+      }
+      return -1;
+    }
+    for (var a = 0; a < matched.length; a++) for (var b = a + 1; b < matched.length; b++) {
+      var A = stems(matched[a]), B = stems(matched[b]), x = firstOwn(A, B), y = firstOwn(B, A);
+      if (x < 0 || y < 0 || x === y) continue;
+      var cut = Math.max(x, y), one = answerText.slice(0, cut).trim(), two = answerText.slice(cut).trim();
+      if (wc(one) >= 2 && two) return [one, two];
+    }
+    return null;
+  }
+  /* Why a definition earns nothing although it holds the scheme's words, or "". The points are matched by their words, so
+   * a list of key words, or a sentence that says the opposite, would otherwise score. */
+  function definitionFault(answerText, qtext, points, modelAnswer) {
+    if (!/\b(?:define|what is meant by)\b/i.test(String(qtext || "")) || !(points || []).length) return "";
+    var said = normalizeText(answerText), scheme = normalizeText(points.join(" ; ") + " ; " + stripAoAnnotations(modelAnswer || ""));
+    var share = function (list, set) { return list.filter(function (w) { return set[w]; }).length / (list.length || 1); };
+    var NOT = /\b(?:not|never|cannot|no)\b|n[\u2019']?t\b/;
+    if (wc(answerText) >= 5 && !/\b(?:a|an|the|of|to|in|on|at|by|for|from|with|and|or|that|which|who|what|when|where|how|is|are|was|be|it|its|their|as|if|than|you|they|using|into|between|before|after|through|per|not|no|means?|has|have)\b/.test(said) &&
+      share(said.trim().split(/ /).map(stemWord), lowerArr((qtext + " " + points.join(" ")).split(/[^A-Za-z]+/).map(stemWord))) >= 0.75) {
+      return "A list of key words is not a definition. Write a sentence that says what the term means.";
+    }
+    /* "does not change with output" where the scheme says it changes */
+    var not = /(?:\b(?:do|does|did|is|are|can|will|would|has|have) not|\bnever|\bcannot|n[\u2019']t|\bavoid(?:s|ing)?) ([a-z]+)/.exec(said);
+    var root = function (w) { return stemWord(w).replace(/e$/, ""); };
+    if (not && !NOT.test(scheme) && !/\bavoid/.test(scheme) && lowerArr(points.join(" ").toLowerCase().split(/[^a-z]+/).filter(function (w) { return w.length >= 4; }).map(root))[root(not[1])]) return "This says the opposite of what the term means.";
+    if (/\b(?:stays?|remains?) (?:the same|constant|fixed)\b/.test(said) && !/\b(?:chang|var|ris|increas)/.test(said) && /\b(?:chang|var)/.test(scheme) && !/\b(?:same|constant|fixed)\b/.test(scheme) && !NOT.test(scheme)) return "This says the opposite of what the term means.";
+    /* "a high price" where the scheme says a low one */
+    var other = { high: "low", higher: "low", low: "high", lower: "high" }, re = /\b(high|low)(?:er)? ([a-z]+)/g, m;
+    while ((m = re.exec(said)) !== null) {
+      var noun = stemWord(m[2]), has = function (level, text) { var r = new RegExp("\\b" + level + "(?:er)? ([a-z]+)", "g"), n; while ((n = r.exec(text)) !== null) if (stemWord(n[1]) === noun) return true; return false; };
+      if (has(other[m[1]], scheme) && !has(m[1], scheme) && !has(other[m[1]], said)) return "This says the opposite of what the term means.";
+    }
+    /* "the number of managers who report to one worker": the wrong thing is counted */
+    var counted = function (text) { var r = /\b(?:number of|how many) ([a-z]+)/g, n, out = {}; while ((n = r.exec(text)) !== null) out[stemWord(n[1])] = true; return out; };
+    var want = counted(scheme), got = Object.keys(counted(said));
+    if (Object.keys(want).length && got.length && got.every(function (g) { return !want[g] && /^(?:manag|manager|level|layer|supervisor)$/.test(g); })) return "This counts the wrong thing.";
+    return "";
+  }
   function checkKnowledgePoints(answerText, points, modelAnswer) {
     var norm = normalizeText(answerText);
     var words = norm.split(/\s+/).map(function (w) { return w.replace(/[^a-z0-9]/g, ""); }).filter(function (w) { return w.length >= 3; });
@@ -2033,6 +2088,8 @@
         { rules: fullRules, ao1fb: "Full textbook precision matching the mark scheme model answer.", ao2fb: "Directly contextualised to the case scenario facts.", ao3fb: "Exemplary multi-step causal analysis.", ao4fb: "Comprehensive balanced evaluative judgment.", levelDescription: "Exemplar Cambridge 0264 standard." });
     }
 
+    var defFault = marks <= 2 ? definitionFault(text, qtext, kpK, modelAnswer) : "";
+
     /* Per-segment isolated scoring with anti-repetition ledger. The ledger now
      * records signatures AND preset concept sets so near-synonyms from different
      * concept sets can still earn a fresh AO1 mark. */
@@ -2071,7 +2128,8 @@
         empty.duplicate = true; empty.reason = "duplicate"; return empty;
       }
       var segWords = wc(trimmed);
-      var segVague = isVagueFiller(trimmed);
+      /* plain words are enough for a definition that makes two of its scheme points */
+      var segVague = isVagueFiller(trimmed) && !(marks <= 2 && checkKnowledgePoints(trimmed, kpK, "").matchedCount >= 2);
       var minK = opts.minK || 4, minApp = opts.minApp || 6, minAn = opts.minAn || 10;
       var ai = aiList && aiList[opts.index] ? aiList[opts.index] : null;
       var k = 0, app = 0, an = 0;
@@ -2107,8 +2165,9 @@
         /* A 2-mark definition must actually define the term: a scheme feature
          * or a good share of the exemplar's defining words, not an essay that
          * happens to use the term. */
-        if (marks <= 2 && relevant && !pkK.matchedCount && pk.ratio < 0.3) relevant = false;
-        if (detK && !relevant) relevance = "Valid business idea but not relevant to the question asked.";
+        if (marks <= 2 && relevant && !pkK.matchedCount && (pk.ratio < 0.3 || (kpK.length && pk.domainOverlap < 2))) relevant = false;
+        if (defFault) relevant = false;
+        if (detK && !relevant) relevance = defFault || "Valid business idea but not relevant to the question asked.";
         if (detK && relevant) k = 1;
         if (ai && Number(ai.k_score) >= 1 && relevant && segWords >= 4) k = 1;
         var sig = knowledgeSignature(trimmed);
@@ -2287,6 +2346,14 @@
       if (ao1 === 1 && !singleRepeat &&
         ((knowledge.matchedCount >= 2) || (knowledge.matchedCount >= 1 && knowledge.ratio >= 0.6 && words >= 8) ||
           (knowledge.ratio >= 0.6 && countSyllabusTerms(textForK.toLowerCase()) >= 2 && words >= 10))) ao1 = 2;
+      /* A definition is usually one sentence that holds both scheme points. Quote the part that makes each one, so the
+       * evidence pass below can keep both marks: the same words still never pay twice. */
+      var halves = ao1 === 2 ? definitionHalves(textForK, checkKnowledgePoints(textForK, kpK, "").matchedPoints) : null;
+      if (halves && markRows.filter(function (r) { return r.ao === "AO1"; }).length === 1) {
+        markRows = markRows.filter(function (r) { return r.ao !== "AO1"; }).concat(halves.map(function (h, n) {
+          return markRow("AO1", 1, h, "part " + (n + 1) + " of the definition");
+        }));
+      }
       ruleNotes.push("[Knowledge Rule] 2-mark questions assess pure Knowledge (AO1 max 2); Application, Analysis and Evaluation are not assessed.");
     } else {
       if (caps[1] === 0 || ao2Capped) ao2 = 0;

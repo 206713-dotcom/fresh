@@ -296,8 +296,18 @@ html.intro #intro { background: #f8f0e2 radial-gradient(90vmax 70vmax at 50% 40%
 .mk-ask { display: grid; gap: 6px; justify-items: start; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); margin: 0 0 14px; } .mk-ask details { width: 100%; font-size: 14.5px; color: var(--ink-3); } .mk-ask details summary { cursor: pointer; }
 .mk-askzh, .mk-said p[lang] { font: 400 20px/1.5 var(--zh); margin: 0; } .mk-ask .py, .mk-said .py, .mk-yours .py { display: block; margin: 0; } .mk-ask .sub, .mk-said .sub { margin: 0; color: var(--ink-2); font-size: 15px; }
 .mk-said { padding: 10px 14px; border-radius: 12px; background: var(--tint, #fff4ec); margin: 6px 0 8px; } .mk-said p[lang] { font-size: 18px; }
-.mk-speak textarea.mk-w { min-height: 200px; } .mk-speak textarea.mk-short { min-height: 110px; } .mk-speak textarea { width: 100%; font: 400 17px/1.6 var(--zh); }
+.mk-speak textarea.mk-w { min-height: 200px; } .mk-speak textarea.mk-short { min-height: 110px; } .mk-speak textarea { width: 100%; font: 400 17px/1.6 var(--zh); color: var(--ink); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; resize: vertical; } .mk-bar .btn { flex: none; white-space: nowrap; }
 .mk-sprow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 8px; } .mk-aloud { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; cursor: pointer; } .mk-aloud input { width: 18px; height: 18px; }
 #mkMic.is-live { border-color: var(--accent); color: var(--accent); }
 .mk-prep { font: 500 28px var(--display); color: var(--accent); margin: 8px 0 0; }
 .mk-yours .py + .sub { margin-bottom: 10px; }
+/* phones: how many are answered stays in the mock's bar, and a row of letters fits on one line */
+@media (max-width: 620px) {
+  .mk-sec .mk-q { grid-template-columns: minmax(0, 1fr); } #mkDone.n { display: inline; } #mkDone.n span { display: none; } .mk-letters { flex-wrap: nowrap; } .mk-letters button { flex: 0 1 46px; min-width: 0; }
+  /* the bar: search on its own line, then the tools in one row with their names */
+  .bar .grow { display: none; } .bar .search { flex: 1 1 100%; } .bar { gap: 8px 0; }
+  .bar .tool { flex: 1 1 auto; min-width: 0; height: 46px; padding: 0 5px; flex-direction: column; justify-content: center; gap: 3px; border-radius: 14px; }
+  .bar .tool span { display: block; font-size: 10.5px; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+  .bar .snd { flex: none; margin-left: 2px; }
+}
+@media (max-width: 379px) { .bar .tool span { display: none; } }

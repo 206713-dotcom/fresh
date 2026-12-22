@@ -21,7 +21,7 @@ The lecture list (stages, topics, ids, titles, one-line blurbs) is in `data/tree
 | `M: prompt :: wording` | **What earns the marks**: the wording a mark scheme rewards. Put the scoring words in `**bold**`. |
 | `C: [1] question \| option \| *option \| option \| option \| explanation` | **Multiple choice**. Exactly four options; put `*` before the one right answer. The explanation is shown after the student answers. |
 | `Q: [4] question` | **Short written answer**, auto-marked. Follow it with one `+ point :: keys` line per marking point, then `A: model answer`. |
-| `E: [15] question` | **Extended answer** (essay). Follow it with `+ plan point` lines (no keys) and `A: a model opening paragraph`. Not auto-marked: the page shows the plan and the levels. |
+| `E: [14] question` | **Extended answer** (essay). Follow it with `+ plan point` lines (no keys) and `A: a model opening paragraph`. Not auto-marked: the page shows the plan and the levels. |
 
 Keep each line on one line. A blank line is fine anywhere.
 
@@ -84,7 +84,7 @@ Write keys that accept the different ways a student might say the right thing, b
 | Mark wording (`M:`) | 3–4 | 4–6 | 5–7 |
 | Multiple choice | 5 | 5 | 5 |
 | Short written (`Q:`) | 2, worth 2–4 | 2, worth 2–6 | 2, worth 4–8 |
-| Extended (`E:`) | none | 1, worth 15 (a practice essay) | 1, worth 26 (AS topics and A Level Education, as on 9699 Papers 1–3); 35 for A Level Globalisation, Media and Religion (Paper 4) |
+| Extended (`E:`) | none | 1, worth 10 for research methods and 14 for the other topics (as on 0495 Paper 1 Question 1(d) and part (f)) | 1, worth 26 (AS topics and A Level Education, as on 9699 Papers 1–3); 35 for A Level Globalisation, Media and Religion (Paper 4) |
 
 ## A complete example
 
@@ -135,7 +135,7 @@ Q: [4] Describe two problems a researcher might face in getting a representative
 + street children may distrust adults or researchers and refuse :: distrust|trust|suspicio|refuse|afraid|fear|scared
 + so those who agree may be different from those who refuse :: different|unrepresentative|not representative|bias|only some
 A: First, there is no sampling frame, as no register lists street children, so the researcher has to use a snowball or opportunity sample that is not random. Second, many street children distrust adults and refuse to take part, so those who agree may be different from those who refuse, which biases the sample.
-E: [15] To what extent is it possible for sociologists to obtain a representative sample?
+E: [10] To what extent is it possible for sociologists to obtain a representative sample?
 + Define a representative sample and why positivists value generalisation
 + For: random and stratified sampling from a good sampling frame can produce a representative sample
 + Against: sampling frames are often incomplete or out of date
@@ -145,3 +145,7 @@ E: [15] To what extent is it possible for sociologists to obtain a representativ
 + Conclusion: possible for some groups and topics, much harder for others
 A: A representative sample shares the key characteristics of the research population in the same proportions, which lets positivist researchers generalise their findings. With a complete sampling frame and stratified random sampling this is achievable, but in practice incomplete frames, non-response and hidden populations often get in the way, so how possible it is depends on the group being studied.
 ```
+
+## Mock papers
+
+The IGCSE mock papers are text files in `src/mocks/`, one per paper, shown and marked by `js/mock.js` (the format is at the top of that file). `sociology-check.mjs` checks them too: the marks add up to the 0495 format, every model answer earns full marks, copying the question earns none, and every lecture link exists. To add a paper, write its file and list it in `PAPERS`.

@@ -18,7 +18,7 @@
       "Spend the first minutes reading all four questions, so you know what each text has to give you before you read it.",
       "Read each text just before its question, not all three at the start, so the details are fresh when you answer.",
       "On your first read, underline anything that matches a question's key words and note the paragraph number in the margin.",
-      "Give each question roughly the same time, because each is worth 20 marks: about 25–28 minutes including its reading.",
+      "Give each question its share of the time, reading included: about 25 minutes for Q1, 27 for Q2, 35 for Q3 (two halves on a long text) and 30 for Q4.",
       "Write the finish time for each question at the top of the paper and move on when you reach it, even mid-answer.",
       "Keep the last few minutes to count your summary words and check names, spellings and quotation marks."
     ],
@@ -30,35 +30,35 @@
     "question": "Before you read a word, plan how you will use the 2 hours of Paper 1 (80 marks, four questions of 20 marks each, three texts on the insert).",
     "model": [
       {
-        "line": "0–5 min: read all four questions and underline the key words (Give, own words, summarise, attitude, language, the form and voice for Q4).",
+        "line": "0–3 min: read all four questions and underline the key words (Give, own words, summarise, attitude, language, the form and voice for Q4).",
         "note": "You read each text knowing what to look for."
       },
       {
-        "line": "5–10 min: read Text A once, marking lines that answer Q1's parts and writing the part letter beside them.",
+        "line": "3–8 min: read Text A once, marking lines that answer Q1's parts and writing the part letter beside them.",
         "note": "Reading time is part of each question's budget."
       },
       {
-        "line": "10–30 min: answer Q1, short parts briefly, longer 'Explain' parts in developed sentences.",
+        "line": "8–28 min: answer Q1, short parts briefly, longer 'Explain' parts in developed sentences.",
         "note": "20 marks, about 20 minutes of writing."
       },
       {
-        "line": "30–35 min: read Text B, ticking every point that fits the summary focus.",
+        "line": "28–33 min: read Text B, ticking every point that fits the summary focus.",
         "note": "Selecting while you read saves time later."
       },
       {
-        "line": "35–55 min: Q2(a), plan in notes, then write the summary and count the words. 55–62 min: Q2(b), the writer's attitude.",
+        "line": "33–48 min: Q2(a), plan in notes, then write the summary and count the words. 48–55 min: Q2(b), the writer's attitude.",
         "note": "Split by marks: 15 for (a), 5 for (b)."
       },
       {
-        "line": "62–68 min: read Text C. 68–90 min: Q3, quick answers for (a)–(c), most of the time on (d).",
-        "note": "Q3(d) is worth 10 marks on its own and needs about 15 minutes."
+        "line": "55–70 min: read Text C and give quick answers to Q3(a)–(c). 70–90 min: Q3(d), choosing your words and phrases first.",
+        "note": "Q3(d) is worth 10 marks on its own and needs about 20 minutes."
       },
       {
-        "line": "90–115 min: Q4, a short plan first, then write in the form and voice asked.",
-        "note": "Q4 often gets squeezed; protecting 25 minutes keeps it safe."
+        "line": "90–117 min: Q4, a five-minute plan first, then write in the form and voice asked.",
+        "note": "Q4 often gets squeezed; protecting about 30 minutes, checking included, keeps it safe."
       },
       {
-        "line": "115–120 min: check the summary word count, quotation marks and any sentence left unfinished.",
+        "line": "117–120 min: check the summary word count, quotation marks and any sentence left unfinished.",
         "note": "A few minutes of checking can save Writing marks."
       }
     ],
@@ -104,7 +104,7 @@
           "Leave Q4 until last and do it quickly"
         ],
         "answer": 1,
-        "why": "Equal marks deserve roughly equal time, about 25–28 minutes each with reading."
+        "why": "Equal marks deserve roughly equal time: about 25 to 35 minutes each, reading included."
       },
       {
         "q": "When is the best moment to read Text B closely?",
@@ -510,7 +510,7 @@
     "title": "Selective summary",
     "topic": 1,
     "marks": "15 marks (Reading 10, Writing 5)",
-    "time": "About 20 minutes, after reading",
+    "time": "About 20 minutes, reading Text B included",
     "tests": "Whether you can pick out only the ideas in Text B that answer a given focus, and express them concisely, clearly and in your own words in no more than 120 words.",
     "asks": [
       "Summarise the benefits of… as described in Text B.",
@@ -764,6 +764,6 @@
         "why": "Attitude is about the writer's feelings and opinion, shown through how he writes."
       }
     ],
-    "practice": "summary"
+    "practice": "attitude"
   }
 ]

@@ -231,11 +231,11 @@ GEO.cases["development-vietnam"] = {
     "Developed explanation of several reasons and several strategies, with place-specific detail (dates, figures, names) and a clear evaluation: what worked, what did not, and for whom."
    ],
    [
-    "Level 2 (4–5 marks)",
+    "Level 2 (3–5 marks)",
     "Some developed points about reasons and strategies, with some detail about the named country; evaluation is brief or one-sided."
    ],
    [
-    "Level 1 (1–3 marks)",
+    "Level 1 (1–2 marks)",
     "Simple statements about why the country is poor or what was done, with little or no detail about the place and no evaluation."
    ],
    [

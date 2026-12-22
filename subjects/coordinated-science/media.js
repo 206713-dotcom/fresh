@@ -44,7 +44,7 @@ export function mountMedia(root) {
     }).catch(() => chem.forEach(el => el.remove()));
   }
   if (bio.length) {
-    load('../biology/site/bfilms.js?v=bio-14').then(() => Promise.all(bio.map(el => fetch(`../biology/site/extra/${el.dataset.bfilm}.json?v=1`).then(r => r.json()).then(d => {
+    load('../biology/site/bfilms.js?v=bio-15').then(() => Promise.all(bio.map(el => fetch(`../biology/site/extra/${el.dataset.bfilm}.json?v=3`).then(r => r.json()).then(d => {
       if (el.isConnected && window.BioFilms && d.film) cleanups.push(window.BioFilms.mount(el, d.film)); else el.remove();
     }).catch(() => el.remove())))).catch(() => bio.forEach(el => el.remove()));
   }

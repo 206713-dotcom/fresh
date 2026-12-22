@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const here = new URL('.', import.meta.url), require = createRequire(import.meta.url), Guide = require('./js/parse.js');
-const V = '1';   // bump with app.js's fetch of data/tree.json when the lesson text changes, so browsers fetch it again
+const V = '2';   // bump with app.js's fetch of data/tree.json when the lesson text changes, so browsers fetch it again
 
 // [topic number, title, mark, [[lesson id, title, one-line blurb], …]]
 const OUTLINE = [
@@ -51,6 +51,10 @@ const tree = { v: V, stages: OUTLINE.map(S => {
 }) };
 writeFileSync(new URL('data/tree.json', here), JSON.stringify(tree));
 const all = tree.stages.flatMap(s => s.topics.flatMap(t => t.lectures));
+// every picture placed with !fig is in js/figs.js, and every picture there is used
+const FIGS = require('./js/figs.js'), placed = new Set();
+OUTLINE.forEach(S => S.files.forEach(f => { for (const m of read(f).matchAll(/^!fig (\S+)/gm)) { placed.add(m[1]); if (!FIGS[m[1]]) warn.push(f + ': no picture called ' + m[1] + ' in js/figs.js'); } }));
+Object.keys(FIGS).forEach(id => { if (!placed.has(id)) warn.push('js/figs.js: ' + id + ' is not used in a lesson'); });
 // the Test Room sends students to lessons by id (js/shared.js): every one must exist
 const Shared = require('./js/shared.js'), have = new Set(all.map(l => l.id));
 Object.entries(Shared.STUDY).forEach(([k, v]) => { if (!have.has(v[0])) warn.push('js/shared.js: ' + k + ' points at ' + v[0] + ', which is not a lesson'); });
