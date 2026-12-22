@@ -182,19 +182,23 @@ test('the Explore Revision notes tile does not share the Lessons target', (t) =>
   assert.ok(lessons && notes, 'both tiles exist');
 
   assert.notEqual(notes.hrefs.learn, lessons.hrefs.learn, 'Revision notes still points where Lessons points');
-  assert.equal(notes.hrefs.learn, '#tool/compare', 'the learn tile does not open the revision notes page');
+  assert.equal(notes.hrefs.learn, '#tool/sheets', 'the learn tile does not open the Chapter sheets page');
+  assert.notEqual(notes.hrefs.learn, '#tool/compare', 'the learn tile still opens the advantages/disadvantages compare tool');
   assert.equal(lessons.hrefs.learn, '#business', 'the Lessons tile target changed');
   assert.equal(notes.hrefs.workspace, '?open=lessons', 'the old workspace tile target was changed; only the learn site is in scope');
-  assert.match(notes.desc, /Revision notes/i, 'the tile description no longer describes the revision notes');
+  assert.match(notes.desc, /chapter sheets/i, 'the tile description no longer describes the Chapter sheets page');
+  assert.match(notes.desc, /print or save as pdf/i, 'the tile description omits the print / save as PDF button');
 
-  // The route it points at must be the live revision-notes tool page on the
-  // learn site (compare: full notes + revision summaries), not a lesson.
+  // The route it points at must be the live Chapter sheets tool page on the
+  // learn site (six section tabs, key point panels, print / save as PDF), not
+  // the advantages-and-disadvantages compare tool or a lesson.
   const tools = read('learn/site/tools.js');
-  assert.match(tools, /PAGES\.compare\s*=\s*\(/, 'the learn site has a compare tool page');
-  const compareStart = tools.indexOf('PAGES.compare = ');
-  const compareEnd = tools.indexOf('PAGES.sheets = ', compareStart);
-  assert.ok(compareStart > 0 && compareEnd > compareStart, 'the compare page body is present');
-  assert.match(tools.slice(compareStart, compareEnd), /revision-summaries\.json/, 'the compare page loads the revision summaries');
+  assert.match(tools, /PAGES\.sheets\s*=\s*\(/, 'the learn site has a Chapter sheets tool page');
+  const sheetsStart = tools.indexOf('PAGES.sheets = ');
+  assert.ok(sheetsStart > 0, 'the sheets page body is present');
+  const sheetsBody = tools.slice(sheetsStart);
+  assert.match(sheetsBody, /aria-label="Six chapter summaries"/, 'the sheets page has six section tabs');
+  assert.match(sheetsBody, /Print or save as PDF/, 'the sheets page has a print / save as PDF button');
 });
 
 /* ---------- 4 + 5. arena contrast blocks ---------- */
