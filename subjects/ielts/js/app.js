@@ -8,7 +8,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const FRESH_HOME = '../../', TESTS = '../ielts-test/index.html';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
-  const view = $('#view'), bar = $('#bar'), startEl = $('#start'), SH = window.IELTSShared, KW = window.IELTSKw;
+  const view = $('#view'), bar = $('#bar'), startEl = $('#start'), SH = window.IELTSShared, KW = window.IELTSKw, ART = window.IELTSArt;   // ART: the drawings (js/art.js), styled by look.css
   let IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], files = {}, CUR = null, cleanups = [];
   const done = new Set(store.get('ielts.done', []));
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -96,18 +96,20 @@
     const t = store.get('ielts.target', { L: 6.5, R: 6.5, W: 6, S: 6.5 }), fmt = b => (b % 1 ? b.toFixed(1) : String(b));
     if (!bandBuilt) {
       bandBuilt = true;
-      $('#bandRows').innerHTML = SK.map(([k, name]) => `<label class="band-row"><span>${name}</span><input type="range" min="4" max="9" step="0.5" value="${t[k]}" data-band="${k}" aria-label="${name} band"><b data-bandv="${k}"></b></label>`).join('');
+      $('#bandRows').innerHTML = SK.map(([k, name]) => `<label class="band-row"><span>${ART.mark(k)}${name}</span><input type="range" min="4" max="9" step="0.5" value="${t[k]}" data-band="${k}" aria-label="${name} band"><b data-bandv="${k}"></b></label>`).join('');
       $('#bandRows').addEventListener('input', e => { const i = e.target.closest('[data-band]'); if (!i) return; const cur = store.get('ielts.target', { L: 6.5, R: 6.5, W: 6, S: 6.5 }); cur[i.dataset.band] = +i.value; store.set('ielts.target', cur); bandPaint(); });
     }
     SK.forEach(([k]) => { $(`[data-bandv="${k}"]`).textContent = fmt(t[k]); });
-    $('#bandOverall').textContent = fmt(SH.overall(SK.map(([k]) => t[k])));
+    const all = SH.overall(SK.map(([k]) => t[k])), scene = $('#scene');
+    $('#bandOverall').textContent = fmt(all);
+    if (scene.firstChild) ART.moveTo(scene, all); else scene.innerHTML = ART.climb({ band: all, view: '0 -6 1280 590' });   // the student stands on the step of the overall band
     $('#bandNote').innerHTML = `Band ${fmt(t.L)} in Listening is about <b>${SH.need('L', t.L)}</b> right out of 40. Band ${fmt(t.R)} in Reading is about <b>${SH.need('R', t.R)}</b> out of 40.`;
   }
   function startShow() { startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; bandPaint(); homeMore(); }
   function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; }
   function paint() {
-    $('#stagePick').innerHTML = IDX.stages.slice(0, 4).map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lesson')}</i></a>`).join('');
-    $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
+    $('#stagePick').innerHTML = IDX.stages.slice(0, 4).map(S => `<a href="#${S.hash}" style="${hue(S)}">${ART.mark(S.id)}<span><b>${S.label}</b><i>${S.years}</i></span></a>`).join('');
+    $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${ART.mark(S.id)}${S.label}</a>`).join('');
   }
 
   /* ---------- what to study next: from the last practice test (the Test Room saves it) ---------- */
@@ -117,7 +119,7 @@
     if (!r) return `<div class="hm-card panel study-next"><header><p class="kicker">What to study next</p><h2>Take a practice test first.</h2></header><p class="hm-note">Sit a full test, or just one section, in the Test Room. Your answers are marked, you get a band for each skill, and the lessons to study next appear here.</p><div class="hm-row"><a class="btn small" href="${TESTS}">Open the Test Room ${ARROW}</a></div></div>`;
     const list = (r.study || []).filter(s => BY[s.id]).slice(0, limit || 5), b = r.bands || {};
     return `<div class="hm-card panel study-next"><header><p class="kicker">What to study next · from ${esc(r.title || 'your last test')}</p><h2>${r.overall != null ? `Overall band ${fmtBand(r.overall)}.` : 'Your last test.'}</h2></header>
-      <div class="band-chips">${SK.filter(([k]) => b[k] != null).map(([k, name]) => `<span><b>${fmtBand(b[k])}</b>${name}</span>`).join('')}</div>
+      <div class="band-chips">${SK.filter(([k]) => b[k] != null).map(([k, name]) => `<span style="--hue:var(--${ART.key(k)})">${ART.mark(k)}${name}<b>${fmtBand(b[k])}</b></span>`).join('')}</div>
       ${list.length ? `<ol class="study-list">${list.map(s => { const L = BY[s.id]; return `<li style="${hue(L.stage)}"><a class="panel${done.has(L.id) ? ' is-done' : ''}" href="#${L.id}"><b>${L.stage.label} ${L.code}</b><span>${esc(L.title)}</span><small>${esc(s.why || '')}</small></a></li>`; }).join('')}</ol>` : '<p class="hm-note">Nothing stood out as weak in that test. Try the other test, or raise your target.</p>'}
       <div class="hm-row"><a class="chip" href="${TESTS}#result/${encodeURIComponent(r.id)}">See the full result</a><a class="chip" href="${TESTS}">Take another test</a></div></div>`;
   }
@@ -147,9 +149,9 @@
       <section class="hm-sec"><header><p class="kicker">The test</p><h2>Four skills, one band each.</h2><p>IELTS Academic has four parts. Each gets a band from 0 to 9, and the overall band is their average.</p></header>
         <div class="hm-stages" id="hmStages"></div></section>
       <section class="hm-sec"><header><p class="kicker">Inside every lesson</p><h2>How a lesson works.</h2></header>
-        <ol class="hm-how">${[['First look', 'The whole lesson in a few sentences, before any detail.'], ['Notes', 'A method for the question type, worked through on real-style examples.'], ['Useful language', 'Phrases and patterns to use, and the mistakes to avoid.'], ['What earns the marks', 'What the examiner rewards, with a mode that hides it so you can test yourself.'], ['Check yourself', 'Original questions, marked here on your device.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
+        <ol class="hm-how">${[['First look', 'The whole lesson in a few sentences, before any detail.'], ['Notes', 'A method for the question type, worked through on real-style examples.'], ['Useful language', 'Phrases and patterns to use, and the mistakes to avoid.'], ['What earns the marks', 'What the examiner rewards, with a mode that hides it so you can test yourself.'], ['Check yourself', 'Original questions, marked here on your device.']].map((x, i) => `<li style="--i:${i}"><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
       <section class="hm-sec"><div id="hmResume"></div>
-        <a class="hm-card panel hm-go" href="${TESTS}"><p class="kicker">Test Room</p><h2>Sit a full practice test.</h2><p class="hm-note">Listening, Reading, Writing and Speaking with the real timings. Listening and Reading are marked against the answer key. Writing and Speaking get an estimated band from an AI that runs on your own device, with suggestions.</p><span class="chip">Open the Test Room ${ARROW}</span></a></section>
+        <a class="hm-go" href="${TESTS}">${ART.room()}<div class="hm-go-in"><span class="kicker">Test Room</span><h2>Sit a full practice test.</h2><span class="hm-note">Listening, Reading, Writing and Speaking with the real timings. Listening and Reading are marked against the answer key. Writing and Speaking get an estimated band for each criterion, worked out on your own device, with suggestions.</span><span class="btn small">Open the Test Room ${ARROW}</span></div></a></section>
       <footer class="hm-foot"><a href="#ielts">All lessons</a><a href="${TESTS}">Test Room</a><a href="#glossary">Glossary</a><a href="#flashcards">Flashcards</a><a href="#about">About this site</a><a href="${FRESH_HOME}">Fresh home</a></footer>`;
     host.addEventListener('click', e => {
       if (e.target.closest('[data-hm]')) { hmQuestion(); return; }
@@ -165,17 +167,20 @@
     $('#hmStudy').innerHTML = studyNext(4);
     const last = BY[store.get('ielts.last', '')];
     $('#hmResume').innerHTML = last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>` : '';
-    $('#hmStages').innerHTML = IDX.stages.map(S => { const d = stageDone(S); return `<a class="hm-stage panel" href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><span>${S.years} · ${esc(S.spec)}</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><small>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lesson')} · ${d} done</small></a>`; }).join('');
+    $('#hmStages').innerHTML = IDX.stages.map(S => { const d = stageDone(S); return `<a class="hm-stage panel" href="#${S.hash}" style="${hue(S)}"><span class="hm-art">${ART.skill(S.id)}</span><b>${S.label}</b><span>${S.years} · ${esc(S.spec)}</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><small>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lesson')} · ${d} done</small></a>`; }).join('');
   }
 
   /* ---------- views ---------- */
   function crumbs(ps) { return `<nav class="crumbs" aria-label="Breadcrumb">${ps.map((p, i) => i === 0 ? `<a href="${p[0]}">${p[1]}</a>` : `<span>${p[0] ? `<a href="${p[0]}">${p[1]}</a>` : esc(p[1])}</span>`).join('')}</nav>`; }
 
+  // the coloured band at the top of a page: where you are, the title, and a drawing
+  const band = o => `<header class="band${o.cls ? ' ' + o.cls : ''}"${o.S ? ` style="${hue(o.S)}"` : ''}><div class="band-in"><div class="band-copy">${o.crumbs ? crumbs(o.crumbs) : ''}${o.top || ''}<h1>${o.h1}</h1>${o.p ? `<p>${o.p}</p>` : ''}${o.more || ''}</div><div class="band-art">${o.art || ''}</div></div></header>`;
+  const fan = () => `<span class="fan">${IDX.stages.map((S, i) => `<i style="${hue(S)};--k:${i}">${ART.mark(S.id)}</i>`).join('')}</span>`;
+
   function vAbout() {
     document.title = 'About · IELTS | Fresh';
     const nT = IDX.stages.reduce((a, s) => a + s.topics.length, 0), nS = ALL.reduce((a, l) => a + l.ns, 0);
-    view.innerHTML = `<div class="page">${crumbs([['#ielts', 'IELTS'], ['', 'About']])}
-      <header class="page-head"><h1>About IELTS on Fresh</h1><p>Lessons for IELTS Academic: the four skills, question type by question type, and the vocabulary and grammar that the Writing and Speaking bands depend on. It is built in the same format as Quilio Chemistry: parts, numbered topics and lessons. The Test Room beside it has full practice tests.</p></header>
+    view.innerHTML = `${band({ crumbs: [['#ielts', 'IELTS'], ['', 'About']], h1: 'About IELTS on Fresh', p: 'Lessons for IELTS Academic: the four skills, question type by question type, and the vocabulary and grammar that the Writing and Speaking bands depend on. It is built in the same format as Quilio Chemistry: parts, numbered topics and lessons. The Test Room beside it has full practice tests.', art: fan() })}<div class="page">
       <div class="facts" style="margin-bottom:26px">${[[IDX.stages.length, 'parts'], [nT, 'topics'], [ALL.length, 'lessons'], [nS, 'ideas explained']].map(f => `<div class="fact panel"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
       <div class="prose">
         <h2>How it is organised</h2>
@@ -188,11 +193,10 @@
   function vHome() {
     document.title = 'IELTS | Fresh';
     const last = BY[store.get('ielts.last', '')];
-    view.innerHTML = `<div class="page">
-      <header class="page-head"><p class="kicker">IELTS Academic</p><h1>${IDX.stages.length} parts, one straight path.</h1><p>Pick a part, then a topic, then a lesson. Or sit a practice test and let it tell you where to start.</p></header>
+    view.innerHTML = `${band({ cls: 'is-home', h1: `${IDX.stages.length} parts, one straight path.`, p: 'Pick a part, then a topic, then a lesson. Or sit a practice test and let it tell you where to start.', art: ART.climb({ band: 9, plain: true, view: '190 14 1090 446' }) })}<div class="page">
       ${last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>` : ''}
       <div class="board" style="--n:${IDX.stages.length}">${IDX.stages.map(S => { const d = stageDone(S); return `<section class="col panel" style="${hue(S)}" aria-label="${S.label}">
-        <div class="col-head"><h2><a href="#${S.hash}">${S.label}</a></h2><p>${S.years} · ${esc(S.spec)}</p></div>
+        <a class="col-art" href="#${S.hash}" tabindex="-1" aria-hidden="true">${ART.skill(S.id)}</a><div class="col-head"><h2><a href="#${S.hash}">${S.label}</a></h2><p>${S.years} · ${esc(S.spec)}</p></div>
         <div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div>
         <div class="col-stat"><span>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lesson')}</span><span>${d} done</span></div>
         <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`; }).join('')}</div>
@@ -201,23 +205,21 @@
     </div>`;
   }
 
-  const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}"><span class="tick">${TICK}</span><b>${l.code}</b><span>${esc(l.title)}</span><i>${l.mins} min</i></a></li>`;
+  const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}"><span class="row-art">${ART.lesson(l.id, l.stage.id)}</span><span class="tick">${TICK}</span><b>${l.code}</b><span>${esc(l.title)}</span><i>${l.mins} min</i></a></li>`;
   function vStage(S) {
     document.title = `${S.label} · IELTS | Fresh`;
     const d = stageDone(S);
-    view.innerHTML = `<div class="page" style="${hue(S)}">${crumbs([['#ielts', 'IELTS'], ['', S.label]])}
-      <div class="stage-head"><header class="page-head" style="margin:0"><p class="kicker">${S.years} · ${esc(S.spec)}</p><h1>${S.label}</h1><p>${esc(S.sub)}. ${esc(S.source)}</p></header>
-        <div class="stage-meta"><span>${d} of ${S.all.length} lessons done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span>${plural(S.topics.length, 'topic')} · ${S.all.reduce((a, l) => a + l.ns, 0)} ideas · ${S.all.reduce((a, l) => a + l.q, 0)} questions</span></div></div>
-      ${S.topics.map(T => `<section class="topic panel"><div class="topic-no"><b>${T.n}</b><span class="topic-glyph" aria-hidden="true">${esc(T.domain)}</span></div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lesson')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}
+    view.innerHTML = `${band({ S, cls: 'is-stage', crumbs: [['#ielts', 'IELTS'], ['', S.label]], top: `<p class="kicker">${S.years} · ${esc(S.spec)}</p>`, h1: S.label, p: `${esc(S.sub)}. ${esc(S.source)}`, art: ART.skill(S.id), more: `
+        <div class="stage-meta"><span>${d} of ${S.all.length} lessons done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span>${plural(S.topics.length, 'topic')} · ${S.all.reduce((a, l) => a + l.ns, 0)} ideas · ${S.all.reduce((a, l) => a + l.q, 0)} questions</span></div>` })}<div class="page" style="${hue(S)}">
+      ${S.topics.map(T => `<section class="topic"><div class="topic-no"><b>${T.n}</b></div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lesson')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}
     </div>`;
   }
 
   function vTopic(T) {
     const S = T.stage, i = S.topics.indexOf(T), prev = S.topics[i - 1], next = S.topics[i + 1];
     document.title = `${T.title} · IELTS | Fresh`;
-    view.innerHTML = `<div class="page" style="${hue(S)}">${crumbs([['#ielts', 'IELTS'], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]])}
-      <header class="page-head"><p class="kicker">${S.label} · Topic ${T.n}</p><h1>${esc(T.title)}</h1><p>${plural(T.lectures.length, 'lesson')} and ${T.lectures.reduce((a, l) => a + l.ns, 0)} ideas. Work through them in order.</p></header>
-      <div class="cards">${T.lectures.map(l => `<a class="lcard panel" href="#${l.id}"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${(l.secs || []).map(x => `<li>${inline(x)}</li>`).join('')}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.nd, 'term')}</span><span>${plural(l.q, 'question')}</span></div></a>`).join('')}</div>
+    view.innerHTML = `${band({ S, crumbs: [['#ielts', 'IELTS'], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]], top: `<p class="kicker">${S.label} · Topic ${T.n}</p>`, h1: esc(T.title), p: `${plural(T.lectures.length, 'lesson')} and ${T.lectures.reduce((a, l) => a + l.ns, 0)} ideas. Work through them in order.`, art: ART.skill(S.id) })}<div class="page" style="${hue(S)}">
+      <div class="cards n${T.lectures.length}">${T.lectures.map(l => `<a class="lcard panel" href="#${l.id}"><span class="lcard-art">${ART.lesson(l.id, S.id)}</span><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${(l.secs || []).map(x => `<li>${inline(x)}</li>`).join('')}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.nd, 'term')}</span><span>${plural(l.q, 'question')}</span></div></a>`).join('')}</div>
       <nav class="lect-nav" aria-label="Topics">${prev ? `<a href="#${prev.hash}"><small>Previous topic</small><b>${prev.n} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next topic</small><b>${next.n} · ${esc(next.title)}</b></a>` : '<span></span>'}</nav>
     </div>`;
     stageData(S).then(() => { if (here(T.hash)) $$('[data-secs]', view).forEach(ul => { const l = BY[ul.dataset.secs]; if (l && l.secs && !ul.children.length) ul.innerHTML = l.secs.map(x => `<li>${inline(x)}</li>`).join(''); }); }).catch(() => { });
@@ -235,8 +237,9 @@
     const S = L.stage, T = L.topic, k = S.all.indexOf(L), prev = S.all[k - 1], next = S.all[k + 1]; store.set('ielts.last', L.id); CUR = null;
     document.title = `${L.title} · IELTS | Fresh`;
     const side = `<aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel"><h4>${S.label} · Topic ${T.n}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Topic ${T.n} overview</a><a href="#${S.hash}" style="grid-template-columns:1fr">All ${S.label} topics</a><a href="${TESTS}" style="grid-template-columns:1fr">Test Room</a></div></aside>`;
-    view.innerHTML = `<div class="lecture" style="${hue(S)}">${side}<article class="sheet">${crumbs([['#ielts', 'IELTS'], ['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
-      <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.ns, 'idea')}</span><span>${plural(L.nd, 'term')}</span><span>${plural(L.q, 'question')}</span></div><h1>${esc(L.title)}</h1><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lesson…</div></header><div id="lectBody"></div></article>
+    view.innerHTML = `${band({ S, cls: 'is-lesson', crumbs: [['#ielts', 'IELTS'], ['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]], h1: esc(L.title), art: ART.lesson(L.id, S.id), more: `<div class="lect-tags"><span class="tag">${ART.mark(S.id)}${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.ns, 'idea')}</span><span>${plural(L.nd, 'term')}</span><span>${plural(L.q, 'question')}</span></div>` })}
+      <div class="lecture" style="${hue(S)}">${side}<article class="sheet">
+      <header class="lect-head"><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lesson…</div></header><div id="lectBody"></div></article>
       <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel" id="tocBox"><h4>In this lesson</h4></div></aside></div>`;
     let rec;
     try { rec = (await lectData(L))[L.id]; } catch (e) { rec = null; }
@@ -254,7 +257,7 @@
       ${rec.w.length ? `<section class="block"><h2>Watch out</h2><ul class="watch">${rec.w.map(w => `<li>${inline(w)}</li>`).join('')}</ul></section>` : ''}
       ${rec.m.length ? `<section class="block"><h2>What earns the marks <button type="button" class="chip" data-act="test" aria-pressed="false">Test yourself</button></h2><p class="sub">Say or write an answer to the left side, then check. The highlighted words are the ones that score.</p><dl class="ms">${rec.m.map(m => `<div><dt>${inline(m[0])}</dt><dd>${inline(m[1])}</dd></div>`).join('')}</dl></section>` : ''}
       ${L.q ? `<section class="block" id="quizBlock"><h2>Check yourself</h2><p class="sub">Original questions in the style of the test, marked here on your device.</p><div class="quiz">${quizHtml(rec)}</div></section>` : ''}
-      <a class="try-test panel" href="${TESTS}"><span><b>Try it under test conditions</b><small>The Test Room has full ${S.id === 'lang' ? 'Writing and Speaking' : S.label} sections with the real timings, marked for you.</small></span>${ARROW}</a>
+      <a class="try-test panel" href="${TESTS}">${ART.skill(S.id)}<span><b>Try it under test conditions</b><small>The Test Room has full ${S.id === 'lang' ? 'Writing and Speaking' : S.label} sections with the real timings, marked for you.</small></span>${ARROW}</a>
       <div class="done-row"><p>${isDone ? 'You have finished this lesson.' : 'Read it, worked through the examples, tried the questions?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${prev.code} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${next.code} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${S.label}</small><b>Back to all topics</b></a>`}</nav>`;
     if (window.IntersectionObserver) {
@@ -266,15 +269,14 @@
   /* ---------- glossary: every term on the site ---------- */
   function vGloss() {
     document.title = 'Glossary · IELTS | Fresh';
-    view.innerHTML = `<div class="page">${crumbs([['#ielts', 'IELTS'], ['', 'Glossary']])}
-      <header class="page-head"><p class="kicker">Glossary</p><h1>Every term, in one list.</h1><p>The words IELTS teachers and examiners use, each from the lesson that explains it.</p></header>
+    view.innerHTML = `${band({ crumbs: [['#ielts', 'IELTS'], ['', 'Glossary']], h1: 'Every term, in one list.', p: 'The words IELTS teachers and examiners use, each from the lesson that explains it.', art: fan() })}<div class="page">
       <div class="filterbar"><input id="gq" type="search" placeholder="Filter: skim, overview, collocation…" aria-label="Filter the glossary"><a class="chip" href="#flashcards">Practise as flashcards</a></div>
       <div class="voc-list" id="glist"><p class="def-wait">Loading the terms…</p></div></div>`;
     allData().then(() => {
       if (!here('glossary')) return;
       const W = allWords().sort((a, b) => a.term.localeCompare(b.term));
       const draw = () => { const f = $('#gq').value.trim().toLowerCase(), out = W.filter(w => !f || (w.term + ' ' + w.mean).toLowerCase().includes(f));
-        $('#glist').innerHTML = out.length ? out.map(w => `<div class="voc-item panel" style="${hue(w.L.stage)}"><b>${esc(w.term)}</b><span class="en">${inline(w.mean)}</span><a href="#${w.L.id}">${w.L.stage.label} ${w.L.code}</a></div>`).join('') : '<p class="def-wait">No term matches.</p>'; };
+        $('#glist').innerHTML = out.length ? out.map(w => `<div class="voc-item panel" style="${hue(w.L.stage)}">${ART.mark(w.L.stage.id)}<b>${esc(w.term)}</b><span class="en">${inline(w.mean)}</span><a href="#${w.L.id}">${w.L.stage.label} ${w.L.code}</a></div>`).join('') : '<p class="def-wait">No term matches.</p>'; };
       $('#gq').addEventListener('input', draw); draw();
     }).catch(() => { $('#glist').innerHTML = '<p class="def-wait">The terms did not load. Check your connection.</p>'; });
   }
@@ -282,8 +284,7 @@
   /* ---------- flashcards: term first; the ones you miss come back sooner ---------- */
   function vCards() {
     document.title = 'Flashcards · IELTS | Fresh';
-    view.innerHTML = `<div class="page">${crumbs([['#ielts', 'IELTS'], ['', 'Flashcards']])}
-      <header class="page-head"><p class="kicker">Flashcards</p><h1>Say what it means, then flip.</h1><p>Terms from every lesson. A card you miss comes back after a few others; one you know waits longer.</p></header>
+    view.innerHTML = `${band({ crumbs: [['#ielts', 'IELTS'], ['', 'Flashcards']], h1: 'Say what it means, then flip.', p: 'Terms from every lesson. A card you miss comes back after a few others; one you know waits longer.', art: fan() })}<div class="page">
       <div class="fc-opts"><select id="fcStage" aria-label="Which part"><option value="">All parts</option>${IDX.stages.map(S => `<option value="${S.id}">${S.label}</option>`).join('')}</select></div>
       <div id="fcHost"><p class="def-wait">Loading the cards…</p></div></div>`;
     allData().then(() => {
@@ -292,7 +293,7 @@
       let deck = [], cur = null, seen = 0;
       const fill = () => { const s = $('#fcStage').value; deck = allWords().filter(w => !s || w.L.stage.id === s).sort((a, b) => (box[a.term] || 0) - (box[b.term] || 0) || Math.random() - .5); seen = 0; next(); };
       const next = () => { cur = deck.shift(); if (!cur) { host.innerHTML = '<div class="panel fc"><div class="fc-face"><p class="fc-en">That is every card in this set.</p><button type="button" class="btn small" data-fc="again">Go again</button></div></div>'; return; } draw(false); };
-      const draw = open => { host.innerHTML = `<div class="panel fc" data-fc="flip" tabindex="0" role="button" aria-label="Flip the card"><div class="fc-face">${open ? `<p class="fc-en2">${esc(cur.term)}</p><p class="fc-en">${inline(cur.mean)}</p><a href="#${cur.L.id}">${cur.L.stage.label} ${cur.L.code} · ${esc(cur.L.title)}</a>` : `<p class="fc-term">${esc(cur.term)}</p><p class="fc-en2">Tap to see what it means</p>`}</div></div>
+      const draw = open => { host.innerHTML = `<div class="panel fc${open ? ' is-open' : ''}" style="${hue(cur.L.stage)}" data-fc="flip" tabindex="0" role="button" aria-label="Flip the card"><div class="fc-face"><span class="fc-mark">${ART.mark(cur.L.stage.id)}</span>${open ? `<p class="fc-en2">${esc(cur.term)}</p><p class="fc-en">${inline(cur.mean)}</p><a href="#${cur.L.id}">${cur.L.stage.label} ${cur.L.code} · ${esc(cur.L.title)}</a>` : `<p class="fc-term">${esc(cur.term)}</p><p class="fc-en2">Tap to see what it means</p>`}</div></div>
         ${open ? '<div class="fc-row"><button type="button" class="btn small ghost" data-fc="miss">Again</button><button type="button" class="btn small" data-fc="got">Got it</button></div>' : ''}<p class="fc-stat">${seen} done · ${deck.length + 1} left</p>`; };
       host.addEventListener('click', e => { const b = e.target.closest('[data-fc]'); if (!b) return; const a = b.dataset.fc;
         if (a === 'flip') draw(true); else if (a === 'again') fill();
