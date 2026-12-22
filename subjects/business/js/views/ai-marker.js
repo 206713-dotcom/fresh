@@ -1178,6 +1178,34 @@
     }
     return null;
   }
+  /* Why a definition earns nothing although it holds the scheme's words, or "". The points are matched by their words, so
+   * a list of key words, or a sentence that says the opposite, would otherwise score. */
+  function definitionFault(answerText, qtext, points, modelAnswer) {
+    if (!/\b(?:define|what is meant by)\b/i.test(String(qtext || "")) || !(points || []).length) return "";
+    var said = normalizeText(answerText), scheme = normalizeText(points.join(" ; ") + " ; " + stripAoAnnotations(modelAnswer || ""));
+    var share = function (list, set) { return list.filter(function (w) { return set[w]; }).length / (list.length || 1); };
+    var NOT = /\b(?:not|never|cannot|no)\b|n[\u2019']?t\b/;
+    if (wc(answerText) >= 5 && !/\b(?:a|an|the|of|to|in|on|at|by|for|from|with|and|or|that|which|who|what|when|where|how|is|are|was|be|it|its|their|as|if|than|you|they|using|into|between|before|after|through|per|not|no|means?|has|have)\b/.test(said) &&
+      share(said.trim().split(/ /).map(stemWord), lowerArr((qtext + " " + points.join(" ")).split(/[^A-Za-z]+/).map(stemWord))) >= 0.75) {
+      return "A list of key words is not a definition. Write a sentence that says what the term means.";
+    }
+    /* "does not change with output" where the scheme says it changes */
+    var not = /(?:\b(?:do|does|did|is|are|can|will|would|has|have) not|\bnever|\bcannot|n[\u2019']t|\bavoid(?:s|ing)?) ([a-z]+)/.exec(said);
+    var root = function (w) { return stemWord(w).replace(/e$/, ""); };
+    if (not && !NOT.test(scheme) && !/\bavoid/.test(scheme) && lowerArr(points.join(" ").toLowerCase().split(/[^a-z]+/).filter(function (w) { return w.length >= 4; }).map(root))[root(not[1])]) return "This says the opposite of what the term means.";
+    if (/\b(?:stays?|remains?) (?:the same|constant|fixed)\b/.test(said) && !/\b(?:chang|var|ris|increas)/.test(said) && /\b(?:chang|var)/.test(scheme) && !/\b(?:same|constant|fixed)\b/.test(scheme) && !NOT.test(scheme)) return "This says the opposite of what the term means.";
+    /* "a high price" where the scheme says a low one */
+    var other = { high: "low", higher: "low", low: "high", lower: "high" }, re = /\b(high|low)(?:er)? ([a-z]+)/g, m;
+    while ((m = re.exec(said)) !== null) {
+      var noun = stemWord(m[2]), has = function (level, text) { var r = new RegExp("\\b" + level + "(?:er)? ([a-z]+)", "g"), n; while ((n = r.exec(text)) !== null) if (stemWord(n[1]) === noun) return true; return false; };
+      if (has(other[m[1]], scheme) && !has(m[1], scheme) && !has(other[m[1]], said)) return "This says the opposite of what the term means.";
+    }
+    /* "the number of managers who report to one worker": the wrong thing is counted */
+    var counted = function (text) { var r = /\b(?:number of|how many) ([a-z]+)/g, n, out = {}; while ((n = r.exec(text)) !== null) out[stemWord(n[1])] = true; return out; };
+    var want = counted(scheme), got = Object.keys(counted(said));
+    if (Object.keys(want).length && got.length && got.every(function (g) { return !want[g] && /^(?:manag|manager|level|layer|supervisor)$/.test(g); })) return "This counts the wrong thing.";
+    return "";
+  }
   function checkKnowledgePoints(answerText, points, modelAnswer) {
     var norm = normalizeText(answerText);
     var words = norm.split(/\s+/).map(function (w) { return w.replace(/[^a-z0-9]/g, ""); }).filter(function (w) { return w.length >= 3; });
@@ -2060,6 +2088,8 @@
         { rules: fullRules, ao1fb: "Full textbook precision matching the mark scheme model answer.", ao2fb: "Directly contextualised to the case scenario facts.", ao3fb: "Exemplary multi-step causal analysis.", ao4fb: "Comprehensive balanced evaluative judgment.", levelDescription: "Exemplar Cambridge 0264 standard." });
     }
 
+    var defFault = marks <= 2 ? definitionFault(text, qtext, kpK, modelAnswer) : "";
+
     /* Per-segment isolated scoring with anti-repetition ledger. The ledger now
      * records signatures AND preset concept sets so near-synonyms from different
      * concept sets can still earn a fresh AO1 mark. */
@@ -2135,8 +2165,9 @@
         /* A 2-mark definition must actually define the term: a scheme feature
          * or a good share of the exemplar's defining words, not an essay that
          * happens to use the term. */
-        if (marks <= 2 && relevant && !pkK.matchedCount && pk.ratio < 0.3) relevant = false;
-        if (detK && !relevant) relevance = "Valid business idea but not relevant to the question asked.";
+        if (marks <= 2 && relevant && !pkK.matchedCount && (pk.ratio < 0.3 || (kpK.length && pk.domainOverlap < 2))) relevant = false;
+        if (defFault) relevant = false;
+        if (detK && !relevant) relevance = defFault || "Valid business idea but not relevant to the question asked.";
         if (detK && relevant) k = 1;
         if (ai && Number(ai.k_score) >= 1 && relevant && segWords >= 4) k = 1;
         var sig = knowledgeSignature(trimmed);
