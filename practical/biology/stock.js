@@ -1,7 +1,7 @@
 /* Fresh Practical · Biology: what is on the shelves.
    sol(shelf, id, name, formula, { substance: amount per cm³ }, hazard), jar(shelf, id, name, formula, solid, hazard),
    app(bay, row, places, id, name, kind, what it is for, size). 0.1 per cm³ is a 1% solution (see bio.js). */
-window.ROOM_IS = { subject: 'biology', store: 'Biology store', door: 0xa8704a, wall: '#c6b9a2', back: 0xa9b39a };
+window.ROOM_IS = { subject: 'biology', store: 'Biology store', door: 0xa8704a, wall: '#8fc0b8', back: 0xa9bfae };
 window.STOCK = {
   bays: ['Food test reagents', 'Solutions and drinks', 'Starchy and sweet foods', 'Protein and fatty foods', 'Enzymes and yeast', 'Buffers and pH', 'Sucrose for osmosis', 'Gases and unknowns'],
   chem(sol, jar) {
