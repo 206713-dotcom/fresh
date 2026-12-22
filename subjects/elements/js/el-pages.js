@@ -99,7 +99,7 @@
           ${plan ? todayHtml(plan, 4) + `<p><a class="ax-link dark" href="#plan">Open the plan ${chev}</a></p>` : es('throwing', '<p>No plan yet.</p><p class="muted">Set your exam date and the days you can study, and Elements spreads the lessons out for you.</p><p><a class="pill" href="#plan">Make a plan</a></p>', 'es-in')}
         </section>
       </div>
-      <section class="card ms" aria-labelledby="ms-h">
+      <section class="card qsets" aria-labelledby="ms-h">
         <h2 class="card-h" id="ms-h">Your question sets</h2>
         <ul class="sets">${sets.map((s) => `<li><a href="#plan/sets/${s.id}"><span class="sets-n">${esc(s.name)}</span><span class="sets-c">${s.items.length} question${s.items.length === 1 ? '' : 's'}</span></a>${s.items.length ? `<a class="pill small" href="#plan/sets/${s.id}/go">Practise</a>` : ''}</li>`).join('')}</ul>
         <p class="muted">Save any question with the bookmark beside it. Questions you get wrong go into My mistakes until you get them right.</p>
