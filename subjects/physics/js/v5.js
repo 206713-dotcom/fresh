@@ -274,11 +274,13 @@ const TX = (() => {
     MathJax.startup.promise = (MathJax.startup.promise || Promise.resolve()).then(run, run);
   }
   const later = () => { if (!sched) sched = requestAnimationFrame(flush); };
+  /* a button's maths stays plain text, but the page's fonts have only ¹ ² ³: draw 10⁻¹⁸ as a real superscript, all in one font */
+  const supHTML = (h) => h.replace(/(?<=10)[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]{2,}|[⁰⁴⁵⁶⁷⁸⁹]/g, (m) => '<sup>' + [...m].map((c) => '0123456789−+'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺'.indexOf(c)]).join('') + '</sup>');
   function mathify(el) {
     if (!el || !el.querySelectorAll) return;
     if (!io && 'IntersectionObserver' in window) io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); conv(e.target); } }); later(); }, { rootMargin: '700px 0px' });
     el.querySelectorAll('.mx[data-tex]:not([data-mq])').forEach((sp) => {
-      if (sp.closest(SKIP)) { sp.removeAttribute('data-tex'); return; }
+      if (sp.closest(SKIP)) { sp.removeAttribute('data-tex'); if (sp.closest('button')) sp.innerHTML = supHTML(sp.innerHTML); return; }
       sp.dataset.mq = '1'; if (io) io.observe(sp); else conv(sp);
     });
     if (!io) later();
