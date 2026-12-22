@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="history.css?v=field-contrast">
 <script type="module" src="history-opening.js?v=planner-1"></script>
 <script src="self-mark.js?v=1"></script>
-<script type="module" src="history.js?v=quilio-2"></script>
+<script type="module" src="history.js?v=quiz-2"></script>
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 
 <link rel="stylesheet" href="../fresh-subject-header.css?v=2">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="history-workspace.css?v=gallery-unified">
 <link rel="stylesheet" href="chemistry/fonts.css?v=quilio-2711">
 <link rel="stylesheet" href="history-landing.css?v=continuous-print">
-<link rel="stylesheet" href="history-quilio.css?v=2">
+<link rel="stylesheet" href="history-quilio.css?v=4">
 </head>
 <body class="history-gallery">
 
@@ -303,11 +303,6 @@
 <section class="history-section history-view" id="history-practice" hidden>
   <h2><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><span>Exam practice</span></h2>
   <p>Practise with original questions, then mark your answer against its mark scheme and levels. Everything stays on this device.</p>
-  <nav class="history-section-links" aria-label="Study tools">
-    <a class="gallery-button" href="#history-topics">Topics</a>
-    <a class="gallery-button" href="#history-skills">Historical skills</a>
-    <a class="gallery-button" href="#history-quiz">MCQs</a>
-  </nav>
   <nav class="history-practice-nav" aria-label="Choose a history practice paper">
     <a class="history-action history-action-secondary" href="#history-practice">All papers</a>
     <a class="history-action history-action-secondary" href="#history-paper-1">Paper 1</a>
@@ -318,6 +313,11 @@
   </nav>
   <div id="history-practice-list"></div>
   <p><a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-history-0470/past-papers/">Cambridge past papers and specimen materials</a></p>
+  <nav class="history-section-links" aria-label="Study tools">
+    <a class="gallery-button" href="#history-topics">Topics</a>
+    <a class="gallery-button" href="#history-skills">Historical skills</a>
+    <a class="gallery-button" href="#history-quiz">MCQs</a>
+  </nav>
 </section>
 <section class="history-section history-view" id="history-coursework" aria-labelledby="history-coursework-title" hidden>
   <h2 id="history-coursework-title" tabindex="-1"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-practice"></use></svg><span>Coursework help</span></h2>
@@ -364,9 +364,10 @@
     <div id="history-research-entries"></div>
   </div>
 </section>
-<section class="history-section history-view" id="history-quiz" hidden>
-  <h2><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-quiz"></use></svg><span>Multiple-choice quiz</span></h2>
-  <p>Check your recall and read an explanation for each answer. Missed topics go into Review.</p>
+<section class="history-section history-view" id="history-quiz" aria-labelledby="history-quiz-title" hidden>
+  <nav id="history-quiz-crumbs" class="history-crumbs" aria-label="Where you are" hidden></nav>
+  <h2 id="history-quiz-title"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-quiz"></use></svg><span>Multiple-choice quiz</span></h2>
+  <p id="history-quiz-lede">Choose a topic. Answer one question at a time and see why, then find out which lessons to go back to.</p>
   <div id="history-quiz-list"></div>
 </section>
 <section class="history-section history-view" id="history-review" hidden>

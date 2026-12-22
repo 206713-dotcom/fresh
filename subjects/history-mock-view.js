@@ -69,6 +69,7 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
         action('Start with 25% extra time', () => start(exam, 1.25)),
         action('Start untimed mock', () => start(exam, 0))
       );
+      for (const other of [...actions.children].slice(1)) other.classList.add('is-quiet');
       output.append(actions);
       return;
     }
