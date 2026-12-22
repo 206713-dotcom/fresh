@@ -91,6 +91,10 @@
     rad: [1, DIM(0, 0, 0, 0, 0, 0)], ly: [9.461e15, DIM(1, 0, 0, 0, 0, 0)], AU: [1.496e11, DIM(1, 0, 0, 0, 0, 0)], pc: [3.086e16, DIM(1, 0, 0, 0, 0, 0)], atm: [101325, DIM(-1, 1, -2, 0, 0, 0)], bar: [1e5, DIM(-1, 1, -2, 0, 0, 0)]
   };
   const PRE = [['da', 10], ['Y', 1e24], ['Z', 1e21], ['E', 1e18], ['P', 1e15], ['T', 1e12], ['G', 1e9], ['M', 1e6], ['k', 1e3], ['h', 1e2], ['d', 0.1], ['c', 0.01], ['m', 1e-3], ['µ', 1e-6], ['μ', 1e-6], ['u', 1e-6], ['n', 1e-9], ['p', 1e-12], ['f', 1e-15]];
+  /* units written as words: 5 newtons, 40 ohms, 3 metres per second squared */
+  const UNAME = { metre: 'm', meter: 'm', gram: 'g', gramme: 'g', second: 's', sec: 's', amp: 'A', ampere: 'A', kelvin: 'K', newton: 'N', joule: 'J', watt: 'W', pascal: 'Pa', coulomb: 'C', volt: 'V', ohm: 'Ω', hertz: 'Hz', tesla: 'T', becquerel: 'Bq', sievert: 'Sv', minute: 'min', hour: 'h', hr: 'h', litre: 'L', liter: 'L' };
+  const PNAME = { kilo: 'k', mega: 'M', giga: 'G', centi: 'c', milli: 'm', micro: 'µ', nano: 'n' };
+  const unitWords = (s) => s.replace(/([a-z])\s+squared\b/gi, '$1^2').replace(/([a-z])\s+cubed\b/gi, '$1^3').replace(/\b(kilo|mega|giga|centi|milli|micro|nano)?([a-z]{2,10}?)s?\b/gi, (m, p, w) => { const u = UNAME[w.toLowerCase()]; return u ? (p ? PNAME[p.toLowerCase()] : '') + u : m; });
   /* one symbol, with or without a prefix: km, MeV, µA; or symbols run together: Nm, Ns, kgm */
   function atom(b) {
     if (UN[b]) return UN[b];
@@ -100,7 +104,7 @@
   }
   function atom1(b) { if (UN[b]) return UN[b]; for (const [p, f] of PRE) if (b.length > p.length && b.startsWith(p) && UN[b.slice(p.length)]) { const u = UN[b.slice(p.length)]; return [f * u[0], u[1]]; } return null; }
   function unitOf(str) {
-    const s = norm(str).replace(/\s*\^\s*/g, '^').replace(/\^\(\s*(-?\d+)\s*\)/g, '^$1').replace(/[*]/g, ' ').replace(/\s*\/\s*/g, ' / ').replace(/[()]/g, ' ').trim();
+    const s = unitWords(norm(str)).replace(/\s*\^\s*/g, '^').replace(/\^\(\s*(-?\d+)\s*\)/g, '^$1').replace(/[*]/g, ' ').replace(/\s*\/\s*/g, ' / ').replace(/[()]/g, ' ').trim();
     if (!s) return null;
     let sign = 1, f = 1; const d = DIM(0, 0, 0, 0, 0, 0);
     for (const tk of s.split(/\s+/)) {
