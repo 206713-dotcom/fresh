@@ -9,7 +9,7 @@
   /* minutes of each lesson's Watch: the board lectures run about 17; Further Maths plays short videos (see watch) */
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
   const VX_MEDIA = 'https://junyi-chai.github.io/fresh-media/subjects/elements/audio/vx/';
-  const V = (EL.V = '40');
+  const V = (EL.V = '41');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -248,6 +248,7 @@
           ${chosen ? todayHtml() : `<div class="choose"><p class="choose-t">Start by choosing your courses.</p><p class="choose-s">IGCSE, Add Maths, A Level, Further, or any mix. It is saved in this browser, and you can change it any time.</p><a class="pill" href="#courses">Choose my courses</a></div>`}
           ${chosen && !nx.level ? levelHome() : ''}
           ${last && !(nx && nx.id === last.id) ? `<a class="resume" href="#t/${last.id}"><span class="resume-b"><span class="resume-k">Continue where you left off</span><span class="resume-t">${esc(book(last.b).short)}, lesson ${EL.num(last.id)}: ${esc(last.title)}</span></span>${chev}</a>` : ''}
+          ${shown.some((b) => b.id !== 'ma' && b.id !== 'fm') ? '<p class="hm-notes">Revising? Key notes for <a href="../key-notes/#mathematics">IGCSE Maths</a> and <a href="../key-notes/#additional-mathematics">Additional Maths</a>.</p>' : ''}
           <div class="courses${shown.length < 3 ? ' few' : ''}">${shown.map((b) => { const c = counts(b.id), n = nextFor(b.id).t; return `
             <a class="cc" href="#book/${b.id}">
               <span class="cc-art">${ART[b.id]}</span>
@@ -333,6 +334,7 @@
           ${b === 'ig' ? '<a class="pill glass" href="#frequency">Past paper frequency</a>' : ''}
           ${b === 'ic' ? '<a class="pill glass" href="#frequency/core">Past paper frequency</a>' : ''}
           ${b === 'am' ? '<a class="pill glass" href="#frequency/am">Past-paper frequency</a>' : ''}
+          ${b === 'ig' || b === 'ic' ? '<a class="pill glass" href="../key-notes/#mathematics">Key notes</a>' : b === 'am' ? '<a class="pill glass" href="../key-notes/#additional-mathematics">Key notes</a>' : ''}
         </div>
       </header>
       <div class="cb">

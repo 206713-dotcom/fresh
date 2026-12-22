@@ -487,3 +487,4 @@ body.history-gallery {
 .history-gallery #history-practice-list:not(.history-single-paper) #history-mocks { grid-column: auto; }
 .history-gallery .history-single-paper .history-paper-open { display: none; }
 .history-gallery #history-practice > .history-section-links { margin-top: 1rem; }
+@media (min-width: 861px) and (max-width: 1380px) { .history-gallery .gallery-links { gap: 0; } .history-gallery .gallery-links a { padding-inline: .4rem; } }

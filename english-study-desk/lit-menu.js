@@ -39,6 +39,7 @@ const LitMenu = (() => {
     { id: "practise", name: "Practise", title: "Writing, quizzes and cards", c: "#b7791f", icon: "quiz",
       about: "On every text. Questions you miss are kept until you get them right.", items: [
       ["Exam practice", "Write timed answers to exam-style questions", "#timed", "practice"],
+      ["Key notes", "Every poem, the novel and the play in short points", "../subjects/key-notes/#english-literature", "topics"],
       ["Mistakes to fix", "Every question you got wrong, until you get it right", "#mistakes", "review"],
       ["Flashcards", "Flip, rate and come back when each card is due", "#cards", "quiz"],
       ["MCQs", "Quick recall, one question at a time", "#mcq", "quiz"],

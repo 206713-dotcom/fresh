@@ -41,6 +41,7 @@ function vStart() {
   const quick = `      ${examStrip()}
       <a class="home-daily${dly.done ? ' is-done' : ''}" href="#practise/mcq/daily"><span class="hd-n">10</span><span class="hd-t"><b>${dly.done ? 'Today’s 10 done ✓' : 'Today’s 10'}</b><span>${dly.done ? 'Come back tomorrow to keep your streak, or do another set.' : 'Ten questions picked for you: your mistakes and weakest lessons first.'}</span></span><span class="hd-s"><b>${dly.streak}</b>day streak</span></a>
       ${mis ? `<a class="home-mis" href="#practise/mcq/mistakes">${plural(mis, 'mistake')} to redo ${ARROW}</a>` : ''}
+      <a class="home-mis home-ml" href="#revise/notes">Key notes: every lesson in short ${ARROW}</a>
       <a class="home-mis home-ml" href="#me/profile">Master link: take your progress to another device ${ARROW}</a>
       <nav class="home-quick" aria-label="Quick links">
        <a class="is-main" href="#${next ? esc(next.id) : 'learn'}"><b>${lastL ? 'Continue' : 'Start learning'} ${ARROW}</b><span>${next ? esc(sheetNo(next) + ' · ' + next.title + (nextAt ? ' · ' + nextAt : '')) : 'The syllabus map'}</span></a>

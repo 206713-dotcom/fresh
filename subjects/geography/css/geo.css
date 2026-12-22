@@ -127,11 +127,12 @@
   .gc-head { grid-template-columns: 1fr; gap: 16px; } .gc-lay { grid-template-columns: 1fr; gap: 8px; }
   .gc-side { position: static; order: -1; } .gc-side > a:not(.gc-card), .gc-side .gc-sh:last-of-type { display: none; }
 }
+@media (max-width: 1340px) { .bar .tool[data-tool="mine"] span { display: none; } }   /* room for the search box beside Key notes */
 @media (max-width: 620px) {
   .exam-card { padding: 16px; gap: 8px; }
   .hm-stages { grid-template-columns: minmax(0, 1fr); }
   .voc-item { grid-template-columns: 1fr; gap: 2px; } .voc-item > a { display: none; }
-  .start-top { gap: 4px; padding: 12px 12px; } .start-top .tool { padding: 0 10px; font-size: 13.5px; }
+  .start-top { gap: 4px; padding: 12px 12px; } .start-top .tool { padding: 0 10px; font-size: 13.5px; } .start-top .sky-notes { display: none; }
   .scroll-cue { display: none !important; }
   .bar { column-gap: 8px; } .bar .grow { display: none; } .bar .search { flex-basis: 90px; }
   .gc-dse, .gc-part, .gc-recall, .gc-exam { padding: 14px 15px; }

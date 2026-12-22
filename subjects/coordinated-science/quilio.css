@@ -19,8 +19,8 @@ body.sky.coordsci .q-tabs { display: flex; gap: 2px; padding: 3px; background: c
 body.sky.coordsci .q-tabs .tb-link { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; font: 500 14px/1.2 var(--q-display); color: var(--q-ink-2); white-space: nowrap; text-decoration: none; background: none; border: 0; }
 body.sky.coordsci .q-tabs .tb-link.on, body.sky.coordsci .q-tabs .tb-link:hover { background: #fff; color: var(--q-ink); box-shadow: 0 1px 3px rgba(12, 42, 26, .16); }
 body.sky.coordsci .q-tabs .tb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--s); display: inline-block; }
-/* below 1320 px each name sits under its icon, so the icons never have to be guessed */
-@media (max-width: 1320px) {
+/* below 1440 px each name sits under its icon, so the icons never have to be guessed */
+@media (max-width: 1440px) {
   body.sky.coordsci .q-tool { flex-direction: column; justify-content: center; gap: 4px; height: 44px; padding: 0 9px; border-radius: 12px; }
   body.sky.coordsci .q-tool > span { font-size: 11.5px; }
   body.sky.coordsci .q-tool .tb-badge { position: absolute; top: 0; left: calc(50% + 5px); min-width: 15px; height: 15px; padding: 0 4px; font-size: 10px; line-height: 15px; }
@@ -201,7 +201,7 @@ body.sky.coordsci .q-col li span { font: 400 15px/1.3 var(--q-display); }
 body.sky.coordsci .q-col li i { font: 400 12px/1.3 var(--q-display); font-style: normal; color: var(--q-ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 body.sky.coordsci .q-col-more { justify-self: start; padding: 4px 6px; font: 500 14px/1.3 var(--q-display); color: var(--s); text-decoration: none; }
 body.sky.coordsci .q-col-more:hover { text-decoration: underline; }
-body.sky.coordsci .q-toolrow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; }
+body.sky.coordsci .q-toolrow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; }
 body.sky.coordsci .q-toolrow a { padding: 18px 20px; display: grid; gap: 4px; border-radius: 16px; background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--q-shadow); color: var(--q-ink); text-decoration: none; transition: background .15s, transform .15s; }
 body.sky.coordsci .q-toolrow a:hover { background: #fff; transform: translateY(-2px); }
 body.sky.coordsci .q-toolrow b { font: 500 18px/1.2 var(--q-display); } body.sky.coordsci .q-toolrow span { font: 400 14px/1.4 var(--q-display); color: var(--q-ink-2); }

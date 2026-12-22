@@ -134,7 +134,7 @@ function shell(body) {
   const IC = {
     cards: '<path d="M4 7h11v12H4z"/><path d="M8 4h12v12"/>', terms: '<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
     test: '<circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M10 3h4"/>', sims: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 14h9"/>',
-    prac: '<path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-6h4v6"/>',
+    prac: '<path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-6h4v6"/>', notes: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h5"/>',
   };
   const tool = (h, key, label, on, extra = '') => `<a class="q-tool ${on ? 'is-on' : ''}" href="${h}" title="${label}" ${on ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[key]}</svg><span>${label}</span>${extra}</a>`;
   const bar = `<header class="topbar qbar">
@@ -144,6 +144,7 @@ function shell(body) {
       <nav class="q-tools" aria-label="Revision tools">
         ${tool(href('revise'), 'cards', 'Flashcards', route.page === 'revise', due ? `<i class="tb-badge">${due}</i>` : '')}
         ${tool(href('terms'), 'terms', 'Key terms', route.page === 'terms')}
+        ${tool('../key-notes/#coordinated-science', 'notes', 'Key notes', false)}
         ${tool(href('test'), 'test', 'Tests', route.page === 'test')}
         ${tool(href('tools'), 'sims', 'Simulations', route.page === 'tools')}
         ${tool(href('practicals'), 'prac', 'Practicals', route.page === 'practicals')}
@@ -250,6 +251,7 @@ function home() {
   <nav class="q-toolrow" aria-label="Revision tools">
     <a href="${href('revise')}"><b>Flashcards</b><span>Spaced repetition that brings weak terms back.</span></a>
     <a href="${href('terms')}"><b>Key terms</b><span>${terms} definitions, searchable by topic.</span></a>
+    <a href="../key-notes/#coordinated-science"><b>Key notes</b><span>Every lesson in a few exam-ready points.</span></a>
     <a href="${href('test')}"><b>Tests</b><span>A level test and timed tests you build.</span></a>
     <a href="${href('tools')}"><b>Simulations</b><span>Change one thing and watch what happens.</span></a>
     <a href="${href('practicals')}"><b>Practicals</b><span>Method, variables, safety and exam questions.</span></a>

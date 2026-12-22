@@ -12,7 +12,7 @@
 <title>Xinyu Mandarin | Fresh</title>
 <link rel="stylesheet" href="fonts.css?v=1">
 <link rel="stylesheet" href="app.css?v=3">
-<link rel="stylesheet" href="mandarin.css?v=7">
+<link rel="stylesheet" href="mandarin.css?v=8">
 <script>
 /* The entrance film plays when you open Mandarin from Fresh (#enter), or on the first visit of a session with no address. */
 (function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -69,6 +69,7 @@
       <nav class="stage-pick" id="stagePick" aria-label="Choose where to start"></nav>
       <div class="start-cta">
         <a class="btn" href="#mandarin">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" id="knStart" href="../key-notes/#mandarin">Key notes</a>
       </div>
     </div>
   </div>
@@ -105,6 +106,7 @@
   <a class="tool" href="#videos" data-tool="videos" title="Videos" aria-label="Videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg><span>Videos</span></a>
   <a class="tool" href="#vocabulary" data-tool="vocabulary" title="Vocabulary" aria-label="Vocabulary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>Vocabulary</span></a>
   <a class="tool" href="#flashcards" data-tool="flashcards" title="Flashcards" aria-label="Flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="13" height="13" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v11"/></svg><span>Flashcards</span></a>
+  <a class="tool" id="knLink" href="../key-notes/#mandarin" title="Key notes" aria-label="Key notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4" width="15" height="16" rx="2.5"/><path d="M8 9h.01M11 9h5M8 12.5h.01M11 12.5h5M8 16h.01M11 16h3"/></svg><span>Key notes</span></a>
   <button class="icon-btn snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
 </header>
 
@@ -117,6 +119,6 @@
 <script defer src="js/level-bank.js?v=1"></script>
 <script defer src="js/level.js?v=2"></script>
 <script defer src="js/track.js?v=1"></script>
-<script defer src="js/app.js?v=6"></script>
+<script defer src="js/app.js?v=8"></script>
 </body>
 </html>
