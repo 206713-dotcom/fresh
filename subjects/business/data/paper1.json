@@ -139936,13 +139936,13 @@
  {
   "scenario_id": "P1_U4_SET_193",
   "unit": "Unit 4: Operations Management",
-  "scenario_stem": "Steadham Speakers Ltd is a private limited company in Country X assembling 240,000 Bluetooth speakers a year with 96 workers. Pound-priced components cost £4.1 million, but the currency fell 18% against the pound, pushing them to £4.84 million, about £740,000 more.\n\nIt sells 60% at home and exports 40%, worth £3.3 million, to Country R in pounds. The board weighs moving component sourcing and final assembly to a £2.7 million Country D factory with wages 25% lower against raising Country X prices by 9%.",
+  "scenario_stem": "Steadham Speakers Ltd is a private limited company in Country X assembling 240,000 Bluetooth speakers a year with 96 workers. Dollar-priced components cost £4.1 million, but the currency fell 18% against the dollar, pushing them to £4.84 million, about £740,000 more.\n\nIt sells 60% at home and exports 40%, worth £3.3 million, to Country R in dollars. The board weighs moving component sourcing and final assembly to a £2.7 million Country D factory with wages 25% lower against raising Country X prices by 9%.",
   "questions": [
    {
     "part": "a",
     "mark_value": 2,
     "question_text": "Define the term 'exchange rate'.",
-    "model_answer": "The price of one currency in terms of another, for example how many local units equal one pound [2].",
+    "model_answer": "The price of one currency in terms of another, for example how many local units equal one US dollar [2].",
     "mark_scheme": {
      "knowledge_max_2": [
       "the price of one currency in terms of another",
@@ -139957,7 +139957,7 @@
     "part": "b",
     "mark_value": 4,
     "question_text": "Explain two ways the 18% fall in the Country X currency affects Steadham Speakers.",
-    "model_answer": "Reason 1: Imports become more expensive [k], because pound-priced components rose from £4.1 million to about £4.84 million, an extra £740,000 [app]. Reason 2: Exports become more price-competitive [k], because the 40% of output worth £3.3 million is invoiced in pounds, so pound receipts convert into more local currency [app].",
+    "model_answer": "Reason 1: Imports become more expensive [k], because dollar-priced components rose from £4.1 million to about £4.84 million, an extra £740,000 [app]. Reason 2: Exports become more price-competitive [k], because the 40% of output worth £3.3 million is invoiced in dollars, so dollar receipts convert into more local currency [app].",
     "mark_scheme": {
      "knowledge_max_2": [
       "a fall in the currency makes imports more expensive",
@@ -139965,7 +139965,7 @@
      ],
      "application_max_2": [
       "components rose from £4.1 million to about £4.84 million, an extra £740,000",
-      "40% of output worth £3.3 million is pound-invoiced, so receipts buy more local currency"
+      "40% of output worth £3.3 million is dollar-invoiced, so receipts buy more local currency"
      ]
     },
     "qwen_marking_keys": {
@@ -139974,7 +139974,7 @@
       "£4.84 million",
       "£740,000",
       "£3.3 million",
-      "18% against the pound",
+      "18% against the dollar",
       "Country X"
      ]
     }
@@ -139983,7 +139983,7 @@
     "part": "c",
     "mark_value": 6,
     "question_text": "Explain two reasons why exchange rates influence Steadham's decision to locate production abroad.",
-    "model_answer": "Reason 1: Relocation removes import-cost risk [k], because buying components in Country D's currency avoids another £740,000 of losses if the Country X currency falls again [app], giving stable, predictable costs [an]. Reason 2: Matching costs and revenue in pounds [k], because the £3.3 million export income is pound-priced and Country D wages are 25% lower [app], so a natural hedge protects profit margins whichever way the rate moves [an].",
+    "model_answer": "Reason 1: Relocation removes import-cost risk [k], because buying components in Country D's currency avoids another £740,000 of losses if the Country X currency falls again [app], giving stable, predictable costs [an]. Reason 2: Matching costs and revenue in dollars [k], because the £3.3 million export income is dollar-priced and Country D wages are 25% lower [app], so a natural hedge protects profit margins whichever way the rate moves [an].",
     "mark_scheme": {
      "knowledge_max_2": [
       "locating where inputs are bought removes exposure to import-cost swings",
@@ -139991,11 +139991,11 @@
      ],
      "application_max_2": [
       "the 18% fall added £740,000 to component costs this year",
-      "£3.3 million of exports are pound-priced while Country D wages are 25% lower"
+      "£3.3 million of exports are dollar-priced while Country D wages are 25% lower"
      ],
      "analysis_max_2": [
       "local currency sourcing would stabilise costs and ease planning",
-      "a pound-based cost structure hedges the pound revenue and defends margins"
+      "a dollar-based cost structure hedges the dollar revenue and defends margins"
      ]
     },
     "qwen_marking_keys": {
@@ -140013,7 +140013,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Do you think Steadham Speakers Ltd should move assembly to Country D? Justify your answer.",
-    "model_answer": "Moving to Country D would cut and stabilise costs [k], because components would be bought locally instead of importing at £4.84 million after the 18% fall, and wages there are 25% lower [app], which should recover the £740,000 margin lost to the currency in a few years [an]. However, relocating costs £2.7 million and disrupts skilled production [k], because 96 Country X workers would lose their jobs and new quality routines must be built in Country D [app], risking delayed orders for Country R buyers [an]. Overall, Steadham should move assembly to Country D [eval], because matching its export income with pound costs and 25% lower wages protects both the £3.3 million export business and long-run profitability [eval].",
+    "model_answer": "Moving to Country D would cut and stabilise costs [k], because components would be bought locally instead of importing at £4.84 million after the 18% fall, and wages there are 25% lower [app], which should recover the £740,000 margin lost to the currency in a few years [an]. However, relocating costs £2.7 million and disrupts skilled production [k], because 96 Country X workers would lose their jobs and new quality routines must be built in Country D [app], risking delayed orders for Country R buyers [an]. Overall, Steadham should move assembly to Country D [eval], because matching its export income with dollar costs and 25% lower wages protects both the £3.3 million export business and long-run profitability [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "relocation can cut and stabilise production costs",
@@ -140022,14 +140022,14 @@
      "application_max_2": [
       "£4.84 million component import bill after the 18% fall vs local sourcing",
       "£2.7 million factory cost and 96 Country X workers displaced",
-      "£3.3 million pound-priced export income to Country R"
+      "£3.3 million dollar-priced export income to Country R"
      ],
      "analysis_max_2": [
       "25% lower wages plus local sourcing should recover the £740,000 currency loss within a few years",
       "disruption of quality and delivery could damage orders from Country R buyers"
      ],
      "evaluation_max_2": [
-      "weighs stable pound costs and 25% lower wages against the £2.7 million relocation cost and disruption to 96 workers and Country R orders"
+      "weighs stable dollar costs and 25% lower wages against the £2.7 million relocation cost and disruption to 96 workers and Country R orders"
      ]
     },
     "qwen_marking_keys": {
