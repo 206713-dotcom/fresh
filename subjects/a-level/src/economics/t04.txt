@@ -1,0 +1,274 @@
+# 4 | AS | The macroeconomy
+
+== 4.1 | National income statistics | GDP, GNI and NNI, and the two adjustments between them.
+S: National income statistics measure the value of what an economy produces and earns. GDP counts output inside the borders, GNI adds income from abroad, and NNI takes away the capital that has worn out.
+<<<
+## Three measures
+!def Gross domestic product (GDP) | The total value of all final goods and services produced within a country in a period of time, usually a year.
+!def Gross national income (GNI) | GDP plus net income from abroad: income residents earn overseas minus income paid to foreigners.
+!def Net national income (NNI) | GNI minus depreciation, the value of capital worn out during the year.
+!flow From GDP to NNI | GDP | + net income from abroad | GNI | − depreciation | NNI
+!eg GDP is $500bn. Residents earn $40bn from abroad and $60bn is paid to foreigners. GNI = 500 + 40 − 60 = **$480bn**. If depreciation is $50bn, NNI = **$430bn**.
+GNI is **lower** than GDP when many foreign firms send profits home. It is **higher** when citizens working overseas send income back.
+
+## Three routes to the same number
+National income can be added up as **output**, **income** or **expenditure**. The totals should match, because everything produced is bought by somebody and earns income for somebody. When using output, count only the **value added** at each stage, or flour would be counted again inside bread.
+
+## Two adjustments
+| From | To | Do this |
+| **market prices** | **basic prices** | subtract indirect taxes, add subsidies |
+| **gross** | **net** | subtract depreciation (capital consumption) |
+!def Basic prices | The amount producers actually receive, without indirect taxes but including subsidies.
+Market prices include taxes the firm never keeps, so they overstate what production is worth to producers.
+!eg GDP at market prices is $200bn, indirect taxes are $25bn and subsidies $5bn. GDP at basic prices = 200 − 25 + 5 = **$180bn**.
+>>>
+W: GDP is about where output is made. GNI is about who earns the income.
+W: Transfer payments such as pensions are not in GDP, because nothing is produced in return.
+W: To reach basic prices, subtract taxes and add subsidies. It is easy to do it backwards.
+M: GDP :: total value of **final** goods and services produced **within a country** in a **period of time**
+M: GNI from GDP :: add **net income from abroad**
+M: Gross to net :: subtract **depreciation**
+C: GDP is $300bn, income from abroad $20bn and income paid abroad $35bn. What is GNI? | $355bn | $315bn | *$285bn | $245bn | 300 + 20 − 35 = 285.
+C: What turns market prices into basic prices? | add indirect taxes and subsidies | *subtract indirect taxes and add subsidies | subtract depreciation | add net income from abroad | Producers do not keep the tax but do receive the subsidy.
+C: A country has many foreign-owned factories. How do GNI and GDP compare? | GNI is likely to be higher | *GNI is likely to be lower | they must be equal | GNI cannot be measured | Profits flow out to the owners.
+C: Why is only value added counted? | to include taxes | *to avoid double counting | to allow for inflation | to include imports | Otherwise inputs would be counted at every stage.
+Q: [4] Explain the difference between GDP and NNI.
++ GDP is output produced inside the country :: within|inside
++ in a time period such as a year :: year|period
++ add net income from abroad to reach GNI :: abroad|overseas
++ subtract depreciation or capital consumption :: depreciation|capital consumption|worn out
+A: GDP is the value of final goods and services produced within a country in a year. NNI adds net income from abroad, which gives GNI, and then subtracts depreciation, the value of capital that has worn out.
+
+== 4.2 | Introduction to the circular flow of income | Follow the money round: what leaks out and what is put back in.
+S: Income flows between households and firms in a circle. Savings, taxes and imports leak out; investment, government spending and exports are injected. National income settles when the two are equal.
+<<<
+## The basic circle
+Households supply factors of production and firms pay them **rent, wages, interest and profit**. Households spend that income on goods and services, so it returns to firms. In this simple closed model nothing is lost, and income stays the same for ever.
+!fig circular | The circular flow in an open economy with a government.
+!def Closed economy | An economy that does not trade with other countries.
+!def Open economy | An economy that trades with other countries.
+
+## Injections and leakages
+!def Injection | Spending added to the circular flow that does not come from households: investment, government spending and exports.
+!def Leakage (withdrawal) | Income taken out of the circular flow that is not spent on domestic output: savings, taxes and imports.
+| Sector | Leakage | Injection |
+| **Financial** | savings (S) | investment (I) |
+| **Government** | taxes (T) | government spending (G) |
+| **International** | imports (M) | exports (X) |
+
+## Equilibrium
+!eq I + G + X = S + T + M | national income is in equilibrium when total injections equal total leakages
+| If | then national income |
+| injections **are greater than** leakages | rises, until leakages catch up |
+| injections **are less than** leakages | falls, until leakages have fallen to match |
+Income moves because leakages depend on income: richer households save more, pay more tax and buy more imports.
+!eg Exports rise. Injections now exceed leakages, so firms produce more and pay out more income. Households save, pay tax and import more until leakages equal injections again, at a **higher** income.
+The pairs need not match one by one. A government can spend more than it taxes while the total still balances.
+>>>
+W: Investment means spending on capital goods by firms. Putting money in a bank is saving.
+W: Imports are the leakage and exports the injection, because of where the money goes, not the goods.
+W: Equilibrium needs total injections to equal total leakages, not S = I on its own.
+M: Leakages :: **savings**, **taxes** and **imports**
+M: Injections :: **investment**, **government spending** and **exports**
+M: Equilibrium :: **total injections equal total leakages**, so income has **no tendency to change**
+C: Which is an injection? | household saving | income tax | *spending by foreign tourists | buying imported cars | It is an export of services.
+C: I = 40, G = 60, X = 50, S = 45, T = 55, M = 65. What will happen to national income? | it will rise | *it will fall | it will not change | it cannot be known | Leakages of 165 are more than injections of 150.
+C: What do firms pay households for in the circular flow? | goods and services | *factors of production | taxes | exports | Rent, wages, interest and profit are factor rewards.
+C: The government cuts income tax. What is the first effect? | an injection rises | *a leakage falls | exports rise | investment falls | Tax is a leakage, so more income stays in the flow.
+Q: [4] Explain how national income returns to equilibrium after a rise in investment by firms.
++ investment is an injection :: injection
++ injections are now greater than leakages :: greater than|exceed|more than|larger than
++ output and income rise :: income rise|income to rise|incomes rise|output rise|higher income|income increases
++ leakages rise with income until they equal injections :: save|saving|leakages rise|leakages increase
+A: Investment is an injection, so total injections are now greater than leakages. Firms produce more and pay more to households, so national income rises. As income rises, households save more, pay more tax and buy more imports. This continues until leakages equal injections at a higher level of income.
+
+== 4.3 | Aggregate demand and aggregate supply analysis | The macro diagram you will use in every essay.
+S: Aggregate demand is all planned spending in an economy, and aggregate supply is all planned output. Where they meet sets the price level, real output and employment.
+<<<
+## Aggregate demand
+!def Aggregate demand (AD) | The total spending on an economy's goods and services at a given price level in a given period of time.
+!eq AD = C + I + G + (X − M) | consumption + investment + government spending + net exports
+| Component | Rises when |
+| **Consumption** | incomes and confidence rise, interest rates or income taxes fall, house prices rise |
+| **Investment** | interest rates fall, profits and confidence rise, technology improves |
+| **Government spending** | the government chooses to spend more |
+| **Net exports** | foreign incomes rise, the exchange rate falls, quality improves |
+**Why AD slopes down.** At a lower price level: money and savings buy more; interest rates tend to be lower, so people borrow and spend more; and exports are cheaper compared with foreign goods.
+
+## Aggregate supply
+!def Aggregate supply (AS) | The total output that producers in an economy are willing and able to supply at a given price level in a given period of time.
+**Short-run AS (SRAS)** slopes up. Wages and other input prices are assumed fixed, so a higher price level makes extra output profitable. It shifts with **costs**: wages, raw materials, energy, indirect taxes, the exchange rate.
+**Long-run AS (LRAS)** depends on the **quantity and quality of resources** and on technology. It is drawn in two ways:
+!plot Two views of long-run aggregate supply | real output | price level | vertical LRAS (classical): 8.2,0.4 8.2,9.6 | three-section AS (Keynesian): 0.5,2 4,2 6,3.6 7,6 7.2,9.6
+On the three-section curve, output can rise with no change in prices when there is a lot of spare capacity (flat), with some rise in prices as bottlenecks appear (sloping), and not at all at full capacity (vertical).
+
+## Equilibrium and shifts
+!plot Macroeconomic equilibrium | real output | price level | AD1: 1,8.4 7.4,1 | AD2: 3.4,9 9.6,1.8 | SRAS: 1,1.2 9.4,8.8 | @E1: 4.4,4.4 | @E2: 6.1,5.9
+| Shift | Price level | Real output | Employment |
+| AD increases | rises | rises | rises |
+| AD decreases | falls | falls | falls |
+| SRAS increases | falls | rises | rises |
+| SRAS decreases | rises | falls | falls |
+| LRAS increases | falls | potential output rises | can rise |
+!exam Label the axes **price level** and **real output** (or real GDP). "Price" and "quantity" belong to one market and lose marks.
+>>>
+W: A change in the price level moves along AD. It does not shift it.
+W: AD is not one market's demand added up by hand; its slope has its own three reasons.
+W: When AD rises, the size of the price rise depends on spare capacity.
+M: Define AD :: **total spending** on a country's goods and services at a **given price level** in a **period of time**
+M: Shift of LRAS :: a change in the **quantity or quality of factors** of production, or in **technology**
+M: Shift of SRAS :: a change in the **costs of production** across the economy
+C: What would shift AD to the right? | a fall in the price level | higher income tax | *a rise in business confidence | higher imports | Investment rises.
+C: Oil prices rise sharply for an oil importer. What happens? | AD shifts right | *SRAS shifts left | LRAS shifts right | nothing | Costs rise across the economy.
+C: AD rises when AS is vertical. What is the result? | only output rises | *only the price level rises | both rise | neither changes | There is no spare capacity.
+C: What shifts LRAS to the right? | lower interest rates today | a rise in exports | *better training of workers | a cut in indirect tax alone | It raises the quality of labour.
+Q: [6] Explain how a fall in interest rates could affect the equilibrium of an economy with spare capacity.
++ borrowing is cheaper, so consumption rises :: consumption|consumers & borrow|spend|cheaper
++ investment rises :: investment|invest
++ AD shifts right :: ad & right|increase|rise
++ real output rises :: output
++ employment rises as firms need more workers :: employment|workers|jobs
++ price level rises only a little because of spare capacity :: price level
+A: Lower interest rates make borrowing cheaper and saving less attractive, so consumption rises. Firms also find it cheaper to borrow, so investment rises. Both are parts of AD, which shifts right. Real output rises, and employment rises because firms need more workers. As there is spare capacity, the price level rises only a little.
+
+== 4.4 | Economic growth | What growth is, how to measure it honestly and what it brings.
+S: Economic growth is a rise in real GDP. Take out inflation before you call it growth, and take population into account before you call it better living.
+<<<
+## Meaning and measurement
+!def Economic growth | An increase in the real output (real GDP) of an economy over time.
+!def Nominal GDP | GDP measured at the prices of the current year.
+!def Real GDP | GDP adjusted for inflation, measured at the prices of a base year.
+!eq Real GDP = [[nominal GDP|price index]] × 100 | the price index is 100 in the base year
+!eg Nominal GDP rises from $400bn to $440bn while the price index goes from 100 to 105. Real GDP = 440 ÷ 105 × 100 = $419bn, so real growth is about **4.8%**, not 10%.
+**Real GDP per head** divides by population. If real GDP grows by 2% and population by 3%, the average person has less.
+
+## Causes
+| Demand side (uses spare capacity) | Supply side (raises capacity) |
+| higher consumption or investment | more labour, for example from migration |
+| government spending | more and better capital |
+| growing exports | better education and health |
+| | new technology and natural resources |
+Investment does both: it adds to AD now and to productive capacity later.
+!plot Lasting growth needs both sides | real output | price level | AD1: 0.6,7.6 5.8,1 | AD2: 3.6,8.8 9.4,1.6 | LRAS1: 4.6,0.3 4.6,9.7 | LRAS2: 7.4,0.3 7.4,9.7
+
+## Consequences
+| Benefits | Costs |
+| higher incomes and living standards | inflation, if AD grows faster than capacity |
+| more jobs | pollution and use of resources that cannot be replaced |
+| more tax revenue without raising tax rates | the gains may go mostly to the rich |
+| confidence, which encourages investment | current consumption is given up to make capital goods |
+!exam Evaluate growth by asking what kind: how fast, how it is shared, what it does to the environment and whether it can last.
+>>>
+W: A rise in nominal GDP may be nothing but inflation.
+W: Slower growth is not a fall in output. GDP falls only when the growth rate is negative.
+W: Growth is not the same as development, which includes health, education and freedom.
+M: Define economic growth :: an **increase in real GDP** over time
+M: Nominal and real GDP :: nominal is at **current prices**; real is **adjusted for inflation**
+M: A supply-side cause of growth :: an increase in the **quantity or quality** of factors of production
+C: Nominal GDP rises by 6% and prices by 4%. What is real growth, roughly? | 10% | 6% | *2% | −2% | Take inflation away from nominal growth.
+C: Growth falls from 5% to 2%. What is happening to real GDP? | it is falling | *it is still rising, more slowly | it is constant | it has halved | The growth rate is still positive.
+C: Which causes growth by raising productive capacity? | a rise in consumer confidence | a cut in interest rates for a month | *new technology in factories | a rise in transfer payments | Capacity itself grows.
+C: Real GDP grows 3% and population 4%. What happens to real GDP per head? | it rises | *it falls | it is unchanged | it doubles | Output is shared among more people.
+E: [12] Assess whether economic growth always benefits the people of a country.
++ Define growth and explain higher incomes, jobs and tax revenue
++ Real GDP per head and how incomes are shared: gains may go to a few
++ Costs: inflation, pollution, resource use, longer working hours
++ Type and cause of growth: exports of one mineral against investment in people
++ Judgement: benefits are likely but depend on distribution, on government use of revenue and on sustainability
+A: Growth raises average incomes and creates jobs, and the extra tax revenue can pay for schools and hospitals. But an average hides who gains. If growth comes from one mine owned by a few people, most households may see little change apart from pollution. So growth makes better lives possible; whether they follow depends on how the income is shared and used.
+
+== 4.5 | Unemployment | Who counts as unemployed, why it happens and what it costs.
+S: People are unemployed when they are willing and able to work but have no job. The cause matters most, because each type needs a different cure.
+<<<
+## Meaning and measures
+!def Unemployment | The situation in which people who are willing and able to work cannot find a job.
+!eq Unemployment rate = [[number unemployed|labour force]] × 100 | the labour force is the employed plus the unemployed
+| Measure | How | Problems |
+| **Claimant count** | counts people receiving unemployment benefit | misses people who cannot or do not claim; includes some who work secretly |
+| **Labour force survey** | asks a sample of households using an international definition | costly and slow; samples may contain errors |
+Both miss people who have **given up looking** and people with part-time jobs who want full-time work.
+!eg 38 million people work and 2 million are unemployed. The rate is 2 ÷ 40 × 100 = **5%**, not 2 ÷ 38.
+
+## Types and causes
+| Type | Cause | Example |
+| **Frictional** | time spent moving between jobs | a graduate looking for a first post |
+| **Structural** | an industry declines, and workers' skills or location no longer fit | coal miners after a mine closes |
+| **Cyclical** (demand-deficient) | a fall in aggregate demand | shop staff laid off in a recession |
+| **Seasonal** | demand depends on the time of year | ski instructors in summer |
+| **Technological** | machines or software replace workers | bank clerks replaced by an app |
+
+## Consequences
+| For | Cost |
+| **the unemployed** | lost income, lost skills, poorer health and confidence |
+| **firms** | lower sales; though it is easier to recruit |
+| **the government** | less tax revenue and more spending on benefits |
+| **the economy** | output is lost for ever: the economy is inside its PPC |
+How bad it is depends on **how long** it lasts, how many are affected and whether they are young. A little frictional unemployment is normal, and even helps people find jobs that suit them.
+!exam Match the cure to the cause: more AD for cyclical, retraining for structural, better job information for frictional.
+>>>
+W: Students, retired people and full-time carers are not unemployed. They are outside the labour force.
+W: The unemployment rate divides by the labour force, not by the population.
+W: The unemployment rate can fall because people stop looking, not because they found jobs.
+M: Define unemployment :: people **willing and able to work** who **cannot find a job**
+M: Cyclical unemployment :: caused by a **fall in aggregate demand**
+M: Structural unemployment :: a **mismatch** of **skills or location** after an industry declines
+C: The labour force is 20 million, of whom 1.5 million have no job. What is the unemployment rate? | 1.5% | *7.5% | 8.1% | 13.3% | 1.5 ÷ 20 × 100.
+C: A steelworks closes and its workers lack skills for local office jobs. What type is this? | frictional | seasonal | cyclical | *structural | There is a mismatch of skills.
+C: Which type would a rise in AD reduce most? | frictional | *cyclical | structural | seasonal | It is caused by too little demand.
+C: Why may the claimant count be too low? | it includes students | it is a survey | *some unemployed people cannot claim benefit | it counts people twice | They are missing from the total.
+Q: [4] Explain two costs of high unemployment to a government.
++ less income tax or indirect tax revenue :: tax
++ because people earn and spend less :: earn|spend less|income
++ more spent on benefits :: benefit|welfare
++ opportunity cost or a larger budget deficit :: opportunity cost|deficit|borrow
+A: People without jobs earn and spend less, so the government collects less income tax and sales tax. It also has to pay more in unemployment benefits. The budget deficit grows, and the money has an opportunity cost, such as schools that cannot be built.
+
+== 4.6 | Price stability | Inflation: what it is, how a price index works, where it comes from and who it hurts.
+S: Inflation is a sustained rise in the general price level. It is measured with a weighted basket of goods, and it is caused by too much demand or by rising costs.
+<<<
+## Three words that get confused
+!def Inflation | A sustained increase in the general price level of an economy over time.
+!def Deflation | A sustained fall in the general price level: inflation is negative.
+!def Disinflation | A fall in the rate of inflation: prices are still rising, but more slowly.
+| Year | Inflation | What is happening |
+| 1 | 6% | inflation |
+| 2 | 3% | disinflation: prices rise more slowly |
+| 3 | −1% | deflation: prices fall |
+
+## The consumer price index
+!flow How a CPI is made | choose a basket of goods most households buy | give each a weight by its share of spending | record prices each month | multiply price changes by weights | compare with the base year, 100
+!eg Food has a weight of 40% and its price rises 10%. Everything else, 60%, rises 5%. Inflation = 0.4 × 10 + 0.6 × 5 = **7%**.
+**Difficulties:** no household is exactly average; the basket goes out of date; better quality can look like a price rise; and discounts and online prices are easy to miss.
+!key **Real** values allow for inflation. A pay rise of 4% with inflation of 6% is a real pay **cut** of about 2%.
+
+## Causes
+!plot Demand-pull inflation | real output | price level | AD1: 1,8 6.6,1 | AD2: 3.6,9.4 9.2,2.4 | AS: 1,1.4 9.4,8.2
+**Demand-pull:** AD grows faster than output, from more consumption, government spending or credit. "Too much money chasing too few goods."
+!plot Cost-push inflation | real output | price level | AD: 1,9 9,1 | AS2: 0.6,3.6 6.4,9.2 | AS1: 2.6,1 9.2,7
+**Cost-push:** costs rise across the economy, from wages, energy, raw materials or a weaker currency that makes imports dearer. Output **falls** as prices rise.
+The two can feed each other: prices rise, workers ask for higher pay, costs rise and prices rise again.
+
+## Consequences
+| Losers | Gainers |
+| people on fixed incomes | borrowers, if interest rates do not keep up |
+| savers and lenders, if interest is below inflation | people whose pay rises faster than prices |
+| exporters, whose goods lose competitiveness | governments with large debts |
+Firms also face **menu costs** (changing prices) and uncertainty, which cuts investment. Low, steady inflation does little harm. High or unpredictable inflation does a lot.
+**Deflation** can be worse: people wait for lower prices, spending falls, firms cut jobs and debts become harder to repay. If it comes from better technology it can be harmless.
+>>>
+W: Falling inflation does not mean falling prices.
+W: One price rising is not inflation. The general price level must rise.
+W: Prices rising in demand-pull inflation come with more output. In cost-push they come with less.
+M: Define inflation :: a **sustained** rise in the **general price level**
+M: Why the CPI uses weights :: to reflect the **share of spending** on each good
+M: Cost-push inflation :: **costs of production** rise, so **AS shifts left**
+C: Inflation falls from 8% to 5%. What is this? | deflation | *disinflation | a recession | a fall in prices | Prices are still rising.
+C: Food (weight 30%) rises by 20%, other goods (70%) by 0%. What is the CPI change? | 20% | 10% | *6% | 0.3% | 0.3 × 20 = 6.
+C: What could cause cost-push inflation? | a cut in income tax | a consumer boom | *a rise in the price of oil | lower interest rates | It raises costs for most firms.
+C: Who gains from unexpected inflation? | savers | *people with fixed-rate loans | pensioners on fixed incomes | lenders | They repay money that is worth less.
+Q: [4] Explain why the consumer price index may not measure the rise in the cost of living of every household.
++ the basket is based on an average household :: average|typical
++ households spend different shares on each good :: share|proportion|weight|spend more on|different
++ an example such as the elderly spending more on heating :: elderly|pension|heating|food|rent|poor
++ basket out of date or quality change :: out of date|quality|new products
+A: The index uses weights for an average household, but households spend different shares of their income on each good. Elderly people may spend more on heating, so their costs rise faster when energy prices jump. The basket may also be out of date, or price rises may reflect better quality.

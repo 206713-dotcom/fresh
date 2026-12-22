@@ -8,5 +8,7 @@ window.AL_SUBJECTS = [
   { id: 'physics', name: 'Physics', code: 'AS and A Level', board: '', area: 'Sciences', hue: '#3b3f9c', site: 'Twistor', own: '../physics/index.html#home' },
   { id: 'mathematics', name: 'Mathematics', code: 'A Level', board: '', area: 'Maths and technology', hue: '#1f6fe0', site: 'Elements', own: '../elements/#book/ma' },
   { id: 'further-mathematics', name: 'Further Mathematics', code: 'A Level', board: '', area: 'Maths and technology', hue: '#5a55d6', site: 'Elements', own: '../elements/#book/fm' },
+  { id: 'economics', name: 'Economics', code: '9708', board: 'Cambridge International', area: 'Business', hue: '#17634a', hue2: '#a8741c', site: 'EcBiz Economics', href: '../economics/index.html', years: 'exams 2026 to 2028', figs: true,
+    papers: [['Paper 1', '1 h', 30, 'AS: multiple choice'], ['Paper 2', '2 h', 60, 'AS: one data response, one micro essay and one macro essay'], ['Paper 3', '1 h 15 min', 30, 'A Level: multiple choice'], ['Paper 4', '2 h', 60, 'A Level: one data response and two essays']] },
   { id: 'sociology', name: 'Sociology', code: '9699', board: 'Cambridge International', area: 'Humanities', hue: '#b0492f', site: 'Fresh Sociology', own: '../sociology/index.html#as' },
 ];
