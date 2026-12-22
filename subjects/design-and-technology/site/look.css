@@ -106,8 +106,9 @@ html .job:not(.has-art) > .job-n { width: auto; min-width: 40px; height: 40px; p
 
 /* ---------- home: the drawing sheet grows with the screen, and the cards under it fill their rows ---------- */
 .home { max-width: none; padding-inline: calc(var(--gut) - 8px); }
+@media (min-width: 960px) { .home-grid { gap: clamp(22px, 2.2vw, 60px); } }
 .home-h { font-size: clamp(42px, 5.4vw + 4px, 142px); }
-.home .lede, .home-copy .lede { font-size: calc(var(--fs) * 1.1); margin-block: clamp(16px, 1.3vw, 32px); max-width: 38em; }
+.home .lede, .home-copy .lede { text-wrap: pretty; font-size: calc(var(--fs) * 1.1); margin-block: clamp(16px, 1.3vw, 32px); max-width: 38em; }
 .home-daily { border-radius: var(--r); box-shadow: none; padding: clamp(12px, 1vw, 24px) clamp(14px, 1.2vw, 28px); margin-bottom: clamp(10px, .9vw, 20px); } .home-daily .hd-n { border-radius: 4px; } .home-daily .hd-t b { font-size: var(--h3); } .home-daily .hd-t span { font-size: var(--fs-s); opacity: 1; } .home-daily .hd-s { opacity: 1; }
 .home-ml, .home-mis { font-size: var(--fs-s); }
 .home-quick { gap: 10px; max-width: none; } .home-quick a, .ed-pick button { border-radius: var(--r); padding: clamp(12px, 1vw, 24px) clamp(14px, 1.1vw, 26px); } .home-quick a b { font-size: calc(var(--fs) * .98); } .ed-pick b { font-size: var(--h3); } .ed-pick span { font-size: max(13px, var(--fs-xs)); }

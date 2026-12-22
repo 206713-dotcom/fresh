@@ -9,6 +9,7 @@
 .foot { padding-inline: var(--gut); } .foot p { max-width: 90ch; margin-inline: 0; font-size: var(--fs-xs); }
 
 /* ---------- home ---------- */
+.home-h { font-size: clamp(42px, 4.5vw + 4px, 126px); } @media (min-width: 900px) { .home-h em { display: table; } }
 .home-grid { gap: clamp(26px, 3vw, 80px); padding: clamp(20px, 2.8vw, 70px); }
 .about { gap: clamp(22px, 2.6vw, 64px); } .about p { font-size: var(--fs); } .tunnel { border-radius: var(--r); } .tunnel p { font-size: var(--fs-xs); }
 @media (min-width: 1600px) { .home-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); column-gap: var(--gap); } .home-in > :nth-child(-n + 2) { grid-column: 1 / -1; } .home-in > :nth-child(3) { grid-row: 3; grid-column: 1; } .home-in > :nth-child(4) { grid-row: 4; grid-column: 1; } .home-in > :nth-child(5) { grid-row: 3; grid-column: 2; } .home-in > :nth-child(6) { grid-row: 4; grid-column: 2; } }
