@@ -124,6 +124,7 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 ### Biology
 - Follows the school's GIS Biology Google Site curriculum, by Year 9/10/11 and Term 1/2/3, to Cambridge IGCSE mark-scheme standard.
 - Written answers are marked at once by their mark-scheme points (site/bmark.js, on ../local-marker.js), up to the part's marks. In long answers (4+ marks) a point must be made within a sentence or two, with the word that tells it from its neighbours. A part marked by levels (`levels`, site/sub/FORMAT.md) gets a suggested level as a guide and the student chooses the mark. Run `node subjects/biology/test/marks.mjs` after changing it or the questions.
+- A lesson opens one part at a time (site/parts.js; `#lesson-s5-1/4`; the plain address resumes at the saved place, `bio.place`), each notes section ending with its question in site/sub/asks.json. site/sub/where.json says which subtopic a shared diagram, table, question or film belongs to. Run `node subjects/biology/site/sub/check.mjs` after changing headings, questions or these files.
 - Every syllabus subtopic has a film (site/films2/tNN.json, format in FORMAT.md there, written only from the notes), read by the device's voice until recordings exist. Run `node scripts/check-biology-films2.mjs` after changing them.
 
 ### Mandarin Chinese (Xinyu, subjects/mandarin)

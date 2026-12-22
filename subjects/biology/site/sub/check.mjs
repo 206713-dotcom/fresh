@@ -115,4 +115,34 @@ for (const t of list) {
   else console.log(`${t}: ok · ${subs.length} subtopics · ${words} words of notes · ${(d.questions || []).length} questions, ${marks} marks · ${cards.length} cards`);
   if (warn.length) console.log('  note: ' + warn.join('\n  note: '));
 }
+// asks.json (the question that ends each part of a lesson) and where.json (which subtopics a shared item belongs to)
+if (!args.length) {
+  const errs = [], J = (...f) => JSON.parse(readFileSync(join(site, ...f), 'utf8')), asks = J('sub', 'asks.json'), where = J('sub', 'where.json'), { ART_MAP } = await import(pathToFileURL(join(site, 'art', 'map.js')).href);
+  let n = 0, none = 0; const known = new Set();
+  for (const T of m.topics) {
+    const d = J('sub', T.id + '.json'), x1 = J('extra', T.id + '.json'), x2 = J('extra2', T.id + '.json');
+    const qs = [...m.questions.filter(q => q.topicId === T.id && q.type === 'mcq'), ...(x1.questions || []).filter(q => q.type === 'mcq')], all = [...m.questions.filter(q => q.topicId === T.id), ...(x1.questions || [])];
+    const items = new Map(), add = (kind, key, id) => { const k = kind + ':' + key; known.add(k); if (!items.has(k)) items.set(k, new Set()); d.subtopics.filter(s => s.from.includes(id)).forEach(s => items.get(k).add(s.code)); };
+    for (const l of m.lessons.filter(l => l.topicId === T.id)) {
+      (ART_MAP[l.id] || []).forEach(k => add('art', k, l.id)); if (l.visual) add('vis', l.visual, l.id);
+      ((x2.diagrams || {})[l.id] || []).forEach(g => add('dia', g.key || g.title, l.id)); ((x2.tables || {})[l.id] || []).forEach(g => add('tab', g.title, l.id));
+    }
+    all.forEach(q => add('q', q.id, q.lessonId)); (x2.films || []).forEach(f => add('film', f.title, f.lessonId));
+    for (const [k, codes] of items) if (where[k] && where[k].some(c => c.split('.')[0] === String(T.n)) && !where[k].some(c => codes.has(c))) errs.push(`where.json: "${k}" would be in no lesson (its subtopics: ${[...codes].join(', ')})`);
+    for (const s of d.subtopics) {
+      const heads = s.notes.filter(z => z.startsWith('## ')), names = heads.map(z => z.slice(3).replace(/\s*\[Extended\]\s*$/, '')), A = asks[s.code] || {};
+      if (new Set(names).size !== names.length) errs.push(`${s.code}: two sections with the same heading`);
+      if (!qs.some(q => q.tier !== 'supplement' && s.from.includes(q.lessonId) && (!where['q:' + q.id] || where['q:' + q.id].includes(s.code))) && heads.some(z => !/\[Extended\]\s*$/.test(z))) errs.push(`${s.code}: no Core quick question left`);
+      for (const h of Object.keys(A)) if (!names.includes(h)) errs.push(`asks.json ${s.code}: no section "${h}"`);
+      heads.forEach((z, i) => {
+        const a = A[names[i]], ext = /\[Extended\]\s*$/.test(z); if (!a) { none++; return; } n++;
+        const x = a.startsWith('c:') ? d.cards.find(c => c.sub === s.code && c.front === a.slice(2)) : qs.find(q => q.id === a && s.from.includes(q.lessonId));
+        if (!x) errs.push(`asks.json ${s.code} "${names[i]}": ${a} is not a card or multiple-choice question of this lesson`);
+        else if (x.tier === 'supplement' && !ext) errs.push(`asks.json ${s.code} "${names[i]}": ${a} is Extended, the section is Core`);
+      });
+    }
+  }
+  for (const [k, codes] of Object.entries(where)) { if (!known.has(k)) errs.push(`where.json: nothing is called "${k}"`); if (!codes.length || codes.some(c => !syl.subtopics[c])) errs.push(`where.json: "${k}" has an unknown subtopic`); }
+  if (errs.length) { bad++; console.log(`asks and where: ${errs.length} problem(s)\n  ` + errs.join('\n  ')); } else console.log(`asks and where: ok · ${n} sections end with a question, ${none} without · ${Object.keys(where).length} shared items placed`);
+}
 process.exit(bad ? 1 : 0);
