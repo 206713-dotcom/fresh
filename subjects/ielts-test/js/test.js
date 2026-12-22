@@ -80,7 +80,7 @@
   const TASK1 = { line: 'a line graph', bar: 'a bar chart', pie: 'pie charts', table: 'a table', process: 'a process diagram', maps: 'two maps' };
   // the Task 1 picture, and the less common question types a test has
   const inside = T => { const has = (parts, v) => parts.some(P => P.groups.some(g => g.variant === v && (v !== 'table' || g.rows))), L = T.listening.parts, R = T.reading.passages, all = L.concat(R);
-    const more = [has(L, 'map') && 'map labelling', has(all, 'flow') && 'a flow chart', has(all, 'table') && 'a table to complete', has(R, 'wordlist') && 'a summary with a word list', has(R, 'endings') && 'sentence endings', has(R, 'features') && 'matching people'].filter(Boolean);
+    const more = [has(L, 'map') && 'map labelling', has(all, 'flow') && 'a flow chart', has(all, 'table') && 'a table to complete', has(R, 'wordlist') && 'a summary with a word list', has(R, 'endings') && 'sentence endings', has(R, 'features') && 'matching statements to people'].filter(Boolean);
     return `Writing Task 1: ${TASK1[T.writing.task1.chart.type]}.${more.length ? ` Also ${more.length > 1 ? more.slice(0, -1).join(', ') + ' and ' + more[more.length - 1] : more[0]}.` : ''}`; };
   function vHome() {
     stopAll(); document.title = 'IELTS Test Room | Fresh'; whereEl.textContent = '';

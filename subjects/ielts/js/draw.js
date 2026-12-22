@@ -65,7 +65,7 @@
     const step = (() => { const raw = max / 5, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; })(), top = Math.ceil(max / step) * step;
     const y = v => Tp + (H - Tp - B) * (1 - v / top), n = c.x.length, bw = (W - L - R) / n;
     let g = ''; for (let v = 0; v <= top + 1e-9; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#dfe7e5"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5b6f6d">${+v.toFixed(2)}</text>`;
-    const xl = c.x.map((x, i) => `<text x="${L + bw * (i + 0.5)}" y="${H - B + 18}" text-anchor="middle" font-size="12" fill="#35585a">${esc(x)}</text>`).join('');
+    const xl = c.x.map((x, i) => `<text x="${L + bw * (i + 0.5)}" y="${H - B + 23}" text-anchor="middle" font-size="12" fill="#35585a">${esc(x)}</text>`).join('');
     let marks = '';
     if (c.type === 'bar') { const k = c.series.length, w = Math.min(34, bw * 0.8 / k); c.series.forEach((s, si) => s.data.forEach((v, i) => { const x = L + bw * (i + 0.5) - w * k / 2 + w * si; marks += `<rect x="${x.toFixed(1)}" y="${y(v).toFixed(1)}" width="${(w - 2).toFixed(1)}" height="${(H - B - y(v)).toFixed(1)}" fill="${PAL[si % PAL.length]}"><title>${esc(s.name)}, ${esc(c.x[i])}: ${v}</title></rect>`; })); }
     else c.series.forEach((s, si) => { const pts = s.data.map((v, i) => [L + bw * (i + 0.5), y(v)]); marks += `<polyline points="${pts.map(p => p.map(z => z.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${PAL[si % PAL.length]}" stroke-width="2.5"/>` + pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="${PAL[si % PAL.length]}"><title>${esc(s.name)}, ${esc(c.x[i])}: ${s.data[i]}</title></circle>`).join(''); });

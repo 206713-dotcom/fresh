@@ -7,6 +7,7 @@
 .chart { font-family: var(--display); }
 .chart .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .chart .legend, .chart .legend li { margin: 0; padding: 0; list-style: none; } .chart .legend li::before, .proc li::before { content: none; }
+.chart > svg.plan { max-width: 640px; margin: 0 auto; }
 .chart .plan text, .chart svg text { font-family: var(--display); }
 .maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .maps b { display: block; font-weight: 500; font-size: 14.5px; margin-bottom: 4px; }
 /* a process: numbered cards, read left to right, with an arrow to the next */
@@ -18,7 +19,8 @@
 .proc ul { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; } .proc ul li { margin: 0; padding: 1px 8px; border: 1px solid var(--line); border-radius: 99px; font: 400 13px/1.5 var(--display); }
 @media (max-width: 620px) {
   .chart .proc { grid-template-columns: minmax(0, 1fr); gap: 24px; } .proc > li { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; } .proc > li > * { grid-column: 2; } .proc > li > .proc-top { grid-column: 1; grid-row: 1 / span 3; gap: 10px; }
-  .chart > svg:not(.plan) text { font-size: 16px; }
+  .chart > svg:not(.plan) text { font-size: 23px; }
+  .chart > svg.plan text { font-size: 21px; }
   .proc > li:not(:last-child)::after, .proc > li:not(:last-child):not(:nth-child(3n))::after { content: "↓"; position: absolute; font-size: 17px; color: var(--accent); right: 0; left: 0; top: auto; bottom: -24px; transform: none; text-align: center; line-height: 24px; }
   .maps { grid-template-columns: minmax(0, 1fr); }
 }
