@@ -1168,7 +1168,7 @@
     domainsEl.innerHTML = `<header class="les-head"><div class="les-text"><div class="trail-slot"></div><p class="meta"><span class="tag">Domain ${d.no}</span><span>≈${d.weight}% of the section</span><span>${d.qs} questions on the test</span><span>${correctIn(dqs)} of ${dqs.length} correct</span></p><h2 id="dh-${d.id}">${d.name}</h2><p class="les-sub">${d.blurb}</p></div><div class="les-art">${LOOK.art(d.id)}</div></header>
       <section id="sec-skills" class="n-sec wide"><h3>Skills in this domain</h3>${skillRows(d)}</section>`;
     if (LESSONS[d.id]) domainsEl.appendChild(filmCard(d.id, 'Watch the domain lesson'));
-    if (notes.length) domainsEl.insertAdjacentHTML('beforeend', `<div class="n-grid">${notesHtml(notes)}</div>`);
+    if (notes.length) domainsEl.insertAdjacentHTML('beforeend', `<div class="n-grid notes">${notesHtml(notes)}</div>`);
     domainsEl.insertAdjacentHTML('beforeend', stepper(at(DOMAINS[i - 1]), at(DOMAINS[i + 1])));
     renderToc('In this domain', parts);
   }
@@ -1187,7 +1187,7 @@
     const row = domainsEl.querySelector('.film-row');
     row.appendChild(filmCard(key, 'Watch the lesson'));
     row.insertAdjacentHTML('beforeend', `<div class="keys"><div class="key how"><b>How to approach it</b><p>${s.method}</p></div><div class="key trap"><b>Watch out for</b><p>${s.trap}</p></div></div>`);
-    domainsEl.insertAdjacentHTML('beforeend', `<div class="n-grid">${notesHtml(notes)}</div>`);
+    domainsEl.insertAdjacentHTML('beforeend', `<div class="n-grid notes">${notesHtml(notes)}</div>`);
     const practice = document.createElement('section');
     practice.className = 'practice';
     practice.id = 'skill-practice';
@@ -1265,7 +1265,7 @@
     sheet.appendChild(filmCard(k, 'Watch the lesson'));
     sheet.insertAdjacentHTML('beforeend', `<p class="small-note">The voiceover uses your browser’s built-in speech. Captions are always shown.</p>
       <div class="quick-links">${skillOf(k) ? `<a class="button gold" href="#s-${k}/practice">Practise this skill →</a><a class="button ghost" href="#s-${k}">Skill notes</a>` : domainOf(k) ? `<a class="button gold" href="#d-${k}">Practise this domain →</a>` : '<a class="button gold" href="#mocks">Try a mock →</a>'}<a class="button ghost" href="#videos">All lessons</a></div>
-      <div class="n-grid">${notesHtml(notes)}</div>${stepper(at(LESSON_KEYS[i - 1]), at(LESSON_KEYS[i + 1]))}`);
+      <div class="n-grid notes">${notesHtml(notes)}</div>${stepper(at(LESSON_KEYS[i - 1]), at(LESSON_KEYS[i + 1]))}`);
   }
   // opening and playing happen inside the tap, because phones only allow speech there
   const openLesson = (k, autoplay) => { go('#lesson-' + k); if (autoplay) nowBox.querySelector('.lp').lessonApi.play(); };
