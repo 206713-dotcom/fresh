@@ -182,7 +182,7 @@ function action(text, handler) {
 const lessonCache = {};
 let landed;   // where a link to one lesson put the page: the lessons arrive a moment later and push it down
 function addLessons(id, notes) {
-  const got = lessonCache[id] ??= fetch('history-lessons/' + id + '.json?v=3').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const got = lessonCache[id] ??= fetch('history-lessons/' + id + '.json?v=4').then((r) => (r.ok ? r.json() : null)).catch(() => null);
   got.then((L) => {
     if (!L || !Array.isArray(L.sections) || notes.dataset.topic !== id || notes.querySelector('.history-lesson')) return;
     // open on a wide screen; folded on a phone, where it would be several screens before the first lesson

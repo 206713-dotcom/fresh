@@ -7,7 +7,7 @@
    `done` to tick English Language sessions (planner-links.js), and a first pass earns GIS Points once per lesson. */
 (() => {
   'use strict';
-  const FILES = ['p1a', 'p1b', 'p2a', 'p2b'], V = '2';
+  const FILES = ['p1a', 'p1b', 'p2a', 'p2b'], V = '3';
   const KEY = 'fresh-english-0500:technique';
   const PAPER = {
     1: { name: 'Paper 1 · Reading', blurb: '2 hours · 80 marks · three texts, four questions of 20 marks' },

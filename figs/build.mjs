@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const dir = new URL('.', import.meta.url), require = createRequire(import.meta.url);
-const NOT = ['zoom.js', 'words.js', 'kit.js', 'place.js', 'places.js', 'gallery.js'];
+const NOT = ['zoom.js', 'words.js', 'kit.js', 'place.js', 'places.js'];
 export function read() {
   require('./kit.js');
   const F = globalThis.FreshFig, out = {}, bad = [];
