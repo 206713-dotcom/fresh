@@ -547,3 +547,102 @@ body[data-edition="literature"] #page .lit-mis-empty { max-width: none; }
 body[data-edition="literature"] #page .exam-choice { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; } body[data-edition="literature"] #page .exam-choice > select { box-sizing: border-box; flex: 0 1 18rem; width: auto; min-width: 0; max-width: 100%; }
 /* the film's poster lies over the board, so a tap anywhere on it plays the film */
 #page .lf2 .lf2-poster:not([hidden]) { z-index: 2; }
+
+/* ---------- second look: every other page of the desk ---------- */
+/* a heading that brings its own number shows only the round one */
+#page .lc-sec h2 > .lc-own { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* a technique word sits in its line like any other word; the room for a finger is round it, not in the line */
+body[data-edition="literature"] #page .lit-term { position: relative; min-width: 0; min-height: 0; line-height: inherit; }
+body[data-edition="literature"] #page .lit-term::after { content: ""; position: absolute; inset: -.55rem -.2rem; }
+/* the novel on a phone: the book stands beside the part's title, the words run under both */
+@media (max-width: 620px) {
+  #page .ln-part { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .8rem 1rem; } #page .ln-part > * { grid-column: 1 / -1; margin: 0; }
+  #page .ln-part > .lk-cover { position: relative; left: auto; top: auto; float: none; grid-column: 1; width: 100%; margin: 0; } #page .ln-part > h3 { grid-column: 2; align-self: center; align-items: baseline; }
+  #page .ln-part h3 span { flex-basis: 100%; }
+}
+/* each character's chapters: numbers large enough to read, on two rows where the screen is narrow */
+#page .ln-track a { font-size: 13px; line-height: 26px; }
+@media (max-width: 760px) { #page .ln-track { grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; } }
+#page :is(.lf-chs span, .lf2-time, .vl-side small, .vl-wrap small, .vl-next small, .fcs-tl b), body[data-edition="literature"] #page .fresh-ink-line-numbers span { font-size: 13px; }
+body[data-edition="literature"] #page :is(.practice-columns .example, .model, .poem-words) { font-family: var(--lk-serif); }
+body[data-edition="literature"] #page :is(.example.model, .example) { font-size: 1.08rem; line-height: 1.65; }
+
+/* quizzes: the question over its answers, and buttons that are the site's own */
+body[data-edition="literature"] #page #quiz fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+body[data-edition="literature"] #page #quiz legend { float: left; width: 100%; margin: 0 0 1rem; padding: 0; text-wrap: pretty; } body[data-edition="literature"] #page #quiz legend + * { clear: both; }
+body[data-edition="literature"] #page #quiz .choice { box-sizing: border-box; display: flex; align-items: center; gap: .8rem; margin: 0 0 .7rem; }
+body[data-edition="literature"] #page :is(#quiz .choice, .mcq-choices label) input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--gallery-accent); }
+body[data-edition="literature"] #page .quiz-page-controls { align-items: center; margin: 1.1rem 0 .9rem; }
+body[data-edition="literature"] #page .quiz-page-controls > button { min-height: 44px; padding: .5rem 1.1rem; border: 1px solid var(--gallery-line); border-radius: 99px; background: var(--gallery-card); color: var(--gallery-ink); font: 500 1rem/1.2 var(--lk-type); }
+body[data-edition="literature"] #page .quiz-page-controls > button:hover:not(:disabled) { border-color: var(--gallery-accent); background: var(--gallery-inset); } body[data-edition="literature"] #page .quiz-page-controls > button:disabled { opacity: .5; cursor: default; }
+body[data-edition="literature"] #page .quiz-page-controls > p { margin: 0; font: 400 1rem/1.4 var(--lk-type); }
+body[data-edition="literature"] #page > h2 { margin-block: .6rem 1.1rem; font: 500 clamp(1.6rem, 3vw, 2.2rem)/1.15 var(--lk-type); letter-spacing: -.015em; }
+
+/* writing practice */
+body[data-edition="literature"] #page .timed-workspace > .timed-modes { margin-bottom: .7rem; } body[data-edition="literature"] #page .timed-more { margin: 0 0 1.2rem; } body[data-edition="literature"] #page .timed-more > summary { padding: .5rem 0; font-size: 1.02rem; }
+body[data-edition="literature"] #page .timed-more .timed-modes { margin-top: .5rem; }
+/* pages that jump about: a clear gap before what follows */
+body[data-edition="literature"] #page .set-text-byline { margin: .6rem 0 1.2rem; font-size: 1.05rem; } body[data-edition="literature"] #page .set-text-byline small { font-size: 1rem; }
+body[data-edition="literature"] #page #poem-count { margin: 1.1rem 0 .2rem; font: 400 1rem/1.4 var(--lk-type); }
+body[data-edition="literature"] #page .poem-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr)); } body[data-edition="literature"] #page .poem-cards strong { overflow-wrap: normal; }
+
+@media (min-width: 1100px) {
+  /* pages of short panels: the panels stand side by side, so no line of text ends in an empty half */
+  body:is([data-lit-route="strategies"], [data-lit-route="resources"], [data-lit-route="syllabus"], [data-lit-route="about"], [data-lit-route="writing"], [data-lit-route="progress"])[data-edition="literature"] #page { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.2rem; align-items: stretch; }
+  body:is([data-lit-route="strategies"], [data-lit-route="resources"], [data-lit-route="syllabus"], [data-lit-route="about"], [data-lit-route="writing"], [data-lit-route="progress"])[data-edition="literature"] #page > * { grid-column: 1 / -1; min-width: 0; margin-block: 0; }
+  body:is([data-lit-route="strategies"], [data-lit-route="resources"], [data-lit-route="syllabus"], [data-lit-route="about"], [data-lit-route="writing"])[data-edition="literature"] #page > .panel { grid-column: span 3; }
+  body[data-edition="literature"] #page > .lk-band:nth-child(1) { margin-bottom: 0; } body:is([data-lit-route="strategies"], [data-lit-route="resources"], [data-lit-route="syllabus"], [data-lit-route="about"], [data-lit-route="writing"], [data-lit-route="progress"])[data-edition="literature"] #page > .lk-band + *, body:is([data-lit-route="strategies"], [data-lit-route="resources"], [data-lit-route="syllabus"], [data-lit-route="about"], [data-lit-route="writing"])[data-edition="literature"] #page > .lk-band + * + .panel { margin-top: .9rem; }
+  body[data-edition="literature"][data-lit-route="writing"] #page > .panel:last-child { align-self: start; }
+  body[data-lit-route="progress"] #page > .panel:nth-last-child(-n + 3) { grid-column: span 2; }
+  body[data-edition="literature"]:is([data-lit-route="syllabus"], [data-lit-route="resources"]) #page > .panel:last-child:nth-child(even) { grid-column: 1 / -1; }
+  body[data-lit-route="resources"] #page dl { columns: 2; column-gap: 2.4rem; } #page dl dt { break-after: avoid; } #page dl dd { break-inside: avoid; }
+  /* the writing task and how it is practised, on one row */
+  body[data-edition="literature"] #page .timed-workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.4rem; }
+  body[data-edition="literature"] #page .timed-workspace > * { grid-column: 1 / -1; } body[data-edition="literature"] #page .timed-workspace > label:has(select) { grid-column: auto; } body[data-edition="literature"] #page .timed-workspace > button { justify-self: start; }
+  /* a video's introduction beside it, and the first walkthrough beside its words */
+  body[data-edition="literature"] #page .reference-video-library > .reference-video-card { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: .4rem 2rem; align-content: start; max-width: none; } #page .reference-video-library > .reference-video-card > video { grid-area: 1 / 1 / span 4; }
+  #page .reference-video-library > .reference-video-card > :not(video) { grid-column: 2; } #page .reference-video-library > .reference-video-card { grid-template-rows: auto auto auto 1fr; }
+}
+@media (min-width: 1700px) {
+  .history-gallery[data-edition="literature"] #page .lk-band :is(.page-title, .lc-title) { max-width: 22em; }
+  .lk-band.has-book .lk-band-text { max-width: 64rem; } .lk-band:not(.has-book) .lk-band-text { max-width: min(48rem, 48%); }
+  body[data-edition="literature"][data-lit-route="syllabus"] #page > .panel:nth-child(n):nth-child(n) { grid-column: span 2; margin-top: .9rem; }
+  body[data-lit-route="resources"] #page dl { columns: 3; }
+  body[data-edition="literature"] #page .poem-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  body[data-edition="literature"] #page .poem-summary { max-width: none; columns: 2; column-gap: 3rem; }
+  body[data-edition="literature"] #page .ps-topics { grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); } body[data-edition="literature"] #page .vl-part > p { max-width: none; }
+  body[data-edition="literature"] #page .lit-topics { width: 100%; max-width: none; column-gap: 3rem; } body[data-edition="literature"] #page .lit-topics li { max-width: none; }
+  body[data-edition="literature"] #page #quiz.panel fieldset:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem; } body[data-edition="literature"] #page #quiz.panel fieldset:not([hidden]):has(> .choice:nth-of-type(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } body[data-edition="literature"] #page #quiz fieldset > :is(legend, .feedback) { grid-column: 1 / -1; }
+  /* a lone paragraph or box between a heading and a table or a drawing runs across, not half across */
+  #page .lc-lecture:not(.lc-topicpage) .lc-sec > :is(h2, .lc-tablewrap, figure, .lf, .fresh-fig) + :is(p, .lc-box):is(:last-child, :has(+ :is(.lc-tablewrap, figure, .lf, .fresh-fig))) { column-span: all; }
+  #page .lc-lecture:not(.lc-topicpage) .lc-sec > :is(h2, .lc-tablewrap, figure, .lf, .fresh-fig) + p:is(:last-child, :has(+ :is(.lc-tablewrap, figure, .lf, .fresh-fig))) { max-width: 60em; }
+  #page .lc-lecture:not(.lc-topicpage) .lc-sec > .lc-box { max-width: none; }
+  body[data-edition="literature"] #page .steps.steps { max-width: 70em; }
+  #page .lc-sec:has(> .ln-theme) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* a set text's page: its last two panels share a row; the reference's search clear of its list */
+@media (min-width: 1100px) {
+  body[data-edition="literature"][data-lit-route="texts"] #page > .panel > p { max-width: 70em; }
+  body[data-lit-route="texts"] #page:has(> .page-jumps) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.2rem; } body[data-lit-route="texts"] #page:has(> .page-jumps) > * { grid-column: 1 / -1; min-width: 0; }
+  body[data-lit-route="texts"] #page:has(> .page-jumps) > .panel:nth-last-child(-n + 2):nth-last-child(-n + 2) { grid-column: auto; } body[data-lit-route="texts"] #page:has(> .page-jumps) > :is(.vl-banner, .exam-choice, .page-jumps) { justify-self: stretch; }
+  body[data-edition="literature"] #page .reference-tools { max-width: none; margin-bottom: 1rem; }
+}
+@media (min-width: 1700px) { body[data-edition="literature"] #page .set-text-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } body[data-edition="literature"] #page .set-text-cards:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.history-gallery[data-edition="literature"] #page .lect-nav small { font-size: 1rem; }
+body[data-edition="literature"] #page .mcq-choices label { box-sizing: border-box; display: flex; align-items: center; gap: .8rem; max-width: none; }
+/* the home page: every section on the same two edges; the four steps share their row; cards of one height */
+body[data-edition="literature"] #history-home .lit-start { width: 100%; }
+.history-gallery[data-edition="literature"] #history-home .history-timeline-axis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; box-sizing: border-box; } .history-gallery[data-edition="literature"] #history-home .history-timeline-axis button { padding-inline: .2rem; }
+.history-gallery[data-edition="literature"] #history-home .history-timeline-inner > h3 { margin: 0 0 .9rem; font: 500 1.4rem/1.2 var(--lk-type); }
+.history-gallery[data-edition="literature"] #history-home .history-timeline-event { margin-top: 1rem; padding: 1.1rem 1.2rem 1.2rem; border-radius: .9rem; background: var(--gallery-inset); } .history-gallery[data-edition="literature"] #history-home .history-timeline-event strong { display: block; font: 500 1.25rem/1.3 var(--lk-type); } .history-gallery[data-edition="literature"] #history-home .history-timeline-event p { margin: .35rem 0 0; font: 400 1.1rem/1.5 var(--lk-serif); }
+#history-home .history-dashboard { align-items: stretch; } .history-gallery[data-edition="literature"] #history-home .history-dashboard > section { margin: 0; padding: 1.4rem 1.6rem; } #history-home .history-dashboard > section > p { margin: .4rem 0 .9rem; font-size: 1.05rem; } #history-home .history-dashboard summary { font: 500 1.05rem/1.4 var(--lk-type); }
+@media (max-width: 760px) { .history-gallery[data-edition="literature"] #history-home .fig { padding: 1rem; } .history-gallery[data-edition="literature"] #history-home .history-timeline-inner { padding: 0; } }
+/* a checked quiz: a tick or a cross on the answers, in place of the round button */
+body[data-edition="literature"] #page #quiz .choice { box-shadow: none; }
+body[data-edition="literature"] #page #quiz .choice[data-result="right"][data-result] { border-color: #1f8a4c; background: #dcf3e3; color: #0f3a22; } body[data-edition="literature"] #page #quiz .choice[data-result="wrong"][data-result] { border-color: #c4502c; background: #fbe3d9; color: #5a1f0e; }
+body[data-edition="literature"] #page #quiz .choice[data-result] input { appearance: none; border: 0; border-radius: 50%; background: #1f8a4c center / .85rem no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.500 4.500 4.500L19 7.500'/%3E%3C/svg%3E"); }
+body[data-edition="literature"] #page #quiz .choice[data-result="wrong"] input { background-color: #c4502c; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='m7 7 10 10M17 7 7 17'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"] body[data-edition="literature"] #page #quiz .choice[data-result="right"][data-result] { background: #1f5636; color: #e4fbeb; } :root[data-theme="dark"] body[data-edition="literature"] #page #quiz .choice[data-result="wrong"][data-result] { background: #5d2f20; color: #ffe9df; }
+body[data-edition="literature"] #page #quiz .feedback:not(:empty) { max-width: none; margin: .3rem 0 0; padding: .9rem 1.1rem; border: 0; border-radius: .9rem; background: var(--gallery-inset); }
+body[data-edition="literature"] #page .fcs-tag { font: 600 .95rem/1.3 var(--lk-type); letter-spacing: 0; text-transform: none; } body[data-edition="literature"] #page .fcx-stage button small { font-size: 13px; }
+body[data-edition="literature"] #page .fcx select { height: auto; min-height: 44px; padding-block: .45rem; line-height: 1.4; }
