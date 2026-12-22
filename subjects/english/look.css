@@ -55,7 +55,8 @@ html[data-theme="dark"] { background: var(--bg); }
 .ls [tabindex="-1"]:focus-visible { outline: 0; }
 :root { --ls-w: max(1240px, 94vw); }
 .ls-in { box-sizing: border-box; width: min(100%, var(--ls-w)); margin-inline: auto; padding-inline: clamp(1.1rem, 3.2vw, 2.5rem); }
-.ls .skip { position: absolute; z-index: 60; background: var(--card); color: var(--t); }
+.ls .skip { position: absolute; top: 0; z-index: 60; padding: .5rem; transform: translateY(-110%); background: var(--card); color: var(--t); }
+.ls .skip:focus { transform: none; }
 .ea { display: block; width: 100%; height: 100%; overflow: visible; }
 .ls-pic { position: relative; display: block; overflow: hidden; background: var(--c); }
 .ls-pic .ea { position: absolute; inset: 0; overflow: hidden; }
@@ -265,6 +266,7 @@ html body.ls { padding-bottom: 0; }
 .ls-body :is(.button, button[type="submit"], [data-start], #workshop-new-question, #lab-new-question):hover:not(:disabled) { background: color-mix(in srgb, var(--t) 84%, #000); }
 .ls-body button:disabled, :root[data-theme="dark"] .ls-body .button:disabled { background: none; opacity: 1; color: color-mix(in srgb, var(--muted) 92%, var(--card)); border-color: var(--line); cursor: default; }
 .ls-body :is(select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"])) { min-height: 2.875rem; padding: .5rem .8rem; border: 2px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font-size: max(16px, var(--study-size, 1.02rem)); }
+.ls-body .fresh-ink-line-numbers span { font-size: 13px; }
 .ls-body :is(select, textarea, input):focus { outline: 0; border-color: var(--t); box-shadow: 0 0 0 3px color-mix(in srgb, var(--t) 25%, transparent); }
 .ls-body textarea { background: var(--sheet); font-family: var(--study-font, var(--ls-serif)); line-height: var(--study-spacing, 1.6); }
 .ls-body input[type="radio"], .ls-body input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--t); }
@@ -308,8 +310,8 @@ html body.ls { padding-bottom: 0; }
 .ls :is(#technique-questions, #mcq-choices) label { display: flex; align-items: center; gap: .8rem; min-height: 3.375rem; margin: 0 0 .55rem; padding: .5rem 1rem; box-sizing: border-box; border: 2px solid var(--line); border-radius: 12px; background: var(--card); font-weight: 500; font-size: 1.05rem; line-height: 1.35; cursor: pointer; }
 .ls :is(#technique-questions, #mcq-choices) label:hover { border-color: var(--t); }
 .ls :is(#technique-questions, #mcq-choices) label:has(input:checked) { border-color: var(--t); background: var(--soft); }
-.ls #mcq-choices label[data-result="correct"] { border-color: var(--yes); background: var(--yes-bg); }
-.ls #mcq-choices label[data-result="incorrect"] { border-color: var(--not); background: var(--not-bg); }
+.ls #mcq-choices label[data-result][data-result="correct"] { border-color: var(--yes); background: var(--yes-bg); }
+.ls #mcq-choices label[data-result][data-result="incorrect"] { border-color: var(--not); background: var(--not-bg); }
 .ls :is(.technique-explanation, #mcq-feedback:not(:empty)) { padding: .9rem 1.1rem; border-radius: 12px; background: var(--soft); }
 .ls #mcq-feedback[data-result="correct"] { background: var(--yes-bg); color: var(--yes); }
 .ls #mcq-feedback[data-result="incorrect"] { background: var(--not-bg); color: var(--not); font-weight: 500; }
@@ -564,7 +566,8 @@ html body.ls { padding-bottom: 0; }
   .ls .xt-body > .xt-sec:first-child > .xt-asks { grid-column: 2; grid-row: 3; align-content: start; }
   /* the method runs down two columns */
   .ls .xt-steps { display: block; columns: 2; column-gap: 3rem; }
-  .ls .xt-steps li { break-inside: avoid; }
+  .ls .xt-steps li { break-inside: avoid; padding-top: .3rem; overflow: hidden; }
+  .ls .xt-steps li::before { top: 0; }
   .ls .xt-steps li:last-child { padding-bottom: 1.25rem; }
   /* the text: two columns, as it is printed */
   .ls .xt-text:not(.dk-text) { padding-inline: 2.6rem; columns: 2; column-gap: 3rem; column-rule: 1px solid var(--line); }
@@ -593,13 +596,51 @@ html body.ls { padding-bottom: 0; }
   .ls .dk-look { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto auto 1fr; gap: 0 2.4rem; padding: 1.5rem 1.8rem; }
   .ls .dk-look > * { grid-column: 1; }
   .ls .dk-look > ol { grid-column: 2; grid-row: 1 / -1; margin: 0; align-content: center; }
+  /* checking and marking: side by side */
+  .ls :is(.dk-check, .dk-mark, .dk-model) { max-width: none; }
+  .ls .dk-note { max-width: 46rem; }
+  .ls .dk-scheme { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; align-items: start; }
+  .ls .dk-scheme > * { grid-column: 1 / -1; margin: 0; }
+  .ls .dk-scheme > .dk-crit { grid-column: auto; }
+  .ls .dk-scheme > .dk-crit:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+  .ls .dk-ms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+}
+@container ls-col (min-width: 1000px) {
+  /* a task with no text: the question on the left, the page to write on beside it */
+  .ls .dk-work.no-text { max-width: none; }
+  .ls .no-text .dk-answer:has(> textarea) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); grid-template-rows: repeat(5, auto) 1fr auto auto; gap: 0 2.4rem; }
+  .ls .no-text .dk-answer:has(> textarea) > * { grid-column: 1; align-self: start; }
+  .ls .no-text .dk-answer > textarea { grid-column: 2; grid-row: 1 / span 6; align-self: stretch; min-height: max(24rem, 62vh); }
+  .ls .no-text .dk-answer > .dk-count { grid-column: 2; grid-row: 7; }
+  .ls .no-text .dk-answer > .dk-go { grid-column: 2; grid-row: 8; }
 }
 @container ls-col (min-width: 1200px) {
   .ls .xt-w { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ls .xt-w p { padding: 1.2rem 1.5rem; font-size: 1.13rem; }
   .ls .xt-w small { grid-column: auto; padding: 1.2rem 1.5rem; font-size: 1.02rem; }
 }
+@media (min-width: 1100px) {
+  /* the MCQ bank: the passage stays beside its question */
+  .ls #mcq-bank .ls-body > .panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 clamp(1.6rem, 3vw, 3.4rem); align-items: start; }
+  .ls #mcq-bank .ls-body > .panel > * { grid-column: 1; min-width: 0; }
+  .ls #mcq-bank #mcq-quiz { grid-column: 2; grid-row: 1 / -1; margin: 0; }
+  .ls #mcq-bank .fresh-ink-viewport { max-height: 68vh; }
+}
 @media (min-width: 1700px) {
+  .ls-body { padding-block: 3rem 5rem; }
+  .ls-band .ls-txt > p:not(.ls-k, .ls-row, .xt-chips, .ls-done, .dk-going) { font-size: 1.2rem; }
+  /* pages with one short choice: the choice is made big */
+  .ls .quiz-paths { gap: 1.8rem; }
+  .ls .quiz-paths .panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: 21rem; gap: .5rem 2.4rem; padding-right: 2.2rem; }
+  .ls .quiz-paths:has(~ .quiz-path:not([hidden])) .panel { grid-template-columns: 14rem minmax(0, 1fr); min-height: 9rem; }
+  .ls .quiz-paths strong { font-size: 2.3rem; line-height: 1.12; }
+  .ls .quiz-paths .panel > span:last-child { font-size: 1.15rem; }
+  .ls-body .ls-covers button { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); min-height: 18rem; gap: 0 2.4rem; }
+  .ls-covers button > span:first-child { font-size: 10rem; }
+  .ls-covers b { font-size: 2.2rem; }
+  .ls-covers small { font-size: 1.15rem; }
+  /* the desk runs on under the floating buttons, its last object clear of them */
+  .ea-desk.is-wide { width: 93%; overflow: visible; }
   .ls-shelf { gap: 1.5rem; }
   .ls .xt-lesson { grid-template-columns: minmax(17rem, 19vw) minmax(0, 1fr); gap: 4rem; }
   .ls .xt-rail { padding: 1.3rem 1rem; }
@@ -637,6 +678,15 @@ html body.ls { padding-bottom: 0; }
   .ls .dk-jump { grid-template-columns: minmax(0, 1fr); }
   .ls .dk-jump div + div { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .ls-body > .skills, .ls-waygrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 621px) and (max-width: 1199px) {
+  .ls .quiz-paths .panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: 12rem auto 1fr; align-content: start; padding: 0 1.3rem 1.3rem; }
+  .ls .quiz-paths .ls-pic { grid-row: 1; margin: 0 -1.3rem .5rem; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .ls #paper-mock-app [data-paper-workspace] .workspace { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; }
+  .ls #paper-mock-app .panel { padding: 1rem; }
+  .ls #paper-mock-app .panel details { padding: .6rem; }
 }
 @media (max-width: 899px) {
   .ls-hero > .ls-in { position: static; pointer-events: auto; }
