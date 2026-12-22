@@ -50,6 +50,13 @@ sub, sup { font-size: .68em; line-height: 0; }
 .guide h2 { margin: 0 0 .35rem; font-size: 1.16rem; line-height: 1.22; color: var(--brand); text-wrap: balance; }
 .guide p { margin: 0 0 .5rem; color: var(--muted); }
 .guide .in { padding: .4rem .6rem; border-radius: .5rem; background: var(--lime); color: var(--brand); font-weight: 600; }
+.do { list-style: none; margin: .1rem 0 .55rem; padding: 0; counter-reset: h; }
+.do li { display: flex; gap: .55rem; padding: .3rem .4rem; border-radius: .5rem; color: var(--ink, #26382f); counter-increment: h; }
+.do li i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); color: var(--brand); font: 800 .78rem/22px inherit; font-style: normal; text-align: center; }
+.do li i::before { content: counter(h); font-weight: 800; font-size: .8rem; }
+.do .now { background: var(--lime); } .do .now i { background: var(--brand); color: #fff; }
+.do .ok { color: #6d7b72; } .do .ok i { background: #6f9a2b; color: #fff; } .do .ok i::before { content: '✓'; }
+.do small { display: block; color: var(--muted); }
 .guide .try { margin: .5rem 0 0; color: #a33a24; font-weight: 600; }
 .need, .end { list-style: none; margin: .2rem 0 .3rem; padding: 0; }
 .need li { display: flex; gap: .55rem; padding: .28rem .35rem; border-radius: .5rem; }
@@ -102,6 +109,7 @@ sub, sup { font-size: .68em; line-height: 0; }
 .choice p { margin: 0 .2rem .6rem; font-weight: 800; color: var(--brand); }
 .choice button { display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 46px; margin-top: .35rem; padding: .3rem .8rem; border: 1.5px solid var(--rule); border-radius: .7rem; background: #fff; text-align: left; font-weight: 650; }
 .choice button:hover { background: var(--lime); border-color: #b9cc6b; } .choice button span { flex: 1; } .choice small { color: var(--muted); }
+.choice .rec { background: var(--lime); border-color: #8fb83a; border-width: 2px; } .choice .rec small { color: var(--brand); font-weight: 800; }
 .choice .no { justify-content: center; border-color: transparent; background: none; color: var(--muted); }
 .burette { top: auto; bottom: 146px; translate: -50% 0; }
 .burette header { display: flex; align-items: center; } .burette h2 { flex: 1; margin: 0; font-size: 1rem; color: var(--brand); }

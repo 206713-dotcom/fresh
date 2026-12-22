@@ -67,7 +67,8 @@
     if (amt(v, 'yeast') > 1e-7 && amt(v, 'glucose') > 1e-7) { const e = Math.min(amt(v, 'glucose'), dt * amt(v, 'yeast') * 0.03 * BIO.tempRate(v.T)); if (e > 1e-7) { take('glucose', e); v.gas.CO2 = (v.gas.CO2 || 0) + e * 2; recs.push({ eq: '', why: 'yeast respires: glucose → alcohol + carbon dioxide', ext: e, rate: 'slow', key: 'yeast' }); } }
     return recs;
   };
-  const step0 = C.step; C.step = function (v, dt) { const a = BIO.step(v, dt); const r = step0(v, dt); if (v.T > 78 && conc(v, 'ethanol') > 0 && v.m.ethanol > v.vol * 0.5) v.T = 78; return a.concat(r, instant(v)); };   // ethanol boils at 78 °C
+  C.boils = v => (v.m.ethanol > v.vol * 0.5 ? 78 : 100);      // ethanol boils at 78 °C
+  const step0 = C.step; C.step = function (v, dt) { const a = BIO.step(v, dt); const r = step0(v, dt); v.T = Math.min(v.T, C.boils(v)); return a.concat(r, instant(v)); };
   // DCPIP loses its colour at once
   const instant = v => { const e = Math.min(amt(v, 'DCPIP'), amt(v, 'vitC')); if (e > 1e-8) { v.m.DCPIP -= e; v.m.vitC -= e; ['DCPIP', 'vitC'].forEach(k => { if (v.m[k] < 1e-8) delete v.m[k]; }); return [{ eq: '', why: 'vitamin C is present', ext: e, key: 'dcpip' }]; } return []; };
   ['transfer'].forEach(f => { const g = C[f]; C[f] = function (s, d, k, o) { const r = g(s, d, k, o); return r.concat(instant(d)); }; });
@@ -114,7 +115,7 @@
     else if (a.id && !b.id) see.push(`the liquid turns from ${a.w} to colourless`);
     if (b.oil && !a.oil && b.id !== 'emulsion') see.push('oil floats in a layer on top');
     if (a.food && !b.food && !see.length) see.push((b.cloud ? 'the food breaks up in the water' : 'the solid dissolves'));
-    const dT = b.T - a.T; if (o.temp !== false && Math.abs(dT) >= 6) see.push(`the ${b.id || a.id || b.cloud || has('yeast') ? 'mixture' : 'liquid'} ${dT > 0 ? 'warms' : 'cools'} to ${Math.round(b.T / 5) * 5} °C`);
+    const dT = b.T - a.T; if (o.temp !== false && Math.abs(dT) >= 6) see.push(`the ${b.id || a.id || b.cloud || has('yeast') ? 'mixture' : 'liquid'} ${dT > 0 ? 'warms' : 'cools'} to ${Math.abs(b.T - 78) < 1.5 ? 78 : Math.round(b.T / 5) * 5} °C`);
     if (!see.length) see.push('no visible change');
     return { see: see.join('; '), why, gases: [], formed: [], gone: [] };
   };

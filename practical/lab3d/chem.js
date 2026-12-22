@@ -623,7 +623,7 @@
     if (amt(v, '[Cu(NH3)4]^2+')) ions.add('Cu^2+');
     return [...ions];
   };
-  const FLAME = { 'Li^+': [0xe8102e, 'red', 0.85], 'Na^+': [0xffb300, 'yellow', 0.95], 'K^+': [0xb58cf0, 'lilac', 0.55], 'Ca^2+': [0xff4d14, 'orange-red', 0.9], 'Ba^2+': [0x9be35a, 'light green', 0.8], 'Cu^2+': [0x17c9a0, 'blue-green', 0.85] };
+  const FLAME = { 'Li^+': [0xe8102e, 'red', 0.85], 'Na^+': [0xffd21c, 'yellow', 0.95], 'K^+': [0xcf86ea, 'lilac', 0.7], 'Ca^2+': [0xff4d14, 'orange-red', 0.9], 'Ba^2+': [0x9be35a, 'light green', 0.8], 'Cu^2+': [0x17c9a0, 'blue-green', 0.85] };
   // the flame colour from the ions on a wire loop. Sodium's bright yellow hides the others.
   C.flame = function (ions) {
     const f = ions.filter(i => FLAME[i]);

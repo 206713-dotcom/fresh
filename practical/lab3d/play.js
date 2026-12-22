@@ -51,7 +51,7 @@
       count[d.id] = (count[d.id] || 0) + 1; it.n = `${it.n} ${count[d.id]}`; it.ves = K.VES[d.id]; it.v = C.empty(); it.disp = 0; it.sus = 0; it.dep = {}; it.recent = {}; it.gas0 = {}; it.top = 0; it.awake = 0;
     }
     if (d.kind === 'rack') it.slots = new Array(6).fill(null);
-    if (d.kind === 'loop') { it.ions = ['Na^+']; it.acid = false; it.used = false; }
+    if (d.kind === 'loop') { it.ions = []; it.trace = ['Na^+']; it.acid = false; it.used = false; }
     if (d.kind === 'burette') { it.v = C.empty(); it.reading = null; it.liq = new T.Mesh(new T.CylinderGeometry(0.13, 0.13, 1, 14), new T.MeshStandardMaterial({ transparent: true, opacity: 0.5, roughness: 0.1, depthWrite: false })); it.liq.renderOrder = 4; it.g.add(it.liq); it.liq.visible = false; }
     if (d.kind === 'pipette') { it.v = C.empty(); }
     if (d.kind === 'funnel') { it.v = C.empty(); it.res = new T.Mesh(new T.SphereGeometry(0.5, 18, 8, 0, 7, 0, 1.5), new T.MeshStandardMaterial({ roughness: 0.9 })); it.res.scale.set(1, 0.28, 1); it.res.position.y = 1.5; it.res.visible = false; it.g.add(it.res); }
@@ -193,7 +193,8 @@
     it.parent = null; it.placed = false; if (it.shadow) scene.remove(it.shadow); if (it.g.parent) it.g.parent.remove(it.g); if (it.kind === 'bunsen') { it.mode = 'off'; setFlame(it.flame, 'off'); } unlink(it); kids(it).forEach(unlink); hoses();
   }
   function put(it, p, s) {
-    const ry = Math.round(me.yaw / (Math.PI / 2)) * Math.PI / 2, sw = Math.abs(Math.sin(ry)) > 0.7, a = sw ? it.dz : it.r, b = sw ? it.r : it.dz, taken = items.filter(o => o.placed && !o.parent && o !== it && Math.abs(wpos(o).y - s.y) < 0.6).map(box);
+    // a rack or water bath lies along the bench, so that you see all its tubes from the side
+    const along = s.bench != null && (it.kind === 'rack' || it.kind === 'bath'), ry = along ? (me.x > p.x ? 1 : -1) * Math.PI / 2 : Math.round(me.yaw / (Math.PI / 2)) * Math.PI / 2, sw = Math.abs(Math.sin(ry)) > 0.7, a = sw ? it.dz : it.r, b = sw ? it.r : it.dz, taken = items.filter(o => o.placed && !o.parent && o !== it && Math.abs(wpos(o).y - s.y) < 0.6).map(box);
     W.BENCH.forEach(q => { [-9, 3, 13].forEach(z => taken.push([q.x - 1, 0, z - 0.7, q.x + 1, 0, z + 0.7])); }); W.sinks.forEach(k => taken.push([k.x - k.w / 2, 0, k.z - k.d / 2, k.x + k.w / 2, 0, k.z + k.d / 2]));
     const ok = (x, z) => x - a >= s.x0 - 0.05 && x + a <= s.x1 + 0.05 && z - b >= s.z0 - 0.05 && z + b <= s.z1 + 0.05 && !taken.some(t => x + a > t[0] && x - a < t[3] && z + b > t[2] && z - b < t[5]);
     const px = clamp(p.x, s.x0 + a, Math.max(s.x0 + a, s.x1 - a)), pz = clamp(p.z, s.z0 + b, Math.max(s.z0 + b, s.z1 - b));
@@ -207,7 +208,7 @@
     }
     if (it.kind === 'splint' && it.state === 'lit') { it.state = 'burnt'; splintLook(it); }
     if (put(it, p, s)) {
-      if (it.d.fume && !s.fume) say(`${it.d.fume}. Use it in the fume cupboard, or open only a little.`, 'warn');
+      if (it.d.fume && !s.fume) say(`${it.d.fume}. Open it only for a moment, or use it in the fume cupboard.`, 'warn');
       if (it.kind === 'bunsen') say(it.hose ? 'The burner is joined to the gas tap. Tap it to light it.' : 'There is no gas tap near here. Put the burner on one of the three student benches.', it.hose ? '' : 'warn');
       showHand();
     }
@@ -243,22 +244,26 @@
     if (it.ep) report(it, true); let a = C.snap(it.v); it.sus = 1; const recs = fn() || []; if (o && o.solid) { const w = a.w; a = C.snap(it.v); if (w) a.w = w; } it.awake = 3.2; it.ep = { a, recs: recs.slice(), t: 0, next: 1.1, act: actn, said: new Set(), whys: new Set(), o: o || {} }; L.changed(); W.kick(3000);
   }
   function report(it, end) {
-    const e = it.ep; if (!e) return; const d = C.describe(e.a, C.snap(it.v), e.recs, e.o), ph = d.see.split('; ').filter(p => !e.said.has(p) && p !== 'no visible change');
+    const e = it.ep; if (!e) return; if (heatOf(it)) e.hot = true;
+    // a rise in temperature is only worth a line if the reaction caused it: not a burner, a water bath, or hot liquid poured into an empty vessel
+    const heated = /^(Heat|Warm)/.test(e.act), other = e.hot && !heated || bathOf(it) != null && !/water bath/.test(e.act) || e.a.vol < 0.05 && !Object.keys(e.a.s || {}).some(k => e.a.s[k] > 0);
+    const d = C.describe(e.a, C.snap(it.v), e.recs, other ? Object.assign({}, e.o, { temp: false }) : e.o), ph = d.see.split('; ').map(p => (heated ? p.replace('the mixture gets hot', 'the liquid gets hot') : p)).filter(p => !e.said.has(p) && p !== 'no visible change' && !(heated && p === 'the mixture gets warm'));
     if (e.extra) { e.extra.forEach(x => { if (!e.said.has(x)) ph.push(x); }); }
     const grew = d.see; C.solidsIn(it.v).forEach(k => { if (C.SO[k].metal && / forms on /.test(grew) && !(e.a.s[k] > 0)) it.dep[k] = true; });
     if (ph.length) { ph.forEach(p => e.said.add(p)); const why = it.x ? [] : d.why.filter(w => !e.whys.has(w.eq)); why.forEach(w => e.whys.add(w.eq)); e.noted = note(e.act, ph.join('; '), why, e.noted); if (/efferv/.test(ph.join())) snd('fizz'); }
-    else if (end && !e.noted) note(e.act, e.o.quiet || 'no visible change', it.x ? [] : d.why);
+    else if (end && !e.noted) note(e.act, (typeof e.o.quiet === 'function' ? e.o.quiet() : e.o.quiet) || (heated && it.v.vol > 0.05 ? 'the liquid gets warm' : 'no visible change'), it.x ? [] : d.why);
     if (end) { it.ep = null; L.changed(); }
   }
-  let acc = 0;
+  let acc = 0, was = 0;
   W.ticks.push((dt, now) => {
-    let on = false; acc += dt; const go = acc >= 0.1, st = Math.min(acc, 0.25); if (go) acc = 0;
+    // reactions keep real time, even when the pictures come slowly on an old computer
+    let on = false; const gap = (now - was) / 1000; was = now; acc += gap > 1.5 ? dt : Math.max(dt, gap); const go = acc >= 0.1, st = Math.min(acc, 1); if (go) acc = 0;
     for (const it of items) {
       if (!it.ves) continue; const v = it.v, hot = heatOf(it);
-      const bt = bathOf(it), calm = bt != null ? Math.abs(v.T - bt) < 0.4 : v.T === C.ROOM_T;
+      let bt = bathOf(it); if (bt != null && C.boils) bt = Math.min(bt, C.boils(v)); const calm = bt != null ? Math.abs(v.T - bt) < 0.4 : v.T === C.ROOM_T;
       if (go && (it.awake > 0 || hot || !calm)) {
         const recs = [], ev = [];
-        if (hot) { const h = C.heat(v, st * 1.6, hot > 1); recs.push(...h.recs); ev.push(...h.ev); it.awake = 2; } else if (bt != null) { v.T += (bt - v.T) * (1 - Math.exp(-st / 3.2)); if (v.vol > 0.05 && Math.abs(v.T - bt) > 1.5) it.awake = Math.max(it.awake, 1.5); } else ev.push(...C.cool(v, st * 1.5));
+        if (hot) { const h = C.heat(v, st * (it.id === 'basin' && v.vol > 3 ? 2.4 : 1.6), hot > 1); recs.push(...h.recs); ev.push(...h.ev); it.awake = 2; } else if (bt != null) { v.T += (bt - v.T) * (1 - Math.exp(-st / 3.2)); if (v.vol > 0.05 && Math.abs(v.T - bt) > 1.5) it.awake = Math.max(it.awake, 1.5); } else ev.push(...C.cool(v, st * 1.5));
         recs.push(...C.step(v, st)); if (recs.some(r => r.ext > 2e-5 && r.key !== 'rust')) it.awake = Math.max(it.awake, 1.6); else if (!hot) it.awake -= st;
         if (it.ep) { it.ep.t += st; if (it.ep.recs.length < 400) it.ep.recs.push(...recs); }
         if (ev.length) events(it, ev);
@@ -317,9 +322,9 @@
   function runIn(to, tmp, a, o) {
     if (tmp.x) to.x = true; if (tmp.from) to.added = [...new Set((to.added || []).concat(tmp.from))];
     if (!to.funnel) return change(to, a, o, () => C.transfer(tmp, to.v, 1));
-    const f = to.funnel, sol = C.solidsIn(tmp), names = sol.map(k => C.SO[k].n); sol.forEach(k => { f.v.m[k] = (f.v.m[k] || 0) + tmp.m[k]; delete tmp.m[k]; }); const fl = lookCol(tmp), rl = C.look(f.v); f.res.visible = rl.ppt > 0; f.res.material.color.copy(W.lin(rl.pcol));
+    const f = to.funnel, sol = C.solidsIn(tmp), names = sol.map(k => C.SO[k].n), had = C.solidsIn(f.v).length > 0; sol.forEach(k => { f.v.m[k] = (f.v.m[k] || 0) + tmp.m[k]; delete tmp.m[k]; }); const fl = lookCol(tmp), rl = C.look(f.v); f.res.visible = rl.ppt > 0; f.res.material.color.copy(W.lin(rl.pcol));
     if (to.ep) report(to, true); C.transfer(tmp, to.v, 1); to.awake = 2; to.sus = 1; f.filtered = true;
-    note(a.replace(/^Poured|^Added/, 'Filtered'), sol.length ? `the ${rl.pw || 'solid'} solid stays in the filter paper (the residue: ${names.join(', ')}); a ${fl.w} liquid runs through (the filtrate)` : `the ${fl.w} liquid runs through the filter paper; no solid is left behind`, []);
+    note(!sol.length && had ? a.replace(/^Added (.*) to .*$/, 'Washed the residue with $1').replace(/^Poured (.*) into .*$/, 'Poured $1 through the residue') : a.replace(/^Added (.*) to /, 'Filtered $1 into ').replace(/^Poured/, 'Filtered'), sol.length ? `the ${rl.pw || 'solid'} solid stays in the filter paper (the residue: ${names.join(', ')}); a ${fl.w} liquid runs through (the filtrate)` : `the ${fl.w} liquid runs through the filter paper; ${had ? `the ${rl.pw || ''} solid stays in it`.replace('  ', ' ') : 'no solid is left behind'}`, []);
   }
   function addSol(h, to, vol) {
     const d = h.d; if (room(to) < vol - 0.01) vol = room(to); if (vol < 0.2) return toast(`${to.n} is full.`);
@@ -334,7 +339,7 @@
     const m = u.match(/^(piece|spatula) of (.*)$/); return m ? `${n} ${m[1]}${s} of ${m[2] === 'copper' ? 'copper' : nm}` : `${n} ${u}${s}`;
   }
   function addJar(h, to, mmol, words) {
-    const d = h.d; return pour(h, mouth(to), flowEnd(to), { col: d.col, a: 1 }, 'grains', () => change(to, `Added ${words} to ${to.n}`, { solid: true, quiet: to.v.vol > 0.05 ? null : `${C.SO[d.k].w ? 'a ' + C.SO[d.k].w + ' solid' : 'the ' + C.SO[d.k].n}` }, () => { C.put(to.v, { [d.k]: mmol }); to.added = [...new Set((to.added || []).concat(d.n))]; return []; }));
+    const d = h.d; return pour(h, mouth(to), flowEnd(to), { col: d.col, a: 1 }, 'grains', () => change(to, `Added ${words} to ${to.n}`, { solid: true, quiet: to.v.vol > 0.05 ? () => (C.SO[d.k].w && !C.SO[d.k].suspend && !C.SO[d.k].food && to.v.m[d.k] > 0.01 ? `the ${C.SO[d.k].w} solid does not dissolve` : '') : `${C.SO[d.k].w ? 'a ' + C.SO[d.k].w + ' solid' : 'the ' + C.SO[d.k].n}` }, () => { C.put(to.v, { [d.k]: mmol }); to.added = [...new Set((to.added || []).concat(d.n))]; return []; }));
   }
   function pourVes(h, to, frac) {
     if (h.v.vol * frac > room(to)) frac = room(to) / h.v.vol; const l = lookCol(h.v), v0 = wasPpt(to.v), few = h.v.vol * frac < 1 && h.v.vol > 0.05;
@@ -379,18 +384,34 @@
     const acid = (v.m['H^+'] || 0) > 0.5 && (v.m['Cl^-'] || 0) > 0.5, p = wpos(to, jar ? 1.25 : to.ves ? Math.max(0.2, (to.top || 0.2) - 0.08) : 1.6); if (to.ves && v.vol < 0.02 && !C.solidsIn(v).length) return toast('There is nothing in it to dip the loop in.');
     const m = mouth(to); await toolTo(h, m.clone().add(V(0, 0.8, 0)), 380, V(0, -1, 0)); await toolTo(h, p, 260, V(0, -1, 0)); await wait(180); await toolTo(h, m.clone().add(V(0, 0.8, 0)), 240, V(0, -1, 0));
     const ions = jar ? C.flameIons({ m: { [d.k]: 1 } }) : C.flameIons(v).filter(k => C.conc(v, k) > 0.004 || C.solidsIn(v).length);
-    if (acid && !ions.length) { h.acid = true; if (h.cleanAsk) { h.sample = null; h.cleanAsk = false; } note(`Dipped the wire loop in ${to.n.toLowerCase()}`, 'the loop is wet with acid', [{ eq: '', w: 'the acid turns any dirt on the wire into chlorides, which burn off easily in the flame' }]); }
-    else { const dirty = h.ions.length > 0; h.ions = [...new Set(h.ions.concat(ions))]; h.sample = to.n; note(`Dipped the ${h.acid ? 'damp ' : ''}wire loop in ${to.n.toLowerCase()}`, jar ? 'a little of the solid sticks to the loop' : 'a drop of the liquid stays on the loop', dirty ? [{ eq: '', w: 'careful: the loop was not clean, so the last sample is still on it' }] : []); }
+    // h.ions: the salt on the loop now. h.trace: what is left on the wire from before (a new wire has traces of sodium)
+    if (acid && !ions.length) { h.trace = [...new Set(h.trace.concat(h.ions))]; h.ions = []; h.acid = true; h.sample = null; h.cleanAsk = false; h.clean = false; note(`Dipped the wire loop in ${to.n.toLowerCase()}`, 'the loop is wet with acid', [{ eq: '', w: 'the acid turns any dirt on the wire into chlorides, which burn off easily in the flame' }]); }
+    else {
+      const dirty = h.trace.length > 0 || h.ions.length > 0; h.trace = [...new Set(h.trace.concat(h.ions))]; h.ions = ions; h.sample = to.n; h.cleanAsk = false; h.clean = false;
+      note(`Dipped the ${h.acid ? 'damp ' : ''}wire loop in ${to.n.toLowerCase()}`, jar ? 'a little of the solid sticks to the loop' : 'a drop of the liquid stays on the loop', dirty ? [{ eq: '', w: 'the loop was not cleaned first: use acid, then the flame, before every new salt' }] : []);
+    }
   }
   async function flameTest(h, b) {
     if (!lit(b)) return toast('Light the Bunsen burner first.'); const p = wpos(b, 4.05); await toolTo(h, p.clone().add(rgt().multiplyScalar(1.2)).add(V(0, 0.5, 0)), 420); await toolTo(h, p, 300);
-    const f = C.flame(h.ions), F = b.flame, clean = !h.sample; L.flameSeen = null;
+    const F = b.flame, old = C.flame(h.trace), fresh = !!h.sample && !h.cleanAsk, f = fresh ? C.flame(h.ions) : null; L.flameSeen = null;
+    const glow = async (c, hold, out) => { F.col.copy(W.lin(c.col)); await tween(300, k => { F.tint = k * c.op; }); await wait(hold); await tween(out, k => { F.tint = (1 - k) * c.op; }); };
     if (b.mode === 'yellow') { note('Held the loop in the yellow flame', 'the flame stays yellow, so no colour can be seen', [{ eq: '', w: 'open the air hole to get the blue flame first: the yellow flame hides the colours' }]); await wait(1200); return; }
-    if (!f) { note(`Held the ${h.ions.length ? '' : 'clean '}loop in the blue flame`, 'no colour is added to the flame', [{ eq: '', w: h.ions.length ? 'this metal ion gives no flame colour' : 'the loop is clean and ready for a sample' }]); await wait(900); if (h.acid) h.acid = false; h.used = true; h.clean = !h.ions.length; return; }
-    F.col.copy(W.lin(f.col)); await tween(300, k => { F.tint = k * f.op; });
-    if (clean) { await wait(500); await tween(700, k => { F.tint = (1 - k) * f.op; }); if (h.acid) { h.ions = []; h.acid = false; h.clean = true; note('Held the loop in the blue flame to clean it', `a flash of ${f.w}, then no colour: the loop is clean`, [{ eq: '', w: h.used ? 'the last sample has burned off' : 'the yellow came from traces of sodium' }]); h.used = true; } else note('Held the loop in the blue flame', 'a yellow colour that does not go away', [{ eq: '', w: 'the wire is dirty: dip it in concentrated hydrochloric acid, then heat it again' }]); return; }
-    L.flameSeen = f; note(`Held the loop with ${h.sample.toLowerCase()} in the blue flame`, `${/^[aeiou]/.test(f.w) ? 'an' : 'a'} ${f.w} flame`, [{ eq: '', w: f.masked ? `bright yellow from Na⁺ hides the other colours: the loop was not clean` : `${f.w} shows ${f.ion.replace('^2+', '²⁺').replace('^+', '⁺')}` }]);
-    await wait(2600); await tween(900, k => { F.tint = (1 - k) * f.op; }); h.clean = false; if (h.acid) h.acid = false; h.sample = 'the old sample'; h.cleanAsk = true;
+    if (!fresh) {      // nothing new on the loop: this is cleaning it
+      if (!old) { note('Held the clean loop in the blue flame', 'no colour is added to the flame', [{ eq: '', w: 'the loop is clean and ready for a sample' }]); await wait(900); h.acid = false; h.clean = true; h.sample = null; h.cleanAsk = false; return; }
+      if (h.acid) { await glow(old, 500, 700); h.trace = []; h.acid = false; h.clean = true; h.sample = null; h.cleanAsk = false; note('Held the loop in the blue flame to clean it', `a flash of ${old.w}, then no colour: the loop is clean`, [{ eq: '', w: h.used ? 'the last sample has burned off' : 'the yellow came from traces of sodium on the wire' }]); h.used = true; return; }
+      await glow(Object.assign({}, old, { op: old.op * 0.6 }), 900, 700); note('Held the loop in the blue flame', `a little ${old.w} that does not go away`, [{ eq: '', w: 'the wire is dirty: dip it in concentrated hydrochloric acid, then heat it again' }]); return;
+    }
+    // the sample gives its own colour. Anything left from before is only a quick flash first
+    const mixed = !!old && (!f || old.ion !== f.ion), tip = mixed ? [{ eq: '', w: `the first flash of ${old.w} was not from this sample: clean the loop with acid before each test` }] : [];
+    if (mixed) await glow(Object.assign({}, old, { op: old.op * 0.5 }), 60, 260);
+    const what = h.sample.toLowerCase(); h.used = true; h.acid = false; h.trace = [...new Set(h.trace.concat(h.ions))].filter(i => C.flame([i])); if (f && !f.masked) h.trace = [f.ion];
+    if (!f) { note(`Held the loop with ${what} in the blue flame`, 'no colour is added to the flame', [{ eq: '', w: 'this substance has no metal ion that colours a flame' }].concat(tip)); await wait(900); }
+    else {
+      L.flameSeen = f; F.col.copy(W.lin(f.col)); await tween(300, k => { F.tint = k * f.op; });
+      note(`Held the loop with ${what} in the blue flame`, `${/^[aeiou]/.test(f.w) ? 'an' : 'a'} ${f.w} flame`, [{ eq: '', w: f.masked ? 'this sample has Na⁺ in it: its bright yellow hides the other colours' : `${f.w} shows ${f.ion.replace('^2+', '²⁺').replace('^+', '⁺')}` }].concat(tip));
+      await wait(2600); await tween(900, k => { F.tint = (1 - k) * f.op; });
+    }
+    h.ions = []; h.clean = false; h.sample = 'the old sample'; h.cleanAsk = true;
   }
 
   function setBunsen(b, m) {
@@ -429,6 +450,8 @@
     if (hk === 'jar' && tk === 'bunsen' && !C.SO[h.d.k].metal) o.push({ t: 'Put the solid in a boiling tube to heat it', fn: closeMenu });
     if (hk === 'ves' && tv && h.v.vol > 0.05 && room(t) < 0.02) o.push({ t: `${t.n} is full`, fn: closeMenu });
     else if (hk === 'ves' && tv && (h.v.vol > 0.01 || C.solidsIn(h.v).length)) { o.push(op(t.funnel ? 'Filter it all' : 'Pour it all in', () => pourVes(h, t, 1))); if (h.v.vol > 0.5) { o.push(op('Pour in half', () => pourVes(h, t, 0.5))); o.push(op('Add a few drops', () => pourVes(h, t, Math.min(1, 0.25 / h.v.vol)))); } }
+    // pointing at a rack that is nearly full, you hit one of its tubes: the tube in your hand goes in the rack all the same
+    if ((h.id === 'tube' || h.id === 'btube') && t.parent && t.parent.kind === 'rack' && t.parent.slots.includes(null)) o.push(op('Stand it in the rack', async () => inRack(h, t.parent)));
     if (hk === 'ves' && tk === 'rack') o.push(h.id === 'tube' || h.id === 'btube' ? op('Stand it in the rack', async () => inRack(h, t)) : { t: 'Only test tubes fit in the rack', fn: closeMenu });
     if (hk === 'ves' && tk === 'tripod') o.push(t.on ? { t: 'Something is already on the gauze', fn: closeMenu } : h.id === 'tube' || h.id === 'btube' || h.id === 'cyl' ? { t: h.id === 'cyl' ? 'Never heat a measuring cylinder' : 'Hold a tube in the flame instead', fn: closeMenu } : op('Stand it on the gauze', async () => { settle(h, t, 0, 4.37, 0, 0); t.on = h; snd('clink'); if (lit(under(t))) heatEp(h, `Heated ${h.n}`); }));
     const over = tk === 'bunsen' && items.find(q => q.kind === 'tripod' && q.placed && under(q) === t);
@@ -464,7 +487,7 @@
     const dl = items.find(x => x.link && (x.link.from === t || x.link.to === t)); if (dl) o.push({ t: 'Take the delivery tube off', fn: () => { closeMenu(); if (!tray.includes(null)) return toast('Your tray is full. Put something down first.'); unlink(dl); const i = tray.indexOf(null); if (!tray.includes(dl) && i >= 0) { tray[i] = dl; dl.placed = false; } showHand(); } });
     if (t.ves) kids(t).filter(k => k.kind === 'spud' || k.kind === 'leaf').forEach(k => take(k, `Take the ${k.kind === 'spud' ? 'potato' : 'leaf'} out${k.kind === 'spud' ? ' and blot it dry' : ''}`));
     take(t, t.kind === 'rack' ? (t.slots.some(Boolean) ? 'Take the rack and its tubes' : 'Take the rack') : t.d.type === 'chem' ? 'Take it' : null);
-    if (t.ves && (t.v.vol > 0 || C.solidsIn(t.v).length)) o.push(op('Shake it gently', async () => { const g = t.g, x = g.position.x; t.sus = 1; t.awake = Math.max(t.awake, 1.5); await tween(700, (e, k) => { g.position.x = x + Math.sin(k * 30) * 0.09 * (1 - k); }); g.position.x = x; }));
+    if (t.ves && (t.v.vol > 0 || C.solidsIn(t.v).length)) o.push(op('Shake it gently', async () => { if (t.ep) report(t, true); const g = t.g, x = g.position.x; t.sus = 1; t.awake = Math.max(t.awake, 1.5); await tween(700, (e, k) => { g.position.x = x + Math.sin(k * 30) * 0.09 * (1 - k); }); g.position.x = x; note(`Shook ${t.n} gently`, 'the contents mix', []); }));
     return o;
   }
 
@@ -550,17 +573,24 @@
   function showAim() {
     const i = describeAim(aim); ring.visible = !!(aim && (aim.type === 'live' || aim.type === 'shelf' || (aim.type === 'surf' && held())));
     if (ring.visible) { const d = aim.type === 'live' ? aim.it : aim.d || held(), r = Math.max(0.5, d.r) * 1.18; ring.scale.set(r, r, 1); ring.position.copy(aim.p).add(V(0, 0.05, 0)); }
-    if (!i) { tag.hidden = true; return; } const html = `<b>${esc(i.t)}</b>${i.f ? ` <i>${fm(i.f)}</i>` : ''}${i.s ? `<span>${esc(i.s)}</span>` : ''}${i.a ? `<em>${W.coarse ? '' : '<kbd>Click</kbd> '}${esc(i.a)}</em>` : ''}`; if (tag._h !== html) { tag.innerHTML = html; tag._h = html; } tag.hidden = false;
+    if (!i) { tag.hidden = true; return; } const html = `<b>${esc(i.t)}</b>${i.f ? ` <i>${fm(i.f)}</i>` : ''}${i.s ? `<span>${esc(i.s)}</span>` : ''}${i.a ? `<em>${W.coarse ? '' : '<kbd>Click</kbd> '}${esc(proper(i.a))}</em>` : ''}`; if (tag._h !== html) { tag.innerHTML = html; tag._h = html; } tag.hidden = false;
     const w = stage.clientWidth, hh = stage.clientHeight, x = locked ? w / 2 : (mx + 1) / 2 * w, y = locked ? hh / 2 : (1 - my) / 2 * hh; tag.style.transform = `translate(${Math.round(Math.min(w - tag.offsetWidth - 8, x + 20))}px, ${Math.round(Math.min(hh - tag.offsetHeight - 130, y + 16))}px)`;
   }
 
   /* ---------------- using what you point at ---------------- */
   let pending = null;
-  // stand square in front of a thing, on the side nearest to you
+  // is something else on the bench in the way, seen from (a, c)?
+  function hidden(a, c, p) {
+    ro.set(a, camera.position.y, c); rd.set(p.x, p.y + 0.8, p.z).sub(ro); const d = rd.length(); rd.normalize();
+    return items.some(i => { if (!i.placed || i.parent || i.kind === 'delivery') return false; const q = wpos(i); if (Math.hypot(q.x - p.x, q.z - p.z) < 0.1) return false; const b = box(i); if (p.x > b[0] && p.x < b[3] && p.z > b[2] && p.z < b[5]) return false; const t = hitBox(b, 0); return t > 0 && t < d - 0.5; });
+  }
+  // stand square in front of a thing, on the side nearest to you with a clear view
   function goto(p) {
     // things on a wall shelf are reached from the front, never from the end of the shelf
     const R = W.ROOM, sides = p.z > R.z1 - 7 ? [[0, -1]] : p.z < R.z0 + 7 ? [[0, 1]] : p.x < R.x0 + 7 ? [[1, 0]] : p.x > R.x1 - 7 ? [[-1, 0]] : [[1, 0], [-1, 0], [0, 1], [0, -1]];
-    let b = null, d = 1e9; sides.forEach(([x, z]) => { for (let r = 9.2; r < 13; r += 0.6) { const a = p.x + x * r, c = p.z + z * r; if (!W.free(a, c)) continue; const q = Math.hypot(a - me.x, c - me.z) + r; if (q < d) { d = q; b = [a, c]; } break; } });
+    // tubes stand in a row: come to the front or the back of the row, never to its end, where one tube hides the others
+    const row = items.find(i => i.placed && i.parent && (i.parent.kind === 'rack' || i.parent.kind === 'bath') && wpos(i).distanceTo(p) < 0.1), a0 = row && row.parent.g.rotation.y;
+    let b = null, d = 1e9; (row ? [[Math.sin(a0), Math.cos(a0)], [-Math.sin(a0), -Math.cos(a0)]].concat(sides.map(q => q.concat(30))) : sides).forEach(([x, z, far]) => { for (let r = 9.2; r < 13; r += 0.6) { const a = p.x + x * r, c = p.z + z * r; if (!W.free(a, c)) continue; const q = Math.hypot(a - me.x, c - me.z) + r + (far || 0) + (hidden(a, c, p) ? 20 : 0); if (q < d) { d = q; b = [a, c]; } break; } });
     if (b) W.walkTo(b[0], b[1], 0.6, p); else W.walkTo(p.x, p.z, 9, p);
   }
   const near = a => a.dist <= REACH - 1.5;
@@ -574,16 +604,16 @@
     const t = target = a.it; if (!items.includes(t)) return;
     if (linking) { const o = linking; if (t.ves && t !== o.link.from) { link(o, o.link.from, t); linking = null; say(`Gas from ${o.link.from.n} will now bubble into ${t.n}.`); snd('clink'); L.changed(); } else if (t === o.link.from) { unlink(o); const i = tray.indexOf(null); if (i >= 0) { tray[i] = o; o.placed = false; } else drop(o); linking = null; showHand(); say('The delivery tube is off again.'); } else toast(`Choose the vessel the gas should go into, or ${o.link.from.n} again to take the tube off.`); return; }
     let o = h ? options(h, t) : []; if (o.length) { if (!o.some(x => x.t.startsWith('Take')) && o.length > 1) o = o.concat(bare(t).slice(0, 1).filter(x => /^Take/.test(x.t))); } else o = bare(t);
-    if (o.length === 1 && !(o[0].fn === closeMenu)) return o[0].fn(); if (o.length === 1) return toast(o[0].t + '.'); menu(h && options(h, t).length ? `${h.n} → ${t.n}` : t.n, o);
+    if (o.length === 1 && !(o[0].fn === closeMenu)) return o[0].fn(); if (o.length === 1) return toast(o[0].t + '.'); menu(h && options(h, t).length ? `${h.n} → ${t.n}` : t.n, o, L.choice && L.choice(h, t, o));
   }
   L.use = use; L.aimAt = aimAt;
   W.ticks.push(() => { if (pending && !W.isWalking()) { const a = pending; pending = null; a.dist = Math.hypot(a.p.x - me.x, a.p.z - me.z); if (near(a)) use(a); } return false; });
 
   /* ---------------- menu of choices ---------------- */
   const mEl = $('#choice'); let menuOpen = null, relock = false;
-  function menu(title, list) {
+  function menu(title, list, rec) {
     menuOpen = list; relock = locked; if (locked) unlock(); tag.hidden = true;
-    mEl.innerHTML = `<p>${esc(title)}</p>` + list.map((o, i) => `<button type="button" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(o.t)}</span>${o.d ? `<small>${esc(o.d)}</small>` : ''}</button>`).join('') + '<button type="button" class="no" data-i="-1">Cancel</button>'; mEl.hidden = false; const f = mEl.querySelector('button'); if (f && !W.coarse) f.focus({ preventScroll: true });
+    mEl.innerHTML = `<p>${esc(title)}</p>` + list.map((o, i) => `<button type="button" data-i="${i}"${o.t === rec ? ' class="rec"' : ''}><kbd>${i + 1}</kbd><span>${esc(o.t)}</span>${o.t === rec ? '<small>Guide</small>' : o.d ? `<small>${esc(o.d)}</small>` : ''}</button>`).join('') + '<button type="button" class="no" data-i="-1">Cancel</button>'; mEl.hidden = false; const f = mEl.querySelector('.rec') || mEl.querySelector('button'); if (f && !W.coarse) f.focus({ preventScroll: true });
   }
   function closeMenu() { if (!menuOpen) return; menuOpen = null; mEl.hidden = true; if (relock) lock(); relock = false; canvas.focus({ preventScroll: true }); }
   function choose(i) { const o = menuOpen && menuOpen[i]; if (!o) return closeMenu(); const r = relock; o.fn(); if (r && !menuOpen && bp.hidden) lock(); }
@@ -597,16 +627,18 @@
     b = b.filter(s => { const m = /^(the .+? turns from .+? to )(.+)$/.exec(s), i = m ? a.findIndex(q => q.startsWith(m[1])) : -1; if (i >= 0) { if (!a[i].endsWith(m[2])) a[i] = a[i].replace(', then ', ', ') + ', then ' + m[2]; return false; } return !a.includes(s); });
     return a.concat(b).join('; ');
   }
+  // names in the middle of a sentence keep their capitals: copper(II), DCPIP, solution X
+  function proper(a) { return a.replace(/\b(solution|food) x\b/i, '$1 X').replace(/\((ii|iii|iv|vii)\)/g, m => m.toUpperCase()).replace(/\bbenedict's/g, "Benedict's").replace(/\bdcpip\b/g, 'DCPIP').replace(/\bph (\d)/g, 'pH $1'); }
   function note(a, see, why, prev) {
-    a = a.replace(/\b(solution|food) x\b/i, '$1 X').replace(/\((ii|iii|iv|vii)\)/g, m => m.toUpperCase()).replace(/\bbenedict's/g, "Benedict's").replace(/\bdcpip\b/g, 'DCPIP').replace(/\bph (\d)/g, 'pH $1');
+    a = proper(a);
     if (L.quiet && L.quiet()) why = (why || []).filter(w => w.eq);      // a guide is about to ask about it
     let n = prev; if (n) { n.see = joined(n.see, see); n.why = n.why.concat(why || []); } else { n = { a, see, why: why || [] }; notes.unshift(n); if (notes.length > 80) notes.pop(); }
     show(a, see, why); drawNotes(); L.changed(); return n;
   }
-  const whyH = why => (why || []).filter(w => w.eq || w.w).map(w => `<li>${w.eq ? `<b>${fm(w.eq)}</b>` : ''}${w.w ? `<span>${esc(w.w)}</span>` : ''}</li>`).join('');
+  const whyH = why => (why || []).filter(w => w.eq || w.w).map(w => `<li>${w.eq ? `<b>${fm(w.eq)}</b>` : ''}${w.w ? `<span>${esc(/^pH/.test(w.w) ? w.w : cap1(w.w))}</span>` : ''}</li>`).join('');
   function show(a, see, why) { const l = whyH((why || []).slice(0, 2)); seen.innerHTML = `<small>${esc(a)}</small><strong>${esc(cap1(see))}</strong>${l ? `<ul>${l}</ul>` : ''}`; seen.hidden = false; clearTimeout(seenT); seenT = setTimeout(() => { seen.hidden = true; }, 9000); }
   function drawNotes() { $('#noteN').textContent = notes.length || ''; $('#notes ol').innerHTML = notes.map(n => `<li><small>${esc(n.a)}</small><strong>${esc(cap1(n.see))}</strong>${whyH(n.why) ? `<ul>${whyH(n.why)}</ul>` : ''}</li>`).join('') || '<li class="none">What you do and what you see is written here, in the words a mark scheme uses.</li>'; }
-  function toast(s, k) { toastEl.textContent = s; toastEl.className = 'toast ' + (k || ''); toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { toastEl.hidden = true; }, Math.max(3200, s.length * 60)); }
+  function toast(s, k) { s = proper(s); toastEl.textContent = s; toastEl.className = 'toast ' + (k || ''); toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { toastEl.hidden = true; }, Math.max(3200, s.length * 60)); }
   const say = (s, k) => toast(s, k || 'ok'); L.toast = toast; L.note = note;
   function hint() { const h = $('#hint'); h.hidden = !inFlame && !linking; h.textContent = inFlame ? `${W.coarse ? 'Tap' : 'Click'} to take ${inFlame.it.n} out of the flame` : linking ? 'Now choose the vessel the gas should bubble into' : ''; }
 
@@ -614,7 +646,7 @@
   const tEl = $('#tray');
   function drawTray() {
     const h = held(); tEl.innerHTML = tray.map((it, i) => `<button type="button" class="slot${i === sel ? ' on' : ''}${it && it.id === L.want && i !== sel ? ' want' : ''}" data-i="${i}" aria-pressed="${i === sel}" aria-label="Slot ${i + 1}: ${it ? esc(it.n) : 'empty'}" title="${it ? esc(it.n) : 'Empty'}">${it ? `<img src="${K.icon(it.d)}" alt="" width="52" height="52"><small>${it.d.type === 'chem' && it.d.f ? fm(it.d.f) : esc(it.n)}</small>` : ''}<kbd>${i + 1}</kbd></button>`).join('');
-    $('#heldN').innerHTML = h ? `<b>${esc(h.n)}</b>${X.status && X.status(h) ? ` <span>${esc(X.status(h))}</span>` : h.ves ? ` <span>${esc(contents(h))}</span>` : h.kind === 'loop' ? ` <span>${h.sample && !h.cleanAsk ? 'with ' + esc(h.sample.toLowerCase()) : h.clean ? (h.acid ? 'clean and wet with acid' : 'clean') : h.acid ? 'wet with acid' : 'needs cleaning'}</span>` : ''}` : 'Your hands are free'; $('#bBack').hidden = !h;
+    $('#heldN').innerHTML = h ? `<b>${esc(h.n)}</b>${X.status && X.status(h) ? ` <span>${esc(X.status(h))}</span>` : h.ves ? ` <span>${esc(contents(h))}</span>` : h.kind === 'loop' ? ` <span>${h.sample && !h.cleanAsk ? 'with ' + esc(proper(h.sample.toLowerCase())) : h.clean ? (h.acid ? 'clean and wet with acid' : 'clean') : h.acid ? 'wet with acid' : 'needs cleaning'}</span>` : ''}` : 'Your hands are free'; $('#bBack').hidden = !h;
   }
   tEl.addEventListener('click', e => { const b = e.target.closest('.slot'); if (b) L.select(+b.dataset.i); });
   $('#bBack').addEventListener('click', putBack);
