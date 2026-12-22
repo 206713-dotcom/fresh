@@ -35,6 +35,8 @@ for (const t of TASKS) {
       const got = pointsFound(p.a, p.pts).filter(Boolean).length;
       if (got < p.m) bad(t, `part ${i + 1}: the model answer is spotted for ${got} of ${p.m} marks (${p.pts.filter((_, j) => !pointsFound(p.a, p.pts)[j]).map((x) => x.a).join(' / ')})`);
       if (p.avoid) { const kept = keptWords(p.a, p.avoid); if (kept.length) bad(t, `part ${i + 1}: the model keeps the text’s word(s) ${kept.join(', ')}`); }
+      const free = pointsFound(p.q, p.pts).filter(Boolean).length;
+      if (free) warn.push(`${t.id} part ${i + 1}: copying out the question is spotted for ${free} point(s)`);
       p.pts.forEach((x, j) => { if (!x.a || !x.k?.length) bad(t, `part ${i + 1} point ${j + 1} incomplete`); });
     });
   } else {
@@ -53,7 +55,8 @@ for (const t of TASKS) {
       t.points.forEach((x, j) => { if (!x.a || !x.k?.length) bad(t, `point ${j + 1} incomplete`); });
     }
     if (src) {
-      for (const q of quotations(t.model, src, t.paras)) {
+      // (an extended response never quotes the text: speech marks there hold the characters' new words)
+      if (t.part !== 'p1q4') for (const q of quotations(t.model, src, t.paras)) {
         if (!q.found) bad(t, `quotation not in the text: “${q.q}”`);
         else if (!q.inParas) bad(t, `quotation from paragraph ${q.para}, not ${t.paras.join(' or ')}: “${q.q}”`);
       }

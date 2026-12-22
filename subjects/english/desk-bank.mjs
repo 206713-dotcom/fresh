@@ -11,7 +11,8 @@
    Patterns help the page spot a point in a student's answer; they are a guide, and the student confirms every tick.
    A pattern is groups joined by "+" (all needed), each group alternatives joined by "|" (one needed); an alternative
    matches at the start of a word ("expla" matches "explained"), or as a whole word when it ends in "=". */
-import { texts } from './desk-texts.mjs?v=1';
+import { texts } from './desk-texts.mjs?v=2';
+import { more } from './desk-more.mjs?v=1';
 export { texts };
 
 const P = (a, ...k) => ({ a, k });
@@ -120,7 +121,7 @@ export const PARTS = [
   { id: 'p1q3d', paper: 1, q: 'Q3(d)', name: 'Writer’s use of language', marks: 10, minutes: 20, on: 'Text C', lesson: 'p1-q3d-effects',
     look: 'Choose powerful words and phrases, including imagery, from each paragraph named, and explain what each means in context and what effect it creates.',
     steps: ['Pick short choices, from one word to a short phrase, from each paragraph named.', 'For each: what it means here, what it suggests or makes you picture, and how it affects the reader.', 'End with how the choices work together across the paragraphs.'] },
-  { id: 'p1q4', paper: 1, q: 'Q4', name: 'Extended response', marks: 20, minutes: 35, on: 'Text C', lesson: 'p1-q4-extended',
+  { id: 'p1q4', paper: 1, q: 'Q4', name: 'Extended response', marks: 20, minutes: 30, on: 'Text C', lesson: 'p1-q4-extended',
     look: 'Write in the voice and form the task gives, using and developing ideas from Text C for every bullet (Reading 10, Writing 10), about 250–300 words.',
     steps: ['Plan a short list of details from the text for each bullet.', 'Write as the character, to the named reader, in the form asked for.', 'Go beyond retelling: explain the feelings and reasons the text only hints at.'] },
   { id: 'p2q1a', paper: 2, q: 'Q1(a)', name: 'The reading question', marks: 5, minutes: 10, on: 'Texts A and B', lesson: 'p2-q1a',
@@ -129,10 +130,10 @@ export const PARTS = [
   { id: 'p2q1b', paper: 2, q: 'Q1(b)', name: 'Directed writing', marks: 35, minutes: 45, on: 'Texts A and B', lesson: 'p2-q1b-evaluate',
     look: 'Write the letter, speech, article or report the task asks for, using ideas from both texts, judging them and reaching your own view (Reading 10, Writing 25), about 250–350 words.',
     steps: ['List the main ideas in each text, and note which are convincing and which are not, and why.', 'Plan a clear route: opening, both sides weighed, your recommendation.', 'Write in your own words, in a register that suits the reader. Never copy sentences.'] },
-  { id: 'p2desc', paper: 2, q: 'Composition', name: 'Descriptive writing', marks: 40, minutes: 60, on: 'No text', lesson: 'p2-descriptive',
+  { id: 'p2desc', paper: 2, q: 'Composition', name: 'Descriptive writing', marks: 40, minutes: 55, on: 'No text', lesson: 'p2-descriptive',
     look: 'Create a picture of a place or a moment (Content and structure 16, Style and accuracy 24), about 350–450 words. Describe, don’t tell a story: the reader should feel they are there.',
     steps: ['Choose a viewpoint and a short span of time.', 'Plan five or six paragraphs that move: near to far, or a change in light, weather or mood.', 'Use precise nouns and verbs, a few strong images, and sentences varied for effect.'] },
-  { id: 'p2narr', paper: 2, q: 'Composition', name: 'Narrative writing', marks: 40, minutes: 60, on: 'No text', lesson: 'p2-narrative',
+  { id: 'p2narr', paper: 2, q: 'Composition', name: 'Narrative writing', marks: 40, minutes: 55, on: 'No text', lesson: 'p2-narrative',
     look: 'Tell a story with a clear shape and a convincing character, built round one key event (Content and structure 16, Style and accuracy 24), about 350–450 words.',
     steps: ['Keep the cast small and the time short.', 'Plan the opening, the problem, the turning point and the ending before you write.', 'Show feelings through action and detail; end with a change, not a summary.'] },
 ];
@@ -149,7 +150,7 @@ const CHECK = {
   narrative: ['One key event, with a small cast.', 'A clear opening, turning point and ending.', 'Character shown through action, thought and speech.', 'Sentences varied for pace and tension.', 'I checked spelling and punctuation, including speech marks.'],
 };
 
-export const TASKS = [
+const FIRST = [
   /* ================= Paper 1 · Q1 · Comprehension (Text A) ================= */
   { id: 'comprehension', part: 'p1q1', text: 'harbour', checklist: CHECK.short,
     parts: [
@@ -770,6 +771,10 @@ I had never heard of Hollow Lane. Behind me, at the end of a track, a single win
 
 It was tucked inside a music book in the box marked KITCHEN, which is how my father labels things he does not want to think about. A young man sat at a piano in a hall full of folding chairs, his hands lifted, his eyes closed. He had my father’s ears. He had my father’s terrible jumper. And he was smiling in a way I had never seen my father smile at anything.` },
 ];
+
+/* Every task, in exam order: each question part's first tasks, then the later ones (desk-more.mjs), a warm-up last. */
+const EVERY = [...FIRST, ...more(P, CHECK)];
+export const TASKS = PARTS.flatMap((p) => EVERY.filter((t) => t.part === p.id).sort((a, b) => !!a.warmup - !!b.warmup));
 
 /* the Practice Desk task ids that older links and the Planner use; unknown old ids are mapped by kind in desk.js */
 export const taskById = (id) => TASKS.find((t) => t.id === id);
