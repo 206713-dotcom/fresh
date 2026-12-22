@@ -15,6 +15,8 @@
       .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => SUB[c])
       .normalize('NFKC').replace(/[−–—]/g, '-').replace(/[×⋅·]/g, '*')
       .replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/(?<=\d\s*(?:[a-zA-ZµμΩ]+(?:\^?-?\d)?\s+)*(?:[kc]?ms|k?m|cm|mm|s|kg|g|K|A|C|mol))-([1-4])(?![\d.\w])/g, '^-$1')       // typed without a raised minus: 12 m s-1
+      .replace(/(?<=\d\s*(?:[kM]?g\s+)?[kc]?m)s\^\s*(-[1-4])(?![\d.\w])/g, ' s^$1')                                      // 12 ms^-1 is metres per second
       .replace(/\^\s*\{([^{}]*)\}/g, '^($1)')                                                   // 10^{14} is 10^(14)
       .replace(/(?<![\d.])\d{1,3}(?:[ ,]\d{3})+(?!\d|\.\d)/g, (m) => m.replace(/[ ,]/g, ''));   // 14 000 and 14,000 are 14000
   }
