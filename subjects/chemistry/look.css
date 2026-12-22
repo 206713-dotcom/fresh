@@ -102,6 +102,8 @@
 .sim-h { font-size: 30px !important; font-weight: 350; }
 
 /* the Periodic Table grows with the window; its numbers stay readable */
+.ladder button i, .emp-row label span, .ind b, .ind span, .route li em { font-size: 13px !important; }
+.sim-item .pt:not(.pt-wide) .pt-el, .fig .pt:not(.pt-wide) .pt-el { grid-template-rows: 14px 1fr 16px; } .sim-item .pt-el i, .sim-item .pt-el u, .fig .pt-el i, .fig .pt-el u { font-size: 13px; }
 .pt-wide .pt-el { grid-template-rows: 14px 1fr 17px; } .pt-wide .pt-el i, .pt-wide .pt-el u { font-size: 13px; } .pt-wide .pt-el b { font-size: 18px; } .pt-wide .pt-card dd small { font-size: 13px !important; }
 .pt-wide { --cell: clamp(46px, calc((100vw - 150px) / 18), 60px); } .pt-gh, .pt-gh b, .pt-ph, .pt-fb, .pt-fl { font-size: 13px; }
 .pt-wide .pt-tip, .pt-wide .pt-read, .pt-wide .pt-card dl div { font-size: 13px; }
