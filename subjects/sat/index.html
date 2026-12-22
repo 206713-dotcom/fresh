@@ -1182,7 +1182,7 @@ body.print-open { overflow: hidden; }
   <small>SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, Fresh. Practice questions and mock exams on this page are original and are not official SAT questions. YouTube links lead to videos by independent creators.</small>
 </footer>
 
-<script src="sat-bank.js?v=2"></script>
+<script src="sat-bank.js?v=3"></script>
 <script>
 (() => {
   'use strict';
@@ -1431,7 +1431,7 @@ body.print-open { overflow: hidden; }
       h += `<ul class="choices" role="list" aria-labelledby="stem-${n}">` +
         q.choices.map((c, i) => `<li><button type="button" class="choice" aria-pressed="false" data-i="${i}"><span class="letter">${L[i]}</span><span>${c}</span></button></li>`).join('') + '</ul>';
     } else {
-      h += `<div class="spr"><label for="spr-${n}">Your answer</label><input id="spr-${n}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" maxlength="6"><small>Type a number. Fractions such as 3/5 and decimals such as .6 are both accepted.</small></div>`;
+      h += `<div class="spr"><label for="spr-${n}">Your answer</label><input id="spr-${n}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" maxlength="6"><small>Type a number, without %, $ or commas. Fractions such as 3/5 and decimals such as .6 are both accepted.</small></div>`;
     }
     return h;
   }
@@ -1457,6 +1457,7 @@ body.print-open { overflow: hidden; }
       if (ans == null || ans === '' || (input && !input.value.trim())) {
         fb.hidden = false; fb.className = 'feedback'; fb.textContent = q.choices ? 'Choose an answer first.' : 'Type an answer first.'; return;
       }
+      if (input && Number.isNaN(parseNum(ans))) { fb.hidden = false; fb.className = 'feedback'; fb.textContent = 'Type a number only, such as 12, -3, .6 or 3/5. Leave out %, $, commas and units.'; return; }
       const correct = isCorrect(q, ans);
       if (q.choices) choiceBtns.forEach((b, i) => { b.disabled = true; if (i === q.answer) b.classList.add('correct'); else if (i === picked) b.classList.add('wrong'); });
       else input.disabled = true;
@@ -2014,7 +2015,7 @@ body.print-open { overflow: hidden; }
     const i = view.index, q = s.qs[i];
     const p = view.practice;
     const last = i === s.qs.length - 1, wasOpen = p.querySelector('.jump') && p.querySelector('.jump').open;
-    p.innerHTML = `<div class="qnav"><h3 class="qnav-label" tabindex="-1">Practice ${i + 1} of ${s.qs.length}${diffTag(q)}</h3>
+    p.innerHTML = `<div class="qnav"><h3 class="qnav-label" tabindex="-1"><span class="long">Practice </span>${i + 1} of ${s.qs.length}${diffTag(q)}</h3>
       <span class="qnav-btns"><button type="button" class="icon-btn prev" aria-label="Previous question" ${i === 0 ? 'disabled' : ''}>←</button><button type="button" class="icon-btn next" aria-label="Next question" ${last ? 'disabled' : ''}><span class="long">Next </span>→</button></span></div>`;
     const go = k => {
       view.index = k; renderSkillQ(s);
@@ -2393,7 +2394,10 @@ body.print-open { overflow: hidden; }
       body.prepend(panel);
       wireNav(panel, mod);
       panel.querySelector('#mk-review').addEventListener('click', () => reviewPage(mod));
+      if (mockBox.getBoundingClientRect().top < 0) mockBox.scrollIntoView({ block: 'start' });
     });
+    // a new question starts at its top, not where the last one was scrolled to
+    if (route.view === 'mocks') mockBox.scrollIntoView({ block: 'start' });
   }
 
   function navGrid(mod) {
@@ -3104,14 +3108,18 @@ body.print-open { overflow: hidden; }
   }
 
   try { history.scrollRestoration = 'manual'; } catch (e) {}
-  let linked = false;
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    if (a.id === 'skip') { e.preventDefault(); document.getElementById('main').focus(); return; }
-    if (a.getAttribute('href') === location.hash) { e.preventDefault(); show(); } else { linked = true; setTimeout(() => { linked = false; }, 400); }
+    e.preventDefault();
+    if (a.id === 'skip') document.getElementById('main').focus(); else go(a.getAttribute('href'));
   });
-  window.addEventListener('popstate', () => { show({ back: !linked }); linked = false; });
+  // Back, Forward, a typed address, or a link from Freshly (after which the browser scrolls by itself, so place the page again)
+  window.addEventListener('popstate', () => {
+    const known = route.hash !== location.hash.slice(1) && location.hash.slice(1) in scrolls;
+    show({ back: true });
+    if (!known) requestAnimationFrame(() => place(route.to));
+  });
 
   refreshProgress();
   show({ first: true });

@@ -31,7 +31,8 @@ main > .section ~ .section[data-view="strategy"]:not(#strategy), #glance { margi
   .track-intro h1 br, .hero-stats, .track-actions a:not(.button) { display: none; }
   .track-intro p:not(.eyebrow) { margin: .6rem 0 0; line-height: 1.5; font-size: .95rem; }
   .track-actions { display: none; }
-  .progress-line { margin-top: .9rem; }
+  .progress-line { flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
+  .progress-line .bar { flex: 1 0 100%; max-width: none; }
 }
 
 .start-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
@@ -87,6 +88,7 @@ main > .section ~ .section[data-view="strategy"]:not(#strategy), #glance { margi
 [data-theme="dark"] .contents a[aria-current] { background: var(--lime); color: #0e1b33; }
 #skill-practice { scroll-margin-top: 70px; }
 .qnav-label { margin: 0; }
+.feedback .gis-tag { margin-left: .4rem; }
 .jump { margin-top: 1rem; border-top: 1px solid var(--line); }
 .jump > summary { padding-top: .8rem; font-weight: 700; cursor: pointer; list-style: none; }
 .jump > summary::-webkit-details-marker { display: none; }
@@ -108,6 +110,7 @@ main > .section ~ .section[data-view="strategy"]:not(#strategy), #glance { margi
 .resume { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1.2rem; margin-bottom: 1rem; border-color: var(--lime); }
 .resume h3 { margin-bottom: .2rem; }
 .resume .small-note, .resume .quick-links { margin: 0; }
+#mocks:has(.mock-shell) > .section-top { display: none; }
 #mock-box { scroll-margin-top: 70px; }
 @media (max-width: 1180px) { #mock-box:has(#mk-timer) { scroll-margin-top: 0; } }
 
@@ -124,3 +127,4 @@ main > .section ~ .section[data-view="strategy"]:not(#strategy), #glance { margi
   .dash-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
   .dash-stats .dstat { padding: .8rem .9rem; }
 }
+@media (max-width: 372px) { .secnav a { padding-inline: .32rem; font-size: .78rem; } }
