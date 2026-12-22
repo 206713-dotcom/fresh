@@ -210,7 +210,7 @@
   const EXAMPLES = LESSONS.filter(L => workedNotes[L.num]);
 
   /* ---------- start screen ---------- */
-  let mk = null, mkTimer = 0, mkHold = 0;
+  let mk = null, mkTimer = 0, mkHold = 0, mkSeen = null, mkOn = false;
   function mkLabel(id, o) {
     $('#mkName').innerHTML = `<b>${esc(o.label)}</b>`;
     const lesson = BY[{ equilibrium: 'l2880', demand: 'l2875', supply: 'l2877', ceiling: 'l2888', flow: 'l2922', trade: 'l2944' }[id]];
@@ -218,7 +218,7 @@
     $('#mkKey').innerHTML = o.key.map(k => `<span><i style="background:${k[1]}"></i>${esc(k[0])}</span>`).join('');
     $$('#mkChips button').forEach(b => b.classList.toggle('is-on', b.dataset.v === id));
   }
-  function mkCycle() { clearTimeout(mkTimer); if (!mk || mk.reduce) return; mkTimer = setTimeout(() => { if (startEl.hidden) return; if (Date.now() > mkHold) mk.next(); mkCycle(); }, 10000); }
+  function mkCycle() { clearTimeout(mkTimer); if (!mk || mk.reduce) return; mkTimer = setTimeout(() => { if (startEl.hidden || (mkSeen && !mkOn)) return; if (Date.now() > mkHold) mk.next(); mkCycle(); }, 10000); }
   function startShow() {
     document.title = 'EcBiz Economics';
     startEl.hidden = false; view.hidden = true; view.innerHTML = ''; homeMore();
@@ -228,7 +228,8 @@
       $('#mkChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mkHold = Date.now() + 40000; mk.set(b.dataset.v); });
       mk.set('equilibrium', true);
     }
-    mk.start(); mkCycle();
+    if (!mkSeen && window.IntersectionObserver) { mkSeen = new IntersectionObserver(es => { mkOn = es[es.length - 1].isIntersecting; if (mkOn && !startEl.hidden) { mk.start(); mkCycle(); } else mk.stop(); }); mkSeen.observe($('#market')); }
+    else if (mkOn || !mkSeen) { mk.start(); mkCycle(); }
   }
   function startHide() { startEl.hidden = true; view.hidden = false; if (mk) mk.stop(); clearTimeout(mkTimer); }
 
@@ -301,24 +302,26 @@
 
   /* ---------- views ---------- */
   const crumbs = parts => `<nav class="crumbs" aria-label="Breadcrumb">${parts.map((p, i) => i === 0 ? `<a href="${p[0]}">${p[1]}</a>` : `<span>${p[0] ? `<a href="${p[0]}">${p[1]}</a>` : esc(p[1])}</span>`).join('')}</nav>`;
-  const hue = T => `--hue:var(--ch${T.i})`;
+  const hue = T => `--hue:var(--ch${T.i});--sky:var(--sky${T.i});--gnd:var(--gnd${T.i})`;
+  // the coloured band at the top of a page: its title on the left and a drawing (look-art.js) standing on the ground at the right
+  const band = (pic, inner, style = '') => `<div class="lk-band" data-pic="${pic}" style="${style}"><div class="lk-band-in">${inner}</div>${EconArt.pic(pic)}</div>`;
   function vBoard() {
     document.title = 'Lessons · EcBiz Economics';
     const last = BY[store.get('econ.last', '')];
-    view.innerHTML = `<div class="page"><header class="page-head"><h1>Lessons</h1></header>
+    view.innerHTML = `<div class="page">${band('harbour', '<header class="page-head"><h1>Lessons</h1></header>')}
       ${last ? `<div class="resume panel"><div><span class="kicker">Continue studying</span><b>${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Resume ${ARROW}</a></div>` : ''}
       <nav class="chap-grid" aria-label="Chapters">${CH.map(T => {
         const completed = T.lessons.filter(L => done.has(L.id)).length;
         const total = T.lessons.length;
-        return `<a class="chap panel" href="#${T.hash}" style="${hue(T)}"><div class="chap-head"><span class="chap-ico" aria-hidden="true">${ico(ICON[T.i])}</span><span>${T.i < 6 ? `<small>Chapter ${T.n}</small>` : ''}<b>${esc(T.title)}</b></span></div>
+        return `<a class="chap panel" href="#${T.hash}" style="${hue(T)}"><div class="lk-scene">${EconArt.pic(EconArt.CHAPTER[T.i])}</div><div class="chap-head"><span>${T.i < 6 ? `<small>Chapter ${T.n}</small>` : ''}<b>${esc(T.title)}</b></span></div>
           <div class="chapter-meta"><span>${plural(total, 'lesson')}</span><span>${completed} complete</span></div>
           <div class="meter" aria-hidden="true"><i style="--v:${Math.round(completed / total * 100)}%"></i></div></a>`;
       }).join('')}</nav></div>`;
   }
   function vChapter(T) {
     document.title = `${T.title} · EcBiz Economics`; const i = CH.indexOf(T), prev = CH[i - 1], next = CH[i + 1];
-    view.innerHTML = `<div class="page" style="${hue(T)}">${crumbs([['#economics', 'Lessons'], ['', T.i < 6 ? 'Chapter ' + T.n : 'Exam skills']])}
-      <header class="page-head"><p class="kicker">${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</p><h1>${esc(T.title)}</h1></header>
+    view.innerHTML = `<div class="page" style="${hue(T)}">${band(EconArt.CHAPTER[T.i], `${crumbs([['#economics', 'Lessons'], ['', T.i < 6 ? 'Chapter ' + T.n : 'Exam skills']])}
+      <header class="page-head"><p class="kicker">${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</p><h1>${esc(T.title)}</h1></header>`)}
       ${T.groups.map(G => `<section class="topic panel"><div class="topic-no"><b>${T.n === 'Skills' ? '✎' : T.n}</b>${ico(ICON[T.i])}</div><div class="topic-main"><h2>${G.code ? `<span class="topic-code">${G.code}</span>` : ''}${esc(G.title)}<small>${plural(G.lessons.length, 'lesson')}</small></h2><div class="cards">${G.lessons.map(L => `<a class="lcard panel" href="#${L.id}"><div class="lcard-top"><b>${L.code}</b>${done.has(L.id) ? `<span class="tick is-done">${TICK}</span>` : L.hasDiagram ? '<span class="live-dot">Diagram</span>' : ''}</div><h3>${esc(L.title)}</h3><p>${esc(L.blurb)}</p><div class="lcard-foot"><span>${L.mins} min read</span><span>${plural(L.np, 'key point')}</span><span>${plural(L.nc, 'card')}</span></div></a>`).join('')}</div></div></section>`).join('')}
       <nav class="lect-nav" aria-label="Chapters">${prev ? `<a href="#${prev.hash}"><small>Previous chapter</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next chapter</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></div>`;
   }
@@ -341,11 +344,11 @@
     const secs = [e[0], note && note.title, model && 'Interactive diagram', pts.length && 'Key points', worked && worked[0]].filter(Boolean);
     let n = 0; const H = t => `<h2 id="sec-${++n}" data-secno="${n}"><i>${n}</i><span>${esc(t)}</span></h2>`;
     const isDone = done.has(L.id), used = new Set();
-    view.innerHTML = `<div class="lecture" style="${hue(T)}"><aside class="rail side" aria-label="Lessons in this chapter"><div class="rail-box panel"><h4>${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</h4>${T.lessons.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Chapter overview</a><a href="#economics" style="grid-template-columns:1fr">All chapters</a></div></aside>
-      <article class="sheet">${crumbs([['#economics', 'Lessons'], ['#' + T.hash, T.title], ['', L.code]])}
-      <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">${L.sub ? 'Syllabus 0455 · ' + L.sub : 'Exam skills ' + L.code}</span>${L.codes.map(c => `<span class="code-chip">${esc(c)}</span>`).join('')}<span>${L.mins} min read</span><span>${plural(L.nc, 'flashcard')}</span>${L.hasDiagram ? '<span class="live-dot">Diagram</span>' : ''}</div><h1>${esc(L.title)}</h1><div class="first-look"><span class="lbl">First look</span>${esc(e[1] || L.blurb)}</div></header>
+    view.innerHTML = `<div class="lk-lesson" style="${hue(T)}">${band(EconArt.CHAPTER[T.i], `${crumbs([['#economics', 'Lessons'], ['#' + T.hash, T.title], ['', L.code]])}
+      <header class="lect-head"><div class="lect-tags"><span class="tag">${L.sub ? 'Syllabus 0455 · ' + L.sub : 'Exam skills ' + L.code}</span>${L.codes.map(c => `<span class="code-chip">${esc(c)}</span>`).join('')}<span>${L.mins} min read</span><span>${plural(L.nc, 'flashcard')}</span>${L.hasDiagram ? '<span class="live-dot">Diagram</span>' : ''}</div><h1>${esc(L.title)}</h1></header>`)}<div class="lecture"><aside class="rail side" aria-label="Lessons in this chapter"><div class="rail-box panel"><h4>${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</h4>${T.lessons.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Chapter overview</a><a href="#economics" style="grid-template-columns:1fr">All chapters</a></div></aside>
+      <article class="sheet"><div class="lk-open"><div class="first-look"><span class="lbl">First look</span>${esc(e[1] || L.blurb)}</div>
       <section class="econ-lesson-video" aria-label="Lesson video" data-lesson-video></section>
-      <div class="sec-chips" role="group" aria-label="Jump to a section">${secs.map((s, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(s)}</button>`).join('')}</div>
+      <div class="sec-chips" role="group" aria-label="Jump to a section">${secs.map((s, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(s)}</button>`).join('')}</div></div>
       <div class="notes">
         ${H(e[0])}${e.slice(2).map(p => `<p>${rich(p, L, used)}</p>`).join('')}${figA}
         ${note ? `${H(note.title)}<p class="sub-codes">Cambridge 0455 · ${note.codes.map(esc).join(' · ')}</p>${note.paragraphs.map(p => `<p>${rich(p, L, used)}</p>`).join('')}${figB}` : figB}
@@ -359,7 +362,7 @@
       <div class="done-row"><p>${isDone ? 'Lesson complete' : ''}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <p class="hm-note"><a href="${esc(L.source)}">Source lesson on Save My Exams</a></p>
       <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></article>
-      <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${secs.map((s, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${esc(s)}</span></a>`).join('')}</div></aside></div>`;
+      <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${secs.map((s, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${esc(s)}</span></a>`).join('')}</div></aside></div></div>`;
     const lessonView = CUR = { L, qs: [], page: 0 };
     cleanups.push(EconLessonVideo.mount($('[data-lesson-video]', view), L));
     if (model) cleanups.push(EconLessonModelPlayer.mount($('[data-lesson-model]', view), model));
@@ -468,7 +471,7 @@
     const bookmarkKey = 'ecbiz-economics-practice-bookmarks';
     const bookmarks = () => new Set(store.get(bookmarkKey, []));
     const bookmarkLabel = saved => saved ? 'Saved' : 'Save for later';
-    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Economics 0455</p><h1>Exam practice</h1><button type="button" class="chip" id="prBookmarks" aria-pressed="false">Saved questions</button></header>
+    view.innerHTML = `<div class="page">${band('ledger', `${crumbs([['#economics', 'Lessons'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Economics 0455</p><h1>Exam practice</h1><button type="button" class="chip" id="prBookmarks" aria-pressed="false">Saved questions</button></header>`)}
       ${markingSettingsHtml()}
       <p id="prBookmarkStatus" class="hm-note" role="status"></p>
       <div class="quiz-top pr-top"><span class="seg" id="prMode"><button type="button" data-v="w">Written · Paper 2</button><button type="button" data-v="m">Multiple choice · Paper 1</button></span><span class="quiz-score" id="prCount"></span></div>
@@ -609,19 +612,20 @@
   const toolInfo = rest => TOOLBOX.flatMap(g => g[1]).find(t => rest === t[0] || rest.startsWith(t[0] + '&') || rest.startsWith(t[0] + '/')) || null;
   function vTools() {
     document.title = 'Tools · EcBiz Economics';
-    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Tools']])}<header class="page-head"><h1>Tools</h1></header>
-      ${TOOLBOX.map(([g, ts]) => `<section class="tool-group"><h2>${esc(g)}</h2><div class="toolrow">${ts.map(t => `<a class="toolcard panel" href="#tool/${t[0]}"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join('')}</div></section>`).join('')}</div>`;
+    view.innerHTML = `<div class="page">${band('crane', `${crumbs([['#economics', 'Lessons'], ['', 'Tools']])}<header class="page-head"><h1>Tools</h1></header>`)}
+      ${TOOLBOX.map(([g, ts]) => `<section class="tool-group"><h2>${esc(g)}</h2><div class="toolrow">${ts.map(t => `<a class="toolcard panel" href="#tool/${t[0]}"><span class="lk-scene">${EconArt.pic(EconArt.toolPic(t[0]))}</span><b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join('')}</div></section>`).join('')}</div>`;
   }
   function vTool(rest) {
     const [page] = rest.split('/');
     const title = toolInfo(rest)?.[1] || 'Revision tools';
     document.title = title + ' · EcBiz Economics';
-    view.innerHTML = `<div class="page tool-page">${crumbs([['#tools', 'Tools'], ['', title]])}
+    view.innerHTML = `<div class="page tool-page">${band(EconArt.toolPic(page), `${crumbs([['#tools', 'Tools'], ['', title]])}<header class="page-head"><h1>${esc(title)}</h1><p data-sub hidden></p></header>`)}
       <div class="native-tool">
         ${EconTools.usesMarker.has(page) ? markingSettingsHtml() : ''}
         <section data-tool-content aria-busy="true"><p class="def-wait" role="status">Loading ${esc(title.toLowerCase())}…</p></section>
       </div></div>`;
     const host = $('[data-tool-content]', view);
+    cleanups.push(EconArt.mirror(host, $('.lk-band', view)));
     const settings = $('.marking-settings', view);
     if (settings) cleanups.push(mountMarkingSettings(settings));
     function open() {
@@ -643,7 +647,7 @@
     const live = window.Models ? Models.all() : [];
     const chName = T => T.i < 6 ? 'Chapter ' + T.n : 'Exam skills';
     const groups = CH.map(T => ({ T, list: DIAGRAMS.filter(L => L.topic.i === T.i) })).filter(G => G.list.length);
-    view.innerHTML = `<div class="page dg-page">${crumbs([['#economics', 'Lessons'], ['', 'Diagrams']])}<header class="page-head"><p class="kicker">See it, move it, draw it</p><h1>Diagrams</h1><p>Play with a live model first, then learn the exam diagrams chapter by chapter.</p><a class="chip" href="#tool/revision-diagrams">Diagram practice ${ARROW}</a></header>
+    view.innerHTML = `<div class="page dg-page">${band('easel', `${crumbs([['#economics', 'Lessons'], ['', 'Diagrams']])}<header class="page-head"><p class="kicker">See it, move it, draw it</p><h1>Diagrams</h1><p>Play with a live model first, then learn the exam diagrams chapter by chapter.</p><a class="chip" href="#tool/revision-diagrams">Diagram practice ${ARROW}</a></header>`)}
       ${live.length ? `<section class="dg-live panel" aria-labelledby="dgLiveH"><div class="dg-live-head"><div><span class="kicker">Live simulations</span><h2 id="dgLiveH">Move the market yourself</h2></div><div class="dg-tabs" role="group" aria-label="Choose a simulation">${live.map((m, i) => `<button type="button" class="chip${i ? '' : ' is-on'}" data-sim="${m.name}">${esc(m.title)}</button>`).join('')}</div></div><div class="dg-stage" id="dgStage"></div><p class="dg-used" id="dgUsed"></p></section>` : ''}
       <section class="dg-drawn" aria-labelledby="dgDrawnH"><header class="dg-head"><span class="kicker">Exam diagrams</span><h2 id="dgDrawnH">${DIAGRAMS.length} diagrams to know</h2><nav class="lm-pick" aria-label="Jump to a chapter"><div class="lm-list">${groups.map(({ T }) => `<button type="button" class="chip" data-jump="dg-ch-${T.i}">${chName(T)}</button>`).join('')}</div></nav></header>
       ${groups.map(({ T, list }) => `<section class="dg-chapter" id="dg-ch-${T.i}" style="${hue(T)}"><h3 class="dg-ch-title"><small>${chName(T)}</small>${esc(T.title)}</h3><div class="dg-grid">${list.map(L => `<article class="sim-item notes dg-card panel" id="diagram-${L.id}"><h2>${esc(L.title)}</h2>${figures(L.num, 'gallery').join('')}<p class="hm-note"><a href="#${L.id}">Open lesson ${ARROW}</a></p></article>`).join('')}</div></section>`).join('')}
@@ -665,12 +669,12 @@
   }
   function vExamples() {
     document.title = 'Worked examples · EcBiz Economics';
-    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Worked examples']])}<header class="page-head"><h1>Worked examples</h1><a class="chip" href="#tool/revision-examples">Compare marked answers ${ARROW}</a></header><div class="films-grid">${EXAMPLES.map(L => `<div>${exampleHtml(L)}<p class="hm-note"><a href="#${L.id}">${esc(L.title)}</a></p></div>`).join('')}</div></div>`;
+    view.innerHTML = `<div class="page">${band('calculator', `${crumbs([['#economics', 'Lessons'], ['', 'Worked examples']])}<header class="page-head"><h1>Worked examples</h1><a class="chip" href="#tool/revision-examples">Compare marked answers ${ARROW}</a></header>`)}<div class="films-grid">${EXAMPLES.map(L => `<div>${exampleHtml(L)}<p class="hm-note"><a href="#${L.id}">${esc(L.title)}</a></p></div>`).join('')}</div></div>`;
   }
   function vTerms() {
     document.title = 'Key terms · EcBiz Economics';
     const rows = LESSONS.flatMap(L => pointsFor(L.num).map(p => [p[0], p[1], L])).concat((typeof supplementaryGlossary !== 'undefined' ? supplementaryGlossary : []).map(p => [p[0], p[1], null])).sort((a, b) => a[0].localeCompare(b[0]));
-    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Key terms']])}<header class="page-head"><h1>Key terms</h1></header><div class="filterbar"><input id="tmFilter" type="search" placeholder="Filter terms" aria-label="Filter key terms" autocomplete="off"><span class="hm-note" id="tmCount"></span></div><div class="def-list">${rows.map(r => `<a class="def-item panel" href="${r[2] ? '#' + r[2].id : '#terms'}" data-t="${esc((r[0] + ' ' + r[1]).toLowerCase())}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span><i>${r[2] ? 'Chapter ' + r[2].topic.n + ' · ' + esc(r[2].title) : 'Glossary'}</i></a>`).join('')}</div></div>`;
+    view.innerHTML = `<div class="page">${band('letters', `${crumbs([['#economics', 'Lessons'], ['', 'Key terms']])}<header class="page-head"><h1>Key terms</h1></header>`)}<div class="filterbar"><input id="tmFilter" type="search" placeholder="Filter terms" aria-label="Filter key terms" autocomplete="off"><span class="hm-note" id="tmCount"></span></div><div class="def-list">${rows.map(r => `<a class="def-item panel" href="${r[2] ? '#' + r[2].id : '#terms'}" data-t="${esc((r[0] + ' ' + r[1]).toLowerCase())}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span><i>${r[2] ? 'Chapter ' + r[2].topic.n + ' · ' + esc(r[2].title) : 'Glossary'}</i></a>`).join('')}</div></div>`;
     const f = $('#tmFilter'), apply = () => { const q = f.value.trim().toLowerCase(); let n = 0; $$('.def-item', view).forEach(a => { a.hidden = !!q && !a.dataset.t.includes(q); if (!a.hidden) n++; }); $('#tmCount').textContent = `${n} terms`; }; f.addEventListener('input', apply); apply();
   }
   function cardList() {
@@ -683,10 +687,11 @@
     cleanups.push(FreshCards.mount(view, { storeKey: 'econ.cards', kicker: 'Cambridge IGCSE Economics 0455', crumbs: crumbs([['#economics', 'Lessons'], ['', 'Flashcards']]), cards: cardList(),
       decks: CH.map(T => ({ key: 'c' + T.i, label: T.title, short: T.i < 6 ? 'Chapter ' + T.n : 'Exam skills', hue: `var(--ch${T.i})` })),
       onRecall: (c, before) => { if (before === 'new') points(1, 'Flashcard recalled', 'econ-card:' + c.id); } }));
+    cleanups.push(EconArt.frame(view, 'notes'));
   }
   function vQuiz() {
     document.title = 'Quick quiz · EcBiz Economics'; let ch = store.get('econ.qz', -1);
-    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Quick quiz']])}<header class="page-head"><h1>Quick quiz</h1><p>Ten multiple-choice questions from the Economics question bank.</p></header><div class="quiz-top"><span class="seg" id="qzCh"><button type="button" data-v="-1" class="${ch === -1 ? 'is-on' : ''}">All</button>${CH.slice(0, 6).map(T => `<button type="button" data-v="${T.i}" class="${T.i === ch ? 'is-on' : ''}">Ch ${T.n}</button>`).join('')}</span><button type="button" class="chip" id="qzNew">New quiz</button><span class="quiz-score" id="qzScore"></span></div><div class="quiz panel" style="padding:18px" id="qzBox"><p class="def-wait">Choosing questions…</p></div></div>`;
+    view.innerHTML = `<div class="page">${band('containers', `${crumbs([['#economics', 'Lessons'], ['', 'Quick quiz']])}<header class="page-head"><h1>Quick quiz</h1><p>Ten multiple-choice questions from the Economics question bank.</p></header>`)}<div class="quiz-top"><span class="seg" id="qzCh"><button type="button" data-v="-1" class="${ch === -1 ? 'is-on' : ''}">All</button>${CH.slice(0, 6).map(T => `<button type="button" data-v="${T.i}" class="${T.i === ch ? 'is-on' : ''}">Ch ${T.n}</button>`).join('')}</span><button type="button" class="chip" id="qzNew">New quiz</button><span class="quiz-score" id="qzScore"></span></div><div class="quiz panel" style="padding:18px" id="qzBox"><p class="def-wait">Choosing questions…</p></div></div>`;
     const box = $('#qzBox');
     const score = $('#qzScore');
     let Q = [], right = 0, n = 0, request = 0;
@@ -714,7 +719,7 @@
   }
   function vRecord() {
     document.title = 'My progress · EcBiz Economics';
-    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Your record']])}<header class="page-head"><h1>My progress</h1><a class="chip" href="#tool/progress">Marks and mock results ${ARROW}</a></header><div class="rec-grid">${CH.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<a class="rec-card panel" href="#${T.hash}" style="${hue(T)}"><span class="kicker">${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</span><b>${d} / ${T.lessons.length}</b><span>lessons done</span><div class="meter"><i style="--v:${Math.round(d / T.lessons.length * 100)}%"></i></div></a>`; }).join('')}<div class="rec-card panel" style="--hue:var(--ch1)"><span class="kicker">Multiple choice</span><b>${stats.cr} / ${stats.c}</b><span>answered correctly</span></div>${(() => { const ids = cardList().map(c => c.id), n = FreshCards.summary('econ.cards', ids); return `<a class="rec-card panel" href="#flashcards" style="--hue:var(--ch0)"><span class="kicker">Flashcards</span><b>${n.mastered} / ${ids.length}</b><span>mastered · ${n.learning} learning · ${n.due} due</span><div class="meter"><i style="--v:${Math.round(n.mastered / Math.max(1, ids.length) * 100)}%"></i></div></a>`; })()}</div></div>`;
+    view.innerHTML = `<div class="page">${band('coins', `${crumbs([['#economics', 'Lessons'], ['', 'Your record']])}<header class="page-head"><h1>My progress</h1><a class="chip" href="#tool/progress">Marks and mock results ${ARROW}</a></header>`)}<div class="rec-grid">${CH.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<a class="rec-card panel" href="#${T.hash}" style="${hue(T)}"><span class="kicker">${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</span><b>${d} / ${T.lessons.length}</b><span>lessons done</span><div class="meter"><i style="--v:${Math.round(d / T.lessons.length * 100)}%"></i></div></a>`; }).join('')}<div class="rec-card panel" style="--hue:var(--ch1)"><span class="kicker">Multiple choice</span><b>${stats.cr} / ${stats.c}</b><span>answered correctly</span></div>${(() => { const ids = cardList().map(c => c.id), n = FreshCards.summary('econ.cards', ids); return `<a class="rec-card panel" href="#flashcards" style="--hue:var(--ch0)"><span class="kicker">Flashcards</span><b>${n.mastered} / ${ids.length}</b><span>mastered · ${n.learning} learning · ${n.due} due</span><div class="meter"><i style="--v:${Math.round(n.mastered / Math.max(1, ids.length) * 100)}%"></i></div></a>`; })()}</div></div>`;
   }
 
   /* ---------- clicks ---------- */
@@ -850,16 +855,6 @@
   resEl.addEventListener('click', () => { qIn.value = ''; setTimeout(closeSearch, 0); });
   document.addEventListener('click', e => { if (!e.target.closest('.search')) closeSearch(); });
   document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !bar.hidden) { e.preventDefault(); qIn.focus(); } });
-
-  /* ---------- behind every page: drifting coins ---------- */
-  (function air() {
-    const c = $('#air'), g = c.getContext('2d'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, M = []; let W = 0, H = 0, last = 0;
-    function size() { const d = Math.min(window.devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; c.width = Math.round(W * d); c.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); }
-    size(); for (let i = 0; i < 26; i++) M.push({ x: Math.random() * W, y: Math.random() * H, vy: 6 + Math.random() * 10, r: 3 + Math.random() * 4, a: Math.random() * 6.28 });
-    function draw(dt) { g.clearRect(0, 0, W, H); for (const m of M) { m.y -= m.vy * dt; m.a += dt * 1.2; if (m.y < -20) { m.y = H + 20; m.x = Math.random() * W; } const w = Math.abs(Math.cos(m.a)) * m.r; g.fillStyle = 'rgba(201,154,30,.22)'; g.beginPath(); g.ellipse(m.x, m.y, Math.max(.6, w), m.r, 0, 0, 6.283); g.fill(); g.strokeStyle = 'rgba(201,154,30,.3)'; g.stroke(); } }
-    function frame(t) { requestAnimationFrame(frame); if (document.hidden || !startEl.hidden || t - last < 33) return; const dt = Math.min(.1, (t - last) / 1000); last = t; draw(dt); }
-    addEventListener('resize', () => { size(); draw(0); }); draw(0); if (!still) requestAnimationFrame(frame);
-  })();
 
   /* ---------- boot ---------- */
   bar.hidden = false; measureBar();

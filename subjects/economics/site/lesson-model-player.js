@@ -38,10 +38,11 @@ const EconLessonModelPlayer = (() => {
   }
 
   function drawGraph(canvas, graph, hover) {
-    const width = Math.round(canvas.getBoundingClientRect().width);
+    const width = canvas.offsetWidth;
     if (!width) return;
-    const height = width < 420 ? 230 : 268;
-    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    const height = width < 420 ? 230 : width < 720 ? 268 : 340;
+    const zoom = canvas.getBoundingClientRect().width / width || 1;   // big screens show the page larger
+    const scale = Math.min(window.devicePixelRatio || 1, 2) * zoom;
     if (canvas.style.height !== height + 'px') canvas.style.height = height + 'px';
     const W = Math.round(width * scale), H = Math.round(height * scale);
     if (canvas.width !== W) canvas.width = W;
@@ -312,7 +313,7 @@ const EconLessonModelPlayer = (() => {
     visualHost.addEventListener('pointermove', event => {
       const canvas = canvasOf();
       if (!canvas || event.target !== canvas || event.pointerType === 'touch') return;
-      hover = event.clientX - canvas.getBoundingClientRect().left;
+      const r = canvas.getBoundingClientRect(); hover = (event.clientX - r.left) * (canvas.offsetWidth / r.width || 1);
       if (!raf) redraw();
     });
     visualHost.addEventListener('pointerleave', () => { hover = null; if (!raf) redraw(); });
