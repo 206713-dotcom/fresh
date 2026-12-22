@@ -32,6 +32,13 @@ for (const unit of Object.keys(UNITS)) {
     if (!Object.keys(l.syllabus || {}).length) P(`${at}: no syllabus mapping`);
     const secs = l.sections || []; if (secs.length < 5 || secs.length > 10) P(`${at}: ${secs.length} sections (5–10)`);
     for (const s of secs) { if (!s.h || !Array.isArray(s.p) || !s.p.length) P(`${at}: a section lacks h or p`); const w = words(s.p.join(' ')); if (w < 70 || w > 240) P(`${at}: section "${s.h}" is ${w} words (70–240)`); if (/<[a-z]|\*\*/i.test(JSON.stringify(s))) P(`${at}: markup in "${s.h}"`); }
+    secs.forEach(s => {
+      let n = 0; for (const p of s.p || []) { const m = /^(\d+)\. /.exec(p); if (m) { if (+m[1] !== n + 1) P(`${at}: step ${m[1]} out of order in "${s.h}"`); n = +m[1]; } else n = 0; }
+      if (s.ask == null) return;
+      if (typeof s.ask === 'string' ? !(l.mcq || []).some(q => q.id === s.ask) : !(Number.isInteger(s.ask) && (l.cards || [])[s.ask])) P(`${at}: "${s.h}" asks ${s.ask}, which is not one of the lesson's MCQs or cards`);
+    });
+    const asked = secs.map(s => s.ask).filter(x => x != null); if (new Set(asked).size !== asked.length) P(`${at}: two sections ask the same question`);
+    for (const x of [...(l.tables || []), ...(l.diagrams || [])]) if (x.after != null && !(Number.isInteger(x.after) && secs[x.after])) P(`${at}: "${x.title}" goes after section ${x.after}, which does not exist`);
     const text = [l.summary, ...secs.flatMap(s => [s.h, ...s.p]), ...(l.tables || []).flatMap(t => t.rows.flat())].join(' ').toLowerCase();
     if ((l.tables || []).length < 1) P(`${at}: no table`);
     for (const t of l.tables || []) { n.tables++; if (!t.title || !Array.isArray(t.headers) || !Array.isArray(t.rows) || !t.rows.length) P(`${at}: bad table`); else for (const r of t.rows) if (!Array.isArray(r) || r.length !== t.headers.length) P(`${at}: table "${t.title}" has a row of the wrong length`); }

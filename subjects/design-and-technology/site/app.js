@@ -1,13 +1,13 @@
 /* Blueprint · Fresh Design & Technology (Cambridge IGCSE 0445): the study site.
-   Routes: #start · #learn[/<unit or paper key>] · #<lesson id> · #practise[/mcq|written|paper|challenge[/…]] · #revise[/cards|notes|glossary|hooks[/…]]
+   Routes: #start · #learn[/<unit or paper key>] · #<lesson id>[/<part>] · #practise[/mcq|written|paper|challenge[/…]] · #revise[/cards|notes|glossary|hooks[/…]]
    · #films[/<film id>] · #search/<words> · #lab[/<name>[/<arg>]] · #me[/<name>[/<arg>]]. The workshop and Me tools come from
    site/labs.js (window.DTLabs = { list, render(name, host, arg) }). Saved data: localStorage keys starting "dt." (core.js). */
-import { $, $$, esc, plural, ARROW, TICK, ico, still, store, KEYS, D, UNITS, UNIT, EDITIONS, LABS, ed, chosen, setEd, inEd, edTag, PAPERS, paperOf, lessonsNow, unitLessons, sheetNo, subtopicsNow, sylPoint, subOf, idCmp, load, importLegacy, readMap, mcqMap, writtenMap, lessonScore, mcqNow, writtenNow, cardsNow, filmsNow, glossNow, points } from './core.js?v=9';
-import { cleanups, clean, rich, closeTerm, mcqHtml, writtenHtml, figHtml, mountStills, mountFilm, crumbs, head, unitChip, countWords, FIG, loadFigs, figsReady, techFigHtml, closeZoom } from './ui.js?v=9';
-import { vPractise, dailyState } from './practise.js?v=9';
-import { vRevise, searchIndex, resetSearch } from './revise.js?v=9';
-import { vExams, examStrip } from './exams.js?v=9';
-import { rank } from './search.js?v=9';
+import { $, $$, esc, plural, ARROW, TICK, ico, still, store, KEYS, D, UNITS, UNIT, EDITIONS, LABS, ed, chosen, setEd, inEd, edTag, PAPERS, paperOf, lessonsNow, unitLessons, sheetNo, subtopicsNow, sylPoint, subOf, idCmp, load, importLegacy, readMap, mcqMap, writtenMap, lessonScore, mcqNow, writtenNow, cardsNow, filmsNow, glossNow, points } from './core.js?v=10';
+import { cleanups, clean, rich, closeTerm, mcqHtml, writtenHtml, figHtml, mountStills, mountFilm, crumbs, head, unitChip, countWords, FIG, loadFigs, figsReady, techFigHtml, closeZoom } from './ui.js?v=10';
+import { vPractise, dailyState } from './practise.js?v=10';
+import { vRevise, searchIndex, resetSearch } from './revise.js?v=10';
+import { vExams, examStrip } from './exams.js?v=10';
+import { rank } from './search.js?v=10';
 
 const view = $('#view');
 const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
@@ -35,7 +35,7 @@ addEventListener('dt-edition', () => { drawYear(); route(true); });
 function vStart() {
   document.title = 'Blueprint · Fresh Design & Technology';
   const L = lessonsNow(), R = readMap(), done = L.filter(l => R[l.id]).length, M = mcqMap(), qs = mcqNow(), ans = qs.filter(q => M[q.id]).length, e = ed(), c = chosen();
-  const last = store.get(KEYS.ui, {}).last, lastL = last && D.byId[last] && inEd(D.byId[last]) ? D.byId[last] : null, next = lastL || L.find(l => !R[l.id]) || L[0];
+  const last = store.get(KEYS.ui, {}).last, lastL = last && D.byId[last] && inEd(D.byId[last]) ? D.byId[last] : null, next = lastL || L.find(l => !R[l.id]) || L[0], nextAt = next && !R[next.id] ? placeNow(next) : '';
   const PARTS = window.DTHero ? window.DTHero.PARTS : [];
   const dly = dailyState(), mis = qs.filter(q => M[q.id] && !M[q.id].lastOk).length;
   const quick = `      ${examStrip()}
@@ -43,7 +43,7 @@ function vStart() {
       ${mis ? `<a class="home-mis" href="#practise/mcq/mistakes">${plural(mis, 'mistake')} to redo ${ARROW}</a>` : ''}
       <a class="home-mis home-ml" href="#me/profile">Master link: take your progress to another device ${ARROW}</a>
       <nav class="home-quick" aria-label="Quick links">
-       <a class="is-main" href="#${next ? esc(next.id) : 'learn'}"><b>${lastL ? 'Continue' : 'Start learning'} ${ARROW}</b><span>${next ? esc(sheetNo(next) + ' · ' + next.title) : 'The syllabus map'}</span></a>
+       <a class="is-main" href="#${next ? esc(next.id) : 'learn'}"><b>${lastL ? 'Continue' : 'Start learning'} ${ARROW}</b><span>${next ? esc(sheetNo(next) + ' · ' + next.title + (nextAt ? ' · ' + nextAt : '')) : 'The syllabus map'}</span></a>
        <a href="#practise"><b>Practise</b><span>Quick questions and written answers, marked</span></a>
        <a href="#exams" class="is-exams"><b>Exams &amp; mocks</b><span>Mock plan, past papers and full mocks</span></a>
        <a href="#lab"><b>Workshop</b><span>Sketch, 3D views and labs</span></a>
@@ -128,8 +128,8 @@ function vLearn(arg) {
       <header class="reg-head"><span class="reg-n">${u.n}</span><div><h3>${esc(u.title)}</h3><p>${esc(u.blurb)}</p></div><div class="reg-meta"><span class="meter" role="img" aria-label="${d} of ${ls.length} lessons done"><i style="width:${ls.length ? d / ls.length * 100 : 0}%"></i></span><small>${d} / ${ls.length} done</small><span class="reg-acts"><a class="chip" href="#practise/mcq/${u.key}">Practise</a><a class="chip" href="#revise/cards/${u.key}">Cards</a></span></div></header>
       <ol class="reg-list">${rows || '<li class="reg-l is-empty"><span class="reg-no">—</span><span class="reg-t"><b>Lessons being drawn</b><span>This unit is on its way.</span></span></li>'}</ol></article>`;
   };
-  const row = l => { const s = lessonScore(l), f = (l.films || []).length; return `<li class="reg-l${R[l.id] ? ' is-done' : ''}"><a href="#${esc(l.id)}"><span class="reg-no">${sheetNo(l)}</span><span class="reg-t"><b>${esc(l.title)}${edTag(l)}</b><span>${esc(l.summary || '')}</span></span><span class="reg-st">${f ? `<i class="st-film" title="Has a film">${ico('<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/>')}</i>` : ''}${s.done ? `<i class="st-q" title="Questions right last time">${s.right}/${s.total}</i>` : ''}${R[l.id] ? `<i class="st-done" title="Done">${TICK}</i>` : ''}</span></a></li>`; };
-  view.innerHTML = `<div class="page">${head(EDITIONS[e].label, 'The syllabus map', `Every lesson in the order of the ${e === '2027' ? '2027' : '2028–2030'} syllabus. Open a sheet, read it, then check yourself at the bottom.`)}
+  const row = l => { const s = lessonScore(l), f = (l.films || []).length; return `<li class="reg-l${R[l.id] ? ' is-done' : ''}"><a href="#${esc(l.id)}"><span class="reg-no">${sheetNo(l)}</span><span class="reg-t"><b>${esc(l.title)}${edTag(l)}</b><span>${esc(l.summary || '')}</span></span><span class="reg-st">${!R[l.id] && placeNow(l) ? `<i class="st-at" title="Where you stopped">${placeNow(l)}</i>` : ''}${f ? `<i class="st-film" title="Has a film">${ico('<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/>')}</i>` : ''}${s.done ? `<i class="st-q" title="Questions right last time">${s.right}/${s.total}</i>` : ''}${R[l.id] ? `<i class="st-done" title="Done">${TICK}</i>` : ''}</span></a></li>`; };
+  view.innerHTML = `<div class="page">${head(EDITIONS[e].label, 'The syllabus map', `Every lesson in the order of the ${e === '2027' ? '2027' : '2028–2030'} syllabus. Open a sheet, work through it a part at a time, then check yourself at the end.`)}
     ${L.length ? '' : `<div class="empty-sheet"><b>The lesson sheets are being drawn.</b><p>While they are on their way, the ${plural(writtenNow().length, 'written question')} and ${plural(mcqNow().length, 'multiple-choice question')} from RM Revise are ready in <a href="#practise">Practise</a>, and the glossary is in <a href="#revise/glossary">Revise</a>.</p></div>`}
     <nav class="paper-jump" aria-label="Papers">${papers.map(p => `<a href="#learn/${p.key}" data-jump="paper-${p.key}"><b>${esc(p.title)}</b><span>${plural(p.lessons.length, 'lesson')}</span></a>`).join('')}</nav>
     <nav class="unit-jump spy" aria-label="Units">${UNITS.filter(u => papers.some(p => p.key === u.paper)).map(u => `<a href="#learn/${u.key}" data-jump="unit-${u.key}" style="--hue:${u.hue}"><i aria-hidden="true"></i>${u.n} · ${esc(u.short)}</a>`).join('')}${papers.some(p => p.key === 'proj') ? '<a href="#learn/project" data-jump="unit-project" style="--hue:#0d2a4a"><i aria-hidden="true"></i>Project</a>' : ''}</nav>
@@ -142,8 +142,34 @@ function vLearn(arg) {
 }
 const UNITS_OF = { design: ['1.1', '1.2', '1.3'], systems: ['1.4', '1.5', '1.6', '1.7', '1.8'], materials: ['2.1'], making: ['2.2', '2.3', '2.4', '2.5'] };
 
-/* ---------- a lesson: the specification sheet ---------- */
-function vLesson(l) {
+/* ---------- a lesson: the specification sheet ----------
+   A sheet opens one part at a time: each section with its own drawings and one question, then the film and exam tips, then
+   Check yourself. The place is kept (dt.place), so #<lesson id> opens where the student stopped and #<lesson id>/<n> opens a
+   part. "Show the whole sheet" (dt.ui.whole) puts everything on one page instead. */
+const places = () => store.get(KEYS.place, {});
+// "part 4 of 9" while a sheet is part-read, or nothing
+function placeNow(l) { const p = places()[l.id]; return p && p.at > 1 && p.of ? `part ${Math.min(p.at, p.of)} of ${p.of}` : ''; }
+// a section's text: "1. " lines make numbered steps, "- " lines a list, and a quoted exam question gets its own box
+function proseHtml(ps, ctx) {
+  const out = []; let list = null;
+  for (const p of ps) {
+    const m = /^(?:(\d+)\.|-) ([\s\S]+)$/.exec(p), kind = m && (m[1] ? 'ol' : 'ul');
+    if (m) { if (!list || list.kind !== kind) out.push(list = { kind, items: [] }); list.items.push(`<li>${rich(m[2], ctx)}</li>`); continue; }
+    list = null;
+    const x = /^(A typical [^:"]+): "([\s\S]+)"\.?$/.exec(p);
+    out.push(x ? `<div class="exam-q"><p>${esc(x[1])}</p><blockquote>${rich(x[2], ctx)}</blockquote></div>` : `<p>${rich(p, ctx)}</p>`);
+  }
+  return out.map(x => typeof x === 'string' ? x : `<${x.kind} class="${x.kind === 'ol' ? 'steps' : 'points'}">${x.items.join('')}</${x.kind}>`).join('');
+}
+// the question at the end of a part: a multiple-choice question of the lesson (its id) or a flashcard to say from memory (its number)
+function askHtml(l, ask) {
+  const q = typeof ask === 'string' ? (l.mcq || []).find(x => x.id === ask) : null, c = Number.isInteger(ask) ? (l.cards || [])[ask] : null;
+  if (q) return `<section class="ask"><h3>Quick question</h3>${mcqHtml({ ...q, lesson: l.id }, 0, { fresh: true })}</section>`;
+  if (c) return `<section class="ask"><h3>Say it before you look</h3><div class="recall"><p class="q-text">${esc(c.front)}</p>${/\?$/.test(c.front) ? '' : '<p class="hm-note">What do you remember about it?</p>'}<details><summary>Show the answer</summary><p>${esc(c.back)}</p></details></div></section>`;
+  return '';
+}
+let SHEET = null;   // the sheet on screen: { id, show(n) }
+function vLesson(l, part) {
   try { const r = store.get('dt.recent', []).filter(x => x !== l.id); r.unshift(l.id); store.set('dt.recent', r.slice(0, 5)); } catch (e) { }
   const e = ed(), ls = lessonsNow(), i = ls.indexOf(l), prev = ls[i - 1], next = ls[i + 1], R = readMap(), u = UNIT[l.unit];
   document.title = `${l.title} · Blueprint`;
@@ -152,21 +178,43 @@ function vLesson(l) {
   const secs = (l.sections || []).filter(inEd), tables = (l.tables || []).filter(inEd), diags = (l.diagrams || []).filter(inEd);
   const kw = new Set((l.keywords || []).map(k => String(k).toLowerCase())), seenGl = new Set(), rctx = { kw, seenGl };
   const words = secs.reduce((a, s) => a + s.p.join(' ').split(/\s+/).length, 0), mins = Math.max(4, Math.round(words / 160 + (l.mcq || []).length * 0.5 + (l.written || []).reduce((a, q) => a + q.marks, 0) * 0.7));
-  // tables and figures sit after the sections they belong with: spread evenly through the sheet
-  const extras = [...diags.map((d, k) => ({ d, k })), ...tables.map(t => ({ t }))], per = secs.length ? Math.ceil(extras.length / secs.length) : extras.length;
+  // tables and figures sit after the section their "after" names (its place in the full list of sections); when that section is
+  // for the other exam year they follow the one before it, and with no "after" they come at the end
+  const all = l.sections || [], at = after => { let n = Number.isInteger(after) && after >= 0 ? Math.min(after, all.length - 1) : all.length - 1; while (n > 0 && !inEd(all[n])) n--; return Math.max(0, secs.indexOf(all[n])); };
+  const extras = [...diags.map((d, k) => ({ d, k, at: at(d.after) })), ...tables.map(t => ({ t, at: at(t.after) }))];
   let fig = 0;
   const tableHtml = t => `<div class="tbl" tabindex="0" role="region" aria-label="${esc(t.title)}"><table><caption>${esc(t.title)}${edTag(t)}</caption><thead><tr>${t.headers.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, j) => j ? `<td>${rich(c, rctx)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>${t.note ? `<p class="tbl-note">${esc(t.note)}</p>` : ''}</div>`;
   // technical drawings (site/figures.js) go straight after the section the figure map names; the rest at the end
-  const tech = FIG.map[l.id] || [], last = Math.max(0, secs.length - 1), techAt = k => tech.filter(f => (Number.isInteger(f.after) && f.after >= 0 ? Math.min(f.after, last) : last) === k).map(f => techFigHtml(f.key, { n: ++fig, title: f.title, caption: f.caption })).join('');
-  const body = secs.map((s, k) => {
+  const tech = FIG.map[l.id] || [], techAt = k => tech.filter(f => at(f.after) === k).map(f => techFigHtml(f.key, { n: ++fig, title: f.title, caption: f.caption })).join('');
+  const whole = !!ui.whole;
+  const secHtml = secs.map((s, k) => {
     const sctx = { ...rctx, seenKw: new Set() };
-    const own = techAt(k), mine = extras.slice(k * per, (k + 1) * per).map(x => x.t ? tableHtml(x.t) : figHtml(x.d, ++fig, x.k)).join('');
-    return `<section class="part" id="s${k + 1}"><h2><span class="part-n">${String(k + 1).padStart(2, '0')}</span>${esc(s.h)}${edTag(s)}</h2>${s.p.map(p => `<p>${rich(p, sctx)}</p>`).join('')}</section>${own}${mine}`;
-  }).join('') + (secs.length ? '' : techAt(0)) + extras.slice(secs.length * per).map(x => x.t ? tableHtml(x.t) : figHtml(x.d, ++fig, x.k)).join('');
+    return `<section class="part" id="s${k + 1}"><h2><span class="part-n">${String(k + 1).padStart(2, '0')}</span>${esc(s.h)}${edTag(s)}</h2>${proseHtml(s.p, sctx)}</section>${techAt(k)}${extras.filter(x => x.at === k).map(x => x.t ? tableHtml(x.t) : figHtml(x.d, ++fig, x.k)).join('')}${whole ? '' : askHtml(l, s.ask)}`;
+  });
   const films = (l.films || []).filter(f => f && f.scenes && f.scenes.length), mcq = (l.mcq || []), wr = (l.written || []);
   const lab = l.lab && LABS[l.lab] ? l.lab : null;
   const done = !!R[l.id];
-  view.innerHTML = `<article class="page lesson" style="--hue:${u.hue}">
+  const briefHtml = `<details class="brief" id="brief"${whole || innerWidth > 1020 ? ' open' : ''}><summary><h2>What the syllabus says</h2></summary>${pts.length ? `<ul>${pts.map(p => `<li><span class="brief-id">${esc(p.id)}</span><span>${esc(p.text)}</span></li>`).join('')}</ul>` : '<p class="hm-note">This sheet supports the whole course rather than one syllabus point.</p>'}<p class="brief-src">${esc(EDITIONS[e].label)} syllabus${ids.length ? ' · ' + esc((subOf(ids[0]) || {}).title || '') : ''}</p></details>`;
+  const filmHtml = films.length ? `<section class="part film-part" id="film"><h2><span class="part-n">▶</span>Watch it</h2>${films.map((f, k) => `<div data-film="${k}"></div>`).join('')}</section>` : '';
+  const notesHtml = `<div class="notes-pair">
+          ${(l.tips || []).length ? `<section class="note tips"><h2>Exam tips</h2><ul>${l.tips.map(t => `<li>${rich(t, { kw, seenKw: new Set() })}</li>`).join('')}</ul></section>` : ''}
+          ${(l.mistakes || []).length ? `<section class="note mistakes"><h2>Common mistakes</h2><ul>${l.mistakes.map(t => `<li>${rich(t, { kw, seenKw: new Set() })}</li>`).join('')}</ul></section>` : ''}
+        </div>`;
+  const checkHtml = mcq.length || wr.length ? `<section class="check" id="check"><h2>Check yourself</h2><p class="hm-note">${mcq.length ? plural(mcq.length, 'quick question') : ''}${mcq.length && wr.length ? ', then ' : ''}${wr.length ? plural(wr.length, 'exam-style question') + ' marked on this device' : ''}.</p>
+          ${mcq.length ? `${whole ? '' : '<p class="check-had" id="checkHad" hidden></p>'}<div class="check-mcq">${mcq.map((q, k) => mcqHtml({ ...q, lesson: l.id }, k + 1)).join('')}</div><p class="check-score" id="checkScore" aria-live="polite"></p>` : ''}
+          ${wr.length ? `<div class="check-wr"><h3>Written questions</h3>${wr.map((q, k) => writtenHtml(q, { n: k + 1 })).join('')}</div>` : ''}
+        </section>` : '';
+  const doneHtml = `<div class="spec-done"><p>${done ? 'You have finished this sheet.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn${done ? ' ghost' : ''}" data-act="done" aria-pressed="${done}">${done ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
+        <nav class="spec-pn" aria-label="Previous and next lesson">${prev ? `<a href="#${esc(prev.id)}"><small>Previous · ${sheetNo(prev)}</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a class="nx" href="#${esc(next.id)}"><small>Next · ${sheetNo(next)}</small><b>${esc(next.title)}</b></a>` : `<a class="nx" href="#practise/mcq/${l.unit}"><small>End of the map</small><b>Practise this unit</b></a>`}</nav>`;
+  // the parts of the sheet, in order; the last one is Check yourself
+  const recap = films.length ? 'Watch it, tips and mistakes' : 'Tips and mistakes';
+  const parts = [...secs.map((s, k) => ({ t: s.h, html: secHtml[k] })), ...(films.length || (l.tips || []).length || (l.mistakes || []).length ? [{ t: recap, html: filmHtml + notesHtml }] : []), { t: 'Check yourself', html: checkHtml + doneHtml }], N = parts.length, to = n => `#${esc(l.id)}/${n}`;
+  const partHtml = (p, k) => `<div class="step" data-step="${k + 1}" role="group" aria-label="Part ${k + 1} of ${N}: ${esc(p.t)}"${k ? ' hidden' : ''}>${k ? '' : briefHtml}${p.html}
+        <nav class="step-pn" aria-label="Parts of this sheet">${k ? `<a class="btn ghost" href="${to(k)}">${ARROW}Back</a>` : ''}${k < N - 1 ? `<a class="btn nx" href="${to(k + 2)}"><span><small>Next</small> ${esc(parts[k + 1].t)}</span>${ARROW}</a>` : ''}</nav>${k ? '' : '<p class="step-save">Your place is saved, so you can stop after any part and pick it up later.</p>'}</div>`;
+  const listHtml = () => `<ol class="part-list">${parts.map((p, k) => `<li><a href="${to(k + 1)}" data-part="${k + 1}"><span class="pl-n" aria-hidden="true">${k + 1}</span><span>${esc(p.t)}</span></a></li>`).join('')}</ol><button type="button" class="chip" data-whole="1">Show the whole sheet on one page</button>`;
+  const stripHtml = `<nav class="spec-index" aria-label="On this sheet"><button type="button" data-whole="0">One part at a time</button><a href="#${esc(l.id)}" data-to="brief">Syllabus</a>${secs.map((s, k) => `<a href="#${esc(l.id)}" data-to="s${k + 1}">${String(k + 1).padStart(2, '0')} ${esc(s.h)}</a>`).join('')}${films.length ? `<a href="#${esc(l.id)}" data-to="film">Film</a>` : ''}${mcq.length || wr.length ? `<a href="#${esc(l.id)}" data-to="check">Check yourself</a>` : ''}</nav>`;
+  const barHtml = `<nav class="step-bar" aria-label="Parts of this sheet"><a class="sb-a sb-back" aria-label="Previous part">${ARROW}</a><button type="button" class="sb-t" aria-expanded="false" aria-controls="sbList"><small></small><b></b></button><a class="sb-a sb-on" aria-label="Next part">${ARROW}</a><i class="sb-meter" aria-hidden="true"><i></i></i><div class="sb-list" id="sbList" hidden>${listHtml()}</div></nav>`;
+  view.innerHTML = `<article class="page lesson${whole ? '' : ' in-parts'}" style="--hue:${u.hue}">
     <div class="page-tools">${crumbs([['#learn', 'Learn'], ['#learn/' + u.key, `${u.n} · ${u.title}`], ['', l.title]])}
       <nav class="pager" aria-label="Lessons">${prev ? `<a class="prev" href="#${esc(prev.id)}" title="Previous: ${esc(prev.title)}">${ARROW}<span>Previous</span></a>` : '<a class="prev" aria-disabled="true">' + ARROW + '<span>Previous</span></a>'}<span class="pager-n">${sheetNo(l)} · ${i + 1} of ${ls.length}</span>${next ? `<a class="nx" href="#${esc(next.id)}" title="Next: ${esc(next.title)}"><span>Next</span>${ARROW}</a>` : `<a class="nx" href="#practise/mcq/${l.unit}" title="Practise this unit"><span>Practise</span>${ARROW}</a>`}</nav></div>
     <header class="spec-head">
@@ -179,36 +227,75 @@ function vLesson(l) {
         <div><dt>Status</dt><dd class="spec-status">${done ? 'Done ✓' : 'To do'}</dd></div>
       </dl>
     </header>
-    <nav class="spec-index" aria-label="On this sheet"><a href="#${esc(l.id)}" data-to="brief">Syllabus</a>${secs.map((s, k) => `<a href="#${esc(l.id)}" data-to="s${k + 1}">${String(k + 1).padStart(2, '0')} ${esc(s.h)}</a>`).join('')}${films.length ? `<a href="#${esc(l.id)}" data-to="film">Film</a>` : ''}${mcq.length || wr.length ? `<a href="#${esc(l.id)}" data-to="check">Check yourself</a>` : ''}</nav>
+    ${whole ? stripHtml : barHtml}
     <div class="spec-body">
       <div class="spec-main">
-        <section class="brief" id="brief"><h2>What the syllabus says</h2>${pts.length ? `<ul>${pts.map(p => `<li><span class="brief-id">${esc(p.id)}</span><span>${esc(p.text)}</span></li>`).join('')}</ul>` : '<p class="hm-note">This sheet supports the whole course rather than one syllabus point.</p>'}<p class="brief-src">${esc(EDITIONS[e].label)} syllabus${ids.length ? ' · ' + esc((subOf(ids[0]) || {}).title || '') : ''}</p></section>
-        ${body}
-        ${films.length ? `<section class="part film-part" id="film"><h2><span class="part-n">▶</span>Watch it</h2>${films.map((f, k) => `<div data-film="${k}"></div>`).join('')}</section>` : ''}
-        <div class="notes-pair">
-          ${(l.tips || []).length ? `<section class="note tips"><h2>Exam tips</h2><ul>${l.tips.map(t => `<li>${rich(t, { kw, seenKw: new Set() })}</li>`).join('')}</ul></section>` : ''}
-          ${(l.mistakes || []).length ? `<section class="note mistakes"><h2>Common mistakes</h2><ul>${l.mistakes.map(t => `<li>${rich(t, { kw, seenKw: new Set() })}</li>`).join('')}</ul></section>` : ''}
-        </div>
-        ${mcq.length || wr.length ? `<section class="check" id="check"><h2>Check yourself</h2><p class="hm-note">${mcq.length ? plural(mcq.length, 'quick question') : ''}${mcq.length && wr.length ? ', then ' : ''}${wr.length ? plural(wr.length, 'exam-style question') + ' marked on this device' : ''}.</p>
-          ${mcq.length ? `<div class="check-mcq">${mcq.map((q, k) => mcqHtml({ ...q, lesson: l.id }, k + 1)).join('')}</div><p class="check-score" id="checkScore" aria-live="polite"></p>` : ''}
-          ${wr.length ? `<div class="check-wr"><h3>Written questions</h3>${wr.map((q, k) => writtenHtml(q, { n: k + 1 })).join('')}</div>` : ''}
-        </section>` : ''}
-        <div class="spec-done"><p>${done ? 'You have finished this sheet.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn${done ? ' ghost' : ''}" data-act="done" aria-pressed="${done}">${done ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
-        <nav class="spec-pn" aria-label="Previous and next lesson">${prev ? `<a href="#${esc(prev.id)}"><small>Previous · ${sheetNo(prev)}</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a class="nx" href="#${esc(next.id)}"><small>Next · ${sheetNo(next)}</small><b>${esc(next.title)}</b></a>` : `<a class="nx" href="#practise/mcq/${l.unit}"><small>End of the map</small><b>Practise this unit</b></a>`}</nav>
+        ${whole ? briefHtml + secHtml.join('') + filmHtml + notesHtml + checkHtml + doneHtml : parts.map(partHtml).join('')}
       </div>
       <aside class="spec-margin" aria-label="Key words, tips and the workshop">
+        ${whole ? '' : `<nav class="m-card list-card" aria-label="Parts of this sheet"><h2>On this sheet</h2>${listHtml()}</nav>`}
         ${(l.keywords || []).length ? `<section class="m-card kw-card"><h2>Key words</h2><div class="kw-list">${l.keywords.map(k => { const g = D.gByKey.get(String(k).toLowerCase()); return g ? `<button type="button" class="kw-chip" data-gl="${esc(g.key)}" aria-haspopup="dialog" aria-expanded="false">${esc(k)}</button>` : `<span class="kw-chip">${esc(k)}</span>`; }).join('')}</div></section>` : ''}
         ${lab ? `<a class="m-card lab-card" href="#lab/${lab}"><span class="kicker">Try it in the workshop</span><b>${esc(LABS[lab])}</b><span>Open the ${esc(LABS[lab].toLowerCase())} ${ARROW}</span></a>` : ''}
         <section class="m-card prog-card"><h2>Your sheet</h2><p id="sheetProg"></p><a class="chip" href="#practise/mcq/${esc(l.id)}">More questions on this</a> <a class="chip" href="#revise/cards/${l.unit}">Flashcards</a></section>
       </aside>
     </div>
   </article>`;
-  mountStills(view, diags);
-  $$('[data-film]', view).forEach(el => mountFilm(el, films[+el.dataset.film]));
-  countWords(view); sheetProg(l); spy($('.spec-index', view), 'to');
+  // drawings and films need their real width, so each part's are drawn when it is first shown
+  const drawn = new Set(), art = host => { if (!host || drawn.has(host)) return; drawn.add(host); mountStills(host, diags); $$('[data-film]', host).forEach(el => mountFilm(el, films[+el.dataset.film])); };
+  countWords(view); sheetProg(l);
+  if (whole) { art($('.spec-main', view)); spy($('.spec-index', view), 'to'); if (part) { const t = $('#s' + part, view); if (t) requestAnimationFrame(() => t.scrollIntoView({ block: 'start' })); } }
+  else partsView(l, parts, part, art);
   view.addEventListener('dt-answer', onAns);
   cleanups.push(() => view.removeEventListener('dt-answer', onAns));
   function onAns() { sheetProg(l); }
+}
+// one part of the sheet at a time: which one is on screen, the bar, the list of parts and the saved place
+function partsView(l, parts, part, art) {
+  const el = $('.lesson', view), N = parts.length, steps = $$('.step', el), bar = $('.step-bar', el), btn = $('.sb-t', bar), list = $('.sb-list', bar), main = $('.spec-main', el);
+  const clamp = n => Math.max(1, Math.min(N, n | 0)), was = places()[l.id], resumed = !part && was && was.at > 1 && !readMap()[l.id];
+  const open = on => { list.hidden = !on; btn.setAttribute('aria-expanded', on); };
+  let cur = 0;
+  function show(n, first) {
+    cur = n = clamp(n);
+    steps.forEach((s, k) => { s.hidden = k !== n - 1; }); art(steps[n - 1]);
+    const all = places(), p = all[l.id] || {}, seen = [...new Set([...(p.seen || []), n])].sort((a, b) => a - b);
+    all[l.id] = { at: n, of: N, seen, t: Date.now() }; store.set(KEYS.place, all);
+    el.classList.toggle('is-later', n > 1); el.classList.toggle('is-last', n === N);
+    $('small', btn).textContent = `Part ${n} of ${N}`; $('b', btn).textContent = parts[n - 1].t; $('.sb-meter i', bar).style.width = n / N * 100 + '%';
+    for (const [sel, to] of [['.sb-back', n - 1], ['.sb-on', n + 1]]) { const a = $(sel, bar); if (to < 1 || to > N) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); } else { a.href = `#${l.id}/${to}`; a.removeAttribute('aria-disabled'); } }
+    $$('[data-part]', el).forEach(a => { const k = +a.dataset.part; a.classList.toggle('is-seen', seen.includes(k) && k !== n); if (k === n) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+    open(false); if (n === N) checkPart();
+    const note = $('.resume', main); if (note && !first) note.remove();
+    if (first && n === 1) return;
+    // the part starts just under the bar, and the keyboard and screen readers go to its heading
+    if (main.getBoundingClientRect().top + scrollY < innerHeight * 0.26) window.scrollTo(0, 0); else main.scrollIntoView({ block: 'start' });
+    if (!first) { const h = $('.part h2, .check h2', steps[n - 1]) || $('h2', steps[n - 1]); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+  }
+  // Check yourself leaves out the questions answered right on the way through; a wrong one is asked again
+  function checkPart() {
+    const asked = $$('.ask .mcq[data-done="right"]', el).map(f => f.dataset.mcq), had = $('#checkHad', el); if (!had) return;
+    const again = had.dataset.again === '1'; let q = 0;
+    $$('.check-mcq > .mcq', el).forEach(f => { f.hidden = !again && !f.dataset.done && asked.includes(f.dataset.mcq); if (!f.hidden) { const no = $('.q-no', f); if (no) no.textContent = 'Q' + (++q); } });
+    const gone = $$('.check-mcq > .mcq[hidden]', el).length;
+    had.hidden = !gone; had.innerHTML = gone ? `You got ${gone === 1 ? 'one of these' : gone + ' of these'} right on the way through, so ${gone === 1 ? 'it is' : 'they are'} left out here. <button type="button" class="chip" data-again>Ask me ${gone === 1 ? 'it' : 'them'} again</button>` : '';
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('.sb-t')) { open(list.hidden); return; }
+    if (e.target.closest('[data-again]')) { const had = $('#checkHad', el); had.dataset.again = '1'; checkPart(); const f = $('.check-mcq .opt', el); if (f) f.focus({ preventScroll: true }); }
+  });
+  const away = e => { if (!list.hidden && !(e.target.closest && e.target.closest('.step-bar'))) open(false); };
+  const esc1 = e => { if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); open(false); btn.focus({ preventScroll: true }); } };
+  // printing gives the whole sheet
+  const print = () => { el.classList.add('is-printing'); steps.forEach(art); };
+  const printed = () => el.classList.remove('is-printing');
+  document.addEventListener('click', away); document.addEventListener('keydown', esc1); addEventListener('beforeprint', print); addEventListener('afterprint', printed);
+  cleanups.push(() => { SHEET = null; document.removeEventListener('click', away); document.removeEventListener('keydown', esc1); removeEventListener('beforeprint', print); removeEventListener('afterprint', printed); });
+  const n = clamp(part || (resumed ? was.at : 1));
+  if (resumed && n > 1) { const p = document.createElement('p'); p.className = 'resume'; p.innerHTML = `You stopped here last time. <a href="#${esc(l.id)}/1">Start from part 1</a>`; main.prepend(p); }
+  SHEET = { id: l.id, show };
+  // the address names the part, so Back goes back a part and a reload keeps the place
+  if (!part) { try { history.replaceState(history.state, '', `#${l.id}/${n}`); } catch (e) { } }
+  show(n, true);
 }
 // a strip of jump links (data-to or data-jump): the link of the part on screen is marked, and kept in view in the strip
 function spy(nav, attr) {
@@ -238,6 +325,8 @@ function sheetProg(l) {
 view.addEventListener('click', e => {
   const to = e.target.closest('[data-to]'); if (to) { e.preventDefault(); const t = document.getElementById(to.dataset.to); if (t) { t.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } return; }
   const j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); return; }
+  const wh = e.target.closest('[data-whole]');
+  if (wh) { const u = store.get(KEYS.ui, {}); u.whole = wh.dataset.whole === '1'; store.set(KEYS.ui, u); route(true); window.scrollTo(0, 0); view.focus({ preventScroll: true }); return; }
   const act = e.target.closest('[data-act="done"]');
   if (act) {
     const id = (/^#(?:lesson\/)?([\w-]+)/.exec(location.hash) || [])[1], l = D.byId[id]; if (!l) return;
@@ -397,12 +486,17 @@ function vSearch(q) {
 let lastHash = '';
 const hashNow = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return location.hash.slice(1); } };
 // pages that show technical drawings wait (briefly) for figures.js and the figure map
-const wantsFigs = h => { const [a, b] = h.split('/'); return D.byId[h] || (a === 'lesson' && D.byId[b]) || (a === 'revise' && b === 'notes') || ((a === 'practise' || a === 'practice') && b === 'mock'); };
+// #<lesson id>, #<lesson id>/<part> and the older #lesson/<lesson id>
+const lessonAt = h => { const [a, b, c] = h.split('/'), [id, n] = a === 'lesson' ? [b, c] : [a, b]; return D.byId[id] ? { l: D.byId[id], n: Math.max(0, Math.floor(+n) || 0) } : null; };
+const wantsFigs = h => { const [a, b] = h.split('/'); return !!lessonAt(h) || (a === 'revise' && b === 'notes') || ((a === 'practise' || a === 'practice') && b === 'mock'); };
 function route(keepScroll) {
   let h = hashNow();
   if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } h = 'start'; }
   if (/(^|[#&?])(sync|card|class)=/.test(h)) loadLabs().catch(() => { });   // the workshop opens these links
   if (!FIG.ready && !FIG.late && wantsFigs(h)) { const at = location.hash; figsReady().then(() => { if (location.hash === at) route(keepScroll); }); return; }
+  const les = lessonAt(h);
+  // another part of the sheet on screen: show it, keeping what has been answered so far
+  if (les && les.n && !keepScroll && SHEET && SHEET.id === les.l.id) { closeTerm(true); palClose(); closeZoom(); if (h !== lastHash) SHEET.show(les.n); lastHash = h; return; }
   clean(); closeTerm(true); palClose(); closeZoom();
   const [a, b, ...rest] = h.split('/'), c = rest.join('/');
   // a new page starts at the top (before it is drawn, so a page that opens part-way down, such as a question set
@@ -420,8 +514,7 @@ function route(keepScroll) {
     else if (a === 'lab' || a === 'workshop') { nav = ['exam', 'success', 'cheats'].includes(b) ? 'exams' : 'lab'; vLab(b, c); }
     else if (a === 'me') { nav = 'me'; vMe(b, c); }   // the shop and leaderboard are Me's tabs
     else if (a === 'search') { vSearch(h.slice(7)); }
-    else if (a === 'lesson' && D.byId[b]) { nav = 'learn'; vLesson(D.byId[b]); }
-    else if (D.byId[h]) { nav = 'learn'; if (inEd(D.byId[h])) vLesson(D.byId[h]); else notThisYear(D.byId[h]); }
+    else if (les) { nav = 'learn'; if (inEd(les.l) || a === 'lesson') vLesson(les.l, les.n); else notThisYear(les.l); }
     else { nav = 'learn'; vLearn(); }
   } catch (err) {
     // one broken part of a page must not break the site: say so, and keep the menus working
@@ -434,7 +527,7 @@ function route(keepScroll) {
   $$('#rail [data-nav]').forEach(x => { const on = x.dataset.nav === nav; x.classList.toggle('is-on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   document.body.dataset.route = a || 'start';
   if (fresh && lastHash) view.focus({ preventScroll: true });
-  lastHash = h;
+  lastHash = hashNow();
 }
 // tabs across the top of every Practise and Revise page, so the next tool is one tap away
 const TABS = {

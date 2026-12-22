@@ -6,8 +6,8 @@
    ticks. After marking: model answers, examiner tips and the lessons to revisit.
    Saved on this device only: the sitting in progress (dt.mockrun), finished attempts (dt.mocks) and sketches (IndexedDB
    "dt-sketches"). Everything read from storage or the paper file is escaped before it is shown. */
-import { $, $$, esc, plural, ARROW, TICK, store, KEYS, D, EDITIONS, ed, setEd, inEd, points, still, sheetNo } from './core.js?v=9';
-import { cleanups, crumbs, head, CMD, techFigHtml } from './ui.js?v=9';
+import { $, $$, esc, plural, ARROW, TICK, store, KEYS, D, EDITIONS, ed, setEd, inEd, points, still, sheetNo } from './core.js?v=10';
+import { cleanups, crumbs, head, CMD, techFigHtml } from './ui.js?v=10';
 
 /* ---------- the papers file (loaded only when a mock page opens) ---------- */
 const P = { list: null, p: null, missing: false };

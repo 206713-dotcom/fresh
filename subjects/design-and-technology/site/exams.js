@@ -2,9 +2,9 @@
    four-step plan that lights up the step to do now. Route: #exams (also #exam, #mocks).
    The mock date is saved on this device only (dt.mockdate). The real papers' times and marks come from
    site/content/papers.json through mock.js, so nothing here is typed in twice. */
-import { esc, plural, ARROW, store, KEYS, EDITIONS, ed, lessonsNow, mcqMap, mcqNow, writtenMap, writtenNow } from './core.js?v=9';
-import { head } from './ui.js?v=9';
-import { loadPapers } from './mock.js?v=9';
+import { esc, plural, ARROW, store, KEYS, EDITIONS, ed, lessonsNow, mcqMap, mcqNow, writtenMap, writtenNow } from './core.js?v=10';
+import { head } from './ui.js?v=10';
+import { loadPapers } from './mock.js?v=10';
 
 const DKEY = 'dt.mockdate';
 /* GIS Year 11 mocks: second to third week of January 2027 (used until a student sets their own date) */
