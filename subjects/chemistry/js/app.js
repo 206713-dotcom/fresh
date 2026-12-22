@@ -531,13 +531,15 @@
   window.GC = { blocks, quizHtml, num, norm, hit, plural, tex, inline, plain, esc, store, done, ALL, BY, cur: () => CUR, stageData, lectData, needOly, get IDX() { return IDX; } };
 
   /* ---------- boot ---------- */
+  // the dictionary, flashcards and more are in the deferred scripts after this one: an address of theirs has to wait for them
+  const scriptsRun = document.readyState === 'complete' ? null : new Promise(ok => { document.addEventListener('DOMContentLoaded', ok, { once: true }); window.addEventListener('load', ok, { once: true }); });
   async function boot() {
     try { const r = await fetch('data/tree.json?v=ks3b'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lecture list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
     $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lecture')}</i></a>`).join('');
     $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
-    if (document.readyState === 'loading') await new Promise(ok => document.addEventListener('DOMContentLoaded', ok, { once: true }));   // the dictionary, flashcards and more are in the scripts after this one
+    await scriptsRun;
     air(); window.addEventListener('hashchange', route); route();
     window.dispatchEvent(new Event('fresh-science-ready'));   // hides Fresh's loading screen and starts the entrance film
     // fetch the remaining stages quietly, one after another, so that search and the definitions list cover everything

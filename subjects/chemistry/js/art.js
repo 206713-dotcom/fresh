@@ -276,8 +276,13 @@
     view.querySelectorAll('.topic').forEach(e => { const a = e.querySelector('h2 a'); if (a) put(e.querySelector('.topic-no'), a.getAttribute('href').slice(1)); });
     view.querySelectorAll('.ps-topic').forEach(e => { const m = /\/([\w-]+)$/.exec(e.getAttribute('href') || ''); if (m) put(e, m[1]); });
     view.querySelectorAll('.ps-cta-card').forEach(e => put(e, nameFor((e.getAttribute('href') || '#').slice(1))));
+    view.querySelectorAll('.rq-head').forEach(e => put(e, 'flashcards')); view.querySelectorAll('.t-gate').forEach(e => put(e, 'teach'));
+    view.querySelectorAll('.rq-ico').forEach((e, i) => { if (!e.querySelector('.qa')) { e.textContent = ''; put(e, ['record', 'igcse-t12', 'flashcards'][i]); } });
     view.querySelectorAll('.board .col').forEach((e, i) => put(e.querySelector('.col-head'), ['ks3', 'igcse', 'as', 'a2'][i]));
   }
+  // the home page under the orbital: the stages and the Olympiad
+  const home = document.getElementById('homeMore'), dressHome = () => { home.querySelectorAll('.hm-stage').forEach((e, i) => put(e, ['ks3', 'igcse', 'as', 'a2'][i])); home.querySelectorAll('.hm-olympiad').forEach(e => put(e, 'olympiad')); };
+  if (home) { new MutationObserver(() => { dressHome(); const b = document.getElementById('hmStages'); if (b && !b._qa) { b._qa = 1; new MutationObserver(dressHome).observe(b, { childList: true }); } }).observe(home, { childList: true }); dressHome(); }
   if (view) {   // pages are drawn into #view, some of them again into their .page once their questions have loaded
     const seen = new WeakSet(), mo = new MutationObserver(() => { watch(); dress(); }), watch = () => { const p = view.firstElementChild; if (p && !seen.has(p)) { seen.add(p); mo.observe(p, { childList: true }); } };
     mo.observe(view, { childList: true }); watch(); dress();
