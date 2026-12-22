@@ -10,7 +10,7 @@
     draw: (g, v, col) => { f.rect(x, a.Y(v), w, base - a.Y(v), { fill: col, 'fill-opacity': .4, stroke: col, 'stroke-width': 2.4 }, g); } });
 
   G.def('m4-velocity', {
-    t: 'Fig. 1.1: Velocity of the River Ashel', k: 'dia', h: 450, c: 'Fictional data. Each small square is 0.02 m/s high.',
+    t: 'Fig. 1.1: Velocity of the River Ashel', k: 'dia', h: 450, c: 'Fictional data. The faint lines are 0.02 m/s apart.',
     draw(f) {
       const C = f.C, a = GeoMock.axes(f, { x: [62, 616], y: [340, 56], xr: [0, 18], yr: [0, 0.6], yt: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], yf: v => v.toFixed(1), ym: Array.from({ length: 30 }, (_, i) => i * .02), xt: Array.from({ length: 10 }, (_, i) => [i * 2, i * 2]), yl: 'Velocity (m/s)', xl: 'Distance from the source (km)' });
       const cross = (x, y, col, g, w) => f.path(`M${x - 7} ${y - 7}l14 14m0 -14l-14 14`, { stroke: col, 'stroke-width': w || 3 }, g);
@@ -27,7 +27,7 @@
     o.rows().forEach((r, i) => { const x = a.X(i + .5) - 20; if (o.plot[r[0]]) return bar(f, a, base, x, 40, o.plot[r[0]], 'Site ' + r[0], 0, o.max, o.step); f.rect(x, a.Y(r[col]), 40, base - a.Y(r[col]), { fill: C.water2, stroke: C.deep, 'stroke-width': 1.2 }); });
   } });
   eight('m4-bedload', 'Fig. 1.2: Mean size of the bedload', 'Fictional data. Mean long axis of 20 stones at each site.', 5, { max: 20, yt: [0, 4, 8, 12, 16, 20], ym: Array.from({ length: 20 }, (_, i) => i), yl: 'Mean long axis (cm)', step: .2, plot: { 6: 'b6' }, rows: () => D().river });
-  eight('m4-people', 'Fig. 2.2: Pedestrians counted in 10 minutes', 'Fictional data. Each small square is 5 people high.', 2, { max: 160, yt: [0, 20, 40, 60, 80, 100, 120, 140, 160], ym: Array.from({ length: 32 }, (_, i) => i * 5), yl: 'Number of pedestrians', step: 1, plot: { 5: 'p5', 6: 'p6' }, rows: () => D().town });
+  eight('m4-people', 'Fig. 2.2: Pedestrians counted in 10 minutes', 'Fictional data. The faint lines are 5 people apart.', 2, { max: 160, yt: [0, 20, 40, 60, 80, 100, 120, 140, 160], ym: Array.from({ length: 32 }, (_, i) => i * 5), yl: 'Number of pedestrians', step: 1, plot: { 5: 'p5', 6: 'p6' }, rows: () => D().town });
 
   G.def('m4-town', {
     t: 'Fig. 2.1: The eight sites in Corvale', k: 'dia', h: 400, c: 'A fictional town.',

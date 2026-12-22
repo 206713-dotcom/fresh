@@ -24,7 +24,7 @@
     clay: '#9a4f25', teal: '#1b5e66', moss: '#4d6a35', slate: '#4a5a8a', good: '#16935a', bad: '#cf4338', grey: '#9aa39c', built: '#a7a39a', road: '#7b7b78'
   };
   const RM = !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const V = '3';
+  const V = '4';
   function def(id, spec) { if (DEFS[id] && typeof document !== 'undefined') console.warn('GeoFig: two figures called', id); spec.id = id; DEFS[id] = spec; }
   function fileOf(lesson) { const m = /^s(\d+)-/.exec(lesson); return m ? 't' + m[1] : lesson[0] === 'f' ? 'p4' : lesson[0] === 'k' ? 'sk' : ''; }
   if (typeof document === 'undefined') { root.GeoFig = { def, DEFS, fileOf, C }; return; }

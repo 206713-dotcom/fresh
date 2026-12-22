@@ -41,9 +41,9 @@
       const site = (pts, s, at) => { f.poly(P(pts), { fill: 'rgba(74,90,138,.16)', stroke: '#4a5a8a', 'stroke-width': 2.6, 'stroke-dasharray': '7 4' }, g); f.text(X(at[0]), Y(at[1]) + 6, s, { al: 'middle', cls: 'lg b halo', fill: '#38467a' }, g); };
       site([[35.15, 10.72], [35.82, 10.72], [35.62, 11.32], [35.12, 11.28]], 'A', [35.42, 11.0]); site([[32.95, 11.92], [33.55, 12.14], [33.48, 12.52], [33.0, 12.42]], 'B', [33.24, 12.24]);
       // features
-      const box = (e, n, s, col) => { f.rect(X(e) - 9, Y(n) - 9, 18, 18, { fill: col || C.paper, stroke: C.ink, rx: 3, 'stroke-width': 1.4 }, g); f.text(X(e), Y(n) + 5, s, { al: 'middle', cls: 'sm b', fill: col ? '#fff' : C.ink }, g); };
+      const box = (e, n, s, col) => { const w = s.length > 1 ? 34 : 18; f.rect(X(e) - w / 2, Y(n) - 9, w, 18, { fill: col || C.paper, stroke: C.ink, rx: 3, 'stroke-width': 1.4 }, g); f.text(X(e), Y(n) + 5, s, { al: 'middle', cls: 'sm b', fill: col ? '#fff' : C.ink }, g); };
       const m = D().map;
-      box(m.hospital[0], m.hospital[1], 'H', '#2f6f9c'); box(35.35, 12.58, 'S'); box(34.62, 11.95, 'B');
+      box(m.hospital[0], m.hospital[1], 'H', '#2f6f9c'); box(35.35, 12.58, 'S'); box(34.62, 11.95, 'Bus');
       f.circle(X(m.station[0]), Y(m.station[1]), 7.5, { fill: '#c0392b', stroke: C.ink, 'stroke-width': 1.6 }, g);
       for (let i = 0; i < 6; i++) f.rect(X(35.86) + (i % 3) * 11, Y(11.7) + (i / 3 | 0) * 11, 8, 8, { fill: '#8d8a86', stroke: 'none' }, g);
       const ch = m.church; f.rect(X(ch[0]) - 5, Y(ch[1]) - 3, 10, 9, { fill: C.ink, stroke: 'none' }, g); f.path(`M${X(ch[0])} ${Y(ch[1]) - 15}v11m-4 -7h8`, { 'stroke-width': 2 }, g);
@@ -53,13 +53,13 @@
       for (let n = 10; n <= 14; n++) { f.line(x0, Y(n), X(38), Y(n), { stroke: '#5d87b5', 'stroke-width': 1, opacity: .75 }); f.text(x0 - 8, Y(n) + 5, n, { al: 'end', cls: 'b', fill: '#33608f' }); }
       // key
       const ky = Y(10) + 62, item = (c, r, draw, s) => { const x = 20 + c * 210, y = ky + r * 34; draw(x + 14, y); f.text(x + 38, y + 5, s, { cls: 'sm' }); };
-      const small = (x, y, s, col) => { f.rect(x - 9, y - 9, 18, 18, { fill: col || C.paper, stroke: C.ink, rx: 3 }); f.text(x, y + 5, s, { al: 'middle', cls: 'sm b', fill: col ? '#fff' : C.ink }); };
+      const small = (x, y, s, col) => { const w = s.length > 1 ? 34 : 18; f.rect(x - w / 2, y - 9, w, 18, { fill: col || C.paper, stroke: C.ink, rx: 3 }); f.text(x, y + 5, s, { al: 'middle', cls: 'sm b', fill: col ? '#fff' : C.ink }); };
       item(0, 0, (x, y) => { f.line(x - 14, y, x + 14, y, { stroke: C.ink2, 'stroke-width': 8 }); f.line(x - 14, y, x + 14, y, { stroke: '#e58b74', 'stroke-width': 6 }); }, 'Main road');
       item(0, 1, (x, y) => { f.line(x - 14, y, x + 14, y, { stroke: C.ink2, 'stroke-width': 6 }); f.line(x - 14, y, x + 14, y, { stroke: '#f3d77a', 'stroke-width': 4 }); }, 'Other road');
       item(0, 2, (x, y) => { f.line(x - 14, y, x + 14, y, { stroke: C.ink, 'stroke-width': 4.5 }); f.line(x - 14, y, x + 14, y, { stroke: C.paper, 'stroke-width': 1.8, 'stroke-dasharray': '7 7' }); f.circle(x, y, 7, { fill: '#c0392b', stroke: C.ink }); }, 'Railway station');
       item(0, 3, (x, y) => f.path(f.smooth([[x - 14, y + 4], [x, y - 4], [x + 14, y + 3]]), { stroke: '#b9805a', 'stroke-width': 1.6 }), 'Contour');
       item(0, 4, (x, y) => f.rect(x - 14, y - 9, 28, 18, { fill: '#e3cfc0', stroke: 'none' }), 'Built-up area');
-      item(1, 0, (x, y) => small(x, y, 'H', '#2f6f9c'), 'Hospital'); item(1, 1, (x, y) => small(x, y, 'S'), 'School'); item(1, 2, (x, y) => small(x, y, 'B'), 'Bus station');
+      item(1, 0, (x, y) => small(x, y, 'H', '#2f6f9c'), 'Hospital'); item(1, 1, (x, y) => small(x, y, 'S'), 'School'); item(1, 2, (x, y) => small(x, y, 'Bus'), 'Bus station');
       item(1, 3, (x, y) => { f.rect(x - 5, y - 1, 10, 9, { fill: C.ink, stroke: 'none' }); f.path(`M${x} ${y - 13}v11m-4 -7h8`, { 'stroke-width': 2 }); }, 'Church');
       item(1, 4, (x, y) => f.rect(x - 14, y - 9, 28, 18, { fill: '#cfe0b4', stroke: 'none' }), 'Woodland');
       item(2, 0, (x, y) => { for (let i = 0; i < 6; i++) f.rect(x - 14 + (i % 3) * 11, y - 9 + (i / 3 | 0) * 11, 8, 8, { fill: '#8d8a86', stroke: 'none' }); }, 'Industrial estate');
