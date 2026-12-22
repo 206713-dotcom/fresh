@@ -1,0 +1,3600 @@
+{
+ "syllabus": "Cambridge IGCSE 0580, 2025 to 2027",
+ "ext": "Extended",
+ "topics": [
+  {
+   "id": "t1",
+   "n": "1",
+   "name": "Number",
+   "subs": [
+    {
+     "code": "1.1",
+     "title": "Types of number",
+     "points": [
+      {
+       "t": "Natural numbers are the counting numbers 1, 2, 3, …; integers are the whole numbers, positive, negative and zero."
+      },
+      {
+       "t": "A prime number has exactly two factors, 1 and itself: 2, 3, 5, 7, 11, 13, … The only even prime is 2."
+      },
+      {
+       "t": "A factor divides a number exactly; a multiple is in its times table. 6 is a factor of 18, and 18 is a multiple of 6."
+      },
+      {
+       "f": "360 = 2^{3} × 3^{2} × 5",
+       "t": "Write a number as a product of its prime factors with a factor tree or repeated division. Use powers for repeated primes."
+      },
+      {
+       "t": "HCF (highest common factor): multiply the lowest power of each prime the numbers share. For 12 and 18 the HCF is 2 × 3 = 6."
+      },
+      {
+       "t": "LCM (lowest common multiple): multiply the highest power of every prime that appears. For 12 and 18 the LCM is 2^{2} × 3^{2} = 36."
+      },
+      {
+       "t": "A rational number can be written as a fraction of two integers. Every terminating or recurring decimal is rational."
+      },
+      {
+       "t": "An irrational number cannot be written as a fraction of two integers: √2 and π are irrational."
+      },
+      {
+       "t": "The reciprocal of a number is 1 divided by it: the reciprocal of 5 is [[1|5]] and of [[2|3]] is [[3|2]]. Zero has no reciprocal."
+      }
+     ],
+     "terms": [
+      "integers",
+      "exactly two factors",
+      "product of its prime factors",
+      "HCF",
+      "LCM",
+      "rational number",
+      "irrational number",
+      "reciprocal"
+     ],
+     "watch": "1 is not prime, because it has only one factor. And [[22|7]] is only an approximation to π, so it does not make π rational.",
+     "links": [
+      [
+       "Types of number and sets",
+       "../elements/#t/ig-types/learn"
+      ],
+      [
+       "Core: Types of number and sets",
+       "../elements/#t/ic-types/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-types/practise"
+    },
+    {
+     "code": "1.2",
+     "title": "Sets",
+     "points": [
+      {
+       "t": "ℰ is the universal set: everything being considered. n(A) is the number of elements in set A."
+      },
+      {
+       "t": "A ∩ B is the intersection: the elements in both A and B."
+      },
+      {
+       "t": "A ∪ B is the union: the elements in A or B or both."
+      },
+      {
+       "t": "A′ is the complement of A: everything in ℰ that is not in A."
+      },
+      {
+       "t": "{x : 2 ≤ x ≤ 5} is read “the set of all x such that x is from 2 to 5”. If x is an integer, the set is {2, 3, 4, 5}."
+      },
+      {
+       "t": "To fill a Venn diagram, start with the intersection, then the rest of each set, then the region outside. The numbers must add up to n(ℰ)."
+      },
+      {
+       "t": "x ∈ A means x is an element of A; x ∉ A means it is not. ∅ is the empty set, which has no elements.",
+       "ext": true
+      },
+      {
+       "t": "A ⊆ B means A is a subset of B: every element of A is also in B. A ⊈ B means some element of A is not in B.",
+       "ext": true
+      },
+      {
+       "t": "With three sets, fill the region in all three first, then the regions in exactly two sets, then exactly one, then outside.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "universal set",
+      "intersection",
+      "union",
+      "complement",
+      "Venn diagram",
+      "empty set",
+      "subset"
+     ],
+     "watch": "If 12 people are in A and 5 are in both, write 7, not 12, in the part of A outside the intersection.",
+     "links": [
+      [
+       "Types of number and sets",
+       "../elements/#t/ig-types/learn"
+      ],
+      [
+       "Core: Types of number and sets",
+       "../elements/#t/ic-types/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-types/practise"
+    },
+    {
+     "code": "1.3",
+     "title": "Powers and roots",
+     "points": [
+      {
+       "t": "Know the squares from 1^{2} to 15^{2}: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225."
+      },
+      {
+       "t": "Know the cubes 1^{3} = 1, 2^{3} = 8, 3^{3} = 27, 4^{3} = 64, 5^{3} = 125 and 10^{3} = 1000."
+      },
+      {
+       "t": "A square root undoes squaring: √169 = 13. A cube root undoes cubing: ∛125 = 5."
+      },
+      {
+       "t": "Other powers and roots work the same way: 2^{5} = 32, and the fourth root of 81 is 3 because 3^{4} = 81."
+      },
+      {
+       "t": "The square of a negative number is positive, (−3)^{2} = 9, but its cube is negative, (−2)^{3} = −8. So ∛(−8) = −2."
+      },
+      {
+       "t": "Work out powers and roots before multiplying: 5^{2} × ∛8 = 25 × 2 = 50."
+      }
+     ],
+     "terms": [
+      "squares",
+      "cubes",
+      "square root",
+      "cube root"
+     ],
+     "watch": "−3^{2} is −9, because only the 3 is squared. Put brackets round a negative number on the calculator: (−3)^{2} = 9.",
+     "links": [
+      [
+       "Powers, roots, fractions and decimals",
+       "../elements/#t/ig-fdp/learn"
+      ],
+      [
+       "Core: Powers, roots, fractions and decimals",
+       "../elements/#t/ic-fdp/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-fdp/practise"
+    },
+    {
+     "code": "1.4",
+     "title": "Fractions, decimals and percentages",
+     "points": [
+      {
+       "t": "A proper fraction is less than 1. In an improper fraction the numerator is larger than the denominator. A mixed number has a whole part: 2[[3|4]] = [[11|4]]."
+      },
+      {
+       "t": "Equivalent fractions: multiply or divide the top and bottom by the same number. Divide by the HCF for the simplest form: [[18|24]] = [[3|4]]."
+      },
+      {
+       "f": "[[3|8]] = 3 ÷ 8 = 0.375 = 37.5%",
+       "t": "Fraction to decimal: divide the top by the bottom. Decimal to percentage: multiply by 100."
+      },
+      {
+       "t": "Percentage to fraction: write it over 100 and simplify. 45% = [[45|100]] = [[9|20]]."
+      },
+      {
+       "t": "Recurring digits are marked with dots above them: one dot when one digit repeats (0.1777…), a dot over the first and last when a group repeats (0.171717…).",
+       "ext": true
+      },
+      {
+       "t": "Recurring decimal to fraction: call it x, multiply by powers of 10 so that the recurring parts line up, then subtract to remove them.",
+       "ext": true
+      },
+      {
+       "f": "x = 0.4545… → 100x − x = 45 → x = [[45|99]] = [[5|11]]",
+       "t": "Two digits recur, so multiply by 100.",
+       "ext": true
+      },
+      {
+       "f": "x = 0.1777… → 100x − 10x = 17 − 1 = 16 → x = [[16|90]] = [[8|45]]",
+       "t": "Only the 7 recurs, so subtract 10x, not x.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "proper fraction",
+      "improper fraction",
+      "mixed number",
+      "equivalent fractions",
+      "simplest form",
+      "recurring decimal"
+     ],
+     "watch": "0.4 is 40%, not 4%, and 0.4 is [[2|5]], not [[1|4]].",
+     "links": [
+      [
+       "Powers, roots, fractions and decimals",
+       "../elements/#t/ig-fdp/learn"
+      ],
+      [
+       "Core: Powers, roots, fractions and decimals",
+       "../elements/#t/ic-fdp/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-fdp/practise"
+    },
+    {
+     "code": "1.5",
+     "title": "Ordering",
+     "points": [
+      {
+       "t": "Use = equal to, ≠ not equal to, > greater than, < less than, ≥ greater than or equal to, and ≤ less than or equal to."
+      },
+      {
+       "t": "To order a mix of fractions, decimals and percentages, write them all as decimals first, then compare place by place."
+      },
+      {
+       "t": "Give the answer using the numbers as they were written in the question, in the order asked: smallest first or largest first."
+      },
+      {
+       "t": "To compare fractions without a calculator, write them over a common denominator: [[3|4]] = [[9|12]] and [[2|3]] = [[8|12]], so [[3|4]] > [[2|3]]."
+      },
+      {
+       "t": "For negative numbers, the one further from zero is smaller: −7 < −3."
+      }
+     ],
+     "terms": [
+      "greater than",
+      "less than",
+      "as decimals",
+      "common denominator"
+     ],
+     "watch": "0.35 is less than 0.4: compare the tenths first. More digits after the point does not make a decimal bigger.",
+     "links": [
+      [
+       "Powers, roots, fractions and decimals",
+       "../elements/#t/ig-fdp/learn"
+      ],
+      [
+       "Core: Powers, roots, fractions and decimals",
+       "../elements/#t/ic-fdp/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-fdp/practise"
+    },
+    {
+     "code": "1.6",
+     "title": "The four operations",
+     "points": [
+      {
+       "t": "Order of operations: brackets, then indices, then × and ÷, then + and −. 5 + 3 × 2 = 11."
+      },
+      {
+       "t": "Subtracting a negative adds: −3 − (−5) = 2. Two negatives multiply or divide to give a positive: −4 × (−6) = 24."
+      },
+      {
+       "t": "Add or subtract fractions over a common denominator: [[2|3]] + [[1|4]] = [[8|12]] + [[3|12]] = [[11|12]]."
+      },
+      {
+       "t": "Multiply fractions by multiplying the tops and the bottoms: [[2|3]] × [[4|5]] = [[8|15]]."
+      },
+      {
+       "t": "To divide by a fraction, multiply by its reciprocal: [[2|3]] ÷ [[4|5]] = [[2|3]] × [[5|4]] = [[5|6]]."
+      },
+      {
+       "t": "Change mixed numbers to improper fractions before you multiply or divide: 1[[1|2]] × 1[[1|2]] = [[3|2]] × [[3|2]] = [[9|4]]."
+      },
+      {
+       "t": "To multiply decimals, multiply without the points, then give the answer as many decimal places as the question has in total: 0.3 × 0.4 = 0.12."
+      }
+     ],
+     "terms": [
+      "order of operations",
+      "common denominator",
+      "reciprocal",
+      "improper fractions"
+     ],
+     "watch": "Never add the denominators: [[1|2]] + [[1|3]] = [[5|6]], not [[2|5]]. Show every step on the non-calculator paper.",
+     "links": [
+      [
+       "Powers, roots, fractions and decimals",
+       "../elements/#t/ig-fdp/learn"
+      ],
+      [
+       "Core: Powers, roots, fractions and decimals",
+       "../elements/#t/ic-fdp/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-fdp/practise"
+    },
+    {
+     "code": "1.7",
+     "title": "Indices I",
+     "points": [
+      {
+       "f": "a^{m} × a^{n} = a^{m + n}",
+       "t": "Multiplying powers of the same base: add the indices."
+      },
+      {
+       "f": "a^{m} ÷ a^{n} = a^{m − n}",
+       "t": "Dividing powers of the same base: subtract the indices."
+      },
+      {
+       "f": "(a^{m})^{n} = a^{mn}",
+       "t": "A power of a power: multiply the indices. (2^{3})^{2} = 2^{6} = 64."
+      },
+      {
+       "f": "a^{0} = 1",
+       "t": "Any number except 0 to the power zero is 1."
+      },
+      {
+       "f": "a^{−n} = [[1|a^{n}]]",
+       "t": "A negative index means a reciprocal: 7^{−2} = [[1|49]]."
+      },
+      {
+       "f": "a^{1/n} = ⁿ√a",
+       "t": "A unit fraction index is a root: 25^{1/2} = 5 and 8^{1/3} = 2.",
+       "ext": true
+      },
+      {
+       "f": "a^{m/n} = (ⁿ√a)^{m}",
+       "t": "Take the root first, then the power: 27^{2/3} = 3^{2} = 9.",
+       "ext": true
+      },
+      {
+       "t": "16^{−3/4} = [[1|16^{3/4}]] = [[1|2^{3}]] = [[1|8]]: deal with the negative index, then the root, then the power.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "add the indices",
+      "subtract the indices",
+      "multiply the indices",
+      "reciprocal",
+      "root"
+     ],
+     "watch": "2^{−3} is [[1|8]], not −8 or −6. A negative index does not make the answer negative.",
+     "links": [
+      [
+       "Indices and standard form",
+       "../elements/#t/ig-stdform/learn"
+      ],
+      [
+       "Core: Indices and standard form",
+       "../elements/#t/ic-stdform/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-stdform/practise"
+    },
+    {
+     "code": "1.8",
+     "title": "Standard form",
+     "points": [
+      {
+       "f": "A × 10^{n}, where 1 ≤ A < 10",
+       "t": "This is standard form; n must be an integer."
+      },
+      {
+       "t": "A large number has a positive power, 45 000 = 4.5 × 10^{4}; a number between 0 and 1 has a negative power, 0.0063 = 6.3 × 10^{−3}."
+      },
+      {
+       "t": "To write it as an ordinary number, move the digits n places: 3.06 × 10^{5} = 306 000 and 4.6 × 10^{−3} = 0.0046."
+      },
+      {
+       "t": "To multiply, multiply the A parts and add the powers: (3 × 10^{4}) × (5 × 10^{3}) = 15 × 10^{7} = 1.5 × 10^{8}."
+      },
+      {
+       "t": "To divide, divide the A parts and subtract the powers: (6 × 10^{3}) ÷ (8 × 10^{−2}) = 0.75 × 10^{5} = 7.5 × 10^{4}."
+      },
+      {
+       "t": "To add or subtract, use the same power of 10 first: 3 × 10^{5} + 4 × 10^{4} = 3 × 10^{5} + 0.4 × 10^{5} = 3.4 × 10^{5}."
+      }
+     ],
+     "terms": [
+      "standard form",
+      "integer",
+      "positive power",
+      "negative power",
+      "same power of 10"
+     ],
+     "watch": "15 × 10^{7} is not in standard form, because 15 is not less than 10. Write 1.5 × 10^{8}.",
+     "links": [
+      [
+       "Indices and standard form",
+       "../elements/#t/ig-stdform/learn"
+      ],
+      [
+       "Core: Indices and standard form",
+       "../elements/#t/ic-stdform/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-stdform/practise"
+    },
+    {
+     "code": "1.9",
+     "title": "Estimation",
+     "points": [
+      {
+       "t": "Rounding: look at the next digit. If it is 5 or more, round up; if it is 4 or less, leave the digit as it is."
+      },
+      {
+       "t": "Decimal places are counted from the decimal point: 3.4762 = 3.48 to 2 decimal places."
+      },
+      {
+       "t": "Significant figures are counted from the first digit that is not zero: 0.04072 = 0.0407 to 3 significant figures."
+      },
+      {
+       "t": "Keep the size of the number: 5764 to the nearest thousand is 6000, not 6."
+      },
+      {
+       "f": "[[48.7 × 3.1|0.52]] ≈ [[50 × 3|0.5]] = 300",
+       "t": "To estimate, round each number to 1 significant figure first, and show the rounded numbers."
+      },
+      {
+       "t": "Unless told otherwise, give an answer that is not exact to 3 significant figures, and an angle in degrees to 1 decimal place."
+      },
+      {
+       "t": "Suit the accuracy to the context: money to the nearest cent, and round up for the number of buses or boxes needed."
+      }
+     ],
+     "terms": [
+      "decimal places",
+      "significant figures",
+      "1 significant figure",
+      "nearest"
+     ],
+     "watch": "Do not round part-way through: keep the full value on the calculator and round only the final answer.",
+     "links": [
+      [
+       "Estimation and limits of accuracy",
+       "../elements/#t/ig-accuracy/learn"
+      ],
+      [
+       "Core: Estimation and limits of accuracy",
+       "../elements/#t/ic-accuracy/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-accuracy/practise"
+    },
+    {
+     "code": "1.10",
+     "title": "Limits of accuracy",
+     "points": [
+      {
+       "t": "A rounded value can be out by up to half a unit of accuracy each way: half of 1, half of 10, half of 0.1."
+      },
+      {
+       "t": "The lower bound is the rounded value minus half a unit; the upper bound is the rounded value plus half a unit."
+      },
+      {
+       "f": "7.25 ≤ l < 7.35",
+       "t": "A length l of 7.3 cm, correct to 1 decimal place. The lower bound is included, the upper bound is not."
+      },
+      {
+       "t": "400 to the nearest 10 lies from 395 up to 405, but 400 to the nearest 100 lies from 350 up to 450."
+      },
+      {
+       "t": "Upper bound of a + b or a × b: use both upper bounds (positive values). Lower bound: use both lower bounds.",
+       "ext": true
+      },
+      {
+       "t": "Upper bound of a − b: the upper bound of a minus the lower bound of b. Lower bound: the lower bound of a minus the upper bound of b.",
+       "ext": true
+      },
+      {
+       "t": "Upper bound of a ÷ b: the upper bound of a divided by the lower bound of b. Lower bound: the lower bound of a divided by the upper bound of b.",
+       "ext": true
+      },
+      {
+       "t": "Find the bounds of each measurement before you calculate, and do not round the final bound unless asked.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "half a unit",
+      "lower bound",
+      "upper bound",
+      "rounded value"
+     ],
+     "watch": "The upper bound of 7.3 (to 1 decimal place) is 7.35, not 7.34 or 7.349.",
+     "links": [
+      [
+       "Estimation and limits of accuracy",
+       "../elements/#t/ig-accuracy/learn"
+      ],
+      [
+       "Core: Estimation and limits of accuracy",
+       "../elements/#t/ic-accuracy/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-accuracy/practise"
+    },
+    {
+     "code": "1.11",
+     "title": "Ratio and proportion",
+     "points": [
+      {
+       "t": "Simplify a ratio by dividing every part by the highest common factor: 20 : 30 : 40 = 2 : 3 : 4."
+      },
+      {
+       "t": "Put quantities in the same units first: 50 cm : 2 m = 50 : 200 = 1 : 4."
+      },
+      {
+       "t": "Share in a ratio: add the parts, find one part, then multiply. 60 shared 2 : 3 is 5 parts of 12, so 24 and 36."
+      },
+      {
+       "t": "If you know the difference or one share, divide it by its own number of parts. In 2 : 5, a difference of 12 is 3 parts, so one part is 4."
+      },
+      {
+       "t": "Direct proportion: find the value of one, then multiply. If 5 pens cost $3.40, one costs $0.68 and 8 cost $5.44."
+      },
+      {
+       "t": "Best value: compare the cost of the same amount, such as the price per 100 g, and state which is cheaper."
+      }
+     ],
+     "terms": [
+      "same units",
+      "one part",
+      "direct proportion",
+      "best value"
+     ],
+     "watch": "A ratio of 2 : 3 means [[2|5]] and [[3|5]] of the total, not [[2|3]] of it. Divide by the sum of the parts.",
+     "links": [
+      [
+       "Ratio, proportion and rates",
+       "../elements/#t/ig-ratio/learn"
+      ],
+      [
+       "Core: Ratio, proportion and rates",
+       "../elements/#t/ic-ratio/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-ratio/practise"
+    },
+    {
+     "code": "1.12",
+     "title": "Rates",
+     "points": [
+      {
+       "f": "average speed = [[total distance|total time]]"
+      },
+      {
+       "f": "density = [[mass|volume]]",
+       "t": "Units g/cm^{3} or kg/m^{3}."
+      },
+      {
+       "f": "pressure = [[force|area]]",
+       "t": "Units N/m^{2} or N/cm^{2}."
+      },
+      {
+       "f": "population density = [[population|area]]",
+       "t": "The number of people per square kilometre."
+      },
+      {
+       "t": "A rate compares two quantities: pay per hour, litres per minute, kilometres per litre, or an exchange rate. The unit tells you what to divide."
+      },
+      {
+       "f": "72 km/h = [[72 000 m|3600 s]] = 20 m/s",
+       "t": "To change km/h to m/s, multiply by 1000 and divide by 3600. That is the same as dividing by 3.6."
+      },
+      {
+       "t": "Change minutes to a fraction of an hour first: 3 hours 45 minutes = 3.75 hours, so 45 km takes a speed of 45 ÷ 3.75 = 12 km/h."
+      }
+     ],
+     "terms": [
+      "rate",
+      "unit",
+      "exchange rate",
+      "fraction of an hour"
+     ],
+     "watch": "Average speed is total distance ÷ total time, not the mean of the separate speeds.",
+     "links": [
+      [
+       "Ratio, proportion and rates",
+       "../elements/#t/ig-ratio/learn"
+      ],
+      [
+       "Core: Ratio, proportion and rates",
+       "../elements/#t/ic-ratio/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-ratio/practise"
+    },
+    {
+     "code": "1.13",
+     "title": "Percentages",
+     "points": [
+      {
+       "t": "Percentage of an amount: use the decimal. 35% of 80 = 0.35 × 80 = 28."
+      },
+      {
+       "t": "One quantity as a percentage of another: divide and multiply by 100. 18 out of 72 is [[18|72]] × 100 = 25%."
+      },
+      {
+       "t": "To increase by r%, multiply by 1 + [[r|100]]; to decrease, multiply by 1 − [[r|100]]. A 15% decrease has multiplier 0.85."
+      },
+      {
+       "f": "percentage change = [[change|original]] × 100",
+       "t": "Percentage profit or loss is a percentage of the cost price."
+      },
+      {
+       "f": "I = [[P × R × T|100]]",
+       "t": "Simple interest: the same amount each year. P is the principal, R the rate per year and T the years."
+      },
+      {
+       "f": "A = P(1 + [[r|100]])^{n}",
+       "t": "Compound interest: interest is added each year. A is the total value after n years, so the interest is A − P."
+      },
+      {
+       "t": "Discount is money off the price. A deposit is paid first; add the later payments to it for the total cost."
+      },
+      {
+       "t": "Reverse percentage: divide by the multiplier to find the original. After a 20% rise the price is $96, so it was 96 ÷ 1.2 = $80.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "multiplier",
+      "simple interest",
+      "compound interest",
+      "principal",
+      "deposit",
+      "discount",
+      "reverse percentage"
+     ],
+     "watch": "To undo a 20% rise, divide by 1.2. Taking 20% off the new price gives the wrong answer, because it is 20% of a different amount.",
+     "links": [
+      [
+       "Percentages, calculators, time and money",
+       "../elements/#t/ig-percent/learn"
+      ],
+      [
+       "Core: Percentages, calculators, time and money",
+       "../elements/#t/ic-percent/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-percent/practise"
+    },
+    {
+     "code": "1.14",
+     "title": "Using a calculator",
+     "points": [
+      {
+       "t": "Keep the full value on the calculator until the end, using the answer key or memory, and round only the final answer."
+      },
+      {
+       "t": "Put brackets round the whole top and the whole bottom of a fraction, and round negative numbers that are squared."
+      },
+      {
+       "t": "Enter times as decimals of an hour: 2 h 30 min is 2.5 h."
+      },
+      {
+       "t": "Read the display in context: 4.8 in money is $4.80, and 3.25 hours is 3 hours 15 minutes."
+      },
+      {
+       "t": "Check an answer by estimating with rounded numbers, and check that its size makes sense."
+      },
+      {
+       "t": "Write down the calculation as well as the answer: a wrong answer with clear working can still earn method marks."
+      }
+     ],
+     "terms": [
+      "full value",
+      "brackets",
+      "in context",
+      "estimating"
+     ],
+     "watch": "3.25 hours is 3 hours 15 minutes, not 3 hours 25 minutes. Multiply the decimal part by 60 to get minutes.",
+     "links": [
+      [
+       "Percentages, calculators, time and money",
+       "../elements/#t/ig-percent/learn"
+      ],
+      [
+       "Core: Percentages, calculators, time and money",
+       "../elements/#t/ic-percent/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-percent/practise"
+    },
+    {
+     "code": "1.15",
+     "title": "Time",
+     "points": [
+      {
+       "t": "60 seconds = 1 minute, 60 minutes = 1 hour, 24 hours = 1 day, 7 days = 1 week, 12 months = 1 year and 365 days = 1 year (366 in a leap year)."
+      },
+      {
+       "t": "24-hour clock: add 12 to the hour from 1 p.m. on, so 3.15 p.m. is 15 15. Midnight is 00 00 and midday is 12 00."
+      },
+      {
+       "t": "To find how long something takes, count on to the next whole hour, then count the hours, then the minutes left."
+      },
+      {
+       "t": "Time zones: work in the starting place’s time first, then add the difference if the other place is ahead, or subtract it if it is behind."
+      },
+      {
+       "t": "In a timetable, read down one column to follow one bus or train; the difference between two times is the journey time."
+      }
+     ],
+     "terms": [
+      "24-hour clock",
+      "Time zones",
+      "timetable",
+      "journey time"
+     ],
+     "watch": "Do not subtract clock times as if they were decimals: from 09 45 to 11 20 is 1 hour 35 minutes, not 1.75 hours.",
+     "links": [
+      [
+       "Percentages, calculators, time and money",
+       "../elements/#t/ig-percent/learn"
+      ],
+      [
+       "Core: Percentages, calculators, time and money",
+       "../elements/#t/ic-percent/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-percent/practise"
+    },
+    {
+     "code": "1.16",
+     "title": "Money",
+     "points": [
+      {
+       "t": "Work in one unit, dollars or cents, not both, and write amounts of dollars with two decimal places: $4.80."
+      },
+      {
+       "t": "An exchange rate says what one unit of a currency is worth in another, such as $1 = €0.92."
+      },
+      {
+       "t": "To change into the other currency, multiply by its rate: $50 = 50 × 0.92 = €46."
+      },
+      {
+       "t": "To change back, divide by the rate: €46 = 46 ÷ 0.92 = $50."
+      },
+      {
+       "t": "To compare prices in two currencies, change both into the same currency first."
+      }
+     ],
+     "terms": [
+      "exchange rate",
+      "multiply",
+      "divide",
+      "same currency"
+     ],
+     "watch": "Check that the size makes sense: if $1 = €0.92, the number of euros must be smaller than the number of dollars.",
+     "links": [
+      [
+       "Percentages, calculators, time and money",
+       "../elements/#t/ig-percent/learn"
+      ],
+      [
+       "Core: Percentages, calculators, time and money",
+       "../elements/#t/ic-percent/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-percent/practise"
+    },
+    {
+     "code": "1.17",
+     "title": "Exponential growth and decay",
+     "points": [
+      {
+       "f": "A = P(1 + [[r|100]])^{n}",
+       "t": "Exponential growth: P grows by r% in each of n equal time periods.",
+       "ext": true
+      },
+      {
+       "f": "A = P(1 − [[r|100]])^{n}",
+       "t": "Exponential decay, such as depreciation: the value falls by r% each period.",
+       "ext": true
+      },
+      {
+       "t": "Read the multiplier: × 1.035 is 3.5% growth and × 0.85 is 15% decay.",
+       "ext": true
+      },
+      {
+       "t": "$5000 at 4% compound interest for 3 years becomes 5000 × 1.04^{3} = $5624.32.",
+       "ext": true
+      },
+      {
+       "t": "To find when a value passes a target, try whole numbers of years. Show the value just before it and the value just after it.",
+       "ext": true
+      },
+      {
+       "t": "To find an earlier value, divide by the multiplier to the power n. To find the rate, divide A by P and take the nth root.",
+       "ext": true
+      },
+      {
+       "t": "Half-life is the time a decaying quantity takes to halve.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "Exponential growth",
+      "Exponential decay",
+      "depreciation",
+      "multiplier",
+      "Half-life"
+     ],
+     "watch": "Do not multiply the yearly percentage by the number of years: 5% growth for 3 years is × 1.05^{3} = 1.157625, about 15.8%, not 15%.",
+     "links": [
+      [
+       "Exponential growth and decay",
+       "../elements/#t/ig-growth/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-growth/practise"
+    },
+    {
+     "code": "1.18",
+     "title": "Surds",
+     "points": [
+      {
+       "t": "A surd is a root that is irrational, such as √2. Leave it in the answer when an exact value is asked for.",
+       "ext": true
+      },
+      {
+       "f": "√(ab) = √a × √b",
+       "t": "Take out the largest square factor: √72 = √36 × √2 = 6√2.",
+       "ext": true
+      },
+      {
+       "f": "√([[a|b]]) = [[√a|√b]]",
+       "t": "The same rule works for division: √([[7|9]]) = [[√7|3]].",
+       "ext": true
+      },
+      {
+       "t": "Only like surds can be added or subtracted: 3√2 + 5√2 = 8√2, but √2 + √3 does not simplify.",
+       "ext": true
+      },
+      {
+       "f": "(3 + √2)(1 − √2) = 3 − 3√2 + √2 − 2 = 1 − 2√2",
+       "t": "Expand brackets as in algebra, using √a × √a = a.",
+       "ext": true
+      },
+      {
+       "f": "[[6|√3]] = [[6√3|3]] = 2√3",
+       "t": "To rationalise the denominator, multiply top and bottom by the surd on the bottom.",
+       "ext": true
+      },
+      {
+       "f": "[[1|3 + √2]] = [[3 − √2|9 − 2]] = [[3 − √2|7]]",
+       "t": "With two terms on the bottom, multiply top and bottom by the same two terms with the sign between them changed.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "surd",
+      "irrational",
+      "exact value",
+      "like surds",
+      "rationalise the denominator"
+     ],
+     "watch": "√(a + b) is not √a + √b: √(9 + 16) = √25 = 5, not 3 + 4 = 7.",
+     "links": [
+      [
+       "Surds",
+       "../elements/#t/ig-surds/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-surds/practise"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "n": "2",
+   "name": "Algebra and graphs",
+   "subs": [
+    {
+     "code": "2.1",
+     "title": "Introduction to algebra",
+     "points": [
+      {
+       "t": "A letter stands for a number. 5a means 5 × a, ab means a × b, and a^{2} means a × a."
+      },
+      {
+       "t": "An expression has no equals sign, an equation can be solved, and a formula connects two or more quantities."
+      },
+      {
+       "t": "To substitute, replace each letter with its number, in brackets if it is negative, then follow the order of operations."
+      },
+      {
+       "t": "When a = 3 and b = −2: 4a − 5b = 12 + 10 = 22, and b^{2} = (−2)^{2} = 4."
+      },
+      {
+       "t": "In 2a^{2} only the a is squared: when a = −3, 2a^{2} = 2 × (−3)^{2} = 2 × 9 = 18."
+      }
+     ],
+     "terms": [
+      "expression",
+      "equation",
+      "formula",
+      "substitute"
+     ],
+     "watch": "2a^{2} is not (2a)^{2}: when a = 3 it is 2 × 9 = 18, not 6^{2} = 36.",
+     "links": [
+      [
+       "Algebraic manipulation",
+       "../elements/#t/ig-manip/learn"
+      ],
+      [
+       "Core: Algebraic manipulation",
+       "../elements/#t/ic-manip/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-manip/practise"
+    },
+    {
+     "code": "2.2",
+     "title": "Algebraic manipulation",
+     "points": [
+      {
+       "t": "Collect like terms: only terms with the same letters and powers combine, so 2a + 3b + 5a − 9b = 7a − 6b."
+      },
+      {
+       "t": "Expand a bracket by multiplying every term inside: −2(x − 4) = −2x + 8."
+      },
+      {
+       "f": "(2x + 1)(x − 4) = 2x^{2} − 8x + x − 4 = 2x^{2} − 7x − 4",
+       "t": "Multiply every term in one bracket by every term in the other, then collect."
+      },
+      {
+       "t": "Factorise by taking out the highest common factor of every term: 9x^{2} + 15xy = 3x(3x + 5y)."
+      },
+      {
+       "f": "x^{2} + x − 12 = (x + 4)(x − 3)",
+       "t": "Find two numbers that multiply to the constant, −12, and add to the coefficient of x, 1.",
+       "ext": true
+      },
+      {
+       "f": "6x^{2} + 7x − 3 = (3x − 1)(2x + 3)",
+       "t": "For ax^{2} + bx + c, split the middle term with two numbers that multiply to ac (−18) and add to b (7): 9 and −2.",
+       "ext": true
+      },
+      {
+       "f": "a^{2} − b^{2} = (a − b)(a + b)",
+       "t": "The difference of two squares. Perfect squares are a^{2} + 2ab + b^{2} = (a + b)^{2}.",
+       "ext": true
+      },
+      {
+       "f": "ax + bx + 2ay + 2by = (a + b)(x + 2y)",
+       "t": "With four terms, factorise in pairs, then take out the common bracket.",
+       "ext": true
+      },
+      {
+       "t": "For three brackets, expand two of them first and simplify, then multiply by the third. For ax^{3} + bx^{2} + cx, take out x first.",
+       "ext": true
+      },
+      {
+       "f": "x^{2} + 6x + 2 = (x + 3)^{2} − 7",
+       "t": "To complete the square, halve the coefficient of x, then subtract its square. If x^{2} has a coefficient, take it out first.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "like terms",
+      "Expand",
+      "Factorise",
+      "highest common factor",
+      "difference of two squares",
+      "complete the square"
+     ],
+     "watch": "(x + 3)^{2} is x^{2} + 6x + 9, not x^{2} + 9. Write out both brackets so the middle term is not lost.",
+     "links": [
+      [
+       "Algebraic manipulation",
+       "../elements/#t/ig-manip/learn"
+      ],
+      [
+       "Core: Algebraic manipulation",
+       "../elements/#t/ic-manip/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-manip/practise"
+    },
+    {
+     "code": "2.3",
+     "title": "Algebraic fractions",
+     "points": [
+      {
+       "f": "[[x^{2} − 9|x^{2} + 3x]] = [[(x − 3)(x + 3)|x(x + 3)]] = [[x − 3|x]]",
+       "t": "To simplify, factorise the top and bottom fully, then cancel common factors.",
+       "ext": true
+      },
+      {
+       "f": "[[x|3]] + [[x − 4|2]] = [[2x + 3(x − 4)|6]] = [[5x − 12|6]]",
+       "t": "To add or subtract, write both fractions over a common denominator.",
+       "ext": true
+      },
+      {
+       "f": "[[2|x]] + [[3|x + 1]] = [[2(x + 1) + 3x|x(x + 1)]] = [[5x + 2|x(x + 1)]]",
+       "t": "With algebra on the bottom, multiply the denominators to make the common one.",
+       "ext": true
+      },
+      {
+       "t": "Multiply the tops and multiply the bottoms, cancelling common factors first: [[3a|4]] × [[9a|10]] = [[27a^{2}|40]].",
+       "ext": true
+      },
+      {
+       "t": "To divide, multiply by the reciprocal of the second fraction: [[3a|4]] ÷ [[9a|10]] = [[3a|4]] × [[10|9a]] = [[5|6]].",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "factorise",
+      "common factors",
+      "common denominator",
+      "reciprocal"
+     ],
+     "watch": "Cancel factors, never single terms: [[x + 3|x]] is not 3. And keep brackets after a minus sign: −3(x − 4) = −3x + 12.",
+     "links": [
+      [
+       "Algebraic fractions and indices",
+       "../elements/#t/ig-algfrac/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-algfrac/practise"
+    },
+    {
+     "code": "2.4",
+     "title": "Indices II",
+     "points": [
+      {
+       "t": "The rules of indices work with letters: add to multiply, subtract to divide, multiply for a power of a power."
+      },
+      {
+       "t": "Deal with the numbers and each letter separately: 6x^{7}y^{4} × 5x^{−5}y = 30x^{2}y^{5} and 12a^{5} ÷ 3a^{−2} = 4a^{7}."
+      },
+      {
+       "t": "A power outside a bracket applies to everything inside: (5x^{3})^{2} = 25x^{6}."
+      },
+      {
+       "t": "To solve an index equation, write both sides as powers of the same number: 2^{x} = 32 = 2^{5}, so x = 5."
+      },
+      {
+       "t": "Fractional indices follow the same rules: 6x^{−2} ÷ 2x^{1/2} = 3x^{−5/2}.",
+       "ext": true
+      },
+      {
+       "f": "([[27x^{6}|8]])^{1/3} = [[3x^{2}|2]]",
+       "t": "Apply the root to the top and the bottom, numbers as well as letters.",
+       "ext": true
+      },
+      {
+       "f": "([[x^{6}|8]])^{−1/3} = ([[8|x^{6}]])^{1/3} = [[2|x^{2}]]",
+       "t": "With a negative index, turn the fraction upside down first.",
+       "ext": true
+      },
+      {
+       "t": "4^{x} = 32 becomes 2^{2x} = 2^{5}, so 2x = 5 and x = [[5|2]].",
+       "ext": true
+      },
+      {
+       "t": "With x on both sides, use one base and equate the indices: 5^{x + 1} = 25^{x} = 5^{2x}, so x + 1 = 2x and x = 1.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "rules of indices",
+      "everything inside",
+      "powers of the same number",
+      "equate the indices"
+     ],
+     "watch": "(5x^{3})^{2} is 25x^{6}, not 5x^{6} or 10x^{6}: the 5 is squared as well.",
+     "links": [
+      [
+       "Algebraic fractions and indices",
+       "../elements/#t/ig-algfrac/learn"
+      ],
+      [
+       "Core: Indices in algebra",
+       "../elements/#t/ic-indices/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-algfrac/practise"
+    },
+    {
+     "code": "2.5a",
+     "title": "Equations and formulas",
+     "points": [
+      {
+       "t": "Solve a linear equation by doing the same to both sides: expand brackets, collect the letters on one side and the numbers on the other."
+      },
+      {
+       "f": "5 − 2x = 3(x + 7) → 5 − 2x = 3x + 21 → −16 = 5x → x = −3.2",
+       "t": "Check by putting the answer back into the equation."
+      },
+      {
+       "t": "To form an equation from words, say what your letter stands for, write each quantity with it, then use the fact that connects them."
+      },
+      {
+       "t": "Simultaneous linear equations: match the coefficients of one letter, then subtract (same signs) or add (different signs) to eliminate it. Substitute back to find the other."
+      },
+      {
+       "t": "Change the subject by undoing the operations in reverse order: v = u + at gives v − u = at, so t = [[v − u|a]]."
+      },
+      {
+       "t": "If there are fractions, multiply every term by the common denominator first: [[x|2x + 1]] = 4 becomes x = 8x + 4, so x = −[[4|7]].",
+       "ext": true
+      },
+      {
+       "t": "If the new subject appears twice, collect those terms on one side and factorise: ax = bx + c gives x(a − b) = c, so x = [[c|a − b]].",
+       "ext": true
+      },
+      {
+       "t": "If the subject is squared or under a root, isolate that part, then undo it: T = 2π√([[l|g]]) gives l = [[gT^{2}|4π^{2}]].",
+       "ext": true
+      },
+      {
+       "t": "One linear and one non-linear equation: substitute the linear one into the other, solve the quadratic, then find the partner value for each solution.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "same to both sides",
+      "eliminate",
+      "Substitute back",
+      "Change the subject",
+      "common denominator",
+      "factorise"
+     ],
+     "watch": "Multiply every term on both sides: multiplying [[x|3]] + 2 = 5 by 3 gives x + 6 = 15, not x + 2 = 15.",
+     "links": [
+      [
+       "Linear and simultaneous equations",
+       "../elements/#t/ig-linear/learn"
+      ],
+      [
+       "Core: Equations, formulas and simultaneous equations",
+       "../elements/#t/ic-linear/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-linear/practise"
+    },
+    {
+     "code": "2.5b",
+     "title": "Quadratic equations",
+     "points": [
+      {
+       "t": "First rearrange the equation so that one side is zero.",
+       "ext": true
+      },
+      {
+       "f": "x^{2} − x − 6 = 0 → (x − 3)(x + 2) = 0 → x = 3 or x = −2",
+       "t": "Factorising: if a product is zero, one of its brackets must be zero.",
+       "ext": true
+      },
+      {
+       "f": "x = [[−b ± √(b^{2} − 4ac)|2a]]",
+       "t": "The quadratic formula, for ax^{2} + bx + c = 0. Put negative values of a, b and c in brackets.",
+       "ext": true
+      },
+      {
+       "f": "x^{2} + 6x − 1 = 0 → (x + 3)^{2} = 10 → x = −3 ± √10",
+       "t": "Completing the square gives exact answers in surd form.",
+       "ext": true
+      },
+      {
+       "t": "If the question asks for answers to 2 decimal places, use the formula: the quadratic is unlikely to factorise.",
+       "ext": true
+      },
+      {
+       "t": "In a problem in context, reject a solution that makes no sense, such as a negative length.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "one side is zero",
+      "Factorising",
+      "quadratic formula",
+      "Completing the square",
+      "reject"
+     ],
+     "watch": "x^{2} = 4x has two solutions, 0 and 4. Do not divide by x, which loses x = 0: write x^{2} − 4x = 0 and factorise.",
+     "links": [
+      [
+       "Quadratic equations",
+       "../elements/#t/ig-quadratic/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-quadratic/practise"
+    },
+    {
+     "code": "2.6",
+     "title": "Inequalities",
+     "points": [
+      {
+       "t": "On a number line an open circle means the end number is not included (< or >); a closed circle means it is included (≤ or ≥)."
+      },
+      {
+       "t": "−3 ≤ x < 1 has a closed circle at −3, an open circle at 1 and a line joining them."
+      },
+      {
+       "t": "The integers that satisfy −3 ≤ x < 1 are −3, −2, −1 and 0."
+      },
+      {
+       "t": "Solve an inequality like an equation, but reverse the sign when you multiply or divide by a negative number: −2x < 6 gives x > −3.",
+       "ext": true
+      },
+      {
+       "t": "With two signs, do the same to all three parts: −3 ≤ 3x − 2 < 7 gives −1 ≤ 3x < 9, so −[[1|3]] ≤ x < 3.",
+       "ext": true
+      },
+      {
+       "t": "On a graph, draw a solid line for ≤ or ≥ and a broken line for < or >.",
+       "ext": true
+      },
+      {
+       "t": "To choose the side for each boundary, test a point such as (0, 0). Shade the unwanted regions unless the question says otherwise, and label R.",
+       "ext": true
+      },
+      {
+       "t": "To describe a region, find the equation of each boundary line, then use a point inside the region to choose each sign.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "open circle",
+      "closed circle",
+      "integers",
+      "reverse the sign",
+      "solid line",
+      "broken line",
+      "unwanted regions"
+     ],
+     "watch": "Keep the inequality sign in the answer: x = −3 loses the mark when the answer is x > −3.",
+     "links": [
+      [
+       "Inequalities",
+       "../elements/#t/ig-ineq/learn"
+      ],
+      [
+       "Core: Inequalities",
+       "../elements/#t/ic-ineq/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-ineq/practise"
+    },
+    {
+     "code": "2.7",
+     "title": "Sequences",
+     "points": [
+      {
+       "t": "A term-to-term rule gives the next term from the one before, such as “add 3”. The nth term gives any term from its position."
+      },
+      {
+       "f": "nth term = dn + (first term − d)",
+       "t": "A linear sequence has a common difference d: 5, 8, 11, 14, … is 3n + 2, and 20, 17, 14, … is 23 − 3n."
+      },
+      {
+       "t": "Compare a quadratic sequence with the square numbers 1, 4, 9, 16, …: 2, 5, 10, 17, … is n^{2} + 1."
+      },
+      {
+       "t": "Compare a cubic sequence with the cube numbers 1, 8, 27, 64, …: 3, 10, 29, 66, … is n^{3} + 2."
+      },
+      {
+       "t": "To test whether a number is in a sequence, put the nth term equal to it: n must be a positive whole number."
+      },
+      {
+       "t": "Quadratic sequences, an^{2} + bn + c, have a constant second difference, which is 2a.",
+       "ext": true
+      },
+      {
+       "t": "Halve the second difference for a, subtract an^{2} from each term, then find the nth term of the linear sequence left: 3, 8, 15, 24, … is n^{2} + 2n.",
+       "ext": true
+      },
+      {
+       "f": "nth term = first term × r^{n − 1}",
+       "t": "An exponential sequence has a constant ratio r between terms: 3, 6, 12, 24, … is 3 × 2^{n − 1}.",
+       "ext": true
+      },
+      {
+       "t": "Some sequences combine these: 3, 5, 9, 17, … is 2^{n} + 1.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "term-to-term rule",
+      "nth term",
+      "common difference",
+      "second difference",
+      "constant ratio"
+     ],
+     "watch": "The nth term of 5, 8, 11, … is 3n + 2, not n + 3: the common difference multiplies n.",
+     "links": [
+      [
+       "Sequences",
+       "../elements/#t/ig-seq/learn"
+      ],
+      [
+       "Core: Sequences",
+       "../elements/#t/ic-seq/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-seq/practise"
+    },
+    {
+     "code": "2.8",
+     "title": "Proportion",
+     "points": [
+      {
+       "f": "y ∝ x → y = kx",
+       "t": "Direct proportion. k is the constant of proportionality.",
+       "ext": true
+      },
+      {
+       "f": "y ∝ [[1|x]] → y = [[k|x]]",
+       "t": "Inverse proportion: as x increases, y decreases, and xy stays constant.",
+       "ext": true
+      },
+      {
+       "t": "The other forms work the same way: y ∝ x^{2} is y = kx^{2}, y ∝ x^{3} is y = kx^{3} and y ∝ √x is y = k√x.",
+       "ext": true
+      },
+      {
+       "t": "“Inversely proportional to the square of x” is y = [[k|x^{2}]]; “inversely proportional to the square root of x” is y = [[k|√x]].",
+       "ext": true
+      },
+      {
+       "t": "Method: write the equation with k, substitute the pair of values you are given to find k, rewrite the equation, then use it.",
+       "ext": true
+      },
+      {
+       "t": "If y ∝ x^{2} and x doubles, y is multiplied by 4. If y ∝ [[1|x]] and x doubles, y halves.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "Direct proportion",
+      "Inverse proportion",
+      "constant of proportionality",
+      "substitute"
+     ],
+     "watch": "Read whether it is the square, the cube or the root: y ∝ x^{2} is not y = kx. Write the equation with k before using any numbers.",
+     "links": [
+      [
+       "Proportion",
+       "../elements/#t/ig-prop/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-prop/practise"
+    },
+    {
+     "code": "2.9",
+     "title": "Graphs in practical situations",
+     "points": [
+      {
+       "t": "On a distance–time graph the gradient is the speed. A steeper line is faster, and a horizontal line means stopped."
+      },
+      {
+       "t": "The gradient of a straight-line graph is a rate of change: litres per minute, dollars per hour, metres per second."
+      },
+      {
+       "t": "Average speed for a journey is total distance ÷ total time, including any stops."
+      },
+      {
+       "t": "A conversion graph is a straight line; read from one axis to the line, then to the other axis. For values off the graph, scale up."
+      },
+      {
+       "t": "On a speed–time graph the gradient is the acceleration, a negative gradient is a deceleration and a horizontal line is constant speed.",
+       "ext": true
+      },
+      {
+       "t": "The area under a speed–time graph is the distance travelled. Split it into triangles, rectangles and trapezia.",
+       "ext": true
+      },
+      {
+       "f": "area of a trapezium = ½(a + b)h",
+       "t": "a and b are the parallel sides and h is the distance between them.",
+       "ext": true
+      },
+      {
+       "t": "The speed at one moment on a curved distance–time graph is the gradient of the tangent there.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "gradient",
+      "rate of change",
+      "conversion graph",
+      "acceleration",
+      "deceleration",
+      "area under",
+      "tangent"
+     ],
+     "watch": "A horizontal line means stopped on a distance–time graph, but constant speed on a speed–time graph. Check the axis first.",
+     "links": [
+      [
+       "Graphs in practical situations",
+       "../elements/#t/ig-practical/learn"
+      ],
+      [
+       "Core: Graphs in practical situations",
+       "../elements/#t/ic-practical/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-practical/practise"
+    },
+    {
+     "code": "2.10",
+     "title": "Graphs of functions",
+     "points": [
+      {
+       "t": "Complete a table of values by substituting each x, with negatives in brackets: for y = x^{2} − 2x − 3 at x = −2, y = 4 + 4 − 3 = 5."
+      },
+      {
+       "t": "Plot each point as a small cross and join the points of a curve with one smooth curve."
+      },
+      {
+       "t": "y = [[a|x]] has two separate branches and no value at x = 0, so do not join them."
+      },
+      {
+       "t": "The roots of f(x) = 0 are the x-values where the graph of y = f(x) crosses the x-axis."
+      },
+      {
+       "t": "To solve f(x) = g(x), draw both graphs and read the x-coordinates where they cross."
+      },
+      {
+       "t": "Graphs to know include y = ax^{n}, for n from −2 to 3 (with n = ½ and −½), sums of these, and the exponential y = ab^{x} + c.",
+       "ext": true
+      },
+      {
+       "t": "To solve x^{2} − 3x − 1 = 0 with the graph of y = x^{2} − 2x + 1, rearrange to x^{2} − 2x + 1 = x + 2 and draw the line y = x + 2.",
+       "ext": true
+      },
+      {
+       "t": "Estimate the gradient at a point on a curve by drawing a tangent there and working out rise ÷ run from two points on it that are far apart.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "table of values",
+      "smooth curve",
+      "roots",
+      "cross",
+      "tangent"
+     ],
+     "watch": "Read the scale when you give a solution, and give the x-values only: the y-values are not solutions of the equation.",
+     "links": [
+      [
+       "Graphs of functions",
+       "../elements/#t/ig-graphs/learn"
+      ],
+      [
+       "Core: Graphs of functions and sketching curves",
+       "../elements/#t/ic-graphs/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-graphs/practise"
+    },
+    {
+     "code": "2.11",
+     "title": "Sketching curves",
+     "points": [
+      {
+       "t": "A sketch shows the right shape, where the graph crosses the axes and any turning point. It does not need a scale."
+      },
+      {
+       "t": "y = ax + b is a straight line with gradient a that crosses the y-axis at b."
+      },
+      {
+       "t": "A quadratic is a parabola: U-shaped if the x^{2} term is positive, upside down if it is negative."
+      },
+      {
+       "t": "For the y-intercept put x = 0. For the roots put y = 0: y = x^{2} − 2x − 3 crosses the x-axis at −1 and 3."
+      },
+      {
+       "t": "A parabola’s line of symmetry is halfway between the roots, and its turning point is on that line."
+      },
+      {
+       "f": "y = x^{2} − 4x + 7 = (x − 2)^{2} + 3",
+       "t": "Completing the square gives the turning point: here a minimum at (2, 3).",
+       "ext": true
+      },
+      {
+       "t": "A cubic with a positive x^{3} term rises from bottom left to top right. Factorise to find the roots: x(x − 2)(x + 1) = 0 at x = −1, 0 and 2.",
+       "ext": true
+      },
+      {
+       "t": "An asymptote is a line the graph gets closer and closer to but does not meet. y = [[a|x]] + b has asymptotes x = 0 and y = b.",
+       "ext": true
+      },
+      {
+       "t": "y = ar^{x} + b has the asymptote y = b and crosses the y-axis at a + b. With a positive, it grows if r > 1 and decays if 0 < r < 1.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "parabola",
+      "roots",
+      "line of symmetry",
+      "turning point",
+      "asymptote"
+     ],
+     "watch": "(x − 2)^{2} + 3 has its turning point at (2, 3), not (−2, 3): the bracket is zero when x = 2.",
+     "links": [
+      [
+       "Graphs of functions",
+       "../elements/#t/ig-graphs/learn"
+      ],
+      [
+       "Core: Graphs of functions and sketching curves",
+       "../elements/#t/ic-graphs/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-graphs/practise"
+    },
+    {
+     "code": "2.12",
+     "title": "Differentiation",
+     "points": [
+      {
+       "f": "y = ax^{n} → [[dy|dx]] = anx^{n − 1}",
+       "t": "Multiply by the power, then take 1 off the power. The derivative [[dy|dx]] is the gradient function of the curve.",
+       "ext": true
+      },
+      {
+       "t": "Differentiate term by term: y = 2x^{3} − 5x + 4 gives [[dy|dx]] = 6x^{2} − 5. A constant differentiates to 0.",
+       "ext": true
+      },
+      {
+       "t": "Expand brackets first: y = (2x − 1)(x + 3) = 2x^{2} + 5x − 3 gives [[dy|dx]] = 4x + 5.",
+       "ext": true
+      },
+      {
+       "t": "For the gradient at a point, substitute its x-coordinate into [[dy|dx]].",
+       "ext": true
+      },
+      {
+       "t": "At a turning point (stationary point) [[dy|dx]] = 0. Solve for x, then use the equation of the curve to find y.",
+       "ext": true
+      },
+      {
+       "f": "[[d^{2}y|dx^{2}]] > 0 → minimum",
+       "t": "Differentiate again for the second derivative and put in the x-value: positive means a minimum, negative means a maximum.",
+       "ext": true
+      },
+      {
+       "t": "You can also test the gradient on each side: + then − is a maximum, and − then + is a minimum.",
+       "ext": true
+      },
+      {
+       "t": "Example: y = x^{3} − 3x gives 3x^{2} − 3 = 0, so x = ±1. The maximum is (−1, 2) and the minimum is (1, −2).",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "gradient function",
+      "turning point",
+      "stationary point",
+      "second derivative",
+      "maximum",
+      "minimum"
+     ],
+     "watch": "To find the y-coordinate of a turning point, put x into the equation of the curve, not into [[dy|dx]], which is 0 there.",
+     "links": [
+      [
+       "Differentiation",
+       "../elements/#t/ig-diff/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-diff/practise"
+    },
+    {
+     "code": "2.13",
+     "title": "Functions",
+     "points": [
+      {
+       "t": "f(x) = 2x + 3 means “double the input, then add 3”, so f(4) = 11. To solve f(x) = 11, put 2x + 3 = 11.",
+       "ext": true
+      },
+      {
+       "t": "The domain is the set of inputs (x-values); the range is the set of outputs: g(x) = 2x^{2} + 3 has range g(x) ≥ 3.",
+       "ext": true
+      },
+      {
+       "t": "A mapping diagram joins each input to its output with an arrow.",
+       "ext": true
+      },
+      {
+       "t": "Composite function: fg(x) means f(g(x)), so apply g first, then f. With f(x) = 2x + 3 and g(x) = x^{2}, fg(x) = 2x^{2} + 3.",
+       "ext": true
+      },
+      {
+       "t": "The order matters: with the same functions, gf(x) = (2x + 3)^{2}.",
+       "ext": true
+      },
+      {
+       "f": "f(x) = 2x + 3 → f^{−1}(x) = [[x − 3|2]]",
+       "t": "Inverse function: write y = f(x), swap x and y, then make y the subject.",
+       "ext": true
+      },
+      {
+       "t": "The inverse undoes the function: f^{−1}f(x) = x. So f^{−1}(11) is the solution of f(x) = 11.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "domain",
+      "range",
+      "mapping diagram",
+      "Composite function",
+      "Inverse function"
+     ],
+     "watch": "f^{−1}(x) is the inverse function, not [[1|f(x)]]; and fg(x) is not f(x) × g(x).",
+     "links": [
+      [
+       "Functions",
+       "../elements/#t/ig-func/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-func/practise"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "n": "3",
+   "name": "Coordinate geometry",
+   "subs": [
+    {
+     "code": "3.1",
+     "title": "Coordinates",
+     "points": [
+      {
+       "t": "A point is written (x, y): the x-coordinate goes across, the y-coordinate goes up or down."
+      },
+      {
+       "t": "The origin is (0, 0). (−3, 2) is 3 to the left of the origin and 2 up."
+      },
+      {
+       "t": "Every point on the x-axis has y = 0; every point on the y-axis has x = 0."
+      },
+      {
+       "t": "Check the scale on each axis before you plot or read a point: one square may not be one unit."
+      }
+     ],
+     "terms": [
+      "x-coordinate",
+      "y-coordinate",
+      "origin",
+      "scale"
+     ],
+     "watch": "Across first, then up: (4, 1) and (1, 4) are different points.",
+     "links": [
+      [
+       "Coordinates, gradient, length and midpoint",
+       "../elements/#t/ig-lines/learn"
+      ],
+      [
+       "Core: Coordinates, straight-line graphs and gradient",
+       "../elements/#t/ic-lines/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-lines/practise"
+    },
+    {
+     "code": "3.2",
+     "title": "Drawing linear graphs",
+     "points": [
+      {
+       "t": "Make a table with at least three values of x: for y = 2x − 1, x = 0, 1, 2 gives y = −1, 1, 3. The third point is a check."
+      },
+      {
+       "t": "Plot the points and join them with one ruled line, drawn right across the range of x in the question."
+      },
+      {
+       "t": "For a line such as 3x + 2y = 6, find where it crosses the axes: x = 0 gives (0, 3) and y = 0 gives (2, 0)."
+      },
+      {
+       "t": "x = 4 is a vertical line through 4 on the x-axis; y = 4 is a horizontal line through 4 on the y-axis."
+      }
+     ],
+     "terms": [
+      "table",
+      "ruled line",
+      "crosses the axes",
+      "vertical line",
+      "horizontal line"
+     ],
+     "watch": "If the three points are not in a straight line, one value is wrong. Check it, usually where x is negative.",
+     "links": [
+      [
+       "Coordinates, gradient, length and midpoint",
+       "../elements/#t/ig-lines/learn"
+      ],
+      [
+       "Core: Coordinates, straight-line graphs and gradient",
+       "../elements/#t/ic-lines/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-lines/practise"
+    },
+    {
+     "code": "3.3",
+     "title": "Gradient of linear graphs",
+     "points": [
+      {
+       "f": "gradient = [[change in y|change in x]]",
+       "t": "This is “rise over run”. Choose two points that are far apart, where the line passes through corners of the grid."
+      },
+      {
+       "t": "A line that goes up from left to right has a positive gradient; one that goes down has a negative gradient."
+      },
+      {
+       "t": "A horizontal line has gradient 0. A vertical line has no gradient."
+      },
+      {
+       "t": "Count units using the scales on the axes, not squares."
+      },
+      {
+       "f": "m = [[y_{2} − y_{1}|x_{2} − x_{1}]]",
+       "t": "The gradient of the line through (x_{1}, y_{1}) and (x_{2}, y_{2}). From (1, 2) to (5, 10) it is [[8|4]] = 2.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "rise over run",
+      "positive gradient",
+      "negative gradient",
+      "gradient 0"
+     ],
+     "watch": "Subtract in the same order on the top and the bottom. Mixing the order gives the wrong sign.",
+     "links": [
+      [
+       "Coordinates, gradient, length and midpoint",
+       "../elements/#t/ig-lines/learn"
+      ],
+      [
+       "Core: Coordinates, straight-line graphs and gradient",
+       "../elements/#t/ic-lines/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-lines/practise"
+    },
+    {
+     "code": "3.4",
+     "title": "Length and midpoint",
+     "points": [
+      {
+       "f": "midpoint = ([[x_{1} + x_{2}|2]], [[y_{1} + y_{2}|2]])",
+       "t": "The midpoint is the mean of the x-coordinates and the mean of the y-coordinates.",
+       "ext": true
+      },
+      {
+       "f": "length = √((x_{2} − x_{1})^{2} + (y_{2} − y_{1})^{2})",
+       "t": "The length of a line segment comes from Pythagoras’ theorem.",
+       "ext": true
+      },
+      {
+       "t": "For A(1, 2) and B(5, 10): the midpoint is (3, 6) and AB = √(4^{2} + 8^{2}) = √80 = 4√5.",
+       "ext": true
+      },
+      {
+       "t": "If M is the midpoint of AB and you know A and M, take the same step again from M: A(1, 2) and M(3, 6) give B(5, 10).",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "midpoint",
+      "mean",
+      "line segment",
+      "Pythagoras’ theorem"
+     ],
+     "watch": "Add the coordinates for the midpoint but subtract them for the length. Square a negative difference to a positive number.",
+     "links": [
+      [
+       "Coordinates, gradient, length and midpoint",
+       "../elements/#t/ig-lines/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-lines/practise"
+    },
+    {
+     "code": "3.5",
+     "title": "Equations of linear graphs",
+     "points": [
+      {
+       "f": "y = mx + c",
+       "t": "m is the gradient and c is the y-intercept, where the line crosses the y-axis."
+      },
+      {
+       "t": "From a graph, read c on the y-axis and work out m as rise over run, then write the whole equation, including “y =”."
+      },
+      {
+       "t": "Rearrange to y = mx + c before you read the gradient: 3x + 2y = 6 becomes y = −[[3|2]]x + 3, so m = −[[3|2]]."
+      },
+      {
+       "t": "A vertical line has equation x = k and a horizontal line has equation y = k."
+      },
+      {
+       "t": "Through two points: find m, substitute one point into y = mx + c to find c, then check with the other point.",
+       "ext": true
+      },
+      {
+       "f": "y − y_{1} = m(x − x_{1})",
+       "t": "The line with gradient m through (x_{1}, y_{1}); an alternative to finding c.",
+       "ext": true
+      },
+      {
+       "t": "Lines may be written in other forms, such as ax + by = c. Give the form the question asks for, fully simplified.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "gradient",
+      "y-intercept",
+      "vertical line",
+      "horizontal line"
+     ],
+     "watch": "In y = 5 − 2x the gradient is −2, not 5: it is the number multiplying x, with its sign.",
+     "links": [
+      [
+       "Equations of lines, parallel and perpendicular",
+       "../elements/#t/ig-lineq/learn"
+      ],
+      [
+       "Core: Equations of lines and parallel lines",
+       "../elements/#t/ic-lineq/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-lineq/practise"
+    },
+    {
+     "code": "3.6",
+     "title": "Parallel lines",
+     "points": [
+      {
+       "t": "Parallel lines have the same gradient: y = 4x − 1 and y = 4x + 7 are parallel."
+      },
+      {
+       "t": "To find a parallel line through a point, keep the gradient and substitute the point to find the new c."
+      },
+      {
+       "f": "Parallel to y = 4x − 1 through (1, −3): −3 = 4 × 1 + c → c = −7 → y = 4x − 7"
+      },
+      {
+       "t": "To show that two lines are parallel, write both as y = mx + c and state that their gradients are equal."
+      }
+     ],
+     "terms": [
+      "same gradient",
+      "substitute the point",
+      "gradients are equal"
+     ],
+     "watch": "Do not compare gradients until both lines are in the form y = mx + c: 2y = 4x + 1 has gradient 2, not 4.",
+     "links": [
+      [
+       "Equations of lines, parallel and perpendicular",
+       "../elements/#t/ig-lineq/learn"
+      ],
+      [
+       "Core: Equations of lines and parallel lines",
+       "../elements/#t/ic-lineq/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-lineq/practise"
+    },
+    {
+     "code": "3.7",
+     "title": "Perpendicular lines",
+     "points": [
+      {
+       "f": "m_{1} × m_{2} = −1",
+       "t": "The gradients of perpendicular lines multiply to −1.",
+       "ext": true
+      },
+      {
+       "f": "m_{2} = −[[1|m_{1}]]",
+       "t": "The perpendicular gradient is the negative reciprocal: turn the gradient upside down and change its sign.",
+       "ext": true
+      },
+      {
+       "t": "The line perpendicular to y = 2x + 1 through (4, 3) has gradient −[[1|2]], so 3 = −2 + c and y = −[[1|2]]x + 5.",
+       "ext": true
+      },
+      {
+       "t": "The perpendicular bisector of AB passes through the midpoint of AB at right angles to AB.",
+       "ext": true
+      },
+      {
+       "t": "For A(1, 2) and B(5, 10): midpoint (3, 6), gradient of AB 2, so the perpendicular bisector is y = −[[1|2]]x + 7.5.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "perpendicular",
+      "negative reciprocal",
+      "perpendicular bisector",
+      "midpoint"
+     ],
+     "watch": "The gradient perpendicular to [[2|3]] is −[[3|2]], not −[[2|3]]. Do both steps: turn it over and change the sign.",
+     "links": [
+      [
+       "Equations of lines, parallel and perpendicular",
+       "../elements/#t/ig-lineq/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-lineq/practise"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "n": "4",
+   "name": "Geometry",
+   "subs": [
+    {
+     "code": "4.1",
+     "title": "Geometrical terms",
+     "points": [
+      {
+       "t": "Angles: acute is less than 90°, a right angle is 90°, obtuse is between 90° and 180°, reflex is between 180° and 360°."
+      },
+      {
+       "t": "Parallel lines never meet; perpendicular lines meet at a right angle."
+      },
+      {
+       "t": "Triangles: equilateral (3 equal sides), isosceles (2 equal sides), scalene (no equal sides) and right-angled."
+      },
+      {
+       "t": "A parallelogram has two pairs of parallel sides, a rhombus is a parallelogram with 4 equal sides, and a trapezium has one pair of parallel sides."
+      },
+      {
+       "t": "A kite has two pairs of equal sides that are next to each other."
+      },
+      {
+       "t": "A regular polygon has equal sides and equal angles: pentagon 5 sides, hexagon 6, octagon 8, decagon 10."
+      },
+      {
+       "t": "Congruent shapes are identical in shape and size; similar shapes have the same shape, with every length multiplied by one scale factor."
+      },
+      {
+       "t": "A chord joins two points on a circle; a tangent touches it at one point; an arc is part of the circumference."
+      },
+      {
+       "t": "A sector lies between two radii and an arc; a segment lies between a chord and an arc."
+      },
+      {
+       "t": "Solids have faces (surfaces), edges (where two faces meet) and vertices (corners): a cuboid has 6, 12 and 8."
+      }
+     ],
+     "terms": [
+      "obtuse",
+      "reflex",
+      "isosceles",
+      "regular polygon",
+      "Congruent",
+      "sector",
+      "segment",
+      "vertices"
+     ],
+     "watch": "A sector is a slice from the centre; a segment is cut off by a chord. A segment does not reach the centre unless the chord is a diameter.",
+     "links": [
+      [
+       "Geometrical terms, constructions and scale drawings",
+       "../elements/#t/ig-construct/learn"
+      ],
+      [
+       "Core: Geometrical terms, constructions and scale drawings",
+       "../elements/#t/ic-construct/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-construct/practise"
+    },
+    {
+     "code": "4.2",
+     "title": "Geometrical constructions",
+     "points": [
+      {
+       "t": "Measure lengths to the nearest millimetre with a ruler and angles to the nearest degree with a protractor."
+      },
+      {
+       "t": "To construct a triangle from its three sides, draw one side with a ruler and set the compasses to the length of another side."
+      },
+      {
+       "t": "Draw an arc of that length from one end and an arc of the third length from the other end. Join both ends to where the arcs cross."
+      },
+      {
+       "t": "Leave the construction arcs showing: they earn the method mark."
+      },
+      {
+       "t": "A net is a flat shape that folds up to make a solid. Its area is the surface area of the solid."
+      },
+      {
+       "t": "The net of a closed cylinder is two circles and a rectangle whose sides are the height and the circumference, 2πr."
+      }
+     ],
+     "terms": [
+      "nearest millimetre",
+      "compasses",
+      "construction arcs",
+      "net"
+     ],
+     "watch": "Do not find the third corner by measuring and guessing with a ruler: without the two arcs you lose marks.",
+     "links": [
+      [
+       "Geometrical terms, constructions and scale drawings",
+       "../elements/#t/ig-construct/learn"
+      ],
+      [
+       "Core: Geometrical terms, constructions and scale drawings",
+       "../elements/#t/ic-construct/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-construct/practise"
+    },
+    {
+     "code": "4.3",
+     "title": "Scale drawings",
+     "points": [
+      {
+       "t": "Real length = length on the drawing × scale; length on the drawing = real length ÷ scale."
+      },
+      {
+       "t": "A scale of 1 : 50 000 means 1 cm stands for 50 000 cm, which is 500 m or 0.5 km."
+      },
+      {
+       "t": "A bearing is an angle measured clockwise from north and written with three figures: 045°, 270°."
+      },
+      {
+       "t": "For the bearing of B from A, draw the north line at A and measure clockwise round to the line AB."
+      },
+      {
+       "t": "The bearing back differs by 180°: if B from A is 070°, then A from B is 250°."
+      }
+     ],
+     "terms": [
+      "scale",
+      "clockwise from north",
+      "three figures",
+      "north line"
+     ],
+     "watch": "The word “from” tells you where to stand: for the bearing of B from A, put the north line at A, not at B.",
+     "links": [
+      [
+       "Geometrical terms, constructions and scale drawings",
+       "../elements/#t/ig-construct/learn"
+      ],
+      [
+       "Core: Geometrical terms, constructions and scale drawings",
+       "../elements/#t/ic-construct/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-construct/practise"
+    },
+    {
+     "code": "4.4",
+     "title": "Similarity",
+     "points": [
+      {
+       "t": "Similar shapes have equal angles, and corresponding lengths are all multiplied by the same scale factor."
+      },
+      {
+       "f": "scale factor = [[new length|matching original length]]",
+       "t": "Multiply by it to go from small to large; divide by it to go from large to small."
+      },
+      {
+       "t": "Match corresponding sides by their angles: they are opposite equal angles."
+      },
+      {
+       "t": "If DE is parallel to BC in triangle ABC, with D on AB and E on AC, then triangle ADE is similar to triangle ABC."
+      },
+      {
+       "t": "To show that two triangles are similar, show that two angles of one are equal to two angles of the other, with a reason for each.",
+       "ext": true
+      },
+      {
+       "f": "area factor = k^{2}, volume factor = k^{3}",
+       "t": "If the length scale factor is k, the area factor is k^{2} and the volume factor is k^{3}. Surface areas also use k^{2}.",
+       "ext": true
+      },
+      {
+       "t": "Work back with roots: volumes 27 and 64 give k = ∛([[64|27]]) = [[4|3]], so the areas are in the ratio 9 : 16.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "equal angles",
+      "corresponding lengths",
+      "scale factor",
+      "similar",
+      "area factor"
+     ],
+     "watch": "Do not use the length factor for areas or volumes: if lengths double, areas are × 4 and volumes × 8.",
+     "links": [
+      [
+       "Similarity",
+       "../elements/#t/ig-similar/learn"
+      ],
+      [
+       "Core: Similarity",
+       "../elements/#t/ic-similar/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-similar/practise"
+    },
+    {
+     "code": "4.5",
+     "title": "Symmetry",
+     "points": [
+      {
+       "t": "A line of symmetry divides a shape into two halves that are mirror images."
+      },
+      {
+       "t": "The order of rotational symmetry is the number of times a shape fits onto itself in one full turn."
+      },
+      {
+       "t": "Square: 4 lines, order 4. Rectangle and rhombus: 2 lines, order 2. Kite and isosceles triangle: 1 line, order 1."
+      },
+      {
+       "t": "A parallelogram has no lines of symmetry but has rotational symmetry of order 2."
+      },
+      {
+       "t": "A regular polygon with n sides has n lines of symmetry and rotational symmetry of order n."
+      },
+      {
+       "t": "A plane of symmetry divides a solid into two mirror-image halves. A cuboid with three different edge lengths has 3.",
+       "ext": true
+      },
+      {
+       "t": "An axis of symmetry is a line a solid can turn about and fit onto itself: a square-based pyramid has 4 planes and an axis of order 4.",
+       "ext": true
+      },
+      {
+       "t": "A cylinder and a cone have infinitely many planes of symmetry through their axis.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "line of symmetry",
+      "order of rotational symmetry",
+      "mirror images",
+      "plane of symmetry",
+      "axis of symmetry"
+     ],
+     "watch": "The diagonals of a rectangle or a parallelogram are not lines of symmetry. Imagine folding along them.",
+     "links": [
+      [
+       "Symmetry and angles",
+       "../elements/#t/ig-angles/learn"
+      ],
+      [
+       "Core: Symmetry and angles",
+       "../elements/#t/ic-angles/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-angles/practise"
+    },
+    {
+     "code": "4.6",
+     "title": "Angles",
+     "points": [
+      {
+       "t": "Angles at a point add up to 360°. Angles on a straight line add up to 180°. Vertically opposite angles are equal."
+      },
+      {
+       "t": "Angles in a triangle add up to 180°, and angles in a quadrilateral add up to 360°. The base angles of an isosceles triangle are equal."
+      },
+      {
+       "t": "With parallel lines, corresponding angles are equal, alternate angles are equal, and co-interior angles add up to 180°."
+      },
+      {
+       "f": "sum of interior angles = (n − 2) × 180°",
+       "t": "n is the number of sides of the polygon: 540° for a pentagon, 720° for a hexagon."
+      },
+      {
+       "t": "The exterior angles of any polygon add up to 360°. At each vertex, interior angle + exterior angle = 180°."
+      },
+      {
+       "f": "regular polygon: exterior angle = [[360°|n]]",
+       "t": "So n = 360 ÷ exterior angle: an exterior angle of 24° means 15 sides."
+      },
+      {
+       "t": "Angle ABC is the angle at B, between BA and BC. Give a reason in words for each step."
+      }
+     ],
+     "terms": [
+      "Vertically opposite angles",
+      "corresponding angles",
+      "alternate angles",
+      "co-interior angles",
+      "interior angle",
+      "exterior angle"
+     ],
+     "watch": "Write “alternate angles are equal”, not “Z angles”; “corresponding”, not “F angles”. The everyday names earn no marks.",
+     "links": [
+      [
+       "Symmetry and angles",
+       "../elements/#t/ig-angles/learn"
+      ],
+      [
+       "Core: Symmetry and angles",
+       "../elements/#t/ic-angles/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-angles/practise"
+    },
+    {
+     "code": "4.7",
+     "title": "Circle theorems I",
+     "points": [
+      {
+       "t": "The angle in a semicircle is 90°: if AB is a diameter and C is on the circle, angle ACB = 90°."
+      },
+      {
+       "t": "The angle between a tangent and a radius is 90°, at the point where the tangent touches the circle."
+      },
+      {
+       "t": "Two radii make an isosceles triangle: if OA and OB are radii, angle OAB = angle OBA."
+      },
+      {
+       "t": "The angle at the centre is twice the angle at the circumference, when both stand on the same arc.",
+       "ext": true
+      },
+      {
+       "t": "Angles in the same segment are equal: they stand on the same arc.",
+       "ext": true
+      },
+      {
+       "t": "Opposite angles of a cyclic quadrilateral add up to 180°. All four of its vertices are on the circle.",
+       "ext": true
+      },
+      {
+       "t": "Alternate segment theorem: the angle between a tangent and a chord is equal to the angle in the alternate segment.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "angle in a semicircle",
+      "tangent",
+      "radius",
+      "angle at the centre",
+      "same segment",
+      "cyclic quadrilateral",
+      "Alternate segment theorem"
+     ],
+     "watch": "A quadrilateral with one vertex at the centre O is not cyclic, so its opposite angles need not add up to 180°.",
+     "links": [
+      [
+       "Circle theorems",
+       "../elements/#t/ig-circles/learn"
+      ],
+      [
+       "Core: Circle theorems",
+       "../elements/#t/ic-circles/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-circles/practise"
+    },
+    {
+     "code": "4.8",
+     "title": "Circle theorems II",
+     "points": [
+      {
+       "t": "Equal chords are equidistant from the centre, and chords equidistant from the centre are equal.",
+       "ext": true
+      },
+      {
+       "t": "The perpendicular bisector of a chord passes through the centre.",
+       "ext": true
+      },
+      {
+       "t": "So a line from the centre at right angles to a chord bisects it: use Pythagoras with the radius and half the chord.",
+       "ext": true
+      },
+      {
+       "t": "Tangents from an external point are equal in length.",
+       "ext": true
+      },
+      {
+       "t": "Example: a chord 8 cm long is 3 cm from the centre, so r^{2} = 3^{2} + 4^{2} and the radius is 5 cm.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "equidistant from the centre",
+      "perpendicular bisector",
+      "equal in length",
+      "half the chord"
+     ],
+     "watch": "Use half the chord in Pythagoras, not the whole chord.",
+     "links": [
+      [
+       "Circle theorems",
+       "../elements/#t/ig-circles/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-circles/practise"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "n": "5",
+   "name": "Mensuration",
+   "subs": [
+    {
+     "code": "5.1",
+     "title": "Units of measure",
+     "points": [
+      {
+       "t": "Length: 10 mm = 1 cm, 100 cm = 1 m and 1000 m = 1 km."
+      },
+      {
+       "t": "Mass: 1000 g = 1 kg. Capacity: 1000 ml = 1 litre."
+      },
+      {
+       "t": "Area: 1 cm^{2} = 10^{2} = 100 mm^{2}, and 1 m^{2} = 100^{2} = 10 000 cm^{2}."
+      },
+      {
+       "t": "Volume: 1 m^{3} = 100^{3} = 1 000 000 cm^{3}, and 1 cm^{3} = 10^{3} = 1000 mm^{3}."
+      },
+      {
+       "t": "Volume and capacity: 1 cm^{3} = 1 ml, 1000 cm^{3} = 1 litre and 1 m^{3} = 1000 litres."
+      },
+      {
+       "t": "Multiply to change to a smaller unit; divide to change to a larger unit."
+      }
+     ],
+     "terms": [
+      "Length",
+      "Mass",
+      "Capacity",
+      "smaller unit",
+      "larger unit"
+     ],
+     "watch": "Square the length factor for area and cube it for volume: 1 m^{2} is 10 000 cm^{2}, not 100 cm^{2}.",
+     "links": [
+      [
+       "Units, area and circles",
+       "../elements/#t/ig-area/learn"
+      ],
+      [
+       "Core: Units, area and circles",
+       "../elements/#t/ic-area/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-area/practise"
+    },
+    {
+     "code": "5.2",
+     "title": "Area and perimeter",
+     "points": [
+      {
+       "t": "The perimeter is the total distance round the outside of a shape."
+      },
+      {
+       "f": "rectangle = length × width"
+      },
+      {
+       "f": "triangle = ½ × base × height"
+      },
+      {
+       "f": "parallelogram = base × height"
+      },
+      {
+       "f": "trapezium = ½(a + b)h",
+       "t": "a and b are the parallel sides. Learn this one: it is not on the formula list."
+      },
+      {
+       "t": "The height must be the perpendicular height, at right angles to the base, not a sloping side."
+      },
+      {
+       "t": "Give area in square units, such as cm^{2}, and perimeter in units of length, such as cm."
+      }
+     ],
+     "terms": [
+      "perimeter",
+      "parallel sides",
+      "perpendicular height",
+      "square units"
+     ],
+     "watch": "In a parallelogram do not multiply the two sides together: use the base and the perpendicular height.",
+     "links": [
+      [
+       "Units, area and circles",
+       "../elements/#t/ig-area/learn"
+      ],
+      [
+       "Core: Units, area and circles",
+       "../elements/#t/ic-area/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-area/practise"
+    },
+    {
+     "code": "5.3",
+     "title": "Circles, arcs and sectors",
+     "points": [
+      {
+       "f": "C = 2πr = πd",
+       "t": "The circumference of a circle; the diameter d is twice the radius r."
+      },
+      {
+       "f": "A = πr^{2}",
+       "t": "The area of a circle. Square the radius first, then multiply by π."
+      },
+      {
+       "t": "“In terms of π” means leave π in the answer: a circle of radius 5 cm has area 25π cm^{2}."
+      },
+      {
+       "f": "arc length = [[θ|360]] × 2πr",
+       "t": "A sector with angle θ is the fraction [[θ|360]] of the whole circle."
+      },
+      {
+       "f": "sector area = [[θ|360]] × πr^{2}",
+       "t": "A 90° sector is a quarter of the circle."
+      },
+      {
+       "t": "The perimeter of a sector is the arc length plus two radii."
+      },
+      {
+       "t": "The angle of a major sector is the reflex angle, 360° − θ.",
+       "ext": true
+      },
+      {
+       "t": "To find an angle or a radius, put the numbers into the formula and rearrange: an arc of 5π cm with radius 9 cm has θ = [[5π|18π]] × 360 = 100°.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "circumference",
+      "radius",
+      "In terms of π",
+      "sector",
+      "arc length plus two radii",
+      "major sector"
+     ],
+     "watch": "If the question gives the diameter, halve it before you use πr^{2}.",
+     "links": [
+      [
+       "Units, area and circles",
+       "../elements/#t/ig-area/learn"
+      ],
+      [
+       "Core: Units, area and circles",
+       "../elements/#t/ic-area/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-area/practise"
+    },
+    {
+     "code": "5.4",
+     "title": "Surface area and volume",
+     "points": [
+      {
+       "f": "prism: V = area of cross-section × length",
+       "t": "The cross-section is the same all along the prism. A cuboid is length × width × height; its surface area is the total area of its six faces."
+      },
+      {
+       "f": "cylinder: V = πr^{2}h"
+      },
+      {
+       "f": "cylinder: curved surface = 2πrh",
+       "t": "A closed cylinder has total surface area 2πrh + 2πr^{2}: add the two circles."
+      },
+      {
+       "f": "pyramid: V = ⅓ × base area × h",
+       "t": "h is the perpendicular height."
+      },
+      {
+       "f": "cone: V = ⅓πr^{2}h"
+      },
+      {
+       "f": "cone: curved surface = πrl",
+       "t": "l is the slant height. Add πr^{2} for the base of a solid cone."
+      },
+      {
+       "f": "sphere: V = [[4|3]]πr^{3}"
+      },
+      {
+       "f": "sphere: surface area = 4πr^{2}"
+      },
+      {
+       "t": "The curved surface, cone and sphere formulas are on the formula list. To find a missing length, put in the values and solve: use a cube root for r^{3}."
+      }
+     ],
+     "terms": [
+      "cross-section",
+      "curved surface",
+      "perpendicular height",
+      "slant height",
+      "six faces"
+     ],
+     "watch": "A cone’s curved surface uses the slant height l, not the vertical height h. Find it first with l^{2} = r^{2} + h^{2}.",
+     "links": [
+      [
+       "Surface area and volume",
+       "../elements/#t/ig-volume/learn"
+      ],
+      [
+       "Core: Surface area and volume",
+       "../elements/#t/ic-volume/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-volume/practise"
+    },
+    {
+     "code": "5.5",
+     "title": "Compound shapes and parts of shapes",
+     "points": [
+      {
+       "t": "Split a compound shape into rectangles, triangles and parts of circles, then add the areas, or subtract the part that is missing."
+      },
+      {
+       "t": "For a perimeter, add only the outside edges: a semicircle’s perimeter is half the circumference plus the diameter."
+      },
+      {
+       "t": "Volume of a compound solid: add the volumes of its parts. A hemisphere has volume [[2|3]]πr^{3}."
+      },
+      {
+       "t": "Surface area of a compound solid: count only the faces you can see or touch on the outside. Faces joined together are not counted."
+      },
+      {
+       "t": "A solid hemisphere has surface area 2πr^{2} + πr^{2} = 3πr^{2}: the curved part and the flat circle."
+      },
+      {
+       "t": "A frustum is a cone with its top cut off: volume of the large cone minus volume of the small cone. Use similar triangles for the missing height.",
+       "ext": true
+      },
+      {
+       "f": "segment = [[θ|360]] × πr^{2} − ½r^{2} sin θ",
+       "t": "Area of a segment: the sector minus the triangle.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "compound shape",
+      "compound solid",
+      "outside edges",
+      "hemisphere",
+      "frustum",
+      "similar triangles"
+     ],
+     "watch": "When a cone sits on a cylinder, the circle where they join is inside the solid. Leave it out of the surface area.",
+     "links": [
+      [
+       "Surface area and volume",
+       "../elements/#t/ig-volume/learn"
+      ],
+      [
+       "Units, area and circles",
+       "../elements/#t/ig-area/learn"
+      ],
+      [
+       "Core: Surface area and volume",
+       "../elements/#t/ic-volume/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-volume/practise"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "n": "6",
+   "name": "Trigonometry",
+   "subs": [
+    {
+     "code": "6.1",
+     "title": "Pythagoras’ theorem",
+     "points": [
+      {
+       "f": "a^{2} + b^{2} = c^{2}",
+       "t": "In a right-angled triangle, c is the hypotenuse: the longest side, opposite the right angle."
+      },
+      {
+       "f": "c = √(a^{2} + b^{2})",
+       "t": "To find the hypotenuse, square, add, then take the square root."
+      },
+      {
+       "f": "a = √(c^{2} − b^{2})",
+       "t": "To find a shorter side, square, subtract, then take the square root."
+      },
+      {
+       "t": "Right-angled triangles with whole-number sides include 3, 4, 5 and 5, 12, 13, and their multiples such as 6, 8, 10."
+      },
+      {
+       "t": "Look for the right angle: the diagonal of a rectangle, the height of an isosceles triangle, or a journey north then east."
+      }
+     ],
+     "terms": [
+      "right-angled triangle",
+      "hypotenuse",
+      "opposite the right angle",
+      "shorter side"
+     ],
+     "watch": "A shorter side must come out smaller than the hypotenuse. If it does not, you added when you should have subtracted.",
+     "links": [
+      [
+       "Pythagoras and right-angled triangles",
+       "../elements/#t/ig-pyth/learn"
+      ],
+      [
+       "Core: Pythagoras' theorem",
+       "../elements/#t/ic-pyth/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-pyth/practise"
+    },
+    {
+     "code": "6.2",
+     "title": "Right-angled triangles",
+     "points": [
+      {
+       "t": "Label the sides from the angle θ: opposite faces it, adjacent is next to it, hypotenuse is opposite the right angle."
+      },
+      {
+       "f": "sin θ = [[opp|hyp]]"
+      },
+      {
+       "f": "cos θ = [[adj|hyp]]"
+      },
+      {
+       "f": "tan θ = [[opp|adj]]"
+      },
+      {
+       "t": "Choose the ratio from the side you know and the side you want."
+      },
+      {
+       "t": "To find a side: opp = 10 sin 35° when the hypotenuse is 10, but hyp = [[6|sin 35°]] when the opposite side is 6."
+      },
+      {
+       "f": "tan θ = [[5|12]] → θ = tan^{−1}([[5|12]]) = 22.6°",
+       "t": "To find an angle, use the inverse function."
+      },
+      {
+       "t": "For bearings, draw a north line at each point and look for a right-angled triangle."
+      },
+      {
+       "t": "The angle of elevation is measured up from the horizontal; the angle of depression is measured down from the horizontal.",
+       "ext": true
+      },
+      {
+       "t": "The shortest distance from a point to a line is the perpendicular distance.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "opposite",
+      "adjacent",
+      "hypotenuse",
+      "inverse function",
+      "angle of elevation",
+      "angle of depression",
+      "perpendicular distance"
+     ],
+     "watch": "Set the calculator to degrees: sin 30 must show 0.5. An angle of depression is not measured from the vertical.",
+     "links": [
+      [
+       "Pythagoras and right-angled triangles",
+       "../elements/#t/ig-pyth/learn"
+      ],
+      [
+       "Core: Right-angled triangles",
+       "../elements/#t/ic-trig/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-pyth/practise"
+    },
+    {
+     "code": "6.3",
+     "title": "Exact trigonometric values",
+     "points": [
+      {
+       "code": "θ     0°  30°   45°   60°   90°\nsin θ 0   1/2   √2/2  √3/2  1\ncos θ 1   √3/2  √2/2  1/2   0\ntan θ 0   √3/3  1     √3    –",
+       "t": "Learn this table of exact values for the non-calculator paper.",
+       "ext": true
+      },
+      {
+       "t": "tan 90° has no value. [[√2|2]] is the same as [[1|√2]], and [[√3|3]] is the same as [[1|√3]].",
+       "ext": true
+      },
+      {
+       "t": "For 30° and 60°, cut an equilateral triangle of side 2 in half: the sides are 1, √3 and 2.",
+       "ext": true
+      },
+      {
+       "t": "For 45°, use a right-angled isosceles triangle with sides 1, 1 and √2.",
+       "ext": true
+      },
+      {
+       "t": "Leave surds in the answer: a side of 10 cos 30° is 10 × [[√3|2]] = 5√3.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "exact values",
+      "equilateral triangle",
+      "right-angled isosceles triangle",
+      "surds"
+     ],
+     "watch": "Do not swap them: sin 30° = [[1|2]] and sin 60° = [[√3|2]]. Sine increases as the angle goes from 0° to 90°.",
+     "links": [
+      [
+       "Exact values and trigonometric functions",
+       "../elements/#t/ig-trigfun/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-trigfun/practise"
+    },
+    {
+     "code": "6.4",
+     "title": "Trigonometric functions",
+     "points": [
+      {
+       "t": "y = sin x starts at 0, has a maximum of 1 at 90°, crosses the axis at 180°, has a minimum of −1 at 270° and returns to 0 at 360°.",
+       "ext": true
+      },
+      {
+       "t": "y = cos x starts at 1, crosses the axis at 90° and 270°, and has a minimum of −1 at 180°.",
+       "ext": true
+      },
+      {
+       "t": "y = tan x passes through 0 at 0°, 180° and 360°, repeats every 180° and has asymptotes at 90° and 270°.",
+       "ext": true
+      },
+      {
+       "f": "sin x = sin(180° − x)",
+       "t": "The second solution for sine: sin x = 0.5 gives x = 30° or 150°.",
+       "ext": true
+      },
+      {
+       "f": "cos x = cos(360° − x)",
+       "t": "The second solution for cosine: cos x = 0.5 gives x = 60° or 300°.",
+       "ext": true
+      },
+      {
+       "f": "tan x = tan(x + 180°)",
+       "t": "The second solution for tangent: tan x = 1 gives x = 45° or 225°.",
+       "ext": true
+      },
+      {
+       "t": "Rearrange first: 2 cos x + 1 = 0 gives cos x = −[[1|2]], so x = 120° or 240°.",
+       "ext": true
+      },
+      {
+       "t": "If the calculator gives a negative angle, use the graph or add 360° to bring it into the range 0° to 360°.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "maximum",
+      "minimum",
+      "asymptotes",
+      "second solution",
+      "Rearrange"
+     ],
+     "watch": "The calculator gives only one angle. Sketch the graph to find every solution from 0° to 360°.",
+     "links": [
+      [
+       "Exact values and trigonometric functions",
+       "../elements/#t/ig-trigfun/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-trigfun/practise"
+    },
+    {
+     "code": "6.5",
+     "title": "Non-right-angled triangles",
+     "points": [
+      {
+       "f": "[[a|sin A]] = [[b|sin B]] = [[c|sin C]]",
+       "t": "The sine rule. Use it when you know a side and its opposite angle. For an angle, turn it over: [[sin A|a]] = [[sin B|b]].",
+       "ext": true
+      },
+      {
+       "f": "a^{2} = b^{2} + c^{2} − 2bc cos A",
+       "t": "The cosine rule for a side, when you know two sides and the included angle between them.",
+       "ext": true
+      },
+      {
+       "f": "cos A = [[b^{2} + c^{2} − a^{2}|2bc]]",
+       "t": "The cosine rule for an angle, when you know all three sides. If cos A is negative, angle A is obtuse.",
+       "ext": true
+      },
+      {
+       "f": "area = ½ab sin C",
+       "t": "C is the included angle, between sides a and b.",
+       "ext": true
+      },
+      {
+       "t": "Side a is opposite angle A. The largest angle is opposite the longest side.",
+       "ext": true
+      },
+      {
+       "t": "Ambiguous case: the sine rule can give two angles, B or 180° − B. Check which fit, because the angles must add up to 180°.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "sine rule",
+      "cosine rule",
+      "included angle",
+      "opposite angle",
+      "obtuse",
+      "Ambiguous case"
+     ],
+     "watch": "In a^{2} = b^{2} + c^{2} − 2bc cos A, work out 2bc cos A before you subtract. Do not work out (b^{2} + c^{2} − 2bc) first.",
+     "links": [
+      [
+       "Non-right-angled triangles",
+       "../elements/#t/ig-sincos/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-sincos/practise"
+    },
+    {
+     "code": "6.6",
+     "title": "Pythagoras’ theorem and trigonometry in 3D",
+     "points": [
+      {
+       "t": "Find a right-angled triangle inside the solid, draw it flat, label it, then use Pythagoras or trigonometry in it.",
+       "ext": true
+      },
+      {
+       "f": "diagonal of a cuboid = √(a^{2} + b^{2} + c^{2})",
+       "t": "A cuboid 3 cm by 4 cm by 12 cm has diagonal √169 = 13 cm.",
+       "ext": true
+      },
+      {
+       "t": "The angle between a line and a plane is the angle between the line and its projection (its shadow) on the plane.",
+       "ext": true
+      },
+      {
+       "t": "To find that angle, drop a perpendicular from the end of the line to the plane, then join its foot to where the line meets the plane.",
+       "ext": true
+      },
+      {
+       "t": "In a pyramid with its apex above the centre of a rectangular base, the angle between a sloping edge and the base uses half the base diagonal.",
+       "ext": true
+      },
+      {
+       "f": "tan θ = [[height|½ × base diagonal]]",
+       "t": "θ is the angle between a sloping edge of that pyramid and its base.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "right-angled triangle",
+      "angle between a line and a plane",
+      "projection",
+      "perpendicular",
+      "half the base diagonal"
+     ],
+     "watch": "The angle of a sloping edge with the base uses half the diagonal. The angle of a sloping face uses half a side. Draw the triangle to be sure.",
+     "links": [
+      [
+       "Pythagoras and trigonometry in 3D",
+       "../elements/#t/ig-3d/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-3d/practise"
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "n": "7",
+   "name": "Transformations and vectors",
+   "subs": [
+    {
+     "code": "7.1",
+     "title": "Transformations",
+     "points": [
+      {
+       "t": "Reflection: state the mirror line. Each point and its image are the same distance from the line, on opposite sides."
+      },
+      {
+       "t": "Rotation: state the centre, the angle and the direction, clockwise or anticlockwise. For 180° no direction is needed."
+      },
+      {
+       "t": "Enlargement: state the centre and the scale factor. Multiply each distance from the centre by the scale factor; a fraction such as ½ makes the shape smaller."
+      },
+      {
+       "t": "Translation: state the column vector. The top number moves right (left if negative) and the bottom number moves up (down if negative)."
+      },
+      {
+       "t": "Reflections, rotations and translations give congruent images; an enlargement gives a similar image."
+      },
+      {
+       "t": "A negative scale factor puts the image on the other side of the centre, upside down. With −2, each distance is doubled.",
+       "ext": true
+      },
+      {
+       "t": "Reflection in y = x takes (a, b) to (b, a); reflection in y = −x takes (a, b) to (−b, −a).",
+       "ext": true
+      },
+      {
+       "f": "scale factor = [[image length|object length]]",
+       "t": "To find the centre of enlargement, draw lines through each point and its image and extend them until they meet.",
+       "ext": true
+      },
+      {
+       "t": "For combined transformations, do the first, then transform its image. Reflection in the x-axis then the y-axis is a rotation of 180° about the origin.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "mirror line",
+      "centre",
+      "angle",
+      "direction",
+      "scale factor",
+      "column vector",
+      "congruent",
+      "negative scale factor"
+     ],
+     "watch": "“Describe the single transformation” means exactly one, by its proper name, with every detail. Two transformations score nothing.",
+     "links": [
+      [
+       "Transformations",
+       "../elements/#t/ig-transform/learn"
+      ],
+      [
+       "Core: Transformations",
+       "../elements/#t/ic-transform/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-transform/practise"
+    },
+    {
+     "code": "7.2",
+     "title": "Vectors in two dimensions",
+     "points": [
+      {
+       "t": "A column vector gives a movement: the top number is the distance right (negative is left), the bottom is the distance up (negative is down).",
+       "ext": true
+      },
+      {
+       "code": "⎛5⎞   ⎛ 2⎞   ⎛ 7⎞\n⎝1⎠ + ⎝−3⎠ = ⎝−2⎠",
+       "t": "Add or subtract vectors by adding or subtracting the top numbers and the bottom numbers.",
+       "ext": true
+      },
+      {
+       "code": "  ⎛ 4⎞   ⎛12⎞\n3 ⎝−1⎠ = ⎝−3⎠",
+       "t": "To multiply by a scalar (a number), multiply both parts by it.",
+       "ext": true
+      },
+      {
+       "t": "Vectors are written in bold type, such as a, or underlined by hand, or as AB with an arrow above it.",
+       "ext": true
+      },
+      {
+       "t": "The vector −a has the same length as a but the opposite direction, so vector BA = −(vector AB).",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "column vector",
+      "scalar",
+      "same length",
+      "opposite direction"
+     ],
+     "watch": "Do not write a line between the two numbers of a column vector: it is not a fraction.",
+     "links": [
+      [
+       "Vectors and vector geometry",
+       "../elements/#t/ig-vectors/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-vectors/practise"
+    },
+    {
+     "code": "7.3",
+     "title": "Magnitude of a vector",
+     "points": [
+      {
+       "f": "|a| = √(x^{2} + y^{2})",
+       "t": "The magnitude is the length of the vector with x on top and y below, by Pythagoras’ theorem.",
+       "ext": true
+      },
+      {
+       "t": "The vector with 5 on top and −12 below has magnitude √(5^{2} + (−12)^{2}) = √169 = 13.",
+       "ext": true
+      },
+      {
+       "t": "The magnitude of vector AB is the distance from A to B.",
+       "ext": true
+      },
+      {
+       "t": "Magnitude is never negative. The vector ka has magnitude k × |a| when k is positive.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "magnitude",
+      "length of the vector",
+      "distance from A to B",
+      "never negative"
+     ],
+     "watch": "Put negative parts in brackets when you square them: (−12)^{2} = 144, not −144.",
+     "links": [
+      [
+       "Vectors and vector geometry",
+       "../elements/#t/ig-vectors/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-vectors/practise"
+    },
+    {
+     "code": "7.4",
+     "title": "Vector geometry",
+     "points": [
+      {
+       "t": "The position vector of A is the vector from the origin O to A.",
+       "ext": true
+      },
+      {
+       "f": "vector AB = b − a",
+       "t": "a and b are the position vectors of A and B: go from A back to O, then out to B.",
+       "ext": true
+      },
+      {
+       "t": "To write a vector in terms of a and b, follow a route along vectors you know. Going against an arrow makes it negative.",
+       "ext": true
+      },
+      {
+       "t": "If M is the midpoint of AB, vector AM = ½(b − a). If AM : MB = 1 : 2, vector AM = ⅓(b − a).",
+       "ext": true
+      },
+      {
+       "t": "Vectors are parallel if one is a multiple of the other: 6a − 4b = 2(3a − 2b), so it is parallel to 3a − 2b and twice as long.",
+       "ext": true
+      },
+      {
+       "t": "To show that A, B and C are collinear (on one straight line), show that vector AB is a multiple of vector BC, and say that B is on both.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "position vector",
+      "in terms of a and b",
+      "route",
+      "parallel",
+      "multiple",
+      "collinear"
+     ],
+     "watch": "Vector AB is b − a, not a − b: end minus start.",
+     "links": [
+      [
+       "Vectors and vector geometry",
+       "../elements/#t/ig-vectors/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-vectors/practise"
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "n": "8",
+   "name": "Probability",
+   "subs": [
+    {
+     "code": "8.1",
+     "title": "Introduction to probability",
+     "points": [
+      {
+       "t": "A probability is from 0 (impossible) to 1 (certain). Write it as a fraction, a decimal or a percentage."
+      },
+      {
+       "f": "P(A) = [[number of outcomes you want|total number of outcomes]]",
+       "t": "Only when the outcomes are equally likely."
+      },
+      {
+       "f": "P(not A) = 1 − P(A)",
+       "t": "The probability that an event does not happen. It may be written P(A′)."
+      },
+      {
+       "t": "The probabilities of all the possible outcomes add up to 1: use this to complete a table."
+      }
+     ],
+     "terms": [
+      "impossible",
+      "certain",
+      "equally likely",
+      "add up to 1"
+     ],
+     "watch": "Do not write a probability as “3 in 10” or 3 : 10. Write [[3|10]], 0.3 or 30%.",
+     "links": [
+      [
+       "Probability and expected frequency",
+       "../elements/#t/ig-prob/learn"
+      ],
+      [
+       "Core: Probability and expected frequency",
+       "../elements/#t/ic-prob/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-prob/practise"
+    },
+    {
+     "code": "8.2",
+     "title": "Relative and expected frequencies",
+     "points": [
+      {
+       "f": "relative frequency = [[number of times it happened|number of trials]]",
+       "t": "It estimates the probability from an experiment."
+      },
+      {
+       "t": "The more trials there are, the better the estimate."
+      },
+      {
+       "f": "expected frequency = number of trials × probability",
+       "t": "A fair dice rolled 300 times should give about 300 × [[1|6]] = 50 sixes."
+      },
+      {
+       "t": "Fair means every outcome is equally likely; biased means it is not. At random means every item has the same chance of being chosen."
+      },
+      {
+       "t": "If the relative frequency is still far from the expected probability after many trials, this suggests bias."
+      }
+     ],
+     "terms": [
+      "trials",
+      "estimate",
+      "expected",
+      "fair",
+      "biased",
+      "At random"
+     ],
+     "watch": "An expected frequency is what happens on average, not a promise. It is a number of times: write 50, not [[50|300]].",
+     "links": [
+      [
+       "Probability and expected frequency",
+       "../elements/#t/ig-prob/learn"
+      ],
+      [
+       "Core: Probability and expected frequency",
+       "../elements/#t/ic-prob/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-prob/practise"
+    },
+    {
+     "code": "8.3",
+     "title": "Probability of combined events",
+     "points": [
+      {
+       "t": "A sample space diagram lists every outcome. Two dice give 6 × 6 = 36, and 6 of them total 7, so P(7) = [[6|36]] = [[1|6]]."
+      },
+      {
+       "t": "On a tree diagram, multiply along the branches, then add the results for the outcomes you want. Each set of branches adds up to 1."
+      },
+      {
+       "t": "With replacement, the second probabilities stay the same: from 3 red and 2 blue, P(two red) = [[3|5]] × [[3|5]] = [[9|25]]."
+      },
+      {
+       "t": "In a Venn diagram, add the numbers in the regions you want and divide by the total, including the number outside the circles."
+      },
+      {
+       "t": "Without replacement, both the top and the bottom can change: from 5 red and 3 blue, P(two red) = [[5|8]] × [[4|7]] = [[5|14]].",
+       "ext": true
+      },
+      {
+       "t": "P(A ∩ B) is the probability of both A and B; P(A ∪ B) is the probability of A or B or both.",
+       "ext": true
+      },
+      {
+       "f": "P(A and B) = P(A) × P(B)",
+       "t": "For independent events: one does not affect the probability of the other.",
+       "ext": true
+      },
+      {
+       "f": "P(A or B) = P(A) + P(B)",
+       "t": "For mutually exclusive events: they cannot both happen.",
+       "ext": true
+      },
+      {
+       "f": "P(at least one) = 1 − P(none)",
+       "t": "Usually quicker than adding every case.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "sample space diagram",
+      "multiply along the branches",
+      "With replacement",
+      "Without replacement",
+      "independent events",
+      "mutually exclusive events"
+     ],
+     "watch": "“One red and one blue” can happen in two orders, red then blue or blue then red. Add both.",
+     "links": [
+      [
+       "Combined events",
+       "../elements/#t/ig-combined/learn"
+      ],
+      [
+       "Core: Combined events",
+       "../elements/#t/ic-combined/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-combined/practise"
+    },
+    {
+     "code": "8.4",
+     "title": "Conditional probability",
+     "points": [
+      {
+       "t": "“Given that B has happened” means look only at B: the denominator is the number in B, not the whole total.",
+       "ext": true
+      },
+      {
+       "f": "P(A given B) = [[number in both A and B|number in B]]",
+       "t": "Read both numbers from a Venn diagram or a two-way table.",
+       "ext": true
+      },
+      {
+       "t": "Example: 12 students play chess and 5 of them also play go. Given that a student plays chess, the probability that they play go is [[5|12]].",
+       "ext": true
+      },
+      {
+       "t": "On a tree diagram, the probabilities on the second set of branches are already conditional.",
+       "ext": true
+      },
+      {
+       "f": "P(A given B) = [[P(A and B)|P(B)]]",
+       "t": "The same idea with probabilities, such as those from a tree diagram.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "Given that",
+      "denominator",
+      "two-way table",
+      "tree diagram",
+      "conditional"
+     ],
+     "watch": "P(A given B) and P(B given A) are different: they have different denominators. Decide which group you are told about.",
+     "links": [
+      [
+       "Conditional probability",
+       "../elements/#t/ig-condprob/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-condprob/practise"
+    }
+   ]
+  },
+  {
+   "id": "t9",
+   "n": "9",
+   "name": "Statistics",
+   "subs": [
+    {
+     "code": "9.1",
+     "title": "Classifying statistical data",
+     "points": [
+      {
+       "t": "A tally table counts data in groups of five, with the fifth mark drawn across the other four. The frequency is the total for each row."
+      },
+      {
+       "t": "A two-way table sorts the data by two things at once, with a total for every row and every column."
+      },
+      {
+       "t": "Use the totals to find missing numbers: each row and column must add up to its total, and the totals to the grand total."
+      },
+      {
+       "t": "The classes of a grouped frequency table must not overlap, so that every value belongs to exactly one class."
+      },
+      {
+       "t": "Discrete data are counted, such as the number of goals; continuous data are measured, such as height or time.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "tally table",
+      "frequency",
+      "two-way table",
+      "Discrete data",
+      "continuous data"
+     ],
+     "watch": "In classes such as 10 < t ≤ 20 and 20 < t ≤ 30, the value 20 goes in the first class only. Read the signs.",
+     "links": [
+      [
+       "Data, averages and spread",
+       "../elements/#t/ig-averages/learn"
+      ],
+      [
+       "Core: Data, averages and range",
+       "../elements/#t/ic-averages/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-averages/practise"
+    },
+    {
+     "code": "9.2",
+     "title": "Interpreting statistical data",
+     "points": [
+      {
+       "t": "To compare two sets of data, compare an average (mean or median) and compare the spread (range)."
+      },
+      {
+       "t": "Write each comparison in context: “On average the boys were taller, because their median was higher.”"
+      },
+      {
+       "t": "A smaller range means the data are more consistent (less spread out); a larger range means they are more varied."
+      },
+      {
+       "t": "Be careful with conclusions: a small or biased sample may not represent everyone."
+      },
+      {
+       "t": "The interquartile range is the better measure of spread when there are extreme values, because it ignores them.",
+       "ext": true
+      },
+      {
+       "t": "Averages from grouped data are only estimates, because the exact values are not known.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "average",
+      "spread",
+      "in context",
+      "more consistent",
+      "biased sample",
+      "interquartile range"
+     ],
+     "watch": "Quoting two numbers is not a comparison. Say which is larger and what that means for the people or things in the question.",
+     "links": [
+      [
+       "Data, averages and spread",
+       "../elements/#t/ig-averages/learn"
+      ],
+      [
+       "Core: Data, averages and range",
+       "../elements/#t/ic-averages/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-averages/practise"
+    },
+    {
+     "code": "9.3",
+     "title": "Averages and measures of spread",
+     "points": [
+      {
+       "f": "mean = [[total of the values|number of values]]",
+       "t": "So total = mean × number of values. Use this when a value is added or removed."
+      },
+      {
+       "f": "mean = [[Σfx|Σf]]",
+       "t": "From a frequency table: multiply each value x by its frequency f, add, then divide by the total frequency."
+      },
+      {
+       "t": "The median is the middle value when the data are in order: the [[n + 1|2]]th value. With an even number of values, take the mean of the middle two."
+      },
+      {
+       "t": "The mode is the most common value. Range = largest value − smallest value."
+      },
+      {
+       "t": "Use the mode for data that are not numbers, the median when there are extreme values, and the mean when every value should count."
+      },
+      {
+       "t": "The lower quartile is one quarter of the way through the ordered data and the upper quartile is three quarters of the way through.",
+       "ext": true
+      },
+      {
+       "f": "interquartile range = upper quartile − lower quartile",
+       "t": "The spread of the middle half of the data.",
+       "ext": true
+      },
+      {
+       "t": "For grouped data, use the midpoint of each class as x in [[Σfx|Σf]]. This gives an estimate of the mean.",
+       "ext": true
+      },
+      {
+       "t": "The modal class is the class with the highest frequency.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "mean",
+      "median",
+      "mode",
+      "range",
+      "lower quartile",
+      "upper quartile",
+      "modal class"
+     ],
+     "watch": "In a frequency table, divide by the total frequency, not by the number of rows; the mode is the value, not its frequency.",
+     "links": [
+      [
+       "Data, averages and spread",
+       "../elements/#t/ig-averages/learn"
+      ],
+      [
+       "Core: Data, averages and range",
+       "../elements/#t/ic-averages/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-averages/practise"
+    },
+    {
+     "code": "9.4",
+     "title": "Statistical charts and diagrams",
+     "points": [
+      {
+       "t": "A bar chart has bars of equal width with equal gaps; the height of each bar is the frequency."
+      },
+      {
+       "t": "A dual bar chart puts bars side by side to compare two groups; a composite bar chart stacks the parts in one bar."
+      },
+      {
+       "t": "A pictogram needs a key: if one symbol stands for 4 cars, half a symbol stands for 2."
+      },
+      {
+       "f": "pie chart angle = [[frequency|total frequency]] × 360°",
+       "t": "The angles add up to 360°. To go back, frequency = [[angle|360]] × total."
+      },
+      {
+       "t": "A stem-and-leaf diagram has its leaves in order and a key, such as 3 | 7 means 37."
+      },
+      {
+       "t": "Read the median and range straight from a stem-and-leaf diagram by counting along the leaves."
+      }
+     ],
+     "terms": [
+      "dual bar chart",
+      "composite bar chart",
+      "pictogram",
+      "key",
+      "stem-and-leaf diagram"
+     ],
+     "watch": "A pie chart shows shares, not numbers: a bigger slice does not mean more people if the totals are different.",
+     "links": [
+      [
+       "Charts, diagrams and scatter graphs",
+       "../elements/#t/ig-charts/learn"
+      ],
+      [
+       "Core: Statistical charts and diagrams",
+       "../elements/#t/ic-charts/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-charts/practise"
+    },
+    {
+     "code": "9.5",
+     "title": "Scatter diagrams",
+     "points": [
+      {
+       "t": "Plot each pair of values as one point, marked with a small cross."
+      },
+      {
+       "t": "Positive correlation: as one quantity increases, the other tends to increase. Negative correlation: as one increases, the other tends to decrease."
+      },
+      {
+       "t": "Zero correlation (no correlation): the points show no pattern."
+      },
+      {
+       "t": "A line of best fit is one ruled line through the whole range of the data, with roughly equal numbers of points on each side."
+      },
+      {
+       "t": "To estimate a value, read from one axis to the line of best fit, then to the other axis."
+      },
+      {
+       "t": "An estimate inside the range of the data is reliable; one far outside it (extrapolation) is not."
+      },
+      {
+       "t": "Correlation does not prove that one thing causes the other."
+      }
+     ],
+     "terms": [
+      "Positive correlation",
+      "Negative correlation",
+      "Zero correlation",
+      "line of best fit",
+      "extrapolation"
+     ],
+     "watch": "Do not join the points dot to dot, and do not force the line of best fit through the origin.",
+     "links": [
+      [
+       "Charts, diagrams and scatter graphs",
+       "../elements/#t/ig-charts/learn"
+      ],
+      [
+       "Core: Scatter diagrams",
+       "../elements/#t/ic-scatter/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-charts/practise"
+    },
+    {
+     "code": "9.6",
+     "title": "Cumulative frequency diagrams",
+     "points": [
+      {
+       "t": "Cumulative frequency is a running total of the frequencies; the last value is the total number of items, n.",
+       "ext": true
+      },
+      {
+       "t": "Plot each cumulative frequency at the upper boundary of its class, start at the lower boundary of the first class with 0, and join with a smooth curve.",
+       "ext": true
+      },
+      {
+       "f": "median at [[n|2]], lower quartile at [[n|4]], upper quartile at [[3n|4]]",
+       "t": "Go across from this cumulative frequency to the curve, then down to read the value.",
+       "ext": true
+      },
+      {
+       "f": "interquartile range = upper quartile − lower quartile",
+       "t": "Read the lower quartile and the upper quartile from the curve first, then subtract.",
+       "ext": true
+      },
+      {
+       "t": "A percentile works the same way: the 90th percentile is read at 90% of n.",
+       "ext": true
+      },
+      {
+       "t": "For “how many are more than 40?”, read up from 40 to the curve and across, then subtract from n.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "running total",
+      "upper boundary",
+      "smooth curve",
+      "lower quartile",
+      "upper quartile",
+      "percentile"
+     ],
+     "watch": "Plot at the upper class boundary, not at the midpoint; and give the median as a value from the horizontal axis, not as [[n|2]].",
+     "links": [
+      [
+       "Cumulative frequency",
+       "../elements/#t/ig-cumfreq/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-cumfreq/practise"
+    },
+    {
+     "code": "9.7",
+     "title": "Histograms",
+     "points": [
+      {
+       "f": "frequency density = [[frequency|class width]]",
+       "t": "This is the height of each bar in a histogram.",
+       "ext": true
+      },
+      {
+       "f": "frequency = frequency density × class width",
+       "t": "So the area of each bar represents its frequency.",
+       "ext": true
+      },
+      {
+       "t": "A histogram shows continuous data, so there are no gaps between the bars, and the class widths may be different.",
+       "ext": true
+      },
+      {
+       "t": "Class width = upper boundary − lower boundary: the class 10 < t ≤ 25 with frequency 30 has width 15 and frequency density 2.",
+       "ext": true
+      },
+      {
+       "t": "To estimate the frequency for part of a class, take that fraction of the bar’s area.",
+       "ext": true
+      },
+      {
+       "t": "If the vertical axis has no scale, use one class whose frequency you know to work out what one square stands for.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "area of each bar",
+      "continuous data",
+      "no gaps",
+      "Class width"
+     ],
+     "watch": "With unequal class widths, the tallest bar need not have the highest frequency. Compare areas, not heights.",
+     "links": [
+      [
+       "Histograms",
+       "../elements/#t/ig-histo/learn"
+      ]
+     ],
+     "practise": "../elements/#t/ig-histo/practise"
+    }
+   ]
+  }
+ ]
+}

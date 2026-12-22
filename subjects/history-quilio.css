@@ -387,3 +387,4 @@ body.history-gallery {
 .history-gallery a.history-next:hover { background: var(--gallery-action-hover); }
 .history-gallery .history-topic-lessons li.is-done .history-topic-dot { border-color: var(--grp); background: var(--grp) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.3 2.6 2.5L12 5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; }
 @media (max-width: 640px) { .history-gallery .history-check-options { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 861px) and (max-width: 1380px) { .history-gallery .gallery-links { gap: 0; } .history-gallery .gallery-links a { padding-inline: .4rem; } }

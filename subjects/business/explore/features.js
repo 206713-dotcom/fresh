@@ -38,6 +38,13 @@
             sites: ['workspace', 'learn']
           },
           {
+            name: 'Key notes',
+            desc: 'One short card for each part of the syllabus, with the words to use and the mistake to avoid.',
+            icon: '📌',
+            hrefs: { learn: '../../key-notes/#business-studies' },
+            sites: ['learn']
+          },
+          {
             name: 'Formulas',
             desc: 'All 17 syllabus formulas with search.',
             icon: '🧮',

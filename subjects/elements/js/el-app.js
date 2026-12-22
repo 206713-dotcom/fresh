@@ -286,6 +286,7 @@
           ${b === 'ig' ? '<a class="pill glass" href="#frequency">Past paper frequency</a>' : ''}
           ${b === 'ic' ? '<a class="pill glass" href="#frequency/core">Past paper frequency</a>' : ''}
           ${b === 'am' ? '<a class="pill glass" href="#frequency/am">Past-paper frequency</a>' : ''}
+          ${b === 'ig' || b === 'ic' ? '<a class="pill glass" href="../key-notes/#mathematics">Key notes</a>' : b === 'am' ? '<a class="pill glass" href="../key-notes/#additional-mathematics">Key notes</a>' : ''}
         </div>
       </header>
       <div class="cb">

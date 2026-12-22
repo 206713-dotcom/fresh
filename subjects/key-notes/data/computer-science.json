@@ -1,0 +1,3076 @@
+{
+ "syllabus": "Cambridge IGCSE 0478, exams 2026 to 2028",
+ "topics": [
+  {
+   "id": "t1",
+   "n": "1",
+   "name": "Data representation",
+   "group": "Paper 1: Computer systems",
+   "subs": [
+    {
+     "code": "1.1a",
+     "title": "Binary, denary and hexadecimal",
+     "points": [
+      {
+       "t": "All data must be converted to binary to be processed. Data is processed using logic gates, which have only two states (1 and 0), and stored in registers."
+      },
+      {
+       "t": "Denary is base 10, binary is base 2 and hexadecimal is base 16, with digits 0 to 9, then A to F for 10 to 15."
+      },
+      {
+       "t": "The 8-bit place values are 128, 64, 32, 16, 8, 4, 2, 1. The largest 8-bit number is 255 and the largest 16-bit number is 65 535."
+      },
+      {
+       "t": "Binary to denary: add the place value above every 1. 10110101 = 128 + 32 + 16 + 4 + 1 = 181."
+      },
+      {
+       "t": "Denary to binary: working from the left, write 1 and subtract if the place value fits, or 0 if it does not. Keep the leading zeros."
+      },
+      {
+       "t": "Binary to hexadecimal: split into groups of 4 bits from the right and convert each group. 1011 0101 = B5."
+      },
+      {
+       "t": "Hexadecimal to denary: use the place values 4096, 256, 16 and 1. 3F = 3 × 16 + 15 × 1 = 63."
+      },
+      {
+       "t": "Hexadecimal is used because it is shorter than binary, so it is easier to read and copy, with fewer errors. It also converts easily to binary."
+      },
+      {
+       "t": "Uses of hexadecimal: MAC addresses, IPv6 addresses, HTML colour codes, error codes, memory dumps and assembly language."
+      }
+     ],
+     "terms": [
+      "logic gates",
+      "registers",
+      "base 2",
+      "base 16",
+      "leading zeros",
+      "groups of 4 bits"
+     ],
+     "watch": "Do not write that hexadecimal takes up less memory. The computer still stores binary; hexadecimal is only shorter for people.",
+     "links": [
+      [
+       "Number systems",
+       "../igcse-cs/index.html#/topic/1/learn/1.1"
+      ],
+      [
+       "Number converter",
+       "../igcse-cs/index.html#/tools/convert"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/1/practice/1.1"
+    },
+    {
+     "code": "1.1b",
+     "title": "Binary addition, shifts and two’s complement",
+     "points": [
+      {
+       "t": "Add from the right and show each carry: 1 + 1 = 0 carry 1, and 1 + 1 + 1 = 1 carry 1.",
+       "code": "  01101110   (110)\n+ 01011011   ( 91)\n  --------\n  11001001   (201)"
+      },
+      {
+       "t": "An overflow error happens when a result is too large for the register to store. In an 8-bit register that is any value greater than 255."
+      },
+      {
+       "t": "A logical left shift moves every bit left and fills the right with zeros. Each place multiplies by 2, so 3 places multiplies by 8."
+      },
+      {
+       "t": "A logical right shift moves every bit right and fills the left with zeros. Each place divides by 2."
+      },
+      {
+       "t": "Bits shifted off the end of the register are lost. If a 1 is lost, the result is no longer exact."
+      },
+      {
+       "t": "In 8-bit two’s complement the left-most bit is worth −128, so the range is −128 to 127. A left-most 1 means a negative number."
+      },
+      {
+       "t": "Negative denary to two’s complement: write the positive number in 8 bits, invert every bit, then add 1. 26 = 00011010, so −26 = 11100110."
+      },
+      {
+       "t": "Two’s complement to denary: add the place values, using −128 for the left-most bit. 11100110 = −128 + 64 + 32 + 4 + 2 = −26."
+      }
+     ],
+     "terms": [
+      "overflow error",
+      "greater than 255",
+      "logical left shift",
+      "logical right shift",
+      "lost",
+      "two’s complement",
+      "invert"
+     ],
+     "watch": "A shift of 3 places multiplies or divides by 8, not by 3 or 6. Say which bits are lost and that zeros fill the gaps.",
+     "links": [
+      [
+       "Number systems",
+       "../igcse-cs/index.html#/topic/1/learn/1.1"
+      ],
+      [
+       "Binary addition and shifts",
+       "../igcse-cs/index.html#/tools/add"
+      ],
+      [
+       "Two’s complement",
+       "../igcse-cs/index.html#/tools/twos"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/1/practice/1.1"
+    },
+    {
+     "code": "1.2a",
+     "title": "Text and sound",
+     "points": [
+      {
+       "t": "Text is converted to binary using a character set, in which every character has its own unique binary code."
+      },
+      {
+       "t": "ASCII uses 7 bits per character, which gives 128 characters. Extended ASCII uses 8 bits, which gives 256."
+      },
+      {
+       "t": "Unicode can represent far more characters than ASCII, including other languages and emojis, but it needs more bits per character, so files are larger."
+      },
+      {
+       "t": "Sound is an analogue wave. It is sampled: the amplitude is measured at regular time intervals and each measurement is stored in binary."
+      },
+      {
+       "t": "The sample rate is the number of samples taken in a second, measured in hertz (Hz)."
+      },
+      {
+       "t": "The sample resolution is the number of bits used to store each sample."
+      },
+      {
+       "t": "A higher sample rate or sample resolution makes the recording more accurate (closer to the original sound) but increases the file size."
+      }
+     ],
+     "terms": [
+      "character set",
+      "ASCII",
+      "Unicode",
+      "amplitude",
+      "sample rate",
+      "sample resolution",
+      "accurate"
+     ],
+     "watch": "Do not swap them: sample rate is how often a sample is taken, sample resolution is how many bits each sample uses.",
+     "links": [
+      [
+       "Text, sound and images",
+       "../igcse-cs/index.html#/topic/1/learn/1.2"
+      ],
+      [
+       "Images and sound",
+       "../igcse-cs/index.html#/tools/images"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/1/practice/1.2"
+    },
+    {
+     "code": "1.2b",
+     "title": "Images",
+     "points": [
+      {
+       "t": "An image is made of a series of pixels, and the colour of each pixel is converted to binary."
+      },
+      {
+       "t": "The image resolution is the number of pixels in the image, given as width × height, for example 1920 × 1080."
+      },
+      {
+       "t": "The colour depth is the number of bits used to represent each colour."
+      },
+      {
+       "f": "number of colours = 2^{n}",
+       "t": "Here n is the colour depth in bits: 1 bit gives 2 colours, 8 bits give 256 and 24 bits give 16 777 216."
+      },
+      {
+       "t": "A higher resolution gives a sharper, more detailed image, but the file size increases because more pixels are stored."
+      },
+      {
+       "t": "A greater colour depth gives a wider range of colours, so a more realistic image, but the file size increases because each pixel needs more bits."
+      }
+     ],
+     "terms": [
+      "pixels",
+      "image resolution",
+      "colour depth",
+      "number of bits",
+      "file size"
+     ],
+     "watch": "Resolution is the number of pixels, not the size of the picture on the screen or on paper.",
+     "links": [
+      [
+       "Text, sound and images",
+       "../igcse-cs/index.html#/topic/1/learn/1.2"
+      ],
+      [
+       "Images and sound",
+       "../igcse-cs/index.html#/tools/images"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/1/practice/1.2"
+    },
+    {
+     "code": "1.3a",
+     "title": "Units and file size",
+     "points": [
+      {
+       "t": "A bit is a single 0 or 1. A nibble is 4 bits and a byte is 8 bits."
+      },
+      {
+       "t": "From the byte up, each unit is 1024 times the one before: byte, kibibyte (KiB), mebibyte (MiB), gibibyte (GiB), tebibyte (TiB), pebibyte (PiB), exbibyte (EiB)."
+      },
+      {
+       "t": "To change to a larger unit, divide by 1024. To change to a smaller unit, multiply by 1024. To change bits to bytes, divide by 8."
+      },
+      {
+       "f": "image size (bits) = width × height × colour depth",
+       "t": "Width and height are in pixels; colour depth is in bits."
+      },
+      {
+       "f": "sound size (bits) = sample rate × sample resolution × length",
+       "t": "Sample rate is in Hz, sample resolution in bits and length in seconds."
+      },
+      {
+       "t": "Image of 800 × 600 pixels with a colour depth of 8 bits: 3 840 000 bits ÷ 8 = 480 000 bytes; ÷ 1024 = 468.75 KiB."
+      },
+      {
+       "t": "Sound of 10 seconds at 44 100 Hz with 16-bit samples: 44 100 × 16 × 10 = 7 056 000 bits; ÷ 8 = 882 000 bytes."
+      }
+     ],
+     "terms": [
+      "nibble",
+      "byte",
+      "1024",
+      "kibibyte",
+      "mebibyte",
+      "divide by 8"
+     ],
+     "watch": "Both formulas give bits. Divide by 8 for bytes first, then by 1024 for each larger unit. Never divide by 1000.",
+     "links": [
+      [
+       "Data storage and compression",
+       "../igcse-cs/index.html#/topic/1/learn/1.3"
+      ],
+      [
+       "File size calculator",
+       "../igcse-cs/index.html#/tools/filesize"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/1/practice/1.3"
+    },
+    {
+     "code": "1.3b",
+     "title": "Compression",
+     "points": [
+      {
+       "t": "Compression reduces the size of a file, so it needs less storage space, less bandwidth and a shorter transmission time."
+      },
+      {
+       "t": "Lossy compression reduces the file size by permanently removing data, so the original file cannot be restored."
+      },
+      {
+       "t": "Lossy methods: reduce the resolution or colour depth of an image, or the sample rate or sample resolution of a sound."
+      },
+      {
+       "t": "Lossless compression reduces the file size without permanent loss of data, so the original file can be restored exactly."
+      },
+      {
+       "t": "Run-length encoding (RLE) is lossless: each run of repeated data is stored once, with the number of times it repeats."
+      },
+      {
+       "t": "RLE example: W W W W W W B B B W W W W is stored as 6 W 3 B 4 W."
+      },
+      {
+       "t": "RLE works badly on data with few repeats: storing a count for every single value can make the file larger."
+      },
+      {
+       "t": "Use lossy for photos, music and streamed video, where the loss is hard to notice. Use lossless for text documents and program code."
+      }
+     ],
+     "terms": [
+      "bandwidth",
+      "transmission time",
+      "permanently removing data",
+      "lossless",
+      "restored exactly",
+      "run-length encoding"
+     ],
+     "watch": "Never choose lossy for a text document or a program: removing data would change its meaning or stop it running.",
+     "links": [
+      [
+       "Data storage and compression",
+       "../igcse-cs/index.html#/topic/1/learn/1.3"
+      ],
+      [
+       "Run-length encoding",
+       "../igcse-cs/index.html#/tools/compression"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/1/practice/1.3"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "n": "2",
+   "name": "Data transmission",
+   "group": "Paper 1: Computer systems",
+   "subs": [
+    {
+     "code": "2.1a",
+     "title": "Packets and packet switching",
+     "points": [
+      {
+       "t": "Data is broken down into packets to be transmitted. A packet has a packet header, a payload and a trailer."
+      },
+      {
+       "t": "The packet header holds the destination address, the packet number and the originator’s address."
+      },
+      {
+       "t": "The payload is the actual data being carried."
+      },
+      {
+       "t": "The trailer marks the end of the packet and holds the error detection data."
+      },
+      {
+       "t": "In packet switching each packet is sent separately, and packets can take different routes."
+      },
+      {
+       "t": "A router controls the route that a packet takes, choosing the best path at that moment."
+      },
+      {
+       "t": "Packets can arrive out of order. Once the last packet has arrived, they are reordered using their packet numbers."
+      },
+      {
+       "t": "Benefits: packets avoid busy or broken routes, and only a lost packet needs resending. Drawback: packets can be delayed or lost, and reordering takes time."
+      }
+     ],
+     "terms": [
+      "packet header",
+      "destination address",
+      "packet number",
+      "payload",
+      "trailer",
+      "router",
+      "reordered"
+     ],
+     "watch": "Name what is in the header: “destination address”, “packet number”, “originator’s address”. “Information about the packet” is too vague.",
+     "links": [
+      [
+       "Types and methods of data transmission",
+       "../igcse-cs/index.html#/topic/2/learn/2.1"
+      ],
+      [
+       "Packet switching",
+       "../igcse-cs/index.html#/tools/packets"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/2/practice/2.1"
+    },
+    {
+     "code": "2.1b",
+     "title": "Transmission methods and USB",
+     "points": [
+      {
+       "t": "Serial transmission sends data one bit at a time along a single wire."
+      },
+      {
+       "t": "Serial is reliable over long distances, because bits cannot be skewed, and cheaper because it has fewer wires. It can be slower than parallel."
+      },
+      {
+       "t": "Parallel transmission sends multiple bits at the same time along multiple wires."
+      },
+      {
+       "t": "Parallel is fast over short distances, for example inside a computer. Over long distances the bits can be skewed (arrive out of step), and more wires cost more."
+      },
+      {
+       "t": "Simplex: data is sent in one direction only, for example from a sensor to a computer."
+      },
+      {
+       "t": "Half-duplex: data is sent in both directions, but only one direction at a time, for example walkie-talkies."
+      },
+      {
+       "t": "Full-duplex: data is sent in both directions at the same time, for example a phone call."
+      },
+      {
+       "t": "The universal serial bus (USB) is a standard interface that uses serial transmission to connect devices to a computer."
+      },
+      {
+       "t": "USB benefits: devices are detected automatically and drivers loaded, the connector fits only the correct way, it supplies power, and it is an industry standard."
+      },
+      {
+       "t": "USB drawbacks: the cable length is limited (about 5 m), and transfer is slower than some other connections."
+      }
+     ],
+     "terms": [
+      "one bit at a time",
+      "multiple wires",
+      "skewed",
+      "simplex",
+      "half-duplex",
+      "full-duplex",
+      "universal serial bus"
+     ],
+     "watch": "Parallel is not always the better choice. Over a long distance skewing makes it unreliable, so serial is used.",
+     "links": [
+      [
+       "Types and methods of data transmission",
+       "../igcse-cs/index.html#/topic/2/learn/2.1"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/2/practice/2.1"
+    },
+    {
+     "code": "2.2a",
+     "title": "Errors, parity, checksum and echo check",
+     "points": [
+      {
+       "t": "Interference during transmission can cause data loss (bits missing), data gain (extra bits) or data change (bits altered), so data is checked after it is sent."
+      },
+      {
+       "t": "Parity check: a parity bit is added to each byte so that the number of 1s is even (even parity) or odd (odd parity)."
+      },
+      {
+       "t": "The receiver counts the 1s in each byte. If the count does not match the agreed parity, an error is detected."
+      },
+      {
+       "t": "Example with even parity: 1011001 has four 1s, so the parity bit is 0 and 01011001 is sent."
+      },
+      {
+       "t": "Limit: if two bits change in the same byte, the number of 1s can still match the parity, so the error is missed."
+      },
+      {
+       "t": "A parity block adds a parity byte for the columns. The row and the column with the wrong parity cross at the incorrect bit."
+      },
+      {
+       "t": "Checksum: a value is calculated from the data and sent with it. The receiver recalculates it with the same algorithm; if the values differ, there is an error."
+      },
+      {
+       "t": "Echo check: the receiver sends the data back to the sender, which compares it with the original. If they differ, the data is sent again."
+      }
+     ],
+     "terms": [
+      "data loss",
+      "data gain",
+      "data change",
+      "parity bit",
+      "parity byte",
+      "checksum",
+      "same algorithm",
+      "echo check"
+     ],
+     "watch": "A checksum must be compared. Say the receiver recalculates the value and compares it with the one that was sent.",
+     "links": [
+      [
+       "Methods of error detection",
+       "../igcse-cs/index.html#/topic/2/learn/2.2"
+      ],
+      [
+       "Error detection",
+       "../igcse-cs/index.html#/tools/errors"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/2/practice/2.2"
+    },
+    {
+     "code": "2.2b",
+     "title": "Check digits and ARQ",
+     "points": [
+      {
+       "t": "A check digit is calculated from the other digits in a code and added to it. It detects errors in data entry."
+      },
+      {
+       "t": "When the code is entered, the check digit is recalculated and compared with the one entered. If they differ, the code is rejected."
+      },
+      {
+       "t": "Check digits are used in International Standard Book Numbers (ISBN) and bar codes."
+      },
+      {
+       "t": "They detect an incorrect digit, two digits swapped (transposition), and a missing or extra digit."
+      },
+      {
+       "t": "13-digit codes: multiply the first 12 digits by 1, 3, 1, 3 and so on, then add. The check digit brings the total to a multiple of 10."
+      },
+      {
+       "t": "Automatic repeat query (ARQ) uses acknowledgements and a timeout to make sure data is received correctly."
+      },
+      {
+       "t": "The receiver checks the data and sends a positive acknowledgement if it is correct, or a negative acknowledgement if it has an error."
+      },
+      {
+       "t": "The sender resends the data after a negative acknowledgement, or if no acknowledgement arrives before the timeout ends."
+      },
+      {
+       "t": "A timeout is the time allowed to pass before the sender resends. Resending goes on until the data is acknowledged or a limit is reached."
+      }
+     ],
+     "terms": [
+      "check digit",
+      "data entry",
+      "bar codes",
+      "transposition",
+      "positive acknowledgement",
+      "negative acknowledgement",
+      "timeout"
+     ],
+     "watch": "A check digit catches mistakes in data entry; a checksum catches errors in transmission. Do not swap them.",
+     "links": [
+      [
+       "Methods of error detection",
+       "../igcse-cs/index.html#/topic/2/learn/2.2"
+      ],
+      [
+       "Error detection",
+       "../igcse-cs/index.html#/tools/errors"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/2/practice/2.2"
+    },
+    {
+     "code": "2.3",
+     "title": "Encryption",
+     "points": [
+      {
+       "t": "Data is encrypted before transmission so that it cannot be understood if it is intercepted."
+      },
+      {
+       "t": "Plaintext is the data before encryption. Ciphertext is the data after encryption, and is meaningless without the key."
+      },
+      {
+       "t": "An encryption algorithm uses an encryption key to change plaintext into ciphertext. Decryption changes it back."
+      },
+      {
+       "t": "Symmetric encryption uses the same key to encrypt and decrypt the data."
+      },
+      {
+       "t": "Weakness of symmetric encryption: the key must be sent to the receiver, so it could be intercepted and used to read the data."
+      },
+      {
+       "t": "Asymmetric encryption uses two keys: a public key to encrypt and a private key to decrypt."
+      },
+      {
+       "t": "The receiver shares their public key. The sender encrypts with it, and only the receiver’s private key can decrypt the data."
+      },
+      {
+       "t": "The private key is never sent, so asymmetric encryption is more secure, but it is slower than symmetric."
+      }
+     ],
+     "terms": [
+      "intercepted",
+      "plaintext",
+      "ciphertext",
+      "same key",
+      "public key",
+      "private key"
+     ],
+     "watch": "Encryption does not stop data being intercepted or hacked. It makes the stolen data meaningless.",
+     "links": [
+      [
+       "Encryption",
+       "../igcse-cs/index.html#/topic/2/learn/2.3"
+      ],
+      [
+       "Encryption",
+       "../igcse-cs/index.html#/tools/encrypt"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/2/practice/2.3"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "n": "3",
+   "name": "Hardware",
+   "group": "Paper 1: Computer systems",
+   "subs": [
+    {
+     "code": "3.1a",
+     "title": "The CPU and its components",
+     "points": [
+      {
+       "t": "The central processing unit (CPU) processes instructions and data that are input, so that a result can be output."
+      },
+      {
+       "t": "A microprocessor is a type of integrated circuit on a single chip."
+      },
+      {
+       "t": "Von Neumann architecture: instructions and data are stored together in the same memory, and instructions are fetched one at a time."
+      },
+      {
+       "t": "The arithmetic logic unit (ALU) carries out calculations and logical operations. The accumulator (ACC) stores the results of its calculations."
+      },
+      {
+       "t": "The control unit (CU) decodes instructions and sends control signals to manage the other components and the flow of data."
+      },
+      {
+       "t": "The program counter (PC) holds the address of the next instruction. The current instruction register (CIR) holds the instruction being decoded and executed."
+      },
+      {
+       "t": "The memory address register (MAR) holds the address to be read from or written to. The memory data register (MDR) holds the data or instruction itself."
+      },
+      {
+       "t": "The address bus carries addresses, in one direction only."
+      },
+      {
+       "t": "The data bus carries data and instructions, in both directions."
+      },
+      {
+       "t": "The control bus carries control signals, such as read and write, from the control unit to the other components."
+      }
+     ],
+     "terms": [
+      "integrated circuit",
+      "same memory",
+      "arithmetic logic unit",
+      "control unit",
+      "program counter",
+      "memory address register",
+      "memory data register",
+      "address bus"
+     ],
+     "watch": "The PC does not hold an instruction. It holds the address of the next instruction; the CIR holds the current instruction.",
+     "links": [
+      [
+       "Computer architecture",
+       "../igcse-cs/index.html#/topic/3/learn/3.1"
+      ],
+      [
+       "Fetch, decode, execute",
+       "../igcse-cs/index.html#/tools/fde"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/3/practice/3.1"
+    },
+    {
+     "code": "3.1b",
+     "title": "Fetch, decode, execute and performance",
+     "points": [
+      {
+       "t": "Fetch: the address in the PC is copied to the MAR and sent along the address bus to memory (RAM)."
+      },
+      {
+       "t": "Fetch: the instruction at that address travels along the data bus to the MDR, and is then copied to the CIR."
+      },
+      {
+       "t": "The PC is incremented by 1, so it points to the next instruction."
+      },
+      {
+       "t": "Decode: the control unit decodes the instruction in the CIR, using the instruction set."
+      },
+      {
+       "t": "Execute: the instruction is carried out. The ALU does any calculation and the result is stored in the ACC. The cycle then repeats."
+      },
+      {
+       "t": "Clock speed is the number of fetch-decode-execute cycles per second, in hertz. A higher clock speed means more instructions per second."
+      },
+      {
+       "t": "Each core has its own fetch-decode-execute cycle, so more cores mean more instructions can be processed at the same time."
+      },
+      {
+       "t": "Cache stores frequently used instructions and data. It is faster to access than RAM, so a larger cache improves performance."
+      }
+     ],
+     "terms": [
+      "incremented",
+      "instruction set",
+      "clock speed",
+      "core",
+      "cache",
+      "frequently used"
+     ],
+     "watch": "Two cores are not always twice as fast: the software may not use both, and the cores must communicate.",
+     "links": [
+      [
+       "Computer architecture",
+       "../igcse-cs/index.html#/topic/3/learn/3.1"
+      ],
+      [
+       "Fetch, decode, execute",
+       "../igcse-cs/index.html#/tools/fde"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/3/practice/3.1"
+    },
+    {
+     "code": "3.1c",
+     "title": "Instruction sets and embedded systems",
+     "points": [
+      {
+       "t": "An instruction set is a list of all the commands that can be processed by a CPU. The commands are machine code."
+      },
+      {
+       "t": "Different types of CPU have different instruction sets, so machine code written for one may not run on another."
+      },
+      {
+       "t": "An embedded system is used to perform a dedicated function. It is built into a larger device."
+      },
+      {
+       "t": "Examples: domestic appliances (washing machines, microwave ovens), cars (engine management, brakes), security systems, lighting systems and vending machines."
+      },
+      {
+       "t": "A general-purpose computer, such as a personal computer or a laptop, performs many different functions, so it is not an embedded system."
+      },
+      {
+       "t": "Embedded systems are usually small, cheap, reliable and low in power use, because they are designed for one task."
+      }
+     ],
+     "terms": [
+      "instruction set",
+      "machine code",
+      "embedded system",
+      "dedicated function",
+      "general-purpose computer"
+     ],
+     "watch": "Do not define an embedded system as “a small computer”. The mark is for a dedicated function.",
+     "links": [
+      [
+       "Computer architecture",
+       "../igcse-cs/index.html#/topic/3/learn/3.1"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/3/practice/3.1"
+    },
+    {
+     "code": "3.2a",
+     "title": "Input devices",
+     "points": [
+      {
+       "t": "An input device sends data from the outside world into the computer. Without one, the user could not enter data or commands."
+      },
+      {
+       "t": "Barcode scanner: light is shone at the bars. White spaces reflect more light than black bars; a sensor turns the reflected pattern into a digital code."
+      },
+      {
+       "t": "QR code scanner: a camera takes an image of the code, software uses the three large corner squares to align it, and the pattern is read as data."
+      },
+      {
+       "t": "Digital camera: light passes through the lens onto a sensor of light-sensitive cells, and an analogue-to-digital converter turns the signals into binary for each pixel."
+      },
+      {
+       "t": "Keyboard: pressing a key completes a circuit. Its position in the key matrix is used to find the character code, which is sent to the computer."
+      },
+      {
+       "t": "Microphone: sound waves make a diaphragm vibrate, which produces an analogue electrical signal. This is converted to digital."
+      },
+      {
+       "t": "Optical mouse: an LED lights the surface and a sensor takes many images a second. They are compared to find the direction and distance moved."
+      },
+      {
+       "t": "2D scanner: a light moves across the document, and the reflected light is captured by a sensor and turned into a digital image."
+      },
+      {
+       "t": "3D scanner: lasers or light measure the shape of an object from many angles to build a digital 3D model."
+      }
+     ],
+     "terms": [
+      "reflect",
+      "sensor",
+      "analogue-to-digital converter",
+      "completes a circuit",
+      "diaphragm",
+      "reflected light",
+      "3D model"
+     ],
+     "watch": "In a “describe how it works” question, end with the data being converted to digital and sent to the computer.",
+     "links": [
+      [
+       "Input and output devices",
+       "../igcse-cs/index.html#/topic/3/learn/3.2"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/3/practice/3.2"
+    },
+    {
+     "code": "3.2b",
+     "title": "Touch screens",
+     "points": [
+      {
+       "t": "Resistive: pressing the screen pushes two conductive layers together. They touch and complete a circuit, and the point of contact is calculated."
+      },
+      {
+       "t": "Resistive screens are cheap and work with gloves or a stylus, but they are less clear, need pressure and usually sense only one touch at a time."
+      },
+      {
+       "t": "Capacitive: a layer on the glass stores an electrical charge. A finger conducts, so a touch changes the charge at that point and sensors find its position."
+      },
+      {
+       "t": "Capacitive screens are clear, responsive and support multi-touch, but they do not work with ordinary gloves."
+      },
+      {
+       "t": "Infra-red: LEDs and sensors around the edges make a grid of infra-red beams. A touch breaks the beams, and this gives the coordinates."
+      },
+      {
+       "t": "Infra-red screens work with gloves or any object and suit large screens, but dirt or an accidental touch can set them off."
+      },
+      {
+       "t": "A touch screen is both an input device and an output device."
+      }
+     ],
+     "terms": [
+      "resistive",
+      "conductive layers",
+      "capacitive",
+      "electrical charge",
+      "multi-touch",
+      "infra-red",
+      "breaks the beams"
+     ],
+     "watch": "Do not choose a capacitive screen where users wear gloves. Choose resistive or infra-red, and say why.",
+     "links": [
+      [
+       "Input and output devices",
+       "../igcse-cs/index.html#/topic/3/learn/3.2"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/3/practice/3.2"
+    },
+    {
+     "code": "3.2c",
+     "title": "Output devices",
+     "points": [
+      {
+       "t": "An output device presents the results of processing to the user, or uses them to control something."
+      },
+      {
+       "t": "LCD screen: a backlight shines through liquid crystals. A current changes the crystals to block light or let it through red, green and blue filters."
+      },
+      {
+       "t": "LED screen: each pixel is made of light-emitting diodes that produce their own light, so no backlight is needed."
+      },
+      {
+       "t": "DLP projector: light is reflected by millions of tiny mirrors, one for each pixel, which tilt towards or away from the lens. A colour wheel adds the colour."
+      },
+      {
+       "t": "LCD projector: light is split into red, green and blue. Each colour passes through an LCD panel, then they are combined and projected through a lens."
+      },
+      {
+       "t": "Inkjet printer: tiny droplets of liquid ink are forced through nozzles, by heat or by a vibrating piezoelectric crystal, as the print head moves across."
+      },
+      {
+       "t": "Laser printer: a laser draws the page as charge on a rotating drum. Toner sticks to it, is transferred to the paper and is fused by heated rollers."
+      },
+      {
+       "t": "3D printer: a solid object is built up layer by layer from a digital design, for example with melted plastic."
+      },
+      {
+       "t": "Speaker: a digital-to-analogue converter gives a changing current through a coil in a magnetic field, so the cone vibrates and makes sound waves."
+      },
+      {
+       "t": "Actuator: turns an electrical signal into physical movement, for example a motor, pump or valve."
+      }
+     ],
+     "terms": [
+      "backlight",
+      "light-emitting diodes",
+      "mirrors",
+      "droplets",
+      "toner",
+      "layer by layer",
+      "digital-to-analogue converter",
+      "physical movement"
+     ],
+     "watch": "An LCD does not make its own light: it needs a backlight. An LED screen does make its own light.",
+     "links": [
+      [
+       "Input and output devices",
+       "../igcse-cs/index.html#/topic/3/learn/3.2"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/3/practice/3.2"
+    },
+    {
+     "code": "3.2d",
+     "title": "Sensors",
+     "points": [
+      {
+       "t": "A sensor is an input device that measures a physical property of its surroundings. It captures data automatically, without a person."
+      },
+      {
+       "t": "Most sensors give analogue data, so an analogue-to-digital converter (ADC) is needed before a microprocessor can process it."
+      },
+      {
+       "t": "Temperature: central heating, greenhouse. Light: automatic street lights. Humidity (water vapour in the air): greenhouse, weather station."
+      },
+      {
+       "t": "Moisture (water in a material such as soil): automatic watering. pH (acid or alkali): soil, fish tank. Gas: carbon monoxide alarm."
+      },
+      {
+       "t": "Level (height of a liquid in a tank): fuel tank. Flow (rate of a liquid or gas in a pipe): water supply. Pressure: tyres, alarm mats."
+      },
+      {
+       "t": "Infra-red: motion in a burglar alarm, automatic doors. Acoustic (sound level): breaking glass. Proximity (distance to an object): parking sensors."
+      },
+      {
+       "t": "Accelerometer (acceleration, tilt): airbags, rotating a phone screen. Magnetic field: phone compass, vehicles at traffic lights."
+      }
+     ],
+     "terms": [
+      "physical property",
+      "analogue data",
+      "humidity",
+      "moisture",
+      "acoustic",
+      "proximity",
+      "accelerometer",
+      "magnetic field"
+     ],
+     "watch": "A sensor never decides or controls anything. It only sends readings; the microprocessor compares them and decides.",
+     "links": [
+      [
+       "Input and output devices",
+       "../igcse-cs/index.html#/topic/3/learn/3.2"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/3/practice/3.2"
+    },
+    {
+     "code": "3.3a",
+     "title": "Primary storage and virtual memory",
+     "points": [
+      {
+       "t": "Primary storage is directly accessed by the CPU. It is RAM and ROM."
+      },
+      {
+       "t": "Random access memory (RAM) holds the programs, data and parts of the operating system currently in use."
+      },
+      {
+       "t": "RAM is volatile (its contents are lost without power) and can be read from and written to."
+      },
+      {
+       "t": "Read-only memory (ROM) holds the start-up instructions (the bootloader) needed to start the computer and load the operating system."
+      },
+      {
+       "t": "ROM is non-volatile (it keeps its contents without power) and can normally only be read."
+      },
+      {
+       "t": "Virtual memory is an area of secondary storage used as an extension of RAM when RAM is full."
+      },
+      {
+       "t": "Pages of data that are not needed at the moment are moved from RAM to virtual memory, and moved back when they are needed."
+      },
+      {
+       "t": "Virtual memory lets larger or more programs run, but it is slower than RAM. More RAM reduces the need for it."
+      }
+     ],
+     "terms": [
+      "directly accessed by the CPU",
+      "volatile",
+      "currently in use",
+      "start-up instructions",
+      "non-volatile",
+      "virtual memory",
+      "pages"
+     ],
+     "watch": "Virtual memory is not extra RAM. It is part of secondary storage (HDD or SSD) used as if it were RAM.",
+     "links": [
+      [
+       "Data storage",
+       "../igcse-cs/index.html#/topic/3/learn/3.3"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/3/practice/3.3"
+    },
+    {
+     "code": "3.3b",
+     "title": "Secondary storage",
+     "points": [
+      {
+       "t": "Secondary storage is not directly accessed by the CPU. It is non-volatile, for more permanent storage of programs and data."
+      },
+      {
+       "t": "Magnetic (hard disk drive): spinning platters are divided into tracks and sectors. A read/write arm uses electromagnets to magnetise tiny areas as 1s and 0s."
+      },
+      {
+       "t": "Hard disk drives have a large capacity at a low cost per GiB, but moving parts make them slower and easier to damage if dropped."
+      },
+      {
+       "t": "Optical (CD, DVD, Blu-ray): a laser burns pits into the surface, leaving lands. To read, a laser is shone on and the reflected light is measured."
+      },
+      {
+       "t": "Optical discs are cheap and portable, but have a low capacity, are slow and are easily scratched."
+      },
+      {
+       "t": "Solid-state (SSD, USB flash drive, SD card): flash memory uses NAND or NOR technology. Transistors act as control gates and floating gates that trap electrons."
+      },
+      {
+       "t": "Solid-state storage has no moving parts, so it is fast, silent, light, low in power use and hard to damage."
+      },
+      {
+       "t": "Solid-state costs more per GiB than a hard disk drive, and each cell can be written only a limited number of times."
+      }
+     ],
+     "terms": [
+      "platters",
+      "tracks and sectors",
+      "electromagnets",
+      "pits",
+      "lands",
+      "flash memory",
+      "floating gates",
+      "no moving parts"
+     ],
+     "watch": "Link the choice to the scenario: “no moving parts, so it is not damaged when the laptop is dropped”, not just “it is better”.",
+     "links": [
+      [
+       "Data storage",
+       "../igcse-cs/index.html#/topic/3/learn/3.3"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/3/practice/3.3"
+    },
+    {
+     "code": "3.3c",
+     "title": "Cloud storage",
+     "points": [
+      {
+       "t": "Cloud storage is storing data on remote servers, accessed over the internet. The physical servers are usually owned and managed by a hosting company."
+      },
+      {
+       "t": "Files can be accessed from any device and any place with an internet connection, and are easy to share."
+      },
+      {
+       "t": "Storage can be increased without buying hardware, and the provider looks after the servers and usually keeps backups."
+      },
+      {
+       "t": "An internet connection is needed, and access is slow if the connection is poor."
+      },
+      {
+       "t": "Your data is held by someone else, so there are security and privacy risks, and it can be lost if the provider fails."
+      },
+      {
+       "t": "There can be a regular fee, which can cost more over time than buying your own storage."
+      }
+     ],
+     "terms": [
+      "remote servers",
+      "accessed over the internet",
+      "any device",
+      "backups",
+      "security and privacy"
+     ],
+     "watch": "Do not write that the data is “stored on the internet”. It is stored on physical servers that you reach through the internet.",
+     "links": [
+      [
+       "Data storage",
+       "../igcse-cs/index.html#/topic/3/learn/3.3"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/3/practice/3.3"
+    },
+    {
+     "code": "3.4a",
+     "title": "NIC, MAC address and router",
+     "points": [
+      {
+       "t": "A network interface card (NIC) is the hardware a device needs to access a network, by cable or wirelessly."
+      },
+      {
+       "t": "A NIC is given a media access control (MAC) address when it is manufactured. It identifies the device and normally does not change."
+      },
+      {
+       "t": "A MAC address is written in hexadecimal, as six pairs of digits (48 bits), for example 00:1A:2B:3C:4D:5E."
+      },
+      {
+       "t": "The first half of a MAC address is the manufacturer code and the second half is the serial code."
+      },
+      {
+       "t": "A router sends data to a specific destination on a network. It reads the destination IP address in the header of each packet."
+      },
+      {
+       "t": "A router can connect a local network to the internet, and can assign IP addresses to the devices on its network."
+      }
+     ],
+     "terms": [
+      "network interface card",
+      "media access control",
+      "hexadecimal",
+      "manufacturer code",
+      "serial code",
+      "router",
+      "specific destination"
+     ],
+     "watch": "A router forwards packets using the destination IP address. It does not store web pages.",
+     "links": [
+      [
+       "Network hardware",
+       "../igcse-cs/index.html#/topic/3/learn/3.4"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/3/practice/3.4"
+    },
+    {
+     "code": "3.4b",
+     "title": "IP addresses",
+     "points": [
+      {
+       "t": "An internet protocol (IP) address identifies a device on a network, so that data can be sent to it. It is allocated by the network."
+      },
+      {
+       "t": "IPv4 has 32 bits, written as four denary numbers from 0 to 255 separated by full stops, for example 192.168.1.24."
+      },
+      {
+       "t": "IPv6 has 128 bits, written as eight groups of four hexadecimal digits separated by colons. A run of all-zero groups can be shortened to `::`."
+      },
+      {
+       "t": "IPv6 was needed because IPv4 has only about 4.3 billion addresses, which is not enough for every device."
+      },
+      {
+       "t": "A static IP address does not change. It suits a web server, which must always be found at the same address."
+      },
+      {
+       "t": "A dynamic IP address can change each time the device connects to the network, so a limited number of addresses can be shared."
+      },
+      {
+       "t": "Difference: a MAC address is set by the manufacturer and normally stays the same; an IP address is allocated by the network and can change."
+      }
+     ],
+     "terms": [
+      "allocated by the network",
+      "IPv4",
+      "IPv6",
+      "static IP address",
+      "dynamic IP address",
+      "set by the manufacturer"
+     ],
+     "watch": "IPv4 is written in denary and IPv6 in hexadecimal. A number above 255 in an IPv4 address is not possible.",
+     "links": [
+      [
+       "Network hardware",
+       "../igcse-cs/index.html#/topic/3/learn/3.4"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/3/practice/3.4"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "n": "4",
+   "name": "Software",
+   "group": "Paper 1: Computer systems",
+   "subs": [
+    {
+     "code": "4.1a",
+     "title": "System software and the operating system",
+     "points": [
+      {
+       "t": "System software provides the services the computer needs. It includes the operating system and utility software, such as anti-virus and backup programs."
+      },
+      {
+       "t": "Application software provides the services the user needs to do a task, such as a word processor, spreadsheet or web browser."
+      },
+      {
+       "t": "The operating system (OS) manages files: creating, saving, copying, moving, renaming and deleting them."
+      },
+      {
+       "t": "The OS manages memory: it allocates RAM to programs and moves data between RAM and virtual memory."
+      },
+      {
+       "t": "The OS manages multitasking: it shares processor time so that several programs can run at once."
+      },
+      {
+       "t": "The OS manages peripherals and drivers. A device driver lets the OS communicate with a piece of hardware."
+      },
+      {
+       "t": "The OS handles interrupts, provides an interface for the user and provides a platform for running applications."
+      },
+      {
+       "t": "The OS provides system security and manages user accounts, with a separate log-in, settings and permissions for each user."
+      },
+      {
+       "t": "Applications run on the operating system. The operating system runs on the firmware, and the bootloader (firmware) runs on the hardware."
+      }
+     ],
+     "terms": [
+      "system software",
+      "utility software",
+      "application software",
+      "multitasking",
+      "device driver",
+      "platform for running applications",
+      "bootloader"
+     ],
+     "watch": "Give different functions, not examples of one. “Saves files, copies files and deletes files” is one function: managing files.",
+     "links": [
+      [
+       "Types of software and interrupts",
+       "../igcse-cs/index.html#/topic/4/learn/4.1"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/4/practice/4.1"
+    },
+    {
+     "code": "4.1b",
+     "title": "Interrupts",
+     "points": [
+      {
+       "t": "An interrupt is a signal sent to the processor, by hardware or software, to show that something needs its attention."
+      },
+      {
+       "t": "Hardware interrupts: a key pressed on the keyboard, the mouse moved, a printer out of paper."
+      },
+      {
+       "t": "Software interrupts: division by zero, or two processes trying to access the same memory location."
+      },
+      {
+       "t": "Each interrupt has a priority. At the end of a fetch-decode-execute cycle the CPU checks for interrupts and deals with the highest priority first."
+      },
+      {
+       "t": "If its priority is higher than the current task, the task is paused and the contents of the registers are saved, for example on a stack."
+      },
+      {
+       "t": "The interrupt service routine (ISR) for that interrupt is run to deal with it."
+      },
+      {
+       "t": "The saved register contents are then restored and the paused task continues from where it stopped."
+      },
+      {
+       "t": "Without interrupts the computer could not respond to events until the current task had finished, so multitasking would not work."
+      }
+     ],
+     "terms": [
+      "signal",
+      "division by zero",
+      "same memory location",
+      "priority",
+      "interrupt service routine",
+      "restored"
+     ],
+     "watch": "Many answers stop at “the ISR runs”. Add that the current task is saved before it and restored after it.",
+     "links": [
+      [
+       "Types of software and interrupts",
+       "../igcse-cs/index.html#/topic/4/learn/4.1"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/4/practice/4.1"
+    },
+    {
+     "code": "4.2a",
+     "title": "Programming languages",
+     "points": [
+      {
+       "t": "A high-level language uses English-like statements, such as `print` and `while`. Python and Java are high-level languages."
+      },
+      {
+       "t": "High-level languages are easier to read, write, understand and debug, and are machine independent (portable)."
+      },
+      {
+       "t": "A high-level program must be translated before it can run, and it gives less direct control over the hardware."
+      },
+      {
+       "t": "A low-level language is close to the processor’s own instructions. Machine code and assembly language are low-level."
+      },
+      {
+       "t": "Low-level languages can directly manipulate the hardware, and programs can run faster and use less memory."
+      },
+      {
+       "t": "Low-level languages are harder to read, write and debug, and are machine dependent (they work only on one type of processor)."
+      },
+      {
+       "t": "Assembly language uses mnemonics, such as `ADD`. An assembler translates it into machine code."
+      }
+     ],
+     "terms": [
+      "high-level language",
+      "machine independent",
+      "low-level language",
+      "directly manipulate the hardware",
+      "machine dependent",
+      "mnemonics",
+      "assembler"
+     ],
+     "watch": "High-level programs do not run faster. They are quicker to write; low-level programs can run faster and use less memory.",
+     "links": [
+      [
+       "Languages, translators and IDEs",
+       "../igcse-cs/index.html#/topic/4/learn/4.2"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/4/practice/4.2"
+    },
+    {
+     "code": "4.2b",
+     "title": "Translators and IDEs",
+     "points": [
+      {
+       "t": "A compiler translates the whole program at once, before it is run, and produces an executable file."
+      },
+      {
+       "t": "A compiler gives an error report for the whole code if errors are found."
+      },
+      {
+       "t": "An interpreter translates and executes the code line by line, and stops when an error is found."
+      },
+      {
+       "t": "An interpreter suits development: errors are found where they happen and can be corrected as you go."
+      },
+      {
+       "t": "A compiler suits the final program: users can run it without the source code or the compiler, and it runs faster because it is already translated."
+      },
+      {
+       "t": "An integrated development environment (IDE) is software with the tools a programmer needs to write, run and test programs."
+      },
+      {
+       "t": "IDE functions: a code editor, a run-time environment (to run the program and see its output) and translators."
+      },
+      {
+       "t": "More IDE functions: error diagnostics (find and explain errors), auto-completion, auto-correction and prettyprint (colour coding and layout)."
+      }
+     ],
+     "terms": [
+      "compiler",
+      "executable file",
+      "error report",
+      "interpreter",
+      "line by line",
+      "run-time environment",
+      "error diagnostics",
+      "prettyprint"
+     ],
+     "watch": "Only a compiler produces an executable file. An interpreter translates the program again every time it runs.",
+     "links": [
+      [
+       "Languages, translators and IDEs",
+       "../igcse-cs/index.html#/topic/4/learn/4.2"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/4/practice/4.2"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "n": "5",
+   "name": "The internet and its uses",
+   "group": "Paper 1: Computer systems",
+   "subs": [
+    {
+     "code": "5.1a",
+     "title": "The internet, URLs and browsers",
+     "points": [
+      {
+       "t": "The internet is the infrastructure: a worldwide network of connected networks."
+      },
+      {
+       "t": "The world wide web is the collection of websites and web pages that are accessed using the internet."
+      },
+      {
+       "t": "A uniform resource locator (URL) is a text-based address for a web page. It can hold the protocol, the domain name and the web page or file name."
+      },
+      {
+       "t": "The parts of a URL:",
+       "code": "https://         protocol\nwww.example.org  domain name\n/science.html    web page"
+      },
+      {
+       "t": "Hypertext transfer protocol (HTTP) is the set of rules for sending web pages between a web server and a browser."
+      },
+      {
+       "t": "HTTPS is the secure version: the data is encrypted using SSL or TLS, so it cannot be understood if it is intercepted."
+      },
+      {
+       "t": "The main purpose of a web browser is to render (translate and display) hypertext markup language (HTML) as web pages."
+      },
+      {
+       "t": "Other browser functions: storing bookmarks and favourites, recording user history, using multiple tabs and storing cookies."
+      },
+      {
+       "t": "A browser also has navigation tools (back, forward, refresh) and an address bar."
+      }
+     ],
+     "terms": [
+      "infrastructure",
+      "world wide web",
+      "uniform resource locator",
+      "protocol",
+      "domain name",
+      "encrypted",
+      "render",
+      "address bar"
+     ],
+     "watch": "The internet and the web are not the same. The internet is the network; the web is the pages you reach through it.",
+     "links": [
+      [
+       "The internet and the World Wide Web",
+       "../igcse-cs/index.html#/topic/5/learn/5.1"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/5/practice/5.1"
+    },
+    {
+     "code": "5.1b",
+     "title": "Finding a web page, and cookies",
+     "points": [
+      {
+       "t": "The user enters a URL and the browser sends it to a domain name server (DNS) to find the matching IP address."
+      },
+      {
+       "t": "The DNS looks up the domain name and returns its IP address. If it does not have the address, it asks another DNS."
+      },
+      {
+       "t": "The browser uses the IP address to send a request to the web server, which sends back the web page as HTML."
+      },
+      {
+       "t": "The browser renders the HTML to display the web page."
+      },
+      {
+       "t": "A cookie is a small text file, sent by a website and stored by the browser, that holds data about the user."
+      },
+      {
+       "t": "A session cookie is temporary: it is deleted when the browser is closed. It can hold the items in an online shopping basket."
+      },
+      {
+       "t": "A persistent cookie is stored on the device until it expires or the user deletes it. It can remember login details and preferences."
+      },
+      {
+       "t": "Cookies are used to save personal details, track user preferences, hold items in a shopping basket and store login details."
+      }
+     ],
+     "terms": [
+      "domain name server",
+      "IP address",
+      "web server",
+      "renders",
+      "small text file",
+      "session cookie",
+      "persistent cookie"
+     ],
+     "watch": "The DNS does not send the web page. It returns the IP address; the web server sends the page.",
+     "links": [
+      [
+       "The internet and the World Wide Web",
+       "../igcse-cs/index.html#/topic/5/learn/5.1"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/5/practice/5.1"
+    },
+    {
+     "code": "5.2",
+     "title": "Digital currency and blockchain",
+     "points": [
+      {
+       "t": "A digital currency exists only electronically: there are no coins or notes. It can be used to pay for goods and services online."
+      },
+      {
+       "t": "Cryptocurrencies, such as Bitcoin, are decentralised: no central bank or government controls them."
+      },
+      {
+       "t": "A blockchain is a digital ledger: a time-stamped series of records that cannot be altered. It tracks digital currency transactions."
+      },
+      {
+       "t": "Each new transaction is added as a block holding the transaction data, a time-stamp, its own hash value and the hash value of the previous block."
+      },
+      {
+       "t": "A copy of the ledger is kept on many computers in the network, not on one central server."
+      },
+      {
+       "t": "If a block is changed, its hash value changes, so it no longer matches the hash stored in the next block and the change is detected."
+      },
+      {
+       "t": "To cheat, a criminal would have to change every later block on most of the copies at the same time."
+      }
+     ],
+     "terms": [
+      "exists only electronically",
+      "decentralised",
+      "digital ledger",
+      "time-stamped",
+      "hash value",
+      "previous block"
+     ],
+     "watch": "A blockchain is not kept on one very secure server. It is hard to alter because many computers hold a copy and blocks are linked by hashes.",
+     "links": [
+      [
+       "Digital currency",
+       "../igcse-cs/index.html#/topic/5/learn/5.2"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/5/practice/5.2"
+    },
+    {
+     "code": "5.3a",
+     "title": "Cyber security threats",
+     "points": [
+      {
+       "t": "Brute-force attack: software tries every combination of characters until the password is found. Aim: to gain unauthorised access to an account."
+      },
+      {
+       "t": "Data interception: data is captured while it is being transmitted, for example with a packet sniffer. Aim: to steal data such as bank details."
+      },
+      {
+       "t": "Distributed denial of service (DDoS) attack: many infected computers (a botnet) send a huge number of requests to a server at once."
+      },
+      {
+       "t": "Aim of a DDoS attack: to overload the server, so that it cannot respond to real users and the website becomes unavailable."
+      },
+      {
+       "t": "Hacking: gaining unauthorised access to a computer system. Aim: to steal, change or delete data."
+      },
+      {
+       "t": "Phishing: a fake message that looks genuine has a link to a fake website. Aim: to make the user enter personal details."
+      },
+      {
+       "t": "Pharming: malicious code on the user’s computer or a DNS server redirects them to a fake website, even if the URL is typed correctly. Aim: to steal details."
+      },
+      {
+       "t": "Social engineering: manipulating people into giving away confidential information or breaking security rules, for example by pretending to be IT support."
+      }
+     ],
+     "terms": [
+      "brute-force attack",
+      "packet sniffer",
+      "distributed denial of service",
+      "unauthorised access",
+      "phishing",
+      "pharming",
+      "social engineering"
+     ],
+     "watch": "In phishing the user must follow a link in a message. In pharming they are redirected without clicking a link.",
+     "links": [
+      [
+       "Cyber security",
+       "../igcse-cs/index.html#/topic/5/learn/5.3"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/5/practice/5.3"
+    },
+    {
+     "code": "5.3b",
+     "title": "Malware",
+     "points": [
+      {
+       "t": "Malware is malicious software, designed to damage a computer, disrupt it or steal data."
+      },
+      {
+       "t": "Virus: attaches itself to a file or program. It replicates when that file is run, and can delete or corrupt data."
+      },
+      {
+       "t": "Worm: replicates itself and spreads across a network without needing a file to attach to or a user to run it. It uses up bandwidth."
+      },
+      {
+       "t": "Trojan horse: disguised as useful software. When the user installs it, it does harm, such as letting a hacker in."
+      },
+      {
+       "t": "Spyware: secretly records what the user does, for example their key presses, and sends the data to a third party."
+      },
+      {
+       "t": "Adware: displays unwanted adverts, such as pop-ups, and can slow the computer down."
+      },
+      {
+       "t": "Ransomware: encrypts the user’s files, so they cannot be opened, and demands payment for the key to decrypt them."
+      }
+     ],
+     "terms": [
+      "malicious software",
+      "virus",
+      "replicates",
+      "worm",
+      "trojan horse",
+      "spyware",
+      "adware",
+      "ransomware"
+     ],
+     "watch": "A virus needs a host file and someone to run it. A worm needs neither and spreads by itself.",
+     "links": [
+      [
+       "Cyber security",
+       "../igcse-cs/index.html#/topic/5/learn/5.3"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/5/practice/5.3"
+    },
+    {
+     "code": "5.3c",
+     "title": "Keeping data safe: users and software",
+     "points": [
+      {
+       "t": "Access levels: each user is given only the permissions they need, such as read-only or read and write, so they cannot open or change other data."
+      },
+      {
+       "t": "Anti-malware (anti-virus and anti-spyware) scans files, compares them with a database of known malware, and quarantines or deletes anything it finds."
+      },
+      {
+       "t": "Passwords should be long, hard to guess and changed if they become known. Locking the account after a few wrong tries stops brute-force attacks."
+      },
+      {
+       "t": "Biometrics use a physical characteristic that is unique to the user, such as a fingerprint, face or iris, so it is hard to copy."
+      },
+      {
+       "t": "Two-step verification needs two checks, such as a password and then a code sent to a phone, so a stolen password alone is not enough."
+      },
+      {
+       "t": "Automating software updates installs security patches as soon as they are released, before weaknesses can be used by attackers."
+      },
+      {
+       "t": "Checking communications: poor spelling, an urgent tone or a strange URL attached to a link can show that a message is fake."
+      },
+      {
+       "t": "Privacy settings control who can see your personal data, so there is less for an attacker to use."
+      }
+     ],
+     "terms": [
+      "access levels",
+      "anti-malware",
+      "quarantines",
+      "biometrics",
+      "two-step verification",
+      "software updates",
+      "privacy settings"
+     ],
+     "watch": "Match the solution to the threat. A strong password helps against brute force, but does nothing against a DDoS attack.",
+     "links": [
+      [
+       "Cyber security",
+       "../igcse-cs/index.html#/topic/5/learn/5.3"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/5/practice/5.3"
+    },
+    {
+     "code": "5.3d",
+     "title": "Firewalls, proxy servers and SSL",
+     "points": [
+      {
+       "t": "A firewall is hardware or software between a computer or network and the internet. It monitors incoming and outgoing traffic."
+      },
+      {
+       "t": "The firewall checks traffic against a set of criteria (rules). It blocks traffic that does not meet them, and can warn the user."
+      },
+      {
+       "t": "A proxy server is an intermediary between the user and the web server. It can hide the user’s IP address and block chosen websites."
+      },
+      {
+       "t": "A proxy server can also store (cache) web pages to make access faster, and protect a web server from a DDoS attack."
+      },
+      {
+       "t": "Secure socket layer (SSL) is a security protocol that encrypts data sent between a browser and a web server."
+      },
+      {
+       "t": "SSL step 1: the browser asks the web server to identify itself, and the server sends its digital certificate."
+      },
+      {
+       "t": "SSL step 2: the browser checks that the certificate is authentic and tells the server whether it can be trusted."
+      },
+      {
+       "t": "SSL step 3: if the certificate is authentic, a secure connection is set up and encrypted data is exchanged."
+      }
+     ],
+     "terms": [
+      "firewall",
+      "incoming and outgoing traffic",
+      "criteria",
+      "proxy server",
+      "secure socket layer",
+      "digital certificate",
+      "authentic"
+     ],
+     "watch": "A firewall does not remove malware that is already on the computer. It filters traffic; anti-malware finds and removes malware.",
+     "links": [
+      [
+       "Cyber security",
+       "../igcse-cs/index.html#/topic/5/learn/5.3"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/5/practice/5.3"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "n": "6",
+   "name": "Automated and emerging technologies",
+   "group": "Paper 1: Computer systems",
+   "subs": [
+    {
+     "code": "6.1",
+     "title": "Automated systems",
+     "points": [
+      {
+       "t": "An automated system uses sensors, a microprocessor and actuators together to do a task without human intervention."
+      },
+      {
+       "t": "Sensors continually take readings and send them to the microprocessor. Analogue readings are first converted to digital by an ADC."
+      },
+      {
+       "t": "The microprocessor compares each reading with stored values to decide whether an action is needed."
+      },
+      {
+       "t": "If it is, the microprocessor sends a signal to an actuator, which makes the physical change, such as opening a valve. The process then repeats."
+      },
+      {
+       "t": "Example: in a greenhouse a moisture sensor sends a reading. If it is below the stored value, a pump is switched on."
+      },
+      {
+       "t": "Where they are used: industry, transport, agriculture, weather stations, gaming, lighting and science."
+      },
+      {
+       "t": "Advantages: works 24 hours a day, faster and more consistent than people, reacts at once, and keeps people out of dangerous places."
+      },
+      {
+       "t": "Disadvantages: expensive to set up and maintain, can replace jobs, and a faulty sensor or program causes the wrong action."
+      }
+     ],
+     "terms": [
+      "sensors",
+      "microprocessor",
+      "actuators",
+      "without human intervention",
+      "stored values",
+      "repeats"
+     ],
+     "watch": "Do not write “the sensor turns the pump on”. The sensor only sends data; the microprocessor decides and the actuator acts.",
+     "links": [
+      [
+       "Automated systems",
+       "../igcse-cs/index.html#/topic/6/learn/6.1"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/6/practice/6.1"
+    },
+    {
+     "code": "6.2",
+     "title": "Robotics",
+     "points": [
+      {
+       "t": "Robotics is a branch of computer science that covers the design, construction and operation of robots."
+      },
+      {
+       "t": "Characteristic 1: a robot has a mechanical structure or framework."
+      },
+      {
+       "t": "Characteristic 2: it has electrical components, such as sensors, microprocessors and actuators."
+      },
+      {
+       "t": "Characteristic 3: it is programmable."
+      },
+      {
+       "t": "Industry: welding, painting, assembling. Transport: driverless vehicles, delivery drones. Agriculture: picking fruit, milking, spraying crops."
+      },
+      {
+       "t": "Medicine: precise surgery, delivering medicines. Domestic: vacuum cleaners, lawn mowers. Entertainment: theme park characters, camera robots."
+      },
+      {
+       "t": "Advantages: works without breaks, accurate and consistent, does dangerous, heavy or repetitive work, and costs less to run over time."
+      },
+      {
+       "t": "Disadvantages: high cost to buy and maintain, can cause unemployment, copes badly with unexpected situations, and stops work if it breaks down."
+      }
+     ],
+     "terms": [
+      "design, construction and operation",
+      "mechanical structure",
+      "electrical components",
+      "programmable",
+      "repetitive",
+      "unemployment"
+     ],
+     "watch": "Not every robot has artificial intelligence or looks human. Most industrial robots repeat a fixed program.",
+     "links": [
+      [
+       "Robotics",
+       "../igcse-cs/index.html#/topic/6/learn/6.2"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/6/practice/6.2"
+    },
+    {
+     "code": "6.3",
+     "title": "Artificial intelligence",
+     "points": [
+      {
+       "t": "Artificial intelligence (AI) is a branch of computer science that deals with the simulation of intelligent behaviours by computers."
+      },
+      {
+       "t": "Characteristics of AI: it collects data and the rules for using that data, it can reason, and it can learn and adapt."
+      },
+      {
+       "t": "An expert system copies the knowledge and decisions of a human expert, for example to diagnose an illness or a car fault."
+      },
+      {
+       "t": "The knowledge base holds the facts. The rule base holds the rules that link the facts, often as IF … THEN statements."
+      },
+      {
+       "t": "The inference engine applies the rules to the facts and to the user’s answers, decides what to ask next and reaches a conclusion."
+      },
+      {
+       "t": "The interface lets the user answer questions and shows the result."
+      },
+      {
+       "t": "Using one: the interface asks a question, the inference engine uses the answer with the rules and facts, and this repeats until it reaches a conclusion."
+      },
+      {
+       "t": "Machine learning is when a program can automatically adapt its own processes and/or data."
+      },
+      {
+       "t": "Machine learning examples: a spam filter, film recommendations, speech recognition and spotting unusual card payments."
+      }
+     ],
+     "terms": [
+      "simulation of intelligent behaviours",
+      "reason",
+      "learn and adapt",
+      "knowledge base",
+      "rule base",
+      "inference engine",
+      "interface",
+      "automatically adapt"
+     ],
+     "watch": "The knowledge base is facts and the rule base is rules. A basic expert system does not learn by itself; machine learning does.",
+     "links": [
+      [
+       "Artificial intelligence",
+       "../igcse-cs/index.html#/topic/6/learn/6.3"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/6/practice/6.3"
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "n": "7",
+   "name": "Algorithm design and problem-solving",
+   "group": "Paper 2: Algorithms, programming and logic",
+   "subs": [
+    {
+     "code": "7.1",
+     "title": "The program development life cycle",
+     "points": [
+      {
+       "t": "The program development life cycle has four stages: analysis, design, coding and testing."
+      },
+      {
+       "t": "Analysis: the problem is investigated and the requirements are identified, using abstraction and decomposition."
+      },
+      {
+       "t": "Abstraction is keeping only the key elements needed to solve the problem and removing unnecessary detail."
+      },
+      {
+       "t": "Decomposition is breaking a complex problem down into smaller parts that are easier to solve."
+      },
+      {
+       "t": "Design: the solution is planned using structure diagrams, flowcharts and pseudocode."
+      },
+      {
+       "t": "Coding: the program is written in a programming language, one module at a time."
+      },
+      {
+       "t": "Iterative testing: during coding, each module is tested, corrected and tested again until it works."
+      },
+      {
+       "t": "Testing: the whole program is run with different sets of test data to check that it meets the requirements."
+      }
+     ],
+     "terms": [
+      "analysis",
+      "abstraction",
+      "unnecessary detail",
+      "decomposition",
+      "smaller parts",
+      "iterative testing",
+      "test data"
+     ],
+     "watch": "Abstraction removes detail; decomposition splits the problem up. In the exam, give an example from the scenario for each.",
+     "links": [
+      [
+       "Program development life cycle",
+       "../igcse-cs/index.html#/topic/7/learn/7.1"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/7/practice/7.1"
+    },
+    {
+     "code": "7.2a",
+     "title": "Sub-systems and structure diagrams",
+     "points": [
+      {
+       "t": "Every computer system is made up of sub-systems, and each sub-system can be made up of further sub-systems."
+      },
+      {
+       "t": "Decompose a problem into its component parts: inputs, processes, outputs and storage."
+      },
+      {
+       "t": "Inputs are the data entered into the system. Outputs are the results it gives."
+      },
+      {
+       "t": "Processes are the calculations and decisions carried out on the data. Storage is data kept for later, in variables, arrays or files."
+      },
+      {
+       "t": "Top-down design splits the main task again and again until each part is simple enough to solve."
+      },
+      {
+       "t": "A structure diagram shows this as a hierarchy: the whole system in the top box, its sub-systems below, and their tasks below those."
+      },
+      {
+       "t": "Part of a structure diagram, as a list:",
+       "code": "Alarm system\n  Set alarm\n    Input PIN\n    Check PIN\n  Detect intruder\n    Read door sensor\n  Sound siren"
+      }
+     ],
+     "terms": [
+      "sub-systems",
+      "component parts",
+      "inputs, processes, outputs and storage",
+      "top-down design",
+      "structure diagram",
+      "hierarchy"
+     ],
+     "watch": "A structure diagram shows what the parts are, not the order of steps or decisions. Use a flowchart for those.",
+     "links": [
+      [
+       "Systems, flowcharts and pseudocode",
+       "../igcse-cs/index.html#/topic/7/learn/7.2"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/7/practice/7.2"
+    },
+    {
+     "code": "7.2b",
+     "title": "Flowcharts, pseudocode and purpose",
+     "points": [
+      {
+       "t": "Flowchart terminator (rounded box): start or stop. Process (rectangle): a calculation or an assignment."
+      },
+      {
+       "t": "Input or output: a parallelogram. Decision: a diamond with two exits, labelled Yes and No."
+      },
+      {
+       "t": "Subroutine (rectangle with a double line at each side): calls a procedure or function. Flow lines (arrows) show the order."
+      },
+      {
+       "t": "Pseudocode is structured, English-like code that is not tied to one language. Keywords are in capitals and `←` means assignment."
+      },
+      {
+       "t": "Pseudocode for one decision:",
+       "code": "INPUT Mark\nIF Mark >= 50\n  THEN\n    OUTPUT \"Pass\"\n  ELSE\n    OUTPUT \"Fail\"\nENDIF"
+      },
+      {
+       "t": "Flowchart to pseudocode: a test before the loop body is a WHILE loop; a test after the loop body is a REPEAT … UNTIL loop."
+      },
+      {
+       "t": "To state the purpose of an algorithm, say what is input, what is done to it (and how many times), and what is output."
+      }
+     ],
+     "terms": [
+      "terminator",
+      "parallelogram",
+      "decision",
+      "subroutine",
+      "pseudocode",
+      "purpose of an algorithm"
+     ],
+     "watch": "Do not put INPUT or OUTPUT in a rectangle: use a parallelogram. Label both exits of every diamond.",
+     "links": [
+      [
+       "Systems, flowcharts and pseudocode",
+       "../igcse-cs/index.html#/topic/7/learn/7.2"
+      ],
+      [
+       "Flowchart practice",
+       "../igcse-cs/index.html#/exam/flowcharts"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/7/practice/7.2"
+    },
+    {
+     "code": "7.3a",
+     "title": "Totalling, counting, highest, lowest and average",
+     "points": [
+      {
+       "t": "Totalling adds each value to a running total. Counting adds 1 each time something happens. Set both to 0 before the loop."
+      },
+      {
+       "t": "Total and average of 5 marks, and how many are 50 or more:",
+       "code": "Total ← 0\nPasses ← 0\nFOR Index ← 1 TO 5\n  INPUT Mark\n  Total ← Total + Mark\n  IF Mark >= 50\n    THEN\n      Passes ← Passes + 1\n  ENDIF\nNEXT Index\nAverage ← Total / 5\nOUTPUT Average, \" \", Passes"
+      },
+      {
+       "t": "The average (mean) is the total divided by the number of values. Work it out once, after the loop, and store it as a REAL."
+      },
+      {
+       "t": "For the maximum, start with the first value and replace it whenever a larger value is found. For the minimum, replace it whenever a smaller value is found."
+      },
+      {
+       "t": "Highest and lowest of the 5 values in the array `Marks`:",
+       "code": "Highest ← Marks[1]\nLowest ← Marks[1]\nFOR Index ← 2 TO 5\n  IF Marks[Index] > Highest\n    THEN\n      Highest ← Marks[Index]\n  ENDIF\n  IF Marks[Index] < Lowest\n    THEN\n      Lowest ← Marks[Index]\n  ENDIF\nNEXT Index"
+      }
+     ],
+     "terms": [
+      "running total",
+      "counting",
+      "before the loop",
+      "average",
+      "first value"
+     ],
+     "watch": "Do not start the highest at 0: it fails if every value is negative. Start with the first value.",
+     "links": [
+      [
+       "Standard methods of solution",
+       "../igcse-cs/index.html#/topic/7/learn/7.3"
+      ],
+      [
+       "Pseudocode training",
+       "../igcse-cs/index.html#/exam/pseudocode"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/7/practice/7.3"
+    },
+    {
+     "code": "7.3b",
+     "title": "Linear search",
+     "points": [
+      {
+       "t": "A linear search checks each item in a list in turn, from the first, until the item is found or the end of the list is reached."
+      },
+      {
+       "t": "It works on any list, sorted or unsorted, but is slow for a long list because it may have to check every item."
+      },
+      {
+       "t": "A Boolean flag (here `Found`) records whether the item has been found, so the loop can stop early."
+      },
+      {
+       "t": "Search an array of 10 names:",
+       "code": "INPUT Target\nFound ← FALSE\nIndex ← 1\nREPEAT\n  IF Names[Index] = Target\n    THEN\n      Found ← TRUE\n    ELSE\n      Index ← Index + 1\n  ENDIF\nUNTIL Found = TRUE OR Index > 10\nIF Found = TRUE\n  THEN\n    OUTPUT \"Found at \", Index\n  ELSE\n    OUTPUT \"Not found\"\nENDIF"
+      },
+      {
+       "t": "The condition must also stop at the end of the list, or the search goes past the last element when the item is missing."
+      }
+     ],
+     "terms": [
+      "linear search",
+      "in turn",
+      "end of the list",
+      "sorted or unsorted",
+      "boolean flag"
+     ],
+     "watch": "Do not output “Not found” inside the loop: it would appear for every item that does not match. Output it after the loop.",
+     "links": [
+      [
+       "Standard methods of solution",
+       "../igcse-cs/index.html#/topic/7/learn/7.3"
+      ],
+      [
+       "Searching",
+       "../igcse-cs/index.html#/tools/search"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/7/practice/7.3"
+    },
+    {
+     "code": "7.3c",
+     "title": "Bubble sort",
+     "points": [
+      {
+       "t": "A bubble sort compares each pair of adjacent (neighbouring) items and swaps them if they are in the wrong order."
+      },
+      {
+       "t": "One run through the list is a pass. After the first pass in ascending order, the largest item is at the end."
+      },
+      {
+       "t": "Passes are repeated until a whole pass makes no swaps. The list is then sorted."
+      },
+      {
+       "t": "Sort 5 numbers into ascending order:",
+       "code": "Last ← 5\nREPEAT\n  Swapped ← FALSE\n  FOR Index ← 1 TO Last - 1\n    IF Num[Index] > Num[Index + 1]\n      THEN\n        Temp ← Num[Index]\n        Num[Index] ← Num[Index + 1]\n        Num[Index + 1] ← Temp\n        Swapped ← TRUE\n    ENDIF\n  NEXT Index\n  Last ← Last - 1\nUNTIL Swapped = FALSE OR Last = 1"
+      },
+      {
+       "t": "Swapping needs a temporary variable (`Temp`). Without it, one of the two values is overwritten and lost."
+      },
+      {
+       "t": "After each pass, 7 3 9 1 5 becomes 3 7 1 5 9, then 3 1 5 7 9, then 1 3 5 7 9."
+      },
+      {
+       "t": "For descending order, change `>` to `<` in the comparison."
+      }
+     ],
+     "terms": [
+      "adjacent",
+      "swaps",
+      "pass",
+      "no swaps",
+      "temporary variable"
+     ],
+     "watch": "The inner loop must stop at `Last - 1`. If it runs to `Last`, `Num[Index + 1]` goes past the end of the array.",
+     "links": [
+      [
+       "Standard methods of solution",
+       "../igcse-cs/index.html#/topic/7/learn/7.3"
+      ],
+      [
+       "Sorting",
+       "../igcse-cs/index.html#/tools/sort"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/7/practice/7.3"
+    },
+    {
+     "code": "7.4a",
+     "title": "Validation checks",
+     "points": [
+      {
+       "t": "Validation is an automated check, done by the program, that data is reasonable and follows the rules before it is accepted."
+      },
+      {
+       "t": "Range check: the value is between a lower and an upper limit, such as a mark from 0 to 100."
+      },
+      {
+       "t": "Length check: the data has an allowed number of characters. Type check: the data is of the right data type, such as a whole number."
+      },
+      {
+       "t": "Presence check: data has been entered and the field is not empty. Format check: the data matches a pattern, such as two letters then four digits."
+      },
+      {
+       "t": "Check digit: the last digit, calculated from the others, is recalculated and compared, as in bar codes."
+      },
+      {
+       "t": "Range check, which repeats until the mark is valid:",
+       "code": "REPEAT\n  OUTPUT \"Enter a mark, 0 to 100\"\n  INPUT Mark\nUNTIL Mark >= 0 AND Mark <= 100"
+      },
+      {
+       "t": "Length check, using WHILE:",
+       "code": "INPUT Password\nWHILE LENGTH(Password) < 8 DO\n  OUTPUT \"Too short, try again\"\n  INPUT Password\nENDWHILE"
+      }
+     ],
+     "terms": [
+      "automated check",
+      "range check",
+      "length check",
+      "type check",
+      "presence check",
+      "format check",
+      "check digit"
+     ],
+     "watch": "Validation does not prove that data is correct. A mark of 46 typed instead of 64 still passes a 0 to 100 range check.",
+     "links": [
+      [
+       "Validation and verification",
+       "../igcse-cs/index.html#/topic/7/learn/7.4"
+      ],
+      [
+       "Pseudocode training",
+       "../igcse-cs/index.html#/exam/pseudocode"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/7/practice/7.4"
+    },
+    {
+     "code": "7.4b",
+     "title": "Verification checks",
+     "points": [
+      {
+       "t": "Verification checks that data has been copied or entered accurately, so that it matches the original."
+      },
+      {
+       "t": "Visual check: the user looks at the data on the screen and compares it with the source document before accepting it."
+      },
+      {
+       "t": "Double entry check: the data is entered twice and the computer compares the two entries. If they differ, it must be entered again."
+      },
+      {
+       "t": "Double entry misses an error that is made in the same way both times, and a visual check relies on the user noticing."
+      },
+      {
+       "t": "Double entry check:",
+       "code": "REPEAT\n  OUTPUT \"Enter your password\"\n  INPUT First\n  OUTPUT \"Enter it again\"\n  INPUT Second\nUNTIL First = Second"
+      },
+      {
+       "t": "Both are needed: validation stops unreasonable data, and verification finds mistakes in copying."
+      }
+     ],
+     "terms": [
+      "verification",
+      "accurately",
+      "visual check",
+      "source document",
+      "double entry check",
+      "entered twice"
+     ],
+     "watch": "Entering a password twice is verification, not validation: it compares two entries and does not test them against a rule.",
+     "links": [
+      [
+       "Validation and verification",
+       "../igcse-cs/index.html#/topic/7/learn/7.4"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/7/practice/7.4"
+    },
+    {
+     "code": "7.5",
+     "title": "Test data",
+     "points": [
+      {
+       "t": "A program is tested with different types of data because it can work for typical values and still fail at the limits or with wrong input."
+      },
+      {
+       "t": "Normal data is typical data that should be accepted. For whole numbers from 1 to 10: 4 or 7."
+      },
+      {
+       "t": "Abnormal data should be rejected: it is out of range or of the wrong type. For 1 to 10: 25, −3 or “six”."
+      },
+      {
+       "t": "Extreme data is the largest and smallest values that are accepted. For 1 to 10: 1 and 10."
+      },
+      {
+       "t": "Boundary data is each limit with the value just outside it, one accepted and one rejected. For 1 to 10: 0 and 1, 10 and 11."
+      },
+      {
+       "t": "For each test give the test data, its type, the reason for it and the expected result: accepted or rejected."
+      }
+     ],
+     "terms": [
+      "normal data",
+      "typical",
+      "abnormal data",
+      "extreme data",
+      "boundary data",
+      "expected result"
+     ],
+     "watch": "Extreme data is always accepted. For a range of 1 to 10, 11 is boundary or abnormal data, never extreme.",
+     "links": [
+      [
+       "Test data",
+       "../igcse-cs/index.html#/topic/7/learn/7.5"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/7/practice/7.5"
+    },
+    {
+     "code": "7.6",
+     "title": "Trace tables",
+     "points": [
+      {
+       "t": "A trace table records the values of variables, outputs and user prompts at each step of an algorithm."
+      },
+      {
+       "t": "Working through an algorithm by hand with a trace table is called a dry run. It shows what the algorithm does and where an error is."
+      },
+      {
+       "t": "Use one column for each variable and one for OUTPUT. Work one line at a time and write a value only when it changes."
+      },
+      {
+       "t": "Algorithm:",
+       "code": "Total ← 0\nCount ← 1\nWHILE Count <= 3 DO\n  Total ← Total + Count * 2\n  Count ← Count + 1\nENDWHILE\nOUTPUT Total"
+      },
+      {
+       "t": "Its trace table:",
+       "code": "Total | Count | OUTPUT\n    0 |     1 |\n    2 |     2 |\n    6 |     3 |\n   12 |     4 |\n      |       | 12"
+      },
+      {
+       "t": "Check when the loop stops: FOR runs a fixed number of times, WHILE tests before each pass and REPEAT tests after each pass."
+      }
+     ],
+     "terms": [
+      "trace table",
+      "values of variables",
+      "dry run",
+      "one line at a time",
+      "fixed number of times"
+     ],
+     "watch": "Do not fill in a whole column at once. Go line by line, because each new value depends on the ones before it.",
+     "links": [
+      [
+       "Trace tables",
+       "../igcse-cs/index.html#/topic/7/learn/7.6"
+      ],
+      [
+       "Trace simulator",
+       "../igcse-cs/index.html#/tools/trace"
+      ],
+      [
+       "Trace table practice",
+       "../igcse-cs/index.html#/exam/trace-tables"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/7/practice/7.6"
+    },
+    {
+     "code": "7.7",
+     "title": "Finding errors, writing and amending",
+     "points": [
+      {
+       "t": "Check the starting values: a total or count starts at 0, and a highest value must not start higher than the data."
+      },
+      {
+       "t": "Check the loop limits: `FOR Index ← 0 TO 10` runs 11 times, not 10. This is an off-by-one error."
+      },
+      {
+       "t": "Check the operators: `<` or `<=`, `>` or `<`, and AND or OR."
+      },
+      {
+       "t": "Check the position of each line: an INPUT outside the loop is read only once, and a total reset inside the loop is lost."
+      },
+      {
+       "t": "Check that each loop can end. If the variable in a WHILE condition never changes, the loop never stops."
+      },
+      {
+       "t": "To correct an error, give the line and write out the whole corrected statement, for example `FOR Index ← 1 TO 10`."
+      },
+      {
+       "t": "To write an algorithm: declare and initialise variables, choose the loop, input and validate, process, then output with a clear message."
+      },
+      {
+       "t": "Loop that stops at a rogue value (here −1):",
+       "code": "Total ← 0\nINPUT Number\nWHILE Number <> -1 DO\n  Total ← Total + Number\n  INPUT Number\nENDWHILE\nOUTPUT Total"
+      }
+     ],
+     "terms": [
+      "starting values",
+      "loop limits",
+      "off-by-one error",
+      "corrected statement",
+      "initialise",
+      "rogue value"
+     ],
+     "watch": "Naming the error is not enough. Write the corrected line in full, and change nothing that was already right.",
+     "links": [
+      [
+       "Errors, writing and amending",
+       "../igcse-cs/index.html#/topic/7/learn/7.7"
+      ],
+      [
+       "15-mark scenarios",
+       "../igcse-cs/index.html#/exam/scenario"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/7/practice/7.7"
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "n": "8",
+   "name": "Programming",
+   "group": "Paper 2: Algorithms, programming and logic",
+   "subs": [
+    {
+     "code": "8.1a",
+     "title": "Variables, data types and operators",
+     "points": [
+      {
+       "t": "A variable is a named store whose value can change while the program runs. A constant is a named store whose value does not change."
+      },
+      {
+       "t": "Declare variables with a data type. Give a constant its value once:",
+       "code": "DECLARE Price : REAL\nDECLARE Name : STRING\nCONSTANT TaxRate ← 0.2"
+      },
+      {
+       "t": "Data types: INTEGER (whole number), REAL (number with a decimal part), CHAR (one character), STRING (text), BOOLEAN (TRUE or FALSE)."
+      },
+      {
+       "t": "Input with a prompt, then a labelled output:",
+       "code": "OUTPUT \"Enter the price\"\nINPUT Price\nTotal ← Price * 1.2\nOUTPUT \"Total: \", Total"
+      },
+      {
+       "t": "Arithmetic operators: `+`, `-`, `*`, `/` and `^` (raise to the power of), with `MOD` and `DIV`."
+      },
+      {
+       "t": "DIV gives the whole-number part of a division; MOD gives the remainder:",
+       "code": "OUTPUT DIV(17, 5)    // 3\nOUTPUT MOD(17, 5)    // 2"
+      },
+      {
+       "t": "Logical operators: `=`, `<`, `<=`, `>`, `>=` and `<>` (not equal to)."
+      },
+      {
+       "t": "Boolean operators: AND (both conditions true), OR (at least one true) and NOT (reverses a condition)."
+      }
+     ],
+     "terms": [
+      "variable",
+      "constant",
+      "INTEGER",
+      "REAL",
+      "CHAR",
+      "STRING",
+      "BOOLEAN",
+      "remainder"
+     ],
+     "watch": "Assignment uses `←`, never `=`. Store a phone number as a STRING: an INTEGER would lose the leading zero.",
+     "links": [
+      [
+       "Variables, data types and operators",
+       "../igcse-cs/index.html#/topic/8/learn/8.1a"
+      ],
+      [
+       "Run pseudocode",
+       "../pyquest/index.html#pseudo"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/8/practice/8.1a"
+    },
+    {
+     "code": "8.1b",
+     "title": "Sequence, selection and iteration",
+     "points": [
+      {
+       "t": "Sequence: statements run in order. Selection: a condition decides which statements run. Iteration: statements are repeated."
+      },
+      {
+       "t": "IF, with a nested IF for a third outcome:",
+       "code": "IF Mark >= 70\n  THEN\n    Grade ← \"Merit\"\n  ELSE\n    IF Mark >= 50\n      THEN\n        Grade ← \"Pass\"\n      ELSE\n        Grade ← \"Fail\"\n    ENDIF\nENDIF"
+      },
+      {
+       "t": "CASE, for one variable with several possible values:",
+       "code": "CASE OF Choice\n  1 : OUTPUT \"New game\"\n  2 : OUTPUT \"Load game\"\n  OTHERWISE OUTPUT \"Not valid\"\nENDCASE"
+      },
+      {
+       "t": "A count-controlled loop repeats a known number of times:",
+       "code": "FOR Count ← 1 TO 5\n  OUTPUT Count\nNEXT Count"
+      },
+      {
+       "t": "A pre-condition loop tests first, so it may not run at all:",
+       "code": "WHILE Balance < 1000 DO\n  Balance ← Balance + 100\nENDWHILE"
+      },
+      {
+       "t": "A post-condition loop tests last, so it always runs at least once:",
+       "code": "REPEAT\n  INPUT Guess\nUNTIL Guess = Secret"
+      },
+      {
+       "t": "WHILE repeats while its condition is TRUE. REPEAT … UNTIL stops when its condition becomes TRUE."
+      },
+      {
+       "t": "With nested loops, the inner loop runs fully for each pass of the outer loop: 3 outer × 4 inner = 12 passes."
+      }
+     ],
+     "terms": [
+      "sequence",
+      "selection",
+      "iteration",
+      "count-controlled loop",
+      "pre-condition loop",
+      "post-condition loop",
+      "at least once",
+      "nested loops"
+     ],
+     "watch": "Do not use FOR when the number of repeats is not known. Use WHILE or REPEAT … UNTIL for “until the password is correct”.",
+     "links": [
+      [
+       "Sequence, selection and iteration",
+       "../igcse-cs/index.html#/topic/8/learn/8.1b"
+      ],
+      [
+       "Pseudocode training",
+       "../igcse-cs/index.html#/exam/pseudocode"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/8/practice/8.1b"
+    },
+    {
+     "code": "8.1c",
+     "title": "String handling and library routines",
+     "points": [
+      {
+       "t": "In pseudocode the first character of a string is usually at position 1. In Python it is at position 0."
+      },
+      {
+       "t": "LENGTH gives the number of characters. SUBSTRING takes the string, the start position and how many characters:",
+       "code": "Word ← \"Computer\"\nOUTPUT LENGTH(Word)          // 8\nOUTPUT SUBSTRING(Word, 4, 3) // put"
+      },
+      {
+       "t": "UCASE changes a string to upper case and LCASE to lower case:",
+       "code": "OUTPUT UCASE(\"Hello\")   // HELLO\nOUTPUT LCASE(\"Hello\")   // hello"
+      },
+      {
+       "t": "To look at every character, loop from 1 to the length:",
+       "code": "FOR Index ← 1 TO LENGTH(Word)\n  Letter ← SUBSTRING(Word, Index, 1)\n  IF Letter = \"a\"\n    THEN\n      Count ← Count + 1\n  ENDIF\nNEXT Index"
+      },
+      {
+       "t": "A library routine is ready-made, tested code that a program can call. You need MOD, DIV, ROUND and RANDOM."
+      },
+      {
+       "t": "ROUND takes a value and the number of decimal places:",
+       "code": "OUTPUT ROUND(3.14159, 2)     // 3.14"
+      },
+      {
+       "t": "RANDOM gives a random number from 0 to 1. This gives a whole number from 0 to 10:",
+       "code": "Value ← ROUND(RANDOM() * 10, 0)"
+      }
+     ],
+     "terms": [
+      "position 1",
+      "number of characters",
+      "upper case",
+      "lower case",
+      "library routine",
+      "decimal places",
+      "random number"
+     ],
+     "watch": "The third value in SUBSTRING is how many characters to take, not where to stop.",
+     "links": [
+      [
+       "String handling and library routines",
+       "../igcse-cs/index.html#/topic/8/learn/8.1c"
+      ],
+      [
+       "Run pseudocode",
+       "../pyquest/index.html#pseudo"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/8/practice/8.1c"
+    },
+    {
+     "code": "8.1d",
+     "title": "Procedures, functions and maintainable programs",
+     "points": [
+      {
+       "t": "A procedure is a named block of code that carries out a task. A function does the same but returns a value."
+      },
+      {
+       "t": "Benefits: code is written once and called many times, each part can be tested by itself, and a change is made in one place."
+      },
+      {
+       "t": "Define a procedure with a parameter, then run it with CALL:",
+       "code": "PROCEDURE Greet(Name : STRING)\n  OUTPUT \"Hello \", Name\nENDPROCEDURE\n\nCALL Greet(\"Priya\")"
+      },
+      {
+       "t": "A function states the data type it returns and is used in an expression:",
+       "code": "FUNCTION Tax(P : REAL) RETURNS REAL\n  RETURN P * 0.2\nENDFUNCTION\n\nDue ← Tax(50)"
+      },
+      {
+       "t": "Parameters are the variables in the definition that receive the values. The values passed in the call are arguments."
+      },
+      {
+       "t": "A local variable is declared inside a subroutine and can be used only there. A global variable can be used anywhere in the program."
+      },
+      {
+       "t": "Local variables cannot be changed by accident elsewhere, so the subroutine is easier to test and reuse."
+      },
+      {
+       "t": "A maintainable program uses meaningful identifiers, comments (`//`), procedures and functions, constants and indentation."
+      }
+     ],
+     "terms": [
+      "procedure",
+      "function",
+      "returns a value",
+      "parameters",
+      "local variable",
+      "global variable",
+      "maintainable program",
+      "meaningful identifiers"
+     ],
+     "watch": "Never use CALL with a function. Use it in an expression, such as `Due ← Tax(50)`, so that its returned value is kept.",
+     "links": [
+      [
+       "Procedures and functions",
+       "../igcse-cs/index.html#/topic/8/learn/8.1d"
+      ],
+      [
+       "Pseudocode training",
+       "../igcse-cs/index.html#/exam/pseudocode"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/8/practice/8.1d"
+    },
+    {
+     "code": "8.2",
+     "title": "Arrays",
+     "points": [
+      {
+       "t": "An array stores a fixed number of values of the same data type under one identifier. Each value is an element, found by its index."
+      },
+      {
+       "t": "One array replaces many separate variables, and a loop can process every element with the loop counter as the index."
+      },
+      {
+       "t": "Declare a 1D array with its lower and upper bounds. The first index can be 0 or 1:",
+       "code": "DECLARE Team : ARRAY[1:9] OF STRING\nTeam[3] ← \"Priya\""
+      },
+      {
+       "t": "Fill a 1D array:",
+       "code": "FOR Index ← 1 TO 9\n  INPUT Team[Index]\nNEXT Index"
+      },
+      {
+       "t": "A 2D array has two indexes, here row then column. This one has 3 × 4 = 12 elements:",
+       "code": "DECLARE Marks : ARRAY[1:3, 1:4] OF INTEGER\nMarks[2, 3] ← 14"
+      },
+      {
+       "t": "Use nested loops for a 2D array. This totals each row:",
+       "code": "FOR Row ← 1 TO 3\n  Total ← 0\n  FOR Col ← 1 TO 4\n    Total ← Total + Marks[Row, Col]\n  NEXT Col\n  OUTPUT Total\nNEXT Row"
+      }
+     ],
+     "terms": [
+      "same data type",
+      "element",
+      "index",
+      "lower and upper bounds",
+      "2D array",
+      "nested loops"
+     ],
+     "watch": "Set the row total to 0 inside the outer loop but before the inner loop, or each row adds to the one before.",
+     "links": [
+      [
+       "Arrays",
+       "../igcse-cs/index.html#/topic/8/learn/8.2"
+      ],
+      [
+       "15-mark scenarios",
+       "../igcse-cs/index.html#/exam/scenario"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/8/practice/8.2"
+    },
+    {
+     "code": "8.3",
+     "title": "File handling",
+     "points": [
+      {
+       "t": "Data in variables and arrays is lost when the program ends. Data in a file is stored permanently, so it can be used again later."
+      },
+      {
+       "t": "Files can hold single items of data or lines of text. The order is always: open, read or write, close."
+      },
+      {
+       "t": "Write a line of text to a file:",
+       "code": "OPENFILE \"Score.txt\" FOR WRITE\nWRITEFILE \"Score.txt\", PlayerName\nCLOSEFILE \"Score.txt\""
+      },
+      {
+       "t": "Read a line from a file into a variable:",
+       "code": "OPENFILE \"Score.txt\" FOR READ\nREADFILE \"Score.txt\", PlayerName\nCLOSEFILE \"Score.txt\"\nOUTPUT PlayerName"
+      },
+      {
+       "t": "Opening a file FOR WRITE creates it, or replaces everything already in it. Each READFILE reads the next line."
+      },
+      {
+       "t": "Closing the file makes sure the data is saved and lets other programs use the file."
+      }
+     ],
+     "terms": [
+      "stored permanently",
+      "lines of text",
+      "creates it",
+      "replaces everything",
+      "next line",
+      "closing the file"
+     ],
+     "watch": "Do not open the file inside the loop: FOR WRITE would wipe it on every pass. Open before the loop and close after it.",
+     "links": [
+      [
+       "File handling",
+       "../igcse-cs/index.html#/topic/8/learn/8.3"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/8/practice/8.3"
+    }
+   ]
+  },
+  {
+   "id": "t9",
+   "n": "9",
+   "name": "Databases",
+   "group": "Paper 2: Algorithms, programming and logic",
+   "subs": [
+    {
+     "code": "9.1",
+     "title": "Tables, fields, records and data types",
+     "points": [
+      {
+       "t": "A database is a structured store of data that can be searched, sorted and updated. A single-table database keeps it all in one table."
+      },
+      {
+       "t": "A record is a row: all the data about one item. A field is a column: one category of data, such as Price."
+      },
+      {
+       "t": "To count records, count the rows but not the row of field names. To count fields, count the columns."
+      },
+      {
+       "t": "Text/alphanumeric: letters, digits and symbols, such as a name or a phone number. Character: a single character."
+      },
+      {
+       "t": "Boolean: one of two values, such as TRUE or FALSE. Date/time: a date, a time or both."
+      },
+      {
+       "t": "Integer: whole numbers, such as a stock level. Real: numbers with a decimal part, such as a price."
+      },
+      {
+       "t": "Validation keeps the data sensible as it is entered: a range check on Stock, a format check on an ID code, a presence check on a name."
+      }
+     ],
+     "terms": [
+      "single-table database",
+      "record",
+      "field",
+      "text/alphanumeric",
+      "boolean",
+      "date/time",
+      "integer",
+      "real"
+     ],
+     "watch": "Do not choose integer for a phone number or an ID code. Text/alphanumeric keeps the leading zeros and any letters.",
+     "links": [
+      [
+       "Single-table databases",
+       "../igcse-cs/index.html#/topic/9/learn/9.1"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/9/practice/9.1"
+    },
+    {
+     "code": "9.2",
+     "title": "Primary keys",
+     "points": [
+      {
+       "t": "A primary key is a field that uniquely identifies each record in a table."
+      },
+      {
+       "t": "Every value in the primary key field must be different, and it cannot be left empty."
+      },
+      {
+       "t": "Without a unique value the database could find, change or delete the wrong record."
+      },
+      {
+       "t": "Good primary keys are codes made for the purpose, such as StudentID, ProductCode or OrderNumber."
+      },
+      {
+       "t": "Names, dates of birth, prices and genres are unsuitable, because two records could have the same value."
+      },
+      {
+       "t": "If no field in the table is unique, add a new field, such as an ID number, to be the primary key."
+      }
+     ],
+     "terms": [
+      "primary key",
+      "uniquely identifies",
+      "different",
+      "cannot be left empty",
+      "same value"
+     ],
+     "watch": "Do not choose a field just because its values do not repeat in the sample shown. Ask whether they could ever repeat.",
+     "links": [
+      [
+       "Primary keys",
+       "../igcse-cs/index.html#/topic/9/learn/9.2"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/9/practice/9.2"
+    },
+    {
+     "code": "9.3",
+     "title": "SQL: SELECT, FROM, WHERE and ORDER BY",
+     "points": [
+      {
+       "t": "Structured query language (SQL) is used to write scripts that search a database."
+      },
+      {
+       "t": "SELECT lists the fields to display, separated by commas. FROM names the table. `SELECT *` displays every field."
+      },
+      {
+       "t": "WHERE gives the condition a record must meet. ORDER BY sorts the results: ASC is ascending, DESC is descending."
+      },
+      {
+       "t": "Title and price of racing games, most expensive first:",
+       "code": "SELECT Title, Price\nFROM GAMES\nWHERE Genre = 'Racing'\nORDER BY Price DESC;"
+      },
+      {
+       "t": "Put quotation marks round text values, such as `'Racing'`, but not round numbers, field names or the table name."
+      },
+      {
+       "t": "Conditions use `=`, `<>`, `<`, `<=`, `>` and `>=`. For a Boolean field, write `Multiplayer = TRUE`."
+      },
+      {
+       "t": "To work out an output: find the table, keep the records that meet WHERE, sort them, then write only the SELECT fields, in the order listed."
+      }
+     ],
+     "terms": [
+      "structured query language",
+      "fields to display",
+      "condition",
+      "ascending",
+      "descending",
+      "quotation marks"
+     ],
+     "watch": "The order never changes: SELECT, FROM, WHERE, ORDER BY. Copy field and table names exactly as the question spells them.",
+     "links": [
+      [
+       "SQL queries",
+       "../igcse-cs/index.html#/topic/9/learn/9.3"
+      ],
+      [
+       "SQL practice",
+       "../igcse-cs/index.html#/exam/sql"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/9/practice/9.3"
+    },
+    {
+     "code": "9.4",
+     "title": "SQL: AND, OR, SUM and COUNT",
+     "points": [
+      {
+       "t": "AND displays a record only if both conditions are true. OR displays it if at least one condition is true."
+      },
+      {
+       "t": "Games priced from 20 to 30:",
+       "code": "SELECT Title\nFROM GAMES\nWHERE Price >= 20 AND Price <= 30;"
+      },
+      {
+       "t": "Write both conditions in full: `Genre = 'Racing' OR Genre = 'Sports'`, not `Genre = 'Racing' OR 'Sports'`."
+      },
+      {
+       "t": "AND is worked out before OR, so put brackets round the OR part when you use both."
+      },
+      {
+       "t": "SUM adds up the values in a number field:",
+       "code": "SELECT SUM(Stock)\nFROM GAMES\nWHERE Genre = 'Adventure';"
+      },
+      {
+       "t": "COUNT counts the records that meet the condition:",
+       "code": "SELECT COUNT(Title)\nFROM GAMES\nWHERE Genre = 'Adventure';"
+      }
+     ],
+     "terms": [
+      "both conditions",
+      "at least one condition",
+      "brackets",
+      "adds up",
+      "counts the records"
+     ],
+     "watch": "“How many games?” needs COUNT. “How many copies in total?” needs SUM of the Stock field.",
+     "links": [
+      [
+       "SQL: AND, OR, SUM and COUNT",
+       "../igcse-cs/index.html#/topic/9/learn/9.4"
+      ],
+      [
+       "SQL practice",
+       "../igcse-cs/index.html#/exam/sql"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/9/practice/9.4"
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "n": "10",
+   "name": "Boolean logic",
+   "group": "Paper 2: Algorithms, programming and logic",
+   "subs": [
+    {
+     "code": "10.1",
+     "title": "NOT, AND and OR gates",
+     "points": [
+      {
+       "t": "A logic gate takes binary inputs (1 is true, 0 is false) and gives one binary output. NOT has one input; the other gates have two."
+      },
+      {
+       "t": "NOT: the output is the opposite of the input. Symbol: a triangle with a small circle at its tip."
+      },
+      {
+       "t": "AND: the output is 1 only when both inputs are 1. Symbol: a D shape with a straight back."
+      },
+      {
+       "t": "OR: the output is 1 when at least one input is 1. Symbol: a curved back and a pointed front."
+      },
+      {
+       "t": "Truth tables:",
+       "code": "A B | AND OR\n0 0 |  0   0\n0 1 |  0   1\n1 0 |  0   1\n1 1 |  1   1"
+      },
+      {
+       "t": "A truth table shows the output for every combination of inputs. It has 2 rows for one input, 4 for two and 8 for three."
+      }
+     ],
+     "terms": [
+      "logic gate",
+      "opposite",
+      "both inputs are 1",
+      "at least one input is 1",
+      "truth table",
+      "every combination"
+     ],
+     "watch": "OR gives 1 when both inputs are 1. The gate that gives 0 there is XOR.",
+     "links": [
+      [
+       "NOT, AND and OR gates",
+       "../igcse-cs/index.html#/topic/10/learn/10.1"
+      ],
+      [
+       "Logic gates",
+       "../igcse-cs/index.html#/tools/gates"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/10/practice/10.1"
+    },
+    {
+     "code": "10.2",
+     "title": "NAND, NOR and XOR gates",
+     "points": [
+      {
+       "t": "NAND is AND followed by NOT: the output is 0 only when both inputs are 1. Symbol: AND with a small circle on the output."
+      },
+      {
+       "t": "NOR is OR followed by NOT: the output is 1 only when both inputs are 0. Symbol: OR with a small circle on the output."
+      },
+      {
+       "t": "XOR (exclusive OR): the output is 1 when the two inputs are different. Symbol: OR with a second curved line at the back."
+      },
+      {
+       "t": "Truth tables:",
+       "code": "A B | NAND NOR XOR\n0 0 |   1   1   0\n0 1 |   1   0   1\n1 0 |   1   0   1\n1 1 |   0   0   0"
+      },
+      {
+       "t": "If you forget NAND or NOR, write the AND or OR column first, then change every 0 to 1 and every 1 to 0."
+      },
+      {
+       "t": "The small circle on a symbol means the output is inverted."
+      }
+     ],
+     "terms": [
+      "AND followed by NOT",
+      "OR followed by NOT",
+      "exclusive OR",
+      "different",
+      "inverted"
+     ],
+     "watch": "Draw the small circle clearly on NAND and NOR. Without it, the symbol is an AND gate or an OR gate.",
+     "links": [
+      [
+       "NAND, NOR and XOR gates",
+       "../igcse-cs/index.html#/topic/10/learn/10.2"
+      ],
+      [
+       "Logic gates",
+       "../igcse-cs/index.html#/tools/gates"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/10/practice/10.2"
+    },
+    {
+     "code": "10.3",
+     "title": "Logic expressions and circuits",
+     "points": [
+      {
+       "f": "X = (A AND B) OR (NOT C)",
+       "t": "A logic expression uses gate names, with brackets to show which part is worked out first."
+      },
+      {
+       "t": "Each gate name in the expression is one gate in the circuit, so this one needs three gates: AND, NOT and OR."
+      },
+      {
+       "t": "Expression to circuit: draw the inputs on the left, draw the gates inside the brackets, then join their outputs to the last gate, which gives X."
+      },
+      {
+       "t": "Circuit to expression: label the output of each gate (P, Q, R), write an expression for each, then put them into the last gate."
+      },
+      {
+       "t": "Every gate has two inputs, except NOT, which has one. A circuit has up to three inputs and one output."
+      },
+      {
+       "t": "Where one input goes to two gates, split the line and mark the join with a dot."
+      },
+      {
+       "t": "`NOT (A AND B)` is a NAND gate. `(NOT A) AND B` is a different circuit, with NOT on input A only."
+      }
+     ],
+     "terms": [
+      "logic expression",
+      "brackets",
+      "one gate in the circuit",
+      "two inputs",
+      "three inputs and one output"
+     ],
+     "watch": "Draw exactly the circuit that is asked for. Do not simplify it, and never draw an AND or OR gate with three inputs.",
+     "links": [
+      [
+       "Logic expressions and circuits",
+       "../igcse-cs/index.html#/topic/10/learn/10.3"
+      ],
+      [
+       "Truth table maker",
+       "../igcse-cs/index.html#/tools/logic"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/10/practice/10.3"
+    },
+    {
+     "code": "10.4",
+     "title": "Truth tables from circuits",
+     "points": [
+      {
+       "t": "For three inputs, list all 8 combinations in binary order, from 000 to 111, so that no row is missed or repeated."
+      },
+      {
+       "t": "Column A is four 0s then four 1s. Column B is 0, 0, 1, 1 repeated. Column C is 0, 1 repeated."
+      },
+      {
+       "t": "Add a working column for the output of each gate, and fill in one column at a time."
+      },
+      {
+       "t": "X = (A XOR B) OR (B NOR C), with P = A XOR B and Q = B NOR C:",
+       "code": "A B C | P Q | X\n0 0 0 | 0 1 | 1\n0 0 1 | 0 0 | 0\n0 1 0 | 1 0 | 1\n0 1 1 | 1 0 | 1\n1 0 0 | 1 1 | 1\n1 0 1 | 1 0 | 1\n1 1 0 | 0 0 | 0\n1 1 1 | 0 0 | 0"
+      },
+      {
+       "t": "Work out X from the columns that feed the last gate, here P and Q. A last gate can also take an input such as C directly."
+      }
+     ],
+     "terms": [
+      "binary order",
+      "8 combinations",
+      "working column",
+      "one column at a time"
+     ],
+     "watch": "`NOT B AND C` is not the same as `NOT (B AND C)`. Work out the brackets first, then apply NOT.",
+     "links": [
+      [
+       "Truth tables",
+       "../igcse-cs/index.html#/topic/10/learn/10.4"
+      ],
+      [
+       "Truth table maker",
+       "../igcse-cs/index.html#/tools/logic"
+      ],
+      [
+       "Truth table practice",
+       "../igcse-cs/index.html#/exam/truth-tables"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/10/practice/10.4"
+    },
+    {
+     "code": "10.5",
+     "title": "Logic from a problem statement",
+     "points": [
+      {
+       "t": "First note what 1 and 0 mean for each input, and when the output must be 1."
+      },
+      {
+       "t": "“And”, “both”: AND. “Or”, “at least one”: OR."
+      },
+      {
+       "t": "“Is off”, “is not”, or an input that must be 0: NOT."
+      },
+      {
+       "t": "“Either, but not both”, “different”: XOR. “Neither … nor”: NOR. “Not both”: NAND."
+      },
+      {
+       "t": "Use brackets to group the parts of the rule that belong together."
+      },
+      {
+       "t": "Example: the alarm X sounds if the system is on (S = 1) and the door is open (D = 1) or a window is open (W = 1)."
+      },
+      {
+       "f": "X = S AND (D OR W)",
+       "t": "Check it with a row: when S = 0, X must be 0 whatever D and W are."
+      }
+     ],
+     "terms": [
+      "at least one",
+      "but not both",
+      "neither … nor",
+      "not both",
+      "brackets"
+     ],
+     "watch": "If “the guard is closed” is G = 0, write `NOT G` in the expression, not `G`.",
+     "links": [
+      [
+       "Logic from problem statements",
+       "../igcse-cs/index.html#/topic/10/learn/10.5"
+      ],
+      [
+       "Truth table maker",
+       "../igcse-cs/index.html#/tools/logic"
+      ]
+     ],
+     "practise": "../igcse-cs/index.html#/topic/10/practice/10.5"
+    }
+   ]
+  }
+ ]
+}

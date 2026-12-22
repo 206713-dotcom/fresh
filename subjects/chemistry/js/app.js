@@ -291,7 +291,7 @@
   function vStage(S) {
     const d = stageDone(S);
     view.innerHTML = `<div class="page" style="${hue(S)}">${crumbs([['#chemistry', 'Chemistry'], ['', S.label]])}
-      <div class="stage-head"><header class="page-head" style="margin:0"><p class="kicker">${S.years}</p><h1>${S.label} Chemistry</h1><p>${esc(S.sub)}. ${esc(S.source)}</p></header>
+      <div class="stage-head"><header class="page-head" style="margin:0"><p class="kicker">${S.years}</p><h1>${S.label} Chemistry</h1><p>${esc(S.sub)}. ${esc(S.source)}</p>${S.id === 'igcse' ? `<div class="hm-row"><a class="chip" href="../key-notes/#chemistry">Key notes ${ARROW}</a></div>` : ''}</header>
         <div class="stage-meta"><span>${d} of ${S.all.length} lectures done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span>${plural(S.topics.length, 'topic')} · ${S.all.reduce((a, l) => a + l.ns, 0)} concepts · ${S.all.reduce((a, l) => a + l.q, 0)} questions</span></div></div>
       ${S.topics.map(T => `<section class="topic panel"><div class="topic-no"><b>${T.n}</b>${icon(T.domain)}</div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lecture')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}
     </div>`;

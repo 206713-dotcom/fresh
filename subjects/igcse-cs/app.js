@@ -163,6 +163,7 @@ function shell(body) {
       <nav class="cs-tools" aria-label="Computer Science">
         ${link(href('revise'), 'Flashcards', route.page === 'revise', due ? `<span class="tb-badge">${due}</span>` : '')}
         ${link(href('terms'), 'Key terms', route.page === 'terms')}
+        ${link('../key-notes/#computer-science', 'Key notes', false)}
         ${link(href('tools'), 'Simulations', route.page === 'tools')}
         ${link(href('test'), 'Tests', route.page === 'test')}
         ${link(href('guided'), 'Guided practice', route.page === 'guided')}
@@ -313,7 +314,7 @@ function home() {
   </section>
 
   <footer class="lp-foot">
-    <a href="#topics">All topics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="${href('tools')}">Simulations</a><a href="${href('test')}">Tests</a><a href="${href('exam')}">Exam desk</a><a href="${href('activities')}">Class activities</a>
+    <a href="#topics">All topics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="../key-notes/#computer-science">Key notes</a><a href="${href('tools')}">Simulations</a><a href="${href('test')}">Tests</a><a href="${href('exam')}">Exam desk</a><a href="${href('activities')}">Class activities</a>
     <a href="${SYLLABUS}" target="_blank" rel="noopener noreferrer">Official syllabus ↗</a><a href="../pyquest/">Learn Python</a><a href="../../#subjects">All Fresh subjects</a>
   </footer>
   </div>`;
@@ -351,7 +352,7 @@ function topicPage() {
     <p class="kicker">Paper ${t.paper} · Topic ${esc(t.id)}</p>
     <div class="topic-title"><div><h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p></div>
       <div class="ring small" style="--p:${s.mastery}"><div><strong>${s.mastery}%</strong></div></div></div>
-    <p class="cs-head-links"><a href="${href('activities', t.id, 'match')}">Class activities</a></p>
+    <p class="cs-head-links"><a href="../key-notes/#computer-science/t${esc(t.id)}">Key notes</a> <a href="${href('activities', t.id, 'match')}">Class activities</a></p>
   </header>
   <div class="ide t-${esc(t.id)}">
     ${explorer(t)}

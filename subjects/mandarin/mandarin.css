@@ -290,6 +290,7 @@ html.intro #intro { background: #f8f0e2 radial-gradient(90vmax 70vmax at 50% 40%
 
 /* six tools in the bar (with Mock papers): icons only below 1440px so the bar fits */
 @media (max-width: 1440px) { .bar .tool span { display: none; } }
+@media (min-width: 981px) and (max-width: 1140px) { #bar { gap: 6px; } .bar .tool { padding: 0 6px; } }
 /* Speaking practice (js/mock.js) */
 .mk-cardx { padding: 14px 16px; border-radius: 14px; background: #fffaf4; border: 1px dashed var(--line-2); margin: 0 0 14px; font-size: 15.5px; } .mk-cardx b { display: block; font: 600 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; } .mk-cardx ul { margin: 0 0 6px; padding-left: 20px; font: 400 17px/1.6 var(--zh); } .mk-cardx p { margin: 4px 0 0; color: var(--ink-2); }
 .mk-ask { display: grid; gap: 6px; justify-items: start; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); margin: 0 0 14px; } .mk-ask details { width: 100%; font-size: 14.5px; color: var(--ink-3); } .mk-ask details summary { cursor: pointer; }
