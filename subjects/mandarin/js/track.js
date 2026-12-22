@@ -60,7 +60,7 @@
       d = document.createElement('dialog'); d.id = 'trkAsk'; d.className = 'trk'; d.setAttribute('aria-labelledby', 'trkTitle');
       d.innerHTML = `<form method="dialog" class="trk-in">
         <p class="kicker">Xinyu · 新语</p><h2 id="trkTitle">What are you learning?</h2><p class="trk-sub">So Xinyu shows you the right course and the right lessons first. You can change it any time.</p>
-        <fieldset><legend>Which Chinese?</legend><div class="trk-langs">${Object.entries(TRACKS).map(([k, T]) => `<button type="button" class="trk-opt" data-lang="${k}" aria-pressed="${lang === k}"><b>${T.name} <span lang="zh-CN">${T.zh}</span></b><small>IGCSE ${T.code}</small><span>${esc(T.who)}</span></button>`).join('')}</div></fieldset>
+        <fieldset><legend>Which Chinese?</legend><div class="trk-langs">${Object.entries(TRACKS).map(([k, T]) => `<button type="button" class="trk-opt" data-lang="${k}" data-zh="${T.zh}" aria-pressed="${lang === k}"><b>${T.name} <span lang="zh-CN">${T.zh}</span></b><small>IGCSE ${T.code}</small><span>${esc(T.who)}</span></button>`).join('')}</div></fieldset>
         <fieldset><legend>Which year are you in?</legend><div class="trk-years">${Object.entries(YEARS).map(([k, n]) => `<button type="button" class="trk-yr" data-year="${k}" aria-pressed="${+k === year}">${n}</button>`).join('')}</div></fieldset>
         <div class="trk-go"><button type="submit" class="btn" value="ok" disabled>Show my course</button><button type="submit" class="trk-skip" value="skip">Not now, show everything</button></div>
         <p class="trk-hint">Not sure if you are second or foreign language? Pick the one your class is entered for, or take the <a href="#level">level test</a>.</p></form>`;

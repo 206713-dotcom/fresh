@@ -554,8 +554,7 @@
   async function view(L) {
     const x = X(), el = document.getElementById('view');
     document.title = `Video: ${L.title} · Xinyu Mandarin`;
-    el.innerHTML = `<div class="page vl-page" style="--hue:var(--${L.stage.id})">${x.crumbs([['#mandarin', 'Mandarin'], ['#videos', 'Videos'], ['', `${L.stage.label} ${L.code}`]])}
-      <header class="page-head vl-head"><p class="kicker">${esc(L.stage.label)} ${esc(L.code)} · video lesson</p><h1>${esc(L.title)}</h1><p class="vl-meta" id="vlMeta">Loading…</p></header>
+    el.innerHTML = `${x.band({ S: L.stage, cls: 'is-lesson is-video', crumbs: [['#mandarin', 'Mandarin'], ['#videos', 'Videos'], ['', `${L.stage.label} ${L.code}`]], kicker: `${esc(L.stage.label)} ${esc(L.code)} · video lesson`, h1: esc(L.title), art: XYArt.topic(L.topic), more: '<p class="vl-meta" id="vlMeta">Loading…</p>' })}<div class="page vl-page" style="--hue:var(--${L.stage.id})">
       <div class="vl-wrap"><div class="vl-main"><div id="vlMain"></div><div class="vl-snd" id="vlSnd"></div></div><aside class="vl-side panel"><h4>Chapters</h4><ol id="vlCh"></ol><p class="vl-meta" style="margin-top:12px"><a href="#${L.id}">Open the notes for this lesson →</a></p></aside></div>
       <details class="vl-script panel"><summary>Read the whole script</summary><div id="vlScript"></div></details></div>`;
     let rec; try { rec = (await x.lectData(L))[L.id]; } catch (e) { rec = null; }
@@ -574,9 +573,8 @@
   async function hub() {
     const x = X(), el = document.getElementById('view');
     document.title = 'Video lessons · Xinyu Mandarin';
-    el.innerHTML = `<div class="page">${x.crumbs([['#mandarin', 'Mandarin'], ['', 'Videos']])}
-      <header class="page-head"><h1>Video lessons <span class="zh-h" lang="zh-CN">视频</span></h1><p>One for every lesson, made from its notes: the ideas, every new word and example said out loud, then a turn for you to speak and a quick check. Captions sit under the picture.</p></header>
-      ${x.mine().concat(x.others()).map((S, k, A) => `${k === x.mine().length && k ? '<h2 class="vl-more">Other courses</h2>' : ''}<section class="vl-stage" style="--hue:var(--${S.id})"><h2>${esc(S.label)}</h2><div class="vl-grid">${S.all.map(L => `<a class="vl-card panel" href="#video/${L.id}"><span class="vl-play" aria-hidden="true">▶</span><span><small>${esc(S.label)} ${esc(L.code)}</small><b>${esc(L.title)}</b><i data-vlmin="${L.id}"></i></span></a>`).join('')}</div></section>`).join('')}</div>`;
+    el.innerHTML = `${x.band({ crumbs: [['#mandarin', 'Mandarin'], ['', 'Videos']], h1: 'Video lessons <span class="zh-s" lang="zh-CN">视频</span>', p: 'One for every lesson, made from its notes: the ideas, every new word and example said out loud, then a turn for you to speak and a quick check. Captions sit under the picture.', art: XYArt.tool('videos') })}<div class="page">
+      ${x.mine().concat(x.others()).map((S, k, A) => `${k === x.mine().length && k ? '<h2 class="vl-more">Other courses</h2>' : ''}<section class="vl-stage" style="--hue:var(--${S.id})"><h2><span class="pic">${XYArt.stage(S)}</span>${esc(S.label)} <span class="zh-s" lang="zh-CN">${S.zh}</span></h2><div class="vl-grid">${S.all.map(L => `<a class="vl-card panel" href="#video/${L.id}"><span class="vl-play" aria-hidden="true">▶</span><span><small>${esc(S.label)} ${esc(L.code)}</small><b>${esc(L.title)}</b><i data-vlmin="${L.id}"></i></span></a>`).join('')}</div></section>`).join('')}</div>`;
     for (const S of x.mine().concat(x.others())) {
       let G; try { G = await x.stageData(S); } catch (e) { continue; }
       if (location.hash !== '#videos') return;
