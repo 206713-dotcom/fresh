@@ -39,8 +39,8 @@
       const room = W - left - (big ? Math.max(W * 0.045, 80) : 36), bh = (bottom - top) / 1.14, bw = Math.min(room / 1.32, bh * (big ? 1.7 : 2.1));
       own = getComputedStyle(canvas).position !== 'absolute';   // theme.css gives the chart its own row on smaller screens
       wide = !own && W >= 980 && bw >= 300 && bh >= 240;
-      const ow = Math.min(W * 0.74, (H - 84) * 1.5);
-      box = wide ? { x: left + (room - bw * 1.32) / 2 + bw * 0.17, y: top, w: bw, h: Math.min(bh, bw * 0.95) } : own ? { x: (W - ow) / 2, y: 34, w: ow, h: H - 84 } : { x: W * 0.1, y: H * 0.08, w: W * 0.8, h: H * 0.42 }; }
+      const oh = (H - 16) / 1.26, ow = Math.min(W * 0.74, oh * 1.7);   // the paper card reaches 0.12 above and 0.14 below the axes
+      box = wide ? { x: left + (room - bw * 1.32) / 2 + bw * 0.17, y: top, w: bw, h: Math.min(bh, bw * 0.95) } : own ? { x: (W - ow) / 2, y: 8 + oh * 0.12, w: ow, h: oh } : { x: W * 0.1, y: H * 0.08, w: W * 0.8, h: H * 0.42 }; }
     const X = u => box.x + u * box.w, Y = v => box.y + (1 - v) * box.h;
     // straight-line curves in unit space: demand P = a - Q, supply P = b + Q
     const dA = () => 0.92 + S.dShift * 0.24;
