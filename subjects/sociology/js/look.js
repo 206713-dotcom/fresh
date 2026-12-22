@@ -54,6 +54,9 @@
     if (kind === 'hub' || kind === 'about') box.before(band('band-street', null, [trail, head], ''));
     else box.before(band('band-tool', key, [trail, head], rooms(kind === 'mock' ? PAGE.mocks : PAGE[kind])));
   }
+  /* on a small screen the tools scroll sideways: the one that is open stays in sight */
+  const tools = document.querySelector('.bar-tools');
+  addEventListener('hashchange', () => setTimeout(() => { const on = tools && tools.querySelector('.is-on'); if (on && tools.scrollWidth > tools.clientWidth) tools.scrollLeft = on.offsetLeft - tools.offsetLeft - (tools.clientWidth - on.offsetWidth) / 2; }));
   if (window.MutationObserver) new MutationObserver(dress).observe(view, { childList: true });
 
   /* the notes in sections, one for each concept, so a wide window can set each one in two columns under its heading */

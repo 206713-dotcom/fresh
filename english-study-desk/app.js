@@ -368,13 +368,17 @@ async function wireQuiz(category,questions = quizzes[category]) {
       }
       const response = $("#feedback-"+i);
       response.dataset.result = right ? "correct" : "incorrect";
-      response.textContent = (right ? "Correct. " : "Incorrect. Correct answer: "+options[correct]+" — ") + explanation;
+      response.textContent = (right ? "Correct. " : "Incorrect. Correct answer: "+options[correct]+" ") + explanation;
+      response.parentNode.querySelectorAll(".choice").forEach((label,j)=>{ if (j === correct) label.dataset.result = "right"; else if (answer !== null && j === Number(answer)) label.dataset.result = "wrong"; else delete label.dataset.result; });
     });
     saved.scores[category] = Math.max(saved.scores[category] || 0,score);
     count("quizSubmissions");
     $("#quiz-result").textContent = "You scored "+score+" out of "+questions.length+". "+(storageFailed?"Score saved for this session.":"Your best score is saved.");
   };
+  // a new answer to a marked question takes its marks away until it is checked again
+  form.onchange = event => event.target.closest("fieldset")?.querySelectorAll(".choice").forEach(label => delete label.dataset.result);
   form.onreset = () => {
+    form.querySelectorAll(".choice").forEach(label => delete label.dataset.result);
     form.querySelectorAll(".feedback").forEach(el=>{
       el.textContent="";
       delete el.dataset.result;

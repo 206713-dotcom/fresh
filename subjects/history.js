@@ -1,4 +1,4 @@
-import { mountHistoryLanding } from './history-landing.js?v=look-1';
+import { mountHistoryLanding } from './history-landing.js?v=look-2';
 import { exhibit, exhibits, framed, hang, mountExhibits } from './history-exhibits.js?v=1';
 import { gallerySources, glossary, interpretations, misconceptionQuestions, turningPoints } from './history-gallery-content.js?v=archive';
 import { documentSets } from './history-mock-sources.js?v=2027';

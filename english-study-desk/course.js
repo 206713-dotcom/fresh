@@ -127,7 +127,7 @@ const LitCourse = (() => {
     const names = [], body = [];
     // a chapter lesson: stills from the chapter's illustrated film, after what happens, and its film
     const scenesSec = () => { const n = l.k, sc = typeof LitFigs === "object" ? LitFigs.scenes(n) : ""; if (sc) sec("Scenes from the chapter", `<p>Stills from the chapter's illustrated film. <a href="#video/hullabaloo/${n}">Watch Chapter ${n}'s film →</a></p>${sc}`); };
-    const sec = (name, html, extra = "") => { names.push(name); body.push(`<section class="lc-sec"${extra}><h2 data-secno="${names.length}"><span>${names.length}</span>${esc(name)}</h2>${html}</section>`); };
+    const sec = (name, html, extra = "") => { names.push(name); body.push(`<section class="lc-sec"${extra}><h2 data-secno="${names.length}"><span>${names.length}</span>${esc(name).replace(/^\d+\.\s+/, '<i class="lc-own">$&</i>')}</h2>${html}</section>`); };
     (d.sections || []).forEach((x, i) => { if (l.topic === "hbc" && i === 2) scenesSec(); sec(x.h, x.lines ? `<div class="lc-reader"></div><p class="lc-more"><a href="#poem/${d.key}">Open the full poem page, with its quiz →</a></p>` : x.links ? linksHtml(x.links) : x.b.map(block).join("")); });
     const vids = videosHtml(l);
     if (vids) sec(t.text === "hullabaloo" ? "Chapter videos" : "Scene videos", `<p>Each chapter is told with illustrated scenes and narration, then the key points, a quotation and questions to pause on.</p>${vids}`);
@@ -147,13 +147,13 @@ const LitCourse = (() => {
       <div class="lc-lecture">${rail(l, t)}
       <article class="lc-sheet">
         <div class="lc-first"><span>First look</span><p>${inl(d.first)}</p></div>
-        <div class="lc-chips">${names.map((n, i) => `<a href="#l/${l.id}" data-sec="${i + 1}">${i + 1}. ${esc(n)}</a>`).join("")}</div>
+        <div class="lc-chips">${names.map((n, i) => `<a href="#l/${l.id}" data-sec="${i + 1}">${i + 1}. ${esc(n.replace(/^\d+\.\s+/, ""))}</a>`).join("")}</div>
         <div class="lc-film" id="lcFilm"></div>
         ${body.join("")}
         <div class="lc-done"><button type="button" class="lc-btn${s.done[l.id] ? " ghost" : ""}" data-done>${s.done[l.id] ? "Done ✓ (tap to undo)" : "Mark this lesson done"}</button><a class="lc-btn ghost" href="#mistakes">Mistakes to fix</a></div>
         <nav class="lc-nav" aria-label="More lessons">${prev ? `<a href="#l/${prev[0]}"><small>← Previous</small><b>${t.n}.${k} ${esc(prev[1])}</b></a>` : `<a href="#t/${t.id}"><small>Back to</small><b>Topic ${t.n} overview</b></a>`}${next ? `<a href="#l/${next[0]}"><small>Next →</small><b>${t.n}.${k + 2} ${esc(next[1])}</b></a>` : nextT ? `<a href="#t/${nextT}"><small>Next topic →</small><b>${T[nextT].n} ${esc(T[nextT].name)}</b></a>` : `<a href="#course"><small>Finished</small><b>All topics</b></a>`}</nav>
       </article>
-      <aside class="lc-rail lc-toc" aria-label="In this lesson"><div class="lc-railbox"><h4>In this lesson</h4>${names.map((n, i) => `<a href="#l/${l.id}" data-sec="${i + 1}">${i + 1}. ${esc(n)}</a>`).join("")}</div></aside></div>`;
+      <aside class="lc-rail lc-toc" aria-label="In this lesson"><div class="lc-railbox"><h4>In this lesson</h4>${names.map((n, i) => `<a href="#l/${l.id}" data-sec="${i + 1}">${i + 1}. ${esc(n.replace(/^\d+\.\s+/, ""))}</a>`).join("")}</div></aside></div>`;
   }
 
   function textAccessHtml(l, t) {

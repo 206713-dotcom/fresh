@@ -77,13 +77,14 @@ function mountExplore(home) {
     `<section class="xp-col" style="--c:${colour}"><h4 style="--i:${order++}">${title}</h4>${items.map(([label, copy, href, icon]) =>
       `<a class="xp-it" style="--i:${order++}" href="${href}"><span class="xp-ic"><svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#gallery-icon-${icon}"></use></svg></span><span class="xp-tx"><b>${label}</b><small>${copy}</small></span>${arrow}</a>`).join('')}</section>`
   ).join('');
+  let hovered = 0;   // when resting the pointer on the button opened the panel: the click that follows must not close it again
   const setOpen = (open, restoreFocus = false) => {
     menu.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     panel.inert = !open;
     if (restoreFocus) toggle.focus();
   };
-  toggle.addEventListener('click', () => setOpen(panel.inert));
+  toggle.addEventListener('click', () => setOpen(panel.inert || Date.now() - hovered < 700));
   menu.querySelector('.xp-x').addEventListener('click', () => setOpen(false, true));
   panel.addEventListener('click', (event) => {
     if (event.target.closest('a')) setOpen(false);
@@ -92,7 +93,7 @@ function mountExplore(home) {
     if (event.key === 'Escape' && !panel.inert) setOpen(false, true);
   });
   const hover = matchMedia('(hover: hover) and (pointer: fine)');
-  menu.addEventListener('pointerenter', () => { if (hover.matches) setOpen(true); });
+  menu.addEventListener('pointerenter', () => { if (hover.matches && panel.inert) { hovered = Date.now(); setOpen(true); } });
   menu.addEventListener('pointerleave', () => {
     if (hover.matches && !panel.contains(document.activeElement)) setOpen(false);
   });
@@ -297,4 +298,17 @@ export function mountHistoryLanding({ recallQuestions, recallCount, writtenCount
   const showRecallCount = () => { id('history-recall-count').textContent = recallCount().toLocaleString('en-GB'); };
   if ('requestIdleCallback' in window) window.requestIdleCallback(showRecallCount, { timeout: 1000 });
   else window.setTimeout(showRecallCount, 0);
+}
+
+/* the photograph comes from Wikimedia: where that is blocked, the drawn exhibit hangs in its frame with its own label */
+const photo = document.querySelector('.gallery-archive-frame img');
+if (photo) {
+  const redraw = () => {
+    photo.parentElement.innerHTML = exhibit('versailles');
+    const caption = document.querySelector('.gallery-pedestal .gallery-caption');
+    caption.querySelector('strong').textContent = 'The Treaty of Versailles';
+    caption.querySelector('small').textContent = '28 June 1919';
+    const more = caption.querySelector('a'); more.textContent = 'Open the lesson'; more.href = '#history-topic-versailles';
+  };
+  if (photo.complete && !photo.naturalWidth) redraw(); else photo.addEventListener('error', redraw, { once: true });
 }
