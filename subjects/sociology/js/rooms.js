@@ -199,6 +199,7 @@
   /* the second room of the same kind, for a stage that studies one institution twice */
   const TWICE = { 'as-4': 'family2', 'alevel-2': 'education2', 'alevel-4': 'globe2', 'alevel-6': 'media2', 'alevel-8': 'religion2' };
   const key = T => TWICE[`${T.stage.id}-${T.n}`] || OF[T.domain] || 'theory';
+  R.identity.at = [[206, 74], [262, 76], [150, 66], [236, 80]];   // two of its people are one person and a mirror, so its close looks are set by hand
   const cache = {};
   const inner = k => cache[k] || (cache[k] = R[k].draw());
   /* the colours a page takes from its room */

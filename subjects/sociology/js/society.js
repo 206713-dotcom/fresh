@@ -43,7 +43,7 @@
     function size() {
       dpr = Math.min(window.devicePixelRatio || 1, 2); W = canvas.clientWidth || window.innerWidth; H = canvas.clientHeight || window.innerHeight;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      wide = W >= 980;
+      wide = W >= 880;
       box = wide ? { x: W * 0.50, y: H * 0.13, w: W * 0.46, h: H * 0.70 } : { x: W * 0.04, y: H * 0.08, w: W * 0.92, h: H * 0.82 };
       apply(idea, true);
     }
