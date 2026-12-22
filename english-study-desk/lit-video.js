@@ -522,7 +522,7 @@ const LitVideo = (() => {
   function topicCard(id, i, state, next) {
     const guide = setTextGuides[id], entry = guide.entries[i], key = entry[0], v = get(id, i);
     const seen = state.seen[key] || 0, done = state.done[key], score = state.scores[key], total = setTextPath[id]?.units?.[key]?.check?.length;
-    const status = done ? "✓ Done" : seen > 0.02 ? "Watched " + Math.round(seen * 100) + "%" : i === next ? "▶ Up next" : "🎬 Ready";
+    const status = done ? "✓ Done" : seen > 0.02 ? "Watched " + Math.round(seen * 100) + "%" : i === next ? "▶ Up next" : "Ready";
     return `<a class="panel ps-topic vl-topic${done ? " is-done" : ""}${i === next ? " is-next" : ""}" href="#video/${id}/${i + 1}">
       <span class="ps-n">${esc(setTextLabel(guide, entry))} · ${mmss(v.dur)}</span><b>${esc(entry[1])}</b>
       <small>${status}${score !== undefined && total ? " · " + score + "/" + total : ""}</small>
@@ -532,9 +532,9 @@ const LitVideo = (() => {
   function pathView(id) {
     const guide = setTextGuides[id], state = setTextPathStore.read(id);
     const next = guide.entries.findIndex(entry => !state.done[entry[0]]);
-    return partsOf(id).map(([name, from, to, about]) => {
+    return partsOf(id).map(([name, from, to, about], i) => {
       const slice = guide.entries.slice(from, to + 1), done = slice.filter(entry => state.done[entry[0]]).length;
-      return `<section class="ps-stage vl-part"><header><h3>${esc(name)}</h3><span>${done}/${slice.length} done</span></header>${about ? `<p>${esc(about)}</p>` : ""}
+      return `<section class="ps-stage vl-part"><header>${LitLook.book((id === "hullabaloo" ? "hb-" : "md-") + (i + 1))}<h3>${esc(name)}</h3><span>${done}/${slice.length} done</span></header>${about ? `<p>${esc(about)}</p>` : ""}
         <div class="ps-topics">${slice.map((_, k) => topicCard(id, from + k, state, next)).join("")}</div></section>`;
     }).join("");
   }
@@ -555,7 +555,7 @@ const LitVideo = (() => {
   function hub(first) {
     return `<header class="page-head vl-head"><p class="kicker">Watch · one video for every chapter and scene</p>
       <p>Work through the novel and the play in order. Each Hullabaloo chapter has a teacher talking you through it on the board (the illustrated story version is one tap away); the play's videos tell the story with illustrated scenes. All of them give you the key points, a quotation to learn, questions to pause and think about, and an exam tip. Mark each one done as you go.</p></header>
-      ${TEXTS.filter(id => setTextGuides[id]).sort((a, b) => (b === first) - (a === first)).map(id => `<section class="vl-text"><h2><small>${bookName(id)}</small>${esc(setTextGuides[id].title)}</h2><p class="vl-text-more"><a href="#texts/${id}">Characters, themes and essays →</a></p>${heroView(id)}${pathView(id)}</section>`).join("")}`;
+      ${TEXTS.filter(id => setTextGuides[id]).sort((a, b) => (b === first) - (a === first)).map(id => `<section class="vl-text" data-pick="${id === "hullabaloo" ? "novel" : "play"}"><h2><small>${bookName(id)}</small>${esc(setTextGuides[id].title)}</h2><p class="vl-text-more"><a href="#texts/${id}">Characters, themes and essays →</a></p>${heroView(id)}${pathView(id)}</section>`).join("")}`;
   }
 
   function checkView(id, key) {

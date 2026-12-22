@@ -134,6 +134,8 @@ const LitMenu = (() => {
     return { lessons: L.ALL.length, topics: L.ORDER.length, poems: Object.values(anthologySets).reduce((n, s) => n + s.poems.length, 0),
       films: L.ALL.length + guides, poetry: by("poetry"), prose: by("prose"), drama: by("drama"), skills: by("skills") };
   }
+  // the covers on each card (look-plates.js): the poems, the novel's parts, the play's acts; none for a wide scene
+  const ART = { poems: ["v1-14", "v1-5", "v1-12", "v1-2", "v1-9"], novel: ["hb-1", "hb-2", "hb-3", "hb-4", "hb-5"], play: ["md-2", "md-3", "md-5"], essays: ["unseen", "essays", "pskills"], practise: [] };
   function home() {
     if (!onDesk || typeof LitCourse !== "object") return;
     const n = counts();
@@ -141,7 +143,7 @@ const LitMenu = (() => {
     const grid = document.querySelector(".lit-start-grid");
     if (grid) grid.innerHTML = GROUPS.filter(g => g.id !== "more").map(g => {
       const [first, ...rest] = g.items.filter(i => i[1]);
-      return `<section class="lit-start-card" style="--c:${g.c}" aria-labelledby="lit-start-${g.id}"><header>${icon(g.icon)}<h3 id="lit-start-${g.id}">${esc(g.long || g.name)}<small>${esc(g.title)}</small></h3></header><p>${esc(g.about)}</p>
+      return `<section class="lit-start-card" data-pick="${g.id}" style="--c:${g.c}" aria-labelledby="lit-start-${g.id}">${ART[g.id].length ? `<div class="lk-fan" aria-hidden="true">${ART[g.id].map(p => `<span class="lk-cover">${LitArt.plate(p)}</span>`).join("")}</div>` : `<div class="lk-fan is-scene" aria-hidden="true">${LitArt.scene(g.id)}</div>`}<header><h3 id="lit-start-${g.id}">${esc(g.long || g.name)}<small>${esc(g.title)}</small></h3></header><p>${esc(g.about)}</p>
         <a class="lit-start-main" href="${esc(url(first[2]))}">${esc(first[0])} <span aria-hidden="true">→</span></a><ul>${rest.map(i => `<li><a href="${esc(url(i[2]))}">${esc(i[0])}</a></li>`).join("")}</ul></section>`;
     }).join("");
   }

@@ -141,11 +141,11 @@ const LitCourse = (() => {
     const k = t.lessons.findIndex(x => x[0] === l.id), prev = t.lessons[k - 1], next = t.lessons[k + 1];
     const nextT = !next && ORDER[ORDER.indexOf(t.id) + 1];
     const yrs = yearsOf(t.id);
-    return `<div class="lc-lecture">${rail(l, t)}
-      <article class="lc-sheet">
-        ${crumbs([["#course", "Literature"], ["#course/" + stage.id, stage.name], ["#t/" + t.id, t.n + " " + t.name], ["", l.code]])}
+    return `${LitLook.band(`${crumbs([["#course", "Literature"], ["#course/" + stage.id, stage.name], ["#t/" + t.id, t.n + " " + t.name], ["", l.code]])}
         <p class="lc-meta"><span class="lc-code" style="--dot:${stage.dot}">${esc(stage.name)} ${l.code}</span><span>${read} min read</span>${d.check?.length ? `<span>${d.check.length} questions</span>` : ""}<span class="lc-film-tag">▶ FILM</span>${yrs.length ? `<span class="${forYear(t.id) ? "lc-yr" : "lc-yr is-off"}">${forYear(t.id) ? "Set for " + examYear() : "Set for " + yr(yrs)}</span>` : ""}</p>
-        <h1 class="page-title lc-title" tabindex="-1">${esc(d.title || l.title)}${d.poet ? `<small>${esc(d.poet)}</small>` : ""}</h1>
+        <h1 class="page-title lc-title" tabindex="-1">${esc(d.title || l.title)}${d.poet ? `<small>${esc(d.poet)}</small>` : ""}</h1>`, { plate: LitLook.lessonPlate(l.id, l.topic) })}
+      <div class="lc-lecture">${rail(l, t)}
+      <article class="lc-sheet">
         <div class="lc-first"><span>First look</span><p>${inl(d.first)}</p></div>
         <div class="lc-chips">${names.map((n, i) => `<a href="#l/${l.id}" data-sec="${i + 1}">${i + 1}. ${esc(n)}</a>`).join("")}</div>
         <div class="lc-film" id="lcFilm"></div>
@@ -339,43 +339,51 @@ const LitCourse = (() => {
   let cleanup = [];
   function stageList(only) {
     const s = st();
-    return STAGES.filter(x => !only || x.id === only).map(stg => `<section class="lc-stage" id="stage-${stg.id}"><header><h2><i style="background:${stg.dot}"></i>${esc(stg.name)} <small>${esc(stg.paper)}</small></h2><p>${esc(stg.blurb)}</p></header>
-      ${stg.topics.map(tid => { const t = T[tid], n = t.lessons.filter(x => s.done[x[0]]).length, y = yearsOf(tid); return `<article class="lc-topic${y.length && !forYear(tid) ? " is-off" : ""}"><a class="lc-tno" href="#t/${tid}"><small>Topic</small><b>${t.n}</b></a><div><h3><a href="#t/${tid}">${esc(t.name)}</a>${y.length ? `<span class="lc-yr${forYear(tid) ? "" : " is-off"}">${forYear(tid) ? "Set for " + examYear() : "Set for " + yr(y)}</span>` : ""}</h3><p class="lc-prog"><span style="--w:${Math.round(n / t.lessons.length * 100)}%"></span>${n} of ${t.lessons.length} done</p>
-        <ol class="lc-llist">${t.lessons.map(([id, title, poet], k) => `<li><a href="#l/${id}" class="${s.done[id] ? "is-done" : ""}"><span>${t.n}.${k + 1}</span><span>${esc(title)}${poet ? ` <small>${esc(poet)}</small>` : ""}</span>${s.done[id] ? '<i aria-label="done">✓</i>' : ""}</a></li>`).join("")}</ol></div></article>`; }).join("")}</section>`).join("");
+    return STAGES.filter(x => !only || x.id === only).map(stg => `<section class="lc-stage" id="stage-${stg.id}" data-pick="${GROUP[stg.id]}"><header><h2>${esc(stg.name)} <small>${esc(stg.paper)}</small></h2><p>${esc(stg.blurb)}</p></header>
+      ${stg.topics.map(tid => { const t = T[tid], n = t.lessons.filter(x => s.done[x[0]]).length, y = yearsOf(tid); return `<article class="lc-topic${y.length && !forYear(tid) ? " is-off" : ""}"><a class="lc-tno" href="#t/${tid}" aria-label="Topic ${t.n}">${LitLook.book(tid)}</a><div><h3><small class="lk-tn">${t.n}</small><a href="#t/${tid}">${esc(t.name)}</a>${y.length ? `<span class="lc-yr${forYear(tid) ? "" : " is-off"}">${forYear(tid) ? "Set for " + examYear() : "Set for " + yr(y)}</span>` : ""}</h3><p class="lc-prog"><span style="--w:${Math.round(n / t.lessons.length * 100)}%"></span>${n} of ${t.lessons.length} done</p>
+        <ol class="lc-llist${t.set ? " lk-thumbs" : ""}">${t.lessons.map(([id, title, poet], k) => `<li><a href="#l/${id}" class="${s.done[id] ? "is-done" : ""}">${t.set ? LitLook.book(id) : `<span>${t.n}.${k + 1}</span>`}<span>${esc(title)}${poet ? ` <small>${esc(poet)}</small>` : ""}</span>${s.done[id] ? '<i aria-label="done">✓</i>' : ""}</a></li>`).join("")}</ol></div></article>`; }).join("")}</section>`).join("");
   }
   function courseHtml(stage) {
     const total = ALL.length, done = ALL.filter(l => st().done[l.id]).length;
-    return `<div class="lc-page">${crumbs([["#home", "Home"], ["", stage ? STAGE_OF[stage].name : "Course"]])}
-      <header class="lc-head"><p class="lc-kicker">Cambridge IGCSE Literature in English 0475</p><h1 class="page-title" tabindex="-1">${stage ? esc(STAGE_OF[stage].name) : "The course"}</h1><p>${stage ? esc(STAGE_OF[stage].blurb) : `Every set poem, the novel and the play, and the skills for unseen texts and essays: ${total} lessons in ${ORDER.length} topics, each with a film, notes, an exam-style question and Check yourself.`} <b>${done} of ${total} lessons done.</b></p>
-      <nav class="lc-stagepick" aria-label="Stages">${STAGES.map(s => `<a href="#course/${s.id}"${s.id === stage ? ' aria-current="page"' : ""}><i style="background:${s.dot}"></i><b>${esc(s.name)}</b><small>${s.topics.reduce((n, t) => n + T[t].lessons.length, 0)} lessons</small></a>`).join("")}</nav>
-      ${!stage || stage === "poetry" || stage === "prose" ? `<div class="lc-row lc-review">${!stage || stage === "poetry" ? '<a class="lc-btn" href="#poems">Review the set poems →</a>' : ""}${!stage || stage === "prose" ? '<a class="lc-btn' + (stage ? "" : " ghost") + '" href="#t/hbc">Hullabaloo chapter by chapter →</a><a class="lc-btn ghost" href="#novel">Review the whole novel →</a>' : ""}${!stage ? '<a class="lc-btn ghost" href="../subjects/key-notes/#english-literature">Key notes →</a>' : ""}</div>` : ""}
-      <p class="lc-small">Exam year: <b>${examYear()}</b>. Change it in the <a href="#syllabus">Exam guide</a>; topics not set for your year are greyed.</p></header>
+    return `${LitLook.band(`${crumbs([["#home", "Home"], ["", stage ? STAGE_OF[stage].name : "Course"]])}
+      <div class="lc-head"><p class="lc-kicker">Cambridge IGCSE Literature in English 0475</p><h1 class="page-title" tabindex="-1">${stage ? esc(STAGE_OF[stage].name) : "The course"}</h1><p>${stage ? esc(STAGE_OF[stage].blurb) : `Every set poem, the novel and the play, and the skills for unseen texts and essays: ${total} lessons in ${ORDER.length} topics, each with a film, notes, an exam-style question and Check yourself.`} <b>${done} of ${total} lessons done.</b></p>${REVIEW(stage)}</div>`)}<div class="lc-page">
+      <nav class="lc-stagepick" aria-label="Stages">${STAGES.map(s => `<a href="#course/${s.id}" data-pick="${GROUP[s.id]}"${s.id === stage ? ' aria-current="page"' : ""}><span class="lk-pick" aria-hidden="true">${LitArt.scene(GROUP[s.id])}</span><b>${esc(s.name)}</b><small>${s.topics.reduce((n, t) => n + T[t].lessons.length, 0)} lessons</small></a>`).join("")}</nav>
+      <p class="lc-small">Exam year: <b>${examYear()}</b>. Change it in the <a href="#syllabus">Exam guide</a>; topics not set for your year are greyed.</p>
       ${stageList(stage)}</div>`;
+  }
+  const GROUP = { poetry: "poems", prose: "novel", drama: "play", skills: "essays" };   // a stage's picture and colour (look.js)
+  // the review pages, in the band
+  const REVIEW = stage => !stage || stage === "poetry" || stage === "prose" ? `<div class="lc-row lc-review">${!stage || stage === "poetry" ? '<a class="lc-btn" href="#poems">Review the set poems →</a>' : ""}${!stage || stage === "prose" ? '<a class="lc-btn' + (stage ? "" : " ghost") + '" href="#t/hbc">Hullabaloo chapter by chapter →</a><a class="lc-btn ghost" href="#novel">Review the whole novel →</a>' : ""}${!stage ? '<a class="lc-btn ghost" href="../subjects/key-notes/#english-literature">Key notes →</a>' : ""}</div>` : "";
+  // the chapters stand under the novel's five parts, each with its cover
+  function partHead(n) {
+    const parts = typeof setTextPath === "object" && setTextPath.hullabaloo?.parts || [], i = parts.findIndex(p => p[1] === n);
+    return i < 0 ? "" : `<li class="lk-part">${LitLook.book("hb-" + (i + 1))}<div><b>${esc(parts[i][0])}</b><small>Chapters ${parts[i][1]} to ${parts[i][2]}</small></div></li>`;
   }
   function topicHtml(tid) {
     const t = T[tid], stg = STAGE_OF[t.stage], s = st(), y = yearsOf(tid);
     const next = t.lessons.find(x => !s.done[x[0]]) || t.lessons[0];
-    return `<div class="lc-lecture lc-topicpage">${rail(null, t)}<article class="lc-sheet">
-      ${crumbs([["#course", "Literature"], ["#course/" + stg.id, stg.name], ["", "Topic " + t.n]])}
+    return `${LitLook.band(`${crumbs([["#course", "Literature"], ["#course/" + stg.id, stg.name], ["", "Topic " + t.n]])}
       <p class="lc-meta"><span class="lc-code" style="--dot:${stg.dot}">${esc(stg.name)} · Topic ${t.n}</span><span>${t.lessons.length} lessons</span>${y.length ? `<span class="lc-yr${forYear(tid) ? "" : " is-off"}">${forYear(tid) ? "Set for " + examYear() : "Set for " + yr(y)}</span>` : ""}</p>
       <h1 class="page-title lc-title" tabindex="-1">${esc(t.name)}</h1>
-      <div class="lc-row"><a class="lc-btn" href="#l/${next[0]}">${s.done[next[0]] ? "Start" : t.lessons.some(x => s.done[x[0]]) ? "Carry on" : "Start"}: ${esc(next[1])} →</a><a class="lc-btn ghost" href="#cards/${tid}">Flashcards</a>${t.set ? `<a class="lc-btn ghost" href="#anthology">Line by line</a>` : t.text ? `<a class="lc-btn ghost" href="#texts/${t.text}">Study guide and videos</a>` : ""}</div>
-      <ol class="lc-llist lc-big">${t.lessons.map(([id, title, poet], k) => `<li><a href="#l/${id}" class="${s.done[id] ? "is-done" : ""}"><span>${t.n}.${k + 1}</span><span>${esc(title)}${poet ? ` <small>${esc(poet)}</small>` : ""}</span>${s.best[id] !== undefined ? `<em>${s.best[id]} right</em>` : ""}${s.done[id] ? '<i aria-label="done">✓</i>' : ""}</a></li>`).join("")}</ol>
+      <div class="lc-row"><a class="lc-btn" href="#l/${next[0]}">${s.done[next[0]] ? "Start" : t.lessons.some(x => s.done[x[0]]) ? "Carry on" : "Start"}: ${esc(next[1])} →</a><a class="lc-btn ghost" href="#cards/${tid}">Flashcards</a>${t.set ? `<a class="lc-btn ghost" href="#anthology">Line by line</a>` : t.text ? `<a class="lc-btn ghost" href="#texts/${t.text}">Study guide and videos</a>` : ""}</div>`)}
+      <div class="lc-lecture lc-topicpage">${rail(null, t)}<article class="lc-sheet">
+      <ol class="lc-llist lc-big${LitArt.has(t.lessons[0][0]) ? " lk-books" : ""}">${t.lessons.map(([id, title, poet], k) => `${tid === "hbc" ? partHead(k + 1) : ""}<li><a href="#l/${id}" class="${s.done[id] ? "is-done" : ""}">${LitArt.has(t.lessons[0][0]) ? LitLook.book(id) : ""}<span>${t.n}.${k + 1}</span><span>${esc(title)}${poet ? ` <small>${esc(poet)}</small>` : ""}</span>${s.best[id] !== undefined ? `<em>${s.best[id]} right</em>` : ""}${s.done[id] ? '<i aria-label="done">✓</i>' : ""}</a></li>`).join("")}</ol>
     </article><aside class="lc-rail lc-toc"></aside></div>`;
   }
 
   async function cardsPage(page, tid) {
-    page.innerHTML = `<div class="lc-page"><p class="lc-small">Shuffling the cards…</p></div>`;
+    const top = LitLook.band(`<div class="crumb">${link("#home", "Home")} / ${link("#course", "Course")} / Flashcards</div><h1 class="page-title" tabindex="-1">Flashcards</h1>`);
+    page.innerHTML = `${top}<div class="lc-page"><p class="lc-small">Shuffling the cards…</p></div>`;
     const want = location.hash;
     if (!window.FreshCards) await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "../subjects/fresh-cards.js?v=6"; sc.onload = ok; sc.onerror = no; document.head.append(sc); const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "../subjects/fresh-cards-study.css?v=1"; document.head.append(css); });
     const cards = [];
     await Promise.all(ORDER.map(async t => { const ds = await loadTopic(t); ds.forEach((d, i) => { const id = T[t].lessons[i][0], l = LESSONS[id]; (d?.cards || []).forEach(([f, b]) => cards.push({ id: "lc-" + id + "-" + hash(f), front: f.replace(/\*\*/g, ""), back: b.replace(/\*\*/g, ""), deck: t, where: l.code + " " + (d.title || l.title), link: "#l/" + id })); }); }));
     if (location.hash !== want) return;
     cards.sort((a, b) => ORDER.indexOf(a.deck) - ORDER.indexOf(b.deck));
-    page.innerHTML = '<div class="lc-page lc-cards"></div>';
-    cleanup.push(FreshCards.mount(page.firstChild, {
+    page.innerHTML = top + '<div class="lc-page lc-cards"></div>';
+    cleanup.push(FreshCards.mount(page.lastElementChild, {
       session: true, storeKey: "lit-cards", dirKey: "lit-cards-dir", sizeKey: "lit-cards-size", shufKey: "lit-cards-shuf",
-      kicker: "Cambridge IGCSE Literature in English 0475", crumbs: `<div class="crumb">${link("#home", "Home")} / ${link("#course", "Course")} / Flashcards</div>`,
+      kicker: "Cambridge IGCSE Literature in English 0475", crumbs: "",
       cards, startDeck: tid && T[tid] ? tid : "all",
       decks: ORDER.filter(t => cards.some(c => c.deck === t)).map(t => ({ key: t, label: T[t].name, short: "Topic " + T[t].n, hue: STAGE_OF[T[t].stage].dot })),
     }) || (() => { }));
@@ -415,10 +423,10 @@ const LitCourse = (() => {
     if (raw === "novel") { if (typeof LitNovel === "object") LitNovel.page(page); return true; }
     const l = LESSONS[sub];
     document.title = l.title + " | Literature Desk";
-    page.innerHTML = `<div class="lc-lecture">${rail(l, T[l.topic])}<article class="lc-sheet"><p class="lc-small">Opening ${esc(l.code)} ${esc(l.title)}…</p></article></div>`;
+    page.innerHTML = `${LitLook.band(`<h1 class="lc-title">${esc(l.title)}</h1>`, { plate: LitLook.lessonPlate(l.id, l.topic) })}<div class="lc-lecture">${rail(l, T[l.topic])}<article class="lc-sheet"><p class="lc-small">Opening ${esc(l.code)}…</p></article></div>`;
     load(sub).then(d => {
       if (location.hash.split("/")[1] !== sub) return;
-      if (!d) { page.querySelector(".lc-sheet").innerHTML = `<h1 class="page-title">${esc(l.title)}</h1><p>This lesson is still being written. <a href="#t/${l.topic}">Back to the topic</a>.</p>`; return; }
+      if (!d) { page.querySelector(".lc-sheet").innerHTML = `<p>This lesson is still being written. <a href="#t/${l.topic}">Back to the topic</a>.</p>`; return; }
       page.innerHTML = lessonHtml(l, d);
       wireLesson(l, d, page);
     }).catch(() => { page.querySelector(".lc-sheet").innerHTML = `<p>This lesson could not load. Check your connection and <a href="#l/${sub}">try again</a>.</p>`; });
