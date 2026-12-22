@@ -389,3 +389,5 @@
 @media (min-width: 2300px) { .gate-hero, .gate-top, .gate-what, .gate-film { zoom: 1.3; } }
 /* the title is wider than its lines: let its colour reach the last letter */
 .gate-word { width: max-content; max-width: calc(100vw - 48px); }
+#view .fr-t small { font-size: 13px; }
+@media (min-width: 900px) { .lvtabs { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
