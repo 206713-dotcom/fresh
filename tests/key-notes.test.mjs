@@ -13,13 +13,14 @@ test('the subjects are listed once each, and their sites exist', () => {
   for (const s of SUBJECTS) assert.ok(existsSync(new URL('../subjects/key-notes/' + (s.own || s.href).replace(/[?#].*$/, ''), import.meta.url)), `${s.id}: its site`);
 });
 
-// where each site links to its notes. Physics (Twistor) waits for its maintainer.
+// where each site links to its notes
 const FROM = {
   mathematics: 'subjects/elements/js/el-app.js', 'additional-mathematics': 'subjects/elements/js/el-app.js', 'computer-science': 'subjects/igcse-cs/app.js',
   chemistry: 'subjects/chemistry/js/app.js', 'coordinated-science': 'subjects/coordinated-science/app.js', 'english-language': 'subjects/english-language.html',
   'english-literature': 'english-study-desk/course.js', mandarin: 'subjects/mandarin/js/app.js', 'chinese-second-language': 'subjects/mandarin/js/app.js',
   'chinese-first-language': 'subjects/mandarin/js/app.js', geography: 'subjects/geography/index.html', history: 'subjects/history.html', sociology: 'subjects/sociology/index.html',
   economics: 'subjects/economics/index.html', 'business-studies': 'subjects/business/learn/site/app.js', music: 'subjects/music/index.html', 'physical-education': 'subjects/physical-education/index.html',
+  'dt-graphics': 'subjects/dt-graphics/index.html', physics: 'subjects/science.html', // Twistor itself has no link: that needs its maintainer
 };
 test('each site links to its key notes', () => {
   for (const [id, f] of Object.entries(FROM)) { const t = read(f); assert.ok(t.includes('key-notes/#'), `${f} links to Key Notes`); assert.ok(t.includes(id), `${f} names ${id}`); }

@@ -202,6 +202,7 @@
           ${chosen ? todayHtml() : `<div class="choose"><p class="choose-t">Start by choosing your courses.</p><p class="choose-s">IGCSE, Add Maths, A Level, Further, or any mix. It is saved in this browser, and you can change it any time.</p><a class="pill" href="#courses">Choose my courses</a></div>`}
           ${chosen ? levelHome() : ''}
           ${last ? `<a class="resume" href="#t/${last.id}"><span class="resume-b"><span class="resume-k">Continue where you left off</span><span class="resume-t">${esc(book(last.b).short)}, lesson ${EL.num(last.id)}: ${esc(last.title)}</span></span>${chev}</a>` : ''}
+          ${shown.some((b) => b.id !== 'ma' && b.id !== 'fm') ? '<p class="hm-notes">Revising? Key notes for <a href="../key-notes/#mathematics">IGCSE Maths</a> and <a href="../key-notes/#additional-mathematics">Additional Maths</a>.</p>' : ''}
           <div class="courses${shown.length < 3 ? ' few' : ''}">${shown.map((b) => { const c = counts(b.id), n = nextIn(b.id); return `
             <a class="cc" href="#book/${b.id}">
               <span class="cc-art">${ART[b.id]}</span>

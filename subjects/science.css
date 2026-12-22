@@ -12,6 +12,8 @@
   letter-spacing: -.08em;
 }
 .science-intro h1 span { color: #527450; }
+.science-intro .science-notes { max-width: none; margin-top: .7rem; font-size: 1rem; }
+.science-notes a { color: #203e32; font-weight: 600; text-underline-offset: .2em; }
 .science-intro p {
   max-width: 39rem;
   margin: 1rem 0 0;

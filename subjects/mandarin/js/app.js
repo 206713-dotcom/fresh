@@ -127,7 +127,7 @@
     $('#trackNow').innerHTML = I ? `You are learning <b>${esc(I.name)} Chinese</b>, ${esc(I.yearName)}. <button type="button" class="chip" data-track>Change</button>` : `<button type="button" class="chip" data-track>What are you learning? Choose your course</button>`;
     $('#stagePick').innerHTML = M.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lesson')}</i></a>`).join('');
     $('#tabs').innerHTML = M.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
-    $('#knLink').href = keyNotes();
+    $('#knLink').href = $('#knStart').href = keyNotes();
     if (first) return;
     homeBuilt = false; const host = $('#homeMore'); if (host) host.innerHTML = '';
     if (!startEl.hidden) homeMore(); else route();

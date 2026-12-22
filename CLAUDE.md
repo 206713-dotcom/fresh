@@ -174,7 +174,7 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 ### Key Notes (subjects/key-notes)
 - One card for each part of the syllabus in every IGCSE subject, like Biology's quick revision notes (asked for by Linze, December 2026): exam-ready points, the key words marked, one Watch out, links to the lesson and its questions. One page at `#<subject>`, `#<subject>/<card code>`; subjects, colours and sites are in subjects.js. Biology and Design & Technology keep theirs on their own sites and are only linked.
 - Notes are data/<subject>.json (format in FORMAT.md). When a subject's teaching or syllabus changes, change its cards too. Run `node scripts/check-key-notes.mjs` and `node --test tests/key-notes.test.mjs`, and raise `V` in kn.js and its `?v=` in index.html.
-- Physics has its cards here, but Twistor does not link to them: that needs its maintainer.
+- Every subject's first page has a Key notes link (Linze, December 2026); keep it when redesigning one. Physics has its cards here, linked from the Science hub; Twistor itself does not link to them: that needs its maintainer.
 
 ### Fresh Practical (practical/)
 - 3D labs where students do the IGCSE practicals themselves: Chemistry (practical/chemistry, 0620) and Physics (practical/physics, 0625), both listed on practical/index.html. One engine, practical/chemistry/lab.js (three.js r128 in practical/vendor), serves both: Physics loads it and lab.css from ../chemistry. When changing lab.js, bump `lab.js?v=` in both index.html files and check both labs.
