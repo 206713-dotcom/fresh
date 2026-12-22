@@ -120,11 +120,11 @@
     line(c, [18, -30, 34, -62, lx, ly], '#a65a32', 2.6); dot(c, lx, ly, 6.5, '#fff1be'); dot(c, lx, ly, 3.6, '#ffffff');
   }
 
-  function king(c, t) {
-    halo(c, 0, 0, 74, '255,215,94', .34); krill(c, t, true);
-    c.save(); c.translate(20, -21); c.rotate(.08); fill(c, 'M-12 4L-14-12L-6-4L0-16L6-4L14-12L12 4Z', '#fff0a8'); fill(c, 'M-12 1H12V5H-12Z', '#e9a92b'); dot(c, 0, -16, 2, '#ff8a5c'); dot(c, -14, -12, 1.7, '#ff8a5c'); dot(c, 14, -12, 1.7, '#ff8a5c'); c.restore();
+  function crown(c) {      // drawn on its own too: in the One in a Krillion moment it falls from above
+    fill(c, 'M-12 4L-14-12L-6-4L0-16L6-4L14-12L12 4Z', '#fff0a8'); fill(c, 'M-12 1H12V5H-12Z', '#e9a92b'); dot(c, 0, -16, 2, '#ff8a5c'); dot(c, -14, -12, 1.7, '#ff8a5c'); dot(c, 14, -12, 1.7, '#ff8a5c');
   }
+  function king(c, t) { halo(c, 0, 0, 74, '255,215,94', .34); krill(c, t, true); c.save(); c.translate(20, -21); c.rotate(.08); crown(c); c.restore(); }
 
   const ALL = [null, plankton, sardine, turtle, swordfish, lantern, squid, angler, king];
-  window.KrillCreatures = { draw: (c, tier, t) => ALL[tier](c, t), krill, halo };
+  window.KrillCreatures = { draw: (c, tier, t) => ALL[tier](c, t), krill, crown, halo };
 })();

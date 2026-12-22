@@ -14,7 +14,7 @@ export function problems(id, text) {
     if (!q.note) say(q, 'has no ~ line');
     if (q.answers.length < 9) say(q, `has only ${q.answers.length} answers`);
     if (new Set(q.answers.map((a) => a.tier)).size < 5) say(q, 'uses fewer than five rarities');
-    if (!q.answers.some((a) => a.tier === 8)) say(q, 'has no one in a krillion');
+    if (q.answers.filter((a) => a.tier === 8).length !== 1) say(q, 'needs exactly one one in a krillion');
     if (!q.answers.some((a) => a.tier === 1)) say(q, 'has no plankton');
     const keys = new Map();
     for (const a of q.answers) for (const n of a.names) {

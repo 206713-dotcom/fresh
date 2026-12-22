@@ -6,6 +6,7 @@
 //                                  spelling only (numbers, code, pinyin), with no allowance for typos
 //   ~ They have full outer shells.  one line shown after the answer
 //   1: helium | He; neon | Ne      answers by rarity, 1 (everyone says it) to 8 (one in a krillion);
+//                                  (exactly one 8 a question: the page keeps it secret until it is found);
 //                                  ";" between answers, "|" between ways of writing one answer
 //   x: hydrogen :: Group I or on its own, not a noble gas     near misses that must never count, with the reason
 (function (root) {

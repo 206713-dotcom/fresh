@@ -3,7 +3,7 @@
 // There is no server: how rare an answer is was set by hand in data/<subject>.txt. Everything is saved in this
 // browser under fresh:krillion:v1. After the idea of krillion.io; the questions, creatures and code are Fresh's own.
 (function () {
-  const V = '1', KEY = 'fresh:krillion:v1', PER = 7, SECS = 25, FIRST = [2026, 11, 22];
+  const V = '2', KEY = 'fresh:krillion:v1', PER = 7, SECS = 25, FIRST = [2026, 11, 22];
   const M = window.KrillMatch, Sea = window.KrillSea, SUBS = window.KRILL_SUBJECTS;
   const RARITY = [null,
     { n: 'Plankton', pts: 10, col: '#bfe8b2', say: 'Everyone says it' },
@@ -15,12 +15,13 @@
     { n: 'Anglerfish', pts: 90, col: '#ffab66', say: 'Deep cut' },
     { n: 'One in a Krillion', pts: 100, col: '#ffd75e', say: 'Almost nobody says it' }];
   const ZONES = [[0, 'Sunlight zone'], [200, 'Twilight zone'], [1000, 'Midnight zone'], [4000, 'The abyss'], [6000, 'The trenches']];
+  window.KrillZones = ZONES;                          // sea.js writes them on the water as the krill passes
   const zone = (m) => ZONES.filter((z) => m >= z[0]).pop()[1];
   const app = document.getElementById('app'), $ = (s, r = app) => r.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = (n) => Math.round(n).toLocaleString('en-GB');
   let mem = null;
-  const load = () => { if (mem) return mem; try { mem = JSON.parse(localStorage.getItem(KEY)); } catch {} if (!mem || typeof mem !== 'object') mem = {}; mem.days ||= {}; mem.best ||= {}; mem.met ||= {}; return mem; };
+  const load = () => { if (mem) return mem; try { mem = JSON.parse(localStorage.getItem(KEY)); } catch {} if (!mem || typeof mem !== 'object') mem = {}; mem.days ||= {}; mem.best ||= {}; mem.met ||= {}; mem.gold ||= {}; return mem; };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
   const pad = (n) => String(n).padStart(2, '0');
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -45,16 +46,21 @@
   // every question comes up once before any comes back
   function dailySet(s, n) { const per = Math.max(1, Math.floor(n / PER)), d = dayNo(), k = d % per; return shuffled(n, `${s.id}:${Math.floor(d / per)}`).slice(k * PER, k * PER + PER); }
 
-  // ---------- sound (off until the student turns it on) ----------
-  let ac = null;
-  function chime(tier) {
-    if (!load().sound) return;
-    try {
-      ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
-      const N = [[330], [330, 392], [330, 415, 494], [330, 415, 494, 659], [294, 370, 440, 587, 740], [262, 330, 392, 523, 659, 784], [220, 277, 330, 440, 554, 659, 880], [262, 330, 392, 523, 659, 784, 1047, 1319, 1568]][tier - 1] || [196, 165];
-      N.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), at = ac.currentTime + i * .085; o.type = tier > 5 ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.13, at + .015); g.gain.exponentialRampToValueAtTime(.0008, at + .55 + tier * .06); o.connect(g).connect(ac.destination); o.start(at); o.stop(at + 1.2); });
-    } catch {}
+  // ---------- sound (off until the student turns it on; all of it made here, nothing downloaded) ----------
+  let ac = null, hiss = null;
+  function tone(f, { at = 0, to = 0, len = .55, vol = .13, type = 'sine' } = {}) {
+    const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, n); if (to) o.frequency.exponentialRampToValueAtTime(to, n + len);
+    g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(vol, n + .015); g.gain.exponentialRampToValueAtTime(.0008, n + len); o.connect(g).connect(ac.destination); o.start(n); o.stop(n + len + .05);
   }
+  function wash(from, to, len, vol) {
+    if (!hiss) { hiss = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const b = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), n = ac.currentTime; b.buffer = hiss; f.type = 'lowpass'; f.frequency.setValueAtTime(from, n); f.frequency.exponentialRampToValueAtTime(to, n + len);
+    g.gain.setValueAtTime(.0008, n); g.gain.linearRampToValueAtTime(vol, n + len * .25); g.gain.exponentialRampToValueAtTime(.0008, n + len); b.connect(f).connect(g).connect(ac.destination); b.start(n); b.stop(n + len);
+  }
+  const sound = (play) => { if (!load().sound) return; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); play(); } catch {} };
+  const chime = (tier) => sound(() => { const N = [[330], [330, 392], [330, 415, 494], [330, 415, 494, 659], [294, 370, 440, 587, 740], [262, 330, 392, 523, 659, 784], [220, 277, 330, 440, 554, 659, 880], [262, 330, 392, 523, 659, 784, 1047, 1319, 1568]][tier - 1] || [196, 165]; N.forEach((f, i) => tone(f, { at: i * .085, len: .55 + tier * .09, type: tier > 5 ? 'triangle' : 'sine' })); });
+  const CUES = { thump: () => { tone(92, { to: 38, len: .32, vol: .5 }); tone(74, { at: .2, to: 34, len: .26, vol: .3 }); }, boom: () => { tone(110, { to: 28, len: 1.3, vol: .5 }); wash(2600, 90, 1.5, .28); }, whoosh: () => wash(300, 2400, .8, .13), slash: () => { wash(7000, 700, .35, .22); tone(1900, { to: 500, len: .3, vol: .05 }); }, ping: () => { tone(880, { len: 1.5, vol: .09 }); tone(880, { at: .38, len: 1, vol: .03 }); }, low: () => tone(55, { to: 82, len: 1.4, vol: .3, type: 'triangle' }), rise: () => { tone(110, { to: 880, len: 3.2, vol: .07, type: 'triangle' }); wash(200, 5000, 3.2, .12); }, sparkle: () => [1175, 1480, 1760, 2349].forEach((f, i) => tone(f, { at: i * .07, len: .5, vol: .04 })), note: (i) => tone([392, 440, 494, 587, 659, 784, 880, 988, 1175][i % 9], { len: .8, vol: .06 }) };
+  Sea.oncue = (name, i) => { sound(() => CUES[name](i)); if (navigator.vibrate && ['thump', 'boom', 'slash'].includes(name)) try { navigator.vibrate(name === 'thump' ? 30 : 70); } catch {} };
 
   // ---------- the menu ----------
   function icons(r = app) { r.querySelectorAll('canvas[data-t]').forEach((x) => Sea.icon(x, +x.dataset.t, +x.dataset.px || 56)); }
@@ -64,22 +70,35 @@
   }
   function menu() {
     stop(); document.body.className = 'is-menu'; document.title = 'Krillion | Fresh';
-    const m = load(), day = m.days[today()] || {}, met = RARITY.slice(1).filter((_, i) => m.met[i + 1]).length;
+    const m = load(), day = m.days[today()] || {}, all = !!window.KRILL_PREVIEW, met = RARITY.slice(1).filter((_, i) => m.met[i + 1]).length;
     app.innerHTML = `
       <header class="top"><p class="kick">Dive ${dayNo() + 1} · new questions every day</p><h1>Krillion</h1>
         <p class="lede">Seven questions. Any right answer counts, but the <b>rarer</b> it is, the <b>deeper</b> you dive.</p></header>
       <ul class="subs">${mineFirst().map((s) => { const r = day[s.id], done = r && r.done; return `<li><a class="sub" href="#${s.id}"><span class="sy" aria-hidden="true">${s.symbol}</span><span class="nm"><b>${s.name}</b><small>${done ? `${num(r.m)} m today` : r ? `Question ${r.got.length + 1} of ${PER}` : m.best[s.id] ? `Best ${num(m.best[s.id])} m` : 'Not dived yet'}</small></span><span class="go">${done ? 'Done ✓' : r ? 'Resume' : 'Dive'}</span></a></li>`; }).join('')}</ul>
-      <section class="ladder" aria-labelledby="lad"><h2 id="lad">Eight rarities</h2><p class="lede">You’ve met ${met} of 8.</p>
-        <ol>${RARITY.slice(1).map((r, i) => `<li class="${m.met[i + 1] ? '' : 'unmet'}" style="--c:${r.col}"><canvas data-t="${i + 1}" data-px="84" aria-hidden="true"></canvas><span><b>${r.n}</b><small>${r.say}</small></span><em>${num(r.pts * 10)} m${m.met[i + 1] ? `<small>met ${m.met[i + 1]}×</small>` : ''}</em></li>`).join('')}</ol>
-        <p class="small">We set how rare each answer is by hand: from the first thing anyone would say, to things past the syllabus. It isn’t counted from other players. The idea comes from <a href="https://krillion.io" rel="noopener">krillion.io</a>; Fresh isn’t connected to it.</p></section>`;
-    icons(); scrollTo(0, 0); onScroll();
+      <section class="ladder" aria-labelledby="lad"><h2 id="lad">Eight rarities</h2><p class="lede">You’ve met ${met} of 8. ${all ? 'In this preview you can tap any of them to watch.' : met ? 'Tap one you’ve met to watch it again.' : 'Each has its own moment.'}</p>
+        <ol>${RARITY.slice(1).map((r, i) => `<li class="${m.met[i + 1] || all ? '' : 'unmet'}" style="--c:${r.col}"><button type="button" data-watch="${i + 1}" ${m.met[i + 1] || all ? '' : 'disabled'} aria-label="Watch ${r.n}"><canvas data-t="${i + 1}" data-px="84" aria-hidden="true"></canvas><i class="play" aria-hidden="true"></i></button><span><b>${r.n}</b><small>${r.say}</small></span><em>${num(r.pts * 10)} m${m.met[i + 1] ? `<small>met ${m.met[i + 1]}×</small>` : ''}</em></li>`).join('')}</ol>
+        <p class="small">We set how rare each answer is by hand: from the first thing anyone would say, to things past the syllabus. Each question has exactly one One in a Krillion, and we keep it secret until you find it. Rarity isn’t counted from other players. The idea comes from <a href="https://krillion.io" rel="noopener">krillion.io</a>; Fresh isn’t connected to it.</p></section>`;
+    icons(); scrollTo(0, 0); onScroll(); app.querySelectorAll('[data-watch]').forEach((b) => { b.onclick = () => watch(+b.dataset.watch); });
   }
   const onScroll = () => { if (document.body.classList.contains('is-menu')) Sea.scroll(Math.min(1, Math.max(0, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)))); };
   addEventListener('scroll', onScroll, { passive: true });
 
+  // a creature's moment, from the list on the menu
+  const pop = (t) => { const R = RARITY[t]; return `<div class="pop t${t}" style="--c:${R.col}"><small>${R.say}</small><strong aria-label="${R.n}">${R.n.split(' ').map((w) => `<span class="w">${[...w].map((ch) => `<i>${ch}</i>`).join('')}</span>`).join(' ')}</strong><span>+${num(R.pts * 10)} m</span></div>`; };
+  const letters = (r) => r.querySelectorAll('.pop i').forEach((x, i) => x.style.setProperty('--i', i));
+  async function moment(tier, box) {                    // plays it with the rest of the page out of the way; the name lands when the moment says so
+    document.body.classList.add('is-moment'); box.innerHTML = '<p class="tap">Tap to skip</p>';
+    await Sea.meet(tier, () => { if (!box.isConnected) return; box.insertAdjacentHTML('afterbegin', pop(tier)); letters(box); chime(tier); }); document.body.classList.remove('is-moment');
+  }
+  async function watch(tier) {
+    const y = scrollY, box = document.createElement('div'); box.className = 'show'; document.body.append(box); document.body.classList.add('is-show');
+    Sea.at([0, 40, 180, 350, 700, 1500, 2600, 4200, 6400][tier]); Sea.hideKrill(true); await moment(tier, box); box.remove(); document.body.classList.remove('is-show');
+    if (document.body.classList.contains('is-menu')) { scrollTo(0, y); onScroll(); app.querySelector(`[data-watch="${tier}"]`)?.focus({ preventScroll: true }); }
+  }
+
   // ---------- a dive ----------
   let run = null, timer = 0;
-  function stop() { clearInterval(timer); timer = 0; run = null; }
+  function stop() { document.body.classList.remove('is-moment'); clearInterval(timer); timer = 0; run = null; }
   async function subject(s) {
     stop(); document.body.className = 'is-game'; document.title = `${s.name} Krillion | Fresh`; scrollTo(0, 0); Sea.at(0);
     app.innerHTML = '<p class="wait">Filling the sea…</p>';
@@ -135,25 +154,26 @@
   async function reveal(q, hit, typed) {
     const me = run, st = $('[data-stage]'), R = hit && RARITY[hit.tier], from = run.m; run.m += R ? R.pts * 10 : 0;
     run.got.push(hit ? { a: hit.name, t: hit.tier } : { t: 0 });
-    if (hit) { const m = load(); m.met[hit.tier] = (m.met[hit.tier] || 0) + 1; }
+    const m = load(), found = (m.gold[me.s.id] ||= []), key = q.q; if (hit) m.met[hit.tier] = (m.met[hit.tier] || 0) + 1; if (hit && hit.tier === 8 && !found.includes(key)) found.push(key);
+    const secret = !found.includes(key) && q.answers.find((a) => a.tier === 8);
     save(); keep(); st.innerHTML = '';
     if (hit) {
       const d = $('[data-depth]'), z = $('[data-zone]');
       await Sea.dive(from, run.m, (v) => { if (run === me) { d.textContent = num(v); z.textContent = zone(v); } }); if (run !== me) return;
-      dots(); chime(hit.tier); try { if (hit.tier > 5 && navigator.vibrate) navigator.vibrate(hit.tier === 8 ? [30, 40, 30, 40, 90] : 35); } catch {}
-      st.innerHTML = `<div class="pop t${hit.tier}" style="--c:${R.col}"><small>${R.say}</small><strong>${R.n}</strong><span>+${num(R.pts * 10)} m</span></div>`;
-      await Sea.meet(hit.tier); if (run !== me) return;
+      dots(); await moment(hit.tier, st); if (run !== me) return;
     } else { dots(); chime(0); }
-    Sea.hideKrill(true); const last = run.got.length >= PER, rarer = q.answers.filter((a) => a !== hit && a.tier > (hit ? hit.tier : 4)).sort((a, b) => b.tier - a.tier), pick = shuffled(rarer.length, q.q + typed).map((i) => rarer[i]).slice(0, 3).sort((a, b) => a.tier - b.tier);
+    Sea.hideKrill(true); const last = run.got.length >= PER, rarer = q.answers.filter((a) => a !== hit && a !== secret && a.tier > (hit ? hit.tier : 4)).sort((a, b) => b.tier - a.tier), pick = shuffled(rarer.length, q.q + typed).map((i) => rarer[i]).slice(0, 3).sort((a, b) => a.tier - b.tier);
     st.innerHTML = `<div class="card after" style="--c:${R ? R.col : '#c3d3c6'}">
       ${hit ? `<div class="hit"><canvas data-t="${hit.tier}" data-px="72" aria-hidden="true"></canvas><div><p class="kick">${R.n} · +${num(R.pts * 10)} m</p><h2>${esc(cap(hit.name))}</h2></div></div>` : `<p class="kick">No dive this time</p><h2>${typed ? 'Out of time' : 'That one got away'}</h2>`}
       <p class="note">${esc(q.note)}</p>
       ${pick.length ? `<p class="lab">${hit ? 'Rarer ones you could have said' : 'You could have said'}</p><ul class="rar">${pick.map(chip).join('')}</ul>` : ''}
-      <details><summary>All ${q.answers.length} answers we take</summary>${RARITY.map((r, t) => (t ? group(q, t) : '')).join('')}<p class="small">Think one is wrong or missing? <a href="../contacts.html#subjects" target="_blank" rel="noopener">Tell us</a>.</p></details>
+      ${secret ? `<p class="gold"><b>One in a Krillion</b> Still hidden. ${hint(secret.name)}</p>` : ''}
+      <details><summary>${secret ? `The other ${q.answers.length - 1}` : `All ${q.answers.length}`} answers we take</summary>${RARITY.map((r, t) => (t && !(t === 8 && secret) ? group(q, t) : '')).join('')}<p class="small">Think one is wrong or missing? <a href="../contacts.html#subjects" target="_blank" rel="noopener">Tell us</a>.</p></details>
       <button class="btn big" data-next>${last ? 'See how deep you got' : 'Next question'}</button></div>`;
     icons(st); const nx = $('[data-next]'); nx.onclick = () => (last ? end() : ask()); nx.focus({ preventScroll: true });
   }
   const cap = (s) => (/^[a-z][a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s);
+  const hint = (n) => { const w = n.split(/[\s-]+/), l = n.replace(/[^\p{L}\p{N}]/gu, '').length; return /^\p{L}[\p{L}\s'’.-]+$/u.test(n) ? `It starts with ${n[0].toUpperCase()} and has ${l} letters${w.length > 1 ? ` in ${w.length} words` : ''}.` : `It is ${l} characters long.`; };
   const chip = (a) => `<li style="--c:${RARITY[a.tier].col}"><i></i>${esc(cap(a.name))}<small>${RARITY[a.tier].n}</small></li>`;
   const group = (q, t) => { const l = q.answers.filter((a) => a.tier === t); return l.length ? `<p class="grp" style="--c:${RARITY[t].col}"><b>${RARITY[t].n}</b> ${l.map((a) => esc(a.name)).join(', ')}</p>` : ''; };
 
