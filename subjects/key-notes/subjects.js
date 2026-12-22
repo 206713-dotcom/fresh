@@ -23,5 +23,6 @@ window.KN_SUBJECTS = [
   { id: 'economics', name: 'Economics', code: '0455', site: 'EcBiz Economics', href: '../economics/index.html', area: 'Business', hue: '#17634a', hue2: '#a8741c', ground: '#f3f7f1', wash: '#dcebdc', display: 'serif', head: 600 },
   { id: 'business-studies', name: 'Business Studies', code: '0264', site: 'EcBiz Business', href: '../business/learn/index.html', area: 'Business', hue: '#1f5a3c', hue2: '#a8741c', ground: '#f3f7f1', wash: '#e2eccf', display: 'serif' },
   { id: 'music', name: 'Music', code: '0410', site: 'Score Room', href: '../music/', area: 'Arts and sport', hue: '#4650b8', hue2: '#a0487e', ground: '#f3f5fe', wash: '#dbe1fc' },
+  { id: 'drama', name: 'Drama', code: '0411', site: 'Drama', href: '../drama/index.html', area: 'Arts and sport', hue: '#6b2f86', hue2: '#a8501f', ground: '#f8f3f7', wash: '#eadcee' },
   { id: 'physical-education', name: 'GCSE PE', code: '8582', site: 'PE Training Ground', href: '../physical-education/index.html', area: 'Arts and sport', hue: '#4f6b1f', hue2: '#a8562a', ground: '#f5f7ec', wash: '#dfe6c6' },
 ];

@@ -89,7 +89,7 @@ const cards = [...home.matchAll(/<li class="card (\w+)"[^>]*?(?:data-aliases="([
   .map(m => ({ group: m[1], aliases: (m[2] || '').split('|').filter(Boolean), url: m[3], code: m[4], name: decode(m[5]).trim(), desc: decode(m[6]).trim(), label: decode(m[7]).trim() }));
 if (cards.length < 13) throw new Error('index.html: expected 13 subject cards, found ' + cards.length);
 const GROUP = { technology: 'Maths & technology', science: 'Sciences', humanities: 'English & humanities', business: 'Business & economics' };
-const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Coordinated Science': 'coordinated-science', 'GCSE PE': 'physical-education', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Music': 'music', 'Economics': 'economics', 'Business': 'business', 'Chinese': 'mandarin', 'IELTS': 'ielts', 'Design and Technology Graphics Product': 'dt-graphics' };
+const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Coordinated Science': 'coordinated-science', 'GCSE PE': 'physical-education', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Music': 'music', 'Drama': 'drama', 'Economics': 'economics', 'Business': 'business', 'Chinese': 'mandarin', 'IELTS': 'ielts', 'Design and Technology Graphics Product': 'dt-graphics' };
 // Extra facts per subject the homepage card does not carry: the site's own name, where its pages live (to know "this page"),
 // more names students use, and the levels or tiers it covers.
 const SITE = {
@@ -108,6 +108,7 @@ const SITE = {
   history: { site: 'The Gallery', prefix: ['subjects/history.html'], aka: ['history', 'hist', 'the gallery', '0470'] },
   sociology: { site: 'Fresh Sociology', prefix: ['subjects/sociology/', 'subjects/sociology.html'], aka: ['sociology', 'soc', 'socio', 'fresh sociology', '0495', '9699'], levels: 'KS3, IGCSE 0495, AS and A Level (9699), chosen with the stage tabs.' },
   music: { site: 'Score Room', prefix: ['subjects/music/'], aka: ['music', 'igcse music', 'score room', 'listening', 'notation', 'composing', '0410'], levels: 'Cambridge IGCSE Music 0410: notation and theory chapters, a listening lab, exam-style practice and a score writer.' },
+  drama: { site: 'Drama', prefix: ['subjects/drama/'], aka: ['drama', 'igcse drama', 'theatre', 'acting', 'devising', '0411'], levels: 'Cambridge IGCSE Drama 0411: the elements of drama, performance, staging and design, devising, the written exam and the coursework.' },
   economics: { site: 'EcBiz Economics', prefix: ['subjects/economics/', 'subjects/economics.html', 'subjects/economics-games.html'], aka: ['economics', 'econ', 'econs', 'eco', 'ecbiz economics', '0455'] },
   sat: { site: 'Fresh SAT', prefix: ['subjects/sat/'], aka: ['sat', 'digital sat', 'college board', 'bluebook', 'sat prep', 'test prep'], levels: 'The Digital SAT: Reading and Writing, and Math.' },
   mandarin: { site: 'Xinyu', prefix: ['subjects/mandarin/', 'subjects/mandarin.html'], aka: ['chinese', 'mandarin', 'mandarin chinese', 'xinyu', 'first language chinese', 'chinese as a second language', 'second language chinese', '0509', '0523', '0547'], levels: 'Cambridge IGCSE First Language Chinese 0509, Chinese as a Second Language 0523 and Mandarin Chinese 0547, Year 9 to Year 11, chosen on the start screen.' },
@@ -138,6 +139,7 @@ const ROUTER = {
   'design-and-technology': ['subjects/design-and-technology/site/app.js', 'subjects/design-and-technology/site/practise.js', 'subjects/design-and-technology/site/revise.js', 'subjects/design-and-technology/site/mock.js', 'subjects/design-and-technology/index.html'],
   physics: ['subjects/physics/js/app.js', 'subjects/physics/index.html'],
   music: ['subjects/music/app.js', 'subjects/music/index.html'],
+  drama: ['subjects/drama/js/app.js', 'subjects/drama/index.html'],
 };
 const routerText = {};
 for (const [k, files] of Object.entries(ROUTER)) routerText[k] = files.map(read).join('\n');
@@ -253,6 +255,16 @@ feature('design-and-technology', 'films', 'Films', D + '#films', 'Short narrated
 feature('design-and-technology', 'lab', 'Workshop', D + '#lab', 'Hands-on tools: sketching, projection, materials, joints, mechanisms, electronics and more.', 'Tap Workshop and pick a tool.');
 feature('design-and-technology', 'progress', 'Me', D + '#me', 'Your progress, syllabus checklist, challenge, leaderboard, shop and profile.', 'Tap Me.');
 feature('design-and-technology', 'search', 'Search', D + '#search', 'Search lessons, terms, questions and notes.', 'Press the Search button in the menu, or Ctrl+K or / on a keyboard.');
+// Drama
+const DM = 'subjects/drama/index.html';
+feature('drama', 'lessons', 'Lessons', DM + '#drama', 'Forty lessons in syllabus order, from structure and voice to lighting, devising and the written exam.', 'Open Drama and pick a part, then a topic, then a lesson. Each ends in Check yourself.');
+feature('drama', 'practice', 'Practice extracts', DM + '#extracts', 'Two original scenes with numbered lines and notes for actors, directors and designers.', 'Open Extracts, choose a scene, and tap a line to add your own note.');
+feature('drama', 'progress', 'Notebook', DM + '#notebook', 'Your notes on your two extracts and your devised piece, kept on this device.', 'Open Notebook, fill in a box, and try the Section C questions beside it.');
+feature('drama', 'mock', 'Mock papers', DM + '#mocks', 'Two full 80-mark written papers with a timer, model answers and bands.', 'Open Mock papers and choose a paper. You can pause it and come back.');
+feature('drama', 'models', 'Diagrams and tools', DM + '#diagrams', 'Light a stage, mix a storm, change the staging and move the actors.', 'Open Diagrams and choose a tool.');
+feature('drama', 'practice', 'Rehearse a part', DM + '#rehearse', 'Play a character in one of the two scenes while your device reads everybody else and waits for your lines.', 'Open Rehearse a part, choose a character and press Start. Say your line, then tap Said it.');
+feature('drama', 'flashcards', 'Flashcards', DM + '#flashcards', 'Every drama term as a card. The ones you miss come back sooner.', 'Open Flashcards and tap a card to see its meaning.');
+
 // Music (Score Room): the pages along its top bar
 const MU = 'subjects/music/index.html';
 feature('music', 'lessons', 'Chapters', MU + '#home', 'Revision chapters for theory, listening and set knowledge, starting with staff notation and clefs.', 'Open Chapters and pick a chapter. Each has notes you can hear and questions with explanations.');
@@ -433,6 +445,20 @@ for (const f of readdirSync(join(ROOT, 'subjects/sociology/src')).filter(f => f.
     if (!lec) continue;
     const d = /^!def ([^|]+)\|(.+)$/.exec(line); if (d) add('T', 'sociology', d[1].trim(), d[2].trim(), S + '#' + lec, 130);
     const k = /^!study ([^|]+)\|([^|]+)\|([^|]+)/.exec(line); if (k) add('K', 'sociology', `${k[1].trim()}: ${k[2].trim()}`, k[3].trim(), S + '#' + lec, 130);
+  }
+}
+
+// Drama: tree.json lessons, plus the !def terms in src/*.txt
+const drIds = new Set();
+for (const st of json('subjects/drama/data/tree.json').stages) for (const t of st.topics) {
+  add('P', 'drama', `${st.label} topic ${t.n}: ${t.title}`, `${t.lectures.length} lessons.`, `${DM}#${st.hash}-t${t.n}`);
+  for (const l of t.lectures) { drIds.add(l.id); add('L', 'drama', l.title, l.blurb, `${DM}#${l.id}`); }
+}
+for (const f of readdirSync(join(ROOT, 'subjects/drama/src')).filter(f => f.endsWith('.txt')).sort()) {
+  let les = null;
+  for (const line of read('subjects/drama/src/' + f).split(/\r?\n/)) {
+    const h = /^== (\S+)/.exec(line); if (h) { les = drIds.has(h[1]) ? h[1] : null; continue; }
+    const d = les && /^!def ([^|]+)\|(.+)$/.exec(line); if (d) add('T', 'drama', d[1].trim(), d[2].trim(), `${DM}#${les}`, 130);
   }
 }
 

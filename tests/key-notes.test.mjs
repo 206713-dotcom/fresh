@@ -19,7 +19,7 @@ const FROM = {
   chemistry: 'subjects/chemistry/js/app.js', 'coordinated-science': 'subjects/coordinated-science/app.js', 'english-language': 'subjects/english-language.html',
   'english-literature': 'english-study-desk/course.js', mandarin: 'subjects/mandarin/js/app.js', 'chinese-second-language': 'subjects/mandarin/js/app.js',
   'chinese-first-language': 'subjects/mandarin/js/app.js', geography: 'subjects/geography/index.html', history: 'subjects/history.html', sociology: 'subjects/sociology/index.html',
-  economics: 'subjects/economics/index.html', 'business-studies': 'subjects/business/learn/site/app.js', music: 'subjects/music/index.html', 'physical-education': 'subjects/physical-education/index.html',
+  economics: 'subjects/economics/index.html', 'business-studies': 'subjects/business/learn/site/app.js', music: 'subjects/music/index.html', drama: 'subjects/drama/index.html', 'physical-education': 'subjects/physical-education/index.html',
   'dt-graphics': 'subjects/dt-graphics/site/app.js', physics: 'subjects/science.html', // Twistor itself has no link: that needs its maintainer
 };
 test('each site links to its key notes', () => {
