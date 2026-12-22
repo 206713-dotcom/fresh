@@ -245,6 +245,7 @@ select { width: 100%; padding: .4rem .8rem; font-weight: 400; font-size: 1rem; }
 .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; align-content: start; }
 .key { padding: 1.1rem 1.3rem 1.2rem; border-radius: var(--r); background: var(--card-2); } .key p { font: 400 1.06rem/1.55 var(--body); }
 .key.how { background: var(--good-bg); } .key.how b { color: var(--good); } .key.trap { background: var(--bad-bg); } .key.trap b { color: var(--bad); }
+.skill { scroll-margin-top: calc(var(--bar) + 1.4rem); }
 .n-grid { margin-top: 1.8rem; }
 .n-sec { container-type: inline-size; padding: 1.4rem 0 1.7rem; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--bar) + .6rem); break-inside: avoid; }
 .sheet > .n-sec { margin-top: 1.2rem; border: 0; }
@@ -259,7 +260,8 @@ select { width: 100%; padding: .4rem .8rem; font-weight: 400; font-size: 1rem; }
 .n-steps li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1.4rem; padding: .7rem 0; } .n-steps li + li { border-top: 1px solid var(--line-2); } .n-steps small { color: var(--ink-3); font: 400 .97rem/1.35 var(--display); }
 .n-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .9rem; }
 .n-col { padding: 1rem 1.2rem 1.1rem; border-radius: var(--r); background: var(--card-2); } .n-col b { font-weight: 500; font-size: 1.08rem; } .n-col p { margin-top: .5rem; font: 400 1.06rem/1.5 var(--body); }
-.n-col.yes { background: var(--good-bg); } .n-col.yes > b { color: var(--good); } .n-col.no { background: var(--bad-bg); } .n-col.no > b { color: var(--bad); }
+.n-col.yes { background: var(--good-bg); } .n-col.yes > b { color: var(--good); } .n-col.no { background: var(--bad-bg); } .n-col.no > b { color: var(--bad); } .n-col.no { color: inherit; font-weight: 400; }
+.skill > .fresh-fig { margin-inline: auto !important; }
 .n-graph { display: grid; gap: 1.4rem; align-items: center; } .n-graph > div { padding: 1rem; border-radius: var(--r); background: #0f2350; } .n-graph svg { display: block; width: 100%; height: auto; max-height: 26rem; }
 .n-recap { padding: 1.2rem 1.4rem; border-radius: var(--r); background: var(--gold-tint); } .n-recap li { display: flex; gap: .7rem; } .n-recap li::before { content: "✓"; color: var(--gold-ink); font-family: var(--display); font-weight: 600; } .n-recap li { display: block; padding-left: 1.7rem; text-indent: -1.7rem; } .n-recap li::before { display: inline-block; width: 1.7rem; text-indent: 0; }
 .n-say { grid-column: 1 / -1; padding-top: 1rem; border-top: 1px solid var(--line-2); color: var(--ink-2); font: 400 1.06rem/1.55 var(--body); max-width: 60rem; }
@@ -274,7 +276,7 @@ mark.hl { padding: 0 .12em; border-radius: .2em; color: inherit; background: lin
 
 /* ---------- questions ---------- */
 .practice { container-type: inline-size; padding: clamp(1rem, 1.8vw, 1.8rem); border-radius: var(--r); background: var(--card-2); scroll-margin-top: calc(var(--bar) + .8rem); }
-.sheet > .practice { margin: 1rem calc(-1 * clamp(0rem, 1vw, 1.2rem)) 0; }
+.skill > .practice { margin: 1rem calc(-1 * clamp(0rem, 1vw, 1.2rem)) 0; }
 .mock-q, .sc-try { container-type: inline-size; }
 .q { display: grid; gap: 1.1rem 2rem; } .ask { min-width: 0; }
 .passage { min-width: 0; padding: 1.1rem 1.3rem; border-radius: .9rem; background: var(--card); box-shadow: 0 1px 3px #0b1a3c14; font: 400 1.1rem/1.62 var(--body); }
@@ -438,7 +440,7 @@ mark.hl { padding: 0 .12em; border-radius: .2em; color: inherit; background: lin
   .tool table, .tool tbody, .tool tr, .tool td { display: block; } .tool thead { display: none; } .tool tr { padding: .8rem 0; border-top: 1px solid var(--line-2); } .tool table td { padding: .1rem 0; border: 0; } .meta { gap: .3rem .9rem; }
   .sheet { padding-bottom: 1.4rem; border-radius: 1rem; margin-inline: -.5rem; } .les-head { border-radius: 1rem 1rem 0 0; } .look1 { margin-top: 1.1rem; padding: 1rem 1.1rem; } .look1 p { font-size: 1.12rem; }
   .chips-row { flex-wrap: nowrap; margin-inline: -1.1rem; padding: 0 1.1rem .2rem; overflow-x: auto; scrollbar-width: none; } .chip { flex: none; }
-  .sheet > .practice { margin-inline: -.7rem; padding: 1rem .8rem; } .qnav .long { display: none; } .stepper { gap: .6rem; } .stepper a { padding: .8rem; } .more .button { width: 100%; }
+  .skill > .practice { margin-inline: -.7rem; padding: 1rem .8rem; } .qnav .long { display: none; } .stepper { gap: .6rem; } .stepper a { padding: .8rem; } .more .button { width: 100%; }
   .mock-types { display: flex; flex-direction: column; gap: .8rem; } .mock-type.sat-full { padding: 1.3rem 1.4rem 9.5rem; } .mock-type.sat-full .art { width: 12rem; left: 50%; right: auto; margin-left: -6rem; } .mock-shell { margin-inline: -.5rem; } .mock-top { gap: .5rem .7rem; padding: .7rem 1rem; } .mt-title { flex: 1 1 8rem; font-size: 1rem; line-height: 1.25; } .mock-top .timer { font-size: 1.25rem; } .mock-foot > .button { min-width: 0; padding-inline: 1rem; } .mock-foot .icon-btn { padding: 0 .7rem; font-size: .95rem; } .result-top { grid-template-columns: minmax(0, 1fr); padding: 1.2rem 1.2rem 0; } .result-top .art { display: none; } .print-row, .print-row > * { width: 100%; }
   .dash-stats { grid-template-columns: 1fr 1fr; gap: .7rem; } .dstat, .dstat:nth-child(n+4) { grid-column: auto; padding: .9rem 1rem; } .dstat:last-child { grid-column: 1 / -1; } .dstat > b { font-size: 2.1rem; } .rings { grid-template-columns: 1fr; } .dom-bars a { grid-template-columns: minmax(0, 1fr) 20% 3.8rem; gap: .7rem; } .badges { grid-template-columns: 1fr 1fr; } .focus-btns { flex-basis: 100%; } .focus-btns .button { flex: 1; }
   .facts { gap: 0; } .fact { padding: 1rem; } .stats dd { font-size: 1.9rem; } .flow { grid-template-columns: 1fr; } .flow svg { height: 3rem; transform: none; display: none; } .chips div { grid-template-columns: 1fr; gap: .1rem; } .lesson-card { flex-direction: row; } .lesson-card .tile-art { flex: 0 0 7.4rem; display: grid; align-items: center; padding: .6rem; } .lesson-card .tile-art .art { height: auto; } .lc-play { width: 2rem; height: 2rem; right: .4rem; bottom: .4rem; }
@@ -455,3 +457,5 @@ mark.hl { padding: 0 .12em; border-radius: .2em; color: inherit; background: lin
 body.print-open { overflow: hidden; }
 @media (max-width: 760px) { .print-doc { padding: 1.2rem; } }
 @media print { body.print-open { overflow: visible; background: #fff; } body.print-open > *:not(#print-area) { display: none !important; } #print-area { position: static; overflow: visible; background: #fff; } .no-print { display: none !important; } .print-doc { max-width: none; margin: 0; padding: 0; box-shadow: none; } .fresh-subject-bar, .bar, .side, .sky { display: none !important; } }
+/* on a very wide screen a lesson figure grows with the page */
+@media (min-width: 2200px) { .skill > .fresh-fig { zoom: 1.3; } }

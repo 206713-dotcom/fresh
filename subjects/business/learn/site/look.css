@@ -406,3 +406,7 @@ html[lang]:root body #start .lab-switch a, html[lang]:root body #start em { font
 html[lang]:root body #view > .page:only-child:not(:has(*)), html[lang]:root body #view > p:only-child { padding: 48px 4vw; font-size: 19px; }
 html[lang]:root body .pr-jump span { font-size: 13.5px; } html[lang]:root body .read span[style*="font-size:12"] { font-size: 13px !important; }
 html[lang]:root body .chip > b[data-bp-examiner] { margin-left: .35em; }
+/* The lesson figures (figs/place.js) go under the first visible heading with the right words. This title is not one of the notes, so it has no box of its own and they pass over it. */
+.fig-head h3 { display: contents; }
+/* an idea with a figure takes the whole row, and so does one left alone beside the gap that makes */
+html[lang]:root body .notes > .lk-idea:has(> .fresh-fig), html[lang]:root body .notes > .lk-idea:has(> .fresh-fig) + .lk-idea:has(+ .is-wide) { grid-column: 1 / -1; }

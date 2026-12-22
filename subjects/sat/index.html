@@ -11,7 +11,7 @@
 <script src="../../gis-points.js?v=9" onerror="var s=document.createElement('script');s.src='gis-points.js';document.head.appendChild(s)"></script>
 <script src="../../fresh-class.js?v=1" data-subject="sat" defer></script>
 <link rel="stylesheet" href="../chemistry/fonts.css?v=quilio-2711">
-<link rel="stylesheet" href="sat.css?v=1">
+<link rel="stylesheet" href="sat.css?v=2">
 <script>if(location.hash.length>1&&location.hash!=='#home')document.documentElement.classList.add('sat-deep')</script>
 <script src="../../figs/place.js?v=2" data-subject="sat" defer></script>
 </head>
@@ -344,7 +344,7 @@
 </div>
 
 <script src="art.js?v=1"></script>
-<script src="sky.js?v=1"></script>
+<script src="sky.js?v=2"></script>
 <script src="sat-bank.js?v=3"></script>
 <script>
 (() => {
@@ -1198,6 +1198,8 @@
     domainsEl.appendChild(practice);
     domainsEl.insertAdjacentHTML('beforeend', `<div class="more"><div><b>Want it timed?</b><p>Eight questions on this skill at the real test’s pace.</p></div><button type="button" class="button gold" data-timed>Timed quiz on this skill <span aria-hidden="true">→</span></button></div>${stepper(at(SKILLS[i - 1]), at(SKILLS[i + 1]))}`);
     [...domainsEl.querySelectorAll('[data-timed]'), ...contents.querySelectorAll('[data-timed]')].forEach(b => b.addEventListener('click', () => startQuiz({ skill: s.id })));
+    // everything sits in one box named after the skill, which the figures (figs/places.js) look for
+    const own = document.createElement('div'); own.id = 's-' + s.id; own.className = 'skill'; own.append(...domainsEl.childNodes); domainsEl.append(own);
     // carry on at the first question not tried yet, then at the first one still to get right
     const first = f => s.qs.findIndex(f);
     let index = first(q => !progress[q.id] && !attempts[q.id]);

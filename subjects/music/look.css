@@ -711,3 +711,5 @@ main.is-home+footer{border-top:4px solid var(--brass)}
 }
 @media(prefers-reduced-motion:reduce){a:hover>.set-pic .art{transform:none}}
 @media print{.set-art,.bar,.hall-pic,.curt-pic{display:none}}
+/* on a very wide screen a lesson figure grows with the page */
+@media (min-width: 2200px) { .sr-world .fresh-fig { zoom: 1.5; } }

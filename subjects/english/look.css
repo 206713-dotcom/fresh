@@ -963,3 +963,5 @@ html[data-paper-active] .ls #paper-mock-app > .actions [data-submit] { backgroun
   .ls :is(.ls-tile, .ls-way, .xt-card, .quiz-paths .panel, .quiz-topics a, .dk-jump a, .ls-covers button):hover, .ea-thing:hover .ea-lift, .ea-thing:focus-visible .ea-lift { transform: none !important; }
 }
 @media print { .ls-bar, .ls-foot, .ls-art, .ls .xt-rail { display: none !important; } .ls-band { background: none; color: #000; } }
+/* on a very wide screen a lesson figure grows with the page */
+@media (min-width: 2200px) { .xt-sec .fresh-fig { zoom: 1.4; } }

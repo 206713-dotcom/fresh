@@ -228,7 +228,7 @@ window.FRESH_FIGS = {"history":[["hi-1848","1848: the year of revolutions, month
 ["ie-types","Read the last line: which essay is it?","sim",[["w-2-1","The five question types"]]],
 ["ie-intro","Two sentences do the whole job","sim",[["w-2-3","The introduction: paraphrase, then answer"]]]],"cs":[["cp-shift","Two’s complement: the first bit is negative","sim",[["/topic/1/learn/1.1","Two’s complement for negative numbers"]]],
 ["cp-chain","Tamper with a blockchain","sim",[["/topic/5/learn/5.2","Why blockchain is hard to tamper with"]]],
-["cp-sql","Which records does the query return?","sim",[["/topic/9/learn/9.3","WHERE"]]]],"python":[["py-swap","A variable is a name for one value","sim",[["lesson/variables","Lesson notes"]]],
+["cp-sql","Which records does the query return?","sim",[["/topic/9/learn/9.3","Filtering records with WHERE"]]]],"python":[["py-swap","A variable is a name for one value","sim",[["lesson/variables","Lesson notes"]]],
 ["py-if","Which branch runs?","sim",[["lesson/conditions","Lesson notes"]]],
 ["py-loop","A total that grows","sim",[["lesson/loops","Lesson notes"]]],
 ["py-while","A while loop checks before every round","sim",[["lesson/while","Lesson notes"]]],

@@ -357,7 +357,7 @@
   .notes .ideas { grid-template-columns: 1fr 1fr; gap: 18px; }
   .notes .ideas > .idea:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .idea.has-viz { grid-template-columns: 52px minmax(0, 1fr) minmax(0, 260px); }
-  .fxs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+  .fxs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
   .fxs > .fx { margin: 0; }
   .fxs > .fx:last-child:nth-child(odd), .fxs > .fx:has(.fx-pv[open]) { grid-column: 1 / -1; }
   .fx-f { font-size: 28px; }
@@ -391,3 +391,5 @@
 .gate-word { width: max-content; max-width: calc(100vw - 48px); }
 #view .fr-t small { font-size: 13px; }
 @media (min-width: 900px) { .lvtabs { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* a formula too wide for its card goes on to the next line instead of being cut at the edge */
+.fx-f .katex-display > .katex { white-space: normal; }
