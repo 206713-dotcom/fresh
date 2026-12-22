@@ -2906,10 +2906,10 @@
     s += P('M108 60 L114 124 L126 124 L132 60 Z', { f: MOLTEN, s: INK, w: 1.2 }) + R(114, 118, 52, 10, { f: MOLTEN, s: INK, w: 1.2 });
     s += P('M276 60 L280 112 L256 112 L260 120 L290 120 L292 60 Z', { f: MOLTEN, s: INK, w: 1.2 });
     s += P('M70 20 L126 20 L118 44 L78 44 Z', { f: '#5f6b7a', s: INK, w: 1.2, t: 'rotate(22 98 32)' }) + P('M124 46 Q124 54 120 60', { s: MOLTEN, w: 6 });
-    s += T(350, 96, 'cope', { a: 'e', sz: 11, c: INK, b: 700 }) + T(350, 170, 'drag', { a: 'e', sz: 11, c: INK, b: 700 });
+    s += T(333, 100, 'cope', { a: 'e', sz: 11, c: INK, b: 700 }) + T(333, 174, 'drag', { a: 'e', sz: 11, c: INK, b: 700 });
     s += LD(120, 70, 36, 90, 'sprue', { a: 'e', sz: 10 }) + LD(140, 123, 100, 222, 'runner', { a: 'm', dy: 0, sz: 10 }) + LD(210, 140, 210, 222, 'mould cavity', { a: 'm', dy: 0, sz: 10 });
-    s += LD(284, 70, 330, 40, 'riser', { sz: 10 }) + LD(330, 130, 372, 130, 'parting line', { a: 'e', dy: -6, sz: 10 });
-    s += T(60, 16, 'ladle', { sz: 10, c: INK3 });
+    s += LD(284, 70, 330, 40, 'riser', { sz: 10 }) + LD(340, 130, 354, 124, 'parting\nline', { sz: 10 });
+    s += T(24, 32, 'ladle', { sz: 10, c: INK3 });
     s += T(14, 250, 'pattern (with draft) rammed in sand, removed, metal poured in', { sz: 9.5, c: INK3 });
     return s;
   });

@@ -173,6 +173,9 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 ### DT Graphics (subjects/dt-graphics)
 - Built to match Blueprint (subjects/design-and-technology): its fonts, colours, left rail and phone tab bar. index.html is a small shell; the lectures are site/lectures.js, the pages site/app.js; sketch.js, workshop.js and windtunnel.js load only when opened. When changing a file, bump its `?v=` in index.html (or `V` in app.js for the ones that load later). A question's `a` (its mark scheme) is saved by position: never reorder it.
 
+### Design & Technology (Blueprint, subjects/design-and-technology)
+- A lesson opens one part at a time (`#<lesson id>/<n>`; the plain address resumes at the saved place, `dt.place`), each part ending with the question its section names in `ask`; "Show the whole sheet on one page" keeps the long view. Check yourself must keep offering every multiple-choice question, as the Planner ticks from them. Content format: site/content/FORMAT.md.
+
 ### GCSE PE (subjects/physical-education)
 - Labelled diagrams (figs.js, drawn in code as inline SVG, loaded only on a Learn tab that has one) sit under their note by heading, with Hide labels to test yourself; `FIGGED` in pe.js counts them per topic, and tests/pe-study.test.mjs checks both. Every topic has at least one. New ones are drawn 360 wide with `tall()`, so they fit a phone without swiping.
 - `ck` in a note (data/topics/*.json) is the number of the quiz question shown under it as a Quick check; add quiz questions at the end so these keep pointing at the right one.

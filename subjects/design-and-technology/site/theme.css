@@ -53,7 +53,7 @@ body { background-color: var(--sky);
 select:focus-visible, input[type=search]:focus-visible, input[type=text]:focus-visible { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-l); }
 
 /* cards: the material strip along the top edge, a lift on hover */
-.next-card, .job, .tool-card, section.part, .m-card:not(.lab-card), .mcq, .wq, .paper-jump a {
+.next-card, .job, .tool-card, section.part:not(.film-part), .m-card:not(.lab-card), .mcq, .wq, .paper-jump a {
   background: var(--mat) top / 100% 3px no-repeat, var(--paper); }
 .next-card, .job, .tool-card, .paper-jump a, .spec-pn a { transition: transform .2s, border-color .2s, box-shadow .2s; }
 a.next-card:hover, .job:hover, a.tool-card:hover, .paper-jump a:hover, .spec-pn a:hover { border-color: var(--blue); box-shadow: var(--shadow-up); }
@@ -145,7 +145,7 @@ html[data-dl-theme="molten"] .reg-paper { background-image: linear-gradient(100d
 html[data-dl-theme="diamond"] { --blue: #0891b2; --blue-d: #164e63; --blue-l: #cff6fc; --blue-ll: #f0fdff; --sky: #eefbfd; --sky-2: #dbf3f7; --line: #d2ecf1; --line-2: #8fdbe8; --paper-2: #f9feff; }
 html[data-dl-theme="diamond"] { --tdk: #083344; --tdk2: #155e75; }
 html[data-dl-theme="diamond"] .reg-paper { background-image: linear-gradient(100deg, #083344, #155e75 70%, #0891b2); }
-html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) :is(.check, .lab-card, .wq-marks, .wl-m, .clock, .chip[aria-pressed="true"]) { background-color: var(--tdk); border-color: var(--tdk); }
+html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) :is(.check, .lab-card, .wq-marks, .wl-m, .clock, .chip[aria-pressed="true"]:not(.film-voice)) { background-color: var(--tdk); border-color: var(--tdk); }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) .reg-paper { background-color: var(--tdk); background-image: linear-gradient(100deg, var(--tdk), var(--tdk2)); }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) .reg-paper small { color: color-mix(in srgb, #fff 70%, var(--blue-l)); }
 html:is([data-dl-theme]:not([data-dl-theme=""]), [data-dl-holiday]) :where(.btn:not(.ghost), .yr button[aria-checked="true"], .tbl thead th) { background: linear-gradient(180deg, var(--tdk2), var(--tdk)); border-color: var(--tdk); }

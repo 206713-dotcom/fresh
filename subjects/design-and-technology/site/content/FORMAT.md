@@ -50,6 +50,12 @@ CHALLENGE, GLOSS, PATH, TOPICS and the page text in PAGES): every fact in it for
 - `syllabus`: the point ids (or subtopic ids) it teaches, for each edition it belongs to.
 - `sections`: 5–10 sections, 70–240 words each (much more depth than the old app: every syllabus point taught fully, with examples, reasons and comparisons), plain text, British spelling, your own words (never copy revision sites).
   Write to the command words: describe, explain, compare, evaluate.
+  A lesson opens one section at a time, so each must stand on its own. In `p`, a line starting `1. `, `2. ` … is a numbered step
+  (start each list at 1), a line starting `- ` is a list item, and `A typical part reads: "…"` is shown as an exam question.
+  `ask` (optional) is the question at the end of the section: the id of one of the lesson's `mcq`, or the number (from 0) of one of its
+  `cards` to say from memory. Ask only what that section has just taught.
+- `after` (on a table or diagram, and in `data/figure-map.json`): the section it follows, counting from 0 through every section of the lesson,
+  whatever its `editions`. In a year without that section it follows the one before.
 - `tables`: at least one (2–6 columns, 2–10 rows, short cells).
 - `diagrams`: at least one; kinds and fields (labels 1–5 words):
   `flow` steps[3–6] · `cycle` steps[3–6] · `compare` left/right {title, items} · `list` items · `bars` items [["label", n]], unit ·
