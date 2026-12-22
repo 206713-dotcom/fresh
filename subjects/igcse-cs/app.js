@@ -10,8 +10,9 @@ import {SIMS, mountSim} from './sims.js?v=cs-4';
 import {diagramFor} from './diagrams.js?v=4';
 import {guidedPage, mountGuided} from './guided.js?v=9';
 import {figuresAt, hasFigures} from './figures.js?v=3';
-import {testsPage, mountTests} from './tests.js?v=2';
+import {testsPage, mountTests} from './tests.js?v=3';
 import {modelParts, mountCode, onFill, questionParts, isCode} from './question-parts.js?v=1';
+import {art, board, dress} from './look-art.js?v=1';
 
 const TOPICS = [...PAPER1, ...PAPER2];
 const ALLTOOLS = [...SIMS, ...TOOLS];
@@ -180,7 +181,7 @@ function shell(body) {
 }
 
 /* ---------------- home ---------------- */
-const ICON = {sort: '▥', gates: '⊃', fde: '⟳', errors: '✓', encrypt: '🔑', convert: '⇄', add: '+', twos: '±', filesize: '▤', logic: '∧'};
+const ICON = {sort: '▥', gates: '⊃', fde: '⟳', errors: '✓', encrypt: '⊕', convert: '⇄', add: '+', twos: '±', filesize: '▤', logic: '∧'};
 let oneQ = null, oneD = null;
 function newOneQ() { const t = TOPICS[(Math.random() * TOPICS.length) | 0]; oneQ = {t: t.id, i: (Math.random() * t.questions.length) | 0, pick: null}; }
 function newOneD() { const all = buildTerms(TOPICS); oneD = all[(Math.random() * all.length) | 0]; }
@@ -222,14 +223,13 @@ function home() {
   const card = t => {
     const s = topicStats(t);
     return `<a class="topic-card t-${esc(t.id)}" href="${href('topic', t.id)}">
-      <div class="topic-card-top"><span class="topic-emoji" aria-hidden="true">${esc(t.emoji || '📘')}</span><span class="chip">Topic ${esc(t.id)}</span></div>
+      <span class="tc-art">${art(t.id)}</span><div class="tc-body"><span class="chip">Topic ${esc(t.id)}</span>
       <h3>${esc(t.title)}</h3><p>${esc(t.subtitle)}</p>
       <div class="meter" aria-label="${s.mastery}% mastery"><span style="width:${s.mastery}%"></span></div>
-      <div class="topic-card-foot"><span>${t.subtopics.length} lessons · ${s.q} questions</span><strong>${s.mastery}%</strong></div></a>`;
+      <div class="topic-card-foot"><span>${t.subtopics.length} lessons · ${s.q} questions</span><strong>${s.mastery}%</strong></div></div></a>`;
   };
   return `<div class="lp">
-  <section class="hero lp-hero" data-fx="net">
-    <canvas class="fx-canvas" aria-hidden="true"></canvas>
+  <section class="hero lp-hero">
     <div class="lp-copy">
       <p class="eyebrow">Cambridge IGCSE · 0478 · Exams 2026–2028</p>
       <h1>Computer Science,<br><em>one objective at a time.</em></h1>
@@ -237,15 +237,12 @@ function home() {
       <div class="hero-actions">
         ${last ? `<a class="btn btn-sun" href="${href('topic', last.id, store.last.tab || 'learn', store.last.sub || '')}">Continue: ${esc(last.title)} →</a>` : `<a class="btn btn-sun" href="${href('topic', '1')}">Start learning →</a>`}
         <a class="btn btn-ghost" href="${href('test')}">Level test</a>
-        <a class="btn btn-ghost" href="${href('revise')}">⚡ Flashcards</a>
+        <a class="btn btn-ghost" href="${href('revise')}">Flashcards</a>
       </div>
     </div>
-    <div class="lp-scene">
-      <div class="lp-scene-head"><strong class="lp-scene-name">${esc(sc.name)}</strong><small>One big idea from the course, drawn live.</small></div>
-      <div class="lp-scene-stage"><canvas aria-label="Live animation" role="img"></canvas></div>
-      <div class="lp-scene-chips" role="group" aria-label="Choose a live scene">${SCENES.map(x => `<button type="button" data-scene="${x.id}" aria-pressed="${x.id === sc.id}">${esc(x.name)}</button>`).join('')}</div>
-      <details class="lp-what"><summary>What you are looking at</summary><p>${esc(sc.what)}</p></details>
-      <a class="lp-scene-go" href="${href('topic', sc.topic)}">Learn it in Topic ${esc(sc.topic)} →</a>
+    <div class="lp-board">
+      ${board({href: n => href('topic', n), title: n => `Topic ${n}: ${esc(topicById(n).title)}`, of: n => all[TOPICS.indexOf(topicById(n))].mastery, label: 'The ten topics as the parts of a circuit board'})}
+      <p class="lp-board-cap" aria-hidden="true"><span data-boardcap>Every part is a topic. Tap one to open it.</span></p>
     </div>
   </section>
 
@@ -268,18 +265,6 @@ function home() {
     <p>${weakest ? `<strong>Suggested focus:</strong> ${esc(weakest[0].title)} is your lowest topic so far (${weakest[1].mastery}%). <a href="${href('topic', weakest[0].id, 'practice')}">Practise it →</a>` : 'Your progress is saved in this browser. Tick objectives, answer questions and mark written answers to fill the rings.'}</p>
   </section>
 
-  <section class="lp-sims">
-    <p class="eyebrow">Simulations</p>
-    <h2>Do not just read about it. Run it.</h2>
-    <p class="lp-sub">Step a bubble sort, switch logic gates, follow an instruction through the CPU, corrupt a byte and catch the error.</p>
-    <div class="lp-sim-grid">${ALLTOOLS.map(x => `<a class="tool-card t-${esc(x.topic || {logic: 10}[x.id] || 1)}" href="${href('tools', x.id)}"><span class="tool-ico" aria-hidden="true">${esc(ICON[x.id] || x.icon || '⚙')}</span><strong>${esc(x.name)}</strong><small>${esc(x.blurb || 'A calculator that shows every step of the working.')}</small></a>`).join('')}</div>
-  </section>
-
-  <section class="lp-duo">
-    <div class="card lp-one" id="lp-oq">${oneQHtml()}</div>
-    <div class="card lp-one" id="lp-od">${oneDHtml()}</div>
-  </section>
-
   <section class="lp-path" id="topics">
     <p class="eyebrow">Ten topics, two papers</p>
     <h2>Start where you are.</h2>
@@ -292,16 +277,38 @@ function home() {
 
   <div class="cs-launch-pair">
     <a class="cs-desk-launch" href="${href('exam')}">
-      <span class="cs-desk-icon" aria-hidden="true">&gt;_</span>
+      <span class="cs-desk-art">${art('exam', '#ab2f45')}</span>
       <span><strong>Exam Practice Desk</strong><small>Practise pseudocode, 15-mark scenarios, trace tables, SQL and more.</small></span>
       <span class="cs-desk-arrow" aria-hidden="true">→</span>
     </a>
     <a class="cs-desk-launch" href="../pyquest/index.html#pseudo">
-      <span class="cs-desk-icon" aria-hidden="true">▶</span>
+      <span class="cs-desk-art">${art('runner', '#1b5cb4')}</span>
       <span><strong>Pseudocode runner</strong><small>Run your own pseudocode, step through it line by line, and see its trace table and Python.</small></span>
       <span class="cs-desk-arrow" aria-hidden="true">→</span>
     </a>
   </div>
+
+  <section class="lp-sims">
+    <div class="lp-lab">
+      <div><p class="eyebrow">Simulations</p>
+        <h2>Do not just read about it. Run it.</h2>
+        <p class="lp-sub">Step a bubble sort, switch logic gates, follow an instruction through the CPU, corrupt a byte and catch the error.</p>
+        <div class="lp-scene-chips" role="group" aria-label="Choose a live scene">${SCENES.map(x => `<button type="button" data-scene="${x.id}" aria-pressed="${x.id === sc.id}">${esc(x.name)}</button>`).join('')}</div>
+      </div>
+      <div class="lp-scene">
+        <div class="lp-scene-head"><strong class="lp-scene-name">${esc(sc.name)}</strong><small>One big idea from the course, drawn live.</small></div>
+        <div class="lp-scene-stage"><canvas aria-label="Live animation" role="img"></canvas></div>
+        <details class="lp-what"><summary>What you are looking at</summary><p>${esc(sc.what)}</p></details>
+        <a class="lp-scene-go" href="${href('topic', sc.topic)}">Learn it in Topic ${esc(sc.topic)} →</a>
+      </div>
+    </div>
+    <div class="lp-sim-grid">${ALLTOOLS.map(x => `<a class="tool-card t-${esc(x.topic || {logic: 10}[x.id] || 1)}" href="${href('tools', x.id)}"><span class="tool-ico" aria-hidden="true">${esc(ICON[x.id] || x.icon || '⚙')}</span><strong>${esc(x.name)}</strong><small>${esc(x.blurb || 'A calculator that shows every step of the working.')}</small></a>`).join('')}</div>
+  </section>
+
+  <section class="lp-duo">
+    <div class="card lp-one" id="lp-oq">${oneQHtml()}</div>
+    <div class="card lp-one" id="lp-od">${oneDHtml()}</div>
+  </section>
 
   <section class="how lp-how">
     <h2>How a topic works</h2>
@@ -351,9 +358,8 @@ function topicPage() {
   return `<header class="topic-head cs-head t-${esc(t.id)}">
     <p class="crumbs"><a href="#/">Computer Science</a><span>Paper ${t.paper}</span><span>Topic ${esc(t.id)}</span></p>
     <p class="kicker">Paper ${t.paper} · Topic ${esc(t.id)}</p>
-    <div class="topic-title"><div><h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p></div>
-      <div class="ring small" style="--p:${s.mastery}"><div><strong>${s.mastery}%</strong></div></div></div>
-    <p class="cs-head-links"><a href="../key-notes/#computer-science/t${esc(t.id)}">Key notes</a> <a href="${href('activities', t.id, 'match')}">Class activities</a></p>
+    <div class="topic-title"><div><h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p></div></div>
+    <p class="cs-head-links"><span class="cs-head-got"><i style="--p:${s.mastery}"></i>${s.mastery}% mastery</span> <a href="../key-notes/#computer-science/t${esc(t.id)}">Key notes</a> <a href="${href('activities', t.id, 'match')}">Class activities</a></p>
   </header>
   <div class="ide t-${esc(t.id)}">
     ${explorer(t)}
@@ -531,7 +537,7 @@ function cards(t) {
 function toolsPage() {
   const tab = x => `<a href="${href('tools', x.id)}" class="${route.tool === x.id ? 'on' : ''}" ${route.tool === x.id ? 'aria-current="page"' : ''}>${esc(x.name)}</a>`;
   return `<header class="topic-head"><p class="crumbs"><a href="#/">Computer Science</a><span>Simulations &amp; tools</span></p>
-    <div class="topic-title"><span class="topic-emoji big" aria-hidden="true">${esc(ICON[route.tool] || ALLTOOLS.find(x => x.id === route.tool)?.icon || '⚙️')}</span><div><h1>Simulations &amp; tools</h1><p>Run the ideas yourself, then check your working on calculation questions. Every tool shows the method, not just the answer.</p></div></div>
+    <div class="topic-title"><div><h1>Simulations &amp; tools</h1><p>Run the ideas yourself, then check your working on calculation questions. Every tool shows the method, not just the answer.</p></div></div>
     <p class="tool-group">Simulations</p><nav class="tabs" aria-label="Simulations">${SIMS.map(tab).join('')}</nav>
     <p class="tool-group">Calculators</p><nav class="tabs" aria-label="Calculators">${TOOLS.map(tab).join('')}</nav></header>
   <section class="card tool" id="tool-root"></section>`;
@@ -589,6 +595,13 @@ function render(focus = false) {
   if (focus) { window.scrollTo({top: 0}); document.getElementById('main')?.focus({preventScroll: true}); }
 }
 window.addEventListener('hashchange', () => render(true));
+dress(app);
+// the board on the home page says which topic the pointer or the keyboard is on
+for (const type of ['pointerover', 'focusin']) app.addEventListener(type, e => {
+  const cap = app.querySelector('[data-boardcap]'); if (!cap) return;
+  const n = e.target.closest?.('.lk-board .lk-part')?.dataset.n;
+  if (n) cap.textContent = `Topic ${n}: ${topicById(n).title} · ${topicStats(topicById(n)).mastery}%`; else if (!e.target.closest?.('.lk-board')) cap.textContent = 'Every part is a topic. Tap one to open it.';
+});
 
 app.addEventListener('change', e => {
   const o = e.target.closest('[data-obj]');
@@ -610,8 +623,8 @@ app.addEventListener('click', async e => {
   const t = route.topic && topicById(route.topic);
   const el = sel => e.target.closest(sel);
   let x;
-  if ((x = el('[data-scene]'))) { home.scene = x.dataset.scene; const box = app.querySelector('.lp-scene'), sc = SCENES.find(z => z.id === home.scene);
-    box.querySelectorAll('[data-scene]').forEach(b => b.setAttribute('aria-pressed', String(b === x)));
+  if ((x = el('[data-scene]'))) { home.scene = x.dataset.scene; const box = app.querySelector('.lp-scene'), lab = app.querySelector('.lp-lab'), sc = SCENES.find(z => z.id === home.scene);
+    lab.querySelectorAll('[data-scene]').forEach(b => b.setAttribute('aria-pressed', String(b === x)));
     box.querySelector('.lp-scene-name').textContent = sc.name; box.querySelector('.lp-what p').textContent = sc.what; box.querySelector('.lp-scene-go').href = href('topic', sc.topic);
     box.querySelector('.lp-scene-go').textContent = `Learn it in Topic ${sc.topic} →`; mountScene(box, home.scene); return; }
   if ((x = el('[data-oq]'))) { if (oneQ.pick == null) { oneQ.pick = Number(x.dataset.oq); const q = topicById(oneQ.t).questions[oneQ.i]; if (oneQ.pick === q.correct) { const key = `${oneQ.t}:${oneQ.i}`; if (!store.mcq[key]) { store.mcq[key] = 1; save(); if (await earn(3, 'IGCSE question correct', 'mcq/' + key)) toast('+3 GIS Points'); } } paintOne(); } return; }
