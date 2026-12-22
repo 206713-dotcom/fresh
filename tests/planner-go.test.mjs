@@ -163,6 +163,14 @@ test('a task already reviewed before is left for the student to tick', () => {
   assert.deepEqual(P.ticked, ['b']);
 });
 
+test('another Practice Desk task for the same question part ticks an English session, once marked after the link was opened', () => {
+  const P = page([session('a', 'english', ['english:1'])], { 'fresh-english-0500:desk-marks': { 'summary-walking': [[9, 15, 1]] } });
+  P.open('a', 'english:1'); P.go.check();
+  assert.deepEqual(P.ticked, []);
+  P.put('fresh-english-0500:desk-marks', { 'summary-walking': [[9, 15, 1]], 'summary-garden': [[12, 15, Date.now() + 60000]] }); P.go.check();
+  assert.deepEqual(P.ticked, ['a']);
+});
+
 test('a link can set the pane its page opens on, and old links are forgotten', () => {
   const P = page([session('a', 'biology', ['biology:4'])]);
   P.open('a', 'biology:4', ['bio.pr', '{"topic":"t05","type":""}']);

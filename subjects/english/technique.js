@@ -7,14 +7,14 @@
    `done` to tick English Language sessions (planner-links.js), and a first pass earns GIS Points once per lesson. */
 (() => {
   'use strict';
-  const FILES = ['p1a', 'p1b', 'p2a', 'p2b'], V = '1';
+  const FILES = ['p1a', 'p1b', 'p2a', 'p2b'], V = '2';
   const KEY = 'fresh-english-0500:technique';
   const PAPER = {
     1: { name: 'Paper 1 · Reading', blurb: '2 hours · 80 marks · three texts, four questions of 20 marks' },
     2: { name: 'Paper 2 · Directed writing and composition', blurb: '2 hours · 80 marks · directed writing (40) and one composition (40)' },
     0: { name: 'Accuracy in both papers', blurb: 'Spelling, punctuation and grammar: the marks you keep by being careful' },
   };
-  const TASK = { comprehension: 'Comprehension', summary: 'Summary', language: 'Writer’s effects', extended: 'Extended response', directed: 'Directed writing', evaluation: 'Evaluating ideas', descriptive: 'Descriptive writing', narrative: 'Narrative writing' };
+  const TASK = { comprehension: 'Comprehension', summary: 'Summary', attitude: 'Writer’s attitude', 'short-language': 'Short language questions', language: 'Writer’s effects', extended: 'Extended response', directed: 'Directed writing', evaluation: 'Evaluating ideas', descriptive: 'Descriptive writing', narrative: 'Narrative writing' };
   const root = document.getElementById('xt');
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const paras = (s) => String(s || '').split(/\n\s*\n/).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');

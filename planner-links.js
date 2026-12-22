@@ -53,6 +53,7 @@
   const TQ = 'subjects/english/technique.html?from=planner#l/';
   // a lesson, its Practice Desk task, and the session's checklist (`todo`, ticked on the Planner: planner-go.js)
   const tq = (lid, name, task, todo) => Object.assign(pg(name, TQ + lid, task ? `${EN}&task=${task}#practice` : ''), { task: task || '', lid, todo });
+  const enWas = { attitude: 'summary', 'short-language': 'language' };   // the tasks these two lessons used to open: work done there still ticks
   const english = {
     topics: {
       0: Object.assign([
@@ -62,11 +63,11 @@
         tq('p1-q1-explain', 'Q1: Explain and suggest', 'comprehension', ['Read the Explain and suggest lesson: point, detail, explanation', 'Do Your turn: one developed point for each mark pair', 'Do the Check yourself (3 of 4 ticks this session)', 'Practise Q1 on the Practice Desk, timed: 25 minutes for the whole question'])], { each: true }),
       1: Object.assign([
         tq('p1-q2a-summary', 'Q2(a): Summary', 'summary', ['Read the Q2(a) Summary lesson: select, group, own words', 'Do Your turn, then count your words', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full summary on the Practice Desk, timed: 20 minutes, 120 words or fewer']),
-        tq('p1-q2b-attitude', 'Q2(b): Writer’s attitude', 'summary', ['Read the Q2(b) Writer’s attitude lesson', 'Do Your turn: name the attitude precisely, then prove it', 'Do the Check yourself (3 of 4 ticks this session)', 'Practise on the Practice Desk, timed: 7 minutes'])], { each: true }),
+        tq('p1-q2b-attitude', 'Q2(b): Writer’s attitude', 'attitude', ['Read the Q2(b) Writer’s attitude lesson', 'Do Your turn: name the attitude precisely, then prove it', 'Do the Check yourself (3 of 4 ticks this session)', 'Practise on the Practice Desk, timed: 7 minutes'])], { each: true }),
       2: Object.assign([
-        tq('p1-q3abc-short', 'Q3(a)–(c): Short language questions', 'language', ['Read the Q3(a)–(c) lesson', 'Do Your turn: one precise meaning for each word, in context', 'Do the Check yourself (3 of 4 ticks this session)', 'Practise on the Practice Desk, timed: 15 minutes']),
+        tq('p1-q3abc-short', 'Q3(a)–(c): Short language questions', 'short-language', ['Read the Q3(a)–(c) lesson', 'Do Your turn: one precise meaning for each word, in context', 'Do the Check yourself (3 of 4 ticks this session)', 'Practise on the Practice Desk, timed: 15 minutes']),
         tq('p1-q3d-effects', 'Q3(d): Writer’s effects', 'language', ['Read the Q3(d) Writer’s effects lesson: meaning, then effect', 'Do Your turn: three choices, each explained in context', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full Q3(d) on the Practice Desk, timed: 20 minutes, about 200–250 words'])], { each: true }),
-      3: [tq('p1-q4-extended', 'Q4: Extended response', 'extended', ['Read the Q4 Extended response lesson: every bullet, in the right voice', 'Plan Your turn in 5 minutes: one line for each bullet, with details from the text', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full Q4 on the Practice Desk, timed: 35 minutes, about 250–300 words'])],
+      3: [tq('p1-q4-extended', 'Q4: Extended response', 'extended', ['Read the Q4 Extended response lesson: every bullet, in the right voice', 'Plan Your turn in 5 minutes: one line for each bullet, with details from the text', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full Q4 on the Practice Desk, timed: 30 minutes, about 250–300 words'])],
       4: Object.assign([
         tq('p2-overview', 'Paper 2 at a glance', 'directed', ['Read Paper 2 at a glance: Q1(a), Q1(b), the composition, the time plan', 'Write your own 2-hour plan on a card and keep it for the mock', 'Do the Check yourself (3 of 4 ticks this session)', 'Plan a directed writing answer on the Practice Desk: 10 minutes']),
         tq('p2-q1b-letter-speech', 'Q1(b): Letters and speeches', 'directed', ['Read the Letters and speeches lesson: audience, purpose, register', 'Do Your turn: an opening for each form', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full Q1(b) on the Practice Desk, timed: 45 minutes, about 250–350 words']),
@@ -75,11 +76,11 @@
         tq('p2-q1a', 'Q1(a): The reading question', 'evaluation', ['Read the Q1(a) lesson: answer exactly what is asked, briefly', 'Do Your turn', 'Do the Check yourself (3 of 4 ticks this session)', 'Practise on the Practice Desk, timed: 10 minutes']),
         tq('p2-q1b-evaluate', 'Q1(b): Evaluating ideas', 'evaluation', ['Read the Evaluating ideas lesson: weigh both texts, then decide', 'Do Your turn: a plan that takes ideas from both texts', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full evaluation on the Practice Desk, timed: 45 minutes'])], { each: true }),
       6: Object.assign([
-        tq('p2-descriptive', 'Descriptive composition', 'descriptive', ['Read the Descriptive composition lesson: describe, don’t tell a story', 'Plan Your turn in 5 minutes: viewpoint, moment, a shape', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full description on the Practice Desk, timed: 1 hour, about 350–450 words']),
-        tq('p2-descriptive-craft', 'Building a description', 'descriptive', ['Read the Building a description lesson: paragraph by paragraph', 'Do Your turn: plan in 5 minutes, then write the opening', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full description on the Practice Desk, timed: 1 hour'])], { each: true }),
+        tq('p2-descriptive', 'Descriptive composition', 'descriptive', ['Read the Descriptive composition lesson: describe, don’t tell a story', 'Plan Your turn in 5 minutes: viewpoint, moment, a shape', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full description on the Practice Desk, timed: 55 minutes, about 350–450 words']),
+        tq('p2-descriptive-craft', 'Building a description', 'descriptive', ['Read the Building a description lesson: paragraph by paragraph', 'Do Your turn: plan in 5 minutes, then write the opening', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full description on the Practice Desk, timed: 55 minutes'])], { each: true }),
       7: Object.assign([
-        tq('p2-narrative', 'Narrative composition', 'narrative', ['Read the Narrative composition lesson: one key moment, a small cast', 'Plan Your turn in 5 minutes: opening, problem, turning point, ending', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full story on the Practice Desk, timed: 1 hour, about 350–450 words']),
-        tq('p2-narrative-craft', 'Openings, tension and endings', 'narrative', ['Read the Openings, tension and endings lesson', 'Do Your turn: two openings, then pick the stronger', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full story on the Practice Desk, timed: 1 hour'])], { each: true }),
+        tq('p2-narrative', 'Narrative composition', 'narrative', ['Read the Narrative composition lesson: one key moment, a small cast', 'Plan Your turn in 5 minutes: opening, problem, turning point, ending', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full story on the Practice Desk, timed: 55 minutes, about 350–450 words']),
+        tq('p2-narrative-craft', 'Openings, tension and endings', 'narrative', ['Read the Openings, tension and endings lesson', 'Do Your turn: two openings, then pick the stronger', 'Do the Check yourself (3 of 4 ticks this session)', 'Write a full story on the Practice Desk, timed: 55 minutes'])], { each: true }),
       8: Object.assign([
         tq('spag-punctuation', 'Punctuation', '', ['Read the Punctuation lesson and fix its passage yourself first', 'Do the Check yourself (3 of 4 ticks this session)', 'Proofread your last Practice Desk answer for comma splices and apostrophes', 'Write your three most common slips in the Mistake notebook']),
         tq('spag-sentences', 'Sentences and words', '', ['Read the Sentences and words lesson', 'Do Your turn: rewrite the flat paragraph', 'Do the Check yourself (3 of 4 ticks this session)', 'Rewrite one paragraph of an old answer with varied sentences and sharper words'])], { each: true }),
@@ -89,7 +90,10 @@
     need: 1, unit: 'lesson or task done', whole: true,
     count: (pages, since) => pages.filter((x) => { try {
       if (x.lid && num(obj(obj(J(`${enKey}technique`)).done)[x.lid]) > (num(since) || 0)) return true;
-      return !!x.task && (localStorage.getItem(`${enKey}review:${x.task}`) === '1' || num(obj(J(`${enKey}submitted:${x.task}`)).submittedAt) > 0);
+      if (!x.task) return false;
+      // the task linked, or any other marked since then for the same question part (their ids start the same: summary, summary-garden …)
+      if (Object.entries(obj(J(`${enKey}desk-marks`))).some(([k, v]) => k.startsWith(x.task + '-') && num(((v || [])[v.length - 1] || [])[2]) > (num(since) || 0))) return true;
+      return [x.task, enWas[x.task]].some((t) => t && (localStorage.getItem(`${enKey}review:${t}`) === '1' || num(obj(J(`${enKey}submitted:${t}`)).submittedAt) > 0));
     } catch { return false; } }).length,
   };
 
