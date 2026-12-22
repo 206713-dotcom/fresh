@@ -513,8 +513,8 @@ body.lk.sky.cs-igcse .cs-practice .cs-card h2 { font: 600 clamp(28px, 2.8vw, 38p
 body.lk.sky.cs-igcse .cs-practice .cs-card > p { font: 400 17px/1.55 var(--q-body); }
 /* the question chooser: one bar in the desk's own rose, with quiet buttons, so the one dark button is the student's answer */
 body.lk.sky.cs-igcse .cs-practice .cs-question-tools { padding: 14px 18px 16px; border: 0; border-radius: 14px; background: #fbeef0; }
-body.lk.sky.cs-igcse .cs-practice .cs-question-tools label { font: 500 15.5px/1.3 var(--q-display); color: var(--q-ink); }
-body.lk.sky.cs-igcse .cs-practice .cs-question-tools :is(select, input) { min-height: 48px; margin: 6px 0 0; border: 1px solid #d9b3ba; border-radius: 12px; background-color: #fff; font: 500 16.5px/1.2 var(--q-display); }
+body.lk.sky.cs-igcse .cs-practice .cs-question-tools label { display: grid; gap: 6px; margin: 0; font: 500 15.5px/1.3 var(--q-display); color: var(--q-ink); }
+body.lk.sky.cs-igcse .cs-practice .cs-question-tools :is(select, input) { min-height: 48px; height: 48px; margin: 0; border: 1px solid #d9b3ba; border-radius: 12px; background-color: #fff; font: 500 16.5px/1.2 var(--q-display); }
 body.lk.sky.cs-igcse .cs-practice .cs-question-tools select { width: 100%; }
 body.lk.sky.cs-igcse .cs-practice .cs-question-tools .cs-controls { flex-wrap: nowrap; margin: 0; }
 body.lk.sky.cs-igcse .cs-practice .cs-question-tools .cs-action, body.lk.sky.cs-igcse .cs-practice .cs-question-tools + .cs-controls .cs-action { border: 1px solid #d9b3ba; background: #fff; color: var(--q-ink); }
