@@ -150,7 +150,7 @@
   /* is v the value e rounded to the figures typed (at least 2, as Cambridge accepts 2 or 3)? 1500 J for 1470 J */
   function roundsTo(v, e, txt) {
     const [lo, hi] = sigRange(txt);
-    for (let n = Math.max(2, lo); n <= Math.max(2, hi); n++) if (Math.abs(roundSig(e, n) - v) <= 1e-9 * Math.max(1, Math.abs(v))) return true;
+    for (let n = Math.max(2, lo); n <= Math.max(2, hi); n++) if (Math.abs(roundSig(e, n) - v) <= 1e-9 * Math.abs(v)) return true;
     return false;
   }
   /* is a typed value (with its unit) the expected value (with its unit)? 'ok', 'conv' (right once converted), 'clash'
