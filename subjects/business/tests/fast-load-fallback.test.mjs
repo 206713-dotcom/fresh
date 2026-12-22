@@ -89,7 +89,7 @@ test('gzip path still uses the compressed bank name', async () => {
     const name = sec.loadName;
     const { EC, requested } = makeHarness({ gzip: true });
     await EC.load(name);
-    assert.deepEqual(requested, [`./data/gz/${sec.gz}`]);
+    assert.deepEqual(requested, [`./data/gz/${sec.loadName}.json.gz`]);
     /* the gz chunk copies were removed (only the old workspace read them): fast-load falls back to the plain chunk */
   }
 });

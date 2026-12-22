@@ -546,3 +546,6 @@ button.chip { cursor: pointer; }
 .mk-realstart { max-width: 720px; }
 .mk-realstart .btn-row { margin-top: 14px; }
 .pp-here { margin-left: 2px; font-weight: 600; }
+/* A diagram redrawn for Vertex (AMC and AIME papers) carries a small caption. */
+.mk-fig { margin: 0 0 16px; }
+.mk-fig .mk-img { margin-bottom: 4px; }

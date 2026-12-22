@@ -54,7 +54,8 @@ Each question
 - `img`: the diagram's file name (no `.png`), shown under the question, when there is one.
 - `c`: choice papers: the five options A–E, each a string (`$…$` for maths) or `{img: 'q24a'}` for a picture
   (`{img: 'q13a', wide: true}` for a long strip, shown the full width of the answer).
-- `a`: choice papers: the index of the right option (A = 0 … E = 4); integer papers: the number. Always from the
+- `a`: choice papers: the index of the right option (A = 0 … E = 4); integer papers: the number. When the organiser
+  accepted more than one answer, list them, the official first: `a: [80, 81]` (AIME II 2022 Q8). Always from the
   official solutions or answer key, never worked out alone.
 - `t`: the Vertex topic it practises most (an id from `js/catalog.js`, e.g. `ge-areas`), for feedback.
 - `s`: a short solution in our own words (1 to 4 sentences), from the official solution's idea. Proof papers:
@@ -66,6 +67,10 @@ Each question
 python3 tools/real-figs.py find paper.pdf /tmp/cands      # every diagram found, with its question and box
 python3 tools/real-figs.py cut paper.pdf 2 489 107 573 182 img/real/ukmt-smc-2025/q2.png
 ```
+
+A paper with no PDF to cut from (the AMC and AIME, whose text comes from the AoPS wiki's copy) has its diagrams redrawn
+as SVG: `img: 'q5.svg'` (the name with `.svg`), shown with the caption "Diagram redrawn for Vertex". Such a paper links
+`paper` and `solutions` to the AoPS wiki pages, and the credit line says so.
 
 `find` saves candidates to look at; copy the right ones (or `cut` a box by hand: page, then x0 y0 x1 y1 in PDF
 points from the top left) to `img/real/<id>/q<n>.png`, pictures in options as `q<n>a.png` … `q<n>e.png`. Look at

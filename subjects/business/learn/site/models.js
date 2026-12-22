@@ -137,6 +137,8 @@
     const body = frame(root, 'Cash-flow forecast', 'Closing balance = opening balance + cash in − cash out, and each month’s closing balance is the next month’s opening balance. Giving customers credit delays the cash in, and paying suppliers later holds it back a while longer.');
     const S = { open: 2000, sales: 6000, credit: 50, coll: 1, mat: 3000, supp: 0, run: 2200, kit: 1, eq: 4000, eqM: 2 };
     const machine = () => S.eq > 0 ? `Buy a ${money(S.eq)} machine in month ${S.eqM}` : `Buy the machine in month ${S.eqM}`;
+    const FLAG = '<i class="cf-flag" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1 11.6 10.9H.4z" fill="currentColor"/><path d="M6 4.4v2.9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="9.1" r=".85" fill="#fff"/></svg></i>';
+    const cells = k => CF_LABELS.map((_, i) => `<td data-cell="${k}${i + 1}"></td>`).join('');
     body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">
         ${slider('Opening balance', 0, 6000, 250, S.open, 'open')}
         ${slider('Sales each month', 2000, 10000, 250, S.sales, 'sales')}
@@ -144,12 +146,26 @@
         ${pick('Credit customers pay after', [[1, '1 month'], [2, '2 months'], [3, '3 months']], S.coll, 'coll')}
         ${slider('Materials each month', 0, 9000, 250, S.mat, 'mat')}
         ${pick('Materials paid for after', [[0, 'Straight away'], [1, '1 month'], [2, '2 months']], S.supp, 'supp')}
-        ${slider('Running costs each month', 0, 9000, 250, S.run, 'run')}
+        ${slider('Running costs each month', 0, 9000, 100, S.run, 'run')}
         ${slider('Machine price', 0, 40000, 500, S.eq, 'eq')}
         ${pick('Machine paid in', [[1, 'M1'], [2, 'M2'], [3, 'M3'], [4, 'M4'], [5, 'M5'], [6, 'M6']], S.eqM, 'eqM')}
         ${seg([[1, machine()], [0, 'No machine']], S.kit, 'kit')}
-        <div class="read"></div></div></div>`;
+        <div class="read"></div></div></div>
+      <div class="cf-scroll" role="region" aria-label="Cash-flow forecast, January to June" tabindex="0">
+        <table class="cf-table">
+          <caption class="sr">Six-month cash-flow forecast, in pounds per month</caption>
+          <thead><tr><th scope="col">£ per month</th>${CF_LABELS.map(m => `<th scope="col">${m}</th>`).join('')}</tr></thead>
+          <tbody>
+            <tr class="cf-in"><th scope="row">Cash in</th>${cells('in')}</tr>
+            <tr class="cf-out"><th scope="row">Cash out</th>${cells('out')}</tr>
+            <tr class="cf-net"><th scope="row">Net cash flow</th>${cells('net')}</tr>
+            <tr class="cf-open"><th scope="row">Opening balance</th>${cells('op')}</tr>
+            <tr class="cf-close"><th scope="row">Closing balance</th>${CF_LABELS.map((_, i) => `<td data-neg="${i + 1}">${FLAG}<span data-cell="cl${i + 1}"></span></td>`).join('')}</tr>
+          </tbody>
+        </table>
+      </div>`;
     const c = body.querySelector('canvas'), read = body.querySelector('.read');
+    const put = (k, v) => { const el = body.querySelector(`[data-cell="${k}"]`); if (el) el.textContent = v; };
     /* Beside the chart the control rail is tall (ten controls), so the chart grows to fill its column instead of
        leaving half the panel empty; stacked on a phone it keeps its own height. */
     const rail = body.querySelector('.ctl');
@@ -168,6 +184,14 @@
       });
       const buy = body.querySelector('[data-seg="kit"] button[data-v="1"]'); if (buy) buy.textContent = machine();
       const R = cfRows(S), low = R.reduce((a, r) => r.close < a.close ? r : a, R[0]);
+      /* The table reads the same rows the bars do, so the two can never disagree. */
+      R.forEach((r, i) => { const m = i + 1;
+        put('in' + m, money(r.inflow)); put('out' + m, money(r.outflow)); put('net' + m, money(r.net)); put('op' + m, money(r.open)); put('cl' + m, money(r.close));
+        const netTd = body.querySelector(`[data-cell="net${m}"]`), closeTd = body.querySelector(`[data-neg="${m}"]`);
+        if (netTd) netTd.classList.toggle('is-neg', r.net < 0);
+        if (closeTd) closeTd.classList.toggle('is-neg', r.close < 0); });
+      /* The number beside each slider is the value a screen reader should hear, not a bare position. */
+      body.querySelectorAll('input[type=range][data-k]').forEach(i => { const k = i.dataset.k; if (+i.value !== S[k]) i.value = S[k]; const o = i.parentElement.querySelector('b'); if (o) i.setAttribute('aria-valuetext', o.textContent); });
       read.innerHTML = `<span>Lowest closing balance</span><span class="big" style="color:${low.close < 0 ? C.red : 'inherit'}">${money(low.close)}</span><span>${low.close < 0 ? `In <b>${low.m}</b> the business would need an <b>overdraft</b> of ${money(-low.close)}. It could chase customers to pay sooner, delay paying suppliers or lease the machine instead.` : 'The balance stays positive all six months.'}</span><span><b>June closing balance:</b> ${money(R[5].close)}</span>`;
     }
     const L = loop(c, dt => { const R = cfRows(S); g.clearRect(0, 0, w, h); const pad = { l: 56, r: 14, t: 20, b: 34 }, lo = -10000, hi = 12000, Y = v => pad.t + (hi - v) / (hi - lo) * (h - pad.t - pad.b), cw = (w - pad.l - pad.r) / 6;

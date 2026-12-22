@@ -1,11 +1,12 @@
 /* The five minor Business fixes (v30) — each one gets a check that fails if the
  * fix is reverted, not a restatement of the code.
  *
- *   1. lesson numbers: every sheet block's old code maps to a real 2027 lesson,
- *      and no glossary term falls back to printing its old syllabus code;
+ *   1. lesson numbers: every sheet block's code maps to a real 0264 lesson and
+ *      the sheet cards print that owning lesson's number, and no glossary term
+ *      falls back to printing its old syllabus code;
  *   2. Word drop: the result is printed once, in the header, and the helper note
  *      is a block after the button row instead of a span inside it;
- *   3. the Explore "Revision notes" tile no longer shares the "Lessons" target;
+ *   3. the learn Explore "Revision notes" tile opens the revision notes tool page;
  *   4. the part 7 luxe.css block is Daylight-only, arena-only, no !important;
  *   5. the arena "VS" divider clears 4.5:1 on the painted arena and neither it
  *      nor the Daylight kicker rule can reach outside .bt-arena.
@@ -86,24 +87,34 @@ function codeOwnerFromApp() {
 }
 
 /* ---------- 1. lesson numbers ---------- */
-test('every sheet block is labelled with a real 2027 lesson number', (t) => {
+test('every sheet block is labelled with the number of the lesson that owns it', (t) => {
   const codes = syllabusCodes();
   const owner = codeOwnerFromApp();
+  const lessons = lessonList();
   const blocks = json('data/one-page-sheets.json').flatMap((sh) => sh.blocks.map((b) => b.code));
   assert.ok(blocks.length > 20, 'the sheets data still has blocks');
   assert.equal(new Set(blocks).size, blocks.length, 'no sheet number is printed twice');
   for (const code of blocks) {
     assert.ok(codes.has(code), `sheet block ${code} is not a 0264 syllabus code`);
-    assert.ok(owner(code), `sheet block ${code} has no owning lesson`);
+    const id = owner(code);
+    assert.ok(id, `sheet block ${code} has no owning lesson`);
+    assert.ok(lessons.some((l) => l.num === id), `sheet block ${code} maps to ${id}, which is not a lesson number`);
   }
 
-  // Every view prints the block's own 0264 code; no renumbering map is left.
-  const tools = read('learn/site/tools.js');
-  assert.match(tools, /Sheets\.block\(b,\s*b\.code\)/, 'tools.js labels each sheet with its own 0264 code');
-  assert.doesNotMatch(tools, /BizSheetLesson/, 'tools.js no longer remaps sheet numbers');
+  // Lesson pages and the printable sheets tool print the owning lesson's own
+  // number (the one in that lesson's header), never the block's sub-topic code.
   const app = read('learn/site/app.js');
-  assert.match(app, /Sheets\.block\(b,\s*b\.code\)/, 'app.js labels each sheet with its own 0264 code');
-  assert.doesNotMatch(app, /BizSheetLesson|const OLD = |const SHEET = /, 'the display-time renumbering maps are gone');
+  assert.match(app, /Sheets\.block\(b,\s*L\.num\)/, 'lesson sheet cards use the lesson number');
+  assert.doesNotMatch(app, /Sheets\.block\(b,\s*b\.code\)/, 'a lesson sheet card still prints its sub-topic code');
+  assert.match(app, /sheetLesson:\s*SHEET_LESSON/, 'app.js publishes the block -> lesson number map');
+  const tools = read('learn/site/tools.js');
+  assert.match(tools, /Sheets\.block\(b,\s*sheetNum\(b\.code\)\)/, 'the sheets tool labels each card with its lesson number');
+  assert.match(tools, /window\.BIZ\.sheetLesson/, 'the sheets tool reads the lesson map from app.js');
+
+  // Several blocks carry a sub-topic code that differs from their lesson
+  // number, so the label is a real mapping and not a coincidence of equal codes.
+  const differs = blocks.filter((code) => owner(code) !== code);
+  assert.ok(differs.length >= 10, `expected several blocks whose code differs from the lesson number, got ${differs.length}`);
 });
 
 test('no glossary term falls back to its old syllabus code', (t) => {
@@ -120,11 +131,8 @@ test('no glossary term falls back to its old syllabus code', (t) => {
     })
     .map((g) => g.term);
   assert.deepEqual(orphans, [], `terms that would print an old code: ${orphans.slice(0, 5).join(', ')}`);
-
-  // And the lesson-level labels use the block's own code, never a remap.
-  const app = read('learn/site/app.js');
-  assert.doesNotMatch(app, /Sheets\.block\(b,\s*L\.num\)/, 'a lesson sheet block uses the lesson number instead of its 0264 code');
-  assert.match(app, /Sheets\.block\(b,\s*b\.code\)/, 'lesson sheet blocks are labelled with their 0264 code');
+  // Sheet-card labels (the lesson's own number, not the sub-topic code) are
+  // checked in the first test above.
 });
 
 /* ---------- 2. Word drop footer ---------- */
@@ -157,6 +165,11 @@ test('the Word drop prints one result line and keeps the note out of the button 
 
   // "Try again" must reset the board, not silently keep the correct answers.
   assert.match(src, /if \(allRight\) resetLocal\(rel\.state\); else retryWrongGaps/, '"Try again" does not reset an all-correct board');
+
+  // The gap list is scoped to the block so the lesson's ".notes ol" reset
+  // (margin 0, padding-left 24px) cannot flatten its spacing and indent it.
+  assert.match(src, /\.ble-worddrop \.ble-gaps\{[^}]*margin:12px 0 0;[^}]*padding:0;/,
+    'the Word drop gap list no longer overrides the .notes ol reset');
 });
 
 /* ---------- 3. Revision notes tile ---------- */
@@ -169,15 +182,19 @@ test('the Explore Revision notes tile does not share the Lessons target', (t) =>
   assert.ok(lessons && notes, 'both tiles exist');
 
   assert.notEqual(notes.hrefs.learn, lessons.hrefs.learn, 'Revision notes still points where Lessons points');
+  assert.equal(notes.hrefs.learn, '#tool/compare', 'the learn tile does not open the revision notes page');
   assert.equal(lessons.hrefs.learn, '#business', 'the Lessons tile target changed');
-  assert.match(notes.hrefs.learn, /^#l\d+-\d+$/, `the learn href is not a lesson route: ${notes.hrefs.learn}`);
-  assert.match(notes.desc, /Key points/i, 'the tile description no longer mentions Key points');
+  assert.equal(notes.hrefs.workspace, '?open=lessons', 'the old workspace tile target was changed; only the learn site is in scope');
+  assert.match(notes.desc, /Revision notes/i, 'the tile description no longer describes the revision notes');
 
-  // The lesson it points at must exist.
-  const id = notes.hrefs.learn.slice(1);
-  const nums = new Set();
-  Object.values(json('data/lessons.json')).forEach((sec) => sec.lessons.forEach((l) => nums.add('l' + l.id.replace('.', '-'))));
-  assert.ok(nums.has(id), `the tile points at ${id}, which is not a lesson`);
+  // The route it points at must be the live revision-notes tool page on the
+  // learn site (compare: full notes + revision summaries), not a lesson.
+  const tools = read('learn/site/tools.js');
+  assert.match(tools, /PAGES\.compare\s*=\s*\(/, 'the learn site has a compare tool page');
+  const compareStart = tools.indexOf('PAGES.compare = ');
+  const compareEnd = tools.indexOf('PAGES.sheets = ', compareStart);
+  assert.ok(compareStart > 0 && compareEnd > compareStart, 'the compare page body is present');
+  assert.match(tools.slice(compareStart, compareEnd), /revision-summaries\.json/, 'the compare page loads the revision summaries');
 });
 
 /* ---------- 4 + 5. arena contrast blocks ---------- */

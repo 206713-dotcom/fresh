@@ -31,7 +31,7 @@
   var HINTS_KEY = 'ecbiz_interactive_lessons_hints_v1';
   var ACTIVE_KEY = 'ecbiz_interactive_lessons_active_v1';
   var STYLE_ID = 'biz-lesson-extras-style';
-  var VERSION = 'biz-G18';
+  var VERSION = 'biz-G21';
 
   /* Small scoped additions only. Everything else reuses learn classes (.panel,
      .chip, .kicker, .hm-note, .btn) and the live CSS custom properties. box-sizing
@@ -42,7 +42,7 @@
     '.ble-worddrop{margin:14px 0;padding:14px 16px;border:1px solid var(--line,#d7ddcd);border-radius:12px;background:var(--surface-practice,#f6f9e8);overflow:hidden;}',
     '.ble-worddrop h3{margin:6px 0 0;font:600 17px/1.35 var(--display,inherit);color:var(--ink,#192e28);}',
     '.ble-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between;}',
-    '.ble-gaps{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;}',
+    '.ble-worddrop .ble-gaps{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;}',
     '.ble-gaps li{line-height:1.5;}',
     '.ble-gaps li strong{display:block;margin:0 0 6px;font:600 16px/1.3 var(--display,inherit);color:var(--ink,#192e28);}',
     '.ble-gap{display:inline-block;min-height:32px;min-width:88px;margin:0 3px;padding:3px 8px;border:1px dashed #96a48f;border-radius:8px;background:var(--surface,#fffefa);color:var(--ink,#192e28);font:inherit;cursor:pointer;vertical-align:baseline;}',

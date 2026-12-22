@@ -785,9 +785,16 @@
     const st = { code: SECS.includes(arg) ? arg : String(S.get('chapterSheet', '1') || '1'), q: '' };
     let sheets = [];
     const blockText = b => JSON.stringify(b).toLowerCase();
+    /* A sheet block keeps its 0264 sub-topic code in the data, but the card a
+       student reads must show the number of the lesson that owns it — the same
+       number as that lesson's own header. app.js publishes the map. */
+    const sheetNum = c => (window.BIZ && window.BIZ.sheetLesson && window.BIZ.sheetLesson[c]) || c;
+    const cmpNum = s => String(s || '').split('.').map(Number);
     const cmpCode = (a, b) => {
-      const x = String(a.code || '').split('.').map(Number), y = String(b.code || '').split('.').map(Number);
+      const x = cmpNum(sheetNum(a.code)), y = cmpNum(sheetNum(b.code));
       for (let k = 0; k < Math.max(x.length, y.length); k++) { const d = (x[k] || 0) - (y[k] || 0); if (d) return d; }
+      const xa = cmpNum(a.code), ya = cmpNum(b.code);
+      for (let k = 0; k < Math.max(xa.length, ya.length); k++) { const d = (xa[k] || 0) - (ya[k] || 0); if (d) return d; }
       return 0;
     };
     function draw() {
@@ -796,7 +803,7 @@
       body.querySelectorAll('[data-bt="sel"]').forEach(b => b.classList.toggle('is-on', b.dataset.v === sh.code));
       body.querySelector('.bt-sheet').innerHTML = `<header class="bt-sheet-head" style="${secHue(sh.code)}"><div><p class="kicker">Section ${esc(sh.code)} · Chapter summary · Cambridge IGCSE Business 0264</p><h2>${esc(sh.title)}</h2>${sh.strap ? `<p>${esc(sh.strap)}</p>` : ''}</div><dl><div><dt>Topics</dt><dd>${blocks.length}</dd></div><div><dt>Panels</dt><dd>${panels}</dd></div></dl></header>
         ${q ? `<p class="bt-filter-note bt-noprint">${vis.length} of ${blocks.length} topics match “${esc(st.q)}” <button type="button" class="bt-link" data-bt="clr">Clear</button></p>` : ''}
-        <div class="sheets">${vis.map(b => window.Sheets ? window.Sheets.block(b, b.code) : `<section class="sheet-block"><h3>${esc(b.title)}</h3></section>`).join('')}</div>
+        <div class="sheets">${vis.map(b => window.Sheets ? window.Sheets.block(b, sheetNum(b.code)) : `<section class="sheet-block"><h3>${esc(b.title)}</h3></section>`).join('')}</div>
         <footer class="bt-sheet-foot"><span>EcBiz · Section ${esc(sh.code)} chapter summary · Cambridge IGCSE Business 0264</span><a class="bt-noprint" href="#s${esc(sh.code)}">Section ${esc(sh.code)} lessons ${ARROW}</a></footer>`;
       body.querySelector('.bt-sheet-pager').innerHTML = `${prev ? `<button type="button" class="bt-pg" data-bt="sel" data-v="${esc(prev.code)}"><small>Previous</small>← Section ${esc(prev.code)}: ${esc(prev.title)}</button>` : '<span></span>'}${next ? `<button type="button" class="bt-pg bt-pg-next" data-bt="sel" data-v="${esc(next.code)}"><small>Next</small>Section ${esc(next.code)}: ${esc(next.title)} →</button>` : '<span></span>'}`;
     }
