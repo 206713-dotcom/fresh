@@ -1,13 +1,14 @@
 /* PyQuest shows its product: every idea of the course as an object (pq-art.js), large on black at the top of each page and
    on white, blue and yellow tiles below. Loaded last, over pq-elements.css. Plain colour, no glows; the soft buttons stay.
    From 1800 px the whole site is drawn larger (zoom), so a big window is filled rather than left empty at the sides. */
-:root { --gut: clamp(18px, 3.4vw, 56px); --w: calc(100% - 2 * var(--gut)); --py: #1c6fe6; --sun: #ffbf1a; --sun-ink: #4a2f00; --good: #17733b; --good-bg: #e2f5e8; --bad: #b3261e; --bad-bg: #fdebe9; }
-@media (min-width: 1800px) { .pq-shell { zoom: 1.16; } }
-@media (min-width: 2300px) { .pq-shell { zoom: 1.34; } }
-@media (min-width: 3100px) { .pq-shell { zoom: 1.7; } }
+:root { --z: 1; --gut: clamp(18px, 3.4vw, 56px); --w: calc(100% - 2 * var(--gut)); --py: #1c6fe6; --sun: #ffbf1a; --sun-ink: #4a2f00; --good: #17733b; --good-bg: #e2f5e8; --bad: #b3261e; --bad-bg: #fdebe9; }
+@media (min-width: 1800px) { :root { --z: 1.16; } }
+@media (min-width: 2300px) { :root { --z: 1.34; } }
+@media (min-width: 3100px) { :root { --z: 1.7; } }
+.pq-shell { zoom: var(--z); }
 
 .pq-pic { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
-.pq-shell .main { overflow-x: clip; }
+.pq-shell .main { overflow-x: clip; min-height: calc(100svh / var(--z) - 98px); }
 .pq-shell .page > *:not(.page-head):not(.course-page-head):not(.quiz-shell):not(.level-intro) { width: var(--w); }
 .gn-in { width: var(--w); }
 .gn-links { gap: clamp(14px, 1.7vw, 26px); }
@@ -24,6 +25,9 @@
 :root[data-theme="light"] .pq-shell :is(.page-head, .course-page-head) p { color: var(--gray2); }
 .pq-shell .page > .page-head.pq-top, .pq-shell .quiz-shell > .page-head.pq-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42%); align-items: center; gap: 24px clamp(24px, 4vw, 72px); padding-block: clamp(24px, 3vw, 44px); }
 .pq-top-art { height: clamp(240px, 27vw, 400px); }
+/* where the work starts just below, the top is shorter */
+:is(.page-lesson, .page-lab, .page-pseudo, .page-quest, .page-checkpoint, .page-game) .pq-top-art { height: clamp(190px, 18vw, 270px); }
+.pq-shell :is(.page-lesson, .page-lab, .page-pseudo, .page-quest, .page-checkpoint, .page-game) > .page-head.pq-top { padding-block: clamp(16px, 1.8vw, 28px); margin-bottom: clamp(20px, 2vw, 32px); }
 .pq-top-small { padding-block: 20px !important; }
 .pq-top-small .pq-top-art { height: clamp(150px, 15vw, 220px); }
 .pq-shell .pq-top-small h1 { font-size: clamp(36px, 4.6vw, 64px); }
@@ -69,7 +73,7 @@
 .pq-scene > .pq-pic { height: auto; }
 .pq-scene .s-wheel { left: 1%; top: 0; width: 34%; }
 .pq-scene .s-cabinet { right: 0; top: 3%; width: 30%; }
-.pq-scene .s-laptop { left: 17%; top: 13%; width: 62%; }
+.pq-scene .s-laptop { left: 15%; top: 9%; width: 67%; }
 .pq-scene .s-laptop svg { display: block; width: 100%; height: auto; overflow: visible; }
 .pq-scene .s-box { left: 0; bottom: 0; width: 32%; }
 .pq-scene .s-machine { right: 0; bottom: 0; width: 34%; }
@@ -81,7 +85,8 @@
 .pq-shell :is(.home-lessons, .home-tools, .pq-course, .school-lessons) h2 { font: 700 clamp(30px, 3.4vw, 50px)/1.05 var(--sfd); letter-spacing: -.045em; margin: 0 0 20px; }
 .pq-shell .home-unit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 16px; overflow: visible; background: none; border-radius: 0; }
 .pq-shell .home-unit .course-example { display: flex; flex-direction: column; border-radius: 26px; background: #0b0d12; box-shadow: none; }
-.home-unit .course-example pre { flex: 1; font-size: clamp(14px, 1.15vw, 16px); max-height: none; }
+.home-unit .course-example pre { flex: 1; font-size: clamp(15px, 1.35vw, 19px); max-height: none; }
+.pq-shell .home-unit .example-result { min-height: 92px; font-size: 15px; background: #14171e; }
 .home-unit .unit-checkpoint { grid-column: 1 / -1; }
 
 /* lessons as tiles, each with its object */
@@ -95,7 +100,7 @@
 .pq-shell .course-lesson-list .course-lesson-row:not(:disabled):hover { padding: 18px 20px; background: #fff; transform: translateY(-3px); box-shadow: 0 14px 30px -14px rgba(20, 30, 60, .28); }
 .pq-shell .course-lesson-row:focus-visible { outline-offset: 3px; border-radius: 26px; }
 .course-lesson-art { grid-column: 1 / -1; height: clamp(120px, 11.5vw, 176px); padding: 4px 8px 12px; box-sizing: border-box; }
-.pq-shell .course-lesson-number { grid-column: 1; grid-row: 2; width: auto; color: var(--gray2); font: 600 14px var(--sf); text-align: left; margin: 0 !important; padding: 0 !important; background: none !important; }
+.pq-shell .course-lesson-number { grid-column: 1; grid-row: 2; width: auto; color: var(--gray2); font: 600 14px var(--sf); text-align: left !important; margin: 0 !important; padding: 0 !important; background: none !important; }
 .course-lesson-number::before { content: 'Lesson '; }
 .pq-shell .course-lesson-title { grid-column: 1 / -1; grid-row: 3; font: 700 clamp(18px, 1.55vw, 22px)/1.2 var(--sfd); letter-spacing: -.025em; }
 .pq-shell .course-lesson-status { grid-column: 2; grid-row: 2; font: 500 14px var(--sf); }
@@ -116,7 +121,7 @@
 .pq-shell .unit-checkpoint .btn-light { background: #fff; }
 
 /* the sixteen units, on black */
-.pq-shell .page > .pq-course { width: auto; margin: clamp(40px, 5vw, 80px) 0 !important; padding: clamp(36px, 4vw, 64px) var(--gut); background: #000; color: #f5f5f7; }
+.pq-shell .page > .pq-course { width: 100% !important; box-sizing: border-box; margin: clamp(40px, 5vw, 80px) 0 !important; padding: clamp(36px, 4vw, 64px) var(--gut); background: #000; color: #f5f5f7; }
 :root[data-theme="light"] .pq-shell .page > .pq-course { background: #fff; color: var(--ink); }
 .pq-shell .pq-course h2 { color: inherit; }
 .pq-course ol { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 36px) clamp(8px, 1vw, 18px); margin: 0; padding: 0; list-style: none; }
@@ -140,11 +145,13 @@
 .pq-shell .home-tool .pq-pic { width: 100%; height: clamp(120px, 12vw, 190px); }
 .pq-shell .home-tool strong { font: 700 clamp(20px, 1.8vw, 26px)/1.15 var(--sfd); letter-spacing: -.03em; }
 .pq-shell .home-tool small { margin-top: 5px; font-size: 15px; line-height: 1.4; color: var(--gray2); }
-.pq-shell .home-tool:is(.t-lab, .t-game) { grid-column: span 6; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: none; }
-.pq-shell .home-tool:is(.t-lab, .t-game) > span { order: -1; align-self: end; }
+.pq-shell .home-tool:is(.t-lab, .t-game, .t-topic, .t-cs) { grid-column: span 6; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: none; }
+.pq-shell .home-tool:is(.t-topic, .t-cs) { min-height: 0; }
+.pq-shell .home-tool:is(.t-lab, .t-game, .t-topic, .t-cs) > span { order: -1; align-self: end; }
 .pq-shell .home-tool:is(.t-lab, .t-game) .pq-pic { height: clamp(180px, 18vw, 270px); }
 .pq-shell .home-tool:is(.t-lab, .t-game) strong { font-size: clamp(28px, 2.8vw, 42px); }
 .pq-shell .home-tool:is(.t-lab, .t-lab:hover) { background: #0b0d12; color: #f5f5f7; }
+.pq-shell .home-tool:is(.t-lab, .t-game, .t-level) strong { color: inherit; }
 .pq-shell .t-lab small { color: #b4b8c2; }
 .pq-shell .home-tool:is(.t-level, .t-level:hover) { background: var(--sun); color: var(--sun-ink); }
 .pq-shell .home-tool:is(.t-game, .t-game:hover) { background: #0b3a8f; color: #fff; }
@@ -239,11 +246,14 @@
 .pq-shell .feedback.won strong { display: block; font: 700 clamp(21px, 2vw, 28px)/1.2 var(--sfd); letter-spacing: -.03em; }
 .pq-shell .feedback.won .btn { margin: 12px 0 0; background: #fff; color: #0b3a8f; }
 @keyframes pq-in { from { opacity: 0; transform: translateY(12px); } }
+.pq-shell .btn-small { min-height: 40px; padding: 8px 18px; border-radius: 980px; font-size: 15px; }
+.pq-shell .level-plan-card .btn { width: auto; }
+.pq-shell .code-input { height: clamp(17rem, 40vh, 27rem); }
 .pq-shell .run-help { border-radius: 20px; padding: 16px 20px; font-size: 16px; }
 
 /* ---------- quick quiz ---------- */
 .pq-shell .quiz-shell { width: auto; max-width: none; margin: 0; }
-.pq-shell .quiz-shell > *:not(.page-head) { width: min(1080px, var(--w)); margin-left: auto; margin-right: auto; box-sizing: border-box; }
+.pq-shell .quiz-shell > *:not(.page-head) { width: min(1240px, var(--w)); margin-left: auto; margin-right: auto; box-sizing: border-box; }
 .pq-shell .quiz-progress { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-size: 15px; }
 .pq-shell .quiz-shell .pq-segs { margin-bottom: 20px; }
 .pq-shell :is(.quiz-panel, .level-question) h2 { margin: 0 0 22px; font: 700 clamp(24px, 2.5vw, 36px)/1.2 var(--sfd); letter-spacing: -.035em; text-wrap: balance; }
@@ -264,6 +274,7 @@
 .pq-shell .quiz-footer { display: flex; justify-content: flex-end; margin-top: 20px; }
 .pq-shell .quiz-footer .btn, .pq-shell .level-controls .btn { min-height: 48px; padding: 12px 26px; font-size: 17px; }
 .pq-shell .btn:disabled { opacity: 1; background: #dcdce2; color: #6e6e73; box-shadow: none; }
+.pq-shell .quiz-shell > .pq-end.pq-top { min-height: calc(100svh / var(--z) - 190px); margin-bottom: 0; }
 .pq-shell .pq-end .pq-top-art { height: clamp(260px, 34vw, 460px); }
 
 /* ---------- level test ---------- */
@@ -272,12 +283,15 @@
 .pq-shell .pq-level > div > p { margin: 0 0 18px; max-width: 34em; color: #a1a1a6; }
 :root[data-theme="light"] .pq-shell .pq-level > div > p { color: var(--gray2); }
 .pq-level .level-warning { margin: 0 0 20px; max-width: 40em; padding: 16px 20px !important; font-size: 16px; line-height: 1.5; background: rgba(255, 191, 26, .18) !important; }
+.pq-shell .pq-level .btn { min-height: 50px; padding: 12px 28px; font-size: 17px; }
+.pq-shell .pq-level .fineprint { margin-top: 14px; font-size: 15px; }
 .pq-level-art { height: clamp(260px, 32vw, 480px); }
 .pq-shell .pq-topics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .pq-topics li { display: grid; align-content: start; gap: 4px; padding: 18px 18px 20px; border-radius: 26px; background: #fff; font-size: 15px; line-height: 1.4; color: var(--gray2); }
 .pq-topics .pq-pic { height: clamp(96px, 9vw, 140px); margin-bottom: 8px; }
 .pq-topics strong { color: var(--ink); font: 700 18px/1.2 var(--sfd); letter-spacing: -.02em; }
-.pq-shell .page-leveltest > :is(.quiz-progress, .pq-segs, .level-question) { width: min(1080px, var(--w)); }
+.pq-shell .page-leveltest > :is(.quiz-progress, .pq-segs, .level-question) { width: min(1240px, var(--w)) !important; max-width: none; }
+.pq-shell .level-progress-num { padding: 0; background: none; color: inherit; font: inherit; }
 .pq-shell .page-leveltest > .pq-segs { margin-bottom: 20px; }
 .pq-shell .level-controls { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
 .pq-shell .level-chosen { margin-left: auto; color: var(--py); font-weight: 700; }
@@ -293,6 +307,7 @@
 .pq-shell .level-topic-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 4px 16px; padding: 12px 16px; border: 0; border-radius: 20px; background: #f3f3f6; }
 .level-topic-row .pq-pic { grid-row: 1 / 3; height: 84px; }
 .pq-shell .level-topic-head { display: grid; gap: 2px; align-self: end; font-size: 16px; }
+.pq-shell .level-topic-head span { text-align: left; font-size: 15px; }
 .pq-shell .level-score-bar { height: 10px; border-radius: 5px; background: #dcdce2; align-self: start; }
 .pq-shell .level-score-bar > div { border-radius: 5px; background: var(--py); }
 .pq-shell .level-topic-row:is(.s0, .s1) .level-score-bar > div { background: #d9731a; }
@@ -302,7 +317,8 @@
 .level-plan-card .pq-pic { height: 130px; object-position: 0 50%; }
 .pq-shell .level-plan-card h3 { margin: 6px 0 0; font: 700 21px/1.2 var(--sfd); }
 .pq-shell .level-plan-card p { margin: 0 0 8px; font-size: 16px; }
-.pq-shell :is(.level-ai-summary, .level-ai-tips) { font-size: 17px; line-height: 1.55; max-width: 76ch; }
+.pq-shell :is(.level-ai-summary, .level-ai-tips) { font-size: 17px; line-height: 1.55; color: var(--ink); } .pq-shell .level-ai-summary { max-width: 76ch; }
+.pq-shell .level-ai-tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; margin: 14px 0; } .pq-shell .level-ai-tips p { margin: 0; }
 .pq-shell .level-ai-tips p { padding: 12px 16px; border: 0; border-radius: 14px; background: #f3f3f6; }
 
 /* ---------- challenges ---------- */
@@ -372,6 +388,8 @@
 .pq-shell .character-style-options input:checked + span { background: var(--sun); border-color: var(--sun); color: var(--sun-ink); font-weight: 700; }
 .pq-shell .game-hero-card .btn-primary { background: #fff; color: #0b3a8f; }
 .pq-shell .gear-slot { border: 0; border-radius: 20px; background: #f3f3f6; }
+.pq-shell .gear-slot .item-art.placeholder span { display: none; } .pq-shell .gear-slot .item-art.placeholder { border: 2px dashed #c4c4cc; background: none; box-shadow: none; } .pq-shell .item-art.placeholder::before { content: none; }
+.pq-shell .rarity-tag { text-transform: none; letter-spacing: 0; }
 .pq-shell .gear-slot strong { font-size: 16px; } .pq-shell .gear-slot small { font-size: 14px; }
 .pq-shell .crate-intro h2 { font: 700 clamp(28px, 3vw, 44px)/1.05 var(--sfd); letter-spacing: -.04em; color: var(--ink); }
 .pq-shell .crate-intro p { color: var(--gray2); font-size: 17px; }
@@ -406,22 +424,25 @@
 
 .toast { border-radius: 980px; background: #1d1d1f; color: #fff; font: 500 16px/1.35 var(--sf); box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .45); }
 
+/* on a computer the home page's scene fills the first screen */
+@media (min-width: 961px) and (min-height: 600px) { .pq-shell .page > .pq-home-head { min-height: min(calc(100svh / var(--z) - 54px / var(--z) - 49px), 940px); box-sizing: border-box; } .pq-scene { max-width: calc((100svh / var(--z) - 160px) * 1.36); margin: 0 auto; } }
+
 /* ---------- wide windows: the output beside the code ---------- */
 @media (min-width: 1500px) {
   .pq-shell .deeper-layout, .pq-shell .code-layout, .pq-shell .page-quest .lesson-layout { grid-template-columns: minmax(340px, .42fr) minmax(0, 1fr); }
   .pq-shell :is(.lesson-editor-panel, .code-layout > .panel, .page-quest .lesson-layout > .panel) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-auto-rows: auto; column-gap: 22px; align-content: start; }
   .pq-shell :is(.lesson-editor-panel, .code-layout > .panel, .page-quest .lesson-layout > .panel) > * { grid-column: 1 / -1; }
-  .pq-shell .panel > .editor-heading { grid-column: 1; grid-row: 4; align-self: end; }
-  .pq-shell .panel > .code-area { grid-column: 1; grid-row: 5 / span 4; }
-  .pq-shell .panel > .code-actions { grid-column: 1; grid-row: 9; }
-  .pq-shell .panel > .editor-output-label { grid-column: 2; grid-row: 4; align-self: end; margin-bottom: 9px; }
-  .pq-shell .panel > .output { grid-column: 2; grid-row: 5; }
-  .pq-shell .panel > .run-help { grid-column: 2; grid-row: 6; }
-  .pq-shell .panel > #feedback { grid-column: 2; grid-row: 7; }
-  .pq-shell .panel > .lesson-step-footer { grid-row: 10; }
+  .pq-shell .main .page .panel > .editor-heading { grid-column: 1; grid-row: 4; align-self: end; }
+  .pq-shell .main .page .panel > .code-area { grid-column: 1; grid-row: 5 / span 4; }
+  .pq-shell .main .page .panel > .code-actions { grid-column: 1; grid-row: 9; }
+  .pq-shell .main .page .panel > .editor-output-label { grid-column: 2; grid-row: 4; align-self: end; margin-bottom: 9px; }
+  .pq-shell .main .page .panel > .output { grid-column: 2; grid-row: 5; }
+  .pq-shell .main .page .panel > .run-help { grid-column: 2; grid-row: 6; }
+  .pq-shell .main .page .panel > #feedback { grid-column: 2; grid-row: 7; }
+  .pq-shell .main .page .panel > .lesson-step-footer { grid-row: 10; }
   .pq-shell .panel .feedback.won { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 16px 18px; }
   .pq-shell .panel .feedback.won .pq-pic { height: 100px; }
-  .pq-shell .output { min-height: 160px; }
+  .pq-shell .output { min-height: 240px; }
   .pq-shell .course-path { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .pq-shell .quest-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .pq-shell .home-unit { grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); }
@@ -453,7 +474,11 @@
 /* ---------- phones ---------- */
 @media (max-width: 640px) {
   .pq-shell .page > .page-head.pq-top, .pq-shell .quiz-shell > .page-head.pq-top, .pq-shell .page > :is(.pq-home-head, .pq-learn-head), .pq-shell .page > .pq-level:first-child { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px var(--gut) 28px; }
-  .pq-top-art { height: 200px; }
+  .pq-top-art { height: 190px; } :is(.page-lesson, .page-lab, .page-pseudo, .page-quest, .page-checkpoint, .page-game) .pq-top-art { height: 146px; }
+  .pq-shell :is(.page-lesson, .page-lab, .page-pseudo, .page-quest, .page-checkpoint, .page-game) > .page-head.pq-top { gap: 14px; padding: 18px var(--gut) 20px; margin-bottom: 14px; }
+  .pq-shell .lesson-heading-actions { margin-top: 16px; }
+  .pq-shell .lesson-activity-tabs button { padding: 8px 3px; font-size: 13px; overflow-wrap: normal; }
+  .pq-shell .code-input { height: 15.5rem; min-height: 11rem; }
   .pq-shell .pq-home-head h1 { margin-bottom: 0; }
   .pq-shell .page > .pq-home-head .home-overview { display: contents; }
   .pq-home-head .home-overview > h1 { order: -2; } .pq-home-head .pq-scene { order: -1; }
@@ -469,8 +494,9 @@
   .pq-shell .unit-checkpoint { grid-template-columns: 88px minmax(0, 1fr); padding: 16px 18px; } .pq-shell .unit-checkpoint .btn { grid-column: 1 / -1; }
   .pq-course ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 8px; } .pq-course button .pq-pic { height: 112px; } .pq-course strong { font-size: 16px; }
   .pq-shell .home-tool-list { gap: 10px; }
-  .pq-shell .home-tool, .pq-shell .home-tool + .home-tool, .pq-shell .home-tool:is(.t-topic, .t-cs) { grid-column: span 6; min-height: 216px; padding: 16px; border-radius: 24px; } .pq-shell .home-tool .pq-pic { height: 100px; }
+  .pq-shell .home-tool, .pq-shell .home-tool + .home-tool, .pq-shell .home-tool:is(.t-topic, .t-cs) { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-column: span 6; min-height: 216px; padding: 16px; border-radius: 24px; } .pq-shell .home-tool .pq-pic { height: 100px; }
   .pq-shell .home-tool:is(.t-lab, .t-game) { grid-column: 1 / -1; min-height: 0; } .pq-shell .home-tool:is(.t-lab, .t-game) .pq-pic { height: 150px; }
+  .pq-shell .home-tool:is(.t-topic, .t-cs) > span { order: 0; }
   .pq-shell .home-tool strong { font-size: 19px; } .pq-shell .home-tool small { font-size: 14px; }
   .pq-shell .course-path, .pq-shell .course-path:not(:has([open])) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .pq-shell .course-unit summary, .pq-shell .course-unit summary:hover, .pq-shell .course-unit[open] summary { grid-template-columns: 104px minmax(0, 1fr) auto; gap: 2px 14px; padding: 14px 18px 14px 12px; }
@@ -490,7 +516,7 @@
   .pq-shell .code-ed .code-input, .code-back code { padding-left: 48px !important; } .code-lines { width: 36px; padding-right: 6px; }
   .pq-shell .feedback.won { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 16px; } .pq-shell .feedback.won .pq-pic { height: 90px; }
   .pq-shell .level-placement { padding: 200px 20px 22px !important; } .pq-place-art { left: 20px; right: 20px; top: 18px; width: auto; height: 170px; }
-  .pq-shell .level-plan-grid { grid-template-columns: minmax(0, 1fr); } .pq-level-art { height: 230px; }
+  .pq-shell .level-plan-grid { grid-template-columns: minmax(0, 1fr); } .pq-level-art { height: 190px; order: -1; }
   .pq-shell .crate-nav { gap: 8px; } .pq-shell .crate-chip .crate-chip-picture { width: 60px; height: 60px; } .pq-shell .crate-chip { font-size: 13.5px; border-radius: 18px; }
   .pq-shell .shop-item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -500,3 +526,6 @@
   .pq-shell :is(.course-lesson-row, .course-unit, .home-tool, .quest-card):hover, .pq-course button:hover .pq-pic { transform: none !important; }
   .pq-shell .feedback.won { animation: none; }
 }
+.pq-shell .lesson-task-detail > .btn-quiet { min-height: 40px; padding: 0 16px; background: #fff; font-size: 15px; }
+.pq-shell .lesson-reference .lesson-thinking summary { color: var(--ink); font: 600 16.5px/1.45 var(--sf); }
+.pq-shell .lesson-reference .lesson-thinking { padding: 14px 18px; background: #eaf2ff; }

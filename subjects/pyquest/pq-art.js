@@ -426,9 +426,9 @@ const OBJECTS = {
   safe: P => {
     for (const x of [-66, 66]) P.box(x, 0, 30, 26, 12, 26, 'dark', {r: 5});
     P.box(0, 10, 0, 188, 178, 124, 'navy', {r: 14, bevel: 5}); P.box(0, 28, 63, 152, 142, 8, 'blue', {r: 10, axis: 'z', bevel: 3.4});
-    P.at([-20, 100, 67], {}, () => { P.prism(circle(43), 'z', 0, 6, 'white', {bevel: 2, shadow: false}); P.front(0, 0, 6.2, Array.from({length: 40}, (_, i) => `<path transform="rotate(${i * 9})" d="M0 -38V${i % 5 ? -34 : -30}" stroke="#4a515d" stroke-width="1.8"/>`).join('')); P.prism(circle(24), 'z', 6, 20, 'alu', {bevel: 4, shadow: false}); P.front(0, 0, 20.2, '<path d="M0 -20V-8" stroke="#dd2c3b" stroke-width="4" stroke-linecap="round"/>'); });
-    P.at([50, 100, 67], {}, () => { P.prism(circle(9), 'z', 0, 12, 'alu', {bevel: 2}); P.at([0, 0, 12], {rz: -28}, () => P.box(0, -26, 4, 11, 52, 9, 'yellow', {r: 5, axis: 'z', bevel: 2.5})); });
-    P.front(-60, 50, 67.2, T(0, 2, 15, 'def solve():', '#cfe2ff', {anchor: 'start'}));
+    P.at([-20, 108, 67], {}, () => { P.prism(circle(43), 'z', 0, 6, 'white', {bevel: 2, shadow: false}); P.front(0, 0, 6.2, Array.from({length: 40}, (_, i) => `<path transform="rotate(${i * 9})" d="M0 -38V${i % 5 ? -34 : -30}" stroke="#4a515d" stroke-width="1.8"/>`).join('')); P.prism(circle(24), 'z', 6, 20, 'alu', {bevel: 4, shadow: false}); P.front(0, 0, 20.2, '<path d="M0 -20V-8" stroke="#dd2c3b" stroke-width="4" stroke-linecap="round"/>'); });
+    P.at([50, 108, 67], {}, () => { P.prism(circle(9), 'z', 0, 12, 'alu', {bevel: 2}); P.at([0, 0, 12], {rz: -28}, () => P.box(0, -26, 4, 11, 52, 9, 'yellow', {r: 5, axis: 'z', bevel: 2.5})); });
+    P.front(-60, 44, 67.2, T(0, 6, 15, 'def solve():', '#cfe2ff', {anchor: 'start'}));
   },
 
   quiz: P => {

@@ -10,31 +10,18 @@
   <title>Python | Fresh</title>
   <link rel="icon" href="../fresh.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="study-tracks.css">
 <link rel="stylesheet" href="../fresh-subject-header.css?v=2">
-<style>
-/* phone and iPad touch sizes for this page (additive; look comes from style.css) */
-@media (pointer: coarse) {
-  .back, .fresh-subject-bar .fresh-subject-action, .track-secondary { display: inline-flex; align-items: center; min-height: 44px; }
-  .back { margin-block: 1rem .5rem; }
-  summary { display: flex; align-items: center; min-height: 44px; }
-  .contents li a, .contents > a, .footer a { display: inline-block; padding-block: .7rem; }
-}
-@media (max-width: 560px), (max-height: 500px) and (pointer: coarse) {
-  .eyebrow { font-size: .78rem; }
-  .card-link, .track-option .code, .contents > a, .footer a, .fresh-subject-bar .fresh-subject-action { font-size: .9rem; }
-}
-</style>
-<link rel="stylesheet" href="cs-theme.css?v=1">
+<link rel="stylesheet" href="pyquest/pq-landing.css?v=1">
+<script type="module">import {watchPictures} from './pyquest/pq-art.js?v=1'; watchPictures(document.body);</script>
 </head>
-<body class="track-page cs-theme">
+<body class="pql">
   <a class="skip" href="#main">Skip to content</a>
   <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../fresh-bright.svg" width="36" height="36" alt=""></a>
   <span class="fresh-subject-title">Python</span>
   <a class="fresh-subject-action" href="../#subjects">All subjects</a>
 </nav>
-  <main id="main" class="wrap">
+  <main id="main">
     <a class="back" href="../#subjects">← All subjects</a>
     <section class="track-intro">
   <div>
@@ -46,14 +33,14 @@
       <a class="track-secondary" href="igcse-cs/">IGCSE Computer Science</a>
     </div>
   </div>
-  <span class="symbol" aria-hidden="true">›_</span>
+  <div class="pql-scene" aria-hidden="true"><img data-art="wheel" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 3%22/%3E" alt=""><img data-art="laptop" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 3%22/%3E" alt=""><img data-art="box" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 3%22/%3E" alt=""></div>
 </section>
     <section class="track-section" aria-labelledby="track-choices">
   <h2 id="track-choices">Jump into PyQuest</h2>
   <ul class="grid track-grid">
     <li class="card track-option technology">
       <a href="pyquest/index.html#learn">
-        <span class="card-top"><span class="symbol" aria-hidden="true">⌑</span><span class="code">Python</span></span>
+        <img data-art="cabinet" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 3%22/%3E" alt=""><span class="code">Python</span>
         <h3>Lessons</h3>
         <p>Start with your first program or browse the course by topic.</p>
         <span class="card-link">Browse lessons <span aria-hidden="true">→</span></span>
@@ -61,7 +48,7 @@
     </li>
     <li class="card track-option competition">
       <a href="pyquest/index.html#lab">
-        <span class="card-top"><span class="symbol" aria-hidden="true">›_</span><span class="code">Python 3</span></span>
+        <img data-art="machine" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 3%22/%3E" alt=""><span class="code">Python 3</span>
         <h3>Code Lab</h3>
         <p>Write and run your Python code in this browser.</p>
         <span class="card-link">Open Code Lab <span aria-hidden="true">→</span></span>
@@ -69,7 +56,7 @@
     </li>
     <li class="card track-option technology">
       <a href="pyquest/index.html#pseudo">
-        <span class="card-top"><span class="symbol" aria-hidden="true">←</span><span class="code">0478 · 9618</span></span>
+        <img data-art="clipboard" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 3%22/%3E" alt=""><span class="code">0478 · 9618</span>
         <h3>Pseudocode</h3>
         <p>Run Cambridge pseudocode, see a trace table and the same program in Python.</p>
         <span class="card-link">Open Pseudocode <span aria-hidden="true">→</span></span>
@@ -77,7 +64,7 @@
     </li>
   </ul>
 </section>
-    <p>PyQuest saves your work in this browser. Open <strong>Local profile</strong> to download or restore a backup.</p>
+    <p class="pql-note">PyQuest saves your work in this browser. Open <strong>Local profile</strong> to download or restore a backup.</p>
   </main>
   <footer class="wrap footer">
     <span>Fresh · Independent revision</span>
