@@ -76,7 +76,7 @@ function vMcq(arg) {
       <label class="chk"><input type="checkbox" id="mNew"> <span>Only ones I have not tried or got wrong</span></label>
       <button class="btn" type="submit">Start ${ARROW}</button><span class="setup-n" id="mCount" aria-live="polite"></span>
     </form>
-    <div id="session"></div></div>`;
+    <div id="session"><h2 class="sec-h">Or start with a unit</h2><div class="unit-strip">${UNITS.map(u => `<a class="unit-tile" href="#practise/mcq/${u.key}" style="--hue:${u.hue}"><b>${u.n} · ${esc(u.title)}</b><span>${plural(all.filter(q => q.unit === u.key).length, 'question')}</span></a>`).join('')}</div></div></div>`;
   const sc = $('#mScope'), src = $('#mSrc'), nn = $('#mN'), nw = $('#mNew');
   sc.value = [...sc.options].some(o => o.value === pre) ? pre : 'all'; src.value = (ui.mcq || {}).src || 'all'; nn.value = String((ui.mcq || {}).n || 10); nw.checked = !!(ui.mcq || {}).fresh;
   const pool = () => { const M = mcqMap(), s = sc.value; if (s === 'daily') return dailySet(); return all.filter(q => (s === 'all' ? q.src !== 'challenge' : s === 'mistakes' ? !!(M[q.id] && !M[q.id].lastOk) : s === 'challenge' ? q.src === 'challenge' : UNIT[s] ? q.unit === s && q.src !== 'challenge' : q.lesson === s) && (s === 'challenge' || s === 'mistakes' || src.value === 'all' || q.src === src.value) && (!nw.checked || !M[q.id] || !M[q.id].lastOk)); };

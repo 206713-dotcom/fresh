@@ -78,7 +78,7 @@
   function art(key, cls) { var s = document.createElement('span'); s.className = 'art' + (cls ? ' ' + cls : ''); s.dataset.art = key; s.setAttribute('aria-hidden', 'true'); return s; }
 
   /* ---------- card grids: every row full, the rows within one card of each other ---------- */
-  var GRIDS = [['.reg-tiles', 232, 420], ['.job-grid,.jobs', 236, 470], ['.tool-grid', 216, 440], ['.rec-grid', 176, 420], ['.unit-strip', 230, 460], ['.wk-grid', 290, 560], ['.wk-map', 168, 300], ['.ex-steps', 270, 640], ['.qn-grid,.fcx-tiles', 210, 420]];
+  var GRIDS = [['.reg-tiles', 232, 420], ['.job-grid,.jobs,.wk-quick', 236, 470], ['.tool-grid', 216, 440], ['.rec-grid', 176, 420], ['.unit-strip', 230, 460], ['.wk-grid', 290, 560], ['.wk-map', 168, 300], ['.ex-steps', 270, 640], ['.hooks', 270, 520], ['.me-quick', 230, 760], ['.film-grid', 236, 400]];
   var ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { rows(e.target); }); }) : null;
   function rows(g) {
     var W = g.clientWidth, c = g._g; if (!W || !c) return;
@@ -100,7 +100,7 @@
   function dress(root) {
     var v = root || document.getElementById('view'); if (!v) return;
     var here = keyFor(location.hash);
-    v.querySelectorAll('.page-head:not(.bh)').forEach(function (h) {
+    v.querySelectorAll('.page-head:not(.bh),.dl-head:not(.bh)').forEach(function (h) {
       h.classList.add('bh');
       var k = h.dataset.art || here; if (k) h.appendChild(art(k, 'bh-art'));
     });
@@ -113,6 +113,7 @@
       if (a.querySelector(':scope > .art')) return;
       var k = a.dataset.art || keyFor(a.getAttribute('href')); if (k) { a.classList.add('has-art'); a.insertBefore(art(k), a.firstChild); }
     });
+    v.querySelectorAll('.mock-cover > .mock-sheet').forEach(function (s) { if (!s.querySelector(':scope > .art') && here) s.appendChild(art(here, 'cover-art')); });
     v.querySelectorAll('.score-big,.qres,.card > .res').forEach(function (s) {
       if (s.querySelector('.art')) return; var m = /(\d+)\s*\/\s*(\d+)/.exec(s.textContent), p = m ? m[1] / m[2] : 0; s.appendChild(art(p >= 0.7 ? 'medal' : 'target'));
     });
