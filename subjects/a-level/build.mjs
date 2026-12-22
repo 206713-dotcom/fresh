@@ -27,7 +27,8 @@ export function load(id) {
   for (const f of figs) if (!used.has(f)) problems.push(`${id}: figure ${f} is not used`);
   return { topics, lessons, problems };
 }
-const words = g => JSON.stringify([g.s, g.b]).split(/\s+/).length;
+// a Chinese character counts as two thirds of a word: about the pace it is read at
+const words = g => { const x = JSON.stringify([g.s, g.b]), han = (x.match(/\p{Script=Han}/gu) || []).length; return x.replace(/\p{Script=Han}+/gu, ' ').split(/\s+/).length + Math.round(han * 2 / 3); };
 const outline = topics => topics.map(t => ({ n: t.n, level: t.level, title: t.title, file: t.file,
   lessons: t.lessons.map(g => ({ id: g.id, title: g.title, blurb: g.blurb, mins: Math.max(3, Math.round(words(g) / 180)), q: g.c.length + g.q.length + g.e.length })) }));
 

@@ -51,7 +51,7 @@
   // one place lit in the site's menus: A Level while it is open. The site lights its own again when the student goes back to it.
   const mark = () => {
     const on = mine(); barOut();
-    for (const a of document.querySelectorAll('a[href="#a-level"]')) { on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); a.classList.toggle('is-on', on); a.classList.toggle('on', on); }
+    for (const a of document.querySelectorAll('a[href="#a-level"]')) { on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); a.classList.toggle('is-on', on); a.classList.toggle('on', on); const n = on && a.parentElement; if (n && n.scrollWidth > n.clientWidth + 4 && n.clientWidth) n.scrollLeft = a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }
     if (on) for (const a of document.querySelectorAll('header a:not([href="#a-level"]), nav a:not([href="#a-level"])')) { if (a.hasAttribute('aria-current')) a.removeAttribute('aria-current'); a.classList.remove('is-on', 'on'); }
   };
   // a bar the site hides on its start screen stays out while A Level is open; the site hides it again itself

@@ -106,7 +106,7 @@ window.AL_START = at => {
     box.onclick = e => {
       const w = e.target.closest('.al-w'); if (!w) return; const q = qs[+w.dataset.i], out = $('.out', w);
       if (e.target.closest('[data-mark]')) {
-        const text = $('textarea', w).value; if (!q.essay && text.trim().split(/\s+/).length < 3) { out.innerHTML = '<p>Write an answer first, in a sentence or two.</p>'; return; }
+        const text = $('textarea', w).value; if (!q.essay && (s && s.zh ? (text.match(/\p{Script=Han}/gu) || []).length < 6 : text.trim().split(/\s+/).length < 3)) { out.innerHTML = '<p>Write an answer first, in a sentence or two.</p>'; return; }
         const r = q.essay ? { hits: q.p.map(() => false) } : P.mark(q, text);
         out.innerHTML = `<p class="got"></p><ul class="pts">${q.p.map((p, k) => `<li><label><input type="checkbox" ${r.hits[k] ? 'checked' : ''}><span>${rich(p[0])}</span></label></li>`).join('')}</ul><p class="hint">${q.essay ? 'Tick what your essay covered.' : 'Marked by key words, so check it: tick a point you made in other words, untick one you did not.'}</p><details><summary>${q.essay ? 'A model paragraph' : 'Model answer'}</summary>${q.a.split('\n').map(x => `<p>${rich(x)}</p>`).join('')}</details>`;
         tally();
