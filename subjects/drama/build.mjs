@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const here = new URL('.', import.meta.url), require = createRequire(import.meta.url), Guide = require('./js/parse.js'), Extract = require('./js/extract.js');
-const V = '1';   // bump with app.js's fetch of data/tree.json when the lesson text or an extract changes, so browsers fetch it again
+const V = '2';   // bump with app.js's fetch of data/tree.json when the lesson text or an extract changes, so browsers fetch it again
 
 // [topic number, title, mark, [[lesson id, title], …]]; a lesson's blurb is the first sentence of its first look
 const OUTLINE = [
@@ -68,8 +68,11 @@ const tree = { v: V, stages: OUTLINE.map(S => {
     if (!g) { warn.push(id + ': no text in ' + S.files.join(', ')); return { id, code, title: t, blurb, mins: 1, ns: 0, nd: 0, q: 0 }; }
     const words = (g.s + ' ' + JSON.stringify(g.b) + g.m.map(m => m.join(' ')).join(' ')).split(/\s+/).length;
     const ns = g.b.filter(b => b[0] === 'h2').length, nd = g.b.filter(b => b[0] === 'def').length, q = g.c.length + g.q.length;
-    if (!g.s) warn.push(id + ': no first look (S:)'); lineRefs(id, [g.s, ...g.b.flatMap(b => b.slice(1).flat(2)), ...g.w, ...g.m.flat(), ...g.q.flatMap(q => [q.q, q.a])].join('\n'));
+    if (!g.s) warn.push(id + ': no first look (S:)'); lineRefs(id, [g.s, ...g.b.flatMap(b => b.slice(1).flat(3)), ...g.w, ...(g.t ? [g.t.t, ...g.t.s, g.t.ask] : []), ...g.m.flat(), ...g.q.flatMap(q => [q.q, q.a])].join('\n'));
     g.b.reduce((k, b) => { if (b[0] === 'h2') { if (k && !k[1]) warn.push(id + ': no key words in **bold** under "' + k[0] + '"'); return [b[1], 0]; } if (k && (/\*\*/.test(JSON.stringify(b)) || b[0] === 'def')) k[1]++; return k; }, null); if (ns < 2) warn.push(id + ': fewer than 2 sections');
+    if (!g.t) warn.push(id + ': no On your feet task (T:)');
+    // the right answer must not give itself away by being much longer than every other option
+    g.c.forEach((c, i) => { const r = c.o[c.a].length, m = Math.max(...c.o.filter((x, k) => k !== c.a).map(x => x.length)); if (r > 1.35 * m && r - m > 10) warn.push(id + ': question ' + (i + 1) + ', the right answer is far longer than the others'); });
     if (g.c.length < 5) warn.push(id + ': fewer than 5 multiple-choice questions'); if (g.q.length < 2) warn.push(id + ': fewer than 2 written questions');
     if (JSON.stringify(g).includes('—')) warn.push(id + ': has a long dash; use a comma, colon or brackets');
     if (JSON.stringify(g).includes('${')) warn.push(id + ': has ${');

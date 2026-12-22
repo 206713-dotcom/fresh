@@ -1,10 +1,11 @@
 /* Fresh Drama (copied from Quilio, by way of IELTS): reads lesson text files into records.
    A file holds many lessons. Each starts with "== id" ("==+ id" adds to a lesson begun in another file) and has:
-   S: first look; <<< notes >>>; F: key terms or formulas (pattern :: meaning); W: watch-outs; M: quick questions (question :: answer);
+   S: first look; <<< notes >>>; T: On your feet, five minutes of doing (title | step | step … | question to ask yourself); F: key terms or formulas (pattern :: meaning); W: watch-outs; M: quick questions (question :: answer);
    C: multiple choice; N: numeric; Q: written (+ mark points :: key words, A: model answer). A 6-mark question also has
    answers at each level: "L1: a Level 1 answer || why it is Level 1", "L2: … || …" and "L3: why the model answer is Level 3".
    Inside the notes: ## and ### headings, "- " lists, | tables |, $$ … $$, "> example | comment", "!def term | meaning",
    "!key/!warn/!exam/!note/!analogy text" boxes, "{1:61}" (a line of extract 1),
+   "!ans <question>" (a full answer with a marker's note beside each paragraph, "paragraph || note", ended by "!end"),
    "!fig <id>" (a diagram or simulation from js/figs/, drawn by js/fig.js).
    Used by the page and by the build check, so both read the text the same way. */
 (function (root) {
@@ -27,6 +28,11 @@
       if (L.startsWith('!mol')) { const cap = L.slice(4).trim(), body = []; i++; while (i < lines.length && lines[i].trim() !== '!end') { body.push(lines[i].replace(/\s+$/, '')); i++; } i++; B.push(['mol', cap, body.join('\n')]); continue; }
       if (L.startsWith('> ')) { const p = L.slice(2).split(' |'); B.push(['ex', p[0].trim(), (p[1] || '').trim(), (p[2] || '').trim()]); i++; continue; }   // an example: sentence | comment
       if (L.startsWith('!fig ')) { B.push(['fig', L.slice(5).trim()]); i++; continue; }
+      if (L.startsWith('!ans ')) {   // a full answer, marked up: the question, then "paragraph || the marker's note" on each line, until !end
+        const q = L.slice(5).trim(), ps = []; i++;
+        while (i < lines.length && lines[i].trim() !== '!end') { if (lines[i].trim()) { const p = lines[i].split(' || '); if (warn && p.length !== 2) warn.push(id + ': !ans needs "paragraph || note": ' + lines[i].slice(0, 40)); ps.push([p[0].trim(), (p[1] || '').trim()]); } i++; }
+        if (warn && i >= lines.length) warn.push(id + ': !ans without !end'); i++; B.push(['ans', q, ps]); continue;
+      }
       if (L.startsWith('!def ')) { const s = L.slice(5), k = s.indexOf('|'); B.push(['def', s.slice(0, k).trim(), s.slice(k + 1).trim()]); i++; continue; }
       const m = /^!(key|warn|exam|note|analogy)\s+(.*)$/.exec(L);
       if (m) { B.push([m[1], m[2].trim()]); i++; continue; }
@@ -44,6 +50,7 @@
       if (L.trim() === '<<<') { const body = []; i++; while (i < lines.length && lines[i].trim() !== '>>>') { body.push(lines[i]); i++; } i++; cur.b = cur.b.concat(parseNotes(body, cur.id, warn)); continue; }
       if (L.startsWith('S: ')) cur.s = L.slice(3).trim();
       else if (L.startsWith('F: ')) { const p = L.slice(3).split(' :: '); cur.f.push([p[0].trim().replace(/^\$/, '').replace(/\$$/, ''), (p[1] || '').trim()]); }
+      else if (L.startsWith('T: ')) { const p = L.slice(3).split(' | ').map(s => s.trim()); if (warn && p.length < 4) warn.push(cur.id + ': T needs a title, steps and a last question'); cur.t = { t: p[0], s: p.slice(1, -1), ask: p[p.length - 1] }; }   // On your feet
       else if (L.startsWith('W: ')) cur.w.push(L.slice(3).trim());
       else if (L.startsWith('M: ')) { const k = L.indexOf(' :: '); if (k < 0) { if (warn) warn.push(cur.id + ': M without ::'); } else cur.m.push([L.slice(3, k).trim(), L.slice(k + 4).trim()]); }
       else if (L.startsWith('C: ')) {

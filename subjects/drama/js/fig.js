@@ -10,6 +10,7 @@
      labels   f.label(x,y,text,{at:[lx,ly], al, d:'what it means'}): tap shows d under the figure; "Hide labels" turns them into a quiz
      controls f.slider({l,min,max,step,v,u,fmt,on}) f.choice({l,o:[..],v,on}) f.btn(text,on) f.steps([..],on) f.drag(el,{on,x,y,key})
      output   f.out(html) writes the live line under the figure
+     people   f.room(floorY, stage letter) an empty stage; f.scene(g, k => k.man(x, {…})) draws people and set with the kit of js/scenes.js
      motion   f.loop(fn(t,dt)): runs only while the figure is on screen, with Pause; still for reduced motion until Play is pressed
      helpers  f.C (colours) f.clamp f.lerp f.fx(n,dp) f.rand(seed) f.clear(g) f.set(el,a) f.pt(evt) f.done(fn) (run on leaving)
    Text stays readable on phones: the kit makes it larger when the figure is drawn small (up to about 1.5 times), so leave room. */
@@ -23,7 +24,7 @@
     good: '#16935a', bad: '#cf4338', grey: '#a59aa9', coat: '#3f7a4f', skin: '#c98f6b'
   };
   const RM = !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const V = '1';
+  const V = '2';
   function def(id, spec) { if (DEFS[id] && typeof document !== 'undefined') console.warn('DramaFig: two figures called', id); spec.id = id; DEFS[id] = spec; }
   function fileOf(lesson) { return { e: 'el', p: 'pf', d: 'de', s: 'sc', v: 'dv', x: 'ex' }[lesson[0]] || ''; }
   if (typeof document === 'undefined') { root.DramaFig = { def, DEFS, fileOf, C }; return; }
@@ -121,6 +122,9 @@
       arrow(x1, y1, x2, y2, a, p) { const col = (a && a.stroke) || C.ink; return shape('line', { x1, y1, x2, y2, 'marker-end': marker(col) }, a, p); },
       arrowPath(d, a, p) { const col = (a && a.stroke) || C.ink; return shape('path', { d, 'marker-end': marker(col) }, a, p); },
       marker,
+      // people and sets drawn with the kit of js/scenes.js (window.DramaScene): f.room(floorY, stage letter), f.scene(group, k => k.man(x, {pose, y, …}))
+      room(y, hue) { const g = mk('g'); if (root.DramaScene) g.innerHTML = root.DramaScene.room(W, H, y, hue); return g; },
+      scene(g, fn) { if (root.DramaScene) g.innerHTML = root.DramaScene.part(fn); return g; },
       clear(g) { while (g.firstChild) g.removeChild(g.firstChild); return g; },
       pt(e) { const m = svg.getScreenCTM(); if (!m) return [0, 0]; const P = svg.createSVGPoint(); P.x = e.clientX; P.y = e.clientY; const q = P.matrixTransform(m.inverse()); return [q.x, q.y]; },
       out(html) { if (!outLocked) outEl.innerHTML = html || ''; },

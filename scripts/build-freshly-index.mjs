@@ -262,6 +262,7 @@ feature('drama', 'practice', 'Practice extracts', DM + '#extracts', 'Two origina
 feature('drama', 'progress', 'Notebook', DM + '#notebook', 'Your notes on your two extracts and your devised piece, kept on this device.', 'Open Notebook, fill in a box, and try the Section C questions beside it.');
 feature('drama', 'mock', 'Mock papers', DM + '#mocks', 'Two full 80-mark written papers with a timer, model answers and bands.', 'Open Mock papers and choose a paper. You can pause it and come back.');
 feature('drama', 'models', 'Diagrams and tools', DM + '#diagrams', 'Light a stage, mix a storm, change the staging and move the actors.', 'Open Diagrams and choose a tool.');
+feature('drama', 'practice', 'Rehearse a part', DM + '#rehearse', 'Play a character in one of the two scenes while your device reads everybody else and waits for your lines.', 'Open Rehearse a part, choose a character and press Start. Say your line, then tap Said it.');
 feature('drama', 'flashcards', 'Flashcards', DM + '#flashcards', 'Every drama term as a card. The ones you miss come back sooner.', 'Open Flashcards and tap a card to see its meaning.');
 
 // Music (Score Room): the pages along its top bar

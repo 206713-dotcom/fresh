@@ -34,16 +34,16 @@
   const front = (X, h) => `<p class="xt-place"><b>Setting.</b> ${h.esc(X.place)}</p><ul class="xt-cast">${X.who.map(w => `<li><b>${h.esc(w[0])}</b> ${h.esc(w[1])}</li>`).join('')}</ul>${X.note ? `<p class="xt-note">${h.esc(X.note)}</p>` : ''}`;
 
   function showList(h) {
-    h.view.innerHTML = `<div class="page">${h.crumbs([['#drama', 'Drama'], ['', 'Practice extracts']])}
-      <header class="page-head"><p class="kicker">Practise the method</p><h1>Two extracts to work on.</h1><p>Both were written for Fresh. In the real exam your extracts come from published plays, and your teacher will have them. Use these to learn how to read, mark up and stage a scene you have never seen.</p></header>
-      <div class="cards">${[1, 2].map(n => { const X = h.X[n]; return `<a class="lcard panel" href="#extract/${n}" style="--hue:var(--${n === 1 ? 'de' : 'el'})"><div class="lcard-top"><b>${n}</b></div><h3>${h.esc(X.title)}</h3><p>${h.esc(X.kind)}. ${h.esc(X.place)}</p><div class="lcard-foot"><span>${X.n} lines</span><span>${X.who.length} roles</span><span>${X.notes.length} notes</span></div></a>`; }).join('')}
-      <a class="lcard panel" href="#notebook/x1"><div class="lcard-top"><b>✎</b></div><h3>Your own extracts</h3><p>Do the same with the real ones. The notebook has a page for each, with the headings the questions come from.</p></a></div></div>`;
+    const card = (href, id, hue, t, p, foot) => `<a class="lcard panel" href="${href}" style="--hue:var(--${hue})">${h.pic(id)}<div class="lcard-in"><h3>${t}</h3><p>${p}</p>${foot ? `<div class="lcard-foot">${foot}</div>` : ''}</div></a>`;
+    h.view.innerHTML = `${h.setHead('s1-2', { crumbs: [['#drama', 'Drama'], ['', 'Practice extracts']], kicker: 'Practise the method', h1: 'Two extracts to work on.', lead: '<p>Both were written for Fresh. In the real exam your extracts come from published plays, and your teacher will have them. Use these to learn how to read, mark up and stage a scene you have never seen.</p>' })}<div class="page">
+      <div class="cards">${[1, 2].map(n => { const X = h.X[n]; return card('#extract/' + n, n === 1 ? 'x1-2' : 'x1-3', n === 1 ? 'de' : 'el', h.esc(X.title), `${h.esc(X.kind)}. ${h.esc(X.place)}`, `<span>${X.n} lines</span><span>${X.who.length} roles</span><span>${X.notes.length} notes</span>`); }).join('')}
+      ${card('#rehearse', 'p3-2', 'pf', 'Rehearse a part', 'Choose a character in either scene. The other parts are read aloud and wait for your lines, so you can practise alone.')}
+      ${card('#notebook/x1', 's2-1', 'sc', 'Your own extracts', 'Do the same with the real ones. The notebook has a page for each, with the headings the questions come from.')}</div></div>`;
   }
 
   function showExtract(h, n, line) {
     const X = h.X[n], all = () => h.store.get('dr.notes', {}), mine = () => all()[n] || {}; let by = 'all';
-    h.view.innerHTML = `<div class="page xt-page">${h.crumbs([['#drama', 'Drama'], ['#extracts', 'Practice extracts'], ['', X.title]])}
-      <header class="page-head"><p class="kicker">${h.esc(X.kind)} · written for Fresh</p><h1>${h.esc(X.title)}</h1></header>
+    h.view.innerHTML = `${h.setHead(n === 1 ? 'x1-2' : 'x1-3', { crumbs: [['#drama', 'Drama'], ['#extracts', 'Practice extracts'], ['', X.title]], kicker: `${h.esc(X.kind)} · written for Fresh`, h1: h.esc(X.title), lead: `<div class="set-row"><a class="btn small" href="#rehearse/${n}">Rehearse a part</a></div>` })}<div class="page xt-page">
       <div class="xt-bar"><span>Show notes</span>${[['all', 'All'], ['actor', 'Actor'], ['director', 'Director'], ['designer', 'Designer'], ['mine', 'Only mine'], ['none', 'Clean copy']].map(x => `<button type="button" class="chip" data-by="${x[0]}" aria-pressed="${x[0] === by}">${x[1]}</button>`).join('')}</div>
       <article class="sheet xt-sheet"><div class="xt-front">${front(X, h)}<p class="xt-hint">Tap a line to write your own note on it.</p></div><div id="xt"></div></article>
       <p class="report-row">${h.reportBtn(`Extract ${n}: ${X.title}`)}</p>
@@ -64,8 +64,7 @@
 
   function showBook(h, page) {
     if (!BOOK[page]) page = 'dv'; const [name, sec, F] = BOOK[page], get = () => h.store.get('dr.book', {}), val = () => get()[page] || {}; let q = null;
-    h.view.innerHTML = `<div class="page">${h.crumbs([['#drama', 'Drama'], ['', 'Notebook']])}
-      <header class="page-head"><p class="kicker">Saved in this browser only</p><h1>Notebook</h1><p>You cannot take notes into the exam. Writing them here, then answering without them, is how they get into your head.</p></header>
+    h.view.innerHTML = `${h.setHead('s2-1', { crumbs: [['#drama', 'Drama'], ['', 'Notebook']], kicker: 'Saved in this browser only', h1: 'Notebook', lead: '<p>You cannot take notes into the exam. Writing them here, then answering without them, is how they get into your head.</p>' })}<div class="page">
       <nav class="nb-tabs" aria-label="Pages">${Object.entries(BOOK).map(([k, b]) => `<a class="chip${k === page ? ' is-on' : ''}" href="#notebook/${k}">${b[0]}</a>`).join('')}</nav>
       <div class="nb"><section class="sheet nb-form"><header><h2>${name}</h2><p>${sec} · <span id="nbN"></span></p></header>${F.map(([id, l, hint, r]) => `<div class="nb-f"><label for="nb-${id}">${l}</label>${hint ? `<small>${hint}</small>` : ''}<textarea id="nb-${id}" data-f="${id}" rows="${r}">${h.esc(val()[id] || '')}</textarea></div>`).join('')}
         <div class="q-in"><button type="button" class="btn small" data-nb="copy">Copy this page</button><button type="button" class="chip" data-nb="print">Print</button></div></section>

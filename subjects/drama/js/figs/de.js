@@ -80,11 +80,11 @@
         if (d === 2) { f.path(`M312 20L${320 - wd} 262L${320 - wd * 1.4} 340H${320 + wd * 1.4}L${320 + wd} 262L328 20Z`, beam, g); f.circle(320, 22, 9 + 8 * k, { fill: col, stroke: 'none', opacity: .4 + .6 * k }, g); }
         if (d === 3) { f.path(`M312 -10L${320 - wd * .7} 294H${320 + wd * .7}L328 -10Z`, beam, g); pool(320, wd * .7, .75); }
         if (d === 4) { f.path(`M310 336L${320 - wd * 1.5} 0H${320 + wd * 1.5}L330 336Z`, { ...beam, opacity: .16 * k }, g); f.path('M262 0Q250 120 280 250H360Q390 120 378 0Z', { fill: '#0a060d', stroke: 'none', opacity: .55 }, g); }
-        const P = 'M288 294Q292 236 294 204Q284 200 284 180Q286 150 320 148Q354 150 356 180Q356 200 346 204Q348 236 352 294H326L320 226L314 294Z', H = { fill: '#1b1420', stroke: 'none' };
+        const P = 'M313 140H327V150Q345 151 351 160Q357 172 361 206Q362 214 357 215Q351 215 350 208L343 176L342 208L345 250L347 291Q354 293 354 297H330L322 226H318L310 297H286Q286 293 293 291L295 250L298 208L297 176L290 208Q289 215 283 215Q278 214 279 206Q283 172 289 160Q295 151 313 150Z', H = { fill: '#1b1420', stroke: 'none' };
         f.path(P, H, g); f.circle(320, 124, 21, H, g); f.path(P, { fill: col, stroke: 'none', opacity: .72 * k * (d === 2 ? .03 : d === 3 ? .45 : 1) }, g); f.circle(320, 124, 21, { fill: col, stroke: 'none', opacity: .95 * k * face }, g);
-        if (d === 1) { f.path('M320 103A21 21 0 0 1 320 145Z', { fill: '#120c17', stroke: 'none', opacity: .85 }, g); f.path('M320 148Q354 150 356 180Q356 200 346 204Q348 236 352 294H326L320 226Z', { fill: '#120c17', stroke: 'none', opacity: .8 }, g); }
+        if (d === 1) { f.path('M320 103A21 21 0 0 1 320 145Z', { fill: '#120c17', stroke: 'none', opacity: .85 }, g); f.path('M320 140H327V150Q345 151 351 160Q357 172 361 206Q362 214 357 215Q351 215 350 208L343 176L342 208L345 250L347 291Q354 293 354 297H330L322 226H320Z', { fill: '#120c17', stroke: 'none', opacity: .8 }, g); }
         if (d === 3) { f.path('M301 122Q320 112 339 122V136Q320 146 301 136Z', { fill: '#120c17', stroke: 'none', opacity: .75 }, g); f.path('M302 113A21 21 0 0 1 338 113', { stroke: col, 'stroke-width': 4, opacity: k }, g); }
-        if (d === 2) f.path('M299 122A21 21 0 1 1 341 122M284 180Q286 150 312 148M328 148Q354 150 356 180', { stroke: col, 'stroke-width': 3, opacity: k }, g);
+        if (d === 2) f.path('M299 122A21 21 0 1 1 341 122M280 202Q283 172 289 160Q295 151 312 150M328 150Q345 151 351 160Q357 172 360 202', { stroke: col, 'stroke-width': 3, opacity: k }, g);
         if (d === 0 || d === 4) { f.circle(312, 122, 2.4, { fill: '#1b1420', stroke: 'none' }, g); f.circle(328, 122, 2.4, { fill: '#1b1420', stroke: 'none' }, g); if (d === 4) f.path('M308 114L316 117M332 114L324 117M311 135Q320 131 329 135', { stroke: '#1b1420', 'stroke-width': 2.4 }, g); }
         const inten = I < 35 ? 'low' : I > 75 ? 'high' : 'medium'; f.out(`<b>${COL[c][0]} ${['front light', 'side light', 'back light', 'top light', 'light from below'][d]}, ${inten} intensity, ${w < 35 ? 'tight' : w > 75 ? 'wide' : 'medium'} beam.</b> It could suggest ${COL[c][2]}; ${DIR[d][1]}.${w < 35 ? ' The tight beam cuts them off from the world.' : ''}`);
       };
@@ -111,5 +111,21 @@
       f.btn('Ship’s horn', () => { if (!ac && !start()) return; ac.resume(); const t = ac.currentTime; [98, 147].forEach(h => { const o = ac.createOscillator(), g = ac.createGain(), q = ac.createBiquadFilter(); q.type = 'lowpass'; q.frequency.value = 520; o.type = 'sawtooth'; o.frequency.value = h; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .25); g.gain.setValueAtTime(.22, t + 1.6); g.gain.exponentialRampToValueAtTime(.001, t + 2.6); o.connect(q); q.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 2.7); }); f.out('<b>A spot effect.</b> One sound, at an exact moment: line 77. Did it interrupt anyone?'); });
       L.forEach((x, i) => f.slider({ l: x[0], min: 0, max: 100, step: 5, v: x[2], fmt: n => n + '%', on: n => { v[i] = n; level(); say(); if (!lp0.on) draw(0); } }));
       const lp0 = f.loop(t => draw(t)); f.done(() => { on = false; clearInterval(clk); if (ac) ac.close(); }); say();
+    } });
+
+  F.def('de-prop', { t: 'What does the suitcase say?', k: 'sim', h: 330,
+    c: 'One prop, three decisions. Read the character from the object before you read a line of the play.',
+    draw(f) {
+      f.room(262, 'd'); const g = f.g(), v = [0, 1, 0];
+      const A = [['new', '#c98b4a'], ['worn', '#8a5a3a'], ['held with string', '#6d5444']], B = ['far too small', 'right', 'far too big'], H = ['carried easily', 'hugged', 'dragged'];
+      const upd = () => { const s = [.62, 1, 1.5][v[1]], K0 = A[v[0]];
+        f.scene(g, k => { const K = k.K; k.beam(320, 320, 140, K.cream, .38, 296); const box = (x, y, r) => k.group(`translate(${x} ${y}) rotate(${r || 0}) scale(${s})`, () => { k.path('M-12 0q0 -12 12 -12t12 12', 'none', 'stroke="#1c1420" stroke-width="4"'); k.rect(-38, 0, 76, 50, K0[1], 5); if (v[0] < 2) k.path('M-22 0v50M22 0v50', 'none', 'stroke="#3a2418" stroke-width="5"'); if (v[0] === 0) { k.path('M-27 20h10M17 20h10', 'none', `stroke="${K.gold}" stroke-width="6"`); } if (v[0] === 1) k.path('M-34 40l12 -8M20 8l10 6M-6 44l8 -5', 'none', 'stroke="#c9a789" stroke-width="2.4"'); if (v[0] === 2) { k.path('M-38 16H38M-38 34H38M0 0V50', 'none', 'stroke="#f1e2c4" stroke-width="2.6"'); k.path('M0 16l-9 -8M0 16l9 -8', 'none', 'stroke="#f1e2c4" stroke-width="2.6"'); k.rect(16, 24, 18, 14, '#8b6d58'); } });
+          const hy = 296; const o = { y: hy, s: 1.4, top: '#3f7a4f', leg: '#26302b', skin: K.skin[2], skirt: 1, cut: 'long' };
+          if (v[2] === 0) { k.man(300, Object.assign({ pose: 'still' }, o)); box(312, 212 - 0, 0); }
+          if (v[2] === 1) { k.man(300, Object.assign({}, o, { pose: 'hold', p: { h: 18, a: [[30, 96], [34, 100]] } })); box(334, 150 - 12 * s, 0); k.path('M300 172Q330 190 352 176', 'none', 'stroke="#3f7a4f" stroke-width="11" stroke-linecap="round"'); }
+          if (v[2] === 2) { box(238 - 20 * s, 296 - 52 * s, 0); k.man(330, Object.assign({}, o, { pose: 'walk', p: { t: 22, a: [[-46, -62], [-40, -58]] } })); } });
+        const who = v[0] === 0 ? 'Somebody has bought this for the journey: money, or a proud parent.' : v[0] === 1 ? 'It has been on journeys before, perhaps with somebody else.' : 'There was no money for another, and somebody took care to mend it.', sz = v[1] === 0 ? ' So small that she is not planning to stay away, or is leaving in a hurry.' : v[1] === 2 ? ' Too big for her: it may be borrowed, or she is not coming back.' : '', hd = v[2] === 0 ? '' : v[2] === 1 ? ' She holds it like a person. Whatever is inside matters more than the journey.' : ' Dragging it makes the exit slow, and gives everybody time to stop her.';
+        f.out(`<b>${A[v[0]][0][0].toUpperCase() + A[v[0]][0].slice(1)}, ${B[v[1]]}, ${H[v[2]]}.</b> ${who}${sz}${hd}`); };
+      f.choice({ l: 'Condition', o: A.map(x => x[0]), on: i => { v[0] = i; upd(); } }); f.choice({ l: 'Size', o: B, v: 1, on: i => { v[1] = i; upd(); } }); f.choice({ l: 'Handling', o: H, on: i => { v[2] = i; upd(); } }); upd();
     } });
 })(typeof window !== 'undefined' ? window.DramaFig : globalThis.DramaFig);
