@@ -21,6 +21,7 @@
   /* the look: js/land.js draws the land, js/scenes.js a scene for each topic, paper and page; css/look.css sets the pages round them */
   const Art = window.GeoArt, artOf = T => ({ p4: 'f', sk: 'k' }[T.stage.id] || 't') + T.n;
   const tint = id => { const l = Art.look[id]; return `--deep:${l[0]};--hue:${l[1]};--tint:${l[2]}`; };
+  const caseArt = d => ({ '4.4.3': 'quake', '2.3.8': 'reef', '9.3.5': 'tour' }[d.ref] || 't' + d.topic);   // the picture for an example its topic's scene would not suit
   const hue = x => x.stage ? tint(artOf(x)) : tint(x.id);
   const pic = (id, cls = '') => `<span class="pic ${cls}" aria-hidden="true">${Art.tile(id)}</span>`;
   const hero = (id, inner, o = {}) => `<header class="gl-hero ${o.cls || ''}">${o.art === '' ? '' : `<div class="gl-art" aria-hidden="true">${o.art || Art.scene(id)}</div>`}<div class="gl-in">${o.crumbs || ''}${inner}</div></header>`;
@@ -54,7 +55,9 @@
   }
   function blocks(B, L) {   // each idea (a heading and what follows it) is a section, so a wide screen can set it in two columns
     let h = B[0] && B[0][0] !== 'h2' ? '<section class="idea">' : '', sec = 0;
-    for (const b of B) {
+    B.forEach((b, i) => {
+      const defs = b[0] === 'def', first = defs && (B[i - 1] || [])[0] !== 'def', last = defs && (B[i + 1] || [])[0] !== 'def';   // terms in a row sit together
+      if (first) h += '<div class="terms">';
       switch (b[0]) {
         case 'h2': sec++; h += `${sec > 1 || h ? '</section>' : ''}<section class="idea"><h2 id="sec-${sec}" data-secno="${sec}"><i>${sec}</i><span>${inline(b[1])}</span></h2>`; break;
         case 'h3': h += `<h3>${inline(b[1])}</h3>`; break;
@@ -69,7 +72,8 @@
         case 'mol': break;
         default: h += `<div class="call ${b[0]}"><span class="lbl">${LBL[b[0]] || 'Note'}</span>${inline(b[1])}</div>`;
       }
-    }
+      if (last) h += '</div>';
+    });
     return h && h + '</section>';
   }
 
@@ -238,7 +242,7 @@
   function vHome() {
     document.title = 'Geography | Fresh';
     const last = BY[store.get('geo.last', '')], tool = (h, id, b, t) => `<a class="toolcard" href="${h}" style="${tint(id)}">${pic(id)}<span><b>${b}</b><i>${t}</i></span></a>`;
-    view.innerHTML = pageOf('home', hero('home', `<div class="page-head"><p class="kicker">Cambridge IGCSE Geography 0460, 2027 to 2029</p><h1>Two papers, Paper 4 and the skills</h1><p>Pick a topic, then a lesson. The case studies for each topic sit inside its lessons.</p></div>
+    view.innerHTML = pageOf('home', hero('home', `<div class="page-head"><p class="kicker">Cambridge IGCSE Geography 0460, 2027 to 2029</p><h1>Two papers, Paper&nbsp;4 and the skills</h1><p>Pick a topic, then a lesson. The case studies for each topic sit inside its lessons.</p></div>
         ${last ? `<a class="btn sun" href="#${last.id}"><span>Carry on: <b>${last.stage.label} ${last.code}</b> ${esc(last.title)}</span> ${ARROW}</a>` : ''}`), `
       <div class="board">${IDX.stages.map(S => `<section class="col n${S.topics.length}" style="${hue(S)}" aria-label="${S.label}">
         <div class="col-head"><h2><a href="#${S.hash}">${S.label}: ${esc(S.name)}</a></h2><p>${esc(S.years)}</p><span class="col-stat">${segs(S.all)}${stageDone(S)} of ${S.all.length} lessons done</span></div>
@@ -353,7 +357,7 @@
     view.innerHTML = pageOf('mine', hero('mine', `<div class="page-head"><h1>My case studies</h1><p>${n ? `You have chosen ${n} of ${GEO.dse.length}.` : 'You have not chosen any yet.'} Choose one for each example, then learn it: the fact box, the numbers and the exam question. They are saved in this browser.</p></div>
         <div class="stage-meta"><span class="segs" role="img" aria-label="${n} of ${GEO.dse.length} chosen">${GEO.dse.map(d => `<i${my[d.ref] ? ' class="on"' : ''}></i>`).join('')}</span><span>${n} of ${GEO.dse.length} chosen</span></div>`, { crumbs: crumbs([['#geography', 'Geography'], ['', 'My case studies']]) }), `
       <ol class="gc-mine">${GEO.dse.map(d => { const id = my[d.ref], m = id && GEO.meta[id], L = lessonOfDse(d.ref);
-        return `<li class="${m ? 'on' : ''}" style="${tint('t' + d.topic)}">${pic('t' + d.topic)}<div><span class="gc-ref">${d.ref}</span><p class="gc-mt">${esc(d.title)}</p>${m ? `<a href="#c/${id}"><strong>${esc(m.title)}</strong> · ${esc(m.place)}</a>` : `<a class="gc-none" href="${L ? `#t/${d.topic}/d-${d.ref}` : '#cases'}">Choose one ${ARROW}</a>`}</div></li>`; }).join('')}</ol>`, 'gc');
+        return `<li class="${m ? 'on' : ''}" style="${tint(caseArt(d))}">${pic(caseArt(d))}<div><span class="gc-ref">${d.ref}</span><p class="gc-mt">${esc(d.title)}</p>${m ? `<a href="#c/${id}"><strong>${esc(m.title)}</strong> · ${esc(m.place)}</a>` : `<a class="gc-none" href="${L ? `#t/${d.topic}/d-${d.ref}` : '#cases'}">Choose one ${ARROW}</a>`}</div></li>`; }).join('')}</ol>`, 'gc');
   }
 
   async function vCase(id) {
@@ -366,7 +370,7 @@
     const my = mine()[d.ref] === id, others = d.options.filter(o => o !== id);
     const src = s => (s && s.length ? `<sup class="gc-cite">${s.map(i => `<a href="#c/${id}" data-src="${i + 1}">${i + 1}</a>`).join(',')}</sup>` : '');
     const stage = L ? L.stage : IDX.stages[0];
-    const place = 't' + d.topic, head = hero(place, `<div class="gc-head"><div><p class="kicker">${d.ref} ${esc(d.title)}${L ? `, <a href="#${L.id}">${stage.label} ${L.code}</a>` : ''}</p>
+    const place = caseArt(d), head = hero(place, `<div class="gc-head"><div><p class="kicker">${d.ref} ${esc(d.title)}${L ? `, <a href="#${L.id}">${stage.label} ${L.code}</a>` : ''}</p>
           <h1>${esc(m.title)}</h1><p class="gc-where">${esc(m.place)} · ${esc(m.when)}</p>
           <button type="button" class="btn sun gc-use${my ? ' on' : ''}" data-use="${id}">${my ? '✓ Your case study' : 'Use this one'}</button></div>
         <figure class="gc-map">${locator(m)}</figure></div>`, { cls: 'is-case', crumbs: crumbs([['#geography', 'Geography'], ['#cases', 'Case studies'], ['', d.ref]]) });
@@ -379,7 +383,7 @@
         <section class="gc-recall panel" id="gc-recall" data-id="${id}"><div class="gc-qh"><h2>Learn the numbers</h2><span class="gc-n">${r.length}/${C.recall.length}</span></div>
           <p class="gc-hint">Say the answer in your head, then check.</p>
           ${C.recall.map((x, j) => `<div class="gc-qq${r.includes(j) ? ' shown' : ''}" data-j="${j}"><p class="gc-qqq">${x.q}</p><button type="button" class="chip gc-reveal">Show answer</button><div class="gc-qqa">${x.a}${src(x.s)}</div></div>`).join('')}</section>
-        <section class="gc-exam panel" id="gc-exam"><h2>Exam question</h2><p class="gc-exq">${C.exam.q} <b>[${C.exam.m}]</b></p>
+        <section class="gc-exam panel" id="gc-exam"><h2>Exam question</h2><p class="gc-exq">${C.exam.q.replace(/\s*(<b>)?\[\d+\](<\/b>)?\s*$/, '')} <b>[${C.exam.m}]</b></p>
           <label class="gc-hint" for="gcAns">Write your answer first. It stays in this browser.</label>
           <textarea id="gcAns" rows="8" data-id="${id}" placeholder="Name the place, give the numbers, then evaluate.">${esc(ans)}</textarea>
           <details class="gc-ms"><summary>${caseLevels(C, id, d) ? 'Mark scheme and answers at each level' : 'Mark scheme and a full-mark answer'}</summary><table class="gc-levels">${C.exam.levels.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>${caseLevels(C, id, d) || `<h3>A full-mark answer</h3><p>${C.exam.model}</p>`}</details></section>

@@ -155,7 +155,7 @@
     s += [[1190, 846], [1330, 836], [1460, 850], [1560, 838]].map(([x, y]) => line([[x, y + 70], [x, y]], '#8f7a58', 5)).join('') + canopy(1120, 1800, 880, 26, green, 1.9) + [[1120, 900, 1.1], [1270, 905, 1.3], [1420, 900, 1.2], [1560, 905, 1.4]].map(a => palm(a[0], a[1], a[2], ['#8bb552', '#4d8440', '#a07a4c'])).join('');
     /* light on the water */
     K.seed(3); s += [590, 612, 640, 720, 760, 820, 860].map((y, i) => waves(60 + i * 10, y, 380 - i * 20, '#9ed3cb', 3, { opacity: .38 })).join('') + waves(-500, 640, 500, '#9ed3cb', 6, { opacity: .3 }) + waves(-700, 780, 700, '#9ed3cb', 7, { opacity: .3 });
-    s += g('translate(492 598) scale(.7)', path('M0 0h34l-6 9H5z', '#fbf3df') + path('M15-2V-34L2-6zM18-2V-30L31-6z', '#fbf3df') + path('M18-2V-30L31-6z', '#d8cbab'));
+    s += g('translate(318 700) scale(.8)', path('M0 0h34l-6 9H5z', '#fbf3df') + path('M15-2V-34L2-6zM18-2V-30L31-6z', '#fbf3df') + path('M18-2V-30L31-6z', '#d8cbab'));
     s += [[430, 700], [462, 688], [448, 716]].map(([x, y]) => curve(`M${x} ${y}q6-6 10 0q5-6 11-1`, '#f7f6ea', 2.4)).join('');
     return landBody = s;
   }
