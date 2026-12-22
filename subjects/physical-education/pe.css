@@ -101,6 +101,11 @@ main { display: block; padding: 34px 0 64px; outline: none; }
 .hero .kicker { color: #deedb7; }
 .hero h1 { margin: 10px 0 14px; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; text-shadow: 0 2px 24px rgb(20 40 28 / .25); }
 .hero p.lead { max-width: 34em; font: 400 19px/1.55 var(--body); color: #f3f6ea; text-shadow: 0 1px 10px rgb(20 40 28 / .3); }
+/* On phones the words run down into the pale part of the sky: a darker patch of sky scrolls with them. */
+@media (max-width: 600px) {
+  .hero > :first-child { position: relative; }
+  .hero > :first-child::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -60px -12px -30px; background: linear-gradient(180deg, rgb(63 93 71 / 0), #41604a 60px, #55755a 72%, rgb(125 152 111 / 0)); }
+}
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .hero-actions .btn:not(.main) { background: rgb(255 255 255 / .92); border-color: transparent; }
 .lap { padding: 18px 18px 14px; color: var(--ink); }
