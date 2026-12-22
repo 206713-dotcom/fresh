@@ -776,10 +776,10 @@ body.history-gallery {
   #history-home .hm-two > .hm-card { display: flex; flex-direction: column; }
   #history-home .hm-two #history-home-question { flex: 1; display: flex; flex-direction: column; }
   #history-home .hm-two .hm-q-text { margin-block: .6rem 1.4rem; font-size: 1.9rem; line-height: 1.3; }
-  #history-home .hm-two .opts { flex: 1; grid-auto-rows: minmax(4.4rem, 1fr); gap: 16px; }
+  #history-home .hm-two .opts { flex: 1; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(4rem, 5.6rem); gap: 14px; }
   #history-home .hm-two .opts button { font-size: 1.25rem; padding-inline: 1.4rem; }
   #history-home .hm-two .hm-row { margin-top: 22px; }
-  #history-home .hm-two .gallery-archive-frame { aspect-ratio: 5 / 3; }
+  #history-home .hm-two .gallery-archive-frame { aspect-ratio: 2 / 1; }
   #history-home .hm-two .gallery-archive-frame img { height: 100%; object-fit: cover; }
 
   /* practice and coursework: the question on the left, the answer beside it */
@@ -788,15 +788,15 @@ body.history-gallery {
   .history-gallery .history-mock-section[open]::details-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 3.4rem; align-items: start; }
   .history-gallery .history-mock-section .history-mock-question.history-mock-question { margin-top: 0; border-top: 0; }
   .history-gallery .history-writing textarea { min-height: 13rem; }
-  .history-gallery #history-paper-2.history-card, .history-gallery .history-paper2-lab:has(> .history-writing), .history-gallery .history-paper-four-part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.8rem; align-items: start; }
-  .history-gallery #history-paper-2.history-card > *, .history-gallery .history-paper2-lab:has(> .history-writing) > *, .history-gallery .history-paper-four-part > * { grid-column: 1; }
-  .history-gallery #history-paper-2.history-card > .paper-art { grid-area: 1 / 2 / 3 / 3; justify-self: end; float: none; }
-  .history-gallery #history-paper-2.history-card > .history-writing { grid-area: 3 / 2 / 12 / 3; margin-top: 0; }
-  .history-gallery #history-paper-2.history-card { grid-template-rows: repeat(10, auto) 1fr; }
-  .history-gallery #history-paper-2.history-card > :is(section, .history-paper2-lab) { grid-row: auto; }
-  .history-gallery #history-paper-2.history-card > .history-question-workspace { grid-column: 1 / -1; }
-  .history-gallery #history-paper-2.history-card > .history-action { justify-self: start; }
-  .history-gallery #history-paper-2.history-card > .history-paper2-lab { grid-column: 1 / -1; }
+  .history-gallery #history-practice-list.history-single-paper #history-paper-2.history-card, .history-gallery .history-paper2-lab:has(> .history-writing), .history-gallery .history-paper-four-part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.8rem; align-items: start; }
+  .history-gallery #history-practice-list.history-single-paper #history-paper-2.history-card > *, .history-gallery .history-paper2-lab:has(> .history-writing) > *, .history-gallery .history-paper-four-part > * { grid-column: 1; }
+  .history-gallery #history-practice-list.history-single-paper #history-paper-2.history-card > .paper-art { grid-area: 1 / 2 / 3 / 3; justify-self: end; float: none; }
+  .history-gallery #history-practice-list.history-single-paper #history-paper-2.history-card > .history-writing { grid-area: 3 / 2 / 12 / 3; margin-top: 0; }
+  .history-gallery #history-practice-list.history-single-paper #history-paper-2.history-card { grid-template-rows: repeat(10, auto) 1fr; }
+  .history-gallery #history-practice-list.history-single-paper #history-paper-2.history-card > :is(section, .history-paper2-lab) { grid-row: auto; }
+  .history-gallery #history-practice-list.history-single-paper #history-paper-2.history-card > .history-question-workspace { grid-column: 1 / -1; }
+  .history-gallery #history-practice-list.history-single-paper #history-paper-2.history-card > .history-action { justify-self: start; }
+  .history-gallery #history-practice-list.history-single-paper #history-paper-2.history-card > .history-paper2-lab { grid-column: 1 / -1; }
   .history-gallery .history-paper2-lab:has(> .history-writing) > :is(h4, .history-source-workspace) { grid-column: 1 / -1; }
   .history-gallery .history-paper2-lab:has(> .history-writing) { grid-template-rows: repeat(6, auto) 1fr; }
   .history-gallery .history-paper2-lab:has(> .history-writing) > .history-writing { grid-area: 3 / 2 / 8 / 3; margin-top: 0; }
@@ -861,3 +861,65 @@ body.history-gallery {
 @media print {
   .history-gallery :is(.hall, .hx-frame, .paper-art, .hx-sprite) { display: none !important; }
 }
+
+/* ---------- a second look: the corners the first pass left ---------- */
+/* writing boxes take the whole column */
+.history-gallery .history-notes-card .history-writing { max-width: none; }
+.history-gallery .history-notes-card .history-lesson-rail .history-writing { max-width: 32rem; }
+
+/* the historical source: the document framed on the left, what to ask of it on the right, its links as buttons */
+.history-gallery .history-gallery-object figure { margin: 1rem 0 1.4rem; }
+.history-gallery .history-gallery-object figure img { display: block; box-sizing: border-box; width: 100%; height: auto; margin-bottom: .7rem; border: 10px solid #fff; outline: 1px solid #60391d33; box-shadow: 0 14px 26px -14px #51301daa; }
+.history-gallery .history-gallery-object figcaption { margin-top: .4rem; font-size: 1rem; line-height: 1.5; }
+.history-gallery .history-gallery-object > p { margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.6; }
+.history-gallery .history-gallery-object > figure + p { font: 1.3rem/1.5 "Source Serif 4", Georgia, serif; }
+.history-gallery .history-gallery-object > p > a { display: inline-block; margin-right: .5rem; }
+.history-gallery .history-gallery-object > a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 .5rem .6rem 0; padding: .2rem 1.1rem; box-sizing: border-box; border: 1px solid #60391d59; border-radius: 999px; background: #fffaf0; color: var(--gallery-ink, #2f1c11); font-weight: 500; text-decoration: none; }
+.history-gallery .history-gallery-object > a:hover { background: #f4e4c5; }
+@media (min-width: 700px) {
+  .history-gallery .history-notes-card .history-gallery-object:has(img) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: clamp(1.4rem, 3vw, 2.6rem); justify-items: start; }
+  .history-gallery .history-notes-card .history-gallery-object:has(img) > * { grid-column: 2; }
+  .history-gallery .history-notes-card .history-gallery-object:has(img) > h3 { grid-column: 1 / -1; }
+  .history-gallery .history-notes-card .history-gallery-object:has(img) > figure { grid-area: 2 / 1 / 7 / 2; }
+  .history-gallery .history-notes-card .history-gallery-object:has(img) > figure + p { margin-top: 1rem; }
+}
+
+/* course settings: opened, they take the row, and the choices sit side by side */
+#history-home .history-dashboard:has(#history-settings[open]) { grid-template-columns: minmax(0, 1fr); }
+#history-home .history-dashboard #history-settings[open] { width: 100%; }
+#history-home #history-form { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); align-items: end; }
+#history-home #history-form .history-action { justify-self: start; min-width: 9rem; }
+#history-home .history-opening-preference { display: flex; align-items: center; gap: .7rem; margin-top: 1rem; }
+#history-home .history-opening-preference input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0; }
+
+/* a search for a topic brings the topics up: the pictures and the words above step out of the way */
+.history-gallery #history-topics:has(#history-search:not(:placeholder-shown)) .hall :is(.hall-salon, .hall-words > p:not(.history-crumbs)) { display: none; }
+.history-gallery #history-topics:has(#history-search:not(:placeholder-shown)) .hall { padding-block: 1.2rem; }
+
+/* the topic list at the widest: the pictures over their labels again, a whole group to a row */
+@media (min-width: 2200px) {
+  .history-gallery #history-topic-list .history-topic-grid:has(> li:nth-child(6)) { gap: 2.4rem 1.7rem; }
+  .history-gallery #history-topic-list .history-topic-grid:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.4rem 1.9rem; }
+  .history-gallery #history-topic-list .history-topic-grid:has(> li:nth-child(5)) > li.history-topic-row:nth-child(n) { grid-column: auto; display: flex; align-items: stretch; }
+  .history-gallery #history-topic-list .history-topic-grid:has(> li:nth-child(5)) > li.history-topic-row:nth-child(n) .hx-frame { aspect-ratio: 4 / 3; }
+  .history-gallery #history-topic-list .history-topic-grid:has(> li:nth-child(5)) > li.history-topic-row:nth-child(n) > .history-topic-body { flex: 1; margin-top: 26px; }
+  .history-gallery #history-exhibit-dialog { zoom: 1.4; max-height: calc(92vh / 1.4); }
+}
+@media (min-width: 1700px) and (max-width: 2199px) { .history-gallery #history-exhibit-dialog { zoom: 1.15; max-height: calc(92vh / 1.15); } }
+
+/* Paper 4: the question set's name fits its list */
+@media (min-width: 760px) and (max-width: 1699px) { .history-gallery #history-paper-4 .history-study-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) auto; max-width: none; } }
+
+/* nothing smaller than 14px */
+.history-gallery .gallery-foot :is(span, a, p) { font-size: 14.5px; }
+.history-gallery .history-lesson-rail .history-writing, #history-home .gallery-caption :is(small, a) { font-size: 14px; }
+#history-home :is(.xp-col h4, .xp-k) { font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+#history-home .xp-col h4 { padding-left: 0; border-left: 0; color: var(--c); }
+#history-home .xp-tx small { font-size: 14px; }
+@media (min-width: 1101px) { #history-home .xp-panel { width: min(1080px, calc(100vw - 5rem)); border-radius: 12px; padding: 26px 28px; } }
+@media (min-width: 2200px) { #history-home .xp-panel { zoom: 1.12; } #history-home .history-timeline-inner { zoom: 1.28; } }
+
+/* the drawn exhibit where the photograph cannot load */
+#history-home .hm-two .gallery-archive-frame:has(> svg) { position: relative; aspect-ratio: 3 / 2; }
+#history-home .hm-two .gallery-archive-frame > svg { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); max-height: none; }
+@media (min-width: 1700px) { #history-home .hm-two .gallery-archive-frame:has(> svg) { aspect-ratio: 2 / 1; } }
