@@ -8,8 +8,8 @@ let staffClef = 'treble';
 let staffPosition = 0;
 const clefs = {
  treble: {symbol:'𝄞', y:86, base:30, label:'G4 is on line 2'},
- bass: {symbol:'𝄢', y:61, base:18, label:'F3 is on line 4'},
- alto: {symbol:'𝄡', y:77, base:24, label:'C4 is on line 3'}
+ bass: {symbol:'𝄢', y:82.4, base:18, label:'F3 is on line 4'},
+ alto: {symbol:'𝄡', y:86.5, base:24, label:'C4 is on line 3'}
 };
 const letters = 'CDEFGAB';
 const semitones = [0,2,4,5,7,9,11];
@@ -220,10 +220,17 @@ let auralLoading=null;
 function auralShell(){return '<div id="au-root" class="inner sr-page"><p class="small muted">Loading the Listening workshop…</p></div>';}
 function auralSetup(part){
  auralLoading||=new Promise((ok,no)=>{
-  const l=document.createElement('link');l.rel='stylesheet';l.href='aural.css?v=1';document.head.append(l);
+  const l=document.createElement('link');l.rel='stylesheet';l.href='aural.css?v=2';document.head.append(l);
   const s=document.createElement('script');s.src='aural.js?v=1';s.onload=ok;s.onerror=()=>{auralLoading=null;no();};document.head.append(s);
  });
  auralLoading.then(()=>{const r=document.querySelector('#au-root');if(r)AURAL.mount(r,part);}).catch(()=>{const r=document.querySelector('#au-root');if(r)r.innerHTML='<p>The Listening workshop could not load. Check your connection, then <a href="#aural">try again</a>.</p>';});
+}
+// The worked examples inside each chapter's notes: examples.js, examples-data.js and examples.css, loaded with the first chapter
+let examplesLoading=null;
+function examplesSetup(id){
+ const file=(tag,o)=>new Promise((ok,no)=>{const e=Object.assign(document.createElement(tag),o);e.onload=ok;e.onerror=no;document.head.append(e);});
+ examplesLoading||=Promise.all([file('link',{rel:'stylesheet',href:'examples.css?v=1'}),file('script',{src:'examples-data.js?v=1'}),file('script',{src:'examples.js?v=1'})]);
+ examplesLoading.then(()=>{if(location.hash.slice(1).split('.')[0]===id)EXK.mount(main,id);}).catch(()=>{examplesLoading=null;});
 }
 function render(){
  const full=location.hash.slice(1);
@@ -232,6 +239,7 @@ function render(){
  const [id,part]=full.split(/\.(.+)/);
  selections={};
  stopSound();
+ if(typeof EXK!=='undefined')EXK.halt();
  stopExploration();
  simCleanup();
  const l=lessons.find(item=>item.id===id);
@@ -252,6 +260,7 @@ function render(){
  main.innerHTML=trail?'<div class="trail">'+trail+'</div>'+page:page;
  main.classList.toggle('is-home',!id||id==='home');
  navUpdate(id);
+ if(l)examplesSetup(l.id);
  if(!id||id==='home')setupHub();
  updateStaff();
  studio?.[1]?.();

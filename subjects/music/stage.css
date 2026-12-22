@@ -1,6 +1,11 @@
 /* Score Room, laid out like Quilio: a light sky, a glass bar with five sections, thin Jost headings and
    Source Serif reading text. Loaded after style.css (the base styles), which reads the variables below.
    Each area of study keeps one colour (--c) wherever it appears. */
+/* The bundled Jost puts the long mark of a, e, i, o and u over the next letter (rāga, maqām, Tīntāl): these letters come from Source Serif. */
+@font-face{font-family:'Jost';font-style:normal;font-weight:300;font-display:swap;src:url(../chemistry/fonts/source-serif-4-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(../chemistry/fonts/source-serif-4-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(../chemistry/fonts/source-serif-4-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B}
+@font-face{font-family:'Jost';font-style:normal;font-weight:600;font-display:swap;src:url(../chemistry/fonts/source-serif-4-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B}
 :root{
  --sky-1:#7d8cf0;--sky-2:#adb9f7;--sky-3:#dbe1fc;--sky-4:#f4f6fe;
  --ink:#0f1d45;--ink-2:#3a4870;--ink-3:#6b7799;--muted:#5d6990;
@@ -307,6 +312,8 @@ dl.two dd{margin:2px 0 0;font-family:var(--body);color:var(--ink-2)}
 .wave-ctl>button{align-self:flex-start}
 .wave-ctl>label{display:grid;gap:4px;font-weight:500;font-size:.92rem}
 .wave-ctl input[type=range]{width:100%}
+#score-import{display:block;width:100%;max-width:100%}
+.row>label:has(#score-import){max-width:100%;min-width:0}
 .harm{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0}
 .harm legend{font-size:.85rem;font-weight:500;padding:0 4px}
 #harm{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;justify-items:center}

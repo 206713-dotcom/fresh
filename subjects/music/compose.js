@@ -105,7 +105,7 @@ function scoreStaff(bar,clef){
  }).join('');
  return '<svg class="staff" viewBox="0 0 470 118" role="img" aria-label="'+htmlEscape(description.join(', ')||'Empty bar')+'">'+
  range(5).map(n=>line(15,36+n*12,454,36+n*12)).join('')+line(454,36,454,84)+
- '<text class="clef" x="22" y="'+(clef==='bass'?61:86)+'" font-size="53" fill="currentColor">'+(clef==='bass'?'𝄢':'𝄞')+'</text><text x="64" y="58" font-size="24">4</text><text x="64" y="81" font-size="24">4</text>'+events+'</svg>';
+ '<text class="clef" x="22" y="'+(clef==='bass'?82.4:86)+'" font-size="53" fill="currentColor">'+(clef==='bass'?'𝄢':'𝄞')+'</text><g font-family="Georgia,serif" font-weight="700" font-size="29.4" text-anchor="middle"><text x="70" y="58">4</text><text x="70" y="82">4</text></g>'+events+'</svg>';
 }
 function setupComposition(){
  let piece=readProject(),active=0;
