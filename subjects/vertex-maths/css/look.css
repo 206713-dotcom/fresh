@@ -242,4 +242,4 @@
   .page-drill > .dr-pick { margin: 0; }
   .page-drill > .dr-stage { display: grid; } .page-drill > .dr-stage > .card { align-content: center; margin: 0; display: grid; justify-items: center; }
 }
-.qbadge, .sc-cut b, .sc-you span, .tm-check span, .page-gear th { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.qbadge, .sc-cut b, .sc-you span, .tm-check span, .page-gear .odds thead th { font-size: 13px; letter-spacing: 0; text-transform: none; }
