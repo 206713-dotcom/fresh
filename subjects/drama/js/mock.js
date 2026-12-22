@@ -37,7 +37,7 @@
   const KEY = id => 'dr.mock.' + id, IDS = ['1', '2'], NAMES = { A: 'Extract 1', B: 'Extract 2', C: 'Your devised piece' };
   const clock = s => { s = Math.max(0, Math.round(s)); return `${s / 3600 | 0}:${String((s % 3600) / 60 | 0).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
   const load = src => new Promise(ok => { const el = document.createElement('script'); el.src = src; el.onload = () => ok(true); el.onerror = () => { el.remove(); ok(false); }; document.head.appendChild(el); });
-  let css = null; const style = () => css || (css = new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/mock.css?v=1'; l.onload = l.onerror = ok; document.head.appendChild(l); }));
+  let css = null; const style = () => css || (css = new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/mock.css?v=2'; l.onload = l.onerror = ok; document.head.appendChild(l); }));
 
   function hub(h) {
     document.title = 'Mock papers · Drama | Fresh';
@@ -114,7 +114,7 @@
   function review(h, P, run) {
     document.title = `${P.t}: marks · Drama | Fresh`; const L = taken(P, run), para = s => String(s).split('\n').map(x => `<p>${h.inline(x)}</p>`).join('');
     const calc = () => { const R = L.map(Q => ({ Q, r: mark(Q, run.ans[Q.n], run.self[Q.n], h.KW) })); run.sum = [R.reduce((a, x) => a + x.r.got, 0), R.filter(x => x.r.wait).length]; h.store.set(KEY(P.id), run); return R; };
-    const top = R => { const got = s => R.filter(x => x.Q.sec === s).reduce((a, x) => a + x.r.got, 0), weak = R.filter(x => !x.r.wait && x.r.got / x.Q.k < .6).sort((a, b) => b.Q.k - a.Q.k).slice(0, 4);
+    const top = R => { const got = s => R.filter(x => x.Q.sec === s).reduce((a, x) => a + x.r.got, 0), weak = R.filter(x => !x.r.wait && x.r.got / x.Q.k < .6).sort((a, b) => b.Q.k - a.Q.k).filter((x, i, a) => a.findIndex(y => y.Q.les === x.Q.les) === i).slice(0, 4);
       return `<div class="dm-score"><b>${run.sum[0]}</b><span>out of 80${run.sum[1] ? ` · ${h.plural(run.sum[1], 'answer')} still to mark` : ''}</span></div><div class="dm-by">${[['A', 30], ['B', 25], ['C', 25]].map(s => `<div><span>Section ${s[0]}</span><b>${got(s[0])} / ${s[1]}</b><div class="meter"><i style="--v:${got(s[0]) / s[1] * 100}%"></i></div></div>`).join('')}<p>Time used: ${clock(run.t)}.${run.pick ? '' : ' You did not choose question 8 or 9.'}</p>${weak.length ? `<p><b>Go back to:</b> ${weak.map(x => `<a href="#${x.Q.les}">${h.esc(h.BY[x.Q.les].title)}</a>`).join(', ')}.</p>` : ''}</div>`; };
     const card = ({ Q, r }) => { const s = String(run.ans[Q.n] || '').trim(), self = run.self[Q.n]; let m;
       if (r.blank) m = ''; else if (Q.p) m = `<h4>Tick what you really said</h4><div class="dm-pts">${Q.p.map((p, i) => `<label><input type="checkbox" data-tk="${Q.n}:${i}"${r.ticks[i] ? ' checked' : ''}><span>${h.esc(p[0])}</span></label>`).join('')}</div><p class="dm-note">Key words found the first ticks. Change any that are wrong.${Q.w ? ' ' + h.esc(Q.w) : ''}</p>`;

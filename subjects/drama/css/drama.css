@@ -82,7 +82,10 @@
   .exam-card { justify-self: stretch; width: auto; margin: 18px 0 0; } .hm-stages, .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } .voc-list { grid-template-columns: minmax(0, 1fr); }
   .nb { grid-template-columns: minmax(0, 1fr); } .nb-side { position: static; order: -1; }
 }
+@media (max-width: 980px) { .hm-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .hm-two { grid-template-columns: minmax(0, 1fr); } .hm-strip { gap: 8px; } .hm-strip div { padding: 12px 10px; } .hm-strip b { font-size: 28px; } }
 @media (max-width: 620px) {
+  .xt-l > span:last-child { padding-left: 1em; text-indent: -1em; }
   .hero-stage .lamp { display: none; } .exam-card { padding: 14px; gap: 8px; } .hm-stages, .board { grid-template-columns: minmax(0, 1fr); }
   .voc-item { grid-template-columns: 1fr; gap: 2px; } .voc-item > a { display: none; }
   .start-top { gap: 4px; padding: 12px; } .start-top .tool { padding: 0 10px; font-size: 13.5px; } .start-top .sky-notes { display: none; }

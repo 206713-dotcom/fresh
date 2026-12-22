@@ -23,12 +23,13 @@
     [15, 'Evaluate how effectively the structure of your piece held the attention of the audience.', ['structure', 'aud', 'better']], [15, 'How successful was your piece in communicating its intended message or mood?', ['intro', 'aud', 'better']], [15, 'Evaluate how well pacing and contrast worked in your final performance.', ['tension', 'aud', 'better']], [15, 'How effective were the design elements in your devised piece?', ['design', 'aud', 'better']], [15, 'Evaluate the success of your own contribution to the devised piece.', ['mine', 'roles', 'aud', 'better']]];
 
   // one extract with its numbered lines. o: { from, to } only these lines; notes: line → html placed after the block
+  const side = s => (s ? `<div class="xt-side">${s}</div>` : '');
   function text(X, h, o) {
     o = o || {}; const a = o.from || 1, b = o.to || X.n;
     const speech = s => h.esc(s).replace(/\[([^\]]*)\]/g, '<i>[$1]</i>');
     return `<div class="xt">${X.blocks.map(B => { const L = B.lines.filter(l => l[0] >= a && l[0] <= b); if (!L.length) return ''; let open = false;
-      return `<div class="xt-b${B.dir ? ' is-dir' : ''}">${B.who ? `<b class="xt-who">${h.esc(B.who)}</b>` : ''}${L.map(([n, t]) => { let s; if (B.dir) s = h.esc(t); else { s = (open ? '[' : '') + t; const cut = s.lastIndexOf('[') > s.lastIndexOf(']'); if (cut) s += ']'; s = speech(s); if (open) s = s.replace('<i>[', '<i>'); if (cut) s = s.replace(/\]<\/i>$/, '</i>'); open = cut; }
-        return `<p class="xt-l" id="l${n}" data-n="${n}"><span class="xt-n">${n % 5 === 0 || n === 1 ? n : ''}</span><span>${s}</span></p>`; }).join('')}${o.after ? o.after(L[0][0], L[L.length - 1][0]) : ''}</div>`; }).join('')}</div>`;
+      return `<div class="xt-b${B.dir ? ' is-dir' : ''}"><div class="xt-t">${B.who ? `<b class="xt-who">${h.esc(B.who)}</b>` : ''}${L.map(([n, t]) => { let s; if (B.dir) s = h.esc(t); else { s = (open ? '[' : '') + t; const cut = s.lastIndexOf('[') > s.lastIndexOf(']'); if (cut) s += ']'; s = speech(s); if (open) s = s.replace('<i>[', '<i>'); if (cut) s = s.replace(/\]<\/i>$/, '</i>'); open = cut; }
+        return `<p class="xt-l" id="l${n}" data-n="${n}"><span class="xt-n">${n % 5 === 0 || n === 1 ? n : ''}</span><span>${s}</span></p>`; }).join('')}</div>${o.after ? side(o.after(L[0][0], L[L.length - 1][0])) : ''}</div>`; }).join('')}</div>`;
   }
   const front = (X, h) => `<p class="xt-place"><b>Setting.</b> ${h.esc(X.place)}</p><ul class="xt-cast">${X.who.map(w => `<li><b>${h.esc(w[0])}</b> ${h.esc(w[1])}</li>`).join('')}</ul>${X.note ? `<p class="xt-note">${h.esc(X.note)}</p>` : ''}`;
 
@@ -44,7 +45,7 @@
     h.view.innerHTML = `<div class="page xt-page">${h.crumbs([['#drama', 'Drama'], ['#extracts', 'Practice extracts'], ['', X.title]])}
       <header class="page-head"><p class="kicker">${h.esc(X.kind)} · written for Fresh</p><h1>${h.esc(X.title)}</h1></header>
       <div class="xt-bar"><span>Show notes</span>${[['all', 'All'], ['actor', 'Actor'], ['director', 'Director'], ['designer', 'Designer'], ['mine', 'Only mine'], ['none', 'Clean copy']].map(x => `<button type="button" class="chip" data-by="${x[0]}" aria-pressed="${x[0] === by}">${x[1]}</button>`).join('')}</div>
-      <article class="sheet xt-sheet">${front(X, h)}<p class="xt-hint">Tap a line to write your own note on it.</p><div id="xt"></div></article>
+      <article class="sheet xt-sheet"><div class="xt-front">${front(X, h)}<p class="xt-hint">Tap a line to write your own note on it.</p></div><div id="xt"></div></article>
       <p class="report-row">${h.reportBtn(`Extract ${n}: ${X.title}`)}</p>
       <nav class="lect-nav" aria-label="Next"><a href="#extract/${n === 1 ? 2 : 1}"><small>The other extract</small><b>${h.esc(h.X[n === 1 ? 2 : 1].title)}</b></a><a href="#mocks"><small>Answer questions on it</small><b>Mock papers</b></a></nav></div>`;
     const draw = () => { const M = mine(); h.$('#xt').innerHTML = text(X, h, { after: (a, b) => (by === 'none' ? '' : X.notes.filter(t => t.a >= a && t.a <= b && (by === 'all' || by === t.by)).map(t => `<p class="xn xn-${t.by}"><b>${t.by}${t.b > t.a ? ` · lines ${t.a}–${t.b}` : ` · line ${t.a}`}</b>${h.esc(t.t)}</p>`).join('') + Object.keys(M).map(Number).filter(k => k >= a && k <= b).sort((p, q) => p - q).map(k => `<p class="xn xn-mine" data-n="${k}"><b>you · line ${k}</b>${h.esc(M[k])}</p>`).join('')) }); };

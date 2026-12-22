@@ -10,7 +10,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../../', V = '1', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfYV1USCUhzJ-70F1oUxAFJ9J42jsDEeH8C8OhPeyzFAtFntg/viewform';
+  const FRESH_HOME = '../../', V = '2', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfYV1USCUhzJ-70F1oUxAFJ9J42jsDEeH8C8OhPeyzFAtFntg/viewform';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar'), startEl = $('#start'), KW = window.DramaKw;
   let IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], FIGS = {}, FIGL = [], files = {}, CUR = null, cleanups = [];
@@ -44,7 +44,7 @@
     let h = '', sec = 0;
     for (const b of B) {
       switch (b[0]) {
-        case 'h2': sec++; h += `<h2 id="sec-${sec}" data-secno="${sec}"><i>${sec}</i><span>${inline(b[1])}</span></h2>`; break;
+        case 'h2': h += `${sec++ ? '</section>' : ''}<section class="nsec"><h2 id="sec-${sec}" data-secno="${sec}"><i>${sec}</i><span>${inline(b[1])}</span></h2>`; break;
         case 'h3': h += `<h3>${inline(b[1])}</h3>`; break;
         case 'p': h += `<p>${inline(b[1])}</p>`; break;
         case 'ul': h += `<ul>${b[1].map(x => `<li>${inline(x)}</li>`).join('')}</ul>`; break;
@@ -57,7 +57,7 @@
         default: h += `<div class="call ${b[0]}"><span class="lbl">${LBL[b[0]] || 'Note'}</span>${inline(b[1])}</div>`;
       }
     }
-    return h;
+    return h + (sec ? '</section>' : '');
   }
 
   /* ---------- data ---------- */
@@ -126,7 +126,7 @@
         <div id="hmBook"></div>
         <div class="hm-card panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header><div id="hmQ"></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Another question</button></div></div>
       </section>
-      <section class="hm-sec"><header><p class="kicker">Try it</p><h2>Light the stage.</h2><p>Change the colour, the direction and the brightness, and see what the scene says. There are more tools like this inside the lessons, and <a href="#diagrams">all together here</a>.</p></header><div class="sheet fig-sheet hm-fig">${figHolder('de-light', 'd2-2')}</div></section>
+      <section class="hm-sec hm-try"><header><p class="kicker">Try it</p><h2>Light the stage.</h2><p>Change the colour, the direction and the brightness, and see what the scene says. There are more tools like this inside the lessons, and <a href="#diagrams">all together here</a>.</p></header><div class="sheet fig-sheet hm-fig">${figHolder('de-light', 'd2-2')}</div></section>
       <section class="hm-sec"><header><p class="kicker">The course</p><h2>Six parts, in syllabus order.</h2></header>
         <div class="hm-stages" id="hmStages"></div></section>
       <section class="hm-sec"><div class="resume panel"><div><span class="kicker">Mock papers</span><b>Two full written papers in the real format, on two original extracts, with a timer you can pause and a mark scheme for every question.</b></div><a class="btn small" href="#mocks">Choose a paper ${ARROW}</a></div></section>
@@ -189,7 +189,7 @@
     view.innerHTML = `<div class="page" style="${hue(S)}">${crumbs([['#drama', 'Drama'], ['', S.label]])}
       <div class="stage-head"><header class="page-head" style="margin:0"><p class="kicker">${esc(S.years)} · ${esc(S.spec)}</p><h1>${S.label}: ${esc(S.name)}</h1><p>${esc(S.sub)}. ${esc(S.source)}</p></header>
         <div class="stage-meta">${S.id === 'ex' ? '<a class="btn small ghost" href="#mocks">Sit a mock paper</a>' : ''}<span>${d} of ${S.all.length} lessons done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span>${plural(S.topics.length, 'topic')} · ${S.all.reduce((a, l) => a + l.ns, 0)} ideas · ${S.all.reduce((a, l) => a + l.q, 0)} questions</span></div></div>
-      ${S.topics.map(T => `<section class="topic panel"><div class="topic-no"><b>${T.n}</b><span class="topic-glyph" aria-hidden="true">${esc(T.domain)}</span></div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lesson')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}
+      <div class="topics">${S.topics.map(T => `<section class="topic panel"><div class="topic-no"><b>${T.n}</b><span class="topic-glyph" aria-hidden="true">${esc(T.domain)}</span></div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lesson')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}</div>
     </div>`;
   }
 
@@ -250,7 +250,7 @@
   function vFigs() {
     document.title = 'Diagrams and tools · Drama | Fresh';
     const nS = FIGL.filter(x => x.k === 'sim').length;
-    const draw = only => { $('#figList', view).innerHTML = IDX.stages.map(S => { const ts = S.topics.map(T => { const fs = T.lectures.flatMap(L => (L.fg || []).map(x => FIGS[x[0]])).filter(x => !only || x.k === only); return fs.length ? `<section class="fg-topic"><h3><a href="#${T.hash}">${esc(T.title)}</a></h3><div class="fg-grid">${fs.map(x => `<a class="fg-card panel" href="#fig/${x.id}"><span class="gfig-kind${x.k === 'sim' ? ' sim' : ''}">${x.k === 'sim' ? 'Tool' : 'Diagram'}</span><b>${esc(x.t)}</b><small>${x.L.stage.label} ${x.L.code} · ${esc(x.L.title)}</small></a>`).join('')}</div></section>` : ''; }).join(''); return ts ? `<h2 class="gc-paper" style="${hue(S)}">${S.label}: ${esc(S.name)}</h2>${ts}` : ''; }).join(''); };
+    const draw = only => { $('#figList', view).innerHTML = IDX.stages.map(S => { const ts = S.topics.map(T => { const fs = T.lectures.flatMap(L => (L.fg || []).map(x => FIGS[x[0]])).filter(x => !only || x.k === only); return fs.length ? `<section class="fg-topic"><h3><a href="#${T.hash}">${esc(T.title)}</a></h3><div class="fg-grid">${fs.map(x => `<a class="fg-card panel" href="#fig/${x.id}"><span class="gfig-kind${x.k === 'sim' ? ' sim' : ''}">${x.k === 'sim' ? 'Tool' : 'Diagram'}</span><b>${esc(x.t)}</b><small>${x.L.stage.label} ${x.L.code} · ${esc(x.L.title)}</small></a>`).join('')}</div></section>` : ''; }).join(''); return ts ? `<section class="fg-stage"><h2 class="gc-paper" style="${hue(S)}">${S.label}: ${esc(S.name)}</h2>${ts}</section>` : ''; }).join(''); };
     view.innerHTML = `<div class="page">${crumbs([['#drama', 'Drama'], ['', 'Diagrams']])}
       <header class="page-head"><p class="kicker">Move it, light it, hear it</p><h1>${FIGL.length} diagrams and tools.</h1><p>Every one sits in its lesson too. ${nS} are tools to play with. On a labelled diagram, press Hide labels to test yourself.</p></header>
       <div class="fg-filter" role="group" aria-label="Show"><button type="button" class="chip" data-only="" aria-pressed="true">All ${FIGL.length}</button><button type="button" class="chip" data-only="sim" aria-pressed="false">Tools ${nS}</button><button type="button" class="chip" data-only="dia" aria-pressed="false">Diagrams ${FIGL.length - nS}</button></div>

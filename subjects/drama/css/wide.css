@@ -1,0 +1,50 @@
+/* Fresh Drama on computers and big monitors: how each page uses the width (mock papers: the end of css/mock.css).
+   Lines of reading text stay about 60 to 90 letters long: from 1800 px a lesson is set in two columns, like an open book, not in one long line.
+   From 2200 px everything is also drawn larger (--z), as people sit further from a big monitor. */
+:root { --z: 1; }
+.bar, #view, .start-top, .start-main, .start-foot, .home-more { zoom: var(--z); }
+.rail { max-height: calc(100vh / var(--z) - var(--bar) - 36px); }
+
+@media (min-width: 981px) {
+  .toolrow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {   /* an extract, with its notes in the margin beside their lines */
+  .xt-page { max-width: 1240px; }
+  .xt-page .xt-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .72fr); gap: 0 32px; } .xt-page .xt:not(:has(.xt-side)) .xt-b { display: block; }
+  .xt-side .xn, .xt-side .xt-edit { margin: 0 0 8px; } .xt-side .xn { position: relative; }
+  .xt-place, .xt-note { max-width: 46em; }
+}
+@media (min-width: 1300px) {
+  .hm-try { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 40px; align-items: center; } .hm-try .fig-sheet { width: 100%; margin: 0; }
+  #hmBook, #hmBook > * { height: 100%; } #hmBook > * { align-content: center; }
+  .lecture { grid-template-columns: 260px minmax(0, 1fr) 230px; max-width: 1680px; gap: 28px; padding-left: 32px; padding-right: 32px; }
+  .page, .hub { max-width: 1560px; padding-left: 32px; padding-right: 32px; }
+  .xt-page { max-width: 1240px; }
+  .prose { max-width: none; display: block; columns: 2; column-gap: 56px; } .prose > * { margin-bottom: 16px; } .prose > h2, .prose > h3 { break-after: avoid; } .prose li { break-inside: avoid; }
+  #figList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 40px; } .fg-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .fc { max-width: 760px; min-height: 360px; } .fc .fc-en { font-size: 24px; }
+  .nb-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; } .nb-form > header, .nb-form > .q-in { grid-column: 1 / -1; } .nb-f { align-content: start; }
+}
+@media (min-width: 1560px) {   /* the setting and the cast stay in view while the script scrolls */
+  .xt-page { max-width: 1680px; } .xt-sheet { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: start; }
+  .xt-front { position: sticky; top: calc(var(--bar) + 84px); }
+}
+@media (min-width: 1800px) {
+  .page, .hub, .home-more { max-width: 2560px; padding-left: 48px; padding-right: 48px; }
+  .xt-page { max-width: 1840px; } .xt-page .xt { font-size: 19px; } .xt-page .xt-b { grid-template-columns: minmax(0, 660px) minmax(320px, 1fr); }
+  .lecture { grid-template-columns: 270px minmax(0, 1fr) 250px; max-width: 2560px; gap: 32px; padding-left: 48px; padding-right: 48px; }
+  .nsec { display: block; columns: 2; column-gap: 52px; } .nsec > h2 { column-span: all; margin-bottom: 18px; } .nsec > *:not(h2) { margin-bottom: 15px; }
+  .nsec > .call, .nsec > .ex, .nsec > .gfig, .nsec > .tb-wrap, .nsec li { break-inside: avoid; } .nsec > h3 { break-after: avoid; }
+  .nsec p { orphans: 2; widows: 2; }
+  .watch { columns: 2; column-gap: 52px; } .watch li { break-inside: avoid; }
+  .quiz { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 16px; } .topics .topic { margin: 0; } .topics .lect-list { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .voc-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #figList { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fig-sheet { max-width: 1080px; }
+  .nb-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 2200px) { :root { --z: 1.15; } }
+@media (min-width: 3000px) { :root { --z: 1.4; } }
+@media (min-width: 3800px) { :root { --z: 1.6; } }

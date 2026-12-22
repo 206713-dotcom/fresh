@@ -16,7 +16,7 @@
 .dm-or { font-size: 16px; color: var(--clay); }
 .dm-q textarea { width: 100%; border: 1px solid rgba(50, 25, 60, .3); border-radius: 12px; background: #fff; color: var(--ink); padding: 14px 16px; font: 400 17px/1.6 var(--body); resize: vertical; } .dm-w { font-size: 14px; color: var(--ink-3); margin-top: -6px; }
 .dm-nx { display: flex; justify-content: space-between; } .dm-nx :disabled { opacity: .4; }
-.dm-x { position: sticky; top: calc(var(--bar) + 78px); max-height: calc(100vh - var(--bar) - 150px); overflow: auto; overscroll-behavior: contain; } .dm-x h3 { font-size: 24px; margin-bottom: 8px; } .dm-x .xt-note { margin-bottom: 14px; } .dm-x .xt-cast { margin-bottom: 12px; }
+.dm-x { position: sticky; top: calc(var(--bar) + 78px); max-height: calc(100vh / var(--z, 1) - var(--bar) - 150px); overflow: auto; overscroll-behavior: contain; } .dm-x h3 { font-size: 24px; margin-bottom: 8px; } .dm-x .xt-note { margin-bottom: 14px; } .dm-x .xt-cast { margin-bottom: 12px; }
 .xt-l.is-in { background: #fff1d6; border-radius: 0; }
 
 .dm-marks { max-width: 900px; } .dm-marks > .sheet { margin-bottom: 14px; }
@@ -42,3 +42,10 @@
   .dm-papers, .dm-pre, .dm-top { grid-template-columns: minmax(0, 1fr); } .dm-q, .dm-x, .dm-rev, .dm-front { padding: 18px 16px; } .dm-bar { padding: 8px 10px; } .dm-band { display: grid; gap: 8px; } .dm-rev header { display: grid; } .dm-got { justify-self: start; }
   .dm-front th, .dm-front td { padding: 8px 5px; font-size: 15px; }
 }
+
+/* ---------- computers and big monitors (see css/wide.css) ---------- */
+@media (min-width: 1300px) { .dm-front { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; align-items: start; } .dm-front > .q-in, .dm-front > .dm-note { grid-column: 1 / -1; } }
+@media (min-width: 1500px) {
+  .dm-marks { max-width: 1680px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; align-items: start; } .dm-marks > :not(.dm-rev) { grid-column: 1 / -1; }
+}
+@media (min-width: 1800px) { .dm-sit { max-width: 2100px; } .dm-marks { max-width: 2200px; } .dm-two.is-one { grid-template-columns: minmax(0, 1000px); } }
