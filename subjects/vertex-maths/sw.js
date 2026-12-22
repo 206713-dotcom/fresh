@@ -7,7 +7,8 @@
 //     Each worker reads only its own caches, so an open tab never mixes old and new modules.
 //   - page navigations: the shell's index.html (no network wait, so a stalled connection cannot hang the app);
 //     other documents in scope (an mp3 or .vtt opened in a tab) go to the network and are never stored as the shell.
-//   - CONTENT (mq-content, kept across releases): topic modules, stale-while-revalidate, so topics opened
+//   - CONTENT (mq-content, kept across releases): topic modules and real past papers (their diagrams cache-first),
+//     stale-while-revalidate, so topics and papers opened
 //     before an update still work offline afterwards.
 //   - RUNTIME (mq-runtime-<VERSION>): other JS/CSS (stale-while-revalidate) and vendor files, fonts, icons
 //     (cache-first).
@@ -18,7 +19,7 @@
 //   - the parent site's shared files (gis-points.js …): network first with a timeout, then the cached copy.
 // Registered by js/app.js only on the real site (not on localhost/127.0.0.1, not with ?nosw).
 // Bump VERSION with every release; it must start with js/config.js VERSION (tests/precache.test.mjs checks).
-const VERSION = '2.4.0-2';
+const VERSION = '2.5.0-1';
 const SHELL = `vx-shell-${VERSION}`;
 const RUNTIME = `vx-runtime-${VERSION}`;
 const CONTENT = 'vx-content';
@@ -38,7 +39,7 @@ const PRECACHE = [
   'js/pages/review.js', 'js/pages/formulas.js', 'js/pages/me.js', 'js/pages/gear.js', 'js/progress-export.js',
   'js/gear.js', 'js/avatar.js',
   'js/contest-progress.js', 'data/problems.js',
-  'js/pages/problems.js', 'js/pages/competitions.js', 'js/pages/imo.js', 'js/pages/lab.js', 'js/pages/mock.js', 'js/mock.js', 'js/mock-feedback.js', 'js/pages/papers.js', 'js/past-papers.js', 'js/pages/drill.js', 'js/pages/cards.js',
+  'js/pages/problems.js', 'js/pages/competitions.js', 'js/pages/imo.js', 'js/pages/lab.js', 'js/pages/mock.js', 'js/mock.js', 'data/real/index.js', 'js/mock-feedback.js', 'js/pages/papers.js', 'js/past-papers.js', 'js/pages/drill.js', 'js/pages/cards.js',
   'data/problems-na.js', 'data/problems-cg.js', 'data/problems-jk.js', 'data/problems-ol.js', 'data/problems-tp.js', 'data/problems-tq.js',
   'lab/globals.js', 'lab/lab-diagrams.js', 'lab/lab.js', 'lab/lab-more.js', 'assets/orbital-diagram.jpg',
   'js/video/engine.js', 'js/video/figure.js', 'js/video/player.js',
@@ -224,7 +225,8 @@ self.addEventListener('fetch', event => {
     event.respondWith(/\.(json|vtt)$/.test(path) ? networkFirst(request, MEDIA, event) : cacheFirst(request, MEDIA));
     return;
   }
-  if (path.startsWith('content/topics/')) { event.respondWith(staleWhileRevalidate(request, event, CONTENT)); return; }
+  if (path.startsWith('content/topics/') || path.startsWith('data/real/')) { event.respondWith(staleWhileRevalidate(request, event, CONTENT)); return; }
+  if (path.startsWith('img/real/')) { event.respondWith(cacheFirst(request, CONTENT)); return; }
   if (path.startsWith('vendor/') || path.startsWith('fonts/') || path.startsWith('icons/') || /\.(woff2|png|svg|webp|jpg)$/.test(path)) {
     event.respondWith(cacheFirst(request, RUNTIME));
     return;

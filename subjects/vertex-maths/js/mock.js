@@ -11,11 +11,16 @@
 //   scoreAttempt(paper, items, answers)       → {score, max, correct, wrong, blank, perItem:[…], byUnit:{…}}
 // An item is a question instance plus `choices` (for multiple-choice papers: display specs, one correct)
 // and `marks`. Answers are a choice index (mcq papers) or typed text (AIME), or null for blank.
+//
+// Real papers (data/real/, see tools/REAL.md) are official past papers written out: `real-<id>` papers with the
+// paper's own questions in order and its own scoring (marks, penalties and starting marks per question).
 import {R} from './gen.js';
 import {check, answerText, answerTex} from './check.js';
 import {questionPool} from './topics.js';
 import {itemB} from './cat.js';
 import {PROBLEMS} from '../data/problems.js';
+import {REAL_PAPERS} from '../data/real/index.js';
+import {topicMeta} from './catalog.js';
 
 export const MOCK_KEY = 'vertex.v2.mocks';
 export const DRAFT_KEY = 'vertex.v2.mock-draft';
@@ -122,11 +127,28 @@ export const PAPERS = [
     tiers: null, ramp: [-1, 1.6],
     scoring: {correct: 1, blank: 0, wrong: 0}, rules: '10 typed-answer questions in 15 minutes, getting harder as you go. A quick warm-up at your level.'}
 ];
-export const paperById = id => PAPERS.find(p => p.id === id) ?? null;
+// ---------------------------------------------------------------- real past papers
+
+/** A value of a real paper's scoring: one number for every question, or one per question. */
+const at = (v, i) => (Array.isArray(v) ? v[i] ?? 0 : v ?? 0);
+const LEVEL_SHORT = {junior: 'Junior', intermediate: 'Intermediate', senior: 'Senior', olympiad: 'Olympiad'};
+/** The paper definition of a real past paper (from data/real/index.js). */
+function realDef(m) {
+  const sc = m.scoring;
+  return {id: `real-${m.id}`, real: m, name: m.name, short: m.short, contest: m.contest, level: m.level, questions: m.n, minutes: m.minutes,
+    style: m.style, source: 'real', marks: i => at(sc.correct, i), scoring: {start: sc.start ?? 0, wrong: sc.wrong ?? 0, blank: sc.blank ?? 0, correct: sc.correct},
+    rules: `The real ${m.name}, as set by the ${m.org}: ${m.n} ${m.style === 'proof' ? 'problems' : 'questions'} in ${m.minutes} minutes.`,
+    levelName: LEVEL_SHORT[m.level]};
+}
+export const REAL = REAL_PAPERS.map(realDef);
+
+export const paperById = id => PAPERS.find(p => p.id === id) ?? REAL.find(p => p.id === id) ?? null;
+/** Does a wrong answer lose marks on this paper (anywhere in it)? */
+export const penalises = paper => [].concat(paper.scoring?.wrong ?? 0).some(v => v < 0);
 
 /** The short version of a paper: 10 questions (AIME 5), time scaled, same ramp and scoring. */
 export function paperShape(paper, short) {
-  if (!short || paper.id === 'sprint' || paper.daily) return {n: paper.questions, minutes: paper.minutes};
+  if (!short || paper.id === 'sprint' || paper.daily || paper.real) return {n: paper.questions, minutes: paper.minutes};
   if (paper.style === 'proof') { const n = Math.max(1, Math.round(paper.questions / 3)); return {n, minutes: Math.max(45, Math.round(paper.minutes * n / paper.questions))}; }
   const n = paper.style === 'integer' ? 5 : 10;
   return {n, minutes: Math.max(10, Math.round(paper.minutes * n / paper.questions))};
@@ -134,6 +156,7 @@ export function paperShape(paper, short) {
 
 /** The scoring rules in words, for a paper of n questions. */
 export function scoringText(paper, n) {
+  if (paper.real) return realScoringText(paper, n);
   if (paper.style === 'proof') return `Write full solutions on paper. ${paper.scoring.correct} marks a problem: when you finish, you see a full solution and mark your own work.`;
   if (paper.family === 'kangaroo') { const a = Math.round(n / 3), b = Math.round(2 * n / 3); return `Questions 1–${a} score 3 points, ${a + 1}–${b} score 4 and ${b + 1}–${n} score 5. No penalty for a wrong answer here (some countries take off a quarter of the points).`; }
   if (paper.family === 'australian') { const nc = n - ausIntegers(n); return `Questions 1–${nc} are multiple choice (3, 4, then 5 marks); ${nc + 1}–${n} need an integer from 0 to 999 (6 to 10 marks). No penalty for a wrong answer.`; }
@@ -142,6 +165,24 @@ export function scoringText(paper, n) {
   if (paper.scoring.blank) return `${paper.scoring.correct} points for a correct answer, ${paper.scoring.blank} for a blank, 0 for a wrong answer, so guessing is a choice.`;
   if (paper.style === 'integer') return 'Every answer is an integer from 0 to 999. 1 point each.';
   return '1 point each. No penalty for a wrong answer.';
+}
+
+/** A real paper's scoring rules in words, from its own numbers. */
+function realScoringText(paper, n) {
+  const sc = paper.real.scoring;
+  if (paper.style === 'proof') return `${at(sc.correct, 0)} marks a problem. Write full solutions on paper; when you finish you mark your own work.`;
+  // runs of questions with the same marks and penalty, e.g. "Questions 1–15: 5 marks. Questions 16–20: 6 marks, −1 for a wrong answer."
+  const runs = [];
+  for (let i = 0; i < n; i++) {
+    const c = at(sc.correct, i), w = at(sc.wrong, i), last = runs[runs.length - 1];
+    if (last && last.c === c && last.w === w) last.to = i; else runs.push({from: i, to: i, c, w});
+  }
+  const neg = w => String(w).replace('-', '−');
+  const body = runs.length === 1 ? `${runs[0].c} marks for a right answer${runs[0].w < 0 ? `, ${neg(runs[0].w)} for a wrong one` : ''}`
+    : runs.map(r => `questions ${r.from + 1}–${r.to + 1} score ${r.c}${r.w < 0 ? ` (${neg(r.w)} if wrong)` : ''}`).join(', ');
+  const start = sc.start ? `Everyone starts with ${sc.start} marks. ` : '';
+  const pen = runs.some(r => r.w < 0) ? ' A blank scores 0.' : ' No penalty for a wrong answer.';
+  return `${start}${body.charAt(0).toUpperCase()}${body.slice(1)}.${pen}`;
 }
 
 /** Marks for question i (0-based) of a paper of n questions. */
@@ -341,6 +382,23 @@ function buildProofPaper(paper, r, {n, minutes, seed, short, seen}) {
   return {paperId: paper.id, seed, short, started: Date.now(), minutes, items};
 }
 
+/** A real past paper's items, in the paper's order, from its question file (data/real/<id>.js). */
+export function buildRealPaper(paper, questions) {
+  const m = paper.real, base = `img/real/${m.id}/`;
+  const items = questions.map((q, i) => {
+    const meta = topicMeta(q.t), st = q.style || m.style;   // a paper may end with typed answers (SMC 2026)
+    return {key: `real|${m.id}|${i + 1}`, kind: 'real', id: `${m.id}#${i + 1}`, seed: 0, style: st, topic: meta ? q.t : null, unit: meta?.unit ?? 'proof',
+      topicTitle: meta?.title ?? '', level: 0, b: 0, html: false, prompt: q.q, img: q.img ? `${base}${q.img}.png` : null, marks: marksFor(paper, i, questions.length),
+      solution: m.style === 'proof' ? (q.s ?? []) : q.s ? [q.s] : [], hint: '',
+      answer: st === 'integer' ? {type: 'number', value: q.a} : null,
+      ...(m.style === 'proof' ? {hints: [], self: null} : {}),
+      ...(st === 'choice' ? {choices: q.c.map(c => (typeof c === 'string' ? {rich: c} : {img: `${base}${c.img}.png`})), correct: q.a} : {})};
+  });
+  return {paperId: paper.id, seed: null, short: false, started: Date.now(), minutes: paper.minutes, items};
+}
+/** Load a real paper's questions (each paper is its own module, loaded only when sat or reviewed). */
+export const loadRealQuestions = paper => import(`../data/real/${paper.real.id}.js`).then(m => m.default);
+
 // ---------------------------------------------------------------- scoring
 
 /** Is a response right? Choice: the chosen index; typed: check.js; proof: the student's own mark. Blank → null. */
@@ -349,12 +407,13 @@ export function isRight(paper, item, ans) {
   if (style === 'proof') return item.self == null ? null : item.self >= Math.ceil(item.marks * 0.7);
   if (ans === null || ans === undefined || ans === '') return null;
   if (style === 'choice') return Number(ans) === item.correct;
-  if (style === 'integer' && !/^\s*\d{1,3}\s*$/.test(String(ans))) return false;
+  if (style === 'integer' && !paper.real && !/^\s*\d{1,3}\s*$/.test(String(ans))) return false;
+  if (style === 'integer' && paper.real && !/^\s*-?\d+\s*$/.test(String(ans))) return false;
   return !!check(item.answer, String(ans)).correct;
 }
 
 export function scoreAttempt(paper, items, answers) {
-  let score = 0, max = 0, correct = 0, wrong = 0, blank = 0, toMark = 0;
+  let score = paper.scoring?.start ?? 0, max = score, correct = 0, wrong = 0, blank = 0, toMark = 0;
   const byUnit = {};
   const perItem = items.map((it, i) => {
     const proof = (it.style || paper.style) === 'proof';
@@ -363,7 +422,7 @@ export function scoreAttempt(paper, items, answers) {
     max += marks;
     let got = 0;
     if (proof) { if (it.self == null) toMark++; else { got = it.self; if (ok) correct++; else wrong++; } }
-    else if (ok === null) { blank++; got = paper.scoring.blank ?? 0; } else if (ok) { correct++; got = marks; } else { wrong++; got = paper.scoring.wrong ?? 0; }
+    else if (ok === null) { blank++; got = at(paper.scoring.blank, i); } else if (ok) { correct++; got = marks; } else { wrong++; got = at(paper.scoring.wrong, i); }
     score += got;
     if (!proof || it.self != null) { const u = (byUnit[it.unit] ??= {n: 0, correct: 0}); u.n++; if (ok) u.correct++; }
     return {ok, got};

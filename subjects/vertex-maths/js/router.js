@@ -50,6 +50,7 @@ export function parseHash(hash) {
       if (b === 'result' && /^\d{1,3}$/.test(c || '') && !d) return {name: 'mock-result', params: {n: Number(c)}, path};
       if (b === 'history' && !c) return {name: 'mock-history', params: {}, path};
       if (b === 'for' && c && !d) return {name: 'mock', params: {contest: c}, path};
+      if (b === 'real' && c && !d) return {name: 'mock-real', params: {id: c}, path};
       if (b === 'print' && c && !d) return {name: 'mock-print', params: {paper: c}, path};
       if (b === 'challenge' && c && /^\d{1,10}$/.test(d || '')) return {name: 'mock-challenge', params: {token: c, seed: Number(d)}, path};
       return home;

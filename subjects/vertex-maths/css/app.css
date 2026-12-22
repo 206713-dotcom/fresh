@@ -178,6 +178,7 @@ button { cursor: pointer; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .ic { flex: none; display: block; }
 .katex { font-size: 1.08em; }
+.tex-glue { white-space: nowrap; }
 .tex-display { display: block; margin: 0.6em 0; overflow-x: auto; overflow-y: hidden; }
 .skip-link { position: fixed; left: 12px; top: -60px; z-index: 1000; padding: 10px 16px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; transition: top var(--t); }
 .skip-link:focus { top: 12px; }

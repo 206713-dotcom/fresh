@@ -530,3 +530,18 @@ button.chip { cursor: pointer; }
 .pp-mock a { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
 @media (max-width: 760px) { .mh-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mh-tile b { font-size: 24px; } }
 .ct-mocks .muted a, .mk-fb a, .mk-note a { text-decoration: underline; text-underline-offset: 2px; }
+/* real past papers */
+.mk-p { margin: 0 0 .55em; }
+.mk-p:last-child { margin-bottom: 0; }
+.mk-img { display: block; max-width: min(100%, 360px); height: auto; margin: 14px 0 18px; }
+.ans .mk-img { max-width: min(100%, 300px); margin: 8px 0 12px; }
+.mk-cimg { display: block; max-width: 140px; height: auto; }
+.mk-credit { margin: 14px 0 0; }
+.mk-credit a, .mk-realstart a.btn-ghost { text-decoration: underline; text-underline-offset: 2px; }
+.mk-years { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.mk-year { display: inline-flex; align-items: baseline; gap: 6px; min-height: 36px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 500; text-decoration: none; }
+.mk-year:hover { border-color: var(--accent); background: var(--tint); }
+.mk-yr-best { color: var(--muted); font-size: 12.5px; }
+.mk-realstart { max-width: 720px; }
+.mk-realstart .btn-row { margin-top: 14px; }
+.pp-here { margin-left: 2px; font-weight: 600; }

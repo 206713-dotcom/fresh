@@ -4,7 +4,7 @@
 // A note is {tone: 'good' | 'work' | 'tip', text, links?: [{label, href}]}.
 import {UNITS, topicMeta} from './catalog.js';
 import {href} from './router.js';
-import {paperById, attemptStats} from './mock.js';
+import {paperById, attemptStats, penalises} from './mock.js';
 
 /** The paper to try after doing well on one. */
 const NEXT = {amc8: 'amc10', amc10: 'amc12', amc12: 'aime', aime: 'usamo', 'ukmt-jmc': 'ukmt-imc', 'ukmt-imc': 'ukmt-smc', 'ukmt-smc': 'bmo1', bmo1: 'bmo2', bmo2: 'imo',
@@ -78,6 +78,8 @@ export function attemptFeedback(a, past = []) {
   if (paper.scoring?.blank && a.wrong > 0) {
     const lost = Math.round(a.wrong * paper.scoring.blank * 10) / 10;
     out.push({tone: 'tip', text: `Each blank here scores ${paper.scoring.blank}, a wrong answer 0: leaving your ${plural(a.wrong, 'wrong answer')} blank would have added ${lost}. A blind guess is worth less than a blank; guess only when you can rule out two or more choices.`});
+  } else if (!proof && penalises(paper)) {
+    if (a.wrong > 0) out.push({tone: 'tip', text: `Wrong answers lose marks on this paper. Answer when you can rule out at least two choices; otherwise a blank is safer.`});
   } else if (!proof && !paper.scoring?.blank && a.blank > 0) {
     out.push({tone: 'work', text: `${plural(a.blank, 'question')} left blank. A wrong answer costs nothing on this paper, so always put an answer, even a guess.`});
   }
