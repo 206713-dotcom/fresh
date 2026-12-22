@@ -131,7 +131,9 @@ function searchSetup(){
 function stageHead(id){
  const h=main.querySelector('h1');
  main.style.setProperty('--wall',SRART.wall(String(id||'learn').split('.')[0]));
- if(!h||main.classList.contains('is-home')||h.closest('.set,.lp-room'))return;
+ if(!h||main.classList.contains('is-home')||h.closest('.set'))return;
+ // Listening practice brings its own set (listening.js): only the trail moves in
+ if(h.closest('.lp-room')){const t=main.querySelector('.trail');if(t)h.parentElement.prepend(t);return;}
  const base=String(id).split('.')[0],box=document.createElement('div'),near=[],parent=h.parentElement;
  box.className='set'+(lessons.some(l=>l.id===base)?' is-lesson':SECTIONS[base]?' is-section':'');
  box.style.setProperty('--wall',SRART.wall(base));
@@ -149,3 +151,14 @@ function stageHead(id){
  if(hero)hero.remove();
  main.prepend(box);
 }
+// Quick questions say in words if an answer was right: show it on the answers themselves too.
+document.addEventListener('click',e=>main.querySelectorAll('.answers').forEach(box=>{
+ const said=box.parentElement.querySelector('.feedback')?.textContent.trim()||'',ok=/^Correct\.( |$)/.test(said),no=said.startsWith('Correct answer: ');
+ if(!ok&&!no)box._pick=null;
+ else if(!box._pick&&box.contains(e.target))box._pick=e.target.closest('button');
+ box.querySelectorAll('button').forEach(b=>{
+  const pick=b===box._pick;
+  b.classList.toggle('right',ok&&pick||no&&said.startsWith('Correct answer: '+b.textContent.trim()+'.'));
+  b.classList.toggle('wrong',no&&pick);
+ });
+}));

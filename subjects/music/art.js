@@ -197,6 +197,11 @@ const S={
  workshop:['#0f5245',()=>g(250,F,1,0,r(-170,-88,340,13,C.walH,3)+r(-150,-75,13,75,C.wal)+r(137,-75,13,75,C.wal))+g(110,F-92,1,0,synth(16,250))+g(430,F-64,1.2,0,phones())+g(430,F,1,0,r(-60,-34,120,34,C.lac,4))+g(180,28,1.05,0,r(0,0,150,96,C.pap,3)+staff(12,62,126,7,[[20,2],[40,4],[60,5],[84,3],[104,1]]))],
  quiz:['#43307f',()=>[['#a32036',-14,170],['#26378f',-4,256],['#0f7a62',6,342],['#c97a14',14,428]].map(([f,a,x],i)=>g(x,F-14,1.18,a,cards(f,i===0?staff(-26,-30,52,6,[[14,3],[36,5]],'#fff'):i===1?g(0,-20,.42,0,metronome(-14)):i===2?g(0,-34,.34,0,bowed()):g(-3,-44,.42,0,horn())))).join('')+g(510,F,.9,0,mic())],
  files:['#1e4a63',()=>g(240,F,1,0,r(-120,-116,240,116,C.wal,5)+r(-120,-116,60,116,C.walH,5)+[0,1].map(i=>r(-108,-106+i*52,216,44,C.walD,3)+r(-20,-92+i*52,40,14,C.iv,2)+r(-14,-74+i*52,28,5,C.br,2)).join(''))+paper(176,30,-6,104,122)+paper(256,24,5,104,126)+g(460,F,1.1,0,metronome(-12))],
+ ear:['#6a2150',()=>g(170,F,1.7,0,fork())+g(300,F-78,1.2,0,phones())+g(300,F,1,0,r(-76,-50,152,50,C.wal,4)+r(-76,-50,44,50,C.walH,4)+r(-82,-54,164,8,C.walD,3))+g(420,70,1.1,3,r(0,0,112,96,C.pap,3)+staff(10,64,92,8,[[32,1],[62,5]]))],
+ lab:['#1e4a63',()=>g(150,F,1.1,0,stand(96,74))+g(280,F,1.05,0,metronome(-14))+g(370,F,1.2,0,fork())+g(464,F,1,0,snare())],
+ mock:['#7a2140',()=>paper(130,70,-7,130,168)+g(318,F,1,0,flight(0,130,58))+g(318,F-98,1.1,0,phones())+leanV(462,F-80,.88,8,{chin:1})],
+ technique:['#26378f',()=>g(300,F,1,0,r(-180,-88,360,13,C.walH,3)+r(-160,-75,13,75,C.wal)+r(147,-75,13,75,C.wal)+r(-160,-75,320,9,C.walD))+paper(180,46,-5,104,132)+g(330,F-88,1,0,inkpot())+g(338,F-126,.86,-6,quill())+g(470,84,1.1,0,clock(40))],
+ coach:['#14534a',()=>g(200,F,1.05,0,podium())+g(330,F,1.15,0,stand(96,74))+g(286,F-129,1,0,l('M0 0L92 -10','#fff5e0',3.4)+el(0,0,8,5,C.walH))+g(480,F,1,0,chair())],
  rooms:['#6b430d',()=>[['#a9d0e4',150],['#f0cf9a',300],['#9aa7d8',450]].map(([s,x])=>g(x,210,1,0,win(76,168,s))).join('')+g(228,F,.9,0,chair())+g(374,F,.9,0,stand(66,52))]
 };
 
@@ -230,9 +235,11 @@ function curtain(){
   l('M640 0C628 210 566 410 446 522L470 700',C.br,7)+l('M636 0C624 210 562 410 442 522',C.brH,1.6)+
   l('M-900 498Q200 572 452 518',C.brD,17)+l('M-900 495Q200 569 452 515',C.br,12)+l('M-900 498Q200 572 452 518','#c98a1c',12,'stroke-dasharray="3 11"')+c(448,522,13,C.brD)+c(446,520,10,C.br)+p('M438 532h20l10 74h-40Z',C.br)+N(6,i=>l('M'+(441+i*3)+' 538L'+(432+i*6.6)+' 604',C.brD,1.4))+'</svg>';
 }
-const MAP={'explore':'rooms',review:'files',eras:'periods',timeline:'periods',mock:'exam',technique:'exam',examcoach:'exam',listening:'listen',aural:'workshop',lab:'workshop',instruments:'gallery',ensembles:'texture',challenges:'gallery',repertoire:'shelf',ear:'listen',desk:'harmony',world:'ensemble',glossary:'shelf',sources:'shelf',notation:'staff',quiz:'quiz',practice:'quiz',forms:'form',composing:'create',compose:'staff',performing:'melody',sims:'orchestra','sim-orchestra':'orchestra','sim-beats':'rhythm','sim-chords':'harmony','sim-form':'form','sim-texture':'texture'};
+const MAP={'explore':'rooms',review:'files',eras:'rooms',timeline:'periods',examcoach:'coach',listening:'listen',aural:'workshop','sim-waves':'ear',instruments:'gallery',ensembles:'texture',challenges:'gallery',repertoire:'shelf',desk:'harmony',world:'ensemble',glossary:'shelf',sources:'shelf',notation:'staff',quiz:'quiz',practice:'quiz',forms:'form',composing:'create',compose:'staff',performing:'melody',sims:'orchestra','sim-orchestra':'orchestra','sim-beats':'rhythm','sim-chords':'harmony','sim-form':'form','sim-texture':'texture'};
+// where to look when a picture is cut narrow (0 left, 1 right)
+const FOCUS={melody:.72,rhythm:.3,harmony:.4,texture:.74,expression:.5,sound:.6,staff:.36,listen:.33,ear:.46,lab:.42,mock:.74,technique:.42,coach:.52,shelf:.42,orchestra:.3,gallery:.72,quiz:.42,create:.7,exam:.6,workshop:.6,rooms:.48,periods:.34};
 const key=id=>S[id]?id:MAP[id]||(String(id).startsWith('sim')?'orchestra':'shelf');
 const wall=id=>S[key(id)][0];
-const scene=(id,cls='')=>'<svg class="art '+cls+'" viewBox="60 0 500 300" preserveAspectRatio="xMidYMax '+(cls.includes('fit')?'meet':'slice')+'" aria-hidden="true" focusable="false">'+S[key(id)][1]()+'</svg>';
+const scene=(id,cls='')=>'<svg class="art '+cls+'" style="--fx:'+(FOCUS[key(id)]||.5)+'" viewBox="60 0 500 300" preserveAspectRatio="xMidYMax '+(cls.includes('fit')?'meet':'slice')+'" aria-hidden="true" focusable="false">'+S[key(id)][1]()+'</svg>';
 return {scene,wall,key,hall,curtain,ids:Object.keys(S),C,g,sheet,grand};
 })();
