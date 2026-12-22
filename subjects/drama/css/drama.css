@@ -22,7 +22,10 @@
 .hm-stages, .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .topic-glyph { font: 300 28px/1 var(--display); color: var(--hue); opacity: .8; }
 .tabs .tab-cases { --hue: var(--clay); }
-@media (min-width: 1181px) and (max-width: 1460px) { .bar { gap: 8px; } .bar .tool svg { display: none; } }
+@media (min-width: 981px) and (max-width: 1640px) { .bar { gap: 8px; } .bar .tool svg { display: none; } }
+@media (min-width: 981px) and (max-width: 1400px) { .bar .tool[data-tool="diagrams"], .bar .tool[data-tool="flashcards"] { display: none; } .bar .search { min-width: 130px; } }   /* what is hidden here is on the Drama page too */
+@media (min-width: 981px) and (max-width: 1250px) { .bar .tool[data-tool="glossary"] { display: none; } .bar .search { min-width: 110px; } }
+@media (min-width: 981px) and (max-width: 1120px) { .bar .tool[href*="key-notes"] { display: none; } }
 #view > .page > .crumbs, #view > .page > .crumbs a, #view .page-head > .kicker { color: #4a2a59; }
 .notes a.ln, .fb a.ln, a.ln { font: 500 .84em/1 var(--display); padding: 2px 7px; border-radius: 6px; background: var(--tint); white-space: nowrap; }
 
@@ -84,7 +87,7 @@
   .voc-item { grid-template-columns: 1fr; gap: 2px; } .voc-item > a { display: none; }
   .start-top { gap: 4px; padding: 12px; } .start-top .tool { padding: 0 10px; font-size: 13.5px; } .start-top .sky-notes { display: none; }
   .stage-pick { grid-template-columns: repeat(3, 1fr); } .scroll-cue { display: none !important; }
-  .bar { column-gap: 8px; } .bar .grow, .bar .tool[data-tool="diagrams"] { display: none; } .bar .search { flex-basis: 90px; }
+  .bar { column-gap: 8px; } .bar .grow, .bar .tool[data-tool="diagrams"], .bar .tool[data-tool="flashcards"] { display: none; } .bar .search { flex-basis: 90px; }
   .xt { font-size: 16px; } .xt-l { grid-template-columns: 22px 1fr; gap: 8px; } .xt-who, .xn, .xt-edit { margin-left: 30px; } .xt-bar > span { display: none; } .xt-bar .chip { padding: 0 9px; font-size: 13px; }
 }
 @media (pointer: coarse) { #bar .search input { font-size: 16px; } }
