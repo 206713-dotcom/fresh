@@ -244,3 +244,33 @@ a.rec-card:nth-child(-n + 4) { background: var(--hue); color: #fff; } a.rec-card
 @media (max-width: 380px) { .tabs a { padding-inline: 5px; } }
 @media print { .band-art, .rail, .bar { display: none; } .band { background: none; color: #000; display: block; } .band h1, .band p { color: #000 !important; } }
 .film-dot { color: #a14e14; } .band .film-dot { color: #ffd3b0; }
+
+/* ---------- the tools: one row of named links that scrolls on a small screen, never a row of bare icons ---------- */
+.bar-tools { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.bar .search input { text-overflow: ellipsis; }
+@media (min-width: 1181px) and (max-width: 1290px) { .bar { gap: 8px; } .bar .tool { padding: 0 10px; } .bar .tool:not([data-tool="record"]) svg { display: none; } }
+@media (max-width: 1180px) {
+  .bar { gap: 6px 12px; } .bar .tabs { order: 0; } .bar .search { order: 1; flex: 1 1 200px; } .bar .snd { order: 2; flex: none; width: 44px; max-width: none; border-color: transparent; background: none; }
+  .bar .bar-tools { order: 3; flex: 1 1 100%; justify-content: space-between; margin-inline: calc(-1 * clamp(16px, 1.6vw, 84px)); padding-inline: clamp(8px, 1.6vw, 84px); overflow-x: auto; scrollbar-width: none; scroll-padding: 60px; } .bar-tools::-webkit-scrollbar { display: none; }
+  .bar .tool { order: 0; flex: none; padding: 0 12px; font-size: 15px; } .bar .tool span { display: inline; }
+}
+@media (max-width: 760px) { .bar .search { order: 0; } .bar .snd { order: 1; } .bar .tabs { order: 2; } }
+
+/* ---------- questions: a pointer resting on an answer never looks like a wrong one ---------- */
+.opts button:not(:disabled) { border-color: #ddcfd2; } .opts button:hover:not(:disabled) { border-color: #ddcfd2; background: #fff; }
+@media (hover: hover) { .opts button:hover:not(:disabled) { border-color: var(--ink-2); background: #fbf5f1; } }
+.opts :is(.is-right, .is-wrong) { position: relative; padding-right: 42px; }
+.opts :is(.is-right, .is-wrong)::after { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font: 600 18px/1 var(--display); }
+.opts .is-right::after { content: "\2713"; color: var(--good); } .opts .is-wrong::after { content: "\2717"; color: #b3261e; }
+.fb a { white-space: nowrap; }
+
+/* ---------- small things ---------- */
+.prose h2, .fc-make :is(h2, h3), .panel > h3 { font-family: var(--body); font-weight: 600; }
+.notes .tb-wrap th { white-space: normal; }
+#view .mk-warn { background: #ffe3c8; color: var(--ink); }
+@media (min-width: 1181px) { .mk-bar { top: calc(var(--bar) / var(--z)); } }
+@media (min-width: 1800px) { .lm-pick { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@media (min-width: 981px) { .start-main { padding-bottom: 2px; } .start-copy { gap: clamp(8px, 1.15vh, 14px); } .start h1 { font-size: clamp(42px, min(4.8vw, 7.6vh), 124px); } }
+/* on a phone a tool's own page starts with the tool: a shorter picture above it */
+@media (max-width: 620px) { .band-tool .band-art { height: 132px; } .band-tool .band-in { padding: 10px 16px 18px; gap: 6px; } }
+@media (min-width: 1181px) and (max-width: 1340px) { .start .btn { padding: 0 13px; font-size: 14.5px; } .start-cta { gap: 7px; } .orb-ctl { width: 41%; } }
