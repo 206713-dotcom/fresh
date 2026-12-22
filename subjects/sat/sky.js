@@ -1,11 +1,11 @@
 /* Fresh SAT, the living picture: answer bubbles.
-   About a thousand A B C D bubbles hang in the sky and gather into one shape for each domain of the test
+   Fifteen hundred A B C D bubbles hang in the sky and gather into one shape for each domain of the test
    (a book, a word, two links, a semicolon, crossing lines, a parabola, a dot plot, a cone), and into signs for the other pages.
-   Gold bubbles are the filled-in answers. The first page's shape can be turned by dragging; it also turns by itself for a while
+   Gold bubbles are the filled-in answers. The first page's shape can be turned by dragging; it also sways by itself for a while
    and then rests. Everywhere else it is drawn once and left still. One canvas (#sky), no libraries. window.SATSky. */
 (() => {
   'use strict';
-  const TAU = Math.PI * 2, N = 1050, STRAY = 70;
+  const TAU = Math.PI * 2, N = 1500, STRAY = 70;
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   // the same numbers every time, so a shape never looks different on the next visit
   const seeded = s => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
@@ -92,10 +92,13 @@
   };
   const made = {}, shape = k => made[k] || (made[k] = (SHAPES[k] || SHAPES.top)(N));
 
+  // how each shape is turned to be seen best: [round, tilt]
+  const POSE = { info: [-.34, -.5], alg: [-.3, .1], psda: [-.5, .22], geo: [-.42, -.2], adv: [-.42, .3] }, pose = k => POSE[k] || [-.3, .12];
+
   /* ---------- the canvas ---------- */
   const cv = document.getElementById('sky'), g = cv.getContext('2d');
   const strays = (() => { const r = seeded(23); return Array.from({ length: STRAY }, () => [r(), Math.pow(r(), 1.5), 3 + 9 * r() * r(), r() < .16 ? 1 : 0, r() * 4 | 0]); })();
-  let W = 0, H = 0, dpr = 1, box = null, from = null, to = null, cur = null, mix = 1, t0 = 0, ry = -.42, rx = .16, spin = 0, raf = 0, last = 0, live = false, until = 0, visible = true, name = '';
+  let W = 0, H = 0, dpr = 1, box = null, from = null, to = null, cur = null, mix = 1, t0 = 0, ry = -.3, rx = .12, spin = 0, sway = 0, raf = 0, last = 0, live = false, until = 0, visible = true, name = '';
 
   // each kind of bubble is drawn once, large, and copied from then on
   const DOT = 72, sprites = [];
@@ -123,9 +126,11 @@
   function draw() {
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     const unit = Math.max(1, Math.min(1.5, W / 1500));
-    for (const [x, y, s, k, l] of strays) { const r = s * unit; g.globalAlpha = .14 + .02 * s; g.drawImage(sprites[k * 5 + (r > 6 ? l : 4)], x * W - r, y * H * .86 - r, r * 2, r * 2); }
+    // the loose ones keep out of the words: beside the picture, or down the edges
+    const wide = W > 900, x0 = !box ? 0 : wide ? .5 : 0;
+    for (const [x, y, s, k, l] of strays) { const r = s * unit; if (box && (!wide ? Math.abs(y * H * .86 - box.y) > box.s * 1.3 : live && y * H * .86 > box.y + box.s * 1.2)) continue; g.globalAlpha = .14 + .02 * s; g.drawImage(sprites[k * 5 + (r > 6 ? l : 4)], (x0 + x * (1 - x0)) * W - r, y * H * .86 - r, r * 2, r * 2); }
     if (box && to) {
-      const e = ease(mix), cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), base = Math.max(2.6, box.s * .032), pts = [];
+      const e = ease(mix), cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), base = Math.max(2.4, box.s * .031), pts = [];
       for (let i = 0; i < N; i++) {
         const a = from[i], b = to[i], x0 = a[0] + (b[0] - a[0]) * e, y0 = a[1] + (b[1] - a[1]) * e, z0 = a[2] + (b[2] - a[2]) * e;
         cur[i] = [x0, y0, z0, b[3]];
@@ -141,7 +146,7 @@
     raf = 0;
     const dt = Math.min(50, now - last || 16); last = now;
     if (mix < 1) mix = Math.min(1, (now - t0) / 1100);
-    if (live && !drag) { ry += (spin + (now < until ? .00022 : 0)) * dt; spin *= Math.pow(.994, dt); if (Math.abs(spin) < .00002) spin = 0; }
+    if (live && !drag) { if (now < until) { sway += dt * .0007; ry += Math.cos(sway) * .00026 * dt; } ry += spin * dt; spin *= Math.pow(.994, dt); if (Math.abs(spin) < .00002) spin = 0; }
     draw();
     if (visible && !document.hidden && (mix < 1 || drag || spin || (live && now < until))) wake();
   }
@@ -166,7 +171,7 @@
   function set(kind, el, turn = false) {
     size(); place(el);
     const same = kind === name; name = kind; live = turn;
-    if (!turn) { ry = -.42; rx = .16; spin = 0; until = 0; } else rest(16000);
+    if (!turn || !same) { [ry, rx] = pose(kind); spin = 0; sway = 0; } if (turn) rest(18000); else until = 0;
     if (kind && box) {
       const next = shape(kind);
       if (calm()) { from = to = next; cur = next.slice(); mix = 1; }

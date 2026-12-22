@@ -1150,7 +1150,7 @@
     const seen = new Set(), btn = id => tocBox.querySelector(`[data-to="${id}"]`);
     spy = new IntersectionObserver(es => {
       es.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id));
-      const now = parts.find(p => seen.has(p.id));
+      const now = parts.filter(p => seen.has(p.id)).pop();
       if (now) tocBox.querySelectorAll('[data-to]').forEach(b => b.toggleAttribute('aria-current', b === btn(now.id)));
     }, { rootMargin: '-90px 0px -55% 0px' });
     parts.forEach(p => { const el = document.getElementById(p.id); if (el) spy.observe(el); });
@@ -1284,7 +1284,7 @@
     ul.className = 'lesson-grid';
     keys.forEach(k => {
       const l = LESSONS[k];
-      ul.insertAdjacentHTML('beforeend', `<li><a class="lesson-card ${cls}" data-tone="${toneOf(k)}" href="#lesson-${k}" data-k="${k}"><span class="tile-art">${LOOK.art(toneOf(k) === 'practice' ? 'grid' : toneOf(k))}<span class="lc-play" aria-hidden="true"></span></span><span class="lc-text"><b>${l.title}</b><span>${l.scenes[0].sub} · ${lessonMins(l)} min${store.get('fresh-sat-lessons-done', {})[k] ? ' · ✓ watched' : ''}</span></span></a></li>`);
+      ul.insertAdjacentHTML('beforeend', `<li><a class="lesson-card ${cls}" data-tone="${toneOf(k)}" href="#lesson-${k}" data-k="${k}"><span class="tile-art">${LOOK.art(toneOf(k) === 'practice' ? 'grid' : toneOf(k))}${skillOf(k) ? `<b class="lc-no">${skillOf(k).no}</b>` : ''}<span class="lc-play" aria-hidden="true"></span></span><span class="lc-text"><b>${l.title}</b><span>${l.scenes[0].sub} · ${lessonMins(l)} min${store.get('fresh-sat-lessons-done', {})[k] ? ' · ✓ watched' : ''}</span></span></a></li>`);
     });
     lib.appendChild(ul);
   });
@@ -2202,7 +2202,7 @@
   /* ---------- The living picture behind the page (sky.js) ---------- */
   const skyBox = document.getElementById('sky-box');
   let model = store.get('fresh-sat-model', '');
-  if (!domainOf(model)) model = 'sec';
+  if (!domainOf(model)) model = 'info';
   function paintSky() {
     if (route.view === 'home') { deep(hero); SKY.set(model, document.getElementById('orb'), true); return; }
     const head = [...document.querySelectorAll(`[data-view="${route.view}"] .head`)].find(h => h.offsetParent);
