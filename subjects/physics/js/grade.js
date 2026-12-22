@@ -578,10 +578,17 @@
     const model = [p.a || ''].concat((p.k || []).flatMap((x) => String(x).split('|'))).join('. ');
     const hit = k.filter((t) => termHit(t, st, at) || (extra || []).includes(t)), denied = hit.filter((t) => negated(t, ans) && !negated(t, model));
     const found = hit.filter((t) => !denied.includes(t)), missing = k.filter((t) => !found.includes(t));
-    const cov = k.length ? found.length / k.length : 0, num = numberCheck(p, ans), wc = words(ans).length;
+    const flat = (x) => norm(x).toLowerCase().replace(/[\s.]+/g, '');
+    const cov = k.length ? found.length / k.length : +(flat(ans) === flat(p.a)), num = numberCheck(p, ans), wc = words(ans).length;
+    /* where the model answer is itself a word or two ("Alpha", "They repel"), those words alone are a full answer; any
+       other word with them ("alpha beta gamma") is a guess. The question's own words may be used, but not the other
+       choice it offers (mass or weight; which of these: iron, copper, ...) */
+    const Q = p.q || '', lure = new Set(words((/\S+\s+or\s+(?:(?:an?|the|your)\s+)?[^\s?.,:]+/i.exec(Q) || [''])[0] + ' ' + ((/which of these[^:]*:(.*)/i.exec(Q) || [])[1] || '')).map(stem));
+    const own = new Set(words([p.a || ''].concat(p.k || []).join(' ')).map(stem)), asks = new Set(words(Q).map(stem).filter((w) => !lure.has(w)));
+    const brief = words(p.a || '').length <= 8 && words(ans).every((w) => STOP.has(w) || own.has(stem(w)) || asks.has(stem(w)));
     let verdict;
     if (kind(p) === 'numeric' && num) verdict = num.ok ? (mixed(p) && k.length && cov < 0.4 ? 'partial' : num.bare.length ? 'partial' : 'correct') : num.hits || num.order ? 'partial' : 'incorrect';
-    else verdict = cov >= 0.6 && wc >= 4 ? 'correct' : cov >= 0.3 ? 'partial' : 'incorrect';
+    else verdict = cov >= 0.6 && (wc >= 4 || brief) ? 'correct' : cov >= 0.3 ? 'partial' : 'incorrect';
     /* a written answer that says something wrong, or only lists the key words, is not right because the words are there */
     const mean = kind(p) === 'written' ? meaning(p, ans) : { issues: [], list: false };
     const sev = mean.issues.reduce((a, x) => a + x.sev, 0);
