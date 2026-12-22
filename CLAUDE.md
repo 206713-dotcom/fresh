@@ -162,7 +162,7 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 ### Economics, Business, Sociology and SAT
 - Economics: the shortest lessons end with Go deeper (`lesson-deep.js`, loaded with the lesson page): explanation, diagram (`econDeepFigure`), worked example, Not this / Write this, exam tip.
 - Business: content belongs to a lesson by its 0264 code (`codeOwner` in learn/site/app.js); after changing the Paper 1 bank run `node scripts/business-lesson-practice.mjs`, and after changing Business content rebuild Freshly (`node scripts/build-freshly-index.mjs`, `node scripts/build-freshly-packs.mjs`). The Paper 2 bank is kept only as data/paper2.sections (listed in paper2-index.json); subjects/business/index.html and Business.html only redirect to learn/; data/paper1.json is kept for tests and build scripts. Exam practice opens on Hand-picked cases (`data/featured-p1.json`, `featured-p2.json`, made by `tools/featured-cases.cjs` and read by hand); the sections hold the full machine-made banks. Paper 1 practice loads only the chunk with the case on screen.
-- Sociology: flashcards use spaced repetition (Review: Again/Hard/Good/Easy, due days, ten new cards a day, saved in `soc.fcSR`); Browse all keeps the plain deck.
+- Sociology: flashcards use spaced repetition (Review: Again/Hard/Good/Easy, due days, ten new cards a day, saved in `soc.fcSR`); Browse all keeps the plain deck. Mock papers (`#mocks`, js/mock.js) are original, in the 0495 format for 2025 to 2027; papers are src/mocks/*.txt. Run `node scripts/sociology-check.mjs` after changing them or a lecture.
 - SAT: Maths questions with ids ending `-M<n>` were generated with their answers computed, and checked again independently.
 
 ### GCSE PE (subjects/physical-education)

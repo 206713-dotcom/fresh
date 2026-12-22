@@ -11,8 +11,9 @@
 .mk-facts { display: grid; gap: 10px; margin: 0; } .mk-facts div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; } .mk-facts dt { color: var(--ink-2); } .mk-facts dd { margin: 0; }
 .mk-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .mk-end { margin-top: 22px; } .mk-count { margin-bottom: 16px; font: 400 16px/1.5 var(--body); }
 
-.mk-bar { position: sticky; top: calc(var(--bar) + 6px); z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px 8px 18px; border-radius: 14px; margin-bottom: 18px; }
+.mk-bar { background: #fff; position: sticky; top: calc(var(--bar) + 6px); z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px 8px 18px; border-radius: 14px; margin-bottom: 18px; }
 .mk-time { font-size: 15px; color: var(--ink-2); } .mk-time b { font-weight: 500; font-size: 21px; color: var(--ink); font-variant-numeric: tabular-nums; } .mk-time.is-low b { color: var(--accent); }
+.mk-n { display: none; }
 .mk-acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .mk-say:not(:empty) { padding: 12px 16px; margin-bottom: 16px; border-radius: 12px; background: var(--sun-tint); font: 400 16px/1.5 var(--body); }
 .mk-head { display: grid; gap: 6px; margin-bottom: 18px; } .mk-head h1 { font: 600 32px/1.15 var(--body); letter-spacing: -.01em; } .mk-head p { font: 400 16.5px/1.5 var(--body); color: var(--ink-2); }
@@ -23,6 +24,7 @@
 .mk-src td:not(:first-child), .mk-src th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
 .mk-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .mk-part { padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; display: grid; gap: 12px; min-width: 0; scroll-margin-top: calc(var(--bar) + 76px); }
+.mk-part:focus { outline: none; border-color: var(--hue); }
 .mk-q { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: baseline; } .mk-q > b { font-weight: 500; color: var(--hue); } .mk-q p { font: 400 17.5px/1.5 var(--body); } .mk-q i { font-style: normal; font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; } .mk-q i.is-todo { color: var(--accent); }
 .mk-part textarea { width: 100%; resize: vertical; border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; font: 400 16.5px/1.55 var(--body); color: var(--ink); background: #fff; }
 .mk-wc { font-size: 14px; color: var(--ink-3); }
@@ -48,7 +50,8 @@
 @media (max-width: 1180px) { .mk-bar { top: 6px; } .mk-part, .mk-tabs { scroll-margin-top: 78px; } }
 @media (max-width: 720px) {
   .mk-cards, .mk-two { grid-template-columns: minmax(0, 1fr); }
-  .mk-bar { padding-left: 14px; } .mk-bar .chip, .mk-bar .btn { padding-inline: 12px; }
+  .mk-bar { padding-left: 14px; gap: 6px; } .mk-bar .chip, .mk-bar .btn { padding-inline: 11px; } .mk-acts { gap: 6px; } .mk-w { display: none; } .mk-n { display: inline; }
+  .mk-src { padding: 16px 14px; } .mk-src th, .mk-src td { padding: 9px 10px; white-space: normal; }
   .mk-tabs button { padding: 9px 10px; } .mk-tabs span { font-size: 14px; overflow-wrap: anywhere; }
   .mk-part { padding: 14px; } .mk-q { grid-template-columns: auto minmax(0, 1fr); } .mk-q i { grid-column: 2; }
   .mk-levels > div, .mk-levels > .mk-crit { grid-template-columns: minmax(0, 1fr); gap: 6px; }

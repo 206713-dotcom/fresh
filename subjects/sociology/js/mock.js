@@ -83,7 +83,7 @@
   const load = id => loaded[id] || (loaded[id] = fetch(`src/mocks/${id}.txt?${V}`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => parse(t, G)).catch(e => { delete loaded[id]; throw e; }));
   const name = m => `Paper ${m.paper} · Mock ${m.letter}`;
   const clock = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return `${h ? h + ':' + String(m).padStart(2, '0') : m}:${String(s % 60).padStart(2, '0')}`; };
-  const long = s => { const h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return [h ? plural(h, 'hour') : '', m || !h ? plural(m, 'minute') : ''].filter(Boolean).join(' '); };
+  const long = s => { const all = Math.round(s / 60), h = Math.floor(all / 60), m = all % 60; return [h ? plural(h, 'hour') : '', m || !h ? plural(m, 'minute') : ''].filter(Boolean).join(' '); };
   const words = t => (String(t || '').trim().match(/\S+/g) || []).length;
   const results = () => { const r = store.get(RES, {}); return r && typeof r === 'object' && !Array.isArray(r) ? r : {}; };
   const date = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
@@ -152,9 +152,10 @@
     const rows = p => p.kind === 'pts' ? 2 : p.kind === 'dev' ? p.k + 1 : p.k === 8 ? 12 : p.k + 4;
     const body = q => `${q.src ? source(q) : ''}<ol class="mk-parts">${q.parts.map(p => `<li class="mk-part"><div class="mk-q"><b>${label(p)}</b><p id="mkq-${p.key}">${inline(p.q)}</p><i>${plural(p.k, 'mark')}</i></div><textarea rows="${rows(p)}" data-a="${p.key}" aria-labelledby="mkq-${p.key}" spellcheck="false">${esc(run.ans[p.key] || '')}</textarea>${p.k > 6 ? `<small class="mk-wc">${plural(words(run.ans[p.key]), 'word')}</small>` : ''}</li>`).join('')}</ol>`;
     const time = () => { const t = $('#mkTime'); if (!t) return; t.innerHTML = run.timed ? `<b>${clock(run.left)}</b> left` : 'Timer off'; t.classList.toggle('is-low', run.timed && run.left < 600); };
+    const timerLabel = () => `<span class="mk-w">Turn timer ${run.timed ? 'off' : 'on'}</span><span class="mk-n">${run.timed ? 'No' : 'Use'} timer</span>`;
     function draw() {
       const q = P.qs.find(x => x.n === run.q) || P.qs[0];
-      view.innerHTML = `<div class="page mk" style="--hue:var(--igcse)"><div class="mk-bar panel"><span class="mk-time" id="mkTime"></span><span class="mk-acts">${run.paused ? '' : `<button type="button" class="chip" data-mk="timer">${run.timed ? 'Turn timer off' : 'Turn timer on'}</button><button type="button" class="chip" data-mk="pause">Pause</button><button type="button" class="btn small" data-mk="finish">Finish</button>`}</span></div>
+      view.innerHTML = `<div class="page mk" style="--hue:var(--igcse)"><div class="mk-bar panel"><span class="mk-time" id="mkTime"></span><span class="mk-acts">${run.paused ? '' : `<button type="button" class="chip" data-mk="timer">${timerLabel()}</button><button type="button" class="chip" data-mk="pause">Pause</button><button type="button" class="btn small" data-mk="finish">Finish</button>`}</span></div>
         <p class="mk-say" id="mkSay" role="status"></p>
         ${run.paused ? `<section class="panel mk-intro mk-paused"><h1>Paused</h1><p>${name(m)}: ${esc(F.title)}. ${run.timed ? `${long(run.left)} left.` : 'The timer is off.'} Your answers are saved in this browser.</p><div class="mk-row"><button type="button" class="btn" data-mk="resume">Carry on ${ARROW}</button><a class="btn ghost" href="#mocks">All mock papers</a><button type="button" class="chip" data-mk="again">Start again</button></div></section>`
         : `<header class="mk-head"><h1>${name(m)}</h1><p>${F.rule}</p></header>
@@ -177,7 +178,7 @@
     bind({
       q: b => { spend(); run.q = +b.dataset.n; save(); draw(); const h = $('.mk-tabs'); if (h) h.scrollIntoView({ block: 'start' }); const on = $('.mk-tabs .is-on'); if (on) on.focus({ preventScroll: true }); },
       pause: () => { spend(); run.paused = true; save(); draw(); window.scrollTo(0, 0); }, resume: () => { last = Date.now(); run.paused = false; save(); draw(); window.scrollTo(0, 0); },
-      timer: () => { spend(); run.timed = !run.timed; if (run.timed && run.left < 60) run.left = 600; save(); const b = $('[data-mk="timer"]'); if (b) b.textContent = run.timed ? 'Turn timer off' : 'Turn timer on'; time(); },
+      timer: () => { spend(); run.timed = !run.timed; if (run.timed && run.left < 60) run.left = 600; save(); const b = $('[data-mk="timer"]'); if (b) b.innerHTML = timerLabel(); time(); },
       again: () => { if (!confirm('Start this paper again? Your answers to it will be deleted.')) return; end(); try { localStorage.removeItem(KEY(m.id)); } catch (e) { } intro(m, P); },
       finish: () => {
         const c = chosen(P, F, run), blank = c.length ? P.qs.filter(q => c.some(x => x[0] === q.n)).flatMap(q => q.parts).filter(p => !words(run.ans[p.key])).length : 0;
@@ -228,7 +229,7 @@
       return `<details class="mk-model" open><summary>What the plan needs</summary><p class="mk-rule">${blank ? '' : 'A tick means your answer seems to have it. '}Any suitable methods can score.</p>${ticks(p.inc, h)}</details>${model(p)}
         ${blank ? '' : `<div class="mk-levels" role="group" aria-label="Your marks for ${label(p)}"><p>Give yourself 0 to 4 for each of these. They are added together.</p>${PLAN.map(c => `<div class="mk-crit${typeof v[c[0]] === 'number' ? ' is-on' : ''}"><b>${c[1]}</b><span>${typeof v[c[0]] === 'number' ? `${v[c[0]]}: ${c[2][v[c[0]]]}.` : `4: ${c[2][4]}. 2: ${c[2][2].toLowerCase()}.`}</span><span class="mk-chips">${chips(p, c[1], 0, 4, v[c[0]], c[0])}</span></div>`).join('')}</div>`}`;
     }
-    const card = p => { const g = got(p, run); return `<li class="mk-part" id="mkp-${p.key}"><div class="mk-q"><b>${label(p)}</b><p>${inline(p.q)}</p><i class="${g === null ? 'is-todo' : ''}">${g === null ? `to mark, ${p.k}` : `${g} / ${p.k}`}</i></div>${mine(p)}${auto(p) ? short(p) : p.kind === 'plan' ? plan(p) : essay(p)}</li>`; };
+    const card = p => { const g = got(p, run); return `<li class="mk-part" id="mkp-${p.key}"><div class="mk-q"><b>${label(p)}</b><p>${inline(p.q)}</p><i class="${g === null ? 'is-todo' : ''}">${g === null ? `to mark, out of ${p.k}` : `${g} / ${p.k}`}</i></div>${mine(p)}${auto(p) ? short(p) : p.kind === 'plan' ? plan(p) : essay(p)}</li>`; };
     const foot = () => { const all = parts(), left = all.filter(p => got(p, run) === null).length; return `<span class="mk-time">${left ? `<b>${left}</b> ${left === 1 ? 'answer' : 'answers'} for you to mark` : '<b>All marked</b>'}</span><span class="mk-acts"><button type="button" class="btn small" data-mk="done">${left ? 'Next to mark' : 'See my result'}</button></span>`; };
     const choice = () => answered.length > run.pick.length || (F.must.length && answered.length > 1 && !run.pick.includes(1)) ? `<div class="mk-row mk-count"><span>The paper counts ${F.must.length ? 'Question 1 and one other' : 'two questions'}. Count:</span>${answered.filter(n => !F.must.includes(n)).map(n => `<button type="button" class="chip${run.pick.includes(n) ? ' is-on' : ''}" aria-pressed="${run.pick.includes(n)}" data-mk="count" data-n="${n}">Question ${n}</button>`).join('')}</div>` : '';
     function draw() {
@@ -246,7 +247,7 @@
       less: step(-1), more: step(1),
       give: b => { const p = find(b), v = +b.dataset.v, c = b.dataset.c; if (c) run.m[p.key] = { ...(run.m[p.key] || {}), [c]: v }; else run.m[p.key] = v; save(); redo(p, `[data-v="${v}"]${c ? `[data-c="${c}"]` : ''}`); },
       count: b => { const n = +b.dataset.n; if (run.pick.includes(n)) return; const others = run.pick.filter(x => !F.must.includes(x)); if (others.length) run.pick.splice(run.pick.indexOf(others[0]), 1); run.pick.push(n); run.pick.sort(); save(); draw(); },
-      done: () => { const p = parts().find(x => got(x, run) === null); if (p) { const el = document.querySelector(`#mkp-${CSS.escape(p.key)} .mk-levels`); el.scrollIntoView({ block: 'center' }); el.querySelector('button').focus({ preventScroll: true }); return; } finish(m, P, run); window.scrollTo(0, 0); },
+      done: () => { const p = parts().find(x => got(x, run) === null); if (p) { const el = document.getElementById('mkp-' + p.key); el.tabIndex = -1; el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'start' }); return; } finish(m, P, run); window.scrollTo(0, 0); },
     });
     draw();
   }
