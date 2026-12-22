@@ -1,20 +1,7 @@
-/* Fresh A Level: the drawings for Biology, placed by `!fig <id>` in src/biology/. Each is a function that returns SVG, 460 wide
-   so its words stay readable on a phone. Classes: f0 card, f1 tint, f2 stronger tint, f3 subject colour, g1 second colour (pale),
-   g3 second colour; ln thin ink line, la and lb thick lines in the two colours; ld a label's line; s small text. */
+/* Fresh A Level: the drawings for Biology, placed by `!fig <id>` in src/biology/. The pens are in js/pen.js. */
 (() => {
   'use strict';
-  const F = window.AL_FIGS = {};
-  let no = 0;   // each drawing has its own arrow tip: a tip inside a hidden drawing is not drawn in the others
-  const svg = (h, name, body) => `<svg viewBox="0 0 460 ${h}" role="img" aria-label="${name}">${body.replace(/al-tip/g, 'al-tip-' + ++no)}</svg>`;
-  const t = (x, y, s, a = 'start', c = '') => String(s).split('\n').map((l, i) => `<text x="${x}" y="${y + i * 16}" text-anchor="${a}"${c ? ` class="${c}"` : ''}>${l}</text>`).join('');
-  const p = (d, c) => `<path d="${d}" class="${c}"/>`;
-  const o = (x, y, rx, ry, c) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" class="${c}"/>`;
-  const r = (x, y, w, h, c, rx = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
-  // a label and its line: beside the line's end, or ('middle') above or below it, whichever is further from the thing
-  const lab = (x1, y1, x2, y2, s, a = 'start') => p(`M${x1} ${y1}L${x2} ${y2}`, 'ld') + (a === 'middle' ? t(x2, y2 < y1 ? y2 - 5 - 16 * (s.split('\n').length - 1) : y2 + 15, s, a) : t(x2 + (a === 'end' ? -4 : 4), y2 + 5, s, a));
-  const arrow = (d, c = 'ar') => `<path d="${d}" class="${c}" marker-end="url(#al-tip)"/>`;
-  const TIP = '<defs><marker id="al-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0L10 5L0 10z"/></marker></defs>';
-  const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const F = (window.AL_FIGS = window.AL_FIGS || {}).biology = {}, { svg, t, p, o, r, lab, arrow, TIP, rep } = window.AL_PEN;
   // a chromosome of two chromatids (or one), centred at x, y
   const chrom = (x, y, h, c, one, tilt = 0) => `<g transform="translate(${x} ${y}) rotate(${tilt})">${one ? p(`M0 ${-h}V${h}`, 'ch ' + c) : p(`M-5 ${-h}Q-3 0 -5 ${h}M5 ${-h}Q3 0 5 ${h}`, 'ch ' + c)}<circle r="3.4" class="ink"/></g>`;
   const vee = (x, y, h, c, up) => p(`M${x - h * .7} ${y + (up ? h : -h)}Q${x} ${y - (up ? h : -h) * .5} ${x + h * .7} ${y + (up ? h : -h)}`, 'ch ' + c);

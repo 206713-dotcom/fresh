@@ -38,7 +38,7 @@
     if (k === 'cycle') return D.cycle(a, c);
     if (k === 'scale') return D.scale(a, c, d, e, rich);
     if (k === 'plot') return D.plot(a, c, d, e);
-    if (k === 'fig') { const f = (window.AL_FIGS || {})[a]; return f ? `<figure class="al-fig drawn">${f()}${c ? `<figcaption class="under">${rich(c)}</figcaption>` : ''}</figure>` : ''; }
+    if (k === 'fig') { const f = ((window.AL_FIGS || {})[sid] || {})[a]; return f ? `<figure class="al-fig drawn">${f()}${c ? `<figcaption class="under">${rich(c)}</figcaption>` : ''}</figure>` : ''; }
     return `<aside class="al-call ${k}"><b>${CALL[k]}</b><p>${rich(a)}</p></aside>`;
   }
 
