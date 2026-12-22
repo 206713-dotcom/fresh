@@ -9,7 +9,7 @@ import {SCENES, mountScene, unmountScene} from './scenes.js';
 import {SIMS, mountSim} from './sims.js?v=cs-4';
 import {diagramFor} from './diagrams.js?v=4';
 import {guidedPage, mountGuided} from './guided.js?v=9';
-import {figuresAt, hasFigures} from './figures.js?v=2';
+import {figuresAt, hasFigures} from './figures.js?v=3';
 import {testsPage, mountTests} from './tests.js?v=2';
 import {modelParts, mountCode, onFill, questionParts, isCode} from './question-parts.js?v=1';
 
@@ -558,7 +558,7 @@ function render(focus = false) {
   if (route.page === 'exam') {
     const work = document.getElementById('cs-practice-work');
     const section = route.section;
-    import('./exam/practice.mjs?v=run-2').then(({mountPractice}) => {
+    import('./exam/practice.mjs?v=run-3').then(({mountPractice}) => {
       if (!work.isConnected) return;
       work.replaceChildren();
       mountPractice(work, section);

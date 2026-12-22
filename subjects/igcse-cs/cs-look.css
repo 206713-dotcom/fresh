@@ -361,8 +361,8 @@ body.sky.cs-igcse .ac-head .ac-eyebrow { color: var(--q-ink-2); }
 .cq-fill input { width: 100%; min-width: 7.5rem; min-height: 40px; box-sizing: border-box; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
 .cq-fill input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(20, 184, 166, .2); }
 .cq-fill input:disabled { background: #f6f7f3; }
-.cq-fill.is-num :is(th, td) { padding-inline: 6px; text-align: center; }
-.cq-fill.is-num input { display: block; max-width: 7rem; margin: 0 auto; min-width: 2.9rem; padding-inline: 4px; text-align: center; font-variant-numeric: tabular-nums; }
+.cq-fill.is-num :is(th, td), .cq-fill.is-num td:has(input) { padding-inline: 4px; text-align: center; }
+.cq-fill.is-num input { display: block; max-width: 7rem; margin: 0 auto; min-width: 2.7rem; padding-inline: 4px; text-align: center; font-variant-numeric: tabular-nums; }
 .cq-tip { margin: -6px 0 10px; color: var(--muted); font-size: 14px; }
 .cq-editor { margin-block: 14px 0; }
 .lm-model .cq-fig { margin-top: 14px; }
@@ -372,3 +372,4 @@ body.cs-igcse .cq-data :is(th, td):first-child { padding-left: 8px; }
 body.sky.cs-igcse .cs-run-more { color: #8fd3ff; }
 .rvx-given { width: min(680px, 100%); text-align: left; }
 .rvx-given > * { margin-block: 0 12px; }
+.rvx-play .fcx-stage { grid-template-columns: minmax(0, 1fr); }

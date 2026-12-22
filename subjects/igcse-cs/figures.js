@@ -4,7 +4,7 @@ import {FIGS as A} from './figs-1.js?v=2';
 import {FIGS as B} from './figs-2.js?v=2';
 import {FIGS as C} from './figs-3.js?v=2';
 import {FIGS as D} from './figs-4.js?v=2';
-import {FIGS as E} from './figs-5.js?v=2';
+import {FIGS as E} from './figs-5.js?v=3';
 import {FIGS as F} from './figs-6.js?v=2';
 const ALL = {...A, ...B, ...C, ...D, ...E, ...F};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));

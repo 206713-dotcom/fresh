@@ -29,7 +29,7 @@ function tableHtml(w, draft, disabled) {
   if (!t || !Array.isArray(t.head)) return '';
   const fill = toFill(t), had = fill && findTable(t, draft);
   const cell = (c, i, j) => c !== '' ? inline(c)
-    : `<input data-fill="${i}-${j}" value="${esc(had ? had.cells[i][j] : '')}" aria-label="${esc(`${plain(t.head[j])}, ${plain(t.rows[i][0]) || 'row ' + (i + 1)}`)}"${t.num ? ' inputmode="numeric"' : ''} autocomplete="off" autocapitalize="off" spellcheck="false"${disabled ? ' disabled' : ''}>`;
+    : `<input data-fill="${i}-${j}" value="${esc(had ? had.cells[i][j] : '')}" aria-label="${esc(`${plain(t.head[j])}, ${plain(t.rows[i][0]) || 'row ' + (i + 1)}`)}"${t.num && t.head[j] !== 'OUTPUT' ? ' inputmode="numeric"' : ''} autocomplete="off" autocapitalize="off" spellcheck="false"${disabled ? ' disabled' : ''}>`;
   return `<div class="table-wrap${fill ? ' cq-fill' + (t.num ? ' is-num' : '') : ''}"><table><thead><tr>${t.head.map(h => `<th scope="col">${inline(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r, i) => `<tr>${r.map((c, j) => `<td>${cell(c, i, j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${fill ? '<p class="cq-tip">Fill in the table. It is copied into your answer below.</p>' : ''}`;
 }
 const dataHtml = (w, H) => w.data ? `<div class="cq-data">${H.table(w.data)}</div>` : '';

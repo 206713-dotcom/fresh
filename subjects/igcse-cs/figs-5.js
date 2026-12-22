@@ -178,7 +178,7 @@ const f81c = [
       mem(328, 268, 140, 60, 'Vowels', '1', 'green', {z: 26}),
       TL(486, 292, ['add 1 when Letter is', 'a, e, i, o or u'], {z: 15, c: MUTE}),
     ].join(''), 'The word Orange as six character cells. A pointer labelled Index = 1 sits on the first character, which is copied in lower case into Letter and adds 1 to Vowels')},
-  {at: 2, title: 'A dice roll from RANDOM()', caption: 'RANDOM() returns a number between 0 and 1. Multiplying by 5 and rounding gives a whole number from 0 to 5, and adding 1 gives a dice score from 1 to 6.',
+  {at: 2, title: 'A whole number from RANDOM()', caption: 'RANDOM() returns a number between 0 and 1. Multiplying by 5 and rounding gives a whole number from 0 to 5, and adding 1 gives 1 to 6. The ends, 1 and 6, come up half as often as the others.',
     svg: draw(318, [
       tag(75, 58, 'RANDOM()', 'purple', {m: true, z: 15, w: 104}), arrow(75, 74, 75, 94, 'purple', {sw: 4}),
       tag(75, 130, '0.73', 'yellow', {m: true, z: 24, w: 90, h: 64}), chevron(126, 130, 86, '× 5'),
@@ -188,7 +188,7 @@ const f81c = [
       T(75, 188, 'between 0 and 1', {a: 'middle', z: 14, c: MUTE}), T(263, 188, 'between 0 and 5', {a: 'middle', z: 14, c: MUTE}), T(451, 188, 'whole: 0 to 5', {a: 'middle', z: 14, c: MUTE}),
       arrow(639, 166, 639, 212, 'green', {sw: 7}), die(639, 252, 68, 5),
       fact(300, 232, 'Dice ← ROUND(RANDOM() * 5, 0) + 1', {m: true, z: 16, w: 366}),
-      T(300, 292, 'always a whole number from 1 to 6', {a: 'middle', z: 15, c: MUTE}),
+      T(300, 292, '1 to 6, but 1 and 6 are less likely', {a: 'middle', z: 15, c: MUTE}),
     ].join(''), 'Worked example: RANDOM gives 0.73, times 5 is 3.65, rounded is 4, plus 1 is 5, shown as a dice face with five spots')},
 ];
 

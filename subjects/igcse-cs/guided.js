@@ -8,7 +8,7 @@
 // - Written answers are marked on this device by ../local-marker.js: key words first, then the local AI checks the
 //   points they missed. The section opens only once the local AI is downloaded (the one Chemistry uses).
 // Everything is kept in this browser (localStorage); nothing is sent anywhere.
-import {banks} from './exam/bank.mjs';
+import {banks} from './exam/bank.mjs?v=2';
 import {isCode, modelParts, mountCode, onFill, questionParts} from './question-parts.js?v=1';
 
 const KEY = 'fresh:igcse-cs:guided:v1';

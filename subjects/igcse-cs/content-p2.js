@@ -1670,7 +1670,7 @@ export const PAPER2 = [
         "sub": "7.6",
         "q": "Complete a trace table for the algorithm below using the input data 9, 4, 12, 7, and state the output.",
         "code": "Count ← 0\nTotal ← 0\nFOR Index ← 1 TO 4\n    INPUT Value\n    IF Value MOD 3 = 0\n      THEN\n        Total ← Total + Value\n        Count ← Count + 1\n    ENDIF\nNEXT Index\nOUTPUT Total, \" \", Count",
-        "table": {"head": ["Index", "Value", "Total", "Count", "OUTPUT"], "rows": [["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""]]},
+        "table": {"num": true, "head": ["Index", "Value", "Total", "Count", "OUTPUT"], "rows": [["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""]]},
         "marks": 4,
         "markScheme": [
           "Index column: 1, 2, 3, 4",
@@ -1747,7 +1747,7 @@ export const PAPER2 = [
           "Write INPUT and OUTPUT statements with helpful prompts",
           "Use the arithmetic operators +, -, *, /, ^, MOD and DIV",
           "Use the comparison operators =, <>, <, <=, >, >=",
-          "Use the Boolean operators AND, OR and NOT to build conditions"
+          "Use the logical operators AND, OR and NOT to build conditions"
         ],
         "notes": [
           {
@@ -1857,8 +1857,8 @@ export const PAPER2 = [
             }
           },
           {
-            "h": "Comparison and Boolean operators",
-            "body": "Comparison (relational) operators compare two values and give TRUE or FALSE. In pseudocode `=` means \"is equal to\" inside a condition, and `<>` means \"is not equal to\". Assignment always uses `←`, never `=`.\n\nBoolean operators combine conditions. **AND** is TRUE only if both conditions are TRUE. **OR** is TRUE if at least one is TRUE. **NOT** reverses a condition. Each side of AND/OR must be a full comparison: write `Age >= 13 AND Age <= 18`, not `Age >= 13 AND <= 18`.",
+            "h": "Comparison and logical operators",
+            "body": "Comparison (relational) operators compare two values and give TRUE or FALSE. In pseudocode `=` means \"is equal to\" inside a condition, and `<>` means \"is not equal to\". Assignment always uses `←`, never `=`.\n\nLogical operators (also called Boolean operators) combine conditions. **AND** is TRUE only if both conditions are TRUE. **OR** is TRUE if at least one is TRUE. **NOT** reverses a condition. Each side of AND/OR must be a full comparison: write `Age >= 13 AND Age <= 18`, not `Age >= 13 AND <= 18`.",
             "table": {
               "head": [
                 "Operator",
@@ -2208,8 +2208,8 @@ export const PAPER2 = [
           },
           {
             "h": "Library routines: MOD, DIV, ROUND and RANDOM",
-            "body": "A **library routine** is a ready-made, pre-tested subroutine supplied with the language, so you do not have to write it yourself. You need to know four:\n\n`MOD` and `DIV` give the remainder and the whole-number part of a division (they may appear as `17 MOD 5` or `MOD(17, 5)`). `ROUND(Value, Places)` rounds a value to the given number of decimal places: `ROUND(3.14159, 2)` gives 3.14 and `ROUND(7.5, 0)` gives 8. `RANDOM()` returns a random number between 0 and 1.\n\nTo simulate a dice, scale and round the random number: `ROUND(RANDOM() * 5, 0) + 1` gives a whole number from 1 to 6. (RANDOM() * 5 lies between 0 and 5; rounding gives 0 to 5; adding 1 gives 1 to 6.)",
-            "code": "DECLARE Dice : INTEGER\nDECLARE Price : REAL\nDice ← ROUND(RANDOM() * 5, 0) + 1     // 1 to 6\nPrice ← ROUND(19.987, 2)              // 19.99\nOUTPUT \"You rolled \", Dice\nOUTPUT \"Price rounded to 2 places: \", Price",
+            "body": "A **library routine** is a ready-made, pre-tested subroutine supplied with the language, so you do not have to write it yourself. You need to know four:\n\n`MOD` and `DIV` give the remainder and the whole-number part of a division (they may appear as `17 MOD 5` or `MOD(17, 5)`). `ROUND(Value, Places)` rounds a value to the given number of decimal places: `ROUND(3.14159, 2)` gives 3.14 and `ROUND(7.5, 0)` gives 8. `RANDOM()` returns a random number between 0 and 1.\n\nTo get a random whole number, scale and round the random number: `ROUND(RANDOM() * 5, 0) + 1` gives a whole number from 1 to 6. (RANDOM() * 5 lies between 0 and 5; rounding gives 0 to 5; adding 1 gives 1 to 6.)\n\nThis is not a fair dice: 1 and 6 come up only half as often as the other numbers, because only 0 to 0.5 rounds to 0 and only 4.5 to 5 rounds to 5. For a fair dice, cut the number down to its whole part instead: `INT(RANDOM() * 6) + 1`. `INT` works in the runner on this site, but it is not one of the four routines in the 0478 syllabus, so if you use it in the exam add a comment to say what it does.",
+            "code": "DECLARE Dice : INTEGER\nDECLARE Price : REAL\nDice ← INT(RANDOM() * 6) + 1          // 1 to 6, all equally likely\nPrice ← ROUND(19.987, 2)              // 19.99\nOUTPUT \"You rolled \", Dice\nOUTPUT \"Price rounded to 2 places: \", Price",
             "lang": "pseudocode"
           },
           {
