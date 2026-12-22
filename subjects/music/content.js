@@ -195,7 +195,7 @@ function setupForms(){
 
 // ------------------------------------------------------------------ composing
 const COMPOSE_STEPS=[
- ['Know what you submit','Two contrasting compositions. Composition 1 needs a full staff-notation score and a recording. Composition 2 needs a recording and a brief you write, set in one of Areas 4–7, with either a timed commentary on Cambridge’s template or suitable notation and a statement linking the piece to your brief. Check the current syllabus and its update with your teacher before you submit.'],
+ ['Know what you submit','Two contrasting compositions. Composition 1 needs a full staff-notation score and a recording. Composition 2 needs a recording and a brief you write, set in one of Areas 4–7, with either a timed commentary on Cambridge’s template or suitable notation (staff notation, a lead sheet with the melody and chord symbols, or the tradition’s own, such as cipher notation for the guzheng) and a statement linking the piece to your brief. Check the current syllabus and its update with your teacher before you submit.'],
  ['Choose a brief that suits you','Pick forces you can hear performed or realise well: a piano piece, a duet, a song, a dance track. Write the brief as who it is for, what it should do and any limits (length, instruments, mood).'],
  ['Start from one idea','A four-bar melody, a riff, a chord progression or a rhythm. Play it many ways: faster, slower, in minor, inverted, in another instrument. One strong idea developed well beats five unrelated ones.'],
  ['Plan the structure','Choose a form before you write the middle: ternary (ABA), rondo, verse–chorus, theme and variations. Mark where the climax goes and where the music should relax.'],

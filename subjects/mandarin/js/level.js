@@ -83,8 +83,7 @@
   /* ---------- pages ---------- */
   function shell(inner) {
     const x = X();
-    $('#view').innerHTML = `<div class="page lv-page">${x.crumbs([['#mandarin', 'Mandarin'], ['', 'Level test']])}
-      <header class="page-head"><h1>Level test <span class="zh-h" lang="zh-CN">水平测试</span></h1><p>Find out where you are, from your first words to an A*. Up to ${MAXQ} questions, about ten minutes.</p></header><div id="lvBody">${inner}</div></div>`;
+    $('#view').innerHTML = `${x.band({ crumbs: [['#mandarin', 'Mandarin'], ['', 'Level test']], h1: 'Level test <span class="zh-s" lang="zh-CN">水平测试</span>', p: `Find out where you are, from your first words to an A*. Up to ${MAXQ} questions, about ten minutes.`, art: XYArt.tool('level') })}<div class="page lv-page"><div id="lvBody">${inner}</div></div>`;
   }
   function vStart() {
     const x = X(), past = x.store.get(RES, []), saved = x.store.get(RUN, null);

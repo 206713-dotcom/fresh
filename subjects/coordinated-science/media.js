@@ -39,7 +39,7 @@ export function mountMedia(root) {
   const chem = [...root.querySelectorAll('[data-cfilm]')], bio = [...root.querySelectorAll('[data-bfilm]')];
   if (chem.length) {
     window.FILM_AUDIO_BASE = 'https://junyi-chai.github.io/fresh-media/subjects/chemistry/audio/films/';   /* MP3 narration lives in the fresh-media repo (keeps Fresh under the GitHub Pages 1 GB limit) */
-    load('../chemistry/js/narration.js?v=1').then(() => load('../chemistry/js/films.js?v=cs1')).then(() => {
+    load('../chemistry/js/narration.js?v=1').then(() => load('../chemistry/js/films.js?v=cs2')).then(() => {
       chem.forEach(el => { if (el.isConnected && window.Films) cleanups.push(window.Films.mount(el, el.dataset.cfilm)); });
     }).catch(() => chem.forEach(el => el.remove()));
   }

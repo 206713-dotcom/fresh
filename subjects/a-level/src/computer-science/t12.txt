@@ -1,0 +1,115 @@
+# 12 | AS | Software development
+
+== 12.1 | Life cycles and design | Plan first, then choose how strictly to follow the plan. (Syllabus 12.1, 12.2)
+S: A life cycle divides a project into stages. Different models suit different projects, and diagrams show how the parts will fit before any code is written.
+<<<
+## Stages
+| Stage | What is done | What it produces |
+| **Analysis** | find out what the user needs | requirements specification |
+| **Design** | structure, data, algorithms, screens | structure charts, pseudocode, identifier tables |
+| **Coding** | write the program | source code |
+| **Testing** | find errors, check it meets the needs | test results |
+| **Maintenance** | correct, improve, adapt | new versions |
+**Why use a life cycle?** clear steps, easier to plan cost and time, everyone knows what should be ready.
+
+## Three models
+| Model | How it works | For | Against |
+| **Waterfall** | each stage is finished before the next begins | simple, good documents, clear dates | changes are hard, user sees nothing until late |
+| **Iterative** | build a small version, test it, improve it, again and again | errors found early, users give feedback | needs good planning; whole needs known at the start |
+| **RAD** (rapid application development) | prototypes made quickly, parts built at the same time, constant user feedback | fast, meets users' needs, easy to change | needs strong users' time and skilled teams; poor for large systems |
+!eg A flight control system, with fixed and known needs, suits the **waterfall** model. A new phone app, whose users are not sure what they want, suits **RAD**.
+
+## Structure charts
+!def Structure chart | A diagram that shows how a program is divided into modules and what parameters pass between them.
+!fig structure | A structure chart. Data moves along the open arrows between modules.
+A **diamond** shows a choice between modules. A **curved arrow** shows that modules are repeated. To derive pseudocode: each box becomes a procedure or function, and each data arrow becomes a parameter or a return value.
+```
+FUNCTION GetMarks() RETURNS INTEGER
+FUNCTION FindGrade(Mark : INTEGER) RETURNS CHAR
+PROCEDURE ShowGrade(Grade : CHAR)
+```
+
+## State-transition diagrams
+!def State-transition diagram | A diagram that shows the states a system can be in and the events that move it from one to another.
+!fig states | A door lock that opens with the right code and locks out after a mistake.
+Circles are **states**, arrows are **transitions** labelled with the event (and the output). They are useful for machines, menus and games.
+>>>
+W: Iterative and RAD both repeat. RAD builds quick prototypes with the user, and parts in parallel.
+W: A structure chart shows modules and parameters. It does not show the order of steps, as a flowchart does.
+W: Maintenance is not only fixing bugs.
+M: Drawback of the waterfall model :: **difficult to go back** and change a stage that is finished
+M: Benefit of RAD :: **frequent user feedback** on prototypes, so changes are made **early**
+M: Purpose of a structure chart :: shows **modules** and the **parameters passed** between them
+C: Which model suits a project whose needs are fixed and fully known? | RAD | *waterfall | iterative | none | Stages can be finished in order.
+C: What does the design stage produce? | source code | test results | *algorithms and structure charts | a user manual only | It says how the program will work.
+C: In a structure chart, what does a diamond show? | repetition | *selection | a parameter | the end | One of the modules is chosen.
+C: What do the arrows in a state-transition diagram represent? | states | modules | *events that change the state | variables | They lead from one state to another.
+Q: [4] A company is making an app for a chain of gyms. The gyms are not sure which features members want. Justify the use of rapid application development.
++ prototypes shown early :: prototype
++ users give feedback :: feedback|say what
++ needs are unclear, and can change easily :: change|unclear|not sure what
++ parts are built at the same time, so it is ready sooner :: same time|parallel|sooner|quick
+A: The needs are unclear, so prototypes can be shown to members and staff early. Their feedback leads to changes before much time has been spent. Different parts are built at the same time, so the app is ready sooner.
+
+== 12.3 | Testing and maintenance | Find the faults before the users do.
+S: Programs can break the rules of the language, give wrong answers or crash. A test plan with well-chosen data finds more faults than random trying.
+<<<
+## Three kinds of error
+| Error | What it is | Example | Found |
+| **Syntax** | breaks the rules of the language | `IF x = 3 TEHN` | by the translator |
+| **Logic** | runs, but the answer is wrong | `Average ← a + b / 2` | by testing |
+| **Run-time** | stops while running | division by zero, missing file | when that line runs |
+
+## Ways of testing
+| Method | What happens |
+| **Dry run** | work through the code by hand with a trace table |
+| **Walkthrough** | the programmer explains the code to others, who look for errors |
+| **White-box** | tests every path through the code; the tester sees the code |
+| **Black-box** | compares outputs with those expected; the tester does not see the code |
+| **Integration** | modules tested together |
+| **Stub** | a simple stand-in for a module that is not written yet |
+| **Alpha** | tested inside the company |
+| **Beta** | tested by a limited number of real users |
+| **Acceptance** | the customer checks it against the requirements |
+
+## Test data
+For a mark from 0 to 100:
+| Type | Example | Expected |
+| **Normal** | 57 | accepted |
+| **Abnormal** | −8, "ten" | rejected |
+| **Extreme** | 0, 100 | accepted |
+| **Boundary** | 0 and −1, 100 and 101 | one accepted, one rejected |
+!def Test plan | A list of tests, with the data, the reason for each and the expected result, written before the code is tested.
+
+## Maintenance
+| Type | Reason |
+| **Corrective** | fix faults found in use |
+| **Adaptive** | fit a change outside, such as a new law or operating system |
+| **Perfective** | make it better: faster, easier, new features |
+
+## Trace table
+For `FOR i ← 1 TO 3: T ← T * 2 + i` with T starting at 1:
+| i | T |
+| | 1 |
+| 1 | 3 |
+| 2 | 8 |
+| 3 | 19 |
+>>>
+W: A logic error does not stop the program. It gives the wrong result.
+W: White-box tests the paths inside. Black-box tests only inputs and outputs.
+W: Extreme data is still valid. Abnormal data is not.
+M: Logic error :: the program **runs** but gives an **incorrect result**
+M: Stub testing :: a **dummy module** is used in place of one **not yet written**
+M: Adaptive maintenance :: changes made because of a **change in requirements or environment**, such as a new law
+C: A tax rate set by law changes, so a program is changed. Which maintenance is this? | corrective | *adaptive | perfective | none | The outside world changed.
+C: Valid ages are 11 to 18. Which is a pair of boundary data at the top end? | 11 and 18 | *18 and 19 | 17 and 18 | 0 and 99 | One accepted, one rejected.
+C: Which testing is done by a few outside users before the final release? | alpha | *beta | white-box | dry run | Real users try it.
+C: Which error does OUTPUT 10 / Count give when Count is 0? | syntax | logic | *run-time | none | The program stops.
+Q: [6] A program accepts a password of 8 to 20 characters. Suggest three tests with different types of data, giving the reason and the expected result for each.
++ normal data, for example 12 characters :: 12|10|11|13|14|15|normal
++ accepted :: should be accepted|is accepted|expected: accepted|accepted.
++ extreme or boundary: exactly 8 or 20 characters :: exactly|extreme|boundary
++ shows that the limits are included :: limit|included|edge
++ abnormal: 7 or 21 characters, or empty :: 7|21|empty
++ rejected :: reject|refus|error message
+A: Normal data: a password of 12 characters, to check ordinary use, which should be accepted. Extreme data: exactly 8 characters, to check that the limit is included, which should be accepted. Abnormal data: 7 characters, to check that short passwords are refused, which should be rejected with a message.

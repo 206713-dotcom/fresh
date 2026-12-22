@@ -254,7 +254,7 @@ function binary(root) {
   const COLS8 = 'repeat(8,minmax(0,40px))', COLS10 = 'repeat(10,minmax(0,40px))', COLSADD = '44px repeat(9,minmax(0,40px))';
   const tog = (k, i, name) => { const c = b8(v[k])[i]; return `<button type="button" class="bit ${c === '1' ? 'on' : ''}" style="width:auto" data-tog="${k}" data-i="${i}" data-k="${k}${i}" aria-pressed="${c === '1'}" aria-label="${name}: bit worth ${PV[i]} is ${c}">${c}</button>`; };
   const cell = (c, cls = '', st = '') => `<span class="bit ${c === '1' ? 'on' : ''} ${cls}" style="width:auto;${st}">${c}</span>`;
-  const lab = t => `<span style="color:var(--muted);font:700 12px/1 ${MONO}">${t}</span>`;
+  const lab = t => `<span style="color:var(--muted);font:700 14px/1 ${MONO}">${t}</span>`;
   const act = (k, t, quiet = true) => `<button class="btn btn-small ${quiet ? 'btn-quiet' : ''}" type="button" data-act="${k}" data-k="act-${k}">${t}</button>`;
   const working = n => { const bits = b8(n), used = PV.filter((p, i) => bits[i] === '1'), hex = n.toString(16).toUpperCase().padStart(2, '0');
     return `<ol class="steps"><li><strong>Denary:</strong> ${used.length ? used.join(' + ') : '0'} = <strong>${n}</strong></li><li><strong>Hex:</strong> split into nibbles: ${[bits.slice(0, 4), bits.slice(4)].map(g => `<code>${g}</code> = ${parseInt(g, 2)} = ${parseInt(g, 2).toString(16).toUpperCase()}`).join(', ')} → <strong>${hex}</strong></li></ol>`; };
@@ -464,7 +464,7 @@ function packets(root) {
   const pos = (r, d) => { for (let i = 0; i < r.length - 1; i++) { const l = dist(r[i], r[i + 1]); if (d <= l) { const a = N[r[i]], b = N[r[i + 1]], f = d / l; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; } d -= l; } return N[r[r.length - 1]]; };
   const tag = p => `<span class="chip" style="background:${COLS[(p.no - 1) % 6]};color:#0b1020;font-family:${MONO};white-space:pre">#${p.no} “${esc(p.d)}”</span>`;
   const status = (t, cls = '') => { const s = $('#p-status'); s.className = `sim-status ${cls}`; s.textContent = t; };
-  const box = (h, body, bg, bd, flex) => `<div style="flex:${flex};padding:8px 10px;border-radius:10px;background:${bg};border:1px solid ${bd};font-size:13px;line-height:1.4"><strong style="display:block;font-size:12px">${h}</strong>${body}</div>`;
+  const box = (h, body, bg, bd, flex) => `<div style="flex:${flex};padding:8px 10px;border-radius:10px;background:${bg};border:1px solid ${bd};font-size:13px;line-height:1.4"><strong style="display:block;font-size:14px">${h}</strong>${body}</div>`;
   const node = (k, [x, y]) => k === 'S' || k === 'D'
     ? `<rect x="${x - 22}" y="${y - 16}" width="44" height="32" rx="6" fill="#24324f" stroke="#5ad8ff" stroke-width="2"/><path d="M${x - 10} ${y + 20}H${x + 10}" stroke="#5ad8ff" stroke-width="3"/><text x="${x}" y="${y + 40}" text-anchor="middle" fill="#c6cfdf" style="font:700 15px ${MONO}">${k === 'S' ? 'Sender' : 'Receiver'}</text>`
     : `<circle cx="${x}" cy="${y}" r="18" fill="#1b2540" stroke="#8fa0bb" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="#c6cfdf" style="font:700 14px ${MONO}">${k}</text>`;
@@ -573,14 +573,14 @@ function search(root) {
     B.log.push(`Mid = (${lo} + ${hi}) DIV 2 = ${mid}. ${v} is ${v < target ? `less than ${target}, so Low ← ${mid + 1}` : `more than ${target}, so High ← ${mid - 1}`}`);
     if (B.lo > B.hi) { B.done = true; B.log.push('Low has passed High: not found'); }
   }
-  const CELL = `text-align:center;padding:7px 0;border-radius:6px;font:700 12px/1 ${MONO};border:1px solid #cfd6e1;background:#fff;min-width:0;overflow:hidden`;
+  const CELL = `text-align:center;padding:9px 0;border-radius:6px;font:700 13.5px/1 ${MONO};border:1px solid #cfd6e1;background:#fff;min-width:0;overflow:hidden`;
   const ST = {cmp: 'background:#5ad8ff;border-color:#0b1020', ok: 'background:#3ef0b0;border-color:#08755a', gone: 'opacity:.3'};
   const row = (cells, extra = '') => `<div style="display:grid;grid-template-columns:repeat(${list.length},minmax(0,1fr));gap:2px;${extra}">${cells.join('')}</div>`;
   function panel(title, S, cls, marks) {
     return `<div><h3 style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">${title}<span style="font:700 13px/1.6 ${MONO};color:var(--muted)">Comparisons: <strong style="color:var(--ink);font-size:16px">${S.comps}</strong></span></h3>
       ${row(list.map((v, i) => `<span style="${CELL};${ST[cls(i)] || ''}">${v}</span>`))}
-      ${row(list.map((_, i) => `<span style="text-align:center;color:var(--muted);font:600 10px/1.6 ${MONO}">${i}</span>`))}
-      ${marks ? row(list.map((_, i) => `<span style="text-align:center;color:var(--teal-deep, #0f766e);font:800 11px/1.2 ${MONO}">${marks(i)}</span>`), 'min-height:14px') : ''}
+      ${row(list.map((_, i) => `<span style="text-align:center;color:var(--muted);font:600 13px/1.6 ${MONO}">${i}</span>`))}
+      ${marks ? row(list.map((_, i) => `<span style="text-align:center;color:var(--teal-deep, #0f766e);font:800 13px/1.2 ${MONO}">${marks(i)}</span>`), 'min-height:14px') : ''}
       <ol class="steps" style="margin-top:10px;font-size:13.5px">${S.log.map(x => `<li>${esc(x)}</li>`).join('') || '<li style="list-style:none;color:var(--muted)">Not started.</li>'}</ol></div>`;
   }
   function draw() {

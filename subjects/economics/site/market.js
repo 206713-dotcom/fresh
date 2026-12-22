@@ -39,8 +39,8 @@
       const room = W - left - (big ? Math.max(W * 0.045, 80) : 36), bh = (bottom - top) / 1.14, bw = Math.min(room / 1.32, bh * (big ? 1.7 : 2.1));
       own = getComputedStyle(canvas).position !== 'absolute';   // theme.css gives the chart its own row on smaller screens
       wide = !own && W >= 980 && bw >= 300 && bh >= 240;
-      const ow = Math.min(W * 0.74, (H - 84) * 1.5);
-      box = wide ? { x: left + (room - bw * 1.32) / 2 + bw * 0.17, y: top, w: bw, h: Math.min(bh, bw * 0.95) } : own ? { x: (W - ow) / 2, y: 34, w: ow, h: H - 84 } : { x: W * 0.1, y: H * 0.08, w: W * 0.8, h: H * 0.42 }; }
+      const oh = (H - 16) / 1.26, ow = Math.min(W * (W < 420 ? 0.7 : 0.74), oh * 1.7);   // the paper card reaches 0.12 above and 0.14 below the axes
+      box = wide ? { x: left + (room - bw * 1.32) / 2 + bw * 0.17, y: top, w: bw, h: Math.min(bh, bw * 0.95) } : own ? { x: (W - ow) / 2, y: 8 + oh * 0.12, w: ow, h: oh } : { x: W * 0.1, y: H * 0.08, w: W * 0.8, h: H * 0.42 }; }
     const X = u => box.x + u * box.w, Y = v => box.y + (1 - v) * box.h;
     // straight-line curves in unit space: demand P = a - Q, supply P = b + Q
     const dA = () => 0.92 + S.dShift * 0.24;
@@ -54,7 +54,6 @@
     function line(x1, y1, x2, y2, col, w, a = 1, dash) { g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.restore(); }
     function text(s, x, y, col, px = 14, al = 'left', a = 1, w = 600) { g.save(); g.globalAlpha = a; g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore(); }
     function htext(s, x, y, col, px, al, a, w) { if (a < 0.02) return; g.save(); g.globalAlpha = a; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.92)'; g.lineWidth = 4; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore(); }
-    function glow(x, y, r, col, a = 1) { const gr = g.createRadialGradient(x, y, 1, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.globalAlpha = a; g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.restore(); }
     function fig(x, y, s, col, a = 1) { g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(x, y - s * 1.05, s * 0.5, 0, TAU); g.fill(); g.beginPath(); g.moveTo(x - s * 0.72, y + s * 0.95); g.quadraticCurveTo(x - s * 0.78, y - s * 0.38, x, y - s * 0.4); g.quadraticCurveTo(x + s * 0.78, y - s * 0.38, x + s * 0.72, y + s * 0.95); g.closePath(); g.fill(); g.restore(); }
     function coin(x, y, r, a, spin) { if (a < 0.02) return; const w = Math.max(0.8, Math.abs(Math.cos(spin)) * r); g.save(); g.globalAlpha = a; g.fillStyle = '#9a7424'; g.beginPath(); g.ellipse(x, y + 1, w, r, 0, 0, TAU); g.fill(); g.fillStyle = K.gold; g.beginPath(); g.ellipse(x, y, w, r, 0, 0, TAU); g.fill(); if (w > r * 0.5) { g.fillStyle = '#f2dc96'; g.beginPath(); g.ellipse(x - w * 0.22, y - r * 0.24, w * 0.38, r * 0.38, 0, 0, TAU); g.fill(); } g.restore(); }
     function box2(x, y, w, h, label, col, a) { g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(255,255,255,.85)'; g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, y - h / 2, w, h, 16) : g.rect(x - w / 2, y - h / 2, w, h); g.fill(); g.stroke(); g.restore(); text(label, x, y, col, 17, 'center', a, 600); }
@@ -123,7 +122,7 @@
         coin(lerp(X(-0.05), tx - 10, u), ty - 9, 4.5, f * 0.9, t * 3 + k);
         good(lerp(X(1.05), tx + 10, u), ty + 10, f * 0.85);
       }
-      glow(ex, ey, 30, 'rgba(201,154,46,.4)', ga); ring(ex, ey, 7, K.gold, ga); g.save(); g.globalAlpha = ga; g.fillStyle = K.gold; g.beginPath(); g.arc(ex, ey, 4, 0, TAU); g.fill(); g.restore();
+      ring(ex, ey, 7, K.gold, ga); g.save(); g.globalAlpha = ga; g.fillStyle = K.gold; g.beginPath(); g.arc(ex, ey, 4, 0, TAU); g.fill(); g.restore();
       pill(moved > 0.5 ? 'E2' : 'E', ex + 24, ey - 4, '#8a6a14', ga, 'center', 13);
 
       // traders: buyers on the left, sellers on the right; the ones who trade stay bright
@@ -165,10 +164,11 @@
       g.restore(); }
     // a white card with a coloured icon badge, a title and a small line under it
     function card(x, y, w, h, title, sub, col, a, kind) {
-      if (a < 0.02) return; const bs = Math.min(19, h * 0.3); g.save(); g.font = `700 ${Math.min(17, h * 0.27)}px Jost, system-ui, sans-serif`; let need = g.measureText(title).width; g.font = '500 12px Jost, system-ui, sans-serif'; if (sub) need = Math.max(need, g.measureText(sub).width); g.restore(); w = Math.max(w, need + bs * 2 + 40);
+      if (a < 0.02) return; const bs = Math.min(19, h * 0.3); g.save(); g.font = `700 ${Math.min(17, h * 0.27)}px Jost, system-ui, sans-serif`; let need = g.measureText(title).width; g.font = '500 12px Jost, system-ui, sans-serif'; if (sub) need = Math.max(need, g.measureText(sub).width); g.restore(); if (kind) w = Math.max(w, need + bs * 2 + 40);
       const x0 = x - w / 2, y0 = y - h / 2, r = Math.min(18, h / 2.6);
       g.save(); g.globalAlpha = a * 0.09; g.fillStyle = '#14322a'; rr(x0 + 1, y0 + 6, w, h, r); g.fill();
       g.globalAlpha = a; g.fillStyle = '#fff'; rr(x0, y0, w, h, r); g.fill(); g.globalAlpha = a * 0.5; g.strokeStyle = col; g.lineWidth = 1.5; g.stroke();
+      if (!kind) { g.restore(); text(title, x, y, col, 15, 'center', a, 700); return; }   // no room for a picture on a phone
       g.globalAlpha = a * 0.12; g.fillStyle = col; g.beginPath(); g.arc(x0 + bs + 12, y, bs, 0, TAU); g.fill(); g.globalAlpha = a; icon(kind, x0 + bs + 12, y, bs * 0.52, col); g.restore();
       const tx = x0 + bs * 2 + 22;
       if (sub) { text(title, tx, y - 9, col, Math.min(17, h * 0.27), 'left', a, 700); text(sub, tx, y + 11, K.cream, 12, 'left', a * 0.75, 500); }
@@ -181,8 +181,8 @@
       const a = base * cl(1 - Math.abs(S.mode - 1)); if (a < 0.02) return;
       const age = reduce ? 9 : t - t0, gr = reduce ? 1 : ez(age / 1.2), lab = reduce ? 1 : ez((age - 0.9) / 0.5);
       paper(a);
-      const L0 = X(-0.12), bw = X(1.1) - L0, bh = box.h, sc = cl(bh / 520, 1, 1.45), cw = cl(bw * 0.21, 150, 240), ch = cl(bh * 0.12, 58, 80), cy = box.y + bh * 0.3;
-      const Hx = L0 + cw / 2, Fx = L0 + bw - cw / 2, R1 = bh * 0.42, R2 = bh * 0.12, dash = -t * 26;
+      const L0 = X(-0.12), bw = X(1.1) - L0, bh = box.h, nar = bw < 480, sc = cl(bh / 520, 1, 1.45), cw = nar ? bw * 0.37 : cl(bw * 0.21, 150, 240), ch = nar ? 44 : cl(bh * 0.12, 58, 80), cy = box.y + bh * 0.3;
+      const Hx = L0 + cw / 2, Fx = L0 + bw - cw / 2, R1 = nar ? 116 : bh * 0.42, R2 = nar ? 34 : bh * 0.12, dash = -t * 26;
       const SP = [[Hx + cw * 0.12, cy - ch / 2], [Fx - cw * 0.12, cy - ch / 2], R1];    // spending: households to firms, over the top
       const IN = [[Fx - cw * 0.12, cy + ch / 2], [Hx + cw * 0.12, cy + ch / 2], -R1];   // incomes: firms to households, underneath
       const GS = [[Fx - cw / 2 - 4, cy - 13], [Hx + cw / 2 + 4, cy - 13], R2];          // goods and services: firms to households
@@ -199,20 +199,21 @@
       // goods (parcels) one way, workers the other, on the inner loop
       if (!reduce) for (let k = 0; k < 7; k++) { const u = (t * 0.08 + k / 7) % 1; const p = curve(...GS, u), q = curve(...LB, u); parcel(p[0], p[1], 5 * sc, K.lime, a * ends(u) * gr); fig(q[0], q[1] + 2, 5.5 * sc, K.mint, a * ends(u) * gr); }
       // leakages leave the income flow and injections come back into it
-      const sy = box.y + bh * 0.98, sw = cl(bw * 0.27, 150, 250), sh = cl(bh * 0.11, 50, 62);
+      const sy = box.y + bh * 0.98, sw = nar ? bw * 0.315 : cl(bw * 0.27, 150, 250), sh = nar ? 40 : cl(bh * 0.11, 50, 62);
       const tight = bw < 760; [['Banks', 'Saving out, investment in', 'bank', tight ? 0.16 : 0.2, 'Saving', 'Investment'], ['Government', 'Taxes out, spending in', 'gov', 0.5, 'Taxes', 'Gov. spending'], [tight ? 'Abroad' : 'Rest of the world', 'Imports out, exports in', 'globe', tight ? 0.84 : 0.8, 'Imports', 'Exports']].forEach(([n, sub, kind, fx, out, inn], k) => {
-        const x = L0 + bw * fx, u = (x - IN[0][0]) / (IN[1][0] - IN[0][0]), top = curve(...IN, cl(u))[1] + 8, bot = sy - sh / 2 - 4, la = a * lab;
-        arrow(x - 12, top, x - 12, bot, K.lav, la * 0.7, 1.6); arrow(x + 12, bot, x + 12, top, K.lav, la * 0.7, 1.6);
-        if (!reduce) { const v = (t * 0.35 + k / 3) % 1; coin(x - 12, lerp(top, bot, v), 4 * sc, la * ends(v), t * 4 + k); coin(x + 12, lerp(bot, top, v), 4 * sc, la * ends(v), t * 4 + k + 1); }
-        text(out, x - 20, (top + bot) / 2, K.lav, Math.round(12 * sc), 'right', la, 600); text(inn, x + 20, (top + bot) / 2, K.lav, Math.round(12 * sc), 'left', la, 600);
-        card(x, sy, sw, sh, n, bw > 700 ? sub : '', K.lav, a * lab, kind);
+        const x = L0 + bw * fx, u = (x - IN[0][0]) / (IN[1][0] - IN[0][0]), top = nar && k === 1 ? cy + 114 : curve(...IN, cl(u))[1] + 8, bot = sy - sh / 2 - 4, la = a * lab;
+        const gap = nar ? 8 : 12, ly = nar ? cy + (k === 1 ? 158 : 134) : (top + bot) / 2, lx = nar ? 13 : 20;
+        arrow(x - gap, top, x - gap, bot, K.lav, la * 0.7, 1.6); arrow(x + gap, bot, x + gap, top, K.lav, la * 0.7, 1.6);
+        if (!reduce) { const v = (t * 0.35 + k / 3) % 1; coin(x - gap, lerp(top, bot, v), 4 * sc, la * ends(v), t * 4 + k); coin(x + gap, lerp(bot, top, v), 4 * sc, la * ends(v), t * 4 + k + 1); }
+        text(out, x - lx, ly, K.lav, Math.round(13 * sc), 'right', la, 600); text(nar && k === 1 ? 'Spending' : inn, x + lx, ly, K.lav, Math.round(13 * sc), 'left', la, 600);
+        card(x, sy, sw, sh, n, bw > 700 ? sub : '', K.lav, a * lab, nar ? '' : kind);
       });
-      card(Hx, cy, cw, ch, 'Households', bw > 620 ? 'Own the factors' : '', K.lime, a, 'house'); card(Fx, cy, cw, ch, 'Firms', bw > 620 ? 'Make goods' : '', K.peach, a, 'factory');
+      card(Hx, cy, cw, ch, 'Households', bw > 620 ? 'Own the factors' : '', K.lime, a, nar ? '' : 'house'); card(Fx, cy, cw, ch, 'Firms', bw > 620 ? 'Make goods' : '', K.peach, a, nar ? '' : 'factory');
       const ap = L => curve(...L, 0.5);
       let p = ap(SP); pill('Spending on goods and services', p[0], p[1] - 18 * sc, '#8a6a14', a * lab, 'center', Math.round(13 * sc));
       p = ap(IN); pill('Incomes: wages, rent, interest, profit', p[0], p[1] + 18 * sc, '#8a6a14', a * lab, 'center', Math.round(13 * sc));
-      p = ap(GS); pill('Goods and services', p[0], p[1] - 16, K.lime, a * lab, 'center', Math.round(12 * sc));
-      p = ap(LB); pill('Labour and other factors', p[0], p[1] + 16, K.lime, a * lab, 'center', Math.round(12 * sc));
+      p = ap(GS); pill('Goods and services', p[0], p[1] - (nar ? 15 : 16), K.lime, a * lab, 'center', Math.round(13 * sc));
+      p = ap(LB); pill('Labour and other factors', p[0], p[1] + 16, K.lime, a * lab, 'center', Math.round(13 * sc));
     }
 
     // ---------- global trade ----------
@@ -241,17 +242,17 @@
       });
       P.forEach((p, k) => {
         const pop = reduce ? 1 : ez((age - k * 0.08) / 0.5), pa = a * pop, r = cl(box.h * 0.055, 20, 28);
-        glow(p.x, p.y, r * 2.4, p.col + '30', pa); g.save(); g.globalAlpha = pa; g.fillStyle = '#fff'; g.strokeStyle = p.col; g.lineWidth = 3; g.beginPath(); g.arc(p.x, p.y, r, 0, TAU); g.fill(); g.stroke(); g.restore();
+        g.save(); g.globalAlpha = pa; g.fillStyle = '#fff'; g.strokeStyle = p.col; g.lineWidth = 3; g.beginPath(); g.arc(p.x, p.y, r, 0, TAU); g.fill(); g.stroke(); g.restore();
         text(p.cur, p.x, p.y + 0.5, p.col, Math.round(r * 0.5), 'center', pa, 700);
         const below = p.y < cy, ly = below ? p.y + r + 16 * sc : p.y - r - 32 * sc;
-        htext(p.name, p.x, ly, K.cream, Math.round(14 * sc), 'center', pa, 700); htext('exports ' + p.ex.toLowerCase(), p.x, ly + 17 * sc, p.col, Math.round(12 * sc), 'center', pa, 600);
+        const tx = cl(p.x, 56, W - 56); htext(p.name, tx, ly, K.cream, Math.round(14 * sc), 'center', pa, 700); htext('exports ' + p.ex.toLowerCase(), tx, ly + 17 * sc, p.col, Math.round(13 * sc), 'center', pa, 600);
       });
       // an exchange rate card in the middle: one rate at a time, gently moving
       const i = Math.floor((reduce ? 0 : t) / 4) % RATES.length, [c1, c2, r0] = RATES[i], rate = s => r0 * (1 + 0.012 * Math.sin(s * 0.9 + i) + 0.006 * Math.sin(s * 2.3 + i * 2));
-      const fmt = v => v < 10 ? v.toFixed(2) : Math.round(v).toLocaleString('en-GB'), cwid = 220, chei = 82, x0 = cx - cwid / 2, y0 = cy - chei / 2 + box.h * 0.04;
+      const fmt = v => v < 10 ? v.toFixed(2) : Math.round(v).toLocaleString('en-GB'), cwid = 220, chei = 82, x0 = cx - cwid / 2, y0 = box.w < 390 ? (P[0].y + P[3].y) / 2 - chei / 2 + 5 : cy - chei / 2 + box.h * 0.04;
       const ca = a * lab; if (ca < 0.02) return;
       g.save(); g.globalAlpha = ca * 0.09; g.fillStyle = '#14322a'; rr(x0 + 1, y0 + 6, cwid, chei, 16); g.fill(); g.globalAlpha = ca; g.fillStyle = '#fff'; rr(x0, y0, cwid, chei, 16); g.fill(); g.strokeStyle = 'rgba(168,130,44,.45)'; g.lineWidth = 1.5; g.stroke(); g.restore();
-      text('EXCHANGE RATE (EXAMPLE)', x0 + 14, y0 + 16, '#8a6a14', 10.5, 'left', ca, 700);
+      text('Exchange rate (example)', x0 + 14, y0 + 16, '#8a6a14', 13, 'left', ca, 600);
       text(`1 ${c1} = ${fmt(rate(t))} ${c2}`, x0 + 14, y0 + 40, K.cream, 19, 'left', ca, 700);
       const up = rate(t) >= rate(t - 0.4); text(up ? '▲' : '▼', x0 + cwid - 16, y0 + 16, up ? K.lime : K.red, 11, 'right', ca, 700);
       g.save(); g.globalAlpha = ca; g.strokeStyle = up ? K.lime : K.red; g.lineWidth = 1.6; g.lineJoin = 'round'; g.beginPath();
@@ -264,7 +265,7 @@
       drawMarket(t, base); drawFlow(t, base); drawTrade(t, base);
     }
     function frame(now) { if (!on) return; raf = requestAnimationFrame(frame); if (document.hidden) { last = now; return; } const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; step(dt, now / 1000); }
-    canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mouse = [e.clientX - r.left, e.clientY - r.top]; });
+    canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); const k = W / (r.width || W); mouse = [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; });
     addEventListener('resize', () => { size(); people.forEach(p => p.init = 0); if (reduce || !on) step(0.016, performance.now() / 1000); });
     size();
     this.reduce = reduce;

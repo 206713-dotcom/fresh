@@ -1,0 +1,37 @@
+/* The 3D lab in Business's look: forest header with the shop room, cream page, a stage that uses the width, readable panels.
+   Loaded after the page's own styles; the lab itself (lab.js) is unchanged. */
+@font-face { font-family: 'Bodoni Moda'; font-style: normal; font-weight: 500; font-display: swap; src: url(../site/fonts/bodoni-moda-latin-500-normal.woff2) format('woff2'); }
+html[lang]:root { --lab-bg: #f8f2e2; --lab-panel: #fffefb; --lab-ink: #14302a; --lab-ink2: #3f5a50; --lab-line: #ddd6c2; --lab-green: #1c6a45; --lab-lime: #efc55a; --lab-card: #fffefb; --lk-pad: max(16px, 3.5vw); }
+html.dark[lang]:root { --lab-bg: #101a16; --lab-panel: #1b2822; --lab-ink: #e8f0eb; --lab-ink2: #b8c9c0; --lab-line: rgba(232, 240, 235, .18); --lab-green: #7fd0a3; --lab-card: #16211c; }
+html body { font-size: 17px; }
+html .lab-main { max-width: none; padding: 0 0 48px; }
+html .lab-head { background: #15392d; color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 5vw; align-items: center; padding: 18px var(--lk-pad); }
+html .lab-head h1 { margin: 0; align-self: end; font: 500 clamp(32px, 3.4vw, 60px)/1.1 "Bodoni Moda", "Source Serif 4", Georgia, serif; letter-spacing: 0; color: #fff; }
+html .lab-head p { margin: 8px 0 0; align-self: start; grid-column: 1; max-width: 62ch; color: #dfeae1; font: 400 clamp(17px, 1.2vw, 22px)/1.5 "Source Serif 4", Georgia, serif; }
+.lab-room { grid-column: 2; grid-row: 1 / 3; width: clamp(210px, 21vw, 420px); } .lab-room svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+html .lab-stage { margin: 22px var(--lk-pad) 0; height: min(74vh, 1000px); border: 0; border-radius: 18px; box-shadow: 0 10px 26px rgba(38, 44, 24, .14); }
+/* the still picture shown where 3D cannot run: its own pale ground across the whole stage */
+html .lab-stage:has(.lab-poster:not([hidden])) { background: #eef0f7; } .lab-stage:has(.lab-poster:not([hidden])) .lab-vig { display: none; }
+html .lab-note { margin: 22px var(--lk-pad) 0; max-width: 74ch; font: 400 clamp(17px, 1.15vw, 21px)/1.6 "Source Serif 4", Georgia, serif; }
+html .lab-back { margin: 14px var(--lk-pad) 0; font-size: 17px; } html .lab-back a { text-decoration: underline; text-underline-offset: 3px; }
+html .lab-enter { background: #15392d; border: 0; border-radius: 16px; padding: 16px 26px; font-size: 21px; } html .lab-enter span { font-size: 15px; color: #dfeae1; }
+html .lab-enter:hover { background: #1c4a3b; }
+html .lab-pill, html .lab-guidebtn, html .lab-prompt button { background: #15392d; border: 0; color: #fff; font-size: 15.5px; }
+html .lab-budget { font-size: 15px; } html .lab-card { font-size: 16px; } html .lab-card h2 { font: 500 25px/1.2 "Bodoni Moda", Georgia, serif; }
+html .lab-card-kicker, html .lab-guide-kicker, html .lab-guide-head, html .lab-oc-label, html .lab-guide-oc .lab-oc-label { font-size: 13.5px; letter-spacing: 0; text-transform: none; }
+html .lab-card-lead, html .lab-refuse, html .lab-oc, html .lab-wages-note, html .lab-working, html .lab-decoy-title, html .lab-choice { font-size: 15px; } html .lab-decoy-sub, html .lab-decoy-btn, html .lab-undo, html .lab-card .lab-close-quiet { font-size: 14px; }
+html .lab-card-sentence, html .lab-refuse, html .lab-oc, html .lab-wages-note, html .lab-guide-oc { border-left: 0; }
+html .lab-g-why, html .lab-guide-oc, html .lab-r-ticks, html .lab-budget-msg, html .lab-budget-msg button { font-size: 13px; } html .lab-g-row, html .lab-read, html .lab-guide { font-size: 14px; }
+html .lab-g-row.off { opacity: 1; }
+html :is(button, a):focus-visible { outline: 3px solid #efc55a; outline-offset: 2px; }
+@media (min-width: 700px) { html .lab-guide { width: 250px; } html .lab-read { min-width: 220px; max-width: 250px; } }
+@media (min-width: 700px) and (max-width: 1024px) { html .lab-card { left: auto; right: 10px; transform: none; width: min(390px, calc(100% - 290px)); } }
+@media (max-width: 699.98px) {
+  html .lab-head { display: block; padding: 16px; } .lab-room { display: none; } /* the bakery itself is the picture here */
+  html .lab-stage { margin: 16px 12px 0; } html .lab-read { font-size: 13px; } html .lab-b-av { font-size: 13px; }
+}
+@media (min-width: 1800px) {
+  html body { font-size: 20px; } html .lab-guide { width: 330px; } html .lab-read { min-width: 300px; max-width: 330px; }
+  html :is(.lab-g-row, .lab-read, .lab-guide, .lab-budget) { font-size: 17px; } html :is(.lab-g-why, .lab-guide-oc, .lab-r-ticks, .lab-guide-kicker, .lab-guide-head) { font-size: 15.5px; }
+  html .lab-card { width: min(540px, calc(100% - 24px)); font-size: 18px; } html :is(.lab-card-lead, .lab-refuse, .lab-oc, .lab-wages-note, .lab-working, .lab-decoy-title, .lab-choice) { font-size: 17px; }
+}

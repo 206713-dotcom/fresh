@@ -1,7 +1,7 @@
 /* Blueprint weak spots: reads the student's own answers on this device (quick questions and written answers) and
    shows which lessons need work most, the questions they got wrong, and a map of every lesson by how well it is going. */
-import { esc, plural, ARROW, store, KEYS, UNITS, UNIT, EDITIONS, ed, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow } from './core.js?v=10';
-import { crumbs, head } from './ui.js?v=10';
+import { esc, plural, ARROW, store, KEYS, UNITS, UNIT, EDITIONS, ed, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow } from './core.js?v=11';
+import { crumbs, head } from './ui.js?v=11';
 
 // one lesson: quick questions right last time, best written score, put together (a written mark counts double)
 export function lessonState(l, M = mcqMap(), W = writtenMap(), wq = null) {

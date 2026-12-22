@@ -497,7 +497,7 @@ function indexHTML(topics, href) {
       <p class="ac-note">No accounts and no names. Every student gets the same questions in their own random order. Nothing is sent anywhere.</p>
     </header>
     <div class="ac-tgrid">${topics.map(t => `<a class="ac-tcard t-${esc(t.id)}" href="${href('activities', t.id)}">
-      <span class="ac-tcard-title"><span class="ac-num">${esc(t.id)}</span><span>${esc(t.title)}</span></span>
+      <span class="lk-slot ac-tcard-art" data-art="${esc(t.id)}" aria-hidden="true"></span><span class="ac-tcard-title"><span class="ac-num">${esc(t.id)}</span><span>${esc(t.title)}</span></span>
       <span class="ac-tcard-sub">${esc(t.subtitle || '')}</span>
       <span class="ac-tcard-meta">${plural(t.subtopics.length, 'lesson')} · ${termsOf(t).length} key terms · ${(t.questions || []).length} exam questions</span>
       <span class="ac-tcard-go">Set an activity →</span></a>`).join('')}</div>

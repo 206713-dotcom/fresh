@@ -67,13 +67,15 @@
   }
   const CYC = ['#3f8f5f', '#e8875a', '#8a6ee6', '#c99a1e', '#4f86c6', '#c9657e'];
   function wrapText(t, max) { const w = String(t).split(/\s+/), out = []; let line = ''; for (const x of w) { if ((line + ' ' + x).trim().length > max && line) { out.push(line); line = x; } else line = (line + ' ' + x).trim(); } if (line) out.push(line); return out; }
+  // on a phone the ring is taller and narrower, so the words stay large enough to read
   function cycleSvg(items) {
-    const n = items.length, R = 128, cx = 260, cy = 175, W = 520, H = 350;
+    const n = items.length, small = innerWidth < 700, R = small ? (n > 4 ? 128 : 116) : 128, Ry = small ? 156 : R, W = small ? 400 : 520, H = small ? 440 : 350, cx = W / 2, cy = H / 2;
+    const z = small ? 16.5 : 14, lh = small ? 19.5 : 17, bw = small && n > 4 ? 130 : 150, max = small ? (n > 4 ? 14 : 16) : 18, gap = small ? 0.5 : 0.36;
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(items.map(plain).join(', then '))}, then back to the start"><defs><marker id="cyA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#6f877a"/></marker></defs>`;
-    s += `<g class="spin"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#dbe6c4" stroke-width="2" stroke-dasharray="3 7"/></g>`;
-    for (let i = 0; i < n; i++) { const a0 = -Math.PI / 2 + (i / n) * 2 * Math.PI + 0.36, a1 = -Math.PI / 2 + ((i + 1) / n) * 2 * Math.PI - 0.36; s += `<path d="M${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)} A${R} ${R} 0 0 1 ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)}" fill="none" stroke="#9bb39b" stroke-width="2" marker-end="url(#cyA)"/>`; }
-    items.forEach((t, i) => { const a = -Math.PI / 2 + (i / n) * 2 * Math.PI, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), lines = wrapText(plain(t), 18).slice(0, 4), bw = 150, bh = 22 + lines.length * 17, col = CYC[i % CYC.length];
-      s += `<g class="cyc-node"><rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="14" fill="#fff" stroke="${col}" stroke-width="2"/><circle cx="${x - bw / 2 + 2}" cy="${y - bh / 2 + 2}" r="11" fill="${col}"/><text x="${x - bw / 2 + 2}" y="${y - bh / 2 + 6.5}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">${i + 1}</text>${lines.map((l, k) => `<text x="${x}" y="${y - bh / 2 + 24 + k * 17}" text-anchor="middle" font-size="14" fill="#132c27">${esc(l)}</text>`).join('')}</g>`; });
+    s += small ? '' : `<g class="spin"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#dbe6c4" stroke-width="2" stroke-dasharray="3 7"/></g>`;
+    for (let i = 0; i < n; i++) { const a0 = -Math.PI / 2 + (i / n) * 2 * Math.PI + gap, a1 = -Math.PI / 2 + ((i + 1) / n) * 2 * Math.PI - gap; s += `<path d="M${cx + R * Math.cos(a0)} ${cy + Ry * Math.sin(a0)} A${R} ${Ry} 0 0 1 ${cx + R * Math.cos(a1)} ${cy + Ry * Math.sin(a1)}" fill="none" stroke="#9bb39b" stroke-width="2" marker-end="url(#cyA)"/>`; }
+    items.forEach((t, i) => { const a = -Math.PI / 2 + (i / n) * 2 * Math.PI, x = cx + R * Math.cos(a), y = cy + Ry * Math.sin(a), lines = wrapText(plain(t), max).slice(0, small ? 6 : 4), bh = 22 + lines.length * lh, col = CYC[i % CYC.length];
+      s += `<g class="cyc-node"><rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="14" fill="#fff" stroke="${col}" stroke-width="2"/><circle cx="${x - bw / 2 + 2}" cy="${y - bh / 2 + 2}" r="11" fill="${col}"/><text x="${x - bw / 2 + 2}" y="${y - bh / 2 + 6.5}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">${i + 1}</text>${lines.map((l, k) => `<text x="${x}" y="${y - bh / 2 + 24 + k * lh}" text-anchor="middle" font-size="${z}" fill="#132c27">${esc(l)}</text>`).join('')}</g>`; });
     return s + '</svg>';
   }
   // Labels on a spectrum are stacked in rows above the bar so they never overlap. Widths are estimated from the text
@@ -322,8 +324,9 @@
       ${nq ? `<section class="block"><h2>Check yourself</h2><p class="sub">Original questions in the exam style, marked here on your device.</p><div class="quiz">${quizHtml(rec)}</div></section>` : ''}
       <div class="done-row"><p>${isDone ? 'You have finished this lecture.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <nav class="lect-nav" aria-label="Lectures">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${prev.code} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${next.code} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${S.label}</small><b>Back to all topics</b></a>`}</nav>`;
+    if (window.SocLook) SocLook.sections($('.notes', view));
     const kept = drafts()[L.id] || {}; $$('.quiz textarea', view).forEach(t => { if (kept[t.id]) { t.value = kept[t.id]; countWords(t); } });
-    $$('[data-fig]', view).forEach(el => Widgets.mount(el.dataset.fig, el));
+    $$('.fig[data-fig]', view).forEach(el => Widgets.mount(el.dataset.fig, el));
     $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, el.dataset.film)));
     if (window.IntersectionObserver) {
       const links = $$('.rail.toc a'), io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { const n = e.target.dataset.secno; links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === n)); } }); }, { rootMargin: '-80px 0px -70% 0px' });
@@ -358,7 +361,7 @@
     const draw = () => {
       const q = ($('#stFilter') || {}).value ? $('#stFilter').value.trim().toLowerCase() : '';
       const list = STUDIES.filter(x => (!only || x.L.stage.id === only) && (!q || plain(x.s.slice(1).join(' ') + ' ' + x.L.title).toLowerCase().includes(q)));
-      $('#stGrid').innerHTML = list.length ? list.map(({ L, s }) => `<div class="study" style="${hue(L.stage)}">${avatar(s, L)}<div><h4>${inline(s[1])}<small>${inline(s[2])}</small></h4><p>${inline(s[3])}</p>${s[4] ? `<p class="ev">${inline(s[4])}</p>` : ''}<a class="from" href="#${L.id}">${L.stage.label} ${L.code} · ${esc(L.title)}</a></div></div>`).join('') : '<p class="def-wait">No study matches. Try one word, such as “Willis” or “labelling”.</p>';
+      $('#stGrid').innerHTML = list.length ? list.map(({ L, s }) => `<div class="study" style="${window.Rooms ? Rooms.style(Rooms.key(L.topic)) : hue(L.stage)}">${avatar(s, L)}<div><h4>${inline(s[1])}<small>${inline(s[2])}</small></h4><p>${inline(s[3])}</p>${s[4] ? `<p class="ev">${inline(s[4])}</p>` : ''}<a class="from" href="#${L.id}">${L.stage.label} ${L.code} · ${esc(L.title)}</a></div></div>`).join('') : '<p class="def-wait">No study matches. Try one word, such as “Willis” or “labelling”.</p>';
     };
     allData().then(() => { if (here('studies')) draw(); }).catch(() => { $('#stGrid').innerHTML = '<p class="def-wait">The studies did not load. Check your connection.</p>'; });
     $('#stFilter').addEventListener('input', draw);
@@ -633,23 +636,6 @@
   };
   document.addEventListener('click', e => { if (e.target.closest('.snd')) Snd.toggle(); });
 
-  /* ---------- behind every page: a faint, drifting social network ---------- */
-  function air() {
-    const c = $('#air'), g = c.getContext('2d'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, M = []; let W = 0, H = 0, last = 0;
-    const COLS = ['72,110,87', '232,135,90', '138,110,230'];
-    function size() { const d = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; c.width = Math.round(W * d); c.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); }
-    size(); for (let i = 0; i < 46; i++) M.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 12, vy: (Math.random() - .5) * 9, r: 2 + Math.random() * 2.5, c: COLS[i % 3] });
-    function draw(dt) {
-      g.clearRect(0, 0, W, H);
-      for (const m of M) { m.x += m.vx * dt; m.y += m.vy * dt; if (m.x < -20) m.x = W + 20; if (m.x > W + 20) m.x = -20; if (m.y < -20) m.y = H + 20; if (m.y > H + 20) m.y = -20; }
-      g.lineWidth = 1;
-      for (let i = 0; i < M.length; i++) for (let j = i + 1; j < M.length; j++) { const a = M[i], b = M[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 170) { g.strokeStyle = `rgba(32,62,50,${(1 - d / 170) * 0.13})`; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); } }
-      for (const m of M) { g.fillStyle = `rgba(${m.c},.32)`; g.beginPath(); g.arc(m.x, m.y, m.r, 0, 6.283); g.fill(); }
-    }
-    function frame(t) { requestAnimationFrame(frame); if (document.hidden || !startEl.hidden || t - last < 33) return; const dt = Math.min(.1, (t - last) / 1000); last = t; draw(dt); }
-    window.addEventListener('resize', () => { size(); draw(0); }); draw(0); if (!still) requestAnimationFrame(frame);
-  }
-
   window.SOC = { plain, inline, esc, store, done, ALL, BY, STAGE, stageData, blocks, crumbs, points, plural, here, ARROW, onLeave: f => cleanups.push(f), get IDX() { return IDX; } };
 
   /* ---------- boot ---------- */
@@ -659,7 +645,7 @@
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
     $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lecture')}</i></a>`).join('');
     $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
-    air(); window.addEventListener('hashchange', route); route();
+    window.addEventListener('hashchange', route); route();
     window.dispatchEvent(new Event('fresh-science-ready'));
     setTimeout(() => IDX.stages.reduce((p, S) => p.then(() => stageData(S)).catch(() => { }), Promise.resolve()), 1800);
   }

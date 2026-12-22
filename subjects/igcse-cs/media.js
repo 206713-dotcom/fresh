@@ -19,7 +19,7 @@ export function mountMedia(root) {
   cleanups.forEach(f => { try { f(); } catch { /* already gone */ } }); cleanups = [];
   const slots = [...root.querySelectorAll('[data-csfilm]')];
   if (!slots.length) return;
-  load('../chemistry/js/films.js?v=cs1').then(() => load('./films-cs.js?v=1')).then(() => {
+  load('../chemistry/js/films.js?v=cs2').then(() => load('./films-cs.js?v=1')).then(() => {
     slots.forEach(el => { if (el.isConnected && window.Films) cleanups.push(window.Films.mount(el, el.dataset.csfilm)); });
   }).catch(() => slots.forEach(el => el.remove()));
 }

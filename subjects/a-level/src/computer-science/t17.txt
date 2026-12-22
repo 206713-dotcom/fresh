@@ -1,0 +1,91 @@
+# 17 | A2 | Security
+
+== 17.1a | Encryption | Keys that lock, keys that unlock and why two are better than one. (Syllabus 17.1, first part)
+S: Encryption makes data meaningless without a key. Symmetric methods share one key. Asymmetric methods use a pair, which solves the problem of sending a key safely.
+<<<
+## The words
+!def Plain text | Data before it is encrypted.
+!def Cipher text | Data after encryption, which cannot be understood without the key.
+Security must answer four questions: **confidentiality** (can only the right person read it?), **authenticity** (who sent it?), **integrity** (was it changed?), **non-repudiation** (can the sender deny it?).
+
+## Symmetric encryption
+!def Symmetric encryption | The same key is used to encrypt and to decrypt.
+**For:** fast, good for large amounts of data. **Against:** the key must be shared secretly first, and every pair of users needs a different one.
+
+## Asymmetric encryption
+!def Asymmetric encryption | A pair of related keys is used: what one encrypts, only the other can decrypt.
+!def Public key | A key that is given to everyone.
+!def Private key | A key that is known only to its owner.
+| Aim | Encrypt with | Decrypt with |
+| **Private message** to Bo | Bo's **public** key | Bo's **private** key |
+| **Prove** that Ana sent it | Ana's **private** key | Ana's **public** key |
+For the first, only Bo can read it. For the second, anyone can read it, but only Ana could have made it.
+**For:** no secret key has to be sent. **Against:** much slower, so it is often used only to send a symmetric key.
+
+## Quantum cryptography
+!def Quantum cryptography | Using the properties of photons to share a key so that anyone listening is detected.
+**Purpose:** to exchange an encryption key safely. A photon cannot be measured without changing it, so an eavesdropper leaves traces.
+| Benefits | Drawbacks |
+| eavesdropping is detected | needs special equipment and a dedicated fibre |
+| does not depend on hard mathematics, so faster computers do not break it | limited distance, high cost, errors from interference |
+>>>
+W: For secrecy use the receiver's public key, not your own.
+W: Encrypting with a private key proves who sent it. It does not keep it secret.
+W: Quantum cryptography sends a key, not the whole message.
+M: Why asymmetric encryption is safer than symmetric :: the **decryption key is never sent**, as only the **public key** is shared
+M: Symmetric encryption :: the **same key** both **encrypts and decrypts**
+M: Benefit of quantum cryptography :: any **eavesdropping can be detected**, because it changes the photons
+C: Lee wants to send Mia a secret message. Which key encrypts it? | Lee's private key | Lee's public key | *Mia's public key | Mia's private key | Only Mia's private key can open it.
+C: Which is a drawback of asymmetric encryption? | the key must be sent secretly | *it is slow for large amounts of data | only one key exists | anyone can decrypt | It needs heavy calculation.
+C: A message is encrypted with Omar's private key. What does this show? | only Omar can read it | *it came from Omar | it is short | it has a virus | Only he has that key.
+C: Why is an eavesdropper noticed in quantum cryptography? | the line gets warm | *measuring photons changes them | the message is longer | the key is public | The receiver sees errors.
+Q: [6] A lawyer must email a confidential contract to a client whom they have never met. Explain how asymmetric encryption can be used, and why it is better than symmetric encryption here.
++ client has a pair of keys, public and private :: public & private
++ client sends the public key to the lawyer :: sends|gives|shares|publishes
++ lawyer encrypts with the client's public key :: encrypt & client's public|the client's public
++ client decrypts with their private key :: decrypt & private
++ private key is never sent, so no one else can read it :: never sent|not sent|only the client|no one else
++ symmetric would need a shared key to be sent secretly :: same key|shared key|symmetric would|with symmetric
+A: The client has a public key and a private key, and sends the public key to the lawyer. The lawyer uses the client's public key to encrypt the contract. Only the client's private key can decrypt it, and that is never sent, so no one else can read it. With symmetric encryption the same key would have to be sent secretly first, which is hard for two people who have never met.
+
+== 17.1b | Digital certificates, signatures and SSL/TLS | How your browser knows that the bank is the bank. (Syllabus 17.1, second part)
+S: A digital signature shows that a message is genuine and unchanged. A certificate proves whose public key you hold. SSL/TLS uses both to protect a connection.
+<<<
+## Digital signature
+!def Digital signature | A message digest encrypted with the sender's private key, sent with the message to prove who sent it and that it has not been changed.
+!def Hash function | A calculation that turns a message of any length into a short, fixed-length value (the digest) and cannot be reversed.
+!flow Signing | hash the message to make a digest | encrypt the digest with the sender's private key: this is the signature | send the message and the signature
+!flow Checking | decrypt the signature with the sender's public key | hash the received message again | compare the two digests | the same: genuine and unchanged
+If one letter of the message is changed, the digests differ.
+
+## Digital certificate
+!def Digital certificate | An electronic document from a trusted certificate authority that links a public key to its owner.
+**Getting one:** the owner makes a pair of keys and sends the **public** key, with proof of identity, to a **certificate authority (CA)**. The CA checks the identity and issues a certificate signed with **the CA's private key**.
+**It holds:** serial number, the owner's name, the owner's public key, the name of the CA, the dates it is valid, the CA's signature.
+**Why needed?** without it, a criminal could offer their own public key and claim to be your bank.
+
+## SSL/TLS
+!def SSL/TLS | Protocols that give a secure, encrypted connection between a client and a server.
+**TLS** is the newer version of **SSL**.
+!flow The handshake | browser asks the server for a secure session | server sends its digital certificate with its public key | browser checks the certificate with the CA's public key | browser and server agree on methods and make a session key | the session goes on with faster symmetric encryption
+It gives **encryption** (nobody can read it), **authentication** (the server is who it says) and **integrity** (changes are found).
+**Used for:** online shopping and banking, email, logging in, file transfer, messages. The browser shows **https** and a padlock.
+>>>
+W: The digest, not usually the whole message, is encrypted with the private key.
+W: The certificate holds the owner's public key. The private key is never put in it.
+W: A padlock shows that the connection is secure. It does not prove that the shop is honest.
+M: Purpose of a digital certificate :: to **prove the identity** of the owner of a **public key**
+M: How a change to a message is found :: the **new digest does not match** the one in the signature
+M: Purpose of TLS :: to provide **secure, encrypted communication** between **client and server**
+C: Whose private key signs a digital certificate? | the owner's | *the certificate authority's | the browser's | the hacker's | The CA vouches for it.
+C: What is a session key used for after the handshake? | hashing | *symmetric encryption of the data | making a certificate | naming the server | Symmetric is faster.
+C: Which is not in a digital certificate? | the owner's name | the owner's public key | *the owner's private key | the expiry date | It must stay secret.
+C: The two digests are different. What can be concluded? | the sender is genuine | the key is public | *the message was changed or is not from that sender | nothing | The check has failed.
+Q: [6] Explain how a digital signature is made and how the receiver uses it to check a message.
++ message is hashed to give a digest :: hash|digest
++ digest encrypted with the sender's private key :: private
++ sent with the message :: sent with|sends|attached
++ receiver decrypts it with the sender's public key :: public
++ receiver hashes the message again :: again|also hash|own digest
++ compares: if the same, genuine and unchanged :: compare|same|match
+A: The sender hashes the message to make a digest and encrypts it with their private key. This signature is sent with the message. The receiver decrypts the signature with the sender's public key to get the digest, then hashes the received message again. If the two digests are the same, the message came from that sender and has not been changed.

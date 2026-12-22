@@ -35,7 +35,7 @@ function inSets(rows) {
 }
 
 export function mountQuiz({ state, main, extra, topicTitles, topicGroups, courseTopics, studyTopics, tools, record, save, recallKey }) {
-  const { element, link, action, toolLinks } = tools;
+  const { element, link, action, toolLinks, exhibit, framed, hang } = tools;
   const view = document.getElementById('history-quiz');
   const title = document.getElementById('history-quiz-title').querySelector('span');
   const pageTitle = title.textContent;
@@ -87,7 +87,11 @@ export function mountQuiz({ state, main, extra, topicTitles, topicGroups, course
     return shuffle(picks);
   }
 
-  function head(text, trail) {
+  // the topic's room: its picture on the wall, and the wall's colour
+  const wallOf = (topic) => topicGroups.find(([, , topics]) => topics.some(([id]) => id === topic))?.[0] || '';
+
+  function head(text, trail, topic) {
+    hang(view.querySelector('.hall'), topic || 'quiz', topic ? wallOf(topic) : '');
     title.textContent = text;
     lede.hidden = Boolean(trail);
     crumbs.hidden = !trail;
@@ -100,7 +104,9 @@ export function mountQuiz({ state, main, extra, topicTitles, topicGroups, course
     const row = link('', '#history-quiz/' + id, 'history-quiz-topic');
     const go = element('span', '→', 'history-quiz-go');
     go.setAttribute('aria-hidden', 'true');
-    row.append(element('strong', name), element('small', attempted ? attempted + ' answered · ' + Math.round(100 * correct / attempted) + '% right' : 'Not tried yet'), go);
+    const picture = element('span', '', 'history-quiz-picture');
+    picture.innerHTML = exhibit(id);
+    row.append(picture, element('strong', name), element('small', attempted ? attempted + ' answered · ' + Math.round(100 * correct / attempted) + '% right' : 'Not tried yet'), go);
     const item = element('li');
     item.append(row);
     return item;
@@ -142,7 +148,7 @@ export function mountQuiz({ state, main, extra, topicTitles, topicGroups, course
     const { sets, short } = setsFor(topic, section);
     const at = Math.min(savedSets[place] ?? 0, sets.length - 1);
     const name = section === 'all' ? topicTitles[topic] : studyTopics[topic][section].title;
-    head(name, section === 'all' ? topicTitles[topic] : topicTitles[topic] + ', lesson ' + (Number(section) + 1));
+    head(name, section === 'all' ? topicTitles[topic] : topicTitles[topic] + ', lesson ' + (Number(section) + 1), topic);
     const kept = state.quizRun;
     const resume = kept?.topic === topic && kept.section === section && kept.set === at ? kept.chosen : [];
     const bar = element('details', '', 'history-quiz-change');
@@ -270,7 +276,15 @@ export function mountQuiz({ state, main, extra, topicTitles, topicGroups, course
       const heading = element('h3', right + ' of ' + rows.length + ' right');
       heading.tabIndex = -1;
       const share = right / rows.length;
-      card.append(heading, element('p', !missed.length ? 'Every one right. Go on to the next set, or to a topic you know less well.'
+      const band = element('div', '', 'hall history-quiz-score');
+      band.dataset.wall = topic ? wallOf(topic) : '';
+      const marks = element('ol', '', 'history-quiz-marks');   // one mark for each question, in order
+      marks.setAttribute('aria-hidden', 'true');
+      rows.forEach((row, i) => marks.append(element('li', chosen[i] === row[3] ? '✓' : '✗', chosen[i] === row[3] ? 'is-right' : 'is-wrong')));
+      const words = element('div', '', 'hall-words');
+      words.append(heading, marks);
+      band.append(words, framed(topic || missed[0]?.[0] || 'quiz', 'hall-picture'));
+      card.append(band, element('p', !missed.length ? 'Every one right. Go on to the next set, or to a topic you know less well.'
         : share >= .7 ? 'A good score. Look at what you missed, then go on.'
           : 'Read the lessons below again, then try the ones you missed.'));
       if (missed.length) {

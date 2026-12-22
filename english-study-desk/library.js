@@ -59,7 +59,7 @@ function textsView(id) {
       panel("Practice questions",list(topic.questions.slice(0,topic.taskCount).map((q,index)=>link("#timed/"+id+"/"+index,q.prompt))));
   }
   return examYearPicker()+'<div class="cards text-library">'+Object.entries(textLibrary).map(([key,book])=>
-    '<a class="card" href="#texts/'+key+'"><span class="tile blue">'+icon("book")+'</span><h3>'+timedTopics[key].title+'</h3><p>'+book.author+' · '+book.type+'<br>'+setTextGuides[key].entries.length+(book.type === "Prose" ? ' chapters' : ' scenes')+' · illustrated video guide</p>'+textEligibility(book)+'</a>'
+    '<a class="card lk-text" href="#texts/'+key+'"><span class="lk-text-art" aria-hidden="true">'+LitArt.scene({hullabaloo:"novel",midsummer:"play"}[key])+'</span><h3>'+timedTopics[key].title+'</h3><p>'+book.author+' · '+book.type+'<br>'+setTextGuides[key].entries.length+(book.type === "Prose" ? ' chapters' : ' scenes')+' · illustrated video guide</p>'+textEligibility(book)+'</a>'
   ).join("")+'</div>';
 }
 

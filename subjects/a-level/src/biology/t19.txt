@@ -1,0 +1,177 @@
+# 19 | A2 | Genetic technology
+
+== 19.1 | Principles of genetic technology | Cutting, joining, copying, editing and reading DNA.
+S: Genetic engineers use enzymes from nature as tools: they cut out a gene, join it to a vector, put it in a new cell and check it works. PCR copies DNA, electrophoresis sorts it and microarrays show which genes are active.
+<<<
+## Recombinant DNA and genetic engineering
+!def Recombinant DNA | DNA made by joining together DNA from two or more different sources.
+!def Genetic engineering | The deliberate manipulation of genetic material to change a particular feature of an organism, often by transferring a gene so that it is expressed in another organism.
+### Three ways to get the gene
+1. **Cut it out** of the DNA of a donor organism with restriction endonucleases.
+2. **Make it from mRNA** of a cell that makes a lot of the protein, using reverse transcriptase. The result has no introns, so bacteria can use it.
+3. **Synthesise it chemically** from nucleotides, using the known sequence.
+
+## The tools
+| Tool | What it does |
+| **Restriction endonuclease** | cuts DNA at a specific short sequence; often leaves **sticky ends**, short single strands that can pair |
+| **DNA ligase** | joins sugar–phosphate backbones |
+| **Plasmid** | a small circle of DNA from a bacterium, used as a **vector** to carry a gene into a cell |
+| **Reverse transcriptase** | makes single-stranded cDNA from mRNA |
+| **DNA polymerase** | makes cDNA double-stranded; copies DNA in PCR |
+!flow Putting a gene into bacteria | Cut the gene and a plasmid with the same restriction enzyme | Their sticky ends are complementary and pair | DNA ligase seals the joins: a recombinant plasmid | Bacteria take up the plasmid (transformation) | Find the transformed bacteria and grow them
+A **promoter** may have to be transferred with the gene. Without it, RNA polymerase cannot bind and the gene is not expressed.
+**Marker genes** show which cells took up the gene. A gene for **green fluorescent protein (GFP)** is easy: transformed cells glow under ultraviolet light. Such markers are safer than antibiotic resistance genes, which could spread to pathogens.
+
+## Gene editing
+!def Gene editing | A form of genetic engineering in which DNA is inserted, deleted or replaced at a specific site in the genome.
+In the **CRISPR/Cas9** system, a guide RNA leads an enzyme to one matching sequence, and the enzyme cuts both strands there.
+
+## The polymerase chain reaction (PCR)
+PCR clones a chosen length of DNA, making millions of copies in a few hours. The mixture has the DNA, primers, nucleotides and *Taq* polymerase.
+| Step | Temperature | What happens |
+| **Denaturation** | about 95 °C | hydrogen bonds break and strands separate |
+| **Annealing** | about 55 to 60 °C | primers bind to the start of the target on each strand |
+| **Extension** | about 72 °C | *Taq* polymerase adds nucleotides |
+Each cycle **doubles** the DNA: *n* cycles give 2^{n} copies of one molecule. *Taq* polymerase comes from a hot-spring bacterium, so it is **not denatured** at 95 °C and need not be added again in each cycle.
+
+## Gel electrophoresis
+!fig gel | Short fragments travel furthest.
+DNA is cut and loaded into wells at the **negative** end of an agarose gel. Phosphate groups give DNA a **negative charge**, so it moves to the **positive** electrode. **Shorter** fragments move through the gel faster. The bands are seen with a fluorescent dye or a probe, and compared with fragments of known length.
+
+## Microarrays and databases
+A **microarray** is a slide with thousands of spots, each holding a different single-stranded DNA **probe**.
+- To compare genomes: label DNA from two species with different fluorescent dyes and see where each binds.
+- To study gene expression: take mRNA from a cell, make labelled cDNA, and add it. A bright spot shows an active gene; brightness shows how active.
+**Bioinformatics** uses computers and large databases of nucleotide sequences, genes, genomes, amino acid sequences and protein structures. Scientists all over the world can search for matching sequences, find the likely function of a gene, compare species, or design a drug to fit a protein.
+>>>
+W: Use the same restriction enzyme for the gene and the plasmid, so that their sticky ends match.
+W: DNA ligase joins backbones with phosphodiester bonds. Hydrogen bonds form between sticky ends without an enzyme.
+W: DNA moves towards the positive electrode because it is negative.
+M: Why use the same restriction endonuclease :: gives **complementary sticky ends**
+M: Why Taq polymerase is used in PCR :: **heat-stable**, so it is **not denatured** at **95 °C**, and works in every cycle
+M: Why a promoter is needed :: **RNA polymerase binds** to it, so the gene can be **transcribed**
+C: How many copies does one DNA molecule give after 10 cycles of PCR? | 20 | 100 | *1024 | 10 000 | 2¹⁰ = 1024.
+C: What does reverse transcriptase make? | mRNA from DNA | *DNA from mRNA | protein from mRNA | DNA from protein | The product is called cDNA.
+C: At which PCR step do primers bind? | denaturation | *annealing | extension | ligation | The mixture is cooled to let them pair.
+C: In gel electrophoresis, which fragment travels furthest? | the longest | *the shortest | the most negative end | the one with most GC | Small fragments pass through the gel more easily.
+C: Why is a gene for GFP added with a useful gene? | to make the protein work | *to show which cells have taken up the DNA | to cut the plasmid | to kill other cells | Cells that glow contain the new genes.
+Q: [5] Describe how a gene can be inserted into a plasmid and then into bacteria.
++ cut both with the same restriction endonuclease :: restriction
++ to give complementary sticky ends :: sticky
++ DNA ligase joins them :: ligase
++ making recombinant DNA :: recombinant
++ mix with bacteria, which take it up, helped by calcium ions or heat shock :: take up|taken up|transform|heat shock|calcium
++ identify them with a marker gene :: marker|fluoresc
+A: Cut the gene and the plasmid with the same restriction endonuclease, so that they have complementary sticky ends. Mix them, and use DNA ligase to join the backbones, which makes a recombinant plasmid. Bacteria then take up the plasmid when treated with calcium ions and heat shock. A marker gene shows which bacteria have it.
+Q: [4] Describe how the polymerase chain reaction copies DNA.
++ heat to about 95 °C to separate the strands :: 95|separate
++ cool so that primers bind :: primer
++ heat to about 72 °C :: 72
++ Taq polymerase adds nucleotides :: taq|nucleotides
++ repeat the cycle, doubling each time :: repeat|doubl
+A: The mixture is heated to 95 °C to separate the strands. It is cooled to about 55 °C so that primers bind to them. It is heated to 72 °C, and Taq polymerase adds nucleotides to make new strands. The cycle is repeated many times, and the amount of DNA doubles each time.
+
+== 19.2 | Genetic technology applied to medicine | Human proteins from cells, genetic screening and gene therapy.
+S: Genes can now be used to make safe human proteins, to find out who carries a disease allele and, in a few cases, to treat the disease itself. Each raises questions about fairness and choice.
+<<<
+## Recombinant human proteins
+| Protein | Used to treat | Made in |
+| **Insulin** | diabetes | bacteria or yeast |
+| **Factor VIII** | haemophilia | animal cells in culture |
+| **Adenosine deaminase (ADA)** | severe combined immunodeficiency (SCID) | bacteria or insect cells |
+Compared with proteins taken from animals or donated blood, they are:
+- identical to the human protein, so there is less risk of an immune response or side effects
+- free of the risk of infection, such as HIV in donated blood
+- made in large amounts, all year, at lower cost
+- acceptable to people who object to animal products
+
+## Genetic screening
+!def Genetic screening | Testing the DNA of a person or embryo to find out whether particular alleles are present.
+| Condition | What a test can show |
+| **Breast cancer** (*BRCA1* and *BRCA2*) | a higher risk; the person can have frequent checks or choose surgery |
+| **Huntington's disease** | whether the dominant allele is present, before symptoms begin; there is no cure |
+| **Cystic fibrosis** | whether a person is a carrier, or a fetus is affected |
+Screening can be done on adults, newborn babies, a fetus, or embryos made by IVF.
+
+## Gene therapy
+!def Gene therapy | Treating a genetic disorder by putting a normal allele into the cells of a person whose own alleles are faulty, or by editing the faulty allele.
+A **vector**, often a harmless virus such as an adeno-associated virus or a lentivirus, carries the allele into cells.
+| Disease | Treatment |
+| **SCID** (lack of ADA) | stem cells are taken from bone marrow, given a normal allele with a viral vector, and put back |
+| **Inherited eye diseases**, such as Leber congenital amaurosis | a virus carrying the normal allele is injected into the retina |
+The eye suits gene therapy: it is small, easy to reach and its immune response is weak.
+**Difficulties**: getting the allele into enough cells; short-lived cells need repeated treatment; the vector may cause an immune response; an allele inserted in the wrong place may cause cancer. The aim is easiest with **recessive** conditions, where one normal allele is enough.
+
+## Social and ethical questions
+| | In favour | Against or of concern |
+| Screening | early treatment; informed choices about having children | anxiety, above all if there is no cure; pressure to end pregnancies; insurers or employers may discriminate; false results |
+| Gene therapy | may cure serious disease; fewer lifelong treatments | very expensive, so unfair access; long-term effects unknown; changing embryos affects people who cannot consent |
+!exam "Discuss" needs both sides, linked to the case in the question, and a reasoned conclusion.
+>>>
+W: Having a BRCA mutation raises the risk of cancer. It does not mean the person will have it.
+W: Gene therapy of body cells is not passed on to children. Only a change in gametes or embryos would be.
+W: Screening finds alleles; gene therapy tries to correct their effects.
+M: Advantage of recombinant factor VIII :: **no risk of infection** from donated **blood**; large, **reliable supply**
+M: Why dominant conditions are hard to treat :: the **faulty allele is still expressed**, even with a normal one added
+C: What is SCID caused by lack of? | insulin | factor VIII | *adenosine deaminase | tyrosinase | Without ADA, lymphocytes do not develop.
+C: Which genes are linked with a higher risk of breast cancer? | HTT and HBB | *BRCA1 and BRCA2 | TYR and F8 | lacZ and lacY | Faulty versions fail to repair DNA.
+C: Why are viruses used in gene therapy? | they cure disease | *they naturally deliver nucleic acid into cells | they make ATP | they are cells | Their disease-causing genes are removed first.
+C: Why is a test for Huntington's disease a hard choice? | it is inaccurate | *there is no cure and symptoms come later in life | it is only for children | the allele is recessive | A person may prefer not to know.
+Q: [3] Explain the advantages of treating diabetes with insulin made by bacteria rather than insulin from pigs.
++ identical to human insulin, so fewer immune reactions or works faster :: identical|immune|allerg|side effect
++ no ethical or religious objections :: religio|ethical|vegetarian|animal rights
++ made in large amounts, reliable supply, cheaper :: large amount|large quantit|supply|cheap
++ no risk of infection from animals :: infection|disease from
+A: It is identical to human insulin, so it is less likely to cause an immune response. It can be made in large amounts to give a reliable supply. There are also no religious or ethical objections to using it.
+Q: [4] Discuss whether embryos should be screened for genetic diseases.
++ parents can avoid having a child with a serious disease :: avoid|prevent|serious disease
++ time to prepare or treat early :: prepare|early
++ embryos may be destroyed, which some believe is wrong :: destroy|discard|terminat
++ risk of choosing features, designer babies :: designer|choose features|choosing features
++ cost or unequal access :: cost|expensive|afford
++ false results or anxiety :: false|anxiety|stress
+A: Screening lets parents avoid passing on a serious disease and gives them time to prepare. However, embryos that carry the allele may be destroyed, which some people believe is wrong. It could also lead to choosing features that are not medical, and it is expensive, so only some people can use it. It is easier to justify for severe diseases than for minor ones.
+
+== 19.3 | Genetically modified organisms in agriculture | Salmon, soybean and cotton, and the arguments about them.
+S: Genetic engineering can raise food production by speeding up growth, controlling weeds or killing pests. You need three examples and a balanced view of the risks.
+<<<
+## Three examples to know
+| Organism | New gene | Effect |
+| **GM salmon** | a growth hormone gene from Chinook salmon with a promoter from another fish, the ocean pout | growth hormone is made all year, so the fish reach market size in about half the time |
+| **Herbicide-resistant soybean** | a bacterial gene for an enzyme not affected by glyphosate | the field can be sprayed: weeds die and the crop lives, so there is less competition |
+| **Insect-resistant cotton** | a gene for **Bt toxin** from *Bacillus thuringiensis* | insects that eat the plant die, so less insecticide is sprayed |
+GM salmon are female and sterile and kept in tanks on land, so they cannot breed with wild fish if they escape.
+Unlike selective breeding, genetic engineering can move a **single gene**, from **any species**, in **one generation**.
+
+## Benefits
+- higher yields from the same land, for a growing population
+- less insecticide, so less harm to other insects and to farm workers
+- crops that resist drought or give better nutrition, such as rice with a source of vitamin A
+
+## Concerns
+| Concern | Explanation |
+| Spread of genes | pollen may carry herbicide resistance to wild relatives, giving "superweeds" |
+| Resistance | insects can become resistant to Bt toxin; farmers plant **refuges** of normal cotton to slow this |
+| Harm to other species | the toxin might affect insects that are not pests |
+| Biodiversity | large areas of one crop; more herbicide used |
+| Cost and control | seed is expensive, and companies own it, so small farmers may lose out |
+| Food safety | some fear new allergies, though approved foods are tested |
+!think A country with frequent food shortages is offered GM maize seed. Which evidence would you want before you decided?
+>>>
+W: Bt cotton makes the toxin itself. The farmer does not spray it on.
+W: Herbicides kill weeds; insecticides kill insects. The two crops are different examples.
+W: Pests do not become resistant because of the plant's gene moving into them. Resistant insects are selected.
+M: Herbicide-resistant soybean :: herbicide kills **weeds** but not the **crop**, so there is **less competition** for light, water and ions, and a **higher yield**
+M: Why refuges are planted :: non-resistant insects **survive and breed** with resistant ones, which **slows** the rise of the **resistance allele**
+C: Where does the Bt gene come from? | a virus | cotton | *a bacterium | an insect | Bacillus thuringiensis makes the toxin.
+C: Why do GM salmon grow faster? | they eat more plants | *they make growth hormone all year | they are larger at birth | they are male | The added promoter keeps the gene active.
+C: What is a risk of herbicide-resistant crops? | insects become resistant to herbicide | *resistance genes spread to wild relatives | the crop needs more light | yields fall to zero | Pollen may carry the gene.
+C: How does genetic engineering differ from selective breeding? | it takes many generations | *it can transfer a gene between unrelated species | it needs fertile offspring | it uses no DNA | Breeding only mixes alleles of species that can cross.
+Q: [5] Discuss the benefits and risks of growing cotton that makes Bt toxin.
++ pests are killed, so yield is higher :: yield
++ less insecticide is sprayed :: less insecticide|less spray|fewer insecticide|reduces insecticide
++ less harm to other insects or workers :: other insects|workers|bees|non target
++ insects may become resistant :: resistan
++ seed costs more :: expensive|cost
++ gene may spread to wild relatives by pollen :: pollen|wild
+A: The plants kill the insects that eat them, so the yield is higher and less insecticide is needed. This is better for farm workers and for insects that are not pests. However, insects may become resistant to the toxin by natural selection. The seed is expensive for small farmers, and pollen could carry the gene to wild relatives.

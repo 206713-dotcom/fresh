@@ -50,10 +50,10 @@ function draw(box) {
 
 function menu() {
   const hist = load().slice(-6).reverse();
-  const paper = p => T.filter(t => t.paper === p).map(t => `<label class="ts-topic"><input type="checkbox" data-topic="${esc(t.id)}" ${setup.topics.has(t.id) ? 'checked' : ''}><span><strong>${esc(t.id)}</strong> ${esc(t.title)}</span><small>${t.questions.length}</small></label>`).join('');
+  const paper = p => T.filter(t => t.paper === p).map(t => `<label class="ts-topic t-${esc(t.id)}"><input type="checkbox" data-topic="${esc(t.id)}" ${setup.topics.has(t.id) ? 'checked' : ''}><span><strong>${esc(t.id)}</strong> ${esc(t.title)}</span><small>${t.questions.length}</small></label>`).join('');
   const total = T.filter(t => setup.topics.has(t.id)).reduce((n, t) => n + t.questions.length, 0);
   return `<header class="topic-head"><p class="crumbs"><a href="#/">Computer Science</a><span>Tests</span></p>
-    <div class="topic-title"><span class="topic-emoji big" aria-hidden="true">⏱</span><div><h1>Tests</h1><p>Find your level, or build a timed test from the topics you have learned. No hints until the end; then every answer is explained.</p></div></div></header>
+    <div class="topic-title"><div><h1>Tests</h1><p>Find your level, or build a timed test from the topics you have learned. No hints until the end; then every answer is explained.</p></div></div></header>
   <div class="ts-grid">
     <section class="card ts-card ts-level">
       <p class="eyebrow">About 10 minutes</p><h2>Level test</h2>
@@ -77,8 +77,8 @@ function menu() {
 
 function question() {
   const it = st.items[st.at], q = it.q, topic = T.find(t => t.id === it.t), pick = st.answers[st.at];
-  return `<section class="card quiz ts-live">
-    <div class="quiz-top"><span class="chip">Topic ${esc(topic.id)} · ${esc(topic.title)}</span><span>Question ${st.at + 1} of ${st.items.length}</span>${st.mins ? '<span class="ts-clock" id="ts-clock" aria-live="off"></span>' : ''}</div>
+  return `<section class="card quiz ts-live tab-body t-${esc(topic.id)}">
+    <div class="quiz-top"><span class="lk-slot lk-mini" data-art="${esc(topic.id)}"></span><span class="chip">Topic ${esc(topic.id)} · ${esc(topic.title)}</span><span>Question ${st.at + 1} of ${st.items.length}</span>${st.mins ? '<span class="ts-clock" id="ts-clock" aria-live="off"></span>' : ''}</div>
     <div class="dots" aria-hidden="true">${st.items.map((_, k) => `<i class="${st.answers[k] != null ? 'past' : ''} ${k === st.at ? 'now' : ''}"></i>`).join('')}</div>
     <h2>${inline(q.q).replace(/\n/g, '<br>')}</h2>${q.code ? `<figure class="code"><figcaption>code</figcaption><pre><code>${esc(q.code)}</code></pre></figure>` : ''}
     <div class="options" role="radiogroup">${q.options.map((o, k) => `<button type="button" role="radio" aria-checked="${pick === k}" class="option ${pick === k ? 'picked' : ''}" data-ans="${k}"><span class="letter">${'ABCD'[k]}</span><span>${inline(o)}</span></button>`).join('')}</div>
@@ -103,7 +103,7 @@ function results() {
     <div class="ts-score"><div class="ring" style="--p:${pct}"><div><strong>${pct}%</strong><small>${score}/${st.items.length}</small></div></div>
       <div><h2>${pct >= 80 ? 'Strong result.' : pct >= 55 ? 'Good base. A few gaps to close.' : 'Plenty to work on, and now you know where.'}</h2><p>${advice}</p></div></div>
     <h3>By topic</h3>
-    <ul class="ts-bytopic">${rows.map(r => `<li class="${r.p < .6 ? 'weak' : ''}"><a href="#/topic/${esc(r.t.id)}">${esc(r.t.id)}. ${esc(r.t.title)}</a><span class="meter"><span style="width:${Math.round(r.p * 100)}%"></span></span><strong>${r.right}/${r.of}</strong>${r.p < .6 ? '<em>review</em>' : ''}</li>`).join('')}</ul>
+    <ul class="ts-bytopic">${rows.map(r => `<li class="t-${esc(r.t.id)}${r.p < .6 ? ' weak' : ''}"><a href="#/topic/${esc(r.t.id)}">${esc(r.t.id)}. ${esc(r.t.title)}</a><span class="meter"><span style="width:${Math.round(r.p * 100)}%"></span></span><strong>${r.right}/${r.of}</strong>${r.p < .6 ? '<em>review</em>' : ''}</li>`).join('')}</ul>
     <div class="row"><button class="btn" type="button" data-again>Another test</button><button class="btn btn-quiet" type="button" data-menu>All tests</button></div>
   </section>
   <h2 class="ts-h">Every answer, explained</h2>

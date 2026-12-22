@@ -70,6 +70,7 @@
     ["geography", "Geography", "geography.html", "Complete a quick practice"],
     ["history", "History", "history.html", "Complete a quick practice"],
     ["sociology", "Sociology", "sociology.html", "Mark a lecture done"],
+    ["drama", "Drama", "drama/", "Finish a Drama lesson or answer its questions"],
     ["economics", "Economics", "economics.html#practice", "Answer a practice question"],
     ["business-studies", "Business Studies", "business.html?open=checklist", "Rate a checklist item", "Business"],
     ["sat", "SAT", "sat/", "Answer an SAT practice question", "Digital SAT"],
@@ -512,7 +513,7 @@
   if (!walletOnly && window.top === window && !document.getElementById("freshly-boot")) {
     const helper = document.createElement("script");
     helper.id = "freshly-boot";
-    helper.src = new URL("freshly/freshly.js?v=15", home).href;
+    helper.src = new URL("freshly/freshly.js?v=16", home).href;
     (document.head || document.documentElement).append(helper);
   }
 
@@ -548,6 +549,7 @@
     [/^\/subjects\/history\b/, "history"],
     [/^\/subjects\/sociology\b/, "sociology"],
     [/^\/subjects\/music\//, "music"],
+    [/^\/subjects\/drama\//, "drama"],
     [/^\/subjects\/(economics|economics-games)\b/, "economics"],
     [/^\/subjects\/business\b/, "business"],
     [/^\/subjects\/sat\//, "sat"],

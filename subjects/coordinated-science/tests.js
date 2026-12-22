@@ -1,5 +1,6 @@
 // Tests for IGCSE Coordinated Science: a short level test that says where to start, and timed tests built from chosen topics.
 // No hints or marks until the end, then every answer is explained. History is kept in this browser.
+import {art, band} from './look-art.js?v=1';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const inline = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 const KEY = 'fresh:coordsci:tests:v1';
@@ -50,20 +51,19 @@ function draw(box) {
 function menu() {
   const hist = load().slice(-6).reverse();
   const NAMES = {bio: 'Biology', chem: 'Chemistry', phys: 'Physics'};
-  const paper = p => T.filter(t => t.strand === p).map(t => `<label class="ts-topic"><input type="checkbox" data-topic="${esc(t.id)}" ${setup.topics.has(t.id) ? 'checked' : ''}><span><strong>${esc(t.id)}</strong> ${esc(t.title)}</span><small>${qs(t).length}</small></label>`).join('');
+  const paper = p => T.filter(t => t.strand === p).map(t => `<label class="ts-topic"><input type="checkbox" data-topic="${esc(t.id)}" ${setup.topics.has(t.id) ? 'checked' : ''}>${art(t.id)}<span><strong>${esc(t.id)}</strong> ${esc(t.title)}</span><small>${qs(t).length}</small></label>`).join('');
   const total = T.filter(t => setup.topics.has(t.id)).reduce((n, t) => n + qs(t).length, 0);
-  return `<header class="topic-head"><p class="crumbs"><a href="#/">Coordinated Science</a><span>Tests</span></p>
-    <div class="topic-title"><span class="topic-emoji big" aria-hidden="true">⏱</span><div><h1>Tests</h1><p>Find your level, or build a timed test from the topics you have learned. No hints until the end; then every answer is explained.</p></div></div></header>
+  return `${band({id: 'tests', crumbs: '<a href="#/">Coordinated Science</a><span>Tests</span>', h: 'Tests', p: 'Find your level, or build a timed test from the topics you have learned. No hints until the end; then every answer is explained.'})}
   <div class="ts-grid">
     <section class="card ts-card ts-level">
-      <p class="eyebrow">About 20 minutes</p><h2>Level test</h2>
+      <div class="ts-trio" aria-hidden="true">${art('B9')}${art('C6')}${art('P6')}</div><h2>Level test</h2><p class="ts-time">About 20 minutes</p>
       <p>${T.length} questions, one from every topic across biology, chemistry and physics. At the end you see which topics are secure and where to start.</p>
       <button class="btn btn-sun" type="button" data-start="level">Start the level test →</button>
     </section>
     <section class="card ts-card">
-      <p class="eyebrow">Build your own</p><h2>Timed test</h2>
+      <h2>Build a timed test</h2>
       <div class="ts-quick"><button type="button" class="chip-btn" data-all="bio">Biology</button><button type="button" class="chip-btn" data-all="chem">Chemistry</button><button type="button" class="chip-btn" data-all="phys">Physics</button><button type="button" class="chip-btn" data-all="all">Everything</button></div>
-      <div class="ts-topics">${Object.entries(NAMES).map(([k, v]) => `<p class="side-head">${v}</p>${paper(k)}`).join('')}</div>
+      <div class="ts-topics">${Object.entries(NAMES).map(([k, v]) => `<p class="side-head s-${k}">${v}</p><div class="ts-set s-${k}">${paper(k)}</div>`).join('')}</div>
       <div class="tool-inputs">
         <label>Questions<select data-set="n">${[10, 20, 30, 40].map(n => `<option ${n === setup.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         <label>Time<select data-set="mins">${[[0, 'No limit'], [10, '10 min'], [25, '25 min'], [40, '40 min'], [60, '60 min']].map(([v, l]) => `<option value="${v}" ${v === setup.mins ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
@@ -77,8 +77,8 @@ function menu() {
 
 function question() {
   const it = st.items[st.at], q = it.q, topic = T.find(t => t.id === it.t), pick = st.answers[st.at];
-  return `<section class="card quiz ts-live">
-    <div class="quiz-top"><span class="chip s-${topic.strand}">${esc(topic.id)} · ${esc(topic.title)}</span><span>Question ${st.at + 1} of ${st.items.length}</span>${st.mins ? '<span class="ts-clock" id="ts-clock" aria-live="off"></span>' : ''}</div>
+  return `<section class="card quiz ts-live s-${topic.strand}">
+    <div class="quiz-top">${art(topic.id)}<span class="chip s-${topic.strand}">${esc(topic.id)} · ${esc(topic.title)}</span><span>Question ${st.at + 1} of ${st.items.length}</span>${st.mins ? '<span class="ts-clock" id="ts-clock" aria-live="off"></span>' : ''}</div>
     <div class="dots" aria-hidden="true">${st.items.map((_, k) => `<i class="${st.answers[k] != null ? 'past' : ''} ${k === st.at ? 'now' : ''}"></i>`).join('')}</div>
     <h2>${inline(q.q).replace(/\n/g, '<br>')}</h2>${q.code ? `<figure class="code"><figcaption>data</figcaption><pre><code>${esc(q.code)}</code></pre></figure>` : ''}
     <div class="options" role="radiogroup">${q.options.map((o, k) => `<button type="button" role="radio" aria-checked="${pick === k}" class="option ${pick === k ? 'picked' : ''}" data-ans="${k}"><span class="letter">${'ABCD'[k]}</span><span>${inline(o)}</span></button>`).join('')}</div>
@@ -99,11 +99,10 @@ function results() {
     ? (weak.length ? `Start with <a href="#/topic/${esc(weak[0].t.id)}">${esc(weak[0].t.id)}: ${esc(weak[0].t.title)}</a>, then work through the other topics marked to review.` : 'You answered something right in every topic. Move on to timed tests and the written questions.')
     : (weak.length ? `Review ${weak.map(r => `<a href="#/topic/${esc(r.t.id)}/learn">${esc(r.t.title)}</a>`).join(', ')} and then test them again.` : 'No weak topics in this test. Try the written questions for exam-style answers.');
   return `<section class="card ts-result">
-    <p class="eyebrow">${st.kind === 'level' ? 'Level test' : 'Timed test'} · marked</p>
     <div class="ts-score"><div class="ring" style="--p:${pct}"><div><strong>${pct}%</strong><small>${score}/${st.items.length}</small></div></div>
-      <div><h2>${pct >= 80 ? 'Strong result.' : pct >= 55 ? 'Good base. A few gaps to close.' : 'Plenty to work on, and now you know where.'}</h2><p>${advice}</p></div></div>
+      <div><p class="lk-kick">${st.kind === 'level' ? 'Level test' : 'Timed test'}, marked</p><h2>${pct >= 80 ? 'Strong result.' : pct >= 55 ? 'Good base. A few gaps to close.' : 'Plenty to work on, and now you know where.'}</h2><p>${advice}</p></div></div>
     <h3>By topic</h3>
-    <ul class="ts-bytopic">${rows.map(r => `<li class="${r.p < .6 ? 'weak' : ''}"><a href="#/topic/${esc(r.t.id)}">${esc(r.t.id)}. ${esc(r.t.title)}</a><span class="meter"><span style="width:${Math.round(r.p * 100)}%"></span></span><strong>${r.right}/${r.of}</strong>${r.p < .6 ? '<em>review</em>' : ''}</li>`).join('')}</ul>
+    <ul class="ts-bytopic">${rows.map(r => `<li class="s-${r.t.strand}${r.p < .6 ? ' weak' : ''}">${art(r.t.id)}<a href="#/topic/${esc(r.t.id)}">${esc(r.t.id)}. ${esc(r.t.title)}</a><span class="meter"><span style="width:${Math.round(r.p * 100)}%"></span></span><strong>${r.right}/${r.of}</strong>${r.p < .6 ? '<em>review</em>' : ''}</li>`).join('')}</ul>
     <div class="row"><button class="btn" type="button" data-again>Another test</button><button class="btn btn-quiet" type="button" data-menu>All tests</button></div>
   </section>
   <h2 class="ts-h">Every answer, explained</h2>

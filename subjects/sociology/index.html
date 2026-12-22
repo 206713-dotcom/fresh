@@ -8,12 +8,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https://junyi-chai.github.io https://gisfresh.goatcounter.com; media-src 'self' blob: https://junyi-chai.github.io; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <!-- fresh-preload: the security policy above stops the browser fetching ahead, so the scripts are listed here and load together. Made by scripts/preload-links.mjs: run it again after changing a script tag or an import. -->
 <link rel="preload" as="script" href="../science-loading.js?v=1">
+<link rel="preload" as="script" href="js/rooms.js?v=1">
+<link rel="preload" as="script" href="js/look.js?v=2">
 <link rel="preload" as="script" href="js/parse.js?v=soc-14">
-<link rel="preload" as="script" href="js/society.js?v=soc-14">
-<link rel="preload" as="script" href="js/widgets.js?v=soc-14">
+<link rel="preload" as="script" href="js/society.js?v=soc-15">
+<link rel="preload" as="script" href="js/widgets.js?v=soc-15">
 <link rel="preload" as="script" href="js/widgets2.js?v=soc-14">
-<link rel="preload" as="script" href="js/films.js?v=soc-16">
-<link rel="preload" as="script" href="js/app.js?v=soc-18">
+<link rel="preload" as="script" href="js/films.js?v=soc-17j">
+<link rel="preload" as="script" href="js/app.js?v=soc-19j">
 <!-- /fresh-preload -->
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,6 +28,8 @@
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
 <link rel="stylesheet" href="devices.css?v=devices1">
 <link rel="stylesheet" href="theme.css?v=theme2">
+<link rel="stylesheet" href="look.css?v=5">
+<script src="../../figs/place.js?v=2" data-subject="sociology" defer></script>
 </head>
 <body>
 
@@ -46,8 +50,6 @@
 </div>
 <noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use Sociology. <a href="../../">Back to Fresh</a></p></noscript>
 <script src="../science-loading.js?v=1"></script>
-<canvas id="air" aria-hidden="true"></canvas>
-
 <section class="start" id="start" aria-label="Sociology home">
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
@@ -95,6 +97,7 @@
       <p class="orb-key" id="socKey"></p>
     </div>
   </div>
+  <div class="street" aria-hidden="true"></div>
   <a class="scroll-cue" href="#start" data-jump="homeMore">Try a live model and a question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
  </div>
  <div class="home-more" id="homeMore"></div>
@@ -108,6 +111,7 @@
     <input id="q" type="search" placeholder="Search lectures, studies and concepts" autocomplete="off" aria-label="Search lectures, studies and concepts">
     <div class="results" id="results" hidden></div>
   </div>
+  <nav class="bar-tools" aria-label="Study tools">
   <a class="tool" href="../key-notes/#sociology" title="Key notes" aria-label="Key notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l4 4v13H6z"/><path d="M15 3.5v4h4M9 11.5h7M9 15h7"/></svg><span>Key notes</span></a>
   <a class="tool" href="#studies" data-tool="studies" title="Key studies" aria-label="Key studies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3"/><path d="M15.5 5.5h5M15.5 9h5M17 12.5h3.5"/></svg><span>Studies</span></a>
   <a class="tool" href="#models" data-tool="models" title="Live models" aria-label="Live models"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.3"/><circle cx="18" cy="7" r="2.3"/><circle cx="12" cy="17.5" r="2.3"/><path d="M8.2 7.6h7.6M7.2 9l3.7 6.4M16.8 9l-3.7 6.4"/></svg><span>Models</span></a>
@@ -115,16 +119,19 @@
   <a class="tool" href="#flashcards" data-tool="flashcards" title="Flashcards" aria-label="Flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="4" width="13" height="10" rx="2"/><path d="M4.5 8v9a2 2 0 0 0 2 2h10"/></svg><span>Cards</span></a>
   <a class="tool" href="#mocks" data-tool="mocks" title="Mock papers" aria-label="Mock papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8.5h5M9 12.5h7M9 16h5"/></svg><span>Mocks</span></a>
   <a class="tool" href="#record" data-tool="record" title="Your record" aria-label="Your record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2"/></svg><span>Record</span></a>
+  </nav>
   <button class="icon-btn snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
 </header>
 
 <main id="view" tabindex="-1" hidden></main>
 
+<script src="js/rooms.js?v=1"></script>
+<script src="js/look.js?v=2"></script>
 <script src="js/parse.js?v=soc-14"></script>
-<script src="js/society.js?v=soc-14"></script>
-<script src="js/widgets.js?v=soc-14"></script>
+<script src="js/society.js?v=soc-15"></script>
+<script src="js/widgets.js?v=soc-15"></script>
 <script src="js/widgets2.js?v=soc-14"></script>
-<script src="js/films.js?v=soc-16"></script>
-<script src="js/app.js?v=soc-18"></script>
+<script src="js/films.js?v=soc-17j"></script>
+<script src="js/app.js?v=soc-19j"></script>
 </body>
 </html>

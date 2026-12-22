@@ -462,7 +462,7 @@
   if (G.top !== G || G.__freshlyLoaded) return;   // never inside frames (Economics' tools open old pages in frames)
   G.__freshlyLoaded = true;
 
-  const VERSION = '15';
+  const VERSION = '16';
   const me = document.currentScript || document.getElementById('freshly-boot') || document.querySelector('script[src*="freshly/freshly.js"]');
   if (!me || !me.src) return;
   const BASE = new URL('./', me.src);           // …/freshly/
@@ -642,6 +642,8 @@
     const l = cs.left !== 'auto' ? parseFloat(cs.left) * z : vw - parseFloat(cs.right) * z - w, t = cs.top !== 'auto' ? parseFloat(cs.top) * z : vh - parseFloat(cs.bottom) * z - ht;
     return isFinite(l) && isFinite(t) ? { l, t, r: l + w, b: t + ht } : null;
   }
+  // what is at a point, looking inside the A Level pages' shadow root as well
+  const deepAt = (x, y) => document.elementsFromPoint(x, y).flatMap(el => el.shadowRoot && el.classList.contains('al-host') ? el.shadowRoot.elementsFromPoint(x, y).filter(k => k.getRootNode() === el.shadowRoot) : [el]);
   // one of the floating buttons, or what they open
   function ours(el) {
     if (el === host) return true;
@@ -658,7 +660,7 @@
     for (const x of xs) for (const y of ys) {
       if (x < 0 || y < 0 || x >= vw || y >= vh) continue;
       let list = [];
-      try { list = document.elementsFromPoint(x, y); } catch (e) { }
+      try { list = deepAt(x, y); } catch (e) { }
       for (const el of list) {
         if (ours(el)) continue;
         if (el === document.body || el === document.documentElement) break;
@@ -710,7 +712,7 @@
   }
   // typing in one of the page's boxes: on phones the keyboard lifts the floating buttons over it
   function checkTyping() {
-    const a = document.activeElement;
+    let a = document.activeElement; if (a && a.classList.contains('al-host') && a.shadowRoot) a = a.shadowRoot.activeElement || a;   // the A Level pages
     const now = smallMQ.matches && !!a && a !== host && !!(a.matches && a.matches(TEXTY)) && !(a.matches('input, select') && a.readOnly) && !ours(a);
     if (now !== typing) { typing = now; applyTuck(); }
   }
@@ -747,7 +749,7 @@
     const seen = new Set();
     for (const x of [8, 30, 56]) for (const y of [vh - 4, vh - 26, vh - 52]) {
       let list = [];
-      try { list = document.elementsFromPoint(x, y); } catch (e) { }
+      try { list = deepAt(x, y); } catch (e) { }
       for (const el of list) {
         if (ours(el) || el === document.body || el === document.documentElement) continue;
         const f = fixedAncestor(el); if (!f || seen.has(f)) continue; seen.add(f);
@@ -768,7 +770,7 @@
         const hits = [];
         for (const x of [left + 6, left + w / 2, left + w - 6]) for (const y of [vh - b - 8, vh - b - 25, vh - b - 42]) {
           let list = [];
-          try { list = document.elementsFromPoint(x, y); } catch (e) { }
+          try { list = deepAt(x, y); } catch (e) { }
           for (const el of list) {
             if (el === host || el === document.body || el === document.documentElement) continue;
             const c = el.closest && el.closest('a[href], button, summary, input, select, textarea, label, [role="button"], [tabindex]:not([tabindex="-1"])');

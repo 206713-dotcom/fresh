@@ -1,0 +1,106 @@
+# 14 | A2 | Communication and internet technologies
+
+== 14.1 | Protocols and the TCP/IP suite | Four layers that let any computer talk to any other.
+S: A protocol is a set of agreed rules. TCP/IP stacks its rules in four layers, so each can change without the others knowing.
+<<<
+## Why protocols?
+!def Protocol | A set of rules that govern how data is sent and received.
+Devices are made by different companies. Without agreed rules on format, speed, addresses and errors, they could not understand each other.
+
+## Why layers?
+Each layer does one job and talks only to the layers above and below. It is easier to design, test and replace: WiFi can take the place of cable without changing the web browser.
+
+## The TCP/IP stack
+!fig tcpip | A message goes down the layers on one host and up them on the other.
+| Layer | Job | Examples |
+| **Application** | gives programs access to network services; formats data | HTTP, FTP, SMTP, POP3, IMAP |
+| **Transport** | splits data into segments, numbers them, checks they arrive, puts them in order | TCP, UDP |
+| **Internet** | adds source and destination IP addresses, finds a route | IP |
+| **Link** | adds MAC addresses and puts bits on the cable or radio | Ethernet, WiFi |
+
+## Sending a message
+!flow Going down the layers | application data | transport: segment with port and sequence number | internet: packet with IP addresses | link: frame with MAC addresses | bits on the medium
+At the receiver each layer removes its own **header** and passes the rest up. TCP asks again for any segment that is missing.
+
+## Application protocols
+| Protocol | Used to |
+| **HTTP** | ask for and send web pages (HTTPS adds encryption) |
+| **FTP** | transfer files between computers |
+| **SMTP** | **send** email to a server, and between servers (push) |
+| **POP3** | **collect** email; usually downloads it and deletes it from the server |
+| **IMAP** | read email **kept on the server**, the same from every device |
+
+## BitTorrent
+!def BitTorrent | A peer-to-peer protocol in which a file is split into pieces that users download from, and upload to, each other.
+| Word | Meaning |
+| **Swarm** | all the peers sharing one file |
+| **Seed** | a peer with the whole file |
+| **Leech** | a peer that downloads but gives little back |
+| **Tracker** | a server that keeps a list of the peers in the swarm |
+A new peer reads a small torrent file, contacts the tracker, and takes different pieces from many peers at once. The more peers, the faster it can be, with no load on one server.
+>>>
+W: SMTP sends. POP3 and IMAP collect.
+W: TCP works in the transport layer, IP in the internet layer. "TCP/IP" is two protocols.
+W: Headers are added going down and removed going up.
+M: Purpose of a protocol :: a **set of rules** so that **different devices** can communicate
+M: Role of the transport layer :: **splits** data into segments, gives them **sequence numbers** and makes sure they **arrive**
+M: Difference between POP3 and IMAP :: POP3 **downloads and usually deletes**; IMAP **keeps mail on the server**, synchronised
+C: Which layer adds IP addresses? | application | transport | *internet | link | It is where IP works.
+C: A user reads the same mailbox on a phone and a laptop. Which protocol fits best? | SMTP | POP3 | *IMAP | FTP | Mail stays on the server.
+C: In BitTorrent, what is a seed? | the tracker | *a peer that has the complete file | the first piece | the torrent file | It can upload every piece.
+C: Which layer would change if a laptop moved from cable to WiFi? | application | transport | internet | *link | It deals with the physical network.
+Q: [6] Describe what each layer of the TCP/IP suite does when a web page is requested.
++ application layer: HTTP forms the request :: application & HTTP
++ transport layer: TCP splits into segments :: transport|TCP & segment|split
++ adds sequence and port numbers, checks arrival :: sequence|port|acknowledg|resent|missing
++ internet layer: adds source and destination IP addresses :: internet layer & IP address
++ routes the packets :: route
++ link layer: adds MAC addresses and sends over the medium :: link & MAC|frame|cable|physical
+A: The application layer uses HTTP to form the request for the page. The transport layer (TCP) splits it into segments and adds port and sequence numbers, and makes sure that missing ones are resent. The internet layer adds the source and destination IP addresses, so that routers can route the packets. The link layer adds MAC addresses and sends the frames as bits over the cable or radio.
+
+== 14.2 | Circuit and packet switching | One reserved line, or many small parcels finding their own way.
+S: Circuit switching sets up a dedicated path for the whole conversation. Packet switching breaks data into packets that may travel by different routes.
+<<<
+## Circuit switching
+!def Circuit switching | A dedicated path between two devices is set up before sending, used for the whole transmission, and then released.
+!flow Circuit switching | sender asks for a circuit | path is set up and reserved | all data follows it in order | circuit is released
+
+## Packet switching
+!def Packet switching | Data is divided into packets that are sent separately and put together again at the destination.
+| Part of a packet | Holds |
+| **Header** | source and destination IP addresses, sequence number, total number of packets, hop limit |
+| **Payload** | part of the data |
+| **Trailer** | error check, such as a checksum |
+!flow Packet switching | data is split into packets | each gets a header | routers send each on by the best route at that moment | packets arrive, perhaps out of order | they are put in order and missing ones are asked for
+
+## The router
+A router reads the destination IP address, looks in its **routing table** and passes the packet to the next router. The best route depends on distance, number of hops and how busy each link is. It lowers the **hop limit** by one, and a packet at 0 is dropped, so lost packets do not travel for ever.
+
+## Compared
+| | Circuit | Packet |
+| **Path** | one, reserved | many, shared |
+| **Order of arrival** | in order | may need sorting |
+| **Delay** | set-up time, then constant | varies |
+| **If a link fails** | the call is lost | another route is used |
+| **Use of the network** | wasteful in silences | efficient |
+| **Security** | one path to watch | data spread over routes |
+| **Suits** | traditional telephone, live video with steady quality | email, web pages, files |
+>>>
+W: Packets do not all follow the same route. That is the point.
+W: Order is restored by the receiver, using sequence numbers, not by the routers.
+W: Circuit switching reserves bandwidth even when nobody is speaking.
+M: Role of a router in packet switching :: reads the **destination address** and uses its **routing table** to send the packet by the **best route**
+M: Benefit of packet switching :: if a **route fails**, packets can be **sent another way**
+M: Benefit of circuit switching :: **dedicated path**, so data arrives **in order** with **no delay** once set up
+C: Which part of a packet is used to put data back in the right order? | IP address | *sequence number | checksum | hop limit | It gives each packet's place.
+C: What does a router do with a packet whose hop limit reaches zero? | sends it back | *drops it | encrypts it | stores it | It stops endless travelling.
+C: Which is most suited to packet switching? | *sending an email | a call that needs a constant delay | a private line | a live link with reserved bandwidth | Short bursts of data, order can be restored.
+C: Which is a drawback of circuit switching? | packets arrive out of order | headers waste space | *bandwidth is wasted while no data is sent | routes vary | The path is reserved.
+Q: [6] A company sends large files between its offices and also holds live video meetings. Discuss which switching method suits each.
++ files: packet switching :: files & packet
++ shares the network efficiently, or another route if one fails :: another route|share|efficient|fails
++ order can be restored and errors resent :: order|sequence|resent|again
++ video: circuit switching :: circuit
++ dedicated path, constant bandwidth, no delay :: dedicated|reserved|constant|steady
++ or packet switching is often used now with buffers; cost of a dedicated line :: buffer|cost|expensive|in practice|today
+A: Packet switching suits the files: the network is shared efficiently, and if one link fails another route is used. Packets that arrive out of order are sorted by sequence number and missing ones are resent. Live video needs a steady flow, so circuit switching with a dedicated path and constant bandwidth gives good quality. But a reserved line is expensive, so in practice many video meetings use packet switching with buffers.

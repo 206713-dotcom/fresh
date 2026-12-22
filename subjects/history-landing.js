@@ -1,3 +1,5 @@
+import { exhibit, exhibits, hang } from './history-exhibits.js?v=1';
+
 const timelines = [
   {
     name: 'Peace settlements',
@@ -45,7 +47,8 @@ const shortcuts = [
   ['Learn', '#405849', [
     ['Topics', 'Core and depth-study lessons', '#history-topics', 'topics'],
     ['Historical skills', 'Causes, sources and explanations', '#history-skills', 'skills'],
-    ['Exhibitions', 'Explore documents and artefacts', '#history-home-more', 'exhibitions']
+    ['Exhibitions', 'Explore documents and artefacts', '#history-home-more', 'exhibitions'],
+    ['A Level', 'Cambridge 9489, AS and A2 lessons', '#a-level', 'topics']
   ]],
   ['Practise', '#874635', [
     ['Exam practice', 'Structured and source questions', '#history-practice', 'practice'],
@@ -75,13 +78,14 @@ function mountExplore(home) {
     `<section class="xp-col" style="--c:${colour}"><h4 style="--i:${order++}">${title}</h4>${items.map(([label, copy, href, icon]) =>
       `<a class="xp-it" style="--i:${order++}" href="${href}"><span class="xp-ic"><svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#gallery-icon-${icon}"></use></svg></span><span class="xp-tx"><b>${label}</b><small>${copy}</small></span>${arrow}</a>`).join('')}</section>`
   ).join('');
+  let hovered = 0;   // when resting the pointer on the button opened the panel: the click that follows must not close it again
   const setOpen = (open, restoreFocus = false) => {
     menu.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     panel.inert = !open;
     if (restoreFocus) toggle.focus();
   };
-  toggle.addEventListener('click', () => setOpen(panel.inert));
+  toggle.addEventListener('click', () => setOpen(panel.inert || Date.now() - hovered < 700));
   menu.querySelector('.xp-x').addEventListener('click', () => setOpen(false, true));
   panel.addEventListener('click', (event) => {
     if (event.target.closest('a')) setOpen(false);
@@ -90,7 +94,7 @@ function mountExplore(home) {
     if (event.key === 'Escape' && !panel.inert) setOpen(false, true);
   });
   const hover = matchMedia('(hover: hover) and (pointer: fine)');
-  menu.addEventListener('pointerenter', () => { if (hover.matches) setOpen(true); });
+  menu.addEventListener('pointerenter', () => { if (hover.matches && panel.inert) { hovered = Date.now(); setOpen(true); } });
   menu.addEventListener('pointerleave', () => {
     if (hover.matches && !panel.contains(document.activeElement)) setOpen(false);
   });
@@ -108,140 +112,75 @@ function mountExplore(home) {
   });
 }
 
-const archiveMotifs = {
-  armistice: 'M18 69H81M26 68V22H72V68M36 32H62M36 41H62M36 50H54M31 78H69',
-  conference: 'M12 67H88M23 67V82M77 67V82M28 58V44M50 58V44M72 58V44M17 58H83M28 33a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM50 33a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM72 33a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z',
-  treaty: 'M19 79V16H64L79 31V79H19ZM64 16V31H79M30 35H54M30 46H67M30 57H55M59 75l-3 11 7-4 6 4 3-11M64 77a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z',
-  ledger: 'M16 23H84V77H16ZM16 36H84M34 36V77M63 36V77M22 47H29M42 47H55M71 47H78M22 59H29M42 59H55M71 59H78M22 70H29M42 70H55M71 70H78',
-  assembly: 'M11 36L50 16 89 36ZM15 80H85M20 73H80M25 40V73M41 40V73M59 40V73M75 40V73',
-  frontier: 'M13 25L38 16 63 27 87 19V75L63 83 38 74 13 83ZM38 16V74M63 27V83M23 55L32 45 48 60 56 50 74 61',
-  field: 'M15 76H86M23 70L38 50 48 63 64 38 83 70M16 42H40M28 31V55M68 26H85M76 18V33',
-  proclamation: 'M21 80V23H79V80M15 80H85M29 31H71V71H29ZM36 60L39 44 48 52 50 41 54 52 62 44 65 60ZM38 65H64',
-  league: 'M50 78a28 28 0 1 0 0-56 28 28 0 0 0 0 56ZM50 22C34 25 32 74 50 78M50 22C66 25 68 74 50 78M23 50H77M31 34H69M31 66H69',
-  islands: 'M12 79Q27 64 41 78T70 78 90 78M12 88Q27 73 41 87T70 87 90 87M20 61L27 43 39 39 51 55 42 66H26ZM58 42L66 27 79 28 87 38 73 50Z',
-  dispatch: 'M16 25H84V75H16ZM16 26L50 55 84 26M16 75L41 51M84 75L58 51M29 16H72M28 84H68',
-  boundary: 'M12 36H88V76H12ZM12 49H88M12 62H88M30 36V49M63 36V49M44 49V62M29 62V76M68 62V76M20 30L34 21 50 30 66 21 81 30',
-  newspaper: 'M17 20H77V76H17ZM77 30H87V68Q87 76 77 76M26 30H65M26 39H65M26 49H45V65H26ZM52 49H68M52 57H68M52 65H68',
-  opening: 'M12 81H88M22 81V21H61V81M61 21L80 31V72L61 81M69 50H72M12 21H22M40 70L53 63 40 55'
-};
-
-const exhibitionPlates = {
-  versailles: ['armistice', 'conference', 'treaty', 'ledger'],
-  'german-unification': ['assembly', 'frontier', 'field', 'proclamation'],
-  league: ['league', 'islands', 'dispatch', 'ledger'],
-  'eastern-europe': ['newspaper', 'boundary', 'dispatch', 'opening']
-};
-
-function mountFigure() {
-  const canvas = id('orb');
-  const context = canvas.getContext('2d');
-  if (!context || typeof Path2D !== 'function') return () => {};
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const paths = Object.fromEntries(Object.entries(archiveMotifs).map(([name, path]) => [name, new Path2D(path)]));
-  let width = 0;
-  let height = 0;
-  let selection;
-  let frame = 0;
-  let gesture;
-
-  function draw(progress = 1) {
-    if (!selection || !width || !height) return;
-    const { topic, year, step, eventCount } = selection;
-    const narrow = width < 1060;
-    const size = Math.min(width * (narrow ? .43 : .25), height * .48, 385);
-    const centerX = width * (narrow ? .78 : .80);
-    const centerY = height * (narrow ? .43 : .52);
-    context.clearRect(0, 0, width, height);
-    context.save();
-    context.translate(centerX, centerY + (1 - progress) * 12);
-    context.scale(size / 300, size / 300);
-    context.globalAlpha = (narrow ? .14 : 1) * (.35 + .65 * progress);
-    context.rotate(-.055);
-    context.fillStyle = '#80503a';
-    context.fillRect(-137, -113, 279, 245);
-    context.rotate(.095);
-    context.fillStyle = '#354b3f';
-    context.fillRect(-133, -125, 276, 246);
-    context.rotate(-.04);
-    context.fillStyle = '#f5e5c9';
-    context.fillRect(-140, -128, 275, 240);
-    context.lineWidth = 2;
-    context.strokeStyle = '#80583a';
-    context.strokeRect(-130, -118, 255, 220);
-    context.strokeStyle = '#704332';
-    context.beginPath();
-    context.moveTo(-109, -74);
-    context.lineTo(104, -74);
-    context.moveTo(-109, 65);
-    context.lineTo(104, 65);
-    context.stroke();
-    context.fillStyle = '#432b21';
-    context.textAlign = 'center';
-    context.font = 'bold 21px Georgia, serif';
-    context.fillText(year, -2, -87);
-    context.save();
-    context.translate(-57, -59);
-    context.scale(1.1, 1.1);
-    context.lineWidth = 1.8;
-    context.lineJoin = 'round';
-    context.lineCap = 'round';
-    context.stroke(paths[exhibitionPlates[topic][step]]);
-    context.restore();
-    const left = -92;
-    const right = 88;
-    context.beginPath();
-    context.moveTo(left, 84);
-    context.lineTo(right, 84);
-    context.stroke();
-    for (let index = 0; index < eventCount; index++) {
-      const x = left + (right - left) * index / (eventCount - 1);
-      context.fillStyle = index === step ? '#854636' : '#f5e5c9';
-      context.fillRect(x - 5, 79, 10, 10);
-      context.strokeRect(x - 5, 79, 10, 10);
-    }
-    context.restore();
+// The wall on the first screen: every topic's picture, hung in date order. Swipe, use the arrows or choose a year to walk
+// along it; a picture opens its topic. The browser scrolls it, nothing is drawn or moved by script.
+function mountWall(topicTitles, last) {
+  const wall = id('history-hang');
+  wall.innerHTML = exhibits.map(([topic, year, what]) => `<li><a href="#history-topic-${topic}"><span class="hx-frame">${exhibit(topic)}</span><span class="hang-label"><b>${year}</b><strong>${topicTitles[topic]}</strong><small>${what}</small></span></a></li>`).join('');
+  const places = [...wall.children];
+  const chips = id('history-orb-chips');
+  const name = id('history-orb-name');
+  const back = id('history-hang-back'), on = id('history-hang-on');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const buttons = exhibits.map(([, year], index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = year;
+    button.addEventListener('click', () => walk(index));
+    return button;
+  });
+  chips.append(...buttons);
+  let here = -1;
+  function show(index) {
+    if (index === here) return;
+    here = index;
+    places.forEach((place, i) => {
+      place.classList.toggle('is-here', i === index);
+      place.firstElementChild.tabIndex = i === index ? 0 : -1;   // one stop for the keyboard; the years move it
+    });
+    buttons.forEach((button, i) => {
+      button.classList.toggle('is-on', i === index);
+      button.setAttribute('aria-pressed', String(i === index));
+      button.tabIndex = i === index ? 0 : -1;
+    });
+    const chip = buttons[index];
+    if (chips.scrollWidth > chips.clientWidth) chips.scrollLeft = chip.offsetLeft - (chips.clientWidth - chip.offsetWidth) / 2;
+    const [topic, year] = exhibits[index];
+    name.textContent = year + ', ' + topicTitles[topic];
+    back.disabled = index === 0;
+    on.disabled = index === exhibits.length - 1;
   }
-
-  new ResizeObserver(() => {
-    ({ width, height } = canvas.getBoundingClientRect());
-    const density = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * density);
-    canvas.height = Math.round(height * density);
-    context.setTransform(density, 0, 0, density, 0, 0);
-    draw();
-  }).observe(canvas.parentElement);
-
-  canvas.addEventListener('pointerdown', (event) => {
-    if (!event.isPrimary || event.button !== 0) return;
-    gesture = event.clientX;
-    canvas.setPointerCapture(event.pointerId);
+  const at = (index) => places[index].offsetLeft - places[0].offsetLeft;
+  function walk(index, still = calm.matches) {
+    show(index);
+    wall.scrollTo({ left: at(index), behavior: still ? 'instant' : 'smooth' });
+    walking = Date.now() + (still ? 0 : 900);   // the pictures passed on the way are not each chosen
+  }
+  let walking = 0, queued = false;
+  wall.addEventListener('scroll', () => {
+    if (queued || Date.now() < walking) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      const step = places[1].offsetLeft - places[0].offsetLeft;
+      if (step) show(Math.max(0, Math.min(places.length - 1, Math.round(wall.scrollLeft / step))));
+    });
+  }, { passive: true });
+  wall.addEventListener('pointerdown', () => { walking = 0; });
+  wall.addEventListener('wheel', () => { walking = 0; }, { passive: true });
+  back.addEventListener('click', () => walk(Math.max(0, here - 1)));
+  on.addEventListener('click', () => walk(Math.min(places.length - 1, here + 1)));
+  chips.addEventListener('keydown', (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step || !buttons[here + step]) return;
+    event.preventDefault();
+    walk(here + step);
+    buttons[here].focus({ preventScroll: true });
   });
-  canvas.addEventListener('pointerup', (event) => {
-    if (gesture === undefined || !selection) return;
-    const delta = event.clientX - gesture;
-    gesture = undefined;
-    const next = selection.step - Math.sign(delta);
-    if (Math.abs(delta) >= 45 && next >= 0 && next < selection.eventCount) selection.select(next);
-  });
-  canvas.addEventListener('lostpointercapture', () => { gesture = undefined; });
-
-  return (next) => {
-    const first = !selection;
-    selection = next;
-    cancelAnimationFrame(frame);
-    if (first || reducedMotion.matches || document.hidden) {
-      draw();
-      return;
-    }
-    const start = performance.now();
-    function reveal(now) {
-      const progress = Math.min(1, (now - start) / 360);
-      draw(1 - (1 - progress) ** 3);
-      if (progress < 1) frame = requestAnimationFrame(reveal);
-    }
-    draw(0);
-    frame = requestAnimationFrame(reveal);
-  };
+  const first = Math.max(0, exhibits.findIndex(([topic]) => topic === (topicTitles[last] ? last : 'versailles')));
+  walk(first, true);
+  // the width changes, and the page can open on another view with the wall not laid out yet
+  new ResizeObserver(() => { walking = Date.now() + 300; wall.scrollTo({ left: at(here), behavior: 'instant' }); }).observe(wall);
 }
 
 function choices(container, labels, select) {
@@ -260,40 +199,32 @@ function choices(container, labels, select) {
   });
 }
 
+const walls = { versailles: 'b', 'german-unification': 'a', league: 'b', 'eastern-europe': 'b' };
+
 function mountTimelines() {
-  const setFigure = mountFigure();
-  const dates = id('history-orb-chips');
   const panel = id('history-timeline');
-  panel.innerHTML = '<div class="history-timeline-inner"><h3></h3><div class="seg history-timeline-axis" role="group" aria-label="Choose a turning point"></div><div class="history-timeline-event" aria-live="polite"><strong></strong><p></p></div></div>';
+  panel.innerHTML = '<div class="hall history-timeline-picture"><span class="hx-frame" aria-hidden="true"></span></div><div class="history-timeline-inner"><h3></h3><div class="seg history-timeline-axis" role="group" aria-label="Choose a turning point"></div><div class="history-timeline-event" aria-live="polite"><strong></strong><p></p></div></div>';
   const title = panel.querySelector('h3');
   const axis = panel.querySelector('.history-timeline-axis');
   const eventName = panel.querySelector('strong');
   const eventDescription = panel.querySelector('p');
-  const orb = id('history-orb-name');
-  const orbTitle = document.createElement('b');
-  const orbText = document.createTextNode('');
-  orb.replaceChildren(orbTitle, orbText);
   const lesson = id('history-timeline-lesson');
   const setPeriod = choices(id('history-timeline-tabs'), timelines.map(({ name }) => name), render);
 
   function render(period) {
     const { name, topic, events } = timelines[period];
     const labels = events.map(([year]) => year);
-    const setHeroDate = choices(dates, labels, select);
     const setAxisDate = choices(axis, labels, select);
     title.textContent = name;
     lesson.href = '#history-topic-' + topic;
+    hang(panel.firstElementChild, topic, walls[topic]);
     setPeriod(period);
 
     function select(step) {
       const [year, name, description] = events[step];
-      setHeroDate(step);
       setAxisDate(step);
-      setFigure({ topic, year, step, eventCount: events.length, select });
       eventName.textContent = year + ' · ' + name;
       eventDescription.textContent = description;
-      orbTitle.textContent = year + ' · ' + name;
-      orbText.data = description;
     }
     select(period === 0 ? 2 : 0);
   }
@@ -344,9 +275,10 @@ function mountQuestion(questions, topicTitles) {
   showQuestion();
 }
 
-export function mountHistoryLanding({ recallQuestions, recallCount, writtenCount, topicTitles, prescribed }) {
+export function mountHistoryLanding({ recallQuestions, recallCount, writtenCount, topicTitles, prescribed, last }) {
   const home = id('history-home');
   mountExplore(home);
+  mountWall(topicTitles, last);
   mountTimelines();
   mountQuestion(recallQuestions, topicTitles);
 
@@ -367,4 +299,17 @@ export function mountHistoryLanding({ recallQuestions, recallCount, writtenCount
   const showRecallCount = () => { id('history-recall-count').textContent = recallCount().toLocaleString('en-GB'); };
   if ('requestIdleCallback' in window) window.requestIdleCallback(showRecallCount, { timeout: 1000 });
   else window.setTimeout(showRecallCount, 0);
+}
+
+/* the photograph comes from Wikimedia: where that is blocked, the drawn exhibit hangs in its frame with its own label */
+const photo = document.querySelector('.gallery-archive-frame img');
+if (photo) {
+  const redraw = () => {
+    photo.parentElement.innerHTML = exhibit('versailles');
+    const caption = document.querySelector('.gallery-pedestal .gallery-caption');
+    caption.querySelector('strong').textContent = 'The Treaty of Versailles';
+    caption.querySelector('small').textContent = '28 June 1919';
+    const more = caption.querySelector('a'); more.textContent = 'Open the lesson'; more.href = '#history-topic-versailles';
+  };
+  if (photo.complete && !photo.naturalWidth) redraw(); else photo.addEventListener('error', redraw, { once: true });
 }

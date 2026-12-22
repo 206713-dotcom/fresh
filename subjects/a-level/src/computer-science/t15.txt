@@ -1,0 +1,175 @@
+# 15 | A2 | Hardware and virtual machines
+
+== 15.1 | Processors, parallelism and virtual machines | Simple instructions, many processors and computers that are only software.
+S: RISC processors use simple instructions that pipeline well. Parallel computers share work among processors. A virtual machine imitates a computer in software.
+<<<
+## CISC and RISC
+| CISC | RISC |
+| many complex instructions | few simple instructions |
+| instructions of different lengths | fixed length |
+| an instruction may take many clock cycles | most take one cycle |
+| many addressing modes | few |
+| few registers | many general-purpose registers |
+| micro-programmed control unit | hard-wired control unit |
+| shorter programs, less RAM | longer programs, compiler does more work |
+| pipelining is hard | pipelining is easy |
+Most phones use RISC, which needs less power.
+
+## Pipelining
+!def Pipelining | Several instructions are processed at the same time, each at a different stage.
+Stages: fetch (IF), decode (ID), execute (EX), memory access (MA), write back (WB).
+| Cycle | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| Instr 1 | IF | ID | EX | MA | WB | | |
+| Instr 2 | | IF | ID | EX | MA | WB | |
+| Instr 3 | | | IF | ID | EX | MA | WB |
+!eq Cycles needed = stages + instructions − 1 | against stages × instructions without a pipeline
+!eg 10 instructions in 5 stages: **14** cycles, not 50.
+**Interrupts** are harder with a pipeline: several instructions are only partly done. Either the pipeline is emptied and those instructions start again later, or the registers of every stage are saved.
+
+## Four architectures
+| | Meaning | Example |
+| **SISD** | one processor, one stream of data | an early PC |
+| **SIMD** | many processors do the **same** instruction on different data | graphics, array processors |
+| **MISD** | different instructions on the same data | rare: fault-tolerant systems |
+| **MIMD** | many processors, each with its own instructions and data | multi-core computers, clusters |
+!def Massively parallel computer | A very large number of processors, each with its own memory, that work together on parts of one problem and pass messages over a fast network.
+The program must be split into parts that can run at the same time. Uses: weather, simulation, training AI.
+
+## Virtual machines
+!def Virtual machine | Software that emulates a computer system, so that it can run an operating system or programs as if on real hardware.
+The **host** OS runs on the real hardware. The **guest** OS runs inside the virtual machine.
+| Benefits | Limits |
+| run several operating systems on one computer | slower than real hardware |
+| test software safely, away from the real system | some hardware cannot be emulated |
+| run old software after its hardware has gone | needs much memory; if the host fails, all stop |
+!eg The Java virtual machine runs bytecode on any device.
+>>>
+W: RISC programs are longer, but each instruction is quicker.
+W: Pipelining does not make one instruction faster. It finishes more of them in the same time.
+W: The guest is inside the virtual machine. The host is the real computer's OS.
+M: Why pipelining suits RISC :: instructions are the **same length** and take the **same time** at each stage
+M: SIMD :: **many processors** carry out the **same instruction** on **different data**
+M: Benefit of a virtual machine :: new software can be **tested safely** without affecting the **host system**
+C: How many cycles do 8 instructions need in a 5-stage pipeline with no delays? | 40 | 13 | *12 | 8 | 5 + 8 − 1.
+C: Which architecture best describes a PC with four cores running different programs? | SISD | SIMD | MISD | *MIMD | Different instructions and different data.
+C: Which is typical of RISC? | micro-programmed control | instructions of varied length | *many general-purpose registers | many addressing modes | Data stays in registers.
+C: A company runs a 1995 stock program inside a virtual machine on a new server. What is the 1995 operating system called? | host | *guest | kernel | ISR | It runs inside the virtual machine.
+Q: [5] Explain how pipelining speeds up a RISC processor and why an interrupt causes a difficulty.
++ instruction divided into stages :: stage
++ several instructions processed at once, each at a different stage :: several|at the same time|at once|overlap|simultaneous
++ so nearly one finishes each cycle :: each cycle|every cycle|per cycle|more instructions
++ with an interrupt, there are partly completed instructions in the pipeline :: partly|not finished|incomplete|in progress
++ pipeline must be emptied, or all the registers saved :: empt|flush|clear|save
+A: Each instruction is divided into stages, and several instructions are processed at once, each at a different stage. After the start, about one instruction finishes every cycle. When an interrupt arrives, there are instructions that are only partly completed. The pipeline must be emptied and those instructions restarted later, or the registers of every stage must be saved.
+
+== 15.2a | Adders and flip-flops | Circuits that add, and circuits that remember. (Syllabus 15.2, first part)
+S: Gates can be joined to add binary numbers. When outputs are fed back as inputs, a circuit can store one bit.
+<<<
+## Half adder
+!def Half adder | A circuit that adds two bits and gives a sum and a carry.
+!fig halfadder | A half adder: XOR gives the sum, AND gives the carry.
+| A | B | Sum | Carry |
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+## Full adder
+!def Full adder | A circuit that adds two bits and a carry in, and gives a sum and a carry out.
+It is made of two half adders and an OR gate. The first adds A and B, the second adds the carry in to that sum, and the OR joins the two carries.
+| A | B | Carry in | Sum | Carry out |
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 1 |
+Eight full adders in a row, each passing its carry to the next, add two bytes.
+
+## SR flip-flop
+!def Flip-flop | A circuit with two stable states that can store one bit.
+Two NOR gates, each with its output fed back to the other. **S** sets Q to 1, **R** resets it to 0.
+| S | R | Q afterwards |
+| 0 | 0 | no change: the bit is remembered |
+| 1 | 0 | 1 |
+| 0 | 1 | 0 |
+| 1 | 1 | not allowed: Q and its opposite would be the same |
+
+## JK flip-flop
+It adds a **clock**, so it changes only on a clock pulse, and it has no forbidden input.
+| J | K | Q after the pulse |
+| 0 | 0 | no change |
+| 1 | 0 | 1 |
+| 0 | 1 | 0 |
+| 1 | 1 | **toggle**: Q becomes its opposite |
+**Why JK is better:** no invalid state, and the clock keeps many flip-flops in step.
+**Uses:** each stores one bit in **registers**, **SRAM** and counters.
+>>>
+W: A half adder cannot take a carry in, so it can only be used for the last bit.
+W: With S = R = 1 an SR flip-flop is invalid. With J = K = 1 a JK flip-flop toggles.
+W: 0 0 means "keep the stored bit", not "store 0".
+M: Difference between a half and a full adder :: a full adder has a **third input, the carry in**
+M: Why JK is used instead of SR :: SR has an **invalid state** when both inputs are 1; JK **toggles**
+M: Role of a flip-flop :: **stores one bit** of data
+C: A = 1, B = 1, carry in = 1. What are the sum and carry out? | 0 and 1 | *1 and 1 | 1 and 0 | 0 and 0 | 1 + 1 + 1 = 11 in binary.
+C: Which two gates make a half adder? | AND and OR | *XOR and AND | XOR and OR | NAND and NOR | XOR for the sum, AND for the carry.
+C: A JK flip-flop holds 1, and J = K = 1 at the clock pulse. What does it hold next? | 1 | *0 | unknown | invalid | It toggles.
+C: An SR flip-flop made of NOR gates holds 1. S = 0 and R = 0. What happens? | it becomes 0 | *it stays 1 | it toggles | it is invalid | It remembers.
+Q: [4] Explain how a full adder can be built from half adders, and why it is needed to add two 8-bit numbers.
++ first half adder adds A and B :: A and B
++ second adds the carry in to that sum :: carry in
++ OR gate joins the two carries :: OR gate|OR
++ needed because all columns except the first may have a carry from the column before :: previous|before|column|right
+A: The first half adder adds A and B. The second adds the carry in to their sum. An OR gate joins the two carry outputs to give the carry out. It is needed because every column after the first may receive a carry from the previous column, which a half adder has no input for.
+
+== 15.2b | Boolean algebra and Karnaugh maps | Fewer gates, same result. (Syllabus 15.2, second part)
+S: A simpler expression means a cheaper, faster circuit. Boolean algebra does it with rules, and a Karnaugh map does it by eye.
+<<<
+## Notation
+**A.B** means A AND B, **A + B** means A OR B, **A'** means NOT A (also written with a bar over the A).
+
+## The laws
+| Law | AND form | OR form |
+| **Identity** | 1.A = A | 0 + A = A |
+| **Null** | 0.A = 0 | 1 + A = 1 |
+| **Idempotent** | A.A = A | A + A = A |
+| **Inverse** | A.A' = 0 | A + A' = 1 |
+| **Distributive** | (A + B).(A + C) = A + B.C | A.B + A.C = A.(B + C) |
+| **Absorption** | A.(A + B) = A | A + A.B = A |
+| **De Morgan** | (A.B)' = A' + B' | (A + B)' = A'.B' |
+| **Double complement** | (A')' = A | |
+!warn De Morgan: break the bar **and** change the sign.
+!eg Simplify A.B + A.B' + A'.B. = A.(B + B') + A'.B = A + A'.B = (A + A').(A + B) = **A + B**.
+
+## Karnaugh maps
+!def Karnaugh map (K-map) | A grid of the outputs of a truth table, arranged so that groups of 1s show a simpler expression.
+**Labels go 00, 01, 11, 10**, so that neighbours differ in only one variable.
+!fig kmap | The two groups give X = C + A.B.
+**Rules for groups:**
+- only 1s, in rectangles of 1, 2, 4 or 8
+- as large as possible, and as few as possible
+- groups may overlap
+- the edges join: left meets right, top meets bottom
+- every 1 is in a group
+**Reading a group:** keep the variables that stay the same, drop those that change. Then OR the groups.
+!eg In the figure, the large group covers both rows and columns 01 and 11. Only C stays at 1, so it gives **C**. The other group has A = 1 and B = 1, so it gives **A.B**.
+**Benefits:** quicker than algebra and gives the smallest sum of products, for up to four variables.
+>>>
+W: The order is 00, 01, 11, 10. Counting order gives wrong groups.
+W: Groups must hold 1, 2, 4 or 8 ones. Three is not allowed.
+W: (A.B)' is not A'.B'. The sign changes too.
+M: De Morgan's law :: **(A + B)' = A'.B'** and **(A.B)' = A' + B'**
+M: Benefit of a K-map :: finds the **simplest expression** quickly, so **fewer gates** are used
+M: Why columns are in the order 00, 01, 11, 10 :: only **one bit changes** between neighbours
+C: What does A + A.B simplify to? | *A | B | A.B | 1 | Absorption.
+C: What is (A' + B)' ? | A'.B | *A.B' | A + B' | A.B | De Morgan, then double complement.
+C: Which group size is not allowed in a K-map? | 2 | 4 | *6 | 8 | Only powers of two.
+C: In a K-map group, B is 0 in some cells and 1 in others. What do you do with B? | write B | write B' | *leave it out | write 0 | It changes, so it does not matter.
+Q: [4] Use Boolean algebra to simplify (A + B).(A + B') and show each step.
++ expands or uses the distributive law :: ~a.a+a.b'|~a+b.b'|~aa+ab
++ B.B' = 0 or B + B' = 1 used :: ~b.b'=0|~bb'=0|~b+b'=1|~b'+b=1
++ gives A + 0, or A.1 :: ~a+0|~a.1|~a(1)|~a.(1)
++ answer A :: ~=a.|~isa.|~answerisa
+A: Using the distributive law: (A + B).(A + B') = A + B.B'. Now B.B' = 0, so this is A + 0. The answer is A.

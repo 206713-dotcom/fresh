@@ -67,9 +67,9 @@ const LitFigs = (() => {
   function lines(fig) {
     const web = fig.querySelector(".lf-web"), svg = fig.querySelector(".lf-lines"), c = fig.querySelector(".is-centre");
     if (!web || !svg || !c) return;
-    const W = web.getBoundingClientRect(), mid = el => { const r = el.getBoundingClientRect(); return [r.left - W.left + r.width / 2, r.top - W.top + r.height / 2]; };
+    const W = web.getBoundingClientRect(), z = W.width / web.offsetWidth || 1, mid = el => { const r = el.getBoundingClientRect(); return [(r.left - W.left + r.width / 2) / z, (r.top - W.top + r.height / 2) / z]; };   // z: the page is scaled up on large screens
     const [cx, cy] = mid(c);
-    svg.setAttribute("viewBox", `0 0 ${W.width} ${W.height}`);
+    svg.setAttribute("viewBox", `0 0 ${W.width / z} ${W.height / z}`);
     svg.innerHTML = [...web.querySelectorAll(".lf-who:not(.is-centre)")].map(el => { const [x, y] = mid(el); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`; }).join("");
   }
   let ro = null;

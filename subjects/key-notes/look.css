@@ -1,0 +1,137 @@
+/* Key Notes on screen, loaded after kn.css (print keeps kn.css alone): each subject is a field of its own colour with its own drawing (art.js).
+   From 1700px the page is scaled up by --z, so 100vh inside it is divided by --z. */
+:root { --field: var(--hue); --z: 1; --side: max(18px, 4%); }
+html.night { --field: color-mix(in srgb, var(--hue) 72%, #0c100e); }
+body, html.night body { background: var(--ground); }
+html.night body { background: #101312; }
+main { max-width: none; padding: 0 0 7rem; zoom: var(--z); }
+
+/* ---------- the top of a page ---------- */
+.kn-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44%); align-items: center; gap: 0 3%; padding: 0 var(--side); min-height: clamp(250px, 21vw, 380px); overflow: hidden; background: var(--field); color: #fff; }
+.kn-hero { padding: 26px 0 30px; }
+.kn-head .kn-kick, .kn-head .kn-lede, .kn-crumbs a { color: #fff; }
+.kn-head .kn-lede { max-width: 38em; font-size: 18px; }
+.kn-crumbs a { min-height: 32px; text-underline-offset: 3px; }
+.kn-head :focus-visible { outline-color: #ffd65a; }
+.kn-head h1 { font-size: clamp(36px, 4.4vw, 68px); }
+.kn-head .kn-art { justify-self: center; align-self: stretch; width: 100%; height: 100%; max-height: 330px; padding: 22px 0; overflow: visible; }
+.kn-first { min-height: clamp(300px, 27vw, 440px); --field: #1d4a2d; }
+html.night .kn-first { --field: #163a23; }
+.kn-first h1 { font-size: clamp(42px, 6.2vw, 96px); }
+.kn-first svg { align-self: end; display: block; width: 100%; max-height: clamp(280px, 26vw, 430px); margin-bottom: -12px; }
+
+/* ---------- every subject ---------- */
+.kn-areas { display: grid; gap: 34px 26px; padding: 30px var(--side) 0; }
+.kn-area { min-width: 0; margin: 0; }
+.kn-area .kn-group { margin: 0 0 12px; font: 500 24px/1.2 var(--ui); }
+.kn-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin: 0; }
+.kn-tile { container-type: inline-size; position: relative; display: flex; flex-direction: column; justify-content: center; grid-column: span 3; min-height: 0; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--tile); color: #fff; box-shadow: 0 1px 2px rgba(20, 34, 26, .2); transition: transform .18s, box-shadow .18s; }
+html.night .kn-tile { background: color-mix(in srgb, var(--tile) 78%, #0c100e); }
+.kn-tile b { display: block; padding: 16px 16px 0; font: 500 20px/1.15 var(--ui); text-wrap: balance; }
+.kn-tile span { display: block; padding: 4px 16px 0; font-size: 15px; color: #fff; }
+.kn-tile .kn-art { display: block; width: 88%; margin: auto auto 14px; padding-top: 12px; transition: transform .25s; }
+@container (min-width: 300px) {
+  .kn-tile b { width: 50%; padding: 20px 0 0 20px; font-size: 23px; }
+  .kn-tile span { width: 48%; padding: 6px 0 20px 20px; }
+  .kn-tile .kn-art { position: absolute; right: 3%; top: 50%; width: 47%; margin: 0; padding: 0; translate: 0 -50%; }
+}
+.kn-tile:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(20, 34, 26, .24); }
+.kn-tile:hover .kn-art { transform: scale(1.04) rotate(-1deg); }
+.kn-tile:active { transform: none; }
+.kn-tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 1099px) {   /* five make three and two, four make two and two */
+  [data-n="5"] .kn-tile:nth-child(-n+3), [data-n="3"] .kn-tile { grid-column: span 2; }
+}
+@media (max-width: 1099px) and (min-width: 621px) {
+  [data-n="4"] .kn-tile, [data-n="2"] .kn-tile, [data-n="5"] .kn-tile:nth-child(n+4) { min-height: 150px; }
+}
+@media (max-width: 620px) {   /* two across, an odd one first at full width */
+  .kn-areas { gap: 26px; padding-top: 22px; }
+  .kn-tiles { gap: 10px; }
+  .kn-tiles .kn-tile.kn-tile { grid-column: span 3; }
+  .kn-area:is([data-n="5"], [data-n="3"]) .kn-tile.kn-tile:first-child { grid-column: 1 / -1; min-height: 138px; }
+  .kn-tile b { padding: 14px 14px 0; font-size: 19px; } .kn-tile span { padding-inline: 14px; }
+}
+@media (min-width: 1100px) {
+  .kn-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kn-area { grid-column: 1 / -1; }
+  .kn-area[data-n="2"] { grid-column: auto; }
+  .kn-tiles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .kn-tiles .kn-tile { grid-column: auto; min-height: 168px; }
+}
+
+/* ---------- a subject: tools, the topics down the side, the cards ---------- */
+.kn-tools { gap: 10px; margin: 20px var(--side) 0; }
+.kn-tools input { max-width: 460px; height: 48px; border-radius: 14px; font-size: 17px; }
+.kn-tools button { min-height: 48px; border-radius: 14px; font-size: 16px; transition: background-color .15s, border-color .15s; }
+.kn-tools button:hover { background: var(--tint); } .kn-tools button[aria-pressed="true"]:hover { background: var(--hue); }
+.kn-tools button:active { transform: translateY(1px); }
+.kn-seg button:first-child { border-radius: 14px 0 0 14px; } .kn-seg button:last-child { border-radius: 0 14px 14px 0; }
+.kn-found { min-height: 0; margin: 10px var(--side); } .kn-found:empty { margin: 9px 0; }
+.kn-layout { padding: 0 var(--side); }
+.kn-side { display: none; }
+.kn-list { gap: 12px; }
+.kn-group { font-size: 23px; }
+.kn-topic { border-radius: 18px; }
+.kn-topic > summary { min-height: 68px; padding: 11px 20px 11px 14px; transition: background-color .15s; }
+.kn-topic > summary b { min-width: 46px; height: 46px; font-size: 18px; }
+.kn-topic > summary span { font-size: 20px; } .kn-topic > summary i { font-size: 15px; }
+.kn-topic[open] > summary { background: var(--field); color: #fff; }
+.kn-topic[open] > summary b { background: #fff; color: var(--hue); }
+.kn-topic[open] > summary i { color: #fff; } .kn-topic[open] > summary::after { border-color: #fff; }
+.kn-topic[open] > summary:focus-visible { outline-color: #ffd65a; }
+/* a gap between cards but none at the foot of a column */
+.kn-card:not([hidden]) ~ .kn-card { margin-top: 16px; }
+/* cards run down each column, so tall and short ones leave no holes; a topic with one or two cards sets its points in columns instead */
+.kn-grid { display: block; columns: var(--n, 9) 350px; column-gap: 16px; padding: 16px; border: 0; background: color-mix(in srgb, var(--hue) 7%, var(--ground)); }
+.kn-card { container-type: inline-size; margin: 0; padding: 0; border: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgba(20, 34, 26, .16), 0 6px 18px rgba(20, 34, 26, .07); }
+.kn-card header { align-items: center; gap: 12px; margin: 0; padding: 13px 18px; background: var(--tint); }
+.kn-code { padding: 3px 10px; border-radius: 9px; background: var(--hue); color: #fff; font-size: 15px; }
+.kn-card h3 { font-size: 19px; text-wrap: balance; }
+.kn-card ul { gap: 9px; padding: 16px 18px 18px; }
+.kn-card li { font-size: 16.5px; line-height: 1.5; }
+.kn-tag { font-size: 13px; }
+.kn-watch { position: relative; margin: 0 14px 14px; padding: 12px 15px 13px 52px; border: 0; border-radius: 12px; font-size: 16px; }
+.kn-watch b { font-size: 15px; }
+.kn-watch::before { content: ""; position: absolute; left: 14px; top: 14px; width: 26px; height: 24px; background: var(--warn-k); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.kn-watch::after { content: "!"; position: absolute; left: 14px; top: 17px; width: 26px; text-align: center; color: var(--warn); font: 700 17px/22px var(--sans); }
+.kn-card footer { gap: 8px; margin: 0; padding: 0 14px 15px; }
+.kn-card footer a { min-height: 44px; padding: 5px 15px; border-radius: 12px; font-size: 15px; transition: background-color .15s; }
+.kn-card footer a:hover { background: var(--pen); text-decoration: none; }
+.kn-card footer .kn-go:hover { background: color-mix(in srgb, var(--hue) 84%, #000); }
+.kn-card footer a:active { transform: translateY(1px); }
+@container (min-width: 720px) { .kn-card ul { display: block; columns: 2; column-gap: 34px; } .kn-card li { margin-bottom: 10px; break-inside: avoid; } }
+@container (min-width: 1200px) { .kn-card ul { columns: 3; } }
+
+@media (min-width: 1200px) {
+  .kn-layout { display: grid; grid-template-columns: clamp(250px, 21%, 330px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .kn-side { position: sticky; top: 14px; display: grid; gap: 2px; max-height: calc(100vh / var(--z) - 92px); padding: 10px; overflow-y: auto; overscroll-behavior: contain; border-radius: 18px; background: var(--card); box-shadow: 0 1px 2px rgba(20, 34, 26, .16), 0 6px 18px rgba(20, 34, 26, .07); font: 400 16.5px/1.25 var(--ui); }
+  .kn-side b { padding: 12px 10px 4px; font-weight: 600; font-size: 15px; color: var(--ink-2); } .kn-side b:first-child { padding-top: 6px; }
+  .kn-side a { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 11px; align-items: center; min-height: 46px; padding: 5px 10px 5px 6px; border-radius: 11px; color: var(--ink); text-decoration: none; }
+  .kn-side i { display: grid; place-items: center; min-width: 34px; height: 34px; border-radius: 9px; background: var(--tint); color: var(--on); font: 600 15px var(--ui); }
+  .kn-side a:hover { background: var(--tint); }
+  .kn-side a.is-open { font-weight: 500; } .kn-side a.is-open i { background: var(--hue); color: #fff; }
+  .kn-side a:focus-visible { outline-offset: -3px; }
+}
+@media (max-width: 900px) and (min-width: 621px) { .kn-tools input { flex-basis: 100%; max-width: none; } }
+@media (max-width: 620px) {
+  .kn-head { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .kn-head .kn-hero { padding: 16px 0 0; }
+  .kn-head .kn-lede { font-size: 17px; } .kn-crumbs { margin-bottom: 8px; }
+  .kn-head .kn-art { height: 178px; padding: 14px 0 18px; }
+  .kn-first svg { max-height: 225px; margin-top: 14px; }
+  .kn-tools { gap: 8px; margin-top: 14px; }
+  .kn-topic > summary { min-height: 62px; padding-inline: 10px 16px; } .kn-topic > summary b { min-width: 42px; height: 42px; font-size: 17px; } .kn-topic > summary span { font-size: 18px; }
+  .kn-grid { padding: 10px; } .kn-card { padding: 0; } .kn-card:not([hidden]) ~ .kn-card { margin-top: 10px; } .kn-card header { padding: 12px 14px; } .kn-card ul { padding: 14px 14px 16px; } .kn-watch { margin: 0 10px 12px; } .kn-card footer { padding: 0 10px 12px; }
+}
+@media (min-width: 1700px) {
+  :root { --z: 1.06; }
+  .kn-areas { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .kn-area[data-n="3"] { grid-column: span 3; } .kn-area[data-n="2"] { grid-column: span 2; }
+}
+@media (min-width: 1900px) { :root { --z: 1.12; } }
+@media (min-width: 2200px) { :root { --z: 1.2; } }
+@media (min-width: 2500px) { :root { --z: 1.28; } }
+@media (min-width: 3000px) { :root { --z: 1.55; } }
+@media (min-width: 3700px) { :root { --z: 1.9; } }
+@media (prefers-reduced-motion: reduce) { .kn-tile, .kn-tile .kn-art { transition: none; } .kn-tile:hover, .kn-tile:hover .kn-art { transform: none; } }

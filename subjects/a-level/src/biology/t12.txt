@@ -1,0 +1,187 @@
+# 12 | A2 | Energy and respiration
+
+== 12.1 | Energy | Why cells need ATP, and what RQ tells you about the fuel being used.
+S: ATP carries small, useful amounts of energy from respiration to every job in the cell. The respiratory quotient, measured with a respirometer, shows which substrate is being respired.
+<<<
+## Why living things need energy
+- **Active transport**, such as the sodium–potassium pump
+- **Movement**, such as muscle contraction and the movement of vesicles
+- **Anabolic reactions**, which build large molecules from small ones, such as DNA replication and protein synthesis
+
+## ATP, the universal energy currency
+ATP is a phosphorylated nucleotide: adenine, ribose and three phosphates.
+!eq ATP + H_{2}O → ADP + P_{i} | Hydrolysis releases 30.5 kJ mol^{−1}.
+| Feature | Why it matters |
+| loses its end phosphate easily by hydrolysis | energy is released at once, where it is needed |
+| releases a small amount of energy | little is wasted as heat |
+| small and soluble | moves easily within the cell |
+| quickly re-made from ADP and P_{i} | a small amount is used again and again |
+| used by all cells in all kinds of reaction | it is *universal* |
+
+## Two ways to make ATP
+1. **Substrate-linked phosphorylation**: a phosphate group is passed directly from another molecule to ADP, as in glycolysis and the Krebs cycle.
+2. **Chemiosmosis**: protons flow through ATP synthase in the membranes of mitochondria and chloroplasts.
+
+## Energy values of fuels
+!def Respiratory substrate | An organic molecule that is broken down in respiration to release energy for making ATP.
+| Substrate | Energy / kJ g^{−1} | Typical RQ |
+| Carbohydrate | 15.8 | 1.0 |
+| Lipid | 39.4 | 0.7 |
+| Protein | 17.0 | 0.9 |
+Most ATP comes from hydrogen passed to NAD and FAD. Lipids have **more hydrogen atoms (C–H bonds) per gram**, so they make more reduced NAD, and more ATP by oxidative phosphorylation.
+
+## Respiratory quotient
+!def Respiratory quotient (RQ) | The number of moles of carbon dioxide given out divided by the number of moles of oxygen taken in, in the same time.
+!eq RQ = [[CO_{2} produced|O_{2} taken in]] | Use moles or volumes.
+!eg Glucose: C_{6}H_{12}O_{6} + 6O_{2} → 6CO_{2} + 6H_{2}O, so RQ = 6 ÷ 6 = **1.0**. Oleic acid, a fatty acid: C_{18}H_{34}O_{2} + 25.5O_{2} → 18CO_{2} + 17H_{2}O, so RQ = 18 ÷ 25.5 = **0.71**.
+An RQ **above 1** shows that some anaerobic respiration is happening, as in yeast: carbon dioxide is made without oxygen being used.
+
+## Measuring RQ with a respirometer
+Put germinating seeds or blowfly larvae in a sealed tube joined to a capillary tube holding a drop of coloured liquid, with a control tube to balance changes in temperature and pressure.
+1. **With soda lime**, which absorbs CO_{2}: the fall in volume is the **oxygen taken in**, *x*.
+2. **Without soda lime**, same time and temperature: the change in volume, *y*, is the difference between O_{2} taken in and CO_{2} given out.
+!eq RQ = [[x − y|x]] | y is positive when the volume falls. If the volume does not change, y = 0 and RQ = 1.
+The volume moved is the distance the liquid moves × πr², where r is the radius of the tube.
+>>>
+W: Energy is never "made" or "produced". ATP is made; energy is released or transferred.
+W: ATP is not a long-term store. Cells store energy as glycogen, starch or lipid.
+W: In a respirometer with soda lime, the liquid moves because oxygen is taken in, not because carbon dioxide is given out.
+M: Why lipid has a higher energy value :: more **hydrogen** atoms or **C–H bonds** per gram, so more **reduced NAD** and more **ATP** by **oxidative phosphorylation**
+M: Define RQ :: **carbon dioxide produced ÷ oxygen taken in**, in the same time
+C: What is the RQ for C₁₆H₃₂O₂ + 23O₂ → 16CO₂ + 16H₂O? | 0.62 | *0.70 | 1.00 | 1.44 | 16 ÷ 23 = 0.70, typical of a lipid.
+C: Which molecule has the most energy per gram? | glucose | protein | starch | *triglyceride | It has the most hydrogen.
+C: What does soda lime do in a respirometer? | absorbs oxygen | *absorbs carbon dioxide | gives out oxygen | keeps temperature steady | So the change in volume is due to oxygen alone.
+C: What does an RQ of 1.4 for yeast suggest? | it is respiring lipid | it is respiring protein | *some respiration is anaerobic | it has stopped respiring | Extra carbon dioxide comes from ethanol fermentation.
+C: Which is an anabolic reaction? | digestion of starch | *protein synthesis | hydrolysis of ATP | glycolysis | Anabolic reactions build larger molecules.
+Q: [4] Explain why ATP is suitable as the universal energy currency.
++ hydrolysed easily to release energy at once :: hydrolys
++ releases energy in small amounts, so little is wasted :: small amount|small packet|30.5|little waste
++ small and soluble, moves in the cell :: soluble|small molecule
++ re-made quickly from ADP :: adp|recycled|regenerat|re made
++ used by all cells in many reactions :: all cells|all organisms|every cell|many reactions
+A: ATP is easily hydrolysed to release energy where it is needed. It releases energy in small amounts, so little is wasted as heat. It is small and soluble, so it moves easily through the cell, and it can be quickly regenerated from ADP and phosphate.
+Q: [3] Seeds in a respirometer with soda lime take in 12 mm³ of oxygen a minute. Without soda lime the volume falls by 3 mm³ a minute. Calculate the RQ and suggest what is being respired.
++ carbon dioxide given out is 12 − 3 = 9 mm³ :: =9|9 mm
++ RQ = 9 ÷ 12 = 0.75 :: 0.75
++ mostly lipid, perhaps with some carbohydrate or protein :: lipid|fat|oil
+A: Carbon dioxide given out is 12 − 3 = 9 mm³ a minute. RQ = 9 ÷ 12 = 0.75. This is close to 0.7, so the seeds are respiring mostly lipid.
+
+== 12.2 | Glycolysis, the link reaction and the Krebs cycle | Follow the carbon from glucose to carbon dioxide.
+S: Respiration takes hydrogen away from glucose step by step. The first three stages make a little ATP and a lot of reduced NAD and reduced FAD, which carry hydrogen to the final stage.
+<<<
+## Where each stage happens
+| Stage | Place in a eukaryotic cell |
+| Glycolysis | cytoplasm |
+| Link reaction | mitochondrial matrix |
+| Krebs cycle | mitochondrial matrix |
+| Oxidative phosphorylation | inner mitochondrial membrane |
+
+## Glycolysis
+!flow Glucose (6C) to pyruvate (3C) | Glucose is phosphorylated using 2 ATP | Fructose 1,6-bisphosphate (6C) forms and splits | Two triose phosphates (3C) | They are oxidised: hydrogen goes to NAD | Two pyruvate (3C)
+For each glucose:
+- ATP: 2 used, 4 made by substrate-linked phosphorylation, so a **net gain of 2 ATP**
+- **2 reduced NAD**
+- 2 pyruvate
+Adding phosphate first makes glucose more reactive and stops it leaving the cell. No oxygen is needed.
+
+## The link reaction
+When oxygen is available, pyruvate enters the mitochondrial matrix by active transport. It loses a carbon as CO_{2} (**decarboxylation**) and hydrogen (**dehydrogenation**). The 2C acetyl group joins **coenzyme A**.
+!eq pyruvate + NAD + CoA → acetyl CoA + CO_{2} + reduced NAD | This happens twice for each glucose.
+Coenzyme A carries the acetyl group to the Krebs cycle and is then used again.
+
+## The Krebs cycle
+!cycle One turn of the Krebs cycle | Acetyl (2C) joins oxaloacetate (4C) | Citrate (6C) forms | Decarboxylation: 2 CO₂ leave; dehydrogenation: NAD and FAD are reduced | 1 ATP is made; oxaloacetate (4C) is regenerated
+| For each turn | For each glucose (two turns) |
+| 2 CO_{2} | 4 CO_{2} |
+| 3 reduced NAD | 6 reduced NAD |
+| 1 reduced FAD | 2 reduced FAD |
+| 1 ATP, substrate-linked | 2 ATP |
+**Decarboxylation** removes carbon dioxide. **Dehydrogenation** removes hydrogen, which reduces the coenzymes NAD and FAD. These carry hydrogen to the carriers in the inner mitochondrial membrane.
+!key The purpose of these stages is not mainly to make ATP. It is to load NAD and FAD with hydrogen.
+>>>
+W: Glycolysis is in the cytoplasm, not the mitochondrion.
+W: Everything after fructose bisphosphate splits happens twice for each glucose.
+W: NAD is reduced when it gains hydrogen. Write "reduced NAD".
+M: Role of NAD :: **hydrogen carrier**; is **reduced** and takes hydrogen to the **inner mitochondrial membrane**
+M: Role of coenzyme A :: carries the **acetyl (2C)** group from the **link reaction** to the **Krebs cycle**
+M: Why glucose is phosphorylated :: makes it **more reactive** (lowers activation energy), so it can be **split**
+C: What is the net gain of ATP in glycolysis for each glucose? | 1 | *2 | 4 | 38 | Four are made but two are used.
+C: What does oxaloacetate combine with in the Krebs cycle? | pyruvate | carbon dioxide | *an acetyl group from acetyl CoA | citrate | 4C + 2C gives citrate, 6C.
+C: How many molecules of CO2 are released from one glucose in the link reaction? | 1 | *2 | 4 | 6 | One for each of the two pyruvates.
+C: What is dehydrogenation? | loss of water | *loss of hydrogen | loss of carbon dioxide | loss of oxygen | The hydrogen passes to NAD or FAD.
+C: In which stage is FAD reduced? | glycolysis | link reaction | *Krebs cycle | all three | One reduced FAD forms for each turn.
+Q: [4] Outline what happens to pyruvate in the link reaction.
++ it enters the matrix of the mitochondrion :: matrix|mitochondri
++ carbon dioxide is removed, decarboxylation :: decarboxylat|carbon dioxide
++ hydrogen is removed, NAD is reduced :: reduced nad|dehydrogenat|hydrogen
++ the acetyl group combines with coenzyme A :: coenzyme a|acetyl
+A: Pyruvate enters the matrix of the mitochondrion. It is decarboxylated, releasing carbon dioxide, and dehydrogenated, so NAD is reduced. The 2C acetyl group combines with coenzyme A to form acetyl CoA.
+
+== 12.3 | Oxidative phosphorylation and anaerobic respiration | Protons, ATP synthase, and what cells do without oxygen. (Syllabus 12.2)
+S: Electrons from hydrogen release energy as they pass along a chain, and that energy pumps protons. When they flow back through ATP synthase, most of the cell's ATP is made. Without oxygen the chain stops, and only glycolysis can go on.
+<<<
+## Oxidative phosphorylation
+!fig etc | Protons pumped out by the chain can only return through ATP synthase.
+1. Reduced NAD and reduced FAD release hydrogen at the **inner mitochondrial membrane**. It splits into **protons (H^{+}) and electrons**.
+2. Electrons pass along the **electron transport chain**, losing energy at each carrier.
+3. The energy **pumps protons** from the matrix into the intermembrane space, making a steep **proton gradient**.
+4. Protons diffuse back through **ATP synthase**. This turns the enzyme, which joins ADP and P_{i} to make ATP. This is **chemiosmosis**.
+5. **Oxygen** is the final electron acceptor. It takes electrons and protons to form **water**.
+
+## The mitochondrion fits its job
+| Structure | Function |
+| Folded inner membrane (**cristae**) | large surface area for carriers and ATP synthase |
+| Inner membrane does not let protons through | keeps the gradient |
+| Narrow intermembrane space | protons build up to a high concentration quickly |
+| **Matrix** with enzymes | link reaction and Krebs cycle |
+| Circular DNA and 70S ribosomes | make some of its own proteins |
+Active cells, such as muscle, have many mitochondria with many cristae.
+
+## Without oxygen
+With no oxygen to accept electrons, the chain stops. Reduced NAD cannot unload its hydrogen, so **NAD runs out**, and the link reaction and Krebs cycle stop too. Cells must regenerate NAD to keep **glycolysis** going.
+| | Ethanol fermentation | Lactate fermentation |
+| Where | yeast, plant roots in flooded soil | mammalian muscle |
+| Steps | pyruvate is decarboxylated to **ethanal**, which is reduced to **ethanol** | pyruvate is reduced to **lactate** |
+| Hydrogen from | reduced NAD | reduced NAD |
+| CO_{2} given out | yes | no |
+| Can be reversed? | no | yes: lactate is oxidised in the liver when oxygen is available |
+After hard exercise you go on breathing deeply. The extra oxygen is used to break down lactate, to refill haemoglobin and myoglobin, and to re-make ATP.
+
+## Why aerobic respiration gives more energy
+In anaerobic respiration glucose is only **partly broken down**, so much energy stays in ethanol or lactate. Only the 2 ATP from glycolysis are gained. In aerobic respiration glucose is fully oxidised and the reduced coenzymes drive oxidative phosphorylation.
+
+## Rice in flooded fields
+- Stems grow quickly in length, stimulated by ethene and gibberellin, so leaves stay above water.
+- **Aerenchyma**, tissue with large air spaces, lets oxygen diffuse down to the roots.
+- Root cells carry out **ethanol fermentation**, tolerate high ethanol, and make more alcohol dehydrogenase to break it down.
+
+## Two practicals
+**Yeast and a redox indicator.** DCPIP and methylene blue are blue when oxidised and colourless when reduced. They accept hydrogen from respiring yeast in place of NAD, so the faster the blue disappears, the faster the respiration. Change the temperature or the concentration of glucose and keep all else the same.
+**Respirometer.** With soda lime in the tube, measure oxygen uptake by seeds or larvae at different temperatures, leaving time at each for them to adjust.
+>>>
+W: Oxygen is used at the very end only. It does not join with carbon to make the carbon dioxide.
+W: Protons are pumped out of the matrix and diffuse back into it. Do not reverse this.
+W: Lactate fermentation gives out no carbon dioxide.
+M: Role of oxygen :: **final electron acceptor**; combines with **electrons and protons** to form **water**
+M: Why the Krebs cycle stops without oxygen :: **reduced NAD** is not oxidised, so there is **no NAD** to accept hydrogen
+M: Chemiosmosis :: **protons** move down their **gradient** through **ATP synthase**, giving energy to make ATP
+C: Where do protons build up in a mitochondrion? | matrix | *intermembrane space | cytoplasm | cristae carriers | They are pumped there from the matrix.
+C: What happens to DCPIP in respiring yeast? | it is oxidised and turns blue | *it is reduced and turns colourless | it absorbs carbon dioxide | it is respired | It takes the hydrogen that NAD would carry.
+C: Which substance is reduced in ethanol fermentation? | pyruvate | ethanol | *ethanal | carbon dioxide | Ethanal accepts hydrogen from reduced NAD.
+C: A poison makes the inner membrane leaky to protons. What happens? | more ATP is made | *less ATP is made | electrons stop at once | glycolysis stops | The gradient is lost, so few protons pass through ATP synthase.
+C: What is aerenchyma? | thick bark | *tissue with large air spaces | a type of root hair | an enzyme | It lets oxygen reach submerged roots.
+Q: [6] Describe how ATP is made in oxidative phosphorylation.
++ reduced NAD and FAD release hydrogen :: reduced nad|reduced fad|release hydrogen
++ which splits into protons and electrons :: electrons
++ electrons pass along the transport chain, releasing energy :: chain|carriers
++ energy pumps protons into the intermembrane space :: intermembrane|pump
++ protons diffuse through ATP synthase, chemiosmosis :: synthase|chemiosmosis
++ oxygen is the final acceptor, forming water :: water
+A: Reduced NAD and reduced FAD release hydrogen, which splits into protons and electrons. The electrons pass along the electron transport chain and release energy. This energy pumps protons into the intermembrane space, giving a proton gradient. The protons diffuse back through ATP synthase, which provides the energy to join ADP and phosphate. Oxygen is the final electron acceptor and forms water.
+Q: [4] Explain how rice plants are adapted to grow with their roots under water.
++ aerenchyma with air spaces :: aerenchyma|air space
++ lets oxygen diffuse to the roots :: oxygen
++ roots carry out ethanol fermentation, or anaerobic respiration :: anaerobic|fermentation
++ cells tolerate ethanol or break it down with alcohol dehydrogenase :: tolera|dehydrogenase
++ fast stem growth keeps leaves above the surface :: stem|leaves above
+A: Rice has aerenchyma, with large air spaces through which oxygen diffuses down to the roots. Root cells can respire anaerobically by ethanol fermentation, and they tolerate high levels of ethanol. The stems grow quickly, so the leaves stay in the air.

@@ -42,6 +42,10 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <link rel="stylesheet" href="../gis-points.css?v=8">
 <script src="../gis-points.js?v=23"></script>
 <script src="../fresh-class.js?v=2" data-subject="english-literature" defer></script>
+<script src="../subjects/a-level/embed.js?v=1" data-subject="english-literature" data-show="#history-study-bar"></script>
+<script src="look-art.js?v=1" defer></script>
+<script src="look-plates.js?v=1" defer></script>
+<script src="look.js?v=1" defer></script>
 <script src="content.js?v=library1" defer></script>
 <script src="practice-sets.js?v=varied-practice" defer></script>
 <script src="poem-reader.js?v=2" defer></script>
@@ -64,24 +68,24 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <script src="set-text-path.js?v=1" defer></script>
 <script src="set-text-path-hullabaloo.js?v=3" defer></script>
 <script src="set-text-path-midsummer.js?v=2" defer></script>
-<script src="lit-video.js?v=9" defer></script>
-<script src="library.js?v=path1" defer></script>
+<script src="lit-video.js?v=10" defer></script>
+<script src="library.js?v=look1" defer></script>
 <script src="marking.js?v=own-1" defer></script>
 <script src="mcq-bank.js?v=techniques" defer></script>
 <script src="poem-themes.js?v=1" defer></script>
-<script src="revision.js?v=themes1" defer></script>
+<script src="revision.js?v=look1" defer></script>
 <script src="mistakes.js?v=1" defer></script>
 <script src="poem-lines.js?v=9" defer></script>
 <script src="quote-practice.js?v=planner-1" defer></script>
 <script src="lit-film-icons.js?v=1" defer></script>
 <script src="lit-film.js?v=8" defer></script>
 <script src="lit-reader.js?v=1" defer></script>
-<script src="lit-figs.js?v=2" defer></script>
-<script src="lit-poems.js?v=4" defer></script>
-<script src="lit-novel.js?v=2" defer></script>
-<script src="course.js?v=12" defer></script>
-<script src="lit-menu.js?v=1" defer></script>
-<script src="app.js?v=course3" defer></script>
+<script src="lit-figs.js?v=3" defer></script>
+<script src="lit-poems.js?v=5" defer></script>
+<script src="lit-novel.js?v=3" defer></script>
+<script src="course.js?v=15" defer></script>
+<script src="lit-menu.js?v=4" defer></script>
+<script src="app.js?v=look3" defer></script>
 <link rel="stylesheet" href="study-navigation.css?v=varied-practice">
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="devices.css?v=devices1">
@@ -105,6 +109,8 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <link rel="stylesheet" href="poem-lines.css?v=7">
 <link rel="stylesheet" href="lit-video.css?v=2">
 <link rel="stylesheet" href="lit-menu.css?v=1">
+<link rel="stylesheet" href="look.css?v=3">
+<script src="../figs/place.js?v=2" data-subject="literature" defer></script>
 </head>
 <body class="history-gallery" data-edition="literature" data-edition-entrance>
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
@@ -141,8 +147,8 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <main id="main" tabindex="-1">
 <div id="home">
 <section id="history-home" class="history-view start" aria-labelledby="history-title">
-  <div class="history-course-hero">
-    <canvas id="orb" aria-hidden="true"></canvas>
+  <div class="history-course-hero lk-hero">
+    <canvas id="orb" aria-hidden="true"></canvas><p id="history-orb-name" hidden></p><div id="history-orb-chips" hidden></div>
     <div class="start-top">
       <a class="dev-btn" href="#history-settings">Course settings</a>
       <span class="history-home-spacer"></span>
@@ -154,51 +160,37 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
         <nav class="xp-panel" id="history-explore" aria-label="Explore Literature in English" inert>
           <button type="button" class="xp-x" aria-label="Close Explore">×</button>
           <div class="xp-head"><div><span class="xp-k">Literature Desk</span><h3>Where do you want to go?</h3></div>
-            <div class="xp-stages"><a href="#lessons" style="--c:var(--gallery-action);--i:0">IGCSE</a></div>
+            <div class="xp-stages"><a href="#lessons" style="--c:var(--gallery-action);--i:0">IGCSE</a><a href="#a-level" style="--c:var(--gallery-action);--i:1">A Level</a></div>
           </div>
           <div class="xp-grid" id="history-explore-links"></div>
         </nav>
         <div class="xp-dim" aria-hidden="true"></div>
       </div>
-      <a class="lab-card" href="#anthology">
-        <span class="lab-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none">
-          <defs><radialGradient id="history-paper-glow"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bfe9c9" stop-opacity="0"/></radialGradient></defs>
-          <circle cx="60" cy="60" r="56" fill="url(#history-paper-glow)"/>
-          <path d="M35 27h37l13 13v49H35z" fill="#fbfefb" stroke="#12301e" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M72 27v13h13M45 48h25M45 58h19M45 68h13" stroke="#12301e" stroke-width="2.4" stroke-linecap="round"/>
-          <circle class="history-lens" cx="76" cy="73" r="13" fill="#bfe9c9" fill-opacity=".8" stroke="#1e8a4f" stroke-width="2.4"/>
-          <path class="history-lens" d="m86 83 10 10" stroke="#1e8a4f" stroke-width="3" stroke-linecap="round"/>
-          <circle class="lab-p p1" cx="93" cy="40" r="3" fill="#f09a2e"/><circle class="lab-p p2" cx="101" cy="31" r="2.2" fill="#f09a2e"/>
-        </svg></span>
-        <span class="lab-txt"><span class="lab-kick">Paper 1 · Songs of Ourselves</span><b>Poems line by line</b><span class="lab-sub">Tap any line for its note</span><span class="lab-go">Open the anthology <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-      </a>
     </div>
-    <div class="start-main">
-      <div class="start-copy">
-        <p class="eyebrow">Cambridge IGCSE Literature in English 0475</p>
+    <div class="lk-hero-in">
+      <div class="lk-hero-copy">
         <h1 id="history-title">Understand how writers shape meaning.</h1>
-        <p class="lede">Explore the poems, prose and plays behind Cambridge IGCSE Literature in English.</p>
-        <nav class="stage-pick lit-stages" aria-label="Your course"><a href="#course/poetry" style="--c:#1e8a4f"><b>Poetry</b><i>Paper 1</i><i><span data-lit-n="poetry"></span> lessons</i></a><a href="#course/prose" style="--c:#2f7fc4"><b>Prose</b><i>Paper 1</i><i><span data-lit-n="prose"></span> lessons</i></a><a href="#course/drama" style="--c:#c0612b"><b>Drama</b><i>Drama paper</i><i><span data-lit-n="drama"></span> lessons</i></a><a href="#course/skills" style="--c:#8a4fb8"><b>Unseen &amp; essays</b><i>All papers</i><i><span data-lit-n="skills"></span> lessons</i></a></nav>
+        <div><p class="eyebrow">Cambridge IGCSE Literature in English 0475</p>
         <div class="start-cta">
           <a class="btn" href="#course">Start learning <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#anthology">Poems line by line</a>
           <a class="btn ghost" href="#texts">Explore a set text</a>
           <a class="btn ghost" href="../subjects/key-notes/#english-literature">Key notes</a>
-        </div>
+          <a class="btn ghost" href="#a-level">A Level</a>
+        </div></div>
       </div>
+      <!-- the four stages, as four books on the shelf; look-art.js draws the covers -->
+      <nav class="lk-shelf" aria-label="Your course">
+        <a href="#course/poetry" data-pick="poems"><span class="lk-cover" data-art="cover:poems" aria-hidden="true"></span><span class="lk-label"><b>Poetry</b><i>Songs of Ourselves</i><small>Paper 1, <span data-lit-n="poetry"></span> lessons</small></span></a>
+        <a href="#course/prose" data-pick="novel"><span class="lk-cover" data-art="cover:novel" aria-hidden="true"></span><span class="lk-label"><b>Prose</b><i>Hullabaloo in the Guava Orchard</i><small>Paper 1, <span data-lit-n="prose"></span> lessons</small></span></a>
+        <a href="#course/drama" data-pick="play"><span class="lk-cover" data-art="cover:play" aria-hidden="true"></span><span class="lk-label"><b>Drama</b><i>A Midsummer Night’s Dream</i><small>Drama paper, <span data-lit-n="drama"></span> lessons</small></span></a>
+        <a href="#course/skills" data-pick="essays"><span class="lk-cover" data-art="cover:essays" aria-hidden="true"></span><span class="lk-label"><b>Unseen &amp; essays</b><i>New texts and essay writing</i><small>All papers, <span data-lit-n="skills"></span> lessons</small></span></a>
+      </nav>
     </div>
-    <div class="start-foot">
-      <details class="live-note"><summary>Live course guide</summary><div><p>Choose a stage to reveal an illustrated course card. Swipe across the illustration or use the stage buttons to move between stages.</p></div></details>
-      <div class="orb-ctl">
-        <p class="orb-name" id="history-orb-name" aria-live="polite"></p>
-        <div class="orb-chips" id="history-orb-chips" role="group" aria-label="Choose a stage"></div>
-        <p class="orb-key"><span><i style="background:var(--gallery-action)"></i>Context</span><span><i style="background:var(--gallery-accent)"></i>Selected stage</span><span>swipe to browse</span></p>
-      </div>
-    </div>
-    <a class="scroll-cue" href="#history-home-more">Choose what to revise <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
   <div class="home-more" id="history-home-more">
     <section class="lit-start" aria-labelledby="lit-start-title">
-      <header><p class="kicker">Start here</p><h2 id="lit-start-title">What are you revising?</h2><a id="lit-resume" class="lit-resume" href="#anthology" hidden>Pick up where you left off: <b></b> <span aria-hidden="true">→</span></a></header>
+      <header><h2 id="lit-start-title">What are you revising?</h2><a id="lit-resume" class="lit-resume" href="#anthology" hidden>Pick up where you left off: <b></b> <span aria-hidden="true">→</span></a></header>
       <nav class="lit-start-grid" aria-label="Literature study areas"></nav>
       <p class="lit-start-more"><button type="button" data-lit-search>Search the desk</button> <a href="#course">All <span data-lit-n="lessons"></span> lessons</a> <a href="#progress">My progress</a> <a href="#syllabus">Exam guide</a></p>
     </section>
@@ -206,7 +198,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
       <div><b data-lit-n="lessons"></b><span>Lessons</span></div><div><b data-lit-n="films"></b><span>Films</span></div><div><b data-lit-n="poems"></b><span>Set poems</span></div><div><b data-lit-n="topics"></b><span>Topics</span></div><div><b data-lit-n="lessons"></b><span>Exam-style questions</span></div><div><b>0475</b><span>Syllabus code</span></div>
     </section>
     <section class="hm-sec" aria-labelledby="history-timeline-title">
-      <header><p class="kicker">Interactive course guides</p><h2 id="history-timeline-title">Put the steps in order.</h2><p>Choose a topic and move through its stages to see how the ideas fit together.</p></header>
+      <header><h2 id="history-timeline-title">Put the steps in order.</h2><p>Choose a topic and move through its stages to see how the ideas fit together.</p></header>
       <div class="seg" id="history-timeline-tabs" role="group" aria-label="Choose a topic"></div>
       <div id="history-timeline" class="fig"></div>
       <p class="hm-note"><a id="history-timeline-lesson" href="#lessons">Open the lesson <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
@@ -215,48 +207,35 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
   </div>
   <div class="gallery-collection">
     <a class="gallery-exhibit" href="#anthology">
-      <small>Room 01 / Poetry</small>
-      <svg class="art" viewBox="0 0 400 230" aria-hidden="true" fill="none" stroke="var(--gallery-gold)" stroke-width="2"><path d="M20 20h360v190H20z" opacity=".18"/><path d="M29 29h342v172H29z" opacity=".12"/><circle cx="200" cy="113" r="73" opacity=".45"/><use href="#gallery-icon-topics" x="151" y="64" width="98" height="98"/></svg>
+      <span class="lk-exhibit" data-art="scene:poems" aria-hidden="true"></span><small>Poetry</small>
       <div><h3>Poetry and Songs of Ourselves</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
     </a>
     <a class="gallery-exhibit" href="#texts">
-      <small>Room 02 / Prose</small>
-      <svg class="art" viewBox="0 0 400 230" aria-hidden="true" fill="none" stroke="var(--gallery-gold)" stroke-width="2"><path d="M20 20h360v190H20z" opacity=".18"/><path d="M29 29h342v172H29z" opacity=".12"/><circle cx="200" cy="113" r="73" opacity=".45"/><use href="#gallery-icon-settlement" x="151" y="64" width="98" height="98"/></svg>
+      <span class="lk-exhibit" data-art="scene:novel" aria-hidden="true"></span><small>Prose</small>
       <div><h3>Set-text guides</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
     </a>
     <a class="gallery-exhibit" href="#skills/drama">
-      <small>Room 03 / Drama</small>
-      <svg class="art" viewBox="0 0 400 230" aria-hidden="true" fill="none" stroke="var(--gallery-gold)" stroke-width="2"><path d="M20 20h360v190H20z" opacity=".18"/><path d="M29 29h342v172H29z" opacity=".12"/><circle cx="200" cy="113" r="73" opacity=".45"/><use href="#gallery-icon-exhibitions" x="151" y="64" width="98" height="98"/></svg>
+      <span class="lk-exhibit" data-art="scene:play" aria-hidden="true"></span><small>Drama</small>
       <div><h3>Drama skills</h3><p>View exhibit <span aria-hidden="true">→</span></p></div>
     </a>
   </div>
     </section>
-    <section class="hm-sec hm-two" aria-label="Quick practice">
+    <section class="hm-sec lk-question" data-pick="practise" aria-label="Quick practice">
       <article class="hm-card history-panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header>
         <div id="history-home-question"></div>
         <div class="hm-row"><button type="button" class="history-home-chip" id="history-next-question">Another question</button><a class="history-home-chip" href="#mcq">Open the quiz</a></div>
       </article>
-      <article class="hm-card history-panel"><header><p class="kicker">The permanent exhibition</p><h2>Meet a source.</h2></header>
-        <figure class="gallery-pedestal">
-      <div class="gallery-archive-frame">
-        <img src="../subjects/english/literature-bookshop.webp" width="1600" height="900" alt="Literature study collection" loading="lazy">
-      </div>
-      <figcaption class="gallery-caption">
-        <span><strong>Literature study collection</strong><small>Poetry, prose and drama</small></span>
-        <a href="#texts">Browse set texts</a>
-      </figcaption>
-        </figure>
-      </article>
+      <span class="lk-qart" data-art="scene:practise" aria-hidden="true"></span>
     </section>
     <section class="hm-sec" aria-labelledby="history-2027-title">
-      <div class="hm-card history-panel"><header><p class="kicker">Assessment</p><h2 id="history-2027-title">Choose a paper</h2><p>Choose a paper or component to see what it assesses and find practice.</p></header>
+      <div class="hm-card history-panel"><header><h2 id="history-2027-title">Choose a paper</h2><p>Choose a paper or component to see what it assesses and find practice.</p></header>
         <div class="gallery-workbench">
   <section class="gallery-papers history-panel" aria-labelledby="gallery-papers-title">
     <h3 id="gallery-papers-title">Papers and coursework</h3>
     <nav class="gallery-paper-links" aria-label="Literature in English exam papers">
-      <a href="#syllabus"><strong>Paper 1</strong><span>Poetry and prose<small>Prepare both genres</small></span></a>
-      <a href="#syllabus"><strong>Drama</strong><span>Drama papers<small>Check your assessment route</small></span></a>
-      <a href="#skills"><strong>Unseen</strong><span>Unseen analysis<small>Practise reading a new text</small></span></a>
+      <a href="#syllabus" data-pick="poems"><span class="lk-cover" data-art="cover:poems" aria-hidden="true"></span><strong>Paper 1</strong><span>Poetry and prose<small>Prepare both genres</small></span></a>
+      <a href="#syllabus" data-pick="play"><span class="lk-cover" data-art="cover:play" aria-hidden="true"></span><strong>Drama</strong><span>Drama papers<small>Check your assessment route</small></span></a>
+      <a href="#skills" data-pick="essays"><span class="lk-cover" data-art="plate:unseen" aria-hidden="true"></span><strong>Unseen</strong><span>Unseen analysis<small>Practise reading a new text</small></span></a>
     </nav>
   </section>
   <section class="gallery-source" aria-labelledby="gallery-source-title">
@@ -315,7 +294,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 </nav></section>
     </section>
     <section class="hm-sec" aria-label="More study resources">
-        <div class="hm-card history-panel"><header><p class="kicker">Study resources</p><h2>Continue studying</h2><p id="home-progress"></p></header>
+        <div class="hm-card history-panel"><header><h2>Continue studying</h2><p id="home-progress"></p></header>
         <div class="hm-row"><a class="history-action" id="resume-study" href="#timed/poetry">Try a poetry question</a><a class="history-home-chip" href="../study-workspaces/?subject=literature#coverage">Reading rooms and essay tools</a><a class="history-home-chip" href="../subjects/english-competitions.html">English competitions</a></div>
         </div><div id="home-cards" class="cards"></div></section>
     <footer class="hm-foot" aria-label="Literature in English tools">

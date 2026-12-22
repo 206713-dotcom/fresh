@@ -1,0 +1,156 @@
+# 17 | A2 | Selection and evolution
+
+== 17.1 | Variation | Two kinds of variation, their genetic basis and the t-test.
+S: Some features come in clear types and others in a smooth range. The difference lies in how many genes are involved and how far the environment matters. The t-test tells you if two means really differ.
+<<<
+## Genes, environment or both
+!def Phenotypic variation | Differences between the observable features of individuals of the same species, due to genes, the environment, or both.
+| Cause | Example |
+| Genes only | ABO blood group |
+| Environment only | a scar; the language you speak |
+| Both | height and mass in humans; plants with the same genotype grow taller in fertile soil; Himalayan rabbits have dark fur only on the colder parts of the body |
+
+## Discontinuous and continuous
+| | Discontinuous | Continuous |
+| Appearance | distinct categories, nothing in between | a complete range between two extremes |
+| Example | blood group | height, mass, milk yield |
+| Graph | bar chart, bars apart | histogram, often a bell-shaped curve |
+| Genes | one or a few genes, each allele with a **large** effect | many genes (**polygenes**), each allele with a **small, additive** effect |
+| Environment | little or no effect | often a large effect |
+!plot Continuous variation | height | number of people | population: 0,0.1 1.5,0.7 3,3.2 4,6.8 5,8.8 6,6.8 7,3.2 8.5,0.7 10,0.1
+For a single gene, different alleles may have large effects. With polygenes, the effects of many alleles at several loci add up, and environmental effects blur the steps into a smooth curve.
+
+## The t-test
+Use it to compare the **means of two samples** of continuous data that are roughly normally distributed.
+!eq t = [[difference between the two means|√(s_{1}^{2}/n_{1} + s_{2}^{2}/n_{2})]] | s standard deviation, n number in the sample. The formula is given.
+1. Null hypothesis: there is no significant difference between the means.
+2. Calculate t. Degrees of freedom = (n_{1} − 1) + (n_{2} − 1).
+3. Compare with the critical value at p = 0.05.
+4. If t is **larger**, the difference is significant and is not due to chance.
+!eg Mean leaf length in shade is 62 mm (s = 5, n = 10) and in sun 55 mm (s = 4, n = 10). t = 7 ÷ √(25/10 + 16/10) = 7 ÷ √4.1 = 7 ÷ 2.02 = **3.46**. With 18 degrees of freedom the critical value is 2.10, so the difference is significant.
+>>>
+W: Continuous variation is not caused by the environment alone. Many genes are involved too.
+W: A t-test compares two means; chi-squared compares counts in categories.
+W: "Significant" is a statistical word. Do not use it to mean "big".
+M: Genetic basis of continuous variation :: **many genes** (polygenic), each with a **small additive effect**, plus the **environment**
+M: Genetic basis of discontinuous variation :: **one or few genes**; alleles have a **large effect**; environment has **little effect**
+C: Which shows discontinuous variation? | body mass | *ABO blood group | leaf length | milk yield | There are only four groups, with none in between.
+C: Which test compares the mean mass of two groups of mice? | chi-squared | *t-test | Simpson's index | Hardy–Weinberg | It compares means of continuous data.
+C: Two samples each have 12 plants. How many degrees of freedom are there in a t-test? | 11 | 12 | *22 | 24 | (12 − 1) + (12 − 1).
+C: What are polygenes? | alleles of one gene | *many genes that affect the same feature | genes on the X chromosome | genes with no effect | Their small effects add together.
+Q: [4] Explain why height in humans shows continuous variation.
++ controlled by many genes, polygenic :: many genes|polygen|several genes
++ each has a small effect :: small effect
++ effects add together :: add
++ the environment, such as diet, also affects it :: diet|environment|nutrition
++ giving a range with no distinct categories :: range|no categories|no distinct
+A: Height is controlled by many genes at different loci. Each allele has a small effect, and these effects add together. The environment, such as diet, also affects it, so there is a complete range of heights with no distinct categories.
+
+== 17.2 | Natural and artificial selection | How populations change, Hardy–Weinberg, and what breeders do.
+S: Individuals with helpful alleles leave more offspring, so allele frequencies change. Chance also matters in small populations, and people can take the place of the environment by choosing which parents breed.
+<<<
+## Natural selection
+!flow The argument in order | Populations produce more offspring than the environment can support | There is competition for resources: a struggle for existence | Individuals vary, because of mutation, meiosis and fertilisation | Those best adapted are more likely to survive and reproduce | They pass on their advantageous alleles | The frequency of these alleles rises over generations
+!def Selection pressure | An environmental factor that gives some phenotypes a better chance of survival and reproduction than others.
+
+## Three kinds of selection
+| Type | What is favoured | Effect | Example |
+| **Stabilising** | the average | extremes are lost, range gets narrower | human birth mass |
+| **Directional** | one extreme | the mean moves | antibiotic resistance; darker moths in polluted woods |
+| **Disruptive** | both extremes | two peaks form | finches with large or small beaks, where seeds are of two sizes |
+!plot Before and after selection | phenotype | number of individuals | before: 0,0.1 2,1 3.5,4.4 5,6.6 6.5,4.4 8,1 10,0.1 | stabilising: 0,0 3,0.3 4,3.6 5,9.2 6,3.6 7,0.3 10,0 | directional: 0,0 4,0.6 5.5,3.8 7,6.6 8.5,4 10,0.8 | disruptive: 0,0.4 1.2,2.6 2.4,5 3.7,2.4 5,0.6 6.3,2.4 7.6,5 8.8,2.6 10,0.4
+
+## Chance matters too
+!def Genetic drift | A change in allele frequency that happens by chance, because only some individuals reproduce; its effect is greatest in small populations.
+!def Founder effect | The loss of genetic variation when a few individuals start a new, separate population, so its allele frequencies differ from those of the original.
+!def Bottleneck effect | The loss of genetic variation when a population is cut sharply in size, for example by hunting or disease, and then recovers from a few survivors.
+Cheetahs have very little genetic variation, probably because of past bottlenecks.
+
+## Antibiotic resistance: selection you can watch
+A chance mutation gives one bacterium an allele for resistance. In the presence of the antibiotic, others die, and it multiplies with little competition. The allele is passed on, including on plasmids to other bacteria. Bacteria reproduce so fast that a population can change in days.
+
+## The Hardy–Weinberg principle
+!eq p + q = 1 | p is the frequency of the dominant allele, q of the recessive one.
+!eq p^{2} + 2pq + q^{2} = 1 | p² homozygous dominant, 2pq heterozygous, q² homozygous recessive.
+**Always start from q²**, the only genotype you can see directly.
+!eg 1 person in 2500 has a recessive condition. q² = 0.0004, so q = 0.02 and p = 0.98. Carriers = 2pq = 2 × 0.98 × 0.02 = **0.039**, about 1 in 25.
+It works only if the population is **large**, mating is **random**, and there is **no selection, no mutation and no migration** in or out. If observed frequencies differ from the predicted ones, one of these must be happening.
+
+## Artificial selection
+!def Selective breeding | The process in which people choose individuals with desirable features as parents, over many generations, to increase the frequency of the alleles for those features.
+| Example | What breeders did |
+| **Wheat and rice** | crossed high-yield varieties with those resistant to disease, such as rusts, then chose resistant offspring |
+| **Maize** | repeated self-pollination gives homozygous inbred lines, weak from **inbreeding depression**; crossing two lines gives uniform, vigorous **hybrids** (heterosis) |
+| **Dairy cattle** | bulls whose daughters give most milk are chosen, and their semen is used for artificial insemination of many cows |
+Inbreeding increases homozygosity, so harmful recessive alleles are expressed. Outbreeding increases heterozygosity.
+>>>
+W: Organisms do not adapt because they need to. Variation comes first, by chance; selection acts on it.
+W: Individuals do not evolve; populations do.
+W: In Hardy–Weinberg, the percentage with the recessive phenotype is q², not q.
+M: Natural selection :: **variation**; **competition**; best **adapted survive** and **reproduce**; pass on **advantageous alleles**; **frequency increases**
+M: Conditions for Hardy–Weinberg :: **large** population; **random mating**; no **mutation**, **selection** or **migration**
+M: Selective breeding :: choose **parents** with the desired feature; **cross**; choose the best **offspring**; repeat for **many generations**
+C: 9% of a population show a recessive feature. What percentage are heterozygous? | 9% | 21% | *42% | 49% | q = 0.3, p = 0.7 and 2pq = 0.42.
+C: Human babies of medium mass survive best. Which type of selection is this? | directional | *stabilising | disruptive | artificial | Both extremes are at a disadvantage.
+C: Ten birds are blown to an island and start a population. What explains its unusual allele frequencies? | *founder effect | stabilising selection | mutation | polyploidy | The few founders carry only a sample of the alleles.
+C: What is hybrid vigour in maize the result of? | more homozygosity | *more heterozygosity | new mutations | self-pollination | Harmful recessive alleles are masked.
+C: In which population does genetic drift matter most? | a large one | *a small one | one with random mating | one in a stable environment | Chance events have a greater effect.
+Q: [5] Explain how a population of insects could become resistant to an insecticide.
++ random mutation gives an allele for resistance :: mutation
++ the insecticide is a selection pressure, killing those without it :: kill|selection pressure|die
++ those with the allele survive and reproduce :: surviv
++ pass on the allele to offspring :: pass
++ frequency of the allele increases over generations :: frequency|over generations|many generations
++ directional selection :: directional
+A: A random mutation gives some insects an allele for resistance. The insecticide acts as a selection pressure and kills the others. Those with the allele survive, reproduce and pass it on to their offspring. Over many generations the frequency of the allele increases.
+Q: [3] 1 in 400 people in a population has a recessive condition. Calculate the frequency of carriers.
++ q² = 1/400 = 0.0025, so q = 0.05 :: 0.05|0.0025
++ p = 0.95 :: 0.95
++ 2pq = 0.095 :: 0.095|9.5
+A: q² = 0.0025, so q = 0.05. p = 1 − 0.05 = 0.95. Carriers = 2pq = 2 × 0.95 × 0.05 = 0.095, or 9.5%.
+
+== 17.3 | Evolution | How new species form, and how DNA shows who is related to whom.
+S: When two populations stop exchanging genes, they can drift and adapt apart until they can no longer interbreed. Comparing DNA shows how long ago lines split.
+<<<
+## What evolution is
+!def Evolution | A process that forms new species from pre-existing species over time, as a result of changes to gene pools from generation to generation.
+!def Gene pool | All the alleles of all the genes in a population at one time.
+
+## Evidence from DNA
+Mutations collect in DNA over time. So the **fewer the differences** in base sequence between two species, the **more closely related** they are and the more recently they shared a common ancestor. **Mitochondrial DNA** is useful: it is inherited from the mother only and does not cross over, so changes come from mutation alone.
+| Compared with species P | Differences in the same length of DNA |
+| Species Q | 3 |
+| Species R | 11 |
+| Species S | 24 |
+P and Q shared an ancestor most recently; S split off first.
+
+## Speciation
+!def Speciation | The formation of new species.
+For a new species to form, two populations must be **genetically isolated**: no alleles may pass between them (no **gene flow**).
+| | Allopatric | Sympatric |
+| Populations are | in different places | in the same place |
+| Separated by | geography: a sea, mountain range or river | ecology or behaviour: different food, habitat, breeding season or courtship |
+| Example | anole lizards on different Caribbean islands | cichlid fish in the same lake choosing mates of different colours |
+!flow Allopatric speciation | A barrier divides a population | No gene flow between the two parts | Different selection pressures, mutations and genetic drift | Allele frequencies become more and more different | They can no longer interbreed to give fertile offspring: two species
+### Barriers to breeding
+- **Before fertilisation**: different courtship, different times of flowering or mating, parts that do not fit, gametes that cannot fuse.
+- **After fertilisation**: the zygote dies, or the hybrid is sterile, like the mule.
+In plants, **polyploidy** (extra sets of chromosomes) can create a new species in one generation, since the new plant cannot give fertile offspring with its parents.
+>>>
+W: Allopatric means "different places", not simply "different populations".
+W: Speciation is complete only when they cannot interbreed to give fertile offspring.
+W: More differences in DNA means less closely related.
+M: Allopatric speciation :: **geographical barrier**; **no gene flow**; different **selection pressures**; **allele frequencies change**; cannot **interbreed** to give **fertile offspring**
+M: Using DNA sequences :: **fewer differences** mean **more closely related**, sharing a **more recent common ancestor**
+C: Which causes sympatric speciation? | a new mountain range | rising sea level | *different mating seasons in one habitat | a river changing course | The populations share the same place.
+C: Why is mitochondrial DNA useful for studying evolution? | it is large | *it is not mixed by crossing over | it comes from both parents | it never mutates | Differences then come from mutations alone.
+C: What must stop for speciation to happen? | mutation | *gene flow between the populations | natural selection | reproduction | Exchange of alleles keeps populations alike.
+C: What is a gene pool? | all the genes in one cell | the genes on one chromosome | *all the alleles in a population | the dominant alleles in a species | Evolution is a change in the gene pool.
+Q: [5] Explain how a river that divides a population of beetles could lead to two species.
++ the populations are geographically isolated :: isolat|separat|barrier
++ no gene flow, they do not interbreed :: gene flow|no interbreeding|cannot breed|do not breed
++ different selection pressures on each side :: selection
++ mutations or genetic drift differ :: mutation|drift
++ allele frequencies change :: allele
++ in the end they cannot interbreed to give fertile offspring :: fertile
+A: The river isolates the two populations, so there is no gene flow between them. Each side has different selection pressures, and different mutations happen. Allele frequencies in the two gene pools change over many generations. In the end they can no longer interbreed to give fertile offspring, so they are two species.
