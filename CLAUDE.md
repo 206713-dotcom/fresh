@@ -173,7 +173,8 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - Built to match Blueprint (subjects/design-and-technology): its fonts, colours, left rail and phone tab bar. index.html is a small shell; the lectures are site/lectures.js, the pages site/app.js; sketch.js, workshop.js and windtunnel.js load only when opened. When changing a file, bump its `?v=` in index.html (or `V` in app.js for the ones that load later). A question's `a` (its mark scheme) is saved by position: never reorder it.
 
 ### GCSE PE (subjects/physical-education)
-- Labelled diagrams (figs.js, drawn in code as inline SVG, loaded only on a Learn tab that has one) sit under their note by heading, with Hide labels to test yourself; `FIGGED` in pe.js counts them per topic, and tests/pe-study.test.mjs checks both.
+- Labelled diagrams (figs.js, drawn in code as inline SVG, loaded only on a Learn tab that has one) sit under their note by heading, with Hide labels to test yourself; `FIGGED` in pe.js counts them per topic, and tests/pe-study.test.mjs checks both. Every topic has at least one. New ones are drawn 360 wide with `tall()`, so they fit a phone without swiping.
+- `ck` in a note (data/topics/*.json) is the number of the quiz question shown under it as a Quick check; add quiz questions at the end so these keep pointing at the right one.
 
 ### Coordinated Science (subjects/coordinated-science)
 - New questions and worked examples are only ever added at the end of each list: saved answers are keyed by topic and position (`fresh:coordsci:v1`). Supplement items are marked `sup`. That includes worked examples, or Core students see them. Every lesson has at least 6 multiple-choice and 2 written questions, and each new written question has a `model` answer that the key-word marker gives full marks (`node --test tests/coordinated-science.test.mjs`). Unfinished written answers are kept in `fresh:coordsci:drafts:v1`.

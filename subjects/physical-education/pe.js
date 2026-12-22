@@ -1,7 +1,7 @@
 // PE Training Ground: AQA GCSE Physical Education (8582). One page, hash routes:
 //   #/  home · #/p1 #/p2 papers · #/t/<id>[/quiz|/exam] topic · #/terms[/cards] · #/formulas · #/mock[/run|/result] · #/guide · #/review
 // Topic content is in data/topics/<id>.json; data/index.json holds what the lists, search and key terms need.
-const V = '5';
+const V = '6';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const view = $('#view');
@@ -46,8 +46,10 @@ const inPaper = (p) => TOPICS.filter((t) => t.paper === p || t.paper === 0);
 const hueOf = (t) => (t.paper === 2 ? 'p2c' : t.paper === 1 ? 'p1c' : 'neac');
 const paperName = (t) => (t.paper ? 'Paper ' + t.paper : 'Both papers');
 // labelled diagrams per topic: [how many, the first one's id]; figs.js holds the drawings
-const FIGGED = { skeleton: [2, 'skeleton'], joints: [1, 'movements'], muscles: [2, 'muscles'], heart: [3, 'heart'], breathing: [3, 'lungs'], energy: [1, 'epoc'], levers: [1, 'levers'],
-  planes: [1, 'planes'], injury: [1, 'zones'], skills: [1, 'continua'], info: [1, 'ipmodel'], mental: [1, 'invertedu'], commercial: [1, 'golden'], data: [1, 'charts'] };
+const FIGGED = { skeleton: [2, 'skeleton'], joints: [3, 'movements'], muscles: [3, 'muscles'], heart: [6, 'heart'], breathing: [4, 'lungs'], energy: [2, 'effort'], levers: [4, 'firstclass'],
+  planes: [2, 'planes'], injury: [3, 'zones'], effects: [2, 'timescales'], fitness: [1, 'reaction'], testing: [2, 'illinois'], training: [2, 'intensity'], goals: [1, 'smart'],
+  skills: [1, 'continua'], info: [2, 'ipmodel'], mental: [1, 'invertedu'], commercial: [1, 'golden'], engagement: [1, 'participation'], ethics: [1, 'doping'], health: [1, 'somato'],
+  diet: [2, 'balance'], data: [1, 'charts'] };
 
 // ------------------------------------------------------------ storage
 const K = 'fresh:pe:aqa:';
@@ -274,11 +276,11 @@ async function topicPage(id, tab = 'learn') {
     <nav class="panel rail" aria-label="${esc(PAPERS[P].short)} topics"><p class="kicker">${PAPERS[P].short}</p>
       ${list.map((y) => `<a href="#/t/${y.id}" class="${d.has(y.id) ? 'done' : ''}"${y.id === id ? ' aria-current="page"' : ''}><span class="n">${y.n}</span><span>${esc(y.title)}</span></a>`).join('')}
       <hr><div class="rail-extra"><a href="#/p${P}">${PAPERS[P].short} overview</a><a href="#/terms">All key terms</a></div></nav>
-    <article class="panel sheet">
+    <article class="panel sheet on-${tab}">
       <nav class="crumbs" aria-label="Breadcrumbs"><a href="#/">PE</a>${t.paper ? `<a href="#/p${t.paper}">Paper ${t.paper}</a>` : '<span>Both papers</span>'}<span>${t.n}</span></nav>
       <div class="chips"><span class="chip hue">AQA ${t.sec === 'data' ? '3.1.4 and 3.2.4' : t.sec}</span><span class="chip">${x.minutes} min read</span><span class="chip">${data.terms.length} key terms</span><span class="chip">${data.mcq.length + data.exam.length} questions</span>${FIGGED[id] ? `<a class="chip" href="#/t/${id}#fig-${FIGGED[id][1]}">${FIGGED[id][0]} labelled diagram${FIGGED[id][0] > 1 ? 's' : ''}</a>` : ''}${data.spec?.length ? `<a class="chip" href="#/t/${id}#spec">AQA checklist ${(load('spec', {})[id] || []).length}/${data.spec.length}</a>` : ''}${d.has(id) ? '<span class="chip" style="background:var(--ok-soft);color:var(--ok)">✓ Done</span>' : ''}</div>
       <h1>${esc(t.title)}</h1>
-      <div class="first-look"><span class="kicker">First look</span><p>${rich(data.look)}</p></div>
+      ${tab === 'learn' ? `<div class="first-look"><span class="kicker">First look</span><p>${rich(data.look)}</p></div>` : ''}
       <nav class="tabs" aria-label="Sections">${tabs.map(([k, label, n]) => `<a href="#/t/${id}${k === 'learn' ? '' : '/' + k}"${k === tab ? ' aria-current="page"' : ''}>${label}${n ? ` <small>${n}</small>` : ''}</a>`).join('')}</nav>
       <div id="tab"></div>
       <div class="end-row"><button class="btn done-btn" type="button" aria-pressed="${d.has(id)}">${d.has(id) ? '✓ Done' : 'Mark this topic done'}</button>
@@ -306,7 +308,9 @@ async function topicPage(id, tab = 'learn') {
 function specBlock(data, t) {
   if (!data.spec?.length) return '';
   const got = new Set(load('spec', {})[t.id] || []);
-  return `<details class="spec" id="spec"${got.size < data.spec.length ? ' open' : ''}><summary><span class="kicker">AQA checklist</span><span class="spec-count">${got.size} of ${data.spec.length} ticked</span></summary>
+  // on a phone the list would push the notes a screen and a half down, so it starts closed there
+  const open = location.hash.endsWith('#spec') || (got.size < data.spec.length && !matchMedia('(max-width: 820px)').matches);
+  return `<details class="spec" id="spec"${open ? ' open' : ''}><summary><span class="kicker">AQA checklist</span><span class="spec-count">${got.size} of ${data.spec.length} ticked</span></summary>
     <p class="spec-intro">What the AQA 8582 specification says you need to know for this topic. Tick each point when you can explain it without notes.</p>
     <ul>${data.spec.map((p, i) => `<li><label><input type="checkbox" data-spec="${i}"${got.has(i) ? ' checked' : ''}><span>${rich(p)}</span></label></li>`).join('')}</ul></details>`;
 }
@@ -318,21 +322,24 @@ function wireSpec(box, data, t) {
     if (on.length === data.spec.length) toast('Every AQA point ticked for this topic.');
   });
 }
+// a question from the topic's quiz after some notes (ck in the note is its number): think first, then open the choices
+const quickCheck = (q, k) => `<details class="qc" data-k="${k}"><summary><span class="kicker">Quick check</span><span class="qc-q">${rich(q.q)}</span><span class="qc-go">Show the choices</span></summary><div class="opts"></div><div class="why" role="status" hidden></div></details>`;
 function learnTab(box, data, t) {
   box.innerHTML = specBlock(data, t) + `<nav class="jump" aria-label="Jump to">${data.notes.map((s, i) => `<a href="#/t/${t.id}#s-${i + 1}">${i + 1}. ${esc(plain(s.h))}</a>`).join('')}<a href="#/t/${t.id}#terms">Key terms</a></nav>
     ${data.notes.map((s, i) => `<section class="note" id="s-${i + 1}"><h2><span class="n">${t.n === 'D' ? 'D' : t.n}.${i + 1}</span>${rich(s.h)}</h2><p>${rich(s.p)}</p>
       ${s.list ? `<ul>${s.list.map((l) => `<li>${rich(l)}</li>`).join('')}</ul>` : ''}
       ${s.eg ? `<div class="box eg"><b class="l">In sport</b><span>${rich(s.eg)}</span></div>` : ''}
-      ${s.tip ? `<div class="box tip"><b class="l">Exam tip</b><span>${rich(s.tip)}</span></div>` : ''}</section>`).join('')}
+      ${s.tip ? `<div class="box tip"><b class="l">Exam tip</b><span>${rich(s.tip)}</span></div>` : ''}${s.ck != null ? quickCheck(data.mcq[s.ck], s.ck) : ''}</section>`).join('')}
     <section class="terms-block" id="terms"><h2>Key terms</h2><dl class="terms">${data.terms.map(([a, b]) => `<dt id="term-${slug(a)}">${rich(a)}</dt><dd>${rich(b)}</dd>`).join('')}</dl>
       <p style="margin-top:14px"><a class="btn small" href="#/terms/cards?topic=${t.id}">Flashcards for this topic</a> <a class="btn small main" href="#/t/${t.id}/quiz">Quick quiz</a></p></section>`;
   wireSpec(box, data, t);
+  $$('.qc', box).forEach((d) => { const k = +d.dataset.k; mcq(d, data.mcq[k], (ok) => setMissed(`${t.id}|${k}`, !ok)); });
   addFigs(box, data, t);
 }
 // labelled diagrams (figs.js, loaded only when a topic has one), each under the note it belongs to
 async function addFigs(box, data, t) {
   if (!FIGGED[t.id]) return;
-  let F; try { F = await import('./figs.js?v=1'); } catch { return; }
+  let F; try { F = await import('./figs.js?v=2'); } catch { return; }
   if (!box.isConnected) return;
   for (const f of F.figsFor(t.id)) {
     const k = data.notes.findIndex((n) => plain(n.h) === f.note), sec = k >= 0 && box.querySelector(`#s-${k + 1}`);
