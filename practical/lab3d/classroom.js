@@ -6,7 +6,7 @@
   const T = window.THREE, D = document, W = window.WORLD; if (!W || W.noGL) return;
   const O = window.ROOM_IS, BIO = O.subject === 'biology';
   W.begin({ x0: -62, x1: 62, z0: -48, z1: 48, H: 31 });
-  const { ROOM, TOP, V, C, P, room, solids } = W, { plane, basic, std, tex, speckle, rnd, FONT, ao, doors, slab, stool, gasTap, sink, sign, strip, pendant, beam, floorOf, wall, ceiling, skirting, skyTex, door } = W.kit;
+  const { ROOM, TOP, V, C, P, room, solids } = W, { plane, basic, std, tex, speckle, rnd, FONT, ao, doors, slab, stool, gasTap, sink, sign, strip, pendant, additive, poolT, beam, floorOf, wall, ceiling, skirting, skyTex, door } = W.kit;
 
   (function shell() {
     const w = ROOM.x1 - ROOM.x0, d = ROOM.z1 - ROOM.z0, H = ROOM.H;
@@ -46,6 +46,16 @@
     plane(2.2, 2.2, basic({ map: nt, transparent: true }), b.x, 5.6, z1 + 0.02, 0); plane(2.2, 2.2, basic({ map: nt, transparent: true }), b.x, 5.6, z0 - 0.02, Math.PI);
   });
 
+  // plant and animal cells side by side (biology)
+  function cells(g, a, b) {
+    g.fillStyle = '#fbfaf2'; g.fillRect(0, 0, a, b); g.fillStyle = '#7a4a22'; g.font = `800 40px ${FONT}`; g.fillText('Animal cell', 60, 62); g.fillText('Plant cell', 640, 62);
+    const org = (x, y, r) => { g.save(); g.translate(x, y); g.rotate(r); g.fillStyle = '#e2824a'; g.beginPath(); g.ellipse(0, 0, 26, 12, 0, 0, 7); g.fill(); g.restore(); }, nuc = (x, y) => { g.fillStyle = '#b06a9a'; g.beginPath(); g.arc(x, y, 46, 0, 7); g.fill(); g.fillStyle = '#7d3f70'; g.beginPath(); g.arc(x + 8, y + 8, 14, 0, 7); g.fill(); };
+    const box = (x, y, w, h, r, f, s, l) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (f) { g.fillStyle = f; g.fill(); } g.strokeStyle = s; g.lineWidth = l; g.stroke(); };
+    g.fillStyle = '#f8d3c2'; g.strokeStyle = '#c9785a'; g.lineWidth = 6; g.beginPath(); g.ellipse(250, 340, 180, 190, 0, 0, 7); g.fill(); g.stroke(); nuc(240, 330); org(140, 280, 0.5); org(330, 450, -0.4); org(180, 460, 0.9); org(350, 250, 1.2);
+    box(610, 120, 300, 440, 26, '#e3efc6', '#6f9a45', 16); box(624, 134, 272, 412, 18, null, '#c9785a', 4); box(690, 230, 140, 210, 40, '#cfe6ef', '#86b3c4', 4); nuc(685, 495);
+    [[660, 180], [740, 170], [850, 190], [865, 290], [860, 400], [850, 500], [655, 290], [655, 380]].forEach(([x, y]) => { g.fillStyle = '#4b9a3f'; g.beginPath(); g.ellipse(x, y, 25, 15, 0.4, 0, 7); g.fill(); }); org(775, 505, 0.2);
+    g.font = `600 25px ${FONT}`; [['nucleus', 286, 330, 446, 290], ['cytoplasm', 370, 370, 446, 370], ['cell membrane', 416, 420, 446, 450], ['cell wall', 918, 170, 950, 170], ['chloroplast', 888, 290, 950, 270], ['vacuole', 826, 340, 950, 370], ['cell membrane', 894, 440, 950, 470]].forEach(([t, x, y, X, Y]) => { g.strokeStyle = '#3a2a20'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); g.fillStyle = '#2c211a'; g.fillText(t, X + 6, Y + 9); });
+  }
   (function front() {
     const z = ROOM.z0;
     // whiteboard
@@ -77,7 +87,7 @@
         });
       });
     });
-    P.box(23.4, 12.8, 0.2, -34, 17.5, z + 0.1, 0x6a5338, 'satin'); plane(22.8, 12.2, basic({ map: pt }), -34, 17.5, z + 0.22);
+    P.box(23.4, 12.8, 0.2, -34, 17.5, z + 0.1, 0x6a5338, 'satin'); plane(22.8, 12.2, basic({ map: BIO ? tex(1152, 620, cells) : pt }), -34, 17.5, z + 0.22);
     // clock, showing the real time
     const ck = tex(256, 256, g => {
       g.fillStyle = '#fdfdfb'; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill(); g.fillStyle = '#222b26';
@@ -97,7 +107,7 @@
 
   /* fume cupboards: front right */
   const FUME = W.FUME = [];
-  [32, 47].forEach((x, i) => {
+  (BIO ? [] : [32, 47]).forEach((x, i) => {
     const z = ROOM.z0, w = 14, d = 7;
     P.box(w, 8.4, d - 0.6, x, 4.7, z + d / 2 - 0.3, C.white, 'satin').box(w - 0.6, 0.6, d - 1.2, x, 0.3, z + d / 2 - 0.3, C.kick); doors(x, z + d - 0.6, w - 0.4, 1, 8.2, 0, 1, 4);
     slab(x - w / 2, x + w / 2, z, z + d, TOP, `fume cupboard ${i + 1}`, { fume: true });
@@ -109,7 +119,24 @@
   });
   const sash = std({ color: 0xdfeef0, transparent: true, opacity: 0.16, roughness: 0.05, depthWrite: false, envMapIntensity: 1.4 });
   FUME.forEach(f => { plane(13, 3.8, sash, f.x, 19.2, ROOM.z0 + 6.75, 0).renderOrder = 8; });
-  sign('Fume cupboards', 39.5, 28.4, ROOM.z0 + 7.1, 0, 16, { sub: 'Toxic or fuming chemicals stay in here' });
+  if (!BIO) sign('Fume cupboards', 39.5, 28.4, ROOM.z0 + 7.1, 0, 16, { sub: 'Toxic or fuming chemicals stay in here' });
+  // biology has an aquarium and shelves of plants there instead
+  else (function living() {
+    const z = ROOM.z0, x = 39.5, w = 29; P.box(w, 8.4, 6, x, 4.7, z + 3, C.white, 'satin').box(w - 0.6, 0.6, 5.4, x, 0.3, z + 3, C.kick); doors(x, z + 6, w - 0.4, 1, 8.2, 0, 1, 8, O.door); slab(x - w / 2, x + w / 2, z, z + 6.4, TOP, 'the plant bench'); solids.push([x - w / 2, x + w / 2, z, z + 6.4]); ao(x, z + 3, w, 6);
+    const ax = x + 6.5, aw = 14, ah = 7.4, water = tex(1024, 540, (g, a, b) => {
+      const r = g.createLinearGradient(0, 0, 0, b); r.addColorStop(0, '#9be4ee'); r.addColorStop(0.5, '#3fb0cf'); r.addColorStop(1, '#17678f'); g.fillStyle = r; g.fillRect(0, 0, a, b); g.fillStyle = 'rgba(255,255,255,.13)'; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(80 + i * 110, 0); g.lineTo(130 + i * 110, 0); g.lineTo(60 + i * 100, b); g.lineTo(-10 + i * 100, b); g.fill(); }
+      g.fillStyle = '#d9c08a'; g.beginPath(); g.moveTo(0, b); for (let i = 0; i <= 20; i++) g.lineTo(i * a / 20, b - 48 - Math.sin(i * 1.3) * 12); g.lineTo(a, b); g.fill();
+      for (let i = 0; i < 26; i++) { const X = 40 + (i * 379) % 950, h = 120 + (i * 67) % 230; g.strokeStyle = ['#2f8a4a', '#4fae52', '#1f7044'][i % 3]; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(X, b - 40); g.bezierCurveTo(X + 36, b - h * 0.4, X - 36, b - h * 0.7, X + 14, b - h); g.stroke(); } });
+    plane(aw - 0.3, ah - 0.4, basic({ map: water }), ax, TOP + ah / 2 + 0.2, z + 1, 0).userData.mir = true; P.box(aw, 0.4, 5, ax, TOP + 0.2, z + 3, 0x24302b, 'satin').box(aw, 0.7, 5, ax, TOP + ah + 0.4, z + 3, 0x24302b, 'satin'); [-1, 1].forEach(s => P.box(0.18, ah, 5, ax + s * aw / 2, TOP + ah / 2 + 0.3, z + 3, 0xdff2f2, 'glass'));
+    plane(aw, ah, std({ color: 0xbfeaf2, transparent: true, opacity: 0.16, roughness: 0.04, depthWrite: false, envMapIntensity: 1.5 }), ax, TOP + ah / 2 + 0.3, z + 5.5, 0).renderOrder = 8; plane(aw + 8, 14, additive({ map: poolT, color: 0x58c8e0, opacity: 0.35 }), ax, 0.04, z + 11, 0, -Math.PI / 2).renderOrder = 2;
+    // the fish swim only while the room is being drawn, so they cost nothing when nothing moves
+    const fish = []; for (let i = 0; i < 7; i++) { const g = new T.Group(), q = W.Parts(), k = [0xf08a24, 0xf2c230, 0xe8503a, 0x4a7fe0][i % 4]; q.add(new T.SphereGeometry(1, 14, 10), W.mat4(0, 0, 0, 0, 0, 0, 0.55, 0.32, 0.14), k, 'satin').add(new T.ConeGeometry(0.3, 0.5, 4), W.mat4(-0.7, 0, 0, 0, 0, -Math.PI / 2, 1, 1, 0.3), k, 'satin').ball(0.05, 0.34, 0.08, 0.12, 0x111111, 'satin'); q.mesh(g, false); g.position.set(ax, TOP + 2 + (i * 1.7) % 5, z + 2.4 + (i % 3) * 0.8); g.scale.setScalar(0.8 + (i % 3) * 0.25); W.scene.add(g); fish.push(g); }
+    W.after.push(() => { const t = performance.now() / 1000; fish.forEach((g, i) => { const p = t * (0.18 + i * 0.03) + i * 2; g.position.x = ax + Math.sin(p) * (aw / 2 - 1.2); g.rotation.y = Math.cos(p) > 0 ? 0 : Math.PI; g.rotation.z = Math.sin(t * 2 + i) * 0.06; }); });
+    const px = x - 8; [TOP, 15.4, 21.6].forEach((y, r) => {
+      if (r) { P.box(12, 0.3, 3.6, px, y - 0.15, z + 1.9, C.oak, 'satin'); strip(px, y - 0.35, z + 1.6, 11.4, 0, 4); }
+      for (let i = 0; i < 4; i++) { const X = px - 4.4 + i * 2.9, s = 0.8 + ((i + r) % 3) * 0.14; P.cyl(0.95 * s, 0.7 * s, 1.4 * s, X, y + 0.7 * s, z + 2, [0xb8683f, 0xe8e4d6, 0x3f7058, 0xc98a5a][(i + r) % 4], 'satin'); for (let k = 0; k < 15; k++) { const a = k * 2.4, d = 0.25 + (k % 4) * 0.24; P.add(new T.SphereGeometry(1, 7, 5), W.mat4(X + Math.cos(a) * d * s, y + (1.7 + (k % 5) * 0.34) * s, z + 2 + Math.sin(a) * d * s, Math.sin(a) * 0.6, a, Math.cos(a) * 0.6, 0.07 * s, 0.85 * s, 0.34 * s), (i + r) % 4 === 2 && k % 5 === 0 ? 0xe87aa0 : [0x3d8246, 0x5ea34f, 0x2f6b3b][k % 3]); } } });
+    [-6, 6].forEach(q => P.box(0.3, 13, 3.6, px + q, TOP + 6.4, z + 1.9, C.oakD, 'satin')); sign('Living things', x + 6.5, 23.5, z + 0.3, 0, 13, { h: 2.6 });
+  })();
 
   /* chemical store: the whole left wall */
   const STORE = W.STORE = { x: ROOM.x0, z0: -30, z1: 34, rows: [TOP, 13.4, 17.2] };
@@ -158,10 +185,15 @@
     const poster = (w, h, X, Y, Z, ry, paint) => plane(w, h, basic({ map: tex(512, Math.round(512 * h / w), paint) }), X, Y, Z, ry);
     poster(8, 11, 19.6, 17.4, ROOM.z0 + 0.2, 0, (g, a, b) => {
       g.fillStyle = '#fcfbf5'; g.fillRect(0, 0, a, b); g.fillStyle = '#b5402e'; g.fillRect(0, 0, a, 92); g.fillStyle = '#fff'; g.font = `800 50px ${FONT}`; g.textAlign = 'center'; g.fillText('Lab safety', a / 2, 64); g.textAlign = 'left';
-      ['Wear eye protection', 'Tie long hair back', 'Never taste a chemical', 'Yellow flame when waiting', 'Point tubes away from people', 'Report breakages at once', 'Wash your hands after'].forEach((s, i) => { g.fillStyle = '#486e57'; g.beginPath(); g.arc(52, 152 + i * 74, 17, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = `800 22px ${FONT}`; g.fillText(i + 1, 46, 160 + i * 74); g.fillStyle = '#23332b'; g.font = `600 29px ${FONT}`; g.fillText(s, 84, 162 + i * 74); });
+      ['Wear eye protection', 'Tie long hair back', BIO ? 'Never taste anything' : 'Never taste a chemical', BIO ? 'No flames near ethanol' : 'Yellow flame when waiting', 'Point tubes away from people', 'Report breakages at once', 'Wash your hands after'].forEach((s, i) => { g.fillStyle = '#486e57'; g.beginPath(); g.arc(52, 152 + i * 74, 17, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = `800 22px ${FONT}`; g.fillText(i + 1, 46, 160 + i * 74); g.fillStyle = '#23332b'; g.font = `600 29px ${FONT}`; g.fillText(s, 84, 162 + i * 74); });
     });
-    // flame colours, for the wall by the store
-    poster(9, 11, ROOM.x0 + 0.2, 17, 41, Math.PI / 2, (g, a, b) => {
+    // food tests (biology) or flame colours (chemistry), for the wall by the store
+    if (BIO) poster(9, 11, ROOM.x0 + 0.2, 17, 41, Math.PI / 2, (g, a, b) => {
+      g.fillStyle = '#fbfaf2'; g.fillRect(0, 0, a, b); g.fillStyle = '#7a4a22'; g.fillRect(0, 0, a, 92); g.fillStyle = '#fff'; g.font = `800 48px ${FONT}`; g.textAlign = 'center'; g.fillText('Food tests', a / 2, 64); g.textAlign = 'left';
+      [['Starch', 'iodine solution', '#b8651a', '#14142e'], ['Reducing sugar', "Benedict's, heat", '#2f86e0', '#b23a1e'], ['Protein', 'biuret solution', '#5aa2e6', '#7d49a8'], ['Fats and oils', 'ethanol, then water', '#dfe9ec', '#ffffff'], ['Vitamin C', 'DCPIP', '#1c3fa8', '#eef3f5']].forEach(([n, t, p, q], i) => {
+        const y = 122 + i * 98; [[p, a - 178], [q, a - 78]].forEach(([k, X]) => { g.fillStyle = k; g.strokeStyle = '#8fa9ab'; g.lineWidth = 3; g.beginPath(); g.roundRect(X, y, 40, 78, [4, 4, 20, 20]); g.fill(); g.stroke(); });
+        g.fillStyle = '#7a4a22'; g.font = `800 30px ${FONT}`; g.fillText('→', a - 128, y + 50); g.fillStyle = '#2c211a'; g.font = `800 32px ${FONT}`; g.fillText(n, 34, y + 34); g.font = `500 25px ${FONT}`; g.fillStyle = '#6a5a4c'; g.fillText(t, 34, y + 66); });
+    }); else poster(9, 11, ROOM.x0 + 0.2, 17, 41, Math.PI / 2, (g, a, b) => {
       g.fillStyle = '#17221d'; g.fillRect(0, 0, a, b); g.fillStyle = '#e4eeb2'; g.font = `800 48px ${FONT}`; g.textAlign = 'center'; g.fillText('Flame tests', a / 2, 70);
       [['Li⁺', 'red', '#e8213a'], ['Na⁺', 'yellow', '#ffc21a'], ['K⁺', 'lilac', '#b98bea'], ['Ca²⁺', 'orange-red', '#f4552a'], ['Ba²⁺', 'light green', '#a5e06a'], ['Cu²⁺', 'blue-green', '#22c3a6']].forEach(([s, n, c], i) => {
         const X = a / 6 + (i % 3) * a / 3, Y = 210 + Math.floor(i / 3) * 235, r = g.createLinearGradient(0, Y - 95, 0, Y + 45); r.addColorStop(0, c + '00'); r.addColorStop(0.35, c); r.addColorStop(1, '#5fa8ff'); g.fillStyle = r;

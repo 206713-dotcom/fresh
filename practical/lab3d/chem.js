@@ -436,7 +436,7 @@
     const ev = [], before = v.T, recs = [];
     if (v.vol > 0.05) {
       v.T = Math.min(100, v.T + dt * (strong ? 22 : 14) / Math.max(1, Math.sqrt(v.vol / 2)));
-      if (v.T >= 99.5) { const dv = Math.min(v.vol, dt * (strong ? 1.2 : 0.6)); v.vol -= dv; if (v.vol < 0.05) v.vol = 0; if (before < 99.5) ev.push('boil'); }
+      if (v.T >= 99.5) { const dv = Math.min(v.vol, dt * (strong ? 1.2 : 0.6) * (v.vol > 8 ? 0.6 : 0.35)); v.vol -= dv; if (v.vol < 0.05) v.vol = 0; if (before < 99.5) ev.push('boil'); }
     } else v.T = Math.min(650, v.T + dt * (strong ? 140 : 70));
     if (v.T >= 45) {
       const leave = (k, g, f) => { const n = amt(v, k) * f; if (n > 1e-7) { add(v, k, -n); v.gas[g] = (v.gas[g] || 0) + n; } };

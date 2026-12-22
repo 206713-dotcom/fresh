@@ -23,7 +23,7 @@
   const put = (...ids) => () => { const m = ids.find(i => !L.out(i)); if (!m) return null; const w = L.whereIs(m); return w && w.tray != null ? spot() : w; };
   const placed = (...ids) => () => ids.every(i => L.out(i));
   const PUT = 'Choose it in your tray, then click the bench top.';
-  const where = d => (d.type === 'chem' ? (typeof d.bay === 'string' ? (d.bay === 'X' ? "On the teacher's desk, at the front" : 'In the fume cupboards, front right') : `Chemical store, left wall: ${K.BAYS[d.bay]}`) : `Apparatus wall, at the back: ${K.ABAYS[d.bay]}`);
+  const where = d => (d.type === 'chem' ? (typeof d.bay === 'string' ? (d.bay === 'X' ? "On the teacher's desk, at the front" : 'In the fume cupboards, front right') : `${window.ROOM_IS.store}, left wall: ${K.BAYS[d.bay]}`) : `${d.bay == null ? '' : `Apparatus wall, at the back: ${K.ABAYS[d.bay]}`}`);
   L.where = where;
 
   // steps used again and again

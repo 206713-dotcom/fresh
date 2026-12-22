@@ -6,6 +6,7 @@
   'use strict';
   const W = window.WORLD, K = window.KIT, C = window.CHEM, T = window.THREE, D = document, $ = s => D.querySelector(s);
   if (!W || W.noGL) return;
+  let X = {};      // what a lab adds of its own (window.LAB_EXTRA)
   const L = window.LAB = {}, { V, me, scene, camera, clamp } = W, esc = K.esc, fm = K.fm;
   const canvas = $('#scene'), stage = $('#stage');
   const REACH = 15.5, SLOTS = 8;
@@ -57,6 +58,8 @@
     if (d.kind === 'balance') { it.cv = D.createElement('canvas'); it.cv.width = 256; it.cv.height = 88; it.tx = new T.CanvasTexture(it.cv); const m = new T.Mesh(new T.PlaneGeometry(1.6, 0.54), W.basic({ map: it.tx })); m.rotation.x = -Math.PI / 2; m.position.set(0, 0.71, 1.25); it.g.add(m); showMass(it); }
     if (d.kind === 'bunsen') { it.mode = 'off'; it.flame = makeFlame(); it.g.add(it.flame.g); }
     if (d.kind === 'splint') { it.state = 'new'; it.fl = makeFlame(true); it.fl.g.position.set(1.32, 0.05, 0); it.g.add(it.fl.g); it.tipM = new T.Mesh(new T.BoxGeometry(0.22, 0.06, 0.13), new T.MeshStandardMaterial({ color: W.lin(0x231b15), roughness: 1 })); it.tipM.position.set(1.26, 0.05, 0); it.tipM.visible = false; it.g.add(it.tipM); }
+    if (d.kind === 'bath') it.slots = new Array(6).fill(null);
+    if (X.create) X.create(it);
     it.g.traverse(o => { o.userData.it = it; });
     items.push(it); return it;
   }
@@ -65,7 +68,7 @@
   function drop(it) {        // take it out of the room for good (glassware goes back to the shelf clean, a bottle to its place)
     kids(it).forEach(drop); const i = items.indexOf(it); if (i >= 0) items.splice(i, 1); const t = tray.indexOf(it); if (t >= 0) tray[t] = null;
     unlink(it); if (it.g.parent) it.g.parent.remove(it.g); if (it.hose) { scene.remove(it.hose); it.hose = null; } if (it.shadow) scene.remove(it.shadow);
-    if (it.d.type === 'chem') K.stock(it.id, true);
+    if (it.d.type === 'chem') K.stock(it.id, true); if (X.drop) X.drop(it);
   }
   const kids = it => items.filter(o => o.parent === it);
   const wpos = (it, y) => it.g.getWorldPosition(new T.Vector3()).add(V(0, y || 0, 0));
@@ -245,9 +248,10 @@
     let on = false; acc += dt; const go = acc >= 0.1, st = Math.min(acc, 0.25); if (go) acc = 0;
     for (const it of items) {
       if (!it.ves) continue; const v = it.v, hot = heatOf(it);
-      if (go && (it.awake > 0 || hot || v.T !== C.ROOM_T)) {
+      const bt = bathOf(it), calm = bt != null ? Math.abs(v.T - bt) < 0.4 : v.T === C.ROOM_T;
+      if (go && (it.awake > 0 || hot || !calm)) {
         const recs = [], ev = [];
-        if (hot) { const h = C.heat(v, st * 1.6, hot > 1); recs.push(...h.recs); ev.push(...h.ev); it.awake = 2; } else ev.push(...C.cool(v, st * 1.5));
+        if (hot) { const h = C.heat(v, st * 1.6, hot > 1); recs.push(...h.recs); ev.push(...h.ev); it.awake = 2; } else if (bt != null) { v.T += (bt - v.T) * (1 - Math.exp(-st / 3.2)); if (v.vol > 0.05 && Math.abs(v.T - bt) > 1.5) it.awake = Math.max(it.awake, 1.5); } else ev.push(...C.cool(v, st * 1.5));
         recs.push(...C.step(v, st)); if (recs.some(r => r.ext > 2e-5 && r.key !== 'rust')) it.awake = Math.max(it.awake, 1.6); else if (!hot) it.awake -= st;
         if (it.ep) { it.ep.t += st; if (it.ep.recs.length < 400) it.ep.recs.push(...recs); }
         if (ev.length) events(it, ev);
@@ -255,10 +259,10 @@
         let rate = 0; for (const g in v.gas) { const n = v.gas[g] - (it.gas0[g] || 0); if (n > 0) { it.recent[g] = (it.recent[g] || 0) + n; if (g !== 'H2O') rate += n / st; } it.gas0[g] = v.gas[g]; } for (const g in it.recent) { it.recent[g] *= Math.exp(-st / 16); if (it.recent[g] < 2e-4) delete it.recent[g]; }
         it.rate = (it.rate || 0) * 0.6 + rate * 0.4; if (v.vol > 0.05 && it.rate > 0.0015) { fizz(it, Math.min(9, Math.ceil(it.rate * 14))); }
         if (v.vol > 0.05 && v.T >= 99) { fizz(it, 5); if (Math.random() < 0.3) { const p = mouth(it); puff({ x: p.x, y: p.y, z: p.z, vy: 1.6, vx: 0.2, top: p.y + 4, life: 2.2 }); } }
-        gasAlong(it, st);
+        gasAlong(it, st); if (X.step) X.step(it, st);
         if (it.ep) { if (it.ep.t >= it.ep.next) { report(it, false); it.ep.next = it.ep.t + 4.5; } if (it.awake <= 0 && !hot) report(it, true); }
       }
-      const live = it.awake > 0 || hot || v.T !== C.ROOM_T, dv = v.vol - it.disp;
+      const live = it.awake > 0 || hot || !calm, dv = v.vol - it.disp;
       if (Math.abs(dv) > 0.002) { it.disp += dv * (1 - Math.exp(-dt * 5)); if (Math.abs(dv) < 0.02) it.disp = v.vol; on = true; }
       const ppt = it.sus > 0.13 && C.solidsIn(v).some(k => !C.SO[k].piece); if (ppt && it.awake <= 0.5) { it.sus = Math.max(0.12, it.sus - dt / 26); on = true; }
       if (live || on || it.dirty) { it.dirty = false; const h = held(); if (it.placed || it === h || it.out) K.view(it); }
@@ -283,6 +287,7 @@
   /* ---------------- heating ---------------- */
   const lit = b => b && (b.mode === 'blue' || b.mode === 'yellow'); let inFlame = null;    // { it, b }
   function under(t) { const p = wpos(t); return items.find(b => b.kind === 'bunsen' && b.placed && Math.hypot(wpos(b).x - p.x, wpos(b).z - p.z) < 0.6); }
+  const bathOf = it => (it.parent && it.parent.kind === 'bath' ? it.parent.set : null);
   function heatOf(it) { if (inFlame && inFlame.it === it) return inFlame.strong ? 2 : 1; const p = it.parent; if (p && p.kind === 'tripod') { const b = under(p); if (lit(b)) return b.mode === 'blue' ? 2 : 1; } return 0; }
   function heatEp(it, a) { if (it.ep) report(it, true); it.evs = {}; it.ep = { a: C.snap(it.v), recs: [], t: 0, next: 2.5, act: a, said: new Set(), whys: new Set(), o: {} }; it.awake = 2; }
   async function holdInFlame(it, b, strong) {
@@ -303,7 +308,7 @@
 
   // liquid (and solid) goes through the filter paper if there is a funnel
   function runIn(to, tmp, a, o) {
-    if (tmp.x) to.x = true;
+    if (tmp.x) to.x = true; if (tmp.from) to.added = [...new Set((to.added || []).concat(tmp.from))];
     if (!to.funnel) return change(to, a, o, () => C.transfer(tmp, to.v, 1));
     const f = to.funnel, sol = C.solidsIn(tmp), names = sol.map(k => C.SO[k].n); sol.forEach(k => { f.v.m[k] = (f.v.m[k] || 0) + tmp.m[k]; delete tmp.m[k]; }); const fl = lookCol(tmp), rl = C.look(f.v); f.res.visible = rl.ppt > 0; f.res.material.color.copy(W.lin(rl.pcol));
     if (to.ep) report(to, true); C.transfer(tmp, to.v, 1); to.awake = 2; to.sus = 1; f.filtered = true;
@@ -312,14 +317,14 @@
   function addSol(h, to, vol) {
     const d = h.d; if (room(to) < vol - 0.01) vol = room(to); if (vol < 0.2) return toast(`${to.n} is full.`);
     const v0 = wasPpt(to.v), few = vol < 1, was = to.v.vol, nm = d.n.toLowerCase().replace(/\(ii\)/g, '(II)').replace(/\(iii\)/g, '(III)').replace(/\(vii\)/g, '(VII)').replace('0.100 mol/dm³', '');
-    return pour(h, mouth(to), flowEnd(to), { col: d.col, a: 0.85 }, few ? 'drops' : 'stream', () => { const t = C.empty(); C.addStock(t, stockOf(d), vol); t.x = !!d.mystery; runIn(to, t, `Added ${few ? 'a few drops of ' : /cm³/.test(d.n) ? '' : ''}${nm.trim()} to ${to.n}`, { addedW: d.w, stays: v0 && /naoh|koh|nh3/.test(d.id), excess: v0, quiet: was < 0.05 ? `${d.w === 'colourless' ? 'a colourless' : (/^[aeiou]/.test(d.w) ? 'an ' : 'a ') + d.w} liquid` : null }); });
+    return pour(h, mouth(to), flowEnd(to), { col: d.col, a: 0.85 }, few ? 'drops' : 'stream', () => { const t = C.empty(); C.addStock(t, stockOf(d), vol); t.x = !!d.mystery; t.from = [d.n]; runIn(to, t, `Added ${few ? 'a few drops of ' : /cm³/.test(d.n) ? '' : ''}${nm.trim()} to ${to.n}`, { addedW: d.w, stays: v0 && /naoh|koh|nh3/.test(d.id), excess: v0, quiet: was < 0.05 ? `${d.w === 'colourless' ? 'a colourless' : (/^[aeiou]/.test(d.w) ? 'an ' : 'a ') + d.w} liquid` : null }); });
   }
   function addJar(h, to, mmol, words) {
-    const d = h.d; return pour(h, mouth(to), flowEnd(to), { col: d.col, a: 1 }, 'grains', () => change(to, `Added ${words} to ${to.n}`, { solid: true, quiet: to.v.vol > 0.05 ? null : `${C.SO[d.k].w ? 'a ' + C.SO[d.k].w + ' solid' : 'the ' + C.SO[d.k].n}` }, () => { C.put(to.v, { [d.k]: mmol }); return []; }));
+    const d = h.d; return pour(h, mouth(to), flowEnd(to), { col: d.col, a: 1 }, 'grains', () => change(to, `Added ${words} to ${to.n}`, { solid: true, quiet: to.v.vol > 0.05 ? null : `${C.SO[d.k].w ? 'a ' + C.SO[d.k].w + ' solid' : 'the ' + C.SO[d.k].n}` }, () => { C.put(to.v, { [d.k]: mmol }); to.added = [...new Set((to.added || []).concat(d.n))]; return []; }));
   }
   function pourVes(h, to, frac) {
     if (h.v.vol * frac > room(to)) frac = room(to) / h.v.vol; const l = lookCol(h.v), v0 = wasPpt(to.v), few = h.v.vol * frac < 1 && h.v.vol > 0.05;
-    return pour(h, mouth(to), flowEnd(to), l, h.v.vol < 0.05 ? 'grains' : few ? 'drops' : 'stream', () => { const t = C.empty(); C.transfer(h.v, t, frac); t.x = h.x; if (h.ep) h.ep = null; h.gas0 = Object.assign({}, h.v.gas); runIn(to, t, `Poured ${frac < 0.99 ? 'some of ' : ''}${h.n} into ${to.n}`, { addedW: l.w, stays: v0, excess: v0, mixed: true }); h.dirty = true; });
+    return pour(h, mouth(to), flowEnd(to), l, h.v.vol < 0.05 ? 'grains' : few ? 'drops' : 'stream', () => { const t = C.empty(); C.transfer(h.v, t, frac); t.x = h.x; t.from = h.added; if (h.ep) h.ep = null; h.gas0 = Object.assign({}, h.v.gas); runIn(to, t, `Poured ${frac < 0.99 ? 'some of ' : ''}${h.n} into ${to.n}`, { addedW: l.w, stays: v0, excess: v0, mixed: true }); h.dirty = true; });
   }
 
   // the gas at the mouth of a vessel
@@ -389,6 +394,7 @@
   }
 
   function weigh(it) {
+    if (X.weigh && X.weigh(it) != null) return X.weigh(it);
     const base = { tube: 9.2, btube: 14.6, b100: 48.3, b250: 102.4, flask: 88.7, basin: 41.5, cyl: 63.1 }[it.id]; if (base == null) return null; let m = base + it.v.vol * 1.0; for (const k in it.v.m) { const s = C.SO[k]; if (s) m += it.v.m[k] * (s.M || 100) / 1000; else m += it.v.m[k] * 0.045; } return m;
   }
   function showMass(b) {
@@ -411,6 +417,7 @@
     if (hk === 'ves' && tk === 'tripod') o.push(t.on ? { t: 'Something is already on the gauze', fn: closeMenu } : h.id === 'tube' || h.id === 'btube' || h.id === 'cyl' ? { t: h.id === 'cyl' ? 'Never heat a measuring cylinder' : 'Hold a tube in the flame instead', fn: closeMenu } : op('Stand it on the gauze', async () => { settle(h, t, 0, 4.37, 0, 0); t.on = h; snd('clink'); if (lit(under(t))) heatEp(h, `Heated ${h.n}`); }));
     if (hk === 'ves' && tk === 'bunsen') { if (h.id === 'tube' || h.id === 'btube') { if (lit(t)) { o.push(op('Warm it gently', () => holdInFlame(h, t, false))); o.push(op('Heat it strongly', () => holdInFlame(h, t, true))); } else o.push({ t: 'Light the burner first', fn: closeMenu }); } else o.push({ t: 'Put a tripod and gauze over the burner first', fn: closeMenu }); }
     if (hk === 'ves' && tk === 'burette') { if (!t.on && h.id !== 'cyl' && h.id !== 'tube' && h.id !== 'btube') o.push(op('Stand it under the burette', async () => { settle(h, t, 0, 0.27, 0, 0); t.on = h; snd('clink'); openBurette(t); })); }
+    if (hk === 'ves' && tk === 'bath') o.push(h.id === 'tube' || h.id === 'btube' ? op('Stand it in the water bath', async () => { const i = t.slots.indexOf(null); if (i < 0) return toast('The water bath is full.'); settle(h, t, -2.5 + i, 0.55, 0, 0); t.slots[i] = h; snd('clink'); if (h.v.vol > 0.05) heatEp(h, `Put ${h.n} in the water bath at ${t.set} °C`); h.dirty = true; W.kick(); }) : { t: 'Only test tubes and boiling tubes fit in the water bath', fn: closeMenu });
     if (hk === 'ves' && tk === 'balance') { if (!t.on) o.push(op('Weigh it', async () => { settle(h, t, 0, 0.86, -0.4, 0); t.on = h; const m = showMass(t); note(`Put ${h.n} on the balance`, `mass = ${m.toFixed(2)} g`, []); })); }
     if (hk === 'sol' && tk === 'burette') o.push(op(t.reading == null ? 'Fill the burette' : 'Empty it and refill', () => fillBurette(h, t)));
     if (hk === 'funnel' && tv) { if (!t.funnel && ['flask', 'b100', 'b250'].includes(t.id)) o.push(op('Put the funnel on top', async () => { settle(h, t, 0, t.ves.H - 0.75, 0, 0); t.funnel = h; snd('clink'); })); if (Object.keys(h.v.m).length) o.unshift(op('Scrape the residue into it', async () => { const l = C.look(h.v); await pour(h, mouth(t), flowEnd(t), { col: l.pcol, a: 1 }, 'grains', () => change(t, `Moved the residue into ${t.n}`, { solid: true, quiet: `a ${l.pw} solid` }, () => { const m = h.v.m; h.v = C.empty(); h.res.visible = false; C.put(t.v, m); return []; })); })); }
@@ -425,11 +432,13 @@
     if (hk === 'pipette' && (tk === 'sol' || tv)) { if (h.v.vol < 1) o.push(op('Draw up 25.0 cm³', async () => { if (tv && t.v.vol < 25) return toast('There is less than 25 cm³ in it.'); await toolTo(h, wpos(t, tv ? 0.4 : 0.9), 480, V(0, -1, 0)); await wait(800); if (tv) C.transfer(t.v, h.v, 25 / t.v.vol); else { C.addStock(h.v, stockOf(t.d), 25); } h.from = t.n.toLowerCase(); note(`Filled the pipette from ${h.from}`, 'the bottom of the meniscus is on the 25.0 cm³ line', []); })); else if (tv) o.push(op('Run in the 25.0 cm³', async () => { if (room(t) < 25) return toast(`${t.n} is too small.`); await toolTo(h, mouth(t), 480, V(0, -1, 0)); change(t, `Ran 25.0 cm³ of ${h.from} into ${t.n}`, { quiet: 'the liquid drains from the pipette' }, () => C.transfer(h.v, t.v, 1)); await wait(1100); })); }
     if (hk === 'tripod' && tk === 'bunsen') o.push(op('Stand it over the burner', async () => { const p = wpos(t); settle(h, null, p.x, p.y, p.z, 0); h.shadow.visible = false; snd('clink'); }));
     if (hk === 'bunsen' && tk === 'tripod') o.push(op('Put it under the tripod', async () => { const p = wpos(t); settle(h, null, p.x, p.y, p.z, 0); snd('clink'); }));
+    if (X.options) X.options(h, t, o);
     return o;
   }
   // with an empty hand (or when nothing else fits)
   function bare(t) {
     const o = [], take = (x, s) => o.push({ t: s || `Take ${x.n.toLowerCase().replace(/^(\w+ ?\w*) (\d+)$/, '$1 $2')}`, fn: () => { closeMenu(); pick(x); } });
+    if (X.bare && X.bare(t, o, take)) return o;
     if (t.kind === 'bunsen') { if (!lit(t)) o.push({ t: 'Light it (blue flame)', fn: () => { closeMenu(); setBunsen(t, 'blue'); } }, { t: 'Light it (yellow flame)', fn: () => { closeMenu(); setBunsen(t, 'yellow'); } }); else o.push({ t: t.mode === 'blue' ? 'Close the air hole (yellow flame)' : 'Open the air hole (blue flame)', fn: () => { closeMenu(); setBunsen(t, t.mode === 'blue' ? 'yellow' : 'blue'); } }, { t: 'Turn the gas off', fn: () => { closeMenu(); setBunsen(t, 'off'); } }); if (!lit(t)) take(t, 'Take the burner'); return o; }
     if (t.kind === 'burette') { o.push({ t: 'Use the burette', fn: () => { closeMenu(); openBurette(t); } }); if (!t.on) take(t, 'Take the burette'); return o; }
     if (t.funnel) { take(t.funnel, 'Take the funnel off'); return o; }
@@ -458,7 +467,7 @@
   L.lights = () => { W.dim(!W.isDark()); snd('take'); stage.classList.toggle('dark', W.isDark()); L.changed(); };
   L.tidy = tidy; L.putBack = putBack;
   function wash(h) { return act(async () => { const s = aim && aim.sink || W.sinks[0]; if (h.v.vol > 0.01 || C.solidsIn(h.v).length) await pour(h, V(s.x, s.y + 0.3, s.z), () => s.y + 0.05, lookCol(h.v), h.v.vol > 0.05 ? 'stream' : 'grains', () => {}); clean(h); note(`Emptied and rinsed ${h.n}`, 'clean and ready to use again', []); }); }
-  function clean(h) { h.x = false; h.v = C.empty(); h.ep = null; h.recent = {}; h.gas0 = {}; h.dep = {}; h.evs = {}; h.awake = 0; h.rate = 0; h.dirty = true; if (h.res) h.res.visible = false; }
+  function clean(h) { h.x = false; h.added = null; h.age = 0; h.v = C.empty(); h.ep = null; h.recent = {}; h.gas0 = {}; h.dep = {}; h.evs = {}; h.awake = 0; h.rate = 0; h.dirty = true; if (h.res) h.res.visible = false; }
 
   /* ---------------- the burette ---------------- */
   const bp = $('#burette'); let bu = null; L.titres = [];
@@ -495,12 +504,12 @@
     if (best) { if (best.type === 'live') best.p = wpos(best.it); best.dist = Math.hypot(best.p.x - me.x, best.p.z - me.z); } return best;
   }
   const contents = it => {
-    const v = it.v; if (!v) return ''; const b = []; if (v.vol > 0.02) { b.push(`${v.vol < 1 ? v.vol.toFixed(1) : Math.round(v.vol * 2) / 2} cm³`); const s = it.x ? ['contains solution X'] : C.solutes(v); b.push(s.length ? s.slice(0, 3).join(', ') : 'water'); } const q = C.solidsIn(v); if (q.length && it.x) b.push(`a ${C.look(v).pw || ''} solid`); else if (q.length) b.push((v.vol > 0.02 ? 'solid: ' : '') + q.slice(0, 3).map(k => C.SO[k].n).join(', ')); if (Math.abs(v.T - 20) > 1.5) b.push(`${Math.round(v.T)} °C`); return b.join(' · ') || 'empty';
+    const v = it.v; if (!v) return ''; if (X.contents) return X.contents(it); const b = []; if (v.vol > 0.02) { b.push(`${v.vol < 1 ? v.vol.toFixed(1) : Math.round(v.vol * 2) / 2} cm³`); const s = it.x ? ['contains solution X'] : C.solutes(v); b.push(s.length ? s.slice(0, 3).join(', ') : 'water'); } const q = C.solidsIn(v); if (q.length && it.x) b.push(`a ${C.look(v).pw || ''} solid`); else if (q.length) b.push((v.vol > 0.02 ? 'solid: ' : '') + q.slice(0, 3).map(k => C.SO[k].n).join(', ')); if (Math.abs(v.T - 20) > 1.5) b.push(`${Math.round(v.T)} °C`); return b.join(' · ') || 'empty';
   };
   function describeAim(a) {
     const h = held(); if (!a) return null; if (a.type === 'floor') return null; const far = a.dist > REACH - 1.5;
     if (a.type === 'shelf') { const d = a.d, back = h && h.d === d; return { t: d.n, f: d.type === 'chem' ? d.f : '', s: d.type === 'chem' ? (d.fume || d.haz || '') : d.use, a: far ? 'Walk to it' : d.kind === 'goggles' ? (L.goggles ? 'Take them off' : 'Put them on') : back && d.type === 'chem' ? 'Put it back' : 'Take it' }; }
-    if (a.type === 'live') { const t = a.it, o = h && !linking ? options(h, t) : []; return { t: t.n, f: t.d.type === 'chem' ? t.d.f : '', s: t.ves ? contents(t) : t.kind === 'bunsen' ? (t.mode === 'off' ? 'off' : t.mode === 'blue' ? 'blue flame' : 'yellow flame') : t.kind === 'burette' && t.reading != null ? `reading ${read(t)} cm³` : t.kind === 'balance' ? (t.on ? `${weigh(t.on).toFixed(2)} g` : '0.00 g') : '', a: far ? 'Walk to it' : linking ? 'Bubble the gas into this' : o.length === 1 ? o[0].t : o.length ? `Use ${h.n.toLowerCase()} on it` : bare(t)[0].t }; }
+    if (a.type === 'live') { const t = a.it, o = h && !linking ? options(h, t) : []; return { t: t.n, f: t.d.type === 'chem' ? t.d.f : '', s: X.status && X.status(t) != null ? X.status(t) : t.ves ? contents(t) : t.kind === 'bunsen' ? (t.mode === 'off' ? 'off' : t.mode === 'blue' ? 'blue flame' : 'yellow flame') : t.kind === 'burette' && t.reading != null ? `reading ${read(t)} cm³` : t.kind === 'balance' ? (t.on ? `${weigh(t.on).toFixed(2)} g` : '0.00 g') : '', a: far ? 'Walk to it' : linking ? 'Bubble the gas into this' : o.length === 1 ? o[0].t : o.length ? `Use ${h.n.toLowerCase()} on it` : bare(t)[0].t }; }
     if (a.type === 'door') return { t: cap1(a.door.name), s: '', a: far ? 'Walk to it' : `Go to ${a.door.name}` };
     if (a.type === 'sink') return { t: 'Sink', s: h && h.ves ? '' : 'Bring glassware here to empty and rinse it', a: h && h.ves ? 'Empty and rinse' : '' };
     if (a.type === 'surf') return h ? { t: cap1(a.s.name), s: '', a: far ? 'Walk to it' : `Put ${h.n.toLowerCase()} here` } : null;
@@ -568,7 +577,7 @@
   const tEl = $('#tray');
   function drawTray() {
     const h = held(); tEl.innerHTML = tray.map((it, i) => `<button type="button" class="slot${i === sel ? ' on' : ''}${it && it.id === L.want && i !== sel ? ' want' : ''}" data-i="${i}" aria-pressed="${i === sel}" aria-label="Slot ${i + 1}: ${it ? esc(it.n) : 'empty'}" title="${it ? esc(it.n) : 'Empty'}">${it ? `<img src="${K.icon(it.d)}" alt="" width="52" height="52"><small>${it.d.type === 'chem' && it.d.f ? fm(it.d.f) : esc(it.n)}</small>` : ''}<kbd>${i + 1}</kbd></button>`).join('');
-    $('#heldN').innerHTML = h ? `<b>${esc(h.n)}</b>${h.ves ? ` <span>${esc(contents(h))}</span>` : h.kind === 'loop' ? ` <span>${h.sample && !h.cleanAsk ? 'with ' + esc(h.sample.toLowerCase()) : h.clean ? (h.acid ? 'clean and wet with acid' : 'clean') : h.acid ? 'wet with acid' : 'needs cleaning'}</span>` : ''}` : 'Your hands are free'; $('#bBack').hidden = !h;
+    $('#heldN').innerHTML = h ? `<b>${esc(h.n)}</b>${X.status && X.status(h) ? ` <span>${esc(X.status(h))}</span>` : h.ves ? ` <span>${esc(contents(h))}</span>` : h.kind === 'loop' ? ` <span>${h.sample && !h.cleanAsk ? 'with ' + esc(h.sample.toLowerCase()) : h.clean ? (h.acid ? 'clean and wet with acid' : 'clean') : h.acid ? 'wet with acid' : 'needs cleaning'}</span>` : ''}` : 'Your hands are free'; $('#bBack').hidden = !h;
   }
   tEl.addEventListener('click', e => { const b = e.target.closest('.slot'); if (b) L.select(+b.dataset.i); });
   $('#bBack').addEventListener('click', putBack);
@@ -640,5 +649,6 @@
   const subs = []; L.on = f => subs.push(f); let chT = 0; L.changed = () => { if (chT) return; chT = setTimeout(() => { chT = 0; if (!busy) drawTray(); subs.forEach(f => f()); }, 30); };
   L.has = id => items.some(i => i.id === id); L.out = id => items.some(i => i.id === id && i.placed); L.all = id => items.filter(i => i.id === id); L.lit = lit; L.wpos = wpos; L.isBusy = () => busy; L.heating = () => inFlame; L.locked = () => locked; L.unlock = unlock; L.gases = gases; L.under = under;
   L.act = { create, settle, put, place, inRack, options, bare, pick, fromShelf, setBunsen, openBurette, runBu, change, wash };
+  if (window.LAB_EXTRA) X = window.LAB_EXTRA({ L, W, K, C, T, items, tray, op, act, note, toast, say, settle, lift, pour, toolTo, wait, tween, wpos, mouth, fizz, flash, room, clean, closeMenu, showMass, under, lit, heatOf, heatEp, report, bubble, held, snd, esc, unlock, change, showHand, bathOf, flowEnd, rgt, fwd });
   drawTray(); drawNotes();
 })();
