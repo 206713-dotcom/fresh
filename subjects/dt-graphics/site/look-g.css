@@ -83,7 +83,7 @@ textarea { border-radius: var(--r); font-size: max(16px, var(--fs)); line-height
 .ms .tot { font: 700 var(--h3)/1.3 var(--sans); margin-top: 14px; }
 
 /* the mixed test */
-#tbox > .card:first-child .tsel { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(16px, 1.6vw, 34px) 0; } .tsl { flex: 1 1 250px; } .tsl { border-radius: var(--r); background: var(--paper); padding: 12px 16px; } .tsl b { font-size: var(--fs); } .tsl small { display: block; font-size: var(--fs-xs); color: var(--ink-2); } .tsl:has(:checked) { background: var(--t1); } .tsl:hover { border-color: var(--ink); }
+#tbox > .card:first-child .tsel { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(16px, 1.6vw, 34px) 0; } .tsl { flex: 1 1 205px; } .tsl { border-radius: var(--r); background: var(--paper); padding: 12px 16px; } .tsl b { font-size: var(--fs); } .tsl small { display: block; font-size: var(--fs-xs); color: var(--ink-2); } .tsl:has(:checked) { background: var(--t1); } .tsl:hover { border-color: var(--ink); }
 .timer { border-radius: var(--r); font: 600 var(--fs-s)/1.3 var(--sans); padding: 10px clamp(16px, 1.9vw, 44px); } .timer b { font: 720 var(--h2)/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
 
 /* ---------- revise ---------- */
