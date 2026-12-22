@@ -1115,7 +1115,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
   function studyHTML(id, n, cur) {
     const s = studyOf(id), sc = pScore(id), np = nprobs(id);
     const lm = WL.tlec && WL.tlec.minsOf ? WL.tlec.minsOf(id) : null;
-    const sub = { watch: `<span data-tlmin>${lm ? lm + ' min lecture' : 'the lecture'}</span>`, revise: 'Study methods and games', read: NOTES[id] ? 'Notes and examples' : 'Notes soon', derive: n.steps ? n.steps.length + ' steps' : 'Outline', practise: np ? (sc.tried ? `${sc.ok} of ${np} right` : np + ' problems') : 'Soon' };
+    const sub = { watch: `<span data-tlmin>${lm ? lm + ' min lecture' : 'the lecture'}</span>`, revise: 'Methods, games', read: NOTES[id] ? 'Notes, examples' : 'Notes soon', derive: n.steps ? n.steps.length + ' steps' : 'Outline', practise: np ? (sc.tried ? `${sc.ok} of ${np} right` : np + ' problems') : 'Soon' };
     return `<ol class="study" role="tablist" aria-label="Steps in this topic">${STEPS.map(([k, p, t], i) => `<li class="${s[k] ? 'done' : ''}" role="presentation"><button type="button" role="tab" id="tt-${p}" data-pane="${p}" aria-controls="pane-${p}" aria-selected="${p === cur}"><i aria-hidden="true">${s[k] ? '✓' : i + 1}</i><span><b>${t}</b><small>${sub[k]}</small></span>${s[k] ? '<span class="sr"> (done)</span>' : ''}</button></li>`).join('')}</ol>`;
   }
   const refreshStudy = (id) => { const el = $('.study', view); if (!el || !nodes[id]) return; const on = el.querySelector('[aria-selected="true"]'); el.outerHTML = studyHTML(id, nodes[id], on ? on.dataset.pane : 'lesson'); seeStep(); };
