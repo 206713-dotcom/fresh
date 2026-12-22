@@ -355,3 +355,7 @@ html .step > .part, html .spec-main > .part { padding: clamp(18px, 2vw, 44px) cl
 
 @media (max-width: 480px) { .sec-h { margin-top: 32px; } }
 @media print { .bh { color: #000; } .bh::before, .art { display: none; } .bh h1, .bh .lede { color: #000; } }
+
+/* narrow screens: one column where the wide layouts above have two */
+@media (max-width: 860px) { .notes-wrap, .fcx-progress { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .brief li { grid-template-columns: minmax(0, 1fr); } .wq-score { grid-template-columns: auto minmax(0, 1fr); } .wq-score > .wq-bar { grid-column: 1 / -1; } }
