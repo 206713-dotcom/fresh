@@ -155,13 +155,13 @@
     s += [[1190, 846], [1330, 836], [1460, 850], [1560, 838]].map(([x, y]) => line([[x, y + 70], [x, y]], '#8f7a58', 5)).join('') + canopy(1120, 1800, 880, 26, green, 1.9) + [[1120, 900, 1.1], [1270, 905, 1.3], [1420, 900, 1.2], [1560, 905, 1.4]].map(a => palm(a[0], a[1], a[2], ['#8bb552', '#4d8440', '#a07a4c'])).join('');
     /* light on the water */
     K.seed(3); s += [590, 612, 640, 720, 760, 820, 860].map((y, i) => waves(60 + i * 10, y, 380 - i * 20, '#9ed3cb', 3, { opacity: .38 })).join('') + waves(-500, 640, 500, '#9ed3cb', 6, { opacity: .3 }) + waves(-700, 780, 700, '#9ed3cb', 7, { opacity: .3 });
-    s += g('translate(330 622) scale(.8)', path('M0 0h34l-6 9H5z', '#fbf3df') + path('M15-2V-34L2-6zM18-2V-30L31-6z', '#fbf3df') + path('M18-2V-30L31-6z', '#d8cbab'));
+    s += g('translate(492 598) scale(.7)', path('M0 0h34l-6 9H5z', '#fbf3df') + path('M15-2V-34L2-6zM18-2V-30L31-6z', '#fbf3df') + path('M18-2V-30L31-6z', '#d8cbab'));
     s += [[430, 700], [462, 688], [448, 716]].map(([x, y]) => curve(`M${x} ${y}q6-6 10 0q5-6 11-1`, '#f7f6ea', 2.4)).join('');
     return landBody = s;
   }
   const defs = '<defs><linearGradient id="§sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3a43"/><stop offset=".5" stop-color="#0f4a53"/><stop offset=".72" stop-color="#237278"/><stop offset=".86" stop-color="#7fb3a3"/><stop offset="1" stop-color="#f4d9a2"/></linearGradient><linearGradient id="§glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d99a" stop-opacity="0"/><stop offset="1" stop-color="#f9dfa6" stop-opacity=".75"/></linearGradient><linearGradient id="§sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa8a2"/><stop offset=".1" stop-color="#2b7f86"/><stop offset=".4" stop-color="#145a65"/></linearGradient></defs>';
   const wrap = (box, body, o = '') => { const id = 'ga' + (++uid) + '-'; return `<svg viewBox="${box}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" ${o}>${(defs + body).replace(/§/g, id)}</svg>`; };
   // where each topic is on the land: [address, number, name, x, y]
-  const places = [['paper1-t1', '1', 'Rivers', 950, 668], ['paper1-t2', '2', 'Coasts', 424, 776], ['paper1-t3', '3', 'Ecosystems', 1450, 836], ['paper1-t4', '4', 'Tectonic hazards', 1404, 330], ['paper1-t5', '5', 'Climate change', 998, 430], ['paper2-t6', '6', 'Populations', 1030, 806], ['paper2-t7', '7', 'Towns and cities', 1236, 610], ['paper2-t8', '8', 'Development', 1268, 762], ['paper2-t9', '9', 'Economies', 700, 742], ['paper2-t10', '10', 'Food and energy', 1530, 660]];
+  const places = [['paper1-t1', '1', 'Rivers', 1040, 652], ['paper1-t2', '2', 'Coasts', 424, 772], ['paper1-t3', '3', 'Ecosystems', 1450, 836], ['paper1-t4', '4', 'Tectonic hazards', 1330, 446], ['paper1-t5', '5', 'Climate change', 998, 428], ['paper2-t6', '6', 'Populations', 1030, 748], ['paper2-t7', '7', 'Towns and cities', 1236, 556], ['paper2-t8', '8', 'Development', 1272, 728], ['paper2-t9', '9', 'Economies', 706, 734], ['paper2-t10', '10', 'Food and energy', 1500, 650]];
   root.GeoArt = { K, wrap, places, land: (box = '0 0 1600 900', o) => wrap(box, draw(), o) };
 })(window);

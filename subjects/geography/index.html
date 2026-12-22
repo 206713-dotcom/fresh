@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1b5e66">
+<meta name="theme-color" content="#0c3a43">
 <meta name="description" content="Cambridge IGCSE Geography 0460 (2027–2029) on Fresh: Paper 1, Paper 2, Paper 4 and the skills, lesson by lesson, with questions marked here and 64 sourced case studies to choose from.">
 <title>Geography | Fresh</title>
 <link rel="stylesheet" href="../chemistry/fonts.css?v=quilio-2711">
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/geo.css?v=6">
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
+<link rel="stylesheet" href="css/look.css?v=1">
 </head>
 <body>
 
@@ -42,42 +43,23 @@
 </nav>
  <div class="hero">
   <div class="start-top">
-    <span class="grow" style="flex:1"></span>
     <a class="tool on-sky" href="#cases">Case studies</a>
     <a class="tool on-sky" href="#diagrams">Diagrams</a>
     <a class="tool on-sky sky-notes" href="../key-notes/#geography">Key notes</a>
     <a class="tool on-sky" href="#glossary">Glossary</a>
     <a class="tool on-sky sky-more" href="#flashcards">Flashcards</a>
   </div>
-  <div class="start-main">
-    <div class="start-copy">
-      <p class="eyebrow">Cambridge IGCSE Geography 0460 · exams 2027–2029</p>
-      <h1>Read the land. <span class="hl">Know your places.</span></h1>
-      <p class="lede">Every point of the syllabus, paper by paper, with questions marked as you go, the map and fieldwork skills, and case studies to choose from, every fact sourced.</p>
-      <nav class="stage-pick" id="stagePick" aria-label="Choose where to start"></nav>
-      <div class="start-cta">
-        <a class="btn" href="#geography">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn ghost" href="#mocks">Sit a mock paper</a>
-        <a class="btn ghost" href="#cases">Choose your case studies</a>
-        <a class="btn ghost" href="../key-notes/#geography">Key notes</a>
-      </div>
+  <div class="start-copy">
+    <p class="eyebrow">Cambridge IGCSE Geography 0460, exams 2027 to 2029</p>
+    <h1>Read the land, know your places</h1>
+    <p class="lede">Every point of the syllabus, paper by paper, with questions marked as you go, the map and fieldwork skills, and case studies to choose from, every fact sourced.</p>
+    <div class="start-cta">
+      <a class="btn sun" id="startGo" href="#geography">Start learning</a>
+      <a class="btn line" href="#mocks">Sit a mock paper</a>
     </div>
-    <div class="exam-card panel" aria-label="The exams at a glance">
-      <p class="kicker">The exams at a glance</p>
-      <div class="exam-rows" id="examRows"></div>
-      <p class="exam-note" id="examNote"></p>
-    </div>
+    <p class="land-hint">Every place on the land is a topic. Open one to learn it.</p>
   </div>
-  <div class="start-foot">
-    <details class="live-note">
-      <summary>How the papers work</summary>
-      <div>
-        <p>Paper 1 (physical geography, topics 1 to 5) and Paper 2 (human geography, topics 6 to 10) each last 1 hour 45 minutes and are out of 75. Section A is one compulsory 25-mark question; in Section B you answer two of three 25-mark questions.</p>
-        <p>Then you do either the coursework (Component 3) or Paper 4, Geographical Investigations: 1 hour 30 minutes, two compulsory 30-mark questions on planning fieldwork, collecting and presenting data, and reaching conclusions. Map, graph and number skills are tested on every paper.</p>
-      </div>
-    </details>
-  </div>
-  <a class="scroll-cue" href="#start" data-jump="homeMore">Your case studies, and where to start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  <nav class="land" id="land" aria-label="Topics on the land"></nav>
  </div>
  <div class="home-more" id="homeMore"></div>
 </section>
@@ -102,6 +84,8 @@
 <script defer src="data/index.js?v=2"></script>
 <script defer src="js/parse.js?v=3"></script>
 <script defer src="js/kw.js?v=2"></script>
-<script defer src="js/app.js?v=9"></script>
+<script defer src="js/land.js?v=1"></script>
+<script defer src="js/scenes.js?v=1"></script>
+<script defer src="js/app.js?v=10"></script>
 </body>
 </html>

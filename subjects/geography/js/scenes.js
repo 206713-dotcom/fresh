@@ -1,6 +1,7 @@
 /* Fresh Geography: a scene for every topic, Paper 4, the skills and the site's other pages, drawn with the kit in land.js.
    GeoArt.scene(id) is the whole band (1600 by 480: calm on the left for the title, the subject on the right, sky at the top that may be cropped);
    GeoArt.tile(id) is its picture for a card. GeoArt.look[id] = [deep, hue, tint, crop]: the band's colour, a colour for text on paper, a pale tint, the card's crop.
+   Topics are t1 to t10 (Papers 1 and 2), f1 to f3 (Paper 4) and k1 to k4 (Skills); p1, p2, p4 and sk are the papers.
    The landforms are drawn to be right: keep them so (see the note at each scene). */
 (function (root) {
   'use strict';
@@ -378,7 +379,14 @@
     return s;
   });
 
-  root.GeoArt.look = look;
-  root.GeoArt.scene = (id, box) => (S[id] ? wrap(box || '0 0 1600 480', body(id)).replace('xMidYMax', 'xMaxYMax') : '');
-  root.GeoArt.tile = id => (S[id] ? wrap(look[id][3], body(id)).replace('xMidYMax', 'xMidYMid') : '');
+  /* the papers: parts of the big land. Paper 1: the coast, the river from its glacier to the delta, the volcano. Paper 2: the port, the village, the city and the farms */
+  const LAND = { p1: ['-420 262 1900 570', '620 262 880 616', ['#0e4552', '#12606d', '#deecea']], p2: ['130 440 1470 441', '960 486 560 384', ['#1d4a3a', '#2f6b4a', '#e2eddf']], home: ['-420 250 2020 606', '', ['#0c3a43', '#1b5e66', '#e3eeec']] };
+  Object.entries(LAND).forEach(([id, a]) => { look[id] = a[2]; });
+  look.p4 = look.f2; look.sk = look.k1; S.p4 = S.f2; S.sk = S.k1; look.cases = ['#0b3844', '#1b5e66', '#e3eeec']; look.about = look.home; LAND.about = LAND.home;
+  const at = (svg, how) => svg.replace('xMidYMax', how);
+  Object.assign(root.GeoArt, {
+    look,
+    scene: id => at(LAND[id] ? root.GeoArt.land(LAND[id][0]) : S[id] ? wrap('0 0 1600 480', body(id)) : '', 'xMaxYMax'),
+    tile: id => at(LAND[id] ? root.GeoArt.land(LAND[id][1]) : S[id] ? wrap(look[id][3], body(id)) : '', 'xMidYMid'),
+  });
 })(window);
