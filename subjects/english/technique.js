@@ -41,7 +41,7 @@
       <p>${only != null ? esc(PAPER[only].blurb) + '.' : 'What each question part is really asking, a method you can follow under time, an annotated model answer, the mistakes that cost marks, and a short check.'}</p>
       <p class="ls-done"><span class="ls-meter" aria-hidden="true">${ALL.map((l) => `<i data-part="${look(l)[0]}"${s.done[l.id] ? ' class="is-on"' : ''}></i>`).join('')}</span><b>${done} of ${ALL.length} lessons done</b></p></div><div class="ls-art" data-scene="learn"></div></div></header>
       <div class="ls-in"><nav class="ls-seg xt-tabs" aria-label="Exam technique">${[['', 'All lessons'], ['p/1', 'Paper 1'], ['p/2', 'Paper 2'], ['p/0', 'Accuracy']].map(([h, n]) => `<a href="#${h}"${h === (only != null ? `p/${only}` : '') ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-      ${papers.map((p) => `<section class="xt-paper"><div class="xt-ptop"><h2>${esc(PAPER[p].name)}</h2><span>${esc(PAPER[p].blurb)}</span></div>
+      ${papers.map((p) => `<section class="xt-paper${only != null ? ' is-only' : ''}">${only != null ? '' : `<div class="xt-ptop"><h2>${esc(PAPER[p].name)}</h2><span>${esc(PAPER[p].blurb)}</span></div>`}
         <div class="xt-grid">${ofPaper(p).map((l) => card(l, s)).join('')}</div></section>`).join('')}</div>`;
     S.fill(root);
   }

@@ -281,7 +281,8 @@ html body.ls { padding-bottom: 0; }
 .ls .papers { gap: 1.2rem; margin: 0 0 1.2rem; }
 .ls .papers ol { padding-left: 1.3rem; }
 .ls .papers li::marker { color: var(--t); font-weight: 600; }
-.ls .resources a { display: inline-flex; min-height: 2.5rem; align-items: center; font-weight: 600; }
+.ls .resources { display: flex; flex-wrap: wrap; gap: .1rem 1.8rem; font-size: 0; }
+.ls .resources a { font-size: 1.05rem; display: inline-flex; min-height: 2.5rem; align-items: center; font-weight: 600; }
 .ls .past-paper-downloads { margin-block: 1.1rem; }
 .ls .past-paper-downloads ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin: .8rem 0 0; padding: 0; list-style: none; }
 .ls .past-paper-downloads li a { display: flex; align-items: center; min-height: 3.625rem; padding: .5rem 1rem; border-radius: 10px; background: var(--soft); font-weight: 600; line-height: 1.3; text-decoration: none; }
@@ -782,8 +783,183 @@ html body.ls { padding-bottom: 0; }
   .ls .dk-card:last-child { border-bottom: 0; }
   .ls-foot .ls-in { flex-direction: column; }
 }
+/* ---- the inner pages that were a list or a menu: the objects do the choosing ---- */
+/* a row of cards, one for each question of a paper (the exam guide and the mock papers) or each quiz topic */
+.ls .papers .ls-share { padding: 0; }
+.ls .ls-share { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.ls .ls-share li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 0 .8rem; border-radius: 12px; overflow: hidden; background: var(--soft); }
+.ls .papers .ls-share li:last-child:nth-child(2), .ls .papers .ls-share li:first-child:nth-last-child(2) { grid-column: span 2; }
+.ls-share .ls-pic { grid-column: 1 / -1; height: clamp(7.5rem, 11vw, 17rem); }
+.ls-share b { align-self: center; padding: .8rem 0 .8rem 1.1rem; font: 600 1.22rem/1.2 var(--ls-serif); }
+.ls-share .ls-m { align-self: center; padding: .5rem 1.1rem .5rem 0; color: var(--t); font: 600 2.1rem/1 var(--ls-serif); text-align: right; }
+.ls-share .ls-m small { display: block; font: 500 .9rem/1.2 var(--ls-sans); }
+@media (min-width: 900px) {
+  /* forty marks: twice as wide, the drawing beside the words */
+  .ls .papers .ls-share li:first-child:nth-last-child(2), .ls .papers .ls-share li:last-child:nth-child(2) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; grid-template-rows: 1fr; }
+  .ls .papers .ls-share li:first-child:nth-last-child(2) .ls-pic, .ls .papers .ls-share li:last-child:nth-child(2) .ls-pic { grid-column: 1; height: clamp(9rem, 14vw, 21rem); }
+  .ls .papers .ls-share li:first-child:nth-last-child(2) b, .ls .papers .ls-share li:last-child:nth-child(2) b { font-size: clamp(1.3rem, 2vw, 2rem); }
+}
+.ls .papers:has(.ls-share) { grid-template-columns: minmax(0, 1fr); }
+.ls .papers h3 { margin: 0; font-size: 1.7rem; }
+
+.ls .quiz-topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.quiz-topics a { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: center; gap: 1.1rem; min-height: 6.5rem; padding-right: 1rem; border-radius: 14px; overflow: hidden; background: var(--card); color: var(--ink) !important; box-shadow: var(--lift); text-decoration: none; transition: transform .16s ease-out; }
+.quiz-topics a:hover { transform: translateY(-3px); }
+.quiz-topics .ls-pic { align-self: stretch; }
+.quiz-topics b { font: 600 1.2rem/1.2 var(--ls-serif); }
+.ls .quiz-back { margin: 0 0 .8rem; }
+.quiz-wrap:has(> .quiz-path[hidden]) .quiz-back { display: none; }
+.ls .quiz-paths:has(~ .quiz-wrap > .quiz-path:not([hidden])) { display: none; }
+.ls #technique-quiz > h3 { margin: 0 0 .8rem; font-size: clamp(1.7rem, 2.6vw, 2.3rem); outline: 0; }
+.ls .quiz-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: 0 0 1rem; }
+.ls .quiz-controls label { margin: 0 0 0 .4rem; }
+.ls .quiz-controls p { margin: 0 0 0 auto; color: var(--muted); }
+.ls .quiz-page-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: 1.3rem 0 0; }
+.ls .quiz-page-controls p { margin: 0 0 0 auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ls #technique-form > .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.ls #technique-questions label[data-result="correct"] { border-color: var(--yes); background: var(--yes-bg); }
+.ls #technique-questions label[data-result="incorrect"] { border-color: var(--not); background: var(--not-bg); }
+.ls .technique-explanation[data-result="correct"] { background: var(--yes-bg); color: var(--yes); }
+.ls .technique-explanation[data-result="incorrect"] { background: var(--not-bg); color: var(--not); }
+.ls #quiz-score:not(:empty) { margin: 1.1rem 0 0; padding: .9rem 1.2rem; border-radius: 12px; background: var(--y); color: var(--ink-d); }
+
+.ls .mock-parts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .9rem; margin: 1.3rem 0 0; padding: 0; list-style: none; }
+.ls .mock-parts:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mock-parts li { display: grid; }
+.ls .mock-parts li > * { display: grid; grid-template-rows: auto auto 1fr auto; justify-items: start; gap: 0; width: 100%; min-height: 0; padding: 0 0 .8rem; border: 0; border-radius: 14px; overflow: hidden; background: var(--card); color: var(--ink); box-shadow: var(--lift); font: 400 1rem/1.3 var(--ls-sans); text-align: left; }
+.mock-parts .ls-pic { width: 100%; height: clamp(6.5rem, 9vw, 15rem); margin-bottom: .7rem; }
+.mock-parts :is(i, b, small) { padding-inline: 1rem; font-style: normal; }
+.mock-parts i { color: var(--t); font-weight: 600; }
+.mock-parts b { font: 600 1.15rem/1.2 var(--ls-serif); }
+.mock-parts small { margin-top: .2rem; color: var(--muted); font-size: .95rem; }
+.ls .mock-parts button:hover:not(:disabled) { background: var(--soft); }
+.ls .mock-parts button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--t), var(--lift); }
+.ls .mock-parts [data-answered] i::after { content: " ✓"; }
+/* once a paper is open the cards are its tabs: short, the drawing beside the words */
+.ls #paper-mock-app:has(.mock-parts button) .mock-parts { gap: .6rem; margin: 1rem 0 1.2rem; }
+.ls .mock-parts li > button { grid-template-columns: 4.2rem minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; position: relative; min-height: 4.8rem; padding: 0; border-radius: 12px; }
+.mock-parts button .ls-pic { grid-row: 1 / -1; justify-self: stretch; width: auto; height: 100%; margin: 0; }
+.mock-parts button :is(i, b, small) { grid-column: 2; padding-inline: .8rem .5rem; }
+.mock-parts button i { grid-row: 2; } .mock-parts button small { grid-row: 3; margin: 0; }
+.mock-parts button b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ls #paper-mock-app .mock-total { margin: 1.2rem 0 0; padding: 1rem 1.4rem; border-radius: 14px; background: var(--y); color: var(--ink-d); font: 600 1.7rem/1.2 var(--ls-serif); }
+.ls #paper-mock-app > .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.1rem; }
+/* sitting a paper: the page is the paper, its clock and nothing else */
+html[data-paper-active] .ls #paper-mocks > .ls-band, html[data-paper-active] .ls #paper-mock-app > p:first-child { display: none; }
+html[data-paper-active] .ls #paper-mock-app > .actions { padding: .7rem .8rem .7rem 1.2rem; border-radius: 14px; background: #0c312d; color: #fff; }
+html[data-paper-active] .ls #paper-mock-app > .actions select:disabled { min-height: 0; padding: 0; border: 0; background: none; color: #fff; opacity: 1; font: 600 1.25rem var(--ls-serif); appearance: none; max-width: 24rem; text-overflow: ellipsis; }
+html[data-paper-active] .ls #paper-mock-app > .actions label { font-size: 0; gap: 0; }
+html[data-paper-active] .ls #paper-mock-app > .actions [data-clock] { margin-left: auto; background: var(--y); color: var(--ink-d); }
+html[data-paper-active] .ls #paper-mock-app > .actions [data-submit] { background: transparent; border-color: rgba(255,255,255,.55); color: #fff; }
+.ls #paper-mock-app [data-paper-status]:empty { display: none; }
+
+.ls .past-paper-downloads { display: grid; grid-template-columns: clamp(9rem, 15vw, 24rem) minmax(0, 1fr); gap: 0 clamp(1.2rem, 2.6vw, 2.8rem); padding: 0; overflow: hidden; }
+.past-paper-downloads .ls-pic { grid-row: 1 / span 2; }
+.ls .past-paper-downloads h3 { align-self: end; margin: 1.4rem 1.4rem 0 0; }
+.ls .past-paper-downloads ul { margin: .9rem 1.4rem 1.5rem 0; align-content: start; }
+
+.ls #objectives > div { grid-template-columns: clamp(5.5rem, 8vw, 13rem) auto minmax(0, 1fr) auto; padding: 0 1.2rem 0 0; min-height: clamp(5rem, 6.4vw, 9.5rem); overflow: hidden; }
+#objectives .ls-pic { align-self: stretch; margin-right: .3rem; }
+.ls #objectives > div:has(:checked) label { color: var(--t); font-weight: 600; }
+
+/* the notebook: its form is in the page's own colour, and an empty list says so on a page of the notebook */
+.ls .journal-workspace > .panel { border-top: 6px solid var(--c); border-radius: 4px 4px 14px 14px; }
+.ls .journal-cards > li:only-child:not(:has(h3)) { padding: 2.2rem 1.5rem; background: repeating-linear-gradient(var(--sheet) 0 2.3rem, var(--line) 2.3rem calc(2.3rem + 1px)); color: var(--muted); font: 400 1.25rem/1.4 var(--ls-serif); }
+
+.ls-yours .ls-row { margin-top: 1.2rem; }
+.ls .dk-phead > .ls-pic { align-self: stretch; }
+
+/* one paper's lessons on their own */
+.ls .xt-paper.is-only { margin-top: 1.6rem; }
+.ls .is-only .xt-card[data-part="spag"] { min-height: clamp(9.5rem, 19vw, 25rem); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ls .is-only .xt-card[data-part="spag"] b { font-size: clamp(1.32rem, 2vw, 2.3rem); }
+
+/* a page that is only its header: the desk fills the window */
+.ls > main:has(> .ls-band:only-child) { display: grid; }
+.ls > main > .ls-band.is-scene:only-child .ls-in { height: 100%; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: center; }
+.ls > main > .ls-band.is-scene:only-child :is(h1) { font-size: clamp(2.7rem, 5vw, 6rem) !important; }
+
+@media (min-width: 900px) {
+  .quiz-wrap:has(> .quiz-path:not([hidden])) { display: grid; grid-template-columns: clamp(15rem, 21vw, 27rem) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 4rem); align-items: start; }
+  .quiz-wrap:has(> .quiz-path:not([hidden])) .quiz-topics { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .quiz-wrap:has(> .quiz-path:not([hidden])) .quiz-topics a { grid-template-columns: 5rem minmax(0, 1fr); gap: .9rem; min-height: 4rem; border-radius: 12px; }
+  .quiz-wrap:has(> .quiz-path:not([hidden])) .quiz-topics b { font: 500 1.05rem/1.25 var(--ls-sans); }
+  .quiz-wrap:has(> .quiz-path:not([hidden])) .quiz-topics a[aria-current] { background: var(--c); color: #fff !important; }
+  .quiz-wrap:has(> .quiz-path:not([hidden])) .quiz-topics a[aria-current] b { font-weight: 600; }
+  .ls #technique-quiz { scroll-margin-top: 40rem; }   /* the header stays in sight */
+  /* a paper: the text on the left, the answer beside it for the whole height */
+  .ls #paper-mock-app [data-paper-workspace] .workspace { align-items: stretch; }
+  .ls #paper-mock-app [data-paper-workspace] .panel:last-child { display: flex; flex-direction: column; align-items: flex-start; }
+  .ls #paper-mock-app [data-paper-workspace] .panel:last-child > details { width: 100%; box-sizing: border-box; }
+  .ls #paper-mock-app #mock-paper-answer { flex: 1; }
+  .ls #paper-mock-app .fresh-ink-viewport { max-height: max(20rem, 56vh); }
+}
+@media (min-width: 1700px) {
+  /* three short choices sit side by side */
+  .ls #technique-questions fieldset:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .ls #technique-questions label { align-items: start; min-height: 7rem; margin: 0; padding: 1.2rem 1.3rem; font-size: 1.15rem; }
+  .ls #technique-questions .technique-explanation { grid-column: 1 / -1; margin: 0; font-size: 1.1rem; }
+  .ls #technique-questions legend { margin-bottom: 1.2rem; font-size: 1.7rem; }
+  .quiz-topics a { grid-template-columns: 13rem minmax(0, 1fr); min-height: 10rem; }
+  .quiz-topics b { font-size: 1.5rem; }
+  .ls #mcq-choices label { min-height: 4.4rem; font-size: 1.15rem; }
+  .ls #mcq-prompt { font-size: 1.7rem; }
+  /* the lesson figures grow with the page, as its type does */
+  .ls .fresh-fig { zoom: 1.22; }
+}
+@media (min-width: 2300px) { .ls .fresh-fig { zoom: 1.42; } }
+@media (max-width: 1100px) {
+  .ls .mock-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  .ls-share .ls-pic { height: 7.5rem; }
+  .ls .ls-share { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ls .papers .ls-share li:last-child:nth-child(2), .ls .papers .ls-share li:first-child:nth-last-child(2) { grid-column: auto; }
+  .ls .quiz-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quiz-topics a { grid-template-columns: 6rem minmax(0, 1fr); }
+  /* a set is open: the topics are one line to swipe */
+  .quiz-wrap:has(> .quiz-path:not([hidden])) .quiz-topics { display: flex; overflow-x: auto; gap: .5rem; margin: 0 -1.1rem 1.4rem; padding: 3px 1.1rem 6px; scrollbar-width: none; }
+  .quiz-wrap:has(> .quiz-path:not([hidden])) .quiz-topics a { flex: none; display: flex; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 999px; }
+  .quiz-wrap:has(> .quiz-path:not([hidden])) .quiz-topics a[aria-current] { background: var(--c); color: #fff !important; }
+  .quiz-wrap:has(> .quiz-path:not([hidden])) .quiz-topics .ls-pic { display: none; }
+  .quiz-wrap:has(> .quiz-path:not([hidden])) .quiz-topics b { font: 500 1rem var(--ls-sans); }
+  .ls > main > .ls-band.is-scene:only-child .ls-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .ls > main > .ls-band.is-scene:only-child .ls-art { width: 100%; max-width: none; }
+  .ls #objectives { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .ls-share b { grid-column: 1 / -1; align-self: start; padding: .7rem .9rem 0; font-size: 1.1rem; }
+  .ls-share .ls-m { grid-column: 1 / -1; justify-self: start; padding: .2rem .9rem .8rem; font-size: 1.7rem; }
+  .ls-share .ls-m small { display: inline; margin-left: .3rem; }
+  .ls-share .ls-pic { height: 6rem; }
+  .ls .quiz-topics { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .quiz-topics a { min-height: 5.2rem; }
+  .ls .quiz-controls { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: .6rem; }
+  .ls .quiz-controls p { grid-column: 1 / -1; margin: 0; }
+  .ls .quiz-controls button { padding-inline: .6rem; }
+  .ls .quiz-controls #technique-set { width: 4.6rem; }
+  .ls .quiz-page-controls { display: grid; grid-template-columns: 1fr 1fr; }
+  .ls .quiz-page-controls button { padding-inline: .5rem; }
+  .ls .quiz-page-controls p { grid-column: 1 / -1; margin: 0; }
+  .ls #mcq-quiz .actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .ls #mcq-quiz .actions #mcq-check { grid-column: 1 / -1; }
+  .ls #mcq-quiz .actions button { padding-inline: .5rem; }
+  .ls .mock-parts, .ls .mock-parts:has(> :nth-child(3):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  .mock-parts .ls-pic { height: 5.6rem; }
+  .ls #paper-mock-app:has(.mock-parts button) .mock-parts { display: flex; overflow-x: auto; margin-inline: -1.1rem; padding: 3px 1.1rem 6px; scrollbar-width: none; }
+  .ls #paper-mock-app .mock-parts li:has(> button) { flex: none; }
+  .ls .mock-parts li > button { min-height: 3.6rem; grid-template-columns: 3.4rem auto; }
+  .ls .past-paper-downloads { grid-template-columns: minmax(0, 1fr); padding: 0 1.1rem 1.1rem; }
+  .past-paper-downloads .ls-pic { grid-row: auto; height: 7.5rem; margin: 0 -1.1rem; }
+  .ls .past-paper-downloads h3, .ls .past-paper-downloads ul { margin-inline: 0; margin-bottom: 0; }
+  .ls #objectives > div { grid-template-columns: 4.6rem auto minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 0 .8rem; min-height: 5.4rem; padding: 0 .9rem 0 0; }
+  #objectives .ls-pic, #objectives input { grid-row: 1 / -1; }
+  #objectives label { align-self: end; padding-top: .6rem; }
+  #objectives a { grid-column: 3; justify-self: start; padding: .3rem 0 .6rem; }
+  .ls .is-only .xt-card[data-part="spag"] { grid-template-columns: 8.5rem minmax(0, 1fr); }
+}
 @media (prefers-reduced-motion: reduce) {
   .ls *, .ls *::before, .ls *::after { transition: none !important; }
-  .ls :is(.ls-tile, .ls-way, .xt-card, .quiz-paths .panel, .dk-jump a, .ls-covers button):hover, .ea-thing:hover .ea-lift, .ea-thing:focus-visible .ea-lift { transform: none !important; }
+  .ls :is(.ls-tile, .ls-way, .xt-card, .quiz-paths .panel, .quiz-topics a, .dk-jump a, .ls-covers button):hover, .ea-thing:hover .ea-lift, .ea-thing:focus-visible .ea-lift { transform: none !important; }
 }
 @media print { .ls-bar, .ls-foot, .ls-art, .ls .xt-rail { display: none !important; } .ls-band { background: none; color: #000; } }

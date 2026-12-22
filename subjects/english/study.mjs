@@ -1,11 +1,11 @@
 // The Language Studio page (english-language.html). The Practice Desk has its own page, english/desk.html (desk.js).
 import { tasks } from './practice.mjs?v=desk-2';
-import { setupLearningTools, setupNotebook, setupReadingLab } from './learning.mjs?v=desk-2';
+import { setupLearningTools, setupNotebook, setupReadingLab } from './learning.mjs?v=look-2';
 import { read, write } from './storage.mjs';
 import { setupWorkshop } from './workshop.mjs?v=desk-1';
-import { setupTechniqueQuiz } from './technique-quiz.mjs?v=desk-1';
+import { setupTechniqueQuiz } from './technique-quiz.mjs?v=look-2';
 import { wireSectionQuiz } from './section-quiz.mjs?v=integrated';
-import { mountPaperMocks } from './paper-mocks.mjs?v=look-1';
+import { mountPaperMocks } from './paper-mocks.mjs?v=look-2';
 
 const get = id => document.getElementById(id);
 const DESK = 'english/desk.html';

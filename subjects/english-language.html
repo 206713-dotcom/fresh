@@ -55,13 +55,13 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 <script src="english/studio-navigation.js?v=paper-mocks" defer></script>
 <link rel="stylesheet" href="../photo-ocr/photo-ocr.css?v=1">
 <script src="../photo-ocr/answer-import.js?v=1" defer></script>
-<script type="module" src="english/study.mjs?v=look-1"></script>
+<script type="module" src="english/study.mjs?v=look-2"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="english/devices.css?v=devices1">
 <link rel="stylesheet" href="../study-workspaces/reading-ink.css?v=answer-focus">
 <script type="module" src="../study-workspaces/reading-ink.mjs?v=keyboard-answer"></script>
 <link rel="stylesheet" href="chemistry/fonts.css">
-<link rel="stylesheet" href="english/look.css?v=2">
+<link rel="stylesheet" href="english/look.css?v=3">
 <script src="english/look-art.js?v=1"></script>
 <script src="english/look.js?v=1"></script>
 </head>
@@ -156,8 +156,18 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
     <header class="ls-band" data-part="all"><div class="ls-in"><div class="ls-txt"><h2 id="course">Know your papers</h2></div><div class="ls-art" data-art="clock"></div></div></header>
     <div class="ls-in ls-body">
     <div class="papers">
-      <article><p class="eyebrow">Paper 1 · 2 hours · 80 marks</p><h3>Reading</h3><ol><li>Comprehension · 20</li><li>Summary and attitude · 20</li><li>Short answers and language analysis · 20</li><li>Extended response to reading · 20</li></ol></article>
-      <article><p class="eyebrow">Paper 2 · 2 hours · 80 marks</p><h3>Directed Writing &amp; Composition</h3><ol><li>Directed Writing · 40</li><li>Composition · 40</li></ol><p>Choose one of two descriptive or two narrative titles for composition.</p></article>
+      <article><p class="eyebrow">Paper 1 · 2 hours · 80 marks</p><h3>Reading</h3>
+        <ol class="ls-share">
+          <li data-part="p1q1"><span class="ls-pic" data-tile="mag"></span><b>Comprehension</b><span class="ls-m">20<small>marks</small></span></li>
+          <li data-part="p1q2a"><span class="ls-pic" data-tile="scis"></span><b>Summary and attitude</b><span class="ls-m">20<small>marks</small></span></li>
+          <li data-part="p1q3d"><span class="ls-pic" data-tile="high"></span><b>Short answers and language analysis</b><span class="ls-m">20<small>marks</small></span></li>
+          <li data-part="p1q4"><span class="ls-pic" data-tile="typewriter"></span><b>Extended response to reading</b><span class="ls-m">20<small>marks</small></span></li>
+        </ol></article>
+      <article><p class="eyebrow">Paper 2 · 2 hours · 80 marks</p><h3>Directed Writing &amp; Composition</h3>
+        <ol class="ls-share">
+          <li data-part="p2q1b"><span class="ls-pic" data-tile="mic"></span><b>Directed Writing</b><span class="ls-m">40<small>marks</small></span></li>
+          <li data-part="p2narr"><span class="ls-pic" data-tile="book"></span><b>Composition</b><span class="ls-m">40<small>marks</small></span></li>
+        </ol><p>Choose one of two descriptive or two narrative titles for composition.</p></article>
     </div>
     <details><summary>Coursework and speaking routes</summary><p>Component 3 can replace Paper 2. The coursework portfolio includes a source-based argumentative, discursive or persuasive assignment (30 marks), description (25) and narrative (25). Optional Component 4 is a separately endorsed individual talk and conversation worth 40 marks.</p></details>
     <p class="resources"><a href="#paper-mocks">Try a full-paper mock</a> · <a href="https://www.cambridgeinternational.org/Images/718783-2027-2029-syllabus.pdf">Official syllabus</a><a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/">Specimen papers and mark schemes</a></p>
@@ -173,7 +183,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
     <header class="ls-band" data-part="p1q1"><div class="ls-in"><div class="ls-txt"><h2 id="past-papers-title">Past papers and mark schemes</h2></div><div class="ls-art" data-art="stack"></div></div></header>
     <div class="ls-in ls-body">
     <p>Download these Cambridge University Press & Assessment PDFs for offline practice. Each set has the question paper, reading insert and published mark scheme. Use the mark scheme after completing the paper; Cambridge does not publish a full model script for these papers in this public set.</p>
-    <div class="panel past-paper-downloads">
+    <div class="panel past-paper-downloads" data-part="p1q1"><span class="ls-pic" data-tile="clock|1"></span>
       <h3>May/June 2024 · Variant 11 · Paper 1 Reading</h3>
       <ul>
         <li><a href="https://www.cambridgeinternational.org/Images/521350-june-2024-question-paper-11.pdf" target="_blank" rel="noreferrer">Download question paper (PDF)</a></li>
@@ -181,7 +191,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
         <li><a href="https://www.cambridgeinternational.org/Images/521328-june-2024-mark-scheme-paper-11.pdf" target="_blank" rel="noreferrer">Download published mark scheme (PDF)</a></li>
       </ul>
     </div>
-    <div class="panel past-paper-downloads">
+    <div class="panel past-paper-downloads" data-part="p2q1b"><span class="ls-pic" data-tile="clock|2"></span>
       <h3>May/June 2024 · Variant 21 · Paper 2 Directed Writing and Composition</h3>
       <ul>
         <li><a href="https://www.cambridgeinternational.org/Images/521351-june-2024-question-paper-21.pdf" target="_blank" rel="noreferrer">Download question paper (PDF)</a></li>
@@ -216,16 +226,17 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
       <a class="panel" href="#technique-quiz"><span class="ls-pic" data-tile="quiz"></span><strong>Technique quizzes</strong><span>Explore six topics, with feedback in short sets.</span></a>
       <a class="panel" href="#mcq-bank" data-part="p1q1"><span class="ls-pic" data-tile="mag"></span><strong>MCQ bank</strong><span>Work through original passages one question at a time.</span></a>
     </nav>
+    <div class="quiz-wrap">
+    <div class="quiz-side"><p class="quiz-back"><a href="#quizzes">Back to Quizzes</a></p><nav class="quiz-topics" id="quiz-topics" aria-label="Quiz topics"></nav></div>
     <section class="quiz-path" id="technique-quiz" hidden aria-labelledby="quiz-title">
       <h3 id="quiz-title" tabindex="-1">Technique quizzes</h3>
-      <p>Choose a skill, answer the questions and check the reasons behind each answer.</p>
-      <div class="actions"><label for="quiz-topic">Quiz topic</label><select id="quiz-topic"></select></div>
+      <div class="actions" hidden><label for="quiz-topic">Quiz topic</label><select id="quiz-topic"></select></div>
       <div class="quiz-controls actions">
         <button id="technique-prev" type="button">Previous set</button>
         <label for="technique-set">Set</label><select id="technique-set"></select>
         <button id="technique-next" type="button">Next set</button>
+        <p id="technique-position" role="status"></p>
       </div>
-      <p id="technique-position" role="status"></p>
       <div id="technique-passage" class="source" hidden></div>
       <form id="technique-form" class="panel">
         <div id="technique-questions"></div>
@@ -233,6 +244,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
         <p id="quiz-score" role="status"></p>
       </form>
     </section>
+    </div>
     </div>
   </section>
   <section class="ls-view" data-part="p1q3d" id="mcq-bank" aria-labelledby="mcq-title">

@@ -15,6 +15,9 @@ const objectives = [
   ['W5','Use accurate spelling, punctuation and grammar','narrative'],
 ];
 
+// each objective's object and colour: those of the question part that tests it most
+const OBJECTIVE_ART = {R1:['p1q1','mag'],R2:['p1q2b','specs'],R3:['p2q1a','ab'],R4:['p1q3d','high'],R5:['p1q2a','scis'],W1:['p2narr','book'],W2:['p2desc','window'],W3:['p1q3abc','type'],W4:['p2q1b','mic'],W5:['spag','ink']};
+
 const get = id => document.getElementById(id);
 const element = (tag, text) => {
   const node = document.createElement(tag);
@@ -432,7 +435,11 @@ export function setupLearningTools({ read, write }) {
     link.href = 'english/desk.html#t/' + encodeURIComponent(exercise);
     link.setAttribute('aria-label','Practise ' + title.toLowerCase());
     const row = document.createElement('div');
-    row.append(box,label,link);
+    const [part, art] = OBJECTIVE_ART[id], pic = document.createElement('span');
+    row.dataset.part = part;
+    pic.className = 'ls-pic';
+    pic.innerHTML = window.EnglishArt?.tile(art, undefined, true) ?? '';
+    row.append(pic,box,label,link);
     get('objectives').append(row);
   }
 }
