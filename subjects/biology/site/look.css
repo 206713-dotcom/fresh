@@ -6,9 +6,10 @@
   /* each family of topics: f text on paper, g ground, d deeper ground, s soft fill */
   --f-leaf: #1f6a3c; --g-leaf: #17502f; --d-leaf: #0f3820; --s-leaf: #e6f0dc;
   --f-cell: #12685f; --g-cell: #125a54; --d-cell: #0b403d; --s-cell: #dff0ea;
+  --f-fuel: #2c4796; --g-fuel: #294188; --d-fuel: #1a2c62; --s-fuel: #e3e8f6;
   --f-plant: #3c7020; --g-plant: #37691f; --d-plant: #244a13; --s-plant: #e7f1d4;
   --f-body: #a42e4b; --g-body: #8f2642; --d-body: #67172d; --s-body: #f9e4e4;
-  --f-mind: #5b45a6; --g-mind: #4b3990; --d-mind: #33266a; --s-mind: #ebe6f7;
+  --f-mind: #6a3f9e; --g-mind: #5c348c; --d-mind: #3e2163; --s-mind: #efe5f7;
   --f-gene: #a04f0e; --g-gene: #94480d; --d-gene: #6b3206; --s-gene: #fbebd3;
   --f-eco: #1b628a; --g-eco: #1a5578; --d-eco: #103b56; --s-eco: #dfecf4;
   --ch0: var(--f-leaf); --ch1: var(--f-plant); --ch2: var(--f-body); --ch3: var(--f-mind); --ch4: var(--f-eco); --ch5: var(--f-gene);
@@ -93,7 +94,7 @@ body { background: #f3f0e2; } body::before { background: none; }
 .lcard { border-top: 0; overflow: hidden; border-radius: 20px; }
 .cards > .lcard:has(.closeup) { padding: 0 20px 18px; } .cards > .lcard .closeup { height: 158px; margin: 0 -20px 4px; --cw: 118%; }
 .lcard-top b { font: 400 30px/1 var(--serif); } .lcard h3 { font-size: 23px; } .lcard p { font-size: 16px; } .lcard li { font-size: 14.5px; } .lcard-foot { font-size: 14px; gap: 6px 14px; margin-top: auto; } .at-part { color: var(--hue); font-weight: 600; }
-.code-chip { font-size: 13px; } .live-dot { font: 600 13px var(--display); letter-spacing: 0; text-transform: none; }
+.code-chip, .code-chip.ext, .film-tag, .fcx-tag { font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; } .live-dot { font: 600 13px var(--display); letter-spacing: 0; text-transform: none; }
 .tick.is-done { background: var(--hue); color: #fff; }
 
 /* a topic: its lessons as rows with a closer look at the plate, the topic's film beside them */
@@ -123,6 +124,7 @@ body { background: #f3f0e2; } body::before { background: none; }
 .rail.toc a[data-part] b, .pb-list a b { font-size: 13px; } .rail.toc a.is-on b, .pb-list a.is-on b { background: var(--sunny); border-color: var(--sunny); color: #1c2a12; } .rail.toc a.is-done b, .pb-list a.is-done b { background: var(--soft); border-color: var(--hue); color: var(--hue); }
 .pb-list a.is-on { background: var(--ground); color: #fff; } .part-bar { background: #fffdf6; } .pb-m i, .part-bar .pb-m i { background: var(--hue); }
 
+#view :is(th, td) { font-size: max(14.5px, .82em); letter-spacing: 0; text-transform: none; }
 /* reading */
 .notes, .lpart.block { font-size: 18.5px; line-height: 1.62; } .notes { gap: 16px; }
 .notes > :is(p, ul, ol), .sub-notes > :is(p, ul, ol) { max-width: 42em; }
@@ -136,7 +138,7 @@ body { background: #f3f0e2; } body::before { background: none; }
 .notes :is(th) { background: var(--ground) !important; color: #fff !important; font: 500 15.5px/1.35 var(--display); letter-spacing: 0; text-transform: none; } .bio-table tbody th { background: var(--soft) !important; color: var(--ink) !important; } .bio-table td, .bio-table th { font-size: 16px; } .bio-table .scroll > table, .bio-table table { border-radius: 14px; overflow: hidden; }
 .film-rows, .syl-fold, .tb-fold { border-radius: 16px; background: #fff; } .film-rows h3 { font: 600 15px var(--display); letter-spacing: 0; text-transform: none; color: var(--ink); } .film-rows summary i { width: 34px; height: 34px; background: var(--hue); } .film-rows summary, .syl-fold > summary, .tb-fold > summary { font-size: 16.5px; min-height: 52px; } .film-rows summary:hover, .syl-fold > summary:hover, .tb-fold > summary:hover { background: var(--soft); }
 .syl-id, .syl-tier { font-size: 13.5px !important; }
-.ms { gap: 12px; } .ms dt, .sh-formula .tok { background: var(--soft); } .ms dt { font-size: 16.5px; } .ms dd { font-size: 17px; }
+.ms { gap: 12px; } .ms > div { border: 0; padding: 0; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(20, 42, 28, .12); align-items: stretch; } .ms dt { padding: 16px 18px; border-radius: 0; } .ms dd { padding: 16px 18px; align-self: center; } .ms dt, .sh-formula .tok { background: var(--soft); } .ms dt { font-size: 16.5px; } .ms dd { font-size: 17px; }
 .part-end { margin-top: 26px; } .part-end .pe-next { height: auto; min-height: 54px; padding: 8px 22px; } .pe-next small { font-size: 14px; }
 .btn { background: var(--ground); border-color: var(--ground); box-shadow: 0 8px 16px -10px var(--deep); } .btn:hover { background: var(--deep); border-color: var(--deep); color: #fff; }
 .btn.ghost { background: #fffdf6; } .chip { font-size: 14.5px; min-height: 36px; background: #fffdf6; } .chip:hover { border-color: var(--hue); color: var(--hue); }
@@ -218,7 +220,7 @@ body { background: #f3f0e2; } body::before { background: none; }
   .band.is-topic .band-art { width: min(76vw, 310px); margin: 4px auto -46px; } .band.is-lesson .band-art { width: min(66vw, 270px); margin: 6px auto -96px; }
   .in-parts.is-later .band.is-lesson { grid-template-columns: minmax(0, 1fr) 96px; min-height: 84px; } .in-parts.is-later .band.is-lesson .band-art { width: 124px; margin: -20px -22px -20px 0; } .in-parts.is-later .band-copy { padding: 12px 0; } .in-parts.is-later .lect-head h1 { font-size: 22px; }
   .band.is-board { min-height: 0; } .band-art.is-cluster { width: calc(100% + 2 * var(--gut)); margin: 0 calc(-1 * var(--gut)); height: 58vw; order: 2; } .is-cluster .plate:nth-child(3) { top: -6%; } .is-cluster .plate:nth-child(1) { top: -4%; }
-  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ttile, .ttile.is-big { min-height: 216px; padding: 13px 14px; border-radius: 18px; } .ttile b { font-size: 17.5px; hyphens: auto; } .ttile-n { font-size: 28px; } .ttile.is-big { grid-row: auto; min-height: 190px; } .ttile.is-big .ttile-n { font-size: 38px; } .ttile.is-big b { font-size: 24px; max-width: 64%; } .ttile.is-big .ringp { width: 52%; right: -20px; bottom: -34px; } .ttile .ringp { width: 104px; right: -12px; bottom: -22px; } .ttile small { font-size: 13.5px; max-width: 52%; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ttile, .ttile.is-big { min-height: 216px; padding: 13px 14px; border-radius: 18px; } .ttile b { font-size: 17.5px; } .ttile-n { font-size: 28px; } .ttile.is-big { grid-row: auto; min-height: 190px; } .ttile.is-big .ttile-n { font-size: 38px; } .ttile.is-big b { font-size: 22px; max-width: 60%; } .ttile.is-big .ringp { width: 50%; right: -30px; bottom: -30px; } .ttile .ringp { width: 104px; right: -12px; bottom: -22px; } .ttile small { font-size: 13.5px; max-width: 52%; }
   .setband { grid-template-columns: minmax(0, 1fr); } .setband > .plate { position: absolute; right: -28px; top: -22px; width: 138px; grid-row: auto; } .setband > div { grid-row: auto; } .setband h2, .setband p { max-width: calc(100% - 96px); }
   .toolrow { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .lessonlist > .lcard:has(.closeup) { grid-template-columns: minmax(0, 1fr); padding: 0 18px 16px; } .lessonlist > .lcard .closeup { grid-row: auto; height: 128px; margin: 0 -18px 4px; --cw: 122%; } .lessonlist > .lcard > :not(.closeup) { grid-column: 1; } .lessonlist .lcard ul { grid-template-columns: minmax(0, 1fr); }

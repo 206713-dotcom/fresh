@@ -2,8 +2,8 @@
    microscope's field of view, on the colour of its family of topics. This file gives a page its coloured header with a plate, and
    draws the topic tiles. The look itself is look.css. Nothing here changes what a page says or does. */
 const PV = 1;   // raise it when the plates change
-const FAMILY = { cell: [1, 2, 3, 4, 5, 12], plant: [6, 8], body: [7, 9, 11, 13], mind: [10, 14, 15], gene: [16, 17, 18], eco: [19, 20, 21] };
-const HUES = { cell: '#12685f', plant: '#3c7020', body: '#a42e4b', mind: '#5b45a6', gene: '#a04f0e', eco: '#1b628a', leaf: '#1f6a3c' };
+const FAMILY = { cell: [1, 2, 3], fuel: [4, 5, 12], plant: [6, 8], body: [7, 9, 11, 13], mind: [10, 14, 15], gene: [16, 17, 18], eco: [19, 20, 21] };
+const HUES = { cell: '#12685f', fuel: '#2c4796', plant: '#3c7020', body: '#a42e4b', mind: '#6a3f9e', gene: '#a04f0e', eco: '#1b628a', leaf: '#1f6a3c' };
 const familyOf = n => Object.keys(FAMILY).find(k => FAMILY[k].includes(+n)) || 'leaf';
 const pad = n => 't' + String(n).padStart(2, '0');
 export const hueHex = t => HUES[familyOf(t.n)];
