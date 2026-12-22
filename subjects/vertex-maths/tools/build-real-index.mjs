@@ -14,7 +14,7 @@ for (const f of files) {
 }
 const order = {junior: 0, intermediate: 1, senior: 2, olympiad: 3};
 // Easiest first; each Challenge before its follow-on Kangaroo; olympiads (BMO, then IMO) last.
-const SERIES = ['jmc', 'jk', 'imc', 'grey', 'pink', 'smc', 'sk', 'bmo1', 'bmo2', 'd1', 'd2'];
+const SERIES = ['jmc', 'jk', 'imc', 'grey', 'pink', 'smc', 'sk', 'amc12a', 'amc12b', 'aimei', 'aimeii', 'bmo1', 'bmo2', 'd1', 'd2'];
 const rank = p => { const i = SERIES.indexOf(p.series); return i < 0 ? SERIES.length : i; };
 list.sort((a, b) => order[a.level] - order[b.level] || rank(a) - rank(b) || a.series.localeCompare(b.series) || b.year - a.year);
 writeFileSync(join(DIR, 'index.js'),

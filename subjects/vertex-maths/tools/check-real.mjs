@@ -18,6 +18,7 @@ const only = process.argv.slice(2);
 const files = readdirSync(DIR).filter(f => f.endsWith('.js') && f !== 'index.js' && (!only.length || only.includes(f.slice(0, -3))));
 
 let bad = 0, total = 0;
+const imgFile = n => (/\.svg$/.test(n) ? n : `${n}.png`);   // a redrawn diagram is named with .svg
 const err = (id, msg) => { bad++; console.log(`✗ ${id}: ${msg}`); };
 
 function tex(id, where, s) {
@@ -57,7 +58,7 @@ for (const f of files) {
     const w = `Q${i + 1}`;
     if (typeof q.q !== 'string' || q.q.length < 8) err(id, `${w}: question text missing`);
     tex(id, w, q.q);
-    if (q.img && !existsSync(join(imgDir, `${q.img}.png`))) err(id, `${w}: img/real/${id}/${q.img}.png missing`);
+    if (q.img && !existsSync(join(imgDir, imgFile(q.img)))) err(id, `${w}: img/real/${id}/${imgFile(q.img)} missing`);
     if (!TOPICS.has(q.t)) err(id, `${w}: topic ${q.t}?`);
     const st = q.style || meta.style;
     if (q.style && (meta.style === 'proof' || !['choice', 'integer'].includes(q.style))) err(id, `${w}: style ${q.style}? (only choice or integer, on a choice or integer paper)`);
@@ -65,12 +66,12 @@ for (const f of files) {
       if (!Array.isArray(q.c) || q.c.length !== 5) err(id, `${w}: needs five options`);
       else q.c.forEach((c, k) => {
         if (typeof c === 'string') { if (!c.trim()) err(id, `${w}${'ABCDE'[k]}: empty option`); tex(id, `${w}${'ABCDE'[k]}`, c); }
-        else if (!c?.img || !existsSync(join(imgDir, `${c.img}.png`))) err(id, `${w}${'ABCDE'[k]}: option image missing`);
+        else if (!c?.img || !existsSync(join(imgDir, imgFile(c.img)))) err(id, `${w}${'ABCDE'[k]}: option image missing`);
       });
       if (!Number.isInteger(q.a) || q.a < 0 || q.a > 4) err(id, `${w}: a must be 0 to 4`);
     } else if (st === 'integer') {
       if (q.c) err(id, `${w}: a typed answer has no options`);
-      if (!Number.isInteger(q.a) || q.a < 0) err(id, `${w}: a must be a whole number`);
+      if (![].concat(q.a).every(a => Number.isInteger(a) && a >= 0)) err(id, `${w}: a must be a whole number (or a list of accepted ones)`);
     }
     if (meta.style === 'proof') { if (q.s != null && !(Array.isArray(q.s) && q.s.every(x => typeof x === 'string'))) err(id, `${w}: s must be a list of paragraphs`); (q.s || []).forEach((x, k) => tex(id, `${w} solution ${k + 1}`, x)); }
     else { if (typeof q.s !== 'string' || !q.s.trim()) err(id, `${w}: short solution missing`); tex(id, `${w} solution`, q.s); }

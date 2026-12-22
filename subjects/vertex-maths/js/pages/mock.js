@@ -35,10 +35,17 @@ const promptHtml = it => (it.html ? it.prompt : String(it.prompt ?? '').split('\
 /** A real paper's diagram (cut from the official paper). */
 /** A question's number as printed (IMO Day 2 runs 4–6). */
 const qn = (it, i) => it?.num ?? i + 1;
-const pic = (it, i) => (it.img ? h('img', {class: 'mk-img', src: it.img, alt: `Diagram for question ${qn(it, i)}`, loading: 'lazy'}) : null);
+const pic = (it, i) => {
+  if (!it.img) return null;
+  const img = h('img', {class: 'mk-img', src: it.img, alt: `Diagram for question ${qn(it, i)}`, loading: 'lazy'});
+  // A diagram the source gave only as drawing code is redrawn for Vertex (an .svg): say so under it.
+  return /\.svg$/.test(it.img) ? h('figure', {class: 'mk-fig'}, img, h('figcaption', {class: 'muted small'}, 'Diagram redrawn for Vertex.')) : img;
+};
 /** The credit a real paper carries wherever its questions are shown. */
 const credit = p => (p?.real ? h('p', {class: 'muted small mk-credit'}, `Questions © ${p.real.org}${p.real.permission === false ? '' : ', used with permission'}. `,
-  h('a', {href: p.real.paper, target: '_blank', rel: 'noopener'}, 'The original paper'), p.real.solutions ? [' · ', h('a', {href: p.real.solutions, target: '_blank', rel: 'noopener'}, 'official solutions')] : null, '.') : null);
+  // The MAA posts no papers, so AMC and AIME papers link to the AoPS wiki's copy and answer key.
+  ...(/artofproblemsolving\.com/.test(p.real.paper) ? ['The paper and answer key on the ', h('a', {href: p.real.paper, target: '_blank', rel: 'noopener'}, 'AoPS wiki')]
+    : [h('a', {href: p.real.paper, target: '_blank', rel: 'noopener'}, 'The original paper'), p.real.solutions ? [' · ', h('a', {href: p.real.solutions, target: '_blank', rel: 'noopener'}, 'official solutions')] : null]), '.') : null);
 
 export async function render(view, ctx) {
   const name = ctx.route.name;
@@ -124,7 +131,7 @@ function landing(view, ctx) {
     realBox,
     grid,
     strategySection(),
-    h('p', {class: 'muted small mk-note'}, icon('info', 14), ' Competition papers imitate each contest’s format and scoring with original practice questions. Real past papers are the official papers, written out question by question (UKMT’s with its permission); for every year, see ',
+    h('p', {class: 'muted small mk-note'}, icon('info', 14), ' Competition papers imitate each contest’s format and scoring with original practice questions. Real past papers are the official papers, written out question by question (UKMT’s and the MAA’s with their permission); for every year, see ',
       h('a', {href: '#/past-papers'}, 'past papers'), '.')
   ].filter(Boolean));
   draw();
@@ -420,7 +427,7 @@ function run(view, ctx) {
     const res = {paperId: paper.id, short: !!d.short, seed: typeof d.seed === 'number' ? d.seed : null, level: d.level ?? null, at: Date.now(), minutes: d.minutes, used, score: s.score, max: s.max,
       correct: s.correct, wrong: s.wrong, blank: s.blank, toMark: s.toMark, byUnit: s.byUnit, timeUp: !!timeUp,
       items: d.items.map((it, i) => ({key: it.poolKey || it.key, kind: it.kind, id: it.id, style: it.style || paper.style, html: !!it.html, prompt: it.prompt, figure: it.figure, img: it.img ?? null, ...(it.num ? {num: it.num} : {}),
-        choices: it.choices, correct: it.correct, answer: it.answer, solution: it.solution, ...(it.style === 'proof' ? {hints: it.hints ?? [], self: null} : {}),
+        choices: it.choices, correct: it.correct, answer: it.answer, ...(it.also ? {also: it.also} : {}), solution: it.solution, ...(it.style === 'proof' ? {hints: it.hints ?? [], self: null} : {}),
         topic: it.topic, topicTitle: it.topicTitle, unit: it.unit, marks: it.marks, given: d.answers[i], ok: s.perItem[i].ok, got: s.perItem[i].got}))};
     saveResult(res);
     clearDraft();

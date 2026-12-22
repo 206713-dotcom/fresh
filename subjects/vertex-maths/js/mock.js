@@ -182,10 +182,13 @@ function realScoringText(paper, n) {
     if (last && last.c === c && last.w === w) last.to = i; else runs.push({from: i, to: i, c, w});
   }
   const neg = w => String(w).replace('-', '−');
-  const body = runs.length === 1 ? `${runs[0].c} marks for a right answer${runs[0].w < 0 ? `, ${neg(runs[0].w)} for a wrong one` : ''}`
+  const mk = c => `${c} mark${c === 1 ? '' : 's'}`;
+  const body = runs.length === 1 ? `${mk(runs[0].c)} for a right answer${runs[0].w < 0 ? `, ${neg(runs[0].w)} for a wrong one` : ''}`
     : runs.map(r => `questions ${r.from + 1}–${r.to + 1} score ${r.c}${r.w < 0 ? ` (${neg(r.w)} if wrong)` : ''}`).join(', ');
   const start = sc.start ? `Everyone starts with ${sc.start} marks. ` : '';
-  const pen = runs.some(r => r.w < 0) ? ' A blank scores 0.' : ' No penalty for a wrong answer.';
+  const blank = at(sc.blank ?? 0, 0);
+  const pen = blank > 0 ? ` ${mk(blank)} for a question left blank, none for a wrong answer.`   // AMC 10/12: 6 right, 1.5 blank
+    : runs.some(r => r.w < 0) ? ' A blank scores 0.' : ' No penalty for a wrong answer.';
   return `${start}${body.charAt(0).toUpperCase()}${body.slice(1)}.${pen}`;
 }
 
@@ -388,15 +391,16 @@ function buildProofPaper(paper, r, {n, minutes, seed, short, seen}) {
 
 /** A real past paper's items, in the paper's order, from its question file (data/real/<id>.js). */
 export function buildRealPaper(paper, questions) {
-  const m = paper.real, base = `img/real/${m.id}/`;
+  const m = paper.real, base = `img/real/${m.id}/`, file = n => `${base}${n}${/\.svg$/.test(n) ? '' : '.png'}`;   // q2 → q2.png; a redrawn q2.svg as named
   const items = questions.map((q, i) => {
     const meta = topicMeta(q.t), st = q.style || m.style;   // a paper may end with typed answers (SMC 2026)
     return {key: `real|${m.id}|${i + 1}`, kind: 'real', id: `${m.id}#${i + 1}`, seed: 0, style: st, num: (m.first ?? 1) + i, topic: meta ? q.t : null, unit: meta?.unit ?? 'proof',
-      topicTitle: meta?.title ?? '', level: 0, b: 0, html: false, prompt: q.q, img: q.img ? `${base}${q.img}.png` : null, marks: marksFor(paper, i, questions.length),
+      topicTitle: meta?.title ?? '', level: 0, b: 0, html: false, prompt: q.q, img: q.img ? file(q.img) : null, marks: marksFor(paper, i, questions.length),
       solution: m.style === 'proof' ? (q.s ?? []) : q.s ? [q.s] : [], hint: '',
-      answer: st === 'integer' ? {type: 'number', value: q.a} : null,
+      // a: [80, 81] when the organiser accepted more than one answer (AIME II 2022 Q8)
+      answer: st === 'integer' ? {type: 'number', value: [].concat(q.a)[0]} : null, ...(Array.isArray(q.a) ? {also: q.a.slice(1)} : {}),
       ...(m.style === 'proof' ? {hints: [], self: null} : {}),
-      ...(st === 'choice' ? {choices: q.c.map(c => (typeof c === 'string' ? {rich: c} : {img: `${base}${c.img}.png`, ...(c.wide ? {wide: true} : {})})), correct: q.a} : {})};
+      ...(st === 'choice' ? {choices: q.c.map(c => (typeof c === 'string' ? {rich: c} : {img: file(c.img), ...(c.wide ? {wide: true} : {})})), correct: q.a} : {})};
   });
   return {paperId: paper.id, seed: null, short: false, started: Date.now(), minutes: paper.minutes, items};
 }
@@ -413,6 +417,7 @@ export function isRight(paper, item, ans) {
   if (style === 'choice') return Number(ans) === item.correct;
   if (style === 'integer' && !paper.real && !/^\s*\d{1,3}\s*$/.test(String(ans))) return false;
   if (style === 'integer' && paper.real && !/^\s*-?\d+\s*$/.test(String(ans))) return false;
+  if (item.also?.includes(Number(ans))) return true;
   return !!check(item.answer, String(ans)).correct;
 }
 
@@ -442,6 +447,7 @@ export function correctText(paper, item) {
     const c = item.choices[item.correct];
     return {letter: 'ABCDE'[item.correct], text: c.text ?? null, tex: c.tex ?? null, rich: c.rich ?? null};
   }
+  if (item.also?.length) { const t = [answerText(item.answer), ...item.also].join(' or '); return {text: t, tex: null}; }
   return {text: answerText(item.answer), tex: answerTex(item.answer)};
 }
 
