@@ -860,7 +860,9 @@
       if (!a || a.is_duplicate || a.is_echo) continue;
       if (a.k_score) creditedK++;
       if (a.app_score || a.an_score) appOrAn++;
-      if (a.k_score && a.app_score && a.an_score) complete++;
+      /* Two-sided 8-mark parts are paid K + App per point, with no analysis
+       * marks on the scheme, so those paragraphs count as complete too. */
+      if (a.k_score && a.app_score && (ctx.twoSided || a.an_score)) complete++;
     }
     var note = "";
     function lowerTo(tier, ceiling, reason) {
@@ -874,7 +876,9 @@
     if (marks === 8 || marks === 12) {
       var l3Need = marks === 12 ? (aos[2] >= 3 && aos[1] >= 2) : true;
       if (total >= (marks === 12 ? 9 : 7) && !(complete >= 2 && concOK && l3Need)) {
-        lowerTo("L2", marks === 12 ? 8 : 6, "fewer than two paragraphs with K + App + An or missing justified conclusion");
+        lowerTo("L2", marks === 12 ? 8 : 6, ctx.twoSided
+          ? "fewer than two points with K + App or missing justified conclusion"
+          : "fewer than two paragraphs with K + App + An or missing justified conclusion");
       }
       if (total >= (marks === 12 ? 5 : 4) && !(creditedK >= 1 && appOrAn >= 1)) {
         lowerTo("L1", marks === 12 ? 4 : 3, "no credited AO1 with application or analysis");
@@ -1885,6 +1889,23 @@
     return [2, 2, 2, 2]; /* paper1_8m */
   }
 
+  /* Cambridge 0264 Paper 2 8-mark parts come in two paid shapes. The default
+   * above is the "two benefits of one thing" shape: 1 mark per point (max 2)
+   * plus explanation marks. A part asking for TWO advantages AND TWO
+   * disadvantages pays 1 mark for each advantage and 1 for each disadvantage
+   * (AO1 max 4), with up to 4 applied marks (AO2) and no analysis marks. */
+  var PAPER2_8M_TWO_SIDED_CAPS = [4, 4, 0, 0];
+
+  /* Only an explicit "two of each side" stem selects this set. Mixed
+   * advantage/disadvantage and benefit/drawback wording is accepted; an
+   * ambiguous stem (e.g. "one advantage and one disadvantage") keeps the
+   * default. Never raise the default globally: that over-credits the
+   * two-benefits shape. */
+  function paper2TwoSidedStem(questionText) {
+    var q = String(questionText || "").toLowerCase().replace(/\s+/g, " ");
+    return /\b(?:two|2)\s+(?:[a-z][a-z-]*\s+){0,2}?(?:advantages?|benefits?)\s+and\s+(?:two|2)\s+(?:[a-z][a-z-]*\s+){0,2}?(?:disadvantages?|drawbacks?)\b/.test(q);
+  }
+
   function isPaper2(qtype, paper, marks) { return paper === 2 || /^paper2/.test(qtype) || marks === 12; }
 
   function knowledgeSignature(text) {
@@ -2027,12 +2048,16 @@
     if (!marks) marks = 8;
     var qtype = info.questionType || resolveQuestionType(marks, info.paper === 2 ? 2 : 1);
     var p2 = isPaper2(qtype, info.paper, marks);
-    var caps = aoCaps(marks, qtype);
+    var qtext = info.question_text || info.questionText || "";
+    /* Two-sided 8-mark Paper 2 parts pay 1 mark per named side and 1 applied
+     * mark per point. The default AO1 2 / AO2 2 / AO3 4 cap stays everywhere
+     * else, including the two-benefits shape and ambiguous stems. */
+    var twoSidedCaps = qtype === "paper2_8m_a" && marks === 8 && paper2TwoSidedStem(qtext);
+    var caps = twoSidedCaps ? PAPER2_8M_TWO_SIDED_CAPS.slice() : aoCaps(marks, qtype);
     var valid = info.qwen_marking_keys && info.qwen_marking_keys.valid_app_words ? info.qwen_marking_keys.valid_app_words : (info.validAppWords || []);
     var caseStem = info.caseMainStem || info.case_stem || info.caseStem || info.scenario_stem || "";
     var modelAnswer = info.model_answer || info.modelAnswer || "";
     var markScheme = info.mark_scheme || info.markScheme || {};
-    var qtext = info.question_text || info.questionText || "";
     /* How many points the question actually asks for, and whether it names
      * two sides (advantages AND disadvantages). Down-only: used for caps. */
     var pointReq = requiredPointCount(qtext, marks);
@@ -2701,7 +2726,16 @@
       /* 8-mark band labels: Level 3 (7-8), Level 2 (4-6), Level 1 (1-3), Level 0 (0). */
       var askedConclusion = /\b(?:recommend|justify|evaluate|which\s+(?:method|option|one)|do you think|to what extent|conclusion|advantages.*greater)\b/i.test(qtext);
       var concSatisfied = !askedConclusion || (conclusionSeg && ao4 >= 1);
-      if (!validKCount) { total = 0; level = "Level 0 (0 marks)"; levelDesc = "No Creditworthy Points"; }
+      if (twoSidedCaps) {
+        /* Cambridge pays 1 mark for each advantage and each disadvantage
+         * (AO1 max 4) plus 1 applied mark per point (AO2 max 4), with no
+         * analysis or evaluation marks on this shape. Use the per-paragraph
+         * scoring directly; every down-only rule below still applies. */
+        total = Math.min(marks, Math.max(0, ao1 + ao2));
+        level = levelLabelFor(total, marks, qtype);
+        levelDesc = total >= 7 ? "All four sides identified and applied to the case." : "Identify each side and apply a case fact to every point.";
+        requirement = total >= 7 ? "Full Level 3 Cambridge 0264 standard achieved." : "Name two advantages and two disadvantages and apply one case fact to each point.";
+      } else if (!validKCount) { total = 0; level = "Level 0 (0 marks)"; levelDesc = "No Creditworthy Points"; }
       else if (detailedCount >= 2 && concSatisfied) {
         var eight = detailedCount >= 3 || p2Causal.validatedChains >= 2 || (detailedCount >= 2 && words >= 65 && completeCount >= 2);
         /* 8/8 needs three fully developed points, or two plus every point the
@@ -2727,16 +2761,25 @@
        * The Conclusion's evaluation marks are earned first — they are the
        * judgement the question asks for — and the body points take the rest
        * of the Level mark. The breakdown always adds up to the mark. */
-      if (ao4 > 0 && caps[3] > 0) ao4 = Math.min(caps[3], ao4, total);
-      var bodyBudget = Math.max(0, total - ao4);
-      ao1 = Math.min(caps[0], validKCount, bodyBudget);
-      ao2 = Math.min(caps[1], appCount, Math.max(0, bodyBudget - ao1));
-      ao3 = Math.min(caps[2], anCount ? Math.max(0, bodyBudget - ao1 - ao2) : 0);
-      var rem = bodyBudget - (ao1 + ao2 + ao3);
-      if (rem > 0 && ao3 < caps[2] && anCount) { var add3 = Math.min(rem, caps[2] - ao3); ao3 += add3; rem -= add3; }
-      if (rem > 0 && ao2 < caps[1] && appCount) { var add2 = Math.min(rem, caps[1] - ao2); ao2 += add2; rem -= add2; }
-      if (rem > 0 && ao1 < caps[0]) { var add1 = Math.min(rem, caps[0] - ao1); ao1 += add1; rem -= add1; }
-      total = ao1 + ao2 + ao3 + ao4;
+      if (twoSidedCaps) {
+        /* No analysis/evaluation on this shape: the four knowledge marks and
+         * four applied marks already are the eight marks. */
+        ao3 = 0; ao4 = 0;
+        ao1 = Math.min(caps[0], ao1, total);
+        ao2 = Math.min(caps[1], ao2, Math.max(0, total - ao1));
+        total = ao1 + ao2;
+      } else {
+        if (ao4 > 0 && caps[3] > 0) ao4 = Math.min(caps[3], ao4, total);
+        var bodyBudget = Math.max(0, total - ao4);
+        ao1 = Math.min(caps[0], validKCount, bodyBudget);
+        ao2 = Math.min(caps[1], appCount, Math.max(0, bodyBudget - ao1));
+        ao3 = Math.min(caps[2], anCount ? Math.max(0, bodyBudget - ao1 - ao2) : 0);
+        var rem = bodyBudget - (ao1 + ao2 + ao3);
+        if (rem > 0 && ao3 < caps[2] && anCount) { var add3 = Math.min(rem, caps[2] - ao3); ao3 += add3; rem -= add3; }
+        if (rem > 0 && ao2 < caps[1] && appCount) { var add2 = Math.min(rem, caps[1] - ao2); ao2 += add2; rem -= add2; }
+        if (rem > 0 && ao1 < caps[0]) { var add1 = Math.min(rem, caps[0] - ao1); ao1 += add1; rem -= add1; }
+        total = ao1 + ao2 + ao3 + ao4;
+      }
     } else {
       /* 2m / 4m / 6m: sum of isolated marks, capped at the question's mark value.
        * A band whose lower bound equals its upper bound is a single mark value:
@@ -2829,6 +2872,7 @@
     /* Part 2.5: down-only level cross-check, before the copy cap (the cap wins). */
     var cross = crossCheckAward({ total: total, level: level }, {
       marks: marks, qtype: qtype, audits: audits, aos: [ao1, ao2, ao3, ao4],
+      twoSided: twoSidedCaps,
       askedConclusion: askedConclusion, conclusionSeg: conclusionSeg, distinctPoints: validKCount
     });
     if (cross.total < total) {
@@ -4626,15 +4670,19 @@
       });
     var segments = splitResponsePoints(answer, marks, localTopic);
     var simplePrompt = /^paper1_/.test(qtype) && segments.length <= 3 && String(answer || "").length <= 1000;
+    var roleInstruction = " The role field must be exactly one of: body_point, option or conclusion. " +
+      "Use conclusion only for the final evaluative paragraph on 8 and 12 mark questions; " +
+      "use option for the other paragraphs on those questions; " +
+      "use body_point on 2, 4 and 6 mark questions.";
     var schemaExample = '{"question_type":"' + qtype + '","paragraphs":[{"paragraph_number":1,' +
-      '"role":"body_point | option | conclusion","isolated_quote":"<exact text of paragraph 1>",' +
+      '"role":"body_point","isolated_quote":"<exact text of paragraph 1>",' +
       '"k_score":0,"app_score":0,"an_score":0,"eval_score":0,"subtotal":0,' +
       '"critique":"<specific feedback for this paragraph>"}],' +
       '"level_recommendation":"Level 0 | Level 1 | Level 2 | Level 3",' +
       '"overall_critique":"<one sentence of advice>"}';
     var user = context + (simplePrompt
       ? "\n\nSTUDENT ANSWER (split into paragraphs and assess each isolated_quote separately):\n" + String(answer || "") +
-        "\n\nReturn only this JSON object. Include one object per paragraph. Copy each paragraph into isolated_quote.\n" + schemaExample
+        "\n\nReturn only this JSON object. Include one object per paragraph. Copy each paragraph into isolated_quote." + roleInstruction + "\n" + schemaExample
       : "\n\nSTUDENT ANSWER (each numbered paragraph is one isolated_quote):\n" +
         segments.map(function (p, ix) { return "Paragraph " + (ix + 1) + ": " + p; }).join("\n\n") +
         '\n\nRespond with this JSON shape only:\n{"question_type":"' + qtype + '","paragraphs":[[1,1,0,0,0,"Add a specific case detail"]],"level_recommendation":"Level 0 | Level 1 | Level 2 | Level 3"}\n' +
@@ -5146,7 +5194,15 @@
       if (p && typeof p.then === "function") {
         return p.then(function (r) {
           hideBanner();
-          if (r && typeof r === "object") validateMarkResult(r, { marks: r.maxMarks, qtype: r.questionType, caps: aoCaps(r.maxMarks, r.questionType) });
+          if (r && typeof r === "object") {
+          /* Reuse the caps the engine already applied: a two-sided 8-mark
+           * question uses AO1 4 / AO2 4 / AO3 0 / AO4 0, not the default. */
+          var usedCaps = r.aoBreakdown && ["ao1", "ao2", "ao3", "ao4"].map(function (k) {
+            return r.aoBreakdown[k] && r.aoBreakdown[k].max;
+          });
+          var validCaps = usedCaps && usedCaps.length === 4 && usedCaps.every(function (n) { return isFinite(n); });
+          validateMarkResult(r, { marks: r.maxMarks, qtype: r.questionType, caps: validCaps ? usedCaps : aoCaps(r.maxMarks, r.questionType) });
+        }
           return r ? r : tagLocalAiNote(deterministicAutoMark(b));
         }, function () { hideBanner(); return tagLocalAiNote(deterministicAutoMark(b)); });
       }
