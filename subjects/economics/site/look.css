@@ -365,6 +365,28 @@ a:hover > .lk-scene .lk-pic { transform: scale(1.04); }
 @media (max-width: 1000px) { #start #market { height: 440px; } }
 @media (min-width: 2300px) { .kt-pop { min-width: 440px; } .kt-pop b { font-size: 26px; } .kt-pop p { font-size: 21px; } .kt-pop .kt-tip, .kt-pop .kt-tip span { font-size: 18px; } }
 
+/* answers after marking: the row's own result decides its colour, in the lists and in the tables */
+.native-tool .revision-workspace .choice:is([data-outcome="correct"], :has(.result-badge[data-outcome="correct"])) { background: var(--good-tint); border-color: var(--good); }
+.native-tool .revision-workspace .choice:is([data-outcome="incorrect"], :has(.result-badge[data-outcome="incorrect"])) { background: var(--bad-tint); border-color: var(--bad); }
+.native-tool .feedback[data-outcome="incorrect"] { background: var(--bad-tint); }
+
+/* Paper 2: the source stays beside the questions on a computer */
+.native-tool .mock-paper-source { border: 0; border-radius: 16px; background: #fdf3dc; padding: clamp(16px, 1.8vw, 28px); }
+.native-tool .mock-paper-text, .native-tool .mock-paper-annotations { max-width: none; }
+.native-tool .mock-paper-text p { font: 400 17px/1.6 var(--body); }
+.native-tool .mock-paper-annotations summary, .native-tool .mock-paper-annotations > p { font-size: 15px; }
+@media (min-width: 1200px) {
+  .native-tool .mock-paper-case .mock-case-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: start; }
+  .native-tool .mock-paper-case .mock-source.mock-paper-source { position: sticky; top: calc(var(--bar-h, 64px) + 76px); max-height: calc((100vh - var(--bar-h, 64px) - 96px) / var(--z)); overflow: auto; }
+}
+
+/* small spacing */
+#diagram-exercise { display: grid; gap: 12px; align-content: start; } #diagram-exercise > * { margin: 0; } #diagram-exercise .field { display: grid; gap: 5px; } #diagram-exercise p { font-size: 16.5px; }
+@media (min-width: 1100px) { .fcx > .fcx-study { align-content: start; } }
+
+.fcx-big small { text-transform: none; }
+.native-tool .mock-case-responses fieldset { border: 0; padding: 14px 0 0; } .native-tool .mock-case-responses legend { font: 600 21px var(--headline); padding: 0; }
+
 /* ---------- tablets and phones ---------- */
 @media (max-width: 1023px) {
   .chap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
