@@ -20,8 +20,8 @@ try{
  await page.getByRole('navigation',{name:'Choose your route'}).getByRole('link',{name:/^Core/}).waitFor();
 
  await page.goto(origin+'/subjects/biology.html#/learn/lesson-t05-basics');
- await page.waitForURL('**/subjects/biology/index.html#lesson-t05-basics');
- await page.getByRole('heading',{level:1,name:'Enzymes, catalysts and metabolism',exact:true}).waitFor();
+ await page.waitForURL('**/subjects/biology/index.html#lesson-s5-1'); // the old lesson is now part of 5.1
+ await page.getByRole('heading',{level:1,name:'Enzymes',exact:true}).waitFor();
  assert.equal(await page.locator('[data-gisp-count]').count(),1);
  const markDone=page.getByRole('button',{name:'Mark as done',exact:true});
  const undo=page.getByRole('button',{name:'Done ✓ (undo)',exact:true});
