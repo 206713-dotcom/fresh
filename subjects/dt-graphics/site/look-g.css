@@ -108,3 +108,4 @@ table.tb { font-size: var(--fs-s); } .tb th { background: var(--ink); font: 620 
 .lyb, .lyex, .mt, .hgb { font-size: var(--fs-s); } #view .card div[style*="14.5px"] { font-size: var(--fs) !important; }
 .sktask, .sktools, .skopts, .skchk, .skhx { border-radius: var(--r); } .skcv { border-radius: 4px; box-shadow: none; } .sknl, .skgl { font-size: max(13px, var(--fs-xs)); letter-spacing: 0; text-transform: none; } .skt em { font-size: 13px; } .skt, .skt2, .skse, .skseg { border-radius: 4px; }
 .sktc b { font-size: var(--h3); } .sktc p, .skck { font-size: var(--fs-s); }
+.lyb b { font: 700 13px/1 var(--sans); } .lyb.on b { background: #a3470d; border-color: #a3470d; }

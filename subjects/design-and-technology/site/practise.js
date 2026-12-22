@@ -194,7 +194,7 @@ function vPaper(p) {
   twoStep($('#restart'), 'Press again to clear this paper', () => { S = build(p); save(); vPaper(p); });
   const fin = $('#finish'); let armed = 0;
   fin.addEventListener('click', () => {
-    const empty = $('.wq textarea', V).filter(t => !t.value.trim()).length;
+    const empty = $$('.wq textarea', V).filter(t => !t.value.trim()).length;
     if (empty && Date.now() - armed > 4000) { armed = Date.now(); fin.textContent = `${plural(empty, 'question')} without an answer: press again to finish`; return; }
     clearInterval(tm); const secs = Math.round((Date.now() - S.start) / 1000); let score = 0; const items = [];
     $$('.wq', V).forEach(box => { const q = D.written.find(x => x.id === box.dataset.wq), ta = $('textarea', box); let a; if (ta.value.trim().split(/\s+/).length >= 2) a = markWritten(box, true); else { a = { t: Date.now(), a: '', ticks: q.scheme.map(() => false), score: 0, max: q.marks }; renderResult(box, q, null, a); } ta.readOnly = true; score += a.score; items.push({ id: q.id, score: a.score, max: q.marks }); });

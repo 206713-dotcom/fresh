@@ -133,7 +133,7 @@ html .job:not(.has-art) > .job-n { width: auto; min-width: 40px; height: 40px; p
 .reg { margin: clamp(18px, 2vw, 40px) 0 0; background: none; border: 0; box-shadow: none; overflow: visible; border-radius: 0; }
 .reg-paper { background: none !important; color: var(--ink); border: 0; padding: 0; margin: 0 0 clamp(10px, 1vw, 20px); font-size: var(--h2); font-weight: 680; letter-spacing: -.03em; align-items: baseline; border-image: none; overflow: visible; }
 .reg-paper::after { display: none; }
-html .reg-paper small, html[data-dl-holiday] .reg-paper small { font: 500 var(--fs-s)/1.4 var(--sans); letter-spacing: 0; color: var(--ink-2); }
+html .reg-paper small, html[data-dl-holiday] .reg-paper small { font: 500 var(--fs-s)/1.4 var(--sans); letter-spacing: 0; color: var(--ink-2) !important; }
 .reg-unit { --uh: var(--hue, var(--u)); --ud: color-mix(in srgb, var(--uh) 60%, #0a1d38); background: none; border: 0; box-shadow: none; margin: 0 0 clamp(30px, 3.4vw, 70px); border-radius: 0; scroll-margin-top: calc(var(--bar) + 60px); }
 .reg-unit + .reg-unit { border: 0; }
 .reg-head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto clamp(210px, 25%, 640px); gap: 14px clamp(16px, 2vw, 44px); align-items: center; min-height: clamp(124px, 10.5vw, 250px); padding: clamp(16px, 1.7vw, 38px) 0 clamp(16px, 1.7vw, 38px) clamp(16px, 1.9vw, 44px); border: 0; border-radius: var(--r) var(--r) 0 0; color: #fff; background: var(--grid-w) 0 0 / 48px 48px, var(--ud); overflow: hidden; }
@@ -359,3 +359,5 @@ html .step > .part, html .spec-main > .part { padding: clamp(18px, 2vw, 44px) cl
 /* narrow screens: one column where the wide layouts above have two */
 @media (max-width: 860px) { .notes-wrap, .fcx-progress { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 620px) { .brief li { grid-template-columns: minmax(0, 1fr); } .wq-score { grid-template-columns: auto minmax(0, 1fr); } .wq-score > .wq-bar { grid-column: 1 / -1; } }
+/* the labs' small print is never under 13px */
+.dl-root :is(.dl-pill, .dl-hkb small, .dl-hkb span, .dl-carbon p, .dl-carbon span) { font-size: max(13px, .8em); }
