@@ -22,7 +22,7 @@ function hubHome(){
  const door=['learn','areas','listen','create','exam'];
  return '<section class="home-hero"><div class="hall-pic">'+SRART.hall()+'</div><div class="curt-pic">'+SRART.curtain()+'</div>'+
   '<div class="home-copy"><p class="eyebrow">Cambridge IGCSE Music 0410</p><h1>Score Room</h1><p class="lede">Read the score, hear the detail and explain what makes music work. Everything here plays the moment you press it.</p>'+
-  '<div class="start-cta"><a class="btn" href="#'+next.id+'">'+(done?'Continue: '+next.title:'Start learning')+'</a><a class="btn ghost" href="#quiz">Quiz yourself</a><a class="btn ghost" href="#ear">Train your ear</a></div></div>'+
+  '<div class="start-cta"><a class="btn" href="#'+next.id+'">'+(done?'Continue: '+next.title:'Start learning')+'</a><a class="btn ghost" href="#quiz">Quiz yourself</a><a class="btn ghost" href="#ear">Train your ear</a><a class="btn ghost" href="#a-level">A Level</a></div></div>'+
   '<div class="home-play"><div class="mdesk"><div id="hub-staff"></div></div><div class="fall"><p id="hub-read" aria-live="polite">Press any key. Each one is a recorded piano note, shown on the grand staff.</p><button type="button" class="sr-link" id="hub-tune">▶ Hear a tune</button></div><div id="hub-kb"></div></div></section>'+
  '<nav class="stage-pick" aria-label="Sections">'+door.map(k=>'<a href="#'+k+'" style="--wall:'+SRART.wall(k)+'"><span class="set-pic">'+SRART.scene(k)+'</span><b>'+SECTIONS[k].name+'</b><i>'+sectionCount(k)+'</i></a>').join('')+'</nav>'+
  '<section class="home-block hb-areas"><div class="block-head"><h2>Seven areas of study</h2><a href="#areas">All areas</a></div>'+areaCards()+'</section>'+
