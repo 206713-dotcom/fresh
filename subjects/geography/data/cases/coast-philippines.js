@@ -247,11 +247,11 @@ GEO.cases["coast-philippines"] = {
     "Comprehensive, place-specific answer. Causes and a range of impacts of erosion are developed with accurate detail, and strategies are evaluated: what worked, what did not, and for whom. A sustainable strategy is identified and explained."
    ],
    [
-    "Level 2 (4–5 marks)",
+    "Level 2 (3–5 marks)",
     "Developed points on causes, impacts and strategies, with some place detail, but evaluation is limited or one part is thin."
    ],
    [
-    "Level 1 (1–3 marks)",
+    "Level 1 (1–2 marks)",
     "Simple statements about erosion or coastal protection that could apply to any coast; no named place or detail."
    ],
    [

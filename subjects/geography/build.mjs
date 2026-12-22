@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const here = new URL('.', import.meta.url), require = createRequire(import.meta.url), Guide = require('./js/parse.js');
-const V = '3';   // bump with app.js's fetch of data/tree.json when the lesson text changes, so browsers fetch it again
+const V = '4';   // bump with app.js's fetch of data/tree.json when the lesson text changes, so browsers fetch it again
 
 globalThis.window = {}; (0, eval)(readFileSync(new URL('data/index.js', here), 'utf8')); const GEO = globalThis.window.GEO;
 const GLYPH = { 1: '≈', 2: '∿', 3: '❦', 4: '△', 5: '☀', 6: '◔', 7: '▦', 8: '↗', 9: '⇄', 10: '◆' };

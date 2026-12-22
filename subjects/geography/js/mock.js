@@ -90,10 +90,11 @@
 
   // what the school's own mock covers (planner-syllabus.js, kept by the school's list; mock-date.js has the dates)
   const off = () => { const S = root.FreshSyllabus, D = root.FreshMockDate; if (!S || !D || ['past', 'unset'].includes(D.status())) return null; const set = new Set(S.off('geography')); return n => set.has('geography:' + (22 + n)); };
-  const tag = Q => { const o = off(); if (!o || typeof Q.topic !== 'number') return ''; const no = [Q.topic, ...(Q.also || [])].every(o); return `<span class="gm-tag${no ? ' no' : ''}">${no ? 'Not in the January mock' : 'In the January mock'}</span>`; };
+  const when = year => new Date(root.FreshMockDate.span.from + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC', ...(year ? { year: 'numeric' } : {}) });
+  const tag = Q => { const o = off(); if (!o || typeof Q.topic !== 'number') return ''; const no = [Q.topic, ...(Q.also || [])].every(o); return `<span class="gm-tag${no ? ' no' : ''}">${no ? 'Not in' : 'In'} the ${when()} mock</span>`; };
   function schoolNote() {
     const o = off(); if (!o) return ''; const out = A.GEO.topics.filter(t => o(t.n)).map(t => t.title.toLowerCase());
-    return `<p class="gm-note"><b>For the school’s mocks in January 2027:</b> the list the school gave leaves out ${out.length > 1 ? out.slice(0, -1).join(', ') + ' and ' + out[out.length - 1] : out[0] || 'nothing'}. Questions on everything else are marked “In the January mock”.</p>`;
+    return `<p class="gm-note"><b>For the school’s mocks in ${when(true)}:</b> the list the school gave leaves out ${out.length > 1 ? out.slice(0, -1).join(', ') + ' and ' + out[out.length - 1] : out[0] || 'nothing'}. Questions on everything else are marked “In the ${when()} mock”.</p>`;
   }
 
   function hub() {
@@ -102,7 +103,7 @@
     A.view.innerHTML = `<div class="page">${A.crumbs([['#geography', 'Geography'], ['', 'Mock papers']])}
       <header class="page-head"><p class="kicker">Exam practice</p><h1>Mock papers</h1><p>One full paper for each written exam, in the 2027–2029 format, with the real time and marks. Sit it in one go or pause and come back. Short answers are marked for you; you mark the longer ones with the mark scheme.</p></header>
       <div class="gm-papers">${A.IDX.stages.filter(S => ['p1', 'p2', 'p4'].includes(S.id)).map(S => { const run = A.store.get(KEY(S.id), null), last = res.find(r => r.id === S.id), P = META[S.id];
-        return `<a class="panel gm-paper" href="#mock/${S.id}" style="${A.hue(S)}"><b>${S.label}</b><h2>${A.esc(S.name)}</h2><p>${P.how}</p><small>${A.esc(S.years)}</small><span class="gm-state">${run && !run.end ? (run.t0 ? 'In progress: carry on' : 'Not started') : last ? `Last time ${last.got} / ${last.max}${last.wait ? ', not all marked yet' : ''}` : 'Not tried yet'}</span></a>`; }).join('')}</div>
+        return `<a class="panel gm-paper" href="#mock/${S.id}" style="${A.hue(S)}"><b>${S.label}</b><h2>${A.esc(S.name)}</h2><p>${P.how}</p><small>${A.esc(S.years)}</small><span class="gm-state">${run && run.t0 && !run.end ? 'In progress: carry on' : last ? `Last time ${last.got} / ${last.max}${last.wait ? ', not all marked yet' : ''}` : 'Not tried yet'}</span></a>`; }).join('')}</div>
       ${schoolNote()}
       <p class="gm-note">The questions are original and copy no past paper. Places marked fictional, and their data, are invented. Your mark is a guide, not a grade: Cambridge sets the grade boundaries for each exam.</p></div>`;
   }
@@ -178,7 +179,7 @@
   }
   function sit() {
     const { P, run } = CTX, Q = P.qs.find(q => q.n === +run.q) || P.qs[0], i = P.qs.indexOf(Q), inn = Q.sec === 'A' || run.pick.includes(Q.n), two = P.qs.some(q => q.sec === 'B');
-    shell(`<div class="gm-bar"><div class="gm-clock"><b id="gmClock" role="timer"></b><button type="button" class="chip" data-gm="pause">Pause</button><button type="button" class="chip" data-gm="timer">${run.timer ? 'Turn timer off' : 'Turn timer on'}</button><span class="grow"></span><button type="button" class="btn small" data-gm="finish">Finish</button></div>${nav()}</div><p class="gm-late" id="gmLate" role="status"></p>
+    shell(`<div class="gm-bar"><div class="gm-clock"><b id="gmClock" role="timer"></b><button type="button" class="chip" data-gm="pause">Pause</button><button type="button" class="chip" data-gm="timer">${run.timer ? 'No timer' : 'Time me'}</button><span class="grow"></span><button type="button" class="btn small" data-gm="finish">Finish</button></div>${nav()}</div><p class="gm-late" id="gmLate" role="status"></p>
       <section class="panel gm-paperq"><header><p class="kicker">${two ? `Section ${Q.sec} · ` : ''}${parts(Q).reduce((n, it) => n + it.k, 0)} marks</p><h1>Question ${Q.n}: ${A.esc(Q.t)}</h1></header>
       ${Q.sec === 'B' ? `<p class="gm-sub">Section B: answer two of these three questions.</p>${chooser()}` : ''}
       ${inn ? '' : `<p class="gm-note">You can read this question, but you are not answering it. Choose it above to answer it${run.pick.length > 1 ? ', in place of one of the others' : ''}.</p>`}
@@ -263,7 +264,7 @@
     const head = '<h4>What you could have used</h4>';
     if (!id) { box.innerHTML = `<div class="gm-mark">${head}<p class="gm-sub">Pick the case study you wrote about, or the one you want to learn.</p>${picks}</div>`; return; }
     const C = await A.caseData(id); if (!box.isConnected) return;
-    box.innerHTML = `<div class="gm-mark">${head}<p class="gm-sub">Every fact here has its source on the case study’s page. You need three or four of them, developed, not all of them.</p>${picks}${C ? it.use.map(i => `<details class="gm-more" open><summary>${A.esc(C.parts[i].h)}</summary><ul>${C.parts[i].items.map(x => `<li>${x.t}</li>`).join('')}</ul></details>`).join('') : '<p class="def-wait">The case study did not load. Check your connection.</p>'}<p><a href="#c/${id}">Open ${A.esc(A.GEO.meta[id].title)}: sources, and an answer at each level</a></p></div>`;
+    box.innerHTML = `<div class="gm-mark">${head}<p class="gm-sub">Every fact here has its source on the case study’s page. You need three or four of them, developed, not all of them.</p>${picks}${C ? it.use.map((i, k) => `<details class="gm-more"${k ? '' : ' open'}><summary>${A.esc(C.parts[i].h)}</summary><ul>${C.parts[i].items.map(x => `<li>${x.t}</li>`).join('')}</ul></details>`).join('') : '<p class="def-wait">The case study did not load. Check your connection.</p>'}<p><a href="#c/${id}">Open ${A.esc(A.GEO.meta[id].title)}: sources, and an answer at each level</a></p></div>`;
   }
 
   /* ---------- what the buttons do ---------- */
@@ -278,7 +279,7 @@
     if (act === 'begin') { run.t0 = Date.now(); run.q = 1; flush(); return draw(true); }
     if (act === 'pause') { run.paused = true; flush(); return draw(true); }
     if (act === 'resume') { run.paused = false; flush(); return draw(true); }
-    if (act === 'timer') { run.timer = !run.timer; lastTick = Date.now(); b.textContent = run.timer ? 'Turn timer off' : 'Turn timer on'; tick(); return flush(); }
+    if (act === 'timer') { run.timer = !run.timer; lastTick = Date.now(); b.textContent = run.timer ? 'No timer' : 'Time me'; tick(); return flush(); }
     if (act === 'q') { run.q = b.dataset.n === 'res' ? 'res' : +b.dataset.n; flush(); return draw(true); }
     if (act === 'tick') {
       const it = P.qs.flatMap(parts).find(x => x.id === b.dataset.id), i = +b.dataset.i, max = it.a.length; let v = (run.ans[it.id] || []).slice();

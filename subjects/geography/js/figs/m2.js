@@ -5,7 +5,7 @@
   const D = () => GeoMock.data('p2');
 
   G.def('m2-map', {
-    t: 'Fig. 1.1: Map extract, Dunmere (1:50 000)', k: 'dia', h: 700, c: 'A fictional place. Heights are in metres; contours are every 20 m. Press Enlarge to read the grid closely.',
+    t: 'Fig. 1.1: Map extract, Dunmere (1:50 000)', k: 'dia', h: 636, c: 'A fictional place. Heights are in metres; contours are every 20 m. Press Enlarge to read the grid closely.',
     draw(f) {
       const C = f.C, K = 96, x0 = 44, y0 = 16, X = e => x0 + (e - 32) * K, Y = n => y0 + (14 - n) * K, P = l => l.map(p => [X(p[0]), Y(p[1])]);
       const clip = f.set(document.createElementNS('http://www.w3.org/2000/svg', 'clipPath'), { id: 'm2-clip' }); f.defs.appendChild(clip); f.rect(x0, y0, 6 * K, 4 * K, {}, clip);
@@ -47,7 +47,7 @@
       f.circle(X(m.station[0]), Y(m.station[1]), 7.5, { fill: '#c0392b', stroke: C.ink, 'stroke-width': 1.6 }, g);
       for (let i = 0; i < 6; i++) f.rect(X(35.86) + (i % 3) * 11, Y(11.7) + (i / 3 | 0) * 11, 8, 8, { fill: '#8d8a86', stroke: 'none' }, g);
       const ch = m.church; f.rect(X(ch[0]) - 5, Y(ch[1]) - 3, 10, 9, { fill: C.ink, stroke: 'none' }, g); f.path(`M${X(ch[0])} ${Y(ch[1]) - 15}v11m-4 -7h8`, { 'stroke-width': 2 }, g);
-      f.text(X(34.98), Y(13.02) - 4, 'Dunmere', { al: 'middle', cls: 'lg b halo' }, g); f.text(X(37.68), Y(12.42), 'Carrow', { al: 'middle', cls: 'b halo' }, g); f.text(X(35.62), Y(13.72), 'River Dun', { cls: 'sm halo', al: 'end', fill: C.deep }, g);
+      f.text(X(34.98), Y(13.02) - 4, 'Dunmere', { al: 'middle', cls: 'lg b halo' }, g); f.text(X(37.56), Y(12.42), 'Carrow', { al: 'middle', cls: 'b halo' }, g); f.text(X(35.62), Y(13.72), 'River Dun', { cls: 'sm halo', al: 'end', fill: C.deep }, g);
       // the grid
       for (let e = 32; e <= 38; e++) { f.line(X(e), y0, X(e), Y(10), { stroke: '#5d87b5', 'stroke-width': 1, opacity: .75 }); f.text(X(e), Y(10) + 24, e, { al: 'middle', cls: 'b', fill: '#33608f' }); }
       for (let n = 10; n <= 14; n++) { f.line(x0, Y(n), X(38), Y(n), { stroke: '#5d87b5', 'stroke-width': 1, opacity: .75 }); f.text(x0 - 8, Y(n) + 5, n, { al: 'end', cls: 'b', fill: '#33608f' }); }
@@ -74,16 +74,16 @@
   G.def('m2-urban', {
     t: 'Fig. 1.2: Urban population, 1960 to 2020', k: 'dia', h: 430, c: 'Two fictional countries.',
     draw(f) {
-      const C = f.C, d = D().urban, a = GeoMock.axes(f, { x: [58, 560], y: [330, 56], xr: [1960, 2020], yr: [0, 100], yt: [0, 20, 40, 60, 80, 100], ym: [10, 30, 50, 70, 90], xt: d.years.map(y => [y, y]), yl: 'People living in urban areas (%)', xl: 'Year' });
-      [['M', C.teal, ''], ['N', C.warm, '9 5']].forEach(([k, col, dash]) => { const P = d.years.map((y, i) => [a.X(y), a.Y(d[k][i])]); f.polyline(P, { stroke: col, 'stroke-width': 3.2, 'stroke-dasharray': dash || null }); P.forEach((p, i) => { f.circle(p[0], p[1], 5, { fill: col, stroke: C.paper, 'stroke-width': 1.5 }); f.text(p[0], p[1] - 12, d[k][i], { al: 'middle', cls: 'sm halo' }); }); f.text(a.X(2020) + 14, a.Y(d[k][3]) + 5, 'Country ' + k, { cls: 'sm b' }); });
+      const C = f.C, d = D().urban, a = GeoMock.axes(f, { x: [58, 526], y: [330, 56], xr: [1960, 2020], yr: [0, 100], yt: [0, 20, 40, 60, 80, 100], ym: [10, 30, 50, 70, 90], xt: d.years.map(y => [y, y]), yl: 'People living in urban areas (%)', xl: 'Year' });
+      [['M', C.teal, ''], ['N', C.warm, '9 5']].forEach(([k, col, dash]) => { const P = d.years.map((y, i) => [a.X(y), a.Y(d[k][i])]); f.polyline(P, { stroke: col, 'stroke-width': 3.2, 'stroke-dasharray': dash || null }); P.forEach((p, i) => { f.circle(p[0], p[1], 5, { fill: col, stroke: C.paper, 'stroke-width': 1.5 }); f.text(p[0] + (i ? 0 : 16), p[1] - 12, d[k][i], { al: 'middle', cls: 'sm halo' }); }); f.text(a.X(2020) + 14, a.Y(d[k][3]) + 5, 'Country ' + k, { cls: 'sm b' }); });
     },
   });
 
   G.def('m2-pyramids', {
-    t: 'Fig. 2.1: Population pyramids', k: 'dia', h: 830, c: 'Two fictional countries. Each bar is a percentage of the country’s total population.',
+    t: 'Fig. 2.1: Population pyramids', k: 'dia', h: 866, c: 'Two fictional countries. Each bar is a percentage of the country’s total population.',
     draw(f) {
       const C = f.C, d = D(), cx = 320, gap = 46, u = 29, rh = 20;
-      [['R', 40], ['S', 440]].forEach(([k, top]) => {
+      [['R', 40], ['S', 474]].forEach(([k, top]) => {
         const y0 = top + 8, H = rh * 16; f.text(cx, top - 14, 'Country ' + k, { al: 'middle', cls: 'lg b' }); f.text(cx - gap - 120, top - 12, 'Male', { al: 'middle', cls: 'sm' }); f.text(cx + gap + 120, top - 12, 'Female', { al: 'middle', cls: 'sm' });
         for (let v = 0; v <= 8; v++) [-1, 1].forEach(s => { const x = cx + s * (gap + v * u); f.line(x, y0, x, y0 + H, { stroke: v % 2 ? C.faint : C.line, 'stroke-width': 1 }); if (v % 2 === 0) f.text(x, y0 + H + 20, v, { al: 'middle', cls: 'sm' }); });
         d.ages.forEach((g, i) => { const y = y0 + H - (i + 1) * rh; f.rect(cx - gap - d[k].m[i] * u, y + 1, d[k].m[i] * u, rh - 2, { fill: C.cool, stroke: 'none' }); f.rect(cx + gap, y + 1, d[k].f[i] * u, rh - 2, { fill: C.hot, stroke: 'none' }); if (i % 2 === 0 || i === 15) f.text(cx, y + 15, g, { al: 'middle', cls: 'sm' }); });

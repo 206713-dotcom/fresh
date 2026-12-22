@@ -8,7 +8,7 @@
     t: 'Fig. 1.1: The Sarnel Islands and the Orrin Trench', k: 'dia', h: 560,
     c: 'A fictional island group. The arrows show which way each plate is moving.',
     draw(f) {
-      const C = f.C, x0 = 66, y0 = 20, s = 92, X = lon => x0 + (lon - 146) * s, Y = lat => y0 + (14 - lat) * s, tr = lat => 150.5 - 0.125 * (lat - 12) * (lat - 12);
+      const C = f.C, x0 = 66, y0 = 20, s = 90, X = lon => x0 + (lon - 146) * s, Y = lat => y0 + (14 - lat) * s, tr = lat => 150.5 - 0.125 * (lat - 12) * (lat - 12);
       f.rect(x0, y0, 6 * s, 4 * s, { fill: C.sea, stroke: 'none' });
       const T = []; for (let l = 10; l <= 14.001; l += 0.25) T.push([X(tr(l)), Y(l)]);
       f.path(f.smooth(T) + `L${X(152)} ${Y(14)}L${X(152)} ${Y(10)}Z`, { fill: C.water, stroke: 'none' });
@@ -41,7 +41,7 @@
       f.path(f.smooth([[226, 188], [290, 234], [350, 237], [430, 222], [478, 186]]), { stroke: C.soil2, 'stroke-width': 5 }); for (let i = 0; i < 9; i++) { const x = 248 + i * 25, y = [203, 219, 229, 234, 237, 235, 231, 225, 214][i]; f.line(x, y + 3, x + 2, y + 14, { stroke: C.soil2, 'stroke-width': 1.6 }); }
       f.arrowPath('M20 66C70 66 110 80 150 104', { stroke: C.paper, 'stroke-width': 3 }); f.arrowPath('M500 116C520 90 540 66 570 50', { stroke: C.paper, 'stroke-width': 3 });
       f.line(352, 246, 336, 130, { 'stroke-width': 2, 'stroke-dasharray': '6 5' }); f.text(366, 256, 'X', { cls: 'lg b halo' }); f.text(326, 122, 'Y', { cls: 'lg b halo', al: 'end' });
-      f.text(24, 118, 'Direction of flow', { cls: 'sm halo' });
+      f.text(24, 172, 'Direction of flow', { cls: 'sm halo' });
       // the cross-section, X on the left
       const x0 = 74, x1 = 600, ys = 372, m = 62, X = v => x0 + v / 13 * (x1 - x0), Y = v => ys + v * m, P = D().channel;
       f.rect(x0, ys - 72, x1 - x0, 72 + 2.75 * m, { fill: '#f4f8f8', stroke: 'none' });
