@@ -115,7 +115,10 @@ function check(c) {
   const said = t => new Set(plain(t).toLowerCase().match(/[a-z0-9£%,]{4,}/g) || []);
   const asks = share(topic(b.question_text), topic(d.question_text)), answers = share(said(b.model_answer), said(d.model_answer));
   const opposite = [/advantage|benefit/i, /disadvantage|drawback|problem|risk|limitation/i], side = t => opposite[1].test(t) ? 1 : opposite[0].test(t) ? 0 : -1;
-  if ((asks >= .75 && side(b.question_text) === side(d.question_text)) || answers >= .5) add('repeat', c, `(b) ${b.question_text} / (c) ${d.question_text}`);
+  /* "Outline two ways X could do it" and then "Explain two reasons why X should", or ways to reduce the risks and then the
+     risks, share their words but want different answers, as long as the model answers are different too */
+  const twoThings = answers < .3 && ((/\bways\b.*\bcould\b/i.test(b.question_text) && /\breasons why\b.*\b(?:should|might respond)\b/i.test(d.question_text)) || (/\breduce the risks\b/i.test(b.question_text) && !/\breduc/i.test(d.question_text)));
+  if ((asks >= .75 && side(b.question_text) === side(d.question_text) && !twoThings) || answers >= .5) add('repeat', c, `(b) ${b.question_text} / (c) ${d.question_text}`);
 
   const text = [c.scenario_stem, ...c.questions.flatMap(q => [q.question_text, plain(q.model_answer)])].join('\n');
   const w = US.exec(text) || /(?:^|(?<!\b(?:Co|o)\.)(?<=[.!?]) )[a-z]\w+ \w+/.exec(c.scenario_stem) || /\b(?:in in|the the|of of|to to|a a|is is|free free)\b/.exec(text) || /\ban (?:tidy|new|small|large)\b|\ba (?:established|appointment|agency|Egyptian|Indian|Italian|American|Australian)\b/i.exec(text);

@@ -172,8 +172,7 @@
       "knowledge_max_2": [
        "providing a service to the community",
        "growth",
-       "survival",
-       "surviving a period of high costs"
+       "survival, such as getting through a period of high costs"
       ],
       "application_max_2": [
        "1,200 island residents have no other way to travel",
@@ -1205,7 +1204,7 @@
      "part": "d",
      "mark_value": 8,
      "question_text": "Do you think Lantern Events should buy the stage in April and use the overdraft? Justify your answer.",
-     "model_answer": "For: An overdraft is a flexible way to cover a short-term shortage of cash [k]. The balance is forecast to be a negative $5,000 at the end of April and a negative $3,000 at the end of May, which is within the $6,000 limit [app]. By the end of June it is $18,000, so interest is paid for only a short time [an].\n\nAgainst: The bank can change or end an overdraft, and interest rates are often high [k]. At the end of April only $1,000 of the $6,000 is left [app], so if one customer pays late the business might not be able to pay its bills [an].\n\nConclusion: Lantern Events should hire a stage until June and buy one then [eval]. Hiring costs $700 an event, so buying at $8,000 is cheaper than hiring for all 12 events, at $8,400, but only slightly. That small saving is not worth the risk of running out of cash in April, when by the end of June the business should have $18,000 of its own [eval].",
+     "model_answer": "For: An overdraft is a flexible way to cover a short-term shortage of cash [k]. The balance is forecast to be a negative $5,000 at the end of April and a negative $3,000 at the end of May, which is within the $6,000 limit [app]. By the end of June it is $18,000, so interest is paid for only a short time [an].\n\nAgainst: The bank can change or end an overdraft, and interest rates are often high [k]. At the end of April only $1,000 of the $6,000 is left [app], so if one customer pays late the business might not be able to pay its bills [an].\n\nConclusion: Lantern Events should hire a stage until June and buy one then [eval]. Hiring costs $700 an event, so buying at $8,000 is cheaper than hiring for all 12 events, at $8,400, but only slightly. That small saving is not worth the risk of running out of cash in April. By the end of June about $24,000 should be in the bank, even after hiring for three events, so the business could then buy a stage without borrowing [eval].",
      "mark_scheme": {
       "knowledge_max_2": [
        "an overdraft is flexible and covers a short-term shortage",
