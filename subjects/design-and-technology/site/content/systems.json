@@ -37,7 +37,7 @@
           "h": "Datums: where every measurement starts",
           "p": [
             "A datum is a reference point, line, edge or surface from which all measurements are taken. Measuring every size from one datum stops small errors adding up, which happens when each measurement is taken from the last mark.",
-            "In wood, a face side is planed flat and a face edge is planed straight and square to it. Both get face marks, usually a loop on the face side and an inverted V pointing to the face edge, and the try square stock and marking gauge are always held against them.",
+            "In wood, a face side is planed flat and a face edge is planed straight and square to it. Both get face marks, usually a loop on the face side, with its tail running to the face edge, and a V on the face edge pointing back to the face side, and the try square stock and marking gauge are always held against them.",
             "In metal, one edge is filed straight and flat and checked with an engineer's square. For heights, the work stands on a surface plate, which is a very flat datum surface, and a scribing block or height gauge scribes lines parallel to it.",
             "To produce a face side, plane the best surface until a straight edge laid along and across it shows no light underneath, and sight across a pair of winding strips to check it is not twisted. The face edge is then planed until a try square held against the face side shows no gap. On metal, the edge is cross-filed with the file kept flat, finished by draw-filing, and tested against a straight edge and an engineer's square."
           ],
@@ -696,7 +696,7 @@
         {
           "h": "Working safely and choosing a method",
           "p": [
-            "Cutting and shaping cause most workshop injuries, so safe practice is part of every answer. Hold work in a vice or clamp, never by hand, when drilling or sawing. Wear eye protection on machines, tie back long hair and loose clothing, keep guards in place, remove the chuck key before starting a drill and use dust or fume extraction on sanders and laser cutters. On a disc sander, use only the side moving down towards the table.",
+            "Saws, drills and sanders can cause serious injuries, so safe practice is part of every answer. Hold work in a vice or clamp, never by hand, when drilling or sawing. Wear eye protection on machines, tie back long hair and loose clothing, keep guards in place, remove the chuck key before starting a drill and use dust or fume extraction on sanders and laser cutters. On a disc sander, use only the side moving down towards the table.",
             "The best method depends on the material, the shape, the accuracy needed and the number of products. Hand tools suit one-off work and are cheap but slow. Power tools and machines are faster and more consistent. CNC machines such as laser cutters and routers repeat complex shapes accurately, so they suit batches, while industrial moulding and casting processes need expensive moulds but give very low costs per item in mass production."
           ]
         },
@@ -883,7 +883,7 @@
             "MDF"
           ],
           "answer": 1,
-          "why": "PVC gives off toxic chlorine fumes (mainly hydrogen chloride gas) that also damages the machine."
+          "why": "PVC gives off toxic chlorine fumes (mainly hydrogen chloride gas) that also damage the machine."
         },
         {
           "id": "sys-cs-6",
@@ -1007,9 +1007,9 @@
           "cmd": "explain",
           "scheme": [
             "It cuts on the push stroke",
-            "Cuts efficiently / keeps the blade in tension"
+            "So the teeth bite as you push down and forward / slide back freely on the return stroke"
           ],
-          "model": "A hacksaw cuts on the push stroke, so the teeth must point forward to cut efficiently and keep the blade in tension."
+          "model": "A hacksaw cuts on the push stroke, so the teeth must point forward to bite into the metal as you push. On the return stroke they slide back without cutting."
         }
       ],
       "cards": [
@@ -1531,7 +1531,7 @@
             "Place the pop rivet gun over the mandrel/pin",
             "Squeeze the handles until the mandrel snaps, expanding the rivet to clamp the sheets"
           ],
-          "model": "Drill a hole through both sheets to suit the rivet, then push the rivet through. Fit the riveter over the mandrel and squeeze the handles repeatedly; the mandrel pulls the rivet head into the back, expanding it to clamp the sheets, until the mandrel snaps off."
+          "model": "Drill a hole through both sheets to suit the rivet, then push the rivet through. Fit the riveter over the mandrel and squeeze the handles repeatedly. The gun pulls the mandrel, and the mandrel’s head spreads the back of the rivet to clamp the sheets, until the mandrel snaps off."
         },
         {
           "id": "sys-joining-x3",
@@ -1771,7 +1771,7 @@
           "h": "Finishes for metals",
           "p": [
             "Most ferrous metals rust, so they need a barrier. Paint over a primer protects steel, and powder coating gives a tough, even layer baked on in an oven. In plastic dip coating, the cleaned metal is heated to about 180 to 200 degrees Celsius, dipped into a fluidised bed of polythene powder that melts onto it, then returned to the oven to fuse smooth; it gives grip, insulation and rust protection to tool handles.",
-            "Galvanising coats steel in zinc, which corrodes first and so protects the steel. Electroplating uses electrolysis to deposit a thin layer of a metal such as chrome or nickel onto an object. Anodising thickens the natural oxide layer on aluminium by electrolysis and can be dyed; it can only be used on aluminium. Brass and copper are polished and then sealed with clear lacquer to stop tarnishing."
+            "Galvanising coats steel in zinc, which corrodes first and so protects the steel. Electroplating uses electrolysis to deposit a thin layer of a metal such as chrome or nickel onto an object. Anodising thickens the natural oxide layer on aluminium by electrolysis and can be dyed; of the metals used in a school workshop, it only works on aluminium. Brass and copper are polished and then sealed with clear lacquer to stop tarnishing."
           ],
           "ask": "sys-fn-1"
         },
@@ -1787,7 +1787,7 @@
         {
           "h": "Interior, exterior and special finishes",
           "p": [
-            "Interior finishes face handling, spills and heat but not weather, so oils, wax, varnish, lacquer and emulsion or gloss paints are suitable. Exterior finishes must resist rain, frost and sunlight: exterior or yacht varnish, microporous stains and exterior paints let timber breathe while keeping water out, and preservatives stop rot, fungus and insects. Steel outdoors needs galvanising, powder coating or a full paint system.",
+            "Interior finishes face handling, spills and heat but not weather, so oils, wax, varnish, lacquer and emulsion or gloss paints are suitable. Exterior finishes must resist rain, frost and sunlight: exterior or yacht varnish and exterior paints keep water out, microporous stains also let the timber breathe, and preservatives stop rot, fungus and insects. Steel outdoors needs galvanising, powder coating or a full paint system.",
             "Some situations need special finishes. Heat- and stain-resistant surfaces, such as melamine laminate on kitchen worktops or polyurethane varnish on tables, cope with hot cups and liquids. Anti-corrosion finishes, such as zinc coatings, electroplating with chrome or nickel, and anodising, protect metals in damp places. Food-safe oils are used where food touches the surface, and non-toxic paints are required on children's toys by safety standards."
           ],
           "ask": "sys-finishing-m7"
@@ -1942,7 +1942,7 @@
       "mcq": [
         {
           "id": "sys-fn-1",
-          "q": "Which process can only be used on aluminium?",
+          "q": "Which of these finishes is used on aluminium but not on steel?",
           "options": [
             "Galvanising",
             "Electroplating",
@@ -2312,7 +2312,7 @@
         {
           "h": "Thermo polymers and thermosetting polymers",
           "p": [
-            "Most polymers are made from crude oil, a finite resource, although biopolymers such as PLA are made from plant starch. Thermo polymers, also called thermoplastics, have long polymer chains with weak forces between them and no cross-links, so they soften when heated and can be reshaped many times; this is called plastic memory, and it makes them recyclable. Examples are acrylic, polypropylene, ABS, PET, HDPE, nylon and polystyrene.",
+            "Most polymers are made from crude oil, a finite resource, although biopolymers such as PLA are made from plant starch. Thermo polymers, also called thermoplastics, have long polymer chains with weak forces between them and no cross-links, so they soften when heated and can be reshaped many times, which also makes them recyclable. A formed sheet that is heated again tries to go back to its original flat shape: this is called plastic memory. Examples are acrylic, polypropylene, ABS, PET, HDPE, nylon and polystyrene.",
             "Thermosetting polymers form strong cross-links between chains when they set. They cannot be softened or reshaped and will char if overheated, but they are hard, rigid, heat resistant and good insulators, so they suit pan handles, electrical fittings and adhesives. Examples include epoxy resin, polyester resin, melamine formaldehyde and urea formaldehyde. They cannot be recycled in the normal way."
           ],
           "ask": "sys-cl-3"

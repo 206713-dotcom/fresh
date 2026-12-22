@@ -2,7 +2,7 @@
 // Topics 7-10: Algorithm design and problem-solving, Programming, Databases, Boolean logic.
 // Pseudocode follows Cambridge 0478 conventions. Truth tables and SQL results were generated
 // and checked programmatically.
-import {MORE_P2} from './written-p2.js?v=1';
+import {MORE_P2} from './written-p2.js?v=2';
 
 export const PAPER2 = [
   {

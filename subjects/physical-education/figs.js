@@ -623,7 +623,7 @@ function timescales() {
 function trainedHeart() {
   // each dot is one beat in ten seconds at rest; its area follows the stroke volume
   const drops = (y, bpm, sv) => { const n = bpm / 6, r = Math.sqrt(sv) * 1.32; let s = '';
-    for (let i = 0; i < Math.floor(n); i++) s += dot((22 + i * (318 / n)).toFixed(1), y, r.toFixed(1), C.red); return s + `<path d="M8 ${y + 20}H352" stroke="${C.line}" stroke-width="2"/>`; };
+    for (let i = 0; i < Math.ceil(n); i++) s += dot((22 + i * (318 / n)).toFixed(1), y, r.toFixed(1), C.red); return s + `<path d="M8 ${y + 20}H352" stroke="${C.line}" stroke-width="2"/>`; };
   const ht = (cx, cy, k) => `<g transform="translate(${cx} ${cy}) scale(${k})"><path d="M0 34C-44 6 -38 -30 -16 -30C-6 -30 0 -22 0 -18C0 -22 6 -30 16 -30C38 -30 44 6 0 34Z" fill="${C.muscle}" stroke="#8f3f2e" stroke-width="2"/><ellipse cx="9" cy="-1" rx="9" ry="15" transform="rotate(14)" fill="${C.redSoft}"/></g>`;
   const row = (y, t, k, bpm, sv, q) => `<g class="plain">${txt(6, y + 16, t, 'start', 'ttl')}</g>${ht(46, y + 66, k)}
     ${lab(110, y + 44, `Stroke volume ${sv} ml`)}${lab(110, y + 66, `Resting heart rate ${bpm} bpm`)}${lab(110, y + 88, `${sv} × ${bpm} = about ${q} l/min`)}${drops(y + 126, bpm, sv)}`;
