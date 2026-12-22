@@ -462,7 +462,7 @@
   if (G.top !== G || G.__freshlyLoaded) return;   // never inside frames (Economics' tools open old pages in frames)
   G.__freshlyLoaded = true;
 
-  const VERSION = '14';
+  const VERSION = '15';
   const me = document.currentScript || document.getElementById('freshly-boot') || document.querySelector('script[src*="freshly/freshly.js"]');
   if (!me || !me.src) return;
   const BASE = new URL('./', me.src);           // …/freshly/
@@ -787,6 +787,8 @@
         if (small.length === hits.length && need > bottom && need - bottom < 170 && !under(need).length) bottom = need;
         else if (hits.some(h => h.x > left + 40)) compact = true;
       }
+      // a full-screen page can ask for the round button only: <html data-fresh-compact> (Celestial Atlas)
+      if (document.documentElement.hasAttribute('data-fresh-compact')) compact = true;
       launcher.classList.toggle('is-compact', compact);
     }
     const key = bottom + ',' + left + ',' + vw + ',' + vh;

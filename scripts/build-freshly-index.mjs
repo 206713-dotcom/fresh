@@ -363,6 +363,9 @@ const faqs = [
   { id: 'space', k: 'space', q: 'What is Since 1958: Beyond?', kw: 'space since 1958 beyond nasa moon mars voyager 3d planets solar system galaxies',
     a: 'Since 1958: Beyond is an interactive 3D tour of NASA’s history: every machine left on the Moon, on Mars and in deep space, placed where it really is today.',
     links: [['Since 1958: Beyond', 'since-1958/index.html']] },
+  { id: 'atlas', k: 'atlas', q: 'What is Celestial Atlas?', kw: 'celestial atlas astronomy planets stars galaxies black hole rocket moon phases seasons orbits redshift hubble space physics lessons',
+    a: 'Celestial Atlas is a 3D astronomy site: explore the planets, stars and galaxies, fly a rocket to the Moon, and take short lessons with quizzes for the space topics in IGCSE and A Level Physics.',
+    links: [['Celestial Atlas', 'celestial-atlas/index.html'], ['Space physics lessons', 'celestial-atlas/index.html#learn']] },
 ];
 
 /* ---------- 5. searchable content: lessons and key terms ---------- */
@@ -459,6 +462,7 @@ const pages = [
   ['contacts', 'About Us & Contacts', 'contacts.html', 'The team and subject contacts.'],
   ['science', 'Fresh Science hub', 'subjects/science.html', 'Fresh Biology, Quilio Chemistry and Twistor Physics in one place.'],
   ['space', 'Since 1958: Beyond', 'since-1958/index.html', 'An interactive 3D tour of NASA’s machines on the Moon, Mars and in deep space.'],
+  ['atlas', 'Celestial Atlas', 'celestial-atlas/index.html', 'Planets, stars and galaxies in 3D, with IGCSE and A Level space physics lessons.'],
 ].map(([id, name, url, desc]) => { if (!has(url)) throw new Error('page missing: ' + url); return { id, name, url, desc }; });
 
 for (const s of subjects) if (s.example && !items.some(x => x[1] === s.id && plain(x[2]).toLowerCase().includes(s.example))) throw new Error(`example "${s.example}" is not among ${s.id}'s items`);

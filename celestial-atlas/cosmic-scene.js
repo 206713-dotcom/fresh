@@ -1,0 +1,13 @@
+import * as THREE from 'three';
+import {spiral} from './spiral.js';
+export const V=(...p)=>new THREE.Vector3(...p);
+export function randomSequence(seed=1837){return ()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
+export function glowMap(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.08,'#ffff');g.addColorStop(.3,'#ffffff50');g.addColorStop(1,'#fff0');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
+export function points(positions,colors,size,map,opacity=1){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));if(colors)g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));return new THREE.Points(g,new THREE.PointsMaterial({size,map,vertexColors:!!colors,color:colors?0xffffff:0xa4c7df,transparent:true,opacity,depthWrite:false,blending:THREE.AdditiveBlending}));}
+export function path(positions,color=0x72e4e2,opacity=.3){return new THREE.Line(new THREE.BufferGeometry().setFromPoints(positions),new THREE.LineBasicMaterial({color,transparent:true,opacity,depthWrite:false}));}
+export function galaxy(radius,map,seed=91,count=24000){
+ return spiral(radius,map,seed,count,randomSequence,points);
+}
+export function backdrop(group,map,count=1300){const rand=randomSequence(2981),p=[];for(let i=0;i<count;i++){const z=rand()*2-1,a=rand()*Math.PI*2,r=2000+rand()*450,s=Math.sqrt(1-z*z);p.push(r*s*Math.cos(a),r*z,r*s*Math.sin(a));}group.add(points(p,null,3,map,.42));}
+const originals=new WeakMap();
+export function themeCosmic(group){const light=document.documentElement.dataset.theme==='light';group.traverse(o=>{if(!o.material)return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!originals.has(m))originals.set(m,{color:m.color?.clone(),opacity:m.opacity,blending:m.blending});const base=originals.get(m);if(m.isPointsMaterial||m.isSpriteMaterial){m.blending=light?THREE.NormalBlending:base.blending;m.needsUpdate=true;if(m.color&&base.color)m.color.copy(base.color).multiplyScalar(light?.55:1);}if(m.isLineBasicMaterial)m.opacity=base.opacity*(light?1.3:1);if(m.isShaderMaterial){const blend=light&&base.blending===THREE.AdditiveBlending?THREE.NormalBlending:base.blending;if(m.blending!==blend){m.blending=blend;m.needsUpdate=true;}if(!m.uniforms.atlasLight){m.uniforms.atlasLight={value:0};m.fragmentShader='uniform float atlasLight;\n'+m.fragmentShader.replace(/}\s*$/,'gl_FragColor.rgb*=mix(1.,.52,atlasLight);\n}');m.needsUpdate=true;}m.uniforms.atlasLight.value=light?1:0;}}});}
