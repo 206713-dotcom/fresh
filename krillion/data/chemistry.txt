@@ -1,0 +1,268 @@
+# Krillion: Chemistry (0620). Format at the top of ../match.js
+?* Name a transition element.
+~ Transition elements are hard and dense, with high melting points, coloured compounds and variable oxidation numbers.
+1: iron | Fe; copper | Cu
+2: gold | Au; silver | Ag; nickel | Ni
+3: titanium | Ti; chromium | Cr; manganese | Mn
+4: cobalt | Co; platinum | Pt; tungsten | W; mercury | Hg
+5: vanadium | V; palladium | Pd; cadmium | Cd
+6: scandium | Sc; molybdenum | Mo; zirconium | Zr; iridium | Ir; osmium | Os; zinc | Zn; rhodium | Rh; ruthenium | Ru; tantalum | Ta; yttrium | Y; niobium | Nb; rhenium | Re
+7: hafnium | Hf; rutherfordium | Rf; dubnium | Db; seaborgium | Sg; bohrium | Bh; hassium | Hs; copernicium | Cn; lanthanum | La; meitnerium | Mt; darmstadtium | Ds; roentgenium | Rg
+8: technetium | Tc
+x: aluminium | lead | tin | magnesium | calcium :: A metal, but not in the transition block
+?* Name an element in Group I, II, VII or VIII.
+~ Elements in the same group have the same number of outer-shell electrons, so they react in similar ways.
+1: sodium | Na; chlorine | Cl; helium | He
+2: potassium | K; magnesium | Mg; lithium | Li; calcium | Ca; neon | Ne
+3: fluorine | F; iodine | I; bromine | Br; argon | Ar
+4: krypton | Kr; barium | Ba
+5: xenon | Xe; beryllium | Be; rubidium | Rb
+6: caesium | cesium | Cs; strontium | Sr; radon | Rn
+7: astatine | At; radium | Ra; francium | Fr; tennessine | Ts
+8: oganesson | Og
+x: hydrogen :: Hydrogen has its own place and is not in Group I
+?* Name a non-metal element.
+~ Non-metals are usually poor conductors; graphite is the well-known exception.
+1: oxygen | O; hydrogen | H; carbon | C; nitrogen | N
+2: chlorine | Cl; helium | He; sulfur | sulphur | S
+3: neon | Ne; phosphorus | P; fluorine | F; iodine | I
+4: bromine | Br; argon | Ar
+5: silicon | Si; krypton | Kr
+6: xenon | Xe; boron | B
+7: selenium | Se; radon | Rn; astatine | At; arsenic | As; germanium | Ge; oganesson | Og; tennessine | Ts
+8: tellurium | Te
+?* Name an alloy, or a metal used to make one.
+~ In an alloy, atoms of different sizes stop the layers sliding, so it is harder than the pure metal.
+1: steel; brass; iron
+2: bronze; stainless steel; copper; zinc
+3: tin; carbon steel | mild steel; nickel; chromium; aluminium | aluminum
+4: solder; gold; silver; sterling silver
+5: rose gold; duralumin; pewter; cast iron; magnesium; manganese; lead; titanium; high carbon steel; white gold
+6: amalgam; cupronickel; nichrome; tungsten; vanadium; cobalt; molybdenum; electrum; nitinol; gunmetal; Inconel; alnico; magnalium; constantan; antimony; tool steel | high speed steel; tungsten steel; manganese steel
+7: invar; babbitt | babbitt metal; Woods metal; Monel; bell metal; manganin; mischmetal; nickel silver; cunife; beryllium copper; zamak; stellite; gallium; bismuth
+8: galinstan
+?* Name an acid.
+~ Acids release H⁺ ions in water; strong acids are completely dissociated, weak ones only partly.
+1: hydrochloric acid | HCl | hydrochloric; sulfuric acid | sulphuric acid | H2SO4 | sulfuric | sulphuric
+2: nitric acid | HNO3 | nitric; ethanoic acid | acetic acid | vinegar | CH3COOH | ethanoic; citric acid | citric | lemon juice
+3: carbonic acid | H2CO3; phosphoric acid | H3PO4; lactic acid
+4: methanoic acid | formic acid | HCOOH; ascorbic acid | vitamin C; amino acid | amino acids; stomach acid
+5: propanoic acid | propionic acid; butanoic acid | butyric acid; sulfurous acid | sulphurous acid | H2SO3; hydrofluoric acid | HF; nucleic acid | DNA
+6: hydrobromic acid | HBr; tartaric acid; malic acid; oxalic acid | ethanedioic acid; fatty acid; aqua regia; hydroiodic acid | HI; nitrous acid | HNO2; boric acid; benzoic acid; uric acid; folic acid; salicylic acid; aspirin | acetylsalicylic acid; stearic acid
+7: perchloric acid | chloric acid; hypochlorous acid; chromic acid; hexanedioic acid | adipic acid; pentanoic acid | valeric acid; hexanoic acid | caproic acid; tannic acid; pyruvic acid; terephthalic acid | benzene 1 4 dicarboxylic acid; triflic acid; oleic acid; succinic acid; palmitic acid
+8: fluoroantimonic acid
+?* Name a base, an alkali or an alkaline household product.
+~ An alkali is a soluble base; metal oxides, metal hydroxides and ammonia are bases.
+1: sodium hydroxide | NaOH | caustic soda; ammonia | NH3
+2: potassium hydroxide | KOH; calcium hydroxide | Ca(OH)2 | limewater | slaked lime; bleach
+3: lithium hydroxide | LiOH; copper oxide | copper(II) oxide | CuO; magnesium oxide | MgO; calcium oxide | CaO | lime | quicklime; soap
+4: magnesium hydroxide | Mg(OH)2 | milk of magnesia; sodium carbonate | Na2CO3 | washing soda; baking soda | sodium hydrogencarbonate | sodium bicarbonate | NaHCO3; aqueous ammonia | ammonium hydroxide; calcium carbonate | CaCO3 | chalk | limestone; toothpaste
+5: zinc oxide | ZnO; iron(III) oxide | iron oxide | Fe2O3; copper hydroxide | copper(II) hydroxide; sodium oxide | Na2O; aluminium hydroxide
+6: barium hydroxide | Ba(OH)2; iron(II) hydroxide; iron(III) hydroxide | iron hydroxide; potassium oxide; aluminium oxide | Al2O3; zinc hydroxide; caesium hydroxide; rubidium hydroxide; lithium oxide; potassium carbonate; strontium hydroxide; barium oxide; lead(II) oxide | lead oxide; iron(II) oxide | FeO
+7: nickel(II) oxide | nickel oxide; manganese(II) hydroxide; methylamine; pyridine; strontium oxide; francium hydroxide; ethylamine; silver oxide; chromium(III) hydroxide; triethylamine; phenylamine | aniline
+8: hydrazine
+?* Name a salt.
+~ A salt forms when the hydrogen of an acid is replaced by a metal or ammonium.
+1: sodium chloride | NaCl | table salt; copper sulfate | copper(II) sulfate | copper sulphate | CuSO4
+2: potassium chloride | KCl; magnesium sulfate | MgSO4 | epsom salt; sodium sulfate | Na2SO4; zinc sulfate | ZnSO4; calcium carbonate | CaCO3
+3: magnesium chloride | MgCl2; calcium chloride | CaCl2; silver nitrate | AgNO3; copper chloride | copper(II) chloride | CuCl2; ammonium nitrate | NH4NO3; sodium nitrate | NaNO3; zinc chloride | ZnCl2; potassium nitrate | KNO3
+4: silver chloride | AgCl; barium sulfate | BaSO4; ammonium chloride | NH4Cl; lead iodide | lead(II) iodide | PbI2; sodium carbonate | Na2CO3; potassium iodide | KI; ammonium sulfate | (NH4)2SO4; copper carbonate | CuCO3; lithium chloride | LiCl
+5: iron chloride | iron(III) chloride | FeCl3; lead nitrate | lead(II) nitrate; barium chloride | BaCl2; potassium sulfate | K2SO4; copper nitrate | copper(II) nitrate; sodium ethanoate | sodium acetate; sodium bromide | NaBr; calcium sulfate | CaSO4 | gypsum; iron(II) sulfate | iron sulfate | FeSO4; aluminium chloride | AlCl3; magnesium nitrate; potassium bromide | KBr; lead bromide | lead(II) bromide | PbBr2
+6: silver bromide | AgBr; silver iodide | AgI; magnesium carbonate | MgCO3; sodium fluoride | NaF; calcium phosphate; lead sulfate | lead(II) sulfate; potassium manganate(VII) | potassium permanganate | KMnO4; zinc nitrate; cobalt chloride | cobalt(II) chloride; ammonium phosphate; zinc carbonate; sodium iodide | NaI; calcium nitrate; iron(II) chloride; lithium carbonate; aluminium sulfate; lead chloride | lead(II) chloride; potassium dichromate | potassium dichromate(VI); sodium sulfite; magnesium ethanoate; barium nitrate; calcium fluoride | fluorite; nickel sulfate; lithium sulfate; ammonium carbonate; strontium chloride; caesium chloride | CsCl; potassium carbonate; sodium hydrogencarbonate | sodium bicarbonate | baking soda; manganese sulfate; iron(III) nitrate; barium carbonate; sodium phosphate; iron(III) sulfate; silver sulfate
+7: monosodium glutamate | MSG; sodium stearate; calcium ethanoate; ammonium ethanoate; copper(II) ethanoate; sodium chlorate; ammonium dichromate; sodium thiosulfate; lead(II) carbonate | lead carbonate; magnesium propanoate; sodium methanoate; potassium ferrocyanide; strontium carbonate; rubidium chloride; chromium(III) sulfate; sodium benzoate; ammonium iron(II) sulfate | Mohrs salt; alum | potassium alum; potassium thiocyanate; calcium propanoate; sodium nitrite
+8: potassium hydrogen tartrate | cream of tartar
+?* Name an organic compound: any alkane, alkene, alcohol, carboxylic acid or ester.
+~ A homologous series shares a functional group and a general formula, and each member differs by CH₂.
+1: methane | CH4; ethanol | C2H5OH; ethene | C2H4 | ethylene
+2: ethane | C2H6; propane | C3H8; ethanoic acid | acetic acid | CH3COOH; butane | C4H10
+3: methanol | CH3OH; propene | C3H6; butene | but-1-ene | C4H8; propanol | propan-1-ol; methanoic acid | formic acid | HCOOH
+4: pentane | C5H12; octane | C8H18; hexane | C6H14; propanoic acid; butanol | butan-1-ol; but-2-ene; propan-2-ol | isopropanol; decane; butanoic acid
+5: ethyl ethanoate | ethyl acetate; heptane; nonane; pentene | pent-1-ene; butan-2-ol; hexene | hex-1-ene; methyl ethanoate; methylpropane | 2-methylpropane | isobutane; pentanol | pentan-1-ol
+6: methyl methanoate; propyl ethanoate; ethyl methanoate; methyl propanoate; ethyl propanoate; pent-2-ene; hexanol | hexan-1-ol; pentanoic acid; butyl ethanoate; hexanoic acid; methylpropene | 2-methylpropene; methylbutane | 2-methylbutane; ethyl butanoate; methyl butanoate; propyl methanoate; propyl propanoate; dodecane; undecane; octene | oct-1-ene; heptene | hept-1-ene; decene | dec-1-ene; buta-1,3-diene | butadiene; ethane-1,2-diol | ethanediol | ethylene glycol; propane-1,2,3-triol | glycerol; hexanedioic acid; dimethylpropane | 2,2-dimethylpropane | neopentane; 2-methylpentane; 3-methylpentane; pentan-2-ol; pentan-3-ol; octanol | octan-1-ol
+7: pentyl ethanoate; octyl ethanoate; hexadecane | cetane; eicosane | icosane; 2,2,4-trimethylpentane | isooctane; 2,3-dimethylbutane; 2,2-dimethylbutane; propyl butanoate; butyl butanoate; methyl salicylate; methylpropan-2-ol | 2-methylpropan-2-ol; octadecane; tridecane; tetradecane; pentadecane; heptadecane; 3-methylbutyl ethanoate | isoamyl acetate; cholesterol; menthol; geraniol; limonene; oleic acid; stearic acid; benzoic acid; hexan-3-ol
+8: squalene
+x: carbon dioxide | calcium carbonate :: It contains carbon but is not classed as organic
+?* Name a gas.
+~ Test gases: hydrogen pops, oxygen relights a glowing splint, carbon dioxide turns limewater milky, chlorine bleaches damp litmus.
+1: oxygen | O2; hydrogen | H2; carbon dioxide | CO2; nitrogen | N2
+2: helium; chlorine | Cl2; methane | CH4 | natural gas; ammonia | NH3; neon
+3: carbon monoxide | CO; argon; sulfur dioxide | sulphur dioxide | SO2; ozone | O3; air; steam | water vapour
+4: nitrogen dioxide | NO2; propane; butane; fluorine | F2; krypton; xenon; ethene | ethylene
+5: hydrogen chloride | HCl; ethane; nitrogen monoxide | nitric oxide | NO; radon; nitrous oxide | laughing gas | N2O; propene
+6: hydrogen sulfide | H2S; sulfur trioxide | SO3; hydrogen fluoride; CFC | chlorofluorocarbon; ethyne | acetylene; LPG | refinery gas; butene; phosgene; sulfur hexafluoride | SF6; hydrogen cyanide | HCN; hydrogen bromide | HBr; hydrogen iodide | HI; chloromethane; deuterium; cyanogen
+7: phosphine | PH3; silane; diborane; arsine; oganesson; methylamine; nitrogen trifluoride; uranium hexafluoride; tritium; carbonyl sulfide; nitrosyl chloride; chlorine dioxide; boron trifluoride; methanal | formaldehyde; dichlorine monoxide; chloroethene | vinyl chloride; ketene
+8: tungsten hexafluoride
+x: bromine | iodine | petrol :: Not a gas at room temperature
+?* Name a separation technique, or a piece of lab apparatus.
+~ Choose by property: filtration for an insoluble solid, distillation for boiling points, chromatography for solubility.
+1: beaker; filtration | filtering | filter; Bunsen burner | bunsen; test tube
+2: distillation | simple distillation; evaporation; chromatography | paper chromatography; conical flask; measuring cylinder; filter paper; funnel
+3: fractional distillation; crystallisation | crystallization; burette; pipette | volumetric pipette; thermometer; tripod; heatproof mat; gauze
+4: balance | mass balance; gas syringe; evaporating basin | evaporating dish; condenser | Liebig condenser; stopwatch | timer | stop clock; goggles | safety goggles; stirring rod | glass rod; spatula; decanting | decantation; clamp stand | clamp; tongs
+5: separating funnel; crucible; round bottom flask | round bottomed flask; boiling tube; splint; delivery tube; water bath; fractionating column; volumetric flask; white tile; centrifuge | centrifugation; dropper | dropping pipette | pasteur pipette; magnet; sieving | sieve; magnetic separation
+6: pestle and mortar | mortar and pestle | mortar; watch glass; test tube rack; gas jar; pipe clay triangle; fume cupboard; bung | stopper; pipette filler; electrode | electrodes; desiccator; solvent extraction; heating mantle; petri dish; pneumatic trough | trough; thistle funnel; Buchner funnel; colorimeter; pH meter; sublimation; beehive shelf; chromatogram; thin layer chromatography | TLC; retort | retort stand; bosshead | boss head | boss; nichrome wire; magnetic stirrer; hot plate | hotplate
+7: gas chromatography; rotary evaporator | rotovap; Erlenmeyer flask; Soxhlet extractor; Hofmann voltameter; Buchner flask; mass spectrometer; electrophoresis; Kipps apparatus; column chromatography; HPLC | high performance liquid chromatography; reverse osmosis; froth flotation; anti bumping granules; melting point apparatus; Schlenk line; cuvette; vacuum distillation; steam distillation; recrystallisation
+8: Dean Stark apparatus
+?* Name an ion (by name or by formula).
+~ Metals lose electrons to make positive ions; non-metals gain them to make negative ions.
+1: sodium | Na+ | sodium ion; chloride | Cl- | chloride ion
+2: hydrogen | H+ | hydrogen ion; hydroxide | OH- | hydroxide ion; magnesium | Mg2+; calcium | Ca2+; oxide | O2-
+3: sulfate | SO42- | sulphate; carbonate | CO32-; nitrate | NO3-; ammonium | NH4+; potassium | K+; lithium | Li+; copper | Cu2+ | copper(II); aluminium | Al3+
+4: iron(II) | Fe2+ | iron 2; iron(III) | Fe3+ | iron 3 | iron; bromide | Br-; iodide | I-; zinc | Zn2+; fluoride | F-; silver | Ag+; lead | Pb2+ | lead(II)
+5: barium | Ba2+; sulfide | S2- | sulphide; phosphate | PO43-; nitride | N3-; sulfite | SO32- | sulphite
+6: ethanoate | CH3COO- | acetate; hydrogencarbonate | HCO3- | bicarbonate; chromium(III) | Cr3+ | chromium; manganate(VII) | MnO4- | permanganate; nickel | Ni2+; cobalt | Co2+; tin | Sn2+; copper(I) | Cu+; beryllium | Be2+; dichromate(VI) | Cr2O72- | dichromate; phosphide | P3-; strontium | Sr2+; caesium | Cs+; rubidium | Rb+; hydrogensulfate | HSO4-; nitrite | NO2-; manganese(II) | Mn2+ | manganese; hydride; methanoate | HCOO-; mercury | Hg2+; gold | Au3+
+7: chromate | CrO42- | chromate(VI); thiosulfate | S2O32-; cyanide | CN-; hydronium | H3O+ | oxonium; peroxide | O22-; chlorate | ClO3-; hypochlorite | ClO-; carbide | C4- | C22-; perchlorate | ClO4-; superoxide; azide; radium; francium; vanadium | V3+; titanium; scandium | Sc3+; propanoate; silicate; borate; oxalate; gallium
+8: thiocyanate | SCN-
+?* Name a metal and get it as unreactive, or as reactive, as you dare: any metal in the reactivity series.
+~ Potassium, sodium, calcium, magnesium, aluminium, (carbon), zinc, iron, (hydrogen), copper, silver, gold.
+1: potassium | K; gold | Au
+2: sodium | Na; iron | Fe; copper | Cu; magnesium | Mg
+3: zinc | Zn; silver | Ag; calcium | Ca; aluminium | aluminum | Al
+4: lithium | Li; lead | Pb; platinum | Pt; tin | Sn
+5: nickel | Ni; caesium | cesium | Cs; mercury | Hg; titanium | Ti
+6: rubidium | Rb; francium | Fr; barium | Ba; chromium | Cr; manganese | Mn; cobalt | Co; strontium | Sr; beryllium | Be; cadmium | Cd; palladium | Pd; tungsten | W; bismuth | Bi; uranium | U
+7: antimony | Sb; radium | Ra; vanadium | V; gallium | Ga; iridium | Ir; rhodium | Rh; osmium | Os; indium | In; ruthenium | Ru; zirconium | Zr; scandium | Sc; niobium | Nb; tantalum | Ta; molybdenum | Mo; lanthanum | La; cerium | Ce; plutonium | Pu
+8: thallium | Tl
+x: carbon | hydrogen :: It is in the series for comparison, but it is a non-metal
+? Name an element with a symbol that does not start with the same letter as its English name.
+~ Most of these symbols come from Latin: ferrum, aurum, natrium, plumbum.
+1: gold | Au; iron | Fe; sodium | Na
+2: potassium | K; silver | Ag
+3: lead | Pb
+4: tin | Sn; mercury | Hg
+6: tungsten | W
+8: antimony | Sb
+x: copper :: Copper is Cu, and that starts with C
+x: caesium | cobalt | chromium | chlorine | magnesium | manganese | zinc | platinum :: Its symbol starts with the same letter as its name
+? Name an element whose name comes from a person or a place.
+~ Marie Curie named polonium after Poland, her home country.
+1: einsteinium
+2: americium; californium; europium
+3: francium; curium
+4: polonium; germanium; nobelium
+5: scandium; berkelium; rutherfordium; mendelevium
+6: gallium; fermium; ytterbium; yttrium; bohrium; strontium; dubnium; roentgenium; copernicium; seaborgium; terbium; erbium; tennessine; oganesson; magnesium
+7: ruthenium; hafnium; holmium; thulium; lutetium; rhenium; hassium; meitnerium; darmstadtium; nihonium; moscovium; livermorium; flerovium; lawrencium; samarium; copper; manganese
+8: gadolinium
+?* Name a fossil fuel, or a fraction or product obtained from petroleum.
+~ Going down the fractionating column, molecules get longer and boiling points get higher.
+1: petrol | gasoline; diesel | diesel oil; coal; oil | crude oil | petroleum
+2: natural gas | methane; kerosene | paraffin | jet fuel; bitumen; plastic | plastics
+3: naphtha; refinery gas | LPG | petroleum gas; fuel oil; lubricating oil | lubricants | lubricant
+4: propane; butane; gas oil; ethene; gasoline fraction; asphalt | tar
+5: ethane; octane; propene; polythene | poly(ethene) | polyethene; wax | paraffin wax; polish | polishes; hydrogen; heavy fuel oil
+6: petroleum jelly | vaseline; peat; lignite | brown coal; anthracite; butene; hexane; synthetic rubber; shale gas; shale oil; coke; bunker fuel; pentane; nylon; candle | candles; solvents | solvent
+7: tar sands | oil sands; benzene; bituminous coal; toluene | methylbenzene; petroleum coke; avgas; coalbed methane; mineral oil; cannel coal; xylene; decane
+8: methane hydrate | methane clathrate
+?* Name a polymer.
+~ Addition polymers form from alkenes with no other product; condensation polymers also give a small molecule such as water.
+1: poly(ethene) | polythene | polyethene | polyethylene; plastic; PVC | poly(chloroethene) | polyvinyl chloride
+2: nylon; polyester; protein | proteins; polystyrene | poly(phenylethene); DNA
+3: poly(propene) | polypropylene | polypropene; starch; PET | polyethylene terephthalate; cellulose; Teflon | PTFE | poly(tetrafluoroethene)
+4: rubber | natural rubber; polyamide; acrylic | perspex | PMMA; glycogen; silk
+5: Kevlar; polyurethane; wool; polycarbonate; Terylene; ABS | acrylonitrile butadiene styrene; keratin; Lycra | spandex | elastane; polylactic acid | PLA | poly(lactic acid)
+6: collagen; lignin; RNA; bakelite; silicone; polybutene | poly(butene); neoprene; melamine; epoxy resin | epoxy; HDPE | high density polyethene; LDPE | low density polyethene; cotton; chitin; polyacrylamide; latex; nitrile rubber | nitrile; urea formaldehyde; polyacrylonitrile; PVA | polyvinyl acetate | polyvinyl alcohol; spider silk; EVA; gelatin | gelatine; rayon | viscose; Nomex
+7: pectin; PEEK | polyetheretherketone; amylose; amylopectin; polyisoprene; sodium polyacrylate; polythiophene; polyimide | kapton; polycaprolactone | PCL | polymorph; vulcanised rubber | ebonite; polyacetylene; inulin; elastin; gluten; polyvinyl butyral; superglue | polycyanoacrylate; agarose; PHA | polyhydroxyalkanoate | PHB; casein
+8: sporopollenin
+x: glucose | ethene | amino acid | styrene :: That is a monomer
+?* Name a way to change, or something that changes, the rate of a reaction.
+~ Rate depends on how often particles collide with at least the activation energy.
+1: temperature | heat | heating | increase temperature; catalyst
+2: concentration; surface area
+3: pressure | gas pressure; enzyme | enzymes; particle size | powder | crushing | powdering
+4: stirring | mixing | agitation; light | light intensity
+5: activation energy; pH; collision frequency | frequency of collisions; type of reactant | reactivity | nature of reactants
+6: iron | iron catalyst; manganese(IV) oxide | manganese dioxide | MnO2; volume of gas | gas volume; collision energy | kinetic energy; vanadium(V) oxide | vanadium pentoxide | V2O5; platinum; nickel; solvent; diluting | dilution; inhibitor
+7: rhodium; palladium; orientation | orientation of collisions; zeolite | zeolites; catalyst poisoning; microwaves; copper; electric field; surface coating | oxide layer
+8: ultrasound
+?* Name a particle, or a type of structure or bonding.
+~ Giant structures melt at high temperatures; simple molecular ones melt at low temperatures because only weak forces between molecules break.
+1: atom; electron; proton; neutron
+2: ion | ions; molecule | molecules; ionic | ionic bond | ionic bonding; covalent | covalent bond | covalent bonding; metallic | metallic bond | metallic bonding
+3: nucleus; isotope | isotopes; diamond; graphite; lattice | giant ionic lattice | giant lattice
+4: cation; anion; giant covalent | giant covalent structure | macromolecular; simple molecular | simple molecule; double bond; intermolecular forces | intermolecular force
+5: hydrogen bond | hydrogen bonding; silicon dioxide | silica | silicon(IV) oxide; delocalised electrons | delocalised electron | sea of electrons; single bond; triple bond; alloy; compound
+6: buckminsterfullerene | fullerene | buckyball | C60; graphene; polymer; nanotube | carbon nanotube; nanoparticle; lone pair; quark; van der Waals | van der waals force; dative | dative bond | coordinate bond; dipole; radical | free radical; quartz; alpha particle; positron
+7: London dispersion force | dispersion force | london force; permanent dipole; neutrino; polyatomic ion; Cooper pair; silicon carbide | carborundum; sigma bond; pi bond; hydride ion; boron nitride; gluon; muon; orbital; higgs boson
+8: zwitterion
+?* Name an air pollutant or a greenhouse gas, or a cause of one.
+~ Sulfur dioxide causes acid rain, carbon monoxide is toxic, and methane and carbon dioxide trap thermal energy.
+1: carbon dioxide | CO2; cars | car | vehicles | car exhausts; methane | CH4
+2: carbon monoxide | CO; sulfur dioxide | sulphur dioxide | SO2; burning fossil fuels | fossil fuels | combustion; factories | factory
+3: nitrogen dioxide | NO2; oxides of nitrogen | nitrogen oxides | NOx; cows | cattle | livestock; soot | carbon; deforestation
+4: particulates | particulate | PM2.5 | PM10; ozone; nitrous oxide | dinitrogen monoxide | N2O; power stations | power station; landfill | decomposing waste; volcanoes | volcano; water vapour | steam; forest fire | wildfire | haze; planes | aircraft
+5: CFC | CFCs | chlorofluorocarbons; lead | lead compounds; rice fields | paddy fields | rice paddies; smoke; incomplete combustion; ammonia; lightning; dust; smoking
+6: nitrogen monoxide | nitric oxide | NO; unburned hydrocarbons | hydrocarbons; smog; cement | cement making; fertilisers | fertiliser; coal; ships | shipping; asbestos; HFCs | HFC | hydrofluorocarbon; benzene; mercury; radon; permafrost | melting permafrost; hydrogen sulfide; VOCs | volatile organic compounds; termites
+7: sulfur hexafluoride | SF6; dioxins | dioxin; nitrogen trifluoride; perfluorocarbons; carbonyl sulfide; gas flaring | flaring; formaldehyde | methanal; roasting sulfide ores | smelting; hydrogen fluoride; black carbon; tyre dust | tyre wear
+8: peroxyacetyl nitrate | PAN
+
+?* Name a chemist, or a scientist who changed chemistry.
+~ Mendeleev left gaps in his Periodic Table and predicted the elements that would fill them.
+1: Marie Curie | Curie; Mendeleev | Dmitri Mendeleev; Einstein
+2: Dalton | John Dalton; Rutherford | Ernest Rutherford; Bohr | Niels Bohr; Haber | Fritz Haber; Avogadro | Amedeo Avogadro; Alfred Nobel | Nobel
+3: Lavoisier | Antoine Lavoisier; J J Thomson | Thomson; Chadwick | James Chadwick; Linus Pauling | Pauling; Bunsen | Robert Bunsen; Boyle | Robert Boyle; Faraday | Michael Faraday; Pasteur | Louis Pasteur; Democritus; Rosalind Franklin | Franklin
+4: Humphry Davy | Davy; Priestley | Joseph Priestley; Bosch | Carl Bosch; Newlands | John Newlands; Moseley | Henry Moseley; Le Chatelier; Cavendish | Henry Cavendish; Arrhenius | Svante Arrhenius; Hess | Germain Hess; Schrodinger; Charles; Lewis | Gilbert Lewis; Oppenheimer; Pierre Curie; Seaborg | Glenn Seaborg
+5: Ramsay | William Ramsay; Berzelius; Dorothy Hodgkin | Hodgkin; Gay Lussac; Kekule | August Kekule; Dobereiner; Wohler | Friedrich Wohler; Markovnikov; Otto Hahn | Hahn; Lise Meitner | Meitner; Erlenmeyer; Liebig | Justus von Liebig; Brady; Born; Harry Kroto | Kroto; Bronsted; Lowry; Jennifer Doudna; Geim | Andre Geim; Fajans
+6: Scheele | Carl Scheele; Hennig Brand | Brand; Gibbs | Willard Gibbs; Percy Julian; Tu Youyou; Nernst; Baekeland | Leo Baekeland; Irene Joliot Curie; Stephanie Kwolek | Kwolek; Roy Plunkett | Plunkett; Perkin | William Perkin; Thomas Midgley | Midgley; Alice Ball; Lothar Meyer; Kossel; Langmuir | Irving Langmuir; Cannizzaro; Asima Chatterjee; Solvay; Bessemer; Van der Waals; Marguerite Perey | Perey; Hund; Emil Fischer | Fischer; Grignard; Pauli
+7: Jabir ibn Hayyan | Geber | Jabir; Tswett | Mikhail Tsvet; Marie Lavoisier; Joseph Proust | Proust; Woodward | Robert Woodward; Ziegler; Natta; Carothers | Wallace Carothers; Frances Arnold; Carolyn Bertozzi | Bertozzi; Ahmed Zewail | Zewail; Omar Yaghi | Yaghi; Smalley; Soxhlet; Schlenk; Hofmann; Mullis | Kary Mullis; Akira Yoshino | Yoshino; Goodenough | John Goodenough; Yuan Lee | Lee; Kroll; Ada Yonath | Yonath; Prafulla Chandra Ray; Maria the Jewess; Crafts; Friedel; Klaproth; Stahl; Sharpless; Gerty Cori; Cato Guldberg
+8: Tapputi
+?* Name a colour you could see in a flame test, a precipitate or an indicator, and only the colour.
+~ Lithium burns red, sodium yellow, potassium lilac, calcium orange-red, barium light green and copper blue-green.
+1: red; blue; green; yellow
+2: orange; white; purple | violet; lilac; pink
+3: colourless | clear; brown | red-brown | reddish brown; blue-green | blue green | green blue | turquoise; orange-red | orange red | brick red
+4: light green | pale green | apple green; light blue | pale blue; black; cream; dark blue | deep blue
+5: grey green | grey-green; crimson; dark green; pale yellow | light yellow; gold; silver; grey
+6: colourless to pink; magenta; scarlet; amber; indigo; rust; peach
+7: cherry red; royal blue; pale pink | light pink; mauve; lemon | lemon yellow; canary yellow; khaki; maroon; teal; cyan; salmon | salmon pink; straw
+8: chartreuse
+?* Name something sold in a kitchen, bathroom or shop that a chemist would call a chemical or mixture.
+~ Vinegar is dilute ethanoic acid, bleach is sodium chlorate(I), and baking soda is sodium hydrogencarbonate.
+1: salt | table salt; vinegar; bleach; sugar; water
+2: baking soda; soap; oil | cooking oil | vegetable oil; milk; toothpaste; lemon juice; alcohol
+3: washing powder | detergent | laundry detergent; shampoo; baking powder; washing up liquid | dish soap; cola | coke | soda; hand sanitiser; flour; perfume; honey; coffee; tea
+4: drain cleaner; oven cleaner; nail polish remover | acetone | propanone; paint; aspirin; antacid | gaviscon; hair dye; butter | margarine; glue; sparkling water | fizzy water; deodorant; mayonnaise; wine; sunscreen; bath bomb | bath bombs; ammonia; hydrogen peroxide; ink; air | air freshener; caffeine; fertiliser
+5: limescale remover | descaler; vitamin C tablets | vitamin C; food colouring | food dye; citric acid; washing soda; MSG; white spirit; yeast; petrol; candle | wax; batteries | battery; aluminium foil | foil; toilet cleaner; hair spray | hairspray; mouthwash; disinfectant | dettol; insect repellent; nail polish; salt substitute | low sodium salt | potassium chloride; cement | plaster; caustic soda; surgical spirit | rubbing alcohol; saccharin | aspartame | sweetener; jelly | gelatine; soy sauce; vanilla essence | vanilla extract
+6: cream of tartar; epsom salts; talcum powder | talc; petroleum jelly | vaseline; antifreeze; super glue | superglue; milk of magnesia; plaster of Paris; fabric softener; iodine | iodine solution; silica gel | silica gel packet; glycerine | glycerol; mothballs; chlorine tablets; charcoal; pectin; Rennie; calamine | calamine lotion; matches; rust remover; lipstick; cornflour | cornstarch
+7: borax; saltpetre; rose water; quinine | tonic water; agar; xanthan gum; lecithin; sodium benzoate; menthol; xylitol; alum; washing blue | laundry blue; zinc oxide cream | zinc cream; sorbitol; lye water | alkaline water; paraffin; naphthalene; retinol; turmeric; hyaluronic acid; salicylic acid; benzoyl peroxide; niacinamide; sodium metabisulfite; E numbers; turpentine
+8: potassium sorbate
+?* Name a word you would use when writing about electrolysis or cells.
+~ OIL RIG: oxidation is loss of electrons (at the anode), reduction is gain (at the cathode).
+1: electrode | electrodes; anode; cathode; electrolyte; battery
+2: positive; negative; ions; electrons; electricity | current; copper; oxidation; reduction; hydrogen; oxygen; chlorine
+3: cation; anion; graphite | carbon; molten; aqueous; platinum; electroplating; discharge | discharged; brine | sodium chloride; aluminium; inert; power supply; bubbles; attract
+4: aluminium oxide | bauxite; cryolite; dilute sulfuric acid; copper sulfate; half equation | ionic half equation; sodium hydroxide; lead bromide | lead(II) bromide; bromine; overall equation; decomposition; fuel cell | hydrogen fuel cell; refining copper | purifying copper; circuit; wires; voltage; spoon | cutlery; silver; d.c. | direct current; reactivity series | reactivity; concentrated; electron transfer
+5: inert electrodes; spectator ions | spectator ion; anode sludge | anode mud; galvanising; chromium plating | chromium; tin plating; redox; voltmeter; rust prevention; hydroxide ions; mobile ions; simple cell; sacrificial protection; nickel; bulb; water; halogen; potassium; sodium; membrane; oxidising agent; reducing agent
+6: Faraday; Hofmann voltameter; membrane cell; salt bridge; lithium ion battery | lithium ion; anodising; Hall Heroult process | Hall Heroult; Downs cell; electromotive force; half cell; ammeter; zinc; coulomb; overpotential; Volta; crucible; rechargeable
+7: Faraday constant; standard electrode potential | electrode potential; Nernst equation; Daniell cell; voltaic pile; proton exchange membrane; electrorefining; electrowinning; Galvani | galvanic cell; ion exchange membrane; Castner Kellner process; Leclanche cell; electrochemical series; depolariser; supporting electrolyte; chloralkali process | chlor alkali; diaphragm cell; Pourbaix diagram; double layer; electrochromism; solid electrolyte interphase; Baghdad battery; standard hydrogen electrode
+8: Kolbe electrolysis
+?* Name a type of chemical reaction or process.
+~ Exothermic reactions transfer thermal energy to the surroundings; endothermic reactions take it in.
+1: combustion | burning; neutralisation | neutralization; oxidation; exothermic; endothermic
+2: reduction; displacement; decomposition | thermal decomposition; rusting; redox; photosynthesis; respiration; electrolysis; fermentation
+3: precipitation; polymerisation | polymerization; cracking; hydration; esterification; reversible; corrosion; addition; substitution; incomplete combustion; dehydration
+4: hydrogenation; hydrolysis; condensation; addition polymerisation; condensation polymerisation; Haber process; Contact process; synthesis; dissociation | ionisation; crystallisation; catalysis; dissolving; cooking | baking
+5: photochemical | photochemical substitution | free radical substitution; halogenation | bromination | chlorination; explosion; digestion; saponification; double displacement; double decomposition; electroplating; nuclear fission; reforming | steam reforming; roasting; smelting | extraction; galvanising; calcination | burning lime; titration; disproportionation; fluorescence
+6: nitration; elimination; isomerisation; acylation; alkylation; sulfonation; hydroformylation; thermite | thermite reaction; carbonylation; bleaching; tarnishing; vulcanisation; ozonolysis; pyrolysis; nucleophilic substitution; electrophilic addition; nucleophilic addition; electrophilic substitution; curing; decarboxylation
+7: Friedel Crafts; Grignard reaction; aldol condensation; Diels Alder; Maillard reaction; Wittig reaction; comproportionation; Ostwald process; Fischer Tropsch process; Bayer process; Solvay process; Belousov Zhabotinsky | briggs rauscher; Sandmeyer reaction; Hofmann elimination; ligand exchange | ligand substitution; diazotisation; metathesis; Cannizzaro reaction; Suzuki coupling; chemiluminescence; click chemistry; pinacol rearrangement; Birch reduction; ammonolysis; hydroboration; Claisen condensation; transesterification; carbonation; deamination; epoxidation
+8: retro aldol
+?* Name a rock, mineral, ore or gemstone.
+~ Hematite is the main ore of iron and bauxite the main ore of aluminium.
+1: limestone; diamond; marble; gold; granite
+2: bauxite; hematite | haematite; ruby; emerald; sapphire; quartz; chalk; coal; salt | rock salt | halite; sandstone
+3: basalt; slate; amethyst; obsidian; copper ore; iron ore; clay; opal; crystal; jade; flint; pumice; silver; topaz
+4: malachite; gypsum; sand | silica; graphite; pyrite | iron pyrites | fool's gold; pearl; garnet; turquoise; shale; dolomite; magnetite; lapis lazuli; marl; gneiss; schist; aquamarine; amber; onyx; calcite
+5: galena; chalcopyrite; rutile; feldspar; mica; moonstone; talc; fluorite; olivine; agate; andesite; peridot; citrine; rose quartz; tourmaline; quartzite; conglomerate; diorite; gabbro; zircon; zinc blende | sphalerite; lava; tiger's eye | tigers eye; asbestos; jasper
+6: cassiterite; cinnabar; azurite; corundum; cryolite; rhyolite; travertine; tuff; ilmenite; siderite; uraninite | pitchblende; sulfur; selenite; hornblende; serpentine; breccia; wolframite; bornite; limonite; apatite; barite | barytes; mudstone; alexandrite; tanzanite; beryl; epidote; kaolin | kaolinite; chert; spinel; borax; anthracite; labradorite; sodalite; platinum
+7: carnallite; monazite; coltan; goethite; stibnite; orpiment; realgar; chalcocite; cuprite; celestine; dioptase; vanadinite; bismuthinite; pentlandite; spodumene; benitoite; painite; kimberlite; peridotite; coprolite; larimar; charoite; aragonite; witherite; magnesite; pyrolusite; chromite; molybdenite; scheelite; smithsonite; cobaltite; sylvite; zeolite; dunite; anorthosite; pegmatite; bastnasite; perovskite; kyanite
+8: cummingtonite
+?* Name something you must know about an atom, or something you can work out with moles.
+~ Moles = mass ÷ molar mass; one mole of any gas takes up 24 dm³ at room temperature and pressure.
+1: mass; atomic number | proton number; mass number | nucleon number; protons; electrons; neutrons
+2: relative atomic mass | Ar; concentration; volume; group | group number; period | period number; Avogadro constant | Avogadro's number; relative molecular mass | relative formula mass | Mr; symbol
+3: molar mass; percentage yield; limiting reactant | limiting reagent; empirical formula; molecular formula; isotopes; valency; charge; number of moles | moles; electron configuration | electronic configuration | electron arrangement; density; balanced equation
+4: percentage purity; percentage composition; outer electrons | outer shell electrons | valence electrons; shells | energy levels; molar volume | gas volume; excess | excess reactant; number of particles | number of atoms; 24 dm3; water of crystallisation; titre; ratio | mole ratio; actual yield; theoretical yield; oxidation number | oxidation state; reactivity; metal or non metal
+5: relative abundance; atom economy; atomic radius | radius | size; nucleus; ionisation energy; percentage by mass; electronegativity; stoichiometry; parts per million; melting point; half life; mol/dm3 | molarity; carbon 12; dilution
+6: ideal gas equation | ideal gas; electron affinity; mass spectrum | mass spectrometry; subshell | orbital | orbitals; spin; isotopic mass; standard solution; block; enthalpy change; nuclear charge; back titration; ionic radius; shielding; empirical mass; equivalence point; exact mass
+7: effective nuclear charge; mass defect; molality; quantum number | principal quantum number; magnetic quantum number; Hunds rule; Pauli exclusion principle; Aufbau principle; Bohr radius; mole fraction; normality; Slaters rules; van der Waals radius; electron density; covalent radius; Loschmidt constant; ebullioscopy; Rydberg constant; lanthanide contraction; hyperfine splitting; triple point; polarisability; fine structure
+8: diagonal relationship

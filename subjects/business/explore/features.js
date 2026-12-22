@@ -32,9 +32,9 @@
           },
           {
             name: 'Revision notes',
-            desc: 'Revision notes for every topic: purpose, advantages and disadvantages, with a syllabus summary for each section.',
+            desc: 'Chapter sheets for all six sections: key points panels for every topic, with a print or save as PDF button.',
             icon: '🗒️',
-            hrefs: { workspace: '?open=lessons', learn: '#tool/compare' },
+            hrefs: { workspace: '?open=lessons', learn: '#tool/sheets' },
             sites: ['workspace', 'learn']
           },
           {

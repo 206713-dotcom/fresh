@@ -1,0 +1,267 @@
+# Krillion: Physics (0625). Format at the top of ../match.js
+?* Name a vector quantity.
+~ A vector has a direction as well as a size; add two at right angles with Pythagoras or a scale drawing.
+1: velocity; force
+2: acceleration; displacement; weight
+3: momentum; gravity
+4: friction; tension; electric field strength; gravitational field strength; drag | air resistance
+5: thrust; upthrust; impulse; resultant force | net force; normal reaction | normal contact force; lift
+6: magnetic field | magnetic field strength; torque | moment; electric field; magnetic flux density; angular velocity; centripetal force; centripetal acceleration
+7: angular momentum; electric dipole moment | dipole moment; current density; heat flux; temperature gradient; potential gradient; wave vector; area vector; magnetic moment
+8: poynting vector
+x: speed | distance | mass | energy | time | temperature | power | work | density | pressure :: That is a scalar: it has size only
+?* Name a scalar quantity.
+~ Scalars have size only, so they add like ordinary numbers.
+1: speed; distance; mass
+2: time; energy; temperature
+3: power; density; volume
+4: pressure; work | work done; length; charge; frequency
+5: current; voltage | potential difference | p.d.; resistance; area; wavelength; kinetic energy; potential energy | gravitational potential energy
+6: efficiency; period | time period; amplitude; specific heat capacity; half life; e.m.f. | electromotive force; refractive index; height; spring constant; activity; heat | thermal energy; capacitance; luminosity; resistivity; number of moles; angle; count rate
+7: magnetic flux; entropy; gravitational potential; electric potential; internal energy; specific latent heat; viscosity; luminous intensity; Young modulus; enthalpy
+8: permittivity
+x: velocity | force | acceleration | weight | momentum | displacement | impulse :: That is a vector: it has a direction
+?* Name a unit used in physics.
+~ Most units are built from a few base units: 1 N = 1 kg m/s².
+1: newton | N; metre | meter | m; joule | J; kilogram | kg
+2: second | s; watt | W; volt | V; amp | ampere | A; ohm
+3: hertz | Hz; pascal | Pa; degree Celsius | celsius | centigrade; metre per second | m/s; coulomb | C; kelvin | K; gram | g
+4: kilowatt hour | kWh; newton metre | Nm; kilometre | km; metre per second squared | m/s2; centimetre | cm; minute; hour; becquerel | Bq; decibel | dB; light year | light-year; millimetre | mm; kilowatt | kW; tonne; litre
+5: kilogram per cubic metre | kg/m3; newton per kilogram | N/kg; mile; kilometre per hour | km/h; electronvolt | eV; sievert | Sv; g/cm3; newton second | Ns; mole | mol; milliamp | mA; kilojoule | kJ; megahertz | MHz; degree
+6: tesla | T; farad | F; radian | rad; calorie; astronomical unit | AU; N/m | newton per metre; dioptre | diopter; atmosphere | atm; lumen; J/kg | joule per kilogram; gray | Gy; nanometre; kg m/s; bar; fahrenheit; horsepower; mph; millivolt | mV; microsecond; weber | Wb; lux; candela | cd; parsec; psi; mmHg | millimetre of mercury; steradian; curie; knot; angstrom; siemens; rpm; gigawatt; V/m | volt per metre; foot | feet; inch; pound
+7: henry | H; katal; oersted; gauss; rad per second; erg; dyne; poise; torr; slug; megaparsec; rankine; roentgen; maxwell; planck length; furlong; fortnight; jansky; solar mass; tex; rutherford
+8: barn
+?* Name a piece of measuring equipment.
+~ Measure many and divide: timing 20 swings and dividing by 20 cuts the percentage error.
+1: ruler | rule | metre rule; thermometer; stopwatch | stop watch | timer
+2: ammeter; voltmeter; measuring cylinder; balance | electronic balance | scale | scales | weighing scale
+3: newton meter | newtonmeter | spring balance | force meter; protractor; micrometer | micrometer screw gauge; tape measure | measuring tape; clock; vernier calipers | vernier calliper | calipers | vernier
+4: multimeter; light gate | light gates; barometer; Geiger counter | Geiger Muller tube | GM tube; manometer; oscilloscope | CRO; speedometer; joulemeter | joule meter
+5: data logger; ohmmeter; galvanometer; thermocouple; wattmeter; ticker tape timer | ticker timer; beaker; eureka can | displacement can; compass; hydrometer; pressure gauge | Bourdon gauge; light meter | light sensor; ticker tape; burette; pipette; telescope
+6: thermistor; motion sensor; accelerometer; altimeter; anemometer; force sensor | force plate; radar; feeler gauge; odometer; pyrometer; sound level meter | decibel meter; spirit level; hygrometer; infrared thermometer | thermal camera; spectrometer; strain gauge; pitot tube; sundial; tachometer; dosimeter | film badge; lux meter; gravimeter; seismometer | seismograph; theodolite; pendulum; platinum resistance thermometer; hall probe; travelling microscope
+7: interferometer; calorimeter; cloud chamber; electroscope | gold leaf electroscope; torsion balance; viscometer; potentiometer; magnetometer; scintillation counter; atomic clock; planimeter; refractometer; barograph; spherometer; hourglass; photometer; sextant; cathetometer; goniometer; wheatstone bridge; sphygmomanometer
+8: bolometer
+?* Name a type of force.
+~ A resultant force changes an object's speed, direction or shape.
+1: gravity | gravitational force | gravitational; friction; weight
+2: push; pull; air resistance | drag; tension; magnetic | magnetic force | magnetism
+3: upthrust | buoyancy; normal reaction | normal contact force | contact force | reaction | normal force; thrust; electrostatic | electrostatic force
+4: lift; resultant force | net force; compression; water resistance; driving force; nuclear | nuclear force
+5: centripetal | centripetal force; strong nuclear | strong force | strong nuclear force; electric | electric force; twist | torsion; spring force | elastic force | restoring force; stretching; turning force | moment | torque
+6: weak nuclear | weak force | weak nuclear force; electromagnetic | electromagnetic force; shear | shear force; surface tension; static friction; bending; tidal force; braking force; centrifugal force; intermolecular force; viscous drag | viscosity; van der waals force; kinetic friction | sliding friction; rolling friction; hydrostatic force
+7: Coriolis force | coriolis; Lorentz force; Coulomb force; Magnus force; capillary force; radiation pressure; adhesion; cohesion; downforce
+8: Casimir force
+?* Name a type of energy store, or a way energy is transferred.
+~ Energy is never created or destroyed, only transferred between stores.
+1: kinetic | kinetic energy; gravitational potential | gravitational potential energy | potential | GPE
+2: chemical | chemical energy; thermal | thermal energy | heat | internal; elastic | elastic potential | strain | elastic strain; light
+3: nuclear | nuclear energy; electrical | electricity | electric current; sound
+4: electrostatic; conduction; radiation; convection; mechanical working | mechanical | mechanical work | work done
+5: electromagnetic waves | waves; heating; magnetic; electromagnetic radiation; infrared radiation | infrared
+6: solar | solar energy; wind; fusion; fission; friction; chemical reaction; geothermal; evaporation; rotational kinetic energy | rotational; ultrasound; microwaves; mechanical waves; seismic waves
+7: latent heat; binding energy; gravitational waves; rest mass energy | mass energy | rest mass; ionisation energy; photon | photons; dark energy; regenerative braking; acoustic
+8: zero point energy
+?* Name an energy resource, or a way of generating electricity.
+~ Except for geothermal, nuclear and tidal, the energy in our resources came from the Sun.
+1: solar | solar power | solar panel | solar cell; wind | wind turbine; coal; oil
+2: nuclear | nuclear fission; hydroelectric | hydropower | hydroelectric dam | hydro; natural gas | gas; fossil fuels
+3: geothermal; tidal | tides; wave | waves
+4: biofuel; biomass; wood; uranium; hydrogen
+5: nuclear fusion | fusion; petrol; diesel; battery; ethanol | bioethanol; biogas; food; diesel generator | generator
+6: hydrogen fuel cell | fuel cell; waste incineration | incineration | waste; biodiesel; solar thermal | solar furnace; offshore wind; plutonium; peat; pumped storage | pumped hydro; bicycle dynamo | dynamo; thorium; tidal lagoon; tidal barrage; hydrogen gas; shale gas; methane; landfill gas; charcoal; animal dung | dung; methane hydrate; kerosene; palm oil; coke
+7: piezoelectric; thermoelectric; ocean thermal energy conversion | OTEC | ocean thermal; radioisotope thermoelectric generator | RTG; helium-3 | helium 3; space based solar; magnetohydrodynamic; wood pellets | wood pellet; deuterium; bagasse; geothermal heat pump; algae
+8: osmotic power | salinity gradient
+?* Name a part of the electromagnetic spectrum, or a use of one.
+~ All electromagnetic waves travel at 3.0 × 10⁸ m/s in a vacuum; frequency rises from radio to gamma.
+1: radio | radio waves; X-rays | X-ray; visible light | light | visible
+2: microwaves | microwave; ultraviolet | UV; infrared | IR; gamma rays | gamma
+3: TV | television; mobile phones | phone | mobile phone; cooking; remote control | remote controls; medical imaging | medical scanning; tanning | sunbeds; photography
+4: Bluetooth; WiFi | wi fi | wireless; satellite communication | satellite TV | satellites; treating cancer | radiotherapy | cancer treatment; security scanner | airport security | airport scanner; optical fibres | fibre optics; seeing | vision; toaster | grill
+5: sterilising | sterilising medical equipment | sterilisation | sterilization; thermal imaging | thermal camera | night vision; detecting fake bank notes | fake money detection; radar; astronomy | radio telescope; red; violet; blue; green; heater | electric heater; intruder alarms | burglar alarm; sterilising food
+6: orange; yellow; indigo; RFID; disinfecting water | sterilising water; GPS; laser; barcode scanner; short range communication; NFC; body scanner | CT scan; LiDAR; cooking food in a microwave; near infrared; X-ray crystallography; fluorescence | fluorescent lamps | fluorescent light; speed camera | speed gun; PET scan; MRI; detecting cracks; medical tracers; curing nail gel | nail lamp; forensic
+7: extreme ultraviolet; terahertz | terahertz waves; UVC; UVA; UVB; millimetre waves; cosmic microwave background | CMB; long wave; gamma knife; far infrared; spectroscopy; ham radio | amateur radio; gamma ray burst; submillimetre
+8: photolithography
+x: sound | ultrasound | infrasound :: Sound is not an electromagnetic wave
+?* Name a component or symbol you might find in a circuit.
+~ Ammeters go in series and voltmeters in parallel.
+1: battery; bulb | lamp | light bulb; resistor; switch
+2: ammeter; voltmeter; cell; wire | wires
+3: variable resistor | rheostat; LED | light emitting diode; thermistor; diode; fuse; LDR | light dependent resistor; motor
+4: buzzer; transformer; heater; generator; bell; power supply | power pack | d.c. supply; capacitor; circuit breaker; relay
+5: potential divider | potentiometer; a.c. supply | ac power supply | alternating supply; magnetising coil | electromagnet | coil | solenoid; earth | ground | earth connection; transistor; loudspeaker | speaker; microphone; galvanometer
+6: logic gate; inductor; solar cell | photovoltaic cell; push switch | push button; reed switch; ohmmeter; oscilloscope; antenna | aerial; junction | node; RCD | residual current device; photodiode; bridge rectifier | rectifier; electrolytic capacitor; operational amplifier | op amp | amplifier; crocodile clip | crocodile clips; Zener diode; integrated circuit | chip | IC; two way switch; terminal; breadboard; AND gate; NOT gate; OR gate; crystal oscillator | crystal
+7: thyristor; varistor; optocoupler | opto isolator; MOSFET; triac; Schottky diode; thermocouple; strain gauge; ferrite bead; tilt switch; seven segment display; piezo; lightning arrestor; peltier; diac; jfet; spark gap; choke; thermostat
+8: memristor
+?* Name something in the Solar System.
+~ Order of planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.
+1: Earth; Sun; Moon; Mars
+2: Jupiter; Saturn; Venus; Pluto
+3: Mercury; Neptune; Uranus; asteroid belt | asteroid | asteroids; comet | comets
+4: Halleys comet | Halley; satellite | satellites | artificial satellite; International Space Station | ISS; Europa; Titan; Saturns rings | rings of Saturn; meteor | meteoroid | meteorite
+5: Io; Ganymede; Ceres; Kuiper belt; dwarf planet; Phobos; Callisto; James Webb Space Telescope | JWST; Hubble Space Telescope | Hubble; Triton; Oort cloud
+6: Deimos; Enceladus; Eris; Charon; Mimas; Great Red Spot; Voyager 1 | Voyager; Olympus Mons; solar wind; Makemake; Haumea; Titania; Oberon; Miranda; Iapetus; Vesta; Voyager 2; Rhea; Dione; Tethys; New Horizons; Bennu; Apophis; Sedna; Perseverance
+7: Hyperion; Ariel; Umbriel; Pallas; Phoebe; Amalthea; Proteus; Nereid; Hygiea; Himalia; Ryugu; Psyche; Juno; Eros; Puck; Chiron; Quaoar; Pandora; Prometheus; Orcus; Dimorphos; Didymos; Hale Bopp; heliosphere | heliopause; Trojan asteroids | trojans; Janus; Styx; Hydra; Nix; Kerberos; Pan; Atlas
+8: Arrokoth
+x: Polaris | Betelgeuse | Milky Way | Andromeda | black hole | Sirius | Proxima Centauri :: That is far outside the Solar System
+? Name a stage or type of star, or an object beyond the Solar System.
+~ A star like the Sun ends as a white dwarf; one of more than about eight solar masses ends as a neutron star or black hole.
+1: black hole; red giant; Milky Way; supernova
+2: white dwarf; neutron star; nebula; galaxy
+3: red supergiant; protostar; planetary nebula; main sequence star | main sequence | stable star; stellar nebula; Andromeda
+4: black dwarf; Proxima Centauri; Betelgeuse; Sirius; Polaris | North Star | pole star; red dwarf; exoplanet
+5: Alpha Centauri; quasar; pulsar; blue giant | blue supergiant; brown dwarf; supergiant; constellation | orion; supermassive black hole
+6: Rigel; Vega; Crab Nebula; Sagittarius A* | sagittarius A; Orion Nebula; yellow dwarf; Pleiades; globular cluster | star cluster; interstellar cloud | molecular cloud; Aldebaran; Horsehead Nebula; binary star; magnetar; hypernova; Large Magellanic Cloud | magellanic cloud; Antares; Pillars of Creation; Canopus; Cepheid variable | cepheid; wormhole; Arcturus; Deneb; Altair; Triangulum Galaxy; Kepler 22b | Kepler 452b; TRAPPIST 1; Sombrero galaxy
+7: Wolf Rayet star | wolf rayet; blazar; T Tauri star | t tauri; Barnards star; kilonova; Small Magellanic Cloud; Whirlpool Galaxy; UY Scuti; Eta Carinae; Cygnus X-1; Capella; Spica; Castor; Pollux; Procyon; Fomalhaut; Helix Nebula; Ring Nebula; accretion disc | accretion disk; white hole; carbon star; Achernar; Regulus; bootes void; Stephenson 2 18; VY Canis Majoris; Tabbys star; TON 618; M87
+8: blue straggler
+?* Name something that is a good conductor of electricity or heat.
+~ Metals conduct well because their delocalised electrons can move through the lattice.
+1: copper; metal; iron; silver
+2: gold; aluminium | aluminum; steel
+3: graphite; zinc; water | salt water | sea water; brass
+4: lead; tin; mercury; nickel; carbon; human body | body; stainless steel
+5: diamond; bronze; platinum; tungsten; magnesium; solder; sodium
+6: titanium; potassium; acid | acids; graphene; molten salt | molten ionic compound; plasma; calcium; chromium; cobalt; lithium; electrolyte | electrolytes; nichrome; constantan; carbon nanotube; brine; palladium; superconductor; liquid sodium; silicon carbide; duralumin; copper sulfate solution
+7: ITO | indium tin oxide; polythiophene | conducting polymer; niobium; gallium; aluminium nitride; beryllium; rhodium; iridium; manganin; YBCO; indium; galinstan
+8: boron arsenide
+x: plastic | rubber | wood | glass | air | wool :: That is an insulator
+?* Name something used as an insulator, or a way of reducing thermal energy loss.
+~ Trapped air is a poor conductor and cannot form convection currents.
+1: plastic; rubber; wood; wool
+2: foam; air; glass; double glazing | double glazed windows; polystyrene | expanded polystyrene | styrofoam
+3: loft insulation; cavity wall insulation | cavity walls | cavity wall foam; fibreglass | fiberglass | glass wool; vacuum; blanket; clothes | clothing | jacket | coat; carpet; paper; cotton
+4: lid; curtains | curtain; cork; ceramic; feathers | feather | down; bubble wrap; shiny surface | silver foil | foil | shiny foil | aluminium foil; draught excluder | draught proofing | draft excluder; vacuum flask | thermos | thermos flask; cloth; fur; leather; cardboard
+5: white surface | painting it white; triple glazing; hot water tank jacket | tank jacket; plaster; brick; closing doors | close windows; porcelain; bakelite; silicone; fat | blubber; hair; duvet; straw; snow; wax; fleece
+6: space blanket | emergency blanket | foil blanket; reflective panels | radiator foil; mineral wool | rockwool; polyurethane; oven gloves | oven glove; hay; PVC; polythene; concrete; nylon; thatch | thatched roof; epoxy; asbestos; Teflon | PTFE; argon | argon filled windows; low emissivity glass | low e glass; neoprene | wetsuit; mica; sheep wool; sawdust; green roof | grass roof; pitch; ebonite; hempcrete | hemp; wood fibre
+7: krypton; vermiculite; perlite; Kevlar; cellulose insulation; vacuum insulated panel; igloo; sulfur; transformer oil; xenon; shellac; space shuttle tiles | silica tiles; sulfur hexafluoride; amber; diatomaceous earth; mycelium
+8: aerogel
+?* Name something to do with waves.
+~ v = f λ: for the same speed, a higher frequency means a shorter wavelength.
+1: wavelength; frequency; amplitude
+2: reflection; refraction; sound; light; crest | peak; trough; speed | wave speed
+3: diffraction; transverse | transverse wave; longitudinal | longitudinal wave; compression; rarefaction; water; period | time period
+4: wavefront | wavefronts; ripple tank; echo; hertz; vibration | oscillation; ultrasound; total internal reflection; earthquake | seismic wave | seismic waves; pitch; loudness | volume; vacuum
+5: critical angle; P-wave; S-wave; refractive index; lens; medium; normal; dispersion; slinky | spring; radio waves; angle of incidence; prism; tsunami; mirror
+6: interference; resonance; polarisation | polarization; doppler effect | doppler shift; Snells law; optical fibre; sonar; standing wave | stationary wave; decibel; redshift; superposition; absorption; infrasound; gap; node; antinode; harmonic; constructive interference; destructive interference; phase; phase difference; beats; path difference; diffraction grating; coherence; surface wave; double slit | Youngs slits; displacement
+7: Huygens principle; shock wave | sonic boom; soliton; evanescent wave; gravitational wave; Cherenkov radiation; Rayleigh wave; Love wave; mach cone; fourier; modulation; Bragg diffraction; de Broglie wavelength; Fresnel; rogue wave; tidal bore; wave packet; group velocity; malus law
+8: whispering gallery
+?* Name something to do with radioactivity or the nucleus.
+~ Alpha is stopped by paper, beta by a few millimetres of aluminium, gamma is only reduced by thick lead.
+1: alpha | alpha particle | alpha radiation; beta | beta particle | beta radiation; gamma | gamma rays | gamma radiation; uranium
+2: half life; proton; neutron; radiation; nuclear fission | fission; decay | radioactive decay; Geiger counter
+3: background radiation; nuclear fusion | fusion; isotope; lead; radon; electron; nucleus; plutonium; atom; cancer; radium
+4: ionising | ionisation | ionising radiation; becquerel; nucleon number | mass number; proton number | atomic number; carbon 14 | carbon dating | carbon 14 dating; contamination; irradiation; smoke alarm | smoke detector; nuclear power | nuclear reactor; Chernobyl; count rate; nuclear bomb | atomic bomb; Marie Curie; tracer | medical tracer; cosmic rays | cosmic ray
+5: gold foil experiment | Rutherford scattering | alpha scattering | Rutherford; mutation | mutations; activity; chain reaction; Fukushima; radiotherapy; polonium; helium nucleus; control rod | control rods; nuclide; Hiroshima; sterilisation; aluminium; radioactive waste | nuclear waste
+6: americium | americium 241; strontium 90 | strontium; iodine 131 | iodine; cobalt 60 | cobalt; moderator; sievert; caesium 137 | caesium; technetium 99m | technetium; critical mass; cloud chamber; parent nucleus; daughter nucleus; granite; deuterium; tritium; thorium; Oppenheimer; Geiger; gamma camera; positron; quark; neutrino; binding energy; strong nuclear force; mass defect; gray; curie; decay constant; nucleon; dosimeter | film badge; coolant; antineutrino; Three Mile Island; Marsden | Geiger and Marsden; potassium 40; beta plus; tokamak; PET scan
+7: Lise Meitner | meitner; electron capture; Otto Hahn; Chadwick; bremsstrahlung; Kyshtym; Goiania; muon; Cherenkov radiation; carbon 13; internal conversion; Demon Core; scintillator; Enrico Fermi | fermi; bananas | banana; weak nuclear force | weak force; island of stability; gluon; nuclear isomer; spallation; Tsar Bomba; ITER; W boson; actinium; lead 206; radium girls; trinity; proton emission; polonium 210; brazil nut
+8: oklo
+? Name a physicist or a scientist who changed physics.
+~ IGCSE names to know: Newton (forces), Hooke (springs), Ohm (resistance), Rutherford (the nucleus) and Hubble (the expanding Universe).
+1: Newton | Isaac Newton; Einstein | Albert Einstein
+2: Stephen Hawking | Hawking; Galileo | Galileo Galilei; Marie Curie | Curie; Tesla | Nikola Tesla
+3: Faraday | Michael Faraday; Ohm | Georg Ohm; Hooke | Robert Hooke; Rutherford | Ernest Rutherford; Bohr | Niels Bohr; Edison | Thomas Edison; Hubble | Edwin Hubble
+4: Feynman | Richard Feynman; Schrodinger | Erwin Schrodinger; Volta | Alessandro Volta; Joule | James Joule; Kepler | Johannes Kepler; Oppenheimer; Planck | Max Planck; Pascal | Blaise Pascal; Copernicus; Archimedes; Watt | James Watt; Heisenberg | Werner Heisenberg; Kelvin | Lord Kelvin | William Thomson; Hertz | Heinrich Hertz; Maxwell | James Clerk Maxwell
+5: Ampere | Andre-Marie Ampere; Coulomb | Charles Coulomb; Celsius | Anders Celsius; Becquerel | Henri Becquerel; J J Thomson | Thomson | J.J. Thomson; Fermi | Enrico Fermi; Brian Cox; Carl Sagan | Sagan; Higgs | Peter Higgs; Boyle | Robert Boyle; Aristotle; Neil deGrasse Tyson; Pierre Curie; Geiger | Hans Geiger; Rontgen | Roentgen | Wilhelm Rontgen; Halley | Edmond Halley
+6: Chadwick | James Chadwick; Pauli | Wolfgang Pauli; Dirac | Paul Dirac; Young | Thomas Young; Huygens | Christiaan Huygens; Boltzmann | Ludwig Boltzmann; de Broglie | Louis de Broglie; Oersted | Hans Christian Oersted; Lenz | Heinrich Lenz; Snell | Willebrord Snell; Cavendish | Henry Cavendish; Doppler | Christian Doppler; Millikan | Robert Millikan; Bernoulli | Daniel Bernoulli; Michio Kaku; Marconi; Tycho Brahe | Brahe; Fleming | John Ambrose Fleming; Benjamin Franklin | Franklin; Gauss; Fahrenheit; Kirchhoff | Gustav Kirchhoff; Marsden | Ernest Marsden; Carnot | Sadi Carnot; Lise Meitner | Meitner; Chien-Shiung Wu | Wu | Madame Wu; Roger Penrose | Penrose; Gell-Mann | Murray Gell-Mann; Born | Max Born; Lorentz | Hendrik Lorentz; Jocelyn Bell Burnell | Bell Burnell; Foucault | Leon Foucault; Fraunhofer; Fresnel; Brown | Robert Brown; Weber | Wilhelm Weber; Kip Thorne | Thorne; Vera Rubin | Rubin; Otto Hahn | Hahn; Torricelli | Evangelista Torricelli; Lemaitre | Georges Lemaitre; Chandrasekhar; Bose | Satyendra Nath Bose; Mach | Ernst Mach; Joseph Henry | Henry; Landau; Wien; Compton
+7: Abdus Salam | Salam; Maria Goeppert Mayer | Goeppert Mayer; Yukawa | Hideki Yukawa; Raman | C V Raman; Donna Strickland | Strickland; Ibn al-Haytham | Alhazen | al haytham; Andrea Ghez | Ghez; Cecilia Payne | Payne Gaposchkin; Weinberg | Steven Weinberg; Henrietta Leavitt | Leavitt; Rayleigh | Lord Rayleigh; Yang | Chen Ning Yang; Anne LHuillier | LHuillier; Bardeen; Minkowski; Stern; Gerlach; Tsung Dao Lee; Josephson; Bragg; Susskind | Leonard Susskind; Witten | Edward Witten; Wheeler; Bethe | Hans Bethe; Rumford | Count Rumford; Emilie du Chatelet | du Chatelet; Stefan; Sommerfeld; Eddington | Arthur Eddington; Hoyle | Fred Hoyle; Leon Lederman; Penzias; Helmholtz
+8: Emmy Noether | Noether
+?* Name something that uses electromagnetism or a magnet.
+~ A current in a magnetic field feels a force: the motor effect. Fleming's left-hand rule gives its direction.
+1: motor | electric motor; compass; fridge magnet | fridge door | fridge
+2: loudspeaker | speaker; generator; electromagnet; headphones | earphones; scrapyard crane | crane | scrap yard magnet; maglev train | maglev | train
+3: transformer; doorbell | electric bell | bell; relay; microphone; MRI scanner | MRI; fan; hard disk | hard drive; credit card | bank card | magnetic stripe
+4: electric car; washing machine; hair dryer | circuit breaker; dynamo | bicycle dynamo; wireless charger | wireless charging; induction hob | induction cooker; vacuum cleaner; wind turbine; recycling | sorting metals; blender; door catch | cupboard door; drill
+5: solenoid; magnetic door lock | door lock | magnetic lock; ammeter; galvanometer; electric guitar; phone; metal detector; power station; reed switch; particle accelerator; whiteboard | magnetic whiteboard; handbag clasp | phone case; laptop; starter motor; television; earth | the earth
+6: alternator; starter relay; solenoid valve; cassette tape | tape recorder | video tape; Large Hadron Collider | LHC; magnetic levitation; hard drive head; ticker timer; car; loop detector; voltmeter; induction motor; hydroelectric turbine; toys | magnetic train; cochlear implant; roller coaster | roller coaster brakes; electric toothbrush; cyclotron; mass spectrometer; eddy current brake | magnetic brake; magnetic stirrer; bread machine; pickup; NFC | RFID; synchrotron; tokamak | fusion reactor; Hall effect sensor | hall sensor; magnetic therapy; moving coil meter; pinball machine; CRT | cathode ray tube; electricity meter
+7: railgun; magnetron; magnetorquer; ignition coil; Tesla coil; homopolar motor; ferrofluid; magnetic bearing; linear motor; magnetoencephalography; stepper motor; coilgun; Halbach array; vending machine | coin sorter; electromagnetic flow meter; SQUID; wiggler | undulator; voice coil; tattoo gun | tattoo machine; pacemaker; telegraph
+8: theremin
+?* Name a change of state, or something about particles in solids, liquids and gases.
+~ While a substance melts or boils its temperature stays the same: the energy goes into overcoming the forces between particles.
+1: melting; boiling; freezing; evaporation | evaporating
+2: condensation | condensing; solid; liquid; gas
+3: sublimation; vibrate | vibration; density; pressure; temperature; expansion | expand; compress | compressible
+4: diffusion; solidification | solidifying; Brownian motion; kinetic energy; collisions | collision; melting point; boiling point; random motion | random movement; plasma; attraction | forces of attraction | intermolecular forces; vaporisation; deposition; fixed shape; volume
+5: absolute zero; internal energy; latent heat | specific latent heat; close together; lattice | regular arrangement | regular pattern; far apart; cooling; flow; Boyles law; contraction; specific heat capacity; smoke cell; viscosity; surface area
+6: specific latent heat of fusion; specific latent heat of vaporisation; kelvin | kelvin scale; bimetallic strip; surface tension; kinetic particle model | kinetic theory; steam; dew; frost; sweating; ice; heating curve; saturated; desublimation; ideal gas; superheated | superheating; crystallisation; Charles law; supercooling; Gay Lussacs law | pressure law; anomalous expansion of water; vapour pressure; regelation; internal friction; amorphous; dry ice
+7: Bose Einstein condensate; triple point; critical point; supercritical fluid; superfluid | superfluidity; liquid crystal; ionisation; Leidenfrost effect; glass transition; non newtonian fluid; colloid; mean free path; Maxwell Boltzmann distribution; quark gluon plasma; degenerate matter; annealing; aerosol; recombination; Joule Thomson effect; time crystal; capillary action
+8: fermionic condensate
+
+?* Name something that floats, flies or falls, or an effect that makes it do so.
+~ An object floats if its average density is less than the density of the fluid.
+1: plane | aeroplane | airplane; boat | ship; bird; balloon; feather; gravity
+2: helicopter; rocket; wood; parachute; hot air balloon; ice | iceberg; helium balloon; leaf; paper plane; skydiver; apple; drone; rain; duck
+3: kite; submarine; glider; satellite; oil; snow | snowflake; frisbee; bee; butterfly; ball; upthrust; lift; density; cork; hail; raft; air resistance; canoe | kayak; bat
+4: buoyancy; meteor | meteorite; lifebuoy | life jacket; terminal velocity; surfboard; jellyfish; log; plastic bottle; swan; hovercraft; bubble; weight; oil tanker; parrot; seed | dandelion seed; smoke; shuttlecock; insect | mosquito; airship | blimp | zeppelin; fighter jet; aircraft carrier; wingsuit; rubber duck; arrow; polystyrene
+5: space shuttle; dolphin; hang glider; buoy; paraglider; moon; weather balloon; volcanic ash; avocado; jetpack; dust; sycamore seed; hummingbird; pumice; yacht; boomerang; flying squirrel; sea ice; ISS | space station; gyroscope; lava lamp; egg in salt water; clouds | cloud; albatross; aerofoil | wing; dragonfly
+6: Bernoulli effect | Bernoullis principle | bernoulli; Archimedes principle | archimedes; swim bladder; flying fish; autogyro | gyrocopter; hydrofoil; Pitch drop | pitch; magnetic levitation; concorde; wind turbine; pollen; ornithopter; turbulence; lily pad; Voyager; javelin; hydrometer; ballast tank; water strider | pond skater
+7: Magnus effect; ground effect | wing in ground effect; Coanda effect; vortex | vortex ring; surface tension; sky lantern; aerogel; tiltrotor | osprey; ekranoplan; cavitation; Cartesian diver; acoustic levitation; Dead Sea | swimmer in the dead sea; ambergris; Wright Flyer; gimli glider; bumblebee; diamagnetism | levitating frog; Meissner effect; flying snake; colugo; gossamer albatross; sargassum; Portuguese man o war; Hindenburg; Galilean thermometer; peregrine falcon; hammer and feather; lee wave
+8: cheerios effect
+?* Name a word about motion or energy that has its own equation in physics.
+~ Kinetic energy = ½mv², so doubling the speed gives four times the energy.
+1: speed; force; density; weight
+2: acceleration; pressure; power; velocity; kinetic energy; current; voltage | potential difference; resistance; work done | work
+3: momentum; gravitational potential energy | GPE; charge; efficiency; moment; energy | electrical energy; impulse; distance; time; mass
+4: spring constant | Hookes law; specific heat capacity; wave speed; frequency; refractive index; period; average speed; resultant force; extension; volume; liquid pressure | pressure in a liquid; Ohms law; e.m.f.
+5: critical angle; orbital speed; Boyles law; wavelength; transformer equation | turns ratio; Snells law; Hubble constant; momentum conservation; gravitational field strength; Newtons second law; percentage; area; elastic energy | elastic potential energy; age of the universe; half life; cost; displacement
+6: specific latent heat; magnification; terminal velocity; escape velocity; centripetal force; Newtons law of gravitation | gravitational force; lens equation | lens formula; resistivity; Young modulus; mass energy equivalence | E=mc2; angular velocity; decibel; ideal gas law; Coulombs law; capacitance; Doppler effect | redshift; activity; photon energy; suvat; upthrust
+7: Stefan Boltzmann law; Wien's displacement law; de Broglie wavelength; Schrodinger equation; time dilation; entropy; Lorentz force; Reynolds number; Stokes law; Bernoulli equation; moment of inertia; Schwarzschild radius; Bragg equation; magnetic flux; impedance; simple harmonic motion; Heisenberg uncertainty principle; torque; Compton shift; Maxwells equations; Biot Savart law; Kirchhoffs laws | Kirchhoffs law; Keplers third law; Lorentz factor; Rydberg formula; rocket equation | Tsiolkovsky equation; drag equation; Planck length; reduced mass; Drake equation; Chandrasekhar limit; Larmor formula
+8: jounce
+?* Name a planet, moon or star fact word: any word from space physics.
+~ Redshift of distant galaxies is evidence that the Universe is expanding and for the Big Bang.
+1: planet; star; moon; galaxy; Big Bang; orbit; Sun; black hole
+2: gravity; universe; light year; solar system; redshift; asteroid; comet; telescope; rocket; satellite; supernova; Milky Way; eclipse | solar eclipse | lunar eclipse; day; year; season | seasons
+3: nebula; red giant; white dwarf; neutron star; astronaut; ellipse | elliptical orbit | elliptical; phases of the Moon; nuclear fusion; hydrogen; helium; protostar; Hubble | Hubble constant; space station; constellation; crater; atmosphere; NASA; orbital speed; tilt | axis; expansion
+4: accretion | accretion disc; CMBR | cosmic microwave background radiation | CMB; red supergiant; planetary nebula; main sequence; dwarf planet; equinox; solstice; dark matter; dark energy; full moon; new moon; gibbous | waxing gibbous | waning gibbous; crescent; tides; exoplanet; interstellar cloud; Kuiper belt; spacesuit; Apollo; solar flare; solar wind; aurora; meteor shower; hemisphere; asteroid belt; pulsar; quasar; leap year
+5: singularity; event horizon; supermassive black hole; astronomical unit; sunspot; corona; Oort cloud; Goldilocks zone | habitable zone; parsec; luminosity; perihelion; aphelion; geostationary; heliocentric; geocentric; Doppler effect; standard candle; wormhole; cosmology; radio telescope; zodiac; blue shift; escape velocity; multiverse; coma | tail; retrograde
+6: spaghettification; parallax; Hertzsprung Russell diagram | HR diagram; magnitude | apparent magnitude | absolute magnitude; Cepheid variable; Hawking radiation; cosmic inflation | inflation; terminator; magnetar; photosphere; Lagrange point; globular cluster; tidal locking; umbra; penumbra; spectral class; gravitational lensing; Kepler; azimuth; ecliptic; zenith; syzygy; perigee | apogee; big crunch; heat death; regolith
+7: Roche limit; Chandrasekhar limit; ergosphere; Fermi paradox; Dyson sphere; baryon acoustic oscillations; Olbers paradox; chromosphere; precession; libration; gegenschein; spicule; recombination; big rip; primordial black hole; Titius Bode law; occultation; analemma; albedo; declination; right ascension; metallicity; Kessler syndrome; quintessence; cosmic string; axion; cryovolcano; magnetosphere; Van Allen belts; Karman line; Kilonova; nucleosynthesis; Great Attractor; Hill sphere; synodic month; sidereal day; zodiacal light; Oumuamua
+8: Bok globule
+?* Name something that shows pressure, or uses it.
+~ Pressure = force ÷ area, so snowshoes spread your weight and a sharp knife concentrates it.
+1: knife; high heels | heels; tyre | car tyre | bike pump; needle; nail; snowshoes; balloon; submarine
+2: syringe; hydraulic brakes | car brakes | brakes | hydraulic; drawing pin | thumbtack | pin; dam; barometer; atmosphere | air pressure; scissors; pressure cooker; diver | scuba diving | scuba; bed of nails; elephant; camel | camel's feet; straw; football; axe; skis | ski; vacuum cleaner; aeroplane | plane cabin
+3: hydraulic jack | car jack; manometer; suction cup | sucker | suction; blood pressure; tractor | tractor tyres; fire extinguisher; aerosol | aerosol can | spray can; water tower; ice skates | ice skating; volcano; bottle; gas cylinder; tank tracks | caterpillar tracks; siphon; steam engine; garden hose | hose; ears popping; pressure washer; foundations; screwdriver; bicycle pump; fizzy drink; stiletto; saw; teeth
+4: digger | excavator; Bourdon gauge; whoopee cushion; geyser; paint sprayer; shower; popcorn; plunger; tent peg | stake; trampoline; drill | pneumatic drill; jet engine; espresso machine | coffee machine; oxygen tank; heart; punch; weather map; hammer; cheese wire; arrow; rucksack straps | wide straps; heimlich manoeuvre; spud gun; lungs; claw | claws; deep sea fish; gas syringe; bicycle; airbag
+5: hydraulic press; altimeter; turbine; bends | decompression sickness; space suit; artesian well; autoclave; mercury barometer; water pistol; nail gun; hydroelectric dam; hovercraft; aneroid barometer; diamond anvil; hyperbaric chamber; compressor; piston; car engine; pneumatics; isobars; toilet flush; wine press; stethoscope; fire hose; water balloon
+6: Magdeburg hemispheres; sphygmomanometer; collapsing can | can crush; aqualung; safety valve; bathyscaphe; vacuum pump; hydraulic fracturing | fracking; blowtorch; bagpipes; car suspension; penstock; fuel injection; pop gun | airgun; sousaphone; tornado; pipette; Boyle's law apparatus; drinking bird; venturi | venturi meter
+7: Pascals barrel; Pitot tube; hydraulic ram; piezometer; sonoluminescence; caisson; cupping therapy; shaped charge; waterjet cutter; stomata; pistol shrimp; gecko; Torricelli tube; iron lung; steam catapult; blowout preventer; bombardier beetle; squirting cucumber; radiation pressure; solar sail; cavitation; Heron's fountain; diamond synthesis; pascaline; Trieste; blobfish; prince ruperts drop
+8: mantis shrimp punch | mantis shrimp
+?* Name something to do with light, lenses or mirrors.
+~ In a plane mirror the image is the same size, the same distance behind, virtual and laterally inverted.
+1: mirror; reflection; refraction; lens | lenses; glasses; prism; eye
+2: camera; telescope; microscope; magnifying glass; laser; rainbow; focal point | principal focus | focus; image; periscope; converging lens | convex lens; diverging lens | concave lens; ray; torch; shadow; Sun
+3: focal length; normal; angle of incidence; angle of reflection; angle of refraction; critical angle; total internal reflection; optical fibre | fibre optics; dispersion; virtual image; real image; ray diagram; contact lens; red; violet; spectrum; short sighted | short sightedness | myopia; long sighted | long sightedness | hyperopia; diamond; candle; retina; cornea; inverted; law of reflection; projector; glass block
+4: refractive index; principal axis; concave mirror; convex mirror; endoscope; binoculars; magnification | magnified; upright; diminished; monochromatic; white light; filter; laterally inverted | lateral inversion; Snells law; bicycle reflector | reflector | cat's eyes; mirage; water; transparent; translucent; opaque; luminous; pinhole camera; plane mirror; sunglasses; speed of light; lamp | bulb; photon; headlights; rear view mirror | wing mirror; satellite dish; one way mirror
+5: polarisation | polarising filter; interference; diffraction; optic nerve; hologram; ray box; screen; dentist mirror; optical centre; absorption; kaleidoscope; eclipse; scattering; aperture; LED; vacuum; lighthouse; 3D glasses; infrared; ultraviolet; object distance | image distance; pepper's ghost; disco ball; astigmatism; medium; bent straw | pencil in water; solar oven
+6: dioptre; chromatic aberration; spherical aberration; fluorescence; Fresnel lens; diffraction grating; fata morgana; blue sky | sky; eyepiece; thin film | soap bubble; lens formula; parabolic mirror; iridescence; corner cube | corner reflector; bifocals | varifocals; Rayleigh scattering; umbra; beam splitter; phosphorescence; parallax; cladding; interferometer; spectroscope; lens flare; laser eye surgery; newtons rings; halo | sun dog; prism binoculars; Tyndall effect
+7: caustic | caustics; birefringence; camera obscura; Brewsters angle; Huygens; Fermats principle; Ibn al-Haytham; metamaterial; green flash; gravitational lensing; Iceland spar; etalon; optical tweezers; moire pattern; triboluminescence; zone plate; heiligenschein; circumhorizontal arc; Alexander's dark band; catadioptric; anamorphic; Kerr effect; adaptive optics; supernumerary rainbow; numerical aperture; coma; bokeh; airy disc; quantum dot; Cherenkov radiation; glory; Poisson spot | arago spot; schlieren; light tunnel
+8: Haidingers brush
+?* Name a safety feature or a danger of cars, electricity or radiation.
+~ Crumple zones and seat belts make a stop take longer, so the force is smaller.
+1: seat belt; airbag; fuse; electric shock; helmet; crash
+2: crumple zone; insulation; circuit breaker; earth wire | earthing; speeding | speed; fire; brakes; lead | lead apron | lead lined box; damaged insulation | damaged cable; overheating | overheating cables; wet hands | damp conditions | water; cancer; speed limit; radiation burns | burns; headlights
+3: double insulation; switch in live wire | switch; drink driving | alcohol; gloves; tongs; lightning; overloading | overloaded socket | too many plugs; mutation | mutations; cell death; ABS | anti lock brakes; distance | keep distance; wet road | rain | icy road; tiredness; using a phone | phone; goggles | safety glasses; plug; tyre tread | tyres | bald tyres; electrocution; radiation sickness; shielding; limit exposure time | short exposure time; bumper; sunburn; reaction time; nuclear meltdown
+4: RCD | residual current device; live wire; film badge | dosimeter; lead screen; warning sign | hazard symbol; radioactive waste; high voltage; pylon | power line; trip switch; head rest | headrest; child seat; roll cage; thinking distance; braking distance; contamination; short circuit; lightning conductor | lightning rod; plastic casing; cushioned dashboard | padded dashboard; ionisation; X-rays; UV; microwaves; loose wire | exposed wire; laser; fumes | exhaust fumes; hi vis | reflective jacket; whiplash; background radiation; rubber boots | rubber mat; windscreen; radon; static electricity
+5: fuse rating; speed bump | speed bumps; crash barrier; rubber handle; reflectors; socket covers; hazard lights; traction control; aquaplaning; high frequency; refuelling | refuelling sparks; heart fibrillation; containment building; control rods; blind spot; warning lights; reverse camera; remote handling; collapsible steering wheel; laminated glass; stopping distance; evacuation; emergency exit; irradiation; bonding strap | grounding cable; iodine tablets; cataracts; emergency stop; surge protector
+6: crash test dummy; electronic stability control; autonomous braking | automatic emergency braking; tyre pressure; lane assist; thermal runaway | battery fire; gravel trap; arrester bed | runaway truck ramp; fallout; glove box; run off area; arcing; exclusion zone; half value layer; fail safe; inertia reel; shatterproof glass; DNA damage; cooling pond; safety cage; adaptive cruise control; genetic defects; earth leakage | current leakage; acute radiation syndrome; vitrification
+7: pretensioner; HANS device; SCRAM; Faraday cage; step potential; dead man's switch; moderator; Haddon matrix; arc flash; Elephants Foot; tuned mass damper; negative void coefficient; hot stick; ground fault; corium; chevron marker; Takata; brachytherapy; ALARA; submarining; halo; ISOFIX; pantograph; core catcher; Swiss cheese model; bremsstrahlung; Lichtenberg figure; decompression; criticality; whole body counter
+8: Jersey barrier
+?* Name a machine, device or thing that changes one form of energy into another usefully.
+~ No device is 100% efficient: some energy always ends up in the thermal store of the surroundings.
+1: motor | electric motor; light bulb | lamp | bulb; battery; solar panel; car; kettle; TV | television; phone
+2: generator; toaster; wind turbine; heater; speaker | loudspeaker; microphone; washing machine; fan; oven; hair dryer; computer | laptop; torch; engine; radio; bicycle | bike; human | body | muscles; plant; microwave
+3: hydroelectric dam; steam engine; iron; electric car; fridge | refrigerator; drill; LED; blender; dynamo; power station; nuclear reactor; vacuum cleaner; lift | elevator; bell | doorbell | buzzer; candle | fire; rocket; train; plane; catapult; trampoline; air conditioner; bow | bow and arrow; headphones; food mixer | mixer; crane; hob | cooker; guitar | electric guitar; clock | watch; printer
+4: solar cell | photovoltaic cell; windmill; water wheel; turbine; wind up toy | clockwork toy; pump; chainsaw | lawnmower; roller coaster; escalator; charger; electric toothbrush; robot; firework | fireworks; fuel cell; gas boiler | boiler; camera; siren; drone; jet engine; pendulum; diesel engine; treadmill; laser; heart; explosion; eye; match; projector; ear; swing; ski lift
+5: thermocouple; electromagnet; pinball machine; glow stick; transducer; hot air balloon; electric fence; regenerative brakes; wave machine | tidal turbine; solar water heater; pogo stick; flywheel; induction hob; heat pump; tidal barrage; electric eel; firefly; heat lamp; spring; ultrasound scanner; mousetrap; gas turbine; ATP | mitochondria; self winding watch; crank torch | wind up radio; hand warmer
+6: Stirling engine; piezoelectric lighter | gas lighter; photodiode; Tesla coil; Van de Graaff generator; hydraulic ram; magnetron; calculator; seismometer; electric arc furnace; trebuchet; pacemaker; alternator; defibrillator; steam turbine; hygrometer; ribosome; railgun; Newtons cradle; electrolyser; hydrophone; sunflower; capacitor bank
+7: thermoelectric generator | RTG; Peltier cooler; crookes radiometer; sonar; Savonius rotor; Wimshurst machine; klystron; triboelectric generator; thermophone; Pelton wheel; Francis turbine; aeolipile; tokamak; Wankel engine; betavoltaic battery; magnetohydrodynamic generator; ionic thruster | ion thruster; bacteriorhodopsin; flagellum; dye sensitised solar cell; anaerobic digester; osmotic power plant; linear alternator; photomultiplier; Kaplan turbine; kinesin; photobioreactor; solar updraft tower
+8: Minto wheel
+?* Name something you hear about in sound, or that makes or measures it.
+~ A louder sound has a larger amplitude; a higher pitch has a higher frequency. Humans hear about 20 Hz to 20 kHz.
+1: guitar; drum | drums; voice; piano; speaker | loudspeaker; ear; music; bell; echo
+2: violin; microphone; headphones; ultrasound; pitch; loudness | volume; frequency; amplitude; vibration; trumpet; flute; whistle; thunder; vocal cords; bat | bats; dolphin; phone; siren; clapping; tuning fork
+3: decibel | dB; hertz; sonar; wavelength; longitudinal | longitudinal wave; compression; rarefaction; oscilloscope; eardrum; noise; singing; vacuum; air; saxophone; radio; clap; horn; cello; whale; speed of sound; explosion; dog whistle; vuvuzela; harp; earphones; noise pollution; car | car engine; clarinet
+4: bell jar; infrasound; medium; quality | timbre; steel; prenatal scan | pregnancy scan | scan; data logger; sound level meter | decibel meter; sonic boom; string; soundproofing; elephant; cavity detection; recorder; tambourine; triangle; xylophone; harmonica; bass; ukulele; water; reverberation; signal generator; trombone; gong; cymbal; cochlea; oboe; 340 m/s | 330 m/s; depth of the sea | depth sounding; stopwatch; harmonics; resonance; Doppler effect; whisper; megaphone; doorbell
+5: hearing aid; tuba; bagpipes; stethoscope; acoustic; bassoon; accordion; concert hall; noise cancelling; synthesiser; didgeridoo; auditory nerve; overtones; hydrophone; musical note | note; octave; moth; organ; gamelan; beats; cricket; fundamental frequency; record player; echolocation; kidney stones | breaking kidney stones; sitar; megahertz; anechoic chamber; cleaning jewellery; standing wave; tinnitus
+6: ossicles; hammer | anvil | stirrup; theremin; phonograph; erhu; kazoo; piccolo; glockenspiel; French horn; frequency spectrum | spectrogram; white noise; subwoofer; sonometer; attenuation; metronome; Krakatoa; larynx; lithotripsy; seismic waves; semitone; resonance tube; laryngophone; ribbon microphone; equal loudness curve; cavitation; syrinx
+7: Chladni plate | chladni plates | chladni patterns; Kundts tube | kundt; Rijke tube; whispering gallery; glass harmonica | armonica; Helmholtz resonator; phon; sone; Savart wheel; binaural beats; hurdy gurdy; bullroarer; acoustic impedance; pink noise; brown noise; hydraulophone; ASMR; Shepard tone; Mersenne; mach number; psychoacoustics; sea organ; singing sand | singing dunes; ocarina; serpent; Lombard effect; saron; contrabassoon; Quincke tube; SOFAR channel; sonification;bloop | the bloop
+8: otoacoustic emission

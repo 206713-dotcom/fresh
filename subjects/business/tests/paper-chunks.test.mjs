@@ -45,12 +45,11 @@ for (const bank of BANKS) {
       assert.equal(sec.end, pos + sec.count - 1, 'end matches start + count - 1');
       assert.equal(sec.id, `section-${sec.n}`);
       assert.equal(sec.loadName, `${prefix}.sections/${prefix}-section-${sec.n}`);
-      /* Paper 1 points straight at the raw chunk (the gz copies were deleted);
-         Paper 2 still carries the gz name, whose raw twin is the canonical file. */
+      /* Both indexes point straight at the raw chunk (the gz copies were deleted). */
       const advertised = sec.gz || sec.raw;
-      assert.match(advertised, new RegExp(`^${prefix}\\.sections/${prefix}-section-${sec.n}\\.json(?:\\.gz)?$`));
-      if (p === 1) assert.match(advertised, /\.json$/, 'paper 1 index points at the raw json, not a removed gz path');
-      const raw = `data/${advertised.replace(/\.gz$/, '')}`;
+      assert.match(advertised, new RegExp(`^${prefix}\\.sections/${prefix}-section-${sec.n}\\.json$`));
+      assert.ok(!('gzBytes' in sec), 'no stale gzBytes for a removed gz copy');
+      const raw = `data/${advertised}`;
       assert.ok(existsSync(onDisk(raw)), `${raw} exists`);
       pos = sec.end + 1;
     });
