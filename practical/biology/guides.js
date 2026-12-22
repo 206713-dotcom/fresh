@@ -20,7 +20,7 @@
   ['Starch: iodine solution turns from orange-brown to blue-black', 'No starch: it stays orange-brown']);
   guide(T1, 'sugar', 'Test for reducing sugar', "Benedict's solution, heated in a water bath", ['goggles', 'rack', 'tube*2', 'glu1', 'glu01', 'ben', 'bath'], [
     ...rackUp(2), { t: 'Pour 1 cm depth of glucose 1% into one tube', f: 'glu1', ok: added('glu1') }, { t: 'Pour 1 cm depth of glucose 0.1% into the other', f: 'glu01', ok: added('glu01') }, { t: "Add 1 cm depth of Benedict's solution to each", f: 'ben', ok: added('ben', 2) },
-    ...bath(80), { t: 'Stand both tubes in the water bath', s: 'Take each tube and click the bath. Then watch the colours for half a minute.', f: 'bath', ok: () => did(/to brick-red/) && L.items.filter(i => i.ves && amt(i.v, 'redCu') > 1e-3).length >= 2 },
+    ...bath(80), { t: 'Stand both tubes in the water bath', s: 'Take each tube and click the bath. Then watch the colours for half a minute.', f: 'bath', ok: () => did(/brick-red/) && L.items.filter(i => i.ves && amt(i.v, 'redCu') > 1e-3).length >= 2 },
     quiz('One tube went green and the other brick-red. Which had more reducing sugar?', 'The brick-red one', 'The green one', 'They had the same')],
   ['Little reducing sugar: green, then yellow', 'More: orange, then brick-red', 'No reducing sugar: it stays blue']);
   guide(T1, 'protein', 'Test for protein', 'Biuret solution: blue to purple', ['goggles', 'rack', 'tube*2', 'egg', 'sugar', 'water', 'biu'], [

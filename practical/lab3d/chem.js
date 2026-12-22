@@ -120,6 +120,8 @@
     'Zn(OH)2': 'the white solid turns yellow while hot', 'Fe(OH)3': 'the red-brown solid turns darker',
   };
 
+  const DEC_EQ = { NaNO3: '2NaNO3 → 2NaNO2 + O2', KNO3: '2KNO3 → 2KNO2 + O2', KMnO4: '2KMnO4 → K2MnO4 + MnO2 + O2', 'Fe(OH)3': '2Fe(OH)3 → Fe2O3 + 3H2O' };
+
   const C = {};
   const nameOf = k => (AQ[k] ? AQ[k].n || (AQ[k].m ? AQ[k].m + ' ions' : AQ[k].a + ' ions') : SO[k] ? SO[k].n : k);
 
@@ -150,9 +152,28 @@
     out.recs.push({ eq: o.eq || eqn(re, pr), why: o.why || '', ext: e, rate: o.rate, key: o.key });
     return e;
   }
+  // how many of each atom a formula holds: atoms('Ca(OH)2') = { Ca: 1, O: 2, H: 2 }
+  const atomsOf = {};
+  function atoms(f) {
+    if (atomsOf[f]) return atomsOf[f];
+    const [main, hyd] = f.replace(/^g:/, '').replace(/ chips$/, '').replace(/\^.*$/, '').replace(/\[/g, '(').replace(/\]/g, ')').split('·'), st = [{}], re = /([A-Z][a-z]?)(\d*)|(\()|\)(\d*)/g;
+    const put = (t, k, n) => { t[k] = (t[k] || 0) + n; };
+    for (let m; (m = re.exec(main));) if (m[1]) put(st[st.length - 1], m[1], +m[2] || 1); else if (m[3]) st.push({}); else { const t = st.pop(); for (const k in t) put(st[st.length - 1], k, t[k] * (+m[4] || 1)); }
+    if (hyd) { const n = parseInt(hyd, 10) || 1; put(st[0], 'H', 2 * n); put(st[0], 'O', n); }
+    return (atomsOf[f] = st[0]);
+  }
+  // the water that balances an equation goes in by itself
+  function water(re, pr) {
+    re = Object.assign({}, re); pr = Object.assign({}, pr); delete re.H2O; delete pr.H2O;
+    let O = 0, H = 0; for (const [m, z] of [[re, 1], [pr, -1]]) for (const k in m) { const a = atoms(k); O += z * m[k] * (a.O || 0); H += z * m[k] * (a.H || 0); }
+    if (Math.abs(H - 2 * O) < 1e-6 && Math.abs(O) > 1e-6) (O > 0 ? pr : re).H2O = Math.abs(O);
+    return [re, pr];
+  }
   function eqn(re, pr) {
+    [re, pr] = water(re, pr);
     const f = k => k.replace(/^g:/, '').replace(/ chips$/, '').replace(/^CaSO4·2H2O$/, 'CaSO4');
-    const side = m => Object.keys(m).sort((a, b) => (SO[b] ? 1 : 0) - (SO[a] ? 1 : 0)).map(k => (m[k] !== 1 ? +m[k].toFixed(2) : '') + f(k)).join(' + ');
+    const all = [...Object.values(re), ...Object.values(pr)], q = [1, 2, 3, 4, 6].find(i => all.every(n => Math.abs(n * i - Math.round(n * i)) < 1e-6)) || 1; // whole numbers only
+    const side = m => Object.keys(m).sort((a, b) => (SO[b] ? 1 : 0) - (SO[a] ? 1 : 0)).map(k => { const n = +(m[k] * q).toFixed(2); return (n !== 1 ? n : '') + f(k); }).join(' + ');
     return side(re) + ' → ' + side(pr);
   }
   // acids: hydrogen ions first, then ethanoic acid (a weak acid, so slower)
@@ -300,6 +321,8 @@
     // aluminium in hot alkali: reduces nitrate ions to ammonia; with no nitrate it gives hydrogen
     v => warm(v) && rx(v, { 'NO3^-': 3, Al: 8, 'OH^-': 5 }, { NH3: 3, '[Al(OH)4]^-': 8 }, { k: 0.004, eq: '3NO3^- + 8Al + 5OH^- + 18H2O → 3NH3 + 8[Al(OH)4]^-', why: 'aluminium reduces nitrate ions to ammonia', rate: 'slow', key: 'nitrate' }),
     v => warm(v) && rx(v, { Al: 2, 'OH^-': 2 }, { '[Al(OH)4]^-': 2, 'g:H2': 3 }, { k: 0.003, eq: '2Al + 2OH^- + 6H2O → 2[Al(OH)4]^- + 3H2', why: 'aluminium + hot alkali → hydrogen', rate: 'slow' }),
+    // zinc oxide is amphoteric: it also dissolves in warm alkali
+    v => warm(v) && rx(v, { ZnO: 1, 'OH^-': 2 }, { '[Zn(OH)4]^2-': 1 }, { k: 0.08, why: 'zinc oxide is amphoteric: it reacts with alkalis as well as acids' }),
     v => amt(v, 'MnO2') > EPS && rx(v, { H2O2: 2 }, { 'g:O2': 1, H2O: 2 }, { k: 0.35 * Math.min(1.5, conc(v, 'H2O2')), dH: -196, why: 'manganese(IV) oxide is a catalyst: hydrogen peroxide breaks down into water and oxygen', rate: 'vigorous' }),
     // displacement: a more reactive metal pushes a less reactive one out of its salt solution
     v => {
@@ -310,7 +333,7 @@
           const l = lcm(z, nz), k = (M === 'Al' ? 0.004 : M === 'Mg' ? 0.09 : M === 'Zn' ? 0.05 : 0.025) / (l / nz) * Math.min(3, 0.35 + conc(v, nion) * 6);
           rx(v, { [M]: l / z, [nion]: l / nz }, { [ion]: l / z, [N]: l / nz }, { k, dH: -96.5 * l * (E2 - E1) * 0.9, why: `${SO[M].n} is more reactive than ${SO[N].n}, so it displaces ${SO[N].n} from its salt`, key: 'displace:' + M + ':' + N });
         }
-        if (E1 < 0.77 && amt(v, 'Fe^3+') > EPS) rx(v, { [M]: 2 / z, 'Fe^3+': 2 }, { [ion]: 2 / z, 'Fe^2+': 2 }, { k: 0.03, why: `${SO[M].n} reduces iron(III) ions to iron(II) ions` });
+        if (E1 < 0.77 && amt(v, 'Fe^3+') > EPS) rx(v, { [M]: 2 / z, 'Fe^3+': 2 }, M === 'Fe' ? { 'Fe^2+': 3 } : { [ion]: 2 / z, 'Fe^2+': 2 }, { k: 0.03, why: `${SO[M].n} reduces iron(III) ions to iron(II) ions` });
       }
     },
     // soluble solids dissolve until the solution is saturated
@@ -455,10 +478,10 @@
         if (s.dec && !(k === 'MgCO3' && v.T < 400)) {
           add(v, k, -n);
           const solid = s.dec.filter(x => SO[x]), gas = s.dec.find(x => !SO[x]);
-          solid.forEach(x => add(v, x, n * (k === 'KMnO4' ? 0.5 : 1)));
+          solid.forEach(x => add(v, x, n * (k === 'KMnO4' || k === 'Fe(OH)3' ? 0.5 : 1)));
           if (gas) v.gas[gas] = (v.gas[gas] || 0) + n * (gas === 'O2' ? 0.5 : 1);
           if (/OH/.test(k)) v.gas.H2O = (v.gas.H2O || 0) + n;
-          ev.push('dec:' + k); recs.push({ eq: `${k} → ${s.dec.join(' + ')}${/OH/.test(k) ? ' + H2O' : ''}`, why: 'thermal decomposition' });
+          ev.push('dec:' + k); recs.push({ eq: DEC_EQ[k] || `${k} → ${s.dec.join(' + ')}${/OH/.test(k) ? ' + H2O' : ''}`, why: 'thermal decomposition' });
         }
       }
       if (amt(v, 'Cu') > EPS && v.T > 300 && !v.cuOx) { v.cuOx = true; ev.push('cuox'); }
@@ -526,7 +549,7 @@
     const formed = [], gone = [], less = [], grew = [], shrank = [], solGone = [], solLess = [];
     for (const k of new Set([...Object.keys(a.s), ...Object.keys(b.s)])) {
       const x = a.s[k] || 0, y = b.s[k] || 0, S = SO[k];
-      if (rust && /^Fe\(OH\)/.test(k)) continue;
+      if (rust && (k === 'Fe(OH)3' ? !recs.some(r => /^Fe\^3\+/.test(r.eq)) : k === 'Fe(OH)2' && x >= 1e-4)) continue;
       if (S.ppt) { if (x < 1e-4 && y >= 1e-4) formed.push(k); else if (x >= 1e-4 && y < 1e-4) gone.push(k); else if (y < x * 0.6) less.push(k); }
       else if (S.metal) { if (y > x + 1e-4) grew.push(k); else if (y < x - 1e-4) shrank.push(k); }
       else if (!recs.some(r => r.key === 'hydrate:' + k)) { if (x >= 1e-4 && y < 1e-4) solGone.push(k); else if (y < x * 0.85) solLess.push(k); }
@@ -535,9 +558,10 @@
     const rate = recs.some(r => r.rate === 'vigorous') ? 'vigorous effervescence (fizzing)' : recs.some(r => r.rate === 'fast') ? 'effervescence (fizzing)' : 'slow effervescence (a few bubbles)';
     if (gasNew.length) see.push(rate);
     if (formed.length) see.push(joinAnd(uniq(formed.map(k => (SO[k].w || 'white') + ' precipitate'))));
+    const isDry = o.solid || a.vol <= 0.01, theSolid = ks => (isDry ? `the ${joinAnd(uniq(ks.map(k => SO[k].w || 'white')))} solid` : 'the precipitate');
     const solW = b.w && b.w !== 'colourless' ? `a ${b.w} solution` : 'a colourless solution';
-    if (gone.length && !formed.length) see.push(`the precipitate dissolves${o.excess ? ' in excess' : ''}, giving ${solW}`);
-    else if (less.length && !formed.length) see.push('some of the precipitate dissolves');
+    if (gone.length && !formed.length) see.push(`${theSolid(gone)} dissolves${o.excess && !isDry ? ' in excess' : ''}, giving ${solW}`);
+    else if (less.length && !formed.length) see.push(isDry ? `${theSolid(less)} gets smaller` : 'some of the precipitate dissolves');
     if (rust) { const n = (b.s['Fe(OH)3'] || 0), f = n / ((b.s['Fe(OH)2'] || 0) + n); if (f > 0.1) see.push('the green precipitate turns brown near the surface on standing'); }
     const cloudy = [...Object.keys(a.s), ...Object.keys(b.s)].some(k => SO[k].ppt);
     if (grew.length) see.push(joinAnd(grew.map(k => `${SO[k].dep || 'grey'} solid`)) + ` forms on the ${shrank.length ? joinAnd(shrank.map(k => SO[k].n)) : 'metal'}`);
@@ -550,6 +574,7 @@
     else if (dyeCh.length) dyeCh.forEach(d => see.push(a.dyes[d] ? `the ${C.DYE[d]} turns from ${a.dyes[d]} to ${b.dyes[d]}` : `the ${C.DYE[d]} is ${b.dyes[d]}`));
     else if (a.vol > 0.01 && b.vol > 0.01 && a.w && b.w && a.w !== b.w && (!cloudy || !Object.keys(b.s).some(k => SO[k].ppt)) && !(gone.length && !formed.length) && !solGone.length) see.push(`the solution turns from ${a.w} to ${b.w}`);
     else if (o.addedW && o.addedW !== 'colourless' && b.w === 'colourless' && recs.some(r => r.eq && r.key !== 'quiet') && !formed.length) see.push(`the ${o.addedW} colour disappears as it is added: ${o.addedW} to colourless`);
+    else if (o.addedW === 'purple' && b.w !== 'purple' && recs.some(r => r.key === 'mno4')) see.push('the purple colour disappears as it is added');
     else if (o.stays && cloudy && !formed.length && !gone.length && !less.length) see.push('the precipitate does not dissolve: it is insoluble in excess');
     else if (a.vol <= 0.01 && b.vol > 0.01 && b.w && b.w !== 'colourless' && !solGone.length && !formed.length && !Object.keys(b.dyes).length && o.mixed) see.push(`${solW} forms`);
     const dT = b.T - a.T;
