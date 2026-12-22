@@ -922,4 +922,3 @@ body.history-gallery {
 /* the drawn exhibit where the photograph cannot load */
 #history-home .hm-two .gallery-archive-frame:has(> svg) { position: relative; aspect-ratio: 3 / 2; }
 #history-home .hm-two .gallery-archive-frame > svg { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); max-height: none; }
-@media (min-width: 1700px) { #history-home .hm-two .gallery-archive-frame:has(> svg) { aspect-ratio: 2 / 1; } }

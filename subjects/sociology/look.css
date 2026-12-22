@@ -274,3 +274,6 @@ a.rec-card:nth-child(-n + 4) { background: var(--hue); color: #fff; } a.rec-card
 /* on a phone a tool's own page starts with the tool: a shorter picture above it */
 @media (max-width: 620px) { .band-tool .band-art { height: 132px; } .band-tool .band-in { padding: 10px 16px 18px; gap: 6px; } }
 @media (min-width: 1181px) and (max-width: 1340px) { .start .btn { padding: 0 13px; font-size: 14.5px; } .start-cta { gap: 7px; } .orb-ctl { width: 41%; } }
+/* the small heading in a live model's sheet, in sentence case and large enough to read */
+.np > div[style*="500 12px"] { font-size: 14px !important; letter-spacing: 0 !important; text-transform: none !important; }
+.sres b, .search [role="listbox"] b, .search b { font-size: 13px !important; }

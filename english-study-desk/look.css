@@ -646,3 +646,7 @@ body[data-edition="literature"] #page #quiz .choice[data-result="wrong"] input {
 body[data-edition="literature"] #page #quiz .feedback:not(:empty) { max-width: none; margin: .3rem 0 0; padding: .9rem 1.1rem; border: 0; border-radius: .9rem; background: var(--gallery-inset); }
 body[data-edition="literature"] #page .fcs-tag { font: 600 .95rem/1.3 var(--lk-type); letter-spacing: 0; text-transform: none; } body[data-edition="literature"] #page .fcx-stage button small { font-size: 13px; }
 body[data-edition="literature"] #page .fcx select { height: auto; min-height: 44px; padding-block: .45rem; line-height: 1.4; }
+.history-gallery[data-edition="literature"] #page > h2 { font-weight: 500; }
+#page .lf-bar i { font-size: 13px; }
+/* the quotation to practise: a tint and its mark, no bar down the side */
+body[data-edition="literature"] #page blockquote#quote-line#quote-line { border: 0; border-radius: .9rem; background: var(--gallery-inset); }
