@@ -1,0 +1,70 @@
+/* The science pages use real TeX glyphs, generous leading, and calm reading surfaces. */
+:root { --math-ink:#e6f6f2; --math-surface:#09263070; --math-border:#8ce9dc30; }
+:root[data-theme=light] { --math-ink:#214248; --math-surface:#e6f1e775; --math-border:#438c803b; }
+body { font-kerning:normal; text-rendering:optimizeLegibility; }
+.scene-intro h1,.solar-intro h1,.cosmic-intro h1,.motion-intro h1,.analysis-heading h1 { font-weight:500; }
+.scene-intro h1 em,.analysis-heading h1 em { color:var(--gold); }
+.scene-intro>p,.solar-intro>p,.cosmic-lead,.motion-intro>p { color:var(--muted); line-height:1.75; }
+.eyebrow,.feature-category,.solar-guide-number,.cosmic-kicker { letter-spacing:1.3px; }
+.math-card {
+  position:relative; min-width:0; max-width:100%; padding:18px 22px; margin:20px 0;
+  border:1px solid var(--math-border); border-left:3px solid var(--cyan); border-radius:13px;
+  background:linear-gradient(120deg,var(--math-surface),color-mix(in srgb,var(--panel) 55%,transparent));
+  color:var(--math-ink); box-shadow:inset 0 1px #ffffff05;
+  font-size:20px; font-weight:400; letter-spacing:0; line-height:1.7;
+}
+.math-row { max-width:100%; overflow-x:auto; overflow-y:hidden; padding:7px 2px; scrollbar-width:thin; scrollbar-color:color-mix(in srgb,var(--cyan) 30%,transparent) transparent; }
+.math-row+.math-row { margin-top:5px; }
+.math-row:focus-visible { outline:2px solid var(--cyan); outline-offset:0; border-radius:5px; }
+.math-row .katex-display { margin:.22em 0; text-align:left; }
+.math-row .katex-display>.katex { text-align:left; padding:1px 0; }
+.math-row .katex { font-size:1.08em; color:inherit; line-height:1.35; }
+.math-row .katex .base { margin:1px 0; }
+.math-inline .katex { font-size:1.06em; }
+.equation-substitution.math-card { font-size:17px!important; border-left-color:var(--gold); margin:16px 0; color:var(--gold)!important; background:color-mix(in srgb,var(--gold) 5%,var(--inset)); }
+.calculation-card { padding:30px 32px; border-radius:20px; background:linear-gradient(135deg,var(--desk),var(--panel)); }
+.calculation-heading { align-items:center; gap:14px; margin-bottom:22px; }
+.calculation-heading>span { width:38px; height:38px; border-radius:11px; color:var(--gold); background:color-mix(in srgb,var(--gold) 9%,transparent); }
+.calculation-card h2,.graph-card h2 { font-weight:500; letter-spacing:-.5px; line-height:1.35; }
+.calculation-card p { font-size:16px; line-height:1.85; max-width:76ch; }
+.analysis-heading p { font-size:17px; line-height:1.7; max-width:76ch; }
+.analysis-heading h1 { margin-bottom:16px; }
+.audit-table th,.audit-table td { padding:14px 9px; line-height:1.65; }
+.audit-table tr:nth-child(even) { background:color-mix(in srgb,var(--cyan) 3%,transparent); }
+.audit-table td { font-variant-numeric:tabular-nums; color:var(--text); }
+.concept-help,.graph-explain { font-weight:500; }
+.feature-equation.math-card,.notebook-substitution.math-card,.solar-formula.math-card,.cosmic-formula.math-card,.motion-formula.math-card,.instrument-formula.math-card { font-size:18px; padding:15px 17px; margin:21px 0; }
+.feature-scroll h3,.solar-desk h3,.cosmic-desk h3 { font-weight:500; line-height:1.4; letter-spacing:-.3px; }
+.feature-scroll p,.solar-desk p,.cosmic-desk p,.motion-desk p { line-height:1.85; }
+.notebook-step { padding:25px 0; }
+.notebook-step h3 { font-size:25px; line-height:1.35; }
+.notebook-substitution.math-card { font-size:17px; }
+.notebook-boundary { border-radius:12px; padding:20px; }
+#feature-panel.reading-wide .notebook-substitution.math-card { font-size:20px; }
+.solar-ui.reading-wide .solar-formula.math-card { font-size:20px; }
+.instrument-formula.math-card { font-size:16px; }
+.decay-equation.math-card { font-size:21px; }
+.decay-equation.math-card span { padding:0; color:inherit; }
+.parameter-panel { background:linear-gradient(155deg,var(--desk),var(--panel)); }
+.parameter { font-weight:500; }
+.parameter input { font-variant-numeric:tabular-nums; }
+.graph-card { background:linear-gradient(145deg,var(--desk),var(--panel)); border-radius:20px; }
+.graph-card>p { font-size:16px; line-height:1.8; }
+.graph-readout { color:var(--cyan); line-height:1.8; }
+.graph-canvas svg text { letter-spacing:0; }
+:root[data-theme=light] .math-card { background:linear-gradient(120deg,var(--math-surface),#fffef5b3); color:var(--math-ink); }
+:root[data-theme=light] .equation-substitution.math-card { color:var(--gold)!important; background:color-mix(in srgb,var(--gold) 5%,var(--panel)); }
+:root[data-theme=light] :is(.calculation-card,.graph-card,.parameter-panel) { background:linear-gradient(145deg,#fffef9,var(--desk)); }
+@media(max-width:760px) {
+ .calculation-card,.graph-card { padding:24px 20px; border-radius:16px; }
+ .calculation-heading { gap:11px; }
+ .calculation-card h2,.graph-card h2 { font-size:28px; }
+ .math-card { padding:16px; font-size:19px; }
+ .feature-equation.math-card,.notebook-substitution.math-card,.solar-formula.math-card,.cosmic-formula.math-card,.motion-formula.math-card { font-size:17px; padding:14px; }
+ .math-row { padding:10px 0; }
+ .audit-table th,.audit-table td { padding:12px 5px; font-size:13px; }
+ .calculation-card p,.graph-card>p,.analysis-heading p { font-size:16px; }
+ .notebook-step { grid-template-columns:22px minmax(0,1fr); }
+ .notebook-step h3 { font-size:23px; }
+ .concept-help { margin-left:0; }
+}

@@ -1,0 +1,97 @@
+/* Body guide */
+#app .solar-ui[data-view=body] {
+ --ink:color-mix(in srgb,var(--world) 55%,#fff);
+ --tint:color-mix(in srgb,var(--world) 12%,transparent);
+}
+:root[data-theme=light] #app .solar-ui[data-view=body]{--ink:color-mix(in srgb,var(--world) 38%,#041222)}
+#app[data-scene=solar] .solar-ui[data-view=body] .solar-desk{
+ --pad:clamp(18px,1.7vw,30px);
+ padding:0 var(--pad) 30px;scrollbar-gutter:stable;scrollbar-width:thin;
+ background:linear-gradient(to bottom,var(--tint),transparent 165px),var(--solar-surface);
+}
+@media(min-width:761px){
+ #app[data-scene=solar] .solar-ui[data-view=body] .solar-desk{width:clamp(365px,31vw,510px);right:1.8vw;top:22px;bottom:96px}
+ #app[data-scene=solar] .solar-ui.reading-wide[data-view=body] .solar-desk{width:min(50vw,690px)}
+ #app .solar-ui.reading-wide[data-view=body] .solar-intro{display:none}
+ #app .solar-ui[data-view=body] .solar-status{left:280px;max-width:calc(63vw - 295px);font:400 14px/1.4 var(--sans);bottom:102px;text-align:center}
+}
+#app .solar-ui[data-view=body] .solar-desk-heading{display:none}
+#app .solar-ui[data-view=body] .solar-reading{position:absolute;right:var(--pad);top:15px;z-index:1;font:500 14px var(--sans);color:var(--text);background:var(--solar-surface);padding:6px 11px;border-radius:30px;border:1px solid var(--line)}
+#app .solar-ui[data-view=body] .guide-head{position:relative;isolation:isolate;min-height:113px;display:flex;align-items:center;padding:21px var(--pad) 13px;margin:0 calc(-1 * var(--pad));overflow:hidden;border-bottom:1px solid var(--line)}
+#app .guide-head img{position:absolute;width:164px;right:-15px;bottom:-70px;z-index:-1;filter:drop-shadow(0 0 20px var(--tint))}
+#app .guide-head span{font:650 .78rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+#app .guide-head h2{font:550 clamp(2.1rem,2.8vw,3.35rem)/1.12 var(--sans);letter-spacing:-.055em;margin:6px 0 0}
+#app .solar-ui[data-view=body] .solar-facts {gap:14px 16px;margin:18px 0 20px;grid-template-columns:1fr 1fr}
+#app .solar-ui .solar-facts span{font:450 .875rem/1.25 var(--sans);margin:0 0 3px;color:var(--muted)}
+#app .solar-ui .solar-facts strong{display:block;font:550 1.25rem/1.25 var(--sans);letter-spacing:-.036em;color:var(--text);font-variant-numeric:tabular-nums}
+#app .solar-ui .solar-facts small{font:450 .875rem var(--sans);margin-left:5px;color:var(--ink)}
+#app .solar-ui .solar-tabs{gap:4px;margin:0 0 18px;justify-content:space-between;position:sticky;top:0;z-index:3;background:var(--solar-surface);backdrop-filter:blur(16px);padding-top:6px}
+#app .solar-ui .solar-desk .solar-tabs button{font:550 .94rem var(--sans);padding:6px 0 11px}
+#app .solar-ui .solar-desk .solar-tabs button[aria-selected=true]{border-color:var(--ink);color:var(--ink)}
+#app .solar-ui .region-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#app .region-picks button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:1px solid var(--line);border-radius:13px;min-height:76px;padding:9px 4px;color:var(--muted);font:500 .875rem/1.18 var(--sans);transition:background .2s,border-color .2s}
+#app .region-picks svg{width:23px;height:23px;color:var(--ink)}
+#app .region-picks button:is([aria-pressed=true],:hover){border-color:color-mix(in srgb,var(--ink) 68%,transparent);background:var(--tint);color:var(--text)}
+#app .solar-ui .solar-desk #solar-body-content h3{font:550 1.36rem/1.24 var(--sans);letter-spacing:-.036em;margin:18px 0 8px;text-wrap:balance}
+#app .solar-ui .solar-desk #solar-body-content p{font:400 1.02rem/1.58 var(--sans);letter-spacing:-.009em;text-wrap:pretty;margin:0 0 16px;color:var(--muted)}
+#app .discovery .open-cut{display:flex;align-items:center;gap:12px;width:100%;font:550 1rem var(--sans);padding:12px 15px;color:var(--text);background:var(--tint);border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+#app .discovery .open-cut i{display:block;flex:none;width:30px;height:30px;border-radius:50%;box-shadow:inset -2px -4px 8px #0005}
+#app .discovery details{border-bottom:1px solid var(--line)}
+#app .discovery summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 1rem/1.42 var(--sans);padding:14px 0;color:var(--text);cursor:pointer}
+#app .discovery summary::after{content:'+';color:var(--ink);font-size:1.35rem}
+#app .discovery details[open] summary::after{content:'−'}
+#app .discovery :is(summary,.open-cut):hover{color:var(--ink)}
+#app .solar-ui .solar-desk .solar-source{font:500 .9rem/1.5 var(--sans);color:var(--ink);display:inline-block;margin:12px 0}
+#app .solar-ui .solar-layer-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:14px 0}
+#app .solar-ui .solar-layer-list button{padding:11px 10px;display:flex;align-items:center;gap:9px;border-radius:11px;color:var(--text);border:1px solid var(--line)}
+#app .solar-ui .solar-layer-list button i{width:12px;height:12px;border-radius:50%;flex:none}
+#app .solar-ui .solar-layer-list strong{font:500 .92rem/1.25 var(--sans);text-align:left}
+#app .solar-ui .solar-layer-list button[aria-pressed=true]{background:var(--tint);border-color:var(--ink)}
+@media(max-width:760px){
+ #app .solar-ui[data-view=body] .solar-reading{display:none}
+ #app[data-scene=solar]:not(.portraits) .solar-ui[data-view=body] .solar-desk{width:auto;right:auto;max-height:none;padding-bottom:120px}
+ #app .solar-ui[data-view=body] .solar-tabs{position:relative}
+ #app .guide-head img{bottom:-47px}
+}
+@media(max-width:1100px) and (min-width:761px){
+ #app[data-scene=solar] .solar-ui[data-view=body] .solar-desk{width:330px;--pad:16px}
+}
+@media(max-width:380px){
+ #app .solar-ui .solar-desk .solar-tabs button{font-size:.85rem}
+ #app .solar-ui .region-picks{grid-template-columns:1fr}
+ #app .region-picks button{min-height:40px;flex-direction:row}
+}
+
+#app[data-scene=solar] .solar-ui[data-view=body] .solar-status{left:334px;bottom:102px;max-width:calc(65vw - 360px);font:400 .88rem/1.5 var(--sans)}
+#app[data-scene=solar] .solar-ui[data-view=body] .experiment-box label{font:500 .94rem/1.45 var(--sans)}
+#app[data-scene=solar] .solar-ui[data-view=body] .experiment-box{padding:14px 16px}
+#app[data-scene=solar] .solar-ui[data-view=body] .experiment-box label:first-child{margin-top:0}
+#app[data-scene=solar] .solar-ui[data-view=body] .experiment-box input[type=checkbox]{width:17px;height:17px;accent-color:var(--ink)}
+#app .solar-ui .solar-layer-list button{scroll-margin-top:70px}
+@media(max-width:1160px){#app[data-scene=solar] .solar-ui[data-view=body] .solar-status{display:none}}
+
+.layer-pin{display:none}
+#app .solar-ui[data-view=body][data-depth=inside] .layer-pin:not([hidden]){
+ display:block;position:absolute;pointer-events:none;background:#0b1423ed;color:#fff;font:550 .94rem/1.24 var(--sans);
+ padding:9px 13px;border-radius:10px;border:1px solid #ffffff40;max-width:166px;transform:translate(calc(-100% - 48px),-50%);
+ box-shadow:0 3px 15px #0003
+}
+.layer-pin::after,.layer-pin::before{content:'';position:absolute;left:100%;top:50%;width:48px;height:1px;background:#fff;box-shadow:0 1px 4px #0005}
+.layer-pin::after{width:11px;height:11px;transform:translate(42px,-50%);background:var(--swatch);border-radius:100%;border:2px solid white;box-shadow:0 1px 6px #000a}
+#app .solar-ui[data-view=body][data-depth=inside] .layer-pin.pin-right:not([hidden]){transform:translate(48px,-50%)}
+.layer-pin.pin-right::before,.layer-pin.pin-right::after{left:auto;right:100%}
+.layer-pin.pin-right::after{transform:translate(-42px,-50%)}
+@media(max-width:760px){
+ #app .solar-ui[data-view=body] #solar-detail{display:flex;flex-direction:column}
+ #app .solar-ui[data-view=body] .guide-head{order:3;border-top:1px solid var(--line);margin-top:18px}
+ #app .solar-ui[data-view=body] .solar-facts{order:4}
+ #app .solar-ui[data-view=body] .solar-tabs{padding-top:10px;margin-bottom:12px}
+ #app .solar-ui[data-view=body] .solar-tabs button{font-size:.88rem}
+ #app .solar-ui .solar-desk #solar-body-content h3{margin-top:12px}
+ #app .solar-ui[data-depth=inside] #solar-body-content>p:first-of-type{display:none}
+ #app .solar-ui[data-view=body][data-depth=inside] .layer-pin:not([hidden]){max-width:112px;font-size:14px}
+}
+@media(max-width:380px){
+ #app .solar-ui .region-picks{display:flex;flex-wrap:wrap}
+ #app .region-picks button{flex:1;flex-direction:column;min-width:72px;overflow-wrap:anywhere}
+}

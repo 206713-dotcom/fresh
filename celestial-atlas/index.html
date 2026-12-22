@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-fresh-compact>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e17">
+  <meta name="description" content="Explore the Solar System and beyond in 3D, and learn the space physics for IGCSE and A Level.">
+  <title>Celestial Atlas | Fresh</title>
+  <link rel="canonical" href="https://gisfresh.me/celestial-atlas/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='12' fill='%23f4cc96'/%3E%3Cellipse cx='22' cy='22' rx='22' ry='5' transform='rotate(-33 22 22)' fill='none' stroke='%23f4cc96' stroke-width='2'/%3E%3C/svg%3E">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="./shell.css">
+  <link rel="stylesheet" href="./astronomy.css">
+  <link rel="stylesheet" href="./cosmic.css">
+  <link rel="stylesheet" href="./motion.css">
+  <link rel="stylesheet" href="./experiment-tools.css">
+  <link rel="stylesheet" href="./math-design.css">
+  <link rel="stylesheet" href="./planetarium.css">
+  <link rel="stylesheet" href="./observatory.css">
+  <link rel="stylesheet" href="./orrery.css">
+  <link rel="stylesheet" href="./field-guide.css">
+  <link rel="stylesheet" href="./surface-lens.css">
+  <link rel="stylesheet" href="./flight.css">
+  <link rel="stylesheet" href="./atlas-reading.css">
+  <link rel="stylesheet" href="./lunar-flight.css">
+  <link rel="stylesheet" href="./lander.css">
+  <link rel="stylesheet" href="./lunar-walk.css">
+  <link rel="stylesheet" href="./learn.css">
+  <link rel="stylesheet" href="../gis-points.css?v=8">
+  <link rel="stylesheet" href="./fresh.css">
+  <script src="../gis-points.js?v=23"></script>
+  <script src="../fresh-class.js?v=2" data-subject="any" defer></script>
+  <script>/* Page-view counts (GoatCounter: no cookies, no personal data), live site only */(function(){if(!/^(www\.)?gisfresh\.me$/.test(location.hostname)||document.querySelector('script[data-goatcounter]'))return;var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gisfresh.goatcounter.com/count');document.head.appendChild(s);})();</script>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body class="space-site">
+  <div id="app" data-scene="solar">
+    <header class="topbar">
+      <a class="brand" href="#solar" aria-label="Celestial Atlas home">
+        <svg viewBox="0 0 44 44" aria-hidden="true" fill="none">
+          <circle cx="22" cy="22" r="12.5" fill="currentColor"/>
+          <ellipse cx="22" cy="22" rx="22" ry="5.6" transform="rotate(-33 22 22)" stroke="var(--bg)" stroke-width="4"/>
+          <ellipse cx="22" cy="22" rx="22" ry="5.6" transform="rotate(-33 22 22)" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="34" cy="6" r="2.2" fill="currentColor"/>
+        </svg>
+        <span>Celestial <b>Atlas</b></span>
+      </a>
+      <nav class="chapters" aria-label="Space simulations">
+        <a href="#solar" data-scene="solar" aria-current="page">Solar System</a>
+        <a href="#universe" data-scene="universe">Beyond<span class="wide"> the Sun</span></a>
+        <a href="#future" data-scene="future"><span class="wide">Far </span>Future</a>
+        <a href="#motion" data-scene="motion"><span class="wide">Animation </span>Lab</a>
+        <a href="#learn" data-scene="learn">Learn</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Atlas tools">
+        <a class="fresh-home" href="../" title="Back to the Fresh homepage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg><span>Back to Fresh</span></a>
+        <button id="atlas-find" type="button" title="Search the atlas (Ctrl + K)" aria-label="Search the atlas"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg></button>
+        <button id="focus-view" type="button" aria-pressed="false" aria-label="Focus on the 3D view" title="Focus on the 3D view"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+        <button type="button" data-theme-choice="light" aria-label="Light mode" title="Light mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4m11.2-11.2L19 5"/></svg></button>
+        <button type="button" data-theme-choice="dark" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24"><path d="M20 14a9 9 0 0 1-10-11 9 9 0 1 0 10 11Z"/></svg></button>
+      </div>
+    </header>
+    <main id="exploration-page">
+      <div id="load-bar" aria-hidden="true"></div>
+      <div id="viewport" role="img" aria-label="Interactive 3D view. Drag to orbit and scroll to zoom."></div>
+      <div class="scene-vignette" aria-hidden="true"></div>
+      <div class="viewport-toolbar">
+        <button id="reset-view" type="button" aria-label="Reset camera" title="Reset camera">↺</button>
+
+      </div>
+      <p id="webgl-status" role="status" hidden>This simulation needs WebGL 2. Try a browser with hardware acceleration enabled.</p>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
