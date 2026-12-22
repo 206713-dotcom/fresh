@@ -319,6 +319,13 @@
     const v0 = wasPpt(to.v), few = vol < 1, was = to.v.vol, nm = d.n.toLowerCase().replace(/\(ii\)/g, '(II)').replace(/\(iii\)/g, '(III)').replace(/\(vii\)/g, '(VII)').replace('0.100 mol/dm³', '');
     return pour(h, mouth(to), flowEnd(to), { col: d.col, a: 0.85 }, few ? 'drops' : 'stream', () => { const t = C.empty(); C.addStock(t, stockOf(d), vol); t.x = !!d.mystery; t.from = [d.n]; runIn(to, t, `Added ${few ? 'a few drops of ' : /cm³/.test(d.n) ? '' : ''}${nm.trim()} to ${to.n}`, { addedW: d.w, stays: v0 && /naoh|koh|nh3/.test(d.id), excess: v0, quiet: was < 0.05 ? `${d.w === 'colourless' ? 'a colourless' : (/^[aeiou]/.test(d.w) ? 'an ' : 'a ') + d.w} liquid` : null }); });
   }
+  // "3 zinc granules", "8 cubes of chopped liver", "1 piece of magnesium ribbon"
+  function pieces(d, n) {
+    const nm = d.n.toLowerCase(), u = d.unit, s = n > 1 ? 's' : '';
+    if (u === 'granule') return `${n} ${nm.replace(/ granules$/, '')} granule${s}`;
+    if (u === 'cube') return `${n} cube${s} of ${nm}`;
+    const m = u.match(/^(piece|spatula) of (.*)$/); return m ? `${n} ${m[1]}${s} of ${m[2] === 'copper' ? 'copper' : nm}` : `${n} ${u}${s}`;
+  }
   function addJar(h, to, mmol, words) {
     const d = h.d; return pour(h, mouth(to), flowEnd(to), { col: d.col, a: 1 }, 'grains', () => change(to, `Added ${words} to ${to.n}`, { solid: true, quiet: to.v.vol > 0.05 ? null : `${C.SO[d.k].w ? 'a ' + C.SO[d.k].w + ' solid' : 'the ' + C.SO[d.k].n}` }, () => { C.put(to.v, { [d.k]: mmol }); to.added = [...new Set((to.added || []).concat(d.n))]; return []; }));
   }
@@ -407,7 +414,7 @@
     if (hk === 'sol' && tv) { if (t.id === 'cyl') [10, 25, 50].forEach(n => { if (n <= t.ves.cap - t.v.vol + 0.01) o.push(op(`Measure ${n} cm³`, () => addSol(h, t, n))); }); else amounts(t.ves.cap).forEach(([s, n]) => { if (n <= room(t) + 0.01) o.push(op(s, () => addSol(h, t, n), n < 1 ? '' : /cm³/.test(s) ? '' : `${n} cm³`)); }); if (!o.length) o.push({ t: `${t.n} is full`, fn: closeMenu }); }
     if (hk === 'jar' && tv) {
       const d = h.d, s = C.SO[d.k];
-      if (d.piece) [1, 3, 8].forEach(n => o.push(op(`${n} ${d.unit}${n > 1 ? (/^spatula/.test(d.unit) ? '' : 's') : ''}`.replace('spatula of', n > 1 ? 'spatulas of' : 'spatula of').replace('piece of ribbons', 'pieces of ribbon').replace('piece of foils', 'pieces of foil').replace('piece of coppers', 'pieces of copper'), () => addJar(h, t, d.piece * n, `${n} × ${d.unit}`))));
+      if (d.piece) [1, 3, 8].forEach(n => o.push(op(`${n} ${d.unit}${n > 1 ? (/^spatula/.test(d.unit) ? '' : 's') : ''}`.replace('spatula of', n > 1 ? 'spatulas of' : 'spatula of').replace('piece of ribbons', 'pieces of ribbon').replace('piece of foils', 'pieces of foil').replace('piece of coppers', 'pieces of copper'), () => addJar(h, t, d.piece * n, pieces(d, n)))));
       else [['A little on a spatula', 0.12], ['One spatula-full', 0.5], ['Three heaped spatulas', 3]].forEach(([w, g]) => o.push(op(w, () => addJar(h, t, g * 1000 / s.M, `${w.toLowerCase().replace(' on a spatula', '')} of ${s.n.replace(' (calcium carbonate)', '')}`.replace('a little of', 'a little')), `about ${g} g`)));
     }
     if (hk === 'jar' && tk === 'bunsen' && C.SO[h.d.k].metal && lit(t)) o.push(op('Hold a piece in the flame', () => burn(h, t)));
@@ -570,7 +577,7 @@
     return a.concat(b).join('; ');
   }
   function note(a, see, why, prev) {
-    a = a.replace(/\b(solution|food) x\b/i, '$1 X');
+    a = a.replace(/\b(solution|food) x\b/i, '$1 X').replace(/\((ii|iii|iv|vii)\)/g, m => m.toUpperCase()).replace(/\bbenedict's/g, "Benedict's").replace(/\bdcpip\b/g, 'DCPIP').replace(/\bph (\d)/g, 'pH $1');
     if (L.quiet && L.quiet()) why = (why || []).filter(w => w.eq);      // a guide is about to ask about it
     let n = prev; if (n) { n.see = joined(n.see, see); n.why = n.why.concat(why || []); } else { n = { a, see, why: why || [] }; notes.unshift(n); if (notes.length > 80) notes.pop(); }
     show(a, see, why); drawNotes(); L.changed(); return n;
