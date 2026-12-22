@@ -80,18 +80,18 @@ function moles() {
 /* ---------------- physics equations: every one is A = B × C ---------------- */
 const EQ = [
   {id: 'speed', name: 'Speed', sub: 'P1.2', v: [['s', 'distance', 'm'], ['v', 'speed', 'm/s'], ['t', 'time', 's']]},
-  {id: 'accel', name: 'Acceleration', sub: 'P1.2', v: [['Δv', 'change in velocity', 'm/s'], ['a', 'acceleration', 'm/s²'], ['Δt', 'time taken', 's']]},
+  {id: 'accel', name: 'Acceleration', sub: 'P1.2', sup: true, v: [['Δv', 'change in velocity', 'm/s'], ['a', 'acceleration', 'm/s²'], ['Δt', 'time taken', 's']]},
   {id: 'weight', name: 'Weight', sub: 'P1.3', v: [['W', 'weight', 'N'], ['m', 'mass', 'kg'], ['g', 'gravitational field strength', 'N/kg']], preset: {g: '9.8'}},
   {id: 'density', name: 'Density', sub: 'P1.4', v: [['m', 'mass', 'g'], ['ρ', 'density', 'g/cm³'], ['V', 'volume', 'cm³']]},
   {id: 'fma', name: 'Force (F = ma)', sub: 'P1.5', sup: true, v: [['F', 'resultant force', 'N'], ['m', 'mass', 'kg'], ['a', 'acceleration', 'm/s²']]},
-  {id: 'moment', name: 'Moment', sub: 'P1.5', sup: true, v: [['M', 'moment', 'N m'], ['F', 'force', 'N'], ['d', 'perpendicular distance', 'm']]},
+  {id: 'moment', name: 'Moment', sub: 'P1.5', v: [['M', 'moment', 'N m'], ['F', 'force', 'N'], ['d', 'perpendicular distance', 'm']]},
   {id: 'spring', name: 'Spring constant', sub: 'P1.5', sup: true, v: [['F', 'force', 'N'], ['k', 'spring constant', 'N/m'], ['x', 'extension', 'm']]},
-  {id: 'work', name: 'Work done', sub: 'P1.6', sup: true, v: [['W', 'work done', 'J'], ['F', 'force', 'N'], ['d', 'distance moved', 'm']]},
-  {id: 'power', name: 'Power', sub: 'P1.6', sup: true, v: [['E', 'energy transferred', 'J'], ['P', 'power', 'W'], ['t', 'time', 's']]},
-  {id: 'pressure', name: 'Pressure', sub: 'P1.7', sup: true, v: [['F', 'force', 'N'], ['p', 'pressure', 'Pa'], ['A', 'area', 'm²']]},
+  {id: 'work', name: 'Work done', sub: 'P1.6', v: [['W', 'work done', 'J'], ['F', 'force', 'N'], ['d', 'distance moved', 'm']]},
+  {id: 'power', name: 'Power', sub: 'P1.6', v: [['E', 'energy transferred', 'J'], ['P', 'power', 'W'], ['t', 'time', 's']]},
+  {id: 'pressure', name: 'Pressure', sub: 'P1.7', v: [['F', 'force', 'N'], ['p', 'pressure', 'Pa'], ['A', 'area', 'm²']]},
   {id: 'wave', name: 'Wave speed', sub: 'P3.1', v: [['v', 'wave speed', 'm/s'], ['f', 'frequency', 'Hz'], ['λ', 'wavelength', 'm']]},
   {id: 'ohm', name: 'Resistance (V = IR)', sub: 'P4.2', v: [['V', 'potential difference', 'V'], ['I', 'current', 'A'], ['R', 'resistance', 'Ω']]},
-  {id: 'elpower', name: 'Electrical power', sub: 'P4.2', sup: true, v: [['P', 'power', 'W'], ['I', 'current', 'A'], ['V', 'potential difference', 'V']]},
+  {id: 'elpower', name: 'Electrical power', sub: 'P4.2', v: [['P', 'power', 'W'], ['I', 'current', 'A'], ['V', 'potential difference', 'V']]},
   {id: 'charge', name: 'Charge', sub: 'P4.2', sup: true, v: [['Q', 'charge', 'C'], ['I', 'current', 'A'], ['t', 'time', 's']]},
 ];
 const eqs = {id: 'speed', unk: 0, vals: {}};
