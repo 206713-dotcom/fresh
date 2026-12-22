@@ -13,13 +13,16 @@
     return String(s || '')
       .replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)/g, (m) => '^' + [...m].map((c) => SUP[c]).join(''))
       .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => SUB[c])
-      .normalize('NFKC').replace(/[−–—]/g, '-').replace(/[×⋅·]/g, '*')
+      .normalize('NFKC').replace(/\u2044/g, '/').replace(/[−–—]/g, '-').replace(/[×⋅·]/g, '*')
       .replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/(\d*\.?\d*)\s*(?:π|\bpi)\s*(?:\/\s*(\d+)\s*)?rad(?:ians?)?\b(?!\s*(?:\/|s\b))/g, (m, a, b) => (180 * (+a || 1)) / (+b || 1) + '°')      // π/2 rad is 90°
+      .replace(/(?<=\d\s*(?:[a-zA-ZµμΩ]+(?:\^?-?\d)?\s+)*(?:[kc]?ms|k?m|cm|mm|s|kg|g|K|A|C|mol))-([1-4])(?![\d.\w])/g, '^-$1')       // typed without a raised minus: 12 m s-1
+      .replace(/(?<=\d\s*(?:[kM]?g\s+)?[kc]?m)s\^\s*(-[1-4])(?![\d.\w])/g, ' s^$1')                                      // 12 ms^-1 is metres per second
       .replace(/\^\s*\{([^{}]*)\}/g, '^($1)')                                                   // 10^{14} is 10^(14)
       .replace(/(?<![\d.])\d{1,3}(?:[ ,]\d{3})+(?!\d|\.\d)/g, (m) => m.replace(/[ ,]/g, ''));   // 14 000 and 14,000 are 14000
   }
   const STOP = new Set(('a an the of to in on at for and or but is are was were be been being it its this that these those with as by from into onto than then so such can could would should will may might must do does did has have had not no yes each every any some all more most less least very just also only same other which who whom whose what when where why how there here their they them he she his her we our you your i me my one two three about over under up down out off again both own too use used using uses gives give given giving makes make made making get gets got becomes become goes go going larger smaller bigger greater lower higher large small big much many way thing things value values answer answers because therefore hence thus since while whereas if unless still even per eg ie etc show shows shown find found equal equals equation part case cases term terms form point points need needs means mean meaning get let say said like times time stays stay keeps keep remains remain whole another same either neither around through across within without upon onto via near far fact'.split(' ')));
-  const stem = (w) => w.replace(/'s$/, '').replace(/(ization|isation)$/, 'ize').replace(/(ies)$/, 'y').replace(/(ingly|edly|ing|ed|ly)$/, '').replace(/(sses)$/, 'ss').replace(/([^s])s$/, '$1').replace(/e$/, '');
+  const stem = (w) => w.replace(/'s$/, '').replace(/(ization|isation)$/, 'ize').replace(/(ies)$/, 'y').replace(/(ingly|edly|ing|ed|ly)$/, '').replace(/(sses)$/, 'ss').replace(/(..[^s])s$/, '$1').replace(/e$/, '');
   const words = (s) => (norm(s).toLowerCase().match(/[a-z][a-z'-]+|[가-힣]+/g) || []);
 
   /* English → Korean glossary so that answers written in Korean can still be matched offline. */
@@ -91,6 +94,10 @@
     rad: [1, DIM(0, 0, 0, 0, 0, 0)], ly: [9.461e15, DIM(1, 0, 0, 0, 0, 0)], AU: [1.496e11, DIM(1, 0, 0, 0, 0, 0)], pc: [3.086e16, DIM(1, 0, 0, 0, 0, 0)], atm: [101325, DIM(-1, 1, -2, 0, 0, 0)], bar: [1e5, DIM(-1, 1, -2, 0, 0, 0)]
   };
   const PRE = [['da', 10], ['Y', 1e24], ['Z', 1e21], ['E', 1e18], ['P', 1e15], ['T', 1e12], ['G', 1e9], ['M', 1e6], ['k', 1e3], ['h', 1e2], ['d', 0.1], ['c', 0.01], ['m', 1e-3], ['µ', 1e-6], ['μ', 1e-6], ['u', 1e-6], ['n', 1e-9], ['p', 1e-12], ['f', 1e-15]];
+  /* units written as words: 5 newtons, 40 ohms, 3 metres per second squared */
+  const UNAME = { metre: 'm', meter: 'm', gram: 'g', gramme: 'g', second: 's', sec: 's', amp: 'A', ampere: 'A', kelvin: 'K', newton: 'N', joule: 'J', watt: 'W', pascal: 'Pa', coulomb: 'C', volt: 'V', ohm: 'Ω', hertz: 'Hz', tesla: 'T', becquerel: 'Bq', sievert: 'Sv', minute: 'min', hour: 'h', hr: 'h', litre: 'L', liter: 'L' };
+  const PNAME = { kilo: 'k', mega: 'M', giga: 'G', centi: 'c', milli: 'm', micro: 'µ', nano: 'n' };
+  const unitWords = (s) => s.replace(/([a-z])\s+squared\b/gi, '$1^2').replace(/([a-z])\s+cubed\b/gi, '$1^3').replace(/\b(kilo|mega|giga|centi|milli|micro|nano)?([a-z]{2,10}?)s?\b/gi, (m, p, w) => { const u = UNAME[w.toLowerCase()]; return u ? (p ? PNAME[p.toLowerCase()] : '') + u : m; });
   /* one symbol, with or without a prefix: km, MeV, µA; or symbols run together: Nm, Ns, kgm */
   function atom(b) {
     if (UN[b]) return UN[b];
@@ -100,8 +107,9 @@
   }
   function atom1(b) { if (UN[b]) return UN[b]; for (const [p, f] of PRE) if (b.length > p.length && b.startsWith(p) && UN[b.slice(p.length)]) { const u = UN[b.slice(p.length)]; return [f * u[0], u[1]]; } return null; }
   function unitOf(str) {
-    const s = norm(str).replace(/\s*\^\s*/g, '^').replace(/\^\(\s*(-?\d+)\s*\)/g, '^$1').replace(/[*]/g, ' ').replace(/\s*\/\s*/g, ' / ').replace(/[()]/g, ' ').trim();
+    const s = unitWords(norm(str)).replace(/\s*\^\s*/g, '^').replace(/\^\(\s*(-?\d+)\s*\)/g, '^$1').replace(/[*]/g, ' ').replace(/\s*\/\s*/g, ' / ').replace(/[()]/g, ' ').trim();
     if (!s) return null;
+    if (/^k?J\s*\/\s*k?g[\s\/]*°?\s*C$/.test(s)) return unitOf(s.replace(/[\s\/]*°?\s*C$/, ' K'));      // J/(kg °C), specific heat capacity: this C is a degree, not a coulomb
     let sign = 1, f = 1; const d = DIM(0, 0, 0, 0, 0, 0);
     for (const tk of s.split(/\s+/)) {
       if (tk === '/' || tk === 'per') { sign = -1; continue; }
@@ -142,7 +150,7 @@
   /* is v the value e rounded to the figures typed (at least 2, as Cambridge accepts 2 or 3)? 1500 J for 1470 J */
   function roundsTo(v, e, txt) {
     const [lo, hi] = sigRange(txt);
-    for (let n = Math.max(2, lo); n <= Math.max(2, hi); n++) if (Math.abs(roundSig(e, n) - v) <= 1e-9 * Math.max(1, Math.abs(v))) return true;
+    for (let n = Math.max(2, lo); n <= Math.max(2, hi); n++) if (Math.abs(roundSig(e, n) - v) <= 1e-9 * Math.abs(v)) return true;
     return false;
   }
   /* is a typed value (with its unit) the expected value (with its unit)? 'ok', 'conv' (right once converted), 'clash'
@@ -203,6 +211,9 @@
       const before = T.slice(0, n.at), after = T.slice(n.end);
       n.work = !model && !n.given && (/(?:[\p{L}\p{N})\]]\s*[+*/÷^]|\d\s*-)\s*$/u.test(before) || /^\s*(?:[+*/÷^=]|-\s*\d|→|=>|->)/.test(after) || /^[\s,]*(?:so|therefore|hence|thus|giving|which gives)\b/i.test(after));
     });
+    /* what a written-out calculation comes to: "1.5 × 0.20 = 0.30 N m" */
+    if (model) N.forEach((n) => { n.aside = /\d[^;\n()]*\([^()]*$/.test(T.slice(0, n.at).replace(/\^\((-?\d+)\)/g, '^$1')); });
+    if (!model) N.forEach((n) => { n.calc = /\d[^\n;,=]*[+*\/÷^-][^\n;,=]*=\s*$/.test(T.slice(0, n.at)); });
     const C = N.filter((n) => !n.given && !n.work);
     C.work = N.filter((n) => n.work);
     const mask = (x, y) => { let t = T.slice(x, y); N.filter((n) => (n.given || n.work) && n.at >= x && n.end <= y).sort((a, b) => b.at - a.at).forEach((n) => { t = t.slice(0, n.at - x) + (n.given ? ' ' + vkey(n.v) + ' ' : ' ') + t.slice(n.end - x); }); return t; };
@@ -235,11 +246,14 @@
   const sameQ = (a, b) => (a.u && b.u ? sameDim(a.u, b.u) && close(a.v * a.u.f, b.v * b.u.f) : !a.u && !b.u && close(a.v, b.v));
   function numberCheck(p, ans) {
     const given = nums(p.q || ''), E = [];
+    const also = [];                                 // "252 s (4.2 minutes)": a value in brackets after another is a remark, not a second part to answer
     readParts(p.a || '', given, null).forEach((e) => {
+      if (e.aside) { also.push(e); return; }
       const twin = E.find((x) => sameQ(e, x));       // the same quantity twice (3.97 × 10⁻¹⁹ J = 2.48 eV) is one part
       if (twin) { twin.lab = new Set([...twin.lab, ...e.lab]); return; }
       E.push(e);
     });
+    if (!E.length && !keyIdeas(p).length) readParts(p.a || '', [], null).forEach((e) => E.push(e));   // the answer is a number the question also gives (4.0 C in 2.0 s is 2.0 A)
     if (!E.length) return null;
     const asked = askedFor(p.q, E.length); if (asked) E.forEach((e, i) => (e.qname = asked[i]));
     /* parts of the same kind (two lengths) are told apart by their words; if every one has words of its own, the order
@@ -268,6 +282,8 @@
       free(s.u ? dimKey(s.u) : null).filter((e) => !e.ord).forEach((e) => { const r = sameVal(s, e); if (right(r) && RANK[r] > br) { br = RANK[r]; best = e; } });
       if (best) { own[best.i] = j; how[best.i] = 'value'; s.part = best.i; }
     });
+    /* the value stated best answers the part: "0.25 × 5.0 × 0.20 = 0.25 N", not the first 0.25 */
+    S.forEach((s, j) => { if (s.part == null && s.again == null) E.forEach((e, i) => { if (how[i] === 'value' && RANK[sameVal(s, e)] > RANK[sameVal(S[own[i]], e)]) { S[own[i]].part = null; own[i] = j; s.part = i; } }); });
     /* 3. what is left, in the order of the question: first numbers whose unit is of a kind still to be answered, then
        bare numbers (any part), and last a unit of a kind no part has, so that its clash is reported */
     const put = (s, j, F) => { if (s.part != null || s.again != null || !F.length) return; own[F[0].i] = j; how[F[0].i] = 'order'; s.part = F[0].i; };
@@ -294,6 +310,8 @@
       if (s.part != null) return;
       if (s.again != null) { if (!right(sameVal(s, E[s.again]))) extra.push(s); return; }
       if (parts.some((x) => right(x.r) && right(sameVal(s, x.e)))) return;      // the same value again, perhaps in another unit
+      if (also.some((e) => right(sameVal(s, e)))) return;
+      if (s.calc && parts.some((x) => right(x.r) && x.s.at > s.at)) return;      // a step on the way to a right answer
       if (!s.lab.size) extra.push(s);
     });
     const nOk = parts.filter((x) => right(x.r)).length, hits = parts.filter((x) => x.r).length;
@@ -558,14 +576,24 @@
   function local(p, ans, extra) {   // extra: key ideas the on-device AI found in the answer
     const k = keyIdeas(p), at = norm(ans).toLowerCase(), st = new Set(words(ans).map(stem));
     const model = [p.a || ''].concat((p.k || []).flatMap((x) => String(x).split('|'))).join('. ');
-    const hit = k.filter((t) => termHit(t, st, at) || (extra || []).includes(t)), denied = hit.filter((t) => negated(t, ans) && !negated(t, model));
+    const hit = k.filter((t) => termHit(t, st, at) || (extra || []).includes(t)), denied = hit.filter((t) => negated(t, ans) && !negated(t, model) && !negated(t, p.a || ''));
     const found = hit.filter((t) => !denied.includes(t)), missing = k.filter((t) => !found.includes(t));
-    const cov = k.length ? found.length / k.length : 0, num = numberCheck(p, ans), wc = words(ans).length;
+    const flat = (x) => norm(x).toLowerCase().replace(/[\s.]+/g, '');
+    const cov = k.length ? found.length / k.length : +(flat(ans) === flat(p.a)), num = numberCheck(p, ans), wc = words(ans).length;
+    /* where the model answer is itself a word or two ("Alpha", "They repel"), those words alone are a full answer; any
+       other word with them ("alpha beta gamma") is a guess. The question's own words may be used, but not the other
+       choice it offers (mass or weight; which of these: iron, copper, ...) */
+    const Q = p.q || '', own = new Set(words([p.a || ''].concat(p.k || []).join(' ')).map(stem)), lure = new Set(words((/\S+\s+or\s+(?:(?:an?|the|your)\s+)?[^\s?.,:]+/i.exec(Q) || [''])[0] + ' ' + ((/which of these[^:]*:(.*)/i.exec(Q) || [])[1] || '').split(/,(?!\d)/).filter((x) => !words(x).some((w) => own.has(stem(w)))).join(' ')).map(stem));
+    const asks = new Set(words(Q).map(stem).filter((w) => !lure.has(w)));
+    const brief = words(p.a || '').length <= 8 && words(ans).every((w) => STOP.has(w) || own.has(stem(w)) || asks.has(stem(w)));
     let verdict;
-    if (kind(p) === 'numeric' && num) verdict = num.ok ? (mixed(p) && cov < 0.4 ? 'partial' : num.bare.length ? 'partial' : 'correct') : num.hits || num.order ? 'partial' : 'incorrect';
-    else verdict = cov >= 0.6 && wc >= 4 ? 'correct' : cov >= 0.3 ? 'partial' : 'incorrect';
+    if (kind(p) === 'numeric' && num) verdict = num.ok ? (mixed(p) && k.length && cov < 0.4 ? 'partial' : num.bare.length ? 'partial' : 'correct') : num.hits || num.order ? 'partial' : 'incorrect';
+    else verdict = cov >= 0.6 && (wc >= 4 || brief) ? 'correct' : cov >= 0.3 ? 'partial' : 'incorrect';
     /* a written answer that says something wrong, or only lists the key words, is not right because the words are there */
     const mean = kind(p) === 'written' ? meaning(p, ans) : { issues: [], list: false };
+    /* asked for an order: the key words must come in the model answer's order. Asked to pick from a list: naming the rest too is a guess */
+    if (kind(p) === 'written' && /\bin (?:what )?(?:\w+ )?order\b/i.test(Q) && !/\b(?:most|least|more|less|\w+est)\b/.test(at)) { const at1 = found.map((t) => at.indexOf(stem(words(t)[0] || t))).filter((i) => i >= 0); if (at1.some((x, i) => i && x < at1[i - 1])) mean.issues.push({ sev: 1, msg: 'The right things are there. Give them in the order the question asks for.' }); }
+    if (/which of these[^:]*:/i.test(Q) && !/\bnot?\b|n't\b/i.test(at)) { const x = words(ans).find((w) => lure.has(stem(w)) && !own.has(stem(w))); if (x) mean.issues.push({ sev: 1, msg: `Check “${x}”: it is not one of them.` }); }
     const sev = mean.issues.reduce((a, x) => a + x.sev, 0);
     if (sev >= 2) verdict = 'incorrect';
     else if ((sev === 1 || mean.list) && verdict === 'correct') verdict = 'partial';
@@ -682,7 +710,7 @@ ${String(ans).slice(0, 2500)}
     if (num && num.ok && !mixed(p)) return { verdict: num.bare.length ? 'partial' : 'correct', found: [], missing: [], via: 'numbers', note: unitNote(num) || 'Your number matches the model answer.' };
     const dg = num && !num.ok ? diagnose(p, ans) : '', withDg = (r) => { if (dg && r.verdict !== 'correct') { r.diag = dg; r.note = dg + (r.note && !/^Checked by key words/.test(r.note) ? ' ' + r.note : ''); } return r; };
     /* a number question is marked by its numbers, part by part, when no AI is reachable */
-    const byNumbers = (why) => ({ verdict: L.verdict, found: [], missing: [], via: 'numbers', diag: dg, note: (dg || (num.got ? 'Your numbers do not match the model answer yet: check each value and its unit.' : 'There is no number in your answer to check.')) + (why ? ' ' + why : '') });
+    const byNumbers = (why) => ({ verdict: L.verdict, found: [], missing: [], via: 'numbers', diag: dg, note: (dg || (num.got ? 'Your numbers do not match the model answer yet: check each value and its unit.' : nums(ans).length ? 'The numbers in your answer are ones the question gives: work out the value it asks for, with its unit.' : 'There is no number in your answer to check.')) + (why ? ' ' + why : '') });
     /* values attached to the wrong parts, or guesses, cannot be marked right by anyone */
     const cap = (r) => { if (num && !num.ok && (num.labelSwap || num.order || num.extra.length) && r.verdict === 'correct') r.verdict = 'partial'; if (num && num.labelSwap && !num.hits) r.verdict = 'incorrect'; return r; };
     const kwNote = (why) => (L.said.length ? L.said.join(' ') + ' ' : '') + (why || 'Checked by key words.');

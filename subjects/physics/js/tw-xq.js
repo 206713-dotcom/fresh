@@ -12,7 +12,7 @@
   const XQ = (WL.xq = WL.xq || {});
   WL.xqBank = WL.xqBank || {};
   WL.xqDef = (id, list) => { WL.xqBank[id] = list; };
-  XQ.V = '2';
+  XQ.V = '3';
   XQ.count = (id) => { const c = (WL.xqIdx || {})[id]; return c ? c[0] + c[1] + c[2] : 0; };
   const H = () => (WL.app && WL.app.h) || {};
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -34,7 +34,8 @@
 
   /* ---------- reading a typed number: 3.2 × 10^6, 3.2x10^-4, 3.2e6, 3.2 × 10⁶ ---------- */
   const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
-  const tidy = (s) => String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, (m) => '^' + [...m].map((c) => SUP[c]).join('')).replace(/[−–]/g, '-')
+  const tidy = (s) => String(s).replace(/(?<![\d.])\d{1,3}(?:[\s,]\d{3})+(?!\d|\.\d)/g, (m) => m.replace(/[\s,]/g, ''))      // 90 000 and 90,000 are 90000
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, (m) => '^' + [...m].map((c) => SUP[c]).join('')).replace(/[−–]/g, '-')
     .replace(/(\d)\s*(?:[x×*]|\\times)\s*10\s*\^?\s*\(?\s*([-+]?\d+)\s*\)?/gi, '$1e$2');
   const tokens = (src) => (tidy(src).match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi) || []);
   const sigOf = (tok) => { const m = String(tok).replace(/^[-+]/, '').split(/e/i)[0].replace('.', ''); const t = m.replace(/^0+/, ''); return Math.max(1, t.length); };

@@ -301,8 +301,8 @@ html[data-theme="light"] .nav a:hover { background: rgba(77, 91, 228, 0.07); }
 /* ---------- buttons: bigger, rounder, and the main one lit ---------- */
 .btn { min-height: 48px; padding: 12px 24px; font-size: 17px; font-weight: 500; border-radius: 999px; justify-content: center; border: 1px solid var(--tw-card-line); background: rgba(255, 255, 255, 0.055); color: var(--ink); line-height: 1.2; }
 .btn:hover { border-color: var(--tw-card-line-h); background: rgba(255, 255, 255, 0.095); box-shadow: 0 10px 30px -14px rgba(122, 146, 255, 0.7); transform: translateY(-1.5px); }
-html[data-theme="light"] .btn { background: rgba(255, 255, 255, 0.8); }
-html[data-theme="light"] .btn:hover { background: #ffffff; }
+html[data-theme="light"] .btn:where(:not(.primary)) { background: rgba(255, 255, 255, 0.8); }
+html[data-theme="light"] .btn:where(:not(.primary)):hover { background: #ffffff; }
 .btn.small { min-height: 42px; padding: 9px 19px; font-size: 15.5px; }
 .btn.big { min-height: 58px; padding: 15px 34px; font-size: 19px; }
 .btn.ghost { background: transparent; border-color: transparent; }

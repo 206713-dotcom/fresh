@@ -270,7 +270,7 @@
         <header><span class="pqn">${i + 1}</span><span class="tpmeta">${esc(app.nodes[x.tid].title)} · ${KIND[x.kind]}</span><span class="trv ${cl}">${lab}</span><span class="pqm"><b>${r.got || 0}</b>/${x.marks}</span></header>
         <p class="pqq" data-tid="${esc(x.tid)}">${pr(x.q)}</p>
         <div class="trans"><small>Your answer</small><p>${P.ans[i] ? esc(P.ans[i]).replace(/\n/g, '<br>') : '<i>No answer</i>'}</p></div>
-        ${r.fb ? `<p class="trfb"><b>Einstein:</b> ${pr(r.fb)} ${r.via && r.via !== 'none' ? `<small>${esc(r.via === 'numbers' ? 'checked by number' : r.via === 'keywords' ? 'checked by key words' : 'marked by ' + r.via)}</small>` : ''}</p>` : ''}
+        ${r.fb ? `<p class="trfb"><b>${WL.ai ? 'Einstein' : 'Feedback'}:</b> ${pr(r.fb)} ${r.via && r.via !== 'none' ? `<small>${esc(r.via === 'numbers' ? 'checked by number' : r.via === 'keywords' ? 'checked by key words' : 'marked by ' + r.via)}</small>` : ''}</p>` : ''}
         <details class="trms"><summary>${x.pts ? 'Mark scheme' : 'Model answer'}</summary>${x.pts ? `<ol>${x.pts.map((p, j) => `<li class="${r.ticks && r.ticks[j] ? 'y' : ''}">${pr(p)}</li>`).join('')}</ol>` : ''}${x.a ? `<p><b>Answer</b> ${pr(x.a)}</p>` : ''}${x.s && x.s.length ? `<ol>${x.s.map((p) => `<li>${pr(p)}</li>`).join('')}</ol>` : ''}</details>
       </li>`; }).join('')}</ol>
     </section>`;
