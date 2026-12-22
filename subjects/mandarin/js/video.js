@@ -446,7 +446,7 @@
   /* ---------- the player ---------- */
   function player(root, v) {
     const S = v.scenes, KEY = 'xy.vpos.' + v.id, R = [0.75, 1, 1.25, 1.5];
-    root.innerHTML = `<div class="vl-player film" tabindex="-1"><div class="film-stage"><canvas width="${W}" height="${H}" role="img" aria-label="Video lesson: ${esc(v.title)}"></canvas><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="vl-flash" aria-hidden="true"><svg viewBox="0 0 24 24"></svg></div></div>
+    root.innerHTML = `<div class="vl-player film" tabindex="-1"><div class="film-stage"><canvas width="${W}" height="${H}" role="img" aria-label="Video lesson: ${esc(v.title)}"></canvas><div class="vl-poster" data-part="${v.L.stage.id}" aria-hidden="true">${XYArt.topic(v.L.topic)}<b>${esc(v.L.title)}</b></div><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="vl-flash" aria-hidden="true"><svg viewBox="0 0 24 24"></svg></div></div>
       <div class="vl-cap" aria-live="off"><span></span></div>
       <div class="vl-bar"><div class="vl-track"><i class="vl-fill"></i>${v.chapters.map(c => `<b style="left:${c.t0 / v.dur * 100}%"></b>`).join('')}</div><input type="range" min="0" max="${v.dur.toFixed(1)}" step="0.1" value="0" aria-label="Position in the video"></div>
       <div class="film-ctl"><button type="button" class="film-pp" aria-label="Play">▶</button><button type="button" class="chip vl-sk" data-sk="-1" aria-label="Previous scene">⏮</button><button type="button" class="chip vl-sk" data-sk="1" aria-label="Next scene">⏭</button><span class="film-time">0:00 / ${mmss(v.dur)}</span><span class="vl-sp"></span>
@@ -468,7 +468,9 @@
       if (cc && bi >= 0) { const b = s.beats[bi]; if (b && t < s.bt[bi] + b.d + 0.4) out = b.cap; if (out.length > 150) { const bits = out.match(/[^,;:。，]+[,;:。，]?/g) || [out], u = cl((t - s.bt[bi]) / b.d); let acc = 0; const tot = out.length; for (const x of bits) { acc += x.length; if (acc / tot >= u) { out = x.trim(); break; } } } }
       if (out !== capNow) { capNow = out; capTx.textContent = out; capEl.classList.toggle('on', !!out); }
     }
+    let poster = root.querySelector('.vl-poster');   // the lesson's picture, until the video is played or moved
     function draw() {
+      if (poster && (playing || T > .5)) { poster.remove(); poster = null; }
       size(); const k = c.width / W; g.setTransform(k, 0, 0, k, 0, 0);
       const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#3a1912'); bg.addColorStop(1, '#1c0b07'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
       g.fillStyle = 'rgba(255,138,106,.55)'; g.fillRect(0, 0, W, 3);
@@ -573,7 +575,7 @@
   async function hub() {
     const x = X(), el = document.getElementById('view');
     document.title = 'Video lessons · Xinyu Mandarin';
-    el.innerHTML = `${x.band({ crumbs: [['#mandarin', 'Mandarin'], ['', 'Videos']], h1: 'Video lessons <span class="zh-s" lang="zh-CN">视频</span>', p: 'One for every lesson, made from its notes: the ideas, every new word and example said out loud, then a turn for you to speak and a quick check. Captions sit under the picture.', art: XYArt.tool('videos') })}<div class="page">
+    el.innerHTML = `${x.band({ cls: 'is-videos', crumbs: [['#mandarin', 'Mandarin'], ['', 'Videos']], h1: 'Video lessons <span class="zh-s" lang="zh-CN">视频</span>', p: 'One for every lesson, made from its notes: the ideas, every new word and example said out loud, then a turn for you to speak and a quick check. Captions sit under the picture.', art: XYArt.tool('videos') })}<div class="page">
       ${x.mine().concat(x.others()).map((S, k, A) => `${k === x.mine().length && k ? '<h2 class="vl-more">Other courses</h2>' : ''}<section class="vl-stage" style="--hue:var(--${S.id})"><h2><span class="pic">${XYArt.stage(S)}</span>${esc(S.label)} <span class="zh-s" lang="zh-CN">${S.zh}</span></h2><div class="vl-grid">${S.all.map(L => `<a class="vl-card panel" href="#video/${L.id}"><span class="vl-play" aria-hidden="true">▶</span><span><small>${esc(S.label)} ${esc(L.code)}</small><b>${esc(L.title)}</b><i data-vlmin="${L.id}"></i></span></a>`).join('')}</div></section>`).join('')}</div>`;
     for (const S of x.mine().concat(x.others())) {
       let G; try { G = await x.stageData(S); } catch (e) { continue; }

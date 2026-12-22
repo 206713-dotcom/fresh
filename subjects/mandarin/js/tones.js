@@ -47,7 +47,7 @@
     } catch (e) { }
   };
   View.prototype.box = function (W, H) {
-    const h = Math.min(H * .94, W * .52); return { x: W * .03, y: (H - h) / 2 + H * .03, w: W * .93, h };   // the paper of the hand scroll it is drawn on
+    const h = Math.min(H * .92, W * .5); return { x: W * .03, y: Math.max(0, (H - h * 1.06) / 2), w: W * .93, h };   // the paper of the hand scroll it is drawn on
   };
   View.prototype.draw = function () {
     const cv = this.cv, g = this.g, d = Math.min(window.devicePixelRatio || 1, 1.5), W = cv.clientWidth, H = cv.clientHeight;

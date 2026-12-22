@@ -329,8 +329,8 @@
     function draw() {
       const host = $('#fcHost'); if (!host) return; if (!cur) { host.innerHTML = '<p class="def-wait">No words here yet.</p>'; return; }
       const n = pool.filter(d => box[key(d)] && box[key(d)].lv >= 3).length;
-      const front = mode === 'zh' ? `<b class="fc-zh" lang="zh-CN">${esc(cur.zh)}</b>` : `<b class="fc-en">${inline(cur.en)}</b>`;
-      const back = `<b class="fc-zh" lang="zh-CN">${esc(cur.zh)}</b><span class="fc-py">${esc(cur.py)}</span><span class="fc-en2">${inline(cur.en)}</span><a href="#${cur.L.id}">${cur.L.stage.label} ${cur.L.code} · ${esc(cur.L.title)}</a>`;
+      const front = mode === 'zh' ? `<b class="fc-zh" lang="zh-CN" style="--n:${cur.zh.length}">${esc(cur.zh)}</b>` : `<b class="fc-en">${inline(cur.en)}</b>`;
+      const back = `<b class="fc-zh" lang="zh-CN" style="--n:${cur.zh.length}">${esc(cur.zh)}</b><span class="fc-py">${esc(cur.py)}</span><span class="fc-en2">${inline(cur.en)}</span><a href="#${cur.L.id}">${cur.L.stage.label} ${cur.L.code} · ${esc(cur.L.title)}</a>`;
       host.innerHTML = `<div class="fc panel${flipped ? ' is-flipped' : ''}"><div class="fc-face">${flipped ? back : front}</div>${sayBtn(cur.zh)}</div>
         <div class="fc-row">${flipped ? `<button type="button" class="btn small ghost" data-fc="again">Again</button><button type="button" class="btn small" data-fc="knew">I knew it</button>` : `<button type="button" class="btn small" data-fc="flip">Flip</button>`}</div>
         <p class="fc-stat">${pool.length} words · ${n} known well · this session ${right} of ${seen}</p>`;
