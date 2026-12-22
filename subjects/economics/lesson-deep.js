@@ -403,7 +403,7 @@ window.lessonDeep = {
   /* ---------------- 3 Microeconomic decision makers ---------------- */
   2894: {
     steps: [
-      'Households do three things with disposable income (income after direct taxes and state benefits): spend it, save it, or add to it by borrowing. The share of income spent usually falls as income rises. A low-income household has to spend nearly everything on food and rent. A high-income household has already covered its needs, so it can save.',
+      'Households do three things with disposable income (income after direct taxes are taken away and state benefits are added): spend it, save it, or add to it by borrowing. The share of income spent usually falls as income rises. A low-income household has to spend nearly everything on food and rent. A high-income household has already covered its needs, so it can save.',
       'Interest rates work on all three decisions at once. When the rate rises, borrowing costs more, saving earns more, and households with existing loans have less left to spend. Confidence matters just as much: people who fear losing their job save more even if interest rates are low.'
     ],
     chain: ['A rise in interest rates and household spending', ['The interest rate rises, so new loans and existing mortgages cost more.', 'Households with loans have less income left after repayments.', 'Others put off buying cars and furniture on credit, and some save more because the reward is higher.', 'So consumer spending falls.', 'Firms selling expensive goods bought on credit feel it first, while sales of basic food hardly change.']],
@@ -637,7 +637,7 @@ window.lessonDeep = {
   /* ---------------- 4 Government and the macroeconomy ---------------- */
   2914: {
     steps: [
-      'Governments usually pursue six aims: economic growth, full (or low) unemployment, stable prices, a stable balance of payments, redistribution of income, and environmental sustainability. Several support one another: when people have jobs and incomes, tax revenue rises, poverty falls and more can be spent on services.',
+      'Governments usually pursue six aims: economic growth, full employment (low unemployment), stable prices, a stable balance of payments, redistribution of income, and environmental sustainability. Several support one another: when people have jobs and incomes, tax revenue rises, poverty falls and more can be spent on services.',
       'Each aim needs a reason and a measure. “Low inflation” is an aim. The reason is that stable prices protect the purchasing power of people on fixed incomes and let firms plan. The measure is the rate of change of the CPI. Without a measure, nobody could say whether the aim had been met.'
     ],
     table: [['Aim', 'Why it matters', 'How it is measured'], ['Economic growth', 'Higher output, incomes and living standards', '% change in real GDP'], ['Low unemployment', 'Uses labour, raises incomes and tax revenue', 'Unemployed as a % of the labour force'], ['Price stability', 'Protects savings, helps planning and exports', '% change in the CPI'], ['Balance of payments stability', 'Avoids rising debt to other countries', 'Current account balance'], ['Redistribution of income', 'Less poverty, fairer chances', 'Poverty rate, income gap'], ['Environmental sustainability', 'Protects resources for the future', 'Emissions, resource use']],
