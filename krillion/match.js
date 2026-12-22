@@ -8,6 +8,7 @@
 //   1: helium | He; neon | Ne      answers by rarity, 1 (everyone says it) to 8 (one in a krillion);
 //                                  (exactly one 8 a question: the page keeps it secret until it is found);
 //                                  ";" between answers, "|" between ways of writing one answer
+//                                  a Chinese answer is written "妈妈 māma": characters or pinyin both count
 //   x: hydrogen :: Group I or on its own, not a noble gas     near misses that must never count, with the reason
 (function (root) {
   // Traditional characters read as their simplified forms, so either script is accepted
@@ -64,7 +65,11 @@
       }
       for (const a of m[2].split(';')) {
         const names = a.split('|').map((s) => s.trim()).filter(Boolean);
-        if (names.length) q.answers.push({ name: names[0], names, tier: +m[1] });
+        // "妈妈 māma" is shown as it is and typed as either half
+        // Two words can share a pinyin (件 and 间): the commoner one, first in the file, gets it, and the other needs its character
+        const pinyin = [];
+        for (const n of names.slice()) { const h = n.match(/^([\u3400-\u9fff]+) ([^\u3400-\u9fff]+)$/); if (h) { names.push(h[1], h[2]); pinyin.push(h[2]); } }
+        if (names.length) q.answers.push({ name: names[0], names, pinyin, tier: +m[1] });
       }
     });
     return out;

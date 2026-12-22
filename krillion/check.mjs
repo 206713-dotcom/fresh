@@ -19,6 +19,7 @@ export function problems(id, text) {
     const keys = new Map();
     for (const a of q.answers) for (const n of a.names) {
       const k = K.keyOf(q, n);
+      if (keys.has(k) && a.pinyin.includes(n)) continue; // shared pinyin: the commoner word has it
       if (!k) { say(q, `"${n}" cannot be typed`); continue; }
       if (/::|\?\?/.test(n)) say(q, `"${n}" looks like a slip`);
       if (keys.has(k) && keys.get(k) !== a) say(q, `"${n}" (${a.tier}) is also "${keys.get(k).name}" (${keys.get(k).tier})`);

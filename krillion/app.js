@@ -3,7 +3,7 @@
 // There is no server: how rare an answer is was set by hand in data/<subject>.txt. Everything is saved in this
 // browser under fresh:krillion:v1. After the idea of krillion.io; the questions, creatures and code are Fresh's own.
 (function () {
-  const V = '2', KEY = 'fresh:krillion:v1', PER = 7, SECS = 25, FIRST = [2026, 11, 22];
+  const V = '3', KEY = 'fresh:krillion:v1', PER = 7, SECS = 25, FIRST = [2026, 11, 22];
   const M = window.KrillMatch, Sea = window.KrillSea, SUBS = window.KRILL_SUBJECTS;
   const RARITY = [null,
     { n: 'Plankton', pts: 10, col: '#bfe8b2', say: 'Everyone says it' },
