@@ -13,21 +13,26 @@
 //             script: [{ s: 'A', t: 'what A says' }, …], groups: [GROUP, …] }
 //   PASSAGE { title, intro (optional), paras: [{ k: 'A', t: '…' }, …], groups: [GROUP, …] }
 //
+//   A voice may have acc: 'AU' | 'US' | 'IE' … : the accent it is read in, on a device that has a voice with it.
+//
 //   GROUP, one of:
-//   { type: 'completion', variant: 'form' | 'note' | 'table' | 'sentence' | 'summary' | 'short', instr, limit: { words: 2, number: true },
+//   { type: 'completion', variant: 'form' | 'note' | 'flow' | 'table' | 'sentence' | 'summary' | 'short', instr, limit: { words: 2, number: true },
 //     title (optional), items: [{ text: 'Surname: ____', a: ['Whitlock'], why }] }      // ____ is the gap; a: every accepted spelling
+//       'table' may have head: [column names] and rows: [[cell, …], …], where a cell is text or the index of an item (drawn as a real table).
 //       'short' items are questions with no gap. Each answer must be in the script or passage, word for word, within the limit.
 //   { type: 'mcq', instr, items: [{ q, o: ['…', '…', '…'], a: 1, why }] }              // a: index of the right option (listening 3 options, reading 4)
 //   { type: 'multi', instr, q, o: [5 options], a: [0, 3], why }                         // choose TWO: counts as two questions
-//   { type: 'match', variant: 'headings' | 'info' | 'features' | 'match', instr, options: [{ k: 'i', t: '…' }, …], reuse: false,
+//   { type: 'match', variant: 'headings' | 'info' | 'features' | 'match' | 'map' | 'wordlist' | 'endings', instr, options: [{ k: 'i', t: '…' }, …], reuse: false,
 //     items: [{ q: 'Paragraph B', a: 'iv', why }] }                                    // 'info': options are the paragraph letters (leave options out)
+//       'map' has a plan (../ielts/js/draw.js) whose spots are the letters; 'wordlist' items are sentences of a summary with ____ where the letter goes
 //   { type: 'tfng', variant: 'tfng' | 'ynng', instr, items: [{ q, a: 'T' | 'F' | 'NG', why }] }   // ynng: 'Y' | 'N' | 'NG'
 //   Every item has why: one or two sentences saying where the answer is and why the tempting wrong answer is wrong.
 //
 //   task1 { prompt, chart: { type: 'bar' | 'line' | 'table' | 'pie', title, unit, x: [labels], series: [{ name, data: [numbers] }] },
+//             or chart: { type: 'process', title, x: [], series: [], steps: [{ i: icon, t, n (detail), out: [..] }] }   (icons in ../ielts/js/draw.js)
 //           features: [the 4 to 6 main features a good answer reports], model }       // model: 170 to 200 words, band 8
 //   task2 { type: 'opinion' | 'discussion' | 'problem' | 'advantages' | 'two-part', prompt, ideas: [4 to 6 ideas a good answer could use], model }   // 270 to 320 words
-const fs = require('fs'), path = require('path'), vm = require('vm');
+const fs = require('fs'), path = require('path'), vm = require('vm'), Draw = require('../../ielts/js/draw.js');
 const dir = path.join(__dirname, '..', 'data');
 const ctx = { window: {} }; ctx.globalThis = ctx.window; vm.createContext(ctx);
 for (const f of fs.readdirSync(dir).filter(f => /\.js$/.test(f)).sort()) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8').replace(/typeof window !== 'undefined' \? window : globalThis/, 'window'), ctx, { filename: f });
@@ -42,8 +47,12 @@ function group(t, where, g, text, opts) {
   const w = `${where} ${g.type}${g.variant ? '/' + g.variant : ''}`;
   if (!g.instr) say(t, w + ': no instr');
   if (g.type === 'completion') {
-    if (!['form', 'note', 'table', 'sentence', 'summary', 'short'].includes(g.variant)) say(t, w + ': bad variant');
+    if (!['form', 'note', 'flow', 'table', 'sentence', 'summary', 'short'].includes(g.variant)) say(t, w + ': bad variant');
     if (!g.limit || !g.limit.words) say(t, w + ': no limit');
+    if (g.rows) {
+      if (g.rows.flat().filter(c => typeof c === 'number').join() !== g.items.map((_, i) => i).join()) say(t, w + ': the table must hold every item once, in order');
+      if (g.rows.some(r => r.length !== g.head.length)) say(t, w + ': a row has the wrong number of cells');
+    }
     g.items.forEach((it, i) => {
       if (g.variant !== 'short' && (it.text.match(/____/g) || []).length !== 1) say(t, `${w} item ${i + 1}: needs exactly one ____`);
       if (!it.a || !it.a.length) return say(t, `${w} item ${i + 1}: no answer`);
@@ -58,9 +67,11 @@ function group(t, where, g, text, opts) {
   } else if (g.type === 'multi') {
     if (g.o.length !== 5 || g.a.length !== 2 || g.a.some(a => !(a >= 0 && a < 5)) || g.a[0] === g.a[1]) say(t, w + ': needs 5 options and 2 different answers'); if (!g.why) say(t, w + ': no why');
   } else if (g.type === 'match') {
-    if (!['headings', 'info', 'features', 'match'].includes(g.variant)) say(t, w + ': bad variant');
+    if (!['headings', 'info', 'features', 'match', 'map', 'wordlist', 'endings'].includes(g.variant)) say(t, w + ': bad variant');
     const keys = g.variant === 'info' && !g.options ? opts.paras : (g.options || []).map(o => o.k);
     if (!keys.length) say(t, w + ': no options');
+    if (g.variant === 'map' && (!g.plan || g.plan.spots.map(s => s[0]).join() !== keys.join())) say(t, w + ': the letters on the plan are not the options');
+    if (g.variant === 'wordlist') g.items.forEach((it, i) => { if ((it.q.match(/____/g) || []).length !== 1) say(t, `${w} item ${i + 1}: needs exactly one ____`); });
     if (g.variant !== 'info' && keys.length <= g.items.length && !g.reuse) say(t, w + ': needs more options than questions (or reuse: true)');
     const used = new Set();
     g.items.forEach((it, i) => { if (!keys.includes(it.a)) say(t, `${w} item ${i + 1}: answer "${it.a}" is not an option`); if (!it.why) say(t, `${w} item ${i + 1}: no why`); if (used.has(it.a) && !g.reuse && g.variant !== 'info') say(t, `${w} item ${i + 1}: "${it.a}" used twice without reuse`); used.add(it.a); });
@@ -69,6 +80,9 @@ function group(t, where, g, text, opts) {
     g.items.forEach((it, i) => { if (!ok.includes(it.a)) say(t, `${w} item ${i + 1}: bad answer`); if (!it.why) say(t, `${w} item ${i + 1}: no why`); });
     const seen = new Set(g.items.map(i => i.a)); if (g.items.length >= 5 && seen.size < 3) say(t, w + ': use all three answers at least once');
   } else say(t, w + ': unknown type');
+  // words in double quotation marks in a "why" are quoted from the text or the question, so they must be there (a single word may only be talked about)
+  const flat = x => ' ' + String(x).toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ', from = flat(text), asked = flat(JSON.stringify([g.items, g.options, g.o, g.q]));
+  (g.items || [g]).forEach((it, i) => (String(it.why || '').match(/"[^"]+"/g) || []).flatMap(q => q.split('...')).forEach(q => { const f = ' ' + flat(q).trim() + ' '; if (f.trim().split(' ').length > 2 && !from.includes(f) && asked.split(f).length < 3) say(t, `${w} item ${i + 1}: ${q} is not in the text`); }));
   return count(g);
 }
 
@@ -106,7 +120,9 @@ for (const T of tests) {
   if (!W.task1 || !W.task2) say(t, 'writing needs task1 and task2');
   else {
     const c = W.task1.chart;
-    if (!c || !['bar', 'line', 'table', 'pie'].includes(c.type)) say(t, 'task1: bad chart');
+    if (!c || !['bar', 'line', 'table', 'pie', 'process'].includes(c.type)) say(t, 'task1: bad chart');
+    else if (c.type === 'process') { if ((c.steps || []).length < 5) say(t, 'task1: a process needs at least 5 steps'); c.steps.forEach(s => { if (!Draw.ICONS[s.i]) say(t, `task1: no icon "${s.i}"`); }); }
+    else if (c.type === 'pie' && c.series.some(s => s.data.reduce((a, b) => a + b, 0) !== 100 || Math.min(...s.data) < 7)) say(t, 'task1: each pie must add up to 100, with no slice under 7 (its number would not be shown)');
     else c.series.forEach(s => { if (s.data.length !== c.x.length) say(t, `task1: series "${s.name}" has ${s.data.length} values for ${c.x.length} labels`); });
     const m1 = wc(W.task1.model || ''), m2 = wc(W.task2.model || '');
     if (m1 < 160 || m1 > 210) say(t, `task1 model is ${m1} words (160 to 210)`);

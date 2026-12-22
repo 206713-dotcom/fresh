@@ -1,4 +1,4 @@
-/* Fresh IELTS Test Room: the page. Tests are data (data/t1.js, t2.js, t3.js); marking is js/score.js.
+/* Fresh IELTS Test Room: the page. Tests are data (data/t1.js to t5.js); marking is js/score.js.
    #home            the tests, a test in progress, past results
    #run             the section being sat (Listening, Reading, Writing or Speaking), kept in "ielts.run" so a reload resumes
    #result/<id>     bands, what to study next (links into ../ielts), and every answer reviewed
@@ -37,7 +37,12 @@
       const all = this.list(), good = all.filter(v => !BAD.test(v.name)), vs = (good.length ? good : all).sort((a, b) => rank(b) - rank(a));
       const F = /female|samantha|karen|moira|tessa|fiona|victoria|susan|zira|hazel|libby|sonia|serena|kate|martha|maisie|allison|ava|catherine|stephanie|jenny|aria|emma|michelle/i, M = /\bmale|daniel|alex|tom\b|oliver|george|david|ryan|arthur|thomas|james|mark|gordon|aaron|rishi|guy|brian|andrew|christopher|eric|william/i;
       const fem = vs.filter(v => F.test(v.name)), mal = vs.filter(v => !F.test(v.name) && M.test(v.name)), used = { f: 0, m: 0 }, out = {};
-      Object.entries(voices).forEach(([k, d]) => { const g = d.v === 'm' ? 'm' : 'f', pool = g === 'm' ? mal : fem, i = used[g]++;
+      // a speaker with an accent (acc: 'AU', 'US', 'IE' …) gets one of the device's good voices with that accent, when there is one that is free
+      const taken = new Set();
+      Object.entries(voices).forEach(([k, d]) => { const g = d.v === 'm' ? 'm' : 'f', pool = g === 'm' ? mal : fem;
+        const own = d.acc && good.length ? pool.find(v => new RegExp('^en[-_]' + d.acc, 'i').test(v.lang) && !taken.has(v)) : null;
+        if (own) { taken.add(own); out[k] = { voice: own, pitch: 1 }; } });
+      Object.entries(voices).forEach(([k, d]) => { if (out[k]) return; const g = d.v === 'm' ? 'm' : 'f', all = g === 'm' ? mal : fem, free = all.filter(v => !taken.has(v)), pool = free.length ? free : all, i = used[g]++;
         out[k] = { voice: pool[i % (pool.length || 1)] || vs[0] || null, pitch: (pool.length ? 1 : g === 'm' ? 0.9 : 1.1) + (pool.length > i ? 0 : (i % 2 ? -0.08 : 0.08) * (i ? 1 : 0)) }; });
       return out;
     },
@@ -72,6 +77,11 @@
   if (window.speechSynthesis) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { const b = $('#noVoice'); if (b && Voice.has()) b.hidden = true; }; }
 
   /* ================= home ================= */
+  const TASK1 = { line: 'a line graph', bar: 'a bar chart', pie: 'pie charts', table: 'a table', process: 'a process diagram', maps: 'two maps' };
+  // the Task 1 picture, and the less common question types a test has
+  const inside = T => { const has = (parts, v) => parts.some(P => P.groups.some(g => g.variant === v && (v !== 'table' || g.rows))), L = T.listening.parts, R = T.reading.passages, all = L.concat(R);
+    const more = [has(L, 'map') && 'map labelling', has(all, 'flow') && 'a flow chart', has(all, 'table') && 'a table to complete', has(R, 'wordlist') && 'a summary with a word list', has(R, 'endings') && 'sentence endings', has(R, 'features') && 'matching statements to people'].filter(Boolean);
+    return `Writing Task 1: ${TASK1[T.writing.task1.chart.type]}.${more.length ? ` Also ${more.length > 1 ? more.slice(0, -1).join(', ') + ' and ' + more[more.length - 1] : more[0]}.` : ''}`; };
   function vHome() {
     stopAll(); document.title = 'IELTS Test Room | Fresh'; whereEl.textContent = '';
     const res = SH.results(), run = RUN && testOf(RUN.test) ? RUN : null;
@@ -82,6 +92,7 @@
       <section class="tr-tests">${TESTS.map(T => { const last = res.find(r => r.test === T.id && r.mode === 'full');
         return `<article class="tr-card tr-test"><header><p class="kicker">Academic</p><h2>${esc(T.title)}</h2>${last ? `<span class="tr-pill">Last full test: band ${fmtBand(last.overall)}</span>` : ''}</header>
           <p class="tr-topics">${esc(T.reading.passages.map(p => p.title).join(' · '))}</p>
+          <p class="tr-has">${esc(inside(T))}</p>
           <button class="btn" data-start="${T.id}" data-mode="full">Sit the full test <small>about 2 h 45 min</small></button>
           <div class="tr-secs">${['L', 'R', 'W', 'S'].map(s => `<button class="chip" data-start="${T.id}" data-mode="${s}"><b>${NAME[s]}</b><small>${s === 'S' ? '11 to 14 min' : s === 'L' ? 'about 30 min' : '60 min'}</small></button>`).join('')}</div></article>`; }).join('')}</section>
       <section class="tr-card"><h2>Your results</h2>${res.length ? `<ul class="tr-results">${res.map(r => `<li><a href="#result/${encodeURIComponent(r.id)}"><b>${esc(r.title)}</b><span>${new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span><span class="tr-bands">${['L', 'R', 'W', 'S'].filter(k => r.bands[k] != null).map(k => `${k} ${fmtBand(r.bands[k])}`).join(' · ')}</span>${r.overall != null ? `<i>Overall ${fmtBand(r.overall)}</i>` : ''}</a></li>`).join('')}</ul>` : '<p class="muted">No tests taken yet. Results stay in this browser only.</p>'}</section>
@@ -141,13 +152,18 @@
     const box = (n, wide) => `<span class="gap"><i>${n}</i><input type="text" data-q="${n}" value="${esc(val(n))}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${n}"${wide ? ' class="wide"' : ''}></span>`;
     if (g.type === 'completion') {
       const rows = mine.map(q => g.variant === 'short' ? `<li><span>${esc(q.it.text)}</span> ${box(q.n, true)}</li>` : `<li>${esc(q.it.text).split('____').join(box(q.n))}</li>`).join('');
+      if (g.rows) return `<section class="grp">${head}<div class="g-body grid">${g.title ? `<h4>${esc(g.title)}</h4>` : ''}<div class="gridwrap"><table><thead><tr>${g.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${g.rows.map(r => `<tr>${r.map((c, i) => `<td data-h="${esc(g.head[i])}"><span>${typeof c === 'number' ? esc(mine[c].it.text).split('____').join(box(mine[c].n)) : esc(c)}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div></div></section>`;
       return `<section class="grp">${head}<div class="g-body ${g.variant}">${g.title ? `<h4>${esc(g.title)}</h4>` : ''}<ul class="comp">${rows}</ul></div></section>`;
     }
     if (g.type === 'mcq') return `<section class="grp">${head}${mine.map(q => `<fieldset class="mc"><legend><i>${q.n}</i> ${esc(q.it.q)}</legend>${q.it.o.map((o, k) => `<label><input type="radio" name="q${q.n}" data-q="${q.n}" value="${k}"${String(val(q.n)) === String(k) ? ' checked' : ''}><b>${LET[k]}</b><span>${esc(o)}</span></label>`).join('')}</fieldset>`).join('')}</section>`;
     if (g.type === 'multi') { const picks = (A[n0] || []).map(Number);
       return `<section class="grp">${head}<fieldset class="mc multi" data-multi="${n0}"><legend><i>${n0}–${n1}</i> ${esc(g.q)}</legend>${g.o.map((o, k) => `<label><input type="checkbox" data-mq="${n0}" value="${k}"${picks.includes(k) ? ' checked' : ''}><b>${LET[k]}</b><span>${esc(o)}</span></label>`).join('')}</fieldset></section>`; }
     if (g.type === 'match') { const opts = g.options || paras.map(k => ({ k, t: 'Paragraph ' + k }));
-      return `<section class="grp">${head}${g.options ? `<div class="opt-box"><ul>${opts.map(o => `<li><b>${esc(o.k)}</b> ${esc(o.t)}</li>`).join('')}</ul></div>` : ''}<ul class="match">${mine.map(q => `<li><i>${q.n}</i><span>${esc(q.it.q)}</span><select data-q="${q.n}" aria-label="Answer ${q.n}"><option value=""></option>${opts.map(o => `<option value="${esc(o.k)}"${val(q.n) === o.k ? ' selected' : ''}>${esc(o.k)}</option>`).join('')}</select></li>`).join('')}</ul></section>`; }
+      const pick = q => `<select data-q="${q.n}" aria-label="Answer ${q.n}"><option value=""></option>${opts.map(o => `<option value="${esc(o.k)}"${val(q.n) === o.k ? ' selected' : ''}>${esc(o.k)}</option>`).join('')}</select>`;
+      const list = g.options && !g.plan ? `<div class="opt-box${g.variant === 'wordlist' ? ' words' : ''}"><ul>${opts.map(o => `<li><b>${esc(o.k)}</b> ${esc(o.t)}</li>`).join('')}</ul></div>` : '';
+      // a summary with a list of words: the letters go into the gaps
+      if (g.variant === 'wordlist') return `<section class="grp">${head}${list}<div class="g-body summary">${g.title ? `<h4>${esc(g.title)}</h4>` : ''}<ul class="comp">${mine.map(q => `<li>${esc(q.it.q).split('____').join(`<span class="gap"><i>${q.n}</i>${pick(q)}</span>`)}</li>`).join(' ')}</ul></div></section>`;
+      return `<section class="grp">${head}${g.plan ? window.IELTSDraw.plan(g.plan) : ''}${list}<ul class="match${g.plan ? ' onmap' : ''}">${mine.map(q => `<li><i>${q.n}</i><span>${esc(q.it.q)}</span>${pick(q)}</li>`).join('')}</ul></section>`; }
     const tri = g.variant === 'ynng' ? [['Y', 'YES'], ['N', 'NO'], ['NG', 'NOT GIVEN']] : [['T', 'TRUE'], ['F', 'FALSE'], ['NG', 'NOT GIVEN']];
     return `<section class="grp">${head}<ul class="tfng">${mine.map(q => `<li><i>${q.n}</i><span>${esc(q.it.q)}</span><div class="tri" role="group" aria-label="Answer ${q.n}">${tri.map(t => `<label><input type="radio" name="q${q.n}" data-q="${q.n}" value="${t[0]}"${val(q.n) === t[0] ? ' checked' : ''}><span>${t[1]}</span></label>`).join('')}</div></li>`).join('')}</ul></section>`;
   }
@@ -222,29 +238,7 @@
   }
 
   /* ================= Writing ================= */
-  const PAL = ['#0f766e', '#c2571a', '#3b5ba9', '#8a4fb5', '#8a6a12', '#b03a5b'];
-  function chart(c) {
-    const cap = `<figcaption>${esc(c.title)}${c.unit ? ` <span>(${esc(c.unit)})</span>` : ''}</figcaption>`;
-    if (c.type === 'table') return `<figure class="chart">${cap}<div class="tb"><table><thead><tr><th></th>${c.x.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${c.series.map(s => `<tr><th>${esc(s.name)}</th>${s.data.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></figure>`;
-    const legend = names => `<ul class="legend">${names.map((n, i) => `<li><i style="background:${PAL[i % PAL.length]}"></i>${esc(n)}</li>`).join('')}</ul>`;
-    if (c.type === 'pie') {
-      const pies = c.series.map(s => { const tot = s.data.reduce((a, b) => a + b, 0) || 1; let a0 = -Math.PI / 2;
-        const segs = s.data.map((v, i) => { const a1 = a0 + v / tot * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0, p = (a, r) => [(60 + r * Math.cos(a)).toFixed(2), (60 + r * Math.sin(a)).toFixed(2)].join(' '), mid = (a0 + a1) / 2;
-          const out = `<path d="M60 60 L${p(a0, 54)} A54 54 0 ${big} 1 ${p(a1, 54)} Z" fill="${PAL[i % PAL.length]}" stroke="#fff" stroke-width="1"/>${v / tot > 0.06 ? `<text x="${(60 + 34 * Math.cos(mid)).toFixed(1)}" y="${(60 + 34 * Math.sin(mid) + 3).toFixed(1)}" text-anchor="middle" font-size="8" fill="#fff">${v}</text>` : ''}`; a0 = a1; return out; }).join('');
-        return `<div class="pie"><svg viewBox="0 0 120 120" role="img" aria-label="${esc(s.name)}">${segs}</svg><b>${esc(s.name)}</b></div>`; }).join('');
-      return `<figure class="chart">${cap}<div class="pies">${pies}</div>${legend(c.x)}</figure>`;
-    }
-    const W = 640, H = 340, L = 46, R = 14, Tp = 14, B = 44, all = c.series.flatMap(s => s.data), max = Math.max(...all, 1);
-    const step = (() => { const raw = max / 5, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; })(), top = Math.ceil(max / step) * step;
-    const y = v => Tp + (H - Tp - B) * (1 - v / top), n = c.x.length, bw = (W - L - R) / n;
-    let g = ''; for (let v = 0; v <= top + 1e-9; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#dfe7e5"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5b6f6d">${+v.toFixed(2)}</text>`;
-    const xl = c.x.map((x, i) => `<text x="${L + bw * (i + 0.5)}" y="${H - B + 18}" text-anchor="middle" font-size="12" fill="#35585a">${esc(x)}</text>`).join('');
-    let marks = '';
-    if (c.type === 'bar') { const k = c.series.length, w = Math.min(34, bw * 0.8 / k); c.series.forEach((s, si) => s.data.forEach((v, i) => { const x = L + bw * (i + 0.5) - w * k / 2 + w * si; marks += `<rect x="${x.toFixed(1)}" y="${y(v).toFixed(1)}" width="${(w - 2).toFixed(1)}" height="${(H - B - y(v)).toFixed(1)}" fill="${PAL[si % PAL.length]}"><title>${esc(s.name)}, ${esc(c.x[i])}: ${v}</title></rect>`; })); }
-    else c.series.forEach((s, si) => { const pts = s.data.map((v, i) => [L + bw * (i + 0.5), y(v)]); marks += `<polyline points="${pts.map(p => p.map(z => z.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${PAL[si % PAL.length]}" stroke-width="2.5"/>` + pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="${PAL[si % PAL.length]}"><title>${esc(s.name)}, ${esc(c.x[i])}: ${s.data[i]}</title></circle>`).join(''); });
-    const tb = `<details class="chart-data"><summary>The figures as a table</summary><div class="tb"><table><thead><tr><th></th>${c.x.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${c.series.map(s => `<tr><th>${esc(s.name)}</th>${s.data.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
-    return `<figure class="chart">${cap}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">${g}<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="#35585a"/>${marks}${xl}</svg>${legend(c.series.map(s => s.name))}${tb}</figure>`;
-  }
+  const chart = window.IELTSDraw.chart;   // drawn by ../ielts/js/draw.js, shared with the lessons
   function vWriting(T) {
     const Wd = T.writing, tasks = [['t1', 'Task 1', Wd.task1, 150, 20], ['t2', 'Task 2', Wd.task2, 250, 40]];
     const draw = () => {
@@ -327,7 +321,7 @@
     const T = testOf(r.test), out = {}, has = k => r.secs.includes(k);
     if (has('L')) out.L = SC.markSection(T, 'L', r.ans.L);
     if (has('R')) out.R = SC.markSection(T, 'R', r.ans.R);
-    if (has('W')) { const mk = (key, task, D) => { const M = SC.measure(r.ans.W[key], task, { prompt: D.prompt, labels: D.chart ? D.chart.x.concat(D.chart.series.map(x => x.name), [D.chart.title]) : [] }), ai = r.ai && r.ai[key] || null, bands = SC.blend(M, ai); return { M, ai, bands, band: SC.taskBand(bands) }; };
+    if (has('W')) { const mk = (key, task, D) => { const M = SC.measure(r.ans.W[key], task, { kind: D.chart && D.chart.type, prompt: D.prompt, labels: D.chart ? D.chart.x.concat(D.chart.series.map(x => x.name), [D.chart.title]) : [] }), ai = r.ai && r.ai[key] || null, bands = SC.blend(M, ai); return { M, ai, bands, band: SC.taskBand(bands) }; };
       out.W = { t1: mk('t1', 'w1', T.writing.task1), t2: mk('t2', 'w2', T.writing.task2) }; out.W.band = SC.writingBand(out.W.t1.band, out.W.t2.band); }
     if (has('S')) { const answers = speakAnswers(T, r.ans.S), M = SC.measure(answers.map(a => a.text).join('\n'), 's', { answers }), ai = r.ai && r.ai.s || null, bands = SC.blend(M, ai); out.S = { M, ai, bands, band: SC.taskBand(bands), answers }; }
     return out;
@@ -348,7 +342,7 @@
 
   /* ================= the result ================= */
   let TREE = null;
-  const tree = () => TREE || (TREE = fetch('../ielts/data/tree.json?v=1').then(x => x.json()).then(t => { const by = {}; t.stages.forEach(S => S.topics.forEach(Tp => Tp.lectures.forEach(L => { by[L.id] = { title: L.title, code: L.code, stage: S.label }; }))); return by; }).catch(() => ({})));
+  const tree = () => TREE || (TREE = fetch('../ielts/data/tree.json?v=2').then(x => x.json()).then(t => { const by = {}; t.stages.forEach(S => S.topics.forEach(Tp => Tp.lectures.forEach(L => { by[L.id] = { title: L.title, code: L.code, stage: S.label }; }))); return by; }).catch(() => ({})));
   const CRITN = task => SC.CRIT[task];
   // criterion by criterion: the band, what it looks like, what was counted, what to do, and what the next band needs
   function critHtml(task, x, text, D) {
@@ -369,9 +363,10 @@
   }
   // the answer's measures beside the model answer's, so the gap is easy to see
   function cmpHtml(task, M, D) {
-    const Mm = SC.measure(D.model, task, { prompt: D.prompt, labels: D.chart ? D.chart.x.concat(D.chart.series.map(s => s.name)) : [] }), yn = v => v ? 'yes' : 'no';
+    const Mm = SC.measure(D.model, task, { kind: D.chart && D.chart.type, prompt: D.prompt, labels: D.chart ? D.chart.x.concat(D.chart.series.map(s => s.name)) : [] }), yn = v => v ? 'yes' : 'no';
     const rows = [['Words', M.words, Mm.words], ['Paragraphs', M.paragraphs, Mm.paragraphs]].concat(task === 'w1'
-      ? [['An overview', yn(M.overview), yn(Mm.overview)], ['Figures quoted', M.figures, Mm.figures], ['Comparisons', M.compares, Mm.compares]]
+      ? D.chart.type === 'process' ? [['An overview', yn(M.overview), yn(Mm.overview)], ['Words that show the order', M.order, Mm.order], ['Passive verbs', M.passives, Mm.passives]]
+      : [['An overview', yn(M.overview), yn(Mm.overview)], ['Figures quoted', M.figures, Mm.figures], ['Comparisons', M.compares, Mm.compares]]
       : [['Your position stated', yn(M.position), yn(Mm.position)], ['A conclusion', yn(M.conclusion), yn(Mm.conclusion)], ['An example', yn(M.example), yn(Mm.example)]],
       [['Different linking words', M.linkCount, Mm.linkCount], ['Less common words', M.long, Mm.long], ['Complex structures per sentence', Math.round(M.complexPer * 10) / 10, Math.round(Mm.complexPer * 10) / 10]]);
     return `<h4>Your answer beside the band 8 model</h4><div class="cmp-wrap"><table class="cmp"><thead><tr><th></th><th>Yours</th><th>Model</th></tr></thead><tbody>${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
@@ -395,7 +390,7 @@
         ${r.overall != null ? `<h1>Overall band <b>${fmtBand(r.overall)}</b></h1>` : `<h1>${NAME[r.secs[0]]} band <b>${fmtBand(r.bands[r.secs[0]])}</b></h1>`}
         <div class="bands">${['L', 'R', 'W', 'S'].filter(k => r.bands[k] != null).map(k => `<div><b>${fmtBand(r.bands[k])}</b><span>${NAME[k]}</span>${r.raw[k] != null ? `<small>${r.raw[k]} / 40</small>` : `<small>estimate</small>`}</div>`).join('')}</div>
         <p class="muted">An estimate for practice, not an examiner's score.${C.L && Object.keys(r.read || {}).length ? ' Some Listening scripts were read, not heard, so that band flatters you.' : ''}</p></header>
-      <section class="tr-card study"><h2>What to study next</h2>${r.study.length ? `<ol>${r.study.map(s => { const L = by[s.id]; return `<li><a href="${LESSONS}#${s.id}"><b>${L ? esc(L.stage + ' ' + L.code) : esc(s.id)}</b><span>${L ? esc(L.title) : 'Open the lesson'}</span><small>${esc(s.why)}</small></a></li>`; }).join('')}</ol><p class="muted">The same list is on the IELTS lessons home page.</p>` : '<p>Nothing stood out as weak. Try the other test, or look at the answers you lost below.</p>'}</section>
+      <section class="tr-card study"><h2>What to study next</h2>${r.study.length ? `<ol>${r.study.map(s => { const L = by[s.id]; return `<li><a href="${LESSONS}#${s.id}"><b>${L ? esc(L.stage + ' ' + L.code) : esc(s.id)}</b><span>${L ? esc(L.title) : 'Open the lesson'}</span><small>${esc(s.why)}</small></a></li>`; }).join('')}</ol><p class="muted">The same list is on the IELTS lessons home page.</p>` : '<p>Nothing stood out as weak. Try another test, or look at the answers you lost below.</p>'}</section>
       ${['L', 'R'].filter(k => C[k]).map(k => `<section class="tr-card"><h2>${NAME[k]} <i class="score">${C[k].raw} / 40 · band ${fmtBand(C[k].band)}</i></h2><ul class="types">${typeRows(C[k])}</ul>${reviewHtml(T, k, C[k], r)}</section>`).join('')}
       ${C.W ? `<section class="tr-card"><h2>Writing <i class="score">band ${fmtBand(C.W.band)}</i></h2><p class="muted">Task 2 counts twice as much as Task 1.</p>
         ${[['t1', 'Task 1', 'w1', T.writing.task1], ['t2', 'Task 2', 'w2', T.writing.task2]].map(([key, name, task, D]) => `<div class="wtask"><h3>${name} <i class="score">band ${fmtBand(C.W[key].band)} · ${C.W[key].M.words} words</i></h3>${critHtml(task, C.W[key], r.ans.W[key], D)}

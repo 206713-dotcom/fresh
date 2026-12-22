@@ -30,18 +30,32 @@
   }
 
   /* ================= one written answer against the key ================= */
-  const tidy = s => String(s == null ? '' : s).toLowerCase().replace(/[’‘]/g, "'").replace(/[“”"]/g, '').replace(/\s*-\s*/g, ' ').replace(/[.,;!?]+$/g, '').replace(/\s+/g, ' ').trim();
+  const neat = s => figures(String(s == null ? '' : s).toLowerCase().replace(/[’‘]/g, "'").replace(/[“”"]/g, '').replace(/\s*-\s*/g, '-').trim());
+  const tidy = s => neat(s).replace(/-/g, ' ').replace(/[.,;!?]+$/g, '').replace(/\s+/g, ' ').trim();
   // 14th March = 14 March, £45.00 = £45 = 45, 1,200 = 1200, per cent = %
   const loose = s => tidy(s).replace(/(\d)(st|nd|rd|th)\b/g, '$1').replace(/(\d),(\d{3})\b/g, '$1$2').replace(/[£$€]\s*/g, '').replace(/\.00\b/g, '').replace(/\s*(per cent|percent)\b/g, '%').replace(/\bpounds?\b|\bdollars?\b|\beuros?\b/g, '').replace(/\s+/g, ' ').trim();
   const isNum = w => /^[£$€]?\d[\d,.:/%]*(st|nd|rd|th|am|pm)?$/i.test(w);
   function lev(a, b) { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 3; let prev = Array.from({ length: n + 1 }, (_, j) => j);
     for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; } return prev[n]; }
+  // numbers written as words become figures: twenty-four = 24, nine = 9, a hundred and twenty = 120
+  const UNIT = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+  function figures(s) {
+    const ws = String(s).split(/\s+/), out = []; let i = 0;
+    while (i < ws.length) {
+      let v = null, j = i; const one = w => UNIT.indexOf(w);
+      const tens = () => { const p = String(ws[j]).split('-'), t = TENS.indexOf(p[0]); if (t >= 0) { let n = 20 + t * 10; if (p.length === 2 && one(p[1]) > 0 && one(p[1]) < 10) n += one(p[1]); else if (p.length > 1) return null; else if (one(ws[j + 1]) > 0 && one(ws[j + 1]) < 10) { n += one(ws[j + 1]); j++; } j++; return n; } if (one(ws[j]) >= 0) return one(ws[j++]); return null; };
+      if (ws[j] === 'a' && ws[j + 1] === 'hundred') { v = 1; j++; } else v = tens();
+      if (v == null && ws[j] === 'hundred') { v = 100; j++; } else if (v != null && ws[j] === 'hundred') { v *= 100; j++; const k = j; if (ws[j] === 'and') j++; const r = tens(); if (r != null) v += r; else j = k; }
+      if (v == null) { out.push(ws[i]); i++; } else { out.push(String(v)); i = j; }
+    }
+    return out.join(' ');
+  }
   // { ok, why }: why is '' | 'blank' | 'limit' | 'spelling' | 'wrong'
   function checkText(given, accepted, limit) {
     const g = tidy(given); if (!g) return { ok: false, why: 'blank' };
     const want = accepted.map(loose), got = loose(g);
     if (want.includes(got)) {
-      const ws = g.split(' '), words = ws.filter(w => !isNum(w)).length, nums = ws.length - words;
+      const ws = neat(given).replace(/[.,;!?]+$/g, '').split(/\s+/), words = ws.filter(w => !isNum(w)).length, nums = ws.length - words;
       if (limit && (words > limit.words || nums > 1 || (nums && !limit.number && !accepted.some(a => /\d/.test(a))))) return { ok: false, why: 'limit' };
       return { ok: true, why: '' };
     }
@@ -84,11 +98,14 @@
   const CONCLUDE = /\b(in conclusion|to conclude|to sum up|in summary|all in all|on balance|overall,)\b/i;
   const EXAMPLE = /\b(for example|for instance|such as|to illustrate|a good example|namely)\b/i;
   const COMPARE = /\b(than|whereas|while|compared (?:with|to)|in contrast|by contrast|twice|double|half|the highest|the lowest|the largest|the smallest|the most|the least|more than|less than|fewer than|similar|respectively|as (?:much|many|high|low) as)\b/gi;
+  // a process: words that show the order of the stages, and passive verbs
+  const ORDER = /\b(first(?:ly)?|next|then|once|before|after(?:wards| that)?|when|following this|at (?:the next|this) stage|the (?:first|second|third|next|last|final) (?:stage|step)|subsequently|finally|lastly|begins?|beginning|ends?|ending|until)\b/gi;
+  const PASSIVE = /\b(?:is|are|been|being)\s+(?:(?:\w+ly|then|also|not|still|first|next)\s+)?(?:\w+ed|made|put|taken|spun|kept|left|sent|cut|sold|ground|held|fed|driven|built|brought|bought)\b/gi;
   const TREND = /\b(rose|risen|rise|increased?|grew|grown|growth|climbed|fell|fallen|fall|decreased?|declined?|dropped|drop|remained|stayed|stable|steady|steadily|fluctuated?|peaked|peak|plateau|levelled off|doubled|halved|overtook|sharply|gradually|slightly|dramatically|significantly|rapidly)\b/gi;
   const COMMON = new Set('the of and to a in is it that for on with as are this be by was have has not but they you at or from an more their can will there which one all were would other people some what when about them these many than so if no do out up who its also into very much most only such should could may our we i he she his her my your then any had been because how each both over between after before where while does did being those too own same just like us me him'.split(' '));
   const count = (s, re) => (String(s).match(re) || []).length;
 
-  // task: 'w1' | 'w2' | 's' (the whole speaking transcript). o: { prompt, min (words asked for), answers (speaking: [{ part, text }]) }
+  // task: 'w1' | 'w2' | 's' (the whole speaking transcript). o: { kind (the Task 1 picture: 'process' is marked on order and passives, not on figures), prompt, min (words asked for), answers (speaking: [{ part, text }]) }
   function measure(text, task, o) {
     o = o || {}; text = String(text || '');
     const w = WORDS(text), n = w.length, sents = SENTS(text), paras = PARAS(text), low = ' ' + text.toLowerCase().replace(/\s+/g, ' ') + ' ';
@@ -105,7 +122,8 @@
     const overLink = LINK.filter(l => count(low, new RegExp('\\b' + l + '\\b', 'g')) >= 4 && l.length > 3).slice(0, 2);
     const copied = o.prompt ? (() => { const p = new Set(WORDS(o.prompt).filter(x => !COMMON.has(x))); return content.length ? content.filter(x => p.has(x)).length / content.length : 0; })() : 0;
     const M = { longWords: [...long].slice(0, 12), task, words: n, sentences: sents.length, paragraphs: paras.length, links, linkCount: links.length, ttr, long: long.size, longShare: n ? long.size / n : 0, avgSent, complexPer, slips, slipRate: n ? slips / n * 100 : 0, repeated, overLink, copied,
-      overview: OVERVIEW.test(text), position: POSITION.test(text), conclusion: CONCLUDE.test(text), example: EXAMPLE.test(text), figures: count(text, /\d+(?:[.,]\d+)?\s*%?/g), compares: count(text, COMPARE), trends: count(text, TREND) };
+      overview: OVERVIEW.test(text), position: POSITION.test(text), conclusion: CONCLUDE.test(text), example: EXAMPLE.test(text), figures: count(text, /\d+(?:[.,]\d+)?\s*%?/g), compares: count(text, COMPARE), trends: count(text, TREND),
+      process: task === 'w1' && o.kind === 'process', order: count(text, ORDER), passives: count(text, PASSIVE) };
     const min = o.min || (task === 'w1' ? 150 : task === 'w2' ? 250 : 0);
     M.min = min; M.short = min ? n < min : false;
 
@@ -114,7 +132,10 @@
     const plainAt = task === 'w1' ? 0.4 : 0.7;   // a report on data needs fewer joining words than an argument
     const gram = clamp(5.2 + (task === 'w1' ? 0.4 : 0) + (complexPer - plainAt) * 1.4 + (avgSent > 13 && avgSent < 30 ? 0.5 : -0.3) - M.slipRate * 0.9, 3.5, 8);
     let task1, coh;
-    if (task === 'w1') {
+    if (M.process) {
+      task1 = 5 + (M.overview ? 1 : -0.5) + (M.order >= 5 ? 0.7 : M.order >= 3 ? 0.3 : -0.6) + (M.passives >= 6 ? 0.8 : M.passives >= 3 ? 0.3 : -0.6);
+      coh = 5 + (paras.length >= 3 ? 0.8 : paras.length === 2 ? 0.3 : -0.5) + (M.order >= 6 ? 0.9 : M.order >= 4 ? 0.5 : M.order >= 2 ? 0 : -0.6) - overLink.length * 0.3;
+    } else if (task === 'w1') {
       task1 = 5 + (M.overview ? 1 : -0.5) + (M.figures >= 6 ? 0.6 : M.figures >= 3 ? 0.2 : -0.8) + (M.compares >= 4 ? 0.6 : M.compares >= 2 ? 0.3 : -0.3) + (M.trends >= 4 ? 0.3 : 0);
       coh = 5 + (paras.length >= 3 ? 0.8 : paras.length === 2 ? 0.3 : -0.5) + (links.length >= 6 ? 0.9 : links.length >= 4 ? 0.5 : links.length >= 2 ? 0 : -0.6) - overLink.length * 0.3;
     } else if (task === 'w2') {
@@ -154,9 +175,15 @@
       if (M.short) add('ta', `You wrote ${M.words} words. ${t === 'w1' ? 'Task 1' : 'Task 2'} asks for at least ${M.min}, and a short answer loses marks for ${t === 'w1' ? 'Task Achievement' : 'Task Response'}.`, t === 'w1' ? 'W1:TA' : 'W2:dev');
       if (M.copied > 0.6) add('ta', 'Much of your answer repeats the words of the question. Copied wording is not counted: put the question into your own words.', t === 'w1' ? 'W1:TA' : 'W2:frame');
       if (t === 'w1') {
-        if (!M.overview) add('ta', 'There is no clear overview. Add one or two sentences, beginning “Overall,”, that give the main trend or the biggest difference without figures. Without it Task Achievement stays at about band 5.', 'W1:TA');
+        if (!M.overview && M.process) add('ta', 'There is no clear overview. Add one or two sentences, beginning “Overall,”, that say how many stages there are and where the process starts and ends. Without it Task Achievement stays at about band 5.', 'W1:process');
+        else if (!M.overview) add('ta', 'There is no clear overview. Add one or two sentences, beginning “Overall,”, that give the main trend or the biggest difference without figures. Without it Task Achievement stays at about band 5.', 'W1:TA');
+        if (M.process) {
+          if (M.passives < 4) add('ta', 'A process is described mostly in the present simple passive, because who does it does not matter: “the fruit is washed”, not “they wash the fruit”.', 'W1:process');
+          if (M.order < 4) add('cc', 'Show the order of the stages with words such as first, once, at the next stage and finally, and mention every stage.', 'W1:process');
+        } else {
         if (M.figures < 4) add('ta', 'Support each main feature with figures from the chart. You gave very few.', 'W1:data');
         if (M.compares < 2) add('ta', 'The task says “make comparisons where relevant”. Compare the categories (higher than, twice as many, whereas), do not only list them.', 'W1:data');
+        }
         if (M.position) add('ta', 'Task 1 is a report: describe what the data shows and leave out your own opinion.', 'W1:TA');
       } else {
         if (!M.position) add('ta', 'Your own position is not stated clearly. Say what you think in the introduction and keep to it.', 'W2:TR');
@@ -170,7 +197,7 @@
       if (M.avgAnswer < 18) add('cc', `Your Part 1 and Part 3 answers average ${Math.round(M.avgAnswer)} word${Math.round(M.avgAnswer) === 1 ? '' : 's'}. Extend them: answer, give a reason, add an example.`, M.avgAnswer < 10 ? 'S:P1' : 'S:P3');
       if (M.part2Words < 150) add('cc', `Your Part 2 talk was ${M.part2Words} words, about ${Math.max(1, Math.round(M.part2Words / 130 * 6) / 6 * 60 | 0)} seconds of speech. Aim to keep going for the full two minutes (about 230 to 260 words) by covering every point on the card.`, 'S:P2');
     }
-    if (M.linkCount < (t === 'w2' ? 4 : 3)) add('cc', 'Few linking words or phrases were found. Show how ideas connect: however, as a result, for example, whereas.', t === 's' ? 'S:FC' : 'W:CC');
+    if (!M.process && M.linkCount < (t === 'w2' ? 4 : 3)) add('cc', 'Few linking words or phrases were found. Show how ideas connect: however, as a result, for example, whereas.', t === 's' ? 'S:FC' : 'W:CC');
     if (M.overLink.length) add('cc', `“${M.overLink.join('” and “')}” ${M.overLink.length > 1 ? 'are' : 'is'} used again and again. Vary your linking words, and let some sentences follow on without one.`, t === 's' ? 'S:FC' : 'W:CC');
     if (M.repeated.length) add('lr', `You repeat “${M.repeated.join('”, “')}” many times. Use a synonym, a pronoun or a different word form.`, t === 's' ? 'S:LR' : 'W:LR');
     if (M.ttr < 0.5 || M.longShare < 0.04) add('lr', 'The range of vocabulary is narrow. Use more precise, less common words and natural collocations for the topic.', t === 's' ? 'S:LR' : 'W:LR');
@@ -205,7 +232,7 @@
     const E = { ta: [], cc: [], lr: [], gra: [] }, t = M.task, yes = (v, a, b) => v ? a : b;
     if (!M.words) return E;
     if (t === 'w1') {
-      E.ta.push(`${M.words} words (at least ${M.min} asked).`, yes(M.overview, 'An overview sentence was found.', 'No overview sentence was found (one that starts “Overall,” or “In general,”).'), `${M.figures} figure${M.figures === 1 ? '' : 's'} from the chart quoted, ${M.compares} comparison${M.compares === 1 ? '' : 's'} made.`);
+      E.ta.push(`${M.words} words (at least ${M.min} asked).`, yes(M.overview, 'An overview sentence was found.', 'No overview sentence was found (one that starts “Overall,” or “In general,”).'), M.process ? `${M.order} word${M.order === 1 ? '' : 's'} that show${M.order === 1 ? 's' : ''} the order of the stages, ${M.passives} passive verb${M.passives === 1 ? '' : 's'}.` : `${M.figures} figure${M.figures === 1 ? '' : 's'} from the chart quoted, ${M.compares} comparison${M.compares === 1 ? '' : 's'} made.`);
       if (M.position) E.ta.push('It gives a personal opinion, which a Task 1 report should not.');
     } else if (t === 'w2') {
       E.ta.push(`${M.words} words (at least ${M.min} asked).`, yes(M.position, 'Your own position is stated.', 'No clear statement of your own position was found.'), yes(M.conclusion, 'There is a conclusion.', 'No conclusion was found.'), yes(M.example, 'Ideas are supported with an example.', 'No example was found (“For example, …”).'));
