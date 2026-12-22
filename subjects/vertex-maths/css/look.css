@@ -190,7 +190,7 @@
 }
 .pq-prompt { max-width: 44em; }
 /* a film never grows taller than the window */
-.tp-main .mqv-player:not(:fullscreen) { max-width: max(560px, calc((100svh - 250px) * 16 / 9)); margin-inline: auto; }
+.tp-main .mqv-player:not(:fullscreen) { max-width: max(560px, calc((100svh - 330px) * 16 / 9)); margin-inline: auto; }
 /* a mock in progress */
 .mk-clock { font-size: 24px; }
 .mk-prompt, .page-test-run .q-prompt, .page-unit-check .q-prompt { font-size: 19px; }
@@ -226,6 +226,19 @@
 
 /* ------------------------------------------------------------------ 7 print */
 @media print { .page > .page-head { min-height: 0 !important; padding: 0 !important; background: none !important; } .qt-no::after, .lect-head::after { display: none !important; } .app .main { zoom: 1; } }
-.tp-m-foot .btn { flex-wrap: nowrap; border-radius: 999px; font-size: 14px; }
+.rail.toc .tp-m-foot .btn, .rail.toc .tp-m-foot .btn:hover { display: inline-flex; width: auto; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; font-weight: 500; font-size: 14px; }
 .lecture dt, .lecture .chip, .sc-axis, .sc text, .tmap .small, .q-kind { font-size: 13px; }
 @media (min-width: 700px) { .pq-choices:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* words that stand on the sky itself, not on a card, in a darker blue so they read */
+.qt-sub, .qt-meta, .subbar .crumbs, .subbar .crumbs li[aria-current], .page-head .crumbs, .page-head .crumbs *, .section-head .muted, .page > .muted, .mk-credit, .home-more > .hm-local, .page-head .muted:not(.card *) { color: #1d3a59; }
+.page > .page-head .lead, .qt-head .page-head > p:not(.kicker):not(.crumbs), .hm-sec > header > p:not(.kicker) { color: #1d3a59; }
+:root, :root[data-theme] { --faint: #4d6780; }
+.qt-row b { color: color-mix(in srgb, var(--tone, var(--accent)) 82%, #0a2440); }
+.subbar .crumbs a, .page-head .seg-btn { color: #1d3a59; }
+/* speed drill: the round beside the choice of topic, so the question is in view the moment it starts */
+@media (min-width: 1100px) {
+  .page-drill { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 20px; align-items: stretch; }
+  .page-drill > .page-head { grid-column: 1 / -1; }
+  .page-drill > .dr-pick { margin: 0; }
+  .page-drill > .dr-stage { display: grid; } .page-drill > .dr-stage > .card { align-content: center; margin: 0; display: grid; justify-items: center; }
+}
