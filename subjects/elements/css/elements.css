@@ -334,7 +334,7 @@ body.gated.nostage .gate { background: radial-gradient(120% 80% at 70% 40%, #0b2
 .qt tr:first-child th, .qt th:first-child { background: #f5f5f7; font-weight: 600; }
 @media (max-width: 560px) { .qt { font-size: 14px; display: block; overflow-x: auto; } .qt th, .qt td { padding: 5px 8px; } }
 .q-form { display: flex; gap: 12px; flex-wrap: wrap; }
-.q-in { flex: 1 1 260px; min-height: 56px; padding: 0 16px; border-radius: 16px; border: 1.5px solid var(--rule); font: 400 21px var(--sf); color: var(--ink); background: #fff; }
+.q-in { flex: 1 1 260px; min-width: 0; min-height: 56px; padding: 0 16px; border-radius: 16px; border: 1.5px solid var(--rule); font: 400 21px var(--sf); color: var(--ink); background: #fff; }
 .q-in:focus { border-color: var(--blue-l); outline: none; box-shadow: 0 0 0 4px rgba(0,113,227,.14); transition: box-shadow .2s ease, border-color .2s ease; }
 .q-form .pill { min-height: 56px; padding: 0 28px; }
 .q-how { color: var(--gray2); font-size: 14px; margin: 10px 0 0; }
