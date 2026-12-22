@@ -188,12 +188,12 @@ function progress() {
     return prompt && records.length ? [link("#timed/" + id, prompt) + " · " + records.length + " saved"] : [];
   });
   const revisionPanel = revisions.length ? panel("Paragraph revisions",list(revisions)) : "";
-  const count = saved.lessons.length;
+  const course = LitCourse.progress();
   const recallScores = Object.entries(recallTopics).filter(([id])=>saved.scores["recall/"+id]!==undefined);
   const recallPanel = recallScores.length ? panel("Text and poetry recall scores",list(recallScores.map(([id,topic])=>
     link("#mcq/"+id,topic.title)+" · "+saved.scores["recall/"+id]+" / "+topic.questions.length))) : "";
-  const poems = Object.entries(anthologySets).filter(([,set])=>set.years.includes(saved.examYear)).flatMap(([id,set])=>set.poems.map(([author,title],i)=>({key:id+"/"+i,author,title})));
   const mine = typeof poemProgress === "function" ? poemProgress() : {};
+  const poems = Object.entries(anthologySets).filter(([id,set])=>set.years.includes(saved.examYear) && (id==="volume-1" || Object.keys(mine).some(key=>key.startsWith(id+"/")))).flatMap(([id,set])=>set.poems.map(([author,title],i)=>({key:id+"/"+i,author,title})));
   const studied = poems.filter(p=>mine[p.key]);
   const poemPanel = panel("Poems line by line",'<p>'+studied.length+' of '+poems.length+' poems in your anthology studied.</p><progress aria-label="Poems studied" max="'+poems.length+'" value="'+studied.length+'"></progress>'+
     (studied.length?list(studied.map(p=>link("#poem/"+p.key,p.title)+" · "+(mine[p.key].out?"best quiz "+mine[p.key].best+" / "+mine[p.key].out:"quiz not tried yet"))):'<p><a href="#anthology">Open the anthology to start</a>.</p>'));
@@ -201,9 +201,17 @@ function progress() {
   const average = quizzed.length ? Math.round(100*quizzed.reduce((sum,p)=>sum+mine[p.key].best/mine[p.key].out,0)/quizzed.length) : null;
   const stat = (value,label,href) => '<a class="review-stat" href="'+href+'"><b>'+value+'</b><span>'+label+'</span></a>';
   const toFix = window.LitMistakes ? LitMistakes.count() : 0;
-  const stats = '<div class="review-stats">'+stat(toFix,toFix===1?"mistake to fix":"mistakes to fix","#mistakes")+stat(count+"/"+lessons.length,"lessons done","#lessons")+stat(studied.length+"/"+poems.length,"poems studied","#anthology")+
+  const stats = '<div class="review-stats">'+stat(toFix,toFix===1?"mistake to fix":"mistakes to fix","#mistakes")+stat(course.done+"/"+course.total,"lessons done","#course")+stat(studied.length+"/"+poems.length,"poems studied","#anthology")+
     stat(quizzed.length,"poem quizzes taken","#anthology")+stat(average===null?"–":average+"%","average best poem quiz","#anthology")+'</div>';
-  return stats+practicePanel+revisionPanel+recallPanel+poemPanel+panel("Lesson progress",'<p>'+count+' of '+lessons.length+' lessons completed.</p><progress aria-label="Completed lessons" max="'+lessons.length+'" value="'+count+'"></progress>'+ (count?list(saved.lessons.map(id=>lesson(id)).filter(Boolean).map(l=>link("#lesson/"+l[1],l[2]))):'<p><a href="#lessons">Choose a lesson to get started</a>.</p>'))+
+  const topicPanel = panel("Your topics",'<ul class="lit-topics">'+course.topics.map(t=>'<li><a href="#t/'+t.id+'"><b>'+t.name+'</b><span>'+t.done+' / '+t.total+'</span><i style="--w:'+Math.round(t.done/t.total*100)+'%"></i></a>'+
+    (t.next?'<small>'+(t.done?"Next: ":"Start with: ")+link("#l/"+t.next.id,t.next.title)+'</small>':'<small>All done. '+link("#cards/"+t.id,"Go over its flashcards")+'</small>')+'</li>').join("")+'</ul>');
+  const timedStarted = Object.keys(timedDrafts).reverse().flatMap(id=>{
+    const [topic, number] = id.split("/"), q = timedTopics[topic]?.questions[number];
+    return q ? [link("#timed/"+id,q.prompt)] : [];
+  }).slice(0,8);
+  const drafts = [...course.drafts.map(d=>link("#l/"+d.id,d.title)+" · "+d.words+(d.words===1?" word":" words")),...timedStarted];
+  const draftPanel = drafts.length ? panel("Answers you have started",list(drafts)) : "";
+  return stats+topicPanel+draftPanel+practicePanel+revisionPanel+recallPanel+poemPanel+
     panel("Best quiz scores",list(categories.map(c=>link("#practice/"+c.id,c.title)+" · "+(saved.scores[c.id]===undefined?"Awaiting first attempt":saved.scores[c.id]+" / "+quizzes[c.id].length)))+'<p>'+(storageFailed?"Browser storage is unavailable. Progress will last for this session.":"Progress and study activity are stored in this browser.")+'</p><p>Lessons opened: '+(saved.activity.lessonViews||0)+' · Quizzes submitted: '+(saved.activity.quizSubmissions||0)+'</p>');
 }
 
@@ -232,7 +240,7 @@ const descriptions = {
   strategies:"Make a revision plan and practise the decisions you will face under exam conditions.",
   resources:"Find official exam materials and print study resources for offline revision.",
   about:"English Study Desk is an independent revision site for students, teachers and families.",
-  progress:"Review your completed lessons and best quiz scores on this device.",
+  progress:"What you have done, topic by topic, and what to open next. Saved on this device.",
   mistakes:"Every multiple-choice question you got wrong, in the quizzes, lesson checks and poem quizzes. Get one right and it leaves the list."
 };
 const views = {
@@ -289,22 +297,19 @@ function render() {
     if (a.hash==="#"+(route==="lesson"?"lessons":route==="video"?"videos":["timed","quotes"].includes(route)?"practice":route)) a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");
   });
-  // On narrow screens, slide the section strip so the current tab is in view.
-  setTimeout(()=>{
-    const strip = document.querySelector("nav.gallery-links");
-    const on = strip?.querySelector(route === "poem" ? 'a[href="#anthology"]' : route === "video" ? 'a[href="#videos"]' : 'a[aria-current="page"]');
-    if (strip && on && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = on.offsetLeft - strip.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
-  }, 80);
-  document.body.dataset.litRoute = route; // lets CSS mark Anthology as the current tab on poem pages
+  document.body.dataset.litRoute = route;
   $("#home").hidden = route !== "home";
   $("#page").hidden = route === "home";
-  $("#home-progress").textContent = saved.lessons.length ? saved.lessons.length+" of "+lessons.length+" lessons completed." : "Your lesson and quiz progress will appear here.";
+  const course = LitCourse.progress();
+  $("#home-progress").textContent = course.done ? course.done+" of "+course.total+" lessons done." : "Your lesson and quiz progress will appear here.";
   const lastPoem = typeof poemProgress === "function" ? Object.entries(poemProgress()).filter(([,mine])=>mine.seen).sort((a,b)=>b[1].seen-a[1].seen)[0] : null;
   const lastEntry = lastPoem && anthologySets[lastPoem[0].split("/")[0]]?.poems[lastPoem[0].split("/")[1]];
   const resume = $("#lit-resume");
-  if (resume) {
-    resume.hidden = !lastEntry;
-    if (lastEntry) { resume.href = "#poem/"+lastPoem[0]; resume.querySelector("b").textContent = lastEntry[1]+" · "+lastEntry[0]; }
+  if (resume) { // the last lesson or line-by-line poem, whichever was opened later
+    const last = lastEntry && !(course.last?.at > lastPoem[1].seen) ? {href:"#poem/"+lastPoem[0],name:lastEntry[1]+" · "+lastEntry[0]}
+      : course.last ? {href:"#l/"+course.last.id,name:course.last.title+(course.last.poet ? " · "+course.last.poet : "")} : null;
+    resume.hidden = !last;
+    if (last) { resume.href = last.href; resume.querySelector("b").textContent = last.name; }
   }
   $("#home-exam-year").innerHTML = examYearPicker();
   $("#home-exam-year .exam-year").onchange = updateExamYear;
@@ -317,7 +322,7 @@ function render() {
     : route === "video" ? " / "+link("#videos",titles.videos)+" / "+link("#texts/"+sub,setTextGuides[sub].title) : "";
   if (currentLesson) count("lessonViews");
   $("#page").innerHTML = '<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1>'+(guide || ["poem","video","videos"].includes(route) ? '' : '<p class="intro">'+(descriptions[route] || '')+'</p>')+
-    (currentLesson ? lessonView(sub) : route === "poem" ? poemLinesView(sub, detail) : route === "videos" ? LitVideo.hub() : route === "video" ? LitVideo.lessonView(sub, Number(detail)) : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id));
+    (currentLesson ? lessonView(sub) : route === "poem" ? poemLinesView(sub, detail) : route === "videos" ? LitVideo.hub(sub) : route === "video" ? LitVideo.lessonView(sub, Number(detail)) : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id));
   if (currentLesson) wireLessonCheck(sub);
   if (currentLesson) $("#complete").onclick = () => {
     saved.lessons.push(sub);
