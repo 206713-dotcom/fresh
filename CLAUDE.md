@@ -171,6 +171,11 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 ### Coordinated Science (subjects/coordinated-science)
 - New questions and worked examples are only ever added at the end of each list: saved answers are keyed by topic and position (`fresh:coordsci:v1`). Supplement items are marked `sup`.
 
+### Key Notes (subjects/key-notes)
+- One card for each part of the syllabus in every IGCSE subject, like Biology's quick revision notes (asked for by Linze, December 2026): exam-ready points, the key words marked, one Watch out, links to the lesson and its questions. One page at `#<subject>`, `#<subject>/<card code>`; subjects, colours and sites are in subjects.js. Biology and Design & Technology keep theirs on their own sites and are only linked.
+- Notes are data/<subject>.json (format in FORMAT.md). When a subject's teaching or syllabus changes, change its cards too. Run `node scripts/check-key-notes.mjs` and `node --test tests/key-notes.test.mjs`, and raise `V` in kn.js and its `?v=` in index.html.
+- Every subject's first page has a Key notes link (Linze, December 2026); keep it when redesigning one. Physics has its cards here, linked from the Science hub; Twistor itself does not link to them: that needs its maintainer.
+
 ### Fresh Practical (practical/)
 - 3D labs where students do the IGCSE practicals themselves: Chemistry (practical/chemistry, 0620) and Physics (practical/physics, 0625), both listed on practical/index.html. One engine, practical/chemistry/lab.js (three.js r128 in practical/vendor), serves both: Physics loads it and lab.css from ../chemistry. When changing lab.js, bump `lab.js?v=` in both index.html files and check both labs.
 - Physics practicals (practical/physics/physics.js) end the Paper 5/6 way: analogue readings are typed from a magnified scale and checked to about one division, digital ones are recorded for the student, then a results table, a graph with a line of best fit and its gradient, and an answer checked against the student's own graph, then the lab's true value. Hidden values change every visit.

@@ -18,7 +18,8 @@
     ] },
     { t: 'Look up', c: '#16a37f', items: [
       ['⚛️', 'Periodic Table', 'All 118 elements, with data', '#periodic-table'],
-      ['🔎', 'Dictionary', 'Every term and exact definition', '#dictionary']
+      ['🔎', 'Dictionary', 'Every term and exact definition', '#dictionary'],
+      ['📝', 'Key notes', 'IGCSE: the facts to know for every part', '../key-notes/#chemistry']
     ] },
     { t: 'You and your class', c: '#8b5cf6', items: [
       ['📈', 'Tracker', 'Your record and progress', '#record'],

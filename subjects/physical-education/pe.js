@@ -207,6 +207,7 @@ async function home() {
     <a class="panel nea-card neac" href="#/guide#nea" style="color:inherit"><span class="big">40%</span><div><span class="kicker">Non-exam assessment</span><h3>Practical performance and analysis</h3><p>Three activities and a written analysis and evaluation of performance. See how it is marked.</p></div><span class="btn small">Read the guide</span></a>
     <div class="sec-head"><h2>Tools</h2></div>
     <div class="tools-grid">
+      ${tool('../key-notes/#physical-education', '<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>', 'Key notes', 'Every topic on short cards: the facts, the words to use and the mistake to avoid.')}
       ${tool('#/terms', '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>', 'Key terms', `All ${counts.terms} definitions, searchable, or as flashcards.`)}
       ${tool('#/formulas', '<svg viewBox="0 0 24 24"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg>', 'Formulas and data', 'Cardiac output, training zones, levers, with calculators and drills.')}
       ${tool('#/mock', '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>', 'Mock exams', 'A fresh 78-mark paper each time, timed, marked with the mark scheme.')}

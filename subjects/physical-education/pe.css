@@ -86,8 +86,9 @@ button { cursor: pointer; }
   .bar { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
   .bar-search { order: 3; flex-basis: 100%; max-width: none; }
   .bar-tools { margin-left: auto; }
-  .bar-tab { padding: 6px 11px; }
+  .bar-tab { padding: 6px 9px; } .bar-tab .dot { display: none; }
 }
+@media (max-width: 380px) { .tool { width: 33px; } }
 
 main { display: block; padding: 34px 0 64px; outline: none; }
 .foot { width: var(--w); margin: 0 auto; padding: 22px 0 90px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: grid; gap: 8px; }
@@ -141,7 +142,7 @@ main { display: block; padding: 34px 0 64px; outline: none; }
 .nea-card h3 { font-size: 19px; }
 .nea-card p { color: var(--ink-2); font: 400 15px/1.5 var(--body); }
 .nea-card .big { font: 300 34px/1 var(--display); color: var(--nea); }
-.tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tools-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
 .tcard-tool { display: block; padding: 18px; color: var(--ink); transition: transform .15s, box-shadow .15s; }
 .tcard-tool:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); color: var(--ink); }
 .tcard-tool .ic { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 10px; border-radius: 12px; background: var(--tint); color: var(--accent); }
@@ -366,7 +367,7 @@ dl.terms dd { font: 400 16px/1.55 var(--body); color: var(--ink-2); }
   .hero { grid-template-columns: 1fr; }
   .papers, .two, .cols-2, .mock-pick { grid-template-columns: 1fr; }
   .tcards { grid-template-columns: 1fr 1fr; }
-  .tools-grid { grid-template-columns: 1fr 1fr; }
+  .tools-grid { grid-template-columns: 1fr 1fr; } .tools-grid > :last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   :root { --w: calc(100% - 24px); }

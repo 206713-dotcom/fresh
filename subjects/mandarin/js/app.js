@@ -89,6 +89,7 @@
   // the student's own course first (js/track.js); with no answer yet, every part
   const TR = () => window.XYTrack;
   const mine = () => (TR() && TR().get() ? TR().order(IDX.stages) : IDX.stages);
+  const keyNotes = () => { const I = TR() && TR().info(); return '../key-notes/#' + ({ fl: 'chinese-first-language', sl: 'chinese-second-language' }[I && I.lang] || 'mandarin'); };   // the notes of the student's own course
   const others = () => (TR() && TR().get() ? TR().others(IDX.stages) : []);
 
   /* ---------- start screen: the tone model ---------- */
@@ -126,6 +127,7 @@
     $('#trackNow').innerHTML = I ? `You are learning <b>${esc(I.name)} Chinese</b>, ${esc(I.yearName)}. <button type="button" class="chip" data-track>Change</button>` : `<button type="button" class="chip" data-track>What are you learning? Choose your course</button>`;
     $('#stagePick').innerHTML = M.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lesson')}</i></a>`).join('');
     $('#tabs').innerHTML = M.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
+    $('#knLink').href = $('#knStart').href = keyNotes();
     if (first) return;
     homeBuilt = false; const host = $('#homeMore'); if (host) host.innerHTML = '';
     if (!startEl.hidden) homeMore(); else route();
@@ -176,7 +178,7 @@
         <ol class="hm-how">${[['First look', 'The whole lesson in a few sentences, before any detail.'], ['Notes', 'Every idea in order, with example sentences you can listen to.'], ['New words', 'Characters, pinyin and meaning. They all go into Vocabulary and Flashcards.'], ['What earns the marks', 'The phrases examiners reward, with a mode that hides them so you can test yourself.'], ['Check yourself', 'Original exam-style questions, marked here on your device.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
       <section class="hm-sec"><header><p class="kicker">${M.length === 1 ? 'Your course' : 'The parts of your course'}</p><h2>Start where you are.</h2></header><div id="hmResume"></div>
         <div class="hm-stages" id="hmStages"></div></section>
-      <footer class="hm-foot"><a href="#mandarin">All lessons</a><a href="#videos">Videos</a><a href="#level">Level test</a><a href="#vocabulary">Vocabulary</a><a href="#flashcards">Flashcards</a><a href="#${P.list[0][4]}">Exam papers</a><a href="#mocks">Mock papers</a><a href="#start" data-track>Change course</a><a href="#about">About this site</a><a href="${FRESH_HOME}">Fresh home</a></footer>`;
+      <footer class="hm-foot"><a href="#mandarin">All lessons</a><a href="#videos">Videos</a><a href="#level">Level test</a><a href="#vocabulary">Vocabulary</a><a href="#flashcards">Flashcards</a><a href="${keyNotes()}">Key notes</a><a href="#${P.list[0][4]}">Exam papers</a><a href="#mocks">Mock papers</a><a href="#start" data-track>Change course</a><a href="#about">About this site</a><a href="${FRESH_HOME}">Fresh home</a></footer>`;
     if (!host._on) host._on = 1, host.addEventListener('click', e => {
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else hmWord(); Snd.tick(); return; }
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) {
