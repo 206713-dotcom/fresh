@@ -1,0 +1,231 @@
+/* Vertex Maths: the finishing layer, loaded last. It only restyles; the pages, the player and the content are as before.
+   1 sizes (the whole site grows with the window), 2 still line drawings (img/look, each one worked out exactly),
+   3 plain labels, 4 rows that fill, 5 page by page, 6 phones, 7 print. */
+
+/* ------------------------------------------------------------------ 1 sizes */
+:root, :root[data-theme] { --z: 1; --w: min(1760px, calc(100% - 80px)); }
+@media (min-width: 1400px) { :root, :root[data-theme] { --w: min(1760px, calc(100% - 104px)); } }
+@media (min-width: 1860px) { :root, :root[data-theme] { --z: 1.12; } }
+@media (min-width: 2300px) { :root, :root[data-theme] { --z: 1.3; } }
+@media (min-width: 3000px) { :root, :root[data-theme] { --z: 1.7; } }
+@media (max-width: 980px) { :root, :root[data-theme] { --w: calc(100% - 56px); } }
+@media (max-width: 760px) { :root, :root[data-theme] { --w: calc(100% - 32px); } }
+@media (min-width: 1860px) {
+  .app .main, .app .subbar, .footer-in, .qb.topbar, .app .sidebar, .dlg, .toasts { zoom: var(--z); }
+  .app .main .mqv-player { zoom: calc(1 / var(--z)); }                     /* the player measures the screen itself */
+  .rail { max-height: calc(100vh / var(--z) - 96px); }
+  .app .sidebar, .drawer-open .app .sidebar { max-height: calc(100dvh / var(--z)); }
+  .dlg { max-height: min(calc(88vh / var(--z)), 860px); }
+  .qh { min-height: min(700px, calc((100svh - 130px) / var(--z))); }
+  .qh-cv { height: clamp(320px, calc(50vh / var(--z)), 520px); }
+  .app .main .page-head h1, .app .main h1.page-title { font-size: 60px; }
+  .app .main .qh h1 { font-size: 80px; }
+  .app .main .hm-sec > header h2, .section-head h2 { font-size: 40px; }
+}
+.footer-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 48px; }
+.footer-in > * { max-width: 44em; margin: 0; }
+@media (max-width: 800px) { .footer-in { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+
+/* ------------------------------------------------------------------ 2 line drawings */
+.page { --art: none; }
+.page-problems { --art: url(../img/look/euler.svg); }
+.page-mock, .page-mock-challenge { --art: url(../img/look/rose.svg); }
+.page-drill { --art: url(../img/look/times.svg); }
+.page-review { --art: url(../img/look/golden.svg); }
+.page-path { --art: url(../img/look/hilbert.svg); }
+.page-formulas { --art: url(../img/look/pascal.svg); }
+.page-past-papers, .page-mock-real { --art: url(../img/look/ford.svg); }
+.page-competitions { --art: url(../img/look/stars.svg); }
+.page-me { --art: url(../img/look/petals.svg); }
+.page-test { --art: url(../img/look/cobweb.svg); }
+.page-mock-history { --art: url(../img/look/strings.svg); }
+.page-cards { --art: url(../img/look/roots.svg); }
+.page-gear { --art: url(../img/look/hypo.svg); }
+.page:not(.page-topics) > .page-head { position: relative; min-height: 190px; padding-right: 320px; align-content: center; background: var(--art) right 12px center / auto 190px no-repeat; }
+.page > .page-head > div { min-width: 0; }
+.page > .page-head > .seg { justify-self: start; }
+.page > .page-head h1 { margin-bottom: 8px; }
+@media (max-width: 1000px) { .page:not(.page-topics) > .page-head { min-height: 150px; padding-right: 180px; background-size: auto 150px; background-position: right center; } }
+
+/* a unit's own drawing, in its colour, filling the band beside its topics */
+.qt-unit { grid-template-columns: 168px minmax(0, 1fr); }
+.tone-sky { --fig: url(../img/look/times.svg); }
+.tone-violet { --fig: url(../img/look/roots.svg); }
+.tone-amber { --fig: url(../img/look/pascal.svg); }
+.tone-mint { --fig: url(../img/look/euler.svg); }
+.tone-rose { --fig: url(../img/look/gnomon.svg); }
+.qt-no { position: relative; grid-template-rows: auto auto 1fr; }
+.qt-no::after, .lect-head::after { content: ""; background: var(--tone); -webkit-mask: var(--fig) center / contain no-repeat; mask: var(--fig) center / contain no-repeat; }
+.qt-no::after { width: 136px; height: 136px; margin-top: 6px; }
+.qt-no svg { display: none; }
+.lect-head, :root[data-theme] .lect-head { position: relative; }
+.lect-head::after { display: block; position: absolute; right: 0; top: -8px; width: 124px; height: 124px; opacity: .8; }
+.app .main .lect-head h1 { padding-right: 140px; }
+.lect-tags, .lect-head .crumbs { padding-right: 140px; }
+
+/* ------------------------------------------------------------------ 3 plain labels, nothing small */
+.kicker, .eyebrow, .sb-k, .side-h, .filters-label, .rail h4, .first-look .lbl, .hm-q-from, .tp-len, .lect-nav small, .mh-k, .qt-row i, .qt-row i.qt-film,
+.today-next-label, .rh-label, .ans-dl dt, .ex-label, .pr-tool-label, .pm-label, .gs-slot, .mk-badge, .tm-unit h3 { letter-spacing: 0; text-transform: none; font-size: 14px; }
+.ans-dl dt, .pm-label, .gs-slot, .mk-badge, .rh-label, .ex-label, .chip-sm, .stage-pick i, .hm-stage small, .rail.toc button small, .hm-link small,
+.lect-nav small, .me-day, .mk-yr-best, .qt-row i, .fs-fact dt, .gear-fine, .crate-odds th, .crate-odds td, .main .small, .sc-pill, .ans-n, .ch-num, .mh-ax { font-size: 13px; }
+.main .small.muted, .filters-label, .qt-main h2 small { font-size: 14px; }
+.kicker, .eyebrow { font-size: 15px; }
+.mk-badge { color: var(--accent); font-weight: 500; }
+
+/* ------------------------------------------------------------------ 4 rows that fill: as many columns as the row's cards need */
+.cp-tracks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cp-track .chip { white-space: normal; }
+.news-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.st-steps { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.dr-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.imo-topics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.badges { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.mk-grid { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+.mk-grid:has(> :nth-child(15):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pp-grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pp-grid:has(> :nth-child(9):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mk-strat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pb-grid { grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); }
+@media (min-width: 1240px) {
+  /* mock papers: each competition is as wide as its number of papers, so the rows close up */
+  .mk-groups { display: flex; flex-wrap: wrap; gap: 26px 22px; }
+  .mk-group { flex: 1 1 200px; min-width: 0; margin: 0; }
+  .mk-group:has(.mk-grid > :nth-child(2):last-child) { flex: 2 1 400px; }
+  .mk-group:has(.mk-grid > :nth-child(3):last-child) { flex: 3 1 600px; }
+  .mk-group:has(.mk-grid > :nth-child(n+4)) { flex: 1 1 100%; }
+  .mk-group { display: grid; grid-template-rows: auto 1fr; }
+  .mk-group .mk-grid { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; }
+  .mk-group .section-head { flex-wrap: wrap; }
+}
+@media (max-width: 1239px) {
+  .news-list, .imo-topics, .st-steps { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .badges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cp-tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mk-grid:has(> :nth-child(15):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :is(.mk-grid, .pp-grid):has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  :is(.mk-grid, .pp-grid):has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  :is(.mk-grid, .pp-grid):has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
+}
+@media (max-width: 700px) {
+  .dr-pick, .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .dr-pick > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .mk-grid:has(> :nth-child(15):last-child), .mk-strat, .pp-grid:has(> :nth-child(9):last-child) { grid-template-columns: minmax(0, 1fr); }
+  :is(.mk-grid, .pp-grid):has(> :nth-child(5):last-child) { grid-template-columns: minmax(0, 1fr); }
+  :is(.mk-grid, .pp-grid):has(> :nth-child(5):last-child) > :nth-child(n) { grid-column: auto; }
+}
+@media (max-width: 560px) { .news-list, .imo-topics, .st-steps, .cp-tracks { grid-template-columns: minmax(0, 1fr) !important; } }
+
+/* ------------------------------------------------------------------ 5 page by page */
+/* home */
+.hm-strip > div { display: grid; align-content: center; }
+.hm-board { padding: 18px; }
+@media (min-width: 1240px) { .qh { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .hm-board { grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); } }
+/* topics */
+.qt-list { column-gap: 36px; }
+@media (min-width: 1860px) { .qt-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* a topic: the lesson, with what goes with it beside it on a large screen */
+@media (min-width: 1500px) {
+  .lecture { grid-template-columns: 280px minmax(0, 1fr) 260px; gap: 30px; }
+  .learn { max-width: 44em; margin-inline: auto; }
+}
+@media (min-width: 1860px) {
+  .lect-more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lecture:not(:has(#panel-watch:not([hidden]))) .lect-col { grid-template-columns: minmax(0, 1fr) 330px; align-items: start; }
+  .lecture:not(:has(#panel-watch:not([hidden]))) .lect-more { grid-template-columns: minmax(0, 1fr); }
+  .rail { font-size: 15px; } .rail.toc button { font-size: 15px; }
+}
+/* a test in progress: the question on the left, the answer bar beside it; no hard band across the page */
+.page-test-run .run-head, .page-unit-check .run-head { margin: 0 0 16px; padding: 14px 22px 16px; border: 1px solid var(--edge); border-radius: 16px; background: rgb(255 255 255 / 0.94); box-shadow: var(--shadow-2); }
+.page-test-run :is(.run-top, .run-progress, .run-slot), .page-unit-check :is(.run-top, .run-progress, .run-slot) { max-width: none; }
+.run-progress { background: rgb(10 36 64 / 0.1); }
+.run-progress > span { background: var(--navy); }
+@media (min-width: 1000px) {
+  .page-test-run .run-slot:has(> .run-answer), .page-unit-check .run-slot:has(> .run-answer) { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+  .page-test-run .run-slot > *, .page-unit-check .run-slot > * { grid-column: 1; }
+  .page-test-run .run-slot > .run-answer, .page-unit-check .run-slot > .run-answer { grid-column: 2; grid-row: 1; flex-direction: column; align-items: stretch; padding: 20px; border-radius: 16px; background: var(--glass); }
+  .run-slot > .run-answer .run-btns { display: grid; } .run-slot > .run-answer .run-btns .btn-primary { order: -1; }
+}
+/* results: what happened beside what to do next */
+.result-hero { gap: 28px; }
+@media (min-width: 1240px) {
+  .page-mock-result, .page-test-result { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; align-items: stretch; }
+  .page-mock-result > *, .page-test-result > * { grid-column: 1 / -1; }
+  .page-mock-result > .result-hero + .section, .page-mock-result > .section:has(> .mr-units), .page-test-result > .track-card { grid-column: auto; }
+  .page-mock-result > .section:has(.mk-fb, .mr-units) { display: grid; grid-template-rows: auto 1fr; }
+  .page-mock-result .mr-units { align-content: space-around; }
+  .page-test-result > .track-card { margin: 20px 0 0; }
+  .page-test-result > .track-card:not(:has(~ .track-card)):nth-child(2) { grid-column: 1 / -1; }
+}
+@media (min-width: 1700px) { .answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; } .answers > .ans { margin: 0; } }
+/* my path: each step on one line */
+@media (min-width: 900px) {
+  .tl-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: center; }
+  .tl-card > * { grid-column: 1; }
+  .tl-card > .btn-row { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+}
+/* review: today's reviews and the mistakes notebook side by side */
+.review-body { max-width: none; }
+@media (min-width: 1100px) {
+  .review-body:has(> .section) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px; align-items: start; }
+  .review-body > .section { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; }
+}
+/* a real paper before the start: its rules use the row */
+.mk-realstart { max-width: none; padding: 26px 30px; }
+@media (min-width: 900px) { .mk-realstart .mk-tips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 32px; } }
+/* paper cards */
+.mk-facts { flex-wrap: wrap; white-space: nowrap; font-weight: 500; font-size: 15px; }
+.mk-years { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); }
+.mk-year { justify-content: center; padding-inline: 4px; flex-wrap: wrap; }
+.mk-foot { flex-wrap: wrap; } .mk-foot > .small { white-space: nowrap; }
+.mk-groups { margin-top: 44px; }
+.mk-daily, .mk-filter { margin-top: 18px; }
+@media (min-width: 900px) { .start-points { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.filters-row .seg { flex-wrap: nowrap; }
+/* one problem: the similar ones beside the idea behind it */
+@media (min-width: 1240px) {
+  .page-problem { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; align-items: stretch; }
+  .page-problem > * { grid-column: 1 / -1; margin: 0; }
+  .page-problem > .pq-similar, .page-problem > .pq-topic { grid-column: auto; }
+  .page-problem > .pq-similar:not(:has(~ .pq-topic)), .page-problem > .pq:has(+ .pq-topic) + .pq-topic { grid-column: 1 / -1; }
+}
+.pq-prompt { max-width: 44em; }
+/* a film never grows taller than the window */
+.tp-main .mqv-player:not(:fullscreen) { max-width: max(560px, calc((100svh - 250px) * 16 / 9)); margin-inline: auto; }
+/* a mock in progress */
+.mk-clock { font-size: 24px; }
+.mk-prompt, .page-test-run .q-prompt, .page-unit-check .q-prompt { font-size: 19px; }
+@media (min-width: 1240px) { /* the choices beside the question */
+  .mk-q:has(> .mk-choices) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); gap: 16px 36px; align-items: start; }
+  .mk-q:has(> .mk-choices) > * { grid-column: 1; }
+  .mk-q > .mk-qhead, .mk-q:has(> .mk-choices) > .mk-choices ~ * { grid-column: 1 / -1; }
+  .mk-q > .mk-choices { grid-column: 2 !important; grid-row: 2 / span 3; }
+}
+@media (max-width: 1060px) { .mk-layout > .mk-slot { order: -1; } }
+/* a crate's price on a button that is not ready yet */
+.crate-open[disabled] { opacity: 1; background: #5b7590 !important; border-color: #5b7590 !important; }
+.crate-open[disabled] .crate-cost { background: #fff; color: var(--ink); }
+/* the toolkit */
+@media (min-width: 1860px) { .ntk-grid { gap: 40px; } }
+/* the entrance film's lines */
+#introCap span, #introHud { letter-spacing: 0; text-transform: none; }
+
+/* ------------------------------------------------------------------ 6 phones */
+@media (max-width: 900px) { .qt-unit { grid-template-columns: 104px minmax(0, 1fr); } .qt-no::after { width: 84px; height: 84px; } }
+@media (max-width: 600px) {
+  .page:not(.page-topics) > .page-head { min-height: 0; padding-right: 0; background-size: auto 96px; background-position: right top; }
+  .page > .page-head h1 { min-height: 88px; padding-right: 108px; display: flex; align-items: center; }
+  /* a unit's band lies across the top of its card, the drawing at the end of it */
+  .qt-unit { grid-template-columns: minmax(0, 1fr); }
+  .qt-no { grid-template: auto / auto 1fr; justify-items: start; align-items: center; padding: 8px 16px; border-right: 0; border-bottom: 1px solid rgb(10 36 64 / 0.07); }
+  .qt-no::after { grid-column: 2; grid-row: 1; justify-self: end; width: 64px; height: 64px; margin: 0; }
+  .sheet > .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .sheet > .tabs .tab { justify-content: center; }
+  .lect-head::after { width: 84px; height: 84px; top: 0; }
+  .lect-tags, .lect-head .crumbs, .app .main .lect-head h1 { padding-right: 92px; }
+}
+
+/* ------------------------------------------------------------------ 7 print */
+@media print { .page > .page-head { min-height: 0 !important; padding: 0 !important; background: none !important; } .qt-no::after, .lect-head::after { display: none !important; } .app .main { zoom: 1; } }
+.tp-m-foot .btn { flex-wrap: nowrap; border-radius: 999px; font-size: 14px; }
+.lecture dt, .lecture .chip, .sc-axis, .sc text, .tmap .small, .q-kind { font-size: 13px; }
+@media (min-width: 700px) { .pq-choices:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
