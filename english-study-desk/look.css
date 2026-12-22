@@ -454,3 +454,96 @@ body[data-edition="literature"] #page .lk-band :is(.lc-yr, .lc-code) { font-size
 body[data-edition="literature"] #page .lc-cards { max-width: 1240px; margin-inline: auto; } body[data-edition="literature"] #page .lc-cards :is(.panel, .fcs) { max-width: none; }
 body[data-edition="literature"] #page .lit-mis-empty { max-width: none; }
 .history-gallery[data-edition="literature"] #page .lk-band .lc-title small { font-size: max(1.05rem, .44em); }
+
+/* ---------- larger screens: the pages run to the edges of the window and everything on them grows with it ---------- */
+:root body.history-gallery[data-edition="literature"] { --z: 1; }
+@media (min-width: 1360px) {
+  :root body.history-gallery[data-edition="literature"] { --gallery-content-width: 92%; --gallery-gutter: 4%; --gallery-hero-edge: 4%; }
+  #history-home .lk-hero-in, .history-gallery[data-edition="literature"] #history-home .lk-hero .start-top { box-sizing: border-box; width: 92%; max-width: none; margin-inline: auto; padding-inline: 0; }
+  #history-home .home-more { box-sizing: border-box; width: 92%; max-width: none; margin-inline: auto; }
+  #history-home .home-more > .lit-start { width: 100%; }
+  .lk-band .lk-band-in, body[data-edition="literature"]:not([data-lit-route="course"]) #page .lk-band-in, body[data-lit-route="course"] #page:has(.lc-lecture) .lk-band-in { width: 92%; max-width: none; padding-inline: 0; }
+  .lk-band:not(.has-book) .lk-band-art { width: 56%; }
+  #page .lc-page, body[data-edition="literature"] #page .lc-cards { box-sizing: border-box; width: 92%; max-width: none; padding-inline: 0; }
+  #page .lc-lecture { box-sizing: border-box; width: 92%; max-width: none; padding-inline: 0; }
+  .history-gallery[data-edition="literature"] .gallery-foot { padding-inline: 4%; }
+  .history-gallery[data-edition="literature"] .gallery-nav-inner { box-sizing: border-box; width: 92%; max-width: none; margin-inline: auto; padding-inline: 0; }
+  /* the shelf stays four books wide; the spare width goes to the words beside them on the page's rows below */
+  .lk-shelf .lk-cover, .lk-label { width: min(100%, calc((100svh / var(--z) - 23rem) * .714)); }
+  .lk-shelf .lk-cover { justify-self: center; }
+}
+@media (min-width: 1700px) {
+  :root body.history-gallery[data-edition="literature"] { --z: 1.05; }
+  .history-gallery[data-edition="literature"] :is(#main, .gallery-nav, .gallery-foot) { zoom: var(--z); }
+  /* the film sizes and measures itself, so it is drawn at the window's own scale */
+  #page :is(.lc-film, .vl-player, .stp) { zoom: calc(1 / var(--z)); }
+  .lk-band, #history-home .lk-question::before { margin-inline: calc(50% - 50vw / var(--z)); }
+  #history-home .lk-question::before { inset-inline: 0; }
+  .lk-shelf::before { width: calc(100vw / var(--z)); margin-left: calc(-50vw / var(--z)); }
+  .lk-qart { right: calc(50% - 50vw / var(--z)); }
+  .lc-rail { max-height: calc(100vh / var(--z) - 100px); }
+
+  #history-home .lk-hero-copy { grid-template-columns: minmax(0, 1fr) auto; }
+  .history-gallery[data-edition] #history-home .lk-hero h1 { max-width: none; font-size: 4.5rem; }
+  #history-home .lit-start-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.2rem; }
+  body[data-edition="literature"] #history-home .lit-start-card:nth-child(n) { grid-column: auto; }
+  body[data-edition="literature"] #history-home .lit-start-card:nth-child(n) .lk-cover:nth-child(n + 4) { display: none; }
+  .history-gallery[data-edition="literature"] #history-home .lk-question > .hm-card { max-width: 54rem; padding: 2.4rem 2.6rem; }
+  .history-gallery[data-edition="literature"] #history-home .hm-q-text { font-size: 1.6rem; }
+  .history-gallery[data-edition="literature"] #history-home .lk-question .opts button { min-height: 4.2rem; font-size: 1.2rem; }
+  .history-gallery[data-edition="literature"] #history-home .gallery-exhibit .lk-exhibit { aspect-ratio: 16 / 8; }
+
+  /* a lesson: its menu and contents out at the edges, each part set in two columns */
+  #page .lc-lecture:not(.lc-topicpage) { grid-template-columns: minmax(15rem, 16%) minmax(0, 1fr) minmax(12rem, 13%); gap: 2.2rem; }
+  #page .lc-lecture:not(.lc-topicpage) .lc-sec { columns: 2; column-gap: 3rem; }
+  #page .lc-lecture .lc-sec > :is(h2, .lc-tablewrap, figure, .lf, .lf-scenes, .lc-reader, .lc-vids, .lc-wo, .lc-check, ol:has(> .lc-q), .lc-ms, .lc-minicards, form, textarea, .lc-exam, .lc-cards, .lk-books) { column-span: all; }
+  #page .lc-lecture .lc-sec :is(li, .lc-box, .lc-box p, blockquote, .lc-quote) { break-inside: avoid; } #page .lc-lecture .lc-sec > p { orphans: 3; widows: 3; }
+  #page .lc-lecture .lc-sec > :is(h2 + p, h2 + ul, h2 + ol, h2 + .lc-box) { margin-top: 0; }
+  #page .lc-sheet .lc-sec :is(p, li), #page .lc-first p { max-width: none; }
+  #page .lc-wo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #page .lc-minicards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #page .lc-check ol { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+
+  /* a topic: its lessons in columns */
+  #page .lc-lecture.lc-topicpage { grid-template-columns: minmax(17rem, 18%) minmax(0, 1fr); max-width: none; }
+  .lc-topicpage .lc-llist.lc-big:not(.lk-books) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lc-topicpage .lc-llist.lc-big:not(.lk-books) > .lk-part { grid-column: 1 / -1; }
+  .lc-llist.lc-big.lk-books { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+  #page .lc-page .lc-llist:not(.lc-big) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lk-pick { height: 10rem; }
+
+  /* flashcards: the deck, with the progress beside it */
+  #page .lc-cards .fcx { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.4rem; align-items: stretch; }
+  #page .lc-cards .fcx > * { grid-column: 1 / -1; margin: 0; } #page .lc-cards .fcx > .fcx-study { grid-column: 1; } #page .lc-cards .fcx > .fcx-progress { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr); gap: 1rem; grid-column: 2; }
+  #page .lc-cards .fcx-study { display: grid; align-content: start; gap: 1.4rem; }
+  body[data-edition="literature"] #page .lc-cards .fcs { width: min(100%, 50rem); max-width: none; }
+
+  /* videos, a poem's own page and the exam guide */
+  #page .vl-text:has(> .vl-part) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.4rem; } #page .vl-text:has(> .vl-part) > :not(.vl-part), #page .vl-text > .vl-part:last-child:nth-child(even) { grid-column: 1 / -1; }
+  #page .vl-wrap { grid-template-columns: minmax(0, 1fr) 24%; }
+  #page .vl-check ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; } body[data-edition="literature"] #page .vl-check li { max-width: none; margin: 0; }
+  body[data-edition="literature"] #page .poem-study { width: 100%; max-width: none; }
+  #page .poem-study-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+  /* subjects/english-literature.html: the two questions side by side */
+  .history-gallery[data-edition="literature"] .edition-interior .study .topic { grid-template-columns: 15rem minmax(0, 1fr) minmax(0, 1.5fr); gap: 0 1.8rem; }
+  .study .topic > :not(.lk-cover) { grid-column: 2 / -1; } .study .topic > .practice { grid-column: auto; align-self: start; }
+  /* the reviews: more poems, pairs and questions to a row */
+  body[data-edition="literature"] #page .lp-page .lp-poem > :not(summary) { max-width: none; }
+  #page .lp-pairs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #page .lp-page .lc-sec:has(> .lp-poem) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem 1.1rem; }
+  #page .lp-page .lc-sec:has(> .lp-poem) > :is(:not(.lp-poem), .lp-poem[open]) { grid-column: 1 / -1; } #page .lp-page .lc-sec > .lp-poem { margin: 0; }
+  #page .ln-parts > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  #page .ln-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #page .ln-bank { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #page .lp-quiz ol, #page .lp-quiz { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1900px) { :root body.history-gallery[data-edition="literature"] { --z: 1.1; } }
+@media (min-width: 2200px) { :root body.history-gallery[data-edition="literature"] { --z: 1.16; } }
+@media (min-width: 2500px) { :root body.history-gallery[data-edition="literature"] { --z: 1.24; } }
+@media (min-width: 3000px) { :root body.history-gallery[data-edition="literature"] { --z: 1.5; } }
+@media (min-width: 3700px) { :root body.history-gallery[data-edition="literature"] { --z: 1.85; } }
+
+body[data-edition="literature"] #page .exam-choice { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; } body[data-edition="literature"] #page .exam-choice > select { box-sizing: border-box; flex: 0 1 18rem; width: auto; min-width: 0; max-width: 100%; }
+/* the film's poster lies over the board, so a tap anywhere on it plays the film */
+#page .lf2 .lf2-poster:not([hidden]) { z-index: 2; }
