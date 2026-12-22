@@ -522,7 +522,7 @@ const LitVideo = (() => {
   function topicCard(id, i, state, next) {
     const guide = setTextGuides[id], entry = guide.entries[i], key = entry[0], v = get(id, i);
     const seen = state.seen[key] || 0, done = state.done[key], score = state.scores[key], total = setTextPath[id]?.units?.[key]?.check?.length;
-    const status = done ? "✓ Done" : seen > 0.02 ? "Watched " + Math.round(seen * 100) + "%" : i === next ? "▶ Up next" : "🎬 Ready";
+    const status = done ? "✓ Done" : seen > 0.02 ? "Watched " + Math.round(seen * 100) + "%" : i === next ? "▶ Up next" : "Ready";
     return `<a class="panel ps-topic vl-topic${done ? " is-done" : ""}${i === next ? " is-next" : ""}" href="#video/${id}/${i + 1}">
       <span class="ps-n">${esc(setTextLabel(guide, entry))} · ${mmss(v.dur)}</span><b>${esc(entry[1])}</b>
       <small>${status}${score !== undefined && total ? " · " + score + "/" + total : ""}</small>

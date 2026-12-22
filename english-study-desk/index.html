@@ -195,7 +195,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
       <div><b data-lit-n="lessons"></b><span>Lessons</span></div><div><b data-lit-n="films"></b><span>Films</span></div><div><b data-lit-n="poems"></b><span>Set poems</span></div><div><b data-lit-n="topics"></b><span>Topics</span></div><div><b data-lit-n="lessons"></b><span>Exam-style questions</span></div><div><b>0475</b><span>Syllabus code</span></div>
     </section>
     <section class="hm-sec" aria-labelledby="history-timeline-title">
-      <header><p class="kicker">Interactive course guides</p><h2 id="history-timeline-title">Put the steps in order.</h2><p>Choose a topic and move through its stages to see how the ideas fit together.</p></header>
+      <header><h2 id="history-timeline-title">Put the steps in order.</h2><p>Choose a topic and move through its stages to see how the ideas fit together.</p></header>
       <div class="seg" id="history-timeline-tabs" role="group" aria-label="Choose a topic"></div>
       <div id="history-timeline" class="fig"></div>
       <p class="hm-note"><a id="history-timeline-lesson" href="#lessons">Open the lesson <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
@@ -217,32 +217,22 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
     </a>
   </div>
     </section>
-    <section class="hm-sec hm-two" aria-label="Quick practice">
+    <section class="hm-sec lk-question" data-pick="practise" aria-label="Quick practice">
       <article class="hm-card history-panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header>
         <div id="history-home-question"></div>
         <div class="hm-row"><button type="button" class="history-home-chip" id="history-next-question">Another question</button><a class="history-home-chip" href="#mcq">Open the quiz</a></div>
       </article>
-      <article class="hm-card history-panel"><header><p class="kicker">The permanent exhibition</p><h2>Meet a source.</h2></header>
-        <figure class="gallery-pedestal">
-      <div class="gallery-archive-frame">
-        <img src="../subjects/english/literature-bookshop.webp" width="1600" height="900" alt="Literature study collection" loading="lazy">
-      </div>
-      <figcaption class="gallery-caption">
-        <span><strong>Literature study collection</strong><small>Poetry, prose and drama</small></span>
-        <a href="#texts">Browse set texts</a>
-      </figcaption>
-        </figure>
-      </article>
+      <span class="lk-qart" data-art="scene:practise" aria-hidden="true"></span>
     </section>
     <section class="hm-sec" aria-labelledby="history-2027-title">
-      <div class="hm-card history-panel"><header><p class="kicker">Assessment</p><h2 id="history-2027-title">Choose a paper</h2><p>Choose a paper or component to see what it assesses and find practice.</p></header>
+      <div class="hm-card history-panel"><header><h2 id="history-2027-title">Choose a paper</h2><p>Choose a paper or component to see what it assesses and find practice.</p></header>
         <div class="gallery-workbench">
   <section class="gallery-papers history-panel" aria-labelledby="gallery-papers-title">
     <h3 id="gallery-papers-title">Papers and coursework</h3>
     <nav class="gallery-paper-links" aria-label="Literature in English exam papers">
-      <a href="#syllabus"><strong>Paper 1</strong><span>Poetry and prose<small>Prepare both genres</small></span></a>
-      <a href="#syllabus"><strong>Drama</strong><span>Drama papers<small>Check your assessment route</small></span></a>
-      <a href="#skills"><strong>Unseen</strong><span>Unseen analysis<small>Practise reading a new text</small></span></a>
+      <a href="#syllabus" data-pick="poems"><span class="lk-cover" data-art="cover:poems" aria-hidden="true"></span><strong>Paper 1</strong><span>Poetry and prose<small>Prepare both genres</small></span></a>
+      <a href="#syllabus" data-pick="play"><span class="lk-cover" data-art="cover:play" aria-hidden="true"></span><strong>Drama</strong><span>Drama papers<small>Check your assessment route</small></span></a>
+      <a href="#skills" data-pick="essays"><span class="lk-cover" data-art="plate:unseen" aria-hidden="true"></span><strong>Unseen</strong><span>Unseen analysis<small>Practise reading a new text</small></span></a>
     </nav>
   </section>
   <section class="gallery-source" aria-labelledby="gallery-source-title">
@@ -269,7 +259,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
     </section>
     <section class="hm-sec" aria-labelledby="history-course-title">
       <header><p class="kicker">One syllabus</p><h2 id="history-course-title">Start where you are.</h2></header>
-      <div class="hm-stages"><a class="hm-stage history-panel" data-pick="poems" href="#course/poetry"><span class="lk-cover" data-art="plate:v1-14" aria-hidden="true"></span><b>Poetry</b><span>Songs of Ourselves, poem by poem</span><small>Paper 1</small></a><a class="hm-stage history-panel" data-pick="novel" href="#course/prose"><span class="lk-cover" data-art="plate:hb-1" aria-hidden="true"></span><b>Prose</b><span>Hullabaloo in the Guava Orchard</span><small>Paper 1</small></a><a class="hm-stage history-panel" data-pick="play" href="#course/drama"><span class="lk-cover" data-art="plate:md-5" aria-hidden="true"></span><b>Drama</b><span>A Midsummer Night’s Dream</span><small>Drama paper</small></a><a class="hm-stage history-panel" data-pick="essays" href="#course/skills"><span class="lk-cover" data-art="plate:unseen" aria-hidden="true"></span><b>Unseen &amp; essays</b><span>Unseen texts and essay writing</span><small>All papers</small></a></div>
+      <div class="hm-stages"><a class="hm-stage history-panel" href="#course/poetry"><b>Poetry</b><span>Songs of Ourselves, poem by poem</span><small>Paper 1</small></a><a class="hm-stage history-panel" href="#course/prose"><b>Prose</b><span>Hullabaloo in the Guava Orchard</span><small>Paper 1</small></a><a class="hm-stage history-panel" href="#course/drama"><b>Drama</b><span>A Midsummer Night’s Dream</span><small>Drama paper</small></a><a class="hm-stage history-panel" href="#course/skills"><b>Unseen &amp; essays</b><span>Unseen texts and essay writing</span><small>All papers</small></a></div>
       <p id="history-active-course"></p>
       <div class="history-dashboard">
   <section class="history-panel">
@@ -301,7 +291,7 @@ html[data-edition-opening-pending] .edition-film { visibility: visible; }
 </nav></section>
     </section>
     <section class="hm-sec" aria-label="More study resources">
-        <div class="hm-card history-panel"><header><p class="kicker">Study resources</p><h2>Continue studying</h2><p id="home-progress"></p></header>
+        <div class="hm-card history-panel"><header><h2>Continue studying</h2><p id="home-progress"></p></header>
         <div class="hm-row"><a class="history-action" id="resume-study" href="#timed/poetry">Try a poetry question</a><a class="history-home-chip" href="../study-workspaces/?subject=literature#coverage">Reading rooms and essay tools</a><a class="history-home-chip" href="../subjects/english-competitions.html">English competitions</a></div>
         </div><div id="home-cards" class="cards"></div></section>
     <footer class="hm-foot" aria-label="Literature in English tools">
