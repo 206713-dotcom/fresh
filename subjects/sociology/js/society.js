@@ -44,7 +44,7 @@
       dpr = Math.min(window.devicePixelRatio || 1, 2); W = canvas.clientWidth || window.innerWidth; H = canvas.clientHeight || window.innerHeight;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
       wide = W >= 980;
-      box = wide ? { x: W * 0.50, y: H * 0.13, w: W * 0.46, h: H * 0.70 } : { x: W * 0.04, y: H * 0.07, w: W * 0.92, h: H * 0.5 };
+      box = wide ? { x: W * 0.50, y: H * 0.13, w: W * 0.46, h: H * 0.70 } : { x: W * 0.04, y: H * 0.08, w: W * 0.92, h: H * 0.82 };
       apply(idea, true);
     }
     const X = u => box.x + u * box.w, Y = v => box.y + v * box.h, R = Math.min.bind(Math);
@@ -158,7 +158,7 @@
     function curvePt(a, b, u, bend) { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - bend; const x = (1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * mx + u * u * b[0], y = (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * my + u * u * b[1]; return [x, y]; }
     function draw(t, dt) {
       g.clearRect(0, 0, W, H);
-      const age = t - t0, fade = cl(age / 1.2), base = wide ? 1 : 0.3, S = Math.max(3.6, Math.min(6.2, Math.min(box.w, box.h) / 92));
+      const age = t - t0, fade = cl(age / 1.2), base = 1, S = Math.max(3.6, Math.min(6.2, Math.min(box.w, box.h) / 92));
       g.lineCap = 'round';
       if (extra === 'ties') { g.lineWidth = 1; for (const [i, j] of ties) { const a = P[i], b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d > box.w * 0.5) continue; g.globalAlpha = 0.16 * fade * base; g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(a.x, a.y - S * 0.4); g.lineTo(b.x, b.y - S * 0.4); g.stroke(); } }
       if (extra === 'pulses' && st.rings) {
@@ -183,7 +183,7 @@
       }
       // labels
       g.globalAlpha = 1; g.font = `500 ${wide ? 13 : 12}px Jost, system-ui, sans-serif`; g.textBaseline = 'middle';
-      labels.forEach(([txt, x, y, col, al]) => { g.textAlign = al || 'center'; g.globalAlpha = fade * (wide ? 0.95 : 0.7); g.fillStyle = col; g.fillText(txt, x, y); });
+      labels.forEach(([txt, x, y, col, al]) => { g.textAlign = al || 'center'; g.globalAlpha = fade * 0.95; g.fillStyle = col; g.fillText(txt, x, y); });
       if (idea === 'labelling' && st.tagged) { const T = st.tagged, ph = age - st.tagAt; if (ph < 3.6) { g.textAlign = 'center'; g.globalAlpha = cl(ph * 2) * cl((3.6 - ph) * 2) * base; g.fillStyle = PAL.red; g.font = `600 ${wide ? 12 : 11}px Jost, system-ui, sans-serif`; g.fillText('“deviant”', T.x, T.y - S * 4.2); } }
       if (idea === 'mobility') { g.textAlign = 'left'; g.globalAlpha = fade * base * 0.9; g.fillStyle = PAL.cream; g.font = `500 ${wide ? 13 : 12}px Jost, system-ui, sans-serif`; g.fillText(`${st.ups || 0} moves so far`, X(0.66), Y(0.06)); }
       g.globalAlpha = 1;
