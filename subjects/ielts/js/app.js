@@ -190,6 +190,15 @@
       </div></div>`;
   }
 
+  // the pages beside the lessons, each with its sign (the same as in the bar)
+  const sign = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const TOOLS = [
+    ['#start', sign('<path d="M4 20v-4h4v-4h4V8h4V4h4v16z"/>'), 'listen', 'IELTS home', 'The band calculator, what to study next and a question, on one page.'],
+    [TESTS, sign('<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/>'), 'read', 'Test Room', 'Full practice tests with the real timings, marked, with a band for each skill.'],
+    ['#glossary', sign('<path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/>'), 'write', 'Glossary', 'Every IELTS term from every lesson, in one searchable list.'],
+    ['#flashcards', sign('<rect x="3.5" y="6.5" width="13" height="13" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v11"/>'), 'speak', 'Flashcards', 'See the term, say what it means, flip. The ones you miss come back sooner.'],
+    ['#about', sign('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.6v.1"/>'), 'lang', 'About', 'What the site follows, and what it does not do.']
+  ];
   function vHome() {
     document.title = 'IELTS | Fresh';
     const last = BY[store.get('ielts.last', '')];
@@ -201,7 +210,7 @@
         <div class="col-stat"><span>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lesson')}</span><span>${d} done</span></div>
         <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`; }).join('')}</div>
       <div class="study-home">${studyNext(5)}</div>
-      <div class="toolrow"><a class="toolcard panel" href="#start"><b>IELTS home</b><span>The band calculator, what to study next and a question, on one page.</span></a><a class="toolcard panel" href="${TESTS}"><b>Test Room</b><span>Full practice tests with the real timings, marked, with a band for each skill.</span></a><a class="toolcard panel" href="#glossary"><b>Glossary</b><span>Every IELTS term from every lesson, in one searchable list.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>See the term, say what it means, flip. The ones you miss come back sooner.</span></a><a class="toolcard panel" href="#about"><b>About</b><span>What the site follows, and what it does not do.</span></a></div>
+      <div class="toolrow">${TOOLS.map(([href, ico, k, name, text]) => `<a class="toolcard panel" href="${href}" style="--hue:var(--${k})"><i class="tc-ico">${ico}</i><b>${name}</b><span>${text}</span></a>`).join('')}</div>
     </div>`;
   }
 
@@ -211,7 +220,7 @@
     const d = stageDone(S);
     view.innerHTML = `${band({ S, cls: 'is-stage', crumbs: [['#ielts', 'IELTS'], ['', S.label]], top: `<p class="kicker">${S.years} · ${esc(S.spec)}</p>`, h1: S.label, p: `${esc(S.sub)}. ${esc(S.source)}`, art: ART.skill(S.id), more: `
         <div class="stage-meta"><span>${d} of ${S.all.length} lessons done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span>${plural(S.topics.length, 'topic')} · ${S.all.reduce((a, l) => a + l.ns, 0)} ideas · ${S.all.reduce((a, l) => a + l.q, 0)} questions</span></div>` })}<div class="page" style="${hue(S)}">
-      ${S.topics.map(T => `<section class="topic"><div class="topic-no"><b>${T.n}</b></div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lesson')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}
+      ${S.topics.map(T => `<section class="topic"><div class="topic-no"><b>${T.n}</b></div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lesson')}</small></h2><ol class="lect-list n${T.lectures.length}">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}
     </div>`;
   }
 

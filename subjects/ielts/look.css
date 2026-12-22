@@ -105,6 +105,7 @@ h1, h2 { text-wrap: balance; }
 .col-art { display: block; background: var(--hue); aspect-ratio: 4 / 3; } .col-head h2 { font-weight: 600; font-size: 27px; letter-spacing: -.01em; } .col-head p, .col-stat { font-size: 14px; } .col-head h2 a:hover { color: var(--hue); }
 .col ol { margin-left: 12px !important; margin-right: 12px !important; } .col li a { grid-template-columns: 22px 1fr auto; padding: 9px 6px; } .col li a:hover { background: color-mix(in srgb, var(--hue) 10%, #fff); } .col li b { font-weight: 600; font-size: 15px; } .col li span { font-size: 15.5px; } .col li i { font-size: 13.5px; }
 .study-home { margin: 26px 0; } .toolrow { gap: 16px; } .toolcard { border-radius: 16px; transition: transform .18s, box-shadow .18s; } .toolcard:hover { transform: translateY(-3px); box-shadow: var(--lift); } .toolcard b { font-weight: 600; font-size: 19px; } .toolcard span { font-size: 14.5px; }
+.toolcard { grid-template-columns: 52px minmax(0, 1fr); gap: 3px 16px; align-content: center; } .tc-ico { grid-row: 1 / span 2; align-self: center; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--hue); color: #fff; } .tc-ico svg { width: 28px; height: 28px; } .toolcard > b, .toolcard > span { grid-column: 2; }
 .topic { display: block; margin-bottom: 40px; overflow: visible; } .topic-no { display: none; } .topic-main { padding: 0; }
 .topic-main h2 { font-weight: 600; font-size: 29px; letter-spacing: -.015em; justify-content: flex-start; align-items: baseline; margin-bottom: 14px; } .topic-main h2 small { font-size: 15px; font-weight: 400; }
 .lect-list { gap: 14px; margin: 0; } .lect-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -163,11 +164,17 @@ h1, h2 { text-wrap: balance; }
   .band-in, .band.is-lesson .band-in { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 20px; } .fan i { width: 66px; height: 92px; margin-left: -20px; } .fan .mark { width: 32px; height: 32px; }
   .voc-item { grid-template-columns: 24px minmax(120px, 190px) minmax(0, 1fr) auto; }
 }
+@media (min-width: 981px) and (max-width: 1180px) { .start .lede { max-width: 23em; } .scene::after { background: linear-gradient(90deg, rgba(5, 42, 40, .88) 0%, rgba(5, 42, 40, .78) 34%, rgba(5, 42, 40, 0) 60%); } }
+/* three lessons in a topic sit in one row */
+@media (min-width: 1100px) {
+  .lect-list.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lect-list.n3 li:last-child:nth-child(odd) { grid-column: auto; } .lect-list.n3 li { display: grid; }
+  .lect-list.n3 a { grid-template-columns: 132px minmax(0, 1fr); gap: 1px 16px; align-content: center; min-height: 112px; } .lect-list.n3 .row-art { grid-row: 1 / span 3; } .lect-list.n3 a > :not(.row-art):not(.tick) { grid-column: 2; } .lect-list.n3 a > span:not(.row-art):not(.tick) { line-height: 1.25; } .lect-list.n3 b { font-size: 15.5px; }
+}
 /* a tablet held upright: the words, then the scene under them */
 @media (max-width: 1180px) { .voc-list { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 621px) and (max-width: 980px) {
   .hero { display: flex; flex-direction: column; background: #0a4441; } .start-main { padding: 18px 40px 26px; } .start-top { padding: 16px 40px 0; } .scene { order: 2; flex: 1 1 380px; min-height: 340px; } .scene::after { background: linear-gradient(180deg, #0a4441, rgba(10, 68, 65, 0) 20%); }
-  .band-card { order: 3; padding-left: 40px; padding-right: 40px; } .start-foot { order: 4; padding-left: 40px; padding-right: 40px; } .band.is-home .band-copy { max-width: 330px; } .start h1 { font-size: 62px; } .start .lede { font-size: 19px; max-width: 34em; }
+  .band-card { order: 3; padding-left: 40px; padding-right: 40px; } .start-foot { order: 4; padding-left: 40px; padding-right: 40px; } .band.is-home .band-copy { max-width: 330px; } .hm-go-in { width: 350px; } .hm-go::after { background: linear-gradient(90deg, rgba(5, 42, 40, .94), rgba(5, 42, 40, .86) 42%, rgba(5, 42, 40, 0) 68%); } .start h1 { font-size: 62px; } .start .lede { font-size: 19px; max-width: 34em; }
 }
 @media (max-width: 620px) {
   .hero { display: flex; flex-direction: column; background: #0a4441; min-height: 0 !important; } .start-top { padding: 10px 14px 4px; justify-content: flex-start; } .start-top .tool { background: transparent; border-color: rgba(255, 246, 226, .4); height: 38px; }
@@ -189,7 +196,9 @@ h1, h2 { text-wrap: balance; }
   .lect-list a { grid-template-columns: 112px minmax(0, 1fr); gap: 0 14px; padding-right: 12px; align-content: center; min-height: 104px; } .row-art { grid-row: 1 / span 3; } .lect-list a > *:not(.row-art):not(.tick) { grid-column: 2; } .lect-list a > span:not(.row-art):not(.tick) { font-size: 17.5px; line-height: 1.25; } .lect-list b { font-size: 15px; }
   .cards, .cards.n1, .cards.n2, .cards.n4, .cards.n5 { grid-template-columns: minmax(0, 1fr); } .cards.n3 .lcard:last-child, .cards.n5 .lcard:last-child { grid-column: auto; } .lcard-art { height: 170px; }
   .lecture { padding: 14px 10px 70px; } .sheet { padding: 20px 18px 28px; } .first-look { font-size: 18.5px; padding: 18px; } .notes { font-size: 17.5px; } .notes h2 { font-size: 26px; } #quizBlock { margin-left: -18px; margin-right: -18px; padding: 28px 12px 30px; } #quizBlock > h2, #quizBlock > .sub { padding: 0 6px; } .q { padding: 18px 16px; } .q-top { flex-wrap: wrap; align-items: center; } .q-top p { flex: 1 1 100%; } .q-top i { margin-left: auto; }
+  .notes table { font-size: 15px; } .notes :is(th, td) { padding-left: 9px; padding-right: 9px; }
   .try-test { gap: 14px; padding-right: 16px; } .try-test .art { width: 96px; height: 100px; } .try-test b { font-size: 18px; }
+  .bar { position: relative; } .search { position: static; display: flex; align-items: center; } .search svg { position: relative; top: 0; left: 12px; flex: none; margin-right: -16px; } .search input { min-width: 0; flex: 1; } .results { left: 12px; right: 12px; top: 54px; width: auto; } .results a { grid-template-columns: 78px minmax(0, 1fr); }
   .voc-item { grid-template-columns: 24px minmax(0, 1fr); gap: 2px 12px; } .voc-item .en { grid-column: 2; } .fc { min-height: 300px; padding: 60px 22px 26px; }
 }
 @media (pointer: coarse) { .say { width: 44px; height: 44px; } }
@@ -207,7 +216,7 @@ h1, h2 { text-wrap: balance; }
   .rail { max-height: calc(100vh / var(--z) - var(--bar) - 36px); }
   .lecture { grid-template-columns: minmax(260px, 1fr) minmax(0, 4fr) minmax(240px, .9fr); gap: 36px; }
   .rail { font-size: 15px; } .rail-box { padding: 18px 16px; }
-  .fc { max-width: 860px; min-height: 460px; } .fc-term { font-size: 64px; } .fc-en { font-size: 28px; }
+  .fc { max-width: 1120px; min-height: 480px; } .fc-term { font-size: 64px; } .fc-en { font-size: 28px; }
   .prose { max-width: none; display: block; columns: 2; column-gap: 60px; } .prose > * { margin-bottom: 16px; break-inside: avoid; } .prose > h2 { break-after: avoid; }
   .stage-pick { grid-template-columns: repeat(4, 150px); }
   /* a lesson's notes run in two columns under each heading, so lines stay short and tables sit beside the words */
@@ -226,5 +235,7 @@ h1, h2 { text-wrap: balance; }
   .quiz > :last-child:nth-child(odd), .watch > :last-child:nth-child(odd), .formulas > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @container sheet (min-width: 860px) { .notes > .tb-wrap:has(th:nth-child(4)) { column-span: all; } }
-@container sheet (min-width: 860px) and (max-width: 1160px) { .notes > .tb-wrap:has(th:nth-child(3)) { column-span: all; } }
+/* words that lead into a table across the page run across too */
+@container sheet (min-width: 860px) { .notes > p:has(+ .tb-wrap th:nth-child(4)) { column-span: all; } }
+@container sheet (min-width: 860px) and (max-width: 1160px) { .notes > p:has(+ .tb-wrap th:nth-child(3)), .notes > .tb-wrap:has(th:nth-child(3)) { column-span: all; } }
 @media print { .band::before, .band-art, .study-next::after { display: none; } .band { background: none; color: #000; } }
