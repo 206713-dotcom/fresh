@@ -12,7 +12,7 @@
   const XQ = (WL.xq = WL.xq || {});
   WL.xqBank = WL.xqBank || {};
   WL.xqDef = (id, list) => { WL.xqBank[id] = list; };
-  XQ.V = '2';
+  XQ.V = '3';
   XQ.count = (id) => { const c = (WL.xqIdx || {})[id]; return c ? c[0] + c[1] + c[2] : 0; };
   const H = () => (WL.app && WL.app.h) || {};
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
