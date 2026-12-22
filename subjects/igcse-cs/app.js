@@ -165,6 +165,7 @@ function shell(body) {
       <nav class="cs-tools" aria-label="Computer Science">
         ${link(href('revise'), 'Flashcards', route.page === 'revise', due ? `<span class="tb-badge">${due}</span>` : '')}
         ${link(href('terms'), 'Key terms', route.page === 'terms')}
+        ${link('#a-level', 'A Level', false, '', 'A Level Computer Science, Cambridge 9618')}
         ${link('../key-notes/#computer-science', 'Key notes', false)}
         ${link(href('tools'), 'Simulations', route.page === 'tools')}
         ${link(href('test'), 'Tests', route.page === 'test')}
@@ -238,6 +239,7 @@ function home() {
         ${last ? `<a class="btn btn-sun" href="${href('topic', last.id, store.last.tab || 'learn', store.last.sub || '')}">Continue: ${esc(last.title)} →</a>` : `<a class="btn btn-sun" href="${href('topic', '1')}">Start learning →</a>`}
         <a class="btn btn-ghost" href="${href('test')}">Level test</a>
         <a class="btn btn-ghost" href="${href('revise')}">Flashcards</a>
+        <a class="btn btn-ghost" href="#a-level">A Level</a>
       </div>
     </div>
     <div class="lp-board">

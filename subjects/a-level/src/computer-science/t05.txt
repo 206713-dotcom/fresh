@@ -1,0 +1,104 @@
+# 5 | AS | System software
+
+== 5.1 | Operating systems | The software that runs everything else.
+S: Without an operating system, every program would have to control the hardware itself. The OS manages resources, and utilities keep the system healthy.
+<<<
+## Why an operating system?
+!def Operating system (OS) | Software that manages a computer's hardware and gives other programs and the user a way to use it.
+Users need an interface, and programs need common services such as "save this file". The OS hides the details of the hardware.
+
+## Management tasks
+| Task | What the OS does |
+| **Memory** | shares RAM between programs, keeps them apart, uses virtual memory |
+| **File** | keeps folders, names and access rights; allocates space on the disk |
+| **Security** | accounts, passwords, updates, backup |
+| **Hardware** | uses device drivers, sends data to and from devices, handles interrupts and buffers |
+| **Process** | decides which program uses the CPU and for how long; prevents deadlock |
+
+## Utility software
+!def Utility software | A program that helps to manage, maintain or protect a computer.
+| Utility | What it does |
+| **Disk formatter** | prepares a disk: sets up tracks, sectors and the file system |
+| **Virus checker** | scans files, compares them with a database of known viruses, quarantines or deletes |
+| **Defragmenter** | puts the parts of each file next to each other on a hard disk, so they are read faster |
+| **Disk repair** | finds bad sectors and marks them so that they are not used |
+| **File compression** | makes files smaller |
+| **Backup** | copies files automatically, often only those that have changed |
+Do not defragment a solid state drive: it gains nothing, and extra writing wears it out.
+
+## Program libraries
+!def Program library | A collection of tested routines that programmers can use in their own programs.
+**Benefits:** saves time, already tested, written by experts, standard behaviour.
+!def Dynamic link library (DLL) | A library file that is linked to a program only when the program runs.
+| DLL for | DLL against |
+| the executable file is smaller | fails if the DLL is missing or damaged |
+| several programs share one copy in memory | a new version may not work with an old program |
+| can be updated without recompiling the program | a harmful DLL could be put in its place |
+>>>
+W: "Manages memory" is not enough for a mark. Say what it does with it.
+W: Defragmentation moves pieces of files together. It does not delete files or free much space.
+W: Library routines are not whole programs. They are used inside one.
+M: Memory management :: **allocates RAM** to processes and makes sure they **do not use each other's memory**
+M: Defragmenter :: rearranges file blocks so they are **contiguous**, which **reduces head movement**
+M: Benefit of a DLL :: the **executable is smaller**, as code is **loaded only when needed**
+C: Which OS task decides which program uses the CPU next? | file management | *process management | security management | hardware management | It schedules processes.
+C: Which utility should be used on a slow hard disk whose files are in many pieces? | formatter | virus checker | *defragmenter | compression | It joins the pieces.
+C: What happens if you format a disk that holds files? | files are compressed | *access to the files is lost | files are backed up | files are defragmented | The file system is set up again.
+C: A bug is fixed in a DLL. What must be done to the programs that use it? | recompile all of them | *nothing: they use the new version when run | reinstall the OS | convert them to static libraries | They link at run time.
+Q: [4] Explain two benefits to a programmer of using library routines to draw graphs.
++ saves time writing the code :: time|quicker|faster
++ no need to write complex code themselves :: do not have to|don't have to|no need|already written
++ already tested, so fewer errors :: tested|fewer errors|fewer bugs
++ written by experts, so efficient or beyond their own skill :: expert|specialist|efficient
+A: The code is already written, so the programmer saves time and does not have to work out the mathematics of drawing axes and curves. The routines are written by experts and have been tested by many users, so there are likely to be fewer errors.
+
+== 5.2 | Language translators | Turning what you write into what the CPU runs.
+S: A CPU runs only machine code. Assemblers, compilers and interpreters translate, and an IDE makes writing and testing easier.
+<<<
+## Three translators
+| Translator | Translates | How |
+| **Assembler** | assembly language | one instruction to one machine instruction |
+| **Compiler** | high-level language | the whole program at once, into an executable file |
+| **Interpreter** | high-level language | one statement at a time, running each as it goes |
+
+## Compiler or interpreter?
+| | Compiler | Interpreter |
+| **Errors** | listed together at the end | stops at the first one, easy to find |
+| **Speed of running** | fast: already translated | slow: translated every time |
+| **Needed to run it** | only the executable | the source code and the interpreter |
+| **Security** | source code stays hidden | users can see and copy the source |
+| **Portability** | made for one type of machine | runs on any machine with the interpreter |
+| **Best for** | finished programs for sale | developing and testing |
+A programmer may use both: an interpreter while writing, then a compiler for the final version.
+
+## Partly compiled, partly interpreted
+!eg Java source is compiled into **bytecode** (intermediate code). A **virtual machine** on each computer then interprets it. The same bytecode runs on any device that has the virtual machine, and it is faster than interpreting the source, but slower than machine code.
+
+## The IDE
+!def Integrated development environment (IDE) | Software that brings together the tools needed to write, test and debug programs.
+| For | Feature | What it does |
+| **Coding** | context-sensitive prompts | suggests names and parameters as you type |
+| **Error detection** | dynamic syntax checks | underlines mistakes at once |
+| **Presentation** | prettyprint | colours and indents code |
+| | expand and collapse blocks | hides parts you are not working on |
+| **Debugging** | single stepping | runs one line at a time |
+| | breakpoint | stops the program at a chosen line |
+| | variables, expressions, report window | shows values as the program runs |
+>>>
+W: A compiler does not run the program. It makes a file that can be run later.
+W: An interpreter does not produce an executable file.
+W: Syntax checks find errors in the rules of the language, not errors in your logic.
+M: Why an interpreter helps during development :: **stops at the line with the error**, so it can be **corrected at once**
+M: Why software for sale is compiled :: users **do not get the source code**, and it **runs without a translator**
+M: Breakpoint :: the program **stops at a chosen line** so that the values of **variables can be checked**
+C: Which translator would a company use before selling its game? | interpreter | *compiler | assembler only | none | It hides the source and runs fast.
+C: What does the Java compiler produce? | machine code for one CPU | *bytecode for a virtual machine | assembly language | HTML | It can be moved between devices.
+C: Which IDE feature runs a program one line at a time? | prettyprint | breakpoint | *single stepping | dynamic syntax check | You can watch each change.
+C: A program has three syntax errors. What does an interpreter do? | lists all three | *runs up to the first and stops | ignores them | corrects them | It translates one statement at a time.
+Q: [5] A student writes a program with an interpreter, then compiles it for other people to use. Justify both choices.
++ interpreter: stops at an error and shows where :: stops|shows the line|where the error
++ quick to correct and run again without translating it all :: correct|again|immediately|at once
++ compiled version runs faster :: faster
++ users do not need the interpreter or translator :: need the interpreter|need an interpreter|without an interpreter|need a translator|without a translator
++ users cannot see the source code :: source
+A: While writing, the interpreter stops at each error and shows the line, so the student can correct it and run it again at once. The compiled version runs faster, because it is already translated. Users do not need an interpreter on their computer, and they cannot see or change the source code.

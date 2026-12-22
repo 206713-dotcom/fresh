@@ -168,7 +168,7 @@
   function startShow() { startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; if (!$('#land').children.length) landIn(); heroCard(); homeMore(); }
   function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; fitQ(); }
   function paint() {
-    $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('') + '<a href="#cases" class="tab-cases">Case studies</a><a href="#mocks" class="tab-cases">Mock papers</a>';
+    $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('') + '<a href="#a-level" class="tab-cases">A Level</a><a href="#cases" class="tab-cases">Case studies</a><a href="#mocks" class="tab-cases">Mock papers</a>';
   }
 
   /* ---------- home, under the hero ---------- */
@@ -527,6 +527,7 @@
     const L = BY['s' + m[3].replace('.', '-')]; return L ? [L.id] : [T.hash];
   }
   function route() {
+    if (/^#a-level(\/|$)/.test(location.hash)) return;   // the A Level pages draw these (../a-level/embed.js)
     let h = decodeURIComponent(location.hash.slice(1));
     cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); document.title = 'Geography | Fresh';
     const old = legacy(h); let dse = null;

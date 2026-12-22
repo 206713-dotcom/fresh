@@ -1,0 +1,206 @@
+# 1 | AS | Hydrology, river processes and hazards
+
+== 1.1a | The drainage basin system | Water comes in, moves, waits and leaves. (Syllabus 1.1, first part)
+S: A drainage basin is an open system. Precipitation is its input, and water passes through stores by a set of transfers until it leaves as river flow or as vapour.
+<<<
+## An open system
+!def Drainage basin | The area of land drained by a river and its tributaries, bounded by a watershed.
+!def Open system | A system with inputs and outputs of both matter and energy across its boundary.
+!fig basin | Stores in bold, transfers along the arrows.
+| Part | What belongs to it |
+| **Input** | precipitation: rain, snow, hail, dew |
+| **Outputs** | evaporation, transpiration, river discharge |
+| **Stores** | clouds, vegetation (interception), surface water, soil moisture, groundwater, channel |
+| **Transfers** | throughfall, stemflow, infiltration, percolation, overland flow, throughflow, baseflow, channel flow |
+
+## Above the ground
+!def Interception | Precipitation caught and held for a time by leaves and branches.
+Some intercepted water evaporates. The rest reaches the ground as **throughfall** or runs down trunks as **stemflow**.
+!def Evapotranspiration | Water lost to the air by evaporation from surfaces and transpiration from plants.
+**Potential** evapotranspiration is what would be lost if water were unlimited. **Actual** is what is really lost. In a desert the first is far larger.
+
+## Below the ground
+!def Infiltration | The movement of water from the surface into the soil.
+!def Percolation | The downward movement of water from the soil into the rock beneath.
+!def Throughflow | The movement of water sideways through the soil towards a river.
+!def Baseflow (groundwater flow) | The slow seepage of groundwater into a river.
+!def Water table | The upper surface of the zone in which all the pores of rock or soil are full of water.
+**Recharge** raises the water table, and springs form where it meets the surface.
+
+## Two kinds of overland flow
+| | Happens when | Typical place |
+| **Hortonian** (infiltration-excess) | rain falls faster than it can infiltrate | bare, baked or paved ground; semi-arid storms |
+| **Saturation-excess** | the soil is already full, so no more can enter | valley floors after long rain |
+>>>
+W: Infiltration is into the soil. Percolation is from soil into rock.
+W: Groundwater is a store. Baseflow is the transfer out of it.
+W: Hortonian flow does not need full soil. It needs rain that is too heavy.
+M: Open system :: has **inputs and outputs** of **water (matter) and energy**
+M: Saturation-excess overland flow :: the **soil is full** (water table at the surface), so further rain **runs over the ground**
+M: Why throughflow is slower than overland flow :: water must move **through the pores** of the soil
+C: Which is a store? | percolation | *soil moisture | stemflow | baseflow | It holds water; the others move it.
+C: Rain of 60 mm an hour falls on soil that can take in 20 mm an hour. What follows? | saturation-excess flow | *infiltration-excess (Hortonian) overland flow | baseflow only | interception | The rate is too great, though the soil is not yet full.
+C: Which transfer keeps a river flowing in a long dry spell? | throughfall | stemflow | *baseflow | overland flow | Groundwater drains slowly.
+C: In a hot desert, how do potential and actual evapotranspiration compare? | equal | actual is greater | *potential is much greater | both are zero | There is heat but little water.
+Q: [4] Explain two ways in which overland flow can be produced.
++ rain falls faster than the infiltration rate :: faster|exceeds|greater than|intensity
++ so water cannot enter the soil quickly enough: Hortonian :: Hortonian|infiltration
++ soil is already saturated :: saturated|full|waterlogged
++ after long rain, or where the water table reaches the surface :: long|prolonged|water table|previous rain
+A: First, when rain falls faster than the infiltration rate, water cannot enter the soil quickly enough and runs over the surface (Hortonian flow). Second, after long rain the soil is saturated and the water table reaches the surface, so any further rain runs off.
+
+== 1.1b | Discharge and hydrographs | Reading how a river answers to rain. (Syllabus 1.1, second part)
+S: Discharge rises and falls with rain, and its shape on a graph tells the story of the basin. A flashy hydrograph means that water reaches the river fast.
+<<<
+## Discharge
+!def Discharge | The volume of water that passes a point in a river each second, in cubic metres per second (cumecs).
+!eq Q = A × v | cross-sectional area × mean velocity
+!eg A channel 12 m wide and 1.5 m deep with a velocity of 0.8 m/s carries 12 × 1.5 × 0.8 = **14.4 m³/s**.
+An **annual hydrograph** (river regime) shows the change in a year: monsoon rivers peak in the wet season, and rivers fed by snow peak in spring or early summer.
+
+## The storm hydrograph
+!plot A storm hydrograph | time | discharge | flashy basin: 0,1 1.6,1.2 2.6,4.6 3.4,8.6 4.4,6 6,2.8 8,1.5 10,1.1 | slow basin: 0,0.9 2,1 4,2 5.6,3.9 6.6,4.2 8,3.4 10,2.2 | @peak: 3.4,8.6
+| Part | Meaning |
+| **Rising limb** | discharge increases as storm water arrives |
+| **Peak** | the greatest discharge |
+| **Lag time** | the time from peak rainfall to peak discharge |
+| **Falling (recession) limb** | discharge falls back |
+| **Stormflow and baseflow** | the quick part and the slow part of the flow |
+
+## What shapes it
+| Factor | Short lag, high peak | Long lag, low peak |
+| **Rain** | intense, or on wet ground | gentle, on dry ground |
+| **Basin size and shape** | small, round | large, long |
+| **Relief** | steep | gentle |
+| **Drainage density** | high: many streams | low |
+| **Rock** | impermeable: clay, granite | permeable: chalk, sandstone |
+| **Vegetation** | bare or crops cut | forest: interception, roots |
+| **Land use** | urban: paving, drains | rural |
+!def Drainage density | The total length of streams divided by the area of the basin (km per km²).
+!def Porosity | The share of a rock's volume that is empty space. **Permeability** is how easily water passes through.
+!warn Clay is porous but almost impermeable: its pores are too small to let water through.
+!def Antecedent moisture | How wet the ground already is when the rain begins.
+**Snow** can fall for weeks without any rise, then melt at once.
+>>>
+W: Lag time is measured from peak rainfall to peak discharge, not from the start of the rain.
+W: Porous and permeable are different.
+W: Explain each factor by the route the water takes. "It is steep so it floods" earns little.
+M: Lag time :: the time **between peak rainfall and peak discharge**
+M: Effect of urbanisation :: **impermeable surfaces and drains** carry water quickly, so **lag is shorter** and the **peak higher**
+M: Effect of forest :: **interception and uptake by roots** reduce and slow the water, so the **peak is lower**
+C: A river is 20 m wide and 2 m deep and flows at 0.5 m/s. What is its discharge? | 10 m³/s | *20 m³/s | 40 m³/s | 80 m³/s | 20 × 2 × 0.5.
+C: Which basin should have the longest lag time? | small, steep, clay | round, paved | *long, gentle, on chalk with woods | small, bare granite | Water travels far and mostly underground.
+C: Which pair describes clay? | porous and permeable | *porous but nearly impermeable | neither porous nor permeable | not porous but permeable | Tiny pores hold water back.
+C: The same storm falls a day after heavy rain. How does the hydrograph differ? | longer lag | *higher peak and shorter lag | no peak | lower baseflow | High antecedent moisture leaves little space in the soil.
+Q: [6] Explain how the rock type, vegetation and land use of a drainage basin can affect its storm hydrograph.
++ permeable rock lets water percolate :: permeable & percolat|soak|infiltrat|underground
++ so it reaches the river slowly, long lag; or impermeable gives quick runoff :: slow|long lag|longer lag|quick|overland
++ vegetation intercepts :: intercept
++ roots take up water, transpiration, more infiltration, lower peak :: root|transpir|lower peak
++ urban land has impermeable surfaces :: urban|concrete|tarmac|paved & surface|imperm
++ drains carry water fast: short lag, high peak :: drain|sewer & short|high|fast
+A: Permeable rock such as chalk lets water percolate and reach the river slowly as baseflow, which gives a long lag, while impermeable rock causes quick overland flow. Vegetation intercepts rain, and its roots take up water, so the lower peak comes later. In urban areas, tarmac and other impermeable surfaces stop infiltration, and drains carry water fast to the river, giving a short lag and a high peak.
+
+== 1.2 | River channel processes and landforms | How moving water cuts, carries and drops. (Syllabus 1.2)
+S: A river does its work with the energy left after friction. Fast, turbulent flow erodes, slack water deposits, and between them they make every landform from gorge to levée.
+<<<
+## Erosion, transport, deposition
+| Erosion | How |
+| **Abrasion (corrasion)** | the load scrapes and strikes the bed and banks |
+| **Hydraulic action** | the force of the water itself, which pushes air into cracks |
+| **Cavitation** | bubbles collapse and send out shock waves |
+| **Solution (corrosion)** | minerals such as limestone dissolve |
+**Transport:** traction (rolled), saltation (bounced), suspension (carried) and solution (dissolved).
+**Deposition** happens when velocity falls: on the inside of a bend, in a lake, on a floodplain. The heaviest material is dropped first.
+!key The Hjulström curve: sand needs the least velocity to be picked up. Clay needs more, because its particles stick together, but once lifted it stays in suspension at very low speeds.
+
+## Patterns of flow
+!def Laminar flow | Water moves in smooth parallel layers: rare in rivers.
+!def Turbulent flow | Irregular flow with eddies, caused by rough beds and speed: it lifts and carries load.
+!def Helicoidal flow | A corkscrew movement across a bend: surface water moves to the outer bank and returns along the bed to the inner one.
+!def Thalweg | The line of the fastest flow along a river.
+
+## Channel types
+**Straight:** rare. **Meandering:** a single winding channel with a fine load. **Braided:** many channels divided by bars, where the load is large and coarse and discharge changes a lot, as below a glacier.
+
+## Landforms
+!fig meander | A meander in plan and in section.
+| Landform | How it forms |
+| **Riffles and pools** | shallow gravel and deep scoured sections at regular spaces |
+| **Meander** | fast flow undercuts the outer bank (**river cliff**); slow flow builds a **point bar** inside |
+| **Oxbow lake** | the neck narrows, a flood cuts through it, and deposits seal the old loop |
+| **Waterfall and gorge** | soft rock below a hard cap is undercut, the cap falls, the fall retreats upstream |
+| **Floodplain** | silt left by floods, and point bars left as meanders move |
+| **Bluffs** | the slopes at the edge of the floodplain, cut by migrating meanders |
+| **Levée** | in a flood, coarse material drops first beside the channel, building a bank |
+>>>
+W: The outer bank is eroded and the inner bank gains deposits.
+W: The river is not slowest in its lower course. Mean velocity often increases slightly, because the channel is more efficient.
+W: In the Hjulström curve clay needs more speed to be eroded than sand.
+M: Helicoidal flow :: a **corkscrew** flow that moves material **from the outer bank to the inner bank** of a bend
+M: Levée formation :: when a river floods, **velocity falls at once** and the **coarsest load is deposited first** beside the channel
+M: Gorge formation :: a waterfall **undercuts softer rock**, the **hard rock collapses**, and the fall **retreats upstream**
+C: Which process wears a river bed by the scraping of its load? | hydraulic action | *abrasion | cavitation | solution | The load is the tool.
+C: Where does a point bar form? | outer bank | *inner bank of a meander | the plunge pool | the bluff | Flow is slowest there.
+C: Which conditions favour a braided channel? | fine load, steady flow | *coarse, abundant load and changing discharge | no load | steep clay banks with trees | The river cannot carry all of its load when flow falls.
+C: What is the thalweg? | the river's source | the flood level | *the line of fastest flow | the inner bank | It swings to the outer bank in bends.
+Q: [6] Explain how a meander may develop into an oxbow lake.
++ thalweg or fastest flow at the outer bank :: outer|outside & fast|thalweg
++ erodes or undercuts it by hydraulic action or abrasion :: erod|undercut
++ slower flow on the inner bank deposits a point bar :: inner|inside & deposit|point bar
++ the neck narrows :: neck
++ in a flood the river cuts through :: cut through|cuts through|breach|breaks through
++ deposition seals the ends, leaving a lake :: seal|blocked|cut off
+A: The fastest flow is at the outer bank, where hydraulic action and abrasion erode and undercut it. Slower flow on the inner bank deposits a point bar. The bends grow until only a narrow neck is left between them. In a flood the river cuts through the neck and takes the straighter path. Deposition seals the ends of the old bend, which is left as an oxbow lake.
+
+== 1.3 | River floods: causes, impacts and management | Why rivers flood, and the 2022 floods in Pakistan. (Syllabus 1.3)
+S: Floods come from heavy rain or melting snow, and people make them worse. Management can keep water away from people, or people away from water.
+<<<
+## Causes
+| Physical | Human |
+| intense or long rain; monsoon; tropical cyclones | **deforestation**: less interception, more silt in channels |
+| snow and ice melt | **urbanisation**: paving and drains |
+| steep, impermeable or already wet basin | **farming**: compacted soil, ploughing down slopes, irrigation works |
+| | building on floodplains, narrowing channels |
+
+## Impacts and vulnerability
+**Social:** death, disease, homes and schools lost. **Economic:** crops, roads, jobs. **Environmental:** erosion and pollution, but also fertile silt and recharged groundwater.
+The same flood does more harm where people are poor, live on low land, have no insurance and get no warning.
+
+## Prediction and warning
+!def Recurrence interval | The average number of years between floods of a given size.
+!eq T = [[n + 1|m]] | n = number of years of record, m = rank of the flood
+!warn A "1 in 100 year" flood has a 1% chance **every** year. It can come twice in ten years.
+Hazard maps, river gauges, rain radar and satellites give forecasts. Warnings save lives only if they reach people who trust them.
+
+## Hard and soft engineering
+| Hard | Soft |
+| **dams**: store water, make power, but costly and trap silt | **floodplain zoning**: no homes on risky land |
+| **straightening**: moves water faster, more flooding downstream | **afforestation**: slows water, takes decades |
+| **levées**: protect towns, but failure is sudden | **wetlands** and river restoration: store water, add wildlife |
+| **spillways**: lead extra water to safe areas | flood-proof homes, insurance |
+**Emergency:** evacuation, food, clean water. **Recovery:** repairs, loans, building back better.
+
+## Case study: the Indus floods, Pakistan, 2022
+**Causes:** record monsoon. Sindh had 726% more rain than its August average, on soil already wet. Building and farming on floodplains made it worse, and some climate models suggest that warming increased the heaviest rain by up to 50%.
+**Impacts:** at least 1 739 deaths, 33 million people affected, about 7.9 million displaced, more than 2 million houses damaged or destroyed, damage and losses over US$30 billion.
+**Management:** Tarbela Dam was full by 20 August and could not help with rain that fell downstream. The bank of Lake Manchar was cut to save towns, and over 100 villages were flooded. Since then: 201 km of embankments repaired, 2.1 million flood-resilient homes planned, and *Living Indus* to restore wetlands.
+**Judgement:** engineering protected some places at the cost of others; long-term recovery and work with nature came late.
+>>>
+W: A recurrence interval is an average, not a timetable.
+W: Levées do not remove the flood. They pass it on downstream.
+W: In a case study, link each strategy to how well it worked and for whom.
+M: Recurrence interval :: the **average time** between floods of the **same size**
+M: Drawback of channel straightening :: water moves **faster**, so flooding may **increase downstream**
+M: How afforestation reduces floods :: trees **intercept** rain and **take up water**, so **less reaches the river, more slowly**
+C: A record of 49 years ranks a flood third. What is its recurrence interval? | 3 years | 16.3 years | *16.7 years | 49 years | (49 + 1) ÷ 3.
+C: Which is soft engineering? | a concrete levée | a dam | *restoring a wetland | a spillway | It works with natural processes.
+C: Why could Tarbela Dam do little against the 2022 floods? | it had been removed | *it was full and much of the rain fell downstream | it was in Sindh | it had no gates | A dam controls only water from above it.
+C: What does a "1 in 50 year" flood mean? | it comes every 50 years | *there is a 2% chance in any year | 50 people are at risk | it lasts 50 days | Chance, not a timetable.
+E: [15] "Soft engineering is the best way to manage river floods." With reference to examples, how far do you agree?
++ Explain soft engineering and give benefits: cost, wildlife, long term
++ Its limits: slow to work, needs land, weak against extreme floods
++ Hard engineering: strong protection for towns, but cost, sudden failure, problems moved downstream
++ Evidence from a named flood, such as the Indus in 2022: dam full, embankments cut, Living Indus
++ Judgement: depends on scale, wealth and time; a mix with warning and zoning is best
+A: In the Indus basin, hard defences alone were not enough. Tarbela Dam was already full on 20 August 2022, and most of the rain fell downstream of it. Cutting the bank of Lake Manchar saved two towns but flooded more than a hundred villages, which shows that engineering often moves a flood and does not remove it. Restoring wetlands gives water somewhere to go, yet it could not have absorbed eight times the normal August rain. Soft methods are therefore best as the base of a plan that also has warnings and strong defences where many people live.

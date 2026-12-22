@@ -1,0 +1,170 @@
+# 11 | AS | Programming
+
+== 11.1 | Programming basics and constructs | Variables, operators, decisions and the three kinds of loop. (Syllabus 11.1, 11.2)
+S: Every program is built from assignment, input and output, choices and loops. The skill is choosing the construct that fits the problem.
+<<<
+## Declaring and assigning
+```
+CONSTANT TaxRate = 0.08
+DECLARE Price, Total : REAL
+DECLARE Quantity : INTEGER
+OUTPUT "Price? "
+INPUT Price
+Total ← Price * Quantity * (1 + TaxRate)
+```
+!def Constant | A value that is given a name and cannot change while the program runs.
+A constant is easier to read than a bare number, and to change it you edit one line.
+
+## Operators and functions
+| Operator | Example | Result |
+| **DIV** whole-number division | 17 DIV 5 | 3 |
+| **MOD** remainder | 17 MOD 5 | 2 |
+| **&** join strings | "go" & "al" | "goal" |
+Useful functions for text and numbers:
+| Function | Result |
+| `LENGTH("table")` | 5 |
+| `LEFT("table", 2)` | "ta" |
+| `RIGHT("table", 3)` | "ble" |
+| `MID("table", 2, 3)` | "abl" |
+| `TO_UPPER("abc")` | "ABC" |
+| `INT(6.9)` | 6 |
+| `ASC('A')` and `CHR(66)` | 65 and 'B' |
+The functions you may need are given in the exam paper's insert.
+
+## Selection
+```
+IF Mark >= 80
+  THEN OUTPUT "Distinction"
+  ELSE
+    IF Mark >= 50
+      THEN OUTPUT "Pass"
+      ELSE OUTPUT "Fail"
+    ENDIF
+ENDIF
+
+CASE OF Choice
+  'A' : CALL AddRecord
+  'D' : CALL DeleteRecord
+  OTHERWISE : OUTPUT "Not a choice"
+ENDCASE
+```
+**CASE** is clearer than many IFs when one variable has several possible values.
+
+## Which loop?
+| Loop | Test | Use when |
+| **FOR ... NEXT** (count-controlled) | counts for you | the number of repeats is known |
+| **WHILE ... ENDWHILE** (pre-condition) | before the body | it may need to run zero times |
+| **REPEAT ... UNTIL** (post-condition) | after the body | it must run at least once |
+```
+REPEAT
+  OUTPUT "Enter a mark from 0 to 100: "
+  INPUT Mark
+UNTIL Mark >= 0 AND Mark <= 100
+```
+WHILE continues while its condition is **true**. REPEAT stops when its condition becomes **true**.
+>>>
+W: DIV gives the whole-number part and MOD the remainder. 17 / 5 gives 3.4.
+W: REPEAT always runs once, so it can fail on an empty file.
+W: Something in a WHILE loop must change its condition, or it never ends.
+M: Reason for a constant :: value **cannot be changed by accident**, and an update is made in **one place**
+M: Why REPEAT suits checking an input :: the value must be **entered at least once** before it is tested
+M: Count-controlled loop :: repeats a **known number of times**
+C: What is 29 MOD 6? | 4 | *5 | 4.83 | 24 | 29 = 4 × 6 + 5.
+C: What is MID("COMPUTER", 4, 3)? | COM | MPU | *PUT | TER | Three characters from the fourth.
+C: How often does the body of WHILE x > 5 run if x is 3 at the start? | *0 times | once | 3 times | for ever | The test comes first.
+C: Which construct is best for a menu with six numbered options? | nested IF | FOR loop | *CASE | WHILE | One variable, several values.
+Q: [6] A car park charges $2 an hour, or part of an hour, for the first 4 hours, then $1 for each further hour, up to a maximum of $15. Write pseudocode that inputs a whole number of hours and outputs the charge.
++ inputs the hours :: INPUT Hours|INPUT Time|INPUT Number
++ tests whether hours are 4 or fewer :: ~<=4|~>4|~<5
++ charge is hours × 2 :: ~*2|~2*
++ otherwise 8 + (hours − 4) :: ~8+ & ~-4)|~-4
++ limits the charge to 15 :: ~>15|~>=15
++ outputs the charge :: OUTPUT Charge|OUTPUT Cost|OUTPUT Fee|OUTPUT Price|OUTPUT Total
+A: `INPUT Hours`
+A: `IF Hours <= 4`
+A: `THEN Charge ← Hours * 2`
+A: `ELSE Charge ← 8 + (Hours - 4)`
+A: `ENDIF`
+A: `IF Charge > 15 THEN Charge ← 15 ENDIF`
+A: `OUTPUT Charge`
+
+== 11.3 | Structured programming | Procedures, functions and how values get in and out.
+S: Procedures and functions let you write a task once and use it many times. Parameters carry the data, by value or by reference.
+<<<
+## Procedures and functions
+!def Procedure | A named block of code that carries out a task and is run with CALL.
+!def Function | A named block of code that returns one value, which takes the place of the call in an expression.
+```
+PROCEDURE PrintLine(Symbol : CHAR, Size : INTEGER)
+  DECLARE Index : INTEGER
+  FOR Index ← 1 TO Size
+    OUTPUT Symbol
+  NEXT Index
+ENDPROCEDURE
+
+CALL PrintLine('*', 20)
+```
+```
+FUNCTION Larger(A : INTEGER, B : INTEGER) RETURNS INTEGER
+  IF A > B
+    THEN RETURN A
+    ELSE RETURN B
+  ENDIF
+ENDFUNCTION
+
+Best ← Larger(Score1, Score2) + 5
+```
+
+## The words
+| Term | Meaning |
+| **Header** | the first line: name, parameters and, for a function, the return type |
+| **Interface** | what a caller needs to know: the name, parameters, types and what is returned |
+| **Parameter** | the variable named in the header |
+| **Argument** | the real value given in the call |
+| **Return value** | what a function sends back |
+
+## By value or by reference
+| By value (BYVAL) | By reference (BYREF) |
+| a **copy** is passed | the **address** is passed |
+| changes do not affect the original | changes do affect the original |
+| safer | needed when a procedure must send values back |
+```
+PROCEDURE Swap(BYREF X : INTEGER, BYREF Y : INTEGER)
+  DECLARE Temp : INTEGER
+  Temp ← X
+  X ← Y
+  Y ← Temp
+ENDPROCEDURE
+```
+
+## Local and global
+A **local** variable exists only inside its module. A **global** one can be used anywhere. Prefer local variables and parameters: modules can be re-used, tested alone, and cannot change each other's data by accident.
+
+## Writing efficient code
+Do not repeat work inside a loop that could be done once before it. Stop a search when the item is found. Use a function in place of copied code.
+>>>
+W: A function returns one value and is used in an expression. A procedure is CALLed.
+W: RETURN ends the function and gives the value. OUTPUT only prints it.
+W: Parameters are in the header. Arguments are in the call.
+M: By reference :: the **address** is passed, so **changes affect the original variable**
+M: Benefit of using a function :: code is **written once** and **re-used**, so it is easier to test and change
+M: Function interface :: gives the **name, parameters, data types** and **return type**
+C: X is 5. A procedure takes X BYVAL and adds 1 to it. What is X after the call? | 6 | *5 | 1 | undefined | Only the copy changed.
+C: Which line uses a function correctly? | CALL Larger(3, 7) | *Z ← Larger(3, 7) | Larger ← 3, 7 | OUTPUT CALL Larger | The returned value is assigned.
+C: In FUNCTION Area(W : REAL, H : REAL) RETURNS REAL, what is W? | an argument | *a parameter | a return value | a global variable | It is named in the header.
+C: Why are global variables best avoided? | they are slow to type | *any module can change them, which makes errors hard to find | they cannot be integers | they use no memory | Local variables are safer.
+Q: [6] Write a function CountLetter that takes a string and a character, and returns how many times the character is in the string.
++ header with two parameters :: ~:string & ~:char
++ RETURNS INTEGER :: RETURNS INTEGER
++ count set to 0 :: ~←0|~=0
++ loop from 1 to the length of the string :: ~1tolength(
++ compares each character using MID and adds 1 :: ~mid( & ~+1
++ returns the count :: RETURN Count|RETURN Total|RETURN Number|RETURN Result
+A: `FUNCTION CountLetter(Text : STRING, Letter : CHAR) RETURNS INTEGER`
+A: `DECLARE Index, Count : INTEGER`
+A: `Count ← 0`
+A: `FOR Index ← 1 TO LENGTH(Text)`
+A: `IF MID(Text, Index, 1) = Letter THEN Count ← Count + 1 ENDIF`
+A: `NEXT Index`
+A: `RETURN Count`
+A: `ENDFUNCTION`

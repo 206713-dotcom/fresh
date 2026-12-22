@@ -21,7 +21,7 @@ test('the menu stays short, and nothing is listed twice inside a group', () => {
 
 test('every address in the menu is a page of the desk', () => {
   const topics = new Set([...course.matchAll(/^ {4}(\w+): \{ name:/gm)].map((m) => m[1]));
-  const own = new Set([...titles, 'course', 't', 'l', 'cards', 'poems', 'novel', 'history-settings']);
+  const own = new Set([...titles, 'course', 't', 'l', 'cards', 'poems', 'novel', 'history-settings', 'a-level']);
   for (const [name, , href] of GROUPS.flatMap((g) => g.items)) {
     if (href[0] !== '#') continue;
     const [page, sub] = href.slice(1).split('/');

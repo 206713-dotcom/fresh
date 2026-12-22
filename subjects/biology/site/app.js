@@ -457,7 +457,7 @@ function vBoard() {
     <section class="qr" id="quick" aria-label="Quick revision notes"><header class="qr-head"><div><p class="kicker">Quick revision notes</p><h2>Every subtopic, the facts you need.</h2><p>Short, exam-ready points for each of the ${Object.keys(SUBS()).length || 61} syllabus subtopics, in syllabus order. ${extended() ? 'Extended points are marked.' : 'Showing Core points: switch to Extended for the Supplement points.'}</p></div><div class="qr-tools"><input type="search" id="qrFind" placeholder="Find a fact or key word" aria-label="Search the quick revision notes"><button type="button" class="chip" data-qr="open">Open all</button><button type="button" class="chip" data-qr="close">Close all</button><button type="button" class="chip" data-qr="print">Print</button></div></header><div class="qr-list" id="qrList"><p class="qr-wait">Loading the notes…</p></div></section>
     <div class="toolrow"><a class="toolcard panel" href="#start" style="${tone('leaf')}">${plate('t02')}<b>Biology home</b><span>A simulation, a question and a definition, on one page.</span></a><a class="toolcard panel" href="#level-test" style="${tone('mind')}">${plate('paper')}<b>Level Test</b><span>One question from each topic. Find out where to start.</span></a><a class="toolcard panel" href="#definitions" style="${tone('plant')}">${plate('book')}<b>Definitions</b><span>Every definition in the course, in one searchable list.</span></a><a class="toolcard panel" href="#lab" style="${tone('cell')}">${plate('lab')}<b>Biology Lab</b><span>Virtual investigations for Papers 5 and 6.</span></a></div></div>`;
   quickFill();
-  if (!store.get('bio.leveltold', false)) { store.set('bio.leveltold', true); levelPrompt(); }
+  if (!store.get('bio.leveltold', false) && !location.hash.startsWith('#a-level')) { store.set('bio.leveltold', true); levelPrompt(); }
 }
 /* ---------- quick revision notes: one card per syllabus subtopic (site/quick/tNN.json) ---------- */
 const QUICK = {}; let quickLoad = null;
@@ -806,6 +806,7 @@ watch(view, topicHere, topics);
 /* ---------- the menu: everything in Biology, one tap away on every device ---------- */
 const MENU = [
   ['Learn', [['#start', 'Biology home', 'start'], ['#biology', 'Topics and lessons', 'biology'], ['#quick', 'Quick revision notes', 'quick'], ['#films', 'Films and videos', 'films'], ['#simulations', 'Simulations', 'simulations'], ['#definitions', 'Definitions', 'definitions'], ['#level-test', 'Level Test', 'level-test']]],
+  ['A Level', [['#a-level', 'A Level lessons (9700)', 'a-level'], ['#a-level/test', 'Mixed questions', ''], ['#a-level/cards', 'A Level flashcards', '']]],
   ['Practise', [['#practice', 'Practice questions', 'practice'], ['#flashcards', 'Flashcards', 'flashcards'], ['#exams', 'Exam centre and mocks', 'exams'], ['#diagrams', 'Label the diagrams', 'diagrams'], ['#mistakes', 'Mistakes notebook', 'mistakes']]],
   ['Practicals', [['#lab', 'Biology Lab', 'lab'], ['#practicals', 'Practicals library', 'practicals']]],
   ['You', [['#record', 'Your record', 'record'], ['#progress', 'Progress', 'progress'], ['#planner', 'Study planner', 'planner'], ['#coverage', 'Syllabus coverage', 'coverage'], ['#settings', 'Settings', 'settings'], ['#tools', 'All tools', 'tools']]],

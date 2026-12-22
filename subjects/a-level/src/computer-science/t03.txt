@@ -1,0 +1,156 @@
+# 3 | AS | Hardware
+
+== 3.1a | Devices and embedded systems | How the machines round a computer really work. (Syllabus 3.1, first part)
+S: A computer needs input, output, primary memory and secondary storage. You must be able to describe the steps by which common devices work.
+<<<
+## The parts
+**Primary memory** (RAM, ROM) is reached directly by the CPU. **Secondary storage** keeps data when the power is off. **Removable storage** moves or backs up files.
+!def Embedded system | A computer built into a larger device to do one dedicated task.
+Examples: a washing machine, a car's engine control. **For:** small, cheap to mass-produce, low power, fast at its task. **Against:** hard to update or repair, often thrown away.
+
+## Output devices
+| Device | How it works |
+| **Laser printer** | a drum is charged; a laser removes charge in the shape of the page; toner sticks to those places; it is moved to paper and fixed by heat |
+| **3D printer** | software cuts a design into thin layers; the nozzle lays down melted plastic layer by layer |
+| **Speaker** | a changing current in a coil makes a magnetic field that moves the coil and a cone, and the cone moves the air |
+| **VR headset** | two screens, one for each eye, with lenses; sensors follow the head and the picture is changed to match |
+
+## Input devices
+| Device | How it works |
+| **Microphone** | sound moves a diaphragm; a coil moves in a magnetic field and makes a changing current, which an ADC turns into digital data |
+| **Capacitive touchscreen** | a finger changes the charge at a point; sensors at the corners find the position |
+| **Resistive touchscreen** | pressure makes two layers touch, completing a circuit; works with gloves |
+
+## Storage
+| Device | How it works |
+| **Magnetic hard disk** | platters spin; a read-write head on an arm magnetises tiny areas in tracks and sectors |
+| **Solid state (flash)** | no moving parts; transistors (floating gates) hold or do not hold electrons, for 0 and 1 |
+| **Optical disc** | a laser burns or reads pits and lands on a spiral track; the reflection changes at each edge |
+Solid state is faster, silent and tougher. Hard disks are cheaper for each terabyte.
+
+## Buffers
+!def Buffer | A temporary storage area that holds data while it moves between devices of different speeds.
+The CPU fills a printer's buffer and goes on with other work. When the buffer is nearly empty, the printer sends an **interrupt** to ask for more.
+>>>
+W: Laser printers use toner powder and heat, not liquid ink.
+W: Flash memory has no moving parts. Do not mention platters or heads.
+W: A buffer is temporary. It is not the same as a cache, which keeps data likely to be used again.
+M: Purpose of a buffer :: **temporary storage** so that a **fast device need not wait** for a slow one
+M: Flash memory :: stores data as **charge in transistors (floating gates)**, with **no moving parts**
+M: Embedded system :: a **combination of hardware and software** for a **dedicated function**
+C: What makes toner stick to the drum in a laser printer? | heat | *static electric charge | magnetism | glue | The laser leaves a charged pattern.
+C: Which touchscreen works with a finger in a thick glove? | capacitive | *resistive | optical | none | It needs pressure, not charge.
+C: Why might a laptop maker choose solid state storage? | cheapest per terabyte | *it survives being dropped and uses less power | it has platters | it is read only | There are no moving parts.
+C: What does a speaker convert? | sound to current | *electrical signals to sound | light to sound | digital data to pits | The cone moves the air.
+Q: [5] Describe how data is written to and read from a magnetic hard disk.
++ platters covered with magnetic material spin at high speed :: platter|spin
++ surface divided into tracks and sectors :: track|sector
++ arm moves the read-write head to the right track :: arm|head
++ writing: head magnetises areas to stand for 0 or 1 :: magnetis|magnetiz|polarity
++ reading: head detects the magnetic pattern as a change in current :: current|detect
+A: The disk has platters coated with magnetic material that spin at high speed. The surface is divided into tracks and sectors. An arm moves the head to the right track. To write, the head magnetises tiny areas in one direction or the other for 0 or 1. To read, the head detects the magnetic pattern, which makes a small changing current.
+
+== 3.1b | Memory, monitoring and control | Types of RAM and ROM, and computers that watch the world. (Syllabus 3.1, second part)
+S: RAM is fast and forgets. ROM is permanent. Monitoring systems only watch, while control systems act and use feedback.
+<<<
+## RAM and ROM
+| | RAM | ROM |
+| **When power is off** | data is lost (volatile) | data stays (non-volatile) |
+| **Can be changed** | yes, read and written | normally read only |
+| **Holds** | programs and data in use, part of the operating system | start-up instructions (BIOS), fixed programs |
+
+## SRAM and DRAM
+| | SRAM | DRAM |
+| **Made of** | flip-flops | capacitors and transistors |
+| **Refresh** | not needed | needed many times a second |
+| **Speed** | faster | slower |
+| **Cost, size** | dearer, fewer bits per chip | cheaper, more bits per chip |
+| **Use** | cache | main memory |
+
+## Kinds of ROM
+| **PROM** | can be written once by the user |
+| **EPROM** | erased with ultraviolet light, then written again; must be taken out |
+| **EEPROM** | erased and written electrically, while still in the device |
+
+## Monitoring and control
+!def Sensor | An input device that measures a physical property of the environment.
+!def Actuator | A device that turns a signal from a computer into movement or another physical action.
+Sensors: **temperature, pressure, infra-red, sound**. Most give analogue signals, which an **analogue-to-digital converter (ADC)** changes to digital.
+| Monitoring | Control |
+| records or warns | acts to change the conditions |
+| patient's heart rate, pollution in a river | central heating, a greenhouse |
+| no actuators needed | actuators needed |
+!flow A control system | sensor reads the temperature | ADC | processor compares with the stored range | signal to the actuator | heater turns on or off | sensor reads again
+!def Feedback | Output from a system affects its later input, so that conditions stay within set limits.
+!eg A greenhouse heater turns on, the air warms, the sensor sees the higher temperature and the processor turns the heater off.
+>>>
+W: DRAM must be refreshed because its capacitors leak charge. SRAM need not be.
+W: A sensor does not make decisions. The processor compares its reading with stored values.
+W: Monitoring systems do not change anything. If it switches something on, it is control.
+M: Why SRAM is used for cache :: **faster access**, as it does **not need refreshing**
+M: Difference between EPROM and EEPROM :: EPROM is erased with **UV light**; EEPROM is erased **electrically**, in place
+M: Feedback :: the **output affects the next input**, keeping conditions **within limits**
+C: Which memory must be refreshed? | SRAM | ROM | *DRAM | EEPROM | Its capacitors lose charge.
+C: Where is the start-up program of a computer kept? | RAM | cache | *ROM | hard disk only | It must be there when the power comes on.
+C: Which is a control system? | a rain gauge that records rainfall | *an automatic door | a heart monitor with an alarm | a traffic counter | A sensor leads to movement.
+C: Which device opens the vent in a computer-controlled greenhouse? | a sensor | an ADC | *an actuator | a buffer | It turns a signal into movement.
+Q: [6] A greenhouse is kept between 20 and 25 °C by a computer. Describe how the system works, including the role of feedback.
++ temperature sensor takes readings continuously :: sensor
++ converted to digital by an ADC :: ADC|analogue-to-digital|analogue to digital|converted
++ processor compares with the stored values :: compare|stored
++ if too low, signal to actuator to turn the heater on :: actuator
++ if too high, heater off or windows open :: too high|above|window|vent
++ feedback: the changed temperature becomes the next reading, and it repeats :: next reading|repeat|changes the next|affects|again
+A: A sensor measures the temperature continuously and an ADC converts the reading to digital. The processor compares it with the stored limits. If it is below 20 °C, it sends a signal to an actuator that turns the heater on. If it is above 25 °C, the heater is turned off and a window opens. The new temperature affects the next reading, and the process repeats: this is feedback.
+
+== 3.2 | Logic gates and circuits | Six gates, their truth tables and how to combine them.
+S: All processing is built from logic gates. You need to move between a written problem, a logic expression, a truth table and a circuit.
+<<<
+## The six gates
+!fig gates | The symbols. Every gate has two inputs except NOT, which has one.
+| A | B | AND | OR | NAND | NOR | XOR |
+| 0 | 0 | 0 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 |
+**NOT** gives the opposite of its input.
+**AND:** 1 only if both are 1. **OR:** 1 if at least one is 1. **XOR:** 1 if the inputs are different. **NAND** and **NOR** are AND and OR with the output reversed.
+
+## From a problem to an expression
+!eg An alarm (X) sounds if the system is on (S = 1) **and** either a door is open (D = 1) **or** no one is at the desk (P = 0).
+X = S AND (D OR NOT P)
+**Steps:** name the inputs, write each condition, join them with AND or OR, use brackets, then draw from the inputs to the output.
+
+## Truth table for the alarm
+Write a column for each part, so mistakes are easy to see.
+| S | D | P | NOT P | D OR NOT P | X |
+| 0 | 0 | 0 | 1 | 1 | 0 |
+| 0 | 0 | 1 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 1 | 1 | 1 |
+| 1 | 1 | 1 | 0 | 1 | 1 |
+!eq Rows in a truth table = 2^{n} | for n inputs
+
+## From a truth table to an expression
+For each row where X = 1, AND the inputs together (with NOT for a 0). Then OR all these rows.
+!eg If X = 1 only for rows 01 and 10: X = (NOT A AND B) OR (A AND NOT B), which is **A XOR B**.
+>>>
+W: XOR is 0 when both inputs are 1. OR is 1.
+W: NAND is not "both are 0". It is 0 only when both inputs are 1.
+W: Brackets matter. S AND D OR NOT P is not the same as S AND (D OR NOT P).
+M: XOR gate :: output is 1 when the inputs are **different**
+M: NAND gate :: output is 0 only when **both inputs are 1**
+M: Number of rows for four inputs :: 2^{4} = **16**
+C: Both inputs are 1. Which gate gives an output of 0? | AND | OR | *XOR | none | The inputs are the same.
+C: Which expression matches "the light (L) is on if it is dark (D = 1) and nobody has pressed the switch (S = 0)"? | D OR NOT S | *D AND NOT S | NOT D AND S | D XOR S | Both conditions are needed.
+C: A = 0, B = 1, C = 1. What is (A OR B) AND NOT C? | 1 | *0 | 2 | cannot be known | NOT C is 0.
+C: Which two gates together act as a NOR gate? | AND then NOT | *OR then NOT | XOR then NOT | NOT then OR | NOR is NOT of OR.
+Q: [4] A drinks machine gives a drink (X = 1) when enough money is in (M = 1), the drink is not sold out (S = 0), and either a button is pressed (B = 1) or a phone order is received (P = 1). Write the logic expression, and the value of X when M = 1, S = 0, B = 0, P = 1, with a reason.
++ M joined with AND :: X = M AND|= M AND|M AND NOT
++ NOT S :: AND NOT S
++ (B OR P) in brackets :: B OR P|P OR B
++ X = 1, as all three parts are 1 :: so X = 1|so X is 1|output is 1|all three
+A: X = M AND NOT S AND (B OR P). M is 1, NOT S is 1 and B OR P is 1, so X = 1.

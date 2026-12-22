@@ -1,0 +1,212 @@
+# 2 | AS | Biological molecules
+
+== 2.1 | Testing for biological molecules | The four food tests, and how to make Benedict's test measure concentration.
+S: Four simple tests identify reducing sugars, starch, lipids and proteins. Benedict's test can be made semi-quantitative, and a boil with acid first lets it detect non-reducing sugars such as sucrose.
+<<<
+## The four tests
+| Molecule | Test | Positive result |
+| Reducing sugar | add Benedict's solution and heat in a water bath above 80 °C | blue to green, yellow, orange, then brick-red precipitate |
+| Starch | add iodine in potassium iodide solution | orange-brown to blue-black |
+| Lipid | shake with ethanol, then pour into water (emulsion test) | cloudy white emulsion |
+| Protein | add biuret reagent (or potassium hydroxide, then dilute copper(II) sulfate); do not heat | blue to purple or lilac |
+A **reducing sugar** gives electrons to the blue copper(II) ions in Benedict's solution and turns them into insoluble red copper(I) oxide. All monosaccharides and some disaccharides, such as maltose, can do this.
+
+## Testing for non-reducing sugars
+Sucrose gives no colour with Benedict's solution, because its bond uses up the reducing groups of both sugars. Break the bond and it will react.
+!flow Test for a non-reducing sugar | Benedict's test on a fresh sample stays blue | Boil another sample with dilute hydrochloric acid | Cool and neutralise with sodium hydrogencarbonate | Repeat Benedict's test | A red precipitate shows a non-reducing sugar was present
+The acid **hydrolyses** the glycosidic bond to give glucose and fructose. Neutralising matters, because Benedict's reagent does not work in acid.
+!warn If the first test was already positive, compare the two results. More precipitate after hydrolysis means a non-reducing sugar was there as well.
+
+## Making Benedict's test semi-quantitative
+The more reducing sugar there is, the more precipitate forms and the faster the first colour change appears. To estimate an unknown concentration:
+1. Make a set of **known concentrations** of glucose by dilution, for example 0.2, 0.4, 0.6, 0.8 and 1.0%.
+2. Test each with the **same volume** of sample, an **excess** of Benedict's solution, the same temperature and the same time.
+3. Record the final colour as a set of **colour standards**, or the **time to the first colour change**.
+4. Test the unknown in exactly the same way and see which standards it falls between.
+!plot Time for the first colour change | glucose concentration | time | Benedict's test: 0.8,9.4 2,5.6 4,3.1 6,2 8,1.4 10,1.1
+!exam It is called *semi*-quantitative because the answer is a range, such as "between 0.4 and 0.6%". For a number you would filter and weigh the precipitate, or use a colorimeter.
+>>>
+W: Benedict's test needs heat; biuret does not.
+W: Iodine solution does not test for sugar. It tests for starch.
+W: Starting with excess Benedict's solution matters: if the copper ions run out, stronger samples all look the same.
+M: Test for a non-reducing sugar :: **boil with acid**, **neutralise**, then heat with **Benedict's**: red precipitate
+M: Keeping a semi-quantitative test fair :: **same volume** of sample, **excess** Benedict's, same **temperature** and **time**
+C: A solution stays blue with Benedict's but turns red after boiling with acid and neutralising. What was in it? | glucose | maltose | *sucrose | starch and glucose | A non-reducing sugar reacts only after hydrolysis.
+C: Which test needs heating? | iodine | biuret | emulsion | *Benedict's | The others work at room temperature.
+C: Why is sodium hydrogencarbonate added in the non-reducing sugar test? | to break the glycosidic bond | *to neutralise the acid | to colour the sugar | to speed up the reaction | Benedict's solution does not work in acid conditions.
+C: What does a purple colour with biuret reagent show? | amino acids | lipids | *peptide bonds in protein | starch | The copper ions form a complex with peptide bonds, so single amino acids give no purple colour.
+Q: [4] Describe how you would use Benedict's solution to estimate the concentration of glucose in a fruit juice.
++ make a range of known concentrations of glucose :: known concentration|standard|dilut
++ heat each with the reagent for the same time or at the same temperature :: same time|same temperature|equal time
++ use the same volumes, with the reagent in excess :: same volume|excess|equal volume
++ record colour or time to the first colour change :: colour|color
++ compare the juice with these results :: compare|match|between
+A: Make a set of known concentrations of glucose by dilution. Heat the same volume of each with excess Benedict's solution at the same temperature, and record the colour after a set time. Treat the juice in the same way and compare its colour with the standards to find which two it lies between.
+
+== 2.2 | Carbohydrates and lipids | How small sugars build starch, glycogen and cellulose, and how lipids are put together.
+S: Carbohydrates are built from sugar rings joined by glycosidic bonds; a small change in the glucose ring decides whether you get food (starch) or a wall (cellulose). Triglycerides store energy, and phospholipids make membranes.
+<<<
+## Words for building molecules
+!def Monomer | A small molecule that joins with many others like it to make a polymer.
+!def Polymer | A large molecule made of many similar or identical monomers joined by covalent bonds.
+!def Macromolecule | A very large molecule, such as a polysaccharide, protein or nucleic acid.
+!def Monosaccharide | A single sugar, with general formula (CH_{2}O)_{n}, such as glucose or fructose.
+!def Disaccharide | Two monosaccharides joined by a glycosidic bond, such as maltose, sucrose or lactose.
+!def Polysaccharide | Many monosaccharides joined by glycosidic bonds, such as starch, glycogen or cellulose.
+The monomers in a polymer are held by strong **covalent** bonds, so the chain is stable. Weaker hydrogen bonds then fold it or hold it to its neighbours.
+
+## Alpha and beta glucose
+Glucose is a hexose, C_{6}H_{12}O_{6}, usually found as a ring. In **α-glucose** the hydroxyl group (–OH) on carbon 1 is **below** the ring; in **β-glucose** it is **above**.
+!fig glucose | The two rings differ only at carbon 1.
+Glucose, fructose and maltose are reducing sugars. Sucrose is a non-reducing sugar.
+
+## Making and breaking glycosidic bonds
+Two sugars join in a **condensation** reaction: a molecule of water is removed and a **glycosidic bond** forms. Adding water breaks it again, which is **hydrolysis**. Acid and heat, or an enzyme, will do it.
+| Disaccharide | Made from | Bond |
+| Maltose | α-glucose + α-glucose | α-1,4 |
+| Sucrose | α-glucose + fructose | 1,2 |
+| Lactose | β-galactose + glucose | β-1,4 |
+
+## Polysaccharides: structure fits function
+| | Amylose (in starch) | Amylopectin (in starch) | Glycogen | Cellulose |
+| Monomer | α-glucose | α-glucose | α-glucose | **β-glucose** |
+| Bonds | 1,4 | 1,4 and 1,6 | 1,4 and more 1,6 | β-1,4 |
+| Shape | unbranched, coiled into a helix | branched | highly branched | straight chains |
+| Found in | plants | plants | animals and fungi | plant cell walls |
+Starch and glycogen are good stores because they are **compact**, **insoluble** (so they have no effect on water potential) and too large to leave the cell. Branches give many ends for enzymes to act on, so glucose is released quickly. Glycogen is the most branched, which suits active animals.
+In **cellulose**, every second β-glucose is turned through 180°. This gives a **straight** chain. Many **hydrogen bonds** between parallel chains hold them in bundles called **microfibrils**, which group into fibres. Layers of fibres run in different directions through the wall, giving high **tensile strength**, so the cell does not burst when it is turgid, while gaps between the fibres keep the wall permeable.
+
+## Triglycerides
+A triglyceride is one **glycerol** joined to three **fatty acids** by **ester bonds**, made in three condensation reactions.
+- **Saturated** fatty acids have no C=C double bonds. Their straight tails pack closely, so they are usually solid at room temperature.
+- **Unsaturated** fatty acids have one or more C=C bonds, which put kinks in the tails, so they are usually liquid oils.
+Triglycerides are **non-polar** and **hydrophobic**. That suits them as stores:
+- they have many C–H bonds, so they give more than twice as much energy per gram as carbohydrate
+- they are insoluble, so they do not affect water potential
+- they give metabolic water when respired, useful to desert animals
+- under the skin they insulate, protect organs and help aquatic mammals to float
+
+## Phospholipids
+Replace one fatty acid with a **phosphate group** and you have a phospholipid. The phosphate head is polar and **hydrophilic**; the two fatty acid tails are **hydrophobic**. In water they line up as a **bilayer**, tails inside, which is the basis of every cell membrane.
+>>>
+W: Starch is α-glucose; cellulose is β-glucose. Mixing them up loses the whole question.
+W: Condensation makes water; hydrolysis uses it.
+W: A triglyceride is not a polymer: its parts are not a chain of repeating monomers.
+M: Why glycogen suits its function :: **compact**; **insoluble** so no effect on **water potential**; **branched**, so quickly **hydrolysed** to glucose
+M: Strength of cellulose :: straight chains of **β-glucose**; **hydrogen bonds** between chains; form **microfibrils**
+M: Phospholipid in water :: **hydrophilic heads** face water; **hydrophobic tails** face inwards, forming a **bilayer**
+C: Which bond joins a fatty acid to glycerol? | glycosidic | peptide | *ester | hydrogen | Three ester bonds form in one triglyceride.
+C: What happens to alternate β-glucose units in cellulose? | they form branches | *they are rotated by 180° | they lose their hydroxyl groups | they coil into a helix | The rotation gives a straight chain able to hydrogen bond with its neighbours.
+C: Which polysaccharide has 1,6 glycosidic bonds? | cellulose | amylose | *glycogen | all three | The 1,6 bonds make the branches in glycogen and amylopectin.
+C: Why are unsaturated fats usually liquid at room temperature? | they have shorter tails | they dissolve in water | *double bonds kink the tails so they pack loosely | they contain phosphate | Looser packing means weaker forces between molecules.
+C: How many water molecules form when one triglyceride is made? | 1 | 2 | *3 | 6 | One for each ester bond.
+Q: [4] Explain how the structure of cellulose makes it suitable for plant cell walls.
++ made of beta-glucose with alternate units rotated :: beta|β|180|rotat
++ long straight chains :: straight|unbranched
++ hydrogen bonds between parallel chains :: hydrogen bond
++ form microfibrils and fibres :: microfibril|fibre
++ giving tensile strength to resist bursting :: strength|strong|burst
+A: Cellulose is made of β-glucose units, with alternate units rotated through 180°, so its chains are long and straight. Many hydrogen bonds form between parallel chains, holding them together as microfibrils. These give high tensile strength, so the cell does not burst when turgid.
+Q: [3] Suggest why triglycerides are better than glycogen for long-term energy storage in a migrating bird.
++ more energy per gram :: more energy|twice|higher energy
++ more C–H bonds, or more hydrogen :: c h bond|hydrogen
++ less mass to carry :: less mass|lighter|lower mass|less weight
++ release more water when respired :: water when|metabolic water|more water
+A: Triglycerides release about twice as much energy per gram as carbohydrate, because they contain more C–H bonds. The bird therefore has less mass to carry for the same store. They also give more metabolic water when respired.
+
+== 2.3 | Proteins | Four levels of structure, the bonds that hold them, and two proteins to know well.
+S: The order of amino acids decides how a protein folds, and its shape decides what it does. Haemoglobin is a soluble globular carrier; collagen is a tough fibrous rope.
+<<<
+## Amino acids and peptide bonds
+Every amino acid has a central carbon joined to an **amine group** (–NH_{2}), a **carboxyl group** (–COOH), a hydrogen and an **R group**. The R group is different in each of the 20 amino acids used to make proteins.
+!fig amino-acid | A condensation reaction joins the carboxyl group of one amino acid to the amine group of the next.
+A **peptide bond** forms by condensation, with the loss of water, and is broken by hydrolysis. A chain of amino acids is a **polypeptide**.
+
+## Four levels of structure
+!def Primary structure | The sequence of amino acids in a polypeptide, joined by peptide bonds.
+!def Secondary structure | Regular coiling or folding of the chain into an α-helix or β-pleated sheet, held by hydrogen bonds between the C=O and N–H groups of the backbone.
+!def Tertiary structure | The further folding of the whole polypeptide into a precise three-dimensional shape, held by bonds between R groups.
+!def Quaternary structure | The arrangement of two or more polypeptide chains, sometimes with a prosthetic group, in one working protein.
+
+## The bonds that hold the shape
+| Bond | Between | Strength |
+| Hydrogen bond | polar R groups; C=O and N–H of the backbone | weak alone, broken by heat and pH change |
+| Ionic bond | oppositely charged R groups | broken by pH change |
+| Disulfide bridge | two cysteine R groups | strong **covalent** bond |
+| Hydrophobic interaction | non-polar R groups, which turn inwards away from water | weak |
+!key Change one amino acid and an R group changes. That can change a bond, then the tertiary structure, then the function. This chain of reasoning earns marks again and again.
+
+## Globular and fibrous proteins
+| | Globular | Fibrous |
+| Shape | rounded | long strands |
+| Solubility | usually soluble: hydrophilic R groups face outwards | usually insoluble |
+| Role | physiological: enzymes, hormones, antibodies, transport | structural: collagen, keratin, elastin |
+
+## Haemoglobin
+Haemoglobin is globular, with a quaternary structure of **four polypeptides**: two α-globin and two β-globin chains. Each holds a **haem group** containing an iron ion, **Fe^{2+}**. Each iron ion binds one oxygen molecule, so one haemoglobin carries **four O_{2}** (eight oxygen atoms).
+- Hydrophobic R groups inside hold the shape; hydrophilic ones outside make it soluble.
+- When the first oxygen binds, the shape changes slightly and the next binds more easily. This is **cooperative binding**.
+- In sickle cell anaemia one amino acid in the β chain, glutamic acid, is replaced by valine, which is non-polar. Haemoglobin then becomes less soluble and sticks together in fibres at low oxygen.
+
+## Collagen
+Collagen is fibrous and gives strength to tendons, skin, cartilage, bone and blood vessel walls.
+!flow Building a collagen fibre | Three polypeptide chains wind into a triple helix | Hydrogen bonds hold the three chains together | Covalent bonds cross-link neighbouring molecules, with staggered ends | Many molecules make a fibril | Many fibrils make a fibre
+Almost every **third amino acid is glycine**, the smallest, so the three chains can lie very close. The staggered ends leave no line of weakness. The result has great **tensile strength**: it resists pulling but still bends.
+>>>
+W: Peptide bonds hold the primary structure only. Hydrogen bonds hold the secondary structure.
+W: A haemoglobin molecule carries four oxygen molecules, not four oxygen atoms.
+W: "Triple helix" is collagen; "α-helix" is a secondary structure. They are different things.
+M: Define primary structure :: the **sequence** (order) of **amino acids** in a polypeptide
+M: Why haemoglobin has a quaternary structure :: it is made of **more than one polypeptide** chain, two **α** and two **β**
+M: Collagen's tensile strength :: **triple helix**, **hydrogen bonds** between chains, **covalent cross-links** between molecules, **staggered** ends
+C: Which bond is broken by hydrolysis of a polypeptide? | hydrogen | disulfide | *peptide | ionic | Water is added across the peptide bond.
+C: Which level of structure is directly described by a gene? | *primary | secondary | tertiary | quaternary | The base sequence decides the sequence of amino acids; the rest follows from it.
+C: What is the role of glycine in collagen? | it carries oxygen | *it is small, so three chains pack closely | it forms disulfide bridges | it makes collagen soluble | Glycine's R group is just a hydrogen atom.
+C: Where are hydrophobic R groups usually found in a soluble globular protein? | on the outside | *in the centre | at the ends only | at the peptide bonds | They turn away from the water around the molecule.
+C: What does each haem group contain? | Fe3+ | *Fe2+ | Mg2+ | Cu2+ | Oxygen binds to the iron(II) ion.
+Q: [4] Explain how a change of one amino acid can stop an enzyme working.
++ the primary structure changes :: primary
++ the R group is different :: r group|side chain
++ different hydrogen, ionic or disulfide bonds form :: bond
++ so the tertiary structure changes :: tertiary|3d shape|three dimensional
++ the active site is no longer complementary to the substrate :: active site
+A: The primary structure changes, so the chain has a different R group at that place. Different bonds form between R groups, so the tertiary structure changes. The active site is then no longer complementary to the substrate and it cannot bind.
+Q: [3] Describe the structure of a molecule of haemoglobin.
++ four polypeptide chains :: four polypeptide|four chain|4 polypeptide|4 chain
++ two alpha and two beta globins :: two alpha|two α|2 alpha|2 α
++ each has a haem group with iron :: iron|fe2
++ globular with hydrophilic groups outside :: globular|hydrophilic
+A: Haemoglobin is a globular protein with four polypeptide chains, two α-globins and two β-globins. Each chain holds a haem group, which contains an iron ion, Fe2+.
+
+== 2.4 | Water | One weak bond explains why life depends on water.
+S: Water molecules are polar, so they form hydrogen bonds with each other. That makes water a good solvent, slow to change temperature and hard to evaporate.
+<<<
+## Why water molecules stick together
+In a water molecule the oxygen atom pulls the shared electrons more strongly than the hydrogen atoms do. Oxygen becomes slightly negative (δ−) and each hydrogen slightly positive (δ+), so the molecule is **polar**. A **hydrogen bond** forms between the δ+ hydrogen of one molecule and the δ− oxygen of another.
+!def Hydrogen bond | A weak attraction between a slightly positive hydrogen atom and a slightly negative atom, such as oxygen, in another molecule or another part of the same molecule.
+!fig water | Each water molecule can form hydrogen bonds with up to four others.
+Each bond is weak, but there are very many of them.
+
+## Three properties and why they matter
+| Property | Explanation | Importance |
+| Good solvent | polar molecules surround ions and polar molecules and separate them | substances dissolve, so they can react in cells and be carried in blood, xylem and phloem |
+| High specific heat capacity | a lot of energy is needed to break hydrogen bonds before the temperature rises | cells, blood and lakes keep a fairly stable temperature |
+| High latent heat of vaporisation | many hydrogen bonds must break before water evaporates | sweating and transpiration remove a lot of heat with little loss of water |
+!def Specific heat capacity | The energy needed to raise the temperature of 1 kg of a substance by 1 °C.
+!def Latent heat of vaporisation | The energy needed to turn a liquid into a gas without a change in temperature.
+!note Non-polar molecules cannot form hydrogen bonds with water, so they are pushed together. That is why lipids do not dissolve and why phospholipids form bilayers.
+>>>
+W: The covalent bonds inside a water molecule do not break when water boils or warms. The hydrogen bonds between molecules do.
+W: "High specific heat capacity" means the temperature changes slowly. It does not mean water is hot.
+M: Why water is a good coolant :: **high latent heat of vaporisation**, as many **hydrogen bonds** must be broken, so evaporation **removes heat**
+M: Why ions dissolve in water :: water is **polar**; its δ+ and δ− ends are **attracted** to ions and **surround** them
+C: What makes a water molecule polar? | it has two hydrogens | *oxygen attracts the shared electrons more strongly | it has ionic bonds | it is small | The uneven sharing gives δ− oxygen and δ+ hydrogens.
+C: Which property keeps the temperature of a lake stable? | solvent action | *high specific heat capacity | transparency | low density of ice | It takes a lot of energy to change water's temperature.
+C: Where is a hydrogen bond found in water? | between H and O in one molecule | *between H of one molecule and O of another | between two oxygens | between two hydrogens | Inside the molecule the bonds are covalent.
+C: Which molecule would dissolve least in water? | glucose | sodium chloride | amino acid | *triglyceride | It is non-polar.
+Q: [3] Explain how sweating cools the body, with reference to hydrogen bonds.
++ water evaporates from the skin :: evaporat|vaporis
++ many hydrogen bonds between water molecules must be broken :: broken|break
++ this needs a lot of energy, a high latent heat of vaporisation :: latent heat|lot of energy|large amount of energy|much energy
++ the energy, as heat, is taken from the skin :: from the skin|from the blood|from the body
+A: Water in sweat evaporates from the skin. Hydrogen bonds between its molecules must be broken, which needs a lot of energy because water has a high latent heat of vaporisation. This heat is taken from the skin, which cools the body.

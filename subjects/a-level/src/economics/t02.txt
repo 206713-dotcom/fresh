@@ -1,0 +1,243 @@
+# 2 | AS | The price system and the microeconomy
+
+== 2.1 | Demand and supply curves | What moves you along a curve, and what moves the whole curve.
+S: Demand and supply curves show how buyers and sellers respond to price. A change in price is a movement along a curve. A change in anything else shifts it.
+<<<
+## Demand
+!def Effective demand | The quantity of a good that consumers are willing and able to buy at a given price in a given period of time.
+Wanting something is not enough: demand needs **the money to buy it**. As price falls, quantity demanded rises, ceteris paribus, so the curve slopes down. **Market demand** is the sum of every individual's demand at each price.
+!plot Movements and shifts of demand | quantity | price | D1: 0.8,8 6.4,1.4 | D2 (increase): 3.2,8.6 9.2,1.6
+| Causes a shift of demand | Example of an increase |
+| **income** | higher incomes raise demand for normal goods, and cut demand for inferior goods |
+| **price of substitutes** | tea gets dearer, so demand for coffee rises |
+| **price of complements** | printers get cheaper, so demand for ink rises |
+| **tastes and fashion** | a successful advertising campaign |
+| **population** | more people, or a change in age structure |
+| **expectations** | people expect the price to rise next month |
+
+## Supply
+!def Supply | The quantity of a good that producers are willing and able to sell at a given price in a given period of time.
+As price rises, making the good is more profitable and firms can cover the higher cost of extra units, so quantity supplied rises. **Market supply** is the sum of the supply of every firm.
+!plot Movements and shifts of supply | quantity | price | S1: 0.8,2 6.4,8.6 | S2 (increase): 3.4,1.6 9.2,8.2
+| Causes a shift of supply | Example of an increase |
+| **costs of production** | lower wages or cheaper raw materials |
+| **technology** | a faster machine cuts the cost of each unit |
+| **indirect taxes and subsidies** | a tax is cut, or a subsidy is given |
+| **prices of other goods** the firm could make | wheat is less profitable, so farmers grow more maize |
+| **number of firms** | new firms enter the market |
+| **weather, disease, disasters** | good weather gives a large harvest |
+
+## Movement or shift?
+| Word to use | Cause | On the diagram |
+| **extension / contraction** (a change in *quantity demanded or supplied*) | the good's **own price** changed | movement along the curve |
+| **increase / decrease** (a change in *demand or supply*) | **anything else** changed | the whole curve shifts |
+!warn "Price rose, so demand fell" is wrong. Price rose, so **quantity demanded** fell.
+>>>
+W: The good's own price never shifts its own curve.
+W: An increase in supply shifts the curve to the right. On the diagram that looks lower, not higher.
+W: Inferior does not mean poor quality. It means demand falls when income rises.
+M: Define effective demand :: the quantity consumers are **willing and able** to buy at a **given price** in a period of time
+M: Movement along a curve :: caused only by a change in the **good's own price**
+M: Shift of supply :: caused by a change in **costs**, **technology**, taxes, subsidies or other **non-price** factors
+C: What would cause a movement along the demand curve for bread? | a rise in incomes | a fall in the price of rice | *a fall in the price of bread | a health campaign | Only the good's own price does that.
+C: The price of steel falls. What happens in the market for cars? | demand shifts right | *supply shifts right | supply shifts left | there is a movement along supply only | Steel is a cost of making cars.
+C: Two goods are complements. The price of one rises. What happens to the other? | demand rises | *demand falls | supply falls | nothing | People buy less of both, as they are used together.
+C: Incomes rise and demand for bus travel falls. What is bus travel? | a normal good | a free good | *an inferior good | a complement | Demand moves the opposite way to income.
+Q: [4] Explain two reasons why the supply curve of rice might shift to the left.
++ a named cause that raises cost or cuts output :: cost|wage|fertiliser|drought|flood|weather|disease|tax
++ why this makes supply less profitable or possible :: profit|less can be|harvest|smaller|dearer|expensive
++ a second named cause :: tax|subsid|other crop|maize|wheat|leave|fewer
++ farmers supply less at every price :: every price|each price|same price|any price
+A: Bad weather such as drought gives a smaller harvest, so farmers can offer less at every price. A rise in the price of fertiliser raises the cost of growing rice, so it is less profitable and some farmers switch to another crop such as maize.
+
+== 2.2 | Price, income and cross elasticity of demand | Put a number on how strongly buyers react.
+S: Elasticity measures responsiveness. PED is about a good's own price, YED about income and XED about another good's price. The size tells you how much, and for YED and XED the sign tells you what kind of good it is.
+<<<
+## The three formulas
+!eq PED = [[% change in quantity demanded|% change in price]] | price elasticity of demand
+!eq YED = [[% change in quantity demanded|% change in income]] | income elasticity of demand
+!eq XED = [[% change in quantity demanded of good A|% change in price of good B]] | cross elasticity of demand
+!def Price elasticity of demand | A measure of the responsiveness of quantity demanded to a change in the price of the good.
+!eg Price rises from $4 to $5 (+25%) and quantity falls from 200 to 170 (−15%). PED = −15 ÷ 25 = **−0.6**, so demand is price inelastic.
+
+## Reading the numbers
+| PED (ignoring the sign) | Name | Meaning |
+| 0 | perfectly inelastic | quantity does not change: a vertical line |
+| between 0 and 1 | inelastic | quantity changes by a smaller percentage than price |
+| 1 | unitary | the percentages are equal |
+| more than 1 | elastic | quantity changes by a larger percentage |
+| infinity | perfectly elastic | any rise in price loses all sales: a horizontal line |
+The sign matters for the other two:
+| YED | Good | XED | Goods |
+| more than 1 | normal, income elastic (luxury) | positive | **substitutes** |
+| 0 to 1 | normal, income inelastic (necessity) | negative | **complements** |
+| negative | **inferior** | zero | unrelated |
+
+## PED changes along a straight line
+A straight-line demand curve has a constant slope but not a constant PED. At high prices a small percentage cut in price brings a large percentage rise in quantity: **elastic**. At low prices it is **inelastic**. In the middle PED is −1.
+!plot Along a straight demand curve | quantity | price | demand: 0,9 9,0 | @elastic: 2,7 | @unitary: 4.5,4.5 | @inelastic: 7,2
+
+## What makes demand elastic?
+More elastic when there are **many close substitutes**, the good takes a **large share of income**, it is a **luxury** rather than a necessity or habit, and people have **more time** to adjust. One brand of juice is more elastic than juice as a whole.
+
+## Using elasticity
+| If demand is | a price rise | a price cut |
+| **inelastic** | raises total expenditure (and the firm's revenue) | lowers it |
+| **elastic** | lowers total expenditure | raises it |
+A firm with inelastic demand can raise its price. A government raises most revenue by taxing goods with inelastic demand. YED helps a firm plan for a boom or a recession. XED warns it how much a rival's price cut will hurt.
+!exam Estimates come from past data, and other things rarely stay equal. Say so when you evaluate.
+>>>
+W: PED is almost always negative. The sign is often left out in writing, but show it in a calculation.
+W: Elasticity uses percentage changes, not the changes themselves.
+W: Slope and elasticity are different: PED varies along a straight-line demand curve.
+W: The sign matters for YED and XED. It tells you normal or inferior, substitute or complement.
+M: Inelastic demand :: quantity demanded changes by a **smaller percentage** than price
+M: Why revenue rises when price rises and demand is inelastic :: the **percentage fall in quantity** is **less than** the percentage rise in price
+M: Determinant of PED :: the number and closeness of **substitutes**
+C: Price falls by 10% and quantity demanded rises by 25%. What is PED? | −0.4 | *−2.5 | −15 | −35 | 25 ÷ −10 = −2.5, so demand is elastic.
+C: XED between two goods is −1.2. What are they? | substitutes | *complements | inferior goods | unrelated | A rise in the price of one cuts demand for the other.
+C: Demand for a good is price inelastic. How can a firm raise revenue? | cut its price | *raise its price | leave price alone | raise supply | Few sales are lost, so revenue goes up.
+C: YED for a good is 0.3. What is it? | an inferior good | a luxury | *a necessity | a free good | Demand rises with income, but by a smaller percentage.
+Q: [4] A bus company raises fares by 20% and the number of journeys falls by 5%. Calculate the PED and explain the effect on its revenue.
++ PED = −0.25 :: 0.25|0,25
++ demand is inelastic :: inelastic
++ journeys fall by a smaller percentage than fares rise :: smaller|less than|not as much
++ so revenue rises :: revenue & rise|increase|higher|goes up
+A: PED = −5 ÷ 20 = −0.25. Demand is price inelastic, because journeys fall by a smaller percentage than fares rise. Total revenue will therefore rise.
+
+== 2.3 | Price elasticity of supply | How fast can producers respond?
+S: PES measures how strongly quantity supplied reacts to a change in price. It depends mostly on time, stocks and spare capacity.
+<<<
+## Formula and meaning
+!def Price elasticity of supply | A measure of the responsiveness of quantity supplied to a change in the price of the good.
+!eq PES = [[% change in quantity supplied|% change in price]] | positive, because price and quantity supplied move the same way
+!eg The price of tomatoes rises by 20% and farmers supply 8% more. PES = 8 ÷ 20 = **0.4**: inelastic.
+| PES | Name | Supply curve |
+| 0 | perfectly inelastic | vertical: seats in a stadium tonight |
+| 0 to 1 | inelastic | steep, cuts the quantity axis if straight |
+| 1 | unitary | any straight line through the origin |
+| more than 1 | elastic | flatter, cuts the price axis if straight |
+| infinity | perfectly elastic | horizontal |
+!plot Two supply curves | quantity | price | inelastic: 3.4,0.8 5.6,9 | elastic: 0.8,3.4 9,5.6
+
+## What decides PES?
+| More elastic when | Why |
+| there is **more time** | in the short run some factors are fixed; in the long run all can change |
+| firms hold **stocks** that keep | goods can be sold at once |
+| there is **spare capacity** | output can rise without new factories |
+| factors are **mobile** and easy to hire | workers and machines can be switched from other uses |
+| **production is quick** | clothes take days, rubber trees take years |
+| it is **easy to enter** the market | new firms add to supply |
+
+## Why it matters
+Farm goods often have inelastic supply in the short run, because crops take months to grow. When demand changes, **price** moves a lot and quantity only a little. Goods made in factories with spare capacity respond with **quantity**.
+!plot The same rise in demand, inelastic supply | quantity | price | supply: 3.6,1 5.6,9 | D1: 1,6.6 7.4,1.8 | D2: 2,9.4 9,4.1
+A firm that can raise its PES, by holding stocks, keeping spare machines or training staff to do several jobs, earns more when price rises. Each of these costs money.
+>>>
+W: PES is positive. A negative answer means a mistake in the sums.
+W: Any straight supply curve through the origin has PES of 1, however steep it looks.
+W: Perishable goods cannot be stocked, so their supply is less elastic.
+M: Define PES :: the **responsiveness** of **quantity supplied** to a change in **price**
+M: Effect of time :: in the **long run all factors are variable**, so supply is **more elastic**
+M: Spare capacity :: lets output rise **quickly** without new capital, so supply is **more elastic**
+C: Price rises by 15% and quantity supplied by 30%. What is PES? | 0.5 | *2 | 15 | 45 | 30 ÷ 15 = 2: elastic.
+C: What is the PES of seats at a sold-out concert hall tonight? | 1 | infinity | *0 | −1 | The number of seats cannot change.
+C: Which change makes supply more elastic? | goods that rot quickly | full capacity | *larger stocks | scarce skilled workers | Stock can be sold as soon as price rises.
+C: Supply is very inelastic and demand rises. What happens? | price hardly changes and quantity jumps | *price jumps and quantity hardly changes | both stay the same | price falls | Producers cannot respond, so price does the adjusting.
+Q: [4] Explain why the supply of coffee is more elastic in the long run than in the short run.
++ in the short run some factors are fixed :: fixed|cannot change
++ coffee plants take years to grow :: years|time to grow|take time
++ in the long run farmers can plant more or use more land :: plant|land|all factors|new farms
++ so quantity can respond by a larger percentage to price :: respond|responsive|larger|more than
+A: In the short run the number of coffee trees is fixed, and new ones take years to bear fruit, so output can rise only a little. In the long run all factors are variable: farmers can plant more trees on more land and new farms can enter. Quantity supplied is then much more responsive to a rise in price.
+
+== 2.4 | The interaction of demand and supply | Where price comes from, and the three jobs it does.
+S: Price settles where quantity demanded equals quantity supplied. When something shifts a curve, a shortage or a surplus pushes price to a new equilibrium, and the news spreads to other markets.
+<<<
+## Equilibrium and disequilibrium
+!def Equilibrium price | The price at which quantity demanded equals quantity supplied, so there is no tendency to change.
+!plot Market equilibrium | quantity | price | demand: 1,9 9,1 | supply: 1,1 9,9 | @equilibrium: 5,5
+**Above** equilibrium there is **excess supply** (a surplus): firms cut prices to sell it. **Below** it there is **excess demand** (a shortage): buyers compete and price rises. Both are **disequilibrium**.
+
+## Shifts change the equilibrium
+| Shift | Price | Quantity |
+| demand increases | rises | rises |
+| demand decreases | falls | falls |
+| supply increases | falls | rises |
+| supply decreases | rises | falls |
+| both increase | depends on which shifts more | rises |
+!flow After demand rises | demand shifts right | excess demand at the old price | price rises | supply extends, demand contracts | new equilibrium
+
+## Markets are linked
+!def Joint demand | Two goods are demanded together because they are used together, such as cars and tyres.
+!def Alternative demand | Goods are substitutes, so they compete for the same buyers.
+!def Derived demand | Demand for something because of what it helps to make, such as demand for bricklayers because people want houses.
+!def Joint supply | Producing one good automatically produces another, such as beef and leather.
+!eg Demand for beef falls, so fewer cattle are raised. The supply of leather shifts left and its price **rises**, though nobody's wish for leather has changed.
+
+## What prices do
+| Function | How it works |
+| **Rationing** | when a good is scarce, a higher price limits it to those willing and able to pay |
+| **Signalling** | a rising price tells producers that people want more |
+| **Incentive** | the prospect of higher profit gives them a reason to act on the signal |
+Together they move resources from goods people want less to goods they want more, with nobody in charge.
+>>>
+W: At equilibrium quantity demanded equals quantity supplied. "Demand equals supply" is loose wording.
+W: When both curves shift, only price or quantity is certain, never both.
+W: Joint demand is about complements. Joint supply is about by-products.
+M: Define market equilibrium :: **quantity demanded equals quantity supplied** at the current price, so price has **no tendency to change**
+M: How a shortage is removed :: price **rises**, quantity supplied **extends** and quantity demanded **contracts** until they are equal
+M: Rationing function :: a **higher price** limits a **scarce** good to those willing and able to pay
+C: Price is above equilibrium. What happens next? | excess demand pushes price up | *excess supply pushes price down | demand shifts right | nothing | Firms cut price to clear their unsold stock.
+C: Demand and supply both increase. What is certain? | price rises | price falls | *quantity rises | quantity falls | Both shifts raise quantity, but they pull price in opposite ways.
+C: Demand for electric cars rises. What is the rise in demand for battery workers called? | joint demand | *derived demand | joint supply | alternative demand | They are wanted for what they help to make.
+C: Which function of price tells firms that consumers want more? | rationing | *signalling | storing | taxing | A higher price carries the information.
+Q: [6] Explain how the market for umbrellas would react to an unusually wet year.
++ demand increases, shifting right :: demand & increase|rise|right
++ creating excess demand at the old price :: excess demand|shortage
++ price rises :: price rises|price increases|price goes up|higher price|push price up|pushes price up
++ quantity supplied extends as it is more profitable :: extend|extension|profit|supply more
++ quantity demanded contracts :: contract
++ until a new equilibrium at a higher price and quantity :: equilibrium
+A: Demand for umbrellas increases, so the demand curve shifts right. At the old price there is excess demand. Price rises, which makes umbrellas more profitable, so supply extends, while demand contracts along the new curve. A new equilibrium is reached with a higher price and a higher quantity.
+
+== 2.5 | Consumer and producer surplus | How much better off a market makes buyers and sellers.
+S: Consumer surplus is what buyers gain by paying less than they were willing to. Producer surplus is what sellers gain by receiving more than they would have accepted. Both are areas on the diagram.
+<<<
+## Two definitions
+!def Consumer surplus | The difference between the price consumers are willing and able to pay for a good and the price they actually pay.
+!def Producer surplus | The difference between the price producers are willing to accept for a good and the price they actually receive.
+!eg Mei would pay $15 for a ticket and buys it for $9: her consumer surplus is $6. The seller would have accepted $5: producer surplus is $4.
+
+## On a diagram
+!fig surplus | Consumer surplus lies under the demand curve and above the price. Producer surplus lies above the supply curve and below the price.
+Both are triangles when the curves are straight, so the area is ½ × base × height.
+!eg Demand meets the price axis at $20, equilibrium is at $12 and 100 units. Consumer surplus = ½ × 100 × (20 − 12) = **$400**.
+
+## What changes them
+| Change | Consumer surplus | Producer surplus |
+| supply increases, price falls | rises | usually rises if demand is elastic, may fall if it is very inelastic |
+| supply decreases, price rises | falls | depends on PED |
+| demand increases, price rises | usually rises | rises |
+| demand decreases, price falls | usually falls | falls |
+
+## The role of elasticity
+When demand is **inelastic**, buyers are willing to pay far more than the price, so consumer surplus is large, and a price rise takes a large slice of it, because they keep buying. When demand is **elastic**, the triangle is thin. With perfectly elastic demand there is no consumer surplus at all. In the same way, producer surplus is larger when supply is **inelastic**, and there is none when supply is perfectly elastic.
+**Why it matters:** the two areas together measure the benefit a market creates. Economists use them to judge taxes, subsidies, price controls and monopoly.
+>>>
+W: Consumer surplus is not unsold goods. That is excess supply.
+W: Consumer surplus is bounded by the demand curve and the price line, not by the supply curve.
+W: Producer surplus is not the same as profit, because fixed costs still have to be paid.
+M: Consumer surplus :: the difference between what consumers are **willing to pay** and what they **actually pay**
+M: Producer surplus :: the difference between the price producers would **accept** and the price they **receive**
+M: Where consumer surplus is :: **below the demand curve** and **above the price**
+C: A buyer would pay $50 for shoes and gets them for $35. What is the consumer surplus? | $85 | *$15 | $35 | $50 | 50 − 35 = 15.
+C: Supply falls and price rises. What happens to consumer surplus? | it rises | *it falls | it is unchanged | it becomes producer surplus entirely | Buyers pay more and buy less.
+C: Demand is perfectly elastic. How large is consumer surplus? | very large | equal to price | *zero | equal to revenue | Everyone pays exactly the most they are willing to.
+C: Where is producer surplus on a diagram? | above the demand curve | between demand and price | *between the price and the supply curve | below the supply curve | It is what sellers get beyond the least they would accept.
+Q: [4] Explain what happens to consumer surplus in the market for phones when new technology lowers the cost of making them.
++ supply increases or shifts right :: supply & increase|right|rise
++ price falls :: price falls|lower price|price to fall|fall in price|price decreases
++ existing buyers gain a larger gap between willingness to pay and price :: willing|difference|gap
++ new buyers enter, so quantity rises and surplus rises :: more people|new buyers|quantity|more buyers
+A: Lower costs increase supply, so the curve shifts right and the price falls. People who were already buying now pay further below what they were willing to pay. New buyers also enter the market, so quantity rises. Both make consumer surplus larger.

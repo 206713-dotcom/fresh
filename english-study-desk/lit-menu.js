@@ -50,6 +50,7 @@ const LitMenu = (() => {
       ["Search", "Find a poem, a chapter, a term or a page", "search", "skills"],
       ["My progress", "Your lessons, scores and poems studied", "#progress", "review"],
       ["Every lesson", "The whole course, in order", "#course", "topics"],
+      ["A Level", "Every set text of Cambridge 9695, in lessons of their own", "#a-level", "topics"],
       ["Exam guide", "The papers, your exam year and Cambridge’s own files", "#syllabus", "practice"],
       ["Home", "", "#home"], ["Exam strategies", "", "#strategies"], ["Resources and glossary", "", "#resources"], ["Set texts", "", "#texts"], ["All videos", "", "#videos"],
       ["English competitions", "", "../subjects/english-competitions.html"], ["Course settings", "", "#history-settings"], ["About and contact", "", "#about"]] },
@@ -72,7 +73,7 @@ const LitMenu = (() => {
     if (raw === "texts" || raw === "video" || raw === "videos") return TEXT[sub] || "more";
     return { poems: "poems", anthology: "poems", poem: "poems", novel: "novel", reference: "essays", writing: "essays",
       timed: "practise", mcq: "practise", quotes: "practise", cards: "practise", practice: "practise", mistakes: "practise",
-      progress: "more", syllabus: "more", strategies: "more", resources: "more", about: "more" }[raw] || "";
+      "a-level": "more", progress: "more", syllabus: "more", strategies: "more", resources: "more", about: "more" }[raw] || "";
   }
 
   /* ---------- the bar's menu ---------- */

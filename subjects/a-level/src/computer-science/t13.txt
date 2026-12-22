@@ -1,0 +1,117 @@
+# 13 | A2 | Data representation
+
+== 13.1 | User-defined types and file organisation | Types you design yourself, and three ways to arrange a file. (Syllabus 13.1, 13.2)
+S: Built-in types do not fit every problem, so languages let you define your own. Files also need a design: how records are arranged decides how quickly one can be found.
+<<<
+## Why define your own types?
+The name of the type says what the data means, only sensible values are allowed, and the program is easier to read and check.
+
+## Non-composite types
+!def Enumerated type | A type defined by an ordered list of all its possible values.
+!def Pointer type | A type whose variables hold a memory address: they point to data of a given type.
+```
+TYPE Season = (Spring, Summer, Autumn, Winter)
+DECLARE ThisSeason : Season
+ThisSeason ← Summer
+
+TYPE IntPointer = ^INTEGER
+DECLARE MyPointer : IntPointer
+MyPointer ← ^Total          points to the variable Total
+Value ← MyPointer^ + 1      uses the data pointed to
+```
+The values of an enumerated type are **not strings**, so they have no quotation marks. Their order can be compared: Spring < Winter.
+
+## Composite types
+!def Composite type | A type built from other types.
+| Type | Holds |
+| **Record** | related items of different types |
+| **Set** | values of one type with no order and no repeats |
+| **Class** | attributes together with the methods that use them; an **object** is one instance |
+```
+TYPE Letters = SET OF CHAR
+DEFINE Vowels ('A', 'E', 'I', 'O', 'U') : Letters
+```
+
+## File organisation
+| | How records are stored | Good for |
+| **Serial** | in the order they arrive | logs, transaction files, backup |
+| **Sequential** | in order of a key field | processing most records, such as a payroll |
+| **Random** | at an address worked out from the key by a hashing algorithm | finding one record quickly, such as a customer on the phone |
+
+## File access
+**Sequential access:** read one record after another. Used with serial and sequential files. In a sequential file you can stop as soon as you pass the place where the key should be.
+**Direct access:** go to the record without reading the others. Used with random files, by hashing, and with sequential files that have an **index** of keys and addresses.
+
+## Hashing
+!def Hashing algorithm | A calculation on a key that gives the address of its record.
+!eg Address = key MOD 1000. Key 47 316 goes to address **316**.
+!def Collision | Two different keys give the same address.
+**Dealing with a collision:** use the next free address (open hash), or store it in a separate overflow area (closed hash). **To read:** hash the key, go to the address, compare the key there. If it is different, search the next addresses or the overflow area until it is found or an empty place is met.
+>>>
+W: Enumerated values have no quotation marks. They are not strings.
+W: Serial files have no order except the order of arrival. Sequential files are in key order.
+W: After hashing you must still compare the key, as there may have been a collision.
+M: Enumerated type :: an **ordered list of possible values** defined by the programmer
+M: Pointer :: holds the **memory address** of a data item of the **stated type**
+M: Collision :: **two keys** give the **same hash value**, so another place must be found
+C: Which type is best for the days of the week? | INTEGER | set | *enumerated | pointer | A short, fixed, ordered list.
+C: Address = key MOD 100. Which two keys collide? | 1204 and 1240 | *3517 and 4817 | 2001 and 2002 | 5599 and 9955 | Both leave 17.
+C: Which file organisation is best for a list of events as they happen? | *serial | sequential | random | indexed | New records go at the end.
+C: Which file organisation suits looking up one bank account among millions? | serial | sequential without an index | *random | text | The address is calculated.
+Q: [5] A random file stores records using Address = Key MOD 500. Describe how the record with key 7 213 is found, including what happens after a collision.
++ calculates 7 213 MOD 500 = 213 :: ~=213|gives 213|is 213|address 213
++ goes directly to that address :: directly|goes to|jump
++ compares the key stored there :: compare|check
++ if the same, the record is read :: match|same|equal
++ if not, searches the next addresses or overflow area until found or empty :: next|overflow
+A: 7 213 MOD 500 gives 213, so the program goes directly to address 213. It compares the key stored there with 7 213. If they match, the record is read. If not, there was a collision, so it checks the next addresses, or the overflow area, until the key is found or an empty place is met.
+
+== 13.3 | Floating-point numbers | A mantissa, an exponent and a trade between range and precision.
+S: Real numbers are stored like scientific notation, in binary. You need to convert both ways, normalise, and explain why some numbers can never be exact.
+<<<
+## The format
+!eq Value = mantissa × 2^{exponent} | both in two's complement
+The **mantissa** has its binary point after the first bit: places are −1, ½, ¼, ⅛ … The **exponent** says how far to move the point.
+
+## Binary to denary
+!eg Mantissa 0101 1010, exponent 0011. Exponent = 3. Mantissa = 0.1011010. Move the point 3 places right: 0101.1010 = 4 + 1 + ½ + ⅛ = **5.625**.
+!eg Mantissa 1010 0110, exponent 0011. Mantissa = −1 + ¼ + 1/32 + 1/64 = −0.703125. × 8 = **−5.625**.
+
+## Denary to binary
+!eg Store 6.5 with an 8-bit mantissa and 4-bit exponent. 6.5 = 0110.1. Move the point left 3 places: 0.1101. Mantissa **0110 1000**, exponent **0011**.
+**For a negative number:** write the positive one, then take the two's complement of the mantissa. −6.5: mantissa 0110 1000 becomes **1001 1000**, exponent 0011.
+
+## Normalisation
+!def Normalised | Adjusted so that the first two bits of the mantissa are different: 01 for a positive number, 10 for a negative one.
+**How:** shift the mantissa left until the first two bits differ, and take 1 from the exponent for each shift.
+!eg 0001 0110 with exponent 0101: shift left twice to get **0101 1000**, exponent **0011**. The value is still 5.5.
+**Why:** the most **precise** storage for the bits available, only one way to write each number, and easier multiplication.
+
+## Range and precision
+| More bits for the | Effect |
+| **mantissa** | greater precision, smaller range |
+| **exponent** | greater range, less precision |
+With 8 and 4 bits the largest number is 0.1111111 × 2^{7} = **127**, and the smallest positive normalised number is 0.1 × 2^{−8} = **1/512**.
+
+## Errors
+**Rounding error:** 0.1 has no exact binary form, so it is stored as an approximation. After many additions the errors build up.
+!def Overflow | A result is too large for the exponent to represent.
+!def Underflow | A result is too close to zero to be represented.
+!warn Do not test whether two real numbers are exactly equal. Check that their difference is very small.
+>>>
+W: The first bit of the mantissa is worth −1, not a separate sign bit.
+W: Shift the mantissa left and the exponent goes down. The value must not change.
+W: Underflow is a number too close to zero, not a very large negative number.
+M: Why numbers are normalised :: to give the **greatest precision** for the bits available, with a **unique** representation
+M: Effect of moving bits from exponent to mantissa :: **precision increases** and **range decreases**
+M: Why 0.1 causes rounding errors :: it **cannot be represented exactly** in binary, so an **approximation** is stored
+C: Which mantissa is normalised? | 0010 1100 | 1110 1000 | *1011 0000 | 0001 1111 | The first two bits are different.
+C: Mantissa 0100 0000 and exponent 0001. What is the value? | 0.25 | 0.5 | *1 | 2 | ½ × 2.
+C: 0011 0000 with exponent 0100 is normalised. What is the result? | 0110 0000, exponent 0101 | *0110 0000, exponent 0011 | 1100 0000, exponent 0010 | 0011 0000, exponent 0011 | One shift left, exponent down by one.
+C: More bits are given to the exponent and fewer to the mantissa. What happens? | larger range and precision | *larger range, less precision | smaller range, more precision | nothing | The total number of bits is fixed.
+Q: [4] Convert 3.25 to normalised floating-point form with an 8-bit mantissa and a 4-bit exponent, both in two's complement. Then give the mantissa for −3.25.
++ 3.25 = 11.01 :: 11.01
++ mantissa 0110 1000 :: 01101000|0110 1000|0.1101000
++ exponent 0010 :: 0010
++ negative mantissa 1001 1000 :: 10011000|1001 1000
+A: 3.25 = 11.01 in binary. Moving the point two places left gives 0.1101, so the mantissa is 0110 1000 and the exponent is 0010. For −3.25, take the two's complement of the mantissa: 1001 1000. The exponent is the same.

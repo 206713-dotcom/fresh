@@ -235,6 +235,7 @@ function examplesSetup(id){
 function render(){
  const full=location.hash.slice(1);
  if(full==='main'){main.focus();return;}
+ if(/^a-level(\/|$)/.test(full))return; // ../a-level/embed.js shows these
  // a dot opens one part of a page: #ear.intervals, #glossary.cadence
  const [id,part]=full.split(/\.(.+)/);
  selections={};

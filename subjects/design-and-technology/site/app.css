@@ -60,7 +60,8 @@ svg { max-width: 100%; }
 .rail-nav a.is-on { background: var(--paper); border-color: var(--line-2); color: var(--blue-d); box-shadow: var(--shadow); }
 .rail-nav a.is-on .ico { color: var(--blue); }
 .rail-search { margin-top: auto; }
-#view { margin-left: var(--rail); min-height: calc(100vh - var(--bar)); min-height: calc(100svh - var(--bar)); outline: none; }
+#view, .al-host { margin-left: var(--rail); }
+#view { min-height: calc(100vh - var(--bar)); min-height: calc(100svh - var(--bar)); outline: none; }
 @media (max-width: 959px) {
   .rail { top: auto; bottom: 0; right: 0; width: auto; height: calc(var(--tab) + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); border-right: 0; border-top: 1px solid var(--line); }
   .rail-nav { flex-direction: row; padding: 4px; gap: 2px; }
@@ -68,6 +69,7 @@ svg { max-width: 100%; }
   .rail-nav a.is-on { box-shadow: none; }
   .rail-nav .wide-only { display: none; }
   .rail-search { margin-top: 0; }
+  .al-host { margin-left: 0; padding-bottom: var(--tab); }
   #view { margin-left: 0; padding-bottom: calc(var(--tab) + 14px + env(safe-area-inset-bottom, 0px)); }
 }
 /* iPads in portrait have room for Home and Films in the tab bar */

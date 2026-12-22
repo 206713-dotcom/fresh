@@ -1,0 +1,419 @@
+# 7 | A2 | The price system and the microeconomy
+
+== 7.1 | Utility | Why each extra slice is worth less, and how that builds a demand curve.
+S: Utility is the satisfaction from consuming a good. Each extra unit usually adds less, so a rational consumer spreads spending until the last dollar gives the same satisfaction everywhere.
+<<<
+## Total and marginal utility
+!def Total utility | The total satisfaction gained from consuming all the units of a good.
+!def Marginal utility | The extra satisfaction gained from consuming one more unit of a good.
+| Slices of pizza | Total utility | Marginal utility |
+| 1 | 20 | 20 |
+| 2 | 34 | 14 |
+| 3 | 42 | 8 |
+| 4 | 44 | 2 |
+| 5 | 41 | −3 |
+!def Law of diminishing marginal utility | As more units of a good are consumed in a period, the extra satisfaction from each further unit falls.
+Total utility is highest where marginal utility is zero, between slices 4 and 5 here.
+!plot Total and marginal utility | quantity | utility | total utility: 0,0 2,4.6 4,7.4 6,8.8 7.4,9.1 9,8.6 | marginal utility: 0.6,5.4 7.4,0 8.6,0
+
+## The equi-marginal principle
+A consumer with a fixed budget gains most when the last dollar spent on each good gives equal satisfaction.
+!eq [[MU_{A}|P_{A}]] = [[MU_{B}|P_{B}]] | marginal utility per dollar is the same for every good
+!eg Tea costs $2 and its MU is 10; cake costs $4 and its MU is 28. Per dollar: 5 against 7. Buy more cake and less tea. Cake's MU falls and tea's rises until the two are equal.
+
+## From utility to demand
+Start with the condition satisfied. If the price of tea falls, MU ÷ P for tea is now greater than for other goods. The consumer buys more tea until its MU has fallen far enough to restore equality. **Lower price, more bought**: a downward-sloping demand curve.
+
+## Limits of the theory
+- utility **cannot be measured** in real units
+- it assumes people are **rational** and always weigh every option; in fact people act from habit, copy others or buy on impulse
+- many goods are bought in single large units, such as houses
+- people have limited information and time. **Behavioural economics** studies these limits
+>>>
+W: Marginal utility can fall while total utility is still rising.
+W: Compare marginal utility per dollar, not marginal utility on its own.
+W: Diminishing marginal utility refers to one good in one period, with tastes unchanged.
+M: Marginal utility :: the **extra** satisfaction from consuming **one more unit**
+M: Equi-marginal principle :: utility is maximised when **MU ÷ P is equal** for all goods
+M: Deriving demand :: a fall in price raises **MU ÷ P**, so the consumer **buys more** until equality returns
+C: Total utility goes 15, 27, 35 for units 1, 2 and 3. What is the marginal utility of the third unit? | 35 | *8 | 12 | 11.7 | 35 − 27.
+C: What is marginal utility when total utility is at its maximum? | at its maximum | *zero | negative | equal to price | One more unit adds nothing.
+C: MU of X is 30 at price $5; MU of Y is 16 at price $2. What should the consumer do? | buy more X | *buy more Y | change nothing | buy neither | Y gives 8 per dollar, X gives 6.
+C: Which is a criticism of utility theory? | it ignores price | *satisfaction cannot be measured objectively | it assumes utility rises for ever | it applies only to firms | People cannot put exact numbers on satisfaction.
+Q: [6] Explain how the equi-marginal principle can be used to derive an individual's downward-sloping demand curve.
++ utility is maximised when MU/P is equal for all goods :: equal
++ price of one good falls :: price & fall|lower|cut
++ its MU per dollar is now higher than for others :: higher|greater|more than|exceeds
++ the consumer buys more of it :: buys more|buy more|more of it|more is bought
++ MU falls as more is bought (diminishing marginal utility) :: diminishing|marginal utility falls|mu falls
++ until equality is restored, so quantity demanded is higher at the lower price :: restored|again|until
+A: A consumer maximises utility when MU divided by price is equal for all goods. If the price of one good falls, its MU per dollar is higher than for other goods, so the consumer buys more of it. Because of diminishing marginal utility, its MU falls as more is bought, until MU per dollar is equal again. A lower price therefore leads to a higher quantity demanded.
+
+== 7.2 | Indifference curves and budget lines | Split any price change into two effects.
+S: Indifference curves show what a consumer likes and the budget line shows what they can afford. Where they touch is the best choice, and moving the line shows income and substitution effects.
+<<<
+## Two lines, one choice
+!def Indifference curve | A curve showing all the combinations of two goods that give a consumer the same level of satisfaction.
+!def Budget line | A line showing all the combinations of two goods that a consumer can buy with a given income at given prices.
+!fig indiff | The best choice is where the budget line just touches the highest indifference curve it can reach.
+Indifference curves slope down, do not cross, and are bowed towards the origin, because the more you have of one good the less of the other you will give up for more of it (a **diminishing marginal rate of substitution**). A curve further out means higher satisfaction. At the best point the slopes are equal.
+
+## Shifts of the budget line
+| Change | Budget line |
+| income rises | parallel shift outwards |
+| income falls | parallel shift inwards |
+| price of X falls | pivots outwards on the X axis |
+!eg Income is $40, X costs $4 and Y costs $5. The line runs from 10 X to 8 Y. If X falls to $2, it runs from 20 X to the same 8 Y.
+
+## Income and substitution effects
+!def Substitution effect | The change in quantity demanded because the good is now cheaper or dearer relative to other goods.
+!def Income effect | The change in quantity demanded because the price change alters the consumer's real income.
+!def Price effect | The total change in quantity demanded: substitution effect plus income effect.
+When the price of a good **falls**:
+| Good | Substitution effect | Income effect | Result |
+| **Normal** | buy more | buy more | buys more |
+| **Inferior** | buy more | buy less, but smaller | buys more |
+| **Giffen** | buy more | buy less, and **larger** | buys **less** |
+A **Giffen good** is a very inferior good that takes a large part of a poor household's budget. When it gets dearer, the household can no longer afford better food and buys more of the staple. Real examples are rare and debated.
+
+## Limits of the model
+It assumes that people are rational, know their preferences and choose between only two goods. Preferences cannot be seen directly, and they change over time.
+>>>
+W: A change in income shifts the budget line. It does not shift the indifference curves.
+W: The substitution effect always favours the good that has become relatively cheaper.
+W: All Giffen goods are inferior, but very few inferior goods are Giffen goods.
+M: Consumer equilibrium :: where the **budget line is tangent** to the **highest attainable** indifference curve
+M: Giffen good :: the **negative income effect outweighs** the substitution effect
+M: Parallel shift of the budget line :: a change in **income**, with prices unchanged
+C: Income is $60, X costs $6 and Y costs $10. What is the most Y that can be bought? | 10 | *6 | 60 | 16 | 60 ÷ 10.
+C: The price of X rises, Y's price and income are unchanged. What happens to the budget line? | shifts out in parallel | shifts in in parallel | *pivots inwards on the X axis | does not move | Less X can be bought, but as much Y.
+C: The price of an inferior, non-Giffen good falls. What happens? | the substitution effect cuts purchases | *the income effect cuts purchases, but the substitution effect is larger | both effects raise purchases | purchases fall | So more is still bought.
+C: Why can two indifference curves not cross? | prices differ | *one bundle would give two levels of satisfaction | incomes differ | they are straight lines | That contradicts what a curve means.
+Q: [6] Explain why a consumer buys more of a normal good when its price falls.
++ the good is now relatively cheaper than others :: relative|cheaper than|compared with
++ so consumers switch to it: substitution effect :: switch|substitution
++ real income has risen :: real income|purchasing power
++ demand for a normal good rises with income: income effect :: income effect
++ both effects work in the same direction :: same direction|both|reinforce
++ budget line pivots outwards, reaching a higher indifference curve :: budget line|higher indifference
+A: The good is now cheaper relative to others, so consumers switch to it: this is the substitution effect. The lower price also raises real income, and because the good is normal, more is bought: this is the income effect. Both effects work in the same direction. On a diagram the budget line pivots outwards and the consumer reaches a higher indifference curve.
+
+== 7.3 | Efficiency and market failure | What it means for an economy to use its resources well.
+S: An efficient economy makes the right goods, at the lowest cost, and keeps improving. Market failure is when a free market does not achieve this.
+<<<
+## Kinds of efficiency
+!def Productive efficiency | Producing at the lowest possible average cost, so that no resources are wasted.
+!def Allocative efficiency | Resources are used to make the goods consumers value most: price equals marginal cost.
+!def Dynamic efficiency | Efficiency gained over time, through investment, new products and better methods.
+| Type | Condition for a firm | On a PPC |
+| **Productive** | output at the lowest point of AC, where MC = AC | any point on the curve |
+| **Allocative** | P = MC | the one point that matches what people want |
+| **Dynamic** | profits reinvested in research | the curve moves outwards |
+**Why P = MC?** Price shows what the last unit is worth to a buyer. Marginal cost shows what it costs to make. If P is greater than MC, people value more of it than it costs, so more should be made. If P is less, too much is made.
+
+## Pareto optimality
+!def Pareto optimality | A situation in which it is impossible to make one person better off without making someone else worse off.
+If a change could help one person and harm nobody, the economy was not at a Pareto optimum. It says nothing about **fairness**: one person owning almost everything can be Pareto optimal.
+
+## Market failure
+!def Market failure | When a free market fails to allocate resources efficiently.
+| Cause | What goes wrong |
+| **externalities** | prices leave out costs or benefits to third parties |
+| **public goods** | not supplied, because of free riders |
+| **merit and demerit goods**, imperfect information | too little or too much is consumed |
+| **market power** | a monopoly restricts output and sets P above MC |
+| **immobile factors** | workers cannot move to where they are needed |
+| **asymmetric information** | one side of a deal knows more than the other |
+!exam In a long answer, say **which** kind of efficiency is lost. "Inefficient" by itself earns little.
+>>>
+W: A firm can be productively efficient while making something nobody wants. That is not allocative efficiency.
+W: Pareto optimal does not mean fair.
+W: An unequal distribution of income is often called unfair, but it is not the same thing as inefficiency.
+M: Allocative efficiency :: **P = MC**: the value to consumers equals the cost of the resources used
+M: Productive efficiency :: output at **minimum average cost**
+M: Market failure :: the free market leads to a **misallocation of resources**
+C: Price is $12 and marginal cost is $8. What does this show? | too much is produced | *too little is produced | allocative efficiency | productive efficiency | Buyers value one more unit at more than it costs.
+C: Which point shows productive efficiency for a firm? | where MR = MC | where P = MC | *where AC is lowest | where TR is highest | Each unit is made at the least cost.
+C: A change makes 10 people better off and nobody worse off. What was true before? | the economy was Pareto optimal | *the economy was not Pareto optimal | the economy was dynamically efficient | incomes were equal | An improvement without harm was possible.
+C: Which is a source of dynamic efficiency? | cutting price to MC | *spending profit on research | minimum AC today | a price control | It improves products and methods over time.
+Q: [4] Explain why a monopoly may cause market failure.
++ it can restrict output :: restrict|lower output|less output|reduce output
++ to raise price :: raise|higher price|above
++ price is above marginal cost :: marginal cost|mc
++ so allocative inefficiency / consumers value more than is made :: allocative|misallocat|value
+A: A monopoly has no close rivals, so it can restrict output and charge a higher price. Price is then above marginal cost, which means consumers value extra units at more than they cost to make. Too few resources go to the good, so there is allocative inefficiency.
+
+== 7.4 | Private costs and benefits, externalities and social costs and benefits | When a price leaves someone out.
+S: Buyers and sellers think about their own costs and benefits. When others are affected too, the market makes too much or too little, and there is a loss of welfare.
+<<<
+## The vocabulary
+!eq Social cost = private cost + external cost | at the margin: MSC = MPC + MEC
+!eq Social benefit = private benefit + external benefit | at the margin: MSB = MPB + MEB
+!def Externality | A cost or benefit to third parties who are not involved in producing or buying the good.
+!def Private cost | The cost paid by the producer or consumer who takes the decision.
+The best output for society is where **MSB = MSC**. The market chooses **MPB = MPC**.
+
+## Four kinds
+| | Production | Consumption |
+| **Negative** | a factory pollutes a river; MSC is above MPC | loud music, passive smoking; MSB is below MPB |
+| **Positive** | beekeepers' bees pollinate a farmer's trees; MSC is below MPC | vaccination protects others; MSB is above MPB |
+Negative externalities lead to **over**-production or over-consumption. Positive ones lead to **under**-production or under-consumption.
+
+## Welfare loss
+!def Deadweight welfare loss | The loss of net benefit to society when output is not at the level where MSB = MSC.
+!fig externality | A negative production externality. The market ignores the gap between MSC and MPC, so it makes too much.
+For each unit between the best output and the market's output, MSC is greater than MSB. The triangle adds up those losses. With a positive externality the triangle lies on the other side: units worth making are never made.
+
+## Information problems
+!def Asymmetric information | One side of a transaction knows more than the other, such as a seller of a used car.
+!def Moral hazard | People take more risk because someone else will bear the cost if things go wrong, such as an insured driver taking less care.
+
+## Using costs and benefits in decisions
+A government choosing whether to build a railway adds up **all** the costs and benefits, private and external, and gives each a money value. If social benefits exceed social costs, there is a case for building. The hard parts are putting a price on a quiet village or a life saved, and forecasting far ahead.
+>>>
+W: External cost is only the part paid by third parties. Social cost includes the private cost too.
+W: The best level of pollution for society is not usually zero, because the goods have benefits.
+W: Moral hazard comes after a deal is made: behaviour changes. Asymmetric information is about who knows what.
+M: Social cost :: **private cost plus external cost**
+M: Socially optimal output :: where **MSB = MSC**
+M: Why the market over-produces :: firms consider only **private costs** and **ignore external costs**
+C: Private cost is $40, external cost $15. What is social cost? | $25 | $40 | *$55 | $15 | Add the two.
+C: What does vaccination create for others? | a negative externality of consumption | *a positive externality of consumption | a negative externality of production | a private cost | Other people are less likely to be infected.
+C: Where is output best for society? | MPC = MPB | *MSC = MSB | MEC = 0 | P = AC | All costs and benefits are counted.
+C: A bank takes big risks as it expects the government to rescue it. What is this? | free riding | *moral hazard | a public good | a positive externality | Someone else bears the cost of failure.
+Q: [6] Explain why a free market leads to too much output of a good whose production causes pollution.
++ pollution is an external cost on third parties :: third part|external cost|others
++ social cost is private plus external cost, so MSC is above MPC :: msc|social cost
++ firms consider only their private costs :: private cost|mpc
++ the market output is where MPC = MPB :: mpb|private benefit|demand equals supply|equilibrium
++ the best output is where MSC = MSB, which is lower :: msb|social benefit|lower
++ units beyond this create a welfare loss :: welfare loss|deadweight
+A: Pollution is an external cost borne by third parties. Social cost is therefore greater than private cost, so MSC lies above MPC. Firms consider only private costs, so the market settles where MPC equals MPB. The best output for society is lower, where MSC equals MSB. Each extra unit costs society more than it is worth, which creates a deadweight welfare loss.
+
+== 7.5 | Types of cost, revenue and profit, short-run and long-run production | The numbers behind every firm's decisions.
+S: In the short run, a fixed factor brings diminishing returns and shapes the cost curves. In the long run, scale matters. Comparing revenue with cost gives normal, supernormal or subnormal profit.
+<<<
+## Short-run production
+!def Marginal product | The extra output from employing one more unit of a variable factor.
+!def Law of diminishing returns | As more of a variable factor is added to a fixed factor, marginal product eventually falls.
+| Workers | Total product | Average product | Marginal product |
+| 1 | 10 | 10 | 10 |
+| 2 | 24 | 12 | 14 |
+| 3 | 36 | 12 | 12 |
+| 4 | 44 | 11 | 8 |
+
+## Short-run costs
+| Cost | Meaning | Formula |
+| **Fixed (TFC)** | does not change with output: rent | |
+| **Variable (TVC)** | changes with output: materials | |
+| **Total (TC)** | | TFC + TVC |
+| **Average fixed (AFC)** | | TFC ÷ Q |
+| **Average variable (AVC)** | | TVC ÷ Q |
+| **Average total (AC, ATC)** | | TC ÷ Q |
+| **Marginal (MC)** | cost of one more unit | change in TC ÷ change in Q |
+!plot Short-run cost curves | output | cost | MC: 0.8,3.6 2,2.4 3.2,2.2 5,3.4 6.4,5 8.4,9.4 | AC: 0.8,9 2,6.4 4,5 6.2,4.8 8,5.4 9.6,6.6 | AVC: 0.8,4.4 2,3.5 4,3.1 6,3.5 8,4.4 9.6,5.8
+MC falls then rises because of **diminishing returns**. MC cuts AC and AVC at their **lowest points**: when the extra unit costs less than the average, it pulls the average down. AFC always falls as output rises.
+
+## Long-run production and cost
+All factors can change, so the question is **returns to scale**: double every input, and output may more than double (increasing), double (constant) or less than double (decreasing).
+!plot Long-run average cost | output | average cost | LRAC: 0.6,9 2,5.8 3.6,3.8 5,3.2 6.4,3.2 8,4.2 9.4,6 | @minimum efficient scale: 5,3.2
+!def Minimum efficient scale | The lowest level of output at which long-run average cost is at its minimum.
+!def Economies of scale | Falling long-run average cost as a firm, or its industry, grows.
+| | Internal: the firm grows | External: the industry grows |
+| **Economies** | technical, purchasing (bulk buying), managerial, financial, marketing, risk-bearing | skilled workers nearby, specialist suppliers, shared research |
+| **Diseconomies** | slow communication, poor coordination, low morale | wages and rents bid up, congestion |
+Internal economies are a movement **along** LRAC. External ones **shift** the whole curve.
+
+## Revenue and profit
+!eq TR = P × Q, AR = [[TR|Q]], MR = [[change in TR|change in Q]] | total, average and marginal revenue
+In economics cost includes the **opportunity cost** of the owner's time and money.
+| Profit | When | Meaning |
+| **Normal** | TR = TC (AR = AC) | just enough to keep the firm in the industry |
+| **Supernormal** | TR > TC | more than enough: attracts new firms |
+| **Subnormal** | TR < TC | less than enough: firms leave in the long run |
+!eg 200 units sell at $15 and AC is $12. Supernormal profit = (15 − 12) × 200 = **$600**.
+>>>
+W: Diminishing returns is short run (one factor fixed). Returns to scale is long run (all factors change).
+W: Normal profit is not zero reward. The owner's opportunity cost is already counted.
+W: Fixed costs do not affect marginal cost.
+M: Law of diminishing returns :: adding a **variable** factor to a **fixed** factor eventually makes **marginal product fall**
+M: Why MC cuts AC at its minimum :: when **MC is below AC** it pulls AC down; when **above**, it pushes AC up
+M: Supernormal profit :: **TR is greater than TC**, including opportunity cost
+C: Fixed cost is $100. Total cost of 10 units is $180 and of 11 units is $195. What is the marginal cost of the 11th? | $95 | *$15 | $17.70 | $8 | 195 − 180.
+C: AR = $20, AC = $23, Q = 50. What is the result? | supernormal profit of $150 | *subnormal profit of $150 | normal profit | supernormal profit of $1 000 | (20 − 23) × 50.
+C: A firm doubles all its inputs and output triples. What does it have? | diminishing returns | decreasing returns to scale | *increasing returns to scale | external economies | Output rises by more than inputs.
+C: Many software firms cluster in one city, so trained staff are easy to find. What is this? | internal economy of scale | *external economy of scale | diseconomy of scale | normal profit | It comes from the industry's size.
+Q: [6] Explain why a firm's short-run average cost curve is U-shaped.
++ at least one factor is fixed :: fixed factor|factor is fixed|fixed
++ at first average fixed cost is spread over more units :: spread|afc|average fixed cost
++ and marginal product rises, through specialisation or better use :: speciali|marginal product rises|better use|more productive
++ so average cost falls :: average cost falls|ac falls|average cost to fall|falls
++ then diminishing returns set in :: diminishing
++ marginal cost rises above average cost and pulls it up :: marginal cost|mc
+A: In the short run at least one factor is fixed. At first, fixed cost is spread over more units and workers can specialise, so average cost falls. Beyond a point, diminishing returns set in: each extra worker adds less output, so marginal cost rises. Once marginal cost is above average cost, it pulls average cost up, giving a U shape.
+
+== 7.6 | Different market structures | Four structures, one method: compare price, output, profit and efficiency.
+S: Market structure decides how much power a firm has over price. Move from perfect competition to monopoly and price rises above marginal cost, but the profit may pay for new ideas.
+<<<
+## Four structures at a glance
+| | Perfect competition | Monopolistic competition | Oligopoly | Monopoly |
+| **Sellers** | very many | many | a few large ones | one |
+| **Product** | identical | slightly different | similar or different | unique |
+| **Entry** | free | almost free | hard | blocked |
+| **Information** | perfect | good | imperfect | imperfect |
+| **Power over price** | none: price taker | a little | some, but watches rivals | large: price maker |
+| **Long-run profit** | normal | normal | supernormal | supernormal |
+A **natural monopoly** exists where one firm can supply the whole market at a lower average cost than two could, as with water pipes.
+
+## Barriers to entry and exit
+| Type | Example |
+| **Legal** | patents, licences |
+| **Market** | strong brands, control of shops |
+| **Cost** | high start-up costs, economies of scale, **sunk costs** that cannot be recovered |
+| **Physical** | ownership of a scarce mineral |
+
+## Perfect competition
+The firm takes the market price, so **P = AR = MR**, a horizontal line. It makes the output where **MR = MC**. If there is supernormal profit, new firms enter, supply rises and price falls until only **normal profit** is left. With losses, firms leave.
+**Shutdown:** in the short run a firm keeps going as long as price covers **average variable cost**. In the long run it must cover AC. So its short-run **supply curve is its MC curve above AVC**. In the long run it is productively and allocatively efficient.
+
+## Monopoly
+!fig monopoly | A monopoly makes Qm, where MR = MC, and charges the price on the AR curve. The shaded area is supernormal profit.
+To sell more it must cut price on every unit, so **MR lies below AR**. Compared with perfect competition: higher price, lower output, P above MC, and profit that lasts because of barriers.
+!def X-inefficiency | Costs higher than they need to be, because a firm without rivals has little pressure to cut waste.
+**In defence:** economies of scale may give lower costs, and profit can fund research (dynamic efficiency).
+
+## Monopolistic competition and oligopoly
+In **monopolistic competition**, entry removes supernormal profit in the long run, but each firm has spare capacity and P is above MC; in return consumers get variety.
+In an **oligopoly**, firms are **interdependent**. They often avoid price wars and use **non-price competition**: advertising, branding, service, quality. They may **collude**.
+| Prisoner's Dilemma: profits (A, B) in $m | B keeps price high | B cuts price |
+| **A keeps price high** | 10, 10 | 2, 14 |
+| **A cuts price** | 14, 2 | 5, 5 |
+Whatever B does, A earns more by cutting: 14 beats 10, and 5 beats 2. The same is true for B. So both cut and earn 5, although both would earn 10 if they could trust each other. That is why firms collude, and why collusion breaks down.
+
+## Contestable markets and concentration
+!def Contestable market | A market with low barriers to entry and exit, so firms behave competitively because rivals could enter.
+What counts is the **threat** of entry, not the number of firms. Low sunk costs allow "hit and run" entry.
+!eq n-firm concentration ratio = [[sales of the largest n firms|total market sales]] × 100 | shares of 30%, 25% and 20% give a 3-firm ratio of 75%
+>>>
+W: A monopoly cannot choose both price and output. It picks one, and demand decides the other.
+W: Profit is greatest where MR = MC, in every structure.
+W: A firm making a loss may still be right to produce in the short run, if price covers AVC.
+W: Few firms does not always mean little competition. Check whether the market is contestable.
+M: Why supernormal profit disappears in perfect competition :: **no barriers to entry**, so new firms enter, **supply rises** and **price falls**
+M: Shutdown condition in the short run :: price is **below average variable cost**
+M: Contestable market :: **low barriers** and low **sunk costs**, so the **threat of entry** keeps prices down
+C: Price is $8, AVC is $6 and AC is $9. What should a competitive firm do in the short run? | shut down at once | *keep producing | raise its price | leave for good today | It covers variable cost and $2 of fixed cost per unit.
+C: The four largest firms have 28%, 22%, 15% and 10% of sales. What is the 3-firm concentration ratio? | 75% | *65% | 50% | 28% | 28 + 22 + 15.
+C: Why does MR lie below AR for a monopoly? | costs rise with output | *it must lower price on all units to sell more | it pays tax | it faces rivals | Earlier units also sell for less.
+C: What keeps prices low in a contestable market with one firm? | government control | *the threat of new entry | patents | high sunk costs | Rivals would enter if profits were high.
+E: [20] Assess whether consumers are always better off in perfect competition than in monopoly.
++ Compare price, output and profit using MR = MC and diagrams
++ Productive and allocative efficiency in perfect competition; P above MC and X-inefficiency in monopoly
++ Economies of scale, especially natural monopoly, may give lower prices
++ Dynamic efficiency: monopoly profit can fund research; identical products mean no variety in perfect competition
++ Contestability and regulation change how a monopoly behaves
++ Judgement: "always" is too strong; it depends on scale, innovation and the threat of entry
+A: In perfect competition price equals marginal cost, while a monopoly restricts output and charges more, so consumer surplus is smaller. But this compares firms with the same costs. If a monopoly has large economies of scale, its marginal cost may be so much lower that its price is still below the competitive price. It can also use supernormal profit to develop products that small price takers could never afford. Consumers are therefore usually, but not always, better off under perfect competition.
+
+== 7.7 | Growth and survival of firms | How firms grow, why some stay small and what mergers change.
+S: Firms grow from inside or by joining others. Some stay small on purpose. Growth can bring economies of scale, market power and a gap between owners and managers.
+<<<
+## Why firms differ in size
+| Reasons to grow | Reasons to stay small |
+| economies of scale | small or local market, such as a hairdresser |
+| more market power and profit | customers want personal service |
+| spreading risk | owners want control and a simple life |
+| managers' pay and status | hard to raise finance |
+Small firms also survive by supplying large ones and by reacting quickly.
+
+## Internal growth
+!def Organic growth | Growth from within, by producing and selling more, using the firm's own profits or loans.
+!def Diversification | Moving into new products or markets to spread risk.
+It is slower, but the firm keeps its own culture and control.
+
+## External growth
+!def Merger | Two firms agree to join as one. A **takeover** is when one buys control of another.
+| Type | Meaning | Example | Main reasons |
+| **Horizontal** | same stage, same industry | two airlines | economies of scale, larger market share |
+| **Vertical, backward** | towards the raw material | a chocolate maker buys a cocoa farm | secure supplies, control quality and cost |
+| **Vertical, forward** | towards the customer | a brewery buys pubs | secure outlets, promote its own product |
+| **Conglomerate** | unrelated industries | a phone maker buys an insurer | spread risk |
+**Consequences:** possible economies of scale and stronger research; but also job losses, less choice, higher prices, culture clashes and **diseconomies of scale**. Many mergers earn less than was promised.
+
+## Cartels
+!def Cartel | A formal agreement between firms to fix prices or limit output, so that together they act like a monopoly.
+It works best when there are **few firms**, similar costs and products, inelastic demand, barriers to entry, and a way to **spot and punish cheats**. Each member gains by secretly selling more, so many cartels break down. Consumers pay higher prices, and most countries ban them.
+
+## Principal–agent problem
+!def Principal–agent problem | A conflict of interest when managers (agents) run a firm for its owners (principals) but pursue their own aims.
+Shareholders want profit. Managers may want growth, status or an easier life, and they **know more** than the owners. Bonuses linked to profit, or paying managers in shares, bring the aims closer.
+>>>
+W: Backward integration is towards the raw materials. Forward is towards the customer.
+W: A cartel is not a merger. The firms stay separate.
+W: Growth does not always mean higher profit: diseconomies of scale can raise average cost.
+M: Horizontal integration :: firms at the **same stage** of the **same industry** join
+M: Why cartels break down :: each member can gain by **cheating**: selling **above its quota**
+M: Principal–agent problem :: **owners** want profit but **managers** with better information follow **other objectives**
+C: A clothes maker buys a chain of clothes shops. What is this? | horizontal | backward vertical | *forward vertical | conglomerate | It moves towards the customer.
+C: What is most likely to help a cartel last? | many small firms | easy entry | *few firms and inelastic demand | very different costs | It is easier to agree, and raising price pays.
+C: What is the main reason for conglomerate integration? | technical economies | *spreading risk | control of supplies | more market share | Losses in one industry can be covered by another.
+C: How might shareholders reduce the principal–agent problem? | pay managers a fixed salary | *give managers shares in the firm | publish less information | grow by merger | Both now gain from higher profit.
+Q: [6] Explain why a horizontal merger might benefit a firm but harm consumers.
++ larger output gives economies of scale :: economies of scale
++ so average cost falls and profit rises :: average cost|lower cost|profit
++ market share or power rises :: market share|market power|monopoly power
++ fewer rivals means less competition :: competition|rivals|competitors
++ so prices may rise :: higher price|raise price|prices rise|price may rise
++ choice, quality or innovation may fall :: choice|quality|innovation
+A: The merged firm has a larger output, so it can gain economies of scale and a lower average cost, which raises profit. It also gains market share. However, there are fewer rivals, so it faces less competition. It may raise prices, and consumers have less choice and may see lower quality.
+
+== 7.8 | Differing objectives and policies of firms | Not every firm chases maximum profit, and not every customer pays the same.
+S: The standard model says firms maximise profit where MR = MC. Real firms may aim for survival, sales or a satisfactory profit, and use pricing policies such as price discrimination and limit pricing.
+<<<
+## Objectives
+| Objective | Output rule | When it is likely |
+| **Profit maximisation** | MR = MC | owners are in control |
+| **Revenue maximisation** | MR = 0 | managers' pay depends on turnover |
+| **Sales maximisation** | largest output where AR = AC (normal profit) | building market share |
+| **Profit satisficing** | enough profit to keep owners content | managers have other aims |
+| **Survival** | cover variable costs | a new firm, or a recession |
+!plot Three outputs, three aims | output | revenue and cost per unit | AR: 0,9.4 9.8,2.6 | MR: 0,9.4 6.8,0 | MC: 0.6,2.2 9,3.8
+
+## Price discrimination
+!def Price discrimination | Selling the same good at different prices to different buyers, for reasons not linked to cost.
+| Degree | What happens | Example |
+| **First** | each buyer pays the most they are willing to | bargaining over a carpet |
+| **Second** | price depends on the amount bought | bulk discounts |
+| **Third** | groups with different PED pay different prices | student and adult tickets |
+**Conditions:** some power over price; groups with **different PED**; and no **resale** between groups. The firm charges more where demand is **inelastic**.
+**Consequences:** the firm takes consumer surplus as profit. Some people pay more, but others, such as students, can now afford the good, and a service that would make a loss at one price may survive.
+
+## Other pricing policies
+| Policy | How it works |
+| **Limit pricing** | price kept low enough to put off new entrants |
+| **Predatory pricing** | price set below cost to drive a rival out, then raised; illegal in many countries |
+| **Price leadership** | one firm changes price and the others follow |
+
+## PED and revenue
+On a straight demand curve, cutting price raises revenue where demand is elastic (MR positive), and lowers it where demand is inelastic (MR negative). Revenue is highest where **PED = −1 and MR = 0**.
+In an oligopoly the **kinked demand curve** explains steady prices. If one firm raises its price, rivals do not follow, so demand is **elastic** above the current price. If it cuts, rivals match it, so demand is **inelastic** below. Either way revenue falls, so price sticks.
+!fig kinked | The kink causes a gap in MR, so MC can change without changing the best price.
+>>>
+W: Different prices caused by different costs are not price discrimination.
+W: Revenue is maximised where MR = 0, profit where MR = MC. The first is at a larger output, unless MC is zero.
+W: Limit pricing stops entry before it happens. Predatory pricing drives out a rival already there.
+M: Conditions for third-degree price discrimination :: **market power**, **different PEDs** and **no resale**
+M: Kinked demand curve :: rivals **match price cuts** but **ignore price rises**
+M: Revenue maximisation :: output where **MR = 0**
+C: A cinema charges children less than adults for the same film. What must be true to raise profit? | children cost less to serve | *children's demand is more elastic | adults can use children's tickets | the cinema is a price taker | The lower price attracts the price-sensitive group.
+C: Where does a firm produce to maximise revenue? | MR = MC | *MR = 0 | AR = AC | P = MC | One more unit adds nothing to revenue.
+C: Why does price tend to stay steady with a kinked demand curve? | costs never change | *raising or cutting price would both lower revenue | the law fixes it | demand is perfectly elastic | Rivals follow cuts but not rises.
+C: A large airline sells below cost until a new rival closes. What is this? | limit pricing | price leadership | *predatory pricing | second-degree discrimination | It aims to remove an existing rival.
+E: [20] Assess whether price discrimination by a train company is harmful to consumers.
++ Define it and give conditions: market power, different PED, no resale
++ Explain with a diagram how commuters (inelastic) pay more than off-peak travellers (elastic)
++ Harm: consumer surplus becomes profit; commuters have no choice
++ Gain: low-income and off-peak travellers can afford to travel; empty seats are used; the service may survive
++ Effects depend on how profit is used and whether the firm is regulated
++ Judgement: some consumers lose and others gain, so it depends on which groups matter most and on whether the service would otherwise exist
+A: Commuters must reach work at fixed times, so their demand is inelastic and the company charges them more. Their consumer surplus falls. Off-peak travellers have more elastic demand and pay less, and some of them would not travel at all at a single price. If the extra revenue keeps open a line that would otherwise make a loss, even commuters gain. The policy is therefore harmful to some consumers, but not to consumers as a whole in every case.

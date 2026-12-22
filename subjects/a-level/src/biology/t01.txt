@@ -1,0 +1,126 @@
+# 1 | AS | Cell structure
+
+== 1.1 | The microscope in cell studies | Prepare slides, measure cells and explain why electron microscopes show more.
+S: A microscope does two different jobs: it makes the image bigger (magnification) and it keeps close points separate (resolution). Light microscopes are limited by the wavelength of light, so the smallest organelles need an electron microscope.
+<<<
+## Making a temporary slide
+A temporary preparation is made fresh, looked at once and thrown away. The specimen must be **thin**, so that light passes through, and usually **stained**, because most cell parts are colourless.
+1. Place a thin piece of tissue, such as the inner epidermis of an onion, in a drop of water on a slide.
+2. Add a drop of stain: iodine solution colours starch blue-black and nuclei pale yellow-brown; methylene blue colours nuclei of animal cells.
+3. Lower a coverslip at an angle with a mounted needle, so that air bubbles are pushed out.
+4. Blot away extra liquid, then focus with the low-power objective before moving to high power.
+!exam Biological drawings use a sharp pencil, single unbroken lines, no shading and correct proportions. A **plan diagram** shows only the layers of tissue, never individual cells.
+
+## Magnification and actual size
+!eq magnification = [[image size|actual size]] | Both sizes must be in the same unit before you divide.
+| Unit | In metres | To convert |
+| millimetre, mm | 10^{−3} m | 1 mm = 1000 µm |
+| micrometre, µm | 10^{−6} m | 1 µm = 1000 nm |
+| nanometre, nm | 10^{−9} m | 1 nm = 0.001 µm |
+!eg A mitochondrion measures 30 mm long on an electron micrograph with magnification ×20 000. Image size = 30 × 1000 = 30 000 µm. Actual size = 30 000 ÷ 20 000 = **1.5 µm**.
+If the picture has a scale bar, measure the bar in mm, convert it to µm and divide by the length printed on it. That gives the magnification.
+
+## Measuring with a graticule and a stage micrometer
+An **eyepiece graticule** is a tiny scale inside the eyepiece. Its divisions have no fixed size, because what they represent changes with the objective lens. It is **calibrated** with a **stage micrometer**, a slide with a scale of known length.
+!flow Calibrating the graticule | Line up the graticule with the stage micrometer | Count how many graticule divisions match a known length | Divide to find the length of one division | Replace the micrometer with the specimen and measure
+!eg 40 graticule divisions match 0.1 mm (100 µm) on the micrometer. One division = 100 ÷ 40 = **2.5 µm**. A cell 18 divisions wide is 18 × 2.5 = 45 µm.
+!warn Calibrate again each time you change the objective lens. The divisions look the same but now stand for a different length.
+
+## Resolution against magnification
+!def Magnification | The number of times larger an image is than the actual object.
+!def Resolution | The ability to distinguish between two points that are close together; the smallest distance apart at which they are still seen as separate.
+Enlarging a picture beyond the limit of resolution only makes it blurred. Light has a wavelength of about 400 to 700 nm, so two points closer than about **200 nm** (half the wavelength) cannot be told apart. A beam of electrons has a far shorter wavelength.
+| | Light microscope | Transmission electron microscope (TEM) | Scanning electron microscope (SEM) |
+| Best resolution | about 200 nm | about 0.5 nm | about 3 to 20 nm |
+| Image | colour, two-dimensional | black and white, thin section seen in great detail | black and white, surface seen in three dimensions |
+| Specimen | living or dead | dead, very thin, in a vacuum | dead, in a vacuum |
+>>>
+W: Magnification is not resolution. A photograph can be enlarged a million times without showing any new detail.
+W: Convert units first. Dividing millimetres by micrometres gives an answer a thousand times out.
+W: An eyepiece graticule has no units until it has been calibrated.
+M: Define resolution :: the ability to **distinguish between two points** that are **close together**
+M: Why ribosomes are not seen with a light microscope :: they are **smaller than the limit of resolution** (200 nm), as the **wavelength of light** is too long
+M: Finding actual size :: **measure** the image, **convert** to the same unit, **divide by** the magnification
+C: A chloroplast 6 µm long appears 48 mm long in a micrograph. What is the magnification? | ×8 | ×800 | *×8000 | ×80 000 | 48 mm is 48 000 µm, and 48 000 ÷ 6 = 8000.
+C: Why does an electron microscope have better resolution than a light microscope? | *Electrons have a shorter wavelength than light | Electrons travel in a vacuum | It has a higher magnification | The specimen is stained | Resolution depends on wavelength: the shorter it is, the closer two points can be and still be told apart.
+C: 20 graticule divisions line up with 50 µm. A nucleus is 6 divisions wide. How wide is it? | 2.4 µm | *15 µm | 50 µm | 120 µm | One division is 50 ÷ 20 = 2.5 µm, and 6 × 2.5 = 15 µm.
+C: Which image shows the surface of a pollen grain in three dimensions? | light micrograph | transmission electron micrograph | *scanning electron micrograph | plan diagram | In an SEM the electrons bounce off the surface.
+C: What must be done after changing from the ×10 to the ×40 objective? | change the stain | *calibrate the graticule again | move the eyepiece | use a thicker section | Each division now covers a smaller actual length.
+Q: [3] Explain why ribosomes can be seen with an electron microscope but not with a light microscope.
++ ribosomes are about 25 nm across, smaller than 200 nm, the limit for light :: 200|limit of resolution|too small|smaller than half
++ light has a long wavelength :: wavelength of light|light has a long|longer wavelength|wavelength is long|light waves
++ electrons have a shorter wavelength, so the resolution is higher :: electrons & short|higher resolution|better resolution|greater resolution
+A: Ribosomes are smaller than the limit of resolution of a light microscope, about 200 nm, because the wavelength of light is too long to separate points so close together. Electrons have a much shorter wavelength, so an electron microscope has a higher resolution.
+
+== 1.2 | Cells as the basic units of living organisms | Know every organelle, and compare animal, plant and bacterial cells and viruses.
+S: Eukaryotic cells keep their DNA in a nucleus and divide their work between organelles. Bacteria are prokaryotes: smaller, with no membrane-bound organelles. Viruses are not cells at all.
+<<<
+## Organelles that make and move proteins
+Follow one protein, such as a digestive enzyme, through the cell.
+!flow From gene to secretion | Nucleus: DNA is copied to mRNA | Ribosomes on rough ER: the protein is made | Rough ER: it is folded and moved | Golgi body: it is modified and packaged | Vesicle: it fuses with the cell surface membrane
+| Structure | What it looks like | Function |
+| Nucleus | large, with a double membrane (the **nuclear envelope**) pierced by nuclear pores | holds the DNA as chromatin; controls the cell |
+| Nucleolus | dark region inside the nucleus | makes ribosomal RNA and assembles ribosomes |
+| Ribosomes | 80S in the cytoplasm; 70S in mitochondria and chloroplasts; made of RNA and protein | protein synthesis |
+| Rough endoplasmic reticulum | flattened sacs, continuous with the nuclear envelope, covered in ribosomes | folds and transports proteins |
+| Smooth endoplasmic reticulum | membranes with no ribosomes | makes lipids, including steroids |
+| Golgi body | stack of curved, flattened sacs with vesicles pinching off | modifies proteins and lipids, adds sugars, packages them; makes lysosomes |
+!fig cell-animal | An animal cell as an electron microscope shows it, simplified and not to scale.
+
+## Organelles for energy, breakdown and movement
+| Structure | What it looks like | Function |
+| Mitochondrion | double membrane, the inner one folded into cristae; matrix with 70S ribosomes and small **circular DNA** | aerobic respiration, making ATP |
+| Lysosome | single membrane around hydrolytic enzymes | breaks down old organelles, food vacuoles and pathogens |
+| Centrioles | a pair at right angles, each a cylinder of nine triplets of **microtubules** | organise the spindle in animal cells |
+| Microtubules | hollow tubes of the protein tubulin | support, transport within the cell, the spindle |
+| Cilia | hair-like, with microtubules in a 9 + 2 pattern | move fluid or mucus over the cell surface |
+| Microvilli | tiny folds of the cell surface membrane | increase surface area for absorption |
+| Cell surface membrane | about 7 nm thick, partially permeable | controls exchange; cell recognition and signalling |
+ATP made in respiration is used by the cell for every process that needs energy, such as active transport and building proteins.
+
+## Structures found in plant cells
+| Structure | Function |
+| Cell wall of cellulose | fully permeable; gives strength and stops the cell bursting |
+| Plasmodesmata | strands of cytoplasm through the walls, joining neighbouring cells |
+| Chloroplast: double membrane, thylakoids stacked into grana, stroma, 70S ribosomes, small circular DNA | photosynthesis |
+| Large permanent vacuole with its membrane, the **tonoplast** | stores ions, sugars and pigments; keeps the cell turgid |
+Both plant and animal cells have a nucleus, mitochondria, ER, Golgi body and 80S ribosomes. Only animal cells have centrioles. Only plant cells have a cellulose wall, chloroplasts, plasmodesmata and a large permanent vacuole.
+
+## Bacteria: prokaryotic cells
+!def Prokaryote | A single-celled organism whose cell has no nucleus and no membrane-bound organelles, such as a bacterium.
+| Feature | Typical bacterium | Eukaryotic cell |
+| Size | 1 to 5 µm | usually 10 to 100 µm |
+| DNA | circular, free in the cytoplasm, no histones; plasmids may be present | linear, with histones, inside a nucleus |
+| Ribosomes | 70S | 80S in the cytoplasm |
+| Cell wall | peptidoglycan | cellulose in plants, none in animals |
+| Membrane-bound organelles | none | many |
+
+## Viruses: not cells
+A virus has no cytoplasm, no ribosomes and no metabolism of its own, so it can only reproduce inside a living cell. Every virus has a core of **nucleic acid, DNA or RNA**, inside a protein coat, the **capsid**. Some also have an outer **envelope of phospholipids** taken from the host cell.
+!key Mitochondria and chloroplasts have circular DNA and 70S ribosomes, just like bacteria. This is evidence that they began as bacteria living inside larger cells.
+>>>
+W: Bacteria do have ribosomes. What they lack is membrane-bound organelles, and ribosomes have no membrane.
+W: Plant cells respire too, so they have mitochondria as well as chloroplasts.
+W: The cell wall is fully permeable. It is the cell surface membrane that controls what enters.
+M: Function of the Golgi body :: **modifies** and **packages** proteins, adding sugars to make **glycoproteins**, and forms **vesicles** and **lysosomes**
+M: Two features of prokaryotes :: **70S** ribosomes; **circular DNA** not in a nucleus; **peptidoglycan** wall; no **membrane-bound** organelles
+M: Structure of a virus :: **non-cellular**, with a **nucleic acid** core and a protein **capsid**
+C: Which structure is found in animal cells but not in flowering plant cells? | mitochondrion | *centriole | Golgi body | 80S ribosome | Plant cells form a spindle without centrioles.
+C: Where are 70S ribosomes found? | only in bacteria | on rough ER | *in bacteria, mitochondria and chloroplasts | in the nucleolus | The 80S type is in the cytoplasm of eukaryotes.
+C: A cell secretes a large amount of enzyme. Which is likely to be plentiful? | smooth ER | *rough ER | cilia | microvilli | Proteins for export are made on the ribosomes of rough ER.
+C: Which feature do all viruses share? | a phospholipid envelope | circular DNA | *a protein capsid | a cell wall | Only some have an envelope, and the nucleic acid may be DNA or RNA.
+C: What is the bacterial cell wall made of? | cellulose | chitin | *peptidoglycan | phospholipid | Penicillin works by weakening it.
+Q: [4] Describe how a protein made on the rough endoplasmic reticulum is released from the cell.
++ it passes into the ER, where it is folded :: fold
++ vesicles carry it to the Golgi body :: golgi
++ it is modified, for example by adding sugar, and packaged :: modif|adding sugar|packag|glycoprotein
++ a vesicle moves to and fuses with the cell surface membrane :: fuse|fusing|fusion
++ exocytosis :: exocytosis
+A: The protein enters the ER, where it is folded. A vesicle carries it to the Golgi body, where it is modified and packaged into a secretory vesicle. This vesicle moves to the cell surface membrane and fuses with it, releasing the protein by exocytosis.
+Q: [3] State three ways in which a bacterial cell differs from a plant cell.
++ no nucleus, the DNA is free in the cytoplasm :: no nucleus|not in a nucleus|dna is free|lacks a nucleus
++ circular DNA :: circular
++ 70S ribosomes only :: 70s
++ peptidoglycan wall, not cellulose :: peptidoglycan|murein
++ no membrane-bound organelles such as mitochondria :: no membrane|no mitochondria|no chloroplast
+A: A bacterial cell has no nucleus, so its circular DNA lies in the cytoplasm. Its ribosomes are 70S, not 80S, and its wall is made of peptidoglycan rather than cellulose.

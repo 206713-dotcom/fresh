@@ -822,6 +822,7 @@
   })();
 
   function route() {
+    if (/^#a-level(\/|$)/.test(location.hash)) return;   // the A Level pages draw these (../a-level/embed.js)
     let hash = location.hash.slice(1);
     try { hash = decodeURIComponent(hash); } catch {}
     const h = EcBizRoutes.canonical(hash);

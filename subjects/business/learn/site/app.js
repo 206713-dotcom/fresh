@@ -797,6 +797,7 @@
   const HASH_ALIAS = { videos: 'films', formulas: 'tool/formulas', mocks: 'tool/mocks', boss: 'tool/boss', 'boss-battle': 'tool/boss' };
   function replaceHash(h) { try { history.replaceState(null, '', '#' + h); } catch (e) { try { location.hash = h; } catch (e2) { } } }
   function route() {
+    if (/^#a-level(\/|$)/.test(location.hash)) return;   // the A Level pages draw these (../../a-level/embed.js)
     let h = decodeURIComponent(location.hash.slice(1));
     if (HASH_ALIAS[h]) { h = HASH_ALIAS[h]; replaceHash(h); }
     Models.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeTerm();

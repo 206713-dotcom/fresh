@@ -3,7 +3,7 @@
    Notes are data/<subject>.json, format in FORMAT.md; a topic's cards are drawn when it is first opened. */
 (() => {
   'use strict';
-  const V = 2, SUBJECTS = window.KN_SUBJECTS, ART = window.KN_ART || {}, main = document.getElementById('main'), root = document.documentElement;
+  const V = 3, SUBJECTS = window.KN_SUBJECTS, ART = window.KN_ART || {}, main = document.getElementById('main'), root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem('kn-' + k)); return v == null ? d : v; } catch { return d; } }, set(k, v) { try { localStorage.setItem('kn-' + k, JSON.stringify(v)); } catch { /* private window */ } } };

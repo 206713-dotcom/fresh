@@ -63,11 +63,11 @@
         <fieldset><legend>Which Chinese?</legend><div class="trk-langs">${Object.entries(TRACKS).map(([k, T]) => `<button type="button" class="trk-opt" data-lang="${k}" data-zh="${T.zh}" aria-pressed="${lang === k}"><b>${T.name} <span lang="zh-CN">${T.zh}</span></b><small>IGCSE ${T.code}</small><span>${esc(T.who)}</span></button>`).join('')}</div></fieldset>
         <fieldset><legend>Which year are you in?</legend><div class="trk-years">${Object.entries(YEARS).map(([k, n]) => `<button type="button" class="trk-yr" data-year="${k}" aria-pressed="${+k === year}">${n}</button>`).join('')}</div></fieldset>
         <div class="trk-go"><button type="submit" class="btn" value="ok" disabled>Show my course</button><button type="submit" class="trk-skip" value="skip">Not now, show everything</button></div>
-        <p class="trk-hint">Not sure if you are second or foreign language? Pick the one your class is entered for, or take the <a href="#level">level test</a>.</p></form>`;
+        <p class="trk-hint">Not sure if you are second or foreign language? Pick the one your class is entered for, or take the <a href="#level">level test</a>. In Year 12 or 13? Open <a href="#a-level">A Level</a>.</p></form>`;
       document.body.append(d);
       const go = d.querySelector('[value="ok"]');
       const sync = () => { d.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang))); d.querySelectorAll('[data-year]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.year === year))); go.disabled = !(lang && year); };
-      d.addEventListener('click', e => { const b = e.target.closest('[data-lang],[data-year]'); if (b) { if (b.dataset.lang) lang = b.dataset.lang; else year = +b.dataset.year; sync(); } if (e.target.closest('a[href="#level"]')) d.close('skip'); });
+      d.addEventListener('click', e => { const b = e.target.closest('[data-lang],[data-year]'); if (b) { if (b.dataset.lang) lang = b.dataset.lang; else year = +b.dataset.year; sync(); } if (e.target.closest('a[href^="#"]')) d.close('skip'); });
       d.addEventListener('close', () => {
         if (d.returnValue === 'ok' && lang && year) write({ lang, year });
         else try { sessionStorage.setItem(KEY + '.skip', '1'); } catch (e) { }

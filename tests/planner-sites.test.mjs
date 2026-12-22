@@ -52,6 +52,7 @@ const SITES = {
   pe: { src: ['subjects/physical-education'], on: () => Object.keys(json('subjects/physical-education/data/index.json').topics), linked: () => linked('pe', /^\/t\/([\w-]+)/g) },
   coordsci: { src: ['subjects/coordinated-science'], on: () => uniq(files('subjects/coordinated-science').filter((f) => /\/content[^/]*\.js$/.test(f)).flatMap((f) => find(text(f), /\bid: ?'([BCP]\d+)'/g))), linked: () => linked('coordsci', /^\/topic\/([BCP]\d+)\//g) },
   music: { src: ['subjects/music'], on: () => find(text('subjects/music/lessons.js'), /\bchapter\('([\w-]+)'/g), linked: () => linked('music', /^quiz\.([\w-]+)$/g) },
+  drama: { src: ['subjects/drama/js'], on: () => uniq(json('subjects/drama/data/tree.json').stages.flatMap((s) => s.topics.flatMap((t) => t.lectures.map((l) => l.id)))), linked: () => linked('drama', /^([a-z]\d-\d)$/g) },
   mandarin: chinese, chinese2: chinese, chinese1: chinese,   // one site, three courses
   economics: { src: ['subjects/economics'], some: true, on: () => find(text('subjects/economics/catalog.js'), /"id":(\d{4}),"title"/g), linked: () => linked('economics', /^l(\d{4})/g) },
   history: { src: ['subjects/history.js', 'subjects/history-content.js'], some: true, on: () => find(text('subjects/history.js'), /^ {2}'?([\w-]+)'?: \[/gm), linked: () => linked('history', /^history-quiz\/([\w-]+)/g) },

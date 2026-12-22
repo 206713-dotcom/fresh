@@ -39,6 +39,7 @@
     ['history', 'History', '⌛', 'subjects/history.html', 'history'],
     ['sociology', 'Sociology', '◎', 'subjects/sociology.html', 'sociology'],
     ['music', 'Music', '♫', 'subjects/music/index.html', 'music'],
+    ['drama', 'Drama', '◐', 'subjects/drama/index.html', 'drama'],
     ['economics', 'Economics', '↗', 'subjects/economics/index.html#enter', 'economics'],
     ['business', 'Business', '◈', 'subjects/business/learn/index.html#enter', 'business'],
     ['sat', 'SAT', '✓', 'subjects/sat/', null, '#3e6f8a'],
@@ -69,7 +70,7 @@
   const mine = () => { const m = read('fresh-me'), own = m && Array.isArray(m.subjects) ? m.subjects.filter(id => BY[id]) : []; return own.length ? own : plannerMine(); };
 
   // ---------- the Planner's files, loaded once when needed ----------
-  const FILES = ['revision-data.js?v=7', 'planner-syllabus.js?v=5', 'planner-slots.js?v=2', 'planner-links.js?v=22', 'mock-date.js?v=1', 'revision.js?v=13'];
+  const FILES = ['revision-data.js?v=8', 'planner-syllabus.js?v=5', 'planner-slots.js?v=2', 'planner-links.js?v=23', 'mock-date.js?v=1', 'revision.js?v=13'];
   let loading = null;
   const load = () => loading || (loading = FILES.reduce((p, src) => p.then(() => new Promise((ok, no) => {
     const el = document.createElement('script');
@@ -144,7 +145,7 @@
     return out;
   }
   // the Planner's Timer (planner.js, fresh:planner): minutes by day and subject, its subject names turned into home ids
-  const TIMER = { 'Mathematics': 'mathematics', 'English Language': 'first-language-english', 'English Literature': 'literature-in-english', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Computer Science': 'computer-science', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Economics': 'economics', 'Business Studies': 'business', 'Additional Mathematics': 'mathematics', 'Co-ordinated Sciences': 'coordinated-science', 'Physical Education': 'gcse-pe', 'Music': 'music', 'Mandarin Chinese': 'chinese', 'Chinese as a Second Language': 'chinese', 'First Language Chinese': 'chinese', 'IELTS': 'ielts', 'Digital SAT': 'sat', 'Python': 'python', 'Other': 'other' };
+  const TIMER = { 'Mathematics': 'mathematics', 'English Language': 'first-language-english', 'English Literature': 'literature-in-english', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Computer Science': 'computer-science', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Economics': 'economics', 'Business Studies': 'business', 'Additional Mathematics': 'mathematics', 'Co-ordinated Sciences': 'coordinated-science', 'Physical Education': 'gcse-pe', 'Music': 'music', 'Drama': 'drama', 'Mandarin Chinese': 'chinese', 'Chinese as a Second Language': 'chinese', 'First Language Chinese': 'chinese', 'IELTS': 'ielts', 'Digital SAT': 'sat', 'Python': 'python', 'Other': 'other' };
   function timerLogs() {
     const o = read('fresh:planner') || {}, out = {};
     (Array.isArray(o.logs) ? o.logs : []).forEach(l => {

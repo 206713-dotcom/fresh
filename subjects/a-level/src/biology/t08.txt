@@ -1,0 +1,152 @@
+# 8 | AS | Transport in mammals
+
+== 8.1 | The circulatory system | Vessels, blood cells and how tissue fluid forms.
+S: Mammals have a closed double circulation. Each vessel's wall matches the pressure it carries, and fluid forced out of capillaries brings substances to every cell.
+<<<
+## A closed double circulation
+**Closed**: blood stays inside vessels. **Double**: it passes through the heart twice in each full circuit, once for the lungs (**pulmonary** circulation) and once for the body (**systemic** circulation). Blood gets a fresh push after the lungs, so it reaches the body at high pressure.
+| Vessel | Carries |
+| Pulmonary artery | deoxygenated blood, heart to lungs |
+| Pulmonary vein | oxygenated blood, lungs to heart |
+| Aorta | oxygenated blood, heart to body |
+| Vena cava | deoxygenated blood, body to heart |
+Order of flow: artery, **arteriole**, capillary, **venule**, vein.
+
+## Walls that match the pressure
+| Vessel | Structure | Why |
+| **Elastic artery** (near the heart, such as the aorta) | thick wall with many **elastic fibres** | stretches with each heartbeat and **recoils**, which smooths the flow |
+| **Muscular artery** (further away) | more smooth muscle | contracts and relaxes to control blood flow to organs |
+| Capillary | wall one endothelial cell thick, with gaps; lumen about 7 µm | short diffusion distance; red cells squeeze through one at a time, close to the wall |
+| Vein | thin wall, wide lumen, **semilunar valves** | blood is at low pressure; valves stop backflow; muscles around squeeze it along |
+Arteries and veins have three layers: **tunica intima** (smooth endothelium), **tunica media** (muscle and elastic fibres) and **tunica externa** (collagen).
+!exam To tell them apart in a section: an artery is rounder, with a thick wall and small lumen; a vein is often squashed, with a thin wall and large lumen.
+
+## Blood cells
+| Cell | How to recognise it | Function |
+| Red blood cell | biconcave disc about 7 µm across, no nucleus | carries oxygen |
+| Neutrophil | nucleus with several lobes, granular cytoplasm | phagocyte |
+| Monocyte | the largest; bean-shaped nucleus | becomes a macrophage |
+| Lymphocyte | large round nucleus, little cytoplasm | immune response |
+Most of blood plasma and tissue fluid is **water**. It is a good solvent, so it carries glucose, ions and urea, and its high specific heat capacity helps keep body temperature steady.
+
+## Tissue fluid
+!flow At a capillary | Arterial end: hydrostatic pressure is higher than the pull of the plasma proteins, so fluid is forced out | Cells exchange substances with the fluid | Venous end: hydrostatic pressure has fallen | Plasma proteins keep the water potential low, so water returns by osmosis | The rest drains into lymph vessels
+Tissue fluid is like plasma but with almost no large proteins and no red blood cells, since they are too big to pass through the capillary wall. It brings oxygen and glucose to cells and takes away carbon dioxide and other waste.
+>>>
+W: The pulmonary artery carries deoxygenated blood. "Artery" means away from the heart, not oxygenated.
+W: Arteries do not pump blood. Their elastic walls recoil.
+W: The capillary wall is one cell thick, not "one cell wall thick".
+M: Elastic fibres in the aorta :: **stretch** as blood is forced in and **recoil** when the pressure falls, **maintaining pressure** and smoothing flow
+M: Formation of tissue fluid :: high **hydrostatic pressure** at the arterial end **forces** water and small solutes **out**; **proteins** stay in the blood
+C: Which vessel carries oxygenated blood to the heart? | aorta | vena cava | pulmonary artery | *pulmonary vein | It brings blood back from the lungs.
+C: Which is found in blood plasma but hardly at all in tissue fluid? | glucose | oxygen | *large proteins | ions | They are too large to leave the capillary.
+C: Which blood cell has a lobed nucleus? | lymphocyte | monocyte | *neutrophil | red blood cell | The lobes help it squeeze out of capillaries.
+C: Why do veins have valves? | to raise the pressure | *to prevent backflow | to slow the blood | to let fluid out | Pressure in veins is too low to stop blood falling back.
+C: What brings water back into a capillary at its venous end? | active transport | *osmosis, as plasma proteins lower the water potential | high hydrostatic pressure | valves | By then the hydrostatic pressure is lower than the osmotic pull.
+Q: [4] Explain how the structure of a capillary helps exchange between blood and cells.
++ wall is one cell thick :: one cell thick|single layer|thin
++ short diffusion distance :: short
++ gaps between endothelial cells let fluid through :: gap|pores
++ narrow lumen, red cells close to the wall or slowed :: narrow|slow|squeeze|small lumen
++ large number gives a large surface area :: surface area
+A: The wall is one cell thick, so the diffusion distance is short. Gaps between the endothelial cells let tissue fluid pass out. The lumen is narrow, so red blood cells squeeze through slowly, close to the wall. There are very many capillaries, giving a large surface area.
+
+== 8.2 | Transport of oxygen and carbon dioxide | Haemoglobin, the dissociation curve and the Bohr shift.
+S: Haemoglobin loads oxygen where there is plenty and lets it go where cells are using it. Carbon dioxide travels mostly as hydrogencarbonate ions, and in doing so makes haemoglobin release more oxygen.
+<<<
+## The oxygen dissociation curve
+!eq Hb + 4O_{2} ⇌ HbO_{8} | Haemoglobin and oxygen form oxyhaemoglobin.
+Partial pressure of oxygen, pO_{2}, measures how much oxygen there is.
+!plot Adult haemoglobin | partial pressure of oxygen / kPa (0 to 14) | % saturation | low CO₂: 0,0 1,0.7 2,3 3,6 4,7.8 5,8.7 7,9.4 10,9.7 | high CO₂ (Bohr shift): 0,0 1,0.3 2,1.3 3,3.4 4,5.8 5,7.3 7,8.8 10,9.6
+The curve is **S-shaped**. The first oxygen is hard to bind, but it changes the shape of the molecule so the next ones bind more easily. The last is harder again, as few haem groups are free.
+| Place | pO_{2} | Result |
+| Lungs | high, about 13 kPa | nearly fully saturated, about 97% |
+| Resting tissue | low, about 5 kPa | some oxygen released |
+| Active muscle | very low, about 2 to 3 kPa | most oxygen released |
+On the steep part a **small fall in pO_{2} releases a lot of oxygen**, just where cells need it.
+
+## Carrying carbon dioxide
+| How | Share of the total |
+| hydrogencarbonate ions in the **plasma** | about 85% |
+| **carbaminohaemoglobin**, joined to the amine groups of haemoglobin | about 10% |
+| dissolved in plasma as CO_{2} | about 5% |
+!flow Inside a red blood cell in the tissues | CO₂ diffuses in | Carbonic anhydrase joins it with water to make carbonic acid | The acid splits into H⁺ and HCO₃⁻ | H⁺ joins haemoglobin, making haemoglobinic acid, and oxygen is released | HCO₃⁻ diffuses out into the plasma
+!eq CO_{2} + H_{2}O ⇌ H_{2}CO_{3} ⇌ H^{+} + HCO_{3}^{−} | The first step is catalysed by carbonic anhydrase.
+By mopping up H^{+}, haemoglobin also acts as a **buffer**, keeping the pH of blood steady.
+
+## The chloride shift
+As negative HCO_{3}^{−} ions leave the red cell, **chloride ions move in** from the plasma. This keeps the electrical charge balanced, so hydrogencarbonate can go on leaving. In the lungs everything runs in reverse and CO_{2} is breathed out.
+
+## The Bohr shift
+!def Bohr shift | The decrease in haemoglobin's affinity for oxygen when the partial pressure of carbon dioxide is higher; the dissociation curve moves to the right.
+Actively respiring tissue makes more CO_{2}, so more H^{+} forms, and haemoglobin gives up **more oxygen at the same pO_{2}**. Oxygen goes where it is most needed.
+>>>
+W: The Bohr shift does not mean haemoglobin picks up less oxygen in the lungs. CO₂ is low there.
+W: Most carbon dioxide is carried as HCO₃⁻ in the plasma, but it is made inside red blood cells.
+W: Read the axes: a curve to the right means lower affinity.
+M: Why the curve is S-shaped :: first oxygen changes the **shape** of haemoglobin, so the next bind **more easily** (**cooperative binding**)
+M: Importance of the Bohr shift :: **more oxygen released** at the same pO₂ to tissues that are **respiring** faster
+M: Chloride shift :: **chloride ions enter** red cells as **hydrogencarbonate ions leave**, to **balance the charge**
+C: What does carbonic anhydrase catalyse? | release of oxygen | *CO2 + H2O to carbonic acid | carbon dioxide joining haemoglobin | chloride entering the cell | It works inside red blood cells.
+C: What moves into red blood cells in the chloride shift? | hydrogencarbonate ions | sodium ions | *chloride ions | hydrogen ions | They replace the negative charge that leaves.
+C: What does a dissociation curve further to the right show? | *lower affinity for oxygen | higher affinity for oxygen | more haemoglobin | less carbon dioxide | More oxygen is released at any given pO2.
+C: What is haemoglobinic acid? | haemoglobin with CO2 | haemoglobin with oxygen | *haemoglobin with hydrogen ions | dissolved haemoglobin | Taking up H+ also makes haemoglobin a buffer.
+C: Where in the body is haemoglobin most saturated? | muscle | vena cava | *lungs | liver | The partial pressure of oxygen is highest there.
+Q: [5] Explain how an increase in respiration in a muscle leads to more oxygen being released there.
++ more carbon dioxide is made and enters red blood cells :: carbon dioxide|co2
++ carbonic anhydrase makes carbonic acid :: carbonic
++ which gives hydrogen ions :: hydrogen ion|h+
++ they combine with haemoglobin, making haemoglobinic acid :: haemoglobinic|combine with haemoglobin|bind to haemoglobin
++ affinity for oxygen falls, the Bohr shift :: affinity|bohr
+A: More carbon dioxide is made, and it diffuses into red blood cells. Carbonic anhydrase converts it to carbonic acid, which splits to give hydrogen ions. These combine with haemoglobin to form haemoglobinic acid. The affinity of haemoglobin for oxygen falls, which is the Bohr shift.
+
+== 8.3 | The heart | Its structure, the cardiac cycle and the beat that starts itself.
+S: The heart is two pumps side by side. Its valves open and close because of pressure differences, and its beat starts in its own muscle.
+<<<
+## Structure
+!fig heart | The heart seen from the front, so its left side is on your right.
+Deoxygenated blood fills the right side; oxygenated blood fills the left. The **septum** keeps them apart. **Coronary arteries** on the surface supply the heart muscle itself.
+| Valve | Between | Stops blood going back into |
+| Atrioventricular: tricuspid (right), bicuspid (left) | atrium and ventricle | the atrium |
+| Semilunar | ventricle and artery | the ventricle |
+
+## Why walls differ in thickness
+- **Atria** have thin walls: they only push blood into the ventricles just below.
+- **Ventricles** have thick walls: they push blood out of the heart.
+- The **left ventricle** is thickest. It sends blood round the whole body, against high resistance. The **right ventricle** sends it only to the lungs, at lower pressure, which protects their capillaries.
+
+## The cardiac cycle
+!cycle One heartbeat, about 0.8 s | Atrial systole: atria contract, ventricles fill | Ventricular systole: ventricles contract, AV valves shut, semilunar valves open | Diastole: all relax, semilunar valves shut, atria fill
+!def Systole | The stage of the cardiac cycle when heart muscle contracts.
+!def Diastole | The stage of the cardiac cycle when heart muscle relaxes.
+Valves are pushed by pressure alone.
+| Event | Cause |
+| AV valves close ("lub") | ventricular pressure rises above atrial pressure |
+| Semilunar valves open | ventricular pressure rises above arterial pressure |
+| Semilunar valves close ("dub") | ventricular pressure falls below arterial pressure |
+| AV valves open | ventricular pressure falls below atrial pressure |
+!plot Pressure changes on the left side | time in one beat | pressure | aorta: 0,6.4 2.4,6 3.3,8 4.2,9.2 5.2,8 6,7.6 8,7 10,6.4 | ventricle: 0,0.6 1,1.2 1.8,0.9 2.4,6 3.3,8.6 4.2,9.4 5,7.4 5.8,2 6.6,0.4 8,0.4 10,0.6 | atrium: 0,0.8 1,1.6 1.8,1 2.4,1.3 4,0.8 5.6,1.6 6.6,0.7 8,0.6 10,0.8
+!exam On a pressure graph, a valve opens or closes exactly where **two lines cross**.
+
+## Starting and spreading the beat
+Heart muscle is **myogenic**: it contracts without a signal from nerves.
+!flow The path of the electrical wave | The sinoatrial node (SAN) in the right atrium sends out a wave of excitation | Both atria contract | The atrioventricular node (AVN) delays the wave by about 0.1 s | Purkyne tissue carries it down the septum to the base | The ventricles contract from the bottom up
+A band of fibres that does not conduct stops the wave passing straight from atria to ventricles. The **delay** lets the atria finish emptying before the ventricles contract. Contracting **from the base upwards** pushes blood up into the arteries.
+>>>
+W: The heart's left side is on the right of a diagram.
+W: Valves are not opened by muscles. Pressure differences move them.
+W: The left ventricle does not pump more blood than the right. The volume is the same; the pressure is higher.
+M: Why the left ventricle wall is thicker :: more **muscle** gives **greater force**, for **higher pressure** to pump blood **round the body**
+M: Role of the AVN :: **delays** the wave of excitation so **atria empty** before **ventricles contract**
+M: Role of Purkyne tissue :: conducts to the **base** of the ventricles, so they contract **from the bottom up**
+C: When do the atrioventricular valves close? | atrial pressure rises above ventricular | *ventricular pressure rises above atrial | arterial pressure rises above ventricular | at the start of diastole | The higher pressure below pushes them shut.
+C: What is the heart's natural pacemaker? | AVN | *SAN | Purkyne tissue | septum | The sinoatrial node starts each beat.
+C: Which chamber has the thickest wall? | right atrium | left atrium | right ventricle | *left ventricle | It pumps against the resistance of the whole body.
+C: A beat lasts 0.75 s. What is the heart rate? | 45 per minute | 60 per minute | 75 per minute | *80 per minute | 60 ÷ 0.75 = 80.
+C: What does myogenic mean? | controlled by hormones | *able to contract without nerve impulses | made of elastic tissue | able to repair itself | The beat starts within the muscle.
+Q: [4] Describe how the wave of excitation passes through the heart to make it beat.
++ starts at the SAN and spreads over the atria :: san|sinoatrial
++ delayed at the AVN :: avn|atrioventricular node
++ carried by Purkyne tissue down the septum :: purkyne|purkinje
++ ventricles contract from the base upwards :: base|bottom|apex
+A: The sinoatrial node sends out a wave of excitation that makes the atria contract. The atrioventricular node delays it briefly. Purkyne tissue then carries it down the septum to the base, so the ventricles contract from the bottom upwards.

@@ -1,0 +1,104 @@
+# 18 | A2 | Artificial intelligence
+
+== 18.1a | Graphs, Dijkstra and A* | How a machine finds the shortest way. (Syllabus 18.1, first part)
+S: Many AI problems are graphs: places or states joined by costs. Dijkstra's algorithm finds the shortest path for certain, and A* gets there sooner by guessing well.
+<<<
+## Graphs
+!def Graph | A set of nodes (vertices) joined by edges, which may have weights such as distance, time or cost.
+**In AI:** maps for navigation, states in a game, social networks, neural networks.
+
+## Dijkstra's algorithm
+**Idea:** always go on from the unvisited node that is nearest to the start.
+1. Give the start 0 and every other node infinity.
+2. Choose the unvisited node with the lowest value.
+3. For each of its neighbours: new value = its value + the edge. If this is lower, replace the old one and note where you came from.
+4. Mark it visited. Repeat until the goal is chosen.
+!fig graph | Find the shortest way from A to F.
+| Visited | A | B | C | D | E | F |
+| A | 0 | 4 (A) | 2 (A) | ∞ | ∞ | ∞ |
+| C | | 3 (C) | | 10 (C) | 12 (C) | ∞ |
+| B | | | | 8 (B) | 12 (C) | ∞ |
+| D | | | | | 10 (D) | 14 (D) |
+| E | | | | | | 13 (E) |
+Follow the letters back from F: E, D, B, C, A. The shortest path is **A, C, B, D, E, F** with length **13**.
+
+## A* algorithm
+Dijkstra looks in every direction. A* adds a **heuristic**: an estimate of the distance still to go, such as the straight line to the goal.
+!eq f(n) = g(n) + h(n) | g is the cost from the start, h is the estimate to the goal
+Always go on from the node with the lowest **f**. When a shorter way to a node is found, change its g and f.
+!eg Two nodes: P has g = 6 and h = 9, Q has g = 8 and h = 4. Dijkstra chooses P. A* chooses **Q**, as 12 is less than 15.
+| | Dijkstra | A* |
+| **Uses** | cost so far | cost so far + estimate |
+| **Nodes visited** | many | usually fewer, so faster |
+| **Finds the shortest path** | always | yes, if h is never too large |
+| **Finds** | the path to every node | the path to one goal |
+>>>
+W: Choose the lowest value among all unvisited nodes, not only the neighbours of the last one.
+W: A* is not always right if the heuristic is larger than the true distance.
+W: Keep a note of where each value came from, or you cannot give the path.
+M: Heuristic :: an **estimate** of the cost from a node **to the goal**
+M: Why A* is usually faster than Dijkstra :: the heuristic **guides the search towards the goal**, so **fewer nodes** are visited
+M: Weight of an edge :: the **cost, distance or time** between two nodes
+C: Node K has g = 7 and h = 5, node L has g = 3 and h = 10. Which does A* go on from? | *K | L | either | neither | 12 is less than 13.
+C: In the graph above, what is the shortest distance from A to D? | 10 | 9 | *8 | 7 | A, C, B, D: 2 + 1 + 5.
+C: What are the starting values in Dijkstra's algorithm? | all 0 | all infinity | *0 for the start and infinity for the rest | the edge weights | Nothing else has been reached.
+C: Which is a sensible heuristic for road distance? | the number of roads | *the straight-line distance | a random number | twice the road distance | It is never more than the true distance.
+Q: [5] A graph has edges P–Q 5, P–R 3, R–Q 1, Q–S 4, R–S 7. Use Dijkstra's algorithm to find the shortest path from P to S, showing your working values.
++ from P: Q = 5, R = 3 :: ~r=3|R is 3|~q=5
++ visit R: Q becomes 4 :: ~q=4|~q4|Q is 4|Q becomes 4
++ S = 10 by R :: 10
++ visit Q: S becomes 8 :: 8
++ path P, R, Q, S :: P, R, Q, S|PRQS|P-R-Q-S|P R Q S
+A: Start: P = 0. From P: Q = 5 and R = 3. R is lowest: Q = 3 + 1, so now Q = 4, and S = 3 + 7 = 10. Q is lowest: S = 4 + 4 = 8. The shortest path is P, R, Q, S with length 8.
+
+== 18.1b | Machine learning and neural networks | Learning from examples in place of rules. (Syllabus 18.1, second part)
+S: Machine learning finds patterns in data and improves with experience. Neural networks learn by adjusting weights, and deep learning uses many layers of them.
+<<<
+## Kinds of learning
+!def Machine learning | Systems that improve at a task by learning from data, without being given explicit rules.
+| Kind | Data | What it does | Example |
+| **Supervised** | labelled: the right answers are given | learns to predict the label | spam or not spam |
+| **Unsupervised** | not labelled | finds groups and patterns itself | groups of similar customers |
+| **Reinforcement** | none at first; rewards and penalties | learns by trial and error to gain the most reward | a robot that learns to walk |
+
+## Regression
+!def Regression | A statistical method that finds the relationship between variables, to predict a continuous value.
+!eg From the size and age of houses already sold, predict the price of another. A line or curve is fitted so that its errors on known data are as small as possible.
+
+## Artificial neural networks
+!def Artificial neural network | A system of connected nodes in layers, loosely based on the brain, that learns by changing the weights of its connections.
+!fig neural | An input layer, hidden layers and an output layer. Each line has its own weight.
+Each node multiplies its inputs by their weights, adds them up, and passes the result through an **activation function** that decides its output.
+!def Deep learning | Machine learning with neural networks that have many hidden layers.
+Early layers of an image network find edges, later ones shapes, then whole objects. It needs much data and computing power, but finds features without being told. **Why hidden layers?** They let the network learn relationships that are too complex for a single layer.
+
+## Back propagation
+!def Back propagation of errors | Comparing the network's output with the right answer and sending the error back through the layers to adjust the weights.
+!flow Training | start with random weights | pass an example forward | compare the output with the target | send the error back | adjust the weights | repeat until the error is small
+Afterwards test it with data it has **not** seen. If it does well only on the training data, it has learned the examples by heart (overfitting).
+
+## Machine learning or deep learning?
+| Machine learning | Deep learning |
+| works with less data | needs very large amounts |
+| people choose the features | finds features itself |
+| runs on ordinary computers | needs powerful processors |
+| easier to explain | hard to explain why it decided |
+>>>
+W: Supervised does not mean that a person watches. It means that the data has labels.
+W: Deep learning is a kind of machine learning, not something separate.
+W: A network trained on biased data gives biased answers.
+M: Difference between supervised and unsupervised :: supervised uses **labelled data**; unsupervised finds **patterns in unlabelled data**
+M: Back propagation :: the **error** is passed back to **adjust the weights** until it is small enough
+M: Purpose of hidden layers :: allow the network to learn **complex patterns** and make **better decisions**
+C: A shop's system sorts customers into groups that nobody has named. Which learning is this? | supervised | *unsupervised | reinforcement | regression | There are no labels.
+C: A program learns chess by playing against itself and gaining points for wins. Which learning is this? | supervised | unsupervised | *reinforcement | back propagation | It is guided by rewards.
+C: What changes when a neural network is trained? | the number of inputs | *the weights of the connections | the labels | the images | Learning is in the weights.
+C: Which task suits regression? | is this email spam? | *tomorrow's temperature | group these songs | recognise a face | It predicts a continuous value.
+Q: [6] A company wants a system that recognises diseased leaves in photos. Explain how a neural network could be trained and tested for this.
++ many photos labelled healthy or diseased :: label
++ photo or pixels given to the input layer :: input
++ output compared with the right label :: compare|correct answer|right label|error
++ back propagation adjusts weights :: back prop & weight|adjust
++ repeated many times until the error is small :: repeat|many times|until
++ tested with photos it has not seen :: not seen|new photos|unseen|different photos
+A: The company collects many photos labelled healthy or diseased. The pixels of a photo go to the input layer and pass through the hidden layers. The output is compared with the right label. The error is sent back by back propagation and the weights are adjusted. This is repeated many times until the error is small. The network is then tested with new photos it has not seen.

@@ -129,7 +129,7 @@
     $('#startEyebrow').textContent = I ? `${I.zh} · ${I.course}` : 'Mandarin Chinese · Cambridge IGCSE 0509, 0523 and 0547';
     $('#trackNow').innerHTML = I ? `You are learning <b>${esc(I.name)} Chinese</b>, ${esc(I.yearName)}. <button type="button" class="chip" data-track>Change</button>` : `<button type="button" class="chip" data-track>What are you learning? Choose your course</button>`;
     $('#stagePick').innerHTML = M.map(S => `<a href="#${S.hash}" style="${hue(S)}"><em lang="zh-CN" aria-hidden="true">${SEAL[S.id] || '文'}</em><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lesson')}</i></a>`).join('');
-    $('#tabs').innerHTML = M.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
+    $('#tabs').innerHTML = M.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('') + '<a href="#a-level">A Level</a>';
     $('#knLink').href = $('#knStart').href = keyNotes();
     if (first) return;
     homeBuilt = false; const host = $('#homeMore'); if (host) host.innerHTML = '';
@@ -430,6 +430,7 @@
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide(); let st = null;
+    if (/^a-level(\/|$)/.test(h)) return;   // ../a-level/embed.js shows these
     if (h === 'mandarin') vHome(); else if (h === 'about') vAbout(); else if (h === 'vocabulary') vVocab(); else if (h === 'flashcards' || h.startsWith('flashcards/')) vCards(h);
     else if (h === 'videos') window.XYV.hub(); else if (h.startsWith('video/') && BY[h.slice(6)]) { window.XYV.view(BY[h.slice(6)]); st = BY[h.slice(6)].stage.hash; } else if (h === 'level' || h.startsWith('level/')) window.XYLevel.view(h);
     else if (h === 'mocks' || h.startsWith('mock/')) { mockView(h); st = 'mocks'; }
