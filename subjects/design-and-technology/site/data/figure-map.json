@@ -430,7 +430,7 @@
       "key": "solder-braze-weld",
       "title": "Soldering, brazing and welding compared",
       "caption": "Soldering, brazing and welding join metals at rising temperatures and strengths.",
-      "after": 5
+      "after": 6
     }
   ],
   "sys-finishing": [
@@ -700,7 +700,7 @@
       "key": "led-circuit",
       "title": "A simple LED circuit with a current-limiting resistor",
       "caption": "An LED always needs a series resistor to limit the current.",
-      "after": 1
+      "after": 2
     },
     {
       "key": "resistor-colour-code",
@@ -748,13 +748,13 @@
       "key": "timber-defects",
       "title": "Defects in timber",
       "caption": "Timber that dries unevenly can cup, bow, twist, split or shake.",
-      "after": 3
+      "after": 2
     },
     {
       "key": "seasoning",
       "title": "Seasoning timber: air seasoning and kiln seasoning",
       "caption": "Seasoning dries timber to the right moisture content, in the air or in a kiln.",
-      "after": 4
+      "after": 5
     }
   ],
   "mat-hardwoods": [
@@ -765,16 +765,16 @@
       "after": 0
     },
     {
+      "key": "timber-stock-forms",
+      "title": "Timber and board stock forms",
+      "caption": "Hardwoods are bought rough sawn or planed, and as mouldings and dowel.",
+      "after": 0
+    },
+    {
       "key": "tree-cross-section",
       "title": "Cross-section of a tree trunk",
       "caption": "Dense heartwood makes many hardwoods strong and durable.",
       "after": 1
-    },
-    {
-      "key": "timber-stock-forms",
-      "title": "Timber and board stock forms",
-      "caption": "Hardwoods are bought rough sawn or planed, and as mouldings and dowel.",
-      "after": 4
     }
   ],
   "mat-softwoods": [
@@ -788,7 +788,7 @@
       "key": "timber-stock-forms",
       "title": "Timber and board stock forms",
       "caption": "Pine and redwood are sold planed all round in standard sections.",
-      "after": 1
+      "after": 0
     },
     {
       "key": "wood-finish-layers",
@@ -805,16 +805,16 @@
       "after": 0
     },
     {
+      "key": "timber-stock-forms",
+      "title": "Timber and board stock forms",
+      "caption": "Boards come in large standard sheets, usually 2440 × 1220 mm.",
+      "after": 0
+    },
+    {
       "key": "kd-fittings",
       "title": "Knock-down (KD) fittings for flat-pack furniture",
       "caption": "Chipboard holds screws poorly, so it is joined with knock-down fittings.",
       "after": 3
-    },
-    {
-      "key": "timber-stock-forms",
-      "title": "Timber and board stock forms",
-      "caption": "Boards come in large standard sheets, usually 2440 × 1220 mm.",
-      "after": 5
     }
   ],
   "mat-ferrous": [
@@ -825,16 +825,16 @@
       "after": 0
     },
     {
-      "key": "carbon-steels",
-      "title": "Carbon content of ferrous metals",
-      "caption": "The more carbon a steel contains, the harder and more brittle it is.",
-      "after": 1
-    },
-    {
       "key": "metal-stock-forms",
       "title": "Metal stock forms (sections)",
       "caption": "Mild steel is supplied as sheet, bar, tube and sections.",
-      "after": 3
+      "after": 1
+    },
+    {
+      "key": "carbon-steels",
+      "title": "Carbon content of ferrous metals",
+      "caption": "The more carbon a steel contains, the harder and more brittle it is.",
+      "after": 2
     }
   ],
   "mat-nonferrous": [
@@ -994,7 +994,7 @@
       "key": "six-rs",
       "title": "The 6Rs of sustainable design",
       "caption": "The 6Rs guide responsible choices of material.",
-      "after": 5
+      "after": 6
     }
   ],
   "mak-marking": [
@@ -1262,7 +1262,7 @@
       "key": "hazard-symbols",
       "title": "Hazard pictograms on chemical containers (COSHH)",
       "caption": "Hazard pictograms on adhesive containers show what precautions to take.",
-      "after": 6
+      "after": 7
     }
   ],
   "mak-finish-wood": [
