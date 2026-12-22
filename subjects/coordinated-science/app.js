@@ -9,7 +9,7 @@ import {mountFx} from './fx.js';
 import {revisePage, mountRevise, dueCount} from './revise.js?v=4';
 import {art, band, lake} from './look-art.js?v=1';
 import {testsPage, mountTests} from './tests.js?v=3';
-import {SCENES, mountScene, unmountScene} from './scenes.js?v=2';
+import {SCENES, mountScene, unmountScene} from './scenes.js?v=3';
 import {diagramFor} from './diagrams.js?v=4';
 import {TOOLS, TRY, mountTool, presetEquation} from './tools.js?v=3';
 import {mountSim} from './sims.js?v=2';
@@ -163,7 +163,7 @@ function shell(body) {
 }
 
 /* ---------------- home ---------------- */
-const LAKE_TALL = matchMedia('(max-width: 760px)');   // phones get the upright lake
+const LAKE_TALL = matchMedia('(max-width: 900px)');   // phones and upright tablets get the upright lake
 LAKE_TALL.addEventListener('change', () => { const el = app.querySelector('[data-lake]'); if (el) el.innerHTML = lake(LAKE_TALL.matches); });
 let oneQ = null, oneD = null;
 function newOneQ() { const pool = TOPICS.flatMap(t => qIdx(t).map(i => [t.id, i])); const [t, i] = pool[(Math.random() * pool.length) | 0]; oneQ = {t, i, pick: null}; }
@@ -389,7 +389,7 @@ function practice(t) {
   const z = quizFor(t, route.sub);
   if (!z.order.length) return '<p class="empty">No questions for this lesson at your tier yet.</p>';
   if (z.at >= z.order.length) {
-    return `<section class="card done-card"><div class="ring" style="--p:${pct(z.firstTry, z.order.length)}"><div><strong>${z.firstTry}/${z.order.length}</strong></div></div><h2>${z.firstTry} / ${z.order.length} right first time</h2>
+    return `<section class="card done-card"><div class="ring" style="--p:${pct(z.firstTry, z.order.length)}"><div><strong>${pct(z.firstTry, z.order.length)}%</strong></div></div><h2>${z.firstTry} / ${z.order.length} right first time</h2>
       <p>${z.firstTry === z.order.length ? 'Perfect round. Now prove it with the written questions.' : 'Go back over the explanations for the ones you missed, then try the round again.'}</p>
       <div class="row"><button class="btn" type="button" data-restart>Try again</button><a class="btn btn-quiet" href="${href('topic', t.id, 'written')}">Written questions →</a></div></section>`;
   }
