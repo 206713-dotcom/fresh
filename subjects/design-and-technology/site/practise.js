@@ -1,9 +1,9 @@
 /* Blueprint practise: multiple-choice sets, written exam questions marked on the device, timed mini papers in the
    style of Paper 1 and Paper 3, and RM Revise's challenge questions. */
-import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, paperOf, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow, legacyBests, points, still } from './core.js?v=10';
-import { cleanups, mcqHtml, answerMcq, writtenHtml, markWritten, renderResult, crumbs, head, where, countWords, MCQ } from './ui.js?v=10';
-import { vMock } from './mock.js?v=10';
-import { vWeak, weakSummary } from './weak.js?v=10';
+import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, paperOf, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow, legacyBests, points, still } from './core.js?v=11';
+import { cleanups, mcqHtml, answerMcq, writtenHtml, markWritten, renderResult, crumbs, head, where, countWords, MCQ } from './ui.js?v=11';
+import { vMock } from './mock.js?v=11';
+import { vWeak, weakSummary } from './weak.js?v=11';
 
 const qPaper = q => q.lesson && D.byId[q.lesson] ? paperOf(D.byId[q.lesson]) : q.paper || (UNIT[q.unit] || {}).paper || 'p1';
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

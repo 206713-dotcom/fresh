@@ -2,12 +2,12 @@
    Routes: #start · #learn[/<unit or paper key>] · #<lesson id>[/<part>] · #practise[/mcq|written|paper|challenge[/…]] · #revise[/cards|notes|glossary|hooks[/…]]
    · #films[/<film id>] · #search/<words> · #lab[/<name>[/<arg>]] · #me[/<name>[/<arg>]]. The workshop and Me tools come from
    site/labs.js (window.DTLabs = { list, render(name, host, arg) }). Saved data: localStorage keys starting "dt." (core.js). */
-import { $, $$, esc, plural, ARROW, TICK, ico, still, store, KEYS, D, UNITS, UNIT, EDITIONS, LABS, ed, chosen, setEd, inEd, edTag, PAPERS, paperOf, lessonsNow, unitLessons, sheetNo, subtopicsNow, sylPoint, subOf, idCmp, load, importLegacy, readMap, mcqMap, writtenMap, lessonScore, mcqNow, writtenNow, cardsNow, filmsNow, glossNow, points } from './core.js?v=10';
-import { cleanups, clean, rich, closeTerm, mcqHtml, writtenHtml, figHtml, mountStills, mountFilm, crumbs, head, unitChip, countWords, FIG, loadFigs, figsReady, techFigHtml, closeZoom } from './ui.js?v=10';
-import { vPractise, dailyState } from './practise.js?v=10';
-import { vRevise, searchIndex, resetSearch } from './revise.js?v=10';
-import { vExams, examStrip } from './exams.js?v=10';
-import { rank } from './search.js?v=10';
+import { $, $$, esc, plural, ARROW, TICK, ico, still, store, KEYS, D, UNITS, UNIT, EDITIONS, LABS, ed, chosen, setEd, inEd, edTag, PAPERS, paperOf, lessonsNow, unitLessons, sheetNo, subtopicsNow, sylPoint, subOf, idCmp, load, importLegacy, readMap, mcqMap, writtenMap, lessonScore, mcqNow, writtenNow, cardsNow, filmsNow, glossNow, points } from './core.js?v=11';
+import { cleanups, clean, rich, closeTerm, mcqHtml, writtenHtml, figHtml, mountStills, mountFilm, crumbs, head, unitChip, countWords, FIG, loadFigs, figsReady, techFigHtml, closeZoom } from './ui.js?v=11';
+import { vPractise, dailyState } from './practise.js?v=11';
+import { vRevise, searchIndex, resetSearch } from './revise.js?v=11';
+import { vExams, examStrip } from './exams.js?v=11';
+import { rank } from './search.js?v=11';
 
 const view = $('#view');
 const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
@@ -111,7 +111,7 @@ function vLearn(arg) {
   const subs = subtopicsNow();
   const unitBlock = (u, ls) => {
     const d = ls.filter(l => R[l.id]).length;
-    let rows = '';
+    let tiles = '', syl = '';
     if (e === '2028') {
       // group by syllabus subtopic, in syllabus order; a subtopic with no lesson yet is shown too
       const mine = subs.filter(s => paperOf({ syllabus: { 2028: [s.id] }, unit: u.key }) === (u.paper) && UNITS_OF[u.key].some(x => s.id === x || s.id.startsWith(x + '.')) && (s.points.length || !subs.some(o => o.id.startsWith(s.id + '.'))));
@@ -121,15 +121,17 @@ function vLearn(arg) {
         here.forEach(l => used.add(l.id));
         // a subtopic taught by a lesson listed earlier points back to it
         const also = here.length ? [] : L.filter(teaches);
-        rows += `<li class="reg-sub"><span class="reg-id">${esc(s.id)}</span><b>${esc(s.title)}</b>${also.length ? `<span class="reg-also">Taught in ${also.map(l => `<a href="#${esc(l.id)}">${sheetNo(l)} ${esc(l.title)}</a>`).join(', ')}</span>` : ''}${D.quick[s.id] ? `<a class="reg-q" href="#revise/notes/${esc(s.id)}">Quick notes</a>` : ''}</li>` + (here.length ? here.map(row).join('') : also.length ? '' : `<li class="reg-l is-empty"><span class="reg-no">—</span><span class="reg-t"><b>Lesson being drawn</b><span>This part of the syllabus will appear here soon.</span></span></li>`);
+        here.forEach(l => { tiles += row(l, s); });
+        syl += `<li><b>${esc(s.id)}</b><span>${esc(s.title)}</span>${D.quick[s.id] ? `<a class="reg-q" href="#revise/notes/${esc(s.id)}">Quick notes</a>` : ''}${also.length ? `<small>Taught in ${also.map(l => `<a href="#${esc(l.id)}">${sheetNo(l)} ${esc(l.title)}</a>`).join(', ')}</small>` : here.length ? '' : '<small>Lesson being drawn</small>'}</li>`;
       }
-      const rest = ls.filter(l => !used.has(l.id)); if (rest.length) rows += `<li class="reg-sub"><span class="reg-id">+</span><b>More in this unit</b></li>` + rest.map(row).join('');
-    } else rows = ls.map(row).join('');
+      tiles += ls.filter(l => !used.has(l.id)).map(l => row(l)).join('');
+    } else tiles = ls.map(l => row(l)).join('');
     return `<article class="reg-unit" id="unit-${u.key}" style="--hue:${u.hue}">
-      <header class="reg-head"><span class="reg-n">${u.n}</span><div><h3>${esc(u.title)}</h3><p>${esc(u.blurb)}</p></div><div class="reg-meta"><span class="meter" role="img" aria-label="${d} of ${ls.length} lessons done"><i style="width:${ls.length ? d / ls.length * 100 : 0}%"></i></span><small>${d} / ${ls.length} done</small><span class="reg-acts"><a class="chip" href="#practise/mcq/${u.key}">Practise</a><a class="chip" href="#revise/cards/${u.key}">Cards</a></span></div></header>
-      <ol class="reg-list">${rows || '<li class="reg-l is-empty"><span class="reg-no">—</span><span class="reg-t"><b>Lessons being drawn</b><span>This unit is on its way.</span></span></li>'}</ol></article>`;
+      <header class="reg-head"><span class="reg-n">${u.n}</span><div><h3>${esc(u.title)}</h3><p>${esc(u.blurb)}</p></div><div class="reg-meta"><span class="meter" role="img" aria-label="${d} of ${ls.length} lessons done"><i style="width:${ls.length ? d / ls.length * 100 : 0}%"></i></span><small>${d} / ${ls.length} done</small><span class="reg-acts"><a class="chip" href="#practise/mcq/${u.key}">Practise</a><a class="chip" href="#revise/cards/${u.key}">Cards</a></span></div><span class="art" data-art="${{ design: 'markers', systems: 'chain', materials: 'forms', making: 'handtools', project: 'folder' }[u.key]}" aria-hidden="true"></span></header>
+      <ol class="reg-tiles">${tiles || '<li class="reg-l is-empty"><b>Lessons being drawn</b> <span>This unit is on its way.</span></li>'}</ol>
+      ${syl ? `<details class="reg-syl"><summary>Syllabus sections in this unit, with quick notes</summary><ul>${syl}</ul></details>` : ''}</article>`;
   };
-  const row = l => { const s = lessonScore(l), f = (l.films || []).length; return `<li class="reg-l${R[l.id] ? ' is-done' : ''}"><a href="#${esc(l.id)}"><span class="reg-no">${sheetNo(l)}</span><span class="reg-t"><b>${esc(l.title)}${edTag(l)}</b><span>${esc(l.summary || '')}</span></span><span class="reg-st">${!R[l.id] && placeNow(l) ? `<i class="st-at" title="Where you stopped">${placeNow(l)}</i>` : ''}${f ? `<i class="st-film" title="Has a film">${ico('<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/>')}</i>` : ''}${s.done ? `<i class="st-q" title="Questions right last time">${s.right}/${s.total}</i>` : ''}${R[l.id] ? `<i class="st-done" title="Done">${TICK}</i>` : ''}</span></a></li>`; };
+  const row = (l, sub) => { const s = lessonScore(l), at = !R[l.id] && placeNow(l), st = [at ? `<i class="st-at" title="Where you stopped">${at[0].toUpperCase() + at.slice(1)}</i>` : '', s.done ? `<i class="st-q" title="Questions right last time">${s.right}/${s.total} right</i>` : ''].filter(Boolean).join(''); return `<li class="reg-l${R[l.id] ? ' is-done' : ''}"><a class="reg-tile" href="#${esc(l.id)}"><span class="reg-no">${sheetNo(l)}${sub ? ' · ' + esc(sub.title) : ''}</span><b>${esc(l.title)}${edTag(l)}</b><span class="rt-s">${esc(l.summary || '')}</span><span class="reg-st">${st}</span></a></li>`; };
   view.innerHTML = `<div class="page">${head(EDITIONS[e].label, 'The syllabus map', `Every lesson in the order of the ${e === '2027' ? '2027' : '2028–2030'} syllabus. Open a sheet, work through it a part at a time, then check yourself at the end.`)}
     ${L.length ? '' : `<div class="empty-sheet"><b>The lesson sheets are being drawn.</b><p>While they are on their way, the ${plural(writtenNow().length, 'written question')} and ${plural(mcqNow().length, 'multiple-choice question')} from RM Revise are ready in <a href="#practise">Practise</a>, and the glossary is in <a href="#revise/glossary">Revise</a>.</p></div>`}
     <nav class="paper-jump" aria-label="Papers">${papers.map(p => `<a href="#learn/${p.key}" data-jump="paper-${p.key}"><b>${esc(p.title)}</b><span>${plural(p.lessons.length, 'lesson')}</span></a>`).join('')}</nav>

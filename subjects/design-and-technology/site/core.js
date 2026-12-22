@@ -38,7 +38,7 @@ export const UNITS = [
   { key: 'design', n: 1, paper: 'p1', title: 'Designing', short: 'Designing', blurb: 'Influences on design, the designing principles and communicating ideas.', hue: '#1f6fd1' },
   { key: 'systems', n: 2, paper: 'p1', title: 'Making principles and systems', short: 'Systems', blurb: 'Making principles, material classes, structures, mechanisms and electronics.', hue: '#138a7e' },
   { key: 'materials', n: 3, paper: 'p3', title: 'Materials', short: 'Materials', blurb: 'Polymers, timbers and boards, metals, composites, smart and modern materials.', hue: '#e8771a' },
-  { key: 'making', n: 4, paper: 'p3', title: 'Making and manufacture', short: 'Making', blurb: 'Processes, joining, finishing, safe working, manufacture and technology.', hue: '#6a52d6' },
+  { key: 'making', n: 4, paper: 'p3', title: 'Making and manufacture', short: 'Making', blurb: 'Processes, joining, finishing, safe working, manufacture and technology.', hue: '#b4325a' },
 ];
 export const UNIT = Object.fromEntries(UNITS.map(u => [u.key, u]));
 export const PAPERS = () => [
