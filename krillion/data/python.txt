@@ -1,0 +1,173 @@
+# Krillion: Python (PyQuest). Format at the top of ../match.js. The functions, keywords, methods, errors and modules were checked in Python 3.13
+? Name a built-in Python function.
+~ Built-in means no import needed. There are about 70 of them.
+1: print; input; len; int; range; str
+2: float; round; type; max; min; sum; list; abs
+3: open; sorted; bool; dict; set; tuple; ord; chr
+4: enumerate; zip; map; help; pow; reversed; filter; id; any; all; exit
+5: bin; hex; isinstance; divmod; eval; dir; next; super; format; iter; object; quit
+6: exec; oct; getattr; hash; complex; repr; bytes; globals; vars; issubclass; hasattr; property; locals; setattr
+7: slice; callable; ascii; bytearray; frozenset; compile; classmethod; staticmethod; delattr; breakpoint; __import__ | import function; aiter; anext
+8: memoryview
+x: append | split | upper | lower :: That is a method: it belongs to a list or a string and needs a dot
+x: if | for | while | def | return | import :: That is a keyword, not a function
+? Name a Python keyword.
+~ Python has 35 keywords, and you cannot use any of them as a variable name.
+1: if; else; for; while; def; return; import
+2: elif; True; False; in; and; or; not
+3: break; class; from; try; except; None
+4: continue; as; is; with; pass
+5: lambda; global; finally; del; raise
+6: yield; assert; async
+7: await
+8: nonlocal
+x: print | input | range | len :: That is a built-in function, not a keyword
+x: switch | case | do | then | endif | until | foreach :: Not one of Python's 35 keywords
+? Name a data type in Python.
+~ type() tells you what anything is. type(3 / 1) is float, even though it is a whole number.
+1: string | str; integer | int; float | real; boolean | bool; list
+2: dictionary | dict; tuple; set
+3: complex | complex number; NoneType | None; character | char; function
+4: bytes; range; class; object; module; array
+5: generator; frozenset; bytearray; file | file object | TextIOWrapper; method; type
+6: iterator; datetime; date; decimal; deque; zip; map; enumerate; exception; slice
+7: fraction; OrderedDict; Counter; defaultdict; namedtuple; enum; timedelta; coroutine; code | code object; dataframe; path; lambda; property; memoryview; cell; super; ellipsis type
+8: mappingproxy
+x: double | long | decimal number :: Python uses float for every decimal number
+? Name a string method, like the one that makes text upper case.
+~ Strings never change: a method gives you a new string, so save it in a variable.
+1: upper; lower; split; replace
+2: strip; title; count; find; join; format
+3: capitalize; isdigit; startswith; endswith; index; isalpha
+4: isupper; islower; isnumeric; isalnum; swapcase; center; lstrip; rstrip
+5: isspace; zfill; ljust; rjust; encode; splitlines; isdecimal; istitle; rfind
+6: rsplit; partition; rindex; casefold; translate; removeprefix; removesuffix
+7: isidentifier; isprintable; rpartition; maketrans; expandtabs; isascii
+8: format_map
+x: len | print | reverse | append :: Not a string method
+? Name a list method, or something you can do to a list.
+~ .sort() changes the list and gives back None. sorted() leaves it alone and gives you a new one.
+1: append | add; remove; sort; pop; insert
+2: reverse; count; index; len | find the length; print
+3: extend; clear; copy; slice | slicing; max; min; sum; loop | iterate | loop through it
+4: sorted; join; in | search; del | delete; for loop; indexing; concatenate | concatenation; change an item | replace an item; range; list comprehension; empty it; enumerate
+5: negative indexing; zip; map; filter; nest it | nested list; unpack | unpacking; convert to a tuple | tuple; reversed; shuffle; random choice | choice; repeat it | multiply it; any; all; set | convert to a set; compare
+6: linear search; binary search; bubble sort; merge sort; deepcopy; sample; convert to a string; step slicing; average | mean; iter; sort by a key | key; swap items; flatten; append a list; slice assignment; equality
+7: __getitem__; reduce; bisect; __contains__; insort; star unpacking | extended unpacking; accumulate; __len__; id; unzip; chunk; rotate; __add__; __setitem__
+8: __reversed__
+? Name a Python operator, as a symbol or a word.
+~ 7 // 2 is 3 and 7 % 2 is 1. Together they give you quotient and remainder.
+1: plus | addition | add; minus | subtraction | subtract; times | multiplication | multiply | asterisk; divide | division; double equals | equal to | equals; greater than; less than
+2: and; or; not; modulus | modulo | mod | remainder; not equal | not equal to
+3: floor division | integer division | div | double slash; power | exponent | exponentiation | to the power of | indices; greater than or equal to; less than or equal to; in; assignment | assign
+4: is; plus equals | increment; minus equals | decrement; not in; is not; times equals; string concatenation | concatenation; divide equals
+5: unary minus | negative | negation; bitwise and | ampersand; bitwise or | pipe; ternary | conditional expression | if else; dot | attribute access; string repetition | repetition; slice | colon; modulo equals; floor divide equals; power equals; square brackets | indexing
+6: bitwise not | tilde; bitwise xor | xor | caret; left shift | bit shift; right shift; walrus | walrus operator | assignment expression; set union | union; set intersection | intersection; set difference | difference; unary plus; unpacking | star
+7: and equals; or equals; xor equals; left shift equals; right shift equals; double star unpacking; at sign | at; subset; await; superset
+8: matrix multiplication | matmul
+? Name an error or exception Python can raise.
+~ Read the last line first: it names the error. Then look at the line number just above.
+1: SyntaxError | syntax; NameError | name; TypeError | type; IndexError | index; ValueError | value
+2: ZeroDivisionError | zero division | divide by zero; IndentationError | indentation; KeyError | key
+3: FileNotFoundError | file not found; AttributeError | attribute; ImportError | import; ModuleNotFoundError | module not found; KeyboardInterrupt; Exception
+4: RuntimeError; EOFError; RecursionError; MemoryError; OverflowError; AssertionError
+5: UnboundLocalError; StopIteration; TabError; TimeoutError; OSError | IOError; PermissionError; UnicodeDecodeError | UnicodeError; SystemExit
+6: NotImplementedError; ConnectionError; FileExistsError; ArithmeticError; UnicodeEncodeError; LookupError; SystemError; IsADirectoryError; BaseException
+7: FloatingPointError; BrokenPipeError; NotADirectoryError; ConnectionRefusedError; ConnectionResetError; StopAsyncIteration; GeneratorExit; ReferenceError; ProcessLookupError; InterruptedError; ConnectionAbortedError; BufferError; ExceptionGroup; BlockingIOError
+8: ChildProcessError
+x: logic error | runtime :: That is a kind of mistake, not something Python raises by name
+? Name a module or library you can import in Python.
+~ The standard library comes with Python. Anything else, like pygame, needs installing first.
+1: random; math; time; turtle; pygame
+2: os; datetime; sys; numpy; tkinter; pandas
+3: matplotlib; json; csv; string; re | regex; requests; statistics; flask; django; tensorflow
+4: calendar; copy; collections; sqlite3; threading; itertools; scipy; scikit-learn | sklearn; pytorch | torch; urllib; socket; subprocess; pickle; functools; hashlib; logging; typing; decimal; colorama; seaborn; beautifulsoup | bs4; opencv | cv2; winsound; pip; keyboard; shutil; selenium; unittest; pathlib; secrets; keras
+5: fractions; heapq; operator; platform; webbrowser; getpass; glob; textwrap; timeit; queue; dataclasses; enum; argparse; asyncio; uuid; base64; zipfile; tempfile; html; http; email; pillow | pil; pyautogui; sympy; pytest; plotly; discord | discord.py; nltk; pyttsx3; bisect; struct; curses; signal; io; abc; cmath; multiprocessing; inspect; contextlib; pprint; wave; xml; playsound; cryptography; smtplib; fastapi; openai; spacy; transformers; sqlalchemy; kivy; speech_recognition; warnings; locale; ssl; gzip; traceback
+6: difflib; array; ast; dis; fnmatch; configparser; hmac; ctypes; gc; weakref; types; importlib; tarfile; colorsys; doctest; pdb; sched; select; shelve; numbers; ftplib; tokenize; pyglet; scrapy; networkx; polars; pydantic; streamlit; aiohttp; paramiko; tornado; bokeh; jinja2; pyserial; xgboost; gensim; twisted; arcade; jax; rich; tqdm; lxml; reprlib; cProfile; mimetypes; getopt; errno; atexit; tomllib; zlib; bz2; readline; cmd; rlcompleter; code; graphlib
+7: antigravity; this; keyword; unicodedata; zoneinfo; contextvars; linecache; fileinput; mmap; codecs; binascii; plistlib; netrc; imaplib; poplib; socketserver; xmlrpc; marshal; lzma; pkgutil; zipimport; symtable; tabnanny; ipaddress; stat; pwd; termios; faulthandler; sysconfig; site; quopri; selectors; resource; runpy; concurrent; ensurepip; venv; modulefinder; tracemalloc; optparse; pyclbr; pydoc; copyreg; filecmp
+8: stringprep
+x: scanner | iostream | stdio :: That belongs to another language
+? Name something in Python's math or random module.
+~ math.sqrt gives a float every time: math.sqrt(9) is 3.0.
+1: randint; pi; sqrt | square root; choice; random; sin; cos
+2: ceil; floor; tan; shuffle; pow; factorial
+3: log; randrange; uniform; degrees; radians; e; gcd; sample; log10
+4: seed; exp; fabs; hypot; log2; lcm; inf; tau; trunc; asin; acos; atan
+5: isclose; atan2; prod; comb; perm; fsum; isqrt; nan; isnan; isinf; sinh; cosh; tanh; dist; gauss
+6: normalvariate; triangular; getrandbits; modf; fmod; copysign; cbrt; isfinite; betavariate; expovariate; erf; gamma; asinh; acosh; atanh; getstate; setstate; log1p; expm1
+7: lognormvariate; vonmisesvariate; gammavariate; paretovariate; weibullvariate; remainder; frexp; ldexp; lgamma; erfc; nextafter; ulp; randbytes; SystemRandom; exp2; sumprod
+8: binomialvariate
+x: round | abs | max | min | sum :: That is built in: no import needed
+x: random number | cube :: Give the function's own name
+? Name a turtle command.
+~ Turtle comes with Python. Logo, the language it copies, drew with a real robot turtle.
+1: forward | fd; left | lt; right | rt; backward | back | bk; penup | pu | up; pendown | pd | down
+2: goto | setpos | setposition; color | colour; speed; circle; pensize | width; begin_fill; end_fill
+3: Turtle; Screen; done | mainloop; hideturtle | ht; shape; fillcolor; pencolor; bgcolor; dot; write; stamp; home
+4: showturtle | st; setheading | seth; clear; reset; exitonclick; setx; sety; undo; shapesize; onclick; listen; onkey; tracer; title; heading; setup; position | pos; xcor; ycor
+5: update; distance; onkeypress; ontimer; window_width; colormode; towards; bgpic; window_height; bye; clone; clearscreen; isdown; textinput; screensize
+6: numinput; onscreenclick; ondrag; register_shape | addshape; tilt; clearstamp; isvisible; getscreen; filling; turtlesize; setworldcoordinates; onkeyrelease; onrelease; resizemode; resetscreen; delay; pen; getcanvas; tiltangle; teleport
+7: begin_poly; end_poly; get_poly; shearfactor; shapetransform; getpen; setundobuffer; undobufferentries; radians; degrees; getshapes; get_shapepoly; mode
+8: write_docstringdict
+? Name a dictionary or set method, or something you can do with one.
+~ scores.get("Ana", 0) gives 0 instead of a crash when Ana is not there.
+1: keys; values; add; remove; items
+2: get; pop; update; clear; union; len; delete | del
+3: copy; intersection; difference; loop | iterate; in | check a key; print; change a value | change value
+4: setdefault; fromkeys; discard; popitem; issubset; issuperset; symmetric_difference; sorted | sort; dict comprehension | comprehension; add a key; nest it | nested dictionary; merge | merging
+5: isdisjoint; remove duplicates; count things | counting; min; max; sum; zip; list; get with a default | default value; enumerate; look up a value | look up; any; all; json dumps
+6: intersection_update; difference_update; set comprehension; frozenset; reversed; defaultdict; counter; ** unpacking | unpacking; dispatch table; caching | memoisation; swap keys and values | invert it; pipe merge; iter; membership
+7: symmetric_difference_update; __getitem__; __contains__; ordereddict; chainmap; __iter__; __hash__; dictionary view | view objects; equality; __delitem__; __setitem__
+8: __missing__
+x: append | insert | extend :: Those are for lists. A set uses add
+x: index :: Dictionaries and sets have no positions
+? Name something you find in Python code.
+~ Python uses indentation to group lines. Most languages use brackets instead.
+1: variable; loop | for loop; if statement; function; list; string; print statement | print; comment
+2: while loop; else; input; brackets; integer; indentation; colon; elif; import statement | import; boolean; class; operator; dictionary
+3: parameter; argument; return statement | return; float; quotation marks | speech marks; variable name; nested loop; counter; condition; error; module; f string | fstring; tuple; index; def; array; expression; number; equals sign; library
+4: try except | exception handling; object; method; attribute; constant; docstring; subroutine | procedure; global variable; local variable; list comprehension; set; recursion | recursive function; lambda | lambda function; default argument | default value; whitespace; blank line; hash symbol | hash; concatenation; slice; break; escape character | newline; range; inheritance; subclass; constructor | init; main function | main; file handling | file; assignment; data type; casting; keyword; triple quotes
+5: decorator; generator; self; type hint | type annotation; keyword argument; context manager | with statement; assertion; infinite loop; instance; f string expression; multiline string; nested function; ternary operator; global statement; continue; pass; exception; dunder method | magic method; test; accumulator | running total; parentheses; placeholder; tab; sentinel value; flag; iterator; callback; semicolon; underscore; scope; package; statement; base case
+6: closure; args | star args; kwargs; walrus operator; shebang; unpacking; match statement | match case; dictionary comprehension; generator expression; property; dataclass; raw string; truthiness; static method; class method; alias; class variable; abstract class; list slicing step; mixin; enum; polymorphism; interface; encoding declaration; iterable; coroutine | async function; first class function; regular expression; pep 8; bytes literal
+7: metaclass; descriptor; for else | loop else; ellipsis; positional only parameter; slots; docstring test | doctest; type alias; bytecode; memoization decorator; monkey patch; nonlocal; global interpreter lock; stub file; partial function; duck typing; conditional import; operator overloading; type variable; line continuation | backslash; numeric underscore; future import; pattern guard
+8: capture pattern
+? Name something built with Python, or something Python is used for.
+~ It is named after Monty Python's Flying Circus, not the snake.
+1: games; websites | web development; AI | artificial intelligence; apps; machine learning; data analysis | data science; YouTube; Instagram
+2: Google; ChatGPT; automation; Netflix; Spotify; robots | robotics; calculator; hacking | cyber security; graphs | data visualisation; chatbot
+3: Reddit; Dropbox; web scraping; Raspberry Pi; NASA; school projects | teaching programming; scientific research | science; Pinterest; maths; Facebook; finance | trading; discord bot | bots; quiz; password generator; image processing | photo editing; simulations; weather forecasting; self driving cars
+4: Uber; TensorFlow; statistics; database; Minecraft mods; Quora; big data; Blender; testing | software testing; snake game; tic tac toe; hangman; Django; Civilization IV | Civilization; EVE Online; Battlefield 2; face recognition | facial recognition; Amazon; voice assistant; Microsoft; 3D animation; turtle drawings; medicine; Jupyter | Jupyter notebook; PyTorch; to do list; internet of things
+5: BitTorrent; Disney; Industrial Light and Magic; first picture of a black hole | black hole image; Doki Doki Literature Club; bioinformatics | DNA analysis; ethical hacking; space exploration | spacecraft; Large Hadron Collider | CERN; recommendation systems; PyCharm; Mozilla; stock prediction; cryptography; geography maps | GIS; Lyft; spreadsheets; Paint Shop Pro; music; natural language processing; astronomy; home automation | home assistant; text to speech; The Sims 4 | Sims 4; Calibre; optical character recognition; subtitles
+6: Anki; World of Tanks; gravitational waves | LIGO; Maya; ansible; Mailman; Inkscape; GIMP plugins | GIMP; Odoo; SageMath; Bitbucket; Washington Post; OpenStack; Ren'Py | visual novels; Vampire The Masquerade; Autodesk; protein folding | AlphaFold; Sublime Text plugins; Houdini; QGIS; Stable Diffusion; Eventbrite; micropython | microcontrollers; hedge funds; Spyder; Plone; Trac; Kodi add ons | Kodi; Instagram filters; traffic prediction; Salt; Bazaar; YouTube downloader | yt-dlp
+7: Mercurial; Toontown; Mount and Blade; Nuitka; Gramps; Portage | Gentoo Portage; Deluge; Exaile; yum; Zope; Buildbot; OpenShot; Pitivi; Orange; Cinema 4D scripting; Miro; Pirates of the Caribbean Online; Cython; Anaconda installer; dnf; Manim; Ubuntu Software Center; Sugar; Roundup; Terminator terminal; buck; Veusz; Qtile
+8: Frets on Fire
+? Name something to do with files in Python: a method, a mode or a file type.
+~ "with open(...)" closes the file for you, even if the program crashes halfway.
+1: open; close; read; write; txt | text file; csv
+2: append | a; readline | readlines; r | read mode; w | write mode; file name | filename; with
+3: writelines; for loop | loop through the file; strip; json; file path | path; newline; split; save; print; python file | py; FileNotFoundError; delete | remove
+4: binary mode | binary | b; rb; wb; exists | os.path.exists; encoding | utf-8; csv reader | reader; csv writer | writer; try except | try; import os | os; folder | directory; variable; x | create mode; overwrite; dat; log; image | png | jpg; html
+5: seek; flush; tell; json load | load; json dump | dump; os remove | os.remove; DictReader; DictWriter; writerow | writerows; delimiter; pickle; rename; listdir; mkdir; pathlib; context manager; end of file; buffer; xml; pdf; shutil; closed; ini; yaml
+6: truncate; zip; fileno; next; absolute path; relative path; glob; permissions; tempfile; read_text; write_text; getcwd; fieldnames; readable; writable; xlsx | excel; pyc; database; carriage return | crlf; quotechar; chdir; toml; ipynb
+7: seekable; isatty; bom | byte order mark; newline argument; os walk | walk; stringio; fsync; detach; memory mapped file | mmap; parquet; file descriptor; makedirs; pyw; bytesio; umask; copyfile; whl; scandir; feather
+8: readinto
+? Name a common mistake beginners make in Python.
+~ Everyone makes these. Reading the error calmly is the skill, not avoiding it.
+1: forgetting brackets | missing brackets | missing bracket; indentation | wrong indentation; spelling mistakes | typos | spelling; missing colon | forgetting the colon; forgetting quotation marks | missing quotation marks | missing quotes
+2: using = instead of == | one equals sign; capital letters | wrong capitals; not converting input to int | forgetting int | input is a string; infinite loop; undefined variable | variable not defined; adding a string and a number | adding string and int
+3: syntax error; wrong variable name; off by one error | off by one; index out of range; forgetting to import | no import; dividing by zero; using a keyword as a variable name; forgetting comments | no comments; not saving the file; extra spaces | spaces; wrong data type | wrong type; no return | forgetting return; print instead of return; not testing
+4: not calling the function | forgetting to call the function; mixing tabs and spaces; copying code | copy and paste; bad variable names; missing comma | missing commas; range stops one early | range; too many brackets; wrong order; not updating the counter; logic error; smart quotes | curly quotes; not closing files; starting at 1 not 0 | counting from 1; else with a condition; mixing up lists and tuples; forgetting else; not reading the error
+5: naming a file random.py | naming the file after a module | shadowing a module; using list as a variable name | overwriting built ins; local and global variables | scope; changing a list while looping | removing items while looping; return inside the loop; wrong number of arguments; hard coding; resetting the total inside the loop; append returns none | saving the result of append; forgetting strip; int of a decimal string; using or wrong; missing self; print without brackets; not using functions; key error; repeating code
+6: bare except; mutable default argument | mutable default arguments; copying a list with equals | aliasing; is instead of equals | using is; comparing floats | float equality; integer division; string is immutable | forgetting strings are immutable; else on the wrong if; circular import; no base case; sort returns none; backslash in a path; operator precedence; python 2 code; unreachable code; using ++; modulo of a negative; no virtual environment; importing star | from import star
+7: late binding closures | late binding; shallow copy | shallow copy of a nested list; unbound local; exhausting a generator; one item tuple | forgetting the comma in a tuple; round half to even | bankers rounding; string concatenation in a loop; multiplying a nested list; class variable shared; catching too much; wrong interpreter; silent pass; assert with brackets; missing f before the string; leading zeros
+8: implicit string concatenation | implicit concatenation
+? Name an editor, tool, person or place in the Python world.
+~ Guido van Rossum released Python in 1991. The community calls him its Benevolent Dictator For Life, now retired.
+1: IDLE; PyCharm; Visual Studio Code | VS Code; Guido van Rossum | Guido; Replit
+2: Thonny; Google Colab | Colab; Jupyter Notebook | Jupyter; Stack Overflow; W3Schools; GitHub; PyQuest; Python shell | shell; pip; terminal
+3: Notepad | Notepad++; Visual Studio; Raspberry Pi; Trinket; Codecademy; YouTube; Anaconda; ChatGPT; Turtle; Monty Python; snake logo | two snakes; Spyder; Sublime Text; Khan Academy; python.org; Git; micro:bit | microbit; debugger; Mu | Mu editor; Kaggle
+4: PyGame; Atom; freeCodeCamp; LeetCode; Vim; PyPI | Python Package Index; Netherlands; Python 3; Python 2; EduBlocks; PythonAnywhere; Django; Scratch; Hour of Code | Code.org; Real Python; interpreter; virtual environment | venv; CodeCombat; HackerRank; documentation | docs; Emacs; Automate the Boring Stuff; CS50; Codewars; NumPy; Grok
+5: PEP 8; Zen of Python; conda; PyCon; Python Software Foundation | PSF; Python Tutor; Corey Schafer; CPython; MicroPython; IPython; Eclipse | PyDev; Cursor; Copilot | GitHub Copilot; Tim Peters; Al Sweigart; Project Euler; Exercism; Flask; Black; Python Crash Course; unittest; ABC language | ABC; Advent of Code; Amsterdam; Wing | Wing IDE; Codespaces; Pyodide; Pybites; DataCamp; bdfl; PyLadies; PyScript; Tech With Tim; Programiz; Geany
+6: poetry; pytest; flake8; PyPy; pylint; mypy; Cython; Jython; IronPython; Raymond Hettinger; CircuitPython; Brython; uv; ruff; Skulpt; CWI | Centrum Wiskunde en Informatica; PyInstaller; EuroPython; comp.lang.python; Travis Oliphant; Wes McKinney; Django Girls; PyTorch; DeepSource; bandit; Eric Matthes; Adafruit; sourcery; Binder; Kivy; Cheese Shop; pdb; tox; pipenv; Pythonista
+7: Barry Warsaw; Steering Council; Brett Cannon; Ned Batchelder; Alex Martelli; David Beazley; Mark Lutz; Luciano Ramalho; Modula-3; Stackless Python; pyenv; isort; bpython; wxPython; Mariatta Wijaya; Lukasz Langa; Carol Willing; Pablo Galindo Salgado; GraalPy; Nuitka; Eric Idle; Hatch; Pyright; sphinx; Read the Docs; Victor Stinner; Fluent Python; Talk Python to Me; pdm; Python 1.0; Amoeba
+8: import antigravity | antigravity
