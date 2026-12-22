@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { checkSociology, counts } from '../scripts/sociology-check.mjs';
+import { checkSociology, checkMocks, counts } from '../scripts/sociology-check.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const soc = path.join(root, 'subjects/sociology');
@@ -38,6 +38,23 @@ test('each stage has the parts the page promises', () => {
       assert.ok(g.b.filter(b => b[0] === 'study').length >= 2, `${L.id}: key studies`);
     }
   }
+});
+
+test('the IGCSE mock papers follow the 0495 format and mark their own model answers right', () => {
+  const { papers, problems } = checkMocks();
+  assert.deepEqual(problems, []);
+  for (const n of [1, 2]) assert.ok(papers.filter(p => p.paper === n).length >= 2, `two mocks for Paper ${n}`);
+  const qs = papers.flatMap(p => p.qs.flatMap(q => q.parts.map(x => x.q))).filter(q => !q.includes('Source A')); // the source parts keep the paper's fixed wording
+  assert.equal(new Set(qs).size, qs.length, 'no question is used twice');
+  assert.match(readFileSync(path.join(soc, 'js/app.js'), 'utf8'), /h === 'mocks' \|\| h\.startsWith\('mock\/'\)/, 'the page opens #mocks and #mock/<id>');
+  const page = read('subjects/sociology/index.html');
+  assert.match(page, /href="#mocks"/, 'the home page links the mocks');
+  assert.doesNotMatch(page, /mock\.(js|css)/, 'mock code loads only when a mock is opened');
+});
+
+test('IGCSE essays carry the marks of the 0495 papers', () => {
+  const { tree, G } = checkSociology();
+  for (const T of tree.stages.find(s => s.id === 'igcse').topics) for (const L of T.lectures) for (const e of G[L.id].e) assert.equal(e.k, T.n === '1' ? 10 : 14, L.id);
 });
 
 test('live models and films point at real lectures', () => {
