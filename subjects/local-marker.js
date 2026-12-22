@@ -184,9 +184,40 @@
     m = /^((?:[a-z]\s*=\s*[01]\s*,?\s*){2,})(?:gives|:|→)\s*[a-z]\s*=\s*([01])\s*$/i.exec(p);
     if (m) return { rows: [[m[1].replace(/[^01]/g, ''), m[2]]] };
     m = /^([a-z]) column:\s*([01](?:\s*,\s*[01])+)\s*$/i.exec(p);
-    return m ? { col: m[1].toLowerCase(), seq: m[2].replace(/[^01]/g, '') } : null;
+    if (m) return { col: m[1].toLowerCase(), seq: m[2].replace(/[^01]/g, '') };
+    // a trace table's column, "Total column: 0, 9, 21 (no change for 4)", and one row of a table to complete, "Row “Pass 1”: 3, 7, 2"
+    m = /^([a-z]\w*(?: \w+)?) column:\s*([^()]+?)\s*(?:\([^()]*\))?$/i.exec(p);
+    if (m && m[2].includes(',')) return { colOf: cell(m[1]), vals: runs(m[2].split(',').map(cell)) };
+    m = /^row [“"]([^”"]+)[”"]:\s*(.+)$/i.exec(p);
+    return m ? { row: cell(m[1]), vals: m[2].split(' / ').map(cell) } : null;
+  }
+  // one cell of a table as text: no quotes, commas or case, "half-duplex" = "half duplex", −1 = -1, 7.0 = 7
+  const cell = s => String(s).toLowerCase().replace(/[“”"‘’'`]/g, '').replace(/[−–](?=\d)/g, '-').replace(/([a-z])-(?=[a-z])/g, '$1 ').replace(/[,|]+/g, ' ').replace(/(\d)\.0+(?!\d)/g, '$1').replace(/\s+/g, ' ').trim();
+  const NONE = /^[-–—.]*$/;   // a cell left blank, or dashed: no change
+  const runs = a => a.filter(x => !NONE.test(x)).filter((x, i, b) => !i || x !== b[i - 1]);   // a trace table may repeat a value or leave it out
+  const cellsOf = (l, edge) => (l.includes('|') ? (edge ? l.trim().slice(1) : l).split('|') : l.trim().split(/\t|\s{2,}|\s*,\s*/)).map(cell);
+  function tableHit(a, raw) {
+    const lines = String(raw || '').split(/\n|;/);
+    if (a.row) return lines.some(l => {
+      const t = cell(l); if (!t.startsWith(a.row) && !(/[a-z]{3}/.test(a.row) && t.includes(a.row))) return false;
+      const rest = t.slice(t.indexOf(a.row) + a.row.length).replace(/^\s*(?:[:=→]|->|is an?\b|is\b|gives\b)\s*/, '').replace(/[.\s]+$/, '');
+      return a.vals.some(v => rest === v || (/[a-z]{3}/.test(v) && (' ' + rest + ' ').includes(' ' + v + ' ') && rest.split(' ').length <= v.split(' ').length + 3));
+    }) ? 1 : 0;
+    const same = x => { const r = runs(x), v = a.vals; return [r, r.slice(1)].some(y => y.join('|') === v.join('|')) || (v.length > 2 && r.join('|') === v.slice(1).join('|')); };   // the row of starting values may be left out
+    for (let i = 0; i < lines.length; i++) {
+      const edge = /^\s*\|/.test(lines[i]), head = cellsOf(lines[i], edge), at = head.indexOf(a.colOf);
+      if (at >= 0 && head.length > 1) {
+        const pipes = lines[i].includes('|'), col = [];
+        for (const l of lines.slice(i + 1)) { if (!l.trim()) break; const cs = cellsOf(l, edge), c = pipes || cs.length >= head.length - 1 ? cs : null; if (!c) break; col.push(c[at] || ''); }
+        if (same(col)) return 1;
+      }
+      const own = new RegExp('^\\s*' + a.colOf.replace(/ /g, '\\s*') + '\\s*(?:column)?\\s*[:=]\\s*(.+)$', 'i').exec(lines[i]);   // Total: 0, 9, 21
+      if (own && same(own[1].split(/[,\s]+/).map(cell))) return 1;
+    }
+    return 0;
   }
   function truthHit(a, b) {
+    if (a.vals) return tableHit(a, b.raw);
     if (a.rows) return count(a.rows.map(r => b.rows.some(x => x.length > r[0].length && x.startsWith(r[0]) && x.endsWith(r[1])))) / a.rows.length;
     const at = b.head.indexOf(a.col), cols = b.rows.filter(x => !b.head.length || x.length === b.head.length);
     const reads = i => cols.length === a.seq.length && cols.map(x => x[i] || '').join('') === a.seq;
@@ -281,7 +312,7 @@
   function match(point, b) {
     let near = 0, hit = false;
     for (const a of derive(point)) {
-      if (a.rows || a.col) { near = truthHit(a, b); hit = near === 1; continue; }
+      if (a.rows || a.col || a.vals) { near = truthHit(a, b); hit = near === 1; continue; }
       if (!a.groups.length) continue;
       const r = passes(a, b); near = Math.max(near, r.n / a.groups.length);
       if (!r.ok) continue;
@@ -444,7 +475,10 @@
     if (zero && !near) return done('rules', base.reason);
     if (asks) {
       try {
-        const out = await askPoints(w, answer, w.markScheme.map((p, i) => ({ i, point: p })), o, Infinity);
+        // rows and columns of a table are checked exactly, never by the AI
+        const list = w.markScheme.map((p, i) => ({ i, point: p })).filter(it => !derive(it.point).some(a => a.rows || a.col || a.vals));
+        if (!list.length && !zero) return done('keywords', 'Every row and column of the table was checked exactly.');
+        const out = await askPoints(w, answer, list, o, Infinity);
         out.forEach((v, i) => { points[i].asked = true; points[i].by = 'ai'; points[i].hit = v; });
         if (near) base.flag = null;
         return done('ai', '');
