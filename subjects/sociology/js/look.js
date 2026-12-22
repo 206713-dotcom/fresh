@@ -6,7 +6,7 @@
   const view = document.getElementById('view'), root = document.documentElement, R = window.Rooms;
   const $ = (s, r) => (r || view).querySelector(s), $$ = (s, r) => [...(r || view).querySelectorAll(s)];
   const css = u => `url("${u}")`;
-  root.style.setProperty('--street', css(R.street(560, 1880, 20)));
+  root.style.setProperty('--street', css(R.street(200, 2600, 20)));
   R.KEYS.forEach(k => root.style.setProperty('--room-' + k, css(R.room(k))));
   const paint = (el, k) => { R.style(k).split(';').forEach(x => { const [n, v] = x.split(':'); el.style.setProperty(n, v); }); el.style.setProperty('--room', `var(--room-${k})`); };
 

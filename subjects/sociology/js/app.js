@@ -359,7 +359,7 @@
     const draw = () => {
       const q = ($('#stFilter') || {}).value ? $('#stFilter').value.trim().toLowerCase() : '';
       const list = STUDIES.filter(x => (!only || x.L.stage.id === only) && (!q || plain(x.s.slice(1).join(' ') + ' ' + x.L.title).toLowerCase().includes(q)));
-      $('#stGrid').innerHTML = list.length ? list.map(({ L, s }) => `<div class="study" style="${hue(L.stage)}">${avatar(s, L)}<div><h4>${inline(s[1])}<small>${inline(s[2])}</small></h4><p>${inline(s[3])}</p>${s[4] ? `<p class="ev">${inline(s[4])}</p>` : ''}<a class="from" href="#${L.id}">${L.stage.label} ${L.code} · ${esc(L.title)}</a></div></div>`).join('') : '<p class="def-wait">No study matches. Try one word, such as “Willis” or “labelling”.</p>';
+      $('#stGrid').innerHTML = list.length ? list.map(({ L, s }) => `<div class="study" style="${window.Rooms ? Rooms.style(Rooms.key(L.topic)) : hue(L.stage)}">${avatar(s, L)}<div><h4>${inline(s[1])}<small>${inline(s[2])}</small></h4><p>${inline(s[3])}</p>${s[4] ? `<p class="ev">${inline(s[4])}</p>` : ''}<a class="from" href="#${L.id}">${L.stage.label} ${L.code} · ${esc(L.title)}</a></div></div>`).join('') : '<p class="def-wait">No study matches. Try one word, such as “Willis” or “labelling”.</p>';
     };
     allData().then(() => { if (here('studies')) draw(); }).catch(() => { $('#stGrid').innerHTML = '<p class="def-wait">The studies did not load. Check your connection.</p>'; });
     $('#stFilter').addEventListener('input', draw);
