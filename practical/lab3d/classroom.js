@@ -10,7 +10,7 @@
 
   (function shell() {
     const w = ROOM.x1 - ROOM.x0, d = ROOM.z1 - ROOM.z0, H = ROOM.H;
-    const ft = tex(512, 512, (g, a, b) => { g.fillStyle = '#cfcdbf'; g.fillRect(0, 0, a, b); speckle(g, a, b, 5200, ['rgba(120,124,112,.32)', 'rgba(255,255,255,.5)', 'rgba(150,160,140,.35)', 'rgba(90,96,88,.22)'], 2); g.strokeStyle = 'rgba(80,86,76,.4)'; g.lineWidth = 2; g.strokeRect(0, 0, a, b); }, { repeat: [w / 12, d / 12] });
+    const ft = tex(512, 512, (g, a, b) => { g.fillStyle = '#bdbcae'; g.fillRect(0, 0, a, b); speckle(g, a, b, 5200, ['rgba(120,124,112,.32)', 'rgba(255,255,255,.5)', 'rgba(150,160,140,.35)', 'rgba(90,96,88,.22)'], 2); g.strokeStyle = 'rgba(80,86,76,.4)'; g.lineWidth = 2; g.strokeRect(0, 0, a, b); }, { repeat: [w / 12, d / 12] });
     ft.anisotropy = 8; floorOf(ft);
     wall('z0', O.wall || '#7f9f86'); wall('z1', '#f2efe4'); wall('x0', '#f2efe4');
     const L = []; for (let i = -2; i <= 2; i++) for (let j = -2; j < 2; j++) L.push([i * 24.8, j * 24 + 12]); ceiling(L);
@@ -120,6 +120,7 @@
     [13.4, 17.2].forEach(y => P.box(3, 0.3, len, x + 1.5, y - 0.15, zc, C.oak, 'satin').box(0.12, 0.7, len, x + 3.02, y - 0.2, zc, C.oakD, 'satin'));
     for (let i = 0; i <= 8; i++) P.box(3, 12, 0.3, x + 1.5, TOP + 6, z0 + len * i / 8, C.oakD, 'satin');
     P.box(3.4, 0.4, len + 0.4, x + 1.7, 21.2, zc, C.oak, 'satin');
+    P.box(0.1, 12, len, x + 0.06, 15, zc, O.back || 0x9db39c);
     [13.2, 17, 20.95].forEach(y => strip(x + 1.1, y - 0.08, zc, len - 0.6, Math.PI / 2, 3.6));
     solids.push([x, x + 6.6, z0, z1]); ao(x + 3, zc, 6, len);
     sign(O.store || 'Chemical store', x + 0.2, 26.5, zc, Math.PI / 2, 26, { h: 3.6 });
@@ -134,6 +135,7 @@
     P.box(len, 0.3, 4, xc, 14.45, z - 2, C.oak, 'satin').box(len, 0.7, 0.12, xc, 14.4, z - 4.02, C.oakD, 'satin');
     for (let i = 0; i <= 8; i++) P.box(0.3, 10.6, 4, x0 + len * i / 8, TOP + 5.3, z - 2, C.oakD, 'satin');
     P.box(len + 0.4, 0.4, 4.3, xc, 19.7, z - 2.1, C.oak, 'satin');
+    P.box(len, 10.6, 0.1, xc, 14.3, z - 0.06, O.back || 0x9db39c);
     strip(xc, 14.22, z - 1.1, len - 0.6, Math.PI, 5); strip(xc, 19.42, z - 1.1, len - 0.6, Math.PI, 4.6);
     solids.push([x0, x1, z - 6.6, z]); ao(xc, z - 3, len, 6);
     sign('Apparatus', xc, 25, z - 0.2, Math.PI, 26, { h: 3.6 });

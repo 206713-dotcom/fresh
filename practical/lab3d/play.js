@@ -101,7 +101,7 @@
   W.ticks.push((dt, now) => {
     flames.forEach(f => {
       const t = now / 1000; f.o.material.uniforms.t.value = t; f.i.material.uniforms.t.value = t + 3;
-      const u = f.o.material.uniforms, k = f.tint; u.a.value.copy(f.base[0]).lerp(f.col, k * 0.92); u.b.value.copy(f.base[1]).lerp(f.col, k); u.op.value = f.base[2] + (0.96 - f.base[2]) * k; f.s.material.color.copy(f.base[3]).lerp(f.col, k); f.s.material.opacity = f.base[4] + 0.45 * k;
+      const u = f.o.material.uniforms, k = Math.min(1, f.tint * 1.2); u.a.value.copy(f.base[0]).lerp(f.col, k); u.b.value.copy(f.base[1]).lerp(f.col, k); u.op.value = f.base[2] + (0.96 - f.base[2]) * k; f.s.material.color.copy(f.base[3]).lerp(f.col, k); f.s.material.opacity = f.base[4] + 0.45 * k;
       f.o.scale.y = (f.mode === 'yellow' ? 1.25 : 1) + 0.35 * k;
     });
     // the biggest flame lights up what is around it

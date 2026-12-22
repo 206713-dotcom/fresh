@@ -18,7 +18,7 @@
   let renderer = null;
   try { renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: TEST }); } catch (e) { renderer = null; }
   if (!renderer || !renderer.getContext()) { stage.classList.add('no-gl'); W.noGL = true; return; }
-  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.CustomToneMapping; renderer.toneMappingExposure = 0.6;
+  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.CustomToneMapping; renderer.toneMappingExposure = 0.56;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   W.renderer = renderer;
 
@@ -58,7 +58,7 @@
     const p = new T.PMREMGenerator(renderer); scene.environment = p.fromScene(s, 0.03).texture; p.dispose();
   })();
   scene.add(new T.HemisphereLight(0xffffff, 0xb9b6a8, 0.32));
-  const sun = new T.DirectionalLight(0xffe9c8, 1.15);
+  const sun = new T.DirectionalLight(0xffe6c0, 1.05);
   sun.position.set(100, 78, 26); scene.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -72, right: 72, top: 62, bottom: -62, near: 10, far: 260 }); sun.shadow.bias = -0.0012; sun.shadow.normalBias = 0.12; sun.shadow.radius = 2.5;
@@ -120,7 +120,7 @@
   const room = W.room = new T.Group(); scene.add(room);
   const solids = W.solids = [];        // [x0, x1, z0, z1]: things you cannot walk through
   const surfaces = W.surfaces = [];    // { x0, x1, z0, z1, y, name, bench? }: places you can put things down
-  const C = W.C = { green: 0x203e32, moss: 0x486e57, white: 0xf4f4f0, kick: 0x2d3336, oak: 0xc79a63, oakD: 0xa67c49, steel: 0xb9c0c4, dark: 0x33393d };
+  const C = W.C = { green: 0x203e32, moss: 0x486e57, white: 0xf4f4f0, kick: 0x2d3336, oak: 0xcdb08a, oakD: 0xa98a63, steel: 0xb9c0c4, dark: 0x33393d };
   const plane = (w, h, mat, x, y, z, ry, rx) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), mat); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, 0); room.add(m); return m; };
   const basic = W.basic = o => new T.MeshBasicMaterial(Object.assign({ toneMapped: false }, o));
   const P = W.P = W.Parts();
@@ -184,7 +184,7 @@
   /* ---------------- light you can see ---------------- */
   const additive = o => basic(Object.assign({ transparent: true, depthWrite: false, blending: T.AdditiveBlending }, o));
   const fadeT = tex(4, 64, (g, a, b) => { const r = g.createLinearGradient(0, 0, 0, b); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.35, 'rgba(255,255,255,.4)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, a, b); });
-  const stripM = basic({ color: 0xfff3d2 }), glowM = additive({ map: fadeT, color: 0xffdf9e, opacity: 0.55, side: T.DoubleSide }), poolT = tex(64, 64, g => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,.8)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
+  const stripM = basic({ color: 0xfff3d2 }), glowM = additive({ map: fadeT, color: 0xffd48a, opacity: 0.3, side: T.DoubleSide }), poolT = tex(64, 64, g => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,.8)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
   // a light strip under a shelf, with its glow on the wall behind. (x, y, z) = middle of the strip, ry = the way it faces
   function strip(x, y, z, len, ry, h) {
     const s = new T.Mesh(new T.BoxGeometry(len, 0.1, 0.22), stripM); s.position.set(x, y, z); s.rotation.y = ry; room.add(s);
@@ -197,7 +197,7 @@
   }
   // sunlight falling through a window in the wall x = X, from z - w/2 to z + w/2
   const beamT = tex(128, 128, (g, a, b) => { const im = g.createImageData(a, b); for (let y = 0; y < b; y++) for (let x = 0; x < a; x++) { const u = x / a, v = y / b, e = Math.min(1, Math.min(v, 1 - v) * 5); im.data.set([255, 255, 255, 255 * (1 - u) * (1 - u) * e * (0.75 + 0.25 * Math.sin(v * 21) * Math.sin(v * 9))], (y * a + x) * 4); } g.putImageData(im, 0, 0); });
-  const beamM = additive({ map: beamT, color: 0xffe2ad, opacity: 0.17, side: T.DoubleSide }); 
+  const beamM = additive({ map: beamT, color: 0xffe2ad, opacity: 0.085, side: T.DoubleSide }); 
   function beam(X, z, w, y0, y1) {
     if (coarse) return; const d = sun.position.clone().normalize().multiplyScalar(-1), k = 44;
     [0.12, 0.5, 0.88].forEach(f => { const g = new T.BufferGeometry(), zz = z - w / 2 + w * f, p = []; [[y0, 0], [y0, k], [y1, k], [y1, 0]].forEach(([y, s]) => p.push(X + d.x * s, y + d.y * s, zz + d.z * s)); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]); const m = new T.Mesh(g, beamM); m.renderOrder = 12; room.add(m); });
@@ -347,7 +347,7 @@
   function frame(now) {
     raf = 0; const raw = last ? now - last : 16, dt = Math.min(0.05, raw / 1000); last = now;
     // if the machine is struggling, draw fewer pixels
-    if (!TEST && raw < 200) { slow += (raw - slow) * 0.06; if (slow > 27 && ratio > 0.75) { setRatio(Math.max(0.75, ratio * 0.85)); resize(); slow = 16; } }
+    if (!TEST && raw < 200) { slow += (raw - slow) * 0.06; if (slow > 27 && W.mirror && W.mirror.visible) { W.mirror.visible = false; slow = 16; } else if (slow > 27 && ratio > 0.75) { setRatio(Math.max(0.75, ratio * 0.85)); resize(); slow = 16; } }
     let on = walk(dt); if (place(dt)) on = true; if (dimming(dt)) on = true;
     for (const t of ticks) if (t(dt, now)) on = true;
     renderer.render(scene, camera);
