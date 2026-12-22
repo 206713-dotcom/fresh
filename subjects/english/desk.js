@@ -115,7 +115,7 @@ function task(t) {
   const all = TASKS, at = all.indexOf(t), next = all[at + 1], prev = all[at - 1];
   const keys = srcKeys(t), numbered = keys.length === 1, same = sameText(t);
   root.dataset.part = p.id;
-  root.innerHTML = `<header class="ls-band"><div class="ls-in"><div class="ls-txt xt-lhead"><p class="ls-k">${esc(PAPER[p.paper])} · ${esc(p.q)} ${esc(p.name)}${t.warmup ? '' : ` · task ${k + 1} of ${list.filter((x) => !x.warmup).length}`}</p><h1 tabindex="-1">${esc(title(t))}</h1>
+  root.innerHTML = `<header class="ls-band"><div class="ls-in"><div class="ls-txt xt-lhead"><p class="ls-k">${esc(PAPER[p.paper])} · ${esc(p.q)} ${esc(p.name)}${t.warmup ? '' : ` · task ${k + 1} of ${list.filter((x) => !x.warmup).length}`}</p><h1 tabindex="-1">${esc(title(t)).replaceAll(' · ', '&nbsp;· ')}</h1>
         <p class="xt-chips"><span>${maxOf(t)} marks</span><span>${minutes(t)} minutes</span>${t.target ? `<span>${t.target[0] ? `About ${t.target[0]}–${t.target[1]}` : `No more than ${t.target[1]}`} words</span>` : ''}${s.kind === 'marked' ? `<span class="is-ok">${esc(s.text)}</span>` : ''}</p></div><div class="ls-art">${A.alone(S.ART[p.id])}</div></div></header>
   <div class="xt-lesson dk-lesson ls-in">
     <aside class="xt-rail dk-rail" aria-label="Question parts"><h4><a href="#">Practice Desk</a></h4>
