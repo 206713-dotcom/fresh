@@ -85,13 +85,15 @@ sub, sup { font-size: .68em; line-height: 0; }
 .slot kbd { position: absolute; left: 3px; top: 3px; padding: .1rem .24rem; background: rgba(0, 0, 0, .3); color: #dfe9d6; font-size: .6rem; }
 
 /* what you see, messages */
-.seen { position: absolute; left: 50%; bottom: 142px; translate: -50% 0; width: min(520px, calc(100% - 1.4rem)); padding: .75rem 1.1rem .8rem; border-radius: 1rem; background: rgba(252, 253, 249, .97); box-shadow: var(--sh); border-bottom: 5px solid #8fb83a; pointer-events: none; animation: up .3s; }
-@keyframes up { from { transform: translateY(14px); opacity: 0; } }
+/* the result sits at the top so it never hides the glassware it describes */
+.seen { position: absolute; left: 50%; top: 4.4rem; translate: -50% 0; width: min(520px, calc(100% - 1.4rem)); padding: .75rem 1.1rem .8rem; border-radius: 1rem; background: rgba(252, 253, 249, .97); box-shadow: var(--sh); border-bottom: 5px solid #8fb83a; pointer-events: none; animation: up .3s; }
+@keyframes up { from { transform: translateY(-12px); opacity: 0; } }
 .seen small, .notes small { display: block; color: var(--muted); font-size: .82rem; }
 .seen strong { display: block; font-size: 1.12rem; line-height: 1.3; color: var(--brand); text-wrap: balance; }
 .seen ul, .notes ul { list-style: none; margin: .35rem 0 0; padding: 0; font-size: .88rem; }
 .seen li b, .notes li li b { display: block; } .seen li span, .notes li li span { color: var(--muted); }
-.toast { position: absolute; left: 50%; top: 4.6rem; translate: -50% 0; max-width: min(460px, calc(100% - 1.4rem)); padding: .6rem 1rem; border-radius: .8rem; background: #7a3a12; color: #fff; font-weight: 600; box-shadow: var(--sh); text-align: center; pointer-events: none; }
+.toast { position: absolute; left: 50%; bottom: 146px; translate: -50% 0; max-width: min(460px, calc(100% - 1.4rem)); padding: .6rem 1rem; border-radius: .8rem; background: #7a3a12; color: #fff; font-weight: 600; box-shadow: var(--sh); text-align: center; pointer-events: none; }
+.stage:has(.burette:not([hidden])) .toast { bottom: 400px; }
 .toast.ok { background: var(--brand); } .toast.warn { background: #a33a24; }
 .hint { position: absolute; left: 50%; top: 58%; translate: -50% 0; margin: 0; padding: .55rem 1rem; border-radius: 999px; background: #c9e265; color: #16301f; font-weight: 800; box-shadow: var(--sh); pointer-events: none; }
 
@@ -140,14 +142,16 @@ dialog::backdrop { background: rgba(16, 32, 25, .5); }
 .k-touch { display: none; }
 @media (pointer: coarse) { .stick { display: block; } .mouse, .k-desk, .slot kbd, .choice kbd { display: none; } .k-touch { display: initial; } }
 
+@media (min-width: 761px) and (max-width: 1210px) { .seen { left: calc(50% + 165px); width: min(520px, calc(100% - 370px)); } }
 @media (max-width: 760px) {
   .top { top: .5rem; right: .5rem; left: .5rem; } .top button { flex: 1; justify-content: center; padding: 0 .4rem; min-height: 44px; font-size: .88rem; }
   .guide { left: .5rem; right: .5rem; top: 3.7rem; width: auto; max-height: 40%; padding: .5rem .8rem .7rem; } .guide h2 { font-size: 1.03rem; } .guide .bar { margin: .1rem 0 .4rem; }
   .need li:not(.now) { display: inline-flex; padding: .1rem .35rem; font-size: .8rem; } .need li:not(.now) i { width: 14px; height: 14px; }
   .dock { bottom: .4rem; width: calc(100% - .6rem); } .tray { width: 100%; gap: .18rem; padding: .25rem; } .slot { flex: 1; min-width: 0; width: auto; height: 60px; } .slot img { width: 38px; height: 38px; } .slot small { font-size: .58rem; }
-  .seen { bottom: 118px; padding: .55rem .85rem; } .seen strong { font-size: 1rem; } .seen ul { font-size: .8rem; } .burette { bottom: 112px; } .stick { bottom: 118px; width: 104px; height: 104px; } .toast { top: auto; bottom: 236px; } .notes { top: .5rem; right: .5rem; bottom: .5rem; }
+  .held { max-width: 100%; } .held p { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .held button { white-space: nowrap; } .held small { display: none; }
+  .seen { top: auto; bottom: 126px; left: 128px; right: .5rem; width: auto; translate: none; padding: .5rem .8rem; } .seen strong { font-size: 1rem; } .seen ul { font-size: .8rem; } .burette { bottom: 112px; } .stick { left: .7rem; bottom: 126px; width: 104px; height: 104px; } .toast, .stage:has(.burette:not([hidden])) .toast { bottom: 236px; } .notes { top: .5rem; right: .5rem; bottom: .5rem; }
 }
-@media (max-height: 520px) and (min-width: 600px) { .guide { width: 270px; max-height: calc(100% - 1.2rem); top: .5rem; } .slot { height: 54px; width: 54px; } .slot img { width: 34px; height: 34px; } .seen { bottom: 104px; left: auto; right: .6rem; translate: none; width: 300px; } .stick { bottom: 1rem; left: 18rem; width: 96px; height: 96px; } .start > div { padding: 1rem 1.2rem; } }
+@media (max-height: 520px) and (min-width: 600px) { .guide { width: 270px; max-height: calc(100% - 1.2rem); top: .5rem; } .slot { height: 54px; width: 54px; } .slot img { width: 34px; height: 34px; } .seen { top: 3.6rem; left: auto; right: .6rem; translate: none; width: 300px; } .stick { bottom: 1rem; left: 18rem; width: 96px; height: 96px; } .start > div { padding: 1rem 1.2rem; } }
 @media (prefers-reduced-motion: reduce) { .seen { animation: none; } .guide .bar i { transition: none; } }
 
 /* going through a door */

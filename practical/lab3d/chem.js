@@ -557,7 +557,7 @@
     const gasNew = Object.keys(b.gas).filter(g => g !== 'H2O' && (b.gas[g] || 0) > (a.gas[g] || 0) + 1e-5 && recs.some(r => r.eq.includes(g)));
     const rate = recs.some(r => r.rate === 'vigorous') ? 'vigorous effervescence (fizzing)' : recs.some(r => r.rate === 'fast') ? 'effervescence (fizzing)' : 'slow effervescence (a few bubbles)';
     // a dry solid cannot dissolve or fizz: the lab adds its own words for what heating does to it
-    const dry = b.vol <= 0.01, partly = recs.some(r => r.key === 'dis'), more = Object.keys(b.s).some(k => SO[k].ppt && b.s[k] > (a.s[k] || 0) * 1.05 + 1e-4);
+    const dry = b.vol <= 0.01, partly = recs.some(r => r.key === 'dis'), madeP = recs.filter(r => r.eq && / precipitate/.test(r.why || '')), more = Object.keys(b.s).some(k => SO[k].ppt && b.s[k] > (a.s[k] || 0) * (madeP.length ? 1 : 1.05) + (madeP.length ? 1e-3 : 1e-4));
     if (gasNew.length && !dry) see.push(rate);
     if (formed.length) see.push(joinAnd(uniq(formed.map(k => (SO[k].w || 'white') + ' precipitate'))));
     const isDry = o.solid || a.vol <= 0.01, theSolid = ks => (isDry ? `the ${joinAnd(uniq(ks.map(k => SO[k].w || 'white')))} solid` : 'the precipitate');
@@ -578,13 +578,19 @@
     else if (a.vol > 0.01 && b.vol > 0.01 && a.w && b.w && a.w !== b.w && (!cloudy || !Object.keys(b.s).some(k => SO[k].ppt)) && !(gone.length && !formed.length) && !solGone.length) see.push(`the solution turns from ${a.w} to ${b.w}`);
     else if (o.addedW && o.addedW !== 'colourless' && b.w === 'colourless' && recs.some(r => r.eq && r.key !== 'quiet') && !formed.length) see.push(`the ${o.addedW} colour disappears as it is added: ${o.addedW} to colourless`);
     else if (o.addedW === 'purple' && b.w !== 'purple' && recs.some(r => r.key === 'mno4')) see.push('the purple colour disappears as it is added');
-    else if (o.stays && cloudy && !formed.length && !gone.length && !less.length && (partly || more || b.free > 0.02)) see.push(partly ? `some of the precipitate dissolves${b.w && b.w !== 'colourless' ? `, giving ${solW}` : ''}` : more ? 'more of the precipitate forms' : 'the precipitate does not dissolve: it is insoluble in excess');
+    else if (o.stays && cloudy && !formed.length && !gone.length && !less.length && (partly || more || b.free > 0.02 && !madeP.length)) see.push(partly ? `some of the precipitate dissolves${b.w && b.w !== 'colourless' ? `, giving ${solW}` : ''}` : more ? 'more of the precipitate forms' : 'the precipitate does not dissolve: it is insoluble in excess');
     else if (a.vol <= 0.01 && b.vol > 0.01 && b.w && b.w !== 'colourless' && !solGone.length && !formed.length && !Object.keys(b.dyes).length && o.mixed) see.push(`${solW} forms`);
     const dT = b.T - a.T;
     if (o.temp !== false && !dry && Math.abs(dT) >= 3) see.push(dT > 0 ? (dT > 15 ? 'the mixture gets hot' : 'the mixture gets warm') : 'the mixture gets colder');
+    // words and equations must agree: say so when a precipitate only grows, or forms and dissolves again straight away
+    if (!see.length && !dry && madeP.length) {
+      const back = Object.keys(SO).find(k => SO[k].ppt && !(b.s[k] >= 1e-4) && madeP.some(r => (r.eq.split('→')[1] || '').split(' + ').some(p => p.trim() === k)) && recs.some(r => (r.eq || '').split('→')[0].split(' + ').some(p => p.trim().replace(/^\d+/, '') === k)));
+      if (more) see.push('more of the precipitate forms'); else if (back) see.push(`a ${SO[back].w || 'white'} precipitate forms where it lands, then dissolves at once`);
+    }
+    const none = !see.length;
     if (!see.length) see.push('no visible change');
     const seen = new Set();
-    for (const r of recs) { if (!r.eq || r.key === 'quiet' || r.key === 'sol:CaSO4·2H2O' || seen.has(r.eq)) continue; seen.add(r.eq); why.push({ eq: r.eq, w: r.why }); }
+    for (const r of recs) { if (!r.eq || none && madeP.includes(r) || r.key === 'quiet' || r.key === 'sol:CaSO4·2H2O' || seen.has(r.eq)) continue; seen.add(r.eq); why.push({ eq: r.eq, w: r.why }); }
     return { see: see.join('; '), why: why.slice(0, 4), gases: gasNew, formed, gone };
   };
 

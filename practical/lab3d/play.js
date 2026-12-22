@@ -145,7 +145,7 @@
     const g = h.g, hh = h.h; toWorld(g); const ang = how === 'drops' ? 1.75 : 1.95, f = fwd(), r = rgt();
     const lip = to.clone().add(V(0, 0.42, 0)), q = new T.Quaternion().setFromAxisAngle(f, -ang * -1).multiply(new T.Quaternion().setFromAxisAngle(Y, me.yaw));
     const up = V(0, hh, 0).applyQuaternion(new T.Quaternion().setFromAxisAngle(f, ang)); const base = lip.clone().sub(up);
-    const upright = new T.Quaternion().setFromAxisAngle(Y, me.yaw); await fly(g, lip.clone().add(r.clone().multiplyScalar(1.6)).add(V(0, -hh * 0.3, 0)), upright, 330); await fly(g, base, q, 330);
+    const upright = new T.Quaternion().setFromAxisAngle(Y, me.yaw); await fly(g, lip.clone().add(r.clone().multiplyScalar(1.6)).add(V(0, -hh * 0.3, 0)), upright, 330); open(h); await fly(g, base, q, 330);
     streamM.color.copy(W.lin(col.col)); streamM.opacity = col.a; const c = lip.clone(); c.y -= 0.06; go(); snd('pour');
     if (how === 'stream') { stream.visible = true; const y0 = lip.y, y1 = Math.min(endY(), y0 - 0.3); await tween(850, (e, k) => { const a = y0 - Math.max(0, k - 0.8) * 5 * (y0 - y1), b = y0 - Math.min(1, k * 5) * (y0 - y1); stream.scale.y = Math.max(0.02, a - b); stream.position.set(c.x, (a + b) / 2, c.z); }, k => k); stream.visible = false; }
     else {
@@ -167,11 +167,14 @@
     await tween(420, k => strip.position.lerpVectors(a, p, k)); await wait(250); if (end != null) { const c0 = strip.material.color.clone(), c1 = W.lin(end); await tween(800, k => strip.material.color.copy(c0).lerp(c1, k)); } await wait(900); strip.visible = false;
   }
 
+  // the lid comes off a bottle or jar while you pour from it or dip into it, and goes back on afterwards
+  const lids = []; const open = it => { const c = it && it.g.userData.cap; if (c && c.visible) { c.visible = false; lids.push(c); } };
+  let target = null;
   // every action: one at a time, and what you hold comes back to your hand afterwards
   async function act(fn) {
-    if (busy) return; busy = true; W.stop(); const h = held(); closeMenu();
+    if (busy) return; busy = true; W.stop(); const h = held(); closeMenu(); if (h && target && target !== h) open(target);
     try { await fn(); } catch (e) { console.error(e); }
-    busy = false; if (h && !(inFlame && inFlame.it === h)) h.out = false; stream.visible = false; showHand(); L.changed(); if (tidyNext) tidy();
+    busy = false; if (h && !(inFlame && inFlame.it === h)) h.out = false; stream.visible = false; lids.splice(0).forEach(c => { c.visible = true; }); showHand(); L.changed(); if (tidyNext) tidy();
   }
 
   /* ---------------- putting things down ---------------- */
@@ -180,7 +183,8 @@
     const i = tray.indexOf(it); if (i >= 0) tray[i] = null;
     it.parent = parent || null; it.placed = true; (parent ? parent.g : scene).add(it.g); it.g.position.set(x, y, z); it.g.rotation.set(0, ry || 0, 0); it.g.scale.setScalar(1); it.g.visible = true;
     if (!parent) { if (!it.shadow) { it.shadow = new T.Mesh(shadowG, W.aoMat); it.shadow.rotation.x = -Math.PI / 2; it.shadow.renderOrder = 1; } const s = swapped(it); it.shadow.scale.set((s ? it.dz : it.r) * 2.9, (it.d.lie ? 0.2 : s ? it.r : it.dz) * 2.9, 1); it.shadow.position.set(x, y + 0.015, z); scene.add(it.shadow); }
-    it.g.traverse(o => { if (o.isMesh && !o.material.transparent) o.castShadow = true; }); W.renderer.shadowMap.needsUpdate = true;
+    if (it.d.kind !== 'sol') it.g.traverse(o => { if (o.isMesh && !o.material.transparent) o.castShadow = true; });      // light goes through a bottle: it has only its soft shadow
+    W.renderer.shadowMap.needsUpdate = true;
     hoses(); L.changed();
   }
   function lift(it) {
@@ -469,6 +473,7 @@
     let i = tray[sel] ? tray.indexOf(null) : sel; if (i < 0) return false; tray[i] = it; sel = i; snd('take'); showHand(); L.changed(); return true;
   }
   function pick(it) {
+    if (tray.includes(it) || !items.includes(it)) return;      // already in your hands, or gone
     // a delivery tube fitted to it comes back to the tray too
     const all = [it].concat(kids(it)), tubes = items.filter(o => o.kind === 'delivery' && o !== it && o.link && !tray.includes(o) && (all.includes(o.link.from) || all.includes(o.link.to))).length;
     if (tray.filter(t => !t).length < 1 + tubes) return toast(tubes ? 'There is no room in your tray for it and its delivery tube. Put something down first.' : 'Your tray is full. Put something down first.');
@@ -566,7 +571,7 @@
     if (a.type === 'door') return W.leave(a.door.to);
     if (a.type === 'sink') { if (h && h.ves) return wash(h, a.sink); if (h && h.kind === 'funnel') { clean(h); return say('The funnel is clean, with new filter paper.'); } return toast('Hold a beaker, flask or tube to empty and rinse it here.'); }
     if (a.type === 'surf') { if (!h) return; return place(h, a.p, a.s); }
-    const t = a.it; if (!items.includes(t)) return;
+    const t = target = a.it; if (!items.includes(t)) return;
     if (linking) { const o = linking; if (t.ves && t !== o.link.from) { link(o, o.link.from, t); linking = null; say(`Gas from ${o.link.from.n} will now bubble into ${t.n}.`); snd('clink'); L.changed(); } else if (t === o.link.from) { unlink(o); const i = tray.indexOf(null); if (i >= 0) { tray[i] = o; o.placed = false; } else drop(o); linking = null; showHand(); say('The delivery tube is off again.'); } else toast(`Choose the vessel the gas should go into, or ${o.link.from.n} again to take the tube off.`); return; }
     let o = h ? options(h, t) : []; if (o.length) { if (!o.some(x => x.t.startsWith('Take')) && o.length > 1) o = o.concat(bare(t).slice(0, 1).filter(x => /^Take/.test(x.t))); } else o = bare(t);
     if (o.length === 1 && !(o[0].fn === closeMenu)) return o[0].fn(); if (o.length === 1) return toast(o[0].t + '.'); menu(h && options(h, t).length ? `${h.n} → ${t.n}` : t.n, o);

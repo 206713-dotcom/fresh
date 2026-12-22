@@ -156,7 +156,7 @@
   const capM = c => new T.MeshStandardMaterial({ color: W.lin(c), roughness: 0.45 });
   K.bottle = function (c) {
     const g = new T.Group(), b = BG[c.kind];
-    const f = new T.Mesh(b.fill, c.kind === 'sol' ? fillSol(c.col) : fillJar(c.col)); f.renderOrder = 3; g.add(f, new T.Mesh(b.cap, capM(capCol(c))), new T.Mesh(labelGeo(c), labelM));
+    const f = new T.Mesh(b.fill, c.kind === 'sol' ? fillSol(c.col) : fillJar(c.col)); f.renderOrder = 3; const cap = g.userData.cap = new T.Mesh(b.cap, capM(capCol(c))); g.add(f, cap, new T.Mesh(labelGeo(c), labelM));
     const s = new T.Mesh(b.glass, c.amber ? amberM : W.MATS.glass); s.renderOrder = 6; g.add(s);
     return g;
   };
