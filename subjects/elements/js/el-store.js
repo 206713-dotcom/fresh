@@ -161,7 +161,7 @@
     /* spread the lessons over the study days before the exam, keeping the last stretch for revision */
     make({ exam, wd, ids, from }) {
       const start = from || EL.day(), days = [];
-      for (let d = start; d < exam; d = EL.dayAdd(d, 1)) if (wd.includes(EL.dayDate(d).getDay())) days.push(d);
+      for (let d = start; d < exam; d = EL.dayAdd(d, 1)) if (wd.includes(EL.dayDate(d).getDay()) && d.slice(5) !== '12-25') days.push(d);   /* never Christmas Day, as in the Planner */
       if (!days.length) return null;
       const nRev = ids.length ? Math.min(14, Math.max(days.length >= 6 ? 2 : 0, Math.round(days.length * 0.2))) : days.length;
       const learn = days.slice(0, days.length - nRev), rev = days.slice(days.length - nRev), plan = { exam, start, wd, ids, days: {}, done: {}, made: EL.day() };

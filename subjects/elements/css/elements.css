@@ -213,6 +213,9 @@ body.gated.nostage .gate { background: radial-gradient(120% 80% at 70% 40%, #0b2
 .cp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
 .cp-prog { display: grid; gap: 8px; color: var(--gray); font-size: 14px; }
 .cp-bar { width: 220px; }
+.cp-why { flex-basis: 100%; margin: -4px 0 0; max-width: 40em; color: var(--gray); font: 400 16px/1.45 var(--sf); }
+.cp-why b { color: var(--txt); font-weight: 600; }
+.cp-why a { color: var(--blue); }
 
 .cb { background: var(--light); color: var(--ink); }
 .cb-in { width: var(--w); margin: 0 auto; display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; padding: 52px 0 96px; }
