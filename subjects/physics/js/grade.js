@@ -240,6 +240,7 @@
       if (twin) { twin.lab = new Set([...twin.lab, ...e.lab]); return; }
       E.push(e);
     });
+    if (!E.length && !keyIdeas(p).length) readParts(p.a || '', [], null).forEach((e) => E.push(e));   // the answer is a number the question also gives (4.0 C in 2.0 s is 2.0 A)
     if (!E.length) return null;
     const asked = askedFor(p.q, E.length); if (asked) E.forEach((e, i) => (e.qname = asked[i]));
     /* parts of the same kind (two lengths) are told apart by their words; if every one has words of its own, the order
@@ -682,7 +683,7 @@ ${String(ans).slice(0, 2500)}
     if (num && num.ok && !mixed(p)) return { verdict: num.bare.length ? 'partial' : 'correct', found: [], missing: [], via: 'numbers', note: unitNote(num) || 'Your number matches the model answer.' };
     const dg = num && !num.ok ? diagnose(p, ans) : '', withDg = (r) => { if (dg && r.verdict !== 'correct') { r.diag = dg; r.note = dg + (r.note && !/^Checked by key words/.test(r.note) ? ' ' + r.note : ''); } return r; };
     /* a number question is marked by its numbers, part by part, when no AI is reachable */
-    const byNumbers = (why) => ({ verdict: L.verdict, found: [], missing: [], via: 'numbers', diag: dg, note: (dg || (num.got ? 'Your numbers do not match the model answer yet: check each value and its unit.' : 'There is no number in your answer to check.')) + (why ? ' ' + why : '') });
+    const byNumbers = (why) => ({ verdict: L.verdict, found: [], missing: [], via: 'numbers', diag: dg, note: (dg || (num.got ? 'Your numbers do not match the model answer yet: check each value and its unit.' : nums(ans).length ? 'The numbers in your answer are ones the question gives: work out the value it asks for, with its unit.' : 'There is no number in your answer to check.')) + (why ? ' ' + why : '') });
     /* values attached to the wrong parts, or guesses, cannot be marked right by anyone */
     const cap = (r) => { if (num && !num.ok && (num.labelSwap || num.order || num.extra.length) && r.verdict === 'correct') r.verdict = 'partial'; if (num && num.labelSwap && !num.hits) r.verdict = 'incorrect'; return r; };
     const kwNote = (why) => (L.said.length ? L.said.join(' ') + ' ' : '') + (why || 'Checked by key words.');
