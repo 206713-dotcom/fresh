@@ -237,7 +237,7 @@
      (hole: [x, y, rx, ry], fractions of the canvas). */
   A.paint = function (cv, o, from, to) {
     const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return false;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(w * dpr), H = Math.round(h * dpr), ctx = cv.getContext('2d');
+    const dpr = Math.min((window.devicePixelRatio || 1) * (cv.currentCSSZoom || 1), 2), W = Math.round(w * dpr), H = Math.round(h * dpr), ctx = cv.getContext('2d');
     if (from == null || cv.width !== W || cv.height !== H) { if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } from = 0; }
     if (!from && !o.keep) ctx.clearRect(0, 0, W, H);
     to = to == null ? 1 : to;
