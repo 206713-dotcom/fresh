@@ -132,6 +132,14 @@ h1 small{display:block;font:500 15.5px/1.4 var(--fb);color:var(--dim);margin-top
 .big{font:700 60px/1 var(--fd);color:#f08a00}
 .row{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim)} .row b{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.tile,.face,.fly{transition:none}.tile.pop .face,.tile.bad .face,.tile.glow .face,.ord.done{animation:none}}
+/* readable labels, and a game that fills a big screen */
+.stat span,.ph,.book h4,.bk small,th,.btn small{font-size:13px;letter-spacing:0;text-transform:none}
+.chip:has(sub){display:inline-block;line-height:30px;white-space:nowrap} .chip sub{line-height:0}
+@media(min-width:940px){.boardwrap{max-width:min(620px,max(320px,calc(100vh / var(--z,1) - 372px)))}} @media(min-width:1700px){.wrap{--z:1.28}} @media(min-width:2200px){.wrap{--z:1.6}}
+@media(min-width:1500px){.wrap{max-width:1360px}}
+@media(min-width:1700px){.wrap{zoom:1.28} .over>*{zoom:1.28}}
+@media(min-width:2200px){.wrap{zoom:1.6} .over>*{zoom:1.6}}
+@media(min-width:3000px){.wrap,.over>*{zoom:2}}
 </style></head><body>
 <div class="wrap">
   <nav class="topnav" aria-label="Back"><a href="./">← All games</a><a href="../index.html#chemistry">Quilio Chemistry</a></nav>

@@ -194,7 +194,7 @@
       txt(g, 'Group 14 ●  15 ●  16 ●  17 ●', w - 10, 12, { a: 'right', f: F(10.5), c: INK3 });
       const I = IMF[pick], b = Object.values(HYD).flat().find(x => x[0] === pick)[1];
       read.innerHTML = `<span>${pick} · b.p. ${b} °C</span><span class="big" style="font-size:18px">${I[1] ? 'hydrogen bonding' : I[0] ? 'permanent dipoles' : 'id-id forces only'}</span><span>${I[2]}</span><span><b>Strength:</b> hydrogen bond > pd-pd > id-id (for molecules of similar size).</span>`; }
-    c.addEventListener('click', e => { const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = 30; pts.forEach(p => { const d = Math.hypot(p[1] - x, p[2] - y); if (d < bd) { bd = d; best = p[0]; } }); if (best) { pick = best; draw(); } });
+    c.addEventListener('click', e => { const r = c.getBoundingClientRect(), k = c.offsetWidth / r.width, x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k; let best = null, bd = 30; pts.forEach(p => { const d = Math.hypot(p[1] - x, p[2] - y); if (d < bd) { bd = d; best = p[0]; } }); if (best) { pick = best; draw(); } });
     draw();
   }, ['Intermolecular forces', 'Atoms and bonding'], ['ca-3-6']);
 
