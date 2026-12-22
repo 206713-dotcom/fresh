@@ -114,7 +114,7 @@ body[data-page="films"] { background: var(--night); }
 @container sheet (min-width: 700px) { .notes, .notes ol { font-size: 19px; } }
 /* room for two columns: each concept runs in two under its heading, and big figures cross both */
 @container sheet (min-width: 860px) {
-  .notes, .notes ol { font-size: 17.5px; } .notes { gap: 46px; } .sec { display: block; columns: 2; column-gap: 46px; } .sec > * { margin-bottom: 22px; } .sec > h2, .sec > figure:not(.dia), .sec > [data-fig], .sec > .fig, .sec > .tb-wrap:has(th:nth-child(3)) { column-span: all; } .sec > h2 { margin-bottom: 24px; }
+  .notes, .notes ol { font-size: 17.5px; } .notes { gap: 46px; } .sec { display: block; columns: 2; column-gap: 46px; } .sec > * { margin-bottom: 22px; } .sec > h2, .sec > figure:not(.dia), .sec > [data-fig], .sec > .fig, .sec > .tb-wrap:has(th:nth-child(3)) { column-span: all; } .sec > :not(h2):is(figure:not(.dia), [data-fig], .fig, .tb-wrap:has(th:nth-child(3))) { margin-top: 24px; margin-bottom: 30px; } .sec > h2 { margin-bottom: 24px; }
   .sec > :is(.call, .study, .dia, .tb-wrap, .quote, table) { break-inside: avoid; } .sec > h3 { break-after: avoid; }
   .notes h2 { font-size: 34px; } .first-look { font-size: 22px; padding: 26px 32px; } .first-look p { max-width: none; }
   .watch { grid-template-columns: repeat(2, minmax(0, 1fr)); } .watch li:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -243,3 +243,4 @@ a.rec-card:nth-child(-n + 4) { background: var(--hue); color: #fff; } a.rec-card
 }
 @media (max-width: 380px) { .tabs a { padding-inline: 5px; } }
 @media print { .band-art, .rail, .bar { display: none; } .band { background: none; color: #000; display: block; } .band h1, .band p { color: #000 !important; } }
+.film-dot { color: #a14e14; } .band .film-dot { color: #ffd3b0; }
