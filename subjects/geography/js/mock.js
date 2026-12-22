@@ -100,12 +100,11 @@
   function hub() {
     document.title = 'Mock papers · Geography | Fresh';
     const res = A.store.get('geo.mocks', []);
-    A.view.innerHTML = `<div class="page">${A.crumbs([['#geography', 'Geography'], ['', 'Mock papers']])}
-      <header class="page-head"><p class="kicker">Exam practice</p><h1>Mock papers</h1><p>One full paper for each written exam, in the 2027–2029 format, with the real time and marks. Sit it in one go or pause and come back. Short answers are marked for you; you mark the longer ones with the mark scheme.</p></header>
+    A.view.innerHTML = A.pageOf('mocks', A.hero('mocks', `<div class="page-head"><h1>Mock papers</h1><p>One full paper for each written exam, in the 2027–2029 format, with the real time and marks. Sit it in one go or pause and come back. Short answers are marked for you; you mark the longer ones with the mark scheme.</p></div>`, { crumbs: A.crumbs([['#geography', 'Geography'], ['', 'Mock papers']]) }), `
       <div class="gm-papers">${A.IDX.stages.filter(S => ['p1', 'p2', 'p4'].includes(S.id)).map(S => { const run = A.store.get(KEY(S.id), null), last = res.find(r => r.id === S.id), P = META[S.id];
-        return `<a class="panel gm-paper" href="#mock/${S.id}" style="${A.hue(S)}"><b>${S.label}</b><h2>${A.esc(S.name)}</h2><p>${P.how}</p><small>${A.esc(S.years)}</small><span class="gm-state">${run && run.t0 && !run.end ? 'In progress: carry on' : last ? `Last time ${last.got} / ${last.max}${last.wait ? ', not all marked yet' : ''}` : 'Not tried yet'}</span></a>`; }).join('')}</div>
+        return `<a class="gm-paper" href="#mock/${S.id}" style="${A.hue(S)}">${A.pic(S.id)}<b>${S.label}</b><h2>${A.esc(S.name)}</h2><p>${P.how}</p><small>${A.esc(S.years)}</small><span class="gm-state">${run && run.t0 && !run.end ? 'In progress: carry on' : last ? `Last time ${last.got} / ${last.max}${last.wait ? ', not all marked yet' : ''}` : 'Not tried yet'}</span></a>`; }).join('')}</div>
       ${schoolNote()}
-      <p class="gm-note">The questions are original and copy no past paper. Places marked fictional, and their data, are invented. Your mark is a guide, not a grade: Cambridge sets the grade boundaries for each exam.</p></div>`;
+      <p class="gm-note">The questions are original and copy no past paper. Places marked fictional, and their data, are invented. Your mark is a guide, not a grade: Cambridge sets the grade boundaries for each exam.</p>`, 'pg-mocks');
   }
   const META = {
     p1: { how: 'Question 1 on tectonic hazards, then two from rivers, coasts and climate change.' },
@@ -134,25 +133,26 @@
     const st = A.mount(A.view); if (st) CTX.stop.push(st);
     if (top) A.view.scrollIntoView({ block: 'start', behavior: 'auto' }), window.scrollTo(0, 0);
   }
-  const shell = inner => { const { S } = CTX; A.view.innerHTML = `<div class="page gm" style="${A.hue(S)}">${A.crumbs([['#geography', 'Geography'], ['#mocks', 'Mock papers'], ['', S.label]])}${inner}</div>`; };
-  const title = () => { const { P, S } = CTX; return `<header class="page-head"><p class="kicker">Mock paper · ${mins(P.mins)} · ${P.marks} marks</p><h1>${S.label}: ${A.esc(S.name)}</h1></header>`; };
+  const crumbs = () => A.crumbs([['#geography', 'Geography'], ['#mocks', 'Mock papers'], ['', CTX.S.label]]);
+  const shell = (inner, head) => { const { S } = CTX; A.view.innerHTML = A.pageOf(S.id, head || '', (head ? '' : crumbs()) + inner, 'gm'); };   // with no picture above it while the paper is being sat
+  const title = () => { const { P, S } = CTX; return A.hero(S.id, `<div class="page-head"><p class="kicker">Mock paper, ${mins(P.mins)}, ${P.marks} marks</p><h1>${S.label}: ${A.esc(S.name)}</h1></div>`, { cls: 'slim', crumbs: crumbs() }); };
   function chooser() {
     const { P, run } = CTX, B = P.qs.filter(Q => Q.sec === 'B'); if (!B.length) return '';
     return `<div class="gm-choose" role="group" aria-label="Section B: choose two questions">${B.map(Q => { const on = run.pick.includes(Q.n); return `<button type="button" data-gm="pick" data-n="${Q.n}" aria-pressed="${on}"><i aria-hidden="true">${on ? A.TICK : ''}</i><span><b>Question ${Q.n}</b>${A.esc(Q.t)}</span>${tag(Q)}</button>`; }).join('')}</div>`;
   }
   function start() {
     const { P, run } = CTX, B = P.qs.some(Q => Q.sec === 'B');
-    shell(`${title()}<section class="panel gm-card"><h2>Before you start</h2>
+    shell(`<section class="panel gm-card gm-intro"><h2>Before you start</h2>
       <ul>${B ? '<li><b>Section A:</b> Question 1. Everyone answers it (25 marks).</li><li><b>Section B:</b> two of Questions 2, 3 and 4 (25 marks each).</li>' : '<li>Answer both questions. Each is worth 30 marks.</li>'}
       <li>Have a pencil, a ruler, some paper and a calculator with you, as in the exam.</li><li>You have about a minute and a half for each mark. The number in brackets after each question is its marks.</li><li>Your answers are saved in this browser as you go.</li></ul>
       ${B ? `<h3>Choose two questions for Section B</h3><p class="gm-sub">You can change your mind at any time. Your answers are kept.</p>${chooser()}${schoolNote()}` : ''}
       <label class="gm-check"><input type="checkbox" data-gm-timer${run.timer ? ' checked' : ''}> Time me: ${mins(P.mins)}. The clock stops while you pause or leave the page.</label>
-      <div class="gm-go"><button type="button" class="btn" data-gm="begin">Start the paper</button><a class="btn ghost" href="#mocks">Back</a></div></section>`);
+      <div class="gm-go"><button type="button" class="btn" data-gm="begin">Start the paper</button><a class="btn ghost" href="#mocks">Back</a></div></section>`, title());
   }
   function paused() {
     const { P, run } = CTX, left = P.mins * 60 - run.used;
-    shell(`${title()}<section class="panel gm-card"><h2>Paused</h2><p>${run.timer ? (left > 0 ? `${clock(left)} left.` : `The time is up. You have used ${clock(run.used)}.`) : 'The timer is off.'} Your answers are saved in this browser, so you can close the page and carry on later.</p>
-      <div class="gm-go"><button type="button" class="btn" data-gm="resume">Carry on</button><a class="btn ghost" href="#mocks">Leave</a><button type="button" class="chip" data-gm="restart">Start again from the beginning</button></div></section>`);
+    shell(`<section class="panel gm-card"><h2>Paused</h2><p>${run.timer ? (left > 0 ? `${clock(left)} left.` : `The time is up. You have used ${clock(run.used)}.`) : 'The timer is off.'} Your answers are saved in this browser, so you can close the page and carry on later.</p>
+      <div class="gm-go"><button type="button" class="btn" data-gm="resume">Carry on</button><a class="btn ghost" href="#mocks">Leave</a><button type="button" class="chip" data-gm="restart">Start again from the beginning</button></div></section>`, title());
   }
   const rows = k => ({ 1: 2, 2: 3, 3: 4, 4: 6, 5: 9 }[k] || 13);
   const fmt = (v, dp) => typeof v !== 'number' || dp == null ? v : dp === 's' ? (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) : v.toFixed(dp);
@@ -207,7 +207,7 @@
   }
   function review() {
     const { P, run } = CTX, Q = P.qs.find(q => String(q.n) === String(run.q));
-    shell(`${title()}<div class="gm-bar">${nav()}</div>${Q && run.q !== 'res' ? reviewQ(Q) : result()}`);
+    shell(`<div class="gm-bar">${nav()}</div>${Q && run.q !== 'res' ? reviewQ(Q) : result()}`, title());
     if (Q) A.$$('[data-gm-case]').forEach(fillCase);
   }
   function result() {
