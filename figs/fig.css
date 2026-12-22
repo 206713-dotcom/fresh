@@ -72,6 +72,14 @@ svg .gdrag:focus-visible { stroke: var(--accent); stroke-width: 4; }
 .ffg-html .chip.ok { border-color: #2c8a57; background: #dbf0e4; }
 .ffg-html .chip.no { border-color: #c8443a; background: #f9e0dd; }
 .ffg-html .chip:disabled { cursor: default; color: var(--ink); }
+.ffg-html .inp { flex: 1 1 130px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: 500 17px/1.2 var(--font); color: var(--ink); background: #fff; }
+.ffg-html .line { min-height: 54px; padding: 7px; border: 1px dashed #aab4bf; border-radius: 12px; background: #fff; }
+.ffg-html .hit { cursor: pointer; padding: 1px 3px; margin: 0; border: 0; border-bottom: 2px dotted #8b97a5; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ffg-html .hit:hover { background: var(--tint); } .ffg-html .hit:focus-visible { outline: 2px solid var(--accent); }
+.ffg-html .hit.ok { background: #cdebd9; border-color: #2c8a57; } .ffg-html .hit.no { background: #f6cfca; border-color: #c8443a; }
+.ffg-html .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .ffg-html .pairs > div { display: grid; gap: 8px; align-content: start; }
+.ffg-html [hidden], .ffg-ctl [hidden] { display: none; }
+.ffg-btn:disabled { opacity: .45; cursor: default; }
 .ffg-html mark { background: var(--fresh-mark, #fbe7a8); color: inherit; border-radius: 4px; padding: 1px 2px; }
 .ffg-html mark.g { background: #cdebd9; } .ffg-html mark.r { background: #f6cfca; } .ffg-html mark.b { background: #cfe1f7; } .ffg-html mark.v { background: #e2d8f6; }
 .ffg-html .dim { color: var(--ink3); }

@@ -13,7 +13,8 @@
               f.arrow(x1,y1,x2,y2,a,p) f.arrowPath(d,a,p) f.smooth(pts, closed) f.tile(x,y,w,h,words,{fill,stroke,ink}) f.graph({…}) f.say(text, words)
      labels   f.label(x,y,text,{at:[lx,ly], al, d:'what it means'}): tap shows d under the figure; "Hide labels" turns them into a quiz
      controls f.slider({l,min,max,step,v,u,fmt,on}) f.choice({l,o:[..],v,on}) f.btn(text,on) f.steps([..],on) f.drag(el,{on,x,y,key})
-     words    f.sorter({g: [groups], items: [[card, group number, why]]}) and f.trace([lines of code], [[line, {variables}, output, what happens]]), for figures without h
+     words    f.order({items: [{w, en, why}]}) tiles into a line, f.find({text: '… [[0:words]] …', qs: [{q, a, why}]}) tap the evidence, f.grow({q, parts: [[label, words, what it adds]]}) an answer
+              built up, f.match({pairs: [[left, right, why]]}), f.sorter({g: [groups], items: [[card, group number, why]]}) and f.trace([lines of code], [[line, {variables}, output, what happens]]), for figures without h
      output   f.out(html) writes the line under the figure
      motion   f.loop(fn(t,dt)): runs only while the figure is on screen, with Pause; still for reduced motion until Play is pressed
      helpers  f.C (colours) f.clamp f.lerp f.fx(n,dp) f.rand(seed) f.clear(g) f.set(el,a) f.pt(evt) f.done(fn) (run on leaving)
@@ -188,6 +189,49 @@
         let fresh = true;
         function pick(k) { const it = o.items[i]; if (!it) return; if (k !== it[1]) { fresh = false; B[k].classList.add('no'); f.out(`<b>Not ${esc(o.g[k])}.</b> ${o.hint || 'Think again.'}`); return; } if (fresh) right++; G[k].parentNode.hidden = false; G[k].insertAdjacentHTML('beforeend', `<div class="dim">${it[0]}</div>`); f.out(`<b>Yes, ${esc(o.g[k])}.</b> ${it[2]}`); i++; show(); }
         show();
+      },
+      /* put tiles in order: items [{w: [tiles in the right order], en: 'what it should say', why, alt: [other right orders]}, …]; o.zh for Chinese, o.join between tiles */
+      order(o) {
+        let i = 0, got = []; const q = f.el('div'), line = f.el('div', 'row line gap'), bank = f.el('div', 'row gap'), join = o.join == null ? (o.zh ? '' : ' ') : o.join, z = o.zh ? ' zh' : '';
+        const go = f.btn('Check', check), nx = f.btn('Next one', () => { i = (i + 1) % o.items.length; start(); });
+        f.btn('Start again', start);
+        function start() {
+          got = []; const it = o.items[i], r = f.rand(i * 7 + it.w.length + 3), n = it.w.map((w, k) => k);
+          for (let a = n.length - 1; a > 0; a--) { const b = Math.floor(r() * (a + 1)); [n[a], n[b]] = [n[b], n[a]]; } if (n.every((v, k) => v === k)) n.reverse();
+          q.innerHTML = `<div class="lbl">${o.items.length > 1 ? `${i + 1} of ${o.items.length}. ` : ''}${o.ask || 'Tap the tiles in order'}</div>${it.en ? `<div class="big">${it.en}</div>` : ''}`; nx.hidden = o.items.length < 2;
+          bank.innerHTML = ''; n.forEach(k => { const b = f.el('button', 'chip' + z, esc(it.w[k]), bank); b.type = 'button'; b.dataset.k = k; b.addEventListener('click', () => { got.push(k); b.hidden = true; paint(); if (got.length === it.w.length) check(); }); }); paint(); f.out('<span class="ffg-hint">Tap a tile in the line to take it back.</span>');
+        }
+        function paint() { line.innerHTML = got.length ? '' : '<span class="dim">Your line</span>'; got.forEach((k, at) => { const b = f.el('button', 'chip' + z, esc(o.items[i].w[k]), line); b.type = 'button'; b.addEventListener('click', () => { got.splice(at, 1); bank.querySelector(`[data-k="${k}"]`).hidden = false; paint(); }); }); go.disabled = got.length < o.items[i].w.length; }
+        function check() {
+          const it = o.items[i], me = got.map(k => it.w[k]), ways = [it.w, ...(it.alt || [])], hit = ways.find(w => w.join('|') === me.join('|')), best = ways.map(w => me.findIndex((x, k) => x !== w[k])).sort((a, b) => b - a)[0];
+          [...line.children].forEach((b, k) => b.classList.add(hit || k < best ? 'ok' : 'no')); f.out(hit ? `<b>Yes.</b> ${it.why}` : `<b>Right as far as the green tiles.</b> ${it.hint || o.hint || 'Tap the first red tile to take it back.'}`);
+        }
+        start();
+      },
+      /* tap the words that answer a question: text with [[n:words]] marked, qs [{q, a: number or [numbers], why, no: {n: 'why not'}}, …] */
+      find(o) {
+        let i = 0; const q = f.el('div'), t = f.el('div', 'card gap ' + (o.cls || ''), o.text.replace(/\[\[(\d+):([^\]]*)\]\]/g, '<span role="button" tabindex="0" class="hit" data-n="$1">$2</span>'));
+        const H = [...t.querySelectorAll('.hit')], nx = f.btn('Next question', () => { i = (i + 1) % o.qs.length; show(); });
+        const ok = n => [].concat(o.qs[i].a).includes(n);
+        function show() { H.forEach(h => h.classList.remove('ok', 'no')); q.innerHTML = `<div class="lbl">${o.qs.length > 1 ? `${i + 1} of ${o.qs.length}. ` : ''}Tap the words in the text</div><div class="big">${o.qs[i].q}</div>`; nx.hidden = o.qs.length < 2; f.out(''); }
+        t.addEventListener('click', e => { const h = e.target.closest('.hit'); if (!h) return; const n = +h.dataset.n, Q = o.qs[i]; H.forEach(x => x.classList.remove('no')); if (ok(n)) { h.classList.add('ok'); f.out(`<b>Yes.</b> ${Q.why}`); } else { h.classList.add('no'); f.out(`<b>Not that part.</b> ${(Q.no || {})[n] || o.hint || 'Read the question again, then look for words that mean the same.'}`); } });
+        t.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.hit')) { e.preventDefault(); e.target.click(); } });
+        show();
+      },
+      /* an answer built a sentence at a time: parts [[label, words, what it adds], …]; o.q is the question, o.cls the look of the words */
+      grow(o) {
+        if (o.q) f.el('div', 'big', o.q); const box = f.el('div', 'card gap ' + (o.cls || ''));
+        return f.steps(o.parts.map(x => [x[0] + '.', x[2]]), i => { box.innerHTML = o.parts.slice(0, i + 1).map((x, k) => k === i ? `<mark>${x[1]}</mark>` : x[1]).join(o.join == null ? ' ' : o.join); if (o.on) o.on(i); });
+      },
+      /* pair the cards: pairs [[left, right, why], …] */
+      match(o) {
+        const n = o.pairs.length, top = f.el('div', 'pairs'), L = f.el('div', '', '', top), R = f.el('div', '', '', top), r = f.rand(n + (o.seed || 5)), m = o.pairs.map((x, k) => k); let on = null, done = 0;
+        for (let go = 0; go < 60 && m.some((v, k) => v === k); go++) for (let a = n - 1; a > 0; a--) { const b = Math.floor(r() * (a + 1)); [m[a], m[b]] = [m[b], m[a]]; }
+        const mk1 = (k, side, p) => { const b = f.el('button', 'chip' + (o.zh && (o.zh === 3 || o.zh === side) ? ' zh' : ''), o.pairs[k][side - 1], p); b.type = 'button'; b.dataset.k = k; b.addEventListener('click', () => side === 1 ? pick(b) : join(b)); return b; };
+        const A = o.pairs.map((x, k) => mk1(k, 1, L)), B = m.map(k => mk1(k, 2, R));
+        function pick(b) { if (b.classList.contains('ok')) return; A.forEach(x => x.classList.remove('on')); B.forEach(x => x.classList.remove('no')); b.classList.add('on'); on = b; f.out('Now tap its partner.'); }
+        function join(b) { if (b.classList.contains('ok')) return; if (!on) { f.out('Tap a card on the left first.'); return; } B.forEach(x => x.classList.remove('no')); if (on.dataset.k === b.dataset.k) { on.classList.remove('on'); on.classList.add('ok'); b.classList.add('ok'); const w = o.pairs[+b.dataset.k][2]; on = null; done++; f.out(`<b>Yes.</b> ${w}${done === n ? ' <b>All matched.</b>' : ''}`); } else { b.classList.add('no'); f.out(`<b>Not that one.</b> ${o.hint || 'Try another.'}`); } }
+        f.out(o.ask || 'Tap a card on the left, then its partner on the right.');
       },
       /* run a program a line at a time: lines ['code', …], steps [[line number from 1, {name: value}, output so far, what happens], …] */
       trace(lines, steps) {
