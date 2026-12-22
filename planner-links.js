@@ -245,6 +245,21 @@
     count: (pages) => { const s = obj(obj(J('fresh.history.0470.v1')).quizStats); return sum(pages.map((x) => obj(s[x.q]).attempted)); },
   };
 
+  /* ---------- Drama: lessons at #<id>, each ending in Check yourself; ticks from the questions answered there (dr.q, lesson -> questions) ---------- */
+  const DR = 'subjects/drama/index.html?from=planner#';
+  const dr = (...ids) => ids.map((id) => Object.assign(pg(DRAMA[id], DR + id), { id }));
+  const DRAMA = { 'e1-1': 'Structure and plot', 'e1-2': 'Characterisation and role', 'e1-3': 'Dialogue', 'e2-1': 'Physicality', 'e2-2': 'Pacing', 'e2-3': 'Contrast and dynamics', 'e2-4': 'Tension', 'e2-5': 'Proxemics', 'e3-1': 'Styles and genres', 'e3-2': 'Choices and constraints',
+    'p1-1': 'Vocal skills', 'p1-2': 'Movement, gesture and face', 'p2-1': 'Creating a role', 'p2-2': 'Sustaining a role', 'p2-3': 'Engaging an audience', 'p3-1': 'Solo and group performance', 'p3-2': 'Improving through rehearsal',
+    'd1-1': 'Types of staging', 'd1-2': 'Set design', 'd1-3': 'Props', 'd2-1': 'Costume, make-up and hair', 'd2-2': 'Lighting', 'd2-3': 'Sound', 's1-1': 'Bringing the script alive', 's1-2': 'Interpretation and vision', 's2-1': 'Preparing the extracts', 's2-2': 'Design in performance',
+    'v1-1': 'What devised drama is', 'v1-2': 'Styles as stimuli', 'v1-3': 'Issues, music, images and stories', 'v2-1': 'Intention, scenario and structure', 'v2-2': 'Characters, dialogue and design', 'v2-3': 'Evaluating your piece', 'x1-1': 'The paper and its timing', 'x1-2': 'Section A', 'x1-3': 'Section B', 'x1-4': 'Section C',
+    'x2-1': 'Individual performance', 'x2-2': 'Group performance', 'x2-3': 'Group devised piece' };
+  const drama = {
+    topics: { 0: dr('s2-1', 'e1-1', 'e1-2', 'e1-3'), 1: dr('p1-1', 'p1-2', 'p2-1', 'p2-2', 'p2-3', 'e2-1'), 2: dr('s1-1', 's1-2', 'd1-1', 'e2-2', 'e2-3', 'e2-4', 'e2-5'), 3: dr('d1-2', 'd1-3', 'd2-1', 'd2-2', 'd2-3', 's2-2'),
+      4: dr('v1-1', 'v1-2', 'v1-3', 'v2-1', 'v2-2', 'e3-1', 'e3-2'), 5: dr('v2-3'), 6: dr('x1-1', 'x1-2', 'x1-3', 'x1-4'), 7: dr('x2-1', 'p3-1'), 8: dr('x2-2', 'p3-2'), 9: dr('x2-3') },
+    need: 3, unit: 'questions',
+    count: (pages) => { const q = obj(J('dr.q')); return sum(pages.map((x) => (Array.isArray(q[x.id]) ? q[x.id].length : 0))); },
+  };
+
   /* ---------- Economics: the lesson, then multiple-choice practice on each syllabus point ---------- */
   const EC = 'subjects/economics/index.html#';
   const ecCards = (notes) => ({ cards: notes[0] === 'l' ? `${EC}${notes}/cards` : `${EC}flashcards` });
@@ -357,5 +372,5 @@
     6: [xy('fl-5-1', 'Punctuation, wrong characters, faulty sentences'), xy('fl-5-2', 'Idioms and word choice')],
   });
 
-  window.FRESH_PLANNER_LINKS = { maths, addmaths, english, literature, biology, chemistry, physics, cs: computing, dt: design, geography, history, economics, business, sociology, pe: physical, music, coordsci, mandarin, chinese2, chinese1 };
+  window.FRESH_PLANNER_LINKS = { maths, addmaths, english, literature, biology, chemistry, physics, cs: computing, dt: design, geography, history, economics, business, sociology, pe: physical, music, drama, coordsci, mandarin, chinese2, chinese1 };
 })();

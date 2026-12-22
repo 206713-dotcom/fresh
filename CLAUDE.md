@@ -182,6 +182,14 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 ### Design & Technology (Blueprint, subjects/design-and-technology)
 - A lesson opens one part at a time (`#<lesson id>/<n>`; the plain address resumes at the saved place, `dt.place`), each part ending with the question its section names in `ask`; "Show the whole sheet on one page" keeps the long view. Check yourself must keep offering every multiple-choice question, as the Planner ticks from them. Content format: site/content/FORMAT.md.
 
+### Drama (subjects/drama)
+- Cambridge IGCSE Drama 0411, exams 2025 to 2028 (asked for by Linze, December 2026), in Quilio's format by way of Geography, in aubergine and footlight amber. Six parts at `#elements`, `#performance`, `#design`, `#script`, `#devising` and `#exam`; 40 lessons at `#<letter><topic>-<n>`, letters e, p, d, s, v and x. The real pre-release extracts come from the school, so they are not here.
+- Lessons are text in src/*.txt (format at the top of js/parse.js), each section with its key words in bold, which are marked like Chemistry's. After changing them run `node subjects/drama/build.mjs` (writes data/tree.json; no warnings allowed; bump `V` and `tree.json?v=` in js/app.js) and `node subjects/drama/test/marks.js`.
+- The two extracts, *The Last Ferry* and *Room for Improvement* (src/extract1.txt, extract2.txt), were written for Fresh. Never put a published play here. Lessons, notes and mock papers quote them by line number (`{1:61}` in a lesson is a link), so changing their wording moves the numbers: build.mjs and test/mocks.js check every quotation.
+- Diagrams and tools are js/figs/<file>.js, drawn by js/fig.js, placed with `!fig <id>`. The extracts and the notebook are js/studio.js (`dr.notes`, `dr.book`); the notebook's fields are saved by id.
+- Mock papers (`#mock/1`, `#mock/2`; js/mock.js, papers in js/mocks/): the real pattern of 30 + 25 + 25 marks. Short answers are marked by key words, long ones by the student against bands in Fresh's words. Run `node subjects/drama/test/mocks.js` after changing one, and never renumber a question.
+- The Planner ticks from the questions answered in each lesson (`dr.q`). Drama has no contact form of its own: Report a mistake opens "Anything else".
+
 ### GCSE PE (subjects/physical-education)
 - Labelled diagrams (figs.js, drawn in code as inline SVG, loaded only on a Learn tab that has one) sit under their note by heading, with Hide labels to test yourself; `FIGGED` in pe.js counts them per topic, and tests/pe-study.test.mjs checks both. Every topic has at least one. New ones are drawn 360 wide with `tall()`, so they fit a phone without swiping.
 - `ck` in a note (data/topics/*.json) is the number of the quiz question shown under it as a Quick check; add quiz questions at the end so these keep pointing at the right one.
