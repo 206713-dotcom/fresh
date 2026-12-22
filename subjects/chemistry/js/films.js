@@ -509,8 +509,10 @@
     rateB.addEventListener('click', () => { rate = rate === 1 ? 1.5 : rate === 1.5 ? 0.75 : 1; rateB.textContent = rate + '×'; if (voice && voice.rec) voice.rec.rate(rate); });
     const onVis = () => { if (document.hidden && playing) set(false); }; document.addEventListener('visibilitychange', onVis);
     let io = null; if (window.IntersectionObserver) { io = new IntersectionObserver(es => { es.forEach(e => { if (!e.isIntersecting && playing) set(false); }); }); io.observe(c); }
-    let ro = null; if (window.ResizeObserver) { ro = new ResizeObserver(() => { if (!playing) draw(); }); ro.observe(c); }
-    T = Math.min(f.dur, f.scenes[0][0] * 0.6); draw(); T = 0; bar.value = 0; time.textContent = `0:00 / ${mmss(f.dur)}`; cap.textContent = f.scenes[0][1];
+    let ro = null; if (window.ResizeObserver) { ro = new ResizeObserver(() => { if (!playing) still(); }); ro.observe(c); }
+    // before it is played, the picture is the first scene well under way (its first moment is nearly empty)
+    function still() { if (T > 0) return draw(); T = Math.min(f.dur, f.scenes[0][0] * 0.6); draw(); T = 0; bar.value = 0; time.textContent = `0:00 / ${mmss(f.dur)}`; }
+    still(); cap.textContent = f.scenes[0][1];
     return () => { dead = true; if (playing) hush(); if (activeStop === stopMe) activeStop = null; cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', onVis); if (io) io.disconnect(); if (ro) ro.disconnect(); };
   }
   window.Films = { kit: { atom, el, txt, line, arrow, ring, box, curve, shell, particles, profile, boltzPic, nucleus, diff, metal, crowd, cell, bond, axes, lvl, lobe, ethene, water, carr, C, W, H, TAU, ez, sg, lerp, cl, rnd, bnc }, voice: getVoice, say, has: id => !!MAP[id], of: listOf, title: n => (F[n] || {}).title, names: Object.keys(F), lectures: n => Object.keys(MAP).filter(k => listOf(k).includes(n)), mount, count: Object.keys(F).length, _F: F };

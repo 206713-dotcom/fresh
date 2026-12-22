@@ -6,7 +6,7 @@ import {buildTerms, termsPage, mountTerms} from './terms.js?v=2';
 import {mountFx} from './fx.js';
 import {revisePage, mountRevise, dueCount} from './revise.js?v=4';
 import {SCENES, mountScene, unmountScene} from './scenes.js';
-import {SIMS, mountSim} from './sims.js?v=cs-4';
+import {SIMS, mountSim} from './sims.js?v=cs-5';
 import {diagramFor} from './diagrams.js?v=4';
 import {guidedPage, mountGuided} from './guided.js?v=9';
 import {figuresAt, hasFigures} from './figures.js?v=3';
@@ -93,7 +93,7 @@ const MOD = {media: null, activities: null}, MOD_STATE = {};
 function need(name) {
   if (MOD_STATE[name]) return MOD[name];
   MOD_STATE[name] = 'loading';
-  import(`./${name}.js?v=cs-4`).then(m => { MOD[name] = m; MOD_STATE[name] = 'ok'; }, () => { MOD_STATE[name] = 'failed'; })
+  import(`./${name}.js?v=cs-5`).then(m => { MOD[name] = m; MOD_STATE[name] = 'ok'; }, () => { MOD_STATE[name] = 'failed'; })
     .finally(() => { if ((name === 'media' && route.page === 'topic' && route.tab === 'learn') || (name === 'activities' && route.page === 'activities')) render(); });
   return null;
 }
@@ -587,6 +587,8 @@ function render(focus = false) {
   // on narrow screens the sidebar is a horizontal strip: keep the current item visible
   const active = app.querySelector('.tb-link.on');
   if (active && matchMedia('(max-width: 980px)').matches) { const bar = active.parentElement; bar.scrollLeft = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2; }
+  const chosen = app.querySelector('.topic-head .tabs a.on');   // and for the simulations on a phone
+  if (chosen) { const strip = chosen.parentElement; strip.scrollLeft = chosen.offsetLeft - strip.offsetLeft - 16; }
   // the same for the lesson files, which become a sideways strip on narrow screens
   const file = app.querySelector('.ide-file.on');
   if (file && matchMedia('(max-width: 980px)').matches) { const strip = file.closest('.ide-files'); strip.scrollLeft = file.parentElement.offsetLeft - 12; }

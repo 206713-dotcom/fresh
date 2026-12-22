@@ -82,6 +82,7 @@ body.lk.sky.cs-igcse .lp-hero h1 em { font-weight: 600; color: inherit; -webkit-
 body.lk.sky.cs-igcse .lp-hero .lp-copy > p.lead { max-width: 27em; margin: 0 0 28px; font: 400 19px/1.5 var(--q-body); color: rgba(255, 255, 255, .88); }
 body.lk.sky.cs-igcse .lp-hero .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 body.lk.sky.cs-igcse .lp-hero .btn { min-height: 50px; padding: 0 24px; font: 500 17px/1.2 var(--q-display); }
+body.lk.sky.cs-igcse .lp-hero .btn-sun { padding-block: 10px; text-align: center; text-wrap: balance; }
 body.lk.sky.cs-igcse .btn-sun { background: var(--gold); color: #2c1c00; border: 0; box-shadow: none; }
 body.lk.sky.cs-igcse .btn-sun:hover { background: #ffc75c; }
 body.lk.sky.cs-igcse .lp-hero .btn-ghost { background: rgba(255, 255, 255, .13); color: #fff; border: 0; box-shadow: none; }
@@ -111,7 +112,7 @@ body.lk.sky.cs-igcse .lp-stats span { margin-top: 3px; font: 400 15px/1.35 var(-
   body.lk.sky.cs-igcse .lp-hero .lp-board { order: 1; margin-top: 20px; } body.lk.sky.cs-igcse .lp-hero .lp-copy > p.lead { order: 2; margin: 18px 0 18px; } body.lk.sky.cs-igcse .lp-hero .hero-actions { order: 3; }
   body.lk.sky.cs-igcse .lp-board-cap { margin-top: 4px; }
 }
-@media (max-width: 560px) { body.lk.sky.cs-igcse .lp-stats li { padding: 6px 10px 6px 0; } body.lk.sky.cs-igcse .lp-hero .btn { padding: 0 18px; flex: 1 1 auto; } body.lk.sky.cs-igcse .lp > .lp-stats { row-gap: 8px; } }
+@media (max-width: 560px) { body.lk.sky.cs-igcse .lp-stats li { padding: 6px 10px 6px 0; } body.lk.sky.cs-igcse .lp-hero .btn { padding: 0 18px; flex: 1 1 auto; } body.lk.sky.cs-igcse .lp-hero .btn-sun { padding-block: 10px; border-radius: 18px; text-align: center; text-wrap: balance; } body.lk.sky.cs-igcse .lp > .lp-stats { row-gap: 8px; } }
 
 /* your progress */
 body.lk.sky.cs-igcse .lp > .lp-me { margin-top: clamp(24px, 3vw, 40px); padding: clamp(18px, 2vw, 26px) clamp(18px, 2.4vw, 34px); border-radius: 18px; background: #fff; color: var(--q-ink-2); border: 0; box-shadow: var(--q-shadow); }
@@ -153,7 +154,7 @@ body.lk.sky.cs-igcse .topic-card-foot strong { font: 600 15px/1 var(--q-display)
   body.lk.sky.cs-igcse .tc-art { height: 100%; }
   body.lk.sky.cs-igcse .tc-art .lk-svg { width: 148px; height: auto; }
   body.lk.sky.cs-igcse .tc-body { padding: 14px 15px; }
-  body.lk.sky.cs-igcse .topic-card h3 { font-size: 19px; }
+  body.lk.sky.cs-igcse .topic-card h3 { align-self: flex-start; font-size: 19px; }
   body.lk.sky.cs-igcse .topic-card p { font-size: 15px; margin: 0 0 10px; }
 }
 
@@ -195,7 +196,7 @@ body.lk.sky.cs-igcse .lp-sims .tool-card small { grid-column: 2; font: 400 14.5p
 @media (max-width: 560px) { body.lk.sky.cs-igcse .lp-sim-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; } body.lk.sky.cs-igcse .lp-sims .tool-card { padding: 12px; } }
 
 /* one question, one definition */
-body.lk.sky.cs-igcse .lp-duo { align-items: stretch; }
+body.lk.sky.cs-igcse .lp-duo { align-items: stretch; } body.lk.sky.cs-igcse .lp-duo > * { min-width: 0; } body.lk.sky.cs-igcse #lp-od { display: flex; flex-direction: column; } body.lk.sky.cs-igcse #lp-od .lp-def { flex: 1; } body.lk.sky.cs-igcse #lp-od .row { margin-bottom: 0; }
 body.lk.sky.cs-igcse .lp-one { padding: clamp(20px, 2.6vw, 34px); border: 0; border-radius: 20px; box-shadow: var(--q-shadow); }
 body.lk.sky.cs-igcse .lp-one h2 { margin: 0 0 12px; font: 600 clamp(24px, 2.2vw, 30px)/1.12 var(--q-display); letter-spacing: -.015em; }
 body.lk.sky.cs-igcse .lp-one .lp-q { font: 400 19px/1.5 var(--q-body); }
@@ -423,6 +424,15 @@ body.lk.sky.cs-igcse .topic-head.lk-head .tabs { display: flex; flex-wrap: wrap;
 body.lk.sky.cs-igcse .topic-head.lk-head .tabs a { padding: 10px 16px; border-radius: 11px; background: rgba(255, 255, 255, .12); color: #fff; font: 500 15.5px/1.2 var(--q-display); }
 body.lk.sky.cs-igcse .topic-head.lk-head .tabs a:hover { background: rgba(255, 255, 255, .24); }
 body.lk.sky.cs-igcse .topic-head.lk-head .tabs a.on { background: var(--gold); color: #2c1c00; }
+@media (max-width: 760px) {   /* on a phone the choice is two strips that swipe, so the simulation is on the first screen */
+  body.lk.sky.cs-igcse .topic-head.lk-head .tabs { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 32px); max-width: none; box-sizing: border-box; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; } body.lk.sky.cs-igcse .topic-head.lk-head .tabs a { flex: none; } body.lk.sky.cs-igcse .topic-head.lk-head .tabs::-webkit-scrollbar { display: none; }
+  body.lk.sky.cs-igcse .lk-head .tool-group { margin-top: 14px; }
+}
+body.lk.sky.cs-igcse .card.tool :is(.cpu-label, .byte-label, .reg span, .cell span, .cipher-flow > span, .cipher-flow small, .brute li span) { font-size: 14px; }
+body.lk.sky.cs-igcse .card.tool .cpu-label { letter-spacing: 0; text-transform: none; color: #ffd98c; } body.lk.sky.cs-igcse .card.tool .sim-bar span { font-size: 15px; } body.lk.sky.cs-igcse .card.tool .reg.unit strong { font-size: 13.5px; } body.lk.sky.cs-igcse .card.tool :is(.reg, .cell) strong { font-size: 16px; }
+body.lk.sky.cs-igcse .card.tool .chip { font-size: 14px; } body.lk.sky.cs-igcse .card.tool .carry td { font-size: 14px; } body.lk.sky.cs-igcse .card.tool .brute li { font-size: 14.5px; }
+body.lk.sky.cs-igcse .card.tool .cpu { display: grid; grid-template-rows: auto 1fr; } body.lk.sky.cs-igcse .card.tool .reg-grid { grid-auto-rows: minmax(46px, 1fr); }
+body.lk.sky.cs-igcse .card.tool .sim-status { background: #e6f3ee; font: 500 17px/1.4 var(--q-display); }
 body.lk.sky.cs-igcse .card.tool { border: 0; border-radius: 20px; box-shadow: var(--q-shadow); }
 body.lk.sky.cs-igcse .card.tool h2 { font: 600 clamp(26px, 2.6vw, 34px)/1.1 var(--q-display); letter-spacing: -.02em; }
 
@@ -501,6 +511,29 @@ body.lk.sky.cs-igcse .cs-practice .cs-tabs a:hover { background: #fae1e4; }
 body.lk.sky.cs-igcse .cs-practice .cs-tabs a[aria-current] { background: #ab2f45; color: #fff; }
 body.lk.sky.cs-igcse .cs-practice .cs-card h2 { font: 600 clamp(28px, 2.8vw, 38px)/1.1 var(--q-display); letter-spacing: -.02em; }
 body.lk.sky.cs-igcse .cs-practice .cs-card > p { font: 400 17px/1.55 var(--q-body); }
+/* the question chooser: one bar in the desk's own rose, with quiet buttons, so the one dark button is the student's answer */
+body.lk.sky.cs-igcse .cs-practice .cs-question-tools { padding: 14px 18px 16px; border: 0; border-radius: 14px; background: #fbeef0; }
+body.lk.sky.cs-igcse .cs-practice .cs-question-tools label { font: 500 15.5px/1.3 var(--q-display); color: var(--q-ink); }
+body.lk.sky.cs-igcse .cs-practice .cs-question-tools :is(select, input) { min-height: 48px; margin: 6px 0 0; border: 1px solid #d9b3ba; border-radius: 12px; background-color: #fff; font: 500 16.5px/1.2 var(--q-display); }
+body.lk.sky.cs-igcse .cs-practice .cs-question-tools select { width: 100%; }
+body.lk.sky.cs-igcse .cs-practice .cs-question-tools .cs-controls { flex-wrap: nowrap; margin: 0; }
+body.lk.sky.cs-igcse .cs-practice .cs-question-tools .cs-action, body.lk.sky.cs-igcse .cs-practice .cs-question-tools + .cs-controls .cs-action { border: 1px solid #d9b3ba; background: #fff; color: var(--q-ink); }
+body.lk.sky.cs-igcse .cs-practice .cs-question-tools .cs-action:hover, body.lk.sky.cs-igcse .cs-practice .cs-question-tools + .cs-controls .cs-action:hover:not(:disabled) { background: #fae1e4; }
+body.lk.sky.cs-igcse .cs-practice .cs-question-tools + .cs-controls { margin: 12px 0 0; }
+body.lk.sky.cs-igcse .cs-practice .cs-question-position { margin: 12px 0 20px; padding-bottom: 14px; border-bottom: 1px solid #f0dcdf; font: 500 15px/1.3 var(--q-display); color: var(--q-ink-2); }
+body.lk.sky.cs-igcse .cs-practice .cs-question-position + div h3 { font: 600 23px/1.2 var(--q-display); letter-spacing: -.01em; }
+body.lk.sky.cs-igcse .cs-practice .cs-question-position + div :is(p, li) { font-size: 17px; line-height: 1.55; }
+body.lk.sky.cs-igcse .cs-practice .cs-output { min-height: 52px; max-width: none; border: 2px solid #cbdcd4; border-radius: 12px; background: #fff; font-size: 18px; }
+body.lk.sky.cs-igcse .cs-practice .cs-card pre { border-radius: 14px; font-size: 16px; line-height: 1.6; }
+body.lk.sky.cs-igcse .cs-practice .cs-table { width: 100%; border-radius: 12px; } body.lk.sky.cs-igcse .cs-practice .cs-table table { width: 100%; } body.lk.sky.cs-igcse .cs-practice .cs-table :is(th, td) { font-size: 16px; }
+@media (min-width: 760px) {
+  body.lk.sky.cs-igcse .cs-practice :has(> .cs-question-tools) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; }
+  body.lk.sky.cs-igcse .cs-practice :has(> .cs-question-tools) > * { grid-column: 1 / -1; }
+  body.lk.sky.cs-igcse .cs-practice .cs-question-tools + .cs-controls { grid-column: 1; margin-bottom: 14px; }
+  body.lk.sky.cs-igcse .cs-practice .cs-question-tools + .cs-controls + .cs-question-position { grid-column: 2; grid-row: 2; align-self: center; margin: 0; padding: 0; border: 0; }
+  body.lk.sky.cs-igcse .cs-practice .cs-question-position + div { padding-top: 22px; border-top: 1px solid #f0dcdf; }
+}
+body.lk.sky.cs-igcse .kt-body.testing .kt-peek { padding: 7px 16px; border-radius: 99px; font: 500 14.5px/1.3 var(--q-display); }
 body.lk.sky.cs-igcse .cs-practice .cs-action { min-height: 48px; padding-inline: 22px; font: 500 16.5px/1.2 var(--q-display); }
 body.lk.sky.cs-igcse .ac { max-width: none; }
 body.lk.sky.cs-igcse .ac:not(.ac-index) > *:not(.lk-head) { max-width: 980px; margin-inline: auto; }
@@ -518,6 +551,8 @@ body.lk.sky.cs-igcse .ac-tcard:hover { box-shadow: 0 24px 40px -24px rgba(6, 39,
 body.lk.sky.cs-igcse .ac-tcard-title { font: 600 21px/1.18 var(--q-display); align-items: flex-start; }
 body.lk.sky.cs-igcse .ac-tcard .ac-num { background: rgba(3, 20, 16, .3); color: #fff; font: 600 16px/1 var(--q-display); width: 32px; height: 32px; border-radius: 9px; }
 body.lk.sky.cs-igcse .ac-tcard-sub, body.lk.sky.cs-igcse .ac-tcard-meta { color: rgba(255, 255, 255, .92); font-size: 15.5px; }
+body.lk.sky.cs-igcse .ac-tcard-art { display: block; height: 118px; margin: -8px 0 4px; } body.lk.sky.cs-igcse .ac-tcard-art .lk-svg { width: auto; height: 100%; max-width: 100%; }
+@media (max-width: 560px) { body.lk.sky.cs-igcse .ac-tcard { padding-right: 128px; position: relative; } body.lk.sky.cs-igcse .ac-tcard-art { position: absolute; right: 8px; top: 50%; width: 112px; height: auto; margin: 0; translate: 0 -50%; } body.lk.sky.cs-igcse .ac-tcard-art .lk-svg { width: 100%; height: auto; } }
 body.lk.sky.cs-igcse .ac-tcard-go { color: #fff1d0; font-weight: 600; font-size: 16px; }
 body.lk.sky.cs-igcse .ac-card { border: 0; }
 body.lk.sky.cs-igcse .ac.ac-do { max-width: 940px; }
