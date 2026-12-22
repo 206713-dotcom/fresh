@@ -14,6 +14,13 @@ flow:'<svg viewBox="0 0 560 130" role="img" aria-label="Flowchart symbols"><g st
    (GNAMES), -practise -revise -test -cards -glossary -progress -study -sketch -workshop. Old addresses keep working.
    Saved: gp0445:2028 (answers), gp0445:seen28 (questions already met in tests), gp0445:paper, gp0445:last, auto-ws-doc (3D workshop). */
 var UO=[],TD=[];
+/* A mark-scheme line worth two marks gets a tick for each mark, or full marks could not be reached.
+   Saved ticks are kept by position: a line's first mark keeps its place and the others go at the end. */
+L.forEach(function(l){l.w.forEach(function(w){if(w.a.length>=w.m)return;var a=[],more=[],o=[];
+ w.a.forEach(function(x,i){var p=/ \(any two, 1 each\)$/.test(x)?[x.replace(/: (.*) \(any two, 1 each\)$/,": one of $1 (1)"),x.split(":")[0]+": a second one from the same list (1)"]:(x.match(/.*?\(1\)/g)||[x]).map(function(y){return y.trim()});
+  a.push(p[0]);o.push(i);p.slice(1).forEach(function(y){o.push(w.a.length+more.length);more.push(y)})});
+ w.a=a.concat(more);w.or=o})});
+function points(w,f){return (w.or||w.a.map(function(_,i){return i})).map(function(k){return f(w.a[k],k)}).join("")}
 var yr=2028,V="?v=1";
 var CP={4:{n:"Paper 4",t:"Graphic Products",hub:"hub",k:"Drawing paper"},1:{n:"Paper 1",t:"Product Design",hub:"paper1",k:"Written paper"},2:{n:"Project",t:"The design project",hub:"project",k:"Component 2"},3:{n:"Fusion",t:"Learn Autodesk Fusion",hub:"fusion",k:"CAD and CAM"}},CPS=[4,1,2,3];
 var U4=[["Types of materials","Paper, board, plastics, foam and smart materials."],["Drawing techniques","Standards, projections, pictorial drawing and presentation skills."],["Making processes","Printing, cutting, forming and joining graphic products."],["Product analysis","Production scales, quality assurance, life cycles and obsolescence."],["Use of technology","Digital communication, CAD, CAM and AI in design."]];
@@ -52,8 +59,8 @@ function hash(){
  var h=location.hash.replace("#","").replace(/^(y20\d\d)-(d3d|dasm)$/,"$1-dtech"),m=HRE.exec(h),cp=curPaper;
  page=m?(m[1]?+m[1]:m[2]||"landing"):"landing";lmode=m&&m[3]||"learn";
  if(typeof page==="number"){var l=lget(page);cp=(l&&l.p)||4}
- else if(page==="paper1"||/^q\d/.test(page))cp=1;else if(page==="project"||/^r\d/.test(page))cp=2;else if(page==="fusion"||page==="workshop"||/^f\d/.test(page))cp=3;
- else if(SHARED.indexOf(page)<0)cp=4;
+ else if(page==="paper1"||/^q\d/.test(page))cp=1;else if(page==="project"||/^r\d/.test(page))cp=2;else if(page==="fusion"||/^f\d/.test(page))cp=3;
+ else if(SHARED.indexOf(page)<0&&page!=="sketch"&&page!=="workshop")cp=4;
  if(page==="test"&&T&&T.phase==="run")cp=T.cp||cp;
  setPaper(cp)}
 function setPaper(cp){if(cp!==curPaper){curPaper=cp;TSEL=null;C.deck=null;C.L="all"}put("gp0445:paper",String(cp));
@@ -374,7 +381,7 @@ function sq(l,w,j){
  var h="<div class='q'><div class='qt'>Question "+(j+1)+"<span class='marks'>"+w.m+" marks</span></div><p>"+w.q+"</p><textarea data-j='"+j+"' aria-label='Your answer' placeholder='Type your answer here...'>"+esc(t)+"</textarea>";
  var fb=(store.ai[l.id]||{})[j];if(fb)h+="<div class='aifb'><b>AI check</b><p>"+esc(fb)+"</p></div>";
  if(!open)h+="<button class='btn aibtn' data-ai='"+j+"'>Check with AI</button> "+"<button class='btn' data-show='"+j+"'>Show mark scheme</button>";
- else{var c=ck||[],n=c.filter(Boolean).length;h+="<div class='ms'><b>Mark scheme</b> <span class='hint'>(award up to "+w.m+" marks; tick each point you made)</span>"+w.a.map(function(p,k){return "<label><input type='checkbox' data-j='"+j+"' data-k='"+k+"'"+(c[k]?" checked":"")+"><span>"+p+"</span></label>"}).join("")+"<div class='tot'>Your marks: "+Math.min(n,w.m)+" / "+w.m+"</div><button class='btn ghost' data-hide='"+j+"' style='margin-top:8px'>Hide mark scheme</button>"+" <button class='btn aibtn' data-ai='"+j+"' style='margin-top:8px'>Check with AI again</button>"+"</div>"}
+ else{var c=ck||[],n=c.filter(Boolean).length;h+="<div class='ms'><b>Mark scheme</b> <span class='hint'>(award up to "+w.m+" marks; tick each point you made)</span>"+points(w,function(p,k){return "<label><input type='checkbox' data-j='"+j+"' data-k='"+k+"'"+(c[k]?" checked":"")+"><span>"+p+"</span></label>"})+"<div class='tot'>Your marks: "+Math.min(n,w.m)+" / "+w.m+"</div><button class='btn ghost' data-hide='"+j+"' style='margin-top:8px'>Hide mark scheme</button>"+" <button class='btn aibtn' data-ai='"+j+"' style='margin-top:8px'>Check with AI again</button>"+"</div>"}
  return h+"</div>"}
 function bind(l,ls){
  var qz=$("#quiz"),G=groupOf(l.id),gl=G?got(G.g.ids):[];
@@ -823,7 +830,7 @@ function renderTest(){
  else{
   var n=T.q.length,sc=tmcq(),pc=Math.round(100*sc/n);
   h+="<div class='card'><div class='res'><div class='big'>"+sc+" / "+n+"</div><div><div class='msg' style='margin:0'>"+(pc>=80?"Excellent work!":pc>=60?"A solid result.":"Keep revising, then try again.")+"</div><div class='hint'>Multiple choice: "+pc+"%</div><div class='qt' id='ttot' style='margin-top:6px'></div></div></div><div class='cta2'><button class='btn' data-act='tnew'>New test</button></div></div>";
-  h+="<div class='card'><h2>Structured questions: mark yourself</h2>"+T.s.map(function(p,j){var w=lget(p[0]).w[p[1]],c=T.ck[j]||[];return "<div class='q'><div class='qt'>Question "+(j+1)+"<span class='marks'>"+w.m+" marks</span></div><p>"+w.q+"</p>"+(T.t[j]?"<p class='hint'><b>Your answer:</b> "+esc(T.t[j])+"</p>":"")+"<div class='ms'><b>Mark scheme</b> <span class='hint'>(tick each point you made)</span>"+w.a.map(function(x,k){return "<label><input type='checkbox' data-tc='"+j+"' data-k='"+k+"'"+(c[k]?" checked":"")+"><span>"+x+"</span></label>"}).join("")+"</div></div>"}).join("")+"</div>";
+  h+="<div class='card'><h2>Structured questions: mark yourself</h2>"+T.s.map(function(p,j){var w=lget(p[0]).w[p[1]],c=T.ck[j]||[];return "<div class='q'><div class='qt'>Question "+(j+1)+"<span class='marks'>"+w.m+" marks</span></div><p>"+w.q+"</p>"+(T.t[j]?"<p class='hint'><b>Your answer:</b> "+esc(T.t[j])+"</p>":"")+"<div class='ms'><b>Mark scheme</b> <span class='hint'>(tick each point you made)</span>"+points(w,function(x,k){return "<label><input type='checkbox' data-tc='"+j+"' data-k='"+k+"'"+(c[k]?" checked":"")+"><span>"+x+"</span></label>"})+"</div></div>"}).join("")+"</div>";
   h+="<div class='card'><h2>Review your answers</h2>"+T.q.map(function(p,k){var l=lget(p[0]),q=l.q[p[1]],a=T.a[k],ok=a===q.a;return "<div class='q'><div class='qt'>"+(k+1)+". "+q.q+"</div><div class='exp"+(ok?"":" no")+"'><b>"+(ok?"Correct. ":(a===undefined?"Not answered. ":"Not quite. "))+"</b>Answer: "+q.o[q.a]+". "+q.e+" <a href='"+to(l.id)+"'>Review: "+l.t+"</a></div></div>"}).join("")+"</div>";
   b.innerHTML=h;var t=$("#ttot");if(t)t.textContent=ttot()}
 }

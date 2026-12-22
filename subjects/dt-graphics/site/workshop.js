@@ -1118,7 +1118,7 @@ function mount(){
  if(mounted){wrap.style.top=tp+"px";return}
  if(!document.getElementById("ws-css")){var st=document.createElement("style");st.id="ws-css";st.textContent=window.WS_CSS||"";document.head.appendChild(st)}
  wrap=document.createElement("div");wrap.className="ws";wrap.style.top=tp+"px";
- wrap.innerHTML="<div class='ws-bar'><button class='bk' data-act='back' title='Back to Learn Fusion'>&larr; Back</button><b class='lg'>3D WORKSHOP</b><span class='dn'><input class='ws-name' value='"+esc(S.doc.name||"Untitled")+"' spellcheck='false' aria-label='Document name'></span><span class='sp'></span>"
+ wrap.innerHTML="<div class='ws-bar'><button class='bk' data-act='back' aria-label='Back to Fusion' title='Back to Fusion'>&larr;<span class='bkt'> Back</span></button><b class='lg'>3D WORKSHOP</b><span class='dn'><input class='ws-name' value='"+esc(S.doc.name||"Untitled")+"' spellcheck='false' aria-label='Document name'></span><span class='sp'></span>"
  +"<button class='ib' data-act='left' title='Show or hide the browser'>&#9776;</button><button class='ib' data-act='undo' title='Undo (Ctrl+Z)'>&#8630;</button><button class='ib' data-act='redo' title='Redo (Ctrl+Y)'>&#8631;</button><button class='ib' data-act='search' title='Search commands (S)'>"+ico("search")+"</button>"
  +"<span class='dd'><button class='ib txt' data-act='file' aria-haspopup='true'>File &#9662;</button><span class='dm'><button data-act='save'>Save project (.json)</button><button data-act='open'>Open project (.json)</button><button data-act='stl'>Export STL (zip)</button><button data-act='svg'>Export sketch SVG</button></span></span><button class='ib' data-act='help' title='Keyboard shortcuts (?)'>"+ico("help")+"</button></div>"
  +"<div class='ws-rib'></div><div class='ws-body'><div class='ws-left'><div class='ws-browser'></div><div class='ws-props'></div></div><div class='ws-view'><canvas class='ws-gl'></canvas><canvas class='ws-ov' tabindex='0'></canvas>"
@@ -1265,6 +1265,6 @@ window.WS={mount:mount,unmount:unmount,isMounted:function(){return mounted},onBa
 }
 @media (min-width:960px){.ws{left:var(--rail,92px)}}
 @media (max-width:959px){.ws{bottom:calc(var(--tab,62px) + env(safe-area-inset-bottom,0px))}}
-@media (max-width:820px){.ws-bar{padding:6px;gap:5px;overflow:visible}.ws-bar .ib,.ws-bar .bk{min-height:40px;min-width:40px}.ws-bar .dn input{width:100%;min-height:40px;font-size:16px}.ws-bar .dn{flex:1;min-width:0}.ws-bar .sp{display:none}.ws-info{display:none}}
+@media (max-width:820px){.ws-bar{padding:6px;gap:5px;overflow:visible}.ws-bar .ib,.ws-bar .bk{min-height:40px;min-width:40px}.ws-bar .dn input{width:100%;min-height:40px;font-size:16px}.ws-bar .dn{flex:1;min-width:0}.ws-bar .sp,.ws-bar .bkt{display:none}.ws-info{display:none}}
 `;
 

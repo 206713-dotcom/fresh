@@ -165,6 +165,9 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - Sociology: flashcards use spaced repetition (Review: Again/Hard/Good/Easy, due days, ten new cards a day, saved in `soc.fcSR`); Browse all keeps the plain deck.
 - SAT: Maths questions with ids ending `-M<n>` were generated with their answers computed, and checked again independently.
 
+### DT Graphics (subjects/dt-graphics)
+- Built to match Blueprint (subjects/design-and-technology): its fonts, colours, left rail and phone tab bar. index.html is a small shell; the lectures are site/lectures.js, the pages site/app.js; sketch.js, workshop.js and windtunnel.js load only when opened. When changing a file, bump its `?v=` in index.html (or `V` in app.js for the ones that load later). A question's `a` (its mark scheme) is saved by position: never reorder it.
+
 ### GCSE PE (subjects/physical-education)
 - Labelled diagrams (figs.js, drawn in code as inline SVG, loaded only on a Learn tab that has one) sit under their note by heading, with Hide labels to test yourself; `FIGGED` in pe.js counts them per topic, and tests/pe-study.test.mjs checks both.
 

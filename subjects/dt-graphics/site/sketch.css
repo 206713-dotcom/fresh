@@ -24,3 +24,7 @@
 .sk .sktask{width:300px}.sk .skmain{grid-template-columns:132px minmax(0,1fr)}.sk .sktools{padding:10px}.sk .skgb{gap:5px}
 .sk.full{position:fixed;inset:0;z-index:200;background:#f6f8fc;padding:12px 14px;overflow:auto;box-sizing:border-box}.sk.full .skcv{width:min(100%,calc((100vh - 168px)*1.6667))}.sk.full .sktask{top:12px;max-height:calc(100vh - 24px)}.sk.full .sktools{top:12px}
 body.skfull .main-in,body.skfull #main,body.skfull .wrap{animation:none!important;transform:none!important;filter:none!important;will-change:auto!important}body.skfull #rail{display:none}
+@media(max-width:1000px){.sk .sktask{width:100%}}
+@media(max-width:860px){.sk .skmain{grid-template-columns:minmax(0,1fr)}.sk .sktools{position:static;flex-direction:column;gap:10px}.sk .skgb{grid-template-columns:repeat(4,minmax(0,1fr))}.sk .skt{min-height:48px}.sk .skcol{justify-content:space-between;flex:1 1 100%}.sk .skc{width:32px;height:32px}.sk .skse{flex:1 1 160px}.sk .skopts input[type=range]{height:32px}.sk .skseg button,.sk .skt2{min-height:40px}}
+.sk .skopts .skse{width:auto}
+@media(max-width:860px){.sk.full .sktask{display:none}.sk.full .skmain{gap:8px}.sk.full .skcv{width:100%}}
