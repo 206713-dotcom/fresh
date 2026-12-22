@@ -1,0 +1,25 @@
+/* Fresh homepage: the Krillion section, after "All subjects". Uses the homepage's own colour tokens. */
+.krill-home { padding: clamp(1rem, 3vw, 2rem) 0 clamp(2rem, 5vw, 4rem); background: var(--paper, #eef2ea); }
+.krill-dive {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 5vw, 4rem); align-items: center;
+  overflow: hidden; padding: clamp(1.6rem, 5vw, 4rem); border-radius: calc(var(--radius, 1.1rem) * 1.6);
+  background: linear-gradient(180deg, var(--moss, #486e57), var(--brand, #203e32) 30%, var(--forest, #14302a) 62%, var(--night, #0e211b)); color: var(--on-dark, #f3f6ea);
+}
+.krill-dive h2 { margin: 0; font: 400 clamp(3.6rem, 10vw, 7.4rem)/.95 var(--fx, Anton, Impact, sans-serif); letter-spacing: 0; text-transform: uppercase; }
+.krill-dive .krill-say { max-width: 27rem; margin: .8rem 0 1.4rem; color: var(--on-dark-2, #c3d3c6); font-size: 1.1rem; line-height: 1.5; }
+.krill-go { display: inline-flex; align-items: center; min-height: 52px; padding: .7rem 1.5rem; border-radius: 999px; background: var(--lime, #e4eeb2); color: var(--brand, #203e32); font-size: 1.08rem; font-weight: 750; text-decoration: none; transition: transform .2s; }
+.krill-go:hover { transform: translateY(-2px); } .krill-go:active { transform: scale(.97); }
+/* one question, and how deep each answer goes */
+.krill-eg { position: relative; margin: 0; padding: 0 0 0 5.2rem; }
+.krill-eg > p { margin: 0 0 .5rem; font-size: 1.15rem; font-weight: 700; }
+.krill-eg ol { margin: 0; padding: 0; list-style: none; }
+.krill-eg li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .62rem 0; border-top: 1px solid #e4eeb229; font-size: 1.05rem; }
+.krill-eg li b { font-weight: 700; } .krill-eg li span { color: var(--on-dark-2, #c3d3c6); white-space: nowrap; }
+.krill-eg li:last-child b, .krill-eg li:last-child span { color: #ffd75e; }
+.krill-line { position: absolute; left: 2.2rem; top: 2.4rem; bottom: 1rem; width: 2px; background: linear-gradient(#e4eeb200, #e4eeb270 20%, #ffd75e); }
+.krill-swim { position: absolute; left: -.35rem; top: 2rem; width: 5.2rem; animation: krill-swim 9s ease-in-out infinite; }
+.krill-swim svg { display: block; width: 100%; height: auto; overflow: visible; transform: rotate(38deg); }
+@keyframes krill-swim { 0%, 8% { transform: none; } 55%, 78% { transform: translateY(7.6rem); } 100% { transform: none; } }
+@media (max-width: 760px) { .krill-dive { grid-template-columns: minmax(0, 1fr); } .krill-eg { margin-top: 1.2rem; padding-left: 4.6rem; } .krill-line { left: 1.8rem; } .krill-swim { left: -.7rem; width: 4.8rem; } }
+@media (prefers-reduced-motion: reduce) { .krill-swim { animation: none; } .krill-go { transition: none; } }
+.is-lite .krill-swim { animation: none; }
