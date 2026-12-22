@@ -152,8 +152,9 @@ export const more = (P, CHECK) => [
       P('No privacy: colleagues get on each other’s nerves.', 'privacy|irritat|alone|annoy|closely|same people'),
       P('Contact with home is unreliable.', 'internet|contact|communicat|connection|unreliable'),
       P('Missing important family events.', 'birthday|family|occasion|celebration|miss'),
+      P('It is bitterly cold, indoors and out.', 'cold|freez|froz|temperature|icy'),
     ],
-    model: 'With supplies arriving only twice a year, fresh food soon disappears, and washing is restricted because water is scarce. The wind roars constantly, makes every outdoor trip hazardous and sometimes traps everyone inside. For weeks in winter there is almost no daylight, and people struggle to sleep. The work never pauses: measurements must be taken around the clock, whatever the conditions. Broken equipment has to be repaired with anything available, and there is no trained medical help if someone is hurt. Living so closely with a handful of colleagues, without privacy, causes irritation. Contact with home is unreliable, and missing important family events is painful.' },
+    model: 'With supplies arriving only twice a year, fresh food soon disappears, and washing is restricted because water is scarce. The cold is severe, and the wind roars constantly, makes every outdoor trip hazardous and sometimes traps everyone inside. For weeks in winter there is almost no daylight, and people struggle to sleep. The work never pauses: measurements must be taken around the clock, whatever the conditions. Broken equipment has to be repaired with anything available, and there is no trained medical help if someone is hurt. Living so closely with a handful of colleagues, without privacy, causes irritation. Contact with home is unreliable, and missing important family events is painful.' },
 
   { id: 'summary-saturday', part: 'p1q2a', text: 'saturday', levels: ['sumR', 'sumW'], target: [0, 120], checklist: CHECK.summary,
     prompt: 'Summarise what young people can gain from having a part-time job, according to Text B. Write your summary in continuous prose, in your own words as far as possible, and in no more than 120 words. [15]',
@@ -497,13 +498,13 @@ Amira Hassan` },
       { ...P('Being forced can put people off for life.', 'put off|puts people off|for life|resent|never again'), b: 'B' },
       { ...P('Make it easy: information, bus fares, taster afternoons.', 'bus fare|fares|afternoon|taster|information|easy|easier'), b: 'B' },
     ],
-    model: `Good afternoon, everyone. Put up your hand if somebody has ever made you do something that you ended up enjoying. Now keep them up if somebody has ever made you do something and you’ve hated it ever since. That, in one school hall, is today’s debate.
+    model: `Good afternoon. Put up your hand if somebody has ever made you do something that you ended up enjoying. Now keep them up if somebody has ever made you do something and you’ve hated it ever since. That, in one school hall, is today’s debate.
 
 Those who support the fifty hours have a good story to tell. We’ve heard about Kieran, sent to a lunch club against his will, thrashed at chess by a man of ninety, and still going back two years later. I don’t doubt it, and I agree that some people must be pushed through a door before they know they like the room. I also agree that at the moment volunteering is easiest for those with time, money and a parent with a car. That isn’t fair.
 
 But one Kieran does not make a law. The student who works at the animal shelter saw what happened when twelve people arrived because they needed the hours: three were a gift, and nine had to be looked after like the animals. We’re told that charities are desperate for hands. They are not desperate for hands holding phones.
 
-We’re told, too, that maths is compulsory, so why not this? Because maths comes with a teacher, a classroom and a budget. Nobody has explained who would train and insure hundreds of thousands of us. And what about people in this hall who already get younger brothers and sisters to school, or work until ten at night to help with the rent? They are giving far more than fifty hours. We simply don’t give them a certificate.
+We’re told, too, that maths is compulsory, so why not this? Because maths comes with a teacher, a classroom and a budget. Nobody has explained who would train and insure hundreds of thousands of us. And what about people here who already get younger brothers and sisters to school, or work until ten at night to help with the rent? They are giving far more than fifty hours. We simply don’t give them a certificate.
 
 So I ask you to oppose the statement, but not to go home and forget about it. Let’s make the first step compulsory, not the whole journey: one afternoon a term, in school time, with the bus fare paid, when everybody tries something. After that, leave it to us. Some of you will never go back. But I think a lot of you will, and when you do, a charity will be getting something no law can supply: somebody who wants to be there. Thank you.` },
 
@@ -661,7 +662,7 @@ K is me.
 
 I stood in the middle of the bridge while people walked round me. The April before last, Noor had told us that the college had turned her down. She’d been quite funny about it. In May she had started at the bank, and in June there was a violin case on my bed with a ribbon round it. “They were having a sale,” she’d said.
 
-I remember almost nothing about the interview. They asked me why I wanted to play, and that I had prepared an answer about discipline. “Somebody thinks I should,” I said instead, and then I played, and I have never played like that before, not one note of it for me.
+I remember almost nothing about the interview. They asked me why I wanted to play, and I had prepared an answer about discipline. “Somebody thinks I should,” I said instead, and then I played, and I have never played like that before, not one note of it for me.
 
 Noor was in the kitchen when I got home, pretending to read. “Well?”
 
