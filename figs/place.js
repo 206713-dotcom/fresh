@@ -5,7 +5,7 @@
    the key words in lesson notes. */
 (() => {
   'use strict';
-  const me = document.currentScript, base = new URL('.', me.src), V = '1', subject = me.dataset.subject;
+  const me = document.currentScript, base = new URL('.', me.src), V = '2', subject = me.dataset.subject;
   let list = null, live = new Map(), kit = null, wait = 0;
   const js = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = new URL(f + '?v=' + V, base).href; s.dataset.subject = subject; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.appendChild(s); });
   const plain = s => s.toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();
@@ -41,7 +41,7 @@
       const after = find(p); if (!after) continue;
       const host = document.createElement('div');
       host.className = 'fresh-fig'; host.dataset.fig = id; host.setAttribute('role', 'region'); host.setAttribute('aria-label', title);
-      host.style.cssText = 'display:block;margin:20px 0;max-width:1160px;min-height:320px;clear:both;grid-column:1/-1;text-align:left';
+      host.style.cssText = 'display:block;margin:20px 0;max-width:1160px;min-height:320px;clear:both;grid-column:1/-1;column-span:all;text-align:left';
       after.after(host);
       live.set(id, { host, ok: () => at.some(a => { const g = here(); return g === a[0] || g.startsWith(a[0] + '/'); }), stop: window.FreshFig.put(host, subject) });
     }
@@ -49,7 +49,7 @@
   const soon = () => { if (!wait) wait = setTimeout(scan, 120); };
   if (matchMedia('(max-width: 700px)').matches) js('zoom.js').catch(() => { });
   const look = document.createElement('link'); look.rel = 'stylesheet'; look.href = new URL('../fresh-notes.css?v=' + V, base).href; document.head.appendChild(look);
-  if (['english', 'sat', 'python', 'dtg'].includes(subject)) js('words.js').catch(() => { });
+  if (['english', 'sat', 'python', 'dtg', 'literature', 'ielts', 'mandarin', 'sociology', 'music'].includes(subject)) js('words.js').catch(() => { });
   js('places.js').then(() => {
     list = (window.FRESH_FIGS || {})[subject] || []; if (!list.length) return;
     new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
