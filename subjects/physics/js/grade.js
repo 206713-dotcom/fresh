@@ -13,7 +13,7 @@
     return String(s || '')
       .replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)/g, (m) => '^' + [...m].map((c) => SUP[c]).join(''))
       .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => SUB[c])
-      .normalize('NFKC').replace(/[−–—]/g, '-').replace(/[×⋅·]/g, '*')
+      .normalize('NFKC').replace(/\u2044/g, '/').replace(/[−–—]/g, '-').replace(/[×⋅·]/g, '*')
       .replace(/\*\*(.+?)\*\*/g, '$1')
       .replace(/(?<=\d\s*(?:[a-zA-ZµμΩ]+(?:\^?-?\d)?\s+)*(?:[kc]?ms|k?m|cm|mm|s|kg|g|K|A|C|mol))-([1-4])(?![\d.\w])/g, '^-$1')       // typed without a raised minus: 12 m s-1
       .replace(/(?<=\d\s*(?:[kM]?g\s+)?[kc]?m)s\^\s*(-[1-4])(?![\d.\w])/g, ' s^$1')                                      // 12 ms^-1 is metres per second
@@ -210,6 +210,8 @@
       const before = T.slice(0, n.at), after = T.slice(n.end);
       n.work = !model && !n.given && (/(?:[\p{L}\p{N})\]]\s*[+*/÷^]|\d\s*-)\s*$/u.test(before) || /^\s*(?:[+*/÷^=]|-\s*\d|→|=>|->)/.test(after) || /^[\s,]*(?:so|therefore|hence|thus|giving|which gives)\b/i.test(after));
     });
+    /* what a written-out calculation comes to: "1.5 × 0.20 = 0.30 N m" */
+    if (!model) N.forEach((n) => { n.calc = /\d[^\n;,=]*[+*\/÷^-][^\n;,=]*=\s*$/.test(T.slice(0, n.at)); });
     const C = N.filter((n) => !n.given && !n.work);
     C.work = N.filter((n) => n.work);
     const mask = (x, y) => { let t = T.slice(x, y); N.filter((n) => (n.given || n.work) && n.at >= x && n.end <= y).sort((a, b) => b.at - a.at).forEach((n) => { t = t.slice(0, n.at - x) + (n.given ? ' ' + vkey(n.v) + ' ' : ' ') + t.slice(n.end - x); }); return t; };
@@ -276,6 +278,8 @@
       free(s.u ? dimKey(s.u) : null).filter((e) => !e.ord).forEach((e) => { const r = sameVal(s, e); if (right(r) && RANK[r] > br) { br = RANK[r]; best = e; } });
       if (best) { own[best.i] = j; how[best.i] = 'value'; s.part = best.i; }
     });
+    /* the value stated best answers the part: "0.25 × 5.0 × 0.20 = 0.25 N", not the first 0.25 */
+    S.forEach((s, j) => { if (s.part == null && s.again == null) E.forEach((e, i) => { if (how[i] === 'value' && RANK[sameVal(s, e)] > RANK[sameVal(S[own[i]], e)]) { S[own[i]].part = null; own[i] = j; s.part = i; } }); });
     /* 3. what is left, in the order of the question: first numbers whose unit is of a kind still to be answered, then
        bare numbers (any part), and last a unit of a kind no part has, so that its clash is reported */
     const put = (s, j, F) => { if (s.part != null || s.again != null || !F.length) return; own[F[0].i] = j; how[F[0].i] = 'order'; s.part = F[0].i; };
@@ -302,6 +306,7 @@
       if (s.part != null) return;
       if (s.again != null) { if (!right(sameVal(s, E[s.again]))) extra.push(s); return; }
       if (parts.some((x) => right(x.r) && right(sameVal(s, x.e)))) return;      // the same value again, perhaps in another unit
+      if (s.calc && parts.some((x) => right(x.r) && x.s.at > s.at)) return;      // a step on the way to a right answer
       if (!s.lab.size) extra.push(s);
     });
     const nOk = parts.filter((x) => right(x.r)).length, hits = parts.filter((x) => x.r).length;
