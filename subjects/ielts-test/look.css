@@ -28,7 +28,7 @@ h1, h2, h3 { letter-spacing: -.015em; }
 .tr-front::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(5, 42, 40, .82) 0%, rgba(5, 42, 40, .6) 30%, rgba(5, 42, 40, 0) 52%); }
 .tr-front-in { box-sizing: border-box; width: min(1180px, 100%); margin: 0 auto; padding: 34px clamp(20px, 3vw, 28px); display: grid; gap: 16px; } .tr-front-in > * { max-width: 480px; }
 .tr-front .kicker { color: #a9dccd; font-size: 16px; } .tr-front h1 { font-weight: 600; font-size: clamp(38px, 4.1vw, 58px); line-height: 1.04; letter-spacing: -.028em; } .tr-front-in > p:not(.kicker) { font: 400 17.5px/1.55 var(--body); color: #e3f1ea; max-width: 440px; }
-.tr-page { max-width: 1180px; padding-top: 30px; gap: 22px; }
+.tr-page.wide { max-width: 1400px; } .tr-page:not(.wide):not(.tr-narrow) { max-width: 1180px; } .tr-page { padding-top: 30px; gap: 22px; }
 .tr-tests { gap: 22px; }
 .tr-test { padding: 0; overflow: hidden; border: 0; border-radius: 22px; gap: 0; } .tr-cover { height: 200px; overflow: hidden; background: var(--night); } .tr-test-in { padding: 22px 26px 26px; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .tr-test h2 { font-size: 30px; } .tr-topics { font-size: 17px; line-height: 1.5; color: var(--ink); } .tr-has { font-size: 15px; color: var(--ink-2); }
@@ -82,6 +82,7 @@ body[data-sk] .tr-page:not(:has(.tr-sk)):not(:has(.tr-intro)) { padding-top: 18p
 @media (max-width: 900px) {
   .tr-front { min-height: 0; align-items: end; padding-top: 330px; } .tr-front .art { height: 380px; } .tr-front::after { background: linear-gradient(180deg, rgba(10, 65, 61, 0) 260px, #0a413d 372px); } .tr-front { background: #0a413d; } .tr-front-in > *, .tr-front-in > p:not(.kicker) { max-width: 640px; }
   .tr-cover { height: 240px; } .study ol { grid-template-columns: minmax(0, 1fr); } .study li:last-child:nth-child(odd) { grid-column: auto; }
+  .tr-report-in { grid-template-columns: minmax(0, 1fr); } .tr-report-art { order: -1; min-height: 400px; margin: 0 -28px; } .tr-report-art::after { inset: auto 0 0 0; width: auto; height: 34%; background: linear-gradient(0deg, #0a4441, rgba(10, 68, 65, 0)); } .tr-report-top { padding: 0 0 84px; margin-top: -8px; } .tr-report h1 { grid-template-columns: auto 1fr; align-items: end; gap: 0 14px; } .tr-report h1 b { font-size: 112px; order: -1; }
   .has-report .bands { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bands div:nth-child(3) { border-left: 0 !important; } .bands div:nth-child(n + 3) { border-top: 1px solid var(--line-2) !important; }
 }
 @media (max-width: 620px) {
@@ -91,7 +92,7 @@ body[data-sk] .tr-page:not(:has(.tr-sk)):not(:has(.tr-intro)) { padding-top: 18p
   .tr-intro { padding: 0 20px 24px; } .tr-intro-art { margin: 0 -20px 4px; height: 176px; } .tr-intro h1 { font-size: 40px; }
   .tr-tabs button { padding: 0 11px; font-size: 14.5px; min-height: 42px; } .tr-tabs small { font-size: 13px; }
   .speak-art { width: 96px; height: 72px; right: 16px; } .speak > .kicker:first-of-type, .speak .lead { padding-right: 112px; } .speak .ask { padding-right: 0; padding-top: 14px; font-size: 23px; min-height: 0; }
-  .tr-report-in { grid-template-columns: minmax(0, 1fr); } .tr-report-art { order: -1; min-height: 236px; margin: 0 -16px; } .tr-report-art::after { inset: auto 0 0 0; width: auto; height: 34%; background: linear-gradient(0deg, #0a4441, rgba(10, 68, 65, 0)); } .tr-report-top { padding: 0 0 84px; margin-top: -8px; } .tr-report h1 { grid-template-columns: auto 1fr; align-items: end; gap: 0 14px; } .tr-report h1 b { font-size: 112px; order: -1; }
+  .tr-report-art { min-height: 236px; } .tr-report h1 b { font-size: 112px; }
   .has-report .bands div { padding: 14px 14px 16px; } .bands .mark { width: 22px; height: 22px; } .bands span { font-size: 16px; } .bands b { font-size: 44px; } .scale i { height: 11px; } .has-report .bands div { grid-template-columns: auto 1fr; } .bands small { grid-column: 1 / -1; }
   .study a { grid-template-columns: 104px minmax(0, 1fr); gap: 1px 14px; padding-right: 14px; } .study span { font-size: 17.5px; } .tr-sk { padding-top: 0; } .tr-sk > h2 { margin: 0 -18px 4px; padding: 14px 18px; font-size: 24px; } .tr-sk > h2 .score { font-size: 15.5px; text-align: right; }
   .types li { grid-template-columns: minmax(0, 1fr) auto; } .types .meter { grid-column: 1 / -1; grid-row: 2; }

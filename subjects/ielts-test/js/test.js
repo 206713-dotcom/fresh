@@ -133,7 +133,7 @@
       const I = INTRO[sk];
       view.innerHTML = `<div class="tr-page tr-narrow"><section class="tr-card tr-intro"><div class="tr-intro-art">${ART.skill(sk)}</div><p class="kicker">${esc(T.title)}${RUN.secs.length > 1 ? ` · section ${RUN.at + 1} of ${RUN.secs.length}` : ''}</p><h1>${I[0]}</h1><p class="tr-sub">${I[1]}</p><ul>${I[2].map(x => `<li>${x}</li>`).join('')}</ul>
         ${sk === 'L' || sk === 'S' ? `<p class="tr-row"><button class="btn ghost small" data-act="sound">Check the sound</button><span class="muted" id="noVoice" ${Voice.has() ? 'hidden' : ''}>No English voice found on this device${sk === 'L' ? ': you will be able to read each script instead.' : '.'}</span></p>` : ''}
-        <div class="tr-row"><button class="btn" data-act="begin">Start ${I[0]}</button><a class="btn ghost" href="#home">Not now</a></div></section></div>`;
+        <div class="tr-row"><button class="btn" data-act="begin">Start ${I[0]}</button><a class="btn ghost" href="#home">Not now</a></div></section></div>`; window.scrollTo(0, 0);
       return;
     }
     ({ L: vListening, R: vReading, W: vWriting, S: vSpeaking })[sk](T);
@@ -392,7 +392,7 @@
     view.innerHTML = `<header class="tr-report"><div class="tr-report-in"><div class="tr-report-top"><p class="kicker">${esc(r.title)} · ${new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
         ${r.overall != null ? `<h1>Overall band <b>${fmtBand(r.overall)}</b></h1>` : `<h1>${NAME[r.secs[0]]} band <b>${fmtBand(r.bands[r.secs[0]])}</b></h1>`}
         <p class="muted">An estimate for practice, not an examiner's score.${C.L && Object.keys(r.read || {}).length ? ' Some Listening scripts were read, not heard, so that band flatters you.' : ''}</p></div>
-        <div class="tr-report-art">${main >= 1 ? ART.climb({ band: main, view: '330 14 950 560' }) : ART.room()}</div></div></header><div class="tr-page has-report">
+        <div class="tr-report-art">${main >= 1 ? ART.climb({ band: main, view: '330 14 950 560', par: main < 5 ? 'xMinYMax slice' : '' }) : ART.room()}</div></div></header><div class="tr-page has-report">
         <div class="bands">${['L', 'R', 'W', 'S'].filter(k => r.bands[k] != null).map(k => `<div ${hue(k)}>${ART.mark(k)}<span>${NAME[k]}</span>${r.raw[k] != null ? `<small>${r.raw[k]} / 40</small>` : `<small>estimate</small>`}<b>${fmtBand(r.bands[k])}</b>${scale(r.bands[k])}</div>`).join('')}</div>
       <section class="tr-card study"><h2>What to study next</h2>${r.study.length ? `<ol>${r.study.map(s => { const L = by[s.id]; return `<li ${hue({ l: 'L', r: 'R', w: 'W', s: 'S', g: 'lang' }[s.id[0]])}><a href="${LESSONS}#${s.id}">${ART.lesson(s.id, { l: 'L', r: 'R', w: 'W', s: 'S', g: 'lang' }[s.id[0]])}<b>${L ? esc(L.stage + ' ' + L.code) : esc(s.id)}</b><span>${L ? esc(L.title) : 'Open the lesson'}</span><small>${esc(s.why)}</small></a></li>`; }).join('')}</ol><p class="muted">The same list is on the IELTS lessons home page.</p>` : '<p>Nothing stood out as weak. Try another test, or look at the answers you lost below.</p>'}</section>
       ${['L', 'R'].filter(k => C[k]).map(k => `<section class="tr-card tr-sk" ${hue(k)}><h2>${ART.mark(k)}${NAME[k]} <i class="score">${C[k].raw} / 40 · band ${fmtBand(C[k].band)}</i></h2><ul class="types">${typeRows(C[k])}</ul>${reviewHtml(T, k, C[k], r)}</section>`).join('')}
