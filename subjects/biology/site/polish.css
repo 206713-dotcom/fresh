@@ -275,7 +275,6 @@ html.menu-open, html.zoom-open { overflow: hidden; }
   .films-grid { grid-template-columns: minmax(0, 1fr); }
 }
 /* films on the Films page are drawn when they come near the screen; until then they keep their place */
-:is([data-tfilm], [data-lfilm], [data-sfilm]):not([data-on]) { aspect-ratio: 16 / 12; border-radius: 22px; background: linear-gradient(160deg, #0a383c, #06272b); }
 .film-jump { margin: -6px 0 18px; } .film-jump select { max-width: 520px; }
 .pr-more-row { justify-content: center; margin-top: 14px; }
 /* the start screen's idea chips sit above the floating GIS Points button */
@@ -318,6 +317,7 @@ html.menu-open, html.zoom-open { overflow: hidden; }
 .film-rows summary small, .syl-fold > summary small { font: 500 13px var(--display); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .film-rows summary i { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--fresh); color: #fbfde9; } .film-rows summary i svg { width: 15px; height: 15px; }
 .film-rows .film { margin: 4px 10px 12px; }
+.film-rows details > .hm-note { margin: 0; padding: 0 14px 12px; } .film-topic .film-rows .film { max-width: 720px; margin-inline: auto; } @media (max-width: 760px) { .film-topic .film-rows .film { margin-inline: 10px; } }
 .syl-fold > summary::after, .tb-fold > summary::after { content: ""; width: 8px; height: 8px; flex: none; margin: -4px 3px 0 auto; border: solid var(--ink-3); border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
 .syl-fold[open] > summary::after, .tb-fold[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
 .syl-fold .syl-box { padding: 4px 12px 12px; margin: 0; }

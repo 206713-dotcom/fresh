@@ -132,6 +132,12 @@ function askOf(l, h, qs, cards) {
 }
 const askHtml = a => !a ? '' : a.q ? `<section class="part-ask"><h3>Quick question</h3><div class="quiz">${qHtml(a.q)}</div></section>`
   : `<section class="part-ask"><h3>Say it before you look</h3><div class="recall"><p>${esc(a.c[0])}</p><details><summary>Show the answer</summary><p>${esc(a.c[1])}</p></details></div></section>`;
+// a film as one line, its title and length: the player is made the first time the line is opened
+const filmRow = (f, attr, note = '') => `<details ${attr}><summary><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i><span>${esc(f.title)}</span><small>${BioFilms.length(f)}</small></summary><div></div>${note ? `<p class="hm-note">${note}</p>` : ''}</details>`;
+const openRow = (el, mount) => el.addEventListener('toggle', () => {
+  if (!el.open) { const pp = $('.film-pp', el); if (pp && pp.textContent !== '▶') pp.click(); return; }
+  if (!el.dataset.on) { el.dataset.on = '1'; mount($('div', el)); }
+});
 function vSub(l, o = {}) {
   const t = TOPIC[l.topicId];
   document.title = `${l.code} ${l.title} · Fresh Biology`;
@@ -160,7 +166,7 @@ function vSub(l, o = {}) {
   const modAt = placeFigs(secs, mods.map(m => MODEL_WORDS[m] || Models.names[m] || m));
   const labs = k === 0 ? BioLab.list.filter(z => z.topic === t.id) : [];
   const askQs = questions.filter(q => l.from.includes(q.lessonId) && eligible(q)), asks = secs.map(z => (whole ? null : askOf(l, z.h, askQs, cards)));
-  const filmsHtml = films.length ? `<div class="film-rows"><h3>${films.length > 1 ? 'Films' : 'Film'}</h3>${films.map((f, i) => `<details data-film="${i}"><summary><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i><span>${esc(f.title)}</span><small>${BioFilms.length(f)}</small></summary><div></div></details>`).join('')}</div>` : '';
+  const filmsHtml = films.length ? `<div class="film-rows"><h3>${films.length > 1 ? 'Films' : 'Film'}</h3>${films.map((f, i) => filmRow(f, `data-film="${i}"`)).join('')}</div>` : '';
   const sylHtml = objs.length ? `<details class="syl-fold"><summary><span>What the syllabus says</span><small>${plural(objs.length, 'point')}</small></summary><div class="syl-box">${objs.map(o => `<div class="syl-obj"><span class="syl-id">${esc(o.id)}</span><span class="syl-tier ${o.tier}">${o.tier === 'core' ? 'Core' : 'Supplement'}</span><p>${esc(o.text)}</p></div>`).join('')}<p class="hm-note">From the Cambridge IGCSE Biology 0610 syllabus for 2026–2028. <a href="#coverage">See every objective</a>.</p></div></details>` : '';
   const steps = [
     ...secs.map((z, i) => ({ h: z.h || 'Notes', cls: 'notes sub-notes', i, html: `${z.tier === 'supplement' ? '<p class="sub-codes">Extended</p>' : ''}${z.html}${figsAt(i)}<div class="bio-art-slot" data-slot="${i}"></div>${mods.filter((_, j) => modAt[j] === i).map(m => `<div class="fig" data-fig="${m}"></div>`).join('')}${askHtml(asks[i])}${i === secs.length - 1 ? labs.map(q => `<a class="lab-link panel" href="#lab/${q.id}"><span class="live-dot">Practical</span><b>${esc(q.title)}</b><span>${esc(q.aim)}</span></a>`).join('') : ''}` })),
@@ -185,12 +191,7 @@ function vSub(l, o = {}) {
     <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${whole ? names.map((z, i) => `<a href="#${l.id}/${i + 1}" data-sec="${i + 1}"><span>${i + 1}. ${esc(z)}</span></a>`).join('') : partList(l.id, names)}<button type="button" class="chip" data-whole="${whole ? 0 : 1}">${whole ? 'Show one part at a time' : 'Show the whole lesson'}</button></div></aside></div>`;
   CUR = { l };
   requestAnimationFrame(() => { const on = $('.rail.side a.is-on', view), box = on && on.closest('.rail'); if (box && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, on.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 3); });
-  // a film's player is made the first time its row is opened
-  $$('[data-film]', view).forEach(el => el.addEventListener('toggle', () => {
-    if (!el.open) { const pp = $('.film-pp', el); if (pp && pp.textContent !== '▶') pp.click(); return; }
-    if (el.dataset.on) return; el.dataset.on = '1'; const f = films[+el.dataset.film], v = f === first ? BioFilms.VOICED[t.id] : null;
-    cleanups.push(BioFilms.mount($('div', el), f, v ? { voice: v, base: `audio/${t.id}/` } : {}));
-  }));
+  $$('[data-film]', view).forEach(el => openRow(el, box => { const f = films[+el.dataset.film], v = f === first ? BioFilms.VOICED[t.id] : null; cleanups.push(BioFilms.mount(box, f, v ? { voice: v, base: `audio/${t.id}/` } : {})); }));
   $$('[data-still]', view).forEach(cv => { cv._scene = diags[+cv.dataset.still]; });
   // what a part needs drawing or wiring is done the first time it is shown
   const open = (i, el) => {
@@ -512,14 +513,13 @@ function vFilms() {
   const lessonFilms = t => { const seen = new Set(); return lessonsOf(t).flatMap(l => filmsOfLesson(l).map((f, k) => ({ l, f, k }))).filter(x => !seen.has(x.f.title) && seen.add(x.f.title)); };
   const ts = topics.filter(t => filmOf(t) || subFilms(t).length || lessonFilms(t).length), nSub = ts.reduce((a, t) => a + subFilms(t).length, 0), subTs = ts.filter(t => subFilms(t).length).map(t => t.n);
   const tList = ns => ns.length > 1 ? `Topics ${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}` : `Topic ${ns[0]}`;
-  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Films']])}<header class="page-head"><h1>Films</h1><p>${(() => { const n = ts.reduce((a, t) => a + (filmOf(t) ? 1 : 0) + lessonFilms(t).length, 0); return n ? `${plural(n, 'short narrated film')} across the 21 syllabus topics${nSub ? `, and ${plural(nSub, 'subtopic video')}, ${subTs.length >= topics.length ? 'one for every syllabus subtopic' : `each on one syllabus subtopic (so far for ${tList(subTs)}; the other topics' subtopic videos are still being made)`}` : ''}. They are read aloud by your device's own voice (none is recorded yet), and the captions are real text with the full script underneath, so every film works without sound. Only one plays at a time.` : 'The films are on their way.'; })()}</p></header>${ts.length > 3 ? `<div class="filterbar film-jump"><select class="pr-select" id="filmJump" aria-label="Jump to a topic's films"><option value="">Jump to a topic…</option>${ts.map(t => `<option value="${t.id}">Topic ${t.n} · ${esc(t.name)}</option>`).join('')}</select></div>` : ''}${ts.map(t => `<section class="film-topic" id="films-${t.id}"><h2><a href="#${t.id}">Topic ${t.n} · ${esc(t.name)}</a></h2>${subFilms(t).length ? `<h3 class="film-sub-h">Subtopic videos</h3><div class="films-grid film-subs">${subFilms(t).map((f, k) => `<div><div data-sfilm="${t.id}|${k}"></div><p class="hm-note" style="margin-top:8px">${f.lessonId && BY[f.lessonId] ? `<a href="#${f.lessonId}">Lesson: ${esc(BY[f.lessonId].title)}</a>` : ''}</p></div>`).join('')}</div><h3 class="film-sub-h">More films</h3>` : ''}<div class="films-grid">${filmOf(t) ? `<div><div data-tfilm="${t.id}"></div><p class="hm-note" style="margin-top:8px">The whole topic</p></div>` : ''}${lessonFilms(t).map(({ l, k }) => `<div><div data-lfilm="${l.id}|${k}"></div><p class="hm-note" style="margin-top:8px"><a href="#${l.id}">${num(l)} ${esc(l.title)}</a></p></div>`).join('')}</div></section>`).join('')}</div>`;
-  const mountOne = el => { if (el.dataset.on) return; el.dataset.on = '1';
-    if (el.dataset.tfilm) { const t = TOPIC[el.dataset.tfilm], f = filmOf(t), v = BioFilms.VOICED[t.id]; cleanups.push(BioFilms.mount(el, f, v ? { voice: v, base: `audio/${t.id}/` } : {})); }
-    else if (el.dataset.lfilm) { const [lid, k] = el.dataset.lfilm.split('|'); cleanups.push(BioFilms.mount(el, filmsOfLesson(BY[lid])[+k])); }
-    else { const [tid, k] = el.dataset.sfilm.split('|'); cleanups.push(BioFilms.mount(el, subFilms(TOPIC[tid])[+k])); } };
-  const all = $$('[data-tfilm], [data-lfilm], [data-sfilm]', view);
-  if (window.IntersectionObserver) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); mountOne(e.target); } }), { rootMargin: '900px 0px' }); all.forEach(el => io.observe(el)); cleanups.push(() => io.disconnect()); } else all.forEach(mountOne);
-  const pick = $('#filmJump'); if (pick) pick.addEventListener('change', () => { const sec = document.getElementById('films-' + pick.value); if (sec) { all.filter(el => sec.contains(el)).forEach(mountOne); requestAnimationFrame(() => sec.scrollIntoView({ block: 'start', behavior: 'instant' })); } });
+  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Films']])}<header class="page-head"><h1>Films</h1><p>${(() => { const n = ts.reduce((a, t) => a + (filmOf(t) ? 1 : 0) + lessonFilms(t).length, 0); return n ? `${plural(n, 'short narrated film')} across the 21 syllabus topics${nSub ? `, and ${plural(nSub, 'subtopic video')}, ${subTs.length >= topics.length ? 'one for every syllabus subtopic' : `each on one syllabus subtopic (so far for ${tList(subTs)}; the other topics' subtopic videos are still being made)`}` : ''}. They are read aloud by your device's own voice (none is recorded yet), and the captions are real text with the full script underneath, so every film works without sound. Tap one to open it.` : 'The films are on their way.'; })()}</p></header>${ts.length > 3 ? `<div class="filterbar film-jump"><select class="pr-select" id="filmJump" aria-label="Jump to a topic's films"><option value="">Jump to a topic…</option>${ts.map(t => `<option value="${t.id}">Topic ${t.n} · ${esc(t.name)}</option>`).join('')}</select></div>` : ''}${ts.map(t => `<section class="film-topic" id="films-${t.id}"><h2><a href="#${t.id}">Topic ${t.n} · ${esc(t.name)}</a></h2><div class="film-rows">${subFilms(t).length ? `<h3>Subtopic videos</h3>${subFilms(t).map((f, k) => filmRow(f, `data-sfilm="${t.id}|${k}"`, (l => l ? `<a href="#${l.id}">Lesson: ${num(l)} ${esc(l.title)}</a>` : '')(BY[subId(f.subtopic)] || BY[f.lessonId]))).join('')}` : ''}${filmOf(t) || lessonFilms(t).length ? '<h3>More films</h3>' : ''}${filmOf(t) ? filmRow(filmOf(t), `data-tfilm="${t.id}"`, 'The whole topic') : ''}${lessonFilms(t).map(({ l, f, k }) => filmRow(f, `data-lfilm="${l.id}|${k}"`, `<a href="#${l.id}">Lesson: ${num(l)} ${esc(l.title)}</a>`)).join('')}</div></section>`).join('')}</div>`;
+  $$('[data-tfilm], [data-lfilm], [data-sfilm]', view).forEach(el => openRow(el, box => {
+    if (el.dataset.tfilm) { const t = TOPIC[el.dataset.tfilm], v = BioFilms.VOICED[t.id]; cleanups.push(BioFilms.mount(box, filmOf(t), v ? { voice: v, base: `audio/${t.id}/` } : {})); }
+    else if (el.dataset.lfilm) { const [lid, k] = el.dataset.lfilm.split('|'); cleanups.push(BioFilms.mount(box, filmsOfLesson(BY[lid])[+k])); }
+    else { const [tid, k] = el.dataset.sfilm.split('|'); cleanups.push(BioFilms.mount(box, subFilms(TOPIC[tid])[+k])); }
+  }));
+  const pick = $('#filmJump'); if (pick) pick.addEventListener('change', () => { const sec = document.getElementById('films-' + pick.value); if (sec) sec.scrollIntoView({ block: 'start', behavior: 'instant' }); });
 }
 
 // the Biology Lab: the 0610 practicals as interactive investigations
