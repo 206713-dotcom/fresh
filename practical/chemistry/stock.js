@@ -90,7 +90,7 @@ window.STOCK = {
     app(0, 0, [-3, 0, 3], 'goggles', 'Safety goggles', 'goggles', 'Protects your eyes. Wear them for every practical.', { r: 0.9, h: 0.8 });
     app(1, 0, [-2.7, 2.7], 'bunsen', 'Bunsen burner', 'bunsen', 'Heats things. Put it on a student bench, next to a gas tap.', { r: 1.1, h: 3.1 });
     app(1, 1, [-2.8, 2.8], 'tripod', 'Tripod and gauze', 'tripod', 'Stands over a Bunsen burner and holds a beaker or basin.', { r: 1.45, h: 4.35 });
-    app(2, 0, [-2.4, 2.4], 'loop', 'Wire loop', 'loop', 'For flame tests. Clean it, dip it in a salt, hold it in the flame.', { r: 1.2, h: 0.5, lie: true, tip: [1.75, 0.1, 0] });
+    app(2, 0, [-2.4, 2.4], 'loop', 'Wire loop', 'loop', 'For flame tests. Clean it, dip it in a salt, hold it in the flame.', { r: 1.2, d: 0.5, h: 0.5, lie: true, tip: [1.75, 0.1, 0] });
     app(2, 1, [-2.4, 2.4], 'splint', 'Wooden splints', 'splint', 'For testing hydrogen (lighted) and oxygen (glowing).', { model: 'splints', live: 'splint', r: 0.7, h: 2.5, lie: true, tip: [1.3, 0.05, 0] });
     app(3, 0, [0], 'rack', 'Test tube rack', 'rack', 'Holds six test tubes upright.', { r: 3.2, h: 1.95, d: 0.8 });
     app(3, 1, [-3.4, -2.4, -1.4], 'tube', 'Test tube', 'ves', 'For small-scale tests. Stand it in a rack.', { r: 0.42, h: 3 });

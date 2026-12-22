@@ -28,9 +28,9 @@
     quiz('What colour shows that protein is present?', 'Purple', 'Blue', 'Brick-red', 'Blue-black')],
   ['Protein: biuret solution turns from blue to purple', 'No protein: it stays blue']);
   guide(T1, 'fat', 'Test for fats and oils', 'The ethanol emulsion test', ['goggles', 'rack', 'tube', 'crisps', 'eth', 'water'], [
-    ...rackUp(1), { t: 'Put some crushed crisps in the tube', f: 'crisps', ok: added('crisps') }, { t: 'Add 1 cm depth of ethanol', s: 'The fat dissolves in the ethanol. Keep ethanol away from flames.', f: 'eth', ok: both('crisps', 'eth') }, { t: 'Add 1 cm depth of water', s: 'Watch what forms.', f: 'water', ok: () => did(/emulsion/) },
+    ...rackUp(1), { t: 'Put some crushed crisps in the tube', f: 'crisps', ok: added('crisps') }, { t: 'Add 1 cm depth of ethanol', s: 'Shake it. The fat dissolves in the ethanol. Keep ethanol away from flames.', f: 'eth', ok: both('crisps', 'eth') }, { t: 'Add 1 cm depth of water', s: 'Watch what forms.', f: 'water', ok: () => did(/emulsion/) },
     quiz('What did you see?', 'A cloudy white emulsion', 'A purple colour', 'A clear solution')],
-  ['Fat or oil: a cloudy white emulsion forms', 'No fat: no white emulsion']);
+  ['Fat or oil: a cloudy white emulsion forms', 'No fat: no white emulsion', 'In an exam, say: shake with ethanol, let the bits settle, then pour only the liquid into water']);
   guide(T1, 'vitaminc', 'Test for vitamin C', 'DCPIP loses its blue colour', ['goggles', 'rack', 'tube*2', 'dcpip', 'lemon', 'water'], [
     ...rackUp(2), { t: 'Pour 1 cm depth of DCPIP into both tubes', f: 'dcpip', ok: added('dcpip', 2) }, { t: 'Add a few drops of lemon juice to one', f: 'lemon', ok: () => did(/DCPIP turns colourless/) }, { t: 'Add a few drops of water to the other', s: 'This is the control.', f: 'water', ok: both('dcpip', 'water') },
     quiz('Why is water added to the second tube?', 'As a control, to compare with', 'To cool it down', 'To dissolve the DCPIP')],
@@ -89,7 +89,7 @@
     ...rackUp(1), { t: 'Pour limewater into the test tube', s: 'Fill about a third.', f: 'lime', ok: added('lime') }, ...bath(40), { t: 'Stand the boiling tube in the bath', f: 'bath', ok: () => L.all('btube').some(b => b.parent && b.parent.kind === 'bath') },
     { t: 'Add yeast suspension and glucose solution to it', s: 'Fill about a third with each.', f: () => L.whereIs(added('yeast')() ? 'glu1' : 'yeast'), ok: both('yeast', 'glu1') }, { t: 'Lead the gas into the limewater', s: 'Hold the delivery tube, click the boiling tube, then click the test tube.', f: 'delivery', ok: () => L.items.some(i => i.link && i.link.to) }, { t: 'Wait for the limewater to change', s: 'The yeast needs a little time.', f: 'tube', ok: () => did(/limewater turns milky/) },
     quiz('What does the milky limewater show?', 'Yeast gives off carbon dioxide', 'Yeast gives off oxygen', 'Yeast takes in carbon dioxide')],
-  ['Anaerobic respiration in yeast: glucose → alcohol + carbon dioxide', 'Carbon dioxide turns limewater milky']);
+  ['Without oxygen, yeast respires: glucose → alcohol + carbon dioxide', 'A layer of oil on top keeps the air out', 'Carbon dioxide turns limewater milky']);
 
   const X = K.by.x;
   guide(T5, 'mystery', 'What is in food X?', 'A different food every visit. Test it like a practical exam', ['goggles', 'x', 'rack', 'tube*3', 'iodine', 'biu', 'ben'], [

@@ -64,7 +64,7 @@
   const letter = i => `(${'abcdefghij'[i]})`;
   function ask(p, i) {
     let a = '';
-    if (p.nums) a = `<div class="x-nums">${p.nums.map(([l, , , u], j) => `<label>${l ? `<span>${l}</span>` : ''}<input type="text" inputmode="decimal" autocomplete="off" data-n="${j}" aria-label="${esc(String(l || 'Answer').replace(/<[^>]+>/g, ''))}">${u ? `<span>${u}</span>` : ''}</label>`).join('')}</div>`;
+    if (p.nums) a = `<div class="x-nums">${p.nums.map(([l, , , u], j) => `<label>${l ? `<span>${l}</span>` : ''}<input type="text" inputmode="${p.nums.some(q => q[1] < 0) ? 'text' : 'decimal'}" autocomplete="off" data-n="${j}" aria-label="${esc(String(l || 'Answer').replace(/<[^>]+>/g, ''))}">${u ? `<span>${u}</span>` : ''}</label>`).join('')}</div>`;
     else if (p.pick) a = `<div class="x-pick">${p.pick.map((o, j) => `<button type="button" data-pick="${j}" aria-pressed="false">${o}</button>`).join('')}</div>`;
     else if (p.plot) a = `<p class="x-tip">Click the grid to put a cross on it. Click a cross to take it away.</p><div class="x-plot" data-plot>${X.graph(p.plot, {})}</div>`;
     else a = `<textarea rows="${Math.min(7, Math.max(2, p.m + 1))}" aria-label="Your answer to part ${letter(i)}"></textarea>`;
@@ -75,24 +75,26 @@
     box.innerHTML = `<div class="x-ctx">${set.ctx}</div>${set.parts.map(ask).join('')}<footer class="x-end"><strong></strong><div>${set.lab ? '<button type="button" class="pri" data-lab>Do it in the lab</button>' : ''}<button type="button" data-next>Next question</button></div></footer>`; dlg.scrollTop = 0; tally();
   }
   function tally() { const s = got.reduce((n, g) => n + (g || 0), 0), left = got.filter(g => g == null).length, m = total(set); box.querySelector('.x-end strong').textContent = `${s} / ${m} marks`; if (!left) { const b = best(); if (b[set.id] == null || s > b[set.id]) { b[set.id] = s; try { localStorage.setItem(KEY, JSON.stringify(b)); } catch (e) { /* private window */ } } } }
-  const num = s => { const t = String(s).trim().replace(/[−–]/g, '-').replace(',', '.').replace(/^\+/, ''); return /^-?\d*\.?\d+$/.test(t) ? parseFloat(t) : NaN; }, near = (a, b, t) => Math.abs(a - b) <= t + 1e-9;
+  // a number, with its unit after it if you typed one
+  const num = (s, u) => { const flat = q => String(q || '').replace(/<[^>]+>/g, '').replace(/\s/g, '').replace('²', '2').replace('³', '3').toLowerCase(); let t = String(s).trim().replace(/[−–]/g, '-').replace(',', '.').replace(/^\+/, ''); const m = /^(-?\d*\.?\d+)\.?\s*(\D.*)?$/.exec(t); if (m && (!m[2] || flat(m[2]) === flat(u))) t = m[1]; return /^-?\d*\.?\d+$/.test(t) ? parseFloat(t) : NaN; }, near = (a, b, t) => Math.abs(a - b) <= t + 1e-9;
   function drawMine(q, p, i) { const g = q.querySelector('.mine'), [x0, x1] = p.plot.x, [y0, y1] = p.plot.y; g.innerHTML = mine[i].map(([a, b]) => { const x = 62 + (a - x0) / (x1 - x0) * 444, y = 308 - (b - y0) / (y1 - y0) * 294; return `<path d="M${x - 6} ${y - 6} l12 12 m0 -12 l-12 12" stroke="#1b3fa0" stroke-width="2.6"/>`; }).join(''); }
   function show(q, i) {
     const p = set.parts[i], ms = q.querySelector('.x-ms'); let h = '', g = 0;
     if (p.nums) {
       const inp = [...q.querySelectorAll('input')]; if (inp.every(e => !e.value.trim())) { ms.hidden = false; ms.innerHTML = '<p>Type your answer first.</p>'; return; }
-      const ok = p.nums.map(([, v, t], j) => near(num(inp[j].value), v, t)); inp.forEach((e, j) => { e.disabled = true; e.className = ok[j] ? 'yes' : 'no'; }); g = Math.round(p.m * ok.filter(Boolean).length / ok.length - 0.001); if (ok.every(Boolean)) g = p.m;
-      h = `<p><b>${ok.every(Boolean) ? 'Correct.' : 'Answer:'}</b> ${ok.every(Boolean) ? '' : p.nums.map(([l, v, , u, s]) => `${l ? l + ' ' : ''}${s || String(v).replace('-', '−')}${u ? ' ' + u : ''}`).join('; ')}</p>`;
+      const ok = p.nums.map(([, v, t, u], j) => near(num(inp[j].value, u), v, t)); inp.forEach((e, j) => { e.disabled = true; e.className = ok[j] ? 'yes' : 'no'; }); g = Math.round(p.m * ok.filter(Boolean).length / ok.length - 0.001); if (ok.every(Boolean)) g = p.m;
+      h = `<p><b>${ok.every(Boolean) ? 'Correct.' : 'Answer:'}</b> ${ok.every(Boolean) ? '' : p.nums.map(([l, v, , u, s]) => `${l ? l + ' ' : ''}${s || String(v).replace('-', '−')}${u ? ' ' + u : ''}`).join('; ')}</p>${p.m === 2 && p.nums.length === 1 && !ok[0] ? '<p>In the exam, correct working can still score 1 mark.</p>' : ''}`;
     } else if (p.pick) {
       const s = q.querySelector('[data-pick][aria-pressed="true"]'); if (!s) { ms.hidden = false; ms.innerHTML = '<p>Choose an answer first.</p>'; return; } const k = +s.dataset.pick; q.querySelectorAll('[data-pick]').forEach((b, j) => { b.disabled = true; if (j === p.r) b.classList.add('yes'); else if (j === k) b.classList.add('no'); }); g = k === p.r ? p.m : 0; h = `<p><b>${g ? 'Correct.' : `Answer: ${p.pick[p.r]}`}</b></p>`;
     } else if (p.plot) {
       const m = mine[i]; if (!m.length) { ms.hidden = false; ms.innerHTML = '<p>Put your crosses on the grid first.</p>'; return; } const tx = p.plot.x[2] / 10, ty = p.plot.y[2] / 10, left = m.slice(); let ok = 0; p.plot.pts.forEach(([a, b]) => { const j = left.findIndex(([c, d]) => near(c, a, tx) && near(d, b, ty)); if (j >= 0) { left.splice(j, 1); ok++; } }); const bad = p.plot.pts.length - ok + left.length; g = bad === 0 ? p.m : bad === 1 ? Math.max(0, p.m - 1) : 0;
       h = `<p><b>${bad ? `${ok} of ${p.plot.pts.length} points are right.` : 'All the points are right.'}</b> The green line is the best line.</p>`; q.querySelector('.x-plot').outerHTML = `<div class="x-plot">${X.graph(p.plot, { curve: p.plot.curve, pts: p.plot.pts.concat(p.plot.odd || []) })}</div>`; drawMine(q, p, i);
     } else h = `<p><b>Mark scheme.</b> ${p.any ? `Any ${p.m} of these. ` : ''}Tick each point you wrote.</p><ul>${p.a.map((a, j) => `<li><label><input type="checkbox" data-pt="${j}"><span>${a}</span></label></li>`).join('')}</ul>`;
-    got[i] = g; ms.innerHTML = `${h}<p class="x-why">${p.w}</p><p class="x-m">${g} / ${p.m}</p>`; ms.hidden = false; const go = q.querySelector('[data-show]'); if (go) go.remove(); const ta = q.querySelector('textarea'); if (ta) ta.readOnly = true; tally();
+    got[i] = g; ms.innerHTML = `${h}<p class="x-why">${p.w}</p><p class="x-m">${g} / ${p.m}</p>`; ms.hidden = false; const go = q.querySelector('[data-show]'); if (go) { go.remove(); ms.tabIndex = -1; ms.focus({ preventScroll: true }); } const ta = q.querySelector('textarea'); if (ta) ta.readOnly = true; tally();
   }
+  let pressed = null; dlg.addEventListener('pointerdown', e => { pressed = e.target; });      // selecting text and letting go outside must not close it
   dlg.addEventListener('click', e => {
-    if (e.target === dlg) return dlg.close(); const b = e.target.closest('button'); const q = e.target.closest('.x-q'), i = q ? +q.dataset.i : 0;
+    if (e.target === dlg) { if (pressed === dlg) dlg.close(); return; } const b = e.target.closest('button'); const q = e.target.closest('.x-q'), i = q ? +q.dataset.i : 0;
     if (!b) { const pl = e.target.closest('[data-plot]'); if (!pl) return; const p = set.parts[i], v = X.at(p.plot, pl.querySelector('svg'), e), [x0, x1, xs] = p.plot.x, [y0, y1, ys] = p.plot.y; if (v[0] < x0 - xs / 9 || v[0] > x1 + xs / 9 || v[1] < y0 - ys / 9 || v[1] > y1 + ys / 9) return; const k = mine[i].findIndex(m => near(m[0], v[0], xs * 0.16) && near(m[1], v[1], ys * 0.2)); if (k >= 0) mine[i].splice(k, 1); else mine[i].push(v); return drawMine(q, p, i); }
     if (b.classList.contains('x')) return dlg.close(); if (b.classList.contains('back')) return list(); if (b.dataset.set) return open(b.dataset.set); if (b.dataset.show != null) return show(q, i);
     if (b.dataset.pick != null) { q.querySelectorAll('[data-pick]').forEach(o => o.setAttribute('aria-pressed', String(o === b))); return; }

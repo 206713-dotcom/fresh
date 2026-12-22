@@ -537,7 +537,7 @@
     for (const k in v.m) if (SO[k] && v.m[k] > 1e-5) s[k] = v.m[k];
     const dyes = {};
     if (v.vol > 0.01) { const p = C.pH(v); for (const d in v.dye) { const c = v.bleached ? null : C.dyeColour(d, p); dyes[d] = c ? c.w : 'colourless'; } }
-    return { w: v.vol > 0.01 ? lk.w : null, s, T: v.T, vol: v.vol, dyes, bleached: v.bleached, gas: Object.assign({}, v.gas) };
+    return { w: v.vol > 0.01 ? lk.w : null, s, T: v.T, vol: v.vol, dyes, bleached: v.bleached, gas: Object.assign({}, v.gas), free: conc(v, 'OH^-') + conc(v, 'NH3') };
   };
   const joinAnd = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
   const uniq = a => [...new Set(a)];
@@ -556,18 +556,21 @@
     }
     const gasNew = Object.keys(b.gas).filter(g => g !== 'H2O' && (b.gas[g] || 0) > (a.gas[g] || 0) + 1e-5 && recs.some(r => r.eq.includes(g)));
     const rate = recs.some(r => r.rate === 'vigorous') ? 'vigorous effervescence (fizzing)' : recs.some(r => r.rate === 'fast') ? 'effervescence (fizzing)' : 'slow effervescence (a few bubbles)';
-    if (gasNew.length) see.push(rate);
+    // a dry solid cannot dissolve or fizz: the lab adds its own words for what heating does to it
+    const dry = b.vol <= 0.01, partly = recs.some(r => r.key === 'dis'), more = Object.keys(b.s).some(k => SO[k].ppt && b.s[k] > (a.s[k] || 0) * 1.05 + 1e-4);
+    if (gasNew.length && !dry) see.push(rate);
     if (formed.length) see.push(joinAnd(uniq(formed.map(k => (SO[k].w || 'white') + ' precipitate'))));
     const isDry = o.solid || a.vol <= 0.01, theSolid = ks => (isDry ? `the ${joinAnd(uniq(ks.map(k => SO[k].w || 'white')))} solid` : 'the precipitate');
     const solW = b.w && b.w !== 'colourless' ? `a ${b.w} solution` : 'a colourless solution';
-    if (gone.length && !formed.length) see.push(`${theSolid(gone)} dissolves${o.excess && !isDry ? ' in excess' : ''}, giving ${solW}`);
+    if (dry) { /* nothing to dissolve in */ }
+    else if (gone.length && !formed.length) see.push(`${theSolid(gone)} dissolves${o.excess && !isDry ? ' in excess' : ''}, giving ${solW}`);
     else if (less.length && !formed.length) see.push(isDry ? `${theSolid(less)} gets smaller` : 'some of the precipitate dissolves');
     if (rust) { const n = (b.s['Fe(OH)3'] || 0), f = n / ((b.s['Fe(OH)2'] || 0) + n); if (f > 0.1) see.push('the green precipitate turns brown near the surface on standing'); }
     const cloudy = [...Object.keys(a.s), ...Object.keys(b.s)].some(k => SO[k].ppt);
     if (grew.length) see.push(joinAnd(grew.map(k => `${SO[k].dep || 'grey'} solid`)) + ` forms on the ${shrank.length ? joinAnd(shrank.map(k => SO[k].n)) : 'metal'}`);
     else if (shrank.length && gasNew.length) see.push(`the ${joinAnd(shrank.map(k => SO[k].n))} ${shrank.every(k => !(b.s[k] > 1e-3)) ? 'disappears' : 'gets smaller'}`);
-    solGone.forEach(k => see.push(`the ${SO[k].w || 'white'} solid dissolves${b.w && b.w !== 'colourless' ? `, giving ${solW}` : ''}`));
-    solLess.forEach(k => see.push(SO[k].piece ? 'the solid gets smaller' : `some of the ${SO[k].w || 'white'} solid dissolves`));
+    if (!dry) solGone.forEach(k => see.push(`the ${SO[k].w || 'white'} solid dissolves${b.w && b.w !== 'colourless' ? `, giving ${solW}` : ''}`));
+    if (!dry) solLess.forEach(k => see.push(SO[k].piece ? 'the solid gets smaller' : `some of the ${SO[k].w || 'white'} solid dissolves`));
     recs.filter(r => r.key && r.key.startsWith('hydrate:')).forEach(r => { const s = SO[r.key.slice(8)]; see.push(`the ${s.w} solid turns ${SO[s.hydr].w}`); });
     const dyeCh = Object.keys(b.dyes).filter(d => a.dyes[d] !== b.dyes[d]);
     if (b.bleached && !a.bleached && Object.keys(b.dyes).length) see.push('the indicator is bleached (it loses its colour)');
@@ -575,10 +578,10 @@
     else if (a.vol > 0.01 && b.vol > 0.01 && a.w && b.w && a.w !== b.w && (!cloudy || !Object.keys(b.s).some(k => SO[k].ppt)) && !(gone.length && !formed.length) && !solGone.length) see.push(`the solution turns from ${a.w} to ${b.w}`);
     else if (o.addedW && o.addedW !== 'colourless' && b.w === 'colourless' && recs.some(r => r.eq && r.key !== 'quiet') && !formed.length) see.push(`the ${o.addedW} colour disappears as it is added: ${o.addedW} to colourless`);
     else if (o.addedW === 'purple' && b.w !== 'purple' && recs.some(r => r.key === 'mno4')) see.push('the purple colour disappears as it is added');
-    else if (o.stays && cloudy && !formed.length && !gone.length && !less.length) see.push('the precipitate does not dissolve: it is insoluble in excess');
+    else if (o.stays && cloudy && !formed.length && !gone.length && !less.length && (partly || more || b.free > 0.02)) see.push(partly ? `some of the precipitate dissolves${b.w && b.w !== 'colourless' ? `, giving ${solW}` : ''}` : more ? 'more of the precipitate forms' : 'the precipitate does not dissolve: it is insoluble in excess');
     else if (a.vol <= 0.01 && b.vol > 0.01 && b.w && b.w !== 'colourless' && !solGone.length && !formed.length && !Object.keys(b.dyes).length && o.mixed) see.push(`${solW} forms`);
     const dT = b.T - a.T;
-    if (o.temp !== false && Math.abs(dT) >= 3) see.push(dT > 0 ? (dT > 15 ? 'the mixture gets hot' : 'the mixture gets warm') : 'the mixture gets colder');
+    if (o.temp !== false && !dry && Math.abs(dT) >= 3) see.push(dT > 0 ? (dT > 15 ? 'the mixture gets hot' : 'the mixture gets warm') : 'the mixture gets colder');
     if (!see.length) see.push('no visible change');
     const seen = new Set();
     for (const r of recs) { if (!r.eq || r.key === 'quiet' || r.key === 'sol:CaSO4·2H2O' || seen.has(r.eq)) continue; seen.add(r.eq); why.push({ eq: r.eq, w: r.why }); }

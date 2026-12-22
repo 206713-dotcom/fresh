@@ -65,7 +65,7 @@
   /* ---------------- models ---------------- */
   // each one draws itself into a parts collector, standing (or lying) on y = 0
   const G = 0xe8f3f2, M = K.M = {};
-  const Pi = Math.PI, rim = (P, r, y) => P.ring(r, 0.035, 0, y, 0, 0xffffff, 'glass');
+  const V3 = (x, y, z) => new T.Vector3(x, y, z), Pi = Math.PI, rim = (P, r, y) => P.ring(r, 0.035, 0, y, 0, 0xffffff, 'glass');
   const glassVes = (id, extra) => P => { const v = VES[id]; P.lathe(v.prof.map(q => [q[0] * 1.03, q[1]]), 0, v.y0 || 0, 0, G, 'glass', 30); rim(P, v.mouth * 1.05, v.H + (v.y0 || 0)); if (extra) extra(P, v); };
   const ticks = (P, v, n, w) => { for (let i = 1; i <= n; i++) { const y = v.level(v.cap * i / n) + (v.y0 || 0); P.box(i % 5 ? w * 0.6 : w, 0.022, 0.012, 0, y, v.at(y) * 1.045, 0x5b6a68, 'matte'); } };
   M.tube = glassVes('tube'); M.btube = glassVes('btube');
@@ -76,7 +76,7 @@
   M.basin = P => P.lathe([[0, 0], [0.5, 0], [0.88, 0.13], [1.13, 0.38], [1.26, 0.74], [1.18, 0.74], [1.05, 0.4], [0.8, 0.16], [0.45, 0.05], [0, 0.04]], 0, 0, 0, 0xfbfaf6, 'satin', 32);
   M.rack = P => { const o = 0xc79a63, d = 0xa67c49; P.box(6.5, 0.26, 1.6, 0, 0.13, 0, o, 'satin').box(6.5, 0.2, 1.5, 0, 1.85, 0, o, 'satin').box(0.28, 1.95, 1.5, -3.12, 0.98, 0, d, 'satin').box(0.28, 1.95, 1.5, 3.12, 0.98, 0, d, 'satin'); for (let i = 0; i < 6; i++) { P.cyl(0.36, 0.36, 0.02, -2.5 + i, 1.96, 0, 0x5d4226, 'matte', { n: 18 }).cyl(0.2, 0.2, 0.02, -2.5 + i, 0.27, 0, 0x7a5a36, 'matte'); } };
   M.bunsen = P => { P.box(3.4, 0.1, 3.4, 0, 0.05, 0, 0xd8d5ca).cyl(0.52, 0.86, 0.26, 0, 0.23, 0, 0x37424a, 'metal', { n: 26 }).cyl(0.2, 0.24, 0.6, 0, 0.62, 0, 0x9aa4a9, 'metal').cyl(0.17, 0.17, 2.2, 0, 1.95, 0, 0xc3cace, 'metal').cyl(0.25, 0.25, 0.36, 0, 1.02, 0, 0xb08d3e, 'metal').cyl(0.075, 0.06, 0.05, 0, 1.02, 0.25, 0x22282b, 'matte', { rx: Pi / 2 }).cyl(0.08, 0.1, 0.9, -0.5, 0.62, 0, 0x9aa4a9, 'metal', { rz: Pi / 2 }).ring(0.19, 0.04, 0, 3.05, 0, 0xc3cace, 'metal'); };
-  M.tripod = P => { for (let i = 0; i < 3; i++) { const a = i * Pi * 2 / 3 + 0.5; P.add(new T.CylinderGeometry(0.07, 0.07, 4.35, 8), W.mat4(Math.sin(a) * 1.5, 2.1, Math.cos(a) * 1.5, Math.cos(a) * -0.09, 0, Math.sin(a) * 0.09), 0x3a4448, 'metal'); } P.ring(1.32, 0.08, 0, 4.2, 0, 0x3a4448, 'metal').box(2.9, 0.05, 2.9, 0, 4.31, 0, 0x8b9498, 'metal').cyl(0.95, 0.95, 0.03, 0, 4.345, 0, 0xe9e6da, 'matte', { n: 28 }); };
+  M.tripod = P => { for (let i = 0; i < 3; i++) { const a = i * Pi * 2 / 3 + 0.5; P.add(new T.CylinderGeometry(0.07, 0.07, 4.35, 8), W.mat4(Math.sin(a) * 1.5, 2.1, Math.cos(a) * 1.5, Math.cos(a) * -0.09, 0, Math.sin(a) * 0.09), 0x3a4448, 'metal'); } P.ring(1.32, 0.08, 0, 4.2, 0, 0x3a4448, 'metal'); for (let i = 0; i <= 14; i++) { const u = -1.45 + i * 2.9 / 14; P.add(new T.BoxGeometry(2.9, 0.025, 0.035), W.mat4(0, 4.3, u), 0x8b9498, 'metal').add(new T.BoxGeometry(0.035, 0.025, 2.9), W.mat4(u, 4.32, 0), 0x8b9498, 'metal'); } P.cyl(0.95, 0.95, 0.035, 0, 4.335, 0, 0xe9e6da, 'matte', { n: 28 }); };
   M.loop = P => P.cyl(0.09, 0.09, 1.9, -0.75, 0.1, 0, 0x9c5f34, 'satin', { rz: Pi / 2 }).cyl(0.1, 0.1, 0.2, 0.25, 0.1, 0, 0xc3cace, 'metal', { rz: Pi / 2 }).cyl(0.022, 0.022, 1.3, 0.95, 0.1, 0, 0xd5dadd, 'metal', { rz: Pi / 2, n: 6 }).ring(0.11, 0.022, 1.7, 0.1, 0, 0xd5dadd, 'metal');
   M.splint = P => P.box(2.7, 0.05, 0.12, 0, 0.05, 0, 0xe0c08a);
   M.splints = P => { P.cyl(0.42, 0.36, 1, 0, 0.5, 0, 0x3d6fa8, 'satin'); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = 0.08 + (i % 3) * 0.09; P.box(0.1, 2.5, 0.05, Math.cos(a) * r, 1.35, Math.sin(a) * r, 0xe0c08a, 'matte', a, Math.cos(a) * -0.08, Math.sin(a) * 0.08); } };
@@ -94,7 +94,15 @@
     for (let i = 0; i <= 20; i++) P.box(i % 2 ? 0.09 : 0.16, 0.018, 0.01, 0, 8.35 - i * 0.2, 0.175, 0x4c5a58);
   };
   M.rod = P => P.cyl(0.06, 0.06, 3, 0, 0.08, 0, 0xf2fafa, 'glass', { rz: Pi / 2 });
-  M.goggles = P => P.box(1.5, 0.62, 0.5, 0, 0.36, 0, 0xcfe7ea, 'glass').box(1.62, 0.1, 0.56, 0, 0.7, 0, 0x2f7d5a, 'satin').box(1.62, 0.1, 0.56, 0, 0.06, 0, 0x2f7d5a, 'satin').box(0.1, 0.7, 0.56, -0.78, 0.38, 0, 0x2f7d5a, 'satin').box(0.1, 0.7, 0.56, 0.78, 0.38, 0, 0x2f7d5a, 'satin').add(new T.TorusGeometry(0.8, 0.05, 6, 20, Pi), W.mat4(0, 0.4, -0.2, -Pi / 2, 0, 0), 0x222a2e);
+  M.goggles = P => {
+    // one clear curved lens in a soft frame, with a strap round the back
+    const on = (a, y) => V3(Math.sin(a) * 0.98, y, Math.cos(a) * 0.62 - 0.12), pow = (v, p) => Math.sign(v) * Math.pow(Math.abs(v), p), pts = [];
+    for (let i = 0; i < 40; i++) { const t = i / 40 * Pi * 2, a = 1.18 * pow(Math.cos(t), 0.45); let y = 0.42 + 0.33 * pow(Math.sin(t), 0.5); if (Math.sin(t) < 0) y += 0.2 * Math.exp(-a * a * 14); pts.push(on(a, y)); }
+    const c = new T.CatmullRomCurve3(pts, true); P.add(new T.TubeGeometry(c, 90, 0.065, 8, true), W.mat4(), 0x2f7d5a, 'satin');
+    P.add(new T.CylinderGeometry(0.96, 0.96, 0.62, 28, 1, true, -1.14, 2.28), W.mat4(0, 0.44, -0.12, 0, 0, 0, 1, 1, 0.63), 0xdff2f3, 'glass');
+    [-1, 1].forEach(s => { P.box(0.1, 0.34, 0.2, s * 0.93, 0.42, 0.08, 0x2f7d5a, 'satin'); for (let k = 0; k < 3; k++) P.cyl(0.035, 0.035, 0.03, s * (0.28 + k * 0.13), 0.79, 0.44 - k * 0.05, 0x1d4b38, 'matte', { n: 8 }); });
+    P.add(new T.TorusGeometry(0.93, 0.045, 6, 30, Pi), W.mat4(0, 0.4, 0.04, -Pi / 2, 0, 0, 1, 0.92, 2.6), 0x23292c);
+  };
 
   /* ---------------- apparatus ---------------- */
   // bay 0-7 along the back wall (left to right as you face it), row 0 = bench, 1 = shelf, at = places in the bay
@@ -139,7 +147,10 @@
     jar: { glass: col1(lathe([[0, 0], [0.66, 0], [0.74, 0.08], [0.74, 1.36], [0.68, 1.48]]), 0xe6f2f1), fill: lathe([[0, 0.05], [0.65, 0.05], [0.68, 0.14], [0.68, 1.12], [0.5, 1.2], [0, 1.24]]), cap: lathe([[0.75, 1.44], [0.75, 1.82], [0.71, 1.86], [0, 1.86]]) },
   };
   const amberM = new T.MeshStandardMaterial({ color: W.lin(0x7a3f12), transparent: true, opacity: 0.72, roughness: 0.1, envMapIntensity: 1.2, depthWrite: false });
-  const fillSol = c => new T.MeshStandardMaterial({ color: W.lin(c), transparent: true, opacity: c === 0xdbe8ea || c === 0xeaf3f8 ? 0.32 : 0.86, roughness: 0.12, envMapIntensity: 0.8 });
+  const clearAt = c => (c === 0xdbe8ea || c === 0xeaf3f8 ? 0.2 : 0.88);      // a colourless solution is clear, not white
+  // the same on the shelf, where one mesh draws every bottle: each one carries its own opacity
+  const shelfSol = () => { const m = new T.MeshStandardMaterial({ roughness: 0.12, envMapIntensity: 0.8, transparent: true }); m.onBeforeCompile = q => { q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nattribute float aK; varying float vK;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvK = aK;'); q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vK;').replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a *= vK;'); }; return m; };
+  const fillSol = c => new T.MeshStandardMaterial({ color: W.lin(c), transparent: true, opacity: clearAt(c), roughness: 0.12, envMapIntensity: 0.8 });
   const fillJar = c => new T.MeshStandardMaterial({ color: W.lin(c), roughness: 0.92 });
   const capCol = c => (c.kind === 'jar' ? 0xf3f3ee : c.bay === 0 ? (['naoh', 'nh3', 'koh', 'lime', 'naoht'].includes(c.id) ? 0x2f62b0 : 0xb5322a) : String(c.bay)[0] === 'F' ? 0xb5322a : 0x24302b);
   const capM = c => new T.MeshStandardMaterial({ color: W.lin(c), roughness: 0.45 });
@@ -163,12 +174,12 @@
     });
     K.BAYS.forEach((t, i) => cards.push({ t, x: S0.x + 3.5, y: 21.95, z: S0.z1 - (i + 0.5) * 8, ry: Math.PI / 2, w: 7.6, h: 1.1, head: true }));
   })();
-  const shelf = {};
+  const shelf = {}, blobM = W.aoMat.clone(), blobG = new T.PlaneGeometry(2.3, 2.3).rotateX(-Math.PI / 2).translate(0, 0.02, 0);      // the soft shadow under each thing
   (function drawChem() {
     ['sol', 'jar'].forEach(kind => {
       const L = CHEM.filter(c => c.kind === kind), b = BG[kind], sets = [
-        [b.fill, kind === 'sol' ? new T.MeshStandardMaterial({ roughness: 0.15, envMapIntensity: 0.8 }) : new T.MeshStandardMaterial({ roughness: 0.92 }), c => c.col, 2],
-        [b.cap, new T.MeshStandardMaterial({ roughness: 0.45 }), capCol, 2], [b.glass, W.MATS.glass, () => 0xffffff, 6]];
+        [kind === 'sol' ? b.fill.clone().setAttribute('aK', new T.InstancedBufferAttribute(new Float32Array(L.map(c => (c.amber ? 1 : clearAt(c.col)))), 1)) : b.fill, kind === 'sol' ? shelfSol() : new T.MeshStandardMaterial({ roughness: 0.92 }), c => c.col, 2],
+        [b.cap, new T.MeshStandardMaterial({ roughness: 0.45 }), capCol, 2], [b.glass, W.MATS.glass, () => 0xffffff, 6], [blobG, blobM, () => 0xffffff, 1]];
       const ims = sets.map(([g, m, f, ro]) => { const im = new T.InstancedMesh(g, m, L.length); im.renderOrder = ro; im.frustumCulled = false; W.room.add(im); L.forEach((c, i) => im.setColorAt(i, W.lin(c.amber && f(c) !== 0xffffff ? 0x5a3212 : f(c)))); return im; });
       L.forEach((c, i) => { shelf[c.id] = { ims, i }; });
     });
@@ -196,7 +207,9 @@
       const mid = d.at.reduce((a, b) => a + b, 0) / d.at.length, w = Math.min(4.6, Math.max(2.3, d.n.length * 0.2));
       cards.push({ t: d.n, x: xc - mid, y: d.row ? 14.42 : W.TOP - 0.02, z: d.row ? A.z - 4.1 : A.z - 6.64, ry: Math.PI, w, h: 0.52, flat: !d.row });
     });
-    P.base = null; P.mesh(W.room, false);
+    P.base = null; P.mesh(W.room, true);
+    const spots = []; APP.forEach(d => { if (d.kind === 'tripod') return; const z = d.lie ? 0.2 : d.d || Math.min(d.r, 1.45); HOME[d.id].forEach(h => spots.push(W.mat4(h.p.x, h.p.y, h.p.z, 0, 0, 0, d.r * 1.25, 1, z * 1.25))); });
+    const bl = new T.InstancedMesh(blobG, blobM, spots.length), one = W.lin(0xffffff); spots.forEach((m, i) => { bl.setMatrixAt(i, m); bl.setColorAt(i, one); }); bl.renderOrder = 1; bl.frustumCulled = false; W.room.add(bl);
     K.ABAYS.forEach((t, i) => cards.push({ t, x: A.x1 - (i + 0.5) * bw, y: 20.5, z: A.z - 4.35, ry: Math.PI, w: 9.6, h: 1.25, head: true }));
   })();
   (function drawCards() {
@@ -220,7 +233,7 @@
   // the model you carry and use
   K.make = function (d) {
     if (d.type === 'chem') return K.bottle(d);
-    const g = new T.Group(), P = W.Parts(); M[d.live || d.model](P); P.mesh(g, false); return g;
+    const g = new T.Group(), P = W.Parts(); M[d.live || d.model](P); P.mesh(g, true); g.traverse(o => { o.castShadow = false; }); return g;
   };
   const liqM = () => new T.MeshStandardMaterial({ transparent: true, roughness: 0.1, envMapIntensity: 0.9, depthWrite: false });
   const bitG = { ribbon: new T.BoxGeometry(0.34, 0.03, 0.07), foil: new T.BoxGeometry(0.24, 0.02, 0.2), granule: new T.IcosahedronGeometry(0.1, 0), chips: new T.DodecahedronGeometry(0.12, 0), turnings: new T.TorusGeometry(0.09, 0.025, 5, 9, 4.4), filings: new T.IcosahedronGeometry(0.035, 0), crystals: new T.IcosahedronGeometry(0.05, 0) };

@@ -15,6 +15,9 @@
   // a filmic curve that keeps colours rich instead of washing them out
   T.ShaderChunk.tonemapping_pars_fragment = T.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',
     'vec3 CustomToneMapping( vec3 color ) { color *= toneMappingExposure; float l = dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ); color = max( mix( vec3( l ), color, 1.2 ), 0.0 ); return clamp( ( color * ( 2.51 * color + 0.03 ) ) / ( color * ( 2.43 * color + 0.59 ) + 0.14 ), 0.0, 1.0 ); }');
+  // Safari before 16 has no roundRect
+  const C2 = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
+  if (C2 && !C2.roundRect) C2.roundRect = function (x, y, w, h, r) { r = Math.min(Array.isArray(r) ? r[0] : r || 0, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
   let renderer = null;
   try { renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: TEST }); } catch (e) { renderer = null; }
   if (!renderer || !renderer.getContext()) { stage.classList.add('no-gl'); W.noGL = true; return; }
@@ -48,7 +51,7 @@
 
   /* ---------------- light ---------------- */
   // soft light from the whole room: a small model of it, blurred, which glass and metal reflect
-  (function environment() {
+  function environment() {
     const s = new T.Scene(), box = new T.BoxGeometry(1, 1, 1);
     const put = (c, k, x, y, z, w, h, d, side) => { const m = new T.Mesh(box, new T.MeshBasicMaterial({ color: lin(c).multiplyScalar(k), side: side || T.FrontSide })); m.position.set(x, y, z); m.scale.set(w, h, d); s.add(m); };
     put(0xd9ddd6, 0.62, 0, 0, 0, 20, 10, 16, T.BackSide);
@@ -56,7 +59,8 @@
     for (let x = -6; x <= 6; x += 4) for (let z = -4; z <= 4; z += 4) put(0xffffff, 5, x, 4.9, z, 2.2, 0.1, 0.8);
     for (let z = -5; z <= 5; z += 3.4) put(0xe8f3ff, 4.2, 9.9, 1.2, z, 0.1, 4.2, 2.6);
     const p = new T.PMREMGenerator(renderer); scene.environment = p.fromScene(s, 0.03).texture; p.dispose();
-  })();
+  }
+  environment();
   scene.add(new T.HemisphereLight(0xffffff, 0xb9b6a8, 0.32));
   const sun = new T.DirectionalLight(0xffe6c0, 1.05);
   sun.position.set(100, 78, 26); scene.add(sun, sun.target);
@@ -70,8 +74,17 @@
     satin: std({ vertexColors: true, roughness: 0.42, metalness: 0, envMapIntensity: 0.9 }),
     metal: std({ vertexColors: true, roughness: 0.3, metalness: 0.85, envMapIntensity: 1.2 }),
   };
+  // real wood grain, running along the length of each piece. Anything in one of these colours is made of it
+  const WOOD = new Set([0xcdb08a, 0xa98a63, 0xc79a63, 0xa67c49, 0xe0c08a, 0x6a5338, 0x9a6b3c]);
+  const grainT = tex(512, 512, (g, a, b) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, a, b); let q = 11; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(140,112,84,${0.02 + r() * 0.05})`; g.fillRect(0, r() * b, a, 6 + r() * 34); }
+    for (let i = 0; i < 230; i++) { const y = r() * b, k = Math.round(1 + r() * 2), h = r() * 7, p = r() * 6.3; g.strokeStyle = `rgba(${112 + r() * 30},${84 + r() * 22},58,${0.05 + r() * 0.13})`; g.lineWidth = 0.6 + r() * 1.9; g.beginPath(); for (let x = 0; x <= a; x += 16) g.lineTo(x, y + Math.sin(x / a * 6.2832 * k + p) * h); g.stroke(); }
+    for (let i = 0; i < 700; i++) { g.fillStyle = 'rgba(92,68,46,.13)'; g.fillRect(r() * a, r() * b, 5 + r() * 16, 1); }
+  }, { repeat: [1, 1] }); grainT.anisotropy = 8;
+  MATS.wood = std({ color: new T.Color(0.93, 0.98, 1.16), vertexColors: true, map: grainT, roughness: 0.52, metalness: 0, envMapIntensity: 0.8 });
   // glass: clear in the middle, bright where it curves away or catches the light
-  MATS.glass = std({ vertexColors: true, transparent: true, opacity: 0.1, roughness: 0.06, metalness: 0, envMapIntensity: 1.5, depthWrite: false, side: T.DoubleSide });
+  MATS.glass = std({ vertexColors: true, transparent: true, opacity: 0.1, roughness: 0.06, metalness: 0, envMapIntensity: 1.5, depthWrite: false, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6 });
   MATS.glass.onBeforeCompile = s => {
     s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
       float rim = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.2);
@@ -80,7 +93,7 @@
       gl_FragColor.a = clamp(opacity + rim * 0.95 + hot * 0.3, 0.0, 0.9);`);
   };
   // join geometries (each with its own matrix and colour) into one
-  W.merge = function (list) {
+  W.merge = function (list, grain) {
     let nv = 0, ni = 0; list.forEach(p => { nv += p.g.attributes.position.count; ni += p.g.index ? p.g.index.count : p.g.attributes.position.count; });
     const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), col = new Float32Array(nv * 3), idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
     let a = 0, b = 0; const v = V(0, 0, 0), nm = new T.Matrix3();
@@ -95,23 +108,37 @@
       a += P.count;
     });
     const g = new T.BufferGeometry();
+    if (grain) {
+      const uv = new Float32Array(nv * 2); let o = 0;
+      list.forEach((p, n) => { p.g.computeBoundingBox(); const s = p.g.boundingBox.getSize(V(0, 0, 0)).toArray(), l = s.indexOf(Math.max(...s)), A = p.g.attributes.position.array, c = p.g.attributes.position.count, k = Math.max(...s) > 4 ? 1 : 2.2; for (let i = 0; i < c; i++) { uv[(o + i) * 2] = A[i * 3 + l] * k / 9 + n * 0.37; uv[(o + i) * 2 + 1] = (A[i * 3 + (l + 1) % 3] + A[i * 3 + (l + 2) % 3]) * k / 5 + n * 0.61; } o += c; });
+      g.setAttribute('uv', new T.BufferAttribute(uv, 2));
+    }
     g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setIndex(new T.BufferAttribute(idx, 1));
     return g;
   };
   const _o = new T.Object3D();
   W.mat4 = (x, y, z, rx, ry, rz, sx, sy, sz) => { _o.position.set(x || 0, y || 0, z || 0); _o.rotation.set(rx || 0, ry || 0, rz || 0); _o.scale.set(sx || 1, sy || 1, sz || 1); _o.updateMatrix(); return _o.matrix.clone(); };
+  // a box with softly rounded edges, so they catch the light as real ones do
+  const softBox = W.softBox = function (w, h, d) {
+    const m = Math.min(w, h, d); if (m < 0.09) return new T.BoxGeometry(w, h, d); const r = Math.min(0.09, m * 0.24), g = new T.BoxGeometry(w, h, d, 3, 3, 3), P = g.attributes.position.array, N = g.attributes.normal.array, H = [w / 2, h / 2, d / 2];
+    for (let i = 0; i < P.length; i += 3) {
+      const e = [0, 0, 0]; let l = 0; for (let k = 0; k < 3; k++) { const v = P[i + k], s = Math.sign(v), out = Math.abs(v) > H[k] * 0.9; P[i + k] = s * (H[k] - r); e[k] = out ? s : 0; l += e[k] * e[k]; } l = Math.sqrt(l);
+      for (let k = 0; k < 3; k++) { N[i + k] = e[k] / l; P[i + k] += N[i + k] * r; }
+    }
+    return g;
+  };
   // collects parts and turns them into one mesh per material
   W.Parts = function () {
-    const by = { matte: [], satin: [], metal: [], glass: [] };
+    const by = { matte: [], satin: [], metal: [], glass: [], wood: [] };
     const P = {
       base: null,     // set to a matrix to place everything that follows
-      add(g, m, c, k) { by[k || 'matte'].push({ g, m: P.base ? P.base.clone().multiply(m) : m, c }); return P; },
-      box(w, h, d, x, y, z, c, k, ry, rz, rx) { return P.add(new T.BoxGeometry(w, h, d), W.mat4(x, y, z, rx, ry, rz), c, k); },
+      add(g, m, c, k) { by[WOOD.has(c) && k !== 'glass' && k !== 'metal' ? 'wood' : k || 'matte'].push({ g, m: P.base ? P.base.clone().multiply(m) : m, c }); return P; },
+      box(w, h, d, x, y, z, c, k, ry, rz, rx) { return P.add(softBox(w, h, d), W.mat4(x, y, z, rx, ry, rz), c, k); },
       cyl(r1, r2, h, x, y, z, c, k, o) { o = o || {}; return P.add(new T.CylinderGeometry(r1, r2, h, o.n || 16, 1, !!o.open), W.mat4(x, y, z, o.rx, o.ry, o.rz), c, k); },
       ball(r, x, y, z, c, k, sy) { return P.add(new T.SphereGeometry(r, 14, 10), W.mat4(x, y, z, 0, 0, 0, 1, sy || 1, 1), c, k); },
       ring(r, t, x, y, z, c, k, rx) { return P.add(new T.TorusGeometry(r, t, 8, 28), W.mat4(x, y, z, rx == null ? Math.PI / 2 : rx), c, k); },
       lathe(pts, x, y, z, c, k, n) { return P.add(new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), n || 24), W.mat4(x, y, z), c, k); },
-      mesh(parent, shadow) { for (const k in by) if (by[k].length) { const m = new T.Mesh(W.merge(by[k]), MATS[k]); m.castShadow = !!shadow && k !== 'glass'; m.receiveShadow = !!shadow && k !== 'glass'; if (k === 'glass') m.renderOrder = 6; parent.add(m); by[k].forEach(p => p.g.dispose()); } return parent; },
+      mesh(parent, shadow) { for (const k in by) if (by[k].length) { const m = new T.Mesh(W.merge(by[k], k === 'wood'), MATS[k]); m.castShadow = !!shadow && k !== 'glass'; m.receiveShadow = !!shadow && k !== 'glass'; if (k === 'glass') m.renderOrder = 6; parent.add(m); by[k].forEach(p => p.g.dispose()); } return parent; },
     };
     return P;
   };
@@ -124,6 +151,25 @@
   const plane = (w, h, mat, x, y, z, ry, rx) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), mat); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, 0); room.add(m); return m; };
   const basic = W.basic = o => new T.MeshBasicMaterial(Object.assign({ toneMapped: false }, o));
   const P = W.P = W.Parts();
+  // one leaf: a blade that narrows at both ends, folds along the middle and bends over. len, width, bend (0 = straight)
+  function leafGeo(len, wid, bend, tip) {
+    const n = 7, pos = [], idx = []; let a = 0, x = 0, y = 0;
+    for (let i = 0; i <= n; i++) { const u = i / n, w = wid * Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + 0.94 * Math.pow(u, tip || 0.75))), 0.8) * 0.5; if (i) { a += bend / n; x += Math.sin(a) * len / n; y += Math.cos(a) * len / n; } pos.push(x, y, -w, x - w * 0.35, y - w * 0.1, 0, x, y, w); }
+    for (let i = 0; i < n; i++) for (let k = 0; k < 2; k++) { const p = i * 3 + k; idx.push(p, p + 3, p + 1, p + 1, p + 3, p + 4); }
+    const c = pos.length / 3; idx.slice().forEach((v, i, q) => idx.push(q[i - i % 3 + 2 - i % 3] + c)); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos.concat(pos), 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  }
+  // a pot plant. kind 0: broad leaves, 1: long arching leaves, 2: round leaves on stalks, 3: broad leaves with flowers
+  function plant(P, x, y, z, s, kind, pot, leaves) {
+    const G = [[0x2f7a3c, 0x3f9148, 0x276a35], [0x5f9e48, 0x79b356, 0x4d8a3e], [0x3d8a55, 0x55a066, 0x2f7547], [0x2f7a3c, 0x3f9148, 0x276a35]][kind];
+    if (pot != null) P.lathe([[0, 0], [0.62, 0], [0.68, 0.05], [0.9, 1.2], [1, 1.22], [1.02, 1.5], [0.9, 1.52], [0.86, 1.34], [0, 1.32]].map(q => [q[0] * s * 0.95, q[1] * s]), x, y, z, pot, 'satin', 22).cyl(0.84 * s, 0.84 * s, 0.04, x, y + 1.33 * s, z, 0x4a3526, 'matte', { n: 18 });
+    const y0 = y + (pot != null ? 1.3 * s : 0), n = leaves || [15, 24, 15, 13][kind];
+    for (let i = 0; i < n; i++) {
+      const a = i * 2.39996, k = (i + 0.5) / n, lean = kind === 1 ? 0.12 + k * 0.6 : 0.08 + k * 0.85, c = G[i % 3], l = (kind === 1 ? 2.7 - k * 0.5 : 2.5 - k * 0.9) * s;
+      if (kind === 2) { const h = (0.8 + (1 - k) * 1.5) * s, o = Math.sin(lean) * h, u = Math.cos(lean) * h; P.add(new T.CylinderGeometry(0.03 * s, 0.04 * s, h, 5), W.mat4(x + Math.cos(a) * o / 2, y0 + u / 2, z - Math.sin(a) * o / 2, 0, a, -lean), 0x7fae5c, 'matte'); P.add(new T.SphereGeometry(0.46 * s, 12, 6), W.mat4(x + Math.cos(a) * o * 1.05, y0 + u, z - Math.sin(a) * o * 1.05, 0, a, -lean * 0.7, 1, 0.16, 1), c, 'satin'); continue; }
+      P.add(leafGeo(l, (kind === 1 ? 0.2 : 0.85) * s, kind === 1 ? 1.5 + k * 0.7 : 0.35 + k * 0.7), W.mat4(x + Math.cos(a) * 0.12 * s, y0, z - Math.sin(a) * 0.12 * s, 0, a, -lean), c, 'satin');
+    }
+    if (kind === 3) for (let i = 0; i < 5; i++) { const a = i * 1.257 + 0.4, o = 0.45 * s, h = (2.3 + (i % 3) * 0.3) * s, X = x + Math.cos(a) * o, Z = z - Math.sin(a) * o; P.cyl(0.03 * s, 0.03 * s, h, x + Math.cos(a) * o * 0.75, y0 + h / 2, z - Math.sin(a) * o * 0.75, 0x7fae5c, 'matte', { n: 5 }); for (let q = 0; q < 5; q++) { const b = q * 1.2566; P.add(new T.SphereGeometry(0.17 * s, 8, 5), W.mat4(X + Math.cos(b) * 0.17 * s, y0 + h, Z + Math.sin(b) * 0.17 * s, 0, -b, 0.35, 1, 0.35, 0.8), 0xe98bab, 'satin'); } P.ball(0.08 * s, X, y0 + h + 0.05 * s, Z, 0xf2c94c, 'satin'); }
+  }
 
 
   // soft dark patch where furniture meets the floor
@@ -144,7 +190,7 @@
   topTex.wrapS = topTex.wrapT = T.RepeatWrapping;
   const topM = std({ map: topTex, roughness: 0.34, envMapIntensity: 0.8 });
   function slab(x0, x1, z0, z1, y, name, o) {
-    const g = new T.BoxGeometry(x1 - x0, 0.5, z1 - z0), uv = g.attributes.uv, ps = g.attributes.position;
+    const g = softBox(x1 - x0, 0.5, z1 - z0), uv = g.attributes.uv, ps = g.attributes.position;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, ps.getX(i) / 6, ps.getZ(i) / 6 + ps.getY(i) / 6);
     const m = new T.Mesh(g, topM); m.position.set((x0 + x1) / 2, y - 0.25, (z0 + z1) / 2); m.castShadow = m.receiveShadow = true; room.add(m);
     surfaces.push(Object.assign({ x0, x1, z0, z1, y, name }, o || {}));
@@ -216,7 +262,7 @@
     room.children.forEach(o => { if (!o.isMesh || o.userData.floor || o.isInstancedMesh && !o.userData.mir) return; const m = o.material; if (m.transparent && !o.userData.mir) return; const c = o.clone(); c.castShadow = false; c.receiveShadow = false; if (o.userData.mir && o.userData.mir.isVector3) c.position.add(o.userData.mir); g.add(c); });
     g.traverse(o => { o.matrixAutoUpdate = false; o.updateMatrix(); }); scene.add(g); W.mirror = g;
   }
-  const wallTex = base => tex(8, 256, (g, a, b) => { g.fillStyle = base; g.fillRect(0, 0, a, b); const r = g.createLinearGradient(0, 0, 0, b); r.addColorStop(0, 'rgba(40,50,44,.26)'); r.addColorStop(0.12, 'rgba(40,50,44,0)'); r.addColorStop(0.82, 'rgba(40,50,44,0)'); r.addColorStop(1, 'rgba(40,50,44,.28)'); g.fillStyle = r; g.fillRect(0, 0, a, b); });
+  const wallTex = base => tex(512, 512, (g, a, b) => { g.fillStyle = base; g.fillRect(0, 0, a, b); speckle(g, a, b, 14000, ['rgba(255,255,255,.035)', 'rgba(0,0,0,.022)'], 1.1); for (let i = 0; i < 26; i++) { const x = 60 + rnd() * (a - 120), y = 60 + rnd() * (b - 120), q = g.createRadialGradient(x, y, 0, x, y, 60); q.addColorStop(0, i % 2 ? 'rgba(0,0,0,.012)' : 'rgba(255,255,255,.02)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(x - 60, y - 60, 120, 120); } const r = g.createLinearGradient(0, 0, 0, b); r.addColorStop(0, 'rgba(40,50,44,.26)'); r.addColorStop(0.12, 'rgba(40,50,44,0)'); r.addColorStop(0.82, 'rgba(40,50,44,0)'); r.addColorStop(1, 'rgba(40,50,44,.28)'); g.fillStyle = r; g.fillRect(0, 0, a, b); }, { repeat: [3, 1] });
   // side: 'x0', 'x1', 'z0' or 'z1'
   function wall(side, colour) {
     const w = ROOM.x1 - ROOM.x0, d = ROOM.z1 - ROOM.z0, H = ROOM.H, m = std({ map: wallTex(colour), roughness: 0.92 }), xc = (ROOM.x0 + ROOM.x1) / 2, zc = (ROOM.z0 + ROOM.z1) / 2;
@@ -342,7 +388,7 @@
   /* ---------------- the loop ---------------- */
   // anything that needs time adds a function to W.ticks; it returns true while it still has something to do
   const ticks = W.ticks = [], after = W.after = [];
-  let raf = 0, last = 0, alive = 0, slow = 16, ratio = 0;
+  let raf = 0, last = 0, alive = 0, slow = 16, avg = 16, step = null, settled = false, ratio = 0;
   const next = TEST ? f => setTimeout(() => f(performance.now()), 16) : f => requestAnimationFrame(f);
   W.kick = ms => { alive = Math.max(alive, performance.now() + (ms || 300)); if (!raf) raf = next(frame); };
   const maxRatio = Math.min(window.devicePixelRatio || 1, coarse ? 1.6 : 1.75);
@@ -351,7 +397,14 @@
   function frame(now) {
     raf = 0; const raw = last ? now - last : 16, dt = Math.min(0.05, raw / 1000); last = now;
     // if the machine is struggling, draw fewer pixels
-    if (!TEST && raw < 200) { slow += (raw - slow) * 0.06; if (slow > 27 && W.mirror && W.mirror.visible) { W.mirror.visible = false; slow = 16; } else if (slow > 27 && ratio > 0.75) { setRatio(Math.max(0.75, ratio * 0.85)); resize(); slow = 16; } }
+    if (!TEST && raw < 200) { slow += (raw - slow) * 0.06; avg += (raw - avg) * 0.06;
+      if (slow > 27 && !settled) {
+        // some devices are simply held at 30 frames a second: if the last step did not help, take it back and leave the picture alone
+        if (step && avg > step.avg * 0.92) { step.undo(); settled = true; }
+        else if (W.mirror && W.mirror.visible) { step = { avg, undo: () => { W.mirror.visible = true; } }; W.mirror.visible = false; }
+        else if (ratio > 0.75) { const r = ratio; step = { avg, undo: () => { setRatio(r); resize(); } }; setRatio(Math.max(0.75, ratio * 0.85)); resize(); }
+        slow = 16;
+      } }
     let on = walk(dt); if (place(dt)) on = true; if (dimming(dt)) on = true;
     for (const t of ticks) if (t(dt, now)) on = true;
     renderer.render(scene, camera);
@@ -360,7 +413,7 @@
   }
   function resize() {
     const w = stage.clientWidth || 2, h = stage.clientHeight || 2; renderer.setSize(w, h, false); camera.aspect = w / h;
-    base = w / h < 0.7 ? 76 : w / h < 1.15 ? 68 : 58; fov = base / me.zoom; camera.fov = fov; camera.updateProjectionMatrix(); W.kick();
+    base = w / h < 0.7 ? 76 : w / h < 1.15 ? 64 : 52; fov = base / me.zoom; camera.fov = fov; camera.updateProjectionMatrix(); W.kick();
   }
   // the room is built: join it up, put you in it and start
   W.go = function (pose) {
@@ -370,8 +423,8 @@
   // walk through a door: fade to the page behind it
   W.leave = function (url) { if (W.leaving) return; W.leaving = true; D.body.classList.add('leave'); setTimeout(() => { location.href = url; }, reduce ? 0 : 420); };
   window.addEventListener('pageshow', e => { if (e.persisted) { W.leaving = false; D.body.classList.remove('leave'); W.kick(); } });
-  W.kit = { plane, basic, std, tex, speckle, rnd, FONT, ao, doors, slab, stool, gasTap, sink, sign, strip, pendant, beam, floorOf, wall, ceiling, skirting, skyTex, door, additive, poolT, fadeT, wallTex, coarse };
+  W.kit = { plane, basic, std, tex, speckle, rnd, FONT, ao, doors, slab, stool, gasTap, sink, sign, strip, pendant, beam, floorOf, wall, ceiling, skirting, skyTex, door, additive, poolT, fadeT, wallTex, coarse, plant };
   D.addEventListener('visibilitychange', () => { last = 0; if (!D.hidden) W.kick(); });
   canvas.addEventListener('webglcontextlost', e => e.preventDefault());
-  canvas.addEventListener('webglcontextrestored', () => { renderer.shadowMap.needsUpdate = true; W.kick(); });
+  canvas.addEventListener('webglcontextrestored', () => { environment(); renderer.shadowMap.needsUpdate = true; W.kick(); });
 })();

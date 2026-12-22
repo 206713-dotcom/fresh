@@ -6,7 +6,7 @@
   const T = window.THREE, D = document, W = window.WORLD; if (!W || W.noGL) return;
   const O = window.ROOM_IS, BIO = O.subject === 'biology';
   W.begin({ x0: -62, x1: 62, z0: -48, z1: 48, H: 31 });
-  const { ROOM, TOP, V, C, P, room, solids } = W, { plane, basic, std, tex, speckle, rnd, FONT, ao, doors, slab, stool, gasTap, sink, sign, strip, pendant, additive, poolT, beam, floorOf, wall, ceiling, skirting, skyTex, door } = W.kit;
+  const { ROOM, TOP, V, C, P, room, solids } = W, { plane, basic, std, tex, speckle, rnd, FONT, ao, doors, slab, stool, gasTap, sink, sign, strip, pendant, additive, poolT, beam, floorOf, wall, ceiling, skirting, skyTex, door, plant } = W.kit;
 
   (function shell() {
     const w = ROOM.x1 - ROOM.x0, d = ROOM.z1 - ROOM.z0, H = ROOM.H;
@@ -134,7 +134,7 @@
     W.after.push(() => { const t = performance.now() / 1000; fish.forEach((g, i) => { const p = t * (0.18 + i * 0.03) + i * 2; g.position.x = ax + Math.sin(p) * (aw / 2 - 1.2); g.rotation.y = Math.cos(p) > 0 ? 0 : Math.PI; g.rotation.z = Math.sin(t * 2 + i) * 0.06; }); });
     const px = x - 8; [TOP, 15.4, 21.6].forEach((y, r) => {
       if (r) { P.box(12, 0.3, 3.6, px, y - 0.15, z + 1.9, C.oak, 'satin'); strip(px, y - 0.35, z + 1.6, 11.4, 0, 4); }
-      for (let i = 0; i < 4; i++) { const X = px - 4.4 + i * 2.9, s = 0.8 + ((i + r) % 3) * 0.14; P.cyl(0.95 * s, 0.7 * s, 1.4 * s, X, y + 0.7 * s, z + 2, [0xb8683f, 0xe8e4d6, 0x3f7058, 0xc98a5a][(i + r) % 4], 'satin'); for (let k = 0; k < 15; k++) { const a = k * 2.4, d = 0.25 + (k % 4) * 0.24; P.add(new T.SphereGeometry(1, 7, 5), W.mat4(X + Math.cos(a) * d * s, y + (1.7 + (k % 5) * 0.34) * s, z + 2 + Math.sin(a) * d * s, Math.sin(a) * 0.6, a, Math.cos(a) * 0.6, 0.07 * s, 0.85 * s, 0.34 * s), (i + r) % 4 === 2 && k % 5 === 0 ? 0xe87aa0 : [0x3d8246, 0x5ea34f, 0x2f6b3b][k % 3]); } } });
+      for (let i = 0; i < 4; i++) { const X = px - 4.4 + i * 2.9, s = 0.8 + ((i + r) % 3) * 0.14; plant(P, X, y, z + 2, s * 0.92, (i * 3 + r * 2) % 4, [0xb8683f, 0xe8e4d6, 0x3f7058, 0xc98a5a][(i + r) % 4]); } });
     [-6, 6].forEach(q => P.box(0.3, 13, 3.6, px + q, TOP + 6.4, z + 1.9, C.oakD, 'satin')); sign('Living things', x + 6.5, 23.5, z + 0.3, 0, 13, { h: 2.6 });
   })();
 
@@ -184,7 +184,7 @@
     slab(x - 6.4, x, z0, z1, TOP, 'the bench by the windows');
     P.box(5.6, 7.6, len - 0.4, x - 2.8, 4.8, zc, C.white, 'satin').box(5, 1, len - 1, x - 2.8, 0.5, zc, C.kick); doors(x - 5.6, zc, len - 0.6, 1.2, 8.4, -1, 0, 18);
     [-16, 26].forEach(z => sink(x - 3.2, z, 3.6, 5.2, -1, 0, x - 1, z));
-    [[-5, 1], [8, 1.2], [36, 0.9]].forEach(([z, s]) => { P.cyl(0.8 * s, 0.6 * s, 1.3 * s, x - 1.6, TOP + 0.65 * s, z, 0xb8683f); for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.35 + (i % 4) * 0.24; P.ball(0.55 * s, x - 1.6 + Math.cos(a) * r * s, TOP + (1.6 + (i % 5) * 0.34) * s, z + Math.sin(a) * r * s, [0x4b8a4e, 0x3d7544, 0x67a35c][i % 3], 'matte', 0.7); } });
+    [[-5, 1, 0], [8, 1.2, 1], [36, 0.95, 3]].forEach(([z, s, k]) => plant(P, x - 1.6, TOP, z, s * 0.95, k, [0xb8683f, 0xe8e4d6, 0x3f7058][k % 3]));
     solids.push([x - 6.4, x, z0, z1]); ao(x - 3, zc, 6, len);
     // models on show at the back of the bench, each with a name card
     const X = x - 2, Y = TOP, card = (t, z) => plane(4.6, 0.85, basic({ map: tex(346, 64, (g, a, b) => { g.fillStyle = '#fdfcf4'; g.fillRect(0, 0, a, b); g.fillStyle = '#203e32'; g.font = `800 34px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, a / 2, b / 2 + 2, a - 16); }) }), X - 1.75, Y + 0.45, z, -Math.PI / 2);
@@ -236,7 +236,7 @@
     });
     // lab coats on hooks
     const cx = ROOM.x0 + 0.4; P.box(0.4, 0.8, 11, cx, 15.8, -40, C.oakD, 'satin');
-    for (let i = 0; i < 5; i++) { const cz = -44.4 + i * 2.2; P.box(0.9, 7, 1.7, cx + 0.6, 11.6, cz, 0xf7f7f3).box(0.7, 6.2, 0.45, cx + 0.7, 12, cz - 0.95, 0xefefea, 'matte', 0, 0, 0.06).box(0.7, 6.2, 0.45, cx + 0.7, 12, cz + 0.95, 0xefefea, 'matte', 0, 0, -0.06).cyl(0.1, 0.1, 0.8, cx + 0.4, 15.6, cz, C.steel, 'metal', { rz: Math.PI / 2 }); }
+    for (let i = 0; i < 5; i++) { const cz = -44.4 + i * 2.2; P.add(new T.LatheGeometry([[0.98, 0], [0.94, 1.4], [0.84, 3.6], [0.8, 5.2], [0.86, 6.1], [0.62, 6.7], [0.24, 7.05], [0, 7.1]].map(q => new T.Vector2(q[0], q[1])), 22), W.mat4(cx + 0.62, 8.2, cz, 0, 0, 0, 0.48, 1, 1), 0xf7f7f3).box(0.05, 6, 0.05, cx + 1.02, 11.2, cz, 0xcfd2cb); [-1, 1].forEach(s => P.cyl(0.3, 0.24, 5.4, cx + 0.72, 11.9, cz + s * 0.86, 0xefefea, 'matte', { rx: s * -0.05, n: 12 }).ball(0.31, cx + 0.72, 14.55, cz + s * 0.72, 0xefefea, 'matte')); for (let k = 0; k < 4; k++) P.cyl(0.06, 0.06, 0.05, cx + 1.06, 13.6 - k * 1.1, cz + 0.14, 0xb9bdb6, 'satin', { rz: Math.PI / 2, n: 10 }); P.cyl(0.1, 0.1, 0.8, cx + 0.4, 15.6, cz, C.steel, 'metal', { rz: Math.PI / 2 }); }
     // fire extinguisher, blanket, bin, projector
     P.cyl(0.85, 0.85, 4, 41.2, 4.2, z - 1.3, 0xc23127, 'satin').ball(0.85, 41.2, 6.2, z - 1.3, 0xc23127, 'satin', 0.6).cyl(0.2, 0.25, 0.8, 41.2, 6.9, z - 1.3, 0x222222).box(1.3, 0.2, 0.3, 41.2, 7.3, z - 1.3, 0x222222).box(2.4, 3.6, 0.9, 41.2, 13, z - 0.5, 0xc23127, 'satin').box(1.6, 0.6, 0.1, 41.2, 13.4, z - 1, 0xffffff);
     P.cyl(1.7, 1.4, 5, -16, 2.5, ROOM.z0 + 3, 0x4c5a52, 'satin', { n: 22 }).cyl(1.72, 1.72, 0.3, -16, 5, ROOM.z0 + 3, 0x39443e, 'satin', { n: 22 }); ao(-16, ROOM.z0 + 3, 3, 3); solids.push([-17.6, -14.4, ROOM.z0, ROOM.z0 + 4.6]);

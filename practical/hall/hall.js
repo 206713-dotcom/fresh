@@ -28,8 +28,7 @@
     [[-13, 1.5], [13, 1.35]].forEach(([x, s]) => plant(x, z + 4, s));
   })();
   function plant(x, z, s) {
-    P.cyl(1.7 * s, 1.3 * s, 2.7 * s, x, 1.35 * s, z, 0xe8e4d6, 'satin', { n: 22 }).cyl(1.5 * s, 1.5 * s, 0.1, x, 2.72 * s, z, 0x4a3524);
-    for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 0.4 + (i % 5) * 0.42, h = 4 + (i % 7) * 0.95; P.add(new T.SphereGeometry(1, 8, 6), W.mat4(x + Math.cos(a) * r * s, h * s, z + Math.sin(a) * r * s, Math.sin(a) * 0.7, a, Math.cos(a) * 0.7, 0.42 * s, 1.5 * s, 0.8 * s), [0x3d8246, 0x2f6b3b, 0x5ea34f, 0x7cb85a][i % 4]); }
+    W.kit.plant(P, x, 0, z, s * 2.7, 0, 0xe8e4d6, 26);
     ao(x, z, 3 * s, 3 * s); solids.push([x - 1.6 * s, x + 1.6 * s, z - 1.6 * s, z + 1.6 * s]);
   }
 
