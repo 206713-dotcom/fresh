@@ -396,3 +396,13 @@ html.dark[lang]:root body .bar .biz-explore-btn { background: #e8f0eb; color: #1
 html.dark[lang]:root body .bt-cl-hero.panel:not(.ai-card), html.dark[lang]:root body .dx-start.panel:not(.ai-card), html.dark[lang]:root body .bt-draft.panel:not(.ai-card), html.dark[lang]:root body .bt-warn.panel:not(.ai-card), html.dark[lang]:root body .fcx-study.panel:not(.ai-card) { background: var(--card); color: var(--ink); } html.dark[lang]:root body .bt-cl-hero h2, html.dark[lang]:root body .dx-start h2 { color: var(--ink); } html.dark[lang]:root body .bt-cl-hero p, html.dark[lang]:root body .bt-draft small { color: var(--ink-2); }
 html.dark[lang]:root body .notes .kt, html.dark[lang]:root body .kt { background: rgba(240, 197, 90, .24); color: #ffe7a6; }
 html[data-theme][lang]:root body .bt-res-top.panel:not(.ai-card):not(.vid), html[data-theme][lang]:root body .bt-exam-bar.panel:not(.ai-card):not(.vid) { background: var(--lk-forest); color: #fff; border: 0; } html[data-theme][lang]:root body .bt-jump .chip.is-on { background: var(--lk-forest); color: #fff; }
+
+/* ---------- 14 home: lower part ---------- */
+@media (min-width: 1000px) {
+  html[lang]:root body #start .bhb-banners { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; } html[lang]:root body #start .bhb-banners > header, html[lang]:root body #start .bhb-points { grid-column: 1 / -1; } html[lang]:root body #start .bhb-banner { margin: 0; align-items: start; }
+  html[lang]:root body #start .wq-case { columns: 2; column-gap: 44px; } html[lang]:root body #start .wq-case > .lk-sign, html[lang]:root body #start .wq-case > table { column-span: all; } html[lang]:root body #start .wq-case p { max-width: none; }
+}
+html[lang]:root body #start .lab-switch a, html[lang]:root body #start em { font-size: max(13px, 1em); }
+html[lang]:root body #view > .page:only-child:not(:has(*)), html[lang]:root body #view > p:only-child { padding: 48px 4vw; font-size: 19px; }
+html[lang]:root body .pr-jump span { font-size: 13.5px; } html[lang]:root body .read span[style*="font-size:12"] { font-size: 13px !important; }
+html[lang]:root body .chip > b[data-bp-examiner] { margin-left: .35em; }

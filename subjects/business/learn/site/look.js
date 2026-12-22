@@ -9,9 +9,10 @@
 
   /* which room belongs to which page */
   const PAGE = { business: 'reception', practice: 'meeting', models: 'control', films: 'studio', video: 'studio', terms: 'library', flashcards: 'cards', quiz: 'lifts', record: 'trophies', tools: 'tools', diagnostic: 'reception', pastpapers: 'archive', export: 'archive', sources: 'library', help: 'reception', info: 'reception' };
-  const TOOL = { progress: 'trophies', checklist: 'tools', review: 'cards', achievements: 'trophies', mocks: 'exam', marker: 'meeting', papers: 'archive', quiz: 'lifts', drill: 'lifts', compare: 'scales', sheets: 'print', formulas: 'board', boss: 'outside', lab3d: 'shop', focus: 'quiet', themes: 'paint', avatar: 'paint', tour: 'reception', export: 'archive', sources: 'library', help: 'reception', pastpapers: 'archive' };
+  const TOOL = { progress: 'trophies', checklist: 'tools', review: 'cards', achievements: 'trophies', mocks: 'exam', marker: 'control', papers: 'archive', quiz: 'lifts', drill: 'lifts', compare: 'scales', sheets: 'print', formulas: 'board', boss: 'outside', lab3d: 'shop', focus: 'quiet', themes: 'paint', avatar: 'paint', tour: 'reception', export: 'archive', sources: 'library', help: 'reception', pastpapers: 'archive' };
   const hash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
   function roomFor(h) {
+    if (/^practice\/p2/.test(h)) return 'quiet';
     let m = /^s([1-6])$/.exec(h) || /^l([1-6])-\d/.exec(h); if (m) return A.SEC[m[1] - 1];
     m = /^tool\/(?:open=)?([a-z0-9-]+)/.exec(h); if (m) return TOOL[({ 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' })[m[1]] || m[1]] || 'tools';
     return PAGE[h.split('/')[0]] || 'reception';
