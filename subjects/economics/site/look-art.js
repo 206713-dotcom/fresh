@@ -27,7 +27,8 @@ window.EconArt = (() => {
 
   const ART = {
     /* chapter 1: the land, where the resources come from */
-    farm: (alone = true) => p((alone ? 'M-10 300V212q5 0 10-4' : 'M-40 300C0 270-10 214 0 208') + 'c70-48 150-58 236-30 86 28 160 24 254-14v136z', '#7dbb46') + p((alone ? 'M-10 300v-44h10' : 'M-40 300q20-34 40-44') + 'c90-34 180-34 270-8 80 22 146 18 220-8v60z', '#5f9e36')
+    farm: (alone = true) => p(alone ? 'M-1200 300v-74q600-70 1200-18c70-48 150-58 236-30 86 28 160 24 254-14q200-60 410 0v136z' : 'M-40 300C0 270-10 214 0 208c70-48 150-58 236-30 86 28 160 24 254-14v136z', '#7dbb46')
+      + p(alone ? 'M-1200 300v-40q600-30 1200-4c90-34 180-34 270-8 80 22 146 18 220-8q200-20 410 4v56z' : 'M-40 300q20-34 40-44c90-34 180-34 270-8 80 22 146 18 220-8v60z', '#5f9e36')
       + many(6, i => l(`M${20 + i * 34} 300q${10 + i * 3}-24 ${34 + i * 5}-46`, '#8bc750', 5)) + many(5, i => l(`M${268 + i * 40} 300q-6-20-22-34`, '#4b8429', 5))
       + p('M116 192l12-118h38l12 118z', CREAM) + p('M150 192V74h16l12 118z', STONE2) + p('M122 78q25-34 50 0z', RED) + p('M147 61q16 2 25 17h-25z', RED2) + r(138, 158, 18, 34, '#7a4a22') + r(140, 112, 13, 16, BLUE2)
       + g(147, 78, 1, many(4, i => `<g transform="rotate(${i * 90 + 22})">` + r(-2.5, -86, 5, 86, '#7a4a22') + r(2.5, -84, 19, 58, WHITE) + many(4, k => r(2.5, -84 + 14.5 * k, 19, 2, STONE2)) + '</g>') + c(0, 0, 7, '#7a4a22'))
@@ -69,7 +70,8 @@ window.EconArt = (() => {
       + l('M454 300V44M448 300V44M448 60l6 12-6 12 6 12-6 12 6 12-6 12 6 12-6 12 6 12-6 12 6 12-6 12', RED, 3) + l('M320 48h150M451 22L340 47M451 22l18 26M451 22v26', RED, 4) + r(462, 48, 14, 18, INK) + l('M352 50v52', INK, 2) + r(338, 102, 28, 10, GOLD)
       + tree(12, 300, .7) + tree(208, 300, .62) + person(180, 300, .72, GOLD, '#8a5232') + person(196, 300, .55, BLUE, '#8a5232'),
     /* chapter 6: the harbour, where goods come in and go out */
-    harbour: () => r(300, 262, 180, 38, STONE2) + r(300, 262, 180, 8, STONE) + l('M352 262V62M432 262V62M352 150h80M352 262l80-112M352 150l80-88', GREEN2, 8, 'butt') + r(338, 60, 110, 15, GREEN) + r(338, 254, 28, 10, INK) + r(418, 254, 28, 10, INK)
+    harbour: (alone = true) => (alone ? r(470, 262, 900, 38, STONE2) + r(470, 262, 900, 8, STONE) + p('M-1220 300v-32q20-9 40 0' + 't40 0'.repeat(29) + 'V300z', '#1a7a86') + p('M-1220 300v-16q20-9 40 0' + 't40 0'.repeat(29) + 'V300z', '#0f5a66') : '')
+      + r(300, 262, 180, 38, STONE2) + r(300, 262, 180, 8, STONE) + l('M352 262V62M432 262V62M352 150h80M352 262l80-112M352 150l80-88', GREEN2, 8, 'butt') + r(338, 60, 110, 15, GREEN) + r(338, 254, 28, 10, INK) + r(418, 254, 28, 10, INK)
       + l('M150 67h300', GREEN, 10, 'butt') + l('M392 62V20L190 64M392 20l54 42', GREEN2, 4) + r(384, 74, 34, 24, GOLD) + r(390, 79, 14, 12, BLUE2) + r(246, 72, 26, 10, INK) + l('M250 82v34M268 82v34', INK, 2) + box(228, 116, 62, 30, RED, RED2)
       + box(56, 182, 56, 26, BLUE, BLUE2) + box(114, 182, 56, 26, GOLD, GOLD2) + box(172, 182, 56, 26, GREEN, GREEN2) + box(230, 182, 50, 26, '#f7e9c6', STONE2) + box(56, 155, 56, 26, RED, RED2) + box(114, 155, 56, 26, GREEN, GREEN2) + box(172, 155, 56, 26, BLUE, BLUE2) + box(114, 128, 56, 26, GOLD, GOLD2)
       + block(12, 122, 40, 86, WHITE, STONE) + r(8, 116, 48, 9, INK) + r(17, 134, 30, 10, BLUE2) + panes(17, 154, 2, 2, 16, 18, 9, 9, BLUE2) + r(24, 92, 14, 26, RED) + r(24, 92, 14, 8, INK)
@@ -102,14 +104,14 @@ window.EconArt = (() => {
   };
   ART.skills = ART.clock;
   const CHAPTER = ['farm', 'market', 'factory', 'bank', 'town', 'harbour', 'clock'];
-  const svg = (box, body, cls) => `<svg class="${cls}" viewBox="${box}" aria-hidden="true" focusable="false">${body}</svg>`;
+  const svg = (box, body, cls) => `<svg class="${cls}" viewBox="${box}" preserveAspectRatio="xMaxYMax" aria-hidden="true" focusable="false">${body}</svg>`;
   const pic = name => svg('-8 0 496 300', (ART[name] || ART.crane)(), 'lk-pic');
 
   /* the whole town, for the home page: the sea on the left, the quay, and the streets climbing to the bank and the fields */
   const place = (i, x, y, s) => `<a href="#c${i + 1}" tabindex="-1" class="lk-place">${g(x, y, s, ART[CHAPTER[i]](false))}</a>`;
   const WAVE = (x, y, n, f, h) => p(`M${x} ${y}q30-13 60 0${'t60 0'.repeat(n)}V${h}H${x}z`, f);
   const TOWN = {
-    wide: { box: [1600, 800], labels: [[90.4, 35.5], [59.5, 92], [38, 92], [72, 46], [90, 92], [10.5, 92], [54.6, 51]],
+    wide: { box: [1600, 762], labels: [[90.4, 37.3], [59.5, 96.5], [38, 96.5], [72, 48.3], [90, 96.5], [10.5, 96.5], [54.6, 53.5]],
       body: () => c(1010, 170, 104, '#c9eccd') + `<circle cx="1010" cy="170" r="82" fill="none" stroke="#a8dcb8" stroke-width="7"/>`
         + p('M0 560C140 500 260 520 380 480S640 350 800 372s260-130 460-150 260 10 340-10v600H0z', '#6cc29b')
         + place(0, 1226, 14, .82) + p('M0 690C240 640 420 560 620 470S900 376 1010 346s360-90 590-100v560H0z', '#46a37c')
@@ -119,7 +121,7 @@ window.EconArt = (() => {
         + place(2, 470, 436, .82) + p('M430 676h1170v124H430z', STONE) + r(430, 676, 1170, 10, WHITE) + many(24, i => r(452 + i * 50, 700, 34, 5, STONE2)) + place(1, 726, 434, .96)
         + tree(1240, 694, .9) + tree(1546, 694, .9) + person(1290, 702, 1.1, GOLD, '#8a5232') + person(1322, 702, 1.02, BLUE, '#d79a6c') + g(1000, 440, .92, van)
         + WAVE(0, 690, 6, '#1a7a86', 800) + place(5, 28, 476, .92) + r(430, 722, 1170, 78, '#0d3f30') + r(430, 722, 1170, 8, '#0a3024') + WAVE(0, 748, 27, '#0f5a66', 800) },
-    tall: { box: [780, 940], labels: [[77, 24.5], [25.5, 71.5], [68.5, 71.5], [24, 31.5], [75.5, 48.5], [66, 97], [21, 47.8]],
+    tall: { box: [780, 940], labels: [[75, 24.5], [25.5, 71.5], [68.5, 71.5], [39, 31.5], [75.5, 48.5], [66, 97], [21, 47.8]],
       body: () => c(330, 120, 70, '#c9eccd') + p('M0 300C120 220 260 230 400 170s260-90 380-70v840H0z', '#6cc29b') + place(0, 446, 26, .68) + p('M0 340C140 300 320 280 460 224s220-40 320-30v740H0z', '#46a37c') + place(3, 14, 66, .72)
         + p('M0 282c220 0 460-6 780-14v670H0z', '#2f8a66') + place(6, 26, 260, .6) + place(4, 380, 196, .8) + p('M0 438l780-4v500H0z', '#1f7a58') + place(2, 386, 410, .8) + p('M0 510l390-6v240H0z', '#155f47') + place(1, 6, 416, .8)
         + r(0, 650, 780, 290, STONE) + r(0, 650, 780, 8, WHITE) + many(16, i => r(16 + i * 50, 672, 32, 5, STONE2)) + r(0, 690, 780, 250, STONE2) + WAVE(0, 712, 12, '#1a7a86', 940) + g(150, 650, .9, r(300, 262, 420, 80, STONE2) + r(300, 262, 420, 8, STONE)) + place(5, 150, 650, .9) + WAVE(0, 908, 12, '#0f5a66', 940) }
