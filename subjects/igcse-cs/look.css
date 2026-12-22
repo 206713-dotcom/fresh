@@ -561,9 +561,9 @@ body.lk.sky.cs-igcse .ide-doc .notes { max-width: none; container: csn / inline-
   body.lk.sky.cs-igcse .ide-doc .notes .watch:has(.film + .film) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   body.lk.sky.cs-igcse .ide-doc .notes .watch > .watch-h { grid-column: 1 / -1; }
 }
-@container csn (min-width: 900px) {
+@container csn (min-width: 850px) {
   body.lk.sky.cs-igcse .ide-doc .notes .note { columns: 2; column-gap: 44px; }
-  body.lk.sky.cs-igcse .ide-doc .notes .note > :is(h3, h4, figure, .table-wrap, .code, .n-def) { column-span: all; }
+  body.lk.sky.cs-igcse .ide-doc .notes .note > :is(h3, h4, figure, div, .n-def) { column-span: all; }
   body.lk.sky.cs-igcse .ide-doc .notes .note > p { orphans: 3; widows: 3; }
   body.lk.sky.cs-igcse .ide-doc .notes .note > :is(.n-key, .n-labels), body.lk.sky.cs-igcse .ide-doc .notes .note li { break-inside: avoid; }
 }
@@ -598,7 +598,7 @@ body.lk.sky.cs-igcse .ide-doc .notes { max-width: none; container: csn / inline-
 @media (min-width: 1240px) { body.lk.sky.cs-igcse .main .ac-tgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (min-width: 901px) { body.lk.sky.cs-igcse .paper + .paper .topic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } body.lk.sky.cs-igcse .paper:first-of-type .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1100px) { body.lk.sky.cs-igcse .lp > .lp-stats { row-gap: 16px; } }
-body.lk.sky.cs-igcse .lp-hero h1 { text-wrap: balance; }
+body.lk.sky.cs-igcse :is(.lp-hero h1, .fcx-keys) { text-wrap: balance; }
 body.lk.sky.cs-igcse .ac:not(.ac-index) > .ac-form { max-width: none; }
 @media (min-width: 1880px) { body.lk.sky.cs-igcse .kt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   body.lk.sky.cs-igcse .kt-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
@@ -610,15 +610,19 @@ body.lk.sky.cs-igcse .ac:not(.ac-index) > .ac-form { max-width: none; }
   body.lk.sky.cs-igcse .ts-result .ts-bytopic { display: block; columns: 2; column-gap: 56px; }
   body.lk.sky.cs-igcse .ts-result .ts-bytopic li { break-inside: avoid; }
 }
+@media (min-width: 561px) and (max-width: 1239px) { body.lk.sky.cs-igcse .cs-practice .cs-tabs { display: flex; flex-wrap: wrap; } body.lk.sky.cs-igcse .cs-practice .cs-tabs a { flex: 1 1 150px; } }
+@media (min-width: 981px) and (max-width: 1239px) { body.lk.sky.cs-igcse .cs-practice .cs-tabs { flex-wrap: nowrap; } body.lk.sky.cs-igcse .cs-practice .cs-tabs a { flex: 1 1 0; padding-inline: 6px; } }
+body.lk.sky.cs-igcse .card.tool code { font-size: max(13px, .9em); }
+@media (min-width: 1021px) and (max-width: 1190px) { body.lk.sky.cs-igcse .cs-bar .tb-link { padding-inline: 8px; font-size: 14px; } body.lk.sky.cs-igcse .topbar.cs-bar { padding-inline: 12px; gap: 6px; } body.lk.sky.cs-igcse .cs-bar .cs-tools { gap: 0; } }
 /* written questions and the exam desk: the question on the left, the answer on the right */
 @media (min-width: 1240px) {
   body.lk.sky.cs-igcse .cs-practice .cs-question-position + div:not(:has(.cs-flowchart)) { columns: 2; column-gap: 44px; }
-  body.lk.sky.cs-igcse .cs-practice .cs-question-position + div :is(.cs-editor, .cs-table:has(input), label:has(.cs-output), p + :is(label, div):has(> textarea)) { break-before: column; margin-top: 0; }
+  body.lk.sky.cs-igcse .cs-practice .cs-question-position + div :is(.cs-editor, .cs-table:has(input), label:has(.cs-output), p + :is(label, div):has(> textarea)) { break-before: column; display: block; margin-top: 0; }
   body.lk.sky.cs-igcse .cs-practice .cs-question-position + div > :first-child, body.lk.sky.cs-igcse .cs-practice .cs-question-position + div > :is(article, div) > :first-child { margin-top: 0; }
   body.lk.sky.cs-igcse .ide-doc .card.written { columns: 2; column-gap: 44px; }
   body.lk.sky.cs-igcse .ide-doc .card.written > .quiz-top { column-span: all; }
   body.lk.sky.cs-igcse .ide-doc .card.written > h2 { margin-top: 16px; }
-  body.lk.sky.cs-igcse .ide-doc .card.written > textarea { break-before: column; margin-top: 16px; min-height: 260px; }
+  body.lk.sky.cs-igcse .ide-doc .card.written > textarea { display: block; break-before: column; margin-top: 16px; min-height: 260px; }
 }
 
 @media (prefers-reduced-motion: reduce) { body.lk.sky.cs-igcse .lk-up, body.lk.sky.cs-igcse .tc-art .lk-svg, body.lk.sky.cs-igcse .topic-card, body.lk.sky.cs-igcse .cs-desk-launch { transition: none !important; } }
