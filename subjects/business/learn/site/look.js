@@ -18,19 +18,24 @@
   }
 
   /* ---------- the sign over a case study: the name the case gives, and a product only when the case says what it sells ---------- */
-  const KIND = [[/\bice cream|gelato/, 'ice'], [/chocolat|confection/, 'chocolate'], [/coffee|\bcaf[eé]|tea\b/, 'coffee'], [/\bjam\b|preserve|chutney|honey/, 'jar'], [/dairy|creamery|milk|cheese|yog/, 'milk'], [/baker|\bbread|loaves/, 'bread'], [/cake|pastr|\bpies?\b|biscuit/, 'cake'],
-    [/footwear|\bboots?\b|\bshoes?\b|trainers|sneakers/, 'shoes'], [/jewel|silver ring|\bwatches\b/, 'jewel'], [/furniture|\bchairs?\b|upholster|\bsofas?\b/, 'furniture'], [/bicycle|\bcycles?\b|\bbikes?\b/, 'bike'], [/video game|\bgames\b/, 'game'], [/\btoys?\b/, 'toy'], [/florist|\bflowers?\b/, 'flower'],
-    [/pharmac/, 'pharmacy'], [/\bhair|salon|barber/, 'salon'], [/cosmetic|skincare|beauty|\bspa\b/, 'beauty'], [/glamping|camping|\btents?\b/, 'tent'], [/hotel|\binns?\b|\bguest ?house|resort|hostel/, 'hotel'], [/cruise|ferr(?:y|ies)|\bboats?\b|kayak|yacht/, 'boat'], [/airline|aircraft|\bflights?\b/, 'plane'],
+  const KIND = [[/\bice cream|gelato/, 'ice'], [/chocolat|confection/, 'chocolate'], [/coffee|\bcaf[eé]|tea\b/, 'coffee'], [/\bjam\b|preserve|chutney|honey(?!-)/, 'jar'], [/dairy|creamery|milk|cheese|yog/, 'milk'], [/baker|\bbread|loaves/, 'bread'], [/cake|pastr|\bpies?\b|biscuit/, 'cake'],
+    [/footwear|\bboots?\b|\bshoes?\b|trainers|sneakers/, 'shoes'], [/jewel|silver ring|\bwatches\b/, 'jewel'], [/furniture|\bchairs?\b|upholster|\bsofas?\b/, 'furniture'], [/bicycle|\bcycles?\b|\bbikes?\b/, 'bike'], [/video game|game studio/, 'game'], [/\btoys?\b/, 'toy'], [/florist|\bflowers?\b/, 'flower'],
+    [/pharmac/, 'pharmacy'], [/\bhair\b|\bhairdress|\bsalons?\b|barber/, 'salon'], [/cosmetic|skincare|beauty|\bspa\b/, 'beauty'], [/glamping|camping|\btents?\b/, 'tent'], [/hotel|\binns?\b|\bguest ?house|resort|hostel/, 'hotel'], [/cruise|ferr(?:y|ies)|\bboats?\b|kayak|yacht/, 'boat'], [/airline|aircraft|airway/, 'plane'],
     [/logistics|delivery vans|haulage|courier|freight/, 'truck'], [/\bbus(?:es)?\b|coach/, 'bus'], [/\bcars?\b|automotive|vehicle/, 'car'], [/repairs phones|smartphone|mobile phone/, 'phone'], [/\bTVs?\b|electronics|appliance/, 'tv'], [/software|\bapps?\b|website/, 'code'], [/solar/, 'solar'],
     [/quarr|\bgranite|limestone|\bmin(?:es|ing)\b/, 'stone'], [/brick|cement|construct|\bbuilder|housebuild/, 'building'], [/\bgym|fitness/, 'gym'], [/clothing|fashion|menswear|womenswear|\buniforms?\b|knitwear|garment|boutique|t-shirt|scar(?:f|ves)|textile/, 'clothes'], [/handbag|\bbags\b.*leather|leather bag|luggage/, 'bag'], [/\bbooks?\b|publish/, 'book'], [/paper and cardboard|\bprint(?:ing|ers?)\b|stationery/, 'paper'],
     [/\bfish|seafood/, 'fish'], [/fruit|orchard|apples/, 'fruit'], [/\bfarm(?:s|ing)?\b|wheat|crops/, 'farm'], [/juice|\bdrinks?\b|whisky|bottled water|brewery|soda/, 'drink'], [/restaurant|meal|catering|\bfoods?\b|lunch|snack/, 'food'], [/\bevents\b/, 'event']];
+  /* the picture has to be what the firm makes or sells: it is read from the firm's name, or from the words straight after makes, sells, runs and so on.
+     Anything less sure (parts, machines, research, a supplier to that trade) gets the sign with no picture. */
+  const NOT = /glass|research|consult|analytic|sacks?\b|machin|equipment|component|packag|parts\b|fitting|radiator|engineer|insur|\bbank|\bcases\b|suppl(?:y|ies|ier)|account|recycl|repair(?!s? phones)|training|marketing|advert/;
+  const WORK = /\b(?:mak|sell|produc|manufactur|bak|roast|run|runn|grow|operat|publish|design|brew|bottl|extract|quarr|process|handcraft|craft|weav|assembl|install|develop|offer|distil|build|print|catch|own|organis|export|import|stock|re-cover|wash|knit|sew|rais|farm|chang|repair)(?:e|s|es|ies|ing|ying)\s+([^,.;:]{3,70})/;
+  const work = t => { const m = WORK.exec(t); return m ? m[1].split(/ (?:for|in|to|with|from|using|at|by|near|across|that|which|so|and sells? to)\b/)[0] : ''; };
+  const kindOf = t => { if (!t || NOT.test(t)) return ''; let best = '', at = 1e9; KIND.forEach(k => { const m = k[0].exec(t) || k[0].exec(t.toLowerCase()); if (m && m.index < at) { best = k[1]; at = m.index; } }); return best; };
   function signFor(text) {
     const t = String(text || '').replace(/\s+/g, ' ').trim(), first = (t.split(/\. (?=[A-Z])/)[0] || '').slice(0, 260);
     const m = /^((?:The )?[A-Z][A-Za-zÀ-ÿ0-9&'’.\- ]{2,38}?)(?: \([A-Z]{2,5}\))?(?:,| (?:is|was|makes|sells|runs|produces|owns|operates|manufactures|provides|quarries|has|employs)\b)/.exec(first) || /^[A-Z][a-z]+ owns ([A-Z][A-Za-z&'’\- ]{2,30}),/.exec(first);
-    if (!m) return null; const owns = /^([A-Z][a-z]+) owns ([A-Z][A-Za-z&'’\- ]{2,30}),/.exec(first), name = owns ? owns[2] : m[1];
-    if (/^(The|A|An|In|This|It|Country|Sales|Last|After|Demand|Each|All|Two|Three|Many)$/.test(name) || !/[a-z]/.test(name) || (name.split(' ').length < 2 && !/^[A-Z][a-z]+[A-Z]/.test(name))) return null;
-    const hit = KIND.find(k => k[0].test(first) || k[0].test(first.toLowerCase()));
-    return { name, kind: hit ? hit[1] : '' };
+    if (!m) return null; const owns = /^([A-Z][a-z]+) owns ([A-Z][A-Za-z&'’\- ]{2,30}),/.exec(first), name = (owns ? owns[2] : m[1]).replace(/ (?!(?:of|and|the|for|by|in|on|at|de|la|le)\b)[a-z].*$/, '').replace(/ (?:of|and|the|for|by|in|on|at)$/, '');
+    if (/^(?:A|An|This|The [a-z]\S*) /.test(name + ' ') || /^(The|A|An|In|This|It|Country|Sales|Last|After|Demand|Each|All|Two|Three|Many)$/.test(name) || !/[a-z]/.test(name) || (name.split(' ').length < 2 && !/^[A-Z][a-z]+[A-Z]/.test(name))) return null;
+    return { name, kind: NOT.test(name.toLowerCase()) ? '' : kindOf(name) || kindOf(work(first.slice(first.indexOf(name) + name.length))) };
   }
   A.signFor = signFor;
 

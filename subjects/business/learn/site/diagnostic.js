@@ -87,7 +87,7 @@
     if (!BIZ || !BIZ.LESSONS) return null;
     for (var i = 0; i < BIZ.LESSONS.length; i++) {
       var L = BIZ.LESSONS[i];
-      if (L.sec && L.sec.n === q.sec && L.mcqCodes && L.mcqCodes.indexOf(q.code) >= 0) return L;
+      if (L.sec && +L.sec.n === q.sec && L.mcqCodes && L.mcqCodes.indexOf(q.code) >= 0) return L;
     }
     return null;
   }
