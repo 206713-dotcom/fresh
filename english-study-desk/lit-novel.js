@@ -44,7 +44,7 @@ const LitNovel = (() => {
   const partOf = n => parts().findIndex(p => n >= p[1] && n <= p[2]);
 
   function glance(C, done) {
-    return `<div class="ln-parts">${parts().map((p, i) => `<section class="ln-part"><h3><span>Part ${i + 1}</span>${esc(p[0])} <small>Chapters ${p[1]}–${p[2]}</small></h3><p>${inl(p[3])}</p>
+    return `<div class="ln-parts">${parts().map((p, i) => `<section class="ln-part">${LitLook.book("hb-" + (i + 1))}<h3><span>Part ${i + 1}</span>${esc(p[0])} <small>Chapters ${p[1]}–${p[2]}</small></h3><p>${inl(p[3])}</p>
       <ol start="${p[1]}">${C.filter(c => c.n >= p[1] && c.n <= p[2]).map(c => `<li${done[c.id] ? ' class="is-done"' : ""}><a href="#l/${c.id}"><b>${c.n}</b>${esc(c.title)}</a></li>`).join("")}</ol></section>`).join("")}</div>`;
   }
 
@@ -103,24 +103,25 @@ const LitNovel = (() => {
 
   async function page(root) {
     document.title = "Review the novel | Literature Desk";
-    root.innerHTML = `<div class="lc-page lp-page ln-page"><p class="lc-small">Loading the novel…</p></div>`;
+    const crumbs = `<nav class="lc-crumbs" aria-label="Breadcrumb"><a href="#course">Literature</a><i aria-hidden="true">›</i><a href="#course/prose">Prose</a><i aria-hidden="true">›</i><span>Review the novel</span></nav>`;
+    const top = LitLook.band(`${crumbs}
+      <div class="lc-head"><p class="lc-kicker">Paper 1 · Prose · Kiran Desai</p><h1 class="page-title" tabindex="-1">Review the novel</h1>
+        <p><i>Hullabaloo in the Guava Orchard</i> as a whole: the story in five parts, how each theme runs through it, who matters where, the quotations to learn and a quick test. For the exam you need the <b>whole</b> novel in your head, so you can link a passage to what comes before and after.</p>
+        <div class="lc-row"><a class="lc-btn" href="#t/hbc">Chapter by chapter</a><a class="lc-btn ghost" href="#videos">Chapter videos</a><a class="lc-btn ghost" href="#t/hbs">Characters, themes and essays</a></div></div>`);
+    root.innerHTML = `${top}<div class="lc-page lp-page ln-page"><p class="lc-small">Loading the novel…</p></div>`;
     const want = location.hash;
-    let D, HBS; try { [D, HBS] = await Promise.all([get("course/hbc.json?v=2"), get("course/hbs.json?v=2").catch(() => null)]); } catch { root.firstChild.innerHTML = `<p>The novel could not load. Check your connection and <a href="#novel">try again</a>.</p>`; return; }
+    let D, HBS; try { [D, HBS] = await Promise.all([get("course/hbc.json?v=2"), get("course/hbs.json?v=2").catch(() => null)]); } catch { $(".ln-page", root).innerHTML = `<p>The novel could not load. Check your connection and <a href="#novel">try again</a>.</p>`; return; }
     if (location.hash !== want) return;
     const C = chapters(D), Q = quoteList(C);
     const s = typeof LitCourse === "object" ? LitCourse.st() : { done: {} };
-    const crumbs = `<nav class="lc-crumbs" aria-label="Breadcrumb"><a href="#course">Literature</a><i aria-hidden="true">›</i><a href="#course/prose">Prose</a><i aria-hidden="true">›</i><span>Review the novel</span></nav>`;
     const sec = (n, h, html) => `<section class="lc-sec"><h2><span>${n}</span>${esc(h)}</h2>${html}</section>`;
-    root.innerHTML = `<div class="lc-page lp-page ln-page">${crumbs}
-      <header class="lc-head"><p class="lc-kicker">Paper 1 · Prose · Kiran Desai</p><h1 class="page-title" tabindex="-1">Review the novel</h1>
-        <p><i>Hullabaloo in the Guava Orchard</i> as a whole: the story in five parts, how each theme runs through it, who matters where, the quotations to learn and a quick test. For the exam you need the <b>whole</b> novel in your head, so you can link a passage to what comes before and after.</p>
-        <div class="lc-row"><a class="lc-btn" href="#t/hbc">Chapter by chapter</a><a class="lc-btn ghost" href="#videos">Chapter videos</a><a class="lc-btn ghost" href="#t/hbs">Characters, themes and essays</a></div></header>
+    root.innerHTML = `${top}<div class="lc-page lp-page ln-page">
       ${sec(1, "The novel at a glance", `<p>Twenty-five chapters in five parts. Tap a chapter for its lesson and film.</p>${glance(C, s.done || {})}`)}
       ${sec(2, "Themes through the novel", `${themeMap(C)}<p>Open a theme for its route through the book: what each chapter adds to it, from the start to the end.</p>${routes(C, HBS)}`)}
       ${sec(3, "Who matters where", cast(C))}
       ${sec(4, "Quotations to learn", `<p>Every quotation the chapter lessons use, in the order of the novel. Learn them with their chapter: an examiner rewards a quotation placed in the story.</p>${bank(Q)}`)}
       ${sec(5, "Which chapter?", `<div data-quiz>${quizHtml(C, quizItems(C, Q))}</div>`)}</div>`;
-    const P = root.firstChild;
+    const P = $(".ln-page", root);
     P.addEventListener("click", e => {
       const t = e.target.closest("[data-theme]"); if (t) { e.preventDefault(); const d = $(`[data-route="${CSS.escape(t.dataset.theme)}"]`, P); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
       const cv = e.target.closest("[data-cover]"); if (cv) { const on = P.classList.toggle("is-covered"); cv.setAttribute("aria-pressed", on); cv.textContent = on ? "Show all the quotations" : "Cover the quotations and test yourself"; $$(".ln-q", P).forEach(q => q.classList.remove("is-shown")); return; }

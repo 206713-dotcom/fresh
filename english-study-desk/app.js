@@ -100,7 +100,7 @@ function addPageJumps() {
     h.id ||= "part-"+i+"-"+h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40);
     return '<a href="#'+location.hash.slice(1)+'" data-jump="'+h.id+'">'+h.textContent.trim()+'</a>';
   }).join("");
-  page.querySelector(".page-title").insertAdjacentHTML("afterend",'<nav class="page-jumps" aria-label="On this page"><span>On this page</span>'+links+'</nav>');
+  page.querySelector(".lk-band").insertAdjacentHTML("afterend",'<nav class="page-jumps" aria-label="On this page"><span>On this page</span>'+links+'</nav>');
   page.querySelector(".page-jumps").addEventListener("click",event=>{
     const jump = event.target.closest("[data-jump]");
     if (!jump) return;
@@ -321,7 +321,8 @@ function render() {
     : route === "poem" ? " / "+link("#anthology",titles.anthology)
     : route === "video" ? " / "+link("#videos",titles.videos)+" / "+link("#texts/"+sub,setTextGuides[sub].title) : "";
   if (currentLesson) count("lessonViews");
-  $("#page").innerHTML = '<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1>'+(guide || ["poem","video","videos"].includes(route) ? '' : '<p class="intro">'+(descriptions[route] || '')+'</p>')+
+  $("#page").innerHTML = LitLook.band('<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1>'+(guide || ["poem","video","videos"].includes(route) || !descriptions[route] ? '' : '<p class="intro">'+descriptions[route]+'</p>'),
+    {plate:poemEntry ? LitLook.lessonPlate({"volume-1":"v1-","volume-2-part-3":"v2-","volume-3":"v3-"}[sub]+Number(detail)) : ""})+
     (currentLesson ? lessonView(sub) : route === "poem" ? poemLinesView(sub, detail) : route === "videos" ? LitVideo.hub(sub) : route === "video" ? LitVideo.lessonView(sub, Number(detail)) : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id));
   if (currentLesson) wireLessonCheck(sub);
   if (currentLesson) $("#complete").onclick = () => {
