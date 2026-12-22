@@ -136,7 +136,7 @@
     /* question pools: the lesson's own questions and the generators' templates */
     const MCS = [].concat(
       (D.qs || []).map((q) => ({ type: 'mc', d: 1, html: esc(q.q), opts: q.o.map(esc), k: q.a, why: esc(q.e), whyOpt: (q.w || []).map(esc) })),
-      X.filter((x) => x.t === 'mc').map((x) => ({ type: 'mc', d: x.d || 2, html: x.q, opts: x.o, k: x.k, why: x.w })));
+      X.filter((x) => x.t === 'mc').map((x) => ({ type: 'mc', d: x.d || 2, html: x.q, opts: x.o, k: x.k, why: x.w, fig: x.f })));
     MCS.forEach((q) => { q.w = toks(q.html + ' ' + q.opts[q.k]); });
     const conv = (g, j) => !g ? null : g.kind === 'mc'
       ? { type: 'mc', d: LV[j], j, html: esc(g.q), opts: g.o.map(esc), k: g.k, why: esc(g.w || ''), gid: g.id }
@@ -257,7 +257,7 @@
     const pickSq = [sqs.slice(0, 3).find((x) => x.p.some((p) => !p.n)), ...sqs].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).slice(0, 2);
     if (pickSq.length) {
       chap('Exam practice');
-      pickSq.forEach((x, j) => x.p.forEach((p, i) => add({ k: 'q', q: Object.assign({ type: p.n ? 'part' : 'written', stem: x.q, html: p.q, m: p.m, ms: p.ms, a: p.a, w: p.w }, p.n ? { ns: p.n, u: p.u, ord: p.ord } : {}),
+      pickSq.forEach((x, j) => x.p.forEach((p, i) => add({ k: 'q', q: Object.assign({ type: p.n ? 'part' : 'written', stem: x.q, html: p.q, m: p.m, ms: p.ms, a: p.a, w: p.w, fig: x.f }, p.n ? { ns: p.n, u: p.u, ord: p.ord } : {}),
         beats: [{ say: i === 0 ? `Exam question ${j + 1}. ` + sayOf(x.q) + ' ' + sayOf(p.q) : sayOf(p.q) }] })));
     }
 
@@ -318,7 +318,9 @@
       case 'worked': { const o = s.w.cont ? 0 : 1; return `<div class="vs vs-work"><p class="kick">Worked example${s.w.cont ? ', continued' : ''}</p>${s.w.cont ? '' : `<p class="wq">${s.w.q}</p>`}<ol start="${(s.w.from || 0) + 1}">${s.w.steps.map((h, i) => B(i + o, h, '', 'li')).join('')}</ol>${s.w.ans ? B(s.w.steps.length + o, 'Answer: ' + s.w.ans, 'wa', 'p') : ''}</div>`; }
       case 'mistake': return `<div class="vs vs-mis"><p class="kick">Common mistake</p><p class="wrong">${s.a}</p>${B(1, s.b, 'fix', 'p')}</div>`;
       case 'keys': return `<div class="vs vs-keys"><p class="kick">Key points</p><ol start="${(s.from || 0) + 1}">${s.keys.map((h, i) => B(i + (s.lead || 0), h, '', 'li')).join('')}</ol></div>`;
-      case 'q': return `<div class="vs vs-q"><span class="ic">?</span><p class="kick">${s.q.type === 'part' || s.q.type === 'written' ? 'Exam question' : 'Your turn'}</p>${s.q.stem ? `<p class="stem">${s.q.stem}</p>` : ''}<p class="qq">${s.q.html}</p><p class="go">Answer in the chat</p></div>`;
+      case 'q': { const qt = `<span class="ic">?</span><p class="kick">${s.q.type === 'part' || s.q.type === 'written' ? 'Exam question' : 'Your turn'}</p>${s.q.stem ? `<p class="stem">${s.q.stem}</p>` : ''}<p class="qq">${s.q.html}</p><p class="go">Answer in the chat</p>`;
+        // a question that comes with its own graph or diagram shows it beside the words (under them on a phone)
+        return s.q.fig ? `<div class="vs vs-q has-fig"><div class="qt">${qt}</div><figure class="vq-fig">${s.q.fig}</figure></div>` : `<div class="vs vs-q">${qt}</div>`; }
       case 'demo': return `<div class="vs vs-demo"><div class="vd-sim"></div><div class="vd-side"><p class="kick"><span class="eye" aria-hidden="true"></span>Watch</p><h3>${s.demo.title}</h3><ol>${s.beats.map((b, i) => B(i, b.html, '', 'li')).join('')}</ol></div></div>`;
       case 'sim': return `<div class="vs vs-chap"><span>Try it yourself</span><h2>${esc(PB.sims[s.sim].title)}</h2><p class="sub">The simulation is under the video. Press continue when you are ready.</p></div>`;
       case 'end': return `<div class="vs vs-end"><p class="kick">Lesson complete</p><h2>Well done.</h2><p class="sub" id="vpEndScore"></p></div>`;
@@ -432,7 +434,7 @@
       const dt = lastNow ? Math.min(0.05, (now - lastNow) / 1000) : 0; lastNow = now; tArt += dt;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-      const s = S[si]; let mode = s.mode || MODE[s.k] || 'bg'; if (mode === 'side' && W < 560) mode = 'bg';
+      const s = S[si]; let mode = s.q && s.q.fig ? 'plain' : s.mode || MODE[s.k] || 'bg'; if (mode === 'side' && W < 560) mode = 'bg';
       const pb = s.pic && (s.beats[Math.max(0, bi)] || s.beats[s.beats.length - 1]), pic = pb && pb.pic;
       if (pic !== curPic) { curPic = pic; tPic = 0; } else tPic += dt;
       if (pic && PB.pics) {   // the sentence's own picture, beside the words (under them on a phone)
@@ -551,7 +553,7 @@
       if (s.k === 'sim') { contBtn(bot('<p>Play with the simulation under the video. Press continue when you are ready.</p>')); return; }
       cur = { s, q, tries: 0 };
       const head = q.type === 'try' ? 'Try this first' : q.stem ? 'Exam question' : 'Question';
-      let html = `<p class="vc-k">${head}</p>${q.stem ? `<p class="vc-stem">${q.stem}</p>` : ''}<p>${q.html}</p>`;
+      let html = `<p class="vc-k">${head}</p>${q.stem ? `<p class="vc-stem">${q.stem}</p>` : ''}${q.fig ? `<figure class="vc-fig">${q.fig}</figure>` : ''}<p>${q.html}</p>`;
       if (q.m) html += `<p class="vc-m">[${q.m} mark${q.m > 1 ? 's' : ''}]</p>`;
       const m = bot(html, 'ask');
       if (q.type === 'mc') {

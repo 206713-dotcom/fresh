@@ -206,14 +206,15 @@ for (const stage of ['gcse', 'alevel']) for (const id of ORDER[stage]) {
   };
   /* exam-style questions: mcq { t:'mc', q, o, k, w } and structured { t:'sq', q, p: [{ q, m, n?, u?, ord?, ms: [...], a?, w? }] } */
   bank[stage][id] = (WL.xqBank[id] || []).map((x) => {
-    if (x.t === 'mcq') return { t: 'mc', d: x.d, q: richTex(x.q), o: x.o.map(richTex), k: x.k, w: richTex(x.w) };
-    return { t: 'sq', d: x.d, q: richTex(x.q), p: (x.p || []).map((p) => {
+    // f: the question's own graph or diagram (an SVG drawn in currentColor), shown with it
+    if (x.t === 'mcq') return Object.assign({ t: 'mc', d: x.d, q: richTex(x.q), o: x.o.map(richTex), k: x.k, w: richTex(x.w) }, x.f ? { f: x.f } : {});
+    return Object.assign({ t: 'sq', d: x.d, q: richTex(x.q) }, x.f ? { f: x.f } : {}, { p: (x.p || []).map((p) => {
       const o = { q: richTex(p.q), m: p.m || 1, ms: (p.ms || []).map(richTex) };
       if (p.n) { o.n = p.n; o.u = p.u || ''; if (p.ord) o.ord = 1; }
       if (p.a) o.a = richTex(p.a);
       if (p.w) o.w = richTex(p.w);
       return o;
-    }) };
+    }) });
   });
 }
 

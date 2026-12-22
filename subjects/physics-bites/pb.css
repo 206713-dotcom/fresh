@@ -340,3 +340,7 @@ html.intro body { overflow: hidden; }
 /* long reading lines stay readable on wide screens */
 .idea .more-body, .ex { max-width: 60em; }
 @media (prefers-reduced-motion: reduce) { a.card, .btn { transition: none; } a.card:hover, .btn:hover { transform: none; } }
+
+/* a question's own graph or diagram (Exam prep, Practice, Level test) */
+.q-fig { margin: 14px 0 4px; max-width: 560px; color: var(--ink); }
+.q-fig svg { width: 100%; height: auto; display: block; }

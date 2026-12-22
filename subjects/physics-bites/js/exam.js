@@ -14,8 +14,10 @@
      { kind: 'mc', html, opts, k, why, whyOpt, topic, d } · { kind: 'num', html, n, u, steps, why, topic, d } ·
      { kind: 'sq', html, parts: [{ html, m, ns?, u?, ord?, ms, a?, w? }], topic, d } */
   const fromCq = (q, topic) => ({ kind: 'mc', html: X().esc(q.q), opts: q.o.map(X().esc), k: q.a, why: X().esc(q.e), whyOpt: (q.w || []).map(X().esc), topic, d: 1, key: 'cq:' + q.q.slice(0, 40) });
-  const fromBank = (x, topic) => x.t === 'mc' ? { kind: 'mc', html: x.q, opts: x.o, k: x.k, why: x.w, topic, d: x.d || 2, key: 'x:' + x.q.slice(0, 50) }
-    : { kind: 'sq', html: x.q, parts: x.p.map((p) => ({ html: p.q, m: p.m, ns: p.n, u: p.u, ord: p.ord, ms: p.ms, a: p.a, w: p.w })), topic, d: x.d || 2, key: 'x:' + x.q.slice(0, 50) };
+  // a question with its own graph or diagram (x.f) shows it under the question
+  const withFig = (h, f) => f ? h + `<figure class="q-fig">${f}</figure>` : h;
+  const fromBank = (x, topic) => x.t === 'mc' ? { kind: 'mc', html: withFig(x.q, x.f), opts: x.o, k: x.k, why: x.w, topic, d: x.d || 2, key: 'x:' + x.q.slice(0, 50) }
+    : { kind: 'sq', html: withFig(x.q, x.f), parts: x.p.map((p) => ({ html: p.q, m: p.m, ns: p.n, u: p.u, ord: p.ord, ms: p.ms, a: p.a, w: p.w })), topic, d: x.d || 2, key: 'x:' + x.q.slice(0, 50) };
   // Twistor's practice questions: one number, several numbers (in order, each with its unit), or written
   const fromPq = (x, topic) => {
     const key = 'p:' + x.q.slice(0, 50);
@@ -98,7 +100,7 @@
         }
         f.querySelectorAll('textarea,button').forEach((x) => { x.disabled = true; });
         wh.innerHTML = '<div class="fb"><b>Marking…</b></div>';
-        PB.ai.mark((q.html + ' ' + p.html).replace(/<[^>]+>/g, ' '), v, p.ms.map((x) => x.replace(/<[^>]+>/g, ''))).then((r) => {
+        PB.ai.mark((q.html.replace(/<figure[\s\S]*?<\/figure>/g, ' ') + ' ' + p.html).replace(/<[^>]+>/g, ' '), v, p.ms.map((x) => x.replace(/<[^>]+>/g, ''))).then((r) => {
           const g = Math.min(p.m, r.hits.filter(Boolean).length);
           const by = r.via === 'ai' ? 'Marked by the AI marker on your device.' : r.via === 'rules' ? r.reason : 'Quick marking by key words. ' + (r.reason || '');
           closed = false; close(g, `<b class="${g === p.m ? 'ok' : g ? '' : 'no'}">${g} / ${p.m} marks</b>${ms(r.hits)}<p class="by">${esc(by)}</p>`, g === p.m ? 'ok' : g ? '' : 'no');
@@ -297,7 +299,7 @@
           ${asked.map((x, i) => {
             const q = x.q, your = q.kind === 'mc' ? (x.det.chosen < 0 ? 'You said you didn’t know.' : 'You said: ' + q.opts[x.det.chosen]) : x.det.idk ? 'You said you didn’t know.' : 'You said: ' + esc(x.det.answer || '');
             const ans = q.kind === 'mc' ? q.opts[q.k] : esc(PB.sf(q.n, 3) + (q.u ? ' ' + q.u : ''));
-            return `<details class="rev card"><summary><span class="mark ${x.right ? 'ok' : 'no'}">${x.right ? '✓' : '✗'}</span> ${i + 1}. ${q.html} <span class="small">(${bandName[q.band]})</span></summary>
+            return `<details class="rev card"><summary><span class="mark ${x.right ? 'ok' : 'no'}">${x.right ? '✓' : '✗'}</span> ${i + 1}. ${q.html.replace(/<figure[\s\S]*?<\/figure>/g, '')} <span class="small">(${bandName[q.band]})</span></summary>
               <p>${your}</p>${x.right ? '' : `<p><b>Answer:</b> ${ans}</p>`}${q.steps ? `<ol>${q.steps.map((s) => `<li>${s}</li>`).join('')}</ol>` : ''}${q.why ? `<p class="small">${q.why}</p>` : ''}</details>`;
           }).join('')}
           <div class="next-row" style="flex-direction:column">${start[0] ? `<a class="btn primary big wide" href="#v/${start[0]}">Start: ${esc(TOPIC[start[0]].t)} →</a>` : ''}<a class="btn wide" href="#${L.course}">See all ${COURSES[L.course].name} topics</a><a class="btn wide" href="#level" id="again">Take another test</a></div><div style="height:60px"></div>
