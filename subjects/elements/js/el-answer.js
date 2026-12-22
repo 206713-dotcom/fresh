@@ -55,6 +55,13 @@
       .replace(/\\(?:quad|qquad)|\\[,;:! ]|~/g, ' ').replace(/\\[a-zA-Z]+/g, '').replace(/[{}]/g, '').replace(/\u0005/g, '{').replace(/\u0006/g, '}').replace(/\s+/g, ' ');
     return t.split(/(\u0001[^\u0002]*\u0002)/).map((x) => (x[0] === '\u0001' ? esc(x.slice(1, -1)) : esc(x.replace(/-/g, '−')).replace(/(^|[^A-Za-z&])([A-Za-z])(?![A-Za-z;])/g, '$1<i>$2</i>'))).join('');
   }
+  /* an answer that is one inequality for a letter, such as x > 4 or x ≤ -3: { v: 'x', r: '>' }, else null */
+  const RELS = [['<', '<'], ['>', '>'], ['≤', '\\\\le(?:q|qslant)?(?![a-z])'], ['≥', '\\\\ge(?:q|qslant)?(?![a-z])']];
+  const relOf = EL.relOf = (p) => {
+    const a = String((p && p.a) || ''); if (!p || !p.n || p.n.length !== 1 || !/inequalit|solve/i.test(p.q || '')) return null;
+    for (const [r, x] of RELS) { const m = new RegExp(`^\\s*([a-z])\\s*${x}([^<>]*)$`).exec(a); if (m && !/\\[lg]e/.test(m[2])) return { v: m[1], r }; }
+    return null;
+  };
   /* what the row looks like: { k: 'boxes', segs, boxes } or { k: 'line', pre } */
   function shapeOf(p, boxed) {
     if (!boxed) return { k: 'plain' };
@@ -67,6 +74,8 @@
     }
     if (p.n.length === 2 && /\\begin\{pmatrix\}/.test(a)) return { k: 'boxes', segs: ['', ''], boxes: [{ k: 'vec', r: (a.match(/-?\d+(?:\.\d+)?/g) || []).slice(0, 2) }] };
     const c = cut(a);
+    /* x > 4: the student chooses the sign as well, as on paper (printing it would give half the answer away) */
+    const rel = relOf(p); if (rel && c.toks.length === 1 && fits(c.toks, p)) return { k: 'boxes', segs: [rel.v, '', ''], boxes: [{ k: 'rel', r: [rel.r] }, c.toks[0]] };
     if (c.toks.length && fits(c.toks, p)) return { k: 'boxes', segs: c.segs, boxes: c.toks };
     return { k: 'line', pre: '' };
   }
@@ -74,11 +83,13 @@
   /* ---------- a typed line, drawn as maths (the preview) ---------- */
   const FNS = ['arcsin', 'arccos', 'arctan', 'sqrt', 'cbrt', 'sin', 'cos', 'tan', 'sec', 'cot', 'log', 'exp', 'abs', 'ln'];
   function texOf(src) {
-    const s = String(src).replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/\*\*/g, '^');
+    const s = EL.norm(src).trim().replace(/(\d)\s+(?=\d{3}(?!\d))/g, '$1');
     if (!s) return '';
-    const tk = []; let i = 0;
+    const tk = []; let i = 0, n0 = 0, gap = false;
     while (i < s.length) {
+      if (tk.length > n0) { tk[n0].sp = gap; n0 = tk.length; gap = false; }
       const c = s[i];
+      if (/\s/.test(c)) { gap = true; i++; continue; }
       if (/[0-9.]/.test(c)) { const m = /^\d*\.?\d+|^\d+\./.exec(s.slice(i)); if (!m) return null; tk.push({ t: 'n', v: m[0] }); i += m[0].length; continue; }
       if (/[a-z]/i.test(c)) {
         let j = i; while (j < s.length && /[a-z]/i.test(s[j])) j++; let w = s.slice(i, j);
@@ -111,8 +122,10 @@
       const k = peek(); if (!k) throw 0;
       if (k.t === 'n' || k.t === 'v') { p++; return { tex: k.v }; }
       if (k.t === 'f') {
-        p++; let pw = ''; if (eat('^')) pw = `^{${bare(atom())}}`;
-        const a = peek() && peek().t === '(' ? atom() : power();
+        p++; let pw = ''; if (eat('^')) pw = `^{${eat('-') ? '-' : ''}${bare(atom())}}`;
+        const br = peek() && peek().t === '(', num = peek() && peek().t === 'n', a = br ? atom() : power();
+        /* cos 4x is cos(4x), as it is marked */
+        if (num && !/^(sqrt|cbrt|abs)$/.test(k.v)) while (peek() && !peek().sp && (peek().t === 'v' && peek().v !== 'e' || peek().v === '\\pi')) a.tex += power().tex;
         if (k.v === 'sqrt') return { tex: `\\sqrt{${bare(a)}}` };
         if (k.v === 'cbrt') return { tex: `\\sqrt[3]{${bare(a)}}` };
         if (k.v === 'abs') return { tex: `\\left|${bare(a)}\\right|` };
@@ -148,10 +161,11 @@
     if (sh.k === 'line') {
       return { kind: 'line', html: `<span class="qa qa-line">${sh.pre ? `<span class="qa-t">${sh.pre}</span>` : ''}<input class="q-in qa-tx" id="${id}" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Your answer">${keys(sh.expr ? EXPR_KEYS : EXPR_KEYS.filter(([l]) => !/a/.test(l)), false)}<span class="qa-pv" aria-hidden="true"></span></span>`, mount: (f, raw, typed) => control(f, sh, raw, typed) };
     }
-    const n = sh.boxes.reduce((s, b) => s + (b.k === 'mixed' ? 3 : b.k === 'num' ? 1 : 2), 0);
+    const n = sh.boxes.reduce((s, b) => s + width(b), 0);
     let k = 0; const lab = (what) => (n === 1 ? 'Answer' : `Answer, box ${++k} of ${n}`) + (what ? ` (${what})` : ''), first = () => (k === 0 ? id : '');
     const parts = sh.boxes.map((b) => {
       const f0 = first();
+      if (b.k === 'rel') return `<select class="q-in qa-rel"${f0 ? ` id="${f0}"` : ''} aria-label="${esc(lab('sign'))}"><option value="">?</option>${RELS.map(([r]) => `<option value="${esc(r)}">${esc(r)}</option>`).join('')}</select>`;
       if (b.k === 'num') return box('', lab(''), f0);
       if (b.k === 'frac') return `<span class="qa-fr">${box('', lab('top of the fraction'), f0)}<i aria-hidden="true"></i>${box('', lab('bottom of the fraction'), '')}</span>`;
       if (b.k === 'mixed') return `${box('qa-w', lab('whole number'), f0)}<span class="qa-fr">${box('', lab('top of the fraction'), '')}<i aria-hidden="true"></i>${box('', lab('bottom of the fraction'), '')}</span>`;
@@ -162,11 +176,13 @@
     const html = `<span class="qa">${sh.segs.map((s, j) => { const t = plain(s).trim(), w = t ? `<span class="qa-t">${t}</span>` : ''; return j < parts.length ? `<span class="qa-g">${w}${parts[j]}</span>` : w; }).join('')}${keys(NUM_KEYS, true)}</span>`;
     return { kind: 'boxes', html, mount: (f, raw, typed) => control(f, sh, raw, typed) };
   };
+  const width = (b) => (b.k === 'mixed' ? 3 : b.k === 'num' || b.k === 'rel' ? 1 : 2);
   const clean = (r) => String(r || '').trim().replace(/[−–]/g, '-').replace(/(\d)[,\s](?=\d{3}(?!\d))/g, '$1');
   function line(sh, raw) {
     const out = []; let i = 0, missing = false;
     sh.boxes.forEach((b) => {
-      const r = raw.slice(i, (i += b.k === 'mixed' ? 3 : b.k === 'num' ? 1 : 2)).map(clean); let v;
+      const r = raw.slice(i, (i += width(b))).map(clean); let v;
+      if (b.k === 'rel') { if (r[0]) out.push(r[0]); else missing = true; return; }
       if (b.k === 'num') v = r[0];
       else if (b.k === 'frac') v = r[0] && r[1] ? `(${r[0]})/(${r[1]})` : r[0];
       else if (b.k === 'mixed') { const fr = r[1] && r[2] ? `(${r[1]})/(${r[2]})` : r[1]; v = !r[0] ? fr : !fr ? r[0] : /^-/.test(r[0]) ? `-(${r[0].slice(1)}+${fr})` : `${r[0]}+${fr}`; }
@@ -175,7 +191,7 @@
       if (!v) missing = true;
       out.push(v);
     });
-    return { text: missing ? '' : out.join(', '), any: raw.some((r) => String(r || '').trim()), missing };
+    return { text: missing ? '' : sh.boxes[0] && sh.boxes[0].k === 'rel' ? `${sh.segs[0]} ${out.join(' ')}` : out.join(', '), any: raw.some((r) => String(r || '').trim()), missing };
   }
   EL._ans = { shapeOf, line };
   /* the control the question card uses */
@@ -195,7 +211,7 @@
     f.querySelectorAll('.qa-keys button').forEach((b) => {
       b.addEventListener('pointerdown', (e) => e.preventDefault());
       b.addEventListener('click', () => {
-        if (locked || !at) return; const s = b.dataset.ins, a = at.selectionStart ?? at.value.length, z = at.selectionEnd ?? a;
+        if (locked || !at || !at.setRangeText) return; const s = b.dataset.ins, a = at.selectionStart ?? at.value.length, z = at.selectionEnd ?? a;
         at.setRangeText(s, a, z, 'end'); at.focus({ preventScroll: true }); at.dispatchEvent(new Event('input', { bubbles: true }));
       });
     });

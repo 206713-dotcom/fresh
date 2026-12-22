@@ -9,13 +9,14 @@
   const nums = 'Type the number(s), separated by commas. Fractions like 3/4 and roots like sqrt(2) are fine.';
   const one = 'Type a number. Fractions like 3/4 are fine.';
   const ex = (v = 'x') => `Type an expression in ${v}, e.g. 3${v}^2 - 4${v} + 1.`;
-  const dp = (k) => `Type a number, correct to ${k} decimal place${k > 1 ? 's' : ''} (or better).`;
+  const dp = (k) => `Type a number, correct to ${k} decimal place${k > 1 ? 's' : ''}.`;
   const sf3 = 'Type a number to 3 significant figures (or better).';
   const deg = Math.PI / 180;
 
   /* ---------- Book I ---------- */
   G['ig-types'] = (r) => {
     const a = r.pick([2, 2, 3]) ** r.int(1, 3) * r.pick([3, 5, 7]), b = r.pick([2, 3]) ** r.int(1, 3) * r.pick([5, 7, 11]);
+    if (a === b) return G['ig-types'](r);
     const g = EL.gcd(a, b), l = (a * b) / g, hcf = r() < 0.5;
     return { q: `Find the ${hcf ? 'highest common factor' : 'lowest common multiple'} of $${a}$ and $${b}$.`, how: one, nums: [hcf ? g : l], a: String(hcf ? g : l),
       sol: [`\\text{Write each as a product of primes, then take the ${hcf ? 'lowest' : 'highest'} power of each prime.}`, `\\text{${hcf ? 'HCF' : 'LCM'}} = ${hcf ? g : l}`] };
@@ -41,7 +42,7 @@
   };
   G['ig-stdform'] = (r) => (r() < 0.4 ? igPowers(r) : igStdform(r));
   G['ig-accuracy'] = (r) => {
-    const d = r.int(120, 480), t = r.int(25, 60) / 10;
+    const d = r.int(12, 48) * 10, t = r.int(25, 60) / 10;
     return { q: `A car travels $${d}$ km, correct to the nearest 10 km, in $${t}$ hours, correct to 1 decimal place. Find the upper bound of its average speed in km/h.`, how: dp(2), nums: [(d + 5) / (t - 0.05)], tol: 0.01,
       a: rd((d + 5) / (t - 0.05), 2) + '', sol: [`\\text{Upper bound of distance} = ${d + 5}`, `\\text{Lower bound of time} = ${rd(t - 0.05, 2)}`, `\\text{speed}_{\\max} = \\dfrac{${d + 5}}{${rd(t - 0.05, 2)}} = ${rd((d + 5) / (t - 0.05), 2)}`] };
   };
@@ -51,10 +52,11 @@
     return { q: `Share &#36;${tot} in the ratio $${a} : ${b}$. Give both shares.`, how: nums, nums: [a * k, b * k], a: `${a * k},\\ ${b * k}`,
       sol: [`${a} + ${b} = ${a + b}\\text{ parts}`, `\\text{one part} = ${tot} \\div ${a + b} = ${k}`, `${a} \\times ${k} = ${a * k},\\quad ${b} \\times ${k} = ${b * k}`] };
   };
+  const money = (v) => (Number.isInteger(rd(v, 2)) ? String(rd(v, 2)) : v.toFixed(2));
   G['ig-percent'] = (r) => {
     if (r() < 0.5) { const p = r.pick([5, 8, 12, 15, 20, 25, 30]), up = r() < 0.5, orig = r.int(4, 60) * 10, now = orig * (1 + (up ? p : -p) / 100);
-      return { q: `After a ${p}% ${up ? 'increase' : 'decrease'}, a price is &#36;${rd(now, 2)}. Find the original price.`, how: one, nums: [orig], a: '\\$' + orig,
-        sol: [`\\text{multiplier} = ${rd(1 + (up ? p : -p) / 100, 2)}`, `${rd(now, 2)} \\div ${rd(1 + (up ? p : -p) / 100, 2)} = ${orig}`] }; }
+      return { q: `After ${p === 8 ? 'an' : 'a'} ${p}% ${up ? 'increase' : 'decrease'}, a price is &#36;${money(now)}. Find the original price.`, how: one, nums: [orig], a: '\\$' + orig,
+        sol: [`\\text{multiplier} = ${rd(1 + (up ? p : -p) / 100, 2)}`, `${money(now)} \\div ${rd(1 + (up ? p : -p) / 100, 2)} = ${orig}`] }; }
     const P0 = r.int(5, 40) * 100, rr = r.pick([2, 2.5, 3, 4, 5]), n = r.int(2, 8), A = P0 * (1 + rr / 100) ** n;
     return { q: `&#36;${P0} is invested at ${rr}% per year compound interest. Find the value after ${n} years.`, how: dp(2), nums: [A], tol: 0.01, a: '\\$' + rd(A, 2).toFixed(2),
       sol: [`A = ${P0} \\times ${rd(1 + rr / 100, 3)}^{${n}}`, `= ${rd(A, 2).toFixed(2)}`] };
@@ -146,7 +148,8 @@
     const a = r.nz(2, 5), b = r.int(-6, 6), c = r.nz(-4, 4), x = r.int(-3, 3);
     if (r() < 0.5) { const gx = c * x + 1, v = a * gx + b;
       return { q: `$f(x) = ${P([a, b])}$ and $g(x) = ${P([c, 1])}$. Find $fg(${x})$.`, how: one, nums: [v], a: String(v), sol: [`g(${x}) = ${gx}`, `f(${gx}) = ${v}`] }; }
-    return { q: `$f(x) = ${P([a, b])}$. Find $f^{-1}(x)$.`, how: ex(), expr: `(x-(${b}))/${a}`, a: `\\dfrac{x ${b < 0 ? '+' : '-'} ${Math.abs(b)}}{${a}}`, sol: [`y = ${P([a, b])} \\Rightarrow x = ${P([a, b], 'y')}`, `y = \\dfrac{x ${b < 0 ? '+' : '-'} ${Math.abs(b)}}{${a}}`] };
+    const inv = `\\dfrac{${P([1, -b])}}{${a}}`;
+    return { q: `$f(x) = ${P([a, b])}$. Find $f^{-1}(x)$.`, how: ex(), expr: `(x-(${b}))/${a}`, a: inv, sol: [`y = ${P([a, b])} \\Rightarrow x = ${P([a, b], 'y')}`, `y = ${inv}`] };
   };
   G['ig-lines'] = (r) => {
     const x1 = r.int(-6, 6), y1 = r.int(-6, 6), x2 = x1 + r.nz(-6, 6), y2 = y1 + r.nz(-6, 6), m = (y2 - y1) / (x2 - x1), mode = r.int(0, 2);
@@ -183,8 +186,8 @@
       for (let t = 0; t < 60; t++) { as = Array.from({ length: n - 1 }, () => mean + r.int(-25, 25)); x = S - as.reduce((p, v) => p + v, 0); if (x > 40 && x < 178 && !as.includes(x)) break; }
       if (!(x > 40 && x < 178)) return G['ig-angles'](r);
       const sum = S - x;
-      return { q: `The interior angles of a ${igAngName[n]} are ${igAngList(as.map((v) => `$${v}^\\circ$`).concat('$x^\\circ$'))}. Find $x$.`, how: one, nums: [x], a: `x = ${x}`,
-        sol: [`\\text{A ${igAngName[n]} has ${n} sides, so the angles add up to } (${n} - 2) \\times 180^\\circ = ${S}^\\circ`, `${as.join(' + ')} = ${sum}`, `x = ${S} - ${sum} = ${x}`] };
+      return { q: `The interior angles of ${n === 8 ? 'an' : 'a'} ${igAngName[n]} are ${igAngList(as.map((v) => `$${v}^\\circ$`).concat('$x^\\circ$'))}. Find $x$.`, how: one, nums: [x], a: `x = ${x}`,
+        sol: [`\\text{${n === 8 ? 'An' : 'A'} ${igAngName[n]} has ${n} sides, so the angles add up to } (${n} - 2) \\times 180^\\circ = ${S}^\\circ`, `${as.join(' + ')} = ${sum}`, `x = ${S} - ${sum} = ${x}`] };
     }
     if (m === 3) {
       const k = r.int(0, 2);
@@ -339,7 +342,7 @@
     return { q: `The point $(${x}, ${y})$ is enlarged with centre $(0, 0)$ and scale factor $${k}$. Find the image. Type its coordinates.`, how: 'Type x, y separated by a comma.', ordered: true, nums: [k * x, k * y], a: `(${k * x}, ${k * y})`, sol: [`\\text{Multiply each coordinate by } ${k}`] };
   };
   G['ig-prob'] = (r) => {
-    const p = r.int(5, 45) / 100, n = r.pick([50, 80, 120, 200, 300, 400]);
+    const n = r.pick([50, 80, 120, 200, 300, 400]), st = 100 / EL.gcd(100, n), p = (st * r.int(Math.ceil(5 / st), Math.floor(45 / st))) / 100;
     return r() < 0.5 ? { q: `The probability that a spinner lands on red is $${p}$. Find the probability that it does not land on red.`, how: one, nums: [1 - p], a: rd(1 - p, 2) + '', sol: [`1 - ${p} = ${rd(1 - p, 2)}`] }
       : { q: `The probability of an event is $${p}$. How many times would you expect it in $${n}$ trials?`, how: one, nums: [p * n], a: rd(p * n, 2) + '', sol: [`np = ${n} \\times ${p} = ${rd(p * n, 2)}`] };
   };
@@ -813,10 +816,10 @@
       sol: [`\\frac{${a}}{1 - r} = ${fracOf(Sinf)}`, `1 - r = ${fracOf(a / Sinf)}`, `r = ${F(p, q)}`] };
   };
   G['am-vectors'] = (r) => {
-    const t = r.int(0, 3), V = (x, y) => (tm(x, '\\mathbf i', true) + tm(y, '\\mathbf j')) || '\\mathbf 0';
+    const t = r.int(0, 3), V = (x, y) => (tm(x, '\\mathbf i', true) + tm(y, '\\mathbf j', !x)) || '\\mathbf 0';
     if (t === 0) {
       const [a, b] = r.pick([[3, 4], [5, 12], [8, 15], [6, 8], [2, 5], [1, 3], [7, 24]]).map((v) => v * r.sign()), m = Math.sqrt(a * a + b * b), ok = Number.isInteger(m);
-      return { q: `Find the magnitude of the vector $${V(a, b)}$${ok ? '' : ', correct to 3 significant figures'}.`, how: ok ? one : sf3, nums: [m], sf: ok ? undefined : 3, a: ok ? String(m) : `\\sqrt{${a * a + b * b}}`,
+      return { q: `Find the magnitude of the vector $${V(a, b)}$${ok ? '' : ', correct to 3 significant figures'}.`, how: ok ? one : sf3, nums: [m], sf: ok ? undefined : 3, a: ok ? String(m) : `\\sqrt{${a * a + b * b}} = ${m.toPrecision(3)}`,
         sol: [`\\sqrt{${sq(a)}^2 + ${sq(b)}^2}`, `= \\sqrt{${a * a + b * b}}`].concat(ok ? [`= ${m}`] : []) };
     }
     if (t === 1) {
@@ -837,9 +840,9 @@
     const t = r.int(0, 5);
     if (t === 0) {
       const a = r.nz(-5, 6), n = r.pick([3, 4, -1, -2, 0.5, 1.5]), b = r.nz(-6, 6), m = r.pick([2, -1, 0.5]);
-      const pw = (c, k) => `${c === 1 ? '' : c === -1 ? '-' : c}x^{${k}}`, d1 = a * n, d2 = b * m;
-      return { q: `Find $\\frac{dy}{dx}$ when $y = ${pw(a, n)} ${b < 0 ? '-' : '+'} ${pw(Math.abs(b), m)}$.`, how: ex(), expr: `${d1}x^(${n - 1})+(${d2})x^(${m - 1})`, a: `${rd(d1, 4)}x^{${rd(n - 1, 4)}} ${d2 < 0 ? '-' : '+'} ${rd(Math.abs(d2), 4)}x^{${rd(m - 1, 4)}}`,
-        sol: [`\\frac{d}{dx}x^n = nx^{n-1}`, `\\frac{dy}{dx} = ${rd(d1, 4)}x^{${rd(n - 1, 4)}} ${d2 < 0 ? '-' : '+'} ${rd(Math.abs(d2), 4)}x^{${rd(m - 1, 4)}}`] };
+      const pw = (c, k) => `${c === 1 ? '' : c === -1 ? '-' : c}x${k === 1 ? '' : `^{${k}}`}`, d1 = a * n, d2 = b * m, dT = `${pw(rd(d1, 4), rd(n - 1, 4))} ${d2 < 0 ? '-' : '+'} ${pw(rd(Math.abs(d2), 4), rd(m - 1, 4))}`;
+      return { q: `Find $\\frac{dy}{dx}$ when $y = ${pw(a, n)} ${b < 0 ? '-' : '+'} ${pw(Math.abs(b), m)}$.`, how: ex(), expr: `${d1}x^(${n - 1})+(${d2})x^(${m - 1})`, a: dT,
+        sol: [`\\frac{d}{dx}x^n = nx^{n-1}`, `\\frac{dy}{dx} = ${dT}`] };
     }
     if (t === 1) {
       const a = r.int(2, 5), b = r.nz(-5, 5), n = r.int(3, 6), c = n * a;
@@ -853,8 +856,8 @@
     }
     if (t === 3) {
       const n = r.int(2, 4), k = r.nz(-3, 3), kT = k === 1 ? '' : k === -1 ? '-' : k;
-      return { q: `Differentiate $x^{${n}}e^{${kT}x}$ with respect to $x$.`, how: ex(), expr: `${n}x^${n - 1}*exp(${k}x)+${k}x^${n}*exp(${k}x)`, a: `${n}x^{${n - 1}}e^{${kT}x} ${k < 0 ? '-' : '+'} ${Math.abs(k) === 1 ? '' : Math.abs(k)}x^{${n}}e^{${kT}x}`,
-        sol: [`u = x^{${n}}, \\ v = e^{${kT}x}`, `u\\frac{dv}{dx} + v\\frac{du}{dx} = x^{${n}} \\cdot ${k}e^{${kT}x} + e^{${kT}x} \\cdot ${n}x^{${n - 1}}`, `= ${n}x^{${n - 1}}e^{${kT}x} ${k < 0 ? '-' : '+'} ${Math.abs(k) === 1 ? '' : Math.abs(k)}x^{${n}}e^{${kT}x}`] };
+      return { q: `Differentiate $x^{${n}}e^{${kT}x}$ with respect to $x$.`, how: ex(), expr: `${n}x^${n - 1}*exp(${k}x)+${k}x^${n}*exp(${k}x)`, a: `${n}x${n === 2 ? '' : `^{${n - 1}}`}e^{${kT}x} ${k < 0 ? '-' : '+'} ${Math.abs(k) === 1 ? '' : Math.abs(k)}x^{${n}}e^{${kT}x}`,
+        sol: [`u = x^{${n}}, \\ v = e^{${kT}x}`, `u\\frac{dv}{dx} + v\\frac{du}{dx} = x^{${n}} \\cdot ${k < 0 ? `(${kT}e^{${kT}x})` : `${kT}e^{${kT}x}`} + e^{${kT}x} \\cdot ${n}x${n === 2 ? '' : `^{${n - 1}}`}`, `= ${n}x${n === 2 ? '' : `^{${n - 1}}`}e^{${kT}x} ${k < 0 ? '-' : '+'} ${Math.abs(k) === 1 ? '' : Math.abs(k)}x^{${n}}e^{${kT}x}`] };
     }
     if (t === 4) {
       const fn = r.pick(['sin', 'cos', 'tan']), k = r.int(2, 5), a = r.int(1, 4), aT = a === 1 ? '' : a;

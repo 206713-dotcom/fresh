@@ -63,13 +63,23 @@
      and sin cos tan ln log sqrt exp abs. Returns a function of a variable map, or null if it cannot parse. */
   const FN = (EL.FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, ln: Math.log, log: Math.log10, sqrt: Math.sqrt, cbrt: Math.cbrt, exp: Math.exp, abs: Math.abs, sec: (x) => 1 / Math.cos(x), cosec: (x) => 1 / Math.sin(x), csc: (x) => 1 / Math.sin(x), cot: (x) => 1 / Math.tan(x), arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh });
   const fact = (x) => { if (x < 0 || x !== Math.floor(x) || x > 170) return NaN; let r = 1; for (let i = 2; i <= x; i++) r *= i; return r; };
+  /* what a phone or a tidy typist writes, as the plain signs the reader knows: x², 2⁻¹, ½, 1½, {2x}, [x + 1], |x| */
+  const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹', VULGAR = { '½': '1/2', '⅓': '1/3', '⅔': '2/3', '¼': '1/4', '¾': '3/4', '⅕': '1/5', '⅖': '2/5', '⅗': '3/5', '⅘': '4/5', '⅙': '1/6', '⅚': '5/6', '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8' };
+  EL.norm = (src) => String(src).replace(/[×·⋅]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/π/g, 'pi').replace(/∛/g, 'cbrt').replace(/√/g, 'sqrt').replace(/\*\*/g, '^')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m) => { const t = [...m].map((c) => (c === '⁻' ? '-' : SUP.indexOf(c))).join(''); return t.length > 1 ? `^(${t})` : `^${t} `; })
+    .replace(/(\d+)\s*([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g, (m, w, f) => `(${w}+${VULGAR[f]})`).replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g, (f) => `(${VULGAR[f]})`)
+    .replace(/[{[]/g, '(').replace(/[}\]]/g, ')').replace(/\|([^|]+)\|/g, 'abs($1)');
+  const INV = { sin: 'arcsin', cos: 'arccos', tan: 'arctan' }, WHOLE = /^(sqrt|cbrt|abs)$/;
   /* fns: another table of functions (the calculator passes one that works in degrees) */
   EL.parse = function (src, fns) {
     const FT = fns || FN, names = Object.keys(FT).sort((a, b) => b.length - a.length);
-    const s = String(src).toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/π/g, 'pi').replace(/∛/g, 'cbrt').replace(/√/g, 'sqrt').replace(/\*\*/g, '^');
-    const tk = []; let i = 0;
+    /* spaces only separate (sec^2 4x), except between thousands (10 080) */
+    const s = EL.norm(src).toLowerCase().trim().replace(/(\d)\s+(?=\d{3}(?!\d))/g, '$1');
+    const tk = []; let i = 0, n0 = 0, gap = false;
     while (i < s.length) {
+      if (tk.length > n0) { tk[n0].sp = gap; n0 = tk.length; gap = false; }
       const c = s[i];
+      if (/\s/.test(c)) { gap = true; i++; continue; }
       if (/[0-9.]/.test(c)) { const m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/.exec(s.slice(i)); if (!m) return null; tk.push({ t: 'n', v: parseFloat(m[0]) }); i += m[0].length; continue; }
       if (/[a-z]/.test(c)) {
         let j = i; while (j < s.length && /[a-z]/.test(s[j])) j++; let w = s.slice(i, j);
@@ -77,8 +87,8 @@
         while (w.length) {
           const f = names.find((k) => w.startsWith(k));
           if (f) { tk.push({ t: 'f', v: f }); w = w.slice(f.length); continue; }
-          if (w.startsWith('pi')) { tk.push({ t: 'n', v: Math.PI }); w = w.slice(2); continue; }
-          if (w[0] === 'e') { tk.push({ t: 'n', v: Math.E }); w = w.slice(1); continue; }
+          if (w.startsWith('pi')) { tk.push({ t: 'n', v: Math.PI, k: 'pi' }); w = w.slice(2); continue; }
+          if (w[0] === 'e') { tk.push({ t: 'n', v: Math.E, k: 'e' }); w = w.slice(1); continue; }
           tk.push({ t: 'v', v: w[0] }); w = w.slice(1);
         }
         i = j; continue;
@@ -86,13 +96,18 @@
       if ('+-*/^()!'.includes(c)) { tk.push({ t: c }); i++; continue; }
       return null;
     }
-    /* insert implicit multiplication */
-    const T = [];
-    tk.forEach((k, j) => {
-      const p = T[T.length - 1];
-      if (p && (p.t === 'n' || p.t === 'v' || p.t === ')' || p.t === '!') && (k.t === 'n' || k.t === 'v' || k.t === 'f' || k.t === '(')) T.push({ t: '*' });
+    if (tk.length > n0) tk[n0].sp = gap;
+    /* insert implicit multiplication, but not after a function's power: sin^2 x, cos^-1(0.5) */
+    const T = []; let bad = false;
+    tk.forEach((k) => {
+      const n = T.length, p = T[n - 1], fp = p && p.t === 'n' && n > 2 && ((T[n - 2].t === '^' && T[n - 3].t === 'f') || (n > 3 && T[n - 2].t === '-' && T[n - 3].t === '^' && T[n - 4].t === 'f'));
+      if (!fp && p && (p.t === 'n' || p.t === 'v' || p.t === ')' || p.t === '!') && (k.t === 'n' || k.t === 'v' || k.t === 'f' || k.t === '(')) {
+        if (p.t === 'n' && k.t === 'n' && !p.k && !k.k) bad = true;   /* two numbers with only a space between */
+        T.push({ t: '*', imp: true });
+      }
       T.push(k);
     });
+    if (bad) return null;
     let p = 0;
     const peek = () => T[p], eat = (t) => (T[p] && T[p].t === t ? T[p++] : null);
     function expr() { let a = termP(); for (;;) { if (eat('+')) { const l = a, r = termP(); a = (v) => l(v) + r(v); } else if (eat('-')) { const l = a, r = termP(); a = (v) => l(v) - r(v); } else return a; } }
@@ -100,11 +115,22 @@
     function unary() { if (eat('-')) { const a = unary(); return (v) => -a(v); } if (eat('+')) return unary(); return power(); }
     function power() { const b = post(); if (eat('^')) { const e = unary(); return (v) => Math.pow(b(v), e(v)); } return b; }
     function post() { let a = atom(); while (eat('!')) { const x = a; a = (v) => fact(x(v)); } return a; }
+    /* a function without brackets takes a number with the letters written against it: cos 4x is cos(4x), sin 2πx is sin(2πx) */
+    function arg(run) {
+      const k = peek(); let a = power();
+      if (run && k && k.t === 'n' && k.k !== 'e') while (T[p] && T[p].imp && T[p + 1] && !T[p + 1].sp && (T[p + 1].t === 'v' || T[p + 1].k === 'pi')) { p++; const l = a, r = power(); a = (v) => l(v) * r(v); }
+      return a;
+    }
     function atom() {
       const k = peek(); if (!k) throw 0;
       if (k.t === 'n') { p++; const c = k.v; return () => c; }
       if (k.t === 'v') { p++; const n = k.v; return (v) => { if (!(n in v)) throw 0; return v[n]; }; }
-      if (k.t === 'f') { p++; const f = FT[k.v]; let pw = null; if (eat('^')) pw = atom(); const a = eat('(') ? (() => { const x = expr(); if (!eat(')')) throw 0; return x; })() : power(); return pw ? (v) => Math.pow(f(a(v)), pw(v)) : (v) => f(a(v)); }
+      if (k.t === 'f') {
+        p++; let f = FT[k.v], pw = null;
+        if (eat('^')) { if (eat('-')) { const one = eat('n'); if (!one || one.v !== 1 || !FT[INV[k.v]]) throw 0; f = FT[INV[k.v]]; } else pw = atom(); }
+        const a = eat('(') ? (() => { const x = expr(); if (!eat(')')) throw 0; return x; })() : arg(!WHOLE.test(k.v));
+        return pw ? (v) => Math.pow(f(a(v)), pw(v)) : (v) => f(a(v));
+      }
       if (eat('(')) { const a = expr(); if (!eat(')')) throw 0; return a; }
       throw 0;
     }
@@ -137,7 +163,11 @@
     return ok >= 6;
   };
   /* the numbers in a typed answer: "x = 2 or x = -3", "(1.5, -2)", "3.2 x 10^6", "45°". ps keeps each piece as typed */
-  EL.readNums = function (src) {
+  const UNIT = '(?:cm|mm|km|m|kg|mg|g|ml|cl|litres?|l|seconds?|secs?|s|minutes?|mins?|hours?|hrs?|h|days?|weeks?|months?|years?|yrs?|degrees?|deg|radians?|rads?|rad|dollars?|cents?|units?|people|students|ways|sides|terms|per)', UP = '(?:\\s*\\^?\\s*\\(?-?[1-3]\\)?)?';
+  const UNITS = new RegExp(`([\\d)]|pi)\\s*(?:${UNIT}${UP}(?:\\s*/\\s*|\\s+|$))+$`, 'i');
+  /* a unit typed after a number (30 cm^2, 4 m/s) or a dollar sign in front is left out: the paper prints it */
+  const bare = (s) => s.replace(/^(\s*(?:[a-z]\s*=)?\s*-?)\s*(?:\$|£|€)\s*/i, '$1').replace(UNITS, '$1');
+  EL.readNums = function (src, p) {
     const unwrap = (p) => {
       p = p.trim(); const n = (c) => p.split(c).length - 1;
       while (p[0] === '(' && n('(') > n(')')) p = p.slice(1).trim();
@@ -146,17 +176,43 @@
     };
     /* standard form typed as 3.2 × 10^6, 3.2x10^-4 or 3.2*10^(6) reads as 3.2e6, so its figures can be counted */
     const std = (s) => s.replace(/\u2212/g, '-').replace(/(\d)\s*(?:[x\u00d7*]|\\times)\s*10\s*\^\s*\(?\s*([-+]?\d+)\s*\)?/gi, '$1e$2');
-    const ps = std(String(src).replace(/°/g, '')).split(/,|;|\bor\b|\band\b/i).map((p) => unwrap(p.replace(/^[^=]*=/, ''))).filter(Boolean);
+    /* 71.5% is 71.5 where the question works in percentages, otherwise 0.715 */
+    const pct = (s) => { const m = /^(.*\d)\s*%$/.exec(s); if (!m) return s; if (!p || /%|per ?cent/i.test(`${p.q || ''} ${p.a || ''}`)) return m[1]; const v = Number(m[1]); return isFinite(v) ? String(+(v / 100).toPrecision(12)) : `(${m[1]})/100`; };
+    /* 1 1/2 is one and a half; ±4 is 4 and -4 */
+    const mixed = (s) => s.replace(/^(-?)\s*(\d+)\s+(\d+)\s*\/\s*(\d+)$/, '$1($2+$3/$4)');
+    const PM = /±|\+\s*\/\s*-|^\s*\+\s*-/, pm = (s) => (PM.test(s) ? [s.replace(PM, '+').replace(/^\s*\+/, ''), s.replace(PM, '-')] : [s]);
+    const ps = std(EL.norm(String(src).replace(/°/g, ''))).split(/,|;|\bor\b|\band\b/i).map((x) => unwrap(x.replace(/^[^=]*=/, '').replace(/^\s*[a-z]\s*[<>≤≥]=?|[<>≤≥]=?\s*[a-z]\s*$/i, ''))).flatMap(pm).map((x) => mixed(pct(bare(x).trim()))).filter(Boolean);
     const got = ps.map((p) => { const f = EL.parse(p); if (!f) return NaN; try { return f({}); } catch (e) { return NaN; } });
     return { ps, got };
+  };
+  /* the same, helped by how many answers there are. If the count is wrong, the usual other ways of writing them are tried:
+     10,080 for one number, a product of primes for its factors, and values with only spaces, words or a colon between
+     (3 10, x = 3 y = 10, 2 h 35 min, 07:45). The values typed are never changed. */
+  EL.reading = function (p, src) {
+    const want = (p.n || p.nums || []).length, base = EL.readNums(src, p), fine = (r) => r && r.got.length === want && r.got.every(isFinite);
+    if (!want || fine(base)) return base;
+    const s = EL.norm(src), alts = [() => EL.readNums(s.replace(/(\d),(?=\d{3}(?!\d))/g, '$1'), p)];
+    if (/product of (?:its |their )?prime|prime factors/i.test(p.q || '')) alts.unshift(() => {
+      const out = [];
+      for (const f of s.replace(/^[^=]*=/, '').split(/[*x.,]/i)) { const m = /^\s*(\d+)\s*(?:\^\s*\(?\s*(\d+)\s*\)?)?\s*$/.exec(f); if (!m || +(m[2] || 1) > 20) return null; for (let k = 0; k < +(m[2] || 1); k++) out.push(m[1]); }
+      return { ps: out, got: out.map(Number) };
+    });
+    if (want > 1) alts.push(() => {
+      const t = s.replace(/(\d)[:.](?=\d\d\s*(?:$|[a-z]))/gi, /clock|time/i.test(p.q || '') ? '$1 ' : '$&');
+      if (/[*/^+]|sqrt|pi|\d\s*-/i.test(t)) return null;
+      const out = t.match(/-?\d+(?:\.\d+)?/g) || []; return { ps: out, got: out.map(Number) };
+    });
+    for (const f of alts) { const r = f(); if (fine(r)) return r; }
+    return base;
   };
   /* is a typed numerical answer right? Every typed number must match one answer (in order when q.ordered).
      When the hint asks for significant figures or decimal places (q.sf, q.dp), a number counts if it was typed to
      at least that precision and rounds to the answer there; exact forms such as 3/4 or sqrt(2) must agree closely.
-     Otherwise a number counts within q.tol (absolute, or relative for big numbers). Brackets round coordinates,
-     "x =" and degree signs are ignored. */
+     Otherwise a number counts within q.tol (absolute, or relative for big numbers), an answer that ends (5040, 367.2)
+     must be that number, and one that does not end may be given to 3 or more significant figures, as on the front of a
+     Cambridge paper (0.357 for 5/14). Brackets round coordinates, "x =", units and degree signs are ignored. */
   EL.checkNums = function (q, src) {
-    const { ps, got } = EL.readNums(src);
+    const { ps, got } = EL.reading(q, src), text = String(q.q || '');
     if (got.length !== q.nums.length || got.some((x) => !isFinite(x))) return false;
     const t = q.tol || 1e-3;
     const near = (p, g, w) => {
@@ -171,20 +227,49 @@
       if (q.dp != null) { const want = EL.round(w, q.dp); if (same(w, want) && same(g, w)) return true; return (m[2] || '').length === q.dp && same(g, want); }
       /* to significant figures: at least that many, rounding to the answer (more accurate is fine) */
       if (q.sf) { const want = Number(w.toPrecision(q.sf)); if (same(w, want) && same(g, w)) return true; return digits.replace(/^0+/, '').length >= q.sf && same(Number(g.toPrecision(q.sf)), want); }
-      if (Math.abs(g - w) <= 1e-9 + Math.abs(w) * 1e-6) return true;
-      return Math.abs(g - w) <= Math.max(t, Math.abs(w) * t * 0.5);
+      if (Math.abs(g - w) <= 1e-9 + Math.abs(w) * 1e-9) return true;
+      const ends = Math.abs(w * 1e4 - Math.round(w * 1e4)) < 1e-6;
+      if (ends && t <= 1e-3) return Math.abs(g - w) <= t;
+      if (Math.abs(g - w) <= Math.max(t, Math.abs(w) * t * 0.5)) return true;
+      const sf = digits.replace(/^0+/, '').length;
+      return t >= 1e-4 && sf >= 3 && !/irrational|all the (?:figures|digits)/i.test(text) && same(Number(w.toPrecision(Math.min(sf, 15))), g);
     };
-    if (q.ordered) return got.every((g, k) => near(ps[k], g, q.nums[k]));
-    const used = q.nums.map(() => false);
-    return got.every((g, k) => { const j = q.nums.findIndex((w, i) => !used[i] && near(ps[k], g, w)); if (j < 0) return false; used[j] = true; return true; });
+    if (q.ordered) { if (!got.every((g, k) => near(ps[k], g, q.nums[k]))) return false; }
+    else {
+      const used = q.nums.map(() => false);
+      if (!got.every((g, k) => { const j = q.nums.findIndex((w, i) => !used[i] && near(ps[k], g, w)); if (j < 0) return false; used[j] = true; return true; })) return false;
+    }
+    return !EL.numIssue(q, ps, got);
   };
+  /* ---------- the form a number must take ----------
+     The right value can still miss what was asked: a decimal for an exact answer, a fraction not cancelled, 20.9 × 10^6
+     as standard form, or a copy of the surd the question wants simplified. Says what to change, or returns ''. */
+  EL.numIssue = function (p, ps, got) {
+    const q = String(p.q || ''), a = String(p.a || ''), dec = (s) => /^[-+]?\d*\.?\d+$/.test(s.replace(/[\s()]/g, '')), ends = (v) => Math.abs(v * 1e4 - Math.round(v * 1e4)) < 1e-6;
+    if (p.sf || p.dp != null || p.pm != null || /significant|decimal place/i.test(q)) return '';
+    if (/\bexact|surd form|as a surd|as a square root|(?:multiple|terms) of \$?\\pi|in the form [^.]*\\(?:sqrt|pi)/i.test(q) && ps.some((s, k) => dec(s) && !ends(got[k]))) return EXACT;
+    if (/\\[dt]?frac/.test(a) && !/\\sqrt|\\pi/.test(a) && /as a (?:single |simplified )?fraction|as a mixed number|fraction in its|lowest terms/i.test(q)) {
+      if (ps.some((s, k) => dec(s) && !Number.isInteger(got[k]))) return 'The value is right, but the question asks for a fraction, not a decimal.';
+      if (/simplest|lowest|simplif/i.test(q) && ps.some((s) => { const m = /(\d+)\)?\/\(?(\d+)/.exec(s.replace(/\s/g, '')); return m && gcd(+m[1], +m[2]) > 1; })) return 'The value is right, but the fraction can still be cancelled: divide the top and bottom by their highest common factor.';
+    }
+    if (p && (p.n || p.nums || []).length === 1 && /standard form/i.test(q) && !/ordinary number/i.test(q) && /\\times\s*10\^/.test(a) && !/^-?[1-9](?:\.\d+)?e[-+]?\d+$/i.test(ps[0].replace(/[\s()]/g, ''))) return 'The value is right, but it is not in standard form: write a number from 1 up to (not including) 10, then × 10 to a power, for example <b>3.6 x 10^7</b>.';
+    if (/\\sqrt/.test(a) && /simplif|rationalis|simplest|in the form|as small as possible/i.test(q)) for (const s of ps.map((x) => normX(x))) {
+      if (/\/(?:sqrt|\([^()]*(?:\([^()]*\))?[^()]*sqrt)/.test(s)) return 'The value is right, but there is still a root on the bottom: rationalise the denominator.';
+      if (/\)\^|\)\*?\(/.test(s.replace(/sqrt\(?\d+\)?/g, 'R'))) return 'The value is right, but the brackets still need to be multiplied out and simplified.';
+      const rads = [...s.matchAll(/sqrt\(?(\d+)/g)].map((m) => +m[1]);
+      if (rads.some((n) => { for (let k = 2; k * k <= n; k++) if (n % (k * k) === 0) return true; return false; })) return 'The value is right, but the surd can still be simplified: take out the largest square factor.';
+      if (rads.length !== new Set(rads).size) return 'The value is right, but there are like surds to collect.';
+    }
+    return '';
+  };
+  const EXACT = 'The value is right, but the question asks for an exact answer: leave it as a surd, a fraction or in terms of π, for example <b>sqrt(14) - 3</b> or <b>3/4</b>, not a decimal.';
 
   /* ---------- the form an answer must take ----------
      An expression can equal the answer and still not answer the question: (x + 2)(x + 3) equals x² + 5x + 6 but is not
      expanded, and a copy of the question is always "equal". formIssue reads what the question asks for (factorise,
      expand, simplify) and says why the typed form does not do it, or returns ''. Brackets of a function (sqrt(x)), of
      a power (x^(-1/2)) and around a lone number are not counted as brackets to expand. */
-  const normX = (s) => String(s).toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/[−–]/g, '-').replace(/\*\*/g, '^').replace(/π/g, 'pi').replace(/√/g, 'sqrt');
+  const normX = (s) => EL.norm(s).toLowerCase().replace(/\s+/g, '');
   const FNAMES = /(?:arcsin|arccos|arctan|cosec|sinh|cosh|tanh|sqrt|cbrt|sin|cos|tan|sec|cot|csc|log|exp|abs|ln)(?=\()/g;
   /* the top-level pieces of s, split at + and - that are not signs (not first, not after ^ * / or an opening bracket) */
   function topSplit(s) {
@@ -278,7 +363,7 @@
     return k.toPrecision(3);
   };
   function diagExpr(p, src) {
-    const s = src.replace(/^\s*[a-z]\s*(\(\s*[a-z]\s*\))?\s*=/i, '').replace(/^\s*(f'|dy\/dx)\s*\(?x?\)?\s*=/i, '').replace(/\+\s*c\s*$/i, '');
+    const s = EL.bareExpr(src, p).replace(/\+\s*c\s*$/i, '');
     const f = EL.parse(s), g = EL.parse(p.e);
     if (!f) return 'I could not read that expression. Use ^ for powers and brackets where needed, for example <b>3x^2 - 2x + 1</b> or <b>sqrt(x + 1)</b>.';
     if (!g) return '';
@@ -299,16 +384,36 @@
     if (Math.abs(d0) > 1e-6 && all((a, b) => eq(a - b, d0))) return 'It differs from the answer only by a constant: check the constant term.';
     return '';
   }
+  /* an answer that could not be read is a slip of typing, not a wrong answer: this says how to type it, and it does not
+     use up a try. Returns '' when the answer was read. */
+  EL.unread = function (p, src) {
+    src = String(src || '').trim(); if (!src || !p) return '';
+    if (p.e) {
+      const s = EL.bareExpr(src, p), f = EL.parse(s), v = {}; (p.vars || ['x']).forEach((n) => { v[n] = 1.7; });
+      const t = s.replace(/(e|exp|\d)\s*\^\s*(-?\s*\d*\.?\d+\s*[a-z])(?![a-z])/gi, '$1^($2)');
+      if (t !== s && EL.sameExpr(t, p.e, p.vars || ['x'])) return 'Put the whole power in brackets, for example <b>e^(2x)</b>: without them only the number is in the power.';
+      if (!f) return diagExpr(p, src);
+      try { f(v); } catch (e) { return `Use only the letter${(p.vars || ['x']).length > 1 ? 's' : ''} <b>${(p.vars || ['x']).join(', ')}</b> in your answer.`; }
+      return '';
+    }
+    if (!(p.n || []).length) return '';
+    const { got } = EL.reading(p, src);
+    return !got.length || got.some((g) => Number.isNaN(g)) ? UNREAD : '';
+  };
+  const UNREAD = 'I could not read that answer. Type numbers such as <b>2.5</b>, <b>-3</b>, <b>3/4</b> or <b>sqrt(2)</b>, separated by commas.';
+  /* the expression after a name for it: y =, f(x) =, f^-1(x) =, f'(x) =, y' =, dy/dx =, T_n =, nth term = */
+  EL.bareExpr = (src, p) => { const s = String(src).replace(/^\s*(?:d\s*y\s*\/\s*d\s*x|n\s*\^?\s*(?:th|\(th\))\s*term|[a-z](?:_?[({]?[a-z0-9][)}]?)?'{0,2}(?:\s*\^?\s*[({]?\s*(?:-|⁻)\s*(?:1|¹)\s*[)}]?)?\s*(?:\(\s*[a-z]\s*\))?)\s*=/i, ''); return p && p.diffConst ? s.replace(/\+\s*[ck]\s*$/i, '') : s; };
   EL.diagnose = function (p, src) {
     src = String(src || '').trim(); if (!src || !p) return '';
     if (p.e) {
-      const s0 = src.replace(/^\s*[a-z]\s*(\(\s*[a-z]\s*\))?\s*=/i, '').replace(/^\s*(f'|dy\/dx)\s*\(?x?\)?\s*=/i, '');
+      const s0 = EL.bareExpr(src, p);
       if (EL.sameExpr(s0, p.e, p.vars || ['x'])) { const f = EL.formIssue(p, s0); if (f) return f; }
       return diagExpr(p, src);
     }
     const want = (p.n || []).filter(Number.isFinite); if (!want.length) return '';
-    const { ps, got } = EL.readNums(src), q = String(p.q || '');
-    if (!got.length || got.some((g) => !isFinite(g))) return 'I could not read that answer. Type numbers such as <b>2.5</b>, <b>-3</b>, <b>3/4</b> or <b>sqrt(2)</b>, separated by commas.';
+    if (EL.relWrong && EL.relWrong(p, src) && EL.checkNums({ nums: p.n, sf: p.sf, dp: p.dp, tol: p.tol, pm: p.pm }, src)) return 'Right number, wrong sign: check which way it points. Multiplying or dividing by a negative number turns the sign round, and ≤ or ≥ includes the end value.';
+    const { ps, got } = EL.reading(p, src), q = String(p.q || '');
+    if (!got.length || got.some((g) => !isFinite(g))) return UNREAD;
     if (got.length < want.length) return `There are ${nw(want.length)} answers to find, and you gave ${nw(got.length)}.` + (want.length === 2 && /=\s*0\s*\$/.test(q) ? ' An equation like this usually has two solutions.' : '');
     if (got.length > want.length) return `Only ${nw(want.length)} answer${want.length > 1 ? 's are' : ' is'} wanted, and you gave ${nw(got.length)}.`;
     const near = (a, b, t = 6e-3) => Math.abs(a - b) <= Math.max(t * Math.abs(b), 1e-9) || (p.dp != null && Math.abs(a - b) <= 0.51 * Math.pow(10, -p.dp)) || (p.sf && Math.abs(a - b) <= 0.51 * Math.pow(10, Math.floor(Math.log10(Math.abs(b) || 1)) - p.sf + 1));
@@ -318,8 +423,9 @@
     if (idx.some((k) => want.some((w) => coarse(k, w))) && pairUp(idx, want, (k, w) => near(got[k], w) || coarse(k, w))) return `Nearly: give your answer to ${p.dp != null ? `${p.dp} decimal place${p.dp === 1 ? '' : 's'}` : `${p.sf} significant figures`}.`;
     /* the right values, written differently */
     if (pairUp(got, want, (g, w) => near(g, w))) {
-      const exact = (p.tol != null && p.tol < 1e-4) || /exact|surd|simplest form|in the form|in terms of|fraction/i.test(q);
-      if (exact && ps.every((s) => /^[-+]?\d*\.\d+$/.test(s.replace(/\s/g, '')))) return 'The value is right, but the question asks for an exact answer: leave it as a surd, a fraction or in terms of π, for example <b>sqrt(14) - 3</b> or <b>3/4</b>, not a decimal.';
+      const form = pairUp(got, want, (g, w) => near(g, w, 1e-9)) ? EL.numIssue(p, ps, got) : '', exact = (p.tol != null && p.tol < 1e-4) || /exact|surd|simplest form|in the form|in terms of|fraction/i.test(q);
+      if (form) return form;
+      if (exact && ps.every((s) => /^[-+]?\d*\.\d+$/.test(s.replace(/\s/g, '')))) return EXACT;
       if (p.ord && !got.every((g, k) => near(g, want[k]))) return 'Right values, wrong order: type them in the order the question asks for.';
       if (p.dp != null && ps.some((s) => decs(s) < p.dp)) return `Nearly: give your answer to ${p.dp} decimal place${p.dp === 1 ? '' : 's'}.`;
       if (p.dp != null && ps.some((s) => decs(s) > p.dp)) return `Right value, but round it to ${p.dp} decimal place${p.dp === 1 ? '' : 's'}: the question asks for exactly that many.`;
@@ -351,8 +457,9 @@
   };
   /* a right answer that could be written better: zeros the precision asks for (3.10, not 3.1), or more figures than asked */
   EL.ansNote = function (p, src) {
+    if (p && p.diffConst && !/\+\s*[ck]\s*$/i.test(src)) return ' On paper, finish it with <b>+ c</b>: the mark for the answer needs it.';
     if (!p || !p.n || (p.dp == null && !p.sf)) return '';
-    const { ps, got } = EL.readNums(src), out = [];
+    const { ps, got } = EL.reading(p, src), out = [];
     ps.forEach((s, k) => {
       const g = got[k]; if (!isFinite(g)) return;
       const w = p.n.find((x) => (p.dp != null ? Math.abs(EL.round(x, p.dp) - EL.round(g, p.dp)) < 1e-9 : Math.abs(EL.sig(x, p.sf) - EL.sig(g, p.sf)) < 1e-9 * Math.max(1, Math.abs(x)))); if (w == null) return;

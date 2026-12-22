@@ -16,13 +16,28 @@ const typedNum = (p) => p.n.map((w) => {
   if (p.sf) { const s = w.toPrecision(p.sf); return /e/.test(s) ? s.replace(/e\+?/, ' x 10^') : s; }   // 4.60 x 10^24, zeros kept
   return String(+w.toPrecision(12));
 }).join(', ');
+/* where the question asks for a form (an exact value, a cancelled fraction, standard form), the answer typed in that form */
+const inForm = (p) => {
+  const dec = p.n.map((w) => String(+w.toPrecision(12)));
+  if (!EL.numIssue(p, dec, p.n)) return null;
+  const rat = (v) => { for (let d = 1; d <= 3000; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-10) return [n, d]; } return null; };
+  const over = ([n, d], k) => (d === 1 ? `${n}${k}` : `${n}${k}/${d}`);
+  const one = (w) => {
+    if (/standard form/i.test(p.q)) { const e = Math.floor(Math.log10(Math.abs(w)) + 1e-12); return `${+(w / 10 ** e).toPrecision(9)} x 10^${e}`; }
+    const r = rat(w); if (r) return over(r, '');
+    const q = rat(w / Math.PI); if (q) return over(q, 'pi');
+    for (const b of [2, 3, 5, 6, 7, 10, 11, 13, 14, 15]) { const s = rat(w / Math.sqrt(b)); if (s && s[1] < 200) return over(s, ` sqrt(${b})`).replace(/^(-?)1 sqrt/, '$1sqrt'); }
+    return null;
+  };
+  const out = p.n.map(one); return out.every(Boolean) ? out.join(', ') : EL.texToTyped(String(p.a).replace(/\\sqrt(\d)/g, '\\sqrt{$1}').replace(/\\[dt]?frac(\d)(\d)/g, '\\frac{$1}{$2}').replace(/\\ln\s*(\\[dt]?frac\{[^{}]*\}\{[^{}]*\}|\\[dt]?frac\{[^{}]*\}\d)/g, (m, f) => `\\ln(${f.replace(/\}(\d)$/, '}{$1}')})`)).replace(/\\pm/g, '±');
+};
 const VERB = /\b(factori[sz]e|expand|multiply out|simplify)\b/i;
 const fails = {}, seen = { model: 0, copy: 0 };
 const fail = (k, id, msg) => { (fails[k] = fails[k] || []).push(id + ': ' + msg); };
 function test(id, p, qtext) {
   const part = Object.assign({}, p, { q: qtext });
   if (p.n && p.n.length && p.n.every(Number.isFinite)) {
-    seen.model++; const v = typedNum(p);
+    seen.model++; const v = inForm(part) || typedNum(p);
     if (!EL.checkPart(part, v)) fail('model answer refused', id, `${v}  (dp ${p.dp}, sf ${p.sf}, tol ${p.tol}) ${qtext.slice(0, 70)}`);
   }
   if (p.e) {

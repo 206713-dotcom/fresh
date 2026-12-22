@@ -715,7 +715,7 @@
       s0 = seed++; q = gen(EL.rng(s0)); tries = 0; sheet.classList.remove('won');
       const row = EL.ansRow(part(), { id: 'q-in', boxed });
       $('#q-form').innerHTML = `<label class="sr" for="q-in">Your answer</label>${row.html}<button class="pill" type="submit">Check</button>`; ctl = row.mount($('#q-form'));
-      $('#q-q').innerHTML = EL.mtext(q.q); $('#q-how').textContent = self ? 'Work it out on paper, then check it against the worked solution.' : row.kind === 'boxes' ? EL.boxHow(part()) : q.how || '';
+      $('#q-q').innerHTML = EL.mtext(EL.askText(part(), !self && boxed, q.q)); $('#q-how').textContent = self ? 'Work it out on paper, then check it against the worked solution.' : row.kind === 'boxes' ? EL.boxHow(part()) : q.how || '';
       $('#q-fb').innerHTML = ''; $('#q-sol').hidden = true; $('#q-next').hidden = true; $('#q-self').hidden = true; $('#q-show').hidden = false;
       if (!self) ctl.focus();
     }
@@ -727,6 +727,8 @@
     $('#q-form').onsubmit = (e) => {
       e.preventDefault(); if (ctl.locked()) return; const v = ctl.value();
       if (!v) { if (ctl.partial()) $('#q-fb').innerHTML = '<p class="fb try">Fill in every box first.</p>'; return; }
+      const un = EL.unread(part(), v);   /* a slip of typing does not use up a try */
+      if (un) { $('#q-fb').innerHTML = `<p class="fb try">${boxed ? un.replace(/,? separated by commas/g, '') : un}</p>`; return; }
       const ok = EL.checkPart(part(), v), why = ok ? '' : String(EL.diagnose(part(), v) || '').replace(boxed ? /,? separated by commas/g : /$^/, ''); tries++;
       if (ok || tries >= 2) {
         record(ok && tries === 1); ctl.lock();
