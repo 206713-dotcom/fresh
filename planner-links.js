@@ -231,10 +231,10 @@
 
   /* ---------- History: notes and a quiz for each key question ---------- */
   const HI = 'subjects/history.html?from=planner#';
-  const hi = (notes, quiz) => Object.assign(pg('', HI + notes, quiz ? `${HI}history-quiz/${quiz}` : ''), { q: quiz || '', cards: quiz ? `${HI}history-flashcards/${quiz}` : '' });
+  const hi = (notes, quiz, lesson) => Object.assign(pg('', HI + notes, quiz ? `${HI}history-quiz/${quiz}${lesson ? `/section-${lesson}` : ''}` : ''), { q: quiz || '', cards: quiz ? `${HI}history-flashcards/${quiz}` : '' });
   const history = {
     topics: Object.assign(each(['versailles', 'league', 'outbreak-1939', 'cold-war', 'containment', 'eastern-europe'], (id) => [hi(`history-topic-${id}`, id)]), {
-      6: [hi('history-topic-germany/section-1', 'germany')], 7: [hi('history-topic-germany/section-2', 'germany')], 8: [hi('history-topic-germany/section-3', 'germany')], 9: [hi('history-topic-germany/section-4', 'germany')],
+      6: [hi('history-topic-germany/section-1', 'germany', 1)], 7: [hi('history-topic-germany/section-2', 'germany', 2)], 8: [hi('history-topic-germany/section-3', 'germany', 3)], 9: [hi('history-topic-germany/section-4', 'germany', 4)],
       10: [pg('', `${HI}topic-2`, `${HI}history-source-skills`)], 11: [pg('Causes', `${HI}topic-1`, `${HI}history-paper-1`), pg('Reaching a judgement', `${HI}topic-3`, null)],
     }),
     need: 10, unit: 'questions', quiet: [10, 11],   // the two skills topics are written answers
