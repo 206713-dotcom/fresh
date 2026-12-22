@@ -4,7 +4,7 @@
    (practicals, exam centre, diagrams, mistakes, progress, planner and coverage) open inside this site. */
 import { topics, lessons, questions, cards as bioCards, glossary, papers } from '../src/content.js';
 import { defaults, valid, KEY, mistakes as logMistakes } from '../src/state.js';
-import { renderLessonVisual } from '../src/curriculum/lesson-visuals.js?v=2';
+import { renderLessonVisual } from '../src/curriculum/lesson-visuals.js';
 import { ART_MAP, ART_REPLACES } from './art/map.js?v=1';
 import { keyMark, canCheck, isNote, isLong } from './bmark.js?v=2';   // written answers marked at once by their mark-scheme points
 import { readPart, places, placeText, placeReset, partList, partBar, partEnd, mountParts, onePerTurn } from './parts.js?v=1';   // a lesson one part at a time
