@@ -1,0 +1,177 @@
+# 14 | A2 | Homeostasis
+
+== 14.1 | Homeostasis and the kidney | Negative feedback, making urine and controlling water.
+S: Homeostasis keeps the conditions around cells steady. The kidney filters the blood, takes back what is useful, and, guided by ADH, decides how much water to save.
+<<<
+## What homeostasis is
+!def Homeostasis | The maintenance of a relatively constant internal environment for the cells of the body, whatever changes happen outside.
+It matters because enzymes need a steady temperature and pH, and cells need a steady water potential and supply of glucose.
+!cycle Negative feedback | A factor moves away from its set point: the stimulus | Receptors detect the change | The nervous or endocrine system coordinates | Effectors (muscles or glands) act to reverse it | The factor returns towards the set point
+!def Negative feedback | A process in which a change in a factor brings about a response that returns the factor to its normal level.
+
+## Where urea comes from
+The body cannot store extra amino acids. In the **liver** they are **deaminated**: the amine group is removed as ammonia, which is quickly turned into **urea**, a less toxic substance. The rest of the molecule is respired or stored.
+
+## Structure of the kidney
+| Part | Description |
+| Fibrous capsule | tough outer covering |
+| Cortex | outer layer, with glomeruli and convoluted tubules |
+| Medulla | inner layer, with loops of Henle and collecting ducts |
+| Renal pelvis | space where urine collects before the **ureter** |
+Blood comes in by branches of the **renal artery** and leaves by the **renal vein**.
+!fig nephron | One nephron. Each kidney has about a million.
+!exam On a micrograph: a glomerulus is a round knot of capillaries with a space round it. Proximal tubules have a thick wall with a fuzzy inner edge (microvilli); distal tubules do not.
+
+## Step 1: ultrafiltration
+Blood enters the **glomerulus** by an afferent arteriole that is **wider** than the efferent arteriole leaving it, so pressure is high. Fluid is forced out into **Bowman's capsule** through three layers:
+1. gaps in the **capillary endothelium**
+2. the **basement membrane**, a mesh of collagen and glycoproteins, which is the real **filter**: it stops large proteins and all blood cells
+3. gaps between **podocytes**, cells with finger-like projections
+The filtrate is like plasma without the proteins.
+
+## Step 2: selective reabsorption
+In the **proximal convoluted tubule** all the glucose, all the amino acids and most of the water and ions return to the blood.
+!flow Taking back glucose | Sodium ions are pumped out of the tubule cells into the blood side, using ATP | Sodium concentration inside the cells falls | Sodium ions diffuse in from the filtrate through cotransporters, bringing glucose and amino acids | These diffuse on into the blood; water follows by osmosis
+| Adaptation of the cells | Reason |
+| microvilli | large surface area |
+| many cotransporter proteins | carry sodium with glucose or amino acids |
+| many mitochondria | ATP for the sodium pumps |
+| tight junctions between cells | substances must go through the cells |
+
+## Step 3: controlling water
+The **loop of Henle** makes the tissue of the medulla very salty, so its water potential is low. Water can then leave the collecting duct by osmosis, if the duct lets it.
+!def Osmoregulation | The control of the water potential of body fluids.
+!flow When the blood has too little water | Osmoreceptors in the hypothalamus detect low water potential | The posterior pituitary gland releases more ADH into the blood | ADH binds to receptors on cells of the collecting duct | Vesicles with aquaporins fuse with the cell surface membrane | More water leaves by osmosis into the blood | A small volume of concentrated urine
+When there is plenty of water, less ADH is released, aquaporins are taken back into the cells, and a large volume of dilute urine is made.
+>>>
+W: ADH is made in the hypothalamus but released from the posterior pituitary gland.
+W: Glucose is filtered, then reabsorbed. It is not that glucose is "too big" to be filtered.
+W: ADH does not pump water. It adds aquaporins, and water moves by osmosis.
+M: Ultrafiltration :: high **hydrostatic pressure**, as the **afferent arteriole is wider** than the efferent; **basement membrane** holds back **proteins** and cells
+M: How ADH works :: binds to **receptors** on the **collecting duct**; **vesicles** with **aquaporins** fuse with the membrane; more **water reabsorbed** by **osmosis**
+M: Negative feedback :: a **change** from the **set point** causes a **response** that **reverses** the change
+C: Which part of the filter stops proteins leaving the blood? | podocytes | capillary endothelium | *basement membrane | microvilli | It is a continuous mesh; the cells on each side have gaps.
+C: Where is most glucose reabsorbed? | loop of Henle | *proximal convoluted tubule | collecting duct | distal convoluted tubule | By cotransport with sodium ions.
+C: What happens when a person drinks a lot of water? | more ADH, more aquaporins | *less ADH, more dilute urine | more ADH, dilute urine | less ADH, concentrated urine | The collecting duct becomes less permeable to water.
+C: What makes urea from excess amino acids? | kidney | pancreas | *liver | bladder | The kidney only excretes it.
+C: What creates the high pressure in the glomerulus? | contraction of podocytes | *the efferent arteriole is narrower than the afferent | the loop of Henle | active transport | Blood flows in more easily than out.
+Q: [5] Explain how the cells of the proximal convoluted tubule are adapted to reabsorb glucose.
++ microvilli give a large surface area :: microvilli
++ sodium ions are pumped out using ATP :: pump
++ many mitochondria provide ATP :: mitochondria
++ sodium diffuses in down its gradient :: gradient
++ through cotransporter proteins with glucose :: cotransport|co transport
++ tight junctions :: tight junction
+A: Microvilli give a large surface area facing the filtrate. Sodium ions are pumped out of the cells into the blood side, using ATP from the many mitochondria. This keeps a gradient, so sodium ions diffuse in from the filtrate through cotransporter proteins, which bring glucose in with them.
+Q: [5] Describe how the body responds when the water potential of the blood falls.
++ detected by osmoreceptors in the hypothalamus :: hypothalamus|osmoreceptor
++ ADH released from the posterior pituitary :: pituitary
++ ADH binds to receptors on the collecting duct :: collecting duct
++ aquaporins are added to the membrane :: aquaporin
++ more water is reabsorbed by osmosis :: reabsorb|osmosis
++ concentrated urine, small volume :: urine
+A: Osmoreceptors in the hypothalamus detect the change. The posterior pituitary gland releases more ADH, which binds to receptors on cells of the collecting duct. Vesicles carrying aquaporins fuse with the cell surface membrane. More water is reabsorbed by osmosis, and a small volume of concentrated urine is made.
+
+== 14.2 | Control of blood glucose | Insulin, glucagon, the signalling cascade and test strips. (Syllabus 14.1)
+S: Two hormones from the pancreas pull blood glucose in opposite directions. Glucagon works through a cascade that turns one signal into a huge response.
+<<<
+## Two hormones, one set point
+The **islets of Langerhans** in the pancreas are both receptor and gland. **β cells** detect high glucose and secrete **insulin**; **α cells** detect low glucose and secrete **glucagon**.
+| | Insulin | Glucagon |
+| Released when blood glucose is | high | low |
+| Target cells | liver, muscle (and fat) cells | liver cells |
+| Effect | lowers blood glucose | raises blood glucose |
+### Insulin
+- Binds to receptors on **muscle** cells, so vesicles add more **GLUT4** transporters to the cell surface membrane: glucose enters faster by facilitated diffusion.
+- Stimulates enzymes that turn glucose into **glycogen** (**glycogenesis**) in liver and muscle.
+- Raises the rate at which cells respire glucose.
+### Glucagon
+- Stimulates **liver** cells to break down glycogen to glucose (**glycogenolysis**).
+- Stimulates the making of glucose from amino acids and glycerol (**gluconeogenesis**).
+!plot Blood glucose after a meal and exercise | time | blood glucose | concentration: 0,5 1.4,5 2.6,8 3.8,6.4 4.8,5.1 6,4.8 7,3 8,4.3 9,5 10,5 | set point: 0,5 10,5
+
+## The glucagon cascade
+!flow From one hormone to many glucose molecules | Glucagon binds to a receptor on a liver cell, which changes shape | A G-protein is activated and switches on adenylyl cyclase | It makes many cyclic AMP (cAMP) molecules from ATP: the second messenger | cAMP activates protein kinase A | Kinases activate more enzymes in turn: a phosphorylation cascade | Glycogen phosphorylase breaks down glycogen to glucose
+Each enzyme activates many molecules of the next, so the signal is **amplified**. Glucagon itself never enters the cell.
+!def Second messenger | A small molecule, such as cyclic AMP, that carries a signal inside the cell after a hormone binds to its receptor outside.
+
+## Negative feedback
+When glucose returns to the set point, less hormone is secreted. In **diabetes** this control fails: either too little insulin is made (type 1) or cells do not respond to it (type 2). Blood glucose rises so high that the kidney cannot reabsorb it all, and glucose appears in the urine.
+
+## Measuring glucose
+**Test strips** for urine hold two immobilised enzymes and a colourless substance.
+!eq glucose + O_{2} → gluconic acid + H_{2}O_{2} | Catalysed by **glucose oxidase**.
+**Peroxidase** then uses the hydrogen peroxide to oxidise the colourless substance to a **coloured** one. The more glucose, the darker the colour, which is compared with a chart.
+A **biosensor** for blood also uses glucose oxidase, but the reaction produces a small **electric current**. The current is proportional to the glucose concentration and is shown as a number.
+| Urine test strip | Blood biosensor |
+| painless | needs a drop of blood |
+| shows the average since the bladder was last emptied | shows the concentration now |
+| only positive above the level the kidney can reabsorb | gives an exact figure at any level |
+>>>
+W: Glucagon, glycogen, glycogenolysis: spell each clearly. One wrong letter can change the meaning.
+W: Glucagon acts on liver cells, not muscle cells.
+W: Insulin does not carry glucose. It makes cells add transporters.
+M: Effect of insulin on muscle cells :: more **GLUT4** transporters in the membrane; more glucose enters by **facilitated diffusion**; converted to **glycogen**
+M: Role of cAMP :: **second messenger** that activates **protein kinase A**
+M: How a test strip works :: **glucose oxidase** makes **hydrogen peroxide**; **peroxidase** uses it to make a **coloured** product
+C: Which cells secrete glucagon? | *alpha cells | beta cells | liver cells | muscle cells | They are in the islets of Langerhans.
+C: What does adenylyl cyclase make? | glucose | ATP | *cyclic AMP | protein kinase A | It converts ATP to cAMP.
+C: What is glycogenolysis? | making glycogen | *breaking glycogen down to glucose | making glucose from amino acids | splitting glucose | "Lysis" means splitting.
+C: Why is a cascade useful? | it saves ATP | *it amplifies the signal | it stops the hormone leaving | it makes insulin | Each step activates many molecules of the next.
+C: A urine test is negative. What can you conclude? | blood glucose is zero | the person has no diabetes | *blood glucose has not been above the level the kidney can reabsorb | insulin is absent | Blood glucose could still be low or a little high.
+Q: [6] Describe how glucagon makes liver cells release glucose.
++ binds to a receptor on the cell surface membrane, which changes shape :: receptor
++ activates a G-protein :: g protein
++ which activates adenylyl cyclase :: adenylyl|adenylate
++ cyclic AMP is made :: camp|cyclic amp
++ activates protein kinase A :: kinase
++ phosphorylation cascade amplifies the signal :: cascade|amplif
++ glycogen is broken down :: glycogen
+A: Glucagon binds to a receptor on the cell surface membrane, which changes shape. This activates a G-protein, which activates adenylyl cyclase. The enzyme makes cyclic AMP from ATP. Cyclic AMP activates protein kinase A, which starts a phosphorylation cascade that amplifies the signal. The last enzyme breaks down glycogen to glucose, which leaves the cell.
+Q: [3] Explain how blood glucose concentration is lowered after a meal.
++ beta cells in the pancreas release insulin :: insulin
++ muscle and liver cells take in more glucose :: take in|uptake|take up|enters|glut4
++ it is converted to glycogen :: glycogen
++ or respired faster :: respir
+A: Beta cells in the pancreas detect the rise and release insulin. Muscle cells take up more glucose, because more GLUT4 transporters are added to their membranes. Liver and muscle cells convert glucose to glycogen.
+
+== 14.3 | Homeostasis in plants | How guard cells balance carbon dioxide against water. (Syllabus 14.2)
+S: Stomata must open to let carbon dioxide in, but every open stoma loses water. Guard cells change their turgor to open and close, and in drought abscisic acid closes them fast.
+<<<
+## A daily balance
+| Stomata open when | Stomata close when |
+| light intensity rises | it is dark |
+| carbon dioxide in the leaf is low | carbon dioxide in the leaf is high |
+| | humidity is low, temperature high, or water is short |
+Open stomata let carbon dioxide in for photosynthesis and allow transpiration, which brings mineral ions and cools the leaf. Closed stomata save water.
+Stomata open and close in a **daily rhythm** that goes on for a while even when a plant is kept in constant light or constant dark. The rhythm lets a leaf get ready for dawn.
+
+## Guard cells
+!fig guard | Thick inner walls make the cells bend apart when they swell.
+Each stoma lies between two **guard cells**. They have chloroplasts and many mitochondria, no plasmodesmata, thick inner walls and thin outer walls. Cellulose fibres round them let them get longer but not fatter.
+
+## Opening
+!flow A stoma opens | Proton pumps move H⁺ out of the guard cells, using ATP | The inside becomes more negative, so K⁺ channels open and K⁺ diffuses in | Water potential in the cells falls | Water enters by osmosis | The cells become turgid and bend apart
+**Closing** is the reverse: the pumps stop, K^{+} leaves, water follows by osmosis, and the cells become flaccid.
+
+## Abscisic acid: the stress hormone
+Plants short of water make **abscisic acid (ABA)**, and stomata can close within minutes.
+!flow ABA closes a stoma | ABA binds to receptors on guard cells | Proton pumps are inhibited and Ca²⁺ enters the cytoplasm | Ca²⁺ acts as a second messenger | Channels let K⁺ and negative ions leave | Water leaves by osmosis and the cells become flaccid
+>>>
+W: Guard cells swell to open the pore. Turgid means open.
+W: Potassium ions diffuse in; hydrogen ions are pumped out. Only the pump uses ATP directly.
+W: Closing stomata saves water but also cuts the supply of carbon dioxide.
+M: Opening a stoma :: **H⁺ pumped out**; **K⁺ enters**; **water potential falls**; water enters by **osmosis**; guard cells **turgid**
+M: Role of calcium ions :: **second messenger**, causing **K⁺ to leave** the guard cells
+C: Which ions enter guard cells as a stoma opens? | hydrogen | calcium | *potassium | sodium | They lower the water potential inside.
+C: What is the main role of abscisic acid? | to open stomata in light | *to close stomata when water is short | to make stems longer | to start germination | It is a stress hormone.
+C: Why does a turgid guard cell bend? | it has no cell wall | *its inner wall is thicker than its outer wall | it is full of chloroplasts | it is joined by plasmodesmata | The thin outer wall stretches more.
+C: What shows that stomatal rhythm is controlled within the plant? | it stops in the dark | *it continues for a while in constant light | it needs ABA | it changes with wind | The rhythm goes on without a day–night signal.
+Q: [5] Explain how guard cells open a stoma.
++ proton pumps move hydrogen ions out, using ATP :: proton|hydrogen ion
++ potassium ions enter :: potassium|k+
++ water potential inside falls :: water potential
++ water enters by osmosis :: osmosis
++ the cells become turgid :: turgid
++ and curve because the inner wall is thicker :: thick|curve|bend
+A: Proton pumps move hydrogen ions out of the guard cells, using ATP. Potassium ions then enter through channels. This lowers the water potential in the cells, so water enters by osmosis. The guard cells become turgid and curve apart, because their inner walls are thicker.
