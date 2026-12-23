@@ -81,7 +81,7 @@ body::before { background: var(--motif), linear-gradient(180deg, #6fb487 0, #93c
 #view :is(.chip.is-on, .seg button.is-on) { background: var(--ground); border-color: var(--ground); color: #fff; }
 .opts button { min-height: 54px; } .part-ask, .q { border-color: rgba(20, 42, 28, .16); }
 .sq-head { background: var(--ground); color: #fff; } .sq-head .sq-n { background: var(--sunny); color: #17301f; } .sq-head :is(i, a, small) { color: #fff; }
-.fn-end { --tone: var(--ground); } .fn-next { background: linear-gradient(100deg, var(--ground), var(--deep)); } .fn-pic { height: 92px; background: none; } .fn-pic img { width: 92px; height: 92px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255, 255, 255, .3); }
+.fn-end { --tone: var(--ground); } .sheet .fn-next { background: linear-gradient(100deg, var(--ground), var(--deep)); } .sheet .fn-pic { height: 92px; background: none; } .sheet .fn-pic img { width: 92px; height: 92px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255, 255, 255, .3); }
 
 /* flashcards: the topic's picture on its own ground beside the question */
 .fcs-front .qa { width: min(46%, 170px); height: auto; margin: 0 auto; order: -1; border-radius: 50%; } .fcs-face { overflow: hidden; border: 0 !important; } .fcs-tag { background: var(--soft-f) !important; color: var(--hue) !important; font-size: 15px !important; }
