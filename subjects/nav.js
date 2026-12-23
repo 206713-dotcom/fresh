@@ -63,7 +63,7 @@
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Escape' && sheet && !sheet.hidden) { hideSheet(true); return; }
     const t = e.composedPath()[0] || e.target; if (t.closest && t.closest('input, textarea, select, [contenteditable], [role=slider], [role=tab], [role=radiogroup], dialog[open], video, canvas')) return;
     if (e.key === '/') { const s = [...document.querySelectorAll('.bar input[type=search], #bar input, .search input, input[type=search]')].find(x => x.getClientRects().length); if (s) { e.preventDefault(); s.focus(); } return; }
-    if (!cur || e.shiftKey) return; const to = e.key === 'ArrowLeft' ? cur.prev : e.key === 'ArrowRight' ? cur.next : null; if (to) location.href = to.href;
+    if (!cur || e.shiftKey) return; const to = e.key === 'ArrowLeft' ? cur.prev : e.key === 'ArrowRight' ? cur.next : null; if (to) { click = Date.now(); location.href = to.href; }
   });
 
   window.FreshNav = {
