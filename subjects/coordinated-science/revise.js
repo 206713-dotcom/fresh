@@ -1,7 +1,7 @@
 // Revision: build a flashcard deck from chosen topics or your weak spots and test yourself.
 // Every key term, multiple-choice question and written question on the site becomes a card.
 // Cards you know come back later (spaced repetition); cards you miss come back soon.
-import {art, pageHead} from './art.js?v=1';
+import {art, pageHead} from './art.js?v=2';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const inline = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 const KEY = 'fresh:coordsci:rev', DAY = 864e5, GAPS = [0, 1, 3, 7, 16, 35];

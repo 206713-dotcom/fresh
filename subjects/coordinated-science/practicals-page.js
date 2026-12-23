@@ -2,7 +2,8 @@
 // Static HTML only; exam answers use <details>, so no extra event handlers.
 import {PAPERS, SKILLS, PRACTICALS} from './practicals.js';
 
-import {art, pageHead} from './art.js?v=1';
+import {art, pageHead} from './art.js?v=2';
+import {med} from './lesson-art.js?v=1';
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const inline = v => esc(v).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -21,7 +22,7 @@ function all(href) {
   return `<div class="page">${pageHead({crumbs: [['Practicals']], h: 'Practicals and papers', p: `${PRACTICALS.length} practicals with the method, the variables, safety and exam questions, and what each paper is like.`, pic: art('practicals')})}
   ${Object.entries(NAME).map(([k, name]) => {
     const ps = PRACTICALS.filter(p => p.strand === k);
-    return ps.length ? `<section class="prac-strand s-${k}"><h2 class="group">${name} practicals</h2><div class="prac-grid">${ps.map(p => `<a class="prac-card panel" href="${href('practicals', p.id)}"><small>${esc(p.sub)}</small><strong>${esc(p.title)}</strong><span>${inline(p.aim)}</span></a>`).join('')}</div></section>` : '';
+    return ps.length ? `<section class="prac-strand s-${k}"><h2 class="group">${name} practicals</h2><div class="prac-grid">${ps.map(p => `<a class="prac-card panel" href="${href('practicals', p.id)}">${med(p.sub)}<small>${esc(p.sub)}</small><strong>${esc(p.title)}</strong><span>${inline(p.aim)}</span></a>`).join('')}</div></section>` : '';
   }).join('')}
   ${PAPERS.length ? `<section class="papers"><h2 class="group">Your papers</h2><p class="fine">Core candidates take Papers 1 and 3; Extended candidates take Papers 2 and 4. Everyone also takes one practical paper: 5 or 6.</p>
     <div class="paper-grid">${PAPERS.map(x => `<article class="paper panel ${/ext/i.test(x.tier) ? 'is-ext' : /core/i.test(x.tier) ? 'is-core' : ''}"><p class="kicker">${esc(x.code)}${x.tier ? ` · ${esc(x.tier)}` : ''}</p><h3>${esc(x.name)}</h3>

@@ -1,6 +1,6 @@
 // Key terms: every keyTerms entry on the site, grouped by topic, by lecture (subtopic) or A–Z,
 // with search, a self-test mode and links back to the notes they come from.
-import {art, pageHead} from './art.js?v=1';
+import {art, pageHead} from './art.js?v=2';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const inline = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 const href = (...p) => '#/' + p.map(encodeURIComponent).join('/');
