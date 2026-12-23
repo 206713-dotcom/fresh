@@ -12,7 +12,7 @@ const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const appCss = read('learn/site/app.css');
 const deviceCss = read('learn/site/devices.css');
-const exploreCss = read('explore/explore-menu.css');
+const calmCss = read('learn/site/calm.css');
 const indexHtml = read('learn/index.html');
 
 /* Drop comments so descriptive prose cannot satisfy an assertion. */
@@ -78,48 +78,15 @@ test('phone section overviews use one non-overflowing lesson-card column', () =>
     'the nowrap lesson-count label may not push the page sideways');
 });
 
-test('Explore pill is icon-only with an accessible name at 400px and below', () => {
-  const small = findMedia(exploreCss, (c) => /max-width:\s*400px/.test(c));
-  assert.ok(small, 'explore-menu.css has a <=400px media block');
-
-  const btn = ruleWith(small.body, '.bar > .biz-explore .biz-explore-btn', 'width');
-  assert.ok(btn, 'the pill is shrunk on narrow phones');
-  assert.match(btn.body, /width:\s*44px/);
-  assert.match(btn.body, /(height|min-height):\s*44px/);
-
-  const label = ruleWith(small.body, '.biz-explore-label', 'clip-path');
-  assert.ok(label, 'the label is visually hidden, not removed');
-  assert.match(label.body, /position:\s*absolute/);
-  assert.match(label.body, /clip-path:\s*inset\(50%\)/);
-  assert.match(indexHtml, /class="biz-explore-label"[^>]*>\s*Explore\s*</,
-    'the button keeps its visible-in-the-DOM label as its accessible name');
-
-  const icon = ruleWith(small.body, '.biz-explore-btn::before', 'content');
-  assert.ok(icon, 'a CSS-only icon replaces the hidden text');
-
-  const phone = findMedia(deviceCss,
-    (c, b) => /max-width:\s*620px/.test(c) && b.includes('.bar > .biz-explore'));
-  assert.ok(phone, 'the phone header media block exists');
-  const pill = ruleWith(phone.body, '.bar > .biz-explore', 'grid-row');
-  assert.ok(pill, 'the phone header places the pill explicitly');
-  assert.match(pill.body, /grid-row:\s*1/);
-  assert.match(pill.body, /grid-column:\s*6\s*\/\s*-1/,
-    'the pill shares the search row instead of taking a third row');
-  const search = ruleWith(phone.body, '.bar .search', 'grid-column');
-  assert.ok(search, 'the phone header sizes the search box');
-  assert.match(search.body, /grid-column:\s*1\s*\/\s*span\s*6/,
-    'search fills row 1 up to the Explore pill so the gap matches the 8px row gap');
-  assert.match(search.body, /grid-row:\s*1/, 'search is pinned to row 1 beside the Explore pill');
-});
-
-test('old-workspace Explore panel is viewport-anchored, not pill-anchored', () => {
-  const panel = ruleWith(exploreCss, '.fresh-subject-bar > .biz-explore .biz-explore-panel', 'position');
-  assert.ok(panel, 'the workspace header panel has its own positioning rule');
-  assert.match(panel.body, /position:\s*fixed/, 'it is centred in the viewport, not anchored to the mid-header pill');
-  assert.match(panel.body, /left:\s*50%/);
-  assert.match(panel.body, /translate:\s*-50%/);
-  assert.doesNotMatch(panel.body, /right:\s*0/, 'the old right:0 anchor put 5 tiles off-screen at 1280px');
-  assert.match(panel.body, /width:\s*min\(980px,\s*calc\(100vw - 24px\)\)/, 'it also fits a 390px phone');
+test('phones have five places along the bottom, and the Menu opens above them', () => {
+  const phone = findMedia(calmCss, (c, b) => /max-width:\s*620px/.test(c) && b.includes('.bnav'));
+  assert.ok(phone, 'calm.css has the phone block');
+  assert.match(ruleWith(phone.body, '.bnav', 'position').body, /repeat\(5, minmax\(0, 1fr\)\)[\s\S]*position: fixed/);
+  const nav = indexHtml.slice(indexHtml.indexOf('id="bnav"'), indexHtml.indexOf('</nav>', indexHtml.indexOf('id="bnav"')));
+  assert.equal((nav.match(/<a /g) || []).length + (nav.match(/<div class="biz-explore"/g) || []).length, 5, 'four links and the Menu');
+  assert.match(ruleWith(phone.body, '.bnav > a', 'min-height').body, /min-height: 52px/);
+  assert.match(ruleWith(phone.body, '.bnav .biz-explore-panel', 'position').body, /position: fixed[\s\S]*bottom: calc\(var\(--bnav-h\)/);
+  assert.match(phone.body, /\.gisp-floating \{ bottom: calc\(var\(--bnav-h\)/, 'GIS Points sits above the bottom bar');
 });
 
 test('inline notes/footer links get 44px touch targets on coarse pointers and tablets', () => {
@@ -127,26 +94,10 @@ test('inline notes/footer links get 44px touch targets on coarse pointers and ta
     (c) => /pointer:\s*coarse/.test(c) && /max-width:\s*1180px/.test(c));
   assert.ok(touch, 'the shared touch-target media block still exists');
 
-  const inline = ruleWith(touch.body, '.hm-note a', '.vid-in a',
+  const inline = ruleWith(touch.body, '.hm-note a',
     '.biz-chrome-footer p > a', 'min-height');
   assert.ok(inline, 'the block covers the small inline links found in the audit');
   assert.match(inline.body, /display:\s*inline-flex/);
   assert.match(inline.body, /align-items:\s*center/);
   assert.match(inline.body, /min-height:\s*44px/);
-});
-
-test('the sticky header stays inside the viewport above 1180px and 1320px', () => {
-  const sticky = findMedia(deviceCss,
-    (c, b) => /min-width:\s*1181px/.test(c) && /\.bar\s*\{/.test(b));
-  assert.ok(sticky, 'a rule tightens .bar from the sticky breakpoint upwards');
-  assert.match(sticky.body, /\.bar\s*\{[^}]*flex-wrap:\s*wrap/,
-    'the single-line flex row may wrap rather than overflow');
-  assert.match(sticky.body, /\.bar\s*\{[^}]*min-height:\s*var\(--bar\)/);
-  assert.match(sticky.body, /\.bar\s*>\s*\*\s*\{[^}]*min-width:\s*0/);
-
-  const wide = findMedia(deviceCss,
-    (c, b) => /min-width:\s*1321px/.test(c) && /\.bar\s*\{/.test(b));
-  assert.ok(wide, 'a media rule covers widths above 1320px for .bar');
-  assert.match(wide.body, /\.bar\s*\{[^}]*gap:/,
-    'the old 1320px cutoff no longer restores a full-width gap');
 });

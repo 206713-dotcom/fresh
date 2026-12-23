@@ -96,7 +96,7 @@
         g.save(); g.globalAlpha = a; g.fillStyle = cols[i]; rr(x0 + 16, y0 + 14, 26 * s, 4, 2); g.fill(); g.restore();
         const is = Math.min(cw, ch) * 0.2, iy = cy - ch * 0.08;
         if (i === 0) farm(x, iy, is, a); else if (i === 1) factory(x, iy, is, a, t); else shop(x, iy, is, a);
-        text(names[i], x, cy + ch * 0.25, cols[i], Math.round(17 * s), 'center', a, 700); text(eg[i], x, cy + ch * 0.25 + 20 * s, K.cream, Math.round(12 * s), 'center', a * 0.75, 500);
+        text(names[i], x, cy + ch * 0.25, cols[i], Math.round(17 * s), 'center', a, 700); if (box.w > 460) text(eg[i], x, cy + ch * 0.25 + 20 * s, K.cream, Math.round(12 * s), 'center', a * 0.75, 500);
         // the value so far, as a growing pile of coins
         const n = Math.max(1, Math.round(vals[i] * cl(a * 1.1))), r = 15 * s, base = Y(0.08);
         stack(x, base, n, r, a); pill('Worth £' + vals[i], x, Y(-0.04), K.gold, a, Math.round(13 * s), i === 2);

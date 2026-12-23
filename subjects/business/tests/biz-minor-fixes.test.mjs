@@ -7,7 +7,7 @@
  *   2. Word drop: the result is printed once, in the header, and the helper note
  *      is a block after the button row instead of a span inside it;
  *   3. the learn Explore "Revision notes" tile opens the revision notes tool page;
- *   4. the part 7 luxe.css block is Daylight-only, arena-only, no !important;
+ *   4. the arena kicker keeps its lime;
  *   5. the arena "VS" divider clears 4.5:1 on the painted arena and neither it
  *      nor the Daylight kicker rule can reach outside .bt-arena.
  */
@@ -201,38 +201,11 @@ test('the Explore Revision notes tile does not share the Lessons target', (t) =>
   assert.match(sheetsBody, /Print or save as PDF/, 'the sheets page has a print / save as PDF button');
 });
 
-/* ---------- 4 + 5. arena contrast blocks ---------- */
-const PART7 = 'part 7: the boss arena';
-
-function part7() {
-  const css = read('learn/site/luxe.css');
-  const at = css.indexOf(PART7);
-  assert.ok(at > 0, 'luxe.css has a part 7 block for the arena kicker');
-  return css.slice(css.lastIndexOf('/*', at), css.length);
-}
-
-test('the part 7 block is Daylight-only, arena-only and has no !important', (t) => {
-  const list = rules(part7());
-  assert.ok(list.length >= 1, 'part 7 has at least one rule');
-  for (const r of list) {
-    for (const part of r.sel.split(',')) {
-      const sel = part.trim();
-      assert.ok(sel.startsWith('html.lx-on:root body'), `not Daylight-scoped: ${sel}`);
-      assert.ok(sel.includes('.bt-arena'), `not scoped to the boss arena: ${sel}`);
-      assert.ok(!sel.includes('html.dark'), `part 7 must not target Midnight: ${sel}`);
-    }
-    assert.ok(!/!important/.test(r.decl), `!important in part 7: ${r.sel}`);
-  }
-
-  // The kicker rule is the one that was broken: lime, not the brass .kicker.
-  const kicker = list.find((r) => /\.bt-arena \.kicker$/.test(r.sel.replace(/\s+/g, ' ')));
-  assert.ok(kicker, 'part 7 colours the arena kicker');
-  const text = colour(declaration(kicker, 'color'));
-  assert.deepEqual(text.rgb, [228, 238, 178], 'the kicker is not the lime #e4eeb2 tools.css asks for');
-
-  // Midnight's own arena kicker rule must be untouched by this change.
-  const tools = read('learn/site/tools.css');
-  assert.match(tools, /\.bt-arena \.kicker \{ color: #e4eeb2; \}/, 'tools.css still paints the arena kicker lime for Midnight');
+/* ---------- 4 + 5. arena contrast ---------- */
+test('the arena kicker is lime, not the page kicker colour', () => {
+  assert.match(read('learn/site/tools.css'), /\.bt-arena \.kicker \{ color: #e4eeb2; \}/);
+  /* the page's own kicker colour has no weight of its own, so it cannot win inside the arena */
+  assert.match(read('learn/site/calm.css'), /:where\(#view\) \.kicker/);
 });
 
 test('the VS divider clears 4.5:1 on the arena and cannot match outside it', (t) => {

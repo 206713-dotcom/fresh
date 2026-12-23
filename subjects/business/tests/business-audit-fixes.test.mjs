@@ -210,17 +210,14 @@ test('B3: Paper 2 and the MCQ claim are the real totals', () => {
   assert.equal(mcq, 12000, 'the "12,000 multiple-choice questions" claim is exact');
 });
 
-test('B3: the practice and home headlines are filled from the data files', () => {
+test('B3: exam practice has no hard-coded case counts, and says how many the bank holds from its index', () => {
   const app = read('learn/site/app.js');
-  assert.match(app, /paper1-index\.json/, 'home/practice read the Paper 1 index');
-  assert.match(app, /paper2-index\.json/, 'home/practice read the Paper 2 index');
-  assert.match(app, /#prN1/, 'the practice tab count is filled from the index');
-  assert.match(app, /#heroP1/, 'the hero count is filled from the index');
+  assert.match(app, /offered1\(ALL\.index\)/, 'the note under the case counts the Paper 1 bank from its index');
   assert.doesNotMatch(app, /Paper 1 · 6,000 cases/, 'no hard-coded practice headline');
 });
 
 /* ------------------------------------------------------------ B4: stat strip */
-test('B4: the stat strip total is live models + videos from the counts file', () => {
+test('B4: the counts file matches the models and videos, and the course page shows no totals', () => {
   const app = read('learn/site/app.js');
   const counts = JSON.parse(read('data/video-counts.json'));
   const models = read('learn/site/models.js');
@@ -228,9 +225,5 @@ test('B4: the stat strip total is live models + videos from the counts file', ()
   const modelCount = (names.match(/[a-zA-Z]+:\s*'/g) || []).length;
   assert.equal(modelCount, 9, 'nine live models: the retired six-month forecast is no longer listed');
   assert.equal(counts.total, 86, 'eighty-six videos');
-  assert.equal(modelCount + counts.total, 95);
-  /* the placeholder "…" is gone and the strip is filled from the counts file */
-  assert.doesNotMatch(app, /\['…', 'live models and videos'\]/, 'no unfilled placeholder');
-  assert.match(app, /loadVideoCounts\(\)\.then/, 'the strip reads the counts file');
-  assert.match(app, /#hmVideoCount/, 'the strip has a target to fill');
+  assert.doesNotMatch(app, /live models and videos/, 'the stat strip went with the old home page (Chemistry\'s format)');
 });
