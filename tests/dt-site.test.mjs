@@ -145,10 +145,10 @@ test('Blueprint fits phones, iPads and computers and is easy to find your way ar
   const labsSrc = read('scripts/dt-labs/src/labs.css');
   assert.match(labsSrc, /@media \(pointer: coarse\)[\s\S]*font-size: 16px; min-height: 44px;/);
   assert.equal(read('subjects/design-and-technology/site/labs.css').replace(/\r/g, ''), labsSrc.replace(/\r/g, ''), 'site/labs.css is the built copy of scripts/dt-labs/src/labs.css');
-  // navigation: Home in the rail, a lesson pager at the top, unit links into the map, a marked place in the section strips,
+  // navigation: Home in the rail, the way on at the end of each lesson (../nav.js), unit links into the map, a marked place in the section strips,
   // quick links on the start screen and the next tool at the foot of every workshop page
   assert.match(html, /<a href="#start" data-nav="start"[^>]*>/);
-  assert.match(app, /class="pager" aria-label="Lessons"/);
+  assert.match(app, /<div data-fn-end><\/div>/); assert.match(app, /FreshNav\.lesson\(/);
   assert.match(app, /\['#learn\/' \+ u\.key, /, 'the unit crumb opens the map at that unit');
   assert.match(app, /vLearn\(b\)/);
   assert.match(app, /spy\(\$\('\.spec-index', view\), 'to'\)/);

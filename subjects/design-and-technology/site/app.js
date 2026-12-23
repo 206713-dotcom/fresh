@@ -176,23 +176,20 @@ function vLesson(l, part) {
           ${mcq.length ? `${whole ? '' : '<p class="check-had" id="checkHad" hidden></p>'}<div class="check-mcq">${mcq.map((q, k) => mcqHtml({ ...q, lesson: l.id }, k + 1)).join('')}</div><p class="check-score" id="checkScore" aria-live="polite"></p>` : ''}
           ${wr.length ? `<div class="check-wr"><h3>Written questions</h3>${wr.map((q, k) => writtenHtml(q, { n: k + 1 })).join('')}</div>` : ''}
         </section>` : '';
-  const doneHtml = `<div class="spec-done"><p>${done ? 'You have finished this lesson.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn${done ? ' ghost' : ''}" data-act="done" aria-pressed="${done}">${done ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
-        <nav class="spec-pn" aria-label="Previous and next lesson">${prev ? `<a href="#${esc(prev.id)}"><small>Previous · ${sheetNo(prev)}</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a class="nx" href="#${esc(next.id)}"><small>Next · ${sheetNo(next)}</small><b>${esc(next.title)}</b></a>` : `<a class="nx" href="#practise/mcq/${l.unit}"><small>End of the lessons</small><b>Practise this unit</b></a>`}</nav>`;
+  const doneHtml = `<div class="spec-done"><p>${done ? 'You have finished this lesson.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn${done ? ' ghost' : ''}" data-act="done" aria-pressed="${done}">${done ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>`;
   // the parts of the sheet, in order; the last one is Check yourself
   const recap = films.length ? 'Watch it, tips and mistakes' : 'Tips and mistakes';
   const parts = [...secs.map((s, k) => ({ t: s.h, html: secHtml[k] })), ...(films.length || (l.tips || []).length || (l.mistakes || []).length ? [{ t: recap, html: filmHtml + notesHtml }] : []), { t: 'Check yourself', html: checkHtml + doneHtml }], N = parts.length, to = n => `#${esc(l.id)}/${n}`;
-  const partHtml = (p, k) => `<div class="step" data-step="${k + 1}" role="group" aria-label="Part ${k + 1} of ${N}: ${esc(p.t)}"${k ? ' hidden' : ''}>${p.html}${k ? '' : briefHtml}
-        <nav class="step-pn" aria-label="Parts of this lesson">${k ? `<a class="btn ghost" href="${to(k)}">${ARROW}Back</a>` : ''}${k < N - 1 ? `<a class="btn nx" href="${to(k + 2)}"><span><small>Next</small> ${esc(parts[k + 1].t)}</span>${ARROW}</a>` : ''}</nav>${k ? '' : '<p class="step-save">Your place is saved. Stop after any part and pick it up later.</p>'}</div>`;
+  const partHtml = (p, k) => `<div class="step" data-step="${k + 1}" role="group" aria-label="Part ${k + 1} of ${N}: ${esc(p.t)}"${k ? ' hidden' : ''}>${p.html}${k ? '' : briefHtml}${k ? '' : '<p class="step-save">Your place is saved. Stop after any part and pick it up later.</p>'}</div>`;
   const listHtml = () => `<ol class="part-list">${parts.map((p, k) => `<li><a href="${to(k + 1)}" data-part="${k + 1}"><span class="pl-n" aria-hidden="true">${k + 1}</span><span>${esc(p.t)}</span></a></li>`).join('')}</ol><button type="button" class="chip" data-whole="1">Show the whole lesson on one page</button>`;
   const stripHtml = `<nav class="spec-index" aria-label="In this lesson"><button type="button" data-whole="0">One part at a time</button><a href="#${esc(l.id)}" data-to="brief">Syllabus</a>${secs.map((s, k) => `<a href="#${esc(l.id)}" data-to="s${k + 1}">${String(k + 1).padStart(2, '0')} ${esc(s.h)}</a>`).join('')}${films.length ? `<a href="#${esc(l.id)}" data-to="film">Film</a>` : ''}${mcq.length || wr.length ? `<a href="#${esc(l.id)}" data-to="check">Check yourself</a>` : ''}</nav>`;
   const barHtml = `<nav class="step-bar" aria-label="Parts of this lesson"><a class="sb-a sb-back" aria-label="Previous part">${ARROW}</a><button type="button" class="sb-t" aria-expanded="false" aria-controls="sbList"><small></small><b></b></button><div class="sb-list" id="sbList" hidden>${listHtml()}</div><a class="sb-a sb-on" aria-label="Next part">${ARROW}</a><i class="sb-meter" aria-hidden="true"><i></i></i></nav>`;
   view.innerHTML = `<article class="page lesson${whole ? '' : ' in-parts'}" style="--hue:${u.hue}">
-    <div class="page-tools">${crumbs([['#learn', 'Lessons'], ['#learn/' + u.key, `${u.n} · ${u.title}`], ['', l.title]])}
-      <nav class="pager" aria-label="Lessons">${prev ? `<a class="prev" href="#${esc(prev.id)}" title="Previous: ${esc(prev.title)}">${ARROW}<span>Previous</span></a>` : '<a class="prev" aria-disabled="true">' + ARROW + '<span>Previous</span></a>'}<span class="pager-n">${sheetNo(l)} · ${i + 1} of ${ls.length}</span>${next ? `<a class="nx" href="#${esc(next.id)}" title="Next: ${esc(next.title)}"><span>Next</span>${ARROW}</a>` : `<a class="nx" href="#practise/mcq/${l.unit}" title="Practise this unit"><span>Practise</span>${ARROW}</a>`}</nav></div>
+    <div class="page-tools">${crumbs([['#learn', 'Lessons'], ['#learn/' + u.key, `${u.n} · ${u.title}`], ['', l.title]])}</div>
     <header class="spec-head">
       <div class="spec-title"><p class="kicker">${esc(PAPERS().find(p => p.key === paperOf(l)).title)}</p><h1>${esc(l.title)}</h1><p class="lede">${esc(l.summary || '')}</p></div>
       <dl class="spec-cells">
-        <div><dt>Lesson</dt><dd>${sheetNo(l)}</dd></div>
+        <div><dt>Lesson</dt><dd>${sheetNo(l)}</dd></div><div><dd>${i + 1} of ${ls.length}</dd></div>
         ${(l.editions || []).length === 1 ? `<div><dt>Exam year</dt><dd>${esc(EDITIONS[l.editions[0]].only)}</dd></div>` : ''}
         <div><dt>Time</dt><dd>About ${mins} min</dd></div>
         <div><dt class="sr">Status</dt><dd class="spec-status">${done ? 'Done ✓' : 'To do'}</dd></div>
@@ -202,6 +199,7 @@ function vLesson(l, part) {
     <div class="spec-body">
       <div class="spec-main">
         ${whole ? briefHtml + secHtml.join('') + filmHtml + notesHtml + checkHtml + doneHtml : parts.map(partHtml).join('')}
+        <div data-fn-end></div>
       </div>
       <aside class="spec-margin" aria-label="Key words, tips and the workshop">
         ${whole ? '' : `<nav class="m-card list-card" aria-label="Parts of this lesson"><h2>In this lesson</h2>${listHtml()}</nav>`}
@@ -214,14 +212,26 @@ function vLesson(l, part) {
   // drawings and films need their real width, so each part's are drawn when it is first shown
   const drawn = new Set(), art = host => { if (!host || drawn.has(host)) return; drawn.add(host); mountStills(host, diags); $$('[data-film]', host).forEach(el => mountFilm(el, films[+el.dataset.film])); };
   countWords(view); sheetProg(l);
-  if (whole) { art($('.spec-main', view)); spy($('.spec-index', view), 'to'); if (part) { const t = $('#s' + part, view); if (t) requestAnimationFrame(() => t.scrollIntoView({ block: 'start' })); } }
-  else partsView(l, parts, part, art);
+  // the way on (../nav.js): part by part, then the next lesson, across the units; n is the part on screen, or 0 for the whole sheet
+  const les = x => ({ href: '#' + x.id, code: sheetNo(x), title: x.title, done: !!readMap()[x.id], on: x === l, pic: window.DTDress ? DTDress.art(DTDress.key('#' + x.id)).outerHTML : '' });
+  const wayOn = n => {
+    if (!window.FreshNav) return;
+    const seen = (places()[l.id] || {}).seen || [], step = k => ({ href: to(k), code: String(k), title: parts[k - 1].t, done: seen.includes(k) && k !== n, on: k === n }), before = prev ? les(prev) : null, after = next ? les(next) : { href: '#practise/mcq/' + l.unit, title: 'Practise this unit', pic: '' };
+    FreshNav.lesson({ head: '.step-bar', up: { href: '#learn/' + l.unit, title: u.title }, code: sheetNo(l), title: n ? parts[n - 1].t : l.title,
+      list: n ? parts.map((p, k) => step(k + 1)) : ls.filter(x => x.unit === l.unit).map(les), prev: n > 1 ? step(n - 1) : before, next: n && n < N ? step(n + 1) : after });
+    const end = $('[data-fn-end]', view), small = $('.fn-next small', end);
+    if (small && n && n < N) small.textContent = 'Next part';
+    if (small && !next && (!n || n === N)) small.textContent = 'End of the lessons';
+    if (window.DTDress) DTDress.dress(view);
+  };
+  if (whole) { wayOn(0); art($('.spec-main', view)); spy($('.spec-index', view), 'to'); if (part) { const t = $('#s' + part, view); if (t) requestAnimationFrame(() => t.scrollIntoView({ block: 'start' })); } }
+  else partsView(l, parts, part, art, wayOn);
   view.addEventListener('dt-answer', onAns);
   cleanups.push(() => view.removeEventListener('dt-answer', onAns));
   function onAns() { sheetProg(l); }
 }
 // one part of the sheet at a time: which one is on screen, the bar, the list of parts and the saved place
-function partsView(l, parts, part, art) {
+function partsView(l, parts, part, art, wayOn) {
   const el = $('.lesson', view), N = parts.length, steps = $$('.step', el), bar = $('.step-bar', el), btn = $('.sb-t', bar), list = $('.sb-list', bar), main = $('.spec-main', el);
   const clamp = n => Math.max(1, Math.min(N, n | 0)), was = places()[l.id], resumed = !part && was && was.at > 1 && !readMap()[l.id];
   const open = on => { list.hidden = !on; btn.setAttribute('aria-expanded', on); };
@@ -235,11 +245,11 @@ function partsView(l, parts, part, art) {
     $('small', btn).textContent = `Part ${n} of ${N}`; $('b', btn).textContent = parts[n - 1].t; $('.sb-meter i', bar).style.width = n / N * 100 + '%';
     for (const [sel, to] of [['.sb-back', n - 1], ['.sb-on', n + 1]]) { const a = $(sel, bar); if (to < 1 || to > N) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); } else { a.href = `#${l.id}/${to}`; a.removeAttribute('aria-disabled'); } }
     $$('[data-part]', el).forEach(a => { const k = +a.dataset.part; a.classList.toggle('is-seen', seen.includes(k) && k !== n); if (k === n) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
-    open(false); if (n === N) checkPart();
+    open(false); if (n === N) checkPart(); wayOn(n);
     const note = $('.resume', main); if (note && !first) note.remove();
     if (first && n === 1) return;
     // the part starts just under the bar, and the keyboard and screen readers go to its heading
-    if (main.getBoundingClientRect().top + scrollY < innerHeight * 0.26) window.scrollTo(0, 0); else main.scrollIntoView({ block: 'start' });
+    if (n > 1 || main.getBoundingClientRect().top + scrollY < innerHeight * 0.26) window.scrollTo(0, 0); else main.scrollIntoView({ block: 'start' });
     if (!first) { const h = $('.part h2, .check h2', steps[n - 1]) || $('h2', steps[n - 1]); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
   }
   // Check yourself leaves out the questions answered right on the way through; a wrong one is asked again
@@ -475,7 +485,7 @@ function route(keepScroll) {
   const les = lessonAt(h);
   // another part of the sheet on screen: show it, keeping what has been answered so far
   if (les && les.n && !keepScroll && SHEET && SHEET.id === les.l.id) { closeTerm(true); palClose(); closeZoom(); if (h !== lastHash) SHEET.show(les.n); lastHash = h; return; }
-  clean(); closeTerm(true); palClose(); closeZoom();
+  clean(); closeTerm(true); palClose(); closeZoom(); if (window.FreshNav) FreshNav.page();
   const [a, b, ...rest] = h.split('/'), c = rest.join('/');
   // a new page starts at the top (before it is drawn, so a page that opens part-way down, such as a question set
   // started from the map, keeps its own place)
