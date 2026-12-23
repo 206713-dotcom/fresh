@@ -18,7 +18,7 @@ html:has(body.fc) { background: #0b1d1a; scroll-padding-top: 84px; scroll-behavi
 .fc *, .fc *::before, .fc *::after { box-sizing: border-box; }
 .fc [hidden] { display: none !important; }
 .fc :is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; } .fc :is(ul, ol) { list-style: none; }
-.fc a { color: inherit; } .fc button { font: inherit; color: inherit; cursor: pointer; } .fc img { display: block; max-width: 100%; }
+.fc a { color: inherit; } :where(.fc) button { font: inherit; color: inherit; cursor: pointer; } .fc img { display: block; max-width: 100%; }
 .fc :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; } .fc .fc-paper :focus-visible, .fc dialog :focus-visible { outline-color: #97532b; }
 .fc-wrap { width: 100%; max-width: calc(1320px + 2 * var(--gut)); margin-inline: auto; padding-inline: max(var(--gut), env(safe-area-inset-left)) max(var(--gut), env(safe-area-inset-right)); }
 .fc-skip { position: absolute; z-index: 60; left: 12px; top: 12px; padding: .8rem 1rem; border-radius: 10px; background: var(--card); color: var(--ink) !important; font-weight: 700; transform: translateY(-200%); } .fc-skip:focus { transform: none; }
