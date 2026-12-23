@@ -9,12 +9,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://gc.zgo.at; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://gisfresh.goatcounter.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; media-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <!-- fresh-preload: the security policy above stops the browser fetching ahead, so the scripts are listed here and load together. Made by scripts/preload-links.mjs: run it again after changing a script tag or an import. -->
 <link rel="preload" as="script" href="../science-loading.js?v=1">
-<link rel="preload" as="script" href="site/life.js?v=bio-14">
+<link rel="preload" as="script" href="site/life.js?v=home2">
 <link rel="preload" as="script" href="site/models.js?v=bio-15">
 <link rel="preload" as="script" href="site/lab.js?v=bio-14">
 <link rel="preload" as="script" href="site/bfilms.js?v=bio-15">
 <link rel="preload" as="script" href="../fresh-cards.js?v=7">
-<link rel="modulepreload" href="site/app.js?v=bio-33">
+<link rel="modulepreload" href="site/app.js?v=home2">
 <link rel="modulepreload" href="src/content.js">
 <link rel="modulepreload" href="src/curriculum/classification-adapter.js">
 <link rel="modulepreload" href="src/curriculum/batch01-classification.js">
@@ -51,12 +51,12 @@
 <meta name="description" content="Fresh Biology: Cambridge IGCSE Biology 0610 lessons, diagrams, live models, practice questions marked against the mark scheme, flashcards, practicals and mock papers.">
 <title>Fresh Biology</title>
 <link rel="stylesheet" href="site/fonts.css?v=bio-14">
-<link rel="stylesheet" href="site/app.css?v=bio-18">
+<link rel="stylesheet" href="site/app.css?v=home2">
 <link rel="stylesheet" href="../fresh-cards-study.css?v=1">
-<link rel="stylesheet" href="site/base.css?v=bio-14">
-<link rel="stylesheet" href="site/bio.css?v=bio-18">
+<link rel="stylesheet" href="site/base.css?v=home2">
+<link rel="stylesheet" href="site/bio.css?v=home2">
 <link rel="stylesheet" href="site/tools.css?v=2">
-<link rel="stylesheet" href="site/polish.css?v=3">
+<link rel="stylesheet" href="site/polish.css?v=home2">
 <script>
 /* The entrance film plays when you open Biology from Fresh (#enter), or on the first visit of a session with no address. */
 (function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -65,9 +65,10 @@
 </script>
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-<link rel="stylesheet" href="site/theme.css?v=1">
+<link rel="stylesheet" href="site/theme.css?v=home2">
 <link rel="stylesheet" href="../format.css?v=1">
 <link rel="stylesheet" href="site/calm.css?v=3">
+<link rel="stylesheet" href="../start.css?v=1">
 <script src="../../figs/place.js?v=2" data-subject="biology" defer></script>
 </head>
 <body>
@@ -91,71 +92,36 @@
 </div>
 <noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use Biology.</p></noscript>
 <script src="../science-loading.js?v=1"></script>
-<canvas id="air" aria-hidden="true"></canvas>
 
-<section class="start" id="start" aria-label="Biology home">
+<section class="start fst" id="start" aria-label="Biology home">
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <a class="fresh-subject-title" href="#start">Fresh Biology</a>
 </nav>
- <div class="hero">
-  <canvas id="life" role="img" aria-label="A live scene showing one Biology idea at a time: a living cell, diffusion, photosynthesis, the double circulation, DNA and a food chain."></canvas>
-  <div class="start-top">
-    <span class="grow" style="flex:1"></span>
-    <a class="tool on-sky" href="#record">Tracker</a>
-    <a class="tool on-sky" href="#biology">Lessons</a>
-    <a class="tool on-sky" href="#flashcards">Flashcards</a>
-    <a class="tool on-sky" href="#exams">Exam centre</a>
-    <a class="lab-card" href="#lab" aria-label="Open the Biology practicals, virtual investigations">
-      <span class="lab-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none">
-        <circle cx="60" cy="60" r="56" fill="url(#bioGlow)"/>
-        <defs><radialGradient id="bioGlow"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#bff0e2" stop-opacity="0"/></radialGradient></defs>
-        <ellipse cx="60" cy="78" rx="38" ry="12" fill="#e9fbf5" stroke="#0c4744" stroke-width="2.4"/>
-        <ellipse cx="60" cy="74" rx="38" ry="12" fill="#ffffff" stroke="#0c4744" stroke-width="2.4"/>
-        <ellipse class="lab-cell c1" cx="48" cy="73" rx="9" ry="4.6" fill="#8ff0d0" stroke="#127a6b" stroke-width="1.6"/><circle cx="48" cy="73" r="1.8" fill="#6a4fc4"/>
-        <ellipse class="lab-cell c2" cx="70" cy="76" rx="7" ry="3.6" fill="#ffd2c4" stroke="#e0664f" stroke-width="1.6"/><circle cx="70" cy="76" r="1.4" fill="#6a4fc4"/>
-        <ellipse class="lab-cell c3" cx="64" cy="69" rx="5" ry="2.6" fill="#8ff0d0" stroke="#127a6b" stroke-width="1.4"/>
-        <path d="M48 20h14l-2 8h-10z" fill="#0c4744"/><path d="M53 28v22" stroke="#0c4744" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="56" r="5" fill="#ff9b7d" stroke="#0c4744" stroke-width="2"/></svg></span>
-      <span class="lab-txt">
-        <span class="lab-kick">Virtual practicals · Papers 5 and 6</span>
-        <b>Biology Lab</b>
-        <span class="lab-sub">Plan, measure, graph and evaluate.</span>
-        <span class="lab-go">Open the lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </span>
-    </a>
+ <div class="fst-in">
+  <div class="fst-top"><button type="button" class="fst-mb" data-menu aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div>
+  <div class="fst-main">
+   <div class="fst-copy">
+     <p class="fst-label">Biology · Cambridge IGCSE 0610</p>
+     <h1>Understand biology from the cell up.</h1>
+     <p class="fst-lede">Every topic in order. Every process explained. Every mark accounted for.</p>
+     <a class="fst-go" id="fstGo" href="#biology"><span>Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <nav class="fst-pick is-words" id="stagePick" aria-label="Choose your course"></nav>
+   </div>
+   <figure class="fst-pic">
+    <canvas id="life" role="img" aria-label="A live picture of one Biology idea at a time: a living cell, diffusion, photosynthesis, the double circulation, DNA and a food chain."></canvas>
+    <figcaption class="fst-cap"><button type="button" data-fst-step="-1" aria-label="Previous picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><b id="lvName" aria-live="polite"></b><button type="button" data-fst-step="1" aria-label="Next picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button><button type="button" class="fst-word" data-fst-open="startNote">What is this?</button></figcaption>
+   </figure>
   </div>
-  <div class="start-main">
-    <div class="start-copy">
-      <p class="eyebrow">Biology · Cambridge IGCSE 0610</p>
-      <h1>Understand biology from the cell up.</h1>
-      <p class="lede">All 21 syllabus topics in order. Every process explained. Every mark accounted for.</p>
-      <nav class="stage-pick" id="stagePick" aria-label="Choose your route"></nav>
-      <div class="start-cta">
-        <a class="btn" href="#biology">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn ghost" href="#a-level">A Level</a>
-        <a class="btn ghost" href="#level-test">Level Test</a>
-        <a class="btn ghost" href="#quick">Key notes</a>
-      </div>
-    </div>
-  </div>
-  <div class="start-foot">
-    <details class="live-note">
-      <summary>Live scene: what you are looking at</summary>
-      <div>
-        <p id="lvSay"></p>
-        <p>Honest caveats: the scene is a simplified picture of each idea, not to scale. Use it to picture the idea, then read the lesson for the detail.</p>
-      </div>
-    </details>
-    <div class="orb-ctl">
-      <p class="orb-name" id="lvName" aria-live="polite"></p>
-      <div class="orb-chips" id="lvChips" role="group" aria-label="Choose an idea to show"></div>
-      <p class="orb-key" id="lvKey"></p>
-    </div>
-  </div>
-  <a class="scroll-cue" href="#start" data-jump="homeMore">Try a question and a live model <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
  </div>
- <div class="home-more" id="homeMore"></div>
+ <div class="fst-in fst-more"><nav class="fst-cards" id="fstCards" aria-label="More in Biology"></nav></div>
 </section>
+<dialog class="fst-note" id="startNote" aria-labelledby="startNoteT"><button type="button" class="fst-x" aria-label="Close">&times;</button><h2 id="startNoteT">What you are looking at</h2>
+  <div class="fst-chips" id="lvChips" role="group" aria-label="Choose an idea to show"></div>
+  <p id="lvSay"></p>
+  <p class="fst-key" id="lvKey"></p>
+  <p>Honest caveats: the picture is a simplified view of each idea, not to scale. Use it to picture the idea, then read the lesson for the detail.</p>
+</dialog>
 
 <header class="bar" id="bar" hidden>
   <div class="tabs" id="tabs" role="group" aria-label="Course: Core or Extended"></div>
@@ -190,7 +156,7 @@
 
 <main id="view" tabindex="-1" hidden></main>
 
-<script src="site/life.js?v=bio-14"></script>
+<script src="site/life.js?v=home2"></script>
 <script src="site/models.js?v=bio-15"></script>
 <script src="site/lab.js?v=bio-14"></script>
 <script src="site/bfilms.js?v=bio-15"></script>
@@ -200,6 +166,7 @@
 <script defer src="../../fresh-ai-gate.js?v=9"></script>
 <script defer src="../own-ai/own-ai.js?v=4" data-subject="biology"></script>
 <script defer src="../local-marker.js?v=10"></script>
-<script type="module" src="site/app.js?v=bio-33"></script>
+<script defer src="../start.js?v=1"></script>
+<script type="module" src="site/app.js?v=home2"></script>
 </body>
 </html>
