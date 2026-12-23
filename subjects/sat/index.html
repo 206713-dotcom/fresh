@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="../chemistry/fonts.css?v=quilio-2711">
 <link rel="stylesheet" href="../format-kit.css?v=1">
 <link rel="stylesheet" href="../format.css?v=3">
-<link rel="stylesheet" href="sat.css?v=4">
+<link rel="stylesheet" href="sat.css?v=5">
+<link rel="stylesheet" href="../wow.css?v=1">
 <link rel="stylesheet" href="sat-dark.css?v=1" id="css-dark" disabled>
 <link rel="stylesheet" href="sat-film.css?v=1" id="css-film" disabled>
 <link rel="stylesheet" href="sat-mock.css?v=1" id="css-mock" disabled>
@@ -64,16 +65,24 @@ if (/^#mock/.test(location.hash)) needCss('mock');
   <section><h3>You</h3><ul><li><a href="#dashboard">Your progress</a></li><li><button type="button" id="theme-btn"></button></li><li><a href="../../">All Fresh subjects</a></li></ul></section>
 </div></dialog>
 
+<!-- The opening picture (../wow.css, sky.js): shown with the home page only. -->
+<section class="wow" id="hero" data-view="home" aria-labelledby="sat-title">
+  <div class="wow-scene" aria-hidden="true"><canvas id="sky"></canvas></div>
+  <div class="wow-copy">
+    <p class="wow-label">Digital SAT</p>
+    <h1 id="sat-title">The SAT, made fresh</h1>
+    <p class="wow-line">Two sections, thirty skills, endless practice.</p>
+    <a class="wow-go" id="wow-go" href="#rw"><span>Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <nav class="wow-pick" aria-label="Sections of the test"><a href="#rw" aria-label="Reading and Writing">Reading<span class="long"> and Writing</span></a><a href="#math">Math</a><a href="#mocks">Mock exams</a></nav>
+  </div>
+</section>
+
 <main id="main" tabindex="-1">
   <!-- One [data-view] is shown at a time; the address after the # picks it (see "Sections" in the script). -->
   <nav class="crumbs" id="trail" aria-label="Where you are" hidden></nav>
 
   <div class="page" data-view="home" id="home">
-    <div class="stage-head"><header class="page-head has-qa" id="hero"><span class="qa is-row" data-art="info alg craft" aria-hidden="true"></span>
-      <p class="kicker">Digital SAT</p>
-      <h1 id="sat-title">The SAT, made fresh</h1>
-      <p>Two sections, eight domains, thirty skills. Pick a section, then a skill.</p></header>
-      <div class="stage-meta" aria-live="polite"><span id="overall-text"></span><span class="meter" aria-hidden="true"><i id="overall-bar"></i></span></div></div>
+    <div class="home-meta stage-meta" aria-live="polite"><span id="overall-text"></span><span class="meter" aria-hidden="true"><i id="overall-bar"></i></span></div>
     <div id="start"></div>
     <div class="ps-cta" id="home-hub"></div>
     <div class="board" id="stages"></div>
@@ -329,6 +338,8 @@ if (/^#mock/.test(location.hash)) needCss('mock');
   <small>SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, Fresh. Practice questions and mock exams on this page are original and are not official SAT questions. YouTube links lead to videos by independent creators.</small>
 </footer>
 
+<script src="../wow.js?v=1" defer></script>
+<script src="sky.js?v=1" defer></script>
 <script src="art.js?v=2"></script>
 <script src="sat-bank.js?v=3"></script>
 <script>
@@ -2214,8 +2225,12 @@ if (/^#mock/.test(location.hash)) needCss('mock');
     return rows.slice(0, 3);
   }
   function renderHome() {
-    const box = document.getElementById('start'), r = startRows()[0], tried = ALLQ.some(q => attempts[q.id] || progress[q.id]);
-    box.innerHTML = r ? `<div class="panel resume"><div><small>${tried ? 'Carry on where you stopped' : 'New to the SAT?'}</small><b>${esc(r.b)}</b><small>${esc(r.t)}</small></div>${r.quiz ? '<button type="button" class="btn">Start</button>' : `<a class="btn" href="${r.href}">Open</a>`}</div>` : '';
+    // the picture's one button does the first thing on the list; the row under the picture offers the next one
+    const box = document.getElementById('start'), btn = document.getElementById('wow-go'), rows = startRows(), tried = ALLQ.some(q => attempts[q.id] || progress[q.id]), mocking = (mock && mock.active) || savedRun();
+    const first = tried || mocking ? rows.shift() : { href: '#s-' + SKILLS[0].id, b: 'Start learning' }, r = rows[0], [verb, ...what] = first.b.split(': ');
+    btn.querySelector('span').innerHTML = what.length ? `<b>${esc(verb)}</b> <i>${esc(what.join(': '))}</i>` : esc(first.b); btn.setAttribute('href', first.href || '#module');
+    btn.onclick = first.quiz ? e => { e.preventDefault(); e.stopPropagation(); startQuiz(first.quiz); } : null;
+    box.innerHTML = r ? `<div class="panel resume"><div><small>${tried ? 'Then' : 'New to the SAT?'}</small><b>${esc(r.b)}</b><small>${esc(r.t)}</small></div>${r.quiz ? '<button type="button" class="btn">Start</button>' : `<a class="btn" href="${r.href}">Open</a>`}</div>` : '';
     if (r && r.quiz) box.querySelector('button').addEventListener('click', () => startQuiz(r.quiz));
     document.getElementById('home-hub').innerHTML = practiceTiles().slice(0, 4).map(toolCard).join('');
     document.getElementById('stages').innerHTML = ['rw', 'math'].map(sec => { const qs = ALLQ.filter(q => q.section === sec), ds = DOMAINS.filter(d => d.section === sec); return `<section class="col panel" data-tone="${sec}"><div class="col-head">${row3(sec === 'rw' ? ['craft', 'expr', 'sec'] : ['alg', 'psda', 'geo'])}<h2><a href="#${sec}">${sectionName(sec)}</a></h2><p>${sec === 'rw' ? '54 questions in 64 minutes' : '44 questions in 70 minutes'}</p></div><div class="col-stat"><span>${secNote(sec)}</span><span>${SKILLS.filter(s => domainOf(s.domain).section === sec).length} skills</span></div>${meter(correctIn(qs) / qs.length)}<ol>${ds.map(d => `<li><a href="#d-${d.id}" data-tone="${d.id}"><b>${d.no}</b><span>${d.name}</span><i>${skillsOf(d).length} skills</i></a></li>`).join('')}</ol></section>`; }).join('');
