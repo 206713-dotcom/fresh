@@ -1,0 +1,25 @@
+/* Fresh Sociology: the opening picture (js/city.js draws it; the frame and the words are ../wow.css) */
+#start .wow { --wow-top: 54px; --wow-sky: #2a1547; --wow-ink: #fff1de; --wow-go: #ffd3a1; --wow-go-ink: #2a1238; --wow-sky-chip: #2a1238; }
+#start .wow h1 { max-width: 8.6em; font: 400 clamp(44px, 6.1vw, 132px)/1 Jost, system-ui, sans-serif; letter-spacing: -.025em; color: inherit; } #start .wow-copy { width: min(60%, 1400px); }
+#start .wow-pick a { background: rgba(42, 18, 56, .82); } #start .wow-pick a:hover { background: #fff; }
+.ct-l, .ct-s, .ct-clip, .ct-sky, .ct-tv { position: absolute; } .ct-l, .ct-sky, .ct-tv { inset: 0; } .ct-l, .ct-s { pointer-events: none; } .ct-s { display: block; overflow: visible; } .ct-clip { overflow: hidden; pointer-events: none; }
+.ct-sky { background: linear-gradient(180deg, #1b0f38 0, #34194f 26%, #6b2a5f 50%, #b8455f 68%, #f08a5c 82%, #ffc07c 94%); }
+/* a window: tap it. .off is the dark over it, .ring the light round it */
+.ct-w { position: absolute; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; } .ct-w > i { position: absolute; inset: 0; opacity: 0; transition: opacity .7s; } .ct-w > .off { inset: -1px; opacity: 1; background: linear-gradient(90deg, transparent calc(50% - 1.5px), var(--bar) 0 calc(50% + 1.5px), transparent 0), linear-gradient(112deg, transparent 38%, #4b3264 38.4% 58%, transparent 58.4%), #2b1a44; } .ct-w.on > .off { opacity: 0; }
+.ct-w > .ring { inset: -5px; border: 4px solid #fff3d6; border-radius: 5px; } .ct-w.on > .ring { opacity: .75; } .ct-w.is-first > .ring { opacity: 1; } @media (hover: hover) { .ct-w:hover > .ring { opacity: 1; transition-duration: .15s; } }
+.ct-more { opacity: 0; transition: opacity 2.4s; } .is-all .ct-more { opacity: 1; }
+.ct-web { transition: opacity 1.4s; } .ct-web.is-gone { opacity: 0; } .ct-web path { fill: none; stroke: #fff0cf; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1 1; animation: ct-draw 1s cubic-bezier(.4, 0, .3, 1) both; } .ct-web .halo { stroke: #ffc27a; stroke-width: 9; opacity: .3; } .ct-web .dot { fill: #fff6e2; stroke: #ffb867; stroke-width: 3; transform-box: fill-box; transform-origin: 50% 50%; animation: ct-dot .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes ct-draw { from { stroke-dashoffset: 1; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; } } @keyframes ct-dot { from { transform: scale(0); } }
+.ct-go { transform: translateX(var(--a)) scaleX(var(--f)); animation: ct-go 60s linear infinite; } @keyframes ct-go { from { transform: translateX(var(--a)) scaleX(var(--f)); } to { transform: translateX(var(--b)) scaleX(var(--f)); } }
+.leg { transform-origin: 0 -54px; animation: ct-leg .64s ease-in-out infinite alternate; } .leg.b { animation-name: ct-leg2; } @keyframes ct-leg { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } } @keyframes ct-leg2 { from { transform: rotate(20deg); } to { transform: rotate(-20deg); } }
+.ct-spin { animation: ct-spin 1.5s linear infinite; } @keyframes ct-spin { to { transform: rotate(360deg); } }
+.ct-train { transform: translateX(var(--a)); animation: ct-train 26s linear infinite; animation-delay: -5s; } @keyframes ct-train { from { transform: translateX(var(--a)); } 70%, 100% { transform: translateX(var(--b)); } }
+.ct-plane { transform: translateX(var(--a)); animation: ct-train 90s linear infinite; animation-delay: -20s; }
+.ct-blink { animation: ct-blink 17s steps(1) infinite; } @keyframes ct-blink { 0% { opacity: 1; } 55% { opacity: 0; } }
+.ct-bulb { animation: ct-bulb 3.4s ease-in-out infinite alternate; } @keyframes ct-bulb { from { opacity: .55; } to { opacity: 1; } }
+.ct-bob { animation: ct-bob 1.5s ease-in-out infinite alternate; } @keyframes ct-bob { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg) translateY(-2%); } }
+.ct-dance { animation: ct-dance .74s ease-in-out infinite alternate; } @keyframes ct-dance { from { transform: rotate(-6deg); } to { transform: rotate(6deg) translateY(-5%); } }
+.ct-tv { background: linear-gradient(90deg, rgba(150, 210, 255, .3), rgba(150, 210, 255, 0) 70%); animation: ct-tv 5s linear infinite; } @keyframes ct-tv { 0%, 40% { opacity: .3; } 12%, 60% { opacity: .9; } 24%, 80% { opacity: .5; } 70% { opacity: .15; } }
+@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) { #start .wow-copy { width: auto; } #start .wow h1 { font-size: clamp(42px, 12.4vw, 84px); } #start .wow-pick { gap: 7px; } #start .wow-pick a { padding: 6px 14px; } }
+@media (max-height: 560px) and (min-width: 621px) { #start .wow h1 { font-size: 44px; } }
+@media (prefers-reduced-motion: reduce) { .ct-go { transform: translateX(var(--at)) scaleX(var(--f)); } .ct-train { transform: translateX(var(--at)); } .ct-plane { display: none; } }

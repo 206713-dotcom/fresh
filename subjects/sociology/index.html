@@ -8,14 +8,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https://junyi-chai.github.io https://gisfresh.goatcounter.com; media-src 'self' blob: https://junyi-chai.github.io; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <!-- fresh-preload: the security policy above stops the browser fetching ahead, so the scripts are listed here and load together. Made by scripts/preload-links.mjs: run it again after changing a script tag or an import. -->
 <link rel="preload" as="script" href="../science-loading.js?v=1">
-<link rel="preload" as="script" href="js/rooms.js?v=2">
+<link rel="preload" as="script" href="js/rooms.js?v=3">
 <link rel="preload" as="script" href="js/parse.js?v=soc-14">
-<link rel="preload" as="script" href="js/society.js?v=home2">
+<link rel="preload" as="script" href="js/city.js?v=1">
 <link rel="preload" as="script" href="js/widgets.js?v=soc-17">
 <link rel="preload" as="script" href="js/widgets2.js?v=soc-15">
 <link rel="preload" as="script" href="js/films.js?v=soc-17j">
+<link rel="preload" as="script" href="../wow.js?v=1">
 <link rel="preload" as="script" href="../start.js?v=1">
-<link rel="preload" as="script" href="js/app.js?v=home2">
+<link rel="preload" as="script" href="js/app.js?v=wow-1">
 <!-- /fresh-preload -->
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,6 +30,8 @@
 <link rel="stylesheet" href="../format.css?v=3">
 <link rel="stylesheet" href="calm.css?v=home3">
 <link rel="stylesheet" href="../start.css?v=1">
+<link rel="stylesheet" href="../wow.css?v=1">
+<link rel="stylesheet" href="city.css?v=1">
 <script src="../../figs/place.js?v=2" data-subject="sociology" defer></script>
 </head>
 <body>
@@ -55,20 +58,15 @@
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <a class="fresh-subject-title" href="#start">Fresh Sociology</a>
 </nav>
- <div class="fst-in">
-  <div class="fst-top"><button type="button" class="fst-mb" data-fst-menu aria-controls="fstMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div>
-  <div class="fst-main">
-   <div class="fst-copy">
-     <p class="fst-label">Sociology · KS3 to A Level</p>
-     <h1>See the society behind every life.</h1>
-     <p class="fst-lede">Theories, key studies and exam practice, in the order of your syllabus.</p>
-     <a class="fst-go" id="fstGo" href="#sociology"><span>Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-     <nav class="fst-pick is-words" id="stagePick" aria-label="Choose your stage"></nav>
-   </div>
-   <figure class="fst-pic">
-    <canvas id="society" role="img" aria-label="A model of a society: a few hundred people, drawn as small figures. The same people rearrange to show one idea at a time."></canvas>
-    <figcaption class="fst-cap"><button type="button" data-fst-step="-1" aria-label="Previous idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><b id="socName" aria-live="polite"></b><button type="button" data-fst-step="1" aria-label="Next idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button><button type="button" class="fst-word" data-fst-open="startNote">What is this?</button></figcaption>
-   </figure>
+ <div class="wow">
+  <div class="wow-scene" id="socCity" aria-hidden="true"></div>
+  <button type="button" class="fst-mb wow-menu" data-fst-menu aria-controls="fstMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+  <div class="wow-copy">
+   <p class="wow-label">Sociology · KS3 to A Level</p>
+   <h1>See the society behind every life.</h1>
+   <p class="wow-line">Theories, key studies and exam practice, in the order of your syllabus.</p>
+   <a class="wow-go" id="fstGo" href="#sociology"><span>Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <nav class="wow-pick" id="stagePick" aria-label="Choose your stage"></nav>
   </div>
  </div>
  <div class="fst-in fst-more"><nav class="fst-cards" id="fstCards" aria-label="More in Sociology"></nav></div>
@@ -97,11 +95,6 @@
     <a href="#about-us">About this site</a>
   </section>
 </nav>
-<dialog class="fst-note" id="startNote" aria-labelledby="startNoteT"><button type="button" class="fst-x" aria-label="Close">&times;</button><h2 id="startNoteT">A model of a society</h2>
-  <div class="fst-chips" id="socChips" role="group" aria-label="Choose an idea to show"></div>
-  <p id="socSay" aria-live="polite"></p>
-  <p class="fst-key" id="socKey"></p>
-</dialog>
 
 <header class="bar fst-bar" id="bar" hidden>
   <nav class="tabs" id="tabs" aria-label="Stages"></nav>
@@ -121,13 +114,14 @@
 
 <main id="view" tabindex="-1" hidden></main>
 
-<script src="js/rooms.js?v=2"></script>
+<script src="js/rooms.js?v=3"></script>
 <script src="js/parse.js?v=soc-14"></script>
-<script src="js/society.js?v=home2"></script>
+<script src="js/city.js?v=1"></script>
 <script src="js/widgets.js?v=soc-17"></script>
 <script src="js/widgets2.js?v=soc-15"></script>
 <script src="js/films.js?v=soc-17j"></script>
+<script src="../wow.js?v=1"></script>
 <script src="../start.js?v=1"></script>
-<script src="js/app.js?v=home2"></script>
+<script src="js/app.js?v=wow-1"></script>
 </body>
 </html>

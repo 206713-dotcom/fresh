@@ -57,8 +57,9 @@
   const phone = (x, y) => r(x - 2, y - 4, 4.4, 8, '#1d1226', 1) + r(x - 1.3, y - 3, 3, 5.6, '#9fe0f0');
   const laptop = (x, y, s = 1, back) => at(x, y, s, back ? p('M-13 0 L-11 -17 L11 -17 L13 0z', '#d9d2dd') + p('M0 -17 L11 -17 L13 0 L0 0z', '#b9afc2') + c(0, -8.5, 1.8, '#fff') + r(-15, 0, 30, 2, '#8d8299', 1) : p('M-13 0 L-11 -17 L11 -17 L13 0z', '#2a1a33') + p('M-11.4 -1.6 L-9.6 -15.4 L9.6 -15.4 L11.4 -1.6z', '#a8e3ee') + r(-15, 0, 30, 2.4, '#cfc6d6', 1));
 
+  let vivid = 0;   // the same rooms in full colour, for the windows of the city on the first page (city.js)
   /* ---------- the empty room ---------- pale walls and floor, so the people and their things are what stands out */
-  const X0 = 24, X1 = 336, Y0 = 16, Y1 = 176, air = (q, t = .68) => mix(q, '#fff8f1', t);
+  const X0 = 24, X1 = 336, Y0 = 16, Y1 = 176, air = (q, t = .68) => mix(q, '#fff8f1', vivid ? .1 : t);
   function box(w, f, o = {}) {
     const W = air(w), F = air(f, .52), D = o.dado && air(o.dado, .56);
     return r(0, 0, 360, 220, W) + p(`M0 0 L${X0} ${Y0} V${Y1} L0 220z`, dk(W, .1)) + p(`M360 0 L${X1} ${Y0} V${Y1} L360 220z`, dk(W, .05)) + p(`M0 0H360L${X1} ${Y0}H${X0}z`, lt(W, .5))
@@ -200,6 +201,7 @@
   const TWICE = { 'as-4': 'family2', 'alevel-2': 'education2', 'alevel-4': 'globe2', 'alevel-6': 'media2', 'alevel-8': 'religion2' };
   const key = T => TWICE[`${T.stage.id}-${T.n}`] || OF[T.domain] || 'theory';
   const cache = {};
+  const rich = k => { vivid = 1; try { return R[k].draw(); } finally { vivid = 0; } };
   const inner = k => cache[k] || (cache[k] = R[k].draw());
   /* the colours a page takes from its room */
   const style = k => `--hue:${R[k].hue};--deep:${R[k].deep};--tint:${R[k].tint}`;
@@ -207,5 +209,5 @@
   const url = {};
   const pic = (id, w, h, vb, g) => url[id] || (url[id] = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}">${g()}</svg>`], { type: 'image/svg+xml' })));
   const room = k => pic(k, 720, 440, '0 0 360 220', () => inner(k));
-  window.Rooms = { key, room, style, pic: (k, cls = 'qa') => `<img class="${cls}" src="${room(k)}" alt="" width="720" height="440">`, KEYS };
+  window.Rooms = { rich, art: { r, p, c, e, l, at, rep, man, dk, lt, mix, SK }, key, room, style, pic: (k, cls = 'qa') => `<img class="${cls}" src="${room(k)}" alt="" width="720" height="440">`, KEYS };
 })();

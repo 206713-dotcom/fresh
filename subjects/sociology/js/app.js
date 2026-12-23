@@ -146,16 +146,8 @@
   const stageDone = S => S.all.filter(l => done.has(l.id)).length;
   const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
 
-  /* ---------- start screen ---------- the society stands still until the student picks an idea; then it moves for a while and rests */
-  let soc = null, socTimer = 0, hmQ = null;
-  function socLabel(id, o) {
-    $('#socName').textContent = o.label; $('#socSay').innerHTML = `<b>${esc(o.label)}.</b> ${esc(o.say)}`;
-    $('#socKey').innerHTML = o.key.map(k => k[1][0] === '#' ? `<span><i style="background:${k[1]}"></i>${esc(k[0])}</span>` : `<span>${esc(k[0])}: ${esc(k[1])}</span>`).join('');
-    $$('#socChips button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === id)));
-    socNow = id;
-  }
-  let socNow = 'network';
-  const socSet = id => { soc.start(); soc.set(id); clearTimeout(socTimer); socTimer = setTimeout(() => soc.stop(), 20000); Snd.tick(); };
+  /* ---------- start screen ---------- the city (city.js) */
+  let hmQ = null;
   function startShow() {
     startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
     const last = BY[store.get('soc.last', '')]; FreshStart.go(last && { href: '#' + last.id, code: last.code, title: last.title });
@@ -164,15 +156,9 @@
       ['../key-notes/#sociology', Rooms.pic('education2', ''), 'Key notes', 'IGCSE: the points to know for every part.'],
       ['#mocks', Rooms.pic('exam', ''), 'Mock papers', 'Full papers in the exam format, with mark schemes.'],
       ['#quiz', Rooms.pic('education', ''), 'Quick quiz', 'Questions from any stage, with the reason each time.']]);
-    if (!soc) {
-      soc = new Society.View($('#society'), { n: window.innerWidth < 700 ? 200 : 320, onChange: socLabel });
-      $('#socChips').innerHTML = Society.ORDER.map(k => `<button type="button" data-v="${k}">${esc(Society.IDEAS[k].label)}</button>`).join('');
-      $('#socChips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) socSet(b.dataset.v); });
-      FreshStart.scene({ order: Society.ORDER, now: () => socNow, set: socSet });
-      soc.set('network', true);
-    }
+    City.mount($('#socCity')); if (window.WOW) WOW.find();
   }
-  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; if (soc) soc.stop(); clearTimeout(socTimer); }
+  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; }
 
   /* ---------- one question and one key study, at the foot of the course page ---------- */
   async function hmQuestion() {
@@ -630,7 +616,7 @@
     try { const r = await fetch('data/tree.json?v=soc-14'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lecture list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
-    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><small>${S.years}</small></a>`).join('');
+    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
     $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
     window.addEventListener('hashchange', route); route();
     window.dispatchEvent(new Event('fresh-science-ready'));
