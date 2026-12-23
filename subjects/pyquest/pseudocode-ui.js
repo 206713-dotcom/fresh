@@ -1,6 +1,6 @@
 // The Pseudocode page of PyQuest: an editor with highlighting, Run, Output / Trace table / Python, example programs,
 // a quick reference and text files for OPENFILE. The program, its inputs and its files stay in this browser.
-import {pic} from './pq-art.js?v=1';
+import {pic} from './pq-art.js?v=2';
 import {parse, run, toPython, traceTable, EXAMPLES, BUILTINS, PseudoError} from './pseudocode.js?v=2';
 
 const CODE_KEY = 'pq-pseudo-code';

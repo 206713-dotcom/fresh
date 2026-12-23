@@ -32,7 +32,7 @@ const gear = (r, teeth, h) => Array.from({length: teeth * 4}, (_, i) => {
   return [d * Math.cos(a), d * Math.sin(a)];
 });
 
-function pen({yaw = 32, pitch = 20, dist = 1500, soft = true} = {}) {
+export function pen({yaw = 32, pitch = 20, dist = 1500, soft = true} = {}) {
   const a = yaw * Math.PI / 180, p = pitch * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(p), sp = Math.sin(p);
   let M = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], T = [0, 0, 0], ids = 0;
   const body = [], defs = [], shade = [], box = [1e9, 1e9, -1e9, -1e9];

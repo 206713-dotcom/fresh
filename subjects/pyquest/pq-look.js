@@ -1,5 +1,4 @@
-/* Small helpers for the way PyQuest looks: Python in colour (in examples, and behind the student's own typing) and the
-   short program that types itself on the home page's laptop. */
+/* Small helpers for the way PyQuest looks: Python in colour, in examples and behind the student's own typing. */
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const TOKEN = /(#[^\n]*)|((?:\b[rbfuRBFU]{1,2})?(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))|\b(def|class)(\s+)(\w+)|\b(return|if|elif|else|for|while|in|not|and|or|is|import|from|try|except|finally|raise|assert|with|as|pass|break|continue|lambda|yield|global|nonlocal|del|True|False|None|match|case)\b|\b(print|input|len|range|int|float|str|list|dict|set|tuple|sum|min|max|sorted|round|open|enumerate|zip|abs|any|all|map|filter|type|bool|isinstance|super|reversed|ord|chr|bin|hex|next)\b(?=\s*\()|\b(\d[\d_.xXa-fA-FoObB]*)\b/g;
 
@@ -31,16 +30,4 @@ export function paintEditor() {
 function follow(area, back) {
   back.lastElementChild.style.transform = `translate(${-area.scrollLeft}px, ${-area.scrollTop}px)`;
   back.firstElementChild.style.transform = `translateY(${-area.scrollTop}px)`;
-}
-
-/* The laptop types its program once in a visit, and not at all for a student who has asked for less motion. */
-let began = 0;
-export function typing() {
-  const now = performance.now();
-  try {
-    if (!began && (sessionStorage.getItem('pq-typed') || matchMedia('(prefers-reduced-motion: reduce)').matches)) began = -1e6;
-    sessionStorage.setItem('pq-typed', '1');
-  } catch { began ||= -1e6; }
-  began ||= now;
-  return now - began < 4500 ? `" style="--late:${Math.round(began - now)}ms" data-typing="` : '';
 }

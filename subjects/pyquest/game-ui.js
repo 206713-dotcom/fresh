@@ -4,7 +4,7 @@ import {renderEquippedAvatar,equippedItemsDescription} from './game-avatar.js';
 import {teamState,GAME_QUESTIONS,teamScore} from './team-rooms.js?v=open1';
 import {localPreview,primaryLocalUid} from './local-preview.js';
 import {crateOdds, gearQuantities, gearResalePrice} from './shared/gear-crates.js';
-import {pic, UNIT_ART} from './pq-art.js?v=1';
+import {pic, UNIT_ART} from './pq-art.js?v=2';
 import {codeHTML} from './pq-look.js?v=1';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ownedItem(wallet,slot){return itemById(wallet?.equipped?.[slot]);}

@@ -4,9 +4,11 @@ import {EXTRA_EXERCISES} from './lesson-practice.js?v=4';
 import {lessonPreview, challengePreview} from './task-visuals.js?v=2';
 import {explainError, outputDifference, onlyPrintsLiterals, oddOutput} from './py-errors.js?v=2';
 import {TOPICS, BUILDS_ON} from './course-map.js?v=1';
-import {pseudoView, initPseudo} from './pseudocode-ui.js?v=4';
-import {art, pic, watchPictures, UNIT_ART, TOPIC_ART, lessonArt, questArt} from './pq-art.js?v=1';
-import {codeHTML, paintEditor, typing} from './pq-look.js?v=1';
+import {pseudoView, initPseudo} from './pseudocode-ui.js?v=5';
+import {pic, watchPictures, UNIT_ART, TOPIC_ART, lessonArt, questArt} from './pq-art.js?v=2';
+import {codeHTML, paintEditor} from './pq-look.js?v=1';
+import {mount, scene, show} from './wow-laptop.js?v=1';
+window.WOW?.on(show);   // the picture rests while it is off the screen
 // Keep existing questions at the same positions so prior progress remains valid.
 import {startSocial, stopSocial, socialState, lookupFriendCode, sendFriendRequest, acceptFriend, removeFriend, blockStudent, unblockStudent, renameProfile, getNickname, friends, incoming, outgoing, openChat, closeChat, sendMessage, reportMessage} from './social.js';
 import {initializeLogin, signUpStudent, signInStudent, signInAdmin, signOutStudent, changeOwnPassword, sendStaffResetEmail, authConfigured, friendlyAuthError, looksLikeSchoolPassword} from './auth.js';
@@ -21,7 +23,7 @@ import {TOPICS as LEVEL_TOPICS, QUESTIONS as LEVEL_QUESTIONS, TOTAL as LEVEL_TOT
 import {startLevelTest, stopLevelTest, levelTestState, beginLevelTest, finishLevelTest, getAILevelAdvice, readDraft, writeDraft} from './level-test.js';
 import {RARITIES,SLOTS,CRATES,ITEMS,slotBuff,checkpointQuestions} from './game-items.js';
 import {startGame,stopGame,gameState,awardProgress,awardCheckpoint,openCrate,sellGear,equipItem,removeEquipment} from './game-state.js?v=open1';
-import {avatarHTML,gameShopHTML,checkpointHTML,teamGamesHTML} from './game-ui.js?v=look2';
+import {avatarHTML,gameShopHTML,checkpointHTML,teamGamesHTML} from './game-ui.js?v=look3';
 import {startDirectory,stopDirectory,directoryState,setDirectoryOptIn,syncDirectoryName} from './student-discovery.js';
 import {startTeams,stopTeams,teamState,createRoom,joinRoomByCode,answerRoom,claimTeamReward} from './team-rooms.js?v=open1';
 import {startRoster,stopRoster,rosterState,syncStudentStats} from './staff-roster.js';
@@ -538,6 +540,7 @@ function render(){
   ${adminRole?'':`<nav class="gn-tabs" aria-label="Main pages">${PHONE_TABS.map(id=>navLink(id,tabIcon(id)+`<span>${{learn:'Lessons',lab:'Code Lab',pseudo:'Pseudocode',quiz:'Quiz'}[id]}</span>`)).join('')}${menuButton(PHONE_TABS.includes(section)||section==='home'?'':'on',tabIcon('menu')+'<span>Menu</span>')}</nav>`}
   </div>`;
   paintEditor();
+  const wow=document.querySelector('.pq-wow .wow-scene');if(wow){mount(wow);window.WOW?.find();}
 }
 // A lesson's examples: the first, the second (Go deeper) and, in a few lessons, a third. Each runs where it stands.
 function lessonExamples(l){const d=LESSON_DEPTH[l.id];return [l.example,d?.worked,d?.more?.code].map(code=>String(code??''));}
@@ -602,14 +605,15 @@ function homeView() {
     lesson.id === 'hello' ? 'Write your first line of Python and see what it prints.' :
     escapeHTML(String(lesson.description ?? '').match(/^.+?[.!?](?=\s|$)/)?.[0] || lesson.tagline);
   const tool = (art, title, note, target) => `<a class="pq-tool" href="#${target}" data-nav="${target}">${pic(art)}<span><strong>${title}</strong><small>${note}</small></span></a>`;
-  return `<header class="pq-head pq-home"><div class="pq-head-in"><div>
+  const go = checkpoint ? `data-checkpoint="${checkpoint.group}"><span>Take checkpoint ${checkpoint.group + 1}</span>` :
+    `data-lesson="${next}"><span>${started || reviewing ? `<b>${reviewing ? 'Review' : 'Carry on'}</b> <i>Lesson ${next + 1}: ${escapeHTML(lesson.title)}</i>` : done ? `<b>Next</b> <i>Lesson ${next + 1}: ${escapeHTML(lesson.title)}</i>` : 'Start learning'}</span>`;
+  return `<section class="wow pq-wow"><div class="wow-scene" aria-hidden="true">${scene()}</div><div class="wow-copy">
       <h1>${name ? `Welcome, ${escapeHTML(name)}.` : 'Learn Python.'}</h1>
-      <p>${intro}</p>
-      ${checkpoint ? `<button type="button" class="btn btn-primary" data-checkpoint="${checkpoint.group}">Take checkpoint ${checkpoint.group + 1}</button>` :
-        `<button type="button" class="btn btn-primary" data-lesson="${next}">${reviewing ? 'Review' : started ? 'Carry on with' : 'Start'} Lesson ${next + 1}: ${escapeHTML(lesson.title)}</button>`}
-      ${done || test === 'completed' ? '' : `<p class="pq-aside">Know some Python already? <a href="#leveltest" data-nav="leveltest">${test === 'started' ? 'Finish your level test' : 'Take the level test'}</a></p>`}
-      ${courseProgress()}
-    </div><div class="pq-laptop${typing()}" aria-hidden="true">${art('laptop')}</div></div></header>
+      <p class="wow-line">${intro}</p>
+      <button type="button" class="wow-go" ${go}</button>
+      <nav class="wow-pick" aria-label="Go to"><a href="#learn" data-nav="learn">Lessons</a><a href="#lab" data-nav="lab">Code Lab</a><a href="#pseudo" data-nav="pseudo">Pseudocode</a></nav>
+    </div></section>
+  <div class="pq-under">${courseProgress()}${done || test === 'completed' ? '' : `<p class="pq-aside">Know some Python already? <a href="#leveltest" data-nav="leveltest">${test === 'started' ? 'Finish your level test' : 'Take the level test'}</a></p>`}</div>
   ${carryOn < 0 ? '' : `<a class="pq-carry" href="#lesson/${encodeURIComponent(LESSONS[carryOn].id)}" data-lesson="${carryOn}">${pic(lessonArt(LESSONS[carryOn].id))}<span><small>Carry on where you stopped</small><strong>Lesson ${carryOn + 1}: ${escapeHTML(LESSONS[carryOn].title)}</strong></span><i aria-hidden="true">→</i></a>`}
   <section aria-labelledby="home-course">
     <h2 id="home-course">The course</h2>
