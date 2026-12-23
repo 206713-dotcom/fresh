@@ -220,7 +220,7 @@ html.qpt-dock .n-body:has(> :nth-child(2)) { display: grid; columns: auto; } htm
 .topic-no { background: var(--ptile) 0 0, linear-gradient(170deg, color-mix(in srgb, var(--hue) 50%, #cfe5fb), color-mix(in srgb, var(--hue) 20%, #e6f2fe)); }
 .topic-no b.el-tile, .page-head > b.el-tile { width: 62px; height: 62px; padding: 0 14px 12px 0; box-sizing: border-box; font-size: 27px; font-weight: 500; line-height: 1; border-radius: 11px; color: #0a2440; box-shadow: 0 2px 6px rgba(10, 36, 64, .16), inset 0 0 0 1px rgba(10, 36, 64, .14); }
 .topic-no b.el-tile { left: 12px; top: 12px; } .page-head > b.el-tile { margin-bottom: 4px; } svg.qa { overflow: visible; }
-.topic-no > .qa { width: calc(100% - 26px); margin: 34px 0 0 26px; } .topic-no { min-height: 176px; }
+.topic-no > .qa { width: calc(100% - 14px); margin: 46px 0 0 14px; } .topic-no { min-height: 180px; }
 .ps-topic > .qa, .col-head > .qa { background: var(--ptile) 0 0, linear-gradient(180deg, color-mix(in srgb, var(--hue) 46%, #cfe5fb), color-mix(in srgb, var(--hue) 16%, #e6f2fe)); }
 .ps-cta-card > .qa, .page.rq .rq-ico { background: var(--ptile) 0 0, linear-gradient(180deg, #8cc4f7, #d8ebfd); }
 .lcard { padding-top: 0; overflow: hidden; } .lcard-top { margin: 0 -24px 4px; padding: 12px 24px 11px; background: var(--ptile) 0 -4px, linear-gradient(100deg, color-mix(in srgb, var(--hue) 40%, #cfe5fb), color-mix(in srgb, var(--hue) 14%, #eaf4fe)); } .lcard-top b { color: color-mix(in srgb, var(--hue) 62%, #001a33); } .lcard-top :is(.film-dot, .live-dot) { padding: 4px 11px; border-radius: 99px; background: #fff; }

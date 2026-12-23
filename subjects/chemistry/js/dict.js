@@ -111,7 +111,7 @@
   }
   function draw(root) {
     const here = root || $('#fcHere'); if (!here) return;
-    if (!cur) { here.innerHTML = stats.total ? `<div class="fc-done panel"><h2>Deck finished 🎉</h2><p><b>${stats.ok}</b> got it first time · <b>${stats.again}</b> to practise again</p><button type="button" class="btn" data-fc="again">Another 20 cards</button></div>` : '<p class="def-wait">No cards here yet.</p>'; return; }
+    if (!cur) { here.innerHTML = stats.total ? `<div class="fc-done panel"><h2>Deck finished</h2><p><b>${stats.ok}</b> got it first time · <b>${stats.again}</b> to practise again</p><button type="button" class="btn" data-fc="again">Another 20 cards</button></div>` : '<p class="def-wait">No cards here yet.</p>'; return; }
     const left = deck.length + 1, lv = box[key(cur)] || 0;
     here.innerHTML = `<div class="fc-meta"><span>${stats.total - left + 1} / ${stats.total}${deck.some(d => d.again) ? '' : ''}</span><span class="fc-lv">${'●'.repeat(lv)}${'○'.repeat(4 - Math.min(4, lv))} known</span></div>
       <button type="button" class="fc-card panel${flipped ? ' is-back' : ''}" data-fc="flip" aria-live="polite">${cardHTML(cur, flipped)}</button>
