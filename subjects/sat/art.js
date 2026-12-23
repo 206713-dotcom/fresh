@@ -1,5 +1,5 @@
 /* Fresh SAT, the drawings: one for each domain and each way of practising, as plain SVG (window.SATArt).
-   Nothing here moves or saves anything. The living picture behind the pages is sky.js. */
+   They stand on the pale picture panels of ../format.css. Nothing here moves or saves anything. */
 (() => {
   'use strict';
   const INK = '#0b1a3c', GOLD = '#ffc93c', AMBER = '#d9921a', PAPER = '#fffaf0', SHADE = '#d9deeb', CORAL = '#ee6a4c', SKY = '#8fb4ff', ROYAL = '#2c5fd6', STEEL = '#c3cee3', IRON = '#7f8fb0';
@@ -9,7 +9,8 @@
   const C = (x, y, r, fill, o = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${o}/>`;
   const T = (x, y, s, size, fill, o = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${o}>${s}</text>`;
   const G = (t, inner) => `<g transform="${t}">${inner}</g>`;
-  const cast = d => P(d, '#050d24', 'opacity=".34"');          // shadows fall to the left, on the desk
+  // the shadow under a drawing: one soft ellipse, as on Chemistry's
+  const cast = d => { const xs = d.match(/[MLH]\s*-?\d+/g).map(v => +v.replace(/[A-Z]\s*/, '')), l = Math.min(...xs), r = Math.max(...xs); return `<ellipse cx="${(l + r) / 2}" cy="190" rx="${(r - l) / 2}" ry="8.5" fill="#0b1a3c" opacity=".15"/>`; };
   const SERIF = 'font-family="Georgia, serif" font-weight="700"';
   const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
   // a block seen from the front, with its top and its lit right side
@@ -31,7 +32,7 @@
       box(24, 116, 62, 74, 16, '#eec27f', '#ffe3ad', '#fff0cf') + T(55, 170, 'w', 58, INK, SERIF + ' text-anchor="middle"') +
       box(98, 116, 62, 74, 16, '#eec27f', '#ffe3ad', '#fff0cf') + T(129, 170, 'o', 58, INK, SERIF + ' text-anchor="middle"') +
       box(236, 116, 62, 74, 16, '#eec27f', '#ffe3ad', '#fff0cf') + T(267, 170, 'd', 58, INK, SERIF + ' text-anchor="middle"') +
-      S('M176 188h50', '#fff', 4, 'stroke-dasharray="2 10" opacity=".8"') +
+      S('M176 188h50', INK, 4, 'stroke-dasharray="2 10" opacity=".6"') +
       G('rotate(-13 200 60)', box(166, 30, 62, 70, 16, GOLD, '#ffe89f', '#fff2c6') + T(197, 81, 'r', 58, INK, SERIF + ' text-anchor="middle"')),
     // Expression of Ideas: notes on cards, turned into one sentence by the pen
     expr: cast('M6 196L36 180H270L250 196z') +
@@ -49,7 +50,7 @@
     alg: cast('M50 196L96 182H250L224 196z') +
       P('M116 190l10-15h68l12 15z', AMBER) + P('M126 175h68l4 5h-75z', '#ffe08a') + R(154, 46, 12, 130, AMBER) + R(161, 46, 5, 130, '#ffe08a') +
       R(44, 48, 232, 9, AMBER, 4) + R(44, 48, 232, 4, '#ffe08a', 2) + C(160, 46, 12, GOLD) + C(163, 43, 5, '#fff3c4') +
-      S('M60 54L30 128M60 54L90 128M260 54L230 128M260 54L290 128', '#e9eefb', 2.5) +
+      S('M60 54L30 128M60 54L90 128M260 54L230 128M260 54L290 128', IRON, 2.5) +
       box(26, 90, 32, 36, 7, CORAL, '#ffb59c', '#ffd2c3') + T(42, 117, 'x', 28, '#fff', SERIF + ' font-style="italic" text-anchor="middle"') + box(66, 106, 20, 20, 5, STEEL, '#fff', '#eef2fb') +
       box(232, 106, 20, 20, 5, STEEL, '#fff', '#eef2fb') + box(258, 106, 20, 20, 5, STEEL, '#fff', '#eef2fb') + box(245, 85, 20, 20, 5, STEEL, '#fff', '#eef2fb') +
       P('M14 127h92c-6 17-23 23-46 23s-40-6-46-23z', GOLD) + P('M72 127h34c-6 17-23 23-46 23 16-3 24-10 12-23z', '#ffe89f') + P('M214 127h92c-6 17-23 23-46 23s-40-6-46-23z', GOLD) + P('M272 127h34c-6 17-23 23-46 23 16-3 24-10 12-23z', '#ffe89f'),
@@ -63,7 +64,7 @@
     // Problem-Solving and Data Analysis: bars, their trend, and a pair of dice
     psda: cast('M0 196L30 182H296L276 196z') +
       box(30, 138, 34, 52, 12, '#cfd9ee', '#fff', '#eef2fb') + box(80, 112, 34, 78, 12, '#cfd9ee', '#fff', '#eef2fb') + box(130, 92, 34, 98, 12, GOLD, '#ffe89f', '#fff2c6') + box(180, 58, 34, 132, 12, '#cfd9ee', '#fff', '#eef2fb') + box(230, 34, 34, 156, 12, CORAL, '#ffb59c', '#ffd2c3') +
-      S('M40 110L262 8', '#fff', 3, 'stroke-dasharray="1 9"') + [[50, 112], [100, 74], [150, 66], [200, 30], [250, 18]].map(p => C(p[0], p[1], 5.5, '#fff')).join('') +
+      S('M40 110L262 8', INK, 3, 'stroke-dasharray="1 9"') + [[50, 112], [100, 74], [150, 66], [200, 30], [250, 18]].map(p => C(p[0], p[1], 5.5, INK)).join('') +
       G('translate(262 152)', box(0, 0, 38, 38, 12, PAPER, '#fff', '#fff') + P('M38 0l12-7.200v38l-12 7.200z', '#e8ecf6') + [[10, 10], [28, 10], [19, 19], [10, 28], [28, 28]].map(p => C(p[0], p[1], 3.8, INK)).join('') + C(25, -3.8, 3, INK)),
     // Geometry and Trigonometry: solids and a set square
     geo: cast('M0 196L26 182H300L280 196z') +
