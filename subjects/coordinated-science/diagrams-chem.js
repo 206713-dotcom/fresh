@@ -420,9 +420,9 @@ DG['C2.6'] = (() => {
     hexAtoms.forEach(([vx, vz]) => { const q = proj(vx, vz, ly, sh); s += F.ball(q[0], q[1], 4.6, COL.C); });
   });
   [[430, 124, 430, 172], [560, 124, 560, 172], [430, 210, 430, 258], [560, 210, 560, 258]].forEach(([x1, y1, x2, y2]) => { s += line(x1, y1, x2, y2, ACC, 2, ' stroke-dasharray="4 4"'); });
-  s += L(704, 74, ['layer of', 'hexagons'], 628, 84, {a: 'end', lx: 640, ly: 80});
-  s += L(704, 150, ['weak forces', 'between', 'layers'], 561, 150, {a: 'end', lx: 640, ly: 146});
-  s += L(704, 236, ['each carbon', 'bonded to 3'], 600, 226, {a: 'end', lx: 640, ly: 232});
+  s += L(704, 114, ['layer of', 'hexagons'], 594, 98, {a: 'end', lx: 632, ly: 112});
+  s += L(704, 192, ['weak forces', 'between layers'], 561, 222, {a: 'end', lx: 600, ly: 208});
+  s += L(704, 278, ['each carbon', 'bonded to 3'], 586, 272, {a: 'end', lx: 617, ly: 276});
   s += N(520, 318, 'layers slide: lubricant · free electrons: electrodes');
   return {title: 'Diamond and graphite', caption: 'Both are giant covalent structures of carbon. In diamond each carbon atom is strongly bonded to four others, so it is very hard and is used in cutting tools. In graphite each carbon is bonded to three others in layers with weak forces between them, so the layers slide (a lubricant), and there are free electrons, so it conducts (electrodes) (Extended).', svg: F.svg(330, 'The giant covalent structures of diamond, a tetrahedral network, and graphite, layers of hexagons', s)};
 })();
@@ -433,7 +433,7 @@ DG['C2.7'] = (() => {
   for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) s += F.ball(62 + c * 42, 82 + r * 42, 17, MC, '+', {ls: 18});
   for (let r = 0; r < 5; r++) for (let c = 0; c < 8; c++) { if (R() < 0.45) continue; s += eDot(41 + c * 42 + (R() - 0.5) * 12, 61 + r * 42 + (R() - 0.5) * 10); }
   s += Hd(187, 32, 'Giant metallic lattice');
-  s += L(26, 266, 'positive metal ion', 104, 124, {a: 'start', lx: 70, ly: 252});
+  s += L(26, 266, 'positive metal ion', 97, 215, {a: 'start', lx: 70, ly: 252});
   s += L(350, 266, 'delocalised electron', 233, 227, {a: 'end', lx: 300, ly: 252});
   s += Hd(546, 32, 'Layers can slide');
   for (let c = 0; c < 6; c++) s += F.ball(430 + c * 42, 196, 17, MC, '+', {ls: 18});
@@ -618,7 +618,7 @@ DG['C6.2'] = (() => {
   s += rect(258, 58, 8, 24, '#8d96a0', '#5d656f', 1) + rect(266, 66, 96, 8, '#c3cad1', '#7d8690', 1) + rect(360, 56, 8, 28, '#8d96a0', '#5d656f', 1, 2);
   s += L(24, 36, 'gas syringe', 220, 56, {a: 'start'});
   s += L(24, 290, 'marble chips, CaCO₃', 70, 236, {a: 'start', lx: 60, ly: 276});
-  s += L(24, 154, ['dilute', 'hydrochloric', 'acid'], 82, 210, {a: 'start', lx: 46, ly: 194});
+  s += L(196, 178, ['dilute hydrochloric', 'acid'], 136, 214, {a: 'start', lx: 191, ly: 178});
   s += N(196, 108, 'read the volume of', {a: 'start'}) + N(196, 125, 'CO₂ every 30 s', {a: 'start'});
   // graph
   const ox = 420, oy = 268, w = 270;
@@ -958,7 +958,7 @@ DG['C9.4'] = (() => {
   s += N(590, 278, 'blue colour fades as copper forms');
   s += P(590, 314, 'Fe + CuSO₄ → FeSO₄ + Cu', {s: 14});
   s += NL(590, 350, ['a more reactive metal displaces', 'a less reactive metal from its compound']);
-  return {title: 'The reactivity series', caption: 'Potassium, sodium and calcium react with cold water; magnesium reacts with steam; magnesium, zinc and iron react with dilute acids; copper, silver and gold do not. A more reactive metal displaces a less reactive metal from its compounds. Metals above carbon are extracted by electrolysis; metals below carbon by heating their oxides with carbon.', svg: F.svg(388, 'The reactivity series from potassium to gold with their reactions, and an iron nail displacing copper from copper(II) sulfate solution', s)};
+  return {title: 'The reactivity series', caption: 'Potassium, sodium and calcium react with cold water; magnesium reacts with steam; magnesium, zinc and iron react with dilute acids; copper, silver and gold do not. A more reactive metal displaces a less reactive metal from its compounds. Metals above carbon are extracted by electrolysis; metals below carbon by heating their oxides with carbon.', svg: F.svg(404, 'The reactivity series from potassium to gold with their reactions, and an iron nail displacing copper from copper(II) sulfate solution', s)};
 })();
 
 DG['C9.5'] = (() => {
@@ -1344,7 +1344,7 @@ DG['C12.4'] = (() => {
   s += flask(F, fx, 196, 92, 96, 24, {lv: 34, c: '#bfe0f5'});
   s += path(`M${fx - 44},112 L${fx + 44},112 L${fx + 6},164 L${fx + 6},210 L${fx - 6},210 L${fx - 6},164Z`, F.glass(), GE, 2, ' fill-opacity="0.7"');
   s += path(`M${fx - 38},116 L${fx + 38},116 L${fx},160Z`, '#ffffff', '#c9ced3', 1.2) + path(`M${fx - 16},140 L${fx + 16},140 L${fx},160Z`, '#c8b48a', '#9a8660', 1);
-  s += L(24, 84, 'residue', fx - 4, 148, {a: 'start'}) + L(24, 268, 'filtrate', fx - 16, 272, {a: 'start'});
+  s += L(24, 84, 'residue', fx - 4, 148, {a: 'start'}) + L(24, 316, 'filtrate', fx - 16, 276, {a: 'start', lx: 56, ly: 302});
   s += rect(188, 20, 1.2, 312, '#dfe8e2');
   // simple distillation
   const cx = 292, cy = 214;

@@ -75,8 +75,9 @@ function bind(root, st, show, on) {
   });
 }
 function setSlider(root, k, v, text) { const i = root.querySelector(`[data-sk="${k}"]`); if (i) i.value = v; const o = root.querySelector(`[data-o="${k}"]`); if (o) o.textContent = text; }
-let FS = 1; // text scale: larger on phones when a scene cannot be stacked
-const HALF = 365, CUT = 355;
+let MIN = 12; // the smallest letters, in scene units, that come out 12 px tall on this screen
+let VW = W;   // width of a one-picture scene (waves, circuit): narrower on phones, which lay it out again
+const HALF = 365, CUT = 355, NARROW = 360;
 function run(cv, g, tick, split = true) {
   const out = cv.getContext('2d'), off = cv._off;
   let last = performance.now(), mode = '';
@@ -84,14 +85,14 @@ function run(cv, g, tick, split = true) {
     if (!cv.isConnected) return;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!document.hidden) {
-      const cw = cv.clientWidth || W, stack = split && cw < 560, m = stack ? 'stack' : 'wide';
-      if (m !== mode) { mode = m; cv.style.aspectRatio = stack ? `${HALF} / ${H * 2}` : `${W} / ${H}`; }
-      const dpr = Math.min(2, window.devicePixelRatio || 1), k = cw * dpr / (stack ? HALF : W);
+      const cw = cv.clientWidth || W, phone = cw < 560, stack = split && phone, m = stack ? 'stack' : phone ? 'narrow' : 'wide', lw = stack ? HALF : phone ? NARROW : W;
+      if (m !== mode) { mode = m; cv.style.aspectRatio = `${lw} / ${stack ? H * 2 : H}`; }
+      const dpr = Math.min(2, window.devicePixelRatio || 1), k = cw * dpr / lw;
       const vw = Math.round(cw * dpr), vh = Math.round((stack ? H * 2 : H) * k);
       if (cv.width !== vw || cv.height !== vh) { cv.width = vw; cv.height = vh; }
       const ow = Math.round(W * k), oh = Math.round(H * k);
       if (off.width !== ow || off.height !== oh) { off.width = ow; off.height = oh; }
-      FS = !split && cw < 560 ? 1.3 : 1;
+      VW = split ? W : lw; MIN = 12 * lw / cw;
       g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
       tick(dt);
       out.setTransform(1, 0, 0, 1, 0, 0); out.clearRect(0, 0, vw, vh);
@@ -104,9 +105,11 @@ function run(cv, g, tick, split = true) {
 }
 
 /* ---------------- drawing helpers ---------------- */
-function text(g, s, x, y, {size = 13, w = 500, c = INK, a = 'left', b = 'alphabetic'} = {}) {
-  g.font = `${w} ${size * FS}px Jost, system-ui, sans-serif`;
-  g.fillStyle = c; g.textAlign = a; g.textBaseline = b; g.fillText(s, x, y);
+function text(g, s, x, y, {size = 13, w = 500, c = INK, a = 'left', b = 'alphabetic', halo = '', tiny = false} = {}) {
+  g.font = `${w} ${tiny ? size : Math.max(size, MIN)}px Jost, system-ui, sans-serif`; // tiny: a charge inside an ion, named in the key
+  g.textAlign = a; g.textBaseline = b;
+  if (halo) { g.strokeStyle = halo; g.lineWidth = 5; g.lineJoin = 'round'; g.strokeText(s, x, y); }
+  g.fillStyle = c; g.fillText(s, x, y);
 }
 function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function panel(g, x, y, w, h, P, fill = P.paper) { rrect(g, x, y, w, h, 14); g.fillStyle = fill; g.fill(); g.strokeStyle = P.line; g.lineWidth = 1; g.stroke(); }
@@ -212,7 +215,7 @@ function states(root) {
     ps.forEach((p, i) => ball(g, p.x, p.y, R - 0.5, kind(i) === 'g' ? P.amber : kind(i) === 'l' ? P.blue : P.s));
     // heating curve
     const A = axes(g, P, {x: 430, y: 62, w: 262, h: 258, x0: 0, x1: 100, y0: -40, y1: 160, xl: 'energy put in →', yl: 'temperature / °C', title: 'Heating curve', yt: [-40, 0, 50, 100, 150]});
-    for (const [v, s] of [[0, 'melting point 0 °C'], [100, 'boiling point 100 °C']]) { g.setLineDash([4, 4]); g.strokeStyle = P.a(.25); g.beginPath(); g.moveTo(A.X(0), A.Y(v)); g.lineTo(A.X(100), A.Y(v)); g.stroke(); g.setLineDash([]); text(g, s, A.X(99), A.Y(v) - 6, {size: 11, c: P.ink2, a: 'right'}); }
+    for (const [v, s] of [[0, 'melting point 0 °C'], [100, 'boiling point 100 °C']]) { g.setLineDash([4, 4]); g.strokeStyle = P.a(.25); g.beginPath(); g.moveTo(A.X(0), A.Y(v)); g.lineTo(A.X(100), A.Y(v)); g.stroke(); g.setLineDash([]); text(g, s, A.X(v ? 52 : 99), A.Y(v) - 6, {size: 11, c: P.ink2, a: 'right'}); }
     const pts = []; for (let e = 0; e <= 100; e += 1) pts.push([A.X(e), A.Y(phys(e).T)]);
     curve(g, pts, P.a(.18), 3);
     const done = []; for (let e = 0; e <= st.e; e += 0.5) done.push([A.X(e), A.Y(phys(e).T)]); done.push([A.X(st.e), A.Y(T)]);
@@ -409,26 +412,28 @@ function waves(root) {
   const ui = frame(root, {alt: 'A wave on a rope with its wavelength and amplitude marked', reads: [['f', 'Frequency'], ['l', 'Wavelength'], ['v', 'Wave speed v = fλ'], ['T', 'Period']],
     ctrls: seg('mode', 'Wave type', [['trans', 'Transverse'], ['long', 'Longitudinal']], 'trans') + seg('v', 'Medium', [['2', 'Rope · 2 m/s'], ['1', 'Spring · 1 m/s']], '2') + slider('A', 'Amplitude', 10, 80, 1, st.A, '25 cm') + slider('f', 'Frequency', 0.7, 3, 0.1, st.f, '1.0 Hz')});
   const {g, P, set} = ui;
-  const PX = 200, x0 = 30, x1 = 690, mid = 210;
+  const x0 = 30, mid = 220;
   let time = 0;
   bind(root, st, (k, v) => (k === 'A' ? `${Math.round(v / 2)} cm` : `${f1(v)} Hz`), () => {});
   run(ui.cv, g, dt => {
     time += dt;
+    const narrow = VW < W, PX = narrow ? 95 : 200, x1 = VW - 30, step = narrow ? 14 : 22, gap = narrow ? 6 : 9; // the same 3.3 m of rope on every screen
     const v = +st.v, lam = v / st.f, lpx = lam * PX, k = TAU / lpx, w = TAU * st.f;
-    panel(g, 14, 40, 692, 346, P);
+    panel(g, 14, 40, VW - 28, 346, P);
     text(g, st.mode === 'trans' ? 'Transverse wave' : 'Longitudinal wave', 22, 28, {size: 20, w: 500, c: P.ink});
-    text(g, st.mode === 'trans' ? 'particles move up and down, the wave moves along →' : 'particles move back and forth along the direction of the wave →', 706, 28, {size: 12, c: P.mute, a: 'right'});
+    const how = st.mode === 'trans' ? ['particles move up and down,', 'the wave moves along →'] : ['particles move back and forth', 'along the direction of the wave →'];
+    if (narrow) how.forEach((s, i) => text(g, s, 24, 60 + i * 16, {size: 12, c: P.mute})); else text(g, how.join(' '), 706, 28, {size: 12, c: P.mute, a: 'right'});
     // scale
-    for (let m = 0; m <= 3; m += 0.5) { const x = x0 + m * PX; g.strokeStyle = P.a(.12); g.beginPath(); g.moveTo(x, 360); g.lineTo(x, 368); g.stroke(); text(g, `${m} m`, x, 380, {size: 10.5, c: P.mute, a: 'center'}); }
+    for (let m = 0; m <= 3; m += narrow ? 1 : 0.5) { const x = x0 + m * PX; g.strokeStyle = P.a(.12); g.beginPath(); g.moveTo(x, 360); g.lineTo(x, 368); g.stroke(); text(g, `${m} m`, x, 380, {size: 10.5, c: P.mute, a: 'center'}); }
     g.strokeStyle = P.a(.12); g.beginPath(); g.moveTo(x0, 364); g.lineTo(x0 + 3.3 * PX, 364); g.stroke();
     if (st.mode === 'trans') {
       g.setLineDash([5, 6]); g.strokeStyle = P.a(.22); g.lineWidth = 1.2; g.beginPath(); g.moveTo(x0, mid); g.lineTo(x1, mid); g.stroke(); g.setLineDash([]);
       const y = x => mid - st.A * Math.sin(w * time - k * (x - x0));
       const pts = []; for (let x = x0; x <= x1; x += 3) pts.push([x, y(x)]); curve(g, pts, P.s, 4);
-      for (let x = x0; x <= x1; x += 22) ball(g, x, y(x), 5, x === x0 + 22 * 10 ? P.amber : P.s);
+      for (let x = x0; x <= x1; x += step) ball(g, x, y(x), narrow ? 4 : 5, x === x0 + step * 10 ? P.amber : P.s);
       // a crest near the middle for the λ bracket
       // λ: from any point to the next point in the same phase
-      const c = x0 + 30, yb = mid - st.A - 30, yc = y(c);
+      const c = x0 + (narrow ? 14 : 30), yb = mid - st.A - 40, yc = y(c);
       g.setLineDash([3, 4]); g.strokeStyle = P.a(.35); g.lineWidth = 1.3; g.beginPath(); g.moveTo(c, yb + 8); g.lineTo(c, yc); g.moveTo(c + lpx, yb + 8); g.lineTo(c + lpx, yc); g.stroke(); g.setLineDash([]);
       g.strokeStyle = P.ink; g.lineWidth = 1.8; g.beginPath(); g.moveTo(c, yb + 8); g.lineTo(c, yb); g.lineTo(c + lpx, yb); g.lineTo(c + lpx, yb + 8); g.stroke();
       rrect(g, c + lpx / 2 - 42, yb - 13, 84, 24, 12); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = P.ink; g.lineWidth = 1.2; g.stroke();
@@ -437,12 +442,12 @@ function waves(root) {
       let cr = x0 + ((((w * time) / k) - lpx / 4) % lpx + lpx) % lpx; if (cr > x1 - 20) cr -= lpx; if (cr < x0) cr += lpx;
       g.strokeStyle = P.amber; g.lineWidth = 2.6; g.beginPath(); g.moveTo(cr, mid); g.lineTo(cr, mid - st.A); g.stroke();
       g.beginPath(); g.moveTo(cr - 6, mid); g.lineTo(cr + 6, mid); g.moveTo(cr - 6, mid - st.A); g.lineTo(cr + 6, mid - st.A); g.stroke();
-      text(g, 'amplitude', cr + 10, mid - st.A / 2 + 4, {size: 12, w: 600, c: P.amber});
-      text(g, 'rest position', x1, mid - 8, {size: 11, c: P.mute, a: 'right'});
+      text(g, 'amplitude', clamp(cr, x0 + 24, x1 - 24), mid - st.A - 10, {size: 12, w: 600, c: P.amber, a: 'center', halo: P.paper});
+      text(g, 'rest position', x1, mid - 8, {size: 11, c: P.mute, a: 'right', halo: P.paper});
     } else {
-      for (let x = x0; x <= x1; x += 9) {
-        const dx = (st.A / 4) * Math.sin(w * time - k * (x - x0)), xx = x + dx;
-        g.strokeStyle = Math.abs(x - (x0 + 9 * 30)) < 1 ? P.amber : P.s; g.lineWidth = Math.abs(x - (x0 + 9 * 30)) < 1 ? 3.5 : 2.2;
+      for (let x = x0; x <= x1; x += gap) {
+        const dx = (st.A / 4) * (PX / 200) * Math.sin(w * time - k * (x - x0)), xx = x + dx;
+        g.strokeStyle = Math.abs(x - (x0 + gap * 30)) < 1 ? P.amber : P.s; g.lineWidth = Math.abs(x - (x0 + gap * 30)) < 1 ? 3.5 : 2.2;
         g.beginPath(); g.moveTo(xx, mid - 60); g.lineTo(xx, mid + 60); g.stroke();
       }
       let c = x0 + ((((w * time) / k)) % lpx + lpx) % lpx; if (c + lpx > x1) c -= lpx; if (c < x0) c += lpx;
@@ -450,7 +455,7 @@ function waves(root) {
         g.strokeStyle = P.ink; g.lineWidth = 1.6; g.beginPath(); g.moveTo(c, mid - 78); g.lineTo(c, mid - 86); g.lineTo(c + lpx, mid - 86); g.lineTo(c + lpx, mid - 78); g.stroke();
         rrect(g, c + lpx / 2 - 38, mid - 99, 76, 22, 11); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = P.ink; g.lineWidth = 1.2; g.stroke();
         text(g, `λ = ${f1(lam, 2)} m`, c + lpx / 2, mid - 84, {size: 12.5, w: 600, c: P.ink, a: 'center'});
-        text(g, 'compression', c, mid + 82, {size: 11.5, w: 600, c: P.ink2, a: 'center'}); text(g, 'rarefaction', c + lpx / 2, mid + 82, {size: 11.5, c: P.mute, a: 'center'});
+        text(g, 'compression', clamp(c, x0 + 26, x1 - 26), mid + 82, {size: 11.5, w: 600, c: P.ink2, a: 'center'}); text(g, 'rarefaction', clamp(c + lpx / 2, x0 + 26, x1 - 26), mid + (lpx < 160 ? 99 : 82), {size: 11.5, c: P.mute, a: 'center'});
       }
     }
     set('f', `${f1(st.f)} Hz`); set('l', `${f1(lam, 2)} m`); set('v', `${f1(st.f)} × ${f1(lam, 2)} = ${f1(v)} m/s`); set('T', `${f1(1 / st.f, 2)} s`);
@@ -480,27 +485,28 @@ function circuit(root) {
     const ser = st.mode === 'series';
     const Rt = ser ? st.R1 + st.R2 : 1 / (1 / st.R1 + 1 / st.R2), I = st.V / Rt;
     const I1 = ser ? I : st.V / st.R1, I2 = ser ? I : st.V / st.R2, V1 = ser ? I * st.R1 : st.V, V2 = ser ? I * st.R2 : st.V;
-    panel(g, 14, 40, 692, 346, P);
+    panel(g, 14, 40, VW - 28, 346, P);
     text(g, ser ? 'Series circuit' : 'Parallel circuit', 22, 28, {size: 20, w: 500, c: P.ink});
-    text(g, 'dots show the direction of conventional current', 706, 28, {size: 12, c: P.mute, a: 'right'});
-    const L = 110, Rr = 610, T = 100, B = 330;
+    const narrow = VW < W;
+    text(g, 'dots show the direction of conventional current', narrow ? 24 : 706, narrow ? 60 : 28, {size: 12, c: P.mute, a: narrow ? 'left' : 'right'});
+    const [L, Rr, r1, r2, mx, by] = narrow ? [92, 332, 160, 270, 212, 284] : [110, 610, 270, 450, 360, 215], T = narrow ? 124 : 100, B = 330;
     if (ser) {
       const loop = [[L, 215], [L, T], [Rr, T], [Rr, B], [L, B], [L, 215]];
       wire(loop); dots(loop, I, 0);
-      resistor(270, T, 'R₁', `${st.R1} Ω`); resistor(450, T, 'R₂', `${st.R2} Ω`);
-      meter(360, B, I);
-      text(g, `p.d. ${f1(V1, 2)} V`, 270, T + 36, {size: 12, w: 500, c: P.ink2, a: 'center'}); text(g, `p.d. ${f1(V2, 2)} V`, 450, T + 36, {size: 12, w: 500, c: P.ink2, a: 'center'});
+      resistor(r1, T, 'R₁', `${st.R1} Ω`); resistor(r2, T, 'R₂', `${st.R2} Ω`);
+      meter(mx, B, I);
+      text(g, `p.d. ${f1(V1, 2)} V`, r1, T + 36, {size: 12, w: 500, c: P.ink2, a: 'center'}); text(g, `p.d. ${f1(V2, 2)} V`, r2, T + 36, {size: 12, w: 500, c: P.ink2, a: 'center'});
     } else {
-      const jl = 220, jr = 520, M = 210;
+      const [jl, jr, rx, ax] = narrow ? [112, 318, 164, 268] : [220, 520, 330, 430], M = narrow ? 222 : 210;
       const main1 = [[L, 215], [L, T], [jl, T]], b1 = [[jl, T], [jr, T]], b2 = [[jl, T], [jl, M], [jr, M], [jr, T]], main2 = [[jr, T], [Rr, T], [Rr, B], [L, B], [L, 215]];
       [main1, b1, b2, main2].forEach(wire);
       dots(main1, I, 0); dots(b1, I1, 0); dots(b2, I2, 0); dots(main2, I, 0);
       [[jl, T], [jr, T]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 5, 0, TAU); g.fillStyle = P.ink; g.fill(); });
-      resistor(330, T, 'R₁', `${st.R1} Ω`); resistor(330, M, 'R₂', `${st.R2} Ω`);
-      meter(430, T, I1); meter(430, M, I2); meter(360, B, I);
-      text(g, `p.d. ${f1(V1, 2)} V`, 330, T + 36, {size: 12, w: 500, c: P.ink2, a: 'center'}); text(g, `p.d. ${f1(V2, 2)} V`, 330, M + 36, {size: 12, w: 500, c: P.ink2, a: 'center'});
+      resistor(rx, T, 'R₁', `${st.R1} Ω`); resistor(rx, M, 'R₂', `${st.R2} Ω`);
+      meter(ax, T, I1); meter(ax, M, I2); meter(mx, B, I);
+      text(g, `p.d. ${f1(V1, 2)} V`, rx, T + 36, {size: 12, w: 500, c: P.ink2, a: 'center'}); text(g, `p.d. ${f1(V2, 2)} V`, rx, M + 36, {size: 12, w: 500, c: P.ink2, a: 'center'});
     }
-    battery(L, 215);
+    battery(L, by);
     set('I', `${f1(I, 2)} A`); set('R', `${f1(Rt, 2)} Ω`);
     set('V1', `${f1(V1, 2)} V, ${f1(I1, 2)} A`); set('V2', `${f1(V2, 2)} V, ${f1(I2, 2)} A`);
     set('note', ser ? `Series: the current is the same everywhere (${f1(I, 2)} A). The p.d. is shared: ${f1(V1, 2)} V + ${f1(V2, 2)} V = ${f1(st.V)} V. Total resistance R = R₁ + R₂ = ${st.R1 + st.R2} Ω.`
@@ -857,15 +863,15 @@ function electrolysis(root) {
     if (ct) { g.fillStyle = '#b8643c'; g.fillRect(CX - EW - ct, LS, EW * 2 + ct * 2, EB - LS + ct * 0.5); }
     g.fillStyle = eCol; g.fillRect(AX - EW, ET, EW * 2, LS - ET); g.fillRect(AX - aw, LS, aw * 2, EB - LS);
     if (md.heat) { const w = 16 + 150 * Math.min(1, ne / 2 * 207 / 0.7); g.beginPath(); g.ellipse(CX + 8, LB - 5, w / 2, 5, 0, 0, TAU); g.fillStyle = '#a9b3bb'; g.fill(); g.strokeStyle = '#7f8a93'; g.lineWidth = 1; g.stroke(); }
-    for (const q of pool) if (q.on) { const ion = ION[q.k]; ball(g, q.x, q.y, ion[3], ion[2]); text(g, ion[1], q.x, q.y + 3.2, {size: ion[3] < 7 ? 8 : 9, w: 700, c: '#fff', a: 'center'}); }
+    for (const q of pool) if (q.on) { const ion = ION[q.k]; ball(g, q.x, q.y, ion[3], ion[2]); text(g, ion[1], q.x, q.y + 3.2, {size: ion[3] < 7 ? 8 : 9, tiny: true, w: 700, c: '#fff', a: 'center'}); }
     for (const b of bub) if (b.on) { const gs = GAS[b.gk]; g.beginPath(); g.arc(b.x, b.y, b.r, 0, TAU); g.fillStyle = gs[0]; g.fill(); g.strokeStyle = gs[1]; g.lineWidth = 1.3; g.stroke(); }
     for (const d of drops) if (d.on) { g.beginPath(); g.arc(d.x, d.y, 3.5, 0, TAU); g.fillStyle = '#9aa5ae'; g.fill(); }
     for (const p of puffs) if (p.on) { g.beginPath(); g.arc(p.x, p.y, 5 + p.t * 7, 0, TAU); g.fillStyle = `rgba(165,80,30,${f1(0.42 * (1 - p.t / 2.6), 3)})`; g.fill(); }
     for (const fl of flashes) if (fl.on) { g.beginPath(); g.arc(fl.x, fl.y, 4 + (0.4 - fl.t) * 26, 0, TAU); g.strokeStyle = `rgba(227,154,28,${f1(fl.t * 2.2, 3)})`; g.lineWidth = 2; g.stroke(); }
     text(g, 'cathode (−)', CX - 10, 112, {size: 11.5, w: 600, c: P.ink, a: 'right'});
     text(g, 'anode (+)', AX + 10, 112, {size: 11.5, w: 600, c: P.ink});
-    text(g, md.cat, CX - 12, 160, {size: 11.5, w: 600, c: P.s, a: 'right'});
-    text(g, md.an, AX + 12, 160, {size: 11.5, w: 600, c: P.s});
+    text(g, md.cat, CX + 12, 156, {size: 11.5, w: 600, c: P.s});
+    text(g, md.an, AX - 12, 156, {size: 11.5, w: 600, c: P.s, a: 'right'});
     // graph of products
     const A = axes(g, P, {x: 446, y: 60, w: 246, h: 150, x0: 0, x1: 10, y0: md.y0, y1: md.y1, xl: 'time / min', yl: md.gy, title: md.gt, xt: [0, 2, 4, 6, 8, 10], yt: md.yt});
     if (md.y0 < 0) line(g, A.X(0), A.Y(0), A.X(10), A.Y(0), P.ink2, 1.2);
@@ -1109,9 +1115,9 @@ function density(root) {
     // block, then the water over it so the part under water looks wet
     const sp = s * K, bx = (BX0 + BX1) / 2 - sp / 2, by = yPx(y) - sp;
     g.fillStyle = mat[2]; g.fillRect(bx, by, sp, sp); g.strokeStyle = P.a(.45); g.lineWidth = 1.5; g.strokeRect(bx, by, sp, sp);
-    if (sp > 44) text(g, `${st.m} g`, bx + sp / 2, by + sp / 2 + 4, {size: 11.5, w: 600, c: st.mat === 'steel' ? '#fff' : P.ink, a: 'center'});
     g.fillStyle = 'rgba(90,160,225,.34)'; g.fillRect(BX0, yPx(h), BX1 - BX0, BOT - yPx(h));
     line(g, BX0, yPx(h), BX1, yPx(h), P.blue, 2);
+    if (sp > 44) { const cx = bx + sp / 2, cy = by + sp / 2; rrect(g, cx - 27, cy - 10, 54, 20, 10); g.fillStyle = 'rgba(255,255,255,.94)'; g.fill(); text(g, `${st.m} g`, cx, cy + 4.5, {size: 11.5, w: 600, c: P.ink, a: 'center'}); }
     g.strokeStyle = P.ink2; g.lineWidth = 2.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(BX0 - 4, yPx(13)); g.lineTo(BX0, yPx(13)); g.lineTo(BX0, BOT); g.lineTo(BX1, BOT); g.lineTo(BX1, yPx(13)); g.lineTo(BX1 + 4, yPx(13)); g.stroke();
     // start and current water levels
     line(g, BX1 + 4, yPx(H0), BX1 + 16, yPx(H0), P.mute, 1.4, [3, 3]);
@@ -1158,7 +1164,7 @@ function refraction(root) {
   const angle = (x, y, a0, a1, rad, lab, col, flip) => { // flip puts the label on the other side of the normal
     g.beginPath(); g.arc(x, y, rad, Math.min(a0, a1), Math.max(a0, a1)); g.strokeStyle = col; g.lineWidth = 1.8; g.stroke();
     const m0 = (a0 + a1) / 2, m = flip ? Math.PI - m0 : m0, tx = x + Math.cos(m) * (rad + 16), ty = y + Math.sin(m) * (rad + 16) + 4;
-    g.font = `600 ${12 * FS}px Jost, system-ui, sans-serif`; const w = g.measureText(lab).width + 10;
+    g.font = `600 ${Math.max(12, MIN)}px Jost, system-ui, sans-serif`; const w = g.measureText(lab).width + 10;
     rrect(g, tx - w / 2, ty - 13, w, 18, 9); g.fillStyle = 'rgba(255,255,255,.92)'; g.fill();
     text(g, lab, tx, ty, {size: 12, w: 600, c: col, a: 'center'});
   };
@@ -1209,7 +1215,7 @@ function refraction(root) {
     // graph
     const A = axes(g, P, {x: 446, y: 62, w: 246, h: 258, x0: 0, x1: 90, y0: 0, y1: 90, xl: 'angle of incidence i / °', yl: 'angle of refraction r / °', title: rect ? `Air into ${name}` : `${name[0].toUpperCase() + name.slice(1)} into air`, xt: [0, 30, 60, 90], yt: [0, 30, 60, 90]});
     line(g, A.X(0), A.Y(0), A.X(90), A.Y(90), P.a(.2), 1.2, [4, 4]);
-    text(g, 'r = i', A.X(86), A.Y(86) + 14, {size: 10.5, c: P.mute, a: 'right'});
+    text(g, 'r = i', A.X(78), A.Y(86) + 5, {size: 10.5, c: P.mute, a: 'right'});
     if (rect) plot(g, A.X, A.Y, x => Math.asin(Math.sin(x * D) / n) / D, 0, 90, 60, P.s, 3);
     else {
       g.fillStyle = 'rgba(227,154,28,.12)'; g.fillRect(A.X(c), A.Y(90), A.X(90) - A.X(c), A.Y(0) - A.Y(90));
