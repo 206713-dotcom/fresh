@@ -270,6 +270,8 @@
     size();
     this.reduce = reduce;
     this.set = (name, now) => { if (!IDEAS[name]) return; apply(name, now); if (reduce || !on) step(0.016, performance.now() / 1000); };
+    // one settled drawing, nothing moving
+    this.still = name => { if (on || !IDEAS[name]) return; size(); born = -99; apply(name, true); step(1, performance.now() / 1000 + 9); };
     this.next = () => this.set(ORDER[(ORDER.indexOf(idea) + 1) % ORDER.length]);
     this.start = () => { if (on) return; on = true; size(); last = performance.now(); if (!born) born = last / 1000; if (reduce) step(0.016, last / 1000); else raf = requestAnimationFrame(frame); };
     this.stop = () => { on = false; cancelAnimationFrame(raf); };

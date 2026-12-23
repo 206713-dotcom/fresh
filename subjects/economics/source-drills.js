@@ -109,7 +109,7 @@ function sourceDrillView(id) {
   const state = revisionState('source-drills', {});
   const intro = revisionHeading('', 'Paper 2 source drills', 'Use an extract and a table to answer three questions. Allow around 15 minutes per drill.');
   if (!drill) return intro + '<div class="revision-collection">' + sourceDrills.map(item =>
-    '<section class="panel lk-drill lk-c' + item.chapter + '"><span class="lk-scene">' + EconArt.pic(EconArt.CHAPTER[item.chapter - 1]) + '</span><p class="eyebrow">Chapter ' + item.chapter + ' · 12 marks</p><h2>' + escapeHtml(item.title) + '</h2>' +
+    '<section class="panel drill-card" style="--hue:var(--ch' + (item.chapter - 1) + ')">' + EconArt.pic(EconArt.CHAPTER[item.chapter - 1]) + '<p class="eyebrow">Chapter ' + item.chapter + ' · 12 marks</p><h2>' + escapeHtml(item.title) + '</h2>' +
     link(state[item.id]?.submitted ? 'Review answers' : state[item.id] ? 'Resume drill' : 'Open drill', '#revision-drills/' + item.id, 'button primary') +
     '</section>').join('') + '</div>';
   const attempt = state[id] ?? {};

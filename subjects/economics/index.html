@@ -17,15 +17,15 @@
 <link rel="preload" as="script" href="note-visuals.js?v=study-layout-2">
 <link rel="preload" as="script" href="syllabus-notes.js">
 <link rel="preload" as="script" href="syllabus-visuals.js?v=2">
-<link rel="preload" as="script" href="site/market.js?v=look-1">
+<link rel="preload" as="script" href="site/market.js?v=chem-1">
 <link rel="preload" as="script" href="site/photo-answer.js?v=photo-review">
 <link rel="preload" as="script" href="../../fresh-ai-gate.js?v=9">
 <link rel="preload" as="script" href="../self-mark.js?v=1">
 <link rel="preload" as="script" href="site/practice.js?v=scheme-6">
-<link rel="preload" as="script" href="../fresh-cards.js?v=3">
+<link rel="preload" as="script" href="../fresh-cards.js?v=7">
 <link rel="preload" as="script" href="site/routes.js?v=native-tools-1">
 <link rel="preload" as="script" href="paper1-render.js?v=2">
-<link rel="preload" as="script" href="site/tools.js?v=look-1">
+<link rel="preload" as="script" href="site/tools.js?v=chem-1">
 <link rel="preload" as="script" href="site/lesson-video-cases.js?v=1">
 <link rel="preload" as="script" href="site/lesson-video-diagrams.js?v=1">
 <link rel="preload" as="script" href="site/lesson-video-motion.js?v=cue-visuals-1">
@@ -34,28 +34,27 @@
 <link rel="preload" as="script" href="site/lesson-model-player.js?v=look-1">
 <link rel="preload" as="script" href="site/lesson-checks.js?v=2">
 <link rel="preload" as="script" href="site/models.js?v=mint-2">
-<link rel="preload" as="script" href="site/look-art.js?v=1">
-<link rel="preload" as="script" href="site/app.js?v=look-1k">
+<link rel="preload" as="script" href="site/look-art.js?v=2">
+<link rel="preload" as="script" href="site/app.js?v=chem-1">
 <!-- /fresh-preload -->
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="EcBiz Economics: Cambridge IGCSE Economics 0455 notes, diagrams, worked examples, key terms, flashcards and questions, with exam practice and local AI marking.">
 <title>EcBiz Economics</title>
 <link rel="stylesheet" href="site/fonts.css?v=econ-13">
-<link rel="stylesheet" href="site/app.css?v=econ-13">
-<link rel="stylesheet" href="site/base.css?v=econ-13">
-<link rel="stylesheet" href="site/econ.css?v=responsive-7">
+<link rel="stylesheet" href="site/app.css?v=chem-1">
+<link rel="stylesheet" href="site/econ.css?v=chem-1">
 <link rel="stylesheet" href="site/daily-revision.css?v=1">
-<link rel="stylesheet" href="revision-tools.css?v=study-layout-1">
-<link rel="stylesheet" href="study-tools.css?v=study-layout-1">
-<link rel="stylesheet" href="answer-review.css?v=feedback-layout-1">
-<link rel="stylesheet" href="games-guis.css?v=native-tools-1">
-<link rel="stylesheet" href="site/tools.css?v=paper-source-1">
+<link rel="stylesheet" href="revision-tools.css?v=chem-1">
+<link rel="stylesheet" href="study-tools.css?v=chem-1">
+<link rel="stylesheet" href="answer-review.css?v=chem-1">
+<link rel="stylesheet" href="games-guis.css?v=chem-1">
+<link rel="stylesheet" href="site/tools.css?v=chem-1">
 <link rel="stylesheet" href="paper1.css?v=2">
 <link rel="stylesheet" href="../../photo-ocr/photo-ocr.css">
 <link rel="stylesheet" href="site/photo-answer.css?v=photo-review">
-<link rel="stylesheet" href="site/lesson-models.css?v=mint-1">
-<link rel="stylesheet" href="site/lesson-video.css?v=time-controls-1">
+<link rel="stylesheet" href="site/lesson-models.css?v=chem-1">
+<link rel="stylesheet" href="site/lesson-video.css?v=chem-1">
 <link rel="stylesheet" href="../ecbiz-intro.css?v=1">
 <script>
 /* The entrance film plays when you open Economics from Fresh (#enter), or on the first visit of a session with no address. */
@@ -65,46 +64,64 @@
 </script>
 <script defer src="../ecbiz-intro.js?v=1" data-subject="economics"></script>
 <link rel="stylesheet" href="../science-loading.css?v=1">
-<link rel="stylesheet" href="site/theme.css?v=mint-7">
-<link rel="stylesheet" href="site/look.css?v=2">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
+<link rel="stylesheet" href="../format.css?v=1">
+<link rel="stylesheet" href="site/theme.css?v=chem-1">
 </head>
 <body>
 <div id="ebIntro" aria-hidden="true"><div id="ebIntroSky"></div><canvas id="ebIntroGL"></canvas><p id="ebIntroCap"><b></b><span></span></p><button type="button" id="ebIntroSkip" tabindex="-1">Skip</button></div>
 
+<nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#start">EcBiz Economics</a>
+</nav>
 <header class="bar course-bar" id="bar" hidden>
-  <div class="course-brand">
-    <a href="../../" aria-label="Fresh homepage"><img src="../../fresh-bright.svg" width="32" height="32" alt=""></a>
-    <a href="#start">EcBiz Economics</a>
+  <nav class="tabs" aria-label="Course">
+    <a href="#economics" title="Cambridge IGCSE Economics 0455" style="--hue:#2f9c83">IGCSE</a>
+    <a href="#a-level" title="A Level Economics, Cambridge 9708" style="--hue:#7560bd">A Level</a>
+  </nav>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="Search lessons and terms" autocomplete="off" aria-label="Search lessons and terms">
+    <div class="results" id="results" hidden></div>
   </div>
   <nav class="course-links" aria-label="Economics">
-    <a class="tool course-wide-link" href="#start">Home</a>
-    <a class="tool" href="#economics">Lessons</a>
-    <a class="tool" href="#a-level" title="A Level Economics, Cambridge 9708">A Level</a>
-    <a class="tool tool-practice" href="#practice">Practice</a>
-    <a class="tool" href="#flashcards">Flashcards</a>
-    <a class="tool course-wide-link" href="#tool/revision-test">Mocks</a>
-    <a class="tool course-wide-link" href="#tool/revision-checklist">Checklist</a>
+    <a class="tool" href="#economics" title="All seven chapters and their lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6.5a2 2 0 0 1 2 2V20a1.5 1.5 0 0 0-1.5-1.5H4z"/><path d="M20 5.5h-6.5a2 2 0 0 0-2 2V20a1.5 1.5 0 0 1 1.5-1.5H20z"/></svg><span>Lessons</span></a>
+    <a class="tool" href="#practice" title="Exam questions on any topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="m8.5 12 2.2 2.2L15.5 9.5"/></svg><span>Practice</span></a>
+    <a class="tool course-wide-link" href="#models" title="Live diagrams and every exam diagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4v15.5H20"/><path d="m7.5 7 9.5 9M7.5 16 17 7"/></svg><span>Diagrams</span></a>
+    <a class="tool" href="#flashcards" title="Flashcards with spaced review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="4" width="13" height="10" rx="2"/><path d="M4.5 8v9a2 2 0 0 0 2 2h10"/></svg><span class="long">Flashcards</span><span class="short">Cards</span></a>
+    <a class="tool" href="#tool/revision-test" title="Timed mock exams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.6 1.8M9.5 2.8h5"/></svg><span>Mocks</span></a>
+    <a class="tool course-wide-link" href="../../planner.html" title="Your mock revision timetable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8.5 14l2 2 4-3.5"/></svg><span>Planner</span></a>
     <details class="course-more" id="course-more">
-      <summary class="tool">More</summary>
+      <summary class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></summary>
       <div class="course-menu">
-        <a class="course-compact-link" href="#tool/revision-test">Mocks</a>
-        <a class="course-compact-link" href="#tool/revision-checklist">Checklist</a>
-        <a href="#models">Diagrams</a>
-        <a href="#films">Worked examples</a>
-        <a href="../key-notes/#economics">Key notes</a>
-        <a href="#terms">Key terms</a>
-        <a href="#quiz">Quick quiz</a>
-        <a href="#record">My progress</a>
-        <a href="#tool/games">Games</a>
-        <a href="#tools">All tools</a>
+        <section><h2>Revise</h2>
+          <a href="#tool/revision-review">Revise today</a>
+          <a class="course-compact-link" href="../../planner.html">Planner</a>
+          <a class="course-compact-link" href="#models">Diagrams</a>
+          <a href="#tool/revision-checklist">Syllabus checklist</a>
+          <a href="../key-notes/#economics">Key notes</a>
+          <a href="#terms">Key terms</a>
+          <a href="#films">Worked examples</a>
+        </section>
+        <section><h2>Practise</h2>
+          <a href="#quiz">Quick quiz</a>
+          <a href="#tool/revision-diagrams">Diagram practice</a>
+          <a href="#tool/revision-drills">Source drills</a>
+          <a href="#tool/revision-corrections">Mock corrections</a>
+          <a href="#tool/revision-mistakes">Mistakes log</a>
+          <a href="#tool/revision-papers">Past papers</a>
+        </section>
+        <section><h2>More</h2>
+          <a href="#record">My progress</a>
+          <a href="#tool/games">Games</a>
+          <a href="#tools">All tools</a>
+          <a href="#tool/sources">Sources</a>
+          <a href="../../privacy.html">Privacy notice</a>
+        </section>
       </div>
     </details>
   </nav>
-  <div class="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-    <input id="q" type="search" placeholder="Search lessons or terms" autocomplete="off" aria-label="Search lessons or terms">
-    <div class="results" id="results" hidden></div>
-  </div>
 </header>
 <div class="science-loading" id="science-loading" data-subject="Economics">
   <div>
@@ -122,36 +139,23 @@
 <section class="start" id="start" aria-label="Economics home">
  <div class="hero">
   <div class="start-copy">
-   <p class="eyebrow">Cambridge IGCSE Economics · 0455</p>
+   <p class="eyebrow">Cambridge IGCSE Economics 0455</p>
    <h1>EcBiz Economics</h1>
    <p class="lede">Clear notes, live diagrams and exam practice for every part of the syllabus.</p>
    <div class="start-cta">
-    <a class="btn" href="#tool/revision-review">Revise today <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="btn ghost" href="#economics">Browse lessons</a>
-    <a class="btn ghost" href="#practice">Start practice</a>
+    <a class="btn" href="#economics">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn ghost" href="#tool/revision-review">Revise today</a>
     <a class="btn ghost" href="#a-level">A Level</a>
     <a class="btn ghost" href="../key-notes/#economics">Key notes</a>
    </div>
   </div>
-  <div class="lk-town-box" id="lkTown"></div>
- </div>
- <nav class="start-picks" aria-label="Jump in">
-  <a href="#economics" data-pic="town"><b>Lessons</b><small>Six chapters, step by step</small></a>
-  <a href="#models" data-pic="easel"><b>Diagrams</b><small>Move the curves yourself</small></a>
-  <a href="#flashcards" data-pic="notes"><b>Flashcards</b><small>Key terms in minutes</small></a>
-  <a href="#tool/revision-test" data-pic="clock"><b>Mocks</b><small>Timed, exam style</small></a>
- </nav>
- <section class="lk-model" aria-label="Live market model">
-  <div class="orb-ctl">
-   <h2 class="orb-name" id="mkName" aria-live="polite"></h2>
-   <p id="mkSay"></p>
+  <section class="start-model" aria-label="Live market model">
+   <canvas id="market" role="img" aria-label="A supply and demand diagram with buyers and sellers trading at the equilibrium price. Choose an idea to see the diagram change."></canvas>
    <div class="orb-chips" id="mkChips" role="group" aria-label="Choose an idea to show"></div>
    <p class="orb-key" id="mkKey"></p>
-   <p class="lk-model-note">The model uses illustrative data.</p>
-  </div>
-  <div class="lk-model-board"><canvas id="market" role="img" aria-label="A live supply and demand diagram with buyers and sellers trading at the equilibrium price. It changes to show one idea at a time."></canvas></div>
- </section>
- <div class="home-more" id="homeMore"></div>
+   <p class="mk-say"><b id="mkName" aria-live="polite"></b> <span id="mkSay"></span></p>
+  </section>
+ </div>
 </section>
 
 <main id="view" tabindex="-1" hidden></main>
@@ -164,15 +168,15 @@
 <script src="note-visuals.js?v=study-layout-2"></script>
 <script src="syllabus-notes.js"></script>
 <script src="syllabus-visuals.js?v=2"></script>
-<script src="site/market.js?v=look-1"></script>
+<script src="site/market.js?v=chem-1"></script>
 <script src="site/photo-answer.js?v=photo-review"></script>
 <script src="../../fresh-ai-gate.js?v=9"></script>
 <script src="../self-mark.js?v=1"></script>
 <script src="site/practice.js?v=scheme-6"></script>
-<script src="../fresh-cards.js?v=3"></script>
+<script src="../fresh-cards.js?v=7"></script>
 <script src="site/routes.js?v=native-tools-1"></script>
 <script src="paper1-render.js?v=2"></script>
-<script src="site/tools.js?v=look-1"></script>
+<script src="site/tools.js?v=chem-1"></script>
 <script src="site/lesson-video-cases.js?v=1"></script>
 <script src="site/lesson-video-diagrams.js?v=1"></script>
 <script src="site/lesson-video-motion.js?v=cue-visuals-1"></script>
@@ -181,9 +185,8 @@
 <script src="site/lesson-model-player.js?v=look-1"></script>
 <script src="site/lesson-checks.js?v=2"></script>
 <script src="site/models.js?v=mint-2"></script>
-<script src="site/look-art.js?v=1"></script>
-<script>EconArt.home();</script>
-<script src="site/app.js?v=look-1k"></script>
+<script src="site/look-art.js?v=2"></script>
+<script src="site/app.js?v=chem-1"></script>
 <script src="../../figs/words.js?v=2" data-subject="economics" defer></script>
 </body>
 </html>

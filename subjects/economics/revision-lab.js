@@ -165,7 +165,7 @@ function revisionHub() {
     '</div><span class="revision-edition">2027–2029 syllabus</span></header><div class="revision-tool-groups">' +
     groups.map(([title, tools]) => '<section class="revision-tool-group"><h2>' + escapeHtml(title) + '</h2>' +
       tools.map(([, name, description, href]) => '<a class="revision-tool-card" href="' + href + '">' +
-        '<span class="lk-scene">' + EconArt.pic(EconArt.toolPic(href.slice(1))) + '</span><h3>' + escapeHtml(name) + '</h3>' +
+        EconArt.pic(EconArt.toolPic(href.slice(1))) + '<h3>' + escapeHtml(name) + '</h3>' +
         '<p>' + escapeHtml(description) + '</p><span class="revision-tool-arrow" aria-hidden="true">→</span></a>').join('') +
       '</section>').join('') + '</div></div>';
 }
@@ -350,7 +350,7 @@ function revisionMockLabel(mode, paper) {
 function revisionMockPicker(mode, title, timing, original, completed) {
   const remaining = Array.from({length:mockPaperCount}, (_, index) => index + 1)
     .filter(paper => !completed.has(fixedMockKey({mode, paper})));
-  const header = '<span class="lk-scene">' + EconArt.pic(mode === 'p1' ? 'containers' : 'papers') + '</span><h3>' + title + '</h3><p>' + timing + '</p><p>' + (remaining.length
+  const header = EconArt.pic(mode === 'p1' ? 'containers' : 'papers') + '<h3>' + title + '</h3><p>' + timing + '</p><p>' + (remaining.length
     ? remaining.length + ' of ' + mockPaperCount + ' numbered mocks remaining.'
     : 'All ' + mockPaperCount + ' numbered mocks completed.') + '</p>';
   const options = remaining.map(paper => '<option value="' + paper + '">Mock ' + pad(paper) + '</option>');
