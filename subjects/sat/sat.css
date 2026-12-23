@@ -5,7 +5,7 @@
    test guide · screen sizes. */
 
 :root {
-  --tone: #6b8ce6; --ink: #0b1a3c; --ink-2: #3d4d70; --ink-3: #566585;
+  --tone: #6b8ce6; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='34' cy='38' r='9'/%3E%3Ccircle cx='62' cy='38' r='9'/%3E%3Ccircle cx='90' cy='38' r='9'/%3E%3Ccircle cx='34' cy='66' r='9'/%3E%3Ccircle cx='62' cy='66' r='9' fill='%23fff' fill-opacity='.4'/%3E%3Ccircle cx='90' cy='66' r='9'/%3E%3Cpath d='M150 220c16-60 40-60 76-6M150 226h80'/%3E%3C/svg%3E"); --ink: #0b1a3c; --ink-2: #3d4d70; --ink-3: #566585;
   --royal: #2450b4; --link: #1f4fc0; --gold: #ffc93c; --gold-ink: #7a5200; --gold-tint: #fff4d6; --navy: #0b1a3c;
   --math: "Source Serif 4", "Cambria Math", Georgia, serif; --r: 1rem;
 }

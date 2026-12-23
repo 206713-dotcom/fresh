@@ -1,6 +1,6 @@
 /* Fresh Geography: its own few rules on top of ../format.css, the layout it shares with Chemistry (asked for by Linze, 23 December 2026: "appealing and simple").
    1 colours and bar  2 first screen  3 pictures  4 lessons  5 case studies  6 diagrams, glossary, cards  7 smaller screens (mock papers: css/mock.css) */
-:root { --tone: #5aa7a2; --p1: #2f6b4a; --p2: #1b6a86; --p4: #7a5512; --sk: #4a5a8a; --ink-3: #56645d; }
+:root { --tone: #8fae57; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 70c20-34 62-40 88-14s16 60-18 62-86-10-70-48z'/%3E%3Cpath d='M36 72c12-20 38-24 54-8s8 34-12 36-52-6-42-28z'/%3E%3Cpath d='M150 190c26-30 74-22 88 6s-14 46-46 44-62-22-42-50z'/%3E%3Cpath d='M168 196c14-16 44-12 52 4s-8 24-28 22-34-10-24-26z'/%3E%3Cpath d='M170 50c12-10 18 10 30 0s18 10 30 0'/%3E%3C/svg%3E"); --p1: #2f6b4a; --p2: #1b6a86; --p4: #7a5512; --sk: #4a5a8a; --ink-3: #56645d; }
 
 /* 1. colours and bar */
 .bar .search { flex: 1 1 200px; max-width: 320px; } .bar .search input, .bar .tool { height: 40px; } .bar .search input { font-size: 15px; } .search svg { top: 12px; } .bar .tool { font-size: 15px; }

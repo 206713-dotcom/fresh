@@ -1,6 +1,6 @@
 /* Fresh Drama in Chemistry's format (asked for by Linze, 23 December 2026: "appealing and simple"). ../../format.css gives the layout; these are the few rules
    that are Drama's own: the bar and its menu, where the marks are, and how wide screens are used. Loaded last. */
-:root { --tone: #a274c4; --hue: var(--accent); }
+:root { --tone: #a274c4; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 34c20 8 40 8 60 0 2 40-8 60-30 66-22-6-32-26-30-66zM42 56h10M66 56h10M46 76c8 8 18 8 26 0'/%3E%3Cpath d='M168 172l24-14 12 20-24 14zM176 196l-20 32M196 188l30 34'/%3E%3C/svg%3E"); --hue: var(--accent); }
 .tab-al { --hue: var(--clay); }
 .bar { zoom: var(--z); gap: 8px; } .bar .tabs { flex: none; margin: 0; } .bar .search { flex: 1 1 150px; max-width: 300px; min-width: 120px; margin-right: auto; }
 .bar .tool, .bar .tabs a { flex: none; } .bar .tool { padding: 0 10px; gap: 6px; }

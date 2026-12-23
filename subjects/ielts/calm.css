@@ -1,5 +1,5 @@
 /* IELTS: the site's own few rules in Chemistry's format (asked for by Linze, 23 December 2026: "appealing and simple"). Loaded last, after ../format.css, which gives the layout. */
-:root { --tone: #2f9c90; --ink-3: #4f6f73; }
+:root { --tone: #2f9c90; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 40h56a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H50l-16 14V84H24a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z'/%3E%3Cpath d='M150 220v-14h20v-14h20v-14h20v-14h20'/%3E%3C/svg%3E"); --ink-3: #4f6f73; }
 .kicker, .page-head.has-qa p.kicker { color: color-mix(in srgb, var(--hue, var(--accent)) 76%, #06121c); }
 .chip { height: 36px; font-size: 14.5px; } .chip svg, .btn svg { flex: none; } .chip svg { margin-left: 6px; }
 /* the steps: up to the student's band in deep green, the rest pale */

@@ -1,5 +1,5 @@
 /* Fresh Biology: the few rules that keep the pages short and calm (asked for by Linze, 23 December 2026: "appealing and simple"). Loaded last, after ../format.css, which gives the layout. */
-:root { --tone: #5fae6c; }
+:root { --tone: #5fae6c; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 90c-4-40 24-66 66-62 4 42-22 70-66 62zM30 90l44-42'/%3E%3Ccircle cx='190' cy='190' r='30'/%3E%3Ccircle cx='196' cy='184' r='9'/%3E%3C/svg%3E"); }
 .board-more { margin: 26px 0 0; }
 .board-more a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 500 17px/1.4 var(--display); color: var(--ink); text-underline-offset: 4px; }
 .board-more svg { width: 18px; height: 18px; flex: none; }

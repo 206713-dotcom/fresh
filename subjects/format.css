@@ -2,7 +2,8 @@
    topics as wide blocks, lessons as white cards, and a lesson in three columns. Asked for by Linze, 23 December 2026: "keep
    everything like chemistry format - it's the simplest". Load it after the site's own styles, then give the site its colour with
    --tone on :root and put a drawing with class "qa" first inside a header ("has-qa"). Every other colour here is made from --tone
-   and from --hue, which a topic's page or block sets for itself.
+   and from --hue, which a topic's page or block sets for itself. --motif is the site's own small touch: a tile of faint white line
+   drawings on the ground, so each subject is told apart at a glance (Linze: "only like a tiny bit difference").
    1 ground and bar  2 small labels  3 page headers  4 topics and lessons  5 a lesson  6 questions and lists  7 wide  8 tablets  9 phones */
 :root {
   --z: 1; --tone: #3d8fe0;
@@ -13,7 +14,7 @@
 
 /* 1. the ground: one soft colour from the top down, and one light bar */
 body { background: var(--wash); }
-body::before { background: radial-gradient(60vmax 60vmax at 88% -14%, rgba(255, 250, 232, .8), rgba(255, 250, 232, 0) 62%), linear-gradient(180deg, color-mix(in srgb, var(--tone) 62%, #fff) 0, color-mix(in srgb, var(--tone) 40%, #fff) 30%, var(--wash) 64%, var(--wash-2) 100%); }
+body::before { background: var(--motif, linear-gradient(transparent, transparent)), radial-gradient(60vmax 60vmax at 88% -14%, rgba(255, 250, 232, .8), rgba(255, 250, 232, 0) 62%), linear-gradient(180deg, color-mix(in srgb, var(--tone) 62%, #fff) 0, color-mix(in srgb, var(--tone) 40%, #fff) 30%, var(--wash) 64%, var(--wash-2) 100%); }
 .bar { background: rgba(255, 255, 255, .88); border: 0; box-shadow: 0 1px 0 rgba(15, 40, 60, .08); }
 
 /* the open page in the bar is a white pill, nothing more */

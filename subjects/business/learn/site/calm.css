@@ -1,7 +1,7 @@
 /* EcBiz Business in Chemistry's format (asked for by Linze, 23 December 2026: "appealing and simple"). Loaded last, after ../../format.css,
    which gives the layout; this file has the site's colour, its bar and menu, and the few parts only Business has. */
 /* --hue is the colour of small text on a page that belongs to no section; the pictures' ground there is the tone */
-:root { --tone: #dca93c; --hue: #7c5a0e; --bnav-h: 0px; --ink-3: #55685d; --ch0: #2c7049; --ch1: #9a5313; --ch2: #9b3f57; --ch3: #2f649e; --ch4: #7d6009; --ch5: #1d6b5f; } .page:not([style*="--hue"]) :is(.page-head.has-qa, .ps-cta-card) { --hue: var(--tone); }
+:root { --tone: #dca93c; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 92V66h16v26M54 92V50h16v42M80 92V32h16v60M20 92h84'/%3E%3Cpath d='M154 182h64v40h-64zM174 182v-10h24v10M154 200h64'/%3E%3C/svg%3E"); --hue: #7c5a0e; --bnav-h: 0px; --ink-3: #55685d; --ch0: #2c7049; --ch1: #9a5313; --ch2: #9b3f57; --ch3: #2f649e; --ch4: #7d6009; --ch5: #1d6b5f; } .page:not([style*="--hue"]) :is(.page-head.has-qa, .ps-cta-card) { --hue: var(--tone); }
 html[data-theme="sepia"] { --tone: #b98f4e; } html[data-theme="blueprint"] { --tone: #5b9bd0; } html[data-theme="sakura"] { --tone: #e08aa2; }
 :where(#view) .kicker, .page-head.has-qa p.kicker { color: color-mix(in srgb, var(--hue) 45%, #06121c); }
 .page-head.has-qa > .qa > svg, .topic-no > .qa > svg, .ps-cta-card > .qa > svg, .lect-head > .qa > svg { display: block; width: 100%; height: 100%; }

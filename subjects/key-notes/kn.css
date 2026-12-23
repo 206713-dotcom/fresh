@@ -2,7 +2,7 @@
    these are the bar, the cards of notes, the dark screen and print. --hue and --hue2 come from subjects.js. */
 :root {
   --display: "Jost", "Avenir Next", "Century Gothic", system-ui, sans-serif; --body: "Source Serif 4", "Iowan Old Style", Georgia, serif;
-  --hue: #3f7a2f; --hue2: #7a5ad6; --tone: color-mix(in srgb, var(--hue) 58%, #fff); --bar: 60px;
+  --hue: #3f7a2f; --hue2: #7a5ad6; --tone: color-mix(in srgb, var(--hue) 58%, #fff); --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='26' y='30' width='70' height='50' rx='8'/%3E%3Cpath d='M38 48h44M38 62h28'/%3E%3Cpath d='M178 164h30v58l-15-12-15 12z'/%3E%3C/svg%3E"); --bar: 60px;
   --card: #fff; --ink: #18221c; --ink-2: #435047; --line: rgba(20, 34, 26, .15); --line-2: rgba(20, 34, 26, .08);
   --on: color-mix(in srgb, var(--hue) 74%, #06121c); --tint: color-mix(in srgb, var(--hue) 9%, #fff); --pen: color-mix(in srgb, var(--hue) 22%, #fff);
   --warn: #fff0d6; --warn-k: #8a4a00;

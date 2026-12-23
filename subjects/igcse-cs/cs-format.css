@@ -1,5 +1,5 @@
 /* Computer Science's colour, and the few rules on top of ../format.css that only this site needs. Loaded last. */
-:root { --tone: #2fa596; }
+:root { --tone: #2fa596; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M46 34L24 58l22 24M82 34l22 24-22 24'/%3E%3Cpath d='M150 180h26l14 14h32M150 208h40'/%3E%3Ccircle cx='228' cy='194' r='6'/%3E%3Ccircle cx='196' cy='208' r='6'/%3E%3C/svg%3E"); }
 .toolcard small { margin-top: 2px; } .page-fine { margin-top: 20px; text-align: center; }
 .page > .stage-head + .film-strip { margin-top: 0; } .page > .ps-cta { margin-top: 26px; } .page:has(> .topic) > .ps-cta { margin-top: 10px; }
 .page:has(> .topic) { gap: 14px; } .page:has(> .topic) > .paper-h { margin-top: 10px; }

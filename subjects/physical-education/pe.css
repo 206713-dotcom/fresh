@@ -5,7 +5,7 @@
 
 /* 1. colours */
 :root {
-  --tone: #5d9d6d; --hue: #2f8a55; --ink: #14291d; --ink-2: #3e5246; --ink-3: #56695d; --muted: var(--ink-3); --faint: var(--ink-3); --tint: var(--card-2); --line-3: rgba(20, 41, 29, .26); --ok: #1c7a45; --ok-soft: #e0f4e9;
+  --tone: #5d9d6d; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='22' y='34' width='92' height='52' rx='26'/%3E%3Crect x='36' y='46' width='64' height='28' rx='14'/%3E%3Ccircle cx='190' cy='192' r='26'/%3E%3Cpath d='M190 166v52M164 192h52'/%3E%3C/svg%3E"); --hue: #2f8a55; --ink: #14291d; --ink-2: #3e5246; --ink-3: #56695d; --muted: var(--ink-3); --faint: var(--ink-3); --tint: var(--card-2); --line-3: rgba(20, 41, 29, .26); --ok: #1c7a45; --ok-soft: #e0f4e9;
   /* the track film (course-editions/opening.js) reads all of these, and does not play if one is missing */
   --gallery-bg: #bfe0e6; --gallery-card: #fff; --gallery-deep: #a9421f; --gallery-inset: #8f3518; --gallery-ink: #14261b; --gallery-muted: #455745; --gallery-wash: #fbf0cf; --gallery-line: #c4d0b5;
   --gallery-accent: #c8522d; --gallery-action: #a9421f; --gallery-action-ink: #fcfdf7; --gallery-gold: #ffd24a; --gallery-night: #1d5a3a;

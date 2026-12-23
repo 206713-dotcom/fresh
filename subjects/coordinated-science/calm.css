@@ -1,5 +1,5 @@
 /* Coordinated Science's few own rules over ../format.css: its colour, and how the bar and pages fit smaller screens. Loaded last. */
-:root { --tone: #45b58c; }
+:root { --tone: #45b58c; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M44 28v24L26 90h48L56 52V28M40 28h20'/%3E%3Cellipse cx='190' cy='190' rx='38' ry='14'/%3E%3Cellipse cx='190' cy='190' rx='38' ry='14' transform='rotate(60 190 190)'/%3E%3Cellipse cx='190' cy='190' rx='38' ry='14' transform='rotate(120 190 190)'/%3E%3C/svg%3E"); }
 .page-head.has-qa > .qa.is-row > svg { height: 100%; } .topic-no > .qa { max-height: 128px; } .page-head .tier { background: rgba(12, 42, 26, .09); }
 .lect-head.has-qa > .qa { max-height: 200px; } .page > .stage-head, .page > .page-head { margin-bottom: 0; } .stage-head .page-head { margin: 0; } .page > .film-strip { margin-bottom: 0; } .sheet > .film-strip { margin: 18px 0 0; }
 .page-head.is-slim { min-height: 190px; padding-top: 22px; padding-bottom: 22px; }
