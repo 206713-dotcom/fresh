@@ -170,7 +170,7 @@ route();
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const tick = (on) => `<span class="tick${on ? ' is-done' : ''}">${TICK}${on ? '<span class="sr">Done</span>' : ''}</span>`;
 // the picture of a topic or a page in full colour (art.js)
-const pic = (id) => `<span class="pic" style="${ground(id)}" aria-hidden="true">${scene(id, 'strip')}</span>`;   // the whole picture, its ground running on to the sides
+const pic = (id, tall) => `<span class="pic${tall ? ' tall' : ''}" style="${ground(id)}" aria-hidden="true">${scene(id, 'strip')}</span>`;   // the whole picture, its ground running on to the sides; tall: larger, filling a tall block
 const ground = (id) => `--field:${field(id)}`;
 const crumbs = (...list) => `<nav class="crumbs" aria-label="Where you are">${[['#/', 'PE'], ...list].map(([a, b], i, all) => (i === all.length - 1 ? `<span aria-current="page">${esc(b)}</span>` : `<a href="${a}">${esc(b)}</a>`)).join('')}</nav>`;
 // the scene a page opens on, with its small label, title and one sentence; `foot` is what is done, along the bottom
@@ -230,7 +230,7 @@ function paperPage(p) {
   p = +p; const P = PAPERS[p], d = done(), o = p === 1 ? 2 : 1;
   view.innerHTML = `<div class="page ${P.cls}">${crumbs(['', P.short])}
     ${head({ art: P.art, kicker: `${P.short} · 1 hour 15 minutes · 78 marks · 30% of the GCSE`, title: P.title, text: esc(P.blurb), foot: progress(inPaper(p), d) })}
-    ${P.sections.map((code, i) => { const [name, art] = SECTIONS[code], list = inSection(code); return list.length ? `<section class="topic panel ${i === 3 ? 'neac' : P.cls}"><a class="topic-no" href="${sectionHref(code)}" tabindex="-1" aria-hidden="true">${pic(art)}</a><div class="topic-main"><h2><a href="${sectionHref(code)}">${esc(name)}</a><small>${list.length} topic${list.length > 1 ? 's' : ''}</small></h2>
+    ${P.sections.map((code, i) => { const [name, art] = SECTIONS[code], list = inSection(code); return list.length ? `<section class="topic panel ${i === 3 ? 'neac' : P.cls}"><a class="topic-no" href="${sectionHref(code)}" tabindex="-1" aria-hidden="true">${pic(art, list.length > 5)}</a><div class="topic-main"><h2><a href="${sectionHref(code)}">${esc(name)}</a><small>${list.length} topic${list.length > 1 ? 's' : ''}</small></h2>
       ${lanes(list, d)}</div></section>` : ''; }).join('')}
     <div class="ps-cta">${[['#/mock', 'mock', `A ${P.short} mock`, 'Timed, with the mark scheme.', 'p2c'], ['#/terms/cards', 'terms', 'Flashcards', 'Every key term, one card at a time.', 'p1c'], p === 1 ? ['#/formulas', 'formulas', 'Formulas and data', 'Cardiac output, training zones, levers.', 'neac'] : ['#/guide', 'guide', 'Exam guide', 'How 6 and 9 mark answers are levelled.', 'neac'], [`#/p${o}`, PAPERS[o].art, PAPERS[o].short, esc(PAPERS[o].blurb), PAPERS[o].cls]].map(card).join('')}</div>
   </div>`;
