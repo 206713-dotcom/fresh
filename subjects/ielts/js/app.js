@@ -91,7 +91,12 @@
 
   /* ---------- start screen: the band calculator ---------- */
   const SK = [['L', 'Listening'], ['R', 'Reading'], ['W', 'Writing'], ['S', 'Speaking']];
-  let bandBuilt = false;
+  const BANDS = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
+  let bandBuilt = false, bandAt = 6.5;
+  function bandShow(b) {   // the student stands on the step of this band; the arrows only move the picture, the calculator saves the target
+    const scene = $('#scene'); bandAt = b; $('#bandName').textContent = 'Band ' + (b % 1 ? b.toFixed(1) : b);
+    if (scene.firstChild) ART.moveTo(scene, b); else scene.innerHTML = ART.climb({ band: b });
+  }
   function bandPaint() {
     const t = store.get('ielts.target', { L: 6.5, R: 6.5, W: 6, S: 6.5 }), fmt = b => (b % 1 ? b.toFixed(1) : String(b));
     if (!bandBuilt) {
@@ -100,15 +105,26 @@
       $('#bandRows').addEventListener('input', e => { const i = e.target.closest('[data-band]'); if (!i) return; const cur = store.get('ielts.target', { L: 6.5, R: 6.5, W: 6, S: 6.5 }); cur[i.dataset.band] = +i.value; store.set('ielts.target', cur); bandPaint(); });
     }
     SK.forEach(([k]) => { $(`[data-bandv="${k}"]`).textContent = fmt(t[k]); });
-    const all = SH.overall(SK.map(([k]) => t[k])), scene = $('#scene');
+    const all = SH.overall(SK.map(([k]) => t[k]));
     $('#bandOverall').textContent = fmt(all);
-    if (scene.firstChild) ART.moveTo(scene, all); else scene.innerHTML = ART.climb({ band: all });   // the student stands on the step of the overall band
+    bandShow(all);
     $('#bandNote').innerHTML = `Band ${fmt(t.L)} in Listening is about <b>${SH.need('L', t.L)}</b> right out of 40. Band ${fmt(t.R)} in Reading is about <b>${SH.need('R', t.R)}</b> out of 40.`;
   }
-  function startShow() { startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; bandPaint(); }
+  function startShow() {
+    startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
+    if (!bandBuilt) FreshStart.scene({ order: BANDS, now: () => bandAt, set: bandShow });
+    bandPaint();
+    const last = BY[store.get('ielts.last', '')]; FreshStart.go(last && { href: '#' + last.id, code: last.code, title: last.title });
+    FreshStart.cards([
+      [TESTS, ART.tool('room'), 'Test Room', 'Full practice tests with the real timings, marked for you.'],
+      ['#bands', ART.tool('study'), 'Band calculator', 'What each skill needs for the overall band you want.'],
+      ['#flashcards', ART.tool('cards'), 'Flashcards', 'Terms you miss come back sooner.'],
+      ['#glossary', ART.tool('glossary'), 'Glossary', 'Every IELTS term, in one searchable list.']]);
+  }
   function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; }
   function paint() {
     $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
+    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b></a>`).join('');
   }
 
   /* ---------- what to study next: from the last practice test (the Test Room saves it) ---------- */
@@ -173,7 +189,7 @@
   function vHome() {
     document.title = 'IELTS | Fresh';
     const all = SH.overall(SK.map(([k]) => store.get('ielts.target', { L: 6.5, R: 6.5, W: 6, S: 6.5 })[k]));
-    view.innerHTML = `<div class="page">${band({ crumbs: [['#start', 'IELTS'], ['', 'All lessons']], kicker: 'Four skills, one band each', h1: 'IELTS Academic', p: 'Pick a part, then a topic, then a lesson.', art: ART.climb({ band: all, plain: true }), more: `<div class="hm-row"><a class="chip" href="#start">Band calculator ${ARROW}</a></div>${meter(ALL.filter(l => done.has(l.id)).length, ALL.length)}` })}
+    view.innerHTML = `<div class="page">${band({ crumbs: [['#start', 'IELTS'], ['', 'All lessons']], kicker: 'Four skills, one band each', h1: 'IELTS Academic', p: 'Pick a part, then a topic, then a lesson.', art: ART.climb({ band: all, plain: true }), more: `<div class="hm-row"><a class="chip" href="#bands">Band calculator ${ARROW}</a></div>${meter(ALL.filter(l => done.has(l.id)).length, ALL.length)}` })}
       ${resume()}${studyNext()}
       <div class="board" style="--n:${IDX.stages.length}">${IDX.stages.map(S => `<section class="col panel" style="${hue(S)}" aria-label="${S.label}"><div class="col-head">${ART.skill(S.id)}<h2><a href="#${S.hash}">${S.label}</a></h2><p>${S.years}</p></div><ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`).join('')}</div>
       <div class="ps-cta">${[[TESTS, ART.tool('room'), 'Test Room', 'Full practice tests with the real timings, marked for you.'], ['#flashcards', ART.tool('cards'), 'Flashcards', 'Terms you miss come back sooner.'], ['#glossary', ART.tool('glossary'), 'Glossary', 'Every IELTS term, in one searchable list.']].map(([h, a, n, w]) => `<a class="ps-cta-card panel" href="${h}">${a}<b>${n}</b><span>${w}</span></a>`).join('')}</div>
@@ -322,6 +338,7 @@
     cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); if (window.speechSynthesis) speechSynthesis.cancel(); document.title = 'IELTS | Fresh';
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     if (!h || h === 'start' || h === 'enter') return startShow();
+    if (h === 'bands') { startShow(); const d = $('#bandNoteBox'); if (!d.open) { d.showModal(); d.addEventListener('close', () => { if (here('bands')) history.replaceState(null, '', '#start'); }, { once: true }); } return; }
     startHide(); let st = null;
     if (h === 'ielts') vHome(); else if (h === 'about') vAbout(); else if (h === 'glossary') vGloss(); else if (h === 'flashcards') vCards();
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h]); st = BY[h].stage.hash; } else vHome();
