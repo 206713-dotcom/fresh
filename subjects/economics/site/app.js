@@ -203,26 +203,33 @@
 
   /* ---------- start screen ---------- */
   // the market is drawn still; it moves for a while when the student picks an idea
-  let mk = null, mkTimer = 0;
+  let mk = null, mkTimer = 0, mkAt = 'equilibrium';
   function mkLabel(id, o) {
-    $('#mkName').textContent = o.label + '.';
+    mkAt = id; $('#mkName').textContent = o.label;
     const lesson = BY[{ equilibrium: 'l2880', demand: 'l2875', supply: 'l2877', ceiling: 'l2888', flow: 'l2922', trade: 'l2944' }[id]];
     $('#mkSay').textContent = `${lesson?.blurb || ''} The numbers are made up.`;
     $('#mkKey').innerHTML = o.key.map(k => `<span><i style="background:${k[1]}"></i>${esc(k[0])}</span>`).join('');
-    $$('#mkChips button').forEach(b => { const on = b.dataset.v === id; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
+    $$('#mkChips button').forEach(b => { const on = b.dataset.v === id; b.setAttribute('aria-pressed', String(on)); });
   }
   function mkPlay() { clearTimeout(mkTimer); mk.start(); mkTimer = setTimeout(() => mk.stop(), 14000); }
   function startShow() {
     document.title = 'EcBiz Economics';
-    startEl.hidden = false; view.hidden = true; view.innerHTML = '';
+    startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
+    const last = BY[store.get('econ.last', '')]; FreshStart.go(last && { href: '#' + last.id, code: last.code, title: last.title });
+    FreshStart.cards([
+      ['#tool/revision-review', EconArt.pic('easel'), 'Revise today', 'What is due for another look, picked for you.'],
+      ['#practice', EconArt.pic('ledger'), 'Exam practice', 'Paper 1 and Paper 2 questions, marked as you go.'],
+      ['../key-notes/#economics', EconArt.pic('clipboard'), 'Key notes', 'The points to know for every part.'],
+      ['#tool/revision-test', EconArt.pic('clock'), 'Mock exams', 'Full timed papers, or build your own test.']]);
     if (mk) return;
     mk = new Market.View($('#market'), { onChange: mkLabel });
     $('#mkChips').innerHTML = Market.ORDER.map(k => `<button type="button" data-v="${k}">${esc(Market.IDEAS[k].label)}</button>`).join('');
     $('#mkChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mk.set(b.dataset.v); mkPlay(); });
+    FreshStart.scene({ order: Market.ORDER, now: () => mkAt, set: k => { mk.set(k); mkPlay(); } });
     mk.still('equilibrium');
     if (document.fonts) document.fonts.ready.then(() => mk.still('equilibrium'));
   }
-  function startHide() { startEl.hidden = true; view.hidden = false; clearTimeout(mkTimer); if (mk) mk.stop(); }
+  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; clearTimeout(mkTimer); if (mk) mk.stop(); }
 
   function exampleHtml(L) {
     const [title, answer] = workedNotes[L.num];
@@ -239,14 +246,12 @@
   const row = L => `<li><a href="#${L.id}">${tick(done.has(L.id))}<b>${L.code}</b><span>${esc(L.title)}</span></a></li>`;
   function vBoard() {
     document.title = 'Economics · EcBiz Economics';
-    const last = BY[store.get('econ.last', '')], n = LESSONS.filter(L => done.has(L.id)).length, small = phoneLayout.matches;
-    // on phones a long chapter shows its first six lessons, and the rest behind one tap
-    const list = T => { const cut = small && T.lessons.length > 8 ? 6 : T.lessons.length, rest = T.lessons.slice(cut);
-      return `<ol class="lect-list">${T.lessons.slice(0, cut).map(row).join('')}</ol>${rest.length ? `<details class="more-lessons"><summary>${rest.length} more lessons</summary><ol class="lect-list">${rest.map(row).join('')}</ol></details>` : ''}`; };
+    const last = BY[store.get('econ.last', '')], n = LESSONS.filter(L => done.has(L.id)).length;
     view.innerHTML = `<div class="page"><div class="stage-head">${head('harbour', [['', 'IGCSE']], `<p class="kicker">Cambridge IGCSE 0455</p><h1>IGCSE Economics</h1><p>Pick a chapter, then a lesson. Everything is numbered the way the syllabus numbers it.</p><div class="hm-row"><a class="chip" href="../key-notes/#economics">Key notes ${ARROW}</a></div>`)}
       <div class="stage-meta"><span>${n} of ${LESSONS.length} lessons done</span><div class="meter" aria-hidden="true"><i style="--v:${Math.round(n / LESSONS.length * 100)}%"></i></div></div></div>
       ${last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>${last.code} ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Resume ${ARROW}</a></div>` : ''}
-      ${CH.map(T => `<section class="topic panel" style="${hue(T)}"><div class="topic-no has-qa">${EconArt.pic(EconArt.CHAPTER[T.i])}${T.i < 6 ? `<b>${T.n}</b>` : ''}</div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lessons.length, 'lesson')}</small></h2>${list(T)}</div></section>`).join('')}
+      <nav class="chap-grid" aria-label="Chapters">${CH.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length, all = T.lessons.length;
+        return `<a class="chap panel" href="#${T.hash}" style="${hue(T)}"><span class="chap-pic">${EconArt.pic(EconArt.CHAPTER[T.i])}</span><small>${chapter(T)}</small><b>${esc(T.title)}</b><span class="chap-n"><span>${plural(all, 'lesson')}</span><span>${d} done</span></span><span class="meter" aria-hidden="true"><i style="--v:${Math.round(d / all * 100)}%"></i></span></a>`; }).join('')}</nav>
       <div class="ps-cta">${[['practice', 'ledger', 'Exam practice', 'Paper 1 and Paper 2 questions, marked as you go.'], ['tool/revision-test', 'clock', 'Mock exams', 'Full timed papers, or build your own test.'], ['models', 'easel', 'Diagrams', 'Move the curves, then learn the exam diagrams.'], ['tool/revision-checklist', 'clipboard', 'Syllabus checklist', 'Tick off every syllabus point as you learn it.']].map(([h, a, b, w]) => `<a class="ps-cta-card panel has-qa" href="#${h}">${EconArt.pic(a)}<b>${b}</b><span>${w}</span></a>`).join('')}</div></div>`;
   }
   function vChapter(T) {
@@ -664,7 +669,6 @@
   });
 
   /* ---------- router ---------- */
-  const more = $('#course-more');
   let activeRoute = '';
   const navLinks = $$('.course-links a', bar), course = $$('.tabs a', bar);
   function updateNavigation(h) {
@@ -685,26 +689,8 @@
       if (link === current) link.setAttribute('aria-current', target === h || target === 'start' ? 'page' : 'location');
       else link.removeAttribute('aria-current');
     }
-    more.classList.toggle('is-on', !!current && more.contains(current));
   }
   phoneLayout.addEventListener('change', () => updateNavigation(activeRoute));
-  bar.addEventListener('click', event => {
-    if (event.target.closest('.course-links a')) more.open = false;
-  });
-  document.addEventListener('click', event => {
-    if (more.open && !more.contains(event.target)) more.open = false;
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && more.open) {
-      more.open = false;
-      $('summary', more).focus();
-    }
-  });
-  // keyboard users who tab past the last menu item leave the menu closed behind them
-  more.addEventListener('focusout', event => {
-    if (more.open && event.relatedTarget && !more.contains(event.relatedTarget)) more.open = false;
-  });
-
   /* ---------- the bar: measured so jumps land clear of it; on small screens it tucks away while you read ---------- */
   const measureBar = (function barFit() {
     const root = document.documentElement;
@@ -723,27 +709,25 @@
     const show = () => tuck(false);
     function check() {
       const y = Math.max(0, scrollY), dy = y - lastY;
-      if (!small.matches || y <= bar.offsetHeight || more.open || bar.contains(document.activeElement)) { show(); lastY = y; return; }
+      if (!small.matches || y <= bar.offsetHeight || bar.contains(document.activeElement)) { show(); lastY = y; return; }
       if (Math.abs(dy) < 8) return;
       tuck(dy > 0);
       lastY = y;
     }
     addEventListener('scroll', check, { passive: true });   // scroll events already arrive at most once a frame
     bar.addEventListener('focusin', show);
-    more.addEventListener('toggle', show);
     if (small.addEventListener) small.addEventListener('change', show);
     return measure;
   })();
 
   function route() {
-    if (/^#a-level(\/|$)/.test(location.hash)) { more.open = false; updateNavigation('a-level'); return; }   // the A Level pages draw these (../a-level/embed.js)
+    if (/^#a-level(\/|$)/.test(location.hash)) { updateNavigation('a-level'); return; }   // the A Level pages draw these (../a-level/embed.js)
     let hash = location.hash.slice(1);
     try { hash = decodeURIComponent(hash); } catch {}
     const h = EcBizRoutes.canonical(hash);
     const [page, ...params] = h.split('/');
     if (hash && h !== hash) history.replaceState(null, '', '#' + h);
     cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeTerm();
-    more.open = false;
     updateNavigation(h);
     window.scrollTo(0, 0);
     if (!h || h === 'start' || h === 'enter') return startShow();
