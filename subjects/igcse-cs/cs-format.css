@@ -1,0 +1,20 @@
+/* Computer Science's colour, and the few rules on top of ../format.css that only this site needs. Loaded last. */
+:root { --tone: #2fa596; }
+.toolcard small { margin-top: 2px; } .page-fine { margin-top: 20px; text-align: center; }
+.page > .stage-head + .film-strip { margin-top: 0; } .page > .ps-cta { margin-top: 26px; } .page:has(> .topic) > .ps-cta { margin-top: 10px; }
+.page:has(> .topic) { gap: 14px; } .page:has(> .topic) > .paper-h { margin-top: 10px; }
+.chips.cs-tabs { margin-bottom: 16px; }
+.lect-head.has-qa > .goals { gap: 0; }
+@media (min-width: 1240px) { .page { max-width: 1480px; } }
+@media (min-width: 1500px) { .topic .lect-list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .ps-cta-card:last-child:nth-child(odd) { grid-column: 1 / -1; } .stage-head .page-head.has-qa { padding-bottom: 20px; } .page-head .hm-row { margin-top: 0; } }
+/* ../computer-science.html, the page before the site */
+.cs-start .bar-links { margin-inline: auto; } .start-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.start-note { display: grid; gap: 8px; align-content: start; padding: 0 24px 22px; border-radius: 20px; scroll-margin-top: 80px; } .start-note > .qa { width: calc(100% + 48px); height: 132px; margin: 0 -24px 8px; padding: 12px 0; background: linear-gradient(180deg, color-mix(in srgb, var(--hue) 24%, #fff), color-mix(in srgb, var(--hue) 8%, #fff)); border-radius: 20px 20px 0 0; }
+.start-note h3 { margin: 0; font-size: 23px; font-weight: 400; } .start-note p { margin: 0; } .practice { display: grid; gap: 6px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line-2); } .practice strong { font: 500 16px/1.3 var(--display); } .practice summary { min-height: 40px; padding: 8px 0; font: 500 16px/1.5 var(--display); color: color-mix(in srgb, var(--hue) 82%, #06121c); cursor: pointer; }
+.lect-list a > span:only-child { grid-column: 1 / -1; } @media (max-width: 699px) { .cs-start .bar { display: none; } }
+.fcx-keys i { color: var(--ink-2); } .tool .fine code { font-size: 14px; }
+.code figcaption:has(.code-run) { min-height: 50px; padding-right: 8px; } .code figcaption .code-run { min-height: 36px; padding: 0 14px; border-radius: 10px; background: var(--mint); color: #06281c; text-decoration: none; } .code figcaption .code-run:hover { background: #a5f8d8; }
+@media (min-width: 621px) and (max-width: 1020px) { .ps-cta:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1500px) { .cs-start .page:has(> .topic) { grid-template-columns: minmax(0, 1fr); } .cs-start .topic .lect-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px), (pointer: coarse) { .fcx-chip, .rvx-seg button, .lm-x, .code figcaption .code-run { min-height: 40px; } .lm-x { min-width: 40px; } .lm-scheme summary { padding: 10px 0; } .kt-src { display: inline-block; padding: 9px 0; } .ac-share input, .ac input[readonly] { min-height: 40px; } .cs-start .page-fine a { padding: 10px 0; } }

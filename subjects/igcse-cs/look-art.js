@@ -1,8 +1,7 @@
 // The drawings of the Computer Science site: one circuit board in isometric view, a part for each of the ten topics.
 // Everything is drawn from the small kit below, lit from the left, so that every part belongs to the same board.
-//   art(name)          one part on its plate: '1' to '10', or cards, terms, tools, test, guided, exam, class, runner, notes, python
-//   board({href, of})  the whole board; each part links to its topic, and its track fills up with the student's mastery
-// Colours for the pages (the field behind a drawing) are in look.css as --f; TOPIC here is the same list.
+//   art(name, field, class)   one part on its plate: '1' to '10', or cards, terms, tools, test, guided, exam, class, runner, notes, python, igcse
+// TOPIC is also the colour of each topic's page (--hue, set by page.js).
 export const TOPIC = {1: '#0a7566', 2: '#0b6a8c', 3: '#276f38', 4: '#4650ac', 5: '#1b5cb4', 6: '#5d6812', 7: '#a44217', 8: '#8d3672', 9: '#875d06', 10: '#ab2f45'};
 const DEEP = '#0c4a3f', IVORY = '#f7f2e2', INK = '#0d2b27', GOLD = '#f2b340', MINT = '#7ce3c1', STEEL = '#cfdcd8';
 
@@ -105,64 +104,17 @@ function laptop(...rows) {
   return box(1, 3.6, Z, 8, 5.4, .45, STEEL, .7) + top(1, 3.6, Z + .45, [0, 1, 2].map(r => Array.from({length: 11}, (_, k) => R(.42 + k * .66, .5 + r * .72, .5, .54, '#36504b', .08)).join('')).join('') + R(2.7, 3, 2.6, 1.7, lit(STEEL, .5), .15)) + shade(quad(1, 3.2, 8, .4), Z + .45, 0, 0)
     + box(1, 3.15, Z + .45, 8, .4, 5.9, ['#dfe9e5', '#17302b', '#0b1f1b']) + left(1, 3.55, Z + 6.35, R(.3, .3, 7.4, 5.2, '#0c2a26', .15) + rows.map((r, i) => r.map(([x, w, k]) => R(.35 + x, .85 + i * .92, w, .38, k, .19)).join('')).join('') + R(.75, 5.45, .6, .001, 'none'));
 }
-export const fieldOf = n => TOPIC[n] || DEEP;
+const PLACE = {igcse: '#0a7566', exam: '#4650ac', runner: '#a44217', tools: '#0b6a8c', test: '#875d06', cards: '#8d3672', terms: '#5d6812', guided: '#276f38', class: '#1b5cb4', notes: '#0b6a8c', python: '#1b5cb4'};
+export const fieldOf = n => TOPIC[n] || PLACE[n] || DEEP;          // the colour a drawing stands on, and its page's or card's colour
+const TOP = {4: -95, 5: -106, 6: -81, 8: -103, 9: -71, exam: -115, python: -103, guided: -51, terms: -34, runner: -32};   // how far the tall ones reach up, so that no drawing sits in empty space
 const svg = (box, inner, cls = '') => `<svg class="${cls}" viewBox="${box.join(' ')}" aria-hidden="true" focusable="false">${inner}</svg>`;
 const has = n => Object.hasOwn(PARTS, n) && typeof PARTS[n] === 'function';
-// one part on its plate. `field` is the colour it stands on, so that the plate is a step lighter than its ground
-export function art(n, field = fieldOf(n)) {
+// one part on its plate, for a pale picture place: the plate is a soft tint of the field, so that the part stands out on it
+export function art(n, field, cls = 'qa') {
+  field ||= fieldOf(n);
   if (!has(n)) return '';
-  return svg([-182, -118, 364, 330], shade(quad(0, 0, 10, 10), 0, 1.6, .22) + plate(lit(field, .1)) + PARTS[n](field), 'lk-svg');
+  const y = (TOP[n] ?? -18) - 6;
+  return svg([-182, y, 392, 211 - y], shade(quad(0, 0, 10, 10), 0, 1.6, .12) + plate(lit(field, .34)) + PARTS[n](field), cls);
 }
 
-// where each part stands on a board: x, y, size. Tall parts stand at the back so that they hide nothing
-const TOPICS_BOARD = {W: 59.6, H: 36.8, fingers: [11, 22],
-  place: {4: [1.8, 1.8], 6: [1.8, 13.3], 9: [1.8, 24.8], 3: [15.4, 4, 1.72], 7: [13.3, 24.8], 1: [24.8, 24.8], 5: [36.3, 1.8], 2: [36.3, 13.3], 10: [36.3, 24.8], 8: [47.8, 1.8]},
-  track: {4: 'M11.8 6.8H13L14 7.8H15.4', 6: 'M11.8 18.3H15.4', 9: 'M11.8 29.8H12.55V23.2L13.7 22.1H17V21.2', 7: 'M19.5 24.8V21.2', 1: 'M29 24.8V21.2', 5: 'M36.3 6.8H35.2L34.2 7.8H32.6', 2: 'M36.3 18.3H32.6', 10: 'M36.3 29.8H35.55V23.2L34.4 22.1H31.6V21.2', 8: 'M52.8 11.8V12.55H35.4L34.3 11.4H32.6'},
-  free: ['M20 1.7V4', 'M23 1.7V4', 'M26 1.7V4', 'M29 1.7V4', 'M46.3 20H47.6L48.6 21H57.8', 'M46.3 22H47.4L48.9 23.5H57.8', 'M46.3 28H48L49 27', 'M46.3 31H48.4L50 32.6V35', 'M52.4 35V32', 'M54.8 35V32', 'M32.6 14.6H34.2', 'M11.8 21H13.6'],
-  caps: [[49.6, 26.6], [53, 26.6], [56.4, 26.6], [49.6, 30], [56.4, 30]], chips: [[13, 13], [13, 15], [33.4, 2.4], [33.4, 4.4]], ram: [[49, 14.4], [49, 17], [49, 19.6]]};
-// the first page of the subject: a processor with the four other places around it
-const START_BOARD = {W: 50, H: 27, fingers: [9, 20],
-  place: {exam: [2.4, 2], runner: [2.4, 15], igcse: [16.4, 4.9, 1.72], python: [37.6, 2], notes: [37.6, 15]},
-  col: {exam: '#ab2f45', runner: '#a44217', igcse: '#0a7566', python: '#1b5cb4', notes: '#5d6812'},
-  track: {exam: 'M12.4 7H14.2L15.2 8H16.4', runner: 'M12.4 20H14.2L15.2 19H16.4', python: 'M37.6 7H35.6L34.6 8H33.6', notes: 'M37.6 20H35.6L34.6 19H33.6'},
-  free: ['M12.4 10H13.6L15 11.4H16.4', 'M33.6 11.6H35.2L36.4 10.4H37.6', 'M22 1.4V4.9', 'M25 1.4V4.9', 'M28 1.4V4.9', 'M22 25.6V22.1', 'M25 25.6V22.1', 'M28 25.6V22.1', 'M12.4 17H13.4L14.6 15.8H16.4', 'M33.6 15.8H35.4L36.4 17H37.6'],
-  caps: [[31.4, 2.6], [18.4, 24.4]], chips: [[13.4, 12.6], [13.4, 14.2], [34.6, 12.8], [34.6, 14.4]], ram: []};
 PARTS.igcse = PARTS[3];
-
-function drawBoard(b, {href, title, of = () => 0, label, cls}) {
-  const {W, H} = b;
-  const ground = shade(quad(0, 0, W, H), 0, 3, .3) + box(0, 0, 0, W, H, 1.3, ['#12594b', '#0a3a31', '#07291f'])
-    + left(0, H, 1.3, Array.from({length: b.fingers[1]}, (_, i) => R(b.fingers[0] + i * 1.5, .12, .95, 1.05, GOLD)).join(''))
-    + top(0, 0, 1.3, `<rect x=".8" y=".8" width="${W - 1.6}" height="${H - 1.6}" rx="1.2" fill="none" stroke="#2f8a76" stroke-width=".18"/>`
-      + b.free.map(d => { const m = d.match(/^M([\d.]+) ([\d.]+)/); return L(d, '#2b8571', .34) + `<circle cx="${m[1]}" cy="${m[2]}" r=".5" fill="#12594b" stroke="#2b8571" stroke-width=".3"/>`; }).join('')
-      + Object.entries(b.track).map(([n, d]) => { const m = Math.round(of(n)); return L(d, '#3fa58d', .62) + (m > 0 ? `<path d="${d}" pathLength="100" stroke-dasharray="${m} 100" fill="none" stroke="${GOLD}" stroke-width=".72" stroke-linejoin="round"/>` : ''); }).join('')
-      + [[W - 2.2, 2], [2, H - 1.9], [W - 2.2, H - 1.9]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".85" fill="#07291f" stroke="${GOLD}" stroke-width=".4"/>`).join(''));
-  const caps = b.caps.map(([x, y]) => [x + y, disc(x, y, 1.3, 1.05, 2.3, STEEL, 1.6) + top(x, y, 3.6, `<path d="M-.7 0H.7M0 -.7V.7" stroke="${INK}" stroke-width=".14" opacity=".5"/>`)]);
-  const chips = b.chips.map(([x, y]) => [x + y, box(x, y, 1.3, 2, 1, .7, INK, .5) + box(x, y, 1.3, .45, 1, .75, STEEL) + box(x + 1.55, y, 1.3, .45, 1, .75, STEEL)]);
-  const ram = b.ram.map(([x, y]) => [x + y + 5, box(x, y, 1.3, 8.2, .8, 3.3, '#1f7a66', 2.2) + left(x, y + .8, 4.6, Array.from({length: 5}, (_, i) => R(.45 + i * 1.52, .5, 1.15, 1.6, INK, .1)).join('') + R(.3, 2.75, 7.6, .4, GOLD))]);
-  const parts = Object.keys(b.place).map(n => { const [x, y, k = 1] = b.place[n], [px, py] = P(x, y, 1.3), c = b.col?.[n] || TOPIC[n];
-    return [x + y + 10 * k - 4, `<a class="lk-part" href="${href(n)}" data-n="${n}" aria-label="${title(n)}"><g transform="translate(${px} ${py}) scale(${k})">${shade(quad(0, 0, 10, 10), 0, 1.5, .28)}<g class="lk-up">${plate(c)}${PARTS[n](c)}</g></g></a>`]; });
-  return `<svg class="lk-board ${cls || ''}" viewBox="${f(-H * C * U) - 6} -78 ${f((W + H) * C * U) + 30} ${f((W + H) * S * U) + 128}" role="group" aria-label="${label}">${ground}${[...caps, ...chips, ...ram, ...parts].sort((p, q) => p[0] - q[0]).map(x => x[1]).join('')}</svg>`;
-}
-export const board = o => drawBoard(TOPICS_BOARD, o);
-export const startBoard = o => drawBoard(START_BOARD, o);
-
-/* ---------- putting the drawings on the pages of the site ----------
-   Called once with the app's root. Every page header gets its drawing and every topic mark its part, whoever drew the page
-   (key terms, tests, guided practice, flashcards and class activities each draw their own). */
-const PAGE = {revise: 'cards', terms: 'terms', tools: 'tools', test: 'test', guided: 'guided', exam: 'exam', activities: 'class'};
-export function dress(root) {
-  const go = () => {
-    const [page = 'home', topic] = location.hash.replace(/^#\/?/, '').split('/');
-    document.body.dataset.page = PAGE[page] || page === 'topic' ? page : 'home';
-    for (const h of root.querySelectorAll('.topic-head:not(.lk-head), .fcx-head:not(.lk-head), .ac-head:not(.lk-head), .ac-do-head:not(.lk-head), .cs-hero:not(.lk-head)')) {
-      h.classList.add('lk-head');
-      const n = (page === 'topic' || page === 'activities') && TOPIC[topic] ? topic : PAGE[page];
-      if (n) h.insertAdjacentHTML('beforeend', `<div class="lk-art">${art(n)}</div>`);
-    }
-    for (const e of root.querySelectorAll('.kt-emoji:not(.lk-on)')) { const n = e.closest('[class*="t-"]')?.className.match(/\bt-(\d+)\b/)?.[1] || e.parentElement.textContent.match(/Topic (\d+)/)?.[1]; e.classList.add('lk-on'); if (TOPIC[n]) { e.style.setProperty('--f', TOPIC[n]); e.innerHTML = art(n); } }
-    for (const e of root.querySelectorAll('.lk-slot:empty')) e.innerHTML = art(e.dataset.art);
-  };
-  new MutationObserver(go).observe(root, {childList: true, subtree: true});
-  go();
-}
