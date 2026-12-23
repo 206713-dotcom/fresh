@@ -1,4 +1,4 @@
-/* Fresh Sociology: the live society on the start screen.
+/* Fresh Sociology: the society on the start screen, still until the student picks an idea.
    A few hundred people, each drawn as a small figure, who move towards the places one idea gives them:
    tied into networks, ringed by the agents of socialisation, stacked in a class pyramid, and so on.
    Every person keeps their own identity between ideas, so you can watch the same society rearrange. */
@@ -8,15 +8,15 @@
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const rnd = (i, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7 + 74.7) * 43758.5453; return x - Math.floor(x); };
   const gauss = (i, k) => { const u = rnd(i, k) || 1e-6, v = rnd(i, k + 17); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v); };
-  const PAL = { cream: '#f6efd8', coral: '#f6bb83', gold: '#f3d77a', teal: '#a8e6c1', violet: '#b79cff', pink: '#ffb3c1', sky: '#9fd3f2', red: '#ff7a6b', dim: '#9bb39b', lime: '#e4eeb2' };
-  const COMM = [PAL.lime, PAL.coral, PAL.teal, PAL.violet, PAL.gold, PAL.sky, PAL.pink, '#cfe39a', '#d6cbff'];
+  const PAL = { cream: '#5b3a5e', coral: '#b0442a', gold: '#93610a', teal: '#1f7a6d', violet: '#6a45b8', pink: '#a83273', sky: '#24638c', red: '#c0281c', dim: '#8d7a90', lime: '#44702c' };
+  const COMM = [PAL.lime, PAL.coral, PAL.teal, PAL.violet, PAL.gold, PAL.sky, PAL.pink, '#5b3a5e', '#b0442a'];
   const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 
   const IDEAS = {
     network: { label: 'Social networks', say: 'Society is not a heap of separate individuals. People are tied to each other in families, friendship groups and communities, and a few people bridge between groups. Sociology studies these ties and the patterns they make.', key: [['Each colour', 'a community'], ['Lines', 'social ties']] },
     socialisation: { label: 'Socialisation', say: 'The large figure in the middle is a child. Family surrounds them first (primary socialisation); then school, friends and the media (secondary socialisation). The pulses travelling inwards are the norms and values each agent passes on.', key: [['Family', PAL.coral], ['School', PAL.gold], ['Peers', PAL.teal], ['Media', PAL.violet]] },
     stratification: { label: 'Stratification', say: 'The same people, ranked into layers by wealth, income and status. Few are at the top and many are lower down. Who ends up where is shaped by the family you are born into as well as by talent and effort.', key: [['Upper class', PAL.gold], ['Middle class', PAL.violet], ['Working class', PAL.lime], ['Poorest', PAL.coral]] },
-    mobility: { label: 'Social mobility', say: 'People move between the layers: upward mobility (glowing trails rising) and downward mobility (trails falling). Most moves are short, and most people stay near where they started. A completely open society would mix far faster than this.', key: [['Moving up', PAL.gold], ['Moving down', PAL.coral]] },
+    mobility: { label: 'Social mobility', say: 'People move between the layers: upward mobility (trails rising) and downward mobility (trails falling). Most moves are short, and most people stay near where they started. A completely open society would mix far faster than this.', key: [['Moving up', PAL.gold], ['Moving down', PAL.coral]] },
     labelling: { label: 'Labelling', say: 'Someone is given a label, "deviant". Others start to keep their distance, so the labelled person drifts towards people with the same label. Over time a deviant subculture forms: the label has helped to create the behaviour it described.', key: [['Labelled', PAL.red], ['Labelled subculture', PAL.pink]] },
     global: { label: 'Globalisation', say: 'Separate societies, now tied together. The bright specks are flows of goods, money, media and ideas, and now and then a person migrates along a route. Distance matters less than it did: sociologists call this time–space compression.', key: [['Flows', PAL.gold], ['Migration', PAL.cream]] },
   };
@@ -43,8 +43,8 @@
     function size() {
       dpr = Math.min(window.devicePixelRatio || 1, 2); W = canvas.clientWidth || window.innerWidth; H = canvas.clientHeight || window.innerHeight;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      wide = W >= 880;
-      box = wide ? { x: W * 0.50, y: H * 0.13, w: W * 0.46, h: H * 0.70 } : { x: W * 0.04, y: H * 0.08, w: W * 0.92, h: H * 0.82 };
+      wide = W >= 420;
+      box = { x: W * 0.04, y: H * 0.05, w: W * 0.92, h: H * 0.88 };
       apply(idea, true);
     }
     const X = u => box.x + u * box.w, Y = v => box.y + v * box.h, R = Math.min.bind(Math);
@@ -158,9 +158,9 @@
     function curvePt(a, b, u, bend) { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - bend; const x = (1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * mx + u * u * b[0], y = (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * my + u * u * b[1]; return [x, y]; }
     function draw(t, dt) {
       g.clearRect(0, 0, W, H);
-      const age = t - t0, fade = cl(age / 1.2), base = 1, S = Math.max(3.6, Math.min(6.2, Math.min(box.w, box.h) / 92));
+      const age = t - t0, fade = on ? cl(age / 1.2) : 1, base = 1, S = Math.max(3.6, Math.min(6.2, Math.min(box.w, box.h) / 92));
       g.lineCap = 'round';
-      if (extra === 'ties') { g.lineWidth = 1; for (const [i, j] of ties) { const a = P[i], b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d > box.w * 0.5) continue; g.globalAlpha = 0.16 * fade * base; g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(a.x, a.y - S * 0.4); g.lineTo(b.x, b.y - S * 0.4); g.stroke(); } }
+      if (extra === 'ties') { g.lineWidth = 1; for (const [i, j] of ties) { const a = P[i], b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d > box.w * 0.5) continue; g.globalAlpha = 0.2 * fade * base; g.strokeStyle = '#5b3a5e'; g.beginPath(); g.moveTo(a.x, a.y - S * 0.4); g.lineTo(b.x, b.y - S * 0.4); g.stroke(); } }
       if (extra === 'pulses' && st.rings) {
         const c = P[0];
         st.rings.forEach(([r, col], k) => { g.globalAlpha = 0.18 * fade * base; g.strokeStyle = col; g.lineWidth = 1.2; g.setLineDash([2, 6]); g.beginPath(); g.ellipse(c.x, c.y, r, r, 0, 0, TAU); g.stroke(); g.setLineDash([]);
@@ -170,15 +170,12 @@
         st.bands.forEach(([a, b, col], k) => { const top = 0.04, bot = 0.98, w = y => (0.04 + (y - top) / (bot - top) * 0.96) * box.w * 0.37 + 10; g.globalAlpha = 0.1 * fade * base; g.fillStyle = col; g.beginPath(); g.moveTo(X(0.45) - w(a), Y(a)); g.lineTo(X(0.45) + w(a), Y(a)); g.lineTo(X(0.45) + w(b), Y(b)); g.lineTo(X(0.45) - w(b), Y(b)); g.closePath(); g.fill(); });
       }
       if (extra === 'routes' && st.hubs) {
-        st.routes.forEach(([a, b]) => { const A = st.hubs[a], B = st.hubs[b], bend = Math.hypot(B[0] - A[0], B[1] - A[1]) * 0.22; g.globalAlpha = 0.16 * fade * base; g.strokeStyle = '#e4eeb2'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(A[0], A[1]); g.quadraticCurveTo((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 - bend, B[0], B[1]); g.stroke(); });
-        st.hubs.forEach(h => { const gr = g.createRadialGradient(h[0], h[1], 2, h[0], h[1], box.w * 0.09); gr.addColorStop(0, 'rgba(228,238,178,.16)'); gr.addColorStop(1, 'rgba(228,238,178,0)'); g.globalAlpha = fade * base; g.fillStyle = gr; g.beginPath(); g.arc(h[0], h[1], box.w * 0.09, 0, TAU); g.fill(); });
+        st.routes.forEach(([a, b]) => { const A = st.hubs[a], B = st.hubs[b], bend = Math.hypot(B[0] - A[0], B[1] - A[1]) * 0.22; g.globalAlpha = 0.16 * fade * base; g.strokeStyle = '#5b3a5e'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(A[0], A[1]); g.quadraticCurveTo((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 - bend, B[0], B[1]); g.stroke(); });
         st.flows.forEach(f => { f.u += f.v * dt; if (f.u > 1) f.u -= 1; const [a, b] = st.routes[f.r], A = st.hubs[f.back ? b : a], B = st.hubs[f.back ? a : b], bend = Math.hypot(B[0] - A[0], B[1] - A[1]) * 0.22 * (f.back ? -1 : 1); const p = curvePt(A, B, f.u, f.back ? -bend : bend); g.globalAlpha = Math.sin(f.u * Math.PI) * 0.95 * fade * base; g.fillStyle = PAL.gold; g.beginPath(); g.arc(p[0], p[1], 1.9, 0, TAU); g.fill(); });
       }
       // people
       for (const p of P) {
         if (p.trail.length > 1 && (p.moving > 0 || p.mig)) { g.lineWidth = 2; g.strokeStyle = idea === 'global' ? PAL.cream : (p.up ? PAL.gold : PAL.coral); g.globalAlpha = 0.55 * base; g.beginPath(); p.trail.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke(); }
-        const glow = p.s > 1.3;
-        if (glow) { const gr = g.createRadialGradient(p.x, p.y - S * 0.4, 1, p.x, p.y - S * 0.4, S * p.s * 3.2); gr.addColorStop(0, `rgba(${p.col.map(Math.round).join(',')},.45)`); gr.addColorStop(1, `rgba(${p.col.map(Math.round).join(',')},0)`); g.globalAlpha = base; g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y - S * 0.4, S * p.s * 3.2, 0, TAU); g.fill(); }
         figure(p.x, p.y, S * p.s, `rgb(${p.col.map(Math.round).join(',')})`, p.a * base);
       }
       // labels
@@ -220,7 +217,7 @@
     this.set = (name, now) => { if (!IDEAS[name]) return; apply(name, now); if (reduce || !on) step(0.016, performance.now() / 1000); };
     this.next = () => this.set(ORDER[(ORDER.indexOf(idea) + 1) % ORDER.length]);
     this.start = () => { if (on) return; on = true; size(); last = performance.now(); if (reduce) step(0.016, last / 1000); else raf = requestAnimationFrame(frame); };
-    this.stop = () => { on = false; cancelAnimationFrame(raf); };
+    this.stop = () => { if (!on) return; on = false; cancelAnimationFrame(raf); draw(performance.now() / 1000, 0); };
     this.idea = () => idea;
   }
   window.Society = { View, IDEAS, ORDER };

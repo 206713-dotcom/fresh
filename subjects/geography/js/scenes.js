@@ -1,21 +1,20 @@
-/* Fresh Geography: a scene for every topic, Paper 4, the skills and the site's other pages, drawn with the kit in land.js.
-   GeoArt.scene(id) is the whole band (1600 by 480: calm on the left for the title, the subject on the right, sky at the top that may be cropped);
-   GeoArt.tile(id) is its picture for a card. GeoArt.look[id] = [deep, hue, tint, crop]: the band's colour, a colour for text on paper, a pale tint, the card's crop.
-   Topics are t1 to t10 (Papers 1 and 2), f1 to f3 (Paper 4) and k1 to k4 (Skills); p1, p2, p4 and sk are the papers.
-   The landforms are drawn to be right: keep them so (see the note at each scene). */
+/* Fresh Geography: a drawing for every topic, Paper 4, the skills and the site's other pages, drawn with the kit in land.js.
+   GeoArt.pic(id) is the picture a card shows: a place through a round window, or a thing drawn whole (PIC, at the end). GeoArt.look[id] is its colour for text on paper.
+   Topics are t1 to t10 (Papers 1 and 2), f1 to f3 (Paper 4) and k1 to k4 (Skills).
+   The landforms are drawn to be right: keep them so (see the note at each drawing). */
 (function (root) {
   'use strict';
-  const { K, wrap } = root.GeoArt, { R, path, poly, line, curve, circ, ell, rect, g, sm, ribbon, mtn, cloud, tree, pine, palm, house, block, turbine, person, ship, crane, waves, canopy } = K;
+  const { K, wrap, land } = root.GeoArt, { R, path, poly, line, curve, circ, ell, rect, g, sm, ribbon, mtn, cloud, tree, pine, palm, house, block, turbine, person, ship, crane, waves, canopy } = K;
   const grad = (id, st, h) => `<linearGradient id="§${id}" x1="0" y1="0" x2="${h ? 1 : 0}" y2="${h ? 0 : 1}">${st.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
-  const sky = (a, b, c, y = 260) => grad('s', [[0, a], [.62, b], [1, c]]) + rect(0, -200, 1600, 700, a) + rect(0, 0, 1600, y, 'url(#§s)');
+  const sky = (y = 260) => grad('s', [[0, '#b9dde4'], [1, '#fbf3dc']]) + rect(-200, -200, 2040, 300, '#b9dde4') + rect(-200, 60, 2040, y - 58, 'url(#§s)') + rect(-200, y, 2040, 500 - y, '#fbf3dc');
   const hill = (a, c, o) => path(sm(a) + `L${a[a.length - 1][0]} 500L${a[0][0]} 500Z`, c, o);
   const S = {}, look = {}, memo = {}, body = id => memo[id] || (memo[id] = S[id]());
   const def = (id, l, f) => { look[id] = l; S[id] = f; };
 
   /* 1 Rivers: a V-shaped valley with interlocking spurs, a waterfall with a hard cap rock over an undercut and a plunge pool,
      then meanders on the flood plain: river cliffs on the outer bends, slip-off slopes on the inner ones, and an ox-bow lake */
-  def('t1', ['#0e4552', '#12606d', '#deecea', '905 70 560 400'], () => {
-    let s = sky('#0e4552', '#2f8791', '#f3deae', 250);
+  def('t1', '#12606d', () => {
+    let s = sky(250);
     s += mtn(1010, 78, 280, 230, 210, ['#a98a5e', '#6d5a48', '#fffdf5', '#bcd3d6'], .24) + mtn(1370, 60, 280, 230, 240, ['#a98a5e', '#6d5a48', '#fffdf5', '#bcd3d6'], .3) + cloud(1200, 74, .9, '#fbeccb') + cloud(1262, 92, .6, '#f3deae');
     s += hill([[0, 250], [300, 268], [560, 246], [760, 226], [960, 236], [1180, 262], [1400, 230], [1600, 214]], '#6f9152');
     const L = (y, c) => path(`M0 ${y - 20}C300 ${y - 30} 560 ${y - 40} 700 ${y - 60} 880 ${y - 74} 1040 ${y - 44} 1214 ${y + 16}L1180 ${y + 34}H0z`, c), Q = (y, c) => path(`M1640 ${y - 70}C1480 ${y - 78} 1310 ${y - 46} 1142 ${y + 16}L1180 ${y + 34}H1640z`, c), w = (a) => ribbon(a, '#3fa0a8');
@@ -34,8 +33,8 @@
   });
 
   /* 2 Coasts: along a headland, from the land out to sea: cave, arch, stack, stump, with a wave-cut platform at the foot; a beach with groynes in the bay */
-  def('t2', ['#103c5a', '#1f5f86', '#dfeaf0', '850 90 560 390'], () => {
-    let s = sky('#103c5a', '#4f93a8', '#f6dfab', 232) + circ(760, 214, 26, '#fbeccb') + cloud(1010, 96, .9, '#f6dfab', { opacity: .8 }) + cloud(1390, 74, 1.1, '#fbeccb');
+  def('t2', '#1f5f86', () => {
+    let s = sky(232) + circ(760, 214, 26, '#fbeccb') + cloud(1010, 96, .9, '#f6dfab', { opacity: .8 }) + cloud(1390, 74, 1.1, '#fbeccb');
     s += grad('w', [[0, '#4fa3ae'], [.3, '#1f7086'], [1, '#124a66']]) + rect(0, 230, 1600, 260, 'url(#§w)') + rect(0, 230, 1600, 3, '#f6e6bd', { opacity: .7 });
     K.seed(4); s += [262, 290, 330, 372, 420, 456].map((y, i) => waves(120 + i * 60, y, 620, '#a9dbd8', 5, { opacity: .4 })).join('') + g('translate(640 262) scale(.7)', path('M0 0h34l-6 9H5z', '#fbf3df') + path('M15-2V-34L2-6z', '#fbf3df') + path('M18-2V-30L31-6z', '#d8cbab'));
     const rock = '#e6bd7f', dark = '#b27a45', st = '#a56f3c', lawn = '#a9bd62', lawn2 = '#c3cf7c';
@@ -61,8 +60,8 @@
   });
 
   /* 3 Ecosystems: tropical rainforest in its layers: emergents, canopy, under-canopy, shrub layer and floor, with buttress roots */
-  def('t3', ['#0f3a2b', '#1d6a3f', '#e0ecdd', '900 76 560 400'], () => {
-    let s = sky('#0f3a2b', '#3f8a62', '#e9e3a8', 300); const far = [['#6ea476', '#5a9268', '#86b684']], mid = [['#4b8a48', '#2f6a3c', '#76ab55'], ['#5d9945', '#36703a', '#8fbb55']], near = [['#2f6b3a', '#174730', '#4f8c44'], ['#3a7540', '#1c4d32', '#5c984a']], gold = [['#8fae3f', '#55782f', '#bccb62']];
+  def('t3', '#1d6a3f', () => {
+    let s = sky(300); const far = [['#6ea476', '#5a9268', '#86b684']], mid = [['#4b8a48', '#2f6a3c', '#76ab55'], ['#5d9945', '#36703a', '#8fbb55']], near = [['#2f6b3a', '#174730', '#4f8c44'], ['#3a7540', '#1c4d32', '#5c984a']], gold = [['#8fae3f', '#55782f', '#bccb62']];
     K.seed(6); s += rect(0, 240, 1640, 260, '#5a9268') + canopy(300, 1660, 236, 26, far, .9);
     const em = (x, y, r, h) => path(`M${x - 5} ${y}L${x - 9} ${y + h}H${x + 9}L${x + 5} ${y}z`, '#d9c8a2') + path(`M${x + 1} ${y}L${x + 2} ${y + h}H${x + 9}L${x + 5} ${y}z`, '#a8906a') + line([[x, y + 14], [x - r * .5, y - 4]], '#c4b08a', 4) + line([[x, y + 10], [x + r * .5, y - 4]], '#a8906a', 4) + ell(x, y - 6, r, r * .4, '#2f6a3c') + ell(x - r * .12, y - 12, r * .84, r * .3, '#5d9945') + ell(x - r * .3, y - 17, r * .4, r * .12, '#a5c45c') + ell(x + r * .55, y - 1, r * .36, r * .18, '#245634');
     s += em(972, 132, 62, 200) + em(1452, 118, 74, 220) + em(1204, 96, 84, 240);
@@ -81,8 +80,8 @@
   });
 
   /* 4 Tectonic hazards: a composite volcano cut open: layers of lava and ash, the main vent and crater, a side vent with its cone, the magma chamber in the crust */
-  def('t4', ['#431a1c', '#a33c1c', '#f6e4d8', '900 76 570 400'], () => {
-    let s = sky('#431a1c', '#9a3f28', '#f5b95f', 352);
+  def('t4', '#a33c1c', () => {
+    let s = sky(352);
     s += [[1196, 78, 26], [1230, 44, 34], [1284, 20, 44], [1356, 0, 54], [1448, -16, 62], [1556, -26, 72]].map(([x, y, r]) => circ(x, y, r, '#5a3a38') + circ(x - r * .6, y + r * .4, r * .66, '#5a3a38')).join('') + [[1190, 74, 18], [1220, 36, 25], [1270, 10, 32], [1340, -10, 40], [1430, -28, 46]].map(([x, y, r]) => circ(x, y, r, '#8a5f58') + circ(x - r * .7, y + r * .2, r * .55, '#8a5f58')).join('') + [[1214, 28, 12], [1262, 0, 16]].map(a => circ(...a, '#b98c80')).join('');
     s += mtn(840, 262, 350, 150, 160, ['#7a3a2c', '#5c2a26', '#fff', '#fff'], 0) + mtn(1530, 246, 350, 170, 160, ['#7a3a2c', '#5c2a26', '#fff', '#fff'], 0);
     // the crust, in section
@@ -105,8 +104,8 @@
   });
 
   /* 5 Climate change: an iceberg (about a tenth above the water), broken from a glacier that ends in the sea */
-  def('t5', ['#14345a', '#2a5f96', '#e0eaf3', '910 70 570 404'], () => {
-    let s = sky('#14345a', '#4d86ad', '#f3e3c6', 214) + cloud(960, 74, .9, '#dbe8ec', { opacity: .7 });
+  def('t5', '#2a5f96', () => {
+    let s = sky(214) + cloud(960, 74, .9, '#dbe8ec', { opacity: .7 });
     s += mtn(1420, 40, 214, 150, 150, ['#8e8f96', '#5d6478', '#fffef8', '#b9cfe0'], .5) + mtn(1560, 66, 214, 140, 120, ['#8e8f96', '#5d6478', '#fffef8', '#b9cfe0'], .5) + mtn(870, 150, 214, 110, 110, ['#7f8a9c', '#55627c', '#fffef8', '#b9cfe0'], .5) + mtn(760, 168, 214, 100, 100, ['#7f8a9c', '#55627c', '#fffef8', '#b9cfe0'], .5);
     // the glacier, from the valley between the peaks to its cliff at the sea
     s += path('M1476 96C1470 126 1440 150 1400 160 1372 166 1352 166 1340 170L1336 226H1640V130C1590 140 1540 130 1516 100 1504 88 1484 84 1476 96z', '#f4fafb') + path('M1340 170L1336 226H1640V186C1540 180 1420 180 1340 170z', '#9fcbe0') + path('M1356 172L1354 226M1392 176L1390 226M1424 178L1426 226M1470 180L1466 226M1512 182L1514 226M1560 184L1556 226', 'none', { stroke: '#5f9cc0', 'stroke-width': 4, opacity: .7 }) + curve('M1392 166C1440 170 1500 158 1560 150M1430 156C1470 156 1510 146 1540 138M1452 140C1476 142 1500 134 1518 124', '#b5d4e4', 3);
@@ -139,8 +138,8 @@
   const clip = (x, y, s = 1) => g(`translate(${x} ${y}) rotate(-8) scale(${s})`, rect(-10, -13, 20, 26, '#7a4b2b') + rect(-8, -10, 16, 21, '#fffdf3') + rect(-4, -15, 8, 4, '#c9cdbf') + line([[-5, -5], [5, -5]], '#8fa6a6', 1.6) + line([[-5, 0], [5, 0]], '#8fa6a6', 1.6) + line([[-5, 5], [2, 5]], '#8fa6a6', 1.6));
 
   /* 6 Populations: people of every age, in front of the streets they live in */
-  def('t6', ['#4a2036', '#9a3f3a', '#f5e3dc', '900 120 570 360'], () => {
-    let s = sky('#4a2036', '#b0564a', '#f7cf94', 340); K.seed(13);
+  def('t6', '#9a3f3a', () => {
+    let s = sky(340); K.seed(13);
     const row = (y, sc, c, x0) => { let o = ''; for (let x = x0; x < 1640; x += 40 * sc) { const w = R(26, 34) * sc, h = R(20, 30) * sc, k = c[R(0, c.length) | 0]; o += house(Math.round(x), y + R(-3, 3), w, h, k[0], k[1], k[2], k[3]); } return o; };
     s += hill([[0, 330], [500, 290], [860, 230], [1160, 178], [1420, 168], [1640, 190]], '#93493f');
     s += [[214, .62, 1030], [244, .74, 920], [280, .9, 780], [324, 1.1, 620]].map(([y, k, x], i) => row(y, k, i < 2 ? [['#d99a72', '#8a3a30', '#bd7d5b', '#6b2b2a'], ['#e3ad80', '#9c4636', '#c48b64', '#74302c']] : [['#f0c795', '#a84a34', '#d0a074', '#7d3228'], ['#f7ddb0', '#8a3a30', '#d8b485', '#6b2b2a'], ['#e0a070', '#6f3430', '#bf8257', '#552528']], x)).join('');
@@ -156,8 +155,8 @@
   });
 
   /* 7 Towns and cities: a central business district of high-rise offices, a railway into it, and a squatter settlement on the steep hillside */
-  def('t7', ['#182c4e', '#345a8c', '#e2e8f2', '890 50 600 420'], () => {
-    let s = sky('#182c4e', '#5f7ea3', '#f8c78c', 366); K.seed(17); const lit = '#ffd98a';
+  def('t7', '#345a8c', () => {
+    let s = sky(366); K.seed(17); const lit = '#ffd98a';
     s += [[620, 70], [664, 110], [700, 84], [748, 140], [800, 120], [846, 170], [1206, 150], [1250, 120]].map(([x, h]) => rect(x, 330 - h, 38, h, '#4d6a92')).join('');
     const B = [[860, 120, 46, '#d9c7a4', '#7d7488', '#3b5a78'], [912, 176, 44, '#4f86a0', '#264d72', '#cfe6ea'], [962, 150, 40, '#e9dcbd', '#8c7f8c', '#46688a'], [1006, 244, 54, '#2f6f92', '#1b3f66', lit], [1068, 200, 44, '#f1e4c6', '#8f8594', '#46688a'], [1118, 270, 50, '#5fa0ae', '#2a5a7a', '#e3f2ee'], [1176, 160, 46, '#d5673a', '#7d3a3c', lit], [1228, 210, 42, '#e9dcbd', '#8c7f8c', '#46688a']];
     s += B.map(([x, h, w, a, b, c]) => block(x, 336, w, h, a, b, c, { d: '7 5' })).join('') + line([[1143, 66], [1143, 30]], '#5fa0ae', 4) + poly([[1006, 92], [1033, 66], [1060, 92]], '#2f6f92') + poly([[1033, 66], [1060, 92], [1076, 96]], '#1b3f66');
@@ -175,8 +174,8 @@
   });
 
   /* 8 Development: a village getting safe water, a school with solar power, a clinic, electricity and a road */
-  def('t8', ['#54340f', '#8a5510', '#f7ead0', '866 100 580 390'], () => {
-    let s = sky('#54340f', '#c5843a', '#fbe6ac', 300) + circ(980, 170, 40, '#fff2c8', { opacity: .9 }); K.seed(19);
+  def('t8', '#8a5510', () => {
+    let s = sky(300) + circ(980, 170, 40, '#fff2c8', { opacity: .9 }); K.seed(19);
     s += hill([[0, 300], [400, 280], [760, 262], [1000, 280], [1300, 250], [1640, 262]], '#c0964c') + hill([[0, 322], [600, 310], [1000, 304], [1640, 296]], '#d3ac58');
     const aca = (x, y, k) => g(`translate(${x} ${y}) scale(${k})`, curve('M0 0C-2-20 2-34 0-46M0-34C-10-46-22-50-30-56M0-40C10-50 22-52 32-58', '#5a3f26', 4) + path('M-56-58C-46-76-10-82 6-80 34-80 56-70 60-58 30-52-28-52-56-58z', '#5f7a34') + path('M-56-58C-46-76-10-82 6-80 10-70-20-62-56-58z', '#8aa048')); s += aca(872, 306, .9) + aca(1392, 292, .8) + aca(1580, 300, 1.1);
     // power line
@@ -198,8 +197,8 @@
   });
 
   /* 9 Economies: a container port, a factory with its lorries, and a freight plane */
-  def('t9', ['#0d3b40', '#17686a', '#dcebe8', '900 90 580 390'], () => {
-    let s = sky('#0d3b40', '#4d9390', '#f6d79a', 288) + cloud(880, 150, .9, '#f6d79a', { opacity: .7 });
+  def('t9', '#17686a', () => {
+    let s = sky(288) + cloud(880, 150, .9, '#f6d79a', { opacity: .7 });
     s += rect(0, 284, 1640, 220, '#1f7078') + rect(0, 284, 1640, 3, '#f8e6ba', { opacity: .7 }) + path('M1000 288C1160 262 1400 268 1640 240V300H1000z', '#5f9a86');
     // factory on the far quay
     s += rect(1330, 196, 310, 104, '#e9d2a4') + [0, 1, 2, 3].map(i => poly([[1330 + i * 78, 196], [1330 + i * 78, 158], [1408 + i * 78, 196]], '#b4532d') + poly([[1330 + i * 78, 196], [1330 + i * 78, 158], [1344 + i * 78, 166], [1344 + i * 78, 196]], '#8fd0cf')).join('') + [1346, 1396, 1446, 1496, 1546, 1596].map(x => rect(x, 222, 30, 20, '#2f7f86')).join('') + rect(1330, 262, 310, 38, '#c9a874') + [1360, 1440, 1520].map(x => rect(x, 262, 48, 38, '#6b4a34')).join('');
@@ -217,8 +216,8 @@
   });
 
   /* 10 Food and energy: rice terraces that follow the contours, a dam and its reservoir, a wind farm, and a combine in the wheat */
-  def('t10', ['#2c3f14', '#56701c', '#edf1d8', '800 80 620 420'], () => {
-    let s = sky('#2c3f14', '#86a35a', '#f8e9ab', 270) + cloud(1010, 80, .9, '#fbf0cd');
+  def('t10', '#56701c', () => {
+    let s = sky(270) + cloud(1010, 80, .9, '#fbf0cd');
     s += hill([[0, 270], [300, 262], [700, 240], [900, 214], [1100, 238], [1300, 216], [1640, 200]], '#7f9c58');
     s += [[832, 226, 1, 10], [900, 214, 1.05, 60], [968, 220, 1, 32], [766, 236, .85, 90]].map(a => turbine(...a)).join('');
     // the dam between two shoulders, its lake behind
@@ -234,8 +233,8 @@
   });
 
   /* Paper 4, the route to enquiry: a hill path with six marker flags, and two students at the start with a map */
-  def('f1', ['#23372a', '#456031', '#e6ecdc', '880 90 580 390'], () => {
-    let s = sky('#23372a', '#5f8a78', '#f4e2a8', 300) + cloud(960, 110, 1, '#f8edc8') + cloud(1420, 84, .8, '#f4e2a8');
+  def('f1', '#456031', () => {
+    let s = sky(300) + cloud(960, 110, 1, '#f8edc8') + cloud(1420, 84, .8, '#f4e2a8');
     s += mtn(1240, 66, 300, 300, 330, ['#8a8a5a', '#5f6446', '#fffdf5', '#c2d2d0'], .14, 7) + hill([[0, 290], [500, 280], [860, 232], [1100, 252], [1400, 230], [1640, 244]], '#7f9a56') + hill([[0, 330], [600, 330], [900, 306], [1200, 290], [1640, 280]], '#94ac5e');
     K.seed(23); for (let i = 0; i < 16; i++) s += pine(R(820, 1080), R(262, 304), R(.5, .8)); for (let i = 0; i < 10; i++) s += pine(R(1400, 1620), R(250, 280), R(.5, .75));
     s += path('M0 380C500 360 1000 372 1640 340V500H0z', '#a9bd66');
@@ -250,8 +249,8 @@
   });
 
   /* Paper 4, collecting data: measuring a river's width and depth (a tape stretched tight across it, a metre rule read at intervals), and a quadrat on the bank */
-  def('f2', ['#12403c', '#1f6a5c', '#dcebe4', '880 90 580 390'], () => {
-    let s = sky('#12403c', '#4d9a88', '#f4e2a8', 236) + cloud(1080, 80, 1, '#f8edc8');
+  def('f2', '#1f6a5c', () => {
+    let s = sky(236) + cloud(1080, 80, 1, '#f8edc8');
     s += hill([[0, 240], [600, 230], [900, 186], [1200, 210], [1450, 170], [1640, 180]], '#6f9560') + hill([[0, 270], [700, 268], [1000, 240], [1300, 252], [1640, 222]], '#86a85c'); K.seed(31); s += [[840, 262], [900, 256], [1380, 250], [1430, 246], [1490, 240], [1560, 236], [780, 268]].map(([x, y]) => tree(x, y, R(.9, 1.3))).join('');
     s += path('M0 300C500 290 900 286 1010 290L960 500H0z', '#a9bd66') + path('M1420 288C1500 280 1580 276 1640 272V500H1520z', '#a9bd66');
     s += path('M1010 290C1140 296 1300 294 1420 288L1520 500H940z', '#2f8f9a') + path('M1010 290C990 350 960 430 930 500H880C930 430 970 350 984 290z', '#8a6240') + path('M1420 288C1450 350 1490 430 1530 500H1570C1520 430 1470 350 1448 286z', '#a97c50') + path('M1040 300C1160 306 1290 304 1392 299M1010 356C1120 366 1200 352 1260 360M1330 400C1390 408 1430 396 1470 404M990 452C1050 460 1100 446 1150 454', 'none', { stroke: '#8fd0cf', 'stroke-width': 3.4, 'stroke-linecap': 'round', opacity: .7 });
@@ -271,8 +270,8 @@
   const bars = (x, y, v, w, gap, c) => v.map((k, i) => rect(x + i * (w + gap), y - k, w, k, c[i % c.length]) + rect(x + i * (w + gap) + w * .66, y - k, w * .34, k, '#000', { opacity: .14 })).join('');
 
   /* Paper 4, presenting, analysing and concluding: a display board in the classroom: map with flow lines, bar graph, scatter graph with a best-fit line, cross-section */
-  def('f3', ['#3b3f1c', '#5e6a22', '#eef0d8', '890 60 580 390'], () => {
-    let s = grad('s', [[0, '#3b3f1c'], [1, '#6f7a36']]) + rect(0, -200, 1640, 700, '#3b3f1c') + rect(0, 0, 1640, 400, 'url(#§s)') + rect(0, 392, 1640, 110, '#7a5432') + rect(0, 392, 1640, 9, '#a87a4c');
+  def('f3', '#5e6a22', () => {
+    let s = '';
     s += path('M840 0L1180 0 1500 392H1000z', '#fff6cf', { opacity: .1 }) + rect(846, 34, 690, 330, '#5a3d28') + rect(860, 48, 662, 302, '#c9a06a') + rect(860, 48, 662, 8, '#000', { opacity: .16 });
     s += sheet(884, 74, 200, 140, -2, curve('M0 96C40 70 60 104 100 78S160 60 200 40', '#2f8f9a', 8) + path('M0 0H200V24C150 44 120 20 70 40 40 52 20 40 0 46z', '#cfe0b4') + [[52, 62, 9], [104, 96, 14], [156, 72, 7]].map(([x, y, w]) => line([[x, y], [118, 52]], '#c8452f', w, { opacity: .85 })).join('') + circ(118, 52, 10, '#3a2a20') + line([[14, 126], [64, 126]], '#3a2a20', 3) + path('M182 130l7-24 7 24-7-5z', '#3a2a20'));
     s += sheet(1108, 70, 180, 146, 1.5, line([[24, 14], [24, 122], [166, 122]], '#3a2a20', 3) + bars(34, 121, [44, 78, 96, 62, 30], 18, 7, ['#d9582b', '#e3a02c', '#2f7f86', '#5f8a3c', '#4a6b8f']));
@@ -287,8 +286,8 @@
   });
 
   /* case studies of an earthquake: a fault in section: one block has slipped, the focus on the fault, the epicentre straight above it, shaking dying away outwards */
-  def('quake', ['#431a1c', '#a33c1c', '#f6e4d8', '900 90 560 390'], () => {
-    let s = sky('#431a1c', '#9a4f33', '#f5c77f', 250) + mtn(930, 120, 262, 190, 190, ['#8f5a42', '#5f3630', '#fff8ea', '#d6c4ba'], .2) + mtn(1480, 90, 262, 230, 220, ['#8f5a42', '#5f3630', '#fff8ea', '#d6c4ba'], .24) + path('M0 250C500 240 900 236 1216 238L1200 280H0z', '#a08a4a') + path('M1204 262C1400 256 1520 258 1640 254V300H1204z', '#a08a4a');
+  def('quake', '#a33c1c', () => {
+    let s = sky(250) + mtn(930, 120, 262, 190, 190, ['#8f5a42', '#5f3630', '#fff8ea', '#d6c4ba'], .2) + mtn(1480, 90, 262, 230, 220, ['#8f5a42', '#5f3630', '#fff8ea', '#d6c4ba'], .24) + path('M0 250C500 240 900 236 1216 238L1200 280H0z', '#a08a4a') + path('M1204 262C1400 256 1520 258 1640 254V300H1204z', '#a08a4a');
     const B = [['#8a5f3c', 34], ['#b98256', 44], ['#7a4a34', 40], ['#a86f4a', 48], ['#5c3a2c', 90]], side = (d, y0) => { let y = y0, o = ''; B.forEach(([c, h]) => { o += path(`M${d ? 1100 : 0} ${y}H${d ? 1640 : 1300}V${y + h + 1}H${d ? 1100 : 0}z`, c); y += h; }); return o; };
     s += '<clipPath id="§a"><path d="M0 240H1212L1120 500H0z"/></clipPath><clipPath id="§b"><path d="M1204 262H1640V500H1120z"/></clipPath>' + `<g clip-path="url(#§a)">${side(0, 248)}</g><g clip-path="url(#§b)">${side(1, 272)}</g>` + path('M0 250C500 240 900 236 1213 238L1209 250C900 248 500 252 0 262z', '#8fa04f') + path('M1208 262C1400 256 1520 258 1640 254V266C1520 270 1400 268 1204 274z', '#8fa04f') + line([[1212, 238], [1120, 500]], '#2b1512', 6);
     s += [34, 66, 102, 142].map((r, i) => circ(1160, 386, r, 'none', { stroke: '#ffd27a', 'stroke-width': 5 - i, opacity: .95 - i * .2 })).join('') + circ(1160, 386, 15, '#ffc65c') + circ(1160, 386, 8, '#c93f1d') + line([[1160, 368], [1160, 246]], '#fff2c8', 3, { 'stroke-dasharray': '7 8' }) + path('M1160 240l-11-20h22z', '#ffc65c');
@@ -298,8 +297,8 @@
   });
 
   /* case studies of a coral reef: hard corals and fish on a sunlit, shallow slope, with an island behind */
-  def('reef', ['#103c5a', '#1f5f86', '#dfeaf0', '900 90 560 390'], () => {
-    let s = sky('#103c5a', '#5aa3b0', '#f6e3b4', 126) + path('M1220 126C1260 96 1330 84 1400 92 1470 84 1540 100 1580 126z', '#4d8440') + path('M1200 128C1300 114 1500 114 1610 128z', '#f1dca4') + [[1300, 118, .9], [1360, 116, 1.1], [1470, 118, 1]].map(a => palm(...a)).join('');
+  def('reef', '#1f5f86', () => {
+    let s = sky(126) + path('M1220 126C1260 96 1330 84 1400 92 1470 84 1540 100 1580 126z', '#4d8440') + path('M1200 128C1300 114 1500 114 1610 128z', '#f1dca4') + [[1300, 118, .9], [1360, 116, 1.1], [1470, 118, 1]].map(a => palm(...a)).join('');
     s += grad('w', [[0, '#48b0b4'], [.4, '#1f8494'], [1, '#124f6e']]) + rect(0, 124, 1640, 380, 'url(#§w)') + rect(0, 122, 1640, 5, '#e4f5ee', { opacity: .8 }) + [[1000, 90], [1180, 120], [1380, 100]].map(([x, w]) => poly([[x, 128], [x + w * .5, 128], [x + w * .1, 500], [x - w * 1.1, 500]], '#fff', { opacity: .07 })).join('');
     s += path('M700 500C820 470 900 440 1010 432 1130 424 1200 390 1320 372 1440 354 1540 330 1640 320V500z', '#c9b184') + path('M820 500C940 470 1050 462 1160 450 1300 432 1420 400 1640 370V500z', '#8f7a5a');
     const brain = (x, y, r, c, d) => path(`M${x - r} ${y}a${r} ${r * .86} 0 0 1 ${2 * r} 0z`, c) + path(`M${x} ${y - r * .86}a${r} ${r * .86} 0 0 1 ${r} ${r * .86}H${x + r * .3}z`, d) + [.72, .46, .2].map(k => path(`M${x - r * k} ${y - 2}a${r * k} ${r * .8 * k} 0 0 1 ${2 * r * k} 0`, 'none', { stroke: d, 'stroke-width': 3 })).join('');
@@ -312,8 +311,8 @@
   });
 
   /* case studies of tourism: a resort on a sandy bay below a forested hill */
-  def('tour', ['#0d3b40', '#17686a', '#dcebe8', '900 100 560 380'], () => {
-    let s = sky('#0d3b40', '#4fa0a0', '#fbdf9f', 240) + circ(930, 196, 30, '#fff2c8') + rect(0, 238, 1640, 262, '#1f8a92') + rect(0, 238, 1640, 4, '#fdeec2', { opacity: .8 }); K.seed(29);
+  def('tour', '#17686a', () => {
+    let s = sky(240) + circ(930, 196, 30, '#fff2c8') + rect(0, 238, 1640, 262, '#1f8a92') + rect(0, 238, 1640, 4, '#fdeec2', { opacity: .8 }); K.seed(29);
     s += path('M1090 240C1180 170 1260 120 1360 128 1460 100 1560 90 1640 96V330H1200z', '#3f7a45') + path('M1360 128C1460 100 1560 90 1640 96V330H1420C1440 260 1400 190 1360 128z', '#2f6238') + canopy(1200, 1660, 258, 24, [['#5d9945', '#36703a', '#8fbb55'], ['#4b8a48', '#2f6a3c', '#76ab55']], 1);
     s += [[1290, 120, 4], [1410, 150, 5], [1530, 110, 4]].map(([x, h, n]) => { let o = rect(x, 300 - h, 92, h, '#fff6df') + poly([[x + 92, 300 - h], [x + 118, 306 - h], [x + 118, 300], [x + 92, 300]], '#cdb78c'); for (let i = 0; i < n; i++) o += rect(x + 6, 312 - h + i * 28, 80, 14, '#3b8a92') + rect(x, 326 - h + i * 28, 92, 4, '#d9a56a'); return o; }).join('');
     s += path('M1640 296C1480 290 1330 300 1210 322 1080 346 1000 392 960 500H1640z', '#f3dfa8') + path('M1210 322C1080 346 1000 392 960 500H900C950 384 1070 332 1210 318z', '#d8f2e8', { opacity: .85 }) + path('M1640 296C1480 290 1330 300 1210 322 1330 312 1480 306 1640 310z', '#d9b878');
@@ -324,8 +323,8 @@
   });
 
   /* Skills, maps: a contour map with its grid, a river between the spurs, a road, woodland and a spot height, with a compass and a ruler */
-  def('k1', ['#22305c', '#3e5592', '#e3e7f3', '900 70 570 400'], () => {
-    let s = grad('s', [[0, '#22305c'], [1, '#33477f']]) + rect(0, -200, 1640, 700, '#22305c') + rect(0, 0, 1640, 500, 'url(#§s)');
+  def('k1', '#3e5592', () => {
+    let s = '';
     const co = (cx, cy, rx, ry, m, w) => { let o = ''; for (let i = 0; i < m; i++) { const t = 1 - i / m, a = []; for (let k = 0; k < 14; k++) { const q = k / 14 * 6.283, j = 1 + .13 * Math.sin(q * 3 + w) + .08 * Math.cos(q * 2 + w * 2); a.push([cx + Math.cos(q) * rx * t * j, cy + Math.sin(q) * ry * t * j]); } o += path(sm(a, true), i % 2 ? '#e8d3a0' : '#efdfb4', { stroke: '#b56a3a', 'stroke-width': i % 5 === 0 ? 3.4 : 1.7 }); } return o; };
     let m = rect(0, 0, 720, 430, '#dfe8c4') + co(180, 170, 190, 170, 9, .6) + co(560, 220, 190, 190, 11, 2.2);
     m += curve('M352-6C340 60 392 110 372 176S330 280 366 330 380 400 350 440', '#2f8f9a', 10) + curve('M352-6C340 60 392 110 372 176S330 280 366 330 380 400 350 440', '#8fd0cf', 3) + curve('M372 176C400 200 420 190 450 214', '#2f8f9a', 4) + curve('M366 330C330 340 300 330 262 352', '#2f8f9a', 4);
@@ -340,8 +339,8 @@
   });
 
   /* Skills, graphs and numbers: a climate graph (rain as bars, temperature as a line), with other graphs from the syllabus on the desk round it */
-  def('k2', ['#1f3d58', '#2f6288', '#dfe9f0', '910 60 560 400'], () => {
-    let s = grad('s', [[0, '#1f3d58'], [1, '#33607f']]) + rect(0, -200, 1640, 700, '#1f3d58') + rect(0, 0, 1640, 500, 'url(#§s)');
+  def('k2', '#2f6288', () => {
+    let s = '';
     s += sheet(856, 176, 190, 210, -9, line([[30, 20], [30, 176], [170, 176]], '#3a2a20', 3) + line([[36, 160], [160, 42]], '#c8452f', 4) + [[44, 152], [62, 130], [78, 136], [92, 108], [108, 98], [124, 84], [140, 52], [152, 58]].map(([x, y]) => circ(x, y, 5.5, '#24506e')).join(''));
     s += sheet(1400, 40, 200, 200, 8, circ(100, 98, 72, '#2f7f86') + path('M100 98V26A72 72 0 0 1 162 134z', '#e3a02c') + path('M100 98L162 134A72 72 0 0 1 70 163z', '#c8452f') + path('M100 98L70 163A72 72 0 0 1 32 74z', '#5f8a3c'));
     s += sheet(1396, 280, 210, 180, -6, line([[105, 12], [105, 166]], '#3a2a20', 2.4) + [62, 72, 70, 60, 44, 24].map((v, i) => rect(103 - v, 144 - i * 24, v, 20, '#4a6b8f') + rect(107, 144 - i * 24, v * .94, 20, '#d5673a')).join(''));
@@ -352,8 +351,8 @@
   });
 
   /* Skills, images, texts and GIS: a satellite over the layers a GIS puts on top of each other (land use, rivers, roads and buildings) */
-  def('k3', ['#173b45', '#1f6474', '#dcebee', '890 50 580 410'], () => {
-    let s = grad('s', [[0, '#0f2c36'], [1, '#2a6470']]) + rect(0, -200, 1640, 700, '#0f2c36') + rect(0, 0, 1640, 500, 'url(#§s)'); K.seed(41); for (let i = 0; i < 26; i++) s += circ(R(760, 1620), R(6, 200), R(1, 2.4), '#d8f0ec', { opacity: .6 });
+  def('k3', '#1f6474', () => {
+    let s = '';
     const L = (y, base, edge, inner) => g(`translate(1210 ${y})`, poly([[-250, 0], [0, 78], [0, 92], [-250, 14]], edge) + poly([[250, 0], [0, 78], [0, 92], [250, 14]], edge) + poly([[250, 0], [0, 78], [0, 92], [250, 14]], '#000', { opacity: .22 }) + g('matrix(.9615 .3 -.9615 .3 0 -78)', `<svg x="0" y="0" width="260" height="260" viewBox="0 0 260 260">${rect(0, 0, 260, 260, base) + inner}</svg>`));
     s += path('M1210 86L960 356 1210 434 1460 356z', '#8fd0cf', { opacity: .1 });
     s += L(390, '#a9bd66', '#6f8a3c', rect(0, 0, 110, 120, '#d9a93c') + rect(110, 0, 150, 90, '#5f8238') + rect(170, 150, 90, 110, '#2f6b3a') + rect(0, 190, 90, 70, '#c9a271') + rect(110, 90, 60, 170, '#c3cf7c'));
@@ -365,20 +364,20 @@
   });
 
   /* Skills, the exam, and the mock papers: a desk with the paper, a figure on it, and what to bring */
-  const desk = (d, m, wood, wood2) => {
-    let s = rect(0, -200, 1640, 700, d) + path('M0 0H1640V500H0z', m, { opacity: .5 }) + path('M0 250L1640 170V500H0z', wood) + path('M0 250L1640 170V182L0 262z', wood2) + [300, 360, 430].map(y => curve(`M0 ${y + 40}C500 ${y + 6} 1100 ${y - 10} 1640 ${y - 30}`, wood2, 2.6, { opacity: .45 })).join('');
+  const desk = () => {
+    let s = '';
     s += sheet(1040, 60, 300, 400, -5, rect(24, 26, 150, 14, '#24303a') + rect(24, 50, 250, 6, '#a9b0a4') + rect(24, 64, 220, 6, '#a9b0a4') + `<svg x="24" y="86" width="252" height="130" viewBox="905 120 560 290" preserveAspectRatio="xMidYMid slice">${S.t2 ? body('t2').replace(/<linearGradient id="§w".*?<\/linearGradient>/, '').replace(/<linearGradient id="§s".*?<\/linearGradient>/, '').replace('url(#§s)', '#7fb3bd').replace('url(#§w)', '#1f7086') : ''}</svg>` + rect(24, 86, 252, 130, 'none', { stroke: '#24303a', 'stroke-width': 2.4 }) + [240, 254, 268].map((y, i) => rect(24, y, 240 - i * 50, 6, '#a9b0a4')).join('') + [296, 318, 340, 362].map(y => line([[24, y], [276, y]], '#c9cdbf', 2)).join('') + curve('M26 292q8-10 16-2t16-2 16 0 16-2 18 2 16-4 22 4 14-4M26 314q10-10 18-2t18-2 14 0 18-2 16 2', '#24506e', 3));
     s += g('translate(1330 296) rotate(28)', rect(5, 7, 250, 18, '#000', { opacity: .22 }) + rect(0, 0, 214, 18, '#c8452f') + rect(0, 11, 214, 7, '#8c2e1c') + rect(-26, 0, 26, 18, '#f3b0a0') + rect(-6, 0, 10, 18, '#c9cdbf') + path('M214 0L250 9 214 18z', '#f3dcae') + path('M238 6L250 9 238 12z', '#2b2a30'));
     s += g('translate(880 330) rotate(-14)', rect(5, 8, 136, 176, '#000', { opacity: .22 }) + rect(0, 0, 136, 176, '#24303a') + rect(12, 14, 112, 34, '#bcd3b8') + rect(66, 24, 48, 14, '#24303a', { opacity: .75 }) + [0, 1, 2, 3].map(j => [0, 1, 2, 3].map(i => rect(12 + i * 29, 60 + j * 27, 23, 19, i === 3 ? '#e3a02c' : '#f1e4c6')).join('')).join(''));
     s += g('translate(1480 150)', ell(6, 96, 70, 12, '#000', { opacity: .2 }) + line([[-40, 60], [-54, 92]], '#8c2e1c', 9) + line([[40, 60], [54, 92]], '#8c2e1c', 9) + circ(-40, -58, 20, '#e3a02c') + circ(40, -58, 20, '#b87a1c') + circ(0, 10, 78, '#c8452f') + path('M0-68A78 78 0 0 1 0 88z', '#8c2e1c') + circ(0, 10, 61, '#fffdf3') + [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(a => line([[0, -44], [0, a % 90 ? -38 : -32]], '#24303a', a % 90 ? 3 : 5, { transform: `translate(0 10) rotate(${a})` })).join('') + line([[0, 10], [0, -24]], '#24303a', 6) + line([[0, 10], [34, 26]], '#24303a', 6) + circ(0, 10, 6, '#c8452f'));
     return s;
   };
-  def('k4', ['#2a2c50', '#4b4f8c', '#e6e6f2', '900 40 600 430'], () => desk('#2a2c50', '#4b4f8c', '#b98a5c', '#8f6540'));
-  def('mocks', ['#0c3a43', '#1b5e66', '#e3eeec', '900 40 600 430'], () => desk('#0c3a43', '#1b5e66', '#c79a66', '#97703f'));
+  def('k4', '#4b4f8c', desk);
+  def('mocks', '#1b5e66', desk);
 
   /* the glossary: a cliff of sedimentary beds, the oldest at the bottom, with a fault through them (a normal fault: the beds above the sloping plane have slipped down) and fossils */
-  def('gloss', ['#4d2b1c', '#9a4f25', '#f5e6d8', '900 70 570 400'], () => {
-    let s = sky('#4d2b1c', '#b87a4c', '#f8e0a8', 420) + cloud(980, 60, .9, '#f8e0a8', { opacity: .7 });
+  def('gloss', '#9a4f25', () => {
+    let s = sky(420) + cloud(980, 60, .9, '#f8e0a8', { opacity: .7 });
     const B = ['#e6c48c', '#c98a52', '#ead3a4', '#a8623c', '#d9a56a', '#8a4a30', '#c9a07a', '#6b3a2a'], beds = (x0, x1, dy, tilt) => { let o = '', y = 128 + dy; B.forEach((c, i) => { const h = [34, 46, 26, 52, 40, 48, 44, 90][i]; o += poly([[x0, y], [x1, y + tilt], [x1, y + h + tilt + 2], [x0, y + h + 2]], c) + line([[x0, y + h * .5], [x1, y + h * .5 + tilt]], '#5a3420', 1.6, { opacity: .28, 'stroke-dasharray': '60 26 18 30' }); y += h; }); return o; };
     s += '<clipPath id="§l"><path d="M760 500C780 420 800 330 830 260 850 200 880 150 930 120H1270L1376 500z"/></clipPath><clipPath id="§r"><path d="M1270 120H1660V500H1376z"/></clipPath>' + `<g clip-path="url(#§l)">${beds(700, 1400, 0, 14)}</g><g clip-path="url(#§r)">${beds(1200, 1700, 44, 12)}</g>`;
     s += path('M930 128C1040 118 1180 126 1274 134L1268 116C1170 108 1040 102 948 110 900 120 860 170 836 240 860 190 896 144 930 128z', '#8fa955') + path('M1284 176C1400 168 1540 176 1660 184V160C1540 154 1400 150 1277 158z', '#8fa955') + line([[1271, 124], [1376, 500]], '#3a2015', 5) + path('M760 500C780 420 800 330 830 260 850 200 880 150 930 120 900 200 880 300 872 380 868 430 860 470 850 500z', '#3a2015', { opacity: .35 });
@@ -390,40 +389,46 @@
 
   /* flashcards: cards with a landform on each */
   const mini = (id, x, y, w, h, box) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${box}" preserveAspectRatio="xMidYMid slice">${body(id).replace(/§/g, '§' + id)}</svg>`;
-  def('cards', ['#0f3f4a', '#17686a', '#dcebe8', '900 40 600 430'], () => {
-    let s = grad('s', [[0, '#0c3a43'], [1, '#2a7a80']]) + rect(0, -200, 1640, 700, '#0c3a43') + rect(0, 0, 1640, 500, 'url(#§s)') + ell(1220, 470, 420, 44, '#08292f', { opacity: .5 });
+  def('cards', '#17686a', () => {
+    let s = ell(1220, 470, 420, 44, '#08292f', { opacity: .14 });
     const card = (x, y, r, id, box) => g(`translate(${x} ${y}) rotate(${r})`, `<rect x="-94" y="-142" width="200" height="290" rx="16" fill="#000" opacity=".22"/><rect x="-100" y="-150" width="200" height="290" rx="16" fill="#fffdf3"/>` + mini(id, -84, -134, 168, 176, box) + rect(-84, 60, 120, 14, '#24303a') + rect(-84, 86, 160, 7, '#b9bfb0') + rect(-84, 102, 130, 7, '#b9bfb0'));
-    return s + card(960, 290, -16, 't3', '1300 90 330 340') + card(1120, 252, -6, 't1', '1030 230 330 260') + card(1296, 252, 6, 't2', '790 90 330 340') + card(1464, 290, 16, 't4', '1010 50 380 400');
+    return s + card(960, 290, -16, 't5', '1020 70 330 340') + card(1120, 252, -6, 't1', '1030 230 330 260') + card(1296, 252, 6, 't2', '790 90 330 340') + card(1464, 290, 16, 't4', '1010 50 380 400');
   });
 
   /* my case studies: postcards from the places chosen, on a string */
-  def('mine', ['#5a2f1a', '#9a4f25', '#f5e6d8', '900 40 600 430'], () => {
-    let s = grad('s', [[0, '#5a2f1a'], [1, '#a8683c']]) + rect(0, -200, 1640, 700, '#5a2f1a') + rect(0, 0, 1640, 500, 'url(#§s)');
+  def('mine', '#9a4f25', () => {
+    let s = '';
     const post = (x, y, r, id, box) => g(`translate(${x} ${y}) rotate(${r})`, rect(-128, 12, 270, 190, '#000', { opacity: .22 }) + rect(-135, 2, 270, 190, '#fffdf3') + mini(id, -123, 14, 246, 166, box) + rect(-9, -14, 18, 34, '#e9c98f') + rect(2, -14, 7, 34, '#b98a4c'));
-    s += curve('M700 40C900 110 1100 96 1240 74S1540 30 1660 60', '#f3dcae', 4) + curve('M700 270C880 316 1080 316 1240 290S1540 250 1660 280', '#f3dcae', 4);
-    return s + post(900, 84, 4, 't5', '980 90 420 330') + post(1184, 84, -3, 't4', '960 30 480 400') + post(1468, 44, -5, 't6', '960 200 420 280') + post(1040, 312, -2, 't2', '800 80 480 340') + post(1330, 276, 3, 't7', '900 50 500 360');
+    s += curve('M700 40C900 110 1100 96 1240 74S1540 30 1660 60', '#a87a4c', 4) + curve('M700 270C880 316 1080 316 1240 290S1540 250 1660 280', '#a87a4c', 4);
+    return s + post(900, 84, 4, 't5', '980 90 420 330') + post(1184, 84, -3, 't4', '960 30 480 400') + post(1468, 44, -5, 't9', '980 90 420 330') + post(1040, 312, -2, 't2', '800 80 480 340') + post(1330, 276, 3, 't7', '900 50 500 360');
   });
 
   /* the diagrams page: a block diagram: a river valley on top, the rocks beneath it in section */
-  def('figs', ['#113c46', '#1b5e66', '#e3eeec', '910 50 580 420'], () => {
-    let s = grad('s', [[0, '#0f3640'], [1, '#2f7f86']]) + rect(0, -200, 1640, 700, '#0f3640') + rect(0, 0, 1640, 500, 'url(#§s)') + ell(1210, 462, 340, 30, '#08292f', { opacity: .5 });
+  def('figs', '#1b5e66', () => {
+    let s = ell(1210, 462, 340, 30, '#08292f', { opacity: .16 });
     s += path('M900 210L1250 110 1540 190 1190 320z', '#a9bd66');
     s += path('M900 210C930 180 980 150 1030 172 1060 130 1110 90 1170 134L1250 110 1230 170 1120 214 1030 240z', '#8fa955') + mtn(1130, 66, 176, 96, 110, ['#a98a5e', '#6d5a48', '#fffdf5', '#bcd3d6'], .3) + mtn(1030, 116, 200, 70, 80, ['#a98a5e', '#6d5a48', '#fffdf5', '#bcd3d6'], .22) + path('M1420 157C1450 140 1500 150 1540 190L1420 234C1400 210 1400 180 1420 157z', '#8fa955');
     s += ribbon([[1196, 160, 8], [1230, 178, 13], [1190, 200, 18], [1240, 216, 24], [1330, 212, 28], [1340, 240, 32], [1290, 262, 38], [1262, 296, 42]], '#2f8f9a') + [[1380, 196, 1], [1440, 194, 1.2], [1476, 186, 1], [1120, 262, 1.2], [1060, 238, 1], [1160, 276, 1.3]].map(a => tree(...a)).join('') + [[1350, 178, 18, 12], [1376, 174, 18, 12]].map(a => house(...a)).join('');
     const F = [['#8a6238', 26], ['#d9a56a', 34], ['#a8623c', 30], ['#ead3a4', 26], ['#7a4a34', 34]]; let y = 0;
     F.forEach(([c, h]) => { const w = v => 8 * Math.sin(v / 60 + y / 40); s += path(`M900 ${210 + y}C980 ${236 + y + w(1)} 1100 ${284 + y - w(80)} 1190 ${320 + y}V${322 + y + h}C1100 ${286 + y + h} 980 ${238 + y + h} 900 ${212 + y + h}z`, c) + path(`M1540 ${190 + y}C1460 ${226 + y + w(1)} 1300 ${280 + y - w(80)} 1190 ${320 + y}V${322 + y + h}C1300 ${282 + y + h} 1460 ${228 + y + h} 1540 ${192 + y + h}z`, c) + path(`M1540 ${190 + y}C1460 ${226 + y} 1300 ${280 + y} 1190 ${320 + y}V${322 + y + h}C1300 ${282 + y + h} 1460 ${228 + y + h} 1540 ${192 + y + h}z`, '#000', { opacity: .16 }); y += h; });
-    s += path('M1241 302C1260 330 1276 324 1284 288z', '#2f8f9a') + [[1000, 250, 960, 130], [1300, 240, 1430, 96], [1100, 330, 960, 420]].map(([a, b, c, d]) => line([[a, b], [c, d]], '#fff2c8', 3) + circ(a, b, 6, '#fff2c8') + rect(c - (c < a ? 104 : 0), d - 13, 104, 26, '#fff2c8') + rect(c - (c < a ? 92 : -12), d - 4, 70, 8, '#0f3640')).join('');
+    s += path('M1241 302C1260 330 1276 324 1284 288z', '#2f8f9a') + [[1000, 250, 960, 130], [1300, 240, 1430, 96], [1100, 330, 960, 420]].map(([a, b, c, d]) => line([[a, b], [c, d]], '#24303a', 3) + circ(a, b, 6, '#24303a') + rect(c - (c < a ? 104 : 0), d - 13, 104, 26, '#fffdf3', { stroke: '#24303a', 'stroke-width': 2.4 }) + rect(c - (c < a ? 92 : -12), d - 4, 70, 8, '#0f3640')).join('');
     return s;
   });
 
-  /* the papers: parts of the big land. Paper 1: the coast, the river from its glacier to the delta, the volcano. Paper 2: the port, the village, the city and the farms */
-  const LAND = { p1: ['-420 262 1900 570', '620 262 880 616', ['#0e4552', '#12606d', '#deecea']], p2: ['130 440 1470 441', '960 486 560 384', ['#1d4a3a', '#2f6b4a', '#e2eddf']], home: ['-420 250 2020 606', '', ['#0c3a43', '#1b5e66', '#e3eeec']] };
-  Object.entries(LAND).forEach(([id, a]) => { look[id] = a[2]; });
-  look.p4 = look.f2; look.sk = look.k1; S.p4 = S.f2; S.sk = S.k1; look.cases = ['#0b3844', '#1b5e66', '#e3eeec']; look.about = look.home; LAND.about = LAND.home;
-  const at = (svg, how) => svg.replace('xMidYMax', how);
-  Object.assign(root.GeoArt, {
-    look,
-    scene: id => at(LAND[id] ? root.GeoArt.land(LAND[id][0]) : S[id] ? wrap('0 0 1600 480', body(id)) : '', 'xMaxYMax'),
-    tile: id => at(LAND[id] ? root.GeoArt.land(LAND[id][1]) : S[id] ? wrap(look[id][3], body(id)) : '', 'xMidYMid'),
-  });
+  /* The pictures, as the pages use them. A place is seen through a round window, [x, y, r]; a thing that can stand on the card by itself is drawn whole,
+     [x, y, w, h], with no ground behind it. The land is the start screen's. */
+  const PIC = {
+    t1: [1190, 256, 226], t2: [1150, 262, 232], t3: [1236, 262, 226], t4: [1190, 262, 230], t5: [1175, 275, 215], t6: [1180, 280, 212], t7: [1190, 256, 228], t8: [1120, 290, 205], t9: [1196, 262, 232], t10: [1080, 262, 232],
+    f1: [1180, 262, 230], f2: [1200, 285, 210], quake: [1200, 270, 224], reef: [1180, 280, 205], tour: [1200, 270, 220], gloss: [1230, 280, 210], land: [1010, 640, 300],
+    f3: [820, 10, 760, 450], k1: [838, 14, 806, 476], k2: [830, 26, 800, 450], k3: [940, 4, 540, 480], k4: [860, 40, 720, 440], mocks: [860, 40, 720, 440], cards: [836, 76, 780, 420], mine: [748, 46, 860, 460], figs: [850, 30, 720, 470],
+  };
+  const NAMES = { p4: 'f2', sk: 'k1' };
+  root.GeoArt = {
+    look, PIC,
+    pic(id, cls = 'qa') {
+      id = NAMES[id] || id; const p = PIC[id], b = id === 'land' ? land() : body(id), [x, y, r, h] = p;
+      return h ? wrap(`${x} ${y} ${r} ${h}`, b, `class="${cls}"`)
+        : wrap(`${x - r} ${y - r} ${r * 2} ${r * 2}`, `<clipPath id="§c"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#§c)">${b}</g>`, `class="${cls}"`);
+    },
+  };
 })(window);

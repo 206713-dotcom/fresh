@@ -100,9 +100,9 @@
   function hub() {
     document.title = 'Mock papers · Geography | Fresh';
     const res = A.store.get('geo.mocks', []);
-    A.view.innerHTML = A.pageOf('mocks', A.hero('mocks', `<div class="page-head"><h1>Mock papers</h1><p>One full paper for each written exam, in the 2027–2029 format, with the real time and marks. Sit it in one go or pause and come back. Short answers are marked for you; you mark the longer ones with the mark scheme.</p></div>`, { crumbs: A.crumbs([['#geography', 'Geography'], ['', 'Mock papers']]) }), `
+    A.view.innerHTML = A.pageOf('mocks', A.hero('mocks', `<h1>Mock papers</h1><p>One full paper for each written exam, in the 2027–2029 format, with the real time and marks. Sit it in one go or pause and come back. Short answers are marked for you; you mark the longer ones with the mark scheme.</p>`, { crumbs: A.crumbs([['#geography', 'Geography'], ['', 'Mock papers']]) }), `
       <div class="gm-papers">${A.IDX.stages.filter(S => ['p1', 'p2', 'p4'].includes(S.id)).map(S => { const run = A.store.get(KEY(S.id), null), last = res.find(r => r.id === S.id), P = META[S.id];
-        return `<a class="gm-paper" href="#mock/${S.id}" style="${A.hue(S)}">${A.pic(S.id)}<b>${S.label}</b><h2>${A.esc(S.name)}</h2><p>${P.how}</p><small>${A.esc(S.years)}</small><span class="gm-state">${run && run.t0 && !run.end ? 'In progress: carry on' : last ? `Last time ${last.got} / ${last.max}${last.wait ? ', not all marked yet' : ''}` : 'Not tried yet'}</span></a>`; }).join('')}</div>
+        return `<a class="ps-cta-card panel gm-paper" href="#mock/${S.id}" style="${A.hue(S)}">${A.pic({ p1: 't4', p2: 't9', p4: 'f2' }[S.id])}<b>${S.label}</b><h2>${A.esc(S.name)}</h2><p>${P.how}</p><small>${A.esc(S.years)}</small><span class="gm-state">${run && run.t0 && !run.end ? 'In progress: carry on' : last ? `Last time ${last.got} / ${last.max}${last.wait ? ', not all marked yet' : ''}` : 'Not tried yet'}</span></a>`; }).join('')}</div>
       ${schoolNote()}
       <p class="gm-note">The questions are original and copy no past paper. Places marked fictional, and their data, are invented. Your mark is a guide, not a grade: Cambridge sets the grade boundaries for each exam.</p>`, 'pg-mocks');
   }
@@ -134,8 +134,8 @@
     if (top) A.view.scrollIntoView({ block: 'start', behavior: 'auto' }), window.scrollTo(0, 0);
   }
   const crumbs = () => A.crumbs([['#geography', 'Geography'], ['#mocks', 'Mock papers'], ['', CTX.S.label]]);
-  const shell = (inner, head) => { const { S } = CTX; A.view.innerHTML = A.pageOf(S.id, head || '', (head ? '' : crumbs()) + inner, 'gm'); };   // with no picture above it while the paper is being sat
-  const title = () => { const { P, S } = CTX; return A.hero(S.id, `<div class="page-head"><p class="kicker">Mock paper, ${mins(P.mins)}, ${P.marks} marks</p><h1>${S.label}: ${A.esc(S.name)}</h1></div>`, { cls: 'slim', crumbs: crumbs() }); };
+  const shell = (inner, head) => { const { S } = CTX; A.view.innerHTML = A.pageOf({ css: A.hue(S) }, head || '', (head ? '' : crumbs()) + inner, 'gm'); };   // with no picture above it while the paper is being sat
+  const title = () => { const { P, S } = CTX; return A.hero(A.PAPER[S.id], `<p class="kicker">Mock paper · ${mins(P.mins)} · ${P.marks} marks</p><h1>${S.label}: ${A.esc(S.name)}</h1>`, { crumbs: crumbs() }); };
   function chooser() {
     const { P, run } = CTX, B = P.qs.filter(Q => Q.sec === 'B'); if (!B.length) return '';
     return `<div class="gm-choose" role="group" aria-label="Section B: choose two questions">${B.map(Q => { const on = run.pick.includes(Q.n); return `<button type="button" data-gm="pick" data-n="${Q.n}" aria-pressed="${on}"><i aria-hidden="true">${on ? A.TICK : ''}</i><span><b>Question ${Q.n}</b>${A.esc(Q.t)}</span>${tag(Q)}</button>`; }).join('')}</div>`;

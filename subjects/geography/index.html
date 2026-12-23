@@ -7,15 +7,16 @@
 <meta charset="utf-8">
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c3a43">
+<meta name="theme-color" content="#79b8b3">
 <meta name="description" content="Cambridge IGCSE Geography 0460 (2027–2029) on Fresh: Paper 1, Paper 2, Paper 4 and the skills, lesson by lesson, with questions marked here and 64 sourced case studies to choose from.">
 <title>Geography | Fresh</title>
 <link rel="stylesheet" href="../chemistry/fonts.css?v=quilio-2711">
-<link rel="stylesheet" href="css/app.css?v=3">
-<link rel="stylesheet" href="css/geo.css?v=6">
+<link rel="stylesheet" href="css/app.css?v=4">
+<link rel="stylesheet" href="css/geo.css?v=7">
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-<link rel="stylesheet" href="css/look.css?v=1">
+<link rel="stylesheet" href="../format.css?v=1">
+<link rel="stylesheet" href="css/calm.css?v=1">
 </head>
 <body>
 
@@ -44,24 +45,32 @@
 </nav>
  <div class="hero">
   <div class="start-top">
+    <span class="grow"></span>
     <a class="tool on-sky" href="#cases">Case studies</a>
-    <a class="tool on-sky" href="#diagrams">Diagrams</a>
-    <a class="tool on-sky sky-notes" href="../key-notes/#geography">Key notes</a>
-    <a class="tool on-sky" href="#glossary">Glossary</a>
-    <a class="tool on-sky sky-more" href="#flashcards">Flashcards</a>
+    <a class="tool on-sky" href="#mocks">Mock papers</a>
+    <a class="tool on-sky" href="../../planner.html">Planner</a>
   </div>
-  <div class="start-copy">
-    <p class="eyebrow">Cambridge IGCSE 0460, exams 2027 to 2029</p>
-    <h1>Read the land, know your places</h1>
-    <p class="lede">Every point of the syllabus, paper by paper, with questions marked as you go, the map and fieldwork skills, and case studies to choose from, every fact sourced.</p>
-    <div class="start-cta">
-      <a class="btn sun" id="startGo" href="#geography">Start learning</a>
-      <a class="btn line" href="#a-level">A Level</a>
-      <a class="btn line" href="#mocks">Sit a mock paper</a>
+  <div class="start-main">
+    <div class="start-copy">
+      <p class="eyebrow">Cambridge IGCSE Geography 0460</p>
+      <h1>Read the land. Know your places.</h1>
+      <p class="lede">Every point of the syllabus, with questions marked as you go and case studies to choose from.</p>
+      <nav class="stage-pick" id="stagePick" aria-label="Choose where to start"></nav>
+      <div class="start-cta">
+        <a class="btn" id="startGo" href="#geography">Start learning</a>
+        <a class="btn ghost" href="#a-level">A Level</a>
+        <a class="btn ghost" href="../key-notes/#geography">Key notes</a>
+      </div>
+      <details class="live-note">
+        <summary>How the papers work</summary>
+        <div>
+          <p>Paper 1 (physical geography, topics 1 to 5) and Paper 2 (human geography, topics 6 to 10) each last 1 hour 45 minutes and are out of 75. Section A is one compulsory 25-mark question; in Section B you answer two of three 25-mark questions.</p>
+          <p>Then you do either the coursework (Component 3) or Paper 4, Geographical Investigations: 1 hour 30 minutes, two compulsory 30-mark questions on planning fieldwork, collecting and presenting data, and reaching conclusions. Map, graph and number skills are tested on every paper.</p>
+        </div>
+      </details>
     </div>
-    <p class="land-hint">Every place on the land is a topic. Open one to learn it.</p>
+    <div class="start-pic" id="startPic" aria-hidden="true"></div>
   </div>
-  <nav class="land" id="land" aria-label="Topics on the land"></nav>
  </div>
  <div class="home-more" id="homeMore"></div>
 </section>
@@ -74,11 +83,27 @@
     <input id="q" type="search" placeholder="Search lessons, terms and places" autocomplete="off" aria-label="Search lessons, terms and places">
     <div class="results" id="results" hidden></div>
   </div>
-  <a class="tool" href="#mine" data-tool="mine" title="My case studies" aria-label="My case studies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>My case studies</span></a>
-  <a class="tool" href="#diagrams" data-tool="diagrams" title="Diagrams and simulations" aria-label="Diagrams and simulations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18.5c3-1 4-6 7-6s3.5 3 6 3 3-4 4-5"/><path d="M3.5 20.5h17M3.5 3.5v17"/></svg><span>Diagrams</span></a>
-  <a class="tool" href="../key-notes/#geography" title="Key notes" aria-label="Key notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6.5M9 14h6.5M9 17h4"/></svg><span>Key notes</span></a>
-  <a class="tool" href="#glossary" data-tool="glossary" title="Glossary" aria-label="Glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>Glossary</span></a>
-  <a class="tool" href="#flashcards" data-tool="flashcards" title="Flashcards" aria-label="Flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="13" height="13" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v11"/></svg><span>Flashcards</span></a>
+  <nav class="bar-tools" aria-label="Study tools">
+    <a class="tool" href="#a-level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2V11M21.5 9v5"/></svg><span>A Level</span></a>
+    <a class="tool" href="#cases" data-tool="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Case studies</span></a>
+    <a class="tool" href="#mocks" data-tool="mocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5v5h5M9 12.5h7M9 16h5"/></svg><span>Mocks</span></a>
+    <a class="tool" href="#flashcards" data-tool="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="4" width="13" height="10" rx="2"/><path d="M4.5 8v9a2 2 0 0 0 2 2h10"/></svg><span>Flashcards</span></a>
+    <a class="tool" href="../../planner.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8.5 14l2 2 4-3.5"/></svg><span>Planner</span></a>
+  </nav>
+  <button type="button" class="tool menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+  <nav class="menu panel" id="menu" aria-label="Everything in Geography" hidden>
+    <a class="tool" href="#geography" data-tool="geography"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4.5 20 11"/><path d="M6 9.5v10h12v-10"/></svg><span>All lessons</span></a>
+    <a class="tool in-bar" href="#a-level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2V11M21.5 9v5"/></svg><span>A Level</span></a>
+    <a class="tool in-bar" href="#cases" data-tool="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Case studies</span></a>
+    <a class="tool" href="#mine" data-tool="mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>My case studies</span></a>
+    <a class="tool in-bar" href="#mocks" data-tool="mocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5v5h5M9 12.5h7M9 16h5"/></svg><span>Mock papers</span></a>
+    <a class="tool" href="#diagrams" data-tool="diagrams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18.5c3-1 4-6 7-6s3.5 3 6 3 3-4 4-5"/><path d="M3.5 20.5h17M3.5 3.5v17"/></svg><span>Diagrams and simulations</span></a>
+    <a class="tool in-bar" href="#flashcards" data-tool="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="4" width="13" height="10" rx="2"/><path d="M4.5 8v9a2 2 0 0 0 2 2h10"/></svg><span>Flashcards</span></a>
+    <a class="tool" href="#glossary" data-tool="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>Glossary</span></a>
+    <a class="tool" href="../key-notes/#geography"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6.5M9 14h6.5M9 17h4"/></svg><span>Key notes</span></a>
+    <a class="tool in-bar" href="../../planner.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8.5 14l2 2 4-3.5"/></svg><span>Planner</span></a>
+    <a class="tool" href="#about" data-tool="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span>About this site</span></a>
+  </nav>
 </header>
 
 <main id="view" tabindex="-1" hidden></main>
@@ -86,8 +111,8 @@
 <script defer src="data/index.js?v=2"></script>
 <script defer src="js/parse.js?v=3"></script>
 <script defer src="js/kw.js?v=2"></script>
-<script defer src="js/land.js?v=1"></script>
-<script defer src="js/scenes.js?v=1"></script>
-<script defer src="js/app.js?v=11"></script>
+<script defer src="js/land.js?v=2"></script>
+<script defer src="js/scenes.js?v=2"></script>
+<script defer src="js/app.js?v=12"></script>
 </body>
 </html>

@@ -77,7 +77,7 @@
 
   /* ---------- 2. theory lens ---------- */
   const LENS = {
-    persp: [['func', 'Functionalism', C.teal], ['marx', 'Marxism', C.coral], ['fem', 'Feminism', C.pink], ['inter', 'Interactionism and action', C.violet], ['newr', 'New Right', C.blue], ['post', 'Postmodernism', C.gold]],
+    persp: [['func', 'Functionalism', '#2d7a4c'], ['marx', 'Marxism', '#b8502c'], ['fem', 'Feminism', '#a9445f'], ['inter', 'Interactionism and action', '#6a4fc4'], ['newr', 'New Right', '#2f65a4'], ['post', 'Postmodernism', '#80600c']],
     inst: [['family', 'Family'], ['education', 'Education'], ['crime', 'Crime'], ['media', 'Media'], ['religion', 'Religion']],
     cells: {
       family: {
