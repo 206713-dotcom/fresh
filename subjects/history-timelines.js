@@ -1,6 +1,6 @@
 /* The Timelines page (#history-timelines): four periods to step through one event at a time, then a picture for every topic
    in date order. Built when the page is first opened. */
-import { exhibit, exhibits } from './history-exhibits.js?v=2';
+import { exhibit, exhibits } from './history-exhibits.js?v=3';
 
 const timelines = [
   {

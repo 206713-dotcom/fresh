@@ -13,12 +13,14 @@
 <link rel="stylesheet" href="chemistry/fonts.css?v=quilio-2711">
 <link rel="stylesheet" href="../photo-ocr/photo-ocr.css">
 <link rel="stylesheet" href="economics/site/photo-answer.css?v=photo-review">
-<link rel="stylesheet" href="history-gallery.css?v=2">
+<link rel="stylesheet" href="history-gallery.css?v=3">
 <link rel="stylesheet" href="wow.css?v=1">
+<link rel="stylesheet" href="nav.css?v=1">
+<script src="nav.js?v=1"></script>
 <script src="wow.js?v=1" defer></script>
 <script type="module" src="history-opening.js?v=2"></script>
 <script src="self-mark.js?v=1"></script>
-<script type="module" src="history.js?v=gallery-2"></script>
+<script type="module" src="history.js?v=gallery-3"></script>
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 <script src="../figs/place.js?v=2" data-subject="history" defer></script>
 </head>
@@ -42,7 +44,7 @@
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 <!-- One menu on every page: the places used most, a search, and everything else under Menu. On a phone it stands along the bottom. -->
-<header class="gallery-nav" id="history-study-bar">
+<header class="gallery-nav bar" id="history-study-bar">
   <div class="gallery-nav-inner">
     <nav class="history-nav" aria-label="History">
       <a href="#history-topics"><svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-topics"></use></svg><span>Topics</span></a>
@@ -87,7 +89,7 @@
       <canvas class="hall-room"></canvas>
       <a class="hall-now" href="#history-topic-revolutions" tabindex="-1"><span class="name"></span></a>
       <a class="hall-next" href="#history-topic-italy" tabindex="-1"><span class="name"></span></a>
-      <svg class="hall-people" viewBox="0 0 210 330" focusable="false">
+      <svg class="hall-people" viewBox="0 0 210 330" focusable="false"><g id="hall-visitors">
         <ellipse cx="112" cy="322" rx="98" ry="9" fill="#120804" opacity=".5"/>
         <g class="hall-tall">
           <path d="M72 214h22l2 98q1 7-7 7H70q-6 0-4-7Z" fill="#1c2733"/><path d="M100 214h22l6 98q1 7-5 7h-19q-7 0-7-7Z" fill="#1c2733"/><path d="M119 214h4l6 98-3 5Z" fill="#6f7f8e"/>
@@ -102,7 +104,7 @@
           <path d="M165 194q22 0 24 18l4 62h-56l5-62q2-18 23-18Z" fill="#d8a23c"/><path d="M180 197q8 5 9 15l4 62h-6l-4-60q-1-11-3-17Z" fill="#ffe0a0"/><path d="M146 206q-10 22-9 40" fill="none" stroke="#c28d2e" stroke-width="11" stroke-linecap="round"/>
           <g class="hall-arm"><path d="M184 208l15-42" fill="none" stroke="#d8a23c" stroke-width="11" stroke-linecap="round"/><path d="M188 206l15-41" fill="none" stroke="#ffe0a0" stroke-width="3" stroke-linecap="round"/><path d="M199 166l5-15" fill="none" stroke="#c98d63" stroke-width="7" stroke-linecap="round"/></g>
           <path d="M158 184h13v12q-6 4-13 0Z" fill="#b57b56"/><path d="M165 144q21 1 21 22t-21 22q-21-1-21-22t21-22Z" fill="#1b1310"/><path d="M175 146q11 6 11 20 0 13-10 20 5-9 5-20t-6-20Z" fill="#80552f"/>
-        </g>
+        </g></g>
       </svg>
       <canvas class="hall-air"></canvas>
     </div>
@@ -151,7 +153,7 @@
   </div>
 </section>
 
-<section class="history-view" id="history-practice" hidden>
+<section class="history-view" id="history-practice" data-room="b" hidden>
   <header class="hall">
     <div class="hall-words">
       <nav class="history-crumbs" id="history-practice-crumbs" aria-label="Where you are"><a href="#history-topics">History</a> <span>›</span> <span>Practice</span></nav>
@@ -179,7 +181,7 @@
   </div>
 </section>
 
-<section class="history-view" id="history-coursework" aria-labelledby="history-coursework-title" hidden>
+<section class="history-view" id="history-coursework" data-room="walnut" aria-labelledby="history-coursework-title" hidden>
   <header class="hall">
     <div class="hall-words">
       <nav class="history-crumbs" aria-label="Where you are"><a href="#history-topics">History</a> <span>›</span> <a href="#history-practice">Practice</a> <span>›</span> <span>Coursework</span></nav>
@@ -231,7 +233,7 @@
   </div>
 </section>
 
-<section class="history-view" id="history-quiz" aria-labelledby="history-quiz-title" hidden>
+<section class="history-view" id="history-quiz" data-room="depth" aria-labelledby="history-quiz-title" hidden>
   <header class="hall">
     <div class="hall-words">
       <nav class="history-crumbs" id="history-quiz-crumbs" aria-label="Where you are"><a href="#history-topics">History</a> <span>›</span> <span>Quiz</span></nav>
@@ -243,7 +245,7 @@
   <div id="history-quiz-list"></div>
 </section>
 
-<section class="history-view" id="history-flashcards" aria-labelledby="history-flashcards-title" hidden>
+<section class="history-view" id="history-flashcards" data-room="walnut" aria-labelledby="history-flashcards-title" hidden>
   <header class="hall">
     <div class="hall-words">
       <nav class="history-crumbs" aria-label="Where you are"><a href="#history-topics">History</a> <span>›</span> <span>Flashcards</span></nav>
@@ -255,7 +257,7 @@
   <div id="history-flashcards-list"></div>
 </section>
 
-<section class="history-view" id="history-review" aria-labelledby="history-review-title" hidden>
+<section class="history-view" id="history-review" data-room="b" aria-labelledby="history-review-title" hidden>
   <header class="hall">
     <div class="hall-words">
       <nav class="history-crumbs" aria-label="Where you are"><a href="#history-topics">History</a> <span>›</span> <span>Review</span></nav>
@@ -275,7 +277,7 @@
   </div>
 </section>
 
-<section class="history-view" id="history-skills" aria-labelledby="revision" hidden>
+<section class="history-view" id="history-skills" data-room="walnut" aria-labelledby="revision" hidden>
   <header class="hall">
     <div class="hall-words">
       <nav class="history-crumbs" aria-label="Where you are"><a href="#history-topics">History</a> <span>›</span> <span>Historical skills</span></nav>

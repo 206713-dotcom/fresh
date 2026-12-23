@@ -1,6 +1,6 @@
-import { mountTimelines } from './history-timelines.js?v=1';
-import { exhibit, exhibits, framed, hang, mountExhibits } from './history-exhibits.js?v=2';
-import { mountHall } from './history-hall.js?v=1';
+import { mountTimelines } from './history-timelines.js?v=2';
+import { detail, exhibit, exhibits, framed, hang, mountExhibits } from './history-exhibits.js?v=3';
+import { mountHall } from './history-hall.js?v=2';
 import { gallerySources, glossary, interpretations, misconceptionQuestions, turningPoints } from './history-gallery-content.js?v=archive';
 import { documentSets } from './history-mock-sources.js?v=2027';
 import { expandHistoryRecall } from './history-recall-expansion.js?v=section-filters';
@@ -13,7 +13,7 @@ import { levelsFor, makeHistoryTask } from './history-mark-rubric.mjs';
 import { recallQuestions, studyTopics } from './history-study.js?v=section-filters';
 import { paperFourMocks } from './history-mocks.js?v=source-desk';
 import { examYears, courseworkSyllabus, overviewPrompts } from './history-coursework.js?v=gallery-upgrades';
-import { mountQuiz, readPrompt } from './history-quiz.js?v=gallery-1';
+import { mountQuiz, readPrompt } from './history-quiz.js?v=gallery-2';
 import { loadAnswerPhoto, mountBackup, mountResearchLog, recallKey, nextReview } from './history-workspace.mjs';
 
 const byId = (id) => document.getElementById(id);
@@ -183,6 +183,7 @@ function addLessons(id, notes) {
     if (!L || !Array.isArray(L.sections) || notes.dataset.topic !== id || notes.querySelector('.history-lesson')) return;
     const place = landed?.hash === location.hash && Math.abs(scrollY - landed.y) < 60 ? landed.target : null;
     const timeline = element('details', '', 'history-timeline-block');
+    timeline.open = innerWidth > 700;   // on a phone it opens with a tap
     const timelineHead = element('summary');
     timelineHead.append(element('h2', 'Timeline'), element('span', L.sections.reduce((n, s) => n + (s.dates || []).length, 0) + ' key dates in order'));
     timeline.append(timelineHead);
@@ -217,6 +218,11 @@ function addLessons(id, notes) {
         story.append(p);
       }
       lesson.append(element('h2', 'The story'), story);
+      if (s.dates?.length) {   // this lesson's own dates, in its colour on the topic's timeline
+        const dates = element('ol', '', 'history-tl');
+        for (const [at, what] of s.dates) { const li = element('li', '', 'history-tl-item'); li.dataset.part = String(i % 4); li.append(element('b', at), element('span', what)); dates.append(li); }
+        lesson.append(element('h2', 'Key dates'), dates);
+      }
       if (Array.isArray(s.points) && s.points.length) {
         const points = element('ul', '', 'history-points');
         for (const { k, t } of s.points) {
@@ -357,12 +363,13 @@ function partsOf(id) {
   return [['', 'Overview'], ...studyTopics[id].map(({ title }, index) => ['section-' + (index + 1), title, index + 1]), ['argument', 'Build an argument']];
 }
 
-function lessonList(id) {
-  const list = element('ol', '', 'history-topic-lessons');
+function lessonList(id, pictures = false) {
+  const list = element('ol', '', 'history-topic-lessons' + (pictures ? ' has-pictures' : ''));
   const { number } = topicPlace(id);
   studyTopics[id].forEach((section, index) => {
     const li = element('li');
     const a = link('', '#history-topic-' + id + '/section-' + (index + 1));
+    if (pictures) { const frame = element('span', '', 'hx-frame'); frame.innerHTML = detail(id, index); a.append(frame); }
     a.append(element('span', '', 'history-topic-dot'), element('b', number + '.' + (index + 1)), element('span', section.title));
     li.dataset.lesson = id + '/' + index;
     if (state.lessonsDone?.[id + '/' + index]) li.classList.add('is-done');
@@ -375,6 +382,7 @@ function lessonList(id) {
 // a lesson just ticked: its tick on this page, and on the Topics page when that is next opened
 function markDone(id) {
   for (const li of document.querySelectorAll('#history-notes [data-lesson^="' + id + '/"]')) li.classList.toggle('is-done', Boolean(state.lessonsDone?.[li.dataset.lesson]));
+  wayOn(id, document.querySelector('#history-notes-content .history-part:not([hidden])')?.dataset.part || '');
 }
 
 function buildTopic(id) {
@@ -383,7 +391,7 @@ function buildTopic(id) {
   notes.dataset.topic = id;
   const place = topicPlace(id);
   const lessons = studyTopics[id];
-  hang(byId('history-notes-hall'), id);
+  byId('history-notes').dataset.room = place.key;   // the wall's colour: green, blue or red, by group
   // the left list: the other topics in this group, then where else to go
   const siblings = element('ol', '', 'history-rail-topics');
   for (const [index, [topic, name]] of place.topics.entries()) {
@@ -418,7 +426,7 @@ function buildTopic(id) {
   start.dataset.part = '';
   const first = element('div', '', 'history-first-look');
   first.append(element('p', 'First look', 'history-label'), element('p', overview));
-  start.append(first, element('h2', 'Lessons'), lessonList(id));
+  start.append(first, element('h2', 'Lessons'), lessonList(id, true));
   if (overviewPrompts[id]) {
     const focus = element('section', '', 'history-extra');
     const heading = element('h2', 'Focus questions');
@@ -431,7 +439,7 @@ function buildTopic(id) {
   }
   if (glossary[id]) {
     const terms = element('dl', '', 'history-key-facts');
-    for (const [term, example] of glossary[id]) terms.append(element('dt', term), element('dd', example));
+    for (const [term, example] of glossary[id]) { const pair = element('div'); pair.append(element('dt', term), element('dd', example)); terms.append(pair); }
     start.append(element('h2', 'Key terms'), terms);
   }
   if (turningPoints[id]) {
@@ -455,7 +463,7 @@ function buildTopic(id) {
     section.dataset.lesson = String(index);
     section.setAttribute('aria-label', sectionTitle);
     const evidence = element('dl', '', 'history-key-facts');
-    for (const { answer, explanation } of facts) evidence.append(element('dt', answer), element('dd', explanation));
+    for (const { answer, explanation } of facts) { const pair = element('div'); pair.append(element('dt', answer), element('dd', explanation)); evidence.append(pair); }
     section.append(evidence);
     notes.append(section);
   }
@@ -468,7 +476,34 @@ function buildTopic(id) {
   if (id !== 'versailles') actions.append(flagButton('topic-' + id, title));
   argument.append(element('h2', question, 'history-question'),
     ...markedWriting('notes-writing-' + id, 'Your answer', topicDrill(id, question, advice)), actions);
-  notes.append(argument, element('nav', '', 'history-pager'));
+  const end = element('div');   // the way on, drawn by nav.js
+  end.dataset.fnEnd = '';
+  notes.append(argument, end);
+}
+
+/* The way on (nav.js): the lessons of the topic, then Build an argument, then the next topic's first lesson. A student who
+   has chosen a course goes round that course only. */
+function wayOn(id, open) {
+  document.body.style.setProperty('--tone', { a: '#1d5944', b: '#244f80', depth: '#862f27' }[topicPlace(id).key]);
+  const mine = courseTopics();
+  const round = mine.some(([topic]) => topic === id) ? mine : allTopics;
+  const at = round.findIndex(([topic]) => topic === id);
+  const step = (topic, [part, name, number]) => ({
+    href: '#history-topic-' + topic + (part && '/' + part), title: name, code: number ? topicPlace(topic).number + '.' + number : '',
+    pic: number ? detail(topic, number - 1) : exhibit(topic), done: Boolean(number && state.lessonsDone?.[topic + '/' + (number - 1)]), on: topic === id && part === open
+  });
+  const parts = partsOf(id), here = parts.findIndex(([part]) => part === open);
+  const beside = round[at - 1] && partsOf(round[at - 1][0]);
+  const ahead = round[at + 1];
+  const [, name, number] = parts[here];
+  window.FreshNav?.lesson({
+    head: '#history-notes-title',
+    up: here ? { href: '#history-topic-' + id, title: topicTitles[id] } : { href: '#history-topics', title: 'History' },
+    code: number ? topicPlace(id).number + '.' + number : '', title: here ? name : topicTitles[id],
+    list: parts.slice(1).map((part) => step(id, part)),
+    prev: here > 1 ? step(id, parts[here - 1]) : here && beside ? step(round[at - 1][0], beside[beside.length - 1]) : null,
+    next: here + 1 < parts.length ? step(id, parts[here + 1]) : ahead ? { ...step(ahead[0], partsOf(ahead[0])[1]) } : null
+  });
 }
 
 function openTopic(id, sectionId = '') {
@@ -498,20 +533,7 @@ function openTopic(id, sectionId = '') {
       current = shortcut;
     } else shortcut.removeAttribute('aria-current');
   }
-  const pager = notes.querySelector('.history-pager');
-  pager.setAttribute('aria-label', 'Earlier and next');
-  pager.replaceChildren();
-  const step = (to, label, className) => {
-    const a = link('', '#history-topic-' + (to.topic || id) + (to.part ? '/' + to.part : ''), className);
-    a.append(element('small', label), element('b', to.name));
-    pager.append(a);
-  };
-  if (at) step({ part: parts[at - 1][0], name: parts[at - 1][1] }, 'Back', 'history-back');
-  if (at + 1 < parts.length) step({ part: parts[at + 1][0], name: parts[at + 1][1] }, at ? 'Next' : 'Start lesson 1', 'history-next');
-  else {
-    const after = place.topics[place.number];
-    if (after) step({ topic: after[0], name: after[1] }, 'Next topic', 'history-next');
-  }
+  hang(byId('history-notes-hall'), id, number ? number - 1 : -1);
   if (state.last !== id || state.lastSection !== sectionId) {
     state.last = id;
     state.lastSection = sectionId;
@@ -519,6 +541,7 @@ function openTopic(id, sectionId = '') {
     save();
   }
   showView('history-notes', (at ? name + ' · ' : '') + title);
+  wayOn(id, open);
   if (current) intoView(current);
   const target = ['focus', 'source'].includes(sectionId) && byId('history-note-' + sectionId);
   if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -723,7 +746,7 @@ function topicCard(id, title) {
   const wall = element('span', '', 'history-topic-wall');
   wall.append(framed(id));
   const words = element('span', '', 'history-topic-words');
-  words.append(name, element('small', (state.completed[id] ? 'Studied · ' : '') + (done ? done + ' of ' + lessons.length + ' lessons done' : lessons.length + ' lessons')));
+  words.append(element('span', exhibits.find(([topic]) => topic === id)[1], 'history-topic-year'), name, element('small', (state.completed[id] ? 'Studied · ' : '') + (done ? done + ' of ' + lessons.length + ' lessons done' : lessons.length + ' lessons')));
   head.append(wall, words);
   item.append(head, lessonList(id));
   return item;
@@ -1333,7 +1356,7 @@ function renderPractice(focus) {
       group.append(button);
     }
     if (!matches.length) list.append(element('p', 'No questions match. Try another search or question type.'));
-    const selected = matches.find(({ key }) => key === state.practiceSelections[id]);
+    const selected = matches.find(({ key }) => key === state.practiceSelections[id]) || (innerWidth > 820 && matches[0]);   // beside the list there is room for one already open
     if (selected) {
       if (prompt.dataset.key !== id + '/' + selected.key) showQuestion(selected);
       [...list.querySelectorAll('button')].find((button) => button.dataset.key === selected.key)?.setAttribute('aria-current', 'true');
@@ -1588,6 +1611,7 @@ document.addEventListener('pointerdown', (event) => { if (!menu.hidden && !event
 // which place in the menu an inner page belongs to
 const inMenu = { 'history-notes': 'history-topics', 'history-mocks': 'history-practice', 'history-coursework': 'history-practice' };
 function showView(id, title = '') {
+  if (id !== 'history-notes') window.FreshNav?.page();
   for (const view of views) view.hidden = view.id !== id;
   openMenu(false);
   const heading = title || (id === 'history-topics' ? '' : byId(id).querySelector('h1').textContent);

@@ -3,7 +3,7 @@
    at the wall of a circle of radius 1. Everything about the room is worked out once for a size; a turn redraws the wall only.
    Drag to turn the room through the years; tap a painting to open its topic. It turns on by itself now and then.
    Styles: history-gallery.css, part 5. Pictures: history-exhibits.js. */
-import { exhibits } from './history-exhibits.js?v=2';
+import { exhibits } from './history-exhibits.js?v=3';
 
 const D = .95, PITCH = Math.PI / 4, HALF = .36, N = exhibits.length;   // PITCH: from one painting to the next; HALF: half a painting, frame and all
 const FW = 380, FH = 300, EDGE = 30;                                   // a framed painting in its own units: the picture is 320 by 240
@@ -80,7 +80,7 @@ export function mountHall({ wow, open, title, start }) {
 
   /* the room for this size */
   function measure() {
-    W = scene.clientWidth; H = scene.clientHeight; if (!W || !H) return false;
+    W = scene.clientWidth; H = scene.clientHeight; if (W < 40 || H < 40) return false;
     K = Math.min(1.5, devicePixelRatio || 1);
     const tall = getComputedStyle(wow).gridTemplateRows.split(' ').length > 1;
     let hp, wp, cx, top, hy, floor;
