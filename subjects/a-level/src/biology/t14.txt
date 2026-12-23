@@ -43,6 +43,21 @@ The **loop of Henle** makes the tissue of the medulla very salty, so its water p
 !def Osmoregulation | The control of the water potential of body fluids.
 !flow When the blood has too little water | Osmoreceptors in the hypothalamus detect low water potential | The posterior pituitary gland releases more ADH into the blood | ADH binds to receptors on cells of the collecting duct | Vesicles with aquaporins fuse with the cell surface membrane | More water leaves by osmosis into the blood | A small volume of concentrated urine
 When there is plenty of water, less ADH is released, aquaporins are taken back into the cells, and a large volume of dilute urine is made.
+
+## Worked example: what the kidney does with 180 litres
+| | Filtered in a day | In urine | Taken back |
+| water | 180 dm³ | 1.5 dm³ | 99.2% |
+| glucose | 180 g | 0 | 100% |
+| urea | 54 g | 27 g | 50% |
+Urea becomes concentrated because most of the **water** leaves, not because more urea is added. Its concentration rises from 0.3 to 18 g dm⁻³, which is **60 times**.
+
+## Follow a molecule
+- **Glucose**: glomerulus → filtrate → proximal tubule → back to blood.
+- **Protein**: too large, so it stays in the blood. Protein in urine suggests damage to the filter.
+- **Urea**: filtered, half is taken back, and the rest leaves.
+
+## Aquaporins
+ADH makes vesicles with **aquaporins** join the membrane of collecting duct cells. More channels let more water leave by osmosis into the salty medulla. Without ADH the channels are taken back in.
 >>>
 W: ADH is made in the hypothalamus but released from the posterior pituitary gland.
 W: Glucose is filtered, then reabsorbed. It is not that glucose is "too big" to be filtered.
@@ -54,7 +69,13 @@ C: Which part of the filter stops proteins leaving the blood? | podocytes | capi
 C: Where is most glucose reabsorbed? | loop of Henle | *proximal convoluted tubule | collecting duct | distal convoluted tubule | By cotransport with sodium ions.
 C: What happens when a person drinks a lot of water? | more ADH, more aquaporins | *less ADH, more dilute urine | more ADH, dilute urine | less ADH, concentrated urine | The collecting duct becomes less permeable to water.
 C: What makes urea from excess amino acids? | kidney | pancreas | *liver | bladder | The kidney only excretes it.
-C: What creates the high pressure in the glomerulus? | contraction of podocytes | *the efferent arteriole is narrower than the afferent | the loop of Henle | active transport | Blood flows in more easily than out.
+C: What creates the high pressure in the glomerulus? | contraction of podocytes | *the efferent arteriole is narrower than the afferent | the loop of Henle | the podocytes squeeze blood through the filter | Blood flows in more easily than out.
+C: 125 cm³ of filtrate forms each minute and 1 cm³ leaves as urine. What percentage of water is reabsorbed? | 80% | 92% | *99.2% | 100% | 124 ÷ 125.
+C: Protein is found in a patient's urine. What is probably damaged? | the collecting duct | the loop of Henle | *the basement membrane of the glomerulus | the wall of the collecting duct | The filter normally keeps protein in the blood.
+C: What does ADH increase in collecting duct cells? | *the number of aquaporins in the membrane | the number of mitochondria | the rate of filtration | the breakdown of urea | Water can then leave the duct faster.
+C: Where are the osmoreceptors? | kidney cortex | liver | adrenal gland | *hypothalamus | They respond to the water potential of blood.
+C: Which hormone gland releases ADH? | pancreas | thyroid | adrenal | *posterior pituitary | It is made in the hypothalamus and stored there.
+C: Why do cells of the proximal tubule have many mitochondria? | to make urea | to filter blood | to make urea from amino acids | *to supply ATP for active transport | Sodium ions are pumped out into the blood side.
 Q: [5] Explain how the cells of the proximal convoluted tubule are adapted to reabsorb glucose.
 + microvilli give a large surface area :: microvilli
 + sodium ions are pumped out using ATP :: pump
@@ -71,6 +92,12 @@ Q: [5] Describe how the body responds when the water potential of the blood fall
 + more water is reabsorbed by osmosis :: reabsorb|osmosis
 + concentrated urine, small volume :: urine
 A: Osmoreceptors in the hypothalamus detect the change. The posterior pituitary gland releases more ADH, which binds to receptors on cells of the collecting duct. Vesicles carrying aquaporins fuse with the cell surface membrane. More water is reabsorbed by osmosis, and a small volume of concentrated urine is made.
+Q: [4] The urine of an athlete after a long race is small in volume and dark. Explain why.
++ water lost in sweat, blood water potential falls :: sweat
++ osmoreceptors in hypothalamus :: osmoreceptor|hypothalamus
++ more ADH released :: adh
++ more aquaporins or permeable collecting duct, more water taken back :: aquaporin|permeab|reabsorb|collecting duct
+A: The athlete has lost much water in sweat, so the water potential of the blood falls. Osmoreceptors in the hypothalamus detect this and more ADH is released. The collecting ducts become more permeable, so more water is reabsorbed and a small volume of concentrated urine is made.
 
 == 14.2 | Control of blood glucose | Insulin, glucagon, the signalling cascade and test strips. (Syllabus 14.1)
 S: Two hormones from the pancreas pull blood glucose in opposite directions. Glucagon works through a cascade that turns one signal into a huge response.
@@ -107,6 +134,20 @@ A **biosensor** for blood also uses glucose oxidase, but the reaction produces a
 | painless | needs a drop of blood |
 | shows the average since the bladder was last emptied | shows the concentration now |
 | only positive above the level the kidney can reabsorb | gives an exact figure at any level |
+
+## Worked example: reading a glucose tolerance curve
+Two people drink 75 g of glucose after a night without food.
+| Time / min | 0 | 30 | 60 | 120 |
+| Person P / mmol dm⁻³ | 4.8 | 7.6 | 6.4 | 5.0 |
+| Person Q / mmol dm⁻³ | 8.2 | 12.5 | 15.1 | 13.6 |
+P is back near the start in two hours, because **insulin** made cells take in glucose. Q starts high, rises further and stays high, which suggests **diabetes**: too little insulin, or cells that respond poorly to it.
+
+## Which hormone, which cell, which effect?
+| | Insulin | Glucagon |
+| made by | β cells | α cells |
+| acts on | liver, muscle, fat | liver |
+| effect | uptake, glycogenesis | glycogenolysis, gluconeogenesis |
+!warn **Glycogen**, **glucagon** and **glucose** look alike. A slip in spelling can cost the mark, so write them slowly.
 >>>
 W: Glucagon, glycogen, glycogenolysis: spell each clearly. One wrong letter can change the meaning.
 W: Glucagon acts on liver cells, not muscle cells.
@@ -118,7 +159,12 @@ C: Which cells secrete glucagon? | *alpha cells | beta cells | liver cells | mus
 C: What does adenylyl cyclase make? | glucose | ATP | *cyclic AMP | protein kinase A | It converts ATP to cAMP.
 C: What is glycogenolysis? | making glycogen | *breaking glycogen down to glucose | making glucose from amino acids | splitting glucose | "Lysis" means splitting.
 C: Why is a cascade useful? | it saves ATP | *it amplifies the signal | it stops the hormone leaving | it makes insulin | Each step activates many molecules of the next.
-C: A urine test is negative. What can you conclude? | blood glucose is zero | the person has no diabetes | *blood glucose has not been above the level the kidney can reabsorb | insulin is absent | Blood glucose could still be low or a little high.
+C: A urine test is negative. What can you conclude? | blood glucose is zero | the person has no diabetes | *blood glucose has not been above the level the kidney can reabsorb | the person cannot have diabetes, now or in the future | Blood glucose could still be low or a little high.
+C: Blood glucose stays above 11 mmol dm⁻³ two hours after a glucose drink. What does it suggest? | a healthy response | *diabetes | too much insulin | kidney failure | It should be near 5 by then.
+C: What does insulin do to muscle cells? | removes their glycogen | *adds glucose transporters (GLUT4) to their membranes | stops respiration | breaks down the glycogen that is stored there | More glucose can enter by facilitated diffusion.
+C: What is the second messenger in the response to glucagon? | *cyclic AMP | insulin | glucose | calcium phosphate | It activates protein kinase A.
+C: What is gluconeogenesis? | *making glucose from amino acids or glycerol | making glycogen from glucose | breaking glycogen down | absorbing glucose in the kidney | It means making new glucose.
+C: What does the biosensor in a blood glucose meter use? | amylase | biuret reagent | *glucose oxidase | iodine | The reaction gives an electric current.
 Q: [6] Describe how glucagon makes liver cells release glucose.
 + binds to a receptor on the cell surface membrane, which changes shape :: receptor
 + activates a G-protein :: g protein
@@ -134,6 +180,12 @@ Q: [3] Explain how blood glucose concentration is lowered after a meal.
 + it is converted to glycogen :: glycogen
 + or respired faster :: respir
 A: Beta cells in the pancreas detect the rise and release insulin. Muscle cells take up more glucose, because more GLUT4 transporters are added to their membranes. Liver and muscle cells convert glucose to glycogen.
+Q: [4] Explain why a person who has not eaten for ten hours still has a normal blood glucose concentration.
++ fall detected by α cells :: α|alpha
++ glucagon released :: glucagon
++ liver breaks down glycogen :: glycogen
++ makes glucose from amino acids or lipid used instead :: amino acid|gluconeogenesis|fatty acid|lipid
+A: As glucose is used, α cells in the pancreas detect the fall and release glucagon. Liver cells break down glycogen and release glucose into the blood. They also make glucose from amino acids, and other tissues respire fatty acids.
 
 == 14.3 | Homeostasis in plants | How guard cells balance carbon dioxide against water. (Syllabus 14.2)
 S: Stomata must open to let carbon dioxide in, but every open stoma loses water. Guard cells change their turgor to open and close, and in drought abscisic acid closes them fast.
@@ -157,6 +209,15 @@ Each stoma lies between two **guard cells**. They have chloroplasts and many mit
 ## Abscisic acid: the stress hormone
 Plants short of water make **abscisic acid (ABA)**, and stomata can close within minutes.
 !flow ABA closes a stoma | ABA binds to receptors on guard cells | Proton pumps are inhibited and Ca²⁺ enters the cytoplasm | Ca²⁺ acts as a second messenger | Channels let K⁺ and negative ions leave | Water leaves by osmosis and the cells become flaccid
+
+## Worked example: stomata through the day
+| Time | 04:00 | 08:00 | 12:00 | 16:00 | 20:00 |
+| Mean width / µm, wet soil | 1 | 6 | 9 | 8 | 2 |
+| Mean width / µm, dry soil | 1 | 5 | 2 | 3 | 1 |
+In dry soil the stomata **close at midday**, when transpiration would be greatest. ABA causes this. The plant saves water but takes in less carbon dioxide, so it grows less.
+
+## The second messenger in a guard cell
+ABA binds to a receptor. **Calcium ions** enter the cytoplasm and act as a second messenger. They open channels that let negative ions out and stop potassium ions coming in. Potassium leaves, water follows by osmosis, and the cell becomes flaccid.
 >>>
 W: Guard cells swell to open the pore. Turgid means open.
 W: Potassium ions diffuse in; hydrogen ions are pumped out. Only the pump uses ATP directly.
@@ -166,7 +227,12 @@ M: Role of calcium ions :: **second messenger**, causing **K⁺ to leave** the g
 C: Which ions enter guard cells as a stoma opens? | hydrogen | calcium | *potassium | sodium | They lower the water potential inside.
 C: What is the main role of abscisic acid? | to open stomata in light | *to close stomata when water is short | to make stems longer | to start germination | It is a stress hormone.
 C: Why does a turgid guard cell bend? | it has no cell wall | *its inner wall is thicker than its outer wall | it is full of chloroplasts | it is joined by plasmodesmata | The thin outer wall stretches more.
-C: What shows that stomatal rhythm is controlled within the plant? | it stops in the dark | *it continues for a while in constant light | it needs ABA | it changes with wind | The rhythm goes on without a day–night signal.
+C: What shows that stomatal rhythm is controlled within the plant? | it stops in the dark | *it continues for a while in constant light | it stops as soon as the plant is in the dark | it changes with wind | The rhythm goes on without a day–night signal.
+C: What acts as the second messenger when ABA closes stomata? | cyclic AMP | insulin | auxin | *calcium ions | Their concentration rises in the cytoplasm.
+C: Why do stomata of a plant in dry soil close at midday? | to stop light entering | to take in more oxygen | to take in more oxygen for respiration at night | *to reduce loss of water when it would be fastest | The cost is less carbon dioxide.
+C: What happens to the water potential of a guard cell when potassium ions enter? | *it becomes lower | it becomes higher | it becomes zero | it does not change | Water then enters by osmosis.
+C: Which structure do guard cells have that other lower epidermis cells lack? | a cell wall | a nucleus | *chloroplasts | a vacuole | They can make ATP and sugars.
+C: What is the disadvantage of closed stomata on a sunny day? | more water is lost | *less carbon dioxide for photosynthesis | roots stop growing at once | the leaf gains too much oxygen from the air | The Calvin cycle slows.
 Q: [5] Explain how guard cells open a stoma.
 + proton pumps move hydrogen ions out, using ATP :: proton|hydrogen ion
 + potassium ions enter :: potassium|k+
@@ -175,3 +241,9 @@ Q: [5] Explain how guard cells open a stoma.
 + the cells become turgid :: turgid
 + and curve because the inner wall is thicker :: thick|curve|bend
 A: Proton pumps move hydrogen ions out of the guard cells, using ATP. Potassium ions then enter through channels. This lowers the water potential in the cells, so water enters by osmosis. The guard cells become turgid and curve apart, because their inner walls are thicker.
+Q: [4] Explain how abscisic acid causes a stoma to close.
++ binds to receptors on guard cells :: receptor
++ calcium ions enter or act as second messenger :: calcium|ca2
++ potassium ions leave :: potassium|k+
++ water leaves by osmosis, cells flaccid :: osmosis|flaccid
+A: Abscisic acid binds to receptors on the guard cells. Calcium ions enter the cytoplasm and act as a second messenger. Potassium ions and negative ions then leave the cell. Its water potential rises, so water leaves by osmosis, the cells become flaccid and the pore closes.

@@ -62,6 +62,32 @@ REPEAT
 UNTIL Mark >= 0 AND Mark <= 100
 ```
 WHILE continues while its condition is **true**. REPEAT stops when its condition becomes **true**.
+
+## Worked example: check that a password is strong
+It must have at least 8 characters and at least one digit.
+```
+INPUT Password
+HasDigit <- FALSE
+FOR i <- 1 TO LENGTH(Password)
+   Ch <- MID(Password, i, 1)
+   IF Ch >= "0" AND Ch <= "9" THEN
+      HasDigit <- TRUE
+   ENDIF
+NEXT i
+IF LENGTH(Password) >= 8 AND HasDigit THEN
+   OUTPUT "Strong"
+ELSE
+   OUTPUT "Weak"
+ENDIF
+```
+For "sun2moon", LENGTH is 8 and i = 4 finds "2", so the output is **Strong**.
+
+## DIV and MOD do real work
+| Task | With 200 seconds |
+| minutes | 200 DIV 60 = 3 |
+| seconds left | 200 MOD 60 = 20 |
+| is a number even? | n MOD 2 = 0 |
+| last digit | n MOD 10 |
 >>>
 W: DIV gives the whole-number part and MOD the remainder. 17 / 5 gives 3.4.
 W: REPEAT always runs once, so it can fail on an empty file.
@@ -73,6 +99,11 @@ C: What is 29 MOD 6? | 4 | *5 | 4.83 | 24 | 29 = 4 × 6 + 5.
 C: What is MID("COMPUTER", 4, 3)? | COM | MPU | *PUT | TER | Three characters from the fourth.
 C: How often does the body of WHILE x > 5 run if x is 3 at the start? | *0 times | once | 3 times | for ever | The test comes first.
 C: Which construct is best for a menu with six numbered options? | nested IF | FOR loop | *CASE | WHILE | One variable, several values.
+C: What is 200 DIV 60? | 20 | *3 | 3.33 | 4 | DIV gives the whole number part.
+C: Which expression is TRUE when n is odd? | n DIV 2 = 1 | n / 2 = 0 | n MOD 2 = 0 | *n MOD 2 = 1 | The remainder is 1.
+C: What is LEFT("KEYBOARD", 3) & RIGHT("KEYBOARD", 2)? | KEYBD | KERD | *KEYRD | YRD | & joins strings.
+C: How often does REPEAT … UNTIL run at least? | never | twice | ten times | *once | The test is at the end.
+C: Why use a constant for the tax rate? | it makes the program faster to type once | constants use no memory | it is needed for loops | *it is changed in one place and cannot change by accident | The name also explains the value.
 Q: [6] A car park charges $2 an hour, or part of an hour, for the first 4 hours, then $1 for each further hour, up to a maximum of $15. Write pseudocode that inputs a whole number of hours and outputs the charge.
 + inputs the hours :: INPUT Hours|INPUT Time|INPUT Number
 + tests whether hours are 4 or fewer :: ~<=4|~>4|~<5
@@ -87,6 +118,20 @@ A: `ELSE Charge ← 8 + (Hours - 4)`
 A: `ENDIF`
 A: `IF Charge > 15 THEN Charge ← 15 ENDIF`
 A: `OUTPUT Charge`
+Q: [5] Write pseudocode that inputs a time in minutes, for example 135, and outputs it in hours and minutes, for example "2 h 15 min". Reject a negative number.
++ input the total :: ~inputt|~inputm|~input(|~inputn|~inputx
++ test for negative :: ~<0|~>=0
++ hours with DIV 60 :: ~div60
++ minutes with MOD 60 :: ~mod60
++ output both with text :: ~hours,"h|~output & ~"h
+A: INPUT Total
+A: IF Total < 0 THEN
+A:    OUTPUT "Error"
+A: ELSE
+A:    Hours <- Total DIV 60
+A:    Mins <- Total MOD 60
+A:    OUTPUT Hours, " h ", Mins, " min"
+A: ENDIF
 
 == 11.3 | Structured programming | Procedures, functions and how values get in and out.
 S: Procedures and functions let you write a task once and use it many times. Parameters carry the data, by value or by reference.
@@ -142,6 +187,29 @@ A **local** variable exists only inside its module. A **global** one can be used
 
 ## Writing efficient code
 Do not repeat work inside a loop that could be done once before it. Stop a search when the item is found. Use a function in place of copied code.
+
+## Worked example: tracing BYVAL and BYREF
+```
+PROCEDURE Change(BYVAL a : INTEGER, BYREF b : INTEGER)
+   a <- a + 10
+   b <- b + a
+ENDPROCEDURE
+
+x <- 1
+y <- 2
+CALL Change(x, y)
+OUTPUT x, y
+```
+| | a | b (is y) | x |
+| at the start | 1 | 2 | 1 |
+| after line 1 | 11 | 2 | 1 |
+| after line 2 | 11 | 13 | 1 |
+Output: **1 13**. The change to `a` was lost, because it was only a copy.
+
+## Procedure or function?
+| Use a function | Use a procedure |
+| one answer is needed: a price, a maximum | something is done: print a menu, sort an array |
+| used inside an expression | used as a statement with CALL |
 >>>
 W: A function returns one value and is used in an expression. A procedure is CALLed.
 W: RETURN ends the function and gives the value. OUTPUT only prints it.
@@ -152,7 +220,12 @@ M: Function interface :: gives the **name, parameters, data types** and **return
 C: X is 5. A procedure takes X BYVAL and adds 1 to it. What is X after the call? | 6 | *5 | 1 | undefined | Only the copy changed.
 C: Which line uses a function correctly? | CALL Larger(3, 7) | *Z ← Larger(3, 7) | Larger ← 3, 7 | OUTPUT CALL Larger | The returned value is assigned.
 C: In FUNCTION Area(W : REAL, H : REAL) RETURNS REAL, what is W? | an argument | *a parameter | a return value | a global variable | It is named in the header.
-C: Why are global variables best avoided? | they are slow to type | *any module can change them, which makes errors hard to find | they cannot be integers | they use no memory | Local variables are safer.
+C: Why are global variables best avoided? | they are slow to type | *any module can change them, which makes errors hard to find | they cannot be integers | they take more memory than local variables ever could | Local variables are safer.
+C: With x = 4 passed BYREF, a procedure does n ← n * 2. What is x afterwards? | 4 | 2 | *8 | 16 | The original variable is changed.
+C: Which task suits a function best? | printing a menu | drawing a line of stars | *finding the larger of two numbers | sorting an array in place | It returns one value.
+C: What is the scope of a local variable? | the whole program | every module that is run after it | the first line | *only the subroutine in which it is declared | It is made when the subroutine starts and lost when it ends.
+C: What are arguments? | the lines of a procedure | the errors in a program | *the values passed in a call | the local variables | Parameters receive them.
+C: What must a function header give? | the number of loops | a global variable | *the type of the value returned | the name of the file | RETURNS states it.
 Q: [6] Write a function CountLetter that takes a string and a character, and returns how many times the character is in the string.
 + header with two parameters :: ~:string & ~:char
 + RETURNS INTEGER :: RETURNS INTEGER
@@ -168,3 +241,17 @@ A: `IF MID(Text, Index, 1) = Letter THEN Count ← Count + 1 ENDIF`
 A: `NEXT Index`
 A: `RETURN Count`
 A: `ENDFUNCTION`
+Q: [5] Write a function IsPrime(n) that returns TRUE if the integer n (2 or more) is prime.
++ header with RETURNS BOOLEAN :: ~returnsboolean
++ loop through possible divisors :: ~to&n|~while&n|~for
++ start from 2 :: ~<-2|~=2|~←2
++ test MOD = 0 :: ~nmod & ~=0
++ return TRUE or FALSE correctly :: ~returnfalse|~returnprime|~returntrue
+A: FUNCTION IsPrime(n : INTEGER) RETURNS BOOLEAN
+A:    FOR d <- 2 TO n - 1
+A:       IF n MOD d = 0 THEN
+A:          RETURN FALSE
+A:       ENDIF
+A:    NEXT d
+A:    RETURN TRUE
+A: ENDFUNCTION

@@ -29,6 +29,18 @@ A macrophage then puts the pathogen's antigens on its own surface. It is now an 
 !plot Antibody concentration after two infections | time | antibody in the blood | response: 0,0 1,0.1 2,1.2 3,2.6 4,1.6 5,0.8 5.8,0.7 6.4,5 7.2,9.2 8.4,8.4 10,7.2
 The second time, many memory cells recognise the antigen at once. They divide quickly, so antibodies are made **sooner, faster and in larger amounts**, and stay longer. The pathogen is usually destroyed before you feel ill. This is long-term immunity.
 !note You catch colds again and again because there are many strains with different antigens.
+
+## Worked example: reading an antibody graph
+| Day | After first injection | After second injection |
+| 5 | 0 | 60 |
+| 10 | 4 | 190 |
+| 15 | 10 | 210 |
+| 25 | 3 | 150 |
+The second response is **earlier** (within days), **higher** (210 against 10, or 21 times) and **lasts longer**. Memory cells from the first meeting explain all three.
+!exam Quote two figures and say what they show. "It is faster" with no numbers loses marks in a data question.
+
+## When the immune system is wrong
+In **myasthenia gravis**, antibodies bind to receptors for acetylcholine on muscle cells, so muscles tire quickly. This is an **autoimmune disease**: the body treats a self antigen as foreign.
 >>>
 W: Memory cells do not make antibodies themselves. They divide into plasma cells that do.
 W: T-killer cells kill infected body cells. They do not engulf them.
@@ -39,7 +51,12 @@ C: Which cell secretes antibodies? | T-helper cell | macrophage | memory cell | 
 C: What digests a pathogen inside a phagocyte? | antibodies | cytokines | *enzymes from lysosomes | mucus | Lysosomes fuse with the phagosome.
 C: What is clonal expansion? | choice of the right lymphocyte | *division by mitosis of a selected lymphocyte | growth of a pathogen | release of cytokines | It follows clonal selection.
 C: Where do T-lymphocytes mature? | bone marrow | *thymus | spleen | lymph nodes | B-lymphocytes mature in bone marrow.
-C: What do T-killer cells recognise? | free toxins | *antigens on the surface of infected cells | antibodies | plasma cells | They bind to the infected cell and destroy it.
+C: What do T-killer cells recognise? | free toxins | *antigens on the surface of infected cells | toxins that are free in the blood plasma | plasma cells | They bind to the infected cell and destroy it.
+C: The peak after the first dose is 12 units and after the second 180 units. How many times higher is it? | *15 | 168 | 192 | 0.07 | 180 ÷ 12.
+C: Which cells make the secondary response fast? | neutrophils | *memory cells | red blood cells | platelets | They stay in the body after the first infection.
+C: What do T-helper cells release? | *cytokines | antibodies | histamine only | haemoglobin | These stimulate B-cells and macrophages.
+C: Which is a phagocyte that shows antigens to lymphocytes? | *macrophage | plasma cell | red blood cell | T-killer cell | It is an antigen-presenting cell.
+C: What is a plasma cell packed with? | *rough endoplasmic reticulum | chloroplasts | glycogen | cilia | It makes large amounts of protein (antibody).
 Q: [5] Describe how B-lymphocytes respond the first time a pathogen enters the body.
 + a B-cell with a complementary receptor binds the antigen, clonal selection :: complementary|clonal selection|specific receptor
 + stimulated by cytokines from T-helper cells :: cytokine|t helper
@@ -48,6 +65,12 @@ Q: [5] Describe how B-lymphocytes respond the first time a pathogen enters the b
 + which secrete antibodies :: antibod
 + some become memory cells :: memory
 A: A B-lymphocyte with a receptor complementary to the antigen binds to it, which is clonal selection. Stimulated by cytokines from T-helper cells, it divides by mitosis to form a clone. Most of the clone become plasma cells, which secrete antibodies. Others become memory cells.
+Q: [4] Explain why a person rarely catches the same strain of measles twice.
++ first infection leaves memory cells :: memory
++ recognise the antigen :: recognis|recogniz|antigen
++ divide fast to form plasma cells :: plasma cell|divide|clone
++ many antibodies destroy the virus before symptoms :: antibod|before symptoms
+A: The first infection leaves memory B- and T-cells in the body. When the virus returns, they recognise its antigens at once and divide to form plasma cells. Many antibodies are made within days, so the virus is destroyed before symptoms appear.
 
 == 11.2 | Antibodies and vaccination | How antibodies are built, how monoclonal antibodies are made and why vaccination works.
 S: An antibody has a constant region and two variable ends that fit one antigen. Scientists can make huge amounts of a single antibody, and vaccines give memory cells without the illness.
@@ -88,6 +111,18 @@ Active immunity takes time to develop but **lasts**. Passive immunity works **at
 !def Vaccine | A preparation containing antigens that stimulates an immune response and gives long-term immunity without causing the disease.
 Vaccines may contain weakened or dead pathogens, harmless toxins, or just surface antigens. Boosters give a secondary response and more memory cells.
 If a high proportion of people are vaccinated, a pathogen cannot easily find someone to infect. This **herd immunity** protects those who cannot be vaccinated, such as very young babies. Smallpox was wiped out in this way: the virus was stable, had no animal host, and infected people were easy to identify, so everyone around them could be vaccinated.
+
+## Worked example: herd immunity
+If one person with a disease infects 5 others in a population with no immunity, the disease stops spreading when at least 1 − 1/5 = **80%** are immune. For measles, where one case can infect about 15, it is about 93%. That is why a small fall in vaccination lets measles return.
+
+## Compare: vaccination and antibody injection
+| | Vaccine | Injected antibodies |
+| type of immunity | artificial active | artificial passive |
+| starts to work | after some days | at once |
+| memory cells | yes | no |
+| lasts | years | weeks |
+| example of use | children before school | after a bite by an animal that may have rabies |
+Some patients need both.
 >>>
 W: Passive immunity gives no memory cells, so it cannot last.
 W: The variable region binds the antigen. The constant region binds phagocytes.
@@ -100,6 +135,11 @@ C: What is a hybridoma? | two fused cancer cells | *a plasma cell fused with a m
 C: Which part of an antibody differs between antibodies to different antigens? | constant region | hinge region | *variable region | disulfide bridges | Its shape fits one antigen.
 C: Why does herd immunity protect people who are not vaccinated? | they catch weak forms | they receive antibodies | *the pathogen is less likely to reach them | the pathogen mutates | Most people around them cannot pass it on.
 C: How many polypeptide chains make up the antibody molecule described here? | 1 | 2 | *4 | 8 | Two heavy and two light chains.
+C: One case infects 4 others when nobody is immune. What share must be immune to stop the spread? | *75% | 25% | 40% | 96% | 1 − ¼.
+C: Someone is bitten by a snake and given antivenom. Which immunity is it? | artificial active | natural active | natural passive | *artificial passive | Ready-made antibodies are injected.
+C: Why are hybridomas made with cancer cells? | cancer cells make many antibodies | *cancer cells keep dividing | cancer cells are smaller | cancer cells have no nucleus | Plasma cells alone do not divide.
+C: Which bonds join the four chains of an antibody? | *disulfide bonds | ester bonds | glycosidic bonds | phosphodiester bonds | They are strong covalent bonds between chains.
+C: How can a monoclonal antibody help to diagnose a disease? | *it binds to one antigen, and a label shows where | it kills every cell | it enters diseased cells and copies their DNA | it digests sugar | Its variable region fits only that antigen.
 Q: [5] Describe how monoclonal antibodies are produced.
 + inject a mouse with the antigen :: mouse|inject|antigen
 + take plasma cells or B-lymphocytes from the spleen :: spleen|plasma cell|b lymphocyte|b cell
@@ -114,3 +154,9 @@ Q: [3] Explain why a vaccination gives longer protection than an injection of an
 + injected antibodies are broken down :: broken down|break down|destroyed
 + and give no memory cells, passive :: passive|no memory
 A: A vaccine contains antigens that cause an immune response, so the person makes memory cells, which last for years. Injected antibodies are soon broken down, and no memory cells are made.
+Q: [4] Influenza vaccines must be changed almost every year, but the measles vaccine has worked for decades. Explain why.
++ influenza virus mutates often :: mutat
++ surface antigens change :: antigen
++ memory cells no longer recognise it :: memory|recognis|antibod
++ measles antigens stay the same :: same|stable|little change|hardly change
+A: The influenza virus mutates often, so its surface antigens change. Memory cells and antibodies from an old vaccine no longer fit. The antigens of measles stay almost the same, so one vaccine still gives protection.

@@ -20,6 +20,18 @@ Price controls are used when the equilibrium price is thought to be:
 ## Judging the case for intervention
 Intervention can raise welfare, but it is not automatically right. The government also lacks perfect information, its action costs money, and people may disagree on what counts as harm. Saying "demerit good" already includes a **value judgement**.
 !key Always link the reason to the method: a public good needs direct provision, a demerit good a tax or information, a volatile price a buffer stock.
+
+## Market failure at a glance
+| Problem | What the market does | Example |
+| public good | supplies none | street lighting |
+| merit good | supplies too little | vaccination |
+| demerit good | supplies too much | cigarettes |
+| unstable prices | hurts producers and buyers | wheat, coffee |
+| prices the poor cannot pay | leaves needs unmet | staple food, rent |
+
+## Intervention can fail too
+A government needs information it may not have, spends money that has an opportunity cost, and may cause effects it did not intend. The question is never "is the market perfect?" but "would action make things **better**?".
+!exam In a discussion, name the failure first. A policy can only be judged against the problem it is meant to solve.
 >>>
 W: Market prices being high is not in itself a market failure.
 W: Under-consumption means less than people would buy with full information, not that nobody buys it.
@@ -28,15 +40,28 @@ M: Why merit goods are under-consumed :: consumers have **imperfect information*
 M: Why public goods are not provided :: the **free rider** problem means firms **cannot make a profit**
 M: Reason for price controls :: to make goods **affordable** or to protect producers' **incomes**
 C: Why might a government set a maximum price for bread? | bread is a public good | *to make it affordable to the poor | to raise farm incomes | to cut consumption | A maximum price is set below equilibrium.
-C: What makes consumers buy too much of a demerit good? | low incomes | *not knowing or ignoring its harm | free riding | high prices | Information is imperfect.
+C: What makes consumers buy too much of a demerit good? | a price that is set too high | *not knowing or ignoring its harm | free riding | high prices | Information is imperfect.
 C: Which good would be missing from a completely free market? | gym lessons | vaccinations | *a tsunami warning siren | cigarettes | It is non-excludable and non-rival.
 C: Which is a reason to stabilise a price? | it is slightly above last year's | *it swings widely from one harvest to the next | the good is a luxury | supply is elastic | Volatile prices make incomes uncertain.
+C: Why might a government set a minimum price for wheat? | to make bread cheaper | to end surpluses | to raise tax revenue | *to protect farmers' incomes | It guarantees more than the market price.
+C: Why are the prices of crops often unstable? | demand is perfectly elastic | *supply depends on weather and is inelastic in the short run | farmers set prices together | the government changes the minimum price each month | Shifts in supply cause large changes in price.
+C: Which reason for intervention is about equity? | *food is too dear for the poorest | a lighthouse is not supplied | smokers misjudge the risk | wheat prices swing | It is about who can afford the good, not how much is made.
+C: What must a government compare before it steps in? | *the benefits of acting with the costs | the price today with the price last year | imports with exports | its popularity with that of rivals | Intervention has costs as well as benefits.
+C: Which would a free market most likely over-provide? | *gambling | museums | flood defences | health checks | It is a demerit good.
 Q: [4] Explain why vaccinations are likely to be under-consumed in a free market.
 + they are a merit good :: merit
 + people lack information about the benefits :: information|do not know|unaware|undervalue
 + the benefit is in the future or goes partly to others :: future|others|other people|later
 + so demand is lower than it would be with full information :: demand|less than|fewer
 A: Vaccinations are a merit good. People have imperfect information and undervalue the benefits, which come in the future and go partly to other people. Demand is therefore lower than it would be if everyone understood the benefits, so too few are bought.
+Q: [6] Explain why a government might intervene in the market for a staple food such as rice.
++ demand for a staple is price inelastic or it is a necessity :: necessity|inelastic|need
++ supply changes with weather :: weather|harvest
++ so prices are unstable :: unstable|swing|fluctuat|volatile
++ high prices hurt poor families :: poor|low income|low-income
++ low prices hurt farmers' incomes :: farmer
++ so it may use a maximum or minimum price, subsidy or buffer stock :: maximum|minimum|subsid|buffer
+A: Rice is a necessity, so demand is price inelastic, and supply depends on the weather. Prices are therefore unstable. High prices hurt low-income families and low prices reduce farmers' incomes. The government may use a maximum price, a subsidy or a buffer stock.
 
 == 3.2 | Methods and effects of government intervention | Taxes, subsidies, price controls, buffer stocks and more, each with its diagram.
 S: Each method changes price, quantity and who gains or loses. Elasticity decides how much of a tax or a subsidy reaches the buyer.
@@ -71,6 +96,21 @@ A good harvest pushes price towards the floor, so the agency **buys**. A bad har
 
 ## Provision of information
 Labels, warnings and campaigns move demand towards its fully informed level. They are cheap and leave people free to choose, but work slowly, and people may ignore them.
+
+## Tax incidence with numbers
+!eg Before a tax, 100 units sell at $10. A tax of $3 a unit is added, the price rises to $12 and sales fall to 90. Consumers pay $2 of each $3 and producers bear $1. Revenue = 3 × 90 = **$270**: $180 from consumers and $90 from producers.
+The **more inelastic** side of the market carries more of the tax.
+
+## A subsidy with numbers
+!eg A $4 subsidy cuts the price of a bus ticket from $10 to $7, and journeys rise from 1000 to 1300. Passengers gain $3 a ticket and the bus firm keeps $1. The cost to the government is 4 × 1300 = **$5200**.
+
+## Maximum price or subsidy?
+| | Maximum price | Subsidy |
+| price to buyers | falls | falls |
+| quantity traded | falls | rises |
+| cost to government | low, but needs policing | high |
+| side effect | shortages, queues, illegal sales | higher taxes elsewhere |
+!warn A maximum price works only **below** equilibrium, and a minimum price only **above** it. Elsewhere they change nothing.
 >>>
 W: A maximum price above equilibrium, or a minimum price below it, has no effect.
 W: An indirect tax shifts supply, not demand.
@@ -83,6 +123,11 @@ C: A $2 tax raises price from $10 to $11.50. How much of each tax does the produ
 C: Demand is very inelastic. What is a tax on the good best at? | cutting consumption | *raising revenue | helping the poor | creating a surplus | Quantity hardly falls, so tax is still paid on most units.
 C: A minimum price is set above equilibrium. What follows? | a shortage | *a surplus | no change | lower prices | Sellers offer more than buyers want at that price.
 C: A buffer stock agency faces several good harvests in a row. What is its main risk? | it runs out of stock | *it runs out of money | price rises above the ceiling | supply becomes elastic | It has to keep on buying.
+C: A $5 tax raises price from $20 to $24 and sales are 60. What do consumers pay in tax in total? | $300 | $60 | $1440 | *$240 | $4 of each unit × 60.
+C: Market equilibrium for rent is $500. A maximum of $600 is set. What happens? | a shortage appears | *nothing changes | a surplus appears | rents rise to $600 | The limit is above the equilibrium, so it has no effect.
+C: Which is a likely result of a maximum price below equilibrium? | a surplus | *an illegal market | higher quantity sold | more firms entering | Some buyers who miss out will pay more than the legal price.
+C: Demand is perfectly inelastic. Who bears a specific tax? | producers bear all of it | it is shared equally | nobody bears it | *consumers bear all of it | Quantity does not fall, so the price rises by the whole tax.
+C: A subsidy of $2 is paid on each of 500 units. What does it cost the government? | $250 | *$1000 | $500 | $2000 | Subsidy per unit × quantity after the subsidy.
 E: [12] Assess whether a specific tax is the best way to reduce the consumption of sugary drinks.
 + Diagram: supply shifts up by the tax, price rises, quantity falls
 + Depends on PED: inelastic demand from habit means a small fall in quantity but high revenue
@@ -90,6 +135,22 @@ E: [12] Assess whether a specific tax is the best way to reduce the consumption 
 + Drawbacks: falls hardest on the poor, may be avoided with illegal or foreign goods, hard to set at the right level
 + Alternatives: information, minimum prices, bans; best judged as a mix
 A: A specific tax raises the cost of supply, so price rises and quantity falls. How far depends on PED. If people drink from habit, demand is inelastic, consumption falls only a little and the tax mainly raises revenue. That revenue could pay for health education, which tackles the cause: poor information. A tax alone is therefore unlikely to be the best method, but together with information it changes both price and preferences.
+Q: [6] Explain how a subsidy on public transport affects consumers, producers and the government.
++ it lowers costs, so supply shifts right :: supply|cost
++ price to passengers falls :: price falls|lower price|cheaper|fares fall|lower fare
++ more journeys are made :: more journeys|quantity rises|more people|more travel
++ producers receive more per journey or more revenue :: revenue|receive more
++ the government pays, with an opportunity cost :: opportunity cost|spending
++ which may mean higher taxes or less elsewhere :: tax|elsewhere|other services|hospital
+A: The subsidy cuts costs, so the supply curve shifts to the right. Fares fall and more journeys are made, so passengers gain. Bus companies receive more revenue for each journey. The government must pay, so there is an opportunity cost, such as higher taxes or less spending on hospitals.
+E: [12] Assess whether a maximum price is the best way to help people on low incomes to afford housing.
++ explain a maximum rent, set below equilibrium, with a diagram
++ benefit: tenants who keep a home pay less
++ cost: supply contracts, demand extends, so there is a shortage
++ landlords may cut repairs, sell up, or take illegal payments
++ alternatives: subsidies to tenants, or building homes, which raise supply
++ judgement: depends on PES of housing, how long it lasts, and what else is done
+A: A maximum rent helps those already in a home, and as housing supply is inelastic in the short run the shortage may be small at first. Over several years, however, landlords can sell or stop building, so the shortage grows and the poorest may find nothing to rent. Building more homes tackles the cause, though it is slow and costly. A rent limit may therefore be useful as a short-term measure, but it is unlikely to be the best policy on its own.
 
 == 3.3 | Addressing income and wealth inequality | Measure the gap, explain it and compare ways to narrow it.
 S: Income is a flow and wealth is a stock. Both are shared unequally in market economies. Governments can raise low incomes, tax high ones, or provide goods free to everyone.
@@ -119,6 +180,21 @@ It allows comparison between countries and over time. It says nothing about how 
 | **Inheritance and capital taxes** | slow the build-up of wealth across generations | easy to avoid, and may discourage saving |
 | **State provision** of health, education and housing | everyone gets essentials; education raises future earnings | expensive, and slow to change incomes |
 !exam Say what kind of inequality a policy tackles. A minimum wage changes income from work. It does nothing for wealth.
+
+## Reading a Lorenz curve
+The curve plots the share of income earned by the poorest 10%, 20% and so on. A straight diagonal would mean perfect equality. The further the curve bows below it, the greater the inequality. The **Gini coefficient** = area between the line and the curve ÷ the whole area under the line.
+!plot Lorenz curve | cumulative % of people | cumulative % of income | perfect equality: 0,0 10,10 | country: 0,0 2,0.6 4,1.7 6,3.3 8,5.8 10,10
+
+## Policies weighed up
+| Policy | Helps because | Limits |
+| progressive income tax | takes a larger share from the rich | may weaken incentives or be avoided |
+| means-tested benefits | reach the poorest | costly to run, some do not claim |
+| universal benefits | simple, no stigma | paid to the rich too |
+| free education | raises future earnings | takes years |
+| minimum wage | lifts low pay | no help to those without work |
+
+## Why accept some inequality?
+Higher pay rewards skill, effort and risk. The debate is about **how much** inequality is needed, and whether everyone starts with a fair chance.
 >>>
 W: Income is a flow over time; wealth is a stock at one moment.
 W: A higher Gini coefficient means more inequality, not more income.
@@ -130,9 +206,28 @@ C: Which is wealth? | a monthly salary | a pension payment | *a house | interest
 C: A country's Gini coefficient falls from 0.45 to 0.38. What has happened? | incomes have risen | incomes have fallen | inequality has increased | *inequality has decreased | Closer to 0 means more equal.
 C: Which policy acts mainly on wealth? | a minimum wage | *an inheritance tax | unemployment benefit | free school meals | It taxes assets passed on at death.
 C: Why might a higher minimum wage fail to help the poorest? | it raises tax | *some of them have no job | it is a transfer payment | it lowers the Gini coefficient | Pay rules help only people in work.
+C: The Lorenz curve moves closer to the diagonal. What has happened? | income inequality has risen | *income inequality has fallen | average income has doubled | the Gini coefficient has risen | The gap between the two lines is smaller.
+C: What is a Gini coefficient of 0? | one person has everything | an average level of inequality | *perfect equality | no income at all | Everyone has the same income.
+C: Why is wealth usually more unequal than income? | it is taxed more heavily | rich people pay a higher rate of income tax | it is measured each year | *it builds up and is passed on through inheritance | Assets can grow over generations.
+C: What is an advantage of a universal benefit? | it costs very little | it goes only to the poorest | it needs complex tests | *everyone entitled receives it, without stigma | No test is needed, so nobody is missed.
+C: Which policy reduces inequality mostly in the long run? | a one-off cash payment | a higher tax on profits this year | a cut in bus fares | *better schools in poor areas | Skills raise earnings years later.
 Q: [4] Explain how a progressive income tax and transfer payments together can reduce inequality.
 + progressive tax takes a larger percentage from high earners :: percentage|proportion|higher rate
 + so their disposable income falls most :: disposable|less income|after tax|after-tax
 + the revenue pays for benefits or pensions :: benefit|pension|revenue
 + which raise the incomes of the poorest, narrowing the gap :: raise|gap|poorest|lower gini
 A: A progressive tax takes a larger percentage from people on higher incomes, so their disposable income falls the most. The revenue can pay for benefits and pensions that raise the incomes of the poorest households. The gap between rich and poor narrows and the Gini coefficient falls.
+Q: [4] Explain one advantage and one disadvantage of means-tested benefits.
++ advantage: aimed at those in need :: need|poorest|low income|low-income|targeted
++ so they cost less than paying everyone :: less|cheaper|everyone
++ disadvantage: some do not claim, or stigma, or complex :: claim|stigma|complex|administ
++ or they reduce the incentive to work :: incentive|earn more|work more
+A: Means-tested benefits are targeted at low-income families, so they cost less than paying everyone. However, forms are complex and some people do not claim. They may also reduce the incentive to earn more, because the benefit is lost as income rises.
+Q: [6] Explain how free education can reduce inequality of income and of wealth.
++ raises skills or human capital of poorer children :: skill|human capital|qualif
++ so they are more productive :: productiv
++ and get better-paid jobs :: better-paid|higher wage|higher pay|better paid|earn more
++ this narrows the gap in income :: gap|gini|narrow
++ higher income lets them save and buy assets :: save|asset|house
++ it takes a long time :: long|years|generation
+A: Free education raises the skills of children from poorer families, so they become more productive and get better-paid jobs. This narrows the gap in incomes. Over time, they can save and buy assets such as a house, so wealth becomes less unequal too. The effect takes many years.

@@ -71,6 +71,27 @@ REPEAT
 UNTIL Swapped = FALSE OR Last = 1
 ```
 !eg 5 2 8 1: after the first pass 2 5 1 **8**, after the second 2 1 **5 8**, after the third **1 2 5 8**.
+
+## Worked example: an array of records
+```
+TYPE Pupil
+   DECLARE Name : STRING
+   DECLARE Mark : INTEGER
+ENDTYPE
+DECLARE Class : ARRAY[1:30] OF Pupil
+```
+To output everyone above 70:
+```
+FOR i <- 1 TO 30
+   IF Class[i].Mark > 70 THEN
+      OUTPUT Class[i].Name
+   ENDIF
+NEXT i
+```
+One array of records is better than two separate arrays. When it is sorted, each name **stays with** its mark.
+
+## A faster bubble sort
+Use a flag. If a whole pass makes **no swap**, the list is in order and you can stop. After each pass the largest item is in its place, so the next pass can be one shorter. For a list already sorted, this takes one pass and not n − 1.
 >>>
 W: The inner loop goes to Last − 1. Going to Last would compare with an item that does not exist.
 W: A swap needs a temporary variable. Without it one value is lost.
@@ -82,6 +103,11 @@ C: Which data type is best for a postcode such as "50480"? | INTEGER | REAL | *S
 C: DECLARE Grid : ARRAY[0:4, 0:9] OF CHAR. How many elements does it hold? | 36 | 40 | *50 | 13 | 5 rows and 10 columns.
 C: What is the list 7 3 9 2 after one pass of a rising bubble sort? | 2 3 7 9 | *3 7 2 9 | 3 7 9 2 | 7 3 2 9 | 7 and 3 swap, then 9 and 2.
 C: How many comparisons does a linear search of 200 items need in the worst case? | 8 | 100 | *200 | 40 000 | The item is last or missing.
+C: Why is one array of records better than two parallel arrays? | it uses no memory | *each name stays with its mark when sorted | it needs no loop | it can hold only text | The fields move together.
+C: How many comparisons are made in the first pass of a bubble sort of 10 items? | 10 | *9 | 45 | 100 | Each item is compared with the next.
+C: Which statement gives the mark of the fifth pupil? | Class.Mark[5] | Mark[5].Class | *Class[5].Mark | Class(Mark, 5) | Choose the element, then the field.
+C: What does a flag do in an improved bubble sort? | counts the items | marks the largest item | marks the position of the largest item in the list | *shows that no swap was made, so sorting can stop | The list is then in order.
+C: What is the lower bound of ARRAY[1:30]? | *1 | 0 | 30 | 29 | The first index.
 Q: [5] Seats is a 2D array [1:10, 1:20] OF BOOLEAN, where TRUE means taken. Write pseudocode that counts the free seats and outputs the number.
 + count set to 0 :: ~←0|~=0
 + outer loop for 10 rows :: ~←1to10|~=1to10
@@ -95,6 +121,28 @@ A: `IF Seats[Row, Seat] = FALSE THEN Free ← Free + 1 ENDIF`
 A: `NEXT Seat`
 A: `NEXT Row`
 A: `OUTPUT Free`
+Q: [6] Names is an array [1:50] OF STRING. Write pseudocode for a linear search that asks for a name and outputs its position, or "Not found". It must stop as soon as the name is found.
++ input the name :: ~input
++ Found set to FALSE and index set to 1 :: ~found<-false|~found=false|~found←false
++ loop while not found and index within 50 :: ~<=50|~>50|~=51|~<51
++ compare Names[i] with the name :: ~names[
++ set Found, or move to next :: ~found<-true|~found=true|~found←true
++ output position or Not found after the loop :: ~output"notfound"|~output"notfound
+A: INPUT Wanted
+A: Found <- FALSE
+A: i <- 1
+A: WHILE i <= 50 AND Found = FALSE
+A:    IF Names[i] = Wanted THEN
+A:       Found <- TRUE
+A:    ELSE
+A:       i <- i + 1
+A:    ENDIF
+A: ENDWHILE
+A: IF Found = TRUE THEN
+A:    OUTPUT i
+A: ELSE
+A:    OUTPUT "Not found"
+A: ENDIF
 
 == 10.3 | Text files | Keep data after the program ends.
 S: Variables disappear when a program stops. Files keep data on disk, to be read again later or by another program.
@@ -139,6 +187,28 @@ WRITEFILE "marks.txt", Name & "," & NUM_TO_STR(Mark)
 ```
 To split: search for the comma, take the characters before it for the name and those after it for the mark, and use STR_TO_NUM.
 **To change or delete a line:** copy every line you want to keep to a new file, with the change, then use the new file in place of the old one.
+
+## Worked example: change one line
+You cannot edit a line in the middle of a text file. Copy the file, changing the line on the way.
+```
+OPENFILE "stock.txt" FOR READ
+OPENFILE "new.txt" FOR WRITE
+WHILE NOT EOF("stock.txt")
+   READFILE "stock.txt", Line
+   IF Line = "apples" THEN
+      Line <- "green apples"
+   ENDIF
+   WRITEFILE "new.txt", Line
+ENDWHILE
+CLOSEFILE "stock.txt"
+CLOSEFILE "new.txt"
+```
+To **delete** the line, leave out WRITEFILE for it. To **insert** one, write an extra line at the right moment.
+
+## Three slips that lose marks
+- opening for WRITE when you meant APPEND: the old data is **wiped**
+- reading before you test EOF, so an empty file fails
+- forgetting CLOSEFILE, so the last lines may not be saved
 >>>
 W: Opening an existing file FOR WRITE destroys its contents. Use APPEND to add.
 W: Close the file. Data may be lost if you do not.
@@ -148,8 +218,13 @@ M: Purpose of APPEND mode :: adds data to the **end** of a file **without deleti
 M: Why test EOF before reading :: avoids an **error** when there are **no more lines**
 C: A log must keep all earlier entries. Which mode should be used? | READ | WRITE | *APPEND | EOF | It adds to the end.
 C: What does READFILE "a.txt", X put in X? | the whole file | *the next line | one character | the file's name | One line at a time.
-C: How would you delete one line from a text file? | open it for APPEND | *copy all the other lines to a new file | use DELETE FROM | set the line to 0 | Lines cannot be removed in place.
+C: How would you delete one line from a text file? | open it for APPEND | *copy all the other lines to a new file | open the file for APPEND and write a blank | set the line to 0 | Lines cannot be removed in place.
 C: Which loop is best for reading a file of unknown length? | FOR | *WHILE NOT EOF | FOR ... STEP | CASE | It stops at the end and copes with an empty file.
+C: What happens to a file that is opened for WRITE when it already exists? | *its old contents are lost | new lines are added at the end | it cannot be opened | it becomes read-only | APPEND keeps them.
+C: Why should EOF be tested before reading? | it makes the file longer | it closes the file | it counts the lines | *the file may be empty | There may be nothing to read.
+C: Each line holds "Lee,45". How do you get the mark? | read the second line | use DIV | open the file twice | *find the comma and take what is after it | Then change the text to a number.
+C: What is the purpose of CLOSEFILE? | to delete it | *to make sure the data is saved and free the file | to move to the next line | to rename it | Data may still be in a buffer.
+C: How is a line inserted in the middle of a text file? | *by copying to a new file and adding it at the right place | with WRITEFILE to the same file | with APPEND | by EOF | Text files are read from start to end.
 Q: [6] The file "temps.txt" holds one temperature on each line. Write pseudocode that outputs how many are below zero and the total number of lines.
 + opens the file for reading :: OPENFILE & READ
 + sets counters to 0 :: ~←0|~=0
@@ -167,6 +242,23 @@ A: `IF STR_TO_NUM(Line) < 0 THEN Below ← Below + 1 ENDIF`
 A: `ENDWHILE`
 A: `CLOSEFILE "temps.txt"`
 A: `OUTPUT Below, Lines`
+Q: [6] "names.txt" has one name on each line. Write pseudocode that copies to "short.txt" only the names with fewer than 6 letters.
++ open one for READ :: ~openfile"names.txt"forread
++ open other for WRITE :: ~openfile"short.txt"forwrite
++ loop until EOF :: ~eof(
++ read a line :: ~readfile"names.txt"
++ test length :: ~length( & ~<6|~len( & ~<6|~<=5
++ write the name, and close files :: ~writefile"short.txt"
+A: OPENFILE "names.txt" FOR READ
+A: OPENFILE "short.txt" FOR WRITE
+A: WHILE NOT EOF("names.txt")
+A:    READFILE "names.txt", Name
+A:    IF LENGTH(Name) < 6 THEN
+A:       WRITEFILE "short.txt", Name
+A:    ENDIF
+A: ENDWHILE
+A: CLOSEFILE "names.txt"
+A: CLOSEFILE "short.txt"
 
 == 10.4 | Stacks, queues and linked lists | Three abstract data types and how arrays can hold them.
 S: An abstract data type says what you can do with data, not how it is stored. Stacks, queues and linked lists differ in where you may add and remove.
@@ -208,6 +300,28 @@ A **start pointer** gives the first node. The last node's pointer is a **null po
 | | Array | Linked list |
 | **Insert or delete** | other items must move | only pointers change |
 | **Reach item 50** | at once | follow 49 pointers |
+
+## Worked example: a linked list in an array
+StartPointer = 2, FreePointer = 4
+| Index | Data | Pointer |
+| 1 | Mei | 3 |
+| 2 | Ali | 1 |
+| 3 | Sam | −1 |
+| 4 | | 5 |
+| 5 | | −1 |
+Reading order: 2 → 1 → 3, so **Ali, Mei, Sam**.
+Insert "Lee" between Ali and Mei:
+1. Put Lee in node 4, the first free one.
+2. FreePointer becomes 5.
+3. Node 4's pointer becomes 1 (Mei).
+4. Node 2's pointer becomes 4 (Lee).
+!warn Do step 3 **before** step 4. If you change Ali's pointer first, you lose the way to Mei.
+
+## Choosing an ADT
+| Situation | ADT |
+| undo in a drawing app | stack |
+| calls waiting at a help desk | queue |
+| a playlist where songs are often added in the middle | linked list |
 >>>
 W: A stack is LIFO, a queue is FIFO. A queue at a shop is fair, a pile of plates is not.
 W: Check for full before adding and for empty before removing.
@@ -219,6 +333,11 @@ C: A, B, C are pushed on an empty stack, then one is popped and D is pushed. Wha
 C: Which ADT suits documents waiting for a printer? | stack | *queue | tree | record | First in, first out.
 C: Front = 9 and three items leave a circular queue of size 10 (1 to 10). What is Front now? | 12 | 3 | *2 | 1 | 10, 1, 2.
 C: What marks the end of a linked list? | the start pointer | the free list | *a null pointer | the top | It points to nothing.
+C: In the worked example, which name comes first? | *Ali | Mei | Sam | Lee | The start pointer is 2.
+C: Which ADT suits the "back" button of a browser? | queue | *stack | linked list of friends | record | The last page visited is the first to return to.
+C: 5, 8, 2 join a queue and one item leaves. Which leaves? | 2 | 8 | *5 | none | First in, first out.
+C: What does a full stack have? | *a top pointer at the last position | a front pointer at zero | no items | a null pointer in each cell | Another push would cause an overflow.
+C: Why is deletion from a linked list quick once the node is found? | all items move down | *only one pointer needs to change | the list is sorted again | the array is copied | The free list is also updated.
 Q: [5] A linked list holds names in alphabetical order. Describe how a new name is inserted between two existing nodes.
 + take a free node and store the name in it :: free
 + follow pointers from the start until the place is found :: start pointer|follow|traverse|each node
@@ -226,3 +345,14 @@ Q: [5] A linked list holds names in alphabetical order. Describe how a new name 
 + the new node's pointer is set to the previous node's pointer value :: new node's pointer|new node points|pointer of the new
 + the previous node's pointer is set to the new node :: points to the new|point to the new|set to the new
 A: Take a node from the free list and store the name in it. From the start pointer, follow the pointers until the node before the new position is found. The new node's pointer is set to the value of that previous node's pointer, so it leads to the next name. Then the previous node is changed to point to the new node.
+Q: [4] A stack is stored in an array Data[1:10] with a variable Top that is 0 when the stack is empty. Write pseudocode to push the value Item, checking first that there is room.
++ test for full, Top = 10 :: ~top=10|~top<10|~top>=10
++ message if full :: full|error|overflow
++ add 1 to Top :: ~top+1
++ Data[Top] ← Item :: ~data[top]<-item|~data[top]=item|~data[top]←item
+A: IF Top = 10 THEN
+A:    OUTPUT "Stack is full"
+A: ELSE
+A:    Top <- Top + 1
+A:    Data[Top] <- Item
+A: ENDIF

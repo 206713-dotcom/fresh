@@ -36,6 +36,18 @@ It happens in S phase of the cell cycle.
 
 ## RNA: messenger RNA as the example
 mRNA is a **single strand** of nucleotides joined by phosphodiester bonds. It has ribose for its sugar and uracil in place of thymine. It is short enough to leave the nucleus through a nuclear pore.
+
+## Worked example: base percentages
+A DNA molecule has 28% adenine. Then T = 28%, and G + C = 100 − 56 = 44%, so G = C = **22%**.
+In a **single** strand, or in mRNA, A need not equal T or U. If a table shows A ≠ T, the nucleic acid is probably single stranded.
+
+## The experiment that proved it
+Bacteria were grown with heavy nitrogen (¹⁵N) and then moved to light nitrogen (¹⁴N). DNA was spun in a centrifuge.
+| Generation | Bands |
+| 0 | all heavy |
+| 1 | all in between |
+| 2 | half in between, half light |
+If DNA were copied whole, generation 1 would show one heavy and one light band. It did not. The result fits only **semi-conservative** replication.
 >>>
 W: Hydrogen bonds join the bases; phosphodiester bonds join the nucleotides along a strand.
 W: DNA ligase joins fragments. DNA polymerase adds nucleotides.
@@ -48,6 +60,11 @@ C: Which bond holds two strands of DNA together? | phosphodiester | peptide | *h
 C: Which is a purine? | cytosine | uracil | thymine | *guanine | Adenine and guanine have two rings.
 C: What does DNA ligase do? | unwinds DNA | *joins Okazaki fragments | adds bases to the 5′ end | breaks hydrogen bonds | It seals the lagging strand.
 C: After two rounds of replication from one DNA molecule, how many of the four molecules contain an original strand? | 1 | *2 | 3 | 4 | The two original strands end up in two different molecules.
+C: DNA has 31% cytosine. What percentage is adenine? | *19% | 31% | 69% | 38% | C + G = 62%, so A = 38 ÷ 2.
+C: In the heavy nitrogen experiment, what is seen after one generation in light nitrogen? | one heavy band | a heavy and a light band | *one band of middle density | one light band | Each molecule has one old and one new strand.
+C: In which direction does DNA polymerase build a new strand? | 3′ to 5′ | both at once | from the middle out | *5′ to 3′ | This is why one strand is made in pieces.
+C: How many hydrogen bonds join guanine to cytosine? | *three | two | one | four | A and T have two.
+C: An organism's nucleic acid has A 24%, G 31%, C 20%, U 25%. What is it? | double-stranded DNA | double-stranded RNA | single-stranded DNA | *single-stranded RNA | It has uracil, and G is not equal to C.
 Q: [5] Describe how DNA is replicated.
 + hydrogen bonds break and the strands separate :: hydrogen bond|unwind|strands separate|unzip
 + each strand acts as a template :: template
@@ -57,6 +74,12 @@ Q: [5] Describe how DNA is replicated.
 + DNA ligase joins fragments :: ligase
 + each new molecule has one old and one new strand :: semi conservative|one old|one original
 A: The hydrogen bonds between bases break and the strands separate. Each strand acts as a template, and free nucleotides pair with its bases by complementary base pairing. DNA polymerase joins them with phosphodiester bonds, working in the 5′ to 3′ direction. DNA ligase joins the fragments of the lagging strand. The replication is semi-conservative.
+Q: [4] After three generations in light nitrogen, what fraction of DNA molecules still contain a heavy strand? Explain your answer.
++ start with one molecule, two heavy strands :: two heavy|2 heavy|two original|both heavy
++ after three generations there are 8 molecules :: 8|eight
++ heavy strands are kept, not broken up, each in a different molecule :: kept|conserved|separate|different
++ 2 of 8, one quarter :: quarter|25%|2 of|1/4|2/8
+A: Begin with one molecule that has two heavy strands. After three generations it has become 8 molecules. The two heavy strands are kept whole and are in different molecules, so 2 of the 8, a quarter, still contain one.
 
 == 6.2 | Protein synthesis | From gene to polypeptide, and what mutations do.
 S: A gene is transcribed into mRNA in the nucleus, edited, then translated by a ribosome into a chain of amino acids. A change in the base sequence may, or may not, change the protein.
@@ -87,6 +110,17 @@ In eukaryotes the first copy is the **primary transcript**. It contains **intron
 | Deletion | a base is lost | **frameshift**: every triplet after it is read differently |
 | Insertion | a base is added | **frameshift**, as for deletion |
 A frameshift usually changes many amino acids or gives an early stop codon, so the protein rarely works. Adding or losing three bases together causes no frameshift.
+
+## Worked example: from gene to chain
+| Template DNA | TAC | CGA | AAG | ATT |
+| mRNA codon | AUG | GCU | UUC | UAA |
+| tRNA anticodon | UAC | CGA | AAG | none |
+| amino acid | Met | Ala | Phe | stop |
+If the first A of AAG is lost, the next codons are read as UCU and then AA…, so the chain changes and the stop signal may be missed: a **frame-shift**.
+
+## Worked example: how long is the gene?
+A protein has 300 amino acids. The mRNA needs 300 × 3 = 900 bases, plus 3 for a stop codon = 903. The **gene** is often much longer, because introns are removed.
+!warn Do not mix up the three: **codon** on mRNA, **anticodon** on tRNA, **triplet** on DNA.
 >>>
 W: Codons are on mRNA, anticodons on tRNA. DNA has triplets.
 W: RNA has no thymine. Write U, not T, in any mRNA sequence.
@@ -95,10 +129,15 @@ M: Role of tRNA :: carries a **specific amino acid** to the ribosome; its **anti
 M: Processing the primary transcript :: **introns removed**, **exons joined** together
 M: Effect of a deletion :: **frameshift**, so **all triplets after** the mutation change, giving different **amino acids**
 C: What mRNA is made from the template strand CGA TTC? | GCT AAG | *GCU AAG | CGU UUC | GCA AAG | G pairs with C, and A in DNA pairs with U.
-C: Why may a substitution have no effect on the protein? | it is repaired | it causes a frameshift | *several codons can code for the same amino acid | only introns mutate | This is a silent mutation.
+C: Why may a substitution have no effect on the protein? | the ribosome finds the mistake and corrects it | it causes a frameshift | *several codons can code for the same amino acid | only introns mutate | This is a silent mutation.
 C: Where does transcription happen in a eukaryote? | on ribosomes | *in the nucleus | in the Golgi body | on rough ER | The DNA stays in the nucleus.
 C: How many bases of mRNA code for a chain of 90 amino acids, not counting start and stop signals? | 30 | 90 | 180 | *270 | Three bases for each amino acid.
 C: What joins the amino acids during translation? | hydrogen bonds | *peptide bonds | phosphodiester bonds | ester bonds | Hydrogen bonds hold codon and anticodon together.
+C: The template strand reads GGT. What is the mRNA codon? | *CCA | GGU | CCT | GGA | G pairs with C, and T with A.
+C: The mRNA codon is AUG. What is the anticodon? | AUG | *UAC | TAC | AUC | The bases are complementary, with U in RNA.
+C: What is removed from primary RNA transcripts before translation? | exons | codons | *introns | ribosomes | Exons are then joined together.
+C: Why is the genetic code called universal? | every codon has a different meaning | *nearly all organisms use the same codons | all proteins are the same | it has 20 codons | A human gene can work in a bacterium.
+C: How many different codons are possible with four bases? | *64 | 12 | 16 | 20 | 4 × 4 × 4.
 Q: [5] Describe how a ribosome makes a polypeptide from mRNA.
 + mRNA attaches to it, two codons exposed :: attaches|binds
 + tRNA brings a specific amino acid :: trna
@@ -113,3 +152,9 @@ Q: [3] Explain why the deletion of one base usually has a greater effect than a 
 + many amino acids are different, or there is an early stop codon :: many amino acids|amino acids are different|stop codon|different amino acids
 + whereas the other changes only one codon :: only one|one amino acid|one codon|one triplet
 A: Deletion causes a frameshift, so every triplet after it is read differently and many amino acids are changed. A substitution affects only one codon, so at most one amino acid changes.
+Q: [4] A codon changes from UUU to UUC, and both code for phenylalanine. In another gene, UAU (tyrosine) changes to UAA (stop). Compare the effects.
++ first: same amino acid :: same amino acid|no change|unchanged
++ code is degenerate or redundant, so protein works :: degenerate|redundan|more than one codon
++ second: translation stops early :: stops|early|ends
++ shorter, probably non-functional protein :: short|not work|non-functional|truncated
+A: The first change is silent. Phenylalanine has more than one codon, so there is no change in the protein. The second creates a stop codon, so translation ends early and the polypeptide is too short, and it will probably not work.

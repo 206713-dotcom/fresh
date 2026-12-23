@@ -43,6 +43,25 @@ A **microarray** is a slide with thousands of spots, each holding a different si
 - To compare genomes: label DNA from two species with different fluorescent dyes and see where each binds.
 - To study gene expression: take mRNA from a cell, make labelled cDNA, and add it. A bright spot shows an active gene; brightness shows how active.
 **Bioinformatics** uses computers and large databases of nucleotide sequences, genes, genomes, amino acid sequences and protein structures. Scientists all over the world can search for matching sequences, find the likely function of a gene, compare species, or design a drug to fit a protein.
+
+## Worked example: reading a gel
+DNA from a crime scene and three suspects is cut and run on a gel.
+| | Bands / kb |
+| scene | 9, 6, 4, 1.5 |
+| suspect 1 | 9, 5, 4, 2 |
+| suspect 2 | 9, 6, 4, 1.5 |
+| suspect 3 | 8, 6, 3, 1.5 |
+Suspect 2 matches at **every** band. A few shared bands prove nothing, since many people share them.
+
+## Worked example: how many copies?
+After n cycles, one molecule becomes 2ⁿ. For 25 cycles, 2²⁵ = about **3.4 × 10⁷**. If each cycle lasts 4 minutes, this takes 100 minutes.
+
+## Why each tool is needed
+| If you leave out… | …then |
+| the same restriction enzyme for both | sticky ends do not match |
+| ligase | the sugar–phosphate backbone is not joined |
+| a promoter | the gene is there but is not expressed |
+| a marker gene | you cannot tell which cells took it up |
 >>>
 W: Use the same restriction enzyme for the gene and the plasmid, so that their sticky ends match.
 W: DNA ligase joins backbones with phosphodiester bonds. Hydrogen bonds form between sticky ends without an enzyme.
@@ -55,6 +74,12 @@ C: What does reverse transcriptase make? | mRNA from DNA | *DNA from mRNA | prot
 C: At which PCR step do primers bind? | denaturation | *annealing | extension | ligation | The mixture is cooled to let them pair.
 C: In gel electrophoresis, which fragment travels furthest? | the longest | *the shortest | the most negative end | the one with most GC | Small fragments pass through the gel more easily.
 C: Why is a gene for GFP added with a useful gene? | to make the protein work | *to show which cells have taken up the DNA | to cut the plasmid | to kill other cells | Cells that glow contain the new genes.
+C: How many copies come from 5 molecules after 6 cycles of PCR? | 30 | *320 | 64 | 60 | 5 × 2⁶.
+C: Why is Taq polymerase used in PCR? | it works only at 37 °C | it joins sticky ends | it cuts DNA | *it is not denatured at 95 °C | It comes from a bacterium of hot springs.
+C: Why does DNA move towards the positive electrode? | its bases are positive | it is very small | *its phosphate groups are negative | the gel is acidic | Opposite charges attract.
+C: What must be added with a human gene so that a bacterium expresses it? | an intron | a histone | a second nucleus | *a suitable promoter | RNA polymerase needs a place to bind.
+C: What does the enzyme in CRISPR gene editing do? | *cuts DNA at a chosen sequence | copies RNA | joins amino acids | melts DNA by heat | Guide RNA leads Cas9 to the site.
+C: What does a microarray show? | the shape of a protein | the size of a cell | *which genes are being expressed | the number of chromosomes | Labelled cDNA binds to matching probes.
 Q: [5] Describe how a gene can be inserted into a plasmid and then into bacteria.
 + cut both with the same restriction endonuclease :: restriction
 + to give complementary sticky ends :: sticky
@@ -70,6 +95,12 @@ Q: [4] Describe how the polymerase chain reaction copies DNA.
 + Taq polymerase adds nucleotides :: taq|nucleotides
 + repeat the cycle, doubling each time :: repeat|doubl
 A: The mixture is heated to 95 °C to separate the strands. It is cooled to about 55 °C so that primers bind to them. It is heated to 72 °C, and Taq polymerase adds nucleotides to make new strands. The cycle is repeated many times, and the amount of DNA doubles each time.
+Q: [4] Explain why human DNA is often made from mRNA with reverse transcriptase when a gene is to be put into bacteria.
++ mRNA has had introns removed :: intron
++ bacteria cannot remove introns :: cannot & remove|cannot splice|unable
++ mRNA is common in cells that make the protein :: common|plentiful|many copies|lots
++ gives cDNA that codes for the protein only, correct protein :: cdna|correct protein|right protein
+A: Human genes have introns, and bacteria cannot remove them. In mRNA they have already been cut out. The mRNA is also plentiful in cells that make the protein. Reverse transcriptase copies it to give cDNA, so the bacterium makes the correct protein.
 
 == 19.2 | Genetic technology applied to medicine | Human proteins from cells, genetic screening and gene therapy.
 S: Genes can now be used to make safe human proteins, to find out who carries a disease allele and, in a few cases, to treat the disease itself. Each raises questions about fairness and choice.
@@ -107,6 +138,21 @@ The eye suits gene therapy: it is small, easy to reach and its immune response i
 | Screening | early treatment; informed choices about having children | anxiety, above all if there is no cure; pressure to end pregnancies; insurers or employers may discriminate; false results |
 | Gene therapy | may cure serious disease; fewer lifelong treatments | very expensive, so unfair access; long-term effects unknown; changing embryos affects people who cannot consent |
 !exam "Discuss" needs both sides, linked to the case in the question, and a reasoned conclusion.
+
+## Case: one gene, one decision
+Huntington's disease is caused by a dominant allele and usually appears after the age of 30. A person of 22 has an affected parent.
+| | Consider |
+| chance of having the allele | 50% |
+| value of a test | plan for work, money and children |
+| harm of a test | no cure, worry, effect on brothers and sisters |
+| who should know | the person decides; a counsellor helps |
+Biology gives the **probability**. It does not give the decision.
+
+## Somatic or germ line?
+| Somatic gene therapy | Germ line gene therapy |
+| changes body cells of one patient | changes an egg, sperm or embryo |
+| not passed on | passed to all descendants |
+| allowed under strict rules | banned in many countries |
 >>>
 W: Having a BRCA mutation raises the risk of cancer. It does not mean the person will have it.
 W: Gene therapy of body cells is not passed on to children. Only a change in gametes or embryos would be.
@@ -115,8 +161,13 @@ M: Advantage of recombinant factor VIII :: **no risk of infection** from donated
 M: Why dominant conditions are hard to treat :: the **faulty allele is still expressed**, even with a normal one added
 C: What is SCID caused by lack of? | insulin | factor VIII | *adenosine deaminase | tyrosinase | Without ADA, lymphocytes do not develop.
 C: Which genes are linked with a higher risk of breast cancer? | HTT and HBB | *BRCA1 and BRCA2 | TYR and F8 | lacZ and lacY | Faulty versions fail to repair DNA.
-C: Why are viruses used in gene therapy? | they cure disease | *they naturally deliver nucleic acid into cells | they make ATP | they are cells | Their disease-causing genes are removed first.
-C: Why is a test for Huntington's disease a hard choice? | it is inaccurate | *there is no cure and symptoms come later in life | it is only for children | the allele is recessive | A person may prefer not to know.
+C: Why are viruses used in gene therapy? | they cure disease | *they naturally deliver nucleic acid into cells | they are living cells that divide quickly | they are cells | Their disease-causing genes are removed first.
+C: Why is a test for Huntington's disease a hard choice? | the test is often wrong and must be repeated | *there is no cure and symptoms come later in life | it is only for children | the allele is recessive | A person may prefer not to know.
+C: A parent has Huntington's disease (Hh) and the other does not. What is the chance for each child? | 25% | 100% | *50% | 75% | One allele of two is H.
+C: Why must some gene therapy be repeated? | the gene is digested in the stomach | it changes the germ line | *treated cells die and are replaced | the disease mutates | Only stem cells give a lasting effect.
+C: Which is a risk of a virus vector? | a lack of DNA | it cannot enter cells | it makes antibiotics | *an immune response | The gene may also be inserted in a harmful place.
+C: Why is factor VIII from genetically modified cells safer than from donated blood? | *it carries no viruses from donors | it is a vitamin | it is not a protein | it needs no testing | Some patients once caught HIV from donated blood products.
+C: How does somatic gene therapy differ from germ line? | *its effects are not inherited | it changes every cell | it is used on embryos | it needs no gene | Only body cells are changed.
 Q: [3] Explain the advantages of treating diabetes with insulin made by bacteria rather than insulin from pigs.
 + identical to human insulin, so fewer immune reactions or works faster :: identical|immune|allerg|side effect
 + no ethical or religious objections :: religio|ethical|vegetarian|animal rights
@@ -131,6 +182,12 @@ Q: [4] Discuss whether embryos should be screened for genetic diseases.
 + cost or unequal access :: cost|expensive|afford
 + false results or anxiety :: false|anxiety|stress
 A: Screening lets parents avoid passing on a serious disease and gives them time to prepare. However, embryos that carry the allele may be destroyed, which some people believe is wrong. It could also lead to choosing features that are not medical, and it is expensive, so only some people can use it. It is easier to justify for severe diseases than for minor ones.
+Q: [4] Explain why it is easier to treat SCID by gene therapy than cystic fibrosis.
++ SCID affects white cells or bone marrow stem cells :: marrow|stem cell|white|lymphocyte
++ these can be taken out, treated and put back :: taken out|removed|put back|returned|outside
++ stem cells keep dividing so the effect lasts :: last|divid
++ cystic fibrosis affects lungs and other organs, cells replaced or mucus blocks :: lung|mucus|airway
+A: In SCID the fault is in lymphocytes, which come from stem cells in the bone marrow. These can be taken out, given the gene and put back, and they keep dividing, so the effect can last. In cystic fibrosis the cells lining the lungs must be reached through thick mucus, and they are soon replaced.
 
 == 19.3 | Genetically modified organisms in agriculture | Salmon, soybean and cotton, and the arguments about them.
 S: Genetic engineering can raise food production by speeding up growth, controlling weeds or killing pests. You need three examples and a balanced view of the risks.
@@ -157,6 +214,21 @@ Unlike selective breeding, genetic engineering can move a **single gene**, from 
 | Cost and control | seed is expensive, and companies own it, so small farmers may lose out |
 | Food safety | some fear new allergies, though approved foods are tested |
 !think A country with frequent food shortages is offered GM maize seed. Which evidence would you want before you decided?
+
+## Worked example: does Bt cotton pay?
+| For one hectare | Ordinary | Bt |
+| seed | $40 | $110 |
+| insecticide | $150 | $50 |
+| yield / kg | 1400 | 1600 |
+| income at $0.60 a kg | $840 | $960 |
+| **left after these costs** | **$650** | **$800** |
+(Figures are for practice only.) In a year with few insects the extra cost of seed may not be repaid.
+
+## Slowing resistance: refuges
+Farmers plant some ordinary cotton beside the Bt crop. Susceptible insects survive there and mate with the few resistant ones. If resistance is recessive, the offspring are **still killed** by the Bt crop. This keeps the resistance allele rare.
+
+## Judging a claim
+Ask: who measured it, compared with what, for how long, and who paid for the study?
 >>>
 W: Bt cotton makes the toxin itself. The farmer does not spray it on.
 W: Herbicides kill weeds; insecticides kill insects. The two crops are different examples.
@@ -167,6 +239,11 @@ C: Where does the Bt gene come from? | a virus | cotton | *a bacterium | an inse
 C: Why do GM salmon grow faster? | they eat more plants | *they make growth hormone all year | they are larger at birth | they are male | The added promoter keeps the gene active.
 C: What is a risk of herbicide-resistant crops? | insects become resistant to herbicide | *resistance genes spread to wild relatives | the crop needs more light | yields fall to zero | Pollen may carry the gene.
 C: How does genetic engineering differ from selective breeding? | it takes many generations | *it can transfer a gene between unrelated species | it needs fertile offspring | it uses no DNA | Breeding only mixes alleles of species that can cross.
+C: What is the purpose of a refuge of ordinary cotton? | *to keep susceptible insects that mate with resistant ones | to give more cotton | to give birds and other animals a place to feed | to block pollen | It slows the spread of resistance.
+C: What is golden rice meant to provide? | Bt toxin | insulin for people who have diabetes | herbicide | *β-carotene, which the body changes to vitamin A | Lack of vitamin A can cause blindness.
+C: Why are GM salmon usually kept in tanks on land and made sterile? | so they grow more slowly | so they need no food | *so they do not breed with wild fish | so they taste better | This guards wild populations.
+C: Which insects does Bt toxin kill? | all insects that land on it | *those that eat the plant tissue | only bees | insects in the soil of other farms | It must be eaten.
+C: What is an advantage of a herbicide-resistant crop? | it needs no water | *weeds can be killed without harming it | it makes its own fertiliser | it kills insects | It gives a higher yield with less competition.
 Q: [5] Discuss the benefits and risks of growing cotton that makes Bt toxin.
 + pests are killed, so yield is higher :: yield
 + less insecticide is sprayed :: less insecticide|less spray|fewer insecticide|reduces insecticide
@@ -175,3 +252,9 @@ Q: [5] Discuss the benefits and risks of growing cotton that makes Bt toxin.
 + seed costs more :: expensive|cost
 + gene may spread to wild relatives by pollen :: pollen|wild
 A: The plants kill the insects that eat them, so the yield is higher and less insecticide is needed. This is better for farm workers and for insects that are not pests. However, insects may become resistant to the toxin by natural selection. The seed is expensive for small farmers, and pollen could carry the gene to wild relatives.
+Q: [4] Explain how planting a refuge of non-Bt cotton slows the evolution of resistance.
++ susceptible insects survive in the refuge :: surviv
++ they mate with resistant insects :: mate|breed
++ offspring heterozygous, still killed if allele is recessive :: heterozyg|recessive|still killed
++ frequency of the resistance allele stays low :: allele|frequency|rare|stays low
+A: On ordinary cotton, insects without resistance survive. They mate with the few resistant ones from the Bt field. The offspring are heterozygous, and if resistance is recessive they are still killed by the toxin. The resistance allele therefore stays rare.

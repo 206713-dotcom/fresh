@@ -19,6 +19,18 @@ S: Most plastic products begin as granules, are melted by a screw, and take thei
 
 ## Designing for moulding
 **Even wall thickness**: thick places cool slowly, and leave **sink marks**. **Ribs** for stiffness, thinner than the wall. **Draft angle** for release. **Radii** in the corners help flow and reduce stress. **Avoid undercuts**, because they need moving parts in the mould. **Snap-fits** replace screws.
+
+## Worked example: cycle time and cavities
+A bottle cap: cycle time **12 s**, mould with **8 cavities**.
+Per hour: 3600 ÷ 12 = 300 cycles × 8 = **2400 caps**. For 1.2 million caps: 500 hours, or about **21 days** without a stop.
+**Cooling** takes most of the cycle, and it rises roughly with the **square of the wall thickness**. A wall of 3 mm in place of 1.5 mm needs about **4 times** as long. Thin, even walls with ribs save plastic **and** time.
+
+## Faults and causes
+| Fault | Cause | Cure |
+| **sink mark** | thick section shrinks | thinner rib, core out |
+| **short shot** | mould not filled | more pressure or heat |
+| **flash** | mould does not close tightly | more clamping force |
+| **weld line** | two flows meet | move the gate |
 >>>
 W: Bottles are blow moulded; caps are injection moulded.
 W: Rotational moulding is slow. Its moulds are cheap, because there is no pressure.
@@ -29,7 +41,12 @@ M: Process for a kayak, and why :: **rotational moulding**: **large hollow** for
 C: Which process makes a detergent bottle? | injection moulding | *blow moulding | extrusion alone | calendering | Air expands a parison.
 C: What marks are left by the pins that push a part out? | flash | *small circles | grain | hatching | Look inside a lid.
 C: Which process suits a melamine plate? | extrusion | *compression moulding | blow moulding | vacuum forming | Thermoset.
-C: What do ribs do? | add colour | *add stiffness with little material | help printing | trap air | Thin wall, strong part.
+C: What do ribs do? | add colour | *add stiffness with little material | help printing | help the part to stick in the mould | Thin wall, strong part.
+C: A mould has 8 cavities and a 12 s cycle. How many parts an hour? | 300 | *2400 | 96 | 28 800 | 300 cycles of eight.
+C: A wall is made twice as thick. About how much longer is the cooling? | 2 times | the same | 8 times | *4 times | It rises with the square.
+C: What causes a sink mark? | dirt on the mould | *a thick section that shrinks as it cools | too many ribs | a mould that was closed too quickly | Keep the wall even.
+C: Which process makes long lengths of window frame? | *extrusion | blow moulding | rotational moulding | compression moulding | A constant section.
+C: Which process makes a large hollow water tank with even walls? | injection moulding | *rotational moulding | extrusion | calendering | Powder turns in a hot mould.
 Q: [7] With reference to the process, explain why injection moulding is used for the body of a computer mouse sold worldwide.
 + granules melted by screw, injected under pressure :: melt|screw|under pressure
 + complex shape with bosses, ribs, clips in one operation :: complex|rib|boss|clip|snap
@@ -39,6 +56,14 @@ Q: [7] With reference to the process, explain why injection moulding is used for
 + good surface, colour or texture, no finishing :: surface|texture|colour|finish
 + suitable plastic such as ABS :: abs
 A: Granules of ABS are melted by a heated screw and injected under pressure into a steel mould. The complex curved form, with ribs, screw bosses and clips inside, is made in one operation. Each part is accurate, so the halves fit. The cycle takes only seconds, and the texture and colour come from the mould and the plastic, so no finishing is needed. The mould is expensive, but the cost is shared by millions of mice and the unit cost is very low.
+Q: [6] Explain how a plastic bucket should be designed so that it is easy to injection mould.
++ draft angle, tapered sides :: draft|taper
++ even wall thickness :: even|uniform|same thickness
++ ribs or rim for stiffness :: rib|rim
++ rounded corners :: round|radius
++ no undercuts, handle separate :: undercut|separate|two-part
++ gate or ejector marks hidden underneath; material PP or HDPE :: gate|ejector|pp|hdpe|polypropylene|polyethylene
+A: The sides should taper, so that the bucket slides off the core. The wall thickness should be even, to avoid sink marks and long cooling. A rolled rim and ribs give stiffness without thick walls. Corners should be rounded so that the melt flows and stress is spread. There should be no undercuts, so the handle is a separate part. The gate can be placed under the base, where its mark is hidden, and polypropylene or HDPE is suitable.
 
 == 8.2 | Casting and forming metal | Pour it, press it, spin it, squeeze it. (Topic 16)
 S: Casting starts with liquid metal and is best for complex solid shapes. Forming starts with solid metal, wastes little and makes it stronger.
@@ -67,6 +92,24 @@ S: Casting starts with liquid metal and is best for complex solid shapes. Formin
 | **100 000 toy cars** | die casting in zinc | small, detailed, many |
 | **A spanner** | drop forging | tough |
 | **A round lamp shade, 200** | spinning | cheap former |
+
+## Worked example: pattern allowance
+Aluminium shrinks about **1.3%** as it cools. A casting must be **400 mm** long.
+Pattern = 400 × 1.013 = **405.2 mm**. Add 2 mm on faces that will be machined. Pattern makers once used special **contraction rules** with slightly long millimetres.
+
+## Worked example: choose by quantity
+| | Tool | Each |
+| sand casting | $500 | $12 |
+| die casting | $15 500 | $2 |
+Equal when 500 + 12*n* = 15 500 + 2*n*: 10*n* = 15 000, *n* = **1500**. For 200 handles use sand. For 20 000, die casting saves 10 × 20 000 − 15 000 = **$185 000**.
+
+## How was it made? Clues on the object
+| Clue | Process |
+| a thin line round the middle, rough skin | **sand casting** |
+| fine detail, small round ejector marks | **die casting** |
+| the same thickness everywhere, curved corners | **press forming** |
+| faint rings round a bowl | **spinning** |
+Look at a pan, a door handle and a toy car, and try to name the process for each.
 >>>
 W: The pattern is made slightly larger, because metal shrinks as it cools.
 W: Die casting needs a metal with a melting point well below that of the steel die.
@@ -77,7 +120,12 @@ M: Two advantages of die casting over sand casting :: **better accuracy and surf
 C: Which process suits a set of 150 round aluminium bowls? | die casting | *spinning | forging | extrusion | Round, simple former.
 C: Which has a constant section? | casting | *extruded heat sink | forged spanner | stamped sink | Pushed through a die.
 C: Which mould is destroyed after each use? | steel die | *sand mould | press tool | silicone | Broken away.
-C: What is flash? | a kind of light | *thin extra material at the joint of the mould | a hole | a coating | Trimmed off.
+C: What is flash? | a kind of light | *thin extra material at the joint of the mould | a shiny mark left by the polish | a coating | Trimmed off.
+C: A 400 mm aluminium casting shrinks 1.3%. How long is the pattern? | 394.8 mm | 401.3 mm | 452 mm | *405.2 mm | Make the pattern larger.
+C: Sand: $500 + $12 each. Die: $15 500 + $2 each. When are they equal? | 1250 | 150 | *1500 | 7750 | 15 000 ÷ 10.
+C: What does a riser do in sand casting? | holds the sand | forms the hollow space inside the casting when the metal is poured in | cools the pattern | *feeds metal as the casting shrinks and shows that it is full | It also lets gas out.
+C: What makes a hole or hollow inside a casting? | a runner | a riser | a gate | *a core | Placed in the mould before pouring.
+C: Why is a forged spanner stronger than a cast one? | it is heavier | *the grain flows round its shape | it has more carbon | it is painted | And no pores.
 Q: [6] Compare sand casting and die casting for the manufacture of an aluminium door handle.
 + sand mould once, cheap pattern :: pattern|once|broken
 + rough finish, needs machining :: rough|machin|finish
@@ -87,6 +135,15 @@ Q: [6] Compare sand casting and die casting for the manufacture of an aluminium 
 + fast, low unit cost for large numbers :: fast|unit cost|large|thousand
 + recommendation :: therefore|recommend|choose|so for
 A: In sand casting each mould is broken after one use, but the pattern is cheap. The surface is rough and must be machined and polished. It suits a small batch, such as copies for an old house. In die casting the steel die is expensive but is reused many thousands of times. The handles are smooth and accurate and come out fast, so the unit cost is low for large numbers. Therefore I would choose die casting for a handle sold in many shops.
+Q: [6] Explain why the wheels of an expensive car may be forged while those of a cheaper car are cast.
++ forging aligns grain, stronger :: grain|stronger
++ no porosity :: poro|bubble|pore
++ thinner and lighter for same strength :: light|thin
++ better handling or less fuel :: handling|fuel|accelerat|perform
++ casting cheap, complex shapes, one step :: complex|one step|quick|low cost
++ forging needs expensive presses, dies and machining; quantity :: press|die|machin|dear|expensive tool
+A: Forging squeezes the metal so that its grain follows the shape of the wheel, and there are no pores. The wheel is stronger, so it can be thinner and lighter, which improves handling. But large presses, dies and much machining are needed, so each wheel costs a great deal. Casting is quick and can make complex shapes in one step. It is cheap in large numbers, and strong enough for an ordinary car.
+
 
 == 8.3 | Cutting and shaping at scale | Plasma, dies, routers and steam. (Topic 16)
 S: Industrial cutting is chosen by thickness, material, speed and edge quality.
@@ -109,6 +166,17 @@ S: Industrial cutting is chosen by thickness, material, speed and edge quality.
 
 ## Nesting
 Software places parts close together, turned to fit, to use the largest part of the sheet. Leave room for the cutter and respect the grain.
+
+## Worked example: nesting saves money
+A steel sheet 2000 × 1000 mm costs RM 120. A bracket needs a rectangle of 200 × 150 mm.
+**In rows:** 10 along 2000 (200 mm) × 6 along 1000 (150 mm) = **60**. The brackets are L-shaped, and **two together** fit in 200 × 200 mm: 10 × 5 = 50 pairs = **100** brackets.
+| | Brackets a sheet | Cost each |
+| rows | 60 | RM 2.00 |
+| nested pairs | 100 | **RM 1.20** |
+For 50 000 brackets that is **RM 40 000** saved by **turning a drawing round**.
+
+## Which cutter?
+**Laser**: thin steel, fine detail, heat at the edge. **Plasma**: thick conductive metal, rougher. **Water jet**: anything, thick, **no heat**. **Die cutting**: card, foam, huge numbers.
 >>>
 W: A crease is not a cut. It compresses the fibres.
 W: Plasma works only on materials that conduct electricity.
@@ -118,8 +186,13 @@ M: Why a water jet suits heat-sensitive material :: it cuts **without heat**, so
 M: Nesting :: arranging parts to **waste as little sheet as possible**
 C: Which process would cut 100 mm thick stone? | plasma | *water jet | die cutting | laser cutter in a school | No conduction needed.
 C: Why is wood steamed before bending? | to clean it | *to soften the fibres | to colour it | to dry it | Heat and moisture.
-C: Which tool cuts and folds a carton blank in one stroke? | guillotine | *die with cutting and creasing rules | router | plasma torch | Two kinds of rule.
+C: Which tool cuts and folds a carton blank in one stroke? | guillotine | *die with cutting and creasing rules | a guillotine with a very long blade | plasma torch | Two kinds of rule.
 C: What made Thonet's No. 14 cheap to send? | it was heavy | *it was packed in parts | it was painted | it was glued | Early flat-pack.
+C: A sheet costs RM 120 and gives 100 brackets. What is the material cost of each? | RM 2.00 | *RM 1.20 | RM 12 | RM 0.83 | 120 ÷ 100.
+C: How many 200 × 150 mm rectangles fit in rows on a 2000 × 1000 mm sheet, with 200 along the length? | 66 | 50 | 100 | *60 | 10 × 6.
+C: Which cutter leaves no heat at the edge? | laser | *water jet | plasma | oxy-fuel | Good for metals that must not be softened.
+C: What does plasma cutting need the material to do? | be transparent | *conduct electricity | be soft | be thin card | So it cuts metals.
+C: What is a crease in a die-cutting forme? | a sharp blade | a sharp blade that cuts the outline | a glue nozzle | *a blunt rule that presses a fold line | It folds and does not cut.
 Q: [5] Describe how 50 000 printed cartons for tea are cut, creased and assembled.
 + printed sheets with several nets nested :: nest|sheet|tessellat
 + die with sharp rules cuts :: die|sharp|rule
@@ -128,6 +201,14 @@ Q: [5] Describe how 50 000 printed cartons for tea are cut, creased and assemble
 + folded and glued by machine :: glue|folder|machine
 + quality check, registration :: check|registration|quality
 A: Several nets are nested on each printed sheet. The sheet passes to a die with sharp steel rules that cut the outline, and rounded rules that press the fold lines in the same stroke. The waste is stripped away. A folder-gluer machine folds the blanks and glues the side tab. Samples are checked to make sure that the print is in register with the cut.
+Q: [6] Explain how laminating thin layers over a former makes a strong curved chair leg, and why this is better than sawing it from a solid plank.
++ thin veneers bend easily :: veneer|bend easily
++ glued and clamped in former until set :: glue|clamp
++ grain follows the curve :: grain
++ sawn curve has short grain, breaks :: short grain|break|weak|snap
++ less waste :: waste
++ repeatable in quantity, same shape :: repeat|identical|same shape|quantity
+A: Thin veneers bend easily. They are covered with glue and clamped in a former until the glue has set, and then they keep the curve. The grain follows the shape all the way, so the leg is strong. If the curve is sawn from a plank, some of the grain runs across it. This short grain is weak and may snap. Sawing also leaves a lot of waste. With the same former, many identical legs can be made.
 
 == 8.4 | Joining and heat treatment | Hold it together, make it harder. (Topic 16)
 S: Joining methods differ in strength, speed, heat and whether the product can be opened again. Heat treatment changes a metal without changing its shape.
@@ -154,6 +235,28 @@ S: Joining methods differ in strength, speed, heat and whether the product can b
 | **Normalising** | heat, cool in air | even grain, tough |
 | **Case hardening** | carbon added to the surface of mild steel, then quenched | hard outside, tough inside |
 Use: a chisel is hardened and tempered; a gear may be case hardened.
+
+## Worked example: strength of a riveted joint
+A rivet 5 mm in diameter; allowable shear stress 80 N/mm².
+Area = π × 2.5² = **19.6 mm²**. Load for one rivet = 19.6 × 80 ≈ **1570 N**.
+A panel must hold **6000 N**: 6000 ÷ 1570 = 3.8, so at least **4 rivets**. With a **safety factor of 2**: 12 000 ÷ 1570 = 7.6, so **8 rivets**. Always **round up**.
+
+## Tempering by colour
+| Oxide colour | About | Tool |
+| pale straw | 230 °C | scrapers, razors |
+| brown | 250–260 °C | punches, taps |
+| purple | 270–280 °C | cold chisels, axes |
+| blue | 300 °C | springs, screwdrivers |
+**Hotter temper = less hard, more tough.** A screwdriver that shatters is dangerous, and one that bends is only annoying.
+
+## Permanent or temporary?
+| Needs | Joint |
+| must never come apart, same metal | weld |
+| two different metals, neat and strong | braze |
+| thin sheets, only one side can be reached | pop rivet |
+| must be opened for repair | nut and bolt, or screw |
+| metal to glass or plastic | adhesive |
+Ask first: **will anyone need to open it?** Repair and recycling both depend on the answer.
 >>>
 W: Mild steel cannot be hardened well by quenching. It has too little carbon.
 W: Never leave steel as it is after hardening. Temper it, or it may shatter.
@@ -164,7 +267,12 @@ M: Difference between welding and brazing :: welding **melts the parts**; brazin
 C: Which joins steel sheets on a car line? | soldering | *spot welding by robot | PVA | rivets by hand | Fast, no filler.
 C: Which treatment makes copper soft again? | hardening | *annealing | tempering | case hardening | After work hardening.
 C: Which joint can a customer take apart? | brazed | *cam lock fitting | spot weld | ultrasonic weld | Knock-down.
-C: Why are aircraft panels often riveted? | for colour | *no heat to weaken the alloy; cracks stop at joints | cheapest | they must open daily | Aluminium alloys.
+C: Why are aircraft panels often riveted? | for colour | *no heat to weaken the alloy; cracks stop at joints | rivets are the lightest way to join any two metals | they must open daily | Aluminium alloys.
+C: One rivet holds 1570 N. How many are needed for 12 000 N? | 7 | 6 | *8 | 12 | 7.6, rounded up.
+C: Which oxide colour suits a spring? | pale straw | brown | no colour | *blue | The toughest of the range.
+C: What does quenching red-hot high carbon steel in water do? | *makes it hard and brittle | makes it soft | adds carbon | melts it | Then temper it.
+C: What does a safety factor of 2 mean? | two people must check | the design has been tested by two different people | half the material | *the design can carry twice the expected load | For the unexpected.
+C: How is case hardening done? | the core is melted | the whole part is melted and cast again | it is painted | *carbon is added to the surface of mild steel | A hard skin and a tough core.
 Q: [5] Describe how the blade of a high carbon steel screwdriver is heat treated, and explain why.
 + heated to red or about 800 :: 800|red|cherry
 + quenched in oil or water :: quench|oil|water
@@ -172,6 +280,15 @@ Q: [5] Describe how the blade of a high carbon steel screwdriver is heat treated
 + cleaned and reheated to about 230–300, colours :: temper|300|250|blue|purple|colour
 + cooled, tougher, does not snap :: tough|snap|twist
 A: The end of the blade is heated until it is red, at about 800 °C, and quenched in oil or water. It is now hard and will not wear, but it is brittle. The surface is cleaned, and the blade is tempered: it is reheated gently until a purple or blue colour appears at about 280 to 300 °C, and is cooled again. This makes it tougher, so that it does not snap when it is twisted.
+Q: [6] Explain why car bodies are now often joined with adhesive as well as spot welds.
++ adhesive spreads stress over an area :: spread|area|stress
++ stiffer, quieter, less vibration :: stiff|vibrat|quiet|noise
++ seals against water, prevents corrosion :: seal|water|corro
++ joins different materials :: different materials|aluminium|dissimilar
++ no heat distortion or marks :: heat|distort
++ welds hold while glue cures, crash strength :: while|cure|sets|crash
+A: Spot welds hold the panels only at small points. Adhesive spreads the stress over the whole area, so the body is stiffer and quieter. It also seals the joint against water, which prevents corrosion. It can join different materials, such as aluminium to steel, without heat distortion. The spot welds hold the parts together while the adhesive cures in the paint oven, and together they work better in a crash.
+
 
 == 8.5 | Industrial printing and finishes | Four colours, millions of copies. (Topic 16)
 S: Commercial printing builds almost every colour from four inks. The process depends on the number of copies and the surface.
@@ -195,6 +312,16 @@ S: Commercial printing builds almost every colour from four inks. The process de
 
 ## Finishes for products
 **Electroplating** chrome or nickel, **PVD** thin hard films, **powder coating**, **anodising**, **in-mould decoration**, **pad printing** on curved plastic.
+
+## Worked example: litho or digital?
+| | Plates and set-up | Each leaflet |
+| **offset litho** | RM 600 | RM 0.10 |
+| **digital** | RM 0 | RM 0.40 |
+600 + 0.10*n* = 0.40*n*, so *n* = **2000**. Below 2000 use digital, above it litho.
+At 10 000: litho RM 1600, digital RM 4000. But if every leaflet carries a **different name**, only digital can do it at all.
+
+## Bleed, in numbers
+A card is 90 × 55 mm and the background goes to the edge. With 3 mm bleed on every side, the artwork is **96 × 61 mm**. Keep text at least 3 mm **inside** the cut line.
 >>>
 W: K is black, not "key colour blue". Black gives sharp text and saves ink.
 W: Lithography has expensive set-up. For 50 copies use digital.
@@ -206,6 +333,11 @@ C: Which process suits 2 million sweet wrappers? | digital | *gravure | screen p
 C: What does a bleed of 3 mm prevent? | ink running | *a white edge after trimming | colour change | tearing | Print beyond the cut.
 C: How would you get an exact brand red? | more yellow | *a spot colour | RGB | varnish | Ready-mixed.
 C: Which finish makes a logo stand up from the card? | lamination | *embossing | bleed | varnish | Raised.
+C: Litho costs RM 600 + RM 0.10 each; digital RM 0.40 each. When are they equal? | 1500 | *2000 | 6000 | 240 | 600 ÷ 0.30.
+C: A 90 × 55 mm card needs 3 mm bleed all round. What size is the artwork? | 93 × 58 mm | 90 × 55 mm | *96 × 61 mm | 99 × 64 mm | Add 6 to each.
+C: Which process can print a different name on each sheet? | offset litho | gravure | *digital | flexography | There is no fixed plate.
+C: What principle does lithography use? | *oil and water do not mix | ink sits in tiny cells | a raised rubber plate | a mesh with a stencil | Ink sticks only to the image.
+C: What are registration marks for? | to show the price | *to check that colours line up | to hold the paper | to fold the card | Each colour prints separately.
 Q: [6] Recommend printing and finishing processes for 80 000 chocolate boxes with a photograph and a gold logo.
 + offset lithography :: lithograph|litho
 + CMYK for photograph :: cmyk|four colour|four-colour|cyan
@@ -215,6 +347,14 @@ Q: [6] Recommend printing and finishing processes for 80 000 chocolate boxes wit
 + embossing adds luxury :: emboss|luxur
 + registration or quality check :: registration|check|colour bar
 A: Offset lithography suits a run of 80 000: the plates are costly, but the unit cost is low and the detail is very good. The photograph is printed in CMYK. The logo should be foil blocked, because four-colour ink cannot shine like metal, and it could be embossed for a luxurious feel. A food-safe varnish protects against finger marks. Registration marks and colour bars are checked during the run.
+Q: [6] Compare flexography and gravure for printing crisp packets.
++ flexo: raised flexible plate :: raised|flexible plate|rubber|relief
++ gravure: engraved cells in cylinder :: engrav|cell|etched
++ flexo cheaper to set up :: cheap|lower cost|set-up|set up
++ gravure high quality, long life for very long runs :: quality|million|long run
++ both print on film from a roll, fast :: film|roll|fast|web
++ choice linked to quantity or design changes :: quantity|change|short|choose
+A: Flexography prints from a raised, flexible plate, which is fairly cheap to make. Gravure uses a metal cylinder with tiny engraved cells that hold the ink. Both print quickly on plastic film from a roll. Gravure gives better quality and its cylinders last for millions of packets, but they are expensive. For a famous brand with a design that stays the same, gravure pays. If the design changes often, I would choose flexography.
 
 == 8.6 | Testing materials | Numbers instead of guesses. (Topic 16)
 S: Tests compare materials under controlled conditions. You should be able to describe each one, read its results and design a simple version for a school workshop.
@@ -238,6 +378,26 @@ In the first part the material returns to its length: **elastic**. After the **y
 ## Fair workshop tests
 !flow A simple toughness test | cut equal pieces | clamp each in the same way | drop the same mass from rising heights | record the height at which it cracks | repeat three times, take the mean
 Change **one** thing only. Wear goggles.
+
+## Worked example: from test to modulus
+A wire 2000 mm long, area **0.5 mm²**, carries **100 N** and stretches **2 mm**.
+| Step | Working | Result |
+| stress | 100 ÷ 0.5 | **200 N/mm²** |
+| strain | 2 ÷ 2000 | **0.001** |
+| Young's modulus | 200 ÷ 0.001 | **200 000 N/mm²** (200 GPa) |
+That is the value for **steel**. Aluminium gives about 70 GPa, so it would stretch almost **three times** as far.
+
+## Reading results honestly
+Three dents from the same test: 2.1, 2.2 and 3.4 mm. Do not simply average them (2.57). Look at the third: was it near an edge? **Repeat it**, and say so. An odd result is information.
+
+## Which test for which question?
+| Question about the product | Test |
+| Will the hook straighten under load? | tensile |
+| Will the case break when it is dropped? | impact |
+| Will the worktop scratch or dent? | hardness |
+| Will the hinge last ten years? | fatigue: many cycles at a small load |
+| Can the wire be bent round the frame? | bend or ductility |
+Choose the test by asking **how the product could fail**.
 >>>
 W: The area is the original cross-section, in mm² if you want N/mm².
 W: A steep line means stiff, not strong. Strength is how high it goes.
@@ -249,6 +409,11 @@ C: 4000 N acts on an area of 50 mm². What is the stress? | 200 000 N/mm² | *80
 C: Which test finds a crack inside a weld without damage? | tensile | *ultrasonic or X-ray | Izod | bend | Non-destructive.
 C: On a graph, which material is stiffest? | the longest curve | *the steepest straight line | the lowest curve | the shortest line | Young's modulus.
 C: What must stay equal in a fair hardness test? | the materials | *the load and the ball | the results | the operator's mood | One variable.
+C: A wire 2000 mm long stretches 2 mm. What is the strain? | 1000 | 0.1 | 4000 | *0.001 | Extension ÷ length.
+C: Stress is 200 N/mm² and strain 0.001. What is Young's modulus? | 0.2 GPa | 20 GPa | *200 GPa | 2000 GPa | 200 000 N/mm².
+C: Which hardness test uses a pyramid-shaped diamond? | Izod | tensile | *Vickers | Charpy | Brinell uses a ball.
+C: What does an Izod test measure? | hardness | hardness, from the size of a dent | conductivity | *toughness, from energy absorbed by a notched bar | A pendulum breaks it.
+C: One of three results is very different. What should you do? | hide it | *check and repeat the test | always average it in | stop testing | It may show a fault.
 Q: [5] Describe a workshop test to compare the hardness of brass, mild steel and aluminium.
 + same size, clean flat specimens :: same size|equal|flat|clean
 + centre punch, ball bearing or indenter :: punch|ball|indent
@@ -257,3 +422,11 @@ Q: [5] Describe a workshop test to compare the hardness of brass, mild steel and
 + repeat and average :: repeat|average|mean
 + smaller dent harder :: smaller|harder|smallest
 A: Cut flat, clean pieces of the same size. Place a hardened ball on each, and drop the same mass on it through a tube from the same height. Measure the diameter of the dent with a magnifier. Repeat five times and take the mean. The metal with the smallest dent is the hardest. Goggles must be worn.
+Q: [6] A company wants to know if a new plastic buckle for school bags will last. Describe three tests and what each would show.
++ repeated opening and closing, fatigue :: open|clos|times|cycle
++ tensile pull until failure :: pull|tensile|load
++ drop or impact, also cold :: drop|impact|cold|freez
++ UV or weather :: uv|sun|weather
++ fair test: same samples, several repeats :: same|repeat|several|sample
++ compare with specification or present buckle :: specification|compare|present|standard
+A: First, a machine opens and closes several samples 20 000 times, to find fatigue cracks. Second, a tensile test pulls each buckle until it breaks, and the load is compared with the specification. Third, buckles are cooled in a freezer and dropped, because plastic is more brittle when it is cold. All samples should be the same age and size. Some should also be left under a UV lamp first, since bags are used in the sun.

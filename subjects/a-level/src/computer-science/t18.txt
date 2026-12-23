@@ -32,6 +32,22 @@ Always go on from the node with the lowest **f**. When a shorter way to a node i
 | **Nodes visited** | many | usually fewer, so faster |
 | **Finds the shortest path** | always | yes, if h is never too large |
 | **Finds** | the path to every node | the path to one goal |
+
+## Worked example: A* step by step
+Find the way from S to G. Each node has an estimate h of the distance to G.
+Edges: S–A 2, S–B 4, A–C 5, B–C 1, C–G 3. h: S 7, A 6, B 4, C 3, G 0.
+| Visit | g | h | f = g + h |
+| S | 0 | 7 | 7 |
+| A (from S) | 2 | 6 | **8** |
+| B (from S) | 4 | 4 | **8** |
+| C (from A) | 7 | 3 | 10 |
+| C (from B) | 5 | 3 | **8** (better) |
+| G (from C) | 8 | 0 | **8** |
+Path: **S, B, C, G** with length 8.
+The heuristic must never be **too large**, or A* may miss the shortest path.
+
+## Dijkstra or A*?
+Dijkstra finds the shortest way to **every** node. A* aims at **one** goal, so it usually visits fewer nodes. If every h is 0, A* becomes Dijkstra.
 >>>
 W: Choose the lowest value among all unvisited nodes, not only the neighbours of the last one.
 W: A* is not always right if the heuristic is larger than the true distance.
@@ -41,8 +57,13 @@ M: Why A* is usually faster than Dijkstra :: the heuristic **guides the search t
 M: Weight of an edge :: the **cost, distance or time** between two nodes
 C: Node K has g = 7 and h = 5, node L has g = 3 and h = 10. Which does A* go on from? | *K | L | either | neither | 12 is less than 13.
 C: In the graph above, what is the shortest distance from A to D? | 10 | 9 | *8 | 7 | A, C, B, D: 2 + 1 + 5.
-C: What are the starting values in Dijkstra's algorithm? | all 0 | all infinity | *0 for the start and infinity for the rest | the edge weights | Nothing else has been reached.
+C: What are the starting values in Dijkstra's algorithm? | the straight-line distance for every node | all infinity | *0 for the start and infinity for the rest | the edge weights | Nothing else has been reached.
 C: Which is a sensible heuristic for road distance? | the number of roads | *the straight-line distance | a random number | twice the road distance | It is never more than the true distance.
+C: What is f for a node with g = 6 and h = 4? | 2 | 24 | *10 | 1.5 | f = g + h.
+C: What does A* become if all heuristics are 0? | *Dijkstra's algorithm | a bubble sort | a binary search | a random search | Only the distance so far matters.
+C: Why does A* often visit fewer nodes than Dijkstra? | *the heuristic leads it towards the goal | it ignores distances | it uses no memory | it visits nodes at random | Nodes in the wrong direction have a large f.
+C: Edges: S–A 3, S–B 1, B–A 1, A–G 4. What is the shortest distance from S to G? | 7 | 5 | 9 | *6 | S, B, A, G = 1 + 1 + 4.
+C: What do edges in a weighted graph of cities stand for? | the cities | the traffic lights | *roads with their lengths | the map's colours | The nodes are the cities.
 Q: [5] A graph has edges P–Q 5, P–R 3, R–Q 1, Q–S 4, R–S 7. Use Dijkstra's algorithm to find the shortest path from P to S, showing your working values.
 + from P: Q = 5, R = 3 :: ~r=3|R is 3|~q=5
 + visit R: Q becomes 4 :: ~q=4|~q4|Q is 4|Q becomes 4
@@ -50,6 +71,13 @@ Q: [5] A graph has edges P–Q 5, P–R 3, R–Q 1, Q–S 4, R–S 7. Use Dijkst
 + visit Q: S becomes 8 :: 8
 + path P, R, Q, S :: P, R, Q, S|PRQS|P-R-Q-S|P R Q S
 A: Start: P = 0. From P: Q = 5 and R = 3. R is lowest: Q = 3 + 1, so now Q = 4, and S = 3 + 7 = 10. Q is lowest: S = 4 + 4 = 8. The shortest path is P, R, Q, S with length 8.
+Q: [5] Edges: S–A 1, S–B 5, A–B 2, A–C 7, B–C 3, C–G 2. Estimates to G: S 8, A 6, B 4, C 2, G 0. Use A* to find the path from S to G, giving g and f for each node that you choose.
++ A: g = 1, f = 7 :: f = 7|~f=7
++ B through A: g = 3, f = 7 :: ~g=3
++ C through B: g = 6, f = 8 :: ~g=6
++ G: g = 8 :: ~g=8|length 8|total 8
++ path S, A, B, C, G :: s, a, b, c, g|sabcg|s-a-b-c-g|s–a–b–c–g
+A: From S, A has g = 1 and f = 7, and B has g = 5 and f = 9, so A is chosen. Through A, B has g = 3 and f = 7, and C has g = 8 and f = 10, so B is chosen. Through B, C has g = 6 and f = 8. G then has g = 8 and f = 8. The path is S, A, B, C, G, with length 8.
 
 == 18.1b | Machine learning and neural networks | Learning from examples in place of rules. (Syllabus 18.1, second part)
 S: Machine learning finds patterns in data and improves with experience. Neural networks learn by adjusting weights, and deep learning uses many layers of them.
@@ -83,6 +111,18 @@ Afterwards test it with data it has **not** seen. If it does well only on the tr
 | people choose the features | finds features itself |
 | runs on ordinary computers | needs powerful processors |
 | easier to explain | hard to explain why it decided |
+
+## Worked example: one neurone
+Inputs 0.5 and 1.0, weights 0.8 and −0.2, bias 0.1.
+Sum = 0.5 × 0.8 + 1.0 × (−0.2) + 0.1 = **0.3**. An activation function then turns it into an output, for example 1 if the sum is above 0.
+If the right output was 0, back propagation lowers the weights that pushed it up. Thousands of such small corrections make the network better.
+
+## When training goes wrong
+| Problem | Sign | Cure |
+| too little data | poor on everything | collect more |
+| **overfitting** | 99% on training photos, 60% on new ones | more varied data, stop earlier |
+| **bias** | poor for one group only | data that represents everyone |
+Always keep some data **back** for testing. A student who has seen the answers is not really tested.
 >>>
 W: Supervised does not mean that a person watches. It means that the data has labels.
 W: Deep learning is a kind of machine learning, not something separate.
@@ -94,6 +134,11 @@ C: A shop's system sorts customers into groups that nobody has named. Which lear
 C: A program learns chess by playing against itself and gaining points for wins. Which learning is this? | supervised | unsupervised | *reinforcement | back propagation | It is guided by rewards.
 C: What changes when a neural network is trained? | the number of inputs | *the weights of the connections | the labels | the images | Learning is in the weights.
 C: Which task suits regression? | is this email spam? | *tomorrow's temperature | group these songs | recognise a face | It predicts a continuous value.
+C: Inputs 1 and 2, weights 0.5 and 0.25, bias 0. What is the weighted sum? | 0.75 | 2.25 | 3 | *1 | 0.5 + 0.5.
+C: A network scores 99% on training data and 60% on new data. What is this called? | regression | reinforcement | *overfitting | compression | It has learnt the examples and not the pattern.
+C: Why is some labelled data kept back? | to save disk space | *to test on examples the network has not seen | to use when the first set has been lost | to hide it from users | Otherwise the result looks too good.
+C: Which is an example of supervised learning? | grouping customers with no labels | a robot learning by rewards | *training on photos labelled cat or dog | sorting a list | The right answers are given.
+C: What is a hidden layer? | a secret password | *a layer between input and output | the training data | the last output | Deep learning uses many.
 Q: [6] A company wants a system that recognises diseased leaves in photos. Explain how a neural network could be trained and tested for this.
 + many photos labelled healthy or diseased :: label
 + photo or pixels given to the input layer :: input
@@ -102,3 +147,10 @@ Q: [6] A company wants a system that recognises diseased leaves in photos. Expla
 + repeated many times until the error is small :: repeat|many times|until
 + tested with photos it has not seen :: not seen|new photos|unseen|different photos
 A: The company collects many photos labelled healthy or diseased. The pixels of a photo go to the input layer and pass through the hidden layers. The output is compared with the right label. The error is sent back by back propagation and the weights are adjusted. This is repeated many times until the error is small. The network is then tested with new photos it has not seen.
+Q: [5] An AI that reads chest X-rays works well in the hospital where it was trained, but badly in another. Suggest why and how to improve it.
++ trained on data from one place :: one hospital|same hospital|trained only|only from
++ different machines or patients :: machine|patient
++ overfitting to features of the first :: overfit|learnt|learned
++ collect labelled data from many hospitals :: many hospitals|several hospitals|more hospitals|varied|other hospitals
++ test on unseen data, human checks :: test|unseen|doctor|human
+A: It was trained only on images from one hospital. The second may use a different machine or have patients of other ages, so the network has overfitted to details of the first. It should be trained again with labelled images from many hospitals and then tested on unseen data. A doctor should still check the results.

@@ -23,6 +23,16 @@ S: A pictorial drawing shows three faces at once. Choose the type that suits you
 
 ## Notes
 Write what the drawing cannot show: material, size, fixing, reason. "3 mm ABS ribs **stop the lid flexing**" is worth more than "ribs".
+
+## Worked example: crating a kettle
+!flow Build the form from a box | draw a light box for height, width and depth | find centre lines on each face | sketch an **ellipse** for each circle: it must touch the middle of all four sides | join ellipses with straight sides | add spout and handle from smaller boxes | darken the outline
+**Ellipses:** a circle seen at an angle is an ellipse, never a lemon with points. In isometric, a circle in a 40 mm square touches the square at four **mid-points**.
+
+## Thick and thin lines
+| Line | Where |
+| **thick** | edges where only one surface can be seen (the outline) |
+| **thin** | edges where two surfaces meet |
+This simple rule makes a flat sketch look solid in ten seconds.
 >>>
 W: Isometric drawings have no vanishing points. Do not mix them with perspective.
 W: Vanishing points that are close together make a product look distorted.
@@ -34,6 +44,11 @@ C: Which drawing would explain how a plug is assembled? | planometric | *explode
 C: How many vanishing points does an isometric drawing have? | one | two | *none | three | Edges stay parallel.
 C: What shows wall thickness best? | a rendered view | *a sectional view | a logo | a plan of the room | Cut it open.
 C: Which is best for a kitchen layout seen from above? | exploded | *planometric | one side view | net | The true plan is kept.
+C: Where does an ellipse touch its crate? | at the corners | nowhere | *at the mid-point of each side | at the centre | Four points.
+C: Which edges get a thick line? | *the outer edges of the form | all edges | hidden edges | centre lines | Thick and thin technique.
+C: What is "crating"? | *building a shape inside light boxes | packing for transport | drawing a wooden box only | tracing a photograph | It keeps proportion.
+C: At what angle are the receding lines of an isometric drawing? | 45° | 60° | *30° | 90° | To the horizontal, both sides.
+C: What does rendering with a hatching of dots suggest? | *a rough or soft texture | polished chrome | clear glass | a sharp edge | Match the mark to the material.
 Q: [4] Give two advantages of a two-point perspective drawing over an isometric one, and one disadvantage.
 + looks realistic, like the eye sees :: realis|eye|natural
 + good for clients or presentation :: client|present|customer|market
@@ -41,6 +56,13 @@ Q: [4] Give two advantages of a two-point perspective drawing over an isometric 
 + disadvantage: not to scale, cannot be measured :: measure|scale|true length
 + disadvantage: slower or harder :: slow|time|difficult|skill
 A: Two-point perspective looks more realistic, because lines meet in the distance as the eye sees them. This makes it good for showing an idea to a client. It can also show the form from the angle that is most helpful. A disadvantage is that you cannot measure true lengths from it.
+E: [12] Discuss the value of hand sketching to a designer now that 3D CAD is available to almost everyone.
++ Speed and freedom at the start
++ Thinking and conversation with clients
++ CAD: accuracy, testing, making
++ Skill needed and danger of early CAD
++ When each is used, judgement
+A: A sketch takes ten seconds and promises nothing. This is its strength. At the start of a project a designer needs to be wrong quickly, and a wobbly line invites others to change it. A CAD model of the same idea, with shadows and a perfect radius, looks finished, and people stop arguing with it too soon. The program also asks for a size before the designer knows one. Later the balance changes. A line drawn by hand cannot be sent to a milling machine, checked for a clash with a circuit board or loaded with a virtual weight. Then the model is not a picture but the product's first body. I have found that the best work moves back and forth: a print of the CAD view with pencil on top of it. So sketching has not been replaced. It has been freed from the job of being accurate, and can do what it always did best, which is to let a designer think in front of other people.
 
 == 2.2 | Working drawings and nets | Drawings that a stranger can build from. (Topic 3)
 S: An orthographic drawing gives exact shape and size. If you were not there, a workshop in another country should still make the right part.
@@ -67,6 +89,22 @@ In **millimetres**, without writing "mm" on every number. Place numbers above th
 
 ## Nets (developments)
 A net is the flat shape of a package. Show **cut lines** as continuous, **fold lines** as dashed, and **glue tabs**. Add the thickness of card for boxes that slide inside each other. Nets should **tessellate** on the sheet, so that less is wasted.
+
+## Worked example: is the part acceptable?
+A shaft is dimensioned **ø20 +0 / −0.05**. The hole it runs in is **ø20 +0.05 / −0**.
+| | Smallest | Largest |
+| shaft | 19.95 | 20.00 |
+| hole | 20.00 | 20.05 |
+| **clearance** | 20.00 − 20.00 = **0** | 20.05 − 19.95 = **0.10 mm** |
+So every shaft fits every hole: a **clearance fit**. If the shaft were ø20.05 to 20.10, it would have to be pressed in: an **interference fit**.
+
+## Worked example: a net
+A box 60 × 40 × 100 mm (width, depth, height) with a 15 mm glue flap.
+**Width of the net:** 60 + 40 + 60 + 40 + 15 = **215 mm**. **Height of the sides:** 100, plus top and bottom flaps of 40 each = **180 mm**. It fits on A4 (297 × 210) only if turned, because 215 is more than 210.
+
+## Read a drawing before you cut
+!flow Five checks | scale and units | which view is which? | is any size missing? | which sizes have a tolerance? | what do the hidden lines tell you about the inside?
+!exam Give each size **once**, outside the view, with the number readable from the bottom or from the right.
 >>>
 W: Do not mix first and third angle. Check the position of the plan.
 W: 1:5 makes the drawing smaller, and 5:1 makes it larger.
@@ -78,6 +116,11 @@ C: What does a chain line show? | a hidden edge | *a centre line or axis | a fol
 C: A part is 40 mm long. How long is it on a 1:2 drawing? | 80 mm | *20 mm | 40 mm | 2 mm | Half size.
 C: A hole is ø8 ±0.1. Which is rejected? | 7.95 | 8.0 | 8.1 | *8.2 | Outside the limit.
 C: Which line shows a fold on a net? | thick continuous | *dashed | zigzag | dotted circle | Cut is continuous.
+C: A shaft may be 19.95 to 20.00 mm and a hole 20.00 to 20.05 mm. What is the greatest clearance? | 0.05 mm | 0 mm | *0.10 mm | 0.20 mm | Largest hole, smallest shaft.
+C: A net has four sides of 50, 30, 50 and 30 mm and a 10 mm flap. How wide is it? | 160 mm | 90 mm | 240 mm | *170 mm | Add them all.
+C: A drawing 90 mm long is at a scale of 1:5. How long is the object? | 18 mm | *450 mm | 95 mm | 900 mm | 90 × 5.
+C: What kind of fit must be pressed together? | clearance | sliding | loose | *interference | The shaft is larger than the hole.
+C: Why is a sectional view used? | to show how the product looks in use | *to show inside shapes that would be hidden | to show colour | to show the user | Cut surfaces are hatched.
 Q: [4] Explain why an orthographic drawing is used when a part is made by an outside company.
 + exact dimensions and tolerances :: dimension|size|toleranc|accura
 + standard symbols, understood everywhere :: standard|convention|language|symbol
@@ -85,6 +128,15 @@ Q: [4] Explain why an orthographic drawing is used when a part is made by an out
 + avoids mistakes, waste or questions :: mistake|error|waste|misunder
 + can be checked for quality :: check|quality|inspect
 A: An orthographic drawing gives exact dimensions and tolerances in several views, so nothing has to be guessed. It uses standard symbols and lines which are understood in any country. This reduces mistakes and waste, and the finished part can be checked against the drawing.
+Q: [6] A company makes a plug that fits a socket. Explain why tolerances are needed and what would happen if they were too large or too small.
++ no process makes exact sizes :: exact|perfect|vary|variation
++ tolerance gives limits, upper and lower :: limit|upper|lower|allowed|maximum
++ parts from different factories fit, interchangeable :: interchang|different factor|any plug|every plug
++ too large: loose, falls out, poor contact :: loose|falls out|poor contact|wobble
++ too small: high cost, many rejects :: cost|reject|slow|scrap
++ balance, function decides :: balance|function|only as|important
+A: No process makes every part exactly the same, so the drawing gives an upper and a lower limit. Then any plug fits any socket, even if they come from different factories. If the tolerance is too large, some plugs will be loose and make poor contact, which is dangerous. If it is too small, slower machines and more inspection are needed, so the cost rises and many good parts are rejected. The designer chooses a tolerance only as tight as the function needs.
+
 
 == 2.3 | Planning and digital communication | Lists, charts and screens. (Topic 3)
 S: A design is not complete until others know what to cut, in which order and by when.
@@ -113,6 +165,30 @@ Tasks run down the side and weeks along the top. A bar shows start, length and f
 
 ## Choosing for the audience
 Investor: rendered image and model. Machinist: working drawing. User: exploded picture without words.
+
+## Worked example: the critical path
+A stool project.
+| Task | Days | Must follow |
+| A cut legs | 1 | – |
+| B cut seat | 1 | – |
+| C joint legs and rails | 3 | A |
+| D shape seat | 1 | B |
+| E assemble and glue | 1 | C, D |
+| F finish | 2 | E |
+**Path A–C–E–F:** 1 + 3 + 1 + 2 = **7 days**. **Path B–D–E–F:** 1 + 1 + 1 + 2 = **5 days**. The project takes **7 days**. The seat may be **2 days late** without harm: this is its **float**. A delay in C delays everything. Spend your attention there.
+
+## Presenting to different people
+| Audience | Bring |
+| client | rendering, model, price |
+| workshop | working drawing, cutting list |
+| user | something to hold |
+
+## What belongs on a cutting list
+| Part | Number | Material | L × W × T, mm |
+| leg | 4 | beech | 420 × 40 × 40 |
+| rail | 4 | beech | 260 × 60 × 20 |
+| seat | 1 | birch plywood | 320 × 320 × 18 |
+Give **finished** sizes and say how much to add for waste. With 10 mm extra on each leg, the four need 4 × 430 = **1720 mm** of timber, plus three saw cuts.
 >>>
 W: A Gantt chart is not a list of dates. It must show how tasks overlap.
 W: A decision diamond needs two exits.
@@ -124,6 +200,11 @@ C: Which document shows that varnishing must wait for sanding and takes two days
 C: What should happen after "no" at a quality check? | stop for ever | *go back to correct, or reject | continue | change the brief | Feedback loop.
 C: Which would best help an investor imagine a product? | cutting list | *a photorealistic rendering | a flowchart | a tolerance table | It looks real.
 C: What is the advantage of shared cloud files? | no power needed | *everyone works on the latest version | they are always secret | they are three-dimensional | One version.
+C: The longest path through a project is 7 days and another is 5. How long does the project take? | 5 days | 12 days | 6 days | *7 days | The longest path decides.
+C: What is float? | the first task | the time between the first task and the last one | the cost of delay | *time a task can slip without delaying the end | Here the seat has two days.
+C: What does a cutting list contain? | the order of tasks | *each part's material, size and number | user opinions | the order in which parts are joined | For the workshop.
+C: Which shape is a decision in a flowchart? | a rectangle | *a diamond | a circle | an arrow | Two ways out: yes and no.
+C: What should be brought to a user test? | a Gantt chart | a tolerance table | an invoice | *a model that can be handled | People respond to things.
 Q: [5] Describe how a Gantt chart helps a student to manage a design project.
 + lists tasks with start and finish :: start|finish|tasks
 + shows overlap, tasks at the same time :: overlap|same time|parallel
@@ -132,3 +213,11 @@ Q: [5] Describe how a Gantt chart helps a student to manage a design project.
 + plan ordering materials or booking machines :: material|machine|order
 + can be changed, compare planned and actual :: actual|adjust|compare|update
 A: A Gantt chart lists each task with its start and finish. The student can see which tasks overlap, such as writing the evaluation plan while glue dries, and which must wait. Materials can be ordered in time. During the project, the student compares progress with the plan and adjusts it if work falls behind the deadline.
+Q: [6] Explain how a designer should change the way of presenting an idea for a client, a manufacturer and a user.
++ client: rendering, appearance, price :: render|price|cost|appearance
++ client: benefits, market :: market|benefit|brand|profit
++ manufacturer: working drawing, dimensions, tolerances :: working drawing|dimension|toleranc|cad file
++ manufacturer: materials, processes, quantity :: material|process|quantity
++ user: model or prototype to try :: try|hold|prototype
++ user: simple words, asks for opinions :: simple|opinion|feedback|question
+A: A client needs a clear rendering of the appearance, the expected price and how the product will succeed in the market. A manufacturer needs working drawings with dimensions and tolerances, and a list of materials and processes. A user needs simple words and a prototype to hold. The designer should ask the user questions and record the feedback, not try to sell.
