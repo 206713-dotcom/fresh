@@ -156,6 +156,7 @@
   .pt-wide .pt-card { grid-template-columns: 104px 230px minmax(0, 1fr); gap: 20px; padding: 16px 20px; } .pt-wide .pt-big { width: 104px; height: 104px; } .pt-wide .pt-card h3 { font-size: 27px; } .pt-wide .pt-tip, .pt-wide .pt-read, .pt-wide .pt-card dl div { font-size: 14.5px; }
   .sheet { padding-left: 56px; padding-right: 56px; }
   .n-body:has(> :nth-child(2)) { display: block; columns: 2; column-gap: 48px; } .n-body:has(> :nth-child(2)) > * { break-inside: avoid; margin-bottom: 16px; }
+  .n-body:has(> :nth-child(2)) > :is(h3, h4, h5) { break-after: avoid; } .n-body > :is(.table-wrap, .tw, .tbl, table, div):has(tr > :nth-child(4)) { column-span: all; margin-top: 16px; } /* a table of four or more columns takes the full width */
   .n-body > p:only-child { max-width: 46em; }
   .lecture .quiz, .watch, .lecture .formulas { grid-template-columns: repeat(2, minmax(0, 1fr)); display: grid; gap: 16px; }
   .first-look { font-size: 20px; }
