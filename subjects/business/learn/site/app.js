@@ -197,7 +197,7 @@
     const strap = (D.sheets.find(s => s.code === T.n) || {}).strap;
     view.innerHTML = `<div class="page" style="${hue(T)}">${crumbs([['#business', 'Business'], ['', 'Section ' + T.n]])}
       ${head('s' + T.n, 'Section ' + T.n, esc(T.title), esc(strap || T.desc))}
-      <div class="cards">${T.lessons.map(L => `<a class="lcard panel" href="#${L.id}"><div class="lcard-top"><b>${L.num}</b>${done.has(L.id) ? tickOf(L) : ''}</div><h3>${esc(L.title)}</h3><p>${esc(L.blurb)}</p><ul>${L.raw.concepts.slice(0, 4).map(c => `<li>${esc(c.lead)}</li>`).join('')}</ul></a>`).join('')}</div>
+      <div class="cards sec-lessons">${T.lessons.map(L => `<a class="lcard panel" href="#${L.id}"><div class="lcard-top"><b>${L.num}</b>${done.has(L.id) ? tickOf(L) : ''}</div><h3>${esc(L.title)}</h3><p>${esc(L.blurb)}</p><ul>${L.raw.concepts.slice(0, 4).map(c => `<li>${esc(c.lead)}</li>`).join('')}</ul></a>`).join('')}</div>
       <div class="ps-cta sec-cta">${`<a class="ps-cta-card panel" href="#practice" data-prunit="${T.n}">${Art.pic('practice')}<b>Exam practice</b><span>Paper 1 cases on Section ${T.n}</span></a>`}${cta('#tool/checklist/' + T.n, 'checklist', 'Checklist', 'Every syllabus point in this section')}${cta('#tool/compare/' + T.n, 'compare', 'For and against', 'Advantages and disadvantages side by side')}${cta('#tool/sheets/' + T.n, 'sheets', 'One-page sheets', 'To read, print or save')}</div>
       ${doc ? `<p class="board-more"><a href="https://docs.google.com/document/d/${doc}/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Section ${T.n} consolidation notes (Google Docs) ${ARROW}</a></p>` : ''}
       <nav class="lect-nav" aria-label="Sections">${prev ? `<a href="#${prev.hash}"><small>Previous section</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next section</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></div>`;
@@ -308,20 +308,14 @@
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Exam practice']])}${head('practice', 'Cambridge IGCSE 0264', 'Exam practice', 'Read the case, write your answers, then have them marked here with the Cambridge rules and see how to reach full marks.')}
       <div id="prBank">
       <div id="prAi"></div>
-      <div class="quiz-top pr-top"><span class="seg" id="prPaper"><a class="${paper === 1 ? 'is-on' : ''}" href="#practice">Paper 1 · <span id="prN1">cases</span></a><a class="${paper === 2 ? 'is-on' : ''}" href="#practice/p2">Paper 2 · <span id="prN2">case studies</span></a></span><span class="quiz-score" id="prCount"></span></div>
+      <div class="quiz-top pr-top"><span class="seg" id="prPaper"><a class="${paper === 1 ? 'is-on' : ''}" href="#practice">Paper 1</a><a class="${paper === 2 ? 'is-on' : ''}" href="#practice/p2">Paper 2</a></span><span class="quiz-score" id="prCount"></span></div>
       ${paper === 1 ? `<div class="quiz-top"><span class="seg" id="prUnit"><button type="button" data-v="best" class="pr-best${P.unit === 'best' ? ' is-on' : ''}">Hand-picked and new</button>${SECS.map(T => `<button type="button" data-v="${T.n}" class="${T.n === P.unit ? 'is-on' : ''}">Section ${T.n}</button>`).join('')}</span></div>` : `<div class="quiz-top"><span class="seg" id="prSet"><button type="button" data-v="best" class="pr-best${P.p2set !== 'all' ? ' is-on' : ''}">Hand-picked</button><button type="button" data-v="all" class="${P.p2set === 'all' ? 'is-on' : ''}">All case studies</button></span></div>`}
-      <p class="pr-note" id="prNote"></p>
       <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous</button><button type="button" class="chip" data-nav="1">Next →</button><button type="button" class="chip" data-nav="r">Random case</button><span class="grow"></span><input type="search" id="prFind" placeholder="Find a case: a word or topic" aria-label="Find a case" value="${esc(P.q || '')}"><label class="pr-jump"><span>Case</span><input type="number" id="prJump" min="1" inputmode="numeric" placeholder="#" aria-label="Jump to case number"><button type="button" class="chip" data-jump-go>Go</button></label></div>
       <div id="prCase"><p class="def-wait">Loading ${paper === 1 ? 'the Paper 1 cases' : 'the Paper 2 case studies'}… The first time takes a few seconds.</p></div>
       <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous case</button><button type="button" class="chip" data-nav="1">Next case →</button><span class="grow"></span><a class="chip" href="#tool/mocks">Timed mock exams ${ARROW}</a></div>
+      <p class="pr-note" id="prNote"></p>
       </div></div>`;
     $('#prAi').innerHTML = BizPractice.panelHtml(); cleanups.push(BizPractice.mountPanel($('#prAi')));
-    /* Headline counts come from the data files, never from a hard-coded claim. */
-    Promise.all([getJSON('paper1-index.json').catch(() => null), getJSON('paper2-index.json').catch(() => null)]).then(([i1, i2]) => {
-      const n1 = i1 && offered1(i1), n2 = i2 && Number(i2.total);
-      if (n1 && $('#prN1')) $('#prN1').textContent = n1.toLocaleString('en-GB') + ' cases';
-      if (n2 && $('#prN2')) $('#prN2').textContent = n2.toLocaleString('en-GB') + ' case studies';
-    });
     if (paper === 1 && window.BizPastPapersMode) {
       cleanups.push(window.BizPastPapersMode.mount($('#prBank'), {
         mode: 'practice',

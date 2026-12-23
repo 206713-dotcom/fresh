@@ -233,7 +233,7 @@
       '.bfb-dialog .panel{width:min(100%,30rem);max-height:90vh;overflow:auto;border-radius:16px 16px 0 0;padding:18px}',
       '@media(min-width:640px){.bfb-dialog .panel{border-radius:16px;margin:16px}}',
       '.bfb-dialog fieldset{border:0;padding:0;margin:12px 0 0}',
-      '.bfb-dialog legend{font:500 12px/1.3 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3,#587);padding:0 0 6px}',
+      '.bfb-dialog legend{font:500 12px/1.3 var(--mono,monospace);color:var(--ink-3,#587);padding:0 0 6px}',
       '.bfb-dialog .bfb-opts{display:flex;flex-wrap:wrap;gap:8px}',
       '.bfb-dialog textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:64px;padding:8px 10px;border-radius:10px;border:1px solid var(--line,#ccd);background:#fff;color:var(--ink,#132c27);font:400 14px/1.4 var(--body,inherit)}',
       '.bfb-dialog .bfb-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:14px}',
@@ -358,7 +358,7 @@
         ? '<span class="chip is-on" role="status" data-bfb-flag-status>⚑ Flagged locally</span>'
         : '<button type="button" class="chip bfb-btn" data-bfb-flag="' + esc(id) + '" aria-haspopup="dialog">⚑ Flag issue</button>');
     const top = el.querySelector('.wq-top');
-    if (top && top.parentNode === el) top.parentNode.insertBefore(bar, top.nextSibling);
+    if (top && top.parentNode === el) { const clock = top.querySelector('.wq-timer'); if (clock) top.insertBefore(bar, clock); else top.appendChild(bar); }
     else el.insertBefore(bar, el.firstChild);
     return true;
   }
@@ -386,7 +386,7 @@
     const only = !!(btn && btn.getAttribute('aria-pressed') === 'true');
     if (filterState) filterState.set(root, only);
     const count = root.querySelector('[data-bfb-count]');
-    if (count) { const n = bookmarks().length; count.textContent = n + ' saved'; count.classList.toggle('is-on', n > 0); }
+    if (count) { const n = bookmarks().length; count.textContent = n + ' saved'; count.classList.toggle('is-on', n > 0); const bar = root.querySelector('[data-bfb-filter]'); if (bar) bar.hidden = !n && !only; }
     Array.prototype.forEach.call(root.querySelectorAll('[data-bfb-id]'), el => {
       el.hidden = only && !isBookmarked(el.getAttribute('data-bfb-id'));
     });

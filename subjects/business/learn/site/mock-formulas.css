@@ -29,7 +29,7 @@
 
 /* ---------- the worked example under a formula ---------- */
 .mf-example { margin: 0; font: 400 13px/1.5 var(--body); color: var(--ink-2); }
-.mf-example b { display: block; margin-bottom: 1px; font: 600 11px var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.mf-example b { display: block; margin-bottom: 1px; font: 600 11px var(--display);  color: var(--ink-3); }
 
 /* ---------- the line under the list ---------- */
 .mf-note { margin: 0; font: 400 12.5px/1.55 var(--body); color: var(--ink-3); }
