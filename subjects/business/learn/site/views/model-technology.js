@@ -30,10 +30,10 @@
   }
   const slider = (label, min, max, step, val, key) => { const i = id(key); return `<label for="${i}"><span>${label} <b data-out="${key}"></b></span><input id="${i}" data-k="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${val}"></label>`; };
   const out = (body, k, v) => { const o = body.querySelector(`[data-out="${k}"]`); if (o) o.textContent = v; };
-  function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
-  function tw(g, s, px, wt = 600) { g.save(); g.font = `${wt} ${px}px Jost, system-ui, sans-serif`; const m = g.measureText(s).width; g.restore(); return m; }
+  function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+  function tw(g, s, px, wt = 600) { g.save(); g.font = `${wt} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; const m = g.measureText(s).width; g.restore(); return m; }
   /* A value label that may sit over a line: the canvas colour behind the glyphs keeps it readable. */
-  function txtOn(g, s, x, y, col, px, al = 'center', w = 700) { g.save(); g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.lineWidth = 3.4; g.lineJoin = 'round'; g.strokeStyle = C.surface; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore(); }
+  function txtOn(g, s, x, y, col, px, al = 'center', w = 700) { g.save(); g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.lineWidth = 3.4; g.lineJoin = 'round'; g.strokeStyle = C.surface; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore(); }
   function dot(g, x, y, col, r = 4.5) { g.save(); g.globalAlpha = 0.16; g.fillStyle = col; g.beginPath(); g.arc(x, y, r * 2.3, 0, Math.PI * 2); g.fill(); g.restore(); g.fillStyle = C.surface; g.beginPath(); g.arc(x, y, r + 2, 0, Math.PI * 2); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
   function bar(g, x, y0, y1, w, col, a = 1, r = 6) { const top = Math.min(y0, y1), hh = Math.abs(y1 - y0); g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, top, w, Math.max(1, hh), r) : g.rect(x - w / 2, top, w, hh); g.fill(); g.restore(); }
 
@@ -135,7 +135,7 @@
       g.clearRect(0, 0, w, h);
 
       /* ---- effects of automation: output per worker and unit cost lines ---- */
-      const P = { l: small ? 34 : 42, r: 14, t: 46, b: 226 };
+      const P = { l: small ? 34 : 42, r: 20, t: 46, b: 226 };
       const X = a => P.l + a * (w - P.l - P.r);
       const Y = v => P.b - cl(v, 0, 100) * (P.b - P.t) / 100;
       txt(g, 'Effects of automation', 14, 15, C.ink, small ? 12.5 : 13.5, 'left', 700);
@@ -166,8 +166,8 @@
       dot(g, xo, yo, C.g); dot(g, xo, yc, C.p);
       const al = u < 0.14 ? 'left' : u > 0.86 ? 'right' : 'center';
       const lx2 = u < 0.14 ? xo + 8 : u > 0.86 ? xo - 8 : xo;
-      txtOn(g, 'Output ' + f0(outV(u)), lx2, cl(yo - 12, P.t + 8, P.b - 8), C.g, small ? 10 : 11, al);
-      txtOn(g, 'Cost ' + f0(costV(u)), lx2, cl(yc + 12, P.t + 8, P.b - 8), C.p, small ? 10 : 11, al);
+      txtOn(g, 'Output ' + f0(outV(u)), lx2, cl(yo + (yo <= yc ? -13 : 13), P.t + 8, P.b - 8), C.g, small ? 10 : 11, al);
+      txtOn(g, 'Cost ' + f0(costV(u)), lx2, cl(yc + (yo <= yc ? 13 : -13), P.t + 8, P.b - 8), C.p, small ? 10 : 11, al);
 
       /* ---- training need and downtime risk rise with automation ---- */
       txt(g, small ? 'At this level' : 'At this automation level', 14, 276, C.ink, small ? 12.5 : 13.5, 'left', 700);

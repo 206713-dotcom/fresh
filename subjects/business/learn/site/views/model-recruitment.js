@@ -31,7 +31,7 @@
     return { g, w, h };
   }
   function txt(g, s, x, y, col, px, al, w) {
-    g.fillStyle = col; g.font = `${w || 500} ${px}px Jost, system-ui, sans-serif`;
+    g.fillStyle = col; g.font = `${w || 500} ${Math.max(12, px)}px Jost, system-ui, sans-serif`;
     g.textAlign = al || 'left'; g.textBaseline = 'middle'; g.fillText(s, x, y);
   }
   function wrap(g, text, maxW, font) {
@@ -133,7 +133,7 @@
     /* ---------- canvas: pipeline on top, four illustrative bars below ---------- */
     function draw() {
       const C = dark() ? C_NIGHT : C_DAY;
-      const { g, w, h } = cv(canvas, 400);
+      const narrow = (canvas.clientWidth || 600) < 500, { g, w, h } = cv(canvas, narrow ? 450 : 400);
       g.clearRect(0, 0, w, h);
       const small = w < 500;
       const edge = small ? 16 : 24;
@@ -152,7 +152,7 @@
       }
       g.restore();
 
-      const fs = small ? Math.max(8, Math.min(11.5, (step - 4) / 7)) : 12.5;
+      const fs = small ? 12 : 12.5, drop = small ? 2 * (fs + 2) + 2 : 0;   // on a phone the names of stages 2 and 4 hang one row lower, so all five can be read
       STAGES.forEach((lines, i) => {
         const soft = i === 3 && R === 'internal';       /* internal advert instead of open advertising */
         const active = !soft, isKey = V.key.indexOf(i) >= 0, x = cx(i);
@@ -166,13 +166,13 @@
         g.restore();
         txt(g, String(i + 1), x, nodeY + 0.5, active ? C.on : C.gold, small ? 11 : 13, 'center', 700);
         const ly = nodeY + r + (small ? 12 : 14), lh = fs + 2;
-        lines.forEach((ln, j) => txt(g, ln, x, ly + j * lh, active ? C.ink : C.gold, fs, 'center', isKey ? 700 : 500));
+        lines.forEach((ln, j) => txt(g, ln, x, ly + (i % 2) * drop + j * lh, active ? C.ink : C.gold, fs, 'center', isKey ? 700 : 500));
       });
 
       /* what the chosen vacancy and route change about the stages */
-      const capFs = small ? 10.5 : 12, capFont = `500 ${capFs}px Jost, system-ui, sans-serif`;
-      const capLines = wrap(g, V.cap[R], w - 2 * edge, capFont).slice(0, small ? 3 : 2);
-      let cy = nodeY + r + (small ? 12 : 14) + 2 * (fs + 2) + (small ? 8 : 12);
+      const capFs = 12, capFont = `500 ${capFs}px Jost, system-ui, sans-serif`;
+      const capLines = wrap(g, V.cap[R], w - 2 * edge, capFont);
+      let cy = nodeY + r + (small ? 12 : 14) + 2 * (fs + 2) + drop + (small ? 8 : 12);
       capLines.forEach(ln => { txt(g, ln, edge, cy, C.ink2, capFs, 'left', 500); cy += capFs + 4; });
       const divY = cy + 2;
       g.save(); g.strokeStyle = C.line; g.lineWidth = 1; g.beginPath(); g.moveTo(edge, divY); g.lineTo(w - edge, divY); g.stroke(); g.restore();
@@ -191,7 +191,7 @@
         { lab: ['New ideas'], v: V.ideas[R], max: 100, col: C.g, s: V.ideas[R] + ' / 100' },
         { lab: small ? ['Time to be', 'productive'] : ['Time to become', 'productive'], v: T.prod, max: 5, col: C.lav, s: T.prod + (T.prod === 1 ? ' week' : ' weeks') }
       ];
-      const lfs = small ? 10.5 : 12.5, lh = lfs + 1.5;
+      const lfs = small ? 12 : 12.5, lh = lfs + 1.5;
       rows.forEach((row, i) => {
         const mid = rowsTop + i * rowH + rowH / 2;
         row.lab.forEach((ln, j) => txt(g, ln, edge, row.lab.length === 1 ? mid : mid + (j - 0.5) * lh, C.ink, lfs, 'left', 600));

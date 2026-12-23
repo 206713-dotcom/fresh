@@ -14,7 +14,7 @@
   let C = dark() ? C_NIGHT : C_DAY;
 
   function cv(canvas, h) { const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.max(280, canvas.clientWidth || canvas.parentElement.clientWidth || 600); canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
-  function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+  function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
   function hbar(g, x0, x1, y, th, col) { const l = Math.min(x0, x1), len = Math.abs(x1 - x0); if (len < 0.6) return; g.save(); g.fillStyle = col; g.beginPath(); if (g.roundRect) g.roundRect(l, y - th / 2, len, th, Math.min(4.5, len / 2)); else g.rect(l, y - th / 2, len, th); g.fill(); g.restore(); }
   const out = (body, k, v) => { const o = body.querySelector(`[data-out="${k}"]`); if (o) o.textContent = v; };
 
@@ -126,7 +126,7 @@
         if (si) y += gap;
         const hy = y + 8, label = title.toUpperCase();
         txt(g, label, 2, hy, C.ink3, small ? 10 : 10.5, 'left', 700);
-        g.save(); g.font = `700 ${small ? 10 : 10.5}px Jost, system-ui, sans-serif`;
+        g.save(); g.font = `700 12px Jost, system-ui, sans-serif`;
         const tw = g.measureText(label).width;
         g.strokeStyle = C.line; g.lineWidth = 1; g.beginPath(); g.moveTo(2 + tw + 8, hy); g.lineTo(plotR, hy); g.stroke(); g.restore();
         y += hdrH;

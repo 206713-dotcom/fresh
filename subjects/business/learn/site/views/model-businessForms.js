@@ -159,14 +159,14 @@ html.dark .bm-cmp .n { color: var(--ink-3, var(--ink-2)); }
     g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = '700 13px Jost, system-ui, sans-serif';
     const tl = wrap(g, title, w - 12);
-    g.font = '500 10.5px Jost, system-ui, sans-serif';
+    g.font = '500 12px Jost, system-ui, sans-serif';
     const sl = sub ? wrap(g, sub, w - 14) : [];
     const lh1 = 15, lh2 = 13, tot = tl.length * lh1 + (sl.length ? 3 + sl.length * lh2 : 0);
     let cy = y + h / 2 - tot / 2;
     g.font = '700 13px Jost, system-ui, sans-serif'; g.fillStyle = col;
     tl.forEach(l => { g.fillText(l, x + w / 2, cy + lh1 / 2); cy += lh1; });
     if (sl.length) {
-      cy += 3; g.font = '500 10.5px Jost, system-ui, sans-serif'; g.fillStyle = C.ink2;
+      cy += 3; g.font = '500 12px Jost, system-ui, sans-serif'; g.fillStyle = C.ink2;
       sl.forEach(l => { g.fillText(l, x + w / 2, cy + lh2 / 2); cy += lh2; });
     }
     g.restore();
@@ -181,7 +181,7 @@ html.dark .bm-cmp .n { color: var(--ink-3, var(--ink-2)); }
     g.closePath(); g.fill(); g.restore();
   }
   function alabel(g, s, x, y, maxW, col) {
-    g.save(); g.font = '600 10.5px Jost, system-ui, sans-serif';
+    g.save(); g.font = '600 12px Jost, system-ui, sans-serif';
     const ls = wrap(g, s, Math.max(40, maxW));
     g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle';
     ls.forEach((l, i) => g.fillText(l, x, y - (ls.length - 1 - i) * 12));
@@ -192,7 +192,7 @@ html.dark .bm-cmp .n { color: var(--ink-3, var(--ink-2)); }
     const col = kind === 'unlimited' ? C.red : kind === 'limited' ? C.g : C.ink3;
     g.save(); rr(g, x, y, ww, hh, 10); g.fillStyle = col; g.globalAlpha = 0.12; g.fill(); g.globalAlpha = 1; g.strokeStyle = col; g.lineWidth = 1.4; g.stroke(); g.restore();
     g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '700 9.5px Jost, system-ui, sans-serif'; g.fillStyle = col; g.fillText('LIABILITY', x + ww / 2, y + 13);
+    g.font = '700 12px Jost, system-ui, sans-serif'; g.fillStyle = col; g.fillText('LIABILITY', x + ww / 2, y + 13);
     g.font = '600 12px Jost, system-ui, sans-serif';
     const ls = wrap(g, text, ww - 20);
     g.fillStyle = kind === 'none' ? C.ink2 : col;
@@ -200,7 +200,7 @@ html.dark .bm-cmp .n { color: var(--ink-3, var(--ink-2)); }
     g.restore();
   }
   function footer(g, w, top, text) {
-    g.save(); g.font = '500 11.5px Jost, system-ui, sans-serif';
+    g.save(); g.font = '500 12px Jost, system-ui, sans-serif';
     const ls = wrap(g, text, w - 36);
     g.fillStyle = C.ink2; g.textAlign = 'center'; g.textBaseline = 'middle';
     ls.slice(0, 3).forEach((l, i) => g.fillText(l, w / 2, top + 7 + i * 14.5));

@@ -13,6 +13,7 @@
   const dark = () => { try { return document.documentElement.classList.contains('dark'); } catch (e) { return false; } };
   let C = dark() ? C_NIGHT : C_DAY;
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), f0 = x => Math.round(x).toLocaleString('en-GB'), f1 = x => (Math.round(x * 10) / 10).toFixed(1), f2 = x => (Math.round(x * 100) / 100).toFixed(2);
+  const moneyK = x => (x < 0 ? '−£' : '£') + (Math.abs(x) >= 1000 ? +(Math.abs(x) / 1000).toFixed(1) + 'k' : f0(Math.abs(x)));   // for narrow charts
   const money = x => (x < 0 ? '−£' : '£') + f0(Math.abs(x));
   function cv(canvas, h) { const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.max(280, canvas.clientWidth || canvas.parentElement.clientWidth || 600); canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
   function loop(canvas, step) {
@@ -52,9 +53,25 @@
     txt(g, yl, X(0) + 10, Y(1.04), C.ink2, 12, 'left', 600); txt(g, xl, X(1.03), Y(0) + 22, C.ink2, 12, 'right', 600);
     return { X, Y };
   }
-  function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+  /* Never under 12 px, and never cut off: a label that would cross the edge of the canvas is moved in. */
+  function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, inside(g, s, x, al), y); }
+  function inside(g, s, x, al) { const m = g.getTransform(), n = g.measureText(s).width, l = al === 'center' ? x - n / 2 : al === 'right' ? x - n : x; return x + cl(l, 3, Math.max(3, g.canvas.width / m.a - 3 - n)) - l; }
+  /* Labels that move with the sliders: each takes the first of its places ([x, y, alignment], …) that is clear of the lines and of the labels already put down. */
+  function placer(g, h) {
+    const segs = [], boxes = [], hit = (b, [x1, y1, x2, y2]) => { const n = Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 3) || 1; for (let i = 0; i <= n; i++) { const x = x1 + (x2 - x1) * i / n, y = y1 + (y2 - y1) * i / n; if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) return true; } return false; };
+    return {
+      line(P, x1, y1, x2, y2) { segs.push([P.X(x1), P.Y(y1), P.X(x2), P.Y(y2)]); },
+      put(s, places, col, px = 12, w = 700) {
+        g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; const n = g.measureText(s).width, r = Math.max(12, px) * .6;
+        const box = ([x, y, al]) => { const X = inside(g, s, x, al), l = al === 'center' ? X - n / 2 : al === 'right' ? X - n : X; return [l - 1, y - r, l + n + 1, y + r]; };
+        const clash = b => segs.filter(q => hit(b, q)).length + 3 * boxes.filter(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]).length + (b[1] < 2 || b[3] > h - 2 ? 5 : 0);
+        const best = places.map(p => [clash(box(p)), p]).reduce((a, b) => b[0] < a[0] ? b : a);
+        boxes.push(box(best[1])); txtOn(g, s, best[1][0], best[1][1], col, px, best[1][2], w);
+      }
+    };
+  }
   /* A value label that may sit over a line: the canvas colour behind the glyphs keeps it readable. */
-  function txtOn(g, s, x, y, col, px, al = 'center', w = 700) { g.save(); g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.lineWidth = 3.4; g.lineJoin = 'round'; g.strokeStyle = C.surface; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore(); }
+  function txtOn(g, s, x, y, col, px, al = 'center', w = 700) { g.save(); g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.lineWidth = 3.4; g.lineJoin = 'round'; g.strokeStyle = C.surface; x = inside(g, s, x, al); g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore(); }
   function ln(g, P, x1, y1, x2, y2, col, w = 3, dash) { g.save(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(P.X(x1), P.Y(y1)); g.lineTo(P.X(x2), P.Y(y2)); g.stroke(); g.restore(); }
   function dot(g, P, x, y, col = C.gold, r = 5) { const px = P.X(x), py = P.Y(y); g.save(); g.globalAlpha = 0.16; g.fillStyle = col; g.beginPath(); g.arc(px, py, r * 2.3, 0, TAU); g.fill(); g.restore(); g.fillStyle = C.surface; g.beginPath(); g.arc(px, py, r + 2, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(px, py, r, 0, TAU); g.fill(); }
   function bar(g, x, y0, y1, w, col, a = 1, r = 6) { const top = Math.min(y0, y1), hh = Math.abs(y1 - y0); g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, top, w, Math.max(1, hh), r) : g.rect(x - w / 2, top, w, hh); g.fill(); g.restore(); }
@@ -69,7 +86,7 @@
     function ui() { out(body, 'price', '£' + S.price); out(body, 'mat', '£' + S.mat); const av = S.price - S.mat;
       read.innerHTML = `<span>Added value per item</span><span class="big">${money(av)}</span><span class="eqn">£${S.price} − £${S.mat} = ${money(av)}</span><span>${av <= 0 ? 'The product sells for no more than its inputs cost: no value is being added.' : `That is ${Math.round(av / S.price * 100)}% of the selling price. Branding, quality, packaging or convenience can raise the price customers will pay.`}</span>`; }
     const L = loop(c, dt => { const p = ease(sh, 'p', S.price, dt), m = ease(sh, 'm', S.mat, dt); g.clearRect(0, 0, w, h); const base = h - 34, top = 22, k = (base - top) / 400, bx = w * 0.32, bw = Math.min(120, w * 0.22);
-      txt(g, 'Bought-in materials', bx, base + 18, C.ink2, 12, 'center'); bar(g, bx, base, base - m * k, bw, C.p, 0.9); txt(g, '£' + Math.round(m), bx, base - m * k - 12, C.p, 14, 'center', 700);
+      (w < 460 ? ['Bought-in', 'materials'] : ['Bought-in materials']).forEach((s, i) => txt(g, s, bx, base + 14 + i * 14, C.ink2, 12, 'center')); bar(g, bx, base, base - m * k, bw, C.p, 0.9); txt(g, '£' + Math.round(m), bx, base - m * k - 12, C.p, 14, 'center', 700);
       const x2 = Math.min(w * 0.68, w - bw / 2 - 86); txt(g, 'Selling price', x2, base + 18, C.ink2, 12, 'center'); bar(g, x2, base, base - Math.min(p, m) * k, bw, C.p, 0.35, 0); if (p > m) { bar(g, x2, base - m * k, base - p * k, bw, C.g, 0.9, 0); txt(g, 'Added value', x2 + bw / 2 + 8, base - (m + p) / 2 * k, C.g, 13, 'left', 700); txt(g, '£' + Math.round(p - m), x2, base - (m + p) / 2 * k, C.on, 15, 'center', 700); }
       txt(g, '£' + Math.round(p), x2, base - p * k - 12, C.ink, 14, 'center', 700); g.strokeStyle = C.ink3; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(bx + bw / 2, base - m * k); g.lineTo(x2 - bw / 2, base - m * k); g.stroke(); g.setLineDash([]); });
     wire(body, S, ui, L); ui();
@@ -84,14 +101,22 @@
     const QMAX = 1500, MMAX = 40000;
     function ui() { out(body, 'price', '£' + S.price); out(body, 'vc', '£' + S.vc); out(body, 'fc', money(S.fc)); out(body, 'q', f0(S.q)); const cu = S.price - S.vc, be = cu > 0 ? S.fc / cu : Infinity, pr = S.price * S.q - (S.fc + S.vc * S.q);
       read.innerHTML = cu <= 0 ? '<span>Break-even output</span><span class="big">Never</span><span>The price does not cover the variable cost of each unit, so every extra sale makes the loss bigger.</span>' : `<span>Break-even output</span><span class="big">${f0(Math.ceil(be))} units</span><span class="eqn">${money(S.fc)} ÷ (£${S.price} − £${S.vc}) = ${f0(Math.ceil(be))}</span><span><b>Contribution per unit:</b> £${cu}</span><span><b>Margin of safety:</b> ${S.q >= be ? f0(S.q - Math.ceil(be)) + ' units' : 'none: expected sales are below break-even'}</span><span><b>${pr >= 0 ? 'Profit' : 'Loss'} at ${f0(S.q)} units:</b> ${money(Math.abs(pr))}</span>`; }
-    const L = loop(c, dt => { const p = ease(sh, 'p', S.price, dt), v = ease(sh, 'v', S.vc, dt), f = ease(sh, 'f', S.fc, dt), P = plot(g, w, h, 'Output (units)', '£'), y = m => m / MMAX, x = q => q / QMAX;
-      [10000, 20000, 30000, 40000].forEach(m => txt(g, (m / 1000) + 'k', P.X(0) - 8, P.Y(y(m)), C.ink3, 11, 'right'));
-      ln(g, P, 0, y(f), 1, y(f), C.ink3, 2, [6, 5]); txt(g, 'Fixed costs', P.X(1), P.Y(y(f)) + 12, C.ink3, 12, 'right', 600);
-      const tcEnd = Math.min(1, (MMAX - f) / v / QMAX), trEnd = Math.min(1, MMAX / p / QMAX);
-      ln(g, P, 0, y(f), tcEnd, y(f + v * tcEnd * QMAX), C.p); txt(g, 'Total costs', P.X(tcEnd) - 4, P.Y(y(f + v * tcEnd * QMAX)) - 12, C.p, 12, 'right', 700);
-      ln(g, P, 0, 0, trEnd, y(p * trEnd * QMAX), C.g); txt(g, 'Revenue', P.X(trEnd) - 4, P.Y(y(p * trEnd * QMAX)) - 12, C.g, 12, 'right', 700);
-      const be = p > v ? f / (p - v) : Infinity; if (be < QMAX) { ln(g, P, x(be), 0, x(be), y(p * be), C.gold, 1.4, [3, 4]); dot(g, P, x(be), y(p * be)); txt(g, 'Break-even', P.X(x(be)), P.Y(0) + 13, C.gold, 12, 'center', 700); }
-      const q = S.q, tr = p * q, tc = f + v * q; if (q > 0) { ln(g, P, x(q), y(Math.min(tr, tc)), x(q), y(Math.max(tr, tc)), tr >= tc ? C.g : C.red, 5); ln(g, P, x(q), 0, x(q), y(Math.min(tr, tc)), C.ink3, 1, [2, 4]); txt(g, tr >= tc ? 'Profit' : 'Loss', P.X(x(q)) + 8, P.Y(y((tr + tc) / 2)), tr >= tc ? C.g : C.red, 12, 'left', 700); if (be < q) { g.save(); g.strokeStyle = C.lav; g.lineWidth = 3; g.beginPath(); g.moveTo(P.X(x(be)), P.Y(0) - 6); g.lineTo(P.X(x(q)), P.Y(0) - 6); g.stroke(); g.restore(); txt(g, 'Margin of safety', P.X((x(be) + x(q)) / 2), P.Y(0) - 16, C.lav, 11.5, 'center', 600); } } });
+    const L = loop(c, dt => { const p = ease(sh, 'p', S.price, dt), v = ease(sh, 'v', S.vc, dt), f = ease(sh, 'f', S.fc, dt), P = plot(g, w, h, '', '£', { l: 52, r: 24, t: 22, b: 56 }), y = m => m / MMAX, x = q => q / QMAX, base = P.Y(0), T = placer(g, h);
+      txt(g, 'Output (units)', P.X(1.03), base + 42, C.ink2, 12, 'right', 600);
+      [10000, 20000, 30000, 40000].forEach(m => txt(g, (m / 1000) + 'k', P.X(0) - 8, P.Y(y(m)), C.ink3, 12, 'right'));
+      const tcEnd = Math.min(1, (MMAX - f) / v / QMAX), trEnd = Math.min(1, MMAX / p / QMAX), q = S.q, tr = p * q, tc = f + v * q, be = p > v ? f / (p - v) : Infinity;
+      const draw = (x1, y1, x2, y2, ...o) => { T.line(P, x1, y1, x2, y2); ln(g, P, x1, y1, x2, y2, ...o); };
+      draw(0, y(f), 1, y(f), C.ink3, 2, [6, 5]); draw(0, y(f), tcEnd, y(f + v * tcEnd * QMAX), C.p); draw(0, 0, trEnd, y(p * trEnd * QMAX), C.g);
+      if (be < QMAX) { draw(x(be), 0, x(be), y(p * be), C.gold, 1.4, [3, 4]); dot(g, P, x(be), y(p * be)); }
+      if (q > 0) { draw(x(q), y(Math.min(tr, tc)), x(q), y(Math.max(tr, tc)), tr >= tc ? C.g : C.red, 5); draw(x(q), 0, x(q), y(Math.min(tr, tc)), C.ink3, 1, [2, 4]); }
+      /* under the axis: where the business breaks even, and how far expected sales are beyond it */
+      if (be < q) { const a = P.X(x(be)), b = P.X(x(q)); g.save(); g.strokeStyle = C.lav; g.lineWidth = 3; g.beginPath(); g.moveTo(a, base + 7); g.lineTo(b, base + 7); g.stroke(); g.restore(); T.put('Margin of safety', [[(a + b) / 2, base + 20, 'center'], [a + 4, base + 20, 'left']], C.lav, 12, 600); }
+      if (be < QMAX) T.put('Break-even', [[P.X(x(be)), base + 20, 'center'], [P.X(x(be)) - 2, base + 20, 'right'], [P.X(x(be)), base + 40, 'center']], C.gold);
+      const Xt = P.X(trEnd), Yt = P.Y(y(p * trEnd * QMAX)), Xc = P.X(tcEnd), Yc = P.Y(y(f + v * tcEnd * QMAX));
+      T.put('Revenue', [[Xt - 6, Yt - 10, 'right'], [Xt - 12, Yt, 'right'], [Xt + 8, Yt + 4, 'left'], [Xt - 16, Yt + 8, 'right'], [Xt - 4, Yt + 22, 'right'], [Xt - 4, Yt - 24, 'right']], C.g);
+      T.put('Total costs', [[Xc - 4, Yc - 13, 'right'], [Xc - 4, Yc + 18, 'right'], [Xc - 12, Yc, 'right'], [Xc - 4, Yc + 32, 'right'], [Xc + 8, Yc + 8, 'left'], [Xc - 4, Yc - 28, 'right']], C.p);
+      T.put('Fixed costs', [[P.X(1), P.Y(y(f)) + 12, 'right'], [P.X(1), P.Y(y(f)) - 12, 'right'], [P.X(0) + 6, P.Y(y(f)) - 12, 'left'], [P.X(0.5), P.Y(y(f)) + 12, 'left']], C.ink3, 12, 600);
+      if (q > 0) { const m = P.Y(y((tr + tc) / 2)), X = P.X(x(q)); T.put(tr >= tc ? 'Profit' : 'Loss', [[X + 8, m, 'left'], [X - 8, m, 'right'], [X + 8, m - 14, 'left'], [X - 8, m + 14, 'right'], [X + 8, m + 26, 'left'], [X + 8, m - 30, 'left'], [X - 8, m - 34, 'right'], [X - 8, m + 34, 'right']], tr >= tc ? C.g : C.red); } });
     wire(body, S, ui, L); ui();
   };
 
@@ -171,7 +196,7 @@
     const rail = body.querySelector('.ctl');
     const ch = (body.clientWidth || 0) > 700 ? Math.max(340, Math.min(620, rail.offsetHeight - 64)) : 340;
     const { g, w, h } = cv(c, ch);
-    const sh = [0, 0, 0, 0, 0, 0];
+    const sh = [0, 0, 0, 0, 0, 0], rg = { lo: -10000, hi: 12000 };
     const MON = CF_LABELS;
     function ui() {
       out(body, 'open', money(S.open)); out(body, 'sales', money(S.sales)); out(body, 'credit', S.credit + '%');
@@ -194,14 +219,14 @@
       body.querySelectorAll('input[type=range][data-k]').forEach(i => { const k = i.dataset.k; if (+i.value !== S[k]) i.value = S[k]; const o = i.parentElement.querySelector('b'); if (o) i.setAttribute('aria-valuetext', o.textContent); });
       read.innerHTML = `<span>Lowest closing balance</span><span class="big" style="color:${low.close < 0 ? C.red : 'inherit'}">${money(low.close)}</span><span>${low.close < 0 ? `In <b>${low.m}</b> the business would need an <b>overdraft</b> of ${money(-low.close)}. It could chase customers to pay sooner, delay paying suppliers or lease the machine instead.` : 'The balance stays positive all six months.'}</span><span><b>June closing balance:</b> ${money(R[5].close)}</span>`;
     }
-    const L = loop(c, dt => { const R = cfRows(S); g.clearRect(0, 0, w, h); const pad = { l: 56, r: 14, t: 20, b: 34 }, lo = -10000, hi = 12000, Y = v => pad.t + (hi - v) / (hi - lo) * (h - pad.t - pad.b), cw = (w - pad.l - pad.r) / 6;
-      [-10000, -5000, 0, 5000, 10000].forEach(v => { g.strokeStyle = v ? C.line : C.ink2; g.lineWidth = v ? 1 : 1.6; g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w - pad.r, Y(v)); g.stroke(); txt(g, (v < 0 ? '−' : '') + '£' + Math.abs(v / 1000) + 'k', pad.l - 8, Y(v), C.ink3, 11, 'right'); });
-      const small = w < 480;
-      R.forEach((r, i) => { sh[i] += (r.close - sh[i]) * cl(dt * 7); const x = pad.l + cw * (i + 0.5), v = cl(sh[i], lo, hi); bar(g, x, Y(0), Y(v), cw * 0.5, v < 0 ? C.red : C.g, 0.9, 5); txt(g, r.m, x, h - 16, C.ink2, 12, 'center', 600);
-        /* On a phone the six balances are wider than their column: stagger alternate labels. */
-        const off = v < 0 ? (small ? (i % 2 ? 40 : 10) : 12) : 12;
-        txt(g, money(Math.round(sh[i] / 10) * 10), x, v < 0 ? Y(v) + off : Y(v) - off, v < 0 ? C.red : C.ink, small ? 10.5 : 11.5, 'center', 700);
-        if (r.equipment > 0) txt(g, 'machine', x, cl(v < 0 ? Y(v) + off + 16 : Y(v) - off - 16, 10, h - 6), C.p, 11, 'center', 700); }); });
+    const L = loop(c, dt => { const R = cfRows(S); g.clearRect(0, 0, w, h);
+      /* the scale follows the figures, and the months and the machine have rows of their own under the lowest bar */
+      const top = Math.max(12000, ...R.map(r => r.close * 1.08)), bot = Math.min(-10000, ...R.map(r => r.close * 1.05)), hi = ease(rg, 'hi', top, dt), lo = ease(rg, 'lo', bot, dt), gap = [5000, 10000, 20000, 50000, 100000].find(s => (top - bot) / s < 7) || 100000;
+      const pad = { l: 56, r: 14, t: 26, b: 64 }, Y = v => pad.t + (hi - v) / (hi - lo) * (h - pad.t - pad.b), cw = (w - pad.l - pad.r) / 6, small = w < 480;
+      for (let v = Math.ceil(bot / gap) * gap; v <= top; v += gap) { g.strokeStyle = v ? C.line : C.ink2; g.lineWidth = v ? 1 : 1.6; g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w - pad.r, Y(v)); g.stroke(); txt(g, (v < 0 ? '−' : '') + '£' + Math.abs(v / 1000) + 'k', pad.l - 8, Y(v), C.ink3, 12, 'right'); }
+      R.forEach((r, i) => { sh[i] += (r.close - sh[i]) * cl(dt * 7); const x = pad.l + cw * (i + 0.5), v = cl(sh[i], lo, hi); bar(g, x, Y(0), Y(v), cw * 0.5, v < 0 ? C.red : C.g, 0.9, 5); txt(g, r.m, x, h - 28, C.ink2, 12, 'center', 600);
+        txtOn(g, (small ? moneyK : money)(Math.round(sh[i] / 10) * 10), x, v < 0 ? Y(v) + 13 : Y(v) - 12, v < 0 ? C.red : C.ink, 12, 'center', 700);
+        if (r.equipment > 0) txt(g, 'machine', x, h - 11, C.p, 12, 'center', 700); }); });
     wire(body, S, ui, L); ui();
   };
 
@@ -223,7 +248,7 @@
         /* Long step names need two short lines when the canvas is phone-width. */
         if (small) axis[i].split('\n').forEach((line, j) => txt(g, line, x, h - 28 + j * 12, C.ink2, 10, 'center', 600));
         else txt(g, n, x, h - 22, C.ink2, 11.5, 'center', 600);
-        const v = i % 2 ? -(a - b) : b; txt(g, (i % 2 ? '−' : '') + money(Math.abs(v)).replace('−', ''), x, Math.min(Y(a), Y(b)) - 10, col === C.gold ? C.ink : col, 11.5, 'center', 700); if (i < 4) { const nx = pad.l + cw * (i + 1.5); g.strokeStyle = C.ink3; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(x + cw * 0.31, Y(b)); g.lineTo(nx - cw * 0.31, Y(b)); g.stroke(); g.setLineDash([]); } }); });
+        const v = i % 2 ? -(a - b) : b; txt(g, (i % 2 ? '−' : v < 0 ? '−' : '') + (small ? moneyK : money)(Math.abs(v)), x, Math.min(Y(a), Y(b)) - 10, col === C.gold ? C.ink : col, 11.5, 'center', 700); if (i < 4) { const nx = pad.l + cw * (i + 1.5); g.strokeStyle = C.ink3; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(x + cw * 0.31, Y(b)); g.lineTo(nx - cw * 0.31, Y(b)); g.stroke(); g.setLineDash([]); } }); });
     wire(body, S, ui, L); ui();
   };
 
@@ -259,10 +284,10 @@
       read.innerHTML = `<span>Stage</span><span class="big">${k === 3 && S.ext ? 'Extended' : st[0]}</span><span>${k === 3 && S.ext ? 'The extension strategy has lifted sales again instead of letting them fall.' : st[1]}</span><span><b>Marketing:</b> ${k === 3 && S.ext ? 'Keep refreshing the product, or plan its replacement.' : st[2]}</span>`; }
     const L = loop(c, dt => { const u = ease(sh, 't', S.t, dt) / 100, e = ease(sh, 'e', S.ext, dt), P = plot(g, w, h, 'Time', 'Sales');
       const small = w < 480, stageNames = small ? ['Intro', 'Growth', 'Maturity', 'Decline'] : STAGES.map(s => s[0]);
-      [0.15, 0.45, 0.65].forEach(b => ln(g, P, b, 0, b, 1, C.line, 1, [3, 5])); STAGES.forEach(([n], i) => { const b = [0, 0.15, 0.45, 0.65, 1]; txt(g, stageNames[i], P.X((b[i] + b[i + 1]) / 2), P.Y(1.0), i === stageOf(u) ? C.ink : C.ink3, small ? 10.5 : 12, 'center', i === stageOf(u) ? 700 : 500); });
+      [0.15, 0.45, 0.65].forEach(b => ln(g, P, b, 0, b, 1, C.line, 1, [3, 5])); STAGES.forEach(([n], i) => { const b = [0, 0.15, 0.45, 0.65, 1]; txt(g, stageNames[i], P.X((b[i] + b[i + 1]) / 2), P.Y(0.96), i === stageOf(u) ? C.ink : C.ink3, small ? 10.5 : 12, 'center', i === stageOf(u) ? 700 : 500); });
       if (e > 0.02) { g.save(); g.globalAlpha = 0.45; g.strokeStyle = C.ink3; g.setLineDash([5, 5]); g.lineWidth = 2; g.beginPath(); for (let i = 65; i <= 100; i++) { const v = i / 100; i > 65 ? g.lineTo(P.X(v), P.Y(f(v, 0))) : g.moveTo(P.X(v), P.Y(f(v, 0))); } g.stroke(); g.restore(); }
       g.save(); g.strokeStyle = C.g; g.lineWidth = 3.4; g.beginPath(); for (let i = 0; i <= 100; i++) { const v = i / 100; i ? g.lineTo(P.X(v), P.Y(f(v, e))) : g.moveTo(P.X(v), P.Y(f(v, e))); } g.stroke(); g.restore();
-      if (e > 0.5) txt(g, 'Extension strategy', P.X(0.83), P.Y(f(0.83, e)) - 16, C.gold, 12, 'center', 700);
+      if (e > 0.5) txt(g, 'Extension strategy', P.X(0.83), P.Y(f(0.83, e)) + 18, C.gold, 12, 'center', 700);
       dot(g, P, u, f(u, e)); });
     wire(body, S, ui, L); ui();
   };
@@ -276,10 +301,12 @@
     const c = body.querySelector('canvas'), { g, w, h } = cv(c, 300), read = body.querySelector('.read'), sh = { u: 0.12 };
     const gdp = u => 0.25 + u * 0.35 + 0.2 * Math.sin(u * TAU * 1.25 - 0.6);
     function ui() { const s = ST[S.st]; read.innerHTML = `<span>Stage</span><span class="big">${s[0]}</span><span>${s[1]}</span><span><b>Businesses:</b> ${s[2]}</span>`; }
-    const L = loop(c, dt => { const u = ease(sh, 'u', ST[S.st][3], dt), P = plot(g, w, h, 'Time', 'Real GDP');
-      ln(g, P, 0, 0.25, 1, 0.6, C.ink3, 1.6, [6, 5]); txt(g, 'Trend growth', P.X(1), P.Y(0.6) + 12, C.ink3, 11.5, 'right', 600);
+    const L = loop(c, dt => { const u = ease(sh, 'u', ST[S.st][3], dt), P = plot(g, w, h, 'Time', 'Real GDP'), at = x => P.Y(0.25 + x * 0.35);
+      ln(g, P, 0, 0.25, 1, 0.6, C.ink3, 1.6, [6, 5]); txt(g, 'Trend growth', P.X(0.17), at(0.17) + 13, C.ink3, 12, 'left', 600);
       g.save(); g.strokeStyle = C.g; g.lineWidth = 3.4; g.beginPath(); for (let i = 0; i <= 120; i++) { const v = i / 120; i ? g.lineTo(P.X(v), P.Y(gdp(v))) : g.moveTo(P.X(v), P.Y(gdp(v))); } g.stroke(); g.restore();
-      Object.values(ST).forEach(s => txt(g, s[0], P.X(s[3]), P.Y(gdp(s[3])) + (s[0] === 'Boom' ? -16 : s[0] === 'Slump' ? 18 : -16), s[3] === ST[S.st][3] ? C.ink : C.ink3, 12, 'center', 700));
+      /* the names stand in a row above the curve, each over its own stretch */
+      [0.21, 0.4, 0.61].forEach(b => ln(g, P, b, 0, b, 0.97, C.line, 1, [3, 5]));
+      Object.values(ST).forEach(s => txt(g, s[0], P.X(s[3] === 0.12 ? 0.105 : s[3]), P.Y(0.92), s[3] === ST[S.st][3] ? C.ink : C.ink3, 12, 'center', s[3] === ST[S.st][3] ? 700 : 500));
       dot(g, P, u, gdp(u)); });
     wire(body, S, ui, L); ui();
   };
@@ -295,7 +322,7 @@
     const L = loop(c, dt => { const r = ease(sh, 'r', S.r, dt); g.clearRect(0, 0, w, h); const base = h - 40, k = (h - 90) / 170, bw = Math.min(90, w * 0.16);
       const cols = [['Export price abroad', 100 * r, '€', C.g, w * 0.27], ['Import cost at home', 100 / r, '$', C.p, w * 0.73]];
       cols.forEach(([n, v, cur, col, x]) => { bar(g, x, base, base - 100 * k, bw * 1.15, 'rgba(19,44,39,.08)', 1, 6); bar(g, x, base, base - v * k, bw, col, 0.9, 6); txt(g, cur + f0(v), x, base - v * k - 14, col, 16, 'center', 700); txt(g, n, x, base + 20, C.ink2, 12.5, 'center', 600); });
-      g.strokeStyle = C.ink3; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(w * 0.1, base - 120 * k); g.lineTo(w * 0.9, base - 120 * k); g.stroke(); g.setLineDash([]); txt(g, 'At $1 = 1.20 €', w * 0.9, base - 120 * k - 10, C.ink3, 11, 'right', 600); });
+      g.strokeStyle = C.ink3; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(w * 0.1, base - 120 * k); g.lineTo(w * 0.9, base - 120 * k); g.stroke(); g.setLineDash([]); txt(g, 'At $1 = 1.20 €', w * 0.5, base - 120 * k - 10, C.ink3, 12, 'center', 600); });
     wire(body, S, ui, L); ui();
   };
 
