@@ -55,6 +55,19 @@
   const DOM_SI = { family: 'family', education: 'school', crime: 'crime', media: 'media', religion: 'religion', globe: 'global', inequality: 'class', research: 'survey', identity: 'theory', theory: 'theory' };
   function studyIcon(s, L) { const t = plain([s[1], s[2], s[3]].join(' ')).toLowerCase(); const hit = SI_RULES.find(r => r[1].test(t)); return hit ? hit[0] : DOM_SI[L && L.topic ? L.topic.domain : ''] || 'theory'; }
   const avatar = (s, L) => { const k = studyIcon(s, L), c = SI[k]; return `<span class="av av-${k}" style="--sa:${c[0]};--sb:${c[1]}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${c[2]}</svg></span>`; };
+  /* a page in Chemistry's format: the trail, a white header card with its own room (js/rooms.js), then the blocks */
+  const tint = k => Rooms.style(k), pic = k => Array.isArray(k) ? `<span class="qa is-row" aria-hidden="true">${k.map(x => Rooms.pic(x, '')).join('')}</span>` : Rooms.pic(k);
+  const hero = (k, inner, trail) => `${trail ? crumbs([['#sociology', 'Sociology'], ...trail]) : ''}<header class="page-head has-qa">${pic(k)}${inner}</header>`;
+  const pageOf = (k, head, body, cls = '') => `<div class="page ${cls}" style="${tint(Array.isArray(k) ? k[0] : k)}">${head}${body}</div>`;
+  const meter = (a, b) => `<div class="meter"><i style="--v:${pc(a, b)}%"></i></div>`;
+  const card = (href, k, t, d) => `<a class="ps-cta-card panel" href="${href}" style="${tint(k)}">${pic(k)}<b>${t}</b><span>${d}</span></a>`;
+  const ROOMS = { ks3: ['identity', 'education'], igcse: ['education', 'crime'], as: ['research', 'family2'], alevel: ['globe', 'media'] };
+  const ABOUT = {   // each stage in a sentence; the full note is on About this site
+    ks3: 'A Fresh foundations course: the ideas, words and methods that IGCSE Sociology builds on.',
+    igcse: 'Cambridge 0495, in syllabus order. Topics 1 to 3 are Paper 1. Topics 4 to 6 are Paper 2, where you answer on two of the three.',
+    as: 'Cambridge 9699, in syllabus order. Topics 1 and 2 are Paper 1, and topics 3 and 4 are Paper 2.',
+    alevel: 'Cambridge 9699. Topics 1 and 2 are Paper 3. Topics 3 to 8 are Paper 4, where you write essays on two of globalisation, media and religion.',
+  };
   const points = (amount, label, claim) => { try { if (window.FreshPoints) return window.FreshPoints.earn('Sociology', amount, label, claim); } catch (e) { } };
 
   /* ---------- text ---------- */
@@ -79,11 +92,11 @@
     return s + '</svg>';
   }
   // Labels on a spectrum are stacked in rows above the bar so they never overlap. Widths are estimated from the text
-  // (about 1.15% of the bar per character on a typical sheet), which is close enough to keep labels apart.
+  // (about 1.15% of the bar per character on a typical sheet, twice that on a phone), which is close enough to keep labels apart.
   function scaleHtml(left, right, pts) {
     const sorted = pts.slice().sort((a, b) => a[1] - b[1]), rows = [];
     const placed = sorted.map(([t, v]) => {
-      const half = Math.min(24, plain(t).length * 0.58 + 2.5), lo = Math.max(0, v - half), hi = Math.min(100, v + half);
+      const n = plain(t).length, half = innerWidth < 700 ? Math.min(50, n * 1.08 + 4) : Math.min(24, n * 0.58 + 2.5), lo = v > 100 - half ? 100 - 2 * half : Math.max(0, v - half), hi = v < half ? 2 * half : Math.min(100, v + half);
       let r = rows.findIndex(end => end < lo); if (r < 0) { rows.push(hi); r = rows.length - 1; } else rows[r] = hi;
       const frac = v < half ? v / (2 * half) : v > 100 - half ? 1 - (100 - v) / (2 * half) : 0.5;   // keep labels near the ends inside the bar
       return { t, v, r, frac };
@@ -133,45 +146,28 @@
   const stageDone = S => S.all.filter(l => done.has(l.id)).length;
   const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
 
-  /* ---------- start screen ---------- */
-  let soc = null, socTimer = 0, socHold = 0;
+  /* ---------- start screen ---------- the society stands still until the student picks an idea; then it moves for a while and rests */
+  let soc = null, socTimer = 0, homeBuilt = false, hmQ = null;
   function socLabel(id, o) {
-    $('#socName').innerHTML = `<b>${esc(o.label)}</b>Move the pointer through the crowd to scatter it.`;
-    $('#socSay').textContent = o.say;
-    $('#socKey').innerHTML = o.key.map(k => k[1][0] === '#' ? `<span><i style="background:${k[1]}"></i>${esc(k[0])}</span>` : `<span><b style="font-weight:500">${esc(k[0])}</b> · ${esc(k[1])}</span>`).join('');
-    $$('#socChips button').forEach(b => b.classList.toggle('is-on', b.dataset.v === id));
+    $('#socSay').innerHTML = `<b>${esc(o.label)}.</b> ${esc(o.say)}`;
+    $('#socKey').innerHTML = o.key.map(k => k[1][0] === '#' ? `<span><i style="background:${k[1]}"></i>${esc(k[0])}</span>` : `<span>${esc(k[0])}: ${esc(k[1])}</span>`).join('');
+    $$('#socChips button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === id)));
   }
-  function socCycle() { clearTimeout(socTimer); if (!soc || soc.reduce) return; socTimer = setTimeout(() => { if (startEl.hidden) return; if (Date.now() > socHold) soc.next(); socCycle(); }, 9500); }
   function startShow() {
-    startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; homeMore();
+    startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
+    const last = BY[store.get('soc.last', '')], go = $('#startGo');
+    go.href = last ? '#' + last.id : '#sociology'; go.textContent = last ? `Carry on: ${last.stage.label} ${last.code}` : 'Start learning';
     if (!soc) {
       soc = new Society.View($('#society'), { n: window.innerWidth < 700 ? 200 : 320, onChange: socLabel });
-      $('#socN').textContent = soc.N;
       $('#socChips').innerHTML = Society.ORDER.map(k => `<button type="button" data-v="${k}">${esc(Society.IDEAS[k].label)}</button>`).join('');
-      $('#socChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; socHold = Date.now() + 40000; soc.set(b.dataset.v); Snd.tick(); });
+      $('#socChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; soc.start(); soc.set(b.dataset.v); clearTimeout(socTimer); socTimer = setTimeout(() => soc.stop(), 20000); Snd.tick(); });
       soc.set('network', true);
     }
-    soc.start(); socCycle();
+    homeMore();
   }
-  function startHide() { stopHomeFilm(); startEl.hidden = true; bar.hidden = false; view.hidden = false; if (soc) soc.stop(); clearTimeout(socTimer); }
+  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; if (soc) soc.stop(); clearTimeout(socTimer); }
 
-  /* ---------- home: everything the site does, live, under the society ---------- */
-  const LAB = [['sampling', 'Sampling', 'si-1-3'], ['lens', 'Theory lens', 'sa-1-5'], ['agents', 'Agents of socialisation', 'si-2-3'], ['lorenz', 'Inequality curve', 'si-3-2'], ['mobility', 'Social mobility', 'si-3-3'], ['crimefunnel', 'The dark figure', 'si-6-2'], ['amplify', 'Moral panic', 'si-6-6'], ['prophecy', 'Self-fulfilling prophecy', 'si-5-6'], ['demography', 'Ageing population', 'si-4-5'], ['effects', 'Media effects', 'si-7-5']];
-  let homeBuilt = false, labAt = 0, hmQ = null, filmAt = null, filmKill = null;
-  function stopHomeFilm() { if (filmKill) { filmKill(); filmKill = null; } }
-  function filmMount() {
-    const host = $('#hmFilm'); if (!host) return; stopHomeFilm();
-    host.innerHTML = '<div></div>'; filmKill = Films.mount(host.firstChild, filmAt);
-    const ls = Films.lectures(filmAt).filter(id => BY[id]);
-    $('#hmFilmLink').innerHTML = ls.length ? 'In the lectures: ' + ls.map(id => `<a href="#${id}">${BY[id].stage.label} ${BY[id].code}</a>`).join(' · ') : '';
-    $$('#hmFilmTabs button').forEach(b => b.classList.toggle('is-on', b.dataset.filmpick === filmAt));
-  }
-  function labMount() {
-    const host = $('#hmFig'); if (!host) return; const [name, , lid] = LAB[labAt], L = BY[lid];
-    host.innerHTML = '<div></div>'; Widgets.mount(name, host.firstChild);
-    $('#hmFigLink').innerHTML = L ? `This model lives in <a href="#${L.id}">${L.stage.label} ${L.code} · ${esc(L.title)}</a>, with the notes that explain it.` : '';
-    $$('#hmLabTabs button').forEach((b, i) => b.classList.toggle('is-on', i === labAt));
-  }
+  /* ---------- under it: one question and one key study ---------- */
   async function hmQuestion() {
     const box = $('#hmQ'); if (!box) return; box.innerHTML = '<p class="def-wait">Finding a question…</p>';
     const last = BY[store.get('soc.last', '')], S = (last && last.stage) || STAGE.igcse || IDX.stages[0];
@@ -187,33 +183,15 @@
     await allData().catch(() => { });
     if (!STUDIES.length) { box.innerHTML = '<p class="def-wait">Key studies are on their way.</p>'; return; }
     const { L, s } = STUDIES[Math.random() * STUDIES.length | 0];
-    box.innerHTML = `<div class="hm-who">${avatar(s, L)}<div><h3>${inline(s[1])}<small>${inline(s[2])}</small></h3><p>${inline(s[3])}</p><p style="margin-top:8px"><a href="#${L.id}">${L.stage.label} ${L.code} · ${esc(L.title)} ${ARROW}</a></p></div></div>`;
+    box.innerHTML = `<div class="hm-who">${avatar(s, L)}<div><h3>${inline(s[1])} <small>${inline(s[2])}</small></h3><p>${inline(s[3])}</p><p><a href="#${L.id}">${L.stage.label} ${L.code} · ${esc(L.title)} ${ARROW}</a></p></div></div>`;
   }
   function homeMore() {
-    const host = $('#homeMore'); if (!IDX) return;
-    if (homeBuilt) { labMount(); homeProgress(); return; }
-    homeBuilt = true; filmAt = Films.names[0];
-    const nT = IDX.stages.reduce((a, s) => a + s.topics.length, 0), nS = ALL.reduce((a, l) => a + (l.ns || 0), 0), nQ = ALL.reduce((a, l) => a + (l.q || 0), 0), nSt = ALL.reduce((a, l) => a + (l.nst || 0), 0);
-    host.innerHTML = `
-      <section class="hm-strip" aria-label="The site in numbers">${[[ALL.length, 'lectures'], [nT, 'topics, in syllabus order'], [nS, 'concepts explained'], [nSt, 'key studies'], [nQ, 'questions, marked here'], [Widgets.count + Films.count, 'live models and films']].map(f => `<div><b>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</section>
-      <section class="hm-sec" id="hm-lab"><header><p class="kicker">Live models</p><h2>Do not just read about society. Change it.</h2><p>Every model below is running now. Move a control and watch the people in it respond.</p></header>
-        <div class="seg" id="hmLabTabs" role="group" aria-label="Choose a live model">${LAB.map((l, i) => `<button type="button" data-lab="${i}">${l[1]}</button>`).join('')}</div>
-        <div id="hmFig"></div><p class="hm-note" id="hmFigLink"></p><div class="hm-row"><a class="chip" href="#models">See all ${Widgets.count} live models ${ARROW}</a></div></section>
-      <section class="hm-sec"><header><p class="kicker">Films</p><h2>Big ideas, in a few minutes.</h2><p>Short animated films with captions and a script you can read. Pause on any frame.</p></header>
-        <div class="seg" id="hmFilmTabs" role="group" aria-label="Choose a film">${Films.names.map(n => `<button type="button" data-filmpick="${n}">${esc(Films.title(n))}</button>`).join('')}</div>
-        <div id="hmFilm"></div><p class="hm-note" id="hmFilmLink"></p><div class="hm-row"><a class="chip" href="#films">All ${Films.count} films ${ARROW}</a></div></section>
-      <section class="hm-sec hm-two">
-        <div class="hm-card panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header><div id="hmQ"></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Another question</button><a class="chip" href="#quiz">Quick quiz</a></div></div>
-        <div class="hm-card panel"><header><p class="kicker">One key study</p><h2>Meet a sociologist.</h2></header><div id="hmWho"></div><div class="hm-row"><button type="button" class="chip" data-hm="who">Another study</button><a class="chip" href="#studies">All key studies</a></div></div>
-      </section>
-      <section class="hm-sec"><header><p class="kicker">Inside every lecture</p><h2>How a lecture works.</h2></header>
-        <ol class="hm-how">${[['First look', 'The whole lecture in a few sentences, before any detail.'], ['Notes, studies and diagrams', 'Every concept the syllabus asks for, with the key studies and evaluation that earn the top marks.'], ['Live model or film', 'A model you can change, or a short film, on the lectures marked Live or Film.'], ['What earns the marks', 'The wording mark schemes reward, with a mode that hides the answers.'], ['Check yourself', 'Multiple choice, short answers marked on your device, and an essay question with a plan.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
-      <section class="hm-sec"><header><p class="kicker">Four stages, one straight path</p><h2>Start where you are.</h2></header><div id="hmResume"></div>
-        <div class="hm-stages" id="hmStages"></div></section>
-      <footer class="hm-foot"><a href="#sociology">All lectures</a><a href="#studies">Key studies</a><a href="#models">Live models</a><a href="#films">Films</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quick quiz</a><a href="#dictionary">Dictionary</a><a href="#coverage">Syllabus coverage</a><a href="#record">Your record</a><a href="#about-us">About this site</a><a href="../../">All Fresh subjects</a></footer>`;
+    if (homeBuilt || !IDX) return; homeBuilt = true; const host = $('#homeMore');
+    host.innerHTML = `<section class="hm-two">
+        <div class="hm-card panel"><h2>Can you get this one?</h2><div id="hmQ"></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Another question</button><a class="chip" href="#quiz">Quick quiz</a></div></div>
+        <div class="hm-card panel"><h2>Meet a sociologist</h2><div id="hmWho"></div><div class="hm-row"><button type="button" class="chip" data-hm="who">Another study</button><a class="chip" href="#studies">All key studies</a></div></div>
+      </section>`;
     host.addEventListener('click', e => {
-      const lab = e.target.closest('[data-lab]'); if (lab) { labAt = +lab.dataset.lab; Widgets.clear(); labMount(); Snd.tick(); return; }
-      const fp = e.target.closest('[data-filmpick]'); if (fp) { filmAt = fp.dataset.filmpick; filmMount(); Snd.tick(); return; }
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else hmStudy(); Snd.tick(); return; }
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) {
         const q = hmQ.q, pick = +o.dataset.hmo, ok = pick === q.a, fb = $('#hmQ .fb');
@@ -221,12 +199,7 @@
         fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${inline(q.y)} <a href="#${hmQ.L.id}">Read the lecture ${ARROW}</a>`; Snd.tick(ok);
       }
     });
-    labMount(); filmMount(); hmQuestion(); hmStudy(); homeProgress();
-  }
-  function homeProgress() {
-    const last = BY[store.get('soc.last', '')];
-    $('#hmResume').innerHTML = last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : '';
-    $('#hmStages').innerHTML = IDX.stages.map(S => { const d = stageDone(S); return `<a class="hm-stage panel" href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><span>${S.years} · ${esc(S.spec)}</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><small>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lecture')} · ${d} done</small></a>`; }).join('');
+    hmQuestion(); hmStudy();
   }
 
   /* ---------- views ---------- */
@@ -234,55 +207,58 @@
 
   function vAbout() {
     document.title = 'About · Fresh Sociology';
-    const nT = IDX.stages.reduce((a, s) => a + s.topics.length, 0), nS = ALL.reduce((a, l) => a + (l.ns || 0), 0), nQ = ALL.reduce((a, l) => a + (l.q || 0), 0);
-    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'About this site']])}
-      <header class="page-head"><h1>About Fresh Sociology</h1><p>A free sociology course made by students for students, in the same family as Quilio Chemistry. The aim: the clearest honest route through the subject, from a first question about society to an A Level essay.</p></header>
-      <div class="facts" style="margin-bottom:26px">${[[IDX.stages.length, 'stages, KS3 to A Level'], [nT, 'topics in syllabus order'], [ALL.length, 'lectures'], [nS, 'concepts explained']].map(f => `<div class="fact panel"><b>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</div>
-      <div class="prose">
+    const nQ = ALL.reduce((a, l) => a + (l.q || 0), 0);
+    view.innerHTML = pageOf('theory', hero('theory', `<h1>About Fresh Sociology</h1><p>A free sociology course made by students for students, in the same family as Quilio Chemistry: from a first question about society to an A Level essay.</p>`, [['', 'About this site']]), `
+      <div class="prose panel">
         <h2>How Sociology is organised</h2>
         <ul>${IDX.stages.map(s => `<li><a href="#${s.hash}"><strong>${s.label}</strong></a> (${s.years}): ${esc(s.sub)}. ${plural(s.topics.length, 'topic')}, ${plural(s.all.length, 'lecture')}.</li>`).join('')}</ul>
         <h2>What is inside a lecture</h2>
         <ul><li><strong>First look:</strong> the whole lecture in a few sentences.</li><li><strong>Notes:</strong> every concept, with tables, diagrams and real-world examples from around the world.</li><li><strong>Key studies:</strong> who did what, what they found, and how to use and criticise it.</li><li><strong>Live models and films</strong> on the lectures marked Live or Film.</li><li><strong>What earns the marks:</strong> the wording that mark schemes reward, with a mode that hides the answers.</li><li><strong>Check yourself:</strong> ${nQ.toLocaleString('en-GB')} questions across the site: multiple choice, short answers marked on your device, and essay questions with plans and a guide to the levels.</li></ul>
         <h2>Honest notes</h2>
         <ul>${IDX.stages.map(s => `<li><strong>${s.label}:</strong> ${esc(s.source)}</li>`).join('')}<li>IGCSE was checked point by point against the Cambridge IGCSE Sociology 0495 syllabus for 2025 to 2027, and AS and A Level against the Cambridge 9699 syllabus for 2027 and 2028. The <a href="#coverage">syllabus coverage</a> page lists every point and the lectures that teach it.</li><li>The questions are original, written in the Cambridge style. They are not past-paper questions, and the level guides are our own, not official mark schemes.</li><li>AS and A Level essays carry the marks of the 9699 papers: 26 for the essay on Papers 1, 2 and 3, and 35 for each Paper 4 essay. IGCSE extended questions carry the marks of the 0495 papers: 10 for research methods (Paper 1, Question 1(d)) and 14 for the other topics (part (f)). The <a href="#mocks">mock papers</a> have every part of a question.</li><li>Short answers are marked by looking for key ideas, so always compare your answer with the model too.</li><li>Your ticks and scores are saved in this browser only. There are no accounts.</li><li>Found a mistake? Tell Fresh through the <a href="../../contacts.html">contacts page</a>.</li></ul>
-      </div></div>`;
+      </div>`);
   }
 
   function vSoc() {
     document.title = 'Fresh Sociology';
-    const last = BY[store.get('soc.last', '')];
-    view.innerHTML = `<div class="page">
-      <header class="page-head"><p class="kicker">Fresh Sociology</p><h1>Four stages, one straight path.</h1><p>Pick a stage, then a topic, then a lecture. Everything is numbered the way your syllabus numbers it.</p></header>
+    const last = BY[store.get('soc.last', '')], d = ALL.filter(l => done.has(l.id)).length;
+    view.innerHTML = pageOf('theory', `<div class="stage-head">${hero(['family', 'globe'], `<p class="kicker">KS3 to A Level</p><h1>Sociology</h1><p>Pick a stage, then a topic, then a lecture. Everything is numbered the way your syllabus numbers it.</p><div class="hm-row"><a class="chip" href="../key-notes/#sociology">Key notes ${ARROW}</a></div>`)}<div class="stage-meta"><span>${d} of ${ALL.length} lectures done</span>${meter(d, ALL.length)}</div></div>`, `
       ${last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : ''}
       <div class="board">${IDX.stages.map(S => { const d = stageDone(S); return `<section class="col panel" style="${hue(S)}" aria-label="${S.label}">
-        <div class="col-head"><h2><a href="#${S.hash}">${S.label}</a></h2><p>${S.years} · ${esc(S.spec)}${S.code === 'KS3' ? '' : ' ' + S.code}</p></div>
-        <div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div>
-        <div class="col-stat"><span>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lecture')}</span><span>${d} done</span></div>
-        <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`; }).join('')}</div>
-      <div class="toolrow"><a class="toolcard panel" href="#studies"><b>Key studies</b><span>Every study on the site, with what it found and how to use it.</span></a><a class="toolcard panel" href="#models"><b>Live models</b><span>Change a society and watch what happens: sampling, inequality, labelling and more.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>Every definition, as cards you can flip.</span></a><a class="toolcard panel" href="#quiz"><b>Quick quiz</b><span>Ten questions from any stage, marked as you go.</span></a><a class="toolcard panel" href="#mocks"><b>Mock papers</b><span>Full IGCSE Paper 1 and Paper 2, with a timer, mark schemes and model answers.</span></a><a class="toolcard panel" href="#coverage"><b>Syllabus coverage</b><span>Every Cambridge syllabus point, with the lectures that teach it.</span></a></div>
-    </div>`;
+        <div class="col-head">${pic(ROOMS[S.id][0])}<h2><a href="#${S.hash}">${S.label}</a></h2><p>${S.code === 'KS3' ? 'Foundations' : 'Cambridge ' + S.code}, ${S.years}</p></div>
+        ${meter(d, S.all.length)}
+        <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span></a></li>`).join('')}</ol></section>`; }).join('')}</div>
+      <div class="ps-cta">${card('#studies', 'library', 'Key studies', 'Who found what, and how to use it in an answer.')}${card('#flashcards', 'education2', 'Flashcards', 'Every definition, with the hard ones coming back sooner.')}${card('#quiz', 'education', 'Quick quiz', 'Ten questions from a stage or one topic.')}${card('#mocks', 'exam', 'Mock papers', 'Full IGCSE Papers 1 and 2, with a timer and mark schemes.')}</div>`);
   }
 
   const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}"><span class="tick">${TICK}</span><b>${l.code}</b><span>${esc(l.title)}</span><i>${Films.has(l.id) ? '<span class="film-dot">Film</span>' : Widgets.has(l.id) ? '<span class="live-dot">Live</span>' : `${l.mins || 5} min`}</i></a></li>`;
   function vStage(S) {
     document.title = `${S.label} · Fresh Sociology`;
     const d = stageDone(S);
-    view.innerHTML = `<div class="page" style="${hue(S)}">${crumbs([['#sociology', 'Sociology'], ['', S.label]])}
-      <div class="stage-head"><header class="page-head" style="margin:0"><p class="kicker">${S.years}</p><h1>${S.label} Sociology</h1><p>${esc(S.sub)}. ${esc(S.source)}</p></header>
-        <div class="stage-meta">${S.id === 'igcse' ? `<a class="chip" href="#mocks" style="justify-self:start">Mock papers ${ARROW}</a>` : ''}${['igcse', 'as', 'alevel'].includes(S.id) ? `<a class="chip" href="#coverage" style="justify-self:start">Syllabus coverage ${ARROW}</a>` : ''}<span>${d} of ${S.all.length} lectures done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span>${plural(S.topics.length, 'topic')} · ${S.all.reduce((a, l) => a + (l.ns || 0), 0)} concepts · ${S.all.reduce((a, l) => a + (l.q || 0), 0)} questions</span></div></div>
-      ${S.topics.map(T => `<section class="topic panel"><div class="topic-no"><b>${T.n}</b>${icon(T.domain)}</div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lecture')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}
-    </div>`;
+    const cam = S.code !== 'KS3', k = ROOMS[S.id];
+    view.innerHTML = pageOf(k, `${crumbs([['#sociology', 'Sociology'], ['', S.label]])}<div class="stage-head">${hero(k, `<p class="kicker">${S.years}</p><h1>${S.label} Sociology</h1><p>${ABOUT[S.id]}</p>${cam ? `<div class="hm-row"><a class="chip" href="#coverage/${S.id}">Syllabus coverage ${ARROW}</a></div>` : ''}`)}<div class="stage-meta"><span>${d} of ${S.all.length} lectures done</span>${meter(d, S.all.length)}</div></div>`, `
+      ${S.topics.map(T => `<section class="topic panel" style="${tint(Rooms.key(T))}"><div class="topic-no"><b>${T.n}</b>${pic(Rooms.key(T))}</div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lecture')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}
+      <div class="ps-cta">${S.id === 'igcse' ? card('#mocks', 'exam', 'Mock papers', 'Papers 1 and 2 in full, with a timer.') : ''}${card('#quiz/' + S.id, 'education', 'Quick quiz', 'Ten questions, marked as you go.')}${card('#flashcards', 'education2', 'Flashcards', 'The definitions, a few each day.')}${card('#studies', 'library', 'Key studies', 'Who found what, and how to use it.')}</div>`);
   }
+
+  const bullets = l => { const x = l.secs || []; return x.slice(0, x.length > 5 ? 4 : 5).map(t => `<li>${inline(t)}</li>`).join('') + (x.length > 5 ? `<li>and ${x.length - 4} more</li>` : ''); };
+  /* a film waits as a dark strip, a second live model as a line; each is made when it is opened */
+  const strip = n => `<details class="film-strip" data-film="${n}"><summary><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i><span><b>${esc(Films.title(n))}</b><small>Short film with captions</small></span></summary><div></div></details>`;
+  const fold = (f, open, note = '') => `<details class="more-figs" data-fig="${f}"${open ? ' open' : ''}><summary><span>${esc((Widgets.all().find(m => m.name === f) || { title: 'Another live model' }).title)}</span><small>Live model</small></summary>${note}<div></div></details>`;
+  function films() { $$('.film-strip[data-film]', view).forEach(d => d.addEventListener('toggle', () => { const box = d.lastElementChild; if (d.open && !box.firstChild) cleanups.push(Films.mount(box, d.dataset.film)); })); }
+  function folds() { $$('.more-figs[data-fig]', view).forEach(d => { const up = () => { const box = d.lastElementChild; if (d.open && !box.firstChild) { const el = document.createElement('div'); box.append(el); Widgets.mount(d.dataset.fig, el); } }; d.addEventListener('toggle', up); up(); }); }
 
   function vTopic(T) {
     const S = T.stage, i = S.topics.indexOf(T), prev = S.topics[i - 1], next = S.topics[i + 1];
     document.title = `${T.title} · Fresh Sociology`;
-    view.innerHTML = `<div class="page" style="${hue(S)}">${crumbs([['#sociology', 'Sociology'], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]])}
-      <header class="page-head"><p class="kicker">${S.label} · Topic ${T.n}</p><h1>${esc(T.title)}</h1><p>${plural(T.lectures.length, 'lecture')} and ${T.lectures.reduce((a, l) => a + (l.ns || 0), 0)} concepts. Work through them in order.</p></header>
-      <div class="cards">${T.lectures.map(l => `<a class="lcard panel" href="#${l.id}"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : Films.has(l.id) ? '<span class="film-dot">Film</span>' : Widgets.has(l.id) ? '<span class="live-dot">Live</span>' : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${(l.secs || []).map(x => `<li>${inline(x)}</li>`).join('')}</ul><div class="lcard-foot"><span>${l.mins || 5} min read</span><span>${plural(l.ns || 0, 'concept')}</span><span>${plural(l.q || 0, 'question')}</span></div></a>`).join('')}</div>
-      <nav class="lect-nav" aria-label="Topics">${prev ? `<a href="#${prev.hash}"><small>Previous topic</small><b>${prev.n} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next topic</small><b>${next.n} · ${esc(next.title)}</b></a>` : '<span></span>'}</nav>
-    </div>`;
-    stageData(S).then(() => { if (here(T.hash)) $$('[data-secs]', view).forEach(ul => { const l = BY[ul.dataset.secs]; if (l && l.secs && !ul.children.length) ul.innerHTML = l.secs.map(x => `<li>${inline(x)}</li>`).join(''); }); }).catch(() => { });
+    const k = Rooms.key(T), film = T.lectures.flatMap(l => Films.of(l.id)).find((n, x, a) => a.indexOf(n) === x);
+    view.innerHTML = pageOf(k, hero(k, `<p class="kicker">${S.label} · Topic ${T.n}</p><h1>${esc(T.title)}</h1><p>${plural(T.lectures.length, 'lecture')}. Work through them in order.</p>`, [['#' + S.hash, S.label], ['', 'Topic ' + T.n]]), `
+      ${film ? strip(film) : ''}
+      <div class="cards">${T.lectures.map(l => `<a class="lcard panel" href="#${l.id}"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done" title="Done">${TICK}</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${bullets(l)}</ul><div class="lcard-foot"><span>${l.mins || 5} min read</span><span>${plural(l.q || 0, 'question')}</span>${Films.has(l.id) ? '<span>Film</span>' : ''}${Widgets.has(l.id) ? '<span>Live model</span>' : ''}</div></a>`).join('')}</div>
+      <div class="resume panel"><div><b>Ten questions on this topic</b><span>Mixed from its lectures, marked as you go.</span></div><a class="btn small" href="#quiz/${T.hash}">Start the quiz ${ARROW}</a></div>
+      <nav class="lect-nav" aria-label="Topics">${prev ? `<a href="#${prev.hash}"><small>Previous topic</small><b>${prev.n} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next topic</small><b>${next.n} · ${esc(next.title)}</b></a>` : '<span></span>'}</nav>`);
+    films();
+    stageData(S).then(() => { if (here(T.hash)) $$('[data-secs]', view).forEach(ul => { const l = BY[ul.dataset.secs]; if (l && l.secs && !ul.children.length) ul.innerHTML = bullets(l); }); }).catch(() => { });
   }
 
   const LEVELS = {
@@ -302,32 +278,31 @@
   async function vLecture(L) {
     const S = L.stage, T = L.topic, k = S.all.indexOf(L), prev = S.all[k - 1], next = S.all[k + 1]; store.set('soc.last', L.id); CUR = null;
     document.title = `${L.title} · Fresh Sociology`;
-    const side = `<aside class="rail side" aria-label="Lectures in this topic"><div class="rail-box panel"><h4>${S.label} · Topic ${T.n}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Topic ${T.n} overview</a><a href="#${S.hash}" style="grid-template-columns:1fr">All ${S.label} topics</a></div></aside>`;
-    view.innerHTML = `<div class="lecture" style="${hue(S)}">${side}<article class="sheet">${crumbs([['#sociology', 'Sociology'], ['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
-      <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins || 5} min read</span><span>${plural(L.ns || 0, 'concept')}</span><span>${plural(L.q || 0, 'question')}</span>${Films.has(L.id) ? '<span class="film-dot">Film</span>' : ''}${Widgets.has(L.id) ? '<span class="live-dot">Live</span>' : ''}</div><h1>${esc(L.title)}</h1><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lecture…</div></header><div id="lectBody"></div></article>
+    const side = `<aside class="rail side" aria-label="Lectures in this topic"><div class="rail-box panel"><h4>${S.label} · Topic ${T.n}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4>Go to</h4><a href="#${T.hash}" class="go">Topic ${T.n} overview</a><a href="#${S.hash}" class="go">All ${S.label} topics</a></div></aside>`;
+    view.innerHTML = `<div class="lecture" style="${tint(Rooms.key(T))}">${side}<article class="sheet">${crumbs([['#sociology', 'Sociology'], ['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
+      <header class="lect-head has-qa">${pic(Rooms.key(T))}<div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins || 5} min read</span><span>${plural(L.q || 0, 'question')}</span></div><h1><span>${esc(L.title)}</span></h1><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lecture…</div></header><div id="lectBody"></div></article>
       <aside class="rail toc" aria-label="In this lecture"><div class="rail-box panel" id="tocBox"><h4>In this lecture</h4></div></aside></div>`;
     let rec;
     try { rec = (await stageData(S))[L.id]; } catch (e) { rec = null; }
     if (!here(L.id)) return;
     if (!rec) { $('#firstLook').innerHTML = '<span class="lbl">Coming soon</span>This lecture is still being written. Try another one in this topic, or <a href="#' + L.id + '" data-act="retry">try again</a>.'; return; }
     CUR = { L, rec };
-    $('#tocBox').innerHTML = '<h4>In this lecture</h4>' + L.secs.map((x, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${inline(x)}</span></a>`).join('');
     $('#firstLook').innerHTML = `<span class="lbl">First look</span>${inline(rec.s)}`;
     const figs = Widgets.list(L.id), isDone = done.has(L.id), nq = rec.c.length + rec.q.length + rec.e.length;
+    const toc = L.secs.map((x, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${inline(x)}</span></a>`).join('') + (rec.m.length ? `<a href="#${L.id}" data-jump="marksBlock"><span>What earns the marks</span></a>` : '') + (nq ? `<a href="#${L.id}" data-jump="quizBlock"><span>Check yourself</span></a>` : '');
+    $('#tocBox').innerHTML = '<h4>In this lecture</h4>' + toc;
     $('#lectBody').innerHTML = `
-      <div class="sec-chips" role="group" aria-label="Jump to a concept">${L.secs.map((s, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(plain(s))}</button>`).join('')}</div>
-      ${Films.of(L.id).map(n => `<div data-film="${n}"></div>`).join('')}
-      ${figs.map(f => `<div class="fig" data-fig="${f}"></div>`).join('')}
+      ${Films.of(L.id).map(strip).join('')}
+      <details class="more-figs jump"><summary><span>In this lecture</span></summary><div class="rail">${toc}</div></details>
+      ${figs.length ? `<div class="fig" data-fig="${figs[0]}"></div>${figs.slice(1).map(f => fold(f)).join('')}` : ''}
       <div class="notes">${blocks(rec.b, L)}</div>
       ${rec.w.length ? `<section class="block"><h2>Watch out</h2><ul class="watch">${rec.w.map(w => `<li>${inline(w)}</li>`).join('')}</ul></section>` : ''}
-      ${rec.m.length ? `<section class="block"><h2>What earns the marks <button type="button" class="chip" data-act="test" aria-pressed="false">Test yourself</button></h2><p class="sub">The wording that mark schemes reward. The highlighted words are the ones that score.</p><dl class="ms">${rec.m.map(m => `<div><dt>${inline(m[0])}</dt><dd>${inline(m[1])}</dd></div>`).join('')}</dl></section>` : ''}
-      ${nq ? `<section class="block"><h2>Check yourself</h2><p class="sub">Original questions in the exam style, marked here on your device.</p><div class="quiz">${quizHtml(rec)}</div></section>` : ''}
+      ${rec.m.length ? `<section class="block" id="marksBlock"><h2>What earns the marks <button type="button" class="chip" data-act="test" aria-pressed="false">Test yourself</button></h2><p class="sub">The wording that mark schemes reward. The highlighted words are the ones that score.</p><dl class="ms">${rec.m.map(m => `<div><dt>${inline(m[0])}</dt><dd>${inline(m[1])}</dd></div>`).join('')}</dl></section>` : ''}
+      ${nq ? `<section class="block" id="quizBlock"><h2>Check yourself</h2><p class="sub">Original questions in the exam style, marked here on your device.</p><div class="quiz">${quizHtml(rec)}</div></section>` : ''}
       <div class="done-row"><p>${isDone ? 'You have finished this lecture.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <nav class="lect-nav" aria-label="Lectures">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${prev.code} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${next.code} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${S.label}</small><b>Back to all topics</b></a>`}</nav>`;
-    if (window.SocLook) SocLook.sections($('.notes', view));
     const kept = drafts()[L.id] || {}; $$('.quiz textarea', view).forEach(t => { if (kept[t.id]) { t.value = kept[t.id]; countWords(t); } });
-    $$('.fig[data-fig]', view).forEach(el => Widgets.mount(el.dataset.fig, el));
-    $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, el.dataset.film)));
+    $$('.fig[data-fig]', view).forEach(el => Widgets.mount(el.dataset.fig, el)); folds(); films();
     if (window.IntersectionObserver) {
       const links = $$('.rail.toc a'), io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { const n = e.target.dataset.secno; links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === n)); } }); }, { rootMargin: '-80px 0px -70% 0px' });
       $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect());
@@ -340,45 +315,49 @@
     document.title = 'Live models · Fresh Sociology';
     const all = Widgets.all(), groups = [...new Set(all.map(m => m.group))];
     const links = m => m.lectures.filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].stage.label} ${BY[id].code} · ${esc(BY[id].title)}</a>`).join(' · ');
-    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>All ${all.length} live models on the site, together on one page. Each one turns an idea from the lectures into something you can change.</p></header>
-      <nav class="lm-pick panel" aria-label="Jump to a model">${groups.map(gr => `<div class="lm-group"><h2>${esc(gr)}</h2><div class="lm-list">${all.filter(m => m.group === gr).map(m => `<button type="button" class="chip" data-jump="sim-${m.name}">${esc(m.title)}</button>`).join('')}</div></div>`).join('')}</nav>
-      ${groups.map(gr => `<section class="sim-sec"><h2 class="sim-h">${esc(gr)}</h2>${all.filter(m => m.group === gr).map(m => `<div class="sim-item" id="sim-${m.name}" data-m="${m.name}"><div></div>${links(m) ? `<p class="hm-note">In the lectures: ${links(m)}</p>` : ''}</div>`).join('')}</section>`).join('')}</div>`;
-    Widgets.clear(); $$('.sim-item', view).forEach(el => Widgets.mount(el.dataset.m, el.firstChild));
+    view.innerHTML = pageOf('inequality', hero('inequality', `<h1>Live models</h1><p>Each one turns an idea from the lectures into something you can change. Open one, move a control and watch what happens.</p>`, [['', 'Live models']]), groups.map((gr, i) => `<section class="sim-sec panel"><h2>${esc(gr)}</h2>${all.filter(m => m.group === gr).map((m, j) => fold(m.name, !i && !j, links(m) ? `<p class="hm-note">In the lectures: ${links(m)}</p>` : '')).join('')}</section>`).join(''));
+    Widgets.clear(); folds();
   }
 
   function vFilms() {
     document.title = 'Films · Fresh Sociology';
-    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Films']])}<header class="page-head"><h1>Films</h1><p>Short animated films. Each one is drawn live, so it stays sharp at any size and you can scrub through it like a video. The captions are real text, and the full script is underneath.</p></header><div class="films-grid">${Films.names.map(n => `<div><div data-film="${n}"></div><p class="hm-note" style="margin-top:8px">${Films.lectures(n).filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].stage.label} ${BY[id].code} · ${esc(BY[id].title)}</a>`).join(' · ')}</p></div>`).join('')}</div></div>`;
+    view.innerHTML = pageOf('media', hero('media', `<h1>Films</h1><p>Big ideas in a few minutes. The captions are real text, and the full script is underneath each film.</p>`, [['', 'Films']]), `<div class="films-grid">${Films.names.map(n => `<div class="panel"><div data-film="${n}"></div><p class="hm-note">${Films.lectures(n).filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].stage.label} ${BY[id].code} · ${esc(BY[id].title)}</a>`).join(' · ')}</p></div>`).join('')}</div>`);
     $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, el.dataset.film)));
   }
 
+  /* long lists show one stage at a time, the student's own first; typing looks through all of them */
+  const nowStage = ids => { const last = BY[store.get('soc.last', '')], id = last ? last.stage.id : 'igcse'; return !ids || ids.includes(id) ? id : ids[0]; };
+  const stagePills = (on, list = IDX.stages) => list.map(S => `<button type="button" data-st="${S.id}" class="${S.id === on ? 'is-on' : ''}">${S.label}</button>`).join('');
   function vStudies() {
     document.title = 'Key studies · Fresh Sociology';
-    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Key studies']])}<header class="page-head"><h1>Key studies</h1><p>Every key study on the site: who, when, what they found, and how to use or criticise it in an answer.</p></header>
-      <div class="filterbar"><input id="stFilter" type="search" placeholder="Filter by name, idea or topic" aria-label="Filter key studies" autocomplete="off"><span id="stStage">${IDX.stages.map(S => `<button type="button" class="chip" data-st="${S.id}" style="${hue(S)}">${S.label}</button>`).join('')}</span></div>
-      <div class="studies-grid" id="stGrid"><p class="def-wait">Loading the key studies…</p></div></div>`;
-    let only = null;
+    let only = nowStage(), more = false;
+    view.innerHTML = pageOf('library', hero('library', `<h1>Key studies</h1><p>Who, when, what they found, and how to use or criticise it in an answer.</p>`, [['', 'Key studies']]), `
+      <div class="filterbar"><input id="stFilter" type="search" placeholder="Name, idea or topic" aria-label="Filter key studies" autocomplete="off"><span class="seg" id="stStage">${stagePills(only)}</span></div>
+      <div class="studies-grid" id="stGrid"><p class="def-wait">Loading the key studies…</p></div>`);
     const draw = () => {
       const q = ($('#stFilter') || {}).value ? $('#stFilter').value.trim().toLowerCase() : '';
-      const list = STUDIES.filter(x => (!only || x.L.stage.id === only) && (!q || plain(x.s.slice(1).join(' ') + ' ' + x.L.title).toLowerCase().includes(q)));
-      $('#stGrid').innerHTML = list.length ? list.map(({ L, s }) => `<div class="study" style="${window.Rooms ? Rooms.style(Rooms.key(L.topic)) : hue(L.stage)}">${avatar(s, L)}<div><h4>${inline(s[1])}<small>${inline(s[2])}</small></h4><p>${inline(s[3])}</p>${s[4] ? `<p class="ev">${inline(s[4])}</p>` : ''}<a class="from" href="#${L.id}">${L.stage.label} ${L.code} · ${esc(L.title)}</a></div></div>`).join('') : '<p class="def-wait">No study matches. Try one word, such as “Willis” or “labelling”.</p>';
+      const list = STUDIES.filter(x => (q || x.L.stage.id === only) && (!q || plain(x.s.slice(1).join(' ') + ' ' + x.L.title).toLowerCase().includes(q)));
+      $('#stGrid').innerHTML = list.length ? list.slice(0, more ? 999 : 20).map(({ L, s }) => `<div class="study" style="${tint(Rooms.key(L.topic))}">${avatar(s, L)}<div><h4>${inline(s[1])}<small>${inline(s[2])}</small></h4><p>${inline(s[3])}</p>${s[4] ? `<p class="ev">${inline(s[4])}</p>` : ''}<a class="from" href="#${L.id}">${L.stage.label} ${L.code} · ${esc(L.title)}</a></div></div>`).join('') + (!more && list.length > 20 ? `<button type="button" class="btn small" data-more>Show ${list.length - 20} more</button>` : '') : '<p class="def-wait">No study matches. Try one word, such as “Willis” or “labelling”.</p>';
     };
     allData().then(() => { if (here('studies')) draw(); }).catch(() => { $('#stGrid').innerHTML = '<p class="def-wait">The studies did not load. Check your connection.</p>'; });
-    $('#stFilter').addEventListener('input', draw);
-    $('#stStage').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; only = only === b.dataset.st ? null : b.dataset.st; $$('#stStage .chip').forEach(c => c.classList.toggle('is-on', c.dataset.st === only)); draw(); });
+    $('#stFilter').addEventListener('input', () => { more = false; draw(); });
+    $('#stGrid').addEventListener('click', e => { if (e.target.closest('[data-more]')) { more = true; draw(); } });
+    $('#stStage').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; more = false; only = b.dataset.st; $('#stFilter').value = ''; $$('#stStage button').forEach(c => c.classList.toggle('is-on', c.dataset.st === only)); draw(); });
   }
 
   let DICT = null;
   function vDict() {
     document.title = 'Dictionary · Fresh Sociology';
-    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Dictionary']])}<header class="page-head"><h1>Dictionary</h1><p>Every key term, topic by topic, worded the way the mark scheme rewards. Learn them word for word, or turn them into <a href="#flashcards">flashcards</a>.</p></header>
-      <div class="filterbar"><input id="defFilter" type="search" placeholder="Search the dictionary" aria-label="Search the dictionary" autocomplete="off">${IDX.stages.map(S => `<a class="chip" href="#dictionary" data-jump="dict-${S.id}" style="${hue(S)}">${S.label}</a>`).join('')}</div>
-      <div class="defs" id="dictBox"><p class="def-wait">Loading the dictionary…</p></div></div>`;
-    const input = $('#defFilter'), apply = () => { const q = input.value.trim().toLowerCase(); $$('.def-item').forEach(a => a.hidden = !!q && !a.dataset.t.includes(q)); $$('.dict-topic, .defs > section').forEach(x => x.hidden = !!q && !$$('.def-item:not([hidden])', x).length); };
+    let only = nowStage();
+    view.innerHTML = pageOf('education2', hero('education2', `<h1>Dictionary</h1><p>Every key term, topic by topic, worded the way the mark scheme rewards. Learn them here, or as <a href="#flashcards">flashcards</a>.</p>`, [['', 'Dictionary']]), `
+      <div class="filterbar"><input id="defFilter" type="search" placeholder="Search the dictionary" aria-label="Search the dictionary" autocomplete="off"><span class="seg" id="dcStage">${stagePills(only)}</span></div>
+      <div class="defs" id="dictBox"><p class="def-wait">Loading the dictionary…</p></div>`);
+    const input = $('#defFilter'), apply = () => { const q = input.value.trim().toLowerCase(); $$('.def-item').forEach(a => a.hidden = !!q && !a.dataset.t.includes(q)); $$('.dict-topic').forEach(x => { x.hidden = !!q && !$$('.def-item:not([hidden])', x).length; if (q) x.open = true; }); $$('.defs > section').forEach(x => x.hidden = q ? !$$('.def-item:not([hidden])', x).length : x.id !== 'dict-' + only); };
+    $('#dcStage').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; only = b.dataset.st; input.value = ''; $$('#dcStage button').forEach(c => c.classList.toggle('is-on', c === b)); apply(); });
     input.addEventListener('input', apply);
     (DICT ? Promise.resolve(DICT) : fetch('data/dictionary.json?v=dict1').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => DICT = d)).then(d => {
       if (!here('dictionary') && !here('definitions')) return;
-      $('#dictBox').innerHTML = IDX.stages.map(S => `<section id="dict-${S.id}" style="${hue(S)}"><h2>${S.label}</h2>${S.topics.map(T => { const list = d[`${S.id}-${T.n}`] || []; return list.length ? `<div class="dict-topic"><h3>Topic ${T.n} · ${esc(T.title)}</h3><div class="def-list">${list.map(x => `<div class="def-item panel" data-t="${esc((x.t + ' ' + x.d).toLowerCase())}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div>`).join('')}</div></div>` : ''; }).join('')}</section>`).join('');
+      $('#dictBox').innerHTML = IDX.stages.map(S => `<section id="dict-${S.id}" style="${hue(S)}"><h2>${S.label}</h2>${S.topics.map(T => { const list = d[`${S.id}-${T.n}`] || []; return list.length ? `<details class="dict-topic panel" style="${tint(Rooms.key(T))}"${T.n === '1' ? ' open' : ''}><summary><h3>Topic ${T.n} · ${esc(T.title)}</h3><small>${plural(list.length, 'term')}</small></summary><div class="def-list">${list.map(x => `<div class="def-item" data-t="${esc((x.t + ' ' + x.d).toLowerCase())}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div>`).join('')}</div></details>` : ''; }).join('')}</section>`).join('');
       apply();
     }).catch(() => { $('#dictBox').innerHTML = '<p class="def-wait">The dictionary did not load. Check your connection.</p>'; });
   }
@@ -402,17 +381,17 @@
     document.title = 'Flashcards · Fresh Sociology';
     let stage = store.get('soc.fcStage', 'igcse'); if (stage !== 'mine' && !STAGE[stage]) stage = IDX.stages[0].id;
     const SR = srLoad(); let mode = SR.m === 'browse' ? 'browse' : 'review';
-    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Flashcards']])}<header class="page-head"><h1>Flashcards</h1><p>Every definition on the site, plus cards you make yourself. Say the answer out loud, flip the card, then say how well you knew it: cards you find hard come back sooner, cards you know well wait longer. Keys: space to flip, 1 to 4 to rate, arrows to move when browsing.</p></header>
+    view.innerHTML = pageOf('education2', hero('education2', `<h1>Flashcards</h1><p>Say the answer out loud, flip the card, then say how well you knew it. Hard cards come back sooner; ones you know wait longer.</p>`, [['', 'Flashcards']]), `
       <div class="quiz-top"><span class="seg" id="fcStage">${IDX.stages.map(S => `<button type="button" data-v="${S.id}" class="${S.id === stage ? 'is-on' : ''}">${S.label}</button>`).join('')}<button type="button" data-v="mine" class="${stage === 'mine' ? 'is-on' : ''}">My cards</button></span><span class="seg" id="fcMode"><button type="button" data-m="review" class="${mode === 'review' ? 'is-on' : ''}">Review</button><button type="button" data-m="browse" class="${mode === 'browse' ? 'is-on' : ''}">Browse all</button></span><button type="button" class="chip" id="fcShuffle"${mode === 'review' ? ' hidden' : ''}>Shuffle</button></div>
       <div class="fc-stats" id="fcStats" aria-live="polite"></div>
       <div class="fc-wrap"><button type="button" class="fc" id="fc" aria-live="polite"><div class="fc-in"><div class="fc-face fc-front"><span class="fc-meta"></span><b>Loading…</b></div><div class="fc-face fc-back"><span class="fc-meta"></span><span></span></div></div></button>
       <div class="fc-rate" id="fcRate" role="group" aria-label="How well did you know it?" hidden>${['Again', 'Hard', 'Good', 'Easy'].map((t, r) => `<button type="button" data-rate="${r}" class="fc-r${r}"><b>${t}</b><small></small></button>`).join('')}</div>
-      <p class="fc-hint" id="fcHint" hidden>Flip the card, then rate how well you knew it.</p>
+      <p class="fc-hint" id="fcHint" hidden>Flip the card, then rate how well you knew it. On a keyboard: space to flip, 1 to 4 to rate.</p>
       <div class="fc-done panel" id="fcDone" hidden></div>
       <div class="fc-ctl" id="fcCtl"><button type="button" class="chip" data-fc="-1">← Back</button><span class="fc-count" id="fcCount"></span><button type="button" class="chip" data-fc="1">Next →</button></div></div>
-      <section class="fc-make panel" aria-labelledby="fcMakeH"><h2 id="fcMakeH">Make your own cards</h2><p>Write a term or question on the front and the answer on the back. Your cards are saved on this device only. Study them under <b>My cards</b>.</p>
+      <section class="fc-make panel" aria-labelledby="fcMakeH"><h2 id="fcMakeH">Make your own cards</h2><p>Write a term or question on the front and the answer on the back. They are saved on this device; study them under <b>My cards</b>.</p>
         <form id="fcForm"><label>Front<input id="fcFront" maxlength="200" required autocomplete="off"></label><label>Back<textarea id="fcBack" maxlength="600" rows="3" required></textarea></label><button class="btn" type="submit">Add card</button></form>
-        <ol class="fc-mine" id="fcMine"></ol></section></div>`;
+        <ol class="fc-mine" id="fcMine"></ol></section>`);
     let all = [], deck = [], at = 0, extra = 0;
     const cid = ([d, L]) => (L ? L.id : 'my') + '|' + d[0];
     const saveSR = () => store.set('soc.fcSR', SR);
@@ -472,18 +451,18 @@
   }
 
 
-  function vQuiz() {
+  function vQuiz(h) {
     document.title = 'Quick quiz · Fresh Sociology';
-    let stage = store.get('soc.qzStage', 'igcse'); if (!STAGE[stage]) stage = IDX.stages[0].id;
-    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Quick quiz']])}<header class="page-head"><h1>Quick quiz</h1><p>Ten multiple-choice questions from a whole stage or one topic. Each one links back to the lecture it came from.</p></header>
+    const [, want] = h.split('/'), T0 = TOPIC[want]; let stage = T0 ? T0.stage.id : STAGE[want] ? want : store.get('soc.qzStage', nowStage()); if (!STAGE[stage]) stage = IDX.stages[0].id;
+    view.innerHTML = pageOf('education', hero('education', `<h1>Quick quiz</h1><p>Ten questions from a whole stage or one topic. Each links back to the lecture it came from.</p>`, [['', 'Quick quiz']]), `
       <div class="quiz-top"><span class="seg" id="qzStage">${IDX.stages.map(S => `<button type="button" data-v="${S.id}" class="${S.id === stage ? 'is-on' : ''}">${S.label}</button>`).join('')}</span><span class="ctl qz-topic"><select id="qzTopic" aria-label="Choose a topic"></select></span><button type="button" class="chip" id="qzNew">New quiz</button><span class="quiz-score" id="qzScore"></span></div>
-      <div class="quiz panel" style="padding:18px" id="qzBox"><p class="def-wait">Choosing questions…</p></div></div>`;
+      <div class="quiz panel" id="qzBox"><p class="def-wait">Choosing questions…</p></div>`);
     let Q = [], right = 0, answered = 0, topic = '';
     const extra = T => /not examined/.test(T.title);   // IGCSE Media: asked only when it is chosen
-    const topics = () => { const Ts = STAGE[stage].topics; $('#qzTopic').innerHTML = `<option value="">${Ts.some(extra) ? 'All examined topics' : 'All topics'}</option>` + Ts.map(T => `<option value="${T.n}">${T.n} · ${esc(T.title)}</option>`).join(''); topic = ''; };
+    const topics = () => { const Ts = STAGE[stage].topics; $('#qzTopic').innerHTML = `<option value="">${Ts.some(extra) ? 'All examined topics' : 'All topics'}</option>` + Ts.map(T => `<option value="${T.n}">${T.n} · ${esc(T.title)}</option>`).join(''); topic = ''; if (T0 && T0.stage.id === stage) { topic = T0.n; $('#qzTopic').value = topic; } };
     const from = () => STAGE[stage].topics.filter(T => topic ? T.n === topic : !extra(T)).flatMap(T => T.lectures);
     const score = () => { $('#qzScore').innerHTML = `<b>${right}</b> / ${answered} so far`; };
-    const make = () => stageData(STAGE[stage]).then(G => { if (!here('quiz')) return; const pool = from().flatMap(L => (G[L.id] ? G[L.id].c : []).map((q, k) => [L, q, k])); for (let i = pool.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [pool[i], pool[j]] = [pool[j], pool[i]]; } Q = pool.slice(0, 10); right = answered = 0; score();
+    const make = () => stageData(STAGE[stage]).then(G => { if (!here(h)) return; const pool = from().flatMap(L => (G[L.id] ? G[L.id].c : []).map((q, k) => [L, q, k])); for (let i = pool.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [pool[i], pool[j]] = [pool[j], pool[i]]; } Q = pool.slice(0, 10); right = answered = 0; score();
       $('#qzBox').innerHTML = Q.length ? Q.map(([L, q], i) => `<div class="q" data-qz="${i}"><div class="q-top"><p><span class="kicker" style="display:block;margin-bottom:4px;${hue(L.stage)}">${i + 1} · ${L.stage.label} ${L.code} ${esc(L.title)}</span>${inline(q.q)}</p><i>1 mark</i></div><div class="opts">${q.o.map((o, k) => `<button type="button" data-o="${k}">${inline(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('') : '<p class="def-wait">No questions yet for this stage.</p>'; }).catch(() => { });
     $('#qzStage').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stage = b.dataset.v; store.set('soc.qzStage', stage); $$('#qzStage button').forEach(x => x.classList.toggle('is-on', x === b)); topics(); make(); });
     $('#qzTopic').addEventListener('change', e => { topic = e.target.value; make(); });
@@ -498,21 +477,22 @@
 
   // Every point of the Cambridge syllabus, in our own short words, with the lectures that teach it.
   const COVER = { igcse: ['Cambridge IGCSE Sociology 0495', 'syllabus for 2025, 2026 and 2027'], as: ['Cambridge International AS & A Level Sociology 9699, AS Level', 'syllabus for 2027 and 2028'], alevel: ['Cambridge International AS & A Level Sociology 9699, A Level', 'syllabus for 2027 and 2028'] };
-  function vCoverage() {
+  function vCoverage(h) {
     document.title = 'Syllabus coverage · Fresh Sociology';
-    const stages = IDX.stages.filter(S => COVER[S.id]);
-    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Syllabus coverage']])}<header class="page-head"><h1>Syllabus coverage</h1><p>Every point of the Cambridge syllabuses, checked one by one against the lectures. The points are summarised in our own words: use your syllabus for the exact wording.</p></header>
-      <div class="filterbar">${stages.map(S => `<a class="chip" href="#coverage" data-jump="cov-${S.id}" style="${hue(S)}">${S.label}</a>`).join('')}</div>
-      ${stages.map(S => `<section class="cov panel" id="cov-${S.id}" style="${hue(S)}"><header><span class="kicker">${S.label}</span><h2>${esc(COVER[S.id][0])}</h2><p>${esc(COVER[S.id][1])}</p></header><div data-cov="${S.id}"><p class="def-wait">Loading…</p></div></section>`).join('')}</div>`;
+    const stages = IDX.stages.filter(S => COVER[S.id]); let only = h.split('/')[1]; if (!COVER[only]) only = nowStage(Object.keys(COVER));
+    view.innerHTML = pageOf('exam', hero('exam', `<h1>Syllabus coverage</h1><p>Every point of the Cambridge syllabuses, checked one by one against the lectures. The points are in our own words: use your syllabus for the exact wording.</p>`, [['', 'Syllabus coverage']]), `
+      <div class="filterbar"><span class="seg" id="cvStage">${stagePills(only, stages)}</span></div>
+      ${stages.map(S => `<section class="cov panel" id="cov-${S.id}" style="${hue(S)}"${S.id === only ? '' : ' hidden'}><header><h2>${esc(COVER[S.id][0])}</h2><p>${esc(COVER[S.id][1])}</p></header><div data-cov="${S.id}"><p class="def-wait">Loading…</p></div></section>`).join('')}`);
+    $('#cvStage').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; $$('#cvStage button').forEach(c => c.classList.toggle('is-on', c === b)); $$('.cov', view).forEach(x => x.hidden = x.id !== 'cov-' + b.dataset.st); });
     stages.forEach(S => fetch(`data/coverage-${S.id}.json?v=soc-14`).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(rows => {
-      const box = $(`[data-cov="${S.id}"]`); if (!box || !here('coverage')) return;
+      const box = $(`[data-cov="${S.id}"]`); if (!box || !here(h)) return;
       const n = rows.filter(r => (r.lectures || []).some(id => BY[id])).length;
       box.innerHTML = `<p class="cov-sum"><b>${n} of ${rows.length}</b> syllabus points covered</p><table class="cov-t"><thead><tr><th>Ref</th><th>Syllabus point (summarised)</th><th>Where it is taught</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.ref)}</td><td>${esc(r.point)}</td><td>${(r.lectures || []).filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].code} ${esc(BY[id].title)}</a>`).join('<br>') || '<i>not yet</i>'}</td></tr>`).join('')}</tbody></table>`;
     }).catch(() => { const box = $(`[data-cov="${S.id}"]`); if (box) box.innerHTML = '<p class="def-wait">The coverage list for this stage is not available yet.</p>'; }));
   }
 
   /* The mock papers' code, styles and text load only when #mocks or a paper is opened (js/mock.js). */
-  const MOCK_V = 'mock-2';
+  const MOCK_V = 'mock-3';
   let mockCode = null;
   const loadMock = () => mockCode || (mockCode = new Promise((ok, no) => {
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'mock.css?v=' + MOCK_V;
@@ -527,13 +507,13 @@
 
   function vRecord() {
     document.title = 'Your record · Fresh Sociology';
-    view.innerHTML = `<div class="page">${crumbs([['#sociology', 'Sociology'], ['', 'Your record']])}<header class="page-head"><h1>Your record</h1><p>What you have done on this device. Nothing leaves your browser.</p></header>
+    view.innerHTML = pageOf('identity', hero('identity', `<h1>Your record</h1><p>What you have done on this device. Nothing leaves your browser.</p>`, [['', 'Your record']]), `
       <div class="rec-grid">${IDX.stages.map(S => { const d = stageDone(S); return `<a class="rec-card panel" href="#${S.hash}" style="${hue(S)}"><span class="kicker">${S.label}</span><b>${d} / ${S.all.length}</b><span>lectures done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div></a>`; }).join('')}
         <div class="rec-card panel" style="--hue:var(--coral)"><span class="kicker">Multiple choice</span><b>${stats.cr} / ${stats.c}</b><span>answered correctly${stats.c ? ` · ${pc(stats.cr, stats.c)}%` : ''}</span></div>
         <div class="rec-card panel" style="--hue:var(--teal)"><span class="kicker">Written answers</span><b>${stats.qm} / ${stats.qk}</b><span>marks across ${plural(stats.q, 'marked answer')}</span></div>
         <div class="rec-card panel" style="--hue:var(--violet)"><span class="kicker">Extended answers</span><b>${stats.e}</b><span>essays checked against a plan</span></div>
         ${Object.entries(store.get('soc.mocks', {})).filter(([, r]) => Array.isArray(r) && r[0]).map(([id, r]) => `<a class="rec-card panel" href="#mock/${id}" style="--hue:var(--igcse)"><span class="kicker">Mock · Paper ${id[1]} ${id[2].toUpperCase()}</span><b>${r[0].got} / ${r[0].out}</b><span>your last result</span></a>`).join('')}</div>
-      <div class="hm-row" style="margin-top:22px"><button type="button" class="chip" data-act="reset-record">Clear my record on this device</button></div></div>`;
+      <div class="hm-row"><button type="button" class="chip" data-act="reset-record">Clear my record on this device</button></div>`);
   }
 
   /* ---------- marking ---------- */
@@ -590,16 +570,23 @@
   /* ---------- router ---------- */
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    Widgets.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); document.title = 'Fresh Sociology';
+    Widgets.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeMenu(); document.title = 'Fresh Sociology';
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     if (!h || h === 'start' || h === 'enter' || h === 'home') return startShow();
     startHide(); let st = null;
-    if (h === 'sociology') vSoc(); else if (h === 'about-us') vAbout(); else if (h === 'models' || h === 'simulations') vModels(); else if (h === 'films') vFilms(); else if (h === 'studies') vStudies(); else if (h === 'dictionary' || h === 'definitions') vDict(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'coverage') vCoverage(); else if (h === 'mocks' || h.startsWith('mock/')) { vMock(h); st = 'igcse'; }
+    if (h === 'sociology') vSoc(); else if (h === 'about-us') vAbout(); else if (h === 'models' || h === 'simulations') vModels(); else if (h === 'films') vFilms(); else if (h === 'studies') vStudies(); else if (h === 'dictionary' || h === 'definitions') vDict(); else if (h === 'flashcards') vCards(); else if (h === 'quiz' || h.startsWith('quiz/')) vQuiz(h); else if (h === 'record') vRecord(); else if (h === 'coverage' || h.startsWith('coverage/')) vCoverage(h); else if (h === 'mocks' || h.startsWith('mock/')) { vMock(h); st = 'igcse'; }
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h]); st = BY[h].stage.hash; } else vSoc();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
-    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h === 'simulations' ? 'models' : h.startsWith('mock/') ? 'mocks' : h)));
+    const at = h === 'simulations' ? 'models' : h === 'definitions' ? 'dictionary' : h.startsWith('mock/') ? 'mocks' : h.split('/')[0]; $$('.bar .tool[data-tool]').forEach(a => { const on = a.dataset.tool === at; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     window.scrollTo(0, 0);
   }
+
+  /* ---------- the menu ---------- */
+  const menu = $('#menu'), menuBtn = $('#menuBtn');
+  function closeMenu(back) { if (menu.hidden) return; menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); if (back) menuBtn.focus(); }
+  menuBtn.addEventListener('click', () => { const open = menu.hidden; closeSearch(); menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); if (open) $('a', menu).focus({ preventScroll: true }); });
+  document.addEventListener('click', e => { if (e.target.closest('#menu a') || !e.target.closest('#menu, #menuBtn')) closeMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(true); });
 
   /* ---------- search ---------- */
   const qIn = $('#q'), resEl = $('#results');
@@ -636,14 +623,14 @@
   };
   document.addEventListener('click', e => { if (e.target.closest('.snd')) Snd.toggle(); });
 
-  window.SOC = { plain, inline, esc, store, done, ALL, BY, STAGE, stageData, blocks, crumbs, points, plural, here, ARROW, onLeave: f => cleanups.push(f), get IDX() { return IDX; } };
+  window.SOC = { hero, pageOf, plain, inline, esc, store, done, ALL, BY, STAGE, stageData, blocks, crumbs, points, plural, here, ARROW, onLeave: f => cleanups.push(f), get IDX() { return IDX; } };
 
   /* ---------- boot ---------- */
   async function boot() {
     try { const r = await fetch('data/tree.json?v=soc-14'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lecture list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
-    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lecture')}</i></a>`).join('');
+    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i></a>`).join('');
     $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
     window.addEventListener('hashchange', route); route();
     window.dispatchEvent(new Event('fresh-science-ready'));
