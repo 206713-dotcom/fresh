@@ -404,11 +404,11 @@ const LitCourse = (() => {
     if (!stage) return `<section class="wow">${LitStage.html()}<div class="wow-copy"><p class="wow-label">Cambridge IGCSE 0475</p><h1 tabindex="-1">Literature in English</h1><p class="wow-line">The set poems, Hullabaloo in the Guava Orchard and A&nbsp;Midsummer Night’s&nbsp;Dream.</p>
         <a class="wow-go" href="${on ? on.href : "#l/" + go.l.id}"><span>${on ? `<b>Carry on</b> <i>${esc(on.name)}</i>` : "Start learning"}</span></a>
         <nav class="wow-pick" aria-label="Parts of the course">${[["poetry", "Poems"], ["prose", "Novel"], ["drama", "Play"], ["skills", "Essays"]].map(([k, n], i) => `<a href="#course/${k}"${i < 3 ? ` data-scene="${i}"` : ""}>${n}</a>`).join("")}</nav></div></section>
-      <div class="page home-page"><div class="home-meta"><div class="stage-meta"><span>${text}</span><div class="meter"><i style="width:${Math.round(done / Math.max(1, pool.length) * 100)}%"></i></div></div><div class="hm-row"><a class="chip" href="../subjects/key-notes/#english-literature">Key notes</a><a class="chip" href="#syllabus">Exam year ${examYear()}</a></div></div>
+      <div class="page home-page"><div class="home-meta"><div class="stage-meta"><span>${text}</span><div class="meter"><i style="width:${Math.round(done / Math.max(1, pool.length) * 100)}%"></i></div></div><div class="hm-row"><a class="chip" href="../subjects/key-notes/#english-literature">Key notes</a><a class="chip" href="#a-level">A Level</a><a class="chip" href="#syllabus">Exam year ${examYear()}</a></div></div>
       ${shelves()}<div class="ps-cta">${LitMenu.pick(["#poems", "#novel", "#timed", "#mistakes"])}</div></div>`;
     return `<div class="page">${LitLook.head({
       crumbs: [["#course", "Literature"], ["", g.name]], k: GROUP[stage], kicker: esc(g.paper), title: esc(g.name), text: esc(g.blurb),
-      row: `${on ? "" : `<a class="btn" href="#l/${go.l.id}">Start with ${esc(go.l.title)}</a>`}<a class="chip" href="../subjects/key-notes/#english-literature">Key notes</a><a class="chip" href="#syllabus">Exam year ${examYear()}</a>`,
+      row: `${on ? "" : `<a class="btn" href="#l/${go.l.id}">Start with ${esc(go.l.title)}</a>`}<a class="chip" href="../subjects/key-notes/#english-literature">Key notes</a><a class="chip" href="#a-level">A Level</a><a class="chip" href="#syllabus">Exam year ${examYear()}</a>`,
       meter: { done, total: pool.length, text } })}
       ${on ? `<div class="panel resume"><div><small>${esc(on.what)}</small><b>${esc(on.name)}</b></div><a class="btn" href="${on.href}">Carry on</a></div>` : ""}
       ${stageBlocks(stage)}
