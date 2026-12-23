@@ -742,3 +742,5 @@
 /* Check my essay: a quotation found in the text, or not */
 .lc-er-qs :is(.is-match, .is-word) span { color: var(--gallery-correct); border-color: currentColor; background: var(--gallery-correct-bg); } .lc-er-qs .is-miss span { color: var(--gallery-missed); border-color: currentColor; background: var(--gallery-missed-bg); }
 .film-strip .lc-film { padding: 0 14px 14px; } .film-strip .lc-film :is(.lf2-src, .lf2-src *) { color: rgba(255, 255, 255, .82); }
+
+#task-choice, #text-choice, label:has(> #practice-mode) { margin-right: 18px; }

@@ -1,5 +1,5 @@
 /* Fresh A Level, inside a subject's own site. One line in the site's head puts the course there:
-     <script src="../a-level/embed.js?v=3" data-subject="biology"></script>      (before the site's own scripts)
+     <script src="../a-level/embed.js?v=4" data-subject="biology"></script>      (before the site's own scripts)
    data-look: a page of the site whose type to copy, where the first <main> does not have it.
    and the site's menu links to #a-level. Addresses: #a-level (the topics), #a-level/4.1 (a lesson), #a-level/cards, #a-level/test.
    Nothing else is loaded until one of them opens. The page then stands where the site's own page was, under the site's own bar:
@@ -9,7 +9,7 @@
    data-after: where to stand, for a site that draws its own <main> anew on every page. data-hide: what else of the site to put away while A Level is open. data-show: a bar the site keeps hidden on its start screen. */
 (() => {
   'use strict';
-  const V = 3, me = document.currentScript, base = new URL('.', me.src).href, id = me.dataset.subject, root = document.documentElement;
+  const V = 4, me = document.currentScript, base = new URL('.', me.src).href, id = me.dataset.subject, root = document.documentElement;
   const HIDE = ['main:not(.al-host)', me.dataset.hide].filter(Boolean).join(','), SHOW = me.dataset.show || '';
   const mine = () => /^#a-level(\/|$)/.test(location.hash);
   let host = null, engine = null, title = '';
@@ -33,7 +33,7 @@
     host.style.setProperty('--top', `${Math.round(top)}px`);
   }
   async function start() {
-    host = document.createElement('div'); host.className = 'al-host'; host.tabIndex = -1; host.id = 'a-level';
+    host = document.createElement('div'); host.className = 'al-host'; host.tabIndex = -1; host.id = 'al-host';
     const shade = host.attachShadow({ mode: 'open' });
     shade.innerHTML = `<link rel="stylesheet" href="${base}al.css?v=${V}"><main><p class="al-wait">Loading…</p></main>`;
     const site = document.querySelector(me.dataset.after || 'main'); site ? site.after(host) : document.body.append(host);

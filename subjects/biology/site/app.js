@@ -8,7 +8,7 @@ import { renderLessonVisual } from '../src/curriculum/lesson-visuals.js';
 import { ART_MAP, ART_REPLACES } from './art/map.js?v=1';
 import { keyMark, canCheck, isNote, isLong } from './bmark.js?v=2';   // written answers marked at once by their mark-scheme points
 import { readPart, places, placeText, placeReset, partList, partBar, partEnd, mountParts, onePerTurn } from './parts.js?v=3';   // a lesson one part at a time
-import { notesSections, sqParts, sqHtml, sqMarks, fillArt, inline, figHtml } from './sq.js?v=2';   // subtopic lessons and exam-style questions (site/sub/)   // the drawn diagrams each lesson has (site/art/; the drawings load when a lesson opens)
+import { notesSections, sqParts, sqHtml, sqMarks, fillArt, inline, figHtml } from './sq.js?v=3';   // subtopic lessons and exam-style questions (site/sub/)   // the drawn diagrams each lesson has (site/art/; the drawings load when a lesson opens)
 
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

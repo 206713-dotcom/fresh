@@ -14,6 +14,7 @@ html[data-theme="sepia"] { --tone: #b98f4e; } html[data-theme="blueprint"] { --t
 /* the bar: the course, search, the main tools, and one Menu */
 .bar { gap: 12px; } .bar .tabs { flex: none; margin: 0; } .bar .search { flex: 1 1 200px; max-width: 420px; margin-right: auto; min-width: 0; }
 .bar .tool { flex: none; padding: 0 12px; gap: 7px; font-size: 15px; } .bar .tool svg { width: 19px; height: 19px; }
+@media (min-width: 1021px) { .bar .tabs { order: -1; } }
 .bar .tool:not(.is-on):not([aria-current]) { background: none; border-color: transparent; } .bar .tool:hover { background: #fff; }
 .biz-explore { position: relative; flex: none; } .biz-explore-btn { cursor: pointer; }
 .biz-explore-panel { position: absolute; z-index: 90; right: 0; top: calc(100% + 10px); width: min(860px, calc(100vw - 32px)); max-height: calc(100dvh - 140px); overflow: auto; padding: 22px 24px 24px; border-radius: 20px; background: var(--card, #fff); box-shadow: 0 2px 4px rgba(15, 40, 60, .08), 0 24px 60px rgba(15, 45, 70, .26); }
