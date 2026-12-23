@@ -423,7 +423,7 @@
     f3: [820, 10, 760, 450], k1: [838, 14, 806, 476], k2: [830, 26, 800, 450], k3: [940, 4, 540, 480], k4: [860, 40, 720, 440], mocks: [860, 40, 720, 440], cards: [836, 76, 780, 420], mine: [748, 46, 860, 460], figs: [850, 30, 720, 470],
   };
   const NAMES = { p4: 'f2', sk: 'k1' };
-  root.GeoArt = {
+  root.GeoArt = { K,
     look, PIC,
     pic(id, cls = 'qa') {
       id = NAMES[id] || id; const p = PIC[id], b = id === 'land' ? land() : body(id), [x, y, r, h] = p;

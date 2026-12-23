@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#79b8b3">
+<meta name="theme-color" content="#123a60">
 <meta name="description" content="Cambridge IGCSE Geography 0460 (2027–2029) on Fresh: Paper 1, Paper 2, Paper 4 and the skills, lesson by lesson, with questions marked here and 64 sourced case studies to choose from.">
 <title>Geography | Fresh</title>
 <link rel="stylesheet" href="../chemistry/fonts.css?v=quilio-2711">
@@ -16,8 +16,9 @@
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
 <link rel="stylesheet" href="../format.css?v=3">
-<link rel="stylesheet" href="css/calm.css?v=home3">
+<link rel="stylesheet" href="css/calm.css?v=wow1">
 <link rel="stylesheet" href="../start.css?v=1">
+<link rel="stylesheet" href="../wow.css?v=1">
 </head>
 <body>
 
@@ -44,22 +45,18 @@
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <a class="fresh-subject-title" href="#start">Geography</a>
 </nav>
- <div class="fst-in">
-  <div class="fst-top"><button type="button" class="fst-mb" data-fst-menu aria-controls="fstMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div>
-  <div class="fst-main">
-   <div class="fst-copy">
-     <p class="fst-label">Geography · IGCSE and A Level</p>
-     <h1>Read the land. Know your places.</h1>
-     <p class="fst-lede">Every point of the syllabus, with questions marked as you go.</p>
-     <a class="fst-go" id="fstGo" href="#geography"><span>Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-     <nav class="fst-pick is-words" id="stagePick" aria-label="Choose where to start"></nav>
+  <section class="wow" id="geoWow" aria-label="Read the land. Know your places.">
+   <div class="wow-scene" id="startPic" aria-hidden="true"></div>
+   <button type="button" class="fst-mb wow-menu" data-fst-menu aria-controls="fstMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+   <div class="wow-copy">
+     <p class="wow-label">Geography · IGCSE and A Level</p>
+     <h1>Read the land.<br>Know your places.</h1>
+     <p class="wow-line">Every point of the syllabus, with questions marked as you go.</p>
+     <a class="wow-go" id="fstGo" href="#geography"><span>Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <nav class="wow-pick" id="stagePick" aria-label="Choose where to start"></nav>
    </div>
-   <figure class="fst-pic">
-    <div class="fst-art" id="startPic" aria-hidden="true"></div>
-    <figcaption class="fst-cap"><button type="button" data-fst-step="-1" aria-label="Previous picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><b id="picName" aria-live="polite"></b><button type="button" data-fst-step="1" aria-label="Next picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></figcaption>
-   </figure>
-  </div>
- </div>
+   <input class="geo-time" type="range" min="0" max="99" value="46" aria-label="Time of day in the picture">
+  </section>
  <div class="fst-in fst-more"><nav class="fst-cards" id="fstCards" aria-label="More in Geography"></nav></div>
 </section>
 <nav class="fst-menu" id="fstMenu" aria-label="Everything in Geography" hidden>
@@ -112,8 +109,9 @@
 <script defer src="js/parse.js?v=3"></script>
 <script defer src="js/kw.js?v=2"></script>
 <script defer src="js/land.js?v=2"></script>
-<script defer src="js/scenes.js?v=2"></script>
+<script defer src="js/scenes.js?v=3"></script>
 <script defer src="../start.js?v=1"></script>
-<script defer src="js/app.js?v=m113"></script>
+<script defer src="../wow.js?v=1"></script>
+<script defer src="js/app.js?v=wow1"></script>
 </body>
 </html>

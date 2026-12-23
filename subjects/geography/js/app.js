@@ -157,16 +157,14 @@
   const reportBtn = where => `<button type="button" class="chip report" data-report="${esc(where)}">Report a mistake</button>`;
 
   /* ---------- start screen ---------- */
-  const PICS = [['land', 'From the mountains to the sea'], ...Array.from({ length: 10 }, (_, i) => ['t' + (i + 1), ''])];   // the picture on the first screen: the land, then one for each topic
-  let picAt = 'land';
-  function picSet(id) {
-    picAt = id; const T = TOPIC[(+id.slice(1) <= 5 ? 'paper1-t' : 'paper2-t') + id.slice(1)];
-    $('#startPic').innerHTML = pic(id, ''); $('#picName').innerHTML = T ? `<a href="#${T.hash}">${T.n} ${esc(T.title)}</a>` : PICS[0][1];
+  let picOn = null;   // the picture on the first screen (js/wow.js), loaded the first time this screen is shown
+  function picShow() {
+    if (picOn) return; picOn = document.createElement('script'); picOn.src = 'js/wow.js?v=1'; picOn.onload = () => { window.geoPic = window.GeoWow.start($('#startPic')); }; document.head.append(picOn);
   }
   function startShow() {
     startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
     const last = BY[store.get('geo.last', '')]; FreshStart.go(last && { href: '#' + last.id, code: last.code, title: last.title });
-    if (!$('#startPic').children.length) { picSet('land'); FreshStart.scene({ order: PICS.map(p => p[0]), now: () => picAt, set: picSet }); }
+    picShow();
     FreshStart.cards([
       ['#cases', pic('mine', ''), 'Case studies', `${GEO.dse[0].options.length} to choose from for each of the ${GEO.dse.length} examples.`],
       ['#mocks', pic('mocks', ''), 'Mock papers', 'A full Paper 1, 2 or 4, with a timer you can pause.'],
@@ -175,7 +173,7 @@
   }
   function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; fitQ(); }
   function paint() {
-    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><small>${{ p1: 'Physical', p2: 'Human', p4: 'Investigations', sk: 'Maps, graphs' }[S.id] || ''}</small></a>`).join('') + '<a href="#a-level"><b>A Level</b><small>Years 12–13</small></a>';
+    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}">${S.label}</a>`).join('') + '<a href="#a-level">A Level</a>';
     $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
   }
 

@@ -65,3 +65,9 @@
   .gc-main > section { padding: 18px 16px; } .gc-row .gc-grid, .gc-dse .gc-grid { gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .gc-card { padding: 10px 11px; } .gc-card strong { font-size: 15.5px; } .gc-card span { font-size: 14px; } .block-list .topic-no { padding: 10px; } .block-list .topic-no > .qa { max-height: 92px; } .gc-place { grid-template-columns: 34% minmax(0, 1fr); } .chip, .gfig-tool, .gfig-btn, .gfig-ch button { min-height: 40px; } .lect-list a { min-height: 46px; } .rail a { min-height: 42px; align-items: center; } .crumbs { gap: 2px 6px; } .crumbs a { padding: 9px 0; }
   .gc-mine li { padding: 12px 16px; } .fig-page .page-head > .qa { display: none; } .ps-cta-card > .qa { height: 104px; } .lect-nav { grid-template-columns: minmax(0, 1fr); } .lect-nav a:last-child { text-align: left; } .lect-nav > span { display: none; }
 }
+
+/* the picture that fills the first screen (js/wow.js) */
+#start .wow { --wow-top: 54px; --wow-sky: #14385c; --wow-go: #ffce54; --wow-go-ink: #16283a; touch-action: pan-y; cursor: grab; } #start .wow.is-drag { cursor: grabbing; user-select: none; }
+#start .wow h1 { white-space: nowrap; font: 400 clamp(44px, 6.1vw, 132px)/1 Jost, system-ui, sans-serif; letter-spacing: -.025em; color: inherit; } @media (max-width: 860px) and (orientation: portrait), (max-width: 620px) { #start .wow h1 { font-size: clamp(36px, 11.2vw, 88px); } } #start .wow-copy { text-shadow: 0 1px 18px rgba(8, 24, 48, .35); } #start .wow-copy a { text-shadow: none; }
+.geo-time { position: absolute; z-index: 2; left: 50%; bottom: 22px; width: min(320px, 60vw); transform: translateX(-50%); accent-color: #ffce54; opacity: 0; pointer-events: none; } .geo-time:focus-visible { opacity: 1; pointer-events: auto; outline: 3px solid #fff; outline-offset: 6px; border-radius: 6px; }
+#start .fst-more { padding-top: 26px; }
