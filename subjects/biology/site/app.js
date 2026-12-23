@@ -7,7 +7,7 @@ import { defaults, valid, KEY, mistakes as logMistakes } from '../src/state.js';
 import { renderLessonVisual } from '../src/curriculum/lesson-visuals.js';
 import { ART_MAP, ART_REPLACES } from './art/map.js?v=1';
 import { keyMark, canCheck, isNote, isLong } from './bmark.js?v=2';   // written answers marked at once by their mark-scheme points
-import { readPart, places, placeText, placeReset, partList, partBar, partEnd, mountParts, onePerTurn } from './parts.js?v=3';   // a lesson one part at a time
+import { readPart, places, placeText, placeReset, partList, partBar, mountParts, onePerTurn } from './parts.js?v=4';   // a lesson one part at a time
 import { notesSections, sqParts, sqHtml, sqMarks, fillArt, inline, figHtml } from './sq.js?v=3';   // subtopic lessons and exam-style questions (site/sub/)   // the drawn diagrams each lesson has (site/art/; the drawings load when a lesson opens)
 
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -38,11 +38,29 @@ topics.forEach(t => { t.name = OFFICIAL[t.n - 1] || t.title; TOPIC[t.id] = t; })
 const lessonsOf = t => lessons.filter(l => l.topicId === t.id && eligible(l));
 const BY = {}; lessons.forEach(l => BY[l.id] = l);
 const allLessons = () => topics.flatMap(t => lessonsOf(t));
-const hueOf = t => `--hue:var(--ch${(t.n - 1) % 6})`;
+// each family of topics has its own deep colour (calm.css: --f text, --g ground, --d deeper ground, --s soft fill)
+const FAMILY = { cell: [1, 2, 3], fuel: [4, 5, 12], plant: [6, 8], body: [7, 9, 11, 13], mind: [10, 14, 15], gene: [16, 17, 18], eco: [19, 20, 21] };
+const toneOf = f => `--hue:var(--f-${f});--ground:var(--g-${f});--deep:var(--d-${f});--soft:var(--s-${f})`;
+const hueOf = t => toneOf(Object.keys(FAMILY).find(k => FAMILY[k].includes(t.n)));
+const PAGE_TONE = { practice: 'gene', flashcards: 'body', films: 'mind', lab: 'cell', practicals: 'cell', simulations: 'eco', definitions: 'plant', 'level-test': 'mind', record: 'cell', exams: 'fuel', diagrams: 'plant', mistakes: 'body', progress: 'cell', planner: 'eco', coverage: 'mind' };
 // the pictures: a microscope's view for each topic (plates/, drawn by plates/make.mjs), one for each tool
 const art = n => Array.isArray(n) ? `<span class="qa is-row" aria-hidden="true">${n.map(x => `<img src="site/plates/${x}.svg?v=1" alt="" width="400" height="400">`).join('')}</span>` : `<img class="qa" src="site/plates/${n}.svg?v=1" alt="" width="400" height="400">`;
 const cover = t => ({ art: `site/plates/t${String(t.n).padStart(2, '0')}.svg?v=1` });   // a film's cover shows its topic's picture
 const topicArt = t => art('t' + String(t.n).padStart(2, '0')).replace('class="qa"', 'class="qa" loading="lazy"');
+// a lesson's card: a closer look at one place of its topic's picture
+const LOOKS = [[50, 46], [40, 42], [60, 42], [58, 58], [41, 58], [50, 34], [38, 50], [62, 50]];
+const closeUp = (t, i) => { const [x, y] = LOOKS[i % LOOKS.length]; return `<span class="closeup" style="--x:${x}%;--y:${y}%" aria-hidden="true"><img src="${cover(t).art}" alt="" width="400" height="400" loading="lazy"></span>`; };
+/* moving about, the same on every Fresh site (../../nav.js): the bar on phones, the last card of a lesson, the arrow keys. A lesson shown
+   one part at a time goes on to its next part, then to the next lesson; after a topic's last lesson comes the next topic's first. */
+function navTo(l, names, at) {
+  if (!window.FreshNav) return; const t = TOPIC[l.topicId], ls = lessonsOf(t), all = allLessons(), k = all.indexOf(l), up = { href: '#' + t.id, title: `${t.n} ${t.name}` };
+  const link = x => x && { href: '#' + x.id, code: num(x), title: x.title, pic: topicArt(TOPIC[x.topicId]) }, part = i => ({ href: `#${l.id}/${i + 1}`, title: names[i] });
+  const lists = ls.map(x => ({ ...link(x), done: !!loadState().read[x.id], on: x === l })), prev = link(all[k - 1]), next = link(all[k + 1]);
+  if (!names) { FreshNav.lesson({ head: '.lect-head h1', up, code: num(l), title: l.title, list: lists, prev, next }); return; }
+  const seen = (places(store)[l.id] || {}).seen || [], more = at < names.length - 1;
+  FreshNav.lesson({ head: '.part-bar, .lect-head h1', up, code: `${at + 1}/${names.length}`, title: names[at], list: names.map((h, i) => ({ ...part(i), code: i + 1, done: i !== at && seen.includes(h), on: i === at })), prev: at ? part(at - 1) : prev, next: more ? part(at + 1) : next });
+  const w = $('.fn-next small', view); if (w && more) w.textContent = `Next part, ${at + 2} of ${names.length}`;
+}
 const num = l => { if (l.code) return l.code; const t = TOPIC[l.topicId], i = lessonsOf(t).indexOf(l); return i < 0 ? t.n + '.' + (lessons.filter(x => x.topicId === t.id).indexOf(l) + 1) : t.n + '.' + (i + 1); };
 const firstSentence = s => { const m = /^(.+?[.!?])(\s|$)/.exec(String(s || '')); return m ? m[1] : String(s || ''); };
 const secsOf = l => (l.sections || []).filter(x => x[2] !== 'supplement' || extended());
@@ -190,8 +208,8 @@ function vSub(l, o = {}) {
     <header class="lect-head has-qa">${topicArt(t)}<div class="lect-tags"><span class="tag">0610 ${esc(l.code)}</span>${l.tier === 'supplement' ? '<span class="code-chip ext">Extended</span>' : ''}<span>${l.minutes} min read</span>${sqs.length ? `<span>${plural(sqs.length, 'exam question')}</span>` : ''}${cards.length ? `<span>${plural(cards.length, 'flashcard')}</span>` : ''}${films.length ? `<span class="film-dot">${plural(films.length, 'film')}</span>` : ''}${mods.length ? '<span class="live-dot">Live</span>' : ''}</div><h1>${esc(l.title)}</h1><div class="first-look"><span class="lbl">First look</span>${inline(x.first || l.body)}</div></header>
     ${resumed ? `<p class="part-resume">This is where you stopped last time. <a href="#${l.id}/1">Start again from part 1</a></p>` : ''}
     ${whole ? `<div class="sec-chips" role="group" aria-label="Jump to a section"><button type="button" class="chip" data-whole="0">Show one part at a time</button>${names.map((z, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(z)}</button>`).join('')}</div>` : partBar(l.id, names)}
-    ${steps.map((z, i) => `<section class="lpart ${z.cls}"${whole || i + 1 === start ? '' : ' hidden'}>${i ? '' : filmsHtml + sylHtml}<h2 id="sec-${i + 1}" data-secno="${i + 1}"><i>${i + 1}</i><span>${esc(z.h)}</span></h2>${z.html}${whole ? '' : partEnd(l.id, names, i)}</section>`).join('')}
-    <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}" rel="prev"><small>Previous · ${num(prev)}</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}" rel="next"><small>Next · ${num(next)}</small><b>${esc(next.title)}</b></a>` : nextT ? `<a href="#${nextT.id}"><small>Next topic · ${nextT.n}</small><b>${esc(nextT.name)}</b></a>` : '<span></span>'}</nav></article>
+    ${steps.map((z, i) => `<section class="lpart ${z.cls}"${whole || i + 1 === start ? '' : ' hidden'}>${i ? '' : filmsHtml + sylHtml}<h2 id="sec-${i + 1}" data-secno="${i + 1}"><i>${i + 1}</i><span>${esc(z.h)}</span></h2>${z.html}</section>`).join('')}
+    <div data-fn-end></div></article>
     <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${whole ? names.map((z, i) => `<a href="#${l.id}/${i + 1}" data-sec="${i + 1}"><span>${i + 1}. ${esc(z)}</span></a>`).join('') : partList(l.id, names)}<button type="button" class="chip" data-whole="${whole ? 0 : 1}">${whole ? 'Show one part at a time' : 'Show the whole lesson'}</button></div></aside></div>`;
   CUR = { l };
   requestAnimationFrame(() => { const on = $('.rail.side a.is-on', view), box = on && on.closest('.rail'); if (box && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, on.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 3); });
@@ -208,7 +226,8 @@ function vSub(l, o = {}) {
     if (qsHost) { qsHost.innerHTML = qs.map((q, j) => qHtml(q, j + 1)).join(''); wirePractice(qsHost, id => qs.find(q => q.id === id)); if (!whole) onePerTurn(qsHost, [...qsHost.children], j => done1[qs[j].id]); }
     deckWire(el, cards);
   };
-  const p = mountParts($('.lecture', view), { id: l.id, names, store, start, open, whole });
+  const p = mountParts($('.lecture', view), { id: l.id, names, store, start, open, whole, turned: at => navTo(l, names, at) });
+  if (whole) navTo(l);
   if (p) { PARTS = p; cleanups.push(() => { p.stop(); PARTS = null; }); if (o.part ? o.keep : start > 1) { try { history.replaceState(history.state, '', `#${l.id}${start > 1 ? '/' + start : ''}`); } catch (e) { } } }
   else if (o.part > 1 && !o.keep) requestAnimationFrame(() => { const h = $('#sec-' + o.part); if (h) h.scrollIntoView({ block: 'start', behavior: 'instant' }); });
   // (the slots are found now: if the student has moved on by the time the drawings arrive, they go nowhere)
@@ -444,10 +463,10 @@ function tierSwitch() { return `<span class="seg tier-seg" role="group" aria-lab
 function vBoard() {
   document.title = 'Fresh Biology'; S = loadState();
   const all = topics.flatMap(lessonsOf), d = all.filter(l => S.read[l.id]).length;
-  view.innerHTML = `<div class="page">${crumbs([['#start', 'Biology'], ['', 'IGCSE']])}<div class="stage-head"><header class="page-head has-qa">${art(['t06', 't09', 't02'])}<p class="kicker">Cambridge IGCSE 0610</p><h1>IGCSE Biology</h1><p>Pick a topic, then a lesson. Everything is numbered the way the syllabus numbers it.</p><div class="hm-row"><a class="chip" href="#quick">Key notes ${ARROW}</a></div></header>
+  view.innerHTML = `<div class="page">${crumbs([['#start', 'Home'], ['', 'Biology']])}<div class="stage-head"><header class="page-head has-qa">${art(['t17', 't06', 't09', 't16', 't02'])}<p class="kicker">Cambridge IGCSE 0610</p><h1>IGCSE Biology</h1><p>Pick a topic, then a lesson. Everything is numbered the way the syllabus numbers it.</p><div class="hm-row"><a class="chip" href="#quick">Key notes ${ARROW}</a></div></header>
     <div class="stage-meta"><span>${d} of ${all.length} lessons done</span><div class="meter"><i style="--v:${Math.round(d / Math.max(1, all.length) * 100)}%"></i></div><span>${plural(topics.length, 'topic')} · ${plural(questions.length, 'question')}</span></div></div>
     ${resumeRow()}
-    ${topics.map(t => { const ls = lessonsOf(t); return `<section class="topic panel" style="${hueOf(t)}"><div class="topic-no has-qa">${topicArt(t)}<b>${t.n}</b></div><div class="topic-main"><h2><a href="#${t.id}">${esc(t.name)}</a><small>${plural(ls.length, 'lesson')}</small></h2><ol class="lect-list">${ls.map(l => `<li><a href="#${l.id}"><span class="tick${S.read[l.id] ? ' is-done' : ''}">${S.read[l.id] ? TICK : ''}</span><b>${num(l)}</b><span>${esc(l.title)}</span></a></li>`).join('')}</ol></div></section>`; }).join('')}
+    <nav class="scopes" aria-label="Topics">${topics.map(t => { const ls = lessonsOf(t), n = ls.filter(l => S.read[l.id]).length; return `<a class="scope" href="#${t.id}" style="${hueOf(t)};--v:${Math.round(n / Math.max(1, ls.length) * 100)}"><span class="scope-eye">${topicArt(t)}</span><i>${t.n}</i><b>${esc(t.name)}</b><small>${n && n === ls.length ? `${TICK} All done` : n ? `${n} of ${ls.length} lessons done` : plural(ls.length, 'lesson')}</small></a>`; }).join('')}</nav>
     <div class="ps-cta">${[['practice', 'paper', 'Practice', 'Exam questions on any topic, marked as you go.'], ['lab', 'lab', 'Biology Lab', 'The Paper 5 and 6 practicals, done on screen.'], ['exams', 'label', 'Exam papers', 'The six 0610 papers and what each one asks.'], ['flashcards', 'cards', 'Flashcards', 'Missed cards come back soon, known ones later.']].map(([h, a, n, w]) => `<a class="ps-cta-card panel has-qa" href="#${h}">${art(a)}<b>${n}</b><span>${w}</span></a>`).join('')}</div>${TRY}</div>`;
   tryIt();
 }
@@ -477,7 +496,7 @@ function quickFill() {
     if (!document.body.contains(host)) return;
     const open = store.get('bio.qr.open', []);
     host.innerHTML = topics.map(t => { const d = QUICK[t.id]; if (!d) return ''; const subs = Object.keys(SUBS()).filter(k => k.split('.')[0] === String(t.n)); const cards = subs.map(k => d.subtopics && d.subtopics[k] ? quickCard(k, d.subtopics[k], t) : '').filter(Boolean); if (!cards.length) return ''; const n = cards.join('').split('<li').length - 1;
-      return `<details class="qr-topic" data-t="${t.id}" style="${hueOf(t)}"${open.includes(t.id) ? ' open' : ''}><summary><b>${t.n}</b><span>${esc(t.name)}</span><i>${plural(cards.length, 'subtopic')} · ${plural(n, 'point')}</i></summary><div class="qr-grid">${cards.join('')}</div></details>`; }).join('') || '<p class="qr-wait">The quick notes could not be loaded. Check your connection and reload.</p>';
+      return `<details class="qr-topic" data-t="${t.id}" style="${hueOf(t)}"${open.includes(t.id) ? ' open' : ''}><summary>${topicArt(t)}<b>${t.n}</b><span>${esc(t.name)}</span><i>${plural(cards.length, 'subtopic')} · ${plural(n, 'point')}</i></summary><div class="qr-grid">${cards.join('')}</div></details>`; }).join('') || '<p class="qr-wait">The quick notes could not be loaded. Check your connection and reload.</p>';
     host.addEventListener('toggle', e => { if (!e.target.classList || !e.target.classList.contains('qr-topic')) return; store.set('bio.qr.open', $$('.qr-topic[open]', host).map(x => x.dataset.t)); }, true);
     const sec = $('#quick'), find = $('#qrFind');
     sec.addEventListener('click', e => { const b = e.target.closest('[data-qr]'); if (!b) return; const k = b.dataset.qr; if (k === 'print') { $$('.qr-topic', host).forEach(d => d.open = true); setTimeout(() => window.print(), 60); return; } $$('.qr-topic', host).forEach(d => d.open = k === 'open'); store.set('bio.qr.open', k === 'open' ? topics.map(t => t.id) : []); });
@@ -490,8 +509,8 @@ function vTopic(t) {
   const nConcepts = ls.reduce((a, l) => a + 1 + secsOf(l).length + moreOf(l).length, 0);
   view.innerHTML = `<div class="page" style="${hueOf(t)}">${crumbs([['#biology', 'Biology'], ['', 'Topic ' + t.n]])}<header class="page-head has-qa">${topicArt(t)}<p class="kicker">0610 · Topic ${t.n}</p><h1>${esc(t.name)}</h1><p>${plural(ls.length, 'lesson')} and ${plural(nConcepts, 'concept')}. Work through them in order.</p></header>
     ${filmOf(t) ? '<div id="topicFilm" class="topic-film"></div>' : ''}
-    <div class="cards">${ls.map(l => { const qn = qsOf(l).length, sc = secsOf(l); return `<a class="lcard panel" href="#${l.id}"><div class="lcard-top"><b>${num(l)}</b>${S.read[l.id] ? `<span class="tick is-done">${TICK}</span>` : modelsFor(l).length ? '<span class="live-dot">Live</span>' : l.tier === 'supplement' ? '<span class="code-chip ext">Extended</span>' : ''}</div><h3>${esc(l.title)}</h3><p>${esc(firstSentence(l.body))}</p>${sc.length ? `<ul>${sc.slice(0, 4).map(x => `<li>${esc(x[0])}</li>`).join('')}</ul>` : ''}<div class="lcard-foot">${!S.read[l.id] && placeText(store, l.id) ? `<span class="at-part">You are at ${placeText(store, l.id)}</span>` : ''}<span>${(l.minutes || 5) + moreOf(l).length * 2} min read</span><span>${plural(1 + sc.length + moreOf(l).length, 'concept')}</span><span>${plural(qn, 'question')}</span></div></a>`; }).join('')}</div>
-    <div class="hm-row" style="margin-top:14px"><a class="chip" href="#practice" data-prtopic="${t.id}">Practise Topic ${t.n} ${ARROW}</a><a class="chip" href="#flashcards" data-fctopic="${t.id}">Topic ${t.n} flashcards</a></div>
+    <div class="cards">${ls.map(l => { const qn = qsOf(l).length, sc = secsOf(l); return `<a class="lcard panel" href="#${l.id}">${closeUp(t, ls.indexOf(l))}<div class="lcard-top"><b>${num(l)}</b>${S.read[l.id] ? `<span class="tick is-done">${TICK}</span>` : modelsFor(l).length ? '<span class="live-dot">Live</span>' : l.tier === 'supplement' ? '<span class="code-chip ext">Extended</span>' : ''}</div><h3>${esc(l.title)}</h3><p>${esc(firstSentence(l.body))}</p>${sc.length ? `<ul>${sc.slice(0, 4).map(x => `<li>${esc(x[0])}</li>`).join('')}</ul>` : ''}<div class="lcard-foot">${!S.read[l.id] && placeText(store, l.id) ? `<span class="at-part">You are at ${placeText(store, l.id)}</span>` : ''}<span>${(l.minutes || 5) + moreOf(l).length * 2} min read</span><span>${plural(1 + sc.length + moreOf(l).length, 'concept')}</span><span>${plural(qn, 'question')}</span></div></a>`; }).join('')}</div>
+    <div class="go-row"><a href="#practice" data-prtopic="${t.id}">${art('paper')}<span><b>Practise Topic ${t.n}</b><small>Exam questions, marked as you go</small></span>${ARROW}</a><a href="#flashcards" data-fctopic="${t.id}">${art('cards')}<span><b>Topic ${t.n} flashcards</b><small>Say it, flip it, rate it</small></span>${ARROW}</a></div>
     <nav class="lect-nav" aria-label="Topics">${prev ? `<a href="#${prev.id}"><small>Topic ${prev.n}</small><b>${esc(prev.name)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Topic ${next.n}</small><b>${esc(next.name)}</b></a>` : '<span></span>'}</nav></div>`;
   mountFilm($('#topicFilm'), t);
 }
@@ -611,9 +630,9 @@ function vLesson(l) {
     ${lcards.length ? `<section class="block"><h2>Check yourself</h2><p class="sub">Say the answer out loud, then flip the card. Rate cards in <a href="#flashcards">Flashcards</a> to track your progress.</p>${deckHtml(lcards)}</section>` : ''}
     <section class="block"><h2>Your notes</h2><p class="sub">Private to this device.</p><textarea class="bio-notes" id="bioNotes" rows="4" aria-label="Your notes">${esc(S.notes[l.id] || '')}</textarea></section>
     <div class="done-row"><p>${done ? 'You have finished this lesson.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${done ? ' ghost' : ''}" data-act="done">${done ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
-    <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}" rel="prev"><small>Previous · ${num(prev)}</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}" rel="next"><small>Next · ${num(next)}</small><b>${esc(next.title)}</b></a>` : nextT ? `<a href="#${nextT.id}"><small>Next topic · ${nextT.n}</small><b>${esc(nextT.name)}</b></a>` : '<span></span>'}</nav></article>
+    <div data-fn-end></div></article>
     <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${names.map((s, i) => `<a href="#${l.id}" data-sec="${i + 1}"><span>${i + 1}. ${esc(s)}</span></a>`).join('')}</div></aside></div>`;
-  CUR = { l };
+  CUR = { l }; navTo(l);
   // the lesson list scrolls itself to this lesson, so "where am I" is visible straight away
   requestAnimationFrame(() => { const on = $('.rail.side a.is-on', view), box = on && on.closest('.rail'); if (box && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, on.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 3); });
   if (first) mountFilm($('#lessonFilm'), t);
@@ -685,12 +704,14 @@ function vCards() {
   cleanups.push(FreshCards.mount(view, {
     session: true, dirKey: 'bio.cards.dir', sizeKey: 'bio.cards.size', shufKey: 'bio.cards.shuf',
     kicker: 'Cambridge IGCSE Biology 0610', art: art('cards'), crumbs: crumbs([['#biology', 'Biology'], ['', 'Flashcards']]), cards: cardList(), startDeck: start || 'all',
-    decks: topics.filter(t => cardList().some(c => c.deck === t.id)).map(t => ({ key: t.id, label: t.name, short: 'Topic ' + t.n, hue: `var(--ch${(t.n - 1) % 6})` })),
+    decks: topics.filter(t => cardList().some(c => c.deck === t.id)).map(t => ({ key: t.id, label: t.name, short: 'Topic ' + t.n, hue: /--hue:([^;]+)/.exec(hueOf(t))[1] })),
     // ratings live in Biology's own saved state, so the Biology workspace and this page share them
     load: () => loadState().reviews,
     save: R => { const s = loadState(); for (const [id, r] of Object.entries(R)) { const old = s.reviews[id]; if (!old || old.due !== r.due) s.reviews[id] = { ...r, history: [...((old && old.history) || []), { rating: r.rating, at: r.last || Date.now() }] }; } saveState(s); },
     onRecall: c => points(2, 'Flashcard recalled', 'flashcard:' + c.id),
   }));
+  const dress = () => { const fc = $('.fcs', view), tag = fc && $('.fcs-front .fcs-tag', fc), m = tag && !fc.dataset.t && /(?:^|Topic )(\d{1,2})(?:\.| |$)/.exec(tag.textContent.trim()), t = m && topics.find(x => x.n === +m[1]); if (!t) return; fc.dataset.t = t.id; fc.setAttribute('style', hueOf(t)); $('.fcs-front', fc).insertAdjacentHTML('beforeend', topicArt(t)); };
+  const mo = new MutationObserver(dress); mo.observe(view, { childList: true, subtree: true }); cleanups.push(() => mo.disconnect()); dress();
 }
 function vTerms() {
   document.title = 'Definitions · Fresh Biology';
@@ -774,7 +795,7 @@ function route(o = {}) {
   if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
   if (h.startsWith('tool/')) h = h.slice(5); if (h.startsWith('/')) h = h.slice(1);   // old Biology links such as #/practicals open the native pages
   if (h === 'models') h = 'simulations'; if (h === 'terms') h = 'definitions';
-  markHere(h);
+  markHere(h); if (window.FreshNav) FreshNav.page(); view.style.cssText = toneOf(PAGE_TONE[h.split('/')[0]] || 'leaf');
   if (!h || h === 'start' || h === 'enter') return startShow();
   startHide();
   // the mistakes notebook, mocks and progress can hold exam-style question parts: their topic files load first
