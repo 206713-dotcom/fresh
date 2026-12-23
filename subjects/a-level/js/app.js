@@ -1,6 +1,6 @@
 /* Fresh A Level: the course pages, started by embed.js inside a subject's site. Addresses: #a-level (its topics; #a-level/as and
    #a-level/a2 open one level, #a-level/as/3 at topic 3) · #a-level/<lesson id> · #a-level/cards (flashcards of the definitions) ·
-   #a-level/test (mixed questions); the last two take a topic's number after them.
+   #a-level/test (mixed questions) · #a-level/practice (multiple choice, written questions and essays); the last three take a topic's number after them.
    The course page opens on a wide picture of the subject's own world after dark, and each topic's picture stands on a ground from the
    same world in the topic's own colour (worlds/<id>.js, drawn with js/kit.js; `tones` in js/subjects.js). Moving about (the bar on a
    phone, the end card, the arrow keys, Back to your place) is ../nav.js, as on every site.
@@ -13,7 +13,7 @@ window.AL_START = at => {
   const V = 10, KEY = 'fresh:alevel:v1', SUBJECTS = window.AL_SUBJECTS, P = window.ALParse, D = window.ALDraw, { esc } = D, W = window.AL_WORLD, K = window.AL_KIT;
   const $ = (s, el = main) => el.querySelector(s), $$ = (s, el = main) => [...el.querySelectorAll(s)];
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-  const saved = () => { let v; try { v = JSON.parse(localStorage.getItem(KEY)); } catch { /* private window */ } v = v && typeof v === 'object' ? v : {}; for (const k of ['best', 'last', 'cards']) if (!v[k] || typeof v[k] !== 'object') v[k] = {}; return v; };
+  const saved = () => { let v; try { v = JSON.parse(localStorage.getItem(KEY)); } catch { /* private window */ } v = v && typeof v === 'object' ? v : {}; for (const k of ['best', 'last', 'cards', 'practice']) if (!v[k] || typeof v[k] !== 'object') v[k] = {}; return v; };
   const save = fn => { const v = saved(); fn(v); try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private window */ } };
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const PASS = .7;   // of a lesson's multiple choice
@@ -89,7 +89,7 @@ window.AL_START = at => {
         ${done ? `<div class="meter" style="--at:${Math.round(done / all.length * 100)}%">${done} of ${plural(all.length, 'lesson')} done<i></i></div>` : ''}</div></div></header>
       <div class="wrap"><div class="bar"><nav class="switch" aria-label="First or second year"><a href="#a-level/as" ${lv === 'AS' ? 'aria-current="true"' : ''}>AS Level<small>first year</small></a><a href="#a-level/a2" ${lv === 'A2' ? 'aria-current="true"' : ''}>A Level<small>second year</small></a></nav><p>${plural(T.length, 'topic')}, ${n ? `${n} of ` : ''}${plural(L.length, 'lesson')}${n ? ' done' : ''}</p></div>
       <div class="topics">${T.map(t => `<section class="topic panel th${all1(t) ? ' full' : ''}${t.lessons.length < 4 ? ' few' : ''}" id="t${esc(t.n)}" style="--hue:${tone(s, d, t)}"><div class="tno">${stage(f, topicArt(s, d, t))}<b class="no">${esc(t.n)}</b></div><div class="in"><h3><span>${rich(t.title)}</span><small>${some(t) ? `${some(t)} of ${t.lessons.length} done` : plural(t.lessons.length, 'lesson')}</small></h3><ol class="list">${t.lessons.map(row).join('')}</ol></div></section>`).join('')}</div>
-      <div class="cards"><a class="panel th" style="--hue:${s.hue}" href="#a-level/test">${stage(f, s.art.test)}<div><b>Mixed questions</b><span>Ten at a time from any topic, marked as you go.</span></div></a><a class="panel th" style="--hue:${s.hue2}" href="#a-level/cards">${stage(f, s.art.cards)}<div><b>Flashcards</b><span>Every definition, the ones you know least first.</span></div></a></div>
+      <div class="cards"><a class="panel th" style="--hue:${s.hue}" href="#a-level/practice">${stage(f, s.art.test)}<div><b>Practice</b><span>Multiple choice, written questions and essays, marked as you go.</span></div></a><a class="panel th" style="--hue:${s.hue}" href="#a-level/test">${stage(f, s.art.test)}<div><b>Mixed questions</b><span>Ten at a time from any topic, marked as you go.</span></div></a><a class="panel th" style="--hue:${s.hue2}" href="#a-level/cards">${stage(f, s.art.cards)}<div><b>Flashcards</b><span>Every definition, the ones you know least first.</span></div></a></div>
       ${s.papers ? `<details class="fold panel"><summary>The exam papers${s.years ? ` (${esc(s.years)})` : ''}</summary>${table([['Paper', 'Time', 'Marks', 'What it tests'], ...s.papers.map(p => p.map(String))])}</details>` : ''}</div>`;
     const to = at && $(`#t${CSS.escape(at)}`); if (to) to.classList.add('here'); return to;
   }
@@ -106,7 +106,7 @@ window.AL_START = at => {
     const nav = me.t.lessons, asks = g.c.length + g.q.length + g.e.length, code = s.code.split(' and ')[lv === 'A2' ? 1 : 0] || s.code;
     const toc = [...secs.map((x, i) => x.h && [`n${i + 1}`, `${x.n}`, x.h]).filter(Boolean), ['watch', '', 'Watch out'], ['marks', '', 'What earns the marks'], ['check', '', 'Check yourself']].map(([to, n, t]) => `<button type="button" data-to="${to}">${n ? `<i>${n}</i>` : ''}<span>${rich(t)}</span></button>`).join('');
     main.innerHTML = `<div class="wrap"><div class="lesson th" style="--hue:${tone(s, d, me.t)}">
-      <details class="rail side" ${host.clientWidth > 980 ? 'open' : ''}><summary>${esc(LEVEL[lv])}, topic ${esc(me.t.n)}</summary><nav aria-label="Lessons in this topic"><b>${rich(me.t.title)}</b><ol>${nav.map(l => `<li><a href="#a-level/${l.id}" ${l.id === id ? 'aria-current="page"' : ''} class="${state(s, l.id)}"><i>${esc(l.id)}</i><span>${rich(l.title)}</span></a></li>`).join('')}</ol><hr><a href="#a-level/${lv.toLowerCase()}">All ${esc(LEVEL[lv])} topics</a><a href="#a-level/test/${esc(me.t.n)}">Questions on topic ${esc(me.t.n)}</a><a href="#a-level/cards/${esc(me.t.n)}">Flashcards for topic ${esc(me.t.n)}</a></nav></details>
+      <details class="rail side" ${host.clientWidth > 980 ? 'open' : ''}><summary>${esc(LEVEL[lv])}, topic ${esc(me.t.n)}</summary><nav aria-label="Lessons in this topic"><b>${rich(me.t.title)}</b><ol>${nav.map(l => `<li><a href="#a-level/${l.id}" ${l.id === id ? 'aria-current="page"' : ''} class="${state(s, l.id)}"><i>${esc(l.id)}</i><span>${rich(l.title)}</span></a></li>`).join('')}</ol><hr><a href="#a-level/${lv.toLowerCase()}">All ${esc(LEVEL[lv])} topics</a><a href="#a-level/test/${esc(me.t.n)}">Questions on topic ${esc(me.t.n)}</a><a href="#a-level/cards/${esc(me.t.n)}">Flashcards for topic ${esc(me.t.n)}</a><a href="#a-level/practice/${esc(me.t.n)}">Practice for topic ${esc(me.t.n)}</a></nav></details>
       <article class="sheet">${band(f, topicArt(s, d, me.t), crumbs(`/${lv.toLowerCase()}`, [`${me.t.n} ${note(me.t.title)}`, place(s, d, me)]), `<p class="tags"><b>${esc(code)} ${esc(id)}</b><span>${me.mins} min read</span><span>${plural(asks, 'question')}</span></p><h1>${rich(g.title)}</h1>${me.blurb ? `<p class="say">${rich(me.blurb)}</p>` : ''}`)}
       <div class="body"><div class="first"><p class="lbl">First look</p><p>${rich(g.s)}</p></div>
       <details class="rail toc-in"><summary>In this lesson</summary>${toc}</details>
@@ -220,6 +220,129 @@ window.AL_START = at => {
     show();
   }
 
+  /* ---------- practice: every question in the course, read once and kept for the visit ---------- */
+  let indexOf = null;
+  const practiceIndex = s => indexOf || (indexOf = (async () => {
+    const d = await course(s), T = await Promise.all(d.topics.map(t => topicText(s, t)));
+    const out = { d, mcq: [], written: [], essay: [], lessons: 0 };
+    d.topics.forEach((t, ti) => {
+      const parsed = T[ti]; if (!parsed) return;
+      parsed.lessons.forEach(l => {
+        out.lessons++;
+        const at = { topic: t.n, topicTitle: t.title, lesson: l.id, lessonTitle: l.title };
+        l.c.forEach((q, i) => out.mcq.push({ ...q, ...at, key: `${t.n}/${l.id}/c${i}` }));
+        l.q.forEach((q, i) => out.written.push({ ...q, ...at, key: `${t.n}/${l.id}/q${i}` }));
+        l.e.forEach((q, i) => out.essay.push({ ...q, ...at, key: `${t.n}/${l.id}/e${i}` }));
+      });
+    });
+    return out;
+  })().catch(e => { indexOf = null; throw e; }));
+
+  async function practice(s, n) {
+    const [idx, f] = await Promise.all([practiceIndex(s), pictures(s)]), d = idx.d, topics = d.topics;
+    let topic = n && topics.some(t => t.n === n) ? n : '', mode = 'mcq';
+    main.innerHTML = `<div class="wrap th" style="--hue:${s.hue}">${band(f, s.art.test, crumbs('', ['Practice']), `<h1>Practice</h1><p class="say">${idx.mcq.length} multiple choice, ${idx.written.length} written and ${idx.essay.length} essay questions from ${plural(idx.lessons, 'lesson')}, marked as you go.</p>`)}<div class="narrow">
+      <label class="pick">Topic <select data-topic><option value="">Every topic</option>${topics.map(t => `<option value="${esc(t.n)}" ${t.n === topic ? 'selected' : ''}>${esc(t.n)} ${esc(note(t.title))}</option>`).join('')}</select></label>
+      <div class="modes" role="tablist" aria-label="Practice type">
+        <button type="button" role="tab" data-mode="mcq"><b>Multiple choice</b><small>${idx.mcq.length} questions, right or wrong</small></button>
+        <button type="button" role="tab" data-mode="written"><b>Written questions</b><small>${idx.written.length} with mark schemes and model answers</small></button>
+        <button type="button" role="tab" data-mode="essay"><b>Essays</b><small>${idx.essay.length} with plans and model paragraphs</small></button>
+      </div>
+      <p class="practice-stat" role="status"></p>
+      <section class="quiz" data-practice></section>
+    </div></div>`;
+    plain1();
+    const box = $('[data-practice]'), stat = $('.practice-stat');
+    const showStat = () => {
+      const p = saved().practice || {}, bits = [];
+      if (p.mcq && p.mcq.asked) bits.push(`Multiple choice: ${p.mcq.right} of ${p.mcq.asked} in your last set`);
+      if (p.written && p.written.done) bits.push(`Written: ${p.written.score} of ${p.written.out} marks over ${plural(p.written.done, 'answer')}`);
+      if (p.essay && p.essay.done) bits.push(`Essays: ${p.essay.score} of ${p.essay.out} marks over ${plural(p.essay.done, 'essay')}`);
+      stat.textContent = bits.join(' · ');
+    };
+    const pool = arr => arr.filter(q => !topic || q.topic === topic);
+    const startMcq = list => {
+      const start = () => {
+        const qs = shuffle(list.slice()).slice(0, Math.min(10, list.length)).map(q => ({ ...q, from: [q.lessonTitle, `#a-level/${q.lesson}`] })), a = [];
+        quiz(box, qs, a, null, (right, asked) => { save(v => { v.practice.mcq = { right, asked, day: today() }; }); showStat(); }, '<button class="btn" type="button" data-newset>New set</button>');
+      };
+      box.onclick = e => { if (e.target.closest('[data-newset]')) start(); };
+      start();
+    };
+    const startWritten = list => {
+      const ans = list.map(q => ({ q, t: '', res: null }));
+      const saveIt = () => save(v => { let done = 0, score = 0, out = 0; ans.forEach(x => { if (!x.res) return; done++; score += x.res.score; out += x.q.k; }); v.practice.written = { done, score, out, day: today() }; });
+      const out = i => {
+        const x = ans[i], q = x.q, r = x.res, o = $('.out', box), hit = r.hits.filter(Boolean).length, missed = r.hits.length - hit;
+        o.innerHTML = `<p class="got">${r.score} out of ${q.k} marks</p><p class="hint">${hit} of ${plural(r.hits.length, 'mark scheme point')} hit${missed ? `, ${missed} missed` : ''}.${r.score >= q.k ? ' Full marks.' : ' Read the missed points, then try again.'}</p><h4>Mark scheme</h4><ul class="marks">${q.p.map((p, k) => `<li class="${r.hits[k] ? 'hit' : 'miss'}"><b>${r.hits[k] ? 'Hit' : 'Missed'}</b> <span>${rich(p[0])}</span>${p[1] ? `<small>${rich(p[1])}</small>` : ''}</li>`).join('')}</ul><details open><summary>Model answer</summary>${q.a.split('\n').map(y => `<p>${rich(y)}</p>`).join('')}</details>`;
+      };
+      const put = i => {
+        const x = ans[i], q = x.q;
+        $('.body', box).innerHTML = `<p class="ask" tabindex="-1">${rich(q.q)} <i>[${plural(q.k, 'mark')}]</i></p><p class="from"><a href="#a-level/${q.lesson}">From ${esc(q.lesson)}: ${rich(q.lessonTitle)}</a></p><textarea rows="${Math.min(8, 2 + q.k)}" aria-label="Your answer"></textarea><p class="row"><button class="btn" type="button" data-mark>Mark my answer</button>${i + 1 < ans.length ? '<button class="btn soft" type="button" data-next>Next question</button>' : ''}</p><div class="out" role="status"></div>`;
+        $('textarea', box).value = x.t;
+        if (x.res) out(i);
+      };
+      const go = steps(box, { title: 'Written questions', n: ans.length, tone: i => ans[i].res ? 'did' : '', body: put });
+      box.oninput = e => { if (e.target.matches('textarea')) ans[go.at()].t = e.target.value; };
+      $('.body', box).onclick = e => {
+        const b = e.target.closest('button'); if (!b) return;
+        const i = go.at(), x = ans[i];
+        if (b.dataset.next) return go.show(i + 1, true);
+        if (!('mark' in b.dataset)) return;
+        const text = x.t; if (text.trim().split(/\s+/).filter(Boolean).length < 3) { $('.out', box).innerHTML = '<p>Write an answer first, in a sentence or two.</p>'; return; }
+        x.res = P.mark(x.q, text); saveIt(); out(i); go.pips(); showStat();
+      };
+    };
+    const startEssay = list => {
+      const ans = list.map(q => ({ q, t: '', res: null }));
+      const saveIt = () => save(v => { let done = 0, score = 0, out = 0; ans.forEach(x => { if (!x.res) return; done++; score += x.res.score; out += x.q.k; }); v.practice.essay = { done, score, out, day: today() }; });
+      const recalc = x => { x.res.score = Math.min(x.q.k, x.res.hits.filter(Boolean).length); };
+      const tally = i => {
+        const x = ans[i], q = x.q, r = x.res, got = $('.got', box); if (got) got.textContent = `${r.score} out of ${q.k} marks`;
+        $$('.plan li', box).forEach((li, k) => { const on = !!r.hits[k]; li.classList.toggle('hit', on); li.classList.toggle('miss', !on); const b = $('b', li); if (b) b.textContent = on ? 'Hit' : 'Missed'; });
+      };
+      const out = i => {
+        const x = ans[i], q = x.q, r = x.res, o = $('.out', box);
+        o.innerHTML = `<p class="got">${r.score} out of ${q.k} marks</p><p class="hint">${r.auto ? 'Marked by key words, so check it: tick a point you made in other words, untick one you did not.' : 'Marked by you: tick each plan point your essay covered, then compare with the model paragraphs.'}</p><h4>Plan</h4><ul class="plan">${q.p.map((p, k) => `<li class="${r.hits[k] ? 'hit' : 'miss'}"><label><input type="checkbox" data-p="${k}" ${r.hits[k] ? 'checked' : ''}><span><b>${r.hits[k] ? 'Hit' : 'Missed'}</b> ${rich(p[0])}</span></label></li>`).join('')}</ul><details open><summary>Model paragraphs</summary>${q.a.split('\n').map(y => `<p>${rich(y)}</p>`).join('')}</details>`;
+      };
+      const put = i => {
+        const x = ans[i], q = x.q;
+        $('.body', box).innerHTML = `<p class="ask" tabindex="-1">${rich(q.q)} <i>[essay, ${plural(q.k, 'mark')}]</i></p><p class="from"><a href="#a-level/${q.lesson}">From ${esc(q.lesson)}: ${rich(q.lessonTitle)}</a></p><textarea rows="9" aria-label="Your essay"></textarea><p class="row"><button class="btn" type="button" data-mark>Compare with the plan</button>${i + 1 < ans.length ? '<button class="btn soft" type="button" data-next>Next question</button>' : ''}</p><div class="out" role="status"></div>`;
+        $('textarea', box).value = x.t;
+        if (x.res) out(i);
+      };
+      const go = steps(box, { title: 'Essays', n: ans.length, tone: i => ans[i].res ? 'did' : '', body: put });
+      box.oninput = e => { if (e.target.matches('textarea')) ans[go.at()].t = e.target.value; };
+      box.onchange = e => {
+        if (!e.target.matches('[data-p]')) return;
+        const i = go.at(), x = ans[i]; if (!x.res) return;
+        x.res.hits[+e.target.dataset.p] = e.target.checked; recalc(x); saveIt(); tally(i); showStat();
+      };
+      $('.body', box).onclick = e => {
+        const b = e.target.closest('button'); if (!b) return;
+        const i = go.at(), x = ans[i], q = x.q;
+        if (b.dataset.next) return go.show(i + 1, true);
+        if (!('mark' in b.dataset)) return;
+        const text = x.t; if (text.trim().split(/\s+/).filter(Boolean).length < 3) { $('.out', box).innerHTML = '<p>Write an answer first, in a few sentences.</p>'; return; }
+        const marked = P.mark(q, text), auto = q.p.some(p => p[1]), hits = auto ? marked.hits.slice() : q.p.map(() => false);
+        x.res = { hits, score: auto ? marked.score : 0, auto };
+        if (!auto) recalc(x);
+        saveIt(); out(i); go.pips(); showStat();
+      };
+    };
+    const draw = () => {
+      box.onclick = null; box.oninput = null; box.onchange = null; box.innerHTML = '';
+      $$('.modes button').forEach(b => { const on = b.dataset.mode === mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      const list = pool(idx[mode]);
+      if (!list.length) { box.innerHTML = `<p class="al-wait">No ${mode === 'mcq' ? 'multiple-choice' : mode} questions in this topic yet.</p>`; return; }
+      if (mode === 'mcq') startMcq(list); else if (mode === 'written') startWritten(list); else startEssay(list);
+      showStat();
+    };
+    $('[data-topic]').onchange = e => { topic = e.target.value; draw(); };
+    $$('.modes button').forEach(b => { b.onclick = () => { mode = b.dataset.mode; draw(); }; });
+    draw();
+  }
+
   /* ---------- the address ---------- */
   let turn = 0, was = false;
   const s = SUBJECTS.find(x => x.id === id);
@@ -228,7 +351,7 @@ window.AL_START = at => {
   async function open(returning) {
     const mine = ++turn, [, a, b] = decodeURIComponent(location.hash.slice(1)).split('/'); let to;
     document.title = `A Level ${s.name} | Fresh`;
-    try { to = await (a === 'cards' ? cards(s, b) : a === 'test' ? test(s, b) : level(a) ? subject(s, a.toUpperCase(), b) : a ? lesson(s, a) : subject(s)); }
+    try { to = await (a === 'cards' ? cards(s, b) : a === 'test' ? test(s, b) : a === 'practice' ? practice(s, b) : level(a) ? subject(s, a.toUpperCase(), b) : a ? lesson(s, a) : subject(s)); }
     catch { if (mine === turn) { main.innerHTML = '<p class="al-wait">This page did not load. Check your connection. <button class="btn" type="button">Try again</button></p>'; $('button').onclick = () => open(); } }
     if (mine !== turn) return; const course = !a || level(a); if (course) plain1();
     if (returning) scrollTo({ top: returning, behavior: 'instant' });   // Back: to the place the student left (nav.js)

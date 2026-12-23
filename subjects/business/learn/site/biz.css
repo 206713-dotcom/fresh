@@ -523,6 +523,15 @@ html.dark:root body .fresh-subject-bar a:focus-visible { outline-color: var(--gr
   .ai-card[data-state="missing"] [data-ai-note] { display: none; }
   .ai-card[data-state="missing"] .ai-act, .ai-card[data-state="downloaded"] .ai-act { grid-column: 1 / -1; }
 }
+
+/* Phones: the Local AI banner's small print sits below the download button, and
+   its right edge reaches into the fixed Game pill / GIS Points chip stack at the
+   bottom right. Keep it narrow enough to clear both horizontally at every scroll
+   position without hiding or truncating any of the text. Tablets and desktop are
+   unchanged. */
+@media (max-width: 760px) {
+  .ai-card[data-ai] .ai-act [data-ai-size] { max-width: 190px; }
+}
 /* Hand-picked cases in Exam practice */
 .pr-note { margin: -4px 0 14px; font-size: 14px; line-height: 1.5; color: var(--ink-2); max-width: 70ch; } .pr-note b { color: var(--ink); font-weight: 600; }
 .seg .pr-best::before { content: "★"; margin-right: 5px; color: #b08a1e; }

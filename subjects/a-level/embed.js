@@ -1,5 +1,5 @@
 /* Fresh A Level, inside a subject's own site. One line in the site's head puts the course there:
-     <script src="../a-level/embed.js?v=4" data-subject="biology"></script>      (before the site's own scripts)
+     <script src="../a-level/embed.js?v=11" data-subject="biology"></script>      (before the site's own scripts)
    data-look: a page of the site whose type to copy, where the first <main> does not have it.
    and the site's menu links to #a-level. Addresses: #a-level (the topics), #a-level/4.1 (a lesson), #a-level/cards, #a-level/test.
    Nothing else is loaded until one of them opens. The page then stands where the site's own page was, under the site's own bar:
@@ -9,10 +9,21 @@
    data-after: where to stand, for a site that draws its own <main> anew on every page. data-hide: what else of the site to put away while A Level is open. data-show: a bar the site keeps hidden on its start screen. */
 (() => {
   'use strict';
-  const V = 10, me = document.currentScript, base = new URL('.', me.src).href, id = me.dataset.subject, root = document.documentElement;
+  const V = 11, me = document.currentScript, base = new URL('.', me.src).href, id = me.dataset.subject, root = document.documentElement;
   const HIDE = ['main:not(.al-host)', me.dataset.hide].filter(Boolean).join(','), SHOW = me.dataset.show || '';
   const mine = () => /^#a-level(\/|$)/.test(location.hash);
   let host = null, engine = null, title = '';
+  // while A Level is open, the IGCSE scripts already on the page must not fetch their question banks
+  let releaseBanks = () => {};
+  if (window.fetch) {
+    const real = window.fetch.bind(window), held = [];
+    window.fetch = (input, init) => {
+      const url = typeof input === 'string' ? input : (input && input.url) || '';
+      if (mine() && /paper[12]-index\.json(?:\.gz)?(?:[?#]|$)/.test(url)) return new Promise((ok, no) => held.push(() => real(input, init).then(ok, no)));
+      return real(input, init);
+    };
+    releaseBanks = () => { if (!mine()) while (held.length) held.shift()(); };
+  }
 
   const css = document.createElement('style');
   css.textContent = `html.al-on :is(${HIDE}) { display: none !important; } html:not(.al-on) .al-host { display: none; } html.al-on :is(.fn-bar, .fn-sheet) { --tone: var(--al-tone, #1673dc); } .al-host { display: block; min-height: 80vh; outline: none; }`;
@@ -35,7 +46,7 @@
   async function start() {
     host = document.createElement('div'); host.className = 'al-host'; host.tabIndex = -1; host.id = 'al-host';
     const shade = host.attachShadow({ mode: 'open' });
-    shade.innerHTML = `<link rel="stylesheet" href="${new URL('../nav.css', base)}?v=1"><link rel="stylesheet" href="${base}al.css?v=${V}"><main><p class="al-wait">Loading…</p></main>`;
+    shade.innerHTML = `<link rel="stylesheet" href="${new URL('../nav.css', base)}?v=1"><link rel="stylesheet" href="${base}al.css?v=${V}"><div class="al-beta" role="status">A Level is still in beta.</div><p class="al-note" role="status" aria-live="polite"></p><main><p class="al-wait">Loading…</p></main>`;
     const site = document.querySelector(me.dataset.after || 'main'); site ? site.after(host) : document.body.append(host);
     look();
     let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => root.classList.contains('al-on') && look(), 80); }).observe(root, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] });
@@ -47,13 +58,30 @@
   const ready = f => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', f, { once: true }) : f();
   function turn(returning) {
     const on = mine(), was = root.classList.contains('al-on');
-    if (!on) { if (was) { root.classList.remove('al-on'); if (title) document.title = title; if (window.FreshNav) FreshNav.page(); } return; }
+    if (!on) { releaseBanks(); if (was) { root.classList.remove('al-on'); if (title) document.title = title; if (window.FreshNav) FreshNav.page(); } return; }
     if (!was) { ready(() => { title = document.title; }); ready(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))); }   // closes the menu it was opened from
     root.classList.add('al-on');
     ready(() => { (engine = engine || start()).then(go => go(returning), () => { engine = null; host.shadowRoot.querySelector('main').innerHTML = '<p class="al-wait">The A Level lessons did not load. Check your connection, then open them again.</p>'; host.remove(); }); });
   }
   // before the site's own listener, so that it leaves these addresses alone
   addEventListener('hashchange', e => { turn(mine() && window.FreshNav && FreshNav.went()); if (mine()) e.stopImmediatePropagation(); mark(); }, true);
+  // A Level keeps the student: the site's own menus (header, phone bar, Menu panel) must not jump to an IGCSE route
+  const tip = () => {
+    const sr = host && host.shadowRoot; if (!sr) return;
+    let el = sr.querySelector('.al-note');
+    if (!el) { el = document.createElement('p'); el.className = 'al-note'; el.setAttribute('role', 'status'); sr.append(el); }
+    el.textContent = "That's part of the IGCSE course. Tap the IGCSE tab to use it.";
+    el.classList.add('on'); clearTimeout(tip.t); tip.t = setTimeout(() => el.classList.remove('on'), 3500);
+  };
+  addEventListener('click', e => {
+    if (!mine() || !e.target || !e.target.closest) return;
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href') || '';
+    if (/^#a-level(\/|$)/.test(h) || a.matches('[data-tool="igcse"]') || a.closest('.tabs')) return;   // the course tabs still work
+    // Planner is a page navigation (../../../planner.html), not a hash, so it has its own branch
+    if (/(^|\/)planner\.html(?:[?#]|$)/.test(h)) { e.preventDefault(); e.stopPropagation(); tip(); return; }
+    e.preventDefault(); e.stopPropagation(); tip();
+  }, true);
   // one place lit in the site's menus: A Level while it is open. The site lights its own again when the student goes back to it.
   const mark = () => {
     const on = mine(); barOut();

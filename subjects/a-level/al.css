@@ -22,6 +22,12 @@ main { display: block; zoom: var(--z, 1); padding: 0 0 150px; outline: none; ove
 h1, h2, h3, h4 { margin: 0; font-family: var(--ui); font-weight: 400; line-height: 1.2; text-wrap: balance; overflow-wrap: break-word; } h1 { font-weight: var(--h1, 350); letter-spacing: -.015em; } p { margin: 0; } ol, ul { margin: 0; padding: 0; list-style: none; } a { color: var(--on); }
 sup, sub { font-size: .72em; line-height: 0; } code, pre { font: 500 .86em/1.6 var(--mono); font-variant-ligatures: none; } code { padding: 1px 5px; border-radius: 5px; background: var(--tint); }
 .al-wait { padding: 60px 14px; text-align: center; color: var(--ink-2); }
+/* the persistent beta notice, a sibling of <main>, below the site bar */
+.al-beta { position: sticky; top: var(--top, 0px); z-index: 45; display: flex; align-items: center; justify-content: center; padding: 7px clamp(12px, 3cqw, 28px); border-bottom: 1px solid var(--line); background: var(--tint); color: var(--ink); font: 500 14px/1.35 var(--ui); letter-spacing: .01em; text-align: center; }
+/* the note that says a site menu link belongs to IGCSE */
+.al-note { position: fixed; left: 50%; bottom: max(88px, calc(env(safe-area-inset-bottom) + 72px)); z-index: 260; width: max-content; max-width: min(440px, calc(100vw - 32px)); margin: 0; padding: 11px 18px; border-radius: 16px; background: var(--b1); color: #fff; box-shadow: var(--lift); font: 500 15px/1.4 var(--ui); text-align: center; opacity: 0; pointer-events: none; transform: translate(-50%, 10px); transition: opacity .25s ease, transform .25s ease; }
+.al-note.on { opacity: 1; transform: translate(-50%, 0); }
+
 .zb { font-family: "XY Brush", "Kaiti SC", "KaiTi", serif; } .zs { font-family: "XY Song", "Songti SC", "SimSun", serif; font-weight: 700; }
 
 /* 2. the wide picture of the course page; the band with a topic's picture on every other page; buttons */
@@ -55,7 +61,7 @@ sup, sub { font-size: .72em; line-height: 0; } code, pre { font: 500 .86em/1.6 v
 .in { min-width: 0; padding: 20px 26px 16px; } .in h3 { display: flex; gap: 14px; align-items: baseline; justify-content: space-between; font-size: 27px; color: var(--on); } .in h3 small { flex: none; font: 400 16px var(--ui); color: var(--ink-2); }
 .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 10px; } .few .list { grid-template-columns: minmax(0, 1fr); } .list li { border-top: 1px solid var(--line); } .list a { display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 8px 6px; border-radius: 10px; color: inherit; text-decoration: none; font: 400 17px/1.3 var(--ui); } .list a:hover { background: var(--tint); } .list b { min-width: 2em; font-weight: 500; font-size: 16px; color: var(--on); font-variant-numeric: tabular-nums; } .list span { flex: 1; min-width: 0; } .list em { font: 500 15px var(--ui); color: var(--ink-2); } .list [data-go] { background: var(--tint); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--hue) 55%, transparent); } .hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .tick { flex: none; width: 22px; height: 22px; border: 1.7px solid color-mix(in srgb, var(--hue) 55%, var(--card)); border-radius: var(--tk, 50%); } .done .tick { border: 0; background: var(--good); } .done .tick::after { content: ""; display: block; width: 5px; height: 10px; margin: 4px auto; border: solid var(--card); border-width: 0 2.4px 2.4px 0; rotate: 42deg; }
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 32px 0 20px; } .cards a { display: grid; grid-template-columns: clamp(150px, 19cqw, 260px) 1fr; overflow: hidden; color: inherit; text-decoration: none; transition: box-shadow .2s; } .cards a:hover { box-shadow: var(--lift); } .cards .stage { position: relative; inset: auto; min-height: 156px; } .cards .pic { inset: 14px; } .cards a > div:last-child { align-self: center; padding: 14px 24px; } .cards b { display: block; font: 500 22px/1.3 var(--ui); color: var(--on); } .cards span { font-size: 17px; line-height: 1.4; color: var(--ink-2); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; margin: 32px 0 20px; } .cards a { display: grid; grid-template-columns: clamp(150px, 19cqw, 260px) 1fr; overflow: hidden; color: inherit; text-decoration: none; transition: box-shadow .2s; } .cards a:hover { box-shadow: var(--lift); } .cards .stage { position: relative; inset: auto; min-height: 156px; } .cards .pic { inset: 14px; } .cards a > div:last-child { align-self: center; padding: 14px 24px; } .cards b { display: block; font: 500 22px/1.3 var(--ui); color: var(--on); } .cards span { font-size: 17px; line-height: 1.4; color: var(--ink-2); }
 .fold { padding: 0 clamp(16px, 3cqw, 32px); } .fold summary, .out summary { padding: 16px 0; font: 500 18px/1.4 var(--ui); color: var(--on); cursor: pointer; } .fold .al-tb { margin-bottom: 24px; }
 
 /* 4. a lesson: a white sheet between two quiet lists */
@@ -92,6 +98,33 @@ blockquote { margin: 0 0 18px; padding: 18px 24px; border-radius: 16px; backgrou
 textarea { display: block; width: 100%; padding: 13px 15px; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 14px; background: var(--card); color: inherit; font: inherit; resize: vertical; } .out { margin-top: 14px; } .got { font: 400 24px/1.3 var(--ui); } .out label { display: flex; gap: 12px; padding: 8px 0; cursor: pointer; } input { flex: none; width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--hue); } .hint { font-size: 16px; color: var(--ink-2); } .out details p + p { margin-top: 10px; }
 .pick { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-bottom: 14px; font: 500 16px var(--ui); } select { min-height: 44px; max-width: 100%; padding: 0 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font: 500 16px var(--ui); }
 .band + .narrow { padding-top: 24px; } .wrap > .band { border-radius: var(--r); box-shadow: var(--soft); } .narrow { max-width: 940px; margin: 0 auto; } .narrow .quiz { margin: 0; border: 0; box-shadow: var(--soft); } .flash { display: grid; align-content: center; justify-items: center; gap: 18px; min-height: 330px; padding: clamp(24px, 5cqw, 56px); text-align: center; } .flash .t { font: 350 clamp(30px, 4cqw, 46px)/1.12 var(--ui); } .flash .d p { max-width: 32em; margin-bottom: 10px; font-size: 1.15em; } .flash .d a { font: 400 16px var(--ui); } .count { margin-top: 14px; text-align: center; font: 400 16px var(--ui); color: var(--ink); }
+/* practice: three kinds of question, one topic filter, and the marked points */
+.modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+.modes button { display: grid; gap: 2px; align-content: center; min-height: 64px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); font: 500 17px/1.25 var(--ui); text-align: left; cursor: pointer; }
+.modes button small { font: 400 13px/1.3 var(--ui); color: var(--ink-2); }
+.modes button:hover { border-color: var(--on); }
+.modes button.is-on { background: var(--fill); border-color: transparent; color: #fff; }
+.modes button.is-on small { color: color-mix(in srgb, #fff 82%, transparent); }
+:host(.night) .modes button.is-on { color: #0a1410; }
+:host(.night) .modes button.is-on small { color: color-mix(in srgb, #0a1410 78%, transparent); }
+.practice-stat { margin: 0 0 12px; font: 400 15px/1.4 var(--ui); color: var(--ink-2); }
+.practice-stat:empty { display: none; }
+.marks, .plan { display: grid; gap: 8px; margin: 10px 0 14px; padding: 0; list-style: none; }
+.marks li, .plan li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.marks li b, .plan li b { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; font: 600 12px/1.5 var(--ui); letter-spacing: .02em; text-transform: uppercase; vertical-align: 1px; }
+.marks li.hit, .plan li.hit { border-color: color-mix(in srgb, var(--good) 45%, var(--card)); background: var(--exam); }
+.marks li.hit b, .plan li.hit b { background: var(--good); color: #fff; }
+.marks li.miss, .plan li.miss { border-color: color-mix(in srgb, var(--bad) 40%, var(--card)); background: color-mix(in srgb, var(--bad) 7%, var(--card)); }
+.marks li.miss b, .plan li.miss b { background: color-mix(in srgb, var(--bad) 82%, #000); color: #fff; }
+.marks li small { display: block; margin-top: 3px; font: 400 14px/1.4 var(--ui); color: var(--ink-2); }
+.plan li label { display: flex; gap: 10px; align-items: flex-start; padding: 0; cursor: pointer; }
+.plan li input { margin-top: 3px; }
+.out h4 { margin: 14px 0 4px; font: 500 17px/1.3 var(--ui); color: var(--on); }
+@container (max-width: 620px) {
+  .modes { grid-template-columns: minmax(0, 1fr); }
+  .modes button { min-height: 52px; }
+}
+
 .zh { --serif: "Source Serif 4", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", serif; --ui: "Jost", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; } .zh :is(.notes h3, dfn, dt, th) { font-family: var(--serif); }   /* Jost draws pinyin wrongly */
 
 /* 7. wide, narrow, print */
