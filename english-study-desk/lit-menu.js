@@ -1,12 +1,12 @@
-/* The Literature Desk's menu: six groups by what a student is revising, in one list. The same list draws the bar's
-   menu (here and on subjects/english-literature.html), the home page's "Start here" cards and the hero's Explore panel,
+/* The Literature Desk's menu: six groups by what a student is revising, in one list. The same list draws the bar and its
+   Menu (here and on subjects/english-literature.html), the tools under each part of the course and the Practice page,
    so a new page or tool needs one line in GROUPS and shows in all of them.
    An item is [name, what it is for, address, icon]; with no "what it is for" it is a small link at the end. */
 const LitMenu = (() => {
-  const onDesk = !!document.getElementById("history-home");
+  const onDesk = !!document.getElementById("search-dialog");
   const DESK = onDesk ? "" : "../english-study-desk/";
   const GROUPS = [
-    { id: "poems", name: "Poems", title: "Songs of Ourselves", c: "#1e8a4f", icon: "settlement",
+    { id: "poems", name: "Poems", title: "Songs of Ourselves", c: "#2f9560", icon: "poem",
       about: "Every set poem: what it says, how it says it and how to write about it.", items: [
       ["Review the set poems", "Each poem at a glance, themes, pairs and a quick quiz", "#poems", "review"],
       ["Line by line", "Tap any line for its meaning, methods and themes", "#anthology", "skills"],
@@ -14,7 +14,7 @@ const LitMenu = (() => {
       ["Poem flashcards", "Quotations, methods and themes, Volume 1 first", "#cards/v1", "quiz"],
       ["Poetry writing practice", "Timed questions on the Volume 1 poems", "#timed/volume-1", "practice"],
       ["Who wrote which poem?", "", "#mcq/volume-1"], ["Poetry techniques quiz", "", "#mcq/poetry"]] },
-    { id: "novel", name: "Novel", title: "Hullabaloo in the Guava Orchard", c: "#2f7fc4", icon: "topics",
+    { id: "novel", name: "Novel", title: "Hullabaloo in the Guava Orchard", c: "#3b82c4", icon: "topics",
       about: "The novel chapter by chapter, then as a whole.", items: [
       ["Chapter by chapter", "25 lessons: what happens, key analysis, diagrams", "#t/hbc", "topics"],
       ["Review the whole novel", "The story in five parts, themes, people, quotations", "#novel", "review"],
@@ -22,21 +22,21 @@ const LitMenu = (() => {
       ["Chapter videos", "One short film for each chapter", "#videos/hullabaloo", "video"],
       ["Practise the quotations", "Explain one Hullabaloo quotation at a time", "#quotes/hullabaloo", "quiz"],
       ["400 chapter questions", "", "#timed/bank-hullabaloo"], ["Study guide", "", "#texts/hullabaloo"], ["All prose lessons", "", "#course/prose"], ["Recall quiz", "", "#mcq/hullabaloo"]] },
-    { id: "play", name: "Play", title: "A Midsummer Night’s Dream", c: "#c0612b", icon: "exhibitions",
+    { id: "play", name: "Play", title: "A Midsummer Night’s Dream", c: "#c9713c", icon: "exhibitions",
       about: "The play act by act, then its characters, themes and staging.", items: [
       ["Act by act", "Five lessons: what happens and how it is staged", "#t/md", "topics"],
       ["Characters, themes and staging", "The whole play, and how to answer on it", "#t/mds", "review"],
       ["Scene videos", "One illustrated film for each scene", "#videos/midsummer", "video"],
       ["Drama writing practice", "Timed questions on the play", "#timed/midsummer", "practice"],
       ["Study guide", "", "#texts/midsummer"], ["Recall quiz", "", "#mcq/midsummer"], ["Staging quiz", "", "#practice/drama"]] },
-    { id: "essays", name: "Essays", long: "Unseen & essays", title: "Unseen texts and essay writing", c: "#8a4fb8", icon: "practice",
+    { id: "essays", name: "Essays", long: "Unseen & essays", title: "Unseen texts and essay writing", c: "#8b62c0", icon: "practice",
       about: "How to plan and write an answer, and how to read a text you have never seen.", items: [
       ["Writing essays", "Argument, structure, quotations, context and timing", "#t/essays", "practice"],
       ["Unseen poems and prose", "How to read a new text, step by step", "#t/unseen", "skills"],
       ["Essay reference", "Techniques, vocabulary and paragraph plans to look up", "#reference", "economy"],
       ["Model answers", "Sample responses, with why they work", "#writing", "review"],
       ["Unseen writing practice", "", "#timed/unseen"], ["Unseen quiz", "", "#practice/unseen"], ["Reading rooms and essay tools", "", "../study-workspaces/?subject=literature#coverage"]] },
-    { id: "practise", name: "Practise", title: "Writing, quizzes and cards", c: "#b7791f", icon: "quiz",
+    { id: "practise", name: "Practice", title: "Writing, quizzes and cards", c: "#b9822a", icon: "quiz",
       about: "On every text. Questions you miss are kept until you get them right.", items: [
       ["Exam practice", "Write timed answers to exam-style questions", "#timed", "practice"],
       ["Key notes", "Every poem, the novel and the play in short points", "../subjects/key-notes/#english-literature", "topics"],
@@ -44,22 +44,37 @@ const LitMenu = (() => {
       ["Flashcards", "Flip, rate and come back when each card is due", "#cards", "quiz"],
       ["MCQs", "Quick recall, one question at a time", "#mcq", "quiz"],
       ["Quote practice", "Explain one quotation at a time", "#quotes", "settlement"],
-      ["Short skills quizzes", "", "#practice"], ["Quick practice page", "", "../subjects/english-literature.html"]] },
-    { id: "more", name: "More", title: "Your work and the exam", c: "#1e8a4f", icon: "more",
+      ["Practice page and skills quizzes", "", "#practice"], ["Quick practice page", "", "../subjects/english-literature.html"]] },
+    { id: "more", name: "More", title: "Your work and the exam", c: "#2f8f86", icon: "more",
       about: "", items: [
       ["Search", "Find a poem, a chapter, a term or a page", "search", "skills"],
       ["My progress", "Your lessons, scores and poems studied", "#progress", "review"],
-      ["Every lesson", "The whole course, in order", "#course", "topics"],
+      ["Course", "Every topic and lesson, in order", "#course", "topics"],
+      ["Planner", "Your mock revision timetable", "../planner.html", "planner"],
       ["A Level", "Every set text of Cambridge 9695, in lessons of their own", "#a-level", "topics"],
       ["Exam guide", "The papers, your exam year and Cambridge’s own files", "#syllabus", "practice"],
-      ["Home", "", "#home"], ["Exam strategies", "", "#strategies"], ["Resources and glossary", "", "#resources"], ["Set texts", "", "#texts"], ["All videos", "", "#videos"],
+      ["Exam strategies", "", "#strategies"], ["Resources and glossary", "", "#resources"], ["Set texts", "", "#texts"], ["All videos", "", "#videos"],
       ["English competitions", "", "../subjects/english-competitions.html"], ["Course settings", "", "#history-settings"], ["About and contact", "", "#about"]] },
   ];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const url = h => h[0] === "#" ? DESK + h : h;
-  const icon = name => name === "more"
-    ? '<svg class="gallery-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"></path></svg>'
-    : `<svg class="gallery-icon" aria-hidden="true" focusable="false"><use href="#gallery-icon-${name}"></use></svg>`;
+  const ICON = {
+    poem: "M6 4.500h9.500a2 2 0 0 1 2 2V19a1.5 1.5 0 0 1-1.5 1.500H8a2 2 0 0 1-2-2zM9 9h5.500M9 12.500h5.500M9 16h3",
+    topics: "M12 6.500C9.5 4.800 6.5 4.600 3.5 5.400v13c3-.8 6-.6 8.5 1.100 2.5-1.700 5.5-1.900 8.5-1.100v-13c-3-.8-6-.6-8.5 1.100zm0 0v13",
+    exhibitions: "M4 6c3-1.200 6-1.200 9 0v6c0 3.5-2 6-4.5 7C6 18 4 15.5 4 12zM7 10h.01M10.5 10h.01M7 14.200c1 .8 2.200.8 3.200 0M15 8c2-.6 3.5-.5 5 0v5c0 3-1.5 5-4 6",
+    skills: "M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15.5 15.5 20 20",
+    practice: "M4 20l1-4.500L16 4.5 19.5 8 8.5 19zM14 6.5 17.5 10M12 20h8",
+    quiz: "M5 4.500h14v15H5zM8.5 12l2.200 2.200 4.800-4.700",
+    review: "M6.5 4h11v16l-5.5-4-5.5 4z",
+    settlement: "M9.5 7C7 8 5.5 10 5.5 13.500V17h5v-5h-2.500c0-2 .8-3 2.5-3.800zM18.5 7c-2.5 1-4 3-4 6.500V17h5v-5H17c0-2 .8-3 2.5-3.800z",
+    economy: "M5 4.500h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3zM9 9h6M9 13h4",
+    video: "M3.5 5.500h17v13h-17zM10.5 9.500l4 2.5-4 2.500z",
+    cards: "M7 4h12.500v10H7zM4.5 8v9a2 2 0 0 0 2 2h10",
+    level: "M2.5 9.5 12 5l9.5 4.500L12 14zM6.5 11.600V16c1.5 1.400 3.300 2 5.5 2s4-.6 5.5-2v-4.400M21.5 9.500V15",
+    planner: "M4 5.500h16V20H4zM4 10h16M8.5 3.500v4M15.5 3.500v4M8.5 14l2 2 4-3.5",
+    more: "M4 7h16M4 12h16M4 17h16",
+  };
+  const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${ICON[name] || ICON.topics}"/></svg>`;
 
   /* ---------- which group a page belongs to ---------- */
   const STAGE = { poetry: "poems", prose: "novel", drama: "play", skills: "essays" };
@@ -76,82 +91,57 @@ const LitMenu = (() => {
       "a-level": "more", progress: "more", syllabus: "more", strategies: "more", resources: "more", about: "more" }[raw] || "";
   }
 
-  /* ---------- the bar's menu ---------- */
+  /* ---------- the bar: the parts of the course, search, the main tools, and one Menu with everything ---------- */
+  const PART = { poems: "#course/poetry", novel: "#course/prose", play: "#course/drama", essays: "#course/skills", practise: "#practice" };
+  const TOOLS = [["Practice", "#practice", "quiz", "practise"], ["Flashcards", "#cards", "cards"], ["Videos", "#videos", "video"], ["A Level", "#a-level", "level"], ["Planner", "../planner.html", "planner"]];
   const nav = document.querySelector(".lit-menu");
-  const linkHtml = ([name, about, href, ic]) => {
-    const body = about ? `${icon(ic)}<span><b>${esc(name)}</b><small>${esc(about)}</small></span>` : esc(name);
-    return href === "search"
-      ? (onDesk ? `<button type="button" class="lm-item" data-lit-search>${body}</button>` : "")
-      : `<a class="${about ? "lm-item" : "lm-small"}" href="${esc(url(href))}">${body}</a>`;
-  };
-  function panelHtml(g) {
-    return `<p class="lm-title" id="lm-title-${g.id}">${esc(g.title)}</p><div class="lm-items">${g.items.filter(i => i[1]).map(linkHtml).join("")}</div><div class="lm-rest">${g.items.filter(i => !i[1]).map(linkHtml).join("")}</div>`;
+  const itemHtml = ([name, about, href]) => href === "search"
+    ? (onDesk ? `<li><button type="button" data-lit-search>${esc(name)}</button></li>` : "")
+    : `<li><a${about ? "" : ' class="is-small"'} href="${esc(url(href))}"${about ? ` title="${esc(about)}"` : ""}>${esc(name)}</a></li>`;
+  const menu = () => document.getElementById("lit-menu-all"), button = () => nav.querySelector("[data-menu]");
+  function open(on) {
+    if (on) markMistakes();
+    menu().hidden = !on;
+    button().setAttribute("aria-expanded", String(!!on));
   }
-  const tabs = () => [...nav.querySelectorAll(".lm-tab")];
-  function open(tab) {
-    for (const t of tabs()) {
-      const on = t === tab;
-      t.setAttribute("aria-expanded", String(on));
-      t.nextElementSibling.hidden = !on;
-    }
-    if (tab) markMistakes();
-  }
-  const opened = () => nav.querySelector('.lm-tab[aria-expanded="true"]');
   function markMistakes() {
-    const a = nav.querySelector('a[href$="#mistakes"] b'), n = window.LitMistakes ? LitMistakes.count() : 0;
+    const a = menu().querySelector('a[href$="#mistakes"]'), n = window.LitMistakes ? LitMistakes.count() : 0;
     if (a) a.innerHTML = "Mistakes to fix" + (n ? ` <i class="lm-n">${n}</i>` : "");
   }
   function mark() {
     if (!onDesk || !nav) return;
-    const now = groupOf(location.hash);
-    for (const t of tabs()) t.classList.toggle("is-on", t.dataset.group === now), t.dataset.group === now ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current");
-    for (const a of nav.querySelectorAll("a")) a.getAttribute("href") === location.hash ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    const now = groupOf(location.hash), at = location.hash.split("/")[0];
+    const tool = TOOLS.find(t => t[1] === at), group = tool && !tool[3] ? "" : now;   // Flashcards and Videos have places of their own in the bar
+    for (const a of nav.querySelectorAll(".bar a")) { const on = a.dataset.group ? a.dataset.group === group : a.getAttribute("href") === at; a.classList.toggle("is-on", on); on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); }
+    for (const a of menu().querySelectorAll("a")) a.getAttribute("href") === location.hash ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   }
   if (nav) {
-    nav.innerHTML = GROUPS.map(g => `<div class="lm-group" style="--c:${g.c}"><button type="button" class="lm-tab" data-group="${g.id}" aria-expanded="false" aria-controls="lm-${g.id}">${icon(g.icon)}<span>${g.long ? `<span class="lm-long">${esc(g.long)}</span><span class="lm-short">${esc(g.name)}</span>` : esc(g.name)}</span></button><div class="lm-panel" id="lm-${g.id}" role="group" aria-labelledby="lm-title-${g.id}" hidden>${panelHtml(g)}</div></div>`).join("");
+    nav.innerHTML = `<div class="bar"><div class="bar-parts">${GROUPS.filter(g => PART[g.id]).map(g => `<a class="tool part${g.id === "practise" ? " only-phone" : ""}" data-group="${g.id}" href="${url(PART[g.id])}" style="--c:${g.c}"><i aria-hidden="true"></i>${icon(g.icon)}<span>${esc(g.name)}</span></a>`).join("")}</div>
+      <div class="bar-tools">${onDesk ? `<button type="button" class="tool bar-search" data-lit-search>${icon("skills")}<span>Search</span></button>` : ""}${TOOLS.map(([name, href, ic, g]) => `<a class="tool"${g ? ` data-group="${g}"` : ""} href="${url(href)}">${icon(ic)}<span>${name}</span></a>`).join("")}</div>
+      <button type="button" class="tool" data-menu aria-expanded="false" aria-controls="lit-menu-all">${icon("more")}<span>Menu</span></button></div>
+      <div class="menu-all" id="lit-menu-all" hidden>${GROUPS.map(g => `<section style="--c:${g.c}"><h2>${esc(g.long || g.name)}</h2><ul>${g.items.map(itemHtml).join("")}</ul></section>`).join("")}</div>`;
     nav.addEventListener("click", e => {
-      const tab = e.target.closest(".lm-tab");
-      if (tab) return open(tab.getAttribute("aria-expanded") === "true" ? null : tab);
-      if (e.target.closest("a, [data-lit-search]")) open(null);
+      if (e.target.closest("[data-menu]")) return open(menu().hidden);
+      if (e.target.closest("a, [data-lit-search]")) open(false);
     });
-    document.addEventListener("keydown", e => {
-      const t = opened();
-      if (e.key !== "Escape" || !t) return;
-      open(null);
-      if (nav.contains(document.activeElement) || document.activeElement === document.body) t.focus();
-    });
-    document.addEventListener("pointerdown", e => { if (opened() && !nav.contains(e.target)) open(null); });
-    nav.addEventListener("focusout", e => { if (opened() && e.relatedTarget && !nav.contains(e.relatedTarget)) open(null); });
-    addEventListener("hashchange", () => { open(null); mark(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu().hidden) { open(false); button().focus(); } });
+    document.addEventListener("pointerdown", e => { if (!menu().hidden && !nav.contains(e.target)) open(false); });
+    nav.addEventListener("focusout", e => { if (!menu().hidden && e.relatedTarget && !nav.contains(e.relatedTarget)) open(false); });
+    addEventListener("hashchange", () => { open(false); mark(); });
   }
-  // any Search button (the menu's, the home page's) opens the search box that Course settings also has
+  // any Search button opens the search box
   document.addEventListener("click", e => { if (e.target.closest("[data-lit-search]")) document.getElementById("search-open")?.click(); });
+  document.addEventListener("keydown", e => { if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, textarea, select, [contenteditable]") || document.querySelector("dialog[open]")) return; const b = document.getElementById("search-open"); if (b) { e.preventDefault(); b.click(); } });
 
-  /* ---------- the home page ---------- */
-  // what the home page says about the course, counted from the course itself
-  function counts() {
-    const L = LitCourse, guides = Object.values(setTextGuides).reduce((n, g) => n + g.entries.length, 0);
-    const by = id => L.ALL.filter(l => l.stage === id).length;
-    return { lessons: L.ALL.length, topics: L.ORDER.length, poems: Object.values(anthologySets).reduce((n, s) => n + s.poems.length, 0),
-      films: L.ALL.length + guides, poetry: by("poetry"), prose: by("prose"), drama: by("drama"), skills: by("skills") };
-  }
-  // the covers on each card (look-plates.js): the poems, the novel's parts, the play's acts; none for a wide scene
-  const ART = { poems: ["v1-14", "v1-5", "v1-12", "v1-2", "v1-9"], novel: ["hb-1", "hb-2", "hb-3", "hb-4", "hb-5"], play: ["md-2", "md-3", "md-5"], essays: ["unseen", "essays", "pskills"], practise: [] };
-  function home() {
-    if (!onDesk || typeof LitCourse !== "object") return;
-    const n = counts();
-    document.querySelectorAll("[data-lit-n]").forEach(el => { el.textContent = n[el.dataset.litN] ?? ""; });
-    const grid = document.querySelector(".lit-start-grid");
-    if (grid) grid.innerHTML = GROUPS.filter(g => g.id !== "more").map(g => {
-      const [first, ...rest] = g.items.filter(i => i[1]);
-      return `<section class="lit-start-card" data-pick="${g.id}" style="--c:${g.c}" aria-labelledby="lit-start-${g.id}">${ART[g.id].length ? `<div class="lk-fan" aria-hidden="true">${ART[g.id].map(p => `<span class="lk-cover">${LitArt.plate(p)}</span>`).join("")}</div>` : `<div class="lk-fan is-scene" aria-hidden="true">${LitArt.scene(g.id)}</div>`}<header><h3 id="lit-start-${g.id}">${esc(g.long || g.name)}<small>${esc(g.title)}</small></h3></header><p>${esc(g.about)}</p>
-        <a class="lit-start-main" href="${esc(url(first[2]))}">${esc(first[0])} <span aria-hidden="true">→</span></a><ul>${rest.map(i => `<li><a href="${esc(url(i[2]))}">${esc(i[0])}</a></li>`).join("")}</ul></section>`;
-    }).join("");
-  }
-  home();
+  /* ---------- picture cards for a group's tools, on the course pages and the Practice page ---------- */
+  const PIC = { "#poems": "poems", "#anthology": "unseen", "#cards/v1": "cards", "#timed/volume-1": "exam", "#novel": "novel", "#videos/hullabaloo": "film", "#quotes/hullabaloo": "quotes", "#videos/midsummer": "film", "#timed/midsummer": "exam",
+    "#reference": "more", "#writing": "essays", "#timed": "exam", "../subjects/key-notes/#english-literature": "more", "#mistakes": "mistakes", "#cards": "cards", "#mcq": "practise", "#quotes": "quotes" };
+  const card = ([name, about, href], k) => `<a class="ps-cta-card" href="${esc(url(href))}" style="--hue:${GROUPS.find(g => g.id === k).c}">${LitArt.thing(PIC[href] || "more")}<b>${esc(name)}</b><span>${esc(about)}</span></a>`;
+  // a group's tools: its pages that are not lessons, which the course page already lists
+  const tools = id => GROUPS.find(g => g.id === id).items.filter(i => i[1] && PIC[i[2]]).map(i => card(i, id)).join("");
+  // chosen tools by address, from any group
+  const pick = list => list.map(h => { const g = GROUPS.find(x => x.items.some(i => i[1] && i[2] === h)); return card(g.items.find(i => i[2] === h), g.id); }).join("");
   mark();
-  // the Explore panel in the hero (drawn by course-editions/gallery.js): the first few of each group
-  const explore = GROUPS.map(g => [g.long || g.name, g.c, g.items.filter(i => i[1] && i[2] !== "search").slice(0, 3).map(([name, about, href, ic]) => [name, about, href, ic])]);
-  return { GROUPS, explore, groupOf, counts };
+  return { GROUPS, groupOf, tools, pick, mark };
 })();
 window.LitMenu = LitMenu;

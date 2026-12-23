@@ -2,9 +2,9 @@
    four-step plan that lights up the step to do now. Route: #exams (also #exam, #mocks).
    The mock date is saved on this device only (dt.mockdate). The real papers' times and marks come from
    site/content/papers.json through mock.js, so nothing here is typed in twice. */
-import { esc, plural, ARROW, store, KEYS, EDITIONS, ed, lessonsNow, mcqMap, mcqNow, writtenMap, writtenNow } from './core.js?v=11';
-import { head } from './ui.js?v=11';
-import { loadPapers } from './mock.js?v=11';
+import { esc, plural, ARROW, store, KEYS, EDITIONS, ed, lessonsNow, mcqMap, mcqNow, writtenMap, writtenNow } from './core.js?v=12';
+import { head } from './ui.js?v=12';
+import { loadPapers } from './mock.js?v=12';
 
 const DKEY = 'dt.mockdate';
 /* GIS Year 11 mocks: second to third week of January 2027 (used until a student sets their own date) */
@@ -59,8 +59,8 @@ export function vExams(view) {
   const STEPS = [
     { n: 1, t: 'Find your gaps', when: 'More than four weeks to go', say: 'Tick off the syllabus points you can explain, then try the pre-mock challenge to see what you really know.',
       links: [['#me/syllabus', 'Syllabus checklist'], ['#me/challenge', 'Pre-mock challenge'], ['#practise/mcq', `Quick questions · ${tried} of ${qs.length} tried`]] },
-    { n: 2, t: 'Fix the gaps', when: 'Two to four weeks to go', say: 'Read the lesson sheets for your weak points and let the flashcards bring back what you forget.',
-      links: [['#learn', `Lesson sheets · ${read} of ${L.length} read`], ['#revise/cards', 'Flashcards'], ['#revise/notes', 'Quick notes']] },
+    { n: 2, t: 'Fix the gaps', when: 'Two to four weeks to go', say: 'Read the lessons for your weak points and let the flashcards bring back what you forget.',
+      links: [['#learn', `Lessons · ${read} of ${L.length} read`], ['#revise/cards', 'Flashcards'], ['#revise/notes', 'Key notes']] },
     { n: 3, t: 'Answer exam questions', when: 'One to two weeks to go', say: 'Write full answers and see which mark-scheme points you hit, then do timed mini papers.',
       links: [['#practise/written', `Written answers · ${plural(wq, 'answer')}`], ['#practise/paper', `Mini papers · ${P.length} done`], ['#lab/exam', 'Past papers & technique']] },
     { n: 4, t: 'Sit a full mock', when: 'The last few days', say: 'Sit a whole paper against the clock, mark it, then read the game plan and cheat sheets.',
@@ -89,10 +89,10 @@ export function vExams(view) {
     ['#lab/sketch', 'Sketch Studio', 'Practise the design-question drawings on isometric and oblique grids.'],
   ];
 
-  view.innerHTML = `<div class="page ex-page">${head('Exams & mocks', 'Exam and mock revision', `Everything for your mocks and the real exams in one place, for <b>${esc(E.label)}</b>.`)}
+  view.innerHTML = `<div class="page ex-page">${head('Practise', 'Exams and mocks', `What to do now, and full papers to sit, for <b>${esc(E.label)}</b>.`)}
     <section class="panel ex-count" aria-label="Mock countdown">
       <div class="ex-c-main">${count}
-        <form class="ex-date" id="exDate"><label><span>Mock date</span><input type="date" id="exD" value="${date == null ? '' : new Date(date - new Date(date).getTimezoneOffset() * 6e4).toISOString().slice(0, 10)}"></label><button class="btn" type="submit">${own == null ? 'Change date' : 'Change'}</button>${own == null ? '' : `<button class="btn ghost" type="button" id="exClear">${SM ? 'Use the school dates' : 'Clear'}</button>`}</form>
+        <form class="ex-date" id="exDate"><label><span>Mock date</span><input type="date" id="exD" value="${date == null ? '' : new Date(date - new Date(date).getTimezoneOffset() * 6e4).toISOString().slice(0, 10)}"></label><button class="btn ghost" type="submit">${own == null ? 'Change date' : 'Change'}</button>${own == null ? '' : `<button class="btn ghost" type="button" id="exClear">${SM ? 'Use the school dates' : 'Clear'}</button>`}</form>
       </div>
       <a class="ex-now" href="${STEPS[now - 1].links[0][0]}"><span class="kicker">Do this now</span><b>Step ${now} · ${esc(STEPS[now - 1].t)}</b><span>${esc(STEPS[now - 1].say)}</span><i>Start ${ARROW}</i></a>
     </section>
@@ -100,24 +100,24 @@ export function vExams(view) {
     <ol class="ex-steps">${STEPS.map(s => `<li class="ex-step${s.n === now ? ' is-now' : ''}"><div class="ex-s-top"><span class="ex-n">${s.n}</span><div><b>${esc(s.t)}</b><small>${esc(s.when)}</small></div>${s.n === now ? '<span class="ex-tag">Now</span>' : ''}</div><p>${esc(s.say)}</p><ul>${s.links.map(([h, t]) => `<li><a href="${h}">${esc(t)} ${ARROW}</a></li>`).join('')}</ul></li>`).join('')}</ol>
     <h2 class="sec-h">Sit a full mock</h2>
     <div class="job-grid" id="exPapers"><p class="ex-loading">Loading the mock papers…</p></div>
-    ${REAL[e] ? `<h2 class="sec-h">The real IGCSE exams</h2>
+    ${REAL[e] ? `<details class="fold"><summary>The real exams <small>Dates, times and how the grade is made</small></summary>
     <div class="job-grid ex-real">${REAL[e].map(x => { const t = parseDay(x.d), n = Math.round((t - today()) / DAY); return `<div class="job"><span class="job-n">${n > 0 ? n : '✓'}</span><b>${esc(x.t)}</b><span>${esc(nice(t))} 2027 · ${esc(x.len)}</span><small>${n > 0 ? n + ' days to go' : n === 0 ? 'Today' : 'Done'} · ${esc(x.code)}</small></div>`; }).join('')}
       <div class="job ex-note"><b>Times in Malaysia</b><span>Malaysian schools sit Cambridge zone 5 or 6. Both have these days: zone 5 starts at 9:00 in the morning, zone 6 at 1:00 in the afternoon. Your school's exam timetable has the final word.</span><small><a href="https://www.cambridgeinternational.org/Images/766283-june-2027-zone-5-timetable.pdf" target="_blank" rel="noopener">Zone 5 timetable</a> · <a href="https://www.cambridgeinternational.org/Images/766284-june-2027-zone-6-timetable.pdf" target="_blank" rel="noopener">Zone 6 timetable</a></small></div></div>
-    <div class="panel ex-grades"><b>How the grade is made</b><p>Paper 1 is 25%, your coursework project (Paper 2) is 50% and Paper 3 is 25%. In June 2026 the overall grade boundaries were about <b>79% for A*</b>, 70% for A, 61% for B and 52% for C. They change a little every year.</p><small><a href="https://www.cambridgeinternational.org/Images/762812-design-and-technology-0445-june-2026-grade-threshold-table.pdf" target="_blank" rel="noopener">June 2026 grade thresholds (Cambridge)</a></small></div>` : `<h2 class="sec-h">The real IGCSE exams</h2><div class="panel ex-grades"><b>Not out yet</b><p>Cambridge publishes the exact days for your exam year in the autumn before the exams. Until then, practise with the mock papers and the 2028 specimen papers.</p></div>`}
-    <h2 class="sec-h">Past papers</h2>
+    <div class="panel ex-grades"><b>How the grade is made</b><p>Paper 1 is 25%, your coursework project (Paper 2) is 50% and Paper 3 is 25%. In June 2026 the overall grade boundaries were about <b>79% for A*</b>, 70% for A, 61% for B and 52% for C. They change a little every year.</p><small><a href="https://www.cambridgeinternational.org/Images/762812-design-and-technology-0445-june-2026-grade-threshold-table.pdf" target="_blank" rel="noopener">June 2026 grade thresholds (Cambridge)</a></small></div></details>` : `<details class="fold"><summary>The real exams <small>Dates and how the grade is made</small></summary><div class="panel ex-grades"><b>Not out yet</b><p>Cambridge publishes the exact days for your exam year in the autumn before the exams. Until then, practise with the mock papers and the 2028 specimen papers.</p></div></details>`}
+    <details class="fold"><summary>Past papers <small>Where to find them</small></summary>
     <div class="tool-grid ex-pp">${PP.map(([h, t, d]) => `<a class="tool-card" href="${h}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}<a class="tool-card" href="#lab/exam"><b>Blueprint's paper finder</b><span>Pick a year and get the right paper, insert and mark scheme.</span></a></div>
-    <p class="ex-small">Paper 1 is <b>0445/11, 12 or 13</b>; Paper 3 Resistant Materials is <b>0445/31, 32 or 33</b>. In the file names, <b>qp</b> is the question paper, <b>ms</b> the mark scheme, <b>in</b> the insert and <b>er</b> the examiner report. Sit the paper first, then mark it with the scheme.</p>
-    <h2 class="sec-h">Watch</h2>
-    <div class="tool-grid ex-vids">${VIDS.map(([h, t, d]) => `<a class="tool-card" href="${h}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}<a class="tool-card" href="#films"><b>Blueprint films</b><span>Short animated films for every lesson, right here.</span></a></div>
-    <h2 class="sec-h">Every exam tool</h2>
-    <div class="tool-grid ex-tools">${TOOLS.map(([h, t, d]) => `<a class="tool-card" href="${h}"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}</div>
-    <h2 class="sec-h">The night before</h2>
-    <div class="ex-night panel"><ul>
+    <p class="ex-small">Paper 1 is <b>0445/11, 12 or 13</b>; Paper 3 Resistant Materials is <b>0445/31, 32 or 33</b>. In the file names, <b>qp</b> is the question paper, <b>ms</b> the mark scheme, <b>in</b> the insert and <b>er</b> the examiner report. Sit the paper first, then mark it with the scheme.</p></details>
+    <details class="fold"><summary>Watch <small>Videos for each part of the course</small></summary>
+    <div class="tool-grid ex-vids">${VIDS.map(([h, t, d]) => `<a class="tool-card" href="${h}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}<a class="tool-card" href="#films"><b>Blueprint films</b><span>Short animated films for every lesson, right here.</span></a></div></details>
+    <details class="fold"><summary>Every exam tool <small>Mini papers, cheat sheets, technique and more</small></summary>
+    <div class="tool-grid ex-tools">${TOOLS.map(([h, t, d]) => `<a class="tool-card" href="${h}"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}</div></details>
+    <details class="fold"><summary>The night before <small>Three things to do</small></summary>
+    <div class="ex-night"><ul>
       <li><b>Read, don't cram.</b> Skim the <a href="#lab/cheats">cheat sheets</a> and the game plan for your paper in the <a href="#lab/success">Exam Success Kit</a>.</li>
       <li><b>Pack your kit.</b> Pens, pencils, a ruler, an eraser and coloured pencils for the design question.</li>
       <li><b>Sleep.</b> A rested brain remembers more than an extra hour of revision.</li>
-    </ul></div>
-  </div>`;
+    </ul></div></details>
+    </div>`;
 
   const f = view.querySelector('#exDate');
   f.addEventListener('submit', ev => { ev.preventDefault(); const v = view.querySelector('#exD').value; if (!parseDay(v)) return; store.set(DKEY, v); vExams(view); });
@@ -132,15 +132,8 @@ export function vExams(view) {
   }).catch(() => { });
 }
 
-/* the dates at a glance, for the home page: mocks and the real papers, counted down */
-export function examStrip() {
-  const e = ed(), SM = SCHOOL_MOCKS[e], R = REAL[e] || [];
-  const own = parseDay(store.get(DKEY, '')), mock = own != null ? own : SM ? parseDay(SM.from) : null;
-  const rows = [];
-  if (mock != null) rows.push(['Mocks', mock, own == null && SM ? '11–22 Jan' : '']);
-  R.forEach(x => rows.push([x.t.split(' · ')[0], parseDay(x.d), '']));
-  if (!rows.length) return '';
-  const n = t => Math.round((t - today()) / DAY);
-  return `<a class="ex-strip" href="#exams" aria-label="Exam dates: open Exams and mocks">${rows.map(([t, d, note]) => { const k = n(d);
-    return `<span><b>${k > 0 ? k : k === 0 ? 'Today' : '✓'}</b><small>${k > 0 ? (k === 1 ? 'day' : 'days') + ' to ' : ''}${esc(t)}</small><i>${esc(note || new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))}</i></span>`; }).join('')}</a>`;
+/* the days left to the mocks and to each real paper, for the home page */
+export function examDates() {
+  const e = ed(), SM = SCHOOL_MOCKS[e], own = parseDay(store.get(DKEY, '')), mock = own != null ? own : SM ? parseDay(SM.from) : null, n = t => Math.round((t - today()) / DAY);
+  return [...(mock != null ? [{ t: 'Mocks', n: n(mock) }] : []), ...(REAL[e] || []).map(x => ({ t: x.t.split(' · ')[0], n: n(parseDay(x.d)) }))];
 }

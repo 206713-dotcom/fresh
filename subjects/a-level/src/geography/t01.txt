@@ -31,6 +31,16 @@ Some intercepted water evaporates. The rest reaches the ground as **throughfall*
 | | Happens when | Typical place |
 | **Hortonian** (infiltration-excess) | rain falls faster than it can infiltrate | bare, baked or paved ground; semi-arid storms |
 | **Saturation-excess** | the soil is already full, so no more can enter | valley floors after long rain |
+
+## Worked example: a water balance
+A basin receives 900 mm of rain in a year. The river carries away 380 mm and evapotranspiration takes 490 mm.
+Inputs − outputs = change in storage: 900 − 380 − 490 = **+30 mm**. The stores of soil water and groundwater have grown a little.
+| Season | Rain and evapotranspiration | Storage |
+| winter | rain is greater | soil fills, then there is a surplus |
+| summer | evapotranspiration is greater | soil water is used, then a deficit |
+
+## Follow one raindrop
+Leaf (**interception**) → drips to the ground (**throughfall**) → into the soil (**infiltration**) → down to rock (**percolation**) → to the river (**baseflow**). If the soil is full or too hard, the drop runs over the surface and reaches the river in minutes, not months.
 >>>
 W: Infiltration is into the soil. Percolation is from soil into rock.
 W: Groundwater is a store. Baseflow is the transfer out of it.
@@ -39,15 +49,26 @@ M: Open system :: has **inputs and outputs** of **water (matter) and energy**
 M: Saturation-excess overland flow :: the **soil is full** (water table at the surface), so further rain **runs over the ground**
 M: Why throughflow is slower than overland flow :: water must move **through the pores** of the soil
 C: Which is a store? | percolation | *soil moisture | stemflow | baseflow | It holds water; the others move it.
-C: Rain of 60 mm an hour falls on soil that can take in 20 mm an hour. What follows? | saturation-excess flow | *infiltration-excess (Hortonian) overland flow | baseflow only | interception | The rate is too great, though the soil is not yet full.
+C: Rain of 60 mm an hour falls on soil that can take in 20 mm an hour. What follows? | saturation-excess flow | *infiltration-excess (Hortonian) overland flow | baseflow only | throughflow that reaches the river after several days | The rate is too great, though the soil is not yet full.
 C: Which transfer keeps a river flowing in a long dry spell? | throughfall | stemflow | *baseflow | overland flow | Groundwater drains slowly.
 C: In a hot desert, how do potential and actual evapotranspiration compare? | equal | actual is greater | *potential is much greater | both are zero | There is heat but little water.
+C: A basin has 1200 mm of rain, 700 mm of evapotranspiration and 450 mm of river flow. What is the change in storage? | −50 mm | +250 mm | *+50 mm | +1950 mm | 1200 − 700 − 450.
+C: What is stemflow? | water in a river | *water running down plant stems and trunks | water moving through soil | water in deep rock | It is a transfer after interception.
+C: Which transfer is the fastest route to a river? | *overland flow | baseflow | throughflow | percolation | It crosses the surface.
+C: When is a soil water deficit most likely? | *in a hot dry summer | in midwinter | just after snow melts | after a week of rain | Evapotranspiration is greater than rain.
+C: What marks the edge of a drainage basin? | the water table | *the watershed | the mouth | the thalweg | It is the high land that divides two basins.
 Q: [4] Explain two ways in which overland flow can be produced.
 + rain falls faster than the infiltration rate :: faster|exceeds|greater than|intensity
 + so water cannot enter the soil quickly enough: Hortonian :: Hortonian|infiltration
 + soil is already saturated :: saturated|full|waterlogged
 + after long rain, or where the water table reaches the surface :: long|prolonged|water table|previous rain
 A: First, when rain falls faster than the infiltration rate, water cannot enter the soil quickly enough and runs over the surface (Hortonian flow). Second, after long rain the soil is saturated and the water table reaches the surface, so any further rain runs off.
+Q: [4] In one basin, trees are cut down over a large area. Explain how two stores or transfers would change.
++ interception falls :: interception
++ more rain reaches the ground or compacted soil, less infiltration :: infiltrat|reaches the ground|compact
++ overland flow rises :: overland|surface runoff|run-off|runoff
++ evapotranspiration falls, so more water in the river :: evapotranspiration|transpiration
+A: Interception falls, because there are fewer leaves to catch the rain. More rain hits the bare soil and compacts it, so infiltration is slower and overland flow rises. Transpiration also falls, so more of the rain ends up in the river.
 
 == 1.1b | Discharge and hydrographs | Reading how a river answers to rain. (Syllabus 1.1, second part)
 S: Discharge rises and falls with rain, and its shape on a graph tells the story of the basin. A flashy hydrograph means that water reaches the river fast.
@@ -81,6 +102,20 @@ An **annual hydrograph** (river regime) shows the change in a year: monsoon rive
 !warn Clay is porous but almost impermeable: its pores are too small to let water through.
 !def Antecedent moisture | How wet the ground already is when the rain begins.
 **Snow** can fall for weeks without any rise, then melt at once.
+
+## Worked example: read a hydrograph
+| Time after rain starts / h | 0 | 2 | 4 | 6 | 8 | 12 | 18 |
+| Discharge / m³ s⁻¹ | 6 | 10 | 24 | 38 | 30 | 16 | 8 |
+The heaviest rain fell at 2 h and the river peaked at 6 h, so the **lag time** is 4 hours. The rise from 6 to 38 is 32 m³ s⁻¹ in 6 hours, about 5.3 an hour. The fall is slower: from 38 to 8 in 12 hours, 2.5 an hour.
+!exam Quote **figures with units**, then explain. "Flashy" is a description. "Because the soil was saturated" is an explanation.
+
+## Two basins, one storm
+| | Basin A | Basin B |
+| rock | clay | chalk |
+| land | town | woodland |
+| lag | 3 h | 20 h |
+| peak | high | low |
+Which would you rather live beside after a cloudburst?
 >>>
 W: Lag time is measured from peak rainfall to peak discharge, not from the start of the rain.
 W: Porous and permeable are different.
@@ -92,6 +127,11 @@ C: A river is 20 m wide and 2 m deep and flows at 0.5 m/s. What is its discharge
 C: Which basin should have the longest lag time? | small, steep, clay | round, paved | *long, gentle, on chalk with woods | small, bare granite | Water travels far and mostly underground.
 C: Which pair describes clay? | porous and permeable | *porous but nearly impermeable | neither porous nor permeable | not porous but permeable | Tiny pores hold water back.
 C: The same storm falls a day after heavy rain. How does the hydrograph differ? | longer lag | *higher peak and shorter lag | no peak | lower baseflow | High antecedent moisture leaves little space in the soil.
+C: The heaviest rain is at 03:00 and peak discharge at 11:00. What is the lag time? | 14 hours | 3 hours | 11 hours | *8 hours | The gap between the two peaks.
+C: A river has a cross-section of 15 m² and flows at 0.8 m/s. What is its discharge? | *12 m³/s | 18.75 m³/s | 15.8 m³/s | 1.2 m³/s | Area × velocity.
+C: What is the effect of a high drainage density? | a long lag time | no flood is possible | *a short lag time | less overland flow | Water soon reaches a channel.
+C: What does baseflow on a hydrograph show? | the highest discharge | *groundwater feeding the river | rain on the channel | water used by a town | It changes slowly.
+C: Why is chalk likely to give a low, late peak? | it is impermeable | it has no soil | *it is permeable, so water sinks in | it has steep sides only | Much water is stored underground.
 Q: [6] Explain how the rock type, vegetation and land use of a drainage basin can affect its storm hydrograph.
 + permeable rock lets water percolate :: permeable & percolat|soak|infiltrat|underground
 + so it reaches the river slowly, long lag; or impermeable gives quick runoff :: slow|long lag|longer lag|quick|overland
@@ -100,6 +140,12 @@ Q: [6] Explain how the rock type, vegetation and land use of a drainage basin ca
 + urban land has impermeable surfaces :: urban|concrete|tarmac|paved & surface|imperm
 + drains carry water fast: short lag, high peak :: drain|sewer & short|high|fast
 A: Permeable rock such as chalk lets water percolate and reach the river slowly as baseflow, which gives a long lag, while impermeable rock causes quick overland flow. Vegetation intercepts rain, and its roots take up water, so the lower peak comes later. In urban areas, tarmac and other impermeable surfaces stop infiltration, and drains carry water fast to the river, giving a short lag and a high peak.
+Q: [4] A river rises from 5 to 45 m³/s in 4 hours after a storm. Ten years ago, a similar storm raised it from 5 to 25 m³/s in 9 hours. Describe the change and suggest a reason.
++ peak is higher, by 20 :: higher|20|greater
++ lag or rise is shorter, 5 hours quicker :: shorter|quicker|faster|5 hours
++ reason: town built or trees cut :: town|urban|built|trees|deforest|road
++ less infiltration, more overland flow or drains :: infiltrat|overland|drain|runoff
+A: The peak is now 20 m³/s higher, and the river rises 5 hours faster. A town may have been built in the basin. Roads and roofs let little water infiltrate, and drains carry it quickly to the river.
 
 == 1.2 | River channel processes and landforms | How moving water cuts, carries and drops. (Syllabus 1.2)
 S: A river does its work with the energy left after friction. Fast, turbulent flow erodes, slack water deposits, and between them they make every landform from gorge to levée.
@@ -133,6 +179,16 @@ S: A river does its work with the energy left after friction. Fast, turbulent fl
 | **Floodplain** | silt left by floods, and point bars left as meanders move |
 | **Bluffs** | the slopes at the edge of the floodplain, cut by migrating meanders |
 | **Levée** | in a flood, coarse material drops first beside the channel, building a bank |
+
+## Reading the Hjulström curve
+| Particle | To pick it up | To keep it moving |
+| clay | needs fast water, because it sticks together | carried even when slow |
+| sand | needs the **least** speed | dropped when the river slows |
+| boulders | need very fast water | dropped almost at once |
+So a river that slows down drops its load in order of size: boulders first, then gravel, sand, silt and last clay. This sorting is why a delta has fine mud at its outer edge.
+
+## Worked example: is it a meander?
+Sinuosity = channel length ÷ straight-line distance. A river 12 km long between two points 7.5 km apart has a sinuosity of **1.6**. Above 1.5, a channel is called meandering.
 >>>
 W: The outer bank is eroded and the inner bank gains deposits.
 W: The river is not slowest in its lower course. Mean velocity often increases slightly, because the channel is more efficient.
@@ -144,6 +200,11 @@ C: Which process wears a river bed by the scraping of its load? | hydraulic acti
 C: Where does a point bar form? | outer bank | *inner bank of a meander | the plunge pool | the bluff | Flow is slowest there.
 C: Which conditions favour a braided channel? | fine load, steady flow | *coarse, abundant load and changing discharge | no load | steep clay banks with trees | The river cannot carry all of its load when flow falls.
 C: What is the thalweg? | the river's source | the flood level | *the line of fastest flow | the inner bank | It swings to the outer bank in bends.
+C: A channel is 9 km long between points 5 km apart. What is its sinuosity? | 0.56 | 4 | *1.8 | 45 | 9 ÷ 5.
+C: Which particle can be picked up at the lowest speed? | clay | boulders | gravel | *sand | Clay sticks together, and larger pieces are heavy.
+C: Which is laid down first as a river slows? | clay | *boulders | silt | dissolved load | The largest needs the most energy.
+C: What forms on the outside of a meander bend? | a point bar | *a river cliff | a levée | a delta | The fastest water erodes it.
+C: What is a levée? | *a raised bank built by floods | a hole in the bed | a steep waterfall | a type of dam | Coarse material is dropped first as water leaves the channel.
 Q: [6] Explain how a meander may develop into an oxbow lake.
 + thalweg or fastest flow at the outer bank :: outer|outside & fast|thalweg
 + erodes or undercuts it by hydraulic action or abrasion :: erod|undercut
@@ -152,6 +213,13 @@ Q: [6] Explain how a meander may develop into an oxbow lake.
 + in a flood the river cuts through :: cut through|cuts through|breach|breaks through
 + deposition seals the ends, leaving a lake :: seal|blocked|cut off
 A: The fastest flow is at the outer bank, where hydraulic action and abrasion erode and undercut it. Slower flow on the inner bank deposits a point bar. The bends grow until only a narrow neck is left between them. In a flood the river cuts through the neck and takes the straighter path. Deposition seals the ends of the old bend, which is left as an oxbow lake.
+Q: [5] Explain how a waterfall may form and why it moves upstream.
++ hard rock over soft rock :: hard|resistant
++ soft rock eroded faster, a step forms :: soft|less resistant
++ plunge pool by hydraulic action or abrasion :: plunge pool|hydraulic|abrasion
++ undercut, overhang :: undercut|overhang
++ collapses, waterfall retreats leaving a gorge :: collaps|retreat|gorge
+A: Hard rock lies on top of soft rock. The river erodes the soft rock faster, so a step forms. Falling water makes a plunge pool by hydraulic action and abrasion, and the hard rock is undercut. The overhang collapses, and this happens again and again, so the waterfall retreats upstream and leaves a gorge.
 
 == 1.3 | River floods: causes, impacts and management | Why rivers flood, and the 2022 floods in Pakistan. (Syllabus 1.3)
 S: Floods come from heavy rain or melting snow, and people make them worse. Management can keep water away from people, or people away from water.
@@ -186,6 +254,20 @@ Hazard maps, river gauges, rain radar and satellites give forecasts. Warnings sa
 **Impacts:** at least 1 739 deaths, 33 million people affected, about 7.9 million displaced, more than 2 million houses damaged or destroyed, damage and losses over US$30 billion.
 **Management:** Tarbela Dam was full by 20 August and could not help with rain that fell downstream. The bank of Lake Manchar was cut to save towns, and over 100 villages were flooded. Since then: 201 km of embankments repaired, 2.1 million flood-resilient homes planned, and *Living Indus* to restore wetlands.
 **Judgement:** engineering protected some places at the cost of others; long-term recovery and work with nature came late.
+
+## Worked example: is a scheme worth it?
+| | Cost | Losses avoided in 50 years |
+| dam | $400m | $620m |
+| flood walls | $90m | $210m |
+| planting trees upstream | $15m | $30m |
+Benefit ÷ cost: dam 1.55, walls **2.33**, trees 2.0. Money points to walls. But the table leaves out farmland lost under the lake, families who must move, wildlife, and the towns just **downstream** of the walls, which may flood more.
+
+## Building an essay: how far do you agree?
+1. Say what "best" means: cheapest, safest, or longest lasting?
+2. One paragraph for, with a place and a figure.
+3. One paragraph against, with a different place.
+4. One on **what it depends on**: size of river, wealth, land use.
+5. A clear judgement that answers the words of the question.
 >>>
 W: A recurrence interval is an average, not a timetable.
 W: Levées do not remove the flood. They pass it on downstream.
@@ -195,8 +277,13 @@ M: Drawback of channel straightening :: water moves **faster**, so flooding may 
 M: How afforestation reduces floods :: trees **intercept** rain and **take up water**, so **less reaches the river, more slowly**
 C: A record of 49 years ranks a flood third. What is its recurrence interval? | 3 years | 16.3 years | *16.7 years | 49 years | (49 + 1) ÷ 3.
 C: Which is soft engineering? | a concrete levée | a dam | *restoring a wetland | a spillway | It works with natural processes.
-C: Why could Tarbela Dam do little against the 2022 floods? | it had been removed | *it was full and much of the rain fell downstream | it was in Sindh | it had no gates | A dam controls only water from above it.
+C: Why could Tarbela Dam do little against the 2022 floods? | it had been removed | *it was full and much of the rain fell downstream | its gates had been closed for repairs since 2010 | it had no gates | A dam controls only water from above it.
 C: What does a "1 in 50 year" flood mean? | it comes every 50 years | *there is a 2% chance in any year | 50 people are at risk | it lasts 50 days | Chance, not a timetable.
+C: A scheme costs $40m and avoids losses of $100m. What is the benefit–cost ratio? | 0.4 | 60 | 140 | *2.5 | 100 ÷ 40.
+C: Why may flood walls in one town harm the next? | *water is passed downstream faster and higher | they use up all the water | they stop rain | they raise the water table everywhere | The river cannot spread out.
+C: What is the purpose of flood-plain zoning? | *to keep buildings off land that floods | to make the river deeper | to plant trees | to store water in dams | It is a soft approach that lowers losses.
+C: What is the chance of a "1 in 20 year" flood in any one year? | 20% | 1% | 100% after 19 years | *5% | 1 ÷ 20.
+C: How does afforestation reduce flooding? | it makes the river wider | the trees make the river channel deeper and faster | *more interception and infiltration, so slower runoff | it raises the river bed | Peaks are lower and later.
 E: [15] "Soft engineering is the best way to manage river floods." With reference to examples, how far do you agree?
 + Explain soft engineering and give benefits: cost, wildlife, long term
 + Its limits: slow to work, needs land, weak against extreme floods
@@ -204,3 +291,9 @@ E: [15] "Soft engineering is the best way to manage river floods." With referenc
 + Evidence from a named flood, such as the Indus in 2022: dam full, embankments cut, Living Indus
 + Judgement: depends on scale, wealth and time; a mix with warning and zoning is best
 A: In the Indus basin, hard defences alone were not enough. Tarbela Dam was already full on 20 August 2022, and most of the rain fell downstream of it. Cutting the bank of Lake Manchar saved two towns but flooded more than a hundred villages, which shows that engineering often moves a flood and does not remove it. Restoring wetlands gives water somewhere to go, yet it could not have absorbed eight times the normal August rain. Soft methods are therefore best as the base of a plan that also has warnings and strong defences where many people live.
+Q: [4] A record of 39 years ranks a flood second. Calculate its recurrence interval, and give one reason why the answer may mislead planners.
++ formula (n + 1) ÷ rank :: 40|n + 1|39 + 1
++ = 20 years :: 20
++ record is short or an average, not a timetable :: short|average|next year|any year
++ climate or land use is changing :: climate|land use|urban|chang
+A: The interval is (39 + 1) ÷ 2 = 20 years. This is only an average, so such a flood could come next year. The record is also short, and climate and land use are changing, so large floods may now be more common.

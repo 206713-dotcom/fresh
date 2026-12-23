@@ -14,7 +14,7 @@ body.sky .fcx {
   --fc-new: #c3ccd4;
   --fc-track: color-mix(in srgb, var(--q-ink) 9%, #fff);
   container: fcx / inline-size;
-  display: grid; gap: 20px; width: 100%; min-width: 0; max-width: 1180px; margin-inline: auto;
+  display: grid; gap: 20px; width: 100%; min-width: 0; margin-inline: auto;
   color: var(--q-ink); font-family: var(--q-display); text-align: left;
 }
 body.sky .fcx-deck, body.sky .fcx-study, body.sky .rvx-grp {
@@ -49,12 +49,12 @@ body.sky .fcx-ring .arc.m { stroke: var(--fc-good); }
 body.sky .fcx-ring .arc.l { stroke: var(--fc-learn); }
 body.sky .fcx-ring > div { position: relative; display: grid; justify-items: center; gap: 3px; text-align: center; }
 body.sky .fcx-ring b { font: 400 28px/1 var(--q-display); color: var(--q-ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-body.sky .fcx-ring span { font: 400 12.5px/1 var(--q-display); color: var(--q-ink-2); }
+body.sky .fcx-ring span { font: 400 14px/1 var(--q-display); color: var(--q-ink-2); }
 
 body.sky .fcx-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
 body.sky .fcx-stats div { display: grid; gap: 5px; min-width: 0; }
 body.sky .fcx-stats b { font: 400 28px/1 var(--q-display); color: var(--q-ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-body.sky .fcx-stats span { display: flex; align-items: center; font: 400 13.5px/1.2 var(--q-display); color: var(--q-ink-2); white-space: nowrap; }
+body.sky .fcx-stats span { display: flex; align-items: center; font: 400 14px/1.2 var(--q-display); color: var(--q-ink-2); white-space: nowrap; }
 body.sky .fcx-note { margin: 0; font: 400 15.5px/1.55 var(--q-body); color: var(--q-ink-2); text-wrap: pretty; }
 
 /* deck rows: label and name, a bar, a count */
@@ -73,19 +73,19 @@ body.sky .fcx-deck:hover .fcx-tick { border-color: var(--fk); }
 body.sky .fcx-deck.on .fcx-tick { background: var(--fk-ink); border-color: var(--fk-ink); }
 body.sky .fcx-deck.on .fcx-tick::after { content: ""; width: 10px; height: 5px; border: solid #fff; border-width: 0 0 2px 2px; transform: translateY(-1.5px) rotate(-45deg); }
 body.sky .fcx-dn { display: grid; gap: 2px; min-width: 0; }
-body.sky .fcx-dn b { font: 600 12.5px/1.3 var(--q-display); letter-spacing: .03em; color: var(--fk-ink); }
+body.sky .fcx-dn b { font: 600 14px/1.3 var(--q-display); color: var(--fk-ink); }
 body.sky .fcx-dn small { font: 400 15px/1.3 var(--q-display); color: var(--q-ink); overflow-wrap: anywhere; }
 body.sky .fcx-bar { display: flex; height: 8px; min-width: 0; border-radius: 99px; overflow: hidden; background: var(--fc-track); }
 body.sky .fcx-bar i { display: block; height: 100%; background: var(--fc-good); transition: width .4s ease; }
 body.sky .fcx-bar i.l { background: var(--fc-learn); }
-body.sky .fcx-dc { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 42px; font: 500 13px/1 var(--q-display); color: var(--q-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-body.sky .fcx-dc em { padding: 4px 8px; border-radius: 99px; background: color-mix(in srgb, var(--fc-bad) 10%, #fff); color: var(--fc-bad-ink); font: 600 12px/1 var(--q-display); }
+body.sky .fcx-dc { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 42px; font: 500 14px/1 var(--q-display); color: var(--q-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.sky .fcx-dc em { padding: 4px 8px; border-radius: 99px; background: color-mix(in srgb, var(--fc-bad) 10%, #fff); color: var(--fc-bad-ink); font: 600 14px/1 var(--q-display); }
 
 /* many decks: two columns of shorter rows, the bar under the name */
 body.sky .fcx-decks.many { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 14px; }
 body.sky .fcx-decks.many .fcx-deck { grid-template-columns: 22px minmax(0, 1fr) auto; }
 body.sky .fcx-decks.many .fcx-dn { display: flex; align-items: baseline; gap: 8px; }
-body.sky .fcx-decks.many .fcx-dn b { flex: none; width: 30px; font-size: 13px; }
+body.sky .fcx-decks.many .fcx-dn b { flex: none; width: 30px; font-size: 14px; }
 body.sky .fcx-decks.many .fcx-bar { grid-column: 2 / -1; grid-row: 2; height: 6px; }
 
 /* ---------- study panel ---------- */
@@ -135,15 +135,15 @@ body.sky .fcx-big:not(.is-back) .fcx-back, body.sky .fcx-big.is-back .fcx-front 
 /* a question card has answer choices under it, so it is only as tall as the side that shows */
 body.sky .fcx-big.k-mcq { min-height: 230px; }
 body.sky .fcx-big.k-mcq:not(.is-back) .fcx-back, body.sky .fcx-big.k-mcq.is-back .fcx-front { display: none; }
-body.sky .fcx-kick { font: 600 13px/1.3 var(--q-display); letter-spacing: .06em; color: color-mix(in srgb, var(--fk) 36%, #fff); }
+body.sky .fcx-kick { font: 600 14px/1.3 var(--q-display); color: color-mix(in srgb, var(--fk) 36%, #fff); }
 body.sky .fcx-back .fcx-kick { color: color-mix(in srgb, var(--fc-learn) 62%, #fff); }
 body.sky .fcx-term { max-width: 100%; font: 400 clamp(28px, 5.4cqw, 44px)/1.12 var(--q-display); letter-spacing: -.01em; color: #fff; overflow-wrap: anywhere; text-wrap: balance; }
 body.sky .fcx-q { max-width: 46ch; font: 500 clamp(18px, 2.9cqw, 22px)/1.45 var(--q-display); color: #fff; overflow-wrap: anywhere; text-wrap: balance; }
 body.sky .fcx-def { max-width: 46ch; font: 400 clamp(17px, 2.6cqw, 19.5px)/1.6 var(--q-body); color: #fff; overflow-wrap: anywhere; text-wrap: pretty; }
 body.sky .fcx-big code { padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, .13); color: #fff; font: 500 .88em/1.4 var(--q-mono); }
 body.sky .fcx-big strong { font-weight: 600; }
-body.sky .fcx-meta { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; max-width: 100%; font: 400 13.5px/1.4 var(--q-display); color: rgba(255, 255, 255, .74); }
-body.sky .fcx-hint { font: 400 13.5px/1.4 var(--q-display); letter-spacing: 0; color: rgba(255, 255, 255, .58); }
+body.sky .fcx-meta { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; max-width: 100%; font: 400 14px/1.4 var(--q-display); color: rgba(255, 255, 255, .74); }
+body.sky .fcx-hint { font: 400 14px/1.4 var(--q-display); letter-spacing: 0; color: rgba(255, 255, 255, .58); }
 
 /* rating pills and the main button */
 body.sky .fcx-rate { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
@@ -153,7 +153,7 @@ body.sky .fcx-r, body.sky .fcx-go {
   font: 600 15px/1.1 var(--q-display); cursor: pointer; transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
 }
 body.sky .fcx-r b { font-weight: 600; }
-body.sky .fcx-r small { font: 400 13px/1.1 var(--q-display); opacity: .86; }
+body.sky .fcx-r small { font: 400 14px/1.1 var(--q-display); opacity: .86; }
 body.sky .fcx-r:hover, body.sky .fcx-go:hover:not(:disabled) { transform: translateY(-1px); }
 body.sky .fcx-r.again { color: var(--fc-bad-ink); border-color: color-mix(in srgb, var(--fc-bad) 36%, #fff); background: color-mix(in srgb, var(--fc-bad) 8%, #fff); }
 body.sky .fcx-r.again:hover { background: color-mix(in srgb, var(--fc-bad) 14%, #fff); border-color: var(--fc-bad); }
@@ -167,8 +167,8 @@ body.sky .fcx-go { color: #fff; border-color: var(--q-ink); background: var(--q-
 body.sky .fcx-go:hover:not(:disabled) { background: var(--accent-2); border-color: var(--accent-2); }
 body.sky .fcx-go:disabled { color: var(--q-ink-2); border-color: transparent; background: var(--fc-track); cursor: default; }
 
-body.sky .fcx-keys { margin: 0; font: 400 13px/2 var(--q-display); color: var(--q-ink-2); text-align: center; }
-body.sky .fcx-keys kbd { display: inline-block; min-width: 23px; padding: 0 6px; border: 1px solid var(--q-line); border-bottom-width: 2px; border-radius: 6px; background: #fff; font: 500 11.5px/1.75 var(--q-mono); color: var(--q-ink); text-align: center; }
+body.sky .fcx-keys { margin: 0; font: 400 14px/2 var(--q-display); color: var(--q-ink-2); text-align: center; }
+body.sky .fcx-keys kbd { display: inline-block; min-width: 23px; padding: 0 6px; border: 1px solid var(--q-line); border-bottom-width: 2px; border-radius: 6px; background: #fff; font: 500 14px/1.75 var(--q-mono); color: var(--q-ink); text-align: center; }
 body.sky .fcx-keys i { margin: 0 3px; font-style: normal; opacity: .45; }
 
 /* end of the deck */
@@ -192,12 +192,12 @@ body.sky .fcx-tile {
 body.sky .fcx-tile:hover { transform: translateY(-2px); box-shadow: var(--q-shadow); }
 body.sky .fcx-tile.learning { border-top-color: var(--fc-learn); }
 body.sky .fcx-tile.known { border-top-color: var(--fc-good); }
-body.sky .fcx-tag { display: flex; align-items: center; font: 500 12.5px/1.2 var(--q-display); color: var(--q-ink-2); }
+body.sky .fcx-tag { display: flex; align-items: center; font: 500 14px/1.2 var(--q-display); color: var(--q-ink-2); }
 body.sky .fcx-tile b { font: 500 16.5px/1.3 var(--q-display); color: var(--q-ink); overflow-wrap: anywhere; }
 body.sky .fcx-tile .fcx-back { display: none; font: 400 14.5px/1.55 var(--q-body); color: var(--q-ink-2); overflow-wrap: anywhere; }
 body.sky .fcx-tile.is-flip { background: color-mix(in srgb, var(--fk) 5%, #fff); }
 body.sky .fcx-tile.is-flip .fcx-back { display: block; }
-body.sky .fcx-tile small { margin-top: auto; padding-top: 2px; font: 400 12.5px/1.2 var(--q-display); color: var(--q-ink-3); }
+body.sky .fcx-tile small { margin-top: auto; padding-top: 2px; font: 400 14px/1.2 var(--q-display); color: var(--q-ink-3); }
 
 /* ---------- narrower containers ---------- */
 @container fcx (max-width: 900px) {

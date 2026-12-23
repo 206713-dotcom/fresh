@@ -2,6 +2,7 @@
 // Every key term, multiple-choice question and written question on the site becomes a card.
 // Cards you know come back later (spaced repetition); cards you miss come back soon.
 import {shownParts} from './question-parts.js?v=1';
+import {pageHead} from './page.js?v=3';
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const inline = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
@@ -59,7 +60,6 @@ const plural = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`;
 const isNum = t => /^\d+$/.test(String(t.id));
 const topicLabel = t => isNum(t) ? `Topic ${t.id}` : String(t.id);
 const hue = t => t.strand ? ` s-${esc(t.strand)}` : ` t-${esc(t.id)}`;   // the class that gives a topic its own colour
-const siteName = () => (document.querySelector('.fresh-subject-title')?.textContent || '').trim() || 'IGCSE revision';
 
 // progress ring: m% in green, then l% more in amber
 const arc = (cls, v) => v > 0 ? `<circle class="arc ${cls}" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="${Math.min(100, v).toFixed(1)} 100"/>` : '';
@@ -104,11 +104,8 @@ function setup(TOPICS, all, weakTopics) {
   const seg = (label, attr, list, isOn, multi) => `<div class="rvx-opt"><span>${label}</span><div class="rvx-seg${multi ? ' multi' : ''}" role="group" aria-label="${label}">${list.map(([k, l]) => `<button type="button" data-${attr}="${k}" class="${isOn(k) ? 'on' : ''}" aria-pressed="${isOn(k)}">${l}</button>`).join('')}</div></div>`;
   const startLabel = preview ? `Start ${plural(preview, 'card')} <span aria-hidden="true">→</span>` : pref.mode === 'topics' && !chosen.length ? 'Choose a deck first' : pref.mode === 'topics' ? 'No cards of these types' : 'Nothing due yet: try Everything';
   const start = `<button type="button" class="fcx-go rvx-start" data-start ${preview ? '' : 'disabled'}>${startLabel}</button>`;
-  const site = siteName();
-  return `<section class="fcx fcx-page rvx-setup">
-    <nav class="fcx-crumbs" aria-label="Breadcrumb"><a href="#/">${esc(site.replace(/^IGCSE\s+/, ''))}</a><span aria-hidden="true">›</span><span aria-current="page">Flashcards</span></nav>
-    <header class="fcx-head"><p class="fcx-kicker">Cambridge ${esc(site)}</p><h1>Flashcards</h1>
-      <p class="fcx-lead">Recall first, then flip and rate yourself honestly. Cards you miss come back soon; cards you know come back later.</p></header>
+  return `${pageHead({path: ['Flashcards'], kicker: `${num(all.length)} cards on all ten topics`, title: 'Flashcards', lead: 'Recall first, then flip and rate yourself. Cards you miss come back soon; cards you know come back later.', pic: 'cards'})}
+  <section class="fcx fcx-page rvx-setup">
     <div class="fcx-progress">
       <div class="fcx-side">
         <div class="fcx-sum">${ring(pc(c.mastered), pc(c.learning), Math.round(pc(c.mastered)) + '%', 'mastered')}

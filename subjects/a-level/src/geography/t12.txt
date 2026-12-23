@@ -29,6 +29,21 @@ S: Fossil fuels still supply about four-fifths of the world's energy. Renewables
 | **Environmental** | mining for lithium, cobalt and copper |
 !def Energy security | A reliable supply of affordable energy.
 !def Energy mix | The share of each source in a country's energy use.
+
+## Worked example: capacity is not output
+A 100 MW wind farm would give 100 × 8760 = 876 000 MWh in a year if it ran at full power all the time. In fact it gives 306 600 MWh. Capacity factor = 306 600 ÷ 876 000 = **35%**.
+| Source | Typical capacity factor |
+| nuclear | about 90% |
+| wind on land | 25 to 40% |
+| solar | 10 to 25% |
+So 100 MW of solar cannot simply replace 100 MW of nuclear.
+
+## The three-way pull
+| Goal | Asks |
+| security | will the lights stay on? |
+| cost | can people afford it? |
+| environment | does it harm the climate? |
+This is called the energy **trilemma**. Coal may be secure and cheap but dirty; wind is clean and cheap but changes with the weather. Few choices win on all three.
 >>>
 W: Energy is more than electricity. Heat and transport use more, and depend more on oil and gas.
 W: Capacity is what a plant could give. Output is what it does give.
@@ -40,6 +55,11 @@ C: Which is renewable but can still harm many people when built? | coal | nuclea
 C: Which sector is hardest to run on wind and solar power directly? | lighting | offices | *cement making | computers | It needs great heat and releases CO₂ from the rock itself.
 C: Why might a country keep old coal plants? | they have no emissions | *energy security and jobs | they are renewable | they store wind | Politics and steady supply.
 C: What does "decarbonising" mean? | burning cleaner coal only | *reducing carbon emissions from an activity | exporting oil | storing gas | Towards low-carbon energy.
+C: A 50 MW solar farm gives 87 600 MWh in a year of 8760 hours. What is its capacity factor? | 50% | *20% | 5% | 80% | 87 600 ÷ 438 000.
+C: What are the three parts of the energy trilemma? | coal, oil and gas | wind, water and sun | *security, cost and environment | price, politics and population | Improving one may harm another.
+C: How can a grid cope with changing wind power? | by using wind only on the days when it is strong | painting turbines | burning no fuel ever | *batteries, links to neighbours and flexible demand | Supply and demand must match every second.
+C: Why do many countries still build gas power stations? | they emit nothing | *they start fast when wind and sun are low | gas is found everywhere | they need no fuel | They give backup.
+C: What is energy poverty? | having too many power stations | using only solar power | *not being able to afford or reach enough modern energy | a country with no oil | Many people still cook on wood.
 Q: [10] Explain the challenges of changing from fossil fuels to renewable energy.
 + intermittent supply :: intermittent|weather|does not blow|variable
 + storage needed :: storage|batter|pumped
@@ -52,6 +72,14 @@ Q: [10] Explain the challenges of changing from fossil fuels to renewable energy
 + minerals such as lithium must be mined :: lithium|cobalt|mineral|copper
 + poorer countries lack money or technology; existing plants :: poor|LIC|technology|existing
 A: Wind and solar power are intermittent, so storage such as batteries is needed, and the grid must be extended from windy or sunny places to cities. The first costs are high, and poorer countries pay more to borrow. Projects need land and may spoil views or harm wildlife. Jobs are lost in coal regions, which leads to political pressure to delay. Steel and cement need very high heat that is hard to supply with electricity. Panels and batteries need minerals such as lithium and cobalt, and mining these has its own effects.
+E: [20] "Nuclear power is essential if the world is to meet its energy needs without fossil fuels." How far do you agree?
++ for: steady output, low carbon, little land, France as an example
++ against: cost and long building time, waste, accidents such as Fukushima
++ alternatives: wind, solar, storage, efficiency
++ place matters: windy, sunny, dense, earthquake zones
++ LICs: smaller, faster options
++ judgement: useful in some, not essential everywhere
+A: Nuclear stations give steady, low-carbon power on little land, and France has long made most of its electricity in this way. But new plants in the West have run many years late and far over budget, while the price of solar panels and batteries has fallen fast. A small, cloudy, crowded country may need nuclear power. A sunny one with space may not. "Essential" is too strong, although for some countries it will make the change easier.
 
 == 12.1b | Two countries' electricity: Germany and Malaysia | One is leaving coal, the other leans on it. (Syllabus 12.1, second part)
 S: A country's mix depends on what it owns, what it can afford and what its voters want. Germany and Malaysia have both promised to end coal power, from very different starting points.
@@ -81,6 +109,22 @@ Resources, climate, pollution, income, investment, type of economy, policy and s
 | **Main barrier** | grid and cost | coal, gas and price |
 | **Fairness** | higher bills, coal regions | indigenous land |
 **Judgement:** Germany is far ahead in electricity, but both still use mostly fossil fuels for **all** energy. Both show that a target is easier to set than a power line is to build.
+
+## A frame for comparing two countries
+| Test | Questions |
+| security | how much is imported, and from whom? |
+| cost | what do homes and factories pay? |
+| climate | how many grams of CO₂ for each kWh? |
+| fairness | who loses jobs, land or money? |
+| direction | is it moving towards its own target? |
+Use the **same** tests for both, and compare within each paragraph. Two separate descriptions are not a comparison.
+
+## Worked example: carbon in the mix
+| Source | g CO₂ per kWh, about | Country M share | Country N share |
+| coal | 900 | 45% | 20% |
+| gas | 400 | 35% | 15% |
+| low-carbon | 20 | 20% | 65% |
+M: 405 + 140 + 4 = **549**. N: 180 + 60 + 13 = **253**. Each unit in N is less than half as dirty. (Model figures.)
 >>>
 W: Germany's 62.7% is of electricity, not of all energy (about 20%).
 W: Compare like with like: the same year and the same measure where you can.
@@ -92,6 +136,11 @@ C: What gave most of Malaysia's electricity in 2023? | hydro | solar | *coal | n
 C: What did the 2022 crisis show about Germany? | it had too much wind | *it depended heavily on Russian gas | it had no coal | it used no gas | Over half of gas imports.
 C: Which pair is right for ending coal power? | Germany 2023, Malaysia 2030 | *Germany 2038, Malaysia 2044 | both 2050 | neither has a date | At the latest.
 C: What happened to the Baram dam? | built in 2011 | *cancelled after protests | sold to Singapore | flooded by the sea | Land rights were returned.
+C: A mix is 50% coal at 900 g and 50% low-carbon at 20 g. What is the average? | 920 g | 440 g | *460 g | 880 g | 450 + 10.
+C: Which change lowers the carbon of a mix most? | replacing gas with coal | replacing wind with solar | building more offices | *replacing coal with wind | Coal has the highest figure.
+C: Why may a poorer country subsidise electricity? | to make it cleaner | to raise its price | *so that people and factories can afford it | so that everyone will use less of it | But the cost falls on the state.
+C: What makes comparison of two countries strong? | a long history of one | two separate stories | *the same tests used for both | different units | The reader can see the difference.
+C: Which physical factor helps hydroelectric power? | flat dry land | frequent fog | sandy soil | *steep valleys and heavy rain | Water needs height and flow.
 E: [20] Compare how successfully two countries have managed their electricity supply.
 + Criteria: security, cost, environment, fairness
 + Country 1: mix, policy, results
@@ -99,6 +148,14 @@ E: [20] Compare how successfully two countries have managed their electricity su
 + Reasons for the difference: resources, income, politics
 + Judgement using the criteria; different answers for different criteria
 A: On emissions Germany is clearly more successful: 62.7% of its public electricity was renewable in 2024, against about a fifth of Malaysia's in 2023. On security the order is less clear. Germany's trust in Russian gas left it open to a crisis in 2022, while Malaysia, with its own gas, was better protected. Cost and fairness also differ, since German households paid for the change through their bills, but indigenous families in Sarawak paid for low-carbon hydropower with their land. Success therefore depends on the measure, though Malaysia's own gas will not last, and that makes Germany's harder path look the safer one.
+Q: [6] Explain why two countries with the same income may choose very different sources of electricity.
++ natural resources such as coal, gas :: coal|gas|resource
++ relief and climate: rivers, wind, sun :: river|wind|sun|rain|mountain
++ public opinion or accidents, on nuclear :: opinion|nuclear|protest|public
++ politics or treaties and targets :: government|politic|target|policy
++ links to neighbours for trade :: neighbour|import|trade
++ old power stations already built or jobs :: already|jobs|existing|built
+A: One may have its own coal or gas, and the other mountains and rivers for hydroelectric power. Public opinion may be against nuclear power in one of them. Governments set different targets. A country with good links to its neighbours can import electricity. Power stations that are already built, and the jobs in them, are hard to give up.
 
 == 12.2 | Rural pollution and degradation | Mines, farms and a plateau brought back to life. (Syllabus 12.2)
 S: Mining, farming and large projects can ruin land, water and air. Careful methods prevent much of it, and China's Loess Plateau shows that damaged land can recover.
@@ -128,6 +185,17 @@ S: Mining, farming and large projects can ruin land, water and air. Careful meth
 **Management:** two World Bank and government projects from 1994: **terraces**, **bans on free grazing**, trees and shrubs on steep land, and small dams to hold silt and water. Farmers received rights to use the land they improved.
 **Results:** plant cover rose from 17% to 34%; sediment entering the Yellow River fell by over 100 million tons a year; incomes in project households rose from about US$70 to US$200 a year; more than 2.5 million people left poverty.
 **Judgement:** a clear success, because it joined ecology and income. But it cost hundreds of millions of dollars, needed strong government control, and some planted trees used much scarce water, so in the driest parts grass and shrubs suit better.
+
+## Worked example: soil gained, soil lost
+A field loses 40 t of soil per hectare a year, and 1 t forms naturally. If the topsoil weighs 2600 t per hectare, it will be gone in 2600 ÷ 39 = **67 years**: within one lifetime. With terraces the loss falls to 5 t, and it lasts 650 years.
+
+## Why farmers do not always act
+| Reason | A policy that could help |
+| rent the land for one year only | long leases |
+| no money for terraces | paid work, small loans |
+| gains come after ten years | food or cash until then |
+| did not know | visits by trained local farmers |
+Technical answers fail when **social** reasons are ignored.
 >>>
 W: Degradation is a loss of quality. Pollution is one cause of it.
 W: In eutrophication it is decay, not the living algae, that takes most oxygen.
@@ -135,10 +203,15 @@ W: Terraces work only if they are kept in repair.
 M: Eutrophication :: **nutrients** cause an **algal bloom**, and **decomposition uses up oxygen**, so aquatic life dies
 M: How terraces reduce erosion :: they **shorten the slope** and **slow the water**, so more **infiltrates**
 M: Why land rights helped on the plateau :: farmers **gained from their own improvements**, so they **kept them up**
-C: What is the purpose of a bond in mining law? | to raise wages | *to pay for restoring the land if the firm fails | to buy machines | to lower taxes | The money is held in advance.
+C: What is the purpose of a bond in mining law? | to pay workers when the price of metal falls | *to pay for restoring the land if the firm fails | to buy machines | to lower taxes | The money is held in advance.
 C: Which method adds nitrogen naturally? | ploughing down the slope | *rotating crops with beans | burning straw | heavier tractors | Legumes fix it.
-C: What made the Loess Plateau so easily eroded? | hard granite | *soft silt, steep slopes and little plant cover | permafrost | sea waves | Storms washed it away.
+C: What made the Loess Plateau so easily eroded? | hard granite | *soft silt, steep slopes and little plant cover | permafrost | hard granite slopes with thick forest cover | Storms washed it away.
 C: Which change downstream shows success? | more silt | *less sediment in the Yellow River | a higher river bed | fewer farms in Beijing | Over 100 million tons a year less.
+C: Soil is lost at 21 t and forms at 1 t per hectare a year. Topsoil is 2000 t. How long will it last? | 95 years | *100 years | 2000 years | 42 years | 2000 ÷ 20.
+C: Why might a tenant farmer not build terraces? | terraces are illegal | they increase erosion | they are too cheap | *the benefit may go to someone else | A short lease gives no reward.
+C: What does eutrophication do to a lake? | it becomes clearer | fish grow in number for ever | *algae grow, decay and use up oxygen | it freezes | Nutrients from fertiliser start it.
+C: What are tailings? | the ends of a river | *waste left after ore is processed | rows of trees | dust from cars | Dams that hold them can fail.
+C: Which practice best protects soil on a slope? | *ploughing along the contour | ploughing up and down | leaving it bare | removing hedges | Furrows then hold water.
 E: [20] With reference to one degraded rural environment, evaluate attempts to restore it.
 + Causes: physical and human
 + Strategies: what was done, by whom
@@ -146,6 +219,14 @@ E: [20] With reference to one degraded rural environment, evaluate attempts to r
 + Costs, limits and problems
 + Judgement: why it worked, whether it can be copied
 A: The Loess Plateau projects succeeded where many tree-planting schemes fail because they changed how people lived as well as what grew. Grazing was banned on the slopes, but farmers received terraces and the right to use them, and incomes in project areas rose from about US$70 to US$200. Vegetation doubled and more than 100 million tons of silt a year no longer reached the river. The result depended, though, on large loans and on a government able to enforce a grazing ban across four provinces. The methods can be copied elsewhere, but the political conditions may not be.
+Q: [6] Explain how intensive farming can pollute and degrade a rural area.
++ fertiliser washed into rivers :: fertilis
++ eutrophication, less oxygen :: eutroph|algae|oxygen
++ pesticides kill insects or enter food :: pesticide|insect
++ large fields without hedges, erosion :: hedge|erosion|erod
++ heavy machines compact soil :: compact|machine|tractor
++ irrigation lowers water table or salt :: water table|salt|irrigat|groundwater
+A: Fertiliser is washed into rivers, where algae grow and use up oxygen when they decay. Pesticides kill useful insects as well as pests. Hedges are removed to make large fields, so wind and water erosion increase. Heavy machines compact the soil, and irrigation may lower the water table or leave salt.
 
 == 12.3 | Urban pollution and degradation | Dirty air, dead rivers and how cities clean up. (Syllabus 12.3)
 S: Crowding, traffic, industry and waste put pressure on cities, most of all where growth is faster than services. The Citarum basin round Bandung shows how hard cleaning up can be.
@@ -174,6 +255,22 @@ S: Crowding, traffic, industry and waste put pressure on cities, most of all whe
 **Management: Citarum Harum, 2018 to 2025.** The president's order gave soldiers sectors of the river to clear and factories to inspect. Bare hills at the source were replanted.
 **Results:** the state's water quality index rose from 33 in 2018 to 55 in 2020. But factory waste was still found in 2022, and rubbish returns after each clean-up.
 **Judgement:** political will and discipline gave quick, visible gains. Lasting change needs sewers, waste collection and firm fines, which cost more and win less attention.
+
+## Worked example: which source matters most?
+Fine particles in a city's air:
+| Source | Share |
+| road traffic | 28% |
+| factories | 22% |
+| burning crops outside the city | 30% in October, 5% in March |
+| dust from building sites | 20% |
+A ban on cars helps all year, but the worst weeks are caused by smoke from **outside**. A city can pass laws only within its border, so it must work with the farms around it.
+
+## Treat the cause, the path or the effect?
+| | Example for a dirty river |
+| cause | make factories treat their waste |
+| path | trap rubbish with booms |
+| effect | clean the water before people drink it |
+Work on the cause costs political effort, but it lasts.
 >>>
 W: The largest source may be homes, not factories.
 W: Cleaning rubbish treats the effect. Collecting it treats the cause.
@@ -182,9 +279,14 @@ M: Why MIC cities often have the worst air :: **industry and traffic grow quickl
 M: Low-emission zone :: the **most polluting vehicles** are **banned or charged**, so **air quality improves**
 M: Why river clean-ups may fail :: the **source** of waste is **not controlled**, so pollution **returns**
 C: What made up most of the Citarum's pollution load in one study? | textile dye | *household waste | oil | farm chemicals | About 83.5%.
-C: Which measure treats the cause of river rubbish? | soldiers with nets | *regular waste collection for every home | a floating barrier | moving fish | Less is thrown in.
+C: Which measure treats the cause of river rubbish? | soldiers with nets | *regular waste collection for every home | a floating barrier | a floating barrier near the river mouth | Less is thrown in.
 C: Which is typical of HIC cities? | open sewers | *high waste per person | cooking smoke | no planning | High consumption.
 C: What gives a green belt its effect? | it is painted green | *building is limited there | it carries trains | it grows food for all | It stops sprawl.
+C: Why can a city not solve all its air pollution alone? | air does not move | *some comes from outside its border | cars are banned | factories are clean | Smoke crosses boundaries.
+C: Which measure treats the effect and not the cause? | closing coal boilers | *giving out face masks | taxing old lorries | cleaner fuel | People are protected, but the air is still dirty.
+C: What is an urban heat island? | *a city warmer than the land around it | an island in a warm sea | a park in a city | a hot spring | Dark surfaces and waste heat cause it.
+C: What is a brownfield site? | a ploughed field | a new park | *land used before and now empty | a protected forest | Reusing it saves green land.
+C: Why did pollution fall in many HIC cities after 1960? | fewer people breathed | cars were banned | people moved away from the cities to the countryside | *clean air laws and the loss of heavy industry | Some industry moved abroad.
 E: [20] With reference to one degraded urban environment, evaluate how far it has been improved.
 + Causes and effects, with figures
 + Measures: law, engineering, community
@@ -192,3 +294,11 @@ E: [20] With reference to one degraded urban environment, evaluate how far it ha
 + Who gains, who pays, how long it lasts
 + Judgement: symptoms or causes
 A: The Citarum improved on paper and, in places, in fact. The provincial index rose from 33 to 55 within two years, and soldiers removed huge amounts of rubbish and blocked illegal pipes. But in one sector a colonel and six men had more than a hundred factories to watch, and in 2024 a mass of waste three kilometres long formed again. Most of the pollution comes from homes without sewers, and an army cannot build a habit or a treatment plant. The programme has therefore improved the river from a very poor state, but it has treated symptoms faster than causes.
+Q: [6] Explain why some of the most polluted cities are in countries that are industrialising quickly.
++ factories grow fast :: factories|factory
++ coal used for power :: coal
++ more cars, old vehicles :: car|vehicle|traffic
++ laws weak or not enforced :: law|enforce|rule
++ growth put before environment :: growth first|jobs|before|priority
++ sewers and waste services cannot keep up :: sewer|sewage|waste|services
+A: Factories grow fast and often use coal for power. Incomes rise, so there are more cars, many of them old. Laws exist but may not be enforced, because jobs and growth are put first. Sewers and waste collection cannot keep up with the rising population.

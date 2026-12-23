@@ -1,26 +1,30 @@
 // Fresh Coordinated Science: Cambridge IGCSE Co-ordinated Sciences (Double Award) 0654.
 // Biology, chemistry and physics in syllabus order, with Core and Supplement content, practice, written answers,
-// flashcards, key terms and tests. Same engine as Fresh IGCSE Computer Science, laid out like the other science sites.
+// flashcards, key terms and tests, laid out like Chemistry (../format.css): a page for each science with its topics as blocks,
+// a page for each topic with its lessons as cards, and a lesson as one white sheet between two quiet lists.
 import {BIO} from './content-bio.js?v=4';
 import {CHEM} from './content-chem.js?v=4';
 import {PHYS} from './content-phys.js?v=4';
-import {buildTerms, termsPage, mountTerms} from './terms.js?v=2';
-import {mountFx} from './fx.js';
-import {revisePage, mountRevise, dueCount} from './revise.js?v=4';
-import {art, band, lake} from './look-art.js?v=1';
-import {testsPage, mountTests} from './tests.js?v=3';
-import {SCENES, mountScene, unmountScene} from './scenes.js?v=3';
-import {diagramFor} from './diagrams.js?v=4';
-import {TOOLS, TRY, mountTool, presetEquation} from './tools.js?v=3';
-import {mountSim} from './sims.js?v=2';
-import {mediaFor, mountMedia, hasMedia} from './media.js?v=5';
-import {practicalsPage, practicalFor, PRACTICALS} from './practicals-page.js?v=3';
+import {FIRST} from './firsts.js?v=1';
+import {art, artRow, pageHead} from './art.js?v=2';
+import {buildTerms, termsPage, mountTerms} from './terms.js?v=4';
+import {revisePage, mountRevise} from './revise.js?v=7';
+import {testsPage, mountTests} from './tests.js?v=6';
+import {SCENES, mountScene, unmountScene} from './scenes.js?v=6';
+import {mountLake} from './lake.js?v=1';
+import {world} from './worlds.js?v=1';
+import {med} from './lesson-art.js?v=1';
+import {diagramFor} from './diagrams.js?v=5';
+import {TOOLS, TRY, mountTool, presetEquation} from './tools.js?v=4';
+import {mountSim} from './sims.js?v=3';
+import {filmStrip, mountMedia} from './media.js?v=7';
+import {practicalsPage, practicalFor, PRACTICALS} from './practicals-page.js?v=6';
 
 const TOPICS = [...BIO.map(t => ({...t, strand: 'bio'})), ...CHEM.map(t => ({...t, strand: 'chem'})), ...PHYS.map(t => ({...t, strand: 'phys'}))];
 const STRANDS = {
-  bio: {name: 'Biology', letter: 'B', icon: '🌿', site: 'Fresh Biology', href: '../biology.html', more: 'Narrated films, simulations, the Biology Lab and Paper 6 mocks.'},
-  chem: {name: 'Chemistry', letter: 'C', icon: '⚗️', site: 'Quilio', href: '../chemistry.html', more: 'Lectures, the periodic table, the Chem Lab Bench and exam questions.'},
-  phys: {name: 'Physics', letter: 'P', icon: '🔭', site: 'Twistor', href: '../physics.html', more: 'Visual lectures, derivations and virtual practicals.'},
+  bio: {name: 'Biology', letter: 'B', site: 'Fresh Biology', href: '../biology.html', more: 'Films, the Biology Lab and Paper 6 mocks.', pics: ['B2', 'B9', 'B6'], line: 'Living things, from one cell to a whole ecosystem.'},
+  chem: {name: 'Chemistry', letter: 'C', site: 'Quilio', href: '../chemistry.html', more: 'Lectures, the periodic table and exam questions.', pics: ['C6', 'C2', 'C12'], line: 'What everything is made of, and how it reacts.'},
+  phys: {name: 'Physics', letter: 'P', site: 'Twistor', href: '../physics.html', more: 'Visual lectures, derivations and virtual practicals.', pics: ['P3', 'P4', 'P6'], line: 'Forces, energy, waves, electricity, the atom and space.'},
 };
 const SUBJECT = 'Coordinated Science';
 const SYLLABUS = 'https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-co-ordinated-sciences-double-award-0654/';
@@ -106,272 +110,210 @@ function topicStats(t) {
   return {q: qs.length, correct, objs: all.length, ticked, wTotal: ws.length, wDone, mastery};
 }
 
+// a lesson is done when every objective in it is ticked, or every one of its questions has been answered right
+const taught = s => EXT() || s.notes.some(n => !n.sup);   // a few lessons are Extended only
+function lessonDone(t, s) {
+  const o = objs(s), q = qIdx(t).filter(i => t.questions[i].sub === s.id);
+  return (o.length > 0 && o.every(x => store.obj[x.key])) || (q.length > 0 && q.every(i => store.mcq[`${t.id}:${i}`]));
+}
+const doneIn = ts => { const all = ts.flatMap(t => t.subtopics.filter(taught).map(s => lessonDone(t, s))); return {of: all.length, n: all.filter(Boolean).length}; };
+
 /* ---------------- routing ---------------- */
 let route = {};
 function parse() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   if (parts[0] === 'topic' && topicById(parts[1])) {
     const t = topicById(parts[1]);
-    const tab = ['learn', 'practice', 'written', 'cards'].includes(parts[2]) ? parts[2] : 'learn';
+    const tab = ['learn', 'practice', 'written', 'cards'].includes(parts[2]) ? parts[2] : parts[2] ? 'learn' : 'topic';
     const sub = t.subtopics.find(s => s.id === parts[3])?.id || (tab === 'practice' || tab === 'written' ? 'all' : t.subtopics[0].id);
     return {page: 'topic', topic: t.id, tab, sub};
   }
   if (parts[0] === 'revise') return {page: 'revise'};
   if (parts[0] === 'test') return {page: 'test'};
   if (parts[0] === 'practicals') return {page: 'practicals', id: parts[1] || ''};
-  if (parts[0] === 'tools') return {page: 'tools', tool: TOOLS.find(x => x.id === parts[1])?.id || TOOLS[0].id, from: parts[2] || ''};
+  if (parts[0] === 'tools') return {page: 'tools', tool: TOOLS.find(x => x.id === parts[1])?.id || '', scene: SCENES.find(x => 'scene-' + x.id === parts[1])?.id || '', from: parts[2] || ''};
   if (parts[0] === 'terms') return {page: 'terms', view: parts[1] || 'topic', f: parts[2] || ''};
-  return {page: 'home', anchor: parts[0] || ''};
+  if (STRANDS[parts[0]]) return {page: 'science', strand: parts[0]};
+  return {page: 'home'};
 }
 const href = (...p) => '#/' + p.map(encodeURIComponent).join('/');
 
 /* ---------------- shell ---------------- */
 const tierSwitch = () => `<div class="tier" role="group" aria-label="Which tier are you taking?"><button type="button" data-tier="core" aria-pressed="${!EXT()}">Core</button><button type="button" data-tier="ext" aria-pressed="${EXT()}">Extended</button></div>`;
+const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC = {
+  topics: '<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/>', cards: '<path d="M4 7h11v12H4z"/><path d="M8 4h12v12"/>',
+  test: '<circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M10 3h4"/>', sims: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  prac: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 14h9"/>', plan: '<path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>', tick: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
+};
+// one bar for every page: the three sciences, search, the main tools, and a Menu for the rest
+const TOOLBAR = [['revise', 'cards', 'Flashcards'], ['test', 'test', 'Tests'], ['tools', 'sims', 'Simulations'], ['practicals', 'prac', 'Practicals']];
 function shell(body) {
-  // a top bar like Quilio's: no list of chapters, just the places to go (topics are on the overview and each topic page)
-  const cur = route.page === 'topic' ? topicById(route.topic) : null;
-  const link = (h, label, on, extra = '') => `<a class="tb-link ${on ? 'on' : ''}" href="${h}" ${on ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
-  const due = dueCount(TOPICS);
-  const IC = {
-    cards: '<path d="M4 7h11v12H4z"/><path d="M8 4h12v12"/>', terms: '<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
-    test: '<circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M10 3h4"/>', sims: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 14h9"/>',
-    prac: '<path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-6h4v6"/>', notes: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h5"/>',
-  };
-  const tool = (h, key, label, on, extra = '') => `<a class="q-tool ${on ? 'is-on' : ''}" href="${h}" title="${label}" ${on ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[key]}</svg><span>${label}</span>${extra}</a>`;
-  const bar = `<header class="topbar qbar">
-      <label class="q-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-        <input type="search" list="q-lessons" placeholder="Search lessons" aria-label="Search lessons" data-qsearch autocomplete="off"></label>
-      <datalist id="q-lessons">${TOPICS.flatMap(x => x.subtopics.map(y => `<option value="${esc(y.id)} · ${esc(y.title)}"></option>`)).join('')}</datalist>
-      <nav class="q-tools" aria-label="Revision tools">
-        ${tool(href('revise'), 'cards', 'Flashcards', route.page === 'revise', due ? `<i class="tb-badge">${due}</i>` : '')}
-        ${tool(href('terms'), 'terms', 'Key terms', route.page === 'terms')}
-        ${tool('../key-notes/#coordinated-science', 'notes', 'Key notes', false)}
-        ${tool(href('test'), 'test', 'Tests', route.page === 'test')}
-        ${tool(href('tools'), 'sims', 'Simulations', route.page === 'tools')}
-        ${tool(href('practicals'), 'prac', 'Practicals', route.page === 'practicals')}
-      </nav>
+  const sci = route.page === 'topic' ? topicById(route.topic).strand : route.strand || '';
+  const on = k => route.page === k ? ' is-on" aria-current="page' : '';
+  const row = (h, label, sub = '', out = false) => `<a href="${h}"${out ? ' target="_blank" rel="noopener noreferrer"' : ''}><b>${label}</b>${sub ? `<span>${sub}</span>` : ''}</a>`;
+  return `<header class="bar">
+      <nav class="tabs" aria-label="Sciences">${Object.entries(STRANDS).map(([k, v]) => `<a class="s-${k}${sci === k ? ' is-on" aria-current="true' : ''}" href="#/${k}">${v.name}</a>`).join('')}</nav>
+      <form class="search" role="search" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input type="search" placeholder="Search" aria-label="Search lessons and key terms" data-qsearch autocomplete="off"><div class="results" data-results hidden></div></form>
       <span class="grow"></span>
-      <nav class="q-tabs tb-nav" aria-label="Sciences">${link('#/', 'Overview', route.page === 'home')}${Object.entries(STRANDS).map(([k, v]) => link('#/' + k, `<i class="tb-dot s-${k}"></i>${v.name}`, cur && cur.strand === k)).join('')}</nav>
       ${tierSwitch()}
-    </header>`;
-  // the same bar on the overview as on every other page
-  if (route.page === 'home') return `${bar}<main id="main" class="main main-home${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>`;
-  return `<div class="layout layout-top">
-    ${bar}
-    <main id="main" class="main${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>
-  </div>`;
-}
-
-/* ---------------- home ---------------- */
-const LAKE_TALL = matchMedia('(max-width: 900px)');   // phones and upright tablets get the upright lake
-LAKE_TALL.addEventListener('change', () => { const el = app.querySelector('[data-lake]'); if (el) el.innerHTML = lake(LAKE_TALL.matches); });
-let oneQ = null, oneD = null;
-function newOneQ() { const pool = TOPICS.flatMap(t => qIdx(t).map(i => [t.id, i])); const [t, i] = pool[(Math.random() * pool.length) | 0]; oneQ = {t, i, pick: null}; }
-function newOneD() { const all = buildTerms(TOPICS); oneD = all[(Math.random() * all.length) | 0]; }
-function oneQHtml() {
-  const t = topicById(oneQ.t), q = t.questions[oneQ.i], done = oneQ.pick != null;
-  return `<h2>Can you get this one?</h2>
-    <p class="lp-q">${inline(q.q).replace(/\n/g, '<br>')}</p>
-    <p class="fine"><span class="strand-dot s-${t.strand}"></span>${esc(t.id)} · ${esc(t.title)}${q.sup ? ' · Extended' : ''}</p>
-    <div class="options">${q.options.map((o, k) => `<button type="button" class="option ${done && k === q.correct ? 'right' : done && k === oneQ.pick ? 'wrong' : ''}" data-oq="${k}" ${done ? 'disabled' : ''}><span class="letter">${'ABCD'[k]}</span><span>${inline(o)}</span></button>`).join('')}</div>
-    ${done ? `<div class="feedback ${oneQ.pick === q.correct ? 'good' : 'hint'}"><strong>${oneQ.pick === q.correct ? 'Correct!' : `The answer is ${'ABCD'[q.correct]}.`}</strong> ${inline(q.why)}</div>` : ''}
-    <div class="row"><button class="btn btn-small btn-quiet" type="button" data-oq-next>Another question</button><a class="btn btn-small btn-quiet" href="${href('test')}">All tests →</a></div>`;
-}
-function oneDHtml() {
-  const d = oneD;
-  return `<h2>Learn a key word</h2>
-    <div class="lp-def s-${d.t.strand}">${art(d.t.id)}<strong>${esc(d.term)}</strong><p>${inline(d.def)}</p></div>
-    <p class="fine">${esc(d.s.id)} · ${esc(d.s.title)} · <a href="${href('topic', d.t.id, 'learn', d.s.id)}">Read the lesson</a></p>
-    <div class="row"><button class="btn btn-small btn-quiet" type="button" data-od-next>Another word</button><a class="btn btn-small btn-quiet" href="${href('terms')}">All key terms →</a></div>`;
-}
-function paintOne() {
-  const a = app.querySelector('#lp-oq'), b = app.querySelector('#lp-od');
-  if (a) a.innerHTML = oneQHtml();
-  if (b) b.innerHTML = oneDHtml();
-}
-const sceneTopic = sc => TOPICS.find(t => t.strand === sc.strand && sc.find.test(t.title)) || TOPICS.find(t => t.strand === sc.strand);
-
-function home() {
-  if (!oneQ) newOneQ();
-  if (!oneD) newOneD();
-  home.scene ||= 'particles';
-  const sc = SCENES.find(x => x.id === home.scene), scT = sceneTopic(sc);
-  const all = TOPICS.map(topicStats);
-  const totQ = all.reduce((n, s) => n + s.q, 0), cor = all.reduce((n, s) => n + s.correct, 0);
-  const totO = all.reduce((n, s) => n + s.objs, 0), tick = all.reduce((n, s) => n + s.ticked, 0);
-  const totW = all.reduce((n, s) => n + s.wTotal, 0), wd = all.reduce((n, s) => n + s.wDone, 0);
-  const lessons = TOPICS.reduce((n, t) => n + t.subtopics.length, 0), terms = buildTerms(TOPICS).length;
-  const overall = Math.round(all.reduce((n, s) => n + s.mastery, 0) / all.length);
-  const last = store.last && topicById(store.last.topic);
-  const weakest = TOPICS.map((t, i) => [t, all[i]]).filter(([, s]) => s.correct > 0 || s.ticked > 0).sort((a, b) => a[1].mastery - b[1].mastery)[0];
-  const by = k => TOPICS.filter(t => t.strand === k);
-  const open = STRANDS[route.anchor] ? route.anchor : home.open || (last ? last.strand : 'bio');   // on phones the board shows one science at a time
-  home.open = open;
-  const per = k => { const ts = by(k), ss = ts.map(topicStats); return {ts, ss, m: Math.round(ss.reduce((n, x) => n + x.mastery, 0) / ss.length), lessons: ts.reduce((n, t) => n + t.subtopics.length, 0)}; };
-  const S3 = Object.entries(STRANDS).map(([k, v]) => [k, v, per(k)]);
-  const count = k => TOOLS.filter(k).length;
-  return `<div class="lp">
-  <section class="lk-hero">
-    <div class="lk-words">
-      <p class="lk-kick">Cambridge IGCSE Co-ordinated Sciences 0654</p>
-      <h1>Three sciences.<br>One double award.</h1>
-      <p class="lk-lead">Biology, chemistry and physics in syllabus order, at the depth 0654 asks for.</p>
-      <div class="hero-actions">
-        ${last ? `<a class="btn btn-sun" href="${href('topic', last.id, store.last.tab || 'learn', store.last.sub || '')}">Continue: ${esc(last.title)} →</a>` : `<a class="btn btn-sun" href="${href('topic', TOPICS[0].id)}">Start learning →</a>`}
-        <a class="btn btn-quiet" href="${href('test')}">Level test</a>
-        <a class="btn btn-quiet" href="${href('revise')}">Flashcards</a>
-      </div>
-      <div class="lp-tier"><span>I am taking</span>${tierSwitch()}</div>
-    </div>
-    <div class="lk-scene" data-lake>${lake(LAKE_TALL.matches)}</div>
-  </section>
-  <nav class="lk-three" aria-label="The three sciences">${S3.map(([k, v, x]) => `<a class="s-${k}" href="#/${k}"><strong>${v.name}</strong><small><i>${v.letter}1–${v.letter}${x.ts.length} · </i>${x.lessons} lessons</small><b>${x.m}%</b></a>`).join('')}</nav>
-
-  <section class="lk-desk" aria-label="Your progress and revision tools">
-    <div class="lp-me">
-      <div class="ring" style="--p:${overall}"><div><strong>${overall}%</strong><small>overall</small></div></div>
-      <ul>
-        <li><strong>${cor}</strong><span>/ ${totQ} questions correct${EXT() ? '' : ' (Core)'}</span></li>
-        <li><strong>${tick}</strong><span>/ ${totO} objectives ticked</span></li>
-        <li><strong>${wd}</strong><span>/ ${totW} written answers marked</span></li>
-      </ul>
-      <p>${weakest ? `<strong>Suggested focus:</strong> ${esc(weakest[0].title)} is your lowest topic so far (${weakest[1].mastery}%). <a href="${href('topic', weakest[0].id, 'practice')}">Practise it →</a>` : 'Your progress is saved in this browser.'}</p>
-    </div>
-    <nav class="q-toolrow" aria-label="Revision tools">
-      ${[[href('revise'), 'cards', 'Flashcards', 'Brings weak terms back.'], [href('terms'), 'terms', 'Key terms', `${terms} definitions.`], ['../key-notes/#coordinated-science', 'notes', 'Key notes', 'Every lesson in a few points.'], [href('test'), 'tests', 'Tests', 'Level test and timed tests.'], [href('tools'), 'sims', 'Simulations', `${count(x => x.sim)} live models, ${count(x => !x.sim)} calculators.`], [href('practicals'), 'practicals', 'Practicals', `${PRACTICALS.length} practicals and every paper.`]].map(([h, a, b, c]) => `<a href="${h}">${art(a)}<b>${b}</b><span>${c}</span></a>`).join('')}
+      <nav class="tools" aria-label="Revision tools">${TOOLBAR.map(([h, i, label]) => `<a class="tool t-${i}${on(h)}" href="${href(h)}">${ico(IC[i])}<span>${label}</span></a>`).join('')}
+        <a class="tool t-plan" href="../../planner.html">${ico(IC.plan)}<span>Planner</span></a>
+        <button type="button" class="tool t-menu" data-menu-open aria-haspopup="dialog">${ico(IC.menu)}<span>Menu</span></button></nav>
+    </header>
+    <main id="main" tabindex="-1"><div id="view">${body}</div></main>
+    <nav class="bnav" aria-label="Main places">
+      <a class="${route.page === 'home' || route.page === 'science' || route.page === 'topic' ? 'is-on" aria-current="true' : ''}" href="#/${sci}">${ico(IC.topics)}Topics</a>
+      ${TOOLBAR.map(([h, i, label]) => `<a class="${on(h).trim()}" href="${href(h)}">${ico(IC[i])}${label === 'Flashcards' ? 'Cards' : label}</a>`).join('')}
+      <button type="button" data-menu-open aria-haspopup="dialog">${ico(IC.menu)}Menu</button>
     </nav>
-  </section>
+    <dialog class="menu" id="menu" aria-label="Menu"><div class="menu-top"><h2>Menu</h2><button type="button" class="icon-btn" data-menu-close aria-label="Close the menu">${ico(IC.x)}</button></div>
+      <section><h3>Learn</h3>${Object.entries(STRANDS).map(([k, v]) => row('#/' + k, v.name)).join('')}${row('#/', 'All three sciences')}${row('../key-notes/#coordinated-science', 'Key notes', 'One card for each part of the syllabus')}</section>
+      <section><h3>Practise</h3>${row(href('revise'), 'Flashcards')}${row(href('terms'), 'Key terms')}${row(href('test'), 'Tests', 'Level test and timed tests')}${row(href('tools'), 'Simulations and calculators')}${row(href('practicals'), 'Practicals and papers')}${row('../../planner.html', 'Planner', 'Your mock revision timetable')}</section>
+      <section><h3>Go deeper</h3>${Object.values(STRANDS).map(v => row(v.href, v.site, `The full ${v.name} site`)).join('')}${row(SYLLABUS, 'Official syllabus', 'Cambridge 0654, in a new tab', true)}</section>
+      <div class="menu-tier"><span>I am taking</span>${tierSwitch()}</div>
+      <p class="fine">The questions here are written for Fresh. They are not official Cambridge questions. Your progress is saved in this browser only.</p></dialog>`;
+}
 
-  <section class="q-board" aria-label="Every topic, in syllabus order">
-    <div class="q-board-head"><h2>Every topic, in order</h2><p>${TOPICS.length} topics, ${lessons} lessons, ${totQ} practice questions and ${totW} written questions with mark schemes.</p>
-      <nav class="lk-pick" aria-label="Show one science">${S3.map(([k, v]) => `<a class="s-${k}${k === open ? ' on' : ''}" href="#/${k}" ${k === open ? 'aria-current="true"' : ''}>${v.name}</a>`).join('')}</nav></div>
-    ${S3.map(([k, v, x]) => `<div class="q-col s-${k}${k === open ? ' is-open' : ''}" id="${k}">
-        <div class="q-col-head"><h3>${v.name}</h3><small>${v.letter}1–${v.letter}${x.ts.length} · ${x.lessons} lessons</small><div class="q-col-meter" role="img" aria-label="${x.m}% mastery"><i style="width:${x.m}%"></i></div><b>${x.m}%</b></div>
-        <ol>${x.ts.map((t, i) => `<li><a href="${href('topic', t.id)}">${art(t.id)}<b>${esc(t.id)}</b><span>${esc(t.title)}</span><i>${x.ss[i].mastery ? x.ss[i].mastery + '%' : t.subtopics.length + (t.subtopics.length === 1 ? ' lesson' : ' lessons')}</i></a></li>`).join('')}
-          <li class="q-more"><a href="${v.href}"><span>Go deeper in ${esc(v.site)} →</span><i>${esc(v.more)}</i></a></li></ol>
-      </div>`).join('')}
-  </section>
-
-  <section class="lk-live" aria-label="Live models">
-    <div class="lp-scene">
-      <div class="lp-scene-stage"><canvas aria-label="Live animation" role="img"></canvas></div>
-      <div class="lk-side">
-        <h2 class="lp-scene-name">${esc(sc.name)}</h2>
-        <div class="lp-what"><p>${esc(sc.what)}</p></div>
-        ${scT ? `<a class="lp-scene-go" href="${href('topic', scT.id)}">Learn it in ${esc(scT.id)} ${esc(scT.title)} →</a>` : ''}
-        <div class="lp-scene-chips" role="group" aria-label="Choose a live model">${SCENES.map(x => `<button type="button" class="s-${x.strand}" data-scene="${x.id}" aria-pressed="${x.id === sc.id}">${esc(x.name)}</button>`).join('')}</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="lp-duo">
-    <div class="card lp-one" id="lp-oq">${oneQHtml()}</div>
-    <div class="card lp-one" id="lp-od">${oneDHtml()}</div>
-  </section>
-
-  <section class="lp-tools">
-    <h2>Simulations, practicals and calculators</h2>
-    <div class="tool-cards"><a class="tool-card s-test" href="${href('practicals')}">${art('practicals')}<strong>Practicals and papers</strong><small>${PRACTICALS.length} practicals with method, variables and safety, plus what each exam paper looks like.</small></a>${TOOLS.map(tl => `<a class="tool-card s-${tl.strand}" href="${href('tools', tl.id)}">${art(tl.id)}<strong>${esc(tl.name)}</strong><small>${esc(tl.blurb)}</small></a>`).join('')}</div>
-  </section>
-
-  <section class="how lp-how">
-    <h2>How a topic works</h2>
-    <ol class="lp-steps">
-      <li><strong>Learn</strong><span>Notes for every Core and Supplement point, worked examples and common mistakes.</span></li>
-      <li><strong>Practise</strong><span>Multiple-choice questions, with a hint when you miss and the reason when you get there.</span></li>
-      <li><strong>Write</strong><span>Structured questions marked against the mark scheme, point by point.</span></li>
-      <li><strong>Test</strong><span>Timed tests from the topics you choose, then flashcards for the weak ones.</span></li>
-    </ol>
-    <p class="fine">Original practice material written to the Cambridge IGCSE 0654 syllabus, not official Cambridge questions. Supplement points are marked <span class="sup-tag">S</span>. Progress is saved in this browser only.</p>
-  </section>
-
-  <footer class="lp-foot">
-    <a href="#/bio">Biology</a><a href="#/chem">Chemistry</a><a href="#/phys">Physics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="${href('test')}">Tests</a><a href="${href('tools')}">Simulations</a><a href="${href('practicals')}">Practicals</a>
-    <a href="${SYLLABUS}" target="_blank" rel="noopener noreferrer">Official syllabus ↗</a><a href="../science.html">Fresh Science</a><a href="../../#subjects">All Fresh subjects</a>
-  </footer>
+/* ---------------- home: three sciences ---------------- */
+const by = k => TOPICS.filter(t => t.strand === k);
+const count = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+const meter = d => `<div class="meter" role="img" aria-label="${d.n} of ${d.of} lessons done"><i style="--v:${pct(d.n, d.of)}%"></i></div>`;
+const keyNotes = '<a class="chip" href="../key-notes/#coordinated-science">Key notes →</a>';
+const cta = (h, pic, b, span, s = '') => `<a class="ps-cta-card panel${s ? ' s-' + s : ''}" href="${h}">${pic}<b>${b}</b><span>${span}</span></a>`;
+// a topic's drawing in a round window, and one dot for each of its lessons, filled in when the lesson is done
+const pips = t => { const ls = t.subtopics.filter(taught), n = ls.filter(s => lessonDone(t, s)).length; return `<small class="pips" role="img" aria-label="${n} of ${count(ls.length, 'lesson')} done">${ls.map(s => `<i${lessonDone(t, s) ? ' class="on"' : ''}></i>`).join('')}</small>`; };
+function resume(strand = '') {
+  const t = store.last && topicById(store.last.topic); if (!t || (strand && t.strand !== strand)) return '';
+  const tab = store.last.tab || 'learn', s = t.subtopics.find(x => x.id === store.last.sub) || t.subtopics[0];
+  const what = tab === 'practice' ? 'Practice questions' : tab === 'written' ? 'Written questions' : tab === 'cards' ? 'Flashcards' : `${s.id} ${s.title}`;
+  return `<section class="resume panel s-${t.strand}"><div><span class="kicker">Carry on where you stopped</span><b>${esc(what)}</b><small>${esc(t.id)} ${esc(t.title)}</small></div><a class="btn small" href="${href('topic', t.id, tab, ...(store.last.sub ? [store.last.sub] : []))}">Carry on</a></section>`;
+}
+// the first screen is one picture (lake.js); its button starts the course, or carries on where the student stopped
+const lastPlace = () => { const t = store.last && topicById(store.last.topic); if (!t) return null; const x = t.subtopics.find(x => x.id === store.last.sub) || t.subtopics[0]; return {to: href('topic', t.id, store.last.tab || 'learn', ...(store.last.sub ? [store.last.sub] : [])), id: x.id, title: x.title}; };
+function home() {
+  const last = lastPlace();
+  return `<section class="wow" aria-label="Coordinated Science"><div class="wow-scene"></div><div class="wow-copy">
+      <p class="wow-label">Cambridge IGCSE 0654</p><h1>Three sciences, one double award</h1><p class="wow-line">Every topic in biology, chemistry and physics, in syllabus order.</p>
+      <a class="wow-go" href="${last ? last.to : href('topic', TOPICS[0].id, 'learn')}"><span>${last ? `<b>Carry on</b> <i>${esc(last.id)} ${esc(last.title)}</i>` : 'Start learning'}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <nav class="wow-pick" aria-label="Choose a science">${Object.entries(STRANDS).map(([k, v]) => `<a href="#/${k}">${v.name}</a>`).join('')}</nav></div></section>
+  <div class="page">
+    <div class="hm-under"><p>Pick a topic, or tap a science to see all its lessons.</p>${keyNotes}</div>
+    <div class="worlds">${Object.entries(STRANDS).map(([k, v]) => { const ts = by(k), d = doneIn(ts);
+      return `<section class="world-col s-${k}" aria-label="${v.name}"><a class="world-head" href="#/${k}">${world(k)}<h2>${v.name}</h2><span>${count(ts.length, 'topic')} · ${d.n} of ${d.of} lessons done</span>${meter(d)}<b class="world-go">See the lessons</b></a>
+        <div class="meds">${ts.map(t => `<a href="${href('topic', t.id)}">${med(t.id)}<b>${esc(t.id)}</b><span>${esc(t.title)}</span>${pips(t)}</a>`).join('')}<a class="deeper" href="${v.href}"><b>More in ${esc(v.site)}</b><span>${esc(v.more)}</span></a></div></section>`; }).join('')}</div>
+    <div class="ps-cta">${cta(href('revise'), art('cards'), 'Flashcards', 'Key terms and questions, spaced out over days.')}${cta(href('test'), art('tests'), 'Tests', 'Find your level, or build a timed test.')}${cta(href('tools'), art('sims'), 'Simulations', 'Change one thing and watch what happens.')}${cta(href('practicals'), art('practicals'), 'Practicals', 'Methods, results and Paper 5 and 6 questions.')}</div>
   </div>`;
 }
 
-/* ---------------- topic ---------------- */
+/* ---------------- a science: its topics as blocks ---------------- */
+const tick = '<span class="tick">' + ico(IC.tick) + '</span>';
+function sciencePage() {
+  const k = route.strand, v = STRANDS[k], ts = by(k), d = doneIn(ts);
+  return `<div class="page s-${k}">
+    <nav class="crumbs" aria-label="You are here"><a href="#/">Home</a><span>${v.name}</span></nav>
+    <div class="stage-head">${pageHead({s: k, bare: true, kick: `Cambridge IGCSE 0654 · ${v.letter}1 to ${v.letter}${ts.length}`, h: v.name, p: v.line, pic: world(k), more: `<div class="hm-row">${keyNotes}</div>`})}
+      <div class="stage-meta"><span>${d.n} of ${d.of} lessons done</span>${meter(d)}</div></div>
+    ${resume(k)}
+    ${ts.map(t => `<section class="topic panel"><a class="topic-no" href="${href('topic', t.id)}" tabindex="-1" aria-hidden="true"><b>${esc(t.id)}</b>${med(t.id)}</a>
+      <div class="topic-main"><h2><a href="${href('topic', t.id)}">${esc(t.title)}</a><small>${count(t.subtopics.length, 'lesson')}${pips(t)}</small></h2>
+        <ol class="lect-list">${t.subtopics.map(s => `<li><a href="${href('topic', t.id, 'learn', s.id)}" class="${lessonDone(t, s) ? 'is-done' : ''}">${tick}<b>${esc(s.id)}</b><span>${esc(s.title)}</span>${taught(s) ? '' : '<i>Extended</i>'}</a></li>`).join('')}</ol></div></section>`).join('')}
+    <div class="ps-cta">${cta(href('test'), art('tests'), 'Tests', `Pick ${v.name.toLowerCase()} topics and set a time.`)}${cta(href('tools'), art('sims'), 'Simulations', 'Try the ideas for yourself.')}${cta(href('practicals'), art('practicals'), 'Practicals', 'Methods, results and exam questions.')}${cta(v.href, art(v.pics[0]), `More in ${esc(v.site)}`, esc(v.more), k)}</div>
+  </div>`;
+}
+
+/* ---------------- a topic: its lessons as cards ---------------- */
+const plainHead = h => h.replace(/^[BCP]\d+\.\d+\.\d+\s+/, '');
+const topicCrumbs = (t, ...rest) => [[STRANDS[t.strand].name, '#/' + t.strand], [`${t.id} ${t.title}`, rest.length ? href('topic', t.id) : ''], ...rest];
+function pager(t) {
+  const same = TOPICS, i = same.indexOf(t), prev = same[i - 1], next = same[i + 1];
+  return `<nav class="lect-nav" aria-label="Other topics">${prev ? `<a href="${href('topic', prev.id)}"><small>Previous topic</small><b>${esc(prev.id)} ${esc(prev.title)}</b></a>` : `<a href="#/${t.strand}"><small>Back to</small><b>All ${STRANDS[t.strand].name.toLowerCase()} topics</b></a>`}${next ? `<a href="${href('topic', next.id)}"><small>Next topic</small><b>${esc(next.id)} ${esc(next.title)}</b></a>` : `<a href="#/${t.strand}"><small>Back to</small><b>All ${STRANDS[t.strand].name.toLowerCase()} topics</b></a>`}</nav>`;
+}
+function topicHome(t) {
+  const s = topicStats(t);
+  return `<div class="page s-${t.strand}">
+    ${pageHead({s: t.strand, crumbs: topicCrumbs(t), kick: `${STRANDS[t.strand].name} · Topic ${t.id}`, h: esc(t.title), p: esc(t.summary), pic: art(t.id)})}
+    ${t.strand === 'bio' ? filmStrip(t.subtopics[0].id, 'Watch the topic film') : ''}
+    <div class="cards">${t.subtopics.map(x => { const ok = taught(x), heads = x.notes.filter(n => EXT() || !n.sup).map(n => plainHead(n.h)), nq = qIdx(t).filter(i => t.questions[i].sub === x.id).length;
+      return `<a class="lcard panel${lessonDone(t, x) ? ' is-done' : ''}" href="${href('topic', t.id, 'learn', x.id)}"><div class="lcard-top"><b>${esc(x.id)}</b>${med(x.id, 'lcard-pic')}${lessonDone(t, x) ? tick : ''}</div><h3>${esc(x.title)}</h3><p>${esc(FIRST[x.id])}</p>
+        ${ok ? `<ul>${heads.slice(0, 4).map(h => `<li>${esc(h)}</li>`).join('')}</ul><div class="lcard-foot"><span>${count(nq, 'question')}</span>${heads.length > 4 ? `<span>${heads.length} sections</span>` : ''}</div>` : '<ul></ul><div class="lcard-foot"><span>Extended only</span></div>'}</a>`; }).join('')}</div>
+    <div class="ps-cta">${cta(href('topic', t.id, 'practice'), art('notes'), 'Practice questions', `${s.correct} of ${s.q} right so far.`, t.strand)}${s.wTotal ? cta(href('topic', t.id, 'written'), art('written'), 'Written questions', `${s.wDone} of ${s.wTotal} marked so far.`, t.strand) : ''}${cta(href('topic', t.id, 'cards'), art('cards'), 'Flashcards', 'The key terms for this topic.', t.strand)}</div>
+    ${pager(t)}
+  </div>`;
+}
+
+const TABS = {practice: ['Practice questions', 'One at a time. Pick an answer, then check it.', 'notes'], written: ['Written questions', 'Write it as you would in the exam, then mark it with the mark scheme.', 'written'], cards: ['Flashcards', 'Say the definition out loud, then flip the card.', 'cards']};
 function topicPage() {
-  const t = topicById(route.topic), s = topicStats(t), v = STRANDS[t.strand];
+  const t = topicById(route.topic);
+  if (route.tab === 'topic') return topicHome(t);
   store.last = {topic: t.id, tab: route.tab, sub: route.sub === 'all' ? '' : route.sub};
   save();
-  const tabs = [['learn', 'Learn'], ['practice', `Practice · ${s.q}`], ['written', `Written · ${s.wTotal}`], ['cards', 'Flashcards']];
-  const same = TOPICS.filter(x => x.strand === t.strand), idx = same.indexOf(t), prev = same[idx - 1], next = same[idx + 1];
-  const sub = route.tab === 'learn' ? t.subtopics.find(x => x.id === route.sub) || t.subtopics[0] : null;
-  const work = route.tab === 'practice' || route.tab === 'written';
-  const crumb = `<a href="#/">Coordinated Science</a><span><a href="#/${t.strand}">${v.name}</a></span>${sub ? `<span><a href="${href('topic', t.id)}">${esc(t.id)} ${esc(t.title)}</a></span><span>${esc(sub.id)}</span>` : `<span>${esc(t.id)}</span>`}`;
-  const got = `<span class="lk-got"><i style="--p:${s.mastery}"></i>${s.mastery}% mastery</span>`;
-  const more = `<div class="lk-row"><nav class="tabs" aria-label="Topic sections">${tabs.map(([id, label]) => `<a href="${href('topic', t.id, id)}" class="${route.tab === id ? 'on' : ''}" ${route.tab === id ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>${got}</div>`;
-  return `${band({s: t.strand, id: t.id, crumbs: crumb, h: esc(sub ? sub.title : t.title), p: sub || work ? '' : esc(t.summary), more: (sub ? learnTags(t, sub) : '') + more})}
-  <div class="tab-body s-${t.strand}">${sub ? learn(t, s) : work ? `<div class="lk-work">${rail(t, s)}<div class="lk-main">${route.tab === 'practice' ? practice(t) : written(t)}</div></div>` : cards(t)}</div>
-  ${sub ? '' : `<a class="deeper-strip s-${t.strand}" href="${v.href}"><span><strong>Go deeper in ${esc(v.site)}</strong><small>${esc(v.more)}</small></span><span aria-hidden="true">→</span></a>`}
-  <nav class="pager">${prev ? `<a href="${href('topic', prev.id)}">${art(prev.id)}<span><small>Previous topic</small>${esc(prev.id)} ${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a href="${href('topic', next.id)}"><span><small>Next topic</small>${esc(next.id)} ${esc(next.title)}</span>${art(next.id)}</a>` : ''}</nav>`;
+  if (route.tab === 'learn') return lesson(t);
+  const [h, p] = TABS[route.tab];
+  return `<div class="page s-${t.strand}">
+    ${pageHead({s: t.strand, crumbs: topicCrumbs(t, [h]), kick: `${t.id} ${esc(t.title)}`, h, p, pic: art(t.id), slim: true})}
+    <div class="subbar"><nav class="switch" aria-label="Ways to practise ${esc(t.title)}"><a href="${href('topic', t.id)}">Lessons</a>${Object.entries(TABS).map(([k, x]) => `<a href="${href('topic', t.id, k)}"${route.tab === k ? ' class="is-on" aria-current="page"' : ''}>${x[0].replace(' questions', '')}</a>`).join('')}</nav>
+      ${route.tab === 'practice' ? lessonPick(t, 'practice', x => qIdx(t).some(i => t.questions[i].sub === x.id)) : route.tab === 'written' ? lessonPick(t, 'written', x => wIdx(t).some(i => t.written[i].sub === x.id)) : ''}</div>
+    ${route.tab === 'practice' ? practice(t) : route.tab === 'written' ? written(t) : cards(t)}
+    ${pager(t)}
+  </div>`;
 }
+// which lesson's questions to show: one small list instead of a row of long buttons
+const lessonPick = (t, tab, has) => t.subtopics.filter(has).length < 2 ? '' : `<label class="pick"><span>Questions from</span><select data-goto aria-label="Questions from"><option value="${href('topic', t.id, tab, 'all')}">The whole topic</option>${t.subtopics.filter(has).map(x => `<option value="${href('topic', t.id, tab, x.id)}"${route.sub === x.id ? ' selected' : ''}>${esc(x.id)} ${esc(x.title)}</option>`).join('')}</select></label>`;
 
-// the lessons of a topic down the left: on Learn they open the notes, on Practice and Written that lesson's questions
-function rail(t, st) {
-  const tab = route.tab, v = STRANDS[t.strand], w = tab === 'written', idx = w ? wIdx(t) : qIdx(t), list = w ? t.written : t.questions, n = id => idx.filter(i => list[i].sub === id);
-  const got = i => w ? store.written[`${t.id}:${i}`] != null : !!store.mcq[`${t.id}:${i}`];
-  const row = (id, code, name, on, end, done) => `<a href="${href('topic', t.id, tab, id)}" class="${on ? 'is-on' : ''}${done ? ' is-done' : ''}" ${on ? 'aria-current="page"' : ''}><b>${esc(code)}</b><span>${esc(name)}</span>${end ? `<i>${end}</i>` : ''}</a>`;
-  const items = tab === 'learn'
-    ? t.subtopics.map(x => { const o = objs(x), k = o.filter(y => store.obj[y.key]).length; return row(x.id, x.id, x.title, x.id === (t.subtopics.find(y => y.id === route.sub) || t.subtopics[0]).id, k && k < o.length ? `${k}/${o.length}` : '', o.length && k === o.length); }).join('')
-    : (t.subtopics.length > 1 ? row('all', 'All', 'lessons', route.sub === 'all', `${idx.filter(got).length}/${idx.length}`) : '') + t.subtopics.filter(x => n(x.id).length).map(x => { const l = n(x.id), k = l.filter(got).length; return row(x.id, x.id, x.title, route.sub === x.id, `${k}/${l.length}`, k === l.length); }).join('');
-  return `<aside class="q-rail${tab === 'learn' ? '' : ' is-top'}" aria-label="Lessons in this topic"><div class="q-rail-box">
-      <h4>${esc(t.id)} ${esc(t.title)}</h4>
-      ${items}
-      <div class="q-rail-go"><h4>Go to</h4>
-      ${tab === 'learn' ? '' : `<a href="${href('topic', t.id)}"><b>✦</b><span>Notes</span></a>`}
-      ${tab === 'practice' ? '' : `<a href="${href('topic', t.id, 'practice')}"><b>✓</b><span>Practice · ${st.q}</span></a>`}
-      ${w ? '' : `<a href="${href('topic', t.id, 'written')}"><b>✎</b><span>Written · ${st.wTotal}</span></a>`}
-      <a href="${href('topic', t.id, 'cards')}"><b>⇆</b><span>Flashcards</span></a>
-      <a href="#/${t.strand}"><b>↩</b><span>All ${esc(v.name.toLowerCase())} topics</span></a></div>
-    </div></aside>`;
-}
-function learnTags(t, sub) {
-  const subQs = qIdx(t).filter(k => t.questions[k].sub === sub.id).length, shown = sub.notes.filter(n => EXT() || !n.sup), none = !shown.length;
-  const words = shown.reduce((a, n) => a + String(n.body || '').split(/\s+/).length, 0), live = (TRY[sub.id] || []).some(id => TOOLS.find(x => x.id === id)?.sim);
-  return `<div class="q-tags"><span class="q-tag">${esc(sub.id)}</span><span>${none ? 'Extended only' : `${Math.max(2, Math.round(words / 200))} min read</span><span>${shown.length} sections`}</span>${subQs ? `<span>${subQs} questions</span>` : ''}${hasMedia(sub.id) && !none ? '<span class="film-dot">Film</span>' : ''}${live && !none ? '<span class="live-dot">Live</span>' : ''}</div>`;
-}
-
-function learn(t, st = topicStats(t)) {
+/* ---------------- a lesson ---------------- */
+function lesson(t) {
   const sub = t.subtopics.find(x => x.id === route.sub) || t.subtopics[0];
-  const i = t.subtopics.indexOf(sub), nextSub = t.subtopics[i + 1];
-  const subQs = qIdx(t).filter(k => t.questions[k].sub === sub.id).length;
-  const ob = objs(sub), nSup = (sub.supplement || []).length, v = STRANDS[t.strand];
-  const shown = sub.notes.filter(n => EXT() || !n.sup);
-  const prevSub = t.subtopics[i - 1], subW = wIdx(t).filter(k => t.written[k].sub === sub.id), subWm = subW.reduce((n, k) => n + t.written[k].marks, 0);
-  const none = !shown.length;   // an Extended-only lesson, opened on Core
-  return `<div class="learn q-lecture">
-    ${rail(t, st)}
-    <article class="notes q-sheet">
-      <div class="q-first"><b class="lbl">First look</b>${esc(t.summary)}</div>
-      ${none ? `<div class="tip-grid"><section class="callout callout-tip"><h3>You do not need this lesson for Core</h3><p>Everything in ${esc(sub.id)} is Supplement content, which is only in the Extended papers. If you are taking Extended, switch to it at the top of the page to see the notes and questions.</p></section></div>` : `${shown.length > 1 ? `<div class="q-chips">${shown.map((n, k) => `<button type="button" class="q-chip" data-jump="${k}">${k + 1}. ${esc(n.h)}</button>`).join('')}</div>` : ''}
-      ${diagramFor(sub.id)}
-      <details class="objectives q-obj" ${ob.length <= 4 ? 'open' : ''}><summary><span class="q-obj-h">You should be able to…</span><span class="q-obj-n"><b>${ob.filter(x => store.obj[x.key]).length}</b>/${ob.length} ticked</span><i class="q-obj-bar" style="--v:${ob.length ? Math.round(100 * ob.filter(x => store.obj[x.key]).length / ob.length) : 0}%"></i></summary><ul>${ob.map(x => `<li class="${x.sup ? 'is-sup' : ''}"><label><input type="checkbox" data-obj="${esc(x.key)}" ${store.obj[x.key] ? 'checked' : ''}><span>${x.sup ? supTag + ' ' : ''}${inline(x.o)}</span></label></li>`).join('')}</ul>
-        <p class="fine">Tick an objective only when you could explain it to a friend without looking.${EXT() && nSup ? ' Points marked S are Supplement (Extended only).' : ''}${!EXT() && nSup ? ` ${nSup} Supplement point${nSup > 1 ? 's are' : ' is'} hidden: switch to Extended to see ${nSup > 1 ? 'them' : 'it'}.` : ''}</p></details>
-      ${mediaFor(sub.id)}
-      ${(TRY[sub.id] || []).map(id => TOOLS.find(x => x.id === id)).filter(tl => tl.sim).map(tl => `<section class="live-sim s-${tl.strand}" data-live="${tl.id}"><header><span class="live-dot">Live</span><strong>${esc(tl.name)}</strong><a href="${href('tools', tl.id, sub.id)}">Full screen →</a></header><div class="live-root"></div></section>`).join('')}
-      ${sub.notes.filter(n => EXT() || !n.sup).map((n, k) => `<section class="note ${n.sup ? 'is-sup' : ''}"><h3><span class="note-num">${k + 1}</span>${esc(n.h)}${n.sup ? ` ${supTag}` : ''}</h3>${prose(n.body)}${codeBlock(n.code, n.lang)}${table(n.table)}</section>`).join('')}
-      ${sub.keyTerms?.length ? `<section class="terms"><h3>Key terms <a class="terms-all" href="${href('terms', 'lecture', sub.id)}">Open in Key terms →</a></h3><dl>${sub.keyTerms.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${inline(v)}</dd></div>`).join('')}</dl></section>` : ''}
-      ${(sub.worked || []).filter(w => EXT() || !w.sup).map((w, k) => `<section class="worked" data-worked>
-        <p class="eyebrow">Worked example ${k + 1}${w.sup ? ' · Extended' : ''}</p><h3>${inline(w.q)}</h3>${codeBlock(w.code, 'given')}
+  const v = STRANDS[t.strand], ob = objs(sub), nSup = (sub.supplement || []).length, ticked = ob.filter(x => store.obj[x.key]).length, done = lessonDone(t, sub);
+  const shown = sub.notes.filter(n => EXT() || !n.sup), words = shown.reduce((a, n) => a + String(n.body || '').split(/\s+/).length, 0), none = !shown.length;   // none: an Extended-only lesson, opened on Core
+  const nq = qIdx(t).filter(k => t.questions[k].sub === sub.id).length, subW = wIdx(t).filter(k => t.written[k].sub === sub.id), wm = subW.reduce((n, k) => n + t.written[k].marks, 0);
+  const worked = (sub.worked || []).filter(w => EXT() || !w.sup), tools = (TRY[sub.id] || []).map(id => TOOLS.find(x => x.id === id)), sims = tools.filter(x => x.sim), pic = diagramFor(sub.id);
+  const watchOut = (sub.mistakes || []).length || (sub.examTips || []).length;
+  const secs = [...shown.map(n => plainHead(n.h)), ...(worked.length ? ['Worked examples'] : []), ...(watchOut ? ['Watch out'] : []), 'Check yourself'];
+  const no = h => `<i>${secs.indexOf(h) + 1}</i>`, sims1 = tl => `<div class="live-root"></div><p><a href="${href('tools', tl.id, sub.id)}">Open it on its own page</a></p>`;
+  const fold = (cls, b, small, body, attr = '') => `<details class="fold ${cls}"${attr}><summary><b>${b}</b><small>${small}</small></summary><div class="fold-in">${body}</div></details>`;
+  return `<div class="lecture s-${t.strand}">
+    <aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel">
+      <h4>${esc(t.id)} ${esc(t.title)}</h4>
+      ${t.subtopics.map(x => `<a href="${href('topic', t.id, 'learn', x.id)}" class="${x.id === sub.id ? 'is-on' : ''}${lessonDone(t, x) ? ' is-done' : ''}" ${x.id === sub.id ? 'aria-current="page"' : ''}><b>${esc(x.id)}</b><span>${esc(x.title)}</span></a>`).join('')}
+      <h4>Go to</h4>
+      ${[['Topic overview', href('topic', t.id)], ['Practice questions', href('topic', t.id, 'practice')], ['Written questions', href('topic', t.id, 'written')], ['Flashcards', href('topic', t.id, 'cards')], [`All ${v.name.toLowerCase()} topics`, '#/' + t.strand]].map(([l, h]) => `<a class="wide" href="${h}">${l}</a>`).join('')}
+    </div></aside>
+    <article class="sheet">
+      <nav class="crumbs" aria-label="You are here"><a href="#/">Home</a><span><a href="#/${t.strand}">${v.name}</a></span><span><a href="${href('topic', t.id)}">${esc(t.id)} ${esc(t.title)}</a></span><span>${esc(sub.id)}</span></nav>
+      <header class="lect-head has-qa">
+        <div class="lect-tags"><span class="tag">0654 · ${esc(sub.id)}</span><span>${none ? 'Extended only' : `${Math.max(2, Math.round(words / 200))} min read`}</span></div>
+        <h1>${esc(sub.title)}</h1><span class="qa">${med(sub.id)}</span>
+        <div class="first-look"><b class="lbl">First look</b>${esc(FIRST[sub.id])}</div>
+      </header>
+      ${none ? `<section class="call exam"><b class="lbl">You do not need this lesson for Core</b><p>Everything in ${esc(sub.id)} is Supplement content, which is only in the Extended papers. If you are taking Extended, switch to it at the top of the page to see the notes and questions.</p>${tierSwitch()}</section>` : `
+      <div class="sec-chips">${secs.map((h, k) => `<button type="button" class="chip" data-sec="${k}">${k + 1}. ${esc(h)}</button>`).join('')}</div>
+      ${filmStrip(sub.id)}
+      ${fold('objectives', 'You should be able to…', `<span data-obn>${ticked}</span> of ${ob.length} ticked`, `<ul>${ob.map(x => `<li><label><input type="checkbox" data-obj="${esc(x.key)}" ${store.obj[x.key] ? 'checked' : ''}><span>${x.sup ? supTag + ' ' : ''}${inline(x.o)}</span></label></li>`).join('')}</ul>
+        <p class="fine">Tick one only when you could explain it to a friend without looking.${EXT() && nSup ? ' Points marked S are for Extended only.' : ''}${!EXT() && nSup ? ` ${nSup} Extended point${nSup > 1 ? 's are' : ' is'} hidden.` : ''}</p>`)}
+      ${pic}
+      ${sims.map((tl, k) => !pic && !k ? `<section class="live-sim panel" data-live="${tl.id}"><h3>Try it: ${esc(tl.name)}</h3>${sims1(tl)}</section>` : fold('live-sim', `Try it: ${esc(tl.name)}`, esc(tl.blurb), sims1(tl), ` data-live="${tl.id}"`)).join('')}
+      <div class="notes">${shown.map(n => `<section class="note" data-s><h2>${no(plainHead(n.h))}<span>${esc(plainHead(n.h))}${n.sup ? ` ${supTag}` : ''}</span></h2>${prose(n.body)}${codeBlock(n.code, n.lang)}${table(n.table)}</section>`).join('')}
+      ${sub.keyTerms?.length ? fold('terms', 'Key terms', `${sub.keyTerms.length} to learn word for word`, `<dl>${sub.keyTerms.map(([k, d]) => `<div><dt>${esc(k)}</dt><dd>${inline(d)}</dd></div>`).join('')}</dl><p><a href="${href('terms', 'lecture', sub.id)}">Open in Key terms</a></p>`) : ''}
+      ${worked.length ? `<section class="note" data-s><h2>${no('Worked examples')}<span>Worked examples</span></h2>${worked.map((w, k) => `<section class="worked" data-worked>
+        <b class="lbl">Example ${k + 1}${w.sup ? ' · Extended' : ''}</b><h3>${inline(w.q)}</h3>${codeBlock(w.code, 'given')}
         <ol class="steps">${w.steps.map((st, j) => `<li ${j ? 'hidden' : ''}>${inline(st)}</li>`).join('')}</ol>
         ${table(w.table) ? `<div class="worked-table" hidden>${table(w.table)}</div>` : ''}
         <p class="answer" hidden><strong>Answer:</strong> ${inline(w.answer)}</p>
-        <div class="row"><button class="btn btn-small" type="button" data-step>Show next step</button><button class="btn btn-small btn-quiet" type="button" data-allsteps>Show all</button></div>
-      </section>`).join('')}
-      <div class="tip-grid">
-        ${(sub.mistakes || []).length ? `<section class="callout callout-warn"><h3>Common mistakes</h3><ul>${sub.mistakes.map(m => `<li>${inline(m)}</li>`).join('')}</ul></section>` : ''}
-        ${(sub.examTips || []).length ? `<section class="callout callout-tip"><h3>Exam technique</h3><ul>${sub.examTips.map(m => `<li>${inline(m)}</li>`).join('')}</ul></section>` : ''}
-      </div>
-      ${practicalFor(sub.id).map(p => `<a class="try-tool s-${p.strand}" href="${href('practicals', p.id)}">${art(p.sub)}<span><strong>Practical: ${esc(p.title)}</strong><small>Method, variables, safety and exam questions.</small></span><b aria-hidden="true">→</b></a>`).join('')}
-      ${(TRY[sub.id] || []).map(id => TOOLS.find(x => x.id === id)).filter(tl => !tl.sim).map(tl => { const id = tl.id; return `<a class="try-tool s-${tl.strand}" href="${href('tools', id, sub.id)}">${art(tl.id)}<span><strong>Try it yourself: ${esc(tl.name)}</strong><small>${esc(tl.blurb)}</small></span><b aria-hidden="true">→</b></a>`; }).join('')}
-      ${subQs ? `<a class="q-practise" href="${href('topic', t.id, 'practice', sub.id)}"><span><small>Check yourself</small><strong>Practise ${subQs} questions on ${esc(sub.id)}</strong></span><b aria-hidden="true">→</b></a>` : ''}
-      ${subW.length ? `<a class="q-practise is-write" href="${href('topic', t.id, 'written', sub.id)}"><span><small>Write it out</small><strong>${subW.length} written question${subW.length > 1 ? 's' : ''} on ${esc(sub.id)} · ${subWm} marks</strong></span><b aria-hidden="true">→</b></a>` : ''}`}
-      <nav class="q-nav">${prevSub ? `<a href="${href('topic', t.id, 'learn', prevSub.id)}"><small>Previous</small>${esc(prevSub.id)} ${esc(prevSub.title)}</a>` : `<a href="#/${t.strand}"><small>Back to</small>All ${esc(v.name.toLowerCase())} topics</a>`}${nextSub ? `<a href="${href('topic', t.id, 'learn', nextSub.id)}"><small>Next</small>${esc(nextSub.id)} ${esc(nextSub.title)}</a>` : `<a href="${href('topic', t.id, 'written')}"><small>Next</small>Written questions on ${esc(t.id)}</a>`}</nav>
+        <div class="row"><button class="btn small" type="button" data-step>Show the next step</button><button class="btn small ghost" type="button" data-allsteps>Show all</button></div>
+      </section>`).join('')}</section>` : ''}
+      ${watchOut ? `<section class="note" data-s><h2>${no('Watch out')}<span>Watch out</span></h2>
+        ${(sub.mistakes || []).length ? `<section class="call warn"><b class="lbl">Common mistakes</b><ul>${sub.mistakes.map(m => `<li>${inline(m)}</li>`).join('')}</ul></section>` : ''}
+        ${(sub.examTips || []).length ? `<section class="call exam"><b class="lbl">In the exam</b><ul>${sub.examTips.map(m => `<li>${inline(m)}</li>`).join('')}</ul></section>` : ''}</section>` : ''}
+      <section class="note" data-s><h2>${no('Check yourself')}<span>Check yourself</span></h2>
+        <div class="golist">${[nq && [href('topic', t.id, 'practice', sub.id), 'notes', `Practise ${count(nq, 'question')}`, 'Multiple choice, marked as you go.'], subW.length && [href('topic', t.id, 'written', sub.id), 'written', `Write ${count(subW.length, 'answer')}`, `${count(wm, 'mark')} in all, with mark schemes.`],
+          ...practicalFor(sub.id).map(p => [href('practicals', p.id), 'practicals', `Practical: ${esc(p.title)}`, 'Method, variables, safety and exam questions.']), ...tools.filter(x => !x.sim).map(tl => [href('tools', tl.id, sub.id), tl.id, esc(tl.name), esc(tl.blurb)])].filter(Boolean).map(([h, p, b, sm]) => `<a href="${h}">${art(p)}<span><b>${b}</b><small>${sm}</small></span></a>`).join('')}</div>
+        <div class="done-row"><p>${done ? 'You have finished this lesson.' : 'Could you explain this lesson without looking?'}</p><button type="button" class="btn small${done ? ' ghost' : ''}" data-done="${esc(sub.id)}" aria-pressed="${done}">${done ? 'Done' : 'Mark as done'}</button></div></section></div>`}
+      <div data-fn-end></div>
     </article>
+    ${none ? '' : `<aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${secs.map((h, k) => `<button type="button" data-sec="${k}"><b>${k + 1}</b><span>${esc(h)}</span></button>`).join('')}</div></aside>`}
   </div>`;
 }
 
@@ -385,26 +327,35 @@ function quizFor(t, sub) {
   }
   return quiz;
 }
+// previous and next lesson, one after another through all three sciences (../nav.js)
+function nav() {
+  if (!window.FreshNav) return;
+  if (route.page !== 'topic' || route.tab !== 'learn') return FreshNav.page();
+  const t = topicById(route.topic), all = TOPICS.flatMap(x => x.subtopics.map(s => ({x, s}))), i = Math.max(0, all.findIndex(o => o.x === t && o.s.id === route.sub));
+  const to = o => o && {href: href('topic', o.x.id, 'learn', o.s.id), code: o.s.id, title: o.s.title, pic: med(o.s.id)};
+  FreshNav.lesson({up: {href: href('topic', t.id), title: `${t.id} ${t.title}`}, code: all[i].s.id, title: all[i].s.title, head: '.lect-head h1', prev: to(all[i - 1]), next: to(all[i + 1]),
+    list: t.subtopics.map(s => ({...to({x: t, s}), done: lessonDone(t, s), on: s.id === all[i].s.id}))});
+}
 function practice(t) {
   const z = quizFor(t, route.sub);
-  if (!z.order.length) return '<p class="empty">No questions for this lesson at your tier yet.</p>';
+  if (!z.order.length) return '<p class="empty panel">No questions for this lesson at your tier yet.</p>';
   if (z.at >= z.order.length) {
-    return `<section class="card done-card"><div class="ring" style="--p:${pct(z.firstTry, z.order.length)}"><div><strong>${pct(z.firstTry, z.order.length)}%</strong></div></div><h2>${z.firstTry} / ${z.order.length} right first time</h2>
+    return `<section class="card panel done-card"><p class="kicker">Round complete</p><h2>${z.firstTry} / ${z.order.length} right first time</h2>
       <p>${z.firstTry === z.order.length ? 'Perfect round. Now prove it with the written questions.' : 'Go back over the explanations for the ones you missed, then try the round again.'}</p>
-      <div class="row"><button class="btn" type="button" data-restart>Try again</button><a class="btn btn-quiet" href="${href('topic', t.id, 'written')}">Written questions →</a></div></section>`;
+      <div class="row"><button class="btn" type="button" data-restart>Try again</button><a class="btn ghost" href="${href('topic', t.id, 'written')}">Written questions</a></div></section>`;
   }
   const qi = z.order[z.at], q = t.questions[qi], mastered = store.mcq[`${t.id}:${qi}`];
   const sub = t.subtopics.find(x => x.id === q.sub);
-  return `<section class="card quiz">
+  return `<section class="card panel quiz">
     <div class="quiz-top"><span class="chip">${esc(q.sub)} ${esc(sub?.title || '')}</span>${q.sup ? `<span class="chip chip-sup">Extended</span>` : ''}<span>Question ${z.at + 1} of ${z.order.length}${mastered ? ' · <em>mastered</em>' : ''}</span></div>
-    <div class="dots" aria-hidden="true">${z.order.map((_, k) => `<i class="${k < z.at ? 'past' : k === z.at ? 'now' : ''}"></i>`).join('')}</div>
-    <h2>${inline(q.q).replace(/\n/g, '<br>')}</h2>${codeBlock(q.code, 'data')}
+    <div class="meter" aria-hidden="true"><i style="--v:${pct(z.at + 1, z.order.length)}%"></i></div>
+    <h2 class="q-text">${inline(q.q).replace(/\n/g, '<br>')}</h2>${codeBlock(q.code, 'data')}
     <div class="options" role="radiogroup">${q.options.map((o, k) => {
       const state = z.solved && k === q.correct ? 'right' : z.wrong.includes(k) ? 'wrong' : z.choice === k ? 'picked' : '';
       return `<button type="button" role="radio" aria-checked="${z.choice === k}" class="option ${state}" data-opt="${k}" ${z.solved || z.wrong.includes(k) ? 'disabled' : ''}><span class="letter">${'ABCD'[k]}</span><span>${inline(o)}</span></button>`;
     }).join('')}</div>
     ${z.solved ? `<div class="feedback good"><strong>${z.wrong.length ? 'Got there.' : 'Correct!'}</strong> ${inline(q.why)}</div>` : z.wrong.length ? `<div class="feedback hint"><strong>Not quite.</strong> ${inline(q.hint)}</div>` : ''}
-    <div class="row">${z.solved ? `<button class="btn" type="button" data-next>Next question →</button>` : `<button class="btn" type="button" data-check ${z.choice === null ? 'disabled' : ''}>Check answer</button><button class="btn btn-quiet" type="button" data-skip>Skip</button>`}</div>
+    <div class="row">${z.solved ? `<button class="btn" type="button" data-next>Next question</button>` : `<button class="btn" type="button" data-check ${z.choice === null ? 'disabled' : ''}>Check answer</button><button class="btn ghost" type="button" data-skip>Skip</button>`}</div>
   </section>`;
 }
 
@@ -427,17 +378,17 @@ marker.mount({topics: TOPICS, name: 'Coordinated Science', saved: async (key, r)
 }});
 function written(t) {
   const all = wIdx(t);
-  if (!all.length) return '<p class="empty">No written questions at your tier for this topic yet.</p>';
+  if (!all.length) return '<p class="empty panel">No written questions at your tier for this topic yet.</p>';
   const list = route.sub === 'all' ? all : all.filter(i => t.written[i].sub === route.sub);
-  if (!list.length) return `<p class="empty">No written questions for this lesson at your tier yet.</p>`;
-  return `<p class="intro">Write your answer as you would in the exam. Then mark it yourself with the mark scheme, or get a quick mark by key words.</p>${marker.note()}
+  if (!list.length) return '<p class="empty panel">No written questions for this lesson at your tier yet.</p>';
+  return `${marker.note()}
   ${list.map(i => {
     const w = t.written[i], key = `${t.id}:${i}`, score = store.written[key];
-    return `<section class="card written" id="w-${i}">
+    return `<section class="card panel written" id="w-${i}">
       <div class="quiz-top"><span class="chip">${esc(w.sub)}</span>${w.sup ? '<span class="chip chip-sup">Extended</span>' : ''}<span class="marks">[${w.marks} mark${w.marks > 1 ? 's' : ''}]</span></div>
-      <h2>${inline(w.q).replace(/\n/g, '<br>')}</h2>${codeBlock(w.code, 'data')}${table(w.table)}
+      <h2 class="q-text">${inline(w.q).replace(/\n/g, '<br>')}</h2>${codeBlock(w.code, 'data')}${table(w.table)}
       <textarea rows="${Math.min(14, 3 + w.marks)}" data-draft="${esc(key)}" placeholder="Your answer…" aria-label="Your answer">${esc(drafts[key] || '')}</textarea>
-      ${marker.block({key, w, points: w.markScheme.map(inline), model: w.model ? `<div class="model"><p class="eyebrow">Model answer</p>${prose(w.model)}</div>` : '', saved: score})}
+      ${marker.block({key, w, points: w.markScheme.map(inline), model: w.model ? `<div class="model"><p class="kicker">Model answer</p>${prose(w.model)}</div>` : '', saved: score})}
     </section>`;
   }).join('')}`;
 }
@@ -448,7 +399,7 @@ const deckTerms = t => t.subtopics.flatMap(s => (s.keyTerms || []).map(([k, v]) 
 function cards(t) {
   const terms = deckTerms(t);
   if (deck.key !== t.id) deck = {key: t.id, order: terms.map((_, i) => i), at: 0, flipped: false, sub: ''};
-  if (!terms.length) return '<p class="empty">No key terms for this topic yet.</p>';
+  if (!terms.length) return '<p class="empty panel">No key terms for this topic yet.</p>';
   const knows = x => !!store.cards[`${t.id}:${x.k}`];
   const known = terms.filter(knows).length, pct = Math.round(known / terms.length * 100);
   const subs = t.subtopics.filter(s => (s.keyTerms || []).length);
@@ -466,7 +417,7 @@ function cards(t) {
   else {
     const c = terms[deck.order[deck.at]], n = `${deck.at + 1} of ${deck.order.length}`;
     stage = `<button type="button" class="fcx-big${deck.flipped ? ' is-back' : ''}" data-flip aria-label="${deck.flipped ? 'Definition shown: flip back' : 'Flip to see the definition'}">
-      <span class="fcx-face fcx-front">${art(t.id)}<small class="fcx-kick">Key term · ${n}</small><span class="fcx-term">${esc(c.k)}</span><span class="fcx-meta">${dot(c)} · Lesson ${esc(c.s)}</span><small class="fcx-hint">Say the definition out loud, then flip</small></span>
+      <span class="fcx-face fcx-front"><small class="fcx-kick">Key term · ${n}</small><span class="fcx-term">${esc(c.k)}</span><span class="fcx-meta">${dot(c)} · Lesson ${esc(c.s)}</span><small class="fcx-hint">Say the definition out loud, then flip</small></span>
       <span class="fcx-face fcx-back"><small class="fcx-kick">Definition · ${n}</small><span class="fcx-def">${inline(c.v)}</span><span class="fcx-meta">${esc(c.k)} · Lesson ${esc(c.s)}</span></span></button>
     <div class="fcx-rate" data-when="back"${deck.flipped ? '' : ' hidden'}><button class="fcx-r hard" type="button" data-deck="miss"><b>Still learning</b></button><button class="fcx-r good" type="button" data-deck="know"><b>I knew it</b></button></div>
     <div class="fcx-rate" data-when="front"${deck.flipped ? ' hidden' : ''}><button class="fcx-go" type="button" data-flip>Flip card</button></div>
@@ -482,15 +433,29 @@ function cards(t) {
   </div>`;
 }
 
-/* ---------------- calculators ---------------- */
+/* ---------------- simulations, live pictures and calculators ---------------- */
+const sceneTopic = sc => TOPICS.find(t => t.strand === sc.strand && sc.find.test(t.title)) || TOPICS.find(t => t.strand === sc.strand);
+const SCENE_ART = {particles: 'C1', diffusion: 'B3', atom: 'C2', wave: 'P3', circuit: 'P4'};
 function toolsPage() {
-  const tl = TOOLS.find(x => x.id === route.tool), back = route.from && topicById(route.from.split('.')[0]);
-  if (tl.id === 'equations' && route.from) presetEquation(route.from);
-  const pick = (h, list) => `<h4>${h}</h4>${list.map(x => `<a href="${href('tools', x.id)}" class="s-${x.strand}${x.id === tl.id ? ' is-on' : ''}" ${x.id === tl.id ? 'aria-current="page"' : ''}>${art(x.id)}<span>${esc(x.name)}</span></a>`).join('')}`;
-  return `${band({s: tl.strand, id: tl.id, crumbs: `<a href="#/">Coordinated Science</a><span><a href="${href('tools')}">Simulations</a></span>`, h: esc(tl.name), p: esc(tl.blurb)})}
-  <div class="lk-work lk-tools"><aside class="q-rail is-top" aria-label="Simulations and calculators"><div class="q-rail-box">${pick('Simulations', TOOLS.filter(x => x.sim))}${pick('Calculators', TOOLS.filter(x => !x.sim))}</div></aside>
-  <div class="lk-main"><section class="tool s-${tl.strand}${tl.sim ? ' is-sim' : ''}"><div id="tool-root"></div></section>
-  ${back ? `<p><a class="btn btn-quiet" href="${href('topic', back.id, 'learn', route.from)}">← Back to ${esc(route.from)}</a></p>` : `<p><a class="btn btn-quiet" href="${href('topic', tl.topic)}">Learn the topic: ${esc(topicById(tl.topic).title)} →</a></p>`}</div></div>`;
+  const crumb = ['Simulations', href('tools')];
+  if (route.scene) {
+    const sc = SCENES.find(x => x.id === route.scene), t = sceneTopic(sc);
+    return `<div class="page s-${sc.strand}">${pageHead({s: sc.strand, crumbs: [crumb, [sc.name]], kick: 'Live picture', h: esc(sc.name), p: esc(sc.what), pic: art(SCENE_ART[sc.id])})}
+      <section class="panel tool-box"><div class="scene"><canvas role="img" aria-label="${esc(sc.name)}, moving"></canvas></div></section>
+      <p class="after"><a class="btn ghost" href="${href('topic', t.id)}">Learn it in ${esc(t.id)} ${esc(t.title)}</a><a class="btn ghost" href="${href('tools')}">All simulations</a></p></div>`;
+  }
+  if (route.tool) {
+    const tl = TOOLS.find(x => x.id === route.tool), t = topicById(tl.topic), back = route.from && topicById(route.from.split('.')[0]);
+    if (tl.id === 'equations' && route.from) presetEquation(route.from);
+    return `<div class="page s-${tl.strand}">${pageHead({s: tl.strand, crumbs: [crumb, [tl.name]], kick: tl.sim ? 'Simulation' : 'Calculator', h: esc(tl.name), p: esc(tl.blurb), pic: art(tl.id)})}
+      <section class="panel tool-box${tl.sim ? ' is-sim' : ''}"><div id="tool-root"></div></section>
+      <p class="after">${back ? `<a class="btn ghost" href="${href('topic', back.id, 'learn', route.from)}">Back to lesson ${esc(route.from)}</a>` : `<a class="btn ghost" href="${href('topic', t.id)}">Learn it in ${esc(t.id)} ${esc(t.title)}</a>`}<a class="btn ghost" href="${href('tools')}">All simulations</a></p></div>`;
+  }
+  const group = (h, xs) => `<h2 class="group">${h}</h2><div class="ps-topics">${xs.map(([id, pic, name, s, blurb]) => `<a class="ps-topic panel s-${s}" href="${href('tools', id)}">${art(pic)}<b>${esc(name)}</b><small>${esc(blurb)}</small></a>`).join('')}</div>`;
+  return `<div class="page">${pageHead({crumbs: [['Simulations']], h: 'Simulations', p: 'Change one thing at a time and watch what happens. The calculators show every step of the working.', pic: art('sims')})}
+    ${group('Simulations', TOOLS.filter(x => x.sim).map(x => [x.id, x.id, x.name, x.strand, STRANDS[x.strand].name]))}
+    ${group('Calculators', TOOLS.filter(x => !x.sim).map(x => [x.id, x.id, x.name, x.strand, STRANDS[x.strand].name]))}
+    ${group('Live pictures', SCENES.map(x => ['scene-' + x.id, SCENE_ART[x.id], x.name, x.strand, STRANDS[x.strand].name]))}</div>`;
 }
 
 /* ---------------- search ---------------- */
@@ -506,81 +471,107 @@ function findLesson(text) {
     || all.find(s => s.notes.some(n => has(n.h))) || all.find(s => [...s.objectives, ...(s.supplement || [])].some(has)) || all.find(s => s.notes.some(n => has(n.body))) || null;
 }
 
-/* ---------------- render & events ---------------- */
-// the key terms page is written by terms.js: its heading becomes a band, and each topic's own drawing stands by its name
-function dressTerms() {
-  const head = app.querySelector('.kt-head'), [t] = [topicById(String(route.f).split('.')[0])];
-  if (head) head.outerHTML = band({s: t?.strand || '', id: t?.id || 'terms', crumbs: head.querySelector('.crumbs')?.innerHTML || '', h: 'Key terms', p: esc(head.querySelector('.topic-title p')?.textContent || '')});
-  app.querySelectorAll('.kt-sec > .kt-h').forEach(h => { const id = h.querySelector('.kt-cm')?.textContent, x = topicById(String(id).split('.')[0]); if (!x) return; h.querySelector('.kt-emoji')?.remove(); h.insertAdjacentHTML('afterbegin', art(x.id)); h.parentElement.classList.add(`s-${x.strand}`); });
+// the list under the search box: lesson titles first, then key terms, then what findLesson makes of it
+function searchHits(text) {
+  const q = text.toLowerCase().replace(/’/g, "'").trim(); if (!q) return [];
+  const all = TOPICS.flatMap(t => t.subtopics.map(s => ({t, s}))), has = v => v.toLowerCase().replace(/’/g, "'").includes(q), out = [];
+  const add = (x, why = '') => { if (!out.some(o => o.s === x.s)) out.push({...x, why}); };
+  for (const x of all) if (x.s.id.toLowerCase().startsWith(q) || has(x.s.title)) add(x);
+  for (const x of all) { const k = x.s.keyTerms.find(k => has(k[0])); if (k) add(x, 'Key term: ' + k[0]); }
+  for (const x of all) if (has(x.t.title)) add(x, 'In ' + x.t.title);
+  if (!out.length) { const s = findLesson(text); if (s) add({t: topicById(s.id.split('.')[0]), s}, 'In the notes'); }
+  return out.slice(0, 8);
 }
 
+/* ---------------- render & events ---------------- */
+let spy = null;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+const PAGE = {topic: topicPage, science: sciencePage, home, terms: () => termsPage(TOPICS, route.view, route.f), revise: revisePage, test: testsPage, tools: toolsPage,
+  practicals: () => practicalsPage(route.id, href, id => href('topic', id.split('.')[0], 'learn', id))};
+let lakeOn = null; window.WOW?.on(v => lakeOn?.(v));
 function render(focus = false) {
   route = parse();
-  shell.enter = focus;
-  const body = route.page === 'topic' ? topicPage() : route.page === 'terms' ? termsPage(TOPICS, route.view, route.f) : route.page === 'revise' ? revisePage() : route.page === 'test' ? testsPage() : route.page === 'tools' ? toolsPage() : route.page === 'practicals' ? practicalsPage(route.id, href, id => href('topic', id.split('.')[0], 'learn', id)) : home();
-  app.innerHTML = shell(body);
-  if (route.page === 'terms') { dressTerms(); mountTerms(app, () => render()); }
+  app.innerHTML = shell(PAGE[route.page]());
+  if (route.page === 'terms') mountTerms(app, () => render());
   if (route.page === 'revise') mountRevise(app, TOPICS, () => TOPICS.map(t => [t.id, topicStats(t).mastery]).sort((a, b) => a[1] - b[1]).map(x => x[0]), (n, label, claim) => earn(n, label, claim));
   if (route.page === 'test') mountTests(app, TOPICS, (tid, qi) => { const key = `${tid}:${qi}`; if (!store.mcq[key]) { store.mcq[key] = 1; save(); earn(3, 'IGCSE question correct', 'mcq/' + key); } }, EXT);
-  if (route.page === 'tools') mountTool(route.tool, app);
+  if (route.page === 'tools' && route.tool) mountTool(route.tool, app);
+  if (route.page === 'tools' && route.scene) mountScene(app.querySelector('.scene'), route.scene); else unmountScene();
+  if (route.page === 'home') lakeOn = mountLake(app.querySelector('.wow')); else { lakeOn?.(false); lakeOn = null; }
   mountMedia(app);
-  app.querySelectorAll('[data-jump]').forEach(b => { b.onclick = () => { const n = app.querySelectorAll('.notes > .note')[+b.dataset.jump]; if (n) n.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); }; });
-  const qs = app.querySelector('[data-qsearch]');
-  if (qs) qs.onchange = () => { const s = findLesson(qs.value); if (s) location.hash = href('topic', s.id.split('.')[0], 'learn', s.id); else if (qs.value.trim()) toast(`No lesson found for “${qs.value.trim()}”`); };
-  app.querySelectorAll('[data-live]').forEach(el => mountSim(el.dataset.live, el.querySelector('.live-root')));
-  if (route.page === 'home') mountScene(app.querySelector('.lp-scene'), home.scene); else unmountScene();
-  mountFx(app, focus);
-  const active = app.querySelector('.tb-link.on');
-  if (active && matchMedia('(max-width: 980px)').matches) { const bar = active.parentElement; bar.scrollLeft = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2; }
-  document.title = (route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Flashcards · ' : route.page === 'test' ? 'Tests · ' : route.page === 'tools' ? 'Simulations · ' : route.page === 'practicals' ? 'Practicals · ' : '') + 'IGCSE Coordinated Science | Fresh';
-  if (route.page === 'home' && route.anchor && STRANDS[route.anchor]) { const el = document.getElementById(route.anchor); if (el) { el.scrollIntoView({block: 'start'}); return; } }
-  if (focus) { window.scrollTo({top: 0}); document.getElementById('main')?.focus({preventScroll: true}); }
+  nav();
+  // a simulation in a lesson starts when it is on the page, or when its row is opened
+  app.querySelectorAll('[data-live]').forEach(el => { const go = () => { const r = el.querySelector('.live-root'); if (!r.firstChild) mountSim(el.dataset.live, r); }; if (el.tagName === 'DETAILS') el.addEventListener('toggle', () => { if (el.open) go(); else el.querySelector('.live-root').textContent = ''; }); else go(); });
+  // the section being read is lit in the list on the right
+  spy?.disconnect(); spy = null;
+  const secs = [...app.querySelectorAll('[data-s]')], toc = [...app.querySelectorAll('.toc [data-sec]')];
+  if (toc.length && 'IntersectionObserver' in window) {
+    spy = new IntersectionObserver(() => { let k = 0; secs.forEach((x, i) => { if (x.getBoundingClientRect().top < innerHeight * .4) k = i; }); toc.forEach((b, i) => b.classList.toggle('is-on', i === k)); }, {rootMargin: '-10% 0px -60% 0px', threshold: [0, .2, .6]});
+    secs.forEach(x => spy.observe(x));
+  }
+  const nm = {terms: 'Key terms', revise: 'Flashcards', test: 'Tests', tools: 'Simulations', practicals: 'Practicals'}[route.page] || (route.page === 'topic' ? topicById(route.topic).title : route.page === 'science' ? STRANDS[route.strand].name : '');
+  document.title = `${nm ? nm + ' · ' : ''}IGCSE Coordinated Science | Fresh`;
+  if (focus) { window.scrollTo({top: 0, behavior: 'instant'}); document.getElementById('main')?.focus({preventScroll: true}); }
 }
 window.addEventListener('hashchange', () => render(true));
 
 app.addEventListener('change', e => {
+  const g = e.target.closest('[data-goto]'); if (g) { location.hash = g.value; return; }
   const o = e.target.closest('[data-obj]');
   if (o) {
     if (o.checked) store.obj[o.dataset.obj] = 1; else delete store.obj[o.dataset.obj];
     save();
-    const counter = app.querySelector('.sub-nav a.on small'), boxes = app.querySelectorAll('[data-obj]');
-    if (counter) counter.textContent = `${[...boxes].filter(b => b.checked).length}/${boxes.length}`;
-    const n = [...boxes].filter(b => b.checked).length, sum = app.querySelector('.q-obj summary');
-    if (sum) { sum.querySelector('.q-obj-n b').textContent = n; sum.querySelector('.q-obj-bar').style.setProperty('--v', `${Math.round(100 * n / boxes.length)}%`); }
-    const rail = app.querySelector('.q-rail a.is-on');
-    if (rail) { rail.classList.toggle('is-done', n === boxes.length); rail.querySelector('i')?.remove(); if (n && n < boxes.length) rail.insertAdjacentHTML('beforeend', `<i>${n}/${boxes.length}</i>`); }
+    const n = app.querySelector('[data-obn]'); if (n) n.textContent = app.querySelectorAll('[data-obj]:checked').length;
+    showDone();
   }
 });
+// tick the lesson in the list and on its button, without drawing the page again
+function showDone() {
+  const b = app.querySelector('[data-done]'); if (!b) return;
+  const t = topicById(route.topic), done = lessonDone(t, t.subtopics.find(x => x.id === b.dataset.done));
+  b.textContent = done ? 'Done' : 'Mark as done'; b.setAttribute('aria-pressed', done); b.classList.toggle('ghost', done);
+  b.previousElementSibling.textContent = done ? 'You have finished this lesson.' : 'Could you explain this lesson without looking?';
+  app.querySelector('.rail.side a.is-on')?.classList.toggle('is-done', done);
+  nav();
+}
 app.addEventListener('input', e => {
+  const s = e.target.closest('[data-qsearch]');
+  if (s) {
+    const box = app.querySelector('[data-results]'), hits = searchHits(s.value); box.hidden = !s.value.trim();
+    box.innerHTML = hits.map(h => `<a class="s-${h.t.strand}" href="${href('topic', h.t.id, 'learn', h.s.id)}"><b>${esc(h.s.id)}</b><span>${esc(h.s.title)}${h.why ? `<em>${esc(h.why)}</em>` : ''}</span></a>`).join('') || '<p class="none">No lesson found. Try another word.</p>';
+    return;
+  }
   const d = e.target.closest('[data-draft]');
   if (d) {
     if (d.value) drafts[d.dataset.draft] = d.value; else delete drafts[d.dataset.draft];
     clearTimeout(keepDrafts.t); keepDrafts.t = setTimeout(keepDrafts, 400);
   }
 });
+app.addEventListener('submit', e => { if (e.target.closest('[data-search]')) { e.preventDefault(); const a = app.querySelector('[data-results] a'); if (a) location.hash = a.getAttribute('href'); } });
+app.addEventListener('focusout', e => { const f = e.target.closest('[data-search]'); if (f && !f.contains(e.relatedTarget)) setTimeout(() => { if (!f.contains(document.activeElement)) f.querySelector('[data-results]').hidden = true; }, 150); });
+app.addEventListener('keydown', e => {
+  const f = e.target.closest('[data-search]'); if (!f) return;
+  const as = [...f.querySelectorAll('[data-results] a')], i = as.indexOf(document.activeElement);
+  if (e.key === 'Escape') { f.querySelector('[data-results]').hidden = true; f.querySelector('input').focus(); }
+  else if (e.key === 'ArrowDown' && as.length) { e.preventDefault(); as[Math.min(as.length - 1, i + 1)].focus(); }
+  else if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); (as[i - 1] || f.querySelector('input')).focus(); }
+});
 app.addEventListener('click', async e => {
-  if (route.page === 'test') return; // tests.js handles its own clicks
-  const t = route.topic && topicById(route.topic);
   const el = sel => e.target.closest(sel);
   let x;
-  if ((x = el('[data-tier]'))) { store.tier = x.dataset.tier; save(); quiz.key = ''; oneQ = null; render(); toast(store.tier === 'core' ? 'Core: Supplement content hidden' : 'Extended: all content shown'); return; }
-  if ((x = el('[data-scene]'))) {
-    home.scene = x.dataset.scene; const box = app.querySelector('.lp-scene'), sc = SCENES.find(z => z.id === home.scene), st = sceneTopic(sc);
-    box.querySelectorAll('[data-scene]').forEach(b => b.setAttribute('aria-pressed', String(b === x)));
-    box.querySelector('.lp-scene-name').textContent = sc.name; box.querySelector('.lp-what p').textContent = sc.what;
-    const go = box.querySelector('.lp-scene-go'); if (go && st) { go.href = href('topic', st.id); go.textContent = `Learn it in ${st.id} ${st.title} →`; }
-    mountScene(box, home.scene); return;
+  if (el('[data-menu-open]')) { document.getElementById('menu').showModal(); return; }
+  if ((x = el('dialog.menu'))) { if (e.target === x || el('[data-menu-close]')) { x.close(); return; } if (el('.menu a')) x.close(); }
+  if ((x = el('[data-tier]'))) { store.tier = x.dataset.tier; save(); quiz.key = ''; const y = scrollY; render(); scrollTo({top: y, behavior: 'instant'}); toast(store.tier === 'core' ? 'Core: Extended content is hidden' : 'Extended: all content is shown'); return; }
+  if ((x = el('[data-sec]'))) { app.querySelectorAll('[data-s]')[+x.dataset.sec]?.scrollIntoView({behavior: calm(), block: 'start'}); return; }
+  if (route.page === 'test') return; // tests.js handles its own clicks
+  const t = route.topic && topicById(route.topic);
+  if ((x = el('[data-done]'))) {   // the same ticks as the list of objectives, all at once
+    const s = t.subtopics.find(z => z.id === x.dataset.done), was = lessonDone(t, s), full = objs(s).every(o => store.obj[o.key]);
+    if (was && !full) { toast('Done: every question in this lesson is right.'); return; }
+    objs(s).forEach(o => { if (was) delete store.obj[o.key]; else store.obj[o.key] = 1; }); save();
+    app.querySelectorAll('[data-obj]').forEach(b => { b.checked = !was; }); const n = app.querySelector('[data-obn]'); if (n) n.textContent = was ? 0 : objs(s).length;
+    showDone(); return;
   }
-  if ((x = el('[data-oq]'))) {
-    if (oneQ.pick == null) {
-      oneQ.pick = Number(x.dataset.oq); const q = topicById(oneQ.t).questions[oneQ.i];
-      if (oneQ.pick === q.correct) { const key = `${oneQ.t}:${oneQ.i}`; if (!store.mcq[key]) { store.mcq[key] = 1; save(); if (await earn(3, 'IGCSE question correct', 'mcq/' + key)) toast('+3 GIS Points'); } }
-      paintOne();
-    }
-    return;
-  }
-  if (el('[data-oq-next]')) { newOneQ(); paintOne(); return; }
-  if (el('[data-od-next]')) { newOneD(); paintOne(); return; }
   if ((x = el('[data-step]'))) {
     const box = x.closest('[data-worked]'), hidden = box.querySelector('.steps li[hidden]');
     if (hidden) hidden.hidden = false;
@@ -646,7 +637,7 @@ function deckAction(t, action) {
   if (action === 'know' || action === 'miss') app.querySelector('.fcx-big')?.focus({preventScroll: true});
 }
 document.addEventListener('keydown', e => {
-  if (route.page !== 'topic' || route.tab !== 'cards' || e.target.closest('input,textarea,select')) return;
+  if (route.page !== 'topic' || route.tab !== 'cards' || e.target.closest('input,textarea,select,dialog')) return;
   const t = topicById(route.topic);
   // Space on a focused control presses that control; anywhere else it flips the card
   if (e.key === ' ') { if (e.target.closest('button:not(.fcx-big),a')) return; e.preventDefault(); if (deck.at < deck.order.length) flipCard(); }

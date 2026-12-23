@@ -47,7 +47,7 @@
         <div class="fcx-stage"></div>
       </section>`;
     host.innerHTML = `<div class="page fcx" style="${o.hue ? '--hue:' + o.hue : ''}">${o.crumbs || ''}
-      <header class="page-head"><p class="kicker">${esc(o.kicker || 'Flashcards')}</p><h1>Flashcards</h1><p>${SESS ? 'Say the answer before you flip. Then be honest about how it went: cards you miss come back in this session and sooner next time; cards you know wait longer.' : 'Recall first, then reveal and rate your confidence. Cards you find hard come back sooner; cards you know come back later.'}</p></header>
+      <header class="page-head${o.art ? ' has-qa' : ''}">${o.art || ''}<p class="kicker">${esc(o.kicker || 'Flashcards')}</p><h1>Flashcards</h1><p>${SESS ? 'Say the answer before you flip. Then be honest about how it went: cards you miss come back in this session and sooner next time; cards you know wait longer.' : 'Recall first, then reveal and rate your confidence. Cards you find hard come back sooner; cards you know come back later.'}</p></header>
       ${SESS ? studyHtml : ''}
       <section class="fcx-progress panel" aria-label="Your flashcard progress"></section>
       ${SESS ? '' : `<details class="fcx-how"><summary>How this works</summary><ol><li>Say the answer in your head first.</li><li>${TOUCH ? 'Tap the card' : 'Click the card (or press Space)'} to flip it.</li><li>Rate it: Again brings it straight back; Hard, Good and Easy push the next review further away.</li></ol></details>${studyHtml}`}

@@ -43,6 +43,22 @@ The **host** OS runs on the real hardware. The **guest** OS runs inside the virt
 | test software safely, away from the real system | some hardware cannot be emulated |
 | run old software after its hardware has gone | needs much memory; if the host fails, all stop |
 !eg The Java virtual machine runs bytecode on any device.
+
+## Worked example: pipeline timing
+A 5-stage pipeline runs 100 instructions.
+- Without pipelining: 100 × 5 = 500 cycles.
+- With pipelining: 5 + 99 = **104** cycles. That is 500 ÷ 104 = 4.8 times faster.
+If 10 of the instructions are jumps that each waste 4 cycles, it takes 104 + 40 = 144 cycles. This is why compilers try to **avoid jumps**.
+
+## One data, many data
+| Task | Best fit |
+| add 10 to every pixel | **SIMD**: one instruction, many data |
+| a home PC with several apps | MIMD |
+| the simplest old processor | SISD |
+| the same data checked by several systems in a spacecraft | MISD, very rare |
+
+## Virtual machines: words to use
+The **host** OS runs on the real hardware. The **guest** OS runs inside the virtual machine. The **hypervisor** shares the hardware between guests.
 >>>
 W: RISC programs are longer, but each instruction is quicker.
 W: Pipelining does not make one instruction faster. It finishes more of them in the same time.
@@ -54,6 +70,11 @@ C: How many cycles do 8 instructions need in a 5-stage pipeline with no delays? 
 C: Which architecture best describes a PC with four cores running different programs? | SISD | SIMD | MISD | *MIMD | Different instructions and different data.
 C: Which is typical of RISC? | micro-programmed control | instructions of varied length | *many general-purpose registers | many addressing modes | Data stays in registers.
 C: A company runs a 1995 stock program inside a virtual machine on a new server. What is the 1995 operating system called? | host | *guest | kernel | ISR | It runs inside the virtual machine.
+C: How many cycles do 20 instructions need in a 4-stage pipeline with no delays? | 80 | 24 | *23 | 5 | 4 + 19.
+C: A graphics processor adds the same value to a million pixels. Which architecture is it? | *SIMD | SISD | MISD | a virtual machine | One instruction works on many data.
+C: Why do jump instructions slow a pipeline? | jumps use no registers | *instructions already fetched must be thrown away | the clock stops | they are the longest to type | The wrong ones were in the pipeline.
+C: What does a hypervisor do? | cools the processor | translates programs into machine code | draws the desktop | *shares the hardware between virtual machines | It runs and separates the guests.
+C: Which is typical of CISC? | only simple instructions of one cycle | no microcode at all | *many complex instructions of different lengths | very many general registers | RISC is the opposite.
 Q: [5] Explain how pipelining speeds up a RISC processor and why an interrupt causes a difficulty.
 + instruction divided into stages :: stage
 + several instructions processed at once, each at a different stage :: several|at the same time|at once|overlap|simultaneous
@@ -61,6 +82,12 @@ Q: [5] Explain how pipelining speeds up a RISC processor and why an interrupt ca
 + with an interrupt, there are partly completed instructions in the pipeline :: partly|not finished|incomplete|in progress
 + pipeline must be emptied, or all the registers saved :: empt|flush|clear|save
 A: Each instruction is divided into stages, and several instructions are processed at once, each at a different stage. After the start, about one instruction finishes every cycle. When an interrupt arrives, there are instructions that are only partly completed. The pipeline must be emptied and those instructions restarted later, or the registers of every stage must be saved.
+Q: [4] A company wants to test its program on five operating systems, but has only one powerful computer. Explain how virtual machines help and give one limitation.
++ each guest OS in its own virtual machine :: guest|each & virtual machine
++ host shares hardware, no need to buy five computers :: host|share|buy|cheaper
++ crash affects only that machine :: crash|separate|isolat
++ slower or may not match real hardware :: slower|real hardware|performance|not the same
+A: Each operating system runs as a guest in its own virtual machine, and they share the hardware of the host, so there is no need to buy five computers. If the program makes one crash, the others go on. However, programs run slower than on real hardware, so speed tests may not be reliable.
 
 == 15.2a | Adders and flip-flops | Circuits that add, and circuits that remember. (Syllabus 15.2, first part)
 S: Gates can be joined to add binary numbers. When outputs are fed back as inputs, a circuit can store one bit.
@@ -106,6 +133,23 @@ It adds a **clock**, so it changes only on a clock pulse, and it has no forbidde
 | 1 | 1 | **toggle**: Q becomes its opposite |
 **Why JK is better:** no invalid state, and the clock keeps many flip-flops in step.
 **Uses:** each stores one bit in **registers**, **SRAM** and counters.
+
+## Worked example: adding with full adders
+Add 0110 (6) and 0111 (7), from right to left.
+| Column | A | B | Carry in | Sum | Carry out |
+| 1 | 0 | 1 | 0 | 1 | 0 |
+| 2 | 1 | 1 | 0 | 0 | 1 |
+| 3 | 1 | 1 | 1 | 1 | 1 |
+| 4 | 0 | 0 | 1 | 1 | 0 |
+Reading upwards: **1101** = 13. Each carry goes to the next adder, so the last one must wait for all the others.
+
+## Expressions to know
+| | Sum | Carry |
+| half adder | A XOR B | A AND B |
+| full adder | A XOR B XOR C | (A AND B) OR (C AND (A XOR B)) |
+
+## Why JK and not SR?
+SR has a forbidden input (1, 1 for NOR gates) that leaves it unsure. JK uses that input to **toggle**. It also has a clock, so all flip-flops in a register change together.
 >>>
 W: A half adder cannot take a carry in, so it can only be used for the last bit.
 W: With S = R = 1 an SR flip-flop is invalid. With J = K = 1 a JK flip-flop toggles.
@@ -117,12 +161,23 @@ C: A = 1, B = 1, carry in = 1. What are the sum and carry out? | 0 and 1 | *1 an
 C: Which two gates make a half adder? | AND and OR | *XOR and AND | XOR and OR | NAND and NOR | XOR for the sum, AND for the carry.
 C: A JK flip-flop holds 1, and J = K = 1 at the clock pulse. What does it hold next? | 1 | *0 | unknown | invalid | It toggles.
 C: An SR flip-flop made of NOR gates holds 1. S = 0 and R = 0. What happens? | it becomes 0 | *it stays 1 | it toggles | it is invalid | It remembers.
+C: A = 1, B = 0 and carry in = 1. What are the sum and carry out? | sum 1, carry 0 | *sum 0, carry 1 | sum 1, carry 1 | sum 0, carry 0 | 1 + 0 + 1 = 10 in binary.
+C: How many flip-flops store one byte? | 1 | *8 | 2 | 16 | Each holds one bit.
+C: What does toggle mean for a flip-flop? | *its output changes to the opposite value | it goes back to 0 whatever it was before | it is switched off | it keeps its value | It happens in a JK flip-flop when J = K = 1.
+C: Which input to an SR flip-flop made with NOR gates should not be used? | S = 0, R = 0 | *S = 1, R = 1 | S = 1, R = 0 | S = 0, R = 1 | Both outputs would be 0.
+C: What is the use of the clock input? | it shows the time | it raises the voltage | *changes happen only at set moments | it stores extra bits | Circuits stay in step.
 Q: [4] Explain how a full adder can be built from half adders, and why it is needed to add two 8-bit numbers.
 + first half adder adds A and B :: A and B
 + second adds the carry in to that sum :: carry in
 + OR gate joins the two carries :: OR gate|OR
 + needed because all columns except the first may have a carry from the column before :: previous|before|column|right
 A: The first half adder adds A and B. The second adds the carry in to their sum. An OR gate joins the two carry outputs to give the carry out. It is needed because every column after the first may receive a carry from the previous column, which a half adder has no input for.
+Q: [4] Complete the output of a JK flip-flop, which begins at Q = 0, for these inputs in order at four clock pulses: J = 1, K = 0; J = 0, K = 0; J = 1, K = 1; J = 0, K = 1. Explain each result.
++ pulse 1: Q = 1, set :: set
++ pulse 2: stays 1, no change :: no change|stays|unchanged|hold
++ pulse 3: toggles to 0 :: toggle
++ pulse 4: 0, reset :: reset
+A: After the first pulse Q is 1, because J = 1 sets it. At the second there is no change, so Q stays 1. At the third it toggles to 0. At the fourth it is reset, so Q is still 0.
 
 == 15.2b | Boolean algebra and Karnaugh maps | Fewer gates, same result. (Syllabus 15.2, second part)
 S: A simpler expression means a cheaper, faster circuit. Boolean algebra does it with rules, and a Karnaugh map does it by eye.
@@ -156,6 +211,20 @@ S: A simpler expression means a cheaper, faster circuit. Boolean algebra does it
 **Reading a group:** keep the variables that stay the same, drop those that change. Then OR the groups.
 !eg In the figure, the large group covers both rows and columns 01 and 11. Only C stays at 1, so it gives **C**. The other group has A = 1 and B = 1, so it gives **A.B**.
 **Benefits:** quicker than algebra and gives the smallest sum of products, for up to four variables.
+
+## Worked example: from a truth table to the shortest circuit
+X is 1 for A B C = 010, 011, 110, 111 and 101.
+| | BC=00 | 01 | 11 | 10 |
+| **A=0** | 0 | 0 | 1 | 1 |
+| **A=1** | 0 | 1 | 1 | 1 |
+- A group of **four**: the columns 11 and 10. B is always 1, A and C change, so it gives **B**.
+- A group of **two**: 101 and 111. A = 1 and C = 1, so it gives **A.C**.
+X = B + A.C. The sum of products would have needed five terms.
+!warn The columns go 00, 01, **11, 10**. Next-door cells must differ in one variable only.
+
+## De Morgan in two moves
+Break the bar and change the sign: (A.B)' = A' + B', and (A + B)' = A'.B'.
+Example: (A'.B)' = A'' + B' = **A + B'**.
 >>>
 W: The order is 00, 01, 11, 10. Counting order gives wrong groups.
 W: Groups must hold 1, 2, 4 or 8 ones. Three is not allowed.
@@ -167,9 +236,26 @@ C: What does A + A.B simplify to? | *A | B | A.B | 1 | Absorption.
 C: What is (A' + B)' ? | A'.B | *A.B' | A + B' | A.B | De Morgan, then double complement.
 C: Which group size is not allowed in a K-map? | 2 | 4 | *6 | 8 | Only powers of two.
 C: In a K-map group, B is 0 in some cells and 1 in others. What do you do with B? | write B | write B' | *leave it out | write 0 | It changes, so it does not matter.
+C: What is (A.B')' equal to? | A' . B | A + B' | A . B | *A' + B | Break the bar and change the sign.
+C: What does A.(A + B) simplify to? | B | *A | A.B | A + B | This is the absorption law.
+C: Which order do the columns of a K-map have? | 00, 01, 10, 11 | 11, 10, 01, 00 only | any order | *00, 01, 11, 10 | Only one bit changes between neighbours.
+C: What does A + A'.B simplify to? | *A + B | A | B | A.B | (A + A').(A + B) = A + B.
+C: A group of four in a K-map with three variables gives a term with how many variables? | two | three | *one | four | Each doubling removes a variable.
+C: What is A.A'? | 1 | A | *0 | A' | A value cannot be 1 and 0 together.
 Q: [4] Use Boolean algebra to simplify (A + B).(A + B') and show each step.
 + expands or uses the distributive law :: ~a.a+a.b'|~a+b.b'|~aa+ab
 + B.B' = 0 or B + B' = 1 used :: ~b.b'=0|~bb'=0|~b+b'=1|~b'+b=1
 + gives A + 0, or A.1 :: ~a+0|~a.1|~a(1)|~a.(1)
 + answer A :: ~=a.|~isa.|~answerisa
 A: Using the distributive law: (A + B).(A + B') = A + B.B'. Now B.B' = 0, so this is A + 0. The answer is A.
+Q: [5] X = A'.B.C + A.B.C + A.B.C' + A.B'.C. Simplify X to three terms of two variables, with a K-map or with algebra.
++ use A.B.C more than once or groups overlap :: overlap|more than once|again|three groups|used
++ A'BC + ABC = B.C :: ~=b.c|= bc
++ ABC' + ABC = A.B :: ~=a.b|= ab
++ AB'C + ABC = A.C :: ~=a.c|= ac
++ X = A.B + B.C + A.C :: ~a.b+b.c+a.c|~b.c+a.b+a.c|~a.b+a.c+b.c|~a.c+a.b+b.c|~b.c+a.c+a.b|~a.c+b.c+a.b|ab + bc + ac|ab + ac + bc
+A: The term A.B.C can be used more than once, so there are three groups of two, which overlap.
+A: A'.B.C + A.B.C = B.C
+A: A.B.C' + A.B.C = A.B
+A: A.B'.C + A.B.C = A.C
+A: X = A.B + B.C + A.C

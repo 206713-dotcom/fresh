@@ -462,7 +462,7 @@
   if (G.top !== G || G.__freshlyLoaded) return;   // never inside frames (Economics' tools open old pages in frames)
   G.__freshlyLoaded = true;
 
-  const VERSION = '16';
+  const VERSION = '17';
   const me = document.currentScript || document.getElementById('freshly-boot') || document.querySelector('script[src*="freshly/freshly.js"]');
   if (!me || !me.src) return;
   const BASE = new URL('./', me.src);           // …/freshly/
@@ -594,7 +594,7 @@
     document.body.append(host);
     place();
     addEventListener('resize', place, { passive: true });
-    addEventListener('hashchange', () => { place(); setTimeout(place, 400); if (panel && !panel.hidden) { updateSub(); renderStarters(); } });
+    addEventListener('hashchange', () => { freshView(); place(); setTimeout(place, 400); if (panel && !panel.hidden) { updateSub(); renderStarters(); } });
     // Fixed bars and rails do not move while the page scrolls, so the (costly) hit tests run once scrolling stops,
     // or at once near the top of the page where a start screen may have a control in the launcher's corner.
     let placeIdle = 0, tuckQueued = false;
@@ -620,16 +620,23 @@
     maybeNudge();
   }
 
-  /* ---------- on touch phones the floating buttons (Ask Freshly, GIS Points, Game) step aside while you read down the
-     page, while you type in a box (the keyboard lifts them over it), and each one whenever it would cover one of the
-     page's own controls (a tab, a play button, a link, a writing box, a video), wherever that control sits: in the page,
-     in a full-screen start screen or in a bar. Checked when scrolling stops, after a tap, on resize, on a change of
-     view and every 1.5 s; never frame by frame. ---------- */
-  let lastY = 0, tucked = false, scrollTuck = false, typing = false;
+  /* ---------- the floating buttons (Ask Freshly, GIS Points, Game) step aside:
+     - on touch screens of every size, all three while you scroll down the page or type in a box (the keyboard lifts
+       them over it); they come back when you scroll up, at the top and at the end of the page;
+     - each one alone whenever it would cover one of the page's own controls (a tab, a play button, a link, a writing
+       box, a video), wherever that control sits: in the page, in a full-screen start screen or in a bar;
+     - on tablets and computers, each one alone also where it would cover the page's words. Once aside it stays aside
+       until you scroll up, so nothing pops in and out while you read. Scrolling up always brings it back over words,
+       and GIS Points stays at the top of a page, over words too.
+     The keyboard reaches all three at any time: focus shows them. Checked when scrolling stops, after a tap, on resize,
+     on a change of view and every 1.5 s; never frame by frame. ---------- */
+  let turnY = 0, down = false, asked = false, tucked = false, scrollTuck = false, typing = false;
   const covered = { fy: false, gp: false, game: false };
+  const touchMQ = matchMedia('(pointer: coarse)');
   const smallMQ = matchMedia('(max-width: 760px) and (pointer: coarse)');
   const CTRL = 'a[href], button, summary, input, select, textarea, label, video, audio[controls], iframe, [contenteditable=""], [contenteditable="true"], [role="button"], [role="tab"], [role="link"], [role="slider"], [role="switch"], [role="checkbox"], [role="radio"], [role="option"], [role="menuitem"], [onclick], [tabindex]:not([tabindex="-1"])';
   const STRONG = 'a[href], button, summary, input, select, textarea, label, video, audio, iframe, [role="button"], [role="tab"], [role="link"], [role="slider"], [role="switch"], [role="checkbox"], [role="radio"], [role="option"], [role="menuitem"]';
+  const hoverMQ = matchMedia('(hover: hover)');
   const TEXTY = 'textarea, select, [contenteditable=""], [contenteditable="true"], input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="number"], input[type="tel"], input[type="url"], input[type="password"]';
   const gispEl = () => document.querySelector('.gisp-floating');
   const gameEl = () => document.querySelector('[data-fresh-float="game"]');
@@ -677,15 +684,37 @@
     }
     return false;
   }
-  // (on a wide screen too, while the page is at its top, where a start screen keeps its controls, and only over a control
-  // the button could hide; further down, content scrolls past underneath as it does under any floating button)
+  // the page's words under this box: the lines of text themselves, not the empty part of the block they stand in
+  function wordsUnder(r) {
+    if (!r) return false;
+    const seen = new Set(), range = document.createRange();
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+      let list = [];
+      try { list = deepAt(r.l + (r.r - r.l) * i / 3, r.t + (r.b - r.t) * j / 3); } catch (e) { }
+      // the top few layers: a card's whole-card link lies over its words
+      for (const el of list.filter(k => !ours(k) && k !== document.body && k !== document.documentElement).slice(0, 4)) {
+        if (seen.has(el)) continue; seen.add(el);
+        for (const n of el.childNodes) {
+          if (n.nodeType !== 3 || !n.data.trim()) continue;
+          range.selectNodeContents(n);
+          for (const q of range.getClientRects()) if (q.width > 1 && q.left < r.r + 6 && q.right > r.l - 6 && q.top < r.b - 2 && q.bottom > r.t + 2) return true;
+        }
+      }
+    }
+    return false;
+  }
+  // (on a tablet or a computer a large card under the button does not count, only its words and the controls it could hide)
   function checkCover() {
-    const wide = !smallMQ.matches, on = (!wide || scrollY < 10) && !!launcher && !(panel && !panel.hidden);
-    const now = {
-      fy: on && controlUnder(home(launcher), wide),
-      gp: on && controlUnder(home(gispEl()), wide),
-      game: on && controlUnder(home(gameEl()), wide),
+    const wide = !smallMQ.matches, on = !!launcher && !(panel && !panel.hidden), top = scrollY < 10;
+    const words = wide && !asked && document.documentElement.scrollHeight > innerHeight + 60;   // a page that cannot scroll could never bring it back
+    const at = (k, el) => {
+      if (!on || !el) return false;
+      if (wide && down && !top && covered[k]) return true;                     // aside until the student scrolls up
+      if (hoverMQ.matches && el.matches(':hover')) return covered[k];          // being pointed at, with its name out
+      const r = home(el);
+      return controlUnder(r, wide) || (words && !(top && k === 'gp') && wordsUnder(r));
     };
+    const now = { fy: at('fy', launcher), gp: at('gp', gispEl()), game: at('game', gameEl()) };
     let changed = false;
     for (const k in now) if (now[k] !== covered[k]) { covered[k] = now[k]; changed = true; }
     if (changed) applyTuck();
@@ -703,24 +732,30 @@
     if (tucked) dropNudge();
   }
   function tuck() {
-    const y = scrollY, small = smallMQ.matches, was = scrollTuck;
-    const nearEnd = y + innerHeight > document.documentElement.scrollHeight - 140;
-    scrollTuck = small && !(panel && !panel.hidden) && !nearEnd && y > 160 && y > lastY + 4 ? true : (y < lastY - 4 || nearEnd || !small || (panel && !panel.hidden) ? false : scrollTuck);
-    lastY = y;
-    if (was && !scrollTuck) checkCover();   // coming back: not over a control
+    const y = scrollY, was = down, small = smallMQ.matches;
+    // which way the page is going: a real turn, not a finger's tremble
+    if (down ? y > turnY : y < turnY) turnY = y;
+    else if (Math.abs(y - turnY) > (small ? 4 : down ? 24 : 10)) { down = !down; turnY = y; }
+    const nearEnd = y + innerHeight > document.documentElement.scrollHeight - 140, open = panel && !panel.hidden;
+    if (nearEnd) down = false;
+    if (down) asked = false; else if (was) asked = true;
+    scrollTuck = touchMQ.matches && !open && down && (scrollTuck || y > 160);
+    if (was && !down) checkCover();   // coming back: not over a control
     applyTuck();
   }
-  // typing in one of the page's boxes: on phones the keyboard lifts the floating buttons over it
+  // a new view starts afresh, as a page just opened
+  function freshView() { down = asked = false; turnY = scrollY; }
+  // typing in one of the page's boxes: on phones and tablets the keyboard lifts the floating buttons over it
   function checkTyping() {
     let a = document.activeElement; if (a && a.classList.contains('al-host') && a.shadowRoot) a = a.shadowRoot.activeElement || a;   // the A Level pages
-    const now = smallMQ.matches && !!a && a !== host && !!(a.matches && a.matches(TEXTY)) && !(a.matches('input, select') && a.readOnly) && !ours(a);
+    const now = touchMQ.matches && !!a && a !== host && !!(a.matches && a.matches(TEXTY)) && !(a.matches('input, select') && a.readOnly) && !ours(a);
     if (now !== typing) { typing = now; applyTuck(); }
   }
   let coverSoon = 0;
   function checkSoon(ms) { clearTimeout(coverSoon); coverSoon = setTimeout(place, ms); }
 
   /* ---------- placement: bottom-left, above any bottom tab bar, beside any left rail ---------- */
-  let placeQueued = false, lastPlace = '', compact = false;
+  let placeQueued = false, lastPlace = '';
   function fixedAncestor(el) {
     for (let n = el, i = 0; n && n !== document.body && n !== document.documentElement && i < 12; n = n.parentElement, i++) {
       const p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return n;
@@ -764,7 +799,7 @@
     // At the top of a page, a start screen may have its own control in this corner (Sociology's "Live model" note):
     // step above it. Further down the page, content scrolls past underneath as it does under any floating button.
     if (scrollY < 10) {
-      const w = launcher.getBoundingClientRect().width || 50;
+      const w = 44;
       // the page's own controls under the launcher's footprint if its bottom edge were at b
       const under = b => {
         const hits = [];
@@ -785,13 +820,11 @@
       if (hits.length) {
         const small = hits.filter(h => h.r.top > vh * 0.6 && h.r.height < 120);
         const need = Math.round(Math.max(0, ...small.map(h => vh - h.r.top + 8)));
-        // step up only if that spot is clear; otherwise show just the round button where it is
+        // step up only if that spot is clear; otherwise it stays, and steps aside (checkCover)
         if (small.length === hits.length && need > bottom && need - bottom < 170 && !under(need).length) bottom = need;
-        else if (hits.some(h => h.x > left + 40)) compact = true;
       }
       // a full-screen page can ask for the round button only: <html data-fresh-compact> (Celestial Atlas)
-      if (document.documentElement.hasAttribute('data-fresh-compact')) compact = true;
-      launcher.classList.toggle('is-compact', compact);
+      launcher.classList.toggle('is-compact', document.documentElement.hasAttribute('data-fresh-compact'));
     }
     const key = bottom + ',' + left + ',' + vw + ',' + vh;
     if (key === lastPlace) return; lastPlace = key;
@@ -817,7 +850,8 @@
       shadow.append(nudge); lastPlace = ''; place();
       if (!nudge) return;   // place() found it over a control and tries again later
       const r = nudge.getBoundingClientRect();
-      if (controlUnder({ l: r.left, t: r.top, r: r.right, b: r.bottom })) { dropNudge(); return later(); }
+      const box = { l: r.left, t: r.top, r: r.right, b: r.bottom };
+      if (controlUnder(box) || (!smallMQ.matches && tries < 8 && wordsUnder(box))) { dropNudge(); return later(); }
       store.write({ nudged: true });
       setTimeout(dropNudge, 9000);
     }, tries ? 4000 : 3500);
@@ -1034,7 +1068,7 @@
   // in their caches) and links to their pages. It never downloads them.
   const OTHER = [
     { name: 'Economics marker', cache: 'ecbiz-economics-qwen-v1', parts: 11, re: /model\.part-\d{2}$/, url: 'subjects/economics/index.html#practice', open: 'Open Economics exam practice' },
-    { name: 'Business marker', cache: 'ecbiz-business-qwen3-gguf-v1', parts: 13, re: /model\.part-\d{2}$/, url: 'subjects/business/learn/index.html#tool/marker', open: 'Open the Business AI marker' },
+    { name: 'Business marker', cache: 'ecbiz-business-qwen3-gguf-v2', parts: 13, re: /model\.part-\d{2}$/, url: 'subjects/business/learn/index.html#tool/marker', open: 'Open the Business AI marker' },
   ];
   async function otherState(o) {
     try {

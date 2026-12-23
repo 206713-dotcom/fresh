@@ -1,6 +1,6 @@
 /* Fresh Geography: a scene for every topic, Paper 4, the skills and the site's other pages, drawn with the kit in land.js.
    GeoArt.scene(id) is the whole band (1600 by 480: calm on the left for the title, the subject on the right, sky at the top that may be cropped);
-   GeoArt.tile(id) is its picture for a card. GeoArt.look[id] = [deep, hue, tint, crop]: the band's colour, a colour for text on paper, a pale tint, the card's crop.
+   GeoArt.tile(id) is its picture for a card, and GeoArt.detail(lesson) a lesson's own part of it (DETAIL, at the end). GeoArt.look[id] = [deep, hue, tint, crop]: the band's colour, a colour for text on paper, a pale tint, the card's crop.
    Topics are t1 to t10 (Papers 1 and 2), f1 to f3 (Paper 4) and k1 to k4 (Skills); p1, p2, p4 and sk are the papers.
    The landforms are drawn to be right: keep them so (see the note at each scene). */
 (function (root) {
@@ -420,10 +420,29 @@
   const LAND = { p1: ['-420 262 1900 570', '620 262 880 616', ['#0e4552', '#12606d', '#deecea']], p2: ['130 440 1470 441', '960 486 560 384', ['#1d4a3a', '#2f6b4a', '#e2eddf']], home: ['-420 250 2020 606', '', ['#0c3a43', '#1b5e66', '#e3eeec']] };
   Object.entries(LAND).forEach(([id, a]) => { look[id] = a[2]; });
   look.p4 = look.f2; look.sk = look.k1; S.p4 = S.f2; S.sk = S.k1; look.cases = ['#0b3844', '#1b5e66', '#e3eeec']; look.about = look.home; LAND.about = LAND.home;
+  /* each lesson's own picture: a part of a scene, [scene, x, y, width, height] */
+  const DETAIL = {
+    's1-1': ['t1', 860, 20, 520, 300], 's1-2': ['t1', 900, 270, 440, 210], 's1-3': ['t1', 1120, 270, 480, 210],
+    's2-1': ['t2', 740, 150, 420, 270], 's2-2': ['t2', 960, 140, 480, 280], 's2-3': ['t2', 1268, 270, 330, 210],
+    's3-1': ['t5', 1238, 10, 360, 230], 's3-2': ['t5', 720, 80, 360, 190], 's3-3': ['t3', 850, 20, 520, 330], 's3-4': ['t3', 1270, 120, 330, 250],
+    's4-1': ['quake', 960, 190, 440, 290], 's4-2': ['t4', 990, 20, 440, 360], 's4-3': ['quake', 1190, 50, 408, 230], 's4-4': ['t4', 720, 190, 380, 200],
+    's5-1': ['t9', 1318, -20, 280, 200], 's5-2': ['t5', 980, 80, 400, 330], 's5-3': ['t10', 710, 60, 400, 240],
+    's6-1': ['t6', 900, 150, 520, 300], 's6-2': ['t6', 960, 250, 300, 190], 's6-3': ['t6', 1130, 250, 330, 200],
+    's7-1': ['t7', 780, 30, 520, 310], 's7-2': ['t7', 1268, 110, 330, 230], 's7-3': ['t7', 1000, 270, 420, 200],
+    's8-1': ['t8', 840, 90, 700, 350], 's8-2': ['t8', 860, 230, 290, 200], 's8-3': ['t8', 1070, 160, 330, 220],
+    's9-1': ['t9', 1200, 320, 340, 160], 's9-2': ['t9', 730, 130, 560, 280], 's9-3': ['tour', 920, 120, 660, 350],
+    's10-1': ['t10', 1200, 90, 400, 260], 's10-2': ['t9', 1000, 120, 420, 260], 's10-3': ['t10', 700, 320, 440, 160], 's10-4': ['t10', 720, 60, 330, 190], 's10-5': ['t10', 970, 190, 350, 190], 's10-6': ['t9', 1258, 0, 340, 230],
+    'f1-1': ['f1', 920, 250, 460, 230], 'f1-2': ['f1', 1050, 30, 420, 260],
+    'f2-1': ['f3', 760, 190, 300, 210], 'f2-2': ['f1', 880, 20, 560, 320], 'f2-3': ['t7', 1000, 330, 420, 150], 'f2-4': ['t7', 1180, 130, 420, 230], 'f2-5': ['f2', 1070, 200, 440, 260], 'f2-6': ['t2', 1338, 300, 260, 180], 'f2-7': ['t7', 890, 40, 420, 300],
+    'f3-1': ['f3', 870, 40, 660, 160], 'f3-2': ['f3', 1300, 40, 230, 160], 'f3-3': ['f3', 1218, 180, 380, 270],
+    'k1-1': ['k1', 850, 250, 340, 220], 'k1-2': ['k1', 1130, 320, 450, 160], 'k1-3': ['k1', 1230, 60, 370, 260], 'k1-4': ['k1', 840, 10, 760, 450],
+    'k2-1': ['k2', 1020, 20, 400, 330], 'k2-2': ['k2', 1390, 230, 220, 200], 'k3-1': ['k3', 1020, -20, 380, 230], 'k3-2': ['k3', 900, 110, 600, 360], 'k4-1': ['k4', 1010, 20, 580, 420],
+  };
   const at = (svg, how) => svg.replace('xMidYMax', how);
   Object.assign(root.GeoArt, {
     look,
     scene: id => at(LAND[id] ? root.GeoArt.land(LAND[id][0]) : S[id] ? wrap('0 0 1600 480', body(id)) : '', 'xMaxYMax'),
     tile: id => at(LAND[id] ? root.GeoArt.land(LAND[id][1]) : S[id] ? wrap(look[id][3], body(id)) : '', 'xMidYMid'),
+    detail: id => { const d = DETAIL[id]; return d ? at(wrap(d.slice(1).join(' '), body(d[0])), 'xMidYMid') : ''; },
   });
 })(window);

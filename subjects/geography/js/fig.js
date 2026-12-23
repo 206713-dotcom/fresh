@@ -12,7 +12,7 @@
      output   f.out(html) writes the live line under the figure
      motion   f.loop(fn(t,dt)): runs only while the figure is on screen, with Pause; still for reduced motion until Play is pressed
      helpers  f.C (colours) f.clamp f.lerp f.fx(n,dp) f.rand(seed) f.clear(g) f.set(el,a) f.pt(evt) f.done(fn) (run on leaving)
-   Text stays readable on phones: the kit makes it larger when the figure is drawn small (up to about 1.5 times), so leave room. */
+   Text stays readable on phones: the kit makes it larger when the figure is drawn small (up to about 1.9 times, never under 12 px), so leave room, and it slides words back in when they would run off the edge. */
 (function (root) {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg', W = 640, DEFS = {};
@@ -24,7 +24,7 @@
     clay: '#9a4f25', teal: '#1b5e66', moss: '#4d6a35', slate: '#4a5a8a', good: '#16935a', bad: '#cf4338', grey: '#9aa39c', built: '#a7a39a', road: '#7b7b78'
   };
   const RM = !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const V = '4';
+  const V = '5';
   function def(id, spec) { if (DEFS[id] && typeof document !== 'undefined') console.warn('GeoFig: two figures called', id); spec.id = id; DEFS[id] = spec; }
   function fileOf(lesson) { const m = /^s(\d+)-/.exec(lesson); return m ? 't' + m[1] : lesson[0] === 'f' ? 'p4' : lesson[0] === 'k' ? 'sk' : ''; }
   if (typeof document === 'undefined') { root.GeoFig = { def, DEFS, fileOf, C }; return; }
@@ -108,7 +108,7 @@
       poly: (pts, a, p) => shape('polygon', { points: pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ') }, a, p),
       polyline: (pts, a, p) => shape('polyline', { points: pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ') }, a, p),
       text(x, y, s, a, p) {
-        const t = mk('text', Object.assign({ x, y, cls: 't' }, a, a && a.cls ? { cls: 't ' + a.cls } : {}), p);
+        const t = mk('text', Object.assign({ x, y }, a, { cls: a && a.cls ? 't ' + a.cls : 't' }), p);
         if (a && a.fill) t.style.fill = a.fill;   // the page's text colour would otherwise win over the attribute
         f.say(t, s); return t;
       },
@@ -221,9 +221,17 @@
       r.addEventListener('click', () => { stops.splice(0).forEach(s => { try { s(); } catch (x) { } }); holder.classList.remove('quiz'); const d = mount(holder); holder._stop = d; });
       tools.appendChild(r);
     }
-    /* text stays at least about 11.5 px on a phone */
-    const fit = () => { const w = svg.clientWidth || W, s = w / W; svg.style.setProperty('--k', clamp(11.5 / (14.5 * s), 1, 1.55).toFixed(3)); };
-    fit(); let ro = null; if (root.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(stage); stops.push(() => ro.disconnect()); }
+    /* text stays at least 12 px on a phone, and no words run off the edge of the picture */
+    const keepIn = () => {
+      const b = svg.getBoundingClientRect(), s = b.width / W; if (!s) return;
+      const T = [...svg.querySelectorAll('text')]; T.forEach(t => { if (t._dx) { t.style.translate = ''; t._dx = 0; } });
+      T.map(t => { const r = t.getBoundingClientRect(); return !r.width || r.right < b.left || r.left > b.right || r.width > b.width ? 0 : r.left < b.left + 3 ? b.left + 4 - r.left : r.right > b.right - 3 ? b.right - 4 - r.right : 0; })
+        .forEach((d, i) => { if (d) { T[i]._dx = d / s; T[i].style.translate = (d / s).toFixed(1) + 'px'; } });
+    };
+    const fit = () => { const w = svg.clientWidth || W, s = w / W; svg.style.setProperty('--k', clamp(12.1 / (14.5 * s), 1, 1.7).toFixed(3)); svg.style.setProperty('--ks', clamp(12.05 / (12.5 * s), 1, 1.95).toFixed(3)); keepIn(); };
+    fit(); ctl.addEventListener('input', keepIn); ctl.addEventListener('click', keepIn);
+    let ro = null; if (root.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(stage); stops.push(() => { ro.disconnect(); ctl.removeEventListener('input', keepIn); ctl.removeEventListener('click', keepIn); }); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (svg.isConnected) keepIn(); });
     const stop = () => { stops.splice(0).forEach(s => { try { s(); } catch (x) { } }); };
     return stop;
   }

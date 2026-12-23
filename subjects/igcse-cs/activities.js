@@ -5,6 +5,8 @@
 // The code holds the whole set (seed + options), so there is no server and no names. Each student gets the same
 // items in their own random order. Answers stay on the device (sessionStorage) so a reload does not lose work.
 
+import {hue, pageHead, qa} from './page.js?v=3';
+
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const rich = v => esc(v).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
 const L = i => String.fromCharCode(65 + i);
@@ -419,7 +421,7 @@ function resultHTML(topic, set, st) {
       <dl class="ac-meta"><div><dt>Finished</dt><dd>${esc(fmtDate(st.done))}</dd></div><div><dt>Time</dt><dd>${esc(fmtMins(st.done - st.t0))}</dd></div><div><dt>Set code</dt><dd class="ac-code-id">${esc(showCode(topic, set.P.code))}</dd></div></dl>
       <p class="ac-shot">Screenshot this card and hand it in.</p>
     </div>
-    <button type="button" class="btn btn-small btn-quiet ac-review-btn" data-ac-act="review" aria-expanded="false">Review answers</button>
+    <button type="button" class="btn small ghost ac-review-btn" data-ac-act="review" aria-expanded="false">Review answers</button>
     <div class="ac-review" hidden>${R.secs.map(s => `<section class="ac-card ac-rsec"><h2>${esc(KIND[s.kind].name)} <span>${s.got}/${s.max}</span></h2><ol>${s.items.map(x => `<li class="ac-r ${mark(x)}"><span class="ac-r-mark" aria-label="${mark(x) === 'ok' ? 'Correct' : mark(x) === 'part' ? 'Partly correct' : 'Wrong'}">${sym[mark(x)]}</span><div>
       <p class="ac-r-q">${esc(x.q)}</p>
       <p><span>Your answer:</span> ${x.yours ? esc(x.yours) : '<em>no answer</em>'}${x.max > 1 ? ` · ${x.got}/${x.max}` : ''}</p>${x.got < x.max ? `<p><span>Answer:</span> ${esc(x.right)}</p>` : ''}${x.steps && x.got < x.max ? `<ol class="ac-r-steps">${x.steps.map(z => `<li>${rich(z)}</li>`).join('')}</ol>` : ''}${x.why && x.got < x.max ? `<p class="ac-why">${esc(x.why)}</p>` : ''}</div></li>`).join('')}</ol></section>`).join('')}</div>
@@ -430,18 +432,14 @@ const progressHTML = c => `<div class="ac-bar" role="progressbar" aria-valuemin=
 function studentHTML(topic, set, st) {
   if (st.done) return resultHTML(topic, set, st);
   const view = viewOf(set, st), ui = {match: {}, sort: {}, gap: {}}, c = counts(set, st);
-  return `<header class="ac-do-head">
-      <p class="ac-eyebrow">Class activity · Topic ${esc(topic.id)}</p>
-      <h1 class="ac-title">${esc(topic.title)}</h1>
-      <p class="ac-meta-line">${plural(c.total, 'question')} · ${plural(set.sections.length, 'activity', 'activities')} · ${LEVELS[set.P.lvl]} · ${esc(subsLabel(topic, set.P.subs))}</p>
-      <p class="ac-note">Answer everything, then press <strong>Finish</strong> at the bottom. Your score page appears at the end: screenshot it for your teacher. No names, nothing is sent.</p>
-    </header>
+  return `${pageHead({bare: true, kicker: `Class activity · Topic ${topic.id}`, title: topic.title, lead: 'Answer everything, then press <strong>Finish</strong> at the bottom. Screenshot your score page for your teacher. No names, nothing is sent.', pic: topic.id, topic: topic.id})}
+    <p class="ac-meta-line">${plural(c.total, 'question')} · ${plural(set.sections.length, 'activity', 'activities')} · ${LEVELS[set.P.lvl]} · ${esc(subsLabel(topic, set.P.subs))}</p>
     <div class="ac-progress" data-ac-progress>${progressHTML(c)}</div>
     ${set.sections.map((sec, si) => `<section class="ac-card ac-sec" aria-labelledby="ac-h${si}">
       <header class="ac-sec-head"><span class="ac-secnum">${si + 1}</span><div><h2 id="ac-h${si}">${esc(KIND[sec.kind].name)}</h2><p class="ac-instr">${esc(KIND[sec.kind].instr(set.P.lvl))}</p></div></header>
       <div data-ac-body="${si}">${secBody(set, si, st, view, ui)}</div>
     </section>`).join('')}
-    <div class="ac-finish"><button type="button" class="btn" data-ac-act="finish">Finish and see my score</button><p class="ac-status" data-ac-status role="status" aria-live="polite"></p></div>`;
+    <div class="ac-finish"><button type="button" class="btn small" data-ac-act="finish">Finish and see my score</button><p class="ac-status" data-ac-status role="status" aria-live="polite"></p></div>`;
 }
 
 /* ---------- printable version (teacher order) ---------- */
@@ -478,7 +476,7 @@ function printHTML(topic, set, href) {
     return '';
   };
   const head = sub => `<header class="ac-phead"><p>IGCSE Computer Science (0478) · Topic ${esc(topic.id)} · Set ${esc(showCode(topic, set.P.code))} · ${LEVELS[set.P.lvl]}</p><h2>${esc(topic.title)}${sub}</h2></header>`;
-  return `<div class="ac-print-tools ac-noprint"><button type="button" class="btn btn-small" data-ac-act="print">Print</button><a class="btn btn-small btn-quiet" href="${href('activities', topic.id)}">Back to set up</a><span>A4 portrait. Worksheet first, answer key on a new page.</span></div>
+  return `<div class="ac-print-tools ac-noprint"><button type="button" class="btn small" data-ac-act="print">Print</button><a class="btn small ghost" href="${href('activities', topic.id)}">Back to set up</a><span>A4 portrait. Worksheet first, answer key on a new page.</span></div>
   <div class="ac-print-sheet">
     <section class="ac-ppage">${head('')}<p class="ac-pdate">Date ${line}</p>${set.sections.map((s, i) => `<div class="ac-psec"><h3>${i + 1}. ${esc(KIND[s.kind].name)}</h3>${sec(s)}</div>`).join('')}</section>
     <section class="ac-ppage ac-pkeypage">${head(': answer key')}${set.sections.map((s, i) => `<div class="ac-psec"><h3>${i + 1}. ${esc(KIND[s.kind].name)}</h3>${key(s)}</div>`).join('')}</section>
@@ -488,19 +486,9 @@ function printHTML(topic, set, href) {
 /* ---------- teacher views ---------- */
 function indexHTML(topics, href) {
   return `<div class="ac ac-index">
-    <header class="ac-head">
-      <p class="crumbs"><a href="#/">Computer Science</a><span>Class activities</span></p>
-      <p class="ac-eyebrow">For teachers</p>
-      <h1 class="ac-title">Class activities</h1>
-      <p class="ac-lead">Set a self-marking activity in a minute. Students open your link, work through it on their own device, then screenshot their score page.</p>
-      <ol class="ac-how"><li><b>Pick</b> a topic and its lessons</li><li><b>Choose</b> activities, length and level</li><li><b>Send</b> the link and collect screenshots</li></ol>
-      <p class="ac-note">No accounts and no names. Every student gets the same questions in their own random order. Nothing is sent anywhere.</p>
-    </header>
-    <div class="ac-tgrid">${topics.map(t => `<a class="ac-tcard t-${esc(t.id)}" href="${href('activities', t.id)}">
-      <span class="lk-slot ac-tcard-art" data-art="${esc(t.id)}" aria-hidden="true"></span><span class="ac-tcard-title"><span class="ac-num">${esc(t.id)}</span><span>${esc(t.title)}</span></span>
-      <span class="ac-tcard-sub">${esc(t.subtitle || '')}</span>
-      <span class="ac-tcard-meta">${plural(t.subtopics.length, 'lesson')} · ${termsOf(t).length} key terms · ${(t.questions || []).length} exam questions</span>
-      <span class="ac-tcard-go">Set an activity →</span></a>`).join('')}</div>
+    ${pageHead({path: ['Class activities'], kicker: 'For teachers', title: 'Class activities', lead: 'Pick a topic, choose the activities and send your class the link. Each student works on their own device, then screenshots their score.', pic: 'class'})}
+    <p class="ac-note">No accounts and no names. Every student gets the same questions in their own random order. Nothing is sent anywhere.</p>
+    <div class="ps-topics">${topics.map(t => `<a class="ps-topic panel has-qa" href="${href('activities', t.id)}"${hue(t.id)}><span class="ps-n">${esc(t.id)}</span>${qa(t.id)}<b>${esc(t.title)}</b><small>${plural(t.subtopics.length, 'lesson')} · ${termsOf(t).length} key terms · ${(t.questions || []).length} questions</small></a>`).join('')}</div>
   </div>`;
 }
 
@@ -516,12 +504,8 @@ function summaryText(topic, subs, kinds, len) {
 function builderHTML(topics, topic, href) {
   const subs = topic.subtopics.map(s => s.id), len = 1, kinds = KINDS.map(k => k.id);
   return `<div class="ac ac-build t-${esc(topic.id)}" data-ac-topic="${esc(topic.id)}" data-ac-mode="build">
-    <header class="ac-head">
-      <p class="crumbs"><a href="#/">Computer Science</a><span><a href="${href('activities')}">Class activities</a></span><span>Topic ${esc(topic.id)}</span></p>
-      <p class="ac-eyebrow">Class activities · for teachers</p>
-      <h1 class="ac-title"><span class="ac-num">${esc(topic.id)}</span> ${esc(topic.title)}</h1>
-      <nav class="ac-topics" aria-label="Choose a topic">${topics.map(t => `<a class="t-${esc(t.id)}${t === topic ? ' on' : ''}" href="${href('activities', t.id)}" title="${esc(t.title)}" aria-label="Topic ${esc(t.id)}: ${esc(t.title)}"${t === topic ? ' aria-current="page"' : ''}>${esc(t.id)}</a>`).join('')}</nav>
-    </header>
+    ${pageHead({path: [[href('activities'), 'Class activities'], `Topic ${topic.id}`], kicker: 'Class activity · for teachers', title: topic.title, lead: 'Three choices, then your link is ready.', pic: topic.id, topic: topic.id})}
+    <nav class="chips" aria-label="Choose a topic">${topics.map(t => `<a class="chip${t === topic ? ' is-on' : ''}" href="${href('activities', t.id)}"${t === topic ? ' aria-current="page"' : ''}>${esc(t.id)} ${esc(t.title)}</a>`).join('')}</nav>
     <section class="ac-card ac-form">
       <fieldset class="ac-step-box"><legend><span class="ac-secnum">1</span> Lessons</legend>
         <div class="ac-checks">${topic.subtopics.map(s => `<label class="ac-check"><input type="checkbox" data-ac-sub value="${esc(s.id)}" checked><span><b>${esc(s.id)}</b> ${esc(s.title)}</span></label>`).join('')}</div></fieldset>
@@ -531,7 +515,7 @@ function builderHTML(topics, topic, href) {
         <div class="ac-segs"><div class="ac-seg" role="radiogroup" aria-label="Length">${LENGTHS.map((x, i) => `<label><input type="radio" name="ac-len" value="${i}"${i === len ? ' checked' : ''}><span>${x}</span></label>`).join('')}</div>
         <div class="ac-seg" role="radiogroup" aria-label="Level">${LEVELS.map((x, i) => `<label><input type="radio" name="ac-lvl" value="${i}"${i === 1 ? ' checked' : ''}><span>${x}</span></label>`).join('')}</div></div>
         <p class="ac-fine">Challenging: no word bank or first-letter hints, look-alike options from the same lesson, and true/false statements with one subtly changed word.</p></fieldset>
-      <div class="ac-make"><p class="ac-summary" data-ac-summary>${summaryText(topic, subs, kinds, len)}</p><button type="button" class="btn" data-ac-act="create">Create link</button></div>
+      <div class="ac-make"><p class="ac-summary" data-ac-summary>${summaryText(topic, subs, kinds, len)}</p><button type="button" class="btn small" data-ac-act="create">Create link</button></div>
       <div class="ac-out" data-ac-out aria-live="polite"></div>
     </section>
   </div>`;
@@ -543,7 +527,7 @@ export function activitiesPage(topics, topicId, kind, href, rest = []) {
   if (!topic) return indexHTML(topics, href);
   if (kind === 'do' || kind === 'print') {
     const P = decodeSet((rest || [])[0], topic);
-    if (!P) return `<div class="ac"><section class="ac-card ac-broken"><h1 class="ac-title">This activity link is broken</h1><p>Part of the link is missing. Copy the whole link from your teacher again.</p><a class="btn btn-small btn-quiet" href="${href('activities', topic.id)}">Set up an activity instead</a></section></div>`;
+    if (!P) return `<div class="ac"><section class="ac-card ac-broken"><h1 class="ac-title">This activity link is broken</h1><p>Part of the link is missing. Copy the whole link from your teacher again.</p><a class="btn small ghost" href="${href('activities', topic.id)}">Set up an activity instead</a></section></div>`;
     const set = buildSet(topic, P);
     if (kind === 'print') return `<div class="ac ac-printpage t-${esc(topic.id)}" data-ac-topic="${esc(topic.id)}" data-ac-mode="print">${printHTML(topic, set, href)}</div>`;
     const st = loadState(topic, P.code);
@@ -587,9 +571,9 @@ function mountBuilder(ac, topic) {
       const code = encodeSet(P, topic), hashDo = '#/activities/' + encodeURIComponent(topic.id) + '/do/' + code;
       const link = location.href.split('#')[0] + hashDo;
       out.innerHTML = `<div class="ac-linkbox"><label for="ac-link">Send this link to your class</label>
-        <div class="ac-linkrow"><input id="ac-link" type="text" readonly value="${esc(link)}"><button type="button" class="btn btn-small" data-ac-act="copy">Copy link</button></div>
+        <div class="ac-linkrow"><input id="ac-link" type="text" readonly value="${esc(link)}"><button type="button" class="btn small" data-ac-act="copy">Copy link</button></div>
         <p class="ac-linkmeta">Set code <b>${esc(showCode(topic, code))}</b> · ${esc(summaryText(topic, P.subs, P.kinds, P.len))} · ${LEVELS[P.lvl]}. Each student's score page shows this code, so you can tell which link they used.</p>
-        <div class="ac-linkbtns"><a class="btn btn-small btn-quiet" href="${esc(hashDo)}" target="_blank" rel="noopener">Preview as a student ↗</a><a class="btn btn-small btn-quiet" href="${esc('#/activities/' + encodeURIComponent(topic.id) + '/print/' + code)}">Printable version</a></div>
+        <div class="ac-linkbtns"><a class="btn small ghost" href="${esc(hashDo)}" target="_blank" rel="noopener">Preview as a student ↗</a><a class="btn small ghost" href="${esc('#/activities/' + encodeURIComponent(topic.id) + '/print/' + code)}">Printable version</a></div>
         <p class="ac-fine">Pressing Create link again makes a different set of questions.</p></div>`;
       return;
     }

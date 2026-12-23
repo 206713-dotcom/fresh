@@ -19,10 +19,10 @@ export function placeReset(store, id) { const all = places(store); if (!all[id])
 
 export const partList = (id, names) => names.map((z, i) => `<a href="#${id}/${i + 1}" data-part="${i + 1}"><b>${i + 1}</b><span>${esc(z)}</span></a>`).join('');
 export const partBar = (id, names) => `<div class="part-at" aria-hidden="true"></div><nav class="part-bar" aria-label="Parts of this lesson"><a class="pb-a" data-go="-1" aria-label="Previous part">${BACK}</a><button type="button" class="pb-t" aria-expanded="false" aria-controls="partList"><small><span></span>${DOWN}</small><b></b></button><a class="pb-a" data-go="1" aria-label="Next part">${NEXT}</a><i class="pb-m"><i></i></i><div class="pb-list" id="partList" hidden>${partList(id, names)}<button type="button" class="chip" data-whole="1">Show the whole lesson on one page</button></div></nav>`;
-export const partEnd = (id, names, i) => i >= names.length - 1 ? '' : `<nav class="part-end" aria-label="Move through the lesson">${i ? `<a class="btn ghost small" href="#${id}/${i}" aria-label="Back to ${esc(names[i - 1])}">${BACK}<span>Back</span></a>` : ''}<a class="btn small pe-next" href="#${id}/${i + 2}"><span><small>Next</small> ${esc(names[i + 1])}</span>${NEXT}</a></nav>`;
+// (what comes next, at the foot of each part, is ../../nav.js's last card)
 
 /* Shows the parts in `root` (each a .lpart). open(i, el) is called the first time a part is shown, to draw what is in it. */
-export function mountParts(root, { id, names, store, start, open, whole }) {
+export function mountParts(root, { id, names, store, start, open, whole, turned }) {
   const parts = $$('.lpart', root), opened = new Set();
   const first = i => { if (!opened.has(i)) { opened.add(i); open(i, parts[i]); } };
   if (whole) { parts.forEach((_, i) => first(i)); return null; }
@@ -39,8 +39,7 @@ export function mountParts(root, { id, names, store, start, open, whole }) {
     $('small span', t).textContent = `Part ${at + 1} of ${names.length}`; $('b', t).textContent = names[at];
     $('.pb-m i', bar).style.width = (at + 1) / names.length * 100 + '%';
     $$('[data-go]', bar).forEach(a => { const n = at + +a.dataset.go; if (n < 0 || n >= names.length) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); } else { a.href = `#${id}/${n + 1}`; a.removeAttribute('aria-disabled'); } });
-    root.classList.toggle('is-later', at > 0);
-    root.style.setProperty('--v', Math.round(seen.length / names.length * 100));   // the ring round the picture in the header
+    root.classList.toggle('is-later', at > 0); if (turned) turned(at);
   }
   function show(n, moved) {
     at = Math.max(0, Math.min(names.length - 1, n - 1)); shut();

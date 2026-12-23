@@ -1,13 +1,13 @@
 /* Fresh Sociology mock papers. Loaded with js/mock.js, only when #mocks or a paper is opened. */
 .mk-cards, .mk-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.mk-card { padding: 20px 22px; display: grid; gap: 6px; align-content: start; color: var(--ink); border-top: 3px solid var(--hue); }
-.mk-card:hover { background: #fff; color: var(--ink); box-shadow: var(--shadow-lift); }
+.mk-card { padding: 20px 22px; display: grid; gap: 6px; align-content: start; color: var(--ink); border-radius: 20px; }
+.mk-card:hover { background: #fff; color: var(--ink); box-shadow: var(--lift); }
 .mk-card b { font-weight: 500; font-size: 20px; line-height: 1.25; } .mk-card p { font: 400 15.5px/1.5 var(--body); color: var(--ink-2); } .mk-card small { font-size: 14px; color: var(--ink-2); }
 .mk-state { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 14.5px; font-weight: 500; color: var(--ink-2); } .mk-state.is-on { color: var(--hue); }
 .mk-school { padding: 12px 16px; margin-bottom: 16px; border-radius: 12px; background: var(--good-tint); font: 400 16px/1.5 var(--body); color: var(--ink); } .mk-school strong { font-weight: 600; }
 .mk-note { margin-top: 26px; font: 400 15px/1.55 var(--body); color: var(--ink-2); max-width: 50em; }
 .mk { max-width: 900px; }
-.mk-intro { padding: 22px clamp(16px, 3vw, 28px); display: grid; gap: 16px; align-content: start; margin-bottom: 16px; font: 400 16.5px/1.55 var(--body); color: var(--ink); } .mk-intro h1 { font: 600 34px/1.1 var(--body); } .mk-intro h2 { font: 500 21px/1.25 var(--display); }
+.mk-intro { padding: 22px clamp(16px, 3vw, 28px); display: grid; gap: 16px; align-content: start; margin-bottom: 16px; font: 400 16.5px/1.55 var(--body); color: var(--ink); } .mk-intro h1 { font: 350 38px/1.1 var(--display); } .mk-intro h2 { font: 500 21px/1.25 var(--display); }
 .mk-facts { display: grid; gap: 10px; margin: 0; } .mk-facts div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; } .mk-facts dt { color: var(--ink-2); } .mk-facts dd { margin: 0; }
 .mk-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .mk-end { margin-top: 22px; } .mk-count { margin-bottom: 16px; font: 400 16px/1.5 var(--body); }
 
@@ -16,7 +16,7 @@
 .mk-n { display: none; }
 .mk-acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .mk-say:not(:empty) { padding: 12px 16px; margin-bottom: 16px; border-radius: 12px; background: var(--sun-tint); font: 400 16px/1.5 var(--body); }
-.mk-head { display: grid; gap: 6px; margin-bottom: 18px; } .mk-head h1 { font: 600 32px/1.15 var(--body); letter-spacing: -.01em; } .mk-head p { font: 400 16.5px/1.5 var(--body); color: var(--ink-2); }
+.mk-head { display: grid; gap: 6px; margin-bottom: 18px; } .mk-head h1 { font: 350 38px/1.12 var(--display); letter-spacing: -.01em; } .mk-head p { font: 400 16.5px/1.5 var(--body); color: var(--ink-2); }
 .mk-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; scroll-margin-top: calc(var(--bar) + 80px); }
 .mk-tabs button { display: grid; gap: 2px; align-content: start; text-align: left; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font: 400 14px/1.3 var(--display); } .mk-tabs b { font-weight: 500; font-size: 15.5px; color: var(--ink); } .mk-tabs .is-on { border-color: var(--hue); box-shadow: inset 0 0 0 1px var(--hue); }
 
@@ -42,7 +42,7 @@
 .mk-levels { display: grid; gap: 8px; } .mk-levels > p { font-weight: 500; font-size: 16px; }
 .mk-levels > div { display: grid; grid-template-columns: 84px minmax(0, 1fr) 194px; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 12px; border: 1px solid transparent; background: #faf3ef; } .mk-levels > .mk-crit { grid-template-columns: 130px minmax(0, 1fr) 246px; } .mk-levels > .is-on { border-color: var(--hue); }
 .mk-levels > div > b { font-weight: 500; font-size: 15.5px; } .mk-levels > div > span:not(.mk-chips) { font: 400 15.5px/1.45 var(--body); }
-.mk-chips { display: flex; flex-wrap: wrap; gap: 6px; } .mk-chips .is-on { background: var(--fresh); border-color: var(--fresh); color: var(--lime); }
+.mk-chips { display: flex; flex-wrap: wrap; gap: 6px; } .mk-chips .is-on { background: var(--fresh); border-color: var(--fresh); color: #fff; }
 
 .mk-res { display: grid; gap: 6px; } .mk-res > div:first-child { display: flex; justify-content: space-between; gap: 12px; } .mk-res b { font: 500 16px/1.35 var(--display); } .mk-res span { font: 500 16px/1.35 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; } .mk-res a { font: 400 14.5px/1.4 var(--display); }
 .mk-go { list-style: none; margin: 0; padding: 0; } .mk-go li + li { border-top: 1px solid var(--line-2); } .mk-go a { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 11px 4px; color: var(--ink); font: 400 16px/1.4 var(--display); } .mk-go a:hover { color: var(--accent); } .mk-go b { font-weight: 500; color: var(--hue); } .mk-go i { font-style: normal; font-size: 14px; color: var(--ink-2); }
@@ -57,3 +57,4 @@
   .mk-levels > div, .mk-levels > .mk-crit { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .mk-go a { grid-template-columns: 36px minmax(0, 1fr); } .mk-go i { grid-column: 2; }
 }
+.mk .page-head.has-qa h1 { font-size: 36px; }

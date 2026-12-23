@@ -129,50 +129,41 @@
   let olyP = null;
   function needOly() {
     if (window.Olympiad && window.LevelTest) return Promise.resolve();
-    return olyP || (olyP = ['pastpapers', 'olympiad', 'train-data', 'training', 'leveltest'].reduce((p, n) => p.then(() => new Promise(ok => { const s = document.createElement('script'); s.src = 'js/' + n + '.js?v=ks3b'; s.onload = ok; s.onerror = ok; document.body.appendChild(s); })), Promise.resolve()));
+    return olyP || (olyP = ['pastpapers', 'olympiad', 'train-data', 'training', 'leveltest'].reduce((p, n) => p.then(() => new Promise(ok => { const s = document.createElement('script'); s.src = 'js/' + n + '.js?v=home2'; s.onload = ok; s.onerror = ok; document.body.appendChild(s); })), Promise.resolve()));
   }
   const here = h => decodeURIComponent(location.hash.slice(1)) === h;
   const stageDone = S => S.all.filter(l => done.has(l.id)).length;
   const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
 
-  /* ---------- start screen ---------- */
-  let orb = null, orbTimer = 0, orbHold = 0;
+  /* ---------- start screen (the layout and its Menu: ../start.css, ../start.js) ---------- */
+  let orb = false;
+  const orbTag = o => `${o.label}${o.sub ? `<sub>${o.sub}</sub>` : ''}`;
   function orbLabel(id, o) {
-    $('#orbName').innerHTML = `<b>${o.label}${o.sub ? `<sub>${o.sub}</sub>` : ''} orbital</b>${esc(o.say)}`;
+    $('#orbSay').innerHTML = `<b>${orbTag(o)} orbital.</b> ${o.say}`;
     $$('#orbChips button').forEach(b => b.classList.toggle('is-on', b.dataset.v === id));
   }
-  function orbCycle() { clearTimeout(orbTimer); if (!orb || orb.reduce) return; orbTimer = setTimeout(() => { if (startEl.hidden) return; if (Date.now() > orbHold && !orb.drag) orb.next(); orbCycle(); }, 8500); }
+  const orbSet = id => { Cloud.set(id); Snd.tick(); };
   function startShow() {
-    startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; homeMore();
+    startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
+    const last = BY[store.get('gc.last', '')]; FreshStart.go(last && { href: '#' + last.id, code: last.code, title: last.title });
+    if (window.QArt) FreshStart.cards([
+      ['lab/', QArt.svg('igcse-t12'), 'Chem Lab Bench', 'Real apparatus, real reactions, in 2D or 3D.', 'data-fst-open="labChoose"'],
+      ['games/', PAD, 'Games', 'Chemistry games to play on your own or in class.'],
+      ['../key-notes/#chemistry', QArt.svg('dictionary'), 'Key notes', 'IGCSE: the facts to know for every part.'],
+      ['#teach', QArt.svg('teach'), 'For teachers', 'Set homework in two minutes with one link.']]);
     if (!orb) {
-      const wide = window.innerWidth >= 980;
-      const coarse = matchMedia('(pointer: coarse)').matches;
-      orb = new Orbital.View($('#orb'), { dpr: coarse ? 1 : 1.25, halo: coarse ? 0 : 0.3, n: window.innerWidth < 700 ? 6000 : coarse ? 8000 : 10000, zoom: wide ? 1.95 : 1.5, centre: wide ? (matchMedia('(any-pointer: coarse)').matches ? [0.46, 0.2] : [0.38, 0.07]) : [0.42, 0.62], onChange: orbLabel });
-      $('#orbN').textContent = orb.N.toLocaleString('en-GB');
-      $('#orbChips').innerHTML = Orbital.ORDER.map(k => `<button type="button" data-v="${k}">${Orbital.ORBS[k].label}${Orbital.ORBS[k].sub ? `<sub>${Orbital.ORBS[k].sub}</sub>` : ''}</button>`).join('');
-      $('#orbChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; orbHold = Date.now() + 40000; orb.set(b.dataset.v); Snd.tick(); });
-      orb.set('2p', true);
-      const note = $('.live-note'); note.addEventListener('toggle', () => { if (note.open) note.scrollIntoView({ block: 'end', behavior: orb.reduce ? 'auto' : 'smooth' }); });
-    }
-    orb.start(); orbCycle();
+      orb = true; $('#orbChips').innerHTML = Orbital.ORDER.map(k => `<button type="button" data-v="${k}">${orbTag(Orbital.ORBS[k])}</button>`).join('');
+      $('#orbChips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) orbSet(b.dataset.v); });
+      Cloud.open($('#orb'), $('.cloud-sky'), orbLabel); $('#orbN').textContent = Cloud.N.toLocaleString('en-GB');
+    } else Cloud.start();
+    if (window.WOW) WOW.find();
   }
-  function startHide() { if (filmKill) { filmKill(); filmKill = null; } startEl.hidden = true; bar.hidden = false; view.hidden = false; if (orb) orb.stop(); clearTimeout(orbTimer); }
+  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; if (orb) Cloud.stop(); }
+  // the picture on the Games card: a controller with four atoms for buttons
+  const PAD = '<svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><ellipse cx="160" cy="184" rx="112" ry="8" fill="#0a2440" opacity=".1"/><path d="M98 50h124c44 0 66 38 72 92 4 34-34 44-54 14l-14-22H94l-14 22c-20 30-58 20-54-14 6-54 28-92 72-92z" fill="#4a9bee"/><path d="M92 74h16v16h16v16h-16v16H92v-16H76V90h16z" fill="#fff"/><path d="M212 98h32M228 82v32" stroke="#0a2440" stroke-width="3"/><g stroke="#fff" stroke-width="3"><circle cx="228" cy="78" r="10" fill="#e2483d"/><circle cx="248" cy="98" r="10" fill="#f0a03c"/><circle cx="228" cy="118" r="10" fill="#54b26a"/><circle cx="208" cy="98" r="10" fill="#8a78d6"/></g><path d="M148 86h24M148 98h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
 
-  /* ---------- home: everything the site does, live, under the orbital ---------- */
-  const LAB = [['states', 'States of matter', 'ci-1-1'], ['ph', 'The pH scale', 'ci-7-1'], ['rate', 'Rates of reaction', 'ci-6-2'], ['equilibrium', 'Equilibrium', 'ci-6-3'], ['electrolysis', 'Electrolysis', 'ci-4-1'], ['boltzmann', 'Boltzmann curve', 'ca-8-2'], ['titration', 'Titration', 'ci-12-2'], ['gas', 'Gas laws', 'ca-4-1'], ['shapes', 'Molecule shapes', 'ca-3-5'], ['lattice', 'Giant structures', 'ci-2-6'], ['cell', 'Cells', 'ca-24-2'], ['nmr', 'NMR', 'ca-37-4']];
-  let homeBuilt = false, labAt = 0, hmQ = null, filmAt = 'ionic', filmKill = null;
-  function filmMount() {
-    const host = $('#hmFilm'); if (!host) return; if (filmKill) filmKill();
-    host.innerHTML = '<div></div>'; filmKill = Films.mount(host.firstChild, filmAt);
-    $('#hmFilmLink').innerHTML = 'In the lectures: ' + Films.lectures(filmAt).filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].stage.label} ${BY[id].code}</a>`).join(' · ');
-    $$('#hmFilmTabs button').forEach(b => b.classList.toggle('is-on', b.dataset.filmpick === filmAt));
-  }
-  function labMount() {
-    const host = $('#hmFig'); if (!host) return; const [name, , lid] = LAB[labAt], L = BY[lid];
-    host.innerHTML = '<div></div>'; Widgets.mount(name, host.firstChild);
-    $('#hmFigLink').innerHTML = L ? `This model lives in <a href="#${L.id}">${L.stage.label} ${L.code} · ${esc(L.title)}</a>, with the notes that explain it.` : '';
-    $$('#hmLabTabs button').forEach((b, i) => b.classList.toggle('is-on', i === labAt));
-  }
+  /* ---------- one question and one element, at the foot of the course page ---------- */
+  let hmQ = null;
   function hmElement() {
     const pool = PT.EL.filter(e => e.z <= 36), e = pool[Math.random() * pool.length | 0], c = PT.CATS[e.cat];
     $('#hmEl').innerHTML = `<div class="hm-el-tile c-${e.cat}"><small>${e.z}</small><b>${e.sym}</b><i>${e.ar}</i></div><div class="hm-el-facts"><h3>${e.name}</h3><p>${c[0]} · ${e.state} at room temperature</p><p class="cfg">${PT.spdf(e.z) || ''}</p><p>Period ${e.period}${e.group ? ', Group ' + e.group : ''}. ${e.z} proton${e.z === 1 ? '' : 's'} and ${e.z} electron${e.z === 1 ? '' : 's'} in a neutral atom.</p></div>`;
@@ -186,31 +177,12 @@
       box.innerHTML = `<p class="hm-q-from" style="${hue(S)}">${S.label} ${L.code} · ${esc(L.title)}</p><p class="hm-q-text">${inline(q.q)}</p><div class="opts">${q.o.map((o, k) => `<button type="button" data-hmo="${k}">${inline(o)}</button>`).join('')}</div><div class="fb" hidden></div>`;
     } catch (e) { box.innerHTML = '<p class="def-wait">The question did not load. Check your connection.</p>'; }
   }
-  function homeMore() {
-    const host = $('#homeMore'); if (!IDX) return;
-    if (homeBuilt) { labMount(); homeProgress(); return; }
-    homeBuilt = true;
-    const nT = IDX.stages.reduce((a, s) => a + s.topics.length, 0), nS = ALL.reduce((a, l) => a + l.ns, 0), nQ = ALL.reduce((a, l) => a + l.q, 0);
-    host.innerHTML = `
-      <section class="hm-strip" aria-label="The site in numbers">${[[ALL.length, 'lectures'], [nT, 'topics, in syllabus order'], [nS, 'concepts explained'], [nQ, 'questions, marked here'], [Films.count, 'short films'], [Widgets.count, 'live models']].map(f => `<div><b>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</section>
-      <section class="hm-sec" id="hm-lab"><header><p class="kicker">Live models</p><h2>Do not just read about it. Change it.</h2><p>Every model below is running now. Move a control and watch what the particles do.</p></header>
-        <div class="seg" id="hmLabTabs" role="group" aria-label="Choose a live model">${LAB.map((l, i) => `<button type="button" data-lab="${i}">${l[1]}</button>`).join('')}</div>
-        <div id="hmFig"></div><p class="hm-note" id="hmFigLink"></p><div class="hm-row"><a class="chip" href="#simulations">See all ${Widgets.all().length} simulations ${ARROW}</a></div></section>
-      <section class="hm-sec hm-two">
+  const TRY = `<section class="hm-sec hm-two" id="hmTry">
         <div class="hm-card panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header><div id="hmQ"></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Another question</button></div></div>
         <div class="hm-card panel"><header><p class="kicker">One element</p><h2>Meet an element.</h2></header><div id="hmEl" class="hm-el"></div><div class="hm-row"><button type="button" class="chip" data-hm="el">Another element</button><a class="chip" href="#periodic-table">Open the Periodic Table</a></div></div>
-      </section>
-      <section class="hm-sec">
-        <div class="hm-card panel hm-olympiad"><header><p class="kicker">Olympiad</p><h2>Ready for the Chemistry Olympiad?</h2><p>A ${window.Training ? Training.count : 13}-module training course with worked examples, problem ladders and spaced review; the competitions from C3L6 to the IChO; the IChO syllabus mapped onto these lectures; ${window.Olympiad ? Olympiad.count : 22} original problems with worked solutions; and every free past-paper archive.</p></header>
-          <div class="hm-row"><a class="chip" href="#olympiad-competitions">Competitions</a><a class="chip" href="#olympiad-syllabus">IChO syllabus</a><a class="chip" href="#olympiad-practice">Practice problems</a><a class="chip" href="#olympiad-papers">Past papers</a></div><div class="hm-row"><a class="btn small" href="#olympiad-train">Start training ${ARROW}</a></div></div>
-      </section>
-      <section class="hm-sec"><header><p class="kicker">Inside every lecture</p><h2>How a lecture works.</h2></header>
-        <ol class="hm-how">${[['First look', 'The whole lecture in a few sentences, before any detail.'], ['Notes', 'Every concept the syllabus asks for, numbered the way your syllabus numbers it.'], ['Live figure', 'A model you can change, on the lectures marked Live.'], ['What earns the marks', 'The wording mark schemes reward, with a mode that hides the answers.'], ['Check yourself', 'Original exam-style questions, marked here on your device.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
-      <section class="hm-sec"><header><p class="kicker">Four stages, one straight path</p><h2>Start where you are.</h2></header><div id="hmResume"></div>
-        <div class="hm-stages" id="hmStages"></div></section>
-      <footer class="hm-foot"><a href="#chemistry">All lectures</a><a href="#periodic-table">Periodic Table</a><a href="#videos">Video lessons</a><a href="#practice-sets">Practice sets</a><a href="#guided">Guided practice</a><a href="#simulations">Simulations</a><a href="#record">Your record</a><a href="#dictionary">Dictionary</a><a href="#flashcards">Flashcards</a><a href="#olympiad">Olympiad</a><a href="#about-us">About this site</a><a href="#developers">Developers</a><a href="${PHYSICS_URL}">Twistor Physics</a>${window.GEO_HOME ? `<a href="${window.GEO_HOME}">ΦΥΣΙΣ home</a>` : ''}</footer>`;
-    host.addEventListener('click', e => {
-      const lab = e.target.closest('[data-lab]'); if (lab) { labAt = +lab.dataset.lab; Widgets.clear(); labMount(); Snd.tick(); return; }
+      </section>`;
+  function tryIt() {
+    $('#hmTry').addEventListener('click', e => {
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else hmElement(); Snd.tick(); return; }
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) {
         const q = hmQ.q, pick = +o.dataset.hmo, ok = pick === q.a, fb = $('#hmQ .fb');
@@ -218,15 +190,13 @@
         fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${inline(q.y)} <a href="#${hmQ.L.id}">Read the lecture ${ARROW}</a>`; Snd.tick(ok);
       }
     });
-    labMount(); hmElement(); hmQuestion(); homeProgress();
-  }
-  function homeProgress() {
-    const last = BY[store.get('gc.last', '')];
-    $('#hmResume').innerHTML = last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : '';
-    $('#hmStages').innerHTML = IDX.stages.map(S => { const d = stageDone(S); return `<a class="hm-stage panel" href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><span>${S.years} · ${esc(S.spec)}</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><small>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lecture')} · ${d} done</small></a>`; }).join('');
+    hmElement(); hmQuestion();
   }
 
   /* ---------- views ---------- */
+  // a topic's number is a tile of the Periodic Table: topic 8 carries element 8, oxygen, in its family's colour
+  const tile = (n, tag, big) => { const e = window.PT && PT.EL[n - 1]; return `<${tag} class="el-tile${e ? ' c-' + e.cat : ''}"${e ? ` title="Topic ${n}. Element ${n} is ${e.name.toLowerCase()}, ${e.sym}."` : ''}>${n}${big && e ? `<small aria-hidden="true">${e.sym}</small>` : ''}</${tag}>`; };
+  const pic = T => window.QArt ? QArt.svg(T.hash) : '';
   function crumbs(parts) { return `<nav class="crumbs" aria-label="Breadcrumb">${parts.map((p, i) => i === 0 ? `<a href="${p[0]}">${p[1]}</a>` : `<span>${p[0] ? `<a href="${p[0]}">${p[1]}</a>` : esc(p[1])}</span>`).join('')}</nav>`; }
 
   function vHub() {
@@ -277,17 +247,18 @@
 
   function vChem() {
     const last = BY[store.get('gc.last', '')];
-    view.innerHTML = `<div class="page">
+    view.innerHTML = `<div class="page">${crumbs([['#start', 'Home'], ['', 'Chemistry']])}
       <header class="page-head"><p class="kicker">Quilio</p><h1>Four stages, one straight path.</h1><p>Pick a stage, then a topic, then a lecture. Everything is numbered the way your syllabus numbers it.</p></header>
-      ${last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : ''}
+      ${last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : (store.get('gc.lt', null) || {}).done ? '' : `<div class="resume panel"><div><span class="kicker">New here?</span><b>Find your level in 30 questions</b></div><a class="btn small" href="#level-test">Take the Level Test ${ARROW}</a></div>`}
       <div class="ps-cta"><a class="panel ps-cta-card" href="#videos"><b>Video lessons</b><span>A long, deep video for every topic, from the basics to A*. (The short films stay for revision.)</span></a><a class="panel ps-cta-card" href="#practice-sets"><b>Practice sets</b><span>Every topic in numbered sets of ten, with diagram questions. Great for class.</span></a><a class="panel ps-cta-card" href="#guided"><b>Guided practice</b><span>Endless exam questions from the topics you choose, aimed at your weakest lectures.</span></a><a class="panel ps-cta-card" href="#simulations"><b>Simulations</b><span>Live models to explore in class.</span></a></div>
       <div class="board">${IDX.stages.map(S => { const d = stageDone(S); return `<section class="col panel" style="${hue(S)}" aria-label="${S.label}">
         <div class="col-head"><h2><a href="#${S.hash}">${S.label}</a></h2><p>${S.years} · ${esc(S.spec)}${S.code === 'KS3' ? '' : ' ' + S.code}</p></div>
         <div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div>
         <div class="col-stat"><span>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lecture')}</span><span>${d} done</span></div>
-        <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`; }).join('')}</div>
-      <div class="toolrow"><a class="toolcard panel" href="#start"><b>Chemistry home</b><span>Live models, a question and an element, on one page.</span></a><a class="toolcard panel" href="#periodic-table"><b>Periodic Table</b><span>All 118 elements. Click one for its numbers, family and electronic configuration.</span></a><a class="toolcard panel" href="#dictionary"><b>Dictionary</b><span>Every key term with its topic, definition and key facts. Searchable, A to Z.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>Quick revision: flip a card, say if you knew it, and the hard words come back.</span></a><a class="toolcard panel" href="#olympiad"><b>Olympiad</b><span>Competitions, the IChO syllabus, practice problems and past papers.</span></a></div>
-    </div>`;
+        <ol>${S.topics.map(T => `<li><a href="#${T.hash}">${tile(T.n, 'b')}<span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`; }).join('')}</div>
+      <div class="toolrow"><a class="toolcard panel" href="#periodic-table"><b>Periodic Table</b><span>All 118 elements. Click one for its numbers, family and electronic configuration.</span></a><a class="toolcard panel" href="#dictionary"><b>Dictionary</b><span>Every key term with its topic, definition and key facts. Searchable, A to Z.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>Quick revision: flip a card, say if you knew it, and the hard words come back.</span></a><a class="toolcard panel" href="#olympiad"><b>Olympiad</b><span>Competitions, the IChO syllabus, practice problems and past papers.</span></a></div>
+      ${TRY}
+    </div>`; tryIt();
   }
 
   const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}"><span class="tick">${TICK}</span><b>${l.code}</b><span>${esc(l.title)}</span><i>${Films.has(l.id) ? '<span class="film-dot">Film</span>' : Widgets.has(l.id) ? '<span class="live-dot">Live</span>' : `${l.mins} min`}</i></a></li>`;
@@ -296,14 +267,15 @@
     view.innerHTML = `<div class="page" style="${hue(S)}">${crumbs([['#chemistry', 'Chemistry'], ['', S.label]])}
       <div class="stage-head"><header class="page-head" style="margin:0"><p class="kicker">${S.years}</p><h1>${S.label} Chemistry</h1><p>${esc(S.sub)}. ${esc(S.source)}</p>${S.id === 'igcse' ? `<div class="hm-row"><a class="chip" href="../key-notes/#chemistry">Key notes ${ARROW}</a></div>` : ''}</header>
         <div class="stage-meta"><span>${d} of ${S.all.length} lectures done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span>${plural(S.topics.length, 'topic')} · ${S.all.reduce((a, l) => a + l.ns, 0)} concepts · ${S.all.reduce((a, l) => a + l.q, 0)} questions</span></div></div>
-      ${S.topics.map(T => `<section class="topic panel"><div class="topic-no"><b>${T.n}</b>${icon(T.domain)}</div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lecture')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}
+      ${S.topics.map(T => `<section class="topic panel"><div class="topic-no">${tile(T.n, 'b', 1)}</div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lecture')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}
+      <p class="tile-note">Each topic's tile is an element: topic ${S.topics[0].n} carries element ${S.topics[0].n}, ${PT.EL[S.topics[0].n - 1].name.toLowerCase()}, in its family's colour, as in the <a href="#periodic-table">Periodic Table</a>.</p>
     </div>`;
   }
 
   function vTopic(T) {
     const S = T.stage, i = S.topics.indexOf(T), prev = S.topics[i - 1], next = S.topics[i + 1];
     view.innerHTML = `<div class="page" style="${hue(S)}">${crumbs([['#chemistry', 'Chemistry'], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]])}
-      <header class="page-head"><p class="kicker">${S.label} · Topic ${T.n}</p><h1>${esc(T.title)}</h1><p>${plural(T.lectures.length, 'lecture')} and ${T.lectures.reduce((a, l) => a + l.ns, 0)} concepts. Work through them in order.</p></header>${window.VL ? VL.banner(T) : ''}
+      <header class="page-head">${tile(T.n, 'b', 1)}<p class="kicker">${S.label} · Topic ${T.n}</p><h1>${esc(T.title)}</h1><p>${plural(T.lectures.length, 'lecture')} and ${T.lectures.reduce((a, l) => a + l.ns, 0)} concepts. Work through them in order.</p></header>${window.VL ? VL.banner(T) : ''}
       <div class="cards">${T.lectures.map(l => `<a class="lcard panel" href="#${l.id}"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : Films.has(l.id) ? '<span class="film-dot">Film</span>' : Widgets.has(l.id) ? '<span class="live-dot">Live</span>' : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${(l.secs || []).map(x => `<li>${inline(x)}</li>`).join('')}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.ns, 'concept')}</span><span>${plural(l.q, 'question')}</span></div></a>`).join('')}</div>
       <a class="panel topic-go" href="#practice-sets/${T.hash}"><b>Practise this topic</b><span>${S.id === 'igcse' ? 'Exam questions in the style of Paper 4, and practice' : 'Practice'} sets of about ten questions, marked as you go.</span></a>
       <nav class="lect-nav" aria-label="Topics">${prev ? `<a href="#${prev.hash}"><small>Previous topic</small><b>${prev.n} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next topic</small><b>${next.n} · ${esc(next.title)}</b></a>` : '<span></span>'}</nav>
@@ -319,12 +291,16 @@
     return h;
   }
 
+  let navDone = null;
   async function vLecture(L) {
     const S = L.stage, T = L.topic, k = S.all.indexOf(L), prev = S.all[k - 1], next = S.all[k + 1]; store.set('gc.last', L.id); CUR = null;
     const side = `<aside class="rail side" aria-label="Lectures in this topic"><div class="rail-box panel"><h4>${S.label} · Topic ${T.n}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Topic ${T.n} overview</a><a href="#practice-sets/${T.hash}" style="grid-template-columns:1fr">Practise topic ${T.n}</a><a href="#${S.hash}" style="grid-template-columns:1fr">All ${S.label} topics</a></div></aside>`;
     view.innerHTML = `<div class="lecture" style="${hue(S)}">${side}<article class="sheet">${crumbs([['#chemistry', 'Chemistry'], ['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
       <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.ns, 'concept')}</span><span>${plural(L.q, 'question')}</span>${Films.has(L.id) ? '<span class="film-dot">Film</span>' : ''}${Widgets.has(L.id) ? '<span class="live-dot">Live</span>' : ''}</div><h1>${esc(L.title)}</h1><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lecture…</div></header><div id="lectBody"></div></article>
       <aside class="rail toc" aria-label="In this lecture"><div class="rail-box panel" id="tocBox"><h4>In this lecture</h4></div></aside></div>`;
+    // the bar, the list and the last card that every Fresh site shares (../nav.js)
+    const at = l => l && { href: '#' + l.id, code: l.code, title: l.title, pic: pic(l.topic) }, navTo = () => { if (window.FreshNav) FreshNav.lesson({ head: '.lect-head h1', up: { href: '#' + T.hash, title: `${T.n} ${T.title}` }, code: L.code, title: L.title, list: T.lectures.map(l => ({ ...at(l), done: done.has(l.id), on: l === L })), prev: at(prev), next: at(next) }); };
+    navDone = navTo;
     let rec;
     try { rec = ((await lectData([L]))[S.id] || {})[L.id]; } catch (e) { rec = null; }
     if (!here(L.id)) return;
@@ -343,7 +319,8 @@
       ${rec.m.length ? `<section class="block"><h2>What earns the marks <button type="button" class="chip" data-act="test" aria-pressed="false">Test yourself</button></h2><p class="sub">The wording that mark schemes reward. The highlighted words are the ones that score.</p><dl class="ms">${rec.m.map(m => `<div><dt>${inline(m[0])}</dt><dd>${inline(m[1])}</dd></div>`).join('')}</dl></section>` : ''}
       ${L.q ? `<section class="block"><h2>Check yourself</h2><p class="sub">Original questions in the exam style, marked here on your device.</p><div class="quiz">${quizHtml(rec)}</div></section>` : ''}
       <div class="done-row"><p>${isDone ? 'You have finished this lecture.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
-      <nav class="lect-nav" aria-label="Lectures">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${prev.code} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${next.code} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${S.label}</small><b>Back to all topics</b></a>`}</nav>`;
+      <div data-fn-end></div>`;
+    navTo();
     $$('[data-fig]', view).forEach(el => Widgets.mount(el.dataset.fig, el));
     $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, el.dataset.film)));
     if (window.IntersectionObserver) {
@@ -429,8 +406,6 @@
     return false;
   }
 
-  startEl.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-
   /* ---------- clicks inside the view ---------- */
   view.addEventListener('click', e => {
     const sec = e.target.closest('[data-sec]');
@@ -440,22 +415,22 @@
     const act = e.target.closest('[data-act]'); if (!act) { const dd = e.target.closest('.ms.is-test dd'); if (dd) dd.classList.add('is-open'); return; }
     if (act.dataset.act === 'retry') { e.preventDefault(); route(); }
     if (act.dataset.act === 'test') { const ms = $('.ms', view), on = !ms.classList.contains('is-test'); ms.classList.toggle('is-test', on); $$('dd', ms).forEach(d => d.classList.remove('is-open')); act.textContent = on ? 'Show all answers' : 'Test yourself'; act.setAttribute('aria-pressed', on); act.classList.toggle('is-on', on); }
-    if (act.dataset.act === 'done' && CUR) { const id = CUR.L.id; if (done.has(id)) done.delete(id); else done.add(id); store.set('gc.done', [...done]); const on = done.has(id); if (on) void window.FreshPoints.earn('Chemistry', 10, 'Lecture completed', 'lecture:' + id); act.textContent = on ? 'Done ✓ (undo)' : 'Mark as done'; act.classList.toggle('ghost', on); act.previousElementSibling.textContent = on ? 'You have finished this lecture.' : 'Read it, tried the questions, understood it?'; $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); }); Snd.tick(on); }
+    if (act.dataset.act === 'done' && CUR) { const id = CUR.L.id; if (done.has(id)) done.delete(id); else done.add(id); store.set('gc.done', [...done]); const on = done.has(id); if (on) void window.FreshPoints.earn('Chemistry', 10, 'Lecture completed', 'lecture:' + id); act.textContent = on ? 'Done ✓ (undo)' : 'Mark as done'; act.classList.toggle('ghost', on); act.previousElementSibling.textContent = on ? 'You have finished this lecture.' : 'Read it, tried the questions, understood it?'; $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); }); Snd.tick(on); if (navDone) navDone(); }
   });
 
   /* ---------- router ---------- */
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    Widgets.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); if (window.Olympiad) Olympiad.leave(view); if (window.LevelTest) LevelTest.leave(); document.title = 'Quilio';
+    Widgets.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); if (window.Olympiad) Olympiad.leave(view); if (window.LevelTest) LevelTest.leave(); document.title = 'Quilio'; if (window.FreshNav) FreshNav.page();
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     window.dispatchEvent(new Event('gc-view'));
     if (!h || h === 'start' || h === 'enter') return startShow();
-    startHide(); let st = null;
+    startHide(); let st = null; navDone = null;
     if (h === 'home') vHub(); else if (h === 'chemistry') vChem(); else if (h === 'about-us') vAbout(); else if (h === 'developers') vDevs(); else if (h === 'periodic-table') vPT(); else if (h === 'simulations' || h === 'live-models') vModels(); else if (h === 'definitions') { location.replace('#dictionary'); return; } /* Definitions now live inside the Dictionary */ else if ((h === 'videos' || h.startsWith('video/')) && window.VL) VL.page(view, h); else if (h.startsWith('practice-sets') && window.PracticeSets) PracticeSets.page(view, h); else if (h === 'guided' && window.Guided) Guided.page(view); else if (h.startsWith('dictionary') && window.Dict) Dict.page(view, h); else if (h === 'flashcards' && window.Dict) Dict.cards(view); else if (h.startsWith('olympiad') || h === 'level-test') { if (window.Olympiad && window.LevelTest) { if (h === 'level-test') LevelTest.render(view); else Olympiad.render(view, h); } else { view.innerHTML = '<div class="page"><p class="cr-wait" style="padding:40px 0">Loading…</p></div>'; needOly().then(() => { if (decodeURIComponent(location.hash.slice(1)) === h) route(); }); } } else if (h === 'record' && window.Revise) Revise.page(view); else if (h === 'mistakes' && window.Classroom) Classroom.mistakes(view); else if ((h === 'teach' || h === 'teach-results' || h === 'teach-admin' || h === 'teach-starter') && window.Classroom) Classroom.teach(view, h); else if (h.startsWith('hw=') && window.Classroom) Classroom.hw(view, h.slice(3));
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h]); st = BY[h].stage.hash; } else vChem();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
-    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h.startsWith('olympiad') ? 'olympiad' : h === 'mistakes' ? 'record' : h.startsWith('teach') ? 'teach' : h)));
-    window.scrollTo(0, 0);
+    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h.startsWith('video') ? 'videos' : h.split('/')[0])));
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   /* ---------- search ---------- */
@@ -537,7 +512,7 @@
     try { const r = await fetch('data/tree.json?v=ks3b'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lecture list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
-    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lecture')}</i></a>`).join('');
+    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><small>${S.years}</small></a>`).join('');
     $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
     await scriptsRun;
     air(); window.addEventListener('hashchange', route); route();

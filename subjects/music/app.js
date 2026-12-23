@@ -165,32 +165,6 @@ function widget(key){
  if(key==='dance')return '<section class="panel"><h3>Hear son clave</h3><p>Count two bars of 4/4. The browser plays a recorded clave strike on each stroke.</p><div class="row">'+playButton('clave32','3–2 clave')+playButton('clave23','2–3 clave')+'</div></section>';
  return '';
 }
-const groups=['Theory essentials','Areas of study'];
-function cardList(query=''){
- const matches=lessons.filter(l=>[l.title,l.intro,l.group,...l.cards.flat()].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
- return groups.map(group=>{
-  const cards=matches.filter(l=>l.group===group);
-  return cards.length?'<section class="group"><h3>'+group+'</h3><div class="grid">'+cards.map(l=>
-   '<a class="card" href="#'+l.id+'"><span class="chip '+(saved[l.id]?'done':'')+'">'+(saved[l.id]?'Best score '+saved[l.id].best+'/'+l.practice.length:l.group==='Areas of study'?'Area '+(lessons.filter(item=>item.group===l.group).indexOf(l)+1):'Theory')+'</span><h3 style="font:700 1.35rem Georgia;text-transform:none;letter-spacing:normal;color:inherit">'+l.title+'</h3><p>'+l.intro.replace(/^Area \d · /,'')+'</p></a>'
-  ).join('')+'</div></section>':'';
- }).join('')||'<p>No chapters match your search.</p>';
-}
-function heroArt(){
- return '<svg viewBox="0 0 500 330" aria-hidden="true"><g transform="rotate(-12 270 160)" color="#e2d3ff">'+range(5).map(i=>line(10,116+i*19,490,116+i*19)).join('')+
-  '<g transform="translate(54 12) scale(1.6)" color="#e0f29e">'+note(50,89)+note(88,78)+note(126,65)+note(165,51)+note(205,70)+'</g></g><circle cx="389" cy="79" r="39" fill="none" stroke="#bc9fe4" opacity=".5"/><circle cx="389" cy="79" r="52" fill="none" stroke="#bc9fe4" opacity=".3"/></svg>';
-}
-function quickLinks(){
- const links=[
-  ['instruments','Instrument gallery','Rotate instruments and hear their timbres'],
-  ['eras','Period rooms','Hear Baroque, Classical and Romantic performances'],
-  ['ensembles','Ensemble studio','Solo parts and compare acoustics'],
-  ['mock','Exam-style listening','Practise using extracts and mark schemes'],
-  ['review','Question Bank','Review marks and past answers'],
-  ['repertoire','Sheet music library','Find solo and ensemble repertoire']
- ];
- return '<nav class="quick-links" aria-label="Popular study destinations">'+links.map(([id,title,description])=>
-  '<a href="#'+id+'"><strong>'+title+' <span aria-hidden="true">↗</span></strong><small>'+description+'</small></a>').join('')+'</nav>';
-}
 function home(){
  return hubHome();
 }
@@ -198,52 +172,101 @@ function quiz(l){
  return '<section class="quiz" id="chapter-quiz"><h2>Chapter questions</h2><div class="row"><button id="chapter-new" class="secondary">New question set</button><a class="button secondary" href="#quiz.'+l.id+'">Quiz room: '+((typeof BANK!=='undefined'&&BANK[l.id]||[]).length+l.practice.length)+' questions on this chapter</a><a href="#review">Review my answers</a></div>'+(chapterSets.get(l.id)||l.practice).map(([q,opts,,,extra],i)=>'<section class="panel"><p id="question-'+i+'"><strong>'+(i+1)+'. '+q+'</strong></p>'+(extra&&typeof xExtra==='function'?xExtra(extra):'')+'<div class="answers" role="group" aria-labelledby="question-'+i+'">'+opts.map((o,j)=>'<button type="button" data-question="'+i+'" data-option="'+j+'" aria-pressed="false">'+o+'</button>').join('')+'</div><div class="feedback" id="feedback-'+i+'" aria-live="polite"></div></section>').join('')+
  '<div class="row quiz-actions"><button id="finish">Save chapter score</button><button class="secondary" id="retry">Try again</button><span class="score" id="score" aria-live="polite">'+(saved[l.id]?'Personal best '+saved[l.id].best+'/'+l.practice.length:'')+'</span></div></section>';
 }
+// ------------------------------------------------------------------ a chapter, one part at a time
+// #melody/2 is the second part of the notes; after the notes come the words in PART_NAMES. The plain address (#melody) opens
+// where the student stopped, and #melody/all shows the whole chapter on one page. Kept in the browser: the last part open
+// and the parts opened in each chapter.
+const PLACE_KEY='score-room-place',PART_NAMES={sound:'What it sounds like',works:'Follow the works',path:'Step by step',skill:'Exam skill',questions:'Questions',all:'Whole chapter'};
+function place(){try{return JSON.parse(localStorage.getItem(PLACE_KEY))||{};}catch{return {};}}
+function keepPlace(id,part){
+ const p=place();p.at=id+'/'+part;p.seen||={};
+ if(part!=='all')p.seen[id]=[...new Set([...(p.seen[id]||[]),part])];
+ try{localStorage.setItem(PLACE_KEY,JSON.stringify(p));}catch{/* the chapter still opens */}
+}
+const partName=t=>t.replace(/, movement .*|\s*\(.*$/,'').replace(/^Focus work · /,'');
+const partTitle=(l,part)=>PART_NAMES[part]||partName(l.cards[part-1]?.[0]||l.cards[0][0]);
+function chapterParts(l){
+ const study=studyCards(l),area=areaExtras(l),hear=widget(l.widget),path=typeof pathSection==='function'?pathSection(l):'';
+ return [...study.notes.map((html,i)=>[String(i+1),html]),...(area?[['sound',area.sound],['works',area.works]]:[]),...(path?[['path',path]]:[]),
+  ['skill',study.apply+(area?area.answer:'')+hear+(hear?'<p id="audio-status" class="muted small" aria-live="polite"></p>':'')],
+  ['questions',quiz(l)+'<details><summary>Sources &amp; wider listening</summary>'+sourceLinks(l.refs)+'</details>']];
+}
 function lessonPage(l){
- const index=lessons.indexOf(l);
- const area=AREAS[l.id];
- return '<div class="path"'+(area?' style="--c:'+area.color+'"':'')+'><aside class="sidenav" aria-label="Chapter list"><a href="#learn">All chapters</a>'+lessons.map(item=>'<a href="#'+item.id+'" '+(l===item?'aria-current="page"':'')+'>'+item.title+'</a>').join('')+'</aside><article class="lesson"><p class="eyebrow">'+(area?'Area of study '+area.n+' · '+area.years:l.group)+'</p><h1>'+l.title+'</h1><p class="lede">'+l.intro.replace(/^Area \d · /,'')+'</p>'+(area?'<p class="sr-focus"><span>Focus</span> '+area.focus+'</p>':'')+studyCards(l)+(typeof pathSection==='function'?pathSection(l):'')+(area?areaExtras(l):'')+widget(l.widget)+'<p id="audio-status" class="muted small" aria-live="polite"></p><details><summary>Sources &amp; wider listening</summary>'+sourceLinks(l.refs)+'</details>'+quiz(l)+'<div class="row quiz-actions">'+(index>0?'<a class="button secondary" href="#'+lessons[index-1].id+'">Previous chapter</a>':'')+(lessons[index+1]?'<a class="button" href="#'+lessons[index+1].id+'">Next chapter</a>':'<a class="button" href="#exam">Exam preparation</a>')+'</div></article></div>';
+ const area=AREAS[l.id],parts=chapterParts(l),row=([k])=>'<li><a href="#'+l.id+'/'+k+'" data-part="'+k+'">'+tick(false)+'<span>'+partTitle(l,k)+'</span></a></li>',group=lessons.filter(x=>x.group===l.group),notes=([k])=>+k||k==='sound'||k==='works';
+ return '<article class="chapter" data-chapter="'+l.id+'"'+(area?' style="--c:'+area.color+'"':'')+'>'+(area?'<p class="eyebrow">Area of study '+area.n+' · '+area.years+'</p>':'')+'<h1>'+l.title+'</h1><p class="lede">'+l.intro.replace(/^Area \d · /,'')+'</p>'+
+  '<div class="path"><details class="fold"><summary><span>Part</span><b></b></summary><nav class="rail" aria-label="In this chapter"><h2>Notes</h2><ol>'+parts.filter(notes).map(row).join('')+'</ol><h2>Practise</h2><ol>'+parts.filter(p=>!notes(p)).map(row).join('')+'</ol>'+
+  '<p><a href="#'+l.id+'/all" data-part="all">Show it all on one page</a></p><details class="others"><summary>Other chapters</summary><ol>'+group.map(x=>'<li><a href="#'+x.id+'"'+(x===l?' aria-current="true"':'')+'>'+x.title+'</a></li>').join('')+'</ol></details></nav></details>'+
+  '<div class="lesson">'+parts.map(([k,html])=>'<div class="part" data-key="'+k+'" hidden>'+html+'</div>').join('')+'<div data-fn-end></div></div></div></article>';
+}
+// The shared lesson bar, Next and arrow keys (../nav.js): the parts of this chapter in order, then the next chapter.
+function tellNav(l,part,keys,seen){
+ if(!window.FreshNav)return;
+ const s=sectionOf(l.id),i=part==='all'?-1:keys.indexOf(part),at=lessons.indexOf(l),shot=id=>'<span class="set-pic" style="--wall:'+SRART.wall(id)+'">'+SRART.scene(id)+'</span>';
+ const list=keys.map((k,n)=>({href:'#'+l.id+'/'+k,code:roman(n+1),title:partTitle(l,k),done:seen.includes(k),on:n===i,pic:shot(l.id)})),near=(x,k)=>x&&{href:'#'+x.id+'/'+k,title:x.title,pic:shot(x.id)};
+ FreshNav.lesson({up:{href:'#'+s,title:SECTIONS[s].name},code:i<0?'':roman(i+1),title:i<0?l.title:partTitle(l,part),list,prev:i>0?list[i-1]:near(lessons[at-1],'questions'),next:i>=0&&i<keys.length-1?list[i+1]:near(lessons[at+1],'1')});
+}
+// shows one part of the chapter on the page (or all of them), marks it in the list and keeps the place
+function showPart(l,part,first){
+ const box=main.querySelector('.chapter'),keys=[...box.querySelectorAll('.part')].map(p=>p.dataset.key),was=place().at?.split('/');
+ if(part!=='all'&&!keys.includes(part))part=was?.[0]===l.id&&(keys.includes(was[1])||was[1]==='all')?was[1]:(place().seen?.[l.id]||[]).at(-1)||keys[0];
+ if(part!=='all'&&!keys.includes(part))part=keys[0];
+ box.querySelectorAll('.part').forEach(p=>{p.hidden=part!=='all'&&p.dataset.key!==part;});
+ keepPlace(l.id,part);
+ const seen=place().seen[l.id]||[],i=keys.indexOf(part);
+ box.querySelectorAll('[data-part]').forEach(a=>{
+  if(a.dataset.part===part)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  const t=a.querySelector('.tick');if(t)t.classList.toggle('on',seen.includes(a.dataset.part));
+ });
+ box.querySelector('.fold>summary b').textContent=(i<0?'':(i+1)+' of '+keys.length+' · ')+partTitle(l,part);
+ tellNav(l,part,keys,seen);
+ document.title=partTitle(l,part)+' · '+l.title+' · Score Room';
+ if(narrow.matches)box.querySelector('.fold').open=false;
+ if(!first){box.querySelector('.path').scrollIntoView();main.focus({preventScroll:true});}
 }
 function lab(){
  return '<article class="inner"><p class="eyebrow">Play &amp; compare</p><h1>Listening lab</h1><p class="lede">Train one skill at a time with recorded piano and percussion sounds, then try it on a full performance.</p><div class="labgrid">'+['staff','scales','rhythm','cadences','dance'].map(widget).join('')+'<section class="panel"><h3>Real instruments &amp; performances</h3>'+sourceLinks(['orchestra','spring','handelAudio','mozartAudio','riverAudio','maqam'])+'</section></div><p id="audio-status" class="small muted" aria-live="polite"></p></article>';
 }
 function exam(){
- return '<article class="inner"><p class="eyebrow">Cambridge 0410 · 2026–2028</p><h1>Exam preparation</h1><p class="lede">Practise identifying what you hear, then explaining it with evidence.</p>'+
- '<p class="row"><a class="button" href="#mock">Try exam-style listening</a><a class="button secondary" href="#examcoach">Open the Paper 1 coach</a><a class="button secondary" href="#repertoire">Browse sheet music</a></p>'+
- panel('Paper 1 · Listening · 40%','About 1 hour 15 minutes, 70 marks. Answer all questions. Expect eight short extracts covering all seven areas of study. Seven extracts have multiple-choice and short-answer questions, and one has a descriptive question. Extracts are played three to five times. Follow any scores supplied. The focus works prepare you to recognise related repertoire in unfamiliar extracts.')+
- panel('Component 2 · Performing · 30%','50 marks. Submit a solo performance and a performance with others. Each part should last at least two minutes and together they should last no longer than ten. Each final piece recording must be one unedited take. Work with your teacher to pick music that demonstrates technique, accuracy, expression and ensemble awareness.')+
- panel('Component 3 · Composing · 30%','50 marks. Submit two contrasting compositions. Composition 1 needs a full staff score and recording. Composition 2 needs a recording and a brief you define for one of Areas 4–7, plus either a timed commentary using Cambridge’s template or suitable notation and a statement linking the piece to your brief. Check the current syllabus and update with your teacher before submission.')+
- '<section class="panel"><h3>Practice · Hear a sequence</h3><p>Listen twice. Describe what happens to the melodic idea in the second half and how you know. This is an original exercise.</p>'+playButton('exam','Play extract')+'<p id="audio-status" aria-live="polite"></p><label for="response">Your answer</label><textarea id="response" placeholder="Describe the change and give evidence."></textarea><details><summary>Show model answer</summary><p>An ascending sequence. The second half restates the same rhythmic and melodic pattern at a higher pitch level. The first group begins on C, and the second begins a perfect fourth higher on F. The contour and rhythm match.</p></details></section>'+
- '<section class="panel"><h3>Practise with Cambridge materials</h3><p>Use the current specimen paper with its insert and audio. Mark it afterwards and record whether each lost mark came from an unfamiliar term, a missed listening cue or a vague description.</p>'+sourceLinks(['papers','specimen','cam','update'])+'</section></article>';
+ const part=(h,pc,name,sub,text,go)=>'<section class="paper-card" style="--wall:'+SRART.wall(h)+'"><header><b>'+pc+'</b><span>'+name+'<small>'+sub+'</small></span></header><p>'+text+'</p><a href="#'+h+'">'+go+'</a></section>';
+ return '<div class="paper-cards">'+
+ part('technique','40%','Paper 1 · Listening','About 1 h 15 min · 70 marks','Answer all questions. Expect eight short extracts covering all seven areas of study. Seven extracts have multiple-choice and short-answer questions, and one has a descriptive question. Extracts are played three to five times. Follow any scores supplied. The focus works prepare you to recognise related repertoire in unfamiliar extracts.','Exam technique')+
+ part('performing','30%','Component 2 · Performing','Coursework · 50 marks','Submit a solo performance and a performance with others. Each part should last at least two minutes and together they should last no longer than ten. Each final piece recording must be one unedited take. Work with your teacher to pick music that demonstrates technique, accuracy, expression and ensemble awareness.','Performing guide')+
+ part('composing','30%','Component 3 · Composing','Coursework · 50 marks','Submit two contrasting compositions. Composition 1 needs a full staff score and recording. Composition 2 needs a recording and a brief you define for one of Areas 4–7, plus either a timed commentary using Cambridge’s template or suitable notation and a statement linking the piece to your brief. Check the current syllabus and update with your teacher before submission.','Composing guide')+'</div>';
+}
+function examExtras(){
+ return '<h2 class="more">Try one, and the real papers</h2><div class="labgrid"><section class="panel"><h3>Hear a sequence</h3><p>Listen twice. Describe what happens to the melodic idea in the second half and how you know. This is an original exercise.</p>'+playButton('exam','Play extract')+'<p id="audio-status" aria-live="polite"></p><label for="response">Your answer</label><textarea id="response" placeholder="Describe the change and give evidence."></textarea><details><summary>Show model answer</summary><p>An ascending sequence. The second half restates the same rhythmic and melodic pattern at a higher pitch level. The first group begins on C, and the second begins a perfect fourth higher on F. The contour and rhythm match.</p></details></section>'+
+ '<section class="panel"><h3>Practise with Cambridge materials</h3><p>Use the current specimen paper with its insert and audio. Mark it afterwards and record whether each lost mark came from an unfamiliar term, a missed listening cue or a vague description.</p>'+sourceLinks(['papers','specimen','cam','update'])+'</section></div>';
 }
 // The Listening workshop (#aural) is loaded only when it is opened: aural.js and aural.css
 let auralLoading=null;
 function auralShell(){return '<div id="au-root" class="inner sr-page"><p class="small muted">Loading the Listening workshop…</p></div>';}
 function auralSetup(part){
  auralLoading||=new Promise((ok,no)=>{
-  const l=document.createElement('link');l.rel='stylesheet';l.href='aural.css?v=2';document.head.append(l);
-  const s=document.createElement('script');s.src='aural.js?v=1';s.onload=ok;s.onerror=()=>{auralLoading=null;no();};document.head.append(s);
+  const l=document.createElement('link');l.rel='stylesheet';l.href='aural.css?v=3';document.head.append(l);
+  const s=document.createElement('script');s.src='aural.js?v=2';s.onload=ok;s.onerror=()=>{auralLoading=null;no();};document.head.append(s);
  });
- auralLoading.then(()=>{const r=document.querySelector('#au-root');if(r){AURAL.mount(r,part);stageHead('aural');}}).catch(()=>{const r=document.querySelector('#au-root');if(r)r.innerHTML='<p>The Listening workshop could not load. Check your connection, then <a href="#aural">try again</a>.</p>';});
+ auralLoading.then(()=>{const r=document.querySelector('#au-root');if(r){AURAL.mount(r,part);stageHead('aural');folds();}}).catch(()=>{const r=document.querySelector('#au-root');if(r)r.innerHTML='<p>The Listening workshop could not load. Check your connection, then <a href="#aural">try again</a>.</p>';});
 }
 // The worked examples inside each chapter's notes: examples.js, examples-data.js and examples.css, loaded with the first chapter
 let examplesLoading=null;
 function examplesSetup(id){
  const file=(tag,o)=>new Promise((ok,no)=>{const e=Object.assign(document.createElement(tag),o);e.onload=ok;e.onerror=no;document.head.append(e);});
- examplesLoading||=Promise.all([file('link',{rel:'stylesheet',href:'examples.css?v=1'}),file('script',{src:'examples-data.js?v=1'}),file('script',{src:'examples.js?v=1'})]);
- examplesLoading.then(()=>{if(location.hash.slice(1).split('.')[0]===id)EXK.mount(main,id);}).catch(()=>{examplesLoading=null;});
+ examplesLoading||=Promise.all([file('link',{rel:'stylesheet',href:'examples.css?v=2'}),file('script',{src:'examples-data.js?v=1'}),file('script',{src:'examples.js?v=1'})]);
+ examplesLoading.then(()=>{if(location.hash.slice(1).split(/[./]/)[0]===id)EXK.mount(main,id);}).catch(()=>{examplesLoading=null;});
 }
 function render(){
  const full=location.hash.slice(1);
  if(full==='main'){main.focus();return;}
  if(/^a-level(\/|$)/.test(full))return; // ../a-level/embed.js shows these
- // a dot opens one part of a page: #ear.intervals, #glossary.cadence
- const [id,part]=full.split(/\.(.+)/);
+ // a dot opens one part of a page (#ear.intervals, #glossary.cadence), a slash one part of a chapter (#melody/2)
+ const [id,part]=full.split(/[./](.+)/);
  selections={};
  stopSound();
  if(typeof EXK!=='undefined')EXK.halt();
  stopExploration();
  simCleanup();
  const l=lessons.find(item=>item.id===id);
+ if(l&&main.querySelector('.chapter')?.dataset.chapter===id){showPart(l,part);menuOpen(false);return;}
  const studioRoutes={
   'explore':[explorationHome],review:[reviewPage,setupReview],eras:[periodPage,setupPeriods],mock:[mockPage,setupMock],listening:[listeningPage,setupListening],aural:[auralShell,()=>auralSetup(part)],instruments:[instrumentPage,setupInstruments],ensembles:[ensemblePage,setupEnsembles],
   challenges:[challengePage,setupChallenges],examcoach:[examCoachPage,setupExamCoach],repertoire:[repertoirePage,setupRepertoire],
@@ -255,8 +278,8 @@ function render(){
  if(id==='ear'&&part&&DRILLS[part])ear.drill=part;
  const studio=Object.hasOwn(studioRoutes,id)?studioRoutes[id]:null;
  const sectionName=SECTIONS[id]?.name;
- document.title=(l?.title || sectionName || pageName(id) || explorePages[id]?.[0] || ({lab:'Listening lab',exam:'Exam',sources:'Sources'})[id] || 'IGCSE Music')+' · Score Room';
- const page=studio?studio[0]():l?lessonPage(l):id==='lab'?lab():id==='practice'?practicePage():id==='compose'?composePage():id==='exam'?sectionPage('exam')+exam():id==='sources'?'<article class="inner"><h1>Sources</h1><p>Cambridge defines the exam scope. The other references support the theory lessons, instrument guides and listening examples.</p>'+sourceLinks(Object.keys(sources))+'</article>':home();
+ document.title=(l?.title || sectionName || pageName(id) || explorePages[id]?.[0] || 'Music')+' · Score Room';
+ const page=studio?studio[0]():l?lessonPage(l):id==='lab'?lab():id==='practice'?practicePage():id==='compose'?composePage():id==='exam'?sectionPage('exam'):id==='sources'?'<article class="inner"><h1>Sources</h1><p>Cambridge sets what the exam covers. The other references support the theory lessons, instrument guides and listening examples.</p>'+sourceLinks(Object.keys(sources))+'</article>':home();
  const trail=crumbs(id);
  main.innerHTML=trail?'<div class="trail">'+trail+'</div>'+page:page;
  main.classList.toggle('is-home',!id||id==='home');
@@ -266,27 +289,29 @@ function render(){
  if(!id||id==='home')setupHub();
  updateStaff();
  studio?.[1]?.();
+ if(l)showPart(l,part,true);
+ folds();
+ if(!l)window.FreshNav?.page();
  if(id==='practice')setupPractice();
  if(id==='compose')setupComposition();
  if(id==='glossary'&&part){const q=document.querySelector('#gloss-search');if(q){q.value=part;q.dispatchEvent(new Event('input'));}}
  const clefSelect=document.querySelector('#clef');
  if(clefSelect)clefSelect.addEventListener('change',()=>{staffClef=clefSelect.value;staffPosition=0;updateStaff();});
  if(id)main.focus({preventScroll:true});
- const spot=part&&document.getElementById(({notation:'nt-',forms:'fm-'})[id]+part);
+ const spot=part&&document.getElementById(({notation:'nt-',forms:'fm-'}[id]||'st-'+id+'-')+part);
  if(spot)spot.scrollIntoView();else scrollTo(0,0);
 }
 main.addEventListener('click',event=>{
  const button=event.target.closest('button');
  if(!button)return;
- const {play:demo,step,question,option,studyJump}=button.dataset;
- if(studyJump){document.getElementById(studyJump)?.focus();return;}
+ const {play:demo,step,question,option}=button.dataset;
  if(demo)playDemo(demo);
  if(step){staffPosition+=Number(step);updateStaff();}
  if(button.hasAttribute('data-staff-play')){
   const diatonic=clefs[staffClef].base+staffPosition;
   play([[12*(Math.floor(diatonic/7)+1)+semitones[diatonic%7]]],2.5);
  }
- const l=lessons.find(item=>'#'+item.id===location.hash);
+ const l=lessons.find(item=>item.id===main.querySelector('.chapter')?.dataset.chapter);
  if(!l)return;
  if(button.id==='chapter-new'){
   chapterSets.set(l.id,newChapterSet(l,chapterSets.get(l.id)||l.practice));
@@ -321,5 +346,6 @@ main.addEventListener('click',event=>{
  }
 });
 window.addEventListener('hashchange',render);
+menuSetup();
 searchSetup();
 render();

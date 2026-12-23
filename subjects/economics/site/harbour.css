@@ -1,0 +1,19 @@
+/* EcBiz Economics: the opening picture (harbour.js draws it; the frame and the words are ../wow.css) */
+#start .wow { --wow-top: 54px; --wow-sky: #6fd0bd; --wow-ink: #06302b; --wow-go: #0c4038; --wow-go-ink: #fff; }
+#start .wow h1 { font: 400 clamp(44px, 6.1vw, 132px)/1 Jost, system-ui, sans-serif; letter-spacing: -.025em; color: inherit; } #start .wow-copy { width: min(58%, 1180px); padding-top: clamp(24px, 4.2vh, 90px); } #start .wow-line { max-width: 25em; } #start .fst-more { padding-top: 26px; } #start .wow-pick a { border-color: rgba(6, 48, 43, .3); }
+@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) { #start .wow h1 { font-size: clamp(42px, 12.4vw, 84px); } #start .wow-copy { width: auto; } }
+.hb-l, .hb-s, .hb-clip { position: absolute; } .hb-l { inset: 0; pointer-events: none; } .hb-s { display: block; overflow: visible; } .hb-clip { overflow: hidden; } .hb-l a, .hb-rig { pointer-events: auto; }
+.hb-cloud { animation: hb-cloud 90s linear infinite alternate; } @keyframes hb-cloud { from { transform: translateX(calc(var(--d) * -1)); } to { transform: translateX(var(--d)); } }
+.hb-bob { animation: hb-bob 9s ease-in-out infinite alternate; } @keyframes hb-bob { from { transform: translate(0, 6px); } to { transform: translate(14px, -10px); } }
+.hb-glint { animation: hb-glint 4.2s ease-in-out infinite alternate; } .g1 { animation-delay: -1.4s; } .g2 { animation-delay: -2.8s; } @keyframes hb-glint { from { opacity: .95; } to { opacity: .3; } }
+.hb-far { animation: hb-far 120s linear infinite alternate; } @keyframes hb-far { from { transform: none; } to { transform: translateX(calc(var(--d) * -1)); } }
+.hb-train { transform: translateX(var(--at)); animation: hb-train 34s linear -13s infinite; } @keyframes hb-train { 0% { transform: translateX(var(--a)); } 78%, 100% { transform: translateX(var(--b)); } }
+.hb-spin { animation: hb-spin 22s linear infinite; } @keyframes hb-spin { to { transform: rotate(360deg); } }
+.hb-puff { animation: hb-puff 9s linear infinite; opacity: 0; } @keyframes hb-puff { 0% { transform: scale(.3); opacity: 0; } 12% { opacity: .9; } 100% { transform: translate(var(--d), var(--u)) scale(1.5); opacity: 0; } }
+.hb-walk { animation: hb-walk 15s ease-in-out infinite alternate; } @keyframes hb-walk { 0%, 18% { transform: none; } 82%, 100% { transform: translateX(var(--d)); } }
+.hb-ship { animation: hb-ship 7s ease-in-out infinite alternate; } @keyframes hb-ship { from { transform: translateY(1.5px) rotate(-.25deg); } to { transform: translateY(-2.5px) rotate(.25deg); } }
+.hb-wave { animation: hb-wave 14s linear infinite; } @keyframes hb-wave { to { transform: translateX(var(--d)); } }
+.hb-rope { background: linear-gradient(90deg, #0b2a20 2px, transparent 2px calc(100% - 2px), #0b2a20 calc(100% - 2px)); transform-origin: 50% 0 !important; height: 1px !important; will-change: transform; }
+.hb-trolley, .hb-hook, .hb-truck { will-change: transform; } .hb-hook { pointer-events: auto; cursor: grab; touch-action: none; } .hb-hook::before { content: none; } .is-held .hb-hook { cursor: grabbing; }
+.hb-coin { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: #f4b731; box-shadow: inset 0 0 0 3px #cf8a17; animation: hb-coin 1.1s cubic-bezier(.2, .7, .4, 1) backwards; opacity: 0; } @keyframes hb-coin { 0% { transform: none; opacity: 1; } 60% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)); opacity: 0; } }
+.hb-tip { position: absolute; transform: translate(-50%, -100%); padding: 7px 16px; border-radius: 999px; background: #0b2a20; color: #fff; font: 500 17px/1.3 Jost, system-ui, sans-serif; white-space: nowrap; opacity: 0; transition: opacity .15s; pointer-events: none; } .hb-tip.is-on { opacity: 1; }

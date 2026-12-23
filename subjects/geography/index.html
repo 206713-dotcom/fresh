@@ -1,21 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../../gis-points.css?v=6">
-<script src="../../gis-points.js?v=9"></script>
-<script src="../a-level/embed.js?v=1" data-subject="geography" data-hide="#start" data-show="#bar"></script>
+<link rel="stylesheet" href="../../gis-points.css?v=9">
+<script src="../../gis-points.js?v=25"></script>
+<script src="../a-level/embed.js?v=10" data-subject="geography" data-hide="#start" data-show="#bar"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c3a43">
+<meta name="theme-color" content="#123a60">
 <meta name="description" content="Cambridge IGCSE Geography 0460 (2027–2029) on Fresh: Paper 1, Paper 2, Paper 4 and the skills, lesson by lesson, with questions marked here and 64 sourced case studies to choose from.">
 <title>Geography | Fresh</title>
 <link rel="stylesheet" href="../chemistry/fonts.css?v=quilio-2711">
-<link rel="stylesheet" href="css/app.css?v=3">
-<link rel="stylesheet" href="css/geo.css?v=6">
+<link rel="stylesheet" href="css/app.css?v=home2">
+<link rel="stylesheet" href="css/geo.css?v=m18">
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-<link rel="stylesheet" href="css/look.css?v=1">
+<link rel="stylesheet" href="../format.css?v=3">
+<link rel="stylesheet" href="../nav.css?v=1">
+<link rel="stylesheet" href="css/calm.css?v=in19">
+<link rel="stylesheet" href="../start.css?v=1">
+<link rel="stylesheet" href="../wow.css?v=1">
 </head>
 <body>
 
@@ -37,48 +41,67 @@
 <noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use Geography. <a href="../../">Back to Fresh</a></p></noscript>
 <script src="../science-loading.js?v=1"></script>
 
-<section class="start" id="start" aria-label="Geography home">
+<section class="start fst" id="start" aria-label="Geography home">
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <a class="fresh-subject-title" href="#start">Geography</a>
 </nav>
- <div class="hero">
-  <div class="start-top">
-    <a class="tool on-sky" href="#cases">Case studies</a>
-    <a class="tool on-sky" href="#diagrams">Diagrams</a>
-    <a class="tool on-sky sky-notes" href="../key-notes/#geography">Key notes</a>
-    <a class="tool on-sky" href="#glossary">Glossary</a>
-    <a class="tool on-sky sky-more" href="#flashcards">Flashcards</a>
-  </div>
-  <div class="start-copy">
-    <p class="eyebrow">Cambridge IGCSE 0460, exams 2027 to 2029</p>
-    <h1>Read the land, know your places</h1>
-    <p class="lede">Every point of the syllabus, paper by paper, with questions marked as you go, the map and fieldwork skills, and case studies to choose from, every fact sourced.</p>
-    <div class="start-cta">
-      <a class="btn sun" id="startGo" href="#geography">Start learning</a>
-      <a class="btn line" href="#a-level">A Level</a>
-      <a class="btn line" href="#mocks">Sit a mock paper</a>
-    </div>
-    <p class="land-hint">Every place on the land is a topic. Open one to learn it.</p>
-  </div>
-  <nav class="land" id="land" aria-label="Topics on the land"></nav>
- </div>
- <div class="home-more" id="homeMore"></div>
+  <section class="wow" id="geoWow" aria-label="Read the land. Know your places.">
+   <div class="wow-scene" id="startPic" aria-hidden="true"></div>
+   <button type="button" class="fst-mb wow-menu" data-fst-menu aria-controls="fstMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+   <div class="wow-copy">
+     <p class="wow-label">Geography · IGCSE and A Level</p>
+     <h1>Read the land.<br>Know your places.</h1>
+     <p class="wow-line">Every point of the syllabus, with questions marked as you go.</p>
+     <a class="wow-go" id="fstGo" href="#geography"><span>Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <nav class="wow-pick" id="stagePick" aria-label="Choose where to start"></nav>
+   </div>
+   <input class="geo-time" type="range" min="0" max="99" value="46" aria-label="Time of day in the picture">
+  </section>
+ <div class="fst-in fst-more"><nav class="fst-cards" id="fstCards" aria-label="More in Geography"></nav></div>
 </section>
+<nav class="fst-menu" id="fstMenu" aria-label="Everything in Geography" hidden>
+  <section><h2>Learn</h2>
+    <a href="#geography">All lessons</a>
+    <a href="#a-level">A Level</a>
+    <a href="#cases">Case studies</a>
+    <a href="#mine">My case studies</a>
+    <a href="#diagrams">Diagrams and simulations</a>
+  </section>
+  <section><h2>Practise</h2>
+    <a href="#mocks">Mock papers</a>
+    <a href="#flashcards">Flashcards</a>
+  </section>
+  <section><h2>Look up</h2>
+    <a href="#glossary">Glossary</a>
+    <a href="../key-notes/#geography">Key notes</a>
+    <button type="button" data-fst-open="papersNote">How the papers work</button>
+  </section>
+  <section><h2>You</h2>
+    <a href="../../planner.html">Planner</a>
+    <a href="#about">About this site</a>
+  </section>
+</nav>
+<dialog class="fst-note" id="papersNote" aria-labelledby="papersNoteT"><button type="button" class="fst-x" aria-label="Close">&times;</button><h2 id="papersNoteT">How the papers work</h2>
+  <p>Paper 1 (physical geography, topics 1 to 5) and Paper 2 (human geography, topics 6 to 10) each last 1 hour 45 minutes and are out of 75. Section A is one compulsory 25-mark question; in Section B you answer two of three 25-mark questions.</p>
+  <p>Then you do either the coursework (Component 3) or Paper 4, Geographical Investigations: 1 hour 30 minutes, two compulsory 30-mark questions on planning fieldwork, collecting and presenting data, and reaching conclusions. Map, graph and number skills are tested on every paper.</p>
+</dialog>
 
-<header class="bar" id="bar" hidden>
+<header class="bar fst-bar" id="bar" hidden>
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
-  <span class="grow"></span>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
     <input id="q" type="search" placeholder="Search lessons, terms and places" autocomplete="off" aria-label="Search lessons, terms and places">
     <div class="results" id="results" hidden></div>
   </div>
-  <a class="tool" href="#mine" data-tool="mine" title="My case studies" aria-label="My case studies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>My case studies</span></a>
-  <a class="tool" href="#diagrams" data-tool="diagrams" title="Diagrams and simulations" aria-label="Diagrams and simulations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18.5c3-1 4-6 7-6s3.5 3 6 3 3-4 4-5"/><path d="M3.5 20.5h17M3.5 3.5v17"/></svg><span>Diagrams</span></a>
-  <a class="tool" href="../key-notes/#geography" title="Key notes" aria-label="Key notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6.5M9 14h6.5M9 17h4"/></svg><span>Key notes</span></a>
-  <a class="tool" href="#glossary" data-tool="glossary" title="Glossary" aria-label="Glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>Glossary</span></a>
-  <a class="tool" href="#flashcards" data-tool="flashcards" title="Flashcards" aria-label="Flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="13" height="13" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v11"/></svg><span>Flashcards</span></a>
+  <nav class="bar-links" aria-label="Study tools">
+    <a class="tool" href="#a-level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2V11M21.5 9v5"/></svg><span>A Level</span></a>
+    <a class="tool" href="#cases" data-tool="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Case studies</span></a>
+    <a class="tool" href="#mocks" data-tool="mocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5v5h5M9 12.5h7M9 16h5"/></svg><span>Mocks</span></a>
+    <a class="tool" href="#flashcards" data-tool="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="4" width="13" height="10" rx="2"/><path d="M4.5 8v9a2 2 0 0 0 2 2h10"/></svg><span>Flashcards</span></a>
+    <a class="tool" href="../../planner.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8.5 14l2 2 4-3.5"/></svg><span>Planner</span></a>
+  </nav>
+  <button type="button" class="tool fst-mb" data-fst-menu aria-controls="fstMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
 </header>
 
 <main id="view" tabindex="-1" hidden></main>
@@ -86,8 +109,11 @@
 <script defer src="data/index.js?v=2"></script>
 <script defer src="js/parse.js?v=3"></script>
 <script defer src="js/kw.js?v=2"></script>
-<script defer src="js/land.js?v=1"></script>
-<script defer src="js/scenes.js?v=1"></script>
-<script defer src="js/app.js?v=11"></script>
+<script defer src="js/land.js?v=4"></script>
+<script defer src="js/scenes.js?v=5"></script>
+<script defer src="../start.js?v=1"></script>
+<script defer src="../wow.js?v=1"></script>
+<script defer src="../nav.js?v=1"></script>
+<script defer src="js/app.js?v=in2"></script>
 </body>
 </html>

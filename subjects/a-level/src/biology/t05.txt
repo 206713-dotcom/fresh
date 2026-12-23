@@ -35,6 +35,18 @@ Genes control when a cell divides. If a **mutation** changes such a gene, the ce
 - A **benign** tumour stays in one place.
 - A **malignant** tumour (cancer) invades other tissue, and cells may break off and travel in blood or lymph to form secondary tumours (**metastasis**).
 **Carcinogens**, such as tar in tobacco smoke, ultraviolet light and some viruses, raise the chance of these mutations.
+
+## Worked example: DNA through the cycle
+A nucleus in G1 has 6 pg of DNA and 46 chromosomes.
+| Stage | DNA / pg | Chromosomes | Chromatids on each |
+| G1 | 6 | 46 | 1 |
+| after S, in G2 | 12 | 46 | 2 |
+| metaphase | 12 | 46 | 2 |
+| after cytokinesis, each cell | 6 | 46 | 1 |
+!warn DNA **doubles** in S phase but the number of chromosomes does **not**. Two sister chromatids joined at a centromere still count as one chromosome.
+
+## Using stem cells
+A bone marrow transplant gives a patient **multipotent** stem cells that make all types of blood cell. For other uses, scientists can change ordinary skin cells back into stem cells, which avoids using embryos and may avoid rejection.
 >>>
 W: DNA replicates in S phase of interphase, not in prophase.
 W: Sister chromatids are identical copies. Homologous chromosomes are not: they are a pair, one from each parent.
@@ -46,7 +58,12 @@ C: In which phase does the amount of DNA in a cell double? | G1 | *S | G2 | cyto
 C: What are histones? | the ends of chromosomes | enzymes that copy DNA | *proteins that DNA winds round | spindle fibres | They package the long DNA molecule.
 C: Which cells have active telomerase? | most adult skin cells | red blood cells | *stem cells | nerve cells | They must keep dividing without losing their telomeres.
 C: How does cytokinesis in a plant cell differ from that in an animal cell? | it happens before mitosis | *a cell plate forms | centrioles pull the cell apart | the membrane pinches in | Vesicles from the Golgi body join to make the new wall.
-C: What makes a tumour malignant? | it is large | it grows by mitosis | *its cells invade other tissues and can spread | it contains mutations | Benign tumours stay where they are.
+C: What makes a tumour malignant? | it grows faster than any normal tissue | it grows by mitosis | *its cells invade other tissues and can spread | it contains mutations | Benign tumours stay where they are.
+C: A nucleus in G1 has 8 units of DNA. How much is there in G2? | *16 units | 8 units | 4 units | 32 units | It doubles in S phase.
+C: Which of these is NOT part of interphase? | G1 | *cytokinesis | S | G2 | It comes after mitosis.
+C: What is a human zygote described as? | multipotent | unipotent | *totipotent | differentiated | It can form every cell type, including the placenta.
+C: How do proto-oncogenes and tumour suppressor genes affect the cell cycle? | both stop division | both cause mutation | *one promotes division and the other slows it | both make spindle fibres | Mutation of either can lead to a tumour.
+C: Which is a use of mitosis? | making gametes in animals | halving the chromosome number | mixing alleles | *asexual reproduction, as by a strawberry runner | The new plant is genetically identical.
 Q: [3] Explain the role of telomeres.
 + found at the ends of chromosomes :: end of|ends of
 + made of repeated, non-coding DNA :: repeat|non coding
@@ -59,6 +76,12 @@ Q: [3] Outline how a mutation can lead to a tumour.
 + cells do not respond to signals or do not die :: signal|do not die|not die|apoptosis
 + producing a mass of abnormal cells :: mass|lump|abnormal
 A: A mutation in a gene that regulates cell division can make a cell divide repeatedly by uncontrolled mitosis. The cells ignore signals to stop and do not die, so they build up into a mass of abnormal cells.
+Q: [4] Suggest why a bone marrow transplant can treat a disease of the blood, but not replace a lost limb.
++ marrow contains stem cells :: stem cell
++ multipotent :: multipotent
++ divide to make red cells, white cells and platelets :: red|white|platelet
++ cannot form bone, muscle and nerve of a limb :: muscle|nerve|skin|many tissues|other tissue
+A: Bone marrow contains stem cells that keep dividing by mitosis. They are multipotent, so they can make red cells, white cells and platelets. They cannot form the muscle, nerve and skin that a limb needs, arranged in the right pattern.
 
 == 5.2 | Chromosome behaviour in mitosis | Recognise and describe each stage in plant and animal cells.
 S: Mitosis is one continuous movement, divided into four stages by what the chromosomes are doing. Learn what the chromosomes, the envelope and the spindle do in each.
@@ -85,6 +108,19 @@ Mitosis happens fast in **meristems**, such as root tips.
 !eq mitotic index = [[number of cells in mitosis|total number of cells]] | A high value means the tissue is dividing fast.
 The number of cells seen in a stage also shows how long it lasts. If 8 of 200 cells are in metaphase and the cycle takes 20 hours, metaphase takes about 8/200 × 20 = 0.8 hours.
 !exam To identify a stage from a photograph, give the evidence: "anaphase, **because** the chromatids are V-shaped and moving to opposite poles".
+
+## Worked example: how long is each stage?
+In a root tip, 400 cells are counted and the cell cycle lasts 20 hours.
+| Stage | Cells | Time |
+| interphase | 360 | 360 ÷ 400 × 20 = 18 h |
+| prophase | 24 | 1.2 h |
+| metaphase | 6 | 0.3 h |
+| anaphase | 4 | 0.2 h |
+| telophase | 6 | 0.3 h |
+The number of cells seen in a stage shows **how long** the stage lasts. The mitotic index is 40 ÷ 400 = 0.10.
+
+## Naming a stage from a photo
+Ask in order: Can I see separate chromosomes? Are they in a line? Are they moving apart in V shapes? Are there two groups with new envelopes?
 >>>
 W: In anaphase it is chromatids that separate, not homologous chromosomes.
 W: The V shape in anaphase points to the pole, as the centromere leads.
@@ -96,6 +132,11 @@ C: A diploid cell has 16 chromosomes. How many are in each daughter nucleus afte
 C: Why is a root tip used? | it has chloroplasts | *many of its cells are dividing | it is easy to stain | it has large vacuoles | It contains a meristem.
 C: What happens to the nuclear envelope in telophase? | it breaks up | it divides | *it re-forms round each set of chromosomes | it joins the cell surface membrane | It breaks up earlier, in prophase.
 C: 30 of 250 cells are in mitosis. What is the mitotic index? | 0.03 | *0.12 | 0.30 | 8.3 | 30 ÷ 250 = 0.12.
+C: 12 of 300 cells are in anaphase and the cycle lasts 25 hours. How long is anaphase? | *1 hour | 3 hours | 0.48 hours | 2 hours | 12 ÷ 300 × 25.
+C: V-shaped chromatids move to opposite poles. Which stage is it? | *anaphase | prophase | metaphase | telophase | The centromeres lead, so the arms trail.
+C: Why is a root tip put in warm acid? | *to break the links between cells | to stain the chromosomes | to stop osmosis | to feed the cells | The cells then spread when squashed.
+C: Which structure do spindle fibres attach to? | the telomere | *the centromere (kinetochore) | the nucleolus | the nuclear envelope | They pull the chromatids apart from there.
+C: A drug stops spindle fibres forming. At which point do cells stop dividing? | in G1 | *before chromatids can separate | in S phase | after cytokinesis | Without a spindle, anaphase cannot happen.
 Q: [4] Describe what happens to the chromosomes from the start of prophase to the end of anaphase.
 + they condense, shorten and thicken :: condens|thick|shorten
 + they line up at the equator :: equator|middle
@@ -103,3 +144,9 @@ Q: [4] Describe what happens to the chromosomes from the start of prophase to th
 + centromeres divide and chromatids separate :: centromeres divide|chromatids separate|centromere splits|centromeres split
 + and are pulled to opposite poles :: pole
 A: In prophase the chromosomes condense and become visible as two chromatids. In metaphase they line up at the equator, attached to spindle fibres by their centromeres. In anaphase the centromeres divide, and the sister chromatids are pulled to opposite poles.
+Q: [4] In a sample of 500 cells, 60 are in mitosis. In a second sample of the same tissue there are 15 in 500. Calculate both mitotic indices and suggest a reason for the difference.
++ 60 ÷ 500 = 0.12 :: 0.12|12%|12 %
++ 15 ÷ 500 = 0.03 :: 0.03|3%|3 %
++ first is dividing faster :: faster|growing|dividing more|more often
++ such as near the tip, or a tumour :: tip|meristem|tumour|repair
+A: The first index is 0.12 and the second is 0.03. The first sample is dividing more often. It may have come from closer to the meristem, while the second was further back, where cells are only getting longer.

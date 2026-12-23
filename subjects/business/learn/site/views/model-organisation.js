@@ -55,7 +55,7 @@
     return { g, w, h };
   }
   function txt(g, s, x, y, col, px = 13, al = 'left', w = 500) {
-    g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`;
+    g.fillStyle = col; g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`;
     g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y);
   }
   function rr(g, x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
@@ -115,7 +115,7 @@
 
       /* Classification pills: tall/flat on the left, narrow/wide span on the right. */
       const fPx = small ? 11.5 : 12, pillH = 22, pillY = 18;
-      g.font = `600 ${fPx}px Jost, system-ui, sans-serif`;
+      g.font = `600 ${Math.max(12, fPx)}px Jost, system-ui, sans-serif`;
       const sTxt = tall ? 'Tall structure' : 'Flat structure';
       let pTxt = wide ? 'Wide span of control' : 'Narrow span of control';
       const w1 = g.measureText(sTxt).width + 18;
@@ -174,7 +174,7 @@
       if (first) {
         const topCx = top.cx(0), xLast = first.cx(span - 1), busY = top.cy + spacing / 2;
         const label = 'span = ' + span, fs = small ? 10.5 : 11;
-        g.font = `700 ${fs}px Jost, system-ui, sans-serif`;
+        g.font = `700 ${Math.max(12, fs)}px Jost, system-ui, sans-serif`;
         const pw = g.measureText(label).width + 14, ph = 17;
         const pcx = cl((topCx + xLast) / 2, topCx + 12 + pw / 2, w - 10 - pw / 2);
         g.save(); g.fillStyle = C.surface; rr(g, pcx - pw / 2, busY - ph / 2, pw, ph, 8.5); g.fill();
@@ -212,7 +212,7 @@
       g.save(); g.strokeStyle = C.gold; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(xL, lyY); g.lineTo(xL + 16, lyY); g.stroke(); g.restore();
       txt(g, 'Chain of command', xL + 22, lyY + 0.5, C.ink2, legFs, 'left', 600);
       if (T.ghosts.some(v => v > 0)) {
-        g.font = `600 ${legFs}px Jost, system-ui, sans-serif`;
+        g.font = `600 ${Math.max(12, legFs)}px Jost, system-ui, sans-serif`;
         const x2 = xL + 22 + g.measureText('Chain of command').width + 14;
         const t2 = 'more not shown';
         if (x2 + 19 + g.measureText(t2).width <= w - 8) {

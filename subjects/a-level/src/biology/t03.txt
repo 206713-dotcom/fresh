@@ -29,6 +29,19 @@ The curve is steepest at the start, when the most substrate is present. It slows
 ## Using a colorimeter
 A **colorimeter** shines light of one colour through a solution and measures how much is absorbed or transmitted. It gives a **number** in place of a judgement by eye. Set it to zero with a **blank** (the solution without the coloured substance), use a filter of the complementary colour, and make a calibration curve from known concentrations.
 !eg For starch and iodine, absorbance falls as amylase digests the starch, so rate = fall in absorbance ÷ time.
+
+## Worked example: initial rate from a graph
+Oxygen from catalase and hydrogen peroxide:
+| Time / s | 0 | 10 | 20 | 40 | 80 |
+| Oxygen / cm³ | 0 | 8 | 15 | 22 | 25 |
+Draw a **tangent** at time 0. It passes through (0, 0) and (20, 16), so the initial rate is 16 ÷ 20 = **0.8 cm³ s⁻¹**. Between 40 and 80 s the mean rate is only 3 ÷ 40 = 0.075 cm³ s⁻¹, because substrate is running out.
+!exam Use a large triangle on the tangent, show the numbers, and give the unit.
+
+## Not this, write this
+| Not this | Write this |
+| the enzyme is the same shape as the substrate | its active site is **complementary** to the substrate |
+| the enzyme is killed | the enzyme is **denatured** |
+| the enzyme gives energy | the enzyme **lowers the activation energy** |
 >>>
 W: Enzymes do not give energy to a reaction. They lower the energy it needs.
 W: "Denatured", not "killed". Enzymes are molecules, not living things.
@@ -40,12 +53,23 @@ C: What does an enzyme change? | the energy of the products | the energy release
 C: Which is an extracellular enzyme? | DNA polymerase | *amylase in saliva | an enzyme of glycolysis | ATP synthase | It is secreted and works outside cells.
 C: Why is the initial rate used to compare enzymes? | the enzyme is denatured later | *substrate has not yet become limiting | product has formed | the temperature is highest | Later the falling substrate concentration slows every reaction.
 C: Iodine stays orange-brown when a sample of an amylase reaction is added. What does it show? | the amylase is denatured | *no starch is left | sugar is absent | the reaction has not started | Blue-black would mean starch remains.
+C: A tangent at time 0 passes through (30, 12), in seconds and cm³. What is the initial rate? | 2.5 cm³ s⁻¹ | *0.4 cm³ s⁻¹ | 360 cm³ s⁻¹ | 0.04 cm³ s⁻¹ | 12 ÷ 30.
+C: Why does the curve of product against time level off? | the enzyme has been used up | *the substrate has been used up | the activation energy rises | the product is an enzyme | Enzymes are not used up.
+C: In the induced-fit hypothesis, what happens when substrate binds? | the enzyme is denatured | *the active site changes shape slightly | the substrate becomes an enzyme | the peptide bonds break | The fit becomes closer.
+C: Which reading falls as starch is broken down in the presence of iodine? | temperature | volume | *absorbance | mass of enzyme | The blue-black colour fades.
+C: Which is an intracellular enzyme? | amylase in saliva | trypsin in the gut | *an enzyme in the matrix of a mitochondrion | an enzyme released by a fungus onto bread | It works inside the cell that made it.
 Q: [3] Explain why an enzyme catalyses only one type of reaction.
 + the active site has a specific shape :: active site
 + from its tertiary structure :: tertiary|3d|three dimensional
 + only a complementary substrate fits :: complementary|fits
 + to form an enzyme–substrate complex :: complex
 A: The tertiary structure of the enzyme gives its active site a specific shape. Only a substrate with a complementary shape can bind to it and form an enzyme–substrate complex.
+Q: [4] Hydrogen peroxide is broken down slowly by itself but very fast by catalase. Explain how the enzyme does this.
++ substrate binds to active site :: active site
++ complementary shape :: complementary|fits
++ enzyme-substrate complex :: complex
++ activation energy lowered or bonds put under strain :: activation|strain
+A: Hydrogen peroxide fits into the active site, which has a complementary shape. An enzyme–substrate complex forms. Bonds in the substrate are put under strain, so the activation energy is lower and far more molecules can react each second.
 
 == 3.2 | Factors that affect enzyme action | Read and explain every rate graph, use Km, and compare inhibitors and immobilised enzymes.
 S: Temperature, pH and concentrations change how often substrates meet working active sites. Vmax and Km describe an enzyme in numbers, inhibitors slow it in two ways, and immobilising it makes it easier to reuse.
@@ -85,6 +109,15 @@ Mix an enzyme with **sodium alginate** solution and drip it into **calcium chlor
 | the product is not contaminated with enzyme | setting up costs more |
 | the enzyme is more stable at high temperature and extreme pH, because the alginate holds its shape | the enzyme can leak out |
 | the process can run continuously | |
+
+## Worked example: finding Km
+| Substrate / mmol dm⁻³ | 1 | 2 | 4 | 8 | 40 |
+| Rate / µmol min⁻¹ | 20 | 33 | 50 | 67 | 91 |
+Vmax is estimated as 100. Half of this is 50, reached at 4 mmol dm⁻³, so **Km = 4 mmol dm⁻³**.
+With a **competitive** inhibitor, Vmax stays 100 but Km rises, for example to 10. With a **non-competitive** one, Vmax might fall to 60 and Km stays 4.
+
+## Case: a poison treated with alcohol
+Ethylene glycol (antifreeze) is changed by an enzyme in the liver into harmful acids. Ethanol competes for the same active site, so it can slow this down while the kidneys remove the antifreeze. A dangerous case is always treated in hospital.
 >>>
 W: Low temperature does not denature an enzyme. It only slows it, and warming restores the rate.
 W: A low Km means a high affinity, not a low one.
@@ -97,6 +130,11 @@ C: Which change overcomes a competitive inhibitor? | adding more inhibitor | low
 C: What does a buffer do? | keeps temperature constant | *keeps pH constant | adds substrate | stops the reaction | It resists changes in hydrogen ion concentration.
 C: What is the effect of a non-competitive inhibitor on Vmax and Km? | both rise | Vmax same, Km rises | *Vmax falls, Km unchanged | both unchanged | It is as if there were less working enzyme, but the rest has the same affinity.
 C: Which is an advantage of enzymes trapped in alginate beads? | they work faster | they never denature | *the product is free of enzyme | they need no substrate | The enzyme stays in the beads.
+C: Vmax is 80 units. At what rate is the substrate concentration equal to Km? | *40 units | 80 units | 20 units | 160 units | Km is measured at half of Vmax.
+C: A drug raises Km but leaves Vmax the same. What is it? | *a competitive inhibitor | a non-competitive inhibitor | a denaturing agent | a product | Extra substrate can overcome it.
+C: Rate is 12 at 20 °C and 25 at 30 °C. Why? | the enzyme is denatured | *more collisions have enough energy | the enzyme is used up | the pH has changed | Molecules move faster and collide more often.
+C: Why does the rate stop rising at high substrate concentration? | the substrate has run out | the enzyme is denatured | the temperature has fallen | *all active sites are occupied | Enzyme concentration is now limiting.
+C: Pepsin works best at pH 2. What happens at pH 8? | peptide bonds are hydrolysed | *charges on R groups change and the active site loses its shape | peptide bonds are hydrolysed, so the enzyme becomes amino acids | it becomes a fibrous protein | Ionic bonds that hold the shape break.
 Q: [4] Describe and explain the effect of increasing the concentration of the substrate on the rate of an enzyme reaction.
 + rate increases at first :: rate increases|rate rises|increases at first|faster at first
 + more collisions, more complexes form :: collision|more complex|more enzyme substrate complex
@@ -110,3 +148,9 @@ Q: [3] Explain why an immobilised enzyme can be used at a higher temperature tha
 + the tertiary structure or active site keeps its shape :: active site|tertiary|shape
 + so it is not denatured :: denatur
 A: The alginate holds the enzyme in place, so it vibrates less and fewer of its bonds break. Its tertiary structure and active site keep their shape, so it is not denatured until a higher temperature.
+Q: [4] Explain why a small amount of a non-competitive inhibitor lowers the rate even when there is plenty of substrate.
++ binds away from the active site :: other than the active site|away from|allosteric|another site|not the active site
++ changes the shape of the active site :: shape
++ substrate can no longer bind :: cannot bind|can no longer|no longer fit
++ extra substrate cannot overcome it or fewer working enzymes, Vmax falls :: vmax|fewer|overcome|compete
+A: It binds to a place away from the active site. This changes the shape of the active site, so substrate can no longer fit. The two do not compete, so adding substrate makes no difference. There are fewer working enzyme molecules and Vmax falls.

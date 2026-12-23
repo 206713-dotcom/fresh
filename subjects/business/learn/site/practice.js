@@ -406,10 +406,12 @@
     return [c.main_stem, caseText(c.appendix_1_marketing_ops), sum, caseText(c.appendix_3_external_environment)].filter(x => String(x || '').trim()).join('\n');
   }
   function table(t) { return t && t.rows ? `${t.title ? `<h6>${esc(t.title)}</h6>` : ''}<table>${t.headers ? `<thead><tr>${t.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${t.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : para(caseText(t)); }
+  /* the sign over a case: the firm's name and what it sells (rooms.js) */
+  const sign = t => window.BizRooms ? BizRooms.sign(t) : '';
   function caseHtml(sc, paper) {
-    if (paper === 1) return `<div class="wq-case">${para(sc.scenario_stem)}</div>`;
+    if (paper === 1) return `<div class="wq-case">${sign(sc.scenario_stem)}${para(sc.scenario_stem)}</div>`;
     const c = sc.case_study_insert || {};
-    return `<div class="wq-case">${para(c.main_stem)}${c.appendix_1_marketing_ops ? `<h6>Appendix 1</h6>${para(caseText(c.appendix_1_marketing_ops))}` : ''}${c.appendix_2_financial_data ? `<h6>Appendix 2</h6>${table(c.appendix_2_financial_data)}` : ''}${c.appendix_3_external_environment ? `<h6>Appendix 3</h6>${para(caseText(c.appendix_3_external_environment))}` : ''}</div>`;
+    return `<div class="wq-case">${sign(c.main_stem)}${para(c.main_stem)}${c.appendix_1_marketing_ops ? `<h6>Appendix 1</h6>${para(caseText(c.appendix_1_marketing_ops))}` : ''}${c.appendix_2_financial_data ? `<h6>Appendix 2</h6>${table(c.appendix_2_financial_data)}` : ''}${c.appendix_3_external_environment ? `<h6>Appendix 3</h6>${para(caseText(c.appendix_3_external_environment))}` : ''}</div>`;
   }
   const qid = (sc, q) => sc.scenario_id + ':' + (q.part || q.number);
   /* A Paper 2 question in parts is marked as its numbered parts; a part with no text is left out, and a

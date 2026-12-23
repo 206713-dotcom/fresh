@@ -41,7 +41,7 @@
       const site = (pts, s, at) => { f.poly(P(pts), { fill: 'rgba(74,90,138,.16)', stroke: '#4a5a8a', 'stroke-width': 2.6, 'stroke-dasharray': '7 4' }, g); f.text(X(at[0]), Y(at[1]) + 6, s, { al: 'middle', cls: 'lg b halo', fill: '#38467a' }, g); };
       site([[35.15, 10.72], [35.82, 10.72], [35.62, 11.32], [35.12, 11.28]], 'A', [35.42, 11.0]); site([[32.95, 11.92], [33.55, 12.14], [33.48, 12.52], [33.0, 12.42]], 'B', [33.24, 12.24]);
       // features
-      const box = (e, n, s, col) => { const w = s.length > 1 ? 34 : 18; f.rect(X(e) - w / 2, Y(n) - 9, w, 18, { fill: col || C.paper, stroke: C.ink, rx: 3, 'stroke-width': 1.4 }, g); f.text(X(e), Y(n) + 5, s, { al: 'middle', cls: 'sm b', fill: col ? '#fff' : C.ink }, g); };
+      const box = (e, n, s, col) => { const w = s.length > 1 ? 42 : 21; f.rect(X(e) - w / 2, Y(n) - 11, w, 22, { fill: col || C.paper, stroke: C.ink, rx: 3, 'stroke-width': 1.4 }, g); f.text(X(e), Y(n) + 5, s, { al: 'middle', cls: 'sm b', fill: col ? '#fff' : C.ink }, g); };
       const m = D().map;
       box(m.hospital[0], m.hospital[1], 'H', '#2f6f9c'); box(35.35, 12.58, 'S'); box(34.62, 11.95, 'Bus');
       f.circle(X(m.station[0]), Y(m.station[1]), 7.5, { fill: '#c0392b', stroke: C.ink, 'stroke-width': 1.6 }, g);
@@ -53,13 +53,13 @@
       for (let n = 10; n <= 14; n++) { f.line(x0, Y(n), X(38), Y(n), { stroke: '#5d87b5', 'stroke-width': 1, opacity: .75 }); f.text(x0 - 8, Y(n) + 5, n, { al: 'end', cls: 'b', fill: '#33608f' }); }
       // key
       const ky = Y(10) + 62, item = (c, r, draw, s) => { const x = 20 + c * 210, y = ky + r * 34; draw(x + 14, y); f.text(x + 38, y + 5, s, { cls: 'sm' }); };
-      const small = (x, y, s, col) => { const w = s.length > 1 ? 34 : 18; f.rect(x - w / 2, y - 9, w, 18, { fill: col || C.paper, stroke: C.ink, rx: 3 }); f.text(x, y + 5, s, { al: 'middle', cls: 'sm b', fill: col ? '#fff' : C.ink }); };
+      const small = (x, y, s, col) => { const w = s.length > 1 ? 42 : 22; f.rect(x - w / 2, y - 12, w, 23, { fill: col || C.paper, stroke: C.ink, rx: 3 }); f.text(x, y + 5, s, { al: 'middle', cls: 'sm b', fill: col ? '#fff' : C.ink }); };
       item(0, 0, (x, y) => { f.line(x - 14, y, x + 14, y, { stroke: C.ink2, 'stroke-width': 8 }); f.line(x - 14, y, x + 14, y, { stroke: '#e58b74', 'stroke-width': 6 }); }, 'Main road');
       item(0, 1, (x, y) => { f.line(x - 14, y, x + 14, y, { stroke: C.ink2, 'stroke-width': 6 }); f.line(x - 14, y, x + 14, y, { stroke: '#f3d77a', 'stroke-width': 4 }); }, 'Other road');
       item(0, 2, (x, y) => { f.line(x - 14, y, x + 14, y, { stroke: C.ink, 'stroke-width': 4.5 }); f.line(x - 14, y, x + 14, y, { stroke: C.paper, 'stroke-width': 1.8, 'stroke-dasharray': '7 7' }); f.circle(x, y, 7, { fill: '#c0392b', stroke: C.ink }); }, 'Railway station');
       item(0, 3, (x, y) => f.path(f.smooth([[x - 14, y + 4], [x, y - 4], [x + 14, y + 3]]), { stroke: '#b9805a', 'stroke-width': 1.6 }), 'Contour');
       item(0, 4, (x, y) => f.rect(x - 14, y - 9, 28, 18, { fill: '#e3cfc0', stroke: 'none' }), 'Built-up area');
-      item(1, 0, (x, y) => small(x, y, 'H', '#2f6f9c'), 'Hospital'); item(1, 1, (x, y) => small(x, y, 'S'), 'School'); item(1, 2, (x, y) => small(x, y, 'Bus'), 'Bus station');
+      item(1, 0, (x, y) => small(x, y, 'H', '#2f6f9c'), 'Hospital'); item(1, 1, (x, y) => small(x, y, 'S'), 'School'); item(1, 2, (x, y) => small(x - 6, y, 'Bus'), 'Bus station');
       item(1, 3, (x, y) => { f.rect(x - 5, y - 1, 10, 9, { fill: C.ink, stroke: 'none' }); f.path(`M${x} ${y - 13}v11m-4 -7h8`, { 'stroke-width': 2 }); }, 'Church');
       item(1, 4, (x, y) => f.rect(x - 14, y - 9, 28, 18, { fill: '#cfe0b4', stroke: 'none' }), 'Woodland');
       item(2, 0, (x, y) => { for (let i = 0; i < 6; i++) f.rect(x - 14 + (i % 3) * 11, y - 9 + (i / 3 | 0) * 11, 8, 8, { fill: '#8d8a86', stroke: 'none' }); }, 'Industrial estate');
@@ -67,14 +67,14 @@
       item(2, 2, (x, y) => f.rect(x - 13, y - 9, 26, 18, { fill: 'rgba(74,90,138,.16)', stroke: '#4a5a8a', 'stroke-width': 2.2, 'stroke-dasharray': '6 3' }), 'Site for homes');
       item(2, 3, (x, y) => { f.circle(x, y, 2.5, { fill: C.ink, stroke: 'none' }); }, 'Spot height');
       f.line(420, ky + 136, 420 + K, ky + 136, { 'stroke-width': 3 }); f.line(420, ky + 130, 420, ky + 142); f.line(420 + K, ky + 130, 420 + K, ky + 142); f.text(420 + K + 10, ky + 141, '1 km', { cls: 'sm' });
-      f.arrow(616, ky + 148, 616, ky + 104, { 'stroke-width': 2.4 }); f.text(606, ky + 114, 'N', { al: 'end', cls: 'sm b' });
+      f.arrow(624, ky + 162, 624, ky + 126, { 'stroke-width': 2.4 }); f.text(624, ky + 120, 'N', { al: 'middle', cls: 'sm b' });
     },
   });
 
   G.def('m2-urban', {
     t: 'Fig. 1.2: Urban population, 1960 to 2020', k: 'dia', h: 430, c: 'Two fictional countries.',
     draw(f) {
-      const C = f.C, d = D().urban, a = GeoMock.axes(f, { x: [58, 526], y: [330, 56], xr: [1960, 2020], yr: [0, 100], yt: [0, 20, 40, 60, 80, 100], ym: [10, 30, 50, 70, 90], xt: d.years.map(y => [y, y]), yl: 'People living in urban areas (%)', xl: 'Year' });
+      const C = f.C, d = D().urban, a = GeoMock.axes(f, { x: [58, 498], y: [330, 56], xr: [1960, 2020], yr: [0, 100], yt: [0, 20, 40, 60, 80, 100], ym: [10, 30, 50, 70, 90], xt: d.years.map(y => [y, y]), yl: 'People living in urban areas (%)', xl: 'Year' });
       [['M', C.teal, ''], ['N', C.warm, '9 5']].forEach(([k, col, dash]) => { const P = d.years.map((y, i) => [a.X(y), a.Y(d[k][i])]); f.polyline(P, { stroke: col, 'stroke-width': 3.2, 'stroke-dasharray': dash || null }); P.forEach((p, i) => { f.circle(p[0], p[1], 5, { fill: col, stroke: C.paper, 'stroke-width': 1.5 }); f.text(p[0] + (i ? 0 : 16), p[1] - 12, d[k][i], { al: 'middle', cls: 'sm halo' }); }); f.text(a.X(2020) + 14, a.Y(d[k][3]) + 5, 'Country ' + k, { cls: 'sm b' }); });
     },
   });

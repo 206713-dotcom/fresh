@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 0 580 260">
+<defs>
+<radialGradient id="p"><stop offset="0" stop-color="#fff6dc"/><stop offset=".45" stop-color="#ffe3b0" stop-opacity=".95"/><stop offset=".75" stop-color="#ffc98a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb870" stop-opacity="0"/></radialGradient>
+<linearGradient id="c" x1="430" y1="60" x2="250" y2="190" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff0c4" stop-opacity=".75"/><stop offset=".95" stop-color="#ffe9b4" stop-opacity="0"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2634d"/><stop offset=".5" stop-color="#d63f2e"/><stop offset="1" stop-color="#a5271c"/></linearGradient>
+</defs>
+<ellipse cx="272" cy="196" rx="210" ry="62" fill="url(#p)"/>
+<path d="M396 40 470 96 430 196 88 196Z" fill="url(#c)"/>
+<g stroke="#0d1c38" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<!-- the base, its post and arm -->
+<path d="M474 214l66-20 74 16-66 24Z" fill="#e2ad6c"/><path d="M474 214l74 20v14l-74-20Z" fill="#b97f43"/><path d="M548 234l66-24v14l-66 24Z" fill="#94602d"/>
+<ellipse cx="545" cy="213" rx="24" ry="9" fill="#2b5fc4"/><path d="M521 213v-7a24 9 0 0 1 48 0v7" fill="#3f79e0"/><ellipse cx="545" cy="206" rx="24" ry="9" fill="#5b91ee"/>
+<path d="M540 205 588 98l9 4-46 105Z" fill="#dfe8f4"/><path d="M588 92 470 38l-4 8 118 55Z" fill="#dfe8f4"/>
+<path d="M536 196l22-9m-19 2 22-9m-19 2 22-9m-19 2 22-9m-19 2 22-9" fill="none" stroke="#aebfd6" stroke-width="2.6"/>
+<circle cx="591" cy="97" r="11" fill="#f0bf4b"/><circle cx="591" cy="97" r="3.4" fill="#0d1c38"/>
+<!-- the shade -->
+<ellipse cx="433" cy="70" rx="47" ry="13" transform="rotate(37 433 70)" fill="#fff3cc"/>
+<path d="M395 42c18-12 36-20 52-26l24 18c-1 18 0 42 0 64-10-2-28-12-46-26s-28-24-30-30Z" fill="url(#s)"/>
+<path d="M447 16l9-9 20 15-5 12Z" fill="#f0bf4b"/>
+<path d="M412 38c14-8 24-13 34-16" fill="none" stroke="#ffb3a3" stroke-width="4"/>
+<!-- a pencil on the desk -->
+<g transform="translate(296 10)"><path d="M60 236l92-16 3 9-92 16-13-1Z" fill="#ffc93c"/><path d="M61 240l93-16" fill="none" stroke="#c98a12"/><path d="M60 236l-10 8 13 1Z" fill="#f3d9b1"/><path d="M152 220l11-2 3 9-11 2Z" fill="#e8798a"/></g>
+</g>
+</svg>

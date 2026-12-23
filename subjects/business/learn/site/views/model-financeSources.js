@@ -32,7 +32,7 @@
     return { g, w, h };
   }
   function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) {
-    g.fillStyle = col; g.font = `${w} ${px}px ${FONT}`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y);
+    g.fillStyle = col; g.font = `${w} ${Math.max(12, px)}px ${FONT}`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y);
   }
   /* Rounded-rectangle path with a manual fallback for browsers without ctx.roundRect. */
   function rr(g, x, y, w, h, r) {
@@ -148,7 +148,7 @@
     }
 
     /* ---------- timeline layout: measure every chip, pack it into lanes inside its time-period zone ---------- */
-    const CHIP_FONT = px => `600 ${px}px ${FONT}`;
+    const CHIP_FONT = px => `600 ${Math.max(12, px)}px ${FONT}`;
     function layout(w, minH) {
       const small = w < 480;
       const pad = small ? 12 : 16;
@@ -182,7 +182,7 @@
       const subY = small ? 31 : 33, chipsTop0 = small ? 44 : 48;
       /* Legend wraps into rows when the canvas is narrow. */
       const legFont = small ? 10 : 10.5;
-      mctx.font = `500 ${legFont}px ${FONT}`;
+      mctx.font = `500 ${Math.max(12, legFont)}px ${FONT}`;
       const sw = 18, sg = 5, ig = small ? 10 : 14;
       const legend = [
         { type: 'dot', col: C.g, text: 'Internal' },
@@ -242,19 +242,19 @@
 
       /* Zone headers and their typical needs. */
       const hpx = small ? 11 : 12.5, spx = small ? 9.5 : 10.5;
-      g.font = `700 ${hpx}px ${FONT}`;
+      g.font = `700 ${Math.max(12, hpx)}px ${FONT}`;
       const shortW = g.measureText('SHORT-TERM').width, longW = g.measureText('LONG-TERM').width;
       const zs = zones[0], zl = zones[1], onS = nd.term === 'short';
       txt(g, 'SHORT-TERM', zs.x0, 16, onS ? C.ink : C.ink2, hpx, 'left', 700);
       txt(g, 'LONG-TERM', zl.x1, 16, onS ? C.ink2 : C.ink, hpx, 'right', 700);
       /* The "this need" tag is dropped if the zone is too narrow for it; the tint and gold axis still mark the half. */
       const tpx = small ? 9.5 : 10.5;
-      g.font = `700 ${tpx}px ${FONT}`;
+      g.font = `700 ${Math.max(12, tpx)}px ${FONT}`;
       if (onS) { const tg = small ? '● need' : '• this need'; if (zs.x0 + shortW + 7 + g.measureText(tg).width <= zs.x1) txt(g, tg, zs.x0 + shortW + 7, 16, C.gold, tpx, 'left', 700); }
       else { const tg = small ? 'need ●' : 'this need •'; if (zl.x1 - longW - 7 - g.measureText(tg).width >= zl.x0) txt(g, tg, zl.x1 - longW - 7, 16, C.gold, tpx, 'right', 700); }
       txt(g, small ? 'stock · bills' : 'stock · monthly bills', zs.x0, subY, C.ink3, spx, 'left', 500);
       const subFull = 'machinery · buildings · major expansion', subShort = 'machinery · buildings';
-      g.font = `500 ${spx}px ${FONT}`;
+      g.font = `500 ${Math.max(12, spx)}px ${FONT}`;
       txt(g, !small && g.measureText(subFull).width <= zl.x1 - zl.x0 ? subFull : subShort, zl.x1, subY, C.ink3, spx, 'right', 500);
 
       /* Source chips, packed into lanes inside their zone. */

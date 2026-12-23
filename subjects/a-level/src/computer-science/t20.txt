@@ -38,6 +38,27 @@ sister(X, Y) :- parent(P, X), parent(P, Y), female(X).
 | `parent(chen, bala).` | false |
 To satisfy a goal, the system looks through facts and rules for values that make it true. If one try fails, it goes back and tries another (**backtracking**).
 !note The rule for sister above also says that devi is her own sister. A full rule would add that X and Y are different.
+
+## Worked example: asking a family tree
+```
+parent(ann, bob).
+parent(bob, cy).
+parent(bob, dee).
+grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+```
+| Goal | Answer |
+| parent(bob, X). | X = cy, X = dee |
+| grandparent(ann, dee). | true |
+| grandparent(G, cy). | G = ann |
+You never say **how** to search. The system tries each fact in turn and goes **back** when one fails.
+!warn Names begin with a small letter and **variables with a capital**. `parent(Bob, X)` means "anyone who is a parent".
+
+## One task, three styles
+Total of a list of prices:
+| Style | Idea |
+| imperative | make a total, loop, add each price |
+| object-oriented | ask the basket object for its total |
+| declarative | `SELECT SUM(Price) FROM Basket;` |
 >>>
 W: SQL is declarative: you say what you want, not how to find it.
 W: In the facts, order matters. parent(aina, bala) says Aina is the parent of Bala.
@@ -49,6 +70,11 @@ C: Which paradigm does SQL belong to? | low-level | object-oriented | *declarati
 C: likes(sam, tea). likes(mia, tea). likes(sam, cake). What does likes(X, tea) return? | tea | *X = sam, X = mia | X = sam only | true | Both facts match.
 C: Which rule says that X can vote if X is a citizen and an adult? | vote(X), citizen(X), adult(X). | *vote(X) :- citizen(X), adult(X). | citizen(X) :- vote(X). | vote(x) = citizen, adult. | "If" and "and".
 C: Which is best written in a low-level language? | a web shop | *a driver for a new sensor | a report | a school timetable | It must control the hardware.
+C: With the facts above, what does parent(X, bob) return? | X = cy | *X = ann | X = dee | false | Ann is Bob's parent.
+C: Which is a variable in Prolog-style code? | *X | bob | parent | cy | Variables begin with a capital.
+C: What does :- mean in a rule? | and | *if | or | not | The left side is true if the right side is.
+C: What does a comma mean in the body of a rule? | *and | or | not | then print | Both conditions must be true.
+C: Which statement describes the declarative style? | you give each step in order | you write in binary | *you say what is wanted, not how to find it | you must use classes | The system works out the steps.
 Q: [4] Facts: teaches(lim, maths). teaches(roy, art). studies(zara, maths). studies(omar, maths). studies(omar, art). Write a rule taught_by(S, T) that is true if student S is taught by teacher T, and give the result of taught_by(omar, T).
 + head of rule with :- :: ~taught_by(s,t):-
 + studies(S, X) :: ~studies(s,
@@ -56,6 +82,13 @@ Q: [4] Facts: teaches(lim, maths). teaches(roy, art). studies(zara, maths). stud
 + T = lim and T = roy :: ~t=lim & ~t=roy
 A: `taught_by(S, T) :- studies(S, X), teaches(T, X).`
 A: The goal gives T = lim and T = roy.
+Q: [4] Using parent(X, Y) and female(X), write a rule sister(A, B) that is true if A is a sister of B. State one extra condition that is needed.
++ female(A) :: ~female(a)
++ parent(P, A) :: ~,a)
++ parent(P, B), same P :: ~parent(p,b)|~parent(x,b)|~parent(y,b)|~parent(z,b)
++ A and B must be different people :: be different|not the same|not equal|own sister|are different
+A: sister(A, B) :- female(A), parent(P, A), parent(P, B).
+A: A and B must also be different, or a girl would be her own sister.
 
 == 20.1b | Object-oriented programming | Classes, inheritance and polymorphism, with code that runs. (Syllabus 20.1, OOP)
 S: Object-oriented programs are made of objects that keep their data private and offer methods to use it. Classes can inherit from each other, so common code is written once.
@@ -124,6 +157,32 @@ A program can go through a list of accounts and call `month_end()` on each, with
 | + Deposit() |
 − is private, + is public.
 **Benefits of OOP:** code is re-used, data is protected, classes can be tested alone and changed without breaking the rest.
+
+## Worked example: inheritance in code
+```
+class Ticket:
+    def __init__(self, price):
+        self.__price = price
+    def get_price(self):
+        return self.__price
+    def cost(self):
+        return self.__price
+
+class StudentTicket(Ticket):
+    def __init__(self, price, school):
+        super().__init__(price)
+        self.__school = school
+    def cost(self):
+        return self.get_price() * 0.5
+
+for t in [Ticket(20), StudentTicket(20, "GIS")]:
+    print(t.cost())
+```
+Output: 20, then 10.0. The same call `t.cost()` does different things: **polymorphism**.
+The child calls `get_price()`, because it cannot reach the parent's **private** attribute directly.
+
+## "Is a" or "has a"?
+A bus **is a** vehicle: inheritance. A bus **has** seats: containment. Say the sentence aloud and choose.
 >>>
 W: A class is the plan. An object is the thing made from it.
 W: In a child's constructor, call the parent's constructor for the inherited attributes.
@@ -132,9 +191,14 @@ M: Encapsulation :: **attributes and methods** are kept in **one class**, and at
 M: Inheritance :: a **child class** has the **attributes and methods of the parent class**
 M: Polymorphism :: the child class **redefines** a method of the parent, so the **same call** acts differently
 C: Which relationship should use inheritance? | a car and its engine | *a car and a vehicle | a team and its players | a school and its rooms | A car is a vehicle.
-C: Why are attributes made private? | to save memory | *so they can be changed only through methods that check them | to make programs faster | so the class cannot be used | It protects the data.
+C: Why are attributes made private? | so that no other class can ever find out what they hold | *so they can be changed only through methods that check them | to make programs faster | so the class cannot be used | It protects the data.
 C: What does a constructor do? | deletes an object | returns an attribute | *sets the first values of a new object | prints the class | It runs when the object is made.
 C: Shape has a method area(). Circle and Square each have their own version. What is this? | containment | encapsulation | *polymorphism | recursion | Same name, different behaviour.
+C: What does super().__init__(price) do? | makes a second object | deletes the parent | *runs the parent's constructor | prints the price | The inherited attributes are then set.
+C: A library has many books. Which relationship is this? | inheritance | polymorphism | recursion | *containment | "Has a", not "is a".
+C: Why does StudentTicket use get_price()? | it is faster to type | *the parent's attribute is private | methods cannot use numbers | the price is global | Only methods of Ticket may reach it directly.
+C: What is an object? | a type of loop | *an instance of a class | a list of classes | a file | A class is its plan.
+C: What is a setter for? | to read an attribute without changing it | to make a loop | *to change a private attribute in a controlled way | to delete a class | It can check the new value.
 Q: [6] Write a class Player with private attributes name and score. The constructor takes the name and sets the score to 0. Include a method that adds points and a getter for the score.
 + class header :: ~classplayer:|~classplayer{|public class
 + constructor with a parameter for the name :: __init__|public new|public player & name
@@ -150,6 +214,22 @@ A: `def add_points(self, points):`
 A: `self.__score = self.__score + points`
 A: `def get_score(self):`
 A: `return self.__score`
+Q: [6] Write a class Lamp with a private attribute on, which starts as False. Give it methods switch, which changes it to the opposite, and is_on, which returns it. Then make a lamp and switch it on.
++ class Lamp with methods :: ~defswitch|~procedureswitch
++ constructor :: ~__init__|~new(
++ private attribute set to False :: ~__on=false|~on<-false
++ switch reverses it :: ~=not
++ is_on returns it :: ~returnself.__on|~returnon
++ object made and method called :: ~=lamp()|~newlamp
+A: class Lamp:
+A:     def __init__(self):
+A:         self.__on = False
+A:     def switch(self):
+A:         self.__on = not self.__on
+A:     def is_on(self):
+A:         return self.__on
+A: desk = Lamp()
+A: desk.switch()
 
 == 20.2 | Files and exceptions | Records in files, and programs that do not crash. (Syllabus 20.2)
 S: Real programs read and write files, find records by position, and meet errors they cannot prevent. Exception handling lets them recover.
@@ -206,6 +286,33 @@ except ZeroDivisionError:
 ```
 **When to use it:** for events outside your control. If you can test for the problem first, such as an empty box, a simple IF may be clearer.
 Do not hide errors: say what went wrong and what the user can do.
+
+## Worked example: ask again until it is right
+```
+ok = False
+while not ok:
+    try:
+        age = int(input("Age? "))
+        ok = True
+    except ValueError:
+        print("Please type a whole number.")
+print("Next year:", age + 1)
+```
+If the user types `ten`, `int` raises **ValueError**, the last line in `try` is skipped, and the loop goes round again.
+!warn A bare `except:` hides every mistake, even your own. Name the exception you expect.
+
+## Worked example: a random file
+```
+OPENFILE "stock.dat" FOR RANDOM
+Address <- ItemCode MOD 1000
+SEEK "stock.dat", Address
+GETRECORD "stock.dat", Item
+Item.Quantity <- Item.Quantity - 1
+SEEK "stock.dat", Address
+PUTRECORD "stock.dat", Item
+CLOSEFILE "stock.dat"
+```
+SEEK is used **twice**, because reading a record moves the pointer on to the next one.
 >>>
 W: Opening with "w" wipes the file at once, even if you write nothing.
 W: Put in the try block only the code that may fail.
@@ -215,8 +322,13 @@ M: Why exception handling is used :: the program **does not crash**; it gives a 
 M: SEEK :: moves the file pointer to the **address** of a record in a **random file**
 C: What does open("log.txt", "a") do? | reads the file | wipes the file | *lets you add to the end | deletes it | "a" is append.
 C: int("twelve") raises which exception in Python? | FileNotFoundError | *ValueError | ZeroDivisionError | none | The text is not a number.
-C: How is one record added to a sequential file in the right place? | write at the end | SEEK and write | *copy to a new file, putting the record in its place | sort the disk | Records cannot be pushed apart.
+C: How is one record added to a sequential file in the right place? | write at the end | SEEK and write | *copy to a new file, putting the record in its place | open the file for APPEND and write the record | Records cannot be pushed apart.
 C: Which event is the best reason for exception handling? | a FOR loop ends | *a network connection fails while reading | a variable is 0 at the start | a function returns | It is outside the program's control.
+C: Why is SEEK used again before PUTRECORD? | the file was closed | it sorts the file | it deletes the old record | *reading moved the pointer on | The record must go back to the same place.
+C: What happens to the lines after an error in a try block? | *they are skipped and the except block runs | they run after the except block has finished | they are deleted | they run first | Control jumps to the handler.
+C: Which exception is raised for a file that does not exist? | ValueError | ZeroDivisionError | *FileNotFoundError | IndexError | It can be caught by name.
+C: Which mode allows records to be read and written in any order? | APPEND | *RANDOM | WRITE | READ | SEEK moves to an address.
+C: What is a benefit of exception handling? | errors never happen | *the program can recover and go on | the code runs in parallel | no testing is needed | The user sees a helpful message, not a crash.
 Q: [6] Write program code that asks the user for a file name, counts the lines in the file and outputs the number. If the file does not exist, the program must output a suitable message.
 + inputs the file name :: input(|readline(
 + try block :: try
@@ -234,3 +346,17 @@ A: `file.close()`
 A: `print(count)`
 A: `except FileNotFoundError:`
 A: `print("The file was not found.")`
+Q: [5] Write program code that asks for two numbers and outputs the first divided by the second. It must handle text that is not a number, and division by zero.
++ try block :: ~try
++ input changed to numbers :: ~float(input|~int(input
++ division and output :: ~/
++ handles ValueError :: ~exceptvalueerror
++ handles ZeroDivisionError :: ~exceptzerodivisionerror
+A: try:
+A:     a = float(input("First? "))
+A:     b = float(input("Second? "))
+A:     print(a / b)
+A: except ValueError:
+A:     print("Please type numbers.")
+A: except ZeroDivisionError:
+A:     print("You cannot divide by zero.")

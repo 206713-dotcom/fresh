@@ -32,7 +32,7 @@ const gear = (r, teeth, h) => Array.from({length: teeth * 4}, (_, i) => {
   return [d * Math.cos(a), d * Math.sin(a)];
 });
 
-function pen({yaw = 32, pitch = 20, dist = 1500, soft = true} = {}) {
+export function pen({yaw = 32, pitch = 20, dist = 1500, soft = true} = {}) {
   const a = yaw * Math.PI / 180, p = pitch * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(p), sp = Math.sin(p);
   let M = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], T = [0, 0, 0], ids = 0;
   const body = [], defs = [], shade = [], box = [1e9, 1e9, -1e9, -1e9];
@@ -532,6 +532,8 @@ export const questArt = id => QUEST_ART[id] ?? 'safe';
 const pictures = new Map();
 const blank = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 3%22/%3E';
 export const pic = (name, cls = '') => `<img class="pq-pic ${cls}" src="${pictures.get(name) ?? blank}" ${pictures.has(name) ? '' : `data-art="${name}" `}alt="" decoding="async" draggable="false">`;
+// The top of a page: its own object in front, with the one before it and the one after it (or two that go with it) standing by.
+export const stage = names => `<div class="pq-stage" aria-hidden="true">${names.map((n, i) => n ? pic(n, i === 1 ? 'is-own' : 'is-by') : '<span></span>').join('')}</div>`;
 function picture(name) {
   if (!pictures.has(name)) pictures.set(name, URL.createObjectURL(new Blob([art(name).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')], {type: 'image/svg+xml'})));
   return pictures.get(name);

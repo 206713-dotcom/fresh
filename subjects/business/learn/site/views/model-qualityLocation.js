@@ -23,7 +23,7 @@
     const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); return { g, w, h };
   }
   function txt(g, s, x, y, col, px, al, w) {
-    g.fillStyle = col; g.font = `${w || 500} ${px}px Jost, system-ui, sans-serif`;
+    g.fillStyle = col; g.font = `${w || 500} ${Math.max(12, px)}px Jost, system-ui, sans-serif`;
     g.textAlign = al || 'left'; g.textBaseline = 'middle'; g.fillText(s, x, y);
   }
   function rr(g, x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
@@ -34,7 +34,7 @@
     g.restore();
   }
   function pill(g, s, xRight, yMid, col, px) {
-    g.save(); g.font = `600 ${px}px Jost, system-ui, sans-serif`;
+    g.save(); g.font = `600 ${Math.max(12, px)}px Jost, system-ui, sans-serif`;
     const tw = g.measureText(s).width + 16, x = xRight - tw, y = yMid - 10;
     g.globalAlpha = 0.16; g.fillStyle = col; rr(g, x, y, tw, 20, 10); g.fill();
     g.globalAlpha = 1; g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x + tw / 2, yMid + 0.5);
@@ -68,7 +68,7 @@
   }
   /* Draw wrapped text; returns the number of lines drawn. */
   function wrap(g, s, x, y, maxW, lh, col, px, weight) {
-    g.save(); g.font = `${weight || 500} ${px}px Jost, system-ui, sans-serif`;
+    g.save(); g.font = `${weight || 500} ${Math.max(12, px)}px Jost, system-ui, sans-serif`;
     const words = s.split(' '), lines = []; let cur = '';
     words.forEach(wd => { const t = cur ? cur + ' ' + wd : wd; if (cur && g.measureText(t).width > maxW) { lines.push(cur); cur = wd; } else cur = t; });
     if (cur) lines.push(cur); g.restore();

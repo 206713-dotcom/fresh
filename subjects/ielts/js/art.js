@@ -7,7 +7,10 @@
      IELTSArt.mark(id)                its small sign
      IELTSArt.lesson(lessonId, skill) a small drawing for each lesson
      IELTSArt.cover(testId)           the cover of a practice test, drawn from its three passages
-   Light comes from the upper left. Colours: PAL below, the same five hues as --listen … --lang in look.css. */
+     IELTSArt.topic(hash, skill)      the drawing of a topic (one of its lessons')
+     IELTSArt.scene(skill, id, n)     the wide scene at the top of a page: the skill's place, with the drawing of lesson id (or of the skill)
+     IELTSArt.tool(name)              glossary, cards, study, about; toolScene(name) is its wide scene
+   Light comes from the upper left. Colours: PAL below, the same five hues as --listen … --lang in ielts.css and calm.css. */
 (function (root) {
   'use strict';
   // d dark, m the hue, l light, p pale
@@ -19,7 +22,7 @@
   const ID = { L: 'listen', R: 'read', W: 'write', S: 'speak' }, AMB = '#ffb52e', AMD = '#e08f12', CREAM = '#fff6e2', CORAL = '#ef6a45', NIGHT = '#06302e';
   const F = 'font-family="Jost, system-ui, sans-serif"';
   let uid = 0;
-  const svg = (w, h, body, cls, par) => `<svg class="art ${cls || ''}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="${par || 'xMidYMid meet'}" aria-hidden="true" focusable="false">${body}</svg>`;
+  const svg = (w, h, body, cls, par) => `<svg class="art ${cls || ''}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="${par || 'xMidYMid meet'}" aria-hidden="true" focusable="false" data-fz-no="1">${body}</svg>`;
   const R = (x, y, w, h, f, r, more) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"${r ? ` rx="${r}"` : ''} fill="${f}"${more ? ' ' + more : ''}/>`;
   const C = (x, y, r, f, more) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${more ? ' ' + more : ''}/>`;
   const P = (d, f, more) => `<path d="${d}" fill="${f}"${more ? ' ' + more : ''}/>`;
@@ -93,7 +96,7 @@
   const land = stairsBand => university + ferry + quay + stairs(stairsBand);
   function climb(o) {
     const b = (o && o.band) || 6.5, v = (o && o.view) || '0 0 1280 640', label = !(o && o.plain);
-    return `<svg class="art climb" viewBox="${v}" preserveAspectRatio="${(o && o.par) || 'xMaxYMax slice'}" aria-hidden="true" focusable="false">${backdrop()}${plane(914, 126, .72)}${land(b)}
+    return `<svg class="art climb" viewBox="${v}" preserveAspectRatio="${(o && o.par) || 'xMaxYMax slice'}" aria-hidden="true" focusable="false" data-fz-no="1">${backdrop()}${plane(914, 126, .72)}${land(b)}
       <g class="walker" style="transform:${place(b)}">${student}${label ? `<g class="pin">${P('M-31 -139a9 9 0 0 1 9 -9h47a9 9 0 0 1 9 9v22a9 9 0 0 1 -9 9h-15l-8 9 -8 -9h-16a9 9 0 0 1 -9 -9z', AMB)}<text class="pin-t" x="2" y="-119" font-size="26" font-weight="600" ${F} fill="#3a2500" text-anchor="middle">${fmt(b)}</text></g>` : ''}</g></svg>`;
   }
   function moveTo(el, b) {
@@ -134,6 +137,7 @@
   const WAVE = [18, 34, 58, 26, 72, 44, 96, 60, 120, 76, 104, 48, 84, 40, 64, 28, 50, 22, 32, 14];
   const person = (x, y, k, flip, skin, hair, top, topD, long) => `<g transform="translate(${x} ${y}) scale(${flip ? -k : k} ${k})">${P('M-46 92q-6 -58 22 -70q22 -9 44 2q26 13 26 68z', top)}${P('M-46 92q-6 -58 22 -70l10 -3q-20 30 -14 73z', topD)}${P('M-10 4h22v24q-12 9 -22 0z', skin[1])}
     ${long ? P('M-28 -20q-4 -38 28 -40q22 -1 27 20l-10 6 -22 60q-22 0 -23 -46z', hair) : ''}${P('M-20 -22q0 -26 24 -26q20 0 21 22l5 11 -5 3q0 20 -15 20q-30 0 -30 -30z', skin[0])}${P(long ? 'M-24 -18q-4 -36 26 -38q24 -1 25 20q-18 0 -26 -8q-6 20 -16 30z' : 'M-24 -16q-6 -40 26 -41q24 0 24 21q-14 2 -26 -4q-2 14 -10 16l-3 12z', hair)}${C(17, -18, 2.4, '#2b1a14')}${S('M18 -5q-4 4 -9 2', '#a8553b', 2.6)}</g>`;
+  const shade = (x, y, rx, ry) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#03201f" opacity=".28"/>`;
   const SKILL = {
     listen(c) {
       return WAVE.map((h, i) => R(6 + i * 15.8, 128 - h / 2, 7, h, i > 6 && i < 13 ? AMB : c.l, 3.5, i > 6 && i < 13 ? '' : 'opacity=".55"')).join('')
@@ -141,7 +145,7 @@
         + R(48, 122, 40, 84, c.d, 18) + R(232, 122, 40, 84, c.d, 18) + R(70, 118, 30, 92, CREAM, 15) + R(220, 118, 30, 92, '#e2d1ab', 15) + R(74, 126, 7, 74, '#fff', 3.5) + R(54, 136, 6, 54, c.l, 3) + S('M252 206q2 24 -22 26t-40 8', c.d, 6);
     },
     read(c) {
-      return P('M40 0h26l-6 34h-16z', c.d) + P('M14 34h78l30 40h-116z', CREAM) + P('M14 34h16l-14 40h-10z', '#fff') + P('M8 74h114l176 142h-330z', '#ffe9b0', 'opacity=".16"')
+      return ''
         + P('M24 214q136 -20 272 0q-136 22 -272 0z', c.d, 'opacity=".55"') + P('M22 98l138 14 138 -14v104l-138 14 -138 -14z', c.d)
         + P('M30 88q70 -14 130 14v104q-60 -26 -130 -12z', '#fffaf0') + P('M290 88q-70 -14 -130 14v104q60 -26 130 -12z', '#f1e4c6') + P('M160 102q-12 -7 -28 -11v104q16 4 28 11z', '#dccba4') + P('M160 102q12 -7 28 -11v104q-16 4 -28 11z', '#d2bf95')
         + [0, 1, 2, 3, 4, 5].map(i => S(`M46 ${106 + i * 14}q40 -6 ${i === 5 ? 46 : 78} 6`, i === 2 ? AMB : c.l, i === 2 ? 11 : 4.5)).join('') + [0, 1, 2, 3, 4, 5].map(i => S(`M274 ${106 + i * 14}q-40 -6 ${i === 4 ? -50 : -78} 6`, c.l, 4.5)).join('')
@@ -261,5 +265,50 @@
   };
   const cover = id => COVER[id] ? svg(480, 220, COVER[id](), 'cover-art', 'xMidYMid slice') : room();
 
-  root.IELTSArt = { climb, moveTo, room, skill, mark, lesson, cover, key };
+  const TOPIC = { 'listening-t1': 'l-1-1', 'listening-t2': 'l-2-3', 'listening-t3': 'l-3-1', 'reading-t1': 'r-1-2', 'reading-t2': 'r-2-1', 'writing-t1': 'w-1-1', 'writing-t2': 'w-2-2', 'writing-t3': 'w-3-1', 'speaking-t1': 's-1-1', 'language-t1': 'g-1-1', 'language-t2': 'g-2-2' };
+  const topic = (hash, sk) => lesson(TOPIC[hash], sk);
+
+  /* ---------- the tools: their cards and the tops of their pages (the Test Room is room()) ---------- */
+  const card = (x, y, a, f, more) => `<g transform="translate(${x} ${y}) rotate(${a})">${R(-46, -58, 98, 126, 'rgba(18,56,74,.16)', 12)}${R(-52, -64, 98, 126, f, 12)}${more || ''}</g>`;
+  const TOOL = {
+    glossary: ['4 6 232 172', () => shade(120, 166, 104, 9) + P('M34 30q46 -14 84 10v122q-38 -22 -84 -8z', '#fffaf0') + P('M206 30q-46 -14 -84 10v122q38 -22 84 -8z', '#f1e4c6') + P('M34 30v124q46 -14 86 9q40 -23 86 -9V30h10v134q-54 -8 -92 6h-8q-38 -14 -92 -6V30z', '#0f5e57')
+      + T(52, 78, 40, '#0f766e', 'Aa') + lines(52, 96, [50, 44, 50, 30], 13, '#9fd3c8', 5) + [['A', CORAL], ['K', AMB], ['S', '#45b7a8']].map(([t, f], i) => R(204, 40 + i * 34, 26, 28, f, 5) + T(217, 60 + i * 34, 17, '#fff', t, MID)).join('') + lines(138, 52, [50, 40], 13, '#d2bf95', 5) + R(138, 80, 52, 14, AMB, 4) + lines(138, 104, [48, 52, 34], 13, '#d2bf95', 5)],
+    cards: ['10 8 260 172', () => shade(140, 170, 110, 8) + card(84, 96, -14, '#77abe2', lines(-34, -36, [56, 40], 14, '#fff', 6)) + card(136, 90, -1, '#cf92cc', lines(-34, -36, [56, 40], 14, '#fff', 6)) + card(192, 94, 11, '#fffaf0', T(-3, -14, 25, '#0f5e57', 'skim', MID) + R(-36, 0, 66, 3, '#d9ecE7') + lines(-34, 14, [62, 50, 34], 13, '#9fd3c8', 6))],
+    study: ['8 4 244 184', () => shade(128, 178, 100, 9) + R(46, 24, 134, 152, '#0f5e57', 12) + R(54, 34, 118, 134, '#fffaf0', 6) + R(88, 12, 50, 24, '#d9c391', 7) + C(113, 20, 5, '#fffaf0')
+      + [['#0f766e', 72], ['#2360a5', 58], ['#8a3f8a', 40], ['#b34a24', 64]].map(([f, w], i) => R(66, 56 + i * 27, 12, 12, f, 4) + R(86, 58 + i * 27, 76, 8, '#e6ece9', 4) + R(86, 58 + i * 27, w, 8, f, 4)).join('') + C(200, 128, 40, 'rgba(18,56,74,.16)') + C(196, 124, 40, AMB) + S('M178 125l12 13 25 -28', '#3a2500', 9)],
+    about: ['1022 24 282 274', () => university]
+  };
+  const tool = k => TOOL[k] ? `<svg class="art tool-art" viewBox="${TOOL[k][0]}" aria-hidden="true" focusable="false" data-fz-no="1">${TOOL[k][1]()}</svg>` : room();
+
+  /* ---------- a wide scene for the top of a page, 1200 by 320: the skill's own place at night, the drawing large on the right.
+     Words lie over its left half, so nothing that matters is drawn there. n moves the place a little, so no two pages match ---------- */
+  const moon = (x, y, r, c) => C(x, y, r * 1.5, c, 'opacity=".12"') + C(x, y, r, c) + C(x - r * .3, y - r * .2, r * .16, '#000', 'opacity=".06"') + C(x + r * .25, y + r * .3, r * .22, '#000', 'opacity=".06"');
+  const dim = (c, o) => { const id = 'dm' + (++uid); return `<defs><linearGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset=".4" stop-color="${c}" stop-opacity="${o}"/></linearGradient></defs>` + R(620, 0, 580, 320, `url(#${id})`); };
+  const PLACE = {
+    // a harbour at night, sound going out over the water
+    listen: (c, n) => { const x = 610 + n * 34; return R(0, 0, 1200, 320, '#06393a') + R(0, 0, 1200, 90, '#052f32') + moon(x, 74, 38, '#ffe6a6') + stars([[520, 30, 2], [700, 26], [742, 90, 2], [820, 22], [1010, 30, 2], [1100, 20], [1170, 64, 2], [560, 120]])
+      + P('M380 214q140 -54 280 -28t260 -20 280 10v60H380z', '#0d5a55') + P('M380 226q180 -30 360 -12t460 -16v40H380z', '#0a4a47') + R(0, 226, 1200, 100, '#0b6660') + R(0, 262, 1200, 60, '#095651')
+      + [[x - 34, 234, 70], [x - 22, 244, 48], [x - 28, 254, 58]].map(a => R(a[0], a[1], a[2], 4, '#ffe0a0', 2, 'opacity=".75"')).join('') + [[470, 252, 60], [760, 246, 50], [900, 292, 90], [560, 290, 80], [1100, 250, 70]].map(a => R(a[0], a[1], a[2], 3, '#4bb3a5', 1.500, 'opacity=".7"')).join('')
+      + `<g transform="translate(${680 + n * 12} 236) scale(.72)">${ferry.replace('translate(436 452)', 'translate(0 0)')}</g>` + [110, 150, 190].map((r, i) => C(1015, 150, r, 'none', `stroke="#2f9a8c" stroke-width="5" opacity="${.5 - i * .13}"`)).join(''); },
+    // the shelves of a library
+    read: (c, n) => { let s = R(0, 0, 1200, 320, '#0b2348'); const cs = ['#1b4a85', '#2c68ad', '#16396b', '#4c8ccf', '#223f74', '#d99a34', '#1f5a9c', '#b9543a']; [[96], [204], [312]].forEach(([y], r) => { let x = 400, i = r * 5 + n * 3; while (x < 1200) { const w = 15 + (i * 7) % 13, h = 58 + (i * 11) % 27; if ((i * 5 + r) % 17 === 3) { s += `<g transform="rotate(-13 ${x + w} ${y})">${R(x + 6, y - h, w, h, cs[i % 8], 2)}</g>`; x += w + 24; } else { s += R(x, y - h, w, h, cs[(i * 3 + r) % 8], 2) + R(x + 3, y - h + 9, w - 6, 4, '#ffe9bd', 1, 'opacity=".55"') + R(x + 3, y - 15, w - 6, 3, '#ffe9bd', 1, 'opacity=".4"'); x += w + 2; } i++; } s += R(380, y, 840, 11, '#8a5a2c') + R(380, y, 840, 3, '#c98d4c'); });
+      return s + dim('#0b2348', .5); },
+    // a desk under a tall window, the city outside
+    write: (c, n) => { const x = 560 + n * 26; const win = `M${x} 262V116a92 92 0 0 1 184 0V262z`; let t = ''; [[0, 36, 74], [40, 30, 110], [74, 42, 58], [120, 28, 96], [152, 34, 66]].forEach(([a, w, h], i) => { t += R(x + a, 262 - h, w, h, i % 2 ? '#4a1f55' : '#5b2a66'); for (let k = 0; k < 6; k++) t += (k + i) % 3 ? R(x + a + 6 + (k % 2) * 13, 262 - h + 10 + (k >> 1) * 18, 7, 9, '#ffcf6b') : ''; });
+      return R(0, 0, 1200, 320, '#3a1244') + R(0, 262, 1200, 60, '#6d3a1e') + R(0, 262, 1200, 6, '#a86a38') + P(`M${x - 14} 262V116a106 106 0 0 1 212 0V262z`, '#290a31') + P(win, '#8b3f7c') + P(`M${x} 262V190h184v72z`, '#c7607a') + moon(x + 64, 96, 30, '#ffe6a6') + t + S(`M${x + 92} 24V262M${x} 160h184`, '#290a31', 6)
+        + `<g transform="translate(${x - 64} 262)">${R(-17, -40, 34, 40, '#2360a5', 4)}${R(-17, -40, 34, 8, '#77abe2', 3)}${S('M-8 -40L-14 -84M2 -40V-92M10 -40L18 -80', '#ffb52e', 6)}</g>` + R(790, 252, 60, 10, '#ef6a45', 2) + R(796, 242, 52, 10, '#ffb52e', 2); },
+    // a warm room at dusk, lamps over the table
+    speak: (c, n) => { let s = R(0, 0, 1200, 320, '#5a1c0c') + R(0, 250, 1200, 70, '#3c1006'); for (let i = 0; i < 5; i++) { const x = 440 + i * 158 + n * 14; s += P(`M${x} 250V108a58 58 0 0 1 116 0V250z`, '#3c1006') + P(`M${x + 8} 250V110a50 50 0 0 1 100 0V250z`, '#e2743a') + R(x + 8, 196, 100, 54, '#f6b061') + [0, 1, 2, 3].map(k => R(x + 10 + k * 25, 250 - [40, 66, 30, 52][(k + i) % 4], 22, [40, 66, 30, 52][(k + i) % 4], '#8c3414')).join('') + S(`M${x + 58} 60V250M${x + 8} 150h100`, '#3c1006', 4); if (i % 2 === 0) s += S(`M${x + 137} 0V36`, '#2a0a04', 4) + P(`M${x + 115} 60q4 -26 22 -26t22 26z`, '#ffb52e') + C(x + 137, 62, 7, '#fff3cf'); }
+      return s + dim('#4a1509', .62); },
+    // hills made of letters
+    lang: (c, n) => R(0, 0, 1200, 320, '#3b2b05') + moon(600 + n * 40, 74, 36, '#ffe6a6') + [['A', 430, 250, 190, '#5d460c', -8], ['g', 560, 236, 210, '#6f5410', 6], ['&amp;', 690, 270, 200, '#5d460c', -4], ['b', 830, 210, 230, '#6f5410', 8], ['?', 960, 270, 230, '#5d460c', -10], ['M', 1040, 240, 220, '#6f5410', 5]].map(([t, x, y, s, f, a]) => `<g transform="rotate(${a} ${x} ${y})">${T(x, y, s, f, t)}</g>`).join('') + P('M0 270q300 -46 620 -20t580 -26v110H0z', '#8a6a18') + P('M0 296q340 -34 640 -14t560 -12v60H0z', '#a8842a')
+  };
+  function scene(sk, id, n) {
+    const k = key(sk), c = PAL[k], big = !LESSON[id];
+    return svg(1200, 320, PLACE[k](c, n || 0) + (big ? `<svg x="800" y="8" width="390" height="304" viewBox="0 0 320 240">${SKILL[k](c)}</svg>` : `<svg x="756" y="14" width="430" height="290" viewBox="0 0 200 130">${LESSON[id](c)}</svg>`), 'scene-art', 'xMaxYMid slice');
+  }
+  // the scene of a page that belongs to no skill: the harbour, with its own drawing
+  const toolScene = k => svg(1200, 320, PLACE.listen(PAL.listen, 3).replace(/<circle[^>]*stroke="#2f9a8c"[^>]*>/g, '') + `<svg x="800" y="16" width="380" height="288" viewBox="${TOOL[k][0]}">${TOOL[k][1]()}</svg>`, 'scene-art', 'xMaxYMid slice');
+
+  root.IELTSArt = { climb, moveTo, room, skill, mark, lesson, topic, cover, tool, scene, toolScene, key, TOPIC };
 })(window);

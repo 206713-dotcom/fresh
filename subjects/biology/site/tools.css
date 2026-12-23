@@ -274,3 +274,4 @@ input.sr:focus-visible + *, .bt-file:focus-within { outline: 3px solid var(--sun
   .bt-nav, .bt-covf, .bt-covact, .bt-covjump, .crumbs, .bt-cov > .hm-row { display: none !important; }
   .bt-cov, .bt-obj { break-inside: avoid; box-shadow: none; }
 }
+@media (max-width: 620px) { .bt-page .bt-olinks .bt-ol { min-height: 40px; } }

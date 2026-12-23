@@ -105,7 +105,7 @@ const SITE = {
   python: { site: 'PyQuest', prefix: ['subjects/pyquest/', 'subjects/python.html'], aka: ['python', 'pyquest', 'coding', 'programming', 'code', 'code lab'], levels: 'Python lessons, challenges and a browser-based Code Lab.' },
   'design-and-technology': { site: 'Blueprint', prefix: ['subjects/design-and-technology/'], aka: ['dt', 'd&t', 'd and t', 'design and technology', 'design technology', 'design tech', 'blueprint', 'rm revise', 'resistant materials', 'product design', '0445'], levels: 'Cambridge IGCSE 0445: the 2027 exam (Resistant Materials) or 2028–30 (Materials), chosen with the exam-year switch in the top bar.' },
   geography: { site: 'Fresh Geography', prefix: ['subjects/geography.html'], aka: ['geography', 'geog', 'geo', '0460'] },
-  history: { site: 'The Gallery', prefix: ['subjects/history.html'], aka: ['history', 'hist', 'the gallery', '0470'] },
+  history: { site: 'History', prefix: ['subjects/history.html'], aka: ['history', 'hist', 'the gallery', '0470'] },
   sociology: { site: 'Fresh Sociology', prefix: ['subjects/sociology/', 'subjects/sociology.html'], aka: ['sociology', 'soc', 'socio', 'fresh sociology', '0495', '9699'], levels: 'KS3, IGCSE 0495, AS and A Level (9699), chosen with the stage tabs.' },
   music: { site: 'Score Room', prefix: ['subjects/music/'], aka: ['music', 'igcse music', 'score room', 'listening', 'notation', 'composing', '0410'], levels: 'Cambridge IGCSE Music 0410: notation and theory chapters, a listening lab, exam-style practice and a score writer.' },
   drama: { site: 'Drama', prefix: ['subjects/drama/'], aka: ['drama', 'igcse drama', 'theatre', 'acting', 'devising', '0411'], levels: 'Cambridge IGCSE Drama 0411: the elements of drama, performance, staging and design, devising, the written exam and the coursework.' },
@@ -304,7 +304,7 @@ feature('english-language', 'lab', 'Reading Lab', 'subjects/english-reading-lab.
 feature('english-language', 'mistakes', 'Mistake Notebook', 'subjects/english-mistake-notebook.html', 'Save mistakes and track how you fixed them.', 'Open the Mistake Notebook.');
 feature('english-literature', 'lessons', 'English Study Desk', 'english-study-desk/index.html', 'Worked examples, quizzes, exam guides and revision downloads for Literature in English 0475.', 'Open the Study Desk.');
 feature('geography', 'lessons', 'Geography', 'subjects/geography.html', 'Revision notes and quick practice for landscapes, populations and human activity.', 'Open Geography, read a topic, try the quick practice and mark it complete.');
-feature('history', 'lessons', 'The Gallery (History)', 'subjects/history.html', 'History exhibitions, topics, skills, practice, quizzes and mock papers.', 'Open The Gallery and pick an exhibition or topic.');
+feature('history', 'lessons', 'History', 'subjects/history.html', 'History topics and lessons, practice papers, quiz, flashcards, timelines and mock exams.', 'Open History and pick a topic, then a lesson.');
 
 // Biology's investigations and DT's mock papers become searchable items too (below).
 

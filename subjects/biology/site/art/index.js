@@ -3,7 +3,7 @@
 // diagrams is needed, so the drawings never slow the first page down.
 import {ART_MAP, ART_FILE} from './map.js?v=1';
 const files = {};
-const load = f => files[f] || (files[f] = import(`./${f}.js?v=1`).then(m => m.ART || {}, () => ({})));
+const load = f => files[f] || (files[f] = import(`./${f}.js?v=2`).then(m => m.ART || {}, () => ({})));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 export const keysFor = lessonId => ART_MAP[lessonId] || [];
 export async function get(keys) {

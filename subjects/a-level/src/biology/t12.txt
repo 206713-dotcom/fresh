@@ -42,6 +42,16 @@ Put germinating seeds or blowfly larvae in a sealed tube joined to a capillary t
 2. **Without soda lime**, same time and temperature: the change in volume, *y*, is the difference between O_{2} taken in and CO_{2} given out.
 !eq RQ = [[x − y|x]] | y is positive when the volume falls. If the volume does not change, y = 0 and RQ = 1.
 The volume moved is the distance the liquid moves × πr², where r is the radius of the tube.
+
+## Worked example: calculating RQ
+RQ = volume of CO₂ given out ÷ volume of O₂ taken in.
+1. For glucose: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O, so RQ = 6 ÷ 6 = **1.0**.
+2. For oleic acid: C₁₈H₃₄O₂ + 25.5O₂ → 18CO₂ + 17H₂O, so RQ = 18 ÷ 25.5 = **0.71**.
+3. Germinating seeds take in 20 mm³ of oxygen and give out 17 mm³ of carbon dioxide a minute: RQ = **0.85**, so perhaps a mixture of carbohydrate and lipid, or protein.
+An RQ **above 1** means that some respiration is anaerobic, since carbon dioxide is made with no oxygen used.
+
+## Why lipid holds more energy
+Lipid has more **C–H bonds** in each gram, so it supplies more hydrogen to reduced NAD and FAD. More hydrogen means more ATP in oxidative phosphorylation. It also makes more water, which helps desert animals.
 >>>
 W: Energy is never "made" or "produced". ATP is made; energy is released or transferred.
 W: ATP is not a long-term store. Cells store energy as glycogen, starch or lipid.
@@ -53,6 +63,11 @@ C: Which molecule has the most energy per gram? | glucose | protein | starch | *
 C: What does soda lime do in a respirometer? | absorbs oxygen | *absorbs carbon dioxide | gives out oxygen | keeps temperature steady | So the change in volume is due to oxygen alone.
 C: What does an RQ of 1.4 for yeast suggest? | it is respiring lipid | it is respiring protein | *some respiration is anaerobic | it has stopped respiring | Extra carbon dioxide comes from ethanol fermentation.
 C: Which is an anabolic reaction? | digestion of starch | *protein synthesis | hydrolysis of ATP | glycolysis | Anabolic reactions build larger molecules.
+C: A tissue uses 30 cm³ of oxygen and gives out 21 cm³ of carbon dioxide. What is being respired? | *mostly lipid | mostly carbohydrate | only protein | nothing, as the RQ is above 1 | RQ = 0.7.
+C: Which process needs ATP? | osmosis into a root hair | *active transport of sodium ions | diffusion of oxygen | evaporation from a leaf | It moves ions against their gradient.
+C: Where is ATP made by substrate-linked phosphorylation? | the electron transport chain only | the light-dependent stage | *glycolysis and the Krebs cycle | the nucleus | A phosphate passes directly from a molecule to ADP.
+C: What makes up a molecule of ATP? | *adenine, ribose and three phosphates | adenine, deoxyribose and two phosphates | uracil, ribose and three phosphates | adenine, glucose and three phosphates | It is a phosphorylated nucleotide.
+C: Why does the liquid in a respirometer move towards the organisms when soda lime is present? | *oxygen is taken in and carbon dioxide is absorbed | carbon dioxide is given out | the air gets warmer | water is made | The volume of gas falls.
 Q: [4] Explain why ATP is suitable as the universal energy currency.
 + hydrolysed easily to release energy at once :: hydrolys
 + releases energy in small amounts, so little is wasted :: small amount|small packet|30.5|little waste
@@ -65,6 +80,12 @@ Q: [3] Seeds in a respirometer with soda lime take in 12 mm³ of oxygen a minute
 + RQ = 9 ÷ 12 = 0.75 :: 0.75
 + mostly lipid, perhaps with some carbohydrate or protein :: lipid|fat|oil
 A: Carbon dioxide given out is 12 − 3 = 9 mm³ a minute. RQ = 9 ÷ 12 = 0.75. This is close to 0.7, so the seeds are respiring mostly lipid.
+Q: [4] Describe how to use a respirometer to compare the rate of respiration of seeds at 15 °C and 25 °C.
++ soda lime or KOH absorbs carbon dioxide :: soda lime|potassium hydroxide|koh|sodium hydroxide
++ measure distance moved by liquid in a set time :: distance|moves|moved
++ water bath and time to settle :: water bath|settle|equilibr|thermostat
++ control tube with glass beads or dead seeds of the same volume :: beads|dead|boiled|control
+A: Put a known mass of seeds in the tube with soda lime, which absorbs carbon dioxide. Leave it in a water bath at 15 °C to settle. Measure the distance that the liquid moves in ten minutes. Repeat at 25 °C. Use a second tube with glass beads as a control for changes in pressure or temperature.
 
 == 12.2 | Glycolysis, the link reaction and the Krebs cycle | Follow the carbon from glucose to carbon dioxide.
 S: Respiration takes hydrogen away from glucose step by step. The first three stages make a little ATP and a lot of reduced NAD and reduced FAD, which carry hydrogen to the final stage.
@@ -98,6 +119,18 @@ Coenzyme A carries the acetyl group to the Krebs cycle and is then used again.
 | 1 ATP, substrate-linked | 2 ATP |
 **Decarboxylation** removes carbon dioxide. **Dehydrogenation** removes hydrogen, which reduces the coenzymes NAD and FAD. These carry hydrogen to the carriers in the inner mitochondrial membrane.
 !key The purpose of these stages is not mainly to make ATP. It is to load NAD and FAD with hydrogen.
+
+## Worked example: adding it all up for one glucose
+| Stage | ATP made directly | Reduced NAD | Reduced FAD | CO₂ |
+| glycolysis | 2 (net) | 2 | 0 | 0 |
+| link reaction | 0 | 2 | 0 | 2 |
+| Krebs cycle | 2 | 6 | 2 | 4 |
+| **total** | **4** | **10** | **2** | **6** |
+All six carbon atoms of glucose leave as carbon dioxide **before** oxygen is used. Oxygen's only job comes at the very end.
+!exam Read whether a question asks "per turn", "per pyruvate" or "per glucose". The Krebs cycle turns **twice** for each glucose.
+
+## The job of coenzyme A
+It carries the 2C acetyl group from the link reaction into the Krebs cycle, drops it off, and goes back for more. Lipids are also broken down to acetyl CoA, so they join the pathway here.
 >>>
 W: Glycolysis is in the cytoplasm, not the mitochondrion.
 W: Everything after fructose bisphosphate splits happens twice for each glucose.
@@ -106,16 +139,27 @@ M: Role of NAD :: **hydrogen carrier**; is **reduced** and takes hydrogen to the
 M: Role of coenzyme A :: carries the **acetyl (2C)** group from the **link reaction** to the **Krebs cycle**
 M: Why glucose is phosphorylated :: makes it **more reactive** (lowers activation energy), so it can be **split**
 C: What is the net gain of ATP in glycolysis for each glucose? | 1 | *2 | 4 | 38 | Four are made but two are used.
-C: What does oxaloacetate combine with in the Krebs cycle? | pyruvate | carbon dioxide | *an acetyl group from acetyl CoA | citrate | 4C + 2C gives citrate, 6C.
+C: What does oxaloacetate combine with in the Krebs cycle? | pyruvate | carbon dioxide | *an acetyl group from acetyl CoA | the carbon dioxide released earlier | 4C + 2C gives citrate, 6C.
 C: How many molecules of CO2 are released from one glucose in the link reaction? | 1 | *2 | 4 | 6 | One for each of the two pyruvates.
 C: What is dehydrogenation? | loss of water | *loss of hydrogen | loss of carbon dioxide | loss of oxygen | The hydrogen passes to NAD or FAD.
 C: In which stage is FAD reduced? | glycolysis | link reaction | *Krebs cycle | all three | One reduced FAD forms for each turn.
+C: How many reduced NAD are made from one glucose before oxidative phosphorylation? | *10 | 6 | 8 | 2 | 2 + 2 + 6.
+C: How many carbon atoms does citrate have? | *6 | 4 | 5 | 2 | 4C oxaloacetate joins 2C acetyl.
+C: Why is glucose phosphorylated at the start of glycolysis? | *to make it reactive and keep it in the cell | to release oxygen | to make carbon dioxide | to reduce NAD | This uses two ATP.
+C: What happens to a 6C molecule in the Krebs cycle? | it gains oxygen gas | it is stored as starch | it becomes glucose | *it loses CO₂ and hydrogen to become 4C again | Decarboxylation and dehydrogenation take place.
+C: Which stage does not need a mitochondrion? | the link reaction | the Krebs cycle | *glycolysis | oxidative phosphorylation | It happens in the cytoplasm.
 Q: [4] Outline what happens to pyruvate in the link reaction.
 + it enters the matrix of the mitochondrion :: matrix|mitochondri
 + carbon dioxide is removed, decarboxylation :: decarboxylat|carbon dioxide
 + hydrogen is removed, NAD is reduced :: reduced nad|dehydrogenat|hydrogen
 + the acetyl group combines with coenzyme A :: coenzyme a|acetyl
 A: Pyruvate enters the matrix of the mitochondrion. It is decarboxylated, releasing carbon dioxide, and dehydrogenated, so NAD is reduced. The 2C acetyl group combines with coenzyme A to form acetyl CoA.
+Q: [4] Explain why the Krebs cycle stops when there is no oxygen, although it does not use oxygen itself.
++ oxygen is the final electron acceptor :: accept
++ electron transport chain stops :: transport chain|chain stops
++ reduced NAD and FAD not oxidised :: reduced
++ no NAD or FAD to accept hydrogen in the cycle :: no nad|without nad|run out|no free|nad is not
+A: Oxygen is the final electron acceptor. Without it, the electron transport chain stops, so reduced NAD and reduced FAD are not oxidised. The cell soon has no NAD or FAD free to take hydrogen in the Krebs cycle, so its dehydrogenation steps cannot go on.
 
 == 12.3 | Oxidative phosphorylation and anaerobic respiration | Protons, ATP synthase, and what cells do without oxygen. (Syllabus 12.2)
 S: Electrons from hydrogen release energy as they pass along a chain, and that energy pumps protons. When they flow back through ATP synthase, most of the cell's ATP is made. Without oxygen the chain stops, and only glycolysis can go on.
@@ -158,6 +202,19 @@ In anaerobic respiration glucose is only **partly broken down**, so much energy 
 ## Two practicals
 **Yeast and a redox indicator.** DCPIP and methylene blue are blue when oxidised and colourless when reduced. They accept hydrogen from respiring yeast in place of NAD, so the faster the blue disappears, the faster the respiration. Change the temperature or the concentration of glucose and keep all else the same.
 **Respirometer.** With soda lime in the tube, measure oxygen uptake by seeds or larvae at different temperatures, leaving time at each for them to adjust.
+
+## Worked example: how efficient?
+Aerobic respiration of glucose can make about 32 ATP, and lactate fermentation 2. If a cell needs 640 ATP in a moment, that takes 20 glucose with oxygen or **320** without. This is why muscles tire and yeast grows slowly without oxygen.
+
+## Three poisons, one chain
+| Poison | What it does | Result |
+| cyanide | blocks the last carrier | electrons stop, no ATP, oxygen use falls |
+| a proton leak (an uncoupler) | lets H⁺ pass through the membrane | heat but little ATP, oxygen use rises |
+| a blocker of ATP synthase | stops H⁺ flowing back | gradient builds up, chain slows |
+Brown fat uses a natural leak to keep babies warm.
+
+## What happens to the lactate?
+It goes in the blood to the **liver**, where some is changed back to pyruvate and glucose. This needs oxygen, the **oxygen debt**. Yeast cannot reverse its pathway, because the carbon dioxide has gone.
 >>>
 W: Oxygen is used at the very end only. It does not join with carbon to make the carbon dioxide.
 W: Protons are pumped out of the matrix and diffuse back into it. Do not reverse this.
@@ -170,6 +227,12 @@ C: What happens to DCPIP in respiring yeast? | it is oxidised and turns blue | *
 C: Which substance is reduced in ethanol fermentation? | pyruvate | ethanol | *ethanal | carbon dioxide | Ethanal accepts hydrogen from reduced NAD.
 C: A poison makes the inner membrane leaky to protons. What happens? | more ATP is made | *less ATP is made | electrons stop at once | glycolysis stops | The gradient is lost, so few protons pass through ATP synthase.
 C: What is aerenchyma? | thick bark | *tissue with large air spaces | a type of root hair | an enzyme | It lets oxygen reach submerged roots.
+C: Cyanide blocks the last electron carrier. What happens to oxygen uptake? | it rises | it stays the same | *it falls | it doubles, then stays high | Oxygen is no longer reduced to water.
+C: Why is lactate made in a muscle without oxygen? | to release carbon dioxide | *to turn reduced NAD back to NAD | to make more glucose | to remove protons from the matrix | Glycolysis needs NAD to go on.
+C: Through which protein do protons return to the matrix? | dehydrogenase | *ATP synthase | haemoglobin | pyruvate kinase | Their flow drives the making of ATP.
+C: In the DCPIP or methylene blue practical, what does a faster colour loss show? | *a faster rate of respiration | the yeast is dead | less hydrogen is released | photosynthesis | The dye takes hydrogen from respiration.
+C: Which gives carbon dioxide? | lactate fermentation | glycolysis alone | *ethanol fermentation | the movement of protons | Pyruvate loses CO₂ to become ethanal.
+C: What is the final electron acceptor in aerobic respiration? | NAD | *oxygen | water | pyruvate | It joins electrons and protons to form water.
 Q: [6] Describe how ATP is made in oxidative phosphorylation.
 + reduced NAD and FAD release hydrogen :: reduced nad|reduced fad|release hydrogen
 + which splits into protons and electrons :: electrons
@@ -185,3 +248,9 @@ Q: [4] Explain how rice plants are adapted to grow with their roots under water.
 + cells tolerate ethanol or break it down with alcohol dehydrogenase :: tolera|dehydrogenase
 + fast stem growth keeps leaves above the surface :: stem|leaves above
 A: Rice has aerenchyma, with large air spaces through which oxygen diffuses down to the roots. Root cells can respire anaerobically by ethanol fermentation, and they tolerate high levels of ethanol. The stems grow quickly, so the leaves stay in the air.
+Q: [4] Compare anaerobic respiration in yeast with that in a mammalian muscle.
++ both begin with glycolysis or make 2 ATP :: glycolysis|2 atp|two atp
++ both reoxidise reduced NAD :: nad
++ yeast makes ethanol and carbon dioxide :: ethanol
++ muscle makes lactate, reversible in the liver :: lactate|lactic
+A: Both begin with glycolysis and gain two ATP for each glucose. Both turn reduced NAD back to NAD. Yeast makes ethanol and carbon dioxide, and this cannot be reversed. Muscle makes lactate with no carbon dioxide, and the liver can change it back.

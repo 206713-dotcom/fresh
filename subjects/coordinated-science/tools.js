@@ -8,7 +8,7 @@ const fmt = n => {
   return String(+n.toPrecision(4));
 };
 
-import {SIMS, mountSim} from './sims.js?v=2';
+import {SIMS, mountSim} from './sims.js?v=3';
 export const CALCS = [
   {id: 'punnett', strand: 'bio', icon: '🧬', name: 'Punnett square', blurb: 'Cross two parents and see every genotype, the phenotype ratio and the probability.', topic: 'B16'},
   {id: 'moles', strand: 'chem', icon: '⚖️', name: 'Moles and Mr', blurb: 'Work out Mr from a formula, then convert between mass and moles.', topic: 'C3'},

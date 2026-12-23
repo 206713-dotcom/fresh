@@ -1,0 +1,40 @@
+/* Fresh: the opening picture of a subject's homepage (Linze, 23 December 2026: "The homepage needs to be like wowwww", "visually
+   appealing and navigatable"). One picture fills the first screen, edge to edge; on it only a small label, the title, one line,
+   one button and the stages. Everything else is in the Menu or below. Loaded after the site's own styles, with wow.js.
+     <section class="wow" style="--wow-sky:…"><div class="wow-scene" aria-hidden="true">…svg or canvas…</div>
+       <div class="wow-copy"><p class="wow-label">…</p><h1>…</h1><p class="wow-line">…</p>
+         <a class="wow-go" href="…">Start learning</a><nav class="wow-pick" aria-label="…"><a href="…">AS Level</a>…</nav></div></section>
+   A site sets on .wow: --wow-sky (what is behind the picture), --wow-ink, --wow-go and --wow-go-ink (the button), --wow-face (the
+   title's font), --wow-top (the height of what is above it). .is-light: dark words on a light picture.
+   In the scene, [data-depth="1…6"] layers drift a little as the page scrolls or the pointer moves (wow.js), and everything that
+   moves stops when the picture is off the screen (.is-away) or when the device asks for less motion. */
+.wow { --wow-ink: #fff; --wow-go: #ffd24a; --wow-go-ink: #14261f; --wow-top: 116px; position: relative; isolation: isolate; display: grid; box-sizing: border-box; min-height: 560px; height: calc(100vh - var(--wow-top) - 34px); height: calc(100svh - var(--wow-top) - 34px); max-height: 1500px; overflow: hidden; color: var(--wow-ink); background: var(--wow-sky, #123); }
+.wow.is-light { --wow-ink: #10242a; --wow-go: #10242a; --wow-go-ink: #fff; }
+.wow-scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; } .wow-scene > :is(svg, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.wow-copy { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: clamp(12px, 1.5vw, 24px); box-sizing: border-box; width: min(52%, 900px); padding: clamp(26px, 5.2vh, 90px) 0 24px max(4vw, calc((100% - 2100px) / 2)); pointer-events: none; } .wow-copy :is(a, button) { pointer-events: auto; }
+.wow.is-mid .wow-copy { align-content: center; }
+.wow .wow-label { margin: 0; font: 500 clamp(15px, 1.25vw, 22px)/1.35 Jost, system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: inherit; }
+.wow h1 { margin: 0; font: 400 clamp(44px, 6.1vw, 132px)/1.0 var(--wow-face, Jost), Jost, system-ui, sans-serif; letter-spacing: -.025em; color: inherit; text-wrap: balance; }
+.wow .wow-line { margin: 0; max-width: 26em; font: 400 clamp(17px, 1.55vw, 28px)/1.42 Jost, system-ui, sans-serif; color: inherit; text-wrap: pretty; }
+.wow-go { display: inline-flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 56px; max-width: 100%; padding: 10px 30px; border: 0; border-radius: 999px; background: var(--wow-go); color: var(--wow-go-ink) !important; font: 500 clamp(18px, 1.45vw, 26px)/1.2 Jost, system-ui, sans-serif; text-decoration: none !important; box-shadow: 0 10px 30px rgba(0, 0, 0, .22); cursor: pointer; transition: transform .18s ease-out; } .wow-go:hover { transform: translateY(-2px); } .wow-go:active { transform: scale(.98); } .wow-go svg { flex: none; width: 1.05em; height: 1.05em; }
+.wow-go span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wow-go b { font-weight: 500; } .wow-go i { font-style: normal; font-weight: 400; } .wow-go i::before { content: "· "; }
+.wow-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; } .wow-pick :is(a, button) { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; padding: 6px 17px; border: 1px solid color-mix(in srgb, var(--wow-ink) 48%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--wow-sky-chip, #0b1b22) 46%, transparent); color: inherit; font: 500 clamp(16px, 1.15vw, 21px)/1.2 Jost, system-ui, sans-serif; text-decoration: none; cursor: pointer; } .wow.is-light .wow-pick :is(a, button) { background: rgba(255, 255, 255, .7); }
+.wow-pick :is(a, button):is(:hover, [aria-pressed="true"]) { background: #fff; color: #10242a; } .wow :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px #10242a; }
+.wow-menu { position: absolute; z-index: 2; top: 16px; right: max(16px, 2vw); }
+.wow-plan { position: absolute; z-index: 2; top: 16px; right: calc(max(16px, 2vw) + 116px); text-decoration: none; }   /* the Planner, beside Menu (put there by nav.js) */
+@media (max-width: 700px) { .wow:has(.wow-plan) .wow-label { width: calc(100vw - 204px); max-width: none; text-wrap: balance; } .wow-plan { right: calc(max(16px, 2vw) + 110px); justify-content: center; width: 44px; padding: 0 !important; } .wow-plan span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (min-width: 2200px) { .wow-plan { right: calc(2vw + 136px); } }
+/* objects of the picture that open a page: they lift, and say their name while pointed at */
+.wow-scene a { cursor: pointer; } .wow-scene .lift { transition: transform .2s ease-out; } .wow-scene a:is(:hover, :focus-visible) .lift { transform: translateY(-8px); } .wow-scene .name { opacity: 0; transition: opacity .15s; pointer-events: none; } .wow-scene a:is(:hover, :focus-visible) .name { opacity: 1; }
+.wow [data-depth] { will-change: transform; } .wow.is-away *, .wow.is-away *::before, .wow.is-away *::after { animation-play-state: paused !important; }
+/* the entrance, once: the words come up, the scene settles */
+@media (prefers-reduced-motion: no-preference) { .wow.is-new .wow-copy > * { animation: wow-up .7s cubic-bezier(.2, .8, .2, 1) backwards; } .wow.is-new .wow-copy > :nth-child(2) { animation-delay: .08s; } .wow.is-new .wow-copy > :nth-child(3) { animation-delay: .16s; } .wow.is-new .wow-copy > :nth-child(n + 4) { animation-delay: .24s; } .wow.is-new .wow-scene { animation: wow-in 1.1s cubic-bezier(.2, .8, .2, 1) backwards; } }
+@keyframes wow-up { from { opacity: 0; transform: translateY(22px); } } @keyframes wow-in { from { opacity: 0; transform: scale(1.035); } }
+@media (prefers-reduced-motion: reduce) { .wow *, .wow *::before, .wow *::after { animation: none !important; transition: none !important; } }
+/* what comes after the picture starts close under it */
+.wow + * { margin-top: 0; }
+@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) { .wow { grid-template-rows: auto minmax(0, 1fr); height: calc(100svh - var(--wow-top) - 20px); min-height: 600px; } .wow-copy { width: auto; gap: 13px; padding: 26px 20px 0; } .wow.is-mid .wow-copy { align-content: start; } .wow h1 { font-size: clamp(42px, 12.4vw, 84px); } .wow .wow-line { font-size: clamp(17px, 2.6vw, 23px); } .wow-go { min-height: 54px; } }
+@media (max-height: 560px) and (min-width: 621px) { .wow { min-height: 440px; } .wow h1 { font-size: 44px; } }
+/* a phone held sideways: the title and the button fit above the fold */
+@media (max-height: 480px) and (min-width: 621px) { .wow h1 { font-size: 36px !important; line-height: 1.02 !important; } .wow-copy { gap: 9px !important; padding-top: 14px !important; } .wow-line { display: none; } .wow-go { min-height: 44px !important; padding-block: 6px !important; } }
+@media print { .wow { display: none; } }

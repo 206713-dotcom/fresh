@@ -1,7 +1,7 @@
 /* Blueprint weak spots: reads the student's own answers on this device (quick questions and written answers) and
    shows which lessons need work most, the questions they got wrong, and a map of every lesson by how well it is going. */
-import { esc, plural, ARROW, store, KEYS, UNITS, UNIT, EDITIONS, ed, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow } from './core.js?v=11';
-import { crumbs, head } from './ui.js?v=11';
+import { esc, plural, ARROW, store, KEYS, UNITS, UNIT, EDITIONS, ed, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow } from './core.js?v=12';
+import { crumbs, head } from './ui.js?v=12';
 
 // one lesson: quick questions right last time, best written score, put together (a written mark counts double)
 export function lessonState(l, M = mcqMap(), W = writtenMap(), wq = null) {
@@ -34,10 +34,10 @@ export function vWeak(view) {
   const card = s => `<article class="wk-card is-${s.st}" style="--hue:${UNIT[s.l.unit].hue}">
       <div class="wk-top"><span class="wk-no">${sheetNo(s.l)}</span><b>${esc(s.l.title)}</b><span class="wk-pct">${pc(s)}</span></div>
       <span class="wk-why">${[s.mcqTried ? `${s.right} / ${s.mcqTried} quick questions right` : '', s.wDone ? `written answers ${Math.round(s.wAvg * 100)}% on average` : ''].filter(Boolean).join(' · ')}</span>
-      <div class="wk-do"><a class="btn sm" href="#${esc(s.l.id)}">Read the sheet</a>${s.mcqAll ? `<a class="btn sm ghost" href="#practise/mcq/${esc(s.l.id)}">${plural(s.mcqAll, 'question')}</a>` : ''}${s.worstW ? `<a class="btn sm ghost" href="#practise/written/${esc(s.worstW.id)}">Written question</a>` : ''}</div>
+      <div class="wk-do"><a class="btn sm" href="#${esc(s.l.id)}">Read the lesson</a>${s.mcqAll ? `<a class="btn sm ghost" href="#practise/mcq/${esc(s.l.id)}">${plural(s.mcqAll, 'question')}</a>` : ''}${s.worstW ? `<a class="btn sm ghost" href="#practise/written/${esc(s.worstW.id)}">Written question</a>` : ''}</div>
     </article>`;
   const bar = ['strong', 'mid', 'weak', 'new'].map(k => { const n = count(k); return n ? `<i class="is-${k}" style="flex:${n}" title="${LABEL[k]}: ${n}"></i>` : ''; }).join('');
-  view.innerHTML = `<div class="page">${crumbs([['#practise', 'Practise'], ['', 'Weak spots']])}${head('Practise', 'Weak spots', `What to fix next for <b>${esc(EDITIONS[ed()].label)}</b>, worked out from your own answers on this device. The more questions you do, the sharper it gets.`)}
+  view.innerHTML = `<div class="page">${crumbs([['#practise', 'Questions'], ['', 'Weak spots']])}${head('Practise', 'Weak spots', `What to fix next for <b>${esc(EDITIONS[ed()].label)}</b>, worked out from your own answers.`)}
     <section class="wk-sum panel">
       <div class="wk-bar" aria-hidden="true">${bar}</div>
       <ul class="wk-key">${['strong', 'mid', 'weak', 'new'].map(k => `<li class="is-${k}"><i></i><b>${count(k)}</b> ${LABEL[k].toLowerCase()}</li>`).join('')}</ul>
@@ -50,7 +50,7 @@ export function vWeak(view) {
     <h2 class="sec-h">Fix these first</h2>
     ${fix.length ? `<div class="wk-grid">${fix.map(card).join('')}</div>` : `<div class="empty-sheet"><b>${tried.length ? 'Nothing weak right now.' : 'No answers yet.'}</b><p>${tried.length ? 'Every lesson you have tried is strong. Try lessons you have not done yet on the map below.' : 'Do a <a href="#practise/mcq">set of 10 quick questions</a> or a <a href="#practise/written">written answer</a>, then come back: the lessons that need work will be listed here.'}</p></div>`}
     <h2 class="sec-h">Every lesson</h2>
-    <p class="wk-note">Tap a lesson to open its sheet. Colours: <span class="wk-dot is-strong"></span> strong, <span class="wk-dot is-mid"></span> getting there, <span class="wk-dot is-weak"></span> needs work, <span class="wk-dot is-new"></span> not tried.</p>
+    <p class="wk-note">Tap a lesson to open it. Colours: <span class="wk-dot is-strong"></span> strong, <span class="wk-dot is-mid"></span> getting there, <span class="wk-dot is-weak"></span> needs work, <span class="wk-dot is-new"></span> not tried.</p>
     ${UNITS.map(u => { const us = S.filter(s => s.l.unit === u.key); return us.length ? `<h3 class="wk-unit" style="--hue:${u.hue}">${u.n} · ${esc(u.title)}</h3><div class="wk-map">${us.map(s => `<a class="wk-tile is-${s.st}" href="#${esc(s.l.id)}" title="${esc(s.l.title)}: ${LABEL[s.st]}${s.pct != null ? ' (' + pc(s) + ')' : ''}"><span>${sheetNo(s.l)}</span><b>${esc(s.l.title)}</b><small>${s.pct != null ? pc(s) : LABEL.new}</small></a>`).join('')}</div>` : ''; }).join('')}
   </div>`;
   const part = view.querySelector('[data-wk-part]');

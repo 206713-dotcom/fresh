@@ -1,204 +1,229 @@
-/* Fresh SAT, the living picture: answer bubbles.
-   A B C D bubbles hang in the sky and gather into one shape for each domain of the test
-   (a book, a word, two links, a semicolon, crossing lines, a parabola, a dot plot, a cone), and into signs for the other pages.
-   Gold bubbles are the filled-in answers. The first page's shape can be turned by dragging; it also sways by itself for a while
-   and then rests. Everywhere else it is drawn once and left still. One canvas (#sky), no libraries. window.SATSky. */
+/* Fresh SAT: the picture on the home page (Linze, December 2026: "like wowwww"). A sea of answer bubbles, filled in here and there
+   like an answer sheet, runs to the horizon under a night sky; over it thousands of bubbles gather into one huge shape after
+   another: a rocket, an open book, a graduation cap, a pencil, a parabola. The pointer parts the bubbles; a tap on the shape
+   scatters it and the next one gathers; a tap on the sea sends out a ring that fills the bubbles in as it passes.
+   One WebGL canvas (#sky), points only, no libraries. Without WebGL the same picture is drawn once in 2D. Runs only while the
+   picture is on the screen (WOW.on); with reduced motion it is one still picture. Shapes are at SHAPES, colours at C. */
 (() => {
   'use strict';
-  const TAU = Math.PI * 2, N = 760, STRAY = 70;
-  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // the same numbers every time, so a shape never looks different on the next visit
+  const cv = document.getElementById('sky'); if (!cv) return;
+  const wow = cv.closest('.wow'), TAU = Math.PI * 2, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const seeded = s => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const C = { white: [.95, .97, 1], pale: [.66, .77, 1], royal: [.27, .47, .98], deep: [.13, .26, .72], gold: [1, .79, .24], amber: [.93, .6, .12], coral: [.98, .42, .3], wood: [.98, .83, .62], ink: [.09, .16, .45], silver: [.8, .85, .95] };
 
-  /* ---------- shapes: bubbles [x, y, z, gold, size, back, letter] in about -1..1, y down. They are set out evenly, like an answer
-     sheet, and never on top of each other, so the shape reads at once at any size. ---------- */
-  // a drawing in a 100 x 100 box (x from x0 to x1), gold where it is painted red: bubbles follow its outline, then fill it in rings
-  function glyph(paint, { gap = 3.3, thick = .13, x0 = 0, x1 = 100 } = {}) {
-    return () => {
-      const c = document.createElement('canvas'), k = 1.8, W = Math.round((x1 - x0) * k), H = 100 * k; c.width = W; c.height = H;
-      const g = c.getContext('2d', { willReadFrequently: true });
-      g.scale(k, k); g.translate(-x0, 0); g.fillStyle = g.strokeStyle = '#00f'; g.lineCap = g.lineJoin = 'round'; paint(g);
-      const d = g.getImageData(0, 0, W, H).data, on = new Uint8Array(W * H), step = gap * k, out = [];
-      for (let i = 0; i < W * H; i++) if (d[i * 4 + 3] > 127) on[i] = d[i * 4] > 120 ? 2 : 1;
-      for (const ink of [1, 2]) {
-        const edge = [], inside = [], is = (x, y) => x >= 0 && y >= 0 && x < W && y < H && on[y * W + x] === ink;
-        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (is(x, y)) { inside.push([x, y, 0]); if (!is(x - 1, y) || !is(x + 1, y) || !is(x, y - 1) || !is(x, y + 1)) edge.push([x, y]); }
-        for (const p of inside) { let m = 1e9; for (const e of edge) { const a = p[0] - e[0], b = p[1] - e[1], q = a * a + b * b; if (q < m) m = q; } p[2] = Math.sqrt(m); }
-        // ring by ring from the outline in: walk along each ring, a bubble at every step
-        for (let deep = step * .42, ring = 0; ring < 12; ring++, deep += step * .88) {
-          let band = inside.filter(p => p[2] >= deep - .75 && (p[2] < deep + .75 || ring > 0 && p[2] < deep + step * .25)), last = null;
-          const clear = q => band = band.filter(p => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 >= (step * .93) ** 2);
-          for (const q of out) if (q[3] === ink - 1) clear(q);
-          while (band.length) {
-            let best = band[0], m = 1e9;
-            if (last) for (const p of band) { const q = (p[0] - last[0]) ** 2 + (p[1] - last[1]) ** 2 + Math.abs(p[2] - deep); if (q < m) { m = q; best = p; } }
-            out.push([best[0], best[1], 0, ink - 1]); clear(best); last = best;
-          }
-        }
+  /* ---------- the shapes: bubbles set out evenly on surfaces, about -1..1, y up, z towards the student ---------- */
+  const N = 5600, GAP = .042;
+  function maker() {
+    const out = [], put = (x, y, z, nx, ny, nz, c, s = 1, flow = 0) => out.push([x, y, z, nx, ny, nz, c[0], c[1], c[2], s, flow]);
+    // a turned body: r(y) from y0 to y1, col(y, angle, x)
+    const turned = (y0, y1, r, col, gap = GAP) => { let k = 0; for (let y = y0; y <= y1;) { const R = Math.max(.001, r(y)), slope = (r(y + .004) - r(y - .004)) / .008, n = Math.max(1, Math.round(TAU * R / gap)), l = Math.hypot(1, slope); for (let i = 0; i < n; i++) { const a = (i + (k % 2) / 2) / n * TAU, c = Math.cos(a), s = Math.sin(a); put(R * c, y, R * s, c / l, -slope / l, s / l, col(y, a, R * c, R * s)); } y += gap * .9 / l; k++; } };
+    // a flat face: inside(u, v) on a grid, at(u, v) gives its place, n its normal
+    const face = (u0, u1, v0, v1, inside, at, n, col, gap = GAP) => { let k = 0; for (let v = v0; v <= v1 + 1e-6; v += gap * .9, k++) for (let u = u0 + (k % 2) * gap / 2; u <= u1 + 1e-6; u += gap) if (inside(u, v)) { const p = at(u, v), m = typeof n === 'function' ? n(u, v) : n; put(p[0], p[1], p[2], m[0], m[1], m[2], col(u, v, k)); } };
+    // a cord along points
+    const cord = (f, len, R, col, gap = GAP) => { const n = Math.round(len / gap / .85); for (let i = 0; i <= n; i++) { const t = i / n, p = f(t), m = Math.max(1, Math.round(TAU * R / gap)); for (let j = 0; j < m; j++) { const a = (j + i % 2 / 2) / m * TAU, q = f(Math.min(1, t + .01)), dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, ex = -dy / l, ey = dx / l; put(p[0] + ex * R * Math.cos(a), p[1] + ey * R * Math.cos(a), p[2] + R * Math.sin(a), ex * Math.cos(a), ey * Math.cos(a), Math.sin(a), col(t)); } } };
+    return { out, put, turned, face, cord };
+  }
+  const SHAPES = [
+    { key: 'rocket', tilt: -.42, lean: .12, turn: -.25, spin: .5, up: .1, make() {
+      const m = maker(), r = y => y > .3 ? .37 * Math.pow(Math.max(0, 1 - ((y - .3) / .84) ** 2), .72) : y > -.3 ? .37 : .37 - .13 * ((-.3 - y) / .42) ** 1.5;
+      m.turned(-.72, 1.135, r, (y, a, x) => { const d = Math.hypot(x, y - .2); if (d < .115) return C.deep; if (d < .175) return C.gold; const e = Math.hypot(x, y + .13); if (e < .045) return C.gold; return y > .7 ? C.coral : y > .64 ? C.gold : y < -.4 && y > -.5 ? C.royal : y < -.6 ? C.pale : C.white; });
+      m.turned(-.84, -.73, y => .19 + (-.73 - y) * .7, () => C.amber);
+      // four fins, each with two sides and an edge
+      const P = [[.31, -.2], [.76, -.74], [.76, -1.04], [.58, -.9], [.24, -.7]], inside = (u, v) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > v) !== (P[j][1] > v) && u < (P[j][0] - P[i][0]) * (v - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
+      for (let f = 0; f < 4; f++) { const a = f * TAU / 4 + .5, c = Math.cos(a), s = Math.sin(a); for (const w of [-1, 1]) m.face(.24, .78, -1.06, -.2, inside, (u, v) => [u * c - w * .028 * s, v, u * s + w * .028 * c], [-s * w, 0, c * w], u => u > .7 ? C.gold : C.coral, GAP * 1.05); }
+      const rnd = seeded(5); for (let i = 0; i < 620; i++) { const a = rnd() * TAU, q = Math.sqrt(rnd()) * .19; m.put(q * Math.cos(a), -.84, q * Math.sin(a), 0, 0, 1, C.gold, 1.25, 1); }
+      return m.out;
+    } },
+    { key: 'book', tilt: 0, lean: -.62, turn: 0, spin: .34, up: .04, make() {
+      const m = maker(), h = u => .34 * Math.sin(Math.PI * Math.pow(u, .52)) * (1 - u * .35) - .05, W = 1.16, H = .8;
+      for (const side of [-1, 1]) {
+        m.face(.02, 1, -H, H, () => true, (u, v) => [side * u * W, v, h(u)], u => { const s = (h(Math.min(1, u + .01)) - h(Math.max(0, u - .01))) / .02 / W, l = Math.hypot(1, s); return [-side * s / l, 0, 1 / l]; },
+          (u, v) => { const row = Math.round((H - v) / .1), col = u > .1 && u < .9, line = row > 1 && row < 15 && Math.abs((H - v) - row * .1) < .02; return !(line && col) ? C.white : side < 0 && (row === 5 || row === 6) && u < .84 ? C.gold : side > 0 && row > 8 ? C.white : row === 2 ? C.royal : u > .55 + .33 * Math.abs(Math.sin(row * 7.3)) ? C.white : C.pale; }, .037);
+        // the stack of pages under the top one, and the cover
+        for (let k = 1; k < 4; k++) { for (let v = -H; v <= H; v += GAP) m.put(side * W, v, h(1) - k * .035, side, 0, .2, C.silver); for (let u = .03; u < 1; u += GAP / W) m.put(side * u * W, -H, h(u) - k * .035, 0, -1, .2, C.silver); }
+        m.face(.0, 1.06, -H - .07, H + .07, (u, v) => u > .98 || Math.abs(v) > H + .01 || (Math.round(u * 40) + Math.round(v * 30)) % 2 === 0, (u, v) => [side * u * W, v, h(Math.min(1, u)) - .15], [0, 0, 1], () => C.coral, .047);
       }
-      const at = (p, z, back) => [(p[0] / k + x0 - 50) * .022, (p[1] / k - 50) * .022, z, p[3], gap * .0104, back];
-      return [...out.map(p => at(p, -thick, 1)), ...out.map(p => at(p, thick, 0))];
-    };
+      // the bars of a chart stand on the right page
+      [.22, .38, .3, .56].forEach((t, i) => m.face(.02, .15, -.62, -.62 + t, () => true, (u, v) => [.2 + i * .2 + u, v, h((.27 + i * .2) / W) + .03], [0, 0, 1], () => i === 3 ? C.gold : C.royal, .034));
+      return m.out;
+    } },
+    { key: 'cap', tilt: .1, lean: .56, turn: .1, spin: .5, up: .06, k: .88, make() {
+      const m = maker(), S = .8, rot = (u, v, y) => [(u + v) * .7071 * 1.06, y, (v - u) * .7071 * 1.06];
+      for (const w of [1, -1]) m.face(-S, S, -S, S, () => true, (u, v) => rot(u, v, .3 + w * .03), [0, w, 0], (u, v) => Math.max(Math.abs(u), Math.abs(v)) > S - .05 ? C.pale : C.royal, .041);
+      for (let t = -S; t <= S; t += GAP * .9) for (const [u, v, nx, nz] of [[t, S, .7, .7], [t, -S, -.7, -.7], [S, t, .7, -.7], [-S, t, -.7, .7]]) { const p = rot(u, v, .3); m.put(p[0], p[1], p[2], nx, 0, nz, C.pale); }
+      m.turned(-.36, .26, y => .52 + .05 * Math.cos((y + .36) * 5) - (y < -.3 ? .01 : 0), y => y < -.27 ? C.gold : C.deep);
+      m.turned(.33, .4, y => Math.sqrt(Math.max(0, .1 * .1 - ((y - .33) * 1.2) ** 2)), () => C.gold, .034);
+      const E = [.62, .36, .6]; // where the cord goes over the edge
+      const A = [0, .36, 0]; m.cord(t => [A[0] + (E[0] - A[0]) * t, .37, A[2] + (E[2] - A[2]) * t], .86, .018, () => C.gold, .034);
+      m.cord(t => [E[0] + .03 * t, .37 - .56 * t, E[2] + .03 * t], .56, .018, () => C.gold, .034);
+      m.turned(-.24, -.17, () => .055, () => C.amber, .034); for (const q of m.out.slice(-1 * m.out.filter(p => p[6] === C.amber[0]).length)) { q[0] += E[0] + .03; q[2] += E[2] + .03; }
+      const n0 = m.out.length; m.turned(-.62, -.25, y => .05 + (-.25 - y) * .16, () => C.gold, .034); for (let i = n0; i < m.out.length; i++) { m.out[i][0] += E[0] + .03; m.out[i][2] += E[2] + .03; }
+      return m.out;
+    } },
+    { key: 'pencil', tilt: -.66, lean: .1, turn: .3, spin: .7, up: .06, make() {
+      const m = maker(), hex = a => .9 + .1 * Math.cos(6 * a), R = .235;
+      m.turned(-.5, .78, () => R, (y, a) => Math.cos(6 * a) > .55 ? C.amber : C.gold);
+      for (const p of m.out) { const a = Math.atan2(p[2], p[0]), k = hex(a), f = Math.round((a - TAU / 12) / (TAU / 6)) * TAU / 6 + TAU / 12; p[0] *= k; p[2] *= k; p[3] = Math.cos(f); p[5] = Math.sin(f); }
+      m.turned(.79, .97, () => R * .97, y => (Math.round(y * 26) % 2 ? C.silver : C.pale)); m.turned(.98, 1.2, y => R * .93 * Math.pow(Math.max(0, 1 - ((y - .98) / .23) ** 4), .5), () => C.coral);
+      m.turned(-1.16, -.51, y => R * .96 * (y + 1.17) / .66, y => y < -.95 ? C.royal : C.wood);
+      return m.out;
+    } },
+    { key: 'curve', tilt: 0, lean: .3, turn: 0, spin: .42, up: -.02, k: .96, make() {
+      const m = maker(), f = r => -.82 + 1.62 * r * r;
+      for (let i = 1, r = .06; r <= .985; i++, r += .055 / Math.hypot(1, 3.24 * r)) { const n = Math.round(TAU * r / .058); for (let j = 0; j < n; j++) { const a = (j + i % 2 / 2) / n * TAU, c = Math.cos(a), s = Math.sin(a), l = Math.hypot(1, 3.24 * r); if (s > -.03) continue; m.put(r * c, f(r), r * s, -3.24 * r * c / l, 1 / l, -3.24 * r * s / l, r > .95 ? C.pale : C.royal, .86); } }
+      m.cord(t => { const u = t * 2 - 1, x = Math.sign(u) * Math.pow(Math.abs(u), .72) * 1.0; return [x, f(Math.abs(x)), 0]; }, 4, .05, () => C.gold, .042);
+      m.cord(t => [t * 2.5 - 1.25, -.84, 0], 2.5, .014, () => C.white, .04); m.cord(t => [0, -1 + t * 2.1, 0], 2.1, .014, () => C.white, .04);
+      m.turned(-.93, -.71, y => Math.sqrt(Math.max(0, .11 * .11 - (y + .82) ** 2)), () => C.coral, .034);
+      return m.out;
+    } }
+  ];
+  // every shape has the same number of bubbles, in no order, so they cross as they change places; spare ones have no size
+  const DATA = SHAPES.map(() => null), F = 11;
+  function points(i) {
+    if (DATA[i]) return DATA[i];
+    const p = SHAPES[i].make(), r = seeded(7 + i), a = new Float32Array(N * F); while (p.length < N) { const q = p[r() * p.length | 0].slice(); q[9] = 0; p.push(q); }
+    for (let k = p.length - 1; k > 0; k--) { const j = r() * (k + 1) | 0; [p[k], p[j]] = [p[j], p[k]]; }
+    for (let k = 0; k < N; k++) a.set(p[k], k * F); return DATA[i] = a;
   }
-  const text = (s, size, x = 50, y = 52) => g => { g.font = `600 ${size}px "Source Serif 4", Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); };
-  const line = (g, w, pts, red) => { g.lineWidth = w; g.strokeStyle = red ? '#f00' : '#00f'; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); };
-  const range = (n, f) => Array.from({ length: n }, (_, i) => f(i, n > 1 ? i / (n - 1) : 0));
-  // n bubbles round a ring
-  const ring = (n, f, off = 0) => range(n, i => { const a = (i + off) / n * TAU; return f(Math.cos(a), Math.sin(a), i); });
 
-  // the page of the open book: how high it stands at u, from the fold (0) to the edge (1)
-  const page = u => .3 * Math.sin(Math.PI * Math.pow(u, .5)) - .06, leaf = (side, u, v, up = 0) => [side * (.03 + u * 1.12), (v - .5) * 1.62, page(u) + up];
-
-  const SHAPES = {
-    // an open answer book, two lines of it marked
-    info: () => [-1, 1].flatMap(side => range(8, row => range(8, col => {
-      const u = .1 + col * .103 + (col > 3 ? .07 : 0), [x, y, z] = leaf(side, u, (row + .95) / 8.9, .02);
-      return [x, y, z, side < 0 && (row === 2 || row === 3) ? 1 : 0, .049, 0, side < 0 ? 3 - col % 4 : col % 4];
-    })).flat()),
-    craft: glyph(g => { line(g, 8.5, [[-1, 88], [26, 14], [53, 88]]); line(g, 8.5, [[11, 64], [41, 64]]); g.strokeStyle = '#f00'; g.lineWidth = 8.5; g.beginPath(); g.ellipse(82, 66, 19, 22, 0, 0, TAU); g.stroke(); line(g, 8.5, [[101, 43], [101, 88]], true); }, { x0: -10, x1: 110, gap: 4 }),
-    // two links of a chain
-    expr: () => [0, 1].flatMap(gold => range(28, i => ring(7, (c, s) => {
-      const a = i / 28 * TAU, t = .115, x = Math.cos(a) * (.6 + t * c), y = Math.sin(a) * (.6 + t * c), z = t * s, k = gold ? .35 : 1.25;
-      return [x + (gold ? .42 : -.42), y * Math.cos(k) - z * Math.sin(k), (y * Math.sin(k) + z * Math.cos(k)), gold, .055];
-    }, i % 2 / 2)).flat()),
-    sec: glyph(g => { g.fillStyle = '#f00'; g.beginPath(); g.arc(50, 24, 15, 0, TAU); g.fill(); g.fillStyle = '#00f'; g.beginPath(); g.arc(50, 63, 15, 0, TAU); g.fill(); g.beginPath(); g.moveTo(64, 58); g.bezierCurveTo(70, 80, 57, 93, 37, 99); g.lineTo(33, 91); g.bezierCurveTo(47, 86, 53, 79, 51, 68); g.fill(); }, { gap: 3.8, thick: .16 }),
-    // two lines that meet, on their axes
-    alg: () => {
-      const cross = .26 / 1.3, up = x => .05 - x * .78, down = x => -.21 + x * .52;
-      return [...range(27, (i, t) => [t * 2.3 - 1.15, .42, 0, 0, .026]), ...range(26, (i, t) => [-.5, t * 2.1 - 1.05, 0, 0, .026]),
-        ...range(23, (i, t) => { const x = t * 2.2 - 1.1; return Math.abs(x - cross) < .09 ? null : [x, up(x), .05, 0, .056]; }), ...range(21, (i, t) => { const x = t * 2.2 - 1.1; return Math.abs(x - cross) < .1 ? null : [x, down(x), .05, 1, .056]; }),
-        [cross, up(cross), .1, 1, .1]].filter(Boolean);
-    },
-    // a paraboloid with one parabola of it marked
-    adv: () => [...range(9, r => { const q = (r + 1) / 9, n = Math.max(6, Math.round(q * 40)); return ring(n, (c, s) => Math.abs(s) < .1 ? null : [q * c * .92, .8 - 1.45 * q * q, q * s * .92, 0, .045], .5); }).flat().filter(Boolean),
-      ...range(37, (i, t) => { const x = Math.sign(t - .5) * Math.pow(Math.abs(t * 2 - 1), .72); return [x * .95, .8 - 1.5 * x * x, 0, 1, .056]; })],
-    // a dot plot: one bubble for each result, heaped into a bell
-    psda: () => [1, 2, 4, 6, 9, 11, 12, 11, 9, 6, 4, 2, 1].flatMap((h, i) => range(h, k => [(i - 6) * .17, .8 - k * .143, .08, i === 6 ? 1 : 0, .062])).concat(range(41, (i, t) => [t * 2.3 - 1.15, .92, .08, 0, .02])),
-    // a cone, its height and radius marked
-    geo: () => [...ring(44, (c, s) => [.86 * c, .8, .86 * s, 0, .042]), ...ring(14, (c, s) => range(13, (i, t) => { const q = .17 + t * .75; return [.86 * q * c, -.8 + 1.6 * q, .86 * q * s, 0, .036]; })).flat(),
-      ...range(17, (i, t) => [0, .8 - 1.52 * t, 0, 1, .05]), ...range(8, (i, t) => [.1 + t * .68, .8, 0, 1, .05]), [0, -.84, 0, 1, .07]],
-    top: glyph(g => { g.fillStyle = '#00f'; text('16', 74, 12, 52)(g); g.fillStyle = '#f00'; text('00', 74, 90, 52)(g); }, { x0: -32, x1: 134, gap: 3.4 }),
-    tick: glyph(g => line(g, 18, [[14, 54], [40, 80], [88, 22]], true), { gap: 4.2, thick: .16 }),
-    clock: glyph(g => { g.lineWidth = 11; g.beginPath(); g.arc(50, 50, 42, 0, TAU); g.stroke(); line(g, 8.4, [[50, 52], [50, 24]], true); line(g, 8.4, [[50, 52], [68, 61]], true); }, { gap: 3.7 }),
-    play: glyph(g => { g.lineWidth = 8; g.beginPath(); g.arc(50, 50, 43, 0, TAU); g.stroke(); g.fillStyle = '#f00'; g.beginPath(); g.moveTo(39, 27); g.lineTo(76, 50); g.lineTo(39, 73); g.fill(); }, { gap: 3.7 }),
-    steps: glyph(g => { [[4, 24], [28, 44], [52, 64]].forEach(([x, h]) => g.fillRect(x, 94 - h, 20, h)); g.fillStyle = '#f00'; g.fillRect(76, 10, 20, 84); }, { gap: 4.3, thick: .16 }),
-    flag: glyph(g => { line(g, 7.5, [[24, 95], [24, 7]]); g.fillStyle = '#f00'; g.beginPath(); g.moveTo(30, 9); g.lineTo(92, 32); g.lineTo(30, 56); g.fill(); }, { gap: 3.8 }),
-    glass: glyph(g => { line(g, 8, [[20, 7], [80, 7]]); line(g, 8, [[20, 93], [80, 93]]); g.lineWidth = 4; [[27, 73], [73, 27]].forEach(([a, b]) => { g.beginPath(); g.moveTo(a, 13); g.bezierCurveTo(a, 42, b, 58, b, 87); g.stroke(); }); g.fillStyle = '#f00'; g.beginPath(); g.moveTo(33, 86); g.quadraticCurveTo(50, 58, 67, 86); g.fill(); g.fillRect(48, 46, 4, 24); g.beginPath(); g.moveTo(36, 27); g.lineTo(64, 27); g.lineTo(50, 48); g.fill(); }, { gap: 3.6 })
-  };
-  // every shape has N places; those it does not need have no size and wait where another bubble is
-  const made = {}, shape = k => {
-    if (made[k]) return made[k];
-    const p = (SHAPES[k] || SHAPES.top)(), r = seeded(3), out = p.slice(0, N); while (out.length < N) { const q = p[r() * p.length | 0]; out.push([q[0], q[1], q[2], q[3], 0, 0]); }
-    return made[k] = out;
-  };
-
-  // drawn under the bubbles: the pages of the book, so it reads as one
-  const curve = (side, v, up = 0) => range(15, (i, t) => leaf(side, t, v, up));
-  const SHEETS = { info: [[-.05, '#2a4b9d', 1], [0, '#c9d8f8', .3]].flatMap(([up, col, a]) => [-1, 1].map(side => ({ col, a, pts: [...curve(side, 0, up), ...curve(side, 1, up).reverse()] }))) };
-
-  // how each shape is turned to be seen best: [round, tilt]
-  const POSE = { info: [-.2, .5], alg: [-.24, .1], psda: [-.24, .08], geo: [-.42, -.34], adv: [-.42, -.38], expr: [-.1, -.1], top: [-.2, .08] }, pose = k => POSE[k] || [-.34, .1];
-  // the marked line shows through these
-  const FRONT = { adv: .5, geo: .5 };
-  // how wide a box a shape needs, in its own units
-  const WIDE = { top: 3.7, craft: 2.8, info: 2.65 }, TALL = { info: 1.95, craft: 2, expr: 1.9, top: 1.6 };
-
-  /* ---------- the canvas ---------- */
-  const cv = document.getElementById('sky'), g = cv.getContext('2d');
-  const strays = (() => { const r = seeded(23); return Array.from({ length: STRAY }, () => [r(), Math.pow(r(), 1.5), 3 + 9 * r() * r(), r() < .16 ? 1 : 0, r() * 4 | 0]); })();
-  let W = 0, H = 0, dpr = 1, box = null, from = null, to = null, cur = null, mix = 1, t0 = 0, ry = -.3, rx = .12, spin = 0, sway = 0, raf = 0, last = 0, live = false, until = 0, visible = true, name = '';
-
-  // each kind of bubble is drawn once, large, and copied from then on: pale or gold, six depths of light, a letter or none
-  const DOT = 64, SHADES = 6, sprites = [], blend = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)) + ')';
-  function paintSprites() {
-    for (let k = 0; k < 2; k++) for (let d = 0; d < SHADES; d++) for (let l = 0; l < 5; l++) {
-      const c = document.createElement('canvas'); c.width = c.height = DOT;
-      const x = c.getContext('2d'), m = DOT / 2, t = d / (SHADES - 1);
-      x.beginPath(); x.arc(m, m, m - 4, 0, TAU);
-      x.fillStyle = k ? blend([255, 201, 60], [138, 98, 22], t) : blend([240, 245, 255], [52, 84, 164], t); x.fill();
-      x.lineWidth = l < 4 ? 4 : 6; x.strokeStyle = k ? blend([196, 142, 10], [96, 68, 14], t) : blend([104, 138, 214], [30, 56, 124], t); x.stroke();
-      if (l < 4) { x.fillStyle = k ? blend([18, 40, 90], [60, 42, 8], t) : blend([39, 73, 155], [20, 42, 100], t); x.font = '600 36px Jost, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ABCD'[l], m, m + 3); }
-      sprites[(k * SHADES + d) * 5 + l] = c;
-    }
+  /* ---------- where things stand, for a wide, a tall and a phone screen ---------- */
+  let W = 1, H = 1, A = 1, D = 1, V = {};
+  const f = 1.9, Z0 = 9;
+  function view() {
+    const tall = innerWidth <= 620 || innerWidth <= 860 && H > W, k = W / H;
+    const last = wow.querySelector('.wow-copy').lastElementChild.getBoundingClientRect(), end = 1 - (last.bottom - cv.getBoundingClientRect().top + 16) / H * 2, low = -.84;
+    V = tall ? { hy: -.64, top: end, sx: .04, sy: (end + low) / 2, s: Math.min((end - low) / 2 / 1.06, .76 * k) } : { hy: -.42, sx: k > 1.75 ? .43 : .47, sy: .1, s: Math.min(.66, .46 * k) };
+    V.tall = tall; if (!tall) V.top = 1.05; V.Z = Z0; V.S = V.s * Z0 / f / 1.05; V.X = V.sx * A * Z0 / f; V.Y = (V.sy - V.hy) * Z0 / f;
   }
+  /* ---------- the sea: rows of bubbles in fours, one row further away than the last ---------- */
+  function seaPoints() {
+    const near = f / (V.hy + 1) * .8, out = [], r = seeded(11), G = .125; let k = 0;
+    for (let z = near; z < 46; k++) { const lod = Math.pow(2, Math.max(0, Math.floor(Math.log2(z / 7)))), g = G * lod, half = z * A / f * 1.08 + .3, n = Math.ceil(half / g); for (let i = -n; i <= n; i++) { const four = Math.floor(i / 4), l = i - four * 4, h = Math.sin(four * 91.7 + k * 47.3) * 43758.5, pick = Math.floor((h - Math.floor(h)) * 4); out.push((i + four * .55 * 0) * g + (l - 1.5) * -.012 * lod, z, g * .43, l, pick === l ? 1 : 0, r()); } z += Math.max(g * .92, z * .011); }
+    return new Float32Array(out);
+  }
+  function airPoints() { // stars, and loose bubbles that rise slowly
+    const r = seeded(29), out = []; const n = V.tall ? 26 : 64;
+    for (let i = 0; i < 420; i++) out.push(r() * 2 - 1, V.hy + .08 + (1 - V.hy) * Math.pow(r(), .8), .0009 + .0022 * r() * r(), 4, 0, r());
+    for (let i = 0; i < n; i++) { const q = r(), x = V.tall ? r() * 2 - 1 : .02 + .98 * Math.pow(r(), .85); out.push(x, r(), .006 + .02 * q * q * q, r() * 4 | 0, r() < .3 ? 1 : 0, r()); }
+    return new Float32Array(out);
+  }
+
+  /* ---------- drawing ---------- */
+  const HEAD = 'precision highp float;';
+  const DOT = `${HEAD} varying vec4 vC; varying vec4 vI; uniform sampler2D uTex;
+    void main() { vec2 p = gl_PointCoord * 2. - 1.; p.y /= vI.y; float d = length(p), px = 2. / vI.z; if (d > 1.) discard;
+      float a = smoothstep(1., 1. - px * 1.4, d), rim = smoothstep(.80 - px, .80 + px * .3, d); vec3 c = vC.rgb; c = mix(c, c * vec3(.58, .64, .84), rim * .75 * vI.w);
+      c += vec3(.10, .10, .09) * smoothstep(.75, .0, length(p - vec2(-.3, -.36))) * vI.w;
+      if (vI.x < 3.5 && vI.z > 13.) { vec2 q = p * .5 + .5; float t = texture2D(uTex, vec2((clamp(q.x, .02, .98) + floor(vI.x + .5)) / 4., q.y)).a; c = mix(c, vC.r > .85 && vC.b < .5 ? vec3(.10, .15, .36) : dot(vC.rgb, vec3(.33)) > .62 ? vec3(.14, .26, .62) : vec3(.86, .92, 1.), t * smoothstep(13., 20., vI.z)); }
+      gl_FragColor = vec4(c, a * vC.a); }`;
+  const SHAPE_V = `${HEAD} attribute vec3 pA, pB, nA, nB; attribute vec3 cA, cB; attribute vec2 sA, sB; attribute vec3 r;
+    uniform mat3 mA, mB; uniform vec4 uP; uniform vec3 uAt; uniform vec2 uUp; uniform float uS, uM, uT, uA, uH, uHy, uBang; uniform vec3 uFrom; varying vec4 vC; varying vec4 vI;
+    vec3 flame(vec3 p, float on, out float q) { q = fract(uT * .8 + r.y) * on; p.y -= q * (.55 + .75 * r.z); p.xz *= 1. - q * .72; p.x += on * q * .05 * sin(uT * 9. + r.x * 30.); return p; }
+    void main() { float m = clamp(uM * 1.7 - r.x * .7, 0., 1.); m = m * m * (3. - 2. * m); float qa, qb;
+      vec3 a = mA * flame(pA, sA.y, qa), b = mB * flame(pB, sB.y, qb); a.y += uUp.x; b.y += uUp.y; vec3 p = mix(a, b, m), n = normalize(mix(mA * nA, mB * nB, m) + 1e-4);
+      float go = sin(3.14159 * m); vec3 away = normalize(p - uFrom + (r - .5) * .9); p += away * go * (.35 + 1.15 * r.z) * uBang; float w = go * 2.2 * (r.y - .5); p.xz = mat2(cos(w), -sin(w), sin(w), cos(w)) * p.xz;
+      p += (r - .5) * .014 * sin(uT * 1.3 + r.zxy * 20.);
+      float Z = ${Z0.toFixed(1)} - p.z * uS; vec3 P = vec3(p.xy * uS + uAt.xy, Z); vec4 c = vec4(${f} / uA * P.x, ${f} * P.y + uHy * Z, Z * 1.02 - 1.01, Z);
+      vec2 s = c.xy / c.w * vec2(uA, 1.) - uP.xy; float k = uP.z * exp(-dot(s, s) / uP.w); c.xy += normalize(s + 1e-4) * vec2(1. / uA, 1.) * k * .2 * c.w * (.5 + r.x);
+      vec3 col = mix(cA, cB, m); float q = mix(qa, qb, m), on = mix(sA.y, sB.y, m); col = mix(col, vec3(.98, .36, .24), smoothstep(.25, .8, q));
+      float lit = max(0., dot(n, normalize(vec3(-.5, .62, .6)))), back = smoothstep(-.1, .25, n.z); float sh = mix(.30 + .8 * lit, 1.05, max(on, k)); sh *= mix(.62, 1., max(back, on)); col = mix(col * mix(vec3(.26, .30, .62), vec3(.62, .36, .40), smoothstep(.1, .5, col.r - col.b)), col, min(1., sh)) * (1. + .1 * max(0., sh - 1.));
+      float size = mix(sA.x, sB.x, m) * ${(GAP * .5).toFixed(4)} * (1. - q * .75) * (1. + k * .7 + go * .5); gl_Position = c; float px = size * uS * ${f} * uH / Z * 1.17; gl_PointSize = max(px, 1.); if (px < .6) gl_Position = vec4(2., 2., 2., 1.); vC = vec4(col, 1.); vI = vec4(floor(r.z * 4.), 1., px, 1.); }`;
+  const WAVE = `float hgt(vec2 p, float t) { return .085 * sin(p.x * .9 + p.y * .55 + t * .62) + .06 * sin(p.x * -1.3 + p.y * 1.05 + t * .8) + .035 * sin(p.x * 2.3 + p.y * 1.7 - t * 1.15) + .16 * sin(p.y * .32 - t * .33 + p.x * .12) * smoothstep(4., 14., p.y); }`;
+  const SEA_V = `${HEAD} attribute vec4 a; attribute vec2 b; uniform vec4 uR[4], uP; uniform float uT, uA, uH, uHy, uSun; uniform vec3 uFog; varying vec4 vC; varying vec4 vI; ${WAVE}
+    void main() { vec2 p = a.xy; float y = hgt(p, uT), e = .05, slope = (hgt(p + vec2(0., .12), uT) - y) / .12, sx = (hgt(p + vec2(.12, 0.), uT) - y) / .12, wet = 0.;
+      for (int i = 0; i < 4; i++) { float d = distance(p, uR[i].xy) / uR[i].w, q = d - uR[i].z * 1.9, w = exp(-q * q * 5.) * exp(-uR[i].z * .55) * step(0., uR[i].z); y += w * .22 * uR[i].w; wet = max(wet, w); wet = max(wet, step(d, uR[i].z * 1.9) * exp(-uR[i].z * .7) * step(0., uR[i].z) * .85 * step(.35, b.y)); }
+      float Z = p.y; vec4 c = vec4(${f} / uA * p.x, ${f} * (y - 1.) + uHy * Z, Z * 1.02 - 1.01, Z); vec2 s = c.xy / c.w * vec2(uA, 1.) - uP.xy; float k = uP.z * exp(-dot(s, s) / uP.w); c.y += k * .05 * Z;
+      float crest = smoothstep(-.16, .24, y), sun = exp(-pow((p.x / Z * ${f} / uA - uSun) * (uA * 2.6 - .25 * Z / 10.), 2.)), glint = sun * smoothstep(-.02, .16, -slope + sx * .4 + .04 * sin(uT * 2. + b.y * 40.));
+      vec3 un = mix(vec3(.075, .16, .50), vec3(.34, .52, 1.), crest * .75 + .3 * clamp(-slope * 2., 0., 1.)), gold = mix(vec3(.93, .58, .14), vec3(1., .82, .3), crest); float full = b.x * step(.42 + .3 * smoothstep(5., 14., Z), fract(b.y * 7.3 + floor(Z) * .13)); full = max(full, max(smoothstep(.25, .6, wet), k)); full = max(full, step(.5, glint * step(.35, b.y)));
+      vec3 col = mix(un, gold, full); col = mix(col, col * 1.12 + vec3(.12, .08, .02), glint); col = mix(col, uFog + vec3(.1, .07, 0.) * sun, smoothstep(9., 44., Z) * .92);
+      float px = a.z * ${f} * uH / Z * (1. + k * .35 + wet * .2); gl_Position = c; gl_PointSize = max(px, 1.2); vC = vec4(col, 1.); vI = vec4(a.w, clamp(.62 + 1.1 / Z - slope * .5, .5, 1.), px, 1.); }`;
+  const AIR_V = `${HEAD} attribute vec4 a; attribute vec2 b; uniform vec4 uP; uniform float uT, uA, uH, uHy, uTop; varying vec4 vC; varying vec4 vI;
+    void main() { bool star = a.w > 3.5; vec2 p = a.xy; float al = 1.; if (star) { al = .35 + .6 * b.y * (.75 + .25 * sin(uT * (.6 + b.y) + b.y * 90.)); al *= smoothstep(uHy, uHy + .5, p.y); } else { float t = fract(p.y + uT * .006 * (.6 + b.y)); p.y = mix(uHy + .02, uTop, t); p.x += .012 * sin(uT * .4 + b.y * 40.); al = smoothstep(0., .12, t) * (uTop > 1. ? 1. : 1. - smoothstep(.75, 1., t)) * (.35 + .5 * smoothstep(.006, .02, a.z)); }
+      vec2 s = p * vec2(uA, 1.) - uP.xy; float k = star ? 0. : uP.z * exp(-dot(s, s) / uP.w); p += normalize(s + 1e-4) * k * .1;
+      gl_Position = vec4(p, .99, 1.); float px = a.z * uH; gl_PointSize = max(px, 1.); vC = vec4(star ? vec3(.86, .91, 1.) : b.x > .5 ? vec3(1., .79, .24) : vec3(.52, .66, 1.), al); vI = vec4(a.w, 1., px, star ? 0. : 1.); }`;
+  // the sky: night above, broad flat rings of lighter blue round a sun that is half up
+  const SKY_V = `${HEAD} attribute vec2 a; varying vec2 v; void main() { v = a; gl_Position = vec4(a, .999, 1.); }`;
+  const SKY_F = `${HEAD} varying vec2 v; uniform float uA, uHy, uSun, uH, uT; uniform vec3 uFog;
+    void main() { float y = (v.y - uHy) / (1. - uHy); float up = step(uHy, v.y); vec3 c = mix(uFog, mix(vec3(.055, .14, .46), vec3(.02, .045, .17), smoothstep(.25, 1., y)), smoothstep(-.02, .5, y));
+      vec2 p = vec2((v.x - uSun) * uA, v.y - uHy + .06); float r = length(p), e = 1.6 / uH; float g = 0.; for (int i = 0; i < 6; i++) { float R = .42 + .27 * float(i) + .012 * sin(uT * .25 + float(i)); g += smoothstep(R + e, R - e, r) * (.052 - .004 * float(i)); } c += vec3(.30, .52, 1.) * g * 1.5 * up;
+      float R = .275, on = smoothstep(R + e, R - e, r) * up; c = mix(mix(uFog * .95, vec3(.05, .11, .38), smoothstep(.02, .3, uHy - v.y)), c, up); c = mix(c, mix(vec3(1., .56, .28), vec3(1., .83, .36), smoothstep(-.05, .32, p.y)), on);
+      c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 160.; gl_FragColor = vec4(c, 1.); }`;
+  const FOG = [.20, .35, .80];
+
+  let gl = null, P = {}, B = {}, L = {}, ready = false;
+  function start() {
+    gl = cv.getContext('webgl', { alpha: false, antialias: true, powerPreference: 'low-power' }); if (!gl) return false;
+    const prog = (v, fr) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, fr]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); const u = {}, a = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n.replace('[0]', '')] = gl.getUniformLocation(p, n); } for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES); i++) { const n = gl.getActiveAttrib(p, i).name; a[n] = gl.getAttribLocation(p, n); } return { p, u, a }; };
+    try { P = { sky: prog(SKY_V, SKY_F), air: prog(AIR_V, DOT), sea: prog(SEA_V, DOT), shape: prog(SHAPE_V, DOT) }; } catch (e) { console.warn(e.message); gl = null; return false; }
+    B = { quad: buf(new Float32Array([-1, -1, 3, -1, -1, 3])), shapes: SHAPES.map(() => null) }; const r = seeded(3), s = new Float32Array(N * 3); for (let i = 0; i < N * 3; i++) s[i] = r(); B.seed = buf(s);
+    letters(); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL); return true;
+  }
+  const buf = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; };
+  const shapeBuf = i => B.shapes[i] || (B.shapes[i] = buf(points(i)));
+  function letters() { const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d'); x.font = '600 38px Jost, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; [...'ABCD'].forEach((l, i) => x.fillText(l, i * 64 + 32, 34)); if (!L.t) L.t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, L.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
+  let slow = 1, begun = false; // nothing is made until the home page is shown
   function size() {
-    const r = cv.getBoundingClientRect();
-    dpr = Math.min(1.75, devicePixelRatio || 1); W = r.width; H = r.height;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; if (!begun) { begun = true; start(); } D = Math.max(.7, Math.min(1.5, devicePixelRatio || 1) * slow); W = w; H = h; A = W / H; cv.width = Math.round(W * D); cv.height = Math.round(H * D); view();
+    if (gl) { for (const k of ['sea', 'air']) if (B[k]) gl.deleteBuffer(B[k]); const s = seaPoints(), a = airPoints(); B.sea = buf(s); B.seaN = s.length / 6; B.air = buf(a); B.airN = a.length / 6; }
+    ready = true;
   }
-  function place(el) {
-    if (!el) { box = null; return; }
-    const a = el.getBoundingClientRect(), b = cv.getBoundingClientRect();
-    box = a.width ? { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, s: Math.min(a.width / (WIDE[name] || 2.5), a.height / (TALL[name] || 2.25)) } : null;
-  }
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  function draw() {
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    const unit = Math.max(1, Math.min(1.5, W / 1500));
-    // the loose ones keep out of the words: beside the picture, or down the edges
-    const wide = W > 900, x0 = !box ? 0 : wide ? (live ? .5 : .64) : 0;
-    for (const [x, y, s, k, l] of strays) { const r = s * unit; if (box && (!wide ? Math.abs(y * H * .86 - box.y) > box.s * 1.3 || (!live && x < .62) : live && y * H * .86 > box.y + box.s * 1.2)) continue; g.globalAlpha = .14 + .02 * s; g.drawImage(sprites[k * SHADES * 5 + (r > 6 ? l : 4)], (x0 + x * (1 - x0)) * W - r, y * H * .86 - r, r * 2, r * 2); }
-    if (box && to) {
-      const e = ease(mix), cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), pts = [];
-      const see = (x0, y0, z0) => { const x = x0 * cy + z0 * sy, z1 = z0 * cy - x0 * sy, y = y0 * cx - z1 * sx, z = y0 * sx + z1 * cx, p = 3.4 / (3.4 - z); return [box.x + x * p * box.s, box.y + y * p * box.s, z, p]; };
-      if (SHEETS[name] && mix > .6) for (const f of SHEETS[name]) {
-        g.globalAlpha = f.a * (mix - .6) / .4; g.fillStyle = f.col; g.beginPath();
-        f.pts.forEach((q, i) => { const [x, y] = see(...q); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.fill();
-      }
-      for (let i = 0; i < N; i++) {
-        const a = from[i], b = to[i], r = a[4] + (b[4] - a[4]) * e, at = [0, 1, 2].map(j => a[j] + (b[j] - a[j]) * e);
-        cur[i] = [at[0], at[1], at[2], b[3], r, b[5], b[6]]; if (r < .004) continue;
-        const [x, y, z, p] = see(...at), dim = b[5] ? SHADES - 1 : Math.max(0, Math.min(SHADES - 1, Math.round((.12 - z) * 4.2)));
-        pts.push([x, y, r * p * box.s, z + (b[3] && FRONT[name] || 0), (b[3] * SHADES + dim) * 5, b[6] ?? i % 4]);
-      }
-      pts.sort((a, b) => a[3] - b[3]); g.globalAlpha = 1;
-      const big = to.reduce((m, q) => m + q[4], 0) / to.filter(q => q[4]).length; // letters on all of them or on none
-      for (const [x, y, r, z, k, l] of pts) g.drawImage(sprites[k + (box.s * big > 5.2 ? l : 4)], x - r, y - r, r * 2, r * 2);
-    }
-    g.globalAlpha = 1;
-  }
-  function frame(now) {
-    raf = 0;
-    const dt = Math.min(50, now - last || 16); last = now;
-    if (mix < 1) mix = Math.min(1, (now - t0) / 1100);
-    if (live && !drag) { if (now < until) { sway += dt * .0007; ry += Math.cos(sway) * .00026 * dt; } ry += spin * dt; spin *= Math.pow(.994, dt); if (Math.abs(spin) < .00002) spin = 0; }
-    draw();
-    if (visible && !document.hidden && (mix < 1 || drag || spin || (live && now < until))) wake();
-  }
-  const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  const rest = ms => { until = calm() ? 0 : performance.now() + ms; };
 
-  /* ---------- dragging (only on the first page's picture) ---------- */
-  let drag = null;
-  const stage = document.getElementById('orb');
-  if (stage) {
-    stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, t: performance.now() }; spin = 0; try { stage.setPointerCapture(e.pointerId); } catch (x) {} wake(); });
-    stage.addEventListener('pointermove', e => {
-      if (!drag) return;
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now();
-      ry += dx * .008; rx = Math.max(-.9, Math.min(.9, rx + dy * .005)); spin = calm() ? 0 : dx * .008 / Math.max(8, now - drag.t); drag = { x: e.clientX, y: e.clientY, t: now }; wake();
-    });
-    const drop = () => { if (drag) { drag = null; rest(9000); wake(); } };
-    stage.addEventListener('pointerup', drop); stage.addEventListener('pointercancel', drop); stage.addEventListener('lostpointercapture', drop);
-    stage.addEventListener('keydown', e => { const k = { ArrowLeft: -.2, ArrowRight: .2 }[e.key]; if (k) { e.preventDefault(); ry += k; wake(); draw(); } });
+  /* ---------- what is happening: which shape, the pointer, rings on the sea ---------- */
+  let now = 0, from = 0, to = 0, mix = 1, wait = 9.5, bang = 1, at = [0, 0, 0], ptr = { x: 9, y: 9, k: 0, on: false }, rings = [], ringN = 0, spin = 0;
+  const mul = (a, b) => { const o = []; for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) o[c * 3 + r] = a[r] * b[c * 3] + a[3 + r] * b[c * 3 + 1] + a[6 + r] * b[c * 3 + 2]; return o; };
+  const RX = a => { const c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, c, s, 0, -s, c]; }, RY = a => { const c = Math.cos(a), s = Math.sin(a); return [c, 0, -s, 0, 1, 0, s, 0, c]; }, RZ = a => { const c = Math.cos(a), s = Math.sin(a); return [c, s, 0, -s, c, 0, 0, 0, 1]; };
+  const pose = i => { const s = SHAPES[i], t = still ? 0 : now; const M = mul(RZ(s.tilt + .03 * Math.sin(t * .5)), mul(RX(s.lean + .05 * Math.sin(t * .37)), RY(s.turn + s.spin * Math.sin(t * .28) + spin))); return s.k ? M.map(v => v * s.k) : M; };
+  const lift = i => SHAPES[i].up + (still ? 0 : .035 * Math.sin(now * .7));
+  function change(p) { from = to; to = (to + 1) % SHAPES.length; mix = still ? 1 : 0; wait = 11; at = p || [0, 0, 0]; bang = p ? 1.15 : .62; }
+  const world = (nx, ny) => { const z = f / Math.max(.03, V.hy - ny); return [nx * A * z / f, z]; };
+  function draw() {
+    if (!ready) return; if (!gl) return flat();
+    gl.viewport(0, 0, cv.width, cv.height); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); const sun = V.sx + (V.tall ? 0 : .02);
+    const use = k => { const p = P[k]; for (let i = 0; i < 12; i++) gl.disableVertexAttribArray(i); gl.useProgram(p.p); const u = p.u; u.uA && gl.uniform1f(u.uA, A); u.uH && gl.uniform1f(u.uH, cv.height); u.uHy && gl.uniform1f(u.uHy, V.hy); u.uT && gl.uniform1f(u.uT, now % 3600); u.uSun && gl.uniform1f(u.uSun, sun); u.uTop && gl.uniform1f(u.uTop, V.top); u.uFog && gl.uniform3fv(u.uFog, FOG); u.uP && gl.uniform4f(u.uP, ptr.x * A, ptr.y, ptr.k, V.tall ? .03 : .035); return p; };
+    const attr = (p, n, b, size, stride, off) => { const l = p.a[n]; if (l === undefined || l < 0) return; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, stride * 4, off * 4); };
+    gl.disable(gl.DEPTH_TEST); let p = use('sky'); attr(p, 'a', B.quad, 2, 2, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    p = use('air'); attr(p, 'a', B.air, 4, 6, 0); attr(p, 'b', B.air, 2, 6, 4); gl.drawArrays(gl.POINTS, 0, B.airN);
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+    p = use('shape'); const a = shapeBuf(from), b = shapeBuf(to); for (const [k, q] of [['A', a], ['B', b]]) { attr(p, 'p' + k, q, 3, F, 0); attr(p, 'n' + k, q, 3, F, 3); attr(p, 'c' + k, q, 3, F, 6); attr(p, 's' + k, q, 2, F, 9); } attr(p, 'r', B.seed, 3, 3, 0);
+    gl.uniformMatrix3fv(p.u.mA, false, pose(from)); gl.uniformMatrix3fv(p.u.mB, false, pose(to)); gl.uniform2f(p.u.uUp, lift(from), lift(to)); gl.uniform1f(p.u.uS, V.S); gl.uniform1f(p.u.uM, mix); gl.uniform1f(p.u.uBang, bang); gl.uniform3fv(p.u.uFrom, at); gl.uniform3f(p.u.uAt, V.X, V.Y, 0); gl.drawArrays(gl.POINTS, 0, N);
+    p = use('sea'); const R = []; for (let i = 0; i < 4; i++) { const q = rings[i]; R.push(q ? q[0] : 0, q ? q[1] : 0, q && now - q[2] < 9 ? now - q[2] : -1, q ? q[3] : 1); } gl.uniform4fv(p.u.uR, R); attr(p, 'a', B.sea, 4, 6, 0); attr(p, 'b', B.sea, 2, 6, 4); gl.drawArrays(gl.POINTS, 0, B.seaN);
+    gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.enable(gl.BLEND);
   }
-  // kind: a key of SHAPES or '' for loose bubbles only; el: the empty box it should fill; turn: it may be dragged and turns by itself
-  function set(kind, el, turn = false) {
-    const same = kind === name; name = kind; live = turn; size(); place(el);
-    if (!turn || !same) { [ry, rx] = pose(kind); spin = 0; sway = 0; } if (turn) rest(18000); else until = 0;
-    if (kind && box) {
-      const next = shape(kind);
-      if (calm()) { from = to = next; cur = next.slice(); mix = 1; }
-      else if (!same || !to) { const r = seeded(3); from = cur ? cur.slice() : next.map(() => [(r() - .5) * 3.4, (r() - .5) * 2.6, (r() - .5) * 2, 0, .02]); to = next; cur = cur || next.slice(); mix = 0; t0 = performance.now(); }
-    }
-    draw(); wake();
+  // without WebGL: the same picture, once, back to front
+  function flat() {
+    const g = cv.getContext('2d'); if (!g) return; const k = cv.width / 2, h = cv.height / 2, X = x => (x + 1) * k, Y = y => (1 - y) * h, rgb = c => `rgb(${c.map(v => Math.round(Math.min(1, v) * 255))})`, hy = Y(V.hy);
+    const s = g.createLinearGradient(0, 0, 0, hy); s.addColorStop(0, '#050b2b'); s.addColorStop(.5, '#0e2475'); s.addColorStop(1, rgb(FOG)); g.fillStyle = s; g.fillRect(0, 0, cv.width, cv.height);
+    for (let i = 5; i >= 0; i--) { g.fillStyle = 'rgba(90,150,255,.08)'; g.beginPath(); g.arc(X(V.sx), hy, (.42 + .27 * i) * h, Math.PI, 0); g.fill(); } g.fillStyle = '#ffc352'; g.beginPath(); g.arc(X(V.sx), hy, .275 * h, Math.PI, 0); g.fill();
+    const dot = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, Math.max(.6, r), 0, TAU); g.fill(); }, sea = seaPoints(), m = pose(to), d = points(to), ps = []; g.fillStyle = '#16307f'; g.fillRect(0, hy, cv.width, cv.height);
+    for (let i = 0; i < N; i++) { const q = i * F; if (!d[q + 9]) continue; const y0 = d[q + 1] - (d[q + 10] ? (i % 97) / 97 * .9 : 0), T = r => m[r] * d[q] + m[3 + r] * y0 + m[6 + r] * d[q + 2], nl = m[1] * d[q + 3] + m[4] * d[q + 4] + m[7] * d[q + 5], Z = Z0 - T(2) * V.S; ps.push([Z, X((T(0) * V.S + V.X) * f / A / Z), Y((( T(1) + lift(to)) * V.S + V.Y) * f / Z + V.hy), GAP * .5 * V.S * f * h / Z, rgb([d[q + 6], d[q + 7], d[q + 8]].map(v => v * (.72 + .28 * nl)))]); }
+    for (let i = sea.length - 6; i >= 0; i -= 6) { const z = sea[i + 1], t = Math.max(0, Math.min(1, (z - 5) / 30)); dot(X(sea[i] * f / A / z), Y(V.hy - f / z), sea[i + 2] * f * h / z, sea[i + 4] ? '#e8b13a' : rgb([.16 + t * .05, .30 + t * .06, .70 + t * .1])); }
+    ps.sort((a, b) => b[0] - a[0]).forEach(q => dot(q[1], q[2], q[3], q[4]));
   }
-  let el0 = null;
-  const api = { set(k, el, turn) { el0 = el; set(k, el, turn); }, keys: Object.keys(SHAPES) };
-  paintSprites();
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 40px Jost'), document.fonts.load('600 40px "Source Serif 4"')]).then(() => { paintSprites(); ['craft', 'top'].forEach(k => delete made[k]); if (name && (name === 'craft' || name === 'top') && to) to = shape(name); draw(); wake(); }, () => {});
-  let rt = 0; new ResizeObserver(() => { cancelAnimationFrame(rt); rt = requestAnimationFrame(() => { size(); place(el0); draw(); }); }).observe(cv);
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) wake(); }).observe(cv);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
-  window.SATSky = api;
+
+  let raf = 0, last = 0, on = false, late = 0, seen = 0, half = false;
+  function frame(t) {
+    raf = 0; if (!on || document.hidden) return; raf = requestAnimationFrame(frame); const gap = t - last; if (gap < (slow < .5 ? 62 : 24)) return; const dt = Math.min(.06, gap / 1000); last = t;
+    if (gap < 400 && ++seen > 30) { late = late * .95 + (gap > 48 ? 1 : 0) * .05; if (late > .6 && slow > .5) { slow *= .72; late = 0; seen = 0; size(); } } // a slow device gets fewer pixels
+    now += dt; if (mix < 1) mix = Math.min(1, mix + dt / 2.1); else if ((wait -= dt) < 0) change();
+    ptr.k += ((ptr.on ? 1 : 0) - ptr.k) * Math.min(1, dt * 7); spin *= Math.pow(.35, dt); draw();
+  }
+  const wake = () => { if (!raf && !still) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const here = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2]; };
+  let down = null;
+  wow.addEventListener('pointermove', e => { const [x, y] = here(e); if (down && ptr.on) spin += (x - ptr.x) * A * 1.1; ptr.x = x; ptr.y = y; if (e.pointerType === 'mouse' || down) ptr.on = !e.target.closest('a, button'); });
+  wow.addEventListener('pointerdown', e => { if (e.target.closest('a, button')) return; const [x, y] = here(e); ptr.x = x; ptr.y = y; ptr.on = true; down = [e.clientX, e.clientY]; });
+  const off = e => { if (e.pointerType !== 'mouse' || e.type === 'pointerleave') ptr.on = false; down = null; };
+  wow.addEventListener('pointerup', off); wow.addEventListener('pointercancel', off); wow.addEventListener('pointerleave', off);
+  wow.addEventListener('click', e => {
+    if (e.target.closest('a, button')) return; const [x, y] = here(e);
+    const dx = (x - V.sx) * A, dy = y - V.sy; if (Math.hypot(dx, dy) < V.s * 1.12 && mix === 1) { change([dx / V.s, dy / V.s, .4]); if (still) draw(); return; }
+    if (still) return; if (y < V.hy - .01) { const [wx, wz] = world(x, y); rings[ringN++ % 4] = [wx, wz, now, Math.max(.6, wz / 5)]; } else { const [wx, wz] = world(x, V.hy - .2); rings[ringN++ % 4] = [wx, wz, now, 1.6]; }
+  });
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); ready = false; }); cv.addEventListener('webglcontextrestored', () => { L = {}; if (start()) { size(); draw(); } });
+  document.addEventListener('visibilitychange', wake);
+  now = still ? 1.2 : 0; size(); draw();
+  if (document.fonts && document.fonts.load) document.fonts.load('600 38px Jost').then(() => { if (gl) letters(); if (still) draw(); }, () => {});
+  let rt = 0; new ResizeObserver(() => { cancelAnimationFrame(rt); rt = requestAnimationFrame(() => { size(); draw(); }); }).observe(cv);
+  const run = s => { on = s; if (s) wake(); }; if (window.WOW) WOW.on(run); else run(true);
+  window.SATSky = { change: () => change([0, 0, .4]), go(i, t) { from = to = i % SHAPES.length; mix = 1; wait = 1e9; if (t !== undefined) now = t; draw(); } };
 })();

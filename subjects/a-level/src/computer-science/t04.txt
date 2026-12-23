@@ -46,6 +46,20 @@ Single brackets mean "the contents of the register". Double brackets mean "the c
 | **Bus width** | wider address bus: more memory can be addressed; wider data bus: more bits moved at once |
 | **Cache** | instructions used often are fetched faster |
 **Ports:** **USB** joins many devices and also gives power; **HDMI** sends digital video and sound; **VGA** sends analogue video only.
+
+## Worked example: following the registers
+The PC holds 200. Address 200 holds the instruction LDD 350. Address 350 holds 17.
+| Step | PC | MAR | MDR | CIR | ACC |
+| MAR ← [PC] | 200 | 200 | | | |
+| PC ← [PC] + 1 | 201 | 200 | | | |
+| MDR ← [[MAR]] | 201 | 200 | LDD 350 | | |
+| CIR ← [MDR] | 201 | 200 | LDD 350 | LDD 350 | |
+| execute: MAR ← 350 | 201 | 350 | LDD 350 | LDD 350 | |
+| MDR ← [[MAR]], ACC ← [MDR] | 201 | 350 | 17 | LDD 350 | **17** |
+Memory is read **twice**: once for the instruction and once for the data.
+
+## Faster, but not always
+Doubling the cores does not double the speed. If a program is written as one long chain, only one core can work on it. The others wait.
 >>>
 W: The PC is increased during the fetch, before the instruction is executed.
 W: The address bus goes one way only. The data bus goes both ways.
@@ -57,6 +71,11 @@ C: Which register holds the instruction while it is decoded? | PC | MAR | MDR | 
 C: An address bus has 20 lines. How many addresses can be used? | 20 | 1 000 | *1 048 576 | 400 | 2 to the power 20.
 C: Which step comes first in the fetch stage? | CIR ← [MDR] | *MAR ← [PC] | decode | MDR ← [[MAR]] | The address must be placed in the MAR.
 C: Which port carries sound as well as pictures? | VGA | *HDMI | neither | PSTN | It is digital video and audio.
+C: Which bus carries addresses, and in how many directions? | data bus, one way | control bus, one way only | address bus, both ways | *address bus, one way | Addresses go from the processor to memory.
+C: How many addresses can 16 address lines reach? | 16 | 32 768 | *65 536 | 1024 | 2¹⁶.
+C: What does the program counter hold? | *the address of the next instruction | the number of programs | the instruction itself | the result of a sum | It goes up by one during the fetch.
+C: Why may a second core not make a program faster? | cores cannot share memory | the clock stops | *its steps may have to be done in order | it halves the cache of the disk | Only work that can be split gains.
+C: What does the ALU do? | stores the operating system | controls the screen | fetches instructions | *arithmetic and logic operations | Its results usually go to the accumulator.
 Q: [5] Describe the fetch stage of the fetch-execute cycle, naming the registers used.
 + PC holds the address of the next instruction :: PC|program counter
 + address copied to the MAR :: MAR|memory address register
@@ -64,6 +83,12 @@ Q: [5] Describe the fetch stage of the fetch-execute cycle, naming the registers
 + contents of that address copied to the MDR, by the data bus :: MDR|memory data register
 + instruction copied to the CIR :: CIR|current instruction register
 A: The PC holds the address of the next instruction, and this is copied to the MAR. The PC is then incremented. The contents of the address in the MAR are copied along the data bus to the MDR. Finally the instruction is copied from the MDR to the CIR, ready to be decoded.
+Q: [4] Explain two ways, other than a faster clock, in which a processor could be changed to run programs more quickly.
++ more cache :: cache
++ fewer slow fetches from main memory :: main memory|fetches|kept close
++ more cores, or wider data bus :: core|data bus|word length
++ several instructions at once, or more bits moved at a time :: same time|at once|at a time|parallel
+A: The processor could have more cache, so that instructions and data used often are kept close to it and there are fewer slow fetches from main memory. It could have more cores, so that parts of a program run at the same time.
 
 == 4.1b | Interrupts | A tap on the CPU's shoulder. (Syllabus 4.1, interrupts)
 S: An interrupt is a signal that something needs attention. The CPU saves what it is doing, deals with it and carries on as if nothing had happened.
@@ -87,6 +112,19 @@ The **stack** is used because last in, first out gives the right order when inte
 
 ## Why this matters
 Interrupts let one CPU share its time between programs, respond at once to the user, and deal with errors without stopping the whole computer.
+
+## Worked example: one interrupt inside another
+A program is running. A key is pressed (low priority). While that is being handled, a power failure is detected (high priority).
+| Time | Running | On the stack |
+| 1 | program | empty |
+| 2 | keyboard ISR | program's registers |
+| 3 | power failure ISR | keyboard ISR's registers, program's registers |
+| 4 | keyboard ISR again | program's registers |
+| 5 | program again | empty |
+A **stack** is right for this, because the last task to be stopped is the first to go on.
+
+## Why not just keep checking?
+Without interrupts, the processor would have to ask each device "are you ready?" again and again (polling). Most answers would be no, and time would be wasted.
 >>>
 W: The CPU finishes its current instruction before it handles an interrupt.
 W: Say what is saved: the contents of the registers, including the PC. "The program is saved" is too vague.
@@ -98,6 +136,11 @@ C: What is saved first when an interrupt is accepted? | the whole of RAM | *the 
 C: Which interrupt should have the highest priority? | a mouse click | a printer out of paper | *a power failure | a key press | Data must be saved at once.
 C: Where is the address of the ISR placed so that it runs? | MDR | *PC | ACC | IX | The PC holds the next instruction's address.
 C: Which is a software interrupt? | a key is pressed | *division by zero | a disk is full | the mouse moves | The running program causes it.
+C: Why are register contents saved on a stack? | because it is the largest memory | *so the last interrupted task resumes first | to delete them | to speed up the clock | Interrupts can be nested.
+C: What is checked before an interrupt is handled? | the size of the disk | *its priority against the current task | the colour of the screen | the user's password | A less important one must wait.
+C: Which is a hardware interrupt? | division by zero | a program asks for a file | an array index is too large | *a printer reports a paper jam | It comes from a device.
+C: When does the processor look for interrupts? | once a day | *at the end or start of each fetch-execute cycle | only when the program ends | during the decode of every character | An instruction is not stopped half way.
+C: What happens at the end of the ISR? | *saved registers are put back and the program continues | the computer restarts | the program starts again | the interrupt is sent again | The program does not notice the break.
 Q: [5] A printer runs out of paper while a program is running. Explain how the processor handles this.
 + printer sends an interrupt signal :: interrupt
 + checked at the end of the current fetch-execute cycle :: end of|cycle|current instruction
@@ -105,6 +148,12 @@ Q: [5] A printer runs out of paper while a program is running. Explain how the p
 + ISR is run, showing a message to the user :: ISR|service routine
 + registers restored and program continues :: restore|continue|resume
 A: The printer sends an interrupt signal. At the end of the current fetch-execute cycle, the processor detects it and checks its priority. The contents of the registers are saved on the stack. The address of the ISR is loaded into the PC and the ISR runs, telling the user to add paper. Then the registers are restored and the program continues from the same point.
+Q: [4] Explain why a stack is suitable for storing register contents when interrupts can happen inside other interrupts.
++ last in, first out :: last in|lifo
++ each new interrupt pushes the current registers :: push
++ when ISR ends, pop :: pop
++ most recently stopped task continues first :: most recent|resume|continue|goes on
+A: A stack is last in, first out. When a new interrupt arrives, the registers of the task that is running are pushed. When the routine ends, they are popped, so the most recently stopped task continues first, and the original program last.
 
 == 4.2 | Assembly language | One instruction, one small step. Read it, trace it, write it.
 S: Assembly language uses a short word for each machine code instruction. An assembler translates it, and the addressing mode decides where the data is found.
@@ -153,6 +202,28 @@ TOTAL:  0
 | 2 | 5 | 1 |
 | 3 | 6 | 0 |
 CMP #0 is now true, so JPN does not jump. The program adds 3 + 2 + 1 = **6**.
+
+## Worked example: adding a list with indexed addressing
+Five numbers are stored from address 300.
+```
+        LDM #0
+        STO TOTAL
+        LDR #0
+LOOP:   LDX 300
+        ADD TOTAL
+        STO TOTAL
+        INC IX
+        LDD COUNT
+        DEC ACC
+        STO COUNT
+        CMP #0
+        JPN LOOP
+        END
+COUNT:  5
+TOTAL:  0
+```
+Each time round, IX is one larger, so LDX 300 reads 300, 301, 302 and so on. With **direct** addressing you would need five separate LDD lines.
+!warn `#` changes everything. `LDM #20` puts the number 20 in the ACC. `LDD 20` puts in whatever is **at address 20**.
 >>>
 W: LDM loads the number itself. LDD loads what is stored at that address.
 W: JPE and JPN use the result of the last compare. Without a CMP or CMI they mean nothing.
@@ -164,6 +235,11 @@ C: Address 50 holds 60 and address 60 holds 8. What does LDI 50 put in the ACC? 
 C: IX holds 4. Which address does LDX 100 read? | 100 | 4 | 400 | *104 | 100 + 4.
 C: What does JPE NEXT do? | always jumps | *jumps if the last compare was true | jumps if ACC is 0 | jumps if the compare was false | JPE is "jump if equal".
 C: Why does an assembler need two passes? | to run faster | *a label may be used before its address is known | to remove errors in logic | to use two registers | Forward references are solved in the second pass.
+C: Address 20 holds 9. What does LDM #20 put in the ACC? | 9 | 0 | 29 | *20 | Immediate addressing uses the number itself.
+C: IX holds 6 and LDX 200 is run. Which address is read? | 200 | *206 | 6 | 1200 | Base address plus IX.
+C: What does CMP #0 followed by JPN LOOP do? | *jumps if the ACC is not 0 | jumps if the ACC is 0 | always jumps | adds 0 to the ACC | JPN jumps when the comparison is false.
+C: What is made in the first pass of an assembler? | the final machine code | a flowchart | *a symbol table | a backup | Labels are matched with addresses.
+C: Which instruction stores the ACC in memory? | LDD 80 | LDM #80 | *STO 80 | ADD 80 | It copies the ACC to address 80.
 Q: [5] Write assembly language instructions that add the contents of addresses 70 and 71, store the result in 72, and then jump to the label BIG if the result equals 100.
 + LDD 70 :: LDD 70
 + ADD 71 :: ADD 71
@@ -175,6 +251,12 @@ A: `ADD 71`
 A: `STO 72`
 A: `CMP #100`
 A: `JPE BIG`
+Q: [4] Explain why indexed addressing is useful for working through an array, and describe how the index register is used.
++ address = base + contents of IX :: base|plus|added to|adds
++ IX increased each time :: increas|inc ix|incremented|one larger
++ same instruction in a loop reads the next element :: loop|same instruction|next
++ shorter program or any length of array :: shorter|fewer|any length|any size
+A: The address used is the base address plus the contents of the index register. After each element, the index register is incremented. The same instruction inside a loop then reads the next element, so the program is shorter and works for an array of any length.
 
 == 4.3 | Bit manipulation | Shifts and masks: reading and changing single bits.
 S: Devices are often controlled by single bits. Shifts move bits along a register, and masks let a program test, set, clear or flip exactly the bits it wants.
@@ -216,6 +298,20 @@ CMP #0
 JPN ALARM        not zero: sensor 2 is on
 ```
 **Bits are numbered from 0 on the right.**
+
+## Worked example: reading two sensors at once
+STATUS holds 0110 1001. Are bits 3 and 5 both 1?
+1. Mask with 1s in bits 3 and 5: 0010 1000.
+2. 0110 1001 AND 0010 1000 = 0010 1000.
+3. Compare with the mask: they are **equal**, so both are on.
+If you compared with 0 instead, you would learn only that at least one is on.
+
+## Shifts as sums
+| Number | Shift | Result |
+| 0000 1101 (13) | left 2 | 0011 0100 (52 = 13 × 4) |
+| 0011 0000 (48) | right 3 | 0000 0110 (6 = 48 ÷ 8) |
+| 1111 0000 (−16) | arithmetic right 2 | 1111 1100 (−4) |
+An **arithmetic** right shift copies the sign bit, so negative numbers stay negative.
 >>>
 W: AND with 0 clears a bit. AND with 1 leaves it unchanged.
 W: OR cannot turn a bit off. Use AND with a 0 in that place.
@@ -227,6 +323,11 @@ C: Which operation sets bit 4 of a register and leaves the others alone? | AND B
 C: 0001 0110 is shifted left by 1 place. What is the result in denary? | 11 | 22 | *44 | 45 | 22 × 2.
 C: 1000 0001 has a cyclic right shift of 1. What is the result? | 0100 0000 | 1100 0001 | *1100 0000 | 0000 0010 | The last 1 comes in at the left.
 C: Which mask with AND clears only bit 0? | B00000001 | B00000000 | B11111111 | *B11111110 | A 0 in the place to clear.
+C: What is 0000 0111 shifted left by 3 places, in denary? | 21 | 10 | 28 | *56 | 7 × 8.
+C: What is 1010 1111 AND 0000 1111? | *0000 1111 | 1010 0000 | 1111 1111 | 0101 0000 | The mask keeps only the lower four bits.
+C: Which operation flips bits chosen by a mask? | *XOR | AND | OR | a left shift | A 1 in the mask changes the bit.
+C: 1110 0000 is −32. What does an arithmetic right shift by 2 give? | 56 | *−8 | −128 | 8 | The sign bit is copied: 1111 1000.
+C: What is the hexadecimal mask that keeps only the top four bits of a byte with AND? | 0F | *F0 | FF | 10 | 1111 0000.
 Q: [4] Eight sensors in a building are stored in one byte called SENS, with sensor 6 in bit 6. Write instructions that jump to label FIRE if sensor 6 is on, and explain how they work.
 + LDD SENS :: LDD SENS
 + AND with mask B01000000 (or &40 or #64) :: B01000000|&40|#64
@@ -237,3 +338,9 @@ A: `AND B01000000`
 A: `CMP #0`
 A: `JPN FIRE`
 A: The mask clears all the other bits, so the result is zero only when sensor 6 is off. If it is not zero, the program jumps to FIRE.
+Q: [4] A byte called LIGHTS has one bit for each of eight lights. Explain how to turn on light 2 and turn off light 7 without changing the others. Give the masks in binary.
++ OR for turning on :: or the byte|or it|use or|or with|using or
++ mask 0000 0100 :: 0000 0100|00000100
++ AND for turning off :: and the result|and it|use and|and with|using and|and the byte
++ mask 0111 1111 :: 0111 1111|01111111
+A: To turn on light 2, OR the byte with 0000 0100. The 1 sets bit 2 and the 0s leave the rest alone. To turn off light 7, AND the result with 0111 1111. The 0 clears bit 7 and the 1s keep the rest.

@@ -88,10 +88,10 @@
   const wall = (y, f, d) => l(`M-60 ${y + 26}C40 ${y - 14} 90 ${y + 24} 170 ${y - 12}S300 ${y - 38} 380 ${y + 14}S480 ${y + 40} 560 ${y + 40}`, f, 9) + l(`M-60 ${y + 20}C40 ${y - 20} 90 ${y + 18} 170 ${y - 18}S300 ${y - 44} 380 ${y + 8}S480 ${y + 34} 560 ${y + 34}`, d, 3, ' stroke-dasharray="4 5"') + [[60, y - 2], [172, y - 14], [288, y - 28], [392, y + 14]].map(([a, b]) => r(a - 10, b - 20, 20, 28, f) + r(a - 10, b - 20, 7, 28, d) + rep(3, i => r(a - 10 + i * 8, b - 25, 4, 6, f)) + r(a - 1, b - 12, 5, 7, d)).join('');
 
   /* ---------- the start screen's scroll: 1600 x 560, street at the bottom ---------- */
-  function pano() {
+  function pano(box = '0 0 1600 560', my = 215, par = 'xMidYMax slice') {
     const Y = 520, far = '#cf5238', farD = '#b8412c', mid = '#8e261b', midD = '#701912';
-    return `<svg class="art pano" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">` +
-      moon(960, 215, 118, '#ffd9a0') + moon(960, 215, 96, '#ffe9c4') + cloud(1010, 190, 1.7, '#f08a55') + cloud(808, 262, 2.1, '#e87a4a') + cloud(1330, 150, 1.8, '#dc6040') +
+    return `<svg class="art pano" viewBox="${box}" preserveAspectRatio="${par}" aria-hidden="true" focusable="false">` +
+      moon(960, my, 118, '#ffd9a0') + moon(960, my, 96, '#ffe9c4') + cloud(1010, my - 25, 1.7, '#f08a55') + cloud(808, my + 47, 2.1, '#e87a4a') + cloud(1330, 150, 1.8, '#dc6040') +
       [[1010, 118], [1034, 108], [1052, 122]].map(([a, b]) => l(`M${a - 9} ${b - 4}Q${a - 4} ${b - 7} ${a} ${b}Q${a + 4} ${b - 7} ${a + 9} ${b - 4}`, C.lac, 2)).join('') +
       p('M0 560V392Q70 330 150 372T330 318T520 392T700 372T900 420T1180 380T1380 402T1600 356V560Z', far) + wall(356, farD, mid) + p('M0 560V440Q120 396 260 430T600 428T980 446T1600 420V560Z', farD) +
       // Shanghai
@@ -168,16 +168,22 @@
   };
   S.about = S.found; S['found-0'] = S.found;
 
-  /* a scene as an SVG. Band: the whole scene, running on past its box. Card: cut to its box. */
+  /* a scene as an SVG, 480 x 260. It runs on past its box, so a page's header can let it fill the whole card. */
   const scene = (key, pal, cls = '') => `<svg class="art ${cls}" viewBox="0 0 480 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${(S[key] || S.course)(PAL[pal] || PAL.ink)}</svg>`;
-  const part = L => L.id;
+  // each lesson's own character, written with the brush: [character, pinyin, meaning]
+  const CH = {};
+  'f-1-1 音 yīn sound|f-1-2 声 shēng voice, tone|f-2-1 永 yǒng forever|f-2-2 水 shuǐ water|f-3-1 是 shì to be|f-3-2 本 běn for books|f-3-3 吗 ma asks a question|a-1 时 shí time|a-2 茶 chá tea|a-3 身 shēn body|a-4 路 lù road|b-1 家 jiā family|b-2 住 zhù to live|b-3 红 hóng red|b-4 乐 lè happy|c-1 雨 yǔ rain|c-2 买 mǎi to buy|c-3 网 wǎng net|d-1 学 xué to study|d-2 工 gōng work|e-1 国 guó country|e-2 福 fú good fortune|g-1-1 了 le done|g-1-2 过 guo have done|g-2-1 得 de how well|g-2-2 进 jìn to enter|g-3-1 比 bǐ to compare|g-4-1 的 de links words|g-4-2 把 bǎ moves the object|g-5-1 和 hé and|e-1-1 听 tīng to listen|e-1-2 读 dú to read|e-2-1 说 shuō to speak|e-2-2 谈 tán to talk|e-3-1 写 xiě to write|e-3-2 信 xìn letter|sl-1-1 表 biǎo a form|sl-1-2 答 dá to answer|sl-2-1 信 xìn letter|sl-2-2 文 wén writing|sl-2-3 因 yīn because|sl-3-1 听 tīng to listen|sl-3-2 记 jì to note down|sl-4-1 讲 jiǎng to present|sl-4-2 问 wèn to ask|sl-5-1 青 qīng young|sl-5-2 世 shì world|sl-6-1 准 zhǔn accurate|fl-1-1 意 yì meaning|fl-1-2 喻 yù to liken|fl-1-3 言 yán words|fl-2-1 读 dú to read|fl-2-2 写 xiě to write|fl-3-1 古 gǔ ancient|fl-3-2 之 zhī of, it|fl-3-3 句 jù sentence|fl-4-1 论 lùn to argue|fl-4-2 景 jǐng scene|fl-4-3 事 shì event|fl-5-1 正 zhèng correct|fl-5-2 语 yǔ language'.split('|').forEach(x => { const [id, z, py, ...en] = x.split(' '); CH[id] = [z, py, en.join(' ')]; });
+  // the practice square (米字格) with that character on it
+  const sheet = ch => `<svg class="mizi" viewBox="0 0 100 100" aria-hidden="true" focusable="false">${r(0, 0, 100, 100, C.paper, 5)}<path d="M5 5H95V95H5ZM50 5V95M5 50H95M5 5L95 95M95 5L5 95" fill="none" stroke="${C.verm}" stroke-width="1" stroke-dasharray="3 2.4" opacity=".5"/><path d="M5 5H95V95H5Z" fill="none" stroke="${C.verm}" stroke-width="2"/>${t(ch, 50, 78, 80, '#1d0b08', 1)}</svg>`;
+  // a shop's tiled roof with lifted corners, 320 x 74, in the part's own glaze
+  const eaves = pal => { const q = PAL[pal] || PAL.ink; return `<svg class="eaves" viewBox="0 0 320 74" preserveAspectRatio="none" aria-hidden="true" focusable="false">${p('M2 48Q30 46 58 14H262Q290 46 318 48L310 60H10Z', q.bg) + p('M58 14H262L268 22H52Z', q.lite) + r(50, 6, 220, 10, q.low, 3) + p('M50 6C38 8 34 -2 40 -4L56 6ZM270 6C282 8 286 -2 280 -4L264 6Z', q.low) + rep(19, i => { const u = i / 18, x0 = 62 + u * 196, x1 = 22 + u * 276; return l(`M${n(x0)} 20Q${n(x0 + (x1 - x0) * .35)} 40 ${n(x1)} 56`, q.low, 2.4, ' opacity=".55"') + c(x1, 57, 5.4, q.lite) + c(x1, 57, 2.4, q.low); }) + r(24, 62, 272, 12, C.verm) + r(24, 62, 272, 3, C.gold) + rep(9, i => r(38 + i * 30, 67, 14, 4, C.jade))}</svg>`; };
   window.XYArt = {
-    PAL, pano, scene, keys: Object.keys(S),
-    stage: (St, cls) => scene(part(St), St.id, cls),
+    PAL, pano, scene, sheet, eaves, keys: Object.keys(S),
+    stage: (St, cls) => scene(St.id, St.id, cls),
     topic: (T, cls) => { const k = `${T.stage.id}-${T.n}`; return scene(S[k] ? k : T.stage.id, T.stage.id, cls); },
-    // a paper's picture, by its name in English or Chinese; c is the course's key (fo, sl, fl), wide keeps the part's own colour
-    paper: (name, c, cls) => { const k = /listen|听/i.test(name) ? 'sl-3' : /speak|口语/i.test(name) ? 'exam-2' : /文言文|directed/i.test(name) ? 'fl-2' : /reading and writing/i.test(name) ? 'sl-2' : /writ|compos|写/i.test(name) ? 'exam-3' : /read|读/i.test(name) ? 'fl-1' : 'mocks'; return scene(k, { fo: 'exam', sl: 'sl', fl: 'fl' }[c] || (/^(fl|sl)/.test(k) ? 'exam' : k.split('-')[0]), typeof cls === 'string' ? cls : ''); },
+    // a paper's picture, by its name in English or Chinese; c is the course's key (fo, sl, fl)
+    paper: (name, c, cls) => { const k = /listen|听/i.test(name) ? 'sl-3' : /speak|口语/i.test(name) ? 'exam-2' : /文言文|directed/i.test(name) ? 'fl-2' : /reading and writing/i.test(name) ? 'sl-2' : /writ|compos|写/i.test(name) ? 'exam-3' : /read|读/i.test(name) ? 'fl-1' : 'mocks'; return scene(k, { fo: 'exam', sl: 'sl', fl: 'fl' }[c] || (/^(fl|sl)/.test(k) ? 'exam' : k.split('-')[0]), cls); },
     tool: (k, cls) => scene(k, 'ink', cls),
-    seal: ch => `<span class="seal" lang="zh-CN" aria-hidden="true">${ch}</span>`,
+    char: id => CH[id] || ['文', 'wén', 'writing'],
   };
 })();

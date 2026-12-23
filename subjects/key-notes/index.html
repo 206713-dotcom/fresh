@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../../gis-points.css?v=8">
-<script src="../../gis-points.js?v=14"></script>
-<script src="../../fresh-class.js?v=1" data-subject="any" defer></script>
+<link rel="stylesheet" href="../../gis-points.css?v=9">
+<script src="../../gis-points.js?v=25"></script>
+<script src="../../fresh-class.js?v=3" data-subject="any" defer></script>
 <meta charset="utf-8">
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,8 +12,9 @@
 <script>try { if (localStorage.getItem('kn-night') === '1') document.documentElement.classList.add('night'); } catch (e) {}</script>
 <link rel="stylesheet" href="../chemistry/fonts.css?v=quilio-2711">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-<link rel="stylesheet" href="kn.css?v=2">
-<link rel="stylesheet" href="look.css?v=1" media="screen">
+<link rel="stylesheet" href="../format.css?v=3" media="screen">
+<link rel="stylesheet" href="../nav.css?v=1">
+<link rel="stylesheet" href="kn.css?v=5">
 </head>
 <body>
 <a class="kn-skip" href="#main" data-skip>Skip to the notes</a>
@@ -21,10 +22,20 @@
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <a class="fresh-subject-title" href="#">Key Notes</a>
 </nav>
-<main id="main" tabindex="-1"><p class="kn-wait">Loading the notes…</p></main>
+<header class="bar" id="bar">
+  <nav class="tabs" id="tabs" aria-label="Groups of subjects"></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0zM16 16l4.5 4.5"/></svg><input id="knFind" type="search" placeholder="Find a subject" aria-label="Find a subject" autocomplete="off" enterkeyhint="search"></div>
+  <a class="tool" href="../../planner.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6h15v14h-15zM4.5 10.5h15M8.5 3.5v4M15.5 3.5v4"/></svg><span>Planner</span></a>
+  <button type="button" class="tool" data-do="night" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span>Dark</span></button>
+  <button type="button" class="tool menu-btn" id="menuBtn" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden></div>
+<div id="view"><main id="main" class="page" tabindex="-1"><p class="kn-wait">Loading the notes…</p></main></div>
 <noscript><p class="kn-wait">Enable JavaScript to read the key notes. <a href="../../">Back to Fresh</a></p></noscript>
-<script src="subjects.js?v=2"></script>
-<script src="art.js?v=2"></script>
-<script src="kn.js?v=3"></script>
+<script src="subjects.js?v=4"></script>
+<script src="art.js?v=4"></script>
+<script src="scenes.js?v=1"></script>
+<script src="../nav.js?v=1"></script>
+<script src="kn.js?v=6"></script>
 </body>
 </html>

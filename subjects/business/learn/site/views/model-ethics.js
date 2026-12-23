@@ -120,7 +120,7 @@
     return { g, w, h };
   }
   function txt(g, s, x, y, col, px, al, wt) {
-    g.fillStyle = col; g.font = `${wt || 500} ${px}px Jost, system-ui, sans-serif`;
+    g.fillStyle = col; g.font = `${wt || 500} ${Math.max(12, px)}px Jost, system-ui, sans-serif`;
     g.textAlign = al || 'left'; g.textBaseline = 'middle'; g.fillText(s, x, y);
   }
   function rr(g, x, y, w, h, r) { if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
@@ -151,7 +151,7 @@
       const C = dark() ? C_NIGHT : C_DAY, m = metrics(S), small = w < 480;
       g.clearRect(0, 0, w, h);
       txt(g, 'Illustrative figures · index 0–100', 16, 20, C.ink3, small ? 10.5 : 11.5, 'left', 600);
-      txt(g, small ? 'longer bar = more' : 'longer bar = more of that factor', w - 16, 20, C.ink3, small ? 10.5 : 11.5, 'right', 500);
+      txt(g, small ? 'longer = more' : 'longer bar = more of that factor', w - 16, 20, C.ink3, small ? 10.5 : 11.5, 'right', 500);
       const rows = [
         ['Reputation / trust', 'Reputation', m.rep, wordGood(m.rep), colGood(C, m.rep)],
         ['Costs', 'Costs', m.cost, wordCost(m.cost), colCost(C, m.cost)],

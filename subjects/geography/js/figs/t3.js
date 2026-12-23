@@ -163,8 +163,8 @@
       const rays = f.g();
       f.text(296, 316, 'Sea', { cls: 'sm mute', al: 'end' });
       const B = [[480, 48, 'Warmer air\nand sea'], [562, 166, 'Ice and snow\nmelt'], [480, 284, 'Darker sea and\nrock uncovered'], [398, 166, 'More sunlight\nabsorbed']];
-      const boxes = B.map(([x, y, s]) => { const r = f.rect(x - 70, y - 28, 140, 56, { fill: '#fff', stroke: C.ink3, 'stroke-width': 1.3, rx: 10 }); const t = f.text(x, y - 4, s, { cls: 'sm', al: 'middle' }); return { r, t }; });
-      ['M550 56 Q600 66 598 136', 'M598 196 Q600 270 552 282', 'M410 282 Q362 270 364 196', 'M364 136 Q364 62 408 54'].forEach(d => f.arrowPath(d, { stroke: C.clay, 'stroke-width': 1.8 }));
+      const boxes = B.map(([x, y, s]) => { const w = y > 200 ? 170 : 140, r = f.rect(x - w / 2, y - 30, w, 60, { fill: '#fff', stroke: C.ink3, 'stroke-width': 1.3, rx: 10 }); const t = f.text(x, y - 4, s, { cls: 'sm', al: 'middle' }); return { r, t }; });
+      ['M552 56 Q600 66 598 134', 'M598 198 Q602 256 568 274', 'M392 274 Q358 256 364 198', 'M364 136 Q364 62 408 54'].forEach(d => f.arrowPath(d, { stroke: C.clay, 'stroke-width': 1.8 }));
       const IW = [250, 250, 170, 170, 170, 96];
       f.steps([
         ['Start.', 'Bright <b>ice and snow</b> reflect most of the sun’s energy back to space: a high <b>albedo</b>.'],

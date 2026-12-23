@@ -206,14 +206,14 @@
       q(3, 242); for (let i = 0; i < 5; i++) box(252 + i * 32, 260);
       q(4, 288); f.rect(240, 300, 176, 42, { fill: '#fff', stroke: C.line, 'stroke-width': 1 });
       f.text(320, 378, 'Thank you', { cls: 'sm', al: 'middle' });
-      f.label(380, 42, 'Title', { at: [450, 42], al: 'start', d: 'says what the survey is about.' });
+      f.label(416, 42, 'Title', { at: [450, 42], al: 'start', d: 'says what the survey is about.' });
       f.label(428, 112, 'Date, time, place', { at: [450, 112], al: 'start', d: 'the date, time, location and name of the surveyor identify every sheet afterwards.' });
       f.label(420, 214, 'Multiple choice', { at: [450, 214], al: 'start', d: 'tick boxes that are easy to tally and graph. Offer every likely answer, and add "Other".' });
       f.label(416, 320, 'Open question', { at: [450, 320], al: 'start', d: 'answered in the person\'s own words: detailed, but slow to record and hard to group.' });
       f.label(224, 74, 'Introduction', { at: [190, 74], al: 'end', d: 'read out first: who you are, what the survey is for, that it takes two minutes and that answers are anonymous.' });
       f.label(240, 168, 'Closed question', { at: [190, 168], al: 'end', d: 'a fixed choice such as Yes or No: quick and easy to count, but with little detail.' });
       f.label(252, 260, 'Rating scale', { at: [190, 260], al: 'end', d: 'for example 1 (very poor) to 5 (very good): turns an opinion into a number, though people may pick the middle.' });
-      f.label(286, 374, 'Polite ending', { at: [190, 374], al: 'end', d: 'finish with thank you: people gave you their time.' });
+      f.label(258, 374, 'Polite ending', { at: [190, 374], al: 'end', d: 'finish with thank you: people gave you their time.' });
     }
   });
 
@@ -271,17 +271,17 @@
       f.path(f.smooth([[30, 92], [110, 72], [200, 96], [300, 84], [400, 62], [500, 88], [610, 76]]), sk, g1);
       f.path(f.smooth([[30, 142], [120, 170], [200, 198], [262, 214]]), sk, g1);
       f.path(f.smooth([[610, 132], [520, 166], [430, 200], [372, 214]]), sk, g1);
-      const ctr = [[322, 206], [352, 220], [338, 237], [282, 251], [248, 269], [262, 287], [300, 299]];
-      const Lb = [], Rb = [];
-      ctr.forEach((p, i) => { const a = ctr[Math.max(0, i - 1)], b = ctr[Math.min(ctr.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, w = 2 + i * 3.6; Lb.push([p[0] + dy / l * w, p[1] - dx / l * w]); Rb.push([p[0] - dy / l * w, p[1] + dx / l * w]); });
-      f.poly(Lb.concat(Rb.slice().reverse()), { fill: C.water, stroke: 'none' }, g1);
+      // the two banks: a meander that widens towards the viewer and stops at the frame
+      const Lb = [[318, 207], [342, 214], [350, 222], [330, 233], [280, 243], [240, 253], [228, 264], [236, 281], [262, 300]];
+      const Rb = [[326, 207], [356, 214], [368, 225], [348, 240], [302, 252], [270, 262], [262, 272], [280, 286], [326, 300]];
+      f.path(f.smooth(Lb) + 'L' + f.smooth(Rb.slice().reverse()).slice(1) + 'Z', { fill: C.water, stroke: 'none' }, g1);
       f.path(f.smooth(Lb), sk, g1); f.path(f.smooth(Rb), sk, g1);
-      for (let k = 0; k < 6; k++) { const x = 226 + k * 4, y = 258 + k * 3.6; f.line(x, y, x - 7, y + 3, { stroke: C.ink2, 'stroke-width': 1.2 }, g2); }
-      f.path(f.smooth([[226, 256], [232, 262], [236, 270], [240, 280]]), { stroke: C.ink, 'stroke-width': 2.4 }, g2);
-      for (let k = 0; k < 14; k++) f.circle(268 + (k % 5) * 5 + (k > 9 ? 4 : 0), 262 + Math.floor(k / 5) * 6, 0.9, { fill: C.ink2, stroke: 'none' }, g2);
+      [[238, 254], [231, 258], [228, 264], [229, 270], [232, 276], [236, 281]].forEach(([x, y]) => { f.line(x, y, x - 8, y - 1, { stroke: C.ink2, 'stroke-width': 1.2 }, g2); });
+      f.path(f.smooth([[240, 253], [228, 264], [230, 272], [236, 281]]), { stroke: C.ink, 'stroke-width': 2.4 }, g2);
+      for (let k = 0; k < 14; k++) f.circle(277 + (k % 5) * 5 + (k > 9 ? 4 : 0), 262 + Math.floor(k / 5) * 6, 0.9, { fill: C.ink2, stroke: 'none' }, g2);
       [[380, 232, 520, 226], [420, 260, 600, 252], [60, 260, 200, 268]].forEach(([a, b, c, d]) => f.line(a, b, c, d, { stroke: C.ink3, 'stroke-width': 1, 'stroke-dasharray': '2 4' }, g2));
       [[150, 178], [172, 186], [462, 186], [486, 180]].forEach(([x, y]) => { f.line(x, y, x, y + 8, { stroke: C.ink2, 'stroke-width': 1.2 }, g2); f.circle(x, y - 3, 5, { fill: 'none', stroke: C.ink2, 'stroke-width': 1.2 }, g2); });
-      f.rect(470, 236, 22, 12, { fill: 'none', stroke: C.ink2, 'stroke-width': 1.2 }, g2); f.path('M468 236 L481 228 L494 236', { stroke: C.ink2, 'stroke-width': 1.2 }, g2);
+      f.rect(432, 234, 22, 12, { fill: 'none', stroke: C.ink2, 'stroke-width': 1.2 }, g2); f.path('M430 234 L443 226 L456 234', { stroke: C.ink2, 'stroke-width': 1.2 }, g2);
       const lab = (x, y, s, ax, ay, g, al) => { if (ax != null) f.line(ax, ay, x, y, { stroke: C.ink2, 'stroke-width': 1 }, g); f.text(x + (al === 'end' ? -2 : 2), y + 5, s, { cls: 'sm halo', al: al || 'start' }, g); };
       [g3, g4].forEach(g => {
         f.line(446, 46, 432, 64, { stroke: C.ink2, 'stroke-width': 1 }, g); f.text(448, 46, 'Skyline', { cls: 'sm halo', al: 'start' }, g);
@@ -289,8 +289,8 @@
         f.text(596, 238, 'Floodplain', { cls: 'sm halo', al: 'end' }, g);
       });
       lab(130, 230, 'River cliff', 236, 262, g3b); lab(346, 268, 'Slip-off slope', 274, 270, g3b);
-      f.line(236, 262, 160, 236, { stroke: C.ink2, 'stroke-width': 1 }, g4);
-      f.text(44, 210, 'River cliff, 2 m high,\nundercut by erosion', { cls: 'sm halo', al: 'start' }, g4);
+      f.line(230, 262, 164, 246, { stroke: C.ink2, 'stroke-width': 1 }, g4);
+      f.text(38, 236, 'River cliff, 2 m high,\nundercut by erosion', { cls: 'sm halo', al: 'start' }, g4);
       f.line(274, 270, 344, 262, { stroke: C.ink2, 'stroke-width': 1 }, g4);
       f.text(348, 266, 'Slip-off slope:\nsand deposited', { cls: 'sm halo', al: 'start' }, g4);
       f.text(320, 328, 'Meander at site 3', { cls: 'b', al: 'middle' }, g5);
@@ -407,10 +407,10 @@
       f.label(cx - 6, 90, 'Market Street', { at: [cx - 16, 90], al: 'end', dot: false, d: '60 pedestrians in 10 minutes: half the width of the High Street line.' });
       f.label(cx - 6, 250, 'Mill Lane', { at: [cx - 16, 250], al: 'end', dot: false, d: '30 pedestrians in 10 minutes: the thinnest line, the quietest street.' });
       f.label(cx, cy, 'Town centre', { at: [cx - 40, cy - 36], al: 'end', d: 'the centre of the CBD, where the streets meet.' });
-      f.rect(430, 236, 196, 92, { fill: C.paper, stroke: C.line, rx: 8 });
-      f.text(444, 258, 'Pedestrians in 10 min', { cls: 'sm b', al: 'start' });
-      f.line(446, 282, 506, 282, { stroke: C.warm, 'stroke-width': 100 * K, 'stroke-linecap': 'butt', opacity: 0.85 }); f.text(516, 287, '100', { cls: 'sm', al: 'start' });
-      f.line(446, 310, 506, 310, { stroke: C.warm, 'stroke-width': 50 * K, 'stroke-linecap': 'butt', opacity: 0.85 }); f.text(516, 315, '50', { cls: 'sm', al: 'start' });
+      f.rect(376, 236, 258, 92, { fill: C.paper, stroke: C.line, rx: 8 });
+      f.text(388, 258, 'Pedestrians in 10 min', { cls: 'sm b', al: 'start' });
+      f.line(390, 282, 450, 282, { stroke: C.warm, 'stroke-width': 100 * K, 'stroke-linecap': 'butt', opacity: 0.85 }); f.text(462, 287, '100', { cls: 'sm', al: 'start' });
+      f.line(390, 310, 450, 310, { stroke: C.warm, 'stroke-width': 50 * K, 'stroke-linecap': 'butt', opacity: 0.85 }); f.text(462, 315, '50', { cls: 'sm', al: 'start' });
     }
   });
 
@@ -471,7 +471,7 @@
       f.text(320, 176, 'High Street', { cls: 'sm w', al: 'middle' });
       f.rect(30, 22, 580, 26, { fill: 'none', stroke: C.ink3, 'stroke-width': 1 });
       const keys = Object.keys(NAME);
-      keys.forEach((c, i) => { const row = i < 5 ? 0 : 1, x = 14 + (i % 5) * 126, y = 320 + row * 30; f.rect(x, y - 13, 18, 18, { fill: COL[c], stroke: C.ink3, 'stroke-width': 1 }); f.text(x + 9, y + 1, c, { cls: 'sm b', al: 'middle', style: 'font-size:calc(10px * var(--k,1))' }); f.text(x + 24, y + 1, NAME[c], { cls: 'sm', al: 'start' }); });
+      keys.forEach((c, i) => { const row = i < 5 ? 0 : 1, x = [8, 128, 264, 392, 512][i % 5], y = 320 + row * 30; f.rect(x, y - 18, 26, 25, { fill: COL[c], stroke: C.ink3, 'stroke-width': 1 }); f.text(x + 13, y + 2, c, { cls: 'sm b', al: 'middle' }); f.text(x + 32, y + 2, NAME[c], { cls: 'sm', al: 'start' }); });
       let part = 0, floor = 0;
       const upd = () => {
         const codes = DATA[part][floor].split('');

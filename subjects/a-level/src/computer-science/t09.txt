@@ -23,6 +23,19 @@ Each sub-problem becomes a **module**: a procedure or a function.
 ## Putting them together
 !eg **A lift controller.** Abstraction: floors are numbers, the lift is a position and a direction, a request is a floor number. Decomposition: read requests, choose the next floor, move, open and close the doors, check the weight.
 !exam When you are asked for "essential details", list **data items** the program really needs, and match them to what it must produce.
+
+## Worked example: a lift
+**Abstraction**: keep the floor number, the direction, which buttons are pressed, and whether the door is open. Leave out the colour of the walls and the names of the passengers.
+**Decomposition**:
+| Module | Input | Output |
+| read buttons | presses | list of floors wanted |
+| choose next floor | list, current floor, direction | target floor |
+| move | target | motor signals |
+| door | arrival, obstruction | open or closed |
+Each can be written and tested by a different person, as long as the **interfaces** (what goes in and out) are agreed first.
+
+## Too much, or too little?
+A model of traffic that includes each driver's mood is too slow to run. One that ignores traffic lights gives wrong answers. The right level depends on the **question** being asked.
 >>>
 W: Abstraction removes details. Decomposition divides the problem. They are not the same.
 W: Leaving out something the program needs is not abstraction. It is a mistake.
@@ -33,13 +46,24 @@ M: Module :: a **self-contained** part of a program that performs **one task**
 C: Which detail should be left out of a program that works out the cost of posting a parcel? | weight | distance | size | *the colour of the wrapping | It does not affect the cost.
 C: What does splitting a game into "draw screen", "move player" and "check hits" show? | abstraction | *decomposition | iteration | encryption | The problem is divided into modules.
 C: Which is an abstraction of a city? | the city itself | a film of every street | *a metro map | a crowd | Only the needed details are kept.
-C: Why is a decomposed program easier to maintain? | it has fewer lines | *a fault can be found and changed in one module | it needs no testing | it runs faster | Modules are separate.
+C: Why is a decomposed program easier to maintain? | it has fewer lines | *a fault can be found and changed in one module | it needs no testing | a program with modules needs no testing at all | Modules are separate.
+C: A model of a lift leaves out the colour of the walls. What is this? | *abstraction | decomposition | iteration | compilation | Details that do not matter are removed.
+C: What must be agreed before a team writes separate modules? | *what each takes in and gives back | the colour of the screen | the order of coffee breaks | which computer is faster | The modules must fit together.
+C: Which detail matters in a timetable app for trains? | colour of the engine | *time of departure | driver's age | shape of the seats | It answers the user's question.
+C: What is a risk of too much abstraction? | the program is too long | it has too many modules | it cannot be printed | *the model gives wrong answers | Something important was left out.
+C: Which is an example of pattern recognition? | drawing a diagram of the whole system | deleting a file | *seeing that two reports can use the same module | buying a server | Similar problems can share one solution.
 Q: [4] A program will show runners the best route round a park. State two details an abstract model should keep and one it should leave out, giving a reason for each kind.
 + keep: paths or how they join, distances :: path|distance|length|junction
 + keep: slope, surface, start and finish :: slope|hill|surface|start|finish|gate
 + because the route depends on them :: depend|needed|calculate|work out|worked out|choose
 + leave out trees, colours, names of flowers, as they do not affect the route :: tree|flower|colour|bench|bird & not affect|no effect|do not change|not needed
 A: Keep the paths with their distances, and the slope of each path, because the best route is worked out from them. Leave out the kinds of flower and tree beside the path, as they do not affect the route.
+Q: [4] Decompose a program that runs an online quiz into four modules, and give one benefit of doing this.
++ load or show questions :: question
++ read and check answers :: check|mark|answer
++ keep score or timer :: score|timer
++ benefit: shared work, tested alone or reused :: tested|reuse|different people|programmers|team|easier
+A: The program could be split into a module that loads the questions, one that shows each question and reads the answer, one that checks it and keeps the score, and one that prints the final result. Each can be tested on its own and written by different people.
 
 == 9.2 | Algorithms | From a plan in words to pseudocode that would run.
 S: An algorithm is a set of clear steps that always ends. It can be written as structured English, a flowchart or pseudocode, and you must be able to change one into another.
@@ -84,6 +108,33 @@ OUTPUT "Average is ", Average
 | not from 1 to 10 | `x < 1 OR x > 10` |
 | a vowel (some) | `c = 'a' OR c = 'e'` |
 !warn `x = 1 OR 2` is not a logic statement. Write `x = 1 OR x = 2`.
+
+## Worked example: refine, then trace
+Task: input numbers until 0 is entered, then output the largest and how many there were.
+**Level 1**: set up; read and process; output.
+**Level 2**:
+```
+Count <- 0
+INPUT Number
+Largest <- Number
+WHILE Number <> 0
+   Count <- Count + 1
+   IF Number > Largest THEN
+      Largest <- Number
+   ENDIF
+   INPUT Number
+ENDWHILE
+OUTPUT Largest, Count
+```
+| Number | Count | Largest |
+| −5 | | −5 |
+| | 1 | −5 |
+| −2 | 2 | −2 |
+| 0 | | |
+Starting Largest at 0 would have been **wrong** for negative data. Use the first value instead.
+
+## A checklist before you write
+What goes in? What comes out? What must be remembered? What repeats, and when does it stop?
 >>>
 W: = compares. ← assigns. Do not use one for the other.
 W: "Not in the range" needs OR, not AND.
@@ -95,6 +146,11 @@ C: Which is the correct test that Mark is outside 0 to 100? | Mark < 0 AND Mark 
 C: Which flowchart symbol shows a decision? | oval | parallelogram | rectangle | *diamond | It has two ways out.
 C: Which construct does REPEAT ... UNTIL show? | sequence | selection | *iteration | assignment | It repeats.
 C: Total starts at 0 and has 4, 7 and 9 added in a loop. What is the average with Count = 3? | 20 | *6.67 | 6 | 3 | 20 ÷ 3.
+C: Why is Largest set to the first number and not to 0? | 0 is not a number | it saves memory | *all the numbers might be negative | it makes the loop shorter | 0 would then be reported wrongly.
+C: Which loop fits "until the user types STOP"? | a FOR loop from 1 to 10 | a CASE statement | no loop | *a WHILE or REPEAT loop | The number of turns is not known.
+C: What does stepwise refinement do? | *breaks steps into smaller steps until they can be coded | translates code to binary | tests the program | changes the program into machine code line by line | Each level adds detail.
+C: Total starts at 100 and a loop runs FOR i ← 1 TO 4, Total ← Total − i. What is Total? | 96 | 104 | *90 | 110 | 1 + 2 + 3 + 4 = 10.
+C: Which is an identifier table for? | showing the order in which modules are called | testing the program | storing the results | *naming each variable with its type and purpose | It helps others to read the algorithm.
 Q: [6] Write pseudocode that asks for the heights of 30 plants, then outputs the tallest height and how many plants are over 50 cm.
 + sets the count to 0 before the loop :: ~←0|~=0
 + loop 30 times :: FOR & TO 30|WHILE|REPEAT
@@ -110,3 +166,23 @@ A: `IF Height > Tallest THEN Tallest ← Height ENDIF`
 A: `IF Height > 50 THEN Count ← Count + 1 ENDIF`
 A: `NEXT Index`
 A: `OUTPUT Tallest, Count`
+Q: [6] Write pseudocode that inputs marks until −1 is entered, then outputs the average. If no marks were entered, output "None".
++ initialise Total and Count :: ~count<-0|~count=0|~count←0
++ loop until −1 :: ~<>-1|~=-1|~!=-1
++ add to Total :: ~total+
++ add 1 to Count :: ~count+1
++ test Count = 0 or > 0 :: ~count=0then|~ifcount>0|~ifcount=0
++ output Total / Count :: ~total/count
+A: Total <- 0
+A: Count <- 0
+A: INPUT Mark
+A: WHILE Mark <> -1
+A:    Total <- Total + Mark
+A:    Count <- Count + 1
+A:    INPUT Mark
+A: ENDWHILE
+A: IF Count = 0 THEN
+A:    OUTPUT "None"
+A: ELSE
+A:    OUTPUT Total / Count
+A: ENDIF

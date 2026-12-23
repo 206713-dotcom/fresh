@@ -5,7 +5,7 @@
   'use strict';
   const READ = 10.5, BTN = 'fresh-zoom', phone = matchMedia('(max-width: 700px)');
   const css = document.createElement('style');
-  css.textContent = `.${BTN}{display:flex;width:max-content;margin:6px 0 2px auto;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:1px solid rgba(90,105,120,.4);border-radius:18px;background:#fff;color:#24303c;font:500 14px/1 system-ui,sans-serif;cursor:pointer}
+  css.textContent = `.${BTN}{display:flex;width:max-content;margin:6px 0 2px auto;align-items:center;gap:7px;min-height:42px;padding:0 16px;border:1px solid rgba(90,105,120,.4);border-radius:21px;background:#fff;color:#24303c;font:500 14px/1 system-ui,sans-serif;cursor:pointer}
 .${BTN}{white-space:nowrap}.${BTN} svg{width:14px!important;height:14px!important;min-width:0!important;margin:0!important;flex:none}
 .${BTN}:focus-visible,.fresh-zoom-box button:focus-visible{outline:3px solid #2f6fc4;outline-offset:2px}
 .fresh-zoom-box{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:var(--fz-bg,#fff)}

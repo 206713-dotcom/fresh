@@ -39,6 +39,18 @@ Outsourcing is about **who** does the work. Offshoring is about **where**.
 | **Motivation** | workers feel like a number |
 **External economies** come from the growth of the whole industry in an area: skilled workers, suppliers, a good name. **External diseconomies**: crowded roads, dear land, too few workers.
 !plot Unit cost and scale | output | unit cost | average cost: 1,8.5 3,5.4 5.3,3.8 7,4.3 9,6.4 | @lowest unit cost: 5.3,3.8
+
+## Worked example: two sites
+| | City site | Edge-of-town site |
+| fixed costs a year | $900 000 | $500 000 |
+| contribution per unit | $30 | $25 |
+| break-even | 30 000 | 20 000 |
+| profit at 50 000 units | $600 000 | $750 000 |
+| profit at 90 000 units | $1 800 000 | $1 750 000 |
+The better site depends on **expected sales**. Below 80 000 units the cheap site wins, and above it the city site does.
+
+## Case: coming home
+A clothing brand moved production abroad to save wages. Ten years later, wages there have risen, shipping is dear, and a new style takes four months to arrive. Making part of the range at home costs $3 more a shirt but reaches shops in two weeks. For fast fashion, **time** may be worth more than the $3.
 >>>
 W: Offshoring may be done by the firm's own factory. Outsourcing means another firm does it.
 W: Economies of scale lower unit cost, not total cost.
@@ -50,6 +62,11 @@ C: A business gets a lower price per kilo by buying 50 tonnes. Which economy is 
 C: A bank opens its own call centre in another country. What is this? | outsourcing | *offshoring | reshoring | franchising | Same firm, new country.
 C: Several film companies are based in one city, so skilled camera crews are easy to find. What is this? | internal economy | *external economy | diseconomy | managerial economy | It comes from the industry's growth.
 C: Which is a qualitative factor in location? | rent | wage rates | *quality of life for employees | transport cost | It is hard to measure in money.
+C: Fixed costs are $500 000 and contribution is $25. What is break-even? | 12 500 units | *20 000 units | 25 000 units | 2000 units | 500 000 ÷ 25.
+C: Site A earns 30Q − 900 000 and site B 25Q − 500 000. At what output are profits equal? | 40 000 | *80 000 | 20 000 | 56 000 | 5Q = 400 000.
+C: A large firm employs specialist accountants and lawyers. Which economy of scale is this? | purchasing | *managerial | financial | marketing | Specialists raise efficiency.
+C: Which is a qualitative factor in a location decision? | rent per square metre | wage rates | transport cost | *the owner's wish to live nearby | It is hard to put a number on it.
+C: What is a likely benefit of reshoring? | lower wages | cheaper land | *shorter delivery times | less control of quality | Goods travel a shorter distance.
 E: [20] Evaluate whether a European clothing company should bring production back from Asia.
 + Reshoring: quick response to fashion, lower transport, better control of quality and ethics, "made here" image
 + Costs: higher wages, new factory, loss of trained suppliers
@@ -57,6 +74,16 @@ E: [20] Evaluate whether a European clothing company should bring production bac
 + Depends on market: fast fashion against low price; exchange rates
 + Judgement: part of the range, for urgent or high-price items
 A: Bringing production home would let the company react to a new trend in weeks, not months, and check conditions in its factories. But sewing still needs many hands, and European wages are far higher, so prices would rise. Customers who buy basic T-shirts on price would leave. The company should reshore high-fashion and premium items, where speed and image are worth paying for, and leave basic items in Asia, where cost decides.
+Q: [8] Analyse two diseconomies of scale that an online retailer might suffer as it grows from 200 to 20 000 employees.
++ communication slower :: communicat|messages
++ more levels or many sites :: levels|layers|sites|warehouse
++ mistakes or late response :: mistake|error|late|slow
++ applied: orders, returns, warehouses :: order|return|warehouse|parcel
++ motivation falls :: motivat|morale|valued
++ workers feel like a number :: number|distant|ignored|unknown
++ higher absence or turnover :: absen|turnover|leave
++ unit cost rises :: unit cost|average cost|cost per|costs rise
+A: With many warehouses and more layers of managers, messages take longer and may be changed on the way. Orders are then sent late or wrongly, and returns cost money. Workers may feel ignored among 20 000 others, so motivation falls and more people leave or take days off. Both problems reduce output per worker, so the unit cost rises.
 
 == 9.2 | Quality management | Quality is what the customer says it is.
 S: Quality means meeting customers' expectations. It can be checked at the end, built in at every step, or made everyone's job.
@@ -86,6 +113,18 @@ It is not always luxury: a cheap pen that writes for a year is good quality.
 !def Benchmarking | Comparing a business's performance with that of the best businesses, to find ways to improve.
 !flow Benchmarking | choose what to measure | find the best performer | collect data | compare | set new standards | act and check again
 It gives realistic targets and new ideas, but rivals may not share data, and copying does not create a lead.
+
+## Worked example: the cost of poor quality
+A bakery makes 10 000 loaves a week and 4% are faulty.
+| | Quality control | Quality assurance |
+| inspectors | $800 | $200 |
+| training a week | 0 | $300 |
+| faulty loaves at $1.50 | 400 → $600 | 100 → $150 |
+| **weekly cost** | **$1400** | **$650** |
+Building quality in costs more at first, and less later. A faulty loaf that reaches a customer costs even more, because the customer may never come back.
+
+## Kaizen and TQM
+**Kaizen** means many small improvements, suggested by the people who do the work. TQM goes further: everyone treats the next person in the process as a **customer**. Both need time, trust and managers who listen.
 >>>
 W: Quality control finds faults after they happen. Quality assurance tries to stop them happening.
 W: Quality does not mean expensive. It means fit for purpose.
@@ -94,9 +133,14 @@ M: Quality assurance :: **standards at every stage** to **prevent** faults
 M: TQM :: **all employees** are responsible for **continuous improvement** in quality
 M: Benefit of benchmarking :: shows **where performance lags** behind the **best in the industry**
 C: Inspectors check every tenth phone at the end of the line. What is this? | quality assurance | *quality control | TQM | benchmarking | It looks for faults in finished goods.
-C: Which is an internal customer? | a shop that buys the goods | *the packing department that receives goods from assembly | a supplier | the final buyer | It relies on work done by colleagues.
-C: What is most essential for TQM to work? | more inspectors | *commitment from everyone, including managers | lower prices | flow production | It is a culture, not a department.
+C: Which is an internal customer? | a shop that buys the goods | *the packing department that receives goods from assembly | a loyal shopper who buys from the firm every week | the final buyer | It relies on work done by colleagues.
+C: What is most essential for TQM to work? | more inspectors | *commitment from everyone, including managers | a large team of inspectors at the end | flow production | It is a culture, not a department.
 C: A hotel measures its check-in time against the best hotel in the city. What is this? | quality control | TQM | *benchmarking | market research | It compares with the best.
+C: A factory makes 5000 parts and 150 are faulty. What is the fault rate? | 33% | *3% | 0.3% | 15% | 150 ÷ 5000 × 100.
+C: Who is responsible for quality under TQM? | the inspectors | the customers | *every employee | the finance team | Each person checks their own work.
+C: Which is a disadvantage of quality control by inspection? | it needs no staff | *faults are found after money has been spent | it prevents every fault | it involves all workers | The materials and time are already wasted.
+C: What does "quality" mean to a buyer of a cheap umbrella? | *it does its job well for the price | it is the most expensive | it lasts for ever | it is handmade | Quality is meeting expectations.
+C: What is a limit of benchmarking? | it needs no data | *it shows what others do, but not always how | it is illegal | it looks only at the past | Copying may also not suit the firm.
 Q: [8] Analyse two benefits to a bakery chain of moving from quality control to quality assurance.
 + first: faults prevented, not found at the end :: prevent|stop|earlier|each stage|every stage
 + fewer burnt or badly mixed loaves :: burnt|loaves|dough|batch|mixed
@@ -107,6 +151,15 @@ Q: [8] Analyse two benefits to a bakery chain of moving from quality control to 
 + lower labour turnover or fewer mistakes :: turnover|mistakes|absen
 + consistent bread in every shop, loyal customers :: consisten|loyal|reputation|same
 A: First, faults are prevented at every stage and not found at the end. A badly mixed batch of dough is stopped before it is baked, so there is less waste and lower cost. Second, bakers check their own work. This gives them responsibility, which Herzberg saw as a motivator, so they make fewer mistakes and are less likely to leave. Bread is then consistent in every shop, which keeps customers loyal.
+E: [20] Evaluate whether a small restaurant should introduce Total Quality Management.
++ explain TQM and the internal customer
++ benefit: fewer mistakes, less waste, better reviews
++ benefit: motivation from responsibility
++ cost: training time, paperwork, resistance from the chef or staff
++ small size: easier to talk, but high staff turnover
++ alternatives: simple checks, quality assurance steps
++ judgement: adopt the ideas in a light form
+A: In a kitchen, the waiter really is the chef's customer, so the thinking behind TQM fits well, and a team of ten can discuss last night's problems in five minutes. What does not fit is a heavy system of records and courses for staff who may leave in the summer. The restaurant should take the culture, with everyone able to send back a poor plate, and leave the paperwork to larger firms.
 
 == 9.3a | Operations strategy and lean production | Flexible, joined-up and free of waste. (Syllabus 9.3.1 to 9.3.4)
 S: Operations must fit the people, money and markets of the business. New systems and lean methods aim to do more with less, and to react faster.
@@ -146,6 +199,20 @@ When an order arrives, the system checks inventory, orders materials, plans the 
 | **Waste management** | reduce, reuse, recycle |
 **Links:** less inventory, better quality, workers with more skill and responsibility, less space, lower unit cost.
 **Limits:** needs reliable suppliers, training and trust. Does not suit firms with sudden demand or staff who do not want responsibility. No buffer means one problem stops everything.
+
+## Case: seven wastes in a bike factory
+| Waste | What it looks like | Lean answer |
+| overproduction | red bikes nobody ordered | make to order |
+| waiting | painters idle until frames arrive | better timing |
+| transport | frames cross the site twice | move machines closer |
+| processing | polishing hidden parts | stop doing it |
+| inventory | three months of tyres | JIT |
+| motion | tools kept far away | tools at hand |
+| defects | bent wheels | fix the cause |
+Cutting waste frees **space**, **cash** and **time**. The factory may need no new building at all.
+
+## What lean asks of people
+It needs multi-skilled staff who can stop the line, reliable suppliers, and managers who treat a problem as news and not as a crime. Without these, lean becomes only "fewer people, more pressure".
 >>>
 W: Kaizen means many small steps, not one big change.
 W: Lean is not the same as cutting jobs. It is about removing waste.
@@ -157,6 +224,11 @@ C: Teams that each assemble a complete door show which method? | flow | *cell pr
 C: Which is waste in lean production? | training | *workers waiting for parts | quality checks by workers | recycling | It adds no value.
 C: What does simultaneous engineering reduce? | wages | *time to develop a new product | the number of suppliers | the price of materials | Stages overlap.
 C: Which business would find lean production hardest? | a car maker | a laptop assembler | *an emergency hospital department | a furniture maker | Demand is sudden and spare capacity saves lives.
+C: Workers walk 200 m to fetch tools each hour. Which waste is this? | defects | overproduction | *motion | inventory | The movement adds no value.
+C: What is a kanban? | a yearly budget | *a signal that more parts are needed | a meeting at the start of each shift | a quality award | Parts are supplied only when asked for.
+C: What is the main feature of cell production? | one worker does one tiny task all day | a machine makes everything | *a team completes a whole section of work | each item is unique | Teams take responsibility for quality.
+C: What is an ERP system? | a machine that packs finished goods | *software that links data from all departments | a law on pollution | a form of franchise | Everyone works from the same figures.
+C: Why is lean production risky with one supplier? | it raises inventory | *a single delay can stop output | it increases waste | it cuts motivation | There is little stock to fall back on.
 E: [20] Evaluate whether a family-owned furniture maker with 60 workers should adopt lean production.
 + Gains: less inventory and space, better quality, workers' ideas, lower cost
 + Costs: training, reorganising into cells, reliable suppliers needed
@@ -164,6 +236,16 @@ E: [20] Evaluate whether a family-owned furniture maker with 60 workers should a
 + Small firm: little power over suppliers, but short communication lines
 + Judgement: start with kaizen and quality circles, which are cheap, before JIT
 A: The firm probably holds a lot of wood and half-made items, so lean production could free cash and space. With 60 workers who know each other, ideas can be heard quickly. But full JIT needs suppliers that deliver on time, and a small buyer has little power to insist. Moving to cells also needs training and may upset skilled workers used to their own way. It should begin with kaizen and quality circles, which cost little and build trust, and move towards JIT only for materials with a reliable local supplier.
+Q: [8] Analyse two benefits to a car manufacturer of using cell production.
++ team makes a complete part, such as a door :: complete|whole|door|engine
++ variety and responsibility :: variety|responsib|multi-skill
++ motivation rises :: motivat|morale
++ lower absence or turnover :: absen|leave|turnover
++ team checks its own quality :: quality|check|fault
++ faults found early :: early|before|at once|straight
++ less waste or rework :: waste|rework|repair|recall
++ lower unit cost or better reputation :: unit cost|reputation|cost
+A: Each team makes a complete part, such as a door, so its members have more variety and responsibility. Motivation rises and fewer people are absent. The team also checks its own quality and finds faults at once, before the door is fitted to a car. This means less waste and fewer recalls, so unit costs fall and the maker's reputation improves.
 
 == 9.3b | Network diagrams and critical path analysis | Which jobs must not be late? (Syllabus 9.3.5)
 S: A project is made of activities, some of which must wait for others. Critical path analysis finds the shortest time the project can take and the activities that have no time to spare.
@@ -193,6 +275,22 @@ Critical activities have zero float.
 | materials ordered just in time | does not make sure people work well |
 | workers moved from activities with float to critical ones | hard to manage for very large projects |
 | warns early if the project is late | does not show cost or quality |
+
+## Worked example: opening a shop
+| Activity | Days | After |
+| A sign the lease | 2 | start |
+| B fit shelves | 6 | A |
+| C order stock | 10 | A |
+| D train staff | 3 | B |
+| E fill shelves | 2 | B, C |
+Paths: A–B–D = 11 days, A–B–E = 10, A–C–E = **14**. The critical path is **A, C, E**, so the shop can open after 14 days.
+| Activity | EST | LFT | Float |
+| A | 0 | 2 | 0 |
+| B | 2 | 11 | 11 − 6 − 2 = **3** |
+| C | 2 | 12 | 0 |
+| D | 8 | 14 | **3** |
+| E | 12 | 14 | 0 |
+B must finish by day 11, because D needs 3 days after it. Paying for a faster delivery of stock (C) shortens the project. Hiring more shelf fitters (B) does not.
 >>>
 W: The critical path is the longest path through the network, not the shortest.
 W: EST: take the larger number where paths meet. LFT: take the smaller.
@@ -204,6 +302,11 @@ C: EST is 5, duration 4, LFT 12. What is total float? | 7 | *3 | 8 | 1 | 12 − 
 C: Two paths reach a node after 9 and 13 days. What is the EST there? | 9 | 11 | *13 | 22 | It must wait for the later one.
 C: A critical activity is two days late and nothing else changes. What happens? | nothing | *the project ends two days late | total float rises | the EST falls | Critical activities have no spare time.
 C: What does a dummy activity show? | wasted time | *a dependency between activities | the critical path | a cancelled task | It keeps the logic right.
+C: LFT is 20, EST is 9 and duration is 7. What is total float? | *4 | 11 | 13 | 36 | 20 − 9 − 7.
+C: Paths last 11, 10 and 14 days. What is the minimum project time? | 11 days | 10 days | *14 days | 35 days | The longest path sets it.
+C: An activity with a float of 3 days is 5 days late. By how much is the project delayed? | 5 days | 3 days | *2 days | 8 days | The float absorbs three of the five.
+C: Which activity should get extra workers to finish a project sooner? | one with the most float | *one on the critical path | the longest one, wherever it is | the cheapest one | Only the critical path sets the end date.
+C: Which is a limit of critical path analysis? | it shows no order of tasks | *the times are estimates | it cannot be drawn | it hides delays | A wrong estimate can change the critical path.
 Q: [8] A project has activities: A 3 days (start); B 5 days, after A; C 4 days, after A; D 6 days, after C; E 2 days, after B and D. Find the minimum duration, the critical path and the total float on B, and explain one use of this to the manager.
 + path A, C, D, E :: ACDE|A, C, D, E|A-C-D-E|A C D E
 + minimum duration 15 days :: 15
@@ -214,3 +317,11 @@ Q: [8] A project has activities: A 3 days (start); B 5 days, after A; C 4 days, 
 + use: move workers from B to critical activities :: move|resources|workers|staff
 + to finish on time or earlier, avoid penalties :: on time|earlier|sooner|penalt|late
 A: Path A, C, D, E takes 3 + 4 + 6 + 2 = 15 days and path A, B, E takes 10. The minimum duration is 15 days and the critical path is A, C, D, E. E must start by day 13, so LFT for B is 13. EST of B is 3, so total float = 13 − 5 − 3 = 5 days. The manager can move workers from B to the critical activities C and D, so that the project ends on time or earlier.
+Q: [6] Activities: P 4 days (start); Q 3 days, after P; R 7 days, after P; S 5 days, after Q; T 2 days, after R and S. Find the minimum duration, the critical path and the total float on R.
++ path P–Q–S–T :: pqst|p, q, s|p-q-s-t|p–q–s–t|p q s t
++ = 4 + 3 + 5 + 2 = 14 :: 14
++ path P–R–T = 13 :: 13
++ minimum duration is the longest :: longest
++ latest finish of R is 12 :: 12
++ float on R = 12 − 4 − 7 = 1 :: = 1|1 day|one day
+A: Path P, Q, S, T takes 4 + 3 + 5 + 2 = 14 days. Path P, R, T takes 13. The longest path is critical, so the minimum duration is 14 days. R can start on day 4 and must finish by day 12, so its float is 12 − 4 − 7 = 1 day.

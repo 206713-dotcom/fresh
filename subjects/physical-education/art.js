@@ -1,7 +1,7 @@
 // PE Training Ground: the drawings. Everything is SVG made in code.
 //   figure()  an athlete in any pose, from one set of body proportions (also as a skeleton or as muscles)
 //   scene(id) the picture of a topic, 400 x 240; its ground and sky run on past the edges, so it also fills a wide header
-//   stadium() the home page's stadium, whose lanes are the topics
+//   lap()     a small running track, lit as far as the student has got
 const rad = Math.PI / 180, f1 = (v) => +v.toFixed(1);
 const at = (a, len, deg) => [a[0] + len * Math.sin(deg * rad), a[1] + len * Math.cos(deg * rad)];
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -254,61 +254,6 @@ export function scene(id, cls = '') {
   const [bg, draw] = ART[id]; WIDE = cls.includes('wide');
   const open = WIDE || cls.includes('strip');
   return `<svg class="scene ${cls}" viewBox="0 0 400 240" preserveAspectRatio="${WIDE ? 'xMaxYMax meet' : open ? 'xMidYMax meet' : 'xMidYMid slice'}" aria-hidden="true" focusable="false">${open ? '' : `<rect width="400" height="240" fill="${bg}"/>`}${draw()}</svg>`;
-}
-
-// ------------------------------------------------------------ the home page's stadium
-// The running track is the course: outer lane Paper 1, inner lane Paper 2 and Use of data, one stretch of lane for each topic.
-export function stadium({ phone, outer, inner, done, next, label, count, total }) {
-  const G = phone ? { W: 780, H: 640, cx: 390, L: 100, R: 262, lane: 50, yH: -420, yN: 612, k: .00062 } : { W: 1440, H: 652, cx: 720, L: 455, R: 250, lane: 45, yH: -58, yN: 640, k: .00142 };
-  const Z0 = G.R, map = (X, Z) => { const s = 1 / (1 + Z * G.k); return [G.cx + X * s, G.yH + (G.yN - G.yH) * s, s]; };
-  // a point at distance q (0 to 1) round a lane of radius r, anticlockwise from the start of the near straight
-  const pt = (q, r) => {
-    const per = 4 * G.L + 2 * Math.PI * r; let d = (((q % 1) + 1) % 1) * per;
-    if (d < 2 * G.L) return map(-G.L + d, Z0 - r); d -= 2 * G.L;
-    if (d < Math.PI * r) { const a = -Math.PI / 2 + d / r; return map(G.L + r * Math.cos(a), Z0 + r * Math.sin(a)); } d -= Math.PI * r;
-    if (d < 2 * G.L) return map(G.L - d, Z0 + r); d -= 2 * G.L;
-    const a = Math.PI / 2 + d / r; return map(-G.L + r * Math.cos(a), Z0 + r * Math.sin(a));
-  };
-  const ring = (r, n = 96) => 'M' + Array.from({ length: n }, (_, i) => pt(i / n, r).slice(0, 2).map(f1).join(' ')).join('L') + 'Z';
-  const rOut = G.R - 8, r1 = rOut - G.lane, r2 = r1 - G.lane, gap = .0016;
-  const lane = (list, ro, ri, cls) => list.map((t, i) => {
-    const a = i / list.length + gap, b = (i + 1) / list.length - gap, o = [], n = [];
-    for (let k = 0; k <= 12; k++) { const q = a + (b - a) * k / 12; o.push(pt(q, ro - 1.5).slice(0, 2).map(f1).join(' ')); n.push(pt(q, ri + 1.5).slice(0, 2).map(f1).join(' ')); }
-    const [x, y, s] = pt((a + b) / 2, (ro + ri) / 2);
-    return `<a href="#/t/${t.id}" data-topic="${t.id}" aria-label="${label(t)}"><path class="seg ${cls}${done.has(t.id) ? ' done' : ''}${t.id === next ? ' next' : ''}" d="M${o.join('L')}L${n.reverse().join('L')}Z"/>${s > (phone ? .78 : .68) ? `<text class="seg-n" x="${f1(x)}" y="${f1(y + (phone ? 8 : 6) * s)}" text-anchor="middle" style="font-size:${f1((phone ? 25 : 23) * (.35 + .65 * s))}px">${t.n}</text>` : ''}</a>`;
-  }).join('');
-  // the runner stands on the next topic
-  const where = (list, ro, ri) => { const i = list.findIndex((t) => t.id === next); return i < 0 ? null : [pt((i + .26) / list.length, (ro + ri) / 2 - 4), pt((i + .34) / list.length, (ro + ri) / 2 - 4)]; };
-  const w = where(outer, rOut, r1) || where(inner, r1, r2);
-  const runner = w ? (() => { const [[x, y, s], q] = w, h = (phone ? 170 : 172) * s ** 1.25; return `<g class="you">${shadow(f1(x), f1(y + 1), f1(h * .3), .34)}${figure({ x, y: y - h * .465, h, d: q[0] >= x ? 1 : -1, pose: POSE.sprint, skin: 'a', hair: 'short', top: '#ffd24a', legs: '#143d2b', leg: 'tight', shoe: '#fff', sole: '#ffd24a', sleeve: 'none', bib: '1' })}</g>`; })() : '';
-  const tier = (y, h, col) => `<path d="M-60 ${y + h}V${y}H${G.W + 60}V${y + h}Z" fill="${col}"/>`;
-  const farY = pt(.5 + .25 * 0, rOut)[1], base = f1(map(0, Z0 + G.R)[1]);
-  const sx = phone ? -20 : 676, sw = G.W - sx + 40, top = phone ? 92 : 126, wall = +base - 26;
-  const rows = Math.floor((wall - top - 66) / 11), dots = [];
-  const cols = ['#fbe9cb', '#ffd24a', '#e87b4e', '#bfe0d2', '#ffffff', '#3f8fc0'];
-  for (let r0 = 0; r0 < rows; r0++) for (let x = sx + 12 + (r0 % 2) * 6, i = r0 * 5; x < G.W + 20; x += 11.6, i++) if ((i * 7 + r0 * 3) % 13 && Math.abs((x - sx) % 236 - 118) > 9) dots.push(`<circle cx="${f1(x)}" cy="${top + 62 + r0 * 11}" r="3.3" fill="${cols[(i * 17 + r0 * 29 + (i >> 2)) % cols.length]}"/>`);
-  const stand = `<g><path d="M${sx} ${wall}V${top + 40}H${G.W + 40}V${wall}Z" fill="#1d5a40"/><path d="M${sx} ${top + 40}H${G.W + 40}V${top + 58}H${sx}Z" fill="#0f3625"/>${dots.join('')}
-    ${Array.from({ length: Math.ceil(sw / 236) }, (_, i) => `<path d="M${sx + 236 * i + 110} ${top + 56}h16V${wall}h-16Z" fill="#2f7d58"/>`).join('')}
-    <path d="M${sx - (phone ? 0 : 46)} ${top}L${G.W + 40} ${top - 34}V${top + 26}L${sx - (phone ? 0 : 20)} ${top + 42}Z" fill="#12402c"/><path d="M${sx - (phone ? 0 : 46)} ${top}L${G.W + 40} ${top - 34}V${top - 22}L${sx - (phone ? 0 : 41)} ${top + 10}Z" fill="#fff"/><path d="M${sx - 20} ${top + 42}L${G.W + 40} ${top + 26}V${top + 40}L${sx} ${top + 54}Z" fill="#0a2417" opacity=".5"/>
-    ${Array.from({ length: phone ? 3 : 4 }, (_, i) => { const x = sx + sw * (i + .5) / (phone ? 3 : 4), y = top - 34 * (x - sx) / sw; return `<path d="M${f1(x)} ${f1(y)}V${f1(y - 44)}" stroke="#dfe7e2" stroke-width="3"/><path d="M${f1(x + 1)} ${f1(y - 44)}q14 -6 26 0t26 -1V${f1(y - 25)}q-14 6 -26 1t-26 1Z" fill="${['#e0603a', '#ffd24a', '#3f8fc0', '#fff'][i % 4]}"/>`; }).join('')}
-    <rect x="${sx}" y="${wall}" width="${sw}" height="26" fill="#fff"/><rect x="${sx}" y="${wall + 20}" width="${sw}" height="6" fill="#b9cabf"/>${Array.from({ length: 12 }, (_, i) => `<rect x="${sx + i * 130}" y="${wall}" width="62" height="20" fill="${['#e0603a', '#ffd24a', '#2f8653'][i % 3]}"/>`).join('')}</g>`;
-  const land = phone ? '' : `<g transform="translate(0 52)"><path d="M0 262C60 232 130 226 210 240C300 212 420 206 520 234C590 218 650 222 720 240V${base - 52}H0Z" fill="#9cc6a4"/><path d="M0 ${base - 52}V276C80 254 150 262 240 270C360 248 470 258 560 270C620 262 660 262 720 268V${base - 52}Z" fill="#4f9468"/>${Array.from({ length: 19 }, (_, i) => `<circle cx="${20 + i * 38}" cy="${278 - (i * 7 % 5) * 2}" r="${15 + (i * 5) % 9}" fill="${i % 3 ? '#2f7d52' : '#3c8c5f'}"/>`).join('')}</g>`;
-  const board = (() => { const [bx, by, bw, bh] = phone ? [444, 150, 270, 118] : [1130, 164, 218, 96]; return `<g class="board" transform="translate(${bx} ${by})"><path d="M${bw * .2} ${bh}V${bh + 40}M${bw * .8} ${bh}V${bh + 40}" stroke="#0a2417" stroke-width="9"/><rect x="-7" y="-7" width="${bw + 14}" height="${bh + 14}" rx="7" fill="#dfe7e2"/><rect width="${bw}" height="${bh}" rx="3" fill="#0a2417"/><text x="${bw / 2}" y="${bh * .56}" text-anchor="middle" style="font:600 ${phone ? 56 : 46}px var(--display)" fill="#ffd24a">${count} / ${total}</text><text x="${bw / 2}" y="${bh * .86}" text-anchor="middle" style="font:500 ${phone ? 26 : 20}px var(--display)" fill="#fff">topics done</text></g>`; })();
-  const inR = r2 - 4, stripes = `<clipPath id="infield${phone ? 2 : 1}"><path d="${ring(inR)}"/></clipPath><g clip-path="url(#infield${phone ? 2 : 1})"><path d="${ring(inR)}" fill="#2f8a55"/>${Array.from({ length: 16 }, (_, i) => { const X = -640 + i * 160, a = map(X, 0), b = map(X + 80, 0), c = map(X + 80, 600), d = map(X, 600); return `<path d="M${[a, b, c, d].map((q) => q.slice(0, 2).map(f1).join(' ')).join('L')}Z" fill="#38985f"/>`; }).join('')}</g>`;
-  const ath = phone
-    ? (() => { const a = map(-120, 210), b = map(130, 300); return shadow(f1(a[0]), f1(a[1]), 54) + figure({ x: a[0], y: a[1] - 75, h: 158, ...JAV }) + highJump(b[0], b[1], .82); })()
-    : (() => { const a = map(-30, 170), b = map(350, 215), c = map(-440, 230); return shadow(f1(a[0]), f1(a[1]), 66) + figure({ x: a[0], y: a[1] - 92, h: 196, ...JAV }) + highJump(b[0], b[1], 1.02) + shadow(f1(c[0]), f1(c[1]), 40) + figure({ x: c[0], y: c[1] - 60, h: 128, pose: POSE.stretch, skin: 'd', hair: 'pony', hairCol: '#8a4a1e', top: '#fff', legs: '#1d2a3a', leg: 'tight', shoe: '#ffd24a', slim: 1 }); })();
-  return `<svg class="stadium" viewBox="0 0 ${G.W} ${G.H}" role="group" aria-label="Your lap: one stretch of lane for each topic">
-    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0e6"/><stop offset="1" stop-color="#fbf0cf"/></linearGradient></defs>
-    <g pointer-events="none"><rect width="${G.W}" height="${base}" fill="url(#sky)"/>${land}${stand}${board}<rect y="${base}" width="${G.W}" height="${G.H}" fill="#256f46"/><path d="${ring(G.R + 6)}" fill="#1d5a3a"/><path d="${ring(G.R)}" fill="#fff"/></g>
-    ${lane(outer, rOut, r1, 'p1')}${lane(inner, r1, r2, 'p2')}
-    <g pointer-events="none"><path d="${ring(inR + 3)}" fill="#fff"/>${stripes}${ath}${runner}</g></svg>`;
-}
-const JAV = { pose: POSE.javelin, skin: 'b', hair: 'bun', top: '#e0603a', legs: '#1d2a3a', leg: 'tight', shoe: '#ffd24a', sleeve: 'none', slim: 1, hold: (q) => `<g transform="translate(${q.map(f1).join(' ')}) rotate(-17)"><path d="M-44 .9L66 .2L72 0L66 -.2L-44 -.9Z" fill="#fff" stroke="#fff" stroke-width=".8"/><rect x="-6" y="-1.6" width="13" height="3.2" rx="1.2" fill="#143d2b"/></g>` };
-function highJump(x, y, k) {
-  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${k})">${shadow(20, 4, 84, .22)}<path d="M-26 -34L92 -40L116 -8V6L-6 14L-26 -4Z" fill="#1f5f8c"/><path d="M-26 -34L92 -40L116 -8L-6 -2Z" fill="#4f9fcb"/>
-    <path d="M-46 8V-120M70 -4V-126" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M-46 -92L70 -98" stroke="#ffd24a" stroke-width="4"/>
-    ${figure({ x: 6, y: -116, h: 132, pose: POSE.fosbury, skin: 'a', hair: 'short', top: '#fff', legs: '#e0603a', leg: 'tight', shoe: '#ffd24a', sleeve: 'none' })}</g>`;
 }
 
 // a small lap of n stretches, k of them lit: a quiz or mock score

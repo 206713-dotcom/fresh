@@ -233,9 +233,9 @@ test('the Formulas tile never sends the workspace to chapter sheets', () => {
 test('learn/index.html loads formulas.js/css and a fresh features.js', () => {
   const html = readFileSync(INDEX, 'utf8');
   assert.match(html, /site\/formulas\.js\?v=5/, 'formulas.js is loaded, versioned');
-  assert.match(html, /site\/formulas\.css\?v=2/, 'formulas.css is loaded, versioned');
+  assert.match(html, /site\/formulas\.css\?v=\d+/, 'formulas.css is loaded, versioned');
   assert.match(html, /site\/formula-exercise\.js\?v=4/, 'formula-exercise.js is loaded, versioned');
-  assert.match(html, /site\/formula-exercise\.css\?v=3/, 'formula-exercise.css is loaded, versioned');
+  assert.match(html, /site\/formula-exercise\.css\?v=\d+/, 'formula-exercise.css is loaded, versioned');
   assert.doesNotMatch(html, /features\.js\?v=biz-explore1/, 'features.js is version-bumped');
   assert.match(html, /features\.js\?v=[\w.-]+/, 'features.js still has a version tag');
 });

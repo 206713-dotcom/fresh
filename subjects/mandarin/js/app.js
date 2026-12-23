@@ -9,14 +9,19 @@
   let IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], files = {}, CUR = null, cleanups = [];
   const done = new Set(store.get('xy.done', []));
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-  const hue = S => `--hue:var(--${S.id})`;
+  const hue = S => `--hue:var(--${S.id});--deep:var(--${S.id}-d);--sky:var(--${S.id}-s);--viv:var(--${S.id}-v)`;   // the part's colour, its night, its sky and its bright tint
   const TICK = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.4 5 8.8l4.5-5.4"/></svg>';
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const SPEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/></svg>';
   // a topic's big mark: a character for each kind of topic
   const GLYPH = { sound: '音', char: '字', sent: '句', A: '日', B: '家', C: '城', D: '学', E: '世', asp: '了', comp: '得', cmp: '比', spec: '把', link: '和', listen: '听', speak: '说', write: '写', read: '读', dw: '写', gu: '古', essay: '作', topic: '题', acc: '准' };
-  const SEAL = { found: '字', topics: '话', grammar: '法', exam: '考', sl: '语', fl: '文' };   // each part's seal
   const ART = window.XYArt;
+  // the site's own marks: a red seal with a number, a string of lanterns that light as lessons are done, a character on practice paper
+  const stamp = n => `<b class="stamp">${n}</b>`;
+  const lanterns = (d, n, words = 1) => { const k = Math.min(n, 15), on = d ? Math.max(1, Math.floor(d / n * k)) : 0; return `<div class="lans"><span class="lan-s" aria-hidden="true">${Array.from({ length: k }, (_, i) => `<i${i < on ? ' class="on"' : ''}></i>`).join('')}</span>${words ? `<small>${d} of ${n} lessons done</small>` : `<small>${d} of ${n}</small>`}</div>`; };
+  const paper = (id, cap = 1) => { const [z, py, en] = ART.char(id); return `<span class="sheet-ch">${ART.sheet(z)}${cap ? `<span class="cap"><i>${py}</i> ${en}</span>` : ''}</span>`; };
+  const pic = art => `<span class="pic" aria-hidden="true">${art}</span>`;
+  const ICON = Object.fromEntries(Object.entries({ key: 'M12 3.500l2.500 5.300 5.800.7-4.300 4 1.200 5.800L12 16.400l-5.200 2.900L8 13.500l-4.300-4 5.800-.7z', warn: 'M12 4 21 19.500H3zM12 10v4.500M12 17v.2', exam: 'M7 3.500h7.500L19 8v12.500H7zM9.500 13.500l2 2 4-4', note: 'M5 5h14v10l-4.500 4.500H5zM19 15h-4.500v4.500', analogy: 'M4 19l5.500-8 4 5 2.500-3 4 6zM16.500 8.500a1.700 1.700 0 1 0 .01 0', culture: 'M12 3v2.500M7.500 5.500h9M6.500 8.500c-3 3.500-1.500 8.500 5.500 8.500s8.500-5 5.500-8.500zM8.500 17h7M12 17v4M12 8.500V17' }).map(([k, d]) => [k, `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`]));
 
   /* ---------- speech: the device's own Chinese voice, if it has one ---------- */
   const Say = {
@@ -49,21 +54,22 @@
     return `<div class="tb-wrap"><table class="${rh ? 'rowhead' : ''}"><thead><tr>${head.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((c, i) => `<${rh && i === 0 ? 'th' : 'td'}>${inline(c)}</${rh && i === 0 ? 'th' : 'td'}>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
   function blocks(B) {
-    let h = '', sec = 0;
+    let h = '', sec = 0, inWords = false;
     for (const b of B) {
+      if ((b[0] === 'def') !== inWords) { inWords = !inWords; h += inWords ? '<div class="words">' : '</div>'; }
       switch (b[0]) {
-        case 'h2': sec++; h += `<h2 id="sec-${sec}" data-secno="${sec}"><i>${sec}</i><span>${inline(b[1])}</span></h2>`; break;
+        case 'h2': sec++; h += `<h2 id="sec-${sec}" data-secno="${sec}"><i class="stamp">${sec}</i><span>${inline(b[1])}</span></h2>`; break;
         case 'h3': h += `<h3>${inline(b[1])}</h3>`; break;
         case 'p': h += `<p>${inline(b[1])}</p>`; break;
         case 'ul': h += `<ul>${b[1].map(x => `<li>${inline(x)}</li>`).join('')}</ul>`; break;
         case 'tb': h += table(b[1]); break;
         case 'ex': h += `<div class="ex">${sayBtn(b[1])}<div><p class="ex-zh" lang="zh-CN">${esc(b[1])}</p>${b[2] ? `<p class="ex-py">${esc(b[2])}</p>` : ''}${b[3] ? `<p class="ex-en">${inline(b[3])}</p>` : ''}</div></div>`; break;
-        case 'def': { const w = word(b); h += `<div class="call def word">${sayBtn(w.zh)}<div><span class="lbl">New word</span><b class="term" lang="zh-CN">${esc(w.zh)}</b><span class="py">${esc(w.py)}</span> ${inline(w.en)}</div></div>`; break; }
+        case 'def': { const w = word(b); h += `<div class="call def word"><b class="term" lang="zh-CN">${esc(w.zh)}</b>${sayBtn(w.zh)}<span class="py">${esc(w.py)}</span><span class="en">${inline(w.en)}</span></div>`; break; }
         case 'mol': h += `<figure class="mol"><pre>${esc(b[2])}</pre><figcaption>${inline(b[1])}</figcaption></figure>`; break;
-        default: h += `<div class="call ${b[0]}"><span class="lbl">${LBL[b[0]] || 'Note'}</span>${inline(b[1])}</div>`;
+        default: h += `<div class="call ${b[0]}"><span class="lbl">${ICON[b[0]] || ICON.note}${LBL[b[0]] || 'Note'}</span>${inline(b[1])}</div>`;
       }
     }
-    return h;
+    return h + (inWords ? '</div>' : '');
   }
   // "!def 学生 | xuéshēng · student" → { zh, py, en }
   function word(d) { const zh = d[1], r = d[2], k = r.indexOf(' · '); return { zh, py: k < 0 ? '' : r.slice(0, k).trim(), en: k < 0 ? r : r.slice(k + 3).trim() }; }
@@ -94,52 +100,72 @@
   const keyNotes = () => { const I = TR() && TR().info(); return '../key-notes/#' + ({ fl: 'chinese-first-language', sl: 'chinese-second-language' }[I && I.lang] || 'mandarin'); };   // the notes of the student's own course
   const others = () => (TR() && TR().get() ? TR().others(IDX.stages) : []);
 
-  /* ---------- start screen: the tone model ---------- */
-  let tone = null, toneTimer = 0, toneHold = 0;
-  function toneLabel(t) {
-    $('#toneName').innerHTML = `<b><span lang="zh-CN">${t.zh}</span> ${t.py}</b>${esc(t.name)} · ${esc(t.en)}`;
-    $$('#toneChips button').forEach(b => b.classList.toggle('is-on', +b.dataset.v === t.tone));
+  /* ---------- start screen: the picture (js/wow.js) and the tone model (js/tones.js, in its own note) ---------- */
+  let tone = null, picOn = false;
+  const addJs = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  function picShow() {   // loaded the first time the start screen is shown
+    if (picOn) return; picOn = true;
+    addJs('js/wow-strokes.js?v=1').then(() => addJs('js/wow.js?v=1')).then(() => { window.xyPic = window.XYWow.start($('#startPic'), { say: zh => { Say.say(zh); Snd.tick(); } }); }, () => { picOn = false; });
   }
-  function toneCycle() { clearTimeout(toneTimer); if (!tone || tone.reduce) return; toneTimer = setTimeout(() => { if (startEl.hidden) return; if (Date.now() > toneHold) tone.next(); toneCycle(); }, 4200); }
+  function toneLabel(t) {
+    $('#toneIs').innerHTML = `<b><span lang="zh-CN">${t.zh}</span> ${t.py}</b> (${esc(t.en)}). ${esc(t.name)}.`;
+    $$('#toneChips button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === t.tone)));
+  }
   function startShow() {
-    if (!$('#pano').firstChild) $('#pano').innerHTML = ART.pano();
-    startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; homeMore();
+    startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
+    const last = BY[store.get('xy.last', '')]; FreshStart.go(last && { href: '#' + last.id, code: last.code, title: last.title });
     if (!tone && window.Tones) {
       tone = new Tones.View($('#toneCv'), { onChange: toneLabel });
       $('#toneChips').innerHTML = [1, 2, 3, 4, 0].map(k => `<button type="button" data-v="${k}">${k ? 'Tone ' + k : 'Neutral'}</button>`).join('');
-      $('#toneChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; toneHold = Date.now() + 40000; tone.set(+b.dataset.v); Snd.tick(); });
-      $('#toneHum').addEventListener('click', () => { toneHold = Date.now() + 40000; tone.hum(); });
-      $('#toneSay').addEventListener('click', () => { toneHold = Date.now() + 40000; if (!Say.say(tone.cur().zh)) toast('This device has no Chinese voice. Hear the pitch instead, or add a Chinese voice in your system settings.'); });
-      $('#toneNext').addEventListener('click', () => { toneHold = Date.now() + 40000; tone.syllable(); Snd.tick(); });
-      const note = $('.live-note'); note.addEventListener('toggle', () => { if (note.open) note.scrollIntoView({ block: 'end', behavior: 'smooth' }); });
-      tone.set(1, true);
+      $('#toneChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tone.set(+b.dataset.v); Snd.tick(); });
+      $('#toneHum').addEventListener('click', () => { tone.hum(); });
+      $('#toneSay').addEventListener('click', () => { if (!Say.say(tone.cur().zh)) toast('This device has no Chinese voice. Press Hear the pitch instead, or add a Chinese voice in your system settings.'); });
+      $('#toneNext').addEventListener('click', () => { tone.syllable(); Snd.tick(); });
+      tone.set(1, true); if (window.ResizeObserver) new ResizeObserver(() => tone.draw()).observe($('#toneCv'));   // drawn when its note opens
     }
-    if (tone) { tone.start(); toneCycle(); }
-    askSoon();
+    FreshStart.cards([
+      ['#videos', pic(ART.tool('videos')), 'Videos', 'Every lesson drawn and read aloud.'],
+      ['#mocks', pic(ART.tool('mocks')), 'Mock papers', 'Full papers in the exam format, with mark schemes.'],
+      ['#level', pic(ART.tool('level')), 'Level test', 'Up to 20 questions to find where to start.'],
+      [keyNotes(), pic(ART.tool('vocab')), 'Key notes', 'The points to know for every part.', 'data-kn']]);
+    if (tone) tone.start(); picShow();
   }
-  // "What are you learning?": once, after the entrance film, on the start screen
-  function askSoon() {
-    if (!TR() || !TR().needsAsk() || document.getElementById('trkAsk')) return;
-    const go = () => { if (!startEl.hidden && TR().needsAsk() && !document.getElementById('trkAsk')) TR().ask(() => paint()); };
-    if ((window.XYIntro && XYIntro.playing) || document.documentElement.classList.contains('intro')) window.addEventListener('xy-intro-done', () => setTimeout(go, 400), { once: true }); else setTimeout(go, 300);
+  // "What are you learning?" is asked in the page: which Chinese, then which year. After that the row shows the student's own parts
+  let pickLang = '';
+  function pickPaint(focus) {
+    const I = TR().info(), T = TR().TRACKS, row = $('#stagePick'), ask = $('#fstAsk');
+    if (I) {
+      const M = mine(), list = M.length > 1 ? M.map(S => [S.hash, S.label, S]) : M[0].topics.map(t => [t.hash, t.title, M[0]]);
+      ask.innerHTML = `${esc(I.name)} Chinese, ${esc(I.yearName)} <button type="button" data-track>Change</button>`;
+      row.innerHTML = list.map(([h, t, S]) => `<a href="#${h}">${esc(t)}</a>`).join('');
+    } else if (pickLang) {
+      ask.textContent = 'Which year are you in?';
+      row.innerHTML = Object.entries(TR().YEARS).map(([k, n]) => `<button type="button" data-pick-year="${k}">${n}</button>`).join('') + '<button type="button" data-pick-back>Back</button>';
+    } else {
+      ask.textContent = 'What are you learning?';
+      row.innerHTML = Object.entries(T).map(([k, t]) => `<button type="button" data-pick-lang="${k}">${t.name}</button>`).join('') + '<a href="#a-level">A Level</a>';
+    }
+    if (focus) { const b = $('a, button', row); if (b) b.focus({ preventScroll: true }); }
   }
-  // everything that depends on the course: the start screen's line, its parts, the tabs, the home sections
+  startEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-pick-lang], [data-pick-year], [data-pick-back]'); if (!b) return;
+    if (b.dataset.pickYear) { TR().set(pickLang, +b.dataset.pickYear); pickLang = ''; paint(); } else pickLang = b.dataset.pickLang || '';
+    pickPaint(true); Snd.tick();
+  });
+  // everything that depends on the course: the start screen's row and the bar's parts
   function paint(first) {
     const I = TR() && TR().info(), M = mine();
-    $('#startEyebrow').textContent = I ? `${I.zh} · ${I.course}` : 'Mandarin Chinese · Cambridge IGCSE 0509, 0523 and 0547';
-    $('#trackNow').innerHTML = I ? `You are learning <b>${esc(I.name)} Chinese</b>, ${esc(I.yearName)}. <button type="button" class="chip" data-track>Change</button>` : `<button type="button" class="chip" data-track>What are you learning? Choose your course</button>`;
-    $('#stagePick').innerHTML = M.map(S => `<a href="#${S.hash}" style="${hue(S)}"><em lang="zh-CN" aria-hidden="true">${SEAL[S.id] || '文'}</em><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lesson')}</i></a>`).join('');
     $('#tabs').innerHTML = M.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('') + '<a href="#a-level">A Level</a>';
-    $('#knLink').href = $('#knStart').href = keyNotes();
+    if (TR()) pickPaint();
+    $$('[data-kn]').forEach(a => { a.href = keyNotes(); }); $('#papersLink').href = '#' + (I || TR().TRACKS.fo).papers.list[0][4];
     if (first) return;
-    homeBuilt = false; const host = $('#homeMore'); if (host) host.innerHTML = '';
-    if (!startEl.hidden) homeMore(); else route();
+    if (startEl.hidden) route();
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-track]')) TR() && TR().ask(() => paint()); });
-  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; if (tone) tone.stop(); clearTimeout(toneTimer); }
+  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; if (tone) tone.stop(); }
 
-  /* ---------- home, under the tone model ---------- */
-  let homeBuilt = false, hmQ = null;
+  /* ---------- one word and one question, at the foot of the course page ---------- */
+  let hmQ = null;
   function allWords() { return ALL.flatMap(L => (L.defs || []).map(d => ({ ...d, L }))); }
   async function hmWord() {
     const box = $('#hmW'); if (!box) return; box.innerHTML = '<p class="def-wait">Finding a word…</p>';
@@ -158,108 +184,94 @@
       box.innerHTML = `<p class="hm-q-from" style="${hue(S)}">${S.label} ${L.code} · ${esc(L.title)}</p><p class="hm-q-text">${inline(q.q)}</p><div class="opts">${q.o.map((o, k) => `<button type="button" data-hmo="${k}">${inline(o)}</button>`).join('')}</div><div class="fb" hidden></div>`;
     } catch (e) { box.innerHTML = '<p class="def-wait">The question did not load. Check your connection.</p>'; }
   }
-  function homeMore() {
-    const host = $('#homeMore'); if (!IDX) return;
-    if (homeBuilt) { homeProgress(); return; }
-    homeBuilt = true;
-    const M = mine(), MY = M.flatMap(S => S.all), I = TR() && TR().info(), P = (I || TR().TRACKS.fo).papers;
-    const nT = M.reduce((a, s) => a + s.topics.length, 0), nS = MY.reduce((a, l) => a + l.ns, 0), nQ = MY.reduce((a, l) => a + l.q, 0), nW = MY.reduce((a, l) => a + l.nd, 0);
-    host.innerHTML = `
-      <section class="hm-sec hm-path" id="hmPath"></section>
-      <section class="hm-sec hm-parts"><header><p class="kicker">${M.length === 1 ? 'Your course' : 'The parts of your course'}</p><h2>Start where you are.</h2></header><div id="hmResume"></div>
-        <div class="hm-stages" id="hmStages"></div></section>
-      <section class="hm-sec hm-two hm-try">
-        <div class="hm-card panel"><header><p class="kicker">One word</p><h2>Learn a word.</h2></header><div id="hmW"></div><div class="hm-row"><button type="button" class="chip" data-hm="w">Another word</button><a class="chip" href="#flashcards">Flashcards</a></div></div>
-        <div class="hm-card panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header><div id="hmQ"></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Another question</button></div></div>
-      </section>
-      <section class="hm-sec hm-two hm-tools${I && I.lang === 'fl' ? ' hm-one' : ''}">
-        ${I && I.lang === 'fl' ? '' : `<a class="hm-card panel hm-go" href="#level"><span class="pic">${ART.tool('level')}</span><p class="kicker">Level test</p><h2>How good is your Chinese?</h2><p>Say how confident you feel, from 1 to 10. The test starts there, gets harder when you are right and easier when you are not, and ends with your level and where to start.</p><span class="chip">Take the level test ${ARROW}</span></a>`}
-        <a class="hm-card panel hm-go" href="#videos"><span class="pic">${ART.tool('videos')}</span><p class="kicker">Video lessons</p><h2>Watch, listen, say it back.</h2><p>Every lesson as a video: each idea explained, every new word and example said aloud, then pauses for you to speak and quick checks.</p><span class="chip">Browse the videos ${ARROW}</span></a>
-      </section>
-      <section class="hm-sec hm-exam"><header><p class="kicker">The exam</p><h2>${P.title}</h2><p>${esc(P.sub)} <a class="chip" href="#mocks">Sit a full mock paper ${ARROW}</a></p></header>
-        <div class="hm-papers" style="--n:${P.list.length}">${P.list.map(p => `<a class="hm-paper panel" href="#${p[4]}"><span class="pic">${ART.paper(p[1])}</span><b>${p[0]}</b><h3>${p[1]}</h3><small>${p[2]}</small><p>${p[3]}</p></a>`).join('')}</div></section>
-      <section class="hm-sec hm-inside"><header><p class="kicker">Inside every lesson</p><h2>How a lesson works.</h2></header>
-        <ol class="hm-how">${[['First look', 'The whole lesson in a few sentences, before any detail.'], ['Notes', 'Every idea in order, with example sentences you can listen to.'], ['New words', 'Characters, pinyin and meaning. They all go into Vocabulary and Flashcards.'], ['What earns the marks', 'The phrases examiners reward, with a mode that hides them so you can test yourself.'], ['Check yourself', 'Original exam-style questions, marked here on your device.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
-      <section class="hm-strip" aria-label="The site in numbers">${[[MY.length, 'lessons'], [nT, 'topics, in syllabus order'], [nS, 'ideas explained'], [nW, I && I.lang === 'fl' ? 'terms to know' : 'words to learn'], [nQ, 'questions, marked here'], [P.list.length, 'papers, explained']].map(f => `<div><b>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</section>
-      <footer class="hm-foot"><a href="#mandarin">All lessons</a><a href="#videos">Videos</a><a href="#level">Level test</a><a href="#vocabulary">Vocabulary</a><a href="#flashcards">Flashcards</a><a href="${keyNotes()}">Key notes</a><a href="#${P.list[0][4]}">Exam papers</a><a href="#mocks">Mock papers</a><a href="#start" data-track>Change course</a><a href="#about">About this site</a><a href="${FRESH_HOME}">Fresh home</a></footer>`;
-    if (!host._on) host._on = 1, host.addEventListener('click', e => {
-      const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else hmWord(); Snd.tick(); return; }
+  function onTry(e) {
+      const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else hmWord(); Snd.tick(); return true; }
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) {
         const q = hmQ.q, pick = +o.dataset.hmo, ok = pick === q.a, fb = $('#hmQ .fb');
         $$('#hmQ .opts button').forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); });
-        fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${inline(q.y)} <a href="#${hmQ.L.id}">Read the lesson ${ARROW}</a>`; Snd.tick(ok);
+        fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${inline(q.y)} <a href="#${hmQ.L.id}">Read the lesson ${ARROW}</a>`; Snd.tick(ok); return true;
       }
-    });
-    hmWord(); hmQuestion(); homeProgress();
+    return false;
   }
-  function homeProgress() {
-    const last = BY[store.get('xy.last', '')];
-    $('#hmResume').innerHTML = last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>` : '';
-    const I = TR() && TR().info(), path = I ? TR().path(BY, IDX.stages) : [];
-    $('#hmPath').hidden = !path.length;
-    if (path.length) {
-      const left = path.filter(l => !done.has(l.id)), dn = path.length - left.length, show = (left.length ? left : path).slice(0, 6);
-      $('#hmPath').innerHTML = `<header><p class="kicker">${esc(I.name)} · ${esc(I.yearName)}</p><h2>Your path.</h2><p>${esc(I.yearNote)} ${dn} of ${path.length} done. <button type="button" class="chip" data-track>Change course or year</button></p></header>
-        <div class="meter hm-path-m"><i style="--v:${pc(dn, path.length)}%"></i></div>
-        <ol class="hm-path-list">${show.map(l => `<li style="${hue(l.stage)}"><a class="panel${done.has(l.id) ? ' is-done' : ''}" href="#${l.id}"><b>${l.stage.label} ${l.code}</b><span>${esc(l.title)}</span><small>${esc(l.blurb || '')}</small></a><a class="hm-path-v" href="#video/${l.id}" aria-label="Video: ${esc(l.title)}" title="Watch the video">▶</a></li>`).join('')}</ol>`;
-    }
-    $('#hmStages').innerHTML = mine().map(S => { const d = stageDone(S); return `<a class="hm-stage panel" href="#${S.hash}" style="${hue(S)}"><span class="pic">${ART.stage(S)}</span><b>${S.label} <span lang="zh-CN" class="zh-s">${S.zh}</span></b><span>${S.years} · ${esc(S.spec)}</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><small>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lesson')} · ${d} done</small></a>`; }).join('');
+  const resume = () => { const l = BY[store.get('xy.last', '')]; return l ? onCard(l.stage, '#' + l.id, `Carry on: ${l.stage.label} ${l.code}`, l.title, paper(l.id, 0), 'is-resume') : ''; };
+  // "Your path": the next lessons for the student's own course and year (js/track.js)
+  function yourPath() {
+    const I = TR() && TR().info(), path = I ? TR().path(BY, IDX.stages) : []; if (!path.length) return '';
+    const left = path.filter(l => !done.has(l.id)), show = (left.length ? left : path).slice(0, 6);
+    return `<section class="path panel" aria-labelledby="pathT"><div class="path-top"><h2 id="pathT">Your path</h2><p>${esc(I.name)}, ${esc(I.yearName)}. ${esc(I.yearNote)}</p><small>${path.length - left.length} of ${path.length} done</small></div><ol>${show.map(l => `<li style="${hue(l.stage)}"><a href="#${l.id}">${paper(l.id, 0)}<span><small>${l.stage.label} ${l.code}</small><b>${esc(l.title)}</b></span>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : ''}</a></li>`).join('')}</ol></section>`;
   }
 
   /* ---------- views ---------- */
-  // the top of every page: a stretch of the scroll in its part's colour, with the way back, the title and the scene
-  function band({ S, cls = '', crumbs: c = '', kicker = '', h1, p = '', art = '', more = '' }) {
-    return `<section class="band ${cls}" data-part="${S ? S.id : 'ink'}"${S ? ` style="${hue(S)}"` : ''}>${art ? `<div class="band-art">${art}</div>` : ''}<div class="band-in">${c ? crumbs(c) : ''}<header class="page-head">${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${h1}</h1>${p ? `<p>${p}</p>` : ''}</header>${more}</div></section>`;
+  // the top of every page: the way back, then a scene of the course, edge to edge, with the title on its calm side
+  function band({ S, crumbs: c = '', kicker = '', h1, p = '', art = '', more = '', cls = '' }) {
+    return `${c ? crumbs(c) : ''}<header class="page-head band ${cls}"${S ? ` style="${hue(S)}"` : ''}><div class="band-art" aria-hidden="true">${art}</div><div class="band-in">${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${h1}</h1>${p ? `<p>${p}</p>` : ''}${more}</div></header>`;
   }
+  const onCard = (S, href, small, title, art, cls = '') => `<a class="on-card ${cls}" href="${href}" style="${hue(S)}"><span class="pic" aria-hidden="true">${art}</span><span class="on-t"><small>${small}</small><b>${esc(title)}</b></span>${ARROW}</a>`;
+  // the student's own parts first, then the rest: the order Next follows
+  const COURSE = () => mine().concat(others()), LESSONS = () => COURSE().flatMap(S => S.all), TOPICS = () => COURSE().flatMap(S => S.topics);
+  const doneOf = ls => ls.filter(l => done.has(l.id)).length;
   function crumbs(ps) { return `<nav class="crumbs" aria-label="Breadcrumb">${ps.map((p, i) => i === 0 ? `<a href="${p[0]}">${p[1]}</a>` : `<span>${p[0] ? `<a href="${p[0]}">${p[1]}</a>` : esc(p[1])}</span>`).join('')}</nav>`; }
 
   function vAbout() {
     document.title = 'About · Xinyu Mandarin';
     const nT = IDX.stages.reduce((a, s) => a + s.topics.length, 0), nS = ALL.reduce((a, l) => a + l.ns, 0);
-    view.innerHTML = `${band({ crumbs: [['#mandarin', 'Mandarin'], ['', 'About']], h1: 'About Xinyu <span lang="zh-CN" class="zh-s">新语</span>', p: 'Xinyu means “fresh language”. It is Fresh\'s site for three Cambridge IGCSE Chinese courses: First Language Chinese (0509), Chinese as a Second Language (0523) and Mandarin Chinese as a foreign language (0547), for Year 9 to Year 11. It is built in the same format as Quilio Chemistry: parts, numbered topics and lessons, in syllabus order.', art: ART.tool('about') })}<div class="page">
+    view.innerHTML = `<div class="page">${band({ crumbs: [['#mandarin', 'Mandarin'], ['', 'About']], h1: 'About Xinyu <span lang="zh-CN" class="zh-s">新语</span>', p: 'Xinyu means “fresh language”. It is Fresh\'s site for three Cambridge IGCSE Chinese courses: First Language Chinese (0509), Chinese as a Second Language (0523) and Mandarin Chinese as a foreign language (0547), for Year 9 to Year 11. It is built in the same format as Quilio Chemistry: parts, numbered topics and lessons, in syllabus order.', art: ART.tool('about') })}
       <div class="facts" style="margin-bottom:26px">${[[IDX.stages.length, 'parts'], [nT, 'topics'], [ALL.length, 'lessons'], [nS, 'ideas explained']].map(f => `<div class="fact panel"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
       <div class="prose">
         <h2>How it is organised</h2>
         <ul>${IDX.stages.map(s => `<li><a href="#${s.hash}"><strong>${s.label}</strong></a> (${s.years}): ${esc(s.sub)}. ${plural(s.topics.length, 'topic')}, ${plural(s.all.length, 'lesson')}.</li>`).join('')}</ul>
+        <h2>How a lesson works</h2>
+        <ul><li><strong>First look</strong>: the whole lesson in a few sentences, before any detail.</li><li><strong>Notes</strong>: every idea in order, with example sentences you can listen to.</li><li><strong>New words</strong>: characters, pinyin and meaning. They all go into Vocabulary and Flashcards.</li><li><strong>What earns the marks</strong>: the phrases examiners reward, with a mode that hides them so you can test yourself.</li><li><strong>Check yourself</strong>: original exam-style questions, marked here on your device.</li></ul>
         <h2>Honest notes</h2>
         <ul><li>First Language follows the 0509 syllabus for 2026 and 2027, and Second Language the 0523 syllabus for 2026 and 2027. For 0547, the topics follow the five topic areas of the syllabus for 2025 to 2027, and the grammar follows its list of grammar and structures (Parts 1 and 2). The exam lessons use the syllabus's own description of each paper.</li><li>The questions are original. They are not past-paper questions. Written answers are marked by looking for key words, so always compare yours with the model answer.</li><li>Characters are simplified, as in the exam, with pinyin beside new words.</li><li>Listening uses your device's own Chinese voice, if it has one. Nothing is recorded or sent.</li><li>Your ticks for finished lessons and your flashcard progress stay in this browser only.</li></ul>
       </div></div>`;
   }
 
+  const lectRow = l => `<li><a href="#${l.id}"><span class="tick${done.has(l.id) ? ' is-done' : ''}">${done.has(l.id) ? TICK : ''}</span><b>${l.code}</b><span>${esc(l.title)}</span></a></li>`;
+  // a topic is a hanging scroll: its scene, its character in brush, its lessons
+  const scrollOf = T => `<section class="scroll" style="${hue(T.stage)}"><i class="rod" aria-hidden="true"></i><div class="mount"><a class="scroll-art" href="#${T.hash}" tabindex="-1" aria-hidden="true">${pic(ART.topic(T))}${stamp(T.n)}</a><div class="scroll-in"><a class="big" href="#${T.hash}" tabindex="-1" aria-hidden="true" lang="zh-CN">${GLYPH[T.domain] || '文'}</a><h2><a href="#${T.hash}">${esc(T.title)}</a></h2>${lanterns(doneOf(T.lectures), T.lectures.length, 0)}<ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></div><i class="rod" aria-hidden="true"></i></section>`;
+  const scrolls = S => `<div class="scrolls" data-n="${S.topics.length}">${S.topics.map(scrollOf).join('')}</div>`;
+  // a part is a shop on the street: tiled roof, sign board, its scene in the window, its topics
+  const shop = S => `<section class="shop" style="${hue(S)}" aria-label="${S.label}">${ART.eaves(S.id)}<div class="shop-body"><a class="shop-front" href="#${S.hash}" tabindex="-1" aria-hidden="true">${pic(ART.stage(S))}<span class="sign" lang="zh-CN">${S.zh}</span></a><div class="shop-in"><h2><a href="#${S.hash}">${S.label}</a></h2><p>${S.years}</p>${lanterns(stageDone(S), S.all.length)}<ol>${S.topics.map(T => `<li><a href="#${T.hash}">${stamp(T.n)}<span>${esc(T.title)}</span></a></li>`).join('')}</ol></div></div></section>`;
+  const zhs = z => `<span lang="zh-CN" class="zh-s">${z}</span>`;
+
+  // the course page: your path, then the parts of your course (a course with one part shows its topics straight away)
   function vHome() {
     document.title = 'Xinyu Mandarin';
-    const last = BY[store.get('xy.last', '')];
-    view.innerHTML = `${band({ cls: 'is-home', h1: mine().length === 1 ? 'Your course, part by part.' : mine().length + ' parts, one straight path.', p: `Pick a part, then a topic, then a lesson.${mine()[0] && mine()[0].id === 'found' ? ' Foundations first if you are new; the exam lessons last, when you know the words.' : ''}`, art: ART.tool('course') })}<div class="page">
-      ${last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>` : ''}
-      <div class="board" style="--n:${mine().length}">${mine().map(S => { const d = stageDone(S); return `<section class="col panel" style="${hue(S)}" aria-label="${S.label}">
-        <a class="pic" href="#${S.hash}" tabindex="-1" aria-hidden="true">${ART.stage(S)}</a><div class="col-head"><h2><a href="#${S.hash}">${S.label} <span lang="zh-CN" class="zh-s">${S.zh}</span></a></h2><p>${S.years} · ${esc(S.spec)}</p></div>
-        <div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div>
-        <div class="col-stat"><span>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lesson')}</span><span>${d} done</span></div>
-        <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`; }).join('')}</div>
-      ${others().length ? `<p class="board-more">Other courses: ${others().map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label} (${S.years})</a>`).join(' · ')} · <button type="button" class="chip" data-track>Change what you are learning</button></p>` : ''}
-      <div class="toolrow"><a class="toolcard panel" href="#start"><b>Mandarin home</b><span>The tone model, a word and a question, on one page.</span></a><a class="toolcard panel" href="#vocabulary"><b>Vocabulary</b><span>Every new word from every lesson, with pinyin and a listen button. Search in English, pinyin or characters.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>See the character, say it, flip. The words you miss come back sooner.</span></a>${(() => { const I = TR() && TR().info(), L0 = I && I.lang !== 'fo' && BY[I.papers.list[0][4]]; return L0 ? `<a class="toolcard panel" href="#${L0.id}"><b>Exam papers</b><span>${esc(I.papers.title)} Start with ${esc(L0.title)}.</span></a>` : '<a class="toolcard panel" href="#exam"><b>Exam papers</b><span>How Papers 1 to 4 work, and what earns the marks in each.</span></a>'; })()}<a class="toolcard panel" href="#about"><b>About</b><span>What the site follows, and what it does not do.</span></a></div>
+    const M = mine(), MY = M.flatMap(S => S.all), I = TR() && TR().info(), fl = I && I.lang === 'fl';
+    view.innerHTML = `<div class="page">${band({ cls: 'is-home', crumbs: [['#start', 'Mandarin'], ['', 'IGCSE']], kicker: I ? esc(I.course) : 'Cambridge IGCSE 0509, 0523 and 0547', h1: I ? `${esc(I.name)} Chinese ${zhs(I.zh)}` : `IGCSE Chinese ${zhs('中文')}`, p: M.length > 1 ? 'Pick a part, then a topic, then a lesson.' : 'Pick a topic, then a lesson. Work through them in order.', art: ART.pano('-420 40 1870 520', 262, 'xMaxYMax slice'), more: `${lanterns(doneOf(MY), MY.length)}<div class="hm-row"><a class="chip" href="${keyNotes()}">Key notes ${ARROW}</a><a class="chip" href="#a-level">A Level ${ARROW}</a><a class="chip" href="../../planner.html">Planner ${ARROW}</a><button type="button" class="chip" data-track>${I ? 'Change course or year' : 'Choose your course'}</button></div>` })}
+      ${resume()}${yourPath()}
+      ${M.length > 1 ? `<div class="street" data-n="${M.length}">${M.map(shop).join('')}</div>` : scrolls(M[0])}
+      ${others().length ? `<nav class="board-more" aria-label="Other courses"><span>Other courses</span>${others().map(S => `<a class="chip" href="#${S.hash}" style="${hue(S)}">${S.label} ${zhs(S.zh)}</a>`).join('')}</nav>` : ''}
+      <div class="ps-cta">${[['videos', 'videos', 'Videos', 'Every lesson as a video, with time to say it back.'], ['flashcards', 'cards', 'Flashcards', 'Words you miss come back sooner.'], ['mocks', 'mocks', 'Mock papers', 'Full papers in the exam format, with mark schemes.'], fl ? ['vocabulary', 'vocab', 'Vocabulary', 'Every new word, with pinyin and a listen button.'] : ['level', 'level', 'Level test', 'Find your level and where to start.']].map(([h, a, n, w]) => `<a class="ps-cta-card panel" href="#${h}">${pic(ART.tool(a))}<b>${n}</b><span>${w}</span></a>`).join('')}</div>
+      <details class="try panel" id="hmTry"><summary>One word and one question to try</summary><div class="cols-2"><section><h3>Learn a word</h3><div id="hmW"></div><button type="button" class="chip" data-hm="w">Another word</button></section><section><h3>Can you get this one?</h3><div id="hmQ"></div><button type="button" class="chip" data-hm="q">Another question</button></section></div></details>
     </div>`;
+    $('#hmTry').addEventListener('toggle', e => { if (e.target.open && !$('#hmW').firstChild) { hmWord(); hmQuestion(); } });
   }
 
-  const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}"><span class="tick">${TICK}</span><b>${l.code}</b><span>${esc(l.title)}</span><i>${l.mins} min</i></a></li>`;
-  const glyph = T => `<span class="topic-glyph" lang="zh-CN" aria-hidden="true">${GLYPH[T.domain] || '文'}</span>`;
   function vStage(S) {
     document.title = `${S.label} · Xinyu Mandarin`;
-    const d = stageDone(S);
-    view.innerHTML = `${band({ S, cls: 'is-stage', crumbs: [['#mandarin', 'Mandarin'], ['', S.label]], kicker: S.years, h1: `${S.label} <span lang="zh-CN" class="zh-s">${S.zh}</span>`, p: `${esc(S.sub)}. ${esc(S.source)}`, art: ART.stage(S), more: `
-        <div class="stage-meta"><span>${d} of ${S.all.length} lessons done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span>${plural(S.topics.length, 'topic')} · ${S.all.reduce((a, l) => a + l.ns, 0)} ideas · ${S.all.reduce((a, l) => a + l.q, 0)} questions</span></div>` })}<div class="page topics" style="${hue(S)}">
-      ${S.topics.map(T => `<section class="topic panel"><a class="topic-no" href="#${T.hash}" tabindex="-1" aria-hidden="true">${ART.topic(T)}<b>${T.n}</b>${glyph(T)}</a><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lesson')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join('')}
+    const after = COURSE()[COURSE().indexOf(S) + 1];
+    view.innerHTML = `<div class="page" style="${hue(S)}">${band({ S, crumbs: [['#mandarin', 'Mandarin'], ['', S.label]], kicker: S.years, h1: `${S.label} ${zhs(S.zh)}`, p: `${esc(S.sub)}. ${esc(S.source)}`, art: ART.stage(S), more: lanterns(stageDone(S), S.all.length) })}
+      ${scrolls(S)}
+      ${after ? onCard(after, '#' + after.hash, 'Next part', after.label, ART.stage(after)) : ''}
     </div>`;
   }
 
   function vTopic(T) {
-    const S = T.stage, i = S.topics.indexOf(T), prev = S.topics[i - 1], next = S.topics[i + 1];
+    const S = T.stage, next = TOPICS()[TOPICS().indexOf(T) + 1], secs = l => (l.secs || []).slice(0, 4).map(x => `<li>${inline(x)}</li>`).join('');
     document.title = `${T.title} · Xinyu Mandarin`;
-    view.innerHTML = `${band({ S, crumbs: [['#mandarin', 'Mandarin'], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]], kicker: `${S.label} · Topic ${T.n}`, h1: `${esc(T.title)} ${glyph(T)}`, p: `${plural(T.lectures.length, 'lesson')} and ${T.lectures.reduce((a, l) => a + l.ns, 0)} ideas. Work through them in order.`, art: ART.topic(T) })}<div class="page" style="${hue(S)}">
-      <div class="cards">${T.lectures.map(l => `<a class="lcard panel" href="#${l.id}"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${(l.secs || []).map(x => `<li>${inline(x)}</li>`).join('')}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.nd, 'new word')}</span><span>${plural(l.q, 'question')}</span></div></a>`).join('')}</div>
-      <nav class="lect-nav" aria-label="Topics">${prev ? `<a href="#${prev.hash}"><small>Previous topic</small><b>${prev.n} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next topic</small><b>${next.n} · ${esc(next.title)}</b></a>` : '<span></span>'}</nav>
+    view.innerHTML = `<div class="page" style="${hue(S)}">${band({ S, crumbs: [['#mandarin', 'Mandarin'], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]], kicker: `${S.label} · Topic ${T.n}`, h1: `${esc(T.title)} ${GLYPH[T.domain] ? zhs(GLYPH[T.domain]) : ''}`, p: `${plural(T.lectures.length, 'lesson')} and ${T.lectures.reduce((a, l) => a + l.ns, 0)} ideas. Work through them in order.`, art: ART.topic(T), more: lanterns(doneOf(T.lectures), T.lectures.length) })}
+      <div class="cards" data-n="${T.lectures.length}">${T.lectures.map(l => `<a class="lcard panel" href="#${l.id}">${paper(l.id)}<div class="lcard-in"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${secs(l)}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.nd, 'new word')}</span><span>${plural(l.q, 'question')}</span></div></div></a>`).join('')}</div>
+      ${next ? onCard(next.stage, '#' + next.hash, next.stage === S ? 'Next topic' : `Next part: ${next.stage.label}`, next.title, ART.topic(next)) : ''}
     </div>`;
-    stageData(S).then(() => { if (here(T.hash)) $$('[data-secs]', view).forEach(ul => { const l = BY[ul.dataset.secs]; if (l && l.secs && !ul.children.length) ul.innerHTML = l.secs.map(x => `<li>${inline(x)}</li>`).join(''); }); }).catch(() => { });
+    stageData(S).then(() => { if (here(T.hash)) $$('[data-secs]', view).forEach(ul => { const l = BY[ul.dataset.secs]; if (l && !ul.children.length) ul.innerHTML = secs(l); }); }).catch(() => { });
+  }
+
+  const navTo = l => l && { href: '#' + l.id, code: `${l.stage.label} ${l.code}`, title: l.title, pic: `<span class="pic" style="${hue(l.stage)}">${paper(l.id, 0)}</span>` };
+  function navOf(L) {   // the lesson bar, the end card and the arrow keys (../nav.js), on across topics and parts
+    const T = L.topic, A = LESSONS(), k = A.indexOf(L); FreshNav.lesson({ head: '.lect-head h1 span', up: { href: '#' + T.hash, title: T.title }, code: L.code, title: L.title, prev: navTo(A[k - 1]), next: navTo(A[k + 1]), list: T.lectures.map(l => ({ href: '#' + l.id, code: l.code, title: l.title, done: done.has(l.id), on: l === L })) });
+    const on = $('.rail.side a.is-on'), box = on && on.closest('.rail'); if (box && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, on.offsetTop - box.clientHeight / 2);
   }
 
   function quizHtml(rec) {
@@ -270,32 +282,33 @@
   }
 
   async function vLecture(L) {
-    const S = L.stage, T = L.topic, k = S.all.indexOf(L), prev = S.all[k - 1], next = S.all[k + 1]; store.set('xy.last', L.id); CUR = null;
+    const S = L.stage, T = L.topic; store.set('xy.last', L.id); CUR = null;
     document.title = `${L.title} · Xinyu Mandarin`;
-    const side = `<aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel"><h4>${S.label} · Topic ${T.n}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Topic ${T.n} overview</a><a href="#${S.hash}" style="grid-template-columns:1fr">All ${S.label} topics</a></div></aside>`;
-    view.innerHTML = `${band({ S, cls: 'is-lesson', crumbs: [['#mandarin', 'Mandarin'], ['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]], h1: esc(L.title), art: ART.topic(T), more: `<div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.ns, 'idea')}</span><span>${plural(L.nd, 'new word')}</span><span>${plural(L.q, 'question')}</span></div>` })}<div class="lecture" style="${hue(S)}">${side}<article class="sheet">
-      <header class="lect-head"><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lesson…</div></header><div id="lectBody"></div></article>
+    const side = `<aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel"><h4>${S.label} · Topic ${T.n}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4>Go to</h4><a href="#${T.hash}" class="is-go">Topic ${T.n} overview</a><a href="#${S.hash}" class="is-go">All of ${S.label}</a></div></aside>`;
+    view.innerHTML = `<div class="lecture" style="${hue(S)}">${side}<article class="sheet"><header class="lect-head band"><div class="band-art" aria-hidden="true">${ART.topic(T)}</div><div class="band-in">${crumbs([['#mandarin', 'Mandarin'], ['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
+      <div class="lect-t">${paper(L.id)}<h1><span>${esc(L.title)}</span></h1></div><div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.nd, 'new word')}</span><span>${plural(L.q, 'question')}</span></div></div></header><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lesson…</div><div id="lectBody"></div></article>
       <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel" id="tocBox"><h4>In this lesson</h4></div></aside></div>`;
+    navOf(L);
     let rec;
     try { rec = (await lectData(L))[L.id]; } catch (e) { rec = null; }
     if (!here(L.id)) return;
     if (!rec) { $('#firstLook').innerHTML = '<span class="lbl">Could not load</span>This lesson did not load. Check your connection and <a href="#' + L.id + '" data-act="retry">try again</a>.'; return; }
     CUR = { L, rec };
-    $('#tocBox').innerHTML = '<h4>In this lesson</h4>' + L.secs.map((x, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${inline(x)}</span></a>`).join('') + (L.defs.length ? `<a href="#${L.id}" data-jump="wordsBlock"><span>New words</span></a>` : '');
+    $('#tocBox').innerHTML = '<h4>In this lesson</h4>' + L.secs.map((x, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${inline(x)}</span></a>`).join('') + (L.defs.length ? `<a href="#${L.id}" data-jump="wordsBlock"><span>New words</span></a>` : '') + (L.q ? `<a href="#${L.id}" data-jump="quizBlock"><span>Check yourself</span></a>` : '');
     $('#firstLook').innerHTML = `<span class="lbl">First look</span>${inline(rec.s)}`;
     const isDone = done.has(L.id);
     const vmin = window.XYV ? window.XYV.mins(window.XYV.build(L, rec)) : 0;
     $('#lectBody').innerHTML = `
-      ${vmin ? `<a class="vl-banner" href="#video/${L.id}"><span class="vl-play" aria-hidden="true">▶</span><span><b>Watch the video lesson</b><small>About ${vmin} minutes · every example said aloud, with captions and pauses for you to speak</small></span></a>` : ''}
-      <div class="sec-chips" role="group" aria-label="Jump to an idea">${L.secs.map((s, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(plain(s))}</button>`).join('')}</div>
+      ${vmin ? `<a class="film-strip" href="#video/${L.id}"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i><span><b>Watch the video lesson</b><small>About ${vmin} minutes. Every example said aloud, with pauses for you to speak.</small></span></a>` : ''}
       <div class="notes">${blocks(rec.b)}</div>
       ${L.defs.length ? `<section class="block" id="wordsBlock"><h2>New words in this lesson <a class="chip" href="#flashcards/${L.id}">Practise them as flashcards</a></h2><div class="wordlist">${L.defs.map(d => `<div class="wl-row">${sayBtn(d.zh)}<b lang="zh-CN">${esc(d.zh)}</b><span class="py">${esc(d.py)}</span><span>${inline(d.en)}</span></div>`).join('')}</div></section>` : ''}
       ${rec.f.length ? `<section class="block"><h2>Patterns to know</h2><div class="formulas">${rec.f.map(f => `<div><span lang="zh-CN" class="pat">${esc(f[0])}</span><span>${inline(f[1])}</span></div>`).join('')}</div></section>` : ''}
       ${rec.w.length ? `<section class="block"><h2>Watch out</h2><ul class="watch">${rec.w.map(w => `<li>${inline(w)}</li>`).join('')}</ul></section>` : ''}
       ${rec.m.length ? `<section class="block"><h2>What earns the marks <button type="button" class="chip" data-act="test" aria-pressed="false">Test yourself</button></h2><p class="sub">Say or write the left side in Chinese, then check. The highlighted words are the ones that score.</p><dl class="ms">${rec.m.map(m => `<div><dt>${inline(m[0])}</dt><dd lang="zh-CN">${inline(m[1])}</dd></div>`).join('')}</dl></section>` : ''}
-      ${L.q ? `<section class="block"><h2>Check yourself</h2><p class="sub">Original questions in the exam style, marked here on your device.</p><div class="quiz">${quizHtml(rec)}</div></section>` : ''}
+      ${L.q ? `<section class="block" id="quizBlock"><h2>Check yourself</h2><p class="sub">Original questions in the exam style, marked here on your device.</p><div class="quiz">${quizHtml(rec)}</div></section>` : ''}
       <div class="done-row"><p>${isDone ? 'You have finished this lesson.' : 'Read it, said the examples aloud, tried the questions?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
-      <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${prev.code} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${next.code} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${S.label}</small><b>Back to all topics</b></a>`}</nav>`;
+      <div data-fn-end></div>`;
+    navOf(L);
     if (window.IntersectionObserver) {
       const links = $$('.rail.toc a'), io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { const n = e.target.dataset.secno; links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === n)); } }); }, { rootMargin: '-80px 0px -70% 0px' });
       $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect());
@@ -305,7 +318,7 @@
   /* ---------- vocabulary: every new word on the site ---------- */
   function vVocab() {
     document.title = 'Vocabulary · Xinyu Mandarin';
-    view.innerHTML = `${band({ crumbs: [['#mandarin', 'Mandarin'], ['', 'Vocabulary']], h1: 'Vocabulary <span lang="zh-CN" class="zh-s">词汇</span>', p: 'Every new word from every lesson, in lesson order. Search in English, in pinyin (with or without tone marks) or in characters. Press the speaker to listen.', art: ART.tool('vocab') })}<div class="page">
+    view.innerHTML = `<div class="page">${band({ crumbs: [['#mandarin', 'Mandarin'], ['', 'Vocabulary']], cls: 'is-slim', h1: 'Vocabulary <span lang="zh-CN" class="zh-s">词汇</span>', p: 'Every new word from every lesson, in lesson order. Search in English, in pinyin (with or without tone marks) or in characters. Press the speaker to listen.', art: ART.tool('vocab') })}
       <div class="filterbar"><input id="vocFilter" type="search" placeholder="Filter: family, jia, 家" aria-label="Filter words" autocomplete="off">${IDX.stages.map(S => `<a class="chip" href="#vocabulary" data-jump="voc-${S.id}" style="${hue(S)}">${S.label}</a>`).join('')}<a class="chip" href="#flashcards">Flashcards ${ARROW}</a></div>
       <div class="defs">${mine().concat(others()).map(S => `<section id="voc-${S.id}" style="${hue(S)}"><h2>${S.label} <small style="font-size:14px;color:var(--ink-3)">${S.all.reduce((a, l) => a + l.nd, 0)}</small></h2><div class="voc-list" data-voc="${S.id}"><p class="def-wait">Loading the ${S.label} words…</p></div></section>`).join('')}</div></div>`;
     const input = $('#vocFilter'), filt = () => { const q = input.value.trim().toLowerCase(), q2 = toneless(q).replace(/\s+/g, ''); $$('.voc-item').forEach(a => a.hidden = !!q && !a.dataset.t.includes(q) && !a.dataset.t.includes(q2)); $$('.defs section').forEach(x => x.hidden = !!q && !$$('.voc-item:not([hidden])', x).length); };
@@ -317,7 +330,7 @@
   function vCards(h) {
     document.title = 'Flashcards · Xinyu Mandarin';
     const only = h.split('/')[1], L0 = BY[only];
-    view.innerHTML = `${band({ cls: 'is-cards', crumbs: [['#mandarin', 'Mandarin'], ['', 'Flashcards']], h1: 'Flashcards <span lang="zh-CN" class="zh-s">卡片</span>', p: `${L0 ? `The new words of ${L0.stage.label} ${L0.code}, ${esc(L0.title)}.` : 'Every word on the site.'} See the character, say it out loud, then flip. Words you miss come back sooner; words you know come back later.`, art: ART.tool('cards') })}<div class="page fc-page">
+    view.innerHTML = `<div class="page fc-page">${band({ crumbs: [['#mandarin', 'Mandarin'], ['', 'Flashcards']], cls: 'is-slim', h1: 'Flashcards <span lang="zh-CN" class="zh-s">卡片</span>', p: `${L0 ? `The new words of ${L0.stage.label} ${L0.code}, ${esc(L0.title)}.` : 'Every word on the site.'} See the character, say it out loud, then flip. Words you miss come back sooner; words you know come back later.`, art: ART.tool('cards') })}
       <div class="fc-opts"><div class="seg" role="group" aria-label="Show first"><button type="button" class="is-on" data-fc-mode="zh">Characters first</button><button type="button" data-fc-mode="en">English first</button></div>${L0 ? `<a class="chip" href="#flashcards">All words</a>` : `<select id="fcStage" aria-label="Which words"><option value="">All words</option>${IDX.stages.map(S => `<option value="${S.id}">${S.label}</option>`).join('')}</select>`}</div>
       <div id="fcHost"><p class="def-wait">Loading the words…</p></div></div>`;
     const box = store.get('xy.cards', {}); let mode = 'zh', pool = [], cur = null, flipped = false, seen = 0, right = 0;
@@ -395,14 +408,12 @@
     return false;
   }
 
-  startEl.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-
   /* ---------- clicks inside the view ---------- */
   view.addEventListener('click', e => {
     const sec = e.target.closest('[data-sec]');
     if (sec) { e.preventDefault(); const h = $('#sec-' + sec.dataset.sec); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     const jump = e.target.closest('[data-jump]'); if (jump) { e.preventDefault(); const t = document.getElementById(jump.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    if (onQuiz(e)) return;
+    if (onTry(e) || onQuiz(e)) return;
     const act = e.target.closest('[data-act]'); if (!act) { const dd = e.target.closest('.ms.is-test dd'); if (dd) dd.classList.add('is-open'); return; }
     if (act.dataset.act === 'retry') { e.preventDefault(); route(); }
     if (act.dataset.act === 'test') { const ms = $('.ms', view), on = !ms.classList.contains('is-test'); ms.classList.toggle('is-test', on); $$('dd', ms).forEach(d => d.classList.remove('is-open')); act.textContent = on ? 'Show all answers' : 'Test yourself'; act.setAttribute('aria-pressed', on); act.classList.toggle('is-on', on); }
@@ -410,7 +421,7 @@
       const id = CUR.L.id; if (done.has(id)) done.delete(id); else done.add(id); store.set('xy.done', [...done]); const on = done.has(id);
       if (on && window.FreshPoints) void window.FreshPoints.earn('Mandarin', 10, 'Lesson completed', 'lecture:' + id);
       act.textContent = on ? 'Done ✓ (undo)' : 'Mark as done'; act.classList.toggle('ghost', on); act.previousElementSibling.textContent = on ? 'You have finished this lesson.' : 'Read it, said the examples aloud, tried the questions?';
-      $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); }); Snd.tick(on);
+      $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); }); navOf(CUR.L); Snd.tick(on);
     }
   });
 
@@ -419,7 +430,7 @@
   function mockView(h) {
     if (window.XYMock) return window.XYMock.view(h);
     view.innerHTML = '<div class="page"><p class="def-wait">Opening the mock papers…</p></div>';
-    mockJs = mockJs || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/mock.js?v=4'; s.onload = ok; s.onerror = () => { mockJs = null; no(); }; document.head.append(s); });
+    mockJs = mockJs || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/mock.js?v=in1'; s.onload = ok; s.onerror = () => { mockJs = null; no(); }; document.head.append(s); });
     mockJs.then(() => { const now = decodeURIComponent(location.hash.slice(1)); if (now === h) window.XYMock.view(h); }, () => { view.innerHTML = '<div class="page"><p class="def-wait">The mock papers did not load. Check your connection, then reload.</p></div>'; });
   }
 
@@ -428,16 +439,17 @@
     const h = decodeURIComponent(location.hash.slice(1));
     cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); if (window.speechSynthesis) speechSynthesis.cancel(); document.title = 'Xinyu Mandarin';
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
-    if (!h || h === 'start' || h === 'enter') return startShow();
+    if (!h || h === 'start' || h === 'enter') { FreshNav.page(); return startShow(); }
     startHide(); let st = null;
     if (/^a-level(\/|$)/.test(h)) return;   // ../a-level/embed.js shows these
+    FreshNav.page();
     if (h === 'mandarin') vHome(); else if (h === 'about') vAbout(); else if (h === 'vocabulary') vVocab(); else if (h === 'flashcards' || h.startsWith('flashcards/')) vCards(h);
     else if (h === 'videos') window.XYV.hub(); else if (h.startsWith('video/') && BY[h.slice(6)]) { window.XYV.view(BY[h.slice(6)]); st = BY[h.slice(6)].stage.hash; } else if (h === 'level' || h.startsWith('level/')) window.XYLevel.view(h);
     else if (h === 'mocks' || h.startsWith('mock/')) { mockView(h); st = 'mocks'; }
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h]); st = BY[h].stage.hash; } else vHome();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', h === a.dataset.tool || h.startsWith(a.dataset.tool + '/') || (a.dataset.tool === 'mocks' && h.startsWith('mock/'))));
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   /* ---------- search ---------- */
@@ -475,32 +487,14 @@
   };
   document.addEventListener('click', e => { if (e.target.closest('.snd')) Snd.toggle(); });
 
-  /* ---------- behind every page: a few plum petals drifting down (light: 14 shapes, 30 frames a second, none on the home screen) ---------- */
-  function petals() {
-    const c = $('#air'), g = c.getContext('2d'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, P = []; let W = 0, H = 0, last = 0;
-    function size() { W = window.innerWidth; H = window.innerHeight; c.width = W; c.height = H; }
-    size(); for (let i = 0; i < 14; i++) P.push({ x: Math.random() * W, y: Math.random() * H, a: Math.random() * 6.283, va: (Math.random() - .5) * .8, vx: 6 + Math.random() * 10, vy: 9 + Math.random() * 12, z: .6 + Math.random() * .8, ph: Math.random() * 6.283 });
-    function draw(dt) {
-      g.clearRect(0, 0, W, H);
-      for (const p of P) {
-        p.ph += dt; p.x += (p.vx * .5 + Math.sin(p.ph * .9) * 9) * dt * p.z; p.y += p.vy * dt * p.z; p.a += p.va * dt;
-        if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; } if (p.x > W + 20) p.x = -20;
-        const r = 5.2 * p.z; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.scale(1, .55 + .45 * Math.abs(Math.sin(p.ph * 1.3)));
-        g.fillStyle = `rgba(255,255,255,${.28 + .2 * p.z})`; g.beginPath(); g.moveTo(0, -r); g.quadraticCurveTo(r, -r * .2, 0, r); g.quadraticCurveTo(-r, -r * .2, 0, -r); g.fill(); g.restore();
-      }
-    }
-    function frame(t) { requestAnimationFrame(frame); if (document.hidden || !startEl.hidden || t - last < 33) return; const dt = Math.min(.1, (t - last) / 1000); last = t; draw(dt); }
-    window.addEventListener('resize', () => { size(); draw(0); }); draw(0); if (!still) requestAnimationFrame(frame);
-  }
-
-  window.XY = { norm, hit, unlift, mine, others, blocks, inline, plain, esc, store, done, ALL, BY, band, cur: () => CUR, stageData, lectData, allData, crumbs, sayBtn, toast, hue, plural, tick: ok => Snd.tick(ok), onLeave: f => cleanups.push(f), glyphOf: L => GLYPH[L.topic.domain] || '文', get IDX() { return IDX; } };
+  window.XY = { pic, paper, stamp, norm, hit, unlift, mine, others, blocks, inline, plain, esc, store, done, ALL, BY, band, cur: () => CUR, stageData, lectData, allData, crumbs, sayBtn, toast, hue, plural, tick: ok => Snd.tick(ok), onLeave: f => cleanups.push(f), glyphOf: L => GLYPH[L.topic.domain] || '文', get IDX() { return IDX; } };
 
   /* ---------- boot ---------- */
   async function boot() {
     try { const r = await fetch('data/tree.json?v=5'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lesson list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
-    paint(true); petals(); window.addEventListener('hashchange', route); route();
+    paint(true); window.addEventListener('hashchange', route); route();
     window.dispatchEvent(new Event('fresh-science-ready'));   // hides Fresh's loading screen and starts the entrance film
     const idle = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 300));
     setTimeout(() => idle(() => IDX.stages.reduce((p, S) => p.then(() => new Promise(ok => idle(ok))).then(() => stageData(S)).catch(() => { }), Promise.resolve())), 4000);

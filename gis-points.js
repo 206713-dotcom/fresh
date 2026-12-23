@@ -338,7 +338,7 @@
       button = document.createElement("button");
       button.type = "button";
       button.className = "gisp-button gisp-floating";
-      button.innerHTML = '<span class="gisp-star" aria-hidden="true">✦</span><strong data-gisp-count>0</strong><span>GIS Points</span>';
+      button.innerHTML = '<span class="gisp-star" aria-hidden="true">✦</span><strong data-gisp-count>0</strong><span class="gisp-word">GIS Points</span>';
       document.body.append(button);
     }
     button.setAttribute("aria-haspopup", "dialog");
@@ -513,7 +513,7 @@
   if (!walletOnly && window.top === window && !document.getElementById("freshly-boot")) {
     const helper = document.createElement("script");
     helper.id = "freshly-boot";
-    helper.src = new URL("freshly/freshly.js?v=16", home).href;
+    helper.src = new URL("freshly/freshly.js?v=17", home).href;
     (document.head || document.documentElement).append(helper);
   }
 

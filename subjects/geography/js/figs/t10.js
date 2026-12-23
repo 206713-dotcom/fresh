@@ -202,15 +202,15 @@
     c: 'Inputs go into the farm, processes turn them into outputs, and some outputs are fed back in. Tap a label, or press Hide labels and name the parts.',
     draw(f) {
       const C = f.C, box = (x, y, w, h, fill) => f.rect(x, y, w, h, { fill, stroke: C.line, 'stroke-width': 1, rx: 10 });
-      box(10, 44, 205, 122, '#e6eed6'); box(10, 176, 205, 160, '#f3e7d5');
+      box(5, 44, 222, 122, '#e6eed6'); box(5, 176, 222, 160, '#f3e7d5');
       box(250, 44, 150, 292, '#e3eeee');
       box(435, 44, 195, 122, '#e6eed6'); box(435, 176, 195, 160, '#f5e0da');
-      f.arrow(219, 190, 246, 190, { stroke: C.ink2, 'stroke-width': 2.2 });
+      f.arrow(229, 190, 248, 190, { stroke: C.ink2, 'stroke-width': 2.2 });
       f.arrow(404, 190, 431, 190, { stroke: C.ink2, 'stroke-width': 2.2 });
       f.arrowPath('M532 338 V364 H112 V342', { stroke: C.good, 'stroke-width': 2, 'stroke-dasharray': '6 4' });
       const items = (x, y, list, x2, dy) => list.forEach((s, i) => f.text(x2 && i % 2 ? x2 : x, y + (x2 ? Math.floor(i / 2) : i) * (dy || 28), s, { cls: 'sm' }));
-      items(22, 102, ['Climate', 'Soil', 'Relief', 'Water'], 126);
-      items(22, 232, ['Labour', 'Capital', 'Machinery', 'Seeds', 'Fertiliser', 'Feed', 'Energy', 'Subsidies'], 126);
+      items(16, 102, ['Climate', 'Soil', 'Relief', 'Water'], 128);
+      items(16, 232, ['Labour', 'Capital', 'Machinery', 'Seeds', 'Fertiliser', 'Feed', 'Energy', 'Subsidies'], 128);
       items(268, 84, ['Ploughing', 'Sowing', 'Irrigating', 'Weeding', 'Spraying', 'Harvesting', 'Milking', 'Rearing'], 0, 30);
       items(447, 102, ['Crops', 'Meat', 'Milk', 'Eggs', 'Wool', 'Profit'], 540, 26);
       items(447, 236, ['Waste', 'Run-off', 'Soil erosion']);
@@ -427,8 +427,8 @@
       lab(f, 505, P(505) + 8, 'Manure', { at: [566, 176], d: 'manure or compost in the pit feeds the plant and improves the soil.' }, g2);
       /* meters */
       f.text(16, 30, 'Rain soaking in', { cls: 'sm halo' }); f.text(16, 56, 'Soil washed away', { cls: 'sm halo' });
-      f.rect(184, 19, 150, 13, { fill: '#fff', stroke: C.line, 'stroke-width': 1 }); f.rect(184, 45, 150, 13, { fill: '#fff', stroke: C.line, 'stroke-width': 1 });
-      const mIn = f.rect(184, 19, 0, 13, { fill: C.water2, stroke: 'none' }), mOut = f.rect(184, 45, 0, 13, { fill: C.soil2, stroke: 'none' });
+      f.rect(202, 19, 150, 13, { fill: '#fff', stroke: C.line, 'stroke-width': 1 }); f.rect(202, 45, 150, 13, { fill: '#fff', stroke: C.line, 'stroke-width': 1 });
+      const mIn = f.rect(202, 19, 0, 13, { fill: C.water2, stroke: 'none' }), mOut = f.rect(202, 45, 0, 13, { fill: C.soil2, stroke: 'none' });
       /* rain, run-off, soil */
       const R = f.rand(3), rain = [], run = [], sed = [];
       for (let k = 0; k < 34; k++) rain.push({ x: R() * 640, y: R() * 260, el: f.line(0, 0, 0, 0, { stroke: C.water2, 'stroke-width': 1.2 }) });

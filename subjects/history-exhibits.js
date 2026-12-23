@@ -1,4 +1,4 @@
-/* The Gallery's own pictures: one drawn exhibit for each topic, and one for each study page. Original drawings, objects and
+/* The gallery's pictures: one drawn exhibit for each topic, and one for each study page. Original drawings, objects and
    places only, never a portrait. Each is a 320 by 240 scene, lit from the upper left, kept once in a hidden sprite and
    placed with exhibit(id), so a page can show it as often as it likes.
    `exhibits` is in date order: [topic, year on the wall, what the picture shows]. */
@@ -351,6 +351,8 @@ export function mountExhibits() {
     Object.entries(art).map(([id, inner]) => `<symbol id="hx-art-${id}" viewBox="0 0 320 240">${inner}</symbol>`).join('') + '</defs></svg>';
   document.body.prepend(sprite);
   for (const holder of document.querySelectorAll('[data-art]')) holder.innerHTML = exhibit(holder.dataset.art);
+  // the two visitors of the first page's picture stand in the other rooms too (wide screens only)
+  for (const wall of document.querySelectorAll('.hall-wall')) wall.insertAdjacentHTML('beforebegin', '<svg class="hall-visitors" viewBox="0 0 210 330" focusable="false" aria-hidden="true"><use href="#hall-visitors"></use></svg>');
 }
 
 // the picture itself, to fill whatever holds it. Decoration beside the topic's own name, so screen readers pass over it.
@@ -358,10 +360,38 @@ export function exhibit(id) {
   return `<svg class="hx-art" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true"><use href="#hx-art-${id}"></use></svg>`;
 }
 
-// a page's painted wall (.hall): which picture hangs there and what colour the wall is
-export function hang(hall, id, wall = '') {
-  hall.dataset.wall = wall;
-  hall.querySelector('.hx-frame').innerHTML = exhibit(id);
+/* A lesson's own picture is a detail of its topic's painting, as a museum label shows one: [left, top, width] of each of
+   the four, in the order of the lessons (the height is five eighths of the width). */
+const details = {
+  revolutions: [[158, 14, 124], [50, 128, 150], [0, 18, 128], [140, 132, 156]],
+  italy: [[42, 74, 104], [24, 82, 184], [164, 162, 122], [160, 58, 156]],
+  'german-unification': [[8, 8, 112], [102, 90, 126], [196, 142, 124], [96, 14, 134]],
+  'civil-war': [[0, 104, 132], [226, 74, 94], [72, 122, 180], [206, 104, 114]],
+  empires: [[72, 16, 148], [118, 78, 122], [22, 142, 152], [168, 116, 152]],
+  'ww1-origins': [[168, 66, 152], [180, 124, 120], [62, 12, 140], [28, 124, 180]],
+  versailles: [[44, 4, 184], [40, 136, 164], [82, 168, 112], [196, 138, 124]],
+  league: [[78, 92, 168], [36, 172, 106], [4, 116, 128], [34, 22, 180]],
+  'outbreak-1939': [[178, 4, 142], [54, 124, 118], [168, 148, 146], [32, 32, 158]],
+  'cold-war': [[178, 62, 142], [22, 154, 134], [40, 8, 220], [168, 50, 126]],
+  containment: [[172, 8, 148], [88, 0, 140], [0, 72, 134], [200, 168, 114]],
+  'eastern-europe': [[84, 8, 160], [4, 118, 124], [4, 166, 116], [106, 146, 118]],
+  ww1: [[52, 32, 164], [198, 26, 122], [12, 84, 140], [94, 128, 168]],
+  germany: [[180, 84, 138], [84, 84, 152], [92, 0, 150], [8, 164, 120]],
+  russia: [[208, 16, 112], [12, 90, 200], [84, 44, 164], [160, 130, 160]],
+  usa: [[8, 60, 150], [128, 0, 160], [70, 168, 114], [172, 116, 148]],
+  ww2: [[94, 132, 152], [178, 62, 142], [8, 12, 168], [0, 158, 130]]
+};
+export function detail(id, lesson) {
+  const [x, y, w] = details[id]?.[lesson] || [0, 20, 320];
+  return `<svg class="hx-art" viewBox="${x} ${y} ${w} ${w * .625}" width="320" height="200" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true"><use href="#hx-art-${id}" width="320" height="240"></use></svg>`;
+}
+
+// a page's header (.hall): which picture hangs there. A topic's picture has its brass plate; a lesson hangs its own detail.
+export function hang(hall, id, lesson = -1) {
+  const frame = hall.querySelector('.hx-frame'), row = exhibits.find(([topic]) => topic === id);
+  frame.innerHTML = lesson < 0 ? exhibit(id) : detail(id, lesson);
+  frame.classList.toggle('is-detail', lesson >= 0);
+  if (row) frame.dataset.plate = row[2]; else delete frame.dataset.plate;
 }
 
 // the picture in its frame, as a node

@@ -1,7 +1,7 @@
-/* Fresh Sociology: a street with its front walls taken off. Every topic has its own room in it (a kitchen for the family, a
-   classroom for education, a newsroom for the media), drawn in code as still SVG: one room for a card, a storey of rooms for
-   a page header, the whole street for the start screen. Pictures only: nothing here is a lesson diagram, and nothing moves.
-   Rooms.key(topic) picks the room; room(key), close(key, n) and street(x, width) return the address of the picture. */
+/* Fresh Sociology's pictures: a room for each topic (a kitchen for the family, a classroom for education, a newsroom for the media),
+   drawn in code as still SVG and shown whole on a page's header card. Pictures only: nothing here is a lesson diagram.
+   Rooms.key(topic) picks the room, pic(key) gives its <img>, close(key, n) a closer look at the people in it (a different one for each n),
+   style(key) the colours a page takes from it. js/street.js stands them in the evening street at the top of each page. */
 (function () {
   'use strict';
   const hx = c => { c = c.slice(1); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)); };
@@ -58,12 +58,14 @@
   const phone = (x, y) => r(x - 2, y - 4, 4.4, 8, '#1d1226', 1) + r(x - 1.3, y - 3, 3, 5.6, '#9fe0f0');
   const laptop = (x, y, s = 1, back) => at(x, y, s, back ? p('M-13 0 L-11 -17 L11 -17 L13 0z', '#d9d2dd') + p('M0 -17 L11 -17 L13 0 L0 0z', '#b9afc2') + c(0, -8.5, 1.8, '#fff') + r(-15, 0, 30, 2, '#8d8299', 1) : p('M-13 0 L-11 -17 L11 -17 L13 0z', '#2a1a33') + p('M-11.4 -1.6 L-9.6 -15.4 L9.6 -15.4 L11.4 -1.6z', '#a8e3ee') + r(-15, 0, 30, 2.4, '#cfc6d6', 1));
 
-  /* ---------- the empty room: five planes, light from the upper left ---------- */
-  const X0 = 24, X1 = 336, Y0 = 16, Y1 = 176;
+  let vivid = 0;   // the same rooms in full colour, for the windows of the city on the first page (city.js)
+  /* ---------- the empty room ---------- pale walls and floor, so the people and their things are what stands out */
+  const X0 = 24, X1 = 336, Y0 = 16, Y1 = 176, air = (q, t = .68) => mix(q, '#fff8f1', vivid ? .1 : t);
   function box(w, f, o = {}) {
-    return r(0, 0, 360, 220, w) + p(`M0 0 L${X0} ${Y0} V${Y1} L0 220z`, dk(w, .34)) + p(`M360 0 L${X1} ${Y0} V${Y1} L360 220z`, dk(w, .14)) + p(`M0 0H360L${X1} ${Y0}H${X0}z`, dk(w, .46))
-      + (o.dado ? r(X0, 132, X1 - X0, Y1 - 132, o.dado) + p(`M0 160 L${X0} 132 V${Y1} L0 220z`, dk(o.dado, .34)) + p(`M360 160 L${X1} 132 V${Y1} L360 220z`, dk(o.dado, .14)) : '')
-      + p(`M${X0} ${Y1}H${X1}L360 220H0z`, f) + (o.boards ? l(rep(9, i => { const a = X0 + (i + 1) * 31.2; return `M${a.toFixed(1)} ${Y1}L${((a - 180) * 1.154 + 180).toFixed(1)} 220`; }), dk(f, .16), 1) : '') + r(X0, Y1 - 5, X1 - X0, 5, lt(w, .3));
+    const W = air(w), F = air(f, .52), D = o.dado && air(o.dado, .56);
+    return r(0, 0, 360, 220, W) + p(`M0 0 L${X0} ${Y0} V${Y1} L0 220z`, dk(W, .1)) + p(`M360 0 L${X1} ${Y0} V${Y1} L360 220z`, dk(W, .05)) + p(`M0 0H360L${X1} ${Y0}H${X0}z`, lt(W, .5))
+      + (D ? r(X0, 132, X1 - X0, Y1 - 132, D) + p(`M0 160 L${X0} 132 V${Y1} L0 220z`, dk(D, .1)) + p(`M360 160 L${X1} 132 V${Y1} L360 220z`, dk(D, .05)) : '')
+      + p(`M${X0} ${Y1}H${X1}L360 220H0z`, F) + (o.boards ? l(rep(9, i => { const a = X0 + (i + 1) * 31.2; return `M${a.toFixed(1)} ${Y1}L${((a - 180) * 1.154 + 180).toFixed(1)} 220`; }), dk(F, .08), 1) : '') + r(X0, Y1 - 5, X1 - X0, 5, lt(W, .7));
   }
   const win = (x, y, w, h, sky = '#f7b67c', fr = '#fff0dd', view = '') => r(x - 4, y - 4, w + 8, h + 8, fr, 2) + r(x, y, w, h, sky) + view + r(x + w / 2 - 1.5, y, 3, h, fr) + r(x, y + h / 2 - 1.5, w, 3, fr) + r(x - 7, y + h + 4, w + 14, 5, dk(fr, .12), 1);
   const lamp = (x, y, col = '#f2c14e', from = Y0, w = 17) => l(`M${x} ${from - 6}V${y - 10}`, '#2a1a22', 1.6) + p(`M${x - w} ${y} Q${x - w} ${y - 13} ${x} ${y - 13} Q${x + w} ${y - 13} ${x + w} ${y}z`, col) + p(`M${x} ${y - 13} Q${x + w} ${y - 13} ${x + w} ${y}H${x + 3}z`, dk(col, .18)) + e(x, y, w * .72, 2.6, '#fff6dd');
@@ -116,7 +118,7 @@
       + [[132, 3, 'afro', 'k', '#f2c14e'], [190, 0, 'bob', 'r', '#d9673f'], [246, 2, 'turban', 'k', '#fff0dd'], [300, 1, 'short', 'k', '#c2475a']].map((q, i) => man(q[0], 218, { s: 84, k: q[1], hs: q[2], h: q[3], t: q[4], back: 1, v: 0, L: i === 1 ? 'up' : 'table', R: i === 2 ? 'up' : 'table' })).join('')
       + [104, 162, 218, 272].map(q => p(`M${q + 4} 184H${q + 52}L${q + 56} 192H${q}z`, '#f3c890') + r(q, 192, 56, 5, '#b9763f') + r(q + 4, 197, 4, 23, '#5d5166') + r(q + 48, 197, 4, 23, '#4a3f55')).join('') + r(118, 182, 14, 5, '#fff', 1) + r(238, 181, 14, 5, '#fff', 1)
       + desk(28, 168, 34, '#b9763f', 40) + c(44, 156, 10, '#5fb0c9') + p('M38 150q6-3 9 2t4 5q-6 5-10 2zM49 149q4 1 4 6l-4-1z', '#3f8a63') + r(40, 166, 8, 3, '#6b3a2a') },
-    education2: { hue: '#22665a', deep: '#123f3c', tint: '#e4f1ec', draw: () => box('#3f8d86', '#8a5a48') + p('M184 16H336V176H184z', '#7f6f8a') + p('M336 16L360 0V220L336 176z', dk('#7f6f8a', .14)) + p('M184 176H336L360 220H184z', '#6b5566')
+    education2: { hue: '#22665a', deep: '#123f3c', tint: '#e4f1ec', draw: () => box('#3f8d86', '#8a5a48') + p('M184 16H336V176H184z', '#d5ccd9') + p('M336 16L360 0V220L336 176z', '#c6bccb') + p('M184 176H336L360 220H184z', '#b3a5b0')
       + win(44, 36, 52, 50, '#ffd59b', '#fff0dd', c(60, 84, 12, '#5fa77c') + c(84, 86, 11, '#3f8a63')) + shelf(118, 34, 54, 3, 24, '#c98a4e', 2) + cone(70, 118, 10, 34, 40, .2)
       + r(212, 40, 40, 38, '#fff0dd', 1) + r(216, 44, 32, 30, '#7387a8') + r(230.6, 44, 3, 30, '#fff0dd') + l('M290 10V40', '#1d1226', 1.6) + c(290, 45, 6, '#ffe9bd') + l('M262 60h52', '#4a3f55', 1.6) + p('M268 60h12l-1 20h-10zM288 60h14v16h-14z', '#c2475a')
       + man(150, 206, { s: 120, k: 0, h: 'y', hs: 'bun', t: '#c2475a', b: '#3b2a4a', L: [22, -66, 32, -58], R: 'hip', gl: 1 }) + man(92, 208, { s: 100, k: 3, hs: 'short', t: '#f2c14e', b: '#2f1b3a', L: 'table', R: 'table' })
@@ -132,13 +134,13 @@
       + man(156, 206, { s: 120, k: 2, hs: 'peak', t: '#22304c', b: '#16294f', L: 'table', R: 'table', v: '#fff', x: c(-6, -72, 1.8, '#f2c14e') }) + man(208, 206, { s: 114, k: 0, h: 'r', hs: 'bun', t: '#22304c', b: '#16294f', L: 'table', R: 'face', v: '#fff', x: c(-6, -72, 1.8, '#f2c14e') + phone(9, -87) })
       + desk(124, 150, 118, '#a8643c', 54) + r(136, 142, 22, 12, '#eef1f6', 1) + paper(196, 154, 80, 13, 17) + c(228, 150, 4, '#f2c14e') + r(224, 152, 8, 2, '#22304c')
       + r(28, 176, 78, 6, '#c98a4e', 1) + r(34, 182, 5, 26, '#3a3550') + r(94, 182, 5, 26, '#3a3550') + man(50, 210, { s: 108, k: 3, hs: 'cap', hc: '#d9673f', t: '#7ec4b4', b: '#3b2a4a', sit: 1, L: 'table', R: 'table' }) + man(84, 210, { s: 104, k: 1, hs: 'long', h: 'b', t: '#e88a55', b: '#3b2a4a', sit: 1, L: 'fold', R: 'fold' }) + pot(332, 212, 1) },
-    inequality: { hue: '#8f5c0a', deep: '#4f2f0b', tint: '#fbf0d9', draw: () => r(0, 0, 360, 220, '#e3ab4c') + p('M0 0H360L340 10H20z', '#7a4a12') + p('M0 0L20 10V88L0 104z', '#a87424') + p('M360 0L340 10V88L360 104z', '#c98f34') + p('M20 88H340L360 104H0z', '#8a4b32')
+    inequality: { hue: '#8f5c0a', deep: '#4f2f0b', tint: '#fbf0d9', draw: () => r(0, 0, 360, 220, '#f7e3b8') + p('M0 0H360L340 10H20z', '#fdf4df') + p('M0 0L20 10V88L0 104z', '#e6cd98') + p('M360 0L340 10V88L360 104z', '#eed8a8') + p('M20 88H340L360 104H0z', '#8a4b32')
       + r(34, 20, 132, 56, '#fff0dd') + r(38, 24, 124, 48, '#8fc7e0') + p('M38 72V52h12V40h14v14h10V34h16v20h8V46h14v26zM112 72V44h12v-8h12v18h10V48h16v24z', '#4b7fa8') + r(98, 24, 3, 48, '#fff0dd') + r(284, 24, 40, 30, '#7a2f3c', 1) + l('M290 48L300 40L307 44L318 30', '#f2c14e', 2.4) + e(196, 95, 62, 7, '#c2475a') + e(196, 95, 48, 5, '#d8697a')
       + man(196, 98, { s: 70, k: 0, h: 'g', t: '#22304c', b: '#22304c', L: 'table', R: 'table', v: '#fff', w: r(-17, -88, 34, 50, '#5c1f2a', 7) }) + desk(162, 68, 70, '#7a3f24', 24) + laptop(182, 71, .7, 1) + man(262, 100, { s: 70, k: 2, hs: 'bob', t: '#7a52c7', b: '#2f1b3a', skirt: 1, L: 'fold', R: 'hold', x: r(8, -76, 12, 15, '#fff0dd', 1) }) + pot(312, 100, .9) + pot(30, 101, .8)
       + r(0, 104, 360, 10, '#fff0dd') + r(0, 110, 360, 4, '#d8bfae')
-      + r(0, 114, 360, 106, '#8a6a7c') + p('M0 114L20 120V194L0 220z', '#5a4055') + p('M360 114L340 120V194L360 220z', '#6f5267') + p('M20 194H340L360 220H0z', '#5f4a5c') + l('M20 132H340', '#a98a9b', 5) + l('M70 132V152H20M260 132V146H340', '#a98a9b', 4)
+      + r(0, 114, 360, 106, '#d6c8d1') + p('M0 114L20 120V194L0 220z', '#c1b0bc') + p('M360 114L340 120V194L360 220z', '#cbbcc7') + p('M20 194H340L360 220H0z', '#b09fac') + l('M20 132H340', '#b9a5b2', 5) + l('M70 132V152H20M260 132V146H340', '#b9a5b2', 4)
       + man(82, 214, { s: 82, k: 3, hs: 'hijab', hc: '#2f8577', t: '#e88a55', b: '#3b2a4a', robe: 1, L: 'fold', R: [16, -62, 20, -56], x: l('M20 -84L24 4', '#f3dcb8', 2.6) }) + p('M93 215q8-6 18 0z', '#fff0dd') + p('M112 196h20l-2 20h-16z', '#3d6fb0') + p('M122 196h10l-2 20h-8z', '#2c4f86') + l('M112 197q10-14 20 0', '#cfd8e6', 1.6)
-      + man(196, 214, { s: 84, k: 1, hs: 'short', beard: 1, t: '#5f8fc4', b: '#3b2a4a', L: [17, -62, 12, -56], R: [17, -62, 12, -56], x: r(-17, -74, 34, 24, '#d8a873', 1) + r(2, -74, 15, 24, '#b9834e', 1) + r(-3, -74, 6, 24, '#f3dcb8') }) + r(238, 190, 28, 24, '#d8a873', 1) + r(254, 190, 12, 24, '#b9834e') + r(244, 172, 22, 18, '#c98f5a', 1) + r(256, 172, 10, 18, '#a8743f') + man(300, 214, { s: 84, k: 4, hs: 'cap', hc: '#f2c14e', t: '#d9673f', b: '#22304c', L: 'up', R: 'hip' }) + r(30, 148, 26, 50, '#6f5267', 1) + l('M36 156h14M36 162h14', '#a98a9b', 2) },
+      + man(196, 214, { s: 84, k: 1, hs: 'short', beard: 1, t: '#5f8fc4', b: '#3b2a4a', L: [17, -62, 12, -56], R: [17, -62, 12, -56], x: r(-17, -74, 34, 24, '#d8a873', 1) + r(2, -74, 15, 24, '#b9834e', 1) + r(-3, -74, 6, 24, '#f3dcb8') }) + r(238, 190, 28, 24, '#d8a873', 1) + r(254, 190, 12, 24, '#b9834e') + r(244, 172, 22, 18, '#c98f5a', 1) + r(256, 172, 10, 18, '#a8743f') + man(300, 214, { s: 84, k: 4, hs: 'cap', hc: '#f2c14e', t: '#d9673f', b: '#22304c', L: 'up', R: 'hip' }) + r(30, 148, 26, 50, '#a08d9b', 1) + l('M36 156h14M36 162h14', '#a98a9b', 2) },
     media: { hue: '#6741a8', deep: '#2f1a5c', tint: '#eee8f8', draw: () => box('#58419a', '#33265e')
       + r(92, 28, 210, 98, '#1d1140', 3) + r(97, 33, 200, 88, '#3f74b8') + p('M97 92Q130 62 160 82T232 66T297 78V121H97z', '#2c4f9a') + c(248, 66, 21, '#7ec4e4') + p('M236 52q10-6 14 2t8 6q-6 12-14 6t-10-6zM258 72q8-4 9 2-4 6-8 6z', '#2f8577') + r(108, 42, 58, 10, '#d9432f', 1) + r(112, 45.4, 34, 3.2, '#fff0dd') + r(108, 57, 46, 4, '#cfe4f6') + r(108, 65, 36, 4, '#cfe4f6') + r(97, 110, 200, 11, '#d9432f') + r(104, 113.6, 120, 4, '#ffd9a8')
       + l('M40 14V24H320V14', '#1d1140', 4) + [[70, '#ffd9a8'], [210, '#ffd9a8'], [300, '#ffd9a8']].map(q => p(`M${q[0] - 8} 24h16l4 14h-24z`, '#1d1140') + r(q[0] - 12, 37, 24, 3, q[1])).join('') + cone(210, 40, 11, 74, 118, .12)
@@ -199,58 +201,25 @@
   /* the second room of the same kind, for a stage that studies one institution twice */
   const TWICE = { 'as-4': 'family2', 'alevel-2': 'education2', 'alevel-4': 'globe2', 'alevel-6': 'media2', 'alevel-8': 'religion2' };
   const key = T => TWICE[`${T.stage.id}-${T.n}`] || OF[T.domain] || 'theory';
-  R.identity.at = [[206, 74], [262, 76], [150, 66], [236, 80]];   // two of its people are one person and a mirror, so its close looks are set by hand
   const cache = {};
-  const inner = k => cache[k] || (cache[k] = R[k].draw());
+  const rich = k => { vivid = 1; try { return R[k].draw(); } finally { vivid = 0; } };
+  const inner = k => cache[k] || (cache[k] = rich(k));
   /* the colours a page takes from its room */
   const style = k => `--hue:${R[k].hue};--deep:${R[k].deep};--tint:${R[k].tint}`;
   /* Each drawing is made once and used as a picture, so a page with many rooms stays light. */
   const url = {};
   const pic = (id, w, h, vb, g) => url[id] || (url[id] = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}">${g()}</svg>`], { type: 'image/svg+xml' })));
   const room = k => pic(k, 720, 440, '0 0 360 220', () => inner(k));
+  R.identity.at = [[206, 74], [262, 76], [150, 66], [236, 80]];   // two of its people are one person and a mirror, so its close looks are set by hand
   /* a closer look at the people in a room, a different one for each n: the heads are found from how man() places them */
   const heads = k => R[k].at || (R[k].at = [...inner(k).matchAll(/<g transform="translate\(([\d.]+) ([\d.]+)\) scale\((-?[\d.]+) ([\d.]+)\)">(.{0,60})/g)].map(m => [+m[1], +m[2] - 92 * m[4] + (m[5].includes('translate(0 21)') ? 21 * m[4] : 0), +m[4]]).filter(q => q[2] > .6).sort((a, b) => a[0] - b[0]).filter((q, i, l) => !i || q[0] - l[i - 1][0] > 26));
-  function close(k, n) {
-    const H = heads(k), q = H[n % H.length], w = 156 + (Math.floor(n / H.length) % 2) * 60, h = w * .56;
-    const x = Math.max(6, Math.min(354 - w, q[0] - w * (n % 2 ? .42 : .58))), y = Math.max(4, Math.min(216 - h, q[1] - h * .3));
-    return pic(`${k}~${n % (H.length * 2)}`, 520, 291, `${x.toFixed(1)} ${y.toFixed(1)} ${w} ${h.toFixed(1)}`, () => inner(k));
+  function view(k, n) {
+    const H = heads(k), m = H.length, q = H[(n * 2 + (m % 2 ? 0 : Math.floor(n * 2 / m))) % m], w = [190, 146, 226, 160][(n + Math.floor(n / m)) % 4], h = w * .56;   // two apart each time, nearer and further
+    const x = Math.max(4, Math.min(356 - w, q[0] - w * (n % 2 ? .42 : .58))), top = Math.min(...H.filter(a => a[0] > x + 8 && a[0] < x + w - 8).map(a => a[1])) - 17;   // nobody in the picture loses their head
+    const y = Math.max(3, Math.min(216 - h, Math.max(top, q[1] - h * .66)));
+    return [+x.toFixed(1), +y.toFixed(1), w, +h.toFixed(1), n % (H.length * 4)];
   }
 
-  /* ---------- the street ---------- */
-  const tree = (x, y, s, f = '#4c8a63') => at(x, y, s, r(-3, -40, 6, 40, '#5b3524') + c(0, -62, 26, f) + c(-15, -48, 17, f) + c(16, -50, 18, dk(f, .16)) + c(8, -66, 18, dk(f, .1)) + c(-8, -68, 14, lt(f, .12)));
-  const post = (x, y) => r(x - 2, y - 92, 4, 92, '#1f0f22') + r(x - 6, y - 6, 12, 6, '#1f0f22', 1) + l(`M${x} ${y - 92}Q${x} ${y - 102} ${x + 12} ${y - 102}`, '#1f0f22', 4) + p(`M${x + 6} ${y - 102}h16l3 7h-22z`, '#1f0f22') + r(x + 5, y - 95, 18, 3, '#ffe9bd');
-  const shut = (x, y, w, h, on) => r(x - 3, y - 3, w + 6, h + 6, '#f3d9c4', 1) + r(x, y, w, h, on ? '#ffcf7d' : '#4d3459') + (on ? r(x, y, w, h * .42, '#ffe2a6') : p(`M${x} ${y + h}L${x + w * .7} ${y}H${x + w}V${y + h}z`, '#5f4470')) + r(x + w / 2 - 1, y, 2, h, '#f3d9c4') + r(x - 5, y + h + 3, w + 10, 4, '#f3d9c4');
-  /* a building with its front off: floors of rooms from the ground up, each room 144 x 88 */
-  const RW = 144, RH = 88;
-  function house(x, floors, o) {
-    const n = floors[0].length, w = n * RW + (n + 1) * 7, h = floors.length * (RH + 7) + 7, y = 380 - h, f = o.f;
-    let g = r(x, y, w, h, '#fff0dd') + r(x + w - 7, y, 7, h, '#e3c6ae');
-    floors.forEach((row, i) => row.forEach((k, j) => { const a = x + 7 + j * (RW + 7), b = 380 - (i + 1) * (RH + 7); g += k[0] === '=' ? r(a, b, RW, RH, f) + r(a, b + RH - 8, RW, 8, dk(f, .16)) + [14, 62, 110].map((q, z) => shut(a + q, b + 18, 22, 42, (z + j + i + k.length) % 2)).join('') : `<svg x="${a}" y="${b}" width="${RW}" height="${RH}" viewBox="0 0 360 220">${inner(k)}</svg>`; }));
-    if (o.top === 'gable') g += p(`M${x - 12} ${y}L${x + w / 2} ${y - 62}L${x + w + 12} ${y}z`, o.r) + p(`M${x + w / 2} ${y - 62}L${x + w + 12} ${y}H${x + w / 2 + 16}z`, dk(o.r, .2)) + r(x + w * .72, y - 62, 18, 40, dk(o.r, .3)) + r(x + w * .72 - 3, y - 65, 24, 6, '#fff0dd') + c(x + w / 2, y - 24, 12, '#fff0dd') + c(x + w / 2, y - 24, 9, '#ffcf7d') + r(x + w / 2 - 1, y - 33, 2, 18, '#fff0dd');
-    if (o.top === 'flat') g += r(x - 6, y - 14, w + 12, 14, o.r) + r(x - 6, y - 14, w + 12, 4, lt(o.r, .3)) + r(x + w * .16, y - 36, 34, 22, dk(o.r, .25)) + l(`M${x + w * .7} ${y - 14}V${y - 52}M${x + w * .7 - 10} ${y - 46}h20M${x + w * .7 - 7} ${y - 39}h14`, '#1f0f22', 2.4);
-    if (o.top === 'dome') g += r(x - 6, y - 12, w + 12, 12, o.r) + r(x + w / 2 - 40, y - 26, 80, 14, '#fff0dd') + p(`M${x + w / 2 - 36} ${y - 26}Q${x + w / 2 - 34} ${y - 66} ${x + w / 2} ${y - 74}Q${x + w / 2 + 34} ${y - 66} ${x + w / 2 + 36} ${y - 26}z`, o.r) + p(`M${x + w / 2} ${y - 74}Q${x + w / 2 + 34} ${y - 66} ${x + w / 2 + 36} ${y - 26}H${x + w / 2 + 14}Q${x + w / 2 + 18} ${y - 58} ${x + w / 2} ${y - 74}z`, dk(o.r, .2)) + r(x + w / 2 - 1.5, y - 86, 3, 14, '#f2c14e');
-    if (o.top === 'saw') g += rep(n * 2, i => { const a = x + i * w / (n * 2), b = w / (n * 2); return p(`M${a} ${y}V${y - 34}L${a + b} ${y}z`, o.r) + p(`M${a + 5} ${y - 6}V${y - 24}L${a + b * .55} ${y - 6}z`, '#ffcf7d'); });
-    return g;
-  }
-  const block = (x, w, h, f, on) => r(x, 380 - h, w, h, f) + r(x + w - 10, 380 - h, 10, h, dk(f, .2)) + rep(Math.floor(h / 40) - 1, i => rep(Math.floor((w - 20) / 26), j => r(x + 12 + j * 26, 380 - h + 16 + i * 40, 12, 18, (i * 3 + j * 5 + on) % 4 ? dk(f, .3) : '#f6c27a')));
-  const bus = (x, y) => r(x, y - 62, 168, 50, '#d9432f', 9) + r(x, y - 26, 168, 14, '#b0321f', 4) + rep(4, i => r(x + 10 + i * 31, y - 55, 27, 22, '#ffe2a6', 3) + (i === 2 ? '' : c(x + 23 + i * 31, y - 41, 6, SK[(i * 2 + 1) % 5]) + p(`M${x + 14 + i * 31} ${y - 33}q9-9 18 0z`, ['#2f8577', '#7a52c7', '', '#f2c14e'][i]))) + r(x + 136, y - 55, 24, 38, '#ffe2a6', 3) + r(x + 147, y - 55, 2, 38, '#b0321f') + [32, 128].map(q => c(x + q, y - 11, 12, '#1f0f22') + c(x + q, y - 11, 5, '#cfc6d6')).join('') + r(x + 162, y - 24, 6, 6, '#ffe9bd', 1);
-  const bike = (x, y) => `<g fill="none" stroke="#1f0f22" stroke-width="2.6"><circle cx="${x}" cy="${y - 13}" r="13"/><circle cx="${x + 46}" cy="${y - 13}" r="13"/></g>` + l(`M${x} ${y - 13}L${x + 14} ${y - 34}H${x + 36}L${x + 20} ${y - 13}zM${x + 20} ${y - 13}L${x + 11} ${y - 40}M${x + 46} ${y - 13}L${x + 34} ${y - 42}h-7M${x + 6} ${y - 40}h10`, '#f2c14e', 3);
-  const wheel = (x, y) => man(x, y - 8, { s: 78, k: 0, h: 'b', hs: 'bob', t: '#7a52c7', b: '#2f1b3a', sit: 1, L: 'out', R: 'hip', w: r(-13, -62, 26, 34, '#1f0f22', 4) }) + `<g fill="none" stroke="#1f0f22" stroke-width="3"><ellipse cx="${x - 14}" cy="${y - 18}" rx="6" ry="18"/><ellipse cx="${x + 14}" cy="${y - 18}" rx="6" ry="18"/></g>`;
-  /* 3000 wide and 440 tall; a page shows the middle of it, or a stretch of it */
-  function drawn() {
-    const far = '#5f3560', mid = '#4c2850';
-    let g = rep(15, i => block(i * 205 - 20 + (i * 37) % 60, 96 + (i * 53) % 70, 170 + (i * 97) % 150, i % 2 ? far : mid, i));
-    g += house(-40, [['=a', '=b'], ['=a', 'library']], { f: '#a8486a', r: '#6b2a4c', top: 'flat' }) + house(330, [['inequality', '=c'], ['=a', '=b']], { f: '#c98a4e', r: '#8a4b32', top: 'saw' })
-      + house(708, [['media2'], ['identity']], { f: '#cf5e93', r: '#7a2f6c', top: 'gable' }) + house(920, [['family'], ['family2']], { f: '#eb8d57', r: '#b8432f', top: 'gable' })
-      + house(1132, [['education', 'education2'], ['theory', 'exam']], { f: '#4aa292', r: '#1d6f66', top: 'flat' })
-      + house(1498, [['media'], ['research'], ['=ab']], { f: '#7a5ab0', r: '#4a2f86', top: 'flat' }) + house(1708, [['religion', 'religion2']], { f: '#6a5cb8', r: '#f0a35e', top: 'dome' })
-      + house(2064, [['crime'], ['inequality']], { f: '#5f7fb0', r: '#2c4f86', top: 'flat' }) + house(2276, [['globe', 'globe2'], ['=a', '=b']], { f: '#3f97a0', r: '#0f6d78', top: 'saw' }) + house(2648, [['=a', 'library'], ['=b', '=a']], { f: '#b5543f', r: '#6b2114', top: 'gable' });
-    g += r(-40, 380, 3080, 14, '#e9c4a4') + r(-40, 394, 3080, 5, '#a97a6a') + r(-40, 399, 3080, 45, '#3a2140') + rep(26, i => r(-20 + i * 120, 424, 56, 4, '#e9c4a4'));
-    g += [690, 1112, 1482, 1696, 2050, 2262].map((x, i) => tree(x, 382, .92 + i % 3 * .1, ['#4c8a63', '#5f9a5c', '#3f7d66'][i % 3])).join('') + [320, 900, 1300, 1880, 2470].map(x => post(x, 392)).join('');
-    const walk = [[760, 2, 'hijab', '#d9673f', '#3a1743', '#f2c14e', 0], [796, 1, 'short', '#5f8fc4', '#22304c', 0, 0], [1040, 4, 'afro', '#f2c14e', '#2f8577', 0, 1], [1210, 0, 'tail', '#c2475a', '#22304c', 0, 0], [1246, 3, 'short', '#7ec4b4', '#3b2a4a', 0, 0], [1420, 1, 'turban', '#fff0dd', '#22304c', '#d9673f', 1], [1600, 2, 'long', '#7a52c7', '#22304c', 0, 0], [1960, 0, 'bald', '#2f8577', '#3b2a4a', 0, 1], [1994, 4, 'bun', '#e88a55', '#3a1743', 0, 0], [2180, 3, 'cap', '#c2475a', '#22304c', '#7ec4b4', 0]];
-    g += walk.map((q, i) => man(q[0], 391, { s: 66 + i % 3 * 3, k: q[1], hs: q[2], h: q[2] === 'bald' ? 'g' : 'k', t: q[3], b: q[4], hc: q[5] || undefined, robe: q[2] === 'hijab' ? 1 : 0, f: q[6], L: i % 3 ? 'down' : 'hip', R: i % 4 === 1 ? 'up' : i % 4 === 2 ? 'hold' : 'down' })).join('') + man(1228, 391, { s: 42, k: 0, hs: 'puffs', h: 'r', t: '#f2c14e', b: '#2f8577', skirt: 1, L: 'up', R: 'up' }) + wheel(1640, 391) + bike(1360, 392) + bus(840, 422) + bus(2110, 422);
-    return g;
-  }
-  const street = (x = 0, w = 3000, y = 0) => pic(`street${x}-${w}`, w, 440 - y, `${x} ${y} ${w} ${440 - y}`, drawn);
-  window.Rooms = { key, room, close, street, style, KEYS };
+  const close = (k, n, cls = 'qa') => { const v = view(k, n); return `<img class="${cls}" src="${pic(`${k}~${v[4]}`, 520, 291, v.slice(0, 4).join(' '), () => inner(k))}" alt="" width="520" height="291">`; };
+  window.Rooms = { rich, inner, view, close, picture: pic, art: { r, p, c, e, l, at, rep, man, dk, lt, mix, SK }, key, room, style, pic: (k, cls = 'qa') => `<img class="${cls}" src="${room(k)}" alt="" width="720" height="440">`, KEYS };
 })();

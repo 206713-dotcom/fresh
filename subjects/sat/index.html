@@ -5,13 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Revise every skill on the Digital SAT syllabus with notes, video lessons, hundreds of practice questions and adaptive mock exams.">
 <title>SAT | Fresh</title>
-<script>(function(){var t='light';try{t=localStorage.getItem('fresh-sat-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){t='light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<script>(function(){var t='light';try{t=localStorage.getItem('fresh-sat-theme')==='dark'?'dark':'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../gis-points.css?v=6" onerror="this.onerror=null;this.href='gis-points.css'">
-<script src="../../gis-points.js?v=9" onerror="var s=document.createElement('script');s.src='gis-points.js';document.head.appendChild(s)"></script>
-<script src="../../fresh-class.js?v=1" data-subject="sat" defer></script>
+<link rel="stylesheet" href="../../gis-points.css?v=9" onerror="this.onerror=null;this.href='gis-points.css'">
+<script src="../../gis-points.js?v=25" onerror="var s=document.createElement('script');s.src='gis-points.js';document.head.appendChild(s)"></script>
+<script src="../../fresh-class.js?v=3" data-subject="sat" defer></script>
 <link rel="stylesheet" href="../chemistry/fonts.css?v=quilio-2711">
-<link rel="stylesheet" href="sat.css?v=2">
+<link rel="stylesheet" href="../format-kit.css?v=1">
+<link rel="stylesheet" href="../format.css?v=3">
+<link rel="stylesheet" href="sat.css?v=6">
+<link rel="stylesheet" href="sheet.css?v=1">
+<link rel="stylesheet" href="../nav.css?v=1">
+<link rel="stylesheet" href="../wow.css?v=1">
+<link rel="stylesheet" href="sat-dark.css?v=2" id="css-dark" disabled>
+<link rel="stylesheet" href="sat-film.css?v=1" id="css-film" disabled>
+<link rel="stylesheet" href="sat-mock.css?v=1" id="css-mock" disabled>
+<script>
+// styles only some pages need: a disabled link is not downloaded until it is switched on
+window.needCss = function (id) { var l = document.getElementById('css-' + id); if (!l || !l.disabled) return; l.onload = l.onerror = function () { document.documentElement.classList.add('has-' + id + '-css'); }; l.disabled = false; };
+if (document.documentElement.getAttribute('data-theme') === 'dark') needCss('dark');
+if (/^#(s-|d-|lesson-)/.test(location.hash)) needCss('film');
+if (/^#mock/.test(location.hash)) needCss('mock');
+</script>
 <script>if(location.hash.length>1&&location.hash!=='#home')document.documentElement.classList.add('sat-deep')</script>
 <script src="../../figs/place.js?v=2" data-subject="sat" defer></script>
 </head>
@@ -24,77 +39,77 @@
   <span class="fresh-subject-title">SAT</span>
   <a class="fresh-subject-action" href="../../#subjects">All subjects</a>
 </nav>
-<nav class="bar" aria-label="SAT sections">
-  <div class="bar-top">
-    <a class="bar-home" href="#home" data-tab="home" aria-label="SAT home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.200V20h-5.500v-5.500h-5V20H4z"/></svg></a>
-    <div class="stage-tabs"><a href="#rw" data-tab="rw" aria-label="Reading and Writing">Reading<span class="long"> and Writing</span></a><a href="#math" data-tab="math">Math</a><a href="#practice" data-tab="practice">Practice</a><a href="#test" data-tab="test">Test<span class="long"> guide</span></a></div>
-    <div class="find" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input type="search" id="find" placeholder="Search skills and words" aria-label="Search skills, lessons and words" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="find-list"><ul class="find-list" id="find-list" role="listbox" hidden></ul></div>
-    <div class="bar-links"><a href="#mocks">Mock exams</a><a href="#vocab">Vocabulary</a><a href="#dashboard">Your progress</a></div>
-    <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch to dark mode"></button>
-  </div>
+<header class="bar" id="bar">
+  <nav class="tabs" aria-label="Sections of the test"><a href="#rw" data-tab="rw" aria-label="Reading and Writing">Reading<span class="long"> and Writing</span></a><a href="#math" data-tab="math" style="--dot:#2b5fd6">Math</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input type="search" id="find" placeholder="Search skills" aria-label="Search skills, lessons and words" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="find-list"><ul class="results" id="find-list" role="listbox" hidden></ul></div>
+  <nav class="bar-links" aria-label="SAT tools">
+    <a class="tool" href="#practice" data-page="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500h14v15H5z"/><path d="m8.500 12 2.200 2.200L15.500 9.500"/></svg><span>Practice</span></a>
+    <a class="tool" href="#mocks" data-page="mocks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M9.500 3h5"/></svg><span>Mock exams</span></a>
+    <a class="tool" href="#videos" data-page="videos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m10.500 9.500 4 2.500-4 2.500z"/></svg><span>Lessons</span></a>
+    <a class="tool" href="#vocab" data-page="vocab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="4" width="13" height="10" rx="2"/><path d="M4.500 8v9a2 2 0 0 0 2 2h10"/></svg><span>Vocabulary</span></a>
+    <a class="tool" href="#test" data-page="test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h8.500L18 7v13.500H6z"/><path d="M9 11h6M9 15h6"/></svg><span>Test guide</span></a>
+    <a class="tool" href="#dashboard" data-page="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.500V13M10 19.500V8M15 19.500v-8M20 19.500V5"/></svg><span>Progress</span></a>
+  </nav>
+  <button type="button" class="tool menu-btn" data-menu aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+</header>
+<nav class="bnav" aria-label="SAT">
+  <a href="#home" data-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.500 20 11"/><path d="M6 9.500V19.500h12V9.500"/></svg><span>Home</span></a>
+  <a href="#practice" data-page="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500h14v15H5z"/><path d="m8.500 12 2.200 2.200L15.500 9.500"/></svg><span>Practice</span></a>
+  <a href="#mocks" data-page="mocks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M9.500 3h5"/></svg><span>Mocks</span></a>
+  <a href="#vocab" data-page="vocab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="4" width="13" height="10" rx="2"/><path d="M4.500 8v9a2 2 0 0 0 2 2h10"/></svg><span>Words</span></a>
+  <button type="button" data-menu aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
 </nav>
+<dialog class="menu" id="menu" aria-labelledby="menu-title"><div class="menu-in">
+  <div class="menu-head"><h2 id="menu-title">SAT</h2><button type="button" class="menu-x" data-menu-close aria-label="Close the menu">×</button></div>
+  <section><h3>Learn</h3><ul><li><a href="#rw">Reading and Writing</a></li><li><a href="#math">Math</a></li><li><a href="#videos">Lessons</a></li><li><a href="#toolkit">English toolkit</a></li><li><a href="#syllabus">The syllabus</a></li></ul></section>
+  <section><h3>Practise</h3><ul><li><a href="#module">Quick quiz</a></li><li><a href="#mocks">Mock exams</a></li><li><a href="#vocab">Vocabulary</a></li><li><a href="#games">Games</a></li></ul></section>
+  <section><h3>The test</h3><ul><li><a href="#test">How it works</a></li><li><a href="#strategy">Test-day strategy</a></li><li><a href="#plan">Study plan</a></li><li><a href="#resources">Official resources</a></li></ul></section>
+  <section><h3>You</h3><ul><li><a href="#dashboard">Your progress</a></li><li><button type="button" id="theme-btn"></button></li><li><a href="../../">All Fresh subjects</a></li></ul></section>
+</div></dialog>
 
-<div class="page">
-<div class="sky" id="sky-box" aria-hidden="true"><canvas id="sky"></canvas></div>
+<!-- The opening picture (../wow.css, sky.js): shown with the home page only. -->
+<section class="wow" id="hero" data-view="home" aria-labelledby="sat-title">
+  <div class="wow-scene" aria-hidden="true"><canvas id="sky"></canvas></div>
+  <div class="wow-copy">
+    <p class="wow-label">Digital SAT</p>
+    <h1 id="sat-title">The SAT, made fresh</h1>
+    <p class="wow-line">Two sections, thirty skills, endless practice.</p>
+    <a class="wow-go" id="wow-go" href="#rw"><span>Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <nav class="wow-pick" aria-label="Sections of the test"><a href="#rw" aria-label="Reading and Writing">Reading<span class="long"> and Writing</span></a><a href="#math">Math</a><a href="#mocks">Mock exams</a></nav>
+  </div>
+</section>
+
 <main id="main" tabindex="-1">
   <!-- One [data-view] is shown at a time; the address after the # picks it (see "Sections" in the script). -->
-  <nav class="trail" id="trail" aria-label="Where you are" hidden></nav>
+  <nav class="crumbs" id="trail" aria-label="Where you are" hidden></nav>
 
-  <div data-view="home" id="home">
-  <section class="hero" id="hero" aria-labelledby="sat-title">
-    <div class="h-title">
-      <p class="kicker">Digital SAT · Test prep</p>
-      <h1 id="sat-title">The SAT,<br> made fresh.</h1>
-      <p class="lead">Every domain and skill on the official Digital SAT syllabus, with notes, video lessons, a deep bank of practice questions and adaptive mock exams.</p>
-    </div>
-    <div class="h-stages" id="stages"></div>
-    <div class="h-go">
-      <a class="button gold" id="hero-start" href="#rw">Start learning <span aria-hidden="true">→</span></a>
-      <a class="button glass" href="#mocks">Take a mock exam</a>
-      <div class="overall" aria-live="polite"><span class="bar-line" aria-hidden="true"><i id="overall-bar"></i></span><span id="overall-text"></span></div>
-    </div>
-    <div class="h-orb" id="orb" tabindex="0" role="img" aria-label="A model made of answer bubbles. Use the left and right arrow keys to turn it."></div>
-    <div class="h-cap"><p class="cap-name" id="orb-name" aria-live="polite"></p><p class="cap-text" id="orb-text"></p><div class="pills" id="orb-pills" role="group" aria-label="Choose a domain to see its model"></div><p class="cap-hint">Drag to turn</p></div>
-  </section>
-
-  <div class="home-two">
-    <section class="card" id="start" aria-labelledby="start-title">
-      <h2 id="start-title">Where to start</h2>
-      <ol class="start-list" id="start-list"></ol>
-    </section>
-    <section class="card daily-card" id="daily-card" aria-label="Daily challenge"></section>
-  </div>
-  <section class="home-more" aria-labelledby="more-title">
-    <h2 id="more-title">Practise your way</h2>
-    <ul class="tiles" id="home-hub"></ul>
-  </section>
+  <div class="page" data-view="home" id="home">
+    <div class="home-meta stage-meta" aria-live="polite"><span id="overall-text"></span><span class="meter" aria-hidden="true"><i id="overall-bar"></i></span></div>
+    <div class="board" id="stages"></div>
+    <div id="start"></div>
+    <div class="ps-cta" id="home-hub"></div>
+    <section class="panel pad" id="daily-card" aria-label="Daily challenge"></section>
   </div>
 
   <!-- DASHBOARD -->
-  <section class="view" id="dashboard" data-view="dashboard" hidden aria-labelledby="dash-title">
-    <header class="head" data-shape="steps"><div class="head-text"><div class="trail-slot"></div>
-        <h2 id="dash-title">Where you stand.</h2>
-        <p>Your progress, streak and weakest skills, updated as you practise. Everything is saved in this browser only.</p>
-      </div><div class="head-art"></div></header>
+  <section class="page" id="dashboard" data-view="dashboard" hidden aria-labelledby="dash-title">
+    <div class="trail-slot"></div>
+    <header class="page-head has-qa"><span data-art="steps"></span><h1 id="dash-title">Your progress</h1>
+        <p>What you have practised, your streak and your weakest skills. It is saved in this browser only.</p></header>
     <div id="dash"></div>
   </section>
 
   <!-- TEST AT A GLANCE -->
-  <section class="view" id="test" data-view="test" hidden aria-labelledby="test-title">
-    <header class="head" data-shape="top"><div class="head-text"><div class="trail-slot"></div>
-      <h2 id="test-title">Know the test.</h2>
-      <p>What the SAT covers, how to approach test day and how to plan your revision.</p>
-      </div><div class="head-art"></div></header>
-    <ul class="tiles four" id="test-hub"></ul>
+  <section class="page" id="test" data-view="test" hidden aria-labelledby="test-title">
+    <div class="trail-slot"></div>
+    <header class="page-head has-qa"><span data-art="laptop"></span><h1 id="test-title">Test guide</h1>
+        <p>What the SAT covers, how to approach test day and how to plan your revision.</p></header>
+    <div class="ps-cta" id="test-hub"></div>
   </section>
 
-  <section class="view" id="glance" data-view="test" hidden aria-labelledby="glance-title">
-    <div class="section-top"><div>
-        <p class="eyebrow">The test at a glance</p>
-        <h2 id="glance-title">Two sections, four modules.</h2>
-        <p>You take the SAT on a laptop or tablet in the Bluebook app. Each section is split into two modules, and the second module adapts to how you did on the first.</p>
-      </div>
-    </div>
+  <section class="page" id="glance" data-view="test" hidden aria-labelledby="glance-title">
+    <h2 class="sec-h" id="glance-title">Two sections, four modules.</h2>
+      <p class="sec-p">You take the SAT on a laptop or tablet in the Bluebook app. Each section is split into two modules, and the second module adapts to how you did on the first.</p>
     <div class="glance">
       <article class="glance-card rw">
         <header><span class="symbol" aria-hidden="true">Aa</span><h3>Reading and Writing</h3></header>
@@ -144,32 +159,29 @@
   </section>
 
   <!-- SYLLABUS MAP -->
-  <section class="view" id="syllabus" data-view="syllabus" hidden aria-labelledby="syllabus-title">
-    <header class="head" data-shape="info"><div class="head-text"><div class="trail-slot"></div>
-        <h2 id="syllabus-title">What's on the test?</h2>
-        <p>The College Board splits the SAT into eight content domains. The percentage is each domain's approximate share of its section. Open a domain to see its skills.</p>
-        <p class="band-facts"><span id="map-pill"></span></p>
-      </div><div class="head-art"></div></header>
+  <section class="page" id="syllabus" data-view="syllabus" hidden aria-labelledby="syllabus-title">
+    <div class="trail-slot"></div>
+    <header class="page-head has-qa"><span data-art="binder"></span><h1 id="syllabus-title">The syllabus</h1>
+        <p>Eight domains. The percentage is about how much of its section each one makes up.</p>
+        <p class="kicker" id="map-pill"></p></header>
     <div class="map" id="map"></div>
   </section>
 
   <!-- MOCKS -->
-  <section class="view" id="mocks" data-view="mocks" hidden aria-labelledby="mocks-title">
-    <header class="head" data-shape="top"><div class="head-text"><div class="trail-slot"></div>
-        <h2 id="mocks-title">Sit a mock, the adaptive way.</h2>
-        <p>Timed modules, a question navigator, mark for review, and a harder or easier module 2 depending on how you do. Answers are only revealed at the end, as on test day. Each mock draws a new mix from the question bank and favours questions you haven't seen in a mock yet.</p>
-      </div><div class="head-art"></div></header>
+  <section class="page" id="mocks" data-view="mocks" hidden aria-labelledby="mocks-title">
+    <div class="trail-slot"></div>
+    <header class="page-head has-qa"><span data-art="grid"></span><h1 id="mocks-title">Mock exams</h1>
+        <p>Timed like the real test: do well on module 1 and module 2 gets harder. Answers are shown at the end, and each mock is a new mix.</p></header>
     <div id="mock-box"></div>
   </section>
 
   <!-- ENGLISH TOOLKIT -->
-  <section class="view" id="toolkit" data-view="toolkit" hidden aria-labelledby="toolkit-title">
-    <header class="head" data-shape="sec"><div class="head-text"><div class="trail-slot"></div>
-        <h2 id="toolkit-title">The English rules that score.</h2>
-        <p>Standard English Conventions and Expression of Ideas make up nearly half of the Reading and Writing section, and they're the fastest points to win. Learn these, then drill them in the skills.</p>
-      </div><div class="head-art"></div></header>
+  <section class="page" id="toolkit" data-view="toolkit" hidden aria-labelledby="toolkit-title">
+    <div class="trail-slot"></div>
+    <header class="page-head has-qa"><span data-art="jar"></span><h1 id="toolkit-title">English toolkit</h1>
+        <p>The punctuation, transition and grammar rules behind nearly half of Reading and Writing. Learn them here, then drill the skills.</p></header>
     <div class="toolkit">
-      <article class="tool wide">
+      <article class="tk wide">
         <h3>Punctuation: the boundaries rules</h3>
         <div class="table-scroll"><table>
           <thead><tr><th>Mark</th><th>Rule</th><th>Example</th></tr></thead>
@@ -184,7 +196,7 @@
           </tbody>
         </table></div>
       </article>
-      <article class="tool">
+      <article class="tk">
         <h3>Transitions by job</h3>
         <div class="chips">
           <div><b>Contrast</b><span>however, by contrast, nevertheless, still, yet, on the other hand</span></div>
@@ -199,7 +211,7 @@
         </div>
         <p class="small-note" style="margin:.9rem 0 0">Name the relationship before you look at the choices. Two choices with the same job (like "thus" and "therefore") can't both be right.</p>
       </article>
-      <article class="tool">
+      <article class="tk">
         <h3>Grammar checklist</h3>
         <ol class="checklist">
           <li><b>Subject–verb agreement:</b> cross out phrases between the subject and verb. "The list of names <i>is</i>…"</li>
@@ -210,7 +222,7 @@
           <li><b>Plurals and possessives:</b> ask "does it own something?" before you add an apostrophe.</li>
         </ol>
       </article>
-      <article class="tool wide">
+      <article class="tk wide">
         <h3>Spot the question type from its wording</h3>
         <div class="table-scroll"><table>
           <thead><tr><th>If the question says…</th><th>Skill</th><th>Do this</th></tr></thead>
@@ -232,61 +244,56 @@
   </section>
 
   <!-- SKILL LISTS: #rw, #math, #revise (both) -->
-  <section class="view" id="skills" data-view="skills" hidden aria-labelledby="skills-title"></section>
+  <section class="page" id="skills" data-view="skills" hidden aria-labelledby="skills-title"></section>
 
   <!-- PRACTICE HUB -->
-  <section class="view" id="practice" data-view="practice" hidden aria-labelledby="practice-title">
-    <header class="head" data-shape="tick"><div class="head-text"><div class="trail-slot"></div>
-      <h2 id="practice-title">Practise your way.</h2>
-      <p>Mixed practice across the whole test. To work on one skill at a time, open <a href="#rw">Reading and Writing</a> or <a href="#math">Math</a>.</p>
-      </div><div class="head-art"></div></header>
-    <ul class="tiles" id="practice-hub"></ul>
+  <section class="page" id="practice" data-view="practice" hidden aria-labelledby="practice-title">
+    <div class="trail-slot"></div>
+    <header class="page-head has-qa"><span data-art="timer"></span><h1 id="practice-title">Practice</h1>
+        <p>Mixed practice across the whole test. For one skill at a time, open <a href="#rw">Reading and Writing</a> or <a href="#math">Math</a>.</p></header>
+    <div class="ps-cta three" id="practice-hub"></div>
   </section>
 
   <!-- ONE SKILL OR DOMAIN: #s-<skill>, #d-<domain> -->
-  <div class="study" id="revise" data-view="skill" hidden>
-    <nav class="side" aria-label="Skills in this domain" id="contents"></nav>
+  <div class="lecture" id="revise" data-view="skill" hidden>
+    <aside class="rail side" aria-label="Skills in this domain" id="contents"></aside>
     <article class="sheet" id="domains"></article>
-    <aside class="side toc" id="toc" aria-label="In this lesson"></aside>
+    <aside class="rail toc" id="toc" aria-label="In this lesson"></aside>
   </div>
 
   <!-- VIDEOS -->
-  <section class="view" id="videos" data-view="videos" hidden aria-labelledby="videos-title">
-    <header class="head" data-shape="play"><div class="head-text"><div class="trail-slot"></div>
-        <h2 id="videos-title">Watch, then practise.</h2>
-        <p>Short animated lessons made for this page: one for every Reading and Writing skill and every Math domain. Each one walks through the method and a worked example, with a voiceover and captions. Use 🔊 to turn the voice on or off, and the speed button to go faster.</p>
-      </div><div class="head-art"></div></header>
-    <div id="video-library"></div>
-    <p class="small-note">The voiceover uses your browser’s built-in speech, so the voice depends on your device. Captions are always shown.</p>
+  <section class="page" id="videos" data-view="videos" hidden aria-labelledby="videos-title">
+    <div class="trail-slot"></div>
+    <header class="page-head has-qa"><span data-art="lesson"></span><h1 id="videos-title">Lessons</h1>
+        <p>A short narrated film for every skill: the method, then a worked example, with captions.</p></header>
+    <div class="lib" id="video-library"></div>
+    <p class="small-note">The voiceover uses your browser’s built-in speech, so the voice depends on your device. Captions are always shown. The speaker button turns the voice on or off, and the speed button makes it faster.</p>
   </section>
 
   <!-- ONE LESSON: #lesson-<key> -->
-  <section class="view lesson-now" id="lesson-now" data-view="lesson" hidden aria-label="Lesson"></section>
+  <section class="page" id="lesson-now" data-view="lesson" hidden aria-label="Lesson"></section>
 
   <!-- QUICK QUIZ -->
-  <section class="view" id="module" data-view="module" hidden aria-labelledby="module-title">
-    <header class="head" data-shape="clock"><div class="head-text"><div class="trail-slot"></div>
-        <h2 id="module-title">Ten-minute drill</h2>
-        <p>Mixed questions with instant feedback, at the real test's pace: about 71 seconds per Reading and Writing question and 95 seconds per Math question. The timer keeps running past zero.</p>
-      </div><div class="head-art"></div></header>
+  <section class="page" id="module" data-view="module" hidden aria-labelledby="module-title">
+    <div class="trail-slot"></div>
+    <header class="page-head has-qa"><span data-art="timer"></span><h1 id="module-title">Quick quiz</h1>
+        <p>Mixed questions at the real test’s pace, with an explanation after each. The timer keeps running past zero.</p></header>
     <div class="module-box" id="module-box"></div>
   </section>
 
   <!-- VOCAB -->
-  <section class="view" id="vocab" data-view="vocab" hidden aria-labelledby="vocab-title">
-    <header class="head" data-shape="craft"><div class="head-text"><div class="trail-slot"></div>
-        <h2 id="vocab-title">Words that score.</h2>
-        <p>Flashcards for the precise academic words that Words in Context questions love. Flip a card, then mark it known or keep it in your learning pile.</p>
-      </div><div class="head-art"></div></header>
+  <section class="page" id="vocab" data-view="vocab" hidden aria-labelledby="vocab-title">
+    <div class="trail-slot"></div>
+    <header class="page-head has-qa"><span data-art="cards"></span><h1 id="vocab-title">Vocabulary</h1>
+        <p>Flashcards for the precise words that Words in Context questions love.</p></header>
     <div id="vocab-box"></div>
   </section>
 
   <!-- GAMES -->
-  <section class="view" id="games" data-view="games" hidden aria-labelledby="games-title">
-    <header class="head" data-shape="glass"><div class="head-text"><div class="trail-slot"></div>
-        <h2 id="games-title">Quick-fire practice.</h2>
-        <p>Two short games for the things that reward speed: grammar rules and math formulas. Your best scores are saved, and there are badges for both.</p>
-      </div><div class="head-art"></div></header>
+  <section class="page" id="games" data-view="games" hidden aria-labelledby="games-title">
+    <div class="trail-slot"></div>
+    <header class="page-head has-qa"><span data-art="glass"></span><h1 id="games-title">Games</h1>
+        <p>Two quick ones: a minute of grammar, and ten formulas. Your best scores are saved.</p></header>
     <div class="games">
       <div class="game" id="game-grammar"></div>
       <div class="game" id="game-formula"></div>
@@ -294,10 +301,10 @@
   </section>
 
   <!-- STRATEGY -->
-  <section class="view" id="strategy" data-view="strategy" hidden aria-labelledby="strategy-title">
-    <header class="head" data-shape="flag"><div class="head-text"><div class="trail-slot"></div>
-        <h2 id="strategy-title">Score the points you know.</h2>
-      </div><div class="head-art"></div></header>
+  <section class="page" id="strategy" data-view="strategy" hidden aria-labelledby="strategy-title">
+    <div class="trail-slot"></div>
+    <header class="page-head has-qa"><span data-art="pause"></span><h1 id="strategy-title">Test-day strategy</h1>
+        <p>Six habits that protect your score.</p></header>
     <ul class="tips">
       <li><span class="n">1</span><b>Answer everything</b>There's no penalty for a wrong answer. Never leave a question blank, even when time is running out.</li>
       <li><span class="n">2</span><b>Use mark for review</b>Stuck after a minute? Pick your best guess, mark the question and come back. You can move freely within a module, but not back to an earlier one.</li>
@@ -308,12 +315,8 @@
     </ul>
   </section>
 
-  <section class="view" id="plan" data-view="strategy" hidden aria-labelledby="plan-title">
-    <div class="section-top"><div>
-        <p class="eyebrow">A study plan</p>
-        <h2 id="plan-title">Four steps to test day.</h2>
-      </div>
-    </div>
+  <section class="page" id="plan" data-view="strategy" hidden aria-labelledby="plan-title">
+    <h2 class="sec-h" id="plan-title">Four steps to test day.</h2>
     <ol class="plan">
       <li><span>Step 1</span><b>Diagnose</b>Take a mock here or a full official practice test in Bluebook. Note your weakest domains.</li>
       <li><span>Step 2</span><b>Target</b>Watch the lesson and work through every question for your two weakest skills. Retry misses a day later.</li>
@@ -322,12 +325,8 @@
     </ol>
   </section>
 
-  <section class="view" id="resources" data-view="strategy" hidden aria-labelledby="resources-title">
-    <div class="section-top"><div>
-        <p class="eyebrow">Official resources</p>
-        <h2 id="resources-title">Practise with the real thing.</h2>
-      </div>
-    </div>
+  <section class="page" id="resources" data-view="strategy" hidden aria-labelledby="resources-title">
+    <h2 class="sec-h" id="resources-title">Practise with the real thing.</h2>
     <ul class="resources">
       <li><a href="https://bluebook.collegeboard.org/" rel="noopener"><b>Bluebook app ↗</b><span>Download the testing app and take full-length adaptive practice tests.</span></a></li>
       <li><a href="https://satsuite.collegeboard.org/sat/whats-on-the-test" rel="noopener"><b>What's on the test ↗</b><span>The College Board's official description of the domains and skills.</span></a></li>
@@ -336,15 +335,15 @@
   </section>
 </main>
 
-<footer class="footer">
-  <span>Fresh · Independent revision</span>
+<footer class="foot">
   <a href="../../privacy.html">Privacy notice</a> <a href="../../points.html#sat">How to earn GIS Points</a>
   <small>SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, Fresh. Practice questions and mock exams on this page are original and are not official SAT questions. YouTube links lead to videos by independent creators.</small>
 </footer>
-</div>
 
-<script src="art.js?v=1"></script>
-<script src="sky.js?v=2"></script>
+<script src="../wow.js?v=1" defer></script>
+<script src="sky.js?v=2" defer></script>
+<script src="../nav.js?v=1"></script>
+<script src="art.js?v=3"></script>
 <script src="sat-bank.js?v=3"></script>
 <script>
 (() => {
@@ -605,7 +604,7 @@
     const n = ++uid;
     wrap.innerHTML = questionBody(q, n);
     wrap.querySelector('.ask').insertAdjacentHTML('beforeend',
-      `<div class="q-actions"><button type="button" class="button dark check">Check answer</button><button type="button" class="button ghost retry" hidden>Try again</button>${onNext ? '<button type="button" class="button gold next-q" hidden>Next question <span aria-hidden="true">→</span></button>' : ''}</div><div class="feedback" role="status" hidden></div>`);
+      `<div class="q-actions"><button type="button" class="btn check">Check answer</button><button type="button" class="btn ghost retry" hidden>Try again</button>${onNext ? '<button type="button" class="btn next-q" hidden>Next question <span aria-hidden="true">→</span></button>' : ''}</div><div class="feedback" role="status" hidden></div>`);
     const nextBtn = wrap.querySelector('.next-q');
     if (nextBtn) nextBtn.addEventListener('click', onNext);
     const checkBtn = wrap.querySelector('.check'), retryBtn = wrap.querySelector('.retry'), fb = wrap.querySelector('.feedback');
@@ -893,6 +892,7 @@
     root.tabIndex = 0;
     root.setAttribute('role', 'region');
     root.setAttribute('aria-label', `Lesson: ${lesson.title}. Space to play or pause, arrow keys to move between parts.`);
+    needCss('film');
     root.innerHTML = `<div class="lp-stage"><div class="lp-scene"></div><span class="lp-ptr" aria-hidden="true"></span><button type="button" class="lp-big" aria-label="Play lesson: ${esc(lesson.title)}"><span></span></button><div class="lp-end" hidden></div></div>
       <div class="lp-cap" aria-live="polite"><b class="lp-chap"></b><span class="lp-say"></span></div>
       <div class="lp-ctrl">
@@ -926,7 +926,7 @@
       if (dy) sceneBox.scrollTo({ top: sceneBox.scrollTop + dy, behavior: 'smooth' });
       timers.push(setTimeout(() => {
         const st = stage.getBoundingClientRect(), r2 = el.getBoundingClientRect();
-        const x = r2.left - st.left + Math.min(r2.width * 0.5, 60), y = r2.bottom - st.top - 2;
+        const z = st.width / stage.offsetWidth || 1, x = (r2.left - st.left + Math.min(r2.width * 0.5, 60)) / z, y = (r2.bottom - st.top) / z - 2;   // z: very wide screens show the page larger
         ptr.style.transform = `translate(${x}px, ${y}px)`;
         ptr.classList.add('show');
       }, dy ? 320 : 0));
@@ -988,7 +988,7 @@
       onTry(correct, card) {
         if (card.querySelector('.sc-cont')) return;
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'button dark sc-cont';
+        b.type = 'button'; b.className = 'btn sc-cont';
         b.innerHTML = idx < scenes.length - 1 ? 'Continue the lesson <span aria-hidden="true">▶</span>' : 'Finish <span aria-hidden="true">▶</span>';
         b.addEventListener('click', () => { if (!playing) { playing = true; root.classList.add('playing'); playBtn.textContent = '❚❚'; playBtn.setAttribute('aria-label', 'Pause'); } advance(); });
         card.appendChild(b);
@@ -1006,7 +1006,7 @@
       const target = isStrat ? '#mocks' : isDom ? '#d-' + key : '#s-' + key + '/practice';
       const done = store.get('fresh-sat-lessons-done', {}); done[key] = dayKey(new Date()); store.set('fresh-sat-lessons-done', done); gisEarn(10, 'Lesson completed: ' + lesson.title, 'lesson:' + key);
       touch();
-      endBox.innerHTML = `<div class="lp-end-card"><span class="lp-tick" aria-hidden="true">✓</span><h3>Lesson complete</h3><p>${esc(lesson.title)}</p><div class="lp-end-btns"><a class="button" href="${target}">${isStrat ? 'Try a mock' : 'Practise this ' + (isDom ? 'domain' : 'skill')} →</a><button type="button" class="button ghost lp-replay">Replay ↻</button></div></div>`;
+      endBox.innerHTML = `<div class="lp-end-card"><span class="lp-tick" aria-hidden="true">✓</span><h3>Lesson complete</h3><p>${esc(lesson.title)}</p><div class="lp-end-btns"><a class="btn" href="${target}">${isStrat ? 'Try a mock' : 'Practise this ' + (isDom ? 'domain' : 'skill')} →</a><button type="button" class="btn ghost lp-replay">Replay ↻</button></div></div>`;
       endBox.hidden = false;
       endBox.querySelector('.lp-replay').addEventListener('click', () => { idx = 0; play(); });
     };
@@ -1059,6 +1059,20 @@
     return box;
   }
 
+  // the film as one quiet strip: it opens and starts in the same tap, as phones only allow speech there
+  function filmStrip(key, label, art) {
+    const d = document.createElement('details'), who = VIDEOS[key];
+    d.className = 'film-strip' + (art ? ' poster' : ''); d.id = 'sec-film';
+    d.innerHTML = `<summary><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></i><span><b>${label}</b><small>${LESSONS[key].scenes[0].sub} · ${lessonMins(LESSONS[key])} min</small></span>${art ? LOOK.scene(art, 'wide') : ''}</summary><div></div>`;
+    let lp = null;
+    d.firstChild.addEventListener('click', () => {
+      if (d.open) { if (lp) lp.lessonApi.pause(); return; }
+      if (!lp) { lp = lessonPlayer(key); d.lastChild.append(lp); if (who) d.lastChild.insertAdjacentHTML('beforeend', `<p class="film-more">Prefer a human tutor? <a href="https://www.youtube.com/watch?v=${who[0]}" target="_blank" rel="noopener">${esc(who[1])} on YouTube</a></p>`); }
+      d.open = true; lp.lessonApi.play(); d.open = false;   // the tap itself opens it
+    });
+    return d;
+  }
+
   /* ---------- The lesson as notes: the same scenes as the film, set to be read ----------
      Gives [{ id, name, html }]: one numbered section for each idea, the worked example whole, and the recap. */
   const lit = t => lessonMarkup(t).replace(/class="(hl|xo)"/g, 'class="$1 on"');
@@ -1084,9 +1098,11 @@
     if (recap) out.push({ id: 'sec-recap', name: 'Recap', html: recap });
     return out;
   }
-  const notesHtml = notes => notes.map((n, i) => `<section class="n-sec${n.name === 'Worked example' || /n-graph/.test(n.html) ? ' wide' : ''}" id="${n.id}"><h3>${n.id === 'sec-recap' ? '' : `<span>${i + 1}</span>`}${n.name}</h3>${n.html}</section>`).join('');
+  const notesHtml = notes => notes.map((n, i) => `<section class="n-sec${n.name === 'Worked example' || /n-graph/.test(n.html) ? ' wide' : ''}" id="${n.id}"><h2>${n.id === 'sec-recap' ? '' : `<i>${i + 1}</i>`}<span>${n.name}</span></h2>${n.html}</section>`).join('');
 
-  const LOOK = window.SATArt, SKY = window.SATSky;
+  const LOOK = window.SATArt, band = k => LOOK.scene(k, 'qa wide'), ground = k => `style="--field:${LOOK.field(k)}"`, pic = k => `<span class="pic" ${ground(k)} aria-hidden="true">${LOOK.scene(k, 'strip')}</span>`;
+  LOOK.homes(Object.fromEntries(SKILLS.map(s => [s.id, s.domain])));
+  document.querySelectorAll('[data-art]').forEach(el => { const k = el.dataset.art; el.parentNode.style.setProperty('--field', LOOK.field(k)); el.outerHTML = band(k); });
   // numbers as in a syllabus: domain 1 to 8, then its skills (1.1, 1.2 …)
   DOMAINS.forEach((d, i) => { d.no = i + 1; SKILLS.filter(s => s.domain === d.id).forEach((s, k) => { s.no = `${i + 1}.${k + 1}`; }); });
 
@@ -1097,10 +1113,10 @@
   const buildMap = () => { map.replaceChildren(); ['rw', 'math'].forEach(sec => {
     const col = document.createElement('div');
     col.className = 'map-col ' + sec;
-    col.innerHTML = `<h3 class="subhead">${sectionName(sec)}</h3>` +
+    col.innerHTML = `<h2 class="sec-h">${sectionName(sec)}</h2>` +
       DOMAINS.filter(d => d.section === sec).map(d => {
         const skills = SKILLS.filter(s => s.domain === d.id);
-        return `<a class="domain-card" data-tone="${d.id}" href="#d-${d.id}"><div class="tile-art">${LOOK.art(d.id)}</div>
+        return `<a class="domain-card panel" data-tone="${d.id}" href="#d-${d.id}">${pic(d.id)}
           <div class="domain-head"><h4><span class="no">${d.no}</span> ${d.name}</h4><span class="weight">≈${d.weight}%</span></div>
           <div class="weight-bar" aria-hidden="true"><i style="width:${d.weight}%"></i></div>
           <div class="domain-meta"><span>${d.qs} questions on the test</span><span data-count="${d.id}"></span></div>
@@ -1113,91 +1129,96 @@
   /* ---------- Skill lists, domain pages and skill pages (each built when it is opened) ---------- */
   const contents = document.getElementById('contents');
   const domainsEl = document.getElementById('domains'), tocBox = document.getElementById('toc');
-  const skillsBox = document.getElementById('skills');
+  const skillsBox = document.getElementById('skills'), studyBox = document.getElementById('revise');
   const skillViews = {};
   const correctIn = qs => qs.filter(q => progress[q.id] === 'correct').length;
   const triedIn = qs => qs.filter(q => progress[q.id] || attempts[q.id]).length;
   const skillsOf = d => SKILLS.filter(s => s.domain === d.id);
-  const pie = share => `<i class="pie${share >= 1 ? ' full' : ''}" style="--p:${(share * 100).toFixed(1)}%" aria-hidden="true"></i>`;
-  const skillRows = d => `<ul class="rows">${skillsOf(d).map(s => {
+  const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
+  const pie = share => share >= 1 ? `<span class="tick is-done">${TICK}</span>` : `<span class="tick pie" style="--p:${(share * 100).toFixed(1)}%"></span>`;
+  const skillRows = d => `<ol class="lect-list rows">${skillsOf(d).map(s => {
     const c = correctIn(s.qs), t = triedIn(s.qs);
-    return `<li><a href="#s-${s.id}">${pie(c / s.qs.length)}<span class="no">${s.no}</span><b>${s.name}</b><small>${t ? `${c} of ${s.qs.length} correct` : `${s.qs.length} questions`}</small><em><span aria-hidden="true">▶</span> Film</em></a></li>`;
-  }).join('')}</ul>`;
-  const domainCard = d => `<article class="block" data-tone="${d.id}"><a class="rail" href="#d-${d.id}" tabindex="-1" aria-hidden="true"><b>${d.no}</b>${LOOK.art(d.id)}</a><div class="block-in"><header><h3><a href="#d-${d.id}">${d.name}</a></h3><p>≈${d.weight}% of the section · ${d.qs} questions on the test</p></header>${skillRows(d)}</div></article>`;
-  const pageHead = (shape, inner) => `<header class="head" data-shape="${shape}"><div class="head-text"><div class="trail-slot"></div>${inner}</div><div class="head-art"></div></header>`;
+    return `<li><a href="#s-${s.id}"><b>${s.no}</b><span>${s.name}</span>${c === s.qs.length ? pie(1) : ''}${LOOK.row(c / s.qs.length, 10)}<i>${t ? `${c} of ${s.qs.length} correct` : `${s.qs.length} questions`}</i></a></li>`;
+  }).join('')}</ol>`;
+  const domainCard = d => `<section class="topic panel" data-tone="${d.id}"><a class="topic-no" href="#d-${d.id}" tabindex="-1" aria-hidden="true">${pic(d.id)}<b>${d.no}</b></a><div class="topic-main"><h2><a href="#d-${d.id}">${d.name}</a><small>${skillsOf(d).length} skills</small></h2>${skillRows(d)}</div></section>`;
+  const meter = share => `<span class="meter" aria-hidden="true"><i style="--v:${(share * 100).toFixed(1)}%"></i></span>`;
+  // a section opens on its white card, with what is done along the bottom
+  const pageHead = (pics, inner, foot) => `<div class="trail-slot"></div><div class="stage-head"><header class="page-head has-qa" ${ground(pics[0])}>${band(pics)}${inner}</header><div class="stage-meta">${foot}</div></div>`;
+  const toolCard = ([href, title, text, art, tone]) => { const el = href.startsWith('#') ? ['a', `href="${href}"`] : ['button', `type="button" data-quiz="${href}"`]; return `<${el[0]} class="ps-cta-card panel" data-tone="${tone || 'home'}" ${el[1]}>${pic(art)}<b>${title}</b><span>${text}</span></${el[0]}>`; };
 
   // #rw, #math, or #revise for both
   function renderSkillLists(secs) {
     const one = secs.length === 1 ? secs[0] : '';
     const facts = { rw: '54 questions in 64 minutes: short passages, each with one multiple-choice question.', math: '44 questions in 70 minutes. A calculator is allowed throughout, and about a quarter of the answers are typed in.' };
     const qs = ALLQ.filter(q => secs.includes(q.section)), ok = correctIn(qs), nSkills = SKILLS.filter(s => secs.includes(domainOf(s.domain).section)).length;
-    const tools = one === 'rw' ? [['#toolkit', 'English toolkit', 'Punctuation, transitions and grammar rules on one page.', 'jar'], ['', 'Mixed quiz', 'Eight questions from every skill here, at test pace.', 'timer'], ['#vocab', 'Vocabulary', `Flashcards for ${VOCAB.length} words.`, 'cards'], ['#mocks', 'Mock exams', 'Full, half-length or a single module.', 'laptop']]
-      : [['#games', 'Formula trainer', 'Ten quick questions on the formulas you need.', 'geo'], ['', 'Mixed quiz', 'Eight questions from every skill here, at test pace.', 'timer'], ['#lesson-strat-desmos', 'Using Desmos', 'When the graphing calculator is the fast way.', 'adv'], ['#mocks', 'Mock exams', 'Full, half-length or a single module.', 'laptop']];
-    skillsBox.innerHTML = pageHead(one === 'math' ? 'adv' : one === 'rw' ? 'info' : 'top', `
-        <h2 id="skills-title">${one ? sectionName(one) : 'Skill notes and practice'}</h2>
-        <p>${one ? facts[one] + ' ' : ''}Open a skill for its notes, lesson and practice questions, tagged easy, medium or hard. All are written in the SAT style but are not official College Board questions.</p>
-        <div class="head-prog"><span class="bar-line" aria-hidden="true"><i style="width:${ok / qs.length * 100}%"></i></span><span>${ok} of ${qs.length} questions correct</span><span>${secs.length * 4} domains · ${nSkills} skills</span></div>`) +
-      (one ? `<ul class="tools">${tools.map(([h, t, x, a]) => `<li><${h ? `a href="${h}"` : `button type="button" data-quiz="${one}"`} class="tool-card">${LOOK.art(a)}<span><b>${t}</b><small>${x}</small></span></${h ? 'a' : 'button'}></li>`).join('')}</ul>` : '') +
-      secs.map(sec => `${one ? '' : `<h3 class="subhead">${sectionName(sec)}</h3>`}<div class="blocks">${DOMAINS.filter(d => d.section === sec).map(domainCard).join('')}</div>`).join('');
+    const tools = one === 'math' ? [['#games', 'Formula trainer', 'Ten quick questions on the formulas you need.', 'geo', 'geo'], ['math', 'Mixed quiz', 'Eight questions from every skill here.', 'timer'], ['#lesson-strat-desmos', 'Using Desmos', 'When the graphing calculator is the fast way.', 'adv', 'adv'], ['#mocks', 'Mock exams', 'Full, half-length or a single module.', 'grid']]
+      : [['#toolkit', 'English toolkit', 'Punctuation, transitions and grammar on one page.', 'jar', 'info'], ['rw', 'Mixed quiz', 'Eight questions from every skill here.', 'timer'], ['#vocab', 'Vocabulary', `Flashcards for ${VOCAB.length} words.`, 'cards', 'craft'], ['#mocks', 'Mock exams', 'Full, half-length or a single module.', 'grid']];
+    skillsBox.innerHTML = pageHead(one === 'math' ? ['alg', 'adv', 'geo'] : one === 'rw' ? ['info', 'craft', 'expr'] : ['info', 'alg', 'craft'], `
+        <p class="kicker">${one === 'math' ? 'Section 2 of the test' : one ? 'Section 1 of the test' : 'Both sections'}</p><h1 id="skills-title">${one ? sectionName(one) : 'All skills'}</h1>
+        <p>${one ? facts[one] : 'Open a skill for its notes, film and practice questions.'}</p>`, `<span>${ok} of ${qs.length} questions correct</span>${LOOK.row(ok / qs.length, 20)}<span>${secs.length * 4} domains · ${nSkills} skills</span>`) +
+      secs.map(sec => `${one ? '' : `<h2 class="sec-h">${sectionName(sec)}</h2>`}${DOMAINS.filter(d => d.section === sec).map(domainCard).join('')}`).join('') +
+      `<div class="ps-cta">${tools.map(toolCard).join('')}</div>`;
     skillsBox.querySelectorAll('[data-quiz]').forEach(b => b.addEventListener('click', () => startQuiz({ section: b.dataset.quiz })));
   }
-  const stepper = (prev, next) => `<nav class="stepper" aria-label="Previous and next">${prev ? `<a href="${prev[0]}"><small>← Previous</small><b>${prev[1]}</b></a>` : '<span></span>'}${next ? `<a href="${next[0]}" class="nx"><small>Next →</small><b>${next[1]}</b></a>` : '<span></span>'}</nav>`;
-  const sideLink = (hash, no, name, on, share) => `<li><a href="${hash}"${on ? ' aria-current="page"' : ''}>${no ? `<span class="no">${no}</span>` : ''}<span>${name}</span>${share == null ? '' : pie(share)}</a></li>`;
+  const stepper = (prev, next) => `<nav class="lect-nav" aria-label="Previous and next">${prev ? `<a href="${prev[0]}"><small>Previous</small><b>${prev[1]}</b></a>` : '<span></span>'}${next ? `<a href="${next[0]}"><small>Next</small><b>${next[1]}</b></a>` : '<span></span>'}</nav>`;
+  // ../nav.js: the slim lesson bar, the last card and the arrow keys, the same on every Fresh subject
+  const skillStep = x => ({ href: '#s-' + x.id, code: x.no, title: x.name, pic: pic(x.id) });
+  const navStep = (list, up, code, title, prev, next) => window.FreshNav && FreshNav.lesson({ head: '[data-view]:not([hidden]) .lect-head', up: { href: up[0], title: up[1] }, code: (list.find(x => x.on) || {}).code || code, title, list, prev: prev || undefined, next: next || undefined });
+  const sideLink = (hash, no, name, on, share) => `<a href="${hash}" class="${on ? 'is-on' : ''}${share >= 1 ? ' is-done' : ''}"${on ? ' aria-current="page"' : ''}>${no ? `<b>${no}</b>` : ''}<span>${name}</span></a>`;
   const share = qs => correctIn(qs) / qs.length;
 
   // the right-hand column: the parts of this lesson, the one on screen lit
   let spy = null;
   function renderToc(title, parts, extra = '') {
     if (spy) spy.disconnect();
-    tocBox.innerHTML = `<div class="panel"><p class="panel-h">${title}</p><ol>${parts.map(p => `<li><button type="button" data-to="${p.id}">${p.name}</button></li>`).join('')}</ol></div>${extra}`;
+    tocBox.innerHTML = `<div class="rail-box panel"><h4>${title}</h4>${parts.map(p => `<button type="button" class="to" data-to="${p.id}">${p.name}</button>`).join('')}</div>${extra}`;
     const seen = new Set(), btn = id => tocBox.querySelector(`[data-to="${id}"]`);
     spy = new IntersectionObserver(es => {
       es.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id));
       const now = parts.filter(p => seen.has(p.id)).pop();
-      if (now) tocBox.querySelectorAll('[data-to]').forEach(b => b.toggleAttribute('aria-current', b === btn(now.id)));
+      if (now) tocBox.querySelectorAll('[data-to]').forEach(b => { b.classList.toggle('is-on', b === btn(now.id)); b.toggleAttribute('aria-current', b === btn(now.id)); });
     }, { rootMargin: '-90px 0px -55% 0px' });
     parts.forEach(p => { const el = document.getElementById(p.id); if (el) spy.observe(el); });
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-to]'), el = b && document.getElementById(b.dataset.to); if (el) el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
-  const chips = parts => `<div class="chips-row">${parts.map(p => `<button type="button" class="chip" data-to="${p.id}">${p.name}</button>`).join('')}</div>`;
+  const chips = parts => `<div class="sec-chips">${parts.map(p => `<button type="button" class="chip" data-to="${p.id}">${p.name}</button>`).join('')}</div>`;
 
+  const quizCard = (title, text, attrs) => `<div class="panel pad ask-row"><div><b>${title}</b><p>${text}</p></div><button type="button" class="btn" ${attrs}>Start the quiz</button></div>`;
   function renderDomain(d) {
-    const dqs = ALLQ.filter(q => q.domain === d.id), i = DOMAINS.indexOf(d), at = x => x && ['#d-' + x.id, x.name];
-    contents.innerHTML = `<div class="panel" data-tone="${d.id}"><p class="panel-h">${sectionName(d.section)}</p><ul>${DOMAINS.filter(x => x.section === d.section).map(x => sideLink('#d-' + x.id, x.no, x.name, x === d, share(ALLQ.filter(q => q.domain === x.id)))).join('')}</ul>
-      <p class="panel-h">Go to</p><ul>${sideLink('#' + d.section, '', `All ${sectionName(d.section)} skills`)}${d.section === 'rw' ? sideLink('#toolkit', '', 'English toolkit') : sideLink('#games', '', 'Formula trainer')}${sideLink('#mocks', '', 'Mock exams')}</ul></div>`;
-    const notes = LESSONS[d.id] ? lessonNotes(d.id) : [];
-    const parts = [{ id: 'sec-skills', name: 'Skills' }].concat(LESSONS[d.id] ? [{ id: 'sec-film', name: 'Film' }] : [], notes);
-    domainsEl.dataset.tone = d.id;
-    domainsEl.innerHTML = `<header class="les-head"><div class="les-text"><div class="trail-slot"></div><p class="meta"><span class="tag">Domain ${d.no}</span><span>≈${d.weight}% of the section</span><span>${d.qs} questions on the test</span><span>${correctIn(dqs)} of ${dqs.length} correct</span></p><h2 id="dh-${d.id}">${d.name}</h2><p class="les-sub">${d.blurb}</p></div><div class="les-art">${LOOK.art(d.id)}</div></header>
-      <section id="sec-skills" class="n-sec wide"><h3>Skills in this domain</h3>${skillRows(d)}</section>`;
-    if (LESSONS[d.id]) domainsEl.appendChild(filmCard(d.id, 'Watch the domain lesson'));
-    if (notes.length) domainsEl.insertAdjacentHTML('beforeend', `<div class="n-grid notes">${notesHtml(notes)}</div>`);
-    domainsEl.insertAdjacentHTML('beforeend', stepper(at(DOMAINS[i - 1]), at(DOMAINS[i + 1])));
-    renderToc('In this domain', parts);
+    const dqs = ALLQ.filter(q => q.domain === d.id), i = DOMAINS.indexOf(d), at = x => x && ['#d-' + x.id, x.name], ok = correctIn(dqs), film = LESSONS[d.id];
+    studyBox.className = 'page'; contents.hidden = tocBox.hidden = true; contents.innerHTML = tocBox.innerHTML = '';
+    domainsEl.className = ''; studyBox.dataset.tone = d.id;
+    domainsEl.innerHTML = `<div class="trail-slot"></div><div class="stage-head"><header class="page-head has-qa" ${ground(d.id)}>${band(d.id)}<p class="kicker">Domain ${d.no} · about ${d.weight}% of ${sectionName(d.section)}</p><h1 id="dh-${d.id}">${d.name}</h1><p>${d.blurb} Expect ${d.qs} questions on the test.</p></header><div class="stage-meta"><span>${ok} of ${dqs.length} questions correct</span>${LOOK.row(ok / dqs.length, 20)}</div></div>
+      <div class="film-slot"></div>
+      <div class="cards">${skillsOf(d).map(s => { const c = correctIn(s.qs), k = lessonKeyFor(s.id); return `<a class="lcard panel" href="#s-${s.id}"><div class="lcard-pic">${pic(s.id)}<b class="bub">${s.no}</b>${c === s.qs.length ? '<span class="stamp">All correct</span>' : ''}</div><h3>${s.name}</h3><p>${s.tests}</p><ul>${lessonNotes(k).filter(n => n.id !== 'sec-recap' && n.name !== 'Worked example').slice(0, 3).map(n => `<li>${n.name}</li>`).join('')}<li>Worked example</li></ul><div class="lcard-foot">${LOOK.row(c / s.qs.length, 10)}<span>${triedIn(s.qs) ? `${c} of ${s.qs.length} correct` : `${s.qs.length} questions`}</span></div></a>`; }).join('')}</div>
+      ${film ? `<details class="fold panel"><summary>Notes for the whole domain</summary><div class="notes">${notesHtml(lessonNotes(d.id))}</div></details>` : ''}
+      <div class="hm-row after">${d.section === 'rw' ? '<a class="chip" href="#toolkit">English toolkit</a>' : '<a class="chip" href="#games">Formula trainer</a>'}<a class="chip" href="#syllabus">The syllabus</a></div>
+      ${stepper(at(DOMAINS[i - 1]), at(DOMAINS[i + 1]))}`;
+    if (film) domainsEl.querySelector('.film-slot').replaceWith(filmStrip(d.id, 'Watch the domain lesson'));
   }
 
   function renderSkill(s) {
-    const d = domainOf(s.domain), i = SKILLS.indexOf(s), at = x => x && ['#s-' + x.id, `${x.no} ${x.name}`];
-    contents.innerHTML = `<div class="panel" data-tone="${d.id}"><p class="panel-h">${d.no} ${d.name}</p><ul>${skillsOf(d).map(x => sideLink('#s-' + x.id, x.no, x.name, x === s, share(x.qs))).join('')}</ul>
-      <p class="panel-h">Go to</p><ul>${sideLink('#d-' + d.id, '', `Domain ${d.no} overview`)}<li><button type="button" data-timed>Timed quiz on this skill</button></li>${d.section === 'rw' ? sideLink('#toolkit', '', 'English toolkit') : ''}${sideLink('#' + d.section, '', `All ${sectionName(d.section)} skills`)}</ul></div>`;
+    const d = domainOf(s.domain), i = SKILLS.indexOf(s);
+    studyBox.className = 'lecture'; contents.hidden = tocBox.hidden = false; studyBox.dataset.tone = d.id;
+    contents.innerHTML = `<div class="rail-box panel"><h4>${d.name}</h4>${skillsOf(d).map(x => sideLink('#s-' + x.id, x.no, x.name, x === s, share(x.qs))).join('')}
+      <h4>Go to</h4>${sideLink('#d-' + d.id, '', `Domain ${d.no} overview`)}${d.section === 'rw' ? sideLink('#toolkit', '', 'English toolkit') : ''}${sideLink('#' + d.section, '', `All of ${sectionName(d.section)}`)}</div>`;
     const key = lessonKeyFor(s.id), notes = lessonNotes(key);
-    const parts = [{ id: 'sec-film', name: 'Film' }].concat(notes, { id: 'skill-practice', name: `Practice (${s.qs.length})` });
-    domainsEl.dataset.tone = d.id;
-    domainsEl.innerHTML = `<header class="les-head"><div class="les-text"><div class="trail-slot"></div><p class="meta"><span class="tag">${sectionName(d.section)} ${s.no}</span><span>${s.qs.length} questions</span><span>${lessonMins(LESSONS[key])} min film</span><span class="status" data-status="${s.id}"></span></p><h2>${s.name}</h2></div><div class="les-art">${LOOK.art(d.id)}</div></header>
-      <div class="look1"><b>What it tests</b><p>${s.tests}</p></div>
+    const parts = [{ id: 'sec-how', name: 'How to approach it' }].concat(notes, { id: 'skill-practice', name: `Practice (${s.qs.length})` });
+    domainsEl.className = 'sheet';
+    domainsEl.innerHTML = `<header class="lect-head band-head${s.name.length > 42 ? ' is-long' : ''}" ${ground(s.id)}>${band(s.id)}<div class="trail-slot"></div><h1>${s.name}</h1><div class="lect-tags"><span>${s.qs.length} questions</span><span class="status" data-status="${s.id}"></span></div></header>
+      <div class="first-look"><span class="lbl">First look</span>${s.tests}</div>
       ${chips(parts)}
-      <div class="film-row"></div>`;
-    const row = domainsEl.querySelector('.film-row');
-    row.appendChild(filmCard(key, 'Watch the lesson'));
-    row.insertAdjacentHTML('beforeend', `<div class="keys"><div class="key how"><b>How to approach it</b><p>${s.method}</p></div><div class="key trap"><b>Watch out for</b><p>${s.trap}</p></div></div>`);
-    domainsEl.insertAdjacentHTML('beforeend', `<div class="n-grid notes">${notesHtml(notes)}</div>`);
+      <div class="film-slot"></div>
+      <div class="keys" id="sec-how"><div class="call exam"><b class="lbl">How to approach it</b>${s.method}</div><div class="call warn"><b class="lbl">Watch out for</b>${s.trap}</div></div>`;
+    domainsEl.querySelector('.film-slot').replaceWith(filmStrip(key, 'Watch the lesson', ['words', 'synthesis', 'boundaries', 'lin1'].includes(s.id) ? 'lesson' : d.id));
+    domainsEl.insertAdjacentHTML('beforeend', `<div class="notes">${notesHtml(notes)}</div>`);
     const practice = document.createElement('section');
     practice.className = 'practice';
     practice.id = 'skill-practice';
     practice.setAttribute('aria-label', 'Practice questions');
     domainsEl.appendChild(practice);
-    domainsEl.insertAdjacentHTML('beforeend', `<div class="more"><div><b>Want it timed?</b><p>Eight questions on this skill at the real test’s pace.</p></div><button type="button" class="button gold" data-timed>Timed quiz on this skill <span aria-hidden="true">→</span></button></div>${stepper(at(SKILLS[i - 1]), at(SKILLS[i + 1]))}`);
-    [...domainsEl.querySelectorAll('[data-timed]'), ...contents.querySelectorAll('[data-timed]')].forEach(b => b.addEventListener('click', () => startQuiz({ skill: s.id })));
+    domainsEl.insertAdjacentHTML('beforeend', `${quizCard('Want it timed?', 'Eight questions on this skill at the real test’s pace.', 'data-timed')}<div data-fn-end></div>`);
+    domainsEl.querySelectorAll('[data-timed]').forEach(b => b.addEventListener('click', () => startQuiz({ skill: s.id })));
     // everything sits in one box named after the skill, which the figures (figs/places.js) look for
     const own = document.createElement('div'); own.id = 's-' + s.id; own.className = 'skill'; own.append(...domainsEl.childNodes); domainsEl.append(own);
     // carry on at the first question not tried yet, then at the first one still to get right
@@ -1206,7 +1227,8 @@
     if (index < 0) index = first(q => progress[q.id] !== 'correct');
     skillViews[s.id] = { practice, index: Math.max(0, index) };
     renderSkillQ(s);
-    renderToc('In this lesson', parts, `<div class="panel panel-prog"><p class="panel-h">Your progress</p><div id="skill-prog"></div><button type="button" class="button gold sm" data-to="skill-practice">Practise now</button></div>`);
+    navStep(skillsOf(d).map(x => ({ href: '#s-' + x.id, code: x.no, title: x.name, done: share(x.qs) >= 1, on: x === s })), ['#d-' + d.id, d.name], '', s.name, SKILLS[i - 1] && skillStep(SKILLS[i - 1]), SKILLS[i + 1] ? skillStep(SKILLS[i + 1]) : { href: '#mocks', title: 'Mock exams', pic: pic('grid') });
+    renderToc('In this lesson', parts, '');
     refreshProgress();
   }
 
@@ -1235,12 +1257,12 @@
   function refreshProgress() {
     const done = ALLQ.filter(q => progress[q.id] === 'correct').length;
     const tried = ALLQ.filter(q => progress[q.id] === 'tried').length;
-    document.getElementById('overall-bar').style.width = (done / ALLQ.length * 100) + '%';
+    document.getElementById('overall-bar').style.setProperty('--v', (done / ALLQ.length * 100) + '%');
     document.getElementById('overall-text').textContent = `${done} of ${ALLQ.length} questions answered correctly` + (tried ? ` · ${tried} to retry` : '');
     SKILLS.forEach(s => {
       const c = s.qs.filter(q => progress[q.id] === 'correct').length;
       const st = document.querySelector(`[data-status="${s.id}"]`);
-      if (st) { st.textContent = `${c} of ${s.qs.length} correct`; st.classList.toggle('done', c === s.qs.length); const sp = document.getElementById('skill-prog'); if (sp) sp.innerHTML = `${LOOK.row(c / s.qs.length, 20)}<p><b>${c}</b> of ${s.qs.length} correct</p>`; }
+      if (st) { st.textContent = `${c} correct so far`; st.classList.toggle('done', c === s.qs.length); }
       const chip = document.querySelector(`[data-chip="${s.id}"]`);
       if (chip) chip.classList.toggle('done', c === s.qs.length);
       const view = skillViews[s.id];
@@ -1260,42 +1282,33 @@
   const LESSON_KEYS = [...SKILLS.filter(s => domainOf(s.domain).section === 'rw').map(s => s.id), ...Object.keys(LESSONS).filter(k => /^strat-/.test(k)),
     ...DOMAINS.filter(d => d.section === 'math').map(d => d.id), ...SKILLS.filter(s => domainOf(s.domain).section === 'math').map(s => s.id)].filter(k => LESSONS[k]);
   const toneOf = k => skillOf(k) ? skillOf(k).domain : domainOf(k) ? k : 'practice';
+  const filmArt = k => skillOf(k) || domainOf(k) ? k : ({ 'strat-desmos': 'nonlineq', 'strat-pacing': 'timer', 'strat-adaptive': 'grid', 'strat-guess': 'laptop' }[k] || 'laptop');
   // one lesson on its own page
   function renderLesson(k) {
     const sec = /^strat-/.test(k) ? 'Test strategy' : skillOf(k) ? sectionName(domainOf(skillOf(k).domain).section) : 'Math';
-    const i = LESSON_KEYS.indexOf(k), at = x => x && ['#lesson-' + x, LESSONS[x].title];
+    const i = LESSON_KEYS.indexOf(k);
     const notes = lessonNotes(k), tone = toneOf(k);
-    nowBox.innerHTML = `<div class="sheet solo" data-tone="${tone}"><header class="les-head"><div class="les-text"><div class="trail-slot"></div><p class="meta"><span class="tag">${sec}</span><span>${lessonMins(LESSONS[k])} min film</span></p><h2>${LESSONS[k].title}</h2></div><div class="les-art">${LOOK.art(tone === 'practice' ? 'grid' : tone)}</div></header></div>`;
+    nowBox.dataset.tone = tone;
+    nowBox.innerHTML = `<article class="sheet"><header class="lect-head band-head" ${ground(filmArt(k))}>${band(filmArt(k))}<div class="trail-slot"></div><h1>${LESSONS[k].title}</h1><div class="lect-tags"><span>${sec}</span><span>${lessonMins(LESSONS[k])} min film</span></div></header></article>`;
     const sheet = nowBox.firstElementChild;
     sheet.appendChild(filmCard(k, 'Watch the lesson'));
     sheet.insertAdjacentHTML('beforeend', `<p class="small-note">The voiceover uses your browser’s built-in speech. Captions are always shown.</p>
-      <div class="quick-links">${skillOf(k) ? `<a class="button gold" href="#s-${k}/practice">Practise this skill →</a><a class="button ghost" href="#s-${k}">Skill notes</a>` : domainOf(k) ? `<a class="button gold" href="#d-${k}">Practise this domain →</a>` : '<a class="button gold" href="#mocks">Try a mock →</a>'}<a class="button ghost" href="#videos">All lessons</a></div>
-      <div class="n-grid notes">${notesHtml(notes)}</div>${stepper(at(LESSON_KEYS[i - 1]), at(LESSON_KEYS[i + 1]))}`);
+      <div class="hm-row after">${skillOf(k) ? `<a class="btn" href="#s-${k}/practice">Practise this skill</a><a class="btn ghost" href="#s-${k}">Skill notes</a>` : domainOf(k) ? `<a class="btn" href="#d-${k}">Open this domain</a>` : '<a class="btn" href="#mocks">Try a mock</a>'}<a class="btn ghost" href="#videos">All lessons</a></div>
+      <div class="notes">${notesHtml(notes)}</div><div data-fn-end></div>`);
+    const step = x => x && { href: '#lesson-' + x, code: skillOf(x) ? skillOf(x).no : '', title: LESSONS[x].title, pic: pic(filmArt(x)) }, seen = store.get('fresh-sat-lessons-done', {}), mates = LESSON_KEYS.filter(x => toneOf(x) === tone);
+    navStep(mates.map(x => ({ href: '#lesson-' + x, code: skillOf(x) ? skillOf(x).no : '', title: LESSONS[x].title, done: !!seen[x], on: x === k })), ['#videos', 'Lessons'], '', LESSONS[k].title, step(LESSON_KEYS[i - 1]), step(LESSON_KEYS[i + 1]));
   }
   // opening and playing happen inside the tap, because phones only allow speech there
   const openLesson = (k, autoplay) => { go('#lesson-' + k); if (autoplay) nowBox.querySelector('.lp').lessonApi.play(); };
   const buildLibrary = () => {
   lib.replaceChildren();
-  [
-    ['rw', 'Reading and Writing', SKILLS.filter(s => domainOf(s.domain).section === 'rw').map(s => s.id)],
-    ['strat', 'Test strategy', Object.keys(LESSONS).filter(k => /^strat-/.test(k))],
-    ['math', 'Math: domain overviews', DOMAINS.filter(d => d.section === 'math').map(d => d.id)],
-    ['math', 'Math: skill by skill', SKILLS.filter(s => domainOf(s.domain).section === 'math').map(s => s.id)]
-  ].forEach(([cls, label, keys]) => {
-    keys = keys.filter(k => LESSONS[k]);
-    if (!keys.length) return;
-    lib.insertAdjacentHTML('beforeend', `<h3 class="subhead">${label} <small class="lc-count">${keys.length} lessons</small></h3>`);
-    const ul = document.createElement('ul');
-    ul.className = 'lesson-grid';
-    keys.forEach(k => {
-      const l = LESSONS[k];
-      ul.insertAdjacentHTML('beforeend', `<li><a class="lesson-card ${cls}" data-tone="${toneOf(k)}" href="#lesson-${k}" data-k="${k}"><span class="tile-art">${LOOK.art(toneOf(k) === 'practice' ? 'grid' : toneOf(k))}${skillOf(k) ? `<b class="lc-no">${skillOf(k).no}</b>` : ''}<span class="lc-play" aria-hidden="true"></span></span><span class="lc-text"><b>${l.title}</b><span>${l.scenes[0].sub} · ${lessonMins(l)} min${store.get('fresh-sat-lessons-done', {})[k] ? ' · ✓ watched' : ''}</span></span></a></li>`);
-    });
-    lib.appendChild(ul);
-  });
+  const seen = store.get('fresh-sat-lessons-done', {});
+  const card = k => `<li><a class="lesson-card panel" href="#lesson-${k}" data-k="${k}">${pic(filmArt(k))}${skillOf(k) ? `<b class="bub">${skillOf(k).no}</b>` : ''}<i class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></i><span class="lc-text"><b>${domainOf(k) ? 'The whole domain' : LESSONS[k].title}</b><small>${LESSONS[k].scenes[0].sub}</small><em>${lessonMins(LESSONS[k])} min${seen[k] ? ` · ${TICK} Watched` : ''}</em></span></a></li>`;
+  const group = (tone, no, name, keys) => { keys = keys.filter(k => LESSONS[k]); return keys.length ? `<section class="lib-group" data-tone="${tone}"><h2>${no ? `<b class="bub">${no}</b>` : ''}<span>${name}</span><small>${keys.length} lessons</small></h2><ul>${keys.map(card).join('')}</ul></section>` : ''; };
+  lib.innerHTML = DOMAINS.map(d => group(d.id, d.no, d.name, [...skillsOf(d).map(s => s.id), d.id])).join('') + group('home', '', 'Test strategy', Object.keys(LESSONS).filter(k => /^strat-/.test(k)));
   lib.querySelectorAll('.lesson-card').forEach(c => c.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openLesson(c.dataset.k, true); }));
   const tutorLinks = [...EXTRA_VIDEOS.map(v => [v[3], v[1], v[2]]), ...SKILLS.filter(s => VIDEOS[s.id]).map(s => [s.name, ...VIDEOS[s.id]]), ...DOMAINS.filter(d => VIDEOS[d.id]).map(d => [d.name, ...VIDEOS[d.id]])];
-  lib.insertAdjacentHTML('beforeend', `<details class="fold"><summary><span>More from SAT tutors on YouTube <small>· ${tutorLinks.length} videos by independent creators</small></span></summary><ul class="tutor-links">${tutorLinks.map(([tag, id, title]) => `<li><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${esc(title)} ↗</a><small>${esc(tag)}</small></li>`).join('')}</ul></details>`);
+  lib.insertAdjacentHTML('beforeend', `<details class="fold panel"><summary><span>More from SAT tutors on YouTube <small>· ${tutorLinks.length} videos by independent creators</small></span></summary><ul class="tutor-links">${tutorLinks.map(([tag, id, title]) => `<li><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${esc(title)} ↗</a><small>${esc(tag)}</small></li>`).join('')}</ul></details>`);
   };
 
   /* ---------- Quick quiz ---------- */
@@ -1311,7 +1324,7 @@
         <label>Questions <select id="m-source"><option value="any">Any</option><option value="new">New to me</option><option value="mistakes">My mistakes</option></select></label>
         <label>Difficulty <select id="m-diff"><option value="any">Any</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
         <label>Length <select id="m-length"><option value="5">5 questions</option><option value="6">6 questions</option><option value="8" selected>8 questions</option><option value="10">10 questions</option><option value="12">12 questions</option><option value="20">20 questions</option></select></label>
-        <button type="button" class="button dark" id="m-start">Start quiz <span aria-hidden="true">→</span></button>
+        <button type="button" class="btn" id="m-start">Start quiz <span aria-hidden="true">→</span></button>
       </div><p class="small-note" id="m-msg" role="status"></p>`;
     // the skill list follows the section
     quizBox.querySelector('#m-section').addEventListener('change', e => { quizBox.querySelector('#m-skill').innerHTML = skillOpts(e.target.value === 'both' ? ['rw', 'math'] : [e.target.value]); });
@@ -1367,7 +1380,7 @@
         onResult: correct => {
           results.push({ q, correct });
           const next = document.createElement('button');
-          next.type = 'button'; next.className = 'button gold';
+          next.type = 'button'; next.className = 'btn';
           next.innerHTML = i + 1 < qs.length ? 'Next question <span aria-hidden="true">→</span>' : 'See results <span aria-hidden="true">→</span>';
           next.addEventListener('click', () => { i++; i < qs.length ? show() : finish(); });
           el.querySelector('.q-actions').appendChild(next);
@@ -1383,7 +1396,7 @@
       quizBox.innerHTML = `<div class="result-top"><div><p class="kicker">Quiz complete</p><p class="result-score">${score} / ${results.length}</p>${LOOK.row(score / results.length, results.length)}</div>${LOOK.art('timer')}</div>
         <p class="quiz-time">Time used ${fmtTime(used)} of ${fmtTime(total)}${left < 0 ? ', which is over the real test’s pace' : ', within the real test’s pace'}.</p>
         <ul class="result-list">${results.map(r => `<li><a href="#s-${r.q.skill}">${skillOf(r.q.skill).name}</a><span class="${r.correct ? 'ok' : 'no'}">${r.correct ? '✓ Correct' : '✗ Revise'}</span></li>`).join('')}</ul>
-        <div class="quick-links">${score < results.length ? '<button type="button" class="button dark" id="m-missed">Try the ones I missed</button>' : ''}<button type="button" class="button ${score < results.length ? 'ghost' : 'dark'}" id="m-again">New quiz <span aria-hidden="true">↻</span></button></div>`;
+        <div class="quick-links">${score < results.length ? '<button type="button" class="btn" id="m-missed">Try the ones I missed</button>' : ''}<button type="button" class="btn${score < results.length ? ' ghost' : ''}" id="m-again">New quiz <span aria-hidden="true">↻</span></button></div>`;
       const missed = quizBox.querySelector('#m-missed');
       if (missed) missed.addEventListener('click', () => quizRun(results.filter(r => !r.correct).map(r => r.q)));
       quizBox.querySelector('#m-again').addEventListener('click', quizSetup);
@@ -1482,15 +1495,14 @@
     mock = null;
     const paused = savedRun();
     const hist = store.get('fresh-sat-mock-history', []);
-    mockBox.innerHTML = `${paused ? `<div class="card resume"><div><h3>Your ${esc(paused.def.name)} mock is paused</h3><p class="small-note">${esc(paused.text)}.</p></div><div class="quick-links"><button type="button" class="button gold" data-resume>Carry on</button><button type="button" class="button ghost" data-discard>Discard</button></div></div>` : ''}<ul class="mock-types">${MOCKS.map(m => `<li><button type="button" class="mock-type ${m.cls} ${m.id}" data-mock="${m.id}">${m.id === 'sat-full' ? LOOK.art('laptop') : ''}${LOOK.modules(m.sections.map(k => ({ sec: SECTIONS[k].section, min: SECTIONS[k].minutes, two: !m.single })))}<b>${m.name}</b><span>${m.desc}</span><em>${m.tag} →</em></button></li>`).join('')}</ul>
+    mockBox.innerHTML = `${paused ? `<div class="panel resume"><div><h3>Your ${esc(paused.def.name)} mock is paused</h3><p class="small-note">${esc(paused.text)}.</p></div><div class="quick-links"><button type="button" class="btn" data-resume>Carry on</button><button type="button" class="btn ghost" data-discard>Discard</button></div></div>` : ''}<ul class="mock-types">${MOCKS.map(m => `<li><button type="button" class="mock-type panel" data-mock="${m.id}">${LOOK.modules(m.sections.map(k => ({ sec: SECTIONS[k].section, min: SECTIONS[k].minutes, two: !m.single })))}<b>${m.name}</b><span>${m.desc}</span><em>${m.tag} →</em></button></li>`).join('')}</ul>
       <div class="card print-tool"><div><h3>Printable practice test</h3><p class="small-note">A fresh set of questions on paper, with an answer key and explanations at the end. Use “Save as PDF” in the print window to keep a copy.</p></div>
-        <div class="print-row"><label>Section <select id="print-kind"><option value="rw">Reading and Writing (27 questions)</option><option value="math">Math (22 questions)</option><option value="both">Both (49 questions)</option></select></label><button type="button" class="button dark" data-print-test>Build my test</button></div></div>
+        <div class="print-row"><label>Section <select id="print-kind"><option value="rw">Reading and Writing (27 questions)</option><option value="math">Math (22 questions)</option><option value="both">Both (49 questions)</option></select></label><button type="button" class="btn" data-print-test>Build my test</button></div></div>
       ${hist.length ? `<div class="card"><h3>Your recent mocks</h3><div class="table-scroll"><table class="history"><thead><tr><th>Date</th><th>Mock</th><th>Score</th><th>Estimate</th><th>Module 2</th></tr></thead><tbody>${hist.slice(0, 8).map(h => `<tr><td>${esc(h.date)}</td><td>${esc(h.name)}</td><td>${h.correct} / ${h.total} (${Math.round(h.correct / h.total * 100)}%)</td><td>${h.est ? '≈ ' + h.est : '—'}</td><td>${esc(h.routes)}</td></tr>`).join('')}</tbody></table></div><p class="small-note" style="margin:.6rem 0 0">Saved in this browser only.</p></div>` : ''}`;
     mockBox.querySelectorAll('[data-mock]').forEach(b => b.addEventListener('click', () => {
       if (savedRun() && !confirm('Start a new mock? This replaces the one you paused.')) return;
       startMock(MOCKS.find(m => m.id === b.dataset.mock));
     }));
-    if (route.view === 'mocks') paintSky();
     if (paused) {
       mockBox.querySelector('[data-resume]').addEventListener('click', resumeMock);
       mockBox.querySelector('[data-discard]').addEventListener('click', () => { if (confirm('Discard this mock? Its answers will not be saved.')) { dropRun(); mockHome(); } });
@@ -1515,7 +1527,7 @@
     const qs = mod.qs;
     mockShell(`<div class="screen">${LOOK.art('timer')}<p class="kicker">${sectionName(mod.section)}</p><h3>Module ${mod.no}</h3>
       <p>${qs.length} questions · ${fmtTime(mod.seconds)} minutes. The timer starts when you press start. When it reaches zero, the module is submitted automatically.${mod.section === 'math' ? ' Desmos and the reference sheet are in the top bar.' : ''} Your answers and time are saved as you go, so you can carry on if the page closes.</p>
-      <button type="button" class="button gold" id="mk-go">Start module ${mod.no} <span aria-hidden="true">→</span></button></div>`, mod, false);
+      <button type="button" class="btn" id="mk-go">Start module ${mod.no} <span aria-hidden="true">→</span></button></div>`, mod, false);
     mockBox.querySelector('#mk-go').addEventListener('click', () => runModule(mod));
   }
 
@@ -1539,7 +1551,7 @@
       d.innerHTML = `<b>Reference</b><ul><li>Circle: A = πr², C = 2πr</li><li>Rectangle: A = lw</li><li>Triangle: A = ½bh</li><li>Pythagoras: c² = a² + b²</li><li>Special right triangles: 30°-60°-90° sides x, x√3, 2x; 45°-45°-90° sides s, s, s√2</li><li>Box: V = lwh</li><li>Cylinder: V = πr²h</li><li>Sphere: V = (4/3)πr³</li><li>Cone: V = (1/3)πr²h</li><li>Pyramid: V = (1/3)lwh</li><li>Degrees in a circle: 360 = 2π radians</li><li>Angles in a triangle: 180°</li></ul>`;
       mockBox.querySelector('#mk-main').prepend(d);
     });
-    if (route.view === 'mocks') { paintSky(); mockBox.scrollIntoView({ block: 'start' }); }
+    if (route.view === 'mocks') { mockBox.scrollIntoView({ block: 'start' }); }
   }
 
   function runModule(mod) {
@@ -1585,9 +1597,9 @@
       mod.flags.has(q.id) ? mod.flags.delete(q.id) : mod.flags.add(q.id);
       e.currentTarget.setAttribute('aria-pressed', String(mod.flags.has(q.id))); saveMock();
     });
-    foot.innerHTML = `<button type="button" class="button ghost" id="mk-back" ${i === 0 ? 'disabled style="visibility:hidden"' : ''}>← Back</button>
+    foot.innerHTML = `<button type="button" class="btn ghost" id="mk-back" ${i === 0 ? 'disabled style="visibility:hidden"' : ''}>← Back</button>
       <button type="button" class="icon-btn" id="mk-nav" aria-expanded="false">Question ${i + 1} of ${mod.qs.length} ▾</button>
-      <button type="button" class="button dark" id="mk-next">${i === mod.qs.length - 1 ? 'Review answers' : 'Next →'}</button>`;
+      <button type="button" class="btn" id="mk-next">${i === mod.qs.length - 1 ? 'Review answers' : 'Next →'}</button>`;
     foot.querySelector('#mk-back').addEventListener('click', () => { mod.cur--; showMockQ(mod); });
     foot.querySelector('#mk-next').addEventListener('click', () => { if (i === mod.qs.length - 1) reviewPage(mod); else { mod.cur++; showMockQ(mod); } });
     foot.querySelector('#mk-nav').addEventListener('click', e => {
@@ -1596,7 +1608,7 @@
       e.currentTarget.setAttribute('aria-expanded', 'true');
       const panel = document.createElement('div');
       panel.className = 'navpanel';
-      panel.innerHTML = navGrid(mod) + '<button type="button" class="button ghost" id="mk-review" style="padding:.5rem .9rem">Go to review page</button>';
+      panel.innerHTML = navGrid(mod) + '<button type="button" class="btn ghost" id="mk-review" style="padding:.5rem .9rem">Go to review page</button>';
       body.prepend(panel);
       wireNav(panel, mod);
       panel.querySelector('#mk-review').addEventListener('click', () => reviewPage(mod));
@@ -1624,7 +1636,7 @@
     main.innerHTML = `<div class="mock-body"><h3 class="check-title">Check your work</h3>
       <p class="small-note">${answered} of ${mod.qs.length} answered · ${mod.flags.size} marked for review. Select a question to go back to it. There's no penalty for guessing, so fill every blank before you submit.</p>
       ${navGrid(mod)}</div>
-      <div class="mock-foot"><span class="small-note">Time left: <span id="mk-left">${fmtTime(mod.seconds)}</span></span><button type="button" class="button dark" id="mk-submit">Submit module ${mod.no}</button></div>`;
+      <div class="mock-foot"><span class="small-note">Time left: <span id="mk-left">${fmtTime(mod.seconds)}</span></span><button type="button" class="btn" id="mk-submit">Submit module ${mod.no}</button></div>`;
     wireNav(main, mod);
     main.querySelector('#mk-submit').addEventListener('click', () => {
       const blanks = mod.qs.length - answered;
@@ -1644,7 +1656,7 @@
     if (mod.no === 1 && !mock.def.single) {
       mock.route = mod.correct / mod.qs.length >= HARD_ROUTE_AT ? 'hard' : 'easy';
       mock.modNo = 2;
-      if (timedOut) { mockShell(`<div class="screen"><h3>Module 1 submitted</h3>${note}<button type="button" class="button dark" id="mk-cont">Continue <span aria-hidden="true">→</span></button></div>`, mod, false); mockBox.querySelector('#mk-cont').addEventListener('click', nextModule); }
+      if (timedOut) { mockShell(`<div class="screen"><h3>Module 1 submitted</h3>${note}<button type="button" class="btn" id="mk-cont">Continue <span aria-hidden="true">→</span></button></div>`, mod, false); mockBox.querySelector('#mk-cont').addEventListener('click', nextModule); }
       else nextModule();
       return;
     }
@@ -1653,7 +1665,7 @@
     saveMock();
     if (mock.secIndex < mock.def.sections.length) {
       let breakLeft = 600;
-      mockShell(`<div class="screen">${LOOK.art('pause')}${note}<p class="kicker">Break</p><h3>Take ten.</h3><p>On test day you get a 10-minute break between the sections. Stand up, stretch, and come back for Math.</p><div class="big-timer" id="mk-break">${fmtTime(breakLeft)}</div><button type="button" class="button dark" id="mk-resume">Start Math now <span aria-hidden="true">→</span></button></div>`, mod, false);
+      mockShell(`<div class="screen">${LOOK.art('pause')}${note}<p class="kicker">Break</p><h3>Take ten.</h3><p>On test day you get a 10-minute break between the sections. Stand up, stretch, and come back for Math.</p><div class="big-timer" id="mk-break">${fmtTime(breakLeft)}</div><button type="button" class="btn" id="mk-resume">Start Math now <span aria-hidden="true">→</span></button></div>`, mod, false);
       clearInterval(mockTimer);
       mockTimer = setInterval(() => { breakLeft -= .5; const b = mockBox.querySelector('#mk-break'); if (b) b.textContent = fmtTime(breakLeft); if (breakLeft <= 0) { clearInterval(mockTimer); nextModule(); } }, 500);
       mockBox.querySelector('#mk-resume').addEventListener('click', () => { clearInterval(mockTimer); nextModule(); });
@@ -1725,7 +1737,7 @@
       ${planHtml}
       <h4 class="result-h">By domain</h4><table class="dom-table"><thead><tr><th>Domain</th><th>Correct</th></tr></thead><tbody>${domRows}</tbody></table>
       <h4 class="result-h">Review every question</h4>${reviewHtml}
-      <p style="margin-top:1.4rem"><button type="button" class="button dark" id="mk-home">Back to mocks</button></p></div>`, null, false);
+      <p style="margin-top:1.4rem"><button type="button" class="btn" id="mk-home">Back to mocks</button></p></div>`, null, false);
     mockBox.querySelectorAll('.review-item .choice').forEach(b => { b.disabled = true; });
     mockBox.querySelectorAll('.review-item input').forEach(i => { i.disabled = true; });
     mods.forEach(m => m.qs.forEach(q => {}));
@@ -1779,7 +1791,7 @@
   }
   const lessonKeyFor = id => LESSONS[id] ? id : skillOf(id).domain;
   function focusItem(s, note) {
-    return `<li><div><b>${s.name}</b><span>${note} · ${sectionName(domainOf(s.domain).section)}</span></div><div class="focus-btns"><button type="button" class="button ghost sm" data-lesson="${lessonKeyFor(s.id)}">▶ Lesson</button><button type="button" class="button dark sm" data-drill="${s.id}">Drill</button></div></li>`;
+    return `<li><div><b>${s.name}</b><span>${note} · ${sectionName(domainOf(s.domain).section)}</span></div><div class="focus-btns"><button type="button" class="btn ghost small" data-lesson="${lessonKeyFor(s.id)}">▶ Lesson</button><button type="button" class="btn small" data-drill="${s.id}">Drill</button></div></li>`;
   }
   function wireFocus(root) {
     root.querySelectorAll('[data-lesson]').forEach(b => b.addEventListener('click', () => openLesson(b.dataset.lesson, true)));
@@ -1823,7 +1835,7 @@
         <div class="dcard"><h3>Focus next</h3>
           <p class="small-note">${anyTried ? 'Your weakest skills so far, with the most common ones on the test first when there’s a tie.' : 'Suggested starting points. This updates as you practise.'}</p>
           <ol class="focus">${focus.map(x => focusItem(x.s, x.st.n ? `${Math.round(x.st.acc * 100)}% over ${x.st.n} answer${x.st.n > 1 ? 's' : ''}` : 'Not started')).join('')}</ol>
-          <div class="dash-actions">${mis ? `<button type="button" class="button gold" data-mistakes>Review my ${mis} mistake${mis > 1 ? 's' : ''} →</button>` : ''}<a class="button ghost" href="#mocks">${last ? 'Take another mock' : 'Take a mock'} →</a></div>
+          <div class="dash-actions">${mis ? `<button type="button" class="btn" data-mistakes>Review my ${mis} mistake${mis > 1 ? 's' : ''} →</button>` : ''}<a class="btn ghost" href="#mocks">${last ? 'Take another mock' : 'Take a mock'} →</a></div>
         </div>
       </div>
       <div class="dcard">${badgesHtml()}</div>
@@ -1848,9 +1860,9 @@
         <div class="vocab-prog"><span id="v-count"></span><span class="mini-bar wide"><i id="v-bar"></i></span></div>
       </div>
       <div class="flash-wrap"><button type="button" class="flash" id="v-card"></button></div>
-      <div class="flash-btns"><button type="button" class="button ghost" id="v-learn">✗ Still learning</button><button type="button" class="button ghost" id="v-flip">Flip</button><button type="button" class="button dark" id="v-know">✓ I know it</button></div>
+      <div class="flash-btns"><button type="button" class="btn ghost" id="v-learn">✗ Still learning</button><button type="button" class="btn ghost" id="v-flip">Flip</button><button type="button" class="btn" id="v-know">✓ I know it</button></div>
       <p class="small-note flash-hint">Tap the card to flip it. On a keyboard: space flips, ← keeps it in your pile, → marks it known.</p>
-      <details class="fold list-details"><summary><span>Full word list <small>· ${VOCAB.length} words with meanings</small></span></summary>
+      <details class="fold panel list-details"><summary><span>Full word list <small>· ${VOCAB.length} words with meanings</small></span></summary>
         <div class="vocab-list-wrap"><input type="search" id="v-search" placeholder="Search words or meanings" aria-label="Search the word list"><ul class="vocab-list" id="v-list"></ul></div></details>`;
     const card = box.querySelector('#v-card');
     const btns = ['#v-learn', '#v-flip', '#v-know'].map(s => box.querySelector(s));
@@ -1917,11 +1929,11 @@
   const themeBtn = document.getElementById('theme-btn');
   const paintThemeBtn = () => {
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    themeBtn.innerHTML = dark ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg>';
-    themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeBtn.textContent = dark ? 'Light screen' : 'Dark screen';
   };
   themeBtn.addEventListener('click', () => {
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    if (next === 'dark') needCss('dark');
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('fresh-sat-theme', next); } catch (e) {}
     paintThemeBtn();
@@ -1947,7 +1959,7 @@
   }
   function renderDaily(card) {
     const q = dailyQuestion(), today = daily[dayKey(new Date())];
-    const head = `<div class="tile-art" data-tone="${q.domain}">${LOOK.art(q.domain)}</div><h3>Daily challenge <span class="daily-date">${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' })}</span></h3><p class="small-note">${sectionName(q.section)} · ${skillOf(q.skill).name} · ${q.diff} · daily streak ${dailyStreak()}</p>`;
+    const head = `<h2 class="d-h">Daily challenge <span class="daily-date">${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' })}</span></h2><p class="small-note">${sectionName(q.section)} · ${skillOf(q.skill).name} · ${q.diff} · daily streak ${dailyStreak()}</p>`;
     if (today) {
       card.innerHTML = head + `<div class="feedback ${today.c ? 'good' : 'bad'}"><b>${today.c ? 'Solved. Nice work.' : 'Not this time. The answer was ' + answerText(q) + '.'}</b>${q.explain}</div><p class="small-note" style="margin:.7rem 0 0">A new challenge appears tomorrow. Come back to keep your daily streak going.</p>`;
       return;
@@ -2025,7 +2037,7 @@
   function formulaGame(box) {
     const intro = () => {
       box.innerHTML = `<div class="game-head"><span class="game-icon" aria-hidden="true">${LOOK.art('geo')}</span><div><h3>Formula trainer</h3><p class="small-note">10 quick questions on the formulas you need. Learn which ones are on the reference sheet and which you must memorize.</p></div></div>
-        <p class="small-note">Best score: <b>${gameBest.formulas != null ? gameBest.formulas + '/10' : '—'}</b></p><button type="button" class="button dark" data-go>Start <span aria-hidden="true">→</span></button>`;
+        <p class="small-note">Best score: <b>${gameBest.formulas != null ? gameBest.formulas + '/10' : '—'}</b></p><button type="button" class="btn" data-go>Start <span aria-hidden="true">→</span></button>`;
       box.querySelector('[data-go]').addEventListener('click', run);
     };
     const run = () => {
@@ -2039,7 +2051,7 @@
           const k = Number(b.dataset.k), ok = k === it.answer;
           if (ok) score++;
           box.querySelectorAll('.choice').forEach((x, j) => { x.disabled = true; if (j === it.answer) x.classList.add('correct'); else if (j === k) x.classList.add('wrong'); });
-          box.querySelector('.game-fb').innerHTML = `<p class="feedback ${ok ? 'good' : 'bad'}"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(it.note)} <span class="sheet-tag ${it.onSheet ? 'on' : ''}">${it.onSheet ? 'On the reference sheet' : 'Not on the sheet: memorize it'}</span></p><button type="button" class="button" data-next>${i + 1 < items.length ? 'Next →' : 'See score →'}</button>`;
+          box.querySelector('.game-fb').innerHTML = `<p class="feedback ${ok ? 'good' : 'bad'}"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(it.note)} <span class="sheet-tag ${it.onSheet ? 'on' : ''}">${it.onSheet ? 'On the reference sheet' : 'Not on the sheet: memorize it'}</span></p><button type="button" class="btn" data-next>${i + 1 < items.length ? 'Next →' : 'See score →'}</button>`;
           box.querySelector('[data-next]').addEventListener('click', () => { i++; i < items.length ? show() : done(); });
           box.querySelector('[data-next]').focus();
         }));
@@ -2047,7 +2059,7 @@
       const done = () => {
         saveBest('formulas', score);
         if (score >= 8) gisEarn(5, 'Formula trainer', 'formulas:' + dayKey(new Date()));
-        box.innerHTML = `<div class="game-end"><b>${score} / ${items.length}</b><p>${score === items.length ? 'Perfect! Formula master.' : score >= 7 ? 'Solid. A few more rounds and you’ll have them all.' : 'Keep going: each round shuffles new formulas in.'}</p><button type="button" class="button dark" data-again>Play again ↻</button></div>`;
+        box.innerHTML = `<div class="game-end"><b>${score} / ${items.length}</b><p>${score === items.length ? 'Perfect! Formula master.' : score >= 7 ? 'Solid. A few more rounds and you’ll have them all.' : 'Keep going: each round shuffles new formulas in.'}</p><button type="button" class="btn" data-again>Play again ↻</button></div>`;
         box.querySelector('[data-again]').addEventListener('click', run);
       };
       show();
@@ -2060,7 +2072,7 @@
     const intro = () => {
       clearInterval(timer);
       box.innerHTML = `<div class="game-head"><span class="game-icon" aria-hidden="true">${LOOK.art('glass')}</span><div><h3>Error or correct?</h3><p class="small-note">60 seconds. Decide whether each sentence follows Standard English conventions. Mistakes are explained at the end.</p></div></div>
-        <p class="small-note">Best score: <b>${gameBest.grammar != null ? gameBest.grammar : '—'}</b> · Keyboard: C for correct, E for error</p><button type="button" class="button dark" data-go>Start <span aria-hidden="true">→</span></button>`;
+        <p class="small-note">Best score: <b>${gameBest.grammar != null ? gameBest.grammar : '—'}</b> · Keyboard: C for correct, E for error</p><button type="button" class="btn" data-go>Start <span aria-hidden="true">→</span></button>`;
       box.querySelector('[data-go]').addEventListener('click', run);
     };
     const run = () => {
@@ -2068,7 +2080,7 @@
       let i = 0, score = 0, left = 60;
       const missed = [];
       box.innerHTML = `<div class="game-bar"><span class="g-time">1:00</span><span class="g-score">Score 0</span></div><p class="game-sentence" aria-live="polite"></p>
-        <div class="g-btns"><button type="button" class="button g-ok" data-a="1">✓ Correct</button><button type="button" class="button g-err" data-a="0">✗ Error</button></div><p class="g-flash" aria-live="polite"></p>`;
+        <div class="g-btns"><button type="button" class="btn g-ok" data-a="1">✓ Correct</button><button type="button" class="btn g-err" data-a="0">✗ Error</button></div><p class="g-flash" aria-live="polite"></p>`;
       const sEl = box.querySelector('.game-sentence'), flash = box.querySelector('.g-flash');
       const show = () => { sEl.textContent = items[i % items.length].s; };
       const answer = a => {
@@ -2085,7 +2097,7 @@
         clearInterval(timer); document.removeEventListener('keydown', key);
         saveBest('grammar', score);
         gisEarn(Math.min(15, Math.floor(score / 2)), 'Grammar game', 'grammar:' + dayKey(new Date()));
-        box.innerHTML = `<div class="game-end"><b>${score}</b><p>correct in 60 seconds${gameBest.grammar === score ? ', which is your best so far' : ''}.</p><button type="button" class="button dark" data-again>Play again ↻</button></div>` +
+        box.innerHTML = `<div class="game-end"><b>${score}</b><p>correct in 60 seconds${gameBest.grammar === score ? ', which is your best so far' : ''}.</p><button type="button" class="btn" data-again>Play again ↻</button></div>` +
           (missed.length ? `<h4 class="g-review">Review your mistakes</h4><ul class="g-missed">${missed.map(m => `<li><p>${esc(m.s)}</p><span class="sheet-tag ${m.ok ? 'on' : ''}">${m.ok ? 'Correct as written' : esc(m.rule)}</span> ${esc(m.why)}</li>`).join('')}</ul>` : '');
         box.querySelector('[data-again]').addEventListener('click', run);
       };
@@ -2113,7 +2125,7 @@
     if (area) area.remove();
     area = document.createElement('div');
     area.id = 'print-area';
-    area.innerHTML = `<div class="print-bar no-print"><span>Preview: your printable practice test</span><span><button type="button" class="button dark" data-print>Print or save as PDF</button> <button type="button" class="button ghost" data-close>Close</button></span></div>
+    area.innerHTML = `<div class="print-bar no-print"><span>Preview: your printable practice test</span><span><button type="button" class="btn" data-print>Print or save as PDF</button> <button type="button" class="btn ghost" data-close>Close</button></span></div>
       <div class="print-doc"><header><h1>Fresh · SAT practice test</h1><p>Original practice questions in the Digital SAT style, not official College Board questions. Name: ______________________ Date: ____________</p></header>${qHtml}
       <section class="print-key"><h2>Answer key and explanations</h2><ol>${keyHtml}</ol></section></div>`;
     document.body.appendChild(area);
@@ -2199,45 +2211,11 @@
     practice: ['practice', 'practice'], module: ['module', 'practice'], mocks: ['mocks', 'practice'], videos: ['videos', 'practice'], vocab: ['vocab', 'practice'], games: ['games', 'practice'],
     test: ['test', 'test'], glance: ['test', 'test'], syllabus: ['syllabus', 'test'], strategy: ['strategy', 'test'], plan: ['strategy', 'test'], resources: ['strategy', 'test']
   };
-  const TITLES = { home: '', dashboard: 'Your progress', rw: 'Reading and Writing', math: 'Math', revise: 'All skills', toolkit: 'English toolkit', practice: 'Practice', module: 'Quick quiz', mocks: 'Mock exams', videos: 'Lessons', vocab: 'Vocabulary', games: 'Games', test: 'Test guide', glance: 'Test guide', syllabus: 'Syllabus', strategy: 'Test-day strategy', plan: 'Study plan', resources: 'Official resources' };
+  const TITLES = { home: '', dashboard: 'Your progress', rw: 'Reading and Writing', math: 'Math', revise: 'All skills', toolkit: 'English toolkit', practice: 'Practice', module: 'Quick quiz', mocks: 'Mock exams', videos: 'Lessons', vocab: 'Vocabulary', games: 'Games', test: 'Test guide', glance: 'Test guide', syllabus: 'The syllabus', strategy: 'Test-day strategy', plan: 'Study plan', resources: 'Official resources' };
   const LAST_KEY = 'fresh-sat-last-skill';
-  const views = [...document.querySelectorAll('[data-view]')], trail = document.getElementById('trail'), hero = document.getElementById('hero');
-  const tabs = [...document.querySelectorAll('.bar [data-tab]')];
+  const views = [...document.querySelectorAll('[data-view]')], trail = document.getElementById('trail');
+  const tabs = [...document.querySelectorAll('.bar [data-tab]')], tools = [...document.querySelectorAll('[data-page]')], toolViews = tools.map(a => a.dataset.page);
 
-  /* ---------- The living picture behind the page (sky.js) ---------- */
-  const skyBox = document.getElementById('sky-box');
-  let model = store.get('fresh-sat-model', '');
-  if (!domainOf(model)) model = 'info';
-  function paintSky() {
-    if (route.view === 'home') { deep(hero); SKY.set(model, document.getElementById('orb'), true); return; }
-    const head = [...document.querySelectorAll(`[data-view="${route.view}"] .head`)].find(h => h.offsetParent);
-    deep(head);
-    SKY.set(head ? head.dataset.shape : '', head && head.querySelector('.head-art'));
-  }
-  // the sky stays dark behind the page's head, then fades into the page
-  const deep = el => {
-    // a section title right under the head is white too, so the dark part reaches under it
-    const end = el && el.getBoundingClientRect().bottom, sub = el && el !== hero && [...document.querySelectorAll('main .subhead')].map(s => s.getBoundingClientRect()).find(r => r.height && r.top >= end - 1 && r.top < end + 60);
-    skyBox.style.setProperty('--dark', el ? el.offsetTop + el.offsetHeight + (sub ? sub.bottom - end : 0) + 'px' : '');
-  };
-  new ResizeObserver(() => { if (route.view === 'home') deep(hero); }).observe(hero);
-  window.addEventListener('resize', () => { if (route.view !== 'home') deep([...document.querySelectorAll('main .head')].find(h => h.offsetParent)); });
-  const SHORT = { info: 'Ideas', craft: 'Craft', expr: 'Expression', sec: 'Conventions', alg: 'Algebra', adv: 'Advanced', psda: 'Data', geo: 'Geometry' };
-  const MODEL = { info: 'An open book with the key lines marked.', craft: 'One word, chosen for its place.', expr: 'Two linked ideas.', sec: 'A semicolon: a full sentence on both sides.', alg: 'Two lines and the one point on both.', adv: 'A paraboloid, with one parabola on it.', psda: 'A dot plot, with its middle marked.', geo: 'A cone, with its height, radius and slant.' };
-  const pills = document.getElementById('orb-pills');
-  function pickModel(id, draw) {
-    model = id;
-    const d = domainOf(id);
-    document.getElementById('orb-name').innerHTML = `<a href="#d-${id}">${d.name} <span aria-hidden="true">→</span></a>`;
-    document.getElementById('orb-text').textContent = `${MODEL[id]} ≈${d.weight}% of ${sectionName(d.section)}.`;
-    pills.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === id)));
-    if (draw) { store.set('fresh-sat-model', id); paintSky(); }
-  }
-  pills.innerHTML = DOMAINS.map(d => `<button type="button" data-m="${d.id}" aria-label="${d.name}">${SHORT[d.id]}</button>`).join('');
-  pills.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) pickModel(b.dataset.m, true); });
-  pickModel(model);
-
-  const hubCard = ([href, title, text, note, tone, pic]) => `<li><a class="tile" data-tone="${tone || 'home'}" href="${href}"><span class="tile-art">${LOOK.art(pic || tone)}</span><span class="tile-text"><b>${title}</b><span>${text}</span>${note ? `<em>${note}</em>` : ''}</span></a></li>`;
   const secNote = sec => { const qs = ALLQ.filter(q => q.section === sec), c = correctIn(qs); return c ? `${c} of ${qs.length} correct` : `${qs.length} questions`; };
 
   // Home: what to do next, from what this browser has saved
@@ -2259,38 +2237,36 @@
     return rows.slice(0, 3);
   }
   function renderHome() {
-    const list = document.getElementById('start-list'), rows = startRows();
-    list.innerHTML = rows.map((r, i) => `<li><${r.quiz ? `button type="button" data-row="${i}"` : `a href="${r.href}"`} class="start-row"><span><b>${esc(r.b)}</b><small>${esc(r.t)}</small></span><span class="go" aria-hidden="true">→</span></${r.quiz ? 'button' : 'a'}></li>`).join('');
-    list.querySelectorAll('[data-row]').forEach(b => b.addEventListener('click', () => startQuiz(rows[b.dataset.row].quiz)));
-    const last = skillOf(store.get(LAST_KEY, '')), begin = document.getElementById('hero-start');
-    begin.href = last ? '#s-' + last.id : '#rw';
-    begin.innerHTML = `${last ? 'Carry on learning' : 'Start learning'} <span aria-hidden="true">→</span>`;
-    document.getElementById('stages').innerHTML = [
-      ['rw', 'Reading and Writing', '11 skills', secNote('rw')], ['math', 'Math', '19 skills', secNote('math')],
-      ['practice', 'Practice', `${MOCKS.length} adaptive mocks`, `${Object.keys(LESSONS).length} lessons, quizzes, words`], ['test', 'Test guide', 'How it works', 'Syllabus and study plan']
-    ].map(([id, name, a, b]) => `<a class="stage" href="#${id}" data-sec="${id}"><b>${name}</b><span>${a}</span><span>${b}</span></a>`).join('');
-    document.getElementById('home-hub').innerHTML = practiceTiles().map(hubCard).join('');
+    // the picture's one button does the first thing on the list; the row under the picture offers the next one
+    const box = document.getElementById('start'), btn = document.getElementById('wow-go'), rows = startRows(), tried = ALLQ.some(q => attempts[q.id] || progress[q.id]), mocking = (mock && mock.active) || savedRun();
+    const first = tried || mocking ? rows.shift() : { href: '#s-' + SKILLS[0].id, b: 'Start learning' }, r = rows[0], [verb, ...what] = first.b.split(': ');
+    btn.querySelector('span').innerHTML = what.length ? `<b>${esc(verb)}</b> <i>${esc(what.join(': '))}</i>` : esc(first.b); btn.setAttribute('href', first.href || '#module');
+    btn.onclick = first.quiz ? e => { e.preventDefault(); e.stopPropagation(); startQuiz(first.quiz); } : null;
+    box.innerHTML = r ? `<div class="panel resume"><div><small>${tried ? 'Then' : 'New to the SAT?'}</small><b>${esc(r.b)}</b><small>${esc(r.t)}</small></div>${r.quiz ? '<button type="button" class="btn">Start</button>' : `<a class="btn" href="${r.href}">Open</a>`}</div>` : '';
+    if (r && r.quiz) box.querySelector('button').addEventListener('click', () => startQuiz(r.quiz));
+    document.getElementById('home-hub').innerHTML = practiceTiles().slice(0, 4).map(toolCard).join('');
+    document.getElementById('stages').innerHTML = ['rw', 'math'].map((sec, i) => { const qs = ALLQ.filter(q => q.section === sec), ds = DOMAINS.filter(d => d.section === sec); return `<section class="col panel half" data-tone="${sec}"><a class="col-pic" href="#${sec}" tabindex="-1" aria-hidden="true">${pic(sec === 'rw' ? ['info', 'craft', 'expr'] : ['alg', 'psda', 'geo'])}</a><div class="col-head"><p>Section ${i + 1}</p><h2><a href="#${sec}">${sectionName(sec)}</a></h2><p>${sec === 'rw' ? '54 questions in 64 minutes' : '44 questions in 70 minutes'}</p></div><ol>${ds.map(d => { const dq = qs.filter(q => q.domain === d.id), c = correctIn(dq); return `<li><a href="#d-${d.id}" data-tone="${d.id}"><b>${d.no}</b><span>${d.name}<small>${skillsOf(d).length} skills${c ? ` · ${c} of ${dq.length} correct` : ''}</small></span>${LOOK.row(c / dq.length, 10)}</a></li>`; }).join('')}</ol></section>`; }).join('');
     renderDaily(document.getElementById('daily-card'));
   }
   function practiceTiles() {
     const mis = mistakeIds().length, hist = store.get('fresh-sat-mock-history', []), last = hist[0];
     const done = Object.keys(store.get('fresh-sat-lessons-done', {})).length, known = VOCAB.filter(v => vocabState[v.w] === 'known').length;
     return [
-      ['#module', 'Quick quiz', 'Mixed questions at the real test’s pace. Choose the skill, level and length.', mis ? `${mis} mistake${mis > 1 ? 's' : ''} to review` : '', 'info', 'timer'],
-      ['#mocks', 'Mock exams', 'Full or half-length adaptive mocks, single modules, and a printable test.', (mock && mock.active) || savedRun() ? 'One is paused: carry on' : last ? `Last: ${esc(last.name)}, ${last.est ? '≈ ' + last.est : last.correct + '/' + last.total}` : '', 'home', 'laptop'],
-      ['#videos', 'Lessons', `${Object.keys(LESSONS).length} short narrated lessons, each with a worked example.`, done ? `${done} watched` : '', 'geo', 'lesson'],
-      ['#vocab', 'Vocabulary', `Flashcards for ${VOCAB.length} words that Words in Context questions love.`, known ? `${known} known` : '', 'craft', 'cards'],
-      ['#games', 'Games', 'One minute of grammar, or ten quick formulas.', '', 'adv', 'glass'],
-      ['#dashboard', 'Your progress', 'Your streak, weakest skills, mock scores and badges.', '', 'psda', 'steps']
+      ['#module', 'Quick quiz', mis ? `Mixed questions at test pace. ${mis} mistake${mis > 1 ? 's' : ''} to review.` : 'Mixed questions at the real test’s pace.', 'timer', 'info'],
+      ['#mocks', 'Mock exams', (mock && mock.active) || savedRun() ? 'One is paused: carry on.' : last ? `Last: ${esc(last.name)}, ${last.est ? '≈ ' + last.est : last.correct + '/' + last.total}.` : 'Adaptive, timed, with a rough score at the end.', 'grid'],
+      ['#videos', 'Lessons', done ? `${done} of ${Object.keys(LESSONS).length} watched.` : `${Object.keys(LESSONS).length} short narrated films, one for each skill.`, 'lesson', 'geo'],
+      ['#vocab', 'Vocabulary', known ? `${known} of ${VOCAB.length} words known.` : `Flashcards for ${VOCAB.length} words the test loves.`, 'cards', 'craft'],
+      ['#games', 'Games', 'One minute of grammar, or ten quick formulas.', 'glass', 'adv'],
+      ['#dashboard', 'Your progress', 'Your streak, weakest skills, mock scores and badges.', 'steps', 'psda']
     ];
   }
-  const renderPracticeHub = () => { document.getElementById('practice-hub').innerHTML = practiceTiles().map(hubCard).join(''); };
+  const renderPracticeHub = () => { document.getElementById('practice-hub').innerHTML = practiceTiles().map(toolCard).join(''); };
   document.getElementById('test-hub').innerHTML = [
-    ['#syllabus', 'The syllabus', 'The 8 domains and 30 skills, and how much of the test each one is.', '', 'home', 'binder'],
-    ['#strategy', 'Test-day strategy', 'Six habits that protect your score.', '', 'craft', 'grid'],
-    ['#plan', 'A study plan', 'Four steps from today to test day.', '', 'geo', 'steps'],
-    ['#resources', 'Official resources', 'Bluebook, the College Board’s own guide and free practice.', '', 'alg', 'laptop']
-  ].map(hubCard).join('');
+    ['#syllabus', 'The syllabus', 'The 8 domains, the 30 skills and how much each one counts.', 'binder'],
+    ['#strategy', 'Test-day strategy', 'Six habits that protect your score.', 'pause', 'craft'],
+    ['#plan', 'A study plan', 'Four steps from today to test day.', 'steps', 'geo'],
+    ['#resources', 'Official resources', 'Bluebook, the College Board’s guide and free practice.', 'laptop', 'alg']
+  ].map(toolCard).join('');
 
   const built = {};
   const once = (k, f) => { if (!built[k]) { built[k] = true; f(); } };
@@ -2310,7 +2286,7 @@
     if ((m = /^lesson-(.+)$/.exec(id)) && LESSONS[m[1]]) return { view: 'lesson', tab: 'practice', tone: toneOf(m[1]), title: LESSONS[m[1]].title, crumbs: [['#practice', 'Practice'], ['#videos', 'Lessons']], draw: () => renderLesson(m[1]) };
     if (ROUTES[id]) {
       const [view, tab] = ROUTES[id];
-      return { view, tab, title: TITLES[id], crumbs: id === tab || ['home', 'skills'].includes(view) || (view === 'test') ? [] : [['#' + tab, TITLES[tab] || 'Home']], to: ['glance', 'plan', 'resources'].includes(id) ? id : '',
+      return { view, tab, title: TITLES[id], crumbs: id === tab || ['home', 'skills'].includes(view) || tab === 'home' || (view === 'test') ? [] : [['#' + tab, TITLES[tab] || 'Home']], to: ['glance', 'plan', 'resources'].includes(id) ? id : '',
         draw: { home: renderHome, dashboard: renderDashboard, skills: () => renderSkillLists(id === 'revise' ? ['rw', 'math'] : [id]), practice: renderPracticeHub, syllabus: buildMap, videos: buildLibrary, vocab: () => once('vocab', vocabSetup) }[view] };
     }
     // any other id on the page: open the section that holds it
@@ -2325,26 +2301,31 @@
     let hash = '';
     try { hash = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
     const r = resolve(hash || 'home');
+    if (r.view === 'mocks') needCss('mock');
     if (route.view) scrolls[route.hash] = window.scrollY;
     document.getElementById('main').prepend(trail); // out of the way while pages redraw
     if (activePlayer) activePlayer.pause();
     route.view = r.view; route.hash = hash; route.to = r.to;
     views.forEach(v => { v.hidden = v.dataset.view !== r.view; });
+    if (window.FreshNav && !['skill', 'lesson'].includes(r.view)) FreshNav.page();
     if (r.draw) r.draw();
+    if (r.view === 'skill' && window.FreshNav && /^d-/.test(hash)) FreshNav.page();
     document.body.dataset.tone = r.tone || (r.view === 'home' ? 'home' : r.tab);
     document.body.dataset.page = r.view;
     const slot = document.querySelector(`[data-view="${r.view}"] .trail-slot`);
     trail.hidden = !slot;
-    trail.innerHTML = [['#home', 'SAT'], ...r.crumbs].map(([h, t]) => `<a href="${h}">${t}</a><span aria-hidden="true"> › </span>`).join('') + `<span aria-current="page">${r.here || r.title}</span>`;
+    trail.innerHTML = [['#home', 'SAT'], ...r.crumbs].map(([h, t]) => `<a href="${h}">${t}</a>`).join('') + `<span aria-current="page">${r.here || r.title}</span>`;
     if (slot) slot.appendChild(trail);
     closeFind();
-    tabs.forEach(a => { const on = a.dataset.tab === r.tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    tabs.forEach(a => { const on = a.dataset.tab === r.tab; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    const at = toolViews.includes(r.view) ? r.view : { strategy: 'test', syllabus: 'test', lesson: 'videos' }[r.view] || (r.tab === 'practice' ? 'practice' : '');
+    tools.forEach(a => { const on = a.dataset.page === at; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.title = (r.title ? r.title + ' | ' : '') + 'SAT | Fresh';
     document.documentElement.classList.remove('sat-deep');
-    paintSky();
     const target = r.to && document.getElementById(r.to);
+    const kept = window.FreshNav ? FreshNav.went() : false;   // Back in a tab that was closed or reloaded: ../nav.js still has the place
     if (back && hash in scrolls) window.scrollTo(0, scrolls[hash]);
-    else place(r.to);
+    else if (!(back && kept)) place(r.to);
     if (!first && !back) {
       const h = target ? target.querySelector('h2, h3') || target : document.querySelector(`[data-view="${r.view}"] :is(h1, h2)`);
       if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -2400,6 +2381,10 @@
   findList.addEventListener('pointerdown', e => { const li = e.target.closest('[data-i]'); if (li) { e.preventDefault(); openHit(hits[li.dataset.i]); } });
   document.addEventListener('keydown', e => { if (e.key === '/' && !e.target.closest('input, select, textarea, .lp') && !(mock && mock.active && route.view === 'mocks')) { e.preventDefault(); findIn.focus(); } });
 
+  // the Menu
+  const menu = document.getElementById('menu');
+  document.addEventListener('click', e => { if (e.target.closest('[data-menu]')) menu.showModal(); else if (e.target === menu || e.target.closest('[data-menu-close], #menu a')) menu.close(); }, true);
+
   try { history.scrollRestoration = 'manual'; } catch (e) {}
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
@@ -2408,7 +2393,9 @@
     if (a.id === 'skip') document.getElementById('main').focus(); else go(a.getAttribute('href'));
   });
   // Back, Forward, a typed address, or a link from Freshly (after which the browser scrolls by itself, so place the page again)
+  let arrow = 0; window.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') arrow = Date.now(); }, true);
   window.addEventListener('popstate', () => {
+    if (Date.now() - arrow < 500) { show(); return; }   // the arrow keys go on to a lesson, so it starts at its top
     const known = route.hash !== location.hash.slice(1) && location.hash.slice(1) in scrolls;
     show({ back: true });
     if (!known) requestAnimationFrame(() => place(route.to));
@@ -2417,7 +2404,7 @@
   refreshProgress();
   show({ first: true });
   // the browser also scrolls to the address's own element while the page loads: put the page back where the section starts
-  if (document.readyState !== 'complete') window.addEventListener('load', () => setTimeout(() => { if (window.scrollY < 200) place(route.to); }, 0));
+  if (document.readyState !== 'complete') window.addEventListener('load', () => setTimeout(() => { if (window.scrollY < 200 || route.view === 'home') place(route.to); }, 0));
   checkBadges();
 
 })();

@@ -26,6 +26,26 @@ Vice, G-cramp, machine vice, toggle clamp, vacuum table. Good holding is accurat
 
 ## Planning a one-off
 Write each step with **tool, machine, time, check and safety**. Do holes before finishing. Do inside shapes before outside shapes, while there is material to hold.
+
+## Worked example: marking from a datum
+Five holes, 40 mm apart, the first 20 mm from the end. Suppose each measurement has an error of **+0.5 mm**.
+| Hole | From the last hole (errors add up) | From the datum |
+| 1 | 20.5 | 20.5 |
+| 2 | 61.0 | 60.5 |
+| 3 | 101.5 | 100.5 |
+| 4 | 142.0 | 140.5 |
+| 5 | **182.5** (2.5 mm out) | **180.5** (0.5 mm out) |
+Measured from hole to hole, the last one is **2.5 mm** wrong. From the datum it is never more than 0.5.
+
+## Reading a vernier caliper
+Main scale just before the zero: **23 mm**. The line on the sliding scale that matches is **7**, and each is 0.1 mm. Reading: 23 + 0.7 = **23.7 mm**. Close it first: does it read zero?
+
+## Which tool gives the accuracy you need?
+| Size on the drawing | Tool | Why |
+| 120 mm ±1 | steel rule | reads to about 0.5 mm |
+| 12.0 mm ±0.1 | digital caliper | reads to about 0.02 mm |
+| 6.00 mm ±0.02 | micrometer | reads to 0.01 mm |
+A useful rule: the tool should read to about **one tenth** of the tolerance. A finer tool than you need costs time.
 >>>
 W: Mark all sizes from the datum, not from the last mark.
 W: Leave the waste side: cut beside the line, not on it.
@@ -37,12 +57,26 @@ C: Which tool marks a line parallel to a wood edge? | try square | *marking gaug
 C: Which tool reads to 0.01 mm? | steel rule | tape | *micrometer | try square | Precision.
 C: What does working from a datum prevent? | dust | *errors building up | rust | waste of paint | One reference.
 C: Which would you do last? | drill holes | *apply varnish | mark out | saw to length | Finish at the end.
+C: Each of five steps has an error of +0.5 mm. What is the error at the fifth hole if each is measured from the last? | 0.5 mm | 0.1 mm | *2.5 mm | 5 mm | Errors add up.
+C: A vernier shows 23 mm and the seventh line matches (0.1 mm each). What is the reading? | *23.7 mm | 30 mm | 23.07 mm | 16 mm | Add 0.7.
+C: What does engineer's blue help you to see? | cracks in wood | the grain | *scribed lines on metal | glue | The bright line shows through.
+C: Which tool marks the centre of a hole in metal before drilling? | marking gauge | try square | bradawl | *centre punch | It stops the drill wandering.
+C: Why leave a small allowance outside the line when sawing? | to use more material | *to finish down to the line | to widen the hole | to hide the line | Plane or file to size.
 Q: [4] Explain why measurements are taken from a datum when several holes are drilled along a strip.
 + one reference :: reference|same edge|one edge|same point
 + error in one does not affect the next :: error|mistake|add|accumulat|build up
 + holes line up with the other part :: line up|align|fit|match
 + faster to check or repeat :: check|repeat|jig|quick
 A: All holes are measured from the same edge, which is the reference. If one hole is slightly wrong, the error does not add to the next one. The holes therefore line up with those in the matching part. It is also quicker to check each position.
+Q: [6] Plan the making of one small wooden box with a lid. Give six stages in order, with one quality check.
++ choose and prepare timber, square edges :: plane|prepare|select|choose
++ mark out from face side or datum :: mark
++ cut to length and cut joints :: cut|saw
++ dry assembly check :: dry
++ glue and clamp, check square, diagonals :: glue|clamp
++ sand and finish, fit lid :: sand|finish|varnish|oil
+A: First choose straight timber and plane it square. Mark out the four sides and the joints from the face side. Cut the parts to length and cut the joints. Put them together dry and check that the corners fit. Then glue and clamp the box, and measure both diagonals: if they are equal, it is square. When it is dry, sand it, fit the lid, and apply oil or varnish.
+
 
 == 5.2 | Wastage: cutting material away | Saws, drills, lathes, mills and lasers. (Topic 10)
 S: Wastage means shaping by removing material. It is accurate and flexible, but what you remove was paid for.
@@ -70,6 +104,25 @@ Fast, precise, **no tool wear**, no clamping force. It suits acrylic, card and t
 
 ## Sheet metal
 **Tin snips**, **guillotine**, **notcher**, **nibbler**. **Piercing** makes the hole that you want; **blanking** makes the piece that you want.
+
+## Worked example: set the machine
+**Spindle speed: N = 1000 × V ÷ (π × D)**, with V the cutting speed in m/min and D the diameter in mm.
+| Job | Working | Speed |
+| 10 mm drill in mild steel, V = 25 | 25 000 ÷ 31.4 | about **800 rpm** |
+| 5 mm drill, same steel | 25 000 ÷ 15.7 | about **1600 rpm** |
+| 10 mm drill in aluminium, V = 90 | 90 000 ÷ 31.4 | about **2900 rpm** |
+**Half the diameter, double the speed.** A softer metal allows a higher speed.
+
+## Kerf: the width that vanishes
+A saw with a 3 mm kerf cuts a 1200 mm board into 6 equal strips: 5 cuts × 3 = 15 mm lost. (1200 − 15) ÷ 6 = **197.5 mm** each, not 200.
+
+## Choose the process: four parts
+| Part | Process | Why not the others |
+| acrylic key ring, 30 pieces | laser cutter | a saw leaves edges to finish |
+| round aluminium knob | centre lathe | milling cannot give a true cylinder easily |
+| slot in a steel block | milling machine | a saw cannot stop in the middle |
+| curved plywood shelf | jigsaw or band saw, then sand | a circular saw cuts only straight |
+!exam "Laser cutter" earns the first mark. The **reason** earns the second.
 >>>
 W: On a lathe the work turns; on a mill the tool turns.
 W: A laser removes a small width, the **kerf**. Allow for it in tight joints.
@@ -81,6 +134,11 @@ C: Which process makes a grip pattern on a metal handle? | facing | *knurling | 
 C: Which process suits 40 name badges in 3 mm acrylic? | turning | *laser cutting | forging | casting | Sheet, precise, quick.
 C: What should happen to drill speed for a larger bit? | faster | *slower | stay the same | reverse | Edge speed rises with diameter.
 C: In blanking, which part is kept? | the hole | *the piece cut out | the coolant | the die | Piercing keeps the sheet.
+C: What spindle speed suits a 10 mm drill at a cutting speed of 25 m/min? | about 80 rpm | *about 800 rpm | about 2500 rpm | about 250 rpm | 1000V ÷ πD.
+C: A 1200 mm board is cut into 6 equal strips with a 3 mm kerf. How wide is each? | *197.5 mm | 200 mm | 203 mm | 185 mm | Five cuts lose 15 mm.
+C: Which process makes a flat surface or slot in a metal block with a rotating cutter? | *milling | turning | knurling | blanking | The work moves under the cutter.
+C: What is the main limit of a laser cutter? | it cannot cut curves | it is slower than a file | it needs a new mould for each different shape | *thickness, and materials that give off toxic fumes | Never PVC: it gives off chlorine compounds.
+C: Why is cutting fluid used? | colours the metal | holds the work | *cools and lubricates the tool | hardens the bit | Longer tool life, better finish.
 Q: [5] Describe how a stepped aluminium knob with a central hole and a gripping surface would be made on a centre lathe.
 + held in chuck :: chuck
 + faced off :: faced|facing
@@ -89,6 +147,15 @@ Q: [5] Describe how a stepped aluminium knob with a central hole and a gripping 
 + knurled :: knurl
 + parted off, deburred :: part|deburr|file
 A: The bar is held in the three-jaw chuck and the end is faced. A tool turns the larger and then the smaller diameter by parallel turning. A knurling tool is pressed in to make the grip. A centre drill in the tailstock starts the hole, and a twist drill finishes it. Coolant is used throughout. Finally the knob is parted off and the edges are deburred.
+Q: [6] A student must cut a complex shape from 6 mm plywood and a different one from 6 mm acrylic. Compare a scroll saw or coping saw with a laser cutter.
++ laser fast and accurate, from CAD :: accurate|fast|cad|repeat
++ laser: no clamps, clean polished edge on acrylic :: edge|polish
++ laser burns ply edge, fumes :: burn|char|fume|smoke
++ saw cheap, no computer file :: cheap|simple|no computer
++ saw needs skill, slower, edge needs finishing :: skill|slow|sand|file
++ safety or choice linked to quantity :: extraction|goggles|several identical|small number
+A: A laser cutter is fast and accurate, because it follows a CAD file, and it can repeat the shape. It leaves a polished edge on acrylic, but it burns the edge of plywood and makes fumes, so extraction is needed. A scroll saw is cheap and simple, and suits one part. It needs skill, and the edges must be sanded or filed afterwards. For several identical parts I would choose the laser.
+
 
 == 5.3 | Forming, adding and joining | Shape without waste. (Topic 10)
 S: Forming changes shape with heat or force. Addition builds a product by joining pieces or by adding layers.
@@ -116,6 +183,13 @@ The mould needs a **draft angle** (about 3–5° or more), **rounded corners**, 
 
 ## Additive manufacture
 **3D printing** builds a part in layers from a CAD file. **FDM** melts a filament; **SLA** hardens resin with light; **SLS** fuses powder with a laser.
+
+## Worked example: how thin will the corner be?
+A 2 mm HIPS sheet, 200 × 200 mm, is drawn over a mould. Area before: 40 000 mm². The tray has a base of 200 × 200 and four walls 50 mm high: 40 000 + 4 × 200 × 50 = **80 000 mm²**.
+The volume of plastic does not change, so the average thickness is 2 × 40 000 ÷ 80 000 = **1 mm**. The corners will be **thinner still**. So: shallow shapes, round corners, **draft angle** (sides that lean a few degrees) and small **vent holes**.
+
+## Worked example: bend allowance
+A steel strip is bent through 90° around an inside radius of 10 mm; thickness 2 mm. Length used in the bend, at the middle of the metal: ¼ × 2π × 11 ≈ **17 mm**. Add this to the straight parts when you cut the strip.
 >>>
 W: The vacuum does not suck. Atmospheric pressure pushes.
 W: A deep mould makes thin corners. That is webbing or thinning: raise the radius and draft.
@@ -127,6 +201,11 @@ C: What pushes the sheet over the mould? | the heater | *atmospheric pressure | 
 C: Which adhesive joins steel to oak? | PVA | *epoxy | solvent cement | water | Unlike materials.
 C: Which joint has the strongest resistance to being pulled out of a drawer front? | butt | *dovetail | dowel | halving | Angled tails.
 C: Which 3D printing method uses a melted filament? | SLA | SLS | *FDM | CNC | Fused deposition modelling.
+C: A 2 mm sheet is stretched to twice its area. What is its average thickness? | 2 mm | 4 mm | 0.5 mm | *1 mm | Same volume.
+C: What is a draft angle for? | to hold more air | *to release the part from the mould | to make the sheet hotter | to mark the centre | The sides lean slightly.
+C: What are vent holes in a vacuum-forming mould for? | *to let trapped air escape | to cool the sheet | to hold the sheet | to add texture | In corners and hollows.
+C: Which wood joint gives a large gluing area and looks decorative at the corner of a box? | *finger (comb) joint | butt joint | dowelled butt joint | screwed joint | Many long-grain surfaces meet.
+C: Which joining method allows a panel to be removed for repair? | *machine screws into inserts | welding | solvent cement | epoxy | Temporary fixing.
 Q: [6] With notes, describe how a tray for a chocolate box is vacuum formed from HIPS, and two features of the mould.
 + clamp and heat sheet :: clamp|heat|soft
 + mould raised :: raise|platen
@@ -136,6 +215,14 @@ Q: [6] With notes, describe how a tray for a chocolate box is vacuum formed from
 + draft angle :: draft|taper|angle
 + vent holes or rounded corners :: vent|holes|round|radius
 A: The HIPS sheet is clamped above the mould and heated until it is soft. The mould is raised on the platen and the pump removes the air. Atmospheric pressure pushes the sheet tightly over the mould. It is cooled, released and trimmed with a cutter. The mould has a draft angle so that the tray comes off easily, and small vent holes in the deep corners so that no air is trapped.
+Q: [6] Compare brazing with welding for joining thin steel tubes in a bicycle frame.
++ brazing lower temperature, parent metal does not melt :: lower temperature|does not melt|not melted
++ filler brass or silver flows by capillary action :: capillary|filler|brass|silver
++ less distortion, thin tube safe :: distort|burn
++ needs close fit, clean, flux :: flux|clean|close
++ weld melts and fuses, stronger or faster :: fuse|melts the|fusion
++ use: hand-made small numbers v robots, quantity :: robot|quantity|hand|small number
+A: In brazing the temperature is lower, and the steel does not melt. A brass or silver filler flows into the narrow gap by capillary action. The thin tubes distort less, but the joint must fit closely and be clean, with flux. Welding melts the edges and fuses them together, which is very strong and quick, but it can burn through a thin wall. Brazing suits a small number of hand-made frames, while robots weld frames in quantity.
 
 == 5.4 | Finishing and short-run printing | Protect, please, inform. (Topic 10)
 S: A finish protects a material, changes how it looks or feels, or carries information. Preparation decides the quality.
@@ -163,6 +250,24 @@ Electrically charged powder is attracted to the earthed metal, and then melts an
 | **Screen printing** | ink pushed through a mesh with a stencil | T-shirts, signs, bold colours |
 | **Vinyl cutting** | plotter cuts self-adhesive film | logos, windows |
 | **Sublimation** | heat turns dye to gas, into polyester | mugs, sportswear |
+
+## Worked example: how much paint?
+A cabinet: two sides 0.6 × 0.9 m, a top 0.6 × 0.8 m, a front 0.8 × 0.9 m.
+Area = 2 × 0.54 + 0.48 + 0.72 = **2.28 m²**. Three coats: 6.84 m². One litre covers 12 m²: 6.84 ÷ 12 = **0.57 litre**. Buy 750 ml, not 500.
+
+## Worked example: set-up cost decides
+| Process | Set-up | Each |
+| screen print | RM 80 a colour | RM 1 |
+| digital transfer | none | RM 5 |
+One colour: equal when 80 + *n* = 5*n*, *n* = **20**. Under 20 shirts use the transfer. Four colours: 320 + 4*n* = 5*n*, *n* = **320**. More colours move the balance.
+
+## Match the finish to the place
+| Product | Finish | Reason |
+| garden gate, mild steel | galvanised, then powder coated | the zinc still protects if the colour is scratched |
+| wooden salad bowl | food-safe oil | can be renewed at home, safe with food |
+| aluminium torch | anodised | hard, will not peel, takes colour |
+| cosmetics carton | matt lamination with spot UV varnish | feels soft, and the logo shines |
+!exam Give the finish **and** the property that the place demands.
 >>>
 W: "Paint it" is not enough. Name the preparation, the finish and why.
 W: Galvanising is zinc on steel. Anodising is for aluminium.
@@ -174,6 +279,11 @@ C: Which finish suits a steel garden gate for many years without care? | wax | *
 C: What holds powder on the metal before baking? | glue | *electrostatic attraction | wax | vacuum | Opposite charges.
 C: Which process prints one bold colour on 60 cotton shirts? | lithography | *screen printing | gravure | sublimation on cotton | One screen.
 C: Which step comes first when painting steel? | top coat | primer | *clean and degrease | undercoat | Finish needs a clean surface.
+C: 2.28 m² needs three coats, and a litre covers 12 m². How much paint? | *0.57 litre | 0.19 litre | 2.28 litres | 1.75 litres | 6.84 ÷ 12.
+C: Screen printing costs RM 80 to set up plus RM 1 a shirt; transfers cost RM 5 a shirt. When are they equal? | *20 shirts | 80 shirts | 16 shirts | 5 shirts | 80 ÷ 4.
+C: Which finish soaks into teak and is easy to renew? | powder coating | *teak oil | chrome plate | enamel | It feeds the surface.
+C: What is the purpose of a primer? | to give the final colour | to polish | to remove rust | *to help paint grip and protect the surface | Before the top coats.
+C: What does anodising do? | covers steel with zinc | *thickens the oxide layer on aluminium and can colour it | paints plastic | covers steel with a thin layer of zinc to stop rust | An electrical process.
 Q: [5] Recommend a finish for a mild steel bicycle rack in a coastal town. Justify your answer and explain the preparation.
 + galvanised or powder coated :: galvan|powder
 + keeps out water, oxygen, salt :: water|oxygen|salt|corro|rust
@@ -181,3 +291,11 @@ Q: [5] Recommend a finish for a mild steel bicycle rack in a coastal town. Justi
 + clean, degrease, remove rust :: clean|degrease|rust|pickl
 + low maintenance, colour :: maintenance|colour|repaint|years
 A: I would galvanise the rack, then powder coat it. Salt air makes steel rust quickly. The zinc keeps out water and oxygen, and it still protects the steel where a bicycle scratches it. The powder coat adds colour and a second tough barrier, so the rack needs little maintenance. Before dipping, the steel must be degreased and cleaned in acid to remove rust and scale.
+Q: [6] Compare varnish, wax and oil as finishes for a wooden chopping board and a dining table.
++ varnish: hard film, resists water and heat :: film|hard|waterproof|resist
++ varnish chips, not for chopping board :: chip|crack|flake|cut
++ oil soaks in, food safe, renewable :: soak|food safe|food-safe|penetrat
++ wax: soft sheen, poor against heat and water :: soft shine|sheen|marks easily
++ board: oil :: oil for the|oil is best|food oil|mineral oil|choose oil
++ table: varnish (polyurethane) :: polyurethane
+A: Varnish makes a hard film that resists water, so polyurethane varnish suits a dining table. It is wrong for a chopping board, because knives would cut the film and pieces could flake into food. Oil soaks into the wood and is easy to renew, so a food-safe mineral oil is best for the board. Wax gives a soft shine, but it marks easily with heat and water, so it suits neither job on its own.

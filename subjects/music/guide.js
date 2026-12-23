@@ -157,15 +157,16 @@ const AREAS={
 };
 const AREA_ORDER=['baroque','classical','romantic','words','dance','ensemble','screen'];
 
+// an area of study's own parts: how it sounds, and its focus works followed step by step
 function areaExtras(l){
  const a=AREAS[l.id];
- if(!a)return '';
+ if(!a)return null;
  const map=m=>'<section class="sr-map"><h2>'+m.title+'</h2><p class="muted">'+m.note+'</p><ol>'+m.steps.map(([h,t])=>'<li><strong>'+h+'</strong><span>'+t+'</span></li>').join('')+'</ol></section>';
- return '<section class="sr-look"><h2>What it sounds like</h2><dl>'+a.look.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></section>'+
+ return {sound:'<section class="sr-look"><h2>What it sounds like</h2><dl>'+a.look.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></section>'+
   (a.rec?'<section class="sr-hear"><div><h2>Hear the style</h2><p class="muted small">'+a.rec[1]+'</p></div><audio controls preload="none" src="'+SR.MEDIA+a.rec[0]+'.mp3"></audio></section>':'')+
-  map(a.map)+(a.map2?map(a.map2):'')+
-  '<section class="sr-people"><h2>Names to know</h2><ul>'+a.people.map(([n,d,w])=>'<li><strong>'+n+'</strong><span>'+d+'</span><em>'+w+'</em></li>').join('')+'</ul></section>'+
-  '<section class="sr-answer"><h2>Write it like this</h2><p>'+a.answer+'</p><p class="small muted">Feature, where you hear it, and what it does. One clear point earns more than three adjectives.</p></section>';
+  '<section class="sr-people"><h2>Names to know</h2><ul>'+a.people.map(([n,d,w])=>'<li><strong>'+n+'</strong><span>'+d+'</span><em>'+w+'</em></li>').join('')+'</ul></section>',
+ works:map(a.map)+(a.map2?map(a.map2):''),
+ answer:'<section class="sr-answer"><h2>Write it like this</h2><p>'+a.answer+'</p><p class="small muted">Feature, where you hear it, and what it does. One clear point earns more than three adjectives.</p></section>'};
 }
 
 // ------------------------------------------------------------------ periods timeline
@@ -377,7 +378,7 @@ function glossaryPage(){
  const groups=[...new Set(GLOSS.map(g=>g[0]))];
  return '<article class="inner sr-page"><h1>Glossary</h1><p class="lede">'+GLOSS.length+' terms the exam expects you to use, grouped by topic in the order of the 0410 syllabus. Press ▶ to hear an example made for that term.</p>'+
  '<div class="row"><input type="search" id="gloss-search" placeholder="Find a term, e.g. ostinato" aria-label="Find a term"><span class="small muted" id="gloss-count" aria-live="polite"></span></div>'+
- '<nav class="sr-tabs" aria-label="Elements">'+groups.map(g=>'<a href="#gl-'+g.replace(/\W+/g,'-')+'" data-jump>'+g+'</a>').join('')+'</nav>'+
+ '<nav class="sr-tabs gl" aria-label="Topics">'+[...groups,'All terms'].map((g,i)=>'<button type="button" data-gl="'+(g==='All terms'?'':'gl-'+g.replace(/\W+/g,'-'))+'" aria-pressed="'+(i===0)+'">'+g+'</button>').join('')+'</nav>'+
  groups.map(g=>'<section class="sr-gloss" id="gl-'+g.replace(/\W+/g,'-')+'"><h2>'+g+'</h2>'+(GLOSS_CHAPTER[g]?'<p class="small"><a href="#'+GLOSS_CHAPTER[g]+'">Read the notes →</a></p>':'')+'<dl>'+GLOSS.filter(x=>x[0]===g).map(([,t,d,h])=>'<div data-term="'+(t+' '+d).toLowerCase()+'"><dt>'+t+(h?' <button type="button" class="sr-mini" data-hear="'+h+'" aria-label="Hear '+t+'">▶</button>':'')+'</dt><dd>'+d+'</dd></div>').join('')+'</dl></section>').join('')+'</article>';
 }
 // Examples for terms, made from recorded notes. Also used by the ear gym.
@@ -412,15 +413,21 @@ function hearTerm(k){
  }
  SR.play(ev);
 }
+// one topic at a time; a search looks through every term
 function setupGlossary(){
- const input=document.querySelector('#gloss-search'),count=document.querySelector('#gloss-count');
+ const input=document.querySelector('#gloss-search'),count=document.querySelector('#gloss-count'),tabs=[...document.querySelectorAll('[data-gl]')];
+ let topic=tabs[0].dataset.gl;
  const filter=()=>{
   const q=input.value.trim().toLowerCase();let n=0;
   document.querySelectorAll('[data-term]').forEach(d=>{const ok=!q||d.dataset.term.includes(q);d.hidden=!ok;n+=ok;});
-  document.querySelectorAll('.sr-gloss').forEach(s=>s.hidden=!s.querySelector('[data-term]:not([hidden])'));
+  document.querySelectorAll('.sr-gloss').forEach(s=>{s.hidden=q?!s.querySelector('[data-term]:not([hidden])'):!!topic&&s.id!==topic;});
+  tabs.forEach(b=>b.setAttribute('aria-pressed',String(!q&&b.dataset.gl===topic)));
+  const f=document.querySelector('.sr-tabs.gl').closest('details.fold');if(f)foldName(f);
   count.textContent=q?n+' found':'';
  };
  input.addEventListener('input',filter);
+ document.querySelector('.sr-tabs.gl').addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(!b)return;topic=b.dataset.gl;input.value='';filter();});
+ filter();
 }
 // One listener for the whole site: example buttons and in-page jumps (which must not change the route).
 document.querySelector('main').addEventListener('click',e=>{

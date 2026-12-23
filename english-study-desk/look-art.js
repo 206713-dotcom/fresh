@@ -1,6 +1,7 @@
 /* The Literature Desk's pictures, all drawn here in code (inline SVG, no image files).
+   thing(id): one object with no background, for a card or a page's header band.
+   scene(id): a wide scene with its subject on the right, for the header bands of the poems, the novel, the play and essays.
    cover(id): the four big book covers (poems, novel, play, essays), 300 x 420.
-   scene(id): the wide scene at the top of a page (the four above, and practise, more), 1200 x 480, its subject on the right.
    plate(id): a small cover, 120 x 160: one for each set poem ("v1-0" as in the lesson addresses), each part of the novel
    ("hb-1".."hb-5"), each act of the play ("md-1".."md-5") and each topic. Every poem's picture is taken from its notes
    in poem-notes/. Pictures are decoration: callers mark them aria-hidden. */
@@ -141,8 +142,35 @@ const LitArt = (() => {
     more: id => `<defs>${grad(id + "s", [[0, "#0d3a26"], [1, "#16573a"]])}</defs>` + R(0, 0, 1200, 480, `url(#${id}s)`) + R(0, 404, 1200, 76, "#0b2f1f") + R(0, 396, 1200, 16, "#a9713c") + R(0, 408, 1200, 6, "#6d4320") + (() => { let x = 520, o = ""; [[44, 250, "#1e8a4f"], [34, 214, "#f0c069"], [52, 278, "#2f7fc4"], [30, 230, "#fbf1dc"], [40, 262, "#c0612b"], [58, 236, "#174a33"], [36, 288, "#8a4fb8"], [46, 222, "#d98264"], [32, 256, "#5f9db0"], [54, 270, "#a93c26"], [38, 226, "#3f8f4d"], [44, 252, "#e0a848"]].forEach(([w, h, c], i) => { o += R(x, 396 - h, w, h, c) + R(x + w * .74, 396 - h, w * .26, h, "#000", 'opacity=".2"') + R(x, 396 - h, 3, h, "#fff", 'opacity=".22"') + R(x, 396 - h + 24, w, 6, i % 3 ? "#fbf1dc" : "#f0c069", 'opacity=".8"') + R(x, 396 - 34, w, 6, i % 3 ? "#fbf1dc" : "#f0c069", 'opacity=".8"') + (i % 2 ? R(x + w * .32, 396 - h + 52, w * .28, h * .36, "#fbf1dc", 'opacity=".55"') : C(x + w * .46, 396 - h * .55, w * .2, "#fbf1dc", 'opacity=".55"')); x += w + 2; }); return o; })() + G("translate(1040 396) rotate(9)", R(-2, -240, 40, 240, "#2f7f6d") + R(28, -240, 10, 240, "#1f5b4e") + R(-2, -216, 40, 6, "#f0c069")) + guava(1112, 376, 20) + guava(1152, 378, 18, 1),
   };
 
+  /* ---------- one object on its own, for the header cards: no background, so it sits on the page's pale panel ---------- */
+  const ground = (x, y, a, b = a * .13, c = "#8fbf9a") => E(x, y, a, b, c, 'opacity=".45"');
+  const card = (x, y, a, c, edge, body = "") => G(`translate(${x} ${y}) rotate(${a})`, R(-70, -98, 140, 196, c, 'rx="12"') + R(-60, -88, 120, 176, "none", `rx="7" stroke="${edge}" stroke-width="3.500"`) + body);
+  const quotes = (x, y, s, c) => G(`translate(${x} ${y}) scale(${s})`, P("M0 0C13 0 20 -10 20 -23C20 -36 11 -45 0 -45C0 -56 6 -62 15 -66L11 -75C-8 -69 -16 -54 -16 -29C-16 -10 -11 0 0 0ZM48 0C61 0 68 -10 68 -23C68 -36 59 -45 48 -45C48 -56 54 -62 63 -66L59 -75C40 -69 32 -54 32 -29C32 -10 37 0 48 0Z", c));
+  const clock = (x, y, s) => G(`translate(${x} ${y}) scale(${s})`, C(0, 0, 74, "#c98a2c") + C(0, 0, 60, "#fffaf0") + R(-9, -96, 18, 22, "#c98a2c") + R(-16, -106, 32, 14, "#e8b660", 'rx="4"') + P("M0 0V-60A60 60 0 0 1 60 0Z", "#1e8a4f") + S("M0 0V-46M0 0L30 14", "#3c2708", 6) + rep(12, i => S(`M${N(Math.cos(i * .5236) * 50)} ${N(Math.sin(i * .5236) * 50)}L${N(Math.cos(i * .5236) * 55)} ${N(Math.sin(i * .5236) * 55)}`, "#3c2708", 3)) + C(0, 0, 6, "#3c2708"));
+  const paper = (x, y, a, body = "", w = 150, h = 200) => G(`translate(${x} ${y}) rotate(${a})`, R(-w / 2 + 6, -h / 2 + 8, w, h, "#12301e", 'opacity=".14" rx="6"') + R(-w / 2, -h / 2, w, h, "#fffdf6", 'rx="6"') + S(`M${-w / 2} ${-h / 2 + 6}V${h / 2 - 6}M${w / 2} ${-h / 2 + 6}V${h / 2 - 6}`, "#e3dac4", 1.500) + body);
+  const rows = (x, y, ws, c = "#8b93a0", gap = 17) => ws.map((w, i) => S(`M${x} ${y + i * gap}h${w}`, c, 5)).join("");
+  const pencil = (x, y, a, s = 1) => G(`translate(${x} ${y}) rotate(${a}) scale(${s})`, R(0, 0, 150, 15, "#e8b660") + R(0, 0, 150, 5, "#f8d891") + P("M0 0L-28 7.500L0 15Z", "#f3e6cb") + P("M-19 5L-28 7.500L-19 10Z", "#3c2708") + R(150, 0, 14, 15, "#b9b4a8") + R(164, 0, 18, 15, "#d9776a"));
+  const spines = (x, y, list) => list.map(([w, h, c], i) => { const o = R(x, y - h, w, h, c, 'rx="2"') + R(x + w * .74, y - h, w * .26, h, "#000", 'opacity=".16"') + R(x, y - h + 22, w, 6, i % 3 ? "#fbf1dc" : "#f0c069", 'opacity=".85"') + R(x, y - 32, w, 6, i % 3 ? "#fbf1dc" : "#f0c069", 'opacity=".85"') + (i % 2 ? R(x + w * .3, y - h + 48, w * .3, h * .34, "#fbf1dc", 'opacity=".6"') : C(x + w * .45, y - h * .55, w * .19, "#fbf1dc", 'opacity=".6"')); x += w + 2; return o; }).join("");
+  const THING = {
+    poems: [330, 266, () => ground(165, 222, 150) + smoke(84, 190, .74, "#cfe0cd") + fire(84, 206, 1.25) + cob(118, 188, .8, 50) + boy(222, 212, 1.32) + flower(40, 222, 9, "#f2a9bd") + flower(296, 226, 8, "#fff6ea") + flower(150, 232, 7, "#fff6ea")],
+    novel: [400, 372, () => ground(200, 348, 170) + guavaTree(196, 348, .98) + cot(262, 358, .82) + guava(76, 352, 10) + guava(102, 356, 10, 1)],
+    play: [330, 320, () => C(150, 148, 120, "#f7ecc4") + C(84, 100, 15, "#e9dba9") + C(66, 176, 20, "#e9dba9") + C(112, 60, 9, "#e9dba9") + ground(166, 300, 150, 18) + bottom(176, 300, 1.02) + flower(40, 296, 10, "#b9a1e6") + flower(296, 298, 10, "#f2a9bd") + flower(274, 306, 7, "#b9a1e6")],
+    essays: [360, 270, () => ground(182, 252, 170, 16, "#b9a5cc") + lying(16, 226, 118, 24, "#b2482e", "#8a3320", "#e8b660") + lying(28, 204, 96, 22, "#2f7f6d", "#1f5b4e", "#f3e6cb") + lamp(86, 204, .98) + paper(224, 152, 7, R(-56, -80, 66, 9, "#5a357c") + rows(-56, -52, [112, 98, 108, 84, 112, 60, 104, 92]), 150, 190) + inkpot(318, 250, .9) + quill(306, 226, .98, 14)],
+    unseen: [320, 270, () => paper(140, 136, -6, rows(-62, -92, [112, 96, 122, 84, 116, 104, 70, 118, 92, 60]), 164, 226) + G("translate(206 150)", S("M44 44L84 84", "#7a4a2c", 17) + S("M44 44L84 84", "#a9713c", 9) + C(0, 0, 60, "#6b4a8c") + C(0, 0, 49, "#fff") + P("M-41 -27A49 49 0 0 1 41 -27Z", "#eee6f6") + rows(-34, -12, [68, 52, 60], "#5a357c", 18))],
+    practise: [360, 260, () => card(96, 136, -15, "#3b82c4", "#1f5c93") + card(148, 130, -3, "#c9713c", "#8d4119") + card(202, 138, 10, "#fffaf0", "#e0cf9f", quotes(-46, -18, .62, "#1e8a4f") + rows(-46, 12, [84, 62, 90, 40], "#8b93a0", 18)) + clock(292, 176, .78)],
+    exam: [340, 260, () => paper(130, 132, -5, quotes(-48, -50, .5, "#c9713c") + rows(-54, -24, [108, 92, 104, 70]) + rows(-54, 52, [100, 86], "#c9713c", 17), 160, 214) + clock(262, 164, .86) + pencil(140, 236, -8, .94)],
+    cards: [350, 250, () => card(104, 132, -20, "#8b62c0", "#64438f") + card(144, 122, -6, "#3b82c4", "#1f5c93") + card(202, 124, 8, "#c9713c", "#8d4119") + card(256, 138, 20, "#fffaf0", "#e0cf9f", quotes(-42, 12, .92, "#1e8a4f") + rows(-44, 40, [84, 56]))],
+    quotes: [340, 246, () => paper(160, 122, -5, quotes(-86, 22, 1.18, "#1e8a4f") + R(-88, 40, 176, 13, "#f6d57a", 'rx="4"') + rows(-86, 47, [168]) + rows(-86, 70, [130], "#8b93a0"), 214, 184) + quill(290, 224, 1.12, 10)],
+    film: [340, 250, () => R(26, 74, 270, 160, "#1f4a37", 'rx="16"') + R(38, 86, 246, 136, "#2b6349", 'rx="8"') + C(161, 154, 37, "#ffd84a") + P("M149 134L183 154L149 174Z", "#173a2b") + G("rotate(-9 26 70)", R(26, 34, 270, 34, "#12301e", 'rx="6"') + rep(6, i => P(`M${34 + i * 45} 68L${54 + i * 45} 34H${78 + i * 45}L${58 + i * 45} 68Z`, "#fbf6e6"))) + C(40, 70, 7, "#c9713c")],
+    mistakes: [340, 250, () => paper(150, 126, -5, [0, 1, 2].map(i => (i === 1 ? S(`M-58 ${-58 + i * 54}l18 18m0 -18l-18 18`, "#c9503c", 7) : S(`M-60 ${-48 + i * 54}l9 10l16 -20`, "#1e8a4f", 7)) + rows(-22, -56 + i * 54, i === 1 ? [70, 46] : [82, 60], "#8b93a0", 16)).join(""), 166, 214) + pencil(168, 232, -20, .9)],
+    more: [372, 250, () => spines(18, 230, [[38, 190, "#1e8a4f"], [28, 160, "#f0b64e"], [44, 208, "#3b82c4"], [26, 172, "#f1e3c2"], [34, 198, "#c9713c"], [46, 178, "#2b5f45"], [30, 206, "#8b62c0"], [34, 164, "#d98264"]]) + G("translate(312 230) rotate(9)", R(-2, -190, 34, 190, "#2f7f6d", 'rx="2"') + R(22, -190, 10, 190, "#1f5b4e") + R(-2, -168, 34, 6, "#f0c069")) + S("M8 232H364", "#a9713c", 8)],
+  };
+  // cls "qa" makes it a header card's picture (../subjects/format.css); a book cover or a row of them does the same job (look.js)
+  const thing = (id, cls = "qa") => { const [w, h, f] = THING[id] || THING.more; return svg(w, h, f(), cls, "xMidYMid meet"); };
+
   const cover = (id, cls = "") => svg(300, 420, COVER[id]("la" + ++uid), "la-cover " + cls);
-  const scene = (id, cls = "") => svg(1200, 480, (SCENE[id] || SCENE.more)("la" + ++uid), "la-scene " + cls, "xMaxYMid slice");
-  return { cover, scene, kit: { N, P, S, C, E, R, G, rep, grad, stars, puff, leaf, guava, monkey, sampath, guavaTree, cot, flower, trunk, bottom, cob, fire, smoke, boy, grass, svg, houses, quill, rnd }, get uid() { return ++uid; } };
+  // the part of the wide scene with its subject, for the picture side of a page's header band
+  const scene = (id, cls = "") => svg(1200, 480, SCENE[id]("la" + ++uid), "la-scene " + cls, "xMidYMax slice").replace('viewBox="0 0 1200 480"', 'viewBox="440 60 760 420"');
+  return { cover, thing, scene, scenes: Object.keys(SCENE), things: Object.keys(THING), kit: { N, P, S, C, E, R, G, rep, grad, stars, puff, leaf, guava, monkey, sampath, guavaTree, cot, flower, trunk, bottom, cob, fire, smoke, boy, grass, svg, houses, quill, rnd }, get uid() { return ++uid; } };
 })();
 window.LitArt = LitArt;

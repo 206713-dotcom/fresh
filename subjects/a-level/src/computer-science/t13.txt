@@ -47,6 +47,27 @@ DEFINE Vowels ('A', 'E', 'I', 'O', 'U') : Letters
 !eg Address = key MOD 1000. Key 47 316 goes to address **316**.
 !def Collision | Two different keys give the same address.
 **Dealing with a collision:** use the next free address (open hash), or store it in a separate overflow area (closed hash). **To read:** hash the key, go to the address, compare the key there. If it is different, search the next addresses or the overflow area until it is found or an empty place is met.
+
+## Worked example: hashing with collisions
+Address = Key MOD 7, with free slots searched in order.
+| Key | Key MOD 7 | Goes to |
+| 50 | 1 | 1 |
+| 21 | 0 | 0 |
+| 85 | 1 | 1 is full, so **2** |
+| 92 | 1 | 1 and 2 are full, so **3** |
+| 73 | 3 | 3 is full, so **4** |
+To find 92: go to 1, not there; 2, not there; 3, found. If you reach an **empty** slot first, the key is not in the file.
+!warn After a deletion, mark the slot "deleted" and not "empty". If not, later searches stop too soon.
+
+## Declaring types in pseudocode
+```
+TYPE Season = (Spring, Summer, Autumn, Winter)
+TYPE IntPointer = ^INTEGER
+DECLARE Now : Season
+DECLARE P : IntPointer
+Now <- Autumn
+```
+Values of an enumerated type have an order, so `Spring < Autumn` is TRUE. They are not strings, so they have no quotes.
 >>>
 W: Enumerated values have no quotation marks. They are not strings.
 W: Serial files have no order except the order of arrival. Sequential files are in key order.
@@ -58,6 +79,11 @@ C: Which type is best for the days of the week? | INTEGER | set | *enumerated | 
 C: Address = key MOD 100. Which two keys collide? | 1204 and 1240 | *3517 and 4817 | 2001 and 2002 | 5599 and 9955 | Both leave 17.
 C: Which file organisation is best for a list of events as they happen? | *serial | sequential | random | indexed | New records go at the end.
 C: Which file organisation suits looking up one bank account among millions? | serial | sequential without an index | *random | text | The address is calculated.
+C: Address = Key MOD 7. Where does key 60 go in an empty file? | *4 | 8 | 7 | 0 | 60 = 7 × 8 + 4.
+C: Which declares an enumerated type? | *TYPE Size = (Small, Medium, Large) | TYPE Size = ^STRING | DECLARE Size : "Small" | TYPE Size = Small, Large | The possible values are listed.
+C: What does a pointer variable hold? | the largest value | a file name | a copy of a record | *the address of a data item | It points to where the item is stored.
+C: How does an index speed up finding a record in a sequential file? | *the key is looked up in the index, then only one block is read | the whole file is always read | a hash collision | the records are first sorted again by the operating system | The index saves reading every record.
+C: Why is a deleted slot marked and not left empty? | so it can never be used again | to save space | to sort the file | *so searches go on past it | An empty slot would end the search too soon.
 Q: [5] A random file stores records using Address = Key MOD 500. Describe how the record with key 7 213 is found, including what happens after a collision.
 + calculates 7 213 MOD 500 = 213 :: ~=213|gives 213|is 213|address 213
 + goes directly to that address :: directly|goes to|jump
@@ -65,6 +91,13 @@ Q: [5] A random file stores records using Address = Key MOD 500. Describe how th
 + if the same, the record is read :: match|same|equal
 + if not, searches the next addresses or overflow area until found or empty :: next|overflow
 A: 7 213 MOD 500 gives 213, so the program goes directly to address 213. It compares the key stored there with 7 213. If they match, the record is read. If not, there was a collision, so it checks the next addresses, or the overflow area, until the key is found or an empty place is met.
+Q: [5] Keys 15, 26, 37 and 40 are stored in this order in a file of 11 slots (0 to 10), using Key MOD 11 and the next free slot after a collision. Give the slot of each key, and explain how a search for 48 ends.
++ 15 goes to 4 :: = 4|goes to 4|slot 4|in 4
++ 26 to 5 after a collision :: goes to 5|slot 5|to 5|in 5
++ 37 to 6 :: goes to 6|slot 6|to 6|in 6
++ 40 to 7 as 40 MOD 11 = 7 :: gives 7|slot 7|to 7|in 7|= 7
++ 48 MOD 11 = 4; slots 4 to 7 do not match, slot 8 is empty so not in the file :: 8 is empty|slot 8|empty
+A: 15 MOD 11 = 4, so it goes to 4. 26 also gives 4, so it goes to 5. 37 gives 4, and goes to 6. 40 gives 7, which is free. For 48 the search begins at 4 and tries 5, 6 and 7. Slot 8 is empty, so the key is not in the file.
 
 == 13.3 | Floating-point numbers | A mantissa, an exponent and a trade between range and precision.
 S: Real numbers are stored like scientific notation, in binary. You need to convert both ways, normalise, and explain why some numbers can never be exact.
@@ -98,6 +131,19 @@ With 8 and 4 bits the largest number is 0.1111111 × 2^{7} = **127**, and the sm
 !def Overflow | A result is too large for the exponent to represent.
 !def Underflow | A result is too close to zero to be represented.
 !warn Do not test whether two real numbers are exactly equal. Check that their difference is very small.
+
+## Worked example: from bits to denary, with a negative
+Mantissa 1011 0000, exponent 0011.
+1. Exponent = +3.
+2. Mantissa = −1 + 0.25 + 0.125 = **−0.625**.
+3. Value = −0.625 × 2³ = **−5**.
+
+## Worked example: normalise it
+Mantissa 0000 1101, exponent 0110 (6). The first two bits are the same, so shift left until they differ: 0000 1101 becomes 0110 1000, which is **3** places. Subtract 3 from the exponent: 6 − 3 = 3, or 0011.
+Check: 0.1015625 × 64 = 6.5, and 0.8125 × 8 = 6.5.
+
+## Why 0.1 is never exact
+In binary, 0.1 is 0.000110011001…, which goes on for ever. It must be cut off, so there is a **rounding error**. Adding 0.1 ten times may give 0.9999999. This is why money is often stored in whole cents or BCD.
 >>>
 W: The first bit of the mantissa is worth −1, not a separate sign bit.
 W: Shift the mantissa left and the exponent goes down. The value must not change.
@@ -109,9 +155,21 @@ C: Which mantissa is normalised? | 0010 1100 | 1110 1000 | *1011 0000 | 0001 111
 C: Mantissa 0100 0000 and exponent 0001. What is the value? | 0.25 | 0.5 | *1 | 2 | ½ × 2.
 C: 0011 0000 with exponent 0100 is normalised. What is the result? | 0110 0000, exponent 0101 | *0110 0000, exponent 0011 | 1100 0000, exponent 0010 | 0011 0000, exponent 0011 | One shift left, exponent down by one.
 C: More bits are given to the exponent and fewer to the mantissa. What happens? | larger range and precision | *larger range, less precision | smaller range, more precision | nothing | The total number of bits is fixed.
+C: Mantissa 1010 0000 and exponent 0010. What is the value? | 3 | −1.5 | −6 | *−3 | −0.75 × 4.
+C: How do you know that 1100 0000 is not normalised? | it is negative | *its first two bits are the same | it ends in 0 | it has eight bits | They must be different.
+C: Why can 0.1 not be stored exactly? | it is too small | it is negative | *its binary form never ends | it needs two exponents | It is cut off, so an error remains.
+C: What is the largest exponent in 4-bit two's complement? | 8 | *7 | 15 | 16 | 0111.
+C: Two very large numbers are multiplied and the exponent does not fit. What is this? | underflow | *overflow | normalisation | truncation | The result is too large for the format.
 Q: [4] Convert 3.25 to normalised floating-point form with an 8-bit mantissa and a 4-bit exponent, both in two's complement. Then give the mantissa for −3.25.
 + 3.25 = 11.01 :: 11.01
 + mantissa 0110 1000 :: 01101000|0110 1000|0.1101000
 + exponent 0010 :: 0010
 + negative mantissa 1001 1000 :: 10011000|1001 1000
 A: 3.25 = 11.01 in binary. Moving the point two places left gives 0.1101, so the mantissa is 0110 1000 and the exponent is 0010. For −3.25, take the two's complement of the mantissa: 1001 1000. The exponent is the same.
+Q: [5] A number has the mantissa 0001 0100 and the exponent 0101, both in two's complement. Find its denary value and normalise it, showing your working.
++ exponent = 5 :: = 5|is 5
++ mantissa = 0.15625 or 5/32 :: 0.15625|5/32|0.125
++ value = 5 :: value is 5|= 5|is 5
++ shift left two places: 0101 0000 :: 0101 0000|01010000
++ exponent 3: 0011 :: 0011
+A: The exponent is 5. The mantissa is 0.125 + 0.03125 = 0.15625. The value is 0.15625 × 32 = 5. To normalise, shift left two places to get 0101 0000, and take 2 from the exponent, giving 3 or 0011. Check: 0.625 × 8 = 5.

@@ -46,6 +46,21 @@ Both kinds of photophosphorylation make ATP by chemiosmosis.
 | GP | some amino acids |
 | TP | carbohydrates (glucose, sucrose, starch, cellulose), lipids, amino acids |
 !key The two stages need each other. The Calvin cycle uses ATP and reduced NADP and gives back ADP and NADP. In the dark it soon stops.
+
+## Worked example: following the carbon
+To make one glucose (6C) the Calvin cycle must fix 6 CO₂.
+| Step | Number |
+| 6 RuBP (5C) + 6 CO₂ | 12 GP (3C) |
+| 12 GP reduced | 12 TP (3C) |
+| 10 TP used to rebuild | 6 RuBP |
+| 2 TP leave | 1 hexose |
+Count the carbon: 12 × 3 = 36, of which 30 go back and 6 leave. Five out of every **six** TP keep the cycle going.
+
+## What if…?
+| Change | GP | RuBP | Why |
+| light goes off | rises | falls | no ATP or reduced NADP to change GP |
+| CO₂ falls | falls | rises | nothing to join RuBP |
+!exam For "explain the change" questions, say what is still being **made** and what is no longer being **used**.
 >>>
 W: The oxygen given out comes from water, not from carbon dioxide.
 W: The light-independent stage does not happen "at night". It needs the products of the light stage.
@@ -58,6 +73,12 @@ C: Where does the Calvin cycle happen? | thylakoid space | grana | *stroma | out
 C: What is GP reduced to? | RuBP | *TP | glucose | pyruvate | The reaction needs ATP and reduced NADP.
 C: A pigment moves 6.3 cm while the solvent moves 9.0 cm. What is its Rf? | 0.30 | *0.70 | 1.43 | 2.70 | 6.3 ÷ 9.0 = 0.70.
 C: Light is turned off. What happens first to GP and RuBP? | both fall | GP falls, RuBP rises | *GP rises, RuBP falls | both rise | With no ATP or reduced NADP, GP is not reduced, but CO2 fixation goes on using RuBP for a while.
+C: Carbon dioxide is suddenly removed from a chloroplast in light. What happens? | RuBP falls and GP rises | both rise | both stay the same | *RuBP rises and GP falls | RuBP is made but not used.
+C: How many turns of the Calvin cycle make one hexose? | 1 | 3 | 12 | *6 | Each turn fixes one carbon dioxide.
+C: What replaces the electrons lost by photosystem II? | electrons from glucose | electrons from oxygen | *electrons from water | electrons from ATP | Photolysis splits water.
+C: What is the enzyme that joins carbon dioxide to RuBP? | ATP synthase | amylase | *rubisco | carbonic anhydrase | It is in the stroma.
+C: Where do protons build up in a chloroplast in light? | in the stroma | in the outer membrane | in the cytoplasm | *inside the thylakoid space | They flow out through ATP synthase.
+C: Which pigment has the main role in reaction centres? | carotene | xanthophyll | chlorophyll b | *chlorophyll a | The others are accessory pigments.
 Q: [5] Describe the role of the light-dependent stage in making ATP.
 + chlorophyll absorbs light and electrons are excited, photoactivation :: excited|photoactivat|higher energy
 + electrons pass along carriers :: carriers|transport chain
@@ -72,6 +93,12 @@ Q: [4] Describe how carbon dioxide is used to make triose phosphate in the Calvi
 + reduced using reduced NADP :: reduced nadp
 + and energy from ATP :: atp
 A: Carbon dioxide combines with RuBP, a reaction catalysed by rubisco, to give two molecules of GP. The GP is then reduced to triose phosphate, using hydrogen from reduced NADP and energy from ATP.
+Q: [4] Explain why the action spectrum of a plant is similar to its absorption spectrum but not identical.
++ light absorbed by pigments drives photosynthesis :: absorb
++ peaks in red and blue in both :: red|blue
++ accessory pigments pass energy to chlorophyll a :: accessory|carotenoid|pass
++ not all energy absorbed is used, or passed on without loss :: not all|loss|lost|less efficient|wasted
+A: Only light that is absorbed can drive photosynthesis, so both have peaks in blue and red. Accessory pigments absorb other wavelengths and pass the energy to chlorophyll a. Some of this energy is lost on the way, so the two curves are not exactly the same.
 
 == 13.2 | Investigation of limiting factors | What holds photosynthesis back, and how to measure it.
 S: Photosynthesis goes only as fast as its slowest input allows. You should be able to read limiting-factor graphs and plan experiments with chloroplasts or whole plants.
@@ -104,6 +131,19 @@ Count bubbles, or better, measure the volume of oxygen from *Elodea* or *Cabomba
 - **Carbon dioxide**: change the concentration of sodium hydrogencarbonate.
 - **Temperature**: use a water bath. A glass tank between lamp and plant absorbs heat.
 Let the plant adjust for a few minutes before each reading, and repeat each to find a mean.
+
+## Worked example: light and distance
+Light intensity is proportional to 1 ÷ distance².
+| Distance / cm | 1 ÷ d² (× 10⁻³) | Bubbles per minute |
+| 10 | 10.0 | 40 |
+| 14 | 5.1 | 21 |
+| 20 | 2.5 | 10 |
+| 40 | 0.6 | 3 |
+The rate falls in step with intensity, so **light** is limiting here. If the rate at 10 cm and at 7 cm were the same, something else would limit it.
+Improve it: measure the **volume** of gas in a capillary tube, since bubbles differ in size, and use a cool lamp so temperature stays the same.
+
+## Growers use this
+A greenhouse grower adds carbon dioxide only by day, in bright light and warmth. At night it would do nothing, because light is limiting.
 >>>
 W: On the level part of the curve, light is no longer limiting. Say which factor could be.
 W: DCPIP is reduced by electrons from chlorophyll; it is not a food for the chloroplast.
@@ -111,9 +151,14 @@ W: Bubbles vary in size, so volume is better evidence than a count.
 M: Identify the limiting factor on a rising line :: the factor on the **x-axis**, because **increasing it increases the rate**
 M: Why the buffer is ice-cold and isotonic :: **cold** reduces **enzyme** activity; **isotonic** prevents **osmosis** that would burst chloroplasts
 C: A lamp is moved from 10 cm to 20 cm. How does light intensity change? | halves | *falls to a quarter | falls to an eighth | doubles | Intensity is proportional to 1/d².
-C: Why does temperature have little effect in dim light? | enzymes are denatured | *light is limiting, and photochemical reactions do not depend on temperature | carbon dioxide runs out | stomata close | The slowest step depends on light.
+C: Why does temperature have little effect in dim light? | enzymes are denatured | *light is limiting, and photochemical reactions do not depend on temperature | carbon dioxide runs out | the enzymes of the Calvin cycle are denatured when the light is dim | The slowest step depends on light.
 C: Which control shows that DCPIP does not fade by itself? | chloroplasts in the light | *DCPIP in the light with no chloroplasts | chloroplasts without DCPIP | leaves in water | It has everything except the chloroplasts.
 C: What does sodium hydrogencarbonate supply to pondweed? | oxygen | light | *carbon dioxide | nitrogen | It releases carbon dioxide in solution.
+C: A lamp moves from 30 cm to 10 cm. How many times brighter is the light? | 3 | 6 | 20 | *9 | (30 ÷ 10)².
+C: A graph of rate against light intensity has levelled off. What should be raised to increase the rate? | light intensity | *carbon dioxide or temperature | oxygen | distance | Light is no longer the limiting factor.
+C: Why is a cool lamp or a water screen used? | to give more light | *to keep temperature constant | to add carbon dioxide | to filter out blue light | A hot lamp changes two variables at once.
+C: DCPIP goes from blue to colourless. What has happened to it? | it has been oxidised | *it has been reduced | it has been hydrolysed | it has evaporated | It has taken electrons from the light-dependent stage.
+C: Why are chloroplasts kept in ice-cold buffer? | to freeze them | to start photosynthesis | *to slow enzymes that would damage them | to remove chlorophyll | The buffer also keeps pH and water potential steady.
 Q: [4] Describe how you would investigate the effect of light intensity on the rate of photosynthesis of an aquatic plant.
 + change the distance of the lamp :: distance|move the lamp|dimmer
 + collect or measure oxygen in a set time :: oxygen|bubbles
@@ -127,3 +172,9 @@ Q: [3] Explain why low light intensity reduces the amount of triose phosphate ma
 + in the light-dependent stage :: light dependent|photophosphorylation|photolysis
 + so less GP is reduced :: =gp|glycerate
 A: With little light there is less photophosphorylation, so less ATP and less reduced NADP are made. These are needed to reduce GP, so less GP is converted to triose phosphate.
+Q: [4] A tomato grower heats a greenhouse on a dull winter day, but growth hardly changes. Explain why, and suggest a better use of the money.
++ light is limiting :: light
++ light-dependent stage makes little ATP and reduced NADP :: atp|nadp|light-dependent
++ so enzymes of the Calvin cycle cannot work faster, or respiration rises :: calvin|respiration|enzyme
++ use lamps, then carbon dioxide or heat :: lamp|extra light|artificial
+A: On a dull day light is the limiting factor. The light-dependent stage makes little ATP and reduced NADP, so the Calvin cycle cannot go faster even when it is warm. More heat may only raise respiration. The grower should pay for lamps first.

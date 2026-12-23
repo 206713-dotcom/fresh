@@ -25,6 +25,20 @@ Sam Farber noticed that his wife, who had arthritis, found a peeler painful. The
 
 ## Social responsibility
 Ask: Is it needed? Is it safe in the hands of a child? Were the workers paid fairly? Could it offend a culture or religion? What happens if somebody misuses it?
+
+## Worked example: count who is excluded
+A jar lid needs a twist of 5 Nm. In a test group of 200 adults, the results were:
+| Can produce | People |
+| 5 Nm or more | 156 |
+| 3 to 4.9 Nm | 32 |
+| less than 3 Nm | 12 |
+**Excluded:** 44 of 200 = **22%**. If the lid needed only 3 Nm, 12 of 200 = **6%** would be excluded. One change in thread or grip brings back **16% of the market**. Inclusive design is ethics **and** business.
+
+## Unintended effects
+| Design | Hoped for | Also happened |
+| e-scooters for hire | fewer car trips | left across pavements, a danger to blind people |
+| disposable vapes | convenience | lithium cells in rubbish, fires, young users |
+Ask in every project: **who is affected but never consulted?**
 >>>
 W: Inclusive design is not only "for disabled people". A ramp also helps a parent with a pram.
 W: Do not claim that one product suits everybody. Say who could still be excluded.
@@ -33,9 +47,14 @@ M: Inclusive design :: usable by **as many people as possible** without **specia
 M: Two ways to help a user with weak grip :: **larger soft handles** and **levers instead of round knobs**
 M: One positive and one negative effect of automation :: **safer, cheaper production**; **jobs lost or changed**
 C: Which is an inclusive change to a tap? | a small round knob | *a long lever | a hidden button | red letters only | Use an elbow if you must.
-C: Why should status lights not rely on red and green only? | cost | *colour-blind users may not tell them apart | they are ugly | they use more power | Add shape or text.
+C: Why should status lights not rely on red and green only? | red and green lights are harder to buy | *colour-blind users may not tell them apart | they are ugly | they use more power | Add shape or text.
 C: Which exclusion is intended? | tiny text on a menu | *a child-resistant cap | a step at a shop door | a stiff drawer | Safety.
-C: What did Good Grips show? | special products sell badly | *design for a difficult case can improve a product for all | rubber is cheap | peelers need motors | Start from the hardest user.
+C: What did Good Grips show? | special products sell badly | *design for a difficult case can improve a product for all | products for older people always sell at a higher price | peelers need motors | Start from the hardest user.
+C: 44 of 200 people cannot open a jar. What percentage is excluded? | 44% | *22% | 11% | 78% | 44 ÷ 200.
+C: What often happens when a design is made easier for people with weak hands? | it costs ten times more | it fails safety tests | it looks medical | *it is easier for everybody | The Good Grips lesson.
+C: Which is a social effect of a product? | *families talk less at meals because of phones | the case is made from ABS and weighs 170 g | it is made of ABS | it has six screws | A change in how people live.
+C: Which feature helps a blind person to use a lift? | a brighter mirror | *raised numbers and a spoken floor | smaller buttons | red lights | Two senses besides sight.
+C: What is a stakeholder? | only the buyer | a type of joint | a shareholder only | *anyone affected by the product | Neighbours and cleaners count too.
 Q: [6] Explain how a public ticket machine could be designed to include as many users as possible.
 + height or reach for wheelchair users :: height|wheelchair|reach|knee
 + large text and contrast :: contrast|large text|large letters|font
@@ -44,6 +63,13 @@ Q: [6] Explain how a public ticket machine could be designed to include as many 
 + simple steps, clear feedback, enough time :: simple|step|time|feedback
 + different ways to pay :: cash|card|pay
 A: The screen and card slot should be at a height that a wheelchair user can reach, with knee space below. Large text with strong contrast helps people with low vision, and audio with tactile keys helps those who cannot see the screen. Symbols and a choice of languages help visitors. The machine should use simple steps, allow enough time, and accept both cash and cards.
+E: [12] "Designers are responsible for how their products are used." How far do you agree?
++ What designers can foresee
++ Examples: scooters, phones, packaging
++ Responsibility of makers, laws and users
++ Practical steps
++ Judgement
+A: The designer of a kitchen knife knows that it can wound, and is not blamed for a murder. The use was obvious and so was the choice. But few cases are so clear. Someone who designs an app with no natural end, so that a child scrolls until midnight, has not made a mistake: the effect was tested and wanted. Between these two stands the hired scooter, which was meant to reduce traffic and also lies across a pavement in front of a man with a white stick. Nobody planned it, yet an afternoon with a blind person would have revealed it. I therefore think that designers are responsible for what they intend and for what they could reasonably have found out. They share this with companies, which set the targets, with governments, which write the rules, and with users. The practical answer is not guilt but habit: ask who is missing from the test group, imagine misuse, and leave a way for people to complain.
 
 == 3.2 | Sustainable design | Think about the whole life. (Topic 5)
 S: Most of a product's effect on the environment is decided at the design stage: which material, how many parts, how long it lasts, and what happens next.
@@ -70,6 +96,17 @@ Screws or snap-fits, not glue. Few materials. Parts marked with material codes. 
 ## Materials
 **FSC** certified timber comes from responsibly managed forests. Recycled aluminium needs only about **5%** of the energy of new aluminium. **Bioplastics** such as PLA come from plants, but most need industrial composting.
 **Planned obsolescence**: a short life by design, by fashion, weak parts or the end of software updates.
+
+## Worked example: which cup?
+| Cup | Energy to make | Washing each time |
+| paper with PE lining | 0.55 MJ | 0 |
+| ceramic mug | 14 MJ | 0.18 MJ |
+(Figures simplified for the exercise.) After **n** drinks: paper uses 0.55*n*; the mug uses 14 + 0.18*n*.
+They are equal when 0.55*n* = 14 + 0.18*n*, so 0.37*n* = 14 and *n* ≈ **38**.
+**The mug is better only after about 38 uses.** So the greenest design is the one that people **keep using**. A lovely mug may be more sustainable than a dull one.
+
+## Greenwashing: spot it
+"Eco-friendly" without a number; a green leaf on a plastic bottle; "recyclable" where no local plant will take it. Ask: **compared with what? proved by whom?**
 >>>
 W: Recyclable is not the same as recycled. Check whether local collection exists.
 W: "Biodegradable" does not mean that it disappears in the sea or in a normal landfill.
@@ -79,8 +116,13 @@ M: Circular economy :: **products and materials stay in use**, so **waste is des
 M: Two features of design for disassembly :: **screws or snap-fits instead of glue** and **few, marked materials**
 C: Which stage uses most energy for an electric kettle? | packaging | *use | disposal | printing | Years of boiling.
 C: Which change is "reduce"? | a take-back scheme | *thinner walls with ribs | a repair manual | a second life as a toy | Less material.
-C: Why is mixed glued plastic hard to recycle? | it is heavy | *the materials cannot be separated easily | it is colourful | it is illegal | Keep to one kind.
-C: What does the FSC mark show? | recycled steel | *timber from responsibly managed forests | low energy use | food safety | Forest Stewardship Council.
+C: Why is mixed glued plastic hard to recycle? | it is lighter than other plastics | *the materials cannot be separated easily | it is colourful | it is illegal | Keep to one kind.
+C: What does the FSC mark show? | recycled steel | *timber from responsibly managed forests | low energy use | board made only from recycled fibres | Forest Stewardship Council.
+C: A reusable cup needs 14 MJ to make and 0.18 MJ a wash; a paper cup needs 0.55 MJ. After about how many uses is the reusable cup better? | 8 | *38 | 14 | 100 | 14 ÷ 0.37.
+C: What is greenwashing? | washing with rainwater | painting products green | *making false or empty environmental claims | recycling water | Look for evidence.
+C: Which decision reduces impact most for a product that uses power for years? | a recycled box | a green colour | *lower energy use in service | a smaller logo | Use often dominates.
+C: What is "cradle to cradle"? | a baby product | *materials return to be used again | a transport route | a safety rule | No waste at the end.
+C: Why might a heavier product be more sustainable? | weight is always good | *it may last many times longer | transport is free | it uses no energy | Divide impact by years of use.
 Q: [8] Discuss how a designer could make headphones more sustainable.
 + modular or replaceable parts, cushions, battery :: modular|replace|battery|cushion|spare
 + screws instead of glue :: screw|snap|glue
@@ -92,6 +134,13 @@ Q: [8] Discuss how a designer could make headphones more sustainable.
 + limits: cost, waterproofing, size, consumer behaviour :: cost|however|waterproof|larger|price
 A: The cushions, cable and battery wear out first, so they should be modular and easy to replace. Screws and snap-fits should be used instead of glue, so that a user can repair the headphones and a recycler can separate the parts. The band could be made from recycled aluminium, and the shells from one marked plastic. A simple timeless style encourages people to keep them for longer.
 A: Smaller card packaging reduces transport. The company could offer a take-back scheme. However, a replaceable battery can make the product larger and harder to seal against water, and stronger parts increase the price. On balance, a longer life saves most, because most of the impact comes from the materials.
+E: [12] "It is better to make things last than to make them recyclable." Discuss with reference to products.
++ Benefits of long life: impact shared over years
++ Benefits of recycling, limits of quality loss
++ Products where efficiency improves quickly
++ Repair and emotional value
++ Judgement
+A: A steel saucepan that serves for forty years has almost no yearly impact, and nobody in that time had to think about recycling it. Recycling sounds like a circle, but in practice it is a leaking one: collection takes lorries, sorting makes mistakes, and many plastics come back weaker. In general, then, long life wins. There are two important exceptions. The first is any product whose use matters more than its making. A refrigerator from 1990 that refuses to die may burn more electricity than a new one would need to be built and run. The second is packaging, which has finished its work in a week, and for which forty years would be absurd. A designer should ask how long the need lasts and match the object to it. For furniture, tools and pans I would design for repair and for affection. For a yoghurt pot I would design for easy recycling, or ask whether the pot is needed at all.
 
 == 3.3 | Health and safety | Find the hazard before it finds you. (Topic 6)
 S: Safety has two sides: people who make the product and people who use it. A risk assessment works for both.
@@ -114,6 +163,17 @@ S: Safety has two sides: people who make the product and people who use it. A ri
 
 ## Safe products
 Round edges, no small parts for children under three, no finger traps, double insulation, stable base, non-toxic finishes, clear warnings. **Standards** such as ISO, BSI or Malaysia's **SIRIM** set tests; **CE** or **UKCA** marks show the maker's claim that a product meets the law of that market.
+
+## Worked example: risk by numbers
+**Risk = likelihood (1–5) × severity (1–5).**
+| Hazard | Before | Control | After |
+| sheet spins on the drill | 4 × 4 = **16** | clamp or machine vice | 1 × 4 = **4** |
+| splinters in eyes | 3 × 4 = **12** | guard and goggles | 1 × 4 = **4** |
+| fumes from solvent cement | 3 × 3 = **9** | extraction, small amounts | 1 × 3 = **3** |
+A control usually reduces **likelihood**. To reduce **severity** you must change the process: for example a water-based adhesive in place of a solvent. That is why **elimination** comes first.
+
+## Safety designed into the product
+A lawn mower stops when the handle is released (**dead man's control**). A blender will not run with the lid off (**interlock**). A plug has pins that cannot be touched when live. Nobody has to **remember** to be safe.
 >>>
 W: Goggles are the last defence and not the first.
 W: "Be careful" is not a control measure. Say what is done.
@@ -122,9 +182,14 @@ M: Difference between hazard and risk :: a hazard **can cause harm**; risk is **
 M: Why PPE is the last choice :: it **does not remove the hazard** and depends on **people wearing it properly**
 M: Two controls for a pillar drill :: **guard in place** and **work clamped** (also hair tied back, goggles)
 C: Which control comes first in the order? | goggles | *removing the hazard | a warning sign | training | Best protection.
-C: Why are gloves dangerous at a drill? | they are hot | *they can be caught and pull the hand in | they are expensive | they hide a ring | Rotating parts.
-C: Which product feature protects a two-year-old? | bright colour | *no parts small enough to choke on | a manual | low price | Choking hazard.
+C: Why are gloves dangerous at a drill? | they make the drill turn more slowly | *they can be caught and pull the hand in | they are expensive | they hide a ring | Rotating parts.
+C: Which product feature protects a two-year-old? | bright colour | *no parts small enough to choke on | a clear set of printed instructions | low price | Choking hazard.
 C: What does a risk assessment judge? | cost | *likelihood and severity | style | speed | Two parts.
+C: Likelihood 4 and severity 4 give what risk score? | *16 | 8 | 4 | 1 | Multiply.
+C: What does a guard mostly reduce? | the severity only | *the likelihood of injury | the cost | the noise | The blade is still sharp.
+C: What is an interlock? | a label that warns the user about the moving parts | a type of screw | a warning label | *a device that stops a machine from running when a cover is open | Safety without memory.
+C: Which is elimination? | *buying the sheet ready cut | wearing goggles | adding a sign | training the user | The hazard is gone.
+C: Which toy fault is a choking hazard? | *a small part that comes off | a loud colour | a heavy base | a wooden wheel | Tested with a small-parts cylinder.
 Q: [6] Carry out a risk assessment for cutting and drilling acrylic in a school workshop. Give three hazards and a control for each.
 + sharp blade or edges :: blade|sharp|cut edges
 + control: guard, push stick, file edges :: guard|file|push stick|deburr
@@ -134,6 +199,14 @@ Q: [6] Carry out a risk assessment for cutting and drilling acrylic in a school 
 + control: clamp, tie hair back :: clamp|vice|tie
 + dust or fumes with extraction :: dust|fume|extract|ventilat
 A: Chips of acrylic can fly into the eyes, so goggles must be worn and the drill should run slowly. The sheet can be caught by the drill and spin, so it must be clamped to a piece of scrap wood that supports it. The blade and the cut edges are sharp. The guard should be in place, and the edges should be filed before the work is handled.
+Q: [6] Explain how a designer can make an electric blender safe for a family with young children.
++ interlock, lid :: interlock|lid
++ stable, non-slip base :: base|stable|non-slip|suction
++ blade covered or hard to reach :: blade|reach
++ insulation, double insulated, low voltage or sealed switches :: insulat|electric shock|sealed|double
++ no sharp edges or small parts, strong jug :: jug|shatter|small parts|sharp edges
++ clear instructions, short cable, tested to standard :: standard|instruction|cable|tested
+A: An interlock stops the motor unless the jug and lid are locked in place. The blade sits deep in the jug, where fingers cannot reach it. A wide, non-slip base keeps it from falling. The case is double insulated and the switches are sealed against liquid. The jug is a tough plastic that does not shatter. A short cable cannot be pulled down by a child, and the whole product is tested to a safety standard.
 
 == 3.4 | Aesthetics | Why one form feels right. (Topic 7)
 S: Aesthetics is how a product appeals to the senses. You can analyse it with the same precision as strength.
@@ -160,6 +233,16 @@ Form can **signal** use: a groove invites a finger, a flat plate says "push", a 
 
 ## Other senses
 The click of a switch, the weight of a pen, the smell of wood, the sound of a car door. Makers design these too.
+
+## Worked example: proportion in numbers
+The **golden ratio** is about 1 : 1.618. A front 100 mm wide would be about **162 mm** tall.
+**Rule of thirds:** divide a 150 mm panel into three bands of 50 mm. Put the display line at 50 mm, not at 75.
+These are **starting points, not laws**. Test three versions side by side: 100 × 100, 100 × 130 and 100 × 162. Ask ten users which one looks *calm*, which *strong*. Then you have **evidence** about aesthetics.
+
+## Write about beauty without the word "nice"
+| Empty | Useful |
+| "The colour is attractive." | "One orange button on a grey body draws the eye to the only control that matters." |
+| "It looks modern." | "Thin edges and hidden screws make it seem lighter than its 2 kg." |
 >>>
 W: "It looks nice" is an opinion. Say which element does what to which user.
 W: Decoration that makes cleaning or use harder is a weakness.
@@ -169,8 +252,13 @@ M: Harmony and contrast :: harmony makes parts **belong together**; contrast mak
 M: How form can signal use :: a shape **suggests the action**, for example a **flat plate for push**
 C: Which pair is complementary? | blue and green | *blue and orange | red and pink | yellow and cream | Opposite on the wheel.
 C: What does an asymmetrical design need to feel stable? | more colours | *visual balance | a mirror | exact halves | Different, but equal in weight.
-C: Which sentence is an aesthetic analysis? | It is lovely. | *The matt surface and soft radii make the medical device look calm and safe. | It costs little. | It was made in 2020. | Element, effect, user.
+C: Which sentence is an aesthetic analysis? | The device was made in 2020 and costs less than its rivals. | *The matt surface and soft radii make the medical device look calm and safe. | It costs little. | It was made in 2020. | Element, effect, user.
 C: What is saturation? | lightness | *strength of a colour | temperature | texture | Pale or vivid.
+C: A front is 100 mm wide. How tall is it in the golden ratio? | about 200 mm | *about 162 mm | about 131 mm | about 116 mm | 100 × 1.618.
+C: What does one bright control on a grey body do? | saves paint | *shows the user where to act | hides the control | makes it heavier | Contrast guides.
+C: Which colours are analogous? | red, green | *blue, blue-green, green | black, white | yellow, violet | Neighbours on the wheel.
+C: What makes a heavy object seem lighter? | *thin edges and a shadow gap at the base | a dark, wide base | thick corners | a wide dark base and thick corners | Visual weight.
+C: How can opinions about appearance become evidence? | ask only yourself | *test versions with several users and record answers | ask one friend which version they like best | copy a competitor | Count and compare.
 Q: [5] Analyse how aesthetics could be used in a first camera for young children.
 + bright, contrasting colours :: bright|contrast|colour
 + rounded organic form :: round|curve|organic|soft
@@ -179,6 +267,13 @@ Q: [5] Analyse how aesthetics could be used in a first camera for young children
 + sound or feedback :: sound|click
 + effect: friendly, attractive, not frightening :: friendly|fun|toy|appeal|face
 A: The body could have a rounded, chunky form with two lenses like eyes, so it looks friendly. Bright colours attract children, and one contrasting colour shows where to press. Large buttons suit the proportions of a toy. A soft rubber texture feels pleasant and gives grip. A clear click gives satisfaction and tells the child that the picture was taken.
+E: [12] "Good looks are more important than good function in selling a product." Discuss.
++ First impression in shop or online
++ Function and reviews, repeat sales
++ Product types differ
++ Looks as communication of function
++ Judgement
+A: Online, a buyer sees a picture for two seconds before reading a word. At that moment appearance is all that exists, and a good chair with a bad photograph will not be sat on. So looks win the first sale. They do not win the second. A beautiful juicer that spits at the cook becomes a story told to friends, and today friends include thousands of readers of reviews. The importance of each also depends on the object. Nobody chooses a hip implant for its colour, while a vase has little to offer except its form. More interesting is the idea that the two are not rivals. A clean edge can say "easy to wipe", and a wide foot can say "I shall not fall". In such cases the look is the function, explained without words. I would conclude that good looks sell the promise and good function keeps it, and a company that hopes to exist next year needs both.
 
 == 3.5 | Ergonomics and anthropometrics | Fit the product to the person. (Topic 7)
 S: Ergonomics studies how people and products work together. Anthropometrics supplies the measurements.
@@ -204,6 +299,17 @@ Measurements of a population form a bell-shaped curve. The **5th percentile** is
 
 ## Take care with data
 Tables differ by **country, age and sex**, and they become old. Add an allowance for shoes, clothes and gloves.
+
+## Worked example: percentiles with numbers
+**Popliteal height** (floor to the back of the knee) for a group: mean 440 mm, standard deviation 25 mm. For a normal spread, the 5th and 95th percentiles are **1.64** standard deviations away.
+| | Working | Result |
+| 5th | 440 − 1.64 × 25 | **399 mm** |
+| 95th | 440 + 1.64 × 25 | **481 mm** |
+| shoe allowance | + 25 mm | **424 to 506 mm** |
+**Fixed seat:** about 424 mm, so that short users' feet reach the floor. **Adjustable:** a range of 424 to 506 mm, that is **82 mm** of travel, for 90% of users.
+
+## Reach, clearance, strength
+**Reach:** design for the **smallest** (5th). **Clearance:** for the **largest** (95th). **Force to operate:** for the **weakest**. **Load to carry:** for the **heaviest**.
 >>>
 W: The 50th percentile does not suit most people. For reach it fails half of them.
 W: Anthropometrics is data; ergonomics is the use of it, together with comfort and thinking.
@@ -215,6 +321,11 @@ C: Which percentile sets the height of a high shelf? | 95th | 50th | *5th | 100t
 C: Which design avoids choosing one size? | thick cushion | *an adjustable seat | a taller door | a printed label | 5th to 95th.
 C: Which measurement matters for seat height? | shoulder width | *lower leg length | arm span | head height | Popliteal height.
 C: Why might an old data table mislead? | paper fades | *body sizes change over time | units change | it is secret | Populations grow.
+C: Mean 440 mm, standard deviation 25 mm. What is the 95th percentile? | about 465 mm | *about 481 mm | about 440 mm | about 399 mm | Add 1.64 × 25.
+C: Whose strength should decide the force of a brake lever? | *the weakest expected user | the strongest | the average | the designer | Everyone must be able to stop.
+C: Whose weight should decide the strength of a chair? | the average | the lightest | *the heaviest expected user | a child | Then add a safety factor.
+C: A range from the 5th to the 95th percentile covers how many users? | 95% | *90% | 100% | 50% | Five per cent are left out at each end.
+C: What is the danger of designing for the "average person"? | it costs too much | *it may suit very few in every measurement | it will be too expensive to manufacture | it is too large | Nobody is average in everything.
 Q: [6] Explain how anthropometric data would be used in the design of a school chair for students aged 11 to 16.
 + seat height from lower leg length :: lower leg|popliteal|seat height|leg length
 + width or depth from hip or thigh :: hip|thigh|width|depth
@@ -224,3 +335,11 @@ Q: [6] Explain how anthropometric data would be used in the design of a school c
 + back support or posture, comfort :: back|posture|comfort
 + test with real students :: test|trial|prototype
 A: The designer would use data for the lower leg length to set the seat height, and hip width and thigh length to set its width and depth. The data must be for the right age group and population. Students between 11 and 16 differ greatly, so the range from the 5th to the 95th percentile is needed. One height cannot suit everybody, so the chair could be adjustable or made in several sizes. The back should support good posture, and a prototype should be tested with real students.
+Q: [6] A company designs a computer mouse for adults. Explain how it should use anthropometric data and user trials.
++ hand length and breadth :: hand|palm|finger
++ percentiles, 5th to 95th or several sizes :: percentile|5th|95th|sizes
++ left-handed users :: left
++ button force for weak fingers :: force|press|strength
++ foam or clay models tested by users :: foam|clay|model|prototype
++ long use, wrist angle, comfort recorded :: wrist|long|comfort|hour|strain
+A: Data on hand length and breadth give the size of the body, using the 5th to the 95th percentile, or two sizes may be offered. The button force must suit weak fingers. Left-handed people need a symmetrical shape or a version of their own. Foam models of several shapes should be tried by users with different hands. The trial should last for an hour or more, and comfort and wrist angle should be recorded, because strain appears only after long use.

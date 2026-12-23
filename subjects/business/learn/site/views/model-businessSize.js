@@ -25,7 +25,7 @@
   let uid = 0;
 
   function cv(canvas, h) { const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.max(280, canvas.clientWidth || canvas.parentElement.clientWidth || 600); canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
-  function txt(g, s, x, y, col, px, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+  function txt(g, s, x, y, col, px, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
   function rr(g, x, y, w, h, r, col, a = 1) { if (w <= 0) return; g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, Math.min(r, h / 2, w / 2)); else g.rect(x, y, w, h); g.fill(); g.restore(); }
 
   window.Models.register('businessSize', 'Measuring business size', function (root) {
@@ -65,7 +65,7 @@
       g.clearRect(0, 0, w, h);
       const small = w < 480, top = 8, gh = (h - 16) / 3;
       /* Right-hand reserve keeps the value label inside the canvas even when a bar is at full scale. */
-      const x0 = small ? 24 : 140, rpad = small ? 8 : 12, res = small ? 56 : 62;
+      const x0 = small ? 24 : 158, rpad = small ? 8 : 12, res = small ? 56 : 62;
       const maxW = Math.max(40, w - x0 - rpad - res), barH = small ? 22 : 24;
       measures().forEach((d, i) => {
         const gy = top + i * gh, mid = gy + gh / 2, r = cm(d.a, d.b), win = r > 0 ? 'A' : r < 0 ? 'B' : '';

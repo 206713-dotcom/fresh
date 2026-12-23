@@ -1,4 +1,4 @@
-/* Fresh Geography: the drawing kit and the land on the first screen. One landscape holds the course: each topic is a place in it (GeoArt.places).
+/* Fresh Geography: the drawing kit and the land on the first screen. One landscape holds the course.
    GeoArt.land(viewBox) returns the whole land as SVG text; js/scenes.js draws each topic's own scenes with the same kit.
    Light always comes from the upper left, the wind blows in from the sea on the left (so rain falls on the near side of the mountains and the ash drifts right). */
 (function (root) {
@@ -161,7 +161,5 @@
   }
   const defs = '<defs><linearGradient id="§sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3a43"/><stop offset=".5" stop-color="#0f4a53"/><stop offset=".72" stop-color="#237278"/><stop offset=".86" stop-color="#7fb3a3"/><stop offset="1" stop-color="#f4d9a2"/></linearGradient><linearGradient id="§glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d99a" stop-opacity="0"/><stop offset="1" stop-color="#f9dfa6" stop-opacity=".75"/></linearGradient><linearGradient id="§sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa8a2"/><stop offset=".1" stop-color="#2b7f86"/><stop offset=".4" stop-color="#145a65"/></linearGradient></defs>';
   const wrap = (box, body, o = '') => { const id = 'ga' + (++uid) + '-'; return `<svg viewBox="${box}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" ${o}>${(defs + body).replace(/§/g, id)}</svg>`; };
-  // where each topic is on the land: [address, number, name, x, y]
-  const places = [['paper1-t1', '1', 'Rivers', 1040, 652], ['paper1-t2', '2', 'Coasts', 424, 772], ['paper1-t3', '3', 'Ecosystems', 1450, 836], ['paper1-t4', '4', 'Tectonic hazards', 1330, 446], ['paper1-t5', '5', 'Climate change', 998, 428], ['paper2-t6', '6', 'Populations', 1030, 748], ['paper2-t7', '7', 'Towns and cities', 1236, 556], ['paper2-t8', '8', 'Development', 1272, 728], ['paper2-t9', '9', 'Economies', 706, 734], ['paper2-t10', '10', 'Food and energy', 1500, 650]];
-  root.GeoArt = { K, wrap, places, land: (box = '0 0 1600 900', o) => wrap(box, draw(), o) };
+  root.GeoArt = { K, wrap, land: (box = '0 0 1600 900', o) => wrap(box, draw(), o) };
 })(window);

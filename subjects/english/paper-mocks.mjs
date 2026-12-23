@@ -22,12 +22,11 @@ function readPaper(read, paper) {
 
 export function mountPaperMocks(host, read, write, questionExamActive) {
   host.innerHTML = `
-    <p>${paperMocks.length} original practice papers for the 2027–2029 format. Each paper has 80 marks and one two-hour timer.</p>
-    <div class="ls-covers" data-covers role="group" aria-label="Paper 1 or Paper 2">
-      <button type="button" data-kind="p1" data-part="p1q1"><span aria-hidden="true">1</span><span><b>Paper 1</b><small>Reading. Three texts, four questions of 20 marks.</small></span></button>
-      <button type="button" data-kind="p2" data-part="p2q1b"><span aria-hidden="true">2</span><span><b>Paper 2</b><small>Directed writing, 40 marks, and one composition, 40 marks.</small></span></button>
+    <div class="mock-covers" data-covers role="group" aria-label="Paper 1 or Paper 2">
+      <button type="button" class="ps-cta-card panel" data-kind="p1" data-part="p1q1">${window.EnglishArt?.pic('clock', '1') ?? ''}<b>Paper 1: Reading</b><span>Three texts, four questions of 20 marks.</span></button>
+      <button type="button" class="ps-cta-card panel" data-kind="p2" data-part="p2q1b">${window.EnglishArt?.pic('clock', '2') ?? ''}<b>Paper 2: Writing</b><span>Directed writing, 40 marks, and one composition, 40 marks.</span></button>
     </div>
-    <div class="actions">
+    <div class="actions pick panel mock-bar">
       <label>Choose a paper <select data-paper></select></label>
       <button type="button" data-start>Start paper</button>
       <span data-clock role="timer" aria-label="Paper time remaining" hidden></span>
@@ -40,12 +39,12 @@ export function mountPaperMocks(host, read, write, questionExamActive) {
     <div data-paper-workspace hidden>
       <label hidden>Question <select data-question></select></label>
       <div class="workspace">
-        <article class="panel">
+        <article class="panel pad">
           <h3 data-question-title></h3><div data-question-prompt id="mock-question-prompt" class="paper-text"></div>
           <fieldset data-composition hidden><legend>Choose one composition title</legend></fieldset>
           <div data-paper-sources></div>
         </article>
-        <article class="panel">
+        <article class="panel pad">
           <label data-paper-answer-label for="mock-paper-answer">Your response</label>
           <textarea id="mock-paper-answer" rows="12" maxlength="9000"></textarea>
           <output data-paper-words for="mock-paper-answer"></output>
@@ -110,12 +109,11 @@ export function mountPaperMocks(host, read, write, questionExamActive) {
       const [name, part, art] = PART[paper.kind][item.id] || [item.id, 'all', 'clock'];
       const row = document.createElement('li'), card = document.createElement(attempt ? 'button' : 'span');
       row.dataset.part = part;
-      const pic = document.createElement('span');
-      pic.className = 'ls-pic';
-      pic.innerHTML = window.EnglishArt?.tile(art, undefined, true) ?? '';
+      card.className = 'panel';
+      card.innerHTML = window.EnglishArt?.pic(art) ?? '';
       const text = (tag, value) => Object.assign(document.createElement(tag), {textContent:value});
       const given = attempt?.marks[item.id];
-      card.append(pic, text('i', name), text('b', item.title), text('small', !attempt || active() || given === undefined ? item.marks + ' marks' : given + '/' + item.marks));
+      card.append(text('i', name), text('b', item.title), text('small', !attempt || active() || given === undefined ? item.marks + ' marks' : given + '/' + item.marks));
       if (attempt) {
         card.type = 'button';
         card.setAttribute('aria-pressed', String(item.id === question.id));

@@ -39,9 +39,9 @@ ART['t08-potometer'] = (() => {
   b += L(118, 186, 'end', 138, 182, 'rubber bung', {note: 'airtight seal'});
   b += L(118, 296, 'end', 150, 290, 'water', {note: 'no air in the tubes'});
   b += L(286, 196, 'start', 268, 214, 'reservoir', {note: 'with tap: opened'}) + N(286, 228, 'to reset the bubble', 'start');
-  b += L(380, 382, 'start', 400, 320, 'capillary tube');
-  b += L(536, 386, 'start', 484, 314, 'air bubble');
-  b += L(410, 414, 'start', 420, 342, 'scale in mm');
+  b += L(334, 382, 'start', 390, 318, 'capillary tube');
+  b += L(516, 386, 'start', 484, 314, 'air bubble');
+  b += L(446, 414, 'start', 440, 342, 'scale in mm');
   b += L(641, 446, 'middle', 641, 418, 'beaker of water');
   // reading it
   b += `<rect x="420" y="30" width="284" height="196" rx="14" fill="#f4f9fc" stroke="#c6dbe8" stroke-width="1.2"/>`;

@@ -1,8 +1,7 @@
 // The drawings of the Computer Science site: one circuit board in isometric view, a part for each of the ten topics.
 // Everything is drawn from the small kit below, lit from the left, so that every part belongs to the same board.
-//   art(name)          one part on its plate: '1' to '10', or cards, terms, tools, test, guided, exam, class, runner, notes, python
-//   board({href, of})  the whole board; each part links to its topic, and its track fills up with the student's mastery
-// Colours for the pages (the field behind a drawing) are in look.css as --f; TOPIC here is the same list.
+//   art(name, field, class)   one part on its plate: '1' to '10', or cards, terms, tools, test, guided, exam, class, runner, notes, python, igcse
+// TOPIC is also the colour of each topic's page (--hue, set by page.js).
 export const TOPIC = {1: '#0a7566', 2: '#0b6a8c', 3: '#276f38', 4: '#4650ac', 5: '#1b5cb4', 6: '#5d6812', 7: '#a44217', 8: '#8d3672', 9: '#875d06', 10: '#ab2f45'};
 const DEEP = '#0c4a3f', IVORY = '#f7f2e2', INK = '#0d2b27', GOLD = '#f2b340', MINT = '#7ce3c1', STEEL = '#cfdcd8';
 
@@ -101,68 +100,105 @@ const PARTS = {
   notes: c => box(1.3, 1.2, Z, 6.6, 7.8, .3, STEEL, .5) + box(1.8, .9, Z + .3, 6.6, 7.8, .3, IVORY) + top(1.8, .9, Z + .6, R(.7, .8, 3.4, .5, INK, .2) + R(.55, 2.1, 4.6, .72, GOLD, .15) + [2.35, 3.4, 4.3, 5.2, 6.1].map((y, i) => R(.7, y, [4.2, 5.1, 4.4, 5, 3][i], .26, INK, .13, ' opacity=".6"')).join('')) + box(7.4, 5.2, Z + .6, .9, 3.6, .7, GOLD, .7) + box(7.4, 8.8, Z + .6, .9, .6, .7, INK),
   python: () => laptop([[.4, 1.3, GOLD], [2, 1.6, '#f7f2e2']], [[1, 2, '#8fc6ff'], [3.3, 1.2, MINT]], [[1, 3.2, '#f7f2e2']], [[.4, 1.6, GOLD]], [[1, 2.4, '#8fc6ff']]),
 };
+// one small drawing for each simulation and calculator, in the same hand (name: s- and its id)
+const word = (x, y, t, size, c = INK) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Jost, sans-serif" font-weight="600" font-size="${size}" fill="${c}">${t}</text>`;
+const sheet = (x, y, w, d, inner) => box(x, y, Z, w, d, .35, IVORY, .5) + top(x, y, Z + .35, inner);
+const bars = (list, c) => list.map(([h, k], i) => box(.9 + i * 1.42, 4.1, Z, 1.12, 1.5, h, k || lit(c, .55), 1.6)).join('');
+Object.assign(PARTS, {
+  's-binary': PARTS.tools, 's-packets': PARTS[2], 's-fde': PARTS[3], 's-gates': PARTS[10],
+  // a picture made of pixels
+  's-images': () => { const rows = ['sssssss', 'swwssys', 'sssssss', 'ssgssss', 'sgggsgs', 'gggggGG', 'GGGGGGG'], K = {s: '#79b8f0', w: '#ffffff', y: GOLD, g: '#3f9d6a', G: '#2c7a50'}; return rows.map((r, y) => [...r].map((k, x) => box(1 + x * 1.15, 1 + y * 1.15, Z, 1.08, 1.08, k === 's' ? .45 : k === 'y' || k === 'w' ? 1 : .8, K[k])).join('')).join(''); },
+  // a long row of pixels becomes three short blocks
+  's-compression': c => ['#ff8f70', '#ff8f70', '#ff8f70', '#ff8f70', MINT, MINT, GOLD, GOLD].map((k, i) => box(.9 + i * 1.04, 1.5, Z, .96, 1.9, .6, k, .6)).join('') + top(0, 0, Z, L('M5 4.3V5.5M4.3 5L5 5.7L5.7 5', '#fff', .26)) + [['4', '#ff8f70'], ['2', MINT], ['2', GOLD]].map(([n, k], i) => box(1.3 + i * 2.6, 6.3, Z, 2.1, 2.1, 1.3, k, 1.3) + top(1.3 + i * 2.6, 6.3, Z + 1.3, word(1.05, 1.6, n, 1.6))).join(''),
+  // a byte with one bit flipped on the way
+  's-errors': () => [...'01101001'].map((b, i) => { const X = 1.1 + (i % 4) * 2, Y = 2.1 + (i > 3 ? 2.9 : 0), bad = i === 6, h = bad ? 1.8 : .7; return box(X, Y, Z, 1.75, 2.4, h, bad ? '#f0674f' : IVORY, h) + top(X, Y, Z + h, (b === '1' ? one : zero)(.88, 1.2, bad ? '#fff' : INK, .26)); }).join(''),
+  // a padlock on a chip
+  's-encrypt': () => { const [x, y] = P(5, 5.5, Z + 4), s = (k, w) => `<path d="M${x - 33} ${y + 4}V${y - 26}a33 33 0 0 1 66 0V${y + 4}" fill="none" stroke="${k}" stroke-width="${w}"/>`; return shade(quad(2.2, 3.8, 5.6, 3.4), Z, 3.6, .3) + s('#8fa5a2', 15) + s('#e6efec', 8) + box(2.2, 3.8, Z, 5.6, 3.4, 3.7, GOLD) + left(2.2, 7.2, Z + 3.7, `<circle cx="2.8" cy="1.5" r=".55" fill="${INK}"/><path d="M2.5 1.6H3.1L3.3 2.8H2.3Z" fill="${INK}"/>`); },
+  's-sort': c => bars([[1.6], [3.1], [5, GOLD], [3.8, GOLD], [5.6], [6.3]], c),
+  's-search': c => [0, 1, 2, 3, 4, 5].map(i => box(.8 + i * 1.42, 4, Z, 1.2, 2.2, i === 3 ? 1.9 : .9, i === 3 ? GOLD : IVORY, .9) + top(.8 + i * 1.42, 4, Z + (i === 3 ? 1.9 : .9), word(.6, 1.45, [3, 8, 12, 17, 24, 31][i], .92))).join('') + (() => { const [x, y] = P(5.7, 5, Z + 3.4); return L(`M${x + 24} ${y + 24}L${x + 50} ${y + 50}`, INK, 12) + `<circle cx="${x}" cy="${y}" r="31" fill="#dff3ff" fill-opacity=".28" stroke="${INK}" stroke-width="8"/><circle cx="${x}" cy="${y}" r="31" fill="none" stroke="#e6efec" stroke-width="3"/>`; })(),
+  's-trace': c => sheet(1, 1, 8, 8, R(0, 0, 8, 1.6, c, .1) + R(0, 4.8, 8, 1.6, lit(GOLD, .35)) + L('M0 3.2H8M0 4.8H8M0 6.4H8M2.67 0V8M5.33 0V8', INK, .09, ' opacity=".5"') + ['x', 'i', 'OUT'].map((t, i) => word(1.33 + i * 2.67, 1.15, t, 1, '#fff')).join('') + [[1, 2.8, '2'], [4, 2.8, '1'], [1, 4.4, '4'], [4, 4.4, '2'], [1, 6, '8'], [4, 6, '3'], [6.67, 6, '8']].map(([x, y, t]) => word(x + .3, y, t, 1.05)).join('')),
+  's-logic': c => sheet(1, 1, 8, 8, R(0, 0, 8, 1.6, INK, .1) + ['A', 'B', 'X'].map((t, i) => word(1.33 + i * 2.67, 1.18, t, 1.1, '#fff')).join('') + [0, 1, 2, 3].map(r => [r >> 1, r & 1, r === 3 ? 1 : 0].map((b, i) => `<circle cx="${1.33 + i * 2.67}" cy="${2.4 + r * 1.6}" r=".56" fill="${b ? (i === 2 ? GOLD : MINT) : '#d9d3bf'}"/>` + word(1.33 + i * 2.67, 2.76 + r * 1.6, b, .98)).join('')).join('')),
+  // the same number three ways
+  's-convert': () => [[.9, .9, 'B5', MINT, 1.9], [5.3, .9, '181', IVORY, 1.5]].map(([x, y, t, k, z]) => box(x, y, Z, 3.8, 3.4, 1.4, k, 1.4) + top(x, y, Z + 1.4, word(1.9, 2.25, t, z))).join('') + box(.9, 5.5, Z, 8.2, 3, 1.4, GOLD, 1.4) + top(.9, 5.5, Z + 1.4, word(4.1, 1.95, '1011 0101', 1.5)),
+  's-add': c => ['0101', '0011', '1000'].map((row, y) => [...row].map((b, x) => { const X = 1.2 + x * 1.95, Y = .9 + y * 2.75 + (y === 2 ? .5 : 0), h = y === 2 ? 1.5 : .7; return box(X, Y, Z, 1.7, 2.1, h, y === 2 ? GOLD : IVORY, h) + top(X, Y, Z + h, (b === '1' ? one : zero)(.85, 1.05, INK, .24)); }).join('')).join(''),
+  's-twos': () => box(.9, 1, Z, 4.6, 3.6, 1.7, MINT, 1.7) + top(.9, 1, Z + 1.7, word(2.25, 2.4, '+75', 1.9)) + box(4.4, 5.3, Z, 4.6, 3.6, .8, '#ff8f70', .8) + top(4.4, 5.3, Z + .8, word(2.25, 2.4, '−75', 1.9)) + top(0, 0, Z, L('M3.2 5.4V7.1H4M7 4.6V3H6', '#fff', .2)),
+  's-filesize': () => [['GB', 4.4, GOLD, .9], ['MB', 2.2, MINT, 3.8], ['KB', .8, IVORY, 6.7]].map(([t, h, k, x]) => box(x, 3.2, Z, 2.4, 3.6, h, k, 2) + top(x, 3.2, Z + h, word(1.2, 2.2, t, 1.35))).join(''),
+});
+// one for each lesson that has no drawing above (name: l- and the lesson's number); the rest share one, see LESSON
+const CORAL = '#ff8f70', gate = (x, y, w, d, t, size) => prism([[x, y], [x + w * .4, y], ...ring(x + w * .4, y + d / 2, d / 2, 20, -1.5708, 1.5708), [x + w * .4, y + d], [x, y + d]], Z, 1.1, IVORY, 1.1) + top(0, 0, Z + 1.1, word(x + w * .42, y + d / 2 + size * .35, t, size));
+Object.assign(PARTS, {
+  // a printer at work, and a keyboard
+  'l-3.2': () => box(2.2, .9, Z, 6, 3.6, 2.2, STEEL, 1.8) + top(2.2, .9, Z + 2.2, R(.7, .5, 4.6, 1.1, INK, .2)) + box(3, 1.2, Z + 2.2, 4.4, .16, 2.3, IVORY) + left(2.2, 4.5, Z + 2.2, R(.6, .9, 4.8, .5, INK, .1) + `<circle cx="5.4" cy=".45" r=".18" fill="${MINT}"/>`) + box(2.9, 4.5, Z + .5, 4.6, 1.5, .12, IVORY) + top(2.9, 4.5, Z + .62, R(.4, .35, 3, .22, INK, .1, ' opacity=".5"') + R(.4, .8, 2.2, .22, INK, .1, ' opacity=".5"')) + box(1, 6.7, Z, 6.2, 2.4, .35, INK, .4) + top(1, 6.7, Z + .35, [0, 1, 2].map(r => Array.from({length: 9}, (_, k) => R(.25 + k * .64, .25 + r * .66, .5, .5, r === 1 && k === 4 ? GOLD : '#dfe9e5', .08)).join('')).join('')) + disc(8.4, 7.9, Z, .75, .5, IVORY, .5),
+  // memory in its slots, and a disc
+  'l-3.3': () => [1, 2.5, 4].map((y, i) => box(.8, y, Z, 8.4, .5, 2.7, i === 1 ? '#1e8a72' : '#14685a', 2) + left(.8, y + .5, Z + 2.7, Array.from({length: 5}, (_, k) => R(.4 + k * 1.58, .45, 1.2, 1.2, '#06231d', .1)).join('') + R(.2, 2.25, 8, .35, GOLD))).join('') + disc(6.6, 7.3, Z, 2, .3, STEEL, .5) + top(6.6, 7.3, Z + .3, `<circle r="1.5" fill="none" stroke="#9fc4ff" stroke-width=".5"/><circle r=".6" fill="${INK}"/>`),
+  // a router
+  'l-3.4': () => { const rod = x => { const a = P(x, 3, Z + 1.5), b = P(x, 3, Z + 6.2); return L(`M${a.join(' ')}V${b[1]}`, INK, 8) + L(`M${a[0] - 1.6} ${a[1]}V${b[1]}`, '#6f8d88', 2) + `<path d="M${b[0] - 17} ${b[1] - 9}a24 24 0 0 1 34 0M${b[0] - 27} ${b[1] - 19}a38 38 0 0 1 54 0" fill="none" stroke="${MINT}" stroke-width="4.5" stroke-linecap="round"/>`; };
+    return rod(2.6) + rod(7.6) + box(1.2, 3, Z, 7.8, 4.6, 1.5, IVORY, 1.5) + left(1.2, 7.6, Z + 1.5, [0, 1, 2, 3].map(i => R(.7 + i * 1.25, .45, .85, .7, INK, .1)).join('') + `<circle cx="6.3" cy=".8" r=".2" fill="${GOLD}"/><circle cx="7" cy=".8" r=".2" fill="#2fb36e"/>`) + top(1.2, 3, Z + 1.5, R(.7, .6, 6.4, 3.4, 'none', .4, ` stroke="${INK}" stroke-width=".12" opacity=".3"`)) + top(0, 0, Z, L('M2.4 7.8V10M3.6 7.8V9.2H6V10', GOLD, .26)); },
+  // a program turned into machine code
+  'l-4.2': () => box(.8, 1, Z, 4.2, 7.6, .4, INK, .5) + top(.8, 1, Z + .4, [[.5, 1.9, CORAL], [.5, 2.9, MINT], [1.1, 2.3, GOLD], [1.1, 1.6, IVORY], [.5, 2.4, CORAL], [.5, 1.4, MINT]].map(([x, w, k], i) => R(x, .8 + i * 1.08, w, .42, k, .2)).join('')) + top(0, 0, Z, L('M5.3 4.9H6.3M5.9 4.3L6.5 4.9L5.9 5.5', '#fff', .28)) + ['01', '10', '11'].flatMap((r, y) => [...r].map((b, x) => box(6.7 + x * 1.3, 1.6 + y * 2.3, Z, 1.15, 1.9, b === '1' ? 1.5 : .6, b === '1' ? GOLD : IVORY, .8) + top(6.7 + x * 1.3, 1.6 + y * 2.3, Z + (b === '1' ? 1.5 : .6), (b === '1' ? one : zero)(.57, .95, INK, .22)))).join(''),
+  // coins, and the chain of blocks that records them
+  'l-5.2': () => [0, 1, 2].map(i => (i ? top(0, 0, Z, L(`M${.9 + i * 2.8} 7.4H${1.7 + i * 2.8}`, '#fff', .34)) : '') + box(.9 + i * 2.9, 6.3, Z, 2.1, 2.2, 1.4, [IVORY, MINT, IVORY][i], 1.4) + left(.9 + i * 2.9, 8.5, Z + 1.4, R(.3, .35, 1.5, .2, INK, .1, ' opacity=".6"') + R(.3, .8, 1, .2, INK, .1, ' opacity=".6"'))).join('') + [[3.2, 3.2, 5], [6.9, 2.7, 3]].map(([x, y, n]) => Array.from({length: n}, (_, i) => disc(x, y, Z + i * .55, 1.75, .5, i % 2 ? '#e0a02c' : GOLD, i ? 0 : 1.6)).join('') + top(x, y, Z + (n - 1) * .55 + .5, `<circle r="1.3" fill="none" stroke="#8a5a08" stroke-width=".14"/>` + word(0, .55, '1', 1.6, '#8a5a08'))).join(''),
+  // a firewall in front of a machine
+  'l-5.3': () => box(2.4, 1, Z, 5.2, 3.4, 2.6, STEEL, 2) + left(2.4, 4.4, Z + 2.6, R(.5, .5, 4.2, .3, INK, .1) + R(.5, 1.1, 4.2, .3, INK, .1)) + top(2.4, 1, Z + 2.6, L('M1.8 1.7L2.5 2.4L3.7 1.1', '#1c8a56', .4)) + [0, 1, 2, 3].map(r => { let o = '', x = .6; const step = 2.2; for (let i = 0; i < 5; i++) { const w = r % 2 && (i === 0 || i === 4) ? 1.05 : step - .05; if (!(r % 2) && i > 3) break; o += box(x, 6.7, Z + r * .95, w, 1.2, .9, (i + r) % 3 ? '#e8694c' : '#f58a63', r || i ? 0 : 0); x += w + .06; } return (r ? '' : shade(quad(.6, 6.7, 8.8, 1.2), Z, 3, .28)) + o; }).join(''),
+  // a greenhouse that looks after itself
+  'l-6.1': () => { const face = (p, o) => poly(p, '#dff7ff', ` opacity="${o}" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"`), h = Z + 3.2, r = Z + 5; const leaf = (x, y, k) => { const [a, b] = P(x, y, Z + .8); return `<path d="M${a} ${b}V${b - 26}" stroke="#2f7d46" stroke-width="4"/><path d="M${a} ${b - 14}c-20 -2 -24 -16 -24 -22c14 0 24 8 24 22zM${a} ${b - 20}c18 -2 24 -16 24 -24c-14 0 -24 10 -24 24z" fill="${k}"/>`; };
+    return box(1.4, 1.4, Z, 7.2, 6.4, .6, '#7a4f2c', 1.4) + leaf(3.4, 3.4, '#4fb86d') + leaf(6.4, 3.6, '#3f9d5a') + leaf(3.6, 6, '#3f9d5a') + leaf(6.6, 6.2, '#4fb86d') + face([P(8.6, 1.4, Z + .6), P(8.6, 7.8, Z + .6), P(8.6, 7.8, h), P(8.6, 4.6, r), P(8.6, 1.4, h)], .32) + face([P(1.4, 7.8, Z + .6), P(8.6, 7.8, Z + .6), P(8.6, 7.8, h), P(1.4, 7.8, h)], .3) + face([P(1.4, 7.8, h), P(8.6, 7.8, h), P(8.6, 4.6, r), P(1.4, 4.6, r)], .42) + L(`M${P(3.8, 7.8, Z + .6).join(' ')}L${P(3.8, 7.8, h).join(' ')}L${P(3.8, 4.6, r).join(' ')}M${P(6.2, 7.8, Z + .6).join(' ')}L${P(6.2, 7.8, h).join(' ')}L${P(6.2, 4.6, r).join(' ')}`, '#fff', 2.2) + box(1, 8.6, Z, 2.6, 1, .9, INK, .6) + left(1, 9.6, Z + .9, R(.3, .25, 1.2, .4, MINT, .1) + `<circle cx="2" cy=".45" r=".17" fill="${GOLD}"/>`); },
+  // a small neural network
+  'l-6.3': () => { const A = [[1.7, 2.6], [1.7, 5], [1.7, 7.4]], B = [[5, 1.5], [5, 3.9], [5, 6.3], [5, 8.6]], D = [[8.3, 3.8], [8.3, 6.4]], j = (a, b) => a.map(p => b.map(q => `M${p.join(' ')}L${q.join(' ')}`).join('')).join(''); return top(0, 0, Z, L(j(A, B) + j(B, D), '#fff', .1, ' opacity=".75"') + L('M1.7 5L5 3.9L8.3 3.8', GOLD, .26)) + [...A.map(p => [p, IVORY]), ...B.map(p => [p, MINT]), ...D.map(p => [p, GOLD])].sort((a, b) => a[0][0] + a[0][1] - b[0][0] - b[0][1]).map(([p, k]) => disc(...p, Z, .85, .9, k, .9)).join(''); },
+  // the four stages, one after another and round again
+  'l-7.1': () => top(0, 0, Z, L('M4.5 2.7H5.6M5.1 2.1L5.7 2.7L5.1 3.3M7.3 4.5V5.6M6.7 5.1L7.3 5.7L7.9 5.1M5.5 7.3H4.4M4.9 6.7L4.3 7.3L4.9 7.9', '#fff', .26)) + [[1, 1, IVORY, 1], [5.9, 1, MINT, 2], [1, 5.9, IVORY, 4], [5.9, 5.9, GOLD, 3]].map(([x, y, k, n]) => box(x, y, Z, 3.2, 3.2, 1.2, k, 1.2) + top(x, y, Z + 1.2, word(1.6, 2.4, n, 2.1))).join(''),
+  // a structure diagram
+  'l-7.2': () => top(0, 0, Z, L('M5 3.4V4.9M2 6.4V4.9H8V6.4M5 4.9V6.4', '#fff', .24)) + box(3.2, 1, Z, 3.6, 2.2, 1.5, GOLD, 1.5) + top(3.2, 1, Z + 1.5, R(.6, .7, 2.4, .3, INK, .15, ' opacity=".7"') + R(.6, 1.25, 1.6, .3, INK, .15, ' opacity=".7"')) + [.8, 3.8, 6.8].map((x, i) => box(x, 6.4, Z, 2.3, 2.3, .9, i === 1 ? MINT : IVORY, .9) + top(x, 6.4, Z + .9, R(.4, .6, 1.5, .28, INK, .14, ' opacity=".7"') + R(.4, 1.2, 1, .28, INK, .14, ' opacity=".7"'))).join(''),
+  // a form checked before it is let in
+  'l-7.4': c => sheet(.9, 1, 5.4, 8, [0, 1, 2].map(i => R(.6, .8 + i * 2.35, 2, .34, INK, .15, ' opacity=".6"') + R(.6, 1.4 + i * 2.35, 4.2, .95, '#fff', .15, ` stroke="${i === 1 ? '#d0422c' : c}" stroke-width=".14"`)).join('')) + [[7.9, 2.5, '#2fb36e', 'M-.65 .05L-.15 .55L.75 -.5'], [7.9, 6.6, '#e8573f', 'M-.65 0H.65M0 -.65V.65']].map(([x, y, k, d]) => disc(x, y, Z, 1.35, .8, k, .8) + top(x, y, Z + .8, L(d, '#fff', .34))).join(''),
+  // normal data in the middle, the boundary at each end, wrong data outside
+  'l-7.5': () => [[CORAL, .6], [GOLD, 1.4], [MINT, 2.2], [MINT, 2.2], [MINT, 2.2], [GOLD, 1.4], [CORAL, .6]].map(([k, h], i) => box(.75 + i * 1.23, 3.2, Z, 1.12, 3.2, h, k, h)).join('') + top(0, 0, Z, L('M2 7.4H8M2 7V7.8M8 7V7.8', '#fff', .2)),
+  // a program with one wrong line
+  'l-7.7': () => box(1, 1, Z, 7, 8, .4, INK, .6) + top(1, 1, Z + .4, R(0, 3.35, 7, 1.15, '#8a2b22') + [[.6, 3, MINT], [1.2, 3.6, IVORY], [1.2, 2.4, GOLD], [1.2, 4.2, '#ffd0c4'], [1.2, 3, IVORY], [.6, 1.7, MINT]].map(([x, w, k], i) => R(x, .75 + i * 1.05, w, .4, k, .2)).join('')) + disc(8, 5.1, Z + .4, 1.25, .7, '#e8573f', .7) + top(8, 5.1, Z + 1.1, L('M-.6 0H.6M0 -.6V.6', '#fff', .32)),
+  // a variable: a named box that holds one value
+  'l-8.1a': () => box(1.6, 1.8, Z, 6, 5.6, .3, '#a87722', 2) + poly([P(1.6, 1.8, Z + .3), P(7.6, 1.8, Z + .3), P(7.6, 1.8, Z + 3), P(1.6, 1.8, Z + 3)], '#c98f2c') + poly([P(1.6, 1.8, Z + .3), P(1.6, 7.4, Z + .3), P(1.6, 7.4, Z + 3), P(1.6, 1.8, Z + 3)], '#b37a1e') + box(3.1, 3.2, Z + .3, 3, 2.8, 4.1, IVORY) + top(3.1, 3.2, Z + 4.4, word(1.5, 2.1, '7', 2.1)) + poly([P(1.6, 7.4, Z), P(7.6, 7.4, Z), P(7.6, 7.4, Z + 3), P(1.6, 7.4, Z + 3)], GOLD) + poly([P(7.6, 1.8, Z), P(7.6, 7.4, Z), P(7.6, 7.4, Z + 3), P(7.6, 1.8, Z + 3)], '#b98528') + left(1.6, 7.4, Z + 3, R(.7, .65, 4.6, 1.75, '#fff6dc', .2) + word(3, 1.95, 'Score', 1.35)),
+  // a string, letter by letter
+  'l-8.1c': () => [...'HELLO'].map((t, i) => box(.8 + i * 1.72, 2.6, Z, 1.56, 2.6, i ? .9 : 1.9, i ? IVORY : GOLD, 1) + top(.8 + i * 1.72, 2.6, Z + (i ? .9 : 1.9), word(.78, 1.85, t, 1.6))).join('') + top(0, 0, Z, [1, 2, 3, 4, 5].map((n, i) => word(1.58 + i * 1.72, 7.2, n, 1.3, '#fff')).join('')),
+  // a program that calls its own small programs
+  'l-8.1d': () => top(0, 0, Z, L('M4.6 3H6M5.5 2.5L6.1 3L5.5 3.5M4.6 6.8H6M5.5 6.3L6.1 6.8L5.5 7.3', '#fff', .24)) + box(.8, .9, Z, 3.6, 8.1, .5, INK, .6) + top(.8, .9, Z + .5, [[.5, 2, IVORY], [.5, 2.6, GOLD], [.5, 1.6, IVORY], [.5, 2.2, IVORY], [.5, 2.6, MINT], [.5, 1.6, IVORY]].map(([x, w, k], i) => R(x, .8 + i * 1.15, w, .46, k, .22)).join('')) + [[1.3, GOLD], [5.3, MINT]].map(([y, k]) => box(6.2, y, Z, 3, 3.2, 1.6, k, 1.5) + top(6.2, y, Z + 1.6, [0, 1, 2].map(i => R(.5, .65 + i * .7, 2 - i * .4, .3, INK, .14, ' opacity=".7"')).join(''))).join(''),
+  // an array: numbered places, one of them picked
+  'l-8.2': () => [0, 1, 2].map(y => [0, 1, 2, 3].map(x => { const on = x === 2 && y === 1, h = on ? 1.3 : .7; return box(.95 + x * 2.05, 1.6 + y * 2.35, Z, 1.85, 2.1, h, on ? GOLD : IVORY, h) + top(.95 + x * 2.05, 1.6 + y * 2.35, Z + h, word(.92, 1.5, [[4, 9, 2, 7], [1, 5, 8, 3], [6, 0, 4, 2]][y][x], 1.35)); }).join('')).join(''),
+  // papers in a folder
+  'l-8.3': () => box(1.2, 2.4, Z, 7.6, .4, 5, '#d9962a', 1.5) + box(1.7, 3, Z, 6.6, .3, 5.4, '#ffffff') + left(1.7, 3.3, Z + 5.4, [0, 1, 2].map(i => R(.8, .6 + i * .6, [4.6, 3.6, 4][i], .24, INK, .1, ' opacity=".55"')).join('')) + box(1.7, 3.9, Z, 6.6, .3, 4.6, IVORY) + left(1.7, 4.2, Z + 4.6, R(.8, .45, 3.4, .28, INK, .1, ' opacity=".6"')) + box(1.2, 4.8, Z, 7.6, .5, 3.7, GOLD) + left(1.2, 5.3, Z + 3.7, R(2.4, 1.1, 2.8, 1.2, '#fff6dc', .15) + word(3.8, 1.98, '.txt', .95)),
+  // a key
+  'l-9.2': c => { const k = z => { const o = ring(3.1, 5, 2.1, 36); return prism(o, Z + z, .9, GOLD, .9) + top(3.1, 5, Z + z + .9, `<circle r="1.1" fill="${dim(c, .1)}"/><circle r="1.55" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".12"/>`) + box(5.1, 4.55, Z + z, 4.1, .9, .9, GOLD, .9) + box(7.1, 5.45, Z + z, .6, 1.2, .9, GOLD, .5) + box(8.4, 5.45, Z + z, .6, 1.5, .9, GOLD, .5); }; return k(0); },
+  // a table with the chosen fields and rows lit
+  'l-9.3': c => sheet(1, 1, 8, 8, R(0, 0, 8, 1.6, INK, .1) + [0, 1, 2, 3].map(i => R(.4 + i * 2, .6, 1.2, .4, '#fff', .2)).join('') + R(2, 1.6, 2, 6.4, lit(MINT, .3)) + R(6, 1.6, 2, 6.4, lit(MINT, .3)) + R(0, 4.8, 8, 1.6, GOLD, 0, ' opacity=".75"') + L('M0 3.2H8M0 4.8H8M0 6.4H8M2 0V8M4 0V8M6 0V8', INK, .08, ' opacity=".45"') + [0, 1, 2, 3].flatMap(r => [0, 1, 2, 3].map(i => R(.4 + i * 2, 2.2 + r * 1.6, [1.2, .9, 1.1, .8][(i + r) % 4], .34, INK, .17, ' opacity=".6"'))).join('')),
+  // sum and count
+  'l-9.4': () => box(.9, .9, Z, 4, 8.2, .35, IVORY, .5) + top(.9, .9, Z + .35, R(0, 0, 4, 1.5, INK, .1) + [[12, 0], [7, 1], [31, 2], [4, 3]].map(([n, i]) => word(2, 2.95 + i * 1.55, n, 1.3)).join('') + L('M0 3.1H4M0 4.65H4M0 6.2H4', INK, .08, ' opacity=".4"')) + top(0, 0, Z, L('M5.1 5H5.7', '#fff', .26)) + box(5.9, 1.2, Z, 3.2, 3.3, 2, GOLD, 1.8) + top(5.9, 1.2, Z + 2, word(1.6, 2.2, '54', 1.8)) + box(5.9, 5.5, Z, 3.2, 3.3, 1, MINT, 1) + top(5.9, 5.5, Z + 1, word(1.6, 2.2, '4', 1.8)),
+  // a gate whose answer is turned over
+  'l-10.2': () => box(.4, 3.1, Z, 1.7, .5, .3, GOLD) + box(.4, 6.3, Z, 1.7, .5, .3, GOLD) + box(8.4, 4.7, Z, 1.2, .5, .3, GOLD) + gate(1.9, 1.9, 6.6, 6, 'NAND', 1.35) + disc(8.1, 4.95, Z, .75, 1.1, GOLD, .8),
+  // two gates, one circuit
+  'l-10.3': () => [[.4, 1.6, 1.6], [.4, 3.2, 1.6], [.4, 7.6, 5]].map(([x, y, w]) => box(x, y, Z, w, .4, .3, GOLD)).join('') + gate(1.9, 1, 3, 3, 'AND', .95) + box(4.6, 2.3, Z, 1, .4, .3, GOLD) + box(5.2, 2.7, Z, .4, 2.7, .3, GOLD) + gate(5.4, 4.8, 3.4, 3.6, 'OR', 1.2) + box(8.5, 6.4, Z, 1.2, .4, .3, MINT),
+  // a lamp that answers a question
+  'l-10.5': () => { const [x, y] = P(5, 4.4, Z + 4.4); return disc(5, 4.4, Z, 1.8, .9, INK, 1) + disc(5, 4.4, Z + .9, 1.15, .9, STEEL) + `<path d="M${x - 20} ${y + 40}C${x - 20} ${y + 24} ${x - 38} ${y + 18} ${x - 38} ${y - 6}a38 38 0 0 1 76 0C${x + 38} ${y + 18} ${x + 20} ${y + 24} ${x + 20} ${y + 40}Z" fill="#ffd873"/><path d="M${x - 24} ${y - 8}a25 25 0 0 1 18 -22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>` + L(`M${x - 9} ${y + 38}V${y + 8}L${x} ${y + 16}L${x + 9} ${y + 8}V${y + 38}`, '#b06c0a', 3.4) + [1.3, 3.9, 6.5].map((a, i) => box(a, 7.6, Z, 1.9, 1.5, .5, INK, .4) + box(a + (i === 1 ? .95 : .15), 7.75, Z + .5, .8, 1.2, .5, i === 1 ? '#8fa5a2' : MINT)).join(''); },
+});
 function laptop(...rows) {
   return box(1, 3.6, Z, 8, 5.4, .45, STEEL, .7) + top(1, 3.6, Z + .45, [0, 1, 2].map(r => Array.from({length: 11}, (_, k) => R(.42 + k * .66, .5 + r * .72, .5, .54, '#36504b', .08)).join('')).join('') + R(2.7, 3, 2.6, 1.7, lit(STEEL, .5), .15)) + shade(quad(1, 3.2, 8, .4), Z + .45, 0, 0)
     + box(1, 3.15, Z + .45, 8, .4, 5.9, ['#dfe9e5', '#17302b', '#0b1f1b']) + left(1, 3.55, Z + 6.35, R(.3, .3, 7.4, 5.2, '#0c2a26', .15) + rows.map((r, i) => r.map(([x, w, k]) => R(.35 + x, .85 + i * .92, w, .38, k, .19)).join('')).join('') + R(.75, 5.45, .6, .001, 'none'));
 }
-export const fieldOf = n => TOPIC[n] || DEEP;
+const PLACE = {igcse: '#0a7566', exam: '#4650ac', runner: '#a44217', tools: '#0b6a8c', test: '#875d06', cards: '#8d3672', terms: '#5d6812', guided: '#276f38', class: '#1b5cb4', notes: '#0b6a8c', python: '#1b5cb4'};
+export const fieldOf = n => TOPIC[n] || PLACE[n] || DEEP;          // the colour a drawing stands on, and its page's or card's colour
+const TOP = {4: -95, 5: -106, 6: -81, 8: -103, 9: -71, exam: -115, python: -103, guided: -51, terms: -34, runner: -32, 's-sort': -45, 's-encrypt': -62, 's-search': -38, 's-filesize': -56, 'l-3.2': -62, 'l-3.3': -34, 'l-3.4': -104, 'l-6.1': -58, 'l-10.5': -62, 'l-8.3': -62, 'l-8.1a': -42, 'l-5.3': -34, 'l-9.4': -22, 's-convert': -22, 's-twos': -26, 'l-5.2': -26, 'l-7.1': -22};   // how far the tall ones reach up, so that no drawing sits in empty space
+// the drawing of a lesson: its own, or the one its topic or a simulation already has
+const SHARED = {'1.1': '1', '1.2': 's-images', '1.3': 's-compression', '2.1': '2', '2.2': 's-errors', '2.3': 's-encrypt', '3.1': '3', '4.1': '4', '5.1': '5', '6.2': '6', '7.3': 's-sort', '7.6': 's-trace', '8.1b': '7', '9.1': '9', '10.1': '10', '10.4': 's-logic'};
+export const lessonArt = id => SHARED[id] || (Object.hasOwn(PARTS, 'l-' + id) ? 'l-' + id : id.split('.')[0]);
+export const rise = n => Math.max(0, -(TOP[n] || 0));
 const svg = (box, inner, cls = '') => `<svg class="${cls}" viewBox="${box.join(' ')}" aria-hidden="true" focusable="false">${inner}</svg>`;
 const has = n => Object.hasOwn(PARTS, n) && typeof PARTS[n] === 'function';
-// one part on its plate. `field` is the colour it stands on, so that the plate is a step lighter than its ground
-export function art(n, field = fieldOf(n)) {
+// one part on its plate, for a pale picture place: the plate is a soft tint of the field, so that the part stands out on it
+export function art(n, field, cls = 'qa') {
+  field ||= fieldOf(n);
   if (!has(n)) return '';
-  return svg([-182, -118, 364, 330], shade(quad(0, 0, 10, 10), 0, 1.6, .22) + plate(lit(field, .1)) + PARTS[n](field), 'lk-svg');
+  const y = (TOP[n] ?? -18) - 6;
+  return svg([-182, y, 392, 211 - y], shade(quad(0, 0, 10, 10), 0, 1.6, .12) + plate(lit(field, .34)) + PARTS[n](field), cls);
 }
 
-// where each part stands on a board: x, y, size. Tall parts stand at the back so that they hide nothing
-const TOPICS_BOARD = {W: 59.6, H: 36.8, fingers: [11, 22],
-  place: {4: [1.8, 1.8], 6: [1.8, 13.3], 9: [1.8, 24.8], 3: [15.4, 4, 1.72], 7: [13.3, 24.8], 1: [24.8, 24.8], 5: [36.3, 1.8], 2: [36.3, 13.3], 10: [36.3, 24.8], 8: [47.8, 1.8]},
-  track: {4: 'M11.8 6.8H13L14 7.8H15.4', 6: 'M11.8 18.3H15.4', 9: 'M11.8 29.8H12.55V23.2L13.7 22.1H17V21.2', 7: 'M19.5 24.8V21.2', 1: 'M29 24.8V21.2', 5: 'M36.3 6.8H35.2L34.2 7.8H32.6', 2: 'M36.3 18.3H32.6', 10: 'M36.3 29.8H35.55V23.2L34.4 22.1H31.6V21.2', 8: 'M52.8 11.8V12.55H35.4L34.3 11.4H32.6'},
-  free: ['M20 1.7V4', 'M23 1.7V4', 'M26 1.7V4', 'M29 1.7V4', 'M46.3 20H47.6L48.6 21H57.8', 'M46.3 22H47.4L48.9 23.5H57.8', 'M46.3 28H48L49 27', 'M46.3 31H48.4L50 32.6V35', 'M52.4 35V32', 'M54.8 35V32', 'M32.6 14.6H34.2', 'M11.8 21H13.6'],
-  caps: [[49.6, 26.6], [53, 26.6], [56.4, 26.6], [49.6, 30], [56.4, 30]], chips: [[13, 13], [13, 15], [33.4, 2.4], [33.4, 4.4]], ram: [[49, 14.4], [49, 17], [49, 19.6]]};
-// the first page of the subject: a processor with the four other places around it
-const START_BOARD = {W: 50, H: 27, fingers: [9, 20],
-  place: {exam: [2.4, 2], runner: [2.4, 15], igcse: [16.4, 4.9, 1.72], python: [37.6, 2], notes: [37.6, 15]},
-  col: {exam: '#ab2f45', runner: '#a44217', igcse: '#0a7566', python: '#1b5cb4', notes: '#5d6812'},
-  track: {exam: 'M12.4 7H14.2L15.2 8H16.4', runner: 'M12.4 20H14.2L15.2 19H16.4', python: 'M37.6 7H35.6L34.6 8H33.6', notes: 'M37.6 20H35.6L34.6 19H33.6'},
-  free: ['M12.4 10H13.6L15 11.4H16.4', 'M33.6 11.6H35.2L36.4 10.4H37.6', 'M22 1.4V4.9', 'M25 1.4V4.9', 'M28 1.4V4.9', 'M22 25.6V22.1', 'M25 25.6V22.1', 'M28 25.6V22.1', 'M12.4 17H13.4L14.6 15.8H16.4', 'M33.6 15.8H35.4L36.4 17H37.6'],
-  caps: [[31.4, 2.6], [18.4, 24.4]], chips: [[13.4, 12.6], [13.4, 14.2], [34.6, 12.8], [34.6, 14.4]], ram: []};
 PARTS.igcse = PARTS[3];
-
-function drawBoard(b, {href, title, of = () => 0, label, cls}) {
-  const {W, H} = b;
-  const ground = shade(quad(0, 0, W, H), 0, 3, .3) + box(0, 0, 0, W, H, 1.3, ['#12594b', '#0a3a31', '#07291f'])
-    + left(0, H, 1.3, Array.from({length: b.fingers[1]}, (_, i) => R(b.fingers[0] + i * 1.5, .12, .95, 1.05, GOLD)).join(''))
-    + top(0, 0, 1.3, `<rect x=".8" y=".8" width="${W - 1.6}" height="${H - 1.6}" rx="1.2" fill="none" stroke="#2f8a76" stroke-width=".18"/>`
-      + b.free.map(d => { const m = d.match(/^M([\d.]+) ([\d.]+)/); return L(d, '#2b8571', .34) + `<circle cx="${m[1]}" cy="${m[2]}" r=".5" fill="#12594b" stroke="#2b8571" stroke-width=".3"/>`; }).join('')
-      + Object.entries(b.track).map(([n, d]) => { const m = Math.round(of(n)); return L(d, '#3fa58d', .62) + (m > 0 ? `<path d="${d}" pathLength="100" stroke-dasharray="${m} 100" fill="none" stroke="${GOLD}" stroke-width=".72" stroke-linejoin="round"/>` : ''); }).join('')
-      + [[W - 2.2, 2], [2, H - 1.9], [W - 2.2, H - 1.9]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".85" fill="#07291f" stroke="${GOLD}" stroke-width=".4"/>`).join(''));
-  const caps = b.caps.map(([x, y]) => [x + y, disc(x, y, 1.3, 1.05, 2.3, STEEL, 1.6) + top(x, y, 3.6, `<path d="M-.7 0H.7M0 -.7V.7" stroke="${INK}" stroke-width=".14" opacity=".5"/>`)]);
-  const chips = b.chips.map(([x, y]) => [x + y, box(x, y, 1.3, 2, 1, .7, INK, .5) + box(x, y, 1.3, .45, 1, .75, STEEL) + box(x + 1.55, y, 1.3, .45, 1, .75, STEEL)]);
-  const ram = b.ram.map(([x, y]) => [x + y + 5, box(x, y, 1.3, 8.2, .8, 3.3, '#1f7a66', 2.2) + left(x, y + .8, 4.6, Array.from({length: 5}, (_, i) => R(.45 + i * 1.52, .5, 1.15, 1.6, INK, .1)).join('') + R(.3, 2.75, 7.6, .4, GOLD))]);
-  const parts = Object.keys(b.place).map(n => { const [x, y, k = 1] = b.place[n], [px, py] = P(x, y, 1.3), c = b.col?.[n] || TOPIC[n];
-    return [x + y + 10 * k - 4, `<a class="lk-part" href="${href(n)}" data-n="${n}" aria-label="${title(n)}"><g transform="translate(${px} ${py}) scale(${k})">${shade(quad(0, 0, 10, 10), 0, 1.5, .28)}<g class="lk-up">${plate(c)}${PARTS[n](c)}</g></g></a>`]; });
-  return `<svg class="lk-board ${cls || ''}" viewBox="${f(-H * C * U) - 6} -78 ${f((W + H) * C * U) + 30} ${f((W + H) * S * U) + 128}" role="group" aria-label="${label}">${ground}${[...caps, ...chips, ...ram, ...parts].sort((p, q) => p[0] - q[0]).map(x => x[1]).join('')}</svg>`;
-}
-export const board = o => drawBoard(TOPICS_BOARD, o);
-export const startBoard = o => drawBoard(START_BOARD, o);
-
-/* ---------- putting the drawings on the pages of the site ----------
-   Called once with the app's root. Every page header gets its drawing and every topic mark its part, whoever drew the page
-   (key terms, tests, guided practice, flashcards and class activities each draw their own). */
-const PAGE = {revise: 'cards', terms: 'terms', tools: 'tools', test: 'test', guided: 'guided', exam: 'exam', activities: 'class'};
-export function dress(root) {
-  const go = () => {
-    const [page = 'home', topic] = location.hash.replace(/^#\/?/, '').split('/');
-    document.body.dataset.page = PAGE[page] || page === 'topic' ? page : 'home';
-    for (const h of root.querySelectorAll('.topic-head:not(.lk-head), .fcx-head:not(.lk-head), .ac-head:not(.lk-head), .ac-do-head:not(.lk-head), .cs-hero:not(.lk-head)')) {
-      h.classList.add('lk-head');
-      const n = (page === 'topic' || page === 'activities') && TOPIC[topic] ? topic : PAGE[page];
-      if (n) h.insertAdjacentHTML('beforeend', `<div class="lk-art">${art(n)}</div>`);
-    }
-    for (const e of root.querySelectorAll('.kt-emoji:not(.lk-on)')) { const n = e.closest('[class*="t-"]')?.className.match(/\bt-(\d+)\b/)?.[1] || e.parentElement.textContent.match(/Topic (\d+)/)?.[1]; e.classList.add('lk-on'); if (TOPIC[n]) { e.style.setProperty('--f', TOPIC[n]); e.innerHTML = art(n); } }
-    for (const e of root.querySelectorAll('.lk-slot:empty')) e.innerHTML = art(e.dataset.art);
-  };
-  new MutationObserver(go).observe(root, {childList: true, subtree: true});
-  go();
-}
+// the same pencils, for the homepage's picture (wow-board.js)
+export const kit = {PARTS, P, f, f2, C, S, U, Z, GOLD, MINT, IVORY, INK, STEEL, lit, dim, mix, tones, poly, top, left, right, R, L, ring, quad, shade, box, prism, plate};
