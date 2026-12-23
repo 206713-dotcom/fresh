@@ -204,5 +204,5 @@ html.qpt-dock .n-body:has(> :nth-child(2)) { display: grid; columns: auto; } htm
   #view :is(.chip, .seg button, .ladder button, .film-pp, .lm-list button, .pt-read a, .dx-az button, .ol-tabs a, .cr-nav a, .rq-stage button, .rq-kinds button, .rq-seg button, .vl-side button, .bal-k button, .qm-x, label > input[type="number"], label > input[type="text"]) { min-height: 40px; }
   #view :is(.film-pp, .qm-x, .dx-az button, .bal-k button) { min-width: 40px; }
   #view .seg { height: auto; } #view :is(.pt-read a, .person .go) { display: inline-flex; align-items: center; min-height: 40px; }
-  #view .film-script > summary { padding-block: 10px; } #view .crumbs a { padding: 10px 0; margin: -10px 0; }
+  #view :is(.film-script, .ol-pp-more) > summary, #view .ol-pp-more summary { padding-block: 11px; } #view :is(.tr-nav button, .filterbar select) { min-height: 40px; } #view :is(.ol-links a, .ol-lec, .ol-years a, .q-src) { display: inline-flex; align-items: center; min-height: 40px; } #view .crumbs a { padding: 10px 0; margin: -10px 0; }
 }
