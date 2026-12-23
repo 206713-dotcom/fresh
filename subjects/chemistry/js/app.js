@@ -129,21 +129,20 @@
   let olyP = null;
   function needOly() {
     if (window.Olympiad && window.LevelTest) return Promise.resolve();
-    return olyP || (olyP = ['pastpapers', 'olympiad', 'train-data', 'training', 'leveltest'].reduce((p, n) => p.then(() => new Promise(ok => { const s = document.createElement('script'); s.src = 'js/' + n + '.js?v=ks3b'; s.onload = ok; s.onerror = ok; document.body.appendChild(s); })), Promise.resolve()));
+    return olyP || (olyP = ['pastpapers', 'olympiad', 'train-data', 'training', 'leveltest'].reduce((p, n) => p.then(() => new Promise(ok => { const s = document.createElement('script'); s.src = 'js/' + n + '.js?v=home2'; s.onload = ok; s.onerror = ok; document.body.appendChild(s); })), Promise.resolve()));
   }
   const here = h => decodeURIComponent(location.hash.slice(1)) === h;
   const stageDone = S => S.all.filter(l => done.has(l.id)).length;
   const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
 
   /* ---------- start screen (the layout and its Menu: ../start.css, ../start.js) ---------- */
-  let orb = null, orbTimer = 0, orbHold = 0;
+  let orb = null;
   const orbTag = o => `${o.label}${o.sub ? `<sub>${o.sub}</sub>` : ''}`;
   function orbLabel(id, o) {
     $('#orbName').innerHTML = `${orbTag(o)} orbital`; $('#orbSay').textContent = o.say;
     $$('#orbChips button').forEach(b => b.classList.toggle('is-on', b.dataset.v === id));
   }
-  const orbSet = id => { orbHold = Date.now() + 40000; orb.set(id); Snd.tick(); };
-  function orbCycle() { clearTimeout(orbTimer); if (!orb || orb.reduce) return; orbTimer = setTimeout(() => { if (startEl.hidden) return; if (Date.now() > orbHold && !orb.drag && !$('#startNote').open) orb.next(); orbCycle(); }, 8500); }
+  const orbSet = id => { orb.set(id); Snd.tick(); };
   function startShow() {
     startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
     const last = BY[store.get('gc.last', '')]; FreshStart.go(last && { href: '#' + last.id, code: last.code, title: last.title });
@@ -161,9 +160,9 @@
       FreshStart.scene({ order: Orbital.ORDER, now: () => orb.cur, set: orbSet });
       orb.set('2p', true);
     }
-    orb.start(); orbCycle();
+    orb.start();
   }
-  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; if (orb) orb.stop(); clearTimeout(orbTimer); }
+  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; if (orb) orb.stop(); }
   // the picture on the Games card: a controller with four atoms for buttons
   const PAD = '<svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><ellipse cx="160" cy="184" rx="112" ry="8" fill="#0a2440" opacity=".1"/><path d="M98 50h124c44 0 66 38 72 92 4 34-34 44-54 14l-14-22H94l-14 22c-20 30-58 20-54-14 6-54 28-92 72-92z" fill="#4a9bee"/><path d="M92 74h16v16h16v16h-16v16H92v-16H76V90h16z" fill="#fff"/><path d="M212 98h32M228 82v32" stroke="#0a2440" stroke-width="3"/><g stroke="#fff" stroke-width="3"><circle cx="228" cy="78" r="10" fill="#e2483d"/><circle cx="248" cy="98" r="10" fill="#f0a03c"/><circle cx="228" cy="118" r="10" fill="#54b26a"/><circle cx="208" cy="98" r="10" fill="#8a78d6"/></g><path d="M148 86h24M148 98h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
 
@@ -251,7 +250,7 @@
     const last = BY[store.get('gc.last', '')];
     view.innerHTML = `<div class="page">
       <header class="page-head"><p class="kicker">Quilio</p><h1>Four stages, one straight path.</h1><p>Pick a stage, then a topic, then a lecture. Everything is numbered the way your syllabus numbers it.</p></header>
-      ${last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : ''}
+      ${last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : (store.get('gc.lt', null) || {}).done ? '' : `<div class="resume panel"><div><span class="kicker">New here?</span><b>Find your level in 30 questions</b></div><a class="btn small" href="#level-test">Take the Level Test ${ARROW}</a></div>`}
       <div class="ps-cta"><a class="panel ps-cta-card" href="#videos"><b>Video lessons</b><span>A long, deep video for every topic, from the basics to A*. (The short films stay for revision.)</span></a><a class="panel ps-cta-card" href="#practice-sets"><b>Practice sets</b><span>Every topic in numbered sets of ten, with diagram questions. Great for class.</span></a><a class="panel ps-cta-card" href="#guided"><b>Guided practice</b><span>Endless exam questions from the topics you choose, aimed at your weakest lectures.</span></a><a class="panel ps-cta-card" href="#simulations"><b>Simulations</b><span>Live models to explore in class.</span></a></div>
       <div class="board">${IDX.stages.map(S => { const d = stageDone(S); return `<section class="col panel" style="${hue(S)}" aria-label="${S.label}">
         <div class="col-head"><h2><a href="#${S.hash}">${S.label}</a></h2><p>${S.years} · ${esc(S.spec)}${S.code === 'KS3' ? '' : ' ' + S.code}</p></div>

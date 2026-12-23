@@ -207,14 +207,14 @@
   let tried = false;
   async function welcome() {
     if (tried || M || !GC.IDX) return; const loading = document.getElementById('science-loading'), h = location.hash.slice(1);
-    if (html.classList.contains('intro') || (window.GCIntro && window.GCIntro.playing) || (loading && !loading.hidden) || $('.lt-pop') || h === 'level-test' || h === 'record' || h === 'mistakes' || h.startsWith('hw=') || h.startsWith('teach')) return;
+    if (html.classList.contains('intro') || (window.GCIntro && window.GCIntro.playing) || (loading && !loading.hidden) || ['', 'start', 'enter', 'home', 'level-test'].includes(h) || h === 'record' || h === 'mistakes' || h.startsWith('hw=') || h.startsWith('teach')) return;
     if (/[?&]from=planner\b/.test(location.search)) { tried = true; return; }   // a topic link from the Fresh Planner opens the topic itself
     tried = true; let seen = false; try { seen = sessionStorage.getItem('gc.rv') === '1'; sessionStorage.setItem('gc.rv', '1'); } catch (e) { }
     const ids = recent([...BEFORE], 3); if (seen || !ids.length) return;
     html.classList.add('rv-pending');
     try {
       const items = await build(ids, 5); if (!items.length) return;
-      if (html.classList.contains('intro') || $('.lt-pop')) return;
+      if (html.classList.contains('intro') || ['', '#start', '#enter', '#home'].includes(location.hash)) { tried = false; try { sessionStorage.removeItem('gc.rv'); } catch (e) { } return; }
       openWindow(items, { kick: 'Welcome back', title: 'Do you still <b>remember</b> this?', sub: `${plural(items.length, 'quick question')} on what you studied last time. Answer them before you carry on.` });
     } catch (e) { } finally { html.classList.remove('rv-pending'); }
   }
