@@ -18,6 +18,11 @@
 /* 2. home and pages */
 .qa.is-row > svg { width: 33%; height: auto; } .col-head > .qa.is-row { justify-content: center; } .col-head > .qa.is-row > svg { height: 100%; }
 .lap-qa { display: grid; place-items: center; } .score-lap { display: block; width: min(460px, 100%); margin: auto; } .score-lap text { font: 500 38px/1 var(--display); }
+#view .wow { --wow-sky: linear-gradient(#031013, #0a2e2f 45%, #1b5c50 58%, #b9472a 72%, #8f3518); --wow-sky-chip: #04201c; --wow-go: #ffcf3f; --wow-go-ink: #10231a; --wow-top: 114px; zoom: calc(1 / var(--z)); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+@media (min-width: 1600px) { #view .wow-copy { width: min(52%, 1340px); } } .st-shade { position: absolute; inset: 0; background: radial-gradient(62% 74% at 12% 26%, rgba(2, 22, 28, .8) 0, rgba(2, 22, 28, .7) 45%, rgba(2, 18, 20, 0) 100%); }
+@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) { .st-shade { background: linear-gradient(rgba(2, 18, 20, .85) 0, rgba(2, 18, 20, .7) 38%, rgba(2, 18, 20, 0) 58%); } }
+@media (max-width: 1100px) { #view .wow { --wow-top: 160px; } } @media (max-width: 699px) { #view .wow { --wow-top: 118px; } }
+.home-meta { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 4px 18px; font-size: 15px; color: var(--ink-2); } .home-meta > div { display: grid; gap: 6px; flex: 0 1 460px; }
 .page > :is(.resume, .ps-cta, .board) { margin-bottom: 18px; } .page > .ps-cta:last-child { margin-bottom: 0; }
 .page-head .hm-row { margin-top: 6px; } .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } .col .stat { display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
 .nea { --hue: #47769f; justify-content: flex-start; } .nea .big { font: 350 40px/1 var(--display); color: var(--hue-t, #2c5272); } .nea > div { flex: 1 1 260px; }

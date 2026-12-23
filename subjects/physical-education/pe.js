@@ -177,10 +177,12 @@ async function home() {
   const col = (p) => { const P = PAPERS[p], list = inPaper(p);
     return `<section class="col panel ${P.cls}"><div class="col-head">${pics(P.art)}<h2><a href="#/p${p}">${P.short}</a></h2><p>${esc(P.title)}</p></div><div class="stat">${progress(list, d)}</div>
       <ol>${list.map((t) => `<li><a href="#/t/${t.id}"><b>${t.n}</b><span>${esc(t.title)}</span>${tick(d.has(t.id))}</a></li>`).join('')}</ol></section>`; };
-  view.innerHTML = `<div class="page">
-    ${head({ pic: `<span class="qa lap-qa">${lap(d.size, TOPICS.length, `${d.size}/${TOPICS.length}`)}</span>`, kicker: 'AQA GCSE Physical Education · 8582', title: 'Train the theory like you train the body.', text: 'Both theory papers, topic by topic. Each topic you finish lights a stretch of the track.',
-      extra: '<div class="hm-row"><a class="chip" href="../key-notes/#physical-education">Key notes</a></div>', foot: progress(TOPICS, d) })}
-    ${at ? `<a class="resume panel" href="#/t/${at.id}"><div><small>${last ? 'Carry on where you stopped' : 'Start here'}</small><b>${at.n} ${esc(at.title)}</b></div><span class="btn">${last ? 'Carry on' : 'Start'}</span></a>` : ''}
+  view.innerHTML = `<section class="wow" aria-labelledby="pe-title"><div class="wow-scene" aria-hidden="true"><canvas class="st-back"></canvas><canvas class="st-front"></canvas><i class="st-shade"></i></div>
+    <div class="wow-copy"><p class="wow-label">AQA GCSE Physical Education</p><h1 id="pe-title">Train the theory like you train the body</h1><p class="wow-line">Both theory papers, one topic at a time.</p>
+      ${at ? `<a class="wow-go" href="#/t/${at.id}"><span>${last ? `<b>Carry on</b> <i>${esc(at.title)}</i>` : 'Start learning'}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>` : '<a class="wow-go" href="#/mock"><span>Take a mock exam</span></a>'}
+      <nav class="wow-pick" aria-label="Papers"><a href="#/p1">Paper 1</a><a href="#/p2">Paper 2</a><a href="#/mock">Mock exams</a></nav></div></section>
+  <div class="page">
+    <div class="home-meta"><div>${progress(TOPICS, d)}</div><a class="chip" href="../key-notes/#physical-education">Key notes</a></div>
     <div class="ps-cta">${[['#/terms', 'terms', 'Key terms', 'Every definition, as a list or as flashcards.', 'p1c'], ['#/formulas', 'formulas', 'Formulas and data', 'The sums, with calculators and a drill.', 'neac'], ['#/mock', 'mock', 'Mock exams', 'A new 78-mark paper each time.', 'p2c'], ['#/guide', 'guide', 'Exam guide', 'Command words, levels and the NEA.', 'neac']].map(card).join('')}</div>
     <div class="board">${col(1)}${col(2)}</div>
     <a class="resume panel nea" href="#/guide#nea"><b class="big">40%</b><div><b>Practical performance and analysis (NEA)</b><small>Three activities and a written analysis and evaluation of performance. See how it is marked.</small></div><span class="btn ghost">Read the guide</span></a>
@@ -188,6 +190,7 @@ async function home() {
       <section class="panel pad review-card"><p class="kicker">Your review list</p><b>${m.size}</b><p>${m.size ? 'Quiz questions you got wrong. Get each one right to clear it.' : 'Questions you get wrong in a quiz land here, so you can come back to them.'}</p>${m.size ? '<a class="btn ghost" href="#/review">Review them</a>' : ''}</section></div>
   </div>`;
   oneQuestion($('#oneq'));
+  import('./stadium.js?v=1').then((m) => { const w = $('.wow', view); if (w) m.mount(w, { done: d.size, total: TOPICS.length }); }, () => {});
 }
 async function oneQuestion(box) {
   const t = TOPICS[Math.floor(Math.random() * TOPICS.length)];

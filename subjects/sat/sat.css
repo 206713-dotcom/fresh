@@ -19,7 +19,7 @@ b, strong { font-weight: 600; } ul, ol { padding: 0; margin: 0; }
 .sat-deep :is(main > *, .wow) { visibility: hidden; }
 
 /* ---------- the picture on the home page (../wow.css, sky.js) ---------- */
-.wow { --wow-sky: linear-gradient(#050b2b, #0e2475 55%, #3359cc 72%, #16307f 72%); --wow-sky-chip: #0a1a55; --wow-go: #ffc93c; --wow-go-ink: #0b1a3c; --wow-top: 114px; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .wow[hidden] { display: none; } @media (max-width: 1100px) { .wow { --wow-top: 160px; } } @media (max-width: 699px) { .wow { --wow-top: 118px; } } @media (max-width: 620px) { .wow .long { display: none; } }
+#hero.wow { --wow-sky: linear-gradient(#050b2b, #0e2475 55%, #3359cc 72%, #16307f 72%); --wow-sky-chip: #0a1a55; --wow-go: #ffc93c; --wow-go-ink: #0b1a3c; --wow-top: 114px; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .wow[hidden] { display: none; } @media (max-width: 1100px) { #hero.wow { --wow-top: 160px; } } @media (max-width: 699px) { #hero.wow { --wow-top: 118px; } } @media (max-width: 620px) { .wow .long { display: none; } }
 .home-meta { display: grid; gap: 6px; max-width: 460px; margin: 0 0 18px 4px; font-size: 15px; color: var(--ink-2); }
 
 /* ---------- Fresh's own bar ---------- */
