@@ -108,3 +108,5 @@ table.tb { font-size: var(--fs-s); } .tb th { background: var(--ink); font: 620 
 /* on a very wide screen a lesson figure grows with the page */
 @media (min-width: 2200px) { .fresh-fig { zoom: 1.4; } }
 @media (pointer: coarse) { .side a { padding-block: 11px; } .gi a, .tb a { display: inline-block; padding-block: 11px; } .gi a { margin-block: -6px; } }
+/* home: the picture shown where the 3D scene (net.js) cannot run */
+.net-wow .no-gl { background: url(net.webp) 74% 60% / cover no-repeat; }
