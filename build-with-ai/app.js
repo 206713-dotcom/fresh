@@ -1,4 +1,4 @@
-/* Fresh · Build with AI: the pages. Addresses: # (the first page), #q/<quest>/<step>, #free/<step>.
+/* Fresh · Build with AI: the pages. Addresses: # (the first page), #q-<quest>-<step>, #free-<step>.
    Saved in this browser only, in `fresh:build:v1`: { done, at, pick, code, old, mend, link }. The words are in quests.js. */
 (() => {
   'use strict';
@@ -9,7 +9,7 @@
   let S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; } for (const k of ['done', 'at', 'pick', 'code', 'old', 'link']) S[k] = S[k] && typeof S[k] === 'object' ? S[k] : {}; S.mend = Array.isArray(S.mend) ? S.mend : [];
   let full = false; const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); full = false; } catch { try { S.old = {}; localStorage.setItem(KEY, JSON.stringify(S)); } catch { full = true; } } };
   const home = $('#home'), quest = $('#quest'), slots = (say) => (say || []).filter(Array.isArray), pick = (q) => { const o = {}; for (const s of [q.say, ...q.steps.map((x) => x.say)].flatMap((x) => Array.isArray(x) ? slots(x) : [])) o[s[0]] = s.includes((S.pick[q.id] || {})[s[0]], 1) ? S.pick[q.id][s[0]] : s[1]; return o; };
-  const find = (id) => id === 'free' ? free : list.find((q) => q.id === id), href = (q, n) => q === free ? `#free/${n || 1}` : `#q/${q.id}/${n || 1}`;
+  const find = (id) => id === 'free' ? free : list.find((q) => q.id === id), href = (q, n) => q === free ? `#free-${n || 1}` : `#q-${q.id}-${n || 1}`;
   const text = (say, c) => say.map((p) => Array.isArray(p) ? c[p[0]] : p).join('');
   const word = (s, now, cls = '') => `<span class="bw-word ${cls}"><span aria-hidden="true">${esc(now)}</span><select data-slot="${s[0]}" aria-label="Change “${esc(now)}”">${s.slice(1).map((o) => `<option${o === now ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>`;
   const sentence = (say, c) => say.map((p) => Array.isArray(p) ? word(p, c[p[0]]) : `<span>${esc(p)}</span>`).join('');
@@ -144,7 +144,7 @@
 
   /* ---------- which page ---------- */
   function route() {
-    const p = location.hash.slice(1).split('/'), q = p[0] === 'free' ? free : p[0] === 'q' ? find(p[1]) : null; big(false); stop(); clearTimeout(t);
+    const p = location.hash.slice(1).split('-'), q = p[0] === 'free' ? free : p[0] === 'q' ? find(p[1]) : null; big(false); stop(); clearTimeout(t);
     if (!q) { Q = null; quest.hidden = true; quest.innerHTML = ''; home.hidden = false; document.body.classList.remove('is-quest'); document.title = 'Build with AI | Fresh'; drawHome(); setTimeout(openWorld, 60); const a = p[0] && document.getElementById(p[0]); if (a) a.scrollIntoView({ behavior: 'instant' }); else if (shown) scrollTo({ top: 0, behavior: 'instant' }); shown = 'home'; return; }
     const n = Math.min(q.steps.length, Math.max(1, parseInt(p[q === free ? 1 : 2], 10) || 1)) - 1; if (q !== Q) { scratch = ''; delete first[q.id]; } Q = q; N = n; home.hidden = true; quest.hidden = false; document.body.classList.add('is-quest'); drawStep(true); shown = 'quest';
   }

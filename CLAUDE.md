@@ -274,6 +274,14 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - The jam's dates, theme, entries and voting form are all in jam/data.js; the page follows the clock (before, on, voting, over). On localhost `?now=2027-01-30T12:00:00%2B08:00` shows another moment. The idea machine's words are `R` in jam.js.
 - After changing any of these run `node --test tests/community.test.mjs`, and raise the `?v=` on the pages (isle.js is loaded from showcase.js and jam.js).
 
+### Build with AI (build-with-ai/)
+- Nine short quests that take someone who has never coded to their first game or site made with an AI, and a blank bench (asked for by Linze, 23 December 2026: "stunning visuals as well as easy to understand"). Addresses `#q-<quest>-<step>` and `#free-<step>`. It wears the community look (community/look.css, bar.js); its own parts are build.css, classes `bw-`.
+- One idea throughout: a sentence whose words you tap to change. On the first page it rebuilds a block world (blocks.js says which block goes where, world.js draws it with practical/vendor three.js); in a quest it is the prompt to copy. The world is a toy drawn by the page, not an AI.
+- The words are quests.js (format at its top); each quest has a finished build in builds/builds.js made from the words the student picked, so every quest works with no AI ("Use Fresh's copy"). Every prompt asks for settings at the top of the script (`const SPEED = 5; // how fast, from 1 to 9`), which bench.js turns into sliders, switches and colour pickers: keep that rule in every prompt and build.
+- The student's code runs in a sandboxed frame with no same-origin (bench.js). Never add `allow-same-origin`: pasted code could then read Fresh's saved data. Builds are kept in the browser only, in `fresh:build:v1`.
+- Age rules of the AI tools, itch.io and GitHub are in app.js (`AI`, `PUT`), checked 23 December 2026: check them again before changing them.
+- After changing anything run `node --test tests/build-with-ai.test.mjs` and, with Playwright, `node build-with-ai/play.mjs` (plays every build); `node build-with-ai/pictures.mjs <id>` draws a quest's picture again. Raise the `?v=` in index.html. The Planner does not use it.
+
 ### Celestial Atlas (celestial-atlas/)
 - Junyi's 3D astronomy atlas, put on Fresh at Linze's request (December 2026). It is a copy of dist/ from github.com/Junyi-chai/celestial-atlas: change it there first, run its tests there, then copy it over. Only index.html (the back button, Fresh's scripts), fresh.css and home-band.css differ here, and KaTeX's .ttf and .woff fonts are left out. On screens up to 1300 px wide the floating buttons show only on the Solar System overview, since every other view has text where they stand.
 - It is on the homepage under the Practical band, in Explore more and in the footer. Every view has an address (`#solar/mars`, `#learn/moon`; names in places.js). Do not link Twistor to it without its maintainer.

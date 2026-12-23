@@ -71,7 +71,7 @@
     /* the camera: drag turns the island, and it turns slowly by itself */
     let yaw = opt.yaw ?? .62, pull = 0, wide = true, W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 1.75), time = 0, spin = 0;
     function size() {
-      const r = holder.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height)); R.setPixelRatio(opt.still ? 2 : dpr); R.setSize(W, H, false); wide = W / H > 1.05 && W > 760; cam.aspect = W / H; const f = opt.frame || (wide ? [-.225, .02, Math.max(92, 122 - W * .012)] : [0, W > 700 ? -.24 : -.3, W > 700 ? 128 : Math.min(230, 98 * Math.max(1, H / W * .82))]);
+      const r = holder.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height)); R.setPixelRatio(opt.still ? 2 : dpr); R.setSize(W, H, false); wide = W / H > 1.05 && W > 760; cam.aspect = W / H; const f = opt.frame || (wide ? [-.225, .02, Math.max(92, 122 - W * .012)] : [0, W > 700 ? -.265 : -.3, W > 700 ? 138 : Math.min(230, 98 * Math.max(1, H / W * .82))]);
       cam.setViewOffset(W, H, Math.round(W * f[0]), Math.round(H * f[1]), W, H); cam.userData.d = f[2]; cam.updateProjectionMatrix(); for (const g of isles) g.visible = wide;   // behind the words on a phone
     }
     function look() { const d = cam.userData.d, y = yaw + pull + (still.matches || opt.still ? 0 : Math.sin(time * .11) * .3); cam.position.set(Math.sin(y) * d * .94, 30 * d / 100 + 5, Math.cos(y) * d * .94); cam.lookAt(0, opt.aim ?? 4.5, 0); }

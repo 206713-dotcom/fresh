@@ -16,7 +16,7 @@
 [data-time="night"] .bw-sky::before, [data-time="morning"] .bw-sky::after { opacity: 1; }
 .bw-still { position: absolute; z-index: -1; right: 3%; top: 50%; width: min(56%, 980px); height: auto; transform: translateY(-46%); } .is-live .bw-still { display: none; } .bw-hero > canvas { opacity: 0; transition: opacity .7s; } .bw-hero.is-live > canvas { opacity: 1; }
 .fc .bw-hero h1 { font-size: clamp(3.4rem, 7.4vw, 7.6rem); }
-.bw-toy { margin-top: 1.5rem !important; max-width: 15.5em; font: 700 clamp(1.6rem, 2.75vw, 2.7rem)/1.5 var(--display); letter-spacing: -.02em; }
+.bw-toy { margin-top: 1.5rem !important; max-width: 17.5em; font: 700 clamp(1.6rem, 2.75vw, 2.7rem)/1.5 var(--display); letter-spacing: -.02em; }
 .bw-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .6rem; margin-top: .7rem !important; color: var(--say); }
 .fc .bw-hero .fc-lede { margin: .9rem 0 1.5rem !important; max-width: 30rem; }
 
