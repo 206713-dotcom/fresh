@@ -7,7 +7,7 @@
    small Previous and All lessons; the arrow keys left and right for the previous and next lesson, and / for search. On every page: Back
    returns to the place the student left, not to the top. prev and next may be left out: they are then worked out from list.
    A page drawn in a shadow root (A Level) gives that root as `root`, links nav.css inside it, and calls FreshNav.went() where it
-   keeps a hashchange to itself: true says that Back is returning to a place, so the page should not go to its top. */
+   keeps a hashchange to itself: a number above 0 says that Back is returning to that place, so the page goes there and not to its top. */
 (function () {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -26,7 +26,7 @@
   }
   let click = 0; addEventListener('click', () => { click = Date.now(); }, true); addEventListener('keydown', e => { if (e.key === 'Enter') click = Date.now(); }, true);
   addEventListener('popstate', () => { back = Date.now() - click > 500; });
-  function went() { at = location.hash; hideSheet(); const to = back && Y[at] > 40; if (to) { want = Y[at]; tries = 0; setTimeout(goBack, 40); } back = false; return to; }
+  function went() { at = location.hash; hideSheet(); const to = back && Y[at] > 40; if (to) { want = Y[at]; tries = 0; setTimeout(goBack, 40); } back = false; return to ? Y[at] : 0; }
   addEventListener('hashchange', went);
   for (const t of ['wheel', 'touchstart']) addEventListener(t, () => { want = null; }, { passive: true });
   addEventListener('pagehide', keep);
