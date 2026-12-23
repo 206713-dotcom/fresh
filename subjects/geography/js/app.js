@@ -157,19 +157,30 @@
   const reportBtn = where => `<button type="button" class="chip report" data-report="${esc(where)}">Report a mistake</button>`;
 
   /* ---------- start screen ---------- */
-  function heroCard() {   // the button on the first screen: start, or carry on
-    const last = BY[store.get('geo.last', '')], a = $('#startGo'); a.href = last ? '#' + last.id : '#geography';
-    a.innerHTML = last ? `<span>Carry on: ${last.stage.label} ${last.code}</span> ${ARROW}` : `Start learning ${ARROW}`; a.title = last ? last.title : '';
+  const PICS = [['land', 'From the mountains to the sea'], ...Array.from({ length: 10 }, (_, i) => ['t' + (i + 1), ''])];   // the picture on the first screen: the land, then one for each topic
+  let picAt = 'land';
+  function picSet(id) {
+    picAt = id; const T = TOPIC[(+id.slice(1) <= 5 ? 'p1-t' : 'p2-t') + id.slice(1)];
+    $('#startPic').innerHTML = pic(id, ''); $('#picName').innerHTML = T ? `<a href="#${T.hash}">${T.n} ${esc(T.title)}</a>` : PICS[0][1];
   }
-  function startShow() { startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; if (!$('#startPic').children.length) $('#startPic').innerHTML = pic('land'); heroCard(); homeMore(); }
+  function startShow() {
+    startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
+    const last = BY[store.get('geo.last', '')]; FreshStart.go(last && { href: '#' + last.id, code: last.code, title: last.title });
+    if (!$('#startPic').children.length) { picSet('land'); FreshStart.scene({ order: PICS.map(p => p[0]), now: () => picAt, set: picSet }); }
+    FreshStart.cards([
+      ['#cases', pic('mine', ''), 'Case studies', `${GEO.dse[0].options.length} to choose from for each of the ${GEO.dse.length} examples.`],
+      ['#mocks', pic('mocks', ''), 'Mock papers', 'A full Paper 1, 2 or 4, with a timer you can pause.'],
+      ['../key-notes/#geography', pic('gloss', ''), 'Key notes', 'The points to know for every part.'],
+      ['#diagrams', pic('figs', ''), 'Diagrams', `${FIGL.length} to label, move and test yourself on.`]]);
+  }
   function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; fitQ(); }
   function paint() {
-    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${esc(S.name)}</i><i>${plural(S.all.length, 'lesson')}</i></a>`).join('');
+    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><small>${{ p1: 'Physical', p2: 'Human', p4: 'Investigations', sk: 'Maps, graphs' }[S.id] || ''}</small></a>`).join('') + '<a href="#a-level"><b>A Level</b><small>Years 12–13</small></a>';
     $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
   }
 
-  /* ---------- home, under the hero ---------- */
-  let homeBuilt = false, hmQ = null;
+  /* ---------- one question and the case studies, at the foot of the course page ---------- */
+  let hmQ = null;
   async function hmQuestion() {
     const box = $('#hmQ'); if (!box) return; box.innerHTML = '<p class="def-wait">Finding a question…</p>';
     const last = BY[store.get('geo.last', '')], S = (last && last.stage) || IDX.stages[Math.random() * 2 | 0];
@@ -187,15 +198,12 @@
       <p class="hm-note">The syllabus asks for ${GEO.dse.length} detailed specific examples. There are ${GEO.dse[0].options.length} to choose from for each, every fact with its source. Pick the one your teacher uses, or the one you remember best.</p>
       ${meter(n, GEO.dse.length)}<div class="hm-row"><a class="btn small" href="#cases">See them all ${ARROW}</a>${n ? '<a class="chip" href="#mine">My case studies</a>' : ''}</div>`;
   }
-  function homeMore() {
-    const host = $('#homeMore'); if (!IDX) return;
-    if (homeBuilt) { $('#hmCases').innerHTML = myCases(); return; }
-    homeBuilt = true;
-    host.innerHTML = `<section class="hm-sec hm-two">
+  const TRY = () => `<section id="hmTry" class="hm-sec hm-two">
         <div class="hm-card panel"><header><h2>Can you get this one?</h2></header><div id="hmQ"></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Another question</button></div></div>
         <div class="hm-card panel" id="hmCases">${myCases()}</div>
       </section>`;
-    host.addEventListener('click', e => {
+  function tryIt() {
+    $('#hmTry').addEventListener('click', e => {
       if (e.target.closest('[data-hm]')) { hmQuestion(); return; }
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) {
         const q = hmQ.q, pick = +o.dataset.hmo, ok = pick === q.a, fb = $('#hmQ .fb');
@@ -232,7 +240,8 @@
         <div class="col-head">${pic({ p1: 't4', p2: 't9', p4: 'f2', sk: 'k1' }[S.id])}<h2><a href="#${S.hash}">${S.label}</a></h2><p>${esc(S.name)}</p></div>
         ${meter(stageDone(S), S.all.length)}
         <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`).join('')}</div>
-      <div class="ps-cta">${tool('#cases', 'mine', 'Case studies', `${GEO.dse[0].options.length} to choose from for each of the ${GEO.dse.length} examples.`)}${tool('#mocks', 'mocks', 'Mock papers', 'A full Paper 1, 2 or 4, with a timer you can pause.')}${tool('#diagrams', 'figs', 'Diagrams', `${FIGL.length} to label, move and test yourself on.`)}${tool('#flashcards', 'cards', 'Flashcards', 'See the term, say what it means, flip.')}</div>`, 'pg-home');
+      <div class="ps-cta">${tool('#cases', 'mine', 'Case studies', `${GEO.dse[0].options.length} to choose from for each of the ${GEO.dse.length} examples.`)}${tool('#mocks', 'mocks', 'Mock papers', 'A full Paper 1, 2 or 4, with a timer you can pause.')}${tool('#diagrams', 'figs', 'Diagrams', `${FIGL.length} to label, move and test yourself on.`)}${tool('#flashcards', 'cards', 'Flashcards', 'See the term, say what it means, flip.')}</div>${TRY()}`, 'pg-home');
+    tryIt();
   }
 
   const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}"><span class="tick">${TICK}</span><b>${l.code}</b><span>${esc(l.title)}</span></a></li>`;
@@ -510,7 +519,7 @@
     const old = legacy(h); let dse = null;
     if (old) { h = old[0]; dse = old[1] || null; try { history.replaceState(null, '', location.search + '#' + h); } catch (e) { } }
     if (!h || h === 'start') return startShow();
-    startHide(); closeMenu(); let st = null, t = h.startsWith('fig/') ? 'diagrams' : h;
+    startHide(); let st = null, t = h.startsWith('fig/') ? 'diagrams' : h;
     if (h === 'geography') vHome(); else if (h === 'about') vAbout(); else if (h === 'glossary') vGloss(); else if (h === 'flashcards') vCards();
     else if (h === 'diagrams') vFigs(); else if (h.startsWith('fig/')) vFig(h.slice(4));
     else if (h === 'cases') { vCases(); t = 'cases'; } else if (h === 'mine') { vMine(); t = 'cases'; } else if (h.startsWith('c/')) { vCase(h.slice(2)); t = 'cases'; }
@@ -520,13 +529,6 @@
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', t === a.dataset.tool));
     if (!dse) window.scrollTo(0, 0);
   }
-
-  /* ---------- the menu: everything that is not in the bar ---------- */
-  const menu = $('#menu'), menuBtn = $('#menuBtn');
-  function closeMenu(back) { if (menu.hidden) return; menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); if (back) menuBtn.focus(); }
-  menuBtn.addEventListener('click', () => { const open = menu.hidden; closeSearch(); menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); if (open) $('a', menu).focus({ preventScroll: true }); });
-  document.addEventListener('click', e => { if (e.target.closest('#menu a') || !e.target.closest('#menu, #menuBtn')) closeMenu(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(true); });
 
   /* ---------- search ---------- */
   const qIn = $('#q'), resEl = $('#results');
