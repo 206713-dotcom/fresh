@@ -50,7 +50,7 @@ window.econDeepFigure = (function () {
     minp: f => {
       const E = meet(D, S), y = E[1] - 42, qs = atY(S, y), qd = atY(D, y);
       return axes('Price', 'Quantity') + line(D, 0, 'D') + line(S, 1, 'S') + guide(E, 'Pe', 'Qe') +
-        `<path d="M${X0} ${y}H${X1}" stroke="#087360" stroke-width="2.5" fill="none"/><text x="${X0 + 6}" y="${y - 6}">Min price</text>` +
+        `<path d="M${X0} ${y}H${X1}" stroke="#087360" stroke-width="2.5" fill="none"/><text x="${X1}" y="${y + 18}" text-anchor="end">Min price</text>` +
         `<path d="M${qs} ${y}V${Y0}M${qd} ${y}V${Y0}" class="graph-guide"/><text x="${qd}" y="${Y0 + 16}" text-anchor="middle">Qd</text><text x="${qs}" y="${Y0 + 16}" text-anchor="middle">Qs</text>` +
         `<path d="M${qd} ${y - 14}H${qs}" stroke="#a34920" stroke-width="2" stroke-dasharray="2 3"/><text x="${(qs + qd) / 2}" y="${y - 20}" text-anchor="middle">surplus</text>`;
     },
@@ -75,7 +75,7 @@ window.econDeepFigure = (function () {
     gaps: f => {
       const E = meet(D, S), hi = E[1] - 42, lo = E[1] + 42, gap = (y, a, b) => `<path d="M${X0} ${y}H${Math.max(a, b)}M${a} ${y}V${Y0}M${b} ${y}V${Y0}" class="graph-guide"/><path d="M${a} ${y}H${b}" stroke="#087360" stroke-width="3" fill="none"/>`;
       return axes2('Price', 'Quantity') + gap(hi, atY(D, hi), atY(S, hi)) + gap(lo, atY(S, lo), atY(D, lo)) + line(D, 0, 'D') + line(S, 1, 'S') + guide(E, 'Pe', 'Qe') +
-        `<text x="${X0 - 6}" y="${hi + 4}" text-anchor="end">P₂</text><text x="${X0 - 6}" y="${lo + 4}" text-anchor="end">P₁</text><text x="${E[0]}" y="${hi - 9}" text-anchor="middle">surplus</text><text x="${E[0] - 40}" y="${lo + 20}" text-anchor="middle">shortage</text>`;
+        `<text x="${X0 - 6}" y="${hi + 4}" text-anchor="end">P₂</text><text x="${X0 - 6}" y="${lo + 4}" text-anchor="end">P₁</text><text x="${E[0]}" y="${hi - 9}" text-anchor="middle">surplus</text><text x="${E[0]}" y="${lo + 19}" text-anchor="middle" style="paint-order:stroke;stroke:#fcfefb;stroke-width:5px;stroke-linejoin:round">shortage</text>`;
     },
     pes2: f => {
       const D2 = moved(D, 90), E = meet(D, S), In = [[E[0] - 28, E[1] + 84], [E[0] + 27, E[1] - 81]], El = [[E[0] - 150, E[1] + 50], [E[0] + 111, E[1] - 37]], A = meet(D2, El), B = meet(D2, In);

@@ -1,6 +1,6 @@
 // Fresh Biology · drawn diagrams for topic 21, Biotechnology and genetic modification (Cambridge IGCSE Biology 0610).
 // Built with the kit in kit.js, in the look of Coordinated Science's redrawn biology diagrams.
-import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js?v=2';
 
 const card = (x, y, w, h, fill = '#f4faf5', stroke = '#cfe5d6', r = 14) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
 const num = (x, y, n) => `<circle cx="${x}" cy="${y}" r="11" fill="${ACC}"/>` + T(x, y + 5, String(n), 'middle', {size: 13, w: 700, fill: '#fff'});

@@ -129,9 +129,9 @@
       const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
       const TAU = Math.PI * 2, fit = FIT[S.seg], seg = SEGS[S.seg], narrow = w < 500;
 
-      const txt = (s, x, y, col, px, al, wt) => { g.fillStyle = col; g.font = `${wt || 500} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al || 'left'; g.textBaseline = 'middle'; g.fillText(s, x, y); };
+      const txt = (s, x, y, col, px, al, wt) => { g.fillStyle = col; g.font = `${wt || 500} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al || 'left'; g.textBaseline = 'middle'; g.fillText(s, x, y); };
       const wrap = (s, maxW, px, wt) => {
-        g.font = `${wt} ${px}px Jost, system-ui, sans-serif`;
+        g.font = `${wt} ${Math.max(12, px)}px Jost, system-ui, sans-serif`;
         const out = []; let cur = '';
         String(s).split(' ').forEach(wd => { const t = cur ? cur + ' ' + wd : wd; if (cur && g.measureText(t).width > maxW) { out.push(cur); cur = wd; } else cur = t; });
         if (cur) out.push(cur);
@@ -159,7 +159,7 @@
 
       /* Legend strip across the top. */
       const legendH = 26, legendY = 14;
-      g.font = '500 10.5px Jost, system-ui, sans-serif';
+      g.font = '500 12px Jost, system-ui, sans-serif';
       const parts = [[2, 'reinforces'], [1, 'neutral'], [0, 'pulls apart']].map(([st, lab]) => ({ st, lab, w: 13 + 5 + g.measureText(lab).width }));
       const total = parts.reduce((a, p) => a + p.w, 0) + 14 * (parts.length - 1);
       let lx = (w - total) / 2;

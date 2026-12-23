@@ -1,6 +1,6 @@
 // Fresh Biology · drawn diagrams for topic 19, Organisms and their environment (Cambridge IGCSE Biology 0610).
 // Built with the kit in kit.js, in the look of Coordinated Science's redrawn biology diagrams.
-import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC, halo} from './kit.js?v=2';
 
 const card = (x, y, w, h, fill = '#f4faf5', stroke = '#cfe5d6', r = 14) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
 
@@ -30,7 +30,7 @@ function foodWeb() {
   // arrows: from food to feeder (direction of energy flow)
   const links = [['grass', 'rabbit'], ['grass', 'mouse'], ['grass', 'grasshopper'], ['oak', 'caterpillar'], ['rabbit', 'fox'], ['mouse', 'fox'], ['grasshopper', 'frog'], ['caterpillar', 'bluetit'], ['grasshopper', 'bluetit'], ['frog', 'hawk'], ['bluetit', 'hawk'], ['mouse', 'hawk']];
   b += links.map(([a, c]) => { const [x1, y1] = pos[a], [x2, y2] = pos[c], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d; return A(x1 + ux * 30, y1 + uy * 30 - 6, x2 - ux * 34, y2 - uy * 34 + 4, '#7d8a80', 1.8, 9); }).join('');
-  b += Object.entries(pos).map(([k, [x, y]]) => ORG[k](x, y) + T(x, y + (k === 'oak' || k === 'grass' ? 44 : 40), name[k], 'middle', {size: 13.5, w: 600})).join('');
+  b += Object.entries(pos).map(([k, [x, y]]) => ORG[k](x, y) + halo(T(x, y + (k === 'oak' || k === 'grass' ? 44 : 40), name[k], 'middle', {size: 13.5, w: 600}), y > 340 ? '#eef7e8' : y > 230 ? '#f6f9ee' : y > 120 ? '#fbf6ee' : '#fbf1ef')).join('');
   b += N(360, 466, 'Arrows show the direction energy flows: from the organism eaten to the one that eats it.', 'middle', {fill: INK});
   b += N(360, 484, 'The hawk is a secondary consumer when it eats a mouse and a tertiary consumer when it eats a frog.', 'middle');
   return {title: 'A food web',
@@ -103,14 +103,14 @@ function nitrogen() {
   b += box(114, 316, 'ammonium ions', 140) + box(300, 412, 'nitrite ions', 118) + box(486, 380, 'nitrate ions', 120);
   const K = '#3f6fb0', BR = '#8a5a2a', GR = '#2f8f4e', RD = '#b0412e';
   // arrows and labels
-  b += AQ(578, 72, 640, 150, px + 30, 270, K, 2.6, 10) + T(590, 132, 'nitrogen-fixing', 'start', {size: 13, w: 700, fill: K}) + T(590, 148, 'bacteria in', 'start', {size: 13, w: 700, fill: K}) + T(590, 164, 'root nodules', 'start', {size: 13, w: 700, fill: K});
+  b += AQ(590, 76, 640, 150, px + 30, 270, K, 2.6, 10) + T(546, 50, 'nitrogen-fixing bacteria', 'start', {size: 13, w: 700, fill: K}) + T(546, 66, 'in root nodules', 'start', {size: 13, w: 700, fill: K});
   b += AQ(146, 118, 280, 226, 432, 368, K, 2.4, 10, '6 4') + T(124, 146, 'lightning', 'middle', {size: 13, w: 700, fill: K}) + N(124, 162, 'fixes nitrogen', 'middle');
   b += A(px - 30, 362, px - 30, 300, GR, 2.4, 10) + T(px - 36, 340, 'absorbed', 'end', {size: 13, w: 700, fill: GR}) + N(px - 36, 356, 'by roots', 'end');
   b += A(px - 30, 150, cx + 80, 168, BR, 2.4, 10) + T(462, 136, 'feeding', 'middle', {size: 13, w: 700, fill: BR});
   b += A(cx - 56, 206, 162, 214, BR, 2.4, 10) + T(108, 182, 'death and', 'middle', {size: 13, w: 700, fill: BR}) + T(108, 198, 'waste (urea)', 'middle', {size: 13, w: 700, fill: BR});
   b += A(114, G + 4, 114, 294, BR, 2.4, 10) + T(124, 262, 'decomposers', 'start', {size: 13, w: 700, fill: BR}) + N(124, 278, 'break down protein', 'start');
   b += AQ(130, 338, 160, 410, 238, 412, GR, 2.4, 10) + T(36, 378, 'nitrifying', 'start', {size: 13, w: 700, fill: GR}) + T(36, 394, 'bacteria', 'start', {size: 13, w: 700, fill: GR});
-  b += AQ(362, 410, 400, 408, 424, 392, GR, 2.4, 10) + T(392, 440, 'nitrifying bacteria', 'middle', {size: 13, w: 700, fill: GR});
+  b += AQ(362, 410, 400, 408, 424, 392, GR, 2.4, 10) + T(410, 446, 'nitrifying bacteria', 'middle', {size: 13, w: 700, fill: GR});
   b += AQ(548, 384, 690, 380, 676, 84, RD, 2.4, 10) + T(600, 410, 'denitrifying', 'start', {size: 13, w: 700, fill: RD}) + T(600, 426, 'bacteria', 'start', {size: 13, w: 700, fill: RD}) + N(600, 442, 'waterlogged soil');
   b += N(512, 100, 'plants make amino acids', 'end', {fill: INK, w: 600}) + N(512, 116, 'and proteins from nitrate', 'end', {fill: INK, w: 600});
   const defs = lin(p + 'sky', '#e3f1fb', '#f4f9ef') + lin(p + 'soil', '#e4cda4', '#c9a477') + lin(p + 'lf', '#8fd06f', '#4f9a3c') + rad(p + 'nod', '#fbd6df', '#e08aa2');

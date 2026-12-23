@@ -5,7 +5,7 @@
    the key words in lesson notes. */
 (() => {
   'use strict';
-  const me = document.currentScript, base = new URL('.', me.src), V = '2', subject = me.dataset.subject;
+  const me = document.currentScript, base = new URL('.', me.src), V = '3', subject = me.dataset.subject;
   let list = null, live = new Map(), kit = null, wait = 0;
   const js = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = new URL(f + '?v=' + V, base).href; s.dataset.subject = subject; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.appendChild(s); });
   const plain = s => s.toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();

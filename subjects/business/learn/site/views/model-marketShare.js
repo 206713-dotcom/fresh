@@ -29,7 +29,7 @@
     canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h };
   }
-  function txt(g, s, x, y, col, px, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+  function txt(g, s, x, y, col, px, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
   const out = (body, k, v) => { const o = body.querySelector(`[data-out="${k}"]`); if (o) o.textContent = v; };
 
   /* £ in millions, trimming a trailing .0 so £12m stays £12m and £2.4m keeps its decimal. */
@@ -114,8 +114,8 @@
 
       const fs = small ? 12 : 13;
       const row = (y, col, alpha, label, val) => {
-        g.font = `500 ${fs}px Jost, system-ui, sans-serif`; const wl = g.measureText(label).width;
-        g.font = `700 ${fs}px Jost, system-ui, sans-serif`; const wv = g.measureText(val).width;
+        g.font = `500 ${Math.max(12, fs)}px Jost, system-ui, sans-serif`; const wl = g.measureText(label).width;
+        g.font = `700 ${Math.max(12, fs)}px Jost, system-ui, sans-serif`; const wv = g.measureText(val).width;
         const sw = 11, tot = sw + 7 + wl + 10 + wv; let x = cx - tot / 2;
         g.save(); g.globalAlpha = alpha; g.fillStyle = col; g.beginPath(); if (g.roundRect) g.roundRect(x, y - 5.5, sw, sw, 3); else g.rect(x, y - 5.5, sw, sw); g.fill(); g.restore();
         txt(g, label, x + sw + 7, y, C.ink, fs, 'left', 500);

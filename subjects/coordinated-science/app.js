@@ -10,10 +10,10 @@ import {art, artRow, pageHead} from './art.js?v=1';
 import {buildTerms, termsPage, mountTerms} from './terms.js?v=3';
 import {revisePage, mountRevise} from './revise.js?v=6';
 import {testsPage, mountTests} from './tests.js?v=5';
-import {SCENES, mountScene, unmountScene} from './scenes.js?v=5';
-import {diagramFor} from './diagrams.js?v=4';
-import {TOOLS, TRY, mountTool, presetEquation} from './tools.js?v=3';
-import {mountSim} from './sims.js?v=2';
+import {SCENES, mountScene, unmountScene} from './scenes.js?v=6';
+import {diagramFor} from './diagrams.js?v=5';
+import {TOOLS, TRY, mountTool, presetEquation} from './tools.js?v=4';
+import {mountSim} from './sims.js?v=3';
 import {filmStrip, mountMedia} from './media.js?v=7';
 import {practicalsPage, practicalFor, PRACTICALS} from './practicals-page.js?v=5';
 

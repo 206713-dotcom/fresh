@@ -1,6 +1,6 @@
 // Fresh Biology · drawn diagrams for topic 18, Variation and selection (Cambridge IGCSE Biology 0610).
 // Built with the kit in kit.js, in the look of Coordinated Science's redrawn biology diagrams.
-import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js?v=2';
 
 const card = (x, y, w, h, fill = '#f4faf5', stroke = '#cfe5d6', r = 14) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
 const num = (x, y, n) => `<circle cx="${x}" cy="${y}" r="11" fill="${ACC}"/>` + T(x, y + 5, String(n), 'middle', {size: 13, w: 700, fill: '#fff'});
@@ -10,11 +10,12 @@ function resistance() {
   const p = 't18-res-';
   // a rod bacterium; kind 'n' normal, 'r' resistant, 'd' dead
   const bac = (x, y, rot, k) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})"><rect x="-13" y="-6" width="26" height="12" rx="6" fill="${k === 'r' ? `url(#${p}r)` : k === 'd' ? '#eceae6' : `url(#${p}n)`}" stroke="${k === 'r' ? '#a05a1a' : k === 'd' ? '#c2bdb4' : '#3f7a5a'}" stroke-width="1.4"${k === 'd' ? ' stroke-dasharray="3 2"' : ''}/>${k === 'd' ? '' : `<path d="M-6 0h12" stroke="${k === 'r' ? '#a05a1a' : '#3f7a5a'}" stroke-width="1.2" opacity=".5"/>`}</g>`;
+  let one = [0, 0]; // where the first resistant bacterium is
   const dish = (x, y, kinds, seed, drug) => {
     const r = rng(seed);
     let s = `<circle cx="${x}" cy="${y}" r="74" fill="${drug ? `url(#${p}ab)` : `url(#${p}d)`}" stroke="#9cb6c6" stroke-width="2"/>`;
     const pts = [];
-    kinds.forEach(k => { let px, py, ok, t = 0; do { const a = r() * 6.283, d = Math.sqrt(r()) * 56; px = x + Math.cos(a) * d; py = y + Math.sin(a) * d; ok = pts.every(([qx, qy]) => (qx - px) ** 2 + (qy - py) ** 2 > 640); t++; } while (!ok && t < 80); pts.push([px, py]); s += bac(px, py, r() * 180, k); });
+    kinds.forEach(k => { let px, py, ok, t = 0; do { const a = r() * 6.283, d = Math.sqrt(r()) * 56; px = x + Math.cos(a) * d; py = y + Math.sin(a) * d; ok = pts.every(([qx, qy]) => (qx - px) ** 2 + (qy - py) ** 2 > 640); t++; } while (!ok && t < 80); pts.push([px, py]); if (k === 'r' && seed === 4) one = [px, py]; s += bac(px, py, r() * 180, k); });
     return s;
   };
   const xs = [96, 272, 448, 624], y = 150;
@@ -25,7 +26,7 @@ function resistance() {
   b += T(xs[0], 50, 'Variation', 'middle', {w: 700}) + T(xs[1], 50, 'Antibiotic used', 'middle', {w: 700}) + T(xs[2], 50, 'Survivors multiply', 'middle', {w: 700}) + T(xs[3], 50, 'Resistant strain', 'middle', {w: 700});
   const notes = [['a random mutation', 'makes one bacterium', 'resistant'], ['bacteria without the', 'mutation are killed;', 'resistant ones survive'], ['they reproduce and', 'pass on the allele', 'for resistance'], ['the antibiotic no', 'longer works; the', 'strain spreads']];
   notes.forEach((ls, i) => ls.forEach((s, j) => { b += N(xs[i], 248 + j * 17, s, 'middle'); }));
-  b += L(110, 318, 'middle', xs[0] + 26, y + 30, 'resistant bacterium', {via: [128, 230]});
+  b += `<path d="M172 313L184 306V236L${f(one[0])} ${f(one[1])}" fill="none" stroke="${LEAD}" stroke-width="1.2"/><circle cx="${f(one[0])}" cy="${f(one[1])}" r="2.5" fill="${LEAD}"/>` + T(100, 318, 'resistant bacterium', 'middle');
   // key
   b += bac(300, 316, 0, 'n') + N(320, 321, 'not resistant') + bac(430, 316, 0, 'r') + N(450, 321, 'resistant') + bac(540, 316, 0, 'd') + N(560, 321, 'killed');
   b += `<circle cx="300" cy="346" r="8" fill="url(#${p}ab)" stroke="#9cb6c6"/>` + N(316, 351, 'blue tint: antibiotic present');

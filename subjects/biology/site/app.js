@@ -41,6 +41,7 @@ const allLessons = () => topics.flatMap(t => lessonsOf(t));
 const hueOf = t => `--hue:var(--ch${(t.n - 1) % 6})`;
 // the pictures: a microscope's view for each topic (plates/, drawn by plates/make.mjs), one for each tool
 const art = n => Array.isArray(n) ? `<span class="qa is-row" aria-hidden="true">${n.map(x => `<img src="site/plates/${x}.svg?v=1" alt="" width="400" height="400">`).join('')}</span>` : `<img class="qa" src="site/plates/${n}.svg?v=1" alt="" width="400" height="400">`;
+const cover = t => ({ art: `site/plates/t${String(t.n).padStart(2, '0')}.svg?v=1` });   // a film's cover shows its topic's picture
 const topicArt = t => art('t' + String(t.n).padStart(2, '0')).replace('class="qa"', 'class="qa" loading="lazy"');
 const num = l => { if (l.code) return l.code; const t = TOPIC[l.topicId], i = lessonsOf(t).indexOf(l); return i < 0 ? t.n + '.' + (lessons.filter(x => x.topicId === t.id).indexOf(l) + 1) : t.n + '.' + (i + 1); };
 const firstSentence = s => { const m = /^(.+?[.!?])(\s|$)/.exec(String(s || '')); return m ? m[1] : String(s || ''); };
@@ -117,7 +118,7 @@ function cardKey(t, c) { let h = 5381; for (const ch of String(c.sub + '|' + c.f
 const sqOf = (d, code) => (d && d.questions || []).filter(q => (!code || (q.subs || []).includes(code)) && eligible(q));
 const sqMeta = q => { const t = TOPIC[q.id.split('-')[1]]; return `${t ? 'Topic ' + t.n + ' · ' : ''}${(q.subs || []).map(c => esc(c + ' ' + ((SUBS()[c]) || ''))).join(', ')}${q.tier === 'supplement' ? ' · Extended' : ''}`; };
 function sqBlock(qs, start) { return qs.map((q, i) => sqHtml(q, (start || 0) + i + 1, sqParts(q, subId(q.subs[0])).filter(p => SQP.has(p.id)).map(p => SQP.get(p.id)), p => qHtml(p), sqMeta(q))).join(''); }
-const artGet = keys => import('./art/index.js?v=1').then(m => m.get(keys));
+const artGet = keys => import('./art/index.js?v=2').then(m => m.get(keys));
 // a model an older lesson brings to a subtopic it is not about
 const MODEL_NOT = { '3.3': ['sav'], '7.5': ['enzyme'], '12.2': ['heart'], '17.1': ['cross'], '19.3': ['energy'], '21.1': ['enzyme'], '21.3': ['enzyme'] };
 // the words that say which section of the notes a live model belongs with (its name, where not listed)
@@ -194,7 +195,7 @@ function vSub(l, o = {}) {
     <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${whole ? names.map((z, i) => `<a href="#${l.id}/${i + 1}" data-sec="${i + 1}"><span>${i + 1}. ${esc(z)}</span></a>`).join('') : partList(l.id, names)}<button type="button" class="chip" data-whole="${whole ? 0 : 1}">${whole ? 'Show one part at a time' : 'Show the whole lesson'}</button></div></aside></div>`;
   CUR = { l };
   requestAnimationFrame(() => { const on = $('.rail.side a.is-on', view), box = on && on.closest('.rail'); if (box && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, on.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 3); });
-  $$('[data-film]', view).forEach(el => openRow(el, box => { const f = films[+el.dataset.film], v = f === first ? BioFilms.VOICED[t.id] : null; cleanups.push(BioFilms.mount(box, f, v ? { voice: v, base: `audio/${t.id}/` } : {})); }));
+  $$('[data-film]', view).forEach(el => openRow(el, box => { const f = films[+el.dataset.film], v = f === first ? BioFilms.VOICED[t.id] : null; cleanups.push(BioFilms.mount(box, f, { ...cover(t), ...(v ? { voice: v, base: `audio/${t.id}/` } : {}) })); }));
   $$('[data-still]', view).forEach(cv => { cv._scene = diags[+cv.dataset.still]; });
   // what a part needs drawing or wiring is done the first time it is shown
   const open = (i, el) => {
@@ -219,14 +220,14 @@ function vSub(l, o = {}) {
     const box = document.createElement('details'); box.className = 'more-figs'; box.innerHTML = `<summary>${plural(figs.length - 1, 'more diagram')}</summary><div></div>`;
     slot.after(box); box.lastChild.append(...figs.slice(1));
   });
-  if (artKeys.length) import('./art/index.js?v=1').then(m => m.get(artKeys).then(list => { const where = placeFigs(secs, list.map(a => `${a.title} ${a.caption || ''}`)); list.forEach((a, j) => { const slot = slots[where[j]]; if (slot && slot.isConnected) slot.insertAdjacentHTML('beforeend', m.figure(a)); }); tidy(); enhance(view); })).catch(tidy); else tidy();
+  if (artKeys.length) import('./art/index.js?v=2').then(m => m.get(artKeys).then(list => { const where = placeFigs(secs, list.map(a => `${a.title} ${a.caption || ''}`)); list.forEach((a, j) => { const slot = slots[where[j]]; if (slot && slot.isConnected) slot.insertAdjacentHTML('beforeend', m.figure(a)); }); tidy(); enhance(view); })).catch(tidy); else tidy();
   const msb = $('[data-mstest]', view); if (msb) msb.addEventListener('click', () => { const on = msb.getAttribute('aria-pressed') !== 'true'; msb.setAttribute('aria-pressed', String(on)); $('.ms', view).classList.toggle('is-test', on); $$('.ms dd', view).forEach(dd => dd.classList.remove('is-shown')); });
   const ms = $('.ms', view); if (ms) ms.addEventListener('click', e => { const dt = e.target.closest('div'); if (dt && ms.classList.contains('is-test')) $('dd', dt).classList.toggle('is-shown'); });
   let nt = 0; $('#bioNotes').addEventListener('input', e => { clearTimeout(nt); nt = setTimeout(() => { S = loadState(); S.notes[l.id] = e.target.value; saveState(S); }, 400); });
   if (whole && window.IntersectionObserver) { const links = $$('.rail.toc a'), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: '-80px 0px -70% 0px' }); $$('.sheet h2[data-secno]').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect()); }
 }
 let filmKill = null;
-function mountFilm(host, t) { const f = filmOf(t); if (!host || !f) { if (host) host.remove(); return; } host.innerHTML = `<details class="film-strip"><summary><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i><span><b>Watch the topic film</b><small>${esc(f.title)} · ${BioFilms.length(f)}</small></span></summary><div></div></details>`; const v = BioFilms.VOICED[t.id]; openRow(host.firstElementChild, el => cleanups.push(BioFilms.mount(el, f, v ? { voice: v, base: `audio/${t.id}/` } : {}))); }
+function mountFilm(host, t) { const f = filmOf(t); if (!host || !f) { if (host) host.remove(); return; } host.innerHTML = `<details class="film-strip"><summary><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i><span><b>Watch the topic film</b><small>${esc(f.title)} · ${BioFilms.length(f)}</small></span></summary><div></div></details>`; const v = BioFilms.VOICED[t.id]; openRow(host.firstElementChild, el => cleanups.push(BioFilms.mount(el, f, { ...cover(t), ...(v ? { voice: v, base: `audio/${t.id}/` } : {}) }))); }
 const qsOf = l => questions.filter(q => !q.sq && (l.from ? l.from.includes(q.lessonId) && isHere(l, 'q', q.id) : q.lessonId === l.id) && eligible(q));
 const home = l => l && l.into ? BY[l.into] : l;   // where an old lesson's content now lives
 // the glossary terms a lesson uses: its "key words", shown as definitions the way Chemistry shows them
@@ -513,11 +514,11 @@ function vFilms() {
   const lessonFilms = t => { const seen = new Set(); return lessonsOf(t).flatMap(l => filmsOfLesson(l).map((f, k) => ({ l, f, k }))).filter(x => !seen.has(x.f.title) && seen.add(x.f.title)); };
   const ts = topics.filter(t => filmOf(t) || subFilms(t).length || lessonFilms(t).length), nSub = ts.reduce((a, t) => a + subFilms(t).length, 0), subTs = ts.filter(t => subFilms(t).length).map(t => t.n);
   const tList = ns => ns.length > 1 ? `Topics ${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}` : `Topic ${ns[0]}`;
-  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Films']])}<header class="page-head has-qa">${art('films')}<h1>Films</h1><p>${(() => { const n = ts.reduce((a, t) => a + (filmOf(t) ? 1 : 0) + lessonFilms(t).length, 0); return n ? `${plural(n, 'short narrated film')} across the 21 syllabus topics${nSub ? `, and ${plural(nSub, 'subtopic video')}, ${subTs.length >= topics.length ? 'one for every syllabus subtopic' : `each on one syllabus subtopic (so far for ${tList(subTs)}; the other topics' subtopic videos are still being made)`}` : ''}. They are read aloud by your device's own voice (none is recorded yet), and the captions are real text with the full script underneath, so every film works without sound. Tap one to open it.` : 'The films are on their way.'; })()}</p></header>${ts.length > 3 ? `<div class="filterbar film-jump"><select class="pr-select" id="filmJump" aria-label="Jump to a topic's films"><option value="">Jump to a topic…</option>${ts.map(t => `<option value="${t.id}">Topic ${t.n} · ${esc(t.name)}</option>`).join('')}</select></div>` : ''}${ts.map(t => `<section class="film-topic" id="films-${t.id}"><h2><a href="#${t.id}">Topic ${t.n} · ${esc(t.name)}</a></h2><div class="film-rows">${subFilms(t).length ? `<h3>Subtopic videos</h3>${subFilms(t).map((f, k) => filmRow(f, `data-sfilm="${t.id}|${k}"`, (l => l ? `<a href="#${l.id}">Lesson: ${num(l)} ${esc(l.title)}</a>` : '')(BY[subId(f.subtopic)] || BY[f.lessonId]))).join('')}` : ''}${filmOf(t) || lessonFilms(t).length ? '<h3>More films</h3>' : ''}${filmOf(t) ? filmRow(filmOf(t), `data-tfilm="${t.id}"`, 'The whole topic') : ''}${lessonFilms(t).map(({ l, f, k }) => filmRow(f, `data-lfilm="${l.id}|${k}"`, `<a href="#${l.id}">Lesson: ${num(l)} ${esc(l.title)}</a>`)).join('')}</div></section>`).join('')}</div>`;
+  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Films']])}<header class="page-head has-qa">${art('films')}<h1>Films</h1><p>${(() => { const n = ts.reduce((a, t) => a + (filmOf(t) ? 1 : 0) + lessonFilms(t).length, 0); return n ? `${plural(n, 'short narrated film')} across the 21 syllabus topics${nSub ? `, and ${plural(nSub, 'subtopic video')}, ${subTs.length >= topics.length ? 'one for every syllabus subtopic' : `each on one syllabus subtopic (so far for ${tList(subTs)}; the other topics' subtopic videos are still being made)`}` : ''}. They are read aloud by your device's own voice (none is recorded yet), and the captions are real text with the full script underneath, so every film works without sound. Tap one to open it.` : 'The films are on their way.'; })()}</p></header>${ts.length > 3 ? `<div class="filterbar film-jump"><select class="pr-select" id="filmJump" aria-label="Jump to a topic's films"><option value="">Jump to a topic…</option>${ts.map(t => `<option value="${t.id}">Topic ${t.n} · ${esc(t.name)}</option>`).join('')}</select></div>` : ''}${ts.map(t => `<section class="film-topic" id="films-${t.id}"><h2><img class="film-topic-art" src="${cover(t).art}" alt="" width="52" height="52" loading="lazy"><a href="#${t.id}">Topic ${t.n} · ${esc(t.name)}</a></h2><div class="film-rows">${subFilms(t).length ? `<h3>Subtopic videos</h3>${subFilms(t).map((f, k) => filmRow(f, `data-sfilm="${t.id}|${k}"`, (l => l ? `<a href="#${l.id}">Lesson: ${num(l)} ${esc(l.title)}</a>` : '')(BY[subId(f.subtopic)] || BY[f.lessonId]))).join('')}` : ''}${filmOf(t) || lessonFilms(t).length ? '<h3>More films</h3>' : ''}${filmOf(t) ? filmRow(filmOf(t), `data-tfilm="${t.id}"`, 'The whole topic') : ''}${lessonFilms(t).map(({ l, f, k }) => filmRow(f, `data-lfilm="${l.id}|${k}"`, `<a href="#${l.id}">Lesson: ${num(l)} ${esc(l.title)}</a>`)).join('')}</div></section>`).join('')}</div>`;
   $$('[data-tfilm], [data-lfilm], [data-sfilm]', view).forEach(el => openRow(el, box => {
-    if (el.dataset.tfilm) { const t = TOPIC[el.dataset.tfilm], v = BioFilms.VOICED[t.id]; cleanups.push(BioFilms.mount(box, filmOf(t), v ? { voice: v, base: `audio/${t.id}/` } : {})); }
-    else if (el.dataset.lfilm) { const [lid, k] = el.dataset.lfilm.split('|'); cleanups.push(BioFilms.mount(box, filmsOfLesson(BY[lid])[+k])); }
-    else { const [tid, k] = el.dataset.sfilm.split('|'); cleanups.push(BioFilms.mount(box, subFilms(TOPIC[tid])[+k])); }
+    if (el.dataset.tfilm) { const t = TOPIC[el.dataset.tfilm], v = BioFilms.VOICED[t.id]; cleanups.push(BioFilms.mount(box, filmOf(t), { ...cover(t), ...(v ? { voice: v, base: `audio/${t.id}/` } : {}) })); }
+    else if (el.dataset.lfilm) { const [lid, k] = el.dataset.lfilm.split('|'); cleanups.push(BioFilms.mount(box, filmsOfLesson(BY[lid])[+k], cover(TOPIC[BY[lid].topicId]))); }
+    else { const [tid, k] = el.dataset.sfilm.split('|'); cleanups.push(BioFilms.mount(box, subFilms(TOPIC[tid])[+k], cover(TOPIC[tid]))); }
   }));
   const pick = $('#filmJump'); if (pick) pick.addEventListener('change', () => { const sec = document.getElementById('films-' + pick.value); if (sec) sec.scrollIntoView({ block: 'start', behavior: 'instant' }); });
 }
@@ -627,11 +628,11 @@ function vLesson(l) {
   // the lesson list scrolls itself to this lesson, so "where am I" is visible straight away
   requestAnimationFrame(() => { const on = $('.rail.side a.is-on', view), box = on && on.closest('.rail'); if (box && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, on.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 3); });
   if (first) mountFilm($('#lessonFilm'), t);
-  lfilms.forEach(f => { const el = document.createElement('div'); $('#lessonFilm').append(el); cleanups.push(BioFilms.mount(el, f)); });
+  lfilms.forEach(f => { const el = document.createElement('div'); $('#lessonFilm').append(el); cleanups.push(BioFilms.mount(el, f, cover(t))); });
   $$('[data-still]', view).forEach(cv => { cv._scene = diags[+cv.dataset.still]; cleanups.push(BioFilms.still(cv, cv._scene)); });
   deckWire(view, lcards);
   $$('[data-fig]', view).forEach(el => Models.mount(el.dataset.fig, el));
-  if (artKeys.length) { const host = $('[data-art]', view); import('./art/index.js?v=1').then(m => m.fill(host, l.id)).then(() => host.removeAttribute('aria-busy'), () => { host.hidden = true; }); }
+  if (artKeys.length) { const host = $('[data-art]', view); import('./art/index.js?v=2').then(m => m.fill(host, l.id)).then(() => host.removeAttribute('aria-busy'), () => { host.hidden = true; }); }
   if ($('#lessonQs')) wirePractice($('#lessonQs'), id => qs.find(q => q.id === id));
   let nt = 0; $('#bioNotes').addEventListener('input', e => { clearTimeout(nt); nt = setTimeout(() => { S = loadState(); S.notes[l.id] = e.target.value; saveState(S); }, 400); });
   if (window.IntersectionObserver) { const links = $$('.rail.toc a'), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: '-80px 0px -70% 0px' }); $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect()); }
@@ -940,7 +941,7 @@ try { const m = await bootTools; TOOLS = m.createTools({ view, $, $$, esc, crumb
     sqPool: () => Object.values(SUBD).flatMap(d => d.questions || []), sqPartsOf: q => (q.parts || []).map((p, i) => SQP.get(sqParts(q, '')[i].id)).filter(Boolean), sqMarks,
     sqContext: id => { const q = Object.values(SUBD).flatMap(d => d.questions || []).find(x => x.id === id); return q ? `<p class="sq-intro">${inline(q.intro)}</p>${(q.figs || []).map(figHtml).join('')}` : ''; },
     fillArt: root => fillArt(root, artGet).catch(() => { }),
-    artAll: () => import('./art/index.js?v=1').then(m => m.all().then(list => { ART_FIG = m.figure; return list; })), artFigure: a => ART_FIG ? ART_FIG(a) : '' });
+    artAll: () => import('./art/index.js?v=2').then(m => m.all().then(list => { ART_FIG = m.figure; return list; })), artFigure: a => ART_FIG ? ART_FIG(a) : '' });
 let ART_FIG = null; } catch (e) { console.warn('tools not loaded', e); }
 stagePick();
 $('#tabs').innerHTML = `<button type="button" data-tier="core" style="--hue:var(--ch0)" title="Core: Papers 1 and 3">Core</button><button type="button" data-tier="extended" style="--hue:var(--ch2)" title="Extended: Papers 2 and 4, with the Supplement">Extended</button>`;

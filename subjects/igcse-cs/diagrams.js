@@ -251,7 +251,7 @@ add('1.3', 'Making files smaller', 'File size in bits = width × height × colou
     for (let r = 1; r < 4; r++) s += Ln(90, 202 + r * 22, 222, 202 + r * 22, '#b7d3cb', 1);
     s += note(156, 308, 'width 6 pixels', 'middle') + note(82, 250, 'height 4', 'end');
     s += lab(252, 178, 'colour depth 3 bits', 240, 186, 'start');
-    s += mono(252, 226, 'size = 6 × 4 × 3', {z: 14}) + mono(294, 248, '= 72 bits = 9 bytes', {z: 14}) + note(252, 276, 'sound: rate × resolution × time');
+    s += mono(262, 226, 'size = 6 × 4 × 3', {z: 14}) + mono(304, 248, '= 72 bits = 9 bytes', {z: 14}) + note(262, 276, 'sound: rate × resolution × time');
     // lossy
     s += head(488, 168, 'Lossy compression');
     const lerp = (a, b, q) => '#' + [0, 2, 4].map(o => Math.round(parseInt(a.substr(o + 1, 2), 16) * (1 - q) + parseInt(b.substr(o + 1, 2), 16) * q).toString(16).padStart(2, '0')).join('');
@@ -311,7 +311,7 @@ add('2.2', 'Parity blocks and ARQ', 'With even parity every byte, and every colu
     s += Ar(480, 82, 660, 104, BLU, 2) + t(570, 84, 'data 1', {z: 13, w: 600, c: BLU, a: 'middle'});
     s += Ar(660, 116, 480, 138, K, 2) + t(570, 118, 'ACK', {z: 13, w: 600, c: K, a: 'middle'});
     s += Ln(480, 156, 566, 167, BLU, 2) + no(574, 168, 8) + t(522, 152, 'data 2', {z: 13, w: 600, c: BLU, a: 'middle'}) + note(592, 172, 'lost');
-    s += Pa('M474 158h-8v76h8', 'none', AMB, 2) + Ci(452, 196, 10, '#fff', AMB, 2) + Ln(452, 196, 452, 190, AMB, 1.8) + Ln(452, 196, 457, 196, AMB, 1.8) + note(438, 200, 'timeout', 'end', '#8a5a00');
+    s += Pa('M474 158h-8v76h8', 'none', AMB, 2) + Ci(452, 196, 10, '#fff', AMB, 2) + Ln(452, 196, 452, 190, AMB, 1.8) + Ln(452, 196, 457, 196, AMB, 1.8) + note(488, 201, 'timeout', 'start', '#8a5a00');
     s += Ar(480, 240, 660, 262, BLU, 2) + t(570, 242, 'data 2 again', {z: 13, w: 600, c: BLU, a: 'middle'});
     s += Ar(660, 274, 480, 296, K, 2) + t(570, 276, 'ACK', {z: 13, w: 600, c: K, a: 'middle'});
     return s;
@@ -440,7 +440,7 @@ add('3.4', 'Network hardware', 'Every device connects through a network interfac
       s += t(130, y + 12, n, {w: 700}) + mono(130, y + 32, 'IP  ' + ip, {z: 12.5, c: BLU}) + mono(130, y + 50, 'MAC ' + mac, {z: 12.5, c: KD});
     });
     s += Pa('M298 74C334 74 330 160 364 172', 'none', '#9fb3ad', 3) + Pa('M298 256C334 256 330 196 364 186', 'none', '#9fb3ad', 3);
-    s += Pa('M298 166C320 166 336 176 364 179', 'none', K2, 2.5, {dash: '3 5'}) + Pa('M310 150a12 12 0 0 1 16 0M304 143a21 21 0 0 1 28 0M298 136a30 30 0 0 1 40 0', 'none', K2, 2.5) + Ci(318, 158, 3, K2) + note(318, 122, 'Wi-Fi', 'middle', K);
+    s += Pa('M298 166C320 166 336 176 364 179', 'none', K2, 2.5, {dash: '3 5'}) + Pa('M310 150a12 12 0 0 1 16 0M304 143a21 21 0 0 1 28 0M298 136a30 30 0 0 1 40 0', 'none', K2, 2.5) + Ci(318, 158, 3, K2) + note(292, 152, 'Wi-Fi', 'end', K);
     s += router(416, 180, 104) + t(416, 222, 'Router', {w: 700, a: 'middle'}) + note(416, 240, 'forwards packets', 'middle') + note(416, 258, 'by destination IP', 'middle');
     s += Ln(470, 180, 516, 180, '#9fb3ad', 3) + cloud(566, 176, 1.05) + t(566, 186, 'Internet', {w: 700, a: 'middle'}) + Ln(628, 180, 640, 180, '#9fb3ad', 3);
     s += server(640, 128, 60, 96) + note(670, 244, 'web server', 'middle');
@@ -470,11 +470,11 @@ add('4.1', 'Software layers and interrupts', 'Each layer of software relies on t
     s += ArP('M478 214C478 160 492 118 498 118', 498, 118, 0, LEAD, 2) + ArP('M604 118C612 118 622 160 622 210', 622, 212, Math.PI / 2, LEAD, 2);
     s += Pa('M452 150l-11 22h9l-7 20l20 -26h-9l8 -16z', RED, '#a5281e', 1) + Ar(452, 194, 462, 200, RED, 1.5, {s: 7});
     for (let i = 0; i < 3; i++) s += R(500 + i * 4, 168 - i * 7, 30, 8, i === 2 ? AMBS : '#fff', AMB, {r: 2, sw: 1.2});
-    s += R(618 - 4, 168, 30, 8, '#fff', AMB, {r: 2, sw: 1.2}) + R(618, 161, 30, 8, '#fff', AMB, {r: 2, sw: 1.2});
-    s += note(518, 192, 'save', 'middle', '#8a5a00') + note(631, 192, 'restore', 'middle', '#8a5a00');
+    s += R(634, 168, 30, 8, '#fff', AMB, {r: 2, sw: 1.2}) + R(638, 161, 30, 8, '#fff', AMB, {r: 2, sw: 1.2});
+    s += note(518, 192, 'save', 'middle', '#8a5a00') + note(632, 192, 'restore', 'start', '#8a5a00');
     s += num(430, 164, 1, RED) + num(478, 240, 2) + num(552, 92, 3, AMB) + num(632, 240, 4);
     const steps = ['an interrupt signal arrives (e.g. printer out of paper)', 'the CPU finishes its current cycle and checks priority', 'registers are saved and the ISR runs', 'registers are restored; the program carries on'];
-    steps.forEach((x, i) => { s += num(345, 262 + i * 20, i + 1, [RED, K, AMB, K][i]) + t(362, 266 + i * 20, x, {z: 13.5, c: INK}); });
+    steps.forEach((x, i) => { s += num(345, 264 + i * 23, i + 1, [RED, K, AMB, K][i]) + t(362, 268.5 + i * 23, x, {z: 13.5, c: INK}); });
     return s;
   });
 
@@ -485,7 +485,7 @@ add('4.2', 'Translators: from code to machine code', 'The CPU can only run machi
     s += R(476, 70, 220, 110, '#132a26', '#0b1c19', {r: 10}) + Ci(491, 85, 4.5, '#ff6b5e') + Ci(506, 85, 4.5, '#ffbd2e') + Ci(521, 85, 4.5, '#28c840') + t(604, 90, 'machine code', {z: 12.5, c: '#9fc4bb', a: 'middle', m: true}) + Ln(477, 98, 695, 98, '#24423c', 1);
     ['0001 0111', '0010 1000', '0011 1001'].forEach((b, i) => { s += mono(500, 124 + i * 22, b.slice(0, 4), {z: 14, c: '#6fe3c8', w: 600}) + mono(546, 124 + i * 22, b.slice(5), {z: 14, c: '#f5a97f', w: 600}); });
     s += t(626, 124, 'opcode', {z: 12.5, c: '#6fe3c8'}) + t(626, 146, 'operand', {z: 12.5, c: '#f5a97f'});
-    s += ArP('M114 66C114 22 586 22 586 64', 586, 66, Math.PI / 2, PUR, 2.5) + t(350, 28, 'compiler or interpreter', {z: 14, w: 700, c: PUR, a: 'middle'});
+    s += ArP('M114 66C114 22 586 22 586 64', 586, 66, Math.PI / 2, PUR, 2.5) + t(350, 24, 'compiler or interpreter', {z: 14, w: 700, c: PUR, a: 'middle'});
     s += Ar(412, 125, 472, 125, BLU, 2.5) + t(442, 114, 'assembler', {z: 13, w: 700, c: BLU, a: 'middle'});
     s += t(114, 202, 'High-level language', {w: 700, a: 'middle'}) + note(114, 220, 'portable, easy to read', 'middle');
     s += t(328, 202, 'Assembly language', {w: 700, a: 'middle'}) + note(328, 220, 'mnemonics for the CPU', 'middle');

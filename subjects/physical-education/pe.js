@@ -308,7 +308,7 @@ function learnTab(box, data, t) {
 // labelled diagrams (figs.js, loaded only when a topic has one), each under the note it belongs to
 async function addFigs(box, data, t) {
   if (!FIGGED[t.id]) return;
-  let F; try { F = await import('./figs.js?v=5'); } catch { return; }
+  let F; try { F = await import('./figs.js?v=6'); } catch { return; }
   if (!box.isConnected) return;
   for (const f of F.figsFor(t.id)) {
     const k = data.notes.findIndex((n) => plain(n.h) === f.note), sec = k >= 0 && box.querySelector(`#s-${k + 1}`);

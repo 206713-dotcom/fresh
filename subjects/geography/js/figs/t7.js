@@ -122,7 +122,7 @@
       [[364, 150, 30], [398, 196, 26], [428, 122, 26]].forEach(([x, y, w]) => { f.rect(x, y, w, gy - y, { fill: C.slate, stroke: C.ink2 }); for (let r = y + 10; r < gy - 10; r += 16) f.line(x + 6, r, x + w - 6, r, { stroke: '#d5d8e8', 'stroke-width': 3 }); });
       [[492, 244], [516, 230], [540, 208], [560, 186], [580, 162], [598, 140]].forEach(([x, y], i) => shack(f, x, y + 2, 16, ['#a5876a', '#8d8d86', '#b4925f', '#9c7a5a'][i % 4]));
       f.arrow(616, 150, 590, 196, { stroke: C.bad, 'stroke-width': 1.6, 'stroke-dasharray': '4 3' });
-      f.label(96, gy - 20, 'Floodplain', { at: [96, 196], al: 'middle', d: 'flat land beside a river that floods. Homes here are at high risk of flooding and disease.' });
+      f.label(140, gy - 20, 'Floodplain', { at: [140, 196], al: 'middle', d: 'flat land beside a river that floods. Homes here are at high risk of flooding and disease.' });
       f.label(203, gy - 30, 'Rubbish dump', { at: [203, 150], al: 'middle', d: 'people build beside dumps and many earn a living picking and recycling waste, but the land is polluted and unhealthy.' });
       f.label(321, gy - 14, 'Beside railway', { at: [312, 110], al: 'middle', d: 'narrow strips of land beside railway lines are unused, so shacks are built there despite the noise and danger.' });
       f.label(441, 128, 'Office towers', { at: [420, 64], al: 'middle', d: 'business districts and gated communities can sit right next to slums: a sign of inequality in a fast-growing city.' });

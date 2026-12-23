@@ -522,8 +522,8 @@ D['B8.2'] = (() => {
   const W = '#2f7fc4';
   b += A(30, 165, 54, 165, W, 2.6, 9) + A(120, 150, 230, 150, W, 2.2, 9) + AQ(296, 162, 330, 150, 380, 136, W, 2.6, 10) + AQ(390, 136, 430, 124, 470, 132, W, 2.6, 10) + AQ(478, 134, 520, 140, 566, 130, W, 2.6, 10) + A(624, 300, 624, 60, W, 3.4, 13);
   b += T(16, 30, 'soil', 'start', {w: 600}) + T(270, 30, 'root hair cell', 'middle', {w: 600}) + T(428, 30, 'cortex cells', 'middle', {w: 600}) + T(624, 22, 'xylem', 'middle', {w: 600});
-  b += L(120, 360, 'end', 104, 228, 'soil particle') + L(196, 360, 'start', 174, 172, 'root hair') + N(196, 376, 'large surface area', 'start') + L(470, 360, 'start', 433, 228, 'cortex cell');
-  b += N(92, 194, 'water and mineral ions', 'start', {fill: '#1f6fa8', w: 600}) + N(624, 360, 'up to the leaves', 'middle', {fill: '#1f6fa8'});
+  b += L(120, 360, 'end', 104, 228, 'soil particle') + L(196, 360, 'start', 174, 172, 'root hair') + N(196, 376, 'large surface area', 'start') + L(456, 360, 'start', 433, 228, 'cortex cell');
+  b += N(630, 360, 'water and mineral ions', 'middle', {fill: '#1f6fa8', w: 600}) + N(630, 376, 'up to the leaves', 'middle', {fill: '#1f6fa8'});
   const defs = orgDefs(p) + rad(p + 'soil', '#d9b88c', '#a47a4c');
   return {title: 'A root hair cell', caption: 'Root hair cells have a long, thin extension that gives a large surface area for taking up water and mineral ions. Water then passes through the root cortex cells to the xylem, up the stem and into the mesophyll cells of the leaf.', svg: svg(388, 'A root hair cell reaching between soil particles; water passes from the soil into the root hair, across the cortex cells and into a xylem vessel', defs, b)};
 })();
@@ -771,10 +771,10 @@ D['B11.1'] = (() => {
   // diaphragm
   b += `<path d="M20 352Q160 268 300 352" fill="none" stroke="#a5453c" stroke-width="10" stroke-linecap="round"/><path d="M20 352Q160 268 300 352" fill="none" stroke="#d9786d" stroke-width="5" stroke-linecap="round"/>`;
   const lx = 306;
-  b += L(lx, 38, 'start', 174, 46, 'larynx') + L(lx, 90, 'start', 168, 96, 'trachea') + L(lx, 140, 'start', 200, 166, 'bronchus') + L(lx, 192, 'start', 232, 218, 'bronchiole') + L(lx, 236, 'start', 298, 254, 'rib') + L(lx, 282, 'start', 292, 272, 'intercostal', {note: 'muscles'}) + L(lx, 346, 'start', 270, 334, 'diaphragm');
+  b += L(lx, 38, 'start', 174, 46, 'larynx') + L(lx, 90, 'start', 168, 96, 'trachea') + L(lx, 140, 'start', 200, 166, 'bronchus') + L(lx, 186, 'start', 222, 206, 'bronchiole') + L(lx, 250, 'start', 298, 254, 'rib') + L(lx, 290, 'start', 292, 272, 'intercostal', {note: 'muscles'}) + L(lx + 6, 356, 'start', 284, 342, 'diaphragm');
   // zoom into an alveolus
   const zx = 578, zy = 178, zr = 122;
-  b += `<path d="M232 226L${zx - 106} ${zy - 60}M236 234L${zx - 100} ${zy + 72}" stroke="${LEAD}" stroke-width="1" stroke-dasharray="4 4"/><circle cx="233" cy="230" r="7" fill="none" stroke="${LEAD}" stroke-width="1.2"/>`;
+  b += `<path d="M238 225L${zx - 121} ${zy + 16}M238 235L${zx - 119} ${zy + 28}" stroke="${LEAD}" stroke-width="1" stroke-dasharray="4 4"/><circle cx="233" cy="230" r="7" fill="none" stroke="${LEAD}" stroke-width="1.2"/>`;
   let z = `<rect x="${zx - zr}" y="${zy - zr}" width="${2 * zr}" height="${2 * zr}" fill="#fdf3f1"/>`;
   z += `<path d="M${zx - 130} ${zy + 20}C${zx - 90} ${zy + 20} ${zx - 80} ${zy - 90} ${zx} ${zy - 90}C${zx + 80} ${zy - 90} ${zx + 90} ${zy + 20} ${zx + 130} ${zy + 20}" fill="#eaf5fc" stroke="#d99a92" stroke-width="5"/>`;
   z += `<path d="M${zx - 130} ${zy + 44}C${zx - 70} ${zy + 44} ${zx - 60} ${zy + 32} ${zx} ${zy + 32}C${zx + 60} ${zy + 32} ${zx + 70} ${zy + 44} ${zx + 130} ${zy + 44}" fill="none" stroke="#b8372e" stroke-width="34"/><path d="M${zx - 130} ${zy + 44}C${zx - 70} ${zy + 44} ${zx - 60} ${zy + 32} ${zx} ${zy + 32}C${zx + 60} ${zy + 32} ${zx + 70} ${zy + 44} ${zx + 130} ${zy + 44}" fill="none" stroke="#f1c6c0" stroke-width="28"/>`;
@@ -783,7 +783,7 @@ D['B11.1'] = (() => {
   z += T(zx - 40, zy - 16, 'O₂', 'end', {w: 700, fill: '#b83a2f'}) + T(zx + 40, zy - 16, 'CO₂', 'start', {w: 700, fill: '#3e4a50'});
   z += T(zx, zy - 56, 'air in alveolus', 'middle', {size: 14}) + T(zx, zy + 94, 'blood in capillary', 'middle', {size: 14});
   b += `<defs><clipPath id="${p}clip"><circle cx="${zx}" cy="${zy}" r="${zr}"/></clipPath></defs><g clip-path="url(#${p}clip)">${z}</g><circle cx="${zx}" cy="${zy}" r="${zr}" fill="none" stroke="${LEAD}" stroke-width="1.5"/>`;
-  b += L(zx + 92, zy - 112, 'start', zx + 72, zy - 66, 'alveolus wall', {size: 14}).replace('text-anchor="start"', 'text-anchor="middle"');
+  b += L(zx + 84, 26, 'middle', zx + 66, zy - 69, 'alveolus wall', {size: 14});
   b += N(zx, 330, 'large surface area · thin walls', 'middle', {fill: INK}) + N(zx, 348, 'good blood supply · ventilation', 'middle', {fill: INK});
   const defs = rad(p + 'lung', '#f8cbc6', '#de8f88', .5, .4, .8) + rad(p + 'bone', '#fffaf0', '#e6d8bb') + rad(p + 'rbc', '#e6665b', '#b8322a', .5, .5, .6);
   return {title: 'Gas exchange in an alveolus', caption: 'Oxygen diffuses from the air in the alveolus into the blood; carbon dioxide diffuses from the blood into the alveolus. Many alveoli give a large surface area; thin walls give a short diffusion distance; a good blood supply and ventilation keep the concentration gradients steep.', svg: svg(370, 'The breathing system with larynx, trachea, bronchi, bronchioles, ribs, intercostal muscles and diaphragm, and a close-up of an alveolus next to a capillary with oxygen and carbon dioxide diffusing', defs, b)};

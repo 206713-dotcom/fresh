@@ -1,5 +1,5 @@
 // Fresh Biology · drawn diagrams for topic 5, Enzymes.
-import {T, N, H, L, A, AQ, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, AQ, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js?v=2';
 
 const ART = {};
 const BAD = '#d9483b';
@@ -30,7 +30,7 @@ ART['t05-lock-key'] = (() => {
   // specificity
   const y2 = 360;
   b += `<line x1="20" y1="${y2 - 76}" x2="700" y2="${y2 - 76}" stroke="#e3ece6" stroke-width="1.2"/>`;
-  b += T(20, y2 - 52, 'Specific (Extended)', 'start', {w: 600, size: 15}) + N(20, y2 - 34, 'only a substrate with a', 'start') + N(20, y2 - 18, 'complementary shape fits', 'start');
+  b += T(20, y2 - 22, 'Specific (Extended)', 'start', {w: 600, size: 15}) + N(20, y2 - 4, 'only a substrate with a', 'start') + N(20, y2 + 12, 'complementary shape fits', 'start');
   b += enz(330, y2 + 12, p, .9) + `<g transform="translate(330 ${y2 - 52}) rotate(12)"><rect x="-17" y="-17" width="34" height="34" rx="9" fill="url(#${p}oth)" stroke="#2f5f8e" stroke-width="2.2"/></g>` + cross(372, y2 - 54);
   b += L(250, y2 - 66, 'end', 314, y2 - 58, 'a different substrate', {size: 14}) + N(250, y2 - 50, 'does not fit', 'end');
   b += enz(560, y2 + 12, p, .9) + sub(560, y2 + 12, p, .9) + `<path d="M612 ${y2 - 40}l6 8l14 -16" fill="none" stroke="${ACC}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -134,7 +134,7 @@ ART['t05-catalase'] = (() => {
   b += Array.from({length: 9}, (_, k) => `<path d="M434 ${60 + k * 24}h12" stroke="#6b8a9c" stroke-width="1.2"/>` + T(452, 64 + k * 24, String(k * 10), 'start', {size: 10, w: 400, fill: NOTE})).join('');
   b += `<path d="M420 214Q420 246 452 250" fill="none" stroke="#a9c7d8" stroke-width="7"/><path d="M420 214Q420 246 452 250" fill="none" stroke="#f4fafd" stroke-width="3"/>`;
   b += [[458, 236, 3], [462, 214, 4], [458, 190, 3.5], [464, 166, 4.5], [460, 142, 4]].map(([x, y, q]) => `<circle cx="${x}" cy="${y}" r="${q}" fill="#fff" stroke="#6b8a9c" stroke-width="1.1"/>`).join('');
-  b += L(250, 290, 'start', 168, 284, 'potato pieces', {size: 14, note: 'contain catalase'}) + L(222, 206, 'start', 182, 256, 'hydrogen', {size: 14, note: 'peroxide'});
+  b += L(10, 160, 'start', 116, 284, 'potato pieces', {size: 14, note: 'contain catalase'}) + L(222, 206, 'start', 182, 256, 'hydrogen', {size: 14, note: 'peroxide'});
   b += L(250, 30, 'start', 240, 48, 'delivery tube', {size: 14}) + L(600, 70, 'start', 498, 80, 'oxygen collects', {size: 14, note: 'upturned cylinder'}) + L(600, 160, 'start', 464, 166, 'bubbles of', {size: 14, note: 'oxygen'}) + L(600, 240, 'start', 566, 250, 'water in', {size: 14, note: 'a trough'});
   b += pill(360, 344, 'hydrogen peroxide → water + oxygen     (catalase)', 420, {size: 14});
   b += N(360, 380, 'Measure the volume of oxygen in a set time. Keep the mass and surface area of potato, and the', 'middle', {fill: INK}) + N(360, 396, 'volume and concentration of hydrogen peroxide, the same; change one factor, such as temperature.', 'middle', {fill: INK});

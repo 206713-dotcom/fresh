@@ -213,7 +213,7 @@
       const bar = f.rect(x0, top + 44, 0, 10, { fill: C.teal, stroke: 'none' });
       const drop = f.line(0, top + 54, 0, 150, { stroke: C.teal, 'stroke-width': 1.4, 'stroke-dasharray': '3 3' });
       const dot = f.circle(0, 150, 4.5, { fill: C.teal, stroke: '#fff' });
-      f.text(x0, 112, 'Scale line', { cls: 'sm mute', al: 'start' });
+      f.text(x0, 112, 'Scale line', { cls: 'sm mute halo', al: 'start' });
       const sl = f.g();
       const w1 = f.text(320, 214, '', { cls: 'lg b', al: 'middle' });
       const w2 = f.text(320, 248, '', { cls: 'sm', al: 'middle' });

@@ -22,7 +22,7 @@
     canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h };
   }
-  function txt(g, s, x, y, col, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+  function txt(g, s, x, y, col, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
   function bar(g, x, y0, y1, w, col, a = 1, r = 6) {
     const top = Math.min(y0, y1), hh = Math.abs(y1 - y0); if (hh < 0.5) return;
     g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath();
@@ -111,7 +111,7 @@ html.dark .read .big.env-e { color: #e59a63; }`;
       const P = dark() ? C_NIGHT : C_DAY;
       const { g, w, h } = cv(c, ch);
       const v = calc(), small = w < 460;
-      const pad = { l: small ? 38 : 50, r: small ? 10 : 18, t: 36, b: 50 };
+      const pad = { l: small ? 44 : 50, r: small ? 10 : 18, t: 36, b: 50 };
       const base = h - pad.b, top = pad.t, MAX = 120;
       const Y = val => base - cl(val, 0, MAX) / MAX * (base - top);
       const X = u => pad.l + u * (w - pad.l - pad.r);
@@ -121,7 +121,7 @@ html.dark .read .big.env-e { color: #e59a63; }`;
         const y = Y(t);
         g.save(); g.strokeStyle = t === 0 ? P.ink2 : P.line; g.lineWidth = t === 0 ? 1.5 : 1;
         g.beginPath(); g.moveTo(pad.l, y); g.lineTo(w - pad.r, y); g.stroke(); g.restore();
-        txt(g, t === 0 ? '£0' : '£' + t + 'k', pad.l - 6, y, P.ink3, small ? 10 : 11, 'right', 500);
+        txt(g, t === 0 ? '£0' : '£' + t + 'k', pad.l - 5, y, P.ink3, small ? 10 : 11, 'right', 500);
       });
       txt(g, 'Cost (£k)', pad.l, 15, P.ink3, small ? 10.5 : 11.5, 'left', 600);
       txt(g, 'Illustrative figures', w - pad.r, 15, P.ink3, small ? 10.5 : 11.5, 'right', 600);

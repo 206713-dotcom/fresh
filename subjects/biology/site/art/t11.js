@@ -1,5 +1,5 @@
 // Fresh Biology · Topic 11 Gas exchange in humans: drawn, labelled diagrams (kit.js; see index.js).
-import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js?v=2';
 
 const ART = {};
 const smooth = (pts, closed = true) => {
@@ -96,22 +96,22 @@ ART['t11-ventilation'] = (() => {
     return {g, yEnd, ctl, w: last.w, mid: (yEnd + ctl) / 2};
   };
   const c1 = 180, c2 = 540;
-  b += H(c1, 22, 'Breathing in (inspiration)') + H(c2, 22, 'Breathing out (expiration)');
+  b += H(c1, 20, 'Breathing in (inspiration)') + H(c2, 20, 'Breathing out (expiration)');
   b += `<line x1="360" y1="14" x2="360" y2="510" stroke="#e3ece6" stroke-width="1.2"/>`;
   const I = thorax(c1, true), O = thorax(c2, false);
   b += I.g + O.g;
   // breathing in: ribs up and out, diaphragm down
   b += BA(c1 + 112, 132, c1 + 150, 106, 9, '#2f8f4e') + BA(c1 - 112, 132, c1 - 150, 106, 9, '#2f8f4e');
   b += BA(c1, I.mid + 4, c1, I.mid + 40, 9, '#2f8f4e');
-  b += A(c1 - 22, 26, c1 - 7, 50, '#2f7fc4', 2.6, 10) + A(c1 + 22, 26, c1 + 7, 50, '#2f7fc4', 2.6, 10);
-  b += T(c1 + 32, 42, 'air in', 'start', {w: 600, fill: '#1f6fa8', size: 14});
-  b += N(c1 + 138, 92, 'ribs up and out', 'middle', {fill: INK}) + N(c1 + 14, I.mid + 34, 'diaphragm flattens', 'start', {fill: INK});
+  b += A(c1 - 20, 33, c1 - 7, 53, '#2f7fc4', 2.6, 10) + A(c1 + 20, 33, c1 + 7, 53, '#2f7fc4', 2.6, 10);
+  b += T(c1 + 32, 45, 'air in', 'start', {w: 600, fill: '#1f6fa8', size: 14});
+  b += N(353, 90, 'ribs up and out', 'end', {fill: INK}) + N(c1 + 14, I.mid + 34, 'diaphragm flattens', 'start', {fill: INK});
   // breathing out
   b += BA(c2 + 140, 104, c2 + 104, 132, 9, '#c0603a') + BA(c2 - 140, 104, c2 - 104, 132, 9, '#c0603a');
   b += BA(c2, O.mid + 64, c2, O.mid + 22, 9, '#c0603a');
-  b += A(c2 - 7, 50, c2 - 22, 26, '#2f7fc4', 2.6, 10) + A(c2 + 7, 50, c2 + 22, 26, '#2f7fc4', 2.6, 10);
-  b += T(c2 + 32, 42, 'air out', 'start', {w: 600, fill: '#1f6fa8', size: 14});
-  b += N(c2 + 122, 92, 'ribs down and in', 'middle', {fill: INK}) + N(c2 + 14, O.mid + 56, 'diaphragm domes up', 'start', {fill: INK});
+  b += A(c2 - 7, 53, c2 - 21, 32, '#2f7fc4', 2.6, 10) + A(c2 + 7, 53, c2 + 21, 32, '#2f7fc4', 2.6, 10);
+  b += T(c2 + 32, 45, 'air out', 'start', {w: 600, fill: '#1f6fa8', size: 14});
+  b += N(c2 + 122, 92, 'ribs down and in', 'middle', {fill: INK}) + N(c2 + 14, O.mid + 74, 'diaphragm domes up', 'start', {fill: INK});
   // the chains
   const chain = (cx, rows, col, bg, st) => rows.map(([t, n], i) => {
     const y = 286 + i * 40;

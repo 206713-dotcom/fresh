@@ -181,17 +181,20 @@
   /* Display the original EcBiz diagrams in the current layout. */
   function figures(id, scope = 'lesson') {
     const schedule = id === 2879 ? equilibriumSchedule() : '';
-    return [lessonVisual(id), schedule + syllabusVisuals(id)].map(html => html
-      .replaceAll('lesson-market-figure', `${scope}-market-${id}`)
+    return [lessonVisual(id), schedule + syllabusVisuals(id)].map(html => dressFigures(html)
+      .replaceAll('lesson-market-figure', `${scope}-market-${id}`));
+  }
+  function dressFigures(html) {
+    return html
       .replaceAll('<path d="', '<path pathLength="1" d="')
-      .replaceAll('<figure>', '<figure class="econ-fig">'));
+      .replaceAll('<figure>', '<figure class="econ-fig">');
   }
   function wireDiagrams(root) {
     $$('[data-market-shift]', root).forEach(button => {
       button.onclick = () => {
         const shifted = button.getAttribute('aria-pressed') !== 'true';
         button.setAttribute('aria-pressed', String(shifted));
-        button.nextElementSibling.innerHTML = drawMarket(Number(button.dataset.marketShift), shifted);
+        button.nextElementSibling.innerHTML = dressFigures(drawMarket(Number(button.dataset.marketShift), shifted));
       };
     });
   }
@@ -339,7 +342,7 @@
       const chips = $('.sec-chips', view); if (chips) chips.insertAdjacentHTML('beforeend', `<button type="button" class="chip" data-sec="${n}">${n}. Go deeper</button>`);
       const toc = $('.rail.toc .rail-box', view); if (toc) toc.insertAdjacentHTML('beforeend', `<a href="#${lessonView.L.id}" data-sec="${n}"><span>${n}. Go deeper</span></a>`);
     };
-    if (window.lessonDeep) show(); else loadQuestionScript('lesson-deep.js?v=3').then(show, () => { });
+    if (window.lessonDeep) show(); else loadQuestionScript('lesson-deep.js?v=4').then(show, () => { });
   }
   function loadLessonPractice(lessonView, points) {
     const { L } = lessonView;

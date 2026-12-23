@@ -39,12 +39,12 @@
     return { g, w, h };
   }
   function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) {
-    g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`;
+    g.fillStyle = col; g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`;
     g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y);
   }
   /* A value label that may sit over a line: the canvas colour behind the glyphs keeps it readable. */
   function txtOn(g, s, x, y, col, px, al = 'center', w = 700) {
-    g.save(); g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle';
+    g.save(); g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle';
     g.lineWidth = 3.4; g.lineJoin = 'round'; g.strokeStyle = C.surface; g.strokeText(s, x, y);
     g.fillStyle = col; g.fillText(s, x, y); g.restore();
   }
@@ -154,7 +154,7 @@ html.dark .fig .read .prd-case { border-top-color: var(--line); color: var(--ink
 
     /* ---------- canvas: productivity chart on top, method and stock panels below ---------- */
     function drawProd(g, w, h1, small) {
-      const pad = small ? { l: 44, r: 16, t: 28, b: 36 } : { l: 58, r: 24, t: 30, b: 40 };
+      const pad = small ? { l: 50, r: 16, t: 28, b: 36 } : { l: 62, r: 24, t: 30, b: 40 };
       const output = S.output, wk = S.workers, prod = output / wk;
       const yMax = niceMax(Math.max(prod, 300) * 1.3);
       const P = plot(g, w, h1, 'Workers', 'Chairs per worker', pad), X = P.X, Y = P.Y;
@@ -172,7 +172,7 @@ html.dark .fig .read .prd-case { border-top-color: var(--line); color: var(--ink
       if (lv >= 0.14) {
         ln(g, P, 0, lv, 1, lv, C.gold, 1.4, [5, 4]);
         const ltxt = small ? 'Lesson case: 300' : 'Lesson case: 300 per worker', lfs = small ? 10 : 11;
-        g.font = `600 ${lfs}px Jost, system-ui, sans-serif`;
+        g.font = `600 ${Math.max(12, lfs)}px Jost, system-ui, sans-serif`;
         const tw = g.measureText(ltxt).width, ly = 16, rx = X(1) + 6;
         txt(g, ltxt, rx, ly, C.gold, lfs, 'right', 600);
         g.save(); g.strokeStyle = C.gold; g.lineWidth = 1.6; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(rx - tw - 22, ly); g.lineTo(rx - tw - 6, ly); g.stroke(); g.restore();
@@ -198,7 +198,7 @@ html.dark .fig .read .prd-case { border-top-color: var(--line); color: var(--ink
 
       /* value label beside the dot, kept inside the plot */
       const lab = `${pf(prod)} chairs/worker`, lfs = small ? 11 : 12;
-      g.font = `700 ${lfs}px Jost, system-ui, sans-serif`;
+      g.font = `700 ${Math.max(12, lfs)}px Jost, system-ui, sans-serif`;
       const tw = g.measureText(lab).width;
       let al = 'left', lx = bx + 10;
       if (lx + tw > w - pad.r - 2) { al = 'right'; lx = bx - 10; }
@@ -240,7 +240,7 @@ html.dark .fig .read .prd-case { border-top-color: var(--line); color: var(--ink
 
       /* illustrative characteristic bars: volume, variety, customisation (1–3) */
       const rows = [['Volume', M.vol, M.volT, C.g], ['Variety', M.var, M.varT, C.blue], ['Customisation', M.cus, M.cusT, C.p]];
-      const top = y0 + 62, rowH = (ph - 62 - 4) / 3, lfs = small ? 10.5 : 11.5, lw = small ? 80 : 86, vw = 34;
+      const top = y0 + 62, rowH = (ph - 62 - 4) / 3, lfs = small ? 10.5 : 11.5, lw = small ? 84 : 90, vw = 34;
       const tx0 = x0 + lw, tx1 = x0 + pw - vw;
       rows.forEach(([lab, lvl, val, col], i) => {
         const mid = top + i * rowH + rowH / 2;
@@ -258,7 +258,7 @@ html.dark .fig .read .prd-case { border-top-color: var(--line); color: var(--ink
 
       /* illustrative trade-off bars: storage, capital tied up, supply risk */
       const rows = [['Storage', K.bars[0], K.labels[0], C.blue], ['Capital tied up', K.bars[1], K.labels[1], C.gold], ['Supply risk', K.bars[2], K.labels[2], C.red]];
-      const top = y0 + 26, rowH = (ph - 26 - 6) / 3, lfs = small ? 10.5 : 11.5, lw = small ? 80 : 82, vw = 32;
+      const top = y0 + 26, rowH = (ph - 26 - 6) / 3, lfs = small ? 10.5 : 11.5, lw = small ? 90 : 92, vw = 32;
       const tx0 = x0 + lw, tx1 = x0 + pw - vw;
       rows.forEach(([lab, lvl, val, col], i) => {
         const mid = top + i * rowH + rowH / 2;

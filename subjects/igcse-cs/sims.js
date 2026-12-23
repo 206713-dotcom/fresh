@@ -466,8 +466,8 @@ function packets(root) {
   const status = (t, cls = '') => { const s = $('#p-status'); s.className = `sim-status ${cls}`; s.textContent = t; };
   const box = (h, body, bg, bd, flex) => `<div style="flex:${flex};padding:8px 10px;border-radius:10px;background:${bg};border:1px solid ${bd};font-size:13px;line-height:1.4"><strong style="display:block;font-size:14px">${h}</strong>${body}</div>`;
   const node = (k, [x, y]) => k === 'S' || k === 'D'
-    ? `<rect x="${x - 22}" y="${y - 16}" width="44" height="32" rx="6" fill="#24324f" stroke="#5ad8ff" stroke-width="2"/><path d="M${x - 10} ${y + 20}H${x + 10}" stroke="#5ad8ff" stroke-width="3"/><text x="${x}" y="${y + 40}" text-anchor="middle" fill="#c6cfdf" style="font:700 15px ${MONO}">${k === 'S' ? 'Sender' : 'Receiver'}</text>`
-    : `<circle cx="${x}" cy="${y}" r="18" fill="#1b2540" stroke="#8fa0bb" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="#c6cfdf" style="font:700 14px ${MONO}">${k}</text>`;
+    ? `<rect x="${x - 22}" y="${y - 16}" width="44" height="32" rx="6" fill="#24324f" stroke="#5ad8ff" stroke-width="2"/><path d="M${x - 10} ${y + 20}H${x + 10}" stroke="#5ad8ff" stroke-width="3"/><text x="${k === 'S' ? x : x - 6}" y="${y + 41}" text-anchor="middle" fill="#c6cfdf" stroke="var(--code, #0b2230)" stroke-width="7" stroke-linejoin="round" paint-order="stroke" style="font:700 16.5px ${MONO}">${k === 'S' ? 'Sender' : 'Receiver'}</text>`
+    : `<circle cx="${x}" cy="${y}" r="18" fill="#1b2540" stroke="#8fa0bb" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="#c6cfdf" style="font:700 16px ${MONO}">${k}</text>`;
   root.innerHTML = `<h2>Packet switching</h2>
   <p class="fine">A file is split into small packets. Each packet is sent on its own, and the routers choose a route for each one, so packets can arrive out of order.</p>
   <div class="tool-inputs wide"><label>Message to send (up to 24 characters)<input id="p-in" value="${esc(msg)}" maxlength="24" autocomplete="off" spellcheck="false"></label></div>
