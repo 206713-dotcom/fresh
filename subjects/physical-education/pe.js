@@ -1,7 +1,7 @@
 // PE Training Ground: AQA GCSE Physical Education (8582). One page, hash routes:
 //   #/  home · #/p1 #/p2 papers · #/s/<section> a part of a paper · #/t/<id>[/quiz|/exam] topic · #/terms[/cards] · #/formulas · #/mock[/run|/result] · #/guide · #/review
 // Topic content is in data/topics/<id>.json; data/index.json holds what the lists, search and key terms need.
-import { qa, lap } from './art.js?v=2';
+import { scene, field, lap } from './art.js?v=3';
 const V = '6';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -10,10 +10,10 @@ const view = $('#view');
 // ------------------------------------------------------------ the course
 const PAPERS = {
   1: { n: 1, cls: 'p1c', title: 'The human body and movement in physical activity and sport', short: 'Paper 1',
-    blurb: 'How the body works in sport, how it moves, and how to train it.', art: ['muscles', 'levers', 'training'],
+    blurb: 'How the body works in sport, how it moves, and how to train it.', art: 'fitness',
     sections: ['3.1.1', '3.1.2', '3.1.3', '3.1.4'] },
   2: { n: 2, cls: 'p2c', title: 'Socio-cultural influences and well-being in physical activity and sport', short: 'Paper 2',
-    blurb: 'How people learn skills, think and feel in sport, why they take part, and how sport, money and health connect.', art: ['skills', 'engagement', 'health'],
+    blurb: 'How people learn skills, think and feel in sport, why they take part, and how sport, money and health connect.', art: 'engagement',
     sections: ['3.2.1', '3.2.2', '3.2.3', '3.2.4'] },
 };
 // the parts of each paper, as AQA numbers them: [name, picture, one sentence]
@@ -104,18 +104,23 @@ const routes = [
   [/^formulas$/, formulasPage], [/^mock$/, mockPick], [/^mock\/run$/, mockRun], [/^mock\/result$/, mockResult], [/^guide$/, guidePage], [/^review$/, reviewPage],
 ];
 let leaving = null;
-async function route() {
+// Back goes to the place the student left (../nav.js), so the page is not sent to its top then: Back is a popstate with no tap just before it
+let tapped = 0, returning = false;
+addEventListener('click', () => { tapped = Date.now(); }, true); addEventListener('keydown', (e) => { if (/^(Enter|ArrowLeft|ArrowRight)$/.test(e.key)) tapped = Date.now(); }, true);
+addEventListener('popstate', () => { returning = Date.now() - tapped > 500; });
+async function route(e) {
+  const back = returning && !!e; returning = false;
   if (leaving) { leaving(); leaving = null; }
   // the route is what comes before an in-page anchor (#/t/heart#terms) or options (#/terms/cards?topic=heart)
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split(/[#?]/)[0].replace(/\/$/, '');
-  await getIndex();
+  await getIndex(); if (!h.startsWith('t/')) window.FreshNav?.page();
   const [, fn, m] = routes.map(([re, f]) => [re, f, h.match(re)]).find(([, , m]) => m) || [null, null, null];
   if (!fn) { location.replace('#/'); return; }
   const paper = h.startsWith('p') ? +h[1] : h.startsWith('s/') ? +h[4] : h.startsWith('t/') && T[h.split('/')[1]] ? T[h.split('/')[1]].paper : 0;
   $$('.tabs a[data-paper]').forEach((a) => a.classList.toggle('is-on', +a.dataset.paper === paper));
   $$('[data-route]').forEach((a) => a.classList.toggle('is-on', a.dataset.route ? h.startsWith(a.dataset.route) : !h));
   try { await fn(...m.slice(1)); } catch (e) { console.error(e); view.innerHTML = `<div class="page"><p class="panel empty">That page could not load. <a href="#/">Back to the start</a></p></div>`; }
-  if (!(h.startsWith('t/') && location.hash.includes('#', 1))) window.scrollTo(0, 0);
+  if (!(h.startsWith('t/') && location.hash.includes('#', 1))) { if (!back) window.scrollTo({ top: 0, behavior: 'instant' }); }
   document.title = (document.querySelector('#view h1')?.textContent || 'Home') + ' · PE | Fresh';
 }
 window.addEventListener('hashchange', route);
@@ -164,27 +169,30 @@ route();
 // ------------------------------------------------------------ the parts every page is made of
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const tick = (on) => `<span class="tick${on ? ' is-done' : ''}">${TICK}${on ? '<span class="sr">Done</span>' : ''}</span>`;
-const pics = (ids) => (ids.length > 1 ? `<span class="qa is-row" aria-hidden="true">${ids.map(qa).join('')}</span>` : qa(ids[0]));
+// the picture of a topic or a page in full colour (art.js)
+const pic = (id) => `<span class="pic" style="${ground(id)}" aria-hidden="true">${scene(id, 'strip')}</span>`;   // the whole picture, its ground running on to the sides
+const ground = (id) => `--field:${field(id)}`;
 const crumbs = (...list) => `<nav class="crumbs" aria-label="Where you are">${[['#/', 'PE'], ...list].map(([a, b], i, all) => (i === all.length - 1 ? `<span aria-current="page">${esc(b)}</span>` : `<a href="${a}">${esc(b)}</a>`)).join('')}</nav>`;
-// the white card a page opens on: its picture, small label, title and one sentence; `foot` is what is done, along the bottom
-const head = ({ art, kicker, title, text, extra = '', foot = '', pic }) => { const card = `<header class="page-head has-qa">${pic || pics(art)}${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${esc(title)}</h1><p>${text}</p>${extra}</header>`; return foot ? `<div class="stage-head">${card}<div class="stage-meta">${foot}</div></div>` : card; };
-const progress = (list, d) => { const n = list.filter((t) => d.has(t.id)).length; return `<span>${n} of ${list.length} topics done</span><span class="meter" aria-hidden="true"><i style="--v:${(100 * n / list.length).toFixed(1)}%"></i></span>`; };
-const card = ([href, art, title, text, cls = '']) => `<a class="ps-cta-card panel ${cls}" href="${href}">${qa(art)}<b>${title}</b><span>${text}</span></a>`;
+// the scene a page opens on, with its small label, title and one sentence; `foot` is what is done, along the bottom
+const head = ({ art, kicker, title, text, extra = '', foot = '', pic }) => { const card = `<header class="page-head has-qa${pic ? ' has-lap' : ''}" style="${ground(art)}">${pic || scene(art, 'qa wide')}${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${esc(title)}</h1><p>${text}</p>${extra}</header>`; return foot ? `<div class="stage-head">${card}<div class="stage-meta">${foot}</div></div>` : card; };
+const progress = (list, d) => { const n = list.filter((t) => d.has(t.id)).length; return `<span>${n} of ${list.length} topics done</span><span class="straight" aria-hidden="true">${list.map((t) => `<i${d.has(t.id) ? ' class="on"' : ''}></i>`).join('')}</span>`; };
+// topics as the lanes of a running track: the lane's number, the topic, and a chequered line at the end when it is done
+const lanes = (list, d) => `<ol class="lanes">${list.map((t) => `<li><a href="#/t/${t.id}"${d.has(t.id) ? ' class="is-done"' : ''}><b>${t.n}</b><span>${esc(t.title)}</span><i>${d.has(t.id) ? `${TICK}<span class="sr">Done</span>` : `${meta(t.id).minutes} min`}</i></a></li>`).join('')}</ol>`;
+const card = ([href, art, title, text, cls = '']) => `<a class="ps-cta-card panel ${cls}" href="${href}">${pic(art)}<b>${title}</b><span>${text}</span></a>`;
 
 // ------------------------------------------------------------ home
 async function home() {
   const d = done(), m = missed(), last = load('last', null), at = T[last] && !d.has(last) ? T[last] : TOPICS.find((t) => !d.has(t.id));
   const col = (p) => { const P = PAPERS[p], list = inPaper(p);
-    return `<section class="col panel ${P.cls}"><div class="col-head">${pics(P.art)}<h2><a href="#/p${p}">${P.short}</a></h2><p>${esc(P.title)}</p></div><div class="stat">${progress(list, d)}</div>
-      <ol>${list.map((t) => `<li><a href="#/t/${t.id}"><b>${t.n}</b><span>${esc(t.title)}</span>${tick(d.has(t.id))}</a></li>`).join('')}</ol></section>`; };
+    return `<section class="col panel ${P.cls}"><a class="col-pic" href="#/p${p}" tabindex="-1" aria-hidden="true">${pic(P.art)}</a><div class="col-head"><h2><a href="#/p${p}">${P.short}</a></h2><p>${esc(P.title)}</p></div><div class="stat">${progress(list, d)}</div>${lanes(list, d)}</section>`; };
   view.innerHTML = `<section class="wow" aria-labelledby="pe-title"><div class="wow-scene" aria-hidden="true"><canvas class="st-back"></canvas><canvas class="st-front"></canvas><i class="st-shade"></i></div>
     <div class="wow-copy"><p class="wow-label">AQA GCSE Physical Education</p><h1 id="pe-title">Train the theory like you train the body</h1><p class="wow-line">Both theory papers, one topic at a time.</p>
       ${at ? `<a class="wow-go" href="#/t/${at.id}"><span>${last ? `<b>Carry on</b> <i>${esc(at.title)}</i>` : 'Start learning'}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>` : '<a class="wow-go" href="#/mock"><span>Take a mock exam</span></a>'}
       <nav class="wow-pick" aria-label="Papers"><a href="#/p1">Paper 1</a><a href="#/p2">Paper 2</a><a href="#/mock">Mock exams</a></nav></div></section>
   <div class="page">
     <div class="home-meta"><div>${progress(TOPICS, d)}</div><a class="chip" href="../key-notes/#physical-education">Key notes</a></div>
-    <div class="ps-cta">${[['#/terms', 'terms', 'Key terms', 'Every definition, as a list or as flashcards.', 'p1c'], ['#/formulas', 'formulas', 'Formulas and data', 'The sums, with calculators and a drill.', 'neac'], ['#/mock', 'mock', 'Mock exams', 'A new 78-mark paper each time.', 'p2c'], ['#/guide', 'guide', 'Exam guide', 'Command words, levels and the NEA.', 'neac']].map(card).join('')}</div>
     <div class="board">${col(1)}${col(2)}</div>
+    <div class="ps-cta">${[['#/terms', 'terms', 'Key terms', 'Every definition, as a list or as flashcards.', 'p1c'], ['#/formulas', 'formulas', 'Formulas and data', 'The sums, with calculators and a drill.', 'neac'], ['#/mock', 'mock', 'Mock exams', 'A new 78-mark paper each time.', 'p2c'], ['#/guide', 'guide', 'Exam guide', 'Command words, levels and the NEA.', 'neac']].map(card).join('')}</div>
     <a class="resume panel nea" href="#/guide#nea"><b class="big">40%</b><div><b>Practical performance and analysis (NEA)</b><small>Three activities and a written analysis and evaluation of performance. See how it is marked.</small></div><span class="btn ghost">Read the guide</span></a>
     <div class="two"><section class="panel pad oneq" id="oneq"><p class="qz-q">Loading…</p></section>
       <section class="panel pad review-card"><p class="kicker">Your review list</p><b>${m.size}</b><p>${m.size ? 'Quiz questions you got wrong. Get each one right to clear it.' : 'Questions you get wrong in a quiz land here, so you can come back to them.'}</p>${m.size ? '<a class="btn ghost" href="#/review">Review them</a>' : ''}</section></div>
@@ -222,9 +230,9 @@ function paperPage(p) {
   p = +p; const P = PAPERS[p], d = done(), o = p === 1 ? 2 : 1;
   view.innerHTML = `<div class="page ${P.cls}">${crumbs(['', P.short])}
     ${head({ art: P.art, kicker: `${P.short} · 1 hour 15 minutes · 78 marks · 30% of the GCSE`, title: P.title, text: esc(P.blurb), foot: progress(inPaper(p), d) })}
-    ${P.sections.map((code, i) => { const [name, art] = SECTIONS[code], list = inSection(code); return list.length ? `<section class="topic panel ${i === 3 ? 'neac' : P.cls}"><div class="topic-no">${qa(art)}<b>${i + 1}</b></div><div class="topic-main"><h2><a href="${sectionHref(code)}">${esc(name)}</a><small>${list.length} topic${list.length > 1 ? 's' : ''}</small></h2>
-      <ol class="lect-list">${list.map((t) => `<li><a href="#/t/${t.id}">${tick(d.has(t.id))}<b>${t.n}</b><span>${esc(t.title)}</span><i>${meta(t.id).minutes} min</i></a></li>`).join('')}</ol></div></section>` : ''; }).join('')}
-    <div class="ps-cta">${[['#/mock', 'mock', `A ${P.short} mock`, 'Timed, with the mark scheme.', 'p2c'], ['#/terms/cards', 'terms', 'Flashcards', 'Every key term, one card at a time.', 'p1c'], p === 1 ? ['#/formulas', 'formulas', 'Formulas and data', 'Cardiac output, training zones, levers.', 'neac'] : ['#/guide', 'guide', 'Exam guide', 'How 6 and 9 mark answers are levelled.', 'neac'], [`#/p${o}`, PAPERS[o].art[0], PAPERS[o].short, esc(PAPERS[o].blurb), PAPERS[o].cls]].map(card).join('')}</div>
+    ${P.sections.map((code, i) => { const [name, art] = SECTIONS[code], list = inSection(code); return list.length ? `<section class="topic panel ${i === 3 ? 'neac' : P.cls}"><a class="topic-no" href="${sectionHref(code)}" tabindex="-1" aria-hidden="true">${pic(art)}</a><div class="topic-main"><h2><a href="${sectionHref(code)}">${esc(name)}</a><small>${list.length} topic${list.length > 1 ? 's' : ''}</small></h2>
+      ${lanes(list, d)}</div></section>` : ''; }).join('')}
+    <div class="ps-cta">${[['#/mock', 'mock', `A ${P.short} mock`, 'Timed, with the mark scheme.', 'p2c'], ['#/terms/cards', 'terms', 'Flashcards', 'Every key term, one card at a time.', 'p1c'], p === 1 ? ['#/formulas', 'formulas', 'Formulas and data', 'Cardiac output, training zones, levers.', 'neac'] : ['#/guide', 'guide', 'Exam guide', 'How 6 and 9 mark answers are levelled.', 'neac'], [`#/p${o}`, PAPERS[o].art, PAPERS[o].short, esc(PAPERS[o].blurb), PAPERS[o].cls]].map(card).join('')}</div>
   </div>`;
 }
 function sectionPage(code) {
@@ -232,8 +240,8 @@ function sectionPage(code) {
   if (list.length < 2) { location.replace(list.length ? `#/t/${list[0].id}` : `#/p${p}`); return; }
   const [name, art, text] = SECTIONS[code], prev = P.sections[at - 1], next = P.sections[at + 1];
   view.innerHTML = `<div class="page ${P.cls}">${crumbs([`#/p${p}`, P.short], ['', name])}
-    ${head({ art: [art], kicker: `${P.short} · AQA ${code}`, title: name, text, foot: progress(list, d) })}
-    <div class="cards">${list.map((t) => { const x = meta(t.id); return `<a class="lcard panel" href="#/t/${t.id}"><div class="lcard-top"><b>${t.n}</b>${tick(d.has(t.id))}</div><h3>${esc(t.title)}</h3><p>${esc(x.look.split(/(?<=\.)\s/)[0])}</p>
+    ${head({ art, kicker: `${P.short} · AQA ${code}`, title: name, text, foot: progress(list, d) })}
+    <div class="cards">${list.map((t) => { const x = meta(t.id); return `<a class="lcard panel" href="#/t/${t.id}"><div class="lcard-pic">${pic(t.id)}<b class="bib">${t.n}</b>${d.has(t.id) ? `<span class="stamp">${TICK} Done</span>` : ''}</div><h3>${esc(t.title)}</h3><p>${esc(x.look.split(/(?<=\.)\s/)[0])}</p>
       <ul>${x.heads.slice(0, x.heads.length > 4 ? 3 : 4).map((h) => `<li>${esc(h)}</li>`).join('')}${x.heads.length > 4 ? `<li>and ${x.heads.length - 3} more</li>` : ''}</ul><div class="lcard-foot"><span>${x.minutes} min read</span><span>${x.terms.length} key terms</span><span>${x.nMcq + x.nExam} questions</span></div></a>`; }).join('')}</div>
     <nav class="lect-nav" aria-label="Other parts">${prev ? `<a href="${sectionHref(prev)}"><small>Previous</small><b>${esc(SECTIONS[prev][0])}</b></a>` : `<a href="#/p${p}"><small>Back to</small><b>${P.short}</b></a>`}${next ? `<a href="${sectionHref(next)}"><small>Next</small><b>${esc(SECTIONS[next][0])}</b></a>` : ''}</nav></div>`;
 }
@@ -253,20 +261,24 @@ async function topicPage(id, tab = 'learn') {
     <nav class="rail side" aria-label="${esc(name)}"><div class="rail-box"><h4>${esc(t.paper ? name : PAPERS[P].short)}</h4>${mates.map((y) => `<a href="#/t/${y.id}" class="${y.id === id ? 'is-on' : ''}${d.has(y.id) ? ' is-done' : ''}"${y.id === id ? ' aria-current="page"' : ''}><b>${y.n}</b><span>${esc(y.title)}</span></a>`).join('')}
       <h4>Go to</h4>${t.paper ? `<a href="#/s/${code}"><span>All of this part</span></a>` : ''}<a href="#/p${P}"><span>${PAPERS[P].short}</span></a><a href="#/terms/cards?topic=${id}"><span>Flashcards</span></a></div></nav>
     <article class="sheet panel on-${tab}">
-      ${crumbs([`#/p${P}`, PAPERS[P].short], ...(t.paper ? [[`#/s/${code}`, name]] : []), ['', t.n === 'D' ? 'Use of data' : t.n])}
-      <header class="lect-head has-qa">${qa(id)}<div class="lect-tags"><span class="tag">AQA ${t.sec === 'data' ? '3.1.4 and 3.2.4' : t.sec}</span><span>${x.minutes} min read</span>${FIGGED[id] ? `<span>${FIGGED[id][0]} labelled diagram${FIGGED[id][0] > 1 ? 's' : ''}</span>` : ''}<span class="done-tag"${d.has(id) ? '' : ' hidden'}>✓ Done</span></div>
-        <h1>${esc(t.title)}</h1>${tab === 'learn' ? `<div class="first-look"><b class="lbl">First look</b>${rich(data.look)}</div>` : ''}</header>
+      <header class="lect-head band-head" style="${ground(id)}">${scene(id, 'qa wide')}${crumbs([`#/p${P}`, PAPERS[P].short], ...(t.paper ? [[`#/s/${code}`, name]] : []), ['', t.n === 'D' ? 'Use of data' : t.n])}
+        <h1>${esc(t.title)}</h1><p class="lect-tags"><span>AQA ${t.sec === 'data' ? '3.1.4 and 3.2.4' : t.sec}</span><span>${x.minutes} min read</span>${FIGGED[id] ? `<span>${FIGGED[id][0]} labelled diagram${FIGGED[id][0] > 1 ? 's' : ''}</span>` : ''}<span class="done-tag"${d.has(id) ? '' : ' hidden'}>✓ Done</span></p></header>
       <nav class="steps" aria-label="Notes, quiz and exam questions">${[['learn', 'Notes', ''], ['quiz', 'Quick quiz', data.mcq.length], ['exam', 'Exam questions', data.exam.length]].map(([k, label, n]) => `<a href="${here}${k === 'learn' ? '' : '/' + k}"${k === tab ? ' aria-current="page"' : ''}>${label}${n ? ` <small>${n}</small>` : ''}</a>`).join('')}</nav>
-      ${tab === 'learn' ? `<nav class="sec-chips" aria-label="Jump to">${parts.map(([a, b]) => `<a class="chip" href="${here}#${a}">${esc(b)}</a>`).join('')}</nav>` : ''}
+      ${tab === 'learn' ? `<div class="first-look"><b class="lbl">First look</b>${rich(data.look)}</div><nav class="sec-chips" aria-label="Jump to">${parts.map(([a, b]) => `<a class="chip" href="${here}#${a}">${esc(b)}</a>`).join('')}</nav>` : ''}
       <div id="tab"></div>
       <div class="end-row"><button class="btn done-btn${d.has(id) ? ' ghost' : ''}" type="button" aria-pressed="${d.has(id)}">${d.has(id) ? '✓ Done' : 'Mark this topic done'}</button>
         <span class="end-note"><span data-best>${best ? `Best quiz score ${best.best}/${Math.min(12, data.mcq.length)}` : 'No quiz yet'}</span> · ${Object.keys(marks).some((k) => k.startsWith(id + '|')) ? `Exam questions ${got}/${tot}` : 'Exam questions not marked yet'}</span></div>
-      <nav class="lect-nav" aria-label="Other topics">${prev ? `<a href="#/t/${prev.id}"><small>Previous</small><b>${prev.n} ${esc(prev.title)}</b></a>` : `<a href="#/p${P}"><small>Back to</small><b>${PAPERS[P].short}</b></a>`}${next ? `<a href="#/t/${next.id}"><small>Next</small><b>${next.n === 'D' ? '' : next.n} ${esc(next.title)}</b></a>` : `<a href="#/mock"><small>Finished the paper?</small><b>Take a ${PAPERS[P].short} mock</b></a>`}</nav>
+      <div data-fn-end></div>
     </article>
     <nav class="rail toc" aria-label="In this lesson"><div class="rail-box"><h4>In this lesson</h4>${parts.map(([a, b]) => `<a href="${here}#${a}" data-part="${a}"><span>${esc(b)}</span></a>`).join('')}</div></nav>
   </div>`;
+  // the lesson bar, the last card and the arrow keys (../nav.js); after the last topic of Paper 1 comes the first of Paper 2
+  const step = (y) => y && { href: `#/t/${y.id}`, code: y.n === 'D' ? '' : y.n, title: y.title, pic: scene(y.id) };
+  const go = () => { const dn = done(); window.FreshNav?.lesson({ up: { href: t.paper ? sectionHref(code) === here ? `#/p${P}` : `#/s/${code}` : `#/p${P}`, title: t.paper && mates.length > 1 ? name : PAPERS[P].short }, code: t.n === 'D' ? '' : t.n, title: t.title,
+    list: mates.map((y) => ({ href: `#/t/${y.id}`, code: y.n, title: y.title, done: dn.has(y.id), on: y.id === id })), prev: step(prev || (P === 2 ? T.injury : null)), next: step(next) || (P === 1 ? step(T.skills) : { href: '#/mock', title: 'Mock exams', pic: scene('mock') }) }); };
+  go();
   if (t.paper) save('paperctx', t.paper);
-  $('.done-btn').addEventListener('click', (e) => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; setDone(id, on); b.setAttribute('aria-pressed', on); b.classList.toggle('ghost', on); b.textContent = on ? '✓ Done' : 'Mark this topic done'; $('.done-tag').hidden = !on; $('.rail.side .is-on').classList.toggle('is-done', on); toast(on ? 'Topic marked done. One more stretch of the track.' : 'Marked as not done.'); });
+  $('.done-btn').addEventListener('click', (e) => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; setDone(id, on); b.setAttribute('aria-pressed', on); b.classList.toggle('ghost', on); b.textContent = on ? '✓ Done' : 'Mark this topic done'; $('.done-tag').hidden = !on; $('.rail.side .is-on').classList.toggle('is-done', on); go(); toast(on ? 'Topic marked done. One more stretch of the track.' : 'Marked as not done.'); });
   const box = $('#tab');
   if (tab === 'learn') learnTab(box, data, t);
   else if (tab === 'quiz') quizTab(box, data, t);
@@ -302,8 +314,7 @@ function learnTab(box, data, t) {
       ${s.list ? `<ul>${s.list.map((l) => `<li>${rich(l)}</li>`).join('')}</ul>` : ''}
       ${s.eg ? `<div class="call"><b class="lbl">In sport</b>${rich(s.eg)}</div>` : ''}
       ${s.tip ? `<div class="call warn"><b class="lbl">Exam tip</b>${rich(s.tip)}</div>` : ''}${s.ck != null ? quickCheck(data.mcq[s.ck], s.ck) : ''}</section>`).join('')}
-    <details class="fold terms-fold" id="terms"><summary><b>Key terms</b><small>${data.terms.length} definitions</small></summary><dl class="terms">${data.terms.map(([a, b]) => `<dt id="term-${slug(a)}">${rich(a)}</dt><dd>${rich(b)}</dd>`).join('')}</dl>
-      <p class="hm-row"><a class="btn small ghost" href="#/terms/cards?topic=${t.id}">Flashcards for this topic</a><a class="btn small" href="#/t/${t.id}/quiz">Quick quiz</a></p></details></div>` + specBlock(data, t);
+    <details class="fold terms-fold" id="terms"><summary><b>Key terms</b><small>${data.terms.length} definitions</small></summary><dl class="terms">${data.terms.map(([a, b]) => `<dt id="term-${slug(a)}">${rich(a)}</dt><dd>${rich(b)}</dd>`).join('')}</dl></details></div>` + specBlock(data, t) + `<nav class="then" aria-label="Practise this topic"><a href="#/t/${t.id}/quiz"><b>Quick quiz</b><small>12 questions, a new set each go</small></a><a href="#/t/${t.id}/exam"><b>Exam questions</b><small>${data.exam.length} with mark schemes</small></a><a href="#/terms/cards?topic=${t.id}"><b>Flashcards</b><small>${data.terms.length} key terms</small></a></nav>`;
   wireSpec(box, data, t);
   $$('.qc', box).forEach((d) => { const k = +d.dataset.k; mcq(d, data.mcq[k], (ok) => setMissed(`${t.id}|${k}`, !ok)); });
   addFigs(box, data, t);
@@ -422,7 +433,7 @@ async function termsPage(cards) {
   let filter = load('termfilter', 'all');
   const groups = () => TOPICS.filter((t) => !only || t.id === only).filter((t) => filter === 'all' || String(t.paper) === filter || t.paper === 0);
   const total = TOPICS.reduce((a, t) => a + meta(t.id).terms.length, 0);
-  view.innerHTML = `<div class="page">${crumbs(['', 'Key terms'])}${head({ art: ['terms'], kicker: 'Definitions for every topic', title: 'Key terms', text: 'AQA\'s own wording where the specification gives one. Learn them word for word: 1-mark "define" questions need the exact meaning.' })}
+  view.innerHTML = `<div class="page">${crumbs(['', 'Key terms'])}${head({ art: 'terms', kicker: 'Definitions for every topic', title: 'Key terms', text: 'AQA\'s own wording where the specification gives one. Learn them word for word: 1-mark "define" questions need the exact meaning.' })}
     <div class="panel prose"><div class="tools-row">${cards ? '' : '<input type="search" id="tf" placeholder="Filter the terms" aria-label="Filter the terms">'}
       <div class="seg-ctl" role="group" aria-label="Which paper">${[['all', 'Both papers'], ['1', 'Paper 1'], ['2', 'Paper 2']].map(([v, l]) => `<button type="button" data-f="${v}" aria-pressed="${filter === v}">${l}</button>`).join('')}</div>
       <div class="hm-row" role="group" aria-label="View"><a class="btn small ghost" href="#/terms${only ? '' : ''}" style="${cards ? '' : 'display:none'}">List</a><a class="btn small ghost" href="#/terms/cards${only ? '?topic=' + only : ''}" style="${cards ? 'display:none' : ''}">Flashcards</a></div>
@@ -445,7 +456,7 @@ function flashcards(out, deck) {
     if (i >= order.length) { out.innerHTML = `<div class="qz-end">${lap(Math.min(known, 23 * known / order.length), Math.min(23, order.length), `${known}/${order.length}`)}<p>known first time</p><div class="row"><button class="btn" type="button" data-again>Shuffle and go again</button></div></div>`; $('[data-again]', out).addEventListener('click', () => { order = shuffle(deck); i = 0; known = 0; draw(); }); return; }
     const c = order[i];
     out.innerHTML = `<div class="fc-wrap ${hueOf(c.t)}"><p class="fc-count">Card ${i + 1} of ${order.length} · tap the card to turn it</p>
-      <button class="fc" type="button" aria-label="Flashcard: ${esc(plain(c.a))}. Press to turn."><span class="fc-in"><span class="fc-face front">${qa(c.t.id)}<small>${esc(c.t.n + ' ' + c.t.title)}</small><strong>${rich(c.a)}</strong></span><span class="fc-face back"><small>${esc(plain(c.a))}</small><span>${rich(c.b)}</span></span></span></button>
+      <button class="fc" type="button" aria-label="Flashcard: ${esc(plain(c.a))}. Press to turn."><span class="fc-in"><span class="fc-face front">${pic(c.t.id)}<small>${esc(c.t.n + ' ' + c.t.title)}</small><strong>${rich(c.a)}</strong></span><span class="fc-face back"><small>${esc(plain(c.a))}</small><span>${rich(c.b)}</span></span></span></button>
       <div class="fc-row"><button class="btn ghost" type="button" data-r="again">Again later</button><button class="btn" type="button" data-r="knew">I knew it</button></div></div>`;
     const fc = $('.fc', out); fc.addEventListener('click', () => fc.classList.toggle('flipped'));
     $$('[data-r]', out).forEach((b) => b.addEventListener('click', () => { if (b.dataset.r === 'knew') known++; else order.push(c); i++; draw(); }));
@@ -455,24 +466,24 @@ function flashcards(out, deck) {
 
 // ------------------------------------------------------------ formulas and data
 function formulasPage() {
-  view.innerHTML = `<div class="page">${crumbs(['', 'Formulas and data'])}${head({ art: ['formulas'], kicker: 'Calculations on the papers', title: 'Formulas and data', text: 'The sums AQA can ask you to do. Always show your working and give the unit.' })}
+  view.innerHTML = `<div class="page">${crumbs(['', 'Formulas and data'])}${head({ art: 'formulas', kicker: 'Calculations on the papers', title: 'Formulas and data', text: 'The sums AQA can ask you to do. Always show your working and give the unit.' })}
     <div class="cols-2">
-      <section class="panel pad fm p1c">${qa('heart')}<p class="kicker">1.4 The cardiovascular system</p><h3>Cardiac output</h3><div class="eq">Cardiac output (Q) = stroke volume (SV) × heart rate (HR)</div>
+      <section class="panel pad fm p1c">${pic('heart')}<p class="kicker">1.4 The cardiovascular system</p><h3>Cardiac output</h3><div class="eq">Cardiac output (Q) = stroke volume (SV) × heart rate (HR)</div>
         <p>Stroke volume is the volume of blood pumped out of the heart by each ventricle during one contraction (ml). Heart rate is beats per minute (bpm). Cardiac output is the volume pumped out per minute: ml/min, or divide by 1,000 for litres per minute.</p>
         <form class="calc" data-calc="co"><label>Stroke volume (ml)<input type="number" name="sv" value="70" min="1" inputmode="decimal"></label><label>Heart rate (bpm)<input type="number" name="hr" value="72" min="1" inputmode="decimal"></label><output></output></form></section>
-      <section class="panel pad fm p1c">${qa('injury')}<p class="kicker">1.13 Optimising training</p><h3>Maximum heart rate and training zones</h3><div class="eq">Maximum heart rate = 220 − age</div>
+      <section class="panel pad fm p1c">${pic('injury')}<p class="kicker">1.13 Optimising training</p><h3>Maximum heart rate and training zones</h3><div class="eq">Maximum heart rate = 220 − age</div>
         <p>Aerobic training zone: 60–80% of maximum heart rate. Anaerobic training zone: 80–90% of maximum heart rate. Training in the right zone matches the session to its purpose: aerobic or anaerobic fitness.</p>
         <form class="calc" data-calc="zone"><label>Age (years)<input type="number" name="age" value="16" min="5" max="100" inputmode="numeric"></label><output></output></form></section>
-      <section class="panel pad fm p1c">${qa('levers')}<p class="kicker">1.8 Lever systems</p><h3>Mechanical advantage</h3><div class="eq">Mechanical advantage = effort arm ÷ load (resistance) arm</div>
+      <section class="panel pad fm p1c">${pic('levers')}<p class="kicker">1.8 Lever systems</p><h3>Mechanical advantage</h3><div class="eq">Mechanical advantage = effort arm ÷ load (resistance) arm</div>
         <p>The effort arm is the distance from the fulcrum to the effort; the load arm is the distance from the fulcrum to the load. Above 1 (second class levers): a large load moved with little effort. Below 1 (third class levers): less force, but a wider range of movement and more speed.</p>
         <form class="calc" data-calc="ma"><label>Effort arm (cm)<input type="number" name="e" value="12" min="0.1" step="any" inputmode="decimal"></label><label>Load arm (cm)<input type="number" name="l" value="4" min="0.1" step="any" inputmode="decimal"></label><output></output></form></section>
-      <section class="panel pad fm neac">${qa('data')}<p class="kicker">Use of data · fitness tests</p><h3>Percentage change</h3><div class="eq">% change = (new − old) ÷ old × 100</div>
+      <section class="panel pad fm neac">${pic('data')}<p class="kicker">Use of data · fitness tests</p><h3>Percentage change</h3><div class="eq">% change = (new − old) ÷ old × 100</div>
         <p>Use it to compare test results before and after training. For timed tests (a sprint, the Illinois agility run) a lower time is better, so a negative change is an improvement.</p>
         <form class="calc" data-calc="pc"><label>Before<input type="number" name="a" value="38" step="any" inputmode="decimal"></label><label>After<input type="number" name="b" value="44" step="any" inputmode="decimal"></label><output></output></form></section>
-      <section class="panel pad fm p1c">${qa('energy')}<p class="kicker">1.6 Aerobic and anaerobic exercise</p><h3>Word equations</h3>
+      <section class="panel pad fm p1c">${pic('energy')}<p class="kicker">1.6 Aerobic and anaerobic exercise</p><h3>Word equations</h3>
         <div class="eq">Aerobic: glucose + oxygen → energy + carbon dioxide + water</div><div class="eq">Anaerobic: glucose → energy + lactic acid</div>
         <p>Aerobic: with enough oxygen, long and steady (a marathon). Anaerobic: without enough oxygen, short and intense (a 100 m sprint), and lactic acid builds up.</p></section>
-      <section class="panel pad fm p2c">${qa('diet')}<p class="kicker">2.9 Diet and energy</p><h3>Energy balance</h3><div class="eq">Energy in (food) compared with energy out (exercise and living)</div>
+      <section class="panel pad fm p2c">${pic('diet')}<p class="kicker">2.9 Diet and energy</p><h3>Energy balance</h3><div class="eq">Energy in (food) compared with energy out (exercise and living)</div>
         <p>More in than out: weight is gained. More out than in: weight is lost. Equal: weight stays the same. A typical guide is about 2,500 kcal a day for men and 2,000 kcal for women, but age, height, gender and activity level all change what a person needs.</p></section>
     </div>
     <section class="panel pad drill p1c" id="drill"><p class="kicker">Drill · new numbers each time</p><div class="qz-q"></div><form><label class="sr" for="dr-in">Your answer</label><input id="dr-in" inputmode="decimal" autocomplete="off"><span class="unit"></span><button class="btn" type="submit">Check</button><button class="btn ghost" type="button" data-skip>New question</button></form><div class="why" hidden></div></section>
@@ -530,10 +541,10 @@ async function buildMock(p, seed) {
 function mockPick() {
   const hist = load('mocks', []);
   const card = (p) => { const P = PAPERS[p], mine = hist.filter((h) => h.p === p); const lastOne = mine[mine.length - 1];
-    return `<section class="panel pick ${P.cls}">${qa(p === 1 ? 'energy' : 'goals')}<p class="kicker">${P.short}</p><h3>${esc(P.title)}</h3><p>78 marks · 1 hour 15 minutes. Multiple-choice and written questions from every ${P.short} topic, including a 9-mark and a 6-mark extended answer.</p>
+    return `<section class="panel pick ${P.cls}">${pic(p === 1 ? 'energy' : 'goals')}<p class="kicker">${P.short}</p><h3>${esc(P.title)}</h3><p>78 marks · 1 hour 15 minutes. Multiple-choice and written questions from every ${P.short} topic, including a 9-mark and a 6-mark extended answer.</p>
       <div class="row"><button class="btn" type="button" data-new="${p}">Start a new ${P.short} mock</button></div>${lastOne ? `<p class="last">Last time: ${lastOne.score}/${lastOne.of} (${Math.round(100 * lastOne.score / lastOne.of)}%) · ${mine.length} mock${mine.length > 1 ? 's' : ''} taken</p>` : ''}</section>`; };
   const run = load('mockrun', null);
-  view.innerHTML = `<div class="page">${crumbs(['', 'Mock exams'])}${head({ art: ['mock'], kicker: 'Exam practice', title: 'Mock exams', text: 'A new paper every time, built from the question bank. Sit it in one go if you can, then mark it with the mark scheme.' })}
+  view.innerHTML = `<div class="page">${crumbs(['', 'Mock exams'])}${head({ art: 'mock', kicker: 'Exam practice', title: 'Mock exams', text: 'A new paper every time, built from the question bank. Sit it in one go if you can, then mark it with the mark scheme.' })}
     ${run && !run.finished ? `<div class="panel resume"><span>You have a ${PAPERS[run.p].short} mock in progress.</span><span class="hm-row"><a class="btn" href="#/mock/run">Carry on</a><button class="btn ghost" type="button" data-drop>Throw it away</button></span></div>` : ''}
     <div class="mock-pick">${card(1)}${card(2)}</div>
     ${hist.length ? `<section class="panel prose hist"><h2>Your mocks</h2><div class="scroll-x"><table class="tbl"><thead><tr><th>Paper</th><th>Date</th><th>Mark</th><th>Percentage</th></tr></thead><tbody>${hist.slice(-10).reverse().map((h) => `<tr><td>${PAPERS[h.p].short}</td><td>${new Date(h.at).toLocaleDateString()}</td><td>${h.score}/${h.of}</td><td>${Math.round(100 * h.score / h.of)}%</td></tr>`).join('')}</tbody></table></div></section>` : ''}</div>`;
@@ -580,7 +591,7 @@ async function mockResult() {
   const qs = await mockQuestions(run), P = PAPERS[run.p];
   const score = () => qs.reduce((a, x) => a + (x.mc ? (run.answers[x.n - 1] === x.q.a ? 1 : 0) : (run.marks[x.n - 1] ?? 0)), 0);
   const unmarked = () => qs.filter((x) => !x.mc && run.marks[x.n - 1] == null).length;
-  view.innerHTML = `<div class="page ${P.cls}">${crumbs(['#/mock', 'Mock exams'], ['', 'Results'])}${head({ art: ['mock'], kicker: `${P.short} mock`, title: 'Mark your paper', text: 'For each written answer, open the mark scheme and give yourself the marks you earned. Be strict: examiners are.' })}
+  view.innerHTML = `<div class="page ${P.cls}">${crumbs(['#/mock', 'Mock exams'], ['', 'Results'])}${head({ art: 'mock', kicker: `${P.short} mock`, title: 'Mark your paper', text: 'For each written answer, open the mark scheme and give yourself the marks you earned. Be strict: examiners are.' })}
     <section class="panel res-top"><div id="r-score"></div><div><p id="r-note"></p><div class="res-bars" id="r-bars"></div></div></section>
     <div class="panel prose" id="r-paper">${qs.map((x) => {
       const mine = run.answers[x.n - 1];
@@ -609,7 +620,7 @@ async function mockResult() {
 // ------------------------------------------------------------ review list
 async function reviewPage() {
   const list = [...missed()].map((k) => k.split('|')).filter(([id]) => T[id]);
-  view.innerHTML = `<div class="page">${crumbs(['', 'Review'])}${head({ art: ['review'], kicker: 'Your review list', title: 'Questions to come back to', text: 'Every quiz question you got wrong. Get one right and it leaves the list.' })}<div class="panel prose" id="rv"></div></div>`;
+  view.innerHTML = `<div class="page">${crumbs(['', 'Review'])}${head({ art: 'review', kicker: 'Your review list', title: 'Questions to come back to', text: 'Every quiz question you got wrong. Get one right and it leaves the list.' })}<div class="panel prose" id="rv"></div></div>`;
   const box = $('#rv');
   if (!list.length) { box.innerHTML = '<p class="empty">Nothing to review. Wrong answers from the quizzes land here.</p>'; return; }
   const items = await Promise.all(list.map(async ([id, k]) => ({ id, k: +k, q: (await getTopic(id)).mcq[+k] })));
@@ -632,7 +643,7 @@ function guidePage() {
     ['Explain', 'Say why or how. Use "because", "so" and "which means".'], ['Use examples / Using an example', 'Your answer must name a specific sport, skill or situation, not "in a game".'], ['Analyse', 'Break the topic into parts and show how they link, with the effect on performance.'],
     ['Evaluate', 'Judge from the evidence: weigh up both sides and reach a justified judgement.'], ['Discuss', 'Present the key points on different sides, such as strengths and weaknesses. A conclusion helps but is not required.'], ['Justify', 'Give reasons and evidence for your choice or conclusion.'], ['Compare', 'Similarities and differences between two things. Use "whereas" and "both".'],
     ['Calculate', 'Work out a value. Show the working and give the unit.'], ['Use / Using the data', 'Base your answer on the information given: quote numbers from the table or graph.']];
-  view.innerHTML = `<div class="page">${crumbs(['', 'Exam guide'])}${head({ art: ['guide'], kicker: 'How AQA GCSE PE is assessed', title: 'Exam guide', text: 'What is on each paper, how longer answers are marked, and how the practical part works.', extra: '<nav class="hm-row" aria-label="Jump to"><a class="chip" href="#/guide#parts">Three parts</a><a class="chip" href="#/guide#aims">Assessment objectives</a><a class="chip" href="#/guide#words">Command words</a><a class="chip" href="#/guide#long">6 and 9 mark answers</a><a class="chip" href="#/guide#nea">The NEA</a></nav>' })}
+  view.innerHTML = `<div class="page">${crumbs(['', 'Exam guide'])}${head({ art: 'guide', kicker: 'How AQA GCSE PE is assessed', title: 'Exam guide', text: 'What is on each paper, how longer answers are marked, and how the practical part works.', extra: '<nav class="hm-row" aria-label="Jump to"><a class="chip" href="#/guide#parts">Three parts</a><a class="chip" href="#/guide#aims">Assessment objectives</a><a class="chip" href="#/guide#words">Command words</a><a class="chip" href="#/guide#long">6 and 9 mark answers</a><a class="chip" href="#/guide#nea">The NEA</a></nav>' })}
     <div class="panel prose">
       <h2 id="parts">The three parts</h2><div class="scroll-x"><table class="tbl stack"><thead><tr><th>Part</th><th>What it covers</th><th>How</th><th>Weight</th></tr></thead><tbody>
         <tr><td>Paper 1</td><td>The human body and movement in physical activity and sport: applied anatomy and physiology, movement analysis, physical training, use of data</td><td>Written exam, 1 hour 15 minutes, 78 marks</td><td>30%</td></tr>
