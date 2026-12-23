@@ -5,6 +5,7 @@
   const PAGES = [
     ['showcase', 'Showcase', 'Everything we’ve made'],
     ['jam', 'Jam', 'Build something in a weekend'],
+    // ['build-with-ai', 'Build with AI', 'Never coded? Make your first game in ten minutes.'],   its own thread adds this with the page
   ];
   const me = document.currentScript, root = new URL('../', me.src).href, now = me.dataset.page;
   window.FreshCommunity = { PAGES, root };
