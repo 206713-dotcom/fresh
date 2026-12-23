@@ -164,7 +164,7 @@
 .dx-bar select{height:40px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;background:#fff;max-width:100%}
 .dx-az{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}.dx-az button{border:1px solid var(--line-2);background:#fff;border-radius:8px;width:30px;height:28px;font:600 12.5px var(--sans,inherit);cursor:pointer;color:var(--ink-2)}
 .dx-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:start}
-.dx-list{max-height:72vh;overflow:auto;border:1px solid var(--line-2);border-radius:16px;background:#fff;padding:6px}
+.dx-list{position:relative;max-height:72vh;overflow:auto;border:1px solid var(--line-2);border-radius:16px;background:#fff;padding:6px}
 .dx-list h4{position:sticky;top:-6px;background:#fff;margin:0;padding:8px 10px 4px;font-size:12px;color:var(--ink-3);letter-spacing:.08em}
 .dx-list a{display:grid;gap:2px;padding:9px 12px;border-radius:10px;text-decoration:none;color:inherit}.dx-list a:hover{background:rgba(10,36,64,.04)}
 .dx-list a.is-on{background:var(--accent,#0b5fca);color:#fff}.dx-list a.is-on span{color:rgba(255,255,255,.85)}

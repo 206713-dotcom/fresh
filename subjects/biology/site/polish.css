@@ -32,15 +32,8 @@
 @media (min-width: 1024px) and (max-width: 1180px) { .bar { gap: 8px; padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); } .bar .tool { padding: 0 9px; } .bar .search { flex-basis: 150px; } }
 /* every bar is one row from 1024px; app.css used to wrap it below 1180px */
 @media (min-width: 700px) and (max-width: 1180px) { .bar { position: sticky; top: 0; flex-wrap: nowrap; padding-block: 8px; } .search { max-width: 320px; } .tabs { order: 0; overflow: visible; } }
-/* tablets in portrait: Core/Extended, search and Menu on top; the sections underneath, labelled */
-@media (min-width: 700px) and (max-width: 1023px) {
-  .bar { flex-wrap: wrap; row-gap: 6px; }
-  .bar .search { flex: 1 1 200px; max-width: none; }
-  .bar-links { order: 5; flex: 1 1 100%; margin: 0 -6px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
-  .bar-links::-webkit-scrollbar { display: none; }
-  .bar .tool[data-pri="2"] { display: inline-flex; }
-  .bar .tool { flex: none; }
-}
+/* tablets in portrait: Core/Extended, search and Menu in one row; every section is in the Menu */
+@media (min-width: 700px) and (max-width: 1023px) { .bar .search { flex: 1 1 200px; max-width: none; } .bar-links { display: none; } }
 
 /* ---------- the phone tab bar ---------- */
 .bnav { display: none; }
@@ -52,10 +45,10 @@
   .bnav .is-on { color: var(--accent-2, #0c4744); font-weight: 600; }
   .bnav .is-on svg { background: var(--tint, #e1f6ef); color: var(--accent, #127a6b); }
   .bnav button[aria-expanded="true"] { color: var(--accent-2, #0c4744); }
-  body, .start { padding-bottom: calc(var(--bnav-h) + env(safe-area-inset-bottom)); }
+  body{ padding-bottom: calc(var(--bnav-h) + env(safe-area-inset-bottom)); }
   /* the last thing on a page can scroll clear of Freshly and the GIS Points button */
   #view > .page, #view > .lecture, #view > div { padding-bottom: 84px; }
-  .home-more { padding-bottom: 72px; }
+
   #start > .fresh-subject-bar + .hero { min-height: calc(100svh - var(--fresh-subject-bar-height) - var(--bnav-h) - env(safe-area-inset-bottom)); }
   .gisp-floating { bottom: calc(var(--bnav-h) + 10px + env(safe-area-inset-bottom)) !important; }
   /* the bar on a phone: Core/Extended and search, in one row that scrolls away; the sections are in the tab bar and the menu */
@@ -225,7 +218,7 @@ html.menu-open, html.zoom-open { overflow: hidden; }
 }
 @media (pointer: coarse) {
   .chip, .chip.wrap, .sec-chips .chip { min-height: 44px !important; height: auto; }
-  .seg button, .orb-chips button, .ctl .seg button { min-height: 40px !important; height: auto; }
+  .seg button, .ctl .seg button { min-height: 40px !important; height: auto; }
   .ctl .seg button { min-height: 44px !important; }
   .film-pp { width: 44px !important; height: 44px !important; }
   .film-topic h2 a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -242,12 +235,11 @@ html.menu-open, html.zoom-open { overflow: hidden; }
   .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
   .fresh-subject-bar .fresh-subject-title { padding-block: 13px; }
   .qr-topic > summary, details > summary { min-height: 44px; }
-  .start .live-note summary { display: inline-flex; align-items: center; min-height: 44px; }
-  .scroll-cue { min-height: 44px; }
+
   .bt-qnav button { min-width: 44px; height: 44px; }
   .pr-select { min-height: 44px; }
   .btn.small { height: 44px; }
-  .hm-foot a, .qr-card footer a, .def-item, .bt-dlinks a { min-height: 44px; display: inline-flex; align-items: center; }
+  .qr-card footer a, .def-item, .bt-dlinks a { min-height: 44px; display: inline-flex; align-items: center; }
   .def-item { display: grid; }
   .zoom-btn { min-height: 44px; }
   .rub label { min-height: 44px; align-items: center; }
@@ -278,7 +270,7 @@ html.menu-open, html.zoom-open { overflow: hidden; }
 .film-jump { margin: -6px 0 18px; } .film-jump select { max-width: 520px; }
 .pr-more-row { justify-content: center; margin-top: 14px; }
 /* the start screen's idea chips sit above the floating GIS Points button */
-@media (min-width: 981px) { .start-foot { padding-bottom: 60px; } }
+
 /* room at the end of every page for the floating Freshly and GIS Points buttons */
 #view > .page, #view > .lecture { padding-bottom: max(96px, env(safe-area-inset-bottom)); }
 /* wide screens: use the space, keep lines readable */
@@ -288,7 +280,7 @@ html.menu-open, html.zoom-open { overflow: hidden; }
 /* touch: the last few controls up to finger size (final device audit) */
 @media (pointer: coarse) {
   html .fig-split .ctl input[type=range] { height: 32px; }
-  html .home-more .hm-foot a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: 6px; }
+
   html section.col.panel ol li a { min-height: 44px; }
   html .seg button { min-width: 44px; min-height: 44px; }
 }

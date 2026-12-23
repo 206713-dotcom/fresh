@@ -10,7 +10,7 @@
 .em-control > span { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; }
 .em-control output { color: #1d4a3a; padding: 1px 8px; border-radius: 999px; background: #e4f0e6; font-weight: 660; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .em-control input[type="range"] { width: 100%; margin: 0; accent-color: #2f7a55; min-height: 25px; }
-.em-control select { width: 100%; min-height: 34px; border: 1px solid rgba(29, 74, 58, .25); padding: 3px 9px; border-radius: 10px; font: inherit; color: var(--em-ink); background: #f6faf5; }
+.em-control select { width: 100%; min-height: 40px; border: 1px solid rgba(29, 74, 58, .25); padding: 3px 9px; border-radius: 10px; font: inherit; color: var(--em-ink); background: #f6faf5; }
 .econ-model :focus-visible { outline: 2px solid #a8822c; outline-offset: 2px; }
 .em-visual { min-width: 0; border-radius: 14px; padding: 10px 10px 12px; background: #fff; border: 1px solid var(--em-edge); }
 .em-canvas { display: block; width: 100%; height: 235px; }

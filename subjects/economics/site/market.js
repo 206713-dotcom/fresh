@@ -15,32 +15,15 @@
     trade: { label: 'Global trade', say: 'Countries specialise in what they produce at lower opportunity cost and trade the rest. Goods travel one way, payments come back, and exchange rates set the price of one currency in another.', key: [['Goods', K.lime], ['Payments', K.gold]] },
   };
   const ORDER = ['equilibrium', 'demand', 'supply', 'ceiling', 'flow', 'trade'];
-  // where the hero words end, in canvas pixels (the widest line of text, button or card)
-  function textRight(canvas) {
-    const copy = canvas.parentElement && canvas.parentElement.querySelector('.start-copy'); if (!copy) return 0;
-    const rg = document.createRange(); let r = 0;
-    copy.querySelectorAll('h1, .lede').forEach(e => { rg.selectNodeContents(e); r = Math.max(r, rg.getBoundingClientRect().right); });
-    copy.querySelectorAll('.start-cta > *, .start-picks, .stage-pick > *').forEach(e => { r = Math.max(r, e.getBoundingClientRect().right); });
-    return r ? r - canvas.getBoundingClientRect().left : 0;
-  }
-
   function View(canvas, opts) {
     const g = canvas.getContext('2d'), reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    let W = 0, H = 0, box = {}, wide = true, own = false, idea = 'equilibrium', t0 = 0, on = false, raf = 0, last = 0, mouse = null;
+    let W = 0, H = 0, Z = 1, box = {}, idea = 'equilibrium', t0 = 0, on = false, raf = 0, last = 0, mouse = null;
     const S = { dShift: 0, sShift: 0, ceil: 0, mode: 0 }, T = { dShift: 0, sShift: 0, ceil: 0, mode: 0 };   // shown and target values
     const people = []; let born = 0;   // born: when the curves first draw themselves in
     for (let i = 0; i < 26; i++) people.push({ side: i % 2, i, x: 0, y: 0, ph: rnd(i + 3) * TAU });
-    function size() { const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); // wide screens: the chart takes the free space right of the text and stops above the controls card
-      const foot = canvas.parentElement && canvas.parentElement.querySelector('.start-foot'), big = W >= 1560;
-      // big screens: start just right of where the words end, so the chart fills the screen with no empty gap
-      const left = big ? Math.max(textRight(canvas) + Math.max(110, W * 0.05), W * 0.42) : Math.max(textRight(canvas) + 56, W * 0.5);
-      const top = Math.max(H * (big ? 0.15 : 0.12), 70), bottom = foot && foot.offsetTop > top ? foot.offsetTop - 22 : H * 0.72;
-      // the paper card reaches 0.12 above and 0.14 below the axes, so it must still clear the controls card
-      const room = W - left - (big ? Math.max(W * 0.045, 80) : 36), bh = (bottom - top) / 1.14, bw = Math.min(room / 1.32, bh * (big ? 1.7 : 2.1));
-      own = getComputedStyle(canvas).position !== 'absolute';   // theme.css gives the chart its own row on smaller screens
-      wide = !own && W >= 980 && bw >= 300 && bh >= 240;
-      const oh = (H - 16) / 1.26, ow = Math.min(W * (W < 420 ? 0.7 : 0.74), oh * 1.7);   // the paper card reaches 0.12 above and 0.14 below the axes
-      box = wide ? { x: left + (room - bw * 1.32) / 2 + bw * 0.17, y: top, w: bw, h: Math.min(bh, bw * 0.95) } : own ? { x: (W - ow) / 2, y: 8 + oh * 0.12, w: ow, h: oh } : { x: W * 0.1, y: H * 0.08, w: W * 0.8, h: H * 0.42 }; }
+    function size() { const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0);
+      Z = Math.min(1.7, Math.max(1, W / 540)); const h = (H - 16) / 1.26, w = Math.min(W * (W < 420 ? 0.7 : 0.74), h * 1.7);   // the paper card reaches 0.12 above and 0.14 below the axes
+      box = { x: (W - w) / 2, y: 8 + h * 0.12, w, h }; }
     const X = u => box.x + u * box.w, Y = v => box.y + (1 - v) * box.h;
     // straight-line curves in unit space: demand P = a - Q, supply P = b + Q
     const dA = () => 0.92 + S.dShift * 0.24;
@@ -52,8 +35,8 @@
       if (opts.onChange) opts.onChange(name, IDEAS[name]);
     }
     function line(x1, y1, x2, y2, col, w, a = 1, dash) { g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.restore(); }
-    function text(s, x, y, col, px = 14, al = 'left', a = 1, w = 600) { g.save(); g.globalAlpha = a; g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore(); }
-    function htext(s, x, y, col, px, al, a, w) { if (a < 0.02) return; g.save(); g.globalAlpha = a; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.92)'; g.lineWidth = 4; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore(); }
+    function text(s, x, y, col, px = 14, al = 'left', a = 1, w = 600) { g.save(); g.globalAlpha = a; g.fillStyle = col; g.font = `${w} ${px * Z}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore(); }
+    function htext(s, x, y, col, px, al, a, w) { if (a < 0.02) return; g.save(); g.globalAlpha = a; g.font = `${w} ${px * Z}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.92)'; g.lineWidth = 4; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore(); }
     function fig(x, y, s, col, a = 1) { g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(x, y - s * 1.05, s * 0.5, 0, TAU); g.fill(); g.beginPath(); g.moveTo(x - s * 0.72, y + s * 0.95); g.quadraticCurveTo(x - s * 0.78, y - s * 0.38, x, y - s * 0.4); g.quadraticCurveTo(x + s * 0.78, y - s * 0.38, x + s * 0.72, y + s * 0.95); g.closePath(); g.fill(); g.restore(); }
     function coin(x, y, r, a, spin) { if (a < 0.02) return; const w = Math.max(0.8, Math.abs(Math.cos(spin)) * r); g.save(); g.globalAlpha = a; g.fillStyle = '#9a7424'; g.beginPath(); g.ellipse(x, y + 1, w, r, 0, 0, TAU); g.fill(); g.fillStyle = K.gold; g.beginPath(); g.ellipse(x, y, w, r, 0, 0, TAU); g.fill(); if (w > r * 0.5) { g.fillStyle = '#f2dc96'; g.beginPath(); g.ellipse(x - w * 0.22, y - r * 0.24, w * 0.38, r * 0.38, 0, 0, TAU); g.fill(); } g.restore(); }
     function box2(x, y, w, h, label, col, a) { g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(255,255,255,.85)'; g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, y - h / 2, w, h, 16) : g.rect(x - w / 2, y - h / 2, w, h); g.fill(); g.stroke(); g.restore(); text(label, x, y, col, 17, 'center', a, 600); }
@@ -71,7 +54,7 @@
     }
     function pill(s, x, y, col, a, al = 'center', px = 13) {
       if (a < 0.02) return;
-      g.save(); g.font = `600 ${px}px Jost, system-ui, sans-serif`; const w = g.measureText(s).width + 14, h = px + 9;
+      g.save(); g.font = `600 ${px * Z}px Jost, system-ui, sans-serif`; const w = g.measureText(s).width + 14, h = px * Z + 9;
       const bx = al === 'left' ? x : al === 'right' ? x - w : x - w / 2;
       g.globalAlpha = a; g.fillStyle = 'rgba(255,255,255,.95)'; g.strokeStyle = col; g.globalAlpha = a * 0.35; g.lineWidth = 1;
       g.beginPath(); g.roundRect ? g.roundRect(bx, y - h / 2, w, h, h / 2) : g.rect(bx, y - h / 2, w, h); g.globalAlpha = a; g.fill(); g.globalAlpha = a * 0.4; g.stroke(); g.restore();
@@ -128,7 +111,7 @@
       // traders: buyers on the left, sellers on the right; the ones who trade stay bright
       text('Buyers', X(-0.11), Y(0.99), K.lime, 12, 'center', a * later, 700); text('Sellers', X(1.09), Y(0.99), K.peach, 12, 'center', a * later, 700);
       const n = Math.round(lerp(13, 8, S.sShift)) + Math.round(S.dShift * 4) - Math.round(S.ceil * 4);
-      people.forEach((p, i) => { const k = i >> 1; if (k >= 13) return; const live = k < n; const side = p.side; const sx = side ? X(1.09) + (k % 2 ? 7 : -7) : X(-0.11) + (k % 2 ? 7 : -7), sy = Y(0.92 - (k / 13) * 0.86); if (!p.init) { p.x = sx; p.y = sy; p.init = 1; } p.x += (sx - p.x) * 0.08; p.y += (sy - p.y) * 0.08; const pop = reduce ? 1 : ez((age - 0.6 - k * 0.05) / 0.4); fig(p.x + Math.sin(t * 1.5 + p.ph) * 1.2, p.y, wide ? 7 : 5, side ? K.peach : K.lime, a * pop * (live ? 0.95 : 0.22)); });
+      people.forEach((p, i) => { const k = i >> 1; if (k >= 13) return; const live = k < n; const side = p.side; const sx = side ? X(1.09) + (k % 2 ? 7 : -7) : X(-0.11) + (k % 2 ? 7 : -7), sy = Y(0.92 - (k / 13) * 0.86); if (!p.init) { p.x = sx; p.y = sy; p.init = 1; } p.x += (sx - p.x) * 0.08; p.y += (sy - p.y) * 0.08; const pop = reduce ? 1 : ez((age - 0.6 - k * 0.05) / 0.4); fig(p.x + Math.sin(t * 1.5 + p.ph) * 1.2, p.y, (W < 420 ? 5 : 7) * Z, side ? K.peach : K.lime, a * pop * (live ? 0.95 : 0.22)); });
 
       // a maximum price below equilibrium: buyers want more than sellers offer
       if (S.ceil > 0.02) {
@@ -261,7 +244,7 @@
     }
     function step(dt, t) {
       const k = reduce ? 1 : 1 - Math.pow(0.002, dt); for (const key in T) S[key] += (T[key] - S[key]) * k;
-      g.clearRect(0, 0, W, H); const base = wide || own ? 1 : 0.22;
+      g.clearRect(0, 0, W, H); const base = 1;
       drawMarket(t, base); drawFlow(t, base); drawTrade(t, base);
     }
     function frame(now) { if (!on) return; raf = requestAnimationFrame(frame); if (document.hidden) { last = now; return; } const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; step(dt, now / 1000); }

@@ -60,7 +60,7 @@ try{
 
  await page.setViewportSize({width:390,height:844});
  await page.goto(biology+'#biology');
- await page.getByRole('heading',{level:1,name:'One syllabus, one straight path.'}).waitFor();
+ await page.getByRole('heading',{level:1,name:'IGCSE Biology'}).waitFor();
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),true);
  assert.deepEqual(errors,[]);
  console.log('Browser smoke passed: real Fresh homepage, Biology route, same wallet across subjects, duplicate claim, legacy deep link, lab data, timed mock and mobile overflow.');

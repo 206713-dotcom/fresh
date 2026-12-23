@@ -10,23 +10,25 @@
 <link rel="preload" as="script" href="../science-loading.js?v=1">
 <link rel="preload" as="script" href="js/rooms.js?v=2">
 <link rel="preload" as="script" href="js/parse.js?v=soc-14">
-<link rel="preload" as="script" href="js/society.js?v=soc-16">
+<link rel="preload" as="script" href="js/society.js?v=home2">
 <link rel="preload" as="script" href="js/widgets.js?v=soc-16">
 <link rel="preload" as="script" href="js/widgets2.js?v=soc-14">
 <link rel="preload" as="script" href="js/films.js?v=soc-17j">
-<link rel="preload" as="script" href="js/app.js?v=soc-20">
+<link rel="preload" as="script" href="../start.js?v=1">
+<link rel="preload" as="script" href="js/app.js?v=home2">
 <!-- /fresh-preload -->
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Fresh Sociology: KS3, Cambridge IGCSE 0495 and Cambridge AS and A Level 9699 sociology, with lectures, key studies, live models, short films and marked exam practice.">
 <title>Fresh Sociology</title>
 <link rel="stylesheet" href="fonts.css?v=soc-14">
-<link rel="stylesheet" href="app.css?v=soc-15">
-<link rel="stylesheet" href="soc.css?v=soc-17">
+<link rel="stylesheet" href="app.css?v=home2">
+<link rel="stylesheet" href="soc.css?v=home2">
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
 <link rel="stylesheet" href="../format.css?v=2">
-<link rel="stylesheet" href="calm.css?v=1">
+<link rel="stylesheet" href="calm.css?v=home2">
+<link rel="stylesheet" href="../start.css?v=1">
 <script src="../../figs/place.js?v=2" data-subject="sociology" defer></script>
 </head>
 <body>
@@ -48,81 +50,84 @@
 </div>
 <noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use Sociology. <a href="../../">Back to Fresh</a></p></noscript>
 <script src="../science-loading.js?v=1"></script>
-<section class="start" id="start" aria-label="Sociology home">
+<section class="start fst" id="start" aria-label="Sociology home">
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <a class="fresh-subject-title" href="#start">Fresh Sociology</a>
 </nav>
- <div class="hero">
-  <div class="start-top">
-    <span class="grow"></span>
-    <a class="tool on-sky" href="#studies">Key studies</a>
-    <a class="tool on-sky" href="#mocks">Mock papers</a>
-    <a class="tool on-sky" href="../../planner.html">Planner</a>
-  </div>
-  <div class="start-main">
-    <div class="start-copy">
-      <p class="eyebrow">Sociology, from KS3 to A Level</p>
-      <h1>See the society behind every life.</h1>
-      <p class="lede">Theories, key studies and exam practice, in the order of your syllabus.</p>
-      <nav class="stage-pick" id="stagePick" aria-label="Choose your stage"></nav>
-      <div class="start-cta">
-        <a class="btn" id="startGo" href="#sociology">Start learning</a>
-        <a class="btn ghost" href="../key-notes/#sociology">Key notes</a>
-      </div>
-    </div>
-    <div class="soc-model">
-      <canvas id="society" role="img" aria-label="A model of a society: a few hundred people, drawn as small figures. Choose an idea below and the same people rearrange to show it."></canvas>
-      <div class="seg" id="socChips" role="group" aria-label="Choose an idea to show"></div>
-      <p class="soc-key" id="socKey"></p>
-      <p class="soc-say" id="socSay" aria-live="polite"></p>
-    </div>
+ <div class="fst-in">
+  <div class="fst-top"><button type="button" class="fst-mb" data-fst-menu aria-controls="fstMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div>
+  <div class="fst-main">
+   <div class="fst-copy">
+     <p class="fst-label">Sociology · KS3 to A Level</p>
+     <h1>See the society behind every life.</h1>
+     <p class="fst-lede">Theories, key studies and exam practice, in the order of your syllabus.</p>
+     <a class="fst-go" id="fstGo" href="#sociology"><span>Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <nav class="fst-pick is-words" id="stagePick" aria-label="Choose your stage"></nav>
+   </div>
+   <figure class="fst-pic">
+    <canvas id="society" role="img" aria-label="A model of a society: a few hundred people, drawn as small figures. The same people rearrange to show one idea at a time."></canvas>
+    <figcaption class="fst-cap"><button type="button" data-fst-step="-1" aria-label="Previous idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><b id="socName" aria-live="polite"></b><button type="button" data-fst-step="1" aria-label="Next idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button><button type="button" class="fst-word" data-fst-open="startNote">What is this?</button></figcaption>
+   </figure>
   </div>
  </div>
- <div class="home-more" id="homeMore"></div>
+ <div class="fst-in fst-more"><nav class="fst-cards" id="fstCards" aria-label="More in Sociology"></nav></div>
 </section>
+<nav class="fst-menu" id="fstMenu" aria-label="Everything in Sociology" hidden>
+  <section><h2>Learn</h2>
+    <a href="#sociology">All lectures</a>
+    <a href="#studies">Key studies</a>
+    <a href="#films">Films</a>
+    <a href="#models">Live models</a>
+  </section>
+  <section><h2>Practise</h2>
+    <a href="#quiz">Quick quiz</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#mocks">Mock papers</a>
+  </section>
+  <section><h2>Look up</h2>
+    <a href="#dictionary">Dictionary</a>
+    <a href="../key-notes/#sociology">Key notes</a>
+    <a href="#coverage">Syllabus coverage</a>
+  </section>
+  <section><h2>You</h2>
+    <a href="#record">Your record</a>
+    <a href="../../planner.html">Planner</a>
+    <button type="button" class="snd" aria-pressed="false">Sound</button>
+    <a href="#about-us">About this site</a>
+  </section>
+</nav>
+<dialog class="fst-note" id="startNote" aria-labelledby="startNoteT"><button type="button" class="fst-x" aria-label="Close">&times;</button><h2 id="startNoteT">A model of a society</h2>
+  <div class="fst-chips" id="socChips" role="group" aria-label="Choose an idea to show"></div>
+  <p id="socSay" aria-live="polite"></p>
+  <p class="fst-key" id="socKey"></p>
+</dialog>
 
-<header class="bar" id="bar" hidden>
+<header class="bar fst-bar" id="bar" hidden>
   <nav class="tabs" id="tabs" aria-label="Stages"></nav>
-  <span class="grow"></span>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
     <input id="q" type="search" placeholder="Search lectures, studies and concepts" autocomplete="off" aria-label="Search lectures, studies and concepts">
     <div class="results" id="results" hidden></div>
   </div>
-  <nav class="bar-tools" aria-label="Study tools">
+  <nav class="bar-links" aria-label="Study tools">
     <a class="tool" href="#studies" data-tool="studies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3"/><path d="M15.5 5.5h5M15.5 9h5M17 12.5h3.5"/></svg><span>Key studies</span></a>
     <a class="tool" href="#flashcards" data-tool="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="4" width="13" height="10" rx="2"/><path d="M4.5 8v9a2 2 0 0 0 2 2h10"/></svg><span>Flashcards</span></a>
     <a class="tool" href="#mocks" data-tool="mocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5v5h5M9 12.5h7M9 16h5"/></svg><span>Mocks</span></a>
     <a class="tool" href="../../planner.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8.5 14l2 2 4-3.5"/></svg><span>Planner</span></a>
   </nav>
-  <button type="button" class="tool menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
-  <nav class="menu panel" id="menu" aria-label="Everything in Sociology" hidden>
-    <a class="tool" href="#sociology" data-tool="sociology"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4.5 20 11"/><path d="M6 9.5v10h12v-10"/></svg><span>All lectures</span></a>
-    <a class="tool in-bar" href="#studies" data-tool="studies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3"/><path d="M15.5 5.5h5M15.5 9h5M17 12.5h3.5"/></svg><span>Key studies</span></a>
-    <a class="tool in-bar" href="#flashcards" data-tool="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="4" width="13" height="10" rx="2"/><path d="M4.5 8v9a2 2 0 0 0 2 2h10"/></svg><span>Flashcards</span></a>
-    <a class="tool in-bar" href="#mocks" data-tool="mocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5v5h5M9 12.5h7M9 16h5"/></svg><span>Mock papers</span></a>
-    <a class="tool" href="#quiz" data-tool="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.6h.01"/></svg><span>Quick quiz</span></a>
-    <a class="tool" href="#models" data-tool="models"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.3"/><circle cx="18" cy="7" r="2.3"/><circle cx="12" cy="17.5" r="2.3"/><path d="M8.2 7.6h7.6M7.2 9l3.7 6.4M16.8 9l-3.7 6.4"/></svg><span>Live models</span></a>
-    <a class="tool" href="#films" data-tool="films"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/></svg><span>Films</span></a>
-    <a class="tool" href="#dictionary" data-tool="dictionary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>Dictionary</span></a>
-    <a class="tool" href="#coverage" data-tool="coverage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10M4 6.5l1.2 1.2L7.3 5.5M4 12l1.2 1.2 2.1-2.2M4 17.5l1.2 1.2 2.1-2.2"/></svg><span>Syllabus coverage</span></a>
-    <a class="tool" href="#record" data-tool="record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4M12 7.5V12l3 2"/></svg><span>Your record</span></a>
-    <a class="tool" href="../key-notes/#sociology"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6.5M9 14h6.5M9 17h4"/></svg><span>Key notes</span></a>
-    <a class="tool in-bar" href="../../planner.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8.5 14l2 2 4-3.5"/></svg><span>Planner</span></a>
-    <a class="tool" href="#about-us" data-tool="about-us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span>About this site</span></a>
-    <button class="tool snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Sound</span></button>
-  </nav>
+  <button type="button" class="tool fst-mb" data-fst-menu aria-controls="fstMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
 </header>
 
 <main id="view" tabindex="-1" hidden></main>
 
 <script src="js/rooms.js?v=2"></script>
 <script src="js/parse.js?v=soc-14"></script>
-<script src="js/society.js?v=soc-16"></script>
+<script src="js/society.js?v=home2"></script>
 <script src="js/widgets.js?v=soc-16"></script>
 <script src="js/widgets2.js?v=soc-14"></script>
 <script src="js/films.js?v=soc-17j"></script>
-<script src="js/app.js?v=soc-20"></script>
+<script src="../start.js?v=1"></script>
+<script src="js/app.js?v=home2"></script>
 </body>
 </html>

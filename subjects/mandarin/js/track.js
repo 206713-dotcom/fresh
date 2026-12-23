@@ -39,7 +39,7 @@
 
   const api = {
     TRACKS, YEARS,
-    get: read,
+    get: read, set: (lang, year) => write({ lang, year }),
     info() { const t = read(); return t ? { ...t, ...TRACKS[t.lang], yearName: YEARS[t.year], yearNote: YEAR_NOTE[t.year] } : null; },
     // the parts to show, the student's own course first
     order(stages) { const t = read(); if (!t) return stages; const mine = TRACKS[t.lang].stages; return mine.map(id => stages.find(s => s.id === id)).filter(Boolean); },

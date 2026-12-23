@@ -1,11 +1,8 @@
 /* Fresh IELTS: what the lesson site adds to Quilio's layout (app.css). */
 :root { --py: var(--body); }
-.start h1 .hl { color: #0b5a54; }
-.start-cta { display: flex; gap: 10px; flex-wrap: wrap; }
-.start .btn.ghost { background: rgba(255, 255, 255, .8); }
 
 /* ---------- start screen: the band calculator ---------- */
-.band-card { pointer-events: auto; justify-self: end; align-self: center; width: min(360px, 100%); padding: 20px 22px; display: grid; gap: 12px; margin-right: clamp(0px, 4vw, 70px); }
+
 .band-big { display: flex; align-items: baseline; gap: 10px; } .band-big b { font: 300 64px/1 var(--display); color: var(--accent-2); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .band-big span { font-size: 14px; color: var(--ink-3); }
 .band-rows { display: grid; gap: 8px; }
 .band-row { display: grid; grid-template-columns: 78px 1fr 34px; gap: 10px; align-items: center; font-size: 14.5px; color: var(--ink-2); }
@@ -53,14 +50,13 @@
 
 /* keep the calculator clear of the floating GIS Points button on the right */
 @media (max-width: 980px) {
-  .band-card { justify-self: stretch; width: auto; margin: 18px 0 0; }
+
    .voc-list { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
-  .band-big b { font-size: 48px; } .band-card { padding: 16px; gap: 8px; }
+  .band-big b { font-size: 48px; }
 
   .voc-item { grid-template-columns: 1fr; gap: 2px; } .voc-item > a { display: none; }
-
 
 }
 @media (pointer: coarse) { .say { width: 44px; height: 44px; } #bar .search input { font-size: 16px; } .band-row input { height: 34px; } }

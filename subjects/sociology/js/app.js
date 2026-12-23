@@ -147,27 +147,34 @@
   const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
 
   /* ---------- start screen ---------- the society stands still until the student picks an idea; then it moves for a while and rests */
-  let soc = null, socTimer = 0, homeBuilt = false, hmQ = null;
+  let soc = null, socTimer = 0, hmQ = null;
   function socLabel(id, o) {
-    $('#socSay').innerHTML = `<b>${esc(o.label)}.</b> ${esc(o.say)}`;
+    $('#socName').textContent = o.label; $('#socSay').innerHTML = `<b>${esc(o.label)}.</b> ${esc(o.say)}`;
     $('#socKey').innerHTML = o.key.map(k => k[1][0] === '#' ? `<span><i style="background:${k[1]}"></i>${esc(k[0])}</span>` : `<span>${esc(k[0])}: ${esc(k[1])}</span>`).join('');
     $$('#socChips button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === id)));
+    socNow = id;
   }
+  let socNow = 'network';
+  const socSet = id => { soc.start(); soc.set(id); clearTimeout(socTimer); socTimer = setTimeout(() => soc.stop(), 20000); Snd.tick(); };
   function startShow() {
     startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
-    const last = BY[store.get('soc.last', '')], go = $('#startGo');
-    go.href = last ? '#' + last.id : '#sociology'; go.textContent = last ? `Carry on: ${last.stage.label} ${last.code}` : 'Start learning';
+    const last = BY[store.get('soc.last', '')]; FreshStart.go(last && { href: '#' + last.id, code: last.code, title: last.title });
+    FreshStart.cards([
+      ['#studies', Rooms.pic('library', ''), 'Key studies', 'Who said what, what they found, and the criticism.'],
+      ['../key-notes/#sociology', Rooms.pic('education2', ''), 'Key notes', 'IGCSE: the points to know for every part.'],
+      ['#mocks', Rooms.pic('exam', ''), 'Mock papers', 'Full papers in the exam format, with mark schemes.'],
+      ['#quiz', Rooms.pic('education', ''), 'Quick quiz', 'Questions from any stage, with the reason each time.']]);
     if (!soc) {
       soc = new Society.View($('#society'), { n: window.innerWidth < 700 ? 200 : 320, onChange: socLabel });
       $('#socChips').innerHTML = Society.ORDER.map(k => `<button type="button" data-v="${k}">${esc(Society.IDEAS[k].label)}</button>`).join('');
-      $('#socChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; soc.start(); soc.set(b.dataset.v); clearTimeout(socTimer); socTimer = setTimeout(() => soc.stop(), 20000); Snd.tick(); });
+      $('#socChips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) socSet(b.dataset.v); });
+      FreshStart.scene({ order: Society.ORDER, now: () => socNow, set: socSet });
       soc.set('network', true);
     }
-    homeMore();
   }
   function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; if (soc) soc.stop(); clearTimeout(socTimer); }
 
-  /* ---------- under it: one question and one key study ---------- */
+  /* ---------- one question and one key study, at the foot of the course page ---------- */
   async function hmQuestion() {
     const box = $('#hmQ'); if (!box) return; box.innerHTML = '<p class="def-wait">Finding a question…</p>';
     const last = BY[store.get('soc.last', '')], S = (last && last.stage) || STAGE.igcse || IDX.stages[0];
@@ -185,13 +192,12 @@
     const { L, s } = STUDIES[Math.random() * STUDIES.length | 0];
     box.innerHTML = `<div class="hm-who">${avatar(s, L)}<div><h3>${inline(s[1])} <small>${inline(s[2])}</small></h3><p>${inline(s[3])}</p><p><a href="#${L.id}">${L.stage.label} ${L.code} · ${esc(L.title)} ${ARROW}</a></p></div></div>`;
   }
-  function homeMore() {
-    if (homeBuilt || !IDX) return; homeBuilt = true; const host = $('#homeMore');
-    host.innerHTML = `<section class="hm-two">
+  const TRY = `<section id="hmTry" class="hm-two">
         <div class="hm-card panel"><h2>Can you get this one?</h2><div id="hmQ"></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Another question</button><a class="chip" href="#quiz">Quick quiz</a></div></div>
         <div class="hm-card panel"><h2>Meet a sociologist</h2><div id="hmWho"></div><div class="hm-row"><button type="button" class="chip" data-hm="who">Another study</button><a class="chip" href="#studies">All key studies</a></div></div>
       </section>`;
-    host.addEventListener('click', e => {
+  function tryIt() {
+    $('#hmTry').addEventListener('click', e => {
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else hmStudy(); Snd.tick(); return; }
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) {
         const q = hmQ.q, pick = +o.dataset.hmo, ok = pick === q.a, fb = $('#hmQ .fb');
@@ -228,7 +234,8 @@
         <div class="col-head">${pic(ROOMS[S.id][0])}<h2><a href="#${S.hash}">${S.label}</a></h2><p>${S.code === 'KS3' ? 'Foundations' : 'Cambridge ' + S.code}, ${S.years}</p></div>
         ${meter(d, S.all.length)}
         <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span></a></li>`).join('')}</ol></section>`; }).join('')}</div>
-      <div class="ps-cta">${card('#studies', 'library', 'Key studies', 'Who found what, and how to use it in an answer.')}${card('#flashcards', 'education2', 'Flashcards', 'Every definition, with the hard ones coming back sooner.')}${card('#quiz', 'education', 'Quick quiz', 'Ten questions from a stage or one topic.')}${card('#mocks', 'exam', 'Mock papers', 'Full IGCSE Papers 1 and 2, with a timer and mark schemes.')}</div>`);
+      <div class="ps-cta">${card('#studies', 'library', 'Key studies', 'Who found what, and how to use it in an answer.')}${card('#flashcards', 'education2', 'Flashcards', 'Every definition, with the hard ones coming back sooner.')}${card('#quiz', 'education', 'Quick quiz', 'Ten questions from a stage or one topic.')}${card('#mocks', 'exam', 'Mock papers', 'Full IGCSE Papers 1 and 2, with a timer and mark schemes.')}</div>${TRY}`);
+    tryIt();
   }
 
   const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}"><span class="tick">${TICK}</span><b>${l.code}</b><span>${esc(l.title)}</span><i>${Films.has(l.id) ? '<span class="film-dot">Film</span>' : Widgets.has(l.id) ? '<span class="live-dot">Live</span>' : `${l.mins || 5} min`}</i></a></li>`;
@@ -545,7 +552,7 @@
     return false;
   }
 
-  startEl.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
 
   /* ---------- clicks inside the view ---------- */
   /* What is typed under Check yourself is kept on this device (soc.draft), so a reload or a look at another page loses nothing. */
@@ -570,7 +577,7 @@
   /* ---------- router ---------- */
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    Widgets.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeMenu(); document.title = 'Fresh Sociology';
+    Widgets.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); document.title = 'Fresh Sociology';
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     if (!h || h === 'start' || h === 'enter' || h === 'home') return startShow();
     startHide(); let st = null;
@@ -580,13 +587,6 @@
     const at = h === 'simulations' ? 'models' : h === 'definitions' ? 'dictionary' : h.startsWith('mock/') ? 'mocks' : h.split('/')[0]; $$('.bar .tool[data-tool]').forEach(a => { const on = a.dataset.tool === at; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     window.scrollTo(0, 0);
   }
-
-  /* ---------- the menu ---------- */
-  const menu = $('#menu'), menuBtn = $('#menuBtn');
-  function closeMenu(back) { if (menu.hidden) return; menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); if (back) menuBtn.focus(); }
-  menuBtn.addEventListener('click', () => { const open = menu.hidden; closeSearch(); menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); if (open) $('a', menu).focus({ preventScroll: true }); });
-  document.addEventListener('click', e => { if (e.target.closest('#menu a') || !e.target.closest('#menu, #menuBtn')) closeMenu(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(true); });
 
   /* ---------- search ---------- */
   const qIn = $('#q'), resEl = $('#results');
@@ -630,7 +630,7 @@
     try { const r = await fetch('data/tree.json?v=soc-14'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lecture list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
-    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i></a>`).join('');
+    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><small>${S.years}</small></a>`).join('');
     $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
     window.addEventListener('hashchange', route); route();
     window.dispatchEvent(new Event('fresh-science-ready'));

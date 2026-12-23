@@ -29,7 +29,7 @@ const subjectsDir = path.join(root, "subjects");
 const distSubjects = path.join(dist, "subjects");
 mkdirSync(distSubjects, { recursive: true });
 for (const f of readdirSync(subjectsDir)) {
-  if (f.endsWith(".html") || ["fresh-home-link.css", "science.css", "science-loading.css", "science-loading.js", "study-tracks.css", "fresh-embed.js", "fresh-cards.js"].includes(f)) {
+  if (f.endsWith(".html") || ["fresh-home-link.css", "science.css", "science-loading.css", "science-loading.js", "study-tracks.css", "fresh-embed.js", "fresh-cards.js", "format.css", "format-kit.css", "start.css", "start.js"].includes(f)) {
     cpSync(path.join(subjectsDir, f), path.join(distSubjects, f));
   }
 }
