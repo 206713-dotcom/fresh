@@ -76,66 +76,7 @@ body .bb-flag-card { max-height: calc(100dvh - 32px); }
 /* the search icon stays centred whatever height the input gets */
 .search svg { top: 50%; transform: translateY(-50%); }
 
-/* sticky header above 1180px: tighten it across the whole sticky range so the
-   eleven items (tabs, search, seven tools and Explore) never push the page
-   sideways. Wrapping is the final guard for font/zoom variations. */
-@media (min-width: 1181px) {
-  .bar { gap: 8px; flex-wrap: wrap; height: auto; min-height: var(--bar); padding-top: 8px; padding-bottom: 8px; row-gap: 6px; }
-  .bar > * { min-width: 0; }
-  .bar .tool { padding: 0 9px; gap: 6px; }
-  .tabs a { padding: 6px 9px; gap: 5px; }
-  .search { min-width: 140px; }
-}
-/* the old tightening stopped at 1320px, leaving ~8px of sideways scroll just
-   above it; keep slack there too when the full-size controls come back */
-@media (min-width: 1321px) {
-  .bar { gap: 10px; }
-  .bar .search { flex-basis: 240px; }
-  .bar .tool { padding: 0 11px; }
-}
-/* laptops: words only, so that all the tools stay on one row */
-@media (min-width: 1181px) and (max-width: 1439px) {
-  .bar { gap: 6px; }
-  .bar .search { flex-basis: 140px; }
-  .bar .tool { padding: 0 9px; }
-  .bar .tool svg { display: none; }
-}
-
-/* ---------- header on iPads and small laptops (static below 1180px): sections and search, then the tools with labels ---------- */
-@media (max-width: 1180px) and (min-width: 621px) {
-  .bar { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px 6px; padding-top: 10px; padding-bottom: 10px; }
-  .bar .grow { display: none; }
-  .tabs { grid-row: 1; grid-column: 1 / span 3; order: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; max-width: none; }
-  .tabs a { justify-content: center; padding: 6px 0; }
-  .bar .search { grid-row: 1; grid-column: 4 / -1; max-width: none; min-width: 0; }
-  .bar .tool { grid-row: 2; justify-content: center; min-width: 0; padding: 0 6px; }
-  .bar .tool span { display: inline !important; overflow: hidden; text-overflow: ellipsis; }
-}
-/* ---------- header on phones: search, then a tab bar of tools with labels, then the six sections ---------- */
-@media (max-width: 620px) {
-  .bar { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px 4px; padding-top: 10px; padding-bottom: 10px; }
-  .bar .grow { display: none; }
-  .bar .search { grid-row: 1; grid-column: 1 / span 7; max-width: none; min-width: 0; }
-  /* Explore shares row 1 with search, so no control is stranded on a third row */
-  .bar > .biz-explore { grid-row: 1; grid-column: 7 / -1; justify-self: end; min-width: 0; }
-  .bar .search input { height: 44px; padding-left: 40px; }
-  .bar .search svg { left: 14px; }
-  .results { left: 0; right: 0; width: auto; max-height: 60dvh; }
-  .results a { grid-template-columns: 52px minmax(0, 1fr); min-height: 44px; }
-  .bar .tool { grid-row: 2; flex-direction: column; justify-content: center; gap: 2px; height: auto; min-height: 50px; padding: 5px 0 4px; border-radius: 14px; font-size: 10.5px; line-height: 1.1; min-width: 0; }
-  .bar .tool span { display: block !important; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-  .bar .tool svg { width: 19px; height: 19px; }
-  .tabs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; }
-  .tabs a { min-height: 40px; padding: 0; justify-content: center; }
-}
-@media (max-width: 340px) { .bar .tool { font-size: 9.5px; } }
-
-/* ---------- lessons: use the width on iPad landscape and small laptops ---------- */
-@media (max-width: 1180px) and (min-width: 1001px) {
-  .lecture.biz-lecture { grid-template-columns: minmax(0, 1fr) 200px; gap: 22px; }
-  .lecture.biz-lecture .rail.toc { display: block; }
-}
-@media (max-width: 1000px) and (min-width: 901px) { .lecture.biz-lecture { grid-template-columns: minmax(0, 1fr) 200px; } .lecture.biz-lecture .rail.toc { display: block; } }
+/* the bar and the bar along the bottom on phones are in calm.css */
 
 /* ---------- phones: less nested padding so text columns are not squeezed ---------- */
 @media (max-width: 620px) {

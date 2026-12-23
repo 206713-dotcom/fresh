@@ -339,54 +339,15 @@
     var s = document.createElement('style');
     s.id = LIVE_STYLE_ID;
     s.textContent = [
-      'html[data-theme] body{background:linear-gradient(180deg,var(--tint) 0%,var(--lime-2) 26%,var(--card) 58%,var(--paper) 100%) fixed;background-color:var(--paper);color:var(--ink)}',
-      'html[data-theme] body::before{background:radial-gradient(60vmax 60vmax at 90% -16%,rgba(255,255,255,.7),rgba(255,255,255,0) 62%),radial-gradient(50vmax 50vmax at -10% 110%,var(--ec-glow),rgba(246,187,131,0) 60%)}',
-      'html[data-theme] .bar{background:var(--glass)}',
       'html[data-theme] .btn{background:var(--fresh);border-color:var(--fresh);color:var(--card)}',
       'html[data-theme] .btn:hover{background:var(--fresh-deep);color:var(--tint)}',
       'html[data-theme] .btn.ghost{background:var(--glass-2);border-color:var(--line);color:var(--ink)}',
       'html[data-theme] .chip.is-on,html[data-theme] .seg button.is-on,html[data-theme] .orb-chips button.is-on{background:var(--fresh);border-color:var(--fresh);color:var(--tint)}',
       'html[data-theme] .notes strong,html[data-theme] .ms strong,html[data-theme] .first-look strong{font-weight:600;background-color:var(--ec-mark);padding:0 .12em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}',
-      'html[data-theme] .first-look{background:linear-gradient(135deg,var(--tint),var(--card))}',
-      'html[data-theme] .lbl,html[data-theme] .call.def .lbl{color:var(--accent)}',
-      'html[data-theme] .call{background:var(--glass-2)}',
-      'html[data-theme] .call.def{background:var(--tint);border-left-color:var(--fresh)}',
       'html[data-theme] .ms dt{background:var(--glass-2)}',
       'html[data-theme] .dia{background:linear-gradient(180deg,var(--tint),var(--card) 120px)}',
       'html[data-theme] .fig{background:linear-gradient(180deg,var(--tint),var(--card) 120px)}',
-      'html[data-theme] .tabs{background:var(--line-2)}',
-      'html[data-theme] .meter{background:var(--line)}',
-      'html[data-theme] .hm-strip div{background:var(--glass)}',
-      'html[data-theme] .hm-strip b{color:var(--accent)}',
-      'html[data-theme] .panel,html[data-theme] .toolcard{background:var(--glass);border-color:var(--line)}',
-      /* The Local AI card is a dark, video-style card in every theme. Without
-         this the generic .panel recolour above makes it pale glass while its
-         light text stays, so the heading and model info become unreadable in
-         light themes (loading included). Mirror the .vid foreground tokens so
-         every state stays AA on the dark gradient; keep the progress track and
-         fill bright enough to be seen on it. */
-      'html[data-theme] .ai-card,html[data-theme] .ai-card:hover{background:linear-gradient(120deg,var(--fresh-deep),var(--fresh));border-color:var(--line-2);color:color-mix(in srgb,var(--paper) 10%,white)}',
-      'html[data-theme] .ai-main .kicker{color:color-mix(in srgb,var(--peach) 35%,white)}',
-      'html[data-theme] .ai-main h3{color:color-mix(in srgb,var(--paper) 4%,white)}',
-      'html[data-theme] .ai-main p:not(.kicker){color:color-mix(in srgb,var(--paper) 6%,white)}',
-      'html[data-theme] .ai-act small{color:color-mix(in srgb,var(--paper) 6%,white)}',
-      'html[data-theme] .ai-act .seg button:not(.is-on){color:color-mix(in srgb,var(--paper) 6%,white)}',
-      'html[data-theme] .ai-bar{background:rgba(255,255,255,.16)}',
-      'html[data-theme] .ai-bar i{background:linear-gradient(90deg,var(--peach),var(--gold))}',
-      /* Video cards are intentionally dark in every theme: the generic .panel
-         recolor above would otherwise leave their white text on a pale card.
-         Derive foregrounds from the theme's paper token so all five palettes
-         keep a readable (WCAG AA) dark card without hardcoding one colour. */
-      'html[data-theme] .vid,html[data-theme] .vid:hover{background:linear-gradient(120deg,var(--fresh-deep),var(--fresh));border-color:var(--line-2);color:color-mix(in srgb,var(--paper) 10%,white)}',
-      'html[data-theme] .vid:focus-visible{outline:2px solid var(--accent);outline-offset:3px}',
-      'html[data-theme] .vid .vid-main b{color:color-mix(in srgb,var(--paper) 4%,white)}',
-      'html[data-theme] .vid .vid-main small{color:color-mix(in srgb,var(--peach) 35%,white)}',
-      'html[data-theme] .vid .vid-main>span{color:color-mix(in srgb,var(--paper) 6%,white)}',
-      'html[data-theme] .vid .vid-go{color:color-mix(in srgb,var(--paper) 6%,white)}',
-      'html[data-theme] .vid-sec .kicker,html[data-theme] .vid-in{color:var(--ink-2)}',
-      'html[data-theme] .start .btn{background:var(--tint);border-color:var(--tint);color:var(--fresh-deep)}',
-      'html[data-theme].dark .start{background:linear-gradient(180deg,var(--fresh-deep) 0%,var(--accent-2) 58%,var(--paper) 100%) local;background-color:var(--paper)}',
-      'html[data-theme].dark .start .stage-pick a{background:var(--glass);border-color:var(--line)}'
+      'html[data-theme] .meter{background:var(--line)}'
     ].join('\n');
     document.head.appendChild(s);
   }
