@@ -1,6 +1,6 @@
 // Tests for IGCSE CS: a short level test that says where to start, and timed tests built from chosen topics.
 // No hints or marks until the end, then every answer is explained. History is kept in this browser.
-import {crumbs, esc, hue, pageHead} from './page.js?v=2';
+import {crumbs, esc, hue, pageHead} from './page.js?v=3';
 const inline = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 const KEY = 'fresh:igcse-cs:tests:v1';
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };

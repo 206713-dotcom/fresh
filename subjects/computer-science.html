@@ -14,9 +14,9 @@
 <link rel="stylesheet" href="chemistry/fonts.css">
 <link rel="stylesheet" href="igcse-cs/styles.css?v=4">
 <link rel="stylesheet" href="format.css?v=3">
-<link rel="stylesheet" href="igcse-cs/cs-format.css?v=3">
-<link rel="modulepreload" href="igcse-cs/page.js?v=2">
-<link rel="modulepreload" href="igcse-cs/look-art.js?v=3">
+<link rel="stylesheet" href="igcse-cs/cs-format.css?v=4">
+<link rel="modulepreload" href="igcse-cs/page.js?v=3">
+<link rel="modulepreload" href="igcse-cs/look-art.js?v=4">
 </head>
 <body class="cs-igcse cs-start">
 <a class="skip" href="#view">Skip to content</a>
@@ -29,12 +29,11 @@
   <a class="tool" href="igcse-cs/" data-ico="topics"><span>IGCSE 0478</span></a><a class="tool" href="igcse-cs/#a-level" data-ico="alevel"><span>A Level</span></a><a class="tool" href="python.html" data-ico="python"><span>Python</span></a><a class="tool" href="igcse-cs/#/exam" data-ico="exam"><span>Exam desk</span></a><a class="tool" href="pyquest/index.html#pseudo" data-ico="run"><span>Pseudocode</span></a><a class="tool" href="key-notes/#computer-science" data-ico="terms"><span>Key notes</span></a><a class="tool" href="../planner.html" data-ico="planner"><span>Planner</span></a>
 </nav></header>
 <main id="view" tabindex="-1"><div class="page">
-  <header class="page-head has-qa" data-art="igcse">
-    <p class="kicker">Cambridge IGCSE, A Level and Python</p>
+  <header class="page-head is-band" style="--hue:#0a7566" data-band="igcse"><div class="ph-words"><p class="kicker">Cambridge IGCSE, A Level and Python</p>
     <h1>Computer Science</h1>
     <p>Practise algorithms, data representation and logic.</p>
-    <div class="hm-row"><a class="btn" href="igcse-cs/">Open Computer Science</a></div>
-  </header>
+    <div class="hm-row"><a class="btn sun" href="igcse-cs/">Open Computer Science</a></div>
+  </div></header>
 
   <section class="topic panel" style="--hue:#0a7566"><div class="topic-no has-qa" data-art="1"></div>
     <div class="topic-main"><h2><a href="igcse-cs/">Computer Science</a><small>IGCSE 0478 and A Level 9618</small></h2>
@@ -80,9 +79,11 @@
 </div></main>
 <nav class="bnav" aria-label="Places"><a href="igcse-cs/" data-ico="topics"><span>IGCSE</span></a><a href="python.html" data-ico="python"><span>Python</span></a><a href="igcse-cs/#/exam" data-ico="exam"><span>Exam desk</span></a><a href="pyquest/index.html#pseudo" data-ico="run"><span>Pseudocode</span></a><a href="../planner.html" data-ico="planner"><span>Planner</span></a></nav>
 <script type="module">
-import {art} from './igcse-cs/look-art.js?v=3';
-import {ICON} from './igcse-cs/page.js?v=2';
+import {art} from './igcse-cs/look-art.js?v=4';
+import {band} from './igcse-cs/band.js?v=1';
+import {ICON} from './igcse-cs/page.js?v=3';
 for (const e of document.querySelectorAll('[data-ico]')) e.insertAdjacentHTML('afterbegin', ICON[e.dataset.ico]);
+for (const e of document.querySelectorAll('[data-band]')) e.insertAdjacentHTML('afterbegin', band(e.dataset.band));
 for (const e of document.querySelectorAll('[data-art]')) e.insertAdjacentHTML('afterbegin', art(e.dataset.art, e.dataset.field, 'qa'));
 </script>
 </body>

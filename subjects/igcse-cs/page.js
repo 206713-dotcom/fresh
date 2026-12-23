@@ -1,6 +1,7 @@
 // The pieces every page of the site is built from, in the format all of Fresh's subject sites share (../format.css):
 // where the student is, a white header card with one drawing, topics as wide blocks, lessons as white cards.
-import {art, fieldOf, TOPIC} from './look-art.js?v=3';
+import {art, fieldOf, TOPIC} from './look-art.js?v=4';
+import {band} from './band.js?v=1';
 
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 export const href = (...p) => '#/' + p.map(encodeURIComponent).join('/');
@@ -30,8 +31,10 @@ export const tick = done => `<span class="tick${done ? ' is-done' : ''}">${done 
 
 // items: 'text' or [address, 'text']; the site's own first page always comes first
 export const crumbs = (...items) => `<nav class="crumbs" aria-label="You are here"><a href="#/">Computer Science</a>${items.filter(Boolean).map(x => Array.isArray(x) ? `<span><a href="${x[0]}">${esc(x[1])}</a></span>` : `<span>${esc(x)}</span>`).join('')}</nav>`;
-export const pageHead = ({path = [], kicker = '', title, lead = '', pic, topic = '', extra = '', id = '', bare = false}) => `${bare ? '' : crumbs(...path)}
-  <header class="page-head has-qa" style="--hue:${fieldOf(topic || pic)}">${qa(pic, topic ? fieldOf(topic) : undefined)}<p class="kicker">${esc(kicker)}</p><h1${id ? ` id="${id}"` : ''}>${esc(title)}</h1>${lead ? `<p>${lead}</p>` : ''}${extra ? `<div class="hm-row">${extra}</div>` : ''}</header>`;
+// every page opens on a corner of the homepage's city on a circuit board (band.js), with its words on the dark board to the left;
+// pic is a drawing in look-art.js, topic gives the colour, foot is a line under the words (a topic's progress)
+export const pageHead = ({path = [], kicker = '', title, lead = '', pic, topic = '', extra = '', foot = '', id = '', bare = false, seed = 0}) => `${bare ? '' : crumbs(...path)}
+  <header class="page-head is-band" style="--hue:${fieldOf(topic || pic)}">${band(pic, fieldOf(topic || pic), seed)}<div class="ph-words"><p class="kicker">${esc(kicker)}</p><h1${id ? ` id="${id}"` : ''}>${esc(title)}</h1>${lead ? `<p>${lead}</p>` : ''}${extra ? `<div class="hm-row">${extra}</div>` : ''}${foot}</div></header>`;
 export const ctaCard = (to, pic, title, words, topic = '') => `<a class="ps-cta-card panel has-qa" href="${to}" style="--hue:${fieldOf(topic || pic)}">${qa(pic, topic ? fieldOf(topic) : undefined)}<b>${esc(title)}</b><span>${esc(words)}</span></a>`;
 // two neighbours at the foot of a page: [address, small line, name] or nothing
 export const neighbours = (label, prev, next) => `<nav class="lect-nav" aria-label="${label}">${[prev, next].map((x, i) => x ? `<a href="${x[0]}" rel="${i ? 'next' : 'prev'}"><small>${esc(x[1])}</small><b>${esc(x[2])}</b></a>` : '<span></span>').join('')}</nav>`;

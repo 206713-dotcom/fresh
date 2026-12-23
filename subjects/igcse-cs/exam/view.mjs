@@ -1,4 +1,4 @@
-import {pageHead} from '../page.js?v=1';
+import {pageHead} from '../page.js?v=3';
 
 export const practiceSections = {
   pseudocode: ['Pseudocode training', 'Trace the values line by line or write an algorithm of your own.'],

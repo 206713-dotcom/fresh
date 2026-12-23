@@ -10,6 +10,7 @@ const TITLE = {'cs-binary': 'Binary', 'cs-hex': 'Hexadecimal', 'cs-packets': 'Pa
   'cs-dns': 'From URL to web page', 'cs-control': 'Automated systems', 'cs-bubble': 'Bubble sort', 'cs-loops': 'Iteration: loops', 'cs-sql': 'SQL queries', 'cs-gates': 'Logic gates'};
 
 export const hasMedia = id => !!CS[id];
+export const filmIds = id => CS[id] || [];
 export const filmNames = id => (CS[id] || []).map(n => TITLE[n]);
 export const mediaFor = id => (CS[id] || []).map(n => `<div class="film-slot" data-csfilm="${n}"></div>`).join('');
 

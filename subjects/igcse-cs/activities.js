@@ -5,7 +5,7 @@
 // The code holds the whole set (seed + options), so there is no server and no names. Each student gets the same
 // items in their own random order. Answers stay on the device (sessionStorage) so a reload does not lose work.
 
-import {hue, pageHead, qa} from './page.js?v=2';
+import {hue, pageHead, qa} from './page.js?v=3';
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const rich = v => esc(v).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');

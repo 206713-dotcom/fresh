@@ -9,7 +9,7 @@
 //   points they missed. The section opens only once the local AI is downloaded (the one Chemistry uses).
 // Everything is kept in this browser (localStorage); nothing is sent anywhere.
 import {banks} from './exam/bank.mjs?v=3';
-import {hue, pageHead} from './page.js?v=2';
+import {hue, pageHead} from './page.js?v=3';
 import {isCode, modelParts, mountCode, onFill, questionParts} from './question-parts.js?v=1';
 
 const KEY = 'fresh:igcse-cs:guided:v1';

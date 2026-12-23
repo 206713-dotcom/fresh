@@ -4,7 +4,7 @@
 // Three layers over one another: the ground (SVG), the light on its tracks (canvas), the buildings (SVG), then everything that moves on
 // them (canvas). The world is the isometric plane of look-art.js; place() says where it stands in a window of any shape.
 // Tap anywhere: light runs out along the tracks from that place, and every part it passes gives a hop.
-import {kit, TOPIC} from './look-art.js?v=3';
+import {kit, TOPIC} from './look-art.js?v=4';
 const {PARTS, P, f, C, S, U, Z, GOLD, MINT, IVORY, INK, STEEL, lit, dim, mix, poly, top, left, right, R, L, ring, quad, shade, box, plate} = kit;
 const CX = C * U, CY = S * U;
 const rng = n => () => (n = Math.imul(n ^ n >>> 15, 0x2c1b3c6d) + 0x6d2b79f5 | 0, ((n ^ n >>> 13) >>> 0) / 4294967296);
@@ -194,3 +194,5 @@ function screen(s, g) {
   CODE.forEach((r, i) => { const Y = .85 + i * .92; for (const [u, w, c] of r) { const v = Math.max(0, Math.min(w, n - u)); if (v > .05) { g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(.75 + u, Y, v, .38, .18) : g.rect(.75 + u, Y, v, .38); g.fill(); } }
     if (n >= 0 && n <= LONG[i] && s.t % .9 < .6) { g.fillStyle = '#fff'; g.fillRect(.85 + n, Y - .12, .16, .62); } n -= LONG[i]; });
 }
+// the small buildings, for the band that heads every other page (band.js)
+export const city = {G, rng};

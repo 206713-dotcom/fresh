@@ -1,6 +1,6 @@
 // The one light bar on every page, the bottom bar on phones, the menu that holds everything else, and the search.
 // They are drawn once; go() only says which place is open, so the search box and the menu never lose the student's place.
-import {esc, href, ICON, plural} from './page.js?v=2';
+import {esc, href, ICON, plural} from './page.js?v=3';
 
 const MAIN = [   // the bar on computers; the first `phone` places are also the phone's bottom bar
   ['topics', '#/', 'Topics', 'topics', 'All ten topics and their lessons'],
