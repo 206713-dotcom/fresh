@@ -99,7 +99,7 @@
     const card = m => {
       const F = FORMAT[m.paper], run = store.get(KEY(m.id), null), r = R[m.id], last = r && r[0];
       const state = run && run.stage === 'sit' ? `In progress${run.timed ? ` · ${long(run.left)} left` : ''}` : run && run.stage === 'mark' ? 'Finished · ready to mark' : last ? `Last result ${last.got} / ${last.out} · ${date(last.at)}` : 'Not started';
-      return `<a class="mk-card panel" href="#mock/${m.id}"><span class="kicker">${name(m)}</span><b>${esc(F.title)}</b><p>${esc(m.q)}</p><small>${long(F.mins * 60)} · ${F.marks} marks · ${m.paper === 1 ? 'Question 1 and one other' : 'two questions of three'}</small><span class="mk-state${run || last ? ' is-on' : ''}">${state} ${ARROW}</span></a>`;
+      return `<a class="mk-card panel" href="#mock/${m.id}">${Street.win(Rooms.pic(['exam', 'research', 'education', 'crime'][PAPERS.indexOf(m) % 4]), m.paper)}<span class="kicker">${name(m)}</span><b>${esc(F.title)}</b><p>${esc(m.q)}</p><small>${long(F.mins * 60)} · ${F.marks} marks · ${m.paper === 1 ? 'Question 1 and one other' : 'two questions of three'}</small><span class="mk-state${run || last ? ' is-on' : ''}">${state} ${ARROW}</span></a>`;
     };
     view.innerHTML = S.pageOf('exam', S.hero('exam', `<p class="kicker">IGCSE 0495</p><h1>Mock papers</h1><p>Full papers in the format of the Cambridge syllabus for 2025 to 2027. Sit one with the timer, mark it here, and see which lectures to go back to.</p>`, [['#igcse', 'IGCSE'], ['', 'Mock papers']]), `
       <p class="mk-school" id="mkSchool" hidden></p>

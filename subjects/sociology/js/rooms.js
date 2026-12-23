@@ -1,6 +1,7 @@
 /* Fresh Sociology's pictures: a room for each topic (a kitchen for the family, a classroom for education, a newsroom for the media),
    drawn in code as still SVG and shown whole on a page's header card. Pictures only: nothing here is a lesson diagram.
-   Rooms.key(topic) picks the room, pic(key) gives its <img>, style(key) the colours a page takes from it. */
+   Rooms.key(topic) picks the room, pic(key) gives its <img>, close(key, n) a closer look at the people in it (a different one for each n),
+   style(key) the colours a page takes from it. js/street.js stands them in the evening street at the top of each page. */
 (function () {
   'use strict';
   const hx = c => { c = c.slice(1); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)); };
@@ -202,12 +203,23 @@
   const key = T => TWICE[`${T.stage.id}-${T.n}`] || OF[T.domain] || 'theory';
   const cache = {};
   const rich = k => { vivid = 1; try { return R[k].draw(); } finally { vivid = 0; } };
-  const inner = k => cache[k] || (cache[k] = R[k].draw());
+  const inner = k => cache[k] || (cache[k] = rich(k));
   /* the colours a page takes from its room */
   const style = k => `--hue:${R[k].hue};--deep:${R[k].deep};--tint:${R[k].tint}`;
   /* Each drawing is made once and used as a picture, so a page with many rooms stays light. */
   const url = {};
   const pic = (id, w, h, vb, g) => url[id] || (url[id] = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}">${g()}</svg>`], { type: 'image/svg+xml' })));
   const room = k => pic(k, 720, 440, '0 0 360 220', () => inner(k));
-  window.Rooms = { rich, art: { r, p, c, e, l, at, rep, man, dk, lt, mix, SK }, key, room, style, pic: (k, cls = 'qa') => `<img class="${cls}" src="${room(k)}" alt="" width="720" height="440">`, KEYS };
+  R.identity.at = [[206, 74], [262, 76], [150, 66], [236, 80]];   // two of its people are one person and a mirror, so its close looks are set by hand
+  /* a closer look at the people in a room, a different one for each n: the heads are found from how man() places them */
+  const heads = k => R[k].at || (R[k].at = [...inner(k).matchAll(/<g transform="translate\(([\d.]+) ([\d.]+)\) scale\((-?[\d.]+) ([\d.]+)\)">(.{0,60})/g)].map(m => [+m[1], +m[2] - 92 * m[4] + (m[5].includes('translate(0 21)') ? 21 * m[4] : 0), +m[4]]).filter(q => q[2] > .6).sort((a, b) => a[0] - b[0]).filter((q, i, l) => !i || q[0] - l[i - 1][0] > 26));
+  function view(k, n) {
+    const H = heads(k), m = H.length, q = H[(n * 2 + (m % 2 ? 0 : Math.floor(n * 2 / m))) % m], w = [190, 146, 226, 160][(n + Math.floor(n / m)) % 4], h = w * .56;   // two apart each time, nearer and further
+    const x = Math.max(4, Math.min(356 - w, q[0] - w * (n % 2 ? .42 : .58))), top = Math.min(...H.filter(a => a[0] > x + 8 && a[0] < x + w - 8).map(a => a[1])) - 17;   // nobody in the picture loses their head
+    const y = Math.max(3, Math.min(216 - h, Math.max(top, q[1] - h * .66)));
+    return [+x.toFixed(1), +y.toFixed(1), w, +h.toFixed(1), n % (H.length * 4)];
+  }
+
+  const close = (k, n, cls = 'qa') => { const v = view(k, n); return `<img class="${cls}" src="${pic(`${k}~${v[4]}`, 520, 291, v.slice(0, 4).join(' '), () => inner(k))}" alt="" width="520" height="291">`; };
+  window.Rooms = { rich, inner, view, close, picture: pic, art: { r, p, c, e, l, at, rep, man, dk, lt, mix, SK }, key, room, style, pic: (k, cls = 'qa') => `<img class="${cls}" src="${room(k)}" alt="" width="720" height="440">`, KEYS };
 })();
