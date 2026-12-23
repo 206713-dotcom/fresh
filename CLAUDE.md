@@ -199,7 +199,8 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - SAT: Maths questions with ids ending `-M<n>` were generated with their answers computed, and checked again independently.
 
 ### DT Graphics (subjects/dt-graphics)
-- Built to match Blueprint (subjects/design-and-technology): its fonts, colours, left rail (Home, then Learn, Practise and More) and phone bar of five, the last one Menu. index.html is a small shell; the lectures are site/lectures.js, the pages site/app.js; sketch.js, workshop.js and windtunnel.js load only when opened. When changing a file, bump its `?v=` in index.html (or `V` in app.js for the ones that load later). A question's `a` (its mark scheme) is saved by position: never reorder it.
+- Built to match Blueprint (subjects/design-and-technology): its fonts, left rail (Home, then Learn, Practise and More) and phone bar of five, the last one Menu. index.html is a small shell; the lectures are site/lectures.js, the pages site/app.js; sketch.js, workshop.js and windtunnel.js load only when opened. When changing a file, bump its `?v=` in index.html (or `V` in app.js for the ones that load later). A question's `a` (its mark scheme) is saved by position: never reorder it.
+- Its own look (site/look-g.css) is a green cutting mat: each heading is a mat in its topic's colour with the drawing on a printed card (site/mat.svg), and lectures are printed cards with trim marks. The way on at a lecture's end, and the bar on phones, are ../nav.js (`wayOn` in app.js).
 - The home page opens on a carton net that folds itself into a printed box on a cutting mat (site/net.js, three.js from Blueprint; drag or tap folds and unfolds it; `net.webp` stands in without WebGL). Keep words and labels off the picture.
 
 ### Design & Technology (Blueprint, subjects/design-and-technology)

@@ -109,7 +109,7 @@ function render(){
  document.querySelectorAll("#yr [data-cp]").forEach(function(a){if(+a.getAttribute("data-cp")===curPaper&&page!=="landing")a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
  var tb=TABS[page]&&window.DTNav;if(tb)window.DTNav.tabs(v.querySelector(".page"),TABS[page][0],TABS[page][1].map(function(x){return [x[0],to(x[0]),x[1]]}),page);
  if(netStop){netStop();netStop=null}if(page==="landing")openNet();
- if(cur){bind(cur,ls);hinge()}
+ if(cur){bind(cur,ls);hinge();wayOn(ls,cur)}else if(window.FreshNav)window.FreshNav.page();
  if(page==="test")renderTest();
  if(page==="cards")renderCards();
  if(page==="glossary"){$("#gq").oninput=gloss;gloss()}
@@ -352,16 +352,21 @@ function lesson28(l){
  h+=vocabWin(l);
  return number(h+nextUp(l),ch)}
 function lesson(ls,l){
- var i=ls.indexOf(l),u=uidx(l.u),G=groupOf(l.id),gl=G?got(G.g.ids):ls.filter(function(x){return x.u===l.u}),pv=ls[i-1],nx=ls[i+1],h,t=tally(l),sm=smarks(l);
- function pn(x,c,w){return x?"<a "+c+" href='"+to(x.id,lmode)+"' aria-label='"+w+" lecture: "+x.t.replace(/'/g,"&#39;")+"'>"+(w==="Previous"?"<b aria-hidden='true'>←</b><span>Previous</span>":"<span>Next</span><b aria-hidden='true'>→</b>")+"</a>":""}
- h="<div class='page' data-u='"+u+"'>"+crumbs([["Home",to("landing")],[CP[curPaper].n,to(CP[curPaper].hub)]].concat(G?[[G.g.t,to(G.g.slug)]]:[],[[l.t]]),"<span class='pn'>"+pn(pv,"","Previous")+pn(nx,"","Next")+"</span>");
+ var i=ls.indexOf(l),u=uidx(l.u),G=groupOf(l.id),gl=G?got(G.g.ids):ls.filter(function(x){return x.u===l.u}),h,t=tally(l),sm=smarks(l);
+ h="<div class='page' data-u='"+u+"'>"+crumbs([["Home",to("landing")],[CP[curPaper].n,to(CP[curPaper].hub)]].concat(G?[[G.g.t,to(G.g.slug)]]:[],[[l.t]]));
  h+="<header class='spec-title'><p class='kicker'>Lecture "+num(ls,l)+" · "+l.u+"</p><h1>"+l.t+"</h1><nav class='ltabs' aria-label='This lecture'>"+[["learn","Learn","Notes"],["practice","Practice",t.a?t.ok+" / "+t.n+(t.a<t.n?" so far":""):plural(t.n,"question")],["structured","Structured",sm.on?sm.g+" / "+sm.p+" marks":sm.p+" marks"]].map(function(x){return "<a href='"+to(l.id,x[0])+"' id='tab-"+x[0]+"'"+(lmode===x[0]?" aria-current='page'":"")+">"+x[1]+"<small>"+x[2]+"</small></a>"}).join("")+"</nav></header>";
  h+="<div class='spec-body'><div class='spec-main'>";
  if(lmode==="learn")h+=l.g==="dt"&&window.DTD[l.id]?lessonD(l):l.g==="smart"&&window.SMD[l.id]?lessonS(l):l.g==="comp"&&window.CPD[l.id]?lessonC(l):l.g==="foam"&&window.FMD[l.id]?lessonF(l):l.g==="poly"&&window.PLD[l.id]?lessonP(l):window.PCX[l.id]?lesson28(l):"<div class='pcfirst'><span class='fl'>First look</span><p>"+l.intro+"</p></div><div class='wins'>"+l.s.map(win).join("")+(l.k.length?termsWin(l):"")+"</div>"+nextUp(l);
  else if(lmode==="practice")h+="<div class='card' id='quiz'>"+quiz(l)+"</div><div class='cta2'><a class='btn ghost' href='"+to(l.id)+"'>Back to the notes</a><a class='btn' href='"+to(l.id,"structured")+"'>Structured questions</a></div>";
  else h+="<div class='card' id='sq'><h2>Structured questions</h2><p class='hint'>Write your answer first, then reveal the mark scheme and tick every point you made. Marks are capped at the total for the question.</p>"+l.w.map(function(w,j){return sq(l,w,j)}).join("")+"</div><div class='cta2'><a class='btn ghost' href='"+to(l.id)+"'>Back to the notes</a><a class='btn ghost' href='"+to(l.id,"practice")+"'>Multiple choice</a></div>";
- h+="<nav class='spec-pn' aria-label='Previous and next lecture'>"+(pv?"<a href='"+to(pv.id,lmode)+"'><small>Previous</small>"+pv.t+"</a>":"")+(nx?"<a class='nx' href='"+to(nx.id,lmode)+"'><small>Next</small>"+nx.t+"</a>":"<a class='nx' href='"+to(CP[curPaper].hub)+"'><small>End of "+CP[curPaper].n+"</small>All topics</a>")+"</nav></div>";
+ h+="<div data-fn-end></div></div>";
  return h+"<nav class='side' id='side' aria-label='Lectures in this group'>"+sideHTML(ls,l,G,gl)+"</nav></div></div>"}
+/* the way on (../nav.js): lecture by lecture through the whole paper, across the topics */
+function wayOn(ls,l){
+ if(!window.FreshNav)return;var i=ls.indexOf(l),G=groupOf(l.id),gl=G?got(G.g.ids):ls.filter(function(x){return x.u===l.u}),D=window.DTDress;
+ function o(x){return x&&{href:to(x.id),code:num(ls,x),title:x.t,done:done(x),on:x===l,pic:D?D.art(D.key(to(x.id))).outerHTML:""}}
+ window.FreshNav.lesson({head:".spec-title h1",up:G?{href:to(G.g.slug),title:G.g.t}:{href:to(CP[curPaper].hub),title:CP[curPaper].n},code:num(ls,l),title:l.t,list:gl.map(o),prev:o(ls[i-1]),next:o(ls[i+1])||{href:to("test"),title:"Take a mixed test",pic:D?D.art(D.key(to("test"))).outerHTML:""}});
+ var e=$("#view [data-fn-end]"),m=e&&e.querySelector(".fn-next small");if(m)m.textContent=ls[i+1]?"Next lecture":"End of "+CP[curPaper].n;if(D)D.dress(e)}
 function sideHTML(ls,l,G,gl){return "<h2>"+(G?G.g.t:l.u)+"</h2>"+gl.map(function(x){return "<a href='"+to(x.id,lmode)+"'"+(x===l?" class='on' aria-current='page'":"")+"><span class='n'>"+num(ls,x)+"</span><span>"+x.t+"</span>"+(done(x)?"<span class='d' aria-label='done'>✓</span>":"")+"</a>"}).join("")}
 function ord(id,qi,n){var s=id*31+qi*17+7,o=[0,1,2,3].slice(0,n);for(var i=n-1;i>0;i--){s=(s*1103515245+12345)%2147483648;var j=s%(i+1),t=o[i];o[i]=o[j];o[j]=t}return o}
 
@@ -406,7 +411,7 @@ function bind(l,ls){
   var b=ev.target.closest(".opt");
   if(b&&!b.disabled){var was=done(l);QI[l.id]=+b.dataset.q;mc(l.id)[+b.dataset.q]=+b.dataset.o;save();show(".qnav .btn:last-child");
    var x=qz.querySelector(".exp"),r=x&&x.getBoundingClientRect(),low=innerHeight-(innerWidth<960?76:14);if(r&&r.bottom>low)window.scrollBy({top:Math.min(r.bottom-low+60,r.top-140),behavior:calm()?"auto":"smooth"});
-   if(!was&&done(l)){var t=tally(l);burst(t.ok===t.n?90:30)}return}
+   if(!was&&done(l)){var t=tally(l);burst(t.ok===t.n?90:30);wayOn(ls,l)}return}
   if(ev.target.id==="rq"){store.m[l.id]={};delete QI[l.id];save();show(".opt");return}
   var g=ev.target.closest("[data-qgo]");if(g){QI[l.id]=+g.dataset.qgo;show(".opt:not([disabled]),.qnav .btn:last-child,.qres .btn");var r2=qz.getBoundingClientRect();if(r2.top<60||r2.top>innerHeight*.5)window.scrollTo(0,Math.max(0,scrollY+r2.top-80))}};
  var s=$("#sq");
