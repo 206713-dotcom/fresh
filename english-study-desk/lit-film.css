@@ -66,17 +66,17 @@
 .lf2-tap { position: absolute; inset: 0; background: none; border: 0; cursor: pointer; }
 /* controls and captions */
 .lf2-bar { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-.lf2-bar > button { min-width: 38px; height: 34px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--gallery-line); background: var(--gallery-card); color: var(--gallery-ink); font: 600 13px Jost, system-ui, sans-serif; cursor: pointer; }
+.lf2-bar > button { min-width: 38px; height: 34px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 13px Jost, system-ui, sans-serif; cursor: pointer; }
 .lf2-bar > button[aria-pressed="false"] { opacity: .55; }
 .lf2-pp i { display: block; width: 10px; height: 12px; margin: auto; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; box-sizing: border-box; }
 .lf2-pp.is-playing i { border-width: 0 3.5px; border-color: currentColor; width: 10px; }
 .lf2-segs { flex: 1 1 160px; display: flex; gap: 3px; min-width: 120px; }
 .lf2-segs button { flex: 1; padding: 9px 0; border: 0; background: none; cursor: pointer; }
-.lf2-segs i { display: block; height: 5px; border-radius: 9px; background: var(--gallery-inset); overflow: hidden; } .lf2-segs b { display: block; height: 100%; width: 0; background: var(--gallery-accent); }
+.lf2-segs i { display: block; height: 5px; border-radius: 9px; background: var(--field-2); overflow: hidden; } .lf2-segs b { display: block; height: 100%; width: 0; background: var(--hue-ink); }
 .lf2-segs .is-past b { width: 100% !important; }
-.lf2-time { font: 500 12.5px Jost, system-ui, sans-serif; color: var(--gallery-muted); min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+.lf2-time { font: 500 13px Jost, system-ui, sans-serif; color: var(--ink-2); min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
 #page .lf2-cap { margin: 8px 0 0; padding: 10px 14px; border-radius: 12px; background: #0b1d1a; color: #f4f4ee; font: 400 16px/1.5 Jost, system-ui, sans-serif; min-height: 1.5em; }
-#page .lf2-src { margin: 4px 2px 0; font: 400 12.5px Jost, system-ui, sans-serif; color: var(--gallery-muted); }
+#page .lf2-src { margin: 4px 2px 0; font: 400 13px Jost, system-ui, sans-serif; color: var(--ink-2); }
 @media (max-width: 620px) { .lf2-screen { border-radius: 12px; } .lf2-time { display: none; } #page .lf2-cap { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .fb-wd, .fb-write, .fb-draw, .fb-icon > *, .fb-xs, .fb-lbl-in .fb-label { animation: none !important; stroke-dashoffset: 0 !important; } }
 /* the board is set in clean type (Jost; quotations in Source Serif) so every line is easy to read (Linze, December 2026) */
@@ -98,7 +98,7 @@
   .fb-ring { width: 10cqw; height: 10cqw; left: 84%; top: 4%; } .fb-ring b { font-size: 4.4cqw; }
   .lf2-ptitle { font-size: 10cqw; width: 80%; top: 30%; } .lf2-pmeta { font-size: 4.2cqw; } .lf2-big { width: 18cqw; height: 18cqw; right: 8%; top: auto; bottom: 8%; translate: none; }
   .lf2-big i { border-width: 3.6cqw 0 3.6cqw 6cqw; }
-  .lf2-bar { gap: 4px; flex-wrap: nowrap; } .lf2-bar > button { min-width: 32px; padding: 0 7px; font-size: 12px; } .lf2-segs { min-width: 60px; }
+  .lf2-bar { gap: 4px; flex-wrap: nowrap; } .lf2-bar > button { min-width: 32px; padding: 0 7px; font-size: 13px; } .lf2-segs { min-width: 60px; }
 }
 /* ---------- the look: a lit floor, glossy objects, quotations on a page card ---------- */
 .fb::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 42%; pointer-events: none;
@@ -130,7 +130,7 @@
   background: linear-gradient(160deg, #fbf6ea 0%, #f1e8d4 100%); transform: rotate(-1.1deg); transform-origin: left center;
   box-shadow: 0 1.6cqw 3cqw -0.8cqw rgba(0, 0, 0, .75), 0 0 0 .5cqw #fffdf7, 0 0 0 .58cqw rgba(0, 0, 0, .12); }
 .fb-quote { display: flex; flex-direction: column; align-items: flex-start; gap: calc(1.2cqw * var(--fit, 1)); }
-#page .lf2 .fb .fb-q, #page .lf2 .fb .fb-q span { font-family: "Source Serif 4", Georgia, serif !important; }
+#page .lf2 .fb .fb-q, #page .lf2 .fb .fb-q span { font-family: var(--body) !important; }
 #page .lf2 .fb .fb-q { color: #1f1b14; text-shadow: none; font-style: italic; font-size: calc(3.7cqw * var(--fit, 1)); line-height: 1.45; }
 .fb-item.is-new .fb-card { animation: fbCard .55s cubic-bezier(.2, 1.2, .4, 1) both; }
 @keyframes fbCard { from { opacity: 0; transform: translateY(3cqw) rotate(-4deg) scale(.94); } }
@@ -199,7 +199,7 @@
 .fb-r .fb-item:has(.fb-ok) { --bar: #9fd86b; background: rgba(159, 216, 107, .1); }
 .fb-x, .fb-ok { font-weight: 500; font-size: calc(2.45cqw * var(--fit, 1)); line-height: 1.35; display: block; }
 .fb-wide .fb-x, .fb-wide .fb-ok { font-size: calc(2.8cqw * var(--fit, 1)); }
-.fb-x::before, .fb-ok::before { display: block; font-size: .62em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .2em; }
+.fb-x::before, .fb-ok::before { display: block; font-size: .62em; font-weight: 600; margin-bottom: .2em; }
 .fb-x::before { content: "Not this"; color: #ff8f80; } .fb-ok::before { content: "Write this"; color: #b8ec84; }
 .fb-x { color: #d9d9d2; } .fb-xs { text-decoration-thickness: .22cqw; text-decoration-color: #ff6b5b; }
 .fb-ok { color: #f6f6f0; } .fb-ok b { color: #b8ec84; font-weight: 600; }
@@ -207,7 +207,7 @@
 .fb-card { transform: none; border-radius: 1cqw; box-shadow: 0 1.2cqw 2.4cqw -0.8cqw rgba(0, 0, 0, .6); background: #fbf7ec; }
 .fb-item.is-old .fb-card { transform: scale(.9); }
 @keyframes fbCard { from { opacity: 0; transform: translateY(2cqw); } }
-#page .lf2 .fb .fb-q, #page .lf2 .fb .fb-q span { font-family: "Source Serif 4", Georgia, serif !important; }
+#page .lf2 .fb .fb-q, #page .lf2 .fb .fb-q span { font-family: var(--body) !important; }
 #page .lf2 .fb .fb-q { font-size: calc(3.9cqw * var(--fit, 1)); color: #1d1a14; }
 .fb-ref { font-weight: 500; font-size: calc(2cqw * var(--fit, 1)); color: #ffb38f; }
 /* the label on a marked word: a small tag that stays readable over anything */

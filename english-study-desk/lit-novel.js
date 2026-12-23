@@ -103,19 +103,16 @@ const LitNovel = (() => {
 
   async function page(root) {
     document.title = "Review the novel | Literature Desk";
-    const crumbs = `<nav class="lc-crumbs" aria-label="Breadcrumb"><a href="#course">Literature</a><i aria-hidden="true">›</i><a href="#course/prose">Prose</a><i aria-hidden="true">›</i><span>Review the novel</span></nav>`;
-    const top = LitLook.band(`${crumbs}
-      <div class="lc-head"><p class="lc-kicker">Paper 1 · Prose · Kiran Desai</p><h1 class="page-title" tabindex="-1">Review the novel</h1>
-        <p><i>Hullabaloo in the Guava Orchard</i> as a whole: the story in five parts, how each theme runs through it, who matters where, the quotations to learn and a quick test. For the exam you need the <b>whole</b> novel in your head, so you can link a passage to what comes before and after.</p>
-        <div class="lc-row"><a class="lc-btn" href="#t/hbc">Chapter by chapter</a><a class="lc-btn ghost" href="#videos">Chapter videos</a><a class="lc-btn ghost" href="#t/hbs">Characters, themes and essays</a></div></div>`);
-    root.innerHTML = `${top}<div class="lc-page lp-page ln-page"><p class="lc-small">Loading the novel…</p></div>`;
+    const top = LitLook.head({ crumbs: [["#course", "Literature"], ["#course/prose", "Prose"], ["", "Review the novel"]], k: "novel", pic: ["hb-1", "hb-3", "hb-5"], kicker: "Kiran Desai · Hullabaloo in the Guava Orchard", title: "Review the novel",
+      text: "The whole story in your head, so you can link a passage to what comes before and after it.", row: LitLook.chip("#t/hbc", "Chapter by chapter") + LitLook.chip("#videos/hullabaloo", "Chapter videos") + LitLook.chip("#t/hbs", "Characters, themes and essays") });
+    root.innerHTML = `<div class="page lp-page ln-page">${top}<p class="lc-small">Loading the novel…</p></div>`;
     const want = location.hash;
-    let D, HBS; try { [D, HBS] = await Promise.all([get("course/hbc.json?v=2"), get("course/hbs.json?v=2").catch(() => null)]); } catch { $(".ln-page", root).innerHTML = `<p>The novel could not load. Check your connection and <a href="#novel">try again</a>.</p>`; return; }
+    let D, HBS; try { [D, HBS] = await Promise.all([get("course/hbc.json?v=2"), get("course/hbs.json?v=2").catch(() => null)]); } catch { $(".lc-small", root).outerHTML = `<p>The novel could not load. Check your connection and <a href="#novel">try again</a>.</p>`; return; }
     if (location.hash !== want) return;
     const C = chapters(D), Q = quoteList(C);
     const s = typeof LitCourse === "object" ? LitCourse.st() : { done: {} };
-    const sec = (n, h, html) => `<section class="lc-sec"><h2><span>${n}</span>${esc(h)}</h2>${html}</section>`;
-    root.innerHTML = `${top}<div class="lc-page lp-page ln-page">
+    const sec = (n, h, html) => `<section class="lc-sec panel"><h2><span>${n}</span>${esc(h)}</h2>${html}</section>`;
+    root.innerHTML = `<div class="page lp-page ln-page">${top}
       ${sec(1, "The novel at a glance", `<p>Twenty-five chapters in five parts. Tap a chapter for its lesson and film.</p>${glance(C, s.done || {})}`)}
       ${sec(2, "Themes through the novel", `${themeMap(C)}<p>Open a theme for its route through the book: what each chapter adds to it, from the start to the end.</p>${routes(C, HBS)}`)}
       ${sec(3, "Who matters where", cast(C))}

@@ -1,12 +1,14 @@
-/* The look of the Literature Desk: the coloured band at the top of every page, and the covers and scenes drawn by
-   look-art.js and look-plates.js. Loaded before course.js and app.js, which call band() and plate(). Styles: look.css.
-   Each group of the menu (lit-menu.js) has its own colour and scene; <body data-k="novel"> carries it to the page. */
+/* The look of the Literature Desk: the crumbs and white header card at the top of every page, in Chemistry's page format
+   (../subjects/format.css), and the pictures drawn by look-art.js and look-plates.js. Loaded before course.js and app.js,
+   which call head(), book() and qa(). Each group of the menu (lit-menu.js) has its own colour and picture. */
 const LitLook = (() => {
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  // <span data-art="cover:poems">, "scene:novel", "plate:hb-2", "poem:volume-1/6": filled once
-  const fill = (root = document) => root.querySelectorAll("[data-art]:empty").forEach(el => { const [k, id] = el.dataset.art.split(":"); el.innerHTML = LitArt[k](id); });
+  const HUE = { poems: "#2f9560", novel: "#3b82c4", play: "#c9713c", essays: "#8b62c0", practise: "#b9822a", more: "#2f8f86" };
+  // <span data-art="thing:poems">, "plate:hb-2", "poem:volume-1/6": filled once
+  const fill = (root = document) => root.querySelectorAll("[data-art]:empty").forEach(el => { const [k, id] = el.dataset.art.split(":"); el.innerHTML = LitArt[k](id, k === "thing" ? "" : undefined); });
   const group = () => (window.LitMenu ? LitMenu.groupOf(location.hash) : "") || "more";
-  const mark = () => { document.body.dataset.k = group(); };
+  const paint = k => { document.body.dataset.k = k; document.documentElement.style.setProperty("--hue", HUE[k] || HUE.more); };
+  const mark = () => paint(group());
 
   // the cover for a lesson: the poem's own, the chapter's part of the novel, the act, or its topic's
   function lessonPlate(id, topic) {
@@ -17,15 +19,23 @@ const LitLook = (() => {
   }
   const book = (id, cls = "") => `<span class="lk-cover ${cls}" aria-hidden="true">${LitArt.plate(id)}</span>`;
   const poem = (key, cls = "") => `<span class="lk-cover ${cls}" aria-hidden="true">${LitArt.poem(key)}</span>`;
+  // a picture for a card or a header: "film" is one object (LitArt.things), "v1-3" a book cover, ["hb-1", "cover:play"] a row of covers
+  const cover = p => p.startsWith("cover:") ? `<span class="lk-cover">${LitArt.cover(p.slice(6))}</span>` : book(p);
+  const qa = p => Array.isArray(p) ? `<span class="qa is-row" aria-hidden="true">${p.map(cover).join("")}</span>`
+    : LitArt.things.includes(p) || !LitArt.has(p) ? LitArt.thing(p) : `<span class="qa is-book" aria-hidden="true">${book(p)}</span>`;
 
-  // a page's top band. inner: its crumbs, title and first lines; plate: a cover to stand beside them, or none for the wide scene
-  function band(inner, { k = group(), plate = "" } = {}) {
-    document.body.dataset.k = k;
-    return `<header class="lk-band${plate ? " has-book" : ""}" data-band="${k}">${plate ? "" : `<div class="lk-band-art" aria-hidden="true">${LitArt.scene(k)}</div>`}<div class="lk-band-in"><div class="lk-band-text">${inner}</div>${plate ? book(plate, "lk-band-book") : ""}</div></header>`;
+  const crumbs = parts => `<nav class="crumbs" aria-label="Breadcrumb">${parts.map(([h, x]) => h ? `<a href="${h}">${esc(x)}</a>` : `<span aria-current="page">${esc(x)}</span>`).join('<i aria-hidden="true">›</i>')}</nav>`;
+  /* The top of a page. crumbs: [[address, name], …]; title and text may hold markup, so callers escape what they pass;
+     row: links and buttons; pic: see qa(); meter: {done, total, text} draws the line and the bar under the words. */
+  function head({ crumbs: c = [], kicker = "", title, text = "", row = "", pic = "", k = group(), meter = null }) {
+    paint(k);
+    const card = `<header class="page-head has-qa" style="--hue:${HUE[k]}">${qa(pic || k)}${kicker ? `<p class="kicker">${kicker}</p>` : ""}<h1 class="page-title" tabindex="-1">${title}</h1>${text ? `<p>${text}</p>` : ""}${row ? `<div class="hm-row">${row}</div>` : ""}</header>`;
+    return (c.length ? crumbs(c) : "") + (meter ? `<div class="stage-head">${card}<div class="stage-meta"><span>${esc(meter.text)}</span><div class="meter"><i style="width:${Math.round(meter.done / Math.max(1, meter.total) * 100)}%"></i></div></div></div>` : card);
   }
+  const chip = (href, name) => `<a class="chip" href="${href}">${esc(name)}</a>`;
 
   addEventListener("hashchange", mark);
   document.addEventListener("DOMContentLoaded", () => { mark(); fill(); });
-  return { band, book, poem, lessonPlate, fill, mark, esc };
+  return { head, crumbs, chip, book, poem, qa, lessonPlate, fill, mark, paint, HUE, esc };
 })();
 window.LitLook = LitLook;
