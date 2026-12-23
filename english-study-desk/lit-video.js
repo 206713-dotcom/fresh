@@ -553,9 +553,7 @@ const LitVideo = (() => {
 
   // #videos/<text> puts that text's videos first
   function hub(first) {
-    return `<header class="page-head vl-head"><p class="kicker">Watch · one video for every chapter and scene</p>
-      <p>Work through the novel and the play in order. Each Hullabaloo chapter has a teacher talking you through it on the board (the illustrated story version is one tap away); the play's videos tell the story with illustrated scenes. All of them give you the key points, a quotation to learn, questions to pause and think about, and an exam tip. Mark each one done as you go.</p></header>
-      ${TEXTS.filter(id => setTextGuides[id]).sort((a, b) => (b === first) - (a === first)).map(id => `<section class="vl-text" data-pick="${id === "hullabaloo" ? "novel" : "play"}"><h2><small>${bookName(id)}</small>${esc(setTextGuides[id].title)}</h2><p class="vl-text-more"><a href="#texts/${id}">Characters, themes and essays →</a></p>${heroView(id)}${pathView(id)}</section>`).join("")}`;
+    return `${TEXTS.filter(id => setTextGuides[id]).sort((a, b) => (b === first) - (a === first)).map(id => `<section class="vl-text" data-pick="${id === "hullabaloo" ? "novel" : "play"}"><h2><small>${bookName(id)}</small>${esc(setTextGuides[id].title)}</h2><p class="vl-text-more"><a href="#texts/${id}">Characters, themes and essays →</a></p>${heroView(id)}${pathView(id)}</section>`).join("")}`;
   }
 
   function checkView(id, key) {
@@ -575,7 +573,7 @@ const LitVideo = (() => {
     if (!v) return "";
     const state = setTextPathStore.read(id), prev = guide.entries[i - 1], next = guide.entries[i + 1], entry = guide.entries[i];
     const shots = setTextStoryboards[id][v.key] || [];
-    return `<header class="page-head vl-head"><p class="kicker">${esc(guide.title)} · ${esc(v.label)} · video lesson</p><p>${esc(v.intro)}</p>
+    return `<header class="page-head vl-head"><p>${esc(v.intro)}</p>
         <p class="vl-meta">${mmss(v.dur)} · ${v.chapters.length} parts · ${shots.length} illustrated scenes · ${v.questions} questions</p></header>
       <div class="vl-wrap"><div class="vl-main"></div><aside class="vl-side panel"><h4>In this video</h4><ol>${v.chapters.map((c, k) => `<li><button type="button" data-ch="${k}"><span>${esc(c.t)}</span><small>${mmss(c.t0)}</small></button></li>`).join("")}</ol>
         <button type="button" class="${state.done[v.key] ? "secondary" : "primary"} vl-done" data-done>${state.done[v.key] ? "Done ✓" : "Mark " + unitName(id) + " done"}</button></aside></div>

@@ -27,8 +27,7 @@ function poemLinesView(volume, index) {
   const next = set.poems[position + 1];
   return `<article class="poem-study" data-poem="${entry.key}">
     <header class="poem-study-head">
-      <p class="poem-study-kicker">Songs of Ourselves · ${escPoem(set.title)} · Poem ${position + 1} of ${set.poems.length}</p>
-      <p class="poem-study-poet">${escPoem(author)}</p>
+      <p class="poem-study-kicker">${escPoem(set.title)}, poem ${position + 1} of ${set.poems.length}</p>
       <div class="poem-study-actions">
         <label class="poem-jump"><span>Jump to</span> <select aria-label="Jump to another poem in ${escPoem(set.title)}">${set.poems.map(([, name], i) =>
           `<option value="${i}"${i === position ? " selected" : ""}>${escPoem(name)}</option>`).join("")}</select></label>

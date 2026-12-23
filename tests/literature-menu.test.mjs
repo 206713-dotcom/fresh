@@ -1,5 +1,5 @@
 // The Literature Desk's menu (english-study-desk/lit-menu.js): every address in it opens a page, every page has a group,
-// and the home page counts its lessons from the course instead of typing a number.
+// the first page is the course page, and it counts its lessons from the course instead of typing a number.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -32,7 +32,7 @@ test('every address in the menu is a page of the desk', () => {
 
 test('no tool was dropped: every page the old bar and home page had is in the menu', () => {
   const all = new Set(GROUPS.flatMap((g) => g.items).map((i) => i[2]));
-  for (const h of ['#home', '#course', '#videos', '#timed', '#anthology', '#reference', '#cards', '#progress', '#mistakes', '#mcq', '#quotes', '#texts', '#syllabus', '#strategies', '#resources', '#practice', '#writing', '#about', '#poems', '#novel', '#history-settings']) assert.ok(all.has(h), h);
+  for (const h of ['#course', '#videos', '#timed', '#anthology', '#reference', '#cards', '#progress', '#mistakes', '#mcq', '#quotes', '#texts', '#syllabus', '#strategies', '#resources', '#practice', '#writing', '#about', '#poems', '#novel', '#history-settings']) assert.ok(all.has(h), h);
 });
 
 test('pages light the group a student would look in', () => {
@@ -40,10 +40,12 @@ test('pages light the group a student would look in', () => {
   for (const t of titles) if (!['home', 'skills', 'lessons'].includes(t)) assert.ok(groupOf('#' + t), t);
 });
 
-test('the home page takes its numbers from the course', () => {
-  const html = text('index.html');
-  assert.doesNotMatch(html, /\d+ lessons/);
-  assert.match(html, /data-lit-n="lessons"/);
+test('the first page is the course page, and takes its numbers from the course', () => {
+  assert.doesNotMatch(text('index.html'), /\d+ lessons/);
+  assert.match(course, /if \(!raw \|\| raw === "home"\) raw = "course"/);
+  const page = course.slice(course.indexOf('function courseHtml('), course.indexOf('function lcards('));
+  assert.match(page, /lessons done/);
+  assert.doesNotMatch(page, /\d+ lessons/);
 });
 
 test("a lesson's listeners on #page leave with the lesson", () => {
