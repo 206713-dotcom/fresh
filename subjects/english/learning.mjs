@@ -435,11 +435,11 @@ export function setupLearningTools({ read, write }) {
     link.href = 'english/desk.html#t/' + encodeURIComponent(exercise);
     link.setAttribute('aria-label','Practise ' + title.toLowerCase());
     const row = document.createElement('div');
-    const [part, art] = OBJECTIVE_ART[id], pic = document.createElement('span');
+    const [part, art] = OBJECTIVE_ART[id];
+    row.className = 'panel';
     row.dataset.part = part;
-    pic.className = 'ls-pic';
-    pic.innerHTML = window.EnglishArt?.tile(art, undefined, true) ?? '';
-    row.append(pic,box,label,link);
+    row.innerHTML = window.EnglishArt?.pic(art) ?? '';
+    row.append(box,label,link);
     get('objectives').append(row);
   }
 }

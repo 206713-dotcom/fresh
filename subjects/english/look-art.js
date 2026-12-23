@@ -1,8 +1,7 @@
-/* Language Studio drawings (used by look.js): every question part has one object from the writer's desk and one colour,
-   the same on the home page, in Exam technique and on the Practice Desk. Each object is drawn round 0,0, about 220 wide,
-   with the light from the upper left. Its coloured parts use the CSS variables --c (colour), --d (dark) and --h (light)
-   of whatever it sits in (look.css, [data-part]). EnglishArt.tile(name) is an object on its colour, for a card or header;
-   EnglishArt.desk(wide) is the home page's scene. */
+/* Language Studio drawings: every question part has one object from the writer's desk and one colour, the same on the course
+   page, in the lessons and on the Practice Desk. Each object is drawn round 0,0, about 220 wide, with the light from the upper
+   left. Its coloured parts use the CSS variables --c (colour), --d (dark) and --h (light) of whatever it sits in (studio.css,
+   [data-part]). EnglishArt.pic(name) is the object alone, for a card or a page's header (site.js says which goes where). */
 (() => {
   'use strict';
   const P = '#fdf9ec', PS = '#e6dec6', L = '#b7b19c', I = '#15302f', Y = '#f7cf3d', SH = 'rgba(8,22,24,.28)';
@@ -94,59 +93,11 @@
     clip: () => g('rotate(4)', r(-66, -74, 144, 166, SH, 8) + r(-74, -82, 144, 166, 'var(--h)', 8) + r(-60, -64, 116, 136, P, 2) + r(-30, -92, 56, 26, '#cfd8d5', 5) + r(-18, -98, 32, 14, '#94a5a0', 5) + [0, 1, 2, 3].map((i) => r(-48, -44 + i * 28, 16, 16, '#fff', 3, `stroke="${I}" stroke-width="2.5"`) + r(-22, -38 + i * 28, [66, 54, 62, 44][i], 5, L, 2) + (i < 3 ? s(`M-46 ${-38 + i * 28}l6 7l12 -16`, '#c23b34', 4.5) : '')).join('')),
     // past papers
     stack: () => [[10, 24, 7, '#d8cfb4'], [-6, 12, -5, PS], [2, 0, 2, P]].map(([x, y, a, f], i) => g(`translate(${x} ${y}) rotate(${a})`, r(-66, -78, 140, 148, SH, 3) + r(-72, -84, 140, 148, f, 3) + (i === 2 ? r(-72, -84, 140, 34, 'var(--h)', 3) + t(-58, -59, 24, '0500') + lines(-58, -34, [112, 100, 108, 84], 13) + r(-58, 24, 112, 26, '#f1ead4', 3) + t(-50, 43, 18, 'June 2024') : ''))).join(''),
-    lamp: () => `<ellipse cx="4" cy="4" rx="62" ry="10" fill="${SH}"/>` + p('M-52 0Q-50 -18 0 -18Q50 -18 52 0Z', Y) + p('M10 -18Q50 -17 52 0H24Z', '#cf9f22') + s('M0 -18L-46 -140L44 -238', '#cf9f22', 11) + s('M-2 -20L-48 -140L42 -237', Y, 6) + c(-46, -140, 10, I) + c(44, -238, 10, I) + g('translate(44 -238) rotate(-34)', p('M-20 -10H20L58 62H-58Z', Y) + p('M4 -10H20L58 62H24Z', '#cf9f22') + `<ellipse cx="0" cy="62" rx="58" ry="11" fill="#fff6d4"/>` + r(-20, -24, 40, 16, '#cf9f22', 6)),
-    mug: () => `<ellipse cx="4" cy="42" rx="44" ry="8" fill="${SH}"/>` + g('translate(-12 -30) rotate(-104)', pencil(84)) + s('M8 -30L20 -92', '#c23b34', 9) + s('M22 -30L46 -84', '#e8c66a', 8) + s('M36 -16Q62 -14 56 8Q52 24 34 24', '#e4eae7', 8) + p('M-36 -34H38L34 34Q34 42 26 42H-24Q-32 42 -32 34Z', '#e4eae7') + p('M14 -34H38L34 34Q34 42 26 42H10Z', '#b3c1bc') + `<ellipse cx="1" cy="-34" rx="37" ry="7" fill="#33494a"/>`,
   };
 
-  const STAND = new Set(['typewriter', 'mic', 'book', 'ink']);
-  // how big, and where, each object sits in a 320 x 200 card
-  const FIT = { typewriter: [160, 112, .84], mic: [160, 106, .92], book: [160, 114, .84], ink: [150, 108, .92], window: [160, 102, .92], mag: [152, 100, .98], own: [152, 100, 1], why: [158, 106, 1.02], scis: [160, 88, .94], specs: [160, 104, .96], type: [156, 98, 1.05], high: [146, 92, 1.02], ab: [160, 98, 1], letter: [160, 108, .9], news: [166, 106, .96], clock: [158, 100, .98], quiz: [160, 100, .98], clip: [160, 104, .92], stack: [160, 108, .92] };
-  const draw = (name, arg) => (O[name] || O.mag)(arg);
-  function tile(name, arg, wide) {
-    const [x, y, k] = FIT[name] || [160, 100, 1];
-    const back = r(0, 0, 320, 200, 'var(--c)') + p('M0 0H206L64 200H0Z', 'var(--h)', 'opacity=".22"') + p('M206 0H250L108 200H64Z', 'var(--h)', 'opacity=".12"') + (STAND.has(name) ? p('M0 150H320V200H0Z', 'var(--d)') : '');
-    return `<svg class="ea" viewBox="0 0 320 200" ${wide ? 'preserveAspectRatio="xMidYMid slice"' : ''} aria-hidden="true" focusable="false">${back}${g(`translate(${x} ${y}) scale(${k})`, draw(name, arg))}</svg>`;
-  }
   const BOX = { scis: [-146, -86, 280, 206], window: [-140, -108, 280, 206], mag: [-128, -92, 280, 206], high: [-124, -80, 280, 206], specs: [-140, -112, 280, 206], own: [-124, -96, 280, 206] };
-  // an object alone, for a coloured header
-  const alone = (name, arg) => `<svg class="ea" viewBox="${(BOX[name] || [-140, -106, 280, 206]).join(' ')}" aria-hidden="true" focusable="false">${draw(name, arg)}</svg>`;
+  // an object alone, trimmed to itself, for a picture slot of the page format (../format.css)
+  const pic = (name, arg) => `<svg class="qa" viewBox="${(BOX[name] || [-140, -106, 280, 206]).join(' ')}" aria-hidden="true" focusable="false">${(O[name] || O.mag)(arg)}</svg>`;
 
-  /* ---- the desk ---- */
-  const FLAT = 'matrix(1 0 -.3 .72 0 0)';   // something lying on the desk, seen from in front
-  function thing(it, big) {
-    const [part, name, q, label, href, x, y, k, lie, tx, ty] = it;
-    const w = 22 + q.length * 11.5, full = 26 + (q.length + label.length + 1) * 10.6;
-    return `<a class="ea-thing" data-part="${part}" href="${href}" aria-label="${q}: ${label}"><g transform="translate(${x} ${y})"><g class="ea-lift">${g(`scale(${k})`, lie ? g(FLAT, draw(name)) : draw(name))}</g>
-      <g class="ea-tag" transform="translate(${tx} ${ty})${big ? ` scale(${big})` : ''}"><g class="ea-short">${r(-w / 2, -17, w, 34, P, 17)}<text y="7" text-anchor="middle">${q}</text></g><g class="ea-long">${r(-full / 2, -19, full, 38, Y, 19)}<text y="7" text-anchor="middle">${q} ${label}</text></g></g></g></a>`;
-  }
-  const T = 'english/technique.html#l/';
-  const PARTS = {
-    q1: ['p1q1', 'mag', 'Q1', 'Comprehension', T + 'p1-q1-retrieve'], q2a: ['p1q2a', 'scis', 'Q2a', 'Summary', T + 'p1-q2a-summary'], q2b: ['p1q2b', 'specs', 'Q2b', 'Writer’s attitude', T + 'p1-q2b-attitude'],
-    q3: ['p1q3abc', 'type', 'Q3a–c', 'Short language', T + 'p1-q3abc-short'], q3d: ['p1q3d', 'high', 'Q3d', 'Use of language', T + 'p1-q3d-effects'], q4: ['p1q4', 'typewriter', 'Q4', 'Extended response', T + 'p1-q4-extended'],
-    r: ['p2q1a', 'ab', 'P2 Q1a', 'Reading question', T + 'p2-q1a'], d: ['p2q1b', 'mic', 'P2 Q1b', 'Directed writing', T + 'p2-q1b-evaluate'], desc: ['p2desc', 'window', 'P2 Q2–3', 'Description', T + 'p2-descriptive'], narr: ['p2narr', 'book', 'P2 Q4–5', 'Story', T + 'p2-narrative'],
-  };
-  
-  function desk(wide) {
-    const at = (k, ...pos) => thing([...PARTS[k], ...pos], wide ? 0 : 1.28);
-    if (wide) return `<svg class="ea-desk is-wide" viewBox="0 0 1600 736" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A writer’s desk: every object is a question part">
-      ${r(-200, 0, 2000, 480, '#12403c')}${p('M752 262L420 470H1290L842 322Z', '#1a5049')}${p('M-200 0H40L-100 480H-200Z', '#0e3531')}${r(-200, 452, 2000, 18, '#0b2d2a')}
-      ${r(-200, 470, 2000, 226, '#c98b52')}${p('M610 470H1190L1330 696H490Z', '#dda76c')}${[[-200, 508, 700], [900, 498, 900], [-100, 560, 420], [1180, 566, 620], [200, 618, 560], [860, 676, 500]].map(([x, y, w]) => r(x, y, w, 3, '#b57940', 2)).join('')}${r(-200, 696, 2000, 60, '#8a5530')}${r(-200, 696, 2000, 6, '#a86b3e')}
-      ${at('desc', 1290, 196, 1.86, 0, 0, 158)}
-      ${g('translate(1132 502) scale(1.05)', O.mug(), 'data-part="p1q2a"')}${g('translate(748 508) scale(.94)', O.lamp())}${g('translate(440 492) scale(.68)', O.ink(), 'data-part="spag"')}
-      ${at('narr', 196, 528, 1, 0, -30, 104)}${at('q4', 922, 470, 1.22, 0, 0, 118)}${at('d', 1450, 480, 1.14, 0, 0, 88)}
-      ${at('q1', 430, 624, .94, 1, -40, 62)}${at('q2b', 672, 626, .92, 1, 0, 58)}${at('q3d', 912, 650, .88, 1, -44, 48)}${at('q2a', 1128, 606, .94, 1, 50, 62)}${at('q3', 1326, 646, .9, 1, 0, 46)}${at('r', 1512, 642, .76, 1, 0, 54)}</svg>`;
-    return `<svg class="ea-desk is-tall" viewBox="0 0 780 876" role="group" aria-label="A writer’s desk: every object is a question part">
-      ${r(0, 0, 780, 420, '#12403c')}${p('M250 130L60 420H640L330 190Z', '#1a5049')}${r(0, 392, 780, 16, '#0b2d2a')}${r(0, 408, 780, 426, '#c98b52')}${p('M150 408H600L720 834H40Z', '#dda76c')}${[[0, 470, 240], [520, 452, 260], [60, 606, 300], [430, 660, 350], [0, 786, 300]].map(([x, y, w]) => r(x, y, w, 3, '#b57940', 2)).join('')}${r(0, 834, 780, 42, '#8a5530')}${r(0, 834, 780, 6, '#a86b3e')}
-      ${at('desc', 590, 170, 1.62, 0, 0, 140)}${g('translate(170 420) scale(1.2)', O.lamp())}
-      ${at('q4', 376, 420, 1.16, 0, 0, 114)}${at('d', 668, 442, 1.12, 0, 0, 88)}${at('narr', 126, 512, .86, 0, 0, 92)}
-      ${at('q1', 352, 628, .88, 1, -30, 60)}${at('q2b', 632, 634, .86, 1, 0, 56)}${at('q2a', 116, 686, .84, 1, 40, 58)}${at('q3d', 150, 792, .74, 1, -40, 40)}${at('q3', 416, 768, .86, 1, 0, 46)}${at('r', 672, 766, .78, 1, 0, 56)}</svg>`;
-  }
-  // a few things on the desk's edge, for the header of a list page
-  const SCENE = {
-    learn: [['p1q4', 'lamp', 96, 292, .92], ['p2narr', 'book', 300, 222, 1.12], ['spag', 'ink', 486, 226, .98], ['p1q1', 'mug', 590, 268, .8]],
-    desk: [['p1q2a', 'mug', 66, 262, .98], ['p1q4', 'typewriter', 256, 212, 1.18], ['p2q1b', 'mic', 494, 208, 1.12]],
-  };
-  const scene = (name) => `<svg class="ea ea-scene" viewBox="0 0 640 320" aria-hidden="true" focusable="false">${p('M156 74L-40 320H640L250 130Z', '#fff', 'opacity=".07"')}${r(-2000, 262, 5000, 46, '#c98b52')}${r(-2000, 262, 5000, 5, '#dda76c')}${r(-2000, 304, 5000, 16, '#8a5530')}${SCENE[name].map(([part, o, x, y, k]) => g(`translate(${x} ${y}) scale(${k})`, draw(o), `data-part="${part}"`)).join('')}</svg>`;
-
-  window.EnglishArt = { tile, alone, desk, scene, draw };
+  window.EnglishArt = { pic };
 })();
