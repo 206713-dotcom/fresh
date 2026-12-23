@@ -381,6 +381,9 @@ const faqs = [
   { id: 'showcase', k: 'showcase', q: 'What has Fresh made with AI?', kw: 'showcase made built with ai projects games send my build submit community makers how it was made',
     a: 'The Showcase has everything the community has made with AI: games, space worlds, 3D labs and study sites, with how each one was made. You can send in your own build there too.',
     links: [['Showcase', 'showcase/index.html'], ['Send us your build', 'showcase/index.html#send']] },
+  { id: 'build', k: 'build', q: 'How do I start building with AI?', kw: 'build with ai vibe coding learn to code make a game website never coded beginner first game roblox obby quests prompt',
+    a: 'Build with AI has nine short quests that take you from one sentence to your own game or website, even if you have never coded. You can run what you make right on the page.',
+    links: [['Build with AI', 'build-with-ai/index.html'], ['Build anything', 'build-with-ai/index.html#free-1']] },
   { id: 'jam', k: 'jam', q: 'What is Fresh Jam?', kw: 'jam game jam hackathon weekend build theme vote competition idea machine',
     a: 'Fresh Jam is a weekend where everyone gets the same theme and builds something with AI, then everyone plays the entries and votes. The page has the dates, the rules and an idea machine.',
     links: [['Fresh Jam', 'jam/index.html'], ['Get an idea', 'jam/index.html#ideas']] },
@@ -496,6 +499,7 @@ const pages = [
   ['space', 'Since 1958: Beyond', 'since-1958/index.html', 'An interactive 3D tour of NASA’s machines on the Moon, Mars and in deep space.'],
   ['atlas', 'Celestial Atlas', 'celestial-atlas/index.html', 'Planets, stars and galaxies in 3D, with IGCSE and A Level space physics lessons.'],
   ['showcase', 'Showcase', 'showcase/index.html', 'Everything the community has made with AI, how it was made, and where to send your own build.'],
+  ['build', 'Build with AI', 'build-with-ai/index.html', 'Nine short quests to your first game or website made with AI, for anyone who has never coded.'],
   ['jam', 'Fresh Jam', 'jam/index.html', 'Build something with AI in a weekend. Dates, rules and an idea machine.'],
 ].map(([id, name, url, desc]) => { if (!has(url)) throw new Error('page missing: ' + url); return { id, name, url, desc }; });
 

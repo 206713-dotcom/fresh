@@ -1,11 +1,11 @@
 // Fresh · the bar and footer shared by the community pages. Add to a page with
-//   <script src="../community/bar.js?v=1" data-page="showcase" defer></script>
+//   <script src="../community/bar.js?v=2" data-page="showcase" defer></script>
 // A new community page needs one line in PAGES: its folder, its name, one sentence. List it only once the page is in the repo.
 (() => {
   const PAGES = [
     ['showcase', 'Showcase', 'Everything we’ve made'],
     ['jam', 'Jam', 'Build something in a weekend'],
-    // ['build-with-ai', 'Build with AI', 'Never coded? Make your first game in ten minutes.'],   its own thread adds this with the page
+    ['build-with-ai', 'Build with AI', 'Never coded? Start here'],
   ];
   const me = document.currentScript, root = new URL('../', me.src).href, now = me.dataset.page;
   window.FreshCommunity = { PAGES, root };

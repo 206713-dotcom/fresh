@@ -48,6 +48,7 @@ The directory covers **13 subjects**. Some pages offer short worked examples. Th
 | If you want to… | Open |
 | --- | --- |
 | See everything the community has made with AI, and send in your own | [Showcase](https://gisfresh.me/showcase/) |
+| Make your first game or website with AI, step by step | [Build with AI](https://gisfresh.me/build-with-ai/) |
 | Build something in a weekend | [Fresh Jam](https://gisfresh.me/jam/) |
 | Compare all the subjects | [Subject directory](https://gisfresh.me/#subjects) |
 | Study cells, inheritance or ecology, or try Paper 6 practice | [Fresh Biology](https://gisfresh.me/subjects/biology.html) |
