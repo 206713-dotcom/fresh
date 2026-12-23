@@ -91,11 +91,10 @@
 
   /* ---------- start screen: the band calculator ---------- */
   const SK = [['L', 'Listening'], ['R', 'Reading'], ['W', 'Writing'], ['S', 'Speaking']];
-  const BANDS = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
-  let bandBuilt = false, bandAt = 6.5;
-  function bandShow(b) {   // the student stands on the step of this band; the arrows only move the picture, the calculator saves the target
-    const scene = $('#scene'); bandAt = b; $('#bandName').textContent = 'Band ' + (b % 1 ? b.toFixed(1) : b);
-    if (scene.firstChild) ART.moveTo(scene, b); else scene.innerHTML = ART.climb({ band: b });
+  let bandBuilt = false, picOn = null, picWalk = null;
+  function bandShow(b) {   // the picture on the first screen (js/wow.js, loaded the first time it is shown): the student climbs to the step of this band
+    if (picWalk) return picWalk.to(b); if (picOn) return;
+    picOn = document.createElement('script'); picOn.src = 'js/wow.js?v=1'; picOn.onload = () => { picWalk = window.IELTSWow.start($('#scene'), +$('#bandOverall').textContent || b); }; document.head.append(picOn);
   }
   function bandPaint() {
     const t = store.get('ielts.target', { L: 6.5, R: 6.5, W: 6, S: 6.5 }), fmt = b => (b % 1 ? b.toFixed(1) : String(b));
@@ -112,7 +111,6 @@
   }
   function startShow() {
     startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
-    if (!bandBuilt) FreshStart.scene({ order: BANDS, now: () => bandAt, set: bandShow });
     bandPaint();
     const last = BY[store.get('ielts.last', '')]; FreshStart.go(last && { href: '#' + last.id, code: last.code, title: last.title });
     FreshStart.cards([
@@ -124,7 +122,7 @@
   function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; }
   function paint() {
     $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('');
-    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b></a>`).join('');
+    $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}">${S.label}</a>`).join('');
   }
 
   /* ---------- what to study next: from the last practice test (the Test Room saves it) ---------- */
