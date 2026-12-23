@@ -34,38 +34,24 @@ addEventListener('dt-edition', () => { drawYear(); route(true); });
 /* ---------- start: the drawing sheet with the live lamp ---------- */
 function vStart() {
   document.title = 'Blueprint · Fresh Design & Technology';
-  const L = lessonsNow(), R = readMap(), done = L.filter(l => R[l.id]).length, M = mcqMap(), qs = mcqNow(), ans = qs.filter(q => M[q.id]).length, e = ed(), c = chosen();
-  const last = store.get(KEYS.ui, {}).last, lastL = last && D.byId[last] && inEd(D.byId[last]) ? D.byId[last] : null, next = lastL || L.find(l => !R[l.id]) || L[0], nextAt = next && !R[next.id] ? placeNow(next) : '';
-  const PARTS = window.DTHero ? window.DTHero.PARTS : [];
+  const L = lessonsNow(), R = readMap(), done = L.filter(l => R[l.id]).length, M = mcqMap(), qs = mcqNow(), e = ed(), c = chosen();
+  const last = store.get(KEYS.ui, {}).last, lastL = last && D.byId[last] && inEd(D.byId[last]) ? D.byId[last] : null, next = lastL || L.find(l => !R[l.id]) || L[0];
   const dly = dailyState(), mis = qs.filter(q => M[q.id] && !M[q.id].lastOk).length, due = window.FreshCards ? window.FreshCards.summary(KEYS.cards, cardsNow().map(x => x.id)).due : 0, dates = examDates();
   const pick = `<div class="ed-pick" role="radiogroup" aria-label="Your exam year">${Object.values(EDITIONS).map(x => `<button type="button" role="radio" data-ed="${x.key}" aria-checked="${c && x.key === e}"><span class="ed-k">I sit my exams in</span><b>${x.key === '2027' ? '2027' : '2028, 2029 or 2030'}</b><span class="ed-p">Paper 3 · ${x.p3 === 'Materials' ? 'Materials' : 'Resistant Materials'}</span></button>`).join('')}</div>
       <p class="ed-hint">Not sure? Year 11 in 2026–27 sits the 2027 exams. You can change this any time at the top of the page.</p>`;
   const card = (href, art, t, say, small) => `<a class="next-card" href="${href}" data-art="${art}"><b>${t}</b><span>${say}</span>${small ? `<small>${small}</small>` : ''}</a>`;
-  view.innerHTML = `<section class="home">
-   <div class="sheet home-sheet">
-    <div class="home-grid">
-     <div class="home-copy">
-      <p class="eyebrow">Design &amp; Technology · Materials</p>
-      <h1 class="home-h">Design it.<br>Make it.<br><em>Explain it.</em></h1>
-      <p class="lede">Every lesson in syllabus order, with exam questions marked as you go.</p>
-      ${c ? '' : pick}
-      <div class="home-go"><a class="btn is-start" href="#${next ? esc(next.id) : 'learn'}"><span>${lastL ? 'Continue' : 'Start here'}<small>${next ? esc(sheetNo(next) + ' · ' + next.title + (nextAt ? ' · ' + nextAt : '')) : 'All lessons'}</small></span>${ARROW}</a><a class="home-all" href="#learn">All ${plural(L.length, 'lesson')}</a></div>
-     </div>
-     <div class="home-model" id="hero">
-      <div class="hero-stage"><canvas class="hero-gl" role="img" aria-label="A desk lamp, drawn in 3D, that turns and comes apart into its ten numbered parts"></canvas><div class="hero-balloons"></div></div>
-      <div class="hero-ctl"><button type="button" class="chip" data-hero="explode" aria-pressed="false">Explode it</button><button type="button" class="chip" data-hero="turn" aria-pressed="false">Stop turning</button></div>
-      <p class="hero-say" aria-live="off"></p>
-      <details class="fold"><summary>Parts list</summary><table class="bom"><thead><tr><th scope="col">No.</th><th scope="col">Part</th><th scope="col">Material</th><th scope="col" class="bom-how">Process</th></tr></thead>
-       <tbody>${PARTS.map(p => `<tr data-bom="${p.no}" tabindex="0"><td>${p.no}</td><th scope="row">${esc(p.name)}</th><td>${esc(p.mat)}</td><td class="bom-how">${esc(p.how)}</td></tr>`).join('')}</tbody></table></details>
-     </div>
-    </div>
-    <dl class="title-block">
-     <div><dt>Exam year</dt><dd>${esc(EDITIONS[e].label)}</dd></div>
-     <div><dt>Lessons done</dt><dd>${done} of ${L.length}</dd></div>
-     <div><dt>Questions tried</dt><dd>${ans} of ${qs.length}</dd></div>
-     ${dates.map(d => `<div><dt>${esc(d.t)}</dt><dd>${d.n > 1 ? d.n + ' days to go' : d.n === 1 ? 'Tomorrow' : d.n === 0 ? 'Today' : 'Done'}</dd></div>`).join('')}
-    </dl>
-   </div>
+  const papers = PAPERS().map(p => `<a href="#learn/${p.key}">${esc(p.title.split(' · ')[0])}</a>`).join('');
+  view.innerHTML = `<section class="wow lamp-wow" aria-labelledby="home-h"><div class="wow-scene" id="hero" aria-hidden="true"><canvas class="lamp-gl"></canvas><span class="lamp-name"></span></div>
+    <div class="wow-copy">
+     <p class="wow-label">Design &amp; Technology · Materials</p>
+     <h1 id="home-h">Design it.<br>Make it.<br><em>Explain it.</em></h1>
+     <p class="wow-line">Every lesson in syllabus order, with exam questions marked as you go.</p>
+     <a class="wow-go" href="#${next ? esc(next.id) : 'learn'}"><span>${lastL && next ? `<b>Carry on</b> <i>${esc(next.title)}</i>` : '<b>Start learning</b>'}</span></a>
+     <nav class="wow-pick" aria-label="Papers">${papers}<a href="#a-level">A Level</a></nav>
+    </div></section>
+  <section class="home">
+   ${c ? '' : pick}
+   <p class="home-line"><span><b>${done} of ${L.length}</b> lessons done</span>${dates.map(d => `<span>${esc(d.t)}: <b>${d.n > 1 ? d.n + ' days to go' : d.n === 1 ? 'tomorrow' : d.n === 0 ? 'today' : 'done'}</b></span>`).join('')}</p>
    <h2 class="sec-h">Today</h2>
    <div class="home-next">
     ${card('#practise/mcq/daily', 'tick', dly.done ? 'Today’s 10 done ✓' : 'Today’s 10', dly.done ? 'Come back tomorrow, or do another set.' : 'Ten questions picked for you.', dly.streak ? plural(dly.streak, 'day') + ' streak' : '')}
@@ -76,12 +62,9 @@ function vStart() {
    <p class="home-also"><span>More:</span> <a href="#practise"><b>All questions</b></a><a href="#exams"><b>Exams &amp; mocks</b></a><a href="#lab"><b>Workshop</b></a><a href="#films"><b>Films</b></a><a href="#a-level"><b>A Level</b></a><a href="#me/profile"><b>Move my progress to another device</b></a></p>
   </section>`;
   const yp = view.querySelector('.ed-pick'); if (yp) yp.addEventListener('click', ev => { const b = ev.target.closest('[data-ed]'); if (b) setEd(b.dataset.ed); });
-  // a tap on a parts-list row lights that part, as hovering does with a mouse
-  view.querySelector('.bom').addEventListener('click', ev => { const tr = ev.target.closest('tr[data-bom]'); if (tr) tr.focus({ preventScroll: true }); });
-  // three.js (600 KB) loads only when the lamp is near the screen and the page has been drawn
-  const host = $('#hero');
-  if (window.DTHero) whenNear(host, () => idle(() => { if (!host.isConnected) return; host.classList.add('is-loading'); loadThree().then(() => { if (host.isConnected) { host.classList.remove('is-loading'); cleanups.push(window.DTHero.mount(host)); } }).catch(() => host.classList.add('no-gl')); }, 1200), '150px');
-  else host.classList.add('no-gl');
+  // three.js (600 KB) comes after the words are on the screen
+  const host = $('#hero'); if (window.WOW) window.WOW.find();
+  if (window.DTHero) whenNear(host, () => idle(() => { if (host.isConnected) loadThree().then(() => { if (host.isConnected) cleanups.push(window.DTHero.mount(host)); }).catch(() => host.classList.add('no-gl')); }, 500), '150px'); else host.classList.add('no-gl');
 }
 // a question of the day: the same one all day, from the chosen year's bank
 function qod() {
