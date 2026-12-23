@@ -1068,7 +1068,7 @@
   // in their caches) and links to their pages. It never downloads them.
   const OTHER = [
     { name: 'Economics marker', cache: 'ecbiz-economics-qwen-v1', parts: 11, re: /model\.part-\d{2}$/, url: 'subjects/economics/index.html#practice', open: 'Open Economics exam practice' },
-    { name: 'Business marker', cache: 'ecbiz-business-qwen3-gguf-v1', parts: 13, re: /model\.part-\d{2}$/, url: 'subjects/business/learn/index.html#tool/marker', open: 'Open the Business AI marker' },
+    { name: 'Business marker', cache: 'ecbiz-business-qwen3-gguf-v2', parts: 13, re: /model\.part-\d{2}$/, url: 'subjects/business/learn/index.html#tool/marker', open: 'Open the Business AI marker' },
   ];
   async function otherState(o) {
     try {
