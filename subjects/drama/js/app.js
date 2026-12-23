@@ -2,8 +2,9 @@
    Stages follow the 0411 syllabus: Elements, Performance, Design, Script, Devising, Exam & coursework.
    Lessons are text in src/*.txt (format at the top of js/parse.js); data/tree.json is the lesson list (build.mjs).
    {1:61} or {2:29-44} in a lesson is a line of one of the two original extracts (src/extract<n>.txt, numbered by js/extract.js): it links there.
-   Laid out like Chemistry (../format.css): white header cards with a picture, topics as blocks, lessons in three columns.
-   Hash routes: #drama (the course; #start leads there too), #elements …, #elements-t2 (a topic), #e2-4 (a lesson), #extracts, #extract/1[/<line>],
+   Laid out like Chemistry (../format.css), dressed as a theatre (css/house.css): a lit stage scene heads every page, and the course is the programme,
+   its six parts the acts and their topics the scenes. Moving between lessons is ../nav.js (FreshNav).
+   Hash routes: #drama (the course; #start leads there too), #course (the same page, at the programme), #elements …, #elements-t2 (a topic), #e2-4 (a lesson), #extracts, #extract/1[/<line>],
    #rehearse[/1[/0]] (js/rehearse.js), #notebook[/x1|x2|dv] (js/studio.js), #mocks, #mock/<paper>[/marks] (js/mock.js), #glossary, #flashcards, #about, #diagrams, #fig/<id>.
    Saved in this browser only: dr.done (finished lessons), dr.last, dr.cards (flashcards), dr.q {lesson: [questions answered]}
    (the Planner counts these), dr.notes {extract: {line: note}}, dr.book (the notebook), dr.reh and dr.rehset (Rehearse a part) and dr.mock.<paper>. */
@@ -11,7 +12,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../../', V = '6', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfYV1USCUhzJ-70F1oUxAFJ9J42jsDEeH8C8OhPeyzFAtFntg/viewform';
+  const FRESH_HOME = '../../', V = '7', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfYV1USCUhzJ-70F1oUxAFJ9J42jsDEeH8C8OhPeyzFAtFntg/viewform';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar'), menu = $('#menu'), KW = window.DramaKw;
   let IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], FIGS = {}, FIGL = [], files = {}, CUR = null, cleanups = [];
@@ -79,7 +80,6 @@
   }
   const allData = () => Promise.all(IDX.stages.map(stageData));
   const here = h => decodeURIComponent(location.hash.slice(1)) === h;
-  const stageDone = S => S.all.filter(l => done.has(l.id)).length;
   const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
   const allWords = () => { const seen = new Set(); return ALL.flatMap(L => (L.defs || []).map(d => ({ ...d, L }))).filter(w => { const k = w.term.toLowerCase(); return !seen.has(k) && seen.add(k); }); };
   const scripts = {};
@@ -92,10 +92,11 @@
   }
 
   /* ---------- pictures and headers: a drawn scene for every lesson (js/scenes.js) ---------- */
-  const pic = (id, cls) => window.DramaScene ? window.DramaScene.art(id, cls || 'qa') : '';
-  // the top of every page: where you are, then a white card with the scene at its right
-  const setHead = (scene, o) => `${o.crumbs ? crumbs(o.crumbs) : ''}<header class="page-head has-qa${o.cls ? ' ' + o.cls : ''}"${o.hue ? ` style="${o.hue}"` : ''}>${pic(scene)}${o.kicker ? `<p class="kicker">${o.kicker}</p>` : ''}<h1>${o.h1}</h1>${o.lead || ''}</header>`;
-  const meta = (d, n) => `<div class="stage-meta"><span>${d} of ${n} lessons done</span><div class="meter"><i style="--v:${pc(d, n)}%"></i></div></div>`;
+  const pic = (id, cls) => window.DramaScene ? window.DramaScene.art(id, cls) : '';
+  // the top of every page: where you are, then the lit stage with the scene at its right
+  const setHead = (scene, o) => `${o.crumbs ? crumbs(o.crumbs) : ''}<header class="page-head has-qa${o.cls ? ' ' + o.cls : ''}"${` style="${o.hue ? o.hue + ';' : ''}--floor:${window.DramaScene ? window.DramaScene.floorOf(scene) : '#2a1f33'}"`}>${pic(scene, 'band')}${o.kicker ? `<p class="kicker">${o.kicker}</p>` : ''}<h1>${o.h1}</h1>${o.lead || ''}</header>`;
+  const meta = ls => { const d = ls.filter(l => done.has(l.id)).length; return `<div class="stage-meta"><span>${d} of ${ls.length} lessons done</span><div class="lamps" aria-hidden="true">${ls.map(l => `<i${done.has(l.id) ? ' class="on"' : ''}></i>`).join('')}</div></div>`; };   // a footlight for each lesson, lit when it is done
+  const act = S => IDX.stages.indexOf(S) + 1;
   const STAGE_PIC = { el: 'e2-1', pf: 'p1-1', de: 'd2-2', sc: 's1-1', dv: 'v1-2', ex: 'x1-2' };
 
   /* ---------- views ---------- */
@@ -104,7 +105,7 @@
 
   function vAbout() {
     document.title = 'About · Drama | Fresh';
-    view.innerHTML = `<div class="page">${setHead('v2-3', { crumbs: [['#drama', 'Drama'], ['', 'About']], kicker: 'About', h1: 'About Drama on Fresh', lead: '<p>Lessons for Cambridge IGCSE Drama 0411, for exams from 2025 to 2028. Each one ends in something to do on your feet, then Check yourself.</p>' })}
+    view.innerHTML = `<div class="page">${setHead('v2-3', { crumbs: [['#course', 'Drama'], ['', 'About']], kicker: 'About', h1: 'About Drama on Fresh', lead: '<p>Lessons for Cambridge IGCSE Drama 0411, for exams from 2025 to 2028. Each one ends in something to do on your feet, then Check yourself.</p>' })}
       <div class="sheet prose">
         <h2>How it is organised</h2>
         <ul>${IDX.stages.map(s => `<li><a href="#${s.hash}"><strong>${s.label}: ${esc(s.name)}</strong></a>: ${esc(s.sub)}. ${plural(s.all.length, 'lesson')}.</li>`).join('')}</ul>
@@ -114,47 +115,50 @@
   }
 
   const rows = ls => `<ol class="lect-list">${ls.map(l => { const d = done.has(l.id); return `<li><a href="#${l.id}"><span class="tick${d ? ' is-done' : ''}">${d ? TICK : ''}</span><b>${l.code}</b><span>${esc(l.title)}</span></a></li>`; }).join('')}</ol>`;
+  // an act of the programme: its scene, then its topics as Scene 1, 2, 3 with their lessons
+  const actCard = S => `<section class="act panel" style="${hue(S)}"><a class="act-pic" href="#${S.hash}" tabindex="-1" aria-hidden="true">${pic(STAGE_PIC[S.id])}</a><div class="act-main"><p class="act-n">Act ${act(S)}</p><h2><a href="#${S.hash}">${esc(S.name)}</a></h2>${S.topics.map(T => `<h3><a href="#${T.hash}"><small>Scene ${T.n}</small>${esc(T.title)}</a></h3>${rows(T.lectures)}`).join('')}</div></section>`;
   const block = (S, scene, n, href, name, ls) => `<section class="topic panel" style="${hue(S)}"><div class="topic-no">${pic(scene)}<b>${n}</b></div><div class="topic-main"><h2><a href="#${href}">${esc(name)}</a><small>${plural(ls.length, 'lesson')}</small></h2>${rows(ls)}</div></section>`;
   const cta = (href, scene, S, name, text) => `<a class="ps-cta-card panel" href="${href}" style="--hue:var(--${S})">${pic(scene)}<b>${name}</b><span>${text}</span></a>`;
   // the course: its six parts with their lessons, the tools, and where the marks are
   function vHome() {
     document.title = 'Drama | Fresh';
-    const last = BY[store.get('dr.last', '')], d = ALL.filter(l => done.has(l.id)).length;
+    const last = BY[store.get('dr.last', '')];
     const MARKS = [['x1-1', '80', 'Written exam', '2 h 30 min, 40% of the IGCSE'], ['x2-1', '35', 'Individual performance', 'A published play, up to 3 minutes'], ['x2-2', '35', 'Group performance', 'A published play, 2 to 6 people'], ['x2-3', '50', 'Group devised piece', 'Your own drama, 2 to 6 people']];
     const go = last || ALL[0];
     view.innerHTML = `<section class="wow" aria-labelledby="dr-title"><div class="wow-scene" aria-hidden="true"><canvas class="th-stage"></canvas></div>
       <div class="wow-copy"><p class="wow-label">Cambridge IGCSE</p><h1 id="dr-title">Drama</h1><p class="wow-line">Make a choice, then say why it works.</p>
         <a class="wow-go" href="#${go.id}"><span>${last ? `<b>Carry on</b> <i>${esc(last.title)}</i>` : 'Start learning'}</span>${ARROW}</a>
         <nav class="wow-pick" aria-label="Parts of the course">${IDX.stages.map(S => `<a href="#${S.hash}">${S.label}</a>`).join('')}</nav></div></section>
-    <div class="page"><div class="home-meta">${meta(d, ALL.length)}<a class="chip" href="../key-notes/#drama">Key notes ${ARROW}</a></div>
-      ${IDX.stages.map((S, i) => block(S, STAGE_PIC[S.id], i + 1, S.hash, S.name, S.all)).join('')}
+    <div class="page is-home"><section class="prog" id="programme"><header><h2>The programme</h2><p>Six acts, ${ALL.length} lessons, in the order of the syllabus</p>${meta(ALL)}<a class="chip" href="../key-notes/#drama">Key notes ${ARROW}</a></header>
+      <div class="acts">${IDX.stages.map(actCard).join('')}</div></section>
       <div class="ps-cta">${cta('#extracts', 's1-2', 'sc', 'Practice extracts', 'Two original scenes with numbered lines and notes.')}${cta('#rehearse', 'p3-2', 'pf', 'Rehearse a part', 'The other parts are read aloud and wait for your lines.')}${cta('#mocks', 'x1-1', 'ex', 'Mock papers', 'Two full papers out of 80, with a mark scheme.')}${cta('#notebook', 's2-1', 'dv', 'Notebook', 'Your real extracts and your devised piece.')}</div>
       <section class="panel marks" aria-label="Where the 200 marks are"><h2>Where the 200 marks are</h2><div>${MARKS.map(([h, w, t, x]) => `<a href="#${h}"><b>${w}</b><span>${t}<small>${x}</small></span></a>`).join('')}</div>
         <details class="how"><summary>How the exam works</summary><p>The written exam lasts 2 hours 30 minutes and is out of 80. It is on two extracts your school receives beforehand, and on your devised piece. Section A has up to eight questions on Extract 1 (30 marks). Section B is on Extract 2: one 10-mark question, then one 15-mark question from a choice of two. Section C asks two questions about your own devised piece (25 marks).</p><p>The coursework is out of 120: one individual performance and one group performance from published plays, and one group devised piece.</p></details></section>
     </div>`;
     script('js/theatre.js').then(ok => { const w = $('.wow', view); if (ok && w) window.DramaTheatre.mount(w); });
+    if (here('course')) { const g = $('#programme', view); if (g) g.scrollIntoView({ behavior: 'instant', block: 'start' }); }
   }
 
   // a lesson as a card on its topic's page: number, title, one sentence, up to four of its ideas
-  const lcard = l => `<a class="lcard panel" href="#${l.id}"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${ideas(l)}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.q, 'question')}</span></div></a>`;
+  const lcard = l => `<a class="lcard panel" href="#${l.id}"><div class="lcard-pic">${pic(l.id)}${done.has(l.id) ? `<span class="stamp">${TICK} Done</span>` : ''}</div><h3><b>${l.code}</b>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${ideas(l)}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.q, 'question')}</span></div></a>`;
   const ideas = l => (l.secs || []).slice(0, 4).map(x => `<li>${inline(x)}</li>`).join('');
   const steps = (what, prev, next) => `<nav class="lect-nav" aria-label="${what}s">${prev ? `<a href="#${prev[0]}"><small>Previous ${what.toLowerCase()}</small><b>${esc(prev[1])}</b></a>` : '<span></span>'}${next ? `<a href="#${next[0]}"><small>Next ${what.toLowerCase()}</small><b>${esc(next[1])}</b></a>` : '<span></span>'}</nav>`;
   function vStage(S) {
     document.title = `${S.label} · Drama | Fresh`;
     const i = IDX.stages.indexOf(S), to = X => X && [X.hash, X.name];
-    view.innerHTML = `<div class="page" style="${hue(S)}"><div class="stage-head">${setHead(STAGE_PIC[S.id], { crumbs: [['#drama', 'Drama'], ['', S.label]], kicker: esc(S.years), h1: esc(S.name), lead: `<p>${esc(S.sub)}. ${esc(S.source)}</p>${S.id === 'ex' ? `<div class="hm-row"><a class="chip" href="#mocks">Mock papers ${ARROW}</a></div>` : ''}` })}${meta(stageDone(S), S.all.length)}</div>
-      ${S.topics.map(T => block(S, T.lectures[0].id, T.n, T.hash, T.title, T.lectures)).join('')}
+    view.innerHTML = `<div class="page" style="${hue(S)}"><div class="stage-head">${setHead(STAGE_PIC[S.id], { crumbs: [['#course', 'Drama'], ['', S.label]], kicker: `Act ${act(S)} · ${esc(S.years)}`, h1: esc(S.name), lead: `<p>${esc(S.sub)}. ${esc(S.source)}</p>${S.id === 'ex' ? `<div class="hm-row"><a class="chip" href="#mocks">Mock papers ${ARROW}</a></div>` : ''}` })}${meta(S.all)}</div>
+      ${S.topics.map(T => block(S, (T.lectures[1] || T.lectures[0]).id, T.n, T.hash, T.title, T.lectures)).join('')}
       ${steps('Part', to(IDX.stages[i - 1]), to(IDX.stages[i + 1]))}
     </div>`;
   }
 
   function vTopic(T) {
-    const S = T.stage, i = S.topics.indexOf(T), to = X => X && [X.hash, `${X.n} · ${X.title}`];
+    const S = T.stage, TS = IDX.stages.flatMap(X => X.topics), i = TS.indexOf(T), to = X => X && [X.hash, X.title];
     document.title = `${T.title} · Drama | Fresh`;
-    view.innerHTML = `<div class="page" style="${hue(S)}">${setHead(T.lectures[0].id, { crumbs: [['#drama', 'Drama'], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]], kicker: `${S.label} · Topic ${T.n}`, h1: esc(T.title), lead: `<p>${plural(T.lectures.length, 'lesson')} and ${T.lectures.reduce((a, l) => a + l.ns, 0)} ideas. Work through them in order.</p>` })}
+    view.innerHTML = `<div class="page" style="${hue(S)}">${setHead(T.lectures[0].id, { crumbs: [['#course', 'Drama'], ['#' + S.hash, S.label], ['', T.title]], kicker: `Act ${act(S)}, Scene ${T.n}`, h1: esc(T.title), lead: `<p>${plural(T.lectures.length, 'lesson')} and ${T.lectures.reduce((a, l) => a + l.ns, 0)} ideas. Work through them in order.</p>` })}
       <div class="cards">${T.lectures.map(lcard).join('')}</div>
       <div class="hm-row after"><a class="chip" href="#flashcards" data-fcs="${S.id}">Practise with ${S.label} flashcards ${ARROW}</a><a class="chip" href="#mocks">Mock papers</a></div>
-      ${steps('Topic', to(S.topics[i - 1]), to(S.topics[i + 1]))}
+      ${steps('Topic', to(TS[i - 1]), to(TS[i + 1]))}
     </div>`;
     stageData(S).then(() => { if (here(T.hash)) $$('[data-secs]', view).forEach(ul => { const l = BY[ul.dataset.secs]; if (l && !ul.children.length) ul.innerHTML = ideas(l); }); }).catch(() => { });
   }
@@ -169,14 +173,17 @@
     return h;
   }
 
+  // the lesson bar, the last card and the arrow keys (../nav.js)
+  const step = l => l && { href: '#' + l.id, code: l.code, title: l.title, pic: pic(l.id) };
+  function goNav(L, prev, next) { const T = L.topic; if (window.FreshNav) window.FreshNav.lesson({ up: { href: '#' + T.hash, title: T.title }, code: L.code, title: L.title, list: T.lectures.map(l => ({ href: '#' + l.id, code: l.code, title: l.title, done: done.has(l.id), on: l === L })), prev: step(prev), next: step(next) }); }
   async function vLecture(L) {
-    const S = L.stage, T = L.topic, k = S.all.indexOf(L), prev = S.all[k - 1], next = S.all[k + 1]; store.set('dr.last', L.id); CUR = null;
+    const S = L.stage, T = L.topic, k = ALL.indexOf(L), prev = ALL[k - 1], next = ALL[k + 1]; store.set('dr.last', L.id); CUR = null;
     document.title = `${L.title} · Drama | Fresh`;
-    const side = `<aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel"><h4>${S.label} · Topic ${T.n}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"${l === L ? ' aria-current="page"' : ''}><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 class="next">Go to</h4><a class="one" href="#${T.hash}">Topic ${T.n} overview</a><a class="one" href="#${S.hash}">All ${S.label} topics</a><a class="one" href="#extracts">Practice extracts</a></div></aside>`;
-    view.innerHTML = `<div class="lecture" style="${hue(S)}">${side}<article class="sheet">${crumbs([['#drama', 'Drama'], ['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
-      <header class="lect-head has-qa">${pic(L.id)}<div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.ns, 'idea')}</span><span>${plural(L.q, 'question')}</span></div><h1>${esc(L.title)}</h1><div class="first-look"><span class="lbl">First look</span><span id="firstLook">Loading the lesson…</span></div></header><div id="lectBody"></div></article>
+    const side = `<aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel"><h4>${esc(T.title)}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"${l === L ? ' aria-current="page"' : ''}><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 class="next">Go to</h4><a class="one" href="#${S.hash}">All of ${S.label}</a><a class="one" href="#course">The programme</a><a class="one" href="#extracts">Practice extracts</a></div></aside>`;
+    view.innerHTML = `<div class="lecture" style="${hue(S)}">${side}<article class="sheet has-band">
+      <header class="lect-head band-head" style="--floor:${window.DramaScene ? window.DramaScene.floorOf(L.id) : '#2a1f33'}">${pic(L.id, 'band')}${crumbs([['#course', 'Drama'], ['#' + S.hash, S.label], ['#' + T.hash, T.title], ['', L.code]])}<h1>${esc(L.title)}</h1><p class="lect-tags"><span>${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.q, 'question')}</span></p></header><div class="first-look"><span class="lbl">First look</span><span id="firstLook">${esc(L.blurb || '')}</span></div><div id="lectBody"></div></article>
       <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel" id="tocBox"><h4>In this lesson</h4></div></aside></div>`;
-    let rec;
+    goNav(L, prev, next); let rec;
     try { rec = (await lectData(L))[L.id]; } catch (e) { rec = null; }
     if (!here(L.id)) return;
     if (!rec) { $('#firstLook').innerHTML = 'This lesson did not load. Check your connection and <a href="#' + L.id + '" data-act="retry">try again</a>.'; return; }
@@ -194,8 +201,8 @@
       ${L.q ? `<section class="block" id="quizBlock"><h2>Check yourself</h2><p class="sub">Original questions in the style of the Cambridge papers, marked here on your device.</p><div class="quiz">${quizHtml(rec)}</div></section>` : ''}
       <div class="done-row"><p>${isDone ? 'You have finished this lesson.' : 'Read it, learnt the terms, tried the questions?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <p class="report-row">${reportBtn(`Lesson ${S.label} ${L.code}: ${L.title}`)}</p>
-      <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${prev.code} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${next.code} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${S.label}</small><b>Back to all topics</b></a>`}</nav>`;
-    figsUp(() => here(L.id));
+      <div data-fn-end></div>`;
+    goNav(L, prev, next); figsUp(() => here(L.id));
     if (window.IntersectionObserver) {
       const links = $$('.rail.toc a'), io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { const n = e.target.dataset.secno; links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === n)); } }); }, { rootMargin: '-80px 0px -70% 0px' });
       $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect());
@@ -207,7 +214,7 @@
     document.title = 'Diagrams and tools · Drama | Fresh';
     const nS = FIGL.filter(x => x.k === 'sim').length;
     const draw = only => { $('#figList', view).innerHTML = IDX.stages.map(S => { const fs = S.all.flatMap(L => (L.fg || []).map(x => FIGS[x[0]])).filter(x => !only || x.k === only); return fs.length ? `<section class="fg-stage" style="${hue(S)}"><h2>${esc(S.name)}</h2><div class="ps-topics">${fs.map(x => `<a class="ps-topic panel" href="#fig/${x.id}">${pic(x.L.id)}<b>${esc(x.t)}</b><small>${x.k === 'sim' ? 'Tool' : 'Diagram'} · ${x.L.code} ${esc(x.L.title)}</small></a>`).join('')}</div></section>` : ''; }).join(''); };
-    view.innerHTML = `<div class="page">${setHead('d2-2', { hue: '--hue:var(--de)', crumbs: [['#drama', 'Drama'], ['', 'Diagrams and tools']], kicker: 'Move it, light it, hear it', h1: 'Diagrams and tools', lead: '<p>Every one sits in its lesson too. On a labelled diagram, press Hide labels to test yourself.</p>' })}
+    view.innerHTML = `<div class="page">${setHead('d2-2', { hue: '--hue:var(--de)', crumbs: [['#course', 'Drama'], ['', 'Diagrams and tools']], kicker: 'Move it, light it, hear it', h1: 'Diagrams and tools', lead: '<p>Every one sits in its lesson too. On a labelled diagram, press Hide labels to test yourself.</p>' })}
       <div class="fg-filter" role="group" aria-label="Show"><button type="button" class="chip" data-only="" aria-pressed="true">All ${FIGL.length}</button><button type="button" class="chip" data-only="sim" aria-pressed="false">Tools ${nS}</button><button type="button" class="chip" data-only="dia" aria-pressed="false">Diagrams ${FIGL.length - nS}</button></div>
       <div id="figList"></div></div>`;
     draw('');
@@ -217,7 +224,7 @@
     const x = FIGS[id]; if (!x) return vFigs();
     const L = x.L, S = L.stage, k = FIGL.indexOf(x), prev = FIGL[k - 1], next = FIGL[k + 1];
     document.title = `${x.t} · Drama | Fresh`;
-    view.innerHTML = `<div class="page fig-page" style="${hue(S)}">${setHead(L.id, { cls: 'is-slim', crumbs: [['#drama', 'Drama'], ['#diagrams', 'Diagrams and tools'], ['', `${S.label} ${L.code}`]], h1: esc(x.t), lead: `<p>From the lesson <a href="#${L.id}">${L.code} ${esc(L.title)}</a>.</p>` })}
+    view.innerHTML = `<div class="page fig-page" style="${hue(S)}">${setHead(L.id, { cls: 'is-slim', crumbs: [['#course', 'Drama'], ['#diagrams', 'Diagrams and tools'], ['', `${S.label} ${L.code}`]], h1: esc(x.t), lead: `<p>From the lesson <a href="#${L.id}">${L.code} ${esc(L.title)}</a>.</p>` })}
       <div class="sheet fig-sheet">${figHolder(id, L.id)}</div>
       <nav class="lect-nav" aria-label="Diagrams">${prev ? `<a href="#fig/${prev.id}"><small>Previous</small><b>${esc(prev.t)}</b></a>` : '<span></span>'}${next ? `<a href="#fig/${next.id}"><small>Next</small><b>${esc(next.t)}</b></a>` : `<a href="#diagrams"><small>That was the last one</small><b>All diagrams</b></a>`}</nav></div>`;
     figsUp(() => here('fig/' + id));
@@ -237,7 +244,7 @@
   /* ---------- glossary: every term on the site ---------- */
   function vGloss() {
     document.title = 'Glossary · Drama | Fresh';
-    view.innerHTML = `<div class="page">${setHead('p2-1', { hue: '--hue:var(--pf)', crumbs: [['#drama', 'Drama'], ['', 'Glossary']], h1: 'Glossary', lead: '<p>Every term, in one list. Using the right word is worth marks, and each one links to the lesson that explains it.</p>' })}
+    view.innerHTML = `<div class="page">${setHead('p2-1', { hue: '--hue:var(--pf)', crumbs: [['#course', 'Drama'], ['', 'Glossary']], h1: 'Glossary', lead: '<p>Every term, in one list. Using the right word is worth marks, and each one links to the lesson that explains it.</p>' })}
       <div class="filterbar"><input id="gq" type="search" placeholder="Filter: proxemics, gobo, subtext…" aria-label="Filter the glossary"><a class="chip" href="#flashcards">Practise as flashcards</a></div>
       <div class="voc-list" id="glist"><p class="def-wait">Loading the terms…</p></div></div>`;
     allData().then(() => {
@@ -253,7 +260,7 @@
   let fcStage = '';   // the part a topic's page asked for
   function vCards() {
     document.title = 'Flashcards · Drama | Fresh';
-    view.innerHTML = `<div class="page">${setHead('e1-2', { hue: '--hue:var(--el)', crumbs: [['#drama', 'Drama'], ['', 'Flashcards']], h1: 'Flashcards', lead: '<p>Say what the term means, then flip. A card you miss comes back after a few others; one you know waits longer.</p>' })}
+    view.innerHTML = `<div class="page">${setHead('e1-2', { hue: '--hue:var(--el)', crumbs: [['#course', 'Drama'], ['', 'Flashcards']], h1: 'Flashcards', lead: '<p>Say what the term means, then flip. A card you miss comes back after a few others; one you know waits longer.</p>' })}
       <div class="fc-opts"><select id="fcStage" aria-label="Which part"><option value="">All parts</option>${IDX.stages.map(S => `<option value="${S.id}">${S.label}: ${esc(S.name)}</option>`).join('')}</select></div>
       <div id="fcHost"><p class="def-wait">Loading the cards…</p></div></div>`;
     allData().then(() => {
@@ -324,15 +331,16 @@
       if (on) earn(10, 'Lesson completed', 'lecture:' + id);
       act.textContent = on ? 'Done ✓ (undo)' : 'Mark as done'; act.classList.toggle('ghost', on); act.previousElementSibling.textContent = on ? 'You have finished this lesson.' : 'Read it, learnt the terms, tried the questions?';
       $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); });
+      const k = ALL.indexOf(CUR.L); goNav(CUR.L, ALL[k - 1], ALL[k + 1]);
     }
   });
   /* ---------- router ---------- */
   function route() {
     let h = decodeURIComponent(location.hash.slice(1));
     cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeMenu(); document.title = 'Drama | Fresh';
-    let st = null;
+    let st = null; if (window.FreshNav && !BY[h]) window.FreshNav.page(); if (h !== 'course') window.scrollTo({ top: 0, behavior: 'instant' });
     if (/^a-level(\/|$)/.test(h)) return;   // ../a-level/embed.js shows these
-    if (!h || h === 'start' || h === 'drama') vHome(); else if (h === 'about') vAbout(); else if (h === 'glossary') vGloss(); else if (h === 'flashcards') vCards();
+    if (!h || h === 'start' || h === 'drama' || h === 'course') vHome(); else if (h === 'about') vAbout(); else if (h === 'glossary') vGloss(); else if (h === 'flashcards') vCards();
     else if (h === 'diagrams') vFigs(); else if (h.startsWith('fig/')) vFig(h.slice(4));
     else if (h === 'extracts' || h.startsWith('extract/') || /^notebook(\/|$)/.test(h)) vTool(h, 'studio', 'DramaStudio');
     else if (/^rehearse(\/|$)/.test(h)) vTool(h, 'rehearse', 'DramaRehearse');
@@ -341,7 +349,6 @@
     $$('#tabs a').forEach(a => { const on = a.getAttribute('href') === '#' + st; a.classList.toggle('is-on', on); if (on) { const n = a.parentElement; if (n.scrollWidth > n.clientWidth + 4) n.scrollLeft = a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; } });
     const page = h.split('/')[0].replace(/^extract$/, 'extracts').replace(/^mock$/, 'mocks').replace(/^fig$/, 'diagrams') || 'drama';
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', page === a.dataset.tool)); $$('a', menu).forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + page));
-    window.scrollTo(0, 0);
   }
 
   /* ---------- the menu: everything the bar has no room for ---------- */

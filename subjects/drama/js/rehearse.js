@@ -15,7 +15,7 @@
 
   function choose(h) {
     const S = root.DramaScene, saved = h.store.get('dr.reh', {});
-    h.view.innerHTML = `<div class="page">${h.setHead('p3-2', { hue: '--hue:var(--pf)', crumbs: [['#drama', 'Drama'], ['', 'Rehearse a part']], kicker: 'Practise alone', h1: 'Rehearse a part', lead: '<p>Choose a character. Everybody else is read aloud by your device, and the scene waits when it is your line. Speak it out loud, on your feet.</p>' })}
+    h.view.innerHTML = `<div class="page">${h.setHead('p3-2', { hue: '--hue:var(--pf)', crumbs: [['#course', 'Drama'], ['', 'Rehearse a part']], kicker: 'Practise alone', h1: 'Rehearse a part', lead: '<p>Choose a character. Everybody else is read aloud by your device, and the scene waits when it is your line. Speak it out loud, on your feet.</p>' })}
       ${[1, 2].map(n => { const X = h.X[n], who = parts(X); return `<section class="tp" style="--hue:var(--${n === 1 ? 'de' : 'el'})"><header><h2>${h.esc(X.title)}</h2><small>${h.esc(X.kind)}</small></header><div class="rh-cast">${who.map((w, i) => { const k = saved[`${n}/${i}`], c = X.who.find(x => x[0] === w.n); return `<a class="ps-cta-card panel" href="#rehearse/${n}/${i}">${S.cast([w.n], { h: 172, w: 170, top: 92 })}<b>${h.esc(nice(w.n))}</b><span>${h.esc(c ? c[1] : '')}</span><span class="rh-n">${h.plural(w.c, 'line')} to say${k ? `, played ${k[0] === 1 ? 'once' : k[0] + ' times'}` : ''}</span></a>`; }).join('')}</div></section>`; }).join('')}
       <p class="report-row">${h.reportBtn('Rehearse a part')}</p></div>`;
   }
@@ -25,7 +25,7 @@
   function play(h, n, me) {
     const X = h.X[n], P = parts(X), ME = P[me].n, key = `${n}/${me}`, names = P.map(p => p.n), $ = h.$, set = Object.assign({ show: 'full', dirs: false, rate: 1 }, h.store.get('dr.rehset', {}));
     const B = X.blocks.map(b => ({ who: b.who, dir: b.dir, a: b.lines[0][0], t: b.lines.map(l => l[1]).join(' ') })), peeked = new Set(); let at = 0, on = false, run = 0, timer = 0, dead = false, silent = !speech, VO = null;
-    h.view.innerHTML = `<div class="page rh" style="--hue:var(--${n === 1 ? 'de' : 'el'})">${h.setHead(n === 1 ? 'x1-2' : 'x1-3', { cls: 'is-slim', crumbs: [['#drama', 'Drama'], ['#rehearse', 'Rehearse a part'], ['', X.title]], h1: `You are ${h.esc(nice(ME))}` })}
+    h.view.innerHTML = `<div class="page rh" style="--hue:var(--${n === 1 ? 'de' : 'el'})">${h.setHead(n === 1 ? 'x1-2' : 'x1-3', { cls: 'is-slim', crumbs: [['#course', 'Drama'], ['#rehearse', 'Rehearse a part'], ['', X.title]], h1: `You are ${h.esc(nice(ME))}` })}
       <section class="rh-stage"><div class="rh-people">${root.DramaScene.cast(names, { h: 214, top: 72 })}</div>
         <div class="rh-lines" id="rhLines" aria-live="polite"></div>
         <div class="rh-ctl"><button type="button" class="chip" data-rh="back">Back</button><button type="button" class="btn" data-rh="go">Start</button><button type="button" class="chip" data-rh="peek" hidden>Show my line</button></div>

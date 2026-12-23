@@ -165,8 +165,28 @@
   function suitcaseBig(x, y) { return `<g transform="translate(${x} ${y})"><path d="M-14 -58q0 -13 14 -13t14 13" fill="none" stroke="#1c1420" stroke-width="5"/><rect x="-46" y="-58" width="92" height="58" rx="6" fill="#a5573a"/><path d="M-26 -58v58M26 -58v58" stroke="#5b2b1c" stroke-width="6"/><path d="M-31 -34h10M21 -34h10" stroke="#d9a441" stroke-width="7"/><path d="M-10 -40l22 6l-4 16l-22 -6z" fill="#f7ecdc"/></g>`; }
 
   const BOX = { 'e1-1': [390, 6, 388, 274], 'e1-2': [452, -6, 270, 286], 'e1-3': [404, 14, 328, 266], 'e2-1': [366, 82, 406, 198], 'e2-2': [323, 111, 463, 169], 'e2-3': [352, 94, 451, 186], 'e2-4': [366, 34, 322, 270], 'e2-5': [366, 120, 404, 160], 'e3-1': [338, 52, 450, 228], 'e3-2': [306, 95, 509, 209], 'p1-1': [365, -6, 440, 310], 'p1-2': [456, 52, 220, 228], 'p2-1': [420, 28, 310, 252], 'p2-2': [456, 94, 313, 186], 'p2-3': [316, 92, 498, 212], 'p3-1': [362, 77, 412, 203], 'p3-2': [386, 92, 358, 188], 'd1-1': [341, 14, 438, 266], 'd1-2': [355, 44, 418, 236], 'd1-3': [378, 84, 368, 196], 'd2-1': [367, 42, 383, 238], 'd2-2': [379, 9, 362, 271], 'd2-3': [374, 24, 402, 256], 's1-1': [386, 47, 348, 233], 's1-2': [404, 89, 340, 200], 's2-1': [376, 35, 388, 245], 's2-2': [406, -6, 420, 286], 'v1-1': [377, 134, 375, 146], 'v1-2': [365, 34, 399, 270], 'v1-3': [370, -6, 407, 286], 'v2-1': [314, 38, 501, 242], 'v2-2': [368, 82, 426, 198], 'v2-3': [306, 99, 509, 205], 'x1-1': [376, 26, 368, 254], 'x1-2': [383, 39, 367, 241], 'x1-3': [364, -6, 462, 286], 'x1-4': [403, 61, 360, 219], 'x2-1': [387, 79, 301, 205], 'x2-2': [406, 86, 313, 194], 'x2-3': [384, 62, 372, 218] };
-  // a scene as a picture for a white card or header: no wall, trimmed to what is drawn (BOX: x, y, width, height; add one for a new scene)
-  function art(id, cls) { if (!S[id]) id = 'e1-1'; const m = make(id[0], true); S[id](m.k); const b = BOX[id] || [354, 0, 430, 300]; return `<svg class="${cls || 'qa'}" viewBox="${b.join(' ')}" aria-hidden="true" focusable="false"><ellipse cx="${b[0] + b[2] / 2}" cy="${FL + 18}" rx="${b[2] / 2 - 4}" ry="20" fill="${m.H[1]}" opacity=".16"/>${m.part()}</svg>`; }
+  // a scene on its lit stage. art(id): trimmed to what is drawn (BOX: x, y, width, height; add one for a new scene), for a card's picture slot.
+  // art(id, 'band'): for a page's header, with the house around it: the red pelmet, one side curtain, floorboards and the shell footlights. The wall and the
+  // floor run on far past the picture (overflow is visible), so it fills a header of any width with the action at the right.
+  const wide = 'width="6000" x="-3000"';
+  function stageRoom(H, id) {
+    const boards = []; for (let x = -3000; x < 3800; x += 96) boards.push(`M${n1(566 + (x - 566) * .66)} ${FL}L${x} 302`);
+    return `<defs><linearGradient id="${id}w" gradientUnits="userSpaceOnUse" x1="0" y1="-10" x2="0" y2="${FL}"><stop offset="0" stop-color="${H[0]}"/><stop offset="1" stop-color="${H[1]}"/></linearGradient><linearGradient id="${id}f" gradientUnits="userSpaceOnUse" x1="0" y1="${FL}" x2="0" y2="306"><stop offset="0" stop-color="${H[2]}"/><stop offset="1" stop-color="${H[3]}"/></linearGradient><pattern id="${id}d" width="62" height="100" patternUnits="userSpaceOnUse"><path d="M9 0h17v100H9z" fill="#000" opacity=".1"/><path d="M40 0h6v100h-6z" fill="#fff" opacity=".035"/></pattern></defs>
+      <rect ${wide} y="-900" height="${900 + FL}" fill="url(#${id}w)"/><rect ${wide} y="-900" height="${900 + FL}" fill="url(#${id}d)"/><rect ${wide} y="${FL}" height="900" fill="url(#${id}f)"/><path d="${boards.join('')}" stroke="#000" stroke-width="1.6" opacity=".2"/><rect ${wide} y="${FL}" height="3" fill="#000" opacity=".22"/>`;
+  }
+  function house(id) {   // what frames the stage on a header
+    return `<defs><pattern id="${id}p" width="104" height="90" y="-40" patternUnits="userSpaceOnUse"><path d="M0 0H104V14Q52 60 0 14Z" fill="#a4182f"/><path d="M0 0H104V6Q52 34 0 6Z" fill="#c22a40"/><path d="M18 0Q24 20 40 31M86 0Q80 20 64 31M52 0V34" stroke="#6d0d1f" stroke-width="3" fill="none" opacity=".55"/><path d="M0 14Q52 60 104 14" fill="none" stroke="#e2b04a" stroke-width="3.4"/></pattern>
+      <pattern id="${id}s" x="14" y="260" width="56" height="60" patternUnits="userSpaceOnUse"><path d="M10 46a18 18 0 0 1 36 0z" fill="#e0a83a"/><path d="M15 46a13 13 0 0 1 26 0z" fill="#ffd97a"/><path d="M28 46V30M28 46L18 34M28 46L38 34" stroke="#b97a1e" stroke-width="1.6"/></pattern></defs>
+      <rect ${wide} y="-940" height="902" fill="#5c0a1b"/><rect ${wide} y="-40" height="70" fill="url(#${id}p)"/>
+      <path d="M806 -40H3000V320H812Q838 252 818 176V158Q824 60 806 -40Z" fill="#8f1229"/><path d="M828 -40Q846 70 830 158M866 -40Q872 70 850 158M828 178Q846 250 836 310M852 178Q878 250 878 310" stroke="#5c0a1b" stroke-width="7" fill="none" opacity=".6"/><path d="M846 -40Q858 70 840 158M842 178Q862 250 856 310" stroke="#c22a40" stroke-width="4" fill="none" opacity=".7"/><path d="M817 159H1000V175H817Q811 167 817 159Z" fill="#e2b04a"/>
+      <rect ${wide} y="272" height="40" fill="url(#${id}s)"/>`;
+  }
+  function art(id, cls) {
+    if (!S[id]) id = 'e1-1'; const band = cls === 'band', m = make(id[0]), g = 'da' + (++uid); S[id](m.k); const b = BOX[id] || [354, 0, 430, 300];
+    const v = band ? [Math.min(330, b[0]), -30, 860 - Math.min(330, b[0]), 336] : [b[0] - 14, b[1] - 10, b[2] + 28, b[3] + 20];
+    return `<svg class="${band ? 'qa band' : cls || 'qa'}" viewBox="${v.join(' ')}" preserveAspectRatio="${band ? 'xMaxYMax' : 'xMidYMax'} meet" aria-hidden="true" focusable="false">${stageRoom(m.H, g)}${m.part()}${band ? house(g) : ''}</svg>`;
+  }
+  const floorOf = id => (HUE[id[0]] || HUE.e)[3];
   // for the figures (js/fig.js): draw with the same kit, in any coordinates; hue is a stage letter, and room() is an empty stage of any size
   function part(fn) { const m = make('e'); fn(m.k); return m.part(); }
   function room(w, h, y, hue) { const H = HUE[hue] || HUE.e, id = 'dr' + (++uid); return `<defs><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H[0]}"/><stop offset="1" stop-color="${H[1]}"/></linearGradient><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H[2]}"/><stop offset="1" stop-color="${H[3]}"/></linearGradient></defs><rect width="${w}" height="${y}" fill="url(#${id}w)"/><rect y="${y}" width="${w}" height="${h - y}" fill="url(#${id}f)"/>`; }
@@ -183,9 +203,9 @@
     BEATRIX: (k, x) => { k.chair(x, K.wood, -1); k.man(x, { pose: 'read', d: -1, p: { l: POSE.sit.l }, top: K.rose, leg: '#5a2c3c', skin: K.skin[1], cut: 'bun', hair: '#e4dde2', shade: false, held: p => `<rect x="${n1(p[0] - 4)}" y="${n1(p[1] - 24)}" width="26" height="32" fill="#efe9dc" transform="rotate(8 ${n1(p[0])} ${n1(p[1])})"/>` }); }
   };
   function cast(names, o) {
-    o = o || {}; const step = 104, w = Math.max(names.length * step + 60, o.w || 0), m = make('x', true), x0 = (w - (names.length - 1) * step) / 2;
-    names.forEach((n, i) => { m.k.add(`<g class="cast" data-who="${n.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">`); m.k.oval(x0 + i * step, FL + 16, 46, 11, K.amber, 'class="cast-spot"'); (CAST[n] || CAST.NELL)(m.k, x0 + i * step); m.k.add('</g>'); });
-    return `<svg class="qa" viewBox="0 ${o.top == null ? 60 : o.top} ${w} ${o.h || 220}" aria-hidden="true" focusable="false"><ellipse cx="${w / 2}" cy="${FL + 17}" rx="${w / 2 - 6}" ry="18" fill="#5a3a68" opacity=".12"/>${m.part()}</svg>`;
+    o = o || {}; const step = 104, w = Math.max(names.length * step + 60, o.w || 0), m = make(o.hue || 'x'), x0 = (w - (names.length - 1) * step) / 2;
+    names.forEach((n, i) => { m.k.add(`<g class="cast" data-who="${n.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">`); m.k.oval(x0 + i * step, FL + 16, 46, 11, K.cream, 'class="cast-spot"'); (CAST[n] || CAST.NELL)(m.k, x0 + i * step); m.k.add('</g>'); });
+    return `<svg class="qa" viewBox="0 ${o.top == null ? 60 : o.top} ${w} ${o.h || 220}" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">${stageRoom(m.H, 'dc' + (++uid))}${m.part()}</svg>`;
   }
-  root.DramaScene = { art, part, room, cast, ids: Object.keys(S) };
+  root.DramaScene = { art, floorOf, part, room, cast, ids: Object.keys(S) };
 })(typeof window !== 'undefined' ? window : globalThis);
