@@ -23,7 +23,7 @@
 .gp-q { padding: 0 30px 28px; overflow: hidden; }
 .gp-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin: 0 -30px 18px; padding: 14px 30px; border-bottom: 1px solid var(--line); background: rgba(5, 42, 34, .025); font-size: 14px; }
 .gp-kind { color: var(--muted); font-weight: 600; }
-.gp-q h2 { margin: 14px 0 20px; font-size: 1.42rem; font-weight: 600; line-height: 1.4; max-width: 46em; outline: none; }
+.gp-q h2 { margin: 14px 0 20px; font: 400 21px/1.45 var(--body); max-width: 46em; outline: none; }
 .gp-q .options { gap: 12px; margin-top: 18px; }
 .gp-table { margin: 0 0 14px; }
 .gp-table figcaption { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
@@ -120,7 +120,7 @@
   .gp-mini { display: flex; }
   .gp-q { padding: 0 18px 20px; }
   .gp-top { margin: 0 -18px 14px; padding: 12px 18px; }
-  .gp-q h2 { font-size: 1.22rem; }
+  .gp-q h2 { font-size: 19px; }
   .gp-lock { grid-template-columns: 1fr; }
   .gp-lock-main, .gp-how { padding: 22px 20px; }
   .gp-how { border-left: 0; border-top: 1px solid var(--line); }
