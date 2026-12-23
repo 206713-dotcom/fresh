@@ -1,12 +1,27 @@
-/* Coordinated Science: the few rules that keep the pages short and calm (asked for by Linze, 23 December 2026: "appealing and simple"). Loaded last. */
-.lp-foot .fine { flex-basis: 100%; margin: 6px 0 0; }
-/* key terms open with a tap */
-details.terms > summary { display: flex; align-items: center; gap: 10px; min-height: 52px; cursor: pointer; font: 500 18px/1.3 var(--display, Jost), sans-serif; list-style: none; }
-details.terms > summary::-webkit-details-marker { display: none; }
-details.terms > summary::before { content: ""; width: 8px; height: 8px; margin: 0 4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
-details.terms[open] > summary::before { transform: rotate(45deg); }
-details.terms > summary small { font-size: 15px; opacity: .75; }
-/* big monitors: the same page, larger, so the sides are not left empty */
-@media (min-width: 1800px) { #app { zoom: 1.2; } }
-@media (min-width: 2200px) { #app { zoom: 1.5; } }
-@media (prefers-reduced-motion: reduce) { details.terms > summary::before { transition: none; } }
+/* Coordinated Science's few own rules over ../format.css: its colour, and how the bar and pages fit smaller screens. Loaded last. */
+:root { --tone: #45b58c; }
+.page-head.has-qa > .qa.is-row > svg { height: 100%; } .topic-no > .qa { max-height: 128px; } .page-head .tier { background: rgba(12, 42, 26, .09); }
+.lect-head.has-qa > .qa { max-height: 200px; } .page > .stage-head, .page > .page-head { margin-bottom: 0; } .stage-head .page-head { margin: 0; } .page > .film-strip, .sheet > .film-strip { margin-bottom: 0; }
+.sheet .crumbs { margin-bottom: 14px; } .call.warn ul, .call.exam ul { margin-top: 2px; } .board .col > .meter { margin-top: -2px; }
+/* a page of questions: the ways to practise and the lesson, in one row */
+.subbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+@media (min-width: 1300px) { .ps-topics { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); } }
+/* the bar loses its words before it loses a place */
+@media (max-width: 1290px) { .bar { gap: 8px; padding: 0 14px; } .tool { padding: 0 9px; } .search { flex-basis: 200px; } }
+@media (max-width: 1240px) { .bar .t-prac, .bar .t-sims { display: none; } }
+@media (max-width: 1180px) { .rail.toc { display: none; } .sec-chips { display: flex; flex-wrap: wrap; gap: 8px; } }
+@media (max-width: 1060px) { .bar .t-cards, .bar .t-test { display: none; } .sim2 { grid-template-columns: minmax(0, 1fr); } .sim2-side { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sim2-note { grid-column: 1 / -1; } }
+@media (max-width: 980px) { .rail.side { position: static; order: 2; max-height: none; } .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } .col-head h2 { font-size: 26px; } .ts-grid, .prac { grid-template-columns: minmax(0, 1fr); } .bar .t-plan { display: none; } }
+@media (max-width: 860px) { .bar { position: static; height: auto; flex-wrap: wrap; padding: 10px 14px; } .bar .search { flex: 1 1 150px; } .bar .grow { display: none; } .tabs { order: -1; } .tabs a, .tier button { min-height: 40px; } }
+/* phones: the sciences and search on top, the main places along the bottom */
+@media (max-width: 699px), (max-height: 520px) and (pointer: coarse) {
+  :root { --bnav-h: 62px; } .bar { gap: 8px; } .bar .tools { display: none; } .bar .tabs { order: 0; flex: 1 1 100%; } .bar .tabs a { flex: 1; justify-content: center; font-size: 15px; } .bar .tier button { padding: 4px 11px; }
+  .bnav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 85; padding: 4px 4px max(4px, env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -1px 0 rgba(15, 40, 60, .1); } .bnav a, .bnav button { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 54px; padding: 0; border: 0; border-radius: 12px; background: none; font: 500 12px/1.1 var(--display); color: var(--ink-2); } .bnav svg { width: 42px; height: 27px; padding: 2px 9px; border-radius: 999px; } .bnav .is-on { color: var(--ink); } .bnav .is-on svg { background: color-mix(in srgb, var(--tone) 30%, #fff); }
+  body { padding-bottom: var(--bnav-h); } .gisp-floating { bottom: calc(var(--bnav-h) + 10px + env(safe-area-inset-bottom)) !important; } .menu[open] { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 20px; } .menu section a { min-height: 48px; }
+  .page { padding: 18px 14px 110px; } .lecture { padding: 14px 10px 110px; } .sheet { padding: 20px 16px 26px; border-radius: 20px; } .board { grid-template-columns: minmax(0, 1fr); } .board .col-head > .qa { height: 104px; } .options, .lect-nav { grid-template-columns: minmax(0, 1fr); } .lect-nav a:last-child { text-align: left; } .q-text { font-size: 20px; } .note p, .note li { font-size: 17.5px; } .note > h2 { font-size: 24px; gap: 11px; }
+  .n-labels li, .terms dl > div { grid-template-columns: minmax(0, 1fr); } .n-labels span { padding-top: 6px; } .sim2-side, .live-sim .sim2-side { grid-template-columns: minmax(0, 1fr); } .live-sim.panel { padding: 14px 12px; } .fold > summary { padding-left: 16px; } .fold-in { padding: 2px 14px 16px; } .worked { padding: 16px; } .switch { width: 100%; } .switch a { flex: 1; justify-content: center; padding: 6px 9px; font-size: 15.5px; } .pick { flex-wrap: wrap; gap: 6px 12px; } .pick select { width: 100%; }
+  .kt-tools > * { flex: 1 1 100%; } .kt-views a { flex: 1; text-align: center; padding: 9px 6px; } .kt-filter select { width: 100%; } .dg-scroll .dg2 { width: 620px; max-width: none; } .dg-hint { display: block; padding: 0 20px 8px; font-size: 14.5px; color: var(--ink-2); } .picture > p { padding-top: 6px; } .subbar .pick { width: 100%; } .ts-topics > div { grid-template-columns: minmax(0, 1fr); } .ts-review > :not(summary) { margin-left: 20px; } .ts-bytopic li { grid-template-columns: minmax(0, 1fr) 44px 56px; padding: 6px 0; } .ts-bytopic .meter { grid-column: 1 / -1; order: 5; } .tool-inputs label, .tool-inputs input { width: 100%; } .film-ctl { flex-wrap: wrap; } .film-ctl input[type=range] { flex: 1 1 100%; order: 5; } .film-cap { min-height: 4.6em; } .btn { min-height: 48px; }
+}
+@media (max-width: 359px) { .bnav a, .bnav button { font-size: 11px; } .bar .tier button { padding: 4px 8px; font-size: 14px; } }
+@media print { .bar, .bnav, .rail, .fresh-subject-bar { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
