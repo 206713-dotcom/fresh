@@ -55,7 +55,7 @@
     if (inp) inp.addEventListener('input', () => set(false));
     return { adv: dt => { if (!S.play || RM) return; S[k] = Math.min(max, S[k] + dt * max / secs); if (inp) inp.value = S[k]; if (S[k] >= max) set(false); ui('play'); }, set };
   }
-  function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${px}px ${FONT}`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+  function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500, halo = '') { g.fillStyle = col; g.font = `${w} ${Math.max(12, px)}px ${FONT}`; g.textAlign = al; g.textBaseline = 'middle'; if (halo) { g.strokeStyle = halo; g.lineWidth = 5; g.lineJoin = 'round'; g.strokeText(s, x, y); } g.fillText(s, x, y); }
   function fitPx(g, s, maxW, px, w = 500) { let p = px; g.font = `${w} ${p}px ${FONT}`; while (p > 9 && g.measureText(s).width > maxW) { p -= 0.5; g.font = `${w} ${p}px ${FONT}`; } return p; }
   function rr(g, x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else { g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); } }
   function circ(g, x, y, r) { g.beginPath(); g.arc(x, y, Math.max(0.1, r), 0, TAU); }
@@ -81,7 +81,8 @@
   function spath(g, A, xs, ys, col, lw = 3, dash, upto = Infinity) { g.save(); g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); let first = true; for (let i = 0; i < xs.length && xs[i] <= upto; i++) { const x = A.X(xs[i]), y = A.Y(ys[i]); first ? g.moveTo(x, y) : g.lineTo(x, y); first = false; } g.stroke(); g.restore(); }
   function pt(g, x, y, col = C.gold, r = 5.5) { g.fillStyle = col; circ(g, x, y, r); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); }
   function guide(g, A, x, y) { g.save(); g.strokeStyle = C.ink3; g.setLineDash([3, 4]); g.lineWidth = 1.1; g.beginPath(); g.moveTo(A.X(x), A.b.y + A.b.h); g.lineTo(A.X(x), A.Y(y)); g.lineTo(A.b.x, A.Y(y)); g.stroke(); g.restore(); }
-  function cursor(g, A, x) { g.save(); g.strokeStyle = C.ink2; g.setLineDash([4, 4]); g.lineWidth = 1.2; g.beginPath(); g.moveTo(A.X(x), A.b.y); g.lineTo(A.X(x), A.b.y + A.b.h); g.stroke(); g.restore(); }
+  function cursor(g, A, x) { const top = A.b.y + Math.min(20, A.b.h * 0.24); g.save(); // it starts under the names along the top
+    g.strokeStyle = C.ink2; g.setLineDash([4, 4]); g.lineWidth = 1.2; g.beginPath(); g.moveTo(A.X(x), top); g.lineTo(A.X(x), A.b.y + A.b.h); g.stroke(); g.restore(); }
   // a small labelled pill next to a point, kept inside the canvas
   function tag(V, x, y, s, col = C.ink, below) { const g = V.g; g.font = `600 12px ${FONT}`; const tw = g.measureText(s).width + 14, th = 22; let tx = x > V.w * 0.45 && x - 10 - tw > 4 ? x - 10 - tw : x + 10, ty = below ? y + 10 : y - th - 8; if (tx + tw > V.w - 4) tx = x - 10 - tw; if (tx < 4) tx = 4; if (ty < 4) ty = y + 10; if (ty + th > V.h - 4) ty = y - th - 8; rr(g, tx, ty, tw, th, 7); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = col; g.lineWidth = 1.4; g.stroke(); txt(g, s, tx + 7, ty + th / 2 + 0.5, col, 12, 'left', 600); }
   function panel(g, P) { rr(g, P.x, P.y, P.w, P.h, 12); g.fillStyle = C.panel; g.fill(); }
@@ -171,8 +172,8 @@
       [[4, 15], [4, 25], [10, 15], [10, 25]].forEach(([co, T]) => { if (co === S.co2 && T === S.temp) return; fpath(g, A, x => rate(x, capOf(co, T)), 0, 100, 'rgba(19,44,39,.2)', 1.6, [5, 5], 80); });
       fpath(g, A, x => rate(x), 0, 100, C.leaf, 3.4);
       txt(g, `— ${S.co2 === 10 ? '0.1' : '0.04'}% CO₂, ${S.temp} °C`, A.b.x + 8, A.b.y + 4, C.g, 11.5, 'left', 600); txt(g, '- - other conditions', A.b.x + 8, A.b.y + 19, C.ink3, 11, 'left');
-      const lim = limiter(); txt(g, 'light limits', A.X(16) + 8, A.Y(rate(16)) + 14, C.ink3, 11, 'left', 600);
-      if (cp * 100 < 80) txt(g, S.co2 === 4 ? 'CO₂ limits' : S.temp === 15 ? 'temperature limits' : '', A.X(70), A.Y(100 * cp) + 13, C.ink3, 11, 'center', 600);
+      const lim = limiter(); txt(g, 'light limits', A.X(16) + 8, A.Y(rate(16)) + 14, C.ink3, 11, 'left', 600, '#fff');
+      if (cp * 100 < 80) txt(g, S.co2 === 4 ? 'CO₂ limits' : S.temp === 15 ? 'temperature limits' : '', A.X(70), A.Y(100 * cp) + 18, C.ink3, 11, 'center', 600, '#fff');
       const y = rate(l); guide(g, A, l, y); pt(g, A.X(l), A.Y(y)); tag(V, A.X(l), A.Y(y), f0(y) + (lim === 'light' ? ' (light limiting)' : ''), C.g);
       // pondweed in a beaker beside a lamp
       const P = lay.pic; panel(g, P); const bx = P.x + P.w * 0.46, bw = P.w * 0.46, by = P.y + P.h * 0.16, bh = P.h * 0.66;
@@ -218,7 +219,7 @@
       const A = axes(g, lay.gr, { min: 0, max: 1, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1], fmt: v => v.toFixed(1), label: 'Concentration of sucrose / mol per dm³' }, { min: -16, max: 16, ticks: [-15, -10, -5, 0, 5, 10, 15], fmt: v => (v > 0 ? '+' : '') + v, label: 'Change in mass / %' });
       fpath(g, A, mc, 0, 1, C.blue, 3.2);
       g.strokeStyle = C.ink3; g.lineWidth = 1.4; circ(g, A.X(c0), A.Y(0), 5); g.stroke(); txt(g, `no change at ≈ ${c0.toFixed(2)}`, A.X(c0) + 8, A.Y(0) - 11, C.ink3, 11, 'left', 600);
-      txt(g, 'water enters', A.b.x + 6, A.Y(15) + 2, C.blue, 11, 'left', 600); txt(g, 'water leaves', A.b.x + A.b.w - 4, A.Y(-15) + 2, C.red, 11, 'right', 600);
+      txt(g, 'water enters', A.b.x + 6, A.Y(15) + 2, C.blue, 11, 'left', 600); txt(g, 'water leaves', A.X(0.78), A.Y(-13), C.red, 11, 'right', 600);
       guide(g, A, c, m); pt(g, A.X(c), A.Y(m)); tag(V, A.X(c), A.Y(m), `${c.toFixed(2)} mol/dm³: ${m > 0 ? '+' : ''}${f1(m)}%`, C.ink);
       const P = lay.pic; panel(g, P); const side = P.w > P.h * 0.95, hw = side ? P.w / 2 : P.w, hh = side ? P.h : P.h / 2;
       // beaker with a potato cylinder; arrows show the net movement of water
@@ -444,7 +445,7 @@
       rows.forEach((r, i) => { g.fillStyle = COLS[i]; rr(g, cx - r.bw / 2, r.y - bh / 2, r.bw, bh, Math.min(6, r.bw / 2)); g.fill(); txt(g, narrow ? SHORT[i] : NAMES[i], nameW, r.y, C.ink2, narrow ? 11.5 : 12.5, 'right', 600); txt(g, (r.x < 10 ? f1(r.x) : fmt(r.x)) + ' kJ', w - valW, r.y, C.ink, narrow ? 11.5 : 12.5, 'left', 600); });
       dots.forEach(d => { const r = rows[d.lv]; if (!r) return; const x = cx + d.off * Math.min(r.bw, 60) * 0.8; if (d.lost) { const k = d.lost / 1.2, hx = x + d.side * (6 + k * 34), hy = r.y - bh / 2 - 2 - k * 22 + Math.sin(k * 12) * 3; g.fillStyle = `rgba(214,69,69,${0.85 * (1 - k)})`; circ(g, hx, hy, 2.6); g.fill(); return; } const y = lerp(r.y + bh / 2 - 4, r.y - rowH + bh / 2, d.p); g.fillStyle = 'rgba(201,154,30,.95)'; circ(g, x, y, 2.6); g.fill(); });
       if (RM) rows.forEach((r, i) => { if (i < n - 1) for (let k = 0; k < 6; k++) { const sd = k % 2 ? 1 : -1, q = (k >> 1) / 3, x = cx + sd * (6 + q * 34), y = r.y - bh / 2 - 4 - q * 18; g.fillStyle = `rgba(214,69,69,${0.85 - q * 0.5})`; circ(g, x, y, 2.6); g.fill(); } });
-      txt(g, '● energy passed on', bx0, h - 12, C.gold, 11.5, 'left', 600); txt(g, '● lost as heat', bx0 + (narrow ? 112 : 130), h - 12, C.red, 11.5, 'left', 600);
+      txt(g, '● energy passed on', bx0, h - 12, C.gold, 11.5, 'left', 600); txt(g, '● lost as heat', bx0 + g.measureText('● energy passed on').width + 16, h - 12, C.red, 11.5, 'left', 600);
     }, 0);
     wire(body, S, () => { dots.length = 0; ui(); }, L); ui();
   };
@@ -491,7 +492,7 @@
       const eq = (S.n + NR) / 2; g.save(); g.setLineDash([3, 4]); g.strokeStyle = C.ink3; g.beginPath(); g.moveTo(A.b.x, A.Y(eq)); g.lineTo(A.b.x + A.b.w, A.Y(eq)); g.stroke(); g.restore(); txt(g, 'equal', A.b.x + A.b.w - 2, A.Y(eq) - 9, C.ink3, 11, 'right');
       if (RM) { fpath(g, A, model, 0, 40, C.lav, 3); fpath(g, A, x => S.n + NR - model(x), 0, 40, C.blue, 3); pt(g, A.X(12), A.Y(model(12))); }
       else { spath(g, A, hist.map(p => p[0]), hist.map(p => p[1]), C.lav, 2.6); spath(g, A, hist.map(p => p[0]), hist.map(p => S.n + NR - p[1]), C.blue, 2.6); const lp = hist[hist.length - 1]; pt(g, A.X(lp[0]), A.Y(lp[1]), C.lav, 4.5); pt(g, A.X(lp[0]), A.Y(S.n + NR - lp[1]), C.blue, 4.5); }
-      txt(g, 'left side', A.b.x + 6, A.Y(S.n) - 10, C.lav, 11.5, 'left', 600); txt(g, 'right side', A.b.x + 6, A.Y(NR) - 10, C.blue, 11.5, 'left', 600);
+      txt(g, 'left side', A.X(3), A.Y(S.n) - 4, C.lav, 11.5, 'left', 600); txt(g, 'right side', A.X(5), A.Y(NR) - 2, C.blue, 11.5, 'left', 600);
     }, 0);
     body.addEventListener('click', e => { if (e.target.closest('[data-reset]')) { reset(); ui(); L.poke(); } });
     wire(body, S, ui, L); ui();
@@ -584,7 +585,7 @@
         txt(g, 'volume', P.x + 10, y1 + 5, C.ink3, 11, 'left'); rr(g, x0, y1, bw, 10, 5); g.fillStyle = 'rgba(19,44,39,.07)'; g.fill(); rr(g, x0, y1, bw * (0.35 + vol * 0.6), 10, 5); g.fillStyle = C.p; g.fill();
         txt(g, 'pressure', P.x + 10, y2 + 5, C.ink3, 11, 'left'); rr(g, x0, y2, bw, 10, 5); g.fillStyle = 'rgba(19,44,39,.07)'; g.fill(); const pw = cl(dp, -1, 1) * bw * 0.45; g.fillStyle = dp < 0 ? C.blue : C.red; g.fillRect(Math.min(mx, mx - pw), y2, Math.abs(pw), 10); g.strokeStyle = C.ink2; g.lineWidth = 1.4; g.beginPath(); g.moveTo(mx, y2 - 3); g.lineTo(mx, y2 + 13); g.stroke();
         txt(g, 'lower', x0, y2 + 20, C.ink3, 10, 'left'); txt(g, '= air outside', mx, y2 + 20, C.ink3, 10, 'center'); txt(g, 'higher', x0 + bw, y2 + 20, C.ink3, 10, 'right'); return; }
-      const gw = 14, gy = P.y + 30, gh = P.h - 76, vx = P.x + P.w - 104, px = P.x + P.w - 58, my = gy + gh / 2;
+      const gw = 14, gy = P.y + 30, gh = P.h - 76, vx = P.x + P.w - 116, px = P.x + P.w - 58, my = gy + gh / 2;
       txt(g, 'volume', vx + gw / 2, gy - 14, C.ink3, 11, 'center'); rr(g, vx, gy, gw, gh, 6); g.fillStyle = 'rgba(19,44,39,.07)'; g.fill(); const vh = gh * (0.35 + vol * 0.6); rr(g, vx, gy + gh - vh, gw, vh, 6); g.fillStyle = C.p; g.fill();
       txt(g, 'pressure', px + gw / 2, gy - 14, C.ink3, 11, 'center'); rr(g, px, gy, gw, gh, 6); g.fillStyle = 'rgba(19,44,39,.07)'; g.fill(); g.fillStyle = dp < 0 ? C.blue : C.red; const ph2 = cl(dp, -1, 1) * gh * 0.45; g.fillRect(px, Math.min(my, my - ph2), gw, Math.abs(ph2)); g.strokeStyle = C.ink2; g.lineWidth = 1.4; g.beginPath(); g.moveTo(px - 3, my); g.lineTo(px + gw + 3, my); g.stroke();
       txt(g, 'higher', px + gw + 5, gy + 8, C.ink3, 10, 'left'); txt(g, '= air', px + gw + 5, my - 6, C.ink3, 10, 'left'); txt(g, 'outside', px + gw + 5, my + 6, C.ink3, 10, 'left'); txt(g, 'lower', px + gw + 5, gy + gh - 8, C.ink3, 10, 'left');
@@ -613,7 +614,7 @@
         const lw = (58 + 14 * p) * s, lh = dome - top - 50 * s; [-1, 1].forEach(sd => { g.fillStyle = 'rgba(232,135,90,.42)'; g.strokeStyle = C.p; g.lineWidth = 1.6; g.beginPath(); const x0 = cx + sd * 14 * s, y0 = top + 46 * s; g.moveTo(x0, y0); g.quadraticCurveTo(cx + sd * (lw + 22 * s), y0 - 10 * s, cx + sd * (lw + 8 * s), dome - 6 * s); g.quadraticCurveTo(cx + sd * 30 * s, dome + 4 * s, x0, y0 + lh * 0.75); g.closePath(); g.fill(); g.stroke(); });
         for (let i = 0; i < 6; i++) { const y = top + 30 * s + i * (dome - top - 34 * s) / 6 - lift * (1 - i / 8); [-1, 1].forEach(sd => { g.strokeStyle = '#a08a5a'; g.lineWidth = 3.2 * s; g.beginPath(); g.moveTo(cx + sd * 10 * s, y - 4 * s * p); g.quadraticCurveTo(cx + sd * ribW * 0.9, y - 14 * s + 10 * s * (1 - p), cx + sd * (ribW + 10 * s), y + 14 * s * (1 - p)); g.stroke(); }); if (i < 5) [-1, 1].forEach(sd => { g.strokeStyle = p > 0.05 && (S.dir > 0 || RM && S.dir >= 0) ? C.red : 'rgba(214,69,69,.35)'; g.lineWidth = 1.4; const yy = y + (dome - top - 34 * s) / 12; for (let k = 0; k < 3; k++) { const xx = cx + sd * (ribW + 4 * s - k * 6 * s); g.beginPath(); g.moveTo(xx, yy - 6 * s); g.lineTo(xx + sd * 3 * s, yy + 6 * s); g.stroke(); } }); }
         g.strokeStyle = C.g; g.lineWidth = 5 * s; g.beginPath(); g.moveTo(cx - ribW - 14 * s, dome + 32 * s * (1 - p) + 6 * s); g.quadraticCurveTo(cx, dome - 44 * s * (1 - p) - 6 * s, cx + ribW + 14 * s, dome + 32 * s * (1 - p) + 6 * s); g.stroke();
-        txt(g, 'trachea', cx + 8, top - 22 * s, C.ink3, fs, 'left'); txt(g, 'lungs', cx - lw * 0.55, top + 46 * s + lh * 0.45, '#b5612f', fs, 'center', 600); txt(g, 'ribs', cx + ribW + 16 * s, top + 34 * s, '#8a7444', fs, 'left', 600); txt(g, 'intercostal', cx + ribW + 16 * s, top + 78 * s, C.red, fs, 'left', 600); txt(g, 'muscles', cx + ribW + 16 * s, top + 92 * s, C.red, fs, 'left', 600);
+        txt(g, 'trachea', cx + 8, top - 22 * s, C.ink3, fs, 'left'); txt(g, 'lungs', cx - lw * 0.55, top + 46 * s + lh * 0.45, '#b5612f', fs, 'center', 600, '#fbe3d6'); txt(g, 'ribs', cx + ribW + 16 * s, top + 34 * s, '#8a7444', fs, 'left', 600); txt(g, 'intercostal', cx + ribW + 16 * s, top + 78 * s, C.red, fs, 'left', 600); txt(g, 'muscles', cx + ribW + 16 * s, top + 92 * s, C.red, fs, 'left', 600);
         txt(g, p > 0.5 ? 'diaphragm (contracted, flatter)' : 'diaphragm (relaxed, domed)', cx, Math.min(D.y + D.h - 12, dome + 52 * s), C.g, fs, 'center', 600);
         if (air) arrow(g, cx - 16 * s, air > 0 ? top - 50 * s : top - 18 * s, cx - 16 * s, air > 0 ? top - 18 * s : top - 50 * s, C.blue, 2.4);
       }
@@ -731,10 +732,10 @@
     const L = loop(V, dt => {
       PL.adv(dt); const { g, w, h } = V; g.clearRect(0, 0, w, h); const t = (sh.t += (S.t - sh.t) * cl(dt * (S.play ? 30 : 7))), s = series(), hb = 116;
       const A = axes(g, { x: 0, y: 0, w, h: h - hb }, { min: 0, max: 6, ticks: [0, 1, 2, 3, 4, 5, 6], label: '' }, { min: 0, max: 16, ticks: [0, 4, 8, 12, 16], label: 'Blood glucose / mmol per dm³' }, { b: 22 });
-      g.fillStyle = 'rgba(79,163,95,.12)'; g.fillRect(A.b.x, A.Y(7), A.b.w, A.Y(4) - A.Y(7)); txt(g, 'normal range', A.b.x + A.b.w - 4, A.Y(5.5), C.g, 11, 'right', 600);
+      g.fillStyle = 'rgba(79,163,95,.12)'; g.fillRect(A.b.x, A.Y(7), A.b.w, A.Y(4) - A.Y(7)); txt(g, 'normal range', A.b.x + A.b.w - 4, A.Y(7) - 9, C.g, 11, 'right', 600);
       if (S.who === 't1') { g.save(); g.setLineDash([3, 4]); g.strokeStyle = C.red; g.beginPath(); g.moveTo(A.b.x, A.Y(10)); g.lineTo(A.b.x + A.b.w, A.Y(10)); g.stroke(); g.restore(); txt(g, 'glucose in urine above this', A.b.x + 6, A.Y(10) - 9, C.red, 11, 'left', 600); }
       const ev = (x, s2, col) => { g.save(); g.setLineDash([2, 3]); g.strokeStyle = col; g.beginPath(); g.moveTo(A.X(x), A.b.y); g.lineTo(A.X(x), A.b.y + A.b.h); g.stroke(); g.restore(); txt(g, s2, A.X(x) + 4, A.b.y + 8, col, 11, 'left', 600); };
-      ev(1, 'meal', '#b5612f'); if (S.ex) { g.fillStyle = 'rgba(232,135,90,.09)'; g.fillRect(A.X(4), A.b.y, A.X(5) - A.X(4), A.b.h); txt(g, 'exercise', A.X(4.5), A.b.y + 22, '#b5612f', 11, 'center', 600); } if (S.who === 'inj') { ev(50 / 60, '', C.blue); txt(g, 'insulin injected', A.X(50 / 60) + 4, A.b.y + 24, C.blue, 11, 'left', 600); }
+      ev(1, 'meal', '#b5612f'); if (S.ex) { g.fillStyle = 'rgba(232,135,90,.09)'; g.fillRect(A.X(4), A.b.y, A.X(5) - A.X(4), A.b.h); txt(g, 'exercise', A.X(4.5), A.b.y + 8, '#b5612f', 11, 'center', 600); } if (S.who === 'inj') { ev(50 / 60, '', C.blue); txt(g, 'insulin injected', A.X(50 / 60) + 4, A.b.y + 24, C.blue, 11, 'left', 600); }
       spath(g, A, s.ts, s.Gs, 'rgba(19,44,39,.18)', 3); spath(g, A, s.ts, s.Gs, C.red, 3.2, null, t); const G = at(s.Gs, t); cursor(g, A, t); pt(g, A.X(t), A.Y(G)); tag(V, A.X(t), A.Y(G), `${f1(G)} mmol/dm³`, C.red);
       const B = axes(g, { x: 0, y: h - hb, w, h: hb }, { min: 0, max: 6, ticks: [0, 1, 2, 3, 4, 5, 6], label: 'Time / hours' }, { min: 0, max: 5, ticks: [0, 5], label: 'Hormones' }, { t: 10 });
       spath(g, B, s.ts, s.Is.map(v => Math.min(5, v)), C.blue, 2.4); spath(g, B, s.ts, s.Ns.map(v => Math.min(5, v)), C.p, 2.4); cursor(g, B, t);
@@ -772,12 +773,14 @@
       const ev = (x, s2, col) => { g.save(); g.setLineDash([2, 3]); g.strokeStyle = col; g.beginPath(); g.moveTo(A.X(x), A.b.y); g.lineTo(A.X(x), A.b.y + A.b.h); g.stroke(); g.restore(); txt(g, s2, A.X(x) + 4, A.b.y + 8, col, 11, 'left', 600); };
       if (S.first !== 'none') ev(0, S.first === 'vac' ? 'vaccine' : 'antibodies given', C.lav); ev(S.meet, 'pathogen', C.red);
       spath(g, A, s.ts, s.As, 'rgba(19,44,39,.18)', 3); spath(g, A, s.ts, s.As, C.lav, 3.2, null, t);
+      cursor(g, A, t);
       if (S.first === 'vac' && t > 16) txt(g, 'primary', A.X(14), A.Y(1) - 12, C.ink3, 11, 'center', 600);
-      if (t > S.meet + 7) { const pk = S.first === 'vac' ? 6 : 1.4; txt(g, S.first === 'vac' ? 'secondary' : 'primary', A.X(Math.min(112, S.meet + (S.first === 'vac' ? 6 : 14))), A.Y(pk) - 12, C.ink3, 11, 'center', 600); }
-      const a = at(s.As, t); cursor(g, A, t); pt(g, A.X(t), A.Y(a)); tag(V, A.X(t), A.Y(a), f1(a), C.lav);
+      if (t > S.meet + 7) { const pk = S.first === 'vac' ? 6 : 1.4; const v2 = S.first === 'vac', lx = A.X(S.meet + (v2 ? 11 : 14)), left = v2 && lx + 58 > A.b.x + A.b.w; txt(g, v2 ? 'secondary' : 'primary', left ? A.X(S.meet) - 6 : lx, A.Y(pk) - (v2 ? 0 : 12), C.ink3, 11, left ? 'right' : v2 ? 'left' : 'center', 600, '#fff'); }
+      const a = at(s.As, t); pt(g, A.X(t), A.Y(a)); tag(V, A.X(t), A.Y(a), f1(a), C.lav);
       const B = axes(g, { x: 0, y: h - hb, w, h: hb }, { min: 0, max: 120, ticks: [0, 20, 40, 60, 80, 100, 120], label: 'Time / days' }, { min: 0, max: 6, ticks: [0, 3, 6], fmt: v => v ? '10' + (v === 3 ? '³' : '⁶') : '1', label: 'Pathogens' }, { t: 10 });
-      g.save(); g.setLineDash([3, 4]); g.strokeStyle = C.red; g.beginPath(); g.moveTo(B.b.x, B.Y(3)); g.lineTo(B.b.x + B.b.w, B.Y(3)); g.stroke(); g.restore(); txt(g, 'symptoms above this', B.b.x + B.b.w - 2, B.Y(3) - 8, C.red, 10.5, 'right', 600);
+      g.save(); g.setLineDash([3, 4]); g.strokeStyle = C.red; g.beginPath(); g.moveTo(B.b.x, B.Y(3)); g.lineTo(B.b.x + B.b.w, B.Y(3)); g.stroke(); g.restore();
       spath(g, B, s.ts, s.Ps.map(p => p > 0 ? Math.max(0, Math.log10(p)) : 0), 'rgba(214,69,69,.25)', 2.4); spath(g, B, s.ts, s.Ps.map(p => p > 0 ? Math.max(0, Math.log10(p)) : 0), C.red, 2.4, null, t); cursor(g, B, t);
+      txt(g, 'symptoms above this', B.b.x + B.b.w - 2, B.Y(3) - 10, C.red, 11, 'right', 600, '#fff');
     }, 0);
     wire(body, S, ui, L); ui();
   };
@@ -860,7 +863,7 @@
       if (r.inflow > 0) { for (let k = 0; k < 3; k++) arrow(g, P.x + P.w * 0.12 + k * 12, wy - 6 + k * 3, P.x + P.w * 0.32 + k * 12, wy + 18 + k * 6, '#7a5c22', 1.8, 6); txt(g, 'fertiliser runoff', P.x + P.w * 0.32, P.y + P.h * 0.07, '#7a5c22', 11, 'left', 600); }
       const clear = 1 - 0.75 * r.A, wc = `rgb(${Math.round(lerp(120, 205, clear))},${Math.round(lerp(150, 225, clear))},${Math.round(lerp(110, 238, clear))})`;
       g.fillStyle = wc; g.beginPath(); g.moveTo(P.x + P.w * 0.3, wy); g.lineTo(P.x + P.w - 6, wy); g.lineTo(P.x + P.w - 6, by); g.lineTo(P.x + 6, by); g.lineTo(P.x + 6, wy + 14); g.lineTo(P.x + P.w * 0.3, wy + 14); g.closePath(); g.fill();
-      const ah = 2 + r.A * 16; g.fillStyle = 'rgba(79,163,95,.9)'; g.fillRect(P.x + P.w * 0.3, wy, P.w * 0.7 - 6, ah); if (r.A > 0.2) txt(g, 'algal bloom', P.x + P.w * 0.6, wy + ah + 9, '#2f6b4f', 11, 'center', 600);
+      const ah = 2 + r.A * 16; g.fillStyle = 'rgba(79,163,95,.9)'; g.fillRect(P.x + P.w * 0.3, wy, P.w * 0.7 - 6, ah); if (r.A > 0.2) txt(g, 'algal bloom', P.x + P.w * 0.6, wy - 10, '#2f6b4f', 11, 'center', 600);
       if (r.L > 0.25) { g.save(); g.strokeStyle = `rgba(201,154,30,${0.45 * r.L})`; g.lineWidth = 1.2; g.setLineDash([4, 5]); for (let k = 0; k < 4; k++) { const x = P.x + P.w * (0.42 + k * 0.14); g.beginPath(); g.moveTo(x, wy + ah); g.lineTo(x - 10, wy + ah + (by - wy) * r.L * r.L * 0.9); g.stroke(); } g.restore(); }
       weed.forEach(([u, v]) => { const x = P.x + P.w * (0.25 + u * 0.68), hh = 18 + v * 22, alive = r.P; g.strokeStyle = `rgb(${Math.round(lerp(140, 70, alive))},${Math.round(lerp(110, 150, alive))},${Math.round(lerp(60, 70, alive))})`; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x, by); g.quadraticCurveTo(x + 6, by - hh / 2, x - 3 * (1 - alive) * 3, by - hh * (0.4 + 0.6 * alive)); g.stroke(); });
       const nb = Math.round(Math.min(40, r.B * 18)); for (let k = 0; k < nb; k++) { const x = P.x + P.w * (0.22 + ((k * 0.618) % 1) * 0.72), y = by - 6 - ((k * 0.37) % 1) * (by - wy) * 0.4; g.fillStyle = '#b5612f'; g.fillRect(x, y, 3, 1.8); }
