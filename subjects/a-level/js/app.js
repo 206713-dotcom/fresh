@@ -1,13 +1,16 @@
 /* Fresh A Level: the course pages, started by embed.js inside a subject's site. Addresses: #a-level (its topics; #a-level/as and
-   #a-level/a2 open one level) · #a-level/<lesson id> · #a-level/cards (flashcards of the definitions) · #a-level/test (mixed questions);
-   the last two take a topic's number after them.
+   #a-level/a2 open one level, #a-level/as/3 at topic 3) · #a-level/<lesson id> · #a-level/cards (flashcards of the definitions) ·
+   #a-level/test (mixed questions); the last two take a topic's number after them.
+   The course page opens on a wide picture of the subject's own world after dark, and each topic's picture stands on a ground from the
+   same world in the topic's own colour (worlds/<id>.js, drawn with js/kit.js; `tones` in js/subjects.js). Moving about (the bar on a
+   phone, the end card, the arrow keys, Back to your place) is ../nav.js, as on every site.
    The lesson list is data/<subject>.json (made by build.mjs); a topic's text is fetched when one of its lessons opens.
    Saved in the browser only: `fresh:alevel:v1` { best: { "biology/1.1": [right, asked, day] }, last: { biology: "1.1" }, cards: { "biology/term": box } }.
    The answers of the lesson that is open are kept for the visit only (sessionStorage `fresh:alevel:run`), so a reload loses nothing. */
 window.AL_START = at => {
   'use strict';
   const { main, host, base, id } = at;
-  const V = 3, KEY = 'fresh:alevel:v1', SUBJECTS = window.AL_SUBJECTS, P = window.ALParse, D = window.ALDraw, { esc } = D;
+  const V = 10, KEY = 'fresh:alevel:v1', SUBJECTS = window.AL_SUBJECTS, P = window.ALParse, D = window.ALDraw, { esc } = D, W = window.AL_WORLD, K = window.AL_KIT;
   const $ = (s, el = main) => el.querySelector(s), $$ = (s, el = main) => [...el.querySelectorAll(s)];
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const saved = () => { let v; try { v = JSON.parse(localStorage.getItem(KEY)); } catch { /* private window */ } v = v && typeof v === 'object' ? v : {}; for (const k of ['best', 'last', 'cards']) if (!v[k] || typeof v[k] !== 'object') v[k] = {}; return v; };
@@ -55,28 +58,40 @@ window.AL_START = at => {
 
   /* ---------- the pieces every page is made of ---------- */
   const note = t => String(t).replace(/\*/g, ''), LEVEL = { AS: 'AS Level', A2: 'A Level' };
-  const crumbs = (lv, ...a) => `<nav class="crumbs" aria-label="You are here">${[[s.name, '#'], ['A Level', `#a-level${lv}`], ...a].map(([t, h], i) => h && i <= a.length ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join('')}</nav>`;
+  const bare = t => String(t).replace(/[*`{}^_]|\[\[|\]\]/g, '');
+  const crumbs = (lv, ...a) => `<nav class="crumbs" aria-label="You are here">${[[s.name, s.home], ['A Level', `#a-level${lv}`], ...a].map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`).join('')}</nav>`;
+  // the way between the subject's two courses, for a site whose own bar does not have it
+  const swap = () => s.swap === false ? '' : `<nav class="swap" aria-label="IGCSE or A Level"><a href="${s.home}">IGCSE</a><a href="#a-level" aria-current="true">A Level</a></nav>`;
   // the site's own drawings (AL_ART in subjects.js); a name it no longer has leaves the place empty
   let draw = null;
-  const pictures = s => draw || (draw = Promise.resolve().then(() => window.AL_ART[s.id]()).then(f => k => { try { return f(k) || ''; } catch { return ''; } }, () => () => ''));
-  const pic = (f, k) => { const h = String(k).split('+').map(f).join(''); return h ? `<div class="pic" aria-hidden="true">${h}</div>` : ''; };
-  const head = (art, kick, title, more) => `<header class="head">${art}<p class="kick">${esc(kick)}</p><h1>${title}</h1>${more}</header>`;
+  const pictures = s => draw || (draw = Promise.resolve().then(() => window.AL_ART[s.id]()).then(f => (k, band) => { try { return f(k, band) || ''; } catch { return ''; } }, () => () => ''));
+  const pic = (f, k) => { const h = String(k).split('+').map(x => f(x)).join(''); return h ? `<div class="pic" aria-hidden="true">${h}</div>` : ''; };
   const topicArt = (s, d, t) => s.art.topics.split(' ')[d.topics.findIndex(x => x.n === t.n)] || s.art.head;
+  const tone = (s, d, t) => { const a = s.tones.split(' '); return a[d.topics.findIndex(x => x.n === t.n) % a.length]; };
+  // a picture on the ground of the subject's world
+  const stage = (f, k, band) => { const h = s.full && f(k, band); return h ? `<div class="stage full" aria-hidden="true">${h}</div>` : `<div class="stage" aria-hidden="true"><div class="ground">${K.back(W)}</div>${pic(f, k)}</div>`; };
+  // the band at the top of a page: the trail, a title and its picture
+  const band = (f, k, trail, inner, more = '') => `<header class="band">${stage(f, k, true)}<div class="band-in">${trail}<div class="words">${inner}</div></div>${more}</header>`;
+  const place = (s, d, l) => { const lv = l.t.level.toLowerCase(); return `#a-level/${lv}/${l.t.n}`; };
   const options = (d, n) => `<label class="pick">Topic <select><option value="">Every topic</option>${d.topics.map(t => `<option value="${esc(t.n)}" ${t.n === n ? 'selected' : ''}>${esc(t.n)} ${esc(note(t.title))}</option>`).join('')}</select></label>`;
   const picked = where => { $('select').onchange = e => { location.hash = `a-level/${where}${e.target.value ? '/' + e.target.value : ''}`; }; };
 
   /* ---------- the course page: AS and A Level, one at a time ---------- */
-  async function subject(s, want) {
+  async function subject(s, want, at) {
     const [d, f] = await Promise.all([course(s), pictures(s)]), all = flat(d), v = saved(), isDone = l => state(s, l.id) === 'done', done = all.filter(isDone).length;
     const last = all.find(l => l.id === v.last[s.id]), go = last && !isDone(last) ? last : (last && all.slice(all.indexOf(last)).find(l => !isDone(l))) || all.find(l => !isDone(l)) || all[0];
     const lv = want || (last ? go.t.level : 'AS'), T = d.topics.filter(t => t.level === lv), L = T.flatMap(t => t.lessons), n = L.filter(isDone).length;
-    const row = l => { const st = state(s, l.id), b = v.best[`${s.id}/${l.id}`]; return `<li><a href="#a-level/${l.id}" class="${st}"><i class="tick"></i><b>${esc(l.id)}</b><span>${rich(l.title)}</span>${st === 'begun' ? `<em>${b[0]} of ${b[1]}</em>` : st ? '<em class="hide">Done</em>' : ''}</a></li>`; };
-    main.innerHTML = `${crumbs('')}${head(pic(f, s.art.head), `${s.board} ${s.code}${s.years ? `, ${s.years}` : ''}`, `A Level ${esc(s.name)}`, `<p>Start with AS, then build on it at A Level. Pick a topic, then a lesson.</p><div class="meter" style="--at:${Math.round(done / all.length * 100)}%">${done} of ${plural(all.length, 'lesson')} done<i></i></div>`)}
-      <section class="panel next"><div><p class="lbl">${!last ? 'Start here' : go === last ? 'Carry on where you stopped' : 'Next lesson'}</p><b>${esc(go.id)} ${rich(go.title)}</b><small>${esc(LEVEL[go.t.level])}, ${esc(note(go.t.title))}</small></div><a class="btn" href="#a-level/${go.id}">${last && go === last ? 'Carry on' : 'Open lesson'}</a></section>
-      <section class="${lv === 'A2' ? 'a2' : 'a1'}"><div class="bar"><nav class="switch" aria-label="AS or A Level"><a href="#a-level/as" ${lv === 'AS' ? 'aria-current="true"' : ''}>AS Level</a><a class="${lv === 'A2' ? '' : 'a2'}" href="#a-level/a2" ${lv === 'A2' ? 'aria-current="true"' : ''}>A Level</a></nav><p>${lv === 'AS' ? 'The first year' : 'The second year, building on AS'}: ${plural(T.length, 'topic')}, ${n ? `${n} of ` : ''}${plural(L.length, 'lesson')}${n ? ' done' : ''}.</p></div>
-      <div class="topics">${T.map(t => `<section class="topic panel"><div class="tno">${pic(f, topicArt(s, d, t))}<b>${esc(t.n)}</b></div><div class="in"><h3><span>${rich(t.title)}</span><small>${plural(t.lessons.length, 'lesson')}</small></h3><ol class="list">${t.lessons.map(row).join('')}</ol></div></section>`).join('')}</div></section>
-      <div class="cards"><a class="panel" href="#a-level/test">${pic(f, s.art.test)}<div><b>Mixed questions</b><span>Ten at a time from any topic, marked as you go.</span></div></a><a class="panel" href="#a-level/cards">${pic(f, s.art.cards)}<div><b>Flashcards</b><span>Every definition, the ones you know least first.</span></div></a></div>
-      ${s.papers ? `<details class="fold panel"><summary>The exam papers</summary>${table([['Paper', 'Time', 'Marks', 'What it tests'], ...s.papers.map(p => p.map(String))])}</details>` : ''}`;
+    const row = l => { const st = state(s, l.id), b = v.best[`${s.id}/${l.id}`]; return `<li><a href="#a-level/${l.id}" class="${st}"${go === l ? ' data-go' : ''}><i class="tick"></i><b>${esc(l.id)}</b><span>${rich(l.title)}</span>${st === 'begun' ? `<em>${b[0]} of ${b[1]}</em>` : st ? '<em class="hide">Done</em>' : ''}</a></li>`; };
+    const all1 = t => t.lessons.every(isDone), some = t => t.lessons.filter(isDone).length;
+    main.innerHTML = `<header class="ban${lv === 'A2' ? ' late' : ''}"><div class="scene" aria-hidden="true">${K.banner(W, f, lv)}</div><div class="ban-in"><div class="ban-top">${crumbs('')}${swap()}</div>
+        <div class="words"><p class="kick">${esc(`${s.board} ${s.code}`)}</p><h1>A Level ${esc(s.name)}</h1><p class="say">${esc(s.say)}</p>
+        <a class="btn go" href="#a-level/${go.id}"><span>${!last ? 'Start learning' : go === last ? 'Carry on' : 'Next lesson'}</span><small>${esc(go.id)} ${rich(go.title)}</small></a>
+        ${done ? `<div class="meter" style="--at:${Math.round(done / all.length * 100)}%">${done} of ${plural(all.length, 'lesson')} done<i></i></div>` : ''}</div></div></header>
+      <div class="wrap"><div class="bar"><nav class="switch" aria-label="First or second year"><a href="#a-level/as" ${lv === 'AS' ? 'aria-current="true"' : ''}>AS Level<small>first year</small></a><a href="#a-level/a2" ${lv === 'A2' ? 'aria-current="true"' : ''}>A Level<small>second year</small></a></nav><p>${plural(T.length, 'topic')}, ${n ? `${n} of ` : ''}${plural(L.length, 'lesson')}${n ? ' done' : ''}</p></div>
+      <div class="topics">${T.map(t => `<section class="topic panel th${all1(t) ? ' full' : ''}${t.lessons.length < 4 ? ' few' : ''}" id="t${esc(t.n)}" style="--hue:${tone(s, d, t)}"><div class="tno">${stage(f, topicArt(s, d, t))}<b class="no">${esc(t.n)}</b></div><div class="in"><h3><span>${rich(t.title)}</span><small>${some(t) ? `${some(t)} of ${t.lessons.length} done` : plural(t.lessons.length, 'lesson')}</small></h3><ol class="list">${t.lessons.map(row).join('')}</ol></div></section>`).join('')}</div>
+      <div class="cards"><a class="panel th" style="--hue:${s.hue}" href="#a-level/test">${stage(f, s.art.test)}<div><b>Mixed questions</b><span>Ten at a time from any topic, marked as you go.</span></div></a><a class="panel th" style="--hue:${s.hue2}" href="#a-level/cards">${stage(f, s.art.cards)}<div><b>Flashcards</b><span>Every definition, the ones you know least first.</span></div></a></div>
+      ${s.papers ? `<details class="fold panel"><summary>The exam papers${s.years ? ` (${esc(s.years)})` : ''}</summary>${table([['Paper', 'Time', 'Marks', 'What it tests'], ...s.papers.map(p => p.map(String))])}</details>` : ''}</div>`;
+    const to = at && $(`#t${CSS.escape(at)}`); if (to) to.classList.add('here'); return to;
   }
 
   /* ---------- a lesson ---------- */
@@ -90,18 +105,22 @@ window.AL_START = at => {
     let no = 0; for (const x of secs) if (x.h) x.n = ++no;
     const nav = me.t.lessons, asks = g.c.length + g.q.length + g.e.length, code = s.code.split(' and ')[lv === 'A2' ? 1 : 0] || s.code;
     const toc = [...secs.map((x, i) => x.h && [`n${i + 1}`, `${x.n}`, x.h]).filter(Boolean), ['watch', '', 'Watch out'], ['marks', '', 'What earns the marks'], ['check', '', 'Check yourself']].map(([to, n, t]) => `<button type="button" data-to="${to}">${n ? `<i>${n}</i>` : ''}<span>${rich(t)}</span></button>`).join('');
-    const end = (l, w) => l ? `<a class="${w === 'Next' ? 'fwd' : ''}" href="#a-level/${l.id}"><small>${w} lesson</small>${esc(l.id)} ${rich(l.title)}</a>` : '';
-    main.innerHTML = `<div class="lesson${lv === 'A2' ? ' a2' : ''}">
-      <details class="rail side" ${host.clientWidth > 980 ? 'open' : ''}><summary>${esc(LEVEL[lv])}, topic ${esc(me.t.n)}</summary><nav aria-label="Lessons in this topic"><ol>${nav.map(l => `<li><a href="#a-level/${l.id}" ${l.id === id ? 'aria-current="page"' : ''} class="${state(s, l.id)}"><i>${esc(l.id)}</i><span>${rich(l.title)}</span></a></li>`).join('')}</ol><hr><a href="#a-level/${lv.toLowerCase()}">All ${esc(LEVEL[lv])} topics</a><a href="#a-level/test/${esc(me.t.n)}">Questions on topic ${esc(me.t.n)}</a><a href="#a-level/cards/${esc(me.t.n)}">Flashcards for topic ${esc(me.t.n)}</a></nav></details>
-      <article class="sheet">${crumbs(`/${lv.toLowerCase()}`, [`${me.t.n} ${note(me.t.title)}`])}
-      <header class="lh"><div><p class="tags"><b>${esc(code)} ${esc(id)}</b><span>${me.mins} min read</span><span>${plural(asks, 'question')}</span></p><h1>${rich(g.title)}</h1>${me.blurb ? `<p>${rich(me.blurb)}</p>` : ''}</div>${pic(f, topicArt(s, d, me.t))}<div class="first"><p class="lbl">First look</p><p>${rich(g.s)}</p></div></header>
+    main.innerHTML = `<div class="wrap"><div class="lesson th" style="--hue:${tone(s, d, me.t)}">
+      <details class="rail side" ${host.clientWidth > 980 ? 'open' : ''}><summary>${esc(LEVEL[lv])}, topic ${esc(me.t.n)}</summary><nav aria-label="Lessons in this topic"><b>${rich(me.t.title)}</b><ol>${nav.map(l => `<li><a href="#a-level/${l.id}" ${l.id === id ? 'aria-current="page"' : ''} class="${state(s, l.id)}"><i>${esc(l.id)}</i><span>${rich(l.title)}</span></a></li>`).join('')}</ol><hr><a href="#a-level/${lv.toLowerCase()}">All ${esc(LEVEL[lv])} topics</a><a href="#a-level/test/${esc(me.t.n)}">Questions on topic ${esc(me.t.n)}</a><a href="#a-level/cards/${esc(me.t.n)}">Flashcards for topic ${esc(me.t.n)}</a></nav></details>
+      <article class="sheet">${band(f, topicArt(s, d, me.t), crumbs(`/${lv.toLowerCase()}`, [`${me.t.n} ${note(me.t.title)}`, place(s, d, me)]), `<p class="tags"><b>${esc(code)} ${esc(id)}</b><span>${me.mins} min read</span><span>${plural(asks, 'question')}</span></p><h1>${rich(g.title)}</h1>${me.blurb ? `<p class="say">${rich(me.blurb)}</p>` : ''}`)}
+      <div class="body"><div class="first"><p class="lbl">First look</p><p>${rich(g.s)}</p></div>
       <details class="rail toc-in"><summary>In this lesson</summary>${toc}</details>
       <div class="notes">${secs.map((x, i) => `<section id="n${i + 1}">${x.h ? `<h2><i>${x.n}</i><span>${rich(x.h)}</span></h2>` : ''}${x.b.map(b => block(b, s.id)).join('')}</section>`).join('')}</div>
       <div class="block two"><section id="watch"><h2>Watch out</h2><ul>${g.w.map(w => `<li>${rich(w)}</li>`).join('')}</ul></section><section id="marks"><h2>What earns the marks</h2><dl>${g.m.map(m => `<div><dt>${rich(m[0])}</dt><dd>${rich(m[1])}</dd></div>`).join('')}</dl></section></div>
       <section class="block" id="check"><h2>Check yourself</h2><div class="quiz" data-quiz></div><div class="quiz" data-written></div></section>
-      <nav class="ends" aria-label="Other lessons">${end(all[at - 1], 'Previous')}${end(all[at + 1], 'Next')}</nav></article>
-      <nav class="rail toc" aria-label="In this lesson"><b>In this lesson</b>${toc}</nav></div>`;
+      <div data-fn-end></div></div></article>
+      <nav class="rail toc" aria-label="In this lesson"><b>In this lesson</b>${toc}</nav></div></div>`;
     $$('[data-to]').forEach(b => { b.onclick = () => { const to = $('#' + b.dataset.to), box = b.closest('details'); if (box) box.open = false; to.scrollIntoView({ block: 'start' }); }; });
+    // the open lesson in view in the list at the side; then the shared way about
+    const on = $('.side [aria-current]'), side = $('.side'); side.scrollTop = Math.max(0, on.offsetTop - side.clientHeight / 2);
+    const about = () => { if (!window.FreshNav) return; const it = l => l && { href: `#a-level/${l.id}`, code: l.id, title: bare(l.title) }, nx = all[at + 1];
+      FreshNav.lesson({ root: host.shadowRoot, head: '.band h1', up: { href: place(s, d, me), title: bare(me.t.title) }, code: id, title: bare(g.title), list: nav.map(l => ({ ...it(l), done: state(s, l.id) === 'done', on: l.id === id })), prev: it(all[at - 1]), next: nx && { ...it(nx), pic: `<span class="th" style="--hue:${tone(s, d, nx.t)}">${stage(f, topicArt(s, d, nx.t))}</span>` } }); };
+    document.documentElement.style.setProperty('--al-tone', tone(s, d, me.t)); about();
     if (seen) seen.disconnect();
     const mark = k => $$('.toc [data-to]').forEach(b => b.dataset.to === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && mark(e.target.id)), { rootMargin: '-25% 0px -70%' });
@@ -112,7 +131,7 @@ window.AL_START = at => {
     const keep = () => { try { sessionStorage.setItem('fresh:alevel:run', JSON.stringify(run)); } catch { /* private window */ } };
     if (g.c.length) quiz($('[data-quiz]'), g.c, run.a, keep, (right, asked) => {
       save(v => { const o = v.best[key]; if (!o || right / asked >= o[0] / o[1]) v.best[key] = [right, asked, today()]; });
-      $('.side [aria-current]').className = state(s, id);
+      $('.side [aria-current]').className = state(s, id); about();
     }); else $('[data-quiz]').remove();
     if (g.q.length + g.e.length) written($('[data-written]'), [...g.q, ...g.e], s, run.w, keep); else $('[data-written]').remove();
   }
@@ -177,11 +196,12 @@ window.AL_START = at => {
   }
 
   /* ---------- mixed questions and flashcards, from every topic or one ---------- */
+  const plain1 = () => { if (window.FreshNav) FreshNav.page(); };   // a page that is not a lesson
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   async function texts(s, n) { const d = await course(s), t = d.topics.find(x => x.n === n); return [d, t, await Promise.all((t ? [t] : d.topics).map(x => topicText(s, x))), await pictures(s)]; }
   async function test(s, n) {
     const [d, t, T, f] = await texts(s, n), qs = shuffle(T.flatMap(x => x.lessons.flatMap(l => l.c.map(c => ({ ...c, from: [l.title, `#a-level/${l.id}`] }))))).slice(0, 10);
-    main.innerHTML = `${crumbs('', ['Mixed questions'])}${head(pic(f, s.art.test), `A Level ${s.name}`, 'Mixed questions', `<p>${qs.length === 10 ? 'Ten questions' : plural(qs.length, 'question')} from ${t ? rich(t.title) : 'every topic'}, a new set each time.</p>`)}<div class="narrow">${options(d, t && t.n)}<section class="quiz" data-quiz></section></div>`;
+    main.innerHTML = `<div class="wrap th" style="--hue:${t ? tone(s, d, t) : s.hue}">${band(f, s.art.test, crumbs('', ['Mixed questions']), `<h1>Mixed questions</h1><p class="say">${qs.length === 10 ? 'Ten questions' : plural(qs.length, 'question')} from ${t ? rich(t.title) : 'every topic'}, a new set each time.</p>`)}<div class="narrow">${options(d, t && t.n)}<section class="quiz" data-quiz></section></div></div>`; plain1();
     quiz($('[data-quiz]'), qs, [], null, null, '<button class="btn" type="button" data-more>Ten more</button>'); picked('test');
     $('[data-quiz]').addEventListener('click', e => { if (e.target.closest('[data-more]')) test(s, n).then(() => $('.ask').focus({ preventScroll: true })); });
   }
@@ -189,7 +209,7 @@ window.AL_START = at => {
     const [d, t, T, f] = await texts(s, n), all = T.flatMap(x => x.lessons.flatMap(l => l.b.filter(b => b[0] === 'def').map(b => ({ t: b[1], d: b[2], l, k: `${s.id}/${b[1]}` })))), box = c => saved().cards[c.k] || 0;
     // the least known first; a new order each visit
     const deck = shuffle(all.slice()).sort((a, b) => box(a) - box(b)); let i = 0;
-    main.innerHTML = `${crumbs('', ['Flashcards'])}${head(pic(f, s.art.cards), `A Level ${s.name}`, 'Flashcards', `<p>${plural(all.length, 'definition')} from ${t ? rich(t.title) : 'every topic'}. The ones you know least come first.</p>`)}<div class="narrow">${options(d, t && t.n)}<section class="panel flash"></section><p class="count"></p></div>`; picked('cards');
+    main.innerHTML = `<div class="wrap th" style="--hue:${t ? tone(s, d, t) : s.hue2}">${band(f, s.art.cards, crumbs('', ['Flashcards']), `<h1>Flashcards</h1><p class="say">${plural(all.length, 'definition')} from ${t ? rich(t.title) : 'every topic'}. The ones you know least come first.</p>`)}<div class="narrow">${options(d, t && t.n)}<section class="panel flash"></section><p class="count"></p></div></div>`; picked('cards'); plain1();
     const show = () => {
       const c = deck[i % deck.length], v = saved().cards, known = all.filter(x => v[x.k]).length;
       if (!c) { $('.flash').innerHTML = '<p>There are no definitions in this topic yet. Pick another one.</p>'; return; }
@@ -201,17 +221,20 @@ window.AL_START = at => {
   }
 
   /* ---------- the address ---------- */
-  let turn = 0, was = '';
+  let turn = 0, was = false;
   const s = SUBJECTS.find(x => x.id === id);
-  host.style.setProperty('--hue', s.hue); host.style.setProperty('--hue2', s.hue2); if (s.zh) main.className = 'zh'; host.classList.add(s.id);
+  host.style.setProperty('--hue', s.hue); host.style.setProperty('--hue2', s.hue2); host.style.setProperty('--two', s.hue2); if (s.zh) main.className = 'zh'; host.classList.add(s.id);
   const level = a => a === 'as' || a === 'a2';
-  async function open() {
-    const mine = ++turn, [, a, b] = decodeURIComponent(location.hash.slice(1)).split('/');
+  async function open(returning) {
+    const mine = ++turn, [, a, b] = decodeURIComponent(location.hash.slice(1)).split('/'); let to;
     document.title = `A Level ${s.name} | Fresh`;
-    try { await (a === 'cards' ? cards(s, b) : a === 'test' ? test(s, b) : level(a) ? subject(s, a.toUpperCase()) : a ? lesson(s, a) : subject(s)); }
-    catch { if (mine === turn) { main.innerHTML = '<p class="al-wait">This page did not load. Check your connection. <button class="btn" type="button">Try again</button></p>'; $('button').onclick = open; } }
-    if (mine === turn && !(level(a) && was === 'course')) scrollTo(0, 0);   // from AS to A Level the page stays where it is
-    was = !a || level(a) ? 'course' : '';
+    try { to = await (a === 'cards' ? cards(s, b) : a === 'test' ? test(s, b) : level(a) ? subject(s, a.toUpperCase(), b) : a ? lesson(s, a) : subject(s)); }
+    catch { if (mine === turn) { main.innerHTML = '<p class="al-wait">This page did not load. Check your connection. <button class="btn" type="button">Try again</button></p>'; $('button').onclick = () => open(); } }
+    if (mine !== turn) return; const course = !a || level(a); if (course) plain1();
+    if (returning) scrollTo({ top: returning, behavior: 'instant' });   // Back: to the place the student left (nav.js)
+    else if (to) to.scrollIntoView({ block: 'start', behavior: 'instant' });
+    else if (!(level(a) && was)) scrollTo({ top: 0, behavior: 'instant' });   // from AS to A Level the page stays where it is
+    was = course;
   }
   return open;
 };

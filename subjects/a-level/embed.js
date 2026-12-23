@@ -9,13 +9,13 @@
    data-after: where to stand, for a site that draws its own <main> anew on every page. data-hide: what else of the site to put away while A Level is open. data-show: a bar the site keeps hidden on its start screen. */
 (() => {
   'use strict';
-  const V = 4, me = document.currentScript, base = new URL('.', me.src).href, id = me.dataset.subject, root = document.documentElement;
+  const V = 10, me = document.currentScript, base = new URL('.', me.src).href, id = me.dataset.subject, root = document.documentElement;
   const HIDE = ['main:not(.al-host)', me.dataset.hide].filter(Boolean).join(','), SHOW = me.dataset.show || '';
   const mine = () => /^#a-level(\/|$)/.test(location.hash);
   let host = null, engine = null, title = '';
 
   const css = document.createElement('style');
-  css.textContent = `html.al-on :is(${HIDE}) { display: none !important; } html:not(.al-on) .al-host { display: none; } .al-host { display: block; min-height: 80vh; outline: none; }`;
+  css.textContent = `html.al-on :is(${HIDE}) { display: none !important; } html:not(.al-on) .al-host { display: none; } html.al-on :is(.fn-bar, .fn-sheet) { --tone: var(--al-tone, #1673dc); } .al-host { display: block; min-height: 80vh; outline: none; }`;
   document.head.append(css);
 
   const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${base}${src}?v=${V}`; s.onload = ok; s.onerror = no; document.head.append(s); });
@@ -25,8 +25,8 @@
     at.append(h, p); const H = getComputedStyle(h), P = getComputedStyle(p);
     const ink = P.color, n = (ink.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number), k = /^color\(srgb/.test(ink) ? 255 : 1, light = (n[0] * .3 + n[1] * .59 + n[2] * .11) * k > 140;
     host.style.setProperty('--ink', ink);
-    // a site in the shared format (../format.css) has --tone; the others keep the weight of their own titles and walls of their own (al.css)
-    const own = !getComputedStyle(root).getPropertyValue('--tone').trim(); host.classList.toggle('own', own); 
+    // most sites are set in the shared type (../format.css); these keep the type and the weight of their own titles
+    const own = ['history', 'music', 'design-and-technology'].includes(id); host.classList.toggle('own', own);
     for (const [k, v] of [['--h1', H.fontWeight], ['--ui', H.fontFamily], ['--serif', P.fontFamily]]) own ? host.style.setProperty(k, v) : host.style.removeProperty(k);
     host.classList.toggle('night', light); h.remove(); p.remove();
     let top = 0; for (const el of document.querySelectorAll('header, nav')) { const c = getComputedStyle(el), r = el.getBoundingClientRect(); if ((c.position === 'sticky' || c.position === 'fixed') && c.display !== 'none' && r.width > innerWidth * .6 && r.top < 80 && r.height < 160) top = Math.max(top, r.height + (parseFloat(c.top) || 0)); }
@@ -35,23 +35,25 @@
   async function start() {
     host = document.createElement('div'); host.className = 'al-host'; host.tabIndex = -1; host.id = 'al-host';
     const shade = host.attachShadow({ mode: 'open' });
-    shade.innerHTML = `<link rel="stylesheet" href="${base}al.css?v=${V}"><main><p class="al-wait">Loading…</p></main>`;
+    shade.innerHTML = `<link rel="stylesheet" href="${new URL('../nav.css', base)}?v=1"><link rel="stylesheet" href="${base}al.css?v=${V}"><main><p class="al-wait">Loading…</p></main>`;
     const site = document.querySelector(me.dataset.after || 'main'); site ? site.after(host) : document.body.append(host);
     look();
     let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => root.classList.contains('al-on') && look(), 80); }).observe(root, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] });
-    await Promise.all(['js/subjects.js', 'js/parse.js', 'js/draw.js', 'js/pen.js', 'js/app.js'].map(load));
+    // the shared way about (../nav.js), where the site's own page does not bring it
+    if (!window.FreshNav) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `${new URL('../nav.css', base)}?v=1`; document.head.append(l); }
+    await Promise.all(['js/subjects.js', 'js/parse.js', 'js/draw.js', 'js/pen.js', 'js/kit.js', 'js/app.js', ...(window.FreshNav ? [] : ['../nav.js'])].map(load)); await load(`worlds/${id}.js`);
     return window.AL_START({ main: shade.querySelector('main'), host, base, id });
   }
   const ready = f => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', f, { once: true }) : f();
-  function turn() {
+  function turn(returning) {
     const on = mine(), was = root.classList.contains('al-on');
-    if (!on) { if (was) { root.classList.remove('al-on'); if (title) document.title = title; } return; }
+    if (!on) { if (was) { root.classList.remove('al-on'); if (title) document.title = title; if (window.FreshNav) FreshNav.page(); } return; }
     if (!was) { ready(() => { title = document.title; }); ready(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))); }   // closes the menu it was opened from
     root.classList.add('al-on');
-    ready(() => { (engine = engine || start()).then(go => go(), () => { engine = null; host.shadowRoot.querySelector('main').innerHTML = '<p class="al-wait">The A Level lessons did not load. Check your connection, then open them again.</p>'; host.remove(); }); });
+    ready(() => { (engine = engine || start()).then(go => go(returning), () => { engine = null; host.shadowRoot.querySelector('main').innerHTML = '<p class="al-wait">The A Level lessons did not load. Check your connection, then open them again.</p>'; host.remove(); }); });
   }
   // before the site's own listener, so that it leaves these addresses alone
-  addEventListener('hashchange', e => { turn(); if (mine()) e.stopImmediatePropagation(); mark(); }, true);
+  addEventListener('hashchange', e => { turn(mine() && window.FreshNav && FreshNav.went()); if (mine()) e.stopImmediatePropagation(); mark(); }, true);
   // one place lit in the site's menus: A Level while it is open. The site lights its own again when the student goes back to it.
   const mark = () => {
     const on = mine(); barOut();
