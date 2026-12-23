@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Showcase | Fresh</title>
+<meta name="description" content="Games, space worlds, 3D labs and study sites, all built with AI by students at GIS. Play them, see how they were made, and send in your own.">
+<meta name="theme-color" content="#0b1d1a">
+<link rel="canonical" href="https://gisfresh.me/showcase/">
+<link rel="icon" href="../fresh.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../gis-points.css?v=9">
+<link rel="stylesheet" href="../community/look.css?v=1">
+<link rel="stylesheet" href="showcase.css?v=1">
+<script src="../gis-points.js?v=25"></script>
+<script src="../fresh-lite.js?v=1"></script>
+</head>
+<body class="fc">
+<main id="main">
+<section class="fc-hero sc-hero" aria-label="The Fresh Showcase">
+  <img class="fc-still" src="img/sky.webp" alt="" width="1600" height="900">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="fc-wrap">
+    <div class="fc-say">
+      <h1>Look what <em>we made.</em></h1>
+      <p class="fc-lede">Games, space worlds, 3D labs and study sites, all built with AI by students at GIS.</p>
+      <div class="fc-row"><a class="fc-btn" href="#all">See everything</a><a class="fc-btn is-quiet" href="#send">Send us your build</a></div>
+    </div>
+  </div>
+  <div class="sc-now" id="now" hidden>
+    <button type="button" class="sc-arrow" id="prev" aria-label="Previous island">‹</button>
+    <div class="sc-card" aria-live="polite"><b id="now-name"></b><p id="now-line"></p><a class="fc-btn" id="now-go" href="#all">Open it</a></div>
+    <button type="button" class="sc-arrow" id="next" aria-label="Next island">›</button>
+  </div>
+</section>
+<section class="fc-sec fc-paper" id="all" aria-labelledby="all-title">
+  <div class="fc-wrap">
+    <div class="fc-top"><h2 id="all-title">Everything so far</h2><div class="sc-kinds" id="kinds" role="group" aria-label="Show"></div></div>
+    <ul class="sc-grid" id="grid"></ul>
+    <noscript><p>The list needs JavaScript. Everything is also on the <a href="../">Fresh homepage</a>.</p></noscript>
+  </div>
+</section>
+<section class="fc-sec sc-add" aria-labelledby="add-title">
+  <div class="fc-wrap">
+    <img src="img/yours.webp" width="900" height="760" alt="An empty floating island, with the outline of a house drawn in light" loading="lazy">
+    <div>
+      <h2 id="add-title">This island is <em>yours.</em></h2>
+      <p class="fc-p">Made a game, a site or something weird with AI? Send it in. If it works and it’s safe for school, it goes up here with your name or a nickname.</p>
+      <div class="fc-row"><a class="fc-btn" href="#send">Send us your build</a><a class="fc-btn is-quiet" href="../jam/">Join the next Jam</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<dialog id="how" aria-labelledby="how-name"></dialog>
+<dialog id="send-box" aria-labelledby="send-title">
+  <button type="button" class="fc-x" data-close aria-label="Close">×</button>
+  <h2 id="send-title">Send us your build</h2>
+  <form id="send-form">
+    <label class="fc-field">What’s it called?<input name="title" maxlength="60" required autocomplete="off"></label>
+    <label class="fc-field">Link<input name="link" type="url" inputmode="url" placeholder="https://" required autocomplete="off"><small>A link anyone can open. Roblox links work too.</small></label>
+    <label class="fc-field">What do you do in it?<textarea name="what" rows="2" maxlength="240" required></textarea></label>
+    <label class="fc-field">Which AI did you use, and for what?<textarea name="ai" rows="2" maxlength="240"></textarea></label>
+    <label class="fc-field">Name to show<input name="by" maxlength="40" autocomplete="off"><small>A nickname is best. Leave it empty to stay anonymous.</small></label>
+    <label class="sc-tick"><input type="checkbox" name="jam"> It’s for the Jam</label>
+    <div class="fc-row"><button class="fc-btn">Copy and open the form</button></div>
+    <p class="sc-note">This copies what you wrote and opens Fresh’s message form. Paste it there and press Submit. Nothing is sent until you do.</p>
+  </form>
+  <div id="send-done" hidden><p id="send-say" role="status"></p><textarea id="send-text" rows="8" readonly aria-label="Your message"></textarea><div class="fc-row"><a class="fc-btn" id="send-go" target="_blank" rel="noopener">Open the form</a><button type="button" class="fc-btn is-quiet" id="send-back">Change something</button></div></div>
+</dialog>
+<script src="../community/bar.js?v=1" data-page="showcase"></script>
+<script src="data.js?v=1"></script>
+<script src="showcase.js?v=1"></script>
+</body>
+</html>

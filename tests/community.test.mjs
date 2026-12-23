@@ -1,0 +1,31 @@
+// The Showcase and Fresh Jam: every build opens something real and has its picture and island, and the jam's dates make sense.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import vm from 'node:vm';
+const at = (p) => new URL('../' + p, import.meta.url), read = (p) => readFileSync(at(p), 'utf8');
+const run = (p) => { const w = {}; vm.runInNewContext(read(p), { window: w }); return w; };
+const builds = run('showcase/data.js').FRESH_BUILDS, jam = run('jam/data.js').FRESH_JAM, isle = read('community/isle.js');
+
+test('every build on the Showcase is complete and opens', () => {
+  const ids = new Set();
+  for (const b of builds) {
+    for (const k of ['id', 'name', 'kind', 'href', 'by', 'line', 'made']) assert.ok(b[k], `${b.id || b.name}: no ${k}`);
+    assert.ok(!ids.has(b.id), `${b.id} is listed twice`); ids.add(b.id);
+    assert.ok(['Games', 'Space', 'Labs and tools', 'Study sites'].includes(b.kind), `${b.id}: unknown kind ${b.kind}`);
+    assert.ok(existsSync(at(`showcase/img/${b.id}.webp`)), `${b.id}: showcase/img/${b.id}.webp is missing`);
+    if (b.isle) assert.match(isle, new RegExp(`\\n    ${b.isle}\\(\\) \\{`), `${b.id}: no island "${b.isle}" in community/isle.js`);
+    if (/^https:/.test(b.href)) continue;
+    assert.match(b.href, /^\.\.\//, `${b.id}: ${b.href}`);
+    const p = b.href.slice(3).split(/[?#]/)[0]; assert.ok(existsSync(at(p.endsWith('/') ? p + 'index.html' : p)), `${b.id}: ${p} does not exist`);
+  }
+});
+test('the jam starts, ends and closes in order, with a theme that can be read', () => {
+  const t = [jam.start, jam.end, jam.votes].map((s) => { assert.match(s, /\+08:00$/, 'dates are Kuala Lumpur time'); return Date.parse(s); });
+  assert.ok(t[0] < t[1] && t[1] < t[2]);
+  assert.ok(Buffer.from(jam.theme, 'base64').toString().length > 3);
+  for (const e of jam.entries) { assert.ok(e.name && e.line && /^https:|^\.\.\//.test(e.href), JSON.stringify(e)); if (e.img) assert.ok(existsSync(at('jam/' + e.img)), e.img); }
+});
+test('the bar links only to pages that exist', () => {
+  for (const [, id] of read('community/bar.js').matchAll(/^    \['([\w-]+)', '/gm)) assert.ok(existsSync(at(`${id}/index.html`)), id);
+});
