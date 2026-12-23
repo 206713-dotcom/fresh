@@ -1,0 +1,12 @@
+/* Quilio: the first screen, on top of ../wow.css. One electron cloud in deep space (js/cloud.js); the words sit on the dark, calm side. */
+.start.fst .wow { --wow-top: 54px; --wow-sky: #061029; --wow-sky-chip: #0a1c3d; --wow-go: #ffb65c; --wow-go-ink: #1c1206; }
+.start.fst .wow h1 { font: 300 clamp(44px, 6vw, 128px)/1.02 Jost, system-ui, sans-serif; letter-spacing: -.028em; color: #fff; }
+.start.fst .wow .wow-line { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(17px, 1.5vw, 27px); color: #dbe8fb; } .start.fst .wow .wow-label { color: #9fd0ff; }
+.wow-scene > canvas.cloud-sky { inset: -4%; width: 108%; height: 108%; } #orb { touch-action: pan-y; cursor: grab; } #orb.is-drag { cursor: grabbing; }
+.start.fst .wow-go { color: #1c1206; } .start.fst .wow-go:hover { background: #ffc67f; }
+@media (min-width: 861px) { .start.fst .wow-copy { width: min(54%, 1400px); } }
+.wow-pick a b { font-weight: 500; } .wow-pick a small { display: none; }
+.wow-menu { height: 46px; } .start.fst .fst-more { padding-top: 26px; }
+@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) { .start.fst .wow h1 { font-size: clamp(42px, 12vw, 88px); } .start.fst .wow-copy { padding-top: 24px; } .start.fst .wow .wow-label { padding-right: 120px; } }
+@media (max-height: 560px) and (min-width: 621px) { .start.fst .wow h1 { font-size: 44px; } }
+@media (max-width: 420px) { .start.fst .wow-pick { gap: 7px; } .start.fst .wow-pick a { padding: 6px 13px; } }

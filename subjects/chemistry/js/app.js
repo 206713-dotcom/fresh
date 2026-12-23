@@ -136,13 +136,13 @@
   const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
 
   /* ---------- start screen (the layout and its Menu: ../start.css, ../start.js) ---------- */
-  let orb = null;
+  let orb = false;
   const orbTag = o => `${o.label}${o.sub ? `<sub>${o.sub}</sub>` : ''}`;
   function orbLabel(id, o) {
-    $('#orbName').innerHTML = `${orbTag(o)} orbital`; $('#orbSay').textContent = o.say;
+    $('#orbSay').innerHTML = `<b>${orbTag(o)} orbital.</b> ${o.say}`;
     $$('#orbChips button').forEach(b => b.classList.toggle('is-on', b.dataset.v === id));
   }
-  const orbSet = id => { orb.set(id); Snd.tick(); };
+  const orbSet = id => { Cloud.set(id); Snd.tick(); };
   function startShow() {
     startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
     const last = BY[store.get('gc.last', '')]; FreshStart.go(last && { href: '#' + last.id, code: last.code, title: last.title });
@@ -152,17 +152,13 @@
       ['../key-notes/#chemistry', QArt.svg('dictionary'), 'Key notes', 'IGCSE: the facts to know for every part.'],
       ['#teach', QArt.svg('teach'), 'For teachers', 'Set homework in two minutes with one link.']]);
     if (!orb) {
-      const coarse = matchMedia('(pointer: coarse)').matches;
-      orb = new Orbital.View($('#orb'), { dpr: coarse ? 1.25 : 1.5, halo: coarse ? 0 : 0.3, n: window.innerWidth < 700 ? 6000 : coarse ? 8000 : 10000, zoom: 2.3, centre: [0, 0], onChange: orbLabel });
-      $('#orbN').textContent = orb.N.toLocaleString('en-GB');
-      $('#orbChips').innerHTML = Orbital.ORDER.map(k => `<button type="button" data-v="${k}">${orbTag(Orbital.ORBS[k])}</button>`).join('');
+      orb = true; $('#orbChips').innerHTML = Orbital.ORDER.map(k => `<button type="button" data-v="${k}">${orbTag(Orbital.ORBS[k])}</button>`).join('');
       $('#orbChips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) orbSet(b.dataset.v); });
-      FreshStart.scene({ order: Orbital.ORDER, now: () => orb.cur, set: orbSet });
-      orb.set('2p', true);
-    }
-    orb.start();
+      Cloud.open($('#orb'), $('.cloud-sky'), orbLabel); $('#orbN').textContent = Cloud.N.toLocaleString('en-GB');
+    } else Cloud.start();
+    if (window.WOW) WOW.find();
   }
-  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; if (orb) orb.stop(); }
+  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; if (orb) Cloud.stop(); }
   // the picture on the Games card: a controller with four atoms for buttons
   const PAD = '<svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><ellipse cx="160" cy="184" rx="112" ry="8" fill="#0a2440" opacity=".1"/><path d="M98 50h124c44 0 66 38 72 92 4 34-34 44-54 14l-14-22H94l-14 22c-20 30-58 20-54-14 6-54 28-92 72-92z" fill="#4a9bee"/><path d="M92 74h16v16h16v16h-16v16H92v-16H76V90h16z" fill="#fff"/><path d="M212 98h32M228 82v32" stroke="#0a2440" stroke-width="3"/><g stroke="#fff" stroke-width="3"><circle cx="228" cy="78" r="10" fill="#e2483d"/><circle cx="248" cy="98" r="10" fill="#f0a03c"/><circle cx="228" cy="118" r="10" fill="#54b26a"/><circle cx="208" cy="98" r="10" fill="#8a78d6"/></g><path d="M148 86h24M148 98h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
 
