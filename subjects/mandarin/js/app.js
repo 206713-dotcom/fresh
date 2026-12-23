@@ -93,10 +93,14 @@
   const keyNotes = () => { const I = TR() && TR().info(); return '../key-notes/#' + ({ fl: 'chinese-first-language', sl: 'chinese-second-language' }[I && I.lang] || 'mandarin'); };   // the notes of the student's own course
   const others = () => (TR() && TR().get() ? TR().others(IDX.stages) : []);
 
-  /* ---------- start screen: the tone model ---------- */
-  let tone = null;
+  /* ---------- start screen: the picture (js/wow.js) and the tone model (js/tones.js, in its own note) ---------- */
+  let tone = null, picOn = false;
+  const addJs = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  function picShow() {   // loaded the first time the start screen is shown
+    if (picOn) return; picOn = true;
+    addJs('js/wow-strokes.js?v=1').then(() => addJs('js/wow.js?v=1')).then(() => { window.xyPic = window.XYWow.start($('#startPic'), { say: zh => { Say.say(zh); Snd.tick(); } }); }, () => { picOn = false; });
+  }
   function toneLabel(t) {
-    $('#toneName').innerHTML = `<span lang="zh-CN">${t.zh}</span> ${t.py}, ${t.tone ? 'tone ' + t.tone : 'neutral tone'}`;
     $('#toneIs').innerHTML = `<b><span lang="zh-CN">${t.zh}</span> ${t.py}</b> (${esc(t.en)}). ${esc(t.name)}.`;
     $$('#toneChips button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === t.tone)));
   }
@@ -108,17 +112,16 @@
       $('#toneChips').innerHTML = [1, 2, 3, 4, 0].map(k => `<button type="button" data-v="${k}">${k ? 'Tone ' + k : 'Neutral'}</button>`).join('');
       $('#toneChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tone.set(+b.dataset.v); Snd.tick(); });
       $('#toneHum').addEventListener('click', () => { tone.hum(); });
-      $('#toneSay').addEventListener('click', () => { if (!Say.say(tone.cur().zh)) toast('This device has no Chinese voice. Open What is this? to hear the pitch instead, or add a Chinese voice in your system settings.'); });
+      $('#toneSay').addEventListener('click', () => { if (!Say.say(tone.cur().zh)) toast('This device has no Chinese voice. Press Hear the pitch instead, or add a Chinese voice in your system settings.'); });
       $('#toneNext').addEventListener('click', () => { tone.syllable(); Snd.tick(); });
-      FreshStart.scene({ order: [1, 2, 3, 4, 0], now: () => tone.cur().tone, set: k => { tone.set(k); Snd.tick(); } });
-      tone.set(1, true);
+      tone.set(1, true); if (window.ResizeObserver) new ResizeObserver(() => tone.draw()).observe($('#toneCv'));   // drawn when its note opens
     }
     FreshStart.cards([
       ['#videos', window.XYArt.tool('videos'), 'Videos', 'Every lesson drawn and read aloud.'],
       ['#mocks', window.XYArt.tool('mocks'), 'Mock papers', 'Full papers in the exam format, with mark schemes.'],
       ['#level', window.XYArt.tool('level'), 'Level test', 'Up to 20 questions to find where to start.'],
       [keyNotes(), window.XYArt.tool('vocab'), 'Key notes', 'The points to know for every part.', 'data-kn']]);
-    if (tone) tone.start();
+    if (tone) tone.start(); picShow();
   }
   // "What are you learning?" is asked in the page: which Chinese, then which year. After that the row shows the student's own parts
   let pickLang = '';
@@ -127,13 +130,13 @@
     if (I) {
       const M = mine(), list = M.length > 1 ? M.map(S => [S.hash, S.label, S]) : M[0].topics.map(t => [t.hash, t.title, M[0]]);
       ask.innerHTML = `${esc(I.name)} Chinese, ${esc(I.yearName)} <button type="button" data-track>Change</button>`;
-      row.innerHTML = list.map(([h, t, S]) => `<a href="#${h}" style="${hue(S)}"><b>${esc(t)}</b></a>`).join('');
+      row.innerHTML = list.map(([h, t, S]) => `<a href="#${h}">${esc(t)}</a>`).join('');
     } else if (pickLang) {
       ask.textContent = 'Which year are you in?';
-      row.innerHTML = Object.entries(TR().YEARS).map(([k, n]) => `<button type="button" data-pick-year="${k}"><b>${n}</b></button>`).join('') + '<button type="button" data-pick-back><b>Back</b></button>';
+      row.innerHTML = Object.entries(TR().YEARS).map(([k, n]) => `<button type="button" data-pick-year="${k}">${n}</button>`).join('') + '<button type="button" data-pick-back>Back</button>';
     } else {
       ask.textContent = 'What are you learning?';
-      row.innerHTML = Object.entries(T).map(([k, t]) => `<button type="button" data-pick-lang="${k}"><b>${t.name}</b><small>IGCSE ${t.code}</small></button>`).join('') + '<a href="#a-level"><b>A Level</b><small>Years 12–13</small></a>';
+      row.innerHTML = Object.entries(T).map(([k, t]) => `<button type="button" data-pick-lang="${k}">${t.name}</button>`).join('') + '<a href="#a-level">A Level</a>';
     }
     if (focus) { const b = $('a, button', row); if (b) b.focus({ preventScroll: true }); }
   }

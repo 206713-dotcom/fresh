@@ -23,8 +23,9 @@
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
 <link rel="stylesheet" href="../format.css?v=3">
-<link rel="stylesheet" href="calm.css?v=home3">
+<link rel="stylesheet" href="calm.css?v=wow1">
 <link rel="stylesheet" href="../start.css?v=1">
+<link rel="stylesheet" href="../wow.css?v=1">
 <script src="../../figs/place.js?v=2" data-subject="mandarin" defer></script>
 </head>
 <body>
@@ -53,29 +54,26 @@
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <a class="fresh-subject-title" href="#start">Xinyu</a>
 </nav>
- <div class="fst-in">
-  <div class="fst-top"><button type="button" class="fst-mb" data-fst-menu aria-controls="fstMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div>
-  <div class="fst-main">
-   <div class="fst-copy">
-     <p class="fst-label">Mandarin Chinese · IGCSE and A Level</p>
-     <h1><span style="white-space:nowrap">Hear it, write it,</span> <span class="zh-h">说出来</span>.</h1>
-     <p class="fst-lede">Every tone, every stroke, and the wording that scores in every paper.</p>
-     <a class="fst-go" id="fstGo" href="#mandarin"><span>Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-     <p class="fst-ask" id="fstAsk">What are you learning?</p>
-     <nav class="fst-pick" id="stagePick" aria-label="What are you learning?"></nav>
-   </div>
-   <figure class="fst-pic">
-    <canvas id="toneCv" role="img" aria-label="The pitch of the four Mandarin tones, drawn on a five-level scale."></canvas>
-    <figcaption class="fst-cap"><button type="button" data-fst-step="-1" aria-label="Previous tone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><b id="toneName" aria-live="polite"></b><button type="button" data-fst-step="1" aria-label="Next tone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button><button type="button" class="fst-word" id="toneSay">Say it</button><button type="button" class="fst-word" data-fst-open="startNote">What is this?</button></figcaption>
-   </figure>
+ <section class="wow" aria-label="Hear it, write it, 说出来.">
+  <div class="wow-scene" id="startPic" aria-hidden="true"></div>
+  <button type="button" class="fst-mb wow-menu" data-fst-menu aria-controls="fstMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+  <div class="wow-copy">
+    <p class="wow-label">Mandarin Chinese<span> · IGCSE and A Level</span></p>
+    <h1><span style="white-space:nowrap">Hear it, write it,</span><br><span class="zh-h" lang="zh-CN">说出来</span>.</h1>
+    <p class="wow-line">Every tone, every stroke, and the wording that scores in every paper.</p>
+    <a class="wow-go" id="fstGo" href="#mandarin"><span>Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="wow-ask"><p id="fstAsk">What are you learning?</p>
+    <nav class="wow-pick" id="stagePick" aria-label="What are you learning?"></nav></div>
   </div>
- </div>
- <div class="fst-in fst-more"><nav class="fst-cards" id="fstCards" aria-label="More in Mandarin"></nav></div>
+  <button type="button" class="wow-next" aria-label="Write another character">Write another character</button>
+ </section>
+ <div class="fst-in fst-more"><p class="tone-link"><button type="button" data-fst-open="startNote">See and hear the four tones</button></p><nav class="fst-cards" id="fstCards" aria-label="More in Mandarin"></nav></div>
 </section>
 <nav class="fst-menu" id="fstMenu" aria-label="Everything in Mandarin" hidden>
   <section><h2>Learn</h2>
     <a href="#mandarin">Lessons</a>
     <a href="#videos">Videos</a>
+    <button type="button" data-fst-open="startNote">The four tones</button>
     <a href="#vocabulary">Vocabulary</a>
     <a href="#a-level">A Level</a>
   </section>
@@ -96,11 +94,12 @@
   </section>
 </nav>
 <dialog class="fst-note" id="startNote" aria-labelledby="startNoteT"><button type="button" class="fst-x" aria-label="Close">&times;</button><h2 id="startNoteT">The pitch of your voice</h2>
+  <canvas id="toneCv" role="img" aria-label="The pitch of the four Mandarin tones, drawn on a five-level scale."></canvas>
   <div class="fst-chips" id="toneChips" role="group" aria-label="Choose a tone"></div>
   <p id="toneIs"></p>
-  <div class="fst-chips"><button type="button" id="toneHum">Hear the pitch</button><button type="button" id="toneNext">Another syllable</button></div>
+  <div class="fst-chips"><button type="button" id="toneHum">Hear the pitch</button><button type="button" id="toneSay">Say it</button><button type="button" id="toneNext">Another syllable</button></div>
   <p>The picture is drawn on the five-level scale that linguists use for Mandarin (5 is high, 1 is low). The first tone stays high (55). The second rises (35). The third dips and rises (214). The fourth falls from the top (51). The neutral tone is short and light.</p>
-  <p>Press <b>Hear the pitch</b> to hum the shape, or <b>Say it</b> under the picture to hear the word, if your device has a Chinese voice. Nothing is sent anywhere: the sound is made on your device.</p>
+  <p>Press <b>Hear the pitch</b> to hum the shape, or <b>Say it</b> to hear the word, if your device has a Chinese voice. Nothing is sent anywhere: the sound is made on your device.</p>
   <p>Honest caveats: real voices do not land exactly on these numbers. In a sentence the third tone usually only dips (21) and does not rise again, and two third tones together change (see Foundations 1.2).</p>
 </dialog>
 
@@ -132,6 +131,7 @@
 <script defer src="js/level.js?v=4"></script>
 <script defer src="js/track.js?v=home2"></script>
 <script defer src="../start.js?v=1"></script>
-<script defer src="js/app.js?v=home3"></script>
+<script defer src="../wow.js?v=1"></script>
+<script defer src="js/app.js?v=wow1"></script>
 </body>
 </html>

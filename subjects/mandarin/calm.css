@@ -80,3 +80,13 @@ a.film-strip { display: flex; align-items: center; gap: 16px; min-height: 83px; 
 }
 @media (pointer: coarse) { .say { width: 44px; height: 44px; } .wl-row, .voc-item { grid-template-columns: 44px auto minmax(0, 1fr); } }
 @media print { .bar, .rail, .film-strip { display: none; } }
+
+/* ---------- the picture that fills the first screen (js/wow.js) ---------- */
+#start .wow { --wow-top: 54px; --wow-sky: #4a0d15; --wow-go: #ffca5c; --wow-go-ink: #3a0d10; --wow-sky-chip: #2a060d; touch-action: pan-y; } #start .wow.is-sun { cursor: pointer; }
+#start .wow h1 { font: 400 clamp(44px, 5.9vw, 128px)/1.06 Jost, system-ui, sans-serif; letter-spacing: -.025em; color: inherit; } #start .wow h1 .zh-h { color: #ffd277; font-size: 1.1em; letter-spacing: .04em; } @media (max-width: 860px) and (orientation: portrait), (max-width: 620px) { #start .wow h1 { font-size: clamp(38px, 11.4vw, 88px); } }
+.wow-ask { display: grid; justify-items: start; gap: 6px; } .wow-ask > p { margin: 0; font: 500 clamp(16px, 1.15vw, 21px)/1.4 Jost, system-ui, sans-serif; } .wow-ask > p button { min-height: 44px; margin: -10px 0; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+.wow-next { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #fff; color: #3a0d10; font: 500 17px/1 Jost, system-ui, sans-serif; } .wow-next:not(:focus-visible) { opacity: 0; pointer-events: none; }
+@media (max-width: 480px) { #start .wow-label span { display: none; } } @media (min-width: 1000px) { #start .wow-pick { width: max-content; max-width: 52vw; } }
+#start .wow-pick :is(a, button) { background: rgba(42, 6, 13, .72); } #start .wow-pick :is(a, button):is(:hover, [aria-pressed="true"]) { background: #fff; }
+#start .fst-more { padding-top: 14px; } .tone-link { margin: 0 0 8px; } .tone-link button { min-height: 44px; padding: 0; border: 0; background: none; color: #7a1f16; font: 500 17px/1.3 Jost, system-ui, sans-serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+#startNote #toneCv { display: block; width: 100%; height: auto; aspect-ratio: 1.75; margin: 0 0 12px; }
