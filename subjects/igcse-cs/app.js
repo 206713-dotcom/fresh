@@ -487,7 +487,7 @@ function render(focus = false) {
   if (route.scene) mountScene(app.querySelector('.live-scene'), route.scene); else unmountScene();
   if (route.tool) { const root = document.getElementById('tool-root'); if (SIMS.some(x => x.id === route.tool)) mountSim(route.tool, root); else mountTool(route.tool, root); }
   for (const strip of app.querySelectorAll('.chips, .cs-tabs')) { const on = strip.querySelector('.is-on, [aria-current]'); if (on && strip.scrollWidth > strip.clientWidth) { const a = on.getBoundingClientRect(), b = strip.getBoundingClientRect(); strip.scrollLeft += a.left - b.left - (b.width - a.width) / 2; } }   // on a phone these scroll sideways: keep the chosen one in view
-  const n = name(); document.title = (n ? n + ' · ' : '') + 'IGCSE Computer Science | Fresh';
+  const n = name(); document.title = (n ? n + ' · ' : '') + 'Computer Science | Fresh';
   if (focus) { window.scrollTo({top: 0}); app.focus({preventScroll: true}); }
 }
 // films are drawn only once the strip they wait in is opened
