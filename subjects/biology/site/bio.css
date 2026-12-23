@@ -537,7 +537,11 @@ html.intro #intro.mol { background: radial-gradient(80vmax 70vmax at 55% 45%, #0
 .bfilm .film-ctl input[type=range] { accent-color: #7ff0cc !important; }
 .bfilm .film-pp { background: rgba(127, 240, 204, .12) !important; border-color: rgba(127, 240, 204, .35) !important; color: #e8fbf5 !important; }
 .bfilm .film-voice[aria-pressed="true"] { background: #7ff0cc !important; border-color: #7ff0cc !important; color: #04262a !important; }
-.bfilm .film-script { color: #bfe0d8 !important; } .bfilm .film-len, .bfilm .film-time { color: #8db1aa !important; }
+.bfilm .film-script { color: #bfe0d8 !important; } .bfilm .film-script summary { color: #a9cfc6 !important; }
+.film-plate { position: absolute; right: 4.5%; top: 14%; height: 66%; width: auto; aspect-ratio: 1; border-radius: 50%; pointer-events: none; }
+@media (max-width: 620px) { .bfilm .film-plate ~ .film-big { width: 44px !important; height: 44px !important; left: 10px !important; bottom: 6px !important; font-size: 16px; } }
+.film-topic h2 { display: flex; align-items: center; gap: 12px; } .film-topic-art { width: 52px; height: 52px; flex: none; }
+ .bfilm .film-len, .bfilm .film-time { color: #8db1aa !important; }
 @media (max-width: 620px) { .bio-dgm, .gis-fig { padding: 6px; border-radius: 18px; } .parts { padding: 8px; } .bfilm .film-stage { margin: 0 6px; } }
 
 /* ---------- quick revision notes (topics page) ---------- */
