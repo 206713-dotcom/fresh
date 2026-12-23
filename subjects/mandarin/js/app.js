@@ -9,13 +9,19 @@
   let IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], files = {}, CUR = null, cleanups = [];
   const done = new Set(store.get('xy.done', []));
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-  const hue = S => `--hue:var(--${S.id})`;
+  const hue = S => `--hue:var(--${S.id});--deep:var(--${S.id}-d);--sky:var(--${S.id}-s);--viv:var(--${S.id}-v)`;   // the part's colour, its night, its sky and its bright tint
   const TICK = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.4 5 8.8l4.5-5.4"/></svg>';
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const SPEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/></svg>';
   // a topic's big mark: a character for each kind of topic
   const GLYPH = { sound: '音', char: '字', sent: '句', A: '日', B: '家', C: '城', D: '学', E: '世', asp: '了', comp: '得', cmp: '比', spec: '把', link: '和', listen: '听', speak: '说', write: '写', read: '读', dw: '写', gu: '古', essay: '作', topic: '题', acc: '准' };
   const ART = window.XYArt;
+  // the site's own marks: a red seal with a number, a string of lanterns that light as lessons are done, a character on practice paper
+  const stamp = n => `<b class="stamp">${n}</b>`;
+  const lanterns = (d, n, words = 1) => { const k = Math.min(n, 15), on = d ? Math.max(1, Math.floor(d / n * k)) : 0; return `<div class="lans"><span class="lan-s" aria-hidden="true">${Array.from({ length: k }, (_, i) => `<i${i < on ? ' class="on"' : ''}></i>`).join('')}</span>${words ? `<small>${d} of ${n} lessons done</small>` : `<small>${d} of ${n}</small>`}</div>`; };
+  const paper = (id, cap = 1) => { const [z, py, en] = ART.char(id); return `<span class="sheet-ch">${ART.sheet(z)}${cap ? `<span class="cap"><i>${py}</i> ${en}</span>` : ''}</span>`; };
+  const pic = art => `<span class="pic" aria-hidden="true">${art}</span>`;
+  const ICON = Object.fromEntries(Object.entries({ key: 'M12 3.500l2.500 5.300 5.800.7-4.300 4 1.200 5.800L12 16.400l-5.200 2.900L8 13.500l-4.300-4 5.800-.7z', warn: 'M12 4 21 19.500H3zM12 10v4.500M12 17v.2', exam: 'M7 3.500h7.500L19 8v12.500H7zM9.500 13.500l2 2 4-4', note: 'M5 5h14v10l-4.500 4.500H5zM19 15h-4.500v4.500', analogy: 'M4 19l5.500-8 4 5 2.500-3 4 6zM16.500 8.500a1.700 1.700 0 1 0 .01 0', culture: 'M12 3v2.500M7.500 5.500h9M6.500 8.500c-3 3.500-1.500 8.500 5.500 8.500s8.500-5 5.500-8.500zM8.500 17h7M12 17v4M12 8.500V17' }).map(([k, d]) => [k, `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`]));
 
   /* ---------- speech: the device's own Chinese voice, if it has one ---------- */
   const Say = {
@@ -48,21 +54,22 @@
     return `<div class="tb-wrap"><table class="${rh ? 'rowhead' : ''}"><thead><tr>${head.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((c, i) => `<${rh && i === 0 ? 'th' : 'td'}>${inline(c)}</${rh && i === 0 ? 'th' : 'td'}>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
   function blocks(B) {
-    let h = '', sec = 0;
+    let h = '', sec = 0, inWords = false;
     for (const b of B) {
+      if ((b[0] === 'def') !== inWords) { inWords = !inWords; h += inWords ? '<div class="words">' : '</div>'; }
       switch (b[0]) {
-        case 'h2': sec++; h += `<h2 id="sec-${sec}" data-secno="${sec}"><i>${sec}</i><span>${inline(b[1])}</span></h2>`; break;
+        case 'h2': sec++; h += `<h2 id="sec-${sec}" data-secno="${sec}"><i class="stamp">${sec}</i><span>${inline(b[1])}</span></h2>`; break;
         case 'h3': h += `<h3>${inline(b[1])}</h3>`; break;
         case 'p': h += `<p>${inline(b[1])}</p>`; break;
         case 'ul': h += `<ul>${b[1].map(x => `<li>${inline(x)}</li>`).join('')}</ul>`; break;
         case 'tb': h += table(b[1]); break;
         case 'ex': h += `<div class="ex">${sayBtn(b[1])}<div><p class="ex-zh" lang="zh-CN">${esc(b[1])}</p>${b[2] ? `<p class="ex-py">${esc(b[2])}</p>` : ''}${b[3] ? `<p class="ex-en">${inline(b[3])}</p>` : ''}</div></div>`; break;
-        case 'def': { const w = word(b); h += `<div class="call def word">${sayBtn(w.zh)}<div><span class="lbl">New word</span><b class="term" lang="zh-CN">${esc(w.zh)}</b><span class="py">${esc(w.py)}</span> ${inline(w.en)}</div></div>`; break; }
+        case 'def': { const w = word(b); h += `<div class="call def word"><b class="term" lang="zh-CN">${esc(w.zh)}</b>${sayBtn(w.zh)}<span class="py">${esc(w.py)}</span><span class="en">${inline(w.en)}</span></div>`; break; }
         case 'mol': h += `<figure class="mol"><pre>${esc(b[2])}</pre><figcaption>${inline(b[1])}</figcaption></figure>`; break;
-        default: h += `<div class="call ${b[0]}"><span class="lbl">${LBL[b[0]] || 'Note'}</span>${inline(b[1])}</div>`;
+        default: h += `<div class="call ${b[0]}"><span class="lbl">${ICON[b[0]] || ICON.note}${LBL[b[0]] || 'Note'}</span>${inline(b[1])}</div>`;
       }
     }
-    return h;
+    return h + (inWords ? '</div>' : '');
   }
   // "!def 学生 | xuéshēng · student" → { zh, py, en }
   function word(d) { const zh = d[1], r = d[2], k = r.indexOf(' · '); return { zh, py: k < 0 ? '' : r.slice(0, k).trim(), en: k < 0 ? r : r.slice(k + 3).trim() }; }
@@ -117,10 +124,10 @@
       tone.set(1, true); if (window.ResizeObserver) new ResizeObserver(() => tone.draw()).observe($('#toneCv'));   // drawn when its note opens
     }
     FreshStart.cards([
-      ['#videos', window.XYArt.tool('videos'), 'Videos', 'Every lesson drawn and read aloud.'],
-      ['#mocks', window.XYArt.tool('mocks'), 'Mock papers', 'Full papers in the exam format, with mark schemes.'],
-      ['#level', window.XYArt.tool('level'), 'Level test', 'Up to 20 questions to find where to start.'],
-      [keyNotes(), window.XYArt.tool('vocab'), 'Key notes', 'The points to know for every part.', 'data-kn']]);
+      ['#videos', pic(ART.tool('videos')), 'Videos', 'Every lesson drawn and read aloud.'],
+      ['#mocks', pic(ART.tool('mocks')), 'Mock papers', 'Full papers in the exam format, with mark schemes.'],
+      ['#level', pic(ART.tool('level')), 'Level test', 'Up to 20 questions to find where to start.'],
+      [keyNotes(), pic(ART.tool('vocab')), 'Key notes', 'The points to know for every part.', 'data-kn']]);
     if (tone) tone.start(); picShow();
   }
   // "What are you learning?" is asked in the page: which Chinese, then which year. After that the row shows the student's own parts
@@ -186,20 +193,23 @@
       }
     return false;
   }
-  const resume = () => { const l = BY[store.get('xy.last', '')]; return l ? `<div class="resume panel" style="${hue(l.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${l.stage.label} ${l.code} · ${esc(l.title)}</b></div><a class="btn small" href="#${l.id}">Open lesson ${ARROW}</a></div>` : ''; };
+  const resume = () => { const l = BY[store.get('xy.last', '')]; return l ? onCard(l.stage, '#' + l.id, `Carry on: ${l.stage.label} ${l.code}`, l.title, paper(l.id, 0), 'is-resume') : ''; };
   // "Your path": the next lessons for the student's own course and year (js/track.js)
   function yourPath() {
     const I = TR() && TR().info(), path = I ? TR().path(BY, IDX.stages) : []; if (!path.length) return '';
     const left = path.filter(l => !done.has(l.id)), show = (left.length ? left : path).slice(0, 6);
-    return `<section class="topic panel path" style="--hue:var(--accent)"><div class="topic-no" aria-hidden="true">${ART.tool('level')}</div><div class="topic-main"><h2>Your path<small>${path.length - left.length} of ${path.length} done</small></h2><p>${esc(I.name)}, ${esc(I.yearName)}. ${esc(I.yearNote)}</p><ol class="lect-list">${show.map(l => `<li style="${hue(l.stage)}"><a href="#${l.id}"${done.has(l.id) ? ' class="is-done"' : ''}><span class="tick">${done.has(l.id) ? TICK : ''}</span><b>${l.stage.label} ${l.code}</b><span>${esc(l.title)}</span></a></li>`).join('')}</ol></div></section>`;
+    return `<section class="path panel" aria-labelledby="pathT"><div class="path-top"><h2 id="pathT">Your path</h2><p>${esc(I.name)}, ${esc(I.yearName)}. ${esc(I.yearNote)}</p><small>${path.length - left.length} of ${path.length} done</small></div><ol>${show.map(l => `<li style="${hue(l.stage)}"><a href="#${l.id}">${paper(l.id, 0)}<span><small>${l.stage.label} ${l.code}</small><b>${esc(l.title)}</b></span>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : ''}</a></li>`).join('')}</ol></section>`;
   }
 
   /* ---------- views ---------- */
-  // the top of every page: the way back, then a white card with the title and its picture
-  function band({ S, crumbs: c = '', kicker = '', h1, p = '', art = '', more = '' }) {
-    return `${c ? crumbs(c) : ''}<header class="page-head${art ? ' has-qa' : ''}"${S ? ` style="${hue(S)}"` : ''}>${art}${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${h1}</h1>${p ? `<p>${p}</p>` : ''}${more}</header>`;
+  // the top of every page: the way back, then a scene of the course, edge to edge, with the title on its calm side
+  function band({ S, crumbs: c = '', kicker = '', h1, p = '', art = '', more = '', cls = '' }) {
+    return `${c ? crumbs(c) : ''}<header class="page-head band ${cls}"${S ? ` style="${hue(S)}"` : ''}><div class="band-art" aria-hidden="true">${art}</div><div class="band-in">${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${h1}</h1>${p ? `<p>${p}</p>` : ''}${more}</div></header>`;
   }
-  const meter = (d, n) => `<div class="stage-meta"><span>${d} of ${n} lessons done</span><div class="meter"><i style="--v:${pc(d, n)}%"></i></div></div>`;
+  const onCard = (S, href, small, title, art, cls = '') => `<a class="on-card ${cls}" href="${href}" style="${hue(S)}"><span class="pic" aria-hidden="true">${art}</span><span class="on-t"><small>${small}</small><b>${esc(title)}</b></span>${ARROW}</a>`;
+  // the student's own parts first, then the rest: the order Next follows
+  const COURSE = () => mine().concat(others()), LESSONS = () => COURSE().flatMap(S => S.all), TOPICS = () => COURSE().flatMap(S => S.topics);
+  const doneOf = ls => ls.filter(l => done.has(l.id)).length;
   function crumbs(ps) { return `<nav class="crumbs" aria-label="Breadcrumb">${ps.map((p, i) => i === 0 ? `<a href="${p[0]}">${p[1]}</a>` : `<span>${p[0] ? `<a href="${p[0]}">${p[1]}</a>` : esc(p[1])}</span>`).join('')}</nav>`; }
 
   function vAbout() {
@@ -218,18 +228,22 @@
   }
 
   const lectRow = l => `<li><a href="#${l.id}"><span class="tick${done.has(l.id) ? ' is-done' : ''}">${done.has(l.id) ? TICK : ''}</span><b>${l.code}</b><span>${esc(l.title)}</span></a></li>`;
-  const topicRow = T => `<section class="topic panel" style="${hue(T.stage)}"><a class="topic-no" href="#${T.hash}" tabindex="-1" aria-hidden="true">${ART.topic(T)}<b>${T.n}</b></a><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lesson')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`;
+  // a topic is a hanging scroll: its scene, its character in brush, its lessons
+  const scrollOf = T => `<section class="scroll" style="${hue(T.stage)}"><i class="rod" aria-hidden="true"></i><div class="mount"><a class="scroll-art" href="#${T.hash}" tabindex="-1" aria-hidden="true">${pic(ART.topic(T))}${stamp(T.n)}</a><div class="scroll-in"><a class="big" href="#${T.hash}" tabindex="-1" aria-hidden="true" lang="zh-CN">${GLYPH[T.domain] || '文'}</a><h2><a href="#${T.hash}">${esc(T.title)}</a></h2>${lanterns(doneOf(T.lectures), T.lectures.length, 0)}<ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></div><i class="rod" aria-hidden="true"></i></section>`;
+  const scrolls = S => `<div class="scrolls" data-n="${S.topics.length}">${S.topics.map(scrollOf).join('')}</div>`;
+  // a part is a shop on the street: tiled roof, sign board, its scene in the window, its topics
+  const shop = S => `<section class="shop" style="${hue(S)}" aria-label="${S.label}">${ART.eaves(S.id)}<div class="shop-body"><a class="shop-front" href="#${S.hash}" tabindex="-1" aria-hidden="true">${pic(ART.stage(S))}<span class="sign" lang="zh-CN">${S.zh}</span></a><div class="shop-in"><h2><a href="#${S.hash}">${S.label}</a></h2><p>${S.years}</p>${lanterns(stageDone(S), S.all.length)}<ol>${S.topics.map(T => `<li><a href="#${T.hash}">${stamp(T.n)}<span>${esc(T.title)}</span></a></li>`).join('')}</ol></div></div></section>`;
   const zhs = z => `<span lang="zh-CN" class="zh-s">${z}</span>`;
 
   // the course page: your path, then the parts of your course (a course with one part shows its topics straight away)
   function vHome() {
     document.title = 'Xinyu Mandarin';
     const M = mine(), MY = M.flatMap(S => S.all), I = TR() && TR().info(), fl = I && I.lang === 'fl';
-    view.innerHTML = `<div class="page">${band({ crumbs: [['#start', 'Mandarin'], ['', 'IGCSE']], kicker: I ? esc(I.course) : 'Cambridge IGCSE 0509, 0523 and 0547', h1: I ? `${esc(I.name)} Chinese ${zhs(I.zh)}` : `IGCSE Chinese ${zhs('中文')}`, p: M.length > 1 ? 'Pick a part, then a topic, then a lesson.' : 'Pick a topic, then a lesson. Work through them in order.', art: ART.tool('course'), more: `<div class="hm-row"><a class="chip" href="${keyNotes()}">Key notes ${ARROW}</a><a class="chip" href="../../planner.html">Planner ${ARROW}</a><button type="button" class="chip" data-track>${I ? 'Change course or year' : 'Choose your course'}</button></div>${meter(MY.filter(l => done.has(l.id)).length, MY.length)}` })}
+    view.innerHTML = `<div class="page">${band({ cls: 'is-home', crumbs: [['#start', 'Mandarin'], ['', 'IGCSE']], kicker: I ? esc(I.course) : 'Cambridge IGCSE 0509, 0523 and 0547', h1: I ? `${esc(I.name)} Chinese ${zhs(I.zh)}` : `IGCSE Chinese ${zhs('中文')}`, p: M.length > 1 ? 'Pick a part, then a topic, then a lesson.' : 'Pick a topic, then a lesson. Work through them in order.', art: ART.pano('-420 40 1870 520', 262, 'xMaxYMax slice'), more: `${lanterns(doneOf(MY), MY.length)}<div class="hm-row"><a class="chip" href="${keyNotes()}">Key notes ${ARROW}</a><a class="chip" href="#a-level">A Level ${ARROW}</a><a class="chip" href="../../planner.html">Planner ${ARROW}</a><button type="button" class="chip" data-track>${I ? 'Change course or year' : 'Choose your course'}</button></div>` })}
       ${resume()}${yourPath()}
-      ${M.length > 1 ? `<div class="board" style="--n:${M.length}">${M.map(S => `<section class="col panel" style="${hue(S)}" aria-label="${S.label}"><div class="col-head">${ART.stage(S)}<h2><a href="#${S.hash}">${S.label} ${zhs(S.zh)}</a></h2><p>${S.years}</p></div><ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`).join('')}</div>` : M[0].topics.map(topicRow).join('')}
-      ${others().length ? `<p class="board-more">Other courses: ${others().map(S => `<a href="#${S.hash}">${S.label}</a>`).join(', ')}</p>` : ''}
-      <div class="ps-cta">${[['videos', 'videos', 'Videos', 'Every lesson as a video, with time to say it back.'], ['flashcards', 'cards', 'Flashcards', 'Words you miss come back sooner.'], ['mocks', 'mocks', 'Mock papers', 'Full papers in the exam format, with mark schemes.'], fl ? ['vocabulary', 'vocab', 'Vocabulary', 'Every new word, with pinyin and a listen button.'] : ['level', 'level', 'Level test', 'Find your level and where to start.']].map(([h, a, n, w]) => `<a class="ps-cta-card panel" href="#${h}">${ART.tool(a)}<b>${n}</b><span>${w}</span></a>`).join('')}</div>
+      ${M.length > 1 ? `<div class="street" data-n="${M.length}">${M.map(shop).join('')}</div>` : scrolls(M[0])}
+      ${others().length ? `<nav class="board-more" aria-label="Other courses"><span>Other courses</span>${others().map(S => `<a class="chip" href="#${S.hash}" style="${hue(S)}">${S.label} ${zhs(S.zh)}</a>`).join('')}</nav>` : ''}
+      <div class="ps-cta">${[['videos', 'videos', 'Videos', 'Every lesson as a video, with time to say it back.'], ['flashcards', 'cards', 'Flashcards', 'Words you miss come back sooner.'], ['mocks', 'mocks', 'Mock papers', 'Full papers in the exam format, with mark schemes.'], fl ? ['vocabulary', 'vocab', 'Vocabulary', 'Every new word, with pinyin and a listen button.'] : ['level', 'level', 'Level test', 'Find your level and where to start.']].map(([h, a, n, w]) => `<a class="ps-cta-card panel" href="#${h}">${pic(ART.tool(a))}<b>${n}</b><span>${w}</span></a>`).join('')}</div>
       <details class="try panel" id="hmTry"><summary>One word and one question to try</summary><div class="cols-2"><section><h3>Learn a word</h3><div id="hmW"></div><button type="button" class="chip" data-hm="w">Another word</button></section><section><h3>Can you get this one?</h3><div id="hmQ"></div><button type="button" class="chip" data-hm="q">Another question</button></section></div></details>
     </div>`;
     $('#hmTry').addEventListener('toggle', e => { if (e.target.open && !$('#hmW').firstChild) { hmWord(); hmQuestion(); } });
@@ -237,19 +251,27 @@
 
   function vStage(S) {
     document.title = `${S.label} · Xinyu Mandarin`;
-    view.innerHTML = `<div class="page" style="${hue(S)}">${band({ S, crumbs: [['#mandarin', 'Mandarin'], ['', S.label]], kicker: S.years, h1: `${S.label} ${zhs(S.zh)}`, p: `${esc(S.sub)}. ${esc(S.source)}`, art: ART.stage(S), more: meter(stageDone(S), S.all.length) })}
-      ${S.topics.map(topicRow).join('')}
+    const after = COURSE()[COURSE().indexOf(S) + 1];
+    view.innerHTML = `<div class="page" style="${hue(S)}">${band({ S, crumbs: [['#mandarin', 'Mandarin'], ['', S.label]], kicker: S.years, h1: `${S.label} ${zhs(S.zh)}`, p: `${esc(S.sub)}. ${esc(S.source)}`, art: ART.stage(S), more: lanterns(stageDone(S), S.all.length) })}
+      ${scrolls(S)}
+      ${after ? onCard(after, '#' + after.hash, 'Next part', after.label, ART.stage(after)) : ''}
     </div>`;
   }
 
   function vTopic(T) {
-    const S = T.stage, i = S.topics.indexOf(T), prev = S.topics[i - 1], next = S.topics[i + 1], secs = l => (l.secs || []).slice(0, 4).map(x => `<li>${inline(x)}</li>`).join('');
+    const S = T.stage, next = TOPICS()[TOPICS().indexOf(T) + 1], secs = l => (l.secs || []).slice(0, 4).map(x => `<li>${inline(x)}</li>`).join('');
     document.title = `${T.title} · Xinyu Mandarin`;
-    view.innerHTML = `<div class="page" style="${hue(S)}">${band({ S, crumbs: [['#mandarin', 'Mandarin'], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]], kicker: `${S.label} · Topic ${T.n}`, h1: `${esc(T.title)} ${GLYPH[T.domain] ? zhs(GLYPH[T.domain]) : ''}`, p: `${plural(T.lectures.length, 'lesson')} and ${T.lectures.reduce((a, l) => a + l.ns, 0)} ideas. Work through them in order.`, art: ART.topic(T) })}
-      <div class="cards">${T.lectures.map(l => `<a class="lcard panel" href="#${l.id}"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${secs(l)}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.nd, 'new word')}</span><span>${plural(l.q, 'question')}</span></div></a>`).join('')}</div>
-      <nav class="lect-nav" aria-label="Topics">${prev ? `<a href="#${prev.hash}"><small>Previous topic</small><b>${prev.n} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next topic</small><b>${next.n} · ${esc(next.title)}</b></a>` : '<span></span>'}</nav>
+    view.innerHTML = `<div class="page" style="${hue(S)}">${band({ S, crumbs: [['#mandarin', 'Mandarin'], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]], kicker: `${S.label} · Topic ${T.n}`, h1: `${esc(T.title)} ${GLYPH[T.domain] ? zhs(GLYPH[T.domain]) : ''}`, p: `${plural(T.lectures.length, 'lesson')} and ${T.lectures.reduce((a, l) => a + l.ns, 0)} ideas. Work through them in order.`, art: ART.topic(T), more: lanterns(doneOf(T.lectures), T.lectures.length) })}
+      <div class="cards" data-n="${T.lectures.length}">${T.lectures.map(l => `<a class="lcard panel" href="#${l.id}">${paper(l.id)}<div class="lcard-in"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb)}</p><ul data-secs="${l.id}">${secs(l)}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.nd, 'new word')}</span><span>${plural(l.q, 'question')}</span></div></div></a>`).join('')}</div>
+      ${next ? onCard(next.stage, '#' + next.hash, next.stage === S ? 'Next topic' : `Next part: ${next.stage.label}`, next.title, ART.topic(next)) : ''}
     </div>`;
     stageData(S).then(() => { if (here(T.hash)) $$('[data-secs]', view).forEach(ul => { const l = BY[ul.dataset.secs]; if (l && !ul.children.length) ul.innerHTML = secs(l); }); }).catch(() => { });
+  }
+
+  const navTo = l => l && { href: '#' + l.id, code: `${l.stage.label} ${l.code}`, title: l.title, pic: `<span class="pic" style="${hue(l.stage)}">${paper(l.id, 0)}</span>` };
+  function navOf(L) {   // the lesson bar, the end card and the arrow keys (../nav.js), on across topics and parts
+    const T = L.topic, A = LESSONS(), k = A.indexOf(L); FreshNav.lesson({ head: '.lect-head h1 span', up: { href: '#' + T.hash, title: T.title }, code: L.code, title: L.title, prev: navTo(A[k - 1]), next: navTo(A[k + 1]), list: T.lectures.map(l => ({ href: '#' + l.id, code: l.code, title: l.title, done: done.has(l.id), on: l === L })) });
+    const on = $('.rail.side a.is-on'), box = on && on.closest('.rail'); if (box && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, on.offsetTop - box.clientHeight / 2);
   }
 
   function quizHtml(rec) {
@@ -260,18 +282,19 @@
   }
 
   async function vLecture(L) {
-    const S = L.stage, T = L.topic, k = S.all.indexOf(L), prev = S.all[k - 1], next = S.all[k + 1]; store.set('xy.last', L.id); CUR = null;
+    const S = L.stage, T = L.topic; store.set('xy.last', L.id); CUR = null;
     document.title = `${L.title} · Xinyu Mandarin`;
-    const side = `<aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel"><h4>${S.label} · Topic ${T.n}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4>Go to</h4><a href="#${T.hash}" class="is-go">Topic ${T.n} overview</a><a href="#${S.hash}" class="is-go">All ${S.label} topics</a></div></aside>`;
-    view.innerHTML = `<div class="lecture" style="${hue(S)}">${side}<article class="sheet">${crumbs([['#mandarin', 'Mandarin'], ['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
-      <header class="lect-head has-qa">${ART.topic(T)}<div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.nd, 'new word')}</span><span>${plural(L.q, 'question')}</span></div><h1><span>${esc(L.title)}</span></h1><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lesson…</div></header><div id="lectBody"></div></article>
+    const side = `<aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel"><h4>${S.label} · Topic ${T.n}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4>Go to</h4><a href="#${T.hash}" class="is-go">Topic ${T.n} overview</a><a href="#${S.hash}" class="is-go">All of ${S.label}</a></div></aside>`;
+    view.innerHTML = `<div class="lecture" style="${hue(S)}">${side}<article class="sheet"><header class="lect-head band"><div class="band-art" aria-hidden="true">${ART.topic(T)}</div><div class="band-in">${crumbs([['#mandarin', 'Mandarin'], ['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
+      <div class="lect-t">${paper(L.id)}<h1><span>${esc(L.title)}</span></h1></div><div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.nd, 'new word')}</span><span>${plural(L.q, 'question')}</span></div></div></header><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lesson…</div><div id="lectBody"></div></article>
       <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel" id="tocBox"><h4>In this lesson</h4></div></aside></div>`;
+    navOf(L);
     let rec;
     try { rec = (await lectData(L))[L.id]; } catch (e) { rec = null; }
     if (!here(L.id)) return;
     if (!rec) { $('#firstLook').innerHTML = '<span class="lbl">Could not load</span>This lesson did not load. Check your connection and <a href="#' + L.id + '" data-act="retry">try again</a>.'; return; }
     CUR = { L, rec };
-    $('#tocBox').innerHTML = '<h4>In this lesson</h4>' + L.secs.map((x, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${inline(x)}</span></a>`).join('') + (L.defs.length ? `<a href="#${L.id}" data-jump="wordsBlock"><span>New words</span></a>` : '');
+    $('#tocBox').innerHTML = '<h4>In this lesson</h4>' + L.secs.map((x, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${inline(x)}</span></a>`).join('') + (L.defs.length ? `<a href="#${L.id}" data-jump="wordsBlock"><span>New words</span></a>` : '') + (L.q ? `<a href="#${L.id}" data-jump="quizBlock"><span>Check yourself</span></a>` : '');
     $('#firstLook').innerHTML = `<span class="lbl">First look</span>${inline(rec.s)}`;
     const isDone = done.has(L.id);
     const vmin = window.XYV ? window.XYV.mins(window.XYV.build(L, rec)) : 0;
@@ -282,9 +305,10 @@
       ${rec.f.length ? `<section class="block"><h2>Patterns to know</h2><div class="formulas">${rec.f.map(f => `<div><span lang="zh-CN" class="pat">${esc(f[0])}</span><span>${inline(f[1])}</span></div>`).join('')}</div></section>` : ''}
       ${rec.w.length ? `<section class="block"><h2>Watch out</h2><ul class="watch">${rec.w.map(w => `<li>${inline(w)}</li>`).join('')}</ul></section>` : ''}
       ${rec.m.length ? `<section class="block"><h2>What earns the marks <button type="button" class="chip" data-act="test" aria-pressed="false">Test yourself</button></h2><p class="sub">Say or write the left side in Chinese, then check. The highlighted words are the ones that score.</p><dl class="ms">${rec.m.map(m => `<div><dt>${inline(m[0])}</dt><dd lang="zh-CN">${inline(m[1])}</dd></div>`).join('')}</dl></section>` : ''}
-      ${L.q ? `<section class="block"><h2>Check yourself</h2><p class="sub">Original questions in the exam style, marked here on your device.</p><div class="quiz">${quizHtml(rec)}</div></section>` : ''}
+      ${L.q ? `<section class="block" id="quizBlock"><h2>Check yourself</h2><p class="sub">Original questions in the exam style, marked here on your device.</p><div class="quiz">${quizHtml(rec)}</div></section>` : ''}
       <div class="done-row"><p>${isDone ? 'You have finished this lesson.' : 'Read it, said the examples aloud, tried the questions?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
-      <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${prev.code} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${next.code} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${S.label}</small><b>Back to all topics</b></a>`}</nav>`;
+      <div data-fn-end></div>`;
+    navOf(L);
     if (window.IntersectionObserver) {
       const links = $$('.rail.toc a'), io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { const n = e.target.dataset.secno; links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === n)); } }); }, { rootMargin: '-80px 0px -70% 0px' });
       $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect());
@@ -294,7 +318,7 @@
   /* ---------- vocabulary: every new word on the site ---------- */
   function vVocab() {
     document.title = 'Vocabulary · Xinyu Mandarin';
-    view.innerHTML = `<div class="page">${band({ crumbs: [['#mandarin', 'Mandarin'], ['', 'Vocabulary']], h1: 'Vocabulary <span lang="zh-CN" class="zh-s">词汇</span>', p: 'Every new word from every lesson, in lesson order. Search in English, in pinyin (with or without tone marks) or in characters. Press the speaker to listen.', art: ART.tool('vocab') })}
+    view.innerHTML = `<div class="page">${band({ crumbs: [['#mandarin', 'Mandarin'], ['', 'Vocabulary']], cls: 'is-slim', h1: 'Vocabulary <span lang="zh-CN" class="zh-s">词汇</span>', p: 'Every new word from every lesson, in lesson order. Search in English, in pinyin (with or without tone marks) or in characters. Press the speaker to listen.', art: ART.tool('vocab') })}
       <div class="filterbar"><input id="vocFilter" type="search" placeholder="Filter: family, jia, 家" aria-label="Filter words" autocomplete="off">${IDX.stages.map(S => `<a class="chip" href="#vocabulary" data-jump="voc-${S.id}" style="${hue(S)}">${S.label}</a>`).join('')}<a class="chip" href="#flashcards">Flashcards ${ARROW}</a></div>
       <div class="defs">${mine().concat(others()).map(S => `<section id="voc-${S.id}" style="${hue(S)}"><h2>${S.label} <small style="font-size:14px;color:var(--ink-3)">${S.all.reduce((a, l) => a + l.nd, 0)}</small></h2><div class="voc-list" data-voc="${S.id}"><p class="def-wait">Loading the ${S.label} words…</p></div></section>`).join('')}</div></div>`;
     const input = $('#vocFilter'), filt = () => { const q = input.value.trim().toLowerCase(), q2 = toneless(q).replace(/\s+/g, ''); $$('.voc-item').forEach(a => a.hidden = !!q && !a.dataset.t.includes(q) && !a.dataset.t.includes(q2)); $$('.defs section').forEach(x => x.hidden = !!q && !$$('.voc-item:not([hidden])', x).length); };
@@ -306,7 +330,7 @@
   function vCards(h) {
     document.title = 'Flashcards · Xinyu Mandarin';
     const only = h.split('/')[1], L0 = BY[only];
-    view.innerHTML = `<div class="page fc-page">${band({ crumbs: [['#mandarin', 'Mandarin'], ['', 'Flashcards']], h1: 'Flashcards <span lang="zh-CN" class="zh-s">卡片</span>', p: `${L0 ? `The new words of ${L0.stage.label} ${L0.code}, ${esc(L0.title)}.` : 'Every word on the site.'} See the character, say it out loud, then flip. Words you miss come back sooner; words you know come back later.`, art: ART.tool('cards') })}
+    view.innerHTML = `<div class="page fc-page">${band({ crumbs: [['#mandarin', 'Mandarin'], ['', 'Flashcards']], cls: 'is-slim', h1: 'Flashcards <span lang="zh-CN" class="zh-s">卡片</span>', p: `${L0 ? `The new words of ${L0.stage.label} ${L0.code}, ${esc(L0.title)}.` : 'Every word on the site.'} See the character, say it out loud, then flip. Words you miss come back sooner; words you know come back later.`, art: ART.tool('cards') })}
       <div class="fc-opts"><div class="seg" role="group" aria-label="Show first"><button type="button" class="is-on" data-fc-mode="zh">Characters first</button><button type="button" data-fc-mode="en">English first</button></div>${L0 ? `<a class="chip" href="#flashcards">All words</a>` : `<select id="fcStage" aria-label="Which words"><option value="">All words</option>${IDX.stages.map(S => `<option value="${S.id}">${S.label}</option>`).join('')}</select>`}</div>
       <div id="fcHost"><p class="def-wait">Loading the words…</p></div></div>`;
     const box = store.get('xy.cards', {}); let mode = 'zh', pool = [], cur = null, flipped = false, seen = 0, right = 0;
@@ -397,7 +421,7 @@
       const id = CUR.L.id; if (done.has(id)) done.delete(id); else done.add(id); store.set('xy.done', [...done]); const on = done.has(id);
       if (on && window.FreshPoints) void window.FreshPoints.earn('Mandarin', 10, 'Lesson completed', 'lecture:' + id);
       act.textContent = on ? 'Done ✓ (undo)' : 'Mark as done'; act.classList.toggle('ghost', on); act.previousElementSibling.textContent = on ? 'You have finished this lesson.' : 'Read it, said the examples aloud, tried the questions?';
-      $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); }); Snd.tick(on);
+      $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); }); navOf(CUR.L); Snd.tick(on);
     }
   });
 
@@ -406,7 +430,7 @@
   function mockView(h) {
     if (window.XYMock) return window.XYMock.view(h);
     view.innerHTML = '<div class="page"><p class="def-wait">Opening the mock papers…</p></div>';
-    mockJs = mockJs || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/mock.js?v=5'; s.onload = ok; s.onerror = () => { mockJs = null; no(); }; document.head.append(s); });
+    mockJs = mockJs || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/mock.js?v=in1'; s.onload = ok; s.onerror = () => { mockJs = null; no(); }; document.head.append(s); });
     mockJs.then(() => { const now = decodeURIComponent(location.hash.slice(1)); if (now === h) window.XYMock.view(h); }, () => { view.innerHTML = '<div class="page"><p class="def-wait">The mock papers did not load. Check your connection, then reload.</p></div>'; });
   }
 
@@ -415,16 +439,17 @@
     const h = decodeURIComponent(location.hash.slice(1));
     cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); if (window.speechSynthesis) speechSynthesis.cancel(); document.title = 'Xinyu Mandarin';
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
-    if (!h || h === 'start' || h === 'enter') return startShow();
+    if (!h || h === 'start' || h === 'enter') { FreshNav.page(); return startShow(); }
     startHide(); let st = null;
     if (/^a-level(\/|$)/.test(h)) return;   // ../a-level/embed.js shows these
+    FreshNav.page();
     if (h === 'mandarin') vHome(); else if (h === 'about') vAbout(); else if (h === 'vocabulary') vVocab(); else if (h === 'flashcards' || h.startsWith('flashcards/')) vCards(h);
     else if (h === 'videos') window.XYV.hub(); else if (h.startsWith('video/') && BY[h.slice(6)]) { window.XYV.view(BY[h.slice(6)]); st = BY[h.slice(6)].stage.hash; } else if (h === 'level' || h.startsWith('level/')) window.XYLevel.view(h);
     else if (h === 'mocks' || h.startsWith('mock/')) { mockView(h); st = 'mocks'; }
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h]); st = BY[h].stage.hash; } else vHome();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', h === a.dataset.tool || h.startsWith(a.dataset.tool + '/') || (a.dataset.tool === 'mocks' && h.startsWith('mock/'))));
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   /* ---------- search ---------- */
@@ -462,7 +487,7 @@
   };
   document.addEventListener('click', e => { if (e.target.closest('.snd')) Snd.toggle(); });
 
-  window.XY = { norm, hit, unlift, mine, others, blocks, inline, plain, esc, store, done, ALL, BY, band, cur: () => CUR, stageData, lectData, allData, crumbs, sayBtn, toast, hue, plural, tick: ok => Snd.tick(ok), onLeave: f => cleanups.push(f), glyphOf: L => GLYPH[L.topic.domain] || '文', get IDX() { return IDX; } };
+  window.XY = { pic, paper, stamp, norm, hit, unlift, mine, others, blocks, inline, plain, esc, store, done, ALL, BY, band, cur: () => CUR, stageData, lectData, allData, crumbs, sayBtn, toast, hue, plural, tick: ok => Snd.tick(ok), onLeave: f => cleanups.push(f), glyphOf: L => GLYPH[L.topic.domain] || '文', get IDX() { return IDX; } };
 
   /* ---------- boot ---------- */
   async function boot() {

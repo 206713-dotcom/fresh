@@ -134,10 +134,10 @@
     const x = X(), tr = window.XYTrack && XYTrack.get(), mine = tr ? tr.lang : null, res = x.store.get('xy.mocks', []);
     const order = ['fo', 'sl', 'fl'].sort((a, b) => (b === mine) - (a === mine));
     shell('', { kicker: 'Exam practice', h1: 'Mock papers <span class="zh-s" lang="zh-CN">模拟试卷</span>', p: 'Full papers written for Xinyu in the Cambridge format, with the real timings and marks. Sit one in one go, then see every answer with its mark scheme. Your answers are kept on this device, so you can stop and come back.', body: `
-      ${order.map(c => `<section class="mk-course" style="--hue:var(--${PART[c]})"><h2>${COURSE[c]}${c === mine ? ' <span class="mk-badge">Your course</span>' : ''}</h2>
+      ${order.map(c => `<section class="mk-course" style="${x.hue({ id: PART[c] })}"><h2>${COURSE[c]}${c === mine ? ' <span class="mk-badge">Your course</span>' : ''}</h2>
         <p class="mk-how">How each paper works: ${XYTrack.TRACKS[c].papers.list.map(q => `<a href="#${q[4]}">Paper ${q[0]}</a>`).join(', ')}</p>
         <div class="mk-papers">${PAPERS.filter(p => p.c === c).map(p => { const last = res.find(r => r.id === p.id), run = x.store.get('xy.mock.' + p.id, null);
-          return `<a class="ps-cta-card panel mk-paper" href="#mock/${p.id}">${XYArt.paper(p.t, p.c)}<b>${named(p)}</b><h3>${p.t}</h3><small>${p.dur ? p.dur : p.mins >= 60 ? Math.floor(p.mins / 60) + ' h' + (p.mins % 60 ? ' ' + p.mins % 60 + ' min' : '') : p.mins + ' min'} · ${p.marks} marks</small><p>${p.how}</p><span class="mk-state">${run && !run.end ? 'In progress: carry on' : last ? `Last time ${last.got} / ${last.max}` : 'Not tried yet'}</span></a>`; }).join('')}</div>
+          return `<a class="ps-cta-card panel mk-paper" href="#mock/${p.id}">${x.pic(XYArt.paper(p.t, p.c))}<b>${named(p)}</b><h3>${p.t}</h3><small>${p.dur ? p.dur : p.mins >= 60 ? Math.floor(p.mins / 60) + ' h' + (p.mins % 60 ? ' ' + p.mins % 60 + ' min' : '') : p.mins + ' min'} · ${p.marks} marks</small><p>${p.how}</p><span class="mk-state">${run && !run.end ? 'In progress: carry on' : last ? `Last time ${last.got} / ${last.max}` : 'Not tried yet'}</span></a>`; }).join('')}</div>
         ${SPEAK[c] ? `<p class="mk-note">${SPEAK[c][1]} <a href="#${SPEAK[c][0]}">Open the lesson</a></p>` : ''}</section>`).join('')}
       <p class="mk-note">These papers are original: they copy no past paper. The marks they give are a guide, not a grade.</p>` });
   }
