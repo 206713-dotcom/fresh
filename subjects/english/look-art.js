@@ -89,6 +89,9 @@
         + [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((a) => `<path d="M0 -40V${a % 90 ? -36 : -32}" stroke="${I}" stroke-width="${a % 90 ? 2.5 : 4}" transform="rotate(${a})"/>`).join('') + s('M0 0L20 -12', I, 6) + s('M0 0V-30', I, 4) + c(0, 0, 5, '#c23b34')),
     // quizzes: pick one
     quiz: () => g('rotate(-4)', sheet(-92, -78, 184, 158, lines(-76, -62, [150, 96], 12, I, 5) + [0, 1, 2].map((i) => r(-76, -28 + i * 34, 152, 26, i === 1 ? 'var(--h)' : '#f1ead4', 6) + c(-60, -15 + i * 34, 7, i === 1 ? 'var(--d)' : P, `stroke="${I}" stroke-width="2"`) + r(-42, -18 + i * 34, [92, 100, 70][i], 5, i === 1 ? I : L, 2)).join('') + s('M46 18L58 32L84 0', '#c23b34', 8))),
+    // things that keep an object company in a page's header
+    lamp: () => `<ellipse cx="4" cy="4" rx="62" ry="10" fill="${SH}"/>` + p('M-52 0Q-50 -18 0 -18Q50 -18 52 0Z', Y) + p('M10 -18Q50 -17 52 0H24Z', '#cf9f22') + s('M0 -18L-46 -140L44 -238', '#cf9f22', 11) + s('M-2 -20L-48 -140L42 -237', Y, 6) + c(-46, -140, 10, I) + c(44, -238, 10, I) + g('translate(44 -238) rotate(-34)', p('M-20 -10H20L58 62H-58Z', Y) + p('M4 -10H20L58 62H24Z', '#cf9f22') + `<ellipse cx="0" cy="62" rx="58" ry="11" fill="#fff6d4"/>` + r(-20, -24, 40, 16, '#cf9f22', 6)),
+    mug: () => `<ellipse cx="4" cy="42" rx="44" ry="8" fill="${SH}"/>` + g('translate(-12 -30) rotate(-104)', pencil(84)) + s('M8 -30L20 -92', '#c23b34', 9) + s('M22 -30L46 -84', '#e8c66a', 8) + s('M36 -16Q62 -14 56 8Q52 24 34 24', '#e4eae7', 8) + p('M-36 -34H38L34 34Q34 42 26 42H-24Q-32 42 -32 34Z', '#e4eae7') + p('M14 -34H38L34 34Q34 42 26 42H10Z', '#b3c1bc') + `<ellipse cx="1" cy="-34" rx="37" ry="7" fill="#33494a"/>`,
     // checklist
     clip: () => g('rotate(4)', r(-66, -74, 144, 166, SH, 8) + r(-74, -82, 144, 166, 'var(--h)', 8) + r(-60, -64, 116, 136, P, 2) + r(-30, -92, 56, 26, '#cfd8d5', 5) + r(-18, -98, 32, 14, '#94a5a0', 5) + [0, 1, 2, 3].map((i) => r(-48, -44 + i * 28, 16, 16, '#fff', 3, `stroke="${I}" stroke-width="2.5"`) + r(-22, -38 + i * 28, [66, 54, 62, 44][i], 5, L, 2) + (i < 3 ? s(`M-46 ${-38 + i * 28}l6 7l12 -16`, '#c23b34', 4.5) : '')).join('')),
     // past papers
@@ -99,5 +102,15 @@
   // an object alone, trimmed to itself, for a picture slot of the page format (../format.css)
   const pic = (name, arg) => `<svg class="qa" viewBox="${(BOX[name] || [-140, -106, 280, 206]).join(' ')}" aria-hidden="true" focusable="false">${(O[name] || O.mag)(arg)}</svg>`;
 
-  window.EnglishArt = { pic };
+  /* The picture side of a page's header: the object, large, on the desk of the opening picture, under a lamp. The wall and the desk
+     are the header's own background (studio-look.css), so they run the whole width; this is drawn 900 by 300, the desk's edge at 238. */
+  const SIDE = [() => g('translate(838 226) scale(.92)', O.mug()), () => g('translate(828 176) scale(.68)', O.ink()), () => [[112, 26, 'var(--h)', 'var(--c)'], [92, 22, '#f0c24a', '#b9862a'], [102, 18, '#e9e2cf', '#bdb397']].map(([w, h, a, b], i, all) => { const y = 262 - all.slice(0, i + 1).reduce((n, k) => n + k[1], 0), x = 784 + (i % 2) * 7; return (i ? '' : `<ellipse cx="842" cy="262" rx="70" ry="7" fill="${SH}"/>`) + r(x, y, w, h, b, 3) + r(x, y, w, h - 5, a, 3) + r(x + 12, y, 7, h, 'rgba(8,22,24,.35)') + r(x + w - 8, y + 4, 8, h - 9, P); }).join('')];
+  const UP = { ink: 1, typewriter: 1, mic: 1, window: 0, book: 1, type: 1 };   // 1 stands on the desk; the window is in the wall; the rest are papers, held up a little higher
+  const band = (name, arg) => {
+    const [x, y, w, h] = BOX[name] || [-140, -106, 280, 206], k = name === 'typewriter' ? 1.22 : name === 'window' ? 1.2 : 1.3, up = UP[name] ? 270 : name === 'window' ? 232 : 262, side = SIDE[name === 'ink' ? 2 : name.length % 3];
+    return `<div class="bd" aria-hidden="true"><svg viewBox="0 0 900 300" preserveAspectRatio="xMaxYMax slice" focusable="false">${p('M436 34L330 262H880L500 22Z', '#fff3c0', 'opacity=".13" class="bd-lamp"')}<ellipse cx="612" cy="264" rx="250" ry="24" fill="#ffd693" opacity=".3"/>
+      ${name === 'window' ? '' : g('translate(396 262) scale(.98)', O.lamp(), 'class="bd-lamp"')}<svg class="bd-it" x="${614 - w * k / 2}" y="${up - h * k}" width="${w * k}" height="${h * k}" viewBox="${x} ${y} ${w} ${h}" overflow="visible">${(O[name] || O.mag)(arg)}</svg>${g('', side(), 'class="bd-side"').replace('transform="" ', '')}</svg></div>`;
+  };
+
+  window.EnglishArt = { pic, band };
 })();

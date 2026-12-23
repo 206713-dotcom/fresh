@@ -30,7 +30,10 @@
     go.href = S.to(h); go.firstElementChild.innerHTML = k === 'Start here' ? 'Start learning' : `<b>${k === 'Every lesson is done' ? 'Next' : k === 'Your next lesson' ? 'Next lesson' : 'Carry on'}</b> <i>${S.esc(name)}</i>`;
     id('home-papers').innerHTML = [1, 2].map((p) => {
       const P = S.PAPERS[p], href = `english/technique.html#p/${p}`;
-      return `<section class="col panel" data-part="p${p}start"><header class="col-head">${S.pic(p === 1 ? ['typewriter'] : ['window'])}<h2><a href="${href}">${P.title}</a></h2><p>${P.line}</p></header>
+      // a sheet of paper on the desk: its number, two of the desk's objects, and its questions on ruled lines
+      const things = p === 1 ? ['p1q1', 'p1q4', 'p1q2a'] : ['p2desc', 'p2q1b', 'p2narr'];
+      return `<section class="col leaf" data-part="p${p}start"><a class="leaf-top" href="${href}" tabindex="-1" aria-hidden="true">${things.map((k) => S.pic(S.topic(k).art).replace('<svg', `<svg data-part="${k}"`)).join('')}</a>
+        <header class="col-head"><b class="leaf-no" aria-hidden="true">${p}</b><h2><a href="${href}">${P.title}</a></h2><p>${P.line}</p></header>
         <ol>${S.ofPaper(p).concat(p === 2 ? S.ofPaper(0) : []).map((t) => `<li data-part="${t.id}"><a href="english/technique.html#${t.lessons.length > 1 ? 'q/' + t.id : 'l/' + t.lessons[0]}">${S.tick(t.lessons.every((l) => done[l]))}<b>${t.q}</b><span>${t.name}</span><small>${t.marks}</small></a></li>`).join('')}</ol>
         <p class="col-go"><a class="btn ghost" href="${href}">Open ${P.name} ${S.svg(S.ICON.go)}</a></p></section>`;
     }).join('');

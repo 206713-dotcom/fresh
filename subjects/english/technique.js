@@ -20,13 +20,14 @@
 
   let ALL = [];
   const byId = (id) => ALL.find((l) => l.id === id);
+  const topicCode = (x) => { const o = S.topicOf(x); return o.id === 'spag' ? '' : o.q === 'Start' ? 'Start' : o.q.replace(')–(', '–'); };
   /* ---- a paper (a stage of the course), or every lesson ---- */
   function paper(p) {
     const s = read(), P = p === null ? { name: 'All lessons', title: 'All lessons', line: 'A lesson for every question on both papers: the method, a model answer and a short check.', art: ['book'] } : PAPERS[p];
     const topics = p === null ? S.TOPICS : S.ofPaper(p).concat(p ? S.ofPaper(0) : []);
     const own = p === null ? S.ORDER : S.ofPaper(p).flatMap((t) => t.lessons);
     root.className = 'page'; root.dataset.part = p ? `p${p}start` : p === 0 ? 'spag' : 'p2narr';
-    root.innerHTML = `<div class="stage-head">${S.crumbs([P.name])}<header class="page-head has-qa">${S.pic(P.art)}<p class="kicker">Cambridge IGCSE 0500</p><h1 tabindex="-1">${P.title}</h1><p>${P.line}</p>
+    root.innerHTML = `<div class="stage-head">${S.crumbs([P.name])}<header class="page-head has-qa">${S.band(P.art)}<p class="kicker">Cambridge IGCSE 0500</p><h1 tabindex="-1">${P.title}</h1><p>${P.line}</p>
         ${p ? `<p class="hm-row">${S.chip('Exam guide', 'english-language.html#course-guide')}${S.chip('Sit a mock paper', 'english-language.html#paper-mocks')}</p>` : ''}</header>
         <p class="stage-meta">${S.meter(own.filter((l) => s.done[l]).length, own.length, 'lessons done')}</p></div>
       ${topics.map(S.topicBlock).join('')}`;
@@ -39,8 +40,8 @@
     root.className = 'page'; root.dataset.part = t.id;
     const step = (x, word, cls = '') => (x ? `<a class="${cls}" href="#q/${x.id}"><small>${word}</small><b>${label(x)}${x.name}</b></a>` : '<span></span>');
     root.innerHTML = `${S.crumbs([P.name, `#p/${t.paper}`], [t.name])}
-      <header class="page-head has-qa">${S.pic(t.art)}<p class="kicker">${P.name}${t.id === 'spag' ? '' : ` · ${t.q}`} · ${t.marks}</p><h1 tabindex="-1">${t.name}</h1><p>${t.lessons.length > 1 ? `${t.lessons.length} lessons. Work through them in order${n ? ', then practise' : ''}.` : `One lesson${n ? ', then practise' : ''}.`}</p></header>
-      <div class="cards">${t.lessons.map(byId).filter(Boolean).map((l, i) => `<a class="lcard panel" href="#l/${l.id}"><div class="lcard-top"><b>${i + 1}</b>${s.done[l.id] ? S.tick(true) + '<span class="sr">Done</span>' : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.tests)}</p>
+      <header class="page-head has-qa">${S.band(t.art)}<p class="kicker">${P.name}${t.id === 'spag' ? '' : ` · ${t.q}`} · ${t.marks}</p><h1 tabindex="-1">${t.name}</h1><p>${t.lessons.length > 1 ? `${t.lessons.length} lessons. Work through them in order${n ? ', then practise' : ''}.` : `One lesson${n ? ', then practise' : ''}.`}</p></header>
+      <div class="cards">${t.lessons.map(byId).filter(Boolean).map((l, i) => `<a class="lcard panel" href="#l/${l.id}">${S.pic(S.artOf(l.id))}<div class="lcard-top"><b>${i + 1}</b>${s.done[l.id] ? S.tick(true) + '<span class="sr">Done</span>' : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.tests)}</p>
         <ul>${l.asks.slice(0, 4).map((a) => `<li>${esc(a)}</li>`).join('')}</ul><div class="lcard-foot"><span>${esc(l.marks)}</span><span>${esc(l.time)}</span></div></a>`).join('')}</div>
       ${n ? `<div class="resume panel"><div><p class="kicker">Practise ${t.q} on the desk</p><b>${n} original tasks with mark schemes and model answers · ${S.marked(t.id)} marked</b></div><a class="btn" href="desk.html#p/${t.id}">Open the tasks ${S.svg(S.ICON.go)}</a></div>` : ''}
       <nav class="lect-nav" aria-label="Other topics">${step(prev, 'Previous topic')}${step(next, 'Next topic', 'is-next')}</nav>`;
@@ -75,14 +76,17 @@
         <div class="rail-box"><h4>Go to</h4><a href="#q/${t.id}">${t.id === 'spag' ? 'Accuracy' : t.q === 'Start' ? P.name : t.q} overview</a>${S.tasksOf(t.id).length ? `<a href="desk.html#p/${t.id}">Practise ${t.q}</a>` : ''}<a href="#p/${t.paper || 1}">All ${t.paper === 2 ? 'Paper 2' : 'Paper 1'} topics</a></div></aside>
       <article class="sheet"><header class="lect-head has-qa">${S.crumbs([P.name, `#p/${t.paper}`], [t.id === 'spag' ? t.name : `${t.q === 'Start' ? '' : t.q + ' '}${t.name}`, `#q/${t.id}`])}
           <p class="lect-tags"><span class="tag">${esc(l.q)}</span><span>${esc(l.marks)}</span><span>${esc(l.time)}</span>${s.done[l.id] ? '<span class="is-ok">Done</span>' : ''}</p><h1 tabindex="-1">${esc(l.title)}</h1>
-          ${S.pic(S.artOf(l.id))}<div class="first-look"><b class="lbl">First look</b><p class="xt-lead">${esc(l.tests)}</p></div></header>
+          ${S.band(S.artOf(l.id))}<div class="first-look"><b class="lbl">First look</b><p class="xt-lead">${esc(l.tests)}</p></div></header>
         ${secs.map(([name, html, cls], i) => `<section class="block xt-sec${cls ? ' ' + cls : ''}" id="sec-${i + 1}"><h2><i>${i + 1}</i>${name}</h2>${html}</section>`).join('')}
         ${s.done[l.id] ? '' : '<p class="done-row"><button type="button" class="btn ghost" data-done>Mark this lesson done</button></p>'}
-        <nav class="lect-nav" aria-label="Other lessons">${prev ? `<a href="#l/${prev}"><small>Previous</small><b>${esc(byId(prev).title)}</b></a>` : '<span></span>'}${next ? `<a class="is-next" href="#l/${next}"><small>Next</small><b>${esc(byId(next).title)}</b></a>` : '<a class="is-next" href="#"><small>Finished</small><b>All lessons</b></a>'}</nav>
+        <div data-fn-end></div>
       </article>
       <aside class="rail toc" aria-label="In this lesson"><div class="rail-box"><h4>In this lesson</h4>${secs.map(([name], i) => `<button type="button" data-to="sec-${i + 1}">${i + 1}. ${name}</button>`).join('')}</div></aside>`;
     S.mark(t.paper ? `paper-${t.paper}` : '');
     toc();
+    const link = (x) => x && { href: '#l/' + x, title: byId(x).title, code: topicCode(x) };
+    window.FreshNav?.lesson({ up: { href: '#p/' + t.paper, title: P.title }, title: l.title, code: topicCode(l.id), list: S.ofPaper(t.paper).flatMap((x) => x.lessons).filter(byId).map((x) => ({ ...link(x), done: !!s.done[x], on: x === l.id })), prev: link(prev), next: next && { ...link(next), pic: S.pic(S.artOf(next)).replace('<svg', `<svg data-part="${S.topicOf(next).id}"`) } });
+    root.querySelector('.side .is-on')?.scrollIntoView({ block: 'nearest' });
 
     const ta = root.querySelector('#xt-draft'), cnt = root.querySelector('.xt-count');
     let wait = 0;
@@ -123,6 +127,7 @@
   function route() {
     const h = location.hash.slice(1);
     let m;
+    window.FreshNav?.page();
     if ((m = /^l\/([\w-]+)$/.exec(h)) && byId(m[1])) lesson(byId(m[1]));
     else if ((m = /^q\/(\w+)$/.exec(h)) && S.topic(m[1])) topicPage(S.topic(m[1]));
     else if ((m = /^p\/([012])$/.exec(h))) paper(+m[1]);

@@ -78,7 +78,7 @@ function home() {
   document.body.classList.remove('dk-task');
   root.className = 'page'; root.dataset.part = 'p1q4';
   root.innerHTML = `${S.crumbs(['Practice Desk'])}
-    <header class="page-head has-qa">${S.pic(['typewriter', 'Dear Editor,'])}<h1 tabindex="-1">Practice Desk</h1><p>Exam-style tasks for every question. Write your answer, check it, mark it against the mark scheme, then compare it with a model answer.</p></header>
+    <header class="page-head has-qa">${S.band(['typewriter', 'Dear Editor,'])}<h1 tabindex="-1">Practice Desk</h1><p>Exam-style tasks for every question. Write your answer, check it, mark it against the mark scheme, then compare it with a model answer.</p></header>
     ${going ? `<div class="resume panel"><div><p class="kicker">Carry on where you stopped</p><b>${PAPER[partOf(going).paper]} ${esc(partName(partOf(going)))} · ${esc(title(going))}</b></div><a class="btn" href="#t/${esc(going.id)}">Open task ${S.svg(S.ICON.go)}</a></div>` : ''}
     ${[1, 2].map((n) => `<h2 class="group" id="paper-${n}">${S.PAPERS[n].title}</h2><div class="ps-topics">${PARTS.filter((p) => p.paper === n).map((p) => `<a class="ps-topic panel" data-part="${p.id}" href="#p/${p.id}">${S.pic(S.topic(p.id).art)}<span class="ps-n">${esc(S.topic(p.id).q)}</span><b>${esc(p.name)}</b><small>${p.marks} marks · ${count(p)} of ${tasksOf(p).length} tasks marked</small></a>`).join('')}</div>`).join('')}
     ${old.length ? `<details class="panel fold dk-old"><summary>Your drafts from the old Practice Desk (${old.length})</summary><p>The Practice Desk used to have thousands of machine-made tasks; they were replaced by the tasks above. Your writing for them is still here. Download it, or delete it when you no longer need it.</p>
@@ -95,7 +95,7 @@ function part(p) {
   root.className = 'page'; root.dataset.part = p.id;
   const step = (x, word, cls = '') => (x ? `<a class="${cls}" href="#p/${x.id}"><small>${word}</small><b>${esc(S.topic(x.id).q)} · ${esc(x.name)}</b></a>` : '<span></span>');
   root.innerHTML = `${S.crumbs(['Practice Desk', '#'], [`${PAPER[p.paper]} ${q}`])}
-    <header class="page-head has-qa">${S.pic(S.topic(p.id).art)}<p class="kicker">${PAPER[p.paper]} · ${esc(q)} · ${p.marks} marks · ${p.minutes} minutes</p><h1 tabindex="-1">${esc(p.name)}</h1><p>${esc(p.look)}</p><p class="hm-row">${S.chip('Learn how first', `english/technique.html#q/${p.id}`)}</p></header>
+    <header class="page-head has-qa">${S.band(S.topic(p.id).art)}<p class="kicker">${PAPER[p.paper]} · ${esc(q)} · ${p.marks} marks · ${p.minutes} minutes</p><h1 tabindex="-1">${esc(p.name)}</h1><p>${esc(p.look)}</p><p class="hm-row">${S.chip('Learn how first', `english/technique.html#q/${p.id}`)}</p></header>
     <div class="tasks">${tasksOf(p).map((t, i) => { const s = status(t); return `<a class="task panel is-${s.kind}" href="#t/${esc(t.id)}"><i>${t.warmup ? '★' : i + 1}</i><span><b>${esc(title(t))}</b><small>${esc(s.text)}</small></span></a>`; }).join('')}</div>
     <ol class="flow panel pad" aria-label="How a task works"><li><b>Write</b><p>Timed if you like. Your draft is kept in this browser.</p></li><li><b>Check</b><p>Word count, the points you seem to make, copied wording, quotations.</p></li><li><b>Mark</b><p>Against the mark scheme or the levels, honestly.</p></li><li><b>Compare</b><p>With a model answer and its mark scheme.</p></li></ol>
     <nav class="lect-nav" aria-label="Other questions">${step(prev, 'Previous question')}${step(next, 'Next question', 'is-next')}</nav>`;
@@ -128,7 +128,7 @@ function task(t) {
       <div class="rail-box"><h4>Go to</h4><a href="technique.html#l/${esc(p.lesson)}">The ${esc(q)} lesson</a><a href="#p/${p.id}">All ${esc(q)} tasks</a><a href="#">Practice Desk</a></div></aside>
     <article class="sheet"><header class="lect-head has-qa">${S.crumbs(['Practice Desk', '#'], [`${PAPER[p.paper]} ${q}`, `#p/${p.id}`], [t.warmup ? 'Warm-up' : `Task ${k + 1}`])}
         <p class="lect-tags"><span class="tag">${esc(q)} ${esc(p.name)}</span><span>${maxOf(t)} marks</span><span>${minutes(t)} minutes</span>${t.target ? `<span>${t.target[0] ? `About ${t.target[0]}–${t.target[1]}` : `No more than ${t.target[1]}`} words</span>` : ''}${s.kind === 'marked' ? `<span class="is-ok">${esc(s.text)}</span>` : ''}</p>
-        <h1 tabindex="-1">${esc(title(t)).replaceAll(' · ', '&nbsp;· ')}</h1>${S.pic(S.topic(p.id).art)}
+        <h1 tabindex="-1">${esc(title(t)).replaceAll(' · ', '&nbsp;· ')}</h1>${S.band(S.topic(p.id).art)}
         <details class="first-look"><summary><b class="lbl">First look</b><span>${esc(p.look)}</span></summary><ol>${p.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></details></header>
       <div class="dk-desk">${keys.length ? `<div class="dk-flip" role="group" aria-label="Move between the text and your answer"><button type="button" data-flip="texts">The text${keys.length > 1 ? 's' : ''}</button><button type="button" data-flip="answer">${t.parts ? 'The questions' : 'The task'}</button></div>` : ''}
       <div class="dk-work${keys.length ? '' : ' no-text'}">
@@ -149,8 +149,10 @@ function task(t) {
       <section class="dk-mark" hidden aria-labelledby="dk-mark-h"><h2 id="dk-mark-h">Mark it yourself</h2><div class="dk-scheme"></div></section>
       <section class="dk-model" hidden aria-labelledby="dk-model-h"><h2 id="dk-model-h" tabindex="-1">${t.modelNote && /opening/i.test(t.modelNote) ? 'A model opening' : 'A model answer'}</h2>${modelHtml(t)}</section>
       ${same.length ? `<p class="dk-same"><b>You know ${keys.length > 1 ? 'these texts' : 'this text'} now.</b> Use ${keys.length > 1 ? 'them' : 'it'} again: ${same.map((x) => `<a href="#t/${esc(x.id)}">${esc(partOf(x).q)} ${esc(partOf(x).name)}</a>`).join(' · ')}</p>` : ''}
-      <nav class="lect-nav" aria-label="Other tasks">${prev ? `<a href="#t/${esc(prev.id)}"><small>Previous · ${esc(S.topic(partOf(prev).id).q)}</small><b>${esc(title(prev))}</b></a>` : '<span></span>'}${next ? `<a class="is-next" href="#t/${esc(next.id)}"><small>Next · ${esc(S.topic(partOf(next).id).q)}</small><b>${esc(title(next))}</b></a>` : '<a class="is-next" href="#"><small>Finished</small><b>All tasks</b></a>'}</nav>
+      <div data-fn-end></div>
     </article>`;
+  const link = (x) => x && { href: '#t/' + x.id, title: title(x), code: S.topic(partOf(x).id).q };
+  window.FreshNav?.lesson({ up: { href: '#p/' + p.id, title: `${q} ${p.name}` }, title: title(t), code: q, list: list.map((x, i) => ({ href: '#t/' + x.id, title: title(x), code: x.warmup ? 'Warm-up' : String(i + 1), done: status(x).kind === 'marked', on: x === t })), prev: link(prev), next: next && { ...link(next), pic: S.pic(S.topic(partOf(next).id).art).replace('<svg', `<svg data-part="${partOf(next).id}"`) } });
   wireTask(t);
 }
 
@@ -399,6 +401,7 @@ function wireScheme(t) {
 /* ---------------- routes ---------------- */
 let first = true;
 function route() {
+  window.FreshNav?.page();
   const h = decodeURIComponent(location.hash.slice(1));
   let m, t;
   if ((m = /^t\/([\w-]+)$/.exec(h))) {

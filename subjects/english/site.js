@@ -59,7 +59,7 @@
   const topic = (id) => TOPICS.find((t) => t.id === id);
   const topicOf = (lesson) => TOPICS.find((t) => t.lessons.includes(lesson));
   const artOf = (lesson) => LESSONS[lesson]?.[1] || topicOf(lesson)?.art || ['clock'];
-  const pic = (art) => A.pic(art[0], art[1]);
+  const pic = (art) => A.pic(art[0], art[1]), band = (art) => A.band(art[0], art[1]);   // band: the picture side of a page's header
   const ofPaper = (p) => TOPICS.filter((t) => t.paper === p);
   const tasksOf = (id) => Object.entries(TASKS[id] || {});
   const marked = (id) => tasksOf(id).filter(([k]) => get('review:' + k) === '1').length;
@@ -145,7 +145,7 @@
   }
 
   /* ---- pieces of the page format ---- */
-  function fill(root) { root.querySelectorAll('[data-art]').forEach((n) => { n.outerHTML = pic(n.dataset.art.split('|')).replace('<svg', n.dataset.of ? `<svg data-part="${n.dataset.of}"` : '<svg'); }); }
+  function fill(root) { root.querySelectorAll('[data-art]').forEach((n) => { if (n.parentElement.matches('.page-head')) { n.outerHTML = band(n.dataset.art.split('|')); return; } n.outerHTML = pic(n.dataset.art.split('|')).replace('<svg', n.dataset.of ? `<svg data-part="${n.dataset.of}"` : '<svg'); }); }
   const crumbs = (...list) => `<nav class="crumbs" aria-label="Where you are"><a href="${to(H + '#reading-room')}">English</a>${list.map(([n, h]) => (h ? `<span></span><a href="${h}">${esc(n)}</a>` : `<span></span>${esc(n)}`)).join('')}</nav>`;
   const tick = (on) => `<i class="tick${on ? ' is-done' : ''}">${svg(ICON.tick)}</i>`;
   const chip = (name, h) => `<a class="chip" href="${to(h)}">${name} ${svg(ICON.go)}</a>`;
@@ -171,5 +171,5 @@
   }
   const carryRow = () => { const [k, name, go, h] = carry(); return `<div class="resume panel"><div><p class="kicker">${k}</p><b>${esc(name)}</b></div><a class="btn" href="${to(h)}">${go} ${svg(ICON.go)}</a></div>`; };
 
-  window.Studio = { PAPERS, TOPICS, LESSONS, TASKS, ORDER, bar, mark, fill, to, pic, artOf, topic, topicOf, ofPaper, tasksOf, marked, doneList, topicBlock, carry, carryRow, crumbs, tick, chip, meter, svg, ICON, get, put, esc };
+  window.Studio = { PAPERS, TOPICS, LESSONS, TASKS, ORDER, bar, mark, fill, to, pic, band, artOf, topic, topicOf, ofPaper, tasksOf, marked, doneList, topicBlock, carry, carryRow, crumbs, tick, chip, meter, svg, ICON, get, put, esc };
 })();

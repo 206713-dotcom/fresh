@@ -176,6 +176,11 @@
     own = true; clearTimeout(timer); L = ['']; draw(); carriage(true); if (ch !== '\b') put(ch);
   }
 
+  let begun = false;
+  function begin() {
+    if (still) { L = OPENINGS[0].slice(); draw(); carriage(); return; }
+    L = OPENINGS[0].slice(0, 2).concat(''); draw(); carriage(); timer = setTimeout(auto, 1100, OPENINGS[0].join('\n'), OPENINGS[0].slice(0, 2).join('\n').length + 1);
+  }
   function build() {
     const b = host.getBoundingClientRect(); if (!b.width) return;
     const up = b.width < 861 && b.height > b.width * .9 || b.width < 621, k = b.width / b.height;
@@ -183,7 +188,7 @@
     const W = up ? (k > .65 ? 900 : 780) : 900 * k, H = up ? W / k : 900;
     host.innerHTML = `<svg class="ds" viewBox="${n(up ? (780 - W) / 2 : 1600 - W)} ${n(up ? 1500 - H : 0)} ${n(W)} ${n(H)}" preserveAspectRatio="xMidYMax slice">${defs}${up ? tall(H) : wide(W)}</svg>`;
     svg = host.firstChild; paper = svg.querySelector('.ds-paper'); car = [...svg.querySelectorAll('.ds-carriage')]; bar = svg.querySelector('.ds-bar-hit');
-    draw(); carriage();
+    draw(); carriage(); if (!begun) { begun = true; begin(); }   // the site may open on another page: the desk is then drawn when its own is first shown
     svg.addEventListener('pointerdown', (e) => { const g = e.target.closest('.ds-key'); if (!g) return; e.preventDefault(); const c = g.dataset.key; student(L[L.length - 1] && own ? c.toLowerCase() : c); });
     if (window.WOW) WOW.find();
   }
@@ -193,8 +198,7 @@
     if (e.key === '/' && !own) return;
     if (e.key.length === 1 && (e.key !== ' ' || own)) { student(e.key); e.preventDefault(); } else if (own && e.key === 'Enter') student('\n'); else if (own && e.key === 'Backspace') { student('\b'); e.preventDefault(); }
   });
-  if (still) { L = OPENINGS[0].slice(); draw(); carriage(); return; }
+  if (still) return;
   if (window.WOW) WOW.on((on) => { away = !on; });
   document.addEventListener('visibilitychange', () => { away = document.hidden; });
-  L = OPENINGS[0].slice(0, 2).concat(''); draw(); carriage(); timer = setTimeout(auto, 1100, OPENINGS[0].join('\n'), OPENINGS[0].slice(0, 2).join('\n').length + 1);
 })();
