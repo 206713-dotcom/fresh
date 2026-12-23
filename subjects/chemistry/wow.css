@@ -6,6 +6,7 @@
 .start.fst .wow-go { color: #1c1206; } .start.fst .wow-go:hover { background: #ffc67f; }
 @media (min-width: 861px) { .start.fst .wow-copy { width: min(54%, 1400px); } }
 .wow-pick a b { font-weight: 500; } .wow-pick a small { display: none; }
+.wow-copy { grid-template-columns: minmax(0, 1fr); } /* a long lesson name on the button never widens the words */
 .wow-menu { height: 46px; } .start.fst .fst-more { padding-top: 26px; }
 @media (max-width: 860px) and (orientation: portrait), (max-width: 620px) { .start.fst .wow h1 { font-size: clamp(42px, 12vw, 88px); } .start.fst .wow-copy { padding-top: 24px; } .start.fst .wow .wow-label { padding-right: 120px; } }
 @media (max-height: 560px) and (min-width: 621px) { .start.fst .wow h1 { font-size: 44px; } }

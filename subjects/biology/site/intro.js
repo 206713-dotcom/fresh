@@ -26,7 +26,7 @@ window.addEventListener('fresh-science-ready', () => {
   const I = (window.BioIntro = { playing: root.classList.contains('intro'), done: false });
   let ended = false;
   function finish(fast) {
-    if (ended) return; ended = true;
+    if (ended) return; ended = true; I.landed = true;
     el.style.transition = `opacity ${fast ? 0.18 : 0.5}s ease`; el.style.opacity = '0'; el.style.pointerEvents = 'none';
     setTimeout(() => { root.classList.remove('intro'); el.remove(); I.playing = false; I.done = true; window.dispatchEvent(new Event('bio-intro-done')); }, fast ? 200 : 520);
   }
@@ -535,7 +535,7 @@ void main() {
     gl.uniform1f(PF.u.uTime, t); gl.uniform1f(PF.u.uBloomK, 0.6);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindVertexArray(null);
-    // the home page's light comes up behind the title
+    // the green of the home page's cell comes up behind the title
     const day = sm(END - 0.85, END - 0.1, t); sky.style.opacity = String(day); cv.style.opacity = String(1 - day); el.style.setProperty('--shade', String(1 - day)); flash.style.opacity = '0';
     let ci = -1; CAPS.forEach((k, i) => { if (t >= k[0] && t < k[1]) ci = i; }); setCap(ci);
   }

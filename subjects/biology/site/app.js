@@ -405,12 +405,7 @@ function tally(card, q) {
 }
 
 /* ---------- start screen ---------- */
-let lv = null, lvAt = 'cell', hmQ = null;
-function lvLabel(id, o) {
-  lvAt = id; $('#lvName').textContent = o.label; $('#lvSay').textContent = o.say;
-  $('#lvKey').innerHTML = o.key.map(k => `<span><i style="background:${k[1]}"></i>${esc(k[0])}</span>`).join('');
-  $$('#lvChips button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === id)));
-}
+let lv = false, hmQ = null;
 function startShow() {
   startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; $('#bnav').hidden = true;
   S = loadState(); const last = BY[S.last]; FreshStart.go(last && { href: '#' + last.id, code: num(last), title: last.title });
@@ -419,16 +414,10 @@ function startShow() {
     ['#quick', art('book'), 'Key notes', 'The points to know for every subtopic.'],
     ['#exams', art('paper'), 'Exam papers', 'The six 0610 papers, with mocks to try.'],
     ['#level-test', art('graph'), 'Level Test', `${topics.length} questions to find where to start.`]]);
-  if (!lv) {
-    lv = new Life.View($('#life'), { onChange: lvLabel });
-    $('#lvChips').innerHTML = Life.ORDER.map(k => `<button type="button" data-v="${k}">${esc(Life.IDEAS[k].label)}</button>`).join('');
-    $('#lvChips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) lv.set(b.dataset.v); });
-    FreshStart.scene({ order: Life.ORDER, now: () => lvAt, set: k => lv.set(k) });
-    lv.set('cell', true);
-  }
-  lv.start();
+  if (!lv) { lv = true; Cell.open($('#life'), $('.cell-ground'), $('#lifeName')); } else Cell.start();   // the living picture: cell.js
+  if (window.WOW) WOW.find();
 }
-function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; $('#bnav').hidden = false; if (lv) lv.stop(); }
+function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; $('#bnav').hidden = false; if (lv) Cell.stop(); }
 
 /* ---------- one question and one definition, at the foot of the course page ---------- */
 function hmQuestion() { const pool = questions.filter(q => !q.sq && q.options && eligible(q)); hmQ = pool[Math.random() * pool.length | 0]; $('#hmQ').innerHTML = qHtml(hmQ); }
@@ -816,7 +805,7 @@ function menuHtml() {
     <div class="bmenu-tier"><span>Course</span><span class="seg" role="group" aria-label="Course: Core or Extended"><button type="button" data-tier="core" class="${extended() ? '' : 'is-on'}" aria-pressed="${!extended()}">Core</button><button type="button" data-tier="extended" class="${extended() ? 'is-on' : ''}" aria-pressed="${extended()}">Extended</button></span></div>
     <div class="bmenu-tiles">${tiles.map(([href, n, k]) => `<a href="${href}"${here(k) ? ' class="is-on" aria-current="page"' : ''}>${ico(MENU_ICO[k])}<span>${n}</span></a>`).join('')}</div>
     ${MENU.map(([g, items]) => `<section class="bmenu-group"><h3>${g}</h3><ul>${items.map(([href, n, k]) => `<li><a href="${href}"${here(k) ? ' class="is-on" aria-current="page"' : ''}>${esc(n)}</a></li>`).join('')}</ul></section>`).join('')}
-    <p class="bmenu-foot"><a href="../../">All Fresh subjects</a></p></div></div>`;
+    <p class="bmenu-foot"><button type="button" data-fst-open="startNote" data-mclose>The cell on the first page</button><a href="../../">All Fresh subjects</a></p></div></div>`;
 }
 function openMenu(from) {
   if (!menuEl) {

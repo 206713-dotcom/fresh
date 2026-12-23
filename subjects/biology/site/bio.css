@@ -476,7 +476,7 @@ html.intro body { overflow: hidden; }
 
 /* the molecular film (site/intro.js adds .mol): a dark nucleus, white captions low on the left, the home page's light at the end */
 html.intro #intro.mol { background: radial-gradient(80vmax 70vmax at 55% 45%, #0a2a36 0%, #05161f 55%, #02090e 100%); }
-#intro.mol #introSky { background: linear-gradient(180deg, #0f8f7a 0%, #5ccbb3 32%, #b5ecdf 64%, #eefaf6 100%); }
+#intro.mol #introSky { background: linear-gradient(80deg, #032a24, #05382f 40%, #0e6350 74%, #1b8467); }
 #intro.mol #introCap { left: clamp(20px, 6vw, 88px); right: auto; bottom: clamp(56px, 12vh, 120px); max-width: min(620px, 86vw); text-align: left; color: #f3fbff; text-shadow: 0 2px 18px rgba(0, 0, 0, .55); }
 #intro.mol #introCap b { font: 300 clamp(40px, 6.4vw, 92px)/1 var(--display); letter-spacing: -.02em; }
 #intro.mol #introCap span { display: block; margin-top: 10px; font: 400 clamp(15px, 1.5vw, 19px)/1.4 var(--display); letter-spacing: .01em; text-transform: none; color: rgba(225, 240, 248, .9); }
