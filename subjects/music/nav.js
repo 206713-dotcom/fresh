@@ -143,17 +143,17 @@ function searchSetup(){
  });
  box.addEventListener('click',()=>{q.value='';box.hidden=true;});
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))box.hidden=true;});
- addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();q.focus();}});
+ if(!window.FreshNav)addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();q.focus();}});
 }
 
 // Every page opens on a set: its trail, title and one sentence on the left, its instruments (art.js) on the stage beside them.
 function stageHead(id){
  const h=main.querySelector('h1'),base=String(id||'learn').split('.')[0];
- main.style.setProperty('--wall',SRART.wall(base));
+ main.style.setProperty('--wall',SRART.wall(base));document.documentElement.style.setProperty('--tone',SRART.wall(base));
  if(!h||main.classList.contains('is-home')||h.closest('.set'))return;
  const box=document.createElement('div'),near=[],parent=h.parentElement,hero=h.closest('.explore-hero,.au-hero');
  box.className='set'+(SECTIONS[base]?' is-section':'');
- box.innerHTML='<div class="set-in"><div class="set-copy"></div><div class="set-art">'+SRART.scene(base,'fit')+'</div></div>';
+ box.innerHTML='<div class="set-in"><div class="set-copy"></div><div class="set-art">'+SRART.scene(base,'fit')+'</div></div><i class="set-curt is-l"></i><i class="set-curt"></i>';
  const before=h.previousElementSibling;
  // the name of the site is already in the trail above
  if(before?.matches('.eyebrow,.kicker')){if(/^Score Room/.test(before.textContent))before.remove();else near.push(before);}

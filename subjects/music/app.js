@@ -196,7 +196,14 @@ function lessonPage(l){
  return '<article class="chapter" data-chapter="'+l.id+'"'+(area?' style="--c:'+area.color+'"':'')+'>'+(area?'<p class="eyebrow">Area of study '+area.n+' · '+area.years+'</p>':'')+'<h1>'+l.title+'</h1><p class="lede">'+l.intro.replace(/^Area \d · /,'')+'</p>'+
   '<div class="path"><details class="fold"><summary><span>Part</span><b></b></summary><nav class="rail" aria-label="In this chapter"><h2>Notes</h2><ol>'+parts.filter(notes).map(row).join('')+'</ol><h2>Practise</h2><ol>'+parts.filter(p=>!notes(p)).map(row).join('')+'</ol>'+
   '<p><a href="#'+l.id+'/all" data-part="all">Show it all on one page</a></p><details class="others"><summary>Other chapters</summary><ol>'+group.map(x=>'<li><a href="#'+x.id+'"'+(x===l?' aria-current="true"':'')+'>'+x.title+'</a></li>').join('')+'</ol></details></nav></details>'+
-  '<div class="lesson">'+parts.map(([k,html])=>'<div class="part" data-key="'+k+'" hidden>'+html+'</div>').join('')+'<nav class="part-nav" aria-label="Next part"></nav></div></div></article>';
+  '<div class="lesson">'+parts.map(([k,html])=>'<div class="part" data-key="'+k+'" hidden>'+html+'</div>').join('')+'<div data-fn-end></div></div></div></article>';
+}
+// The shared lesson bar, Next and arrow keys (../nav.js): the parts of this chapter in order, then the next chapter.
+function tellNav(l,part,keys,seen){
+ if(!window.FreshNav)return;
+ const s=sectionOf(l.id),i=part==='all'?-1:keys.indexOf(part),at=lessons.indexOf(l),shot=id=>'<span class="set-pic" style="--wall:'+SRART.wall(id)+'">'+SRART.scene(id)+'</span>';
+ const list=keys.map((k,n)=>({href:'#'+l.id+'/'+k,code:roman(n+1),title:partTitle(l,k),done:seen.includes(k),on:n===i,pic:shot(l.id)})),near=(x,k)=>x&&{href:'#'+x.id+'/'+k,title:x.title,pic:shot(x.id)};
+ FreshNav.lesson({up:{href:'#'+s,title:SECTIONS[s].name},code:i<0?'':roman(i+1),title:i<0?l.title:partTitle(l,part),list,prev:i>0?list[i-1]:near(lessons[at-1],'questions'),next:i>=0&&i<keys.length-1?list[i+1]:near(lessons[at+1],'1')});
 }
 // shows one part of the chapter on the page (or all of them), marks it in the list and keeps the place
 function showPart(l,part,first){
@@ -205,15 +212,13 @@ function showPart(l,part,first){
  if(part!=='all'&&!keys.includes(part))part=keys[0];
  box.querySelectorAll('.part').forEach(p=>{p.hidden=part!=='all'&&p.dataset.key!==part;});
  keepPlace(l.id,part);
- const seen=place().seen[l.id]||[],i=keys.indexOf(part),at=lessons.indexOf(l),next=lessons[at+1],prev=lessons[at-1];
+ const seen=place().seen[l.id]||[],i=keys.indexOf(part);
  box.querySelectorAll('[data-part]').forEach(a=>{
   if(a.dataset.part===part)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   const t=a.querySelector('.tick');if(t)t.classList.toggle('on',seen.includes(a.dataset.part));
  });
  box.querySelector('.fold>summary b').textContent=(i<0?'':(i+1)+' of '+keys.length+' · ')+partTitle(l,part);
- const link=(h,label,name,cls)=>'<a class="'+cls+'" href="#'+h+'"><small>'+label+'</small><span>'+name+'</span></a>';
- box.querySelector('.part-nav').innerHTML=(i>0?link(l.id+'/'+keys[i-1],'Back',partTitle(l,keys[i-1]),'pn-back'):prev?link(prev.id,'Previous chapter',prev.title,'pn-back'):'<span></span>')+
-  (i>=0&&i<keys.length-1?link(l.id+'/'+keys[i+1],'Next',partTitle(l,keys[i+1]),'pn-next'):next?link(next.id,'Next chapter',next.title,'pn-next'):link('exam','Next','Exam','pn-next'));
+ tellNav(l,part,keys,seen);
  document.title=partTitle(l,part)+' · '+l.title+' · Score Room';
  if(narrow.matches)box.querySelector('.fold').open=false;
  if(!first){box.querySelector('.path').scrollIntoView();main.focus({preventScroll:true});}
@@ -286,6 +291,7 @@ function render(){
  studio?.[1]?.();
  if(l)showPart(l,part,true);
  folds();
+ if(!l)window.FreshNav?.page();
  if(id==='practice')setupPractice();
  if(id==='compose')setupComposition();
  if(id==='glossary'&&part){const q=document.querySelector('#gloss-search');if(q){q.value=part;q.dispatchEvent(new Event('input'));}}

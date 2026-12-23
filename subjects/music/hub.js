@@ -3,11 +3,12 @@
 const ODE=[[64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[64,1.5],[62,.5],[62,2]];
 function hubKeyRange(){const w=innerWidth;return w<520?[60,76]:w<1000?[55,79]:w<1700?[43,84]:[41,88];}
 const tick=on=>'<i class="tick'+(on?' on':'')+'"'+(on?' title="Opened"':' aria-hidden="true"')+'></i>';
-// one block of a section page. rows: [address, name, done?]
+const roman=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][n]||n;
+// one block of a section page, set like a concert programme: its stage, then its parts numbered as movements. rows: [address, name, done?]
 function block({h,n='',title,kick='',lede='',rows=[],chip='',btn=''}){
- return '<section class="tb" style="--wall:'+SRART.wall(h)+'"><a class="tb-pic" href="#'+h+'" tabindex="-1" aria-hidden="true"><span class="set-pic">'+SRART.scene(h)+'</span></a><div class="tb-body">'+
+ return '<section class="tb" style="--wall:'+SRART.wall(h)+'"><a class="tb-pic" href="#'+h+'" tabindex="-1" aria-hidden="true"><span class="set-pic">'+SRART.scene(h,'fit')+'</span></a><div class="tb-body">'+
   (kick?'<p class="kicker">'+kick+'</p>':'')+'<h2>'+(n?'<span class="n">'+n+'</span>':'')+'<a href="#'+h+'">'+title+'</a>'+(chip?'<em class="chip done">'+chip+'</em>':'')+'</h2>'+(lede?'<p>'+lede+'</p>':'')+
-  (rows.length?'<ol class="tb-rows">'+rows.map(([a,t,on])=>'<li><a href="#'+a+'">'+(on===undefined?'':tick(on))+'<span>'+t+'</span></a></li>').join('')+'</ol>':'')+
+  (rows.length?'<ol class="tb-rows">'+rows.map(([a,t,on],i)=>'<li><a href="#'+a+'">'+(on?tick(on):'<em aria-hidden="true">'+roman(i+1)+'</em>')+'<span>'+t+'</span></a></li>').join('')+'</ol>':'')+
   (btn?'<a class="button" href="#'+h+'">'+btn+'</a>':'')+'</div></section>';
 }
 const cards=list=>'<div class="cards">'+list.map(([h,t,d])=>'<a href="#'+h+'" style="--wall:'+SRART.wall(h)+'"><span class="set-pic">'+SRART.scene(h)+'</span><strong>'+t+'</strong><small>'+d+'</small></a>').join('')+'</div>';
@@ -30,21 +31,22 @@ function hubHome(){
 function sectionPage(key){
  const s=SECTIONS[key],group=g=>lessons.filter(l=>l.group===g),more=(t,ids)=>'<h2 class="more">'+t+'</h2>'+cards(ids.map(id=>[id,...PAGES[id]]));
  let body='';
- if(key==='learn')body=group('Theory essentials').map((l,i)=>chapterBlock(l,i+1)).join('')+more('Tools for theory',['desk','notation','forms','glossary']);
- if(key==='areas')body=AREA_ORDER.map(id=>chapterBlock(lessons.find(l=>l.id===id),AREAS[id].n)).join('')+more('Hear the styles',['timeline','world','eras','ensembles']);
- if(key==='listen')body=block({h:'listening',title:'Listening practice',lede:'Paper 1 with real recordings, the exam’s number of hearings and a mark scheme. Sit all eight extracts, or one area.',btn:'Open'})+
+ const programme=html=>'<div class="programme">'+html+'</div>';
+ if(key==='learn')body=programme(group('Theory essentials').map((l,i)=>chapterBlock(l,i+1)).join(''))+more('Tools for theory',['desk','notation','forms','glossary']);
+ if(key==='areas')body=programme(AREA_ORDER.map(id=>chapterBlock(lessons.find(l=>l.id===id),AREAS[id].n)).join(''))+more('Hear the styles',['timeline','world','eras','ensembles']);
+ if(key==='listen')body=programme(block({h:'listening',title:'Listening practice',lede:'Paper 1 with real recordings, the exam’s number of hearings and a mark scheme. Sit all eight extracts, or one area.',btn:'Open'})+
   block({h:'aural',title:'Listening workshop',lede:'New music every time, with printed music and the exam’s question types.',rows:[['aural.x','A full exam-style extract'],...AURAL_DRILLS.map(([k,t])=>['aural.'+k,t])]})+
   block({h:'ear',title:'Ear gym',lede:'Short drills, one skill at a time, with an explanation after each answer.',rows:Object.entries(DRILLS).map(([k,d])=>['ear.'+k,d.name])})+
-  block({h:'sims',title:'Simulations',lede:'See what you hear, and change it yourself.',rows:Object.entries(SIMS).map(([k,v])=>[k,v.name])})+
+  block({h:'sims',title:'Simulations',lede:'See what you hear, and change it yourself.',rows:Object.entries(SIMS).map(([k,v])=>[k,v.name])}))+
   more('Listening rooms',['instruments','lab','challenges','eras','ensembles']);
- if(key==='create')body=block({h:'composing',title:'Composing guide',kick:'Component 3 · 30%',lede:'From the brief to the final score, step by step.',rows:COMPOSE_STEPS.map((c,i)=>['composing.'+(i+1),c[0]])})+
+ if(key==='create')body=programme(block({h:'composing',title:'Composing guide',kick:'Component 3 · 30%',lede:'From the brief to the final score, step by step.',rows:COMPOSE_STEPS.map((c,i)=>['composing.'+(i+1),c[0]])})+
   block({h:'compose',title:'Write your score',lede:'Write on a grand staff, add instruments and hear them play.',btn:'Open the score writer'})+
-  block({h:'performing',title:'Performing guide',kick:'Component 2 · 30%',lede:'Choosing pieces, rehearsing and recording.',rows:PERFORM_STEPS.map((c,i)=>['performing.'+(i+1),c[0]])})+
+  block({h:'performing',title:'Performing guide',kick:'Component 2 · 30%',lede:'Choosing pieces, rehearsing and recording.',rows:PERFORM_STEPS.map((c,i)=>['performing.'+(i+1),c[0]])}))+
   more('Tools',['repertoire','sim-chords','sim-beats','sim-form']);
  if(key==='exam')body=exam()+
-  block({h:'listening',title:'Sit Paper 1',lede:'Eight extracts with real recordings, 75 minutes, 70 marks, marked at the end.',btn:'Open listening practice'})+
+  programme(block({h:'listening',title:'Sit Paper 1',lede:'Eight extracts with real recordings, 75 minutes, 70 marks, marked at the end.',btn:'Open listening practice'})+
   block({h:'technique',title:'Exam technique',lede:'Command words, timing and model answers.',rows:TECHNIQUE.map((t,i)=>['technique.'+(i+1),t[0]])})+
-  block({h:'quiz',title:'Quiz room',lede:'Hundreds of questions on every chapter, in rounds of ten.',btn:'Open the Quiz room'})+
+  block({h:'quiz',title:'Quiz room',lede:'Hundreds of questions on every chapter, in rounds of ten.',btn:'Open the Quiz room'}))+
   more('More practice',['aural','mock','examcoach','practice','review'])+examExtras();
  return '<article class="hub-page"><h1>'+s.name+'</h1><p class="lede">'+s.lede+'</p>'+body+'</article>';
 }
