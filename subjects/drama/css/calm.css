@@ -1,0 +1,75 @@
+/* Fresh Drama in Chemistry's format (asked for by Linze, 23 December 2026: "appealing and simple"). ../../format.css gives the layout; these are the few rules
+   that are Drama's own: the bar and its menu, where the marks are, and how wide screens are used. Loaded last. */
+:root { --tone: #a274c4; --hue: var(--accent); }
+.tab-al { --hue: var(--clay); }
+.bar { zoom: var(--z); gap: 8px; } .bar .tabs { flex: none; margin: 0; } .bar .search { flex: 1 1 150px; max-width: 300px; min-width: 120px; margin-right: auto; }
+.bar .tool, .bar .tabs a { flex: none; } .bar .tool { padding: 0 10px; gap: 6px; }
+.crumbs { margin-bottom: 14px; }
+.page-head .btn { border: 0; } .page-head p a { text-decoration: underline; text-underline-offset: 3px; }
+.page-head.has-qa.is-slim { min-height: 190px; } .page-head.has-qa.is-slim h1 { font-size: clamp(30px, 3vw, 44px); }
+.stage-head .page-head.has-qa { padding-bottom: 84px; }
+.stage-head .page-head .hm-row { margin-top: 6px; }
+.chip svg { margin-left: 4px; } .chip { font-size: 14.5px; }
+.ps-cta + .dm-note { margin-top: 18px; color: var(--ink-2); }
+.lcard-foot, .fc-stat { color: var(--ink-2); }
+.lcard h3 { font-weight: 400; } .after { margin-top: 16px; }
+.rail .next { margin-top: 10px; } .rail a.one { grid-template-columns: 1fr; }
+.sheet .crumbs { margin-bottom: 10px; }
+.sheet .notes h2, .sheet .block > h2 { border: 0; }
+.prose.sheet, .xt-sheet, .nb-form.sheet, .fig-sheet, .dm-front, .dm-q, .dm-x, .dm-top, .dm-rev { background: #fff; } .prose.sheet { padding-top: 26px; }
+.fg-stage > h2, .tp h2 { margin: 26px 0 14px; font-size: 27px; font-weight: 400; } .tp > header { display: flex; justify-content: space-between; align-items: baseline; } .tp small { font-size: 15px; color: var(--ink-2); }
+.fc-opts select, .filterbar input { height: 44px; font-size: 16px; } .filterbar input { flex: 1 1 260px; max-width: 520px; }
+
+/* everything the bar has no room for */
+.menu { position: fixed; inset: 0; z-index: 90; background: rgba(42, 27, 49, .22); }
+.menu-in { zoom: var(--z); display: grid; grid-template-columns: repeat(3, auto); gap: 10px 34px; position: absolute; top: 8px; right: 16px; padding: 20px 22px 14px; border-radius: 20px; background: #fff; box-shadow: var(--lift); }
+.menu section { display: grid; align-content: start; } .menu h2 { padding: 0 12px 6px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.menu a { display: flex; align-items: center; min-height: 42px; padding: 0 12px; border-radius: 10px; font-size: 17px; color: var(--ink); } .menu a:hover, .menu a.is-on { background: var(--tint); }
+.menu p { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--line-2); } .menu .chip { height: 40px; }
+
+/* where the 200 marks are */
+.marks { padding: 22px 26px; border-radius: 20px; background: #fff; } .marks h2 { font-size: 25px; font-weight: 400; margin-bottom: 14px; }
+.marks > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .marks > div a { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--ex) 9%, #fff); color: var(--ink); font-size: 16.5px; line-height: 1.25; }
+.marks > div a:hover { background: color-mix(in srgb, var(--ex) 16%, #fff); } .marks b { font-weight: 400; font-size: 32px; color: var(--ex); } .marks small { display: block; margin-top: 3px; font-size: 14px; color: var(--ink-2); }
+.sheet.dm-front { max-width: none; } .dm-front > * { max-width: 760px; }
+.how { margin-top: 12px; } .how summary { display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; font-weight: 500; font-size: 16px; color: var(--accent); } .how p { max-width: 60em; margin-bottom: 10px; font: 400 17px/1.55 var(--body); }
+
+@media (max-width: 1439px) and (min-width: 981px) { .bar .tool[data-tool="notebook"] { display: none; } }
+@media (max-width: 1325px) and (min-width: 981px) { .bar .tool[data-tool="rehearse"] { display: none; } .bar .tool span { display: inline; } .bar { padding: 0 12px; gap: 5px; } .bar .tabs a { padding: 6px 10px; } }
+@media (max-width: 1150px) and (min-width: 981px) { .bar .tool:not(.menu-btn) span { display: none; } }
+@media (min-width: 1181px) { .sec-chips { display: none; } }   /* the same list stands at the right */
+@media (min-width: 1100px) {   /* an extract, with its notes in the margin beside their lines */
+  .prose { max-width: none; display: block; columns: 2; column-gap: 56px; } .prose > * { margin-bottom: 16px; } .prose > h2 { margin-top: 0; break-after: avoid; } .prose li { break-inside: avoid; }
+  .xt-page .xt-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .72fr); gap: 0 32px; } .xt-page .xt:not(:has(.xt-side)) .xt-b { display: block; }
+  .xt-side .xn, .xt-side .xt-edit { margin: 0 0 8px; } .xt-place, .xt-note { max-width: 46em; }
+}
+@media (min-width: 1300px) {
+  .fc { max-width: 760px; min-height: 360px; } .fc .fc-en { font-size: 24px; } .rail { max-height: calc(100vh / var(--z) - var(--bar) - 36px); }
+  .nb-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; } .nb-form > header, .nb-form > .q-in { grid-column: 1 / -1; } .nb-f { align-content: start; }
+}
+@media (min-width: 1500px) { .page:has(> .topic) .marks > div { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1560px) {   /* the setting and the cast stay in view while the script scrolls */
+  .xt-sheet { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: start; } .xt-front { position: sticky; top: calc(var(--bar) + 84px); }
+}
+@media (min-width: 1800px) {   /* lines of reading text stay under about 90 letters: a lesson is set in two columns */
+  .nsec { display: block; columns: 2; column-gap: 52px; } .nsec > h2 { column-span: all; margin-bottom: 18px; } .nsec > *:not(h2) { margin-bottom: 15px; } .nsec p { orphans: 2; widows: 2; }
+  .nsec > .call, .nsec > .ex, .nsec > .gfig, .nsec > .tb-wrap, .nsec li { break-inside: avoid; } .nsec > h3 { break-after: avoid; }
+  .watch { columns: 2; column-gap: 52px; } .watch li { break-inside: avoid; margin-bottom: 8px; }
+  .quiz { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .voc-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fig-sheet { max-width: 1080px; } .nb-form { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ps-topics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {   /* search and the menu, then the six parts in a row that scrolls */
+  .bar { position: relative; padding: 8px 12px 6px; } .bar .search { position: static; } .bar .search .results { top: 56px; left: 12px; right: 12px; width: auto; } .bar .tool:not(.menu-btn) { display: none; } .bar .search { flex: 1 1 200px; max-width: none; margin: 0; } .bar .search input { height: 42px; } .bar .search svg { top: 21px; left: 24px; } .menu-btn { height: 42px !important; background: #fff !important; } .bar .menu-btn span { display: inline; }
+  .bar .tabs { flex: 1 1 100%; scrollbar-width: none; } .bar .tabs a { min-height: 40px; }
+  .marks > div, .ps-cta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .bar .tab-al { display: none; }   /* in the menu */
+  .stage-head .page-head.has-qa { padding-bottom: 22px; } .page { padding-top: 18px; padding-bottom: 110px; } .page-head.has-qa.is-slim { min-height: 0; } .page-head.has-qa.is-slim > .qa { max-height: 120px; }
+  .chip, .sec-chips .chip, .btn.small, .fc-opts select, .voc-item > a { min-height: 40px; } .voc-item > a { display: flex; align-items: center; } .lect-list a, .rail a, .crumbs a { min-height: 40px; } .crumbs a { display: inline-flex; align-items: center; } .crumbs { gap: 0 6px; margin-bottom: 6px; }
+  .menu-in { left: 8px; right: 8px; grid-template-columns: 1fr 1fr; gap: 10px 8px; padding: 16px 8px 10px; max-height: calc(100% - 16px); overflow: auto; } .menu a { font-size: 16px; min-height: 44px; }
+  .notes th { white-space: normal; } .notes th, .notes td { padding: 8px 9px; }
+  .marks { padding: 18px 16px; } .marks > div { grid-template-columns: minmax(0, 1fr); } .rh-cast { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rh-cast .ps-cta-card > .qa { height: 140px; }
+  .sheet { padding: 18px 16px 26px; } .lecture { padding: 12px 10px 110px; }
+}
+@media print { .menu, .bar { display: none !important; } }
