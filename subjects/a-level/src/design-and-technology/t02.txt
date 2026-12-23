@@ -101,6 +101,10 @@ So every shaft fits every hole: a **clearance fit**. If the shaft were ø20.05 t
 ## Worked example: a net
 A box 60 × 40 × 100 mm (width, depth, height) with a 15 mm glue flap.
 **Width of the net:** 60 + 40 + 60 + 40 + 15 = **215 mm**. **Height of the sides:** 100, plus top and bottom flaps of 40 each = **180 mm**. It fits on A4 (297 × 210) only if turned, because 215 is more than 210.
+
+## Read a drawing before you cut
+!flow Five checks | scale and units | which view is which? | is any size missing? | which sizes have a tolerance? | what do the hidden lines tell you about the inside?
+!exam Give each size **once**, outside the view, with the number readable from the bottom or from the right.
 >>>
 W: Do not mix first and third angle. Check the position of the plan.
 W: 1:5 makes the drawing smaller, and 5:1 makes it larger.
@@ -132,6 +136,7 @@ Q: [6] A company makes a plug that fits a socket. Explain why tolerances are nee
 + too small: high cost, many rejects :: cost|reject|slow|scrap
 + balance, function decides :: balance|function|only as|important
 A: No process makes every part exactly the same, so the drawing gives an upper and a lower limit. Then any plug fits any socket, even if they come from different factories. If the tolerance is too large, some plugs will be loose and make poor contact, which is dangerous. If it is too small, slower machines and more inspection are needed, so the cost rises and many good parts are rejected. The designer chooses a tolerance only as tight as the function needs.
+
 
 == 2.3 | Planning and digital communication | Lists, charts and screens. (Topic 3)
 S: A design is not complete until others know what to cut, in which order and by when.
@@ -177,6 +182,13 @@ A stool project.
 | client | rendering, model, price |
 | workshop | working drawing, cutting list |
 | user | something to hold |
+
+## What belongs on a cutting list
+| Part | Number | Material | L × W × T, mm |
+| leg | 4 | beech | 420 × 40 × 40 |
+| rail | 4 | beech | 260 × 60 × 20 |
+| seat | 1 | birch plywood | 320 × 320 × 18 |
+Give **finished** sizes and say how much to add for waste. With 10 mm extra on each leg, the four need 4 × 430 = **1720 mm** of timber, plus three saw cuts.
 >>>
 W: A Gantt chart is not a list of dates. It must show how tasks overlap.
 W: A decision diamond needs two exits.

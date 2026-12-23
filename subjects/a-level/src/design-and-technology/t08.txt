@@ -102,6 +102,14 @@ Pattern = 400 × 1.013 = **405.2 mm**. Add 2 mm on faces that will be machined. 
 | sand casting | $500 | $12 |
 | die casting | $15 500 | $2 |
 Equal when 500 + 12*n* = 15 500 + 2*n*: 10*n* = 15 000, *n* = **1500**. For 200 handles use sand. For 20 000, die casting saves 10 × 20 000 − 15 000 = **$185 000**.
+
+## How was it made? Clues on the object
+| Clue | Process |
+| a thin line round the middle, rough skin | **sand casting** |
+| fine detail, small round ejector marks | **die casting** |
+| the same thickness everywhere, curved corners | **press forming** |
+| faint rings round a bowl | **spinning** |
+Look at a pan, a door handle and a toy car, and try to name the process for each.
 >>>
 W: The pattern is made slightly larger, because metal shrinks as it cools.
 W: Die casting needs a metal with a melting point well below that of the steel die.
@@ -135,6 +143,7 @@ Q: [6] Explain why the wheels of an expensive car may be forged while those of a
 + casting cheap, complex shapes, one step :: complex|one step|quick|low cost
 + forging needs expensive presses, dies and machining; quantity :: press|die|machin|dear|expensive tool
 A: Forging squeezes the metal so that its grain follows the shape of the wheel, and there are no pores. The wheel is stronger, so it can be thinner and lighter, which improves handling. But large presses, dies and much machining are needed, so each wheel costs a great deal. Casting is quick and can make complex shapes in one step. It is cheap in large numbers, and strong enough for an ordinary car.
+
 
 == 8.3 | Cutting and shaping at scale | Plasma, dies, routers and steam. (Topic 16)
 S: Industrial cutting is chosen by thickness, material, speed and edge quality.
@@ -239,6 +248,15 @@ A panel must hold **6000 N**: 6000 ÷ 1570 = 3.8, so at least **4 rivets**. With
 | purple | 270–280 °C | cold chisels, axes |
 | blue | 300 °C | springs, screwdrivers |
 **Hotter temper = less hard, more tough.** A screwdriver that shatters is dangerous, and one that bends is only annoying.
+
+## Permanent or temporary?
+| Needs | Joint |
+| must never come apart, same metal | weld |
+| two different metals, neat and strong | braze |
+| thin sheets, only one side can be reached | pop rivet |
+| must be opened for repair | nut and bolt, or screw |
+| metal to glass or plastic | adhesive |
+Ask first: **will anyone need to open it?** Repair and recycling both depend on the answer.
 >>>
 W: Mild steel cannot be hardened well by quenching. It has too little carbon.
 W: Never leave steel as it is after hardening. Temper it, or it may shatter.
@@ -270,6 +288,7 @@ Q: [6] Explain why car bodies are now often joined with adhesive as well as spot
 + no heat distortion or marks :: heat|distort
 + welds hold while glue cures, crash strength :: while|cure|sets|crash
 A: Spot welds hold the panels only at small points. Adhesive spreads the stress over the whole area, so the body is stiffer and quieter. It also seals the joint against water, which prevents corrosion. It can join different materials, such as aluminium to steel, without heat distortion. The spot welds hold the parts together while the adhesive cures in the paint oven, and together they work better in a crash.
+
 
 == 8.5 | Industrial printing and finishes | Four colours, millions of copies. (Topic 16)
 S: Commercial printing builds almost every colour from four inks. The process depends on the number of copies and the surface.
@@ -370,6 +389,15 @@ That is the value for **steel**. Aluminium gives about 70 GPa, so it would stret
 
 ## Reading results honestly
 Three dents from the same test: 2.1, 2.2 and 3.4 mm. Do not simply average them (2.57). Look at the third: was it near an edge? **Repeat it**, and say so. An odd result is information.
+
+## Which test for which question?
+| Question about the product | Test |
+| Will the hook straighten under load? | tensile |
+| Will the case break when it is dropped? | impact |
+| Will the worktop scratch or dent? | hardness |
+| Will the hinge last ten years? | fatigue: many cycles at a small load |
+| Can the wire be bent round the frame? | bend or ductility |
+Choose the test by asking **how the product could fail**.
 >>>
 W: The area is the original cross-section, in mm² if you want N/mm².
 W: A steep line means stiff, not strong. Strength is how high it goes.

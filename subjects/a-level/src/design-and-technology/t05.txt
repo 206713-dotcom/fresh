@@ -39,6 +39,13 @@ Measured from hole to hole, the last one is **2.5 mm** wrong. From the datum it 
 
 ## Reading a vernier caliper
 Main scale just before the zero: **23 mm**. The line on the sliding scale that matches is **7**, and each is 0.1 mm. Reading: 23 + 0.7 = **23.7 mm**. Close it first: does it read zero?
+
+## Which tool gives the accuracy you need?
+| Size on the drawing | Tool | Why |
+| 120 mm ±1 | steel rule | reads to about 0.5 mm |
+| 12.0 mm ±0.1 | digital caliper | reads to about 0.02 mm |
+| 6.00 mm ±0.02 | micrometer | reads to 0.01 mm |
+A useful rule: the tool should read to about **one tenth** of the tolerance. A finer tool than you need costs time.
 >>>
 W: Mark all sizes from the datum, not from the last mark.
 W: Leave the waste side: cut beside the line, not on it.
@@ -69,6 +76,7 @@ Q: [6] Plan the making of one small wooden box with a lid. Give six stages in or
 + glue and clamp, check square, diagonals :: glue|clamp
 + sand and finish, fit lid :: sand|finish|varnish|oil
 A: First choose straight timber and plane it square. Mark out the four sides and the joints from the face side. Cut the parts to length and cut the joints. Put them together dry and check that the corners fit. Then glue and clamp the box, and measure both diagonals: if they are equal, it is square. When it is dry, sand it, fit the lid, and apply oil or varnish.
+
 
 == 5.2 | Wastage: cutting material away | Saws, drills, lathes, mills and lasers. (Topic 10)
 S: Wastage means shaping by removing material. It is accurate and flexible, but what you remove was paid for.
@@ -107,6 +115,14 @@ Fast, precise, **no tool wear**, no clamping force. It suits acrylic, card and t
 
 ## Kerf: the width that vanishes
 A saw with a 3 mm kerf cuts a 1200 mm board into 6 equal strips: 5 cuts × 3 = 15 mm lost. (1200 − 15) ÷ 6 = **197.5 mm** each, not 200.
+
+## Choose the process: four parts
+| Part | Process | Why not the others |
+| acrylic key ring, 30 pieces | laser cutter | a saw leaves edges to finish |
+| round aluminium knob | centre lathe | milling cannot give a true cylinder easily |
+| slot in a steel block | milling machine | a saw cannot stop in the middle |
+| curved plywood shelf | jigsaw or band saw, then sand | a circular saw cuts only straight |
+!exam "Laser cutter" earns the first mark. The **reason** earns the second.
 >>>
 W: On a lathe the work turns; on a mill the tool turns.
 W: A laser removes a small width, the **kerf**. Allow for it in tight joints.
@@ -139,6 +155,7 @@ Q: [6] A student must cut a complex shape from 6 mm plywood and a different one 
 + saw needs skill, slower, edge needs finishing :: skill|slow|sand|file
 + safety or choice linked to quantity :: extraction|goggles|several identical|small number
 A: A laser cutter is fast and accurate, because it follows a CAD file, and it can repeat the shape. It leaves a polished edge on acrylic, but it burns the edge of plywood and makes fumes, so extraction is needed. A scroll saw is cheap and simple, and suits one part. It needs skill, and the edges must be sanded or filed afterwards. For several identical parts I would choose the laser.
+
 
 == 5.3 | Forming, adding and joining | Shape without waste. (Topic 10)
 S: Forming changes shape with heat or force. Addition builds a product by joining pieces or by adding layers.
@@ -243,6 +260,14 @@ Area = 2 × 0.54 + 0.48 + 0.72 = **2.28 m²**. Three coats: 6.84 m². One litre 
 | screen print | RM 80 a colour | RM 1 |
 | digital transfer | none | RM 5 |
 One colour: equal when 80 + *n* = 5*n*, *n* = **20**. Under 20 shirts use the transfer. Four colours: 320 + 4*n* = 5*n*, *n* = **320**. More colours move the balance.
+
+## Match the finish to the place
+| Product | Finish | Reason |
+| garden gate, mild steel | galvanised, then powder coated | the zinc still protects if the colour is scratched |
+| wooden salad bowl | food-safe oil | can be renewed at home, safe with food |
+| aluminium torch | anodised | hard, will not peel, takes colour |
+| cosmetics carton | matt lamination with spot UV varnish | feels soft, and the logo shines |
+!exam Give the finish **and** the property that the place demands.
 >>>
 W: "Paint it" is not enough. Name the preparation, the finish and why.
 W: Galvanising is zinc on steel. Anodising is for aluminium.

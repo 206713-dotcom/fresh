@@ -290,7 +290,7 @@ Paths: A–B–D = 11 days, A–B–E = 10, A–C–E = **14**. The critical pat
 | C | 2 | 12 | 0 |
 | D | 8 | 14 | **3** |
 | E | 12 | 14 | 0 |
-Paying for a faster delivery of stock (C) shortens the project. Hiring more shelf fitters (B) does not.
+B must finish by day 11, because D needs 3 days after it. Paying for a faster delivery of stock (C) shortens the project. Hiring more shelf fitters (B) does not.
 >>>
 W: The critical path is the longest path through the network, not the shortest.
 W: EST: take the larger number where paths meet. LFT: take the smaller.
