@@ -1,6 +1,6 @@
 // Fresh Biology · drawn diagrams for topic 20, Human influences on ecosystems (Cambridge IGCSE Biology 0610).
 // Built with the kit in kit.js, in the look of Coordinated Science's redrawn biology diagrams.
-import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC, halo} from './kit.js?v=2';
 
 const card = (x, y, w, h, fill = '#f4faf5', stroke = '#cfe5d6', r = 14) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
 const num = (x, y, n, c = ACC) => `<circle cx="${x}" cy="${y}" r="11" fill="${c}"/>` + T(x, y + 5, String(n), 'middle', {size: 13, w: 700, fill: '#fff'});
@@ -38,7 +38,7 @@ function eutrophication() {
   // the causal sequence
   const steps = [['Fertiliser or sewage', 'washes into water:', 'more nitrate ions'], ['Algae and other', 'producers grow', 'rapidly'], ['Algae block light;', 'plants below cannot', 'photosynthesise, die'], ['More dead plants', 'and algae to', 'decompose'], ['More aerobic', 'respiration by', 'decomposers'], ['Less dissolved', 'oxygen in', 'the water'], ['Fish and others', 'needing oxygen', 'die']];
   const bx = (i) => i < 4 ? [16 + i * 176, 252] : [104 + (i - 4) * 176, 362];
-  steps.forEach((ls, i) => { const [x, y] = bx(i); b += card(x, y, 156, 88, i === 6 ? '#fdecea' : '#f7fbf8', i === 6 ? '#e9b8b0' : '#d9e8de', 12) + num(x + 18, y + 20, i + 1) + ls.map((s, j) => T(x + 36 + (j ? -18 : 0), y + 25 + j * 19, s, 'start', {size: 13.5, w: j ? 400 : 600})).join(''); });
+  steps.forEach((ls, i) => { const [x, y] = bx(i); b += card(x, y, 156, 88, i === 6 ? '#fdecea' : '#f7fbf8', i === 6 ? '#e9b8b0' : '#d9e8de', 12) + num(x + 18, y + 20, i + 1) + ls.map((s, j) => T(x + 36 + (j ? -18 : 0), y + 25 + j * 19, s, 'start', {size: j ? 13.5 : 13, w: j ? 400 : 600})).join(''); });
   [0, 1, 2].forEach(i => { const [x, y] = bx(i); b += A(x + 158, y + 44, x + 174, y + 44, LEAD, 2, 8); });
   b += AQ(16 + 3 * 176 + 78, 342, 600, 356, bx(4)[0] + 78, 360, LEAD, 2, 8);
   b += A(bx(4)[0] + 158, 406, bx(5)[0] - 2, 406, LEAD, 2, 8) + A(bx(5)[0] + 158, 406, bx(6)[0] - 2, 406, LEAD, 2, 8);
@@ -55,7 +55,7 @@ function greenhouse() {
   let b = '';
   // space, atmosphere, ground
   b += `<rect x="16" y="16" width="688" height="300" rx="14" fill="url(#${p}sky)"/>`;
-  b += `<path d="M16 120H704V150H16Z" fill="url(#${p}gas)" opacity=".9"/>` + T(104, 112, 'greenhouse gases (carbon dioxide, methane)', 'start', {size: 12, w: 700, fill: '#fff'});
+  b += `<path d="M16 120H704V150H16Z" fill="url(#${p}gas)" opacity=".9"/>` + T(92, 97, 'greenhouse gases', 'start', {size: 12.5, w: 700, fill: '#fff'}) + T(92, 112, '(carbon dioxide, methane)', 'start', {size: 12.5, w: 700, fill: '#fff'});
   b += `<path d="M16 290Q360 262 704 290V316H16Z" fill="url(#${p}gr)"/>`;
   b += `<line x1="360" y1="20" x2="360" y2="286" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 5" opacity=".8"/>`;
   b += T(188, 42, 'Natural greenhouse effect', 'middle', {w: 700, fill: '#fff'}) + T(532, 42, 'Enhanced greenhouse effect', 'middle', {w: 700, fill: '#fff'});
@@ -67,7 +67,7 @@ function greenhouse() {
   b += A(70, 86, 140, 268, Y, 3, 11) + A(392, 70, 452, 262, Y, 3, 11);
   b += T(100, 206, 'sunlight', 'end', {size: 13, w: 700, fill: '#fff'});
   b += wave(236, 270, 262, 100, R) + A(262, 100, 266, 66, R, 2.6, 10) + wave(296, 270, 308, 166, R) + AQ(308, 166, 324, 140, 334, 258, R, 2.4, 10);
-  b += T(254, 70, 'some heat escapes', 'end', {size: 13, w: 600, fill: '#fff'}) + T(288, 232, 're-emitted', 'end', {size: 12.5, w: 600, fill: '#fff'}) + T(232, 196, 'infrared', 'end', {size: 12.5, w: 600, fill: '#fff'});
+  b += T(254, 70, 'some heat escapes', 'end', {size: 13, w: 600, fill: '#fff'}) + halo(T(288, 232, 're-emitted', 'end', {size: 12.5, w: 600, fill: '#fff'}), '#3d6aa0') + T(232, 196, 'infrared', 'end', {size: 12.5, w: 600, fill: '#fff'});
   // right: more gas, more heat re-emitted, less escapes
   b += `<path d="M360 120H704V160H360Z" fill="url(#${p}gas)" opacity=".7"/>`;
   b += wave(500, 268, 520, 150, R) + AQ(520, 150, 540, 128, 556, 256, R, 2.4, 10) + wave(580, 268, 600, 150, R) + AQ(600, 150, 620, 128, 636, 256, R, 2.4, 10) + wave(660, 268, 670, 112, R) + A(670, 112, 672, 84, R, 2, 8);

@@ -1,5 +1,5 @@
 // Fresh Biology · drawn diagrams for topic 3, Movement into and out of cells.
-import {T, N, H, L, A, AQ, pill, rad, lin, svg, rng, ball, f, mitoG, orgDefs, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, AQ, pill, rad, lin, svg, rng, ball, f, mitoG, orgDefs, INK, LEAD, NOTE, ACC} from './kit.js?v=2';
 
 const ART = {};
 const W = '#2f7fc4';

@@ -8,11 +8,22 @@ export const f = n => Math.round(n * 10) / 10;
 // text: o.size, o.w (weight), o.fill, o.raw (already-escaped markup)
 export const T = (x, y, s, a = 'start', o = {}) => `<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" font-size="${o.size || 15}" font-weight="${o.w || 500}" style="fill:${o.fill || INK}"${o.it ? ' font-style="italic"' : ''}>${o.raw ? s : esc(s)}</text>`;
 export const N = (x, y, s, a = 'start', o = {}) => T(x, y, s, a, {size: 13, w: 400, fill: NOTE, ...o});
+// words that must sit on a line: a rim of the ground's colour keeps the line off the letters
+export const halo = (t, c = '#fff') => t.replace('style="', `style="paint-order:stroke;stroke:${c};stroke-width:5px;stroke-linejoin:round;`);
 export const H = (x, y, s, a = 'middle', o = {}) => T(x, y, s, a, {size: 16, w: 600, ...o});
+const textW = (s, size) => String(s).replace(/<[^>]*>/g, '').length * size * .5;
 // label with a leader line ending in a dot on the part
 export function L(tx, ty, a, px, py, s, o = {}) {
-  const sx = a === 'end' ? tx + 5 : a === 'start' ? tx - 5 : tx;
-  const sy = a === 'middle' ? (py < ty ? ty - 17 : ty + 5) : ty - 5;
+  let sx = a === 'end' ? tx + 5 : a === 'start' ? tx - 5 : tx;
+  let sy = a === 'middle' ? (py < ty ? ty - 17 : ty + 5) : ty - 5;
+  // where that line would run back through its own words, it leaves from the side of the words nearest the part instead
+  const wide = Math.max(textW(s, o.size || 15), o.note ? textW(o.note, 13) : 0), x0 = a === 'end' ? tx - wide : a === 'start' ? tx : tx - wide / 2, x1 = x0 + wide;
+  const y0 = ty - 13, y1 = ty + (o.note ? 20 : 4), [nx, ny] = o.via || [px, py];
+  const through = (x, y) => { for (let i = 1; i < 24; i++) { const u = x + (nx - x) * i / 24, v = y + (ny - y) * i / 24; if (u > x0 && u < x1 && v > y0 && v < y1) return true; } return false; };
+  if (through(sx, sy)) {
+    const mid = Math.max(x0 + 8, Math.min(x1 - 8, nx)), best = [[x0 - 5, ty - 5], [x1 + 5, ty - 5], [mid, y0 - 3], [mid, y1 + 3]].filter(([x, y]) => !through(x, y)).sort((p, q) => Math.hypot(p[0] - nx, p[1] - ny) - Math.hypot(q[0] - nx, q[1] - ny))[0];
+    if (best) [sx, sy] = best;
+  }
   const via = o.via ? `L${o.via[0]} ${o.via[1]}` : '';
   return `<path d="M${f(sx)} ${f(sy)}${via}L${f(px)} ${f(py)}" fill="none" stroke="${LEAD}" stroke-width="1.2"/><circle cx="${f(px)}" cy="${f(py)}" r="2.5" fill="${LEAD}"/>` + T(tx, ty, s, a, o) + (o.note ? N(tx, ty + 16, o.note, a) : '');
 }

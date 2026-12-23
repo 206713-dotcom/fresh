@@ -1,5 +1,5 @@
 // Fresh Biology · Topic 12 Respiration: drawn, labelled diagrams (kit.js; see index.js).
-import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, mitoG, orgDefs, nucG, f, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, mitoG, orgDefs, nucG, f, INK, LEAD, NOTE, ACC} from './kit.js?v=2';
 
 const ART = {};
 const GOLD = '#e9a91c';
@@ -58,7 +58,7 @@ ART['t12-oxygen-debt'] = (() => {
   b += `<path d="M${X0} ${Y1 - 6}V${Y0}H${X1 + 8}" fill="none" stroke="${INK}" stroke-width="1.8"/>` + A(X0, Y1 + 2, X0, Y1 - 12, INK, 1.8, 9) + A(X1, Y0, X1 + 14, Y0, INK, 1.8, 9);
   b += `<g transform="translate(36 ${(Y0 + Y1) / 2}) rotate(-90)">${T(0, 0, 'lactic acid in the blood', 'middle', {w: 600})}</g>`;
   b += T((X0 + X1) / 2, Y0 + 30, 'time', 'middle', {w: 600});
-  b += L(xe - 70, 150, 'end', xe - 30, 130, 'builds up', {size: 13.5, note: 'anaerobic respiration'}).replace(/text-anchor="end"/g, 'text-anchor="end"');
+  b += L(xe - 52, 150, 'end', xe - 28, 128, 'builds up', {size: 13.5, note: 'anaerobic respiration'}).replace(/text-anchor="end"/g, 'text-anchor="end"');
   b += L(X1 - 8, 124, 'end', xe + 92, 226, 'falls slowly', {size: 13.5, note: 'in the liver'});
   // where it goes
   const fx = 452;
@@ -97,8 +97,8 @@ ART['t12-yeast'] = (() => {
   // thermometer
   b += `<rect x="196" y="90" width="12" height="220" rx="6" fill="#fdfdfd" stroke="#8a9aa4" stroke-width="1.4"/><circle cx="202" cy="312" r="10" fill="#d0433a" stroke="#9b2a22" stroke-width="1.2"/><rect x="199" y="200" width="6" height="110" fill="#d0433a"/>`;
   // labels
-  b += L(22, 384, 'start', bx - 10, 270, 'yeast in glucose solution', {size: 14, via: [60, 372]});
-  b += L(250, 120, 'start', 208, 150, 'thermometer', {size: 14});
+  b += L(22, 384, 'start', bx - 10, 270, 'yeast in glucose solution', {size: 14});
+  b += L(242, 120, 'start', 208, 150, 'thermometer', {size: 13.5});
   b += L(250, 384, 'start', 220, 320, 'water bath', {size: 14, note: 'set temperature', via: [250, 372]});
   b += L(388, 250, 'start', lx + 22, 260, 'limewater', {size: 14, note: 'turns milky: CO₂'});
   b += L(388, 120, 'start', lx - 2, 108, 'delivery tube', {size: 14});

@@ -1,5 +1,5 @@
 // Fresh Biology · Topic 13 Excretion in humans: drawn, labelled diagrams (kit.js; see index.js).
-import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js?v=2';
 
 const ART = {};
 const RED = '#d0433a', DRED = '#9b2a22', BLUE = '#4a74c9', DBLUE = '#2f4f94', URINE = '#e9c84a', DURINE = '#b8962a';
@@ -124,7 +124,7 @@ ART['t13-nephron'] = (() => {
   // reabsorption into the blood
   b += A(250, 82, 262, 64, ACC, 2.6, 9);
   b += A(296, 230, 272, 230, ACC, 2.4, 9) + A(296, 270, 272, 270, ACC, 2.4, 9);
-  b += A(442, 280, 464, 280, ACC, 2.4, 9) + A(442, 320, 464, 320, ACC, 2.4, 9) + N(466, 304, 'water', 'end', {size: 12});
+  b += A(442, 280, 464, 280, ACC, 2.4, 9) + A(442, 320, 464, 320, ACC, 2.4, 9) + N(445, 305, 'water', 'start', {size: 12.5});
   b += A(432, 380, 432, 404, '#7a5f14', 2.4, 9);
   // labels
   b += L(128, 70, 'end', gx - 6, gy + 2, 'glomerulus', {size: 13.5, note: 'knot of capillaries'});
@@ -134,7 +134,7 @@ ART['t13-nephron'] = (() => {
   b += T(278, 402, 'to renal vein', 'end', {size: 12.5, fill: NOTE});
   b += T(324, 424, 'loop of Henle', 'middle', {size: 13.5}) + `<path d="M324 412V396" stroke="${LEAD}" stroke-width="1.2"/>`;
   b += `<g transform="translate(446 34) rotate(90)">${T(0, 0, 'collecting duct', 'start', {size: 13, w: 600, fill: '#7a5f14'})}</g>`;
-  b += T(470, 424, 'urine out', 'end', {size: 12.5, fill: '#7a5f14', w: 600});
+  b += T(446, 420, 'urine out', 'start', {size: 12.5, fill: '#7a5f14', w: 600});
   // key
   const kx = 486;
   const box = (y, h, n, head, c, lines) => `<rect x="${kx}" y="${y}" width="218" height="${h}" rx="14" fill="#fff" stroke="${c}" stroke-width="1.4"/><circle cx="${kx + 22}" cy="${y + 20}" r="10" fill="${c}"/>` + T(kx + 22, y + 25, n, 'middle', {w: 700, fill: '#fff', size: 13}) + T(kx + 40, y + 25, head, 'start', {w: 600, size: 14}) + lines.map((t, i) => N(kx + 14, y + 46 + i * 16, t, 'start', {fill: INK, size: 12.5})).join('');
