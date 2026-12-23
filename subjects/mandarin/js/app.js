@@ -96,37 +96,58 @@
   /* ---------- start screen: the tone model ---------- */
   let tone = null;
   function toneLabel(t) {
-    $('#toneName').innerHTML = `<b><span lang="zh-CN">${t.zh}</span> ${t.py}</b>${esc(t.name)} · ${esc(t.en)}`;
-    $$('#toneChips button').forEach(b => b.classList.toggle('is-on', +b.dataset.v === t.tone));
+    $('#toneName').innerHTML = `<span lang="zh-CN">${t.zh}</span> ${t.py}, ${t.tone ? 'tone ' + t.tone : 'neutral tone'}`;
+    $('#toneIs').innerHTML = `<b><span lang="zh-CN">${t.zh}</span> ${t.py}</b> (${esc(t.en)}). ${esc(t.name)}.`;
+    $$('#toneChips button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === t.tone)));
   }
   function startShow() {
     startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
+    const last = BY[store.get('xy.last', '')]; FreshStart.go(last && { href: '#' + last.id, code: last.code, title: last.title });
     if (!tone && window.Tones) {
       tone = new Tones.View($('#toneCv'), { onChange: toneLabel });
       $('#toneChips').innerHTML = [1, 2, 3, 4, 0].map(k => `<button type="button" data-v="${k}">${k ? 'Tone ' + k : 'Neutral'}</button>`).join('');
       $('#toneChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tone.set(+b.dataset.v); Snd.tick(); });
       $('#toneHum').addEventListener('click', () => { tone.hum(); });
-      $('#toneSay').addEventListener('click', () => { if (!Say.say(tone.cur().zh)) toast('This device has no Chinese voice. Hear the pitch instead, or add a Chinese voice in your system settings.'); });
+      $('#toneSay').addEventListener('click', () => { if (!Say.say(tone.cur().zh)) toast('This device has no Chinese voice. Open What is this? to hear the pitch instead, or add a Chinese voice in your system settings.'); });
       $('#toneNext').addEventListener('click', () => { tone.syllable(); Snd.tick(); });
-      const note = $('.live-note'); note.addEventListener('toggle', () => { if (note.open) note.scrollIntoView({ block: 'end', behavior: 'smooth' }); });
+      FreshStart.scene({ order: [1, 2, 3, 4, 0], now: () => tone.cur().tone, set: k => { tone.set(k); Snd.tick(); } });
       tone.set(1, true);
     }
+    FreshStart.cards([
+      ['#videos', window.XYArt.tool('videos'), 'Videos', 'Every lesson drawn and read aloud.'],
+      ['#mocks', window.XYArt.tool('mocks'), 'Mock papers', 'Full papers in the exam format, with mark schemes.'],
+      ['#level', window.XYArt.tool('level'), 'Level test', 'Up to 20 questions to find where to start.'],
+      [keyNotes(), window.XYArt.tool('vocab'), 'Key notes', 'The points to know for every part.', 'data-kn']]);
     if (tone) tone.start();
-    askSoon();
   }
-  // "What are you learning?": once, after the entrance film, on the start screen
-  function askSoon() {
-    if (!TR() || !TR().needsAsk() || document.getElementById('trkAsk')) return;
-    const go = () => { if (!startEl.hidden && TR().needsAsk() && !document.getElementById('trkAsk')) TR().ask(() => paint()); };
-    if ((window.XYIntro && XYIntro.playing) || document.documentElement.classList.contains('intro')) window.addEventListener('xy-intro-done', () => setTimeout(go, 400), { once: true }); else setTimeout(go, 300);
+  // "What are you learning?" is asked in the page: which Chinese, then which year. After that the row shows the student's own parts
+  let pickLang = '';
+  function pickPaint(focus) {
+    const I = TR().info(), T = TR().TRACKS, row = $('#stagePick'), ask = $('#fstAsk');
+    if (I) {
+      const M = mine(), list = M.length > 1 ? M.map(S => [S.hash, S.label, S]) : M[0].topics.map(t => [t.hash, t.title, M[0]]);
+      ask.innerHTML = `You are learning ${esc(I.name)} Chinese, ${esc(I.yearName)} <button type="button" data-track>Change</button>`;
+      row.innerHTML = list.map(([h, t, S]) => `<a href="#${h}" style="${hue(S)}"><b>${esc(t)}</b></a>`).join('');
+    } else if (pickLang) {
+      ask.textContent = 'Which year are you in?';
+      row.innerHTML = Object.entries(TR().YEARS).map(([k, n]) => `<button type="button" data-pick-year="${k}"><b>${n}</b></button>`).join('') + '<button type="button" data-pick-back><b>Back</b></button>';
+    } else {
+      ask.textContent = 'What are you learning?';
+      row.innerHTML = Object.entries(T).map(([k, t]) => `<button type="button" data-pick-lang="${k}"><b>${t.name}</b><small>IGCSE ${t.code}</small></button>`).join('') + '<a href="#a-level"><b>A Level</b><small>Years 12–13</small></a>';
+    }
+    if (focus) { const b = $('a, button', row); if (b) b.focus({ preventScroll: true }); }
   }
-  // everything that depends on the course: the start screen's line and the bar's parts
+  startEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-pick-lang], [data-pick-year], [data-pick-back]'); if (!b) return;
+    if (b.dataset.pickYear) { TR().set(pickLang, +b.dataset.pickYear); pickLang = ''; paint(); } else pickLang = b.dataset.pickLang || '';
+    pickPaint(true); Snd.tick();
+  });
+  // everything that depends on the course: the start screen's row and the bar's parts
   function paint(first) {
     const I = TR() && TR().info(), M = mine();
-    $('#startEyebrow').textContent = I ? `${I.zh} · ${I.course}` : 'Mandarin Chinese · Cambridge IGCSE 0509, 0523 and 0547';
-    $('#trackNow').innerHTML = I ? `You are learning <b>${esc(I.name)} Chinese</b>, ${esc(I.yearName)}. <button type="button" class="chip" data-track>Change</button>` : `<button type="button" class="chip" data-track>What are you learning? Choose your course</button>`;
     $('#tabs').innerHTML = M.map(S => `<a href="#${S.hash}" style="${hue(S)}">${S.label}</a>`).join('') + '<a href="#a-level">A Level</a>';
-    $('#knLink').href = $('#knStart').href = keyNotes(); $('#papersLink').href = '#' + (I || TR().TRACKS.fo).papers.list[0][4];
+    if (TR()) pickPaint();
+    $$('[data-kn]').forEach(a => { a.href = keyNotes(); }); $('#papersLink').href = '#' + (I || TR().TRACKS.fo).papers.list[0][4];
     if (first) return;
     if (startEl.hidden) route();
   }
@@ -389,7 +410,7 @@
   /* ---------- router ---------- */
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeMenu(); if (window.speechSynthesis) speechSynthesis.cancel(); document.title = 'Xinyu Mandarin';
+    cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); if (window.speechSynthesis) speechSynthesis.cancel(); document.title = 'Xinyu Mandarin';
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide(); let st = null;
@@ -402,14 +423,6 @@
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', h === a.dataset.tool || h.startsWith(a.dataset.tool + '/') || (a.dataset.tool === 'mocks' && h.startsWith('mock/'))));
     window.scrollTo(0, 0);
   }
-
-  /* ---------- the Menu: what the bar has no room for ---------- */
-  const mBtn = $('#menuBtn'), mBox = $('#menu');
-  function closeMenu() { mBox.hidden = true; mBtn.setAttribute('aria-expanded', 'false'); }
-  mBtn.addEventListener('click', () => { const open = mBox.hidden; mBox.hidden = !open; mBtn.setAttribute('aria-expanded', String(open)); if (open) $('a, button', mBox).focus({ preventScroll: true }); });
-  document.addEventListener('click', e => { if (!mBox.hidden && !e.target.closest('.menu-wrap')) closeMenu(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mBox.hidden) { closeMenu(); mBtn.focus(); } });
-  mBox.addEventListener('click', e => { if (e.target.closest('a, [data-track]')) closeMenu(); });
 
   /* ---------- search ---------- */
   const qIn = $('#q'), resEl = $('#results');

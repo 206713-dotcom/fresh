@@ -17,17 +17,12 @@ html.intro #intro { background: #f8f0e2 radial-gradient(90vmax 70vmax at 50% 40%
 #introSkip { border-color: rgba(43, 21, 16, .2); }
 
 /* ---------- home screen: the tone model ---------- */
-#toneCv { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.tone-acts { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-.tone-acts .chip { height: 30px; background: rgba(255, 255, 255, .8); }
-.orb-name b { font-family: var(--py); font-weight: 400; } .orb-name b span { font-family: var(--zh-serif); font-weight: 400; }
 .hm-word { display: flex; gap: 18px; align-items: center; }
 .hm-word-tile { flex: none; width: 124px; height: 124px; border-radius: 18px; display: grid; place-items: center; background: #fff8ee; border: 1px solid rgba(180, 40, 30, .2); box-shadow: inset 0 0 0 6px #fff, inset 0 0 0 7px rgba(180, 40, 30, .12); }
 .hm-word-tile b { font: 400 54px/1 var(--zh-serif); color: var(--ink); }
 .hm-word-from { font-size: 13.5px !important; }
 .say-lbl { font-size: 13.5px; color: var(--ink-3); vertical-align: middle; }
-
 
 /* ---------- lessons ---------- */
 .say { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--accent); vertical-align: middle; padding: 0; }
@@ -81,11 +76,10 @@ html.intro #intro { background: #f8f0e2 radial-gradient(90vmax 70vmax at 50% 40%
    .hm-word-tile { width: 96px; height: 96px; } .hm-word-tile b { font-size: 42px; }
   .voc-item { grid-template-columns: 34px auto 1fr; } .voc-item .en { grid-column: 2 / -1; } .voc-item > a { display: none; }
   .wl-row { grid-template-columns: 34px auto 1fr; } .wl-row > span:last-child { grid-column: 2 / -1; }
-  .ex-zh { font-size: 20px; } .orb-ctl { justify-items: stretch; text-align: left; } .tone-acts { justify-content: flex-start; }
+  .ex-zh { font-size: 20px; }
   /* phones: the top links fit on one row, and the scroll hint steps aside as in Quilio */
 
-
-  .orb-chips { flex-wrap: wrap; } .orb-key.tone-acts { display: flex; flex-wrap: wrap; gap: 6px; }   /* Quilio hides .orb-key on phones; Hear and Say stay here */
+      /* Quilio hides .orb-key on phones; Hear and Say stay here */
 }
 @media (pointer: coarse) { .say { width: 44px; height: 44px; } #bar .search input { font-size: 16px; } }
 
@@ -144,7 +138,6 @@ html.intro #intro { background: #f8f0e2 radial-gradient(90vmax 70vmax at 50% 40%
 @media (max-width: 980px) { .vl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .vl-grid { grid-template-columns: minmax(0, 1fr); } }
 
-
 /* ---------- level test ---------- */
 .lv-page { max-width: 860px; }
 .lv-card { padding: 24px 26px; margin-top: 16px; } .lv-card h2 { font-size: 26px; margin: 4px 0 8px; } .lv-card h3 { font-size: 20px; margin-bottom: 12px; }
@@ -183,9 +176,7 @@ html.intro #intro { background: #f8f0e2 radial-gradient(90vmax 70vmax at 50% 40%
 }
 
 /* ---------- what are you learning: the question, the line on the start screen, the path on the home page ---------- */
-.track-now { font: 500 14.5px/1.9 var(--display); color: #5a2a1c; }
-.track-now .chip { margin-left: 6px; }
-.track-now b { font-weight: 600; color: #9b2c1c; }
+
 .trk { overflow: auto; overscroll-behavior: contain; border: 0; padding: 0; border-radius: 22px; width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); background: var(--paper, #fbf4ea); color: var(--ink); box-shadow: 0 24px 60px rgba(60, 20, 10, .28); }
 .trk::backdrop { background: rgba(40, 14, 8, .45); }
 .trk-in { padding: 26px 26px 22px; display: grid; gap: 14px; }
@@ -285,3 +276,4 @@ html.intro #intro { background: #f8f0e2 radial-gradient(90vmax 70vmax at 50% 40%
   .bar .snd { flex: none; margin-left: 2px; }
 }
 @media (max-width: 379px) { .bar .tool span { display: none; } }
+#toneName { font-family: "Source Serif 4", Georgia, serif; }   /* Jost draws the tone marks wrongly */
