@@ -919,7 +919,7 @@ document.addEventListener("keydown",function(ev){
 var MOVED=false,POS={},HERE=location.hash;
 try{history.scrollRestoration="manual"}catch(e){}
 window.addEventListener("scroll",function(){if(HERE===location.hash)POS[HERE]=window.scrollY},{passive:true});
-window.addEventListener("hashchange",function(){
+window.addEventListener("hashchange",function(){closeSearch();
  if(location.hash==="#view"){history.replaceState(null,"",HERE||"#y2028");$("#view").focus();return}
  var y=MOVED?0:(POS[location.hash]||0);MOVED=false;HERE=location.hash;hash();rst=false;render();window.scrollTo(0,y);$("#view").focus({preventScroll:true})});
 window.addEventListener("pagehide",function(){try{sessionStorage.setItem("gp0445:pos",JSON.stringify([HERE,window.scrollY]))}catch(e){}});

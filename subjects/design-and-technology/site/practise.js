@@ -70,7 +70,7 @@ function vMcq(arg) {
   V.innerHTML = `<div class="page">${crumbP(arg === 'challenge' ? 'Challenge' : 'Quick questions')}${head('Practise', arg === 'challenge' ? 'Challenge questions' : 'Quick questions', 'Choose what to practise, then answer one at a time.')}
     <form class="setup panel" id="mcqSetup">
       <label><span>Questions on</span><select id="mScope">${scopeOpts}</select></label>
-      <label><span>From</span><select id="mSrc"><option value="all">Lessons and the RM Revise bank</option><option value="lesson">Lessons only</option><option value="rm">RM Revise bank only</option></select></label>
+      <label><span>From</span><select id="mSrc"><option value="all">All questions</option><option value="lesson">Lessons only</option><option value="rm">RM Revise bank only</option></select></label>
       <label><span>How many</span><select id="mN"><option>10</option><option>20</option><option>40</option></select></label>
       <label class="chk"><input type="checkbox" id="mNew"> <span>Only ones I have not tried or got wrong</span></label>
       <button class="btn" type="submit">Start ${ARROW}</button><span class="setup-n" id="mCount" aria-live="polite"></span>

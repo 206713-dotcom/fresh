@@ -385,7 +385,7 @@ html .step > .part, html .spec-main > .part { padding: clamp(16px, 1.9vw, 36px) 
 @media (max-width: 860px) { .notes-wrap, .fcx-progress { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 620px) { .brief li { grid-template-columns: minmax(0, 1fr); } .wq-score { grid-template-columns: auto minmax(0, 1fr); } .wq-score > .wq-bar { grid-column: 1 / -1; } }
 /* the labs' small print is never under 13px */
-.dl-root :is(.dl-pill, .dl-hkb small, .dl-hkb span, .dl-carbon p, .dl-carbon span, .dl-hud-b button, .dl-hs span, .dl-ttl, .dl-cell figcaption, .dl-sc small, .dl-nm em, .dl-mntap, .dl-hall small) { font-size: 13px; }
+.dl-hud-name { white-space: normal !important; } .dl-root :is(.dl-pill, .dl-hkb small, .dl-hkb span, .dl-carbon p, .dl-carbon span, .dl-hud-b button, .dl-hs span, .dl-ttl, .dl-cell figcaption, .dl-sc small, .dl-nm em, .dl-mntap, .dl-hall small) { font-size: 13px; }
 /* on a very wide screen a lesson figure grows with the page */
 @media (min-width: 2200px) { .step .fresh-fig { zoom: 1.24; } }
-@media (pointer: coarse) { .fcx .seg button, .fresh-zoom, .zoom, .chip, .hgb { min-height: 44px; } .fcx .seg input, .qset input[type="number"] { min-width: 44px; } }
+@media (pointer: coarse) { .fcx .seg button, button.fresh-zoom.fresh-zoom, .zoom, .chip, .hgb { min-height: 44px; } .fcx .seg input, .qset input[type="number"] { min-width: 44px; } }
