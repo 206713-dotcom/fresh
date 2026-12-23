@@ -17,7 +17,7 @@ window.KN_SUBJECTS = [
   { id: 'chinese-second-language', name: 'Chinese as a Second Language', code: '0523', site: 'Xinyu', href: '../mandarin/index.html', area: 'English and Chinese', hue: '#a8481c', hue2: '#8a6a1c', zh: true },
   { id: 'chinese-first-language', name: 'First Language Chinese', code: '0509', site: 'Xinyu', href: '../mandarin/index.html', area: 'English and Chinese', hue: '#93301f', hue2: '#8a6a1c', zh: true },
   { id: 'geography', name: 'Geography', code: '0460', site: 'Geography', href: '../geography/index.html', area: 'Humanities', hue: '#1b5e66', hue2: '#a8562a' },
-  { id: 'history', name: 'History', code: '0470', site: 'The Gallery', href: '../history.html', area: 'Humanities', hue: '#8a4f22', hue2: '#54663a' },
+  { id: 'history', name: 'History', code: '0470', site: 'History', href: '../history.html', area: 'Humanities', hue: '#8a4f22', hue2: '#54663a' },
   { id: 'sociology', name: 'Sociology', code: '0495', site: 'Fresh Sociology', href: '../sociology/index.html', area: 'Humanities', hue: '#b0492f', hue2: '#6b5aa8' },
   { id: 'economics', name: 'Economics', code: '0455', site: 'EcBiz Economics', href: '../economics/index.html', area: 'Business', hue: '#17634a', hue2: '#a8741c' },
   { id: 'business-studies', name: 'Business Studies', code: '0264', site: 'EcBiz Business', href: '../business/learn/index.html', area: 'Business', hue: '#1f5a3c', hue2: '#a8741c' },

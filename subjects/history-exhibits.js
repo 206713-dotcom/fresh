@@ -1,4 +1,4 @@
-/* The Gallery's own pictures: one drawn exhibit for each topic, and one for each study page. Original drawings, objects and
+/* The gallery's pictures: one drawn exhibit for each topic, and one for each study page. Original drawings, objects and
    places only, never a portrait. Each is a 320 by 240 scene, lit from the upper left, kept once in a hidden sprite and
    placed with exhibit(id), so a page can show it as often as it likes.
    `exhibits` is in date order: [topic, year on the wall, what the picture shows]. */
@@ -358,9 +358,8 @@ export function exhibit(id) {
   return `<svg class="hx-art" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true"><use href="#hx-art-${id}"></use></svg>`;
 }
 
-// a page's painted wall (.hall): which picture hangs there and what colour the wall is
-export function hang(hall, id, wall = '') {
-  hall.dataset.wall = wall;
+// a page's header (.hall): which picture hangs there
+export function hang(hall, id) {
   hall.querySelector('.hx-frame').innerHTML = exhibit(id);
 }
 
