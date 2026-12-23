@@ -62,7 +62,7 @@ a:where(.panel:not(.topic, .lcard) :is(p, li, dd) a, .sheet :is(p, li) a, .lc-sm
 .lcard p { font-family: var(--body); line-height: 1.5; color: var(--ink-2); } .ps-cta-card, .ps-topic { background: var(--card); }
 .lcard-foot { padding-top: 9px; border-top: 1px solid var(--line-2); color: var(--ink-2); }
 .lk-cover { display: block; flex: none; align-self: start; overflow: hidden; border-radius: 3px 7px 7px 3px; box-shadow: 0 1px 2px rgba(10, 30, 45, .3), 0 8px 18px rgba(10, 30, 45, .2); } .lk-cover svg { width: 100%; height: auto; }
-.qa.is-book { display: grid; place-items: center; } .qa.is-book .lk-cover { align-self: center; height: 100%; aspect-ratio: 3 / 4; max-width: 100%; } .qa.is-book svg, .qa.is-row svg { width: 100%; height: 100%; } .qa.is-row .lk-cover { aspect-ratio: 3 / 4; height: min(100%, 300px); } .qa.is-row .lk-cover:has(.la-cover) { aspect-ratio: 5 / 7; }
+.page-head .qa[data-art] > svg { width: 100%; height: 100%; } .qa.is-book { display: grid; place-items: center; } .qa.is-book .lk-cover { align-self: center; height: 100%; aspect-ratio: 3 / 4; max-width: 100%; } .qa.is-book svg, .qa.is-row svg { width: 100%; height: 100%; } .qa.is-row .lk-cover { aspect-ratio: 3 / 4; height: min(100%, 300px); } .qa.is-row .lk-cover:has(.la-cover) { aspect-ratio: 5 / 7; }
 
 /* 5. a lesson's three columns */
 .lecture { display: grid; grid-template-columns: clamp(220px, 16vw, 290px) minmax(0, 1fr) clamp(190px, 12vw, 240px); gap: clamp(18px, 1.8vw, 32px); align-items: start; max-width: 1880px; margin: 0 auto; padding: 24px 24px 70px; }
@@ -87,7 +87,7 @@ dialog { border: 0; color: var(--ink); background: var(--card); } #search-dialog
 .desk-foot { padding: 18px 24px 90px; } .desk-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; } .desk-foot a { padding: 10px 2px; font-size: 15px; color: var(--ink-2); text-underline-offset: 3px; }
 
 /* Quick practice (subjects/english-literature.html) */
-.quick-list { display: grid; gap: 18px; } .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; margin: 0; } .quick > :is(h2, p) { grid-column: 1 / -1; margin: 0; } .quick > .lk-cover { grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: 84px; } .quick > :is(h2, p) { padding-right: 110px; } .quick .practice { padding: 16px 20px; border-radius: 14px; background: var(--field); } .quick strong { font-weight: 500; } .quick summary { min-height: 40px; align-content: center; font-weight: 500; color: var(--hue-ink); } .quick .practice p { margin: 4px 0 6px; }
+.quick-list { display: grid; gap: 18px; } .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; margin: 0; } .quick > :is(h2, p) { grid-column: 1 / -1; margin: 0; } .quick > .lk-cover { grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: 84px; } .quick { grid-template-rows: auto 1fr; } .quick > h2 { grid-row: 1; padding-right: 110px; } .quick > p { grid-row: 2; padding-right: 110px; } .quick .practice { padding: 16px 20px; border-radius: 14px; background: var(--field); } .quick strong { font-weight: 500; } .quick summary { min-height: 40px; align-content: center; font-weight: 500; color: var(--hue-ink); } .quick .practice p { margin: 4px 0 6px; }
 
 /* 7. smaller screens. On phones the bar is six places, an icon over its name */
 @media (max-width: 1500px) { .tool { padding: 0 10px; } }
@@ -98,7 +98,7 @@ dialog { border: 0; color: var(--ink); background: var(--card); } #search-dialog
   .bar { padding: 4px 6px; gap: 0; min-height: 60px; } .bar-tools { display: none; } .bar-parts { flex: 5; margin: 0; gap: 0; } .bar > [data-menu] { flex: 1; }
   .bar .tool, .bar .part.only-phone { display: grid; place-items: center; align-content: center; flex: 1; gap: 4px; min-width: 0; min-height: 52px; padding: 4px 0; border-radius: 14px; font-size: 13px; } .part i { display: none; } .part svg { display: block; } .bar .tool svg { width: 22px; height: 22px; }
   .menu-all { left: 6px; right: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; padding: 18px 20px 26px; max-height: calc(100dvh - 130px); } .menu-all :is(a, button) { min-height: 40px; align-content: center; }
-  .quick { grid-template-columns: minmax(0, 1fr); } .quick > .lk-cover { grid-column: 1; width: 64px; }
+  .quick { grid-template-columns: minmax(0, 1fr); } .quick > .lk-cover { grid-column: 1; width: 64px; } .quick > :is(h2, p) { padding-right: 80px; }
 }
 @media (max-width: 620px) {
   .page, .lecture { padding: 16px 14px 60px; } .panel { padding: 18px; } .sheet { padding: 18px 18px 30px; } .lect-nav { grid-template-columns: minmax(0, 1fr); } .lect-nav a:last-child { text-align: left; }

@@ -736,6 +736,7 @@
 @media (max-width: 620px) {
   .rail a, .lesson-jump a, .page-jumps a, .part-head a, .topic h2 a, .ln-part li a, .anthology-volume header a, .panel > ul:not([class]) > li > a:only-child, .panel summary { display: inline-flex; align-items: center; min-height: 40px; } .rail a, .lesson-jump a, .ln-part li a { display: flex; }
   :is(.lr, .lc-reader, .poem-study, .anthology-themes) button { min-height: 40px; } dt .lit-term { min-height: 40px; }
+  .lc-cards .seg button { min-height: 40px; } .reference-video summary, .page summary { min-height: 40px; align-content: center; }
   .lc-cards .fcx-dirlbl { flex: 1 1 40%; } .lc-cards .fcx-study { padding: 14px; }
 }
 /* Check my essay: a quotation found in the text, or not */
