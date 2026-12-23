@@ -28,6 +28,14 @@ S: Every product needs energy to be made, and many need it to work. A designer c
 
 ## Designing for less energy
 Automatic switch-off, LED light, insulation, lower mass, human power. A wind-up radio needs no battery and no socket: Trevor Baylis invented his in the early 1990s with places far from the electricity network in mind.
+
+## Worked example: a solar garden light
+The LED uses **0.2 W** for **8 hours**: 0.2 × 8 = **1.6 Wh** a night.
+The panel gives **0.5 W** for about **4** hours of good sun: 2.0 Wh. With a storage efficiency of 80%: 2.0 × 0.8 = **1.6 Wh**. Just enough, with **nothing spare** for a cloudy day.
+**Battery:** 1.2 V, 1.6 Wh ÷ 1.2 V = 1.33 Ah. To last three cloudy nights: 4 Ah. A **bigger panel** or a sensor that dims the light would be a better design.
+
+## Efficiency in a chain
+Motor 80%, gearbox 90%, belt 95%: 0.8 × 0.9 × 0.95 = **0.684**, so 68%. **Multiply**, never add.
 >>>
 W: Renewable is not free of impact. Panels and turbines need materials.
 W: "Energy is lost" means that it becomes a form we cannot use.
@@ -39,6 +47,11 @@ C: Which renewable source is most predictable? | wind | solar | *tidal | wave | 
 C: A motor uses 200 J and gives 150 J of movement. What is its efficiency? | 50% | *75% | 133% | 25% | 150 ÷ 200.
 C: Which store charges fastest? | lead-acid | alkaline | *supercapacitor | lithium-ion | But holds less.
 C: Which energy change happens in a wind-up torch? | light to kinetic | *elastic potential to kinetic to electrical to light | chemical to sound | thermal to light | Follow the chain.
+C: A 0.2 W lamp runs for 8 hours. How much energy does it use? | 0.025 Wh | *1.6 Wh | 8.2 Wh | 16 Wh | Power × time.
+C: Efficiencies of 80%, 90% and 95% in a chain give what total? | about 88% | 265% | *about 68% | 80% | Multiply them.
+C: How many ampere-hours are 1.6 Wh at 1.2 V? | *1.33 Ah | 1.92 Ah | 0.75 Ah | 2.8 Ah | Energy ÷ voltage.
+C: Which store suits a sudden burst of power, such as a camera flash? | a lead–acid battery | a spring clock | a fuel tank | *a capacitor | It charges and discharges fast.
+C: What is a fuel cell's waste product when it uses hydrogen? | carbon dioxide | *water | smoke | oil | At the point of use.
 Q: [6] Evaluate solar power as the source for street lights in a Malaysian village.
 + no cable or grid needed :: grid|cable|wire
 + strong sun all year, low running cost :: sun|running cost|free
@@ -48,6 +61,14 @@ Q: [6] Evaluate solar power as the source for street lights in a Malaysian villa
 + purchase cost, theft, maintenance :: initial|purchase|theft|maintenance|replace
 + judgement :: overall|suitable|however|therefore
 A: Solar lights need no cable to the grid, so they suit a remote village. Malaysia has strong sunlight all year, the running cost is low, and there are no emissions in use. However, a battery is needed for the night and must be replaced after some years. Clouds, shade and dirt reduce the output, and the initial price is high. Overall it is suitable if the panel is large enough for several cloudy days and somebody is trained to maintain it.
+Q: [6] Explain how the designer of a torch can make its energy use as low as possible during its life.
++ LED instead of filament :: led
++ reflector or lens directs light :: reflector|lens|beam
++ automatic switch-off, dimming :: timer|automatic|dim|switches off|switch off
++ rechargeable cell or hand dynamo :: rechargeable|dynamo|wind-up|solar
++ low-energy materials or recycled, light :: recycled|material|aluminium
++ long life, replaceable battery :: repair|replace|last
+A: An LED turns far more of the energy into light than a filament bulb. A reflector and lens send the beam where it is needed, so less power is enough. A timer dims or switches off the torch if it is forgotten. A rechargeable cell avoids throwing away batteries. The case can be made of recycled material, and the cell should be easy to replace, so that the torch lasts for many years.
 
 == 6.2 | Mechanisms | Change force, speed, direction. (Topic 11)
 S: A mechanism takes an input motion and force, and gives the output that you need. You cannot get more work out than you put in.
@@ -79,6 +100,20 @@ An **idler** gear changes the direction and not the ratio. A **compound train** 
 
 ## Friction
 **Bearings** and **lubricant** reduce it; brakes and grips need it.
+
+## Worked example: a compound gear train
+Motor 1200 rpm. Gear A (12 teeth) drives B (48). On B's shaft, gear C (15) drives D (60).
+| Stage | Ratio |
+| A to B | 48 ÷ 12 = **4** |
+| C to D | 60 ÷ 15 = **4** |
+| **Total** | 4 × 4 = **16** |
+**Output speed:** 1200 ÷ 16 = **75 rpm**. **Torque** rises about 16 times, less friction. Two small stages do the work of one gear with 192 teeth.
+
+## Worked example: pulleys
+A 60 mm pulley at 900 rpm drives a 180 mm one by belt: 900 × 60 ÷ 180 = **300 rpm**. Cross the belt and the direction **reverses**.
+
+## Worked example: a cam
+A pear-shaped cam lifts its follower **once** each turn. At 90 rpm it lifts 90 times a minute.
 >>>
 W: More force means less movement. No mechanism gives both.
 W: An idler does not change the gear ratio.
@@ -90,6 +125,11 @@ C: What class of lever is a wheelbarrow? | first | *second | third | none | The 
 C: A 10-tooth gear at 300 rpm drives a 30-tooth gear. What is the output speed? | 900 rpm | *100 rpm | 30 rpm | 300 rpm | One third.
 C: Which gives a to-and-fro motion with pauses? | bevel gear | *shaped cam | chain | idler | The profile sets the dwell.
 C: Which drive never slips and links distant shafts? | flat belt | *chain | V-belt | friction wheel | Like a bicycle.
+C: A gear train has stages with ratios of 4 and 4. The motor turns at 1200 rpm. What is the output speed? | 150 rpm | *75 rpm | 300 rpm | 19 200 rpm | 1200 ÷ 16.
+C: A 60 mm pulley at 900 rpm drives a 180 mm pulley. What is its speed? | 2700 rpm | *300 rpm | 900 rpm | 150 rpm | Larger turns slower.
+C: What does an idler gear change? | the ratio | *the direction of the output only | the torque | the number of teeth | It sits between two gears.
+C: Which mechanism turns rotary motion into linear motion in a pillar drill's feed? | ratchet | bevel gears | universal joint | *rack and pinion | The handle moves the spindle down.
+C: What does a worm and wheel give? | a speed increase | motion with pauses | *a very large reduction that cannot be driven backwards easily | a belt drive | Used in hoists.
 Q: [5] A lever has an effort of 50 N acting 0.6 m from the pivot. The load is 0.15 m from the pivot. Calculate the largest load that can be balanced and the mechanical advantage. State one way to increase it.
 + moment 50 × 0.6 = 30 N m :: 30
 + load = 30 ÷ 0.15 :: 30 ÷|30 /|30/
@@ -97,6 +137,14 @@ Q: [5] A lever has an effort of 50 N acting 0.6 m from the pivot. The load is 0.
 + MA = 4 :: = 4|is 4|of 4
 + longer effort arm or load nearer pivot :: longer|closer|nearer|further
 A: The moment of the effort is 50 × 0.6 = 30 N m. The load is 30 ÷ 0.15 = 200 N. The mechanical advantage is 200 ÷ 50 = 4. It could be increased with a longer effort arm, or by moving the load nearer to the pivot.
+Q: [6] A hand whisk has a handle gear with 72 teeth that drives two beater gears with 12 teeth each. The handle turns at 60 rpm. Calculate the beater speed, and explain why bevel gears and two beaters are used.
++ ratio 6 :: 72 / 12|72 ÷ 12|six times|ratio|1:6|6:1
++ speed 360 rpm :: 360
++ bevel gears turn the drive through 90 degrees :: 90|right angle
++ handle vertical plane, beaters horizontal :: direction|axis|vertical
++ two beaters turn opposite ways :: opposite
++ balance forces, better mixing :: mix|balance|twist
+A: The ratio is 72 ÷ 12 = 6, so the beaters turn six times as fast: 60 × 6 = 360 rpm. Bevel gears are used because they turn the drive through 90 degrees, from the axis of the handle to the axis of the beaters. The two beaters are driven from opposite sides of the large gear, so they turn in opposite directions. This balances the twisting force on the hand and mixes the food better.
 
 == 6.3 | Control systems | Input, process, output, and feedback. (Topic 11)
 S: Any controlled product can be described by a block diagram. The same picture works for a toaster, a lift and a factory.
@@ -125,6 +173,18 @@ A small programmable chip. One circuit does many jobs, because the **program** c
 | **Manual** | everything | hand drill |
 | **Semi-automatic** | loads and starts | pillar drill with power feed |
 | **Automatic** | watches over | CNC cell with robot loading |
+
+## Worked example: a thermistor divider
+Supply 9 V. A thermistor sits above a fixed resistor of **10 kΩ**; the output is taken across the fixed resistor.
+**V = 9 × 10 ÷ (R + 10)**
+| Temperature | R of thermistor | Output |
+| cold | 35 kΩ | 9 × 10 ÷ 45 = **2.0 V** |
+| warm | 10 kΩ | **4.5 V** |
+| hot | 5 kΩ | 9 × 10 ÷ 15 = **6.0 V** |
+A controller that switches at 4.5 V turns the fan on when it is **warm**. Change the fixed resistor to a **variable** one, and the user can set the temperature.
+
+## Stop the chatter
+If a fan starts at 25 °C and stops at 25 °C, it will flicker on and off. Set **two** points: on at 26, off at 23. This gap is called **hysteresis**. Your refrigerator uses it all day.
 >>>
 W: A sensor is an input. A heater is an output.
 W: A thermistor changes resistance with temperature; an LDR with light.
@@ -136,6 +196,11 @@ C: Which is an input component? | motor | *LDR | buzzer | LED | It senses light.
 C: Which product uses closed-loop control? | a torch | *an air conditioner with thermostat | a doorbell | a hand saw | It measures and compares.
 C: Which device pushes a bolt when current flows? | thermistor | *solenoid | LDR | capacitor | Electromagnet and plunger.
 C: What is semi-automatic? | no human at all | *a person loads, the machine works the cycle | hand tools only | remote work | Shared.
+C: A thermistor of 35 kΩ is above a 10 kΩ resistor on 9 V. What is the voltage across the 10 kΩ? | *2.0 V | 7.0 V | 4.5 V | 2.6 V | 9 × 10 ÷ 45.
+C: What happens to the resistance of an NTC thermistor when it gets hotter? | *it falls | it rises | it stays the same | it becomes zero at 20 °C | So the output voltage changes.
+C: Why does a thermostat have two switching points? | to use more power | *to stop rapid switching on and off | to measure humidity | to reverse the motor | Hysteresis.
+C: What protects a transistor from the voltage spike of a relay coil? | a larger battery | a lamp | a longer wire | *a diode across the coil | Often called a flyback diode.
+C: Which device senses light level? | LED | *LDR | solenoid | relay | Resistance falls in bright light.
 Q: [6] Describe a control system for an automatic greenhouse window. Include input, process, output and feedback.
 + thermistor or temperature sensor :: thermistor|sensor
 + set value compared :: compare|set|threshold
@@ -144,6 +209,14 @@ Q: [6] Describe a control system for an automatic greenhouse window. Include inp
 + motor with worm or rack opens :: motor|rack|worm|gear
 + temperature falls and is measured again :: again|measured|falls|continu
 A: A thermistor senses the air temperature. A microcontroller compares the value with a set temperature, for example 28 °C. When it is higher, the chip switches a transistor, which allows a larger current to flow through a motor. The motor opens the window through a worm gear, which also holds it in place. As cooler air enters, the temperature falls. The sensor measures it again, and this feedback closes the window when the set value is reached.
+Q: [6] Design a control system for a street light that saves energy. Describe the sensors, the decisions, the output and one safety feature.
++ LDR senses dark :: ldr|light sensor|light level
++ motion sensor, PIR :: pir|motion|movement
++ microcontroller compares or decides :: microcontroller|compar|program|if
++ dim normally, bright when someone comes :: dim|bright
++ timer or delay :: timer|delay|seconds|minute
++ safety: fails on, low voltage, waterproof, manual override :: fail|override|low voltage|waterproof|insulat
+A: An LDR measures the light level, and a PIR sensor detects movement. A microcontroller compares the light level with a set value. If it is dark, it switches the LED lamp on but keeps it dim. When somebody comes near, the lamp becomes bright, and a timer returns it to dim after two minutes. If the motion sensor fails, the program leaves the lamp fully on, so that the street is never dark.
 
 == 6.4 | Innovation and digital making | New ideas, better ideas, and machines that build them. (Topic 12)
 S: Some products appear because a technology makes them possible. Others appear because people want them. Most successful products need both.
@@ -170,6 +243,17 @@ Benefits: same quality each time, complex shapes, runs day and night, less dange
 
 ## Emerging technology
 **Additive manufacture** of spare parts and implants, **generative design** in which software grows a light structure, **AI**, **Internet of Things**, **virtual reality** to walk round a car before it is built, **robots** that work safely beside people.
+
+## Worked example: when does a CNC router pay?
+Router: RM 36 000, and it saves RM 12 a chair in labour. 36 000 ÷ 12 = **3000 chairs**. The workshop makes 1000 a year: **3 years** to pay back. If the machine lasts 8 years, that is a good investment. If sales drop to 300 a year, it takes **10 years**, longer than its life.
+
+## Which protection?
+| What is new | Protection |
+| how it **works** | patent (up to 20 years) |
+| how it **looks** | registered design |
+| a **name or sign** | trade mark (can be renewed) |
+| **drawings, text, code** | copyright (automatic) |
+**Tell nobody before you file a patent**: an idea that has been made public is no longer "new". Showing it at an exhibition can end the claim.
 >>>
 W: An invention that nobody uses is not yet an innovation.
 W: A patent must be new. Showing your idea in public first can lose it.
@@ -181,6 +265,11 @@ C: Which is market pull? | the discovery of the laser | *smaller washing machine
 C: What protects a company's logo? | patent | *trademark | G-code | copyright only | Registered sign.
 C: Which is a CAM machine? | a digital camera | *a CNC router | a scanner | a monitor | It makes.
 C: What is generative design? | hand sketching | *software proposes forms from loads and limits | copying | group work | Often light, organic shapes.
+C: A machine costs RM 36 000 and saves RM 12 a chair. After how many chairs has it paid for itself? | 300 | *3000 | 432 | 12 000 | 36 000 ÷ 12.
+C: Why should an invention be kept secret before a patent is filed? | it is the law to be silent for ever | secrets cost less | *it must be new to the public | to avoid tax | Publication destroys novelty.
+C: What protects the shape and appearance of a chair? | a patent only | a trade mark on the wood | *a registered design | an ISO number | How it looks, not how it works.
+C: What is technology push? | customers demand a change | prices are pushed up | *new technology leads to a product before people ask for it | a sales method | The opposite of market pull.
+C: What is a disadvantage of open-source design for a maker? | nobody can improve it | it is always secret | it has no files | *others may use it freely | But it spreads quickly.
 Q: [6] Discuss the effects of introducing CNC machines in a small furniture workshop.
 + accuracy and repeatability :: accura|repeat|consisten|identical
 + speed or longer hours :: fast|speed|hours|night
@@ -190,3 +279,10 @@ Q: [6] Discuss the effects of introducing CNC machines in a small furniture work
 + jobs or craft skills :: job|skill|craft|worker
 + risk when it breaks, maintenance :: break|maintenance|fail|stop
 A: CNC machines cut parts accurately and repeatedly, so less time is spent on fitting. They work fast, can run for long hours and can cut complex shapes that are easy to change for a customer. Software nests the parts, which reduces waste. On the other hand, the purchase and training are expensive for a small firm, and all production stops if the machine fails. Some hand skills may be lost, although workers can move to assembly and finishing.
+E: [12] "Artificial intelligence will make the product designer unnecessary." Discuss.
++ What AI does well: options, images, optimisation
++ What it lacks: watching users, responsibility, taste, touch
++ Changes in the designer's job
++ Risks: copying, sameness
++ Judgement
+A: Ask a program for fifty chairs and it will have them ready before you have sat down. It will also find the lightest bracket for a given load, with a shape like bone that no student would have dared to draw. These are real gifts, and the parts of a designer's job that were only slow will disappear. But a design problem rarely arrives with its load and limits written down. Somebody has to notice that the old man leaves his stick in the hall. A program has never dropped a wet bottle, and it cannot be asked in court why the cot was unsafe. There is another danger. Since it learns from what exists, it tends to give us the average of the past, beautifully lit. I expect that the designer will do less drawing and more asking, choosing and testing. The question "can we make it?" will be answered faster. "Should we, and for whom?" will still need a person, and perhaps more than before, because there will be so many more things that we could make.

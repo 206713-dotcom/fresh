@@ -27,6 +27,18 @@ The opposite of tough is **brittle**.
 ## Choosing
 !flow From need to material | list what the part must survive | turn each into a property | reject what fails | compare cost, process, availability, environment | decide and say what you gave up
 **Example: a climbing helmet shell.** It must absorb impact (toughness), be light (low density) and stay strong in sunlight (UV resistance). ABS is a common answer, with a UV stabiliser.
+
+## Worked example: strength for weight
+A bar must carry **12 000 N** in tension. Allowable stress: mild steel 160 N/mm², aluminium alloy 120 N/mm².
+| | Steel | Aluminium alloy |
+| area = force ÷ stress | 12 000 ÷ 160 = **75 mm²** | 12 000 ÷ 120 = **100 mm²** |
+| volume of 1 m | 75 cm³ | 100 cm³ |
+| density | 7.8 g/cm³ | 2.7 g/cm³ |
+| **mass** | **585 g** | **270 g** |
+The aluminium bar is thicker and still **less than half the weight**. But steel is about **three times stiffer**, so the aluminium one stretches more. Strength is not stiffness.
+
+## Toughness is not hardness
+Glass is hard and brittle. Rubber is soft and tough. Pick the property by asking **how the product would fail**: by a scratch, a bend, a snap or a dent?
 >>>
 W: Hard is not tough. Glass is hard and brittle.
 W: Strength and stiffness are different. Nylon rope is strong but not stiff.
@@ -38,6 +50,11 @@ C: Which property matters most for a hammer head's face? | transparency | *hardn
 C: Which is brittle? | mild steel | *cast iron | copper | nylon | Little deformation before breaking.
 C: Which property does a spring need? | plasticity | *elasticity | malleability | low cost | It returns.
 C: Why are bicycle frames often made of aluminium alloy? | hardest metal | *good strength for its mass | magnetism | it never bends | Specific strength.
+C: A force of 12 000 N is carried at a stress of 160 N/mm². What area is needed? | 19.2 mm² | 750 mm² | *75 mm² | 160 mm² | Force ÷ stress.
+C: 100 cm³ of aluminium has what mass (2.7 g/cm³)? | 37 g | 780 g | *270 g | 27 g | Density × volume.
+C: What is stiffness? | resistance to scratching | *resistance to bending or stretching under load | ability to carry current | ability to be drawn into wire | Measured by Young's modulus.
+C: Which material is hard but not tough? | nylon | *glass | mild steel | rubber | It shatters.
+C: A bracket bent and stayed bent. Which limit was passed? | the melting point | the density | the hardness | *the elastic limit (yield) | Plastic deformation.
 Q: [6] Choose and justify a material for the outer case of a hand-held power drill.
 + names a suitable plastic :: abs|nylon|polyamide|polypropylene|polycarbonate
 + tough, survives being dropped :: tough|impact|drop
@@ -46,6 +63,14 @@ Q: [6] Choose and justify a material for the outer case of a hand-held power dri
 + can be injection moulded in a complex shape :: mould|complex|ribs
 + coloured, grip can be added, low unit cost :: colour|unit cost|grip|cheap
 A: ABS or glass-filled nylon would be suitable. It is tough, so the case does not crack if it is dropped from a ladder. It is an electrical insulator, which protects the user. Its low density keeps the drill light. It can be injection moulded in a complex shape with ribs and screw bosses, in colour, at a low unit cost for large quantities.
+Q: [6] A cyclist wants a lighter handlebar than the present steel one. Explain what must be considered before choosing aluminium alloy.
++ lower density, saves mass :: density|weight|mass
++ lower stiffness, larger diameter tube :: stiff|diameter|bend
++ strength, alloy grade :: strength|strong|grade
++ fatigue from repeated loads :: fatigue|repeated|crack
++ corrosion resistance, anodise :: corro|rust|anodis|oxide
++ joining, cost or safety test :: weld|cost|test|price
+A: Aluminium has about a third of the density of steel, so weight can be saved. It is less stiff, so the tube needs a larger diameter. A strong alloy grade must be chosen. Repeated loads can cause fatigue cracks, so the clamp area should be thicker and the bar must be tested. It does not rust and can be anodised. The cost is higher, and it is harder to weld than steel.
 
 == 4.2 | Papers, boards and modelling materials | Cheap, light, quick to cut. (Topic 8)
 S: Paper and board are made of cellulose fibres. Thickness, coating and layers decide what they can do.
@@ -77,6 +102,16 @@ A drinks carton joins **board** (stiffness), **polyethylene** (waterproof, seals
 
 ## Paper and nature
 Trees are renewable if forests are managed well. Recycling shortens the fibres, so new pulp is often added.
+
+## Worked example: how many from one sheet?
+A net is **190 × 140 mm**. The sheet is **A2: 594 × 420 mm**.
+| Way | Along 594 | Along 420 | Total |
+| 190 along 594 | 3 (570) | 3 (420) | **9** |
+| 140 along 594 | 4 (560) | 2 (380) | 8 |
+Choose the first. **Used:** 9 × 190 × 140 = 239 400 mm². **Sheet:** 249 480 mm². **Waste: about 4%.** In real printing you also need gaps for cutting, so check that before you celebrate.
+
+## Paper sizes and weights
+Each A size is **half** of the one before: A3 folded once is A4. **gsm** is grams per square metre. A4 is 1/16 m², so one sheet of 80 gsm weighs **5 g**. Above about 200 gsm it is usually called **board**, and its thickness is given in **microns**.
 >>>
 W: Weight in gsm is not thickness. Board thickness is given in microns.
 W: Corrugated board is strong in the direction of the flutes. Say which way they run.
@@ -88,6 +123,11 @@ C: Which paper stops a marker from spreading? | tracing | *bleed-proof | newspri
 C: Which board suits a 12 kg parcel? | duplex | *corrugated | cartridge | foil-lined | Cushion and stiffness.
 C: Which material would you use to feel the shape of a handle? | foam board | *clay or modelling foam | tracing paper | duplex | Three-dimensional form.
 C: Why is a laminated carton hard to recycle? | it is heavy | *different layers are bonded together | it is printed | it is white | Must be separated.
+C: What does one A4 sheet of 80 gsm paper weigh? | 80 g | 8 g | *5 g | 16 g | A4 is one sixteenth of a square metre.
+C: How many A5 sheets can be cut from an A3 sheet? | 2 | *4 | 8 | 3 | Halve twice.
+C: A sheet holds 9 nets and 450 are needed. How many sheets? | 45 | *50 | 41 | 459 | 450 ÷ 9.
+C: How thick is board of 500 microns? | 5 mm | 0.05 mm | *0.5 mm | 50 mm | 1000 microns are a millimetre.
+C: In which direction does corrugated board resist crushing best? | *along its flutes | across its flutes | equally in all | it never does | Stand the flutes upright.
 Q: [5] Compare corrugated board and solid white board for packaging a perfume.
 + solid white board smooth, prints well :: smooth|print|finish|bright
 + gives a luxury look, can be foiled or embossed :: luxur|quality|emboss|foil
@@ -95,6 +135,14 @@ Q: [5] Compare corrugated board and solid white board for packaging a perfume.
 + corrugated light and stiff :: light|stiff|rigid
 + judgement: white board for display, corrugated outside for transport :: display|shelf|transport|deliver
 A: Solid white board has a smooth, bright surface that prints well and can be embossed or foiled, so it gives a luxury look on the shelf. Corrugated board is lighter and stiffer for its mass, and its flutes cushion the glass. Its surface looks rougher. I would use solid white board for the display box, and corrugated board for the outer case during transport.
+Q: [6] A student must model a new torch. Explain which modelling materials could be used at three stages of the project.
++ early: card or paper, quick shape :: card|paper
++ foam for shape and grip :: foam
++ sanded, tested in the hand :: hand|grip|sand
++ clay or 3D print for detail :: clay|3d print
++ acrylic, MDF or HIPS for final model :: mdf|hips|acrylic
++ reason linked to stage, cost, accuracy :: quick|cheap|accurate|realistic
+A: At the start, card is quick and cheap and shows the size. Next, blue foam can be cut and sanded to test the grip in the hand, and several versions can be made in an afternoon. Later a 3D print gives accurate details such as the switch opening. For a realistic model, the body may be made of MDF, sealed and painted, with an acrylic lens.
 
 == 4.3 | Woods and manufactured boards | Grain, movement and layers. (Topic 8)
 S: Wood is a natural composite: fibres in one direction. Manufactured boards turn its weaknesses into large, stable sheets.
@@ -123,6 +171,18 @@ Timber takes in and gives out moisture, and moves mostly **across** the grain. *
 
 ## Veneer and finish
 A thin **veneer** gives the look of a rare wood with little of it. **Oil**, **wax**, **varnish**, **paint**, **stain**, **preservative** protect in different ways.
+
+## Worked example: will the table top split?
+A solid oak top is **900 mm** wide across the grain. Between a dry and a damp season it may move about **1%** in width.
+900 × 0.01 = **9 mm**. If it is screwed firmly to a frame that does not move, something must give: a crack, or a curve.
+| Fix | How it allows movement |
+| **buttons** or slotted plates | slide in a groove |
+| **slotted screw holes** | the screw can travel |
+| **veneered MDF** | hardly moves: no problem to solve |
+**Along** the grain the change is close to zero. That is why the legs stay the same length.
+
+## Worked example: cost of a shelf
+Pine board RM 48 per m² against chipboard RM 22. A shelf 1.2 × 0.3 m is 0.36 m²: **RM 17.28** or **RM 7.92**. But add edging, and ask how each will look after ten years.
 >>>
 W: "Hardwood" does not mean harder.
 W: Put the grain along the length of a shelf. Short grain breaks.
@@ -134,6 +194,11 @@ C: Which is a hardwood by definition? | pine | cedar | *balsa | spruce | Broad-l
 C: Which timber suits a child's spoon? | pine | *beech | chipboard | MDF | Close grain, no taste.
 C: Which board suits a curved chair seat? | chipboard | *laminated plywood | MDF | hardboard | Thin veneers bend in a former.
 C: Which direction does wood move most? | along the grain | *across the grain | not at all | equally | Allow for it in joints.
+C: A 900 mm wide oak top moves 1% across the grain. By how much? | 0.9 mm | 90 mm | *9 mm | 1 mm | So let it slide.
+C: Why are table tops fixed with buttons or slotted plates? | *to allow seasonal movement | to save glue | to look modern | to make it heavier | Wood shrinks and swells.
+C: A shelf is 1.2 m × 0.3 m at RM 22 per m². What does the board cost? | RM 26.40 | *RM 7.92 | RM 6.60 | RM 33.00 | 0.36 m².
+C: What is seasoning? | *drying timber to a stable moisture content | adding salt | staining | cutting in summer | In air or a kiln.
+C: Why does plywood have an odd number of layers? | *the outer faces run the same way and stresses balance | it looks better | it is cheaper | even numbers cannot be glued | It stays flat.
 Q: [6] A flat-pack wardrobe may be made from solid pine or from veneered chipboard. Discuss the choice.
 + chipboard cheap :: cheap|cost|price
 + stable, large sheets, no warping :: stable|large|sheet|warp
@@ -143,6 +208,14 @@ Q: [6] A flat-pack wardrobe may be made from solid pine or from veneered chipboa
 + chipboard weak at edges, swells, hard to recycle :: edge|swell|recycl|resin
 + judgement :: therefore|overall|because|better
 A: Veneered chipboard is cheap and comes in large stable sheets that do not warp. It suits CNC machines and knock-down fittings, which are needed for flat-pack furniture. However, it is weak at the edges, swells in water and is hard to recycle because of the resin. Pine looks natural and can be sanded and repaired, but it has knots, moves with moisture and costs more. Overall chipboard is better for a low-cost product, while pine suits buyers who want it to last.
+Q: [6] Explain how the structure of plywood gives it advantages over a solid board of the same thickness.
++ thin veneers glued :: veneer|layers|plies
++ grain at right angles :: right angle|90|alternat|cross
++ strong in both directions :: both directions|all directions|every direction
++ little movement or warping :: warp|movement|shrink|swell|stable
++ large wide sheets :: large|wide|sheet
++ can be bent in thin layers or resists splitting :: split|bent|curve
+A: Plywood is made of thin veneers glued with the grain of each layer at right angles to the next. It is therefore strong in both directions, while a solid board splits easily along its grain. The crossed layers hold each other still, so it hardly shrinks or warps. It is available in large, wide sheets. Thin layers can also be bent over a former to make curved parts.
 
 == 4.4 | Metals | Ferrous, non-ferrous and alloys. (Topic 8)
 S: Metals are strong, tough and can be formed, cast, cut and joined. Small changes in the mixture change the behaviour greatly.
@@ -172,6 +245,21 @@ Iron rusts with **water and oxygen**. Aluminium forms a thin **oxide layer** tha
 
 ## Supply forms
 Sheet, bar, rod, tube, angle, channel. A design that uses standard sizes costs less.
+
+## Worked example: does the coating pay?
+A steel garden bench weighs 20 kg.
+| Finish | Cost now | Repeat | Cost over 20 years |
+| paint | RM 40 | every 4 years: 4 more times | 40 × 5 = **RM 200** |
+| galvanise | RM 120 | none | **RM 120** |
+The dear finish is cheaper in the end. **Whole-life cost** is the figure to give to a client such as a town council.
+
+## Reading steel by its carbon
+| Carbon | Name | Behaviour |
+| up to about 0.3% | low carbon (mild) | tough, easy to weld, cannot be hardened right through |
+| about 0.3–0.7% | medium | stronger, less ductile: axles, garden tools |
+| about 0.7–1.4% | high (tool) | can be hardened: chisels, files |
+| above about 2% | cast iron | hard skin, brittle, flows well |
+A tiny change in recipe makes a **different material**.
 >>>
 W: Aluminium does corrode, but its oxide protects it.
 W: Stainless steel is ferrous.
@@ -183,6 +271,11 @@ C: Which metal suits a machine base? | tin | *cast iron | copper | titanium | Co
 C: Which is an alloy? | copper | zinc | *brass | aluminium | Copper and zinc.
 C: Which metal suits a hip implant? | mild steel | *titanium alloy | zinc | cast iron | Light, strong, biocompatible.
 C: Why are drinks cans made of aluminium? | hardest | *malleable, light, corrosion-resistant | magnetic | highest melting point | Drawn thin.
+C: Paint costs RM 40 every four years for 20 years (five coats in all). What is the total? | RM 160 | RM 40 | RM 800 | *RM 200 | Compare it with a single galvanised coat.
+C: Which carbon content suits a file? | *about 1.2% | about 0.1% | about 0.2% | about 3.5% | It must be hardened.
+C: Why is copper used for pipes and wires? | it is very light | it is magnetic | it is the cheapest metal | *it is ductile and conducts well | It resists corrosion too.
+C: What protects stainless steel? | paint | *a thin layer of chromium oxide | zinc | oil | It repairs itself in air.
+C: What are the main metals in brass? | copper and tin | *copper and zinc | iron and carbon | aluminium and copper | Bronze has tin.
 Q: [5] Explain why mild steel is widely used for car bodies, and one way in which its weakness is overcome.
 + cheap and available :: cheap|cost|available
 + malleable or ductile, can be pressed :: malleab|ductil|press
@@ -191,6 +284,14 @@ Q: [5] Explain why mild steel is widely used for car bodies, and one way in whic
 + rusts :: rust|corro
 + galvanised or painted :: galvan|paint|zinc|coat
 A: Mild steel is cheap and malleable, so panels can be pressed quickly from sheet. It is tough and absorbs energy in a crash. Robots can spot weld it, and it is easily recycled. Its weakness is that it rusts. The panels are therefore galvanised with zinc and painted, which keeps out water and oxygen.
+Q: [6] Compare mild steel, stainless steel and aluminium alloy for an outdoor drinking-water tap in a school.
++ mild steel cheap, easily formed or welded :: cheap & weld|cheap & form|low cost & weld
++ but rusts, needs coating :: rust|coating
++ stainless resists corrosion, hygienic :: chromium|hygien|does not rust|corrosion
++ stainless is harder to work and dearer :: dear|expensive|cost|harder to work
++ aluminium light, resists corrosion, softer dents :: soft|dent|light
++ judgement: stainless :: best|recommend|choose
+A: Mild steel is cheap and easy to weld, but it would rust, and a damaged coating could put paint and rust into the water. Aluminium alloy is light and forms an oxide layer, but it is soft and would dent in a busy playground. Stainless steel is more expensive and harder to work. However, its chromium oxide layer resists corrosion and it is hygienic and easy to clean. I would choose stainless steel, because the tap must last for years with little care.
 
 == 4.5 | Plastics and elastomers | Chains that slide, or chains that are tied. (Topic 8)
 S: Plastics are polymers: very long molecules. Whether the chains are linked decides if a product can be melted and used again.
@@ -222,6 +323,18 @@ S: Plastics are polymers: very long molecules. Whether the chains are linked dec
 
 ## Living hinge
 A thin strip of **polypropylene** can bend many thousands of times, because it resists fatigue.
+
+## Worked example: choose by numbers
+A food box lid must flex 5000 times at the hinge, survive a dishwasher at 70 °C and cost little.
+| Plastic | Hinge | Softens near | Price |
+| **PP** | excellent (living hinge) | about 150 °C | low |
+| PS (HIPS) | cracks | about 90 °C | low |
+| ABS | poor | about 100 °C | medium |
+| PC | poor | about 145 °C | high |
+Only **PP** passes every test. Notice the method: **remove** the ones that fail, and do not look for the "best" at once.
+
+## Which plastic is it? Simple clues
+Floats in water: **PE or PP**. Sinks: PS, ABS, PVC, PET, nylon. Snaps with a sharp crack: PS. Waxy to touch: PE. Look for the **resin code** in the triangle: 1 PET, 2 HDPE, 3 PVC, 4 LDPE, 5 PP, 6 PS, 7 other.
 >>>
 W: Thermosets cannot be melted and moulded again. Do not call them recyclable in the same way.
 W: Acrylic is brittle, and polycarbonate is tough. Both are clear.
@@ -233,6 +346,11 @@ C: Which plastic suits a drinks bottle? | ABS | *PET | melamine | nylon | Clear 
 C: Which plastic suits a pan handle? | LDPE | *phenol formaldehyde | PET | acrylic | Does not soften.
 C: Which would you choose for a gear in a printer? | HIPS | *nylon | LDPE | PVC | Low friction, hard-wearing.
 C: What does a UV stabiliser prevent? | bending | *cracking and fading in sunlight | burning | static | For outdoor products.
+C: Which plastic is best for a lid with a living hinge? | *polypropylene | acrylic | polystyrene | melamine | It bends thousands of times.
+C: A plastic sample floats in water. Which could it be? | PVC | PET | nylon | *polyethylene | Density below 1 g/cm³.
+C: What is resin code 1? | PP | *PET | PS | PVC | Drinks bottles.
+C: Why can a thermoset not be remelted? | it has no chains | *its chains are cross-linked by strong bonds | it is too heavy | it contains metal | It chars.
+C: What does a plasticiser do? | makes it harder | *makes a plastic more flexible | gives it colour | stops static | Used in soft PVC.
 Q: [6] Compare thermoplastics and thermosetting plastics with reference to structure, processing and recycling. Give an example of each.
 + thermoplastic separate chains, weak forces :: separate|weak|slide|no cross
 + thermoset cross-links :: cross-link|crosslink
@@ -241,6 +359,14 @@ Q: [6] Compare thermoplastics and thermosetting plastics with reference to struc
 + recycling difference :: can be recycled|difficult to recycle|filler|cannot be recycled
 + examples :: acrylic|abs|pet|polypropylene|epoxy|melamine|urea
 A: In a thermoplastic such as polypropylene the chains are separate, with weak forces between them. When it is heated the chains slide, so it softens and can be moulded again and again. It can be recycled. In a thermosetting plastic such as melamine the chains are joined by cross-links. It sets permanently, resists heat and does not soften. It is therefore difficult to recycle and is usually ground up as filler.
+Q: [6] A company makes garden chairs outdoors in polypropylene. Explain the properties and additives that would be needed.
++ tough, does not crack :: tough|crack
++ light, stackable :: light|stack|carry
++ waterproof, no rot or rust :: water|rot|rust
++ UV stabiliser :: uv|sunlight
++ pigment for colour :: pigment|colour
++ filler or ribs for stiffness; injection moulded :: rib|stiff|filler|glass|injection
+A: Polypropylene is tough, so the chair does not crack when it is dropped, and it is light enough to carry and stack. Water cannot rot or rust it. A UV stabiliser is needed, because sunlight would make it brittle. Pigment is added for colour, so no painting is needed. Glass fibre or ribs under the seat make it stiff, and it can be injection moulded in one piece.
 
 == 4.6 | Composites, smart and modern materials | Materials that do more. (Topic 8)
 S: Composites combine two materials. Smart materials respond to their surroundings. Modern materials were developed to do what older ones could not.
@@ -272,6 +398,17 @@ A **smart material** changes a property in response to a stimulus, and the chang
 
 ## Electronic components
 **LDR**, **thermistor**, **switch** (input); **transistor**, **microcontroller** (process); **LED**, **motor**, **buzzer** (output). **Resistor**: limits current.
+
+## Worked example: compare by specific strength
+**Specific strength = strength ÷ density.** (Typical values.)
+| Material | Strength, N/mm² | Density, g/cm³ | Specific |
+| mild steel | 400 | 7.8 | **51** |
+| aluminium alloy | 300 | 2.7 | **111** |
+| CFRP, along the fibres | 1500 | 1.6 | **938** |
+CFRP seems to win by far. But across the fibres its strength may be **thirty times lower**, so layers are laid at several angles, and the real figure is nearer **300 to 400**. Read the small print beside every wonder material.
+
+## Smart or modern?
+**Smart**: responds to a change and **goes back**: thermochromic, photochromic, shape memory alloy, piezo. **Modern**: made recently for special properties, but does not react: graphene, microfibre, Kevlar. The test is one question: **does it respond?**
 >>>
 W: Carbon fibre alone is a cloth. The stiffness comes from fibres together with resin.
 W: A modern material is not always smart. Ask: does it respond?
@@ -283,6 +420,11 @@ C: What is the matrix in GRP? | glass fibre | *polyester resin | steel | air | I
 C: Which material warns that bath water is too hot? | photochromic | *thermochromic | piezoelectric | electroluminescent | Temperature changes colour.
 C: What does a piezoelectric crystal produce when it is squeezed? | light | *a voltage | cold | glue | Used in lighters.
 C: Which is a drawback of CFRP? | low stiffness | *cost and difficult recycling | high density | rust | Epoxy is a thermoset.
+C: A material has strength 300 N/mm² and density 2.7 g/cm³. What is its specific strength in these units? | 810 | 9 | *111 | 303 | 300 ÷ 2.7.
+C: Why are carbon fibres laid at several angles? | to save resin | to make a pattern | *strength is much lower across the fibres | to conduct heat | Loads come from many sides.
+C: Which of these is a smart material? | Kevlar | MDF | *shape memory alloy | stainless steel | It returns to its shape when warmed.
+C: What do photochromic lenses respond to? | heat | *light | pressure | electricity | They darken in sunlight.
+C: What does the fibre do in a composite? | gives it colour | glues the matrix | makes it recyclable | *carries the tension | The matrix holds and protects it.
 Q: [6] Evaluate the use of carbon fibre reinforced plastic for a wheelchair frame.
 + low density, easy to lift and push :: light|density|mass|weight
 + stiff and strong :: stiff|strong|strength
@@ -292,3 +434,11 @@ Q: [6] Evaluate the use of carbon fibre reinforced plastic for a wheelchair fram
 + hard to repair or recycle, brittle failure :: repair|recycl|sudden|crack
 + judgement by user :: overall|however|depends|sport
 A: CFRP has a low density, so the chair is easy to lift into a car and to push. It is very stiff and strong, does not rust and can be moulded to the user's shape. However, it is expensive because layers are laid by hand, and it is hard to repair or recycle. A hidden crack may lead to sudden failure. Overall it suits sport or very active users, while aluminium is a better choice for a low-cost chair.
+Q: [6] Suggest how two smart materials could improve products for elderly people living alone. Explain how each one works.
++ names first material :: thermochromic|photochromic|piezo|shape memory
++ stimulus :: temperature|heat|pressure|light|squeez|warm
++ response :: changes colour|colour change|voltage|returns|darken|signal
++ product, use one :: kettle|mug|bath|floor|spoon|valve
++ second product or material benefit :: alarm|warn|grip|open|fall|help
++ limits: battery, cost, wear, sight :: cost|limit|sight|batter|wear|however|but
+A: A bath mat could contain a thermochromic pigment that changes colour above a set temperature, which would warn of water that is too hot. A floor mat beside the bed could hold a piezo sensor: when a foot presses it, a small voltage switches on a night light, or an alarm if nobody returns. Both work without any effort by the user. However, a person with weak sight may not see a colour change, so a sound should be added, and the cost must stay low.
