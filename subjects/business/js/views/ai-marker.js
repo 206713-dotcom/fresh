@@ -4746,9 +4746,10 @@
       return null;
     }
     status("Local AI: marking your answer locally…");
-    /* Manual decoding recomputes the whole prefix each step; keep it short.
-     * The JSON audit fits comfortably in ~200 tokens. */
-    var maxTokens = Math.min(200, Math.max(160, computeRecommendedMaxTokens(answer, qtype)));
+    /* Scale the output budget with the answer length (460–1150 tokens) so long
+     * 8- and 12-mark audits can finish their JSON before hitting the cap.
+     * Generation stays bounded by this ceiling and the marking timers. */
+    var maxTokens = Math.max(160, computeRecommendedMaxTokens(answer, qtype));
     /* No streamer/stopping_criteria: on WebGPU they can prevent generate()
      * from resolving even after the final token. The keepalive interval below
      * handles the watchdog instead. */
