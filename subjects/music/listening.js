@@ -17,13 +17,9 @@ function lpClean(){
 // ------------------------------------------------------------------ the page
 function listeningPage(){
  const total=LP_PAPER.reduce((s,i)=>s+lpMarks(LP_EXTRACTS[i]),0);
- return '<article class="lp-room" id="lp-room"><section class="lp-intro">'+
-  '<div class="lp-intro-copy"><p class="lp-kicker">Cambridge IGCSE Music 0410 · Paper 1</p><h1>Listening practice</h1>'+
-  '<p class="lp-lede">Real recordings, exam timing and a mark scheme. Each extract tells you its area of study, as the real paper does. You only get as many hearings as the exam would give you, so read the questions first, then listen with a purpose.</p>'+
-  '<ul class="lp-facts"><li><b>'+LP_PAPER.length+'</b><span>extracts</span></li><li><b>'+total+'</b><span>marks</span></li><li><b>75</b><span>minutes</span></li><li><b>3–5</b><span>hearings each</span></li></ul>'+
-  '<div class="lp-start"><button type="button" class="lp-go" data-lp-start="paper">Sit the full paper</button><span class="small">or practise one area</span></div>'+
-  '<div class="lp-areas">'+AREA_ORDER.map((id,i)=>{const a=lpArea(i+1),n=LP_EXTRACTS.filter(x=>x.area===i+1).length;return '<button type="button" style="--c:'+a.color+'" data-lp-start="area" data-area="'+(i+1)+'"'+(n?'':' disabled')+'><span>'+(i+1)+'</span>'+a.name+'<small>'+n+' extract'+(n===1?'':'s')+'</small></button>';}).join('')+'</div><p class="lp-more">Want more? The <a href="#aural">Listening workshop</a> writes a new exam-style extract every time, with printed music to complete.</p></div>'+
-  '<div class="lp-intro-art" aria-hidden="true">'+SRART.scene('listen','fit')+'</div></section>'+
+ return '<article class="lp-room" id="lp-room"><h1>Listening practice</h1><p class="lede">Real recordings with only as many hearings as the exam gives you. Read the questions first, then press play.</p>'+
+  '<section class="lp-open"><div><h2>Sit the full paper</h2><p>'+LP_PAPER.length+' extracts, '+total+' marks, 75 minutes. Each extract is played 3 to 5 times.</p></div><button type="button" class="lp-go" data-lp-start="paper">Start</button></section>'+
+  '<section class="lp-one"><h2>Or practise one area</h2><div class="lp-areas">'+AREA_ORDER.map((id,i)=>{const a=lpArea(i+1),n=LP_EXTRACTS.filter(x=>x.area===i+1).length;return '<button type="button" style="--c:'+a.color+'" data-lp-start="area" data-area="'+(i+1)+'"'+(n?'':' disabled')+'><span>'+(i+1)+'</span>'+a.name+'<small>'+n+' extract'+(n===1?'':'s')+'</small></button>';}).join('')+'</div><p class="lp-more">Want more? The <a href="#aural">Listening workshop</a> writes a new exam-style extract every time, with printed music to complete.</p></section>'+
   '<section class="lp-how"><h2>How Paper 1 works</h2><div class="lp-how-grid">'+
   [['Eight extracts','At least one from each area of study. Each is worth 6 to 16 marks.'],['Three to five hearings','The number depends on how demanding the questions are.'],['Mostly short answers','Multiple choice, short answers, printed music to follow, intervals, keys, chords and structure.'],['One descriptive question','One extract asks you to write about the features of the music. Make each point a separate, precise feature.']].map(([h,p])=>'<div><b>'+h+'</b><p>'+p+'</p></div>').join('')+
   '</div><p class="small muted">The questions are original practice questions written for this site, in the style of Paper 1. They are not Cambridge questions. Recordings play from YouTube or from openly licensed archives.</p></section></article>';
@@ -43,7 +39,7 @@ function lpBegin(mode,area){
  room.innerHTML='<div class="lp-bar"><div class="lp-bar-title"><b>'+(mode==='paper'?'Paper 1 · Listening':'Area '+area+' · '+lpArea(area).name)+'</b><span id="lp-progress"></span></div>'+
   '<nav class="lp-tabs" aria-label="Extracts">'+LP.list.map((x,i)=>'<button type="button" data-lp-go="'+i+'" style="--c:'+lpArea(LP_EXTRACTS[x].area).color+'">'+(i+1)+'</button>').join('')+'</nav>'+
   '<div class="lp-clock" id="lp-clock" aria-live="off"></div><button type="button" class="lp-finish" id="lp-finish">Finish and mark</button></div><div id="lp-sheet"></div>';
- room.classList.add('is-sitting');
+ room.classList.add('is-sitting');document.querySelector('main>.set')?.setAttribute('hidden','');
  room.querySelector('.lp-tabs').onclick=e=>{const b=e.target.closest('[data-lp-go]');if(b){lpSave();lpShow(+b.dataset.lpGo);}};
  room.querySelector('#lp-finish').onclick=()=>{lpSave();lpResults();};
  const limit=mode==='paper'?75*60:0;
@@ -189,7 +185,7 @@ function lpResults(){
   '<div class="lp-start"><button type="button" class="lp-go" id="lp-again">Try again</button><button type="button" class="secondary" id="lp-home">All listening practice</button></div></section>'+rows;
  room.classList.remove('is-sitting');
  room.querySelector('#lp-again').onclick=()=>lpBegin(LP.mode,LP_EXTRACTS[LP.list[0]].area);
- room.querySelector('#lp-home').onclick=()=>{room.outerHTML=listeningPage();setupListening();};
+ room.querySelector('#lp-home').onclick=()=>{document.querySelector('main>.set')?.remove();room.outerHTML='<div class="trail">'+crumbs('listening')+'</div>'+listeningPage();stageHead('listening');setupListening();scrollTo(0,0);};
  room.onchange=e=>{const c=e.target.closest('[data-tick]');if(!c)return;LP.self[c.dataset.tick][+c.dataset.j]=c.checked;const [xi,k]=c.dataset.tick.split('-').map(Number);
   const sec=c.closest('.lp-r-x'),x=LP_EXTRACTS[xi],q=x.questions[k],m=lpMark(q,null,LP.self[c.dataset.tick]);c.closest('.lp-r-q').querySelector('.lp-q-m').textContent=m+'/'+q.m;
   const g=x.questions.reduce((s,qq,kk)=>s+lpMark(qq,(LP.answers[xi]||{})[kk],LP.self[xi+'-'+kk]),0);sec.querySelector('.lp-r-score').textContent=g+' / '+lpMarks(x);

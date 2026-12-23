@@ -2,10 +2,10 @@
 .ex{margin-top:18px;padding:14px 16px 16px;border:1px solid var(--line);border-radius:16px;background:#fff}
 .ex+.ex{margin-top:14px}
 .study-note .ex p{max-width:62ch;line-height:1.5}
-.study-note .ex-h{margin:0 0 10px;font:500 .78rem/1.3 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.study-note .ex-h{margin:0 0 10px;font:500 0.9rem/1.3 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .ex-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .ex [hidden]{display:none!important}
-.ex-tabs button{padding:7px 13px;min-height:38px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:.92rem;line-height:1.2}
+.ex-tabs button{padding:7px 13px;min-height:38px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:0.95rem;line-height:1.2}
 .ex-tabs button:hover{border-color:var(--accent);color:var(--accent);background:#fff}
 .ex-tabs button[aria-pressed="true"]{background:var(--tint);border-color:var(--accent);color:var(--accent-2)}
 .ex-sheet{min-height:70px;color:var(--ink)}
@@ -21,15 +21,15 @@
 .ex-sys .br{stroke:var(--accent)}
 .ex-sys .brt{font-family:var(--display);font-weight:500;fill:var(--accent-2)}
 .ex-n.on{color:var(--accent)}
-.study-note .ex .ex-cap{margin:8px 0 14px;font:400 1rem/1.5 var(--body);color:var(--ink-2)}
-.study-note .ex-note{margin:0 0 10px;font-size:.88rem;color:var(--ink-3)}
+.study-note .ex .ex-cap{margin:8px 0 14px;font:400 1.0625rem/1.5 var(--body);color:var(--ink-2)}
+.study-note .ex-note{margin:0 0 10px;font-size:0.95rem;color:var(--ink-3)}
 .ex-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ex-row button,.ex-next{min-height:42px}
 .ex-row i{font-style:normal;font-size:.85em;margin-right:4px}
 .ex-play.on,.ex-again.on{background:var(--accent);border-color:var(--accent)}
 .ex-quiz{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .study-note .ex-q{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin:0 0 10px}
-.ex-q span{color:var(--ink-3);font-size:.9rem}
+.ex-q span{color:var(--ink-3);font-size:0.95rem}
 .ex-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
 .ex-opts button{padding:10px 14px;min-height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:400;text-align:left}
 .ex-opts button:hover:not(:disabled){background:var(--tint);border-color:var(--accent);color:var(--ink)}
@@ -37,4 +37,12 @@
 .ex-opts button.right{background:var(--good-tint);border-color:var(--good);color:#17603d}
 .ex-opts button.wrong{background:var(--bad-tint);border-color:var(--bad);color:#8f2f2a}
 .ex-fb p{margin:12px 0 10px}
-@media(max-width:620px){.ex{margin-left:-7px;margin-right:-7px;padding:12px 11px 14px}}
+@media(max-width:620px){
+ .ex{margin-left:-7px;margin-right:-7px;padding:12px 11px 14px}
+}
+main .ex{background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:16px 18px 18px}
+main .study-note .ex-h{font-size:1.0625rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+main .ex-tabs button{font-size:1.0625rem;border-radius:9px}
+main .ex-tabs button[aria-pressed="true"]{background:var(--wall);border-color:var(--wall);color:#fff}
+main .study-note .ex .ex-cap{font-size:1.0625rem}
+main .ex-q span,main .study-note .ex-note{font-size:1.0625rem}
