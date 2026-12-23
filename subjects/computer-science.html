@@ -14,9 +14,9 @@
 <link rel="stylesheet" href="chemistry/fonts.css">
 <link rel="stylesheet" href="igcse-cs/styles.css?v=4">
 <link rel="stylesheet" href="format.css?v=3">
-<link rel="stylesheet" href="igcse-cs/cs-format.css?v=2">
-<link rel="modulepreload" href="igcse-cs/page.js?v=1">
-<link rel="modulepreload" href="igcse-cs/look-art.js?v=2">
+<link rel="stylesheet" href="igcse-cs/cs-format.css?v=3">
+<link rel="modulepreload" href="igcse-cs/page.js?v=2">
+<link rel="modulepreload" href="igcse-cs/look-art.js?v=3">
 </head>
 <body class="cs-igcse cs-start">
 <a class="skip" href="#view">Skip to content</a>
@@ -80,8 +80,8 @@
 </div></main>
 <nav class="bnav" aria-label="Places"><a href="igcse-cs/" data-ico="topics"><span>IGCSE</span></a><a href="python.html" data-ico="python"><span>Python</span></a><a href="igcse-cs/#/exam" data-ico="exam"><span>Exam desk</span></a><a href="pyquest/index.html#pseudo" data-ico="run"><span>Pseudocode</span></a><a href="../planner.html" data-ico="planner"><span>Planner</span></a></nav>
 <script type="module">
-import {art} from './igcse-cs/look-art.js?v=2';
-import {ICON} from './igcse-cs/page.js?v=1';
+import {art} from './igcse-cs/look-art.js?v=3';
+import {ICON} from './igcse-cs/page.js?v=2';
 for (const e of document.querySelectorAll('[data-ico]')) e.insertAdjacentHTML('afterbegin', ICON[e.dataset.ico]);
 for (const e of document.querySelectorAll('[data-art]')) e.insertAdjacentHTML('afterbegin', art(e.dataset.art, e.dataset.field, 'qa'));
 </script>

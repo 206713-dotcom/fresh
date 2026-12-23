@@ -2,7 +2,7 @@
 // Every key term, multiple-choice question and written question on the site becomes a card.
 // Cards you know come back later (spaced repetition); cards you miss come back soon.
 import {shownParts} from './question-parts.js?v=1';
-import {pageHead} from './page.js?v=1';
+import {pageHead} from './page.js?v=2';
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const inline = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');

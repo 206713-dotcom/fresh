@@ -1,6 +1,6 @@
 // The pieces every page of the site is built from, in the format all of Fresh's subject sites share (../format.css):
 // where the student is, a white header card with one drawing, topics as wide blocks, lessons as white cards.
-import {art, fieldOf, TOPIC} from './look-art.js?v=2';
+import {art, fieldOf, TOPIC} from './look-art.js?v=3';
 
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 export const href = (...p) => '#/' + p.map(encodeURIComponent).join('/');

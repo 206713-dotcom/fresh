@@ -2,19 +2,20 @@ import {practiceSections, practiceView} from './exam/view.mjs?v=2';
 import {PAPER1} from './content-p1.js?v=4';
 import {PAPER2} from './content-p2.js?v=5';
 import {TOOLS, mountTool} from './tools.js?v=cs-4';
-import {buildTerms, termsPage, mountTerms} from './terms.js?v=3';
-import {revisePage, mountRevise, dueCount} from './revise.js?v=5';
+import {buildTerms, termsPage, mountTerms} from './terms.js?v=4';
+import {revisePage, mountRevise, dueCount} from './revise.js?v=6';
+import {board, mount, show} from './wow-board.js?v=1';
 import {SCENES, mountScene, unmountScene} from './scenes.js?v=4';
 import {SIMS, mountSim} from './sims.js?v=cs-6';
 import {diagramFor} from './diagrams.js?v=5';
-import {guidedPage, mountGuided} from './guided.js?v=10';
+import {guidedPage, mountGuided} from './guided.js?v=11';
 import {figuresAt, hasFigures} from './figures.js?v=3';
-import {testsPage, mountTests} from './tests.js?v=4';
+import {testsPage, mountTests} from './tests.js?v=5';
 import {modelParts, mountCode, onFill, questionParts, isCode} from './question-parts.js?v=1';
 
-import {crumbs, ctaCard, esc, href, hue, ICON, neighbours, pageHead, plural, qa, tick} from './page.js?v=1';
+import {crumbs, ctaCard, esc, href, hue, ICON, neighbours, pageHead, plural, qa, tick} from './page.js?v=2';
 import {filmNames, hasMedia, mediaFor, mountMedia} from './media.js?v=cs-6';
-import {go, mountNav} from './nav.js?v=1';
+import {go, mountNav} from './nav.js?v=2';
 
 const TOPICS = [...PAPER1, ...PAPER2];
 const ALLTOOLS = [...SIMS, ...TOOLS];
@@ -92,7 +93,7 @@ const MOD = {activities: null}, MOD_STATE = {};
 function need(name) {
   if (MOD_STATE[name]) return MOD[name];
   MOD_STATE[name] = 'loading';
-  import(`./${name}.js?v=cs-6`).then(m => { MOD[name] = m; MOD_STATE[name] = 'ok'; }, () => { MOD_STATE[name] = 'failed'; }).finally(() => { if (route.page === name) render(); });
+  import(`./${name}.js?v=cs-7`).then(m => { MOD[name] = m; MOD_STATE[name] = 'ok'; }, () => { MOD_STATE[name] = 'failed'; }).finally(() => { if (route.page === name) render(); });
   return null;
 }
 const topicById = id => TOPICS.find(t => t.id === id);
@@ -159,6 +160,20 @@ const PAPERS = {1: ['Computer systems', 'Paper 1 · 1 h 45 min · 75 marks'], 2:
 const topicBlock = t => `<section class="topic panel"${hue(t.id)}><div class="topic-no has-qa">${qa(t.id)}<b>${esc(t.id)}</b></div>
   <div class="topic-main"><h2><a href="${href('topic', t.id)}">${esc(t.title)}</a><small>${plural(t.subtopics.length, 'lesson')}</small></h2>
   <ol class="lect-list">${t.subtopics.map(s => `<li><a href="${href('topic', t.id, 'learn', s.id)}">${tick(lessonDone(t, s))}<b>${esc(s.id)}</b><span>${esc(s.title)}</span></a></li>`).join('')}</ol></div></section>`;
+// where the student goes on: [address, name], or nothing on a first visit
+function carryOn() {
+  const t = store.last && topicById(store.last.topic); if (!t) return null;
+  const s = t.subtopics.find(x => x.id === store.last.sub), tab = store.last.tab;
+  return [tab ? href(...['topic', t.id, tab, store.last.sub].filter(Boolean)) : href('topic', t.id), s && tab !== 'cards' ? `${s.id} ${s.title}` : t.title];
+}
+// the opening picture: a city on a circuit board (wow-board.js), the way in and the papers
+function opening() {
+  const on = carryOn(), first = TOPICS[0].subtopics[0];
+  return `<section class="wow cs-wow"><div class="wow-scene" aria-hidden="true">${board()}</div><div class="wow-copy"><p class="wow-label">Cambridge IGCSE 0478 and A Level 9618</p><h1>Computer Science</h1><p class="wow-line">How computers store, think and talk to each other, one lesson at a time.</p>
+    <a class="wow-go" href="${on ? on[0] : href('topic', '1', 'learn', first.id)}"><span>${on ? `<b>Carry on</b> <i>${esc(on[1])}</i>` : 'Start learning'}</span>${ICON.arrow}</a>
+    <nav class="wow-pick" aria-label="Papers and courses"><a href="${href('paper', '1')}">Paper 1</a><a href="${href('paper', '2')}">Paper 2</a><a href="#a-level">A Level</a></nav></div></section>
+    <div class="cs-under">${doneMeta(ALL)}<nav aria-label="Also here"><a class="chip" href="../key-notes/#computer-science">Key notes ${ICON.arrow}</a>${on ? '' : `<a class="chip" href="${href('test')}">Level test ${ICON.arrow}</a>`}</nav></div>`;
+}
 function resumeRow() {
   const t = store.last && topicById(store.last.topic);
   if (!t) return `<div class="resume panel"><div><span class="kicker">New here?</span><b>Start with 1.1 ${esc(TOPICS[0].subtopics[0].title)}</b><small>Or take the <a href="${href('test')}">level test</a> to see which topic to open first.</small></div><a class="btn small" href="${href('topic', '1', 'learn', TOPICS[0].subtopics[0].id)}">Open lesson ${ICON.arrow}</a></div>`;
@@ -168,12 +183,11 @@ function resumeRow() {
 }
 function home() {
   const p = route.paper, list = ALL.filter(x => !p || x.t.paper === p);
-  const head = p ? {kicker: PAPERS[p][1], title: PAPERS[p][0], lead: `Everything Paper ${p} can ask, topic by topic.`, pic: p === 1 ? '3' : '8'}
-    : {kicker: 'Cambridge IGCSE 0478 · exams 2026 to 2028', title: 'Computer Science', lead: 'Pick a topic, then a lesson. Everything is numbered the way the syllabus numbers it.', pic: 'igcse'};
+  const head = p && {kicker: PAPERS[p][1], title: PAPERS[p][0], lead: `Everything Paper ${p} can ask, topic by topic.`, pic: p === 1 ? '3' : '8'};
   const group = n => `${p ? '' : `<h2 class="paper-h"><span>Paper ${n}</span> ${PAPERS[n][0]}<small>${PAPERS[n][1].replace(/^Paper \d · /, '')}</small></h2>`}${TOPICS.filter(t => t.paper === n).map(topicBlock).join('')}`;
-  return `<div class="page">${crumbs(p ? `Paper ${p}` : 'IGCSE')}
+  return `${p ? '' : opening()}<div class="page">${p ? `${crumbs(`Paper ${p}`)}
     <div class="stage-head">${pageHead({...head, bare: true, extra: `<a class="chip" href="../key-notes/#computer-science">Key notes ${ICON.arrow}</a>`})}${doneMeta(list)}</div>
-    ${resumeRow()}
+    ${resumeRow()}` : ''}
     ${p ? group(p) : group(1) + group(2)}
     <div class="ps-cta">${ctaCard(href('exam'), 'exam', 'Exam practice desk', 'Pseudocode, 15-mark scenarios, trace tables, truth tables and SQL.')}${ctaCard('../pyquest/index.html#pseudo', 'runner', 'Pseudocode runner', 'Run your own pseudocode and step through it line by line.')}${ctaCard(href('tools'), 'tools', 'Simulations', 'Logic gates, sorts, packets and the CPU, worked by you.')}${ctaCard(href('test'), 'test', 'Tests', 'A level test, or a timed test on the topics you choose.')}</div>
     <p class="fine page-fine">Original practice material, not official Cambridge questions. Marks are a guide, not a predicted grade. Your progress is saved in this browser only.</p></div>`;
@@ -465,6 +479,7 @@ function render(focus = false) {
   go({home: route.paper ? '' : 'topics', topic: ''}[route.page] ?? route.page, route.page === 'home' ? route.paper : route.page === 'topic' ? topicById(route.topic).paper : 0);
   follow();
   if (route.page === 'activities' && MOD.activities) try { MOD.activities.mountActivities(app, TOPICS, route.topic, route.kind, route.rest); } catch { /* activities are optional */ }
+  const wow = app.querySelector('.wow-scene'); if (wow) { mount(wow); window.WOW?.find(); }
   if (route.page === 'exam') {
     const work = document.getElementById('cs-practice-work');
     const section = route.section;
@@ -494,6 +509,7 @@ function render(focus = false) {
 const cleanMedia = () => mountMedia(document.createElement('div'));
 app.addEventListener('toggle', e => { if (e.target.matches?.('.film-strip')) { if (e.target.open) mountMedia(e.target); else cleanMedia(); } }, true);
 window.addEventListener('hashchange', () => render(true));
+window.WOW?.on(show);   // the picture's lights stop while it is off the screen
 
 function paintDone(t, s) {
   const row = app.querySelector('#done'); if (row) row.outerHTML = doneRow(t, s);

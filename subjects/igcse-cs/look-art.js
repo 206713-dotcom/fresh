@@ -118,3 +118,5 @@ export function art(n, field, cls = 'qa') {
 }
 
 PARTS.igcse = PARTS[3];
+// the same pencils, for the homepage's picture (wow-board.js)
+export const kit = {PARTS, P, f, f2, C, S, U, Z, GOLD, MINT, IVORY, INK, STEEL, lit, dim, mix, tones, poly, top, left, right, R, L, ring, quad, shade, box, prism, plate};

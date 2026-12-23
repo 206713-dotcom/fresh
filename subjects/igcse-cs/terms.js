@@ -1,6 +1,6 @@
 // Key terms: every keyTerms entry on the site, grouped by topic, by lecture (subtopic) or A–Z,
 // with search, a self-test mode and links back to the notes they come from.
-import {esc, href, hue, ICON, pageHead, plural} from './page.js?v=1';
+import {esc, href, hue, ICON, pageHead, plural} from './page.js?v=2';
 const inline = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 const plain = s => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
