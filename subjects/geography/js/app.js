@@ -12,7 +12,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../../', V = '10', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc_8ioC7F7BED2YTUUcIjAxT7wgwqNl1rlnFD_5AycTYJHChg/viewform';
+  const FRESH_HOME = '../../', V = '11', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc_8ioC7F7BED2YTUUcIjAxT7wgwqNl1rlnFD_5AycTYJHChg/viewform';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar'), startEl = $('#start'), KW = window.GeoKw, GEO = window.GEO;
   const qBox = $('#q'), fitQ = () => { const w = qBox.clientWidth; qBox.placeholder = w > 290 ? 'Search lessons, terms and places' : w > 205 ? 'Search lessons and terms' : 'Search'; };
@@ -20,17 +20,23 @@
   let IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], FIGS = {}, FIGL = [], files = {}, CUR = null, cleanups = [];
   const done = new Set(store.get('geo.done', []));
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-  /* the look is Chemistry's (../format.css, with css/calm.css): js/scenes.js draws the picture on each card, from the kit in js/land.js */
+  /* the layout is Chemistry's (../format.css, with css/calm.css); every page opens on its own piece of land (js/scenes.js, with the kit in js/land.js) */
   const Art = window.GeoArt, artOf = T => ({ p4: 'f', sk: 'k' }[T.stage.id] || 't') + T.n;
-  const tint = id => `--hue:${Art.look[id]}`;
+  // the scene's colour made clear and bright, for tinting boxes (a dark hue mixed with white only goes grey)
+  const vivid = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m || 1, a = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; return `hsl(${Math.round(a * 60)} 72% 46%)`; };
+  const tint = id => { const c = Art.look[id] || Art.look.home; return `--deep:${c[0]};--hue:${c[1]};--viv:${vivid(c[1])}`; };
   const caseArt = d => ({ '4.4.3': 'quake', '2.3.8': 'reef', '9.3.5': 'tour' }[d.ref] || 't' + d.topic);   // the picture for an example its topic's scene would not suit
-  const hue = x => x.stage ? tint(artOf(x)) : `--hue:var(--${x.id})`;
-  const pic = (id, cls = 'qa') => Array.isArray(id) ? `<span class="qa is-row" aria-hidden="true">${id.map(x => Art.pic(x, '')).join('')}</span>` : Art.pic(id, cls);
-  const PAPER = { p1: ['t2', 't4', 't1'], p2: ['t6', 't7', 't9'], p4: ['f1', 'f2'], sk: ['k1', 'k3'] };   // the pictures of a paper: some of its topics
-  // the white card every page opens with; its picture is a drawing's name, some names, or a piece of the page (o.art)
-  const hero = (id, inner, o = {}) => `${o.crumbs || ''}<header class="page-head has-qa ${o.cls || ''}">${o.art || pic(id)}${inner}</header>`;
+  const PAPER = { p1: 'p1', p2: 'p2', p4: 'f2', sk: 'k1' };   // a paper's picture
+  const hue = x => tint(x.stage ? artOf(x) : PAPER[x.id]);
+  const pic = (id, cls = 'qa') => `<span class="${cls} pic" aria-hidden="true">${Art.tile(id)}</span>`;
+  const shot = L => `<span class="pic" aria-hidden="true">${Art.detail(L.id) || Art.tile(artOf(L.topic))}</span>`;   // a lesson's own picture
+  const pin = n => `<i class="pin"><span>${n}</span></i>`;   // numbers stand on map pins
+  // the top of every page: its scene edge to edge, with the words on the calm side; o.art is a picture of the page's own (a map, a lesson's part of the scene)
+  const hero = (id, inner, o = {}) => `${o.crumbs || ''}<header class="page-head band ${o.cls || ''}"><div class="band-art" aria-hidden="true">${o.art || Art.scene(id)}</div><div class="band-in">${inner}</div>${o.side || ''}</header>`;
   const pageOf = (id, head, body, cls = '') => `<div class="page ${cls}" style="${id.startsWith ? tint(id) : id.css}">${head}${body}</div>`;
   const meter = (a, b) => `<div class="meter"><i style="--v:${pc(a, b)}%"></i></div>`;
+  // progress is a route with a stop for each lesson, filled in as they are done
+  const way = (Ls, word = 'lessons done') => { const n = Ls.filter(l => done.has(l.id)).length; return `<span class="way"><span class="route" aria-hidden="true">${Ls.map(l => `<i${done.has(l.id) ? ' class="on"' : ''}></i>`).join('')}</span><small>${n} of ${Ls.length} ${word}</small></span>`; };
   const TICK = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.4 5 8.8l4.5-5.4"/></svg>';
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const earn = (n, label, key) => { try { const P = window.FreshPoints; if (P && !(P.hasClaim && P.hasClaim('Geography', key))) void P.earn('Geography', n, label, key); } catch (e) { } };
@@ -46,6 +52,8 @@
   }
   const plain = s => String(s || '').replace(/\*\*/g, '');
   const LBL = { key: 'Key idea', warn: 'Watch out', exam: 'In the exam', note: 'Note', analogy: 'Picture it' };
+  const ICON = { key: '<circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H21M17.5 12v4"/>', warn: '<path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.2v.1"/>', exam: '<path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3"/>', analogy: '<path d="M3 19 9 8l4 7 3-4 5 8z"/>' };
+  const lbl = k => `<span class="lbl">${ICON[k] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>` : ''}${LBL[k] || 'Note'}</span>`;
   function table(rows) {
     const head = rows[0], body = rows.slice(1), rh = head[0] === '';
     return `<div class="tb-wrap"><table class="${rh ? 'rowhead' : ''}"><thead><tr>${head.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((c, i) => `<${rh && i === 0 ? 'th' : 'td'}>${inline(c)}</${rh && i === 0 ? 'th' : 'td'}>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -63,7 +71,7 @@
       const defs = b[0] === 'def', first = defs && (B[i - 1] || [])[0] !== 'def', last = defs && (B[i + 1] || [])[0] !== 'def';   // terms in a row sit together
       if (first) h += '<div class="terms">';
       switch (b[0]) {
-        case 'h2': sec++; figs = 0; h += `<h2 id="sec-${sec}" data-secno="${sec}"><i>${sec}</i><span>${inline(b[1])}</span></h2>`; break;
+        case 'h2': sec++; figs = 0; h += `<h2 id="sec-${sec}" data-secno="${sec}">${pin(sec)}<span>${inline(b[1])}</span></h2>`; break;
         case 'h3': h += `<h3>${inline(b[1])}</h3>`; break;
         case 'p': h += `<p>${inline(b[1])}</p>`; break;
         case 'ul': h += `<ul>${b[1].map(x => `<li>${inline(x)}</li>`).join('')}</ul>`; break;
@@ -74,7 +82,7 @@
         case 'case': { const d = dseOf(b[1]); if (d) h += dseBlock(d); break; }
         case 'fig': if (L) h += figs++ ? `<details class="more-figs"><summary><span>${esc(FIGS[b[1]] ? FIGS[b[1]].t : 'Diagram')}</span><small>${FIGS[b[1]] && FIGS[b[1]].k === 'sim' ? 'Simulation' : 'Diagram'}</small></summary><div>${figHolder(b[1], L.id)}</div></details>` : figHolder(b[1], L.id); break;
         case 'mol': break;
-        default: h += `<div class="call ${b[0]}"><span class="lbl">${LBL[b[0]] || 'Note'}</span>${inline(b[1])}</div>`;
+        default: h += `<div class="call ${b[0]}">${lbl(b[0])}${inline(b[1])}</div>`;
       }
       if (last) h += '</div>';
     });
@@ -98,7 +106,6 @@
   }
   const allData = () => Promise.all(IDX.stages.map(stageData));
   const here = h => decodeURIComponent(location.hash.slice(1)) === h;
-  const stageDone = S => S.all.filter(l => done.has(l.id)).length;
   const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
   const allWords = () => { const seen = new Set(); return ALL.flatMap(L => (L.defs || []).map(d => ({ ...d, L }))).filter(w => { const k = w.term.toLowerCase(); return !seen.has(k) && seen.add(k); }); };
   const scripts = {};
@@ -149,10 +156,10 @@
   }
   function dseBlock(d) {
     const my = mine()[d.ref], order = my ? [my, ...d.options.filter(o => o !== my)] : d.options;
-    return `<section class="gc-dse" id="d-${d.ref}"><p class="lbl">Case study ${d.ref}</p><h3>${esc(d.title)}</h3>
+    return `<section class="gc-dse" id="d-${d.ref}" style="${tint(caseArt(d))}">${pic(caseArt(d), 'gc-pic')}<div><p class="lbl">Case study ${d.ref}</p><h3>${esc(d.title)}</h3>
       <p class="gc-need">The syllabus asks for: ${d.need.map(esc).join('; ')}.</p>
       <div class="gc-grid">${order.map(id => caseCard(id, id === my)).join('')}</div>
-      <p class="gc-hint">${my ? 'You chose one. Open another to compare, or change your choice on its page.' : `Learn one of these ${d.options.length} well. Open one and press <b>Use this one</b> to save it as yours.`}</p></section>`;
+      <p class="gc-hint">${my ? 'You chose one. Open another to compare, or change your choice on its page.' : `Learn one of these ${d.options.length} well. Open one and press <b>Use this one</b> to save it as yours.`}</p></div></section>`;
   }
   const reportBtn = where => `<button type="button" class="chip report" data-report="${esc(where)}">Report a mistake</button>`;
 
@@ -218,7 +225,7 @@
   function vAbout() {
     document.title = 'About · Geography | Fresh';
     const nT = IDX.stages.reduce((a, s) => a + s.topics.length, 0), nS = ALL.reduce((a, l) => a + l.ns, 0);
-    view.innerHTML = pageOf('figs', hero('land', `<h1>About Geography on Fresh</h1><p>Lessons for Cambridge IGCSE Geography 0460, for exams in 2027, 2028 and 2029, in the same format as Quilio Chemistry: papers, numbered topics and lessons, each ending in Check yourself.</p>`, { crumbs: crumbs([['#geography', 'Geography'], ['', 'About']]) }), `
+    view.innerHTML = pageOf('about', hero('about', `<h1>About Geography on Fresh</h1><p>Lessons for Cambridge IGCSE Geography 0460, for exams in 2027, 2028 and 2029, in the same format as Quilio Chemistry: papers, numbered topics and lessons, each ending in Check yourself.</p>`, { crumbs: crumbs([['#geography', 'Geography'], ['', 'About']]) }), `
       <div class="facts">${[[IDX.stages.length, 'parts'], [nT, 'topics'], [ALL.length, 'lessons'], [nS, 'ideas explained'], [Object.keys(GEO.meta).length, 'case studies']].map(f => `<div class="fact panel"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
       <div class="prose panel">
         <section><h2>How it is organised</h2>
@@ -230,14 +237,13 @@
 
   const resume = () => { const last = BY[store.get('geo.last', '')]; return last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>` : ''; };
   const tool = (h, id, b, t) => `<a class="ps-cta-card panel" href="${h}" style="${tint(id)}">${pic(id)}<b>${b}</b><span>${t}</span></a>`;
+  // a topic is a wide strip of its own land
+  const strip = T => { const n = T.lectures.filter(l => done.has(l.id)).length; return `<a class="strip" href="#${T.hash}" style="${hue(T)}"><span class="band-art" aria-hidden="true">${Art.scene(artOf(T))}</span>${pin(T.n)}<span class="strip-t"><b>${esc(T.title)}</b><small>${plural(T.lectures.length, 'lesson')}${n ? ` · ${n === T.lectures.length ? 'all' : n} done` : ''}</small></span></a>`; };
   function vHome() {
     document.title = 'Geography | Fresh'; const d = ALL.filter(l => done.has(l.id)).length;
-    view.innerHTML = pageOf({ css: '--hue:#1b5e66' }, `<div class="stage-head">${hero(['t2', 't7', 't5'], `<p class="kicker">Cambridge IGCSE 0460</p><h1>IGCSE Geography</h1><p>Pick a paper, then a topic, then a lesson. The case studies for each topic sit inside its lessons.</p><div class="hm-row"><a class="chip" href="../key-notes/#geography">Key notes ${ARROW}</a></div>`)}<div class="stage-meta"><span>${d} of ${ALL.length} lessons done</span>${meter(d, ALL.length)}</div></div>`, `
+    view.innerHTML = pageOf('home', hero('home', `<p class="kicker">Cambridge IGCSE 0460</p><h1>IGCSE Geography</h1><p>Pick a topic, then a lesson. The case studies for each topic sit inside its lessons.</p><div class="hm-row"><a class="chip" href="../key-notes/#geography">Key notes ${ARROW}</a></div><div class="way">${meter(d, ALL.length)}<small>${d} of ${ALL.length} lessons done</small></div>`), `
       ${resume()}
-      <div class="board">${IDX.stages.map(S => `<section class="col panel" style="${hue(S)}" aria-label="${S.label}">
-        <div class="col-head">${pic({ p1: 't4', p2: 't9', p4: 'f2', sk: 'k1' }[S.id])}<h2><a href="#${S.hash}">${S.label}</a></h2><p>${esc(S.name)}</p></div>
-        ${meter(stageDone(S), S.all.length)}
-        <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`).join('')}</div>
+      ${IDX.stages.map(S => `<section class="paper" style="${hue(S)}" aria-label="${S.label}"><header><h2><a href="#${S.hash}">${S.label}: ${esc(S.name)} ${ARROW}</a></h2>${way(S.all)}</header><div class="strips">${S.topics.map(strip).join('')}</div></section>`).join('')}
       <div class="ps-cta">${tool('#cases', 'mine', 'Case studies', `${GEO.dse[0].options.length} to choose from for each of the ${GEO.dse.length} examples.`)}${tool('#mocks', 'mocks', 'Mock papers', 'A full Paper 1, 2 or 4, with a timer you can pause.')}${tool('#diagrams', 'figs', 'Diagrams', `${FIGL.length} to label, move and test yourself on.`)}${tool('#flashcards', 'cards', 'Flashcards', 'See the term, say what it means, flip.')}</div>${TRY()}`, 'pg-home');
     tryIt();
   }
@@ -245,21 +251,22 @@
   const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}"><span class="tick">${TICK}</span><b>${l.code}</b><span>${esc(l.title)}</span></a></li>`;
   function vStage(S) {
     document.title = `${S.label} · Geography | Fresh`;
-    const d = stageDone(S);
-    view.innerHTML = pageOf({ css: hue(S) }, `${crumbs([['#geography', 'Geography'], ['', S.label]])}<div class="stage-head">${hero(PAPER[S.id], `<p class="kicker">${esc(S.years)}</p><h1>${S.label}: ${esc(S.name)}</h1><p>${esc(S.sub)}. ${esc(S.source)}</p>${S.id === 'sk' ? '' : `<div class="hm-row"><a class="chip" href="#mock/${S.id}">Sit a mock ${S.label} ${ARROW}</a></div>`}`)}<div class="stage-meta"><span>${d} of ${S.all.length} lessons done</span>${meter(d, S.all.length)}</div></div>`,
-      S.topics.map(T => `<section class="topic panel" style="${hue(T)}"><a class="topic-no" href="#${T.hash}" tabindex="-1" aria-hidden="true">${pic(artOf(T))}<b>${T.n}</b></a><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lesson')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></section>`).join(''), 'pg-stage');
+      view.innerHTML = pageOf({ css: hue(S) }, hero(PAPER[S.id], `<p class="kicker">${esc(S.years)}</p><h1>${S.label}: ${esc(S.name)}</h1><p>${esc(S.sub)}. ${esc(S.source)}</p>${S.id === 'sk' ? '' : `<div class="hm-row"><a class="chip" href="#mock/${S.id}">Sit a mock ${S.label} ${ARROW}</a></div>`}${way(S.all)}`, { crumbs: crumbs([['#geography', 'Geography'], ['', S.label]]) }), `
+      <div class="lands">${S.topics.map(T => `<section class="land panel" style="${hue(T)}">${strip(T)}<ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></section>`).join('')}</div>${nextStage(S)}`, 'pg-stage');
   }
+  // the end of a page: a wide picture card for the next place
+  const onCard = (href, small, title, p, style) => `<a class="on-card" href="${href}" style="${style}"><span class="band-art" aria-hidden="true">${p}</span><span class="strip-t"><small>${small}</small><b>${esc(title)}</b></span>${ARROW}</a>`;
+  const nextStage = S => { const n = IDX.stages[IDX.stages.indexOf(S) + 1]; return n ? onCard('#' + n.hash, 'Next', `${n.label}: ${n.name}`, Art.scene(PAPER[n.id]), hue(n)) : onCard('#mocks', 'When you are ready', 'Mock papers', Art.scene('mocks'), tint('mocks')); };
 
-  const bullets = l => { const x = l.secs || []; return x.slice(0, x.length > 5 ? 4 : 5).map(t => `<li>${inline(t)}</li>`).join('') + (x.length > 5 ? `<li>and ${x.length - 4} more</li>` : ''); };
   function vTopic(T) {
-    const S = T.stage, i = S.topics.indexOf(T), prev = S.topics[i - 1], next = S.topics[i + 1];
+    const S = T.stage, all = IDX.stages.flatMap(x => x.topics), next = all[all.indexOf(T) + 1];
     const exs = (S.id === 'p1' || S.id === 'p2') ? GEO.dse.filter(d => String(d.topic) === T.n) : [];
     document.title = `${T.title} · Geography | Fresh`;
-    view.innerHTML = pageOf(artOf(T), hero(artOf(T), `<p class="kicker">${S.label} · Topic ${T.n}</p><h1>${esc(T.title)}</h1><p>${plural(T.lectures.length, 'lesson')}${exs.length ? `, and ${exs.length === 1 ? 'a case study' : exs.length + ' case studies'} to choose` : ''}. Work through them in order.</p>`, { crumbs: crumbs([['#geography', 'Geography'], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]]) }), `
-      <div class="cards">${T.lectures.map(l => `<a class="lcard panel" href="#${l.id}"><div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done" title="Done">${TICK}</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(cutAt(l.blurb))}</p><ul data-secs="${l.id}">${bullets(l)}</ul><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.q, 'question')}</span></div></a>`).join('')}</div>
+    view.innerHTML = pageOf(artOf(T), hero(artOf(T), `<p class="kicker">${S.label} · Topic ${T.n}</p><h1>${esc(T.title)}</h1><p>${plural(T.lectures.length, 'lesson')}${exs.length ? `, and ${exs.length === 1 ? 'a case study' : exs.length + ' case studies'} to choose` : ''}. Work through them in order.</p>${way(T.lectures)}`, { crumbs: crumbs([['#geography', 'Geography'], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]]) }), `
+      <div class="cards">${T.lectures.map(l => `<a class="lcard panel" href="#${l.id}">${shot(l)}<div class="lcard-top"><b>${l.code}</b>${done.has(l.id) ? `<span class="tick is-done" title="Done">${TICK}</span>` : ''}</div><h3>${esc(l.title)}</h3><p>${esc(cutAt(l.blurb))}</p><div class="lcard-foot"><span>${l.mins} min read</span><span>${plural(l.q, 'question')}</span>${l.fg && l.fg.length ? `<span>${plural(l.fg.length, 'diagram')}</span>` : ''}</div></a>`).join('')}</div>
       ${exs.length ? `<section class="tp-cases"><h2>Case studies in this topic</h2>${exs.map(dseBlock).join('')}</section>` : ''}
-      <nav class="lect-nav" aria-label="Topics">${prev ? `<a href="#${prev.hash}"><small>Previous topic</small><b>${prev.n} ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next topic</small><b>${next.n} ${esc(next.title)}</b></a>` : '<span></span>'}</nav>`, 'pg-topic');
-    stageData(S).then(() => { if (here(T.hash)) $$('[data-secs]', view).forEach(ul => { const l = BY[ul.dataset.secs]; if (l && l.secs && !ul.children.length) ul.innerHTML = bullets(l); }); }).catch(() => { });
+      ${next ? onCard('#' + next.hash, next.stage === S ? 'Next topic' : `Next: ${next.stage.label}`, `${next.n} ${next.title}`, Art.scene(artOf(next)), hue(next)) : nextStage(S)}`, 'pg-topic');
+    stageData(S).catch(() => { });   // so the first lesson opens at once
   }
 
   function quizHtml(rec) {
@@ -276,13 +283,19 @@
     ro.observe($('#lectBody')); ends.forEach(k => addEventListener(k, off, { capture: true, passive: true })); cleanups.push(off);
   }
 
+  const navTo = l => l && { href: '#' + l.id, code: l.code, title: l.title, pic: shot(l) };
+  function navOf(L, prev, next) {   // the lesson bar, the end card and the arrow keys (../nav.js), on across topics and papers
+    const T = L.topic; FreshNav.lesson({ head: '.lect-head h1', up: { href: '#' + T.hash, title: T.title }, code: L.code, title: L.title, prev: navTo(prev), next: navTo(next), list: T.lectures.map(l => ({ href: '#' + l.id, code: l.code, title: l.title, done: done.has(l.id), on: l === L })) });
+    const on = $('.rail.side a.is-on'), box = on && on.closest('.rail'); if (box && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, on.offsetTop - box.clientHeight / 2);
+  }
   async function vLecture(L, dse) {
-    const S = L.stage, T = L.topic, k = S.all.indexOf(L), prev = S.all[k - 1], next = S.all[k + 1]; store.set('geo.last', L.id); CUR = null;
+    const S = L.stage, T = L.topic, k = ALL.indexOf(L), prev = ALL[k - 1], next = ALL[k + 1]; store.set('geo.last', L.id); CUR = null;
     document.title = `${L.title} · Geography | Fresh`;
     const side = `<aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel"><h4>${S.label} · Topic ${T.n}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4>Go to</h4><a href="#${T.hash}" class="go">Topic ${T.n} overview</a><a href="#${S.hash}" class="go">All ${S.label} topics</a><a href="#cases" class="go">Case studies</a></div></aside>`;
-    view.innerHTML = `<div class="lecture" style="${hue(T)}">${side}<article class="sheet">${crumbs([['#geography', 'Geography'], ['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
-      <header class="lect-head has-qa">${pic(artOf(T))}<div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.q, 'question')}</span>${L.fg && L.fg.length ? `<span>${plural(L.fg.length, 'diagram')}</span>` : ''}</div><h1>${esc(L.title)}</h1><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lesson…</div></header><div id="lectBody"></div></article>
+    view.innerHTML = `<div class="lecture" style="${hue(T)}">${side}<article class="sheet"><header class="lect-head band"><div class="band-art" aria-hidden="true">${Art.detail(L.id) || Art.scene(artOf(T))}</div><div class="band-in">${crumbs([['#geography', 'Geography'], ['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
+      <h1>${esc(L.title)}</h1><div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.q, 'question')}</span>${L.fg && L.fg.length ? `<span>${plural(L.fg.length, 'diagram')}</span>` : ''}</div></div></header><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lesson…</div><div id="lectBody"></div></article>
       <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel" id="tocBox"><h4>In this lesson</h4></div></aside></div>`;
+    navOf(L, prev, next);
     let rec;
     try { rec = (await lectData(L))[L.id]; } catch (e) { rec = null; }
     if (!here(L.id) && !dse) return;
@@ -302,7 +315,8 @@
       ${L.q ? `<section class="block" id="quizBlock"><h2>Check yourself</h2><p class="sub">Original questions in the style of the Cambridge papers, marked here on your device.</p><div class="quiz">${quizHtml(rec)}</div></section>` : ''}
       <div class="done-row${isDone ? ' is-done' : ''}"><p>${isDone ? 'You have finished this lesson.' : 'Read it, learnt the terms, tried the questions?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <p class="report-row">${reportBtn(`Lesson ${S.label} ${L.code}: ${L.title}`)}</p>
-      <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${prev.code} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${next.code} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${S.label}</small><b>Back to all topics</b></a>`}</nav>`;
+      <div data-fn-end></div>`;
+    navOf(L, prev, next);
     if (dse) { const el = document.getElementById(dse.startsWith('fig-') ? dse : 'd-' + dse); if (el) { const box = el.closest('details'); if (box) box.open = true; stay(el); } }
     figsUp(() => here(L.id) || !!dse);
     if (window.IntersectionObserver) {
@@ -315,7 +329,7 @@
   function vFigs() {
     document.title = 'Diagrams and simulations · Geography | Fresh';
     const nS = FIGL.filter(x => x.k === 'sim').length;
-    const draw = only => { $('#figList', view).innerHTML = IDX.stages.map(S => { const ts = S.topics.map(T => { const fs = T.lectures.flatMap(L => (L.fg || []).map(x => FIGS[x[0]])).filter(x => !only || x.k === only); return fs.length ? `<section class="topic panel" style="${hue(T)}"><a class="topic-no" href="#${T.hash}" tabindex="-1" aria-hidden="true">${pic(artOf(T))}<b>${T.n}</b></a><div class="topic-main"><h3><a href="#${T.hash}">${esc(T.title)}</a></h3><ol class="lect-list fg-list">${fs.map(x => `<li><a href="#fig/${x.id}"><b>${x.L.code}</b><span>${esc(x.t)}</span>${x.k === 'sim' ? '<i>Simulation</i>' : ''}</a></li>`).join('')}</ol></div></section>` : ''; }).join(''); return ts ? `<h2 class="gc-paper" style="${hue(S)}">${S.label}: ${esc(S.name)}</h2>${ts}` : ''; }).join(''); };
+    const draw = only => { $('#figList', view).innerHTML = IDX.stages.map(S => { const ts = S.topics.map(T => { const fs = T.lectures.flatMap(L => (L.fg || []).map(x => FIGS[x[0]])).filter(x => !only || x.k === only); return fs.length ? `<section class="topic panel" style="${hue(T)}"><a class="topic-no" href="#${T.hash}" tabindex="-1" aria-hidden="true">${pic(artOf(T))}${pin(T.n)}</a><div class="topic-main"><h3><a href="#${T.hash}">${esc(T.title)}</a></h3><ol class="lect-list fg-list">${fs.map(x => `<li><a href="#fig/${x.id}"><b>${x.L.code}</b><span>${esc(x.t)}</span>${x.k === 'sim' ? '<i>Simulation</i>' : ''}</a></li>`).join('')}</ol></div></section>` : ''; }).join(''); return ts ? `<h2 class="gc-paper" style="${hue(S)}">${S.label}: ${esc(S.name)}</h2>${ts}` : ''; }).join(''); };
     view.innerHTML = pageOf('figs', hero('figs', `<h1>Diagrams and simulations</h1><p>${FIGL.length} in all, and every one sits in its lesson too. In a simulation, move the sliders and watch what changes. On a labelled diagram, press Hide labels to test yourself.</p>`, { crumbs: crumbs([['#geography', 'Geography'], ['', 'Diagrams']]) }), `
       <div class="fg-filter" role="group" aria-label="Show"><button type="button" class="chip" data-only="" aria-pressed="true">All ${FIGL.length}</button><button type="button" class="chip" data-only="sim" aria-pressed="false">Simulations ${nS}</button><button type="button" class="chip" data-only="dia" aria-pressed="false">Diagrams ${FIGL.length - nS}</button></div>
       <div class="block-list" id="figList"></div>`, 'pg-figs');
@@ -326,19 +340,20 @@
     const x = FIGS[id]; if (!x) return vFigs();
     const L = x.L, S = L.stage, k = FIGL.indexOf(x), prev = FIGL[k - 1], next = FIGL[k + 1];
     document.title = `${x.t} · Geography | Fresh`;
-    view.innerHTML = pageOf(artOf(L.topic), hero(artOf(L.topic), `<p class="kicker">${x.k === 'sim' ? 'Simulation' : 'Diagram'} · ${S.label} ${L.code}</p><h1>${esc(x.t)}</h1><p>From the lesson <a href="#${L.id}">${L.code} ${esc(L.title)}</a>.</p>`, { crumbs: crumbs([['#geography', 'Geography'], ['#diagrams', 'Diagrams'], ['', `${S.label} ${L.code}`]]) }), `
+    view.innerHTML = pageOf(artOf(L.topic), hero(artOf(L.topic), `<p class="kicker">${x.k === 'sim' ? 'Simulation' : 'Diagram'} · ${S.label} ${L.code}</p><h1>${esc(x.t)}</h1><p>From the lesson <a href="#${L.id}">${L.code} ${esc(L.title)}</a>.</p>`, { art: Art.detail(L.id), crumbs: crumbs([['#geography', 'Geography'], ['#diagrams', 'Diagrams'], ['', `${S.label} ${L.code}`]]) }), `
       <div class="sheet fig-sheet">${figHolder(id, L.id)}</div>
       <nav class="lect-nav" aria-label="Diagrams">${prev ? `<a href="#fig/${prev.id}"><small>Previous</small><b>${esc(prev.t)}</b></a>` : '<span></span>'}${next ? `<a href="#fig/${next.id}"><small>Next</small><b>${esc(next.t)}</b></a>` : `<a href="#diagrams"><small>That was the last one</small><b>All diagrams</b></a>`}</nav>`, 'fig-page');
     figsUp(() => here('fig/' + id));
   }
 
   /* ---------- case studies ---------- */
+  const choices = n => `<div class="way">${meter(n, GEO.dse.length)}<small>${n} of ${GEO.dse.length} chosen</small></div>`;
   async function vCases() {
     document.title = 'Case studies · Geography | Fresh';
     const my = mine(), chosen = () => GEO.dse.filter(d => my[d.ref]).length;
-    const draw = () => { view.innerHTML = pageOf('t9', `${crumbs([['#geography', 'Geography'], ['', 'Case studies']])}<div class="stage-head">${hero('', `<h1>${Object.keys(GEO.meta).length} case studies</h1><p>The syllabus asks for ${GEO.dse.length} detailed specific examples, and there are ${GEO.dse[0].options.length} to choose from for each. Pick the one your teacher uses, or the one you find easiest to remember.</p><div class="hm-row"><a class="chip" href="#mine">My case studies ${ARROW}</a></div>`, { cls: 'has-map', art: `<div class="qa gc-bigmap">${world(Object.keys(GEO.meta))}<p class="gc-maphint"><span class="k phys"></span>Paper 1 <span class="k hum"></span>Paper 2. Tap a dot to open it.</p></div>` })}<div class="stage-meta"><span>${chosen()} of ${GEO.dse.length} chosen</span>${meter(chosen(), GEO.dse.length)}</div></div>`, `<div class="block-list">
+    const draw = () => { view.innerHTML = pageOf('cases', hero('cases', `<h1>${Object.keys(GEO.meta).length} case studies</h1><p>The syllabus asks for ${GEO.dse.length} detailed specific examples, and there are ${GEO.dse[0].options.length} to choose from for each. Pick the one your teacher uses, or the one you find easiest to remember.</p><div class="hm-row"><a class="chip" href="#mine">My case studies ${ARROW}</a></div>${choices(chosen())}`, { cls: 'has-map', art: ' ', side: `<div class="gc-bigmap">${world(Object.keys(GEO.meta))}<p class="gc-maphint"><span class="k phys"></span>Paper 1 <span class="k hum"></span>Paper 2. Tap a dot to open it.</p></div>`, crumbs: crumbs([['#geography', 'Geography'], ['', 'Case studies']]) }), `<div class="block-list">
       ${IDX.stages.filter(S => S.id === 'p1' || S.id === 'p2').map(S => `<h2 class="gc-paper" style="${hue(S)}">${S.label}: ${esc(S.name)}</h2>${S.topics.filter(T => GEO.dse.some(d => String(d.topic) === T.n)).map(T => `
-        <section class="topic panel" style="${hue(T)}"><a class="topic-no" href="#${T.hash}" tabindex="-1" aria-hidden="true">${pic(artOf(T))}<b>${T.n}</b></a><div class="topic-main"><h3><a href="#${T.hash}">${esc(T.title)}</a></h3>
+        <section class="topic panel" style="${hue(T)}"><a class="topic-no" href="#${T.hash}" tabindex="-1" aria-hidden="true">${pic(artOf(T))}${pin(T.n)}</a><div class="topic-main"><h3><a href="#${T.hash}">${esc(T.title)}</a></h3>
           ${GEO.dse.filter(d => String(d.topic) === T.n).map(d => `<div class="gc-row" id="row-${d.ref}"><p><span class="gc-ref">${d.ref}</span>${esc(d.title)}</p><div class="gc-grid">${d.options.map(id => caseCard(id, my[d.ref] === id)).join('')}</div></div>`).join('')}
         </div></section>`).join('')}`).join('')}</div>`, 'gc'); };
     draw(); if (await worldReady() && here('cases')) draw();
@@ -347,7 +362,7 @@
   function vMine() {
     const my = mine(), n = GEO.dse.filter(d => my[d.ref]).length;
     document.title = 'My case studies · Geography | Fresh';
-    view.innerHTML = pageOf('t9', `${crumbs([['#geography', 'Geography'], ['#cases', 'Case studies'], ['', 'Mine']])}<div class="stage-head">${hero('mine', `<h1>My case studies</h1><p>Choose one for each example, then learn it: the fact box, the numbers and the exam question. They are saved in this browser.</p>`)}<div class="stage-meta"><span>${n} of ${GEO.dse.length} chosen</span>${meter(n, GEO.dse.length)}</div></div>`, `
+    view.innerHTML = pageOf('mine', hero('mine', `<h1>My case studies</h1><p>Choose one for each example, then learn it: the fact box, the numbers and the exam question. They are saved in this browser.</p>${choices(n)}`, { crumbs: crumbs([['#geography', 'Geography'], ['#cases', 'Case studies'], ['', 'Mine']]) }), `
       <ol class="gc-mine">${GEO.dse.map(d => { const id = my[d.ref], m = id && GEO.meta[id], L = lessonOfDse(d.ref);
         return `<li class="panel${m ? ' on' : ''}" style="${tint(caseArt(d))}">${pic(caseArt(d), 'pip')}<div><span class="gc-ref">${d.ref}</span><p class="gc-mt">${esc(d.title)}</p>${m ? `<a href="#c/${id}"><strong>${esc(m.title)}</strong> · ${esc(m.place)}</a>` : `<a class="gc-none" href="${L ? `#t/${d.topic}/d-${d.ref}` : '#cases'}">Choose one ${ARROW}</a>`}</div></li>`; }).join('')}</ol>`, 'gc');
   }
@@ -359,11 +374,11 @@
     view.innerHTML = `<div class="page gc"><p class="def-wait">Loading ${esc(m.title)}…</p></div>`;
     const [C] = await Promise.all([caseData(id), worldReady(), script('data/levels.js')]);
     if (!here('c/' + id)) return;
-    const my = mine()[d.ref] === id, others = d.options.filter(o => o !== id);
+    const my = mine()[d.ref] === id, others = d.options.filter(o => o !== id), nextD = GEO.dse[GEO.dse.indexOf(d) + 1];
     const src = s => (s && s.length ? `<sup class="gc-cite">${s.map(i => `<a href="#c/${id}" data-src="${i + 1}">${i + 1}</a>`).join(',')}</sup>` : '');
     const stage = L ? L.stage : IDX.stages[0];
-    const place = 't' + d.topic, head = hero(place, `<p class="kicker">Case study ${d.ref}${L ? ` · <a href="#${L.id}">${stage.label} ${L.code}</a>` : ''}</p><h1>${esc(m.title)}</h1><p>${esc(d.title)}. ${esc(m.place)}, ${esc(m.when)}.</p>
-          <div class="hm-row"><button type="button" class="btn small gc-use${my ? ' on' : ''}" data-use="${id}">${my ? '✓ Your case study' : 'Use this one'}</button></div>`, { cls: 'is-case', art: `<div class="qa gc-place">${pic(caseArt(d), 'pip')}<figure class="gc-map">${locator(m)}</figure></div>`, crumbs: crumbs([['#geography', 'Geography'], ['#cases', 'Case studies'], ['', d.ref]]) });
+    const place = caseArt(d), head = hero(place, `<p class="kicker">Case study ${d.ref}${L ? ` · <a href="#${L.id}">${stage.label} ${L.code}</a>` : ''}</p><h1>${esc(m.title)}</h1><p>${esc(d.title)}. ${esc(m.place)}, ${esc(m.when)}.</p>
+          <div class="hm-row"><button type="button" class="btn small gc-use${my ? ' on' : ''}" data-use="${id}">${my ? '✓ Your case study' : 'Use this one'}</button></div>`, { cls: 'is-case', side: `<figure class="gc-map">${locator(m)}</figure>`, crumbs: crumbs([['#geography', 'Geography'], ['#cases', 'Case studies'], ['', d.ref]]) });
     if (!C) { view.innerHTML = pageOf(place, head, `<p class="def-wait">This case study is being written and checked. Try ${others.filter(o => o !== id).map(o => `<a href="#c/${o}">${esc(GEO.meta[o].title)}</a>`).join(' or ')}.</p>`, 'gc'); return; }
     const r = store.get('geo-r', {})[id] || [], ans = store.get('geo-ans', {})[id] || '';
     view.innerHTML = pageOf(place, head, `
@@ -381,7 +396,8 @@
           ${C.checked ? `<p class="gc-checked">${esc(C.checked)}</p>` : '<p class="gc-hint">This case study is new and is waiting for its second check.</p>'}
           <p class="report-row">${reportBtn(`Case study ${id}: ${m.title}`)}</p></section>
       </div>
-      <aside class="rail gc-side"><div class="rail-box panel"><h4>On this page</h4><a href="#c/${id}" data-jump="gc-facts">Key facts</a>${C.parts.map((p, i) => `<a href="#c/${id}" data-jump="gc-part-${i}">${esc(p.h)}</a>`).join('')}<a href="#c/${id}" data-jump="gc-recall">Learn the numbers</a><a href="#c/${id}" data-jump="gc-exam">Exam question</a><a href="#c/${id}" data-jump="gc-sources">Sources</a><h4>Other choices for ${d.ref}</h4>${others.map(o => `<a href="#c/${o}">${esc(GEO.meta[o].title)}</a>`).join('')}</div></aside></div>`, 'gc');
+      <aside class="rail gc-side"><div class="rail-box panel"><h4>On this page</h4><a href="#c/${id}" data-jump="gc-facts">Key facts</a>${C.parts.map((p, i) => `<a href="#c/${id}" data-jump="gc-part-${i}">${esc(p.h)}</a>`).join('')}<a href="#c/${id}" data-jump="gc-recall">Learn the numbers</a><a href="#c/${id}" data-jump="gc-exam">Exam question</a><a href="#c/${id}" data-jump="gc-sources">Sources</a><h4>Other choices for ${d.ref}</h4>${others.map(o => `<a href="#c/${o}">${esc(GEO.meta[o].title)}</a>`).join('')}</div></aside></div>
+      <p class="gc-more">Other choices for this example: ${others.map(o => `<a class="chip" href="#c/${o}">${esc(GEO.meta[o].title)}</a>`).join('')}</p>${nextD ? onCard('#c/' + (mine()[nextD.ref] || nextD.options[0]), 'Next example', nextD.title, Art.scene(caseArt(nextD)), tint(caseArt(nextD))) : onCard('#mine', 'That was the last one', 'My case studies', Art.scene('mine'), tint('mine'))}`, 'gc');
   }
 
   /* ---------- mock papers: everything they need is loaded only when one is opened ---------- */
@@ -393,7 +409,7 @@
     view.innerHTML = '<div class="page"><p class="def-wait">Opening the mock papers…</p></div>';
     const [ok] = await Promise.all([script('js/mock.js'), style('css/mock.css'), script('../../planner-syllabus.js'), script('../../mock-date.js')]); if (!here(h)) return;
     if (!ok) { view.innerHTML = '<div class="page"><p class="def-wait">The mock papers did not load. Check your connection, then open them again.</p></div>'; return; }
-    mockApp = mockApp || { hero, pageOf, pic, PAPER, $, $$, esc, inline, plural, hue, crumbs, table, store, earn, mine, here, script, caseData, view, KW, GEO, BY, IDX, TICK, STAGE_BY: Object.fromEntries(IDX.stages.map(S => [S.id, S])),
+    mockApp = mockApp || { hero, pageOf, pic, PAPER, ARROW, onCard, scene: Art.scene, tint, $, $$, esc, inline, plural, hue, crumbs, table, store, earn, mine, here, script, caseData, view, KW, GEO, BY, IDX, TICK, STAGE_BY: Object.fromEntries(IDX.stages.map(S => [S.id, S])),
       mount: el => { let stop = null, off = false; if (!$('.gfig[data-fig]', el)) return null; script('js/fig.js').then(y => { if (y && !off) stop = window.GeoFig.mountAll(el); }); return () => { off = true; if (stop) stop(); }; } };
     cleanups.push(window.GeoMock.leave); window.GeoMock.show(mockApp, id);
   }
@@ -425,7 +441,7 @@
       let deck = [], cur = null, seen = 0;
       const fill = () => { const s = $('#fcStage').value; deck = allWords().filter(w => !s || w.L.stage.id === s).sort((a, b) => (box[a.term] || 0) - (box[b.term] || 0) || Math.random() - .5); seen = 0; next(); };
       const next = () => { cur = deck.shift(); if (!cur) { host.innerHTML = '<div class="fc panel is-end"><div class="fc-face"><p class="fc-en">That is every card in this set.</p><button type="button" class="btn small" data-fc="again">Go again</button></div></div>'; return; } draw(false); };
-      const draw = open => { host.innerHTML = `<div class="fc panel${open ? ' is-open' : ''}" style="${hue(cur.L.topic)}" data-fc="flip" tabindex="0" role="button" aria-label="Flip the card"><div class="fc-face">${open ? `<p class="fc-en2">${esc(cur.term)}</p><p class="fc-en">${inline(cur.mean)}</p><a href="#${cur.L.id}">${cur.L.stage.label} ${cur.L.code} ${esc(cur.L.title)}</a>` : `<p class="fc-term">${esc(cur.term)}</p><p class="fc-en2">Tap to see what it means</p>`}</div></div>
+      const draw = open => { host.innerHTML = `<div class="fc panel${open ? ' is-open' : ''}" style="${hue(cur.L.topic)}" data-fc="flip" tabindex="0" role="button" aria-label="Flip the card">${shot(cur.L)}<div class="fc-face">${open ? `<p class="fc-en2">${esc(cur.term)}</p><p class="fc-en">${inline(cur.mean)}</p><a href="#${cur.L.id}">${cur.L.stage.label} ${cur.L.code} ${esc(cur.L.title)}</a>` : `<p class="fc-term">${esc(cur.term)}</p><p class="fc-en2">Tap to see what it means</p>`}</div></div>
         ${open ? '<div class="fc-row"><button type="button" class="btn small ghost" data-fc="miss">Again</button><button type="button" class="btn small" data-fc="got">Got it</button></div>' : ''}<p class="fc-stat">${seen} done · ${deck.length + 1} left</p>`; };
       host.addEventListener('click', e => { const b = e.target.closest('[data-fc]'); if (!b) return; const a = b.dataset.fc;
         if (a === 'flip') draw(true); else if (a === 'again') fill();
@@ -495,7 +511,7 @@
       const id = CUR.L.id; if (done.has(id)) done.delete(id); else done.add(id); store.set('geo.done', [...done]); const on = done.has(id);
       if (on) earn(10, 'Lesson completed', 'lecture:' + id);
       act.closest('.done-row').classList.toggle('is-done', on); act.textContent = on ? 'Done ✓ (undo)' : 'Mark as done'; act.classList.toggle('ghost', on); act.previousElementSibling.textContent = on ? 'You have finished this lesson.' : 'Read it, learnt the terms, tried the questions?';
-      $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); });
+      $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); }); { const k = ALL.indexOf(CUR.L); navOf(CUR.L, ALL[k - 1], ALL[k + 1]); }
     }
   });
   let typing = 0;
@@ -516,8 +532,8 @@
     cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); document.title = 'Geography | Fresh';
     const old = legacy(h); let dse = null;
     if (old) { h = old[0]; dse = old[1] || null; try { history.replaceState(null, '', location.search + '#' + h); } catch (e) { } }
-    if (!h || h === 'start') return startShow();
-    startHide(); let st = null, t = h.startsWith('fig/') ? 'diagrams' : h;
+    if (!h || h === 'start') { FreshNav.page(); return startShow(); }
+    startHide(); FreshNav.page(); let st = null, t = h.startsWith('fig/') ? 'diagrams' : h;
     if (h === 'geography') vHome(); else if (h === 'about') vAbout(); else if (h === 'glossary') vGloss(); else if (h === 'flashcards') vCards();
     else if (h === 'diagrams') vFigs(); else if (h.startsWith('fig/')) vFig(h.slice(4));
     else if (h === 'cases') { vCases(); t = 'cases'; } else if (h === 'mine') { vMine(); t = 'cases'; } else if (h.startsWith('c/')) { vCase(h.slice(2)); t = 'cases'; }
@@ -525,7 +541,7 @@
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h], dse); st = BY[h].stage.hash; } else vHome();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', t === a.dataset.tool));
-    if (!dse) window.scrollTo(0, 0);
+    if (!dse) window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   /* ---------- search ---------- */

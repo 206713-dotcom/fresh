@@ -1,4 +1,5 @@
-/* Fresh Geography: the drawing kit and the land on the first screen, which holds something from every topic. js/scenes.js draws each topic's own picture with the same kit.
+/* Fresh Geography: the drawing kit and the land on the first screen. One landscape holds the course.
+   GeoArt.land(viewBox) returns the whole land as SVG text; js/scenes.js draws each topic's own scenes with the same kit.
    Light always comes from the upper left, the wind blows in from the sea on the left (so rain falls on the near side of the mountains and the ash drifts right). */
 (function (root) {
   'use strict';
@@ -158,7 +159,7 @@
     s += [[430, 700], [462, 688], [448, 716]].map(([x, y]) => curve(`M${x} ${y}q6-6 10 0q5-6 11-1`, '#f7f6ea', 2.4)).join('');
     return landBody = s;
   }
-  const defs = '<defs><linearGradient id="§sky" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#b9dde4"/><stop offset="1" stop-color="#fbf3dc"/></linearGradient><linearGradient id="§glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d99a" stop-opacity="0"/><stop offset="1" stop-color="#f9dfa6" stop-opacity=".75"/></linearGradient><linearGradient id="§sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa8a2"/><stop offset=".1" stop-color="#2b7f86"/><stop offset=".4" stop-color="#145a65"/></linearGradient></defs>';
-  const wrap = (box, body, o = '') => { const id = 'ga' + (++uid) + '-'; return `<svg viewBox="${box}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ${o}>${(defs + body).replace(/§/g, id)}</svg>`; };
-  root.GeoArt = { K, wrap, land: draw };
+  const defs = '<defs><linearGradient id="§sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3a43"/><stop offset=".5" stop-color="#0f4a53"/><stop offset=".72" stop-color="#237278"/><stop offset=".86" stop-color="#7fb3a3"/><stop offset="1" stop-color="#f4d9a2"/></linearGradient><linearGradient id="§glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d99a" stop-opacity="0"/><stop offset="1" stop-color="#f9dfa6" stop-opacity=".75"/></linearGradient><linearGradient id="§sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa8a2"/><stop offset=".1" stop-color="#2b7f86"/><stop offset=".4" stop-color="#145a65"/></linearGradient></defs>';
+  const wrap = (box, body, o = '') => { const id = 'ga' + (++uid) + '-'; return `<svg viewBox="${box}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" ${o}>${(defs + body).replace(/§/g, id)}</svg>`; };
+  root.GeoArt = { K, wrap, land: (box = '0 0 1600 900', o) => wrap(box, draw(), o) };
 })(window);
