@@ -126,7 +126,7 @@
     const I = TR().info(), T = TR().TRACKS, row = $('#stagePick'), ask = $('#fstAsk');
     if (I) {
       const M = mine(), list = M.length > 1 ? M.map(S => [S.hash, S.label, S]) : M[0].topics.map(t => [t.hash, t.title, M[0]]);
-      ask.innerHTML = `You are learning ${esc(I.name)} Chinese, ${esc(I.yearName)} <button type="button" data-track>Change</button>`;
+      ask.innerHTML = `${esc(I.name)} Chinese, ${esc(I.yearName)} <button type="button" data-track>Change</button>`;
       row.innerHTML = list.map(([h, t, S]) => `<a href="#${h}" style="${hue(S)}"><b>${esc(t)}</b></a>`).join('');
     } else if (pickLang) {
       ask.textContent = 'Which year are you in?';

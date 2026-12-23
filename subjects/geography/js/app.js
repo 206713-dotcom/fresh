@@ -160,7 +160,7 @@
   const PICS = [['land', 'From the mountains to the sea'], ...Array.from({ length: 10 }, (_, i) => ['t' + (i + 1), ''])];   // the picture on the first screen: the land, then one for each topic
   let picAt = 'land';
   function picSet(id) {
-    picAt = id; const T = TOPIC[(+id.slice(1) <= 5 ? 'p1-t' : 'p2-t') + id.slice(1)];
+    picAt = id; const T = TOPIC[(+id.slice(1) <= 5 ? 'paper1-t' : 'paper2-t') + id.slice(1)];
     $('#startPic').innerHTML = pic(id, ''); $('#picName').innerHTML = T ? `<a href="#${T.hash}">${T.n} ${esc(T.title)}</a>` : PICS[0][1];
   }
   function startShow() {

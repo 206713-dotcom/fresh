@@ -83,7 +83,7 @@
           for (let rr = 0; rr < rows; rr++) { const y = yA + (rr + 0.5) / rows * (yB - yA), wy = apexW + (y - top) / (bot - top) * (1 - apexW); slots.push([y, wy]); }
           const tot = slots.reduce((s, x) => s + x[1], 0); let idx = 0;
           slots.forEach(([y, wy], rr) => { const n = Math.round(wy / tot * ps.length), off = rr % 2 ? 0.5 : 0; for (let j = 0; j < n && idx < ps.length; j++, idx++) { const p = ps[idx]; p.tx = X(0.45 + ((j + 0.25 + off) / n - 0.5) * wy * 0.74); p.ty = Y(y); } });
-          for (; idx < ps.length; idx++) { const p = ps[idx]; p.tx = X(0.45 + (rnd(p.i, 8) - 0.5) * 0.4); p.ty = Y((yA + yB) / 2); }
+          for (; idx < ps.length; idx++) { const p = ps[idx]; p.tx = X(0.45 + (rnd(p.i, 8) - 0.5) * 0.05); p.ty = Y((yA + yB) / 2); }
           ps.forEach(p => { p.tc = hex(cols[r]); p.ta = 1; p.ts = 1; });
           labels.push([names[r], X(0.45) + (apexW + ((yA + yB) / 2 - top) / (bot - top) * (1 - apexW)) * box.w * 0.37 + 22, Y((yA + yB) / 2) + 2, cols[r], 'left']);
           yA = yB;
@@ -158,7 +158,7 @@
     function curvePt(a, b, u, bend) { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - bend; const x = (1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * mx + u * u * b[0], y = (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * my + u * u * b[1]; return [x, y]; }
     function draw(t, dt) {
       g.clearRect(0, 0, W, H);
-      const age = t - t0, fade = on ? cl(age / 1.2) : 1, base = 1, S = Math.max(3.6, Math.min(6.2, Math.min(box.w, box.h) / 92));
+      const age = t - t0, fade = reduce ? 1 : on ? cl(age / 1.2) : 1, base = 1, S = Math.max(3.6, Math.min(6.2, Math.min(box.w, box.h) / 92));
       g.lineCap = 'round';
       if (extra === 'ties') { g.lineWidth = 1; for (const [i, j] of ties) { const a = P[i], b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d > box.w * 0.5) continue; g.globalAlpha = 0.2 * fade * base; g.strokeStyle = '#5b3a5e'; g.beginPath(); g.moveTo(a.x, a.y - S * 0.4); g.lineTo(b.x, b.y - S * 0.4); g.stroke(); } }
       if (extra === 'pulses' && st.rings) {
@@ -179,10 +179,10 @@
         figure(p.x, p.y, S * p.s, `rgb(${p.col.map(Math.round).join(',')})`, p.a * base);
       }
       // labels
-      g.globalAlpha = 1; g.font = `500 ${wide ? 13 : 12}px Jost, system-ui, sans-serif`; g.textBaseline = 'middle';
+      g.globalAlpha = 1; g.font = `500 ${14 * Math.max(.9, W / 500)}px Jost, system-ui, sans-serif`; g.textBaseline = 'middle';
       labels.forEach(([txt, x, y, col, al]) => { g.textAlign = al || 'center'; g.globalAlpha = fade * 0.95; g.fillStyle = col; g.fillText(txt, x, y); });
-      if (idea === 'labelling' && st.tagged) { const T = st.tagged, ph = age - st.tagAt; if (ph < 3.6) { g.textAlign = 'center'; g.globalAlpha = cl(ph * 2) * cl((3.6 - ph) * 2) * base; g.fillStyle = PAL.red; g.font = `600 ${wide ? 12 : 11}px Jost, system-ui, sans-serif`; g.fillText('“deviant”', T.x, T.y - S * 4.2); } }
-      if (idea === 'mobility') { g.textAlign = 'left'; g.globalAlpha = fade * base * 0.9; g.fillStyle = PAL.cream; g.font = `500 ${wide ? 13 : 12}px Jost, system-ui, sans-serif`; g.fillText(`${st.ups || 0} moves so far`, X(0.66), Y(0.06)); }
+      if (idea === 'labelling' && st.tagged) { const T = st.tagged, ph = age - st.tagAt; if (ph < 3.6) { g.textAlign = 'center'; g.globalAlpha = cl(ph * 2) * cl((3.6 - ph) * 2) * base; g.fillStyle = PAL.red; g.font = `600 ${13 * Math.max(.9, W / 500)}px Jost, system-ui, sans-serif`; g.fillText('“deviant”', T.x, T.y - S * 4.2); } }
+      if (idea === 'mobility') { g.textAlign = 'left'; g.globalAlpha = fade * base * 0.9; g.fillStyle = PAL.cream; g.font = `500 ${14 * Math.max(.9, W / 500)}px Jost, system-ui, sans-serif`; g.fillText(`${st.ups || 0} moves so far`, X(0.66), Y(0.06)); }
       g.globalAlpha = 1;
     }
 

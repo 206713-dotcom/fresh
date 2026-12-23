@@ -14,7 +14,7 @@
 .fst-mb:hover, .fst-mb[aria-expanded="true"] { background: #fff; } .fst-mb svg { width: 19px; height: 19px; }
 
 .fst-main { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; min-height: calc(100vh - 230px); min-height: calc(100svh - 230px); padding: 4px 0 30px; }
-.fst-copy { display: grid; gap: 18px; justify-items: start; min-width: 0; }
+.fst-copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; justify-items: start; min-width: 0; }
 .fst-label { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.4; color: color-mix(in srgb, var(--fst) 62%, #04121f); }
 .start.fst h1 { margin: 0; font: 300 clamp(38px, 5.1vw, 68px)/1.06 Jost, system-ui, sans-serif; letter-spacing: -.02em; color: var(--fst-ink); text-wrap: balance; }
 .start.fst .fst-lede { margin: 0; max-width: 29em; text-wrap: pretty; font: 400 clamp(17px, 1.6vw, 20px)/1.5 "Source Serif 4", Georgia, serif; color: color-mix(in srgb, var(--fst-ink) 88%, #fff); }
@@ -78,6 +78,13 @@
 .fst-menu a:hover, .fst-menu button:hover { background: color-mix(in srgb, var(--fst) 9%, #fff); color: var(--fst-ink); }
 .fst-menu [aria-current] { background: color-mix(in srgb, var(--fst) 14%, #fff); font-weight: 500; }
 .fst-menu .snd::after { content: "off"; margin-left: auto; font-size: 14px; opacity: .75; } .fst-menu .snd[aria-pressed="true"]::after { content: "on"; }
+
+/* the last row of a course page: one question to try, and one more thing */
+#hmTry.hm-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 18px; margin-top: 20px; } @media (max-width: 860px) { #hmTry.hm-two { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+body > .bar { background: color-mix(in srgb, var(--tone, #1673dc) 5%, #fff); }
+
+/* on phones the small buttons of these sites are still easy to tap */
+@media (max-width: 620px) { main .btn.small, main .ctl select, main .topic h2 a { min-height: 40px; } main .topic h2 a { display: inline-flex; align-items: center; } }
 
 /* a note that opens over the page: what the picture shows, how the papers work, the band calculator */
 .fst-note { --fst: var(--tone, #1673dc); box-sizing: border-box; width: min(600px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto; margin: auto; padding: 28px 30px 26px; border: 0; border-radius: 24px; background: #fff; color: #12283b; box-shadow: 0 30px 80px rgba(10, 30, 50, .3); }

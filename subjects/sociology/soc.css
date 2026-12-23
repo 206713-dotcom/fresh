@@ -88,7 +88,7 @@
 
 /* ---------- homepage extras ---------- */
 .hm-who { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: start; }
-.hm-who .av { width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; color: #fff; font: 400 28px var(--display); }
+.hm-who .av { width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; color: #fff; font: 400 28px var(--display); } .hm-who .av { background: var(--sa); }
 .hm-who h3 { font: 400 24px/1.2 var(--display); } .hm-who h3 small { font-size: 15px; color: var(--ink-3); margin-left: 6px; }
 .hm-who p { font: 400 16px/1.55 var(--body); color: var(--ink-2); margin-top: 6px; }
 .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
