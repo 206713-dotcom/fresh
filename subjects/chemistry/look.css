@@ -1,15 +1,15 @@
 /* Quilio: the finish, loaded last. The topic pictures come from js/art.js.
    1 type  2 page headers  3 stages and topics  4 lecture  5 questions  6 lists and tools  7 wide screens  8 tablets  9 phones */
 :root { --z: 1; --soft: 0 1px 2px rgba(10, 50, 100, .07), 0 10px 26px rgba(10, 60, 120, .09); --lift: 0 2px 4px rgba(10, 50, 100, .08), 0 20px 42px rgba(10, 60, 120, .17); --ink-3: #4f6a84; }
-#view, .home-more { zoom: var(--z); }
+#view{ zoom: var(--z); }
 
 /* 1. small labels: sentence case and big enough to read */
 .kicker, .page-head p.kicker, .lbl, .first-look b.lbl, .first-look .lbl, .call .lbl { font-size: 14px; letter-spacing: 0; text-transform: none; line-height: 1.35; }
 .rail h4, .lm-group h2, .tile-body small, .dx-list h4 { font-size: 14px !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink-2) !important; }
 .live-dot, .film-dot, .film-tag, .tr-ph { font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; }
-.col-stat, .lcard-foot, .ps-n, .q-src, .q-src b, .q-top i, .qrh, .lect-nav small, .orb-key, .stage-pick i, .rq-el, .rq-mode small, .xq .q-src { font-size: 13px !important; }
-.ol-comp h3, .ol-b, .ol-lv, .tr-ph, .tr-stretch, .tr-qk, .tr-rn, .tr-yours span, .tr-correct span, .rec-day h2, .pp-comp, .trk-feed li.trk-fday, .hw-head .kicker, .hw-end .kicker, .st-head .kicker, .st-ms h3, .t-nudge .k, .t-tut-btn .tx small, .tut-side h2 small, .r-eval .kicker, .gp-lbl, .lect-nav small, .q-src b, .rv-kick, .more-kick, .hm-q-from, .xp-k, .xp-col h4, .dx-exam .lbl { letter-spacing: 0 !important; text-transform: none !important; }
-.ol-b, .ol-lv, .tr-qk, .tr-rn, .tr-yours span, .tr-correct span, .t-nudge .k, .t-tut-btn .tx small, .tut-side h2 small, .gp-lbl, .pp-comp, .xp-k { font-size: 13.5px; } .ol-comp h3, .rec-day h2, .trk-feed li.trk-fday, .hw-head .kicker, .hw-end .kicker, .r-eval .kicker, .xp-col h4, .rv-kick, .more-kick { font-size: 15px !important; }
+.col-stat, .lcard-foot, .ps-n, .q-src, .q-src b, .q-top i, .qrh, .lect-nav small, .rq-el, .rq-mode small, .xq .q-src { font-size: 13px !important; }
+.ol-comp h3, .ol-b, .ol-lv, .tr-ph, .tr-stretch, .tr-qk, .tr-rn, .tr-yours span, .tr-correct span, .rec-day h2, .pp-comp, .trk-feed li.trk-fday, .hw-head .kicker, .hw-end .kicker, .st-head .kicker, .st-ms h3, .t-tut-btn .tx small, .tut-side h2 small, .r-eval .kicker, .gp-lbl, .lect-nav small, .q-src b, .rv-kick, .more-kick, .hm-q-from, .dx-exam .lbl { letter-spacing: 0 !important; text-transform: none !important; }
+.ol-b, .ol-lv, .tr-qk, .tr-rn, .tr-yours span, .tr-correct span, .t-tut-btn .tx small, .tut-side h2 small, .gp-lbl, .pp-comp{ font-size: 13.5px; } .ol-comp h3, .rec-day h2, .trk-feed li.trk-fday, .hw-head .kicker, .hw-end .kicker, .r-eval .kicker, .rv-kick, .more-kick { font-size: 15px !important; }
 .ol-b, .tr-ph { height: 25px; }
 .crumbs { color: #123a63; font-size: 14.5px; } .crumbs a, .crumbs span::before { color: #123a63; } .sheet .crumbs, .sheet .crumbs a { color: var(--ink-2); }
 .page h1, .hub h1, .sheet h1 { text-wrap: balance; }
@@ -55,11 +55,10 @@
 .ps-cta-card b { font-size: 20px; } .ps-cta-card span, .toolcard span { font-size: 15px; } .toolcard { transition: transform .18s, box-shadow .18s; }
 
 /* home, under the orbital */
-.hm-stage.has-qa { border-top: 0; padding: 0 20px 18px; border-radius: 20px; overflow: hidden; box-shadow: var(--soft); transition: transform .18s, box-shadow .18s; } .hm-stage.has-qa:hover { transform: translateY(-3px); box-shadow: var(--lift); }
-.hm-stage.has-qa > .qa { width: calc(100% + 40px); height: 128px; margin: 0 -20px 8px; padding: 12px 10px 6px; background: linear-gradient(180deg, color-mix(in srgb, var(--hue) 20%, #dcefff), color-mix(in srgb, var(--hue) 7%, #f6fbff)); }
-.hm-stage small, .hm-q-from { font-size: 14px !important; letter-spacing: 0 !important; text-transform: none !important; }
-.hm-olympiad.has-qa { position: relative; overflow: hidden; padding-right: 40%; background: linear-gradient(90deg, #fff 0 40%, #eaf5ff 62%, #b9dcfb); } .hm-olympiad.has-qa > .qa { position: absolute; right: 3%; top: 16px; width: 34%; height: calc(100% - 32px); }
-.hm-stages, .hm-card { --r: 24px; } .home-more header > p:not(.kicker) { color: #123a63; } .hm-sec > header > .kicker, .home-more .hm-note, .sim-item .hm-note { color: #07346a; } .home-more .hm-note a, .sim-item .hm-note a { color: #07346a; text-decoration: underline; text-underline-offset: 3px; } .hm-foot a { color: #07346a; }
+
+.hm-q-from { font-size: 14px !important; letter-spacing: 0 !important; text-transform: none !important; }
+
+.hm-card { --r: 24px; }  .hm-sec > header > .kicker, .sim-item .hm-note { color: #07346a; } .sim-item .hm-note a { color: #07346a; text-decoration: underline; text-underline-offset: 3px; }
 .results a { grid-template-columns: 92px 1fr; } .results b { font-size: 13px; letter-spacing: 0; }
 
 /* 4. a lecture */
@@ -124,7 +123,7 @@
 /* olympiad and training, homework */
 .ol-sec, .ol-problem, .tr-why, .tr-mhead, .tr-sec, .tr-end, .tr-empty, .tr-rev, .tr-spintro, .tr-sp, .tr-spres, .tr-spans { max-width: none; } .ol-note { max-width: 46em; } .ol-q, .tr-qtext, .tr-md > p, .tr-why li, .tr-tip { max-width: 50em; }
 .ol-tag, .ol-lec, .ol-pp-score, .ol-pp-score em, .ol-field .chip, .tr-mhead i { font-size: 13.5px; letter-spacing: 0; }
-.tr-tip, .tr-spans li, .rec-row, .pp, .msx-yours, .r-ans { border-left: 0; } .tr-tip, .msx-yours { border-radius: 12px; } .msx-yours, .r-ans { background: #eef6ff; } .xp-col h4 { border-left: 0; padding-left: 0; } .tr-spans li.is-ok { background: linear-gradient(100deg, #fff 60%, #dff4e9); }
+.tr-tip, .tr-spans li, .rec-row, .pp, .msx-yours, .r-ans { border-left: 0; } .tr-tip, .msx-yours { border-radius: 12px; } .msx-yours, .r-ans { background: #eef6ff; }  .tr-spans li.is-ok { background: linear-gradient(100deg, #fff 60%, #dff4e9); }
 .page.rq .rq-q { align-items: stretch; } .page.rq .rq-q.big { align-items: center; } .page.rq .rq-opts li { padding: 11px 16px; border-radius: 12px; } .page.rq .rq-rate small { font: 400 13.5px var(--display); }
 .ol-problem, .tr-mhead, .tr-end, .tr-why, .tr-spintro, .tr-sp, .tr-spres, .tr-empty, .hw-head { border-radius: 20px; box-shadow: var(--soft); }
 
@@ -133,7 +132,7 @@
 @media (min-width: 1300px) {
   .page, .hub { max-width: none; padding-left: clamp(32px, 3.6vw, 76px); padding-right: clamp(32px, 3.6vw, 76px); }
   .lecture { max-width: none; grid-template-columns: clamp(250px, 17vw, 330px) minmax(0, 1fr) clamp(220px, 14vw, 290px); padding-left: clamp(24px, 2.4vw, 56px); padding-right: clamp(24px, 2.4vw, 56px); }
-  .home-more { max-width: none; } .page.rq:not(.rq-play, .rq-done) { max-width: none; } .page.rq-play, .page.rq-done { max-width: min(1500px, calc(86vw / var(--z))); }
+   .page.rq:not(.rq-play, .rq-done) { max-width: none; } .page.rq-play, .page.rq-done { max-width: min(1500px, calc(86vw / var(--z))); }
   .page .rq-play .rq-card, .page.rq-play .rq-card { min-height: calc(56vh / var(--z)); } .page.rq .rq-q { font-size: clamp(21px, 1.7vw, 30px); } .page.rq .rq-term { font-size: clamp(46px, 4vw, 72px); } .page.rq .rq-a { font-size: clamp(18px, 1.25vw, 22px); } .page.rq .rq-face { padding: 40px 48px; }
   .pt-wide { --cell: min(104px, calc((100vw / var(--z) - 7.2vw / var(--z) - 134px) / 18)); }
   .pt-wide .pt-el b { font-size: calc(var(--cell) * .36); }
@@ -161,8 +160,8 @@
   .lecture .quiz, .watch, .lecture .formulas { grid-template-columns: repeat(2, minmax(0, 1fr)); display: grid; gap: 16px; }
   .first-look { font-size: 20px; }
 }
-@media (min-width: 2200px) { :root { --z: 1.28; } .start-copy { zoom: 1.28; } .start-foot { zoom: 1.15; } }
-@media (min-width: 3000px) { :root { --z: 1.6; } .start-copy { zoom: 1.6; } }
+@media (min-width: 2200px) { :root { --z: 1.28; }  .start-foot { zoom: 1.15; } }
+@media (min-width: 3000px) { :root { --z: 1.6; }  }
 
 /* the Periodic Table docked beside a question: one column in what is left */
 html.qpt-dock .n-body:has(> :nth-child(2)) { display: grid; columns: auto; } html.qpt-dock :is(#tr-learn, #tr-lad, .hw .quiz, .ps-quiz:not(.exq), .exq, .exq .eq-part:has(.eq-box), .lecture .quiz, .watch, .lecture .formulas, .page:has(> .topic), .sim-sec) { grid-template-columns: minmax(0, 1fr); } html.qpt-dock .sheet { padding-left: 30px; padding-right: 30px; }
@@ -190,7 +189,7 @@ html.qpt-dock .n-body:has(> :nth-child(2)) { display: grid; columns: auto; } htm
   .page.rq .rq-head { grid-template-columns: minmax(0, 1fr); padding: 20px; background: linear-gradient(180deg, #bddcfb, #f4faff 60%, #fff); } .page.rq .rq-head > .qa { grid-column: 1; grid-row: auto; order: 1; max-height: 150px; } .page.rq .rq-tiles { order: 2; }
   .page.rq .rq-modes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .page.rq .rq-mode { padding: 10px; display: grid; grid-template-columns: minmax(0, 1fr); } .page.rq .rq-ico { height: 62px; grid-row: auto; margin-bottom: 4px; } .page.rq .rq-ico .qa { height: 54px; } .page.rq .rq-mode b { font-size: 15.5px; }
   .t-gate > .qa { height: 150px; }
-  .hm-olympiad.has-qa { padding-right: 20px; background: linear-gradient(180deg, #b9dcfb, #f4faff 220px, #fff); } .hm-olympiad.has-qa > .qa { position: static; width: 100%; height: 170px; margin-bottom: 8px; }
+
   .stage-head .page-head.has-qa { padding-bottom: 22px; } .stage-head .stage-meta { position: static; width: auto; margin: 14px 4px 0; }
   .lect-head.has-qa { grid-template-columns: minmax(0, 1fr); } .lect-head.has-qa > .qa { grid-column: 1; grid-row: auto; order: 1; max-height: 180px; } .lect-head.has-qa > .first-look { order: 2; padding: 16px 18px; }
   .sheet { padding-top: 22px; } .topic { grid-template-columns: minmax(0, 1fr); } .topic-no { min-height: 0; padding: 12px 16px; } .topic-no > .qa { max-height: 150px; margin-top: 0; } .topic-main { padding: 16px 16px 10px; } .topic-no b { font-size: 30px; }

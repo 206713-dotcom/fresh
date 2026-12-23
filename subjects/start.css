@@ -1,0 +1,114 @@
+/* Fresh: the start screen and the Menu, the same on every subject site (Chemistry, Biology, Sociology, Geography,
+   Mandarin, IELTS, Economics). Loaded after the site's own styles. A site sets --tone (its colour) and nothing else.
+   Left: a small label, the title, one sentence, one button, the stages. Right: the subject's own living picture.
+   Under it: one row of picture cards. Everything else is in the Menu (start.js). */
+.start.fst { --fst: var(--tone, #1673dc); --fst-ink: color-mix(in srgb, var(--fst) 24%, #0a1c2c); position: fixed; inset: 0; z-index: 80; display: block; margin: 0; overflow-x: hidden; overflow-y: auto; color: var(--fst-ink);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fst) 40%, #fff) 0, color-mix(in srgb, var(--fst) 22%, #fff) 36%, color-mix(in srgb, var(--fst) 7%, #fff) 100%); font-family: Jost, system-ui, sans-serif; }
+.start.fst[hidden] { display: none; }
+.start.fst::before { display: none; }
+.fst-in { position: relative; box-sizing: border-box; width: min(100%, 1240px); margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+
+/* the Menu button, at the top right of the start screen; .fst-mb is also used in the site's own bar */
+.fst-top { display: flex; justify-content: flex-end; padding-top: 16px; }
+.fst-mb { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px 0 15px; border: 1px solid #fff; border-radius: 999px; background: rgba(255, 255, 255, .82); color: var(--fst-ink); font: 500 16px/1 Jost, system-ui, sans-serif; cursor: pointer; }
+.fst-mb:hover, .fst-mb[aria-expanded="true"] { background: #fff; } .fst-mb svg { width: 19px; height: 19px; }
+
+.fst-main { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; min-height: calc(100vh - 230px); min-height: calc(100svh - 230px); padding: 4px 0 30px; }
+.fst-copy { display: grid; gap: 18px; justify-items: start; min-width: 0; }
+.fst-label { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.4; color: color-mix(in srgb, var(--fst) 62%, #04121f); }
+.start.fst h1 { margin: 0; font: 300 clamp(38px, 5.1vw, 68px)/1.06 Jost, system-ui, sans-serif; letter-spacing: -.02em; color: var(--fst-ink); text-wrap: balance; }
+.start.fst .fst-lede { margin: 0; max-width: 29em; text-wrap: pretty; font: 400 clamp(17px, 1.6vw, 20px)/1.5 "Source Serif 4", Georgia, serif; color: color-mix(in srgb, var(--fst-ink) 88%, #fff); }
+
+/* one main button: Start learning, or Carry on with the lesson's name */
+.fst-go { display: inline-flex; align-items: center; gap: 12px; box-sizing: border-box; max-width: 100%; min-height: 54px; margin-top: 6px; padding: 8px 26px; border-radius: 999px; background: var(--fst-ink); color: #fff; font: 500 18px/1.25 Jost, system-ui, sans-serif; text-decoration: none; }
+.fst-go:hover { background: color-mix(in srgb, var(--fst) 45%, #0a1c2c); color: #fff; } .fst-go svg { flex: none; width: 18px; height: 18px; }
+.fst-go span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fst-go b { font-weight: 500; } .fst-go i { font-style: normal; font-weight: 400; opacity: .86; } .fst-go i::before { content: "· "; }
+
+/* the stages or parts */
+.fst-ask { margin: 8px 0 -8px; font-size: 16px; font-weight: 500; color: var(--fst-ink); } .fst-ask button { min-height: 40px; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+.fst-pick { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 0; padding: 0; border: 0; min-width: 0; }
+.fst-pick a, .fst-pick button { display: inline-flex; flex-direction: column; justify-content: center; gap: 1px; min-height: 44px; box-sizing: border-box; padding: 7px 14px 8px; border: 1px solid rgba(255, 255, 255, .95); border-radius: 14px; background: rgba(255, 255, 255, .72); color: var(--fst-ink); font: 500 16.5px/1.25 Jost, system-ui, sans-serif; text-align: left; text-decoration: none; cursor: pointer; }
+.fst-pick a:hover, .fst-pick button:hover { background: #fff; color: var(--fst-ink); }
+.fst-pick b { font-weight: 500; white-space: nowrap; }
+.fst-pick small { font: 400 14px/1.3 Jost, system-ui, sans-serif; color: color-mix(in srgb, var(--fst-ink) 80%, #fff); }
+.fst-pick [aria-pressed="true"] { background: #fff; border-color: var(--fst-ink); box-shadow: inset 0 0 0 1px var(--fst-ink); }
+
+/* the living picture, with nothing on top of it, and one line under it */
+.fst-pic { display: grid; justify-items: center; gap: 6px; margin: 0; min-width: 0; }
+.fst-pic > canvas, .fst-pic > .fst-art { display: block; position: static; width: 100%; height: auto; aspect-ratio: 1.06; max-height: calc(100svh - 280px); touch-action: pan-y; }
+.fst-pic > .fst-art { display: grid; place-items: center; } .fst-pic > .fst-art > * { max-width: 100%; max-height: 100%; }
+.fst-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 2px; font-size: 16px; color: var(--fst-ink); }
+.fst-cap > b { min-width: 7.5em; font-weight: 500; text-align: center; } .fst-cap sub { font-size: .68em; }
+.fst-cap button { display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; border: 0; border-radius: 999px; background: none; color: inherit; font: 500 15.5px/1 Jost, system-ui, sans-serif; cursor: pointer; }
+.fst-cap button:hover { background: rgba(255, 255, 255, .8); } .fst-cap button svg { width: 18px; height: 18px; }
+.fst-cap .fst-word { padding: 0 12px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* one row of picture cards under the first screen */
+.fst-more { padding-top: 0; padding-bottom: 110px; } .fst-more:empty { display: none; }
+.fst-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.fst-card { display: flex; flex-direction: column; box-sizing: border-box; padding: 0 0 16px; border: 1px solid #fff; border-radius: 20px; overflow: hidden; background: rgba(255, 255, 255, .92); color: var(--fst-ink); font-family: Jost, system-ui, sans-serif; text-align: left; text-decoration: none; cursor: pointer; }
+.fst-card:hover { background: #fff; color: var(--fst-ink); }
+.fst-card .fst-cp { display: grid; place-items: center; height: 124px; margin-bottom: 12px; padding: 12px; background: color-mix(in srgb, var(--fst) 12%, #fff); }
+.fst-card .fst-cp > * { position: static !important; display: block; width: auto; height: auto; max-width: 100%; max-height: 100px; margin: 0; } .fst-card .fst-cp > svg { width: 100%; height: 100px; }
+.fst-card b { padding: 0 18px; font-size: 19px; font-weight: 500; line-height: 1.25; } .fst-card span:not(.fst-cp) { padding: 3px 18px 0; font-size: 15px; line-height: 1.4; color: color-mix(in srgb, var(--fst-ink) 82%, #fff); }
+
+/* the site's own bar, one row on every page: the stages, a few pages, search, Menu. Icons go first when room is short, then the pages (they are all in the Menu) */
+#bar.fst-bar { --fst: var(--tone, #1673dc); --fst-ink: color-mix(in srgb, var(--fst) 24%, #0a1c2c); position: sticky; top: 0; z-index: 50; box-sizing: border-box; display: flex; flex-flow: row nowrap; align-items: center; gap: 10px; height: 60px; min-height: 0; padding: 0 max(16px, calc((100% - 1720px) / 2)); }
+#bar.fst-bar[hidden] { display: none; }
+#bar.fst-bar > .tabs { flex: 0 1 auto; order: 0; display: flex; gap: 2px; min-width: 0; max-width: none; margin: 0; padding: 3px; overflow-x: auto; scrollbar-width: none; } #bar.fst-bar > .tabs::-webkit-scrollbar { display: none; }
+#bar.fst-bar > .tabs a { flex: none; min-height: 40px; box-sizing: border-box; padding: 7px 13px; font-size: 15.5px; white-space: nowrap; }
+#bar.fst-bar > .bar-links, #bar.fst-bar > .course-links { flex: none; order: 1; display: flex; flex-flow: row nowrap; gap: 0; width: auto; margin: 0; padding: 0; }
+#bar.fst-bar .tool { flex: none; display: inline-flex; flex-direction: row; align-items: center; gap: 7px; height: 40px; min-height: 40px; padding: 0 11px; font-size: 15.5px; white-space: nowrap; } #bar.fst-bar .tool svg { flex: none; width: 18px; height: 18px; } #bar.fst-bar .tool span { display: inline; font-size: inherit; line-height: 1.2; }
+#bar.fst-bar > .search { flex: 1 1 150px; order: 2; width: auto; min-width: 130px; max-width: 340px; margin: 0 0 0 auto; } #bar.fst-bar > .search input { height: 42px; text-overflow: ellipsis; }
+#bar.fst-bar > .fst-mb { order: 3; height: 42px; padding: 0 16px 0 13px; border: 1px solid color-mix(in srgb, var(--fst) 26%, #fff); background: #fff; color: var(--fst-ink); font-size: 16px; } #bar.fst-bar > .fst-mb svg { display: block; } #bar.fst-bar > .fst-mb[aria-expanded="true"] { background: var(--fst-ink); color: #fff; }
+#bar.fst-bar > .tabs:has(> :nth-child(6)) ~ .bar-links { display: none; }
+@media (max-width: 1360px) { #bar.fst-bar .tool:not(.fst-mb) svg { display: none; } #bar.fst-bar .tool:not(.fst-mb) { padding: 0 9px; } #bar.fst-bar > .tabs a { padding: 7px 11px; } }
+@media (max-width: 1040px) { #bar.fst-bar > .bar-links, #bar.fst-bar > .course-links { display: none; } }
+@media (max-width: 620px) {
+  #bar.fst-bar { position: relative; flex-wrap: wrap; gap: 8px; height: auto; padding: 8px 12px; }
+  #bar.fst-bar > .search { order: 0; flex: 1 1 0; max-width: none; } #bar.fst-bar > .search input { height: 44px; font-size: 16px; } #bar.fst-bar > .fst-mb { order: 1; height: 44px; }
+  #bar.fst-bar > .tabs { order: 2; flex: 1 1 100%; } #bar.fst-bar > .tabs a { flex: 1 0 auto; justify-content: center; }
+}
+
+/* the Menu: every page of the site under a few short headings */
+.fst-menu { --fst: var(--tone, #1673dc); --fst-ink: color-mix(in srgb, var(--fst) 24%, #0a1c2c); position: fixed; z-index: 220; top: 116px; right: 16px; box-sizing: border-box; display: grid; grid-template-columns: repeat(var(--n, 4), auto); gap: 6px 34px; max-width: calc(100vw - 32px); max-height: calc(100vh - 130px); max-height: calc(100dvh - 130px); overflow-y: auto; overscroll-behavior: contain; padding: 22px 26px 20px; border-radius: 20px; background: #fff; color: var(--fst-ink); box-shadow: 0 2px 4px rgba(10, 30, 50, .1), 0 24px 60px rgba(10, 30, 50, .24); font-family: Jost, system-ui, sans-serif; }
+.fst-menu[hidden] { display: none; }
+.fst-menu section { min-width: 0; } .fst-menu h2 { margin: 0 0 4px; padding: 0 10px; font: 500 15px/1.5 Jost, system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: color-mix(in srgb, var(--fst) 70%, #04121f); }
+.fst-menu a, .fst-menu button { display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; min-height: 40px; padding: 6px 10px; border: 0; border-radius: 10px; background: none; color: var(--fst-ink); font: 400 16.5px/1.3 Jost, system-ui, sans-serif; text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.fst-menu a:hover, .fst-menu button:hover { background: color-mix(in srgb, var(--fst) 9%, #fff); color: var(--fst-ink); }
+.fst-menu [aria-current] { background: color-mix(in srgb, var(--fst) 14%, #fff); font-weight: 500; }
+.fst-menu .snd::after { content: "off"; margin-left: auto; font-size: 14px; opacity: .75; } .fst-menu .snd[aria-pressed="true"]::after { content: "on"; }
+
+/* a note that opens over the page: what the picture shows, how the papers work, the band calculator */
+.fst-note { --fst: var(--tone, #1673dc); box-sizing: border-box; width: min(600px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto; margin: auto; padding: 28px 30px 26px; border: 0; border-radius: 24px; background: #fff; color: #12283b; box-shadow: 0 30px 80px rgba(10, 30, 50, .3); }
+.fst-note::backdrop { background: rgba(8, 24, 38, .42); }
+.fst-note h2 { margin: 0 44px 12px 0; font: 350 28px/1.2 Jost, system-ui, sans-serif; letter-spacing: 0; } .fst-note p { margin: 0 0 12px; font: 400 17px/1.55 "Source Serif 4", Georgia, serif; }
+.fst-x { position: absolute; right: 14px; top: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 26px; line-height: 1; cursor: pointer; } .fst-x:hover { background: #eef3f7; }
+.fst-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 400 15.5px/1.4 Jost, system-ui, sans-serif !important; } .fst-key span { display: inline-flex; align-items: center; gap: 7px; } .fst-key i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.fst-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; } .fst-chips button { min-height: 40px; padding: 0 15px; border: 1px solid #c9d5df; border-radius: 999px; background: #fff; color: #12283b; font: 500 15.5px/1 Jost, system-ui, sans-serif; cursor: pointer; } .fst-chips button:hover { border-color: #12283b; }
+.fst-chips .is-on, .fst-chips [aria-pressed="true"] { border-color: #12283b; background: #12283b; color: #fff; } .fst-chips sub { font-size: .7em; }
+
+.fst a:focus-visible, .fst button:focus-visible, .fst-menu a:focus-visible, .fst-menu button:focus-visible, .fst-mb:focus-visible, .fst-note button:focus-visible { outline: 3px solid var(--fst-ink, #12283b); outline-offset: 2px; }
+
+@media (max-width: 1240px) { .fst-menu { gap: 6px 14px; } }
+@media (max-width: 1420px) { .fst-pick:has(> button:nth-child(3)):has(> :nth-child(4):last-child) { display: grid; grid-template-columns: auto auto; } }
+@media (max-width: 860px) {
+  .fst-main { grid-template-columns: minmax(0, 1fr); gap: 22px; min-height: 0; padding-bottom: 34px; }
+  .fst-pic { width: min(100%, 460px); margin: 0 auto; } .fst-pic > canvas, .fst-pic > .fst-art { max-height: none; }
+  .fst-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .fst-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+}
+@media (max-width: 620px) {
+  .fst-top { padding-top: 12px; } .fst-copy { gap: 14px; } .fst-go { width: 100%; justify-content: center; }
+  .fst-label { font-size: 15px; } .fst-pick { width: 100%; } .fst-pick a, .fst-pick button { min-height: 46px; padding: 6px 14px; } .fst-pick:has(> :nth-child(4):last-child) { display: grid; grid-template-columns: 1fr 1fr; } .fst-pick.is-words small { display: none; }
+  .fst-card .fst-cp { height: 96px; } .fst-card .fst-cp > * { max-height: 74px; } .fst-card .fst-cp > svg { height: 74px; } .fst-card b { padding: 0 14px; font-size: 17px; } .fst-card span:not(.fst-cp) { padding: 3px 14px 0; font-size: 14px; }
+  .fst-cap .fst-word { padding: 0 9px; } .fst-cap > b { min-width: 6.4em; } .fst-cap button { padding: 0 5px; }
+  .fst-menu { left: 10px !important; right: 10px !important; max-width: none; padding: 18px 12px; } .fst-menu a, .fst-menu button { min-height: 44px; white-space: normal; }
+  .fst-note { padding: 24px 20px 22px; }
+}
+@media (min-width: 1800px) {
+  .fst-in { width: min(88vw, 2100px); } .start.fst h1 { font-size: clamp(68px, 3.9vw, 104px); } .start.fst .fst-lede { font-size: 25px; } .fst-label { font-size: 20px; } .fst-copy { gap: 24px; }
+  .fst-go { min-height: 64px; padding: 8px 34px; font-size: 22px; } .fst-pick a, .fst-pick button { padding: 11px 22px 12px; font-size: 20px; } .fst-pick small { font-size: 17px; } .fst-cap { font-size: 19px; } .fst-mb { height: 50px; font-size: 18px; }
+  .fst-card .fst-cp { height: 180px; } .fst-card .fst-cp > * { max-height: 154px; } .fst-card .fst-cp > svg { height: 154px; } .fst-card b { font-size: 23px; } .fst-card span:not(.fst-cp) { font-size: 18px; } .fst-cards { gap: 24px; }
+}
+@media (prefers-reduced-motion: no-preference) { .fst-card, .fst-go, .fst-pick a { transition: background .18s; } }

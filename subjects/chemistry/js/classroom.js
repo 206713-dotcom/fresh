@@ -808,30 +808,6 @@ Any questions, just reply to this email.` });
 
 
   /* =====================================================================
-     "ARE YOU A TEACHER?" NUDGE on the start screen
-     ===================================================================== */
-  function nudge() {
-    const old = $('.t-nudge'); if (old) old.remove(); $$('.start-top .tool[href="#teach"]').forEach(b => b.classList.remove('is-nudge'));
-    const h = location.hash.slice(1); if (h && h !== 'start') return;
-    const snooze = store.get('gc.tnudge', 0); if (snooze === 'done' || Date.now() < snooze) return;
-    const btn = $('.start-top .tool[href="#teach"]'), top = btn && btn.closest('.start-top'); if (!btn || !btn.offsetParent) return;
-    if (html.classList.contains('intro') || (window.GCIntro && window.GCIntro.playing) || $('.rv') || $('.lt-pop') || $('.tut') || $('#science-loading:not([hidden])')) { if (++nudgeTries < 40) nudgeLater(2500); return; }
-    const r = btn.getBoundingClientRect(), R = top.getBoundingClientRect(), W = Math.min(290, R.width - 24), left = Math.max(12, r.right - R.left - W);
-    const n = document.createElement('div'); n.className = 't-nudge'; n.setAttribute('role', 'dialog'); n.setAttribute('aria-label', 'For teachers');
-    const tip = Math.max(10, Math.min(W - 24, W - (r.left + r.width / 2 - R.left - left) - 7));
-    n.style.cssText = `left:${left}px;top:${r.bottom - R.top + 14}px;width:${W}px;--tip:${tip}px`;
-    n.innerHTML = `<button type="button" class="x" aria-label="Close" data-n="x">×</button><span class="k">Are you a teacher?</span><b>Set homework in 2 minutes 👩‍🏫</b>
-      <p>Pick lectures, send one link through Google Classroom, and see the whole class's results question by question, without names. Free, no sign-up.</p>
-      <div class="row"><a class="go" href="#teach" data-n="go">Try it now ${ARROW}</a><button type="button" class="later" data-n="later">Not now</button></div>`;
-    top.appendChild(n); btn.classList.add('is-nudge');
-    n.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; const a = b.dataset.n;
-      store.set('gc.tnudge', a === 'go' ? 'done' : Date.now() + (a === 'x' ? 3 : 1) * 86400000); n.remove(); btn.classList.remove('is-nudge'); });
-  }
-  let nudgeT = 0, nudgeTries = 0; const nudgeLater = ms => { clearTimeout(nudgeT); nudgeT = setTimeout(nudge, ms); };
-  window.addEventListener('gc-view', () => { const n = $('.t-nudge'); if (n && location.hash.slice(1) && location.hash.slice(1) !== 'start') n.remove(); nudgeLater(2600); });
-  window.addEventListener('gc-intro-done', () => nudgeLater(2600)); window.addEventListener('resize', () => { if ($('.t-nudge')) nudgeLater(200); }); nudgeLater(3200);
-
-  /* =====================================================================
      THE TEACHER TUTORIAL
      ===================================================================== */
   const ui = s => `<span class="ui">${s}</span>`, uil = s => `<span class="ui l">${s}</span>`;
