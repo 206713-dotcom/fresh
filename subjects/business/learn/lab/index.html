@@ -282,7 +282,8 @@ html.dark .lab-reset { color: #10201a; }
   .lab-b-dots i { width: 3.5px; height: 3.5px; }
 }
 </style>
-<link rel="stylesheet" href="look.css?v=2">
+<link rel="stylesheet" href="look.css?v=3">
+<link rel="stylesheet" href="../site/rooms.css?v=1">
 </head>
 <body>
 <nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
@@ -327,7 +328,7 @@ html.dark .lab-reset { color: #10201a; }
 </main>
 
 <script defer src="lab.js?v=lab-13"></script>
-<script defer src="../site/art.js?v=1"></script>
-<script>addEventListener('DOMContentLoaded', function () { var h = document.querySelector('.lab-head'), A = window.BizArt; if (!h || !A) return; var r = document.createElement('div'); r.className = 'lab-room'; r.setAttribute('aria-hidden', 'true'); r.innerHTML = A.pic('l1-1'); h.append(r); });</script>
+<script defer src="../site/rooms.js?v=1"></script>
+<script>addEventListener('DOMContentLoaded', function () { var h = document.querySelector('.lab-head'), A = window.BizRooms; if (!h || !A) return; h.classList.add('page-head'); h.insertAdjacentHTML('afterbegin', A.band('shop')); });</script>
 </body>
 </html>

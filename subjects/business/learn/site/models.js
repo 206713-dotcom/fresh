@@ -194,7 +194,7 @@
     /* Beside the chart the control rail is tall (ten controls), so the chart grows to fill its column instead of
        leaving half the panel empty; stacked on a phone it keeps its own height. */
     const rail = body.querySelector('.ctl');
-    const ch = (body.clientWidth || 0) > 700 ? Math.max(340, Math.min(620, rail.offsetHeight - 64)) : 340;
+    const ch = (body.clientWidth || 0) > 700 && rail.offsetTop < c.offsetTop + 60 ? Math.max(340, Math.min(620, rail.offsetHeight - 64)) : 340;
     const { g, w, h } = cv(c, ch);
     const sh = [0, 0, 0, 0, 0, 0], rg = { lo: -10000, hi: 12000 };
     const MON = CF_LABELS;

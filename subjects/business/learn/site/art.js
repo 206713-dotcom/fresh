@@ -103,7 +103,7 @@
   const view = document.getElementById('view'); if (!view || !window.MutationObserver) return;
   const dress = () => view.querySelectorAll('.page-head:not(.has-qa), .bt-head:not(.has-qa)').forEach(h => {
     let at = ''; try { at = decodeURIComponent(location.hash.slice(1)); } catch (e) { }
-    h.classList.add('page-head', 'has-qa'); h.insertAdjacentHTML('afterbegin', forHash(at));
+    h.classList.add('page-head', 'has-qa'); if (window.BizRooms) h.classList.add('has-band'); h.insertAdjacentHTML('afterbegin', window.BizRooms ? BizRooms.forHash(at) : forHash(at));
   });
   dress(); new MutationObserver(dress).observe(view, { childList: true, subtree: true });
 })();

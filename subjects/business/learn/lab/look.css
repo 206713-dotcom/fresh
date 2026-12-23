@@ -35,3 +35,4 @@ html :is(button, a):focus-visible { outline: 3px solid #efc55a; outline-offset: 
   html :is(.lab-g-row, .lab-read, .lab-guide, .lab-budget) { font-size: 17px; } html :is(.lab-g-why, .lab-guide-oc, .lab-r-ticks, .lab-guide-kicker, .lab-guide-head) { font-size: 15.5px; }
   html .lab-card { width: min(540px, calc(100% - 24px)); font-size: 18px; } html :is(.lab-card-lead, .lab-refuse, .lab-oc, .lab-wages-note, .lab-working, .lab-decoy-title, .lab-choice) { font-size: 17px; }
 }
+@media (min-width: 1001px) { html .lab-head.page-head { padding-right: 66%; } html .lab-head.page-head p { color: #10261d; } }

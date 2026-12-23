@@ -65,7 +65,7 @@
       g.clearRect(0, 0, w, h);
       const small = w < 480, top = 8, gh = (h - 16) / 3;
       /* Right-hand reserve keeps the value label inside the canvas even when a bar is at full scale. */
-      const x0 = small ? 24 : 140, rpad = small ? 8 : 12, res = small ? 56 : 62;
+      const x0 = small ? 24 : 158, rpad = small ? 8 : 12, res = small ? 56 : 62;
       const maxW = Math.max(40, w - x0 - rpad - res), barH = small ? 22 : 24;
       measures().forEach((d, i) => {
         const gy = top + i * gh, mid = gy + gh / 2, r = cm(d.a, d.b), win = r > 0 ? 'A' : r < 0 ? 'B' : '';
