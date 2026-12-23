@@ -4,7 +4,7 @@ import {renderEquippedAvatar,equippedItemsDescription} from './game-avatar.js';
 import {teamState,GAME_QUESTIONS,teamScore} from './team-rooms.js?v=open1';
 import {localPreview,primaryLocalUid} from './local-preview.js';
 import {crateOdds, gearQuantities, gearResalePrice} from './shared/gear-crates.js';
-import {pic, UNIT_ART} from './pq-art.js?v=2';
+import {pic, stage, UNIT_ART} from './pq-art.js?v=3';
 import {codeHTML} from './pq-look.js?v=1';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ownedItem(wallet,slot){return itemById(wallet?.equipped?.[slot]);}
@@ -68,7 +68,7 @@ export function gameShopHTML(tab = 'closet', crateId = 'helmet', style = 'boy') 
   if(s.error)return `<div class="panel"><h2>GIS Points unavailable</h2><p class="feedback bad">${e(s.error)}</p></div>`;
   const quantities = gearQuantities(w);
   const crate = CRATES.find(c => c.id === crateId) || CRATES[0];
-  return `<header class="pq-head low"><div class="pq-head-in"><div><h1>Game Zone</h1><p>Open crates with the GIS Points you earn, dress your character, or play a two-person quiz.</p></div>${pic('joystick','pq-head-art')}</div></header>
+  return `<header class="pq-head is-stage low"><div class="pq-head-in"><div><h1>Game Zone</h1><p>Open crates with the GIS Points you earn, dress your character, or play a two-person quiz.</p></div>${stage(['dice','joystick','trophy'])}</div></header>
     ${localPreview?'':'<div class="coin-sync-actions"><button type="button" class="btn btn-primary" data-sync-coins="1">Sync earned GIS Points</button><span class="muted">Each completed activity earns GIS Points once.</span></div>'}
     ${s.rewardError?`<div class="feedback bad coin-reward-warning">GIS Points aren't syncing yet: ${e(s.rewardError)} <strong>Your lesson progress is still saved.</strong></div>`:''}
     <div class="game-tabs" role="group" aria-label="Game Zone sections"><button type="button" data-game-tab="closet" aria-pressed="${tab==='closet'}" class="${tab==='closet'?'selected':''}">My character</button><button type="button" data-game-tab="crates" aria-pressed="${tab==='crates'}" class="${tab==='crates'?'selected':''}">Cosmetic crates</button><button type="button" data-game-tab="teams" aria-pressed="${tab==='teams'}" class="${tab==='teams'?'selected':''}">Team games</button></div>
@@ -150,7 +150,7 @@ export function checkpointHTML(group, lessons, answers, result, lessonsDone, uni
       ${result && !right ? `<button type="button" class="text-link" data-lesson="${from + Math.floor(i / 2)}">Go back to Lesson ${from + Math.floor(i / 2) + 1}: ${e(lesson.title)}</button>` : ''}
     </div>`;
   };
-  return `<header class="pq-head low"><div class="pq-head-in"><div><nav class="pq-crumb" aria-label="You are here"><a href="#learn" data-nav="learn">Lessons</a><span aria-hidden="true">›</span><button type="button" data-unit="${group}">${e(unitTitle ?? `Unit ${group + 1}`)}</button></nav><h1>Checkpoint ${group + 1}</h1><p>Eight questions on lessons ${from + 1} to ${from + 4}.${intro}</p></div>${pic(UNIT_ART[group] ?? 'quiz', 'pq-head-art')}</div></header>
+  return `<header class="pq-head is-stage low"><div class="pq-head-in"><div><nav class="pq-crumb" aria-label="You are here"><a href="#learn" data-nav="learn">Lessons</a><span aria-hidden="true">›</span><a href="#unit/${group + 1}">${e(unitTitle ?? `Unit ${group + 1}`)}</a></nav><h1>Checkpoint ${group + 1}</h1><p>Eight questions on lessons ${from + 1} to ${from + 4}.${intro}</p></div>${stage(['quiz', UNIT_ART[group] ?? 'quiz', 'trophy'])}</div></header>
     <section class="panel checkpoint-panel">${summary}<div class="checkpoint-questions">${questions.map(question).join('')}</div>
     ${result ? '' : `<div class="checkpoint-actions"><button type="button" class="btn btn-primary" data-action="checkpoint-submit" ${answers.some(x => x === null) ? 'disabled' : ''}>Check my answers</button><span class="muted">${answers.filter(x => x !== null).length} of ${questions.length} answered</span></div>`}
     </section>`;

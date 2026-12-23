@@ -2,7 +2,7 @@
    line, as large as the screen. The programs are real Python (the turtle module): the picture is worked out from the same numbers.
    The number in the last line is the student's to change: drag across the picture and the code and the drawing follow.
      scene()       the picture's HTML            mount(el)   starts it (again each time the page is drawn)            show(on)  runs or rests it */
-import {pen} from './pq-art.js?v=2';
+import {pen} from './pq-art.js?v=3';
 
 const INK = {dark: ['#3b9bff', '#ffd54a', '#ff7ab8', '#f5f5f7'], light: ['#1668d8', '#e79a00', '#e0317f', '#23262d']};
 // [lines of code, least and most of the number, where it starts, the walk]; # marks the number
