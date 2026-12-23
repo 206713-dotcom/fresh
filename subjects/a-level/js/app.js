@@ -88,7 +88,7 @@ window.AL_START = at => {
     save(v => { v.last[s.id] = id; });
     const secs = []; for (const b of g.b) { if (b[0] === 'h2') secs.push({ h: b[1], b: [] }); else if (secs.length) secs[secs.length - 1].b.push(b); else secs.push({ h: '', b: [b] }); }
     let no = 0; for (const x of secs) if (x.h) x.n = ++no;
-    const nav = me.t.lessons, asks = g.c.length + g.q.length + g.e.length, code = s.code.split(' ')[0];
+    const nav = me.t.lessons, asks = g.c.length + g.q.length + g.e.length, code = s.code.split(' and ')[lv === 'A2' ? 1 : 0] || s.code;
     const toc = [...secs.map((x, i) => x.h && [`n${i + 1}`, `${x.n}`, x.h]).filter(Boolean), ['watch', '', 'Watch out'], ['marks', '', 'What earns the marks'], ['check', '', 'Check yourself']].map(([to, n, t]) => `<button type="button" data-to="${to}">${n ? `<i>${n}</i>` : ''}<span>${rich(t)}</span></button>`).join('');
     const end = (l, w) => l ? `<a class="${w === 'Next' ? 'fwd' : ''}" href="#a-level/${l.id}"><small>${w} lesson</small>${esc(l.id)} ${rich(l.title)}</a>` : '';
     main.innerHTML = `<div class="lesson${lv === 'A2' ? ' a2' : ''}">
