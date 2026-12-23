@@ -79,7 +79,7 @@ function question() {
   const it = st.items[st.at], q = it.q, topic = T.find(t => t.id === it.t), pick = st.answers[st.at];
   return `<div class="page"><section class="card panel quiz ts-live">
     <div class="quiz-top"><span class="chip s-${topic.strand}">${esc(topic.id)} · ${esc(topic.title)}</span><span>Question ${st.at + 1} of ${st.items.length}</span>${st.mins ? '<span class="ts-clock" id="ts-clock" aria-live="off"></span>' : ''}</div>
-    <div class="dots" aria-hidden="true">${st.items.map((_, k) => `<i class="${st.answers[k] != null ? 'past' : ''} ${k === st.at ? 'now' : ''}"></i>`).join('')}</div>
+    <div class="dots" aria-label="${st.answers.filter(a => a != null).length} of ${st.items.length} answered" role="img">${st.items.map((_, k) => `<i class="${st.answers[k] != null ? 'past' : ''} ${k === st.at ? 'now' : ''}"></i>`).join('')}</div>
     <h2 class="q-text">${inline(q.q).replace(/\n/g, '<br>')}</h2>${q.code ? `<figure class="code"><figcaption>data</figcaption><pre><code>${esc(q.code)}</code></pre></figure>` : ''}
     <div class="options" role="radiogroup">${q.options.map((o, k) => `<button type="button" role="radio" aria-checked="${pick === k}" class="option ${pick === k ? 'picked' : ''}" data-ans="${k}"><span class="letter">${'ABCD'[k]}</span><span>${inline(o)}</span></button>`).join('')}</div>
     <div class="row"><button class="btn ghost" type="button" data-move="-1" ${st.at ? '' : 'disabled'}>Back</button>

@@ -215,6 +215,7 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - `ck` in a note (data/topics/*.json) is the number of the quiz question shown under it as a Quick check; add quiz questions at the end so these keep pointing at the right one.
 
 ### Coordinated Science (subjects/coordinated-science)
+- In Chemistry's page format (Linze's choice, December 2026): cs.css is the base, subjects/format.css the shared format, calm.css its own colour and small-screen rules (loaded last). The three sciences are the stages (`#/bio`, `#/chem`, `#/phys`), each a page of topic blocks; a topic page then holds its lessons as cards. Pictures are drawn in art.js, and each lesson's one sentence is in firsts.js (add one with a new lesson). The Core/Extended switch stays in the bar. Raise the `?v=` in index.html and in the file that imports it together.
 - New questions and worked examples are only ever added at the end of each list: saved answers are keyed by topic and position (`fresh:coordsci:v1`). Supplement items are marked `sup`. That includes worked examples, or Core students see them. Every lesson has at least 6 multiple-choice and 2 written questions, and each new written question has a `model` answer that the key-word marker gives full marks (`node --test tests/coordinated-science.test.mjs`). Unfinished written answers are kept in `fresh:coordsci:drafts:v1`.
 
 ### Figures in the lessons (figs/)

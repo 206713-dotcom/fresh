@@ -97,6 +97,6 @@ export const art = (id, cls = 'qa') => `<svg class="${cls}" viewBox="${BOX[keyOf
 /** Two or three drawings side by side, for a page about more than one topic. */
 export const artRow = (...ids) => `<div class="qa is-row" aria-hidden="true">${ids.map(id => art(id, '')).join('')}</div>`;
 
-/** The top of a page: where you are, then a white card with the title, one sentence and a drawing (../format.css). bare: the page has its own trail. */
-export const pageHead = ({s = '', crumbs = null, bare = false, kick = '', h, p = '', pic, more = ''}) => `${bare || !crumbs ? '' : `<nav class="crumbs" aria-label="You are here"><a href="#/">Coordinated Science</a>${crumbs.map(([l, u]) => `<span>${u ? `<a href="${u}">${l}</a>` : l}</span>`).join('')}</nav>`}
-  <header class="page-head has-qa${s ? ` s-${s}` : ''}">${pic}${kick ? `<p class="kicker">${kick}</p>` : ''}<h1>${h}</h1>${p ? `<p>${p}</p>` : ''}${more}</header>`;
+/** The top of a page: where you are, then a white card with the title, one sentence and a drawing (../format.css). bare: the page has its own trail. slim: lower, so the questions below come sooner. */
+export const pageHead = ({s = '', crumbs = null, bare = false, kick = '', h, p = '', pic, more = '', slim = false}) => `${bare || !crumbs ? '' : `<nav class="crumbs" aria-label="You are here"><a href="#/">Coordinated Science</a>${crumbs.map(([l, u]) => `<span>${u ? `<a href="${u}">${l}</a>` : l}</span>`).join('')}</nav>`}
+  <header class="page-head has-qa${s ? ` s-${s}` : ''}${slim ? ' is-slim' : ''}">${pic}${kick ? `<p class="kicker">${kick}</p>` : ''}<h1>${h}</h1>${p ? `<p>${p}</p>` : ''}${more}</header>`;

@@ -243,7 +243,7 @@ function topicPage() {
   if (route.tab === 'learn') return lesson(t);
   const [h, p] = TABS[route.tab];
   return `<div class="page s-${t.strand}">
-    ${pageHead({s: t.strand, crumbs: topicCrumbs(t, [h]), kick: `${t.id} ${esc(t.title)}`, h, p, pic: art(t.id)})}
+    ${pageHead({s: t.strand, crumbs: topicCrumbs(t, [h]), kick: `${t.id} ${esc(t.title)}`, h, p, pic: art(t.id), slim: true})}
     <div class="subbar"><nav class="switch" aria-label="Ways to practise ${esc(t.title)}"><a href="${href('topic', t.id)}">Lessons</a>${Object.entries(TABS).map(([k, x]) => `<a href="${href('topic', t.id, k)}"${route.tab === k ? ' class="is-on" aria-current="page"' : ''}>${x[0].replace(' questions', '')}</a>`).join('')}</nav>
       ${route.tab === 'practice' ? lessonPick(t, 'practice', x => qIdx(t).some(i => t.questions[i].sub === x.id)) : route.tab === 'written' ? lessonPick(t, 'written', x => wIdx(t).some(i => t.written[i].sub === x.id)) : ''}</div>
     ${route.tab === 'practice' ? practice(t) : route.tab === 'written' ? written(t) : cards(t)}
@@ -329,7 +329,7 @@ function practice(t) {
   const sub = t.subtopics.find(x => x.id === q.sub);
   return `<section class="card panel quiz">
     <div class="quiz-top"><span class="chip">${esc(q.sub)} ${esc(sub?.title || '')}</span>${q.sup ? `<span class="chip chip-sup">Extended</span>` : ''}<span>Question ${z.at + 1} of ${z.order.length}${mastered ? ' · <em>mastered</em>' : ''}</span></div>
-    <div class="dots" aria-hidden="true">${z.order.map((_, k) => `<i class="${k < z.at ? 'past' : k === z.at ? 'now' : ''}"></i>`).join('')}</div>
+    <div class="meter" aria-hidden="true"><i style="--v:${pct(z.at + 1, z.order.length)}%"></i></div>
     <h2 class="q-text">${inline(q.q).replace(/\n/g, '<br>')}</h2>${codeBlock(q.code, 'data')}
     <div class="options" role="radiogroup">${q.options.map((o, k) => {
       const state = z.solved && k === q.correct ? 'right' : z.wrong.includes(k) ? 'wrong' : z.choice === k ? 'picked' : '';

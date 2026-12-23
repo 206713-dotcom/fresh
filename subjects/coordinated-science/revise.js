@@ -283,4 +283,3 @@ export function mountRevise(root, TOPICS, weakTopics, earn) {
   paint();
 }
 
-export function dueCount(TOPICS) { return build(TOPICS).filter(isDue).length; }
