@@ -55,8 +55,8 @@ const EconLessonChecks = (() => {
 
   function recall(points, escape) {
     if (!points.length) return '';
-    return '<div class="lesson-recall"><h3>Recall the key points</h3><p>Say or write each answer before revealing it.</p>' +
-      points.map(([label, answer]) => '<details><summary>' + escape('What should you remember about ' + label + '?') +
+    return '<div class="lesson-recall"><h3>Recall the key points</h3><p>Say or write what you know, then open each one to check.</p>' +
+      points.map(([label, answer]) => '<details><summary>' + escape(label) +
         '</summary><p>' + escape(answer) + '</p></details>').join('') + '</div>';
   }
 

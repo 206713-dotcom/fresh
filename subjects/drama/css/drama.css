@@ -24,8 +24,9 @@
 .tabs .tab-cases { --hue: var(--clay); }
 @media (min-width: 981px) and (max-width: 1640px) { .bar { gap: 8px; } .bar .tool svg { display: none; } }
 @media (min-width: 981px) and (max-width: 1520px) { .bar .tool[data-tool="diagrams"], .bar .tool[data-tool="flashcards"] { display: none; } .bar .search { min-width: 130px; } }   /* what is hidden here is on the Drama page too */
-@media (min-width: 981px) and (max-width: 1250px) { .bar .tool[data-tool="glossary"] { display: none; } .bar .search { min-width: 110px; } }
-@media (min-width: 981px) and (max-width: 1120px) { .bar .tool[href*="key-notes"] { display: none; } }
+@media (min-width: 981px) and (max-width: 1340px) { .bar .tool[data-tool="glossary"] { display: none; } .bar .search { min-width: 110px; } }
+@media (min-width: 981px) and (max-width: 1200px) { .bar .tool[href*="key-notes"] { display: none; } }
+@media (min-width: 981px) and (max-width: 1020px) { .bar .search { min-width: 100px; } }
 #view > .page > .crumbs, #view > .page > .crumbs a, #view .page-head > .kicker { color: #4a2a59; }
 .notes a.ln, .fb a.ln, a.ln { font: 500 .84em/1 var(--display); padding: 2px 7px; border-radius: 6px; background: var(--tint); white-space: nowrap; }
 
