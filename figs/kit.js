@@ -14,7 +14,7 @@
      labels   f.label(x,y,text,{at:[lx,ly], al, d:'what it means'}): tap shows d under the figure; "Hide labels" turns them into a quiz
      controls f.slider({l,min,max,step,v,u,fmt,on}) f.choice({l,o:[..],v,on}) f.btn(text,on) f.steps([..],on) f.drag(el,{on,x,y,key})
      words    f.order({items: [{w, en, why}]}) tiles into a line, f.find({text: '… [[0:words]] …', qs: [{q, a, why}]}) tap the evidence, f.grow({q, parts: [[label, words, what it adds]]}) an answer
-              built up, f.match({pairs: [[left, right, why]]}), f.sorter({g: [groups], items: [[card, group number, why]]}) and f.trace([lines of code], [[line, {variables}, output, what happens]]), for figures without h
+              built up, f.match({pairs: [[left, right, why]]}), f.sorter({g: [groups], items: [[card, group number, why]]}), f.cards({g, items, view}) the same with a drawing that answers and f.trace([lines of code], [[line, {variables}, output, what happens]]), for figures without h
      output   f.out(html) writes the line under the figure
      motion   f.loop(fn(t,dt)): runs only while the figure is on screen, with Pause; still for reduced motion until Play is pressed
      helpers  f.C (colours) f.clamp f.lerp f.fx(n,dp) f.rand(seed) f.clear(g) f.set(el,a) f.pt(evt) f.done(fn) (run on leaving)
@@ -92,6 +92,7 @@
     if (!spec) { holder.innerHTML = '<p class="ffg-miss">This diagram did not load.</p>'; return () => { }; }
     const H = spec.h || 0, n = ++uid, stops = [], labels = [];
     if (SUBJ[spec.s]) { holder.style.setProperty('--accent', `var(--fresh-fig-accent, ${SUBJ[spec.s][1]})`); holder.style.setProperty('--tint', `var(--fresh-fig-tint, ${SUBJ[spec.s][1]}1c)`); }
+    if (spec.s === 'mandarin') holder.style.setProperty('--font', "system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif");   // Jost draws the pinyin letters ā ī ō wrongly
     holder.classList.toggle('is-sim', spec.k === 'sim');
     holder.innerHTML = `<figcaption class="ffg-head"><span class="ffg-kind">${spec.k === 'sim' ? 'Try it' : 'Diagram'}</span><b>${esc(spec.t)}</b><span class="ffg-tools"></span></figcaption>
       <div class="ffg-stage"></div><div class="ffg-ctl"></div><p class="ffg-out" aria-live="polite"></p>${spec.c ? `<p class="ffg-cap">${spec.c}</p>` : ''}`;
@@ -144,7 +145,7 @@
         (o.yt || []).forEach(v => { shape('line', { x1: x, x2: x + w, y1: Y(v), y2: Y(v) }, { stroke: C.faint, 'stroke-width': 1 }, g); f.text(x - 6, Y(v) + 4.5, o.yf ? o.yf(v) : fx(v), { al: 'end', cls: 'sm mute' }, g); });
         (o.xt || []).forEach(v => f.text(X(v), y + h + 18, o.xf ? o.xf(v) : String(v), { al: 'middle', cls: 'sm mute' }, g));
         shape('path', { d: `M${x} ${y}V${y + h}H${x + w}` }, { stroke: C.ink2 }, g);
-        if (o.yl) f.text(x - (o.lx || 0), y - 10, o.yl, { cls: 'sm b' }, g);
+        if (o.yl) f.text(x - (o.lx || 0), y - 15, o.yl, { cls: 'sm b' }, g);
         if (o.xl) f.text(x + w, y + h + 37, o.xl, { cls: 'sm b', al: 'end' }, g);
         const path = pts => pts.map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join('');
         return { g, X, Y, path, line: (pts, a, q) => shape('path', { d: path(pts) }, Object.assign({ 'stroke-width': 2.6 }, a), q || g) };
@@ -152,7 +153,7 @@
       /* a rounded box with words in the middle (\n for a new line); returns {g, r, t} */
       tile(x, y, w, h, s, a, p) {
         a = a || {}; const g = mk('g', {}, p), r = shape('rect', { x, y, width: w, height: h, rx: a.rx == null ? 10 : a.rx }, { fill: a.fill || C.soft, stroke: a.stroke || C.line, 'stroke-width': a.sw || 1.4 }, g);
-        const n = String(s).split('\n').length, t = f.text(x + w / 2, y + h / 2 + 5 - (n - 1) * 8.6, s, { al: 'middle', cls: a.cls || '', fill: a.ink }, g);
+        const n = String(s).split('\n').length, t = f.text(x + w / 2, y + h / 2 + 5 - (n - 1) * 8.6, s, { al: 'middle', cls: a.cls || 'in', fill: a.ink }, g);
         return { g, r, t, say(v) { const m = String(v).split('\n').length; t.setAttribute('y', y + h / 2 + 5 - (m - 1) * 8.6); f.say(t, v); } };
       },
       el(tag, cls, html, p) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; (p || box).appendChild(e); return e; },
@@ -190,6 +191,19 @@
         function pick(k) { const it = o.items[i]; if (!it) return; if (k !== it[1]) { fresh = false; B[k].classList.add('no'); f.out(`<b>Not ${esc(o.g[k])}.</b> ${o.hint || 'Think again.'}`); return; } if (fresh) right++; G[k].parentNode.hidden = false; G[k].insertAdjacentHTML('beforeend', `<div class="dim">${it[0]}</div>`); f.out(`<b>Yes, ${esc(o.g[k])}.</b> ${it[2]}`); i++; show(); }
         show();
       },
+      /* a sorter with a picture: view(box, item, done) draws the card, and again once it is answered. g and items as in sorter, and each item may hold more for the picture */
+      cards(o) {
+        let i = 0, right = 0, fresh = true, end = false; const n = f.el('div', 'lbl'), pic = f.el('div'), row = f.el('div', 'row gap');
+        const B = o.g.map((g, k) => { const b = f.el('button', 'chip', g, row); b.type = 'button'; b.addEventListener('click', () => pick(k)); return b; });
+        const nx = f.btn('Next card', () => { i++; end = i >= o.items.length; if (end) { i = 0; right = 0; } show(); });
+        const show = () => { fresh = true; n.textContent = `Card ${i + 1} of ${o.items.length}`; o.view(pic, o.items[i], false, i); B.forEach(b => { b.className = 'chip'; b.disabled = false; }); nx.hidden = true; f.out(o.ask || ''); };
+        function pick(k) {
+          const it = o.items[i], g = b => b.replace(/<[^>]+>/g, '').trim(); if (k !== it[1]) { fresh = false; B[k].classList.add('no'); f.out(`<b>Not “${g(o.g[k])}”.</b> ${o.hint || 'Think again.'}`); return; }
+          if (fresh) right++; B.forEach((b, j) => { b.className = 'chip' + (j === k ? ' ok' : ''); b.disabled = true; }); o.view(pic, it, true, i); const last = i === o.items.length - 1;
+          f.out(`<b>Yes: ${g(o.g[k])}.</b> ${it[2]}${last ? ` <b>${right} of ${o.items.length} first time.</b>` : ''}`); nx.textContent = last ? 'Start again' : 'Next card'; nx.hidden = false;
+        }
+        show();
+      },
       /* put tiles in order: items [{w: [tiles in the right order], en: 'what it should say', why, alt: [other right orders]}, …]; o.zh for Chinese, o.join between tiles */
       order(o) {
         let i = 0, got = []; const q = f.el('div'), line = f.el('div', 'row line gap'), bank = f.el('div', 'row gap'), join = o.join == null ? (o.zh ? '' : ' ') : o.join, z = o.zh ? ' zh' : '';
@@ -221,7 +235,7 @@
       /* an answer built a sentence at a time: parts [[label, words, what it adds], …]; o.q is the question, o.cls the look of the words */
       grow(o) {
         if (o.q) f.el('div', 'big', o.q); const box = f.el('div', 'card gap ' + (o.cls || ''));
-        return f.steps(o.parts.map(x => [x[0] + '.', x[2]]), i => { box.innerHTML = o.parts.slice(0, i + 1).map((x, k) => k === i ? `<mark>${x[1]}</mark>` : x[1]).join(o.join == null ? ' ' : o.join); if (o.on) o.on(i); });
+        return f.steps(o.parts.map(x => [x[0] + '.', x[2]]), i => { box.innerHTML = o.parts.slice(0, i + 1).map((x, k) => o.tag ? `<span class="part p${k % 4}${k === i ? ' on' : ''}"><small>${x[0]}</small>${x[1]}</span>` : k === i ? `<mark>${x[1]}</mark>` : x[1]).join(o.join == null ? ' ' : o.join); if (o.on) o.on(i); });
       },
       /* pair the cards: pairs [[left, right, why], …] */
       match(o) {
@@ -230,7 +244,7 @@
         const mk1 = (k, side, p) => { const b = f.el('button', 'chip' + (o.zh && (o.zh === 3 || o.zh === side) ? ' zh' : ''), o.pairs[k][side - 1], p); b.type = 'button'; b.dataset.k = k; b.addEventListener('click', () => side === 1 ? pick(b) : join(b)); return b; };
         const A = o.pairs.map((x, k) => mk1(k, 1, L)), B = m.map(k => mk1(k, 2, R));
         function pick(b) { if (b.classList.contains('ok')) return; A.forEach(x => x.classList.remove('on')); B.forEach(x => x.classList.remove('no')); b.classList.add('on'); on = b; f.out('Now tap its partner.'); }
-        function join(b) { if (b.classList.contains('ok')) return; if (!on) { f.out('Tap a card on the left first.'); return; } B.forEach(x => x.classList.remove('no')); if (on.dataset.k === b.dataset.k) { on.classList.remove('on'); on.classList.add('ok'); b.classList.add('ok'); const w = o.pairs[+b.dataset.k][2]; on = null; done++; f.out(`<b>Yes.</b> ${w}${done === n ? ' <b>All matched.</b>' : ''}`); } else { b.classList.add('no'); f.out(`<b>Not that one.</b> ${o.hint || 'Try another.'}`); } }
+        function join(b) { if (b.classList.contains('ok')) return; if (!on) { f.out('Tap a card on the left first.'); return; } B.forEach(x => x.classList.remove('no')); if (on.dataset.k === b.dataset.k) { on.classList.remove('on'); on.classList.add('ok'); b.classList.add('ok'); const w = o.pairs[+b.dataset.k][2]; on = null; done++; if (o.on) o.on(+b.dataset.k); f.out(`<b>Yes.</b> ${w}${done === n ? ' <b>All matched.</b>' : ''}`); } else { b.classList.add('no'); f.out(`<b>Not that one.</b> ${o.hint || 'Try another.'}`); } }
         f.out(o.ask || 'Tap a card on the left, then its partner on the right.');
       },
       /* run a program a line at a time: lines ['code', …], steps [[line number from 1, {name: value}, output so far, what happens], …] */
@@ -316,17 +330,32 @@
       r.addEventListener('click', () => { stops.splice(0).forEach(s => { try { s(); } catch (x) { } }); host._stop = mount(host); });
       tools.appendChild(r);
     }
-    /* text is about 13 px on every screen: the figure's own text size changes the other way as it is drawn larger or smaller */
-    const fit = () => { const w = svg.clientWidth || W, s = w / W; svg.style.setProperty('--k', clamp((13.4 + Math.max(0, w - 480) * .012) / (14.5 * s), .7, 1.28).toFixed(3)); };
+    /* text is about 13 px on every screen, and small text never under 12: the figure's own text size changes the other way as it is drawn larger or smaller */
+    const old = spec.s === 'history';   // History's figures are laid out for the smaller size
+    const fit = () => { const w = svg.clientWidth || W, s = w / W, k = clamp((13.4 + Math.max(0, w - 480) * .012) / (14.5 * s), .7, old ? 1.28 : 1.34); svg.style.setProperty('--k', k.toFixed(3)); svg.style.setProperty('--ki', (old ? 16 : clamp(12.1 / s, 16, 20)).toFixed(1) + 'px'); svg.style.setProperty('--ks', (old ? k : clamp(12.1 / (13.2 * s), k, 1.5)).toFixed(3)); };
     fit(); let ro = null; if (root.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(stage); stops.push(() => ro.disconnect()); }
     const stop = () => { stops.splice(0).forEach(s => { try { s(); } catch (x) { } }); };
     return stop;
   }
 
   /* ---------- one figure: drawn when it comes near the screen ---------- */
+  /* on a dark screen (Literature and English have one) the figure is turned dark too: is the page behind it dark? Asked again when the theme changes, and once more after its colours have faded over */
+  let ink1 = null;
+  function behind(host) {
+    if (!ink1) { const c = document.createElement('canvas'); c.width = c.height = 1; ink1 = c.getContext('2d', { willReadFrequently: true }); }   // reads any way of writing a colour
+    for (let e = host.parentElement; e; e = e.parentElement) {
+      ink1.clearRect(0, 0, 1, 1); ink1.fillStyle = getComputedStyle(e).backgroundColor; ink1.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = ink1.getImageData(0, 0, 1, 1).data; if (a > 150) return r * .3 + g * .59 + b * .11 < 90;
+    }
+    return false;
+  }
+  const hosts = new Set(); let lights = 0;
+  const light = () => { lights = 0; hosts.forEach(h => { if (h.isConnected) h.classList.toggle('is-dark', behind(h)); else hosts.delete(h); }); };
+  new MutationObserver(() => { if (!lights) { lights = setTimeout(light, 300); setTimeout(light, 1500); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] });
+
   function put(host, subject) {   // host: an empty element with data-fig; returns a function that stops it
     let io = null, dead = false;
-    const go = () => load(subject).then(ok => { if (dead || !host.isConnected) return; if (!ok) { host.remove(); return; } host.style.minHeight = ''; if (DEFS[host.dataset.fig]) DEFS[host.dataset.fig].s = subject; host._stop = mount(host); });
+    const go = () => load(subject).then(ok => { if (dead || !host.isConnected) return; if (!ok) { host.remove(); return; } host.style.minHeight = ''; if (DEFS[host.dataset.fig]) DEFS[host.dataset.fig].s = subject; host._stop = mount(host); hosts.add(host); light(); });
     if (root.IntersectionObserver) { io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '700px 0px' }); io.observe(host); } else go();
     return () => { dead = true; if (io) io.disconnect(); if (host._stop) host._stop(); };
   }
