@@ -133,10 +133,10 @@ M: Why a table is not in 3NF :: a **non-key attribute depends on another non-key
 C: EMPLOYEE(EmpID, Name, DeptID, DeptName). Which form does it break? | 1NF | 2NF | *3NF | none | DeptName depends on DeptID, a non-key attribute.
 C: RESULT(StudentID, ExamID, ExamTitle, Mark) has the key StudentID and ExamID. Which is a partial dependency? | Mark | *ExamTitle | StudentID | none | It depends on ExamID alone.
 C: A field holds "red, blue, green". Which normal form is broken? | *1NF | 2NF | 3NF | none | It holds more than one value.
-C: What is a cost of normalisation? | more redundancy | lost data | *queries may need several tables joined | no primary keys | Data is spread across tables.
+C: What is a cost of normalisation? | more redundancy | the same data is stored more than once | *queries may need several tables joined | no primary keys | Data is spread across tables.
 C: Why is a table with a one-attribute key in 2NF if it is in 1NF? | *no partial dependency is possible | it has no data | it has no foreign keys | it has only one row | There is no part of the key.
 C: OwnerPhone depends on OwnerID, which is not a key. What is this called? | *a non-key (transitive) dependency | a partial dependency | a repeating group | referential integrity | It breaks 3NF.
-C: What problem does normalisation reduce? | slow typing | *the same data stored in many places | long field names | lack of passwords | An update must then be made only once.
+C: What problem does normalisation reduce? | passwords that are too short or too common | *the same data stored in many places | long field names | lack of passwords | An update must then be made only once.
 C: Which step removes repeating groups? | 2NF | 3NF | indexing | *1NF | Each field then holds one value.
 C: How many tables does the vet example end with? | two | three | five | *four | VISIT, VISITPET, PET and OWNER.
 Q: [5] BOOKING(BookingID, GuestID, GuestPhone, RoomNo, RoomType, Nights) has the primary key BookingID. Explain why it is not in 3NF and give a design that is.

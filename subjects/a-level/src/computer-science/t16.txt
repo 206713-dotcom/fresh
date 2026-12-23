@@ -54,7 +54,7 @@ C: What does the kernel save when a process is interrupted? | the source code | 
 C: Jobs of 6, 2 and 4 ms arrive together. What is the mean wait with shortest job first? | 4 ms | 4.7 ms | 0 ms | *2.7 ms | (0 + 2 + 6) ÷ 3.
 C: A blocked process gets its data from the disk. Which state comes next? | running | *ready | blocked again | ended | It must wait for the processor.
 C: What is starvation in scheduling? | memory is full | *a process never gets processor time | the battery is flat | two processes share a file | Others are always chosen first.
-C: What happens when a time slice ends in round robin? | the process is deleted | it is blocked | *the process goes to the back of the ready queue | the slice is doubled | Its state is saved first.
+C: What happens when a time slice ends in round robin? | the process is deleted | the process is ended and removed from memory | *the process goes to the back of the ready queue | the slice is doubled | Its state is saved first.
 C: Where is the data needed to restart a process kept? | *in its process control block | in the recycle bin | in the browser | in ROM | It holds the registers and the state.
 Q: [6] Explain how a computer with one processor can appear to run a music player and a word processor at the same time.
 + multitasking: processes take turns :: turns|multitask|share
@@ -133,7 +133,7 @@ M: Page fault :: a needed page is **not in RAM** and must be **loaded from disk*
 M: Disk thrashing :: **excessive swapping** of pages, so **little useful processing** is done
 C: Where is the frame number of a page found? | the ISR | *the page table | the PC | the hash table | It links pages to frames.
 C: Frames hold pages 3, 7 and 2, loaded in that order. Page 9 is needed. Which leaves under first in first out? | *3 | 7 | 2 | 9 | It has been there longest.
-C: Which sign suggests disk thrashing? | the printer stops | *constant disk activity while programs hardly respond | low memory use | a syntax error | Pages are being moved all the time.
+C: Which sign suggests disk thrashing? | the printer stops | *constant disk activity while programs hardly respond | the processor is busy with one long calculation | a syntax error | Pages are being moved all the time.
 C: A program is divided into its main code, a table and a stack. Which method is this? | paging | *segmentation | hashing | caching | The parts are logical units.
 C: Pages are 1000 bytes. Which page and offset is address 3450? | page 4, offset 50 | *page 3, offset 450 | page 3, offset 345 | page 345, offset 0 | 3450 DIV 1000 and MOD 1000.
 C: What is a page fault? | a damaged disk | a spelling mistake | *a needed page is not in main memory | two pages in one frame | It must be loaded from disk.

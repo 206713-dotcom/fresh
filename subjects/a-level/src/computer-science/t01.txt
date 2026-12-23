@@ -149,7 +149,7 @@ C: How many bits per pixel are needed for 1000 colours? | 9 | 100 | *10 | 1000 |
 C: What is the size of a 640 × 480 image with a depth of 8 bits? | 2 457 600 bytes | *307 200 bytes | 38 400 bytes | 1120 bytes | One byte for each pixel.
 C: A drawing is enlarged ten times and stays sharp. What kind of image is it? | *vector | bitmap | JPEG | screenshot | Its shapes are worked out again.
 C: What does a higher sampling resolution give? | more samples each second | a shorter recording | a smaller file | *smaller errors in each sample | More levels fit the wave more closely.
-C: Why is Unicode needed as well as ASCII? | it uses fewer bits | it is only for numbers | *it can store the characters of many languages | it compresses text | ASCII has only 128 codes.
+C: Why is Unicode needed as well as ASCII? | it stores each character in fewer bits | it is only for numbers | *it can store the characters of many languages | it compresses text | ASCII has only 128 codes.
 Q: [4] A student records a 30-second voice message in mono at 8 000 Hz with 8-bit samples. Calculate the size in bytes, and explain one effect of raising the sampling rate.
 + method: 8 000 × 8 × 30 :: 1920000|1 920 000|1,920,000|8 000 × 30|8000 × 30|8000 x 30
 + size is 240 000 bytes :: 240000|240 000|240,000
@@ -215,7 +215,7 @@ M: RLE :: **repeated consecutive values** are stored as **one value and a count*
 M: Why music can be compressed with loss :: sounds that **humans cannot hear** are removed, with **little noticeable** change
 C: Which file should always be compressed without loss? | a holiday photo | a song for streaming | *a program's source code | a video call | One changed character can break it.
 C: Which row of pixels is reduced most by RLE? | RGBRGBRG | *RRRRRRRR | RGRGRGRG | RBGYWKPO | One value and one count.
-C: Which reduces the size of a sound file with loss? | RLE | *lowering the sampling resolution | adding a header | using Unicode | Detail in each sample is thrown away.
+C: Which reduces the size of a sound file with loss? | storing it with run-length encoding | *lowering the sampling resolution | adding a header | using Unicode | Detail in each sample is thrown away.
 C: Why is compression needed for video calls? | to raise quality | *to send data fast enough over limited bandwidth | to encrypt the call | to store sound as vectors | Fewer bits a second are needed.
 C: A 60 MB file is compressed to 12 MB. What is the ratio? | 1 : 5 of the original, larger | *5 : 1 | 48 : 1 | 72 : 1 | 60 ÷ 12.
 C: RLE is used on ABABAB with one byte for each count and letter. What happens? | it halves | *the file gets larger | it stays the same | data is lost | Each letter needs two bytes.

@@ -73,7 +73,7 @@ C: A company runs a 1995 stock program inside a virtual machine on a new server.
 C: How many cycles do 20 instructions need in a 4-stage pipeline with no delays? | 80 | 24 | *23 | 5 | 4 + 19.
 C: A graphics processor adds the same value to a million pixels. Which architecture is it? | *SIMD | SISD | MISD | a virtual machine | One instruction works on many data.
 C: Why do jump instructions slow a pipeline? | jumps use no registers | *instructions already fetched must be thrown away | the clock stops | they are the longest to type | The wrong ones were in the pipeline.
-C: What does a hypervisor do? | cools the processor | compiles programs | draws the desktop | *shares the hardware between virtual machines | It runs and separates the guests.
+C: What does a hypervisor do? | cools the processor | translates programs into machine code | draws the desktop | *shares the hardware between virtual machines | It runs and separates the guests.
 C: Which is typical of CISC? | only simple instructions of one cycle | no microcode at all | *many complex instructions of different lengths | very many general registers | RISC is the opposite.
 Q: [5] Explain how pipelining speeds up a RISC processor and why an interrupt causes a difficulty.
 + instruction divided into stages :: stage
@@ -163,7 +163,7 @@ C: A JK flip-flop holds 1, and J = K = 1 at the clock pulse. What does it hold n
 C: An SR flip-flop made of NOR gates holds 1. S = 0 and R = 0. What happens? | it becomes 0 | *it stays 1 | it toggles | it is invalid | It remembers.
 C: A = 1, B = 0 and carry in = 1. What are the sum and carry out? | sum 1, carry 0 | *sum 0, carry 1 | sum 1, carry 1 | sum 0, carry 0 | 1 + 0 + 1 = 10 in binary.
 C: How many flip-flops store one byte? | 1 | *8 | 2 | 16 | Each holds one bit.
-C: What does toggle mean for a flip-flop? | *its output changes to the opposite value | it is set to 1 | it is switched off | it keeps its value | It happens in a JK flip-flop when J = K = 1.
+C: What does toggle mean for a flip-flop? | *its output changes to the opposite value | it goes back to 0 whatever it was before | it is switched off | it keeps its value | It happens in a JK flip-flop when J = K = 1.
 C: Which input to an SR flip-flop made with NOR gates should not be used? | S = 0, R = 0 | *S = 1, R = 1 | S = 1, R = 0 | S = 0, R = 1 | Both outputs would be 0.
 C: What is the use of the clock input? | it shows the time | it raises the voltage | *changes happen only at set moments | it stores extra bits | Circuits stay in step.
 Q: [4] Explain how a full adder can be built from half adders, and why it is needed to add two 8-bit numbers.

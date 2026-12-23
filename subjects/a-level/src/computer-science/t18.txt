@@ -57,7 +57,7 @@ M: Why A* is usually faster than Dijkstra :: the heuristic **guides the search t
 M: Weight of an edge :: the **cost, distance or time** between two nodes
 C: Node K has g = 7 and h = 5, node L has g = 3 and h = 10. Which does A* go on from? | *K | L | either | neither | 12 is less than 13.
 C: In the graph above, what is the shortest distance from A to D? | 10 | 9 | *8 | 7 | A, C, B, D: 2 + 1 + 5.
-C: What are the starting values in Dijkstra's algorithm? | all 0 | all infinity | *0 for the start and infinity for the rest | the edge weights | Nothing else has been reached.
+C: What are the starting values in Dijkstra's algorithm? | the straight-line distance for every node | all infinity | *0 for the start and infinity for the rest | the edge weights | Nothing else has been reached.
 C: Which is a sensible heuristic for road distance? | the number of roads | *the straight-line distance | a random number | twice the road distance | It is never more than the true distance.
 C: What is f for a node with g = 6 and h = 4? | 2 | 24 | *10 | 1.5 | f = g + h.
 C: What does A* become if all heuristics are 0? | *Dijkstra's algorithm | a bubble sort | a binary search | a random search | Only the distance so far matters.
@@ -136,7 +136,7 @@ C: What changes when a neural network is trained? | the number of inputs | *the 
 C: Which task suits regression? | is this email spam? | *tomorrow's temperature | group these songs | recognise a face | It predicts a continuous value.
 C: Inputs 1 and 2, weights 0.5 and 0.25, bias 0. What is the weighted sum? | 0.75 | 2.25 | 3 | *1 | 0.5 + 0.5.
 C: A network scores 99% on training data and 60% on new data. What is this called? | regression | reinforcement | *overfitting | compression | It has learnt the examples and not the pattern.
-C: Why is some labelled data kept back? | to save disk space | *to test on examples the network has not seen | to train faster | to hide it from users | Otherwise the result looks too good.
+C: Why is some labelled data kept back? | to save disk space | *to test on examples the network has not seen | to use when the first set has been lost | to hide it from users | Otherwise the result looks too good.
 C: Which is an example of supervised learning? | grouping customers with no labels | a robot learning by rewards | *training on photos labelled cat or dog | sorting a list | The right answers are given.
 C: What is a hidden layer? | a secret password | *a layer between input and output | the training data | the last output | Deep learning uses many.
 Q: [6] A company wants a system that recognises diseased leaves in photos. Explain how a neural network could be trained and tested for this.

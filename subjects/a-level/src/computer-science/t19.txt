@@ -213,7 +213,7 @@ C: Which structure finds a phone number from a name most directly? | stack | que
 C: 40, 20, 60, 30 are inserted in a tree. Where does 30 go? | to the left of 20 | to the left of 60 | *to the right of 20 | to the right of 40 directly | 30 < 40, then 30 > 20.
 C: What is the pre-order traversal of a root 5 with left 3 and right 8? | 3, 5, 8 | 3, 8, 5 | *5, 3, 8 | 8, 5, 3 | Root, left, right.
 C: Values are inserted in rising order. What happens to the tree? | it stays balanced | it is empty | it sorts faster | *it becomes a line to the right | Searches are then O(n).
-C: How are links stored when a tree is kept in an array of nodes? | *as index numbers of the left and right nodes | as names of files | as colours | as Boolean values | −1 or 0 shows that there is none.
+C: How are links stored when a tree is kept in an array of nodes? | *as index numbers of the left and right nodes | as names of files | as the values of the two child nodes | as Boolean values | −1 or 0 shows that there is none.
 C: A circular queue has 6 places, Front = 5, Rear = 1 (indexes 0 to 5). How many items are in it? | 4 | 2 | *3 | 6 | Places 5, 0 and 1.
 Q: [4] The values 60, 25, 75, 30, 10 are inserted in this order into an empty ordered binary tree. Describe the tree and give its in-order traversal.
 + 60 is the root :: 60 is the root|root is 60|root 60|60 at the root
@@ -315,7 +315,7 @@ C: What is the usual cause of a stack overflow? | too many variables | *the base
 C: Which problem suits recursion best? | adding two numbers | counting to 10 | *visiting every node of a tree | reading one line | A tree is made of smaller trees.
 C: What does Power(3, 2) return? | 6 | 8 | *9 | 5 | 3 × 3 × 1.
 C: What happens with Power(2, −1) as written? | it returns 0.5 | it returns 1 | *it never reaches the base case | it gives a syntax error | n moves away from 0.
-C: What is put on the stack at each call? | *local variables and the return address | the whole program | the answer only | the source code | They are needed when the call ends.
+C: What is put on the stack at each call? | *local variables and the return address | the whole program | the source code of the function | the source code | They are needed when the call ends.
 C: How many calls in total are made for Power(2, 5)? | 5 | *6 | 10 | 32 | n = 5, 4, 3, 2, 1, 0.
 C: What is unwinding? | *returning through the calls in reverse order | deleting the function | opening a loop | entering the base case twice | Each waiting call finishes its work.
 Q: [6] Write a recursive function total(n) that returns 1 + 2 + … + n, and trace total(3).

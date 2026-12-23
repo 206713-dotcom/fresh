@@ -46,12 +46,12 @@ M: Module :: a **self-contained** part of a program that performs **one task**
 C: Which detail should be left out of a program that works out the cost of posting a parcel? | weight | distance | size | *the colour of the wrapping | It does not affect the cost.
 C: What does splitting a game into "draw screen", "move player" and "check hits" show? | abstraction | *decomposition | iteration | encryption | The problem is divided into modules.
 C: Which is an abstraction of a city? | the city itself | a film of every street | *a metro map | a crowd | Only the needed details are kept.
-C: Why is a decomposed program easier to maintain? | it has fewer lines | *a fault can be found and changed in one module | it needs no testing | it runs faster | Modules are separate.
+C: Why is a decomposed program easier to maintain? | it has fewer lines | *a fault can be found and changed in one module | it needs no testing | a program with modules needs no testing at all | Modules are separate.
 C: A model of a lift leaves out the colour of the walls. What is this? | *abstraction | decomposition | iteration | compilation | Details that do not matter are removed.
 C: What must be agreed before a team writes separate modules? | *what each takes in and gives back | the colour of the screen | the order of coffee breaks | which computer is faster | The modules must fit together.
 C: Which detail matters in a timetable app for trains? | colour of the engine | *time of departure | driver's age | shape of the seats | It answers the user's question.
 C: What is a risk of too much abstraction? | the program is too long | it has too many modules | it cannot be printed | *the model gives wrong answers | Something important was left out.
-C: Which is an example of pattern recognition? | drawing a logo | deleting a file | *seeing that two reports can use the same module | buying a server | Similar problems can share one solution.
+C: Which is an example of pattern recognition? | drawing a diagram of the whole system | deleting a file | *seeing that two reports can use the same module | buying a server | Similar problems can share one solution.
 Q: [4] A program will show runners the best route round a park. State two details an abstract model should keep and one it should leave out, giving a reason for each kind.
 + keep: paths or how they join, distances :: path|distance|length|junction
 + keep: slope, surface, start and finish :: slope|hill|surface|start|finish|gate
@@ -148,9 +148,9 @@ C: Which construct does REPEAT ... UNTIL show? | sequence | selection | *iterati
 C: Total starts at 0 and has 4, 7 and 9 added in a loop. What is the average with Count = 3? | 20 | *6.67 | 6 | 3 | 20 ÷ 3.
 C: Why is Largest set to the first number and not to 0? | 0 is not a number | it saves memory | *all the numbers might be negative | it makes the loop shorter | 0 would then be reported wrongly.
 C: Which loop fits "until the user types STOP"? | a FOR loop from 1 to 10 | a CASE statement | no loop | *a WHILE or REPEAT loop | The number of turns is not known.
-C: What does stepwise refinement do? | *breaks steps into smaller steps until they can be coded | translates code to binary | tests the program | removes comments | Each level adds detail.
+C: What does stepwise refinement do? | *breaks steps into smaller steps until they can be coded | translates code to binary | tests the program | changes the program into machine code line by line | Each level adds detail.
 C: Total starts at 100 and a loop runs FOR i ← 1 TO 4, Total ← Total − i. What is Total? | 96 | 104 | *90 | 110 | 1 + 2 + 3 + 4 = 10.
-C: Which is an identifier table for? | listing the users | testing the program | storing the results | *naming each variable with its type and purpose | It helps others to read the algorithm.
+C: Which is an identifier table for? | showing the order in which modules are called | testing the program | storing the results | *naming each variable with its type and purpose | It helps others to read the algorithm.
 Q: [6] Write pseudocode that asks for the heights of 30 plants, then outputs the tallest height and how many plants are over 50 cm.
 + sets the count to 0 before the loop :: ~←0|~=0
 + loop 30 times :: FOR & TO 30|WHILE|REPEAT

@@ -220,10 +220,10 @@ M: Function interface :: gives the **name, parameters, data types** and **return
 C: X is 5. A procedure takes X BYVAL and adds 1 to it. What is X after the call? | 6 | *5 | 1 | undefined | Only the copy changed.
 C: Which line uses a function correctly? | CALL Larger(3, 7) | *Z ← Larger(3, 7) | Larger ← 3, 7 | OUTPUT CALL Larger | The returned value is assigned.
 C: In FUNCTION Area(W : REAL, H : REAL) RETURNS REAL, what is W? | an argument | *a parameter | a return value | a global variable | It is named in the header.
-C: Why are global variables best avoided? | they are slow to type | *any module can change them, which makes errors hard to find | they cannot be integers | they use no memory | Local variables are safer.
+C: Why are global variables best avoided? | they are slow to type | *any module can change them, which makes errors hard to find | they cannot be integers | they take more memory than local variables ever could | Local variables are safer.
 C: With x = 4 passed BYREF, a procedure does n ← n * 2. What is x afterwards? | 4 | 2 | *8 | 16 | The original variable is changed.
 C: Which task suits a function best? | printing a menu | drawing a line of stars | *finding the larger of two numbers | sorting an array in place | It returns one value.
-C: What is the scope of a local variable? | the whole program | every computer | the first line | *only the subroutine in which it is declared | It is made when the subroutine starts and lost when it ends.
+C: What is the scope of a local variable? | the whole program | every module that is run after it | the first line | *only the subroutine in which it is declared | It is made when the subroutine starts and lost when it ends.
 C: What are arguments? | the lines of a procedure | the errors in a program | *the values passed in a call | the local variables | Parameters receive them.
 C: What must a function header give? | the number of loops | a global variable | *the type of the value returned | the name of the file | RETURNS states it.
 Q: [6] Write a function CountLetter that takes a string and a character, and returns how many times the character is in the string.

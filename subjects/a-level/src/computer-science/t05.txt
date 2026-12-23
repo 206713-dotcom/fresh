@@ -60,7 +60,7 @@ C: Which utility should be used on a slow hard disk whose files are in many piec
 C: What happens if you format a disk that holds files? | files are compressed | *access to the files is lost | files are backed up | files are defragmented | The file system is set up again.
 C: A bug is fixed in a DLL. What must be done to the programs that use it? | recompile all of them | *nothing: they use the new version when run | reinstall the OS | convert them to static libraries | They link at run time.
 C: Why is defragmenting pointless on a solid state drive? | its files are never in pieces | it has no files | *it has no moving head to wait for | it is always full | Every block is reached equally fast.
-C: Which is a task of memory management? | choosing file names | *stopping one program from using another's memory | checking spelling | printing pages | Each process has its own area.
+C: Which is a task of memory management? | choosing file names | *stopping one program from using another's memory | checking spelling | deciding which user may log in to the system | Each process has its own area.
 C: What is a device driver? | a person who installs computers | *software that lets the OS work with a certain device | a type of cable | the main processor | Each printer model needs its own.
 C: When is a DLL loaded? | *when the program needs it, while running | when the computer is made | only at compile time | never | It is linked at run time.
 C: Which utility makes files smaller for sending? | a disk formatter | a virus checker | *compression software | a defragmenter | It reduces size and may join files in one.
@@ -135,7 +135,7 @@ C: Which IDE feature stops a program at a chosen line? | *a breakpoint | auto-co
 C: Why might a company not sell its program as source code? | it would run faster | *buyers could read and copy it | it would need no interpreter | it has syntax errors | Machine code hides how it works.
 C: What must a user have to run bytecode? | the source code | *a suitable virtual machine | an assembler | a printer driver | It translates bytecode for that processor.
 C: Which translator reports all syntax errors after going through the whole program? | interpreter | virtual machine | *compiler | assembler for one line | It checks everything before it makes code.
-C: What does prettyprinting do in an IDE? | prints on photo paper | *colours and indents code to make it easy to read | removes comments | runs the program | Keywords stand out.
+C: What does prettyprinting do in an IDE? | prints on photo paper | *colours and indents code to make it easy to read | prints the program on paper with page numbers | runs the program | Keywords stand out.
 Q: [5] A student writes a program with an interpreter, then compiles it for other people to use. Justify both choices.
 + interpreter: stops at an error and shows where :: stops|shows the line|where the error
 + quick to correct and run again without translating it all :: correct|again|immediately|at once

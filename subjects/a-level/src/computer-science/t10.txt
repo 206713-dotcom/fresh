@@ -106,7 +106,7 @@ C: How many comparisons does a linear search of 200 items need in the worst case
 C: Why is one array of records better than two parallel arrays? | it uses no memory | *each name stays with its mark when sorted | it needs no loop | it can hold only text | The fields move together.
 C: How many comparisons are made in the first pass of a bubble sort of 10 items? | 10 | *9 | 45 | 100 | Each item is compared with the next.
 C: Which statement gives the mark of the fifth pupil? | Class.Mark[5] | Mark[5].Class | *Class[5].Mark | Class(Mark, 5) | Choose the element, then the field.
-C: What does a flag do in an improved bubble sort? | counts the items | marks the largest item | swaps two items | *shows that no swap was made, so sorting can stop | The list is then in order.
+C: What does a flag do in an improved bubble sort? | counts the items | marks the largest item | marks the position of the largest item in the list | *shows that no swap was made, so sorting can stop | The list is then in order.
 C: What is the lower bound of ARRAY[1:30]? | *1 | 0 | 30 | 29 | The first index.
 Q: [5] Seats is a 2D array [1:10, 1:20] OF BOOLEAN, where TRUE means taken. Write pseudocode that counts the free seats and outputs the number.
 + count set to 0 :: ~←0|~=0
@@ -218,7 +218,7 @@ M: Purpose of APPEND mode :: adds data to the **end** of a file **without deleti
 M: Why test EOF before reading :: avoids an **error** when there are **no more lines**
 C: A log must keep all earlier entries. Which mode should be used? | READ | WRITE | *APPEND | EOF | It adds to the end.
 C: What does READFILE "a.txt", X put in X? | the whole file | *the next line | one character | the file's name | One line at a time.
-C: How would you delete one line from a text file? | open it for APPEND | *copy all the other lines to a new file | use DELETE FROM | set the line to 0 | Lines cannot be removed in place.
+C: How would you delete one line from a text file? | open it for APPEND | *copy all the other lines to a new file | open the file for APPEND and write a blank | set the line to 0 | Lines cannot be removed in place.
 C: Which loop is best for reading a file of unknown length? | FOR | *WHILE NOT EOF | FOR ... STEP | CASE | It stops at the end and copes with an empty file.
 C: What happens to a file that is opened for WRITE when it already exists? | *its old contents are lost | new lines are added at the end | it cannot be opened | it becomes read-only | APPEND keeps them.
 C: Why should EOF be tested before reading? | it makes the file longer | it closes the file | it counts the lines | *the file may be empty | There may be nothing to read.

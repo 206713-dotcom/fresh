@@ -82,7 +82,7 @@ C: Which file organisation suits looking up one bank account among millions? | s
 C: Address = Key MOD 7. Where does key 60 go in an empty file? | *4 | 8 | 7 | 0 | 60 = 7 × 8 + 4.
 C: Which declares an enumerated type? | *TYPE Size = (Small, Medium, Large) | TYPE Size = ^STRING | DECLARE Size : "Small" | TYPE Size = Small, Large | The possible values are listed.
 C: What does a pointer variable hold? | the largest value | a file name | a copy of a record | *the address of a data item | It points to where the item is stored.
-C: How does an index speed up finding a record in a sequential file? | *the key is looked up in the index, then only one block is read | the whole file is always read | a hash collision | a stack | The index saves reading every record.
+C: How does an index speed up finding a record in a sequential file? | *the key is looked up in the index, then only one block is read | the whole file is always read | a hash collision | the records are first sorted again by the operating system | The index saves reading every record.
 C: Why is a deleted slot marked and not left empty? | so it can never be used again | to save space | to sort the file | *so searches go on past it | An empty slot would end the search too soon.
 Q: [5] A random file stores records using Address = Key MOD 500. Describe how the record with key 7 213 is found, including what happens after a collision.
 + calculates 7 213 MOD 500 = 213 :: ~=213|gives 213|is 213|address 213

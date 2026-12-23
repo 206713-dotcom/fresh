@@ -60,7 +60,7 @@ M: Role of the transport layer :: **splits** data into segments, gives them **se
 M: Difference between POP3 and IMAP :: POP3 **downloads and usually deletes**; IMAP **keeps mail on the server**, synchronised
 C: Which layer adds IP addresses? | application | transport | *internet | link | It is where IP works.
 C: A user reads the same mailbox on a phone and a laptop. Which protocol fits best? | SMTP | POP3 | *IMAP | FTP | Mail stays on the server.
-C: In BitTorrent, what is a seed? | the tracker | *a peer that has the complete file | the first piece | the torrent file | It can upload every piece.
+C: In BitTorrent, what is a seed? | the server that lists all the peers | *a peer that has the complete file | the first piece | the torrent file | It can upload every piece.
 C: Which layer would change if a laptop moved from cable to WiFi? | application | transport | internet | *link | It deals with the physical network.
 C: Which protocol sends email from a client to a mail server? | POP3 | IMAP | FTP | *SMTP | The others fetch mail.
 C: Which layer splits data into segments and numbers them? | application | internet | *transport | link | TCP works here.

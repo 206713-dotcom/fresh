@@ -54,7 +54,7 @@ M: Thin client :: **processing is done by the server**, so it depends on the con
 C: Which topology has several paths between devices, so one failure rarely matters? | bus | star | *mesh | client-server | Data can take another route.
 C: A hospital wants patient data kept on servers used by no one else. Which fits best? | public cloud | *private cloud | peer-to-peer | bus | Only one organisation uses it.
 C: What happens in a star network when one computer's cable is cut? | the network stops | *only that computer is cut off | the switch fails | collisions rise | Each device has its own cable.
-C: Which is a drawback of peer-to-peer for a large company? | cost of a server | *security and backup must be managed on every machine | one point of failure | it needs a thin client | Nothing is central.
+C: Which is a drawback of peer-to-peer for a large company? | one broken server stops the whole network | *security and backup must be managed on every machine | one point of failure | it needs a thin client | Nothing is central.
 C: Which topology uses one shared main cable? | star | mesh | *bus | ring of switches | All devices hear every transmission.
 C: How many cables link 5 devices in a full mesh? | 5 | 20 | 25 | *10 | 5 × 4 ÷ 2.
 C: Which is an advantage of client-server? | no server is needed | *backups are done in one place | it is the cheapest for two computers | every user manages security | Files are kept centrally.
@@ -132,7 +132,7 @@ C: Which medium suits a link between two hilltop masts with a clear view of each
 C: What does a device do first under CSMA/CD? | sends a jam signal | waits a random time | *checks whether the cable is free | asks the router | Carrier sense comes first.
 C: Which stores a MAC address? | a repeater | *a NIC | a coaxial cable | a URL | It identifies the device on the LAN.
 C: Which cable is not affected by electrical interference? | twisted pair | *fibre-optic | coaxial | all copper cable | It carries light.
-C: Why is the waiting time after a collision random? | to save power | to let the router restart | to check the MAC address | *so the two stations are unlikely to try at the same moment | Equal waits would cause a new collision.
+C: Why is the waiting time after a collision random? | so the router has time to restart before the next frame | to let the router restart | to check the MAC address | *so the two stations are unlikely to try at the same moment | Equal waits would cause a new collision.
 C: Which device sends a frame only to the port of its destination? | hub | repeater | modem | *switch | It keeps a table of MAC addresses.
 C: Which medium suits a ship far from land? | twisted pair | infrared | Bluetooth | *satellite | It covers areas with no cables or masts.
 C: What does a router use to choose a path? | MAC addresses only | the file name | *IP addresses | the colour of the cable | It looks in its routing table.

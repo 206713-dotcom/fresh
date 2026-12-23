@@ -54,7 +54,7 @@ M: Why lithium-ion cells suit portable tools :: they store **much energy for the
 C: Which renewable source is most predictable? | wind | solar | *tidal | wave | The moon keeps time.
 C: A motor uses 200 J and gives 150 J of movement. What is its efficiency? | 50% | *75% | 133% | 25% | 150 ÷ 200.
 C: Which store charges fastest? | lead-acid | alkaline | *supercapacitor | lithium-ion | But holds less.
-C: Which energy change happens in a wind-up torch? | light to kinetic | *elastic potential to kinetic to electrical to light | chemical to sound | thermal to light | Follow the chain.
+C: Which energy change happens in a wind-up torch? | chemical energy to heat to electrical to light | *elastic potential to kinetic to electrical to light | chemical to sound | thermal to light | Follow the chain.
 C: A 0.2 W lamp runs for 8 hours. How much energy does it use? | 0.025 Wh | *1.6 Wh | 8.2 Wh | 16 Wh | Power × time.
 C: Efficiencies of 80%, 90% and 95% in a chain give what total? | about 88% | 265% | *about 68% | 80% | Multiply them.
 C: How many ampere-hours are 1.6 Wh at 1.2 V? | *1.33 Ah | 1.92 Ah | 0.75 Ah | 2.8 Ah | Energy ÷ voltage.
@@ -138,7 +138,7 @@ C: A gear train has stages with ratios of 4 and 4. The motor turns at 1200 rpm. 
 C: A 60 mm pulley at 900 rpm drives a 180 mm pulley. What is its speed? | 2700 rpm | *300 rpm | 900 rpm | 150 rpm | Larger turns slower.
 C: What does an idler gear change? | the ratio | *the direction of the output only | the torque | the number of teeth | It sits between two gears.
 C: Which mechanism turns rotary motion into linear motion in a pillar drill's feed? | ratchet | bevel gears | universal joint | *rack and pinion | The handle moves the spindle down.
-C: What does a worm and wheel give? | a speed increase | motion with pauses | *a very large reduction that cannot be driven backwards easily | a belt drive | Used in hoists.
+C: What does a worm and wheel give? | a speed increase | motion with pauses | *a very large reduction that cannot be driven backwards easily | a small increase in speed with no loss of force | Used in hoists.
 Q: [5] A lever has an effort of 50 N acting 0.6 m from the pivot. The load is 0.15 m from the pivot. Calculate the largest load that can be balanced and the mechanical advantage. State one way to increase it.
 + moment 50 × 0.6 = 30 N m :: 30
 + load = 30 ÷ 0.15 :: 30 ÷|30 /|30/
@@ -202,9 +202,9 @@ M: Closed-loop system :: the **output is measured** and **fed back** to be **com
 M: Why a transistor is used before a motor :: a **small current** from the chip **controls a larger one**
 M: Advantage of a microcontroller :: **function can be changed by program**, with **fewer components**
 C: Which is an input component? | motor | *LDR | buzzer | LED | It senses light.
-C: Which product uses closed-loop control? | a torch | *an air conditioner with thermostat | a doorbell | a hand saw | It measures and compares.
+C: Which product uses closed-loop control? | a toaster that works by a fixed timer | *an air conditioner with thermostat | a doorbell | a hand saw | It measures and compares.
 C: Which device pushes a bolt when current flows? | thermistor | *solenoid | LDR | capacitor | Electromagnet and plunger.
-C: What is semi-automatic? | no human at all | *a person loads, the machine works the cycle | hand tools only | remote work | Shared.
+C: What is semi-automatic? | no human at all | *a person loads, the machine works the cycle | hand tools only | a person does every step with hand tools | Shared.
 C: A thermistor of 35 kΩ is above a 10 kΩ resistor on 9 V. What is the voltage across the 10 kΩ? | *2.0 V | 7.0 V | 4.5 V | 2.6 V | 9 × 10 ÷ 45.
 C: What happens to the resistance of an NTC thermistor when it gets hotter? | *it falls | it rises | it stays the same | it becomes zero at 20 °C | So the output voltage changes.
 C: Why does a thermostat have two switching points? | to use more power | *to stop rapid switching on and off | to measure humidity | to reverse the motor | Hysteresis.
@@ -273,11 +273,11 @@ M: Toolpath :: the **route of the cutter or nozzle**, made from the CAD file and
 C: Which is market pull? | the discovery of the laser | *smaller washing machines for small flats | the first transistor | graphene | People asked.
 C: What protects a company's logo? | patent | *trademark | G-code | copyright only | Registered sign.
 C: Which is a CAM machine? | a digital camera | *a CNC router | a scanner | a monitor | It makes.
-C: What is generative design? | hand sketching | *software proposes forms from loads and limits | copying | group work | Often light, organic shapes.
+C: What is generative design? | hand sketching | *software proposes forms from loads and limits | a designer copies shapes from nature by hand | group work | Often light, organic shapes.
 C: A machine costs RM 36 000 and saves RM 12 a chair. After how many chairs has it paid for itself? | 300 | *3000 | 432 | 12 000 | 36 000 ÷ 12.
 C: Why should an invention be kept secret before a patent is filed? | it is the law to be silent for ever | secrets cost less | *it must be new to the public | to avoid tax | Publication destroys novelty.
 C: What protects the shape and appearance of a chair? | a patent only | a trade mark on the wood | *a registered design | an ISO number | How it looks, not how it works.
-C: What is technology push? | customers demand a change | prices are pushed up | *new technology leads to a product before people ask for it | a sales method | The opposite of market pull.
+C: What is technology push? | customers demand a change | prices are pushed up | *new technology leads to a product before people ask for it | customers ask for something and a firm then invents it | The opposite of market pull.
 C: What is a disadvantage of open-source design for a maker? | nobody can improve it | it is always secret | it has no files | *others may use it freely | But it spreads quickly.
 Q: [6] Discuss the effects of introducing CNC machines in a small furniture workshop.
 + accuracy and repeatability :: accura|repeat|consisten|identical

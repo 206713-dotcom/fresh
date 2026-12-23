@@ -113,7 +113,7 @@ M: Purpose of TLS :: to provide **secure, encrypted communication** between **cl
 C: Whose private key signs a digital certificate? | the owner's | *the certificate authority's | the browser's | the hacker's | The CA vouches for it.
 C: What is a session key used for after the handshake? | hashing | *symmetric encryption of the data | making a certificate | naming the server | Symmetric is faster.
 C: Which is not in a digital certificate? | the owner's name | the owner's public key | *the owner's private key | the expiry date | It must stay secret.
-C: The two digests are different. What can be concluded? | the sender is genuine | the key is public | *the message was changed or is not from that sender | nothing | The check has failed.
+C: The two digests are different. What can be concluded? | the sender is genuine | the key is public | *the message was changed or is not from that sender | the message is certainly secret and unchanged | The check has failed.
 C: Why can a thief not forge a new signature for a changed message? | *they do not have the sender's private key | they cannot hash | the message is too long | the public key is secret | The signature must match the public key.
 C: What does a certificate authority do? | stores everyone's private keys | writes web pages | *checks identity and links it to a public key | sells computers | It signs the certificate.
 C: What does the padlock in a browser show? | the site is honest in every way | the page has no errors | the file is compressed | *the connection uses SSL/TLS | A dishonest site can also have a certificate.

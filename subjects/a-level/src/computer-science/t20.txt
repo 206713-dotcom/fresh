@@ -191,14 +191,14 @@ M: Encapsulation :: **attributes and methods** are kept in **one class**, and at
 M: Inheritance :: a **child class** has the **attributes and methods of the parent class**
 M: Polymorphism :: the child class **redefines** a method of the parent, so the **same call** acts differently
 C: Which relationship should use inheritance? | a car and its engine | *a car and a vehicle | a team and its players | a school and its rooms | A car is a vehicle.
-C: Why are attributes made private? | to save memory | *so they can be changed only through methods that check them | to make programs faster | so the class cannot be used | It protects the data.
+C: Why are attributes made private? | so that no other class can ever find out what they hold | *so they can be changed only through methods that check them | to make programs faster | so the class cannot be used | It protects the data.
 C: What does a constructor do? | deletes an object | returns an attribute | *sets the first values of a new object | prints the class | It runs when the object is made.
 C: Shape has a method area(). Circle and Square each have their own version. What is this? | containment | encapsulation | *polymorphism | recursion | Same name, different behaviour.
 C: What does super().__init__(price) do? | makes a second object | deletes the parent | *runs the parent's constructor | prints the price | The inherited attributes are then set.
 C: A library has many books. Which relationship is this? | inheritance | polymorphism | recursion | *containment | "Has a", not "is a".
 C: Why does StudentTicket use get_price()? | it is faster to type | *the parent's attribute is private | methods cannot use numbers | the price is global | Only methods of Ticket may reach it directly.
 C: What is an object? | a type of loop | *an instance of a class | a list of classes | a file | A class is its plan.
-C: What is a setter for? | to read a file | to make a loop | *to change a private attribute in a controlled way | to delete a class | It can check the new value.
+C: What is a setter for? | to read an attribute without changing it | to make a loop | *to change a private attribute in a controlled way | to delete a class | It can check the new value.
 Q: [6] Write a class Player with private attributes name and score. The constructor takes the name and sets the score to 0. Include a method that adds points and a getter for the score.
 + class header :: ~classplayer:|~classplayer{|public class
 + constructor with a parameter for the name :: __init__|public new|public player & name
@@ -322,10 +322,10 @@ M: Why exception handling is used :: the program **does not crash**; it gives a 
 M: SEEK :: moves the file pointer to the **address** of a record in a **random file**
 C: What does open("log.txt", "a") do? | reads the file | wipes the file | *lets you add to the end | deletes it | "a" is append.
 C: int("twelve") raises which exception in Python? | FileNotFoundError | *ValueError | ZeroDivisionError | none | The text is not a number.
-C: How is one record added to a sequential file in the right place? | write at the end | SEEK and write | *copy to a new file, putting the record in its place | sort the disk | Records cannot be pushed apart.
+C: How is one record added to a sequential file in the right place? | write at the end | SEEK and write | *copy to a new file, putting the record in its place | open the file for APPEND and write the record | Records cannot be pushed apart.
 C: Which event is the best reason for exception handling? | a FOR loop ends | *a network connection fails while reading | a variable is 0 at the start | a function returns | It is outside the program's control.
 C: Why is SEEK used again before PUTRECORD? | the file was closed | it sorts the file | it deletes the old record | *reading moved the pointer on | The record must go back to the same place.
-C: What happens to the lines after an error in a try block? | *they are skipped and the except block runs | they run twice | they are deleted | they run first | Control jumps to the handler.
+C: What happens to the lines after an error in a try block? | *they are skipped and the except block runs | they run after the except block has finished | they are deleted | they run first | Control jumps to the handler.
 C: Which exception is raised for a file that does not exist? | ValueError | ZeroDivisionError | *FileNotFoundError | IndexError | It can be caught by name.
 C: Which mode allows records to be read and written in any order? | APPEND | *RANDOM | WRITE | READ | SEEK moves to an address.
 C: What is a benefit of exception handling? | errors never happen | *the program can recover and go on | the code runs in parallel | no testing is needed | The user sees a helpful message, not a crash.
