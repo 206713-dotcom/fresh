@@ -5,11 +5,11 @@
    Two arrangements: wide (anchored to the right, 900 high) and upright (780 wide, anchored to the bottom, 1500). */
 const LitStage = (() => {
   const { P, S, C, E, R, G, N, rep, rnd, puff, leaf, guava, guavaTree, cot, flower, trunk, bottom, cob, fire, boy, grass, houses } = LitArt.kit;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, u = id => `url(#lt-${id})`;
-  const LG = (id, a, ...st) => { const [x1, y1, x2, y2] = a.split(" "); return `<linearGradient id="lt-${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st.map(([o, c, k]) => `<stop offset="${o}" stop-color="${c}"${k == null ? "" : ` stop-opacity="${k}"`}/>`).join("")}</linearGradient>`; };
-  const RG = (id, ...st) => `<radialGradient id="lt-${id}">${st.map(([o, c, k]) => `<stop offset="${o}" stop-color="${c}"${k == null ? "" : ` stop-opacity="${k}"`}/>`).join("")}</radialGradient>`;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, u = id => `url(#lt-${id}${sfx})`; let sfx = "", rooms = 0;
+  const LG = (id, a, ...st) => { const [x1, y1, x2, y2] = a.split(" "); return `<linearGradient id="lt-${id}${sfx}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st.map(([o, c, k]) => `<stop offset="${o}" stop-color="${c}"${k == null ? "" : ` stop-opacity="${k}"`}/>`).join("")}</linearGradient>`; };
+  const RG = (id, ...st) => `<radialGradient id="lt-${id}${sfx}">${st.map(([o, c, k]) => `<stop offset="${o}" stop-color="${c}"${k == null ? "" : ` stop-opacity="${k}"`}/>`).join("")}</radialGradient>`;
   const ARCH = "M-390 0V-400A390 250 0 0 1 390 -400V0Z", EDGE = "#fff6e0";
-  const defs = `<defs><clipPath id="lt-ground"><path d="M-420 -720H420V-4H-420Z"/></clipPath><clipPath id="lt-arch"><path d="M-380 0V-400A380 240 0 0 1 380 -400V0Z"/></clipPath>
+  const defs = () => `<defs><clipPath id="lt-ground"><path d="M-420 -720H420V-4H-420Z"/></clipPath><clipPath id="lt-arch"><path d="M-380 0V-400A380 240 0 0 1 380 -400V0Z"/></clipPath>
     ${LG("wall", "0 0 0 1", [0, "#06180f"], [.6, "#0d2e20"], [1, "#0a2418"])}${LG("dim", "0 0 1 0", [0, "#04140c", .9], [.34, "#04140c", .74], [.62, "#04140c", .2], [1, "#04140c", .34])}${LG("table", "0 0 0 1", [0, "#6b3b22"], [.25, "#4a2614"], [1, "#22100a"])}
     ${LG("pageL", "1 0 0 0", [0, "#c9ad78"], [.1, "#f1dfb6"], [.5, "#fff5da"], [1, "#efdcb2"])}${LG("pageR", "0 0 1 0", [0, "#c9ad78"], [.1, "#f1dfb6"], [.5, "#fff5da"], [1, "#e3cc9c"])}${LG("brass", "0 0 0 1", [0, "#ffe39a"], [.5, "#dda83e"], [1, "#8a5a1a"])}${LG("wax", "0 0 1 0", [0, "#fffaf0"], [.6, "#f1dfc0"], [1, "#b99f78"])}
     ${LG("dawn", "0 0 0 1", [0, "#0f5a59"], [.4, "#3f9a7c"], [.7, "#c9e29b"], [1, "#fff0a8"])}${LG("noon", "0 0 0 1", [0, "#17608f"], [.4, "#5fa9b8"], [.68, "#ffd58a"], [1, "#ff9d58"])}${LG("night", "0 0 0 1", [0, "#0b1c44"], [.5, "#1d4a72"], [1, "#3f8c8d"])}
@@ -82,6 +82,14 @@ const LitStage = (() => {
       <g data-depth="1.2">${R(-90, 1290, 960, 260, u("table"))}${R(-90, 1287, 960, 6, "#b87a48")}${E(390, 1370, 520, 100, u("glow"))}</g>${at(390, 1352, .7)}${plane(640, T + 120, .8, 23, 3)}${plane(120, 1010, .7, 27, 12)}`;
   }
 
+  /* ---- the same library on the other pages: behind a page's header, and what stands at the end of a shelf ---- */
+  const own = (box, fit, cls, body) => { sfx = "-" + ++rooms; const o = `<svg class="${cls}" viewBox="${box}" preserveAspectRatio="${fit}" aria-hidden="true" focusable="false"><defs>${LG("brass", "0 0 0 1", [0, "#ffe39a"], [.5, "#dda83e"], [1, "#8a5a1a"])}${LG("wax", "0 0 1 0", [0, "#fffaf0"], [.6, "#f1dfc0"], [1, "#b99f78"])}${RG("glow", [0, "#ffe2a0", .62], [.4, "#f0b860", .26], [1, "#f0b860", 0])}${RG("lamp", [0, "#fff3bf"], [.6, "#ffd470"], [1, "#f0a63a"])}</defs>${body()}</svg>`; sfx = ""; return o; };
+  const room = seed => own("0 0 1300 330", "xMaxYMax slice", "lt-room", () => shelves(-300, 1330, -70, 372, seed) + C(1010, 150, 330, u("glow")) + lantern(1238, 34, .82, 0));
+  const spine = (x, w, h, c, k = 0) => R(x, 300 - h, w, h, c, 'rx="2"') + R(x + w * .72, 300 - h, w * .28, h, "#000", 'opacity=".22"') + R(x, 300 - h, 3, h, "#fff", 'opacity=".2"') + R(x, 300 - h + 20, w, 5, "#ecca82") + R(x, 270, w, 5, "#ecca82") + (k ? R(x + w * .3, 300 - h + 42, w * .3, h * .36, "#ecca82", 'opacity=".6"') : C(x + w * .45, 300 - h * .55, w * .2, "#ecca82", 'opacity=".7"'));
+  const row = (x, seed, n) => { const r = rnd(seed), cs = ["#2f7f5c", "#a5483a", "#c89034", "#37719a", "#7a5490", "#3d8f86", "#b8663a", "#4a5b72"]; let o = ""; for (let i = 0; i < n; i++) { const w = 24 + r() * 20; o += spine(x, w, 150 + r() * 80, cs[Math.floor(r() * cs.length)], i % 2); x += w + 2; } return o; };
+  const DECO = [() => row(20, 5, 5) + candle(262, 288, 1.04) + pile(440, 292, .86) + G("translate(0 0)", lantern(560, 40, .8, 1)), () => pile(150, 292, .9) + candle(330, 288, .8) + row(420, 19, 5), () => row(16, 31, 4) + lantern(268, 60, .9, 2) + pile(270, 292, .72) + row(420, 47, 5)];
+  const deco = (i = 0) => own("0 0 620 300", "xMinYMax meet", "lt-deco", DECO[i % DECO.length]);
+
   /* ---- turning ---- */
   let root = null, svg, now = 0, busy = false, timer = 0, away = false, hands = 0;
   const box = () => svg.querySelector(".lt-scenes");
@@ -98,7 +106,7 @@ const LitStage = (() => {
   function build() {
     const b = root.getBoundingClientRect(); if (!b.width) return; const k = b.width / b.height, up = b.width < 861 && k < 1.1 || b.width < 621, key = `${up}${Math.round(k * 40)}`;
     if (root.dataset.at === key) return; root.dataset.at = key; const W = up ? (k > .65 ? 900 : 780) : 900 * k, H = up ? W / k : 900;
-    root.innerHTML = `<svg class="lt" viewBox="${N(up ? (780 - W) / 2 : 1600 - W)} ${N(up ? 1500 - H : 0)} ${N(W)} ${N(H)}" preserveAspectRatio="xMidYMax slice">${defs}${up ? tall(H) : wide(W)}</svg>`; svg = root.firstChild; busy = false; show(now, true); wait();
+    root.innerHTML = `<svg class="lt" viewBox="${N(up ? (780 - W) / 2 : 1600 - W)} ${N(up ? 1500 - H : 0)} ${N(W)} ${N(H)}" preserveAspectRatio="xMidYMax slice">${defs()}${up ? tall(H) : wide(W)}</svg>`; svg = root.firstChild; busy = false; show(now, true); wait();
   }
   function mount(host) {
     root = host.querySelector("#lit-stage"); if (!root) return; now = 0; build(); if (window.WOW) WOW.find(); let x = null;
@@ -110,6 +118,6 @@ const LitStage = (() => {
   }
   addEventListener("resize", () => { if (root?.isConnected) build(); });
   addEventListener("DOMContentLoaded", () => window.WOW && WOW.on(on => { away = !on; }));
-  return { html: () => '<div class="wow-scene" id="lit-stage" aria-hidden="true"></div>', mount };
+  return { room, deco, html: () => '<div class="wow-scene" id="lit-stage" aria-hidden="true"></div>', mount };
 })();
 window.LitStage = LitStage;

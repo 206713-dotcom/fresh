@@ -131,6 +131,7 @@ const LitMenu = (() => {
   }
   // any Search button opens the search box
   document.addEventListener("click", e => { if (e.target.closest("[data-lit-search]")) document.getElementById("search-open")?.click(); });
+  document.addEventListener("keydown", e => { if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, textarea, select, [contenteditable]") || document.querySelector("dialog[open]")) return; const b = document.getElementById("search-open"); if (b) { e.preventDefault(); b.click(); } });
 
   /* ---------- picture cards for a group's tools, on the course pages and the Practice page ---------- */
   const PIC = { "#poems": "poems", "#anthology": "unseen", "#cards/v1": "cards", "#timed/volume-1": "exam", "#novel": "novel", "#videos/hullabaloo": "film", "#quotes/hullabaloo": "quotes", "#videos/midsummer": "film", "#timed/midsummer": "exam",

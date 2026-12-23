@@ -153,6 +153,7 @@
   const SAME = { v1: "v1-9", v2: "v2-0", v3: "v3-6", hb: "hb-1", hbc: "hb-2", md: "md-3" };
   const key = id => A[id] ? id : SAME[id] ? SAME[id] : "";
   LitArt.has = id => !!key(id);
+  LitArt.own = id => !!A[id];   // a picture of its own, not a borrowed one
   LitArt.ids = () => Object.keys(A);
   LitArt.plate = (id, cls = "") => key(id) ? svg(W, H, A[key(id)](), "la-plate " + cls) : "";
   // the poem at "volume-1/9" is the plate "v1-9"

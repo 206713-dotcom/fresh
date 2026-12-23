@@ -114,13 +114,14 @@ const LitCourse = (() => {
 
   /* ---------- page shell: Chemistry's page format (../subjects/format.css) ---------- */
   const GROUP = { poetry: "poems", prose: "novel", drama: "play", skills: "essays" };   // a stage's picture and colour (look.js)
-  const PIC = { v1: ["v1-9", "v1-14", "v1-5"], v2: ["v2-0", "v2-3", "v2-8"], v3: ["v3-6", "v3-1", "v3-10"], pskills: "poems", hbc: "novel", hb: ["hb-1", "hb-3", "hb-5"], hbs: "hbs", prskills: "prskills", md: "play", mds: "mds", unseen: "unseen", essays: "essays" };
+  const PIC = { v1: "poems", v2: ["v2-0", "v2-3", "v2-8"], v3: ["v3-6", "v3-1", "v3-10"], pskills: "pskills", hbc: "novel", hb: ["hb-1", "hb-3", "hb-5"], hbs: "hbs", prskills: "prskills", md: "play", mds: "mds", unseen: "unseen", essays: "essays" };
+  const BOOK = { v1: "cover:poems", hbc: "cover:novel", md: "cover:play", essays: "cover:essays" };   // a topic's book on the shelf
   const hueOf = t => LitLook.HUE[GROUP[T[t].stage]];
   const setTag = t => { const y = yearsOf(t); return y.length ? (forYear(t) ? "Set for " + examYear() : "Set for " + yr(y)) : ""; };
   const tick = on => `<i class="tick${on ? " is-on" : ""}"${on ? ' role="img" aria-label="Done"' : ' aria-hidden="true"'}>✓</i>`;
   function rail(l, t) {
     const s = st();
-    return `<aside class="rail side" aria-label="${esc(t.name)}"><div class="rail-box"><h4>Topic ${t.n} · ${esc(t.name)}</h4>${t.lessons.map(([id, title], k) => `<a href="#l/${id}" class="${l && l.id === id ? "is-on" : ""}${s.done[id] ? " is-done" : ""}"${l && l.id === id ? ' aria-current="page"' : ""}><b>${t.n}.${k + 1}</b><span>${esc(title)}</span></a>`).join("")}</div>
+    return `<aside class="rail side" aria-label="${esc(t.name)}"><div class="rail-box"><h4>Topic ${t.n} · ${esc(t.name)}</h4>${t.lessons.map(([id, title], k) => `<a href="#l/${id}" class="${l && l.id === id ? "is-on" : ""}${s.done[id] ? " is-done" : ""}"${l && l.id === id ? ' aria-current="page"' : ""}><b>${t.n}.${k + 1}</b><span>${esc(title)}</span>${s.done[id] ? tick(true) : ""}</a>`).join("")}</div>
       <div class="rail-box rail-go"><h4>Go to</h4><a href="#t/${t.id}">Topic ${t.n} page</a><a href="#course/${t.stage}">All ${esc(STAGE_OF[t.stage].name.toLowerCase())} topics</a><a href="#cards/${t.id}">Topic ${t.n} flashcards</a><a href="#mistakes">Mistakes to fix</a></div></aside>`;
   }
   const words = s => String(s || "").split(/\s+/).filter(Boolean).length;
@@ -142,23 +143,21 @@ const LitCourse = (() => {
     if (d.check?.length) sec("Check yourself", checkHtml(l, d.check, s));
     if (d.cards?.length) sec("Flashcards", `<p>Say the answer before you flip.</p><div class="lc-minicards">${d.cards.slice(0, 4).map(([f, b]) => `<button type="button" class="lc-mini" data-flip><span>${inl(f)}</span><span hidden>${inl(b)}</span></button>`).join("")}</div><a class="lc-btn ghost" href="#cards/${t.id}">All the cards for Topic ${t.n}</a>`);
     const read = Math.max(3, Math.round((words(d.first) + (d.sections || []).reduce((n, x) => n + (x.lines ? x.lines.reduce((m, y) => m + words(y.meaning) + words(y.cue), 0) : x.b.reduce((m, b) => m + words(textOf(b)), 0)), 0)) / 200));
-    const k = t.lessons.findIndex(x => x[0] === l.id), prev = t.lessons[k - 1], next = t.lessons[k + 1];
-    const nextT = !next && ORDER[ORDER.indexOf(t.id) + 1];
     const jumps = names.map((n, i) => `<a href="#l/${l.id}" data-sec="${i + 1}">${esc(n.replace(/^\d+\.\s+/, ""))}</a>`).join(""), when = setTag(t.id), plate = LitLook.lessonPlate(l.id, l.topic);
     LitLook.paint(GROUP[stage.id]);
     return `<div class="lecture">${rail(l, t)}
       <article class="sheet">
         <header class="lect-head has-qa">
+          ${LitLook.band(LitArt.hasSkill(l.id) ? l.id : plate || PIC[t.id])}
           <div class="lect-tags">${LitLook.crumbs([["#course", "Literature"], ["#course/" + stage.id, stage.name], ["#t/" + t.id, "Topic " + t.n], ["", l.code]])}<p class="lc-meta"><span class="tag">${esc(stage.name)} ${l.code}</span><span class="tag is-plain">${read} min read</span>${when ? `<span class="tag is-plain">${when}</span>` : ""}</p></div>
           <h1 class="page-title" tabindex="-1">${esc(d.title || l.title)}${d.poet ? `<small>${esc(d.poet)}</small>` : ""}</h1>
-          ${LitLook.qa(plate || PIC[t.id])}
           <div class="first-look"><b class="lbl">First look</b><p>${inl(d.first)}</p></div>
         </header>
         <details class="film-strip"><summary><i>${PLAY}</i><span><b>Watch the lesson film</b><small>The whole lesson explained, with the key quotations on the board</small></span></summary><div class="lc-film" id="lcFilm"></div></details>
         <details class="lesson-jump"><summary>In this lesson</summary><div>${jumps}</div></details>
         ${body.join("")}
         <div class="lc-done"><button type="button" class="lc-btn${s.done[l.id] ? " ghost" : ""}" data-done>${s.done[l.id] ? "Done ✓ (tap to undo)" : "Mark this lesson done"}</button></div>
-        <nav class="lect-nav" aria-label="More lessons">${prev ? `<a href="#l/${prev[0]}"><small>← Previous</small><b>${t.n}.${k} ${esc(prev[1])}</b></a>` : `<a href="#t/${t.id}"><small>← Back to</small><b>Topic ${t.n}: ${esc(t.name)}</b></a>`}${next ? `<a href="#l/${next[0]}"><small>Next →</small><b>${t.n}.${k + 2} ${esc(next[1])}</b></a>` : nextT ? `<a href="#t/${nextT}"><small>Next topic →</small><b>${T[nextT].n} ${esc(T[nextT].name)}</b></a>` : `<a href="#course"><small>Finished</small><b>All topics</b></a>`}</nav>
+<div data-fn-end></div>
       </article>
       <aside class="rail toc lc-toc" aria-label="In this lesson"><div class="rail-box"><h4>In this lesson</h4>${jumps}</div></aside></div>`;
   }
@@ -362,7 +361,7 @@ const LitCourse = (() => {
   const main = tid => { const t = T[tid], s = st(); return !t.set || forYear(tid) && (tid === "v1" || !forYear("v1")) || t.lessons.some(x => s.seen[x[0]] || s.done[x[0]]); };
   function topicBlock(tid) {
     const t = T[tid], s = st(), n = t.lessons.filter(x => s.done[x[0]]).length, tag = setTag(tid);
-    return `<article class="topic panel${t.lessons.length > 8 ? " is-long" : ""}" id="topic-${tid}" style="--hue:${hueOf(tid)}"><a class="topic-no" href="#t/${tid}" aria-label="Topic ${t.n}: ${esc(t.name)}"><b>${t.n}</b>${LitLook.qa(PIC[tid])}</a>
+    return `<article class="topic panel${t.lessons.length > 8 ? " is-long" : ""}" id="topic-${tid}" style="--hue:${hueOf(tid)}"><a class="topic-no" href="#t/${tid}" aria-label="Topic ${t.n}: ${esc(t.name)}"><b>${t.n}</b>${tid === "hbc" ? [1, 2, 3, 4, 5].map(i => LitLook.book("hb-" + i)).join("") : LitLook.cover(BOOK[tid] || tid)}</a>
       <div class="topic-main"><h2><a href="#t/${tid}">${esc(t.name)}</a><small>${n ? `${n} of ${t.lessons.length} done` : `${t.lessons.length} lessons`}${tag && !forYear(tid) ? ` · ${tag}` : ""}</small></h2>
       <ol class="lect-list">${t.lessons.map(([id, title, poet], k) => `<li><a href="#l/${id}">${tick(s.done[id])}<b>${t.n}.${k + 1}</b><span>${esc(title)}${poet ? ` <small>${esc(poet)}</small>` : ""}</span></a></li>`).join("")}</ol></div></article>`;
   }
@@ -370,6 +369,17 @@ const LitCourse = (() => {
     const stages = STAGES.filter(x => !only || x.id === only), ids = stages.flatMap(x => x.topics), rest = ids.filter(t => !main(t));
     return stages.map(g => (only ? "" : `<h2 class="part-head" id="stage-${g.id}"><a href="#course/${g.id}">${esc(g.name)}</a> <small>${esc(g.paper)}</small></h2>`) + g.topics.filter(main).map(topicBlock).join("")
       + (rest.length && g.topics.includes(rest[0]) ? `<details class="more-topics"><summary>Other poem sets: ${esc(rest.map(t => T[t].name.replace("Songs of Ourselves · ", "")).join("; "))}</summary><div>${rest.map(topicBlock).join("")}</div></details>` : "")).join("");
+  }
+  // the first page: every topic is a book on a shelf of the library; a ribbon hangs out of a finished one
+  const ribbon = '<span class="bk-done" role="img" aria-label="Done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.500 12.500l4 4L18.500 8"/></svg></span>';
+  const bookHtml = (href, pic, title, small, done, part) => `<a class="bk" href="${href}"><span class="bk-stand">${pic}${done ? ribbon : ""}</span><span class="bk-t"><b>${title}</b>${small ? `<small>${small}</small>` : ""}${part ? `<span class="meter" aria-hidden="true"><i style="width:${part}%"></i></span>` : ""}</span></a>`;
+  function shelfBook(tid) {
+    const t = T[tid], s = st(), n = t.lessons.filter(x => s.done[x[0]]).length, all = n === t.lessons.length;
+    return bookHtml("#t/" + tid, LitLook.cover(BOOK[tid] || tid), `<i>${t.n}</i> ${esc(t.name)}`, n ? `${n} of ${t.lessons.length} done` : `${t.lessons.length} lessons`, all, all ? 0 : Math.round(n / t.lessons.length * 100));
+  }
+  function shelves() {
+    const rest = STAGES.flatMap(x => x.topics).filter(t => !main(t));
+    return `<div class="shelves">${STAGES.map((g, i) => { const list = g.topics.filter(main); return `<section class="shelf-of" data-n="${list.length}" style="--hue:${hueOf(g.topics[0])}"><h2 class="part-head" id="stage-${g.id}"><a href="#course/${g.id}">${esc(g.name)}</a> <small>${esc(g.paper)}</small></h2><div class="shelf">${list.map(shelfBook).join("")}${list.length < 4 ? `<span class="bk-deco" aria-hidden="true">${LitStage.deco(i)}</span>` : ""}</div>${rest.length && g.topics.includes(rest[0]) ? `<details class="more-topics"><summary>Other poem sets: ${esc(rest.map(t => T[t].name.replace("Songs of Ourselves · ", "")).join("; "))}</summary><div class="shelf">${rest.map(shelfBook).join("")}</div></details>` : ""}</section>`; }).join("")}</div>`;
   }
   // the lesson to go on with: the last one opened if it is not done yet, or else the next in its topic, or the first of the course
   function nextLesson(stage) {
@@ -395,7 +405,7 @@ const LitCourse = (() => {
         <a class="wow-go" href="${on ? on.href : "#l/" + go.l.id}"><span>${on ? `<b>Carry on</b> <i>${esc(on.name)}</i>` : "Start learning"}</span></a>
         <nav class="wow-pick" aria-label="Parts of the course">${[["poetry", "Poems"], ["prose", "Novel"], ["drama", "Play"], ["skills", "Essays"]].map(([k, n], i) => `<a href="#course/${k}"${i < 3 ? ` data-scene="${i}"` : ""}>${n}</a>`).join("")}</nav></div></section>
       <div class="page home-page"><div class="home-meta"><div class="stage-meta"><span>${text}</span><div class="meter"><i style="width:${Math.round(done / Math.max(1, pool.length) * 100)}%"></i></div></div><div class="hm-row"><a class="chip" href="../subjects/key-notes/#english-literature">Key notes</a><a class="chip" href="#syllabus">Exam year ${examYear()}</a></div></div>
-      ${stageBlocks()}<div class="ps-cta">${LitMenu.pick(["#poems", "#novel", "#timed", "#mistakes"])}</div></div>`;
+      ${shelves()}<div class="ps-cta">${LitMenu.pick(["#poems", "#novel", "#timed", "#mistakes"])}</div></div>`;
     return `<div class="page">${LitLook.head({
       crumbs: [["#course", "Literature"], ["", g.name]], k: GROUP[stage], kicker: esc(g.paper), title: esc(g.name), text: esc(g.blurb),
       row: `${on ? "" : `<a class="btn" href="#l/${go.l.id}">Start with ${esc(go.l.title)}</a>`}<a class="chip" href="../subjects/key-notes/#english-literature">Key notes</a><a class="chip" href="#syllabus">Exam year ${examYear()}</a>`,
@@ -404,21 +414,24 @@ const LitCourse = (() => {
       ${stageBlocks(stage)}
       <div class="ps-cta">${LitMenu.tools(GROUP[stage])}</div></div>`;
   }
-  // the chapters stand under the novel's five parts, each with its cover
-  function partHead(n) {
-    const parts = typeof setTextPath === "object" && setTextPath.hullabaloo?.parts || [], i = parts.findIndex(p => p[1] === n);
-    return i < 0 ? "" : `${n > 1 ? "</div>" : ""}<div class="chapter-part">${LitLook.book("hb-" + (i + 1))}<h2>${esc(parts[i][0])} <small>Chapters ${parts[i][1]} to ${parts[i][2]}</small></h2></div><div class="cards">`;
+  // the chapters stand beside the cover of their part of the novel
+  function partsHtml(t, s) {
+    const parts = typeof setTextPath === "object" && setTextPath.hullabaloo?.parts || [];
+    return parts.map(([name, from, to], i) => { const list = t.lessons.slice(from - 1, to), n = list.filter(x => s.done[x[0]]).length;
+      return `<section class="topic panel is-part"><div class="topic-no">${LitLook.book("hb-" + (i + 1))}</div><div class="topic-main"><h2><span>${esc(name)}</span><small>${n ? `${n} of ${list.length} done` : `Chapters ${from} to ${to}`}</small></h2><ol class="lect-list">${list.map(([id, title], k) => `<li><a href="#l/${id}">${tick(s.done[id])}<b>${from + k}</b><span>${esc(title.replace(/^Chapter \d+ · /, ""))}</span></a></li>`).join("")}</ol></div></section>`; }).join("");
   }
   const own = h => !/^(where we are|what happens|who matters here|themes in this chapter|why it matters)/i.test(h);
   // the first sentence of a first look, and the second too when the first says little
   const opening = x => { const [a, b = ""] = String(x || "").split(/(?<=[.!?])\s+/); return a.length < 75 ? (a + " " + b).trim() : a; };
   function lcards(tid, L) {
-    const t = T[tid], s = st(), poems = !!t.set, chapters = tid === "hbc";
-    const card = ([id, title, poet], k) => {
-      const d = L?.[id], heads = poems || chapters || !d ? [] : (d.sections || []).map(x => x.h.replace(/^\d+\.\s+/, "")).filter(own).slice(0, 4), best = s.best[id];
-      return `<a class="lcard panel" href="#l/${id}"><div class="lcard-top"><b>${t.n}.${k + 1}</b>${poems ? LitLook.book(id) : ""}${s.done[id] ? tick(true) : ""}</div><h3>${esc(chapters ? title.replace(/^Chapter \d+ · /, "") : title)}${poet || chapters ? `<small>${esc(poet || "Chapter " + (k + 1))}</small>` : ""}</h3><p>${d ? inl(opening(d.first)) : ""}</p>${heads.length ? `<ul>${heads.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}${best !== undefined ? `<div class="lcard-foot">Check yourself: best ${best}</div>` : ""}</a>`;
-    };
-    return chapters ? t.lessons.map((x, k) => partHead(k + 1) + card(x, k)).join("") + "</div>" : `<div class="cards">${t.lessons.map(card).join("")}</div>`;
+    const t = T[tid], s = st();
+    if (tid === "hbc") return `<div class="parts">${partsHtml(t, s)}</div>`;
+    // poems, acts and the novel's parts have a cover each: they stand on shelves
+    if (t.lessons.every(([id]) => LitArt.own(id))) return `<div class="shelf is-lessons">${t.lessons.map(([id, title, poet], k) => bookHtml("#l/" + id, LitLook.book(id), `<i>${t.n}.${k + 1}</i> ${esc(title)}`, esc(poet || ""), s.done[id])).join("")}</div>`;
+    return `<div class="cards">${t.lessons.map(([id, title], k) => {
+      const d = L?.[id], heads = !d ? [] : (d.sections || []).map(x => x.h.replace(/^\d+\.\s+/, "")).filter(own).slice(0, 4), best = s.best[id];
+      return `<a class="lcard panel" href="#l/${id}"><div class="lcard-top">${LitArt.hasSkill(id) ? LitArt.skill(id) : ""}<b>${t.n}.${k + 1}</b>${s.done[id] ? tick(true) : ""}</div><h3>${esc(title)}</h3><p>${d ? inl(opening(d.first)) : ""}</p>${heads.length ? `<ul>${heads.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}${best !== undefined ? `<div class="lcard-foot">Check yourself: best ${best}</div>` : ""}</a>`;
+    }).join("")}</div>`;
   }
   function topicHtml(tid, L) {
     const t = T[tid], g = STAGE_OF[t.stage], s = st(), i = ORDER.indexOf(tid), done = t.lessons.filter(x => s.done[x[0]]).length;
@@ -453,7 +466,7 @@ const LitCourse = (() => {
     page.innerHTML = `<div class="lc-cards"></div>`;
     cleanup.push(FreshCards.mount($(".lc-cards", page), {
       session: true, storeKey: "lit-cards", dirKey: "lit-cards-dir", sizeKey: "lit-cards-size", shufKey: "lit-cards-shuf",
-      kicker: t ? t.name : "Practice", crumbs, art: LitLook.qa("cards"),
+      kicker: t ? t.name : "Practice", crumbs, art: LitLook.band("cards"),
       cards, startDeck: tid && T[tid] ? tid : "all",
       decks: ORDER.filter(t => cards.some(c => c.deck === t)).map(t => ({ key: t, label: T[t].name, short: "Topic " + T[t].n, hue: STAGE_OF[T[t].stage].dot })),
     }) || (() => { }));
@@ -474,9 +487,16 @@ const LitCourse = (() => {
       last: last && { id: last[0], at: last[1], title: LESSONS[last[0]].title, poet: LESSONS[last[0]].poet || "" } };
   }
 
+  // previous and next (../subjects/nav.js), on from a topic's last lesson to the next topic's first; other poem sets are passed over
+  function navigate(l) {
+    const s = st(), t = T[l.topic], run = ALL.filter(x => x.topic === l.topic || main(x.topic)), i = run.indexOf(l);
+    const link = x => x && { href: "#l/" + x.id, code: x.code, title: x.title }, next = run[i + 1], plate = next && LitLook.lessonPlate(next.id, next.topic);
+    if (window.FreshNav) FreshNav.lesson({ up: { href: "#t/" + t.id, title: t.name }, code: l.code, title: l.title, list: t.lessons.map(([id, title], k) => ({ href: "#l/" + id, code: t.n + "." + (k + 1), title, done: !!s.done[id], on: id === l.id })), prev: link(run[i - 1]), next: next && { ...link(next), pic: LitArt.hasSkill(next.id) ? LitArt.skill(next.id) : plate ? LitArt.plate(plate) : "" } });
+  }
+
   /* ---------- router: return true when the course handled the route ---------- */
   function render(raw, sub) {
-    cleanup.forEach(f => { try { f(); } catch { } }); cleanup = [];
+    cleanup.forEach(f => { try { f(); } catch { } }); cleanup = []; if (window.FreshNav) FreshNav.page();
     if (raw === "lesson" && LESSONS[sub]) { location.replace("#l/" + sub); return true; }
     if (raw === "lessons" || raw === "skills" && !sub) { location.replace("#course" + (raw === "skills" ? "/skills" : "")); return true; }
     if (raw === "skills" && sub) { location.replace("#course/" + ({ poetry: "poetry", prose: "prose", drama: "drama", unseen: "skills" }[sub] || "")); return true; }
@@ -500,7 +520,8 @@ const LitCourse = (() => {
       if (location.hash.split("/")[1] !== sub) return;
       if (!d) { page.querySelector(".sheet .lc-small").outerHTML = `<p>This lesson is still being written. <a href="#t/${l.topic}">Back to the topic</a>.</p>`; return; }
       page.innerHTML = lessonHtml(l, d);
-      wireLesson(l, d, page);
+      wireLesson(l, d, page); navigate(l);
+      const on = page.querySelector(".rail.side .is-on"), box = on?.closest(".rail"); if (box && box.scrollHeight > box.clientHeight) box.scrollTop = on.offsetTop - box.clientHeight / 2;
     }).catch(() => { page.querySelector(".sheet .lc-small").outerHTML = `<p>This lesson could not load. Check your connection and <a href="#l/${sub}">try again</a>.</p>`; });
     return true;
   }
