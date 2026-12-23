@@ -170,7 +170,6 @@ test('every study-site surface reports into the same ledger', () => {
   const markOpts = appSrc.slice(mStart, appSrc.indexOf('\n  }', mStart) + 4);
   assert.ok(markOpts.includes("window.BizMcq.record({ correct: ok, source: source || 'quiz', qid: q.id })"),
     'markOpts reports every answer through the recorder');
-  assert.ok(appSrc.includes("markOpts($('#hmQ'), q, pick, 'home');"), 'the home question passes source home');
   assert.ok(appSrc.includes("markOpts(qEl, q, +o.dataset.o, 'quiz')"), 'the quick quiz passes source quiz');
   assert.ok(appSrc.includes("markOpts(qEl, q, +o.dataset.o, 'lesson')"), 'the lesson quiz passes source lesson');
 

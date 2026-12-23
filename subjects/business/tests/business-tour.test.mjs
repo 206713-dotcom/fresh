@@ -18,31 +18,21 @@ test('the tour defines four short steps that point at real page controls', () =>
 
   const titles = [...block.matchAll(/title: '([^']+)'/g)].map(m => m[1]);
   assert.equal(titles.length, 4, 'four steps, within the 3–5 range');
-  assert.deepEqual(titles, [
-    'Search and explore',
-    'Lessons, videos, practice',
-    'Marked by the local AI',
-    'Tools, all in one place'
-  ]);
+  assert.deepEqual(titles, ['Search', 'Lessons', 'Marked by the local AI', 'The Menu']);
 
-  // each step names a real control, with a home-screen fallback
-  assert.match(block, /'#q'/, 'the header search box');
-  assert.match(block, /'#tabs'/, 'the section tabs');
-  assert.match(block, /\.start-top \.tool\.on-sky/, 'the home Lessons / Videos / Practice links');
-  assert.match(block, /'#stagePick'/, 'the home section picker on phones');
-  assert.match(block, /href="#practice"/, 'a Practice entry point');
-  assert.match(block, /a\[data-tool="tools"\]/, 'the Tools link');
-  assert.match(block, /#homeMore \.toolrow a\[href="#tool\/progress"\]/, 'the home progress card');
+  // each step names a real control, in the bar on computers and along the bottom on phones
+  assert.match(block, /'#q'/, 'the search box');
+  for (const t of ['business', 'practice']) for (const bar of ['bar', 'bnav']) assert.ok(block.includes(`.${bar} a[data-tool="${t}"]`), `${t} in .${bar}`);
+  assert.match(block, /\.bar \.biz-explore-btn/, 'the Menu');
+  assert.match(block, /\.bnav \.biz-explore-btn/, 'the Menu on phones');
 
   assert.match(tour, /function liveSteps\(\)/, 'steps are filtered to the ones visible on this page');
 });
 
 test('the tour is remembered under a versioned localStorage key', () => {
   assert.match(tour, /var KEY = 'biz\.tour\.v1';/, 'versioned key');
-  assert.match(tour, /localStorage\.getItem\(KEY\)/, 'reads the key');
   assert.match(tour, /localStorage\.setItem\(KEY, SEEN\)/, 'writes the key on finish or skip');
   assert.match(tour, /var SEEN = 'seen';/, 'a single done marker');
-  assert.match(tour, /if \(seen\(\)\) \{ state\.autoDone = true; return; \}/, 'never auto-shows once seen');
 });
 
 test('the tour is skippable at any time: a Skip button and Esc', () => {
@@ -68,13 +58,8 @@ test('the tour is a non-modal dialog that never traps focus or blocks the page',
   assert.match(css, /\.biz-tour-card[\s\S]*?pointer-events: auto/, 'only the card is interactive');
 });
 
-test('the tour waits for the entrance film and the boot, and only starts on home routes', () => {
-  assert.match(tour, /classList\.contains\('eb-intro'\)/, 'does not start over the intro film');
-  assert.match(tour, /'ecbiz-intro-done'/, 'starts after the film finishes');
-  assert.match(tour, /'fresh-science-ready'/, 'waits for the site to boot');
-  assert.match(tour, /var HOME = \{ '': 1, start: 1, business: 1, enter: 1 \};/, 'home routes only');
-  assert.match(tour, /if \(!homeRoute\(\)\) return;/, 'a deep link is not interrupted');
-  assert.match(tour, /function interactive\(\)/, 'the header or home screen must be visible');
+test('the tour never opens by itself, only from the Tools page', () => {
+  assert.doesNotMatch(tour, /ecbiz-intro-done|autoDone/, 'nothing starts it but the student');
 });
 
 test('window.BizTour and [data-tour-start] replay the tour', () => {

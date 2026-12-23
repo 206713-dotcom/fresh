@@ -20,8 +20,9 @@
           { name: 'Live models', hrefs: { learn: '#models' }, sites: ['learn'] },
           { name: 'Videos', hrefs: { workspace: '?open=videos', learn: '#films' }, sites: ['workspace', 'learn'] },
           { name: 'Key terms', hrefs: { workspace: '?open=glossary', learn: '#terms' }, sites: ['workspace', 'learn'] },
-          { name: 'Formulas', hrefs: { learn: '#tool/formulas' }, sites: ['learn'] },
+          { name: 'Formulas', desc: 'All 17 syllabus formulas with search.', hrefs: { learn: '#tool/formulas' }, sites: ['learn'] },
           { name: 'Revision notes', desc: 'Chapter sheets for all six sections, with a print or save as PDF button.', hrefs: { workspace: '?open=lessons', learn: '#tool/sheets' }, sites: ['workspace', 'learn'] },
+          { name: 'One-page sheets', hrefs: { workspace: '?open=chapter-sheets' }, sites: ['workspace'] },
           { name: 'For and against', hrefs: { workspace: '?open=compare', learn: '#tool/compare' }, sites: ['workspace', 'learn'] },
           { name: 'Key notes', hrefs: { learn: '../../key-notes/#business-studies' }, sites: ['learn'] },
           { name: 'A Level', hrefs: { learn: '#a-level' }, sites: ['learn'] }

@@ -63,7 +63,8 @@ html[data-theme="sepia"] { --tone: #b98f4e; } html[data-theme="blueprint"] { --t
 
 /* the six big ideas */
 .town-strip { margin: 22px 0 0; } .town-in { display: grid; gap: 12px; padding: 18px 20px 22px; color: var(--ink); background: var(--card, #fff); }
-.town-in #town { position: static; width: 100%; height: clamp(260px, 34vw, 460px); border-radius: 14px; background: #fff; } .town-in p { margin: 0; font: 400 16.5px/1.5 var(--body); } .town-in .seg { flex-wrap: wrap; justify-self: start; border-radius: 20px; }
+.town-in #town { --town-own-row: 1; position: static; width: 100%; height: clamp(260px, 34vw, 460px); border-radius: 14px; background: #fff; } .town-in p { margin: 0; font: 400 16.5px/1.5 var(--body); } .town-in .seg { flex-wrap: wrap; justify-self: start; border-radius: 20px; }
+.town-swipe { overflow-x: auto; min-width: 0; } @media (max-width: 620px) { .town-in #town { width: 620px; height: 380px; } }
 #twKey { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 15px/1.4 var(--display); } #twKey span { display: inline-flex; align-items: center; gap: 7px; } #twKey i { width: 12px; height: 12px; border-radius: 3px; }
 
 /* the one-page sheets, the boss arena and the Theme shop: small words big and dark enough to read */

@@ -190,11 +190,9 @@ test('main workspace quiz view records, filters and shows the note', () => {
 test('study site app.js records and filters every MCQ consumer', () => {
   const src = read('learn/site/app.js');
   assert.match(src, /window\.BizMcqMastery/);
-  assert.match(src, /mRecord\(q\.id, ok\)/, 'home, lesson and quick quiz share markOpts');
+  assert.match(src, /mRecord\(q\.id, ok\)/, 'lesson and quick quiz share markOpts');
   assert.match(src, /mFilter\(a\.filter\(q => q\.options && q\.correctOption\)\)/, 'loadSection pools');
-  assert.match(src, /mFilter\(await loadSection\(n\)\)/, 'home question re-filters cached banks');
   assert.match(src, /seeded\(mFilter\(all\)/, 'quick quiz re-filters cached banks');
-  assert.match(src, /data-hmo/);
   assert.match(src, /#lessonQuiz \[data-o\]/);
   assert.match(src, /#qzBox/);
   assert.match(src, /mNote\(\)/);

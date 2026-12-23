@@ -15,13 +15,12 @@ const sw = read('sw.js');
 test('boot and the homepage never fetch the video catalogues', () => {
   const boot = app.slice(app.indexOf('const BOOT_NAMES'), app.indexOf('const bootData'));
   assert.doesNotMatch(boot, /videos_manifest|syllabus_videos/);
-  /* The home screen no longer paints video counts (which used to force a load). */
-  const home = app.slice(app.indexOf('function homeMore()'), app.indexOf('function homeProgress()'));
+  /* The first page is the course page: it never loads a catalogue. */
+  const home = app.slice(app.indexOf('function vBoard()'), app.indexOf('function vSection('));
+  assert.ok(home.length > 200, 'the course page is in app.js');
   assert.doesNotMatch(home, /paintVideoCounts|loadVideos/);
-  /* Tools shows the count from the tiny counts file, not a catalogue. */
   const tools = app.slice(app.indexOf('function vTools()'), app.indexOf('const toolName'));
-  assert.doesNotMatch(tools, /paintVideoCounts/);
-  assert.match(tools, /loadVideoCounts\(\)/);
+  assert.doesNotMatch(tools, /paintVideoCounts|loadVideos/);
 });
 
 test('a lesson loads only its own committed video slice', () => {
