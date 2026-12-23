@@ -1,5 +1,5 @@
 // Score Room's pictures: every instrument is drawn here in code, and each page is a set on the same stage.
-// SRART.scene(id) gives the instruments for a page or card; SRART.wall(id) their wall colour; SRART.hall() the hall behind the home page's piano.
+// SRART.scene(id) gives the instruments for a page or card; SRART.wall(id) their wall colour; The home page's concert hall is hall.js.
 const SRART=(()=>{
 const C={var:'#b9581f',varH:'#d9843c',varD:'#7c3412',eb:'#1b1722',ebH:'#4a4358',str:'#efe5cf',br:'#eeb13f',brH:'#ffe09a',brD:'#a86c12',cu:'#c56f3b',cuH:'#eba06b',cuD:'#8a4420',wal:'#7a4825',walH:'#a0673a',walD:'#54301a',oak:'#cf9656',iv:'#fbf2dd',ivD:'#dccfae',si:'#cdd5e0',siH:'#f4f7fb',siD:'#7f8ca3',lac:'#17141f',lacH:'#37324a',red:'#a32036',redD:'#74142a',nav:'#0e1530',pap:'#fffaf0',ink:'#1b2145'};
 const g=(x,y,s,r,b)=>'<g transform="translate('+x+' '+y+')'+(r?' rotate('+r+')':'')+(Array.isArray(s)?' scale('+s[0]+' '+s[1]+')':s!==1?' scale('+s+')':'')+'">'+b+'</g>';
@@ -205,41 +205,11 @@ const S={
  rooms:['#6b430d',()=>[['#a9d0e4',150],['#f0cf9a',300],['#9aa7d8',450]].map(([s,x])=>g(x,210,1,0,win(76,168,s))).join('')+g(228,F,.9,0,chair())+g(374,F,.9,0,stand(66,52))]
 };
 
-/* ---- the hall, seen from the piano: balconies rise towards us at the sides, the stalls come forward below */
-function hall(){
- const Y=(t,x)=>{const u=(x+20)/940,q=2*t[0]-t[1];return (1-u)*(1-u)*t[1]+2*u*(1-u)*q+u*u*t[1];};
- const band=(t,h0,h1,f)=>p('M-20 '+t[1]+'Q450 '+(2*t[0]-t[1])+' 920 '+t[1]+'V'+(t[1]+h1)+'Q450 '+(2*(t[0]+h0)-t[1]-h1)+' -20 '+(t[1]+h1)+'Z',f);
- const line=(t,d0,d1,k,w,x='')=>l('M-20 '+(t[1]+d1)+'Q450 '+(2*(t[0]+d0)-t[1]-d1)+' 920 '+(t[1]+d1),k,w,x);
- const T=[[118,-6],[192,104],[262,212]],xs=N(17,i=>(450+470*Math.sin((i-8)*.178)).toFixed(1)+' ').trim().split(' ').map(Number);
- let s=r(0,0,900,560,'#4a1524')+el(450,-70,640,170,'#23306f')+el(450,-74,560,140,'#2c3b86')+el(450,-70,640,170,'none','stroke="'+C.br+'" stroke-width="7"')+N(24,i=>{const a=Math.PI*(i+.5)/24;return c((450+600*Math.cos(a)).toFixed(1),(-72+153*Math.sin(a)).toFixed(1),3.4,'#ffe6a8');});
- T.forEach((t,k)=>{const up=k?T[k-1]:[t[0]-62,t[1]-96];
-  s+=band([up[0],up[1]],t[0]-up[0]+4,t[1]-up[1]+4,['#5d1a2c','#651d30','#6d2034'][k]);
-  // boxes: a dark opening with a rounded top, two seats, a slim column between
-  xs.slice(0,-1).forEach((x,i)=>{const m=(x+xs[i+1])/2,w=xs[i+1]-x,b=Y(t,m),a=Y(up,m)+25+Math.abs(m-450)*.04;if(b-a<16)return;s+=p('M'+(x+w*.1)+' '+(b+4)+'V'+(a+w*.3)+'Q'+(x+w*.1)+' '+a+' '+m+' '+a+'Q'+(x+w*.9)+' '+a+' '+(x+w*.9)+' '+(a+w*.3)+'V'+(b+4)+'Z','#2a0b16')+r(m-w*.3,b-w*.24,w*.26,w*.4,'#a32a40',w*.08)+r(m+w*.05,b-w*.24,w*.26,w*.4,'#a32a40',w*.08);});
-  xs.forEach(x=>{const b=Y(t,x),a=Y(up,x)+(k?14:0),w=2.4+Math.abs(x-450)*.011;s+=r(x-w,a,w*2,b-a+4,'#e9d3a6')+r(x-w,a,w*.8,b-a+4,'#fff1cf');});
-  });
- T.forEach((t,k)=>{
-  s+=band(t,17,36,'#f1dcae')+band(t,4,8,'#fff3d4')+line(t,17,36,C.brD,3)+line(t,10.5,22,'#c78f35',5,'stroke-dasharray="2 13"')+line(t,5,10,C.br,2);
-  xs.forEach(x=>{const b=Y(t,x),q=2.6+Math.abs(x-450)*.008;s+=c(x,b+9+Math.abs(x-450)*.022,q*1.5,'#f2b544')+c(x,b+9+Math.abs(x-450)*.022,q,'#fff6da');});});
- s+=p('M-20 262Q450 296 920 262V560H-20Z','#3c0f1d')+p('M-20 262Q450 296 920 262V282Q450 306 -20 282Z','#2a0b16');
- // the stalls: each row is one curved line cut into seats
- for(let i=0;i<9;i++){const q=1+i*.34,y=296+i*13+i*i*3.2,w=(17*q).toFixed(1),gp=(4*q).toFixed(1),d='M-60 '+(y+16+i*3)+'Q450 '+(y-16-i*3)+' 960 '+(y+16+i*3),da='stroke-dasharray="'+w+' '+gp+'" stroke-dashoffset="'+(i%2?w/2:0)+'"',flat=(k,sw,dy)=>'<path d="'+d+'" fill="none" stroke="'+k+'" stroke-width="'+sw+'" transform="translate(0 '+dy+')" '+da+'/>';s+=flat('#5f1424',13*q,4*q)+flat('#b52f46',11*q,0)+flat('#d85468',2.6*q,-4.4*q);}
- s+=l('M450 -10V34',C.br,3)+N(2,i=>{const a=[74,46][i],y=[58,38][i];return el(450,y,a,a*.24,'none','stroke="'+C.br+'" stroke-width="5"')+N(12-i*4,j=>{const t=j*Math.PI*2/(12-i*4),x=450+Math.cos(t)*a,yy=y+Math.sin(t)*a*.24;return r((x-2).toFixed(1),(yy-13).toFixed(1),4,11,C.iv)+el(x.toFixed(1),(yy-17).toFixed(1),2.8,5,'#ffdf8c');});})+l('M450 34L378 56M450 34L522 56',C.brD,2);
- return '<svg class="hall" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'+s+'</svg>';
-}
-// the stage curtain, drawn back to the left
-function curtain(){
- const folds=[[0,150],[70,190],[150,232],[236,276],[326,322],[420,368],[510,404]],V='#8c1f35',D='#6f1428',H='#a12b43';
- return '<svg class="curt" viewBox="0 0 700 700" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">'+p('M-900 0H640C628 210 566 410 446 522L470 700H-900Z',V)+
-  folds.map(([a,b])=>p('M'+a+' 0C'+(a+4)+' 220 '+(b+30)+' 416 '+b+' 526L'+(b+4)+' 700H'+(b-26)+'L'+(b-18)+' 526C'+(b-6)+' 416 '+(a-40)+' 220 '+(a-34)+' 0Z',D,'opacity=".55"')+p('M'+(a+30)+' 0C'+(a+32)+' 220 '+(b+44)+' 416 '+(b+16)+' 526L'+(b+22)+' 700H'+(b+10)+'L'+(b+6)+' 526C'+(b+30)+' 416 '+(a+10)+' 220 '+(a+10)+' 0Z',H,'opacity=".5"')).join('')+
-  l('M640 0C628 210 566 410 446 522L470 700',C.br,7)+l('M636 0C624 210 562 410 442 522',C.brH,1.6)+
-  l('M-900 498Q200 572 452 518',C.brD,17)+l('M-900 495Q200 569 452 515',C.br,12)+l('M-900 498Q200 572 452 518','#c98a1c',12,'stroke-dasharray="3 11"')+c(448,522,13,C.brD)+c(446,520,10,C.br)+p('M438 532h20l10 74h-40Z',C.br)+N(6,i=>l('M'+(441+i*3)+' 538L'+(432+i*6.6)+' 604',C.brD,1.4))+'</svg>';
-}
 const MAP={'explore':'rooms',review:'files',eras:'rooms',timeline:'periods',examcoach:'coach',listening:'listen',aural:'workshop','sim-waves':'ear',instruments:'gallery',ensembles:'texture',challenges:'gallery',repertoire:'shelf',desk:'harmony',world:'ensemble',glossary:'shelf',sources:'shelf',notation:'staff',quiz:'quiz',practice:'quiz',forms:'form',composing:'create',compose:'staff',performing:'melody',sims:'orchestra','sim-orchestra':'orchestra','sim-beats':'rhythm','sim-chords':'harmony','sim-form':'form','sim-texture':'texture'};
 // where to look when a picture is cut narrow (0 left, 1 right)
 const FOCUS={melody:.72,rhythm:.3,harmony:.4,texture:.74,expression:.5,sound:.6,staff:.36,listen:.33,ear:.46,lab:.42,mock:.74,technique:.42,coach:.52,shelf:.42,orchestra:.3,gallery:.72,quiz:.42,create:.7,exam:.6,workshop:.6,rooms:.48,periods:.34};
 const key=id=>S[id]?id:MAP[id]||(String(id).startsWith('sim')?'orchestra':'shelf');
 const wall=id=>S[key(id)][0];
 const scene=(id,cls='')=>'<svg class="art '+cls+'" style="--fx:'+(FOCUS[key(id)]||.5)+'" viewBox="60 0 500 300" preserveAspectRatio="xMidYMax '+(cls.includes('fit')?'meet':'slice')+'" aria-hidden="true" focusable="false">'+S[key(id)][1]()+'</svg>';
-return {scene,wall,key,hall,curtain,ids:Object.keys(S),C,g,sheet,grand};
+return {scene,wall,key,ids:Object.keys(S),C,g,sheet,grand,harp,timp,pen:{p,l,c,el,r,g,N}};
 })();

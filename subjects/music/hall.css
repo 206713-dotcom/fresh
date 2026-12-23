@@ -1,0 +1,25 @@
+/* The home page's opening picture (hall.js) with the keyboard along its foot. Loaded after ../wow.css. */
+.mu-wow{--wow-sky:#2a0a18;--wow-ink:#fff8ec;--wow-go:#f6bd4c;--wow-go-ink:#2a1602;--wow-top:114px;--wow-sky-chip:#3b0714;--keys:clamp(120px,19vh,250px);--foot:calc(var(--keys) + 52px);width:100%;grid-template-rows:minmax(0,1fr) auto}
+.mu-wow .wow-label{color:#ffd98a}.mu-wow .wow-line{max-width:19em}.mu-wow .wow-copy{width:min(38%,800px);padding-top:clamp(20px,4.4vh,72px);gap:clamp(10px,1.25vw,20px)}.mu-wow h1{font-size:clamp(44px,6.4vw,136px)}
+.mu-wow .wow-scene{bottom:var(--foot)}.hw,.hw>*{position:absolute;inset:0;width:100%;height:100%}.hw>*{pointer-events:none}.hw svg{overflow:visible}.hw-back,.hw-curt{will-change:transform}
+.hw-curt{transform-origin:0 0}.hw.is-tall .hw-curt{display:none}.hw-shade{display:none}
+.hw-beams{overflow:hidden}.hw-beams i{position:absolute;left:var(--x);top:var(--y);width:calc(var(--u)*420);height:calc(var(--u)*780);margin-left:calc(var(--u)*-210);transform-origin:50% 0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,240,200,.42),rgba(255,226,160,.12) 70%,rgba(255,226,160,0));will-change:transform;animation:hw-beam 13s ease-in-out infinite alternate}
+.hw-beams i:nth-child(1){margin-left:calc(var(--u)*-520);--a:-30deg;--b:-16deg;animation-duration:11s}.hw-beams i:nth-child(2){--a:-5deg;--b:6deg}.hw-beams i:nth-child(3){margin-left:calc(var(--u)*100);--a:30deg;--b:15deg;animation-duration:15s}
+@keyframes hw-beam{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+.hb{transform-box:fill-box}.is-playing .hb{animation:hw-bow .52s ease-in-out var(--d,0s) infinite alternate}@keyframes hw-bow{from{transform:translate(-6px,2px)}to{transform:translate(8px,-3px)}}
+.ha,.hn{transform-box:fill-box}.is-playing .ha{animation:hw-hand .22s ease-in-out infinite alternate}@keyframes hw-hand{to{transform:translate(3px,-4px)}}.is-playing .hn{animation:hw-nod .8s ease-in-out infinite alternate}@keyframes hw-nod{to{transform:translate(2px,3px)}}
+.wow-keys{position:relative;z-index:1}.wow-keys .fall{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;min-height:52px;padding:4px max(16px,2.4vw);background:linear-gradient(#e9b04a 0 2px,#3b3346 2px 4px,#1d1824 5px,#0c0910)}
+.wow-keys #hub-read{font-size:1.0625rem}.wow-keys .fall .sr-link{padding:7px 18px;background:none}.wow-keys #hub-kb{--kb-h:var(--keys);padding:0;border-top:5px solid #8c1f35;background:#0c0910}
+.wow-keys .sr-kb .w{background:linear-gradient(#cfc8ba 0,#fffdf6 9%,#fffdf6 82%,#e9e2d2);border-color:#b9b09d;border-radius:0 0 7px 7px;box-shadow:inset 0 -5px 0 #d8cfbb;color:#6a6257}.wow-keys .sr-kb .b{height:61%;background:linear-gradient(90deg,#2b2634,#0c0910 22% 78%,#2b2634);border-color:#050407;box-shadow:inset 0 -9px 0 #3a3345,3px 5px 0 rgba(20,10,20,.28);color:#a9a2b8}
+.wow-keys .sr-kb .w.on{background:linear-gradient(#e0a035,#ffd98a);color:#2a1602}.wow-keys .sr-kb .b.on{background:linear-gradient(#b5741a,#f0b040)}
+.mu-under{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:18px}
+@media(min-width:2200px){.mu-wow{zoom:.8}.wow-keys #hub-read,.wow-keys .fall .sr-link{font-size:1.3rem}.wow-keys #hub-kb .sr-kb button{font-size:1.1rem}.mu-wow{--foot:calc(var(--keys) + 64px)}.wow-keys .fall{min-height:64px}}
+@media(max-width:980px){.mu-wow{--wow-top:172px}}
+.mu-wow+*{margin-top:22px}
+@media(max-width:860px) and (orientation:portrait),(max-width:620px){
+ .mu-wow{--keys:clamp(104px,15vh,170px)}.mu-wow .wow-copy{width:auto;padding-top:22px;gap:11px}.mu-wow .wow-line{max-width:23em}
+ .hw-shade{display:block;background:linear-gradient(rgba(34,6,18,.94) 0,rgba(34,6,18,.84) 34%,rgba(34,6,18,0) 60%)}
+}
+ @media(max-width:620px){.hw-lamp{display:none}}
+.mu-wow .wow-pick a{background:rgba(66,8,24,.72)}.mu-wow .wow-pick a:hover{background:#fff}
+@media(max-width:860px) and (orientation:portrait),(max-width:620px){.mu-wow h1{font-size:clamp(44px,9.6vw,80px)}}

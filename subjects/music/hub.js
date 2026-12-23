@@ -1,6 +1,5 @@
-// Score Room's first page and its five section pages. The first page: you sit at the piano on stage (the hall and the curtain
-// are drawn in art.js, a grand staff stands on the music desk, the keyboard plays), one button to start, where you stopped,
-// and the six places of the bar. A section page is a list of blocks: a picture, a title, a sentence and its parts as links.
+// Score Room's first page and its five section pages. The first page: you sit at the piano on stage (the hall
+// is drawn in hall.js, and the keyboard plays), one button to start or carry on, and the six places of the bar. A section page is a list of blocks: a picture, a title, a sentence and its parts as links.
 const ODE=[[64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[64,1.5],[62,.5],[62,2]];
 function hubKeyRange(){const w=innerWidth;return w<520?[60,76]:w<1000?[55,79]:w<1700?[43,84]:[41,88];}
 const tick=on=>'<i class="tick'+(on?' on':'')+'"'+(on?' title="Opened"':' aria-hidden="true"')+'></i>';
@@ -20,11 +19,11 @@ function chapterBlock(l,n){
 const HOME_DOORS=[['learn','8 chapters'],['areas','7 areas, Baroque to film'],['listen','Practice papers and drills'],['create','Your two coursework parts'],['exam','How it works, quizzes'],['a-level','Lessons and practice']];
 function hubHome(){
  const at=place().at,[cid,part]=String(at||'').split('/'),l=lessons.find(x=>x.id===cid);
- return '<section class="home-hero"><div class="hall-pic">'+SRART.hall()+'</div><div class="curt-pic">'+SRART.curtain()+'</div>'+
-  '<div class="home-copy"><p class="eyebrow">Cambridge IGCSE and A Level Music</p><h1>Score Room</h1><p class="lede">Read the score, hear the detail and explain what makes music work.</p>'+
-  '<div class="start-cta"><a class="btn" href="#learn">Start learning</a></div></div>'+
-  '<div class="home-play"><div class="mdesk"><div id="hub-staff"></div></div><div class="fall"><p id="hub-read" aria-live="polite">Press any key to hear it and see it on the staff.</p><button type="button" class="sr-link" id="hub-tune">▶ Hear a tune</button></div><div id="hub-kb"></div></div></section>'+
- (l?'<a class="carry" href="#'+at+'"><span>Carry on where you stopped</span><strong>'+l.title+' <i>›</i> '+partTitle(l,part)+'</strong><b class="button">Continue</b></a>':'')+
+ return '<section class="wow mu-wow"><div class="wow-scene" aria-hidden="true">'+SRHALL.html()+'</div>'+
+  '<div class="wow-copy"><p class="wow-label">Cambridge IGCSE and A Level Music</p><h1>Score Room</h1><p class="wow-line">Read the score, hear the detail and explain what makes music work.</p>'+
+  '<a class="wow-go" href="#'+(l?at:'learn')+'"><span>'+(l?'<b>Carry on</b> <i>'+l.title+'</i>':'Start learning')+'</span></a>'+
+  '<nav class="wow-pick" aria-label="Courses"><a href="#learn">Theory</a><a href="#areas">Areas of study</a><a href="#a-level">A Level</a></nav></div>'+
+  '<div class="wow-keys"><div class="fall"><p id="hub-read" aria-live="polite">Press any key and watch where it lands.</p><button type="button" class="sr-link" id="hub-tune">▶ Hear a tune</button></div><div id="hub-kb"></div></div></section>'+
  '<nav class="doors" aria-label="Sections">'+HOME_DOORS.map(([k,d])=>'<a href="#'+k+'" style="--wall:'+SRART.wall(k==='a-level'?'mock':k)+'"><span class="set-pic">'+SRART.scene(k==='a-level'?'mock':k)+'</span><b>'+(SECTIONS[k]?.name||'A Level')+'</b><i>'+d+'</i></a>').join('')+'</nav>'+
  '<p class="home-more"><a href="../key-notes/#music">Key notes: one card for each topic</a></p>';
 }
@@ -50,23 +49,18 @@ function sectionPage(key){
  return '<article class="hub-page"><h1>'+s.name+'</h1><p class="lede">'+s.lede+'</p>'+body+'</article>';
 }
 function setupHub(){
- const staffEl=document.querySelector('#hub-staff'),read=document.querySelector('#hub-read');
- if(!staffEl)return;
- let recent=[];
- // a grand staff: notes from middle C up on the treble staff, the rest on the bass staff
- const draw=()=>{
-  const part=up=>recent.map(m=>({midi:m,skip:up?m<60:m>=60}));
-  staffEl.innerHTML=SR.staff({clef:'treble',notes:part(true),width:520,gap:9,highlight:recent.length-1,slots:7})+SR.staff({clef:'bass',notes:part(false),width:520,gap:9,highlight:recent.length-1,slots:7});
- };
+ const hall=document.querySelector('.mu-wow .wow-scene'),read=document.querySelector('#hub-read');
+ if(!hall)return;
+ let last=0;
+ SRHALL.mount(hall);window.WOW?.find();
  const [from,to]=hubKeyRange();
  const kb=SR.keyboard(document.querySelector('#hub-kb'),{from,to,keysFor:matchMedia('(hover:hover)').matches&&innerWidth>700?SR.computerKeys(60):null,onPlay:m=>{
-  recent=[...recent,m].slice(-7);draw();
-  const sp=SR.spell(m);read.innerHTML='<strong>'+sp.label+'</strong>'+(sp.acc?' or '+SR.spell(m,true).label:'')+(m===60?' · middle C':'')+(recent.length>1?' · '+intervalName(recent[recent.length-2],m):'')+' · '+(m<60?'bass':'treble')+' staff';
+  SRHALL.play(m);
+  const sp=SR.spell(m);read.innerHTML='<strong>'+sp.label+'</strong>'+(sp.acc?' or '+SR.spell(m,true).label:'')+(m===60?' · middle C':'')+(last?' · '+intervalName(last,m):'')+' · '+(m<60?'bass':'treble')+' staff';last=m;
  }});
- draw();
  document.querySelector('#hub-tune').onclick=()=>{
-  recent=[];let t=0;
-  SR.play(ODE.map(([m,d])=>{const e={t,midi:m,dur:d*.42,vol:.6,on:()=>{kb.light(m,true);setTimeout(()=>kb.light(m,false),d*380);recent=[...recent,m].slice(-7);draw();}};t+=d*.42;return e;}),{onEnd:()=>{read.innerHTML='Beethoven, “Ode to Joy” from Symphony No. 9: mostly <strong>conjunct</strong> (stepwise) movement.';}});
+  let t=0;last=0;
+  SR.play(ODE.map(([m,d])=>{const e={t,midi:m,dur:d*.42,vol:.6,on:()=>{kb.light(m,true);setTimeout(()=>kb.light(m,false),d*380);SRHALL.play(m);}};t+=d*.42;return e;}),{onEnd:()=>{read.innerHTML='Beethoven, “Ode to Joy” from Symphony No. 9: mostly <strong>conjunct</strong> (stepwise) movement.';}});
   read.textContent='Listen, and watch the keys.';
  };
  const map=SR.computerKeys(60),inv=Object.fromEntries(Object.entries(map).map(([m,k])=>[k.toLowerCase(),+m]));
