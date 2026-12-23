@@ -11,6 +11,7 @@ import {buildTerms, termsPage, mountTerms} from './terms.js?v=3';
 import {revisePage, mountRevise} from './revise.js?v=6';
 import {testsPage, mountTests} from './tests.js?v=5';
 import {SCENES, mountScene, unmountScene} from './scenes.js?v=6';
+import {mountLake} from './lake.js?v=1';
 import {diagramFor} from './diagrams.js?v=5';
 import {TOOLS, TRY, mountTool, presetEquation} from './tools.js?v=4';
 import {mountSim} from './sims.js?v=3';
@@ -186,12 +187,16 @@ function resume(strand = '') {
   const what = tab === 'practice' ? 'Practice questions' : tab === 'written' ? 'Written questions' : tab === 'cards' ? 'Flashcards' : `${s.id} ${s.title}`;
   return `<section class="resume panel s-${t.strand}"><div><span class="kicker">Carry on where you stopped</span><b>${esc(what)}</b><small>${esc(t.id)} ${esc(t.title)}</small></div><a class="btn small" href="${href('topic', t.id, tab, ...(store.last.sub ? [store.last.sub] : []))}">Carry on</a></section>`;
 }
+// the first screen is one picture (lake.js); its button starts the course, or carries on where the student stopped
+const lastPlace = () => { const t = store.last && topicById(store.last.topic); if (!t) return null; const x = t.subtopics.find(x => x.id === store.last.sub) || t.subtopics[0]; return {to: href('topic', t.id, store.last.tab || 'learn', ...(store.last.sub ? [store.last.sub] : [])), id: x.id, title: x.title}; };
 function home() {
-  const carry = resume();
-  return `<div class="page">
-    ${pageHead({kick: 'Cambridge IGCSE 0654', h: 'Three sciences, one double award', p: 'Every topic in biology, chemistry and physics, in syllabus order.', pic: artRow('B9', 'C6', 'P3'),
-      more: `<div class="hm-row">${carry ? '' : `<a class="btn" href="${href('topic', TOPICS[0].id, 'learn')}">Start learning</a>`}${keyNotes}</div>`})}
-    ${carry}
+  const last = lastPlace();
+  return `<section class="wow" aria-label="Coordinated Science"><div class="wow-scene"></div><div class="wow-copy">
+      <p class="wow-label">Cambridge IGCSE 0654</p><h1>Three sciences, one double award</h1><p class="wow-line">Every topic in biology, chemistry and physics, in syllabus order.</p>
+      <a class="wow-go" href="${last ? last.to : href('topic', TOPICS[0].id, 'learn')}"><span>${last ? `<b>Carry on</b> <i>${esc(last.id)} ${esc(last.title)}</i>` : 'Start learning'}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <nav class="wow-pick" aria-label="Choose a science">${Object.entries(STRANDS).map(([k, v]) => `<a href="#/${k}">${v.name}</a>`).join('')}</nav></div></section>
+  <div class="page">
+    <div class="hm-under"><p>Pick a science to see its topics.</p>${keyNotes}</div>
     <div class="board">${Object.entries(STRANDS).map(([k, v]) => { const d = doneIn(by(k));
       return `<a class="col panel s-${k}" href="#/${k}"><div class="col-head">${artRow(...v.pics)}<h2>${v.name}</h2><p>${v.line}</p></div><div class="col-stat"><span>${count(by(k).length, 'topic')}</span><span>${d.n} of ${d.of} lessons done</span></div>${meter(d)}</a>`; }).join('')}</div>
     <div class="ps-cta">${cta(href('revise'), art('cards'), 'Flashcards', 'Key terms and questions, spaced out over days.')}${cta(href('test'), art('tests'), 'Tests', 'Find your level, or build a timed test.')}${cta(href('tools'), art('sims'), 'Simulations', 'Change one thing and watch what happens.')}${cta(href('practicals'), art('practicals'), 'Practicals', 'Methods, results and Paper 5 and 6 questions.')}</div>
@@ -469,6 +474,7 @@ let spy = null;
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 const PAGE = {topic: topicPage, science: sciencePage, home, terms: () => termsPage(TOPICS, route.view, route.f), revise: revisePage, test: testsPage, tools: toolsPage,
   practicals: () => practicalsPage(route.id, href, id => href('topic', id.split('.')[0], 'learn', id))};
+let lakeOn = null; window.WOW?.on(v => lakeOn?.(v));
 function render(focus = false) {
   route = parse();
   app.innerHTML = shell(PAGE[route.page]());
@@ -477,6 +483,7 @@ function render(focus = false) {
   if (route.page === 'test') mountTests(app, TOPICS, (tid, qi) => { const key = `${tid}:${qi}`; if (!store.mcq[key]) { store.mcq[key] = 1; save(); earn(3, 'IGCSE question correct', 'mcq/' + key); } }, EXT);
   if (route.page === 'tools' && route.tool) mountTool(route.tool, app);
   if (route.page === 'tools' && route.scene) mountScene(app.querySelector('.scene'), route.scene); else unmountScene();
+  if (route.page === 'home') lakeOn = mountLake(app.querySelector('.wow')); else { lakeOn?.(false); lakeOn = null; }
   mountMedia(app);
   // a simulation in a lesson starts when it is on the page, or when its row is opened
   app.querySelectorAll('[data-live]').forEach(el => { const go = () => { const r = el.querySelector('.live-root'); if (!r.firstChild) mountSim(el.dataset.live, r); }; if (el.tagName === 'DETAILS') el.addEventListener('toggle', () => { if (el.open) go(); else el.querySelector('.live-root').textContent = ''; }); else go(); });
