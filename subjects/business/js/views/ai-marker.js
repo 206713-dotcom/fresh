@@ -1090,6 +1090,30 @@
     return !/\bif\b[^.]{0,140}\b(?:will|would|can|could|may|might|must)\b/.test(t);
   }
 
+  /* Down-only pass so the paragraph rows never add up past the final total.
+   * Same AO3 -> AO2 -> AO1 -> AO4 order as lowerTotal; never adds a mark,
+   * never goes below 0, and recomputes each touched row's subtotal from its
+   * four AO scores. Clamps the total to the question maximum first. */
+  function reconcileAuditRows(total, audits, marks) {
+    if (isFinite(marks) && total > marks) total = marks;
+    var rows = audits || [], sum = 0;
+    for (var i = 0; i < rows.length; i++) sum += Number(rows[i].subtotal) || 0;
+    if (sum <= total) return total;
+    var keys = ["an_score", "app_score", "k_score", "eval_score"];
+    for (var ki = 0; ki < keys.length && sum > total; ki++) {
+      for (var ri = 0; ri < rows.length && sum > total; ri++) {
+        var row = rows[ri];
+        if (Number(row[keys[ki]]) > 0) {
+          row[keys[ki]]--;
+          row.subtotal = (Number(row.k_score) || 0) + (Number(row.app_score) || 0) +
+            (Number(row.an_score) || 0) + (Number(row.eval_score) || 0);
+          sum--;
+        }
+      }
+    }
+    return total;
+  }
+
   /* Last-line safety net. Never throws; clamps, recomputes and relabels only. */
   function validateMarkResult(result, ctx) {
     if (!result || typeof result !== "object") return result;
@@ -3072,6 +3096,8 @@
       }
     }
 
+    total = reconcileAuditRows(total, audits, marks);
+
     var rules = {
       appWordsRequired: effective,
       appWordsFound: appDet.found,
@@ -3436,10 +3462,10 @@
    * The quantized GGUF model runs entirely on the CPU through llama.cpp/WASM.
    * It avoids the 650 MB WebGPU ONNX download and its shader-compile stall, and
    * the streamed completion is usually quicker on modest hardware.             */
-  var GGUF_BASE = "https://huggingface.co/SemiLunarz/qwen3-0.6b-igcse-0264-gguf/resolve/main/";
+  var GGUF_BASE = "https://huggingface.co/SemiLunarz/qwen3-0.6b-igcse-0264-gguf-v2/resolve/main/";
   var WLLAMA_PATH = "https://cdn.jsdelivr.net/npm/@wllama/wllama@3.13.0/esm/";
-  var GGUF_CACHE = "ecbiz-business-qwen3-gguf-v1";
-  var GGUF_CACHED_KEY = "qwen3_gguf_cached_v1";
+  var GGUF_CACHE = "ecbiz-business-qwen3-gguf-v2";
+  var GGUF_CACHED_KEY = "qwen3_gguf_cached_v2";
 
   function dynamicImport(url) {
     return new Promise(function (resolve, reject) {
@@ -3461,7 +3487,7 @@
    * Parts already saved in Cache Storage are kept, so a dropped connection, a
    * closed tab or iOS suspending the page resumes from the next part.         */
   var GGUF_PART_BYTES = 50331648;           /* 48 MiB per part in the pinned repo */
-  var GGUF_TOTAL_BYTES = 639446880;         /* 12 x 48 MiB + a 33.8 MiB last part */
+  var GGUF_TOTAL_BYTES = 804753344;         /* 15 x 48 MiB + a 47.5 MiB last part */
   var IDLE_MS = 60000;                      /* a part that sends no data for 60 s is retried */
   var GGUF_MANIFEST_URL = GGUF_BASE + "SHA256SUMS";
   function namedError(message, kind) { var e = new Error(message); e.kind = kind; return e; }
@@ -3570,13 +3596,13 @@
   function cachedGgufParts() {
     if (typeof caches === "undefined" || !caches || typeof caches.open !== "function") return Promise.resolve({ parts: 0, bytes: 0, total: 0 });
     return caches.has(GGUF_CACHE).then(function (has) { return has ? caches.open(GGUF_CACHE) : null; }).then(function (cache) {
-      if (!cache) return { parts: 0, bytes: 0, total: 13 };
+      if (!cache) return { parts: 0, bytes: 0, total: 16 };
       return cache.keys().then(function (reqs) {
         var n = 0;
         for (var i = 0; i < reqs.length; i++) if (/model\.part-\d{2}$/.test(String(reqs[i].url))) n++;
-        return { parts: n, bytes: Math.min(GGUF_TOTAL_BYTES, n * GGUF_PART_BYTES), total: 13 };
+        return { parts: n, bytes: Math.min(GGUF_TOTAL_BYTES, n * GGUF_PART_BYTES), total: 16 };
       });
-    })["catch"](function () { return { parts: 0, bytes: 0, total: 13 }; });
+    })["catch"](function () { return { parts: 0, bytes: 0, total: 16 }; });
   }
   function gatherDeviceFacts() {
     var nav = (typeof navigator !== "undefined" && navigator) || {};
@@ -3762,7 +3788,7 @@
           parts.push({ hash: m[1], url: GGUF_BASE + m[2] });
         }
         if (!parts.length) throw new Error("model manifest is empty");
-        var total = parts.length === 13 ? GGUF_TOTAL_BYTES : parts.length * GGUF_PART_BYTES;
+        var total = parts.length === 16 ? GGUF_TOTAL_BYTES : parts.length * GGUF_PART_BYTES;
         var blobs = _ggufBlobs = [], index = 0, doneBytes = 0, current = 0;
         function tell(phase) {
           progressCb({ status: "gguf_progress", phase: phase, progress: Math.min(1, (doneBytes + current) / total), index: index, total: parts.length, loaded: doneBytes + current, bytes: total });
@@ -5203,6 +5229,7 @@
           });
           var validCaps = usedCaps && usedCaps.length === 4 && usedCaps.every(function (n) { return isFinite(n); });
           validateMarkResult(r, { marks: r.maxMarks, qtype: r.questionType, caps: validCaps ? usedCaps : aoCaps(r.maxMarks, r.questionType) });
+          reconcileAuditRows(r.totalScore, r.paragraphAudits, r.maxMarks);
         }
           return r ? r : tagLocalAiNote(deterministicAutoMark(b));
         }, function () { hideBanner(); return tagLocalAiNote(deterministicAutoMark(b)); });
