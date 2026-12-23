@@ -206,3 +206,37 @@ html.qpt-dock .n-body:has(> :nth-child(2)) { display: grid; columns: auto; } htm
   #view .seg { height: auto; } #view :is(.pt-read a, .person .go) { display: inline-flex; align-items: center; min-height: 40px; }
   #view :is(.film-script, .ol-pp-more) > summary, #view .ol-pp-more summary { padding-block: 11px; } #view :is(.tr-nav button, .filterbar select) { min-height: 40px; } #view :is(.ol-links a, .ol-lec, .ol-years a, .q-src) { display: inline-flex; align-items: center; min-height: 40px; } #view .crumbs a { padding: 10px 0; margin: -10px 0; }
 }
+
+/* 10. the lab behind the pictures: every header is a wall in the stage's colour, with a faint Periodic Table on it, and a white bench the
+   apparatus stands on; the words keep plain white. A topic's number is a tile of the Periodic Table in its element's family colour. */
+:root { --ptile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Crect x='2' y='2' width='42' height='42' rx='6' fill='%23fff' fill-opacity='.17' stroke='%23fff' stroke-opacity='.4'/%3E%3C/svg%3E"); }
+.page-head.has-qa, .page.rq .rq-head, .lect-head.has-qa::before { --h: var(--hue, var(--accent));
+  --lab: linear-gradient(0deg, color-mix(in srgb, var(--h) 62%, #0a2440) 0 9px, #fff 9px 11px, color-mix(in srgb, var(--h) 9%, #f3f8fd) 11px calc(11px + 15%), color-mix(in srgb, var(--h) 34%, #c9dcef) calc(11px + 15%) calc(12px + 15%), rgba(255, 255, 255, 0) calc(12px + 15%)), var(--ptile) right 8px top 8px, linear-gradient(180deg, color-mix(in srgb, var(--h) 52%, #eaf4ff), color-mix(in srgb, var(--h) 22%, #f3f9ff) 86%); }
+.page-head.has-qa, .page.rq .rq-head { background: linear-gradient(90deg, #fff 0 38%, rgba(255, 255, 255, .86) 47%, rgba(255, 255, 255, 0) 66%), var(--lab); }
+.page-head.has-qa > .qa { top: 12px; bottom: 16px; height: calc(100% - 28px); }
+.el-tile { position: relative; display: inline-grid; place-items: center; border-radius: 9px; background: var(--c, #dbe9f8); color: #0a2440 !important; font-family: var(--display); font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px rgba(10, 36, 64, .18); }
+.el-tile small { position: absolute; right: 7px; bottom: 5px; font: 500 15px/1 var(--display); color: #2b4766; }
+.col { --tw: 34px; } .col li a { grid-template-columns: 34px minmax(0, 1fr) auto; min-height: 46px; padding: 5px 4px; } .col li b.el-tile { width: 34px; height: 34px; font-size: 16px; }
+.topic-no { background: var(--ptile) 0 0, linear-gradient(170deg, color-mix(in srgb, var(--hue) 50%, #cfe5fb), color-mix(in srgb, var(--hue) 20%, #e6f2fe)); }
+.topic-no b.el-tile, .page-head > b.el-tile { width: 62px; height: 62px; padding: 0 14px 12px 0; box-sizing: border-box; font-size: 27px; font-weight: 500; line-height: 1; border-radius: 11px; color: #0a2440; box-shadow: 0 2px 6px rgba(10, 36, 64, .16), inset 0 0 0 1px rgba(10, 36, 64, .14); }
+.topic-no b.el-tile { left: 12px; top: 12px; } .page-head > b.el-tile { margin-bottom: 4px; } svg.qa { overflow: visible; }
+.topic-no > .qa { width: calc(100% - 26px); margin: 34px 0 0 26px; } .topic-no { min-height: 176px; }
+.ps-topic > .qa, .col-head > .qa { background: var(--ptile) 0 0, linear-gradient(180deg, color-mix(in srgb, var(--hue) 46%, #cfe5fb), color-mix(in srgb, var(--hue) 16%, #e6f2fe)); }
+.ps-cta-card > .qa, .page.rq .rq-ico { background: var(--ptile) 0 0, linear-gradient(180deg, #8cc4f7, #d8ebfd); }
+.lcard { padding-top: 0; overflow: hidden; } .lcard-top { margin: 0 -24px 4px; padding: 12px 24px 11px; background: var(--ptile) 0 -4px, linear-gradient(100deg, color-mix(in srgb, var(--hue) 40%, #cfe5fb), color-mix(in srgb, var(--hue) 14%, #eaf4fe)); } .lcard-top b { color: color-mix(in srgb, var(--hue) 62%, #001a33); } .lcard-top :is(.film-dot, .live-dot) { padding: 4px 11px; border-radius: 99px; background: #fff; }
+/* a lecture opens on the same wall and bench, edge to edge, with its first look lying over the foot of it */
+.sheet { background: var(--paper); isolation: isolate; overflow: clip; } .lecture { overflow-anchor: none; } .lect-head.has-qa { position: relative; }
+.lect-head.has-qa::before { content: ""; position: absolute; grid-row: 1 / 3; grid-column: 1 / -1; z-index: -1; left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad)); top: -130px; bottom: -14px; background: linear-gradient(90deg, #fff 0 38%, rgba(255, 255, 255, .86) 47%, rgba(255, 255, 255, 0) 68%), var(--lab); }
+.lect-head.has-qa > .first-look { margin-top: 16px; background: color-mix(in srgb, var(--hue) 9%, #f3f9ff); box-shadow: none; } .lect-head.has-qa > .qa { align-self: end; }
+.sheet { --pad: clamp(20px, 4vw, 48px); padding-left: var(--pad); padding-right: var(--pad); }
+.notes th { background: color-mix(in srgb, var(--hue) 20%, #e3effb); }
+.lab-h::before { content: ""; display: inline-block; width: 20px; height: 20px; margin-right: 8px; vertical-align: -4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 2v5.4L3 15.6A1.8 1.8 0 0 0 4.600 18.300h10.800a1.800 1.800 0 0 0 1.600-2.700L12.400 7.400V2' fill='%23fff' stroke='%230a2440' stroke-width='1.500'/%3E%3Cpath d='M6 11.800h8l2.400 4.100a.9.9 0 0 1-.8 1.400H4.400a.9.9 0 0 1-.8-1.400z' fill='%2354b26a'/%3E%3Cpath d='M6.500 2h7' stroke='%230a2440' stroke-width='1.600' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.rail.side a.is-on { background: #fff; box-shadow: inset 4px 0 0 var(--hue); }
+@media (min-width: 1650px) { .sheet { --pad: 56px; } } html.qpt-dock .sheet { --pad: 30px; }
+@media (max-width: 620px) {
+  .page-head.has-qa, .page.rq .rq-head { padding-bottom: 20px; background: linear-gradient(180deg, #fff 0 calc(100% - 190px), rgba(255, 255, 255, .8) calc(100% - 165px), rgba(255, 255, 255, 0) calc(100% - 110px)), var(--lab); }
+  .page-head.has-qa > .qa, .page.rq .rq-head > .qa { order: 9; height: 158px; max-height: 158px; margin: 12px 0 0; } .page-head.has-qa > b.el-tile { order: 0; width: 54px; height: 54px; font-size: 24px; } .page-head.ps-head.has-qa > .qa { height: 118px; } .stage-head .page-head.has-qa { padding-bottom: 20px; }
+  .topic-no > .qa { margin-top: 0; margin-left: 40px; width: calc(100% - 40px); } .lcard-top b { font-size: 30px; } .sheet { --pad: 16px; }
+  .lect-head.has-qa::before { top: -70px; background: linear-gradient(180deg, #fff 0 46%, rgba(255, 255, 255, 0) 74%), var(--lab); grid-row: 1 / 4; }
+}
+.tile-note { padding: 6px 4px 0; font-size: 16px; color: #123a63; } .tile-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

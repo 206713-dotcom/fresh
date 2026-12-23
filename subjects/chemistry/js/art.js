@@ -89,7 +89,7 @@
     'ks3-t5'() {   // a spirit burner heating water in a can
       return stand(56, 16, 162) + rc(56, 78, 62, 6, 3, '#6d8298') + p('M112 62V112q0 6 6 6H184q6 0 6 -6V62z', `fill="${u('metal')}" stroke="${INK}" stroke-width="2.2"`) + el(151, 62, 39, 7, '#8ccbf5', `stroke="${INK}" stroke-width="2.2"`) + thermo(160, 2, 78, .62, 6) + flame(151, 156, .62, '#ffa62e', '#fff0b8') + sh(151, 180, 34) + p('M147 152h8v10h-8z', 'fill="#e9dcc0"') + p('M128 178V172q0 -10 14 -12h18q14 2 14 12v6z', `fill="${u('glass')}" stroke="${INK}" stroke-width="2"`) + p('M130 176v-6q8 -4 42 0v6z', 'fill="#b08ae8" opacity=".6"') + [214, 236, 258].map((x, i) => st(`M${x} ${104 - i * 6}q9 -9 0 -18t0 -18`, ['#ff9d42', '#ffb566', '#ffd09a'][i], 3.6)).join('');
     },
-    'ks3-t6': () => table((r, k) => NONMETAL(r, k) ? '#f0a03c' : '#5fa3e8', 26, 24),
+    'ks3-t6': () => table((r, k) => NONMETAL(r, k) ? '#f0a03c' : '#3f83d8', 26, 24),
     'ks3-t7'() {   // iron in copper(II) sulfate: copper coats the nail and the blue fades
       const nail = (x, half) => rc(x - 11, 18, 22, 6, 2, u('metal')) + rc(x - 4, 24, 8, 118, 1, u('metal')) + p(`M${x - 4} 142h8l-4 12z`, 'fill="#7d8d9d"') + (half ? rc(x - 5.4, 72, 10.8, 72, 3, u('copper')) + [[-5, 84], [5, 96], [-6, 112], [6, 122], [-5, 136], [5, 80]].map(q => `<circle cx="${x + q[0]}" cy="${q[1]}" r="3.6" fill="#c96f39"/>`).join('') : '');
       return beaker(34, 50, 96, 126, '#2f86e6', .84, nail(82)) + arrow(146, 112, 174, 112, HUE, 3) + beaker(192, 50, 96, 126, '#a9d8e6', .84, nail(240, 1));
@@ -120,7 +120,7 @@
     'igcse-t7'() {   // universal indicator from acid to alkali
       const c = ['#e03a34', '#f0842b', '#f4d22f', '#53b356', '#2aa19a', '#2f6fd0', '#5b3f9e']; return sh(160, 184, 136) + rc(26, 164, 268, 18, 5, '#c99a63') + rc(26, 164, 268, 6, 3, '#e3bd8b') + c.map((k, i) => tube(38 + i * 36.4, 28, 25, 140, k, .62)).join('') + rc(26, 92, 268, 12, 5, '#d3a670') + rc(26, 92, 268, 4, 2, '#ecca9d');
     },
-    'igcse-t8': () => table((r, k) => k === 18 ? '#8a78d6' : k === 17 ? '#54b26a' : k === 1 && r > 1 ? '#e2574c' : r < 8 && k > 2 && k < 13 ? '#f0a83e' : '#a9cdee', 26, 24),
+    'igcse-t8': () => table((r, k) => k === 18 ? '#8a78d6' : k === 17 ? '#54b26a' : k === 1 && r > 1 ? '#e2574c' : r < 8 && k > 2 && k < 13 ? '#f0a83e' : '#fff', 26, 24),
     'igcse-t9'() {   // the blast furnace: charge in at the top, hot air low down, slag on top of the iron
       const shape = 'M128 36L108 128V176H212V128L192 36z', lay = [0, 1, 2, 3].map(i => p(`M${126 - i * 4} ${48 + i * 20}q34 -9 ${68 + i * 8} 0v10q-34 -8 -${68 + i * 8} 0z`, `fill="${i % 2 ? '#8c4a38' : '#2d3743'}"`)).join('');
       return sh(160, 188, 110) + p(shape, `fill="${u('hot')}"`) + lay + rc(110, 156, 100, 9, 0, '#c9a27c') + rc(110, 165, 100, 11, 0, '#ffe08a') + p('M128 36L108 128V176H96V126L118 32zM192 36L212 128V176H224V126L202 32z', `fill="${u('brick')}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"`) + rc(92, 176, 136, 10, 3, '#41566d') + p('M132 32L146 14H174L188 32z', `fill="${u('metal')}" stroke="${INK}" stroke-width="1.8"`) + arrow(40, 142, 90, 142, '#2f82e0', 5) + arrow(280, 142, 230, 142, '#2f82e0', 5) + st('M224 170L262 180', '#ffb02e', 7) + st('M96 160L62 168', '#a9805c', 7) + p('M246 178h38l-5 14h-28z', `fill="${u('graphite')}"`) + el(265, 179, 18, 4, '#ffc95a') + st('M118 40q-20 -10 -34 -26', '#b9c6d3', 5);
@@ -254,11 +254,11 @@
     igcse: () => g('translate(-20 0)', P['igcse-t12']()) + g('translate(262 26) scale(.86)', P['igcse-t7']()),
     as: () => g('translate(-40 0)', P['as-t4']()) + g('translate(224 -4) scale(.98)', P['as-t1']()),
     a2: () => g('translate(-4 0)', P['a-level-t28']()) + g('translate(286 6) scale(.8)', P['a-level-t30']()),
-    chemistry: () => g('translate(-30 0)', P['igcse-t4']()) + g('translate(224 0) scale(.98)', P['as-t4']())
+    chemistry: () => g('translate(-30 0)', P['igcse-t4']()) + g('translate(230 4) scale(.92)', P['as-t4']())
   };
   function svg(name, cls) {
     const f = P[name], w = S[name]; if (!f && !w) return ''; if (!document.getElementById('qaDefs')) document.body.insertAdjacentHTML('afterbegin', DEFS);
-    return `<svg class="qa ${cls || ''}" viewBox="0 0 ${f ? 320 : 520} 200" aria-hidden="true" focusable="false">${(f || w)()}</svg>`;
+    return `<svg class="qa ${cls || ''}" viewBox="0 0 ${f ? 320 : 520} 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">${(f || w)()}</svg>`;
   }
 
   /* ---------- on the pages ---------- */

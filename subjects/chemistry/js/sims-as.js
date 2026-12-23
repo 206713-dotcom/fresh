@@ -374,7 +374,7 @@
   const byLec = {}; Object.entries(LAB).forEach(([k, L]) => L[2].forEach(l => (byLec[l] = byLec[l] || []).push(k)));
   Object.entries(byLec).forEach(([lec, ids]) => WG.add('lab@' + lec, function (root) {
     root.className = 'fig lab-fig';
-    root.innerHTML = `<div class="fig-head"><h3>🧪 Try it in Chem Lab</h3><span class="live-dot" style="background:none">${ids.length > 1 ? ids.length + ' experiments' : 'Experiment'}</span></div><div class="lab-list">${ids.map(id => `<div class="lab-card-in"><div><b>${esc(LAB[id][0])}</b><p>${esc(LAB[id][1])}</p></div><a class="btn small" href="lab/#exp=${id}" target="_blank" rel="noopener">Open ↗</a></div>`).join('')}</div><p class="fig-note">The apparatus is set up for you and the method runs by itself, with the equations shown as each reaction happens.</p>`;
+    root.innerHTML = `<div class="fig-head"><h3 class="lab-h">Try it in Chem Lab</h3><span class="live-dot" style="background:none">${ids.length > 1 ? ids.length + ' experiments' : 'Experiment'}</span></div><div class="lab-list">${ids.map(id => `<div class="lab-card-in"><div><b>${esc(LAB[id][0])}</b><p>${esc(LAB[id][1])}</p></div><a class="btn small" href="lab/#exp=${id}" target="_blank" rel="noopener">Open ↗</a></div>`).join('')}</div><p class="fig-note">The apparatus is set up for you and the method runs by itself, with the equations shown as each reaction happens.</p>`;
   }, null, [lec]));
 
   const st = document.createElement('style');
