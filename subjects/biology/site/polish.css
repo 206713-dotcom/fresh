@@ -32,15 +32,8 @@
 @media (min-width: 1024px) and (max-width: 1180px) { .bar { gap: 8px; padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); } .bar .tool { padding: 0 9px; } .bar .search { flex-basis: 150px; } }
 /* every bar is one row from 1024px; app.css used to wrap it below 1180px */
 @media (min-width: 700px) and (max-width: 1180px) { .bar { position: sticky; top: 0; flex-wrap: nowrap; padding-block: 8px; } .search { max-width: 320px; } .tabs { order: 0; overflow: visible; } }
-/* tablets in portrait: Core/Extended, search and Menu on top; the sections underneath, labelled */
-@media (min-width: 700px) and (max-width: 1023px) {
-  .bar { flex-wrap: wrap; row-gap: 6px; }
-  .bar .search { flex: 1 1 200px; max-width: none; }
-  .bar-links { order: 5; flex: 1 1 100%; margin: 0 -6px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
-  .bar-links::-webkit-scrollbar { display: none; }
-  .bar .tool[data-pri="2"] { display: inline-flex; }
-  .bar .tool { flex: none; }
-}
+/* tablets in portrait: Core/Extended, search and Menu in one row; every section is in the Menu */
+@media (min-width: 700px) and (max-width: 1023px) { .bar .search { flex: 1 1 200px; max-width: none; } .bar-links { display: none; } }
 
 /* ---------- the phone tab bar ---------- */
 .bnav { display: none; }

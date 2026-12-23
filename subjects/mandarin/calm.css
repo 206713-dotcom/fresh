@@ -72,6 +72,7 @@ a.film-strip { display: flex; align-items: center; gap: 16px; min-height: 83px; 
   .tabs { order: 3; flex: 1 1 100%; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .tabs a { min-height: 40px; padding: 6px 12px; } .tabs::-webkit-scrollbar { display: none; }
 }
 @media (max-width: 620px) {
+  .film .film-pp { width: 44px; height: 44px; } .film .film-ctl { gap: 8px; } .film .film-ctl .chip, .vl-side button, .fc-opts .seg button { height: auto; min-height: 40px; } .vl-snd summary, .vl-script summary, .voc-item > a { padding-block: 10px; }
   .page { padding: 22px 16px 80px; }         .chip, .btn.small { height: 40px; } .voc-item b { max-width: 6.2em; font-size: 24px; } .prose li > a { padding: 8px 0; }
   .lect-list a, .rail a { min-height: 44px; align-items: center; } .crumbs a { padding: 9px 0; margin: -9px 0; } .board-more a { display: inline-block; padding: 8px 0; } .rail.side .rail-box { gap: 2px; }
   .sheet { padding: 18px 16px 28px; } .ex { padding: 13px 14px; gap: 12px; } .ex-zh { font-size: 23px; } .call.word { padding: 12px 14px; } .wordlist { padding: 4px 12px; } .try { padding: 0 16px; } .try .cols-2 { grid-template-columns: minmax(0, 1fr); } .hm-word { flex-wrap: wrap; }

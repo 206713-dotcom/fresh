@@ -199,3 +199,10 @@ html.qpt-dock .n-body:has(> :nth-child(2)) { display: grid; columns: auto; } htm
   .ps-cta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .ps-cta-card { padding: 0 14px 14px; } .ps-cta-card > .qa { width: calc(100% + 28px); margin: 0 -14px 8px; height: 100px; } .ps-cta-card b { font-size: 18px; } .ps-cta-card span { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .topic, .lcard, .ps-topic, .ps-set, .ps-cta-card, .toolcard { transition: none; } }
+/* on phones every control is at least 40 px high */
+@media (max-width: 620px) {
+  #view :is(.chip, .seg button, .ladder button, .film-pp, .lm-list button, .pt-read a, .dx-az button, .ol-tabs a, .cr-nav a, .rq-stage button, .rq-kinds button, .rq-seg button, .vl-side button, .bal-k button, .qm-x, label > input[type="number"], label > input[type="text"]) { min-height: 40px; }
+  #view :is(.film-pp, .qm-x, .dx-az button, .bal-k button) { min-width: 40px; }
+  #view .seg { height: auto; } #view :is(.pt-read a, .person .go) { display: inline-flex; align-items: center; min-height: 40px; }
+  #view .film-script > summary { padding-block: 10px; } #view .crumbs a { padding: 10px 0; margin: -10px 0; }
+}
