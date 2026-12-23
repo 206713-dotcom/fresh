@@ -1,14 +1,15 @@
 /* Fresh A Level, inside a subject's own site. One line in the site's head puts the course there:
-     <script src="../a-level/embed.js?v=1" data-subject="biology"></script>      (before the site's own scripts)
+     <script src="../a-level/embed.js?v=3" data-subject="biology"></script>      (before the site's own scripts)
    data-look: a page of the site whose type to copy, where the first <main> does not have it.
    and the site's menu links to #a-level. Addresses: #a-level (the topics), #a-level/4.1 (a lesson), #a-level/cards, #a-level/test.
    Nothing else is loaded until one of them opens. The page then stands where the site's own page was, under the site's own bar:
    its fonts, colours and light or dark screen are read from the site, so it follows them when they change. It lives in a shadow
    root, so the site's CSS and this page's CSS cannot disturb each other.
+   Its pages open with the site's own drawings: AL_ART in js/subjects.js says how each site hands one over, and `art` there says which.
    data-after: where to stand, for a site that draws its own <main> anew on every page. data-hide: what else of the site to put away while A Level is open. data-show: a bar the site keeps hidden on its start screen. */
 (() => {
   'use strict';
-  const V = 1, me = document.currentScript, base = new URL('.', me.src).href, id = me.dataset.subject, root = document.documentElement;
+  const V = 3, me = document.currentScript, base = new URL('.', me.src).href, id = me.dataset.subject, root = document.documentElement;
   const HIDE = ['main:not(.al-host)', me.dataset.hide].filter(Boolean).join(','), SHOW = me.dataset.show || '';
   const mine = () => /^#a-level(\/|$)/.test(location.hash);
   let host = null, engine = null, title = '';
@@ -23,7 +24,10 @@
     const at = document.querySelector(me.dataset.look || 'main:not(.al-host)') || document.querySelector(me.dataset.hide || 'body') || document.body, h = document.createElement('h2'), p = document.createElement('p');
     at.append(h, p); const H = getComputedStyle(h), P = getComputedStyle(p);
     const ink = P.color, n = (ink.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number), k = /^color\(srgb/.test(ink) ? 255 : 1, light = (n[0] * .3 + n[1] * .59 + n[2] * .11) * k > 140;
-    host.style.setProperty('--ui', H.fontFamily); host.style.setProperty('--serif', P.fontFamily); host.style.setProperty('--head-weight', H.fontWeight); host.style.setProperty('--ink', ink);
+    host.style.setProperty('--ink', ink);
+    // a site in the shared format (../format.css) has --tone; the others keep the weight of their own titles and walls of their own (al.css)
+    const own = !getComputedStyle(root).getPropertyValue('--tone').trim(); host.classList.toggle('own', own); 
+    for (const [k, v] of [['--h1', H.fontWeight], ['--ui', H.fontFamily], ['--serif', P.fontFamily]]) own ? host.style.setProperty(k, v) : host.style.removeProperty(k);
     host.classList.toggle('night', light); h.remove(); p.remove();
     let top = 0; for (const el of document.querySelectorAll('header, nav')) { const c = getComputedStyle(el), r = el.getBoundingClientRect(); if ((c.position === 'sticky' || c.position === 'fixed') && c.display !== 'none' && r.width > innerWidth * .6 && r.top < 80 && r.height < 160) top = Math.max(top, r.height + (parseFloat(c.top) || 0)); }
     host.style.setProperty('--top', `${Math.round(top)}px`);
@@ -42,7 +46,7 @@
   function turn() {
     const on = mine(), was = root.classList.contains('al-on');
     if (!on) { if (was) { root.classList.remove('al-on'); if (title) document.title = title; } return; }
-    if (!was) { title = document.title; ready(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))); }   // closes the menu it was opened from
+    if (!was) { ready(() => { title = document.title; }); ready(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))); }   // closes the menu it was opened from
     root.classList.add('al-on');
     ready(() => { (engine = engine || start()).then(go => go(), () => { engine = null; host.shadowRoot.querySelector('main').innerHTML = '<p class="al-wait">The A Level lessons did not load. Check your connection, then open them again.</p>'; host.remove(); }); });
   }
