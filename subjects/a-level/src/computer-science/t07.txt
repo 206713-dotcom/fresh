@@ -33,6 +33,22 @@ It protects the time and money spent on software, and gives companies a reason t
 | **Economic** | higher productivity, new industries | some jobs disappear, power for a few firms |
 | **Environmental** | saves energy in buildings, better farming | large data centres use much electricity and water |
 **Who is responsible** if a driverless car causes an accident: the owner, the maker or the programmer?
+
+## Case: a hard choice at work
+You work for a firm that sells a fitness app. Your manager asks you to send users' heart data to an advertiser. The small print allows it.
+| Ask | Answer |
+| Is it legal? | perhaps, but health data often has special rules |
+| Who gains, who is harmed? | the firm gains, users lose privacy |
+| Do users really know? | hardly anyone reads the small print |
+| What do the BCS and ACM/IEEE codes say? | act in the **public interest** |
+| What can I do? | explain the risk, suggest asking for clear consent, write it down |
+!exam An ethics answer needs **both sides** and a reason. "It is unethical" alone earns little.
+
+## Licences in one line each
+- **Free software**: free to run, study, change and share.
+- **Open source**: the code is open, often built by a community.
+- **Shareware**: try before you buy.
+- **Commercial**: pay, and the code is closed.
 >>>
 W: Free software is about freedom to use, change and share. It may still be sold.
 W: Shareware is not open source. The source code is not given.
@@ -44,6 +60,11 @@ C: A program works for 30 days, then asks for payment. What kind of licence is t
 C: Which licence suits a company that wants others to improve its code and share the results? | commercial | shareware | *open source | none | Others can see and change the source.
 C: A programmer finds a bug that could harm patients, but the launch is tomorrow. What is the ethical action? | say nothing | fix it after launch | *tell the manager and ask for the launch to be delayed | tell a newspaper first | The public interest comes first.
 C: Which is an environmental cost of AI? | bias | job losses | *electricity used by data centres | false information | Training large models takes much power.
+C: Which body publishes a code of conduct for computing professionals? | CSMA | *BCS | DNS | CITES | The British Computer Society, like the ACM and IEEE.
+C: What does copyright stop others from doing? | having the same idea | *copying the work without permission | buying the program | writing in the same language | It protects the expression, not the idea.
+C: An AI for hiring was trained mostly on data about men. What is a likely result? | *bias against women | faster training only | no effect | a syntax error | It learns the patterns in its data.
+C: What does "free" mean in free software? | *freedom to use, study, change and share | it costs nothing in every case | it has no licence | it has no owner | It is about liberty, not price.
+C: Which action follows the public interest? | hiding a fault until the sale | selling users' data | *reporting a fault that could injure users | copying a rival's code | Safety comes before profit.
 Q: [6] A hospital wants to use AI to decide which patients are seen first. Discuss one benefit, one social risk and one ethical question.
 + benefit: faster, or finds urgent cases earlier :: faster|quick|earlier|urgent
 + explained: large amounts of data, saves lives or staff time :: data|lives|staff time|doctors
@@ -52,3 +73,11 @@ Q: [6] A hospital wants to use AI to decide which patients are seen first. Discu
 + question: who is responsible for a mistake :: responsib|blame|accountable
 + explained: hospital, maker, doctor should check :: maker|programmer|doctor should|human|check
 A: AI can compare a patient's data with thousands of past cases and pick out urgent ones faster, which could save lives. But if the training data came mostly from one group, the system may be biased and judge others wrongly. If it makes a mistake, it is not clear who is responsible: the hospital, the maker or the doctor. A doctor should therefore check each decision.
+Q: [6] A town wants cameras with face recognition in its main street. Discuss one benefit, two concerns, and one rule that could make its use more acceptable.
++ benefit: find criminals or missing people :: criminal|crime|missing|police
++ concern: privacy, people watched without consent :: privacy|consent|watched
++ concern: errors or bias :: mistake|error|bias|wrong
++ effect: innocent person stopped :: innocent|stopped|arrest|unfair
++ rule: data deleted, limits, human check :: delete|limit|human|signs|law
++ reason: lowers harm or builds trust :: trust|harm|fair|control
+A: Police could find a missing child or a wanted criminal quickly. However, everyone who walks past is watched without giving consent, so privacy is lost. The system also makes mistakes, more often for some groups than others, and an innocent person may be stopped. A law could say that images are deleted within a day and that a human must check each match. This reduces harm and helps people to trust it.

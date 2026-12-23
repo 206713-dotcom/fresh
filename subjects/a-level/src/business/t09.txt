@@ -286,7 +286,7 @@ Critical activities have zero float.
 Paths: A–B–D = 11 days, A–B–E = 10, A–C–E = **14**. The critical path is **A, C, E**, so the shop can open after 14 days.
 | Activity | EST | LFT | Float |
 | A | 0 | 2 | 0 |
-| B | 2 | 12 | 12 − 6 − 2 = **4** |
+| B | 2 | 11 | 11 − 6 − 2 = **3** |
 | C | 2 | 12 | 0 |
 | D | 8 | 14 | **3** |
 | E | 12 | 14 | 0 |

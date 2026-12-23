@@ -34,6 +34,20 @@ Do not defragment a solid state drive: it gains nothing, and extra writing wears
 | the executable file is smaller | fails if the DLL is missing or damaged |
 | several programs share one copy in memory | a new version may not work with an old program |
 | can be updated without recompiling the program | a harmful DLL could be put in its place |
+
+## Case: one minute with an operating system
+You open a photo while music plays.
+| What happens | OS task |
+| your click is noticed | handles an interrupt |
+| the photo app gets space in RAM | memory management |
+| the file is found on the disk | file management |
+| the music keeps playing | process management |
+| the picture reaches the screen | device management, with a driver |
+| nobody else can open your folder | security management |
+
+## Utilities in the right order
+A slow computer: first **virus check**, then **disk clean-up** and removal of unused programs, then **defragment** if it has a magnetic disk. Make a **backup** before you repair or format anything.
+!warn Never defragment a solid state drive. It gains nothing, and extra writing wears it out.
 >>>
 W: "Manages memory" is not enough for a mark. Say what it does with it.
 W: Defragmentation moves pieces of files together. It does not delete files or free much space.
@@ -45,12 +59,23 @@ C: Which OS task decides which program uses the CPU next? | file management | *p
 C: Which utility should be used on a slow hard disk whose files are in many pieces? | formatter | virus checker | *defragmenter | compression | It joins the pieces.
 C: What happens if you format a disk that holds files? | files are compressed | *access to the files is lost | files are backed up | files are defragmented | The file system is set up again.
 C: A bug is fixed in a DLL. What must be done to the programs that use it? | recompile all of them | *nothing: they use the new version when run | reinstall the OS | convert them to static libraries | They link at run time.
+C: Why is defragmenting pointless on a solid state drive? | its files are never in pieces | it has no files | *it has no moving head to wait for | it is always full | Every block is reached equally fast.
+C: Which is a task of memory management? | choosing file names | *stopping one program from using another's memory | checking spelling | printing pages | Each process has its own area.
+C: What is a device driver? | a person who installs computers | *software that lets the OS work with a certain device | a type of cable | the main processor | Each printer model needs its own.
+C: When is a DLL loaded? | *when the program needs it, while running | when the computer is made | only at compile time | never | It is linked at run time.
+C: Which utility makes files smaller for sending? | a disk formatter | a virus checker | *compression software | a defragmenter | It reduces size and may join files in one.
 Q: [4] Explain two benefits to a programmer of using library routines to draw graphs.
 + saves time writing the code :: time|quicker|faster
 + no need to write complex code themselves :: do not have to|don't have to|no need|already written
 + already tested, so fewer errors :: tested|fewer errors|fewer bugs
 + written by experts, so efficient or beyond their own skill :: expert|specialist|efficient
 A: The code is already written, so the programmer saves time and does not have to work out the mathematics of drawing axes and curves. The routines are written by experts and have been tested by many users, so there are likely to be fewer errors.
+Q: [4] Explain two tasks that an operating system carries out when a user saves a document to a USB stick.
++ file management: name, folder, space on the stick :: file
++ updates the file table or checks free space :: space|table|directory|folder|permission
++ device management: driver for the USB stick :: driver|device
++ buffer or interrupt when finished or removed :: buffer|interrupt|signal
+A: File management gives the document a name and place, checks that there is free space, and updates the table of files on the stick. Device management uses the driver for the stick to send the data through a buffer. An interrupt tells the processor when the writing is finished.
 
 == 5.2 | Language translators | Turning what you write into what the CPU runs.
 S: A CPU runs only machine code. Assemblers, compilers and interpreters translate, and an IDE makes writing and testing easier.
@@ -84,6 +109,17 @@ A programmer may use both: an interpreter while writing, then a compiler for the
 | **Debugging** | single stepping | runs one line at a time |
 | | breakpoint | stops the program at a chosen line |
 | | variables, expressions, report window | shows values as the program runs |
+
+## Case: one program, three journeys
+| | Compiled game | Python script | Java app |
+| what is sent to users | machine code | source code | bytecode |
+| needed on their computer | nothing more | an interpreter | a virtual machine |
+| runs on other systems | must be compiled again | yes | yes |
+| speed | fastest | slowest | between |
+| can users read the code? | no | yes | not easily |
+
+## Debugging with an IDE
+The average of 4 and 6 comes out as 7. You set a **breakpoint** on the line, **step** once and watch the variables: `Total = 4 + 6 / 2`. Brackets are missing. No error message appears, because it is a **logic** error, and only the values reveal it.
 >>>
 W: A compiler does not run the program. It makes a file that can be run later.
 W: An interpreter does not produce an executable file.
@@ -95,6 +131,11 @@ C: Which translator would a company use before selling its game? | interpreter |
 C: What does the Java compiler produce? | machine code for one CPU | *bytecode for a virtual machine | assembly language | HTML | It can be moved between devices.
 C: Which IDE feature runs a program one line at a time? | prettyprint | breakpoint | *single stepping | dynamic syntax check | You can watch each change.
 C: A program has three syntax errors. What does an interpreter do? | lists all three | *runs up to the first and stops | ignores them | corrects them | It translates one statement at a time.
+C: Which IDE feature stops a program at a chosen line? | *a breakpoint | auto-complete | pretty printing | a compiler | Variables can then be checked.
+C: Why might a company not sell its program as source code? | it would run faster | *buyers could read and copy it | it would need no interpreter | it has syntax errors | Machine code hides how it works.
+C: What must a user have to run bytecode? | the source code | *a suitable virtual machine | an assembler | a printer driver | It translates bytecode for that processor.
+C: Which translator reports all syntax errors after going through the whole program? | interpreter | virtual machine | *compiler | assembler for one line | It checks everything before it makes code.
+C: What does prettyprinting do in an IDE? | prints on photo paper | *colours and indents code to make it easy to read | removes comments | runs the program | Keywords stand out.
 Q: [5] A student writes a program with an interpreter, then compiles it for other people to use. Justify both choices.
 + interpreter: stops at an error and shows where :: stops|shows the line|where the error
 + quick to correct and run again without translating it all :: correct|again|immediately|at once
@@ -102,3 +143,9 @@ Q: [5] A student writes a program with an interpreter, then compiles it for othe
 + users do not need the interpreter or translator :: need the interpreter|need an interpreter|without an interpreter|need a translator|without a translator
 + users cannot see the source code :: source
 A: While writing, the interpreter stops at each error and shows the line, so the student can correct it and run it again at once. The compiled version runs faster, because it is already translated. Users do not need an interpreter on their computer, and they cannot see or change the source code.
+Q: [4] Explain why Java programs can run on many kinds of computer, and give one drawback.
++ compiled to bytecode :: bytecode
++ same for every computer, not machine code :: the same|not machine
++ virtual machine on each computer translates it :: virtual machine|jvm
++ slower than machine code :: slow
+A: Java is compiled to bytecode, which is the same for every type of computer. Each computer has its own virtual machine that translates the bytecode as it runs. A drawback is that it is slower than a program compiled to machine code.

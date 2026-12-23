@@ -28,6 +28,21 @@ Animal cells have centrioles at the poles and divide by pinching the cell surfac
 1. **Crossing over** in prophase I: chromatids of a homologous pair break and exchange lengths at a **chiasma**, so linked alleles are found in new combinations.
 2. **Independent assortment** in metaphase I: each pair lines up either way round, whatever the others do. This gives 2^{n} combinations: in humans 2^{23}, over 8 million.
 3. **Random fusion of gametes** at fertilisation: any male gamete can meet any female gamete.
+
+## Worked example: counting through meiosis
+A cell in G1 has 2n = 12 and 10 units of DNA.
+| Stage | Chromosomes in a cell | DNA |
+| G1 | 12 | 10 |
+| G2 | 12 | 20 |
+| after meiosis I | 6 (each of two chromatids) | 10 |
+| after meiosis II | 6 | 5 |
+Independent assortment alone gives 2⁶ = **64** kinds of gamete. Fertilisation gives 64 × 64 = 4096 combinations, before any crossing over.
+
+## Mitosis or meiosis?
+| Look for | Mitosis | Meiosis I |
+| pairs of chromosomes at the equator | no | **yes** |
+| chiasmata | no | yes |
+| chromatids separate in the first anaphase | yes | no |
 >>>
 W: Homologous pairs separate in anaphase I, chromatids in anaphase II. Swapping these is the commonest error.
 W: Crossing over happens between non-sister chromatids of a homologous pair. Between sister chromatids it would change nothing.
@@ -40,6 +55,11 @@ C: A cell has 2n = 8. How many combinations of chromosomes can independent assor
 C: What is a bivalent? | two sister chromatids | *a pair of homologous chromosomes lying together | a cell with two nuclei | two gametes | It forms in prophase I.
 C: A cell in G1 has 20 units of DNA. How much is in each gamete? | 5 | *10 | 20 | 40 | It doubles to 40, then two divisions share it among four cells.
 C: Where does crossing over happen? | metaphase II | anaphase I | *prophase I | telophase II | Homologous pairs are lying together then.
+C: An organism has 2n = 14. How many kinds of gamete can independent assortment give? | *128 | 14 | 49 | 196 | 2⁷.
+C: What separates in anaphase II? | homologous chromosomes | *sister chromatids | bivalents | nuclei | It is like mitosis.
+C: A photo shows chromosomes in pairs at the equator. Which stage is it? | metaphase of mitosis | *metaphase I | metaphase II | anaphase II | Bivalents line up only in meiosis I.
+C: Why must gametes be haploid? | so that they are smaller | *so that the diploid number returns at fertilisation | so that they can swim | so that they have no mutations | Otherwise the number would double in each generation.
+C: When are new combinations of alleles made on one chromosome? | in anaphase II | in telophase I | in G1 | *in prophase I, by crossing over | Pieces of non-sister chromatids are exchanged.
 Q: [5] Explain how meiosis and fertilisation lead to genetic variation.
 + crossing over in prophase I :: crossing over
 + exchanges lengths of non-sister chromatids, new combinations of alleles :: combination|exchange
@@ -47,6 +67,12 @@ Q: [5] Explain how meiosis and fertilisation lead to genetic variation.
 + homologous pairs line up randomly at the equator in metaphase I :: random & equator|line up
 + random fusion of gametes :: random fusion|random fertili|any sperm|any male gamete
 A: In prophase I, crossing over exchanges lengths of non-sister chromatids, so new combinations of alleles form. In metaphase I homologous pairs line up at random at the equator, which gives independent assortment of maternal and paternal chromosomes. At fertilisation there is random fusion of gametes.
+Q: [4] Compare the first division of meiosis with the second.
++ I: homologous chromosomes separate :: homologous
++ II: chromatids separate :: chromatid
++ I halves the chromosome number, II does not :: halv|half
++ crossing over or bivalents only in I :: crossing over|bivalent|chiasma
+A: In meiosis I homologous chromosomes pair as bivalents, cross over and then separate, so the chromosome number is halved. In meiosis II the sister chromatids separate, as in mitosis, and the number stays the same.
 
 == 16.2 | The roles of genes in determining the phenotype | Every kind of cross, the chi-squared test and four human genes.
 S: Genetic crosses are predictions about ratios. Learn how each pattern looks, dihybrid, linked, sex-linked or epistatic, and use chi-squared to decide whether results fit.
@@ -108,6 +134,18 @@ It tells you whether the difference between **observed** and **expected** number
 | *F8* | factor VIII, for clotting | **haemophilia**: blood clots slowly; sex-linked recessive |
 | *HTT* | huntingtin | **Huntington's disease**: a repeated CAG triplet; nerve cells die, usually from middle age; **dominant** |
 **Height in plants**: the dominant allele *Le* codes for a working enzyme that makes active **gibberellin**, so stems grow tall. The recessive allele *le* codes for a non-functional enzyme with one amino acid changed. Plants that are *le le* make almost no active gibberellin and stay **dwarf**; giving them gibberellin makes them grow tall.
+
+## Worked example: a dihybrid test cross
+Purple stem (A) is dominant to green, and cut leaves (B) to potato leaves. AaBb × aabb gives 103 purple cut, 98 green potato, 97 purple potato, 102 green cut.
+Expected 1 : 1 : 1 : 1, or 100 of each.
+χ² = (3² + 2² + 3² + 2²) ÷ 100 = 26 ÷ 100 = **0.26**.
+Degrees of freedom = 4 − 1 = 3. The critical value at p = 0.05 is 7.82. As 0.26 < 7.82, the difference is **not significant**: it is due to chance, and the genes are not linked.
+
+## Worked example: epistasis in coat colour
+In Labradors, B gives black and bb brown, but ee stops the colour from being laid down, so the dog is yellow. BbEe × BbEe gives 9 black : 3 brown : **4 yellow**. When a 9 : 3 : 3 : 1 cross becomes 9 : 3 : 4, think of recessive epistasis.
+
+## Setting out a cross for full marks
+Write: symbols, phenotypes of parents, genotypes, **gametes in circles**, a square, offspring genotypes, matching phenotypes, ratio.
 >>>
 W: Codominant alleles are written as superscripts on one letter, such as C with R and W, not as capital and small letters.
 W: A 1 : 1 : 1 : 1 test cross means independent assortment; two big and two small classes mean linkage.
@@ -120,6 +158,12 @@ C: AaBb × aabb gives 48 AaBb, 46 aabb, 4 Aabb and 5 aaBb. What explains this? |
 C: How many degrees of freedom are there for a 9 : 3 : 3 : 1 ratio? | 1 | 2 | *3 | 4 | Four classes minus one.
 C: Parents of blood groups AB and O have children. Which groups are possible? | AB and O | *A and B | A, B, AB and O | O only | Each child gets A or B from one parent and O from the other.
 C: Which condition is caused by a dominant allele? | albinism | sickle cell anaemia | haemophilia | *Huntington's disease | One copy is enough.
+C: Observed 60 and 40, expected 50 and 50. What is χ²? | *4 | 2 | 8 | 0.4 | 100 ÷ 50 + 100 ÷ 50.
+C: χ² is 2.1 and the critical value is 3.84. What is the conclusion? | the difference is significant | *the difference is due to chance | the genes are linked | the cross is wrong | The value is below the critical value.
+C: A dihybrid cross gives 9 : 3 : 4. What does this suggest? | no dominance | autosomal linkage | a sex-linked gene | *epistasis | One gene hides the effect of the other.
+C: A colour-blind woman (XᵇXᵇ) has a son with a man of normal vision. What is the chance that he is colour-blind? | 0.5 | *1 | 0.25 | 0 | Her son gets an Xᵇ from her every time.
+C: AB blood shows which kind of alleles? | recessive | linked | *codominant | epistatic | Both affect the phenotype.
+C: What does a test cross use? | *a homozygous recessive partner | a heterozygous partner | an identical twin | a homozygous dominant partner | The offspring show the unknown genotype.
 Q: [4] In a cross, χ² is 9.4 with 3 degrees of freedom. The critical value at p = 0.05 is 7.82. Explain what this shows.
 + 9.4 is greater than the critical value :: greater|larger|higher|more than|exceeds
 + so the difference between observed and expected is significant :: significant
@@ -134,6 +178,13 @@ Q: [4] Explain how a mutation in the TYR gene leads to albinism.
 + tyrosine is not converted to DOPA or dopaquinone :: tyrosine is not|convert
 + so no melanin is made, giving pale skin and hair :: melanin
 A: The mutation changes the base sequence, so the sequence of amino acids is different. The enzyme tyrosinase then has an altered active site and does not work. Tyrosine is not converted to dopaquinone, so no melanin is made, and the person has very pale skin, hair and eyes.
+Q: [5] A black Labrador and a brown Labrador have black, brown and yellow puppies. B is dominant for black, and ee gives yellow. Work out the genotypes of the parents and explain your answer.
++ yellow puppies are ee, so each parent carries e :: carry e|carries e|have e|has e|an e
++ both parents show colour so are Ee :: both & ee|are ee
++ brown parent is bbEe :: bbee
++ brown puppies are bb, so black parent carries b :: carries b|has b|be bb|are bb
++ black parent is BbEe :: bbee & black
+A: Yellow puppies are ee, so both parents carry e. Both parents have colour, so both are Ee. The brown parent is bbEe. Brown puppies are bb, so the black parent carries b as well, and is BbEe.
 
 == 16.3 | Gene control | The lac operon, transcription factors and gibberellin.
 S: Cells do not make every protein all the time. Bacteria switch whole groups of genes on when food arrives; eukaryotes use transcription factors, which can be blocked or freed by a hormone.
@@ -165,6 +216,18 @@ They make sure that genes are expressed in the right cell, at the right time and
 
 ## Gibberellin and DELLA proteins
 !flow Switching on the amylase gene | DELLA protein is bound to the transcription factor PIF, so PIF cannot bind to DNA | Gibberellin binds to its receptor and an enzyme | DELLA protein is broken down | PIF is free to bind to the promoter | The gene is transcribed and amylase is made
+
+## Worked example: when does the operon switch on?
+| Lactose present? | Repressor | RNA polymerase | Enzymes made |
+| no | sits on the operator | blocked | hardly any |
+| yes | leaves the operator, with lactose bound | moves along the genes | yes |
+| yes, but *lacI* mutated so no repressor | none | free | **always**, with or without lactose |
+| yes, but repressor cannot bind lactose | stays on | blocked | never |
+Questions often ask about a **mutation**. Find which part fails, then follow the chain.
+
+## Why control genes at all?
+Making enzymes costs ATP and amino acids. A bacterium that makes them only when the sugar is there grows faster than one that makes them all the time.
+In eukaryotes, control lets one set of genes make 200 kinds of cell.
 >>>
 W: Lactose does not bind to the operator. It binds to the repressor.
 W: The operator and the promoter are lengths of DNA, not proteins.
@@ -175,6 +238,11 @@ C: What does the gene lacI code for? | β-galactosidase | permease | *the repres
 C: What happens when lactose binds to the repressor? | *it can no longer bind to the operator | it is broken down | it binds more tightly to DNA | it becomes an enzyme | Its shape changes.
 C: Which describes an inducible enzyme? | always made | *made only when its substrate is present | stopped by its product | found only in eukaryotes | Beta-galactosidase is an example.
 C: What is a transcription factor? | a length of DNA | *a protein that binds to DNA and affects transcription | a type of RNA | a sugar | It can increase or decrease the rate.
+C: A mutation stops the lac repressor from being made. What happens? | the enzymes are never made | *the enzymes are made all the time | lactose cannot enter ever again | the operon is lost | Nothing blocks RNA polymerase.
+C: A mutant repressor cannot bind lactose. What happens when lactose is added? | the genes switch on | the repressor is destroyed | twice as much enzyme is made | *the genes stay switched off | It stays on the operator.
+C: Where does RNA polymerase bind? | the operator | *the promoter | the regulatory gene | the ribosome | It then moves along the structural genes.
+C: What do DELLA proteins do before gibberellin arrives? | digest starch | make amylase | *stop a transcription factor from binding | copy DNA | They are broken down when gibberellin is present.
+C: What does a repressible enzyme show? | it is made only when substrate is present | it is always made | *its making stops when its product is plentiful | it works only at low pH | The product helps to switch off the genes.
 Q: [5] Explain how the presence of lactose causes E. coli to make β-galactosidase.
 + lactose binds to the repressor protein :: repressor
 + which changes shape :: shape
@@ -190,3 +258,9 @@ Q: [4] Explain how gibberellin causes a gene for amylase to be expressed.
 + the factor binds to the promoter :: promoter|binds to dna
 + transcription starts :: transcription starts|transcribed|transcription begins
 A: A DELLA protein normally holds a transcription factor, so it cannot bind to DNA. When gibberellin is present, the DELLA protein is broken down. The transcription factor is then free to bind to the promoter, and the gene is transcribed.
+Q: [4] Explain the advantage to E. coli of having the genes for lactose use in one operon under one control.
++ all are switched on together :: together|same time|at once
++ transcribed as one mRNA :: mrna|transcri
++ made only when lactose is present :: only when|when lactose
++ saves energy or amino acids :: energy|atp|amino acid|waste
+A: The three genes are transcribed together as one mRNA, so all the proteins needed are made at the same time. They are made only when lactose is present. This saves ATP and amino acids, so the cell can grow faster.

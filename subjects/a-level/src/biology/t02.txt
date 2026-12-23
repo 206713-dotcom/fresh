@@ -25,6 +25,19 @@ The more reducing sugar there is, the more precipitate forms and the faster the 
 4. Test the unknown in exactly the same way and see which standards it falls between.
 !plot Time for the first colour change | glucose concentration | time | Benedict's test: 0.8,9.4 2,5.6 4,3.1 6,2 8,1.4 10,1.1
 !exam It is called *semi*-quantitative because the answer is a range, such as "between 0.4 and 0.6%". For a number you would filter and weigh the precipitate, or use a colorimeter.
+
+## Worked example: planning a fair colour test
+To compare glucose in three drinks with Benedict's solution:
+| Variable | What to do |
+| changed (independent) | the drink |
+| measured (dependent) | time until the first colour change |
+| controlled | volume of drink, volume and excess of Benedict's, 80 °C water bath |
+| comparison | standards of 0, 0.25, 0.5, 1 and 2% glucose |
+Make the standards by **serial dilution**: mix 5 cm³ of 2% with 5 cm³ of water to get 1%, then take 5 cm³ of that, and so on.
+!exam "Same amount" earns nothing. Write **same volume** or **same concentration**.
+
+## What the tests cannot tell you
+Benedict's test is positive for glucose, fructose, maltose and lactose, so it shows a **reducing sugar**, not which one. A dark drink such as cola hides the colour, so it may need to be diluted.
 >>>
 W: Benedict's test needs heat; biuret does not.
 W: Iodine solution does not test for sugar. It tests for starch.
@@ -35,6 +48,11 @@ C: A solution stays blue with Benedict's but turns red after boiling with acid a
 C: Which test needs heating? | iodine | biuret | emulsion | *Benedict's | The others work at room temperature.
 C: Why is sodium hydrogencarbonate added in the non-reducing sugar test? | to break the glycosidic bond | *to neutralise the acid | to colour the sugar | to speed up the reaction | Benedict's solution does not work in acid conditions.
 C: What does a purple colour with biuret reagent show? | amino acids | lipids | *peptide bonds in protein | starch | The copper ions form a complex with peptide bonds, so single amino acids give no purple colour.
+C: Which sugar gives a negative Benedict's test before hydrolysis? | maltose | glucose | fructose | *sucrose | It is a non-reducing sugar.
+C: 5 cm³ of 4% glucose is mixed with 15 cm³ of water. What is the new concentration? | 2% | *1% | 0.8% | 1.33% | It is diluted four times: 5 in 20.
+C: What is the result of the emulsion test when lipid is present? | a purple colour | a brick-red solid | *a cloudy white mixture | a blue-black colour | Tiny lipid drops scatter light.
+C: Why is Benedict's solution used in excess? | *so that the sugar, not the reagent, limits the colour | to make it safer | to cool the tube | to stop the reaction | All the sugar must be able to react.
+C: Egg white is mixed with iodine solution. What is seen? | blue-black | *orange-brown | purple | brick-red | There is no starch, so the iodine stays its own colour.
 Q: [4] Describe how you would use Benedict's solution to estimate the concentration of glucose in a fruit juice.
 + make a range of known concentrations of glucose :: known concentration|standard|dilut
 + heat each with the reagent for the same time or at the same temperature :: same time|same temperature|equal time
@@ -42,6 +60,12 @@ Q: [4] Describe how you would use Benedict's solution to estimate the concentrat
 + record colour or time to the first colour change :: colour|color
 + compare the juice with these results :: compare|match|between
 A: Make a set of known concentrations of glucose by dilution. Heat the same volume of each with excess Benedict's solution at the same temperature, and record the colour after a set time. Treat the juice in the same way and compare its colour with the standards to find which two it lies between.
+Q: [4] A student has a colourless solution that may contain protein and starch. Describe how to test for both and give the positive results.
++ biuret for protein :: biuret
++ purple or lilac :: purple|lilac|mauve|violet
++ iodine for starch :: iodine
++ blue-black :: blue-black|blue black|black
+A: Put a sample in a clean tube and add biuret reagent. It turns purple if protein is present. Add iodine in potassium iodide solution to a second sample. It turns blue-black if starch is present.
 
 == 2.2 | Carbohydrates and lipids | How small sugars build starch, glycogen and cellulose, and how lipids are put together.
 S: Carbohydrates are built from sugar rings joined by glycosidic bonds; a small change in the glucose ring decides whether you get food (starch) or a wall (cellulose). Triglycerides store energy, and phospholipids make membranes.
@@ -88,6 +112,18 @@ Triglycerides are **non-polar** and **hydrophobic**. That suits them as stores:
 
 ## Phospholipids
 Replace one fatty acid with a **phosphate group** and you have a phospholipid. The phosphate head is polar and **hydrophilic**; the two fatty acid tails are **hydrophobic**. In water they line up as a **bilayer**, tails inside, which is the basis of every cell membrane.
+
+## Compare: three glucose polymers
+| | Starch | Glycogen | Cellulose |
+| monomer | α-glucose | α-glucose | β-glucose |
+| bonds | 1,4 and 1,6 | 1,4 and more 1,6 | 1,4 only |
+| shape | coiled and branched | very branched | straight |
+| found in | plants | animals and fungi | plant cell walls |
+| job | store | quick store | strength |
+More branches mean more **ends** where enzymes can work, so glycogen breaks down fast. That suits an animal that may have to run.
+
+## Counting bonds and water
+A chain of 50 glucose units has 49 glycosidic bonds, so making it releases **49 water molecules**. A triglyceride has 3 ester bonds and releases 3.
 >>>
 W: Starch is α-glucose; cellulose is β-glucose. Mixing them up loses the whole question.
 W: Condensation makes water; hydrolysis uses it.
@@ -100,6 +136,11 @@ C: What happens to alternate β-glucose units in cellulose? | they form branches
 C: Which polysaccharide has 1,6 glycosidic bonds? | cellulose | amylose | *glycogen | all three | The 1,6 bonds make the branches in glycogen and amylopectin.
 C: Why are unsaturated fats usually liquid at room temperature? | they have shorter tails | they dissolve in water | *double bonds kink the tails so they pack loosely | they contain phosphate | Looser packing means weaker forces between molecules.
 C: How many water molecules form when one triglyceride is made? | 1 | 2 | *3 | 6 | One for each ester bond.
+C: How many water molecules are released when 200 glucose molecules form one unbranched chain? | *199 | 200 | 201 | 100 | There is one fewer bond than monomers.
+C: Which molecules form when sucrose is hydrolysed? | *glucose and fructose | two glucose | glucose and galactose | two fructose | Sucrose is glucose joined to fructose.
+C: Why does glycogen break down faster than amylose? | it is made of β-glucose | it is a straight chain | it is soluble in lipid | *it has more branch ends for enzymes | Enzymes work at the ends.
+C: Which part of a phospholipid is attracted to water? | the fatty acid tails | the C=C double bond | the glycerol–fatty acid bond | *the phosphate head | The head is charged, so it is hydrophilic.
+C: What holds cellulose molecules together in a microfibril? | *hydrogen bonds | ester bonds | peptide bonds | disulfide bonds | Many weak bonds give great strength.
 Q: [4] Explain how the structure of cellulose makes it suitable for plant cell walls.
 + made of beta-glucose with alternate units rotated :: beta|β|180|rotat
 + long straight chains :: straight|unbranched
@@ -113,6 +154,12 @@ Q: [3] Suggest why triglycerides are better than glycogen for long-term energy s
 + less mass to carry :: less mass|lighter|lower mass|less weight
 + release more water when respired :: water when|metabolic water|more water
 A: Triglycerides release about twice as much energy per gram as carbohydrate, because they contain more C–H bonds. The bird therefore has less mass to carry for the same store. They also give more metabolic water when respired.
+Q: [4] Compare the structure of a triglyceride with that of a phospholipid.
++ both have glycerol :: glycerol
++ both have ester bonds or fatty acids :: fatty acid|ester
++ three in a triglyceride, two in a phospholipid :: has two|two fatty|only two|three fatty
++ phosphate only in the phospholipid :: phosphate
+A: Both contain glycerol joined to fatty acids by ester bonds. A triglyceride has three fatty acids, while a phospholipid has two and a phosphate group. The phosphate makes one end of a phospholipid hydrophilic, whereas a triglyceride is wholly hydrophobic.
 
 == 2.3 | Proteins | Four levels of structure, the bonds that hold them, and two proteins to know well.
 S: The order of amino acids decides how a protein folds, and its shape decides what it does. Haemoglobin is a soluble globular carrier; collagen is a tough fibrous rope.
@@ -152,6 +199,18 @@ Haemoglobin is globular, with a quaternary structure of **four polypeptides**: t
 Collagen is fibrous and gives strength to tendons, skin, cartilage, bone and blood vessel walls.
 !flow Building a collagen fibre | Three polypeptide chains wind into a triple helix | Hydrogen bonds hold the three chains together | Covalent bonds cross-link neighbouring molecules, with staggered ends | Many molecules make a fibril | Many fibrils make a fibre
 Almost every **third amino acid is glycine**, the smallest, so the three chains can lie very close. The staggered ends leave no line of weakness. The result has great **tensile strength**: it resists pulling but still bends.
+
+## Case: sickle cell haemoglobin
+| | Normal | Sickle cell |
+| amino acid 6 of the β chain | glutamic acid | valine |
+| R group | charged, hydrophilic | non-polar, hydrophobic |
+| in low oxygen | molecules stay apart | molecules stick into long fibres |
+| red blood cell | flexible disc | stiff sickle shape |
+One change in **primary** structure alters how whole molecules behave.
+
+## Heat, pH and the shape
+Heating shakes the molecule until **hydrogen bonds** and hydrophobic interactions break. A change of pH changes the charges on R groups, so **ionic bonds** break. The peptide bonds stay, so the primary structure is unchanged in a denatured protein.
+!warn Boiling an egg does not hydrolyse its protein. It unfolds it.
 >>>
 W: Peptide bonds hold the primary structure only. Hydrogen bonds hold the secondary structure.
 W: A haemoglobin molecule carries four oxygen molecules, not four oxygen atoms.
@@ -164,6 +223,11 @@ C: Which level of structure is directly described by a gene? | *primary | second
 C: What is the role of glycine in collagen? | it carries oxygen | *it is small, so three chains pack closely | it forms disulfide bridges | it makes collagen soluble | Glycine's R group is just a hydrogen atom.
 C: Where are hydrophobic R groups usually found in a soluble globular protein? | on the outside | *in the centre | at the ends only | at the peptide bonds | They turn away from the water around the molecule.
 C: What does each haem group contain? | Fe3+ | *Fe2+ | Mg2+ | Cu2+ | Oxygen binds to the iron(II) ion.
+C: Which bonds remain when a protein is denatured by gentle heat? | hydrogen bonds | *peptide bonds | hydrophobic interactions | ionic bonds | They are strong covalent bonds.
+C: Which part differs between amino acids? | the amino group | the carboxyl group | *the R group | the hydrogen on the central carbon | There are 20 different side chains in most proteins.
+C: Which bonds hold an α-helix in shape? | disulfide bonds between R groups | *hydrogen bonds between C=O and N–H groups | peptide bonds between chains | ester bonds | They form at regular points along the chain.
+C: Which protein is fibrous? | haemoglobin | amylase | *collagen | insulin | It is long, insoluble and structural.
+C: How many peptide bonds are there in one chain of 146 amino acids? | 146 | *145 | 147 | 73 | One fewer than the number of amino acids.
 Q: [4] Explain how a change of one amino acid can stop an enzyme working.
 + the primary structure changes :: primary
 + the R group is different :: r group|side chain
@@ -177,6 +241,12 @@ Q: [3] Describe the structure of a molecule of haemoglobin.
 + each has a haem group with iron :: iron|fe2
 + globular with hydrophilic groups outside :: globular|hydrophilic
 A: Haemoglobin is a globular protein with four polypeptide chains, two α-globins and two β-globins. Each chain holds a haem group, which contains an iron ion, Fe2+.
+Q: [4] Explain why collagen is strong and insoluble, although haemoglobin is soluble.
++ collagen: three chains wound in a triple helix :: triple|three & wound|three & helix
++ hydrogen bonds or cross-links between chains or molecules :: hydrogen bond|cross-link|covalent
++ long fibres with hydrophobic groups exposed or large size :: fibre|fibril|long
++ haemoglobin: hydrophilic R groups on the outside :: hydrophilic
+A: Collagen has three chains wound in a triple helix and held by hydrogen bonds. Covalent cross-links join the molecules into long fibres that are too large to dissolve. Haemoglobin is globular, with hydrophilic R groups on its outside that attract water.
 
 == 2.4 | Water | One weak bond explains why life depends on water.
 S: Water molecules are polar, so they form hydrogen bonds with each other. That makes water a good solvent, slow to change temperature and hard to evaporate.
@@ -195,6 +265,16 @@ Each bond is weak, but there are very many of them.
 !def Specific heat capacity | The energy needed to raise the temperature of 1 kg of a substance by 1 °C.
 !def Latent heat of vaporisation | The energy needed to turn a liquid into a gas without a change in temperature.
 !note Non-polar molecules cannot form hydrogen bonds with water, so they are pushed together. That is why lipids do not dissolve and why phospholipids form bilayers.
+
+## Water at work: four examples
+| Where | Property | Why it helps |
+| blood plasma | solvent | carries glucose, ions and urea |
+| a camel's body | high specific heat capacity | temperature rises slowly by day |
+| a panting dog | high latent heat of vaporisation | little water lost for much heat |
+| a tall tree | cohesion | the column in the xylem does not break |
+
+## Worked example: heat needed
+Specific heat capacity of water is 4.2 J g⁻¹ °C⁻¹. To warm 500 g by 10 °C takes 500 × 4.2 × 10 = **21 000 J**. The same mass of ethanol (2.4 J g⁻¹ °C⁻¹) needs only 12 000 J, because fewer hydrogen bonds hold its molecules.
 >>>
 W: The covalent bonds inside a water molecule do not break when water boils or warms. The hydrogen bonds between molecules do.
 W: "High specific heat capacity" means the temperature changes slowly. It does not mean water is hot.
@@ -204,9 +284,20 @@ C: What makes a water molecule polar? | it has two hydrogens | *oxygen attracts 
 C: Which property keeps the temperature of a lake stable? | solvent action | *high specific heat capacity | transparency | low density of ice | It takes a lot of energy to change water's temperature.
 C: Where is a hydrogen bond found in water? | between H and O in one molecule | *between H of one molecule and O of another | between two oxygens | between two hydrogens | Inside the molecule the bonds are covalent.
 C: Which molecule would dissolve least in water? | glucose | sodium chloride | amino acid | *triglyceride | It is non-polar.
+C: How much energy warms 200 g of water by 5 °C? (specific heat capacity 4.2 J g⁻¹ °C⁻¹) | 840 J | *4200 J | 21 J | 1000 J | 200 × 4.2 × 5.
+C: Why can ions dissolve in water? | they form peptide bonds with water | they are hydrophobic | *water molecules surround them, attracted by their charge | water has no charge | The δ+ or δ− ends face the ion.
+C: Which atom in a water molecule carries a slight negative charge? | *oxygen | hydrogen | both hydrogens | none | Oxygen attracts the shared electrons more.
+C: Why is a high latent heat of vaporisation useful to a leaf? | it stops all water loss | *transpiration cools it | it makes water less dense | it breaks covalent bonds | Heat is taken from the leaf as water evaporates.
+C: What must be broken for water to evaporate? | covalent bonds within molecules | *hydrogen bonds between molecules | ionic bonds | glycosidic bonds | The molecules themselves stay whole.
 Q: [3] Explain how sweating cools the body, with reference to hydrogen bonds.
 + water evaporates from the skin :: evaporat|vaporis
 + many hydrogen bonds between water molecules must be broken :: broken|break
 + this needs a lot of energy, a high latent heat of vaporisation :: latent heat|lot of energy|large amount of energy|much energy
 + the energy, as heat, is taken from the skin :: from the skin|from the blood|from the body
 A: Water in sweat evaporates from the skin. Hydrogen bonds between its molecules must be broken, which needs a lot of energy because water has a high latent heat of vaporisation. This heat is taken from the skin, which cools the body.
+Q: [4] Explain why water is a good transport medium in blood.
++ polar molecule :: polar|δ|charge
++ dissolves ions and polar molecules :: dissolv|solvent
++ named example such as glucose or sodium ions :: glucose|sodium|urea|amino acid
++ liquid at body temperature, flows or carries heat :: liquid|flow|heat
+A: Water is polar, so it dissolves ions and other polar substances such as glucose and urea. It is liquid at body temperature and flows easily. It can also carry heat from the liver and muscles to the skin.

@@ -31,6 +31,21 @@ Solid state is faster, silent and tougher. Hard disks are cheaper for each terab
 ## Buffers
 !def Buffer | A temporary storage area that holds data while it moves between devices of different speeds.
 The CPU fills a printer's buffer and goes on with other work. When the buffer is nearly empty, the printer sends an **interrupt** to ask for more.
+
+## Follow the process: how a laser printer prints
+1. The drum is given an electric charge.
+2. A laser and a rotating mirror draw the page on the drum, changing the charge where it hits.
+3. Toner sticks to those places.
+4. Paper, with an opposite charge, passes the drum and takes the toner.
+5. A hot **fuser** melts the toner on to the paper.
+6. The drum is cleaned.
+!exam Six short steps in the right order are worth more than a long paragraph about one of them.
+
+## Which storage? Judge by the job
+| Job | Choice | Because |
+| 20 TB of security video | magnetic hard disk | cheapest for each TB |
+| a phone | solid state | no moving parts, thin, low power |
+| giving out a film in a shop | optical disc | cheap to copy in large numbers |
 >>>
 W: Laser printers use toner powder and heat, not liquid ink.
 W: Flash memory has no moving parts. Do not mention platters or heads.
@@ -42,6 +57,11 @@ C: What makes toner stick to the drum in a laser printer? | heat | *static elect
 C: Which touchscreen works with a finger in a thick glove? | capacitive | *resistive | optical | none | It needs pressure, not charge.
 C: Why might a laptop maker choose solid state storage? | cheapest per terabyte | *it survives being dropped and uses less power | it has platters | it is read only | There are no moving parts.
 C: What does a speaker convert? | sound to current | *electrical signals to sound | light to sound | digital data to pits | The cone moves the air.
+C: What does the fuser in a laser printer do? | *melts toner on to the paper | charges the drum | moves the laser | stores the page | Heat and pressure fix the image.
+C: In a microphone, what does the diaphragm do? | plays the sound back | stores the sound | *vibrates when sound waves hit it | changes binary to analogue | Its movement makes a changing current.
+C: How does an inkjet printer place its ink? | a laser melts it | a drum picks it up | *tiny drops are forced from nozzles in the print head | a fuser sprays it | Heat or a piezoelectric crystal pushes them out.
+C: How does an optical drive read data? | a magnet touches the disc | *light is reflected differently by pits and lands | electrons are trapped in gates | the disc is heated | A sensor measures the reflected laser light.
+C: What is an embedded system? | a program on a USB stick | a large server | a computer with no processor | *a computer built into a device to do one job | A washing machine controller is one.
 Q: [5] Describe how data is written to and read from a magnetic hard disk.
 + platters covered with magnetic material spin at high speed :: platter|spin
 + surface divided into tracks and sectors :: track|sector
@@ -49,6 +69,13 @@ Q: [5] Describe how data is written to and read from a magnetic hard disk.
 + writing: head magnetises areas to stand for 0 or 1 :: magnetis|magnetiz|polarity
 + reading: head detects the magnetic pattern as a change in current :: current|detect
 A: The disk has platters coated with magnetic material that spin at high speed. The surface is divided into tracks and sectors. An arm moves the head to the right track. To write, the head magnetises tiny areas in one direction or the other for 0 or 1. To read, the head detects the magnetic pattern, which makes a small changing current.
+Q: [5] Describe how solid state (flash) memory stores data, and give one reason why it is used in phones.
++ transistors or cells in a grid :: transistor|cell|grid
++ floating gate and control gate :: floating gate|control gate
++ charge or electrons trapped in the gate :: trapped|electron|charge
++ read as 0 or 1, kept with no power :: non-volatile|without power|no power|0 or 1|stays
++ no moving parts, small, fast or low power :: moving|small|fast|light
+A: Flash memory is a grid of cells made of transistors. Each has a control gate and a floating gate. A voltage forces electrons on to the floating gate, where they are trapped, and this is read as 0 or 1. The charge stays without power. It suits phones because it is small and has no moving parts to break.
 
 == 3.1b | Memory, monitoring and control | Types of RAM and ROM, and computers that watch the world. (Syllabus 3.1, second part)
 S: RAM is fast and forgets. ROM is permanent. Monitoring systems only watch, while control systems act and use feedback.
@@ -83,6 +110,21 @@ Sensors: **temperature, pressure, infra-red, sound**. Most give analogue signals
 !flow A control system | sensor reads the temperature | ADC | processor compares with the stored range | signal to the actuator | heater turns on or off | sensor reads again
 !def Feedback | Output from a system affects its later input, so that conditions stay within set limits.
 !eg A greenhouse heater turns on, the air warms, the sensor sees the higher temperature and the processor turns the heater off.
+
+## Case: which memory is where?
+| In a games console | Type | Why |
+| 16 GB for the running game | DRAM | large and cheap for its size |
+| 8 MB cache in the processor | SRAM | very fast |
+| start-up program | flash or EEPROM | kept with no power, can be updated |
+
+## Monitoring or control? One small difference
+| System | Kind |
+| records river level each hour and sends a text above 4 m | **monitoring** (it warns, but changes nothing in the river) |
+| opens a gate when the level is above 4 m | **control** (its output changes the next reading) |
+The second has **feedback**: the gate lowers the water, and the sensor sees this.
+
+## Writing a control answer
+Sensor → ADC → processor **compares** with a stored value → signal → (DAC) → actuator → effect → repeats.
 >>>
 W: DRAM must be refreshed because its capacitors leak charge. SRAM need not be.
 W: A sensor does not make decisions. The processor compares its reading with stored values.
@@ -94,6 +136,11 @@ C: Which memory must be refreshed? | SRAM | ROM | *DRAM | EEPROM | Its capacitor
 C: Where is the start-up program of a computer kept? | RAM | cache | *ROM | hard disk only | It must be there when the power comes on.
 C: Which is a control system? | a rain gauge that records rainfall | *an automatic door | a heart monitor with an alarm | a traffic counter | A sensor leads to movement.
 C: Which device opens the vent in a computer-controlled greenhouse? | a sensor | an ADC | *an actuator | a buffer | It turns a signal into movement.
+C: Which memory is used for cache? | DRAM | EPROM | *SRAM | optical | It is fast and needs no refreshing.
+C: How is an EPROM erased? | with a magnet | by turning off the power | *with ultraviolet light | by a laser printer | An EEPROM is erased electrically.
+C: Which device changes a sensor's reading into binary? | DAC | *ADC | actuator | relay | Analogue to digital converter.
+C: A system records earthquakes and stores the data. What is it? | a control system | an actuator | *a monitoring system | an embedded printer | It changes nothing in the ground.
+C: Which sensor suits a burglar alarm that detects body heat? | pH | *infrared | pressure in a pipe | humidity | People give out infrared radiation.
 Q: [6] A greenhouse is kept between 20 and 25 °C by a computer. Describe how the system works, including the role of feedback.
 + temperature sensor takes readings continuously :: sensor
 + converted to digital by an ADC :: ADC|analogue-to-digital|analogue to digital|converted
@@ -102,6 +149,12 @@ Q: [6] A greenhouse is kept between 20 and 25 °C by a computer. Describe how th
 + if too high, heater off or windows open :: too high|above|window|vent
 + feedback: the changed temperature becomes the next reading, and it repeats :: next reading|repeat|changes the next|affects|again
 A: A sensor measures the temperature continuously and an ADC converts the reading to digital. The processor compares it with the stored limits. If it is below 20 °C, it sends a signal to an actuator that turns the heater on. If it is above 25 °C, the heater is turned off and a window opens. The new temperature affects the next reading, and the process repeats: this is feedback.
+Q: [4] Explain two differences between SRAM and DRAM, and say where each is used.
++ DRAM uses capacitors, must be refreshed :: capacitor|refresh
++ SRAM uses flip-flops, no refresh :: flip-flop|flip flop
++ SRAM faster, dearer or less dense :: faster|expensive|dearer|costs more
++ SRAM in cache, DRAM in main memory :: cache & main
+A: DRAM stores each bit as charge in a capacitor, so it must be refreshed many times a second. SRAM uses flip-flops and needs no refreshing. SRAM is faster but costs more, so it is used for cache. DRAM holds more in the same space and is used for main memory.
 
 == 3.2 | Logic gates and circuits | Six gates, their truth tables and how to combine them.
 S: All processing is built from logic gates. You need to move between a written problem, a logic expression, a truth table and a circuit.
@@ -137,6 +190,24 @@ Write a column for each part, so mistakes are easy to see.
 ## From a truth table to an expression
 For each row where X = 1, AND the inputs together (with NOT for a 0). Then OR all these rows.
 !eg If X = 1 only for rows 01 and 10: X = (NOT A AND B) OR (A AND NOT B), which is **A XOR B**.
+
+## Worked example: from words to a truth table
+A car warning W sounds if the engine is on (E = 1) and either a door is open (D = 1) or the belt is not fastened (B = 0).
+W = E AND (D OR NOT B)
+| E | D | B | NOT B | D OR NOT B | W |
+| 0 | any | any | – | – | 0 |
+| 1 | 0 | 0 | 1 | 1 | **1** |
+| 1 | 0 | 1 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 1 | 1 | **1** |
+| 1 | 1 | 1 | 0 | 1 | **1** |
+Add a column for each **step**. Marks are lost when people try to jump to the answer.
+
+## Everything from NAND
+| Gate | Made from NAND |
+| NOT A | A NAND A |
+| A AND B | (A NAND B) NAND (A NAND B) |
+| A OR B | (A NAND A) NAND (B NAND B) |
+A factory can make a whole circuit from one kind of gate.
 >>>
 W: XOR is 0 when both inputs are 1. OR is 1.
 W: NAND is not "both are 0". It is 0 only when both inputs are 1.
@@ -148,9 +219,20 @@ C: Both inputs are 1. Which gate gives an output of 0? | AND | OR | *XOR | none 
 C: Which expression matches "the light (L) is on if it is dark (D = 1) and nobody has pressed the switch (S = 0)"? | D OR NOT S | *D AND NOT S | NOT D AND S | D XOR S | Both conditions are needed.
 C: A = 0, B = 1, C = 1. What is (A OR B) AND NOT C? | 1 | *0 | 2 | cannot be known | NOT C is 0.
 C: Which two gates together act as a NOR gate? | AND then NOT | *OR then NOT | XOR then NOT | NOT then OR | NOR is NOT of OR.
+C: What is A NAND A the same as? | A | 0 | 1 | *NOT A | If A is 1 the output is 0, and the other way round.
+C: How many rows has a truth table with four inputs? | 8 | 4 | 32 | *16 | 2⁴.
+C: Which gate gives 1 only when its two inputs are different? | OR | NOR | AND | *XOR | Exclusive OR.
+C: E = 1, D = 0, B = 1. What is E AND (D OR NOT B)? | 1 | 2 | *0 | it cannot be found | D OR NOT B = 0 OR 0 = 0.
+C: Both inputs of a gate are 0 and its output is 1. Which gates could it be? | *NAND or NOR | AND or OR | XOR or OR | AND or NAND | Both give 1 for 0, 0.
 Q: [4] A drinks machine gives a drink (X = 1) when enough money is in (M = 1), the drink is not sold out (S = 0), and either a button is pressed (B = 1) or a phone order is received (P = 1). Write the logic expression, and the value of X when M = 1, S = 0, B = 0, P = 1, with a reason.
 + M joined with AND :: X = M AND|= M AND|M AND NOT
 + NOT S :: AND NOT S
 + (B OR P) in brackets :: B OR P|P OR B
 + X = 1, as all three parts are 1 :: so X = 1|so X is 1|output is 1|all three
 A: X = M AND NOT S AND (B OR P). M is 1, NOT S is 1 and B OR P is 1, so X = 1.
+Q: [4] A safe opens (X = 1) when the code is right (C = 1), it is not night (N = 0), and at least one of two managers is present (P = 1 or Q = 1). Write the logic expression and state X when C = 1, N = 0, P = 0, Q = 0, with a reason.
++ C AND :: c and
++ NOT N :: ~andnotn
++ (P OR Q) :: p or q
++ X = 0 as no manager is there, P OR Q is 0 :: is 0|x = 0|x=0
+A: X = C AND NOT N AND (P OR Q). When P = 0 and Q = 0, the bracket is 0, so X = 0 and the safe stays shut, although the code is right.

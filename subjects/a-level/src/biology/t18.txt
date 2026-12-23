@@ -40,6 +40,20 @@ Domain, **kingdom, phylum, class, order, family, genus, species**. Each level ho
 
 ## Viruses
 Viruses are not cells, so they are outside the three domains. They are classified by the kind of nucleic acid they have, **RNA or DNA**, and whether it is **single- or double-stranded**.
+
+## Which kingdom? Work through the clues
+| Clue | Kingdom |
+| multicellular, no cell walls, eats others, nerves | Animalia |
+| cellulose walls, chloroplasts, multicellular | Plantae |
+| chitin walls, threads called hyphae, digests food outside the body | Fungi |
+| mostly single cells, or simple tissues, eukaryotic | Protoctista |
+
+## Worked example: naming
+The lion is *Panthera leo* and the tiger *Panthera tigris*. They share a **genus**, so they share a family and every level above. The house cat, *Felis catus*, is in the same family (Felidae) but a different genus.
+!exam Genus has a capital, species does not. Underline each word when you write by hand.
+
+## Where do viruses go?
+They are put in groups by the **type of nucleic acid** (DNA or RNA) and whether it is **single or double stranded**. They are not in any of the three domains.
 >>>
 W: Archaea are not a kind of bacteria, although both are prokaryotes.
 W: Fungi are not plants. Their walls are chitin and they do not photosynthesise.
@@ -51,6 +65,11 @@ C: Which kingdom has chitin in its cell walls? | Plantae | Animalia | *Fungi | P
 C: Which list is in the correct order, largest group first? | class, phylum, order | *phylum, class, order | order, class, phylum | family, order, class | Kingdom, phylum, class, order, family, genus, species.
 C: What do Archaea and Bacteria share? | peptidoglycan walls | *cells without a nucleus | the same membrane lipids | the same rRNA | Both are prokaryotic.
 C: Why can the biological species concept not be used for fossils? | they are too old to date | *their breeding cannot be observed | they have no features | they have no names | The morphological concept is used.
+C: An organism has hyphae and a wall of chitin. What is it? | a plant | *a fungus | a bacterium | an animal | Both are features of the kingdom Fungi.
+C: *Panthera leo* and *Panthera tigris* share which level at the lowest? | species | order | *genus | kingdom | The first word is the same.
+C: How are viruses classified? | by cell wall | by size of nucleus | by how they feed | *by type of nucleic acid and number of strands | They have no cells.
+C: Which is written correctly? | homo sapiens | *Homo sapiens | Homo Sapiens | HOMO sapiens | Genus with a capital, species without.
+C: Which single-celled organism belongs to Protoctista? | E. coli | yeast | *Plasmodium | HIV | It has a nucleus and is not a fungus.
 Q: [4] Compare the features of organisms in the kingdoms Fungi and Plantae.
 + both eukaryotic or have cell walls :: both
 + fungal walls contain chitin, plant walls cellulose :: chitin
@@ -58,6 +77,12 @@ Q: [4] Compare the features of organisms in the kingdoms Fungi and Plantae.
 + fungi are made of hyphae; plants have tissues and organs :: hyphae
 + fungi have no chloroplasts :: chloroplast
 A: Both have eukaryotic cells with cell walls. The walls of fungi contain chitin, while those of plants contain cellulose. Fungi are heterotrophic, but plants are autotrophic and photosynthesise. Most fungi are made of hyphae, and plants have tissues and organs.
+Q: [4] A scientist finds a single-celled organism in a hot spring. It has no nucleus, and its cell wall has no peptidoglycan. Explain which domain it belongs to and how to be sure.
++ Archaea :: archaea
++ no nucleus, so not Eukarya :: eukar
++ no peptidoglycan, so not Bacteria :: not bacteria|not a bacter|bacteria have|bacteria has
++ compare rRNA or membrane lipids :: rrna|ribosom|lipid|base sequence|dna
+A: It belongs to Archaea. With no nucleus it is not in Eukarya, and bacteria have peptidoglycan in their walls. To be sure, compare the base sequence of its ribosomal RNA, and its membrane lipids, with those of known species.
 
 == 18.2 | Biodiversity | Sampling a habitat and turning counts into numbers you can compare.
 S: Biodiversity has three levels. You measure it by random or systematic sampling, then use Simpson's index for diversity and correlation tests to link species to their environment.
@@ -101,6 +126,19 @@ Plot a scatter graph first, then test it.
 | **Spearman's rank correlation** | data can be ranked, or are not normally distributed, or the pattern is not a straight line |
 Both give a value from −1 (perfect negative) through 0 (none) to +1 (perfect positive). Compare it with a critical value for the number of pairs. Formulae are given in the exam.
 !warn Correlation does not prove that one thing causes the other.
+
+## Worked example: Spearman's rank
+Distance from a stream and number of ferns in six quadrats:
+| Rank of distance | 1 | 2 | 3 | 4 | 5 | 6 |
+| Rank of ferns | 6 | 5 | 3 | 4 | 2 | 1 |
+| D | −5 | −3 | 0 | 0 | 3 | 5 |
+| D² | 25 | 9 | 0 | 0 | 9 | 25 |
+ΣD² = 68. rₛ = 1 − (6 × 68) ÷ (6 × (36 − 1)) = 1 − 408 ÷ 210 = **−0.94**.
+The critical value for six pairs at p = 0.05 is 0.886, so there is a significant **negative** correlation: ferns are fewer further from the stream.
+!warn A correlation does not prove a **cause**. Shade or soil may change with distance as well.
+
+## Percentage cover or frequency?
+Count animals and large plants. Use **percentage cover** for grass or moss, where one plant cannot be told from another. **Frequency** is the share of quadrats that contain the species.
 >>>
 W: Species richness is only the number of species. Diversity also takes in how evenly individuals are shared among them.
 W: A transect is systematic, not random. Use it where conditions change along a line.
@@ -113,6 +151,12 @@ C: Which method best shows how seaweeds change from low to high tide? | random q
 C: Two woods have five species each, but one has a much higher D. Why? | it is larger | *its individuals are more evenly spread among species | it has more trees | it was sampled twice | D depends on evenness as well as number of species.
 C: What does a Spearman value of −0.85 suggest? | no correlation | *a strong negative correlation | a weak positive correlation | a mistake | As one variable rises, the other tends to fall.
 C: Which assumption is needed for the Lincoln index? | half the animals are marked | *marked animals mix with the rest | the area is random | animals do not move | Otherwise the second sample would not be representative.
+C: A species is found in 14 of 40 quadrats. What is its frequency? | 14% | 28% | 286% | *35% | 14 ÷ 40.
+C: 50 fish are marked. A later catch of 80 has 10 marked. What is the estimate? | 160 | *400 | 625 | 130 | 50 × 80 ÷ 10.
+C: What does a correlation of −0.94 between distance and ferns mean? | *ferns fall as distance rises | distance causes ferns to die for certain | there is no link | ferns rise with distance | It is a strong negative correlation.
+C: Which is best for estimating moss on a wall? | counting plants | *percentage cover | mark and recapture | a sweep net | Single plants cannot be told apart.
+C: In a sample, D is 0.12. What does this suggest? | very high biodiversity | no species are present | *one species is much more common than the rest | all species are equal | A low value means low diversity.
+C: How should quadrats be placed to avoid bias? | where plants look interesting | in the sunniest place | *with random coordinates | along the path | Each part has the same chance.
 Q: [4] Describe how you would estimate the size of a population of woodlice in a garden.
 + catch a sample, mark and release :: mark
 + with a harmless mark that does not affect survival :: harmless|not affect|non toxic|does not harm
@@ -125,6 +169,12 @@ Q: [3] A pond has 12 snails, 6 beetles and 2 newts. Calculate Simpson's index of
 + squares 0.36 + 0.09 + 0.01 = 0.46 :: 0.46
 + D = 0.54 :: 0.54
 A: N = 20, so the values of n/N are 0.6, 0.3 and 0.1. Their squares add to 0.36 + 0.09 + 0.01 = 0.46. D = 1 − 0.46 = 0.54.
+Q: [4] In a hedge there are 10 ladybirds, 6 spiders and 4 beetles. In a field margin D is 0.35. Calculate D for the hedge and compare the two.
++ N = 20 and fractions 0.5, 0.3, 0.2 :: 0.5|0.25
++ squares add to 0.38 :: 0.38
++ D = 0.62 :: 0.62
++ hedge is more diverse, numbers more even :: hedge & more|higher
+A: There are 20 animals, so the fractions are 0.5, 0.3 and 0.2. Their squares add to 0.25 + 0.09 + 0.04 = 0.38, so D = 1 − 0.38 = 0.62. The hedge is more diverse than the field margin, and no one species is as dominant.
 
 == 18.3 | Conservation | Why species disappear and what zoos, seed banks and treaties can do.
 S: Human activity is driving many species to extinction. Conservation protects them in their habitats and outside them, helps them breed and controls trade.
@@ -161,6 +211,18 @@ They may have no natural predators there. They **compete** with native species, 
 | | What it does |
 | **IUCN** (International Union for Conservation of Nature) | assesses how close each species is to extinction and publishes the **Red List** |
 | **CITES** (Convention on International Trade in Endangered Species of Wild Fauna and Flora) | an agreement between governments that **controls trade** in listed species and their products, such as ivory |
+
+## Case: wolves return to Yellowstone
+Wolves were removed from Yellowstone National Park in the USA by the 1920s. Elk increased and ate young trees. In 1995 and 1996 wolves were brought back from Canada. Elk fell in number, and in some places willow and aspen grew again. Scientists still argue about how much was due to wolves and how much to drought and hunting.
+Lesson: one species can affect a whole ecosystem, but cause is hard to prove.
+
+## Weighing the methods
+| | Zoo | Protected area | Seed bank |
+| species kept | few | many together | very many plants |
+| habitat kept | no | **yes** | no |
+| cost for each species | high | medium | low |
+| main risk | inbreeding | poaching, fire | seeds lose the power to germinate |
+A good answer often says that zoos and seed banks **support** protected areas but do not replace them.
 >>>
 W: IUCN assesses and advises; CITES controls international trade. Do not swap them.
 W: A seed bank keeps genetic diversity, so seeds should come from many plants, not one.
@@ -172,6 +234,11 @@ C: Which organisation publishes the Red List? | CITES | *IUCN | WHO | a national
 C: Why are seeds in a seed bank dried and frozen? | to kill disease | *to slow their respiration so they live longer | to make them germinate | to change their genes | Low temperature and water content slow metabolism.
 C: What is a risk of breeding from a few animals in a zoo? | too much variation | *inbreeding | hybrid vigour | migration | Harmful recessive alleles are more likely to be homozygous.
 C: Which is stored in a frozen zoo? | living adults | seeds only | *sperm, eggs and embryos | food | They are kept in liquid nitrogen.
+C: Why is a protected habitat often better than a zoo? | it needs no staff | animals never die there | it is always smaller | *it keeps whole communities of species | Food webs and habitats are kept together.
+C: What does CITES control? | the temperature of seed banks | fishing within one country | the naming of species | *international trade in endangered species | It lists species that may not be freely traded.
+C: Why are seeds from a bank grown from time to time? | to use up old stock | to change their genes | *to check they still germinate and to make fresh seed | to feed zoo animals | Seeds slowly lose viability.
+C: Why are invasive species often successful? | they are always larger | they never reproduce | *they have few natural predators in the new place | they need no food | Their numbers rise without control.
+C: Which practice helps a zoo to avoid inbreeding? | keeping one pair for life | *moving animals between zoos using breeding records | feeding them more | keeping them apart | Records show which animals are related.
 Q: [4] Explain how zoos can help to conserve an endangered mammal.
 + captive breeding to increase numbers :: breed
 + exchange animals or sperm between zoos to keep genetic diversity :: genetic diversity|genetic variation|inbreeding|exchange
@@ -179,3 +246,10 @@ Q: [4] Explain how zoos can help to conserve an endangered mammal.
 + release into the wild :: wild|reintroduc|release
 + research or education :: educat|research
 A: Zoos can run captive breeding programmes to increase numbers. They exchange animals or sperm with other zoos to avoid inbreeding. They can use IVF and surrogate mothers to give more offspring. Some animals can then be released into the wild, and visitors are educated about the species.
+Q: [5] A small island has a rare bird that nests on the ground. Rats have arrived by ship. Discuss how the bird might be saved.
++ rats eat eggs or chicks :: egg|chick
++ trap or poison rats :: trap|poison|remove
++ risk to other animals or rats return :: return|other animals|other species|checks|ships
++ captive breeding or move birds to a rat-free island :: captive|another island|zoo|breed
++ monitor numbers, or keep genetic diversity :: monitor|count|genetic|inbreed
+A: Rats eat eggs and chicks, so they should be trapped or poisoned, with care that other animals do not take the bait. Ships must be checked so that rats do not return. Meanwhile, some birds could be moved to another island or bred in captivity. Numbers should be counted each year, and unrelated pairs chosen to keep genetic diversity.

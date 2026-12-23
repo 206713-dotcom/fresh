@@ -34,6 +34,20 @@ Enlarging a picture beyond the limit of resolution only makes it blurred. Light 
 | Best resolution | about 200 nm | about 0.5 nm | about 3 to 20 nm |
 | Image | colour, two-dimensional | black and white, thin section seen in great detail | black and white, surface seen in three dimensions |
 | Specimen | living or dead | dead, very thin, in a vacuum | dead, in a vacuum |
+
+## Worked example: actual size
+A mitochondrion measures 42 mm in a micrograph with a magnification of ×28 000.
+1. Change the unit: 42 mm = 42 000 µm.
+2. Actual size = image size ÷ magnification = 42 000 ÷ 28 000.
+3. = **1.5 µm**.
+If the picture has a **scale bar**, you do not need the magnification. A bar labelled 0.5 µm is 14 mm long, so the magnification is 14 000 ÷ 0.5 = ×28 000.
+!exam Always change both lengths to the **same unit** first. Most lost marks here come from a factor of 1000.
+
+## Drawing from the microscope
+- Use thin, unbroken pencil lines and no shading.
+- Draw a **plan diagram** at low power: tissues only, with no single cells.
+- At high power draw a few cells, with their walls as double lines.
+- Keep the proportions right, and label with ruled lines that do not cross.
 >>>
 W: Magnification is not resolution. A photograph can be enlarged a million times without showing any new detail.
 W: Convert units first. Dividing millimetres by micrometres gives an answer a thousand times out.
@@ -46,11 +60,22 @@ C: Why does an electron microscope have better resolution than a light microscop
 C: 20 graticule divisions line up with 50 µm. A nucleus is 6 divisions wide. How wide is it? | 2.4 µm | *15 µm | 50 µm | 120 µm | One division is 50 ÷ 20 = 2.5 µm, and 6 × 2.5 = 15 µm.
 C: Which image shows the surface of a pollen grain in three dimensions? | light micrograph | transmission electron micrograph | *scanning electron micrograph | plan diagram | In an SEM the electrons bounce off the surface.
 C: What must be done after changing from the ×10 to the ×40 objective? | change the stain | *calibrate the graticule again | move the eyepiece | use a thicker section | Each division now covers a smaller actual length.
+C: A scale bar of 2 µm is 30 mm long. What is the magnification? | *×15 000 | ×60 000 | ×1500 | ×15 | 30 000 µm ÷ 2 µm.
+C: An image is 36 mm wide at a magnification of ×12 000. What is the actual width? | 0.3 µm | *3 µm | 30 µm | 432 µm | 36 000 ÷ 12 000 = 3 µm.
+C: What should a low-power plan diagram show? | *the outlines of tissues, without cells | a few cells in detail | organelles | shading to show depth | It shows the areas and proportions of tissues.
+C: Two points 150 nm apart look like one point in a light microscope. Why? | *they are closer than its limit of resolution | the lens is dirty | the image is too large | the stain is too pale | The limit is about 200 nm.
+C: How many nanometres are there in 0.25 µm? | 25 | 2500 | 0.00025 | *250 | 1 µm is 1000 nm.
 Q: [3] Explain why ribosomes can be seen with an electron microscope but not with a light microscope.
 + ribosomes are about 25 nm across, smaller than 200 nm, the limit for light :: 200|limit of resolution|too small|smaller than half
 + light has a long wavelength :: wavelength of light|light has a long|longer wavelength|wavelength is long|light waves
 + electrons have a shorter wavelength, so the resolution is higher :: electrons & short|higher resolution|better resolution|greater resolution
 A: Ribosomes are smaller than the limit of resolution of a light microscope, about 200 nm, because the wavelength of light is too long to separate points so close together. Electrons have a much shorter wavelength, so an electron microscope has a higher resolution.
+Q: [4] In an electron micrograph a mitochondrion is 45 mm long. A scale bar of 1 µm is 18 mm long. Calculate the magnification and the actual length of the mitochondrion.
++ 18 mm = 18 000 µm :: 18 000 µm|18000 µm|18,000 µm|18 000 um|18000 um|1000
++ magnification ×18 000 :: 18 000|18000|18,000
++ actual length = 45 000 ÷ 18 000 or 45 ÷ 18 :: 45 000|45000|45,000|divide
++ = 2.5 µm :: 2.5
+A: The scale bar is 18 mm, which is 18 000 µm, and it stands for 1 µm. The magnification is ×18 000. The actual length is 45 000 ÷ 18 000 = 2.5 µm.
 
 == 1.2 | Cells as the basic units of living organisms | Know every organelle, and compare animal, plant and bacterial cells and viruses.
 S: Eukaryotic cells keep their DNA in a nucleus and divide their work between organelles. Bacteria are prokaryotes: smaller, with no membrane-bound organelles. Viruses are not cells at all.
@@ -98,6 +123,19 @@ Both plant and animal cells have a nucleus, mitochondria, ER, Golgi body and 80S
 ## Viruses: not cells
 A virus has no cytoplasm, no ribosomes and no metabolism of its own, so it can only reproduce inside a living cell. Every virus has a core of **nucleic acid, DNA or RNA**, inside a protein coat, the **capsid**. Some also have an outer **envelope of phospholipids** taken from the host cell.
 !key Mitochondria and chloroplasts have circular DNA and 70S ribosomes, just like bacteria. This is evidence that they began as bacteria living inside larger cells.
+
+## Which cell is it? A checklist
+| Clue in a micrograph | It suggests |
+| no nucleus, one circular DNA, wall | bacterium |
+| large central vacuole, chloroplasts, straight sides | plant leaf cell |
+| centrioles, microvilli, no wall | animal cell |
+| many mitochondria | a cell that does much active transport or movement |
+| much rough ER and Golgi body | a cell that secretes protein |
+| much smooth ER | a cell that makes lipids or steroid hormones |
+
+## Where did mitochondria come from?
+Mitochondria and chloroplasts have **70S ribosomes**, **circular DNA** and a **double membrane**, and are about the size of bacteria. This supports the idea that they were once free-living bacteria taken into a larger cell.
+!warn The cell wall is not a barrier to small molecules: it is **freely** permeable. The membrane inside it does the choosing.
 >>>
 W: Bacteria do have ribosomes. What they lack is membrane-bound organelles, and ribosomes have no membrane.
 W: Plant cells respire too, so they have mitochondria as well as chloroplasts.
@@ -110,6 +148,12 @@ C: Where are 70S ribosomes found? | only in bacteria | on rough ER | *in bacteri
 C: A cell secretes a large amount of enzyme. Which is likely to be plentiful? | smooth ER | *rough ER | cilia | microvilli | Proteins for export are made on the ribosomes of rough ER.
 C: Which feature do all viruses share? | a phospholipid envelope | circular DNA | *a protein capsid | a cell wall | Only some have an envelope, and the nucleic acid may be DNA or RNA.
 C: What is the bacterial cell wall made of? | cellulose | chitin | *peptidoglycan | phospholipid | Penicillin works by weakening it.
+C: Which organelle would be plentiful in a cell that makes steroid hormones? | rough endoplasmic reticulum | chloroplasts | *smooth endoplasmic reticulum | centrioles | Smooth ER makes lipids and steroids.
+C: Which feature do chloroplasts share with bacteria? | a nucleus | a cellulose wall | *70S ribosomes | a single linear chromosome | They also share circular DNA.
+C: What do lysosomes contain? | chlorophyll | DNA | *hydrolytic enzymes | glycogen | They digest old organelles and food vacuoles.
+C: What lets substances pass directly between plant cells? | *plasmodesmata | microvilli | cilia | tonoplasts | They are strands of cytoplasm through the walls.
+C: What is a function of microvilli? | *to increase surface area for absorption | to move mucus | to form the spindle | to make ATP | They are found on cells such as those of the small intestine.
+C: Where is the nucleolus and what does it make? | in the cytoplasm, making ATP | in the Golgi body, making vesicles | in the vacuole, storing sap | *in the nucleus, making ribosomes | It makes rRNA and assembles ribosomes.
 Q: [4] Describe how a protein made on the rough endoplasmic reticulum is released from the cell.
 + it passes into the ER, where it is folded :: fold
 + vesicles carry it to the Golgi body :: golgi
@@ -124,3 +168,9 @@ Q: [3] State three ways in which a bacterial cell differs from a plant cell.
 + peptidoglycan wall, not cellulose :: peptidoglycan|murein
 + no membrane-bound organelles such as mitochondria :: no membrane|no mitochondria|no chloroplast
 A: A bacterial cell has no nucleus, so its circular DNA lies in the cytoplasm. Its ribosomes are 70S, not 80S, and its wall is made of peptidoglycan rather than cellulose.
+Q: [4] A cell in a micrograph has a cell wall, no nucleus, circular DNA and ribosomes 20 nm across. Explain which type of organism it comes from.
++ prokaryote or bacterium :: prokaryot|bacteri
++ eukaryotic DNA would be inside an envelope :: envelope|eukaryot
++ and linear, with histones :: linear|histone
++ small 70S ribosomes, not 80S :: 70s|80s
+A: It is a bacterium, which is a prokaryote. In a eukaryotic cell the DNA would be linear, joined to histones, and kept inside a nuclear envelope. Ribosomes this small are 70S, while those in eukaryotic cytoplasm are 80S.

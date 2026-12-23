@@ -28,6 +28,18 @@ Use it to compare the **means of two samples** of continuous data that are rough
 3. Compare with the critical value at p = 0.05.
 4. If t is **larger**, the difference is significant and is not due to chance.
 !eg Mean leaf length in shade is 62 mm (s = 5, n = 10) and in sun 55 mm (s = 4, n = 10). t = 7 ÷ √(25/10 + 16/10) = 7 ÷ √4.1 = 7 ÷ 2.02 = **3.46**. With 18 degrees of freedom the critical value is 2.10, so the difference is significant.
+
+## Worked example: a t-test
+Leaf length was measured on a sunny side and a shaded side of a hedge.
+| | Sun | Shade |
+| mean / mm | 42 | 51 |
+| standard deviation, s | 6 | 8 |
+| number, n | 16 | 16 |
+t = difference in means ÷ √(s₁²/n₁ + s₂²/n₂) = 9 ÷ √(36/16 + 64/16) = 9 ÷ √6.25 = 9 ÷ 2.5 = **3.6**.
+Degrees of freedom = 16 + 16 − 2 = 30. The critical value at p = 0.05 is 2.04. As 3.6 > 2.04, the difference is **significant**: shade leaves are longer, and it is unlikely to be chance.
+
+## Same genes, different look
+Cuttings from one plant are genetically identical. If they grow to different heights on a mountain and in a valley, the cause must be the **environment**.
 >>>
 W: Continuous variation is not caused by the environment alone. Many genes are involved too.
 W: A t-test compares two means; chi-squared compares counts in categories.
@@ -38,6 +50,11 @@ C: Which shows discontinuous variation? | body mass | *ABO blood group | leaf le
 C: Which test compares the mean mass of two groups of mice? | chi-squared | *t-test | Simpson's index | Hardy–Weinberg | It compares means of continuous data.
 C: Two samples each have 12 plants. How many degrees of freedom are there in a t-test? | 11 | 12 | *22 | 24 | (12 − 1) + (12 − 1).
 C: What are polygenes? | alleles of one gene | *many genes that affect the same feature | genes on the X chromosome | genes with no effect | Their small effects add together.
+C: Difference in means is 6, and √(s₁²/n₁ + s₂²/n₂) is 1.5. What is t? | *4 | 9 | 0.25 | 7.5 | 6 ÷ 1.5.
+C: t is 1.8 and the critical value is 2.04. What do you conclude? | the difference is significant | the means are the same | *the difference could be due to chance | the data are wrong | t is below the critical value.
+C: Cuttings of one plant grow to different heights in two soils. What is the cause? | different alleles | mutation in each | meiosis | *environment | They have the same genotype.
+C: Which feature is affected by both genes and environment? | ABO blood group | *human body mass | rhesus factor | number of X chromosomes | Diet and genes both matter.
+C: Which graph suits continuous variation? | a bar chart with gaps | a pie chart | a food web | *a histogram | The data are measured on a scale and grouped.
 Q: [4] Explain why height in humans shows continuous variation.
 + controlled by many genes, polygenic :: many genes|polygen|several genes
 + each has a small effect :: small effect
@@ -45,6 +62,12 @@ Q: [4] Explain why height in humans shows continuous variation.
 + the environment, such as diet, also affects it :: diet|environment|nutrition
 + giving a range with no distinct categories :: range|no categories|no distinct
 A: Height is controlled by many genes at different loci. Each allele has a small effect, and these effects add together. The environment, such as diet, also affects it, so there is a complete range of heights with no distinct categories.
+Q: [4] A student finds that limpets on a sheltered shore have a mean height of 14.2 mm and those on an exposed shore 9.8 mm. Explain how to decide if the difference is significant.
++ calculate standard deviation of each sample :: standard deviation
++ carry out a t-test :: t-test|t test
++ compare t with critical value at p = 0.05 with the right degrees of freedom :: critical
++ if t is larger, difference is unlikely to be chance :: chance|reject|null
+A: Measure at least 15 limpets on each shore and find the mean and standard deviation. Carry out a t-test. Compare t with the critical value at p = 0.05 for n₁ + n₂ − 2 degrees of freedom. If t is larger, the null hypothesis is rejected and the difference is unlikely to be due to chance.
 
 == 17.2 | Natural and artificial selection | How populations change, Hardy–Weinberg, and what breeders do.
 S: Individuals with helpful alleles leave more offspring, so allele frequencies change. Chance also matters in small populations, and people can take the place of the environment by choosing which parents breed.
@@ -83,6 +106,19 @@ It works only if the population is **large**, mating is **random**, and there is
 | **Maize** | repeated self-pollination gives homozygous inbred lines, weak from **inbreeding depression**; crossing two lines gives uniform, vigorous **hybrids** (heterosis) |
 | **Dairy cattle** | bulls whose daughters give most milk are chosen, and their semen is used for artificial insemination of many cows |
 Inbreeding increases homozygosity, so harmful recessive alleles are expressed. Outbreeding increases heterozygosity.
+
+## Worked example: Hardy–Weinberg step by step
+In a herd of 500 cattle, 20 show a recessive white coat (rr).
+1. q² = 20 ÷ 500 = 0.04.
+2. q = √0.04 = **0.2**.
+3. p = 1 − 0.2 = **0.8**.
+4. Carriers = 2pq = 2 × 0.8 × 0.2 = 0.32.
+5. Number of carriers = 0.32 × 500 = **160**.
+!warn Always begin with the **recessive** phenotype. Dominant animals may be RR or Rr, so you cannot use them to find p².
+The rule holds only for a large population with random mating, no selection, no mutation and no migration.
+
+## Case: sickle cell and malaria
+In parts of Africa, the sickle cell allele is common. People with two copies are very ill, and those with none often die of malaria. **Heterozygotes** are protected from severe malaria. Selection keeps both alleles. Where there is no malaria, the allele becomes rarer.
 >>>
 W: Organisms do not adapt because they need to. Variation comes first, by chance; selection acts on it.
 W: Individuals do not evolve; populations do.
@@ -95,6 +131,12 @@ C: Human babies of medium mass survive best. Which type of selection is this? | 
 C: Ten birds are blown to an island and start a population. What explains its unusual allele frequencies? | *founder effect | stabilising selection | mutation | polyploidy | The few founders carry only a sample of the alleles.
 C: What is hybrid vigour in maize the result of? | more homozygosity | *more heterozygosity | new mutations | self-pollination | Harmful recessive alleles are masked.
 C: In which population does genetic drift matter most? | a large one | *a small one | one with random mating | one in a stable environment | Chance events have a greater effect.
+C: q² is 0.0025. What is q? | 0.5 | *0.05 | 0.005 | 0.00125 | Square root.
+C: p = 0.7 and q = 0.3. What fraction is heterozygous? | 0.21 | 0.49 | 0.09 | *0.42 | 2 × 0.7 × 0.3.
+C: Which condition is needed for the Hardy–Weinberg equation? | a small population | strong selection | much migration | *random mating | Allele frequencies must stay the same.
+C: Why is the sickle cell allele common where malaria is common? | the mosquito carries it | it is dominant | *heterozygotes are more likely to survive | malaria causes the mutation | They resist severe malaria.
+C: Which kind of selection makes both extremes more common? | stabilising | *disruptive | directional | artificial only | The middle form is at a disadvantage.
+C: What is a risk of inbreeding in farm animals? | too much variation | a higher number of chromosomes | hybrid vigour | *harmful recessive alleles come together | Homozygosity rises.
 Q: [5] Explain how a population of insects could become resistant to an insecticide.
 + random mutation gives an allele for resistance :: mutation
 + the insecticide is a selection pressure, killing those without it :: kill|selection pressure|die
@@ -108,6 +150,13 @@ Q: [3] 1 in 400 people in a population has a recessive condition. Calculate the 
 + p = 0.95 :: 0.95
 + 2pq = 0.095 :: 0.095|9.5
 A: q² = 0.0025, so q = 0.05. p = 1 − 0.05 = 0.95. Carriers = 2pq = 2 × 0.95 × 0.05 = 0.095, or 9.5%.
+Q: [5] In a population of 2000 plants, 180 have white flowers, a recessive feature. Calculate the number of heterozygous plants.
++ q² = 0.09 :: 0.09
++ q = 0.3 :: 0.3
++ p = 0.7 :: 0.7
++ 2pq = 0.42 :: 0.42
++ × 2000 = 840 :: 840
+A: q² = 180 ÷ 2000 = 0.09, so q = 0.3. Then p = 1 − 0.3 = 0.7. Heterozygotes are 2pq = 2 × 0.7 × 0.3 = 0.42 of the population, which is 0.42 × 2000 = 840 plants.
 
 == 17.3 | Evolution | How new species form, and how DNA shows who is related to whom.
 S: When two populations stop exchanging genes, they can drift and adapt apart until they can no longer interbreed. Comparing DNA shows how long ago lines split.
@@ -136,6 +185,17 @@ For a new species to form, two populations must be **genetically isolated**: no 
 - **Before fertilisation**: different courtship, different times of flowering or mating, parts that do not fit, gametes that cannot fuse.
 - **After fertilisation**: the zygote dies, or the hybrid is sterile, like the mule.
 In plants, **polyploidy** (extra sets of chromosomes) can create a new species in one generation, since the new plant cannot give fertile offspring with its parents.
+
+## Worked example: a tree from differences
+Differences in 100 amino acids of one protein:
+| | P | Q | R | S |
+| P | 0 | 2 | 9 | 21 |
+| Q | | 0 | 8 | 20 |
+| R | | | 0 | 22 |
+P and Q are the closest, with the most **recent** common ancestor. R joins next, and S split off first. More differences mean more time since a shared ancestor, if mutations build up at a steady rate.
+
+## Case: one lake, many fish
+Lake Victoria in East Africa has hundreds of species of cichlid fish that came from a few ancestors. In clear water, females choose males by colour. This choice alone can keep two groups from mating, with no barrier of land. When the water becomes cloudy, colours are hard to see and some species mix again.
 >>>
 W: Allopatric means "different places", not simply "different populations".
 W: Speciation is complete only when they cannot interbreed to give fertile offspring.
@@ -146,6 +206,11 @@ C: Which causes sympatric speciation? | a new mountain range | rising sea level 
 C: Why is mitochondrial DNA useful for studying evolution? | it is large | *it is not mixed by crossing over | it comes from both parents | it never mutates | Differences then come from mutations alone.
 C: What must stop for speciation to happen? | mutation | *gene flow between the populations | natural selection | reproduction | Exchange of alleles keeps populations alike.
 C: What is a gene pool? | all the genes in one cell | the genes on one chromosome | *all the alleles in a population | the dominant alleles in a species | Evolution is a change in the gene pool.
+C: Species A differs from B in 3 bases, from C in 11 and from D in 25. Which is its closest relative? | C | D | *B | they are equal | It has the fewest differences.
+C: Two groups of frogs share a pond but call at different months. What keeps them apart? | a geographical barrier | a lack of food | *they breed at different times | polyploidy | This is isolation in time.
+C: What must happen for allopatric speciation to start? | the number of chromosomes doubles | a female chooses by colour | *a geographical barrier separates populations | all members die | Gene flow stops between them.
+C: Which shows that two populations are now separate species? | *they cannot produce fertile offspring | they live apart | they have different sizes | they eat different food | Reproductive isolation is complete.
+C: How can polyploidy make a new plant species at once? | it has fewer genes | *the new plant cannot breed with its parents to give fertile offspring | it lives on another island | it has no chromosomes | Its chromosome sets do not pair with theirs.
 Q: [5] Explain how a river that divides a population of beetles could lead to two species.
 + the populations are geographically isolated :: isolat|separat|barrier
 + no gene flow, they do not interbreed :: gene flow|no interbreeding|cannot breed|do not breed
@@ -154,3 +219,9 @@ Q: [5] Explain how a river that divides a population of beetles could lead to tw
 + allele frequencies change :: allele
 + in the end they cannot interbreed to give fertile offspring :: fertile
 A: The river isolates the two populations, so there is no gene flow between them. Each side has different selection pressures, and different mutations happen. Allele frequencies in the two gene pools change over many generations. In the end they can no longer interbreed to give fertile offspring, so they are two species.
+Q: [4] Explain why mitochondrial DNA is often used to compare closely related species.
++ passed from the mother only :: mother|maternal|female
++ no crossing over, so changes only by mutation :: crossing over|recombin
++ mutates fairly fast, so shows recent changes :: mutat
++ many copies in a cell, easy to obtain :: many copies|easy|many in
+A: Mitochondrial DNA comes from the mother only and there is no crossing over, so it changes only by mutation. It mutates fairly quickly, so even closely related species show differences. Each cell has many copies, which makes it easy to collect.

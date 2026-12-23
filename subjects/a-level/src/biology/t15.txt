@@ -43,6 +43,21 @@ For a short time after an action potential the Na^{+} channels cannot open again
 ## Receptors
 A **receptor cell** changes energy from a stimulus into an electrical signal.
 !flow Tasting salt or sweetness: a chemoreceptor in a taste bud | A chemical (Na⁺ for salt) enters or binds to the receptor cell | The membrane is depolarised: a receptor potential | Voltage-gated Ca²⁺ channels open and Ca²⁺ enters | Vesicles release neurotransmitter by exocytosis | If the threshold is reached, an action potential starts in the sensory neurone
+
+## Worked example: speed of an impulse
+An impulse travels 0.9 m along a myelinated neurone in 9 ms. Speed = 0.9 ÷ 0.009 = **100 m s⁻¹**. In a thin unmyelinated one at 1 m s⁻¹ it would take almost a second.
+
+## Reading an action potential
+| Part of graph | Potential | Channels |
+| resting | −70 mV | voltage-gated channels closed |
+| threshold | about −55 mV | sodium channels start to open |
+| rising | up to +30 mV | sodium open, Na⁺ enters |
+| falling | back down | sodium shut, potassium open, K⁺ leaves |
+| dip | below −70 mV | potassium channels slow to close |
+!warn Do not write that the **pump** causes repolarisation. It is K⁺ leaving through channels. The pump keeps the gradients ready.
+
+## All or nothing
+If a stimulus is below threshold, there is no action potential. If it is above, the action potential is always the same **size**. Strength is shown by **frequency** and by how many neurones respond.
 >>>
 W: A strong stimulus does not make a bigger action potential. It makes more of them per second.
 W: Na⁺ enters by diffusion through channels. Only the pump uses ATP.
@@ -55,6 +70,12 @@ C: Which part of a myelinated axon has many voltage-gated sodium channels? | und
 C: How does the body tell a strong stimulus from a weak one? | larger action potentials | faster impulses | *a higher frequency of action potentials | longer action potentials | More receptors and neurones may also respond.
 C: What are the relative movements in one turn of the sodium–potassium pump? | 2 Na+ out, 3 K+ in | *3 Na+ out, 2 K+ in | 3 Na+ in, 2 K+ out | equal numbers | This leaves the inside more negative.
 C: What prevents an impulse going backwards? | myelin | the threshold | *the refractory period | synapses only | The part just used cannot fire again at once.
+C: An impulse covers 0.6 m in 10 ms. What is its speed? | 6 m s⁻¹ | *60 m s⁻¹ | 0.06 m s⁻¹ | 600 m s⁻¹ | 0.6 ÷ 0.010.
+C: What causes repolarisation? | sodium ions entering the axon | the pump stopping | *potassium ions leaving the axon | calcium ions entering | Voltage-gated potassium channels open.
+C: What is the resting potential of a typical neurone? | about +30 mV | 0 mV | about −7 V | *about −70 mV | The inside is negative.
+C: A strong stimulus follows a weak one. How do the action potentials differ? | *they are more frequent | they are taller | they are slower | they last longer | Their size is always the same.
+C: Which cells make the myelin sheath? | *Schwann cells | sensory cells | guard cells | relay neurones | They wrap round the axon.
+C: Why does the resting axon have more potassium ions inside than outside? | they are made there | sodium pushes them in | the membrane has no channels | *the pump brings them in | Three Na⁺ leave for two K⁺ that enter.
 Q: [6] Describe the changes in an axon membrane during an action potential.
 + depolarised to the threshold :: threshold
 + voltage-gated sodium channels open :: sodium channels|na+ channels
@@ -68,6 +89,12 @@ Q: [3] Explain why impulses travel faster in myelinated neurones.
 + depolarisation happens only at the nodes of Ranvier :: node
 + impulses jump between nodes, saltatory conduction :: saltatory|jump
 A: The myelin sheath insulates the axon, so ions can cross the membrane only at the nodes of Ranvier. The action potential jumps from one node to the next, which is called saltatory conduction.
+Q: [4] Explain how the resting potential is kept at about −70 mV.
++ pump moves 3 sodium out, 2 potassium in :: 3 sodium|three sodium|pump
++ uses ATP :: atp
++ membrane more permeable to potassium, which leaks out :: leak|more permeable|diffuse out
++ negative proteins inside or few sodium channels open :: protein|few sodium|less permeable|closed
+A: The sodium–potassium pump uses ATP to move three sodium ions out and two potassium ions in. The membrane is more permeable to potassium, so some potassium leaks out again. Large negative proteins stay inside, and sodium channels are mostly closed, so the inside is negative.
 
 == 15.2 | Synapses and muscle | How a signal crosses a gap and shortens a muscle. (Syllabus 15.1)
 S: At a synapse the electrical signal becomes a chemical one, so it can go only one way. In muscle it ends with calcium ions, which let myosin pull on actin and the sarcomere shorten.
@@ -104,6 +131,24 @@ A muscle fibre is one long cell with many nuclei. Its membrane is the **sarcolem
 !cycle The cross-bridge cycle | Ca²⁺ binds to troponin; tropomyosin moves and uncovers binding sites on actin | Myosin heads bind to actin: cross-bridges form | Heads tilt and pull the actin: the power stroke; ADP and Pᵢ leave | ATP binds, so the heads let go | ATP is hydrolysed and the heads return to their first position
 The cycle repeats as long as there are Ca^{2+} and ATP. When impulses stop, Ca^{2+} is pumped back into the sarcoplasmic reticulum using ATP, tropomyosin covers the sites again and the muscle relaxes.
 !eg Without ATP the heads cannot let go of actin. This is why muscles go stiff after death (rigor mortis).
+
+## Worked example: measuring a sarcomere
+| | Relaxed / µm | Contracted / µm |
+| sarcomere | 2.4 | 1.8 |
+| A band (thick filaments) | 1.6 | 1.6 |
+| I band | 0.8 | 0.2 |
+| H band | 0.4 | 0 |
+The sarcomere shortens by 0.6 ÷ 2.4 = **25%**, but the filaments do not. They **slide**.
+
+## Drugs and synapses
+| Substance | What it does | Effect |
+| nicotine | acts like acetylcholine at some receptors | stimulates |
+| curare | blocks the receptors | muscles relax, no movement |
+| a nerve gas | inhibits acetylcholinesterase | muscles stay contracted |
+| botulinum toxin | stops release of acetylcholine | paralysis |
+
+## What ATP does in a muscle
+It does two jobs: it lets the myosin head **let go** of actin, and its hydrolysis **resets** the head. This is why muscles go stiff after death: without ATP the heads stay attached.
 >>>
 W: The filaments do not get shorter. They slide past each other.
 W: The A band keeps the same length when a muscle contracts.
@@ -116,6 +161,12 @@ C: What does calcium bind to in a myofibril? | myosin | actin | tropomyosin | *t
 C: Why can impulses cross a synapse in one direction only? | the cleft is narrow | *vesicles are on one side and receptors on the other | acetylcholinesterase blocks it | myelin stops it | Only the presynaptic side releases transmitter.
 C: A drug inhibits acetylcholinesterase. What is the effect on muscle? | no contraction ever starts | *it keeps being stimulated | calcium cannot enter | ATP runs out at once | ACh stays in the cleft and goes on opening channels.
 C: What do T-tubules do? | store calcium | make ATP | *carry depolarisation into the fibre | anchor actin | They spread the signal so all myofibrils contract together.
+C: A sarcomere shortens from 2.5 µm to 2.0 µm. What is the percentage change? | −25% | −50% | +20% | *−20% | 0.5 ÷ 2.5.
+C: Why do muscles stiffen after death? | *there is no ATP to release the myosin heads | calcium runs out | actin is digested | impulses go on for days | The cross-bridges stay in place.
+C: A toxin stops acetylcholine from being released. What is the effect on a muscle? | it stays contracted | it contracts faster | *it cannot contract | it makes more ATP | No impulse reaches the muscle fibre.
+C: Which protein moves off the binding sites on actin? | myosin | collagen | haemoglobin | *tropomyosin | Troponin changes shape and pulls it away.
+C: Where are calcium ions stored in a muscle fibre? | nucleus | mitochondrial matrix | *sarcoplasmic reticulum | T-tubule wall | They are released when an impulse arrives.
+C: What is a function of synapses in the nervous system? | to make impulses travel faster | to insulate axons | to store glucose | *to let one neurone receive from many others | This lets the body integrate information.
 Q: [6] Explain how the arrival of calcium ions leads to contraction of a sarcomere.
 + calcium binds to troponin, which changes shape :: troponin
 + tropomyosin moves :: tropomyosin
@@ -132,6 +183,12 @@ Q: [4] Describe how an impulse crosses a cholinergic synapse.
 + binds to receptors on the postsynaptic membrane :: receptor
 + sodium channels open, causing depolarisation :: sodium
 A: Calcium ions enter the presynaptic neurone through voltage-gated channels. This makes vesicles fuse with the membrane and release acetylcholine, which diffuses across the cleft. It binds to receptors on the postsynaptic membrane. Sodium channels open, and the membrane is depolarised.
+Q: [4] Myasthenia gravis destroys acetylcholine receptors on muscle cells. Explain why the patient's muscles are weak, and why an inhibitor of acetylcholinesterase helps.
++ fewer receptors for acetylcholine to bind :: fewer|less
++ fewer sodium channels open, threshold may not be reached :: sodium|threshold|depolaris
++ inhibitor stops breakdown :: breakdown|broken down|break down|hydrolys
++ acetylcholine stays longer or builds up, more chance to bind :: longer|builds up|build up|more chance|remains
+A: With fewer receptors, fewer sodium channels open, so the muscle membrane may not reach its threshold and the fibre does not contract. The inhibitor stops acetylcholine from being broken down. It stays in the gap longer and has more chance to bind to the receptors that remain.
 
 == 15.3 | Control and coordination in plants | A trap that snaps shut, and hormones that stretch and wake. (Syllabus 15.2)
 S: Plants respond with electrical signals and with hormones. The Venus fly trap shuts in under a second; auxin lets cells grow longer; gibberellin wakes a barley seed.
@@ -152,6 +209,20 @@ Needing two touches stops the trap wasting energy on rain or dust. Struggling pr
 ## Gibberellin and germination of barley
 !flow Waking a seed | Water enters the seed | The embryo makes gibberellin | It diffuses to the aleurone layer | Genes for amylase are switched on | Amylase breaks starch in the endosperm into maltose, then glucose | The embryo respires the sugar and grows
 How gibberellin switches on these genes, by breaking down DELLA proteins, is in lesson 16.3.
+
+## Worked example: gibberellin and barley
+Half grains without embryos were put on starch agar for two days. Clear zones show where starch was digested.
+| Treatment | Clear zone / mm |
+| water | 1 |
+| gibberellin | 14 |
+| gibberellin + inhibitor of transcription | 2 |
+Gibberellin causes amylase to be made, and this needs **transcription**. Without an embryo, no natural gibberellin is present, so water gives almost nothing.
+
+## Nerves or hormones?
+| | Animal nervous | Plant electrical | Plant hormone |
+| speed | very fast | slower | slow |
+| lasts | milliseconds | seconds | hours or days |
+| carried by | neurones | ordinary cells | phloem, xylem or cell to cell |
 >>>
 W: Auxin does not make cells divide in this mechanism. It lets them get longer.
 W: Gibberellin does not digest starch. It leads to the making of amylase, which does.
@@ -162,6 +233,12 @@ C: Where is amylase made in a germinating barley grain? | embryo | endosperm | *
 C: What loosens the links in cell walls during acid growth? | amylase | *expansins | cellulose | auxin itself | They work best at low pH.
 C: Why must two hairs or touches be stimulated? | one hair is too weak to bend | *it avoids closing for something that is not prey | to make enough ATP | to release enzymes | Reopening costs time and energy.
 C: Which ion movement starts the receptor potential in the trap's hair cells? | potassium out | *calcium in | sodium in | hydrogen in | Calcium channels open when the hair bends.
+C: Why were grains without embryos used in the experiment? | they have no starch | they cannot take in water | *they make no gibberellin of their own | they contain no protein | Any effect must come from the added hormone.
+C: What does a clear zone in starch agar with iodine show? | starch has been made | protein is present | *starch has been digested | the agar is dry | Amylase has spread out.
+C: Why is it useful that the trap needs two touches? | the insect can escape | it makes the trap close more slowly at night | the hairs can grow | *energy is not wasted on raindrops | A single touch may not be prey.
+C: Which proteins loosen cell walls in acid growth? | histones | *expansins | cellulases from fungi | collagen | They work best at low pH.
+C: What do auxin-activated pumps move into the cell wall? | potassium ions only | *protons | sucrose | starch | The wall becomes more acidic.
+C: Which tissue does gibberellin act on in a germinating barley seed? | *the aleurone layer | the seed coat | the root cap | the stomata | Its cells make amylase.
 Q: [4] Explain how auxin causes a plant cell to get longer.
 + stimulates proton pumps to move hydrogen ions into the wall :: proton|hydrogen ion
 + the pH of the wall falls :: ph|acid
@@ -176,3 +253,9 @@ Q: [4] Describe the role of gibberellin in the germination of barley.
 + starch is hydrolysed to maltose or glucose :: starch
 + used in respiration for growth :: respir|growth
 A: After the seed absorbs water, the embryo makes gibberellin. This diffuses to the aleurone layer and stimulates it to make amylase. Amylase hydrolyses starch in the endosperm to maltose. The embryo uses the sugar in respiration as it grows.
+Q: [4] Describe two similarities and two differences between action potentials in a Venus fly trap and in a mammalian neurone.
++ both: change in potential across a membrane or depolarisation :: depolaris|across|membrane
++ both: movement of ions through channels, or threshold :: ions|threshold|channel
++ plant is slower or lasts longer :: slow|longer
++ plant uses calcium or chloride, not sodium, or no neurones :: calcium|chloride|chlorine|no neurone|not in neurone|no special
+A: In both, the potential across a membrane changes when ions pass through channels, and a threshold must be reached. In the plant the action potential is slower and lasts longer. It depends on calcium and chloride ions and not on sodium, and it passes through ordinary cells.

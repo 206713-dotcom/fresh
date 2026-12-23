@@ -28,6 +28,17 @@ For the first, only Bo can read it. For the second, anyone can read it, but only
 | Benefits | Drawbacks |
 | eavesdropping is detected | needs special equipment and a dedicated fibre |
 | does not depend on hard mathematics, so faster computers do not break it | limited distance, high cost, errors from interference |
+
+## Worked example: which key?
+Ana and Ben each have a public and a private key.
+| Ana wants… | She uses | Ben uses |
+| nobody but Ben to read it | **Ben's public** key | Ben's private key |
+| Ben to be sure it is from her | **Ana's private** key | Ana's public key |
+| both | her private, then Ben's public | his private, then Ana's public |
+Rule: to keep it **secret**, lock with the receiver's public key. To **prove** it is yours, lock with your own private key.
+
+## How many keys?
+If 20 people each want to talk in secret with every other, **symmetric** encryption needs 20 × 19 ÷ 2 = 190 keys. **Asymmetric** needs 20 pairs, or 40 keys, and none has to be sent in secret.
 >>>
 W: For secrecy use the receiver's public key, not your own.
 W: Encrypting with a private key proves who sent it. It does not keep it secret.
@@ -39,6 +50,11 @@ C: Lee wants to send Mia a secret message. Which key encrypts it? | Lee's privat
 C: Which is a drawback of asymmetric encryption? | the key must be sent secretly | *it is slow for large amounts of data | only one key exists | anyone can decrypt | It needs heavy calculation.
 C: A message is encrypted with Omar's private key. What does this show? | only Omar can read it | *it came from Omar | it is short | it has a virus | Only he has that key.
 C: Why is an eavesdropper noticed in quantum cryptography? | the line gets warm | *measuring photons changes them | the message is longer | the key is public | The receiver sees errors.
+C: How many symmetric keys do 10 people need so that every pair can talk in secret? | 10 | 20 | *45 | 100 | 10 × 9 ÷ 2.
+C: Ana encrypts with Ben's public key. Who can read it? | *only Ben | Ana and everyone | anyone with the public key | nobody | Only his private key opens it.
+C: Why is symmetric encryption used for large amounts of data? | it needs no key | its key is public | it cannot be broken | *it is much faster | Asymmetric methods need more processing.
+C: What is the main weakness of symmetric encryption? | *the key must be shared safely | it is slow | it makes files larger | it needs a certificate | Anyone who gets the key can read everything.
+C: What do longer keys do? | make messages shorter | *make a brute-force attack take longer | remove the need for a password | speed up decryption | Each extra bit doubles the possible keys.
 Q: [6] A lawyer must email a confidential contract to a client whom they have never met. Explain how asymmetric encryption can be used, and why it is better than symmetric encryption here.
 + client has a pair of keys, public and private :: public & private
 + client sends the public key to the lawyer :: sends|gives|shares|publishes
@@ -47,6 +63,12 @@ Q: [6] A lawyer must email a confidential contract to a client whom they have ne
 + private key is never sent, so no one else can read it :: never sent|not sent|only the client|no one else
 + symmetric would need a shared key to be sent secretly :: same key|shared key|symmetric would|with symmetric
 A: The client has a public key and a private key, and sends the public key to the lawyer. The lawyer uses the client's public key to encrypt the contract. Only the client's private key can decrypt it, and that is never sent, so no one else can read it. With symmetric encryption the same key would have to be sent secretly first, which is hard for two people who have never met.
+Q: [4] Explain why many systems use asymmetric encryption to send a key and then symmetric encryption for the messages.
++ asymmetric solves sending the key safely :: safe|secret|securely
++ only private key can decrypt it :: private
++ symmetric is faster :: fast
++ good for a lot of data :: large|a lot|long
+A: With asymmetric encryption, the session key can be sent safely, because only the receiver's private key can decrypt it. Symmetric encryption is much faster, so it is used for the large amount of data that follows.
 
 == 17.1b | Digital certificates, signatures and SSL/TLS | How your browser knows that the bank is the bank. (Syllabus 17.1, second part)
 S: A digital signature shows that a message is genuine and unchanged. A certificate proves whose public key you hold. SSL/TLS uses both to protect a connection.
@@ -70,6 +92,17 @@ If one letter of the message is changed, the digests differ.
 !flow The handshake | browser asks the server for a secure session | server sends its digital certificate with its public key | browser checks the certificate with the CA's public key | browser and server agree on methods and make a session key | the session goes on with faster symmetric encryption
 It gives **encryption** (nobody can read it), **authentication** (the server is who it says) and **integrity** (changes are found).
 **Used for:** online shopping and banking, email, logging in, file transfer, messages. The browser shows **https** and a padlock.
+
+## Worked example: catching a forger
+Priya sends "Pay $100". Its digest is 5F2A, which she encrypts with her private key. A thief changes the message to "Pay $900" on the way.
+| The bank does | Result |
+| decrypts the signature with Priya's public key | 5F2A |
+| hashes the message that arrived | C831 |
+| compares | **different: reject** |
+The thief cannot make a new signature without Priya's private key.
+
+## Who vouches for the key?
+A signature proves that the message matches a public key. But whose key is it? A **certificate authority** checks the owner's identity and signs a certificate that joins the name to the key. Your browser already trusts a list of these authorities.
 >>>
 W: The digest, not usually the whole message, is encrypted with the private key.
 W: The certificate holds the owner's public key. The private key is never put in it.
@@ -81,6 +114,11 @@ C: Whose private key signs a digital certificate? | the owner's | *the certifica
 C: What is a session key used for after the handshake? | hashing | *symmetric encryption of the data | making a certificate | naming the server | Symmetric is faster.
 C: Which is not in a digital certificate? | the owner's name | the owner's public key | *the owner's private key | the expiry date | It must stay secret.
 C: The two digests are different. What can be concluded? | the sender is genuine | the key is public | *the message was changed or is not from that sender | nothing | The check has failed.
+C: Why can a thief not forge a new signature for a changed message? | *they do not have the sender's private key | they cannot hash | the message is too long | the public key is secret | The signature must match the public key.
+C: What does a certificate authority do? | stores everyone's private keys | writes web pages | *checks identity and links it to a public key | sells computers | It signs the certificate.
+C: What does the padlock in a browser show? | the site is honest in every way | the page has no errors | the file is compressed | *the connection uses SSL/TLS | A dishonest site can also have a certificate.
+C: What is true of a good hash function? | the message can be rebuilt from the digest | *a small change in the message gives a very different digest | the digest is longer than the file | two messages always share a digest | It works in one direction only.
+C: In a TLS handshake, what does the server send first to prove who it is? | its private key | *its digital certificate | the user's password | the session's cookies | The browser checks it with the authority's public key.
 Q: [6] Explain how a digital signature is made and how the receiver uses it to check a message.
 + message is hashed to give a digest :: hash|digest
 + digest encrypted with the sender's private key :: private
@@ -89,3 +127,10 @@ Q: [6] Explain how a digital signature is made and how the receiver uses it to c
 + receiver hashes the message again :: again|also hash|own digest
 + compares: if the same, genuine and unchanged :: compare|same|match
 A: The sender hashes the message to make a digest and encrypts it with their private key. This signature is sent with the message. The receiver decrypts the signature with the sender's public key to get the digest, then hashes the received message again. If the two digests are the same, the message came from that sender and has not been changed.
+Q: [5] Describe what happens, before any private data is sent, when a browser opens a secure page.
++ browser asks for a secure connection, with versions or methods it supports :: request|asks|hello
++ server sends certificate :: certificate
++ browser checks it with the authority :: authority|valid|check
++ session key agreed using the public key :: session key
++ data then encrypted symmetrically :: symmetric|encrypted
+A: The browser asks the server for a secure connection. The server sends its digital certificate. The browser checks that it is valid and signed by a trusted authority. They agree on a session key, using the server's public key. After this, all data is encrypted with symmetric encryption.
