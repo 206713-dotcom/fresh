@@ -274,6 +274,11 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - The jam's dates, theme, entries and voting form are all in jam/data.js; the page follows the clock (before, on, voting, over). On localhost `?now=2027-01-30T12:00:00%2B08:00` shows another moment. The idea machine's words are `R` in jam.js.
 - After changing any of these run `node --test tests/community.test.mjs`, and raise the `?v=` on the pages (isle.js is loaded from showcase.js and jam.js).
 
+### Fresh World (world/)
+- The Roblox world of everything Fresh has made (asked for by Linze, 23 December 2026: "stunning visuals as well as easy to understand"): a plaza and nine islands, each a Fresh project with its own small game. The whole place is written in code in world/roblox (README there: build, test, publish); never edit it only in Studio. Linze or Junyi publish it.
+- world/index.html flies round the game's own parts (world.json) in the community look (community/look.css, bar.js). Names and rule sentences come from world/roblox/src/shared/World.luau through js/places.js: change them there and build again. `ROBLOX` at the top of js/tour.js is the game's link; empty means "Opening on Roblox soon". Run `node --test tests/world.test.mjs` after changing either.
+- Inside the game: no links, no website or school name. Its points are Sparks, not GIS Points.
+
 ### Celestial Atlas (celestial-atlas/)
 - Junyi's 3D astronomy atlas, put on Fresh at Linze's request (December 2026). It is a copy of dist/ from github.com/Junyi-chai/celestial-atlas: change it there first, run its tests there, then copy it over. Only index.html (the back button, Fresh's scripts), fresh.css and home-band.css differ here, and KaTeX's .ttf and .woff fonts are left out. On screens up to 1300 px wide the floating buttons show only on the Solar System overview, since every other view has text where they stand.
 - It is on the homepage under the Practical band, in Explore more and in the footer. Every view has an address (`#solar/mars`, `#learn/moon`; names in places.js). Do not link Twistor to it without its maintainer.
