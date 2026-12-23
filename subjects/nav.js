@@ -5,7 +5,9 @@
    What that gives: a slim bar with previous, the lesson's name (tap it for the topic's lessons) and next, shown on phones and upright
    tablets once the lesson's title has scrolled away; the last card of the lesson, in <div data-fn-end></div>: a big Next lesson and a
    small Previous and All lessons; the arrow keys left and right for the previous and next lesson, and / for search. On every page: Back
-   returns to the place the student left, not to the top. prev and next may be left out: they are then worked out from list. */
+   returns to the place the student left, not to the top. prev and next may be left out: they are then worked out from list.
+   A page drawn in a shadow root (A Level) gives that root as `root`, links nav.css inside it, and calls FreshNav.went() where it
+   keeps a hashchange to itself: true says that Back is returning to a place, so the page should not go to its top. */
 (function () {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -24,7 +26,8 @@
   }
   let click = 0; addEventListener('click', () => { click = Date.now(); }, true); addEventListener('keydown', e => { if (e.key === 'Enter') click = Date.now(); }, true);
   addEventListener('popstate', () => { back = Date.now() - click > 500; });
-  addEventListener('hashchange', () => { at = location.hash; hideSheet(); if (back && Y[at] > 40) { want = Y[at]; tries = 0; setTimeout(goBack, 40); } back = false; });
+  function went() { at = location.hash; hideSheet(); const to = back && Y[at] > 40; if (to) { want = Y[at]; tries = 0; setTimeout(goBack, 40); } back = false; return to; }
+  addEventListener('hashchange', went);
   for (const t of ['wheel', 'touchstart']) addEventListener(t, () => { want = null; }, { passive: true });
   addEventListener('pagehide', keep);
 
@@ -43,14 +46,14 @@
   }
   function hideSheet(focus) { if (!sheet || sheet.hidden) return; sheet.hidden = true; const m = bar.querySelector('.fn-mid'); if (m) { m.setAttribute('aria-expanded', 'false'); if (focus) m.focus({ preventScroll: true }); } }
   function look() {
-    raf = 0; if (!bar) return; if (cur && (!head || !head.isConnected)) head = document.querySelector(cur.head || '.lect-head, main h1');
+    raf = 0; if (!bar) return; if (cur && (!head || !head.isConnected)) head = (cur.root || document).querySelector(cur.head || '.lect-head, main h1');
     const on = !!cur && !!head && head.getBoundingClientRect().bottom < 40; if (on !== shown) { shown = on; bar.hidden = !on; if (!on) hideSheet(); document.documentElement.classList.toggle('fn-on', on); }
     if (on) { const f = document.querySelector('.bar, #bar'), s = f && getComputedStyle(f).position === 'sticky' && f.getClientRects().length ? Math.max(0, f.getBoundingClientRect().bottom) : 0; bar.style.top = s + 'px'; const h = document.documentElement.scrollHeight - innerHeight; bar.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h) : 0); }
   }
   addEventListener('scroll', () => { note(); if (cur && !raf) raf = requestAnimationFrame(look); }, { passive: true }); addEventListener('resize', () => { if (cur && !raf) raf = requestAnimationFrame(look); });
 
   function end() {
-    const c = cur; document.querySelectorAll('[data-fn-end]').forEach(h => {
+    const c = cur; (c.root || document).querySelectorAll('[data-fn-end]').forEach(h => {
       h.className = 'fn-end'; const n = c.next || (c.up && { href: c.up.href, title: c.up.title, done: true });
       h.innerHTML = `${n ? `<a class="fn-next" href="${esc(n.href)}">${n.pic ? `<span class="fn-pic" aria-hidden="true">${n.pic}</span>` : ''}<span><small>${n.done ? 'Topic finished. Back to' : 'Next lesson'}</small><b>${n.code ? `<i>${esc(n.code)}</i> ` : ''}${esc(n.title)}</b></span>${R}</a>` : ''}
         <p>${c.prev ? `<a href="${esc(c.prev.href)}">${L}<span>${c.prev.code ? esc(c.prev.code) + ' ' : ''}${esc(c.prev.title)}</span></a>` : ''}${c.up && !(n && n.done) ? `<a href="${esc(c.up.href)}"><span>All of ${esc(c.up.title)}</span></a>` : ''}</p>`;
@@ -58,12 +61,13 @@
   }
   document.addEventListener('keydown', e => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Escape' && sheet && !sheet.hidden) { hideSheet(true); return; }
-    const t = e.target; if (t.closest && t.closest('input, textarea, select, [contenteditable], [role=slider], [role=tab], [role=radiogroup], dialog[open], video, canvas')) return;
+    const t = e.composedPath()[0] || e.target; if (t.closest && t.closest('input, textarea, select, [contenteditable], [role=slider], [role=tab], [role=radiogroup], dialog[open], video, canvas')) return;
     if (e.key === '/') { const s = [...document.querySelectorAll('.bar input[type=search], #bar input, .search input, input[type=search]')].find(x => x.getClientRects().length); if (s) { e.preventDefault(); s.focus(); } return; }
     if (!cur || e.shiftKey) return; const to = e.key === 'ArrowLeft' ? cur.prev : e.key === 'ArrowRight' ? cur.next : null; if (to) location.href = to.href;
   });
 
   window.FreshNav = {
+    went,
     lesson(o) {
       const i = (o.list || []).findIndex(l => l.on); cur = { list: [], ...o };
       if (!('prev' in o) && i > 0) cur.prev = o.list[i - 1]; if (!('next' in o) && i > -1 && i < o.list.length - 1) cur.next = o.list[i + 1];
