@@ -32,10 +32,9 @@ button { cursor: pointer; }
   bottom: max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px));
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 50px;
-  min-width: 50px;
-  padding: 0 7px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 4px;
   border: 1px solid #0d211c;
   border-radius: 999px;
   background: var(--green);
@@ -45,11 +44,14 @@ button { cursor: pointer; }
 }
 .fy-launch:hover { background: #29503f; transform: translateY(-1px); box-shadow: 0 9px 22px #0a272438; }
 .fy-launch:focus-visible { outline-color: #f6bb83; outline-offset: 3px; }
-.fy-launch-label { display: none; padding-right: 9px; font-weight: 700; font-size: 14px; letter-spacing: .01em; white-space: nowrap; }
-@media (min-width: 900px) { .fy-launch:not(.is-compact) .fy-launch-label { display: inline; } }
+/* a small round button at rest; its name slides out under the mouse and on keyboard focus */
+.fy-launch-label { max-width: 0; overflow: hidden; opacity: 0; font-weight: 700; font-size: 14px; letter-spacing: .01em; line-height: 1.5; white-space: nowrap; transition: max-width .2s ease, padding .2s ease, opacity .16s ease; }
+.fy-launch:not(.is-compact):focus-visible .fy-launch-label { max-width: 8rem; padding: 0 9px 0 8px; opacity: 1; }
+@media (hover: hover) { .fy-launch:not(.is-compact):hover .fy-launch-label { max-width: 8rem; padding: 0 9px 0 8px; opacity: 1; } }
 .fy-launch.is-open { background: #29503f; }
-:host(.is-tucked) .fy-launch:not(.is-open) { transform: translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; }
-.fy-mascot { display: inline-block; width: 36px; height: 36px; flex: none; }
+/* stepped aside, but never from the keyboard */
+:host(.is-tucked) .fy-launch:not(.is-open):not(:focus-visible) { transform: translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; }
+.fy-mascot { display: inline-block; width: 34px; height: 34px; flex: none; }
 .fy-mascot svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .fy-launch .fy-mascot { animation: fy-bob 5.5s ease-in-out infinite; }
 .fy-launch .fy-eyes { transform-origin: 24px 26px; animation: fy-blink 6s infinite; }
@@ -62,7 +64,7 @@ button { cursor: pointer; }
 .fy-nudge {
   position: fixed;
   left: var(--fy-left, 16px);
-  bottom: calc(max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px)) + 60px);
+  bottom: calc(max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px)) + 54px);
   display: flex;
   align-items: flex-start;
   gap: 6px;
@@ -85,7 +87,7 @@ button { cursor: pointer; }
 .fy-panel {
   position: fixed;
   left: var(--fy-left, 16px);
-  bottom: calc(max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px)) + 60px);
+  bottom: calc(max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px)) + 54px);
   display: flex;
   flex-direction: column;
   width: min(392px, calc(100vw - var(--fy-left, 16px) - 16px));

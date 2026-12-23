@@ -45,17 +45,20 @@
     b.style.cssText = 'position:fixed;right:max(.85rem,env(safe-area-inset-right));bottom:calc(max(.85rem,env(safe-area-inset-bottom)) + 3.3rem);z-index:89';   // stacked above the GIS Points button; Ask Freshly owns bottom-left
     const s = b.attachShadow({ mode: 'open' });
     s.innerHTML = `<style>
-      button{font:600 .8rem/1 system-ui,sans-serif;display:flex;align-items:center;gap:.45rem;padding:.6rem .85rem;border-radius:999px;
+      button{font:600 .85rem/1 system-ui,sans-serif;display:flex;align-items:center;height:44px;min-width:44px;padding:0 10px;border-radius:999px;
         border:1px solid rgba(255,255,255,.18);background:#192e28;color:#fffefa;cursor:pointer;box-shadow:0 6px 22px rgba(10,25,20,.28);
         transition:transform .18s ease, opacity .22s ease}
       button:hover{transform:translateY(-2px)} button:focus-visible{outline:3px solid #9fd8b9;outline-offset:2px}
-      i{font-style:normal;width:1.25rem;height:1.25rem;border-radius:50%;display:grid;place-items:center;background:#fffefa;color:#192e28;font-size:.72rem}
-      :host(.tuck) button{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
-      @media (pointer:coarse){button{min-height:44px}}
-    </style><button type="button" aria-label="Open Fresh Game: subject games"><i>▶</i>Game</button>`;
+      i{flex:none;font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fffefa;color:#192e28;font-size:12px}
+      span{max-width:0;overflow:hidden;opacity:0;line-height:1.5;transition:max-width .2s ease,padding .2s ease,opacity .16s ease}
+      button:focus-visible span{max-width:5rem;padding:0 5px 0 8px;opacity:1}
+      @media (hover:hover){button:hover span{max-width:5rem;padding:0 5px 0 8px;opacity:1}}
+      :host(.tuck) button:not(:focus-visible){transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
+      @media (prefers-reduced-motion:reduce){button,span{transition:none}}
+    </style><button type="button" aria-label="Open Fresh Game: subject games"><i>▶</i><span>Game</span></button>`;
     s.querySelector('button').addEventListener('click', open);
-    // step aside with the others (html.fresh-tuck: reading down the page or typing) and on its own when it would cover
-    // one of the page's controls (html.fresh-cover-game); Freshly (freshly/freshly.js) decides both and keeps it above GIS Points
+    // small and round at rest, its name slides out under the mouse and on keyboard focus. It steps aside with the others
+    // (html.fresh-tuck: reading down the page or typing) and on its own when it would cover words or controls (html.fresh-cover-game); Freshly (freshly/freshly.js) decides both and keeps it above GIS Points
     b.dataset.freshFloat = 'game';
     new MutationObserver(() => { const c = document.documentElement.classList; b.classList.toggle('tuck', c.contains('fresh-tuck') || c.contains('fresh-cover-game')); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
