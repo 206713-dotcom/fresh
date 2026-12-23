@@ -1,0 +1,76 @@
+/* EcBiz Economics: the pictures at the top of the pages (bands.js) and the colour that goes with them. Loaded last.
+   1 the ground  2 a picture  3 page headers  4 chapters and lessons  5 a lesson  6 its boxes  7 tablets and phones */
+
+/* 1. the ground: the harbour's own teal, with the town along the bottom of the window */
+:root { --wash: #b9e2d8; --wash-2: #a6d9cd; }
+body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='170' fill='%230d6b5c'%3E%3Cg fill-opacity='.13'%3E%3Cpath d='M0 170V96h44V60h50v36h30V40h46v70h38V76h54v40h30V96l36-28 36 28v74zM420 170v-46h30V90h40V52h52v60h34V84h46v30h28l34-26 34 26v56zM800 170V110h34V64h48v40h40V34h44v76h36V90h56v24h30l30-24 30 24V80h52v90z'/%3E%3C/g%3E%3Cpath fill-opacity='.12' d='M0 136q75-16 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v34H0z'/%3E%3C/svg%3E") 0 100% / 1200px 170px repeat-x, linear-gradient(180deg, #7cccbf 0, #9ad8cb 34%, var(--wash) 70%, var(--wash-2) 100%); }
+.crumbs, .crumbs a, .crumbs span::before { color: #07332d; } .crumbs a { text-decoration: none; } .crumbs a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* 2. a picture: drawn 300 units high, it shows more of its left side the wider it is */
+.band { position: relative; display: block; overflow: hidden; container-type: size; }
+.band > svg:not(.bd-mv) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-height: none !important; padding: 0 !important; margin: 0 !important; }
+.bd-mv { display: none; position: absolute; } .fn-pic > .band, .fst-cp > .band { width: 100%; height: 100%; }
+@supports (height: 1cqh) { .bd-mv { display: block; right: calc(var(--r) * 100cqh / 300); bottom: calc(var(--b) * 100cqh / 300); width: calc(var(--w) * 100cqh / 300); height: calc(var(--h) * 100cqh / 300); overflow: visible; } }
+.is-spin { animation: bd-spin 26s linear infinite; } @keyframes bd-spin { to { transform: rotate(360deg); } } .is-cloud { animation: bd-drift 60s ease-in-out infinite alternate; } .is-cloud.b { animation-duration: 84s; } @keyframes bd-drift { from { transform: translateX(-26px); } to { transform: translateX(34px); } }
+@media (prefers-reduced-motion: reduce) { .is-spin, .is-cloud { animation: none; } }
+
+/* 3. page headers: the words on the sky, the district on the right */
+.page-head:has(> .band) { display: grid; align-content: start; gap: 8px; min-height: clamp(268px, 21vw, 340px); padding: 34px 46% 84px clamp(24px, 3vw, 48px); border: 0; border-radius: 26px; background: none; color: #06302b; isolation: isolate; }
+.page-head:has(> .band) > .band { position: absolute; inset: 0; z-index: -1; }
+.page-head:has(> .band) > .band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, .5) 0, rgba(255, 255, 255, .4) 36%, rgba(255, 255, 255, 0) 58%); }
+.page-head:has(> .band) h1 { font-size: clamp(36px, 4vw, 60px); font-weight: 400; } .page-head:has(> .band) p { color: #0b2f29; } .page-head:has(> .band) p.kicker { color: #06302b; } .page-head:has(> .band) .chip { border-color: #fff; background: #fff; }
+.stage-head { margin-bottom: 18px; border-radius: 26px; background: #fff; box-shadow: var(--soft); } .stage-head .page-head:has(> .band) { padding-bottom: 78px; border-radius: 26px 26px 0 0; box-shadow: none; }
+.stage-head .stage-meta { position: static; display: flex; align-items: center; gap: 18px; width: auto; padding: 14px clamp(24px, 3vw, 48px); font: 500 16px/1.3 var(--display); color: var(--ink); } .stage-meta .meter { flex: 1 1 auto; } .stage-meta > span { flex: none; }
+.meter i, .stage-meta .meter i, .rec-card .meter i { background: linear-gradient(90deg, #f4b731, #e49a16); } .meter { background: rgba(11, 42, 38, .13); }   /* what is done fills up in gold */
+
+/* 4. chapters: each card a district of the town; lessons: each with its own picture and its number on a price tag */
+.chap.chap { border: 0; } .chap > b, .chap small { flex: none; } .chap-n { margin-top: auto !important; padding-top: 6px !important; } .chap .chap-pic { display: block; height: auto; padding: 0; background: none; margin: 0 0 10px; } .chap .chap-pic > .band { width: 100%; height: clamp(150px, 13.4vw, 232px); } .chap small { color: var(--deep); font-size: 15px; font-weight: 500; }
+.chap-grid + .ps-cta { margin-top: 18px; } .ps-cta-card > .band, .fst-card .band { order: -1; } .ps-cta-card > .band { width: calc(100% + 40px); height: 140px; margin: 0 -20px 12px; }
+.fst-card .fst-cp:has(> .band) { height: 140px; padding: 0; } .fst-card .fst-cp > .band { position: relative !important; max-height: none; width: 100%; height: 100%; }
+.page > .cards .lcard { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 0 22px 18px; border: 0; overflow: hidden; } .lcard > .band { flex: none; align-self: stretch; height: 158px; margin: 0 -22px; } .lcard h3 { margin-top: 2px; } .lcard-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: auto; padding-top: 6px; border: 0; font-size: 15px; } .lcard-done { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--good); font-weight: 500; }
+.price, .notes h2 i { display: inline-grid; place-items: center; box-sizing: border-box; min-width: 48px; height: 34px; padding: 0 13px 1px 25px; border-radius: 0 7px 7px 0; clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); background: radial-gradient(circle at 15px 50%, #fff 0 3px, transparent 3.6px), var(--deep); color: #fff; font: 500 18px/1 var(--display); font-style: normal; }
+.lcard > .price { align-self: flex-start; margin: -25px 0 0 -4px; height: 38px; font-size: 20px; }
+.page > .lect-nav a { display: grid; gap: 2px; min-height: 64px; align-content: center; background: #fff; box-shadow: var(--soft); }
+
+.wq, #prList .q, #qzBox .q { border-top: 6px solid var(--hue); }
+
+/* 5. a lesson: its picture across the top of the sheet, then lively boxes on white */
+.sheet.has-band { padding-top: 0; background: #fff; overflow: clip; } .sheet { --pad: clamp(20px, 4vw, 48px); }
+.sheet.has-band .lect-head { position: relative; display: block; min-height: clamp(236px, 19vw, 310px); margin: 0 calc(-1 * var(--pad)) 24px !important; padding: 22px 46% 78px var(--pad); border: 0; isolation: isolate; box-sizing: border-box; }
+.sheet .lect-head > .band { position: absolute; inset: 0; z-index: -1; } .sheet .lect-head > .band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, .5) 0, rgba(255, 255, 255, .4) 38%, rgba(255, 255, 255, 0) 60%); }
+.sheet .lect-head .crumbs, .sheet .lect-head .crumbs :is(a, span), .sheet .lect-head .crumbs span::before { color: #07332d; } .lect-head .crumbs { margin: 0 0 14px; } .lect-head .lect-tags { margin: 0 0 8px; color: #07332d; } .lect-head .live-dot { color: #07332d; }
+.sheet.has-band .lect-head h1 { margin: 0; font-weight: 400; color: #06302b; }
+.first-look { padding: 20px 26px; border: 0; border-radius: 18px; background: color-mix(in srgb, var(--hue) 17%, #fff); font: 400 20px/1.55 var(--body); color: var(--ink); } .first-look .lbl { display: block; margin: 0 0 4px; color: var(--deep); font: 500 16px/1.3 var(--display); } .first-look + .sec-chips { margin-top: 16px; }
+.sec-chips .chip { border-color: color-mix(in srgb, var(--hue) 34%, #fff); background: color-mix(in srgb, var(--hue) 7%, #fff); }
+.sheet .notes > :is(p, ul, ol, dl) { max-width: 74ch; font-size: 18.5px; }
+.sheet .notes h2 { gap: 14px; margin-top: 30px; padding: 12px 0 0; border-top: 2px solid color-mix(in srgb, var(--hue) 30%, #fff); } .notes > h2:first-child { margin-top: 10px; border-top: 0; } .notes h2 i { height: 34px; }
+.rail-box { background: rgba(255, 255, 255, .92); } .rail h4 a { display: inline; padding: 0; color: inherit; font: inherit; } .rail.side a.is-on, .rail.toc a.is-on { background: var(--deep); color: #fff; } .rail a.is-on b, .rail.side a.is-on span, .rail.toc a.is-on span { color: #fff; } .rail.side a.is-on.is-done span::after { color: #fff; } .rail a.is-done span::after { font-weight: 600; }
+
+/* 6. boxes with a colour each: key points, diagrams, worked examples, mistakes and tips */
+.kp { padding: 0 0 16px; overflow: hidden; background: color-mix(in srgb, var(--hue) 10%, #fff); } .kp b { padding: 12px 18px; background: color-mix(in srgb, var(--hue) 30%, #fff) !important; } .kp span { padding: 6px 18px 0; color: var(--ink); font-size: 17px; }
+.econ-fig, .econ-model { border-color: color-mix(in srgb, var(--hue) 34%, #fff); } .econ-fig { padding-top: 22px; background: linear-gradient(180deg, color-mix(in srgb, var(--hue) 13%, #fff), #fff 62%); } .econ-fig svg.figure { max-width: 700px; } .econ-model .em-heading { background: color-mix(in srgb, var(--hue) 24%, #fff); }
+.call { position: relative; } .call.exam { background: #d9f2e4; } .call.deep-tip { background: #ffe9b8; } .call .lbl { font-size: 16px; } .call.exam, .call.deep-tip { padding-left: 74px; } .call.exam::before, .call.deep-tip::before { content: ""; position: absolute; left: 20px; top: 18px; width: 38px; height: 38px; border-radius: 50%; background: #17744a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19l1-4L16 5l3 3L9 18zM14 7l3 3'/%3E%3C/svg%3E") center / 24px no-repeat; } .call.deep-tip::before { background: #c47d08 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.6.500-.5 1-.5 1.500H9c0-.5 0-1-.5-1.500z'/%3E%3C/svg%3E") center / 24px no-repeat; } .ex-card .call.exam { padding: 18px 20px 18px 74px; background: #d9f2e4; }
+.deep-chain { background: color-mix(in srgb, var(--hue) 14%, #fff); } .deep-nw .nw-no { background: #fde1d8; } .deep-nw .nw-yes { background: #d9f2e4; }
+.notes .syllabus-table thead th { background: var(--deep); color: #fff; border-color: var(--deep); } .notes .syllabus-table tbody tr:nth-child(even) :is(td, th) { background: color-mix(in srgb, var(--hue) 7%, #fff); }
+.sheet .block { margin-top: 40px; padding-top: 24px; border-top: 2px solid color-mix(in srgb, var(--hue) 30%, #fff); } .sheet .block > h2 { font-weight: 400; }
+.fcx-tile { border-top-width: 7px; } .fcx-big { min-height: clamp(280px, 34vw, 460px); } @media (min-width: 1100px) { .fcx-big { width: 100%; } }
+:is(.drill-card, .revision-mock-picker) > .qa { background: linear-gradient(180deg, color-mix(in srgb, var(--hue) 66%, #fff), color-mix(in srgb, var(--hue) 22%, #fff)) !important; } .revision-tool-card > .qa { background: color-mix(in srgb, var(--tone) 34%, #fff) !important; }
+
+/* 7. tablets and phones: the picture first, then the words on white */
+@media (max-width: 980px) { .rail.side { display: none; } }
+@media (max-width: 1000px) {
+  .page-head:has(> .band) { min-height: 0; padding: 0 20px 20px; background: #fff; box-shadow: var(--soft); } .page-head:has(> .band) > .band { position: relative; order: -1; height: 236px; margin: 0 -20px 10px; } .page-head:has(> .band) > .band::after { content: none; } .stage-head .page-head:has(> .band) { padding-bottom: 8px; }
+  .page-head:has(> .band) .chip { background: color-mix(in srgb, var(--hue) 13%, #fff); border-color: transparent; }
+}
+@media (min-width: 1650px) { .sheet { --pad: 56px; } }
+@media (pointer: coarse) { .page-head .chip, .sec-chips .chip, .rail a, .lect-head .crumbs a, .crumbs a, .rail h4 a { min-height: 44px; } .rail h4 a { display: inline-flex; align-items: center; } }
+@media (max-width: 620px) {
+  .page-head:has(> .band) > .band { height: 172px; }
+  .stage-head .stage-meta { margin: 0; padding: 10px 20px 18px; flex-wrap: wrap; gap: 8px 14px; font-size: 15px; } .stage-meta .meter { flex-basis: 120px; }
+  .sheet.has-band .lect-head { min-height: 0; margin-bottom: 16px !important; padding: 0 var(--pad); } .sheet .lect-head > .band { position: relative; height: 156px; margin: 0 calc(-1 * var(--pad)) 8px; } .sheet .lect-head > .band::after { content: none; } .lect-head .crumbs { margin-bottom: 4px; }
+  .chap .chap-pic > .band { height: 124px; } .ps-cta-card > .band { width: calc(100% + 28px); height: 104px; margin: 0 -14px 10px; } .fst-card .fst-cp:has(> .band) { height: 104px; }
+  /* a chapter's lessons as short rows: the picture on the left, so a long chapter is quick to go through */
+  .page > .cards { gap: 12px; } .page > .cards .lcard { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 3px 14px; padding: 0 14px 0 0; min-height: 128px; } .lcard > .band { grid-row: 1 / -1; width: 112px; height: 100%; min-height: 128px; margin: 0; } .lcard > .band > svg { inset: auto auto 0 -37px !important; width: 186px !important; height: 80px !important; } .lcard > .price { position: absolute; left: 6px; top: 8px; margin: 0; height: 32px; min-width: 44px; padding-left: 23px; font-size: 17px; } .page > .cards .lcard h3 { margin: 12px 0 0; font-size: 19px; line-height: 1.2; } .lcard p { align-self: start; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15.5px; line-height: 1.4; } .lcard-foot { padding: 0 0 10px; font-size: 14px; }
+  .page-head:has(> .band) .chip, .sheet .lect-tags .tag { background: color-mix(in srgb, var(--hue) 13%, #fff); border-color: transparent; }
+  .first-look { padding: 16px 18px; font-size: 18.5px; } .sheet .notes > :is(p, ul, ol, dl) { font-size: 18px; } .call.exam, .call.deep-tip, .ex-card .call.exam { padding-left: 18px; padding-top: 62px; } .call.exam::before, .call.deep-tip::before { left: 16px; top: 14px; }
+}

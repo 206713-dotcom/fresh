@@ -165,5 +165,7 @@ window.EconArt = (() => {
     sync();
     return () => watch.disconnect();
   }
-  return { pic, mirror, CHAPTER, lesson: id => LESSON[id], toolPic: page => TOOL[page.split('&')[0]] || 'crane' };
+  // the drawing alone, for the pictures at the top of the pages (bands.js)
+  const raw = name => (ART[name] || ART.crane)();
+  return { pic, raw, mirror, CHAPTER, lesson: id => LESSON[id], toolPic: page => TOOL[page.split('&')[0]] || 'crane' };
 })();
