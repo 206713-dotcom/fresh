@@ -23,7 +23,6 @@
 .yr { background: #fff; border-color: var(--line-2); box-shadow: inset 0 1px 2px rgba(15, 33, 56, .06); }
 .yr button[aria-checked="true"] { background: linear-gradient(180deg, #1c355a, var(--ink)); }
 
-
 /* headings: a dimension line before every kicker, a material tick before section heads */
 .kicker::before, .eyebrow::before { content: ""; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; width: 22px; height: 7px; border: solid currentColor; border-width: 0 1.5px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat; opacity: .8; }
 .page-head h1, .spec-title h1 { letter-spacing: -.04em; }
@@ -42,10 +41,10 @@
 select:focus-visible, input[type=search]:focus-visible, input[type=text]:focus-visible { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-l); }
 
 /* cards: the material strip along the top edge, a lift on hover */
-.next-card, .job, .tool-card, section.part:not(.film-part), .m-card:not(.lab-card), .mcq, .wq, .paper-jump a {
+.next-card, .job, .tool-card, section.part:not(.film-part), .m-card:not(.lab-card), .mcq, .wq {
   background: var(--mat) top / 100% 3px no-repeat, var(--paper); }
-.next-card, .job, .tool-card, .paper-jump a, .spec-pn a { transition: transform .2s, border-color .2s, box-shadow .2s; }
-a.next-card:hover, .job:hover, a.tool-card:hover, .paper-jump a:hover, .spec-pn a:hover { border-color: var(--blue); box-shadow: var(--shadow-up); }
+.next-card, .job, .tool-card, .spec-pn a { transition: transform .2s, border-color .2s, box-shadow .2s; }
+a.next-card:hover, .job:hover, a.tool-card:hover, .spec-pn a:hover { border-color: var(--blue); box-shadow: var(--shadow-up); }
 .check .mcq, .check .wq { background: var(--paper); }
 .job-n { background: linear-gradient(135deg, var(--blue-l), #eaf6f9); box-shadow: inset 0 0 0 1px rgba(36, 89, 214, .18); }
 .panel, .tbl, .fig { border-color: var(--line); }
@@ -65,7 +64,7 @@ a.next-card:hover, .job:hover, a.tool-card:hover, .paper-jump a:hover, .spec-pn 
 .dl-card:not(.dl-good):not(.dl-bad-c) { background: var(--mat) top / 100% 3px no-repeat, var(--dl-card); }
 
 @media (prefers-reduced-motion: no-preference) {
-  a.next-card:hover, .job:hover, a.tool-card:hover, .paper-jump a:hover, .spec-pn a:hover { transform: translateY(-2px); }
+  a.next-card:hover, .job:hover, a.tool-card:hover, .spec-pn a:hover { transform: translateY(-2px); }
   .btn:hover { transform: translateY(-1px); }
   .btn:active { transform: translateY(1px); }
 }
