@@ -11,7 +11,7 @@
 .wow { --wow-ink: #fff; --wow-go: #ffd24a; --wow-go-ink: #14261f; --wow-top: 116px; position: relative; isolation: isolate; display: grid; box-sizing: border-box; min-height: 560px; height: calc(100vh - var(--wow-top) - 34px); height: calc(100svh - var(--wow-top) - 34px); max-height: 1500px; overflow: hidden; color: var(--wow-ink); background: var(--wow-sky, #123); }
 .wow.is-light { --wow-ink: #10242a; --wow-go: #10242a; --wow-go-ink: #fff; }
 .wow-scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; } .wow-scene > :is(svg, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.wow-copy { position: relative; z-index: 1; display: grid; align-content: start; justify-items: start; gap: clamp(12px, 1.5vw, 24px); box-sizing: border-box; width: min(52%, 900px); padding: clamp(26px, 5.2vh, 90px) 0 24px max(4vw, calc((100% - 2100px) / 2)); pointer-events: none; } .wow-copy :is(a, button) { pointer-events: auto; }
+.wow-copy { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: clamp(12px, 1.5vw, 24px); box-sizing: border-box; width: min(52%, 900px); padding: clamp(26px, 5.2vh, 90px) 0 24px max(4vw, calc((100% - 2100px) / 2)); pointer-events: none; } .wow-copy :is(a, button) { pointer-events: auto; }
 .wow.is-mid .wow-copy { align-content: center; }
 .wow .wow-label { margin: 0; font: 500 clamp(15px, 1.25vw, 22px)/1.35 Jost, system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: inherit; }
 .wow h1 { margin: 0; font: 400 clamp(44px, 6.1vw, 132px)/1.0 var(--wow-face, Jost), Jost, system-ui, sans-serif; letter-spacing: -.025em; color: inherit; text-wrap: balance; }
