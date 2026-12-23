@@ -30,6 +30,15 @@ Set prices, choose a mix of products for good and bad years, forecast sales, dec
 
 ## Limits
 Figures are **estimates** from past data, other things (rivals, fashion, weather) change at the same time, and elasticity differs along the demand curve and over time.
+
+## Worked example: three elasticities, one decision
+A sofa company sells 1000 sofas at $800. PED = −1.6, YED = +2.0 and promotional elasticity = 0.5.
+| Option | Effect on sales | New revenue |
+| cut price by 5% to $760 | +8% → 1080 | $820 800 |
+| raise promotion by 20% | +10% → 1100 | $880 000, before the extra cost |
+| do nothing while incomes rise by 3% | +6% → 1060 | $848 000 |
+Present revenue is $800 000. A price cut raises revenue by only $20 800, and 80 more sofas must also be made. If each costs $400, that is $32 000, so **profit falls**.
+!warn A rise in revenue is not a rise in profit. Check the cost of the extra output.
 >>>
 W: PED compares percentages, not actual numbers.
 W: Elastic demand: price up, revenue down. Many answers have this backwards.
@@ -41,6 +50,11 @@ C: Price falls from $20 to $18 and sales rise from 400 to 480. What is PED? | �
 C: PED is −0.4 and price rises by 5%. What happens to sales? | rise 2% | fall 12.5% | *fall 2% | fall 5% | 0.4 × 5%.
 C: YED for restaurant meals is +2.2. Incomes fall 3%. What happens to sales? | rise 6.6% | *fall 6.6% | fall 1.4% | no change | 2.2 × 3%.
 C: Which product probably has the most inelastic demand? | one brand of biscuits | a cinema ticket | *a life-saving medicine | a holiday in Spain | No substitute and it is necessary.
+C: Promotion rises by 10% and sales by 4%. What is promotional elasticity? | 2.5 | 0.04 | 40 | *0.4 | 4 ÷ 10.
+C: PED is −1.6 and price is cut by 5%. What happens to sales? | they rise by 3.1% | they fall by 8% | they rise by 6.6% | *they rise by 8% | −1.6 × −5 = +8.
+C: Income rises by 4% and sales by 10%. What is YED? | *+2.5 | +0.4 | +40 | −2.5 | 10 ÷ 4.
+C: PED for a product is −2. Which decision raises revenue? | a price rise | *a price cut | no change in price | a cut in output | Sales rise by more in percentage than price falls.
+C: Why might a firm's PED estimate be wrong next year? | it is measured in percentages | *a new rival has appeared | it has a minus sign | it uses past prices | More substitutes make demand more elastic.
 Q: [8] A cinema sells 2 000 tickets a week at $10. It raises the price to $11 and sales fall to 1 700. Calculate PED and the change in weekly revenue, and analyse what the cinema should learn from this.
 + quantity falls 15% :: 15%|15 per cent|−15|-15
 + price rises 10% :: 10%|10 per cent
@@ -51,6 +65,15 @@ Q: [8] A cinema sells 2 000 tickets a week at $10. It raises the price to $11 an
 + because of substitutes such as streaming at home :: streaming|substitute|home|other cinema
 + so go back to a lower price, or price differently at quiet times :: lower|quiet|discount|reduce|cut
 A: Quantity falls by 15% and price rises by 10%, so PED = −1.5: demand is elastic. Revenue was $20 000 and is now 1 700 × 11 = $18 700, a fall of $1 300. People have substitutes such as streaming at home. The cinema should return to a lower price, or charge more only at busy times and less at quiet ones.
+E: [20] Evaluate the usefulness of elasticity to a supermarket chain when it sets its prices.
++ define PED, YED and promotional elasticity
++ use: identify staples to raise and items to discount
++ use: plan for recession with YED
++ data from tills and loyalty cards makes estimates good
++ limits: rivals react, thousands of products, past data, linked purchases
++ other influences: cost, image, competitors' prices, law
++ judgement: very useful as a guide, but not enough alone
+A: Few businesses hold better data than a supermarket, since each till records what is sold at each price. It can see that a small rise on spices loses hardly any sales, while a cut on cola fills the shop. But the estimate assumes that nothing else changes. If a rival answers the same day, the true response is quite different, and a dearer pint of milk may drive a family's whole weekly shop elsewhere. Elasticity should guide prices, alongside a close watch on rivals.
 
 == 8.1b | Product development and sales forecasting | Where new products come from and how to guess what will sell. (Syllabus 8.1.2, 8.1.3)
 S: New products replace old ones that fade. Forecasts of sales decide how many people, machines and materials the business will need.
@@ -93,6 +116,17 @@ To forecast: extend the trend line, then add the **average seasonal variation** 
 | **Consumer surveys** | ask people what they plan to buy |
 Useful for new products with no past data, but opinions may be wrong.
 **Limits of time series:** it assumes the past will continue. A new rival or a recession breaks the pattern.
+
+## Worked example: forecasting ice cream
+| Quarter | Trend | Actual | Seasonal variation |
+| Year 1 Q3 | 100 | 150 | +50 |
+| Year 2 Q3 | 108 | 162 | +54 |
+| Year 3 Q3 | 116 | 168 | +52 |
+Average Q3 variation = (50 + 54 + 52) ÷ 3 = **+52**. The trend rises by 8 a year, so for Year 4 Q3 it is 124. Forecast = 124 + 52 = **176**.
+Two warnings: a heatwave would make it far too low, and a new rival far too high.
+
+## Case: when research does not pay
+A drug company may study 1000 compounds to find one it can sell. R&D is a gamble with long odds, protected by a **patent** if it succeeds. A crisp company spends far less and copies quickly. How much to spend depends on the industry, not on a rule.
 >>>
 W: The centred average divides by 8, because it adds two totals of four.
 W: Seasonal variation = actual − trend. Below the trend it is negative.
@@ -104,6 +138,11 @@ C: Four-quarter totals are 200 and 208. What is the centred trend? | 408 | 102 |
 C: The trend for a winter quarter is 80 and the average seasonal variation is −15. What is the forecast? | 95 | *65 | 80 | 5.3 | 80 − 15.
 C: Which method uses experts who do not meet? | jury of experts | *Delphi | time series | survey | Answers go round until they agree.
 C: At which stage is a product sold in one city only? | screening | prototype | *test marketing | launch | It is a trial before the full launch.
+C: The trend is 250 and the average seasonal variation is +30. What is the forecast? | *280 | 220 | 7500 | 265 | Add the variation to the trend.
+C: Actual sales are 90 and the trend is 105. What is the seasonal variation? | +15 | 195 | −14.3 | *−15 | Actual less trend.
+C: What do moving averages do? | remove the trend | *smooth out seasonal ups and downs | predict the actions of rivals | measure profit | The underlying direction becomes clear.
+C: What is the purpose of a prototype? | to sell to the mass market | *to test how a design works before full production | to replace market research | to reduce the price | Faults are cheaper to fix early.
+C: Which product would be hardest to forecast from past data? | *a completely new kind of gadget | bread | electricity | school uniforms | It has no history.
 E: [20] Evaluate the usefulness of time series analysis to a maker of ice cream.
 + Strong seasonal pattern and years of data, so trend and variation are clear
 + Helps plan milk supplies, staff, freezers and cash flow
@@ -111,6 +150,16 @@ E: [20] Evaluate the usefulness of time series analysis to a maker of ice cream.
 + Not useful for a new flavour; use with qualitative methods and weather data
 + Judgement: very useful for normal planning, not enough alone
 A: Ice cream sales follow the seasons, so a maker with several years of data can find a trend and a reliable variation for each quarter. That helps it to order milk, hire summer staff and arrange an overdraft for winter. But the weather is random: a cold July would leave freezers full. The method also assumes that tastes stay the same, although interest in healthy food may be growing. It is a strong base for routine planning, but should be adjusted by the sales team's judgement and short-term weather forecasts.
+Q: [8] Analyse two benefits to a toy manufacturer of accurate sales forecasts.
++ plan production :: production|make enough|output
++ applied to the peak before Christmas :: christmas|holiday|seasonal|december
++ avoids running out :: run out|shortage|empty|lost sales
++ avoids unsold stock :: unsold|too many|excess|left over
++ plan cash flow :: cash
++ arrange overdraft for the months before the peak :: overdraft|loan|borrow
++ plan staff :: staff|worker
++ so lower cost or less overtime :: cost|overtime|temporary
+A: Most toys are sold before Christmas. A good forecast lets the firm plan production so that popular toys do not run out and unsold toys are not left in January. It can also plan its cash. Materials are paid for in summer, so it can arrange an overdraft early. Finally, it can hire temporary workers in time, which costs less than overtime.
 
 == 8.2a | Marketing strategy | Every part of the mix must tell the same story. (Syllabus 8.2.1, 8.2.2)
 S: A marketing strategy brings objectives, budget, research and mix together into one plan. It works only if the parts fit each other and the business.
@@ -147,6 +196,20 @@ Marketing must also fit with **operations** (can we make enough?), **finance** (
 | less waste, quick results | privacy and data laws |
 | small firms can reach the world | customers dislike being followed |
 | better forecasts | costs, skills, wrong or biased results |
+
+## Case: one product, two plans
+A company makes a quiet electric lawnmower.
+| | Plan A | Plan B |
+| objective | 5% of the national market in 2 years | leader among town gardens in 1 year |
+| price | $299 | $449 |
+| place | DIY chains | own website and garden centres |
+| promotion | television | videos by gardeners, noise-test demos |
+| budget | $6m | $0.8m |
+Plan B fits a small firm with a real USP: silence matters most where neighbours are close. Plan A needs money and output it does not have.
+!exam For "evaluate a marketing strategy", give an **objective** first, then a mix that fits **together**, then what could go wrong.
+
+## Why good plans fail
+Rivals react, the budget is cut, departments do not talk, or nobody measures results. Build in checks: what will we look at after three months, and what will we do if it is low?
 >>>
 W: A strategy is more than the four Ps listed one by one. Show how they fit together.
 W: Spending more on promotion is not a strategy unless it serves an objective.
@@ -158,6 +221,11 @@ C: Which mix is inconsistent? | low price, basic product, many shops | *high pri
 C: Which part of a marketing plan says how much can be spent? | objectives | *budget or resources | mix | research | Money limits the choice.
 C: What is a main benefit of AI in promotion? | it removes the need for a product | *messages can be matched to each customer | it is always accurate | it needs no data | It uses past behaviour.
 C: A firm wants to defend its share in a mature market. Which is most suitable? | *an extension strategy | market skimming | withdrawal | ending promotion | It keeps a mature product alive.
+C: A luxury perfume is sold at a discount store. What is wrong with this mix? | *place does not fit the image | price is too high | promotion is missing | the product has no name | Each part should support the others.
+C: Which measure best shows if an online campaign worked? | the number of adverts made | *sales from people who clicked on it | the colour of the logo | the size of the team | It links the cost to a result.
+C: Which strategy suits market development? | *adapting the product and adverts for a new country | cutting price at home | dropping old products | adding a flavour for present buyers | It takes a product to a new market.
+C: Which is a danger of using customer data in marketing? | adverts become less relevant | *loss of trust if privacy is not respected | market research is impossible | costs must double | Data laws and trust both matter.
+C: Why must marketing work with operations? | they share a manager | operations set the price | marketing makes the goods | *a promotion fails if there is no stock to sell | Demand and supply must match.
 E: [20] Evaluate a suitable marketing strategy for a small company that has developed a reusable coffee cup that keeps drinks hot for six hours.
 + Target segment and objective: commuters and students who care about waste; SMART first-year target
 + Mix that fits together: design and USP, price above ordinary cups, social media, online and selected cafés
@@ -165,6 +233,16 @@ E: [20] Evaluate a suitable marketing strategy for a small company that has deve
 + Risks: large firms copy; capacity; price too high
 + Judgement: niche first, then widen; review sales monthly
 A: The company should begin with a niche: commuters and students who dislike waste. A price above ordinary cups fits the unusual performance, and short videos showing hot coffee after six hours cost little to spread. Selling on its own site and in independent cafés keeps the image and avoids the discounts that supermarkets demand. The danger is that a large rival copies the idea, so a patent and quick growth matter. This focused, consistent strategy suits a small budget better than mass advertising, though it should move to larger shops once production can keep up.
+Q: [8] Analyse two reasons why a marketing plan might fail to increase the sales of a new energy drink.
++ rivals respond :: rival|competit|leading brand
++ with price cuts or more adverts :: price|advert|offer
++ so customers stay with known brands :: loyal|stay|known|familiar
++ applied: few big brands or shelf space :: shelf|big brand|fridge|leading
++ wrong mix or poor research :: research|mix|target
++ applied: students, athletes, sugar :: student|athlete|sugar|gym|sport
++ message does not reach or appeal :: appeal|reach|see|notice
++ so revenue does not cover the budget :: revenue|cover|cost
+A: Leading brands may respond at once with special offers, because they fear losing shelf space. Buyers are loyal to a familiar taste, so few switch. The plan may also rest on poor research. If the adverts are aimed at athletes but the drink is high in sugar, the message does not appeal to the target group. Revenue will then not cover the cost of the campaign.
 
 == 8.2b | International marketing | Same everywhere, or different for each country? (Syllabus 8.2.3)
 S: Globalisation makes foreign markets easier to reach and home markets easier to attack. A business must choose which countries, how to enter and how much to adapt.
@@ -195,6 +273,23 @@ The choice depends on finance, how fast entry must be, the wish for control, kno
 | **Against** | may ignore local tastes, may offend | higher cost, weaker single image |
 !eg Phones are almost the same everywhere. Food usually is not: restaurants change menus for religious rules and local tastes.
 Many firms mix the two: one brand and logo, with different flavours, prices and adverts.
+
+## Worked example: choosing a country
+Scores out of 10, with weights.
+| Factor | Weight | Vietnam | Germany |
+| market growth | 0.3 | 9 | 3 |
+| income | 0.2 | 4 | 9 |
+| rivals (10 = few) | 0.2 | 6 | 3 |
+| ease of entry | 0.2 | 5 | 8 |
+| cultural fit | 0.1 | 8 | 4 |
+| **total** | 1.0 | **6.5** | **5.3** |
+Vietnam leads, mostly because of growth. If income mattered more, for a luxury product, Germany could win. The weights carry the judgement, so be ready to defend them.
+
+## Adapt or not?
+| Easy to standardise | Needs adapting |
+| computer chips | food and drink |
+| luxury watches | clothing sizes |
+| aircraft | adverts, names and humour |
 >>>
 W: Exporting is selling goods abroad. It is not the same as making goods abroad.
 W: Pan-global does not mean sold everywhere. It means sold in the same way everywhere.
@@ -206,6 +301,11 @@ C: Which entry method gives the most control? | licensing | exporting through an
 C: A burger chain sells no beef in one country. What is this? | pan-global marketing | *localisation | licensing | dumping | It adapts to local culture.
 C: Which product suits pan-global marketing best? | newspapers | breakfast food | *aircraft engines | school books | Needs are the same everywhere.
 C: A small firm with little money wants quick entry to many countries. Which method fits? | building factories | takeover | *licensing or exporting | opening its own shops | Low cost and low risk.
+C: Weights are 0.6 and 0.4 and scores are 5 and 10. What is the weighted total? | 7.5 | *7 | 15 | 6 | 3 + 4 = 7.
+C: What is international franchising? | shipping goods abroad | buying a rival abroad | *letting a foreign business use the brand and system for a fee | opening a sales office | The local partner pays and invests.
+C: What is a main benefit of a joint venture abroad? | the firm keeps all profit | *the partner knows the local market | there is no risk | no contract is needed | Knowledge and cost are shared.
+C: Which is a benefit of pan-global marketing? | a perfect fit to every culture | no transport costs | *economies of scale in advertising | no rivals | One campaign serves many countries.
+C: Which mistake shows poor international research? | a price in local currency | labels in the local language | *a brand name that is rude in the local language | a local partner | It should have been checked before launch.
 E: [20] Evaluate whether a successful Malaysian snack company should enter Japan through a joint venture or by exporting.
 + Joint venture: partner knows tastes, language and shops; shared cost; quicker trust
 + Problems: shared profit, disputes, secrets, time to find a good partner
@@ -213,3 +313,13 @@ E: [20] Evaluate whether a successful Malaysian snack company should enter Japan
 + Problems: transport, tariffs, little knowledge of the market, hard to win shelf space
 + Judgement: export first to test demand, then joint venture if sales grow; depends on finance and objectives
 A: Japanese shoppers have particular tastes and shops are hard to enter, so a local partner would help with flavours, packaging and contacts. But profit is shared, and a poor partner could copy the recipe. Exporting costs little and can be stopped if sales are weak, though the firm would learn less and might not win shelf space. As this is its first step into a very different market, exporting through a Japanese agent is a sensible test, with a joint venture to follow if demand is proved.
+Q: [8] Analyse two difficulties that a British chain of tea shops might face when it enters China.
++ tastes or traditions of tea differ :: taste|tradition|green tea|habit|culture
++ menu may need to change :: menu|adapt|change
++ cost or loss of brand identity :: cost|identity|image
++ strong local rivals :: rival|local chain|competit
++ who know customers or have lower prices :: know|lower price|cheaper|established
++ slow sales or high promotion cost :: sales|promotion|advertis
++ language or law :: language|law|rules|licen
++ delays or need for a partner :: delay|partner|joint
+A: China has its own long tea tradition, so tastes differ from those in Britain. The menu may need to change, which adds cost and could weaken the brand's identity. There are also strong local chains that are established and cheaper, so sales may be slow without heavy promotion. Different rules and language could cause delays, and the firm may need a local partner.

@@ -33,6 +33,21 @@ A specific tax shifts supply up in **parallel**. An ad valorem tax makes it **st
 ## Government failure
 !def Government failure | When government intervention in a market leads to a less efficient allocation of resources than before.
 **Causes:** poor information, unintended effects, high administrative cost, short-term political aims, pressure from interest groups. **Consequences:** wasted resources, shortages or surpluses, illegal markets.
+
+## Policy toolbox
+| Policy | Works by | Best when | Weak when |
+| indirect tax | raising private cost | the external cost can be measured | demand is very inelastic |
+| permits | a fixed total, traded | the total amount matters most | too many are handed out |
+| regulation | a legal limit | harm is severe | it cannot be checked |
+| subsidy | lowering price | there is an external benefit | money is short |
+| property rights | letting owners claim damages | few people are involved | millions are affected |
+| nudges | changing the default | habits are the problem | incentives are strong |
+
+## Permits with numbers
+!eg Firms A and B each emit 100 tonnes and each receive 80 permits. A can cut a tonne for $10, B for $50. A cuts 40 and sells 20 permits to B at $30. Emissions fall by 40 in total. The cost of cutting is $400, against 20 × 10 + 20 × 50 = **$1200** if each had to cut 20.
+
+## When policy makes things worse
+Intervention can leave things worse: poor information, side effects, high running costs, and decisions made to win votes.
 >>>
 W: The best tax equals the marginal external cost at the best output, not the whole cost of the good.
 W: Market failure alone does not justify intervention. The gain must exceed the cost of government action.
@@ -44,6 +59,12 @@ C: External cost is $5 a unit at the best output. What specific tax would intern
 C: What does an ad valorem tax do to the supply curve? | a parallel shift up | *shifts it up and makes it steeper | shifts demand | nothing | The tax is a percentage of price.
 C: Workers are put into a pension scheme but may leave. What is this? | a prohibition | *a nudge | a subsidy | a quota | The default changes but the choice stays free.
 C: A subsidy for biofuel raises food prices and hunger. What is this an example of? | a public good | asymmetric information | *government failure | allocative efficiency | An unintended effect made things worse.
+C: Why do tradable permits cut pollution at a lower total cost? | every firm must cut equally | permits are free of charge | pollution is ignored | *firms that can cut cheaply do most of the cutting | The others pay them to do it.
+C: Which policy fixes the quantity of pollution directly? | a carbon tax | a subsidy for buses | *a cap on permits | an advertising campaign | The number of permits is the limit.
+C: Demand for a polluting good is very inelastic. What does a tax mainly do? | cut pollution sharply | lower the price | create a shortage | *raise revenue | Quantity hardly changes.
+C: Healthy food is put at eye level in a canteen. What is this? | a ban | a price control | a subsidy | *a nudge | Choice is kept but behaviour is steered.
+C: Why might nationalisation be used for a railway? | *it is a natural monopoly | it has no fixed costs | it is a free good | it faces many rivals | One network has the lowest cost, and the state can set a fair price.
+C: Why may a regulator be weak? | firms have no power | *the firms know more about costs than it does | consumers set the price | it can never fine anyone | This is asymmetric information.
 E: [20] Assess whether pollution permits are a better way to reduce carbon emissions than a carbon tax.
 + Explain the externality and the optimum with a diagram
 + Permits fix the quantity; trading means cuts happen where they are cheapest; price may be volatile
@@ -52,6 +73,14 @@ E: [20] Assess whether pollution permits are a better way to reduce carbon emiss
 + Who gains: permits given away reward polluters; revenue from a tax can help poorer households
 + Judgement: permits if the quantity matters most, a tax if a steady price matters; both need enforcement
 A: With permits the government chooses the total amount of emissions, so if the cap is right and is enforced, the target is certain. Firms that can cut cheaply sell permits to those that cannot, so the reduction costs society less. Under a tax the price of polluting is certain but the quantity is not: if demand for energy is inelastic, emissions may hardly fall. However, permits given away free hand a windfall to polluters, while a tax raises revenue that can protect poor households. Permits are better when an exact limit matters, as with climate targets, provided the cap is tight.
+Q: [6] Explain how a subsidy could correct the under-consumption of a good with external benefits.
++ MSB is greater than MPB :: msb|social benefit
++ the market output is below the optimum :: below|too little|optimum
++ a subsidy lowers cost and shifts supply right :: supply|shifts|lowers cost
++ price falls and more is consumed :: price falls|lower price|cheaper
++ equal to the marginal external benefit, output reaches the optimum :: equal to|equals
++ the cost to government or difficulty of measuring :: measure|cost to the government|opportunity cost|value
+A: With external benefits, MSB is greater than MPB, so market output is below the social optimum. A subsidy lowers cost and shifts supply to the right. The price falls and more is bought. If the subsidy equals the marginal external benefit, output reaches the optimum. In practice that benefit is hard to measure.
 
 == 8.2 | Equity and redistribution of income and wealth | Fair is not the same as equal, and helping can backfire.
 S: Equity is about fairness and equality is about sameness. Policies to help the poor differ in cost, in who they reach and in what they do to the incentive to work.
@@ -78,6 +107,20 @@ Economic growth can cut absolute poverty while relative poverty stays the same, 
 | **Universal benefits** | for everyone in a group, such as all children | easy to run, no trap | expensive, some goes to the rich |
 | **Universal basic income** | a regular payment to every citizen, without conditions | no trap, security, simple | very expensive; may reduce work |
 !eg Negative income tax with a threshold of $20 000 and a rate of 50%: a worker earning $12 000 is $8 000 below, so receives $4 000 and has $16 000.
+
+## Worked example: the poverty trap
+| | Before | After earning $100 more |
+| pay | 300 | 400 |
+| income tax | 0 | 20 |
+| benefits | 150 | 90 |
+| **money to spend** | **450** | **470** |
+The family keeps only $20 of the extra $100. The effective marginal rate is **80%**.
+
+## Absolute or relative?
+Growth can end **absolute** poverty, because everyone may be able to buy enough food and shelter. It does not by itself end **relative** poverty, which depends on the gap between people.
+
+## Equity or efficiency?
+High taxes and benefits can narrow gaps but may weaken incentives. Good schools and health care can improve both at once, which is why many economists see them as the strongest long-run policy.
 >>>
 W: Equity and equality are different words with different meanings. Do not swap them.
 W: Relative poverty can rise while everybody becomes richer.
@@ -89,6 +132,11 @@ C: A worker earns $50 more, pays $10 more tax and loses $30 in benefits. What is
 C: Which benefit is most likely to create a poverty trap? | a universal child benefit | a basic income | *a means-tested housing benefit | free primary school | It falls as income rises.
 C: All incomes in a country double. What happens to relative poverty? | it halves | it disappears | *it is unchanged | it doubles | Incomes keep the same proportions.
 C: Threshold $30 000, rate 40%, income $20 000. What does a negative income tax pay? | $12 000 | *$4 000 | $10 000 | $8 000 | 40% of the $10 000 gap.
+C: A family earns $100 more, pays $25 more tax and loses $45 in benefits. What do they keep? | $70 | $55 | $75 | *$30 | 100 − 25 − 45 = 30, a marginal rate of 70%.
+C: Which policy avoids a poverty trap best? | *a universal benefit paid to all | a benefit lost fully at a set income | a higher tax on low pay | a tighter means test | Nothing is lost as earnings rise.
+C: What does absolute poverty mean? | income below 60% of the median | having less than a neighbour | *income too low for basic needs | having no savings | It does not depend on what others have.
+C: Which would most reduce relative poverty? | equal percentage growth for all | higher average income | a tax cut for the rich | *a policy that raises low incomes faster than others | The gap between people has to narrow.
+C: What is intergenerational equity about? | equal pay for equal work | equal tax for equal income | *fairness between people now and in the future | fairness between regions | It is one reason to protect resources.
 Q: [6] Explain how means-tested benefits can create a poverty trap and how a negative income tax could avoid it.
 + means-tested benefits fall as income rises :: withdrawn|fall|lose|lost|taken away|reduced
 + the person also pays income tax :: pays tax|pay tax|pay income tax|pays income tax|tax on
@@ -97,6 +145,21 @@ Q: [6] Explain how means-tested benefits can create a poverty trap and how a neg
 + negative income tax tops up incomes below a threshold :: threshold|top up|tops up|below a
 + and withdraws support gradually so earning more always pays :: gradual|always|part of|still better
 A: Means-tested benefits are withdrawn as a person's income rises. They may also start to pay income tax, so they gain very little from extra hours. This weakens the incentive to work. A negative income tax tops up incomes below a threshold, but takes back only part of each extra dollar earned, so working more always leaves the person better off.
+Q: [4] Explain why equal treatment may not be equitable.
++ equality: everyone receives the same :: the same|same amount
++ equity: what is fair, given need :: fair|need
++ people start with different needs or incomes :: different|disab|low income
++ example, such as giving more to a disabled person :: disab|poorer|sick|more to
+A: Equality means that everyone receives the same amount. Equity means what is fair, given people's needs. People have different needs, so the same payment may not be fair. A disabled person may need more help than others to live equally well.
+E: [20] Assess whether means-tested benefits are the best way for a government to reduce poverty.
++ define absolute and relative poverty, and means-testing
++ for: money reaches those in need at a lower total cost
++ against: poverty trap, with figures or a diagram
++ against: stigma, low take-up, cost of running
++ alternatives: universal benefits, negative income tax, minimum wage
++ alternatives: education and growth that create jobs
++ judgement: depends on the type of poverty, the budget and time
+A: Means-tested benefits are the quickest way to help families who cannot afford food today, and they waste little on the rich. Their weakness is that they treat the symptom: a parent who loses 80 cents of each extra dollar has little reason to work more. A gentler rate of withdrawal would reduce the trap. Over a longer time, schools and jobs do more, so the best policy is likely to be a mix that shifts from benefits to opportunity.
 
 == 8.3 | Labour market forces and government intervention | Why a surgeon earns more than a cleaner, and what unions, minimum wages and big employers change.
 S: Labour demand comes from the value of what workers produce, and supply from wages and the attractions of a job. Together they set wages, unless someone has the power to change them.
@@ -134,6 +197,22 @@ High pay goes with **high MRP** and **scarce, inelastic supply**. Surgeons have 
 !def Economic rent | Any payment to a factor above its transfer earnings.
 !eg A footballer earns $9 000 a week and could earn $700 in their next best job. Transfer earnings are $700 and economic rent is **$8 300**.
 The more **inelastic** the supply, the larger the share of economic rent.
+
+## Worked example: how many to hire?
+Each unit sells for $8 and the wage is $64 a day.
+| Workers | Output | MPP | MRP |
+| 1 | 12 | 12 | $96 |
+| 2 | 26 | 14 | $112 |
+| 3 | 37 | 11 | $88 |
+| 4 | 45 | 8 | $64 |
+| 5 | 50 | 5 | $40 |
+Hire until MRP = wage: **4 workers**. If the price rises to $13, the fifth is worth $65 and is hired too.
+
+## Monopsony with numbers
+A single employer pays 10 workers $50 each. To attract an eleventh it must pay **all** of them $52. The marginal cost of the eleventh is 11 × 52 − 10 × 50 = **$72**, well above the $52 wage. So a monopsony hires fewer people and pays less than a competitive market would.
+
+## What unions can do
+A trade union can bargain for higher pay. In a competitive market this may cost jobs. Against a monopsony it can raise **both** pay and employment, up to a point.
 >>>
 W: MRP is about revenue. MPP is about units of output.
 W: A minimum wage does not always cause unemployment: it depends on elasticity and on whether the employer is a monopsony.
@@ -145,6 +224,12 @@ C: A fifth worker adds 6 units, each sold for $15. What is the MRP? | $6 | $15 |
 C: Which shifts the demand for bakers to the right? | a higher wage for bakers | *a rise in the price of bread | more people training as bakers | cheaper baking machines that replace bakers | MRP rises.
 C: Supply of an occupation is perfectly inelastic. What are its earnings? | all transfer earnings | *all economic rent | half of each | zero | Workers would stay at any wage.
 C: A minimum wage is set in a town with one large employer. What may happen? | jobs must fall | *employment may rise | supply becomes zero | MRP falls to zero | It removes the monopsony's reason to hold down hiring.
+C: MPP of the sixth worker is 5 and the product sells at $12. The wage is $70. Should they be hired? | yes, as MRP is $84 | yes, as output rises | no, as MPP is falling | *no, as MRP is $60 | The worker adds less than they cost.
+C: An employer pays 5 workers $40. A sixth needs $44, paid to all. What is the marginal cost of the sixth? | $44 | *$64 | $264 | $24 | 6 × 44 − 5 × 40 = 64.
+C: A surgeon earns $9000 a month and could earn $4000 in the next best job. What is the economic rent? | $4000 | $13 000 | *$5000 | $9000 | Pay above transfer earnings is economic rent.
+C: Which makes the demand for labour more elastic? | labour is a tiny share of cost | the product has no substitutes | the time period is very short | *machines can easily replace workers | A rise in wages then leads to a large fall in jobs.
+C: Why do pilots earn more than cleaners? | flying is a merit good | *long training limits supply | cleaners have no MRP | airlines are not firms | A small supply and a high MRP raise the wage.
+C: How can a union raise both wages and employment? | by limiting entry in a competitive market | by refusing to train members | *by bargaining with a monopsony | by raising prices | The wage it sets removes the reason to restrict hiring.
 E: [20] Assess whether a national minimum wage will increase unemployment.
 + Competitive model: wage above equilibrium gives excess supply of labour; diagram
 + Size depends on how far above equilibrium and on elasticity of demand for labour
@@ -153,3 +238,11 @@ E: [20] Assess whether a national minimum wage will increase unemployment.
 + Differences between regions, ages and skills
 + Judgement: likely small if set near equilibrium, larger where low-skilled work can be automated
 A: In a competitive market, a minimum wage above equilibrium cuts the quantity of labour demanded and raises the quantity supplied, so some workers are unemployed. How many depends on elasticity: if labour is a small part of costs and cannot be replaced, few jobs go. If employers have monopsony power, the result can reverse. The marginal cost of labour becomes constant at the minimum wage, so the firm hires more workers at higher pay. A moderate minimum wage is therefore unlikely to cause much unemployment, but one far above the going rate in a low-wage region probably will.
+Q: [6] Explain why the wage in a monopsony is likely to be lower than in a competitive labour market.
++ one main buyer of labour :: one buyer|single|only employer|one large
++ it faces the upward-sloping supply curve :: supply
++ to hire more it must raise the wage of all :: all workers|everyone|all its workers
++ so marginal cost of labour is above the wage :: marginal cost
++ it hires where marginal cost equals MRP :: mrp|marginal revenue product
++ fewer workers at a lower wage :: fewer
+A: A monopsony is a single buyer of labour, so it faces the upward-sloping market supply curve. To attract one more worker it must raise the wage of all its workers, so the marginal cost of labour is above the wage. It hires only until that marginal cost equals MRP. The result is fewer workers and a lower wage than in a competitive market.
