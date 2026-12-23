@@ -17,7 +17,6 @@
 <link rel="preload" as="script" href="note-visuals.js?v=study-layout-3">
 <link rel="preload" as="script" href="syllabus-notes.js">
 <link rel="preload" as="script" href="syllabus-visuals.js?v=4">
-<link rel="preload" as="script" href="site/market.js?v=home2">
 <link rel="preload" as="script" href="site/photo-answer.js?v=photo-review">
 <link rel="preload" as="script" href="../../fresh-ai-gate.js?v=9">
 <link rel="preload" as="script" href="../self-mark.js?v=1">
@@ -36,7 +35,7 @@
 <link rel="preload" as="script" href="site/models.js?v=mint-3">
 <link rel="preload" as="script" href="site/look-art.js?v=2">
 <link rel="preload" as="script" href="../start.js?v=1">
-<link rel="preload" as="script" href="site/app.js?v=m1chem-2">
+<link rel="preload" as="script" href="site/app.js?v=wow-1">
 <!-- /fresh-preload -->
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -69,6 +68,10 @@
 <link rel="stylesheet" href="../format.css?v=3">
 <link rel="stylesheet" href="site/theme.css?v=home3">
 <link rel="stylesheet" href="../start.css?v=1">
+<link rel="stylesheet" href="../wow.css?v=1">
+<link rel="stylesheet" href="site/harbour.css?v=1">
+<script defer src="../wow.js?v=1"></script>
+<script defer src="site/harbour.js?v=1"></script>
 </head>
 <body>
 <div id="ebIntro" aria-hidden="true"><div id="ebIntroSky"></div><canvas id="ebIntroGL"></canvas><p id="ebIntroCap"><b></b><span></span></p><button type="button" id="ebIntroSkip" tabindex="-1">Skip</button></div>
@@ -115,20 +118,15 @@
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <a class="fresh-subject-title" href="#start">EcBiz Economics</a>
 </nav>
- <div class="fst-in">
-  <div class="fst-top"><button type="button" class="fst-mb" data-fst-menu aria-controls="fstMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div>
-  <div class="fst-main">
-   <div class="fst-copy">
-     <p class="fst-label">Economics · IGCSE and A Level</p>
-     <h1>See how every market works.</h1>
-     <p class="fst-lede">Clear notes, live diagrams and exam practice for every part of the syllabus.</p>
-     <a class="fst-go" id="fstGo" href="#economics"><span>Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-     <nav class="fst-pick is-words" id="stagePick" aria-label="Choose your course"><a href="#economics"><b>IGCSE</b><small>Years 10–11</small></a><a href="#a-level"><b>A Level</b><small>Years 12–13</small></a></nav>
-   </div>
-   <figure class="fst-pic">
-    <canvas id="market" role="img" aria-label="A supply and demand diagram with buyers and sellers trading at the equilibrium price. The curves move to show one idea at a time."></canvas>
-    <figcaption class="fst-cap"><button type="button" data-fst-step="-1" aria-label="Previous idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><b id="mkName" aria-live="polite"></b><button type="button" data-fst-step="1" aria-label="Next idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button><button type="button" class="fst-word" data-fst-open="startNote">What is this?</button></figcaption>
-   </figure>
+ <div class="wow is-light">
+  <div class="wow-scene" id="ecScene" aria-hidden="true"></div>
+  <button type="button" class="fst-mb wow-menu" data-fst-menu aria-controls="fstMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+  <div class="wow-copy">
+   <p class="wow-label">Economics · IGCSE and A Level</p>
+   <h1>See how every market works.</h1>
+   <p class="wow-line">Clear notes, live diagrams and exam practice for every part of the syllabus.</p>
+   <a class="wow-go" id="fstGo" href="#economics"><span>Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <nav class="wow-pick" id="stagePick" aria-label="Choose your course"><a href="#economics">IGCSE</a><a href="#a-level">A Level</a></nav>
   </div>
  </div>
  <div class="fst-in fst-more"><nav class="fst-cards" id="fstCards" aria-label="More in Economics"></nav></div>
@@ -166,11 +164,6 @@
     <a href="../../privacy.html">Privacy notice</a>
   </section>
 </nav>
-<dialog class="fst-note" id="startNote" aria-labelledby="startNoteT"><button type="button" class="fst-x" aria-label="Close">&times;</button><h2 id="startNoteT">What the diagram shows</h2>
-  <div class="fst-chips" id="mkChips" role="group" aria-label="Choose an idea to show"></div>
-  <p id="mkSay"></p>
-  <p class="fst-key" id="mkKey"></p>
-</dialog>
 
 <main id="view" tabindex="-1" hidden></main>
 
@@ -182,7 +175,6 @@
 <script src="note-visuals.js?v=study-layout-3"></script>
 <script src="syllabus-notes.js"></script>
 <script src="syllabus-visuals.js?v=4"></script>
-<script src="site/market.js?v=home2"></script>
 <script src="site/photo-answer.js?v=photo-review"></script>
 <script src="../../fresh-ai-gate.js?v=9"></script>
 <script src="../self-mark.js?v=1"></script>
@@ -201,7 +193,7 @@
 <script src="site/models.js?v=mint-3"></script>
 <script src="site/look-art.js?v=2"></script>
 <script src="../start.js?v=1"></script>
-<script src="site/app.js?v=m1chem-2"></script>
+<script src="site/app.js?v=wow-1"></script>
 <script src="../../figs/words.js?v=2" data-subject="economics" defer></script>
 </body>
 </html>

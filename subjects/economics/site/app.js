@@ -205,16 +205,6 @@
   const EXAMPLES = LESSONS.filter(L => workedNotes[L.num]);
 
   /* ---------- start screen ---------- */
-  // the market is drawn still; it moves for a while when the student picks an idea
-  let mk = null, mkTimer = 0, mkAt = 'equilibrium';
-  function mkLabel(id, o) {
-    mkAt = id; $('#mkName').textContent = o.label;
-    const lesson = BY[{ equilibrium: 'l2880', demand: 'l2875', supply: 'l2877', ceiling: 'l2888', flow: 'l2922', trade: 'l2944' }[id]];
-    $('#mkSay').textContent = `${lesson?.blurb || ''} The numbers are made up.`;
-    $('#mkKey').innerHTML = o.key.map(k => `<span><i style="background:${k[1]}"></i>${esc(k[0])}</span>`).join('');
-    $$('#mkChips button').forEach(b => { const on = b.dataset.v === id; b.setAttribute('aria-pressed', String(on)); });
-  }
-  function mkPlay() { clearTimeout(mkTimer); mk.start(); mkTimer = setTimeout(() => mk.stop(), 14000); }
   function startShow() {
     document.title = 'EcBiz Economics';
     startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0;
@@ -224,15 +214,8 @@
       ['#practice', EconArt.pic('ledger'), 'Exam practice', 'Paper 1 and Paper 2 questions, marked as you go.'],
       ['../key-notes/#economics', EconArt.pic('clipboard'), 'Key notes', 'The points to know for every part.'],
       ['#tool/revision-test', EconArt.pic('clock'), 'Mock exams', 'Full timed papers, or build your own test.']]);
-    if (mk) return;
-    mk = new Market.View($('#market'), { onChange: mkLabel });
-    $('#mkChips').innerHTML = Market.ORDER.map(k => `<button type="button" data-v="${k}">${esc(Market.IDEAS[k].label)}</button>`).join('');
-    $('#mkChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mk.set(b.dataset.v); mkPlay(); });
-    FreshStart.scene({ order: Market.ORDER, now: () => mkAt, set: k => { mk.set(k); mkPlay(); } });
-    mk.still('equilibrium');
-    if (document.fonts) document.fonts.ready.then(() => mk.still('equilibrium'));
   }
-  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; clearTimeout(mkTimer); if (mk) mk.stop(); }
+  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; }
 
   function exampleHtml(L) {
     const [title, answer] = workedNotes[L.num];
