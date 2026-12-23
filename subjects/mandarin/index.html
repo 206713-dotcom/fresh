@@ -12,8 +12,8 @@
 <meta name="description" content="Xinyu: Cambridge IGCSE Mandarin Chinese (0547) on Fresh. Pinyin and tones, characters, topic areas A to E, the grammar list and all four papers.">
 <title>Xinyu Mandarin | Fresh</title>
 <link rel="stylesheet" href="fonts.css?v=2">
-<link rel="stylesheet" href="app.css?v=3">
-<link rel="stylesheet" href="mandarin.css?v=8">
+<link rel="stylesheet" href="app.css?v=5">
+<link rel="stylesheet" href="mandarin.css?v=9">
 <script>
 /* The entrance film plays when you open Mandarin from Fresh (#enter), or on the first visit of a session with no address. */
 (function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,7 +22,8 @@
 </script>
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-<link rel="stylesheet" href="look.css?v=2">
+<link rel="stylesheet" href="../format.css?v=1">
+<link rel="stylesheet" href="calm.css?v=1">
 <script src="../../figs/place.js?v=2" data-subject="mandarin" defer></script>
 </head>
 <body>
@@ -45,7 +46,6 @@
 <noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use Mandarin. <a href="../../">Back to Fresh</a></p></noscript>
 <script src="../science-loading.js?v=1"></script>
 <div id="intro" aria-hidden="true"><div id="introSky"></div><canvas id="introInk"></canvas><p id="introCap"><b></b><span></span></p><button type="button" id="introSkip" tabindex="-1">Skip</button></div>
-<canvas id="air" aria-hidden="true"></canvas>
 
 <section class="start" id="start" aria-label="Mandarin home">
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
@@ -53,21 +53,11 @@
   <a class="fresh-subject-title" href="#start">Xinyu</a>
 </nav>
  <div class="hero">
-  <div class="pano-box" id="pano"></div>
-  <div class="start-top">
-    <span class="grow" style="flex:1"></span>
-    <a class="tool on-sky" href="#level">Level test</a>
-    <a class="tool on-sky" href="#mocks">Mock papers</a>
-    <a class="tool on-sky" href="#videos">Videos</a>
-    <a class="tool on-sky sky-more" href="#vocabulary">Vocabulary</a>
-    <a class="tool on-sky sky-more" href="#flashcards">Flashcards</a>
-    <button class="icon-btn snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
-  </div>
   <div class="start-main">
     <div class="start-copy">
       <p class="eyebrow" id="startEyebrow">Mandarin Chinese · Cambridge IGCSE</p>
       <h1>Hear it, write it,<br><span class="zh-h">说出来</span>.</h1>
-      <p class="lede">Every tone, every stroke, every text type the syllabus names, and the wording that scores in every paper.</p>
+      <p class="lede">Every tone, every stroke, and the wording that scores in every paper.</p>
       <p class="track-now" id="trackNow"></p>
       <div class="start-cta">
         <a class="btn" href="#mandarin">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -75,56 +65,64 @@
         <a class="btn ghost" href="#a-level">A Level</a>
       </div>
     </div>
-    <div class="tone-scroll" role="group" aria-label="The live tone model"><div class="tone-paper">
+    <div class="tone-card panel" role="group" aria-label="The live tone model">
       <canvas id="toneCv" role="img" aria-label="The pitch of the four Mandarin tones, drawn on a five-level scale."></canvas>
-    <div class="orb-ctl">
-      <p class="orb-name" id="toneName" aria-live="polite"></p>
-      <div class="orb-chips" id="toneChips" role="group" aria-label="Choose a tone"></div>
-      <p class="orb-key tone-acts"><button type="button" class="chip" id="toneHum">Hear the pitch</button><button type="button" class="chip" id="toneSay">Say it</button><button type="button" class="chip" id="toneNext">Another syllable</button></p>
-    </div>
-    <details class="live-note">
-      <summary>Live model: what you are looking at</summary>
-      <div>
-        <p>The pitch of your voice, drawn on the five-level scale that linguists use for Mandarin (5 is high, 1 is low). The first tone stays high (55). The second rises (35). The third dips and rises (214). The fourth falls from the top (51). The neutral tone is short and light.</p>
-        <p>Press <b>Hear the pitch</b> to hum the shape, or <b>Say it</b> to hear the word, if your device has a Chinese voice. Nothing is sent anywhere: the sound is made on your device.</p>
-        <p>Honest caveats: real voices do not land exactly on these numbers. In a sentence the third tone usually only dips (21) and does not rise again, and two third tones together change (see Foundations 1.2).</p>
+      <div class="orb-ctl">
+        <p class="orb-name" id="toneName" aria-live="polite"></p>
+        <div class="orb-chips" id="toneChips" role="group" aria-label="Choose a tone"></div>
+        <p class="orb-key tone-acts"><button type="button" class="chip" id="toneHum">Hear the pitch</button><button type="button" class="chip" id="toneSay">Say it</button><button type="button" class="chip" id="toneNext">Another syllable</button></p>
       </div>
-    </details>
-    </div></div>
+      <details class="live-note">
+        <summary>What you are looking at</summary>
+        <div>
+          <p>The pitch of your voice, drawn on the five-level scale that linguists use for Mandarin (5 is high, 1 is low). The first tone stays high (55). The second rises (35). The third dips and rises (214). The fourth falls from the top (51). The neutral tone is short and light.</p>
+          <p>Press <b>Hear the pitch</b> to hum the shape, or <b>Say it</b> to hear the word, if your device has a Chinese voice. Nothing is sent anywhere: the sound is made on your device.</p>
+          <p>Honest caveats: real voices do not land exactly on these numbers. In a sentence the third tone usually only dips (21) and does not rise again, and two third tones together change (see Foundations 1.2).</p>
+        </div>
+      </details>
+    </div>
   </div>
-  <nav class="stage-pick" id="stagePick" aria-label="Choose where to start"></nav>
-  <a class="scroll-cue" href="#start" data-jump="homeMore">A word, a question and where to start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
  </div>
- <div class="home-more" id="homeMore"></div>
 </section>
 
 <header class="bar" id="bar" hidden>
-  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
-  <span class="grow"></span>
+  <nav class="tabs" id="tabs" aria-label="Parts of the course"></nav>
   <div class="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-    <input id="q" type="search" placeholder="Search lessons, words, 汉字" autocomplete="off" aria-label="Search lessons and words">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="Search lessons" autocomplete="off" aria-label="Search lessons and words">
     <div class="results" id="results" hidden></div>
   </div>
-  <a class="tool" href="#level" data-tool="level" title="Level test" aria-label="Level test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 19v-4M10 19v-7M14 19v-10M18 19V5"/></svg><span>Level test</span></a>
-  <a class="tool" href="#mocks" data-tool="mocks" title="Mock papers" aria-label="Mock papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14.5 3.5V8H19M10 12h6M10 15.5h6M10 19h3"/></svg><span>Mock papers</span></a>
-  <a class="tool" href="#videos" data-tool="videos" title="Videos" aria-label="Videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg><span>Videos</span></a>
-  <a class="tool" href="#vocabulary" data-tool="vocabulary" title="Vocabulary" aria-label="Vocabulary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>Vocabulary</span></a>
-  <a class="tool" href="#flashcards" data-tool="flashcards" title="Flashcards" aria-label="Flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="13" height="13" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v11"/></svg><span>Flashcards</span></a>
-  <a class="tool" id="knLink" href="../key-notes/#mandarin" title="Key notes" aria-label="Key notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4" width="15" height="16" rx="2.5"/><path d="M8 9h.01M11 9h5M8 12.5h.01M11 12.5h5M8 16h.01M11 16h3"/></svg><span>Key notes</span></a>
-  <button class="icon-btn snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
+  <nav class="bar-links" aria-label="Study tools">
+    <a class="tool" href="#videos" data-tool="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg><span>Videos</span></a>
+    <a class="tool" href="#vocabulary" data-tool="vocabulary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>Vocabulary</span></a>
+    <a class="tool" href="#flashcards" data-tool="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="13" height="13" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v11"/></svg><span>Flashcards</span></a>
+    <a class="tool" href="#mocks" data-tool="mocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14.5 3.5V8H19M10 12h6M10 15.5h6M10 19h3"/></svg><span>Mocks</span></a>
+    <a class="tool is-wide" href="../../planner.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Planner</span></a>
+  </nav>
+  <div class="menu-wrap">
+    <button type="button" class="tool menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+    <div class="menu panel" id="menu" hidden>
+      <a class="tool is-narrow" href="../../planner.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Planner</span></a>
+      <a class="tool" href="#level" data-tool="level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M6 19v-4M10 19v-7M14 19v-10M18 19V5"/></svg><span>Level test</span></a>
+      <a class="tool" id="papersLink" href="#e-1-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="m8.5 12 2.2 2.2L15.5 9.5"/></svg><span>How the papers work</span></a>
+      <a class="tool" id="knLink" href="../key-notes/#mandarin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4" width="15" height="16" rx="2.5"/><path d="M8 9h.01M11 9h5M8 12.5h.01M11 12.5h5M8 16h.01M11 16h3"/></svg><span>Key notes</span></a>
+      <button type="button" class="tool" data-track><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11M4 17h7M19 7h1M15 17h5"/><circle cx="17" cy="7" r="2"/><circle cx="13" cy="17" r="2"/></svg><span>Change course or year</span></button>
+      <button type="button" class="tool snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Background sound</span></button>
+      <a class="tool" href="#about" data-tool="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span>About this site</span></a>
+    </div>
+  </div>
 </header>
 
 <main id="view" tabindex="-1" hidden></main>
 
-<script defer src="js/art.js?v=1"></script>
-<script defer src="js/tones.js?v=2"></script>
+<script defer src="js/art.js?v=3"></script>
+<script defer src="js/tones.js?v=3"></script>
 <script defer src="js/intro.js?v=1"></script>
 <script defer src="js/parse.js?v=2"></script>
-<script defer src="js/video.js?v=3"></script>
+<script defer src="js/video.js?v=4"></script>
 <script defer src="js/level-bank.js?v=1"></script>
-<script defer src="js/level.js?v=3j"></script>
+<script defer src="js/level.js?v=4"></script>
 <script defer src="js/track.js?v=3"></script>
-<script defer src="js/app.js?v=10"></script>
+<script defer src="js/app.js?v=11"></script>
 </body>
 </html>

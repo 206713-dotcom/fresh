@@ -3,7 +3,6 @@
 .start h1 .hl { color: #0b5a54; }
 .start-cta { display: flex; gap: 10px; flex-wrap: wrap; }
 .start .btn.ghost { background: rgba(255, 255, 255, .8); }
-.topic-glyph { font: 300 28px/1 var(--display); color: var(--hue); opacity: .8; }
 
 /* ---------- start screen: the band calculator ---------- */
 .band-card { pointer-events: auto; justify-self: end; align-self: center; width: min(360px, 100%); padding: 20px 22px; display: grid; gap: 12px; margin-right: clamp(0px, 4vw, 70px); }
@@ -17,14 +16,6 @@
 /* ---------- what to study next ---------- */
 .band-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .band-chips span { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--tint); font-size: 13.5px; color: var(--ink-2); } .band-chips b { font-weight: 500; font-size: 16px; color: var(--accent-2); }
-.study-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.study-list a { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; padding: 11px 14px; color: var(--ink); border-left: 3px solid var(--hue); box-shadow: none; border-radius: 10px; background: #fff; }
-.study-list a:hover { background: var(--tint); color: var(--ink); }
-.study-list b { font-weight: 500; font-size: 13px; color: var(--hue); white-space: nowrap; align-self: center; } .study-list span { font-size: 16.5px; } .study-list small { grid-column: 2; font: 400 14px/1.4 var(--body); color: var(--ink-2); }
-.study-list a.is-done span::after { content: " ✓"; color: var(--good); }
-.study-home { margin: 22px 0; }
-.hm-go { color: var(--ink); } .hm-go:hover { background: #fff; color: var(--ink); }
-.hm-stages { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
 /* ---------- lessons ---------- */
 .say { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--accent); vertical-align: middle; padding: 0; }
@@ -63,13 +54,13 @@
 /* keep the calculator clear of the floating GIS Points button on the right */
 @media (max-width: 980px) {
   .band-card { justify-self: stretch; width: auto; margin: 18px 0 0; }
-  .hm-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } .voc-list { grid-template-columns: minmax(0, 1fr); }
+   .voc-list { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
   .band-big b { font-size: 48px; } .band-card { padding: 16px; gap: 8px; }
-  .hm-stages { grid-template-columns: minmax(0, 1fr); }
+
   .voc-item { grid-template-columns: 1fr; gap: 2px; } .voc-item > a { display: none; }
-  .start-top { gap: 4px; padding: 12px 12px; } .start-top .tool { padding: 0 10px; font-size: 13.5px; }
-  .scroll-cue { display: none !important; }
+
+
 }
 @media (pointer: coarse) { .say { width: 44px; height: 44px; } #bar .search input { font-size: 16px; } .band-row input { height: 34px; } }

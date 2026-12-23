@@ -9,7 +9,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const SH = window.IELTSShared, SC = window.IELTSScore, TESTS = window.IELTS_TESTS || [], LET = SC.LET, ART = window.IELTSArt;   // ART: the drawings (../ielts/js/art.js), styled by look.css
+  const SH = window.IELTSShared, SC = window.IELTSScore, TESTS = window.IELTS_TESTS || [], LET = SC.LET, ART = window.IELTSArt;   // ART: the drawings (../ielts/js/art.js); the layout is ../format.css, this site's own rules calm.css
   const LESSONS = '../ielts/index.html';
   const view = $('#view'), clockEl = $('#clock'), whereEl = $('#where');
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }, del(k) { try { localStorage.removeItem(k); } catch (e) { } } };
@@ -20,9 +20,11 @@
   const testOf = id => TESTS.find(t => t.id === id);
   const para = s => String(s || '').split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('');
   const earn = (n, label, key) => { try { if (window.FreshPoints) void window.FreshPoints.earn('IELTS', n, label, key); } catch (e) { } };
-  // each skill keeps its colour and sign (look.css) wherever it appears
+  // each skill keeps its colour and sign (calm.css) wherever it appears
   const hue = k => `style="--hue:var(--${ART.key(k)})"`, stepsEl = $('#steps');
-  const skin = k => { if (k) document.body.dataset.sk = ART.key(k); else delete document.body.dataset.sk; stepsEl.hidden = !(k && RUN && RUN.secs.length > 1); if (!stepsEl.hidden) stepsEl.innerHTML = RUN.secs.map((s, i) => `<i ${hue(s)} class="${i < RUN.at ? 'is-done' : i === RUN.at ? 'is-now' : ''}" title="${NAME[s]}">${ART.mark(s)}</i>`).join(''); };
+  // the top of a page: the way back, then a white card with the title and its picture (as on the IELTS lessons site)
+  const head = ({ crumbs, kicker = '', h1, p = '', art, more = '', hue: h = '' }) => `<nav class="crumbs" aria-label="Breadcrumb"><a href="${LESSONS}#start">IELTS</a>${crumbs.map(c => `<span>${c[0] ? `<a href="${c[0]}">${c[1]}</a>` : esc(c[1])}</span>`).join('')}</nav><header class="page-head has-qa" ${h}>${art}${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${h1}</h1>${p ? `<p>${p}</p>` : ''}${more}</header>`;
+  const skin = (k, live) => { document.body.classList.toggle('is-live', !!live); if (k) document.body.dataset.sk = ART.key(k); else delete document.body.dataset.sk; $$('.tr-bar [data-tool]').forEach(a => a.classList.toggle('is-on', !k && a.dataset.tool === (document.title.startsWith('Result') ? '' : 'home'))); stepsEl.hidden = !(k && RUN && RUN.secs.length > 1); if (!stepsEl.hidden) stepsEl.innerHTML = RUN.secs.map((s, i) => `<i ${hue(s)} class="${i < RUN.at ? 'is-done' : i === RUN.at ? 'is-now' : ''}" title="${NAME[s]}">${ART.mark(s)}</i>`).join(''); };
   let RUN = store.get('ielts.run', null), tick = 0, cleanup = [];
   const saveRun = () => store.set('ielts.run', RUN);
   const stopAll = () => { clearInterval(tick); tick = 0; cleanup.forEach(f => { try { f(); } catch (e) { } }); cleanup = []; Voice.stop(); clockEl.hidden = true; };
@@ -86,25 +88,22 @@
     const more = [has(L, 'map') && 'map labelling', has(all, 'flow') && 'a flow chart', has(all, 'table') && 'a table to complete', has(R, 'wordlist') && 'a summary with a word list', has(R, 'endings') && 'sentence endings', has(R, 'features') && 'matching statements to people'].filter(Boolean);
     return `Writing Task 1: ${TASK1[T.writing.task1.chart.type]}.${more.length ? ` Also ${more.length > 1 ? more.slice(0, -1).join(', ') + ' and ' + more[more.length - 1] : more[0]}.` : ''}`; };
   function vHome() {
-    stopAll(); skin(''); document.title = 'IELTS Test Room | Fresh'; whereEl.textContent = '';
+    stopAll(); document.title = 'IELTS Test Room | Fresh'; skin(''); whereEl.textContent = '';
     const res = SH.results(), run = RUN && testOf(RUN.test) ? RUN : null;
-    view.innerHTML = `<header class="tr-front">${ART.room()}<div class="tr-front-in"><p class="kicker">IELTS Academic · practice tests</p><h1>Sit the test. See your band. Know what to study.</h1>
-        <p>Full original practice tests with the real timings. Listening and Reading are marked against the answer key. Writing and Speaking get an estimated band for each criterion, with suggestions. Then the Test Room points you to the lessons to study next.</p></div></header><div class="tr-page">
-      ${run ? `<section class="tr-card tr-resume" ${hue(run.secs[run.at])}>${ART.mark(run.secs[run.at])}<div><p class="kicker">In progress</p><b>${esc(testOf(run.test).title)} · ${run.mode === 'full' ? 'Full test' : NAME[run.mode]}</b><span>You are in ${NAME[run.secs[run.at]]}${run.phase === 'live' && run.secs[run.at] !== 'S' ? ', ' + mmss(run.left) + ' left' : ''}.</span></div><div class="tr-row"><button class="btn" data-act="resume">Resume</button><button class="btn ghost" data-act="discard">Discard</button></div></section>` : ''}
-      <section class="tr-tests">${TESTS.map(T => { const last = res.find(r => r.test === T.id && r.mode === 'full');
-        return `<article class="tr-card tr-test"><div class="tr-cover">${ART.cover(T.id)}</div><div class="tr-test-in"><header><h2>${esc(T.title)}</h2>${last ? `<span class="tr-pill">Last full test: band ${fmtBand(last.overall)}</span>` : ''}</header>
+    view.innerHTML = `<div class="page">${head({ crumbs: [['', 'Test Room']], kicker: 'IELTS Academic', h1: 'Practice tests', p: 'Sit a full test or one section, with the real timings. It is marked here, then you see what to study next.', art: ART.tool('room'), more: res.length ? '<div class="hm-row"><button class="chip" data-jump="results">Your results</button></div>' : '' })}
+      ${run ? `<section class="resume panel" ${hue(run.secs[run.at])}><div><span class="kicker">Carry on where you stopped</span><b>${esc(testOf(run.test).title)} · ${run.mode === 'full' ? 'Full test' : NAME[run.mode]}</b><span>You are in ${NAME[run.secs[run.at]]}${run.phase === 'live' && run.secs[run.at] !== 'S' ? ', with ' + mmss(run.left) + ' left' : ''}.</span></div><div class="tr-row"><button class="btn small" data-act="resume">Resume</button><button class="btn ghost small" data-act="discard">Discard</button></div></section>` : ''}
+      ${TESTS.map((T, n) => { const last = res.find(r => r.test === T.id && r.mode === 'full');
+        return `<section class="topic panel tr-test" style="--hue:var(--${['listen', 'speak', 'read', 'lang', 'write'][n % 5]})"><div class="topic-no" aria-hidden="true">${ART.cover(T.id)}</div><div class="topic-main"><h2>${esc(T.title)}${last ? `<small>Last full test: band ${fmtBand(last.overall)}</small>` : ''}</h2>
           <p class="tr-topics">${esc(T.reading.passages.map(p => p.title).join(' · '))}</p>
           <p class="tr-has">${esc(inside(T))}</p>
           <button class="btn" data-start="${T.id}" data-mode="full">Sit the full test <small>about 2 h 45 min</small></button>
-          <div class="tr-secs">${['L', 'R', 'W', 'S'].map(s => `<button class="chip" data-start="${T.id}" data-mode="${s}" ${hue(s)}>${ART.mark(s)}<b>${NAME[s]}</b><small>${s === 'S' ? '11 to 14 min' : s === 'L' ? 'about 30 min' : '60 min'}</small></button>`).join('')}</div></div></article>`; }).join('')}</section>
-      <section class="tr-card"><h2>Your results</h2>${res.length ? `<ul class="tr-results">${res.map(r => `<li><a href="#result/${encodeURIComponent(r.id)}"><b>${esc(r.title)}</b><span>${new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span><span class="tr-bands">${['L', 'R', 'W', 'S'].filter(k => r.bands[k] != null).map(k => `<em ${hue(k)} title="${NAME[k]}">${ART.mark(k)}${fmtBand(r.bands[k])}</em>`).join('')}</span>${r.overall != null ? `<i>Overall ${fmtBand(r.overall)}</i>` : ''}</a></li>`).join('')}</ul>` : '<p class="muted">No tests taken yet. Results stay in this browser only.</p>'}</section>
-      <section class="tr-card tr-how"><h2>How it is marked</h2>
+          <div class="tr-secs">${['L', 'R', 'W', 'S'].map(s => `<button class="chip" data-start="${T.id}" data-mode="${s}" ${hue(s)}>${ART.mark(s)}<b>${NAME[s]}</b><small>${s === 'S' ? '11 to 14 min' : s === 'L' ? 'about 30 min' : '60 min'}</small></button>`).join('')}</div></div></section>`; }).join('')}
+      <section class="tr-card" id="results"><h2>Your results</h2>${res.length ? `<ul class="tr-results">${res.map(r => `<li><a href="#result/${encodeURIComponent(r.id)}"><b>${esc(r.title)}</b><span>${new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span><span class="tr-bands">${['L', 'R', 'W', 'S'].filter(k => r.bands[k] != null).map(k => `<em ${hue(k)} title="${NAME[k]}">${ART.mark(k)}${fmtBand(r.bands[k])}</em>`).join('')}</span>${r.overall != null ? `<i>Overall ${fmtBand(r.overall)}</i>` : ''}</a></li>`).join('')}</ul>` : '<p class="muted">No tests taken yet. Results stay in this browser only.</p>'}</section>
+      <details class="tr-card tr-how"><summary>How it is marked</summary>
         <ul><li><b>Listening and Reading</b>: one mark for each right answer out of 40, spelt correctly and inside the word limit, then converted to a band with the usual table (approximate: the real table moves a little from test to test).</li>
         <li><b>Writing and Speaking</b>: a band for each criterion. Measures that can be counted (length, paragraphs, an overview, linking words, range) always apply. Nothing you write leaves this device.</li>
         <li><b>Speaking</b> is answered by typing, or by speaking if you choose the microphone. Pronunciation cannot be judged here, so the Speaking band rests on the other three criteria.</li>
-        <li>These bands are <b>estimates</b> for practice, not an examiner's score. The tests are original, written for Fresh; Fresh is not connected with the organisations that run IELTS.</li></ul>
-        </section>
-      <p class="tr-foot"><a href="${LESSONS}#ielts">IELTS lessons</a> · <a href="../../">Fresh home</a></p></div>`;
+        <li>These bands are <b>estimates</b> for practice, not an examiner's score. The tests are original, written for Fresh; Fresh is not connected with the organisations that run IELTS.</li></ul></details></div>`;
   }
 
   /* ================= starting, moving between sections ================= */
@@ -126,12 +125,13 @@
   };
   function vRun() {
     stopAll(); if (!RUN || !testOf(RUN.test)) { location.hash = '#home'; return vHome(); }
-    const T = testOf(RUN.test), sk = RUN.secs[RUN.at]; skin(sk);
+    const T = testOf(RUN.test), sk = RUN.secs[RUN.at]; skin(sk, RUN.phase !== 'intro');
     document.title = `${NAME[sk]} · ${T.title} | Fresh`;
     whereEl.textContent = `${T.title} · ${NAME[sk]}${RUN.secs.length > 1 ? ` (${RUN.at + 1} of ${RUN.secs.length})` : ''}`;
     if (RUN.phase === 'intro') {
       const I = INTRO[sk];
-      view.innerHTML = `<div class="tr-page tr-narrow"><section class="tr-card tr-intro"><div class="tr-intro-art">${ART.skill(sk)}</div><p class="kicker">${esc(T.title)}${RUN.secs.length > 1 ? ` · section ${RUN.at + 1} of ${RUN.secs.length}` : ''}</p><h1>${I[0]}</h1><p class="tr-sub">${I[1]}</p><ul>${I[2].map(x => `<li>${x}</li>`).join('')}</ul>
+      view.innerHTML = `<div class="page">${head({ crumbs: [['#home', 'Test Room'], ['', T.title]], kicker: `${esc(T.title)}${RUN.secs.length > 1 ? ` · section ${RUN.at + 1} of ${RUN.secs.length}` : ''}`, h1: I[0], p: I[1], art: ART.skill(sk), hue: hue(sk) })}
+        <section class="tr-card tr-intro"><h2>Before you start</h2><ul>${I[2].map(x => `<li>${x}</li>`).join('')}</ul>
         ${sk === 'L' || sk === 'S' ? `<p class="tr-row"><button class="btn ghost small" data-act="sound">Check the sound</button><span class="muted" id="noVoice" ${Voice.has() ? 'hidden' : ''}>No English voice found on this device${sk === 'L' ? ': you will be able to read each script instead.' : '.'}</span></p>` : ''}
         <div class="tr-row"><button class="btn" data-act="begin">Start ${I[0]}</button><a class="btn ghost" href="#home">Not now</a></div></section></div>`; window.scrollTo(0, 0);
       return;
@@ -274,7 +274,7 @@
       clearInterval(sub); stopRec(); Voice.stop();
       const i = RUN.step, st = steps[i], long = st.part === 2 && st.card, saved = RUN.ans.S[i] || '';
       view.innerHTML = `<div class="tr-page tr-narrow"><div class="tr-tabs static">${[1, 2, 3].map(p => `<span class="${st.part === p ? 'is-on' : ''}">Part ${p}</span>`).join('')}<span class="grow"></span><span class="muted">Question ${i + 1} of ${steps.length}</span></div>
-        <section class="tr-card speak"><span class="speak-art">${ART.skill('S')}</span><p class="kicker">Examiner</p>${st.lead ? `<p class="lead">${esc(st.lead)}</p>` : ''}
+        <section class="tr-card speak"><p class="kicker">Examiner</p>${st.lead ? `<p class="lead">${esc(st.lead)}</p>` : ''}
           ${long ? `<div class="cue"><b>${esc(st.card.card)}</b><p>You should say:</p><ul>${st.card.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div><p class="muted" id="p2note">You have one minute to prepare. You can make notes. Then talk for one to two minutes.</p><div class="tr-row"><span class="tr-pill" id="p2clock">Prepare 1:00</span><button class="btn ghost small" data-act="p2go">Start talking now</button></div><textarea id="notes" class="notes" placeholder="Notes (not marked)" spellcheck="false"></textarea>` : `<p class="ask">${esc(st.q)}</p>`}
           <div class="tr-row"><button class="btn ghost small" data-act="hear">Hear the question again</button></div>
           <label for="sbox" class="kicker">Your answer</label>
@@ -381,20 +381,17 @@
         ${sk === 'L' ? `<details class="scr"><summary>Read the script${Voice.has() ? ' or hear it again' : ''}</summary>${Voice.has() ? `<p class="tr-row"><button class="btn ghost small" data-replay="${pi}">▶ Play</button><button class="btn ghost small" data-act="quiet">Stop</button></p>` : ''}<div class="script">${P.script.map(l => `<p><b>${esc(P.voices[l.s].name)}:</b> ${esc(l.t)}</p>`).join('')}</div></details>` : ''}</details>`; }).join('');
   }
   async function vResult(id, keepScroll) {
-    stopAll();
+    stopAll(); document.title = 'Result | Fresh';
     const r = SH.results().find(x => x.id === id), T = r && testOf(r.test); skin(r && r.secs.length === 1 ? r.secs[0] : '');
-    if (!r || !T) { view.innerHTML = '<div class="tr-page tr-narrow"><section class="tr-card"><h1>That result is not on this device</h1><p>Results are kept in the browser they were taken in.</p><p><a class="btn" href="#home">Back to the Test Room</a></p></section></div>'; return; }
+    if (!r || !T) { view.innerHTML = '<div class="page"><section class="tr-card"><h1>That result is not on this device</h1><p>Results are kept in the browser they were taken in.</p><p><a class="btn" href="#home">Back to the Test Room</a></p></section></div>'; return; }
     document.title = `Result · ${r.title} | Fresh`; whereEl.textContent = r.title + ' · Result';
     const C = summarise(r), by = await tree(), y = window.scrollY;
     const typeRows = res => Object.entries(res.types).map(([k, t]) => { const s = SH.lessonFor(k); return `<li><span>${esc(s ? s[1] : k)}</span><div class="meter"><i style="width:${Math.round(t.right / t.total * 100)}%"></i></div><b>${t.right} / ${t.total}</b></li>`; }).join('');
     // a band on the scale from 1 to 9: nine cells, filled as far as the band
     const scale = b => `<span class="scale" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<i style="--f:${Math.max(0, Math.min(1, b - i)) * 100}%"></i>`).join('')}</span>`, main = r.overall != null ? r.overall : r.bands[r.secs[0]];
-    view.innerHTML = `<header class="tr-report"><div class="tr-report-in"><div class="tr-report-top"><p class="kicker">${esc(r.title)} · ${new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-        ${r.overall != null ? `<h1>Overall band <b>${fmtBand(r.overall)}</b></h1>` : `<h1>${NAME[r.secs[0]]} band <b>${fmtBand(r.bands[r.secs[0]])}</b></h1>`}
-        <p class="muted">An estimate for practice, not an examiner's score.${C.L && Object.keys(r.read || {}).length ? ' Some Listening scripts were read, not heard, so that band flatters you.' : ''}</p></div>
-        <div class="tr-report-art">${main >= 1 ? ART.climb({ band: main, view: '330 14 950 560', par: main < 5 ? 'xMinYMax slice' : '' }) : ART.room()}</div></div></header><div class="tr-page has-report">
-        <div class="bands">${['L', 'R', 'W', 'S'].filter(k => r.bands[k] != null).map(k => `<div ${hue(k)}>${ART.mark(k)}<span>${NAME[k]}</span>${r.raw[k] != null ? `<small>${r.raw[k]} / 40</small>` : `<small>estimate</small>`}<b>${fmtBand(r.bands[k])}</b>${scale(r.bands[k])}</div>`).join('')}</div>
-      <section class="tr-card study"><h2>What to study next</h2>${r.study.length ? `<ol>${r.study.map(s => { const L = by[s.id]; return `<li ${hue({ l: 'L', r: 'R', w: 'W', s: 'S', g: 'lang' }[s.id[0]])}><a href="${LESSONS}#${s.id}">${ART.lesson(s.id, { l: 'L', r: 'R', w: 'W', s: 'S', g: 'lang' }[s.id[0]])}<b>${L ? esc(L.stage + ' ' + L.code) : esc(s.id)}</b><span>${L ? esc(L.title) : 'Open the lesson'}</span><small>${esc(s.why)}</small></a></li>`; }).join('')}</ol><p class="muted">The same list is on the IELTS lessons home page.</p>` : '<p>Nothing stood out as weak. Try another test, or look at the answers you lost below.</p>'}</section>
+    view.innerHTML = `<div class="page has-report">${head({ crumbs: [['#home', 'Test Room'], ['', 'Result']], kicker: `${esc(r.title)} · ${new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`, h1: r.overall != null ? `Overall band <b>${fmtBand(r.overall)}</b>` : `${NAME[r.secs[0]]} band <b>${fmtBand(r.bands[r.secs[0]])}</b>`, p: `An estimate for practice, not an examiner's score.${C.L && Object.keys(r.read || {}).length ? ' Some Listening scripts were read, not heard, so that band flatters you.' : ''}`, art: main >= 1 ? ART.climb({ band: main }) : ART.tool('room') })}
+      <div class="bands">${['L', 'R', 'W', 'S'].filter(k => r.bands[k] != null).map(k => `<div ${hue(k)}>${ART.mark(k)}<span>${NAME[k]}</span>${r.raw[k] != null ? `<small>${r.raw[k]} / 40</small>` : `<small>estimate</small>`}<b>${fmtBand(r.bands[k])}</b>${scale(r.bands[k])}</div>`).join('')}</div>
+      <section class="topic panel path" style="--hue:var(--listen)"><div class="topic-no" aria-hidden="true">${ART.tool('study')}</div><div class="topic-main"><h2>What to study next</h2>${r.study.length ? `<ol class="lect-list">${r.study.map(s => { const L = by[s.id]; return `<li ${hue({ l: 'L', r: 'R', w: 'W', s: 'S', g: 'lang' }[s.id[0]])}><a href="${LESSONS}#${s.id}"><b>${L ? esc(L.stage + ' ' + L.code) : esc(s.id)}</b><span>${L ? esc(L.title) : 'Open the lesson'}<small>${esc(s.why)}</small></span></a></li>`; }).join('')}</ol><p class="muted">The same list is at the top of the IELTS lessons page.</p>` : '<p>Nothing stood out as weak. Try another test, or look at the answers you lost below.</p>'}</div></section>
       ${['L', 'R'].filter(k => C[k]).map(k => `<section class="tr-card tr-sk" ${hue(k)}><h2>${ART.mark(k)}${NAME[k]} <i class="score">${C[k].raw} / 40 · band ${fmtBand(C[k].band)}</i></h2><ul class="types">${typeRows(C[k])}</ul>${reviewHtml(T, k, C[k], r)}</section>`).join('')}
       ${C.W ? `<section class="tr-card tr-sk" ${hue('W')}><h2>${ART.mark('W')}Writing <i class="score">band ${fmtBand(C.W.band)}</i></h2><p class="muted">Task 2 counts twice as much as Task 1.</p>
         ${[['t1', 'Task 1', 'w1', T.writing.task1], ['t2', 'Task 2', 'w2', T.writing.task2]].map(([key, name, task, D]) => `<div class="wtask"><h3>${name} <i class="score">band ${fmtBand(C.W[key].band)} · ${C.W[key].M.words} words</i></h3>${critHtml(task, C.W[key], r.ans.W[key], D)}
@@ -415,6 +412,7 @@
 
   /* ================= clicks that mean the same everywhere ================= */
   document.addEventListener('click', e => {
+    const j = e.target.closest('[data-jump]'); if (j) { const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ block: 'start' }); return; }
     const s = e.target.closest('[data-start]');
     if (s) { if (RUN && !confirm('You have a test in progress. Start a new one and discard it?')) return; start(s.dataset.start, s.dataset.mode); return; }
     const a = e.target.closest('[data-act]'); if (!a) return; const act = a.dataset.act;
@@ -437,5 +435,5 @@
     vHome();
   }
   window.addEventListener('hashchange', route);
-  if (!TESTS.length) view.innerHTML = '<div class="tr-page tr-narrow"><section class="tr-card"><h1>The tests did not load</h1><p>Check your connection, then reload the page.</p></section></div>'; else route();
+  if (!TESTS.length) view.innerHTML = '<div class="page"><section class="tr-card"><h1>The tests did not load</h1><p>Check your connection, then reload the page.</p></section></div>'; else route();
 })();

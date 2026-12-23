@@ -2,8 +2,8 @@
 .chart { margin: 4px 0 0; display: grid; gap: 8px; } .chart figcaption { font-weight: 500; font-size: 15.5px; } .chart figcaption span { font-weight: 400; color: var(--ink-3); } .chart svg { width: 100%; height: auto; display: block; }
 .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--ink-2); } .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; }
 .pies { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; } .pie { display: grid; justify-items: center; gap: 4px; width: min(220px, 44%); } .pie b { font-weight: 500; font-size: 14.5px; }
-.tb { overflow-x: auto; } .tb table, .revt { border-collapse: collapse; width: 100%; font-size: 14.5px; } .tb th, .tb td { border: 1px solid var(--line); padding: 6px 10px; text-align: right; } .tb th:first-child { text-align: left; } .tb thead th { background: #f3f8f7; font-weight: 500; }
-.chart-data summary { cursor: pointer; font-size: 14px; color: var(--accent-2); }
+.tb { overflow-x: auto; } .tb table { border-collapse: collapse; width: 100%; font-size: 14.5px; } .tb th, .tb td { border: 1px solid var(--line); padding: 6px 10px; text-align: right; } .tb th:first-child { text-align: left; } .tb thead th { background: #f3f8f7; font-weight: 500; }
+.chart-data summary { cursor: pointer; padding: 10px 0; font-size: 14.5px; color: var(--accent-2); }
 .chart { font-family: var(--display); }
 .chart .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .chart .legend, .chart .legend li { margin: 0; padding: 0; list-style: none; } .chart .legend li::before, .proc li::before { content: none; }

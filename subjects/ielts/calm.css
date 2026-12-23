@@ -1,0 +1,67 @@
+/* IELTS: the site's own few rules in Chemistry's format (asked for by Linze, 23 December 2026: "appealing and simple"). Loaded last, after ../format.css, which gives the layout. */
+:root { --tone: #2f9c90; --ink-3: #4f6f73; }
+.kicker, .page-head.has-qa p.kicker { color: color-mix(in srgb, var(--hue, var(--accent)) 76%, #06121c); }
+.chip { height: 36px; font-size: 14.5px; } .chip svg, .btn svg { flex: none; } .chip svg { margin-left: 6px; }
+/* the steps: up to the student's band in deep green, the rest pale */
+.climb .face { fill: #a5d8cd; } .climb .num { fill: #14635a; } .climb .on .face { fill: #2f9a8c; } .climb .on .num { fill: #fff; } .climb .walker { transition: transform .5s; }
+
+/* ---------- the start screen: the words, and the band calculator on a white card ---------- */
+.start { background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 62%, #fff) 0, color-mix(in srgb, var(--tone) 40%, #fff) 30%, var(--wash) 64%, var(--wash-2) 100%); } .start::before { content: none; }
+.hero { grid-template-rows: 1fr; min-height: calc(100svh - 54px); }
+.start-main { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 96px); padding: 28px clamp(24px, 6vw, 110px) 90px; }
+.start h1 { font-weight: 350; font-size: clamp(40px, 4.8vw, 76px); } .start h1 .hl { color: #0a4f49; } .start .lede { color: #17413e; } .eyebrow { font-size: 15.5px; letter-spacing: 0; color: #0a4f49; } .start .btn.ghost { background: #fff; }
+.band-card { justify-self: stretch; width: 100%; max-width: 620px; margin: 0 0 0 auto; padding: 18px 26px 14px; gap: 12px; border-radius: 26px; background: #fff; box-shadow: var(--soft); }
+.scene { margin: -18px -26px 0; padding: 14px 20px 0; border-radius: 26px 26px 0 0; background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 26%, #fff), #fff); } .scene svg { display: block; width: 100%; height: clamp(180px, 19vw, 300px); }
+.band-big { align-items: center; gap: 14px; } .band-big b { font-weight: 350; font-size: 58px; } .band-big span { font-size: 15.5px; color: var(--ink-2); }
+.band-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 28px; } .band-row { grid-template-columns: 1fr auto; gap: 0 8px; font-size: 15.5px; } .band-row span { display: flex; align-items: center; gap: 8px; } .band-row b { font-size: 18px; } .band-row b { grid-column: 2; grid-row: 1; } .band-row input { grid-column: 1 / -1; grid-row: 2; height: 30px; } .mark { flex: none; width: 19px; height: 19px; }
+.band-note { font-size: 15px; } .live-note { max-width: none; color: var(--ink-2); } .live-note summary { min-height: 40px; font-size: 14.5px; color: var(--ink-2); } .live-note div { margin: 0; padding: 4px 0 6px; box-shadow: none; }
+
+/* ---------- the bar ---------- */
+.bar { gap: 12px; } .bar .tool span { display: inline; } .tabs { margin: 0; } .tabs a::before { background: var(--hue, #4f6f73); } .bar-links { display: flex; gap: 2px; margin-left: auto; } .search { flex: 0 1 300px; }
+.results a { grid-template-columns: 96px 1fr; } .results b { letter-spacing: 0; font-size: 13px; } .results em { font-size: 14px; color: var(--ink-2); }
+
+/* ---------- the course page ---------- */
+.hm-row { display: flex; flex-wrap: wrap; gap: 8px; } .stage-meta { width: min(100%, 420px); margin-top: 4px; font-size: 14.5px; } .stage-meta .meter { height: 8px; }
+.page:has(> .topic) > .path { grid-column: 1 / -1; } .path .topic-main { padding-bottom: 20px; } .path .topic-main > p { margin: 6px 0 12px; font: 400 16.5px/1.5 var(--body); color: var(--ink-2); max-width: 60em; } .path .lect-list { margin: 0 0 14px; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); } .path .lect-list a { grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; } .path .lect-list a > :not(.tick) { grid-column: 2; } .path .lect-list .tick { grid-row: 1 / 3; } .path .lect-list small { display: block; margin-top: 2px; font: 400 14.5px/1.4 var(--body); color: var(--ink-2); }
+.topic-main > p.band-chips { display: flex; font-family: var(--display); } .band-chips span { align-items: center; padding: 6px 13px; background: color-mix(in srgb, var(--hue, var(--tone)) 14%, #fff); color: var(--ink); font-size: 14.5px; } .band-chips b { color: inherit; font-size: 17px; } .band-chips .mark { width: 16px; height: 16px; } .band-chips .is-all { background: var(--ink); color: #fff; }
+.board { align-items: stretch; } .col { align-content: start; } .col-head p { font-size: 14.5px; } .col li a { padding: 10px 4px; } .col li b { font-size: 14.5px; color: color-mix(in srgb, var(--hue) 78%, #06121c); } .col li span { font-size: 16px; } .col li i { font-size: 13.5px; color: var(--ink-2); }
+.ps-cta-card > .qa { padding: 14px 18px; }
+.try { padding: 0 24px; border-radius: 20px; box-shadow: var(--soft); } .try > summary { display: flex; align-items: center; gap: 12px; min-height: 60px; cursor: pointer; font: 400 21px/1.3 var(--display); list-style: none; } .try > summary::-webkit-details-marker { display: none; }
+.try > summary::before { content: ""; width: 8px; height: 8px; margin: 0 4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); } .try[open] > summary::before { transform: rotate(45deg); }
+.try section { display: grid; gap: 14px; justify-items: start; padding: 4px 0 24px; } .try section > div { width: 100%; } .hm-q-from { letter-spacing: 0; text-transform: none; font-size: 15px; color: var(--ink-2); } .hm-q-text { margin: 6px 0 12px; font: 400 18.5px/1.5 var(--body); } #hmQ .fb { margin-top: 10px; }
+
+/* ---------- a lesson ---------- */
+/* the title has no box of its own, so the figures (figs/place.js) go under the notes' own headings */
+.lect-head > h1 { display: contents; } .lect-head > h1 > span { grid-column: 1; align-self: start; }
+.rail a.is-go { grid-template-columns: 1fr; } .rail h4:not(:first-child) { margin-top: 10px; } .sheet .notes h2, .sheet .block > h2 { border: 0; background: none; } .notes > h2:first-child { margin-top: 0; padding-top: 0; }
+.ex { align-items: center; padding: 14px 18px; border: 0; background: color-mix(in srgb, var(--hue) 6%, #fff); } .ex-t { font-size: 18.5px; } .ex-n { font-size: 16.5px; font-style: normal; } .say { width: 40px; height: 40px; }
+.formulas div { background: color-mix(in srgb, var(--hue) 6%, #fff); } .opts button { min-height: 46px; font-size: 16.5px; } .q-top i, .lect-nav small { color: var(--ink-2); }
+.ms dt { background: color-mix(in srgb, var(--hue) 6%, #fff); } .notes th { background: color-mix(in srgb, var(--hue) 12%, #fff); }
+.hear-bar { margin: 14px 0 24px; padding: 14px 20px; border-radius: 16px; box-shadow: none; background: color-mix(in srgb, var(--hue) 8%, #fff); } .hear-bar small { font-size: 15.5px; } .hear-bar .chip { background: #fff; }
+.try-test { padding: 12px 22px 12px 14px; border: 0; border-radius: 18px; box-shadow: none; background: color-mix(in srgb, var(--hue) 10%, #fff); justify-content: flex-start; gap: 18px; } .try-test:hover { background: color-mix(in srgb, var(--hue) 15%, #fff); } .try-test .qa { flex: none; width: 128px; height: 86px; } .try-test > span { flex: 1; } .try-test b { font-size: 18px; } .try-test small { font-size: 15.5px; }
+
+/* ---------- glossary, flashcards, about ---------- */
+.filterbar input { height: 44px; font-size: 16px; } .filterbar .chip { height: 44px; padding: 0 18px; }
+.voc-list { grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 12px; } .voc-item { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-content: start; padding: 15px 18px; border: 1px solid #fff; border-radius: 16px; box-shadow: none; background: #fff; } .voc-item b { font-size: 18.5px; } .voc-item .en { grid-column: 1 / -1; font-size: 16px; } .voc-item > a { grid-row: 1; grid-column: 2; font-size: 14px; color: color-mix(in srgb, var(--hue) 78%, #06121c); }
+.fc-opts { justify-content: center; } .fc-opts select { height: 44px; font-size: 16px; padding: 0 16px; } .fc { max-width: 760px; min-height: clamp(280px, 40vh, 420px); border-radius: 24px; box-shadow: var(--soft); } .fc-term { font-weight: 350; font-size: clamp(38px, 5vw, 64px); } .fc-en { max-width: 24em; font-size: 24px; } .fc-en2 { font-size: 17px; color: var(--ink-2); } .fc-face a { font-size: 14.5px; } .fc-row .btn { min-width: 150px; height: 48px; font-size: 16.5px; } .fc-stat { font-size: 15px; color: var(--ink-2); }
+.prose { max-width: none; display: block; columns: 2 420px; column-gap: 56px; padding: 30px clamp(20px, 3vw, 44px); border-radius: 24px; background: #fff; box-shadow: var(--soft); } .prose > * { margin-bottom: 16px; } .prose > h2 { margin-top: 0; break-after: avoid; font-weight: 400; } .prose li { break-inside: avoid; }
+
+/* ---------- sizes ---------- */
+@media (min-width: 2200px) { .start-main, #bar { zoom: 1.28; } }
+@media (max-width: 1240px) { .bar { gap: 8px; padding: 0 14px; } .bar-links .tool { padding: 0 9px; } .bar-links svg { display: none; } }
+@media (min-width: 621px) and (max-width: 1100px) { .board { grid-template-columns: repeat(6, minmax(0, 1fr)); } .col { grid-column: span 2; } .col:nth-child(n + 4) { grid-column: span 3; } }
+@media (max-width: 1040px) {   /* tablets: the parts and search on top, then the tools */
+  .bar { height: auto; flex-wrap: wrap; padding: 9px 16px; gap: 8px; } .tabs { order: 0; } .search { order: 1; flex: 1 1 200px; } .bar-links { order: 3; margin: 0; }
+}
+@media (max-width: 900px) { .start-main { grid-template-columns: minmax(0, 1fr); align-content: start; padding-top: 34px; } .hero { grid-template-rows: auto; } .band-card { max-width: none; } }
+@media (max-width: 720px) {   /* phones: search, the tools, then the parts, which scroll sideways */
+  .bar { position: relative; padding: 8px 12px; } .search { order: 0; flex: 1 1 100%; } .search input { height: 42px; font-size: 16px; } .search svg { top: 13px; } .bar-links { order: 2; flex: 1 1 100%; } .bar-links .tool { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 3px; height: 48px; padding: 0 2px; border-radius: 12px; } .bar .tool span { font-size: 12.5px; } .bar-links svg { display: block; }
+  .tabs { order: 3; flex: 1 1 100%; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .tabs a { min-height: 40px; padding: 6px 12px; } .tabs::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 620px) {
+  .page { padding: 22px 16px 80px; } .start-main { gap: 24px; padding: 24px 18px 110px; } .start h1 { font-size: 40px; } .start-cta { gap: 8px; } .start-cta .btn { padding: 0 16px; } .chip, .btn.small { height: 40px; } .prose { padding: 20px 18px; } .prose li > a { padding: 8px 0; }
+  .band-card { padding: 14px 18px 10px; } .scene { margin: -14px -18px 0; } .scene svg { height: 190px; } .band-rows { grid-template-columns: minmax(0, 1fr); } .band-row { grid-template-columns: 108px 1fr 34px; align-items: center; } .band-row b { grid-column: 3; } .band-row input { grid-column: 2; grid-row: 1; height: 40px; }
+  .lect-list a, .rail a { min-height: 44px; align-items: center; } .crumbs a { padding: 9px 0; margin: -9px 0; } .rail.side .rail-box { gap: 2px; }
+  .sheet { padding: 18px 16px 28px; } .ex { padding: 13px 14px; gap: 12px; } .try { padding: 0 16px; } .try-test { gap: 12px; padding: 12px 14px; } .try-test .qa { width: 84px; height: 60px; }
+}
+@media print { .bar, .rail { display: none; } }
