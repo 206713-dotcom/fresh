@@ -1,5 +1,6 @@
 import { mountTimelines } from './history-timelines.js?v=1';
-import { exhibit, framed, hang, mountExhibits } from './history-exhibits.js?v=2';
+import { exhibit, exhibits, framed, hang, mountExhibits } from './history-exhibits.js?v=2';
+import { mountHall } from './history-hall.js?v=1';
 import { gallerySources, glossary, interpretations, misconceptionQuestions, turningPoints } from './history-gallery-content.js?v=archive';
 import { documentSets } from './history-mock-sources.js?v=2027';
 import { expandHistoryRecall } from './history-recall-expansion.js?v=section-filters';
@@ -675,16 +676,29 @@ function versaillesLesson(card) {
   card.append(quiz, review);
 }
 
+// The first page's picture: the museum room, turned to the topic studied last (or to 1989), and the ways in on it
+let hall;
+function openHall() {
+  const start = exhibits.findIndex(([id]) => id === state.last);
+  if (hall) { if (start >= 0 && hall.last !== start) hall.show(hall.last = start); return; }
+  hall = mountHall({ wow: document.querySelector('.hall-wow'), title: (id) => topicTitles[id], start: start < 0 ? exhibits.length - 1 : start });
+  hall.last = start;
+  for (const button of document.querySelectorAll('#history-picks button')) button.addEventListener('click', () => {
+    scope = button.dataset.scope; search.value = ''; renderTopics(); byId('history-topic-scope').scrollIntoView({ block: 'start' });
+    byId('history-topic-scope').querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+  });
+}
+
 // The one clear start on the first page: the lesson left open last time, or the first lesson of the student's course
 function renderResume() {
   const last = allTopics.find(([id]) => id === state.last);
   const [id, title] = last || courseTopics()[0];
   const part = last ? state.lastSection || '' : 'section-1';
   const name = partsOf(id).find(([key]) => key === part)?.[1];
-  byId('history-resume-kind').textContent = last ? 'Carry on where you stopped' : 'Start here';
-  byId('history-resume-label').textContent = part && name ? name : title;
-  byId('history-resume-topic').textContent = part && name ? title : 'Topic overview';
-  byId('history-resume-go').textContent = last ? 'Carry on' : 'Start';
+  byId('history-resume-go').textContent = last ? 'Carry on' : 'Start learning';
+  const label = byId('history-resume-label');
+  label.hidden = !last;
+  label.textContent = part && name ? name : title;
   byId('history-resume').href = '#history-topic-' + id + (part ? '/' + part : '');
 }
 
@@ -1650,7 +1664,7 @@ function navigate() {
     openTopic(id.slice(14), detail);
     return;
   }
-  if (!byId(moved[id] || id)?.closest('.history-view') || (moved[id] || id) === 'history-topics') { renderTopics(); renderResume(); }
+  if (!byId(moved[id] || id)?.closest('.history-view') || (moved[id] || id) === 'history-topics') { renderTopics(); renderResume(); setTimeout(openHall); }
   if ((moved[id] || id) === 'history-timelines' && !timelinesReady) { timelinesReady = true; mountTimelines({ topicTitles }); }
   const skill = selectSkill(id);
   const selectors = {
