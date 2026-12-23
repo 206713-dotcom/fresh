@@ -145,7 +145,7 @@ function antagonists() {
   const mus = (cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${C.muscle}" fill-opacity=".88" stroke="#8f3f2e" stroke-width="1.5"/>`;
   const ten = (d) => `<path d="${d}" fill="none" stroke="#a98a5c" stroke-width="3"/>`;
   // flexion: forearm raised; the biceps (front, right) short and fat, the triceps (back, left) long and thin
-  const a = 150, b = 470;
+  const a = 118, b = 480;
   const p1 = `${bone(a, 60, a, 206)}${bone(a + 4, 212, a + 104, 128)}
     ${mus(a + 22, 132, 18, 40)}${ten(`M${a + 18} 94L${a + 8} 66M${a + 26} 170L${a + 36} 194`)}
     ${mus(a - 16, 132, 7, 54)}${ten(`M${a - 14} 80L${a - 6} 64M${a - 16} 186L${a - 8} 216`)}`;
@@ -160,7 +160,7 @@ function antagonists() {
     lab(a + 76, 252, 'Tendon', a + 34, 190),
   ];
   return svg(W, H, `<g class="plain">${txt(a, 26, 'Flexion at the elbow', 'middle', 'ttl')}${txt(a + 10, 300, 'e.g. the upward phase', 'middle', 'sm')}${txt(a + 10, 318, 'of a bicep curl', 'middle', 'sm')}${txt(b, 26, 'Extension at the elbow', 'middle', 'ttl')}</g>` +
-    `<path d="M320 20V330" stroke="${C.line}"/>` + p1 + p2 + labels.join(''));
+    `<path d="M349 20V330" stroke="${C.line}"/>` + p1 + p2 + labels.join(''));
 }
 
 /* ------------------------------------------------------------------ the heart */
@@ -201,8 +201,8 @@ function circulation() {
     <g class="plain">${txt(280, 58, 'Lungs', 'middle', 'ttl')}${txt(216, 230, 'Right side', 'middle', 'sm')}${txt(344, 230, 'Left side', 'middle', 'sm')}${txt(280, 386, 'Body', 'middle', 'ttl')}${txt(280, 408, '(muscles and organs)', 'middle', 'sm')}
     ${txt(280, 128, 'Pulmonary', 'middle', 'em')}${txt(280, 146, 'circuit', 'middle', 'em')}${txt(280, 306, 'Systemic', 'middle', 'em')}${txt(280, 324, 'circuit', 'middle', 'em')}</g>`;
   const labels = [
-    lab(192, 130, 'Pulmonary artery', 200, 140, 'end'), lab(368, 130, 'Pulmonary vein', 360, 140), lab(476, 306, 'Aorta', 470, 306),
-    lab(84, 306, 'Vena cava', 90, 306, 'end'),
+    lab(184, 130, 'Pulmonary artery', 200, 140, 'end'), lab(376, 130, 'Pulmonary vein', 360, 140), lab(484, 306, 'Aorta', 470, 306),
+    lab(76, 306, 'Vena cava', 90, 306, 'end'),
   ];
   return svg(W, H, body + labels.join(''), arrowDefs(A, C.red) + arrowDefs(B, C.blue));
 }
@@ -232,9 +232,9 @@ function hrGraph() {
     <g class="plain">${txt(X(3) + 6, y1 + 24, 'Exercise starts', 'start', 'sm')}${txt(X(10) + 6, y1 + 24, 'Exercise stops', 'start', 'sm')}</g>
     <path d="${poly(pts)}" fill="none" stroke="${C.red}" stroke-width="3.5" stroke-linejoin="round"/>`;
   const labels = [
-    lab(X(.2), Y(122), 'Anticipatory rise', X(2.6), Y(80)), lab(X(4.6), Y(96), 'Rapid rise', X(3.8), Y(118)),
+    lab(X(.25), Y(122) - 20, 'Anticipatory'), lab(X(.25), Y(122), 'rise', X(2.6), Y(80)), lab(X(4.6), Y(96), 'Rapid rise', X(3.8), Y(118)),
     lab(X(6.5), Y(166), 'Steady state', X(7), Y(150)), lab(X(11.2), Y(124), 'Recovery: fast, then slow', X(11), Y(110)),
-    lab(X(.3), Y(57), 'Resting heart rate', X(1.2), Y(69)),
+    lab(X(.25), Y(70) - 42, 'Resting'), lab(X(.25), Y(70) - 22, 'heart rate'),
   ];
   return svg(W, H, body + labels.join(''));
 }
@@ -263,7 +263,7 @@ function lungs() {
     ${tree}
     <path d="M100 430Q300 350 500 430" fill="none" stroke="${C.muscle}" stroke-width="10" stroke-linecap="round"/>`;
   const labels = [
-    lab(340, 60, 'Trachea', 312, 64), lab(390, 150, 'Bronchus', 330, 184), lab(70, 150, 'Bronchiole', 210, 238, 'start'),
+    lab(340, 60, 'Trachea', 312, 64), lab(384, 126, 'Bronchus', 330, 184), lab(62, 128, 'Bronchiole', 210, 238, 'start'),
     lab(60, 330, 'Alveoli', 172, 300, 'start'), lab(500, 240, 'Lung', 440, 260), lab(500, 456, 'Diaphragm', 440, 410), lab(20, 456, 'Intercostal muscles', 136, 318, 'start'),
   ];
   return svg(W, H, body + labels.join(''));
@@ -310,7 +310,7 @@ function spirometer() {
     <g class="plain">${txt(xs + 12, Y(4.75), 'Exercise starts: breaths', 'start', 'sm')}${txt(xs + 12, Y(4.75) + 17, 'deeper and more often', 'start', 'sm')}</g>
     <path d="${poly(pts)}" fill="none" stroke="${C.ink}" stroke-width="2.6" stroke-linejoin="round"/>`;
   const labels = [lab(140, Y(2.65) + 5, 'TV', null, null, 'end'), lab(140, Y(4.45) + 5, 'IRV', null, null, 'end'), lab(140, Y(1.8) + 5, 'ERV', null, null, 'end'), lab(140, Y(.6) + 5, 'RV', null, null, 'end'),
-    lab(372, Y(5.2), 'Deepest breath in', 323, Y(5.6)), lab(372, Y(.6) + 5, 'Deepest breath out', 340, Y(1.3))];
+    lab(372, Y(5.2), 'Deepest', 323, Y(5.6)), lab(372, Y(5.2) + 20, 'breath in'), lab(384, Y(.6) - 4, 'Deepest', 352, Y(1.2)), lab(384, Y(.6) + 16, 'breath out')];
   return svg(W, H, body + labels.join(''));
 }
 
@@ -335,7 +335,7 @@ function epoc() {
     <path d="${poly(curve)}" fill="none" stroke="${C.moss}" stroke-width="3.5" stroke-linejoin="round"/>`;
   const labels = [
     lab(440, 160, 'EPOC: extra oxygen taken in', 400, 210), lab(440, 182, 'after exercise to repay', null, null), lab(440, 204, 'the oxygen debt', null, null),
-    lab(90, 280, 'Resting oxygen use', 110, 250), lab(262, 186, 'Anaerobic work builds', null, null, 'middle'), lab(262, 208, 'an oxygen debt', null, null, 'middle'),
+    lab(166, 280, 'Resting oxygen use', 200, 250), lab(262, 186, 'Anaerobic work builds', null, null, 'middle'), lab(262, 208, 'an oxygen debt', null, null, 'middle'),
   ];
   return svg(W, H, body + labels.join(''));
 }
@@ -550,7 +550,7 @@ function pathway() {
 /* ------------------------------------------------------------------ artery, capillary, vein */
 function vessels() {
   const cell = (cx, cy, r, n) => { let s = ''; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI; s += dot((cx + r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1), 1.6, '#8f3f2e'); } return s; };
-  const row = (y, name, lines) => `${lab(150, y - 24, name)}${lines.map((l, i) => lab(150, y + i * 20, l)).join('')}`;
+  const row = (y, name, lines) => `${lab(138, y - 24, name)}${lines.map((l, i) => lab(138, y + i * 20, l)).join('')}`;
   const body = `
     ${dot(70, 72, 47, C.muscle, '#8f3f2e')}<circle cx="70" cy="72" r="33" fill="none" stroke="#e9b7a8" stroke-width="2"/>${dot(70, 72, 19, '#fff', '#8f3f2e')}${dot(70, 72, 12, C.redSoft)}
     ${dot(70, 180, 13, '#fff', C.muscle)}${cell(70, 180, 13, 7)}${dot(70, 180, 7, C.redSoft)}
