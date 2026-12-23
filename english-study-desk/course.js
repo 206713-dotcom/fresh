@@ -390,15 +390,19 @@ const LitCourse = (() => {
     const s = st(), pool = ALL.filter(l => main(l.topic) && (!stage || l.stage === stage)), done = pool.filter(l => s.done[l.id]).length;
     const g = stage && STAGE_OF[stage], go = nextLesson(stage), poem = !stage || stage === "poetry" ? lastPoem() : null;
     const on = poem || (go.on ? { href: "#l/" + go.l.id, name: nameOf(go.l), what: "Carry on where you stopped" } : null);
+    const text = `${done} of ${pool.length} lessons done`;
+    if (!stage) return `<section class="wow">${LitStage.html()}<div class="wow-copy"><p class="wow-label">Cambridge IGCSE 0475</p><h1 tabindex="-1">Literature in English</h1><p class="wow-line">The set poems, Hullabaloo in the Guava Orchard and A&nbsp;Midsummer Night’s&nbsp;Dream.</p>
+        <a class="wow-go" href="${on ? on.href : "#l/" + go.l.id}"><span>${on ? `<b>Carry on</b> <i>${esc(on.name)}</i>` : "Start learning"}</span></a>
+        <nav class="wow-pick" aria-label="Parts of the course">${[["poetry", "Poems"], ["prose", "Novel"], ["drama", "Play"], ["skills", "Essays"]].map(([k, n], i) => `<a href="#course/${k}"${i < 3 ? ` data-scene="${i}"` : ""}>${n}</a>`).join("")}</nav></div></section>
+      <div class="page home-page"><div class="home-meta"><div class="stage-meta"><span>${text}</span><div class="meter"><i style="width:${Math.round(done / Math.max(1, pool.length) * 100)}%"></i></div></div><div class="hm-row"><a class="chip" href="../subjects/key-notes/#english-literature">Key notes</a><a class="chip" href="#syllabus">Exam year ${examYear()}</a></div></div>
+      ${stageBlocks()}<div class="ps-cta">${LitMenu.pick(["#poems", "#novel", "#timed", "#mistakes"])}</div></div>`;
     return `<div class="page">${LitLook.head({
-      crumbs: stage ? [["#course", "Literature"], ["", g.name]] : [],
-      k: stage ? GROUP[stage] : "poems", pic: stage ? "" : ["cover:poems", "cover:novel", "cover:play"],
-      kicker: stage ? esc(g.paper) : "Cambridge IGCSE 0475", title: stage ? esc(g.name) : "Literature in English", text: esc(stage ? g.blurb : "Songs of Ourselves, Hullabaloo in the Guava Orchard and A Midsummer Night’s Dream, with unseen texts and essay writing."),
+      crumbs: [["#course", "Literature"], ["", g.name]], k: GROUP[stage], kicker: esc(g.paper), title: esc(g.name), text: esc(g.blurb),
       row: `${on ? "" : `<a class="btn" href="#l/${go.l.id}">Start with ${esc(go.l.title)}</a>`}<a class="chip" href="../subjects/key-notes/#english-literature">Key notes</a><a class="chip" href="#syllabus">Exam year ${examYear()}</a>`,
-      meter: { done, total: pool.length, text: `${done} of ${pool.length} lessons done` } })}
+      meter: { done, total: pool.length, text } })}
       ${on ? `<div class="panel resume"><div><small>${esc(on.what)}</small><b>${esc(on.name)}</b></div><a class="btn" href="${on.href}">Carry on</a></div>` : ""}
       ${stageBlocks(stage)}
-      <div class="ps-cta">${stage ? LitMenu.tools(GROUP[stage]) : LitMenu.pick(["#poems", "#novel", "#timed", "#mistakes"])}</div></div>`;
+      <div class="ps-cta">${LitMenu.tools(GROUP[stage])}</div></div>`;
   }
   // the chapters stand under the novel's five parts, each with its cover
   function partHead(n) {
@@ -483,7 +487,7 @@ const LitCourse = (() => {
     const page = $("#page");
     page.hidden = false; $("#history-settings").hidden = true;
     document.body.dataset.litRoute = "course";
-    if (raw === "course") { document.title = sub ? STAGE_OF[sub].name + " | Literature Desk" : "Literature Desk · IGCSE Literature in English (0475) | Fresh"; page.innerHTML = courseHtml(sub); return true; }
+    if (raw === "course") { document.title = sub ? STAGE_OF[sub].name + " | Literature Desk" : "Literature Desk · IGCSE Literature in English (0475) | Fresh"; page.innerHTML = courseHtml(sub); if (!sub) LitStage.mount(page); return true; }
     if (raw === "t") { document.title = T[sub].name + " | Literature Desk"; topicPage(page, sub); return true; }
     if (raw === "cards") { document.title = "Flashcards | Literature Desk"; cardsPage(page, sub); return true; }
     if (raw === "poems") { if (typeof LitPoems === "object") LitPoems.page(page, sub); return true; }
