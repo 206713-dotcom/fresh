@@ -92,7 +92,9 @@ export function createTools(ctx) {
   const toolNav = cur => `<nav class="bt-nav" aria-label="Study tools">${TOOLS.map(([k, n]) => `<a class="chip${k === cur ? ' is-on' : ''}" href="#${k}"${k === cur ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
   const head = (kicker, h1, p) => `<header class="page-head">${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${h1}</h1>${p ? `<p>${p}</p>` : ''}</header>`;
   // every tool page: breadcrumbs, the tool switcher, then the page
+  const ART = { exams: 'paper', diagrams: 'label', mistakes: 'book', progress: 'graph', planner: 'book', coverage: 'book', settings: 'lab', practicals: 'lab' };
   function paint(cur, trail, body, style) {
+    if (ART[cur]) body = body.replace('<header class="page-head">', `<header class="page-head has-qa"><img class="qa" src="site/plates/${ART[cur]}.svg?v=1" alt="" width="400" height="400">`);
     view.innerHTML = `<div class="page bt-page"${style ? ` style="${style}"` : ''}>${crumbs([['#biology', 'Biology'], ...trail])}${toolNav(cur)}${body}</div>`;
     return $('.bt-page');
   }
