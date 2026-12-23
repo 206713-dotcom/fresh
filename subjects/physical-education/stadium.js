@@ -160,9 +160,9 @@ export function mount(wow, { done, total }) {
   let W = 1, H = 1, D = 1, slow = 1, q = GAP * 3 - 9, t = 3, go = 0, hold = false, wave = 0, V = {}, sparks = [], dead = false; const rnd = seeded(41);
   if (still) q = Math.round(q / GAP) * GAP + LEN * .5;
   function size() {
-    W = wow.clientWidth; H = wow.clientHeight; if (!W || !H) return false; D = Math.min(1.5, devicePixelRatio || 1) * slow; for (const c of [back, front]) { c.width = Math.round(W * D); c.height = Math.round(H * D); }
+    W = wow.clientWidth; H = wow.clientHeight; if (!W || !H) return false; D = Math.max(.7, Math.min(1.5, devicePixelRatio || 1) * slow); for (const c of [back, front]) { c.width = Math.round(W * D); c.height = Math.round(H * D); }
     const tall = innerWidth <= 620 || (innerWidth <= 860 && H > W), last = wow.querySelector('.wow-copy').lastElementChild.getBoundingClientRect(), end = 1 - (last.bottom - wow.getBoundingClientRect().top + 14) / H * 2, A = W / H;
-    const top = tall ? Math.min(.2, end - .05) : .36, foot = tall ? -.80 : -.84, f = tall ? 1.25 : 1.4; V = { A, f, tall, hy: tall ? lerp(foot, top, .42) : -.40, sx: tall ? -.04 : A > 1.75 ? .36 : .40, D: 1.82 * f / (top - foot) }; V.h = (V.hy - foot) * V.D / f; V.psi = Math.atan(V.sx * A / f) - (tall ? -.2 : .02); return true;
+    const top = tall ? Math.min(.2, end - .05) : .36, foot = tall ? -.80 : -.84, f = tall ? 1.25 : 1.4; V = { ...V, A, f, tall, hy: tall ? lerp(foot, top, .42) : -.40, sx: tall ? -.04 : A > 1.75 ? .36 : .40, D: 1.82 * f / (top - foot) }; V.h = (V.hy - foot) * V.D / f; V.psi = Math.atan(V.sx * A / f) - (tall ? -.2 : .02); return true;
   }
   const see = (p, h) => { const x = p[0] - V.cam[0], y = p[1] - V.cam[1], X = x * V.right[0] + y * V.right[1], Z = x * V.fwd[0] + y * V.fwd[1]; return [(V.f / V.A * X / Z + 1) / 2 * W, (1 - (V.f * (h - V.h) / Z + V.hy)) / 2 * H, Z, V.f * H / 2 / Z]; };
   const poly = (pts, c) => { g.fillStyle = c; g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.fill(); };
@@ -192,7 +192,7 @@ export function mount(wow, { done, total }) {
   }
   let raf = 0, last = 0, on = false, late = 0, seen = 0, ground = 0;
   function frame(now) {
-    if (dead) return; if (!wow.isConnected) { dead = true; return; } raf = 0; if (!on || document.hidden) return; raf = requestAnimationFrame(frame); if (document.querySelector('dialog.edition-film[open]')) return; const gap = now - last; if (gap < 24) return; const dt = Math.min(.06, gap / 1000); last = now;
+    if (dead) return; if (!wow.isConnected) { dead = true; return; } raf = 0; if (!on || document.hidden) return; raf = requestAnimationFrame(frame); if (document.querySelector('dialog.edition-film[open]')) return; const gap = now - last; if (gap < (slow < .5 ? 62 : 24)) return; const dt = Math.min(.06, gap / 1000); last = now;
     if (gap < 400 && ++seen > 30) { late = late * .95 + (gap > 48 ? 1 : 0) * .05; if (late > .6 && slow > .5) { slow *= .75; late = 0; seen = 0; size(); } }
     go += ((hold ? 1 : 0) - go) * Math.min(1, dt * (hold ? 4 : .9)); t += dt; wave += dt * (1.1 + go); q = (q + dt * lerp(2.9, 8.6, go)) % LAP;
     // dust off the spikes each time a foot leaves the ground

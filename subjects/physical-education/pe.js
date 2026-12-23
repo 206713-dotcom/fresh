@@ -190,7 +190,7 @@ async function home() {
       <section class="panel pad review-card"><p class="kicker">Your review list</p><b>${m.size}</b><p>${m.size ? 'Quiz questions you got wrong. Get each one right to clear it.' : 'Questions you get wrong in a quiz land here, so you can come back to them.'}</p>${m.size ? '<a class="btn ghost" href="#/review">Review them</a>' : ''}</section></div>
   </div>`;
   oneQuestion($('#oneq'));
-  import('./stadium.js?v=1').then((m) => { const w = $('.wow', view); if (w) m.mount(w, { done: d.size, total: TOPICS.length }); }, () => {});
+  import('./stadium.js?v=2').then((m) => { const w = $('.wow', view); if (w) m.mount(w, { done: d.size, total: TOPICS.length }); }, () => {});
 }
 async function oneQuestion(box) {
   const t = TOPICS[Math.floor(Math.random() * TOPICS.length)];

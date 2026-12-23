@@ -163,7 +163,7 @@
   function letters() { const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d'); x.font = '600 38px Jost, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; [...'ABCD'].forEach((l, i) => x.fillText(l, i * 64 + 32, 34)); if (!L.t) L.t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, L.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
   let slow = 1, begun = false; // nothing is made until the home page is shown
   function size() {
-    const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; if (!begun) { begun = true; start(); } D = Math.min(1.5, devicePixelRatio || 1) * slow; W = w; H = h; A = W / H; cv.width = Math.round(W * D); cv.height = Math.round(H * D); view();
+    const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; if (!begun) { begun = true; start(); } D = Math.max(.7, Math.min(1.5, devicePixelRatio || 1) * slow); W = w; H = h; A = W / H; cv.width = Math.round(W * D); cv.height = Math.round(H * D); view();
     if (gl) { for (const k of ['sea', 'air']) if (B[k]) gl.deleteBuffer(B[k]); const s = seaPoints(), a = airPoints(); B.sea = buf(s); B.seaN = s.length / 6; B.air = buf(a); B.airN = a.length / 6; }
     ready = true;
   }
@@ -202,7 +202,7 @@
 
   let raf = 0, last = 0, on = false, late = 0, seen = 0, half = false;
   function frame(t) {
-    raf = 0; if (!on || document.hidden) return; raf = requestAnimationFrame(frame); const gap = t - last; if (gap < 24) return; const dt = Math.min(.06, gap / 1000); last = t;
+    raf = 0; if (!on || document.hidden) return; raf = requestAnimationFrame(frame); const gap = t - last; if (gap < (slow < .5 ? 62 : 24)) return; const dt = Math.min(.06, gap / 1000); last = t;
     if (gap < 400 && ++seen > 30) { late = late * .95 + (gap > 48 ? 1 : 0) * .05; if (late > .6 && slow > .5) { slow *= .72; late = 0; seen = 0; size(); } } // a slow device gets fewer pixels
     now += dt; if (mix < 1) mix = Math.min(1, mix + dt / 2.1); else if ((wait -= dt) < 0) change();
     ptr.k += ((ptr.on ? 1 : 0) - ptr.k) * Math.min(1, dt * 7); spin *= Math.pow(.35, dt); draw();

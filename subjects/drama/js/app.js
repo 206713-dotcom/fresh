@@ -11,7 +11,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../../', V = '5', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfYV1USCUhzJ-70F1oUxAFJ9J42jsDEeH8C8OhPeyzFAtFntg/viewform';
+  const FRESH_HOME = '../../', V = '6', FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfYV1USCUhzJ-70F1oUxAFJ9J42jsDEeH8C8OhPeyzFAtFntg/viewform';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar'), menu = $('#menu'), KW = window.DramaKw;
   let IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], FIGS = {}, FIGL = [], files = {}, CUR = null, cleanups = [];
@@ -121,13 +121,18 @@
     document.title = 'Drama | Fresh';
     const last = BY[store.get('dr.last', '')], d = ALL.filter(l => done.has(l.id)).length;
     const MARKS = [['x1-1', '80', 'Written exam', '2 h 30 min, 40% of the IGCSE'], ['x2-1', '35', 'Individual performance', 'A published play, up to 3 minutes'], ['x2-2', '35', 'Group performance', 'A published play, 2 to 6 people'], ['x2-3', '50', 'Group devised piece', 'Your own drama, 2 to 6 people']];
-    view.innerHTML = `<div class="page"><div class="stage-head">${setHead('v2-3', { kicker: 'Cambridge IGCSE 0411', h1: 'IGCSE Drama', lead: `<p>Make a choice, then say why it works. Six parts in the order of the syllabus: pick a lesson.</p><div class="hm-row">${last ? '' : `<a class="btn small" href="#${ALL[0].id}">Start the first lesson ${ARROW}</a>`}<a class="chip" href="../key-notes/#drama">Key notes ${ARROW}</a></div>` })}${meta(d, ALL.length)}</div>
-      ${last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>` : ''}
+    const go = last || ALL[0];
+    view.innerHTML = `<section class="wow" aria-labelledby="dr-title"><div class="wow-scene" aria-hidden="true"><canvas class="th-stage"></canvas></div>
+      <div class="wow-copy"><p class="wow-label">Cambridge IGCSE</p><h1 id="dr-title">Drama</h1><p class="wow-line">Make a choice, then say why it works.</p>
+        <a class="wow-go" href="#${go.id}"><span>${last ? `<b>Carry on</b> <i>${esc(last.title)}</i>` : 'Start learning'}</span>${ARROW}</a>
+        <nav class="wow-pick" aria-label="Parts of the course">${IDX.stages.map(S => `<a href="#${S.hash}">${S.label}</a>`).join('')}</nav></div></section>
+    <div class="page"><div class="home-meta">${meta(d, ALL.length)}<a class="chip" href="../key-notes/#drama">Key notes ${ARROW}</a></div>
       ${IDX.stages.map((S, i) => block(S, STAGE_PIC[S.id], i + 1, S.hash, S.name, S.all)).join('')}
       <div class="ps-cta">${cta('#extracts', 's1-2', 'sc', 'Practice extracts', 'Two original scenes with numbered lines and notes.')}${cta('#rehearse', 'p3-2', 'pf', 'Rehearse a part', 'The other parts are read aloud and wait for your lines.')}${cta('#mocks', 'x1-1', 'ex', 'Mock papers', 'Two full papers out of 80, with a mark scheme.')}${cta('#notebook', 's2-1', 'dv', 'Notebook', 'Your real extracts and your devised piece.')}</div>
       <section class="panel marks" aria-label="Where the 200 marks are"><h2>Where the 200 marks are</h2><div>${MARKS.map(([h, w, t, x]) => `<a href="#${h}"><b>${w}</b><span>${t}<small>${x}</small></span></a>`).join('')}</div>
         <details class="how"><summary>How the exam works</summary><p>The written exam lasts 2 hours 30 minutes and is out of 80. It is on two extracts your school receives beforehand, and on your devised piece. Section A has up to eight questions on Extract 1 (30 marks). Section B is on Extract 2: one 10-mark question, then one 15-mark question from a choice of two. Section C asks two questions about your own devised piece (25 marks).</p><p>The coursework is out of 120: one individual performance and one group performance from published plays, and one group devised piece.</p></details></section>
     </div>`;
+    script('js/theatre.js').then(ok => { const w = $('.wow', view); if (ok && w) window.DramaTheatre.mount(w); });
   }
 
   // a lesson as a card on its topic's page: number, title, one sentence, up to four of its ideas
