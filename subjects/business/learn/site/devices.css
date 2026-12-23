@@ -93,6 +93,13 @@ body .bb-flag-card { max-height: calc(100dvh - 32px); }
   .bar .search { flex-basis: 240px; }
   .bar .tool { padding: 0 11px; }
 }
+/* laptops: words only, so that all the tools stay on one row */
+@media (min-width: 1181px) and (max-width: 1439px) {
+  .bar { gap: 6px; }
+  .bar .search { flex-basis: 140px; }
+  .bar .tool { padding: 0 9px; }
+  .bar .tool svg { display: none; }
+}
 
 /* ---------- header on iPads and small laptops (static below 1180px): sections and search, then the tools with labels ---------- */
 @media (max-width: 1180px) and (min-width: 621px) {
