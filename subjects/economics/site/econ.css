@@ -21,6 +21,8 @@
 .econ-fig svg.figure path[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawOn 1.1s cubic-bezier(.3, .7, .2, 1) forwards; }
 .econ-fig svg.figure path[pathLength].graph-guide, .econ-fig svg.figure path[stroke-dasharray] { stroke-dashoffset: 0; animation: none; }
 @keyframes drawOn { to { stroke-dashoffset: 0; } }
+/* with reduced motion the lines are simply there: without this they stayed at the start of the drawing, unseen */
+@media (prefers-reduced-motion: reduce) { .econ-fig svg.figure path[pathLength] { stroke-dashoffset: 0; } }
 .econ-fig figcaption { margin-top: 10px; font: 400 15px/1.5 var(--body); color: var(--ink-2); }
 .econ-fig figcaption strong { display: block; font: 500 12px/1.3 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--hue); margin-bottom: 4px; }
 .lesson-market-toggle { margin: 10px 0 0; height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--fresh, #203e32); background: #fff; color: var(--ink); font: 500 14px var(--display); cursor: pointer; }
@@ -259,7 +261,7 @@
   .q { padding: 14px; }
   .kp-grid { grid-template-columns: minmax(0, 1fr); }
   .notes .syllabus-table { font-size: 14px; }
-  .notes .syllabus-table :is(th, td) { padding: 7px 8px; }
+  .notes .syllabus-table :is(th, td) { padding: 7px 6px; overflow-wrap: break-word; }
   .topic-main h2 { line-height: 1.25; }
   .done-row .btn { flex: 1 1 auto; }
 }
@@ -325,7 +327,7 @@
 .deep-chain li:last-child { padding-bottom: 0; }
 /* On phones the diagrams are drawn small, so their words are set larger to stay readable */
 @media (max-width: 620px) {
-  .notes .econ-fig:not(.deep-fig) svg.figure { font-size: 16px; }
+  .notes .econ-fig:not(.deep-fig) svg.figure { font-size: 18.2px; }
 }
 .notes .econ-fig:not(.deep-fig) svg.figure text { paint-order: stroke; stroke: #fcfefb; stroke-width: 3px; stroke-linejoin: round; }
 /* graphs in the multiple-choice questions fill the card; without a width they shrank to 300px and their words to 8px */

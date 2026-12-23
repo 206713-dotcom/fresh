@@ -157,6 +157,7 @@
 .sh-svg .org text { font-size: 13px; font-weight: 500; fill: var(--ink); }
 .sh-svg .org-l { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawOn 1s .2s ease forwards; }
 .sh-svg .org-chain { stroke: var(--hue); stroke-width: 2.5; fill: none; marker-end: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawOn 1.2s .5s ease forwards; }
+@media (prefers-reduced-motion: reduce) { .sh-svg .mz path, .sh-svg .org-l, .sh-svg .org-chain { stroke-dashoffset: 0; } }
 .sh-svg .org-span { stroke: var(--t-sand); stroke-width: 2; } .sh-svg .org-cap { font-size: 12px; font-weight: 600; fill: var(--ink-2); }
 @keyframes drawOn { to { stroke-dashoffset: 0; } }
 .sh-points { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
