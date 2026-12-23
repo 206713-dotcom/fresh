@@ -6,7 +6,7 @@
 .sheet .crumbs { margin-bottom: 14px; } .call.warn ul, .call.exam ul { margin-top: 2px; } .board .col > .meter { margin-top: -2px; }
 /* small words at 14 px, and the science's colour dark enough to read */
 .col-stat, .lcard-foot, .lcard-foot span, .lect-nav small, .chip-btn small { font-size: 14px; }
-.topic-no b { color: var(--hue-ink); } .lecture .rail a.is-on, .lecture .rail a.is-on span, .lecture .rail a.is-on b { color: var(--hue-ink); }
+.topic-no b, .lcard .lcard-top b { color: var(--hue-ink); } .lecture .rail a.is-on, .lecture .rail a.is-on span, .lecture .rail a.is-on b { color: var(--hue-ink); }
 .kt-body, .kt-sec { grid-template-columns: minmax(0, 1fr); }
 /* white numbers need a darker orange than chemistry's */
 .notes h2 i { background: color-mix(in srgb, var(--hue) 80%, #1a0d02); }
