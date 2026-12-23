@@ -1,7 +1,6 @@
 // Revision: build a flashcard deck from chosen topics or your weak spots and test yourself.
 // Every key term, multiple-choice question and written question on the site becomes a card.
 // Cards you know come back later (spaced repetition); cards you miss come back soon.
-import {art, band} from './look-art.js?v=1';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const inline = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 const KEY = 'fresh:coordsci:rev', DAY = 864e5, GAPS = [0, 1, 3, 7, 16, 35];
@@ -84,7 +83,7 @@ function decks(TOPICS, all) {
       const r = by.get(t.id) || {n: 0, m: 0, l: 0, d: 0}, on = pref.mode === 'topics' && pref.topics.includes(t.id);
       gm += r.m; gn += r.n;
       return `<button type="button" class="fcx-deck pick${on ? ' on' : ''}${hue(t)}" data-only="${esc(t.id)}" aria-pressed="${on}">
-        ${art(t.id)}<span class="fcx-tick" aria-hidden="true"></span>
+        <span class="fcx-tick" aria-hidden="true"></span>
         <span class="fcx-dn"><b>${esc(topicLabel(t))}</b><small>${esc(t.title)}</small></span>
         <span class="fcx-bar" aria-hidden="true"><i class="m" style="width:${r.n ? r.m / r.n * 100 : 0}%"></i><i class="l" style="width:${r.n ? r.l / r.n * 100 : 0}%"></i></span>
         <span class="fcx-dc">${r.d ? `<em>${r.d} due</em>` : ''}<span>${r.m}/${r.n}</span></span></button>`;
@@ -105,7 +104,9 @@ function setup(TOPICS, all, weakTopics) {
   const start = `<button type="button" class="fcx-go rvx-start" data-start ${preview ? '' : 'disabled'}>${startLabel}</button>`;
   const site = siteName();
   return `<section class="fcx fcx-page rvx-setup">
-    ${band({id: 'cards', crumbs: `<a href="#/">${esc(site.replace(/^IGCSE\s+/, ''))}</a><span aria-current="page">Flashcards</span>`, h: 'Flashcards', p: 'Recall first, then flip and rate yourself honestly. Cards you miss come back soon; cards you know come back later.'})}
+    <nav class="fcx-crumbs" aria-label="Breadcrumb"><a href="#/">${esc(site.replace(/^IGCSE\s+/, ''))}</a><span aria-hidden="true">›</span><span aria-current="page">Flashcards</span></nav>
+    <header class="fcx-head"><p class="fcx-kicker">Cambridge ${esc(site)}</p><h1>Flashcards</h1>
+      <p class="fcx-lead">Recall first, then flip and rate yourself honestly. Cards you miss come back soon; cards you know come back later.</p></header>
     <div class="fcx-progress">
       <div class="fcx-side">
         <div class="fcx-sum">${ring(pc(c.mastered), pc(c.learning), Math.round(pc(c.mastered)) + '%', 'mastered')}
@@ -175,7 +176,7 @@ function card() {
       <div class="rvx-top"><button type="button" class="fcx-chip" data-quit><span aria-hidden="true">✕</span> End round</button><div class="rvx-bar" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="${d.length}" aria-valuenow="${run.at}"><i style="width:${run.at / d.length * 100}%"></i></div><span class="rvx-n">${run.at + 1} / ${d.length}</span></div>
       <div class="fcx-stage">
         <button type="button" class="fcx-big k-${c.kind}${run.flipped ? ' is-back fcx-turn' : ''}" data-flip aria-label="${run.flipped ? 'Answer shown. Flip back to the question' : 'Flip to see the answer'}">
-          <span class="fcx-face fcx-front">${art(c.t.id)}<small class="fcx-kick">${f.kick}</small>${f.front}<span class="fcx-meta"><i class="fcx-dot ${tag}"></i>${TAG[tag]} · ${where}</span><small class="fcx-hint">${f.hint}</small></span>
+          <span class="fcx-face fcx-front"><small class="fcx-kick">${f.kick}</small>${f.front}<span class="fcx-meta"><i class="fcx-dot ${tag}"></i>${TAG[tag]} · ${where}</span><small class="fcx-hint">${f.hint}</small></span>
           <span class="fcx-face fcx-back"><small class="fcx-kick">${f.label}</small>${f.back}<span class="fcx-meta">${f.foot ? f.foot + ' · ' : ''}${where}</span></span>
         </button>
         ${choices}

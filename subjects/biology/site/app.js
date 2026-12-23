@@ -209,7 +209,14 @@ function vSub(l, o = {}) {
   else if (o.part > 1 && !o.keep) requestAnimationFrame(() => { const h = $('#sec-' + o.part); if (h) h.scrollIntoView({ block: 'start', behavior: 'instant' }); });
   // (the slots are found now: if the student has moved on by the time the drawings arrive, they go nowhere)
   const slots = $$('[data-slot]', view);
-  if (artKeys.length) import('./art/index.js?v=1').then(m => m.get(artKeys).then(list => { const where = placeFigs(secs, list.map(a => `${a.title} ${a.caption || ''}`)); list.forEach((a, j) => { const slot = slots[where[j]]; if (slot && slot.isConnected) slot.insertAdjacentHTML('beforeend', m.figure(a)); }); enhance(view); })).catch(() => { });
+  // a part shows one diagram (a drawn one where there is one); the others wait under "2 more diagrams", so the page stays short
+  const tidy = () => slots.forEach(slot => {
+    const part = slot.closest('.lpart'); if (!part || $('.more-figs', part)) return;
+    const figs = [...slot.children, ...$$('.bio-fig, .bio-dgm', part).filter(f => !f.parentElement.closest('.bio-fig, .bio-dgm'))]; if (figs.length < 2) return;
+    const box = document.createElement('details'); box.className = 'more-figs'; box.innerHTML = `<summary>${plural(figs.length - 1, 'more diagram')}</summary><div></div>`;
+    slot.after(box); box.lastChild.append(...figs.slice(1));
+  });
+  if (artKeys.length) import('./art/index.js?v=1').then(m => m.get(artKeys).then(list => { const where = placeFigs(secs, list.map(a => `${a.title} ${a.caption || ''}`)); list.forEach((a, j) => { const slot = slots[where[j]]; if (slot && slot.isConnected) slot.insertAdjacentHTML('beforeend', m.figure(a)); }); tidy(); enhance(view); })).catch(tidy); else tidy();
   const msb = $('[data-mstest]', view); if (msb) msb.addEventListener('click', () => { const on = msb.getAttribute('aria-pressed') !== 'true'; msb.setAttribute('aria-pressed', String(on)); $('.ms', view).classList.toggle('is-test', on); $$('.ms dd', view).forEach(dd => dd.classList.remove('is-shown')); });
   const ms = $('.ms', view); if (ms) ms.addEventListener('click', e => { const dt = e.target.closest('div'); if (dt && ms.classList.contains('is-test')) $('dd', dt).classList.toggle('is-shown'); });
   let nt = 0; $('#bioNotes').addEventListener('input', e => { clearTimeout(nt); nt = setTimeout(() => { S = loadState(); S.notes[l.id] = e.target.value; saveState(S); }, 400); });
@@ -417,14 +424,13 @@ function hmTerm() { const g = GL[Math.random() * GL.length | 0], T = TOPIC[g.top
 function homeMore() {
   const host = $('#homeMore'); if (homeBuilt) { labMount(); homeProgress(); return; } homeBuilt = true;
   host.innerHTML = `
-    <section class="hm-strip" aria-label="The site in numbers">${[[topics.length, 'topics, numbered as the syllabus'], [allLessons().length, 'lessons'], [questions.length, 'practice questions'], [cardList().length, 'flashcards'], [glossary.length, 'definitions'], [LAB.length, 'simulations']].map(f => `<div><b>${Number(f[0]).toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</section>
+    <div id="hmResume"></div>
     <section class="hm-sec"><header><p class="kicker">Simulations</p><h2>Do not just read about it. Run the experiment.</h2><p>Change the temperature, the light or the parents' alleles and watch the result change.</p></header>
       <div class="seg" id="hmLabTabs" role="group" aria-label="Choose a simulation">${LAB.map((l, i) => `<button type="button" data-lab="${i}">${l[1]}</button>`).join('')}</div><div id="hmFig"></div><div class="hm-row"><a class="chip" href="#simulations">All ${LAB.length} simulations ${ARROW}</a></div></section>
     <section class="hm-sec hm-two">
       <div class="hm-card panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header><div id="hmQ"></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Another question</button><a class="chip" href="#practice">All practice questions</a></div></div>
       <div class="hm-card panel"><header><p class="kicker">One definition</p><h2>Learn a key word.</h2></header><div id="hmTerm"></div><div class="hm-row"><button type="button" class="chip" data-hm="t">Another definition</button><a class="chip" href="#definitions">All definitions</a></div></div>
     </section>
-    <section class="hm-sec"><header><p class="kicker">Twenty-one topics, one straight path</p><h2>Start where you are.</h2><p>Not sure where that is? <a href="#level-test">Take the Level Test</a>.</p></header><div id="hmResume"></div><div class="hm-stages" id="hmStages"></div></section>
     <footer class="hm-foot"><a href="#biology">All topics</a><a href="#films">Films</a><a href="#level-test">Level Test</a><a href="#practice">Practice</a><a href="#flashcards">Flashcards</a><a href="#simulations">Simulations</a><a href="#definitions">Definitions</a><a href="#lab">Biology Lab</a><a href="#exams">Exam centre</a><a href="#record">Your record</a><a href="../../">All Fresh subjects</a></footer>`;
   host.addEventListener('click', e => {
     const lab = e.target.closest('[data-lab]'); if (lab) { labAt = +lab.dataset.lab; Models.clear(); labMount(); return; }
@@ -436,7 +442,6 @@ function homeMore() {
 function homeProgress() {
   S = loadState(); const last = BY[S.last];
   $('#hmResume').innerHTML = last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>${num(last)} · ${esc(last.title)}</b>${placeText(store, last.id) ? `<small>You are at ${placeText(store, last.id)}</small>` : ''}</div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>` : '';
-  $('#hmStages').innerHTML = topics.map(t => { const ls = lessonsOf(t), d = ls.filter(l => S.read[l.id]).length; return `<a class="hm-stage panel" href="#${t.id}" style="${hueOf(t)}"><b>Topic ${t.n}</b><span>${esc(t.name)}</span><div class="meter"><i style="--v:${Math.round(d / Math.max(1, ls.length) * 100)}%"></i></div><small>${plural(ls.length, 'lesson')} · ${d} done</small></a>`; }).join('');
 }
 
 /* ---------- views ---------- */
@@ -452,10 +457,15 @@ function vBoard() {
     <div class="board">${col(topics.slice(0, half), 'Topics 1–' + half, 'Cambridge IGCSE 0610 · Core and Extended', 'var(--ch0)')}${col(topics.slice(half), 'Topics ' + (half + 1) + '–' + topics.length, 'Cambridge IGCSE 0610 · Core and Extended', 'var(--ch2)')}
       ${extra('Practical skills', 'Paper 5 practical test · Paper 6 alternative to practical', 'var(--ch3)', [...BioLab.list.map(x => ['#lab/' + x.id, x.title, 'Topic ' + TOPIC[x.topic].n]), ['#practicals', 'Paper 6 question bank', '']])}
       ${extra('Exam papers', 'The six Cambridge 0610 papers', 'var(--ch5)', papers.map(pp => ['#exams', pp.title, pp.marks + ' marks']))}</div>
-    <section class="qr" id="quick" aria-label="Quick revision notes"><header class="qr-head"><div><p class="kicker">Quick revision notes</p><h2>Every subtopic, the facts you need.</h2><p>Short, exam-ready points for each of the ${Object.keys(SUBS()).length || 61} syllabus subtopics, in syllabus order. ${extended() ? 'Extended points are marked.' : 'Showing Core points: switch to Extended for the Supplement points.'}</p></div><div class="qr-tools"><input type="search" id="qrFind" placeholder="Find a fact or key word" aria-label="Search the quick revision notes"><button type="button" class="chip" data-qr="open">Open all</button><button type="button" class="chip" data-qr="close">Close all</button><button type="button" class="chip" data-qr="print">Print</button></div></header><div class="qr-list" id="qrList"><p class="qr-wait">Loading the notes…</p></div></section>
-    <div class="toolrow"><a class="toolcard panel" href="#start"><b>Biology home</b><span>A simulation, a question and a definition, on one page.</span></a><a class="toolcard panel" href="#level-test"><b>Level Test</b><span>One question from each topic. Find out where to start.</span></a><a class="toolcard panel" href="#definitions"><b>Definitions</b><span>Every definition in the course, in one searchable list.</span></a><a class="toolcard panel" href="#lab"><b>Biology Lab</b><span>Virtual investigations for Papers 5 and 6.</span></a></div></div>`;
-  quickFill();
+    <p class="board-more"><a href="#quick">Key notes: every subtopic in a few exam-ready points ${ARROW}</a></p></div>`;
   if (!store.get('bio.leveltold', false) && !location.hash.startsWith('#a-level')) { store.set('bio.leveltold', true); levelPrompt(); }
+}
+// the key notes have a page of their own, so the topics page stays short
+addEventListener('beforeprint', () => $$('.more-figs').forEach(d => { d.open = true; }));   // paper has no taps
+function vQuick() {
+  document.title = 'Key notes · Fresh Biology'; S = loadState();
+  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Key notes']])}<section class="qr" id="quick" aria-label="Quick revision notes"><header class="qr-head"><div><p class="kicker">Key notes</p><h1>Every subtopic, the facts you need.</h1><p>Short, exam-ready points for each of the ${Object.keys(SUBS()).length || 61} syllabus subtopics, in syllabus order. ${extended() ? 'Extended points are marked.' : 'Showing Core points: switch to Extended for the Supplement points.'}</p></div><div class="qr-tools"><input type="search" id="qrFind" placeholder="Find a fact or key word" aria-label="Search the quick revision notes"><button type="button" class="chip" data-qr="open">Open all</button><button type="button" class="chip" data-qr="close">Close all</button><button type="button" class="chip" data-qr="print">Print</button></div></header><div class="qr-list" id="qrList"><p class="qr-wait">Loading the notes…</p></div></section></div>`;
+  quickFill();
 }
 /* ---------- quick revision notes: one card per syllabus subtopic (site/quick/tNN.json) ---------- */
 const QUICK = {}; let quickLoad = null;
@@ -790,7 +800,7 @@ function route(o = {}) {
   startHide();
   // the mistakes notebook, mocks and progress can hold exam-style question parts: their topic files load first
   if (/^(mistakes|exams|progress|record)/.test(h) && SUBIX && Object.keys(SUBIX.topics).some(t => !SUBD[t])) { view.innerHTML = '<div class="page"><p class="def-wait" style="padding:40px 0">Loading…</p></div>'; loadSubs(Object.keys(SUBIX.topics)).then(() => { if (decodeURIComponent(location.hash.slice(1)).replace(/^\/|^tool\//, '') === h) route(o); }); return; }
-  if (h === 'biology') vBoard(); else if (h === 'quick') { vBoard(); const go = () => { const q = $('#quick'); if (q && location.hash === '#quick') q.scrollIntoView({ block: 'start', behavior: 'instant' }); }; requestAnimationFrame(go); if (quickLoad) quickLoad.then(() => requestAnimationFrame(go)); } else if (h === 'practice') vPractice(); else if (h === 'flashcards') vCards(); else if (h === 'definitions') vTerms(); else if (h === 'simulations') vModels(); else if (h === 'record') vRecord(); else if (h === 'level-test') vLevel(); else if (h === 'films') vFilms(); else if (h === 'lab') vLab(); else if (h.startsWith('lab/')) vLabOne(h.slice(4)); else if (h === 'tools' || h === 'more') vTools(); else if (TOOLNAMES.includes(h.split('/')[0])) vNative(h.split('/')[0], h.split('/').slice(1).join('/'));
+  if (h === 'biology') vBoard(); else if (h === 'quick') vQuick(); else if (h === 'practice') vPractice(); else if (h === 'flashcards') vCards(); else if (h === 'definitions') vTerms(); else if (h === 'simulations') vModels(); else if (h === 'record') vRecord(); else if (h === 'level-test') vLevel(); else if (h === 'films') vFilms(); else if (h === 'lab') vLab(); else if (h.startsWith('lab/')) vLabOne(h.slice(4)); else if (h === 'tools' || h === 'more') vTools(); else if (TOOLNAMES.includes(h.split('/')[0])) vNative(h.split('/')[0], h.split('/').slice(1).join('/'));
   else if (TOPIC[h]) vTopic(TOPIC[h]); else if (BY[h] && BY[h].into) { location.replace('#' + BY[h].into); return; } else if (BY[h]) (BY[h].from ? vSub(BY[h], { ...o, part: pt ? pt.n : 0 }) : vLesson(BY[h])); else vBoard();
   markHere(h); enhance(view);
   if (!o.keep) { window.scrollTo({ top: 0, behavior: 'instant' }); if (booted) view.focus({ preventScroll: true }); }
@@ -824,7 +834,7 @@ function openMenu(from) {
     menuEl.addEventListener('click', e => {
       if (e.target.closest('[data-mclose]')) { closeMenu(true); return; }
       const t = e.target.closest('[data-tier]'); if (t) { setTier(t.dataset.tier); $$('.bmenu-tier [data-tier]', menuEl).forEach(b => { const on = b.dataset.tier === t.dataset.tier; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); }); return; }
-      const a = e.target.closest('a[href]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); closeMenu(); if (a.getAttribute('href') === '#quick') { const q = $('#quick'); if (q) q.scrollIntoView({ block: 'start', behavior: 'instant' }); } }
+      const a = e.target.closest('a[href]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); closeMenu(); }
     });
     menuEl.addEventListener('input', e => { if (e.target.id === 'mq') runSearch(e.target, $('#mres', menuEl)); });
     menuEl.addEventListener('keydown', e => {
