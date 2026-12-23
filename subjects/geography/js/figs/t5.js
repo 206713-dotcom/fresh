@@ -169,7 +169,7 @@
       f.path(`M0 ${GY} L${f.W} ${GY}`, { stroke: C.land2, 'stroke-width': 1.4 });
       f.circle(30, 28, 18, { fill: C.sun, stroke: 'none' });
       f.text(70, 34, 'Space', { cls: 'sm mute', al: 'start' });
-      f.text(14, AB - 10, 'Atmosphere', { cls: 'sm mute', al: 'start' });
+      f.text(14, AB - 10, 'Atmosphere', { cls: 'sm mute halo', al: 'start' });
       f.text(14, GY + 24, 'Earth’s surface', { cls: 'sm mute', al: 'start' });
       f.line(250, 328, 280, 328, { stroke: C.sun, 'stroke-width': 2.4 }); f.text(288, 333, 'Short-wave (sunlight)', { cls: 'sm', al: 'start' });
       f.path('M250 358 q4 -4 8 0 t8 0 t8 0 t6 0', { stroke: C.warm, 'stroke-width': 2.4 }); f.text(288, 363, 'Long-wave (heat)', { cls: 'sm', al: 'start' });
@@ -335,13 +335,13 @@
     draw(f) {
       const C = f.C, X = y => 64 + (y - 1990) * 14, LY = 150;
       f.arrow(26, LY, 626, LY, { stroke: C.ink2, 'stroke-width': 2 });
-      for (let y = 1990; y <= 2025; y += 5) { f.line(X(y), LY - 5, X(y), LY + 5, { stroke: C.ink2, 'stroke-width': 1.4 }); f.text(X(y), LY + (y % 10 ? -12 : 22), String(y), { cls: 'sm mute', al: 'middle' }); }
+      for (let y = 1990; y <= 2025; y += 5) { f.line(X(y), LY - 5, X(y), LY + 5, { stroke: C.ink2, 'stroke-width': 1.4 }); f.text(X(y) + (y === 2020 ? 8 : 0), LY + (y % 10 ? -12 : 22), String(y), { cls: 'sm mute', al: y === 2020 ? 'end' : 'middle' }); }
       const E = (yr, s, row, d, col) => { const up = row < 0, y = up ? LY + row * 44 - 8 : LY + row * 44 + 18; return f.label(X(yr), LY, s, { at: [X(yr), y], col, d, cls: 'sm' }); };
       E(1992, '1992 UNFCCC', -1, 'the UN Framework Convention on Climate Change, agreed at the Rio Earth Summit. It set up the yearly climate talks (the COPs).');
       E(1997, '1997 Kyoto', 2, 'the <b>Kyoto Protocol</b> set legally binding targets for richer countries to cut emissions. It came into force in 2005, but the USA never ratified it and countries such as China and India had no targets.');
       E(2008, '2008 UK Act', -2, 'the UK’s <b>Climate Change Act</b>, which now sets a target of <b>net zero</b> emissions by 2050.');
       E(2015, '2015 Paris', 2, 'the <b>Paris Agreement</b>: keep warming well below 2 °C and try to limit it to 1.5 °C. Every country sets its own targets (NDCs) and updates them every five years. They are voluntary.');
-      E(2020, '2020 USA leaves', -1, 'the USA left the Paris Agreement in 2020, rejoined in 2021, and left again in January 2026.', C.bad);
+      f.label(X(2020), LY, '2020 USA leaves', { at: [X(2020), LY - 52], al: 'end', col: C.bad, cls: 'sm', d: 'the USA left the Paris Agreement in 2020, rejoined in 2021, and left again in January 2026.' });
       E(2021, '2021 Glasgow', 1, 'the Glasgow COP added commitments on coal.');
       E(2023, '2023 Dubai', -2, 'the Dubai COP added a commitment to move away from fossil fuels.');
     }

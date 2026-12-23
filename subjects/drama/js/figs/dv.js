@@ -19,8 +19,8 @@
       const pick = i => { f.clear(g); const [n, o, t] = S[i], w = 566 / o.length; f.text(320, 34, n, { al: 'middle', cls: 'lg b' }, g);
         o.forEach((e, k) => { const x = 40 + k * w + w / 2, y = 84; if (k) { if (i === 3) f.line(x - w / 2, y + 6, x - w / 2, y + 84, { stroke: C.grey, 'stroke-dasharray': '3 6' }, g); else f.arrow(x - w / 2 - 7, y + 45, x - w / 2 + 8, y + 45, { stroke: C.ink2 }, g); }
           f.rect(x - w / 2 + 11, y, w - 22, 90, { fill: col[e], stroke: 'none', rx: 12 }, g); f.text(x, y + 57, String(e + 1), { al: 'middle', cls: 'lg b', fill: '#fff' }, g);
-          const L = E[e].split(' '), m = Math.ceil(L.length / 2); f.text(x, y + 118, L.length > 2 ? L.slice(0, m).join(' ') + '\n' + L.slice(m).join(' ') : E[e], { al: 'middle', cls: 'sm' }, g); });
-        f.text(320, 272, 'What the audience sees, from left to right', { al: 'middle', cls: 'sm mute' }, g); f.out(t); };
+          const L = E[e].split(' '), m = Math.ceil(L.length / 2), six = L.reduce((q, s) => (q.length && (q[q.length - 1] + ' ' + s).length < 9 ? q[q.length - 1] += ' ' + s : q.push(s), q), []); f.text(x, y + 118, o.length > 5 ? six.join('\n') : L.length > 2 ? L.slice(0, m).join(' ') + '\n' + L.slice(m).join(' ') : E[e], { al: 'middle', cls: 'sm' }, g); });
+        f.text(320, 282, 'What the audience sees, from left to right', { al: 'middle', cls: 'sm mute' }, g); f.out(t); };
       f.choice({ l: 'Structure', o: S.map(x => x[0]), on: pick }); pick(0);
     } });
 

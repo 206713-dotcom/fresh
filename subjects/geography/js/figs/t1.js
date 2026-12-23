@@ -67,11 +67,13 @@
         f.clear(ann); f.clear(lagG);
         const px = X(s.tp), py = Y(s.peak), ly = Math.max(y1 + 8, py - 26);
         f.circle(px, py, 4.5, { fill: C.teal, stroke: '#fff' }, ann);
-        f.text(px + 8, py - 6, 'Peak discharge', { cls: 'sm b halo', al: 'start' }, ann);
-        const rise = s.pts.find(q => q[0] >= (RAIN0 + s.tp) / 2 + 0.6), fall = s.pts.find(q => q[0] >= s.tp + (s.tp - RAIN0) * 1.1);
-        if (rise) f.text(Math.max(X(rise[0]) - 8, x0 + 118), Y(rise[1]), 'Rising limb', { cls: 'sm halo', al: 'end' }, ann);
-        if (fall) f.text(X(fall[0]) + 8, Y(fall[1]) - 4, 'Falling limb', { cls: 'sm halo', al: 'start' }, ann);
-        f.text(X(40), Y(BASE) - 8, 'Base flow', { cls: 'sm mute', al: 'middle' }, ann);
+                const rise = s.pts.find(q => q[0] >= (RAIN0 + s.tp) / 2 + 0.6), fall = s.pts.find(q => q[0] >= s.tp + (s.tp - RAIN0) * 1.1);
+        const rT = f.text(0, 0, 'Rising limb', { cls: 'sm halo', al: 'end' }, ann), rx = rise ? Math.max(X(rise[0]) - 8, x0 + 6 + rT.getComputedTextLength()) : 0, close = rise && Y(rise[1]) - py < 18;
+        f.text(Math.max(px + 8, close ? rx + 8 : 0), py - 6, 'Peak discharge', { cls: 'sm b halo', al: 'start' }, ann);
+        f.set(rT, rise ? { x: rx, y: Y(rise[1]) } : { opacity: 0 });
+        const tail = Y(Math.max(s.pts.find(q => q[0] >= 38)[1], BASE)) - 9;
+        if (fall) f.text(X(fall[0]) + 8, X(fall[0]) > X(17) ? Math.min(Y(fall[1]) - 4, tail - 24) : Y(fall[1]) - 4, 'Falling limb', { cls: 'sm halo', al: 'start' }, ann);
+        f.text(X(41), tail, 'Base flow', { cls: 'sm mute', al: 'middle' }, ann);
         f.line(X(RAINPEAK), RY(R * 4 / WS) - 4, X(RAINPEAK), ly, { stroke: C.ink3, 'stroke-width': 1, 'stroke-dasharray': '2 3' }, lagG);
         f.line(px, py - 6, px, ly, { stroke: C.ink3, 'stroke-width': 1, 'stroke-dasharray': '2 3' }, lagG);
         f.arrow(X(RAINPEAK) + 2, ly, px - 2, ly, { stroke: C.clay, 'stroke-width': 1.6 }, lagG);
@@ -220,7 +222,7 @@
       f.text(108, 376, '10 m', { cls: 'sm mute' });
       f.text(170, 376, 'Depth stretched', { cls: 'sm mute' });
       // bars
-      const BX = 488, BW = 132, ROWS = [['Increase downstream', 1], ['Discharge'], ['Width'], ['Depth'], ['Velocity'], ['Load amount'], ['Decrease downstream', 0], ['Load size'], ['Bed roughness'], ['Gradient']];
+      const BX = 504, BW = 118, ROWS = [['Increase downstream', 1], ['Discharge'], ['Width'], ['Depth'], ['Velocity'], ['Load amount'], ['Decrease downstream', 0], ['Load size'], ['Bed roughness'], ['Gradient']];
       const bars = {};
       ROWS.forEach((r, i) => {
         const y = 122 + i * 27;

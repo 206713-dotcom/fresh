@@ -81,7 +81,7 @@
       let cur = 0;
       const Y = v => { const I = IND[cur]; return y0 - (y0 - y1) * (v - I.lo) / (I.hi - I.lo); };
       const ox = X(OUT_T), oy0 = (() => { cur = 0; return Y(val(IND[0], OUT_AS, -0.4)); })();
-      const lab = f.label(ox, oy0, 'Oil-rich\nmodel country', { at: [ox - 30, oy0 - 46], al: 'end', d: 'high GNI per capita from oil exports, but its services do not reach everyone, so its social indicators are worse than the trend. GNI is an average and hides inequality.' });
+      const oil = up => f.label(ox, oy0, 'Oil-rich\nmodel country', { at: [ox, oy0 + (up ? -58 : 34)], al: 'middle', d: 'high GNI per capita from oil exports, but its services do not reach everyone, so its social indicators are worse than the trend. GNI is an average and hides inequality.' }), low = oil(false), high = oil(true);
       f.choice({ l: 'Indicator', o: ['Life expectancy', 'Infant mortality', 'Literacy', 'Calories'], v: 0, on: i => { cur = i; upd(); } });
       function upd() {
         const I = IND[cur];
@@ -92,7 +92,7 @@
         pts.forEach((p, i) => f.set(dots[i], { cx: X(p.t).toFixed(1), cy: Y(val(I, p.t, p.e[cur])).toFixed(1) }));
         const ov = val(I, OUT_AS, I.neg ? 0.4 : I.mul ? 0.4 : -0.4), oy = Y(ov);
         f.set(od, { cx: ox, cy: oy.toFixed(1) });
-        lab.setAttribute('transform', `translate(0 ${(oy - oy0).toFixed(1)})`);
+        [low, high].forEach(g => g.setAttribute('transform', `translate(0 ${(oy - oy0).toFixed(1)})`)); low.style.display = I.neg ? 'none' : ''; high.style.display = I.neg ? '' : 'none';
         const more = cur === 1 ? ' It falls steeply at first: it is a good sign of healthcare, sanitation and mothers’ education.' : cur === 3 ? ' Very high calorie intake in HICs can mean overeating, not better development.' : '';
         f.out((I.neg ? `<b>Negative correlation</b>: as GNI per capita rises, ${I.s} falls.` : `<b>Positive correlation</b>: as GNI per capita rises, ${I.s} rises too.`) + more +
           ` The orange model country is rich from oil, but its ${I.s} is ${I.neg ? 'higher' : 'lower'} than the trend: high GNI does not always mean good services for everyone.`);
@@ -151,7 +151,7 @@
         f.rect(x, y, 228, 150, { fill: '#fff', stroke: col, 'stroke-width': 1.6, rx: 12 });
         f.rect(x, y, 6, 150, { fill: col, stroke: 'none' });
         f.text(x + 18, y + 28, n, { cls: 'sm b' });
-        icon[i](x + 200, y + 26);
+        icon[i](x + 200, y + (i === 3 ? 66 : 26));
       });
       f.circle(320, 170, 74, { fill: C.sky, stroke: C.teal, 'stroke-width': 1.6 });
       ctext(f, 320, 170, 'Development\ngap', { cls: 'sm b', fill: C.teal });
