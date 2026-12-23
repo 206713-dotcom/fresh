@@ -171,5 +171,5 @@
   }
   const carryRow = () => { const [k, name, go, h] = carry(); return `<div class="resume panel"><div><p class="kicker">${k}</p><b>${esc(name)}</b></div><a class="btn" href="${to(h)}">${go} ${svg(ICON.go)}</a></div>`; };
 
-  window.Studio = { PAPERS, TOPICS, LESSONS, TASKS, ORDER, bar, mark, fill, to, pic, artOf, topic, topicOf, ofPaper, tasksOf, marked, doneList, topicBlock, carryRow, crumbs, tick, chip, meter, svg, ICON, get, put, esc };
+  window.Studio = { PAPERS, TOPICS, LESSONS, TASKS, ORDER, bar, mark, fill, to, pic, artOf, topic, topicOf, ofPaper, tasksOf, marked, doneList, topicBlock, carry, carryRow, crumbs, tick, chip, meter, svg, ICON, get, put, esc };
 })();

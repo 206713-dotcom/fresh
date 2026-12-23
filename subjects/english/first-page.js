@@ -26,7 +26,8 @@
   function course() {
     const done = S.doneList(), n = S.ORDER.filter((l) => done[l]).length;
     id('home-progress').innerHTML = S.meter(n, S.ORDER.length, 'lessons done');
-    id('home-carry').innerHTML = S.carryRow();
+    const [k, name, , h] = S.carry(), go = id('home-go');   // the picture's button: start, or carry on with the lesson last open
+    go.href = S.to(h); go.firstElementChild.innerHTML = k === 'Start here' ? 'Start learning' : `<b>${k === 'Every lesson is done' ? 'Next' : k === 'Your next lesson' ? 'Next lesson' : 'Carry on'}</b> <i>${S.esc(name)}</i>`;
     id('home-papers').innerHTML = [1, 2].map((p) => {
       const P = S.PAPERS[p], href = `english/technique.html#p/${p}`;
       return `<section class="col panel" data-part="p${p}start"><header class="col-head">${S.pic(p === 1 ? ['typewriter'] : ['window'])}<h2><a href="${href}">${P.title}</a></h2><p>${P.line}</p></header>
