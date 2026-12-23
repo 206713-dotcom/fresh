@@ -30,7 +30,7 @@
 :root { --mat-g: linear-gradient(rgba(255, 255, 255, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .1) 1px, transparent 1px); }
 .reg-unit::before { content: ""; position: absolute; inset: 7px; border: 1.5px solid rgba(255, 255, 255, .5); border-radius: 9px; pointer-events: none; background: var(--tk) 0 0 / 100% 9px no-repeat, var(--tk2) 0 0 / 100% 5px no-repeat, var(--tk) 0 100% / 100% 9px no-repeat, var(--tk2) 0 100% / 100% 5px no-repeat; }
 .reg-unit > * { position: relative; } .reg-unit > .reg-paper { color: #fff; } html .reg-unit > .reg-paper small { color: #eaf6f1 !important; } .reg-unit > .reg-g { color: #fff; margin-top: 18px; } .reg-unit > .reg-g em { color: #eaf6f1; font-style: normal; }
-.reg-unit > .reg-g .plb { background: #fff; color: var(--ink); } .reg-unit > .reg-g:first-of-type { margin-top: 0; }
+.reg-unit > .reg-g .plb { padding: 3px 9px; border-radius: 4px; background: #fff; color: var(--ink); } .reg-unit > .reg-g:first-of-type { margin-top: 0; }
 a.reg-tile { --cb: linear-gradient(90deg, #12a5dd 0 25%, #e6348b 25% 50%, #ffd21f 50% 75%, #1d2320 75%); border-radius: 3px; background: var(--cb) right 13px bottom 12px / 40px 7px no-repeat, #fffefb; box-shadow: 0 6px 14px -5px rgba(2, 20, 15, .6); transition: transform .16s ease-out, box-shadow .16s ease-out; }
 a.reg-tile:hover { background: var(--cb) right 13px bottom 12px / 40px 7px no-repeat, #fffefb; transform: translateY(-3px); box-shadow: 0 14px 22px -8px rgba(2, 20, 15, .7); }
 .reg-tile > .art { background: var(--tint); }

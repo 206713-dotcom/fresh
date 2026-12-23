@@ -43,7 +43,7 @@
     var g = /^y20\d\d(?:-(?:l(\d+)|([a-z0-9]+)))?/.exec(h);
     if (g) return g[1] ? LECTURE[g[1]] || 'papers' : g[2] ? groupKey(g[2]) || '' : 'packnet';
     if (/key-notes/.test(href)) return 'book';
-    var p = h.replace(/^lesson\//, '').replace(/^exam$|^mocks?$/, 'exams').replace(/^practice/, 'practise').replace(/^workshop/, 'lab').split('/');
+    var p = h.replace(/^lesson\//, '').replace(/^exam$|^mocks?$/, 'exams').replace(/^practice/, 'practise').replace(/^workshop/, 'lab').replace(/^lessons$/, 'learn').split('/');
     if (LESSON[p[0]]) return LESSON[p[0]];
     if (p[0] === 'practise' && (p[1] === 'mcq' || p[1] === 'cards') && LESSON[p[2]]) return LESSON[p[2]];
     if (p[0] === 'practise' && /^mocks?$/.test(p[1] || '') && p[2]) return { a: 'crate', b: 'radio', c: 'figure', d: 'model' }[p[2].slice(-1)] && /^p1/.test(p[2]) ? { a: 'crate', b: 'radio', c: 'figure', d: 'model' }[p[2].slice(-1)] : { a: 'dovetail', b: 'drill', c: 'forms' }[p[2].slice(-1)] || 'paperexam';
