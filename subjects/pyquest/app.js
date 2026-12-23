@@ -4,7 +4,7 @@ import {EXTRA_EXERCISES} from './lesson-practice.js?v=4';
 import {lessonPreview, challengePreview} from './task-visuals.js?v=2';
 import {explainError, outputDifference, onlyPrintsLiterals, oddOutput} from './py-errors.js?v=2';
 import {TOPICS, BUILDS_ON} from './course-map.js?v=1';
-import {pseudoView, initPseudo} from './pseudocode-ui.js?v=3';
+import {pseudoView, initPseudo} from './pseudocode-ui.js?v=4';
 import {art, pic, watchPictures, UNIT_ART, TOPIC_ART, lessonArt, questArt} from './pq-art.js?v=1';
 import {codeHTML, paintEditor, typing} from './pq-look.js?v=1';
 // Keep existing questions at the same positions so prior progress remains valid.
@@ -21,7 +21,7 @@ import {TOPICS as LEVEL_TOPICS, QUESTIONS as LEVEL_QUESTIONS, TOTAL as LEVEL_TOT
 import {startLevelTest, stopLevelTest, levelTestState, beginLevelTest, finishLevelTest, getAILevelAdvice, readDraft, writeDraft} from './level-test.js';
 import {RARITIES,SLOTS,CRATES,ITEMS,slotBuff,checkpointQuestions} from './game-items.js';
 import {startGame,stopGame,gameState,awardProgress,awardCheckpoint,openCrate,sellGear,equipItem,removeEquipment} from './game-state.js?v=open1';
-import {avatarHTML,gameShopHTML,checkpointHTML,teamGamesHTML} from './game-ui.js?v=look1';
+import {avatarHTML,gameShopHTML,checkpointHTML,teamGamesHTML} from './game-ui.js?v=look2';
 import {startDirectory,stopDirectory,directoryState,setDirectoryOptIn,syncDirectoryName} from './student-discovery.js';
 import {startTeams,stopTeams,teamState,createRoom,joinRoomByCode,answerRoom,claimTeamReward} from './team-rooms.js?v=open1';
 import {startRoster,stopRoster,rosterState,syncStudentStats} from './staff-roster.js';
@@ -35,17 +35,19 @@ const $ = id => document.getElementById(id);
 const escapeHTML = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const defaults = () => ({xp:0,completed:[],questDone:[],quizCorrect:[],igcseCorrect:[],runs:0,drafts:{},labCode:'print("Hello, Python!")'});
 const studyMenu = [
-  ['learn','▤','Lessons'],['lab','›_','Code Lab'],['pseudo','≔','Pseudocode'],['leveltest','◎','Level Test'],
-  ['quests','◇','Challenges'],['quiz','?','Quick Quiz']
+  ['learn','Lessons'],['lab','Code Lab'],['pseudo','Pseudocode'],['quests','Challenges'],['quiz','Quick Quiz'],['leveltest','Level test']
 ];
-const localMenu = [['home','⌂','Home'],...studyMenu,['game','◈','Game Zone'],['account','○','Local profile']];
-const igcseSite = '../igcse-cs/';
+const localMenu = [['home','Home'],...studyMenu,['game','Game Zone'],['account','Profile and backup']];
+const computerScience = '../computer-science.html', igcseSite = '../igcse-cs/';
 const schoolMenu = [
-  ['home','⌂','Home'],['announcements','◷','Announcements'],...studyMenu,
-  ['game','◈','Game Zone'],['leaderboard','≡','Leaderboard'],['friends','○','Friends'],
-  ['staff','✉','Teachers'],['help','?','Ask admin'],['account','○','Account']
+  ['home','Home'],['announcements','Announcements'],...studyMenu,
+  ['game','Game Zone'],['leaderboard','Leaderboard'],['friends','Friends'],
+  ['staff','Teachers'],['help','Ask admin'],['account','Account']
 ];
-const staffMenu = [['admin','▤','Admin dashboard'],['account','○','Account']];
+const staffMenu = [['admin','Admin dashboard'],['account','Account']];
+// The bar holds the six study pages; on a phone the first four of PHONE_TABS are along the bottom. Everything else is in the Menu.
+const BAR = studyMenu.map(([id]) => id);
+const PHONE_TABS = ['learn','lab','pseudo','quiz'];
 const onlineHint=localPreview?'':' <button type="button" class="btn btn-quiet" data-action="ai-hint">AI hint (optional)</button><div id="ai-response"></div>';
 const achievementFields={lesson:'completed',quest:'questDone',quiz:'quizCorrect',igcse:'igcseCorrect'};
 let user = null;
@@ -77,6 +79,8 @@ let page = 'home';
 let gameTab='closet', selectedCrate='helmet', selectedRoom=null;
 let checkpointGroup=0, checkpointAnswers=Array(8).fill(null), checkpointResult=null, checkpointBusy=false;
 let learnTopic='', learnSearch='';
+let menuOpen=false;
+let lessonPane='notes'; // on a phone a lesson shows its notes or its exercises, one at a time
 let activeExercise=0;
 let lessonIndex = 0;
 let labSelection = 'free';
@@ -431,9 +435,39 @@ function markPracticeStep(id,step){
 
 function menuItems(){return adminRole?staffMenu:localPreview?localMenu:schoolMenu;}
 function activeSection(){return ({lesson:'learn',checkpoint:'learn',quest:'quests'})[page]||page;}
-function navLink(id,title){
+function navLink(id,title,cls=''){
   const active=activeSection()===id;
-  return `<a href="#${id}" data-nav="${id}" ${active?'class="on" aria-current="page"':''}>${title}</a>`;
+  return `<a href="#${id}" data-nav="${id}" class="${cls}${active?' on':''}"${active?' aria-current="page"':''}>${title}</a>`;
+}
+const TAB_ICONS={
+  learn:'<path d="M5 4.5h6.2v15H5zM12.8 4.5H19v15h-6.2z"/>',lab:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.500 5.500l-3 13"/>',
+  pseudo:'<path d="M6 4h12v16H6zM9 9h6M9 12.500h6M9 16h3.500"/>',quiz:'<circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2.100c-.8.400-1.100.9-1.100 1.700M12 16.300v.1"/>',
+  menu:'<path d="M4.500 7h15M4.500 12h15M4.500 17h15"/>'
+};
+const tabIcon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TAB_ICONS[id]}</svg>`;
+// The Menu: what is not in the bar (and, on a phone, not along the bottom), under short headings.
+function menuHTML(items){
+  const has=id=>items.find(item=>item[0]===id);
+  const row=id=>{
+    const item=has(id);if(!item)return '';
+    const cls=BAR.includes(id)?'in-bar'+(PHONE_TABS.includes(id)?' in-tabs':''):'';
+    if(id==='game')return navLink(id,`${item[1]}<small><span id="xp-total">${totalXp()} XP</span> · <span id="coin-total">${Number(gameState().wallet?.coins||0)} <span>GIS Points</span></span></small>`,cls);
+    return navLink(id,item[1],cls);
+  };
+  const group=(title,ids,cls='')=>{const rows=ids.map(row).join('');return rows?`<div class="gn-group ${cls}"><p>${title}</p>${rows}</div>`:'';};
+  return `<div class="gn-panel" id="pq-menu" ${menuOpen?'':'hidden'}>
+    ${adminRole?group('Staff',['admin','account']):group('Start',['home'])+group('Practise',['quests','leveltest'],'in-bar')+group('Play',['game','leaderboard','friends'])+
+      group('Yours',['account'])+group('School',['announcements','staff','help'])}
+    <div class="gn-group"><p>More on Fresh</p><a href="${computerScience}">Computer Science</a><a href="../../#subjects">All subjects</a></div>
+  </div>`;
+}
+function totalXp(){return data.xp+Number(gameState().wallet?.bonusXp||0);}
+function setMenu(open,focus=false){
+  menuOpen=open;
+  const panel=$('pq-menu');if(!panel)return;
+  panel.hidden=!open;
+  document.querySelectorAll('[data-action="menu"]').forEach(button=>button.setAttribute('aria-expanded',String(open)));
+  if(focus)[...document.querySelectorAll('[data-action="menu"]')].find(button=>button.offsetParent)?.focus();
 }
 const themeIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></g><path class="i-moon" d="M19.6 14.7A7.6 7.6 0 0 1 9.3 4.4a7.7 7.7 0 1 0 10.3 10.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
 function themeButton(){
@@ -441,8 +475,7 @@ function themeButton(){
   return `<button type="button" class="gn-ic" data-pq-theme aria-pressed="${light}" aria-label="White screen" title="White screen">${themeIcon}</button>`;
 }
 function authUI(){
-  if(localPreview)return `<button class="profile-button" type="button" data-nav="account" aria-label="${escapeHTML(user.label)}"><span class="profile-initial" aria-hidden="true">○</span><span>${escapeHTML(user.label)}</span></button>`;
-  return `<div class="user-info"><span class="avatar" aria-hidden="true">${adminRole?"A":"S"}</span><span class="user-name">${escapeHTML(adminRole?.displayName || socialState().profile?.nickname || "Student")}</span><button class="logout" data-action="logout" type="button">Sign out</button></div>`;
+  return localPreview?'':`<button class="logout" data-action="logout" type="button">Sign out</button>`;
 }
 function loginGate(){
   if(!authReady)return `<div class="login-wrap"><section class="login-box"><img src="assets/garden-international-school-logo.png" alt="School crest"><h1>PyQuest</h1><p>Checking account…</p></section></div>`;
@@ -485,44 +518,43 @@ async function submitAuthForm(event){
 }
 
 function render(){
-  if (user && page === 'home' && current?.context === 'home') return;
   waitingInput = null;   // a redraw replaces the output, and with it any box input() was waiting in
   // the Pseudocode page keeps its own state: redrawing it while someone types would move the caret
   if (user && page === 'pseudo' && $('ps-code')) return;
   if(!user){$('app').innerHTML=loginGate();return;}
   const menus=menuItems();
   const rootPage=adminRole?'admin':'home';
-  const links=menus.filter(([id])=>id!==rootPage&&id!=='account');
-  const totals=adminRole?'<span class="tag">Approved admin</span>':`<span id="sync-status" class="sync-status ${cloudStatus}" role="status" aria-live="polite">${statusLabel()}</span>${cloudStatus==='error'?'<button type="button" class="retry-sync" data-action="retry-sync">Retry</button>':''}<span class="xp" id="xp-total">${data.xp+Number(gameState().wallet?.bonusXp||0)} XP</span><span class="xp coins-top" id="coin-total">${Number(gameState().wallet?.coins||0)} <span>GIS Points</span></span>`;
-  $('app').innerHTML=`<div class="layout workspace-layout pq-shell">
+  const section=activeSection();
+  const sync=localPreview?'':`<span id="sync-status" class="sync-status ${cloudStatus}" role="status" aria-live="polite">${statusLabel()}</span>${cloudStatus==='error'?'<button type="button" class="retry-sync" data-action="retry-sync">Retry</button>':''}`;
+  const menuButton=(cls,html)=>`<button type="button" class="${cls}" data-action="menu" aria-controls="pq-menu" aria-expanded="${menuOpen}">${html}</button>`;
+  $('app').innerHTML=`<div class="pq-shell">
   <nav class="gn" aria-label="PyQuest"><div class="gn-in">
-    <a class="gn-home" href="#${rootPage}" data-nav="${rootPage}">PyQuest</a>
-    <div class="gn-links">${links.map(([id,,title])=>navLink(id,title)).join('')}</div>
-    <div class="gn-tools">${totals}${themeButton()}${authUI()}</div>
+    <a class="gn-home" href="#${rootPage}" data-nav="${rootPage}"${section===rootPage?' aria-current="page"':''}>PyQuest</a>
+    <div class="gn-links">${menus.filter(([id])=>BAR.includes(id)).map(([id,title])=>navLink(id,title)).join('')}</div>
+    <div class="gn-tools">${sync}${authUI()}${themeButton()}${menuButton('gn-menu'+(BAR.includes(section)||section==='home'?'':' on'),'Menu<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.600 6 7.600l3-3" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg>')}</div>
+    ${menuHTML(menus)}
   </div></nav>
-  <main class="main"><div class="page page-${page}">${page==='admin'?adminView():page==='account'?accountView():page==='help'?helpView():page==='game'?gameZoneView():page==='staff'?staffChatStudentView():page==='checkpoint'?checkpointHTML(checkpointGroup,LESSONS,checkpointAnswers,checkpointResult,unitLessonsDone(checkpointGroup)):page==='announcements'?announcementsView():page==='home'?homeView():page==='learn'?learnView():page==='lesson'?lessonView():page==='quests'?questsView():page==='leaderboard'?leaderboardView():page==='leveltest'?levelTestView():page==='quest'?questView():page==='lab'?labView():page==='pseudo'?pseudoView():page==='quiz'?quizView():friendsView()}</div></main>
+  <main class="main"><div class="page page-${page}">${page==='admin'?adminView():page==='account'?accountView():page==='help'?helpView():page==='game'?gameZoneView():page==='staff'?staffChatStudentView():page==='checkpoint'?checkpointHTML(checkpointGroup,LESSONS,checkpointAnswers,checkpointResult,unitLessonsDone(checkpointGroup),courseUnitTitles[checkpointGroup]):page==='announcements'?announcementsView():page==='home'?homeView():page==='learn'?learnView():page==='lesson'?lessonView():page==='quests'?questsView():page==='leaderboard'?leaderboardView():page==='leveltest'?levelTestView():page==='quest'?questView():page==='lab'?labView():page==='pseudo'?pseudoView():page==='quiz'?quizView():friendsView()}</div></main>
+  ${adminRole?'':`<nav class="gn-tabs" aria-label="Main pages">${PHONE_TABS.map(id=>navLink(id,tabIcon(id)+`<span>${{learn:'Lessons',lab:'Code Lab',pseudo:'Pseudocode',quiz:'Quiz'}[id]}</span>`)).join('')}${menuButton(PHONE_TABS.includes(section)||section==='home'?'':'on',tabIcon('menu')+'<span>Menu</span>')}</nav>`}
   </div>`;
   paintEditor();
-  const on=document.querySelector('.gn-links .on');
-  if(on){const bar=on.parentElement;bar.scrollLeft=Math.max(0,on.offsetLeft-bar.clientWidth/2+on.offsetWidth/2);}
 }
-function workedExample(index, label = 'Worked example') {
-  const example = String(LESSONS[index].example ?? '');
-  const runnable = example && index < fixedLessonCount;
+// A lesson's examples: the first, the second (Go deeper) and, in a few lessons, a third. Each runs where it stands.
+function lessonExamples(l){const d=LESSON_DEPTH[l.id];return [l.example,d?.worked,d?.more?.code].map(code=>String(code??''));}
+function workedExample(l, n, title) {
+  const code = lessonExamples(l)[n];
+  if (!code) return '';
   return `<figure class="course-example">
-    <figcaption class="course-example-caption"><span>${escapeHTML(label)}</span><code>example.py</code></figcaption>
-    <pre tabindex="0" aria-label="Python example code"><code>${example.split('\n').map((line, i) =>
-      `<span class="example-line"><span class="example-number" aria-hidden="true">${i + 1}</span><span>${codeHTML(line)}</span></span>`).join('\n')}</code></pre>
-    ${example ? `<div class="course-example-footer"><span>Python 3</span><div class="example-controls">
-      <button type="button" data-copy-example="${index}">Copy code</button>
-      ${runnable ? `<button type="button" class="example-run" data-run-example="${index}"><span aria-hidden="true">▷</span> Run example</button><button type="button" id="stop-code" data-action="stop-code" hidden>Stop</button>` : ''}
-    </div></div>` : ''}
-    ${runnable ? '<div class="example-result"><span>Output</span><div id="output" class="example-output" role="status">Ready to run.</div></div>' : ''}
+    <figcaption><h3>${title}</h3><span class="example-controls">
+      <button type="button" data-copy-example="${n}">Copy</button>
+      <button type="button" class="example-run" data-run-example="${n}"><span aria-hidden="true">▷</span> Run</button></span></figcaption>
+    <pre class="sample" tabindex="0" aria-label="${title}">${codeHTML(code)}</pre>
+    <div class="example-result" hidden><span>Output</span><div id="example-output-${n}" class="example-output" role="status"></div></div>
   </figure>`;
 }
 
-async function copyExample(index) {
-  const example = LESSONS[index]?.example;
+async function copyExample(n) {
+  const example = lessonExamples(LESSONS[lessonIndex])[n];
   if (!example) return;
   try {
     await navigator.clipboard.writeText(example);
@@ -534,101 +566,65 @@ async function copyExample(index) {
 
 function courseProgress() {
   const completed = visibleCompleted();
-  return `<div class="course-progress">
-    <div><strong>Course progress</strong><span>${completed} of ${LESSONS.length} lessons done</span></div>
-    <progress max="${LESSONS.length}" value="${completed}" aria-label="Lessons completed"></progress>
-  </div>`;
+  return `<div class="course-progress"><progress max="${LESSONS.length}" value="${completed}" aria-label="Lessons completed"></progress><span>${completed} of ${LESSONS.length} lessons done</span></div>`;
 }
 
+const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.300 2.800 2.800L12 5.600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function lessonRow(index, recommended) {
   const lesson = LESSONS[index];
   const done = data.completed.includes(lesson.id);
   const next = recommended === index && !done;
   const passed = practiceMarks(lesson.id).filter(Boolean).length;
-  const status = done ? 'Done' : next ? 'Up next' : passed ? `${passed} of 3 done` : `${lesson.minutes} min`;
-  return `<li><button type="button" class="course-lesson-row${next ? ' recommended' : ''}${done ? ' is-done' : ''}" data-lesson="${index}" ${next ? 'aria-current="step"' : ''}>
-      ${pic(lessonArt(lesson.id), 'course-lesson-art')}
-      <span class="course-lesson-number" aria-hidden="true">${index + 1}</span>
-      <span class="course-lesson-title">${escapeHTML(lesson.title)}</span>
-      <span class="course-lesson-status${done ? ' done' : ''}">${status}</span>
-      <span class="course-lesson-arrow" aria-hidden="true">→</span>
-    </button></li>`;
-}
-function courseLessonRows(from, end, recommended) {
-  const rows = LESSONS.slice(from, end).map((_, offset) => lessonRow(from + offset, recommended)).join('');
-  return `<ol class="course-lesson-list" start="${from + 1}">${rows}</ol>`;
+  const status = done ? '<span class="visually-hidden">Done</span>' : next ? 'Up next' : passed ? `${passed} of 3` : `${lesson.minutes} min`;
+  return `<li><a href="#lesson/${encodeURIComponent(lesson.id)}" class="pq-row${next ? ' next' : ''}${done ? ' done' : ''}" data-lesson="${index}" ${next ? 'aria-current="step"' : ''}>
+      <i>${done ? tick : ''}</i><b>${index + 1}</b><span>${escapeHTML(lesson.title)}</span><small>${status}</small></a></li>`;
 }
 
-// Four lessons and the checkpoint, filled in as they are done.
-function unitDots(unit) {
-  return `<span class="pq-dots" aria-hidden="true">${LESSONS.slice(unit.from, unit.end).map(l => `<i class="${data.completed.includes(l.id) ? 'on' : ''}"></i>`).join('')}<b class="${unit.passed ? 'on' : ''}"></b></span>`;
-}
-// The top of a page: the title and words given, with an object on the right.
+// The top of a page: its title and one line, with its object on the right.
 function pageHead(name, html, cls = '') {
-  return `<div class="page-head pq-top ${cls}">${html}${pic(name, 'pq-top-art')}</div>`;
+  return `<header class="pq-head ${cls}"><div class="pq-head-in"><div>${html}</div>${name ? pic(name, 'pq-head-art') : ''}</div></header>`;
 }
-function unitCheckpoint(unit) {
-  const [description, action] = unit.passed ? ['Passed', 'Try it again'] :
-    unit.ready ? ['Get at least 6 of the 8 questions right to pass.', 'Take checkpoint'] :
-    ['Eight questions. Try them now for practice; a pass counts once the four lessons are done.', 'Try the questions'];
-  return `<div class="unit-checkpoint${unit.ready ? ' ready' : ''}${unit.passed ? ' passed' : ''}">
-    ${pic(unit.passed ? 'trophy' : 'quiz', 'unit-checkpoint-art')}<div><strong>Checkpoint ${unit.group + 1}</strong><small>${description}</small></div>
-    <button type="button" class="btn ${unit.ready ? 'btn-primary' : 'btn-light'}" data-checkpoint="${unit.group}">${action} <span aria-hidden="true">→</span></button>
-  </div>`;
+function checkpointRow(unit) {
+  const status = unit.passed ? '<span class="visually-hidden">Passed</span>' : unit.ready ? 'Ready' : '8 questions';
+  return `<li><a href="#checkpoint/${unit.group}" class="pq-row check${unit.ready ? ' next' : ''}${unit.passed ? ' done' : ''}" data-checkpoint="${unit.group}"><i>${unit.passed ? tick : ''}</i><b aria-hidden="true">?</b><span>Checkpoint ${unit.group + 1}</span><small>${status}</small></a></li>`;
 }
 
 function homeView() {
-  const {checkpoint, lesson: next, current} = coursePlan();
+  const {units, checkpoint, lesson: next, current} = coursePlan();
   const lesson = LESSONS[next];
   const name = localPreview ? '' : socialState().profile?.nickname;
-  const reviewing = visibleCompleted() === LESSONS.length;
+  const done = visibleCompleted();
+  const reviewing = done === LESSONS.length;
   const carryOn = carryOnIndex(checkpoint ? -1 : next);
-  const started = data.drafts[lesson.id] != null || practiceMarks(lesson.id).some(Boolean);
-  const lessonAction = reviewing ? 'Review lesson' : started ? 'Resume lesson' : 'Start lesson';
-  const intro = lesson.id === 'hello' ? 'Write your first line of Python and see what it prints.' :
-    (String(lesson.description ?? '').match(/^.+?[.!?](?=\s|$)/)?.[0] || lesson.tagline);
-  const units = courseUnits();
-  const tool = (cls, name, title, note, target) => `<${target.startsWith('#') ? 'button type="button" data-nav="' + target.slice(1) + '"' : 'a href="' + target + '"'} class="home-tool ${cls}">${pic(name)}<span><strong>${title}</strong><small>${note}</small></span></${target.startsWith('#') ? 'button' : 'a'}>`;
-  return `<div class="course-page-head pq-home-head">
-    <section class="home-overview" aria-labelledby="home-next-title">
+  const started = lessonStarted(lesson.id);
+  const test = levelTestState().attempt?.status;
+  const intro = checkpoint ? `You’ve finished all four lessons in ${escapeHTML(checkpoint.title)}. Get 6 of 8 questions right to pass.` :
+    lesson.id === 'hello' ? 'Write your first line of Python and see what it prints.' :
+    escapeHTML(String(lesson.description ?? '').match(/^.+?[.!?](?=\s|$)/)?.[0] || lesson.tagline);
+  const tool = (art, title, note, target) => `<a class="pq-tool" href="#${target}" data-nav="${target}">${pic(art)}<span><strong>${title}</strong><small>${note}</small></span></a>`;
+  return `<header class="pq-head pq-home"><div class="pq-head-in"><div>
       <h1>${name ? `Welcome, ${escapeHTML(name)}.` : 'Learn Python.'}</h1>
-      <p class="course-label">${checkpoint ? `${escapeHTML(checkpoint.title)} · 8 questions` : `Lesson ${next + 1} of ${LESSONS.length} · ${lesson.minutes} min`}</p>
-      <h2 id="home-next-title">${checkpoint ? `Checkpoint ${checkpoint.group + 1}` : escapeHTML(lesson.title)}</h2>
-      <p class="home-intro-description">${checkpoint ? 'You’ve finished all four lessons in this unit. Get 6 of 8 questions right to pass.' : escapeHTML(intro)}</p>
-      <div class="home-actions">
-        <button type="button" class="btn btn-primary" ${checkpoint ? `data-checkpoint="${checkpoint.group}"` : `data-lesson="${next}"`}>${checkpoint ? 'Take checkpoint' : lessonAction} <span aria-hidden="true">→</span></button>
-        <button type="button" class="btn btn-light" data-nav="learn">All lessons</button>
-      </div>
-      ${carryOn < 0 ? '' : `<button type="button" class="text-link home-carry-on" data-lesson="${carryOn}">Or carry on with Lesson ${carryOn + 1}: ${escapeHTML(LESSONS[carryOn].title)} <span aria-hidden="true">→</span></button>`}
+      <p>${intro}</p>
+      ${checkpoint ? `<button type="button" class="btn btn-primary" data-checkpoint="${checkpoint.group}">Take checkpoint ${checkpoint.group + 1}</button>` :
+        `<button type="button" class="btn btn-primary" data-lesson="${next}">${reviewing ? 'Review' : started ? 'Carry on with' : 'Start'} Lesson ${next + 1}: ${escapeHTML(lesson.title)}</button>`}
+      ${done || test === 'completed' ? '' : `<p class="pq-aside">Know some Python already? <a href="#leveltest" data-nav="leveltest">${test === 'started' ? 'Finish your level test' : 'Take the level test'}</a></p>`}
       ${courseProgress()}
-    </section>
-    <div class="pq-scene${typing()}" aria-hidden="true">
-      ${pic('wheel', 's-wheel')}${pic('cabinet', 's-cabinet')}<div class="s-laptop">${art('laptop')}</div>${pic('box', 's-box')}${pic('machine', 's-machine')}
-    </div>
-  </div>
-  <section class="home-lessons">
-    <div class="section-head"><h2>${escapeHTML(current?.title ?? 'School lessons')}</h2></div>
-    <div class="home-unit">
-      ${checkpoint ? workedExample(checkpoint.end - 1, 'From this unit') : workedExample(next)}
-      ${courseLessonRows(current?.from ?? fixedLessonCount, current?.end ?? LESSONS.length, checkpoint ? null : next)}
-      ${current ? unitCheckpoint(current) : ''}
+    </div><div class="pq-laptop${typing()}" aria-hidden="true">${art('laptop')}</div></div></header>
+  ${carryOn < 0 ? '' : `<a class="pq-carry" href="#lesson/${encodeURIComponent(LESSONS[carryOn].id)}" data-lesson="${carryOn}">${pic(lessonArt(LESSONS[carryOn].id))}<span><small>Carry on where you stopped</small><strong>Lesson ${carryOn + 1}: ${escapeHTML(LESSONS[carryOn].title)}</strong></span><i aria-hidden="true">→</i></a>`}
+  <section aria-labelledby="home-course">
+    <h2 id="home-course">The course</h2>
+    <ol class="pq-units">${units.map(unit => `<li><button type="button" class="pq-unit${unit === current ? ' now' : ''}" data-unit="${unit.group}">${pic(UNIT_ART[unit.group] ?? 'laptop')}<strong>${unit.group + 1}. ${escapeHTML(unit.title)}</strong><small>${unit.passed ? 'Checkpoint passed' : unit.completed ? `${unit.completed} of ${LESSONS_PER_CHECKPOINT} lessons done` : `Lessons ${unit.from + 1} to ${unit.end}`}</small><progress max="${LESSONS_PER_CHECKPOINT + 1}" value="${unit.completed + (unit.passed ? 1 : 0)}" aria-hidden="true"></progress></button></li>`).join('')}</ol>
+  </section>
+  <section aria-labelledby="home-practice">
+    <h2 id="home-practice">Practise</h2>
+    <div class="pq-tools">
+      ${tool('laptop', 'Code Lab', 'Write and run your own Python', 'lab')}
+      ${tool('clipboard', 'Pseudocode', 'Run Cambridge 0478 and 9618 pseudocode', 'pseudo')}
+      ${tool('safe', 'Challenges', `${data.questDone.length} of ${QUESTS.length} cleared`, 'quests')}
+      ${tool('quiz', 'Quick Quiz', `${QUIZZES.length} questions`, 'quiz')}
     </div>
   </section>
-  <section class="pq-course" aria-labelledby="home-course"><div>
-    <h2 id="home-course">All lessons</h2>
-    <ol>${units.map(unit => `<li><button type="button" class="${unit === current ? 'now' : ''}${unit.passed ? ' passed' : ''}" data-unit="${unit.group}">${pic(UNIT_ART[unit.group] ?? 'laptop')}<strong>${escapeHTML(unit.title)}</strong>${unitDots(unit)}<span class="visually-hidden">${unit.completed} of ${LESSONS_PER_CHECKPOINT} lessons done</span></button></li>`).join('')}</ol>
-  </div></section>
-  <section class="home-tools"><h2>Practice</h2><div class="home-tool-list">
-    ${tool('t-lab', 'laptop', 'Code Lab', 'Write and run your own Python', '#lab')}
-    ${homeLevelTestBanner()}
-    ${tool('t-pseudo', 'clipboard', 'Pseudocode', 'Cambridge 0478 and 9618, run line by line', '#pseudo')}
-    ${tool('t-quests', 'safe', 'Challenges', `${data.questDone.length} of ${QUESTS.length} cleared`, '#quests')}
-    ${tool('t-quiz', 'quiz', 'Quick Quiz', `${QUIZZES.length} questions`, '#quiz')}
-    ${tool('t-game', 'joystick', 'Game Zone', 'Team games, crates and your character', '#game')}
-    ${tool('t-topic', 'search', 'Revise one topic', 'Loops, lists, files and more: every lesson is open', '#learn')}
-    ${tool('t-cs', 'chip', 'IGCSE Computer Science', 'Notes and exam practice on its own site', igcseSite)}
-  </div></section>
-  ${localPreview?'':`<div class="section-head"><h2>School announcements</h2><button type="button" class="text-link" data-nav="announcements">See all →</button></div>${announcementCards(3)}`}`;
+  ${localPreview?'':`<section><h2>School announcements</h2>${announcementCards(3)}<button type="button" class="text-link" data-nav="announcements">See all</button></section>`}`;
 }
 function levelTestUpdated(){
   const status=levelTestState();
@@ -639,29 +635,21 @@ function levelTestUpdated(){
   }
   if(user && (page==='home'||page==='leveltest'||page==='learn'))render();
 }
-function homeLevelTestBanner(){
-  const t=levelTestState();
-  const finished=t.attempt?.status==='completed';
-  const underway=t.attempt?.status==='started';
-  return `<button type="button" class="home-tool t-level" data-nav="leveltest">${pic('gauge')}<span><strong>${finished?'Your study plan':underway?'Resume level test':'Find your starting level'}</strong><small>${finished?'Review your scores and lesson placement':underway?'Continue your saved attempt':'One-time diagnostic · 24 questions'}</small></span></button>`;
-}
 function levelTestView(){
   const t=levelTestState();
   if(t.loading)return `<div class="page-head"><div><h1>Your level test</h1><p>Checking your saved attempt…</p></div></div>`;
   if(t.error)return `<div class="page-head"><div><h1>Your level test</h1><p>Unable to check your one-time attempt.</p></div></div><section class="panel"><p class="feedback bad">${escapeHTML(t.error)}</p><button type="button" class="btn btn-light" data-nav="home">Back home</button></section>`;
   if(t.attempt?.status==='completed')return levelResultsView(t.attempt,t);
-  if(!t.attempt)return `<div class="level-intro pq-level"><div class="pq-level-copy"><span class="level-eyebrow">Your Python starting point</span><h1>Find your level. Find your path.</h1>
-    <p>24 quick questions across 6 topics. We'll use your answers to show what to study first.</p>
-    <div class="level-warning"><strong>One attempt per ${localPreview?'profile':'account'}.</strong> You can pause and resume until you submit. The result helps you pick lessons and carries no XP reward.</div>
-    <button type="button" class="btn btn-primary level-start" data-action="level-begin" ${levelBusy?'disabled':''}>${levelBusy?'Starting…':'Start level test →'}</button><p class="fineprint muted">About 12 to 15 minutes. ${localPreview?'Your result is saved in this browser.':'Your result is private to your account.'}</p>
-    </div>${pic('gauge','pq-level-art')}</div>
+  if(!t.attempt)return `${pageHead('gauge',`<h1>Find your level.</h1><p>24 quick questions on 6 topics, about 12 to 15 minutes. Your answers show what to study first.</p>
+      <button type="button" class="btn btn-primary level-start" data-action="level-begin" ${levelBusy?'disabled':''}>${levelBusy?'Starting…':'Start level test'}</button>`)}
+    <p class="level-warning"><strong>One attempt per ${localPreview?'profile':'account'}.</strong> You can pause and resume until you submit. The result helps you pick lessons and carries no XP reward. ${localPreview?'It is saved in this browser.':'It is private to your account.'}</p>
     <ul class="pq-topics">${LEVEL_TOPICS.map(x=>`<li>${pic(TOPIC_ART[x.id])}<strong>${escapeHTML(x.label)}</strong><span>${escapeHTML(x.focus)}</span></li>`).join('')}</ul>`;
   const index=Math.max(0,Math.min(LEVEL_TOTAL-1,levelQuestion));
   const question=LEVEL_QUESTIONS[index];
   const selected=levelAnswers[index];
   const done=levelAnswers.filter(x=>x!==null).length;
-  return `${pageHead(TOPIC_ART[question.topic],`<div><p class="course-label">One-time level test, in progress</p><h1>Question ${index+1} <span class="muted">/ ${LEVEL_TOTAL}</span></h1><p>${escapeHTML(LEVEL_TOPICS.find(x=>x.id===question.topic)?.label)}</p></div>`,'pq-top-small level-test-top')}
-    <div class="quiz-progress"><span class="level-progress-num">${done} answered</span></div>
+  return `${pageHead(TOPIC_ART[question.topic],`<h1>Level test</h1><p>${escapeHTML(LEVEL_TOPICS.find(x=>x.id===question.topic)?.label)}</p>`,'low')}
+    <div class="quiz-progress"><strong>Question ${index+1} of ${LEVEL_TOTAL}</strong><span>${done} answered</span></div>
     <div class="pq-segs" aria-hidden="true">${levelAnswers.map((x,i)=>`<i class="${i===index?'now':x!==null?'on':''}"></i>`).join('')}</div>
     <section class="panel level-question"><h2>${escapeHTML(question.q)}</h2><div class="level-choices">${question.a.map((option,n)=>`<button type="button" class="level-choice ${selected===n?'chosen':''}" data-level-choice="${n}" aria-pressed="${selected===n}"><span class="level-letter">${String.fromCharCode(65+n)}</span><span>${escapeHTML(option)}</span>${selected===n?'<span aria-hidden="true" class="level-chosen">✓</span>':''}</button>`).join('')}</div>
     <div class="level-controls"><button type="button" class="btn btn-light" data-action="level-prev" ${index===0?'disabled':''}>← Previous</button>${index<LEVEL_TOTAL-1?`<button type="button" class="btn btn-primary" data-action="level-next" ${selected===null?'disabled':''}>Next →</button>`:`<button type="button" class="btn btn-primary" data-action="level-finish" ${done!==LEVEL_TOTAL||levelBusy?'disabled':''}>${levelBusy?'Saving…':'Finish & save results →'}</button>`}</div>
@@ -677,15 +665,15 @@ function levelResultsView(attempt,t){
   const coach=localDiagnosticFeedback(scores);
   const advice=t.advice||(t.aiStatus==='built-in'?null:t.localAdvice)||null;
   const correct=verified?.correct??Number(attempt.correctCount||0);
-  return `${pageHead('gauge',`<div><p class="course-label">Level test completed, one attempt</p><h1>Your learning map</h1><p>Based on ${LEVEL_TOTAL} practice questions. You can revisit this page whenever you want.</p><p class="pq-count"><b>${correct}</b> of ${LEVEL_TOTAL} correct</p></div>`,'level-results-head')}
-    <section class="panel level-placement">${pic(lessonArt(recommended.id),'pq-place-art')}<span class="level-eyebrow">Your recommended starting point</span>
+  return `${pageHead('gauge',`<h1>Your study plan</h1><p>${correct} of ${LEVEL_TOTAL} correct in your level test. This page stays here for you to come back to.</p>`)}
+    <section class="panel level-placement">${pic(lessonArt(recommended.id))}<div><p>Start here</p>
       <h2>Lesson ${placement.index+1}: ${escapeHTML(recommended.title)}</h2>
       <p>${placement.index?`Your answers suggest you already know most of lessons 1–${placement.index}, so start here.`:'Your answers suggest starting at the beginning.'} Every lesson is open, so you can go anywhere you like.</p>
       ${placement.index?'<p class="fineprint muted">The lessons you skip are not marked as done and give no XP or GIS Points until you do their exercises.</p>':''}
-      <button type="button" class="btn btn-primary" data-level-lesson="${escapeHTML(recommended.id)}">Start Lesson ${placement.index+1} →</button>
-      <button type="button" class="btn btn-light" data-nav="learn">View all lessons</button>
-    </section>
-    <section class="panel level-results-panel"><h2>Your six topic scores</h2><p class="muted fineprint">Each area has 4 questions. These scores show where to start, not your ability or exam grade.</p><div class="level-score-grid">${LEVEL_TOPICS.map(topic=>{
+      <button type="button" class="btn btn-primary" data-level-lesson="${escapeHTML(recommended.id)}">Start Lesson ${placement.index+1}</button>
+      <button type="button" class="btn btn-light" data-nav="learn">All lessons</button>
+    </div></section>
+    <section class="panel level-results-panel"><h2>Your six topic scores</h2><p>Each area has 4 questions. These scores show where to start, not your ability or exam grade.</p><div class="level-score-grid">${LEVEL_TOPICS.map(topic=>{
       const score=Math.max(0,Math.min(4,Number(scores[topic.id]||0)));
       return `<div class="level-topic-row s${score}">${pic(TOPIC_ART[topic.id])}<div class="level-topic-head"><strong>${escapeHTML(topic.label)}</strong><span>${score}/4 · ${strengthLabel(score)}</span></div><div class="level-score-bar"><div style="width:${score/4*100}%"></div></div></div>`;
     }).join('')}</div></section>
@@ -693,7 +681,7 @@ function levelResultsView(attempt,t){
       <div class="level-plan-grid">${plan.map((item,i)=>{
         const topic=LEVEL_TOPICS.find(t=>t.id===item.topic);if(!topic)return '';
         const lesson=LESSONS.find(l=>l.id===item.lesson);
-        return `<article class="level-plan-card">${pic(TOPIC_ART[topic.id])}<h3>${escapeHTML(topic.label)}</h3><p>${escapeHTML(topic.focus)}</p>${lesson?`<button type="button" class="btn btn-primary btn-small" data-level-lesson="${escapeHTML(lesson.id)}">Study ${escapeHTML(lesson.title)} →</button>`:`<a class="btn btn-light btn-small" href="${igcseSite}">Explore this topic →</a>`}</article>`;
+        return `<article class="level-plan-card">${pic(TOPIC_ART[topic.id])}<h3>${escapeHTML(topic.label)}</h3><p>${escapeHTML(topic.focus)}</p>${lesson?`<button type="button" class="btn btn-primary btn-small" data-level-lesson="${escapeHTML(lesson.id)}">Study ${escapeHTML(lesson.title)}</button>`:`<a class="btn btn-light btn-small" href="${igcseSite}">Study this topic</a>`}</article>`;
       }).join('')}</div></section>
     <section class="panel level-ai"><div class="section-head"><div><h2>Study coach</h2><p class="muted">Practice suggestions based on your topic scores.</p></div></div>
       <p class="level-ai-summary">${escapeHTML(coach.summary)}</p><div class="level-ai-tips">${coach.steps.map(x=>`<p><strong>${escapeHTML(LEVEL_TOPICS.find(t=>t.id===x.topic)?.label||'Study tip')}:</strong> ${escapeHTML(x.reason)}</p>`).join('')}</div>
@@ -773,45 +761,31 @@ function leaderboardView(){
   ${board.loading?'<p class="muted">Loading scores…</p>':rows}</section>
   <p class="fineprint muted">Weekly XP starts after joining. Weekly scores reset on Monday (Malaysia time). Scores reflect completed in-app activities, not exam marks. Ranks show the top 25 among up to 250 participants.</p>`;
 }
+// Every lesson on one page: sixteen units of four. On a phone the units fold, with the one to do next open.
+const phone = matchMedia('(max-width: 720px)');
+phone.addEventListener('change', () => { if (user && page === 'learn') render(); });
 function learnView() {
   const {units, checkpoint, lesson, current} = coursePlan();
-  const previous = $('app').querySelectorAll?.('.course-unit') ?? [];
-  const unitsHTML = units.map(unit => {
+  const unitHTML = unit => {
     const recommended = unit === current;
-    const old = previous[unit.group];
-    const open = old && old.open !== (old.dataset.recommended === 'true') ? old.open : recommended;
-    const status = unit.passed ? 'Checkpoint passed' : unit.ready ? 'Checkpoint ready' :
-      unit.optional ? 'Optional after your level test' : `${unit.completed} of ${LESSONS_PER_CHECKPOINT} done`;
-    return `<details class="course-unit${unit.passed ? ' passed' : ''}" data-recommended="${recommended}" ${open ? 'open' : ''}>
-      <summary ${recommended ? 'id="current-course-unit"' : ''}>
-        ${pic(UNIT_ART[unit.group] ?? 'laptop', 'course-unit-art')}
-        <span class="course-unit-index">${unit.group + 1}</span>
-        <span class="course-unit-title"><strong>${escapeHTML(unit.title)}</strong><small>Lessons ${unit.from + 1}–${unit.end}</small></span>
-        ${unitDots(unit)}
-        <span class="course-unit-status">${status}</span>
-        <span class="course-unit-chevron" aria-hidden="true"></span>
-      </summary>
-      <div class="course-unit-content">
-        ${courseLessonRows(unit.from, unit.end, checkpoint ? null : lesson)}
-        ${unitCheckpoint(unit)}
-      </div>
-    </details>`;
-  }).join('');
-  return `<div class="course-page-head pq-learn-head">
-    <div><h1>Python learning path</h1><p>New to Python? Follow the lessons in order. Revising? Open any lesson you need.</p>${courseProgress()}</div>
-    <div class="pq-shelf" aria-hidden="true">${['machine', 'cabinet', 'wheel'].map(n => pic(n)).join('')}</div>
-  </div>
+    const id = `unit-${unit.group + 1}`;
+    const status = unit.optional ? 'Optional' : `${unit.completed} of ${LESSONS_PER_CHECKPOINT}`;
+    const head = `${pic(UNIT_ART[unit.group] ?? 'laptop')}<h2>${unit.group + 1}. ${escapeHTML(unit.title)}</h2><small${unit.optional ? ' title="Optional after your level test"' : ''}>${status}</small>`;
+    const rows = `<ol>${LESSONS.slice(unit.from, unit.end).map((_, i) => lessonRow(unit.from + i, checkpoint ? null : lesson)).join('')}${checkpointRow(unit)}</ol>`;
+    const cls = `course-unit${recommended ? ' now' : ''}`;
+    return phone.matches ? `<details class="${cls}" id="${id}" ${recommended || $(id)?.open ? 'open' : ''}><summary>${head}</summary>${rows}</details>` :
+      `<section class="${cls}" id="${id}"><div class="course-unit-top">${head}</div>${rows}</section>`;
+  };
+  return `${pageHead('', `<h1>Lessons</h1><p>New to Python? Follow them in order. Revising? Open any lesson you need.</p>${courseProgress()}`)}
   <section class="lesson-find" aria-label="Find a lesson">
-    <label for="lesson-search">Find a lesson</label>
-    <input id="lesson-search" type="search" value="${escapeHTML(learnSearch)}" placeholder="Search: files, while, sorting" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <input id="lesson-search" type="search" aria-label="Find a lesson" value="${escapeHTML(learnSearch)}" placeholder="Find a lesson: files, while, sorting" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div class="topic-chips" role="group" aria-label="Topics to revise">${TOPICS.map(([id, name]) =>
       `<button type="button" data-topic="${id}" aria-pressed="${learnTopic === id}">${name}</button>`).join('')}</div>
     <div id="lesson-results">${lessonResults()}</div>
   </section>
   <div id="course-list" ${learnTopic || learnSearch.trim() ? 'hidden' : ''}>
-  ${current?.group > 0 ? `<button type="button" class="text-link current-unit-link" data-jump-target="current-course-unit">Jump to unit ${current.group + 1} <span aria-hidden="true">↓</span></button>` : ''}
-  <section class="course-path" aria-label="Course units">${unitsHTML}</section>
-  ${LESSONS.length > fixedLessonCount ? `<section class="school-lessons"><h2>School lessons</h2>${courseLessonRows(fixedLessonCount, LESSONS.length, checkpoint ? null : lesson)}</section>` : ''}
+    <div class="course-path">${units.map(unitHTML).join('')}</div>
+  ${LESSONS.length > fixedLessonCount ? `<section class="course-unit"><div class="course-unit-top"><h2>School lessons</h2></div><ol>${LESSONS.slice(fixedLessonCount).map((_, i) => lessonRow(fixedLessonCount + i, checkpoint ? null : lesson)).join('')}</ol></section>` : ''}
   </div>`;
 }
 // The lessons for the chosen topic, or those the search finds: a word in the title first.
@@ -830,7 +804,7 @@ function foundLessons() {
 function lessonResults() {
   if (!learnTopic && !learnSearch.trim()) return '';
   const found = foundLessons();
-  return found.length ? `<ol class="course-lesson-list">${found.map(index => lessonRow(index, null)).join('')}</ol>
+  return found.length ? `<ol class="course-unit">${found.map(index => lessonRow(index, null)).join('')}</ol>
     <button type="button" class="text-link" data-action="show-course">Show the whole course</button>` :
     '<p class="muted">No lesson matches that. Try one word, such as loop, list or file.</p>';
 }
@@ -851,7 +825,7 @@ function taskPreviewHTML(steps, showTarget = false) {
   const valueList = values => `<dl class="task-preview-values">${Object.entries(values).map(([name, value]) =>
     `<div><dt>${escapeHTML(name)}</dt><dd><code>${escapeHTML(value)}</code></dd></div>`).join('')}</dl>`;
   return `<details class="task-preview" data-task-preview data-current-step="0">
-    <summary><span>Visualize task</span><span class="task-preview-chevron" aria-hidden="true">⌄</span></summary>
+    <summary><span>Show the steps</span><span class="task-preview-chevron" aria-hidden="true">⌄</span></summary>
     <div class="task-preview-content">
       <nav class="task-preview-stages" aria-label="Program preview stages">
         ${stages.map(([phase, name], i) => `<button type="button" data-preview-step="${steps.findIndex(step => step.phase === phase)}"
@@ -901,91 +875,91 @@ function showTaskPreviewStep(button) {
 
 function editor(value, context) {
   const hasAnswer = context === 'lesson' || context === 'quest' || labSelection !== 'free';
-  return `<div class="editor-heading"><label for="code-input">Your code</label><span aria-hidden="true">Ctrl / ⌘ + Enter to run</span></div>
+  return `<div class="pq-ed"><div>
     <p id="editor-keyboard-help" class="visually-hidden">Tab indents. Press Escape, then Tab, to leave the editor. Press Control or Command and Enter to run.</p>
     <div class="code-area">
-      <div class="code-top"><span>main.py</span><span>Python 3</span></div>
+      <div class="code-top"><label for="code-input">Your code</label><span aria-hidden="true">Ctrl / ⌘ + Enter runs it</span></div>
       <div class="code-ed"><pre id="code-back" class="code-back" aria-hidden="true"></pre>
       <textarea id="code-input" class="code-input" data-context="${context}" aria-describedby="editor-keyboard-help" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" wrap="off">${escapeHTML(value)}</textarea></div>
     </div>
-    <div class="code-actions editor-controls">
+    <div class="code-actions">
       <button type="button" class="btn btn-primary" data-action="run"><span aria-hidden="true">▷</span> Run code</button>
       ${hasAnswer ? '<button type="button" class="btn btn-green" data-action="check">Check answer</button>' : ''}
       <button type="button" class="btn btn-light" id="stop-code" data-action="stop-code" hidden>Stop</button>
-      <button type="button" class="btn btn-light reset-code" data-action="reset">Reset</button>
-    </div>
+      <button type="button" class="btn btn-quiet reset-code" data-action="reset">Reset</button>
+    </div></div>
+    <div>
     <p id="editor-output-label" class="editor-output-label">Output</p>
     <div id="output" class="output" role="status" aria-labelledby="editor-output-label">Click Run code to start.</div>
     <div id="run-help" class="run-help" hidden></div>
-    <div id="feedback"></div>`;
+    <div id="feedback"></div></div></div>`;
 }
+const hintHTML = text => `<button type="button" class="btn btn-quiet" data-action="hint" aria-controls="hint-text" aria-expanded="false">Show hint</button><div id="hint-text" class="small-note" hidden>${escapeHTML(text)}</div>`;
 function lessonView(){const l=LESSONS[lessonIndex];if(!l)return learnView();
   const d=LESSON_DEPTH[l.id];const activities=[l,...(EXTRA_EXERCISES[l.id]||[])];const marks=practiceMarks(l.id);const task=currentLessonTask();
   const group = Math.floor(lessonIndex / LESSONS_PER_CHECKPOINT);
   const unit = group < courseUnitCount ? courseUnits()[group] : null;
   const buildsOn = data.completed.includes(l.id) ? [] : (BUILDS_ON[l.id] ?? []).filter(id => !data.completed.includes(id))
     .map(id => LESSONS.findIndex(lesson => lesson.id === id));
-  return `<div class="page-head lesson-page-head pq-top">
-    <div><p class="course-label">Lesson ${lessonIndex + 1} of ${LESSONS.length}${unit ? ` · ${escapeHTML(unit.title)}` : ''}</p><h1>${escapeHTML(l.title)}</h1><p class="pq-tagline">${escapeHTML(l.tagline)}</p>
-    <div class="lesson-heading-actions">
-      <button type="button" class="btn btn-light" data-action="back-lessons">All lessons</button>
-      <button type="button" class="btn btn-light lesson-section-link" data-jump-target="lesson-notes">Lesson notes <span aria-hidden="true">↓</span></button>
-    </div></div>
-    ${pic(lessonArt(l.id), 'pq-top-art')}
-  </div>
-  ${unit?.ready ? `<div class="lesson-checkpoint-notice"><strong>Unit complete.</strong> Take its eight-question checkpoint when you are ready.<button type="button" class="btn btn-primary" data-checkpoint="${group}">Take checkpoint ${group + 1}</button></div>` : ''}
-  <div class="lesson-practice-progress"><div><strong>${marks.filter(Boolean).length}/3 coding exercises passed</strong><small>${data.completed.includes(l.id)?'Lesson completion saved':"All three must pass to earn this lesson's XP"}</small></div><div class="lesson-progress-meter"><span style="width:${Math.round(marks.filter(Boolean).length/3*100)}%"></span></div></div>
-  ${buildsOn.length ? `<p class="lesson-builds-on">This lesson uses ${buildsOn.map(i => `<button type="button" class="text-link" data-lesson="${i}">${escapeHTML(LESSONS[i].title)}</button>`).join(' and ')}. Look back if something is new to you.</p>` : ''}
-  <div class="lesson-layout deeper-layout">
+  const near = (i, word) => LESSONS[i] ? `<a href="#lesson/${encodeURIComponent(LESSONS[i].id)}" data-lesson="${i}" class="${word === 'Next' ? 'next' : ''}"><small>${word} lesson</small><strong>${escapeHTML(LESSONS[i].title)}</strong></a>` : '<span></span>';
+  const pane = (id, name) => `<button type="button" data-pane="${id}" aria-pressed="${lessonPane === id}">${name}</button>`;
+  return `${pageHead(lessonArt(l.id), `<nav class="pq-crumb" aria-label="You are here"><a href="#learn" data-action="back-lessons">Lessons</a>${unit ? `<span aria-hidden="true">›</span><button type="button" data-unit="${group}">${escapeHTML(unit.title)}</button>` : ''}</nav>
+    <h1>${escapeHTML(l.title)}</h1><p>Lesson ${lessonIndex + 1} of ${LESSONS.length} · ${escapeHTML(l.tagline)}</p>`)}
+  ${unit?.ready ? `<div class="pq-notice"><span><strong>Unit complete.</strong> Take its eight-question checkpoint when you are ready.</span><button type="button" class="btn btn-primary" data-checkpoint="${group}">Take checkpoint ${group+1}</button></div>` : ''}
+  <div class="pq-panes" role="group" aria-label="Show">${pane('notes', 'Notes')}${pane('exercises', 'Exercises')}</div>
+  <div class="lesson-layout" data-show="${lessonPane}">
+    <div class="lesson-reference">
+      <section class="panel lesson-teach-panel"><h2 id="lesson-notes">Lesson notes</h2>
+        ${buildsOn.length ? `<p class="lesson-builds-on">Uses ${buildsOn.map(i => `<a href="#lesson/${encodeURIComponent(LESSONS[i].id)}" data-lesson="${i}">${escapeHTML(LESSONS[i].title)}</a>`).join(' and ')}. Look back if something is new to you.</p>` : ''}
+        <p class="concept">${escapeHTML(l.description)}</p>${workedExample(l, 0, 'First worked example')}<p class="fineprint">Read each line and predict the output before you run it.</p></section>
+      ${d ? `<section class="panel lesson-teach-panel"><h2>Go deeper</h2><p class="concept">${escapeHTML(d.deep)}</p>${workedExample(l, 1, 'Second worked example')}<p class="lesson-mistake"><strong>Common mistake:</strong> ${escapeHTML(d.mistake)}</p></section>
+      ${d.more ? `<section class="panel lesson-teach-panel"><h2>${escapeHTML(d.more.title)}</h2><p class="concept">${escapeHTML(d.more.text)}</p>${workedExample(l, 2, 'Third worked example')}<p class="fineprint">${escapeHTML(d.more.run)}</p></section>` : ''}
+      <section class="panel lesson-teach-panel"><h2>Quick check</h2><details class="lesson-thinking"><summary>${escapeHTML(d.check)}</summary><p>${escapeHTML(d.answer)}</p></details><p class="fineprint">Explain your answer in your own words, then test it with code.</p></section>` : ''}
+    </div>
     <section class="panel lesson-editor-panel" aria-labelledby="lesson-exercises">
-      <h2 id="lesson-exercises" tabindex="-1">Coding exercises</h2>
+      <div class="pq-ex-head"><h2 id="lesson-exercises" tabindex="-1">Coding exercises</h2><span id="exercise-count">${exerciseCount(marks)}</span></div>
       <div class="lesson-activity-tabs" role="group" aria-label="Choose an exercise">${activities.map((x,i)=>`<button type="button" data-exercise="${i}" class="${activeExercise===i?'current':''} ${marks[i]?'passed':''}" aria-pressed="${activeExercise===i}"><span class="exercise-number" aria-hidden="true">${marks[i]?'✓':i+1}</span>${i===0?'Core task':escapeHTML(x.title)}<span class="exercise-completion visually-hidden" ${marks[i]?'':'hidden'}>completed</span></button>`).join('')}</div>
       <div class="lesson-task-detail">
         <p>${escapeHTML(task.prompt)}</p>
         ${taskFilesHTML(task)}
         ${taskPreviewHTML(lessonPreview(l, task, activeExercise, d?.worked), activeExercise > 0)}
-        <button type="button" class="btn btn-quiet btn-small" data-action="hint" aria-controls="hint-text" aria-expanded="false">Show hint</button>
-        <div id="hint-text" class="small-note" hidden>${escapeHTML(task.hint||l.hint)}</div>
+        ${hintHTML(task.hint||l.hint)}
       </div>
       ${editor(data.drafts[lessonDraftKey(l.id,activeExercise)] ?? task.starter,'lesson')}
-      <div class="lesson-step-footer"><button type="button" class="btn btn-light" data-action="previous" ${lessonIndex===0?'disabled':''}>Previous lesson</button>${activeExercise<2?`<button type="button" class="btn btn-quiet" data-exercise="${activeExercise+1}">Next exercise</button>`:`<button type="button" class="btn btn-quiet" data-action="next">Next lesson</button>`}</div>
+      ${activeExercise<2?`<div class="lesson-step-footer"><button type="button" class="btn btn-light" data-exercise="${activeExercise+1}">Next exercise</button></div>`:''}
     </section>
-    <aside class="guide lesson-reference" aria-labelledby="lesson-notes">
-      <section class="panel lesson-teach-panel"><h2 id="lesson-notes" tabindex="-1">Lesson notes</h2><p class="concept">${escapeHTML(l.description)}</p><h3>First worked example</h3><pre class="sample">${codeHTML(l.example)}</pre><p class="fineprint muted">Read each line and predict the output before you try the example.</p></section>
-      ${d ? `<section class="panel lesson-teach-panel"><h2>Go deeper</h2><p class="concept">${escapeHTML(d.deep)}</p><h3>Second worked example</h3><pre class="sample">${codeHTML(d.worked)}</pre><p class="lesson-mistake"><strong>Common mistake:</strong> ${escapeHTML(d.mistake)}</p></section>
-      ${d.more ? `<section class="panel lesson-teach-panel"><h2>${escapeHTML(d.more.title)}</h2><p class="concept">${escapeHTML(d.more.text)}</p><h3>Third worked example</h3><pre class="sample">${codeHTML(d.more.code)}</pre><p class="fineprint muted">${escapeHTML(d.more.run)}</p></section>` : ''}
-      <section class="panel lesson-teach-panel"><h2>Quick check</h2><details class="lesson-thinking"><summary>${escapeHTML(d.check)}</summary><p>${escapeHTML(d.answer)}</p></details><p class="muted">Explain your answer in your own words, then test it with code.</p></section>` : ''}
-      <button type="button" class="btn btn-light lesson-section-link" data-jump-target="lesson-exercises">Back to exercises <span aria-hidden="true">↑</span></button>
-    </aside>
-  </div>`;
+  </div>
+  <nav class="pq-near" aria-label="Lessons before and after">${near(lessonIndex - 1, 'Previous')}${near(lessonIndex + 1, 'Next')}</nav>`;
 }
+function exerciseCount(marks){const n=marks.filter(Boolean).length;return n===3?'All 3 passed':`${n} of 3 passed · all 3 finish the lesson`;}
 
 // The files a task makes for the program before it runs, shown as they start.
 function taskFilesHTML(task){
   return Object.entries(task?.files||{}).map(([name,text])=>`<div class="target-output task-target-output"><strong>${escapeHTML(name)} (made for you)</strong><pre>${escapeHTML(String(text).replace(/\n$/,''))}</pre></div>`).join('');
 }
 function labTask(){return labSelection==='free'?null:LESSONS.find(l=>l.id===labSelection)||null;}
-function labView(){const l=labTask();const code=l?(data.drafts['lab-'+l.id]??l.starter):data.labCode;return `${pageHead('laptop', '<div><h1>Code Lab</h1><p>Write Python. Press Run.</p></div>')}
-  <div class="code-layout"><div class="guide"><section class="panel"><h2>Choose a challenge</h2><select id="lab-select" class="selector" aria-label="Select a challenge"><option value="free">Free coding</option>${LESSONS.map(x=>`<option value="${x.id}" ${x.id===labSelection?'selected':''}>${escapeHTML(x.title)}</option>`).join('')}</select>${l?`<p class="task-text">${escapeHTML(l.prompt)}</p>${taskFilesHTML(l)}${taskPreviewHTML(lessonPreview(l), true)}<button class="btn btn-quiet" type="button" data-action="hint">Hint</button><div id="hint-text" class="small-note" hidden>${escapeHTML(l.hint)}</div>`:'<p class="muted">Build anything you like.</p>'}</section></div><section class="panel">${editor(code,'lab')}</section></div>`;}
+function labView(){const l=labTask();const code=l?(data.drafts['lab-'+l.id]??l.starter):data.labCode;return `${pageHead('laptop', '<h1>Code Lab</h1><p>Write Python and run it here. Your code is saved in this browser.</p>', 'low')}
+  <div class="pq-pick"><label for="lab-select">What to write</label><select id="lab-select" class="selector"><option value="free">Anything you like</option>${LESSONS.map((x,i)=>`<option value="${x.id}" ${x.id===labSelection?'selected':''}>${i+1}. ${escapeHTML(x.title)}</option>`).join('')}</select></div>
+  <div class="${l?'code-layout':'code-free'}">${l?`<section class="panel"><h2>${escapeHTML(l.title)}</h2><p class="task-text">${escapeHTML(l.prompt)}</p>${taskFilesHTML(l)}<div class="lesson-task-more">${taskPreviewHTML(lessonPreview(l), true)}${hintHTML(l.hint)}</div></section>`:''}<section class="panel">${editor(code,'lab')}</section></div>`;}
 function quizView(){
   const n=QUIZZES.length;
-  if(quizIndex>=n)return `<div class="quiz-shell">${pageHead('trophy',`<div><h1>Quiz complete!</h1><p>You got ${quizScore} out of ${n}.</p><div class="lesson-heading-actions"><button class="btn btn-primary" type="button" data-action="restart-quiz">Play again</button><button class="btn btn-light" type="button" data-nav="learn">Learn more</button></div></div>`,'pq-end')}</div>`;
+  if(quizIndex>=n)return pageHead('trophy',`<h1>Quiz complete!</h1><p>You got ${quizScore} out of ${n}.</p><div class="pq-actions"><button class="btn btn-primary" type="button" data-action="restart-quiz">Play again</button><button class="btn btn-light" type="button" data-nav="learn">Go to the lessons</button></div>`);
   const q=QUIZZES[quizIndex];
   const state=i=>quizChecked?(i===q.correct?'correct':quizTried.includes(i)?'wrong':''):quizTried.includes(i)?'wrong':quizChoice===i?'selected':'';
-  return `<div class="quiz-shell">${pageHead('quiz','<div><h1>Quick Quiz</h1><p>Choose the correct answer.</p></div>','pq-top-small')}
-  <div class="quiz-progress"><span>Question ${quizIndex+1}/${n}</span><span>+20 XP for new correct answers</span></div>
+  return `${pageHead('quiz','<h1>Quick Quiz</h1><p>Choose the correct answer. +20 XP for each new one you get right.</p>','low')}
+  <div class="quiz-progress"><strong>Question ${quizIndex+1} of ${n}</strong></div>
   <div class="pq-segs" aria-hidden="true">${QUIZZES.map((_,i)=>`<i class="${i<quizIndex||(i===quizIndex&&quizChecked)?'on':i===quizIndex?'now':''}"></i>`).join('')}</div>
   <section class="panel quiz-panel"><h2>${escapeHTML(q.question)}</h2>
     <div class="answers">${q.answers.map((a,i)=>`<button type="button" ${quizChecked||quizTried.includes(i)?'disabled':''} data-choice="${i}" aria-pressed="${quizChoice===i}" class="answer ${state(i)}"><span class="letter">${'ABCD'[i]}</span>${escapeHTML(a)}</button>`).join('')}</div>
     ${quizChecked?`<div class="feedback good result" role="status"><div><strong>Correct!</strong> ${escapeHTML(q.why)}</div></div>`:''}
     ${quizFeedback?`<div class="feedback bad" role="status"><div><strong>Not that one.</strong> ${escapeHTML(quizFeedback)} ${onlineHint}</div></div>`:''}
-    <div class="quiz-footer"><button type="button" class="btn btn-primary" data-action="${quizChecked?'next-question':'check-quiz'}" ${!quizChecked&&quizChoice===null?'disabled':''}>${quizChecked?(quizIndex===n-1?'See result →':'Next →'):'Check answer'}</button></div></section></div>`;
+    <div class="quiz-footer"><button type="button" class="btn btn-primary" data-action="${quizChecked?'next-question':'check-quiz'}" ${!quizChecked&&quizChoice===null?'disabled':''}>${quizChecked?(quizIndex===n-1?'See result':'Next question'):'Check answer'}</button></div></section>`;
 }
 
 const stars=n=>`<span class="visually-hidden">Difficulty ${n} of 5</span><span aria-hidden="true" class="pq-stars">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`;
-function questCards(limit=QUESTS.length){return `<div class="lesson-grid quest-grid">${QUESTS.slice(0,limit).map((q,i)=>`<a href="#challenge/${encodeURIComponent(q.id)}" class="lesson-card quest-card${data.questDone.includes(q.id)?' is-done':''}" data-quest="${i}" aria-label="Open challenge: ${escapeHTML(q.title)}"><div class="lesson-top">${pic(questArt(q.id),'quest-art')}<span class="lesson-check ${data.questDone.includes(q.id)?'done':''}">${data.questDone.includes(q.id)?'✓ Done':stars(q.difficulty)}</span></div><h3>${escapeHTML(q.title)}</h3><p>${escapeHTML(q.tagline)}</p><small>${escapeHTML(q.topic)} · +120 XP</small></a>`).join('')}</div>`;}
-function questsView(){return `${pageHead('safe', `<div><h1>Python Challenges</h1><p>Choose a challenge below. Click its card to open the Python editor, write your function and press Check answer.</p><p class="pq-count"><b>${data.questDone.length}</b> of ${QUESTS.length} cleared</p></div>`)}${questCards()}`;}
-function questView(){const q=QUESTS[questIndex];const code=data.drafts['quest-'+q.id]??q.starter;return `${pageHead(questArt(q.id), `<div><p class="course-label">Hard quest ${stars(q.difficulty)}</p><h1>${escapeHTML(q.title)}</h1><p class="pq-tagline">${escapeHTML(q.tagline)}</p><div class="lesson-heading-actions"><button class="btn btn-light" type="button" data-nav="quests">All quests</button></div></div>`)}<div class="lesson-layout"><div class="guide"><section class="panel"><span class="tag">${escapeHTML(q.topic)}</span><h2 style="margin-top:14px">Mission</h2><p class="task-text">${escapeHTML(q.prompt)}</p><p class="muted">${q.checks} hidden checks · +120 XP</p>${taskPreviewHTML(challengePreview(q.id))}</section><section class="panel"><h2>Small hints</h2><p class="muted">Reveal one at a time.</p><div id="quest-hints">${q.hints.map((x,i)=>`<p class="hint-step" ${i>slotBuff(gameState().wallet?.equipped,'head')?'hidden':''}>${i+1}. ${escapeHTML(x)}</p>`).join('')}</div><button class="btn btn-quiet" type="button" data-action="quest-hint">Reveal hint</button></section></div><section class="panel">${editor(code,'quest')}</section></div>`;}
+function questCards(){return `<div class="quest-grid">${QUESTS.map((q,i)=>`<a href="#challenge/${encodeURIComponent(q.id)}" class="quest-card${data.questDone.includes(q.id)?' is-done':''}" data-quest="${i}" aria-label="Open challenge: ${escapeHTML(q.title)}">${pic(questArt(q.id))}<h2>${escapeHTML(q.title)}</h2><p>${escapeHTML(q.tagline)}</p><small>${escapeHTML(q.topic)} · ${data.questDone.includes(q.id)?'<b>✓ Cleared</b>':stars(q.difficulty)}</small></a>`).join('')}</div>`;}
+function questsView(){return `${pageHead('safe', `<h1>Challenges</h1><p>Harder problems. Write the function, then press Check answer. +120 XP each. ${data.questDone.length} of ${QUESTS.length} cleared.</p>`,'low')}${questCards()}`;}
+function questView(){const q=QUESTS[questIndex];const code=data.drafts['quest-'+q.id]??q.starter;return `${pageHead(questArt(q.id), `<nav class="pq-crumb" aria-label="You are here"><a href="#quests" data-nav="quests">Challenges</a><span aria-hidden="true">›</span><span>${escapeHTML(q.topic)}</span></nav><h1>${escapeHTML(q.title)}</h1><p>${escapeHTML(q.tagline)} · ${stars(q.difficulty)}</p>`)}<div class="code-layout"><div><section class="panel"><h2>Mission</h2><p class="task-text">${escapeHTML(q.prompt)}</p><p class="fineprint">${q.checks} hidden checks · +120 XP</p>${taskPreviewHTML(challengePreview(q.id))}</section><section class="panel"><h2>Small hints</h2><div id="quest-hints">${q.hints.map((x,i)=>`<p class="hint-step" ${i>slotBuff(gameState().wallet?.equipped,'head')?'hidden':''}>${i+1}. ${escapeHTML(x)}</p>`).join('')}</div><button class="btn btn-quiet" type="button" data-action="quest-hint">Show the next hint</button></section></div><section class="panel">${editor(code,'quest')}</section></div>`;}
 function hintForQuiz(q){return `Think about this topic: ${q.question.split(' ').slice(0,5).join(' ')}. Eliminate choices that contradict the definition.`;}
 function feedbackHint(task,error,out,isQuest,testFail=null){
   const gear=slotBuff(gameState().wallet?.equipped,'head')>0;
@@ -1026,7 +1000,7 @@ function adminRosterPanel(){const r=rosterState();const c=staffChatState();retur
   <div class="admin-roster-layout"><div class="admin-roster">${r.rows.map(st=>`<button class="roster-person ${c.target===st.uid?'selected':''}" data-staff-target="${escapeHTML(st.uid)}"><strong>${escapeHTML(st.nickname)}</strong><small>⚡ ${st.xp} XP · 📚 ${st.lessons} lessons · 🏆 ${st.quests} quests · 🧠 ${st.quizzes+st.igcse} questions</small></button>`).join('')||'<p class="muted">Student summaries appear after they sign in and sync their learning progress.</p>'}</div><div class="staff-chat-column">${c.target?staffMessageCards():'<div class="empty-staff-chat"><span>✉️</span><p>Choose a student to send a message.</p></div>'}</div></div>
   <p class="fineprint muted">Only school-approved admins should use this dashboard. The school should define message moderation, access and retention policies.</p></section>`;}
 function updateTotals(){
-  if($('xp-total'))$('xp-total').textContent=(data.xp+Number(gameState().wallet?.bonusXp||0))+' XP';
+  if($('xp-total'))$('xp-total').textContent=totalXp()+' XP';
   if($('coin-total'))$('coin-total').firstChild.textContent=Number(gameState().wallet?.coins||0)+' ';
 }
 function localGameUpdated(){
@@ -1098,28 +1072,20 @@ function helpView(){
 function localProfileView() {
   const profiles = localProfiles();
   const storage = browserStorageAvailable();
-  return `${pageHead('files','<div><h1>Local profile</h1><p>Manage your curriculum, saved progress and backups.</p></div>')}
-  <div class="local-profile-grid">
+  const figure = (n, of, name) => `<div><b>${n}</b><span>${of ? `of ${of} ` : ''}${name}</span></div>`;
+  return `${pageHead('files','<h1>Profile and backup</h1><p>Your progress is saved in this browser only. Keep a backup to be safe.</p>','low')}
+  <div class="pq-figures">${figure(visibleCompleted(), LESSONS.length, 'lessons')}${figure(data.questDone.length, QUESTS.length, 'challenges')}${figure(data.quizCorrect.length, QUIZZES.length, 'quiz questions')}${figure(totalXp(), 0, 'XP')}</div>
     <section class="panel local-profile-card">
-      <h2>Curriculum</h2>
-      <p>Work through the Python course. IGCSE Computer Science revision now has its own site.</p>
-      <div class="local-profile-actions">
-        <button class="btn btn-light" type="button" data-nav="learn">Python lessons</button>
-        <a class="btn btn-light" href="${igcseSite}">IGCSE Computer Science ↗</a>
-      </div>
-    </section>
-    <section class="panel local-profile-card">
-      <h2>${storage ? 'Saved in this browser' : 'Browser storage is unavailable'}</h2>
+      <h2>${storage ? 'Back up your progress' : 'Browser storage is unavailable'}</h2>
       <p>${storage
-        ? 'Download your lessons, code drafts, test answers and gear. GIS Points stay in this browser.'
+        ? 'The file holds your lessons, code drafts, test answers and gear. Open it on another device to carry on there. GIS Points stay in this browser.'
         : 'Download a backup of your progress before you close this tab.'}</p>
-      <div class="local-profile-actions">
+      <div class="pq-actions">
         <button class="btn btn-primary" type="button" data-action="download-profile-backup">Download backup</button>
         <button class="btn btn-light" type="button" data-action="choose-profile-backup">Restore backup</button>
       </div>
       <input id="profile-backup-file" type="file" accept=".json,application/json" aria-label="PyQuest backup file" hidden>
     </section>
-  </div>
   ${profiles.length > 1 ? `<details class="panel local-profile-section">
     <summary>Saved profiles on this browser</summary>
     <div class="profile-list">${profiles.map(profile => `<div class="profile-row">
@@ -1278,13 +1244,13 @@ async function sendComposeMessage(kind,value,send){
 }
 
 function focusPageHeading() {
-  const heading = document.querySelector?.('.workspace-layout .page h1');
+  const heading = document.querySelector?.('.pq-shell .page h1');
   if (!heading) return;
   heading.tabIndex = -1;
   heading.focus({preventScroll: true});
 }
 function showPage(next,hash=next){
-  if(current)stopWorker();waitingInput=null;
+  if(current)stopWorker();waitingInput=null;menuOpen=false;
   page=next;
   if(location.hash!=='#'+hash)history.pushState(null,'','#'+hash);
   render();
@@ -1307,15 +1273,16 @@ function navigate(where){
 // A unit chosen on the home page: the lesson list with that unit open.
 function openUnit(group){
   navigate('learn');
-  const unit=document.querySelectorAll('.course-unit')[group];if(!unit)return;
-  unit.open=true;
-  const summary=unit.querySelector('summary');
-  summary.scrollIntoView({block:'start'});summary.focus({preventScroll:true});
+  const unit=$(`unit-${group+1}`);if(!unit)return;
+  if(unit.tagName==='DETAILS')unit.open=true;
+  unit.scrollIntoView({block:'start'});
+  unit.querySelector('a')?.focus({preventScroll:true});
 }
+function lessonStarted(id){return data.drafts[id]!=null||practiceMarks(id).some(Boolean);}
 // Individual lesson is a real route: rerenders must never replace the editor with the lesson list.
 function openLesson(i){
   if(!Number.isInteger(i)||i<0||i>=LESSONS.length){notify('Lesson not found.');return;}
-  lessonIndex=i;activeExercise=0;showPage('lesson','lesson/'+encodeURIComponent(LESSONS[i].id));
+  lessonIndex=i;activeExercise=0;lessonPane=lessonStarted(LESSONS[i].id)?'exercises':'notes';showPage('lesson','lesson/'+encodeURIComponent(LESSONS[i].id));
 }
 function startCheckpoint(group){
   checkpointGroup=group;checkpointAnswers=Array(checkpointQuestions(group,LESSONS).length).fill(null);checkpointResult=null;checkpointBusy=false;
@@ -1331,7 +1298,7 @@ function syncLocation(){
   let hash;
   try{hash=decodeURIComponent(location.hash.slice(1));}catch{hash='';}
   if(hash==='igcse'){location.replace(igcseSite);return;}
-  if(current)stopWorker();waitingInput=null;
+  if(current)stopWorker();waitingInput=null;menuOpen=false;
   if(adminRole){
     page=hash==='account'?'account':'admin';
     render();
@@ -1351,7 +1318,7 @@ function syncLocation(){
   }
   if(hash.startsWith('lesson/')){
     const i=LESSONS.findIndex(x=>x.id===hash.slice(7));
-    if(i>=0){lessonIndex=i;activeExercise=0;page='lesson';render();return;}
+    if(i>=0){lessonIndex=i;activeExercise=0;lessonPane=lessonStarted(LESSONS[i].id)?'exercises':'notes';page='lesson';render();return;}
   }
   if(/^checkpoint\/(?:[0-9]|1[0-5])$/.test(hash)){
     startCheckpoint(Number(hash.slice(11)));
@@ -1387,10 +1354,13 @@ function stopWorker(){
 }
 function finishError(message,hint=''){
   const sofar=current?.partial?String(current.partial).split('\n').slice(-40).join('\n'):'';
-  if($('output')){$('output').textContent=(sofar?sofar+'\n\n':'')+message;$('output').classList.add('error');}
+  const box=outputBox(current);
+  if(box){box.textContent=(sofar?sofar+'\n\n':'')+message;box.classList.add('error');}
   if(hint)showRunHelp({title:'Endless loop?',hint});
   notify(message);current=null;
 }
+// Where a run prints: under the editor, or under the lesson's example that is running.
+function outputBox(running){return $(running?.example==null?'output':'example-output-'+running.exampleNumber);}
 // The short explanation under the output: what went wrong, on which line, and a hint.
 function showRunHelp(info){
   const box=$('run-help');if(!box)return;
@@ -1419,15 +1389,15 @@ function errorHelp(error,inEditor){
   const title=(info.line?`Line ${info.line}: `:'')+info.type;
   return {title,line:info.line,inEditor,hint:info.hint||'Read the last line of the message above: it names the problem.'};
 }
-function run(check = false, example = null, again = null) {
+function run(check = false, example = null, again = null, exampleNumber = 0) {
   if(current){notify('Python is already running.');return;}
-  const output = $('output');
+  const output = outputBox(again ?? {example, exampleNumber});
   if (!output) return;
   // again: the same run once more with one more answer for input().
   const code = again ? again.code : example ?? editorValue();
   const task = again ? again.task : example === null ? codeForTask() : null;
   ensureWorker();
-  current=again?{...again,id:++runId,partial:''}:{id:++runId,task,check,example,code,inputs:[],seed:Math.floor(Math.random()*1e9),lessonStep:activeExercise,lessonId:page==='lesson'?LESSONS[lessonIndex]?.id:null,context:page,partial:''};
+  current=again?{...again,id:++runId,partial:''}:{id:++runId,task,check,example,exampleNumber,code,inputs:[],seed:Math.floor(Math.random()*1e9),lessonStep:activeExercise,lessonId:page==='lesson'?LESSONS[lessonIndex]?.id:null,context:page,partial:''};
   // A task with test runs (cases) is checked by typing each test's answers into input()
   // for the student, quietly, and comparing what the program prints.
   if(check&&!again&&task?.kind!=='quest'&&task?.cases?.length){current.caseIndex=0;current.quiet=true;current.inputs=task.cases[0].inputs.map(String);current.files=task.cases[0].files||null;current.passedOutputs=[];}
@@ -1440,13 +1410,14 @@ function run(check = false, example = null, again = null) {
   showRunHelp(null);
   output.classList.remove('error');
   output.textContent = !workerReady ? 'Starting Python…' : current.quiet ? `Checking test ${current.caseIndex+1} of ${task.cases.length}…` : 'Running…';
-  $('stop-code').hidden=false;
+  if(output.parentElement.hidden)output.parentElement.hidden=false;
+  if($('stop-code'))$('stop-code').hidden=false;
   worker.postMessage({type:'run',requestId:current.id,code,inputs:current.inputs,quiet:!!current.quiet,files:current.files||task?.files||null,seed:current.seed,tests:current.check&&task?.kind==='quest'?task.tests:null});
   clearTimeout(runTimer);runTimer=setTimeout(()=>{finishError('Python took too long to start or finish.');stopWorker();},45000);
 }
 // input() was reached: show what the program printed, then a box for the answer.
 function askForInput(running,msg){
-  const output=$('output');if(!output)return;
+  const output=outputBox(running);if(!output)return;
   waitingInput=running;
   output.classList.remove('error');output.replaceChildren();
   if(msg.output)output.append(msg.output+'\n');
@@ -1470,7 +1441,7 @@ function handleWorker({data:msg}){
   if(msg.type==='ready'){workerReady=true;return;}
   if(msg.type==='load-error'){finishError('Could not load the bundled Python runtime. Try refreshing PyQuest.');stopWorker();return;}
   if(msg.type==='running'){if(current?.id===msg.requestId){clearTimeout(runTimer);runTimer=setTimeout(()=>{finishError('Python stopped your program after 10 seconds.','The program did not finish. A while loop whose condition never becomes False runs for ever: check that something inside the loop changes the variable in its condition. Recursion with no base case can do the same.');stopWorker();},11000);}return;}
-  if(msg.type==='partial'){if(current){current.partial=msg.output;if($('output')&&msg.output)$('output').textContent=msg.output;}return;}
+  if(msg.type==='partial'){if(current){current.partial=msg.output;const box=outputBox(current);if(box&&msg.output)box.textContent=msg.output;}return;}
   if(msg.type==='input'){
     if(!current||current.id!==msg.requestId)return;
     clearTimeout(runTimer);const running=current;current=null;
@@ -1483,9 +1454,9 @@ function handleWorker({data:msg}){
   clearTimeout(runTimer);
   const running=current;current=null;
   const error=String(msg.errors||'').trim();const out=String(msg.output||'').trim();
-  if(!$('output'))return;
-  $('stop-code').hidden=true;
-  $('output').classList.toggle('error',!!error);$('output').textContent=error?([out,error].filter(Boolean).join('\n')):out||'(No output)';
+  const box=outputBox(running);if(!box)return;
+  if($('stop-code'))$('stop-code').hidden=true;
+  box.classList.toggle('error',!!error);box.textContent=error?([out,error].filter(Boolean).join('\n')):out||'(No output)';
   showRunHelp(error?errorHelp(error,running.example===null):null);
   if(!running.check||!running.task)return;
   if(running.quiet){
@@ -1534,15 +1505,12 @@ function handleWorker({data:msg}){
         button.querySelector('.exercise-number').textContent = marks[index] ? '✓' : index + 1;
         button.querySelector('.exercise-completion').hidden = !marks[index];
       });
-      const progress=document.querySelector('.lesson-practice-progress strong');if(progress)progress.textContent=`${marks.filter(Boolean).length}/3 coding exercises passed`;
-      const completionNote = document.querySelector('.lesson-practice-progress small');
-      if (freshLesson && completionNote) completionNote.textContent = 'Lesson completion saved';
-      const bar=document.querySelector('.lesson-progress-meter span');if(bar)bar.style.width=Math.round(marks.filter(Boolean).length/3*100)+'%';
+      if($('exercise-count'))$('exercise-count').textContent=exerciseCount(marks);
     }else{
       const first=!data.questDone.includes(running.task.id);
       if(first){data.questDone.push(running.task.id);data.xp+=120;save({type:'quest',id:running.task.id});}
-      const message=first?'Quest cleared! +120 XP':'Correct! Already completed.';
-      $('feedback').innerHTML=`<div class="feedback good won">${pic('trophy')}<div><strong>${escapeHTML(message)}</strong> <button type="button" class="btn btn-primary btn-small" data-nav="quests">All quests</button></div></div>`;notify(message);
+      const message=first?'Challenge cleared! +120 XP':'Correct! Already completed.';
+      $('feedback').innerHTML=`<div class="feedback good won">${pic('trophy')}<div><strong>${escapeHTML(message)}</strong> <button type="button" class="btn btn-primary btn-small" data-nav="quests">All challenges</button></div></div>`;notify(message);
       updateTotals();
     }
   }
@@ -1598,6 +1566,7 @@ function quizCheck(){
   render();
 }
 function handle(action){switch(action){
+  case 'menu':setMenu(!menuOpen);return;
   case 'toggle-directory':void socialAction(async()=>{await setDirectoryOptIn(!directoryState().listed,socialState().profile?.nickname);notify(directoryState().listed?'Classmate list updated.':'Discovery preference updated.');});return;
   case 'checkpoint-submit':{
     if(checkpointBusy)return;
@@ -1642,12 +1611,10 @@ function handle(action){switch(action){
   case 'cancel-report':reportTarget=null;render();return;
   case 'submit-report':{const id=reportTarget;const reason=$('report-reason')?.value;if(!id)return;void socialAction(async()=>{await reportMessage(id,reason);reportTarget=null;notify('Report submitted for staff review.');render();});return;}
   case 'quest-hint':{const steps=[...document.querySelectorAll('.hint-step')];const next=steps.find(x=>x.hidden);if(next)next.hidden=false;else notify('All hints are shown.');return;}
-  case 'previous':openLesson(lessonIndex-1);return;
-  case 'next':openLesson(Math.min(lessonIndex+1,LESSONS.length-1));return;
   case 'ai-hint':void requestAIHint();return;
   case 'run':run(false);return;
   case 'check':run(true);return;
-  case 'stop-code':{const sofar=current?.partial||'';stopWorker();showRunHelp(null);$('output').textContent=(sofar?sofar+'\n\n':'')+'Run stopped.';return;}
+  case 'stop-code':{const sofar=current?.partial||'',box=outputBox(current);stopWorker();showRunHelp(null);if(box)box.textContent=(sofar?sofar+'\n\n':'')+'Run stopped.';return;}
   case 'reset':reset();return;
   case 'hint': {
     const hint = $('hint-text');
@@ -1665,16 +1632,13 @@ function handle(action){switch(action){
   case 'restart-quiz':quizIndex=0;quizTried=[];quizChoice=null;quizChecked=false;quizScore=0;quizFeedback='';render();return;
 }}
 document.addEventListener('click',event=>{
+  if(menuOpen&&!event.target.closest('.gn-panel, [data-action="menu"]'))setMenu(false);
+  // a link opened in a new tab or window goes there by its address
+  const link=event.target.closest('#app a[href^="#"]');
+  if(link){if(event.ctrlKey||event.metaKey||event.shiftKey)return;event.preventDefault();}
   const previewButton = event.target.closest('[data-preview-step], [data-preview-move]');
   if (previewButton) {
     showTaskPreviewStep(previewButton);
-    return;
-  }
-  const jump = event.target.closest('[data-jump-target]');
-  if (jump) {
-    const target = $(jump.dataset.jumpTarget);
-    target?.scrollIntoView({block: 'start'});
-    target?.focus({preventScroll: true});
     return;
   }
   const copy = event.target.closest('[data-copy-example]');
@@ -1683,10 +1647,17 @@ document.addEventListener('click',event=>{
     return;
   }
   const exampleButton = event.target.closest('[data-run-example]');
-  if (exampleButton && page === 'home') {
-    const index = Number(exampleButton.dataset.runExample);
-    const example = LESSONS[index]?.example;
-    if (index < fixedLessonCount && example) run(false, example);
+  if (exampleButton && page === 'lesson') {
+    const n = Number(exampleButton.dataset.runExample), example = lessonExamples(LESSONS[lessonIndex])[n];
+    if (example) run(false, example, null, n);
+    return;
+  }
+  const paneButton = event.target.closest('[data-pane]');
+  if (paneButton) {
+    lessonPane = paneButton.dataset.pane;
+    document.querySelector('.lesson-layout').dataset.show = lessonPane;
+    document.querySelectorAll('[data-pane]').forEach(button => button.setAttribute('aria-pressed', String(button === paneButton)));
+    if (lessonPane === 'exercises') paintEditor();
     return;
   }
   const authTab=event.target.closest('[data-auth-mode]');if(authTab){authMode=authTab.dataset.authMode;render();return;}
@@ -1715,6 +1686,7 @@ document.addEventListener('click',event=>{
     }
     const fromTab = exerciseButton.closest('.lesson-activity-tabs');
     activeExercise = Number(exerciseButton.dataset.exercise);
+    lessonPane = 'exercises';
     render();
     if (fromTab) document.querySelector('.lesson-activity-tabs .current')?.focus({preventScroll: true});
     else $('lesson-exercises')?.focus();
@@ -1868,6 +1840,7 @@ document.addEventListener('change', event => {
 });
 const editorExit = new WeakSet();
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuOpen) { setMenu(false, true); return; }
   const editor = event.target;
   if (editor.id !== 'code-input' || event.isComposing) return;
   if (event.key === 'Escape') {
@@ -1901,6 +1874,8 @@ if(localPreview){
   startLocalStudent(profile);
   if (error) notify(error.message);
 }else{
+  // the school-account pages (sign-in, friends, staff) are not served on Fresh; their styles load only with them
+  for(const href of ['workspace.css','styles.css']){const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=href;document.head.prepend(sheet);}
   render();
   initializeLogin(
     newUser=>{void syncStudentAccount(newUser);},

@@ -68,7 +68,7 @@ export function gameShopHTML(tab = 'closet', crateId = 'helmet', style = 'boy') 
   if(s.error)return `<div class="panel"><h2>GIS Points unavailable</h2><p class="feedback bad">${e(s.error)}</p></div>`;
   const quantities = gearQuantities(w);
   const crate = CRATES.find(c => c.id === crateId) || CRATES[0];
-  return `<div class="page-head pq-top"><div><h1>Game Zone</h1><p>Open crates with earned GIS Points, equip your character, or play a two-person quiz.</p><span class="coin-pill">${Number(w.coins||0).toLocaleString()} GIS Points</span></div>${pic('joystick','pq-top-art')}</div>
+  return `<header class="pq-head low"><div class="pq-head-in"><div><h1>Game Zone</h1><p>Open crates with the GIS Points you earn, dress your character, or play a two-person quiz.</p></div>${pic('joystick','pq-head-art')}</div></header>
     ${localPreview?'':'<div class="coin-sync-actions"><button type="button" class="btn btn-primary" data-sync-coins="1">Sync earned GIS Points</button><span class="muted">Each completed activity earns GIS Points once.</span></div>'}
     ${s.rewardError?`<div class="feedback bad coin-reward-warning">GIS Points aren't syncing yet: ${e(s.rewardError)} <strong>Your lesson progress is still saved.</strong></div>`:''}
     <div class="game-tabs" role="group" aria-label="Game Zone sections"><button type="button" data-game-tab="closet" aria-pressed="${tab==='closet'}" class="${tab==='closet'?'selected':''}">My character</button><button type="button" data-game-tab="crates" aria-pressed="${tab==='crates'}" class="${tab==='crates'?'selected':''}">Cosmetic crates</button><button type="button" data-game-tab="teams" aria-pressed="${tab==='teams'}" class="${tab==='teams'?'selected':''}">Team games</button></div>
@@ -97,7 +97,7 @@ function shopCrates(crate, quantities, w) {
   const odds = crateOdds(crate.id, localPreview ? [] : Object.keys(quantities));
   const canAfford=Number(w.coins||0)>=crate.cost;
   const allOwned=odds.pool.length===0;
-  return `<section class="crate-intro"><h2>Random cosmetic crates</h2><p>Choose a category and open a crate for one of six items.${localPreview ? ' You can collect multiple copies and sell them for GIS Points from My character.' : ' GIS Points are earned through learning.'}</p></section>
+  return `<section class="crate-intro"><h2>Cosmetic crates</h2><p>Choose a category and open a crate for one of six items.${localPreview ? ' You can collect multiple copies and sell them for GIS Points from My character.' : ' GIS Points are earned through learning.'}</p></section>
   <div class="crate-nav">${CRATES.map(c=>`<button class="crate-chip ${c.id===crate.id?'selected':''}" data-crate="${e(c.id)}"><img class="crate-chip-picture" src="assets/cosmetics/crate-${e(c.theme)}.png" alt="" loading="lazy">${e(c.name)}</button>`).join('')}</div>
   <section class="crate-banner crate-${crate.theme}"><img class="crate-giant-picture" src="assets/cosmetics/crate-${e(crate.theme)}.png" alt="${e(crate.name)} illustration"><div><h2>${e(crate.name)}</h2><p>${e(crate.desc)}</p>
   <div class="crate-cost-line"><span>${crate.cost} GIS Points per opening</span><button type="button" class="btn btn-primary" data-open-crate="${e(crate.id)}" ${allOwned||!canAfford?'disabled':''}>${allOwned?'All items collected':canAfford?'Open random crate':`Need ${crate.cost-Number(w.coins||0)} more GIS Points`}</button></div>
@@ -113,7 +113,7 @@ function shopCrates(crate, quantities, w) {
     return `<article class="shop-item" style="--rarity:${rarity.tone}"><span class="rarity-tag">${e(rarity.name)}</span>${itemArt(item,'large')}<h3>${e(item.name)}</h3><p>${e(slot.label)} · +${item.bonus}${slot.suffix} ${e(slot.bonus)}</p><div class="drop-foot"><span class="tag">${ownership}</span></div></article>`;
   }).join('')}</div></div></section>`;
 }
-export function checkpointHTML(group, lessons, answers, result, lessonsDone) {
+export function checkpointHTML(group, lessons, answers, result, lessonsDone, unitTitle) {
   const questions = checkpointQuestions(group, lessons);
   const state = gameState();
   const passed = (state.passedCheckpoints || []).includes(group) || (state.wallet?.claimed || []).includes('checkpoint:' + group);
@@ -150,7 +150,7 @@ export function checkpointHTML(group, lessons, answers, result, lessonsDone) {
       ${result && !right ? `<button type="button" class="text-link" data-lesson="${from + Math.floor(i / 2)}">Go back to Lesson ${from + Math.floor(i / 2) + 1}: ${e(lesson.title)}</button>` : ''}
     </div>`;
   };
-  return `<div class="page-head pq-top"><div><p class="course-label">Lessons ${from + 1}–${from + 4}</p><h1>Checkpoint ${group + 1}</h1><p>Eight questions on this unit.${intro}</p><div class="lesson-heading-actions"><button type="button" class="btn btn-light" data-nav="learn">All lessons</button></div></div>${pic(UNIT_ART[group] ?? 'quiz', 'pq-top-art')}</div>
+  return `<header class="pq-head low"><div class="pq-head-in"><div><nav class="pq-crumb" aria-label="You are here"><a href="#learn" data-nav="learn">Lessons</a><span aria-hidden="true">›</span><button type="button" data-unit="${group}">${e(unitTitle ?? `Unit ${group + 1}`)}</button></nav><h1>Checkpoint ${group + 1}</h1><p>Eight questions on lessons ${from + 1} to ${from + 4}.${intro}</p></div>${pic(UNIT_ART[group] ?? 'quiz', 'pq-head-art')}</div></header>
     <section class="panel checkpoint-panel">${summary}<div class="checkpoint-questions">${questions.map(question).join('')}</div>
     ${result ? '' : `<div class="checkpoint-actions"><button type="button" class="btn btn-primary" data-action="checkpoint-submit" ${answers.some(x => x === null) ? 'disabled' : ''}>Check my answers</button><span class="muted">${answers.filter(x => x !== null).length} of ${questions.length} answered</span></div>`}
     </section>`;
