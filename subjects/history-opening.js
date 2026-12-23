@@ -1,5 +1,8 @@
+/* The opening film: a printing press and a front page, about four seconds, once a visit. Its styles are here with it, so a page
+   that does not play it does not load them. Turned off under Your course. */
 const preferenceKey = 'fresh.history.opening-disabled';
 const duration = 4250;
+const seenKey = 'fresh.history.opening-seen';   // this visit only
 const toggle = document.getElementById('history-opening-enabled');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -18,7 +21,15 @@ toggle.addEventListener('change', () => {
 });
 
 // a topic link from the Fresh Planner (?from=planner) opens the topic itself
-if (toggle.checked && !reducedMotion.matches && !/[?&]from=planner\b/.test(location.search) &&
+let seen = false;
+try {
+  seen = sessionStorage.getItem(seenKey) === '1';
+  sessionStorage.setItem(seenKey, '1');
+} catch {
+  // Without session storage it plays each time, as before.
+}
+
+if (!seen && toggle.checked && !reducedMotion.matches && !/[?&]from=planner\b/.test(location.search) &&
     typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
   playOpening();
 }
@@ -28,7 +39,116 @@ function playOpening() {
   intro.className = 'history-opening';
   intro.setAttribute('aria-label', 'History opening animation');
   intro.style.setProperty('--history-opening-time', duration + 'ms');
-  intro.innerHTML = `
+  intro.innerHTML = `<style>.history-gallery .history-opening {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #211c18;
+  color: #fff5df;
+  overflow: hidden;
+}
+.history-gallery .history-opening[open] {
+  display: grid;
+  place-items: center;
+  animation: history-film-dissolve var(--history-opening-time) ease-in-out both;
+}
+.history-opening::backdrop { background: transparent; }
+.history-film-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 35% 15%, #b197694d, transparent 49%),
+    radial-gradient(ellipse at 50% 43%, #514a3d 0%, #302c23 52%, #171a17 88%);
+}
+.history-film-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f3eadb;
+  animation: history-film-parchment var(--history-opening-time) ease-in-out both;
+}
+.history-film-camera {
+  width: min(1150px, 96vw, 168vh);
+  transform-origin: 49.45% 66%;
+  will-change: transform;
+  animation: history-film-camera var(--history-opening-time) cubic-bezier(.50, .09, .73, .34) both;
+}
+.history-film-press {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.history-film-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: history-film-wheel 1.55s linear infinite;
+}
+.history-film-wheel-small {
+  animation-direction: reverse;
+  animation-duration: .83s;
+}
+.history-film-news {
+  animation: history-film-paper var(--history-opening-time) linear both;
+}
+.history-film-headline {
+  fill: #2d251b;
+  font: 700 40px Georgia, serif;
+  letter-spacing: -1.4px;
+}
+.history-film-code {
+  fill: #48351f;
+  font: 700 24px Georgia, serif;
+  letter-spacing: 4px;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .history-film-camera { width: 109vw; }
+}
+.history-gallery .history-film-skip {
+  position: absolute;
+  z-index: 1;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid #d4a976;
+  border-radius: 999px;
+  background: #261913;
+  color: #fff2d8;
+  font: inherit;
+  cursor: pointer;
+}
+.history-film-skip:focus-visible { outline: 2px solid #ffe2a7; outline-offset: 3px; }
+/* One easing curve keeps the camera moving through the paper reveal. */
+@keyframes history-film-camera {
+  from { transform: translateY(-1.35%) scale(.94); }
+  to { transform: translateY(-10%) scale(5.8); }
+}
+@keyframes history-film-parchment {
+  0%, 72% { opacity: 0; }
+  88%, 100% { opacity: 1; }
+}
+@keyframes history-film-paper {
+  from {
+    transform: translateY(-150px);
+    animation-timing-function: cubic-bezier(.42, .12, .63, 1);
+  }
+  46%, 100% { transform: translateY(0); }
+}
+@keyframes history-film-wheel { to { transform: rotate(360deg); } }
+@keyframes history-film-dissolve {
+  0%, 78% { opacity: 1; }
+  100% { opacity: 0; }
+}</style>
     <div class="history-film-stage" aria-hidden="true">
       <div class="history-film-camera">
         <svg class="history-film-press" viewBox="0 0 900 520">
@@ -112,8 +232,8 @@ function playOpening() {
               <path d="M254 274h379l24 133q-178 18-427 6Z" fill="url(#history-film-paper-stock)" stroke="#af9670"/>
               <path d="M254 274h379l24 133q-178 18-427 6Z" fill="url(#history-film-grain)"/>
               <path d="M268 299h350m-357 87h367" stroke="#745739" stroke-width="1.1"/>
-              <text class="history-film-headline" x="445" y="344" text-anchor="middle">IGCSE History</text>
-              <text class="history-film-code" x="445" y="374" text-anchor="middle">0470</text>
+              <text class="history-film-headline" x="445" y="344" text-anchor="middle">History</text>
+              <text class="history-film-code" x="445" y="374" text-anchor="middle">1848 to 1989</text>
               <path d="m628 409 26-17 3 15Z" fill="#c3a779" stroke="#af9670" stroke-width=".65"/>
             </g>
           </g>

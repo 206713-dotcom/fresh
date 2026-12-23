@@ -1,4 +1,4 @@
-/* The MCQs page (#history-quiz): choose a topic, answer one question at a time, read why, go on, then a result that says
+/* The Quiz page (#history-quiz): choose a topic, answer one question at a time, read why, go on, then a result that says
    which lessons to go back to.
      #history-quiz                        the topics to choose from
      #history-quiz/<topic>                that topic, a set of about ten at a time (`quizSets` keeps which set is next)
@@ -35,9 +35,9 @@ function inSets(rows) {
 }
 
 export function mountQuiz({ state, main, extra, topicTitles, topicGroups, courseTopics, studyTopics, tools, record, save, recallKey }) {
-  const { element, link, action, toolLinks, exhibit, framed, hang } = tools;
+  const { element, link, action, toolLinks, exhibit, hang } = tools;
   const view = document.getElementById('history-quiz');
-  const title = document.getElementById('history-quiz-title').querySelector('span');
+  const title = document.getElementById('history-quiz-title');
   const pageTitle = title.textContent;
   const lede = document.getElementById('history-quiz-lede');
   const crumbs = document.getElementById('history-quiz-crumbs');
@@ -87,26 +87,22 @@ export function mountQuiz({ state, main, extra, topicTitles, topicGroups, course
     return shuffle(picks);
   }
 
-  // the topic's room: its picture on the wall, and the wall's colour
-  const wallOf = (topic) => topicGroups.find(([, , topics]) => topics.some(([id]) => id === topic))?.[0] || '';
-
   function head(text, trail, topic) {
-    hang(view.querySelector('.hall'), topic || 'quiz', topic ? wallOf(topic) : '');
+    hang(view.querySelector('.hall'), topic || 'quiz');
     title.textContent = text;
     lede.hidden = Boolean(trail);
-    crumbs.hidden = !trail;
+    document.title = (trail ? text + ' quiz' : 'Quiz') + ' · History | Fresh';
     view.classList.toggle('is-running', Boolean(trail));
-    if (trail) crumbs.replaceChildren(link('MCQs', '#history-quiz'), element('span', '›'), element('span', trail));
+    crumbs.replaceChildren(link('History', '#history-topics'), element('span', '›'), ...(trail ? [link('Quiz', '#history-quiz'), element('span', '›'), element('span', trail)] : [element('span', 'Quiz')]));
   }
 
   function topicRow([id, name]) {
     const { attempted = 0, correct = 0 } = state.quizStats[id] || {};
     const row = link('', '#history-quiz/' + id, 'history-quiz-topic');
-    const go = element('span', '→', 'history-quiz-go');
-    go.setAttribute('aria-hidden', 'true');
     const picture = element('span', '', 'history-quiz-picture');
     picture.innerHTML = exhibit(id);
-    row.append(picture, element('strong', name), element('small', attempted ? attempted + ' answered · ' + Math.round(100 * correct / attempted) + '% right' : 'Not tried yet'), go);
+    row.append(picture, element('strong', name));
+    if (attempted) row.append(element('small', attempted + ' answered · ' + Math.round(100 * correct / attempted) + '% right'));
     const item = element('li');
     item.append(row);
     return item;
@@ -129,7 +125,7 @@ export function mountQuiz({ state, main, extra, topicTitles, topicGroups, course
       section.dataset.group = key;
       const rows = element('ul', '', 'history-quiz-topics');
       rows.append(...topics.map(topicRow));
-      section.append(element('h3', name), rows);
+      section.append(element('h2', name), rows);
       return section;
     };
     const nodes = [start, ...groups.map((group) => list(...group))];
@@ -214,7 +210,7 @@ export function mountQuiz({ state, main, extra, topicTitles, topicGroups, course
     const chosen = resume.slice(0, rows.length - 1);
     const top = element('div', '', 'history-quiz-top');
     const position = element('p', '', 'history-quiz-position');
-    const track = element('span', '', 'history-topics-track');
+    const track = element('span', '', 'history-track');
     const fill = element('i');
     track.append(fill);
     top.append(position, track);
@@ -276,14 +272,11 @@ export function mountQuiz({ state, main, extra, topicTitles, topicGroups, course
       const heading = element('h3', right + ' of ' + rows.length + ' right');
       heading.tabIndex = -1;
       const share = right / rows.length;
-      const band = element('div', '', 'hall history-quiz-score');
-      band.dataset.wall = topic ? wallOf(topic) : '';
+      const band = element('div', '', 'history-quiz-score');
       const marks = element('ol', '', 'history-quiz-marks');   // one mark for each question, in order
       marks.setAttribute('aria-hidden', 'true');
       rows.forEach((row, i) => marks.append(element('li', chosen[i] === row[3] ? '✓' : '✗', chosen[i] === row[3] ? 'is-right' : 'is-wrong')));
-      const words = element('div', '', 'hall-words');
-      words.append(heading, marks);
-      band.append(words, framed(topic || missed[0]?.[0] || 'quiz', 'hall-picture'));
+      band.append(heading, marks);
       card.append(band, element('p', !missed.length ? 'Every one right. Go on to the next set, or to a topic you know less well.'
         : share >= .7 ? 'A good score. Look at what you missed, then go on.'
           : 'Read the lessons below again, then try the ones you missed.'));

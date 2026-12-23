@@ -571,9 +571,9 @@ async function mathematics(ROOT, R) {
   return P.done();
 }
 
-/* ---------- History (The Gallery) ---------- */
+/* ---------- History ---------- */
 async function history(ROOT, R) {
-  const H = 'subjects/history.html', P = collector(ROOT, 'History', { site: 'The Gallery' });
+  const H = 'subjects/history.html', P = collector(ROOT, 'History', { site: 'History' });
   const { core, depths } = await R.imp('subjects/history-content.js');
   const { modelAnswers = {}, questions = [] } = await R.imp('subjects/history-practice.js');
   const { studyTopics = {} } = await R.imp('subjects/history-study.js');

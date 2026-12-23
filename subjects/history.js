@@ -1,5 +1,5 @@
-import { mountHistoryLanding } from './history-landing.js?v=look-2';
-import { exhibit, exhibits, framed, hang, mountExhibits } from './history-exhibits.js?v=1';
+import { mountTimelines } from './history-timelines.js?v=1';
+import { exhibit, framed, hang, mountExhibits } from './history-exhibits.js?v=2';
 import { gallerySources, glossary, interpretations, misconceptionQuestions, turningPoints } from './history-gallery-content.js?v=archive';
 import { documentSets } from './history-mock-sources.js?v=2027';
 import { expandHistoryRecall } from './history-recall-expansion.js?v=section-filters';
@@ -12,7 +12,7 @@ import { levelsFor, makeHistoryTask } from './history-mark-rubric.mjs';
 import { recallQuestions, studyTopics } from './history-study.js?v=section-filters';
 import { paperFourMocks } from './history-mocks.js?v=source-desk';
 import { examYears, courseworkSyllabus, overviewPrompts } from './history-coursework.js?v=gallery-upgrades';
-import { mountQuiz, readPrompt } from './history-quiz.js?v=look-1';
+import { mountQuiz, readPrompt } from './history-quiz.js?v=gallery-1';
 import { loadAnswerPhoto, mountBackup, mountResearchLog, recallKey, nextReview } from './history-workspace.mjs';
 
 const byId = (id) => document.getElementById(id);
@@ -25,16 +25,15 @@ try {
   // Study tools remain usable when browser storage is unavailable.
 }
 const state = { course: {}, completed: {}, review: {}, drafts: {}, mockRuns: {}, flashcardProgress: {}, practiceSelections: {}, flashcardRatings: {}, quizMistakes: {}, quizStats: {}, researchEntries: [], last: '', ...stored };
-const settings = byId('history-settings');
 const form = byId('history-form');
 const search = byId('history-search');
-const topicScope = byId('history-topic-scope');
+const find = byId('history-find');
 const practiceLinks = [...document.querySelectorAll('.history-practice-nav a')];
 const studyTopicRoutes = new Map();
 const topicGroups = [
-  ['a', 'Core option A', core.A],
-  ['b', 'Core option B', core.B],
-  ['depth', 'Depth studies', Object.values(depths)]
+  ['a', 'Core option A', core.A, 'Nineteenth century'],
+  ['b', 'Core option B', core.B, 'Twentieth century'],
+  ['depth', 'Depth studies', Object.values(depths), 'Your school chooses one']
 ];
 const allTopics = topicGroups.flatMap(([, , topics]) => topics);
 const topicTitles = Object.fromEntries(allTopics.map(([id, title]) => [id, title]));
@@ -107,23 +106,17 @@ function matchingText(value) {
 function toolLinks(topic, current) {
   const nav = element('nav', '', 'history-section-links history-topic-tools');
   nav.setAttribute('aria-label', 'More ways to study ' + topicTitles[topic]);
-  const fromNotes = current === 'notes';
   const destinations = [
     ['notes', 'Notes'],
-    ['flashcards', fromNotes ? 'Review flashcards' : 'Flashcards'],
-    ['paper-1', fromNotes ? 'Practise written answers' : 'Structured questions'],
-    ['quiz', fromNotes ? 'Take an MCQ quiz' : 'MCQs']
+    ['flashcards', 'Flashcards'],
+    ['paper-1', 'Written questions'],
+    ['quiz', 'Quiz']
   ];
   for (const [view, label] of destinations) {
     if (view === current) continue;
     const href = view === 'notes' ? '#history-topic-' + topic : '#history-' + view + '/' + topic;
     const anchor = link(label, href, 'gallery-button');
     anchor.setAttribute('aria-label', label + ' for ' + topicTitles[topic]);
-    if (fromNotes) {
-      const arrow = element('span', '→', 'history-notes-arrow');
-      arrow.setAttribute('aria-hidden', 'true');
-      anchor.append(arrow);
-    }
     nav.append(anchor);
   }
   return nav;
@@ -187,12 +180,10 @@ function addLessons(id, notes) {
   const got = lessonCache[id] ??= fetch('history-lessons/' + id + '.json?v=4').then((r) => (r.ok ? r.json() : null)).catch(() => null);
   got.then((L) => {
     if (!L || !Array.isArray(L.sections) || notes.dataset.topic !== id || notes.querySelector('.history-lesson')) return;
-    // open on a wide screen; folded on a phone, where it would be several screens before the first lesson
     const place = landed?.hash === location.hash && Math.abs(scrollY - landed.y) < 60 ? landed.target : null;
     const timeline = element('details', '', 'history-timeline-block');
-    timeline.open = innerWidth > 640;
     const timelineHead = element('summary');
-    timelineHead.append(element('h3', 'Timeline'), element('span', L.sections.reduce((n, s) => n + (s.dates || []).length, 0) + ' key dates in order'));
+    timelineHead.append(element('h2', 'Timeline'), element('span', L.sections.reduce((n, s) => n + (s.dates || []).length, 0) + ' key dates in order'));
     timeline.append(timelineHead);
     const key = element('ul', '', 'history-tl-key');   // which section each dot belongs to
     L.sections.forEach((s, i) => { const li = element('li', s.title); li.dataset.part = String(i % 4); key.append(li); });
@@ -212,11 +203,7 @@ function addLessons(id, notes) {
         line.append(item);
       });
     timeline.append(line);
-    const firstSection = notes.querySelector('.history-note-section');
-    if (firstSection) notes.insertBefore(timeline, firstSection);
-    const words = L.sections.reduce((n, s) => n + String(s.story || '').split(/\s+/).length, 0);
-    const read = document.querySelector('#history-notes-meta .history-meta-read');
-    if (read) read.textContent = Math.max(1, Math.round((words + notes.textContent.split(/\s+/).length / 3) / 200)) + ' min read';
+    notes.querySelector('.history-topic-lessons').after(timeline);
     L.sections.forEach((s, i) => {
       const box = notes.querySelector('.history-note-section[data-lesson="' + i + '"]');
       if (!box) return;
@@ -228,7 +215,7 @@ function addLessons(id, notes) {
         para.split('**').forEach((t, n) => p.append(n % 2 ? element('strong', t) : t));
         story.append(p);
       }
-      lesson.append(story);
+      lesson.append(element('h2', 'The story'), story);
       if (Array.isArray(s.points) && s.points.length) {
         const points = element('ul', '', 'history-points');
         for (const { k, t } of s.points) {
@@ -237,10 +224,10 @@ function addLessons(id, notes) {
           li.append(element('b', k), element('span', t));
           points.append(li);
         }
-        lesson.append(element('h4', 'Why it matters'), points);
+        lesson.append(element('h2', 'Why it matters'), points);
       }
       box.insertBefore(lesson, facts);
-      if (facts) box.insertBefore(element('h4', 'Key facts'), facts);
+      if (facts) box.insertBefore(element('h2', 'Key facts'), facts);
       if (s.model && Array.isArray(s.model.paras)) {
         const model = element('details', '', 'history-model');
         model.append(element('summary', 'A model 10-mark answer, marked'));
@@ -262,7 +249,7 @@ function addLessons(id, notes) {
         fix.append(not, yes, element('small', s.mistake.why));
         box.append(fix);
       }
-      box.append(checkYourself(id, i, L.sections));
+      box.append(checkYourself(id, i));
     });
     place?.scrollIntoView({ block: 'start', behavior: 'instant' });   // unless the student has scrolled on already
   });
@@ -280,15 +267,15 @@ function recordAnswer([id, question], ok, chosen) {
 
 /* Check yourself at the end of each lesson: its five recall questions, answered one tap at a time, each with the
    reason. They count in the MCQ totals and missed ones go into Review, as in the quiz; 4 of 5 ticks the lesson
-   (`lessonsDone`, "<topic>/<n>"), shown on the Topics page. Then the way on: the next lesson or Build an argument. */
-function checkYourself(id, index, sections) {
+   (`lessonsDone`, "<topic>/<n>"), shown on the Topics page. */
+function checkYourself(id, index) {
   const wrap = element('section', '', 'history-check');
   const rows = recallQuestions.filter((row) => row[0] === id && row[5] === index);
   const key = id + '/' + index;
   const result = element('p', '', 'history-check-result');
   result.setAttribute('role', 'status');
   if (rows.length) {
-    wrap.append(element('h4', 'Check yourself'), element('p', rows.length + ' quick questions on this lesson. Tap an answer.', 'history-check-lede'));
+    wrap.append(element('h2', 'Check yourself'), element('p', rows.length + ' quick questions on this lesson. Tap an answer.', 'history-check-lede'));
     let answered = 0, right = 0;
     rows.forEach(([, question, choices, correct, explanation], n) => {
       const card = element('div', '', 'history-check-q');
@@ -310,7 +297,7 @@ function checkYourself(id, index, sections) {
           recordAnswer([id, question], ok, choice);
           if (++answered === rows.length) {
             const passed = right >= Math.min(4, rows.length);
-            if (passed) (state.lessonsDone ??= {})[key] = true;
+            if (passed) { (state.lessonsDone ??= {})[key] = true; markDone(id); }
             result.textContent = right + ' of ' + rows.length + (passed ? ' right. Lesson done.' : ' right. Read the lesson again, then try more questions on it.');
             result.classList.toggle('is-done', passed);
           }
@@ -324,10 +311,7 @@ function checkYourself(id, index, sections) {
     if (state.lessonsDone?.[key]) { result.textContent = 'Done before. Try them again any time.'; result.classList.add('is-done'); }
     wrap.append(result);
   }
-  const next = index + 1 < sections.length
-    ? link('Next: ' + (index + 2) + '. ' + sections[index + 1].title + ' →', '#history-topic-' + id + '/section-' + (index + 2), 'history-next')
-    : link('Next: Build an argument →', '#history-topic-' + id + '/argument', 'history-next');
-  wrap.append(next, link('More questions on this lesson', '#history-quiz/' + id + '/section-' + (index + 1), 'gallery-button history-more-questions'));
+  wrap.append(link('More questions on this lesson', '#history-quiz/' + id + '/section-' + (index + 1), 'gallery-button history-more-questions'));
   return wrap;
 }
 
@@ -337,12 +321,12 @@ function reveal(label, text) {
   return details;
 }
 
-function galleryObject(id, inDialog = false) {
+function galleryObject(id) {
   const source = gallerySources[id];
   if (!source) return null;
-  const section = element('section', '', 'history-note-section history-gallery-object');
-  const title = element('h3', source.title);
-  if (!inDialog) title.id = 'history-note-source';
+  const section = element('section', '', 'history-extra history-gallery-object');
+  const title = element('h2', source.title);
+  title.id = 'history-note-source';
   title.tabIndex = -1;
   const figure = element('figure');
   if (source.image) {
@@ -365,133 +349,167 @@ function galleryObject(id, inDialog = false) {
   return section;
 }
 
+/* A topic's page: its overview, then one lesson at a time, then Build an argument. Each is a part of the same page, so the
+   old addresses still work: #history-topic-<id> (the overview), /section-<n> (a lesson), /argument, and /focus and /source,
+   which are places on the overview. */
+function partsOf(id) {
+  return [['', 'Overview'], ...studyTopics[id].map(({ title }, index) => ['section-' + (index + 1), title, index + 1]), ['argument', 'Build an argument']];
+}
+
+function lessonList(id) {
+  const list = element('ol', '', 'history-topic-lessons');
+  const { number } = topicPlace(id);
+  studyTopics[id].forEach((section, index) => {
+    const li = element('li');
+    const a = link('', '#history-topic-' + id + '/section-' + (index + 1));
+    a.append(element('span', '', 'history-topic-dot'), element('b', number + '.' + (index + 1)), element('span', section.title));
+    li.dataset.lesson = id + '/' + index;
+    if (state.lessonsDone?.[id + '/' + index]) li.classList.add('is-done');
+    li.append(a);
+    list.append(li);
+  });
+  return list;
+}
+
+// a lesson just ticked: its tick on this page, and on the Topics page when that is next opened
+function markDone(id) {
+  for (const li of document.querySelectorAll('#history-notes [data-lesson^="' + id + '/"]')) li.classList.toggle('is-done', Boolean(state.lessonsDone?.[li.dataset.lesson]));
+}
+
+function buildTopic(id) {
+  const [, title, overview, question, advice] = allTopics.find(([topic]) => id === topic);
+  const notes = byId('history-notes-content');
+  notes.dataset.topic = id;
+  const place = topicPlace(id);
+  const lessons = studyTopics[id];
+  hang(byId('history-notes-hall'), id);
+  // the left list: the other topics in this group, then where else to go
+  const siblings = element('ol', '', 'history-rail-topics');
+  for (const [index, [topic, name]] of place.topics.entries()) {
+    const li = element('li');
+    const a = link('', '#history-topic-' + topic);
+    a.append(element('b', String(index + 1)), element('span', name));
+    if (topic === id) a.setAttribute('aria-current', 'page');
+    li.append(a);
+    siblings.append(li);
+  }
+  const goTo = element('nav', '', 'history-rail-go');
+  goTo.setAttribute('aria-label', 'Go to');
+  goTo.append(element('p', 'Go to', 'history-label'), link('Flashcards', '#history-flashcards/' + id),
+    link('Quiz', '#history-quiz/' + id), link('Written questions', '#history-paper-1/' + id), link('All topics', '#history-topics'));
+  byId('history-lesson-rail').replaceChildren(element('p', place.name, 'history-label'), siblings, goTo);
+  // the right list: what is in this topic, the open part lit
+  const contents = element('nav', '', 'history-notes-contents');
+  contents.setAttribute('aria-label', 'In this topic');
+  const list = element('ol');
+  for (const [part, name, number] of partsOf(id)) {
+    const li = element('li');
+    const a = link('', '#history-topic-' + id + (part && '/' + part));
+    if (number) { a.append(element('b', String(number))); li.dataset.lesson = id + '/' + (number - 1); li.classList.toggle('is-done', Boolean(state.lessonsDone?.[li.dataset.lesson])); }
+    a.append(element('span', name));
+    li.append(a);
+    list.append(li);
+  }
+  contents.append(element('p', 'In this topic', 'history-label'), list);
+  byId('history-lesson-toc').replaceChildren(contents);
+
+  const start = element('section', '', 'history-part');
+  start.dataset.part = '';
+  const first = element('div', '', 'history-first-look');
+  first.append(element('p', 'First look', 'history-label'), element('p', overview));
+  start.append(first, element('h2', 'Lessons'), lessonList(id));
+  if (overviewPrompts[id]) {
+    const focus = element('section', '', 'history-extra');
+    const heading = element('h2', 'Focus questions');
+    heading.id = 'history-note-focus';
+    heading.tabIndex = -1;
+    focus.append(heading);
+    for (const [prompt, guidance] of overviewPrompts[id]) focus.append(reveal(prompt, guidance));
+    focus.append(element('p', 'Adapted from the 2025–7 IGCSE History Overview.', 'history-small'));
+    start.append(focus);
+  }
+  if (glossary[id]) {
+    const terms = element('dl', '', 'history-key-facts');
+    for (const [term, example] of glossary[id]) terms.append(element('dt', term), element('dd', example));
+    start.append(element('h2', 'Key terms'), terms);
+  }
+  if (turningPoints[id]) {
+    const timeline = element('ol', '', 'history-turning');
+    for (const [date, event] of turningPoints[id]) { const li = element('li'); li.append(element('b', date), element('span', event)); timeline.append(li); }
+    start.append(element('h2', 'Turning points'), timeline);
+  }
+  if (interpretations[id]) {
+    const [one, two, challenge] = interpretations[id];
+    start.append(element('h2', 'Compare interpretations'), element('p', one), element('p', two), element('p', challenge));
+  }
+  if (id === 'versailles') versaillesLesson(start);
+  const source = galleryObject(id);
+  if (source) start.append(source);
+  start.append(element('h2', 'Practise this topic'), toolLinks(id, 'notes'));
+  notes.replaceChildren(start);
+
+  for (const [index, { title: sectionTitle, facts }] of lessons.entries()) {
+    const section = element('section', '', 'history-part history-note-section');
+    section.dataset.part = 'section-' + (index + 1);
+    section.dataset.lesson = String(index);
+    section.setAttribute('aria-label', sectionTitle);
+    const evidence = element('dl', '', 'history-key-facts');
+    for (const { answer, explanation } of facts) evidence.append(element('dt', answer), element('dd', explanation));
+    section.append(evidence);
+    notes.append(section);
+  }
+  addLessons(id, notes);
+
+  const argument = element('section', '', 'history-part');
+  argument.dataset.part = 'argument';
+  const actions = element('div', '', 'history-notes-actions');
+  actions.append(studiedButton(id));
+  if (id !== 'versailles') actions.append(flagButton('topic-' + id, title));
+  argument.append(element('h2', question, 'history-question'),
+    ...markedWriting('notes-writing-' + id, 'Your answer', topicDrill(id, question, advice)), actions);
+  notes.append(argument, element('nav', '', 'history-pager'));
+}
+
 function openTopic(id, sectionId = '') {
   const hash = '#history-topic-' + id + (sectionId ? '/' + sectionId : '');
   if (location.hash !== hash) {
     location.hash = hash;
     return;
   }
-  const [, title, overview, question, advice] = allTopics.find(([topic]) => id === topic);
-  const heading = byId('history-notes-title');
   const notes = byId('history-notes-content');
-  const rail = byId('history-lesson-rail');
-  const toc = byId('history-lesson-toc');
-  if (notes.dataset.topic !== id) {
-    notes.dataset.topic = id;
-    heading.textContent = title;
-    const place = topicPlace(id);
-    hang(byId('history-notes-hall'), id, place.key);
-    byId('history-notes-picture').textContent = exhibits.find(([topic]) => topic === id)[2];
-    byId('history-notes').dataset.group = place.key;
-    const lessons = studyTopics[id];
-    // the left rail, as in Quilio: the other topics in this group, then where else to go
-    const railHead = element('p', place.name + ' · topic ' + place.number, 'history-rail-eyebrow');
-    const siblings = element('ol', '', 'history-rail-topics');
-    for (const [index, [topic, name]] of place.topics.entries()) {
-      const li = element('li');
-      const a = link('', '#history-topic-' + topic);
-      a.append(element('b', String(index + 1)), element('span', name));
-      if (topic === id) a.setAttribute('aria-current', 'page');
-      li.append(a);
-      siblings.append(li);
-    }
-    const goTo = element('nav', '', 'history-rail-go');
-    goTo.setAttribute('aria-label', 'Go to');
-    goTo.append(element('p', 'Go to', 'history-rail-eyebrow'), link('All topics', '#history-topics'),
-      link('Flashcards for this topic', '#history-flashcards/' + id), link('MCQs for this topic', '#history-quiz/' + id));
-    const { field, select } = groupedTopicSelector('Open another topic', id);
-    select.addEventListener('change', () => openTopic(select.value));
-    rail.replaceChildren(railHead, siblings, goTo, field);
-    // the right rail: what is in this topic, lit as the student reads
-    const contents = element('nav', '', 'history-notes-contents');
-    contents.setAttribute('aria-label', 'Sections in this topic');
-    const list = element('ol');
-    for (const [index, section] of lessons.entries()) {
-      const item = element('li');
-      item.append(link((index + 1) + '. ' + section.title, '#history-topic-' + id + '/section-' + (index + 1)));
-      list.append(item);
-    }
-    const argumentLink = element('li');
-    argumentLink.append(link('Build an argument', '#history-topic-' + id + '/argument'));
-    list.append(argumentLink);
-    contents.append(element('p', 'In this topic', 'history-rail-eyebrow'), list);
-    toc.replaceChildren(contents);
-    // the head of the card: where it sits, what is in it, and a first look
-    const crumbs = byId('history-notes-crumbs');
-    crumbs.replaceChildren(link('History', '#history-home'), element('span', '›'), link(place.name, '#history-topics'),
-      element('span', '›'), element('span', title));
-    const meta = byId('history-notes-meta');
-    const facts = lessons.reduce((n, section) => n + section.facts.length, 0);
-    meta.replaceChildren(element('span', (place.key === 'depth' ? 'Depth study ' : 'Core ' + place.key.toUpperCase() + ' · ') + place.number, 'history-meta-pill'),
-      element('span', lessons.length + ' lessons'), element('span', facts + ' key facts'), element('span', '', 'history-meta-read'));
-    meta.dataset.group = place.key;
-    const first = element('div', '', 'history-first-look');
-    first.append(element('p', 'First look', 'history-rail-eyebrow'), element('p', overview));
-    const chips = element('nav', '', 'history-chips');
-    chips.setAttribute('aria-label', 'Lessons in this topic');
-    for (const [index, section] of lessons.entries()) chips.append(link((index + 1) + '. ' + section.title, '#history-topic-' + id + '/section-' + (index + 1)));
-    notes.replaceChildren(first, toolLinks(id, 'notes'), chips);
-    for (const [index, { title: sectionTitle, facts }] of studyTopics[id].entries()) {
-      const section = element('section', '', 'history-note-section');
-      section.dataset.lesson = String(index);
-      const subheading = element('h3', '', 'history-lesson-title');
-      subheading.append(element('span', String(index + 1), 'history-lesson-num'), element('span', sectionTitle));
-      subheading.id = 'history-note-section-' + (index + 1);
-      subheading.tabIndex = -1;
-      section.append(subheading);
-      const evidence = element('dl', '', 'history-key-facts');
-      for (const { answer, explanation } of facts) {
-        evidence.append(element('dt', answer), element('dd', explanation));
-      }
-      section.append(evidence);
-      notes.append(section);
-    }
-    if (overviewPrompts[id]) {
-      const overview = element('section', '', 'history-note-section');
-      const title = element('h3', 'Focus questions');
-      title.id = 'history-note-focus';
-      title.tabIndex = -1;
-      overview.append(title);
-      for (const [question, guidance] of overviewPrompts[id]) overview.append(reveal(question, guidance));
-      overview.append(element('p', 'Adapted from the 2025–7 IGCSE History Overview.'));
-      const shortcut = element('li');
-      shortcut.append(link('Focus questions', '#history-topic-' + id + '/focus'));
-      list.insertBefore(shortcut, argumentLink);
-      notes.append(overview);
-    }
-    addLessons(id, notes);
-    if (id === 'versailles') versaillesLesson(notes);
-    const source = galleryObject(id);
-    if (source) {
-      notes.append(source);
-      const shortcut = element('li');
-      shortcut.append(link('Historical source', '#history-topic-' + id + '/source'));
-      list.insertBefore(shortcut, argumentLink);
-    }
-    if (glossary[id]) {
-      const terms = element('dl');
-      for (const [term, example] of glossary[id]) terms.append(element('dt', term), element('dd', example));
-      notes.append(element('h3', 'Key terms'), terms);
-    }
-    if (turningPoints[id]) {
-      const timeline = element('ol');
-      for (const [date, event] of turningPoints[id]) timeline.append(element('li', date + ' · ' + event));
-      notes.append(element('h3', 'Turning points'), timeline);
-    }
-    if (interpretations[id]) {
-      const [first, second, challenge] = interpretations[id];
-      notes.append(element('h3', 'Compare interpretations'), element('p', first), element('p', second), element('p', challenge));
-    }
-    const argument = element('h3', 'Build an argument');
-    argument.id = 'history-note-argument';
-    argument.tabIndex = -1;
-    notes.append(argument, element('p', question),
-      ...markedWriting('notes-writing-' + id, 'Your answer', topicDrill(id, question, advice)));
-    const actions = element('div', '', 'history-notes-actions');
-    actions.append(studiedButton(id));
-    if (id !== 'versailles') actions.append(flagButton('topic-' + id, title));
-    actions.append(link('Back to top of notes', '#history-topic-' + id, 'gallery-button'));
-    notes.append(actions);
+  if (notes.dataset.topic !== id) buildTopic(id);
+  const title = topicTitles[id];
+  const place = topicPlace(id);
+  const parts = partsOf(id);
+  const at = Math.max(0, parts.findIndex(([part]) => part === sectionId));
+  const [open, name, number] = parts[at];
+  for (const part of notes.querySelectorAll('.history-part')) part.hidden = part.dataset.part !== open;
+  const heading = byId('history-notes-title');
+  heading.textContent = at ? name : title;
+  byId('history-notes-crumbs').replaceChildren(link('History', '#history-topics'), element('span', '›'),
+    ...(at ? [link(title, '#history-topic-' + id), element('span', '›'), element('span', number ? 'Lesson ' + number : name)] : [element('span', title)]));
+  byId('history-notes-meta').textContent = number ? 'Lesson ' + number + ' of ' + studyTopics[id].length
+    : at ? 'One question that uses the whole topic' : place.name.replace('studies', 'study') + ' · topic ' + place.number;
+  let current;
+  for (const shortcut of document.querySelectorAll('#history-lesson-toc a')) {
+    if (shortcut.hash === '#history-topic-' + id + (open && '/' + open)) {
+      shortcut.setAttribute('aria-current', 'location');
+      current = shortcut;
+    } else shortcut.removeAttribute('aria-current');
+  }
+  const pager = notes.querySelector('.history-pager');
+  pager.setAttribute('aria-label', 'Earlier and next');
+  pager.replaceChildren();
+  const step = (to, label, className) => {
+    const a = link('', '#history-topic-' + (to.topic || id) + (to.part ? '/' + to.part : ''), className);
+    a.append(element('small', label), element('b', to.name));
+    pager.append(a);
+  };
+  if (at) step({ part: parts[at - 1][0], name: parts[at - 1][1] }, 'Back', 'history-back');
+  if (at + 1 < parts.length) step({ part: parts[at + 1][0], name: parts[at + 1][1] }, at ? 'Next' : 'Start lesson 1', 'history-next');
+  else {
+    const after = place.topics[place.number];
+    if (after) step({ topic: after[0], name: after[1] }, 'Next topic', 'history-next');
   }
   if (state.last !== id || state.lastSection !== sectionId) {
     state.last = id;
@@ -499,38 +517,13 @@ function openTopic(id, sectionId = '') {
     renderResume();
     save();
   }
-  showView('history-notes');
-  const target = sectionId && byId('history-note-' + sectionId);
-  for (const shortcut of toc.querySelectorAll('.history-notes-contents a')) {
-    if (target && shortcut.hash === hash) shortcut.setAttribute('aria-current', 'location');
-    else shortcut.removeAttribute('aria-current');
-  }
+  showView('history-notes', (at ? name + ' · ' : '') + title);
+  if (current) intoView(current);
+  const target = ['focus', 'source'].includes(sectionId) && byId('history-note-' + sectionId);
   if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
   else window.scrollTo(0, 0);
   landed = target ? { hash, target, y: scrollY } : null;
   (target || heading).focus({ preventScroll: true });
-  watchContents(toc);
-}
-
-// Lights the section being read in the "In this topic" list (shown on wide screens): the last heading above a third of the way down
-let contentsWatch;
-function watchContents(toc) {
-  if (contentsWatch) removeEventListener('scroll', contentsWatch);
-  const links = [...toc.querySelectorAll('a')].map((a) => [byId('history-note-' + a.hash.split('/')[1]), a]).filter(([node]) => node);
-  let queued = false;
-  contentsWatch = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
-      if (byId('history-notes').hidden || !toc.offsetParent) return;
-      let here = null;
-      for (const [node, a] of links) if (node.getBoundingClientRect().top < innerHeight / 3) here = a;
-      for (const [, a] of links) a.classList.toggle('is-here', a === here);
-    });
-  };
-  addEventListener('scroll', contentsWatch, { passive: true });
-  contentsWatch();
 }
 
 function renderReview() {
@@ -547,7 +540,7 @@ function renderReview() {
   const attempted = stats.reduce((total, item) => total + item.attempted, 0);
   const correct = stats.reduce((total, item) => total + item.correct, 0);
   const written = Object.entries(state.drafts).filter(([id, value]) => id !== 'coursework-log' && value.trim()).length;
-  session.replaceChildren(element('h3', 'Quick review'),
+  session.replaceChildren(element('h2', 'Quick review'),
     element('p', missed.length + ' missed questions · ' + due.length + ' cards due · ' +
       attempted + ' quiz answers checked' + (attempted ? ' (' + Math.round(correct / attempted * 100) + '% correct)' : '') +
       ' · ' + written + ' written responses saved'),
@@ -634,14 +627,24 @@ function writing(id, labelText) {
 }
 
 function versaillesLesson(card) {
-  card.append(element('h3', 'From armistice to treaty'));
+  card.append(element('h2', 'From armistice to treaty'));
+  const photo = element('figure', '', 'history-photo');
+  const image = element('img');
+  image.src = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/The_Big_Four.jpg/960px-The_Big_Four.jpg';
+  image.alt = 'Lloyd George, Orlando, Clemenceau and Wilson standing together at the Paris Peace Conference';
+  image.width = 960; image.height = 695; image.loading = 'lazy'; image.referrerPolicy = 'no-referrer';
+  image.addEventListener('error', () => photo.remove(), { once: true });   // where Wikimedia is blocked
+  const credit = element('figcaption', 'The Paris Peace Conference, 27 May 1919. ');
+  credit.append(link('Bain News Service / Library of Congress', 'https://commons.wikimedia.org/wiki/File:The_Big_Four.jpg'));
+  photo.append(image, credit);
+  card.append(photo);
   const timeline = element('ol');
   for (const event of [
     'November 1918 · The Armistice ended fighting on the Western Front.',
     'January 1919 · The Paris Peace Conference opened.',
     'June 1919 · Germany signed the Treaty of Versailles.'
   ]) timeline.append(element('li', event));
-  card.append(timeline, element('h3', 'Evidence to use'));
+  card.append(timeline, element('h2', 'Evidence to use'));
   const evidence = element('ul');
   for (const fact of [
     'Germany’s army was limited to 100,000 men. France could point to this limit as protection against a renewed attack.',
@@ -672,15 +675,17 @@ function versaillesLesson(card) {
   card.append(quiz, review);
 }
 
+// The one clear start on the first page: the lesson left open last time, or the first lesson of the student's course
 function renderResume() {
   const last = allTopics.find(([id]) => id === state.last);
-  const link = byId('history-resume');
-  byId('history-resume-label').textContent = last ? 'Resume ' + last[1] : 'Browse topics';
-  link.href = last ? '#history-topic-' + last[0] + (state.lastSection ? '/' + state.lastSection : '') : '#history-topics';
-  link.onclick = last ? (event) => {
-    event.preventDefault();
-    openTopic(last[0], state.lastSection || '');
-  } : null;
+  const [id, title] = last || courseTopics()[0];
+  const part = last ? state.lastSection || '' : 'section-1';
+  const name = partsOf(id).find(([key]) => key === part)?.[1];
+  byId('history-resume-kind').textContent = last ? 'Carry on where you stopped' : 'Start here';
+  byId('history-resume-label').textContent = part && name ? name : title;
+  byId('history-resume-topic').textContent = part && name ? title : 'Topic overview';
+  byId('history-resume-go').textContent = last ? 'Carry on' : 'Start';
+  byId('history-resume').href = '#history-topic-' + id + (part ? '/' + part : '');
 }
 
 // A topic's place in its group (Core option A, Core option B, Depth studies): its number there, from 1
@@ -692,47 +697,47 @@ function topicPlace(id) {
   return { key: '', name: '', number: 0, topics: [] };
 }
 
-// A topic on the Topics page, laid out like Quilio's: its number and picture, its title, and its lessons to open
+// A topic on the first page: its picture, its name, and its lessons to open (on a phone, only the picture and the name)
 function topicCard(id, title) {
-  const [, preview] = topicPreviews[id] || ['topics', ''];
   const { number } = topicPlace(id);
   const item = element('li', '', 'history-topic-row');
-  if (state.completed[id]) item.classList.add('is-done');
-  const side = link('', '#history-topic-' + id, 'history-topic-num');
-  side.setAttribute('aria-hidden', 'true');
-  side.tabIndex = -1;
-  side.append(framed(id), element('span', String(number), 'history-topic-plate'));
-  const body = element('div', '', 'history-topic-body');
-  const head = element('div', '', 'history-topic-head');
-  const titleLink = link(title, '#history-topic-' + id, 'history-topic-title');
-  const lessons = studyTopics[id] || [];
+  const head = link('', '#history-topic-' + id, 'history-topic-head');
+  const lessons = studyTopics[id];
   const done = lessons.filter((_, index) => state.lessonsDone?.[id + '/' + index]).length;
-  head.append(titleLink, element('span', state.completed[id] ? 'Studied' : done ? done + ' of ' + lessons.length + ' lessons done' : lessons.length + ' lessons', 'history-topic-count'));
-  body.append(head);
-  if (preview) body.append(element('p', preview, 'history-topic-preview'));
-  const list = element('ol', '', 'history-topic-lessons');
-  lessons.forEach((section, index) => {
-    const li = element('li');
-    const a = link('', '#history-topic-' + id + '/section-' + (index + 1));
-    a.append(element('span', '', 'history-topic-dot'), element('b', number + '.' + (index + 1)), element('span', section.title));
-    if (state.lessonsDone?.[id + '/' + index]) li.classList.add('is-done');
-    li.append(a);
-    list.append(li);
-  });
-  body.append(list);
-  item.append(side, body);
+  const name = element('strong', '', 'history-topic-title');
+  name.append(element('b', String(number)), element('span', title));
+  const wall = element('span', '', 'history-topic-wall');
+  wall.append(framed(id));
+  const words = element('span', '', 'history-topic-words');
+  words.append(name, element('small', (state.completed[id] ? 'Studied · ' : '') + (done ? done + ' of ' + lessons.length + ' lessons done' : lessons.length + ' lessons')));
+  head.append(wall, words);
+  item.append(head, lessonList(id));
   return item;
+}
+
+let scope;   // which topics the first page shows: 'course' once the student has chosen a course, or 'all', 'a', 'b', 'depth'
+function renderScope() {
+  const chosen = Boolean(state.course.core || state.course.depth);
+  if (scope === undefined || (scope === 'course' && !chosen)) scope = chosen ? 'course' : 'all';
+  byId('history-topic-scope').replaceChildren(...[...(chosen ? [['course', 'My course']] : []), ['all', 'All topics'], ['a', 'Core A'], ['b', 'Core B'], ['depth', 'Depth studies']].map(([key, name]) => {
+    const button = element('button', name);
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(scope === key));
+    button.addEventListener('click', () => { scope = key; renderTopics(); byId('history-topic-scope').querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); });
+    return button;
+  }));
 }
 
 function renderTopics() {
   const output = byId('history-topic-list');
   const aliases = { ww1: 'first world war', ww2: 'second world war', usa: 'united states', ussr: 'soviet', lon: 'league of nations' };
   const query = matchingText(search.value).replace(/\b(ww1|ww2|usa|ussr|lon)\b/g, key => aliases[key]);
-  const selected = topicScope.value;
+  renderScope();
+  const selected = query ? 'all' : scope;   // a search looks through every topic
   const courseIds = new Set(courseTopics().map(([id]) => id));
   output.replaceChildren();
   let count = 0;
-  for (const [key, name, topics] of topicGroups) {
+  for (const [key, name, topics, period] of topicGroups) {
     if (['a', 'b', 'depth'].includes(selected) && key !== selected) continue;
     const grid = element('ul', '', 'history-topic-grid');
     for (const [id, title, overview] of topics) {
@@ -763,23 +768,19 @@ function renderTopics() {
     if (!grid.childElementCount) continue;
     const section = element('section', '', 'history-topic-group');
     section.dataset.group = key;
-    const heading = element('h3', name);
+    const heading = element('h2', name);
+    heading.append(element('small', key === 'depth' && state.course.depth ? '' : period));
     heading.id = 'history-topic-group-' + key;
     section.setAttribute('aria-labelledby', heading.id);
     section.append(heading, grid);
     output.append(section);
   }
-  byId('history-topic-count').textContent = count === 1 ? '1 topic' : count + ' topics';
-  const studied = allTopics.filter(([id]) => state.completed[id]).length;
-  const bar = byId('history-topics-bar');
-  if (bar) {
-    const lessonCount = allTopics.reduce((n, [id]) => n + (studyTopics[id] || []).length, 0);
-    const lessonsDone = Object.keys(state.lessonsDone || {}).length;
-    byId('history-topics-done').textContent = lessonsDone + ' of ' + lessonCount + ' lessons done';
-    bar.style.width = (100 * lessonsDone / lessonCount) + '%';
-    byId('history-topics-sum').textContent = studied + ' of ' + allTopics.length + ' topics marked studied';
-  }
-  if (!count) output.append(element('p', 'No matching topics. Try another search or choose a different topic group.'));
+  byId('history-topic-count').textContent = !query ? '' : count ? count + (count === 1 ? ' topic' : ' topics') + ' found for “' + search.value.trim() + '”' : '';
+  const lessonCount = allTopics.reduce((n, [id]) => n + studyTopics[id].length, 0);
+  const lessonsDone = Object.keys(state.lessonsDone || {}).length;
+  byId('history-topics-done').textContent = lessonsDone + ' of ' + lessonCount + ' lessons done';
+  byId('history-topics-bar').style.width = (100 * lessonsDone / lessonCount) + '%';
+  if (!count) output.append(element('p', 'No lesson matches. Try another word, such as a person, a place or a date.'));
 }
 
 function studiedButton(id) {
@@ -1134,18 +1135,27 @@ function quizPage() {
   return openQuiz ??= mountQuiz({
     state, main: [...misconceptionQuestions, ...recallQuestions, ...questions], extra: recallBank().quizzes,
     topicTitles, topicGroups, courseTopics, studyTopics, record: recordAnswer, save, recallKey,
-    tools: { element, link, action, toolLinks, exhibit, framed, hang }
+    tools: { element, link, action, toolLinks, exhibit, hang }
   });
 }
 
-function practiceCard(id, title, description) {
-  const card = element('article', '', 'history-card');
-  card.id = 'history-' + id;
-  // with no paper chosen, the page shows only these: what each paper is, and the way in
-  const picture = element('span', '', 'paper-art');
-  picture.setAttribute('aria-hidden', 'true');
-  picture.innerHTML = exhibit(id.replace('-', ''));
-  card.append(picture, element('h3', title), element('p', description), link('Open ' + title.split(' · ')[0] + ' →', '#history-' + id, 'gallery-button history-paper-open'));
+// A paper on the Practice page. With none chosen the page shows only these cards: what each paper is, and the way in.
+const papers = {
+  'paper-1': ['Paper 1', 'Structured questions', '2 hours · 60 marks', 'Choose a topic and a question, write your answer, then mark it.'],
+  'paper-2': ['Paper 2', 'Source questions', '1 hour 45 minutes · 40 marks', 'Read the sources closely and use them to answer.'],
+  'paper-4': ['Paper 4', 'Depth study', '1 hour · 40 marks', 'Write a structured account, then assess its significance.'],
+  mocks: ['Mock exams', 'Full papers', 'With a timer and marking guidance', 'Original papers in the Cambridge style, with a timer and marking guidance.'],
+  coursework: ['Coursework', 'Component 3', '40 marks', '']
+};
+function practiceCard(id) {
+  const [name, kind, terms] = papers[id];
+  const card = element('article', '', 'history-card history-paper');
+  if (id !== 'coursework') card.id = 'history-' + id;
+  const open = link('', '#history-' + id, 'tool-card history-paper-open');
+  const picture = element('span', '', 'tool-art');
+  picture.innerHTML = exhibit(id === 'coursework' ? 'review' : id.replace('-', ''));
+  open.append(picture, element('b', name), element('span', kind), element('small', terms));
+  card.append(open);
   return card;
 }
 
@@ -1214,9 +1224,9 @@ function renderPractice(focus) {
   const output = byId('history-practice-list');
   output.replaceChildren();
   const depth = depths[state.course.depth];
-  const grid = element('div', '', 'history-grid');
+  const grid = element('div', '', 'history-grid history-papers');
 
-  const paper1 = practiceCard('paper-1', 'Paper 1 · Structured questions', '2 hours · 60 marks. Choose a topic and question to practise.');
+  const paper1 = practiceCard('paper-1');
   const { field: topicLabel, select: topicSelect } = groupedTopicSelector('Practice topic', state.practiceTopic);
   topicSelect.id = 'history-practice-topic';
   const { field: marksLabel, select: marksSelect } = topicSelector([
@@ -1343,7 +1353,7 @@ function renderPractice(focus) {
   paper1.append(filters, related, browser, flagButton('paper-1', 'Paper 1 writing practice'));
   grid.append(paper1);
 
-  const paper2 = practiceCard('paper-2', 'Paper 2 · Document questions', '1 hour 45 minutes · 40 marks. Try this standalone Versailles source drill.');
+  const paper2 = practiceCard('paper-2');
   if (focus) paper2.append(element('p', 'Your prescribed topic: ' + focus[1] + '.'));
   const source = element('blockquote', 'The world must be made safe for democracy. Its peace must be planted upon the tested foundations of political liberty.');
   const provenance = 'Woodrow Wilson, address to the US Congress asking for a declaration of war, 2 April 1917.';
@@ -1397,16 +1407,16 @@ function renderPractice(focus) {
   miniDrills.append(examples);
   paper2.append(miniDrills);
   paper2.append(link('Open the annotation and comparison desk',
-    '../study-workspaces/?subject=history' + (focus ? '&pack=' + encodeURIComponent(focus[0]) : '') + '#paper2', 'history-action'));
+    '../study-workspaces/?subject=history' + (focus ? '&pack=' + encodeURIComponent(focus[0]) : '') + '#paper2', 'gallery-button'));
   grid.append(paper2);
 
   if (state.course.route !== '3') {
-    const paper4 = practiceCard('paper-4', 'Paper 4 · Alternative to Coursework', '1 hour · 40 marks. Practise a structured account followed by an assessment of significance.');
+    const paper4 = practiceCard('paper-4');
     renderPaperFour(paper4, depth?.[0]);
     grid.append(paper4);
   }
 
-  const mocks = practiceCard('mocks', 'Mock exams', 'Original Cambridge-style papers with a timer and marking guidance.');
+  const mocks = practiceCard('mocks');
   let mockArea = element('p', 'Loading mock exams…');   // then the mock player, or a way to try again
   mocks.append(mockArea);
   const showMocks = (node) => { mockArea.replaceWith(node); mockArea = node; };
@@ -1414,7 +1424,7 @@ function renderPractice(focus) {
   mocks.addEventListener('history-open', () => {
     if (loaded) return;
     loaded = Promise.all([
-      import('./history-mock-view.js?v=look-1'),
+      import('./history-mock-view.js?v=gallery-1'),
       import('./history-mocks.js?v=source-desk')
     ]).then(([{ renderMockExams }, { paperOneMocks, paperTwoMocks }]) => {
       const exams = [...paperOneMocks, ...paperTwoMocks, ...(state.course.route === '3' ? [] : paperFourMocks)];
@@ -1438,7 +1448,7 @@ function renderPractice(focus) {
     link('Save My Exams revision notes', 'https://www.savemyexams.com/igcse/history/cie/18/revision-notes/')
   );
   mocks.append(resources);
-  grid.append(mocks);
+  grid.append(mocks, practiceCard('coursework'));
   output.append(grid);
 }
 
@@ -1496,8 +1506,8 @@ function renderCourse() {
   const { year, series, core: option, depth, route } = state.course;
   const description = [year === 'other' ? 'Other exam year' : year, series, option && 'Option ' + option,
     depths[depth]?.[1], route === '3' ? 'Coursework' : route === '4' ? 'Paper 4' : ''].filter(Boolean);
-  byId('history-course').textContent = description.join(' · ') || 'Choose the course your school teaches.';
-  byId('history-active-course').textContent = description.join(' · ') || 'Set your course to see the right topics and papers.';
+  byId('history-course').textContent = description.length > 1 ? description.join(' · ') : 'Choose what your school teaches.';
+  byId('history-course-chip').textContent = option || depth ? 'Change your course' : 'Choose your course';
   renderRevisionPlan();
   const focusId = prescribed[year]?.[series]?.[option];
   const focus = allTopics.find(([id]) => id === focusId);
@@ -1509,11 +1519,6 @@ function renderCourse() {
   renderTopics();
   renderPractice(focus);
   renderCoursework();
-  const coursework = route === '3';
-  byId('gallery-route').href = coursework ? '#history-coursework' : '#history-paper-4';
-  byId('gallery-route-title').textContent = coursework ? 'Coursework' : 'Paper 4';
-  byId('gallery-route-description').textContent = coursework ? 'Research log and checklist' : 'Depth-study practice';
-  byId('gallery-route-time').hidden = coursework;
   selectPracticePaper(location.hash.slice(1).split('/')[0]);
   if (flashcardsLoaded) renderFlashcards();
   renderResume();
@@ -1538,44 +1543,101 @@ form.addEventListener('submit', (event) => {
   state.course = Object.fromEntries(new FormData(form));
   save();
   renderCourse();
-  settings.open = false;
-  settings.querySelector('summary').focus();
+  scope = undefined;
+  renderTopics();
+  byId('history-course-saved').replaceChildren('Saved. ', link('See your topics', '#history-topics'));
 });
-search.addEventListener('input', renderTopics);
-topicScope.addEventListener('change', renderTopics);
+// one search: the box in the menu on a computer, the box on the first page on a phone
+search.addEventListener('input', () => { find.value = search.value; renderTopics(); });
+const lookFor = () => {
+  search.value = find.value;
+  if (location.hash === '#history-topics' || !location.hash) { renderTopics(); if (find.value) byId('history-topic-count').scrollIntoView({ block: 'center' }); }
+  else if (find.value.trim()) location.hash = '#history-topics';
+};
+find.addEventListener('input', lookFor);
+find.addEventListener('keydown', (event) => { if (event.key === 'Enter') lookFor(); });
 renderSkillMarking();
 renderCourse();
 const views = [...document.querySelectorAll('.history-view')];
-const tabs = [...document.querySelectorAll('.history-nav a')];
+const menu = byId('history-menu');
+const menuButton = byId('history-menu-button');
+function openMenu(open, focus = false) {
+  menu.hidden = !open;
+  menuButton.setAttribute('aria-expanded', String(open));
+  if (focus) menuButton.focus();
+}
+menuButton.addEventListener('click', () => openMenu(menu.hidden));
+menu.addEventListener('click', (event) => { if (event.target.closest('a')) openMenu(false); });
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !menu.hidden) openMenu(false, menu.contains(document.activeElement)); });
+document.addEventListener('pointerdown', (event) => { if (!menu.hidden && !event.target.closest('#history-study-bar')) openMenu(false); });
 
-function showView(id) {
+// which place in the menu an inner page belongs to
+const inMenu = { 'history-notes': 'history-topics', 'history-mocks': 'history-practice', 'history-coursework': 'history-practice' };
+function showView(id, title = '') {
   for (const view of views) view.hidden = view.id !== id;
-  byId('history-study-bar').hidden = id === 'history-home';
-  const tabId = id === 'history-notes' ? 'history-topics' : id;
-  byId('history-menu').open = false;
-  for (const tab of document.querySelectorAll('.history-nav a, #history-menu nav a')) {
-    if (tab.hash === '#' + tabId) tab.setAttribute('aria-current', 'page');
+  openMenu(false);
+  const heading = title || (id === 'history-topics' ? '' : byId(id).querySelector('h1').textContent);
+  document.title = (heading ? heading + ' · ' : '') + 'History | Fresh';
+  for (const tab of document.querySelectorAll('#history-study-bar a')) {
+    if (tab.hash && [id, inMenu[id]].includes(tab.hash.slice(1)) && !tab.pathname.includes('key-notes')) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
   }
-  // on a phone the row of sections scrolls sideways: bring the open one into view
-  const strip = document.querySelector('.history-nav'), here = strip.querySelector('[aria-current="page"]');
-  if (here && strip.scrollWidth > strip.clientWidth) strip.scrollLeft += here.getBoundingClientRect().left - strip.getBoundingClientRect().left - 60;
+  menuButton.classList.toggle('is-here', ![...document.querySelectorAll('.history-nav a')].some((tab) => tab.hasAttribute('aria-current')));
+}
+
+// a row of tabs that scrolls sideways on a small screen: the open one in sight
+function intoView(tab) {
+  requestAnimationFrame(() => {
+    const strip = tab.closest('ol, nav');
+    if (strip.scrollWidth > strip.clientWidth + 2) strip.scrollLeft += tab.getBoundingClientRect().left - strip.getBoundingClientRect().left - 40;
+  });
 }
 
 function selectPracticePaper(id) {
-  const papers = [...byId('history-practice-list').querySelectorAll('.history-grid > article')];
-  const selected = papers.find((paper) => paper.id === id);
-  const currentHash = selected ? '#' + selected.id : '#history-practice';
-  byId('history-practice-list').classList.toggle('history-single-paper', Boolean(selected));
-  for (const paper of papers) paper.hidden = Boolean(selected && paper !== selected);
-  for (const link of practiceLinks) {
-    link.hidden = !['#history-practice', '#history-coursework'].includes(link.hash) && !papers.some((paper) => '#' + paper.id === link.hash);
-    if (link.hash === currentHash) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+  const list = byId('history-practice-list');
+  const cards = [...list.querySelectorAll('.history-papers > article')];
+  const selected = cards.find((paper) => paper.id && paper.id === id);
+  const key = selected?.id.slice(8);
+  list.classList.toggle('history-single-paper', Boolean(selected));
+  for (const paper of cards) paper.hidden = Boolean(selected && paper !== selected);
+  // the page's own header names the paper that is open
+  const [name, kind, terms, say] = papers[key] || [];
+  byId('history-practice-title').textContent = selected ? name : 'Practice';
+  byId('history-practice-lede').textContent = selected ? (key === 'mocks' ? '' : kind + ', ' + terms.toLowerCase() + '. ') + say
+    : 'Everyone sits Paper 1 and Paper 2. Your school then enters you for Paper 4 or for coursework.';
+  byId('history-practice-crumbs').replaceChildren(link('History', '#history-topics'), element('span', '›'),
+    ...(selected ? [link('Practice', '#history-practice'), element('span', '›'), element('span', name)] : [element('span', 'Practice')]));
+  hang(byId('history-practice').querySelector('.hall'), selected ? key.replace('-', '') : 'paper1');
+  byId('history-paper-facts').hidden = Boolean(selected);
+  byId('history-practice').querySelector('.history-practice-nav').hidden = !selected;
+  for (const tab of practiceLinks) {
+    tab.hidden = !['#history-practice', '#history-coursework'].includes(tab.hash) && !cards.some((paper) => paper.id && '#' + paper.id === tab.hash);
+    if (selected && tab.hash === '#' + selected.id) { tab.setAttribute('aria-current', 'location'); intoView(tab); }
+    else tab.removeAttribute('aria-current');
   }
   return selected;
 }
 
+// the three skills open one at a time (#topic-1 to #topic-3), under the page's own header; #history-skills shows the choice
+const skillPage = { title: byId('revision').textContent, art: 'compare' };
+function selectSkill(id) {
+  const chosen = document.querySelector('.history-skill-exercise[id="' + CSS.escape(id) + '"]');
+  for (const exercise of document.querySelectorAll('.history-skill-exercise')) exercise.hidden = exercise !== chosen;
+  const card = chosen && document.querySelector('.history-skills-grid a[href="#' + id + '"]');
+  document.querySelector('.history-skills-grid').hidden = Boolean(chosen);
+  const name = chosen ? card.querySelector('b').textContent : skillPage.title;
+  const view = byId('history-skills');
+  byId('revision').textContent = name;
+  view.querySelector('.hall p').hidden = Boolean(chosen);
+  view.querySelector('.history-crumbs').replaceChildren(link('History', '#history-topics'), element('span', '›'),
+    ...(chosen ? [link(skillPage.title, '#history-skills'), element('span', '›'), element('span', name)] : [element('span', name)]));
+  hang(view.querySelector('.hall'), chosen ? card.querySelector('.tool-art').dataset.art : skillPage.art);
+  return chosen;
+}
+
+// addresses this page used to have, and where they lead now
+const moved = { '': 'history-topics', 'history-home': 'history-topics', 'history-notes': 'history-topics', 'history-home-more': 'history-timelines' };
+let timelinesReady = false;
 function navigate() {
   const [id, detail, part] = location.hash.slice(1).split('/');
   if (id === 'history-quiz') quizPage()(detail, part);
@@ -1588,7 +1650,9 @@ function navigate() {
     openTopic(id.slice(14), detail);
     return;
   }
-  if (id === 'history-topics') renderTopics();
+  if (!byId(moved[id] || id)?.closest('.history-view') || (moved[id] || id) === 'history-topics') { renderTopics(); renderResume(); }
+  if ((moved[id] || id) === 'history-timelines' && !timelinesReady) { timelinesReady = true; mountTimelines({ topicTitles }); }
+  const skill = selectSkill(id);
   const selectors = {
     'history-paper-1': 'history-practice-topic',
     'history-flashcards': 'history-flashcard-topic'
@@ -1603,60 +1667,23 @@ function navigate() {
     }
   }
   const leavingNotes = !byId('history-notes').hidden;
-  const paper = selectPracticePaper(['history-ems', 'history-source-skills'].includes(id) ? 'history-paper-2' : id);
+  const source = ['history-ems', 'history-source-skills'].includes(id);
+  const paper = selectPracticePaper(source ? 'history-paper-2' : id);
   const unavailablePaper = !paper && !byId(id) && practiceLinks.some((link) => link.hash === '#' + id);
-  const targetId = id === 'history-notes' ? 'history-topics' : id;
+  const targetId = moved[id] || id;
   const target = byId(unavailablePaper ? 'history-practice' : targetId);
   if (id === 'history-mocks' || id === 'history-practice') byId('history-mocks')?.dispatchEvent(new Event('history-open'));
   if (id === 'history-mocks' && detail) target?.querySelector('.history-mock-player')?.dispatchEvent(new CustomEvent('history-mock-link', { detail }));
   const view = target?.closest('.history-view');
-  showView(view?.id || 'history-home');
-  if (target === settings) {
-    settings.open = true;
-    settings.querySelector('summary').focus({ preventScroll: true });
-  }
-  if (leavingNotes && target?.id === 'history-topics') byId('history-topics-title').focus({ preventScroll: true });
-  if (target === view && view) window.scrollTo(0, 0);
-  else if (view) target.scrollIntoView();
-  const heading = target?.matches('h4') ? target : target?.querySelector('h1, h2, h3');
-  if (view && heading && target !== settings && (target === view || paper || ['history-ems', 'history-source-skills'].includes(id))) {
+  showView(view?.id || 'history-topics', paper ? papers[paper.id.slice(8)][0] : '');
+  const deep = target && target !== view && (!paper || source) && !skill;   // a place inside a page, not a page of its own
+  if (deep) target.scrollIntoView();
+  else window.scrollTo(0, 0);
+  const heading = deep ? (target.matches('h4') ? target : target.querySelector('h2, h3')) : (view || byId('history-topics')).querySelector('h1');
+  if (heading && (id || leavingNotes)) {
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
   }
-}
-
-const menu = byId('history-menu');
-for (const tab of tabs) menu.querySelector('nav').append(tab.cloneNode(true));
-menu.querySelector('nav').append(link('Course settings', '#history-settings'), link('Mock exams', '#history-mocks'));
-const exhibitDialog = byId('history-exhibit-dialog');
-for (const way of document.querySelectorAll('[data-exhibit]')) {
-  way.addEventListener('click', (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || typeof exhibitDialog.showModal !== 'function') return;
-    const topic = allTopics.find(([id]) => way.hash === '#history-topic-' + id);
-    if (!topic) return;
-    event.preventDefault();
-    const [id, title, overview, question] = topic;
-    const content = byId('history-exhibit-content');
-    const heading = element('h2', way.querySelector('h3')?.textContent || title);
-    heading.id = 'history-exhibit-title';
-    const art = element('div', '', 'gallery-dialog-art hall');
-    art.dataset.wall = topicPlace(id).key;
-    art.append(framed(id));
-    const lesson = element('a', 'Open full lesson', 'history-action');
-    lesson.href = way.hash;
-    lesson.addEventListener('click', (lessonEvent) => {
-      if (lessonEvent.metaKey || lessonEvent.ctrlKey || lessonEvent.shiftKey || lessonEvent.altKey) return;
-      lessonEvent.preventDefault();
-      exhibitDialog.close();
-      openTopic(id);
-    });
-    const label = element('span', way.querySelector('small')?.textContent || '1919 / Peace settlements', 'gallery-eyebrow');
-    content.replaceChildren(label, heading, art, element('p', overview),
-      element('p', question), studiedButton(id), lesson);
-    const source = galleryObject(id, true);
-    if (source) content.append(source);
-    exhibitDialog.showModal();
-  });
 }
 
 document.querySelector('.skip').addEventListener('click', (event) => {
@@ -1665,22 +1692,15 @@ document.querySelector('.skip').addEventListener('click', (event) => {
   main.focus({ preventScroll: true });
   main.scrollIntoView();
 });
-document.addEventListener('click', (event) => {
-  const settingsLink = event.target.closest('a[href="#history-settings"]');
-  if (settingsLink && location.hash === settingsLink.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-    event.preventDefault();
-    navigate();
-  }
-});
 
 window.addEventListener('hashchange', navigate);
 navigate();
 
-mountHistoryLanding({
-  recallQuestions,
-  recallCount: () => misconceptionQuestions.length + recallQuestions.length + questions.length + recallBank().quizzes.length,
-  writtenCount: Object.values(studyTopics).flat().reduce((total, section) => total + section.parts.length, 0),
-  topicTitles,
-  last: state.last,
-  prescribed: prescribed[2027]
-});
+// Practice: which topic Paper 2 asks about in each series
+for (const [series, options] of Object.entries(prescribed[2027])) {
+  const row = byId('history-2027-topics').insertRow();
+  const heading = element('th', series);
+  heading.scope = 'row';
+  row.append(heading);
+  for (const topic of [options.A, options.B]) row.insertCell().append(link(topicTitles[topic], '#history-topic-' + topic));
+}
