@@ -208,7 +208,7 @@ C: A film needs 4 Mbps for 300 s and the line gives 3 Mbps. How much data must b
 C: How many bits does an IPv6 address have? | *128 | 32 | 64 | 48 | It is written as eight groups of hexadecimal.
 C: Which address could belong to a home computer behind a router? | 8.8.8.300 | *192.168.1.14 | 256.1.1.1 | 192.168.1 | It is in a private range.
 C: What does the DNS do? | stores web pages | encrypts messages | *gives the IP address for a domain name | gives out MAC addresses | People remember names and computers use numbers.
-C: Which part of https://www.example.org/help/faq.html is the domain name? | https | /help | faq.html | *www.example.org | The rest gives the protocol and the file.
+C: Which part of https://www.example.org/faq is the domain name? | https | /faq | :// | *www.example.org | The rest gives the protocol and the file.
 Q: [4] Describe how the address of a web page typed by a user is used to find the page.
 + browser takes the domain name from the URL :: domain name
 + sends it to a DNS server :: DNS
