@@ -1,6 +1,6 @@
 /* The drawings on the pages of Blueprint and Graphics.
    Every page heading, card and lesson tile has an empty <span class="art" data-art="key">; this file says which drawing goes
-   where, draws it when it comes near the screen, and lays card grids out in full rows on every screen.
+   where and draws it when it comes near the screen. It also puts the trail (Lessons, unit) inside the heading, as its first line.
    The drawings themselves (art-kit.js and art.js) are fetched the first time one is needed.
    Nothing here changes an address, a question or anything saved. */
 (function () {
@@ -77,36 +77,26 @@
   }
   function art(key, cls) { var s = document.createElement('span'); s.className = 'art' + (cls ? ' ' + cls : ''); s.dataset.art = key; s.setAttribute('aria-hidden', 'true'); return s; }
 
-  /* ---------- card grids: every row full, the rows within one card of each other ---------- */
-  var GRIDS = [['.reg-tiles', 232, 420], ['.job-grid,.jobs,.wk-quick', 236, 470], ['.tool-grid', 216, 440], ['.rec-grid', 176, 420], ['.unit-strip', 230, 460], ['.wk-grid', 290, 560], ['.wk-map', 168, 300], ['.ex-steps', 270, 640], ['.hooks', 270, 520], ['.me-quick', 230, 760], ['.film-grid', 236, 400]];
-  var ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { rows(e.target); }); }) : null;
-  function rows(g) {
-    var W = g.clientWidth, c = g._g; if (!W || !c) return;
-    var kids = [].filter.call(g.children, function (x) { return !x.hidden && x.nodeType === 1; }), n = kids.length; if (!n) return;
-    var big = Math.max(1, Math.min(1.45, innerWidth / 1760)), gap = parseFloat(getComputedStyle(g).columnGap) || 12, most = Math.max(1, Math.floor((W + gap) / (c[1] * big + gap))), least = Math.max(1, Math.ceil((W + gap) / (c[2] * big + gap)));
-    // as many across as fit, but fewer when that leaves the last row nearly empty
-    var r = Math.ceil(n / Math.min(most, n)), lo = Math.floor(n / r), ex = n - lo * r;
-    if (lo < least && n > lo && r > 1 && lo < most - 1) { r = Math.max(1, Math.ceil(n / most)); lo = Math.floor(n / r); ex = n - lo * r; }
-    var id = [n, r, W > 0 ? most : 0, Math.round(W / 8)].join(); if (g._id === id) return; g._id = id;
-    var cols = ex ? lo * (lo + 1) : lo, w = (W - gap * (lo - 1)) / lo;
-    g.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))';
-    kids.forEach(function (k, i) { var longRow = i < ex * (lo + 1); k.style.gridColumn = ex ? 'span ' + (longRow ? lo : lo + 1) : ''; });
-    // cards wider than they are tall: the drawing goes beside the words
-    g.classList.toggle('is-side', most === 1 || w > 430 * big); g.classList.toggle('is-one', most === 1); g.classList.toggle('is-wide', w > 330 * big);
-  }
-
   /* ---------- putting the empty frames in ---------- */
+  // the trail says where the page is, so it takes the place of the small line above the title
+  function trail(h) {
+    var pg = h.closest('.page'), c = pg && pg.querySelector(':scope > .crumbs, :scope > .page-tools'), k = h.querySelector(':scope > .kicker, :scope > .dl-kicker');
+    // (a tool that draws its heading again gets the trail back)
+    if (!c && pg && pg._trail && !pg.contains(pg._trail)) c = pg._trail;
+    if (!c || !c.querySelector('a')) return;
+    pg._trail = c; if (k) k.remove(); h.insertBefore(c, h.firstChild);
+  }
   var CARDS = '.job,.tool-card,a.next-card,a.rec,.unit-tile,.reg-tile';
   function dress(root) {
     var v = root || document.getElementById('view'); if (!v) return;
     var here = keyFor(location.hash);
     v.querySelectorAll('.page-head:not(.bh),.dl-head:not(.bh)').forEach(function (h) {
-      h.classList.add('bh');
+      h.classList.add('bh'); trail(h);
       var k = h.dataset.art || here; if (k) h.appendChild(art(k, 'bh-art'));
     });
     v.querySelectorAll('.spec-head:not(.bh),.spec-title:not(.bh)').forEach(function (h) {
       if (h.matches('.spec-title') && h.closest('.spec-head')) return;
-      h.classList.add('bh'); if (here) h.appendChild(art(here, 'bh-art'));
+      h.classList.add('bh'); trail(h.querySelector('.spec-title') || h); if (here) h.appendChild(art(here, 'bh-art'));
     });
     v.querySelectorAll(CARDS).forEach(function (a) {
       if (a._d) return; a._d = 1;
@@ -117,7 +107,6 @@
     v.querySelectorAll('.score-big,.qres,.card > .res').forEach(function (s) {
       if (s.querySelector('.art')) return; var m = /(\d+)\s*\/\s*(\d+)/.exec(s.textContent), p = m ? m[1] / m[2] : 0; s.appendChild(art(p >= 0.7 ? 'medal' : 'target'));
     });
-    GRIDS.forEach(function (c) { v.querySelectorAll(c[0]).forEach(function (g) { if (g._g) { rows(g); return; } g._g = c; g.classList.add('full'); rows(g); if (ro) ro.observe(g); }); });
     v.querySelectorAll('.art[data-art]').forEach(watch);
   }
   window.DTDress = { dress: dress, key: keyFor, art: art };

@@ -6,8 +6,8 @@
    ticks. After marking: model answers, examiner tips and the lessons to revisit.
    Saved on this device only: the sitting in progress (dt.mockrun), finished attempts (dt.mocks) and sketches (IndexedDB
    "dt-sketches"). Everything read from storage or the paper file is escaped before it is shown. */
-import { $, $$, esc, plural, ARROW, TICK, store, KEYS, D, EDITIONS, ed, setEd, inEd, points, still, sheetNo } from './core.js?v=11';
-import { cleanups, crumbs, head, CMD, techFigHtml } from './ui.js?v=11';
+import { $, $$, esc, plural, ARROW, TICK, store, KEYS, D, EDITIONS, ed, setEd, inEd, points, still, sheetNo } from './core.js?v=12';
+import { cleanups, crumbs, head, CMD, techFigHtml } from './ui.js?v=12';
 
 /* ---------- the papers file (loaded only when a mock page opens) ---------- */
 const P = { list: null, p: null, missing: false };
@@ -127,7 +127,7 @@ export function vMock(view, arg) {
   V = view;
   if (!P.list) {
     document.title = 'Mock papers · Blueprint';
-    V.innerHTML = `<div class="page">${crumbs([['#practise', 'Practise'], ['', 'Mock papers']])}<div class="empty-sheet soon" role="status"><span class="science-spinner" aria-hidden="true"></span><b>Opening the mock papers…</b></div></div>`;
+    V.innerHTML = `<div class="page">${crumbs([['#exams', 'Exams & mocks'], ['', 'Mock papers']])}<div class="empty-sheet soon" role="status"><span class="science-spinner" aria-hidden="true"></span><b>Opening the mock papers…</b></div></div>`;
     const at = location.hash; loadPapers().then(() => { if (location.hash === at && V.isConnected) vMock(V, arg); });
     return;
   }
@@ -136,7 +136,7 @@ export function vMock(view, arg) {
 }
 function vNone() {
   document.title = 'Mock papers · Blueprint';
-  V.innerHTML = `<div class="page">${crumbs([['#practise', 'Practise'], ['#practise/mock', 'Mock papers'], ['', 'Not found']])}<div class="empty-sheet"><b>That paper is not here.</b><p>It may have been renamed. <a href="#practise/mock">See every mock paper</a>.</p></div></div>`;
+  V.innerHTML = `<div class="page">${crumbs([['#exams', 'Exams & mocks'], ['#practise/mock', 'Mock papers'], ['', 'Not found']])}<div class="empty-sheet"><b>That paper is not here.</b><p>It may have been renamed. <a href="#practise/mock">See every mock paper</a>.</p></div></div>`;
 }
 function vList() {
   document.title = 'Mock papers · Blueprint';
@@ -146,7 +146,7 @@ function vList() {
     return `<a class="job mock-card" href="#practise/mock/${esc(p.id)}"><span class="job-n">${esc(p.paper)}</span><b>${esc(p.title)}</b><span>${p.minutes} minutes · ${p.marks} marks · ${plural(qn, 'question')} to answer</span><small>${r && r.start && !r.done ? 'In progress' : best != null ? `Best ${best}% · sat ${plural(a.length, 'time')}` : 'Not sat yet'}</small></a>`;
   };
   const log = A.filter(x => x.edition === e).slice().reverse().slice(0, 20);
-  V.innerHTML = `<div class="page">${crumbs([['#practise', 'Practise'], ['', 'Mock papers']])}${head('Practise', 'Mock papers', `Full papers in the format of the <b>${esc(EDITIONS[e].label)}</b> exams, written for Blueprint. Sit one against the clock, then mark it: written answers are marked against the mark scheme on this device, and design tasks are ticked against a checklist next to your sketch.`)}
+  V.innerHTML = `<div class="page">${crumbs([['#exams', 'Exams & mocks'], ['', 'Mock papers']])}${head('Practise', 'Mock papers', `Full papers in the format of the <b>${esc(EDITIONS[e].label)}</b> exams. Sit one against the clock, then mark it here.`)}
     ${P.missing ? '<div class="empty-sheet"><b>The mock papers are being written.</b><p>They will appear here soon. Until then, try a <a href="#practise/paper">mini paper</a>: a timed set of about 25 marks.</p></div>'
       : mine.length ? groups.map(g => `<h2 class="sec-h">${esc(paperName({ paper: g, edition: e }))}</h2><div class="job-grid">${mine.filter(p => p.paper === g).map(card).join('')}</div>`).join('')
       : `<div class="empty-sheet"><b>No mock papers for ${esc(EDITIONS[e].label)} yet.</b><p>${P.list.length ? 'There are papers for the other exam year: switch the year at the top of the page to see them.' : 'They are on their way.'}</p></div>`}
@@ -155,7 +155,7 @@ function vList() {
 
 function vSit(p) {
   document.title = `${p.title} · Blueprint`;
-  const top = crumbs([['#practise', 'Practise'], ['#practise/mock', 'Mock papers'], ['', p.title]]);
+  const top = crumbs([['#exams', 'Exams & mocks'], ['#practise/mock', 'Mock papers'], ['', p.title]]);
   if (p.edition !== ed()) {
     V.innerHTML = `<div class="page">${top}${head('Not in your exam year', p.title, `This paper is for the ${esc(EDITIONS[p.edition].label)} exams, and you have chosen ${esc(EDITIONS[ed()].label)}.`)}<div class="cta"><button type="button" class="btn" data-switch>Switch to ${esc(EDITIONS[p.edition].label)}</button><a class="btn ghost" href="#practise/mock">Papers for my year</a></div></div>`;
     $('[data-switch]', V).addEventListener('click', () => setEd(p.edition)); return;

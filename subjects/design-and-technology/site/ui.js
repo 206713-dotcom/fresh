@@ -1,6 +1,6 @@
 /* Blueprint UI pieces shared by the pages: rich lesson text (key words in bold, glossary terms as buttons), the
    glossary popover, multiple-choice questions, written questions marked on the device, figures and films. */
-import { $, $$, esc, D, KEYS, store, recordMcq, points, writtenMap, mcqMap, UNIT, plural, TICK, edTag } from './core.js?v=11';
+import { $, $$, esc, D, KEYS, store, recordMcq, points, writtenMap, mcqMap, UNIT, plural, TICK, edTag } from './core.js?v=12';
 
 export const cleanups = [];
 export function clean() { cleanups.splice(0).forEach(f => { try { f(); } catch (e) { } }); }
@@ -181,7 +181,7 @@ function ownIds(svg) {
 export function loadFigs() {
   if (FIG.p) return FIG.p;
   const map = fetch('site/data/figure-map.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
-  const lib = window.DTFig ? Promise.resolve() : new Promise(ok => { const s = document.createElement('script'); s.src = 'site/figures.js?v=2'; s.async = true; s.onload = s.onerror = () => ok(); document.head.appendChild(s); });
+  const lib = window.DTFig ? Promise.resolve() : new Promise(ok => { const s = document.createElement('script'); s.src = 'site/figures.js?v=3'; s.async = true; s.onload = s.onerror = () => ok(); document.head.appendChild(s); });
   FIG.p = Promise.all([map, lib]).then(([m]) => {
     SVGS.clear();
     const o = m && typeof m === 'object' && !Array.isArray(m) ? m : {}; FIG.map = {}; FIG.quick = {};
