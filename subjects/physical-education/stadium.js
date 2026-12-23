@@ -5,7 +5,7 @@
 // Two canvases: the stadium in WebGL (the ground by a distance to the kerb, the stands as one mesh, about 14,000 people as points),
 // and the athletes over it in 2D, drawn by figure() in art.js, each pose kept once made. Runs only while the picture is on the
 // screen; with reduced motion it is one still picture. Without WebGL the stands are a plain painted band.
-import { figure, POSE, SKIN } from './art.js?v=2';
+import { figure, POSE, SKIN } from './art.js?v=3';
 
 const TAU = Math.PI * 2, L = 42.2, R = 36.5, LANE = 1.22, RO = R + 8 * LANE, R8 = R + 7.5 * LANE, LAP = 4 * L + TAU * R8, SETS = 12, GAP = LAP / SETS, STAND = RO + 11;
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
