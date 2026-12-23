@@ -419,7 +419,7 @@ function startShow() {
     ['#exams', art('paper'), 'Exam papers', 'The six 0610 papers, with mocks to try.'],
     ['#level-test', art('graph'), 'Level Test', `${topics.length} questions to find where to start.`]]);
   if (!lv) {
-    lv = new Life.View($('#life'), { onChange: lvLabel, light: true });
+    lv = new Life.View($('#life'), { onChange: lvLabel });
     $('#lvChips').innerHTML = Life.ORDER.map(k => `<button type="button" data-v="${k}">${esc(Life.IDEAS[k].label)}</button>`).join('');
     $('#lvChips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) lv.set(b.dataset.v); });
     FreshStart.scene({ order: Life.ORDER, now: () => lvAt, set: k => lv.set(k) });
@@ -430,7 +430,7 @@ function startShow() {
 function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; $('#bnav').hidden = false; if (lv) lv.stop(); }
 
 /* ---------- one question and one definition, at the foot of the course page ---------- */
-function hmQuestion() { const pool = questions.filter(q => !q.sq && eligible(q)); hmQ = pool[Math.random() * pool.length | 0]; $('#hmQ').innerHTML = qHtml(hmQ); }
+function hmQuestion() { const pool = questions.filter(q => !q.sq && q.options && eligible(q)); hmQ = pool[Math.random() * pool.length | 0]; $('#hmQ').innerHTML = qHtml(hmQ); }
 function hmTerm() { const g = GL[Math.random() * GL.length | 0], T = TOPIC[g.topicId]; $('#hmTerm').innerHTML = `<div class="call def"><span class="lbl">Definition</span><b>${esc(g.term)}</b><p>${esc(g.definition)}</p>${T ? `<p class="hm-note">Topic ${T.n} · ${esc(T.name)}</p>` : ''}</div>`; }
 const TRY = `<section id="hmTry" class="hm-two">
       <div class="hm-card panel"><h2>Can you get this one?</h2><div id="hmQ"></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Another question</button><a class="chip" href="#practice">All practice questions</a></div></div>
