@@ -18,14 +18,15 @@
     const L = loop(c, (dt, t) => {
       const n = counts(); n.forEach((x, k) => { shown[k] += (x / 1000 - shown[k]) * cl(dt * 6); });
       g.clearRect(0, 0, w, h);
-      const top = 16, rowH = (h - 30) / 6, maxW = w - 30, waterY = top + rowH * 3.5;
+      const top = 10, gap = 42, rowH = (h - 20 - gap) / 6, maxW = w - 30, waterY = top + rowH * 3 + gap / 2;   // the waterline has a strip of its own, so its words never sit on a bar
       g.fillStyle = 'rgba(79,134,198,.08)'; g.fillRect(0, waterY, w, h - waterY); g.strokeStyle = 'rgba(79,134,198,.5)'; g.lineWidth = 1.5; g.beginPath(); for (let x = 0; x <= w; x += 6) g.lineTo(x, waterY + Math.sin(x * 0.05 + t * 2) * 2.2); g.stroke();
       txt(g, 'Visible: in official statistics', 8, waterY - 10, { c: INK2, px: 11.5 }); txt(g, 'Hidden: the dark figure', 8, waterY + 14, { c: '#2f5fbf', px: 11.5, w: 500 });
       const labels = ['All crimes committed', ...S.map(s => s[1])], cols = [INK3, C.violet, C.coral, C.teal, C.gold, C.pink];
       const order = [0, 1, 2, 3, 4, 5].map(k => k);
       // draw the funnel from the bottom (all crime, under the water) up to the top (convictions)
-      order.forEach(k => { const row = 5 - k, y = top + row * rowH, bw = Math.max(4, shown[k] * maxW), x = (w - bw) / 2; g.fillStyle = cols[k]; g.globalAlpha = k <= 2 ? 0.3 : 0.85; rr(g, x, y + 4, bw, rowH - 10, 8); g.fill(); g.globalAlpha = 1;
-        txt(g, `${labels[k]}: ${n[k].toLocaleString('en-GB')}`, w / 2, y + rowH / 2 - 1, { c: k <= 2 ? INK : '#fff', w: 500, px: 12.5, al: 'center' }); });
+      order.forEach(k => { const row = 5 - k, y = top + row * rowH + (row > 2 ? gap : 0), bw = Math.max(4, shown[k] * maxW), x = (w - bw) / 2; g.fillStyle = cols[k]; g.globalAlpha = k <= 2 ? 0.3 : 0.85; rr(g, x, y + 4, bw, rowH - 10, 8); g.fill(); g.globalAlpha = 1;
+        const say = `${labels[k]}: ${n[k].toLocaleString('en-GB')}`, yy = y + rowH / 2 - 1; g.font = '500 12.5px Jost, system-ui, sans-serif'; const need = g.measureText(say).width;
+        if (bw > need + 12) txt(g, say, w / 2, yy, { c: k <= 2 ? INK : k === 4 ? INK : '#fff', w: 500, px: 12.5, al: 'center' }); else if (x + bw + 8 + need < w - 4) txt(g, say, x + bw + 8, yy, { w: 500, px: 12.5 }); else txt(g, say, w / 2, yy, { w: 500, px: 12.5, al: 'center', halo: '#fff' }); });
     });
     ui();
   };
@@ -42,15 +43,15 @@
     function ui() { ins[0].previousElementSibling.querySelector('b').textContent = Math.round(media * 100); ins[1].previousElementSibling.querySelector('b').textContent = Math.round(police * 100); const k = gain(), last = rounds[rounds.length - 1];
       read.innerHTML = `<span>Each round multiplies recorded deviance by</span><span class="big">×${k.toFixed(2)}</span><span>${k > 1.02 ? '<b>Amplification:</b> the reaction creates more of the deviance it fears.' : k < 0.98 ? '<b>The panic fades:</b> calm reporting lets the issue die down.' : 'Balanced: the problem stays about the same size.'}</span><span>Round ${rounds.length - 1} · recorded deviance ${Math.round(last * 100)} (start = 100)</span>`; }
     ins[0].addEventListener('input', () => { media = +ins[0].value / 100; ui(); L.poke(); }); ins[1].addEventListener('input', () => { police = +ins[1].value / 100; ui(); L.poke(); });
-    body.querySelector('[data-a=run]').addEventListener('click', () => { if (rounds.length > 7) rounds = [1]; run = true; }); body.querySelector('[data-a=reset]').addEventListener('click', () => { rounds = [1]; run = false; stepAt = 0; ui(); L.poke(); });
+    body.querySelector('[data-a=run]').addEventListener('click', () => { if (rounds.length > 7) rounds = [1]; run = true; L.poke(() => run); }); body.querySelector('[data-a=reset]').addEventListener('click', () => { rounds = [1]; run = false; stepAt = 0; ui(); L.poke(); });
     const L = loop(c, (dt, t) => {
       if (run) { acc += dt; if (acc > 0.32) { acc = 0; stepAt++; if (stepAt % STEPS.length === 0) { rounds.push(Math.min(6, rounds[rounds.length - 1] * gain())); ui(); if (rounds.length > 7) run = false; } } }
       g.clearRect(0, 0, w, h);
-      const cx = Math.min(w * 0.36, 200), cy = h / 2, last = rounds[rounds.length - 1];
+      const cx = w < 460 ? w * 0.28 : Math.min(w * 0.36, 200), k1 = Math.min(1, (cx - 6) / (18 + 122.5 * Math.min(1.6, gain()))), cy = h / 2, last = rounds[rounds.length - 1];
       // the spiral path
-      g.strokeStyle = 'rgba(201,101,126,.25)'; g.lineWidth = 2; g.beginPath(); for (let a = 0; a < TAU * 3; a += 0.05) { const r = 18 + a * 6.5 * Math.min(1.6, gain()); g.lineTo(cx + Math.cos(a - Math.PI / 2) * r, cy + Math.sin(a - Math.PI / 2) * r * 0.9); } g.stroke();
+      g.strokeStyle = 'rgba(201,101,126,.25)'; g.lineWidth = 2; g.beginPath(); for (let a = 0; a < TAU * 3; a += 0.05) { const r = (18 + a * 6.5 * Math.min(1.6, gain())) * k1; g.lineTo(cx + Math.cos(a - Math.PI / 2) * r, cy + Math.sin(a - Math.PI / 2) * r * 0.9); } g.stroke();
       const cur = stepAt % STEPS.length, turn = Math.floor(stepAt / STEPS.length);
-      STEPS.forEach((s, k) => { const a = k / STEPS.length * TAU, r = 30 + (turn + k / STEPS.length) * 6.5 * TAU * Math.min(1.6, gain()) * 0.32, x = cx + Math.cos(a - Math.PI / 2) * Math.min(r, cx - 10), y = cy + Math.sin(a - Math.PI / 2) * Math.min(r, cy - 30) * 0.9, on = k === cur && (run || stepAt);
+      STEPS.forEach((s, k) => { const a = k / STEPS.length * TAU, r = (30 + (turn + k / STEPS.length) * 6.5 * TAU * Math.min(1.6, gain()) * 0.32) * k1, x = cx + Math.cos(a - Math.PI / 2) * Math.min(r, cx - 10), y = cy + Math.sin(a - Math.PI / 2) * Math.min(r, cy - 30) * 0.9, on = k === cur && (run || stepAt);
         g.fillStyle = on ? C.pink : '#fff'; g.strokeStyle = C.pink; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, on ? 9 : 6, 0, TAU); g.fill(); g.stroke(); });
       txt(g, STEPS[cur], cx, h - 14, { c: C.pink, w: 600, px: 13, al: 'center' });
       // bar chart of recorded deviance by round
@@ -58,7 +59,7 @@
       txt(g, 'Recorded deviance by round', bx, 16, { c: INK2, px: 12 });
       for (let k = 0; k < 8; k++) { const val = rounds[k], x = bx + k * (bw / 8), bh = val ? (val / mx) * (h - 70) : 0; g.fillStyle = k === rounds.length - 1 ? C.pink : 'rgba(201,101,126,.35)'; if (val) { rr(g, x + 3, h - 30 - bh, bw / 8 - 6, bh, 4); g.fill(); } txt(g, String(k), x + bw / 16, h - 16, { c: INK3, px: 11, al: 'center' }); }
       // a crowd of the labelled group, pushed out more each round
-      const n = Math.min(40, Math.round(6 * last)); for (let k = 0; k < n; k++) { const a = k * 2.4, r = 6 + Math.sqrt(k) * 6; person(g, cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.8 + 6, 3.4, C.pink, 0.75); }
+      const n = Math.min(40, Math.round(6 * last)); for (let k = 0; k < n; k++) { const a = k * 2.4, r = (6 + Math.sqrt(k) * 6) * k1; person(g, cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.8 + 6, 3.4, C.pink, 0.75); }
     });
     ui();
   };
@@ -74,7 +75,7 @@
     function ui() { sl.previousElementSibling.querySelector('b').textContent = Math.round(accept * 100) + '%'; const a = path(0, 0), b = path(label, accept), d = b[10] - a[10];
       read.innerHTML = `<span>End of year score, Pupil B minus Pupil A</span><span class="big">${d > 0 ? '+' : ''}${d.toFixed(0)}</span><span>${label === 0 ? 'Same treatment, same results.' : label > 0 ? 'More attention, praise and harder work raised B\'s confidence and results.' : 'Lower expectations, less attention and easier work lowered B\'s confidence and results.'}</span><span style="font-size:13.5px"><b>The chain:</b> label → expectation → how the pupil is treated → the pupil\'s self-image → results that match the label.</span>`; }
     seg(body.querySelector('.seg'), v => { label = +v; ui(); L.poke(); }); sl.addEventListener('input', () => { accept = +sl.value / 100; ui(); L.poke(); });
-    body.querySelector('[data-a=play]').addEventListener('click', () => { month = 0; playing = true; });
+    body.querySelector('[data-a=play]').addEventListener('click', () => { month = 0; playing = true; L.poke(() => playing); });
     const L = loop(c, (dt, t) => {
       if (playing) { acc += dt; if (acc > 0.35) { acc = 0; month++; if (month >= 10) playing = false; } }
       g.clearRect(0, 0, w, h);
@@ -82,7 +83,7 @@
       g.strokeStyle = 'rgba(19,44,39,.06)'; for (let s = 30; s <= 90; s += 10) { g.beginPath(); g.moveTo(x0, Y(s)); g.lineTo(x1, Y(s)); g.stroke(); txt(g, String(s), x0 - 8, Y(s), { c: INK3, px: 11, al: 'right' }); }
       ['Sep', 'Nov', 'Jan', 'Mar', 'May', 'Jul'].forEach((m, k) => txt(g, m, X(k * 2), y0 + 16, { c: INK3, px: 11, al: 'center' }));
       const A = path(0, 0), B = path(label, accept), m = Math.min(10, month);
-      [[A, C.teal, 'Pupil A'], [B, label > 0 ? C.violet : label < 0 ? C.coral : C.teal, 'Pupil B']].forEach(([p, col, name], k) => { g.strokeStyle = col; g.lineWidth = 3; g.setLineDash(k ? [] : [6, 5]); g.beginPath(); for (let i = 0; i <= m; i++) { const x = X(i), y = Y(p[i]); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.setLineDash([]); const yE = Y(p[m]); person(g, X(m) + 14, yE + 6, 7, col); txt(g, name, X(m) + 28, yE, { c: col, w: 600, px: 12.5 }); });
+      [[A, C.teal, 'Pupil A'], [B, label > 0 ? C.violet : label < 0 ? C.coral : C.teal, 'Pupil B']].forEach(([p, col, name], k) => { g.strokeStyle = col; g.lineWidth = 3; g.setLineDash(k ? [] : [6, 5]); g.beginPath(); for (let i = 0; i <= m; i++) { const x = X(i), y = Y(p[i]); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.setLineDash([]); const yE = Y(p[m]); person(g, X(m) + 14, yE + 6, 7, col); const near = Math.abs(A[m] - B[m]) < 9; if (!near || !k) txt(g, near ? 'A and B' : name, X(m) + 28, yE, { c: col, w: 600, px: 12.5 }); });
       if (label !== 0) { const bx = X(0) + 6, by = Y(60) - 46; g.fillStyle = '#fff'; g.strokeStyle = label > 0 ? C.violet : C.coral; g.lineWidth = 1.5; rr(g, bx, by, 132, 26, 13); g.fill(); g.stroke(); txt(g, label > 0 ? 'Teacher: “B is bright”' : 'Teacher: “B is struggling”', bx + 66, by + 13, { c: label > 0 ? C.violet : C.coral, w: 500, px: 12, al: 'center' }); }
     });
     ui();
@@ -130,7 +131,7 @@
     const body = frame(root, 'Media effects: four models', 'The screen on the left sends out the same message (orange). Watch how each model says the audience on the right responds.');
     body.innerHTML = `${segHtml(Object.keys(MODELS).map(k => [k, MODELS[k][0]]), 'hypo')}<div class="fig-split"><canvas></canvas><div class="ctl"><div class="read"></div></div></div>`;
     const c = body.querySelector('canvas'), { g, w, h } = cv(c, 320), read = body.querySelector('.read');
-    let model = 'hypo', t0 = 0; const R = rng(5), aud = []; for (let k = 0; k < 30; k++) aud.push({ x: w * 0.5 + (k % 6) * (w * 0.08), y: 40 + Math.floor(k / 6) * ((h - 80) / 4), grp: k % 3, col: [200, 194, 216], leader: k % 6 === 0, pick: Math.floor(R() * 4) });
+    let model = 'hypo', t0 = performance.now() / 1000; const R = rng(5), aud = []; for (let k = 0; k < 30; k++) aud.push({ x: w * 0.5 + (k % 6) * (w * 0.08), y: 40 + Math.floor(k / 6) * ((h - 80) / 4), grp: k % 3, col: [200, 194, 216], leader: k % 6 === 0, pick: Math.floor(R() * 4) });
     function ui() { const m = MODELS[model]; read.innerHTML = `<span class="big" style="font-size:22px">${m[0]}</span><span>${esc(m[1])}</span><span><b>Evidence:</b> ${esc(m[2])}</span><span><b>But:</b> ${esc(m[3])}</span>`; }
     seg(body.querySelector('.seg'), v => { model = v; t0 = performance.now() / 1000; aud.forEach(a => a.col = [200, 194, 216]); ui(); L.poke(); });
     const ORANGE = [232, 135, 90], TEALc = [63, 143, 95], VIO = [138, 110, 230], GOLD = [212, 167, 44], BLUE = [79, 134, 198];
@@ -231,13 +232,13 @@
     seg(body.querySelector('.seg'), v => { type = v; t0 = performance.now() / 1000; ui(); L.poke(); });
     const ROLE = { a: C.violet, c: C.gold, g: C.teal, x: INK3 };
     const L = loop(c, (dt, t) => {
-      const f = FAM[type], u = ez((t - t0) / 0.9), rows = Math.max(...f[2].map(p => p[1])) + 1, maxX = Math.max(1, ...f[2].map(p => p[0])), X = x => w / 2 + (x - maxX / 2) * Math.min(150, (w - 120) / Math.max(1, maxX)), Y = y => 46 + y * Math.min(78, (h - 90) / Math.max(1, rows - 1)) + (rows === 1 ? 70 : 0);
+      const f = FAM[type], u = ez((t - t0) / 0.9), rows = Math.max(...f[2].map(p => p[1])) + 1, maxX = Math.max(1, ...f[2].map(p => p[0])), X = x => w / 2 + (x - maxX / 2) * Math.min(150, (w - 120) / Math.max(1, maxX)), gapY = Math.min(78, (h - 122) / Math.max(1, rows - 1)), Y = y => 62 + Math.max(0, (h - 122 - (rows - 1) * gapY) / 2) + y * gapY;
       g.clearRect(0, 0, w, h);
       if (type !== 'single') { g.fillStyle = 'rgba(63,143,95,.05)'; rr(g, 20, 14, (type === 'reconstituted' ? X(1.35) : w - 20) - 20, h - 28, 18); g.fill(); txt(g, 'One household', 30, 28, { c: INK3, px: 11.5 }); }
       else { const hx = w / 2, hy = h / 2 + 10; g.fillStyle = 'rgba(63,143,95,.08)'; g.beginPath(); g.moveTo(hx - 70, hy - 10); g.lineTo(hx, hy - 70); g.lineTo(hx + 70, hy - 10); g.lineTo(hx + 56, hy - 10); g.lineTo(hx + 56, hy + 60); g.lineTo(hx - 56, hy + 60); g.lineTo(hx - 56, hy - 10); g.closePath(); g.fill(); }
       f[3].forEach(([a, b, k], i) => { const A = f[2][a], B = f[2][b], ax = X(A[0]), ay = Y(A[1]), bx = X(B[0]), by = Y(B[1]), uu = cl(u * 1.6 - i * 0.12); g.save(); g.globalAlpha = uu; g.strokeStyle = k === 'd' ? INK3 : k === 's' ? C.coral : INK2; g.lineWidth = 2; if (k === 'd' || k === 's') g.setLineDash([5, 5]); if (k === 'm') { g.beginPath(); g.moveTo(ax, ay - 12); g.lineTo(lerp(ax, bx, uu), ay - 12); g.moveTo(ax, ay - 7); g.lineTo(lerp(ax, bx, uu), ay - 7); g.stroke(); } else { g.beginPath(); g.moveTo(ax, ay + 4); g.lineTo(lerp(ax, bx, uu), lerp(ay + 4, by - 26, uu)); g.stroke(); } g.restore(); });
       f[2].forEach((p, i) => { const x = X(p[0]), y = Y(p[1]), s = (p[2] === 'c' ? 8 : 11) * cl(u * 1.5 - i * 0.08); if (s > 0.5) person(g, x, y, s, ROLE[p[2]]); });
-      txt(g, '● Adults  ● Children  ● Grandparents', w - 16, h - 12, { c: INK3, px: 11, al: 'right' });
+      [['Grandparents', 'g', 88], ['Children', 'c', 158], ['Adults', 'a', 216]].forEach(([s, k, x]) => { g.fillStyle = ROLE[k]; g.beginPath(); g.arc(w - x - 14, h - 14, 4, 0, TAU); g.fill(); txt(g, s, w - x - 6, h - 14, { c: INK2, px: 12 }); });
     });
     ui();
   };

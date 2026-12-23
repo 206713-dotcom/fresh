@@ -14,11 +14,13 @@
   function loop(canvas, step) {
     let on = false, raf = 0, last = 0, dead = false; const still = reduce();
     const tick = t => { if (!on || dead) return; const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t; step(dt, t / 1000); raf = requestAnimationFrame(tick); };
+    // reduced motion: no animation, so go straight to the finished picture (6.5 seconds on, or until a run the student started ends)
+    const settle = more => { if (dead) return; let t = performance.now() / 1000; for (let i = 0; i < 65 || (typeof more === 'function' && more() && i < 2000); i++) step(0.1, t += 0.1); };
     let io = null;
-    if (still || !window.IntersectionObserver) { if (still) setTimeout(() => { if (!dead) step(0.016, 0); }, 0); else { on = true; last = performance.now(); raf = requestAnimationFrame(tick); } }
+    if (still || !window.IntersectionObserver) { if (still) setTimeout(settle, 0); else { on = true; last = performance.now(); raf = requestAnimationFrame(tick); } }
     else { io = new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !on) { on = true; last = performance.now(); raf = requestAnimationFrame(tick); } else if (!v) { on = false; cancelAnimationFrame(raf); } }); io.observe(canvas); }
     const kill = () => { dead = true; on = false; cancelAnimationFrame(raf); if (io) io.disconnect(); }; kills.add(kill);
-    return { kill, poke: () => { if (still) step(0.016, performance.now() / 1000); } };
+    return { kill, poke: more => { if (still) settle(more); } };
   }
   function frame(root, title, note) { root.className = 'fig'; root.innerHTML = `<div class="fig-head"><h3>${title}</h3><span class="live-dot">Live</span></div><div class="fig-body"></div>${note ? `<p class="fig-note">${note}</p>` : ''}`; return root.querySelector('.fig-body'); }
   const id = p => `w${++uid}-${p}`;
@@ -26,7 +28,16 @@
   const segHtml = (items, on) => `<div class="seg" role="group">${items.map(([v, t]) => `<button type="button" data-v="${v}" class="${v === on ? 'is-on' : ''}">${t}</button>`).join('')}</div>`;
   function person(g, x, y, s, col, a) { if (a !== undefined) g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(x, y - s * 1.05, s * 0.5, 0, TAU); g.fill(); g.beginPath(); g.moveTo(x - s * 0.72, y + s * 0.95); g.quadraticCurveTo(x - s * 0.78, y - s * 0.38, x, y - s * 0.4); g.quadraticCurveTo(x + s * 0.78, y - s * 0.38, x + s * 0.72, y + s * 0.95); g.closePath(); g.fill(); if (a !== undefined) g.globalAlpha = 1; }
   function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-  function txt(g, s, x, y, o = {}) { g.save(); g.fillStyle = o.c || INK; g.font = `${o.w || 400} ${o.px || 13}px Jost, system-ui, sans-serif`; g.textAlign = o.al || 'left'; g.textBaseline = o.bl || 'middle'; if (o.a !== undefined) g.globalAlpha = o.a; g.fillText(s, x, y); g.restore(); }
+  // never under 12 px and never cut off at the canvas's edge: too long for the width goes on two lines
+  function txt(g, s, x, y, o = {}) {
+    g.save(); g.fillStyle = o.c || INK; g.font = `${o.w || 400} ${Math.max(12, o.px || 13)}px Jost, system-ui, sans-serif`; g.textAlign = o.al || 'left'; g.textBaseline = o.bl || 'middle'; if (o.a !== undefined) g.globalAlpha = o.a;
+    const m = g.getTransform(), W0 = g.canvas.width / m.a, H0 = g.canvas.height / m.a, put = (s, y) => {
+      let X = x; if (!m.b) { const n = g.measureText(s).width, l = o.al === 'center' ? x - n / 2 : o.al === 'right' ? x - n : x; X += Math.max(4, Math.min(W0 - 4 - n, l)) - l; }
+      if (o.halo) { g.strokeStyle = o.halo; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeText(s, X, y); } g.fillText(s, X, y); };
+    if (!m.b && g.measureText(s).width > W0 - 8) { let k = s.length >> 1; const r = s.indexOf(' ', k), l = s.lastIndexOf(' ', k); k = l < 0 || (r > 0 && r - k < k - l) ? r : l; const top = Math.min(y - 8, H0 - 24); put(s.slice(0, k), top); put(s.slice(k + 1), top + 16); }
+    else put(s, y);
+    g.restore();
+  }
   function arrow(g, x1, y1, x2, y2, col, w = 2, a = 1) { g.save(); g.globalAlpha = a; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); const an = Math.atan2(y2 - y1, x2 - x1), L = 7 + w; g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - L * Math.cos(an - 0.45), y2 - L * Math.sin(an - 0.45)); g.lineTo(x2 - L * Math.cos(an + 0.45), y2 - L * Math.sin(an + 0.45)); g.closePath(); g.fill(); g.restore(); }
   const rng = seed => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
@@ -36,8 +47,8 @@
     const sid = id('n');
     body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${segHtml([['random', 'Simple random'], ['systematic', 'Systematic'], ['stratified', 'Stratified'], ['quota', 'Quota'], ['opportunity', 'Opportunity'], ['snowball', 'Snowball']], 'random')}<label for="${sid}"><span>Sample size <b></b></span><input id="${sid}" type="range" min="10" max="100" step="5" value="40"></label><button type="button" class="chip" data-a="again">Draw another sample</button><div class="read"></div></div></div>`;
     const c = body.querySelector('canvas'), { g, w, h } = cv(c, 330), sl = body.querySelector('input'), out = body.querySelector('label b'), read = body.querySelector('.read');
-    const cols = 20, rows = 20, cw = w / cols, ch = (h - 10) / rows, P = [], R = rng(7);
-    for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { const ne = (k / cols) * (1 - r / rows), u = R(); const grp = u < 0.08 + ne * 0.5 ? 2 : u < 0.4 + ne * 0.2 ? 1 : 0; P.push({ x: (k + 0.5) * cw, y: (r + 0.6) * ch + 4, g: grp, sel: 0, ord: 0 }); }
+    const cols = 20, rows = 20, cw = w / cols, ch = (h - 26) / rows, P = [], R = rng(7);
+    for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { const ne = (k / cols) * (1 - r / rows), u = R(); const grp = u < 0.08 + ne * 0.5 ? 2 : u < 0.4 + ne * 0.2 ? 1 : 0; P.push({ x: (k + 0.5) * cw, y: (r + 0.6) * ch + 20, g: grp, sel: 0, ord: 0 }); }
     const GC = [C.violet, C.teal, C.coral], GN = ['Group A', 'Group B', 'Group C'], popShare = [0, 1, 2].map(k => P.filter(p => p.g === k).length / P.length);
     let method = 'random', n = 40, sample = [], links = [], t0 = 0, seed = 1;
     const centre = { x: w * 0.42, y: h * 0.55 };
@@ -67,7 +78,7 @@
       const s = Math.min(cw, ch) * 0.3;
       P.forEach(p => { const on = p.sel && age * 40 > p.ord; person(g, p.x, p.y, on ? s * 1.25 : s, GC[p.g], on ? 1 : 0.28); if (on) { g.strokeStyle = GC[p.g]; g.lineWidth = 1.6; g.beginPath(); g.arc(p.x, p.y - s * 0.3, s * 2.1, 0, TAU); g.stroke(); } });
       if (method === 'quota' || method === 'opportunity') { g.fillStyle = INK; g.beginPath(); g.arc(centre.x, centre.y - 14, 7, 0, TAU); g.fill(); g.beginPath(); g.moveTo(centre.x - 5, centre.y - 10); g.lineTo(centre.x, centre.y); g.lineTo(centre.x + 5, centre.y - 10); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(centre.x, centre.y - 14, 2.6, 0, TAU); g.fill(); }
-      txt(g, 'N', w - 14, 12, { c: INK3, w: 600, px: 11, al: 'center' });
+      txt(g, 'North ↑', w - 6, 10, { c: INK3, w: 600, px: 12, al: 'right' });
     });
     seg(body.querySelector('.seg'), v => { method = v; draw(); L.poke(); });
     sl.addEventListener('input', () => { n = +sl.value; out.textContent = n; draw(); L.poke(); });
@@ -132,7 +143,7 @@
     seg(body.querySelector('.seg'), v => { inst = v; t0 = performance.now() / 1000; cardsHtml(); L.poke(); });
     const N = 42, R = rng(3), ppl = []; for (let i = 0; i < N; i++) ppl.push({ x: R() * w, y: R() * h, k: i });
     const L = loop(c, (dt, t) => {
-      const u = ez((t - t0) / 1.1), col = LENS.persp.find(p => p[0] === pick)[2], cx = w / 2, cy = h / 2 + 6, s = 7, kx = Math.max(1.4, Math.min(2.4, w / 470));
+      const u = ez((t - t0) / 1.1), col = LENS.persp.find(p => p[0] === pick)[2], cx = w / 2, cy = h / 2 + 6, s = 7, kx = Math.min((w / 2 - 14) / 126, Math.max(1.4, Math.min(2.4, w / 470)));
       g.clearRect(0, 0, w, h);
       const tgt = (p, i) => {
         if (pick === 'func') { const ring = i < 6 ? 0 : i < 18 ? 1 : 2, n = [6, 12, 24][ring], k = ring ? i - (ring === 1 ? 6 : 18) : i, a = k / n * TAU + t * 0.25 * (ring % 2 ? -1 : 1); return [cx + Math.cos(a) * (34 + ring * 46) * kx, cy + Math.sin(a) * (24 + ring * 30)]; }
@@ -174,7 +185,7 @@
     function ui() { out.textContent = age + (age === 1 ? ' year' : ' years'); const top = AGENTS.map((a, k) => [a[4](age), k]).sort((x, y) => y[0] - x[0]).slice(0, 2).map(x => AGENTS[x[1]][0]); const a = AGENTS[sel];
       read.innerHTML = `<span>${age < 5 ? 'Early childhood: primary socialisation' : age < 18 ? 'Childhood and youth: secondary socialisation' : age < 65 ? 'Adulthood: socialisation never stops' : 'Later life: new roles such as retirement'}</span><span class="big" style="font-size:22px">${top.join(' and ')}</span><span><b style="color:${a[1]}">${a[0]}</b> (${a[2].toLowerCase()}): ${esc(a[3])}</span><span style="font-size:13px">Click a petal to read about that agent.</span>`; }
     sl.addEventListener('input', () => { age = +sl.value; play = false; ui(); L.poke(); });
-    body.querySelector('[data-a=play]').addEventListener('click', () => { age = 0; play = true; });
+    body.querySelector('[data-a=play]').addEventListener('click', () => { age = 0; play = true; L.poke(() => play); });
     c.addEventListener('click', e => { const r = c.getBoundingClientRect(), k = r.width / w || 1, x = (e.clientX - r.left) / k - w / 2, y = (e.clientY - r.top) / k - h / 2; let a = Math.atan2(y, x) + Math.PI / 2; if (a < 0) a += TAU; sel = Math.round(a / (TAU / AGENTS.length)) % AGENTS.length; ui(); L.poke(); });
     let acc = 0;
     const L = loop(c, (dt, t) => {
