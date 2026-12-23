@@ -155,13 +155,13 @@ body:has(> #start:not([hidden])) > .fresh-subject-course { display: grid; }
 @media (min-width: 941px) { #game-root .simulation-frame { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 22px; } }
 
 /* 11. screens */
-@media (min-width: 1200px) { .topic .lect-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1440px) { .topic .lect-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .native-tool div:has(> .drill-card) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1500px) { .page:has(> .topic) { grid-template-columns: minmax(0, 1fr); } #prList > div, #qzBox { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; } :is(#prList, #qzBox) > * { align-content: start; } #prList > div > * { align-content: start; } #prList > div > * { margin: 0; } #prList > .def-wait, #prList > div:has(> :only-child) { grid-template-columns: minmax(0, 1fr); } #qzBox > .def-wait { grid-column: 1 / -1; } #market { height: clamp(360px, 48vh, 560px); } }
 @media (max-width: 1240px) { .bar { flex-wrap: wrap; height: auto; padding: 8px 18px; gap: 8px 12px; position: sticky; } .bar .tabs { order: 0; } .bar .search { order: 1; flex: 1 1 200px; margin: 0; } .course-links { order: 2; flex: 1 1 100%; justify-content: space-between; } }
 @media (max-width: 980px) { #start .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; } .rail.side { order: 2; position: static; max-height: none; } .rail.toc { display: none; } .bar .tool { padding: 0 9px; } }
 @media (max-width: 1180px) { .rail.toc { display: none; } }
-@media (pointer: coarse) { .chip, .seg button, .btn.small, .tabs a, .bar .tool, #start .orb-chips button, .wr-model summary, .topic h2 a { min-height: 42px; } .wr-model summary, .topic h2 a { display: flex; align-items: center; } .wr-model summary::before { content: "+"; width: 20px; font-size: 20px; } .wr-model[open] summary::before { content: "−"; } }
+@media (pointer: coarse) { .dg-used a { display: inline-flex; align-items: center; min-height: 40px; } .chip, .seg button, .btn.small, .tabs a, .bar .tool, #start .orb-chips button, .wr-model summary, .topic h2 a { min-height: 42px; } .wr-model summary, .topic h2 a { display: flex; align-items: center; } .wr-model summary::before { content: "+"; width: 20px; font-size: 20px; } .wr-model[open] summary::before { content: "−"; } }
 @media (max-width: 620px) {
   .page .dg-tabs, .page .lm-list { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; margin-inline: -14px; padding: 2px 14px; scrollbar-width: none; } .dg-tabs .chip, .lm-list .chip { flex: none; }
   .bar { padding: 8px 12px 6px; gap: 6px 8px; } .bar .search { flex: 1 1 120px; min-width: 0; } .bar .tool { min-height: 44px; padding: 0 8px; border-color: transparent; font-size: 15px; } .bar .tool svg, .course-links .course-wide-link, .bar .tool .long { display: none; } .bar .tool .short { display: inline; } .course-more { margin: 0; } .chip, .seg button, .btn.small { min-height: 42px; } .bar .tabs a { min-height: 40px; padding: 6px 11px; }
