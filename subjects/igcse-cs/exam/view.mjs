@@ -1,3 +1,5 @@
+import {pageHead} from '../page.js?v=1';
+
 export const practiceSections = {
   pseudocode: ['Pseudocode training', 'Trace the values line by line or write an algorithm of your own.'],
   scenario: ['15-mark scenarios', 'Choose Cambridge-style pseudocode or Python. Each language has its own draft and worked solution.'],
@@ -11,23 +13,14 @@ export const practiceSections = {
 export function practiceView(section) {
   const [title, description] = practiceSections[section];
   const tabs = Object.entries(practiceSections).map(([id, [text]]) =>
-    `<a href="#/exam/${id}"${id === section ? ' aria-current="page"' : ''}>${text}</a>`).join('');
-  return `<section class="cs-practice" aria-labelledby="cs-practice-title">
-    <header class="cs-hero">
-      <p>Cambridge IGCSE Computer Science · 0478</p>
-      <h1 id="cs-practice-title">Exam Practice Desk</h1>
-      <p>Work through original practice questions and check your answers against explanations or worked solutions.</p>
-    </header>
-    <div class="cs-desk-settings">
-      <label for="cs-exam-year">Exam year</label>
-      <select id="cs-exam-year"><option>2026</option><option selected>2027</option><option>2028</option></select>
-      <p>The desk remembers your scenario language for each exam year.</p>
-    </div>
-    <nav class="cs-tabs" aria-label="Practice sections">${tabs}</nav>
-    <section class="cs-card" aria-labelledby="cs-task-title">
-      <h2 id="cs-task-title">${title}</h2>
-      <p>${description}</p>
+    `<a class="chip${id === section ? ' is-on' : ''}" href="#/exam/${id}"${id === section ? ' aria-current="page"' : ''}>${text}</a>`).join('');
+  return `<div class="cs-practice">
+    ${pageHead({path: ['Exam practice desk'], kicker: 'Papers 1 and 2 · 0478', title: 'Exam practice desk', lead: 'Original questions in the style of the exam, each with an explanation or a worked solution.', pic: 'exam', id: 'cs-practice-title'})}
+    <nav class="chips cs-tabs" aria-label="Kinds of question">${tabs}</nav>
+    <section class="cs-card panel" aria-labelledby="cs-task-title">
+      <div class="cs-task-head"><div><h2 id="cs-task-title">${title}</h2><p>${description}</p></div>
+        <div class="cs-desk-settings"><label for="cs-exam-year">Exam year</label><select id="cs-exam-year" title="The desk remembers your scenario language for each exam year"><option>2026</option><option selected>2027</option><option>2028</option></select></div></div>
       <div id="cs-practice-work" aria-busy="true"><p role="status">Loading questions…</p></div>
     </section>
-  </section>`;
+  </div>`;
 }

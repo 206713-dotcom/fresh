@@ -2,7 +2,7 @@
 // One loop capped at 30 fps; it stops when the scene is off screen or the tab is hidden, and draws a still frame under reduced motion.
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const W = 600, H = 380;                                   // every scene draws in this space; it is scaled to fit the canvas
-const C = {ink: '#eef2f8', dim: 'rgba(238, 242, 248, .22)', faint: 'rgba(238, 242, 248, .08)', mint: '#3ef0b0', cyan: '#5ad8ff', violet: '#c792ea', amber: '#ffcb6b', mono: 'ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace'};
+const C = {ink: '#eef2f8', dim: 'rgba(238, 242, 248, .72)', faint: 'rgba(238, 242, 248, .08)', mint: '#3ef0b0', cyan: '#5ad8ff', violet: '#c792ea', amber: '#ffcb6b', mono: 'ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace'};
 
 export const SCENES = [
   {id: 'binary', name: 'Binary counter', topic: '1', what: 'An 8-bit register counting up. Each bulb is a bit; add the place values of the lit bulbs to get the denary value. One hex digit stands for four bits, so the two nibbles give the two hex digits.', parts: ['Bit = 1', 'Bit = 0', 'Nibble → hex digit']},
@@ -13,9 +13,9 @@ export const SCENES = [
 ];
 
 const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-function txt(g, s, x, y, {size = 13, color = C.ink, align = 'center', weight = 600} = {}) { g.font = `${weight} ${size}px ${C.mono}`; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+let big = 1;                                              // on a phone the words on the drawing are set larger
+function txt(g, s, x, y, {size = 13, color = C.ink, align = 'center', weight = 600} = {}) { g.font = `${weight} ${size * big}px ${C.mono}`; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); }
 function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); }
-function glow(g, color, blur) { g.shadowColor = color; g.shadowBlur = blur; }
 
 /* ---------- binary counter ---------- */
 function binary(g, t) {
@@ -28,7 +28,7 @@ function binary(g, t) {
     txt(g, String(pv), x + 22, 92, {size: 12, color: C.dim});
     rr(g, x, 108, 44, 60, 10); g.fillStyle = `rgba(62, 240, 176, ${.06 + k * .22})`; g.fill();
     g.lineWidth = 1.5; g.strokeStyle = k > .5 ? C.mint : C.dim; g.stroke();
-    if (k > .02) { glow(g, C.mint, 18 * k); txt(g, '1', x + 22, 138, {size: 26, color: `rgba(62, 240, 176, ${k})`, weight: 700}); g.shadowBlur = 0; }
+    if (k > .02) { txt(g, '1', x + 22, 138, {size: 26, color: `rgba(62, 240, 176, ${k})`, weight: 700}); }
     if (k < .98) txt(g, '0', x + 22, 138, {size: 26, color: `rgba(238, 242, 248, ${.35 * (1 - k)})`, weight: 700});
   }
   const hex = n.toString(16).toUpperCase().padStart(2, '0'), bits = n.toString(2).padStart(8, '0');
@@ -38,7 +38,7 @@ function binary(g, t) {
   }
   const used = [...bits].map((b, i) => b === '1' ? 2 ** (7 - i) : 0).filter(Boolean);
   txt(g, used.length ? used.join(' + ') : '0', W / 2, 282, {size: used.length > 5 ? 13 : 15, color: C.ink});
-  glow(g, C.amber, 14); txt(g, `= ${n}  (denary)   =  ${hex}  (hex)`, W / 2, 320, {size: 18, color: C.amber, weight: 700}); g.shadowBlur = 0;
+  txt(g, `= ${n}  (denary)   =  ${hex}  (hex)`, W / 2, 320, {size: 18, color: C.amber, weight: 700});
 }
 
 /* ---------- logic circuit: X = (A AND B) OR NOT C ---------- */
@@ -46,7 +46,7 @@ function andGate(g, x, y, on) { g.beginPath(); g.moveTo(x, y - 26); g.lineTo(x +
 function orGate(g, x, y, on) { g.beginPath(); g.moveTo(x, y - 26); g.quadraticCurveTo(x + 40, y - 26, x + 62, y); g.quadraticCurveTo(x + 40, y + 26, x, y + 26); g.quadraticCurveTo(x + 16, y, x, y - 26); g.closePath(); paintGate(g, on); }
 function notGate(g, x, y, on) { g.beginPath(); g.moveTo(x, y - 20); g.lineTo(x + 36, y); g.lineTo(x, y + 20); g.closePath(); paintGate(g, on); g.beginPath(); g.arc(x + 41, y, 5, 0, 6.3); g.stroke(); }
 function paintGate(g, on) { g.fillStyle = on ? 'rgba(62, 240, 176, .14)' : 'rgba(238, 242, 248, .05)'; g.fill(); g.lineWidth = 2; g.strokeStyle = on ? C.mint : 'rgba(238, 242, 248, .5)'; g.stroke(); }
-function wire(g, pts, on) { g.lineWidth = on ? 3 : 2; g.strokeStyle = on ? C.mint : 'rgba(238, 242, 248, .2)'; if (on) glow(g, C.mint, 10); g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); g.shadowBlur = 0; }
+function wire(g, pts, on) { g.lineWidth = on ? 3 : 2; g.strokeStyle = on ? C.mint : 'rgba(238, 242, 248, .2)'; if (on) g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }
 function logic(g, t) {
   const row = Math.floor(t / 1.3) % 8, A = row >> 2 & 1, B = row >> 1 & 1, Cc = row & 1;
   const and = A & B, not = 1 - Cc, X = and | not;
@@ -60,7 +60,7 @@ function logic(g, t) {
   wire(g, [[226, 252], [270, 252], [270, 200], [300, 200]], not);
   orGate(g, 296, 185, X);
   wire(g, [[358, 185], [392, 185]], X);
-  glow(g, X ? C.mint : 'transparent', 16); txt(g, `X = ${X}`, 420, 185, {size: 18, color: X ? C.mint : C.ink, weight: 700, align: 'left'}); g.shadowBlur = 0;
+  txt(g, `X = ${X}`, 420, 185, {size: 18, color: X ? C.mint : C.ink, weight: 700, align: 'left'});
   txt(g, 'AND', 197, 168, {size: 11, color: C.dim}); txt(g, 'NOT', 200, 286, {size: 11, color: C.dim}); txt(g, 'OR', 326, 228, {size: 11, color: C.dim});
   // truth table
   const tx = 470, ty = 60;
@@ -91,7 +91,7 @@ function packets(g, t) {
     if (p >= segs) { arrived.push([k, start + segs / speed]); return; }
     const i = Math.floor(p), f = ease(p - i), [x1, y1] = NODES[route[i]], [x2, y2] = NODES[route[i + 1]];
     const x = x1 + (x2 - x1) * f, y = y1 + (y2 - y1) * f;
-    glow(g, C.amber, 12); rr(g, x - 13, y - 10, 26, 20, 5); g.fillStyle = C.amber; g.fill(); g.shadowBlur = 0;
+    rr(g, x - 13, y - 10, 26, 20, 5); g.fillStyle = C.amber; g.fill();
     txt(g, String(k + 1), x, y + 1, {size: 12, color: '#0b1020', weight: 800});
   });
   void order;
@@ -100,7 +100,7 @@ function packets(g, t) {
   txt(g, sorted ? 'REASSEMBLED IN ORDER' : 'ARRIVAL ORDER', W / 2, 336, {size: 11, color: sorted ? C.mint : C.dim, weight: 700});
   const list = sorted ? arrived.map(a => a[0]).sort((a, b) => a - b) : arrived.map(a => a[0]);
   list.forEach((k, j) => { const x = W / 2 - 66 + j * 44; rr(g, x - 16, 350, 32, 24, 6); g.fillStyle = sorted ? 'rgba(62, 240, 176, .2)' : 'rgba(255, 203, 107, .18)'; g.fill(); g.strokeStyle = sorted ? C.mint : C.amber; g.stroke(); txt(g, String(k + 1), x, 362, {size: 13, color: sorted ? C.mint : C.amber, weight: 700}); });
-  txt(g, 'Message: "HELLO WORLD" → 4 packets, each with a header (sender, receiver, packet number)', W / 2, 28, {size: 11, color: C.dim});
+  txt(g, big > 1 ? '"HELLO WORLD" → 4 packets, each with a header' : 'Message: "HELLO WORLD" → 4 packets, each with a header (sender, receiver, packet number)', W / 2, 28, {size: 11, color: C.dim});
 }
 
 /* ---------- bubble sort ---------- */
@@ -165,8 +165,8 @@ function fde(g, t) {
   // buses
   const bus = (y, color, label) => { g.strokeStyle = color; g.lineWidth = 2; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(354, y); g.lineTo(440, y); g.stroke(); g.setLineDash([]); txt(g, label, 397, y - 12, {size: 9, color, weight: 700}); };
   bus(170, 'rgba(90, 216, 255, .6)', 'ADDRESS'); bus(232, 'rgba(255, 203, 107, .6)', 'DATA');
-  if (st === 1) { glow(g, C.cyan, 12); g.fillStyle = C.cyan; g.beginPath(); g.arc(180 + 260 * f, 170, 6, 0, 6.3); g.fill(); g.shadowBlur = 0; }
-  if (st === 2) { glow(g, C.amber, 12); g.fillStyle = C.amber; g.beginPath(); g.arc(440 - 260 * f, 232, 6, 0, 6.3); g.fill(); g.shadowBlur = 0; }
+  if (st === 1) { g.fillStyle = C.cyan; g.beginPath(); g.arc(180 + 260 * f, 170, 6, 0, 6.3); g.fill(); }
+  if (st === 2) { g.fillStyle = C.amber; g.beginPath(); g.arc(440 - 260 * f, 232, 6, 0, 6.3); g.fill(); }
   txt(g, `${['FETCH', 'FETCH', 'FETCH', 'FETCH', 'FETCH', 'DECODE', 'EXECUTE'][st]} · ${STEPS[st]}`, W / 2, 362, {size: 13, color: st < 5 ? C.amber : st === 5 ? C.cyan : C.mint, weight: 700});
 }
 
@@ -186,6 +186,7 @@ function paint(sec) {
   const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
   if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
   const s = Math.min(w / W, h / H);
+  big = r.width < 420 ? 1.5 : 1;
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
   g.setTransform(s, 0, 0, s, (w - W * s) / 2, (h - H * s) / 2);
   DRAW[id](g, sec - t0);

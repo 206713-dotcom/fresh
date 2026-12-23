@@ -9,6 +9,7 @@
 //   points they missed. The section opens only once the local AI is downloaded (the one Chemistry uses).
 // Everything is kept in this browser (localStorage); nothing is sent anywhere.
 import {banks} from './exam/bank.mjs?v=3';
+import {hue, pageHead} from './page.js?v=1';
 import {isCode, modelParts, mountCode, onFill, questionParts} from './question-parts.js?v=1';
 
 const KEY = 'fresh:igcse-cs:guided:v1';
@@ -169,10 +170,7 @@ function draw() {
   mountCode(box).catch(() => {});
 }
 
-const head = () => `<header class="topic-head gp-head"><p class="crumbs"><a href="#/">Computer Science</a><span>Guided practice</span></p>
-  <div class="gp-title"><div><h1>Guided practice</h1>
-    <p class="gp-lede">Exam questions with no end. Every answer updates your scores, and the next question goes for your weakest lesson.</p></div>
-    ${badge()}</div></header>`;
+const head = () => pageHead({path: ['Guided practice'], kicker: 'As long as you like', title: 'Guided practice', lead: 'Exam questions with no end. Every answer updates your scores, and the next question goes for your weakest lesson.', pic: 'guided'}) + badge();
 
 // whether the local AI is downloaded, at the top of the page: questions open only once it is
 function badge() {
@@ -183,7 +181,7 @@ function badge() {
       : ai.phase === 'downloading' ? ['busy', `<b>Downloading the local AI…</b> ${pct}%`]
         : ai.phase === 'verifying' ? ['busy', '<b>Checking the download…</b>']
           : ai.phase === 'blocked' ? ['off', '<b>The local AI cannot run on this device.</b>']
-            : ['off', `<b>Local AI not downloaded.</b> ${st?.solo ? 'You mark your own written answers.' : 'Download it, or mark your own answers.'} <button type="button" class="btn btn-small" data-gp="dl">Download</button>`];
+            : ['off', `<b>Local AI not downloaded.</b> ${st?.solo ? 'You mark your own written answers.' : 'Download it, or mark your own answers.'} <button type="button" class="btn small" data-gp="dl">Download</button>`];
   return `<p class="gp-ai ${cls}" role="status"><i aria-hidden="true"></i><span>${html}</span></p>`;
 }
 
@@ -200,19 +198,19 @@ function codeAndTable(code) {
     (rest ? H.codeBlock(rest, /^\s*SELECT\b/im.test(rest) ? 'sql' : 'code') : '');
 }
 
-const SOLO = quiet => window.SelfMark ? `<button type="button" class="btn${quiet ? ' btn-quiet' : ''}" data-gp="solo">Start and mark it myself</button>` : '';
+const SOLO = quiet => window.SelfMark ? `<button type="button" class="btn small${quiet ? ' ghost' : ''}" data-gp="solo">Start and mark it myself</button>` : '';
 function lockPage() {
   const A = engine(), size = Math.round((A?.model?.size || window.FreshAIModel?.size || 4e8) / 1e6);
   const body = ai.phase === 'none' ? '<p>Write your answer, then open the mark scheme and tick the points you made.</p><div class="gp-dl">' + SOLO() + '</div>'
     : ai.phase === 'blocked' ? `<p>${esc(ai.why)} You can still mark your own answers with the mark scheme.</p><div class="gp-dl">${SOLO()}</div>`
       : `<p>The local AI can mark your written answers on this device. Download it once (about ${size} MB), or start now and mark them yourself with the mark scheme.</p>
-        <div class="gp-dl"><button type="button" class="btn" data-gp="dl">Download the local AI</button>${SOLO(true)}<button type="button" class="btn btn-quiet btn-small" data-gp="cancel" hidden>Cancel</button></div>
+        <div class="gp-dl"><button type="button" class="btn small" data-gp="dl">Download the local AI</button>${SOLO(true)}<button type="button" class="btn small ghost" data-gp="cancel" hidden>Cancel</button></div>
         <div class="gp-bar" hidden><i></i></div><p class="gp-meter gp-muted" aria-live="polite"></p>
         <p class="gp-muted">Best on Wi-Fi. Nothing you write leaves your device.</p>`;
   const how = [['Pick your topics', 'Any mix of the 10 topics, Paper 1, Paper 2 or all of them. Multiple choice, written answers and code to trace.'],
     ['It finds your weak spots', 'Each answer updates a score for its lesson. The next question goes for the lesson you know least, and questions you got wrong come back a few turns later.'],
     ['You see which points you made', 'Written answers are checked against every mark-scheme point, one by one.']];
-  return head() + `<section class="card gp-lock"><div class="gp-lock-main"><span class="gp-lock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.3v2"/></svg></span>
+  return head() + `<section class="panel gp-lock"><div class="gp-lock-main"><span class="gp-lock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.3v2"/></svg></span>
     <h2>${ai.phase === 'checking' ? 'Checking for the local AI…' : ai.phase === 'none' ? 'Mark your own answers' : 'Choose how your answers are marked'}</h2>${ai.phase === 'checking' ? '' : body}</div>
     <ol class="gp-how">${how.map(([h, p]) => `<li><b>${h}</b><span>${p}</span></li>`).join('')}</ol></section>`;
 }
@@ -234,10 +232,10 @@ function paintLock() {
 function side() {
   const sel = chosen(), s = session;
   const weak = [...subs.values()].filter(x => sel.has(x.t) && score(x.id).n).sort((a, b) => score(a.id).p - score(b.id).p).slice(0, 3);
-  return `<section class="gp-panel gp-session"><h2>This session</h2>
+  return `<section class="gp-panel panel gp-session"><h2>This session</h2>
       <div class="gp-stats"><div><b>${s.n}</b><span>questions</span></div><div><b>${s.got}/${s.max}</b><span>marks</span></div><div><b>${s.max ? Math.round(s.got / s.max * 100) + '%' : '–'}</b><span>score</span></div></div></section>
-    ${weak.length ? `<section class="gp-panel"><h2>Focus lessons</h2><ol class="gp-weak">${weak.map(x => `<li><span><b>${esc(x.id)}</b> ${esc(x.title)}</span><em class="${level(score(x.id).p * 100)}">${Math.round(score(x.id).p * 100)}%</em></li>`).join('')}</ol></section>` : ''}
-    <details class="gp-panel gp-set"${matchMedia('(max-width: 900px)').matches ? '' : ' open'}><summary><h2>Topics and question types</h2></summary>
+    ${weak.length ? `<section class="gp-panel panel"><h2>Focus lessons</h2><ol class="gp-weak">${weak.map(x => `<li><span><b>${esc(x.id)}</b> ${esc(x.title)}</span><em class="${level(score(x.id).p * 100)}">${Math.round(score(x.id).p * 100)}%</em></li>`).join('')}</ol></section>` : ''}
+    <details class="gp-panel panel gp-set"${matchMedia('(max-width: 900px)').matches ? '' : ' open'}><summary><h2>Topics and question types</h2></summary>
       <div class="gp-modes" role="radiogroup" aria-label="Question types">${MODES.map(([id, label]) => `<button type="button" role="radio" aria-checked="${st.mode === id}" data-gp-mode="${id}">${label}</button>`).join('')}</div>
       <div class="gp-all"><button type="button" class="gp-link" data-gp="all">All topics</button><button type="button" class="gp-link" data-gp="p1">Paper 1</button><button type="button" class="gp-link" data-gp="p2">Paper 2</button></div>
       <ul class="gp-topics">${T.map(t => { const v = topicScore(t); return `<li><label><input type="checkbox" data-gp-topic="${esc(t.id)}"${sel.has(t.id) ? ' checked' : ''}><span class="gp-tn"><b>${esc(t.id)}</b> ${esc(t.title)}</span><span class="gp-tb" aria-hidden="true"><i class="${v == null ? '' : level(v)}" style="width:${v ?? 0}%"></i></span><span class="gp-tv">${v == null ? '–' : v + '%'}</span></label></li>`; }).join('')}</ul>
@@ -248,7 +246,7 @@ function question() {
   const {item, why} = cur, sub = subs.get(item.sub), t = T.find(x => x.id === item.t), [cls, text] = WHY[why] || WHY.mix;
   const kind = item.kind === 'mcq' ? 'Multiple choice' : item.kind === 'output' ? 'Trace the code' : 'Written answer';
   const top = `<div class="gp-top"><span class="gp-why ${cls}">${text}</span><span class="gp-kind">${kind} · ${item.marks} mark${item.marks > 1 ? 's' : ''}</span></div>
-    <p class="gp-where"><span class="chip">${esc(item.sub)}</span><span><b>${esc(sub?.title || '')}</b> <span class="gp-muted">Topic ${esc(t.id)}: ${esc(t.title)}</span></span></p>`;
+    <p class="gp-where"><span><b>${esc(item.sub)} ${esc(sub?.title || '')}</b> <span class="gp-muted">Topic ${esc(t.id)}: ${esc(t.title)}</span></span></p>`;
   let body = '';
   if (item.kind === 'mcq') {
     const q = item.q;
@@ -258,24 +256,24 @@ function question() {
   } else if (item.kind === 'output') {
     const [title, prompt, code, answer, explain] = item.d;
     body = `<h2 tabindex="-1">${esc(prompt)}</h2><p class="gp-muted">${esc(title)}</p>${H.codeBlock(code, 'pseudocode')}
-      <div class="gp-out"><label for="gp-out">Output</label><input id="gp-out" data-gp-ans autocomplete="off" spellcheck="false" value="${esc(cur.draft)}" ${cur.done ? 'disabled' : ''}>${cur.done ? '' : '<button type="button" class="btn btn-small" data-gp="check">Check</button>'}</div>
+      <div class="gp-out"><label for="gp-out">Output</label><input id="gp-out" data-gp-ans autocomplete="off" spellcheck="false" value="${esc(cur.draft)}" ${cur.done ? 'disabled' : ''}>${cur.done ? '' : '<button type="button" class="btn small" data-gp="check">Check</button>'}</div>
       ${cur.done ? `<div class="gp-fb ${cur.result.got ? 'ok' : 'no'}"><b>${cur.result.got ? 'Correct.' : `Not quite. The output is ${esc(answer)}.`}</b> ${esc(explain)}</div>` : ''}`;
   } else {
     const w = item.w;
     body = `<h2 tabindex="-1">${H.inline(w.q).replace(/\n/g, '<br>')}</h2>${questionParts(w, {...H, draft: cur.draft, disabled: cur.done || cur.busy})}
       <textarea rows="${Math.min(14, 3 + w.marks)}" data-gp-ans${isCode(w) && !cur.done && !cur.busy ? ' data-code' : ''} placeholder="Write your answer as you would in the exam…" aria-label="Your answer" ${cur.done || cur.busy ? 'disabled' : ''}>${esc(cur.draft)}</textarea>
-      ${cur.done || cur.busy ? writtenResult(w) : `<div class="gp-act">${window.SelfMark ? '<button type="button" class="btn" data-gp="self">Mark it myself</button>' : ''}${ai.phase === 'none' || ai.phase === 'blocked' ? '' : `<button type="button" class="btn${window.SelfMark ? ' btn-quiet' : ''}" data-gp="mark">Mark with AI</button>`}<span class="gp-muted gp-small">${cur.empty ? 'Write an answer first.' : ''}</span></div>${cur.self ? selfPanel(w) : ''}`}`;
+      ${cur.done || cur.busy ? writtenResult(w) : `<div class="gp-act">${window.SelfMark ? '<button type="button" class="btn small" data-gp="self">Mark it myself</button>' : ''}${ai.phase === 'none' || ai.phase === 'blocked' ? '' : `<button type="button" class="btn small${window.SelfMark ? ' ghost' : ''}" data-gp="mark">Mark with AI</button>`}<span class="gp-muted gp-small">${cur.empty ? 'Write an answer first.' : ''}</span></div>${cur.self ? selfPanel(w) : ''}`}`;
   }
-  const nextBtn = cur.done ? `<div class="gp-next"><button type="button" class="btn" data-gp="next">Next question</button><span class="gp-muted gp-small">or press Enter</span></div>`
+  const nextBtn = cur.done ? `<div class="gp-next"><button type="button" class="btn small" data-gp="next">Next question</button><span class="gp-muted gp-small">or press Enter</span></div>`
     : item.kind === 'written' && !cur.busy ? '<div class="gp-next"><button type="button" class="gp-link" data-gp="skip">Skip this question</button></div>' : '';
   const mini = session.n ? `<p class="gp-mini">This session: ${session.n} question${session.n > 1 ? 's' : ''} · ${session.got}/${session.max} marks <button type="button" class="gp-link" data-gp="side">Topics and scores</button></p>` : '<p class="gp-mini"><button type="button" class="gp-link" data-gp="side">Choose topics and question types</button></p>';
-  return `${mini}<section class="card gp-q">${top}${body}${nextBtn}</section>`;
+  return `${mini}<section class="panel gp-q ask">${top}${body}${nextBtn}</section>`;
 }
 
 // Mark it myself: tick the points, save, and the question is done like any other
 function selfPanel(w) {
   const mine = cur;
-  return `<div class="gp-self">${window.SelfMark.html('gp', {max: w.marks, points: w.markScheme.map(H.inline), button: 'btn btn-small', save: v => {
+  return `<div class="gp-self">${window.SelfMark.html('gp', {max: w.marks, points: w.markScheme.map(H.inline), button: 'btn small', save: v => {
     mine.result = {via: 'self', score: v.score, max: v.max, points: w.markScheme.map((text, i) => ({text, hit: v.hits[i], by: 'self'}))};
     mine.done = true;
     record(mine.item, v.score);
