@@ -182,7 +182,7 @@
     L = OPENINGS[0].slice(0, 2).concat(''); draw(); carriage(); timer = setTimeout(auto, 1100, OPENINGS[0].join('\n'), OPENINGS[0].slice(0, 2).join('\n').length + 1);
   }
   function build() {
-    const b = host.getBoundingClientRect(); if (!b.width) return;
+    const b = host.getBoundingClientRect(); if (!b.width || b.height < 60) return;   // not laid out yet: the observer below calls again
     const up = b.width < 861 && b.height > b.width * .9 || b.width < 621, k = b.width / b.height;
     const key2 = `${up}${Math.round(k * 40)}`; if (host.dataset.at === key2) return; host.dataset.at = key2;
     const W = up ? (k > .65 ? 900 : 780) : 900 * k, H = up ? W / k : 900;
@@ -192,7 +192,7 @@
     svg.addEventListener('pointerdown', (e) => { const g = e.target.closest('.ds-key'); if (!g) return; e.preventDefault(); const c = g.dataset.key; student(L[L.length - 1] && own ? c.toLowerCase() : c); });
     if (window.WOW) WOW.find();
   }
-  build(); addEventListener('resize', build); addEventListener('hashchange', () => setTimeout(build, 30));
+  build(); if (window.ResizeObserver) new ResizeObserver(build).observe(host); addEventListener('resize', build); addEventListener('hashchange', () => setTimeout(build, 30));
   addEventListener('keydown', (e) => {
     if (away || !svg || e.ctrlKey || e.metaKey || e.altKey || !host.getClientRects().length || e.target.closest?.('input, textarea, select, button, a, [contenteditable], dialog[open]') || document.querySelector('.menu:not([hidden])')) return;
     if (e.key === '/' && !own) return;

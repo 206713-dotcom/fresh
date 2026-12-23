@@ -35,4 +35,6 @@
 .wow + * { margin-top: 0; }
 @media (max-width: 860px) and (orientation: portrait), (max-width: 620px) { .wow { grid-template-rows: auto minmax(0, 1fr); height: calc(100svh - var(--wow-top) - 20px); min-height: 600px; } .wow-copy { width: auto; gap: 13px; padding: 26px 20px 0; } .wow.is-mid .wow-copy { align-content: start; } .wow h1 { font-size: clamp(42px, 12.4vw, 84px); } .wow .wow-line { font-size: clamp(17px, 2.6vw, 23px); } .wow-go { min-height: 54px; } }
 @media (max-height: 560px) and (min-width: 621px) { .wow { min-height: 440px; } .wow h1 { font-size: 44px; } }
+/* a phone held sideways: the title and the button fit above the fold */
+@media (max-height: 480px) and (min-width: 621px) { .wow h1 { font-size: 36px !important; line-height: 1.02 !important; } .wow-copy { gap: 9px !important; padding-top: 14px !important; } .wow-line { display: none; } .wow-go { min-height: 44px !important; padding-block: 6px !important; } }
 @media print { .wow { display: none; } }
