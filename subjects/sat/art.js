@@ -1,5 +1,6 @@
 /* Fresh SAT, the drawings: one for each domain and each way of practising, as plain SVG (window.SATArt).
-   They stand on the pale picture panels of ../format.css. Nothing here moves or saves anything. */
+   scene() stands a drawing on its desk in full colour, with an answer sheet's bubbles behind: the headers and the pictures on the cards.
+   Nothing here moves or saves anything. */
 (() => {
   'use strict';
   const INK = '#0b1a3c', GOLD = '#ffc93c', AMBER = '#d9921a', PAPER = '#fffaf0', SHADE = '#d9deeb', CORAL = '#ee6a4c', SKY = '#8fb4ff', ROYAL = '#2c5fd6', STEEL = '#c3cee3', IRON = '#7f8fb0';
@@ -9,8 +10,7 @@
   const C = (x, y, r, fill, o = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${o}/>`;
   const T = (x, y, s, size, fill, o = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${o}>${s}</text>`;
   const G = (t, inner) => `<g transform="${t}">${inner}</g>`;
-  // the shadow under a drawing: one soft ellipse, as on Chemistry's
-  const cast = d => { const xs = d.match(/[MLH]\s*-?\d+/g).map(v => +v.replace(/[A-Z]\s*/, '')), l = Math.min(...xs), r = Math.max(...xs); return `<ellipse cx="${(l + r) / 2}" cy="190" rx="${(r - l) / 2}" ry="8.5" fill="#0b1a3c" opacity=".15"/>`; };
+  const cast = d => P(d, '#050d24', 'opacity=".34"');          // shadows fall to the left, on the desk
   const SERIF = 'font-family="Georgia, serif" font-weight="700"';
   const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
   // a block seen from the front, with its top and its lit right side
@@ -32,7 +32,7 @@
       box(24, 116, 62, 74, 16, '#eec27f', '#ffe3ad', '#fff0cf') + T(55, 170, 'w', 58, INK, SERIF + ' text-anchor="middle"') +
       box(98, 116, 62, 74, 16, '#eec27f', '#ffe3ad', '#fff0cf') + T(129, 170, 'o', 58, INK, SERIF + ' text-anchor="middle"') +
       box(236, 116, 62, 74, 16, '#eec27f', '#ffe3ad', '#fff0cf') + T(267, 170, 'd', 58, INK, SERIF + ' text-anchor="middle"') +
-      S('M176 188h50', INK, 4, 'stroke-dasharray="2 10" opacity=".6"') +
+      S('M176 188h50', '#fff', 4, 'stroke-dasharray="2 10" opacity=".8"') +
       G('rotate(-13 200 60)', box(166, 30, 62, 70, 16, GOLD, '#ffe89f', '#fff2c6') + T(197, 81, 'r', 58, INK, SERIF + ' text-anchor="middle"')),
     // Expression of Ideas: notes on cards, turned into one sentence by the pen
     expr: cast('M6 196L36 180H270L250 196z') +
@@ -50,7 +50,7 @@
     alg: cast('M50 196L96 182H250L224 196z') +
       P('M116 190l10-15h68l12 15z', AMBER) + P('M126 175h68l4 5h-75z', '#ffe08a') + R(154, 46, 12, 130, AMBER) + R(161, 46, 5, 130, '#ffe08a') +
       R(44, 48, 232, 9, AMBER, 4) + R(44, 48, 232, 4, '#ffe08a', 2) + C(160, 46, 12, GOLD) + C(163, 43, 5, '#fff3c4') +
-      S('M60 54L30 128M60 54L90 128M260 54L230 128M260 54L290 128', IRON, 2.5) +
+      S('M60 54L30 128M60 54L90 128M260 54L230 128M260 54L290 128', '#e9eefb', 2.5) +
       box(26, 90, 32, 36, 7, CORAL, '#ffb59c', '#ffd2c3') + T(42, 117, 'x', 28, '#fff', SERIF + ' font-style="italic" text-anchor="middle"') + box(66, 106, 20, 20, 5, STEEL, '#fff', '#eef2fb') +
       box(232, 106, 20, 20, 5, STEEL, '#fff', '#eef2fb') + box(258, 106, 20, 20, 5, STEEL, '#fff', '#eef2fb') + box(245, 85, 20, 20, 5, STEEL, '#fff', '#eef2fb') +
       P('M14 127h92c-6 17-23 23-46 23s-40-6-46-23z', GOLD) + P('M72 127h34c-6 17-23 23-46 23 16-3 24-10 12-23z', '#ffe89f') + P('M214 127h92c-6 17-23 23-46 23s-40-6-46-23z', GOLD) + P('M272 127h34c-6 17-23 23-46 23 16-3 24-10 12-23z', '#ffe89f'),
@@ -64,7 +64,7 @@
     // Problem-Solving and Data Analysis: bars, their trend, and a pair of dice
     psda: cast('M0 196L30 182H296L276 196z') +
       box(30, 138, 34, 52, 12, '#cfd9ee', '#fff', '#eef2fb') + box(80, 112, 34, 78, 12, '#cfd9ee', '#fff', '#eef2fb') + box(130, 92, 34, 98, 12, GOLD, '#ffe89f', '#fff2c6') + box(180, 58, 34, 132, 12, '#cfd9ee', '#fff', '#eef2fb') + box(230, 34, 34, 156, 12, CORAL, '#ffb59c', '#ffd2c3') +
-      S('M40 110L262 8', INK, 3, 'stroke-dasharray="1 9"') + [[50, 112], [100, 74], [150, 66], [200, 30], [250, 18]].map(p => C(p[0], p[1], 5.5, INK)).join('') +
+      S('M40 110L262 8', '#fff', 3, 'stroke-dasharray="1 9"') + [[50, 112], [100, 74], [150, 66], [200, 30], [250, 18]].map(p => C(p[0], p[1], 5.5, '#fff')).join('') +
       G('translate(262 152)', box(0, 0, 38, 38, 12, PAPER, '#fff', '#fff') + P('M38 0l12-7.200v38l-12 7.200z', '#e8ecf6') + [[10, 10], [28, 10], [19, 19], [10, 28], [28, 28]].map(p => C(p[0], p[1], 3.8, INK)).join('') + C(25, -3.8, 3, INK)),
     // Geometry and Trigonometry: solids and a set square
     geo: cast('M0 196L26 182H300L280 196z') +
@@ -117,6 +117,62 @@
       R(92, 20, 34, 18, ROYAL, 4) + P('M88 40h42l8 20v122a8 8 0 0 1-8 8H88a8 8 0 0 1-8-8V60z', '#bfe0ff') + P('M80 92h58v90a8 8 0 0 1-8 8H88a8 8 0 0 1-8-8z', '#6fb4f5') + P('M122 40h8l8 20v122a8 8 0 0 1-8 8h-8z', '#eaf5ff', 'opacity=".8"') + R(80, 110, 58, 34, '#fff') + S('M90 122h38M90 133h24', ROYAL, 4) +
       C(214, 156, 34, '#d7432f') + C(222, 152, 28, '#f0715a') + S('M214 124c0-10 4-16 12-20', '#5a3413', 5) + P('M218 116c10-14 24-14 32-10-6 12-20 16-32 10z', '#5fbf72')
   };
+  // ---------- one drawing for each skill, in the same frame ----------
+  // a chalkboard with a grid and axes to draw a graph on: gx and gy put a point of the graph (-5..5, -3..3) on it
+  const gx = x => 160 + x * 22, gy = y => 96 - y * 22, at = (x, y) => `${gx(x)} ${gy(y)}`, dot = (x, y, c = GOLD, r = 7.5) => C(gx(x), gy(y), r + 2.5, '#0b1a3c') + C(gx(x), gy(y), r, c);
+  const curve = (f, a, b, c, w = 6) => S(range(41, i => { const x = a + (b - a) * i / 40; return (i ? 'L' : 'M') + at(x, f(x)); }), c, w);
+  const board = (inner, axes = true) => cast('M20 196L52 182H284L266 196z') + S('M92 190L104 172M228 190L216 172', '#c9d5ee', 8) + R(38, 10, 244, 168, '#f3f6ff', 10) + R(276, 18, 6, 152, '#c7d2ea', 3) + R(46, 18, 228, 152, '#10265c', 5) +
+    range(9, i => S(`M${72 + i * 22} 18V170`, '#fff', 1, 'opacity=".13"')) + range(7, i => S(`M46 ${30 + i * 22}H274`, '#fff', 1, 'opacity=".13"')) + (axes ? S('M54 96H266M160 164V24', '#d6e2ff', 3) + P('M272 96l-10-5v10zM160 18l-5 10h10z', '#d6e2ff') : '') + inner;
+  const glassAt = (x, y, r) => S(`M${x + r * .72} ${y + r * .72}L${x + r * 1.75} ${y + r * 1.75}`, '#5a3a18', 13) + S(`M${x + r * .74} ${y + r * .7}L${x + r * 1.72} ${y + r * 1.68}`, GOLD, 6) + C(x, y, r, '#dff0ff', 'opacity=".5"') + `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${INK}" stroke-width="9"/><circle cx="${x}" cy="${y}" r="${r - 1}" fill="none" stroke="#fff" stroke-width="3"/>`;
+  const page = (x, y, w, h, inner = '') => R(x + 6, y + 6, w, h, '#0b1a3c', 6, 'opacity=".3"') + R(x, y, w, h, PAPER, 6) + inner;
+  const lines = (x, y, n, w, gap = 15, c = '#94a1bd') => range(n, i => S(`M${x} ${y + i * gap}h${i === n - 1 ? w * .6 : w - (i % 3) * 8}`, c, 4));
+  const face = (x, y, pips) => R(x, y, 74, 74, '#fff', 12) + P(`M${x + 62} ${y}q12 0 12 12v50q0 12 -12 12h-9q12 -4 12 -14v-46q0 -10 -12 -14z`, '#d3dcf0') + pips.map(([a, b]) => C(x + 35 + a * 19, y + 37 + b * 19, 7, INK)).join('');
+  const gear = (x, y, r, n, fill, mid) => G(`translate(${x} ${y})`, range(n, i => G(`rotate(${360 / n * i})`, P(`M${-r * .15} ${-r * .8}L${-r * .1} ${-r * 1.16}H${r * .1}L${r * .15} ${-r * .8}z`, fill))) + C(0, 0, r * .92, fill) + C(0, 0, r * .62, mid) + C(0, 0, r * .2, INK));
+  Object.assign(ART, {
+    central: cast('M50 196L84 182H262L240 196z') + page(76, 14, 148, 174, R(92, 30, 74, 13, INK, 3) + lines(92, 60, 2, 114) + R(88, 82, 124, 22, GOLD, 4) + S('M95 93h106', INK, 5) + lines(92, 120, 4, 114)) + glassAt(214, 96, 36),
+    'evidence-text': cast('M28 196L60 182H290L268 196z') + G('rotate(-5 130 110)', page(50, 24, 152, 160, lines(66, 46, 3, 118) + R(62, 82, 128, 38, '#ffe28a', 4) + S('M70 94h108M70 109h72', INK, 5) + lines(66, 138, 3, 118))) + P('M214 60h76a10 10 0 0 1 10 10v52a10 10 0 0 1-10 10h-42l-24 22 4-22h-14a10 10 0 0 1-10-10V70a10 10 0 0 1 10-10z', INK) + T(253, 146, '”', 104, GOLD, SERIF + ' text-anchor="middle"') + C(118, 24, 9, '#d7432f') + C(115, 21, 3, '#fff'),
+    'evidence-quant': cast('M20 196L52 182H292L270 196z') + page(30, 30, 116, 154, R(30, 30, 116, 30, CORAL, 6) + R(30, 48, 116, 12, CORAL) + S('M42 45h50', '#fff', 5) + range(4, i => S(`M30 ${86 + i * 25}H146`, '#c5cde0', 2)) + S('M88 60V184', '#c5cde0', 2) + range(4, i => S(`M42 ${74 + i * 25}h30M100 ${74 + i * 25}h${[30, 20, 34, 24][i]}`, i === 2 ? INK : '#94a1bd', i === 2 ? 6 : 4))) + R(162, 14, 134, 172, '#10265c', 8) + S('M178 28V168H284', '#d6e2ff', 3) + [[188, 52, ROYAL], [212, 80, '#7fb0ff'], [236, 122, GOLD], [260, 66, CORAL]].map(([x, h, c]) => R(x, 167 - h, 18, h, c, 2)).join(''),
+    inferences: cast('M40 196L74 182H278L256 196z') + P('M160 6c42 0 70 28 70 64 0 26-15 40-26 54-6 8-8 14-8 22h-72c0-8-2-14-8-22-11-14-26-28-26-54 0-36 28-64 70-64z', '#fff3c4') + P('M176 8c32 6 54 30 54 62 0 26-15 40-26 54-6 8-8 14-8 22h-20c2-24 28-42 28-78 0-26-12-48-28-60z', GOLD) + S('M138 144V100l-14-22M182 144V100l14-22M124 78q12 14 36 14t36-14', AMBER, 5) + R(124, 146, 72, 12, STEEL, 5) + R(128, 159, 64, 11, IRON, 5) + R(134, 171, 52, 11, STEEL, 5) + P('M146 182h28l-6 8h-16z', INK) + S('M54 74H78M242 74H266M88 14L74 0M232 14L246 0', '#fff', 6),
+    structure: cast('M40 196L72 182H280L258 196z') + page(74, 12, 128, 176) + [[24, '#8fb4ff', 2], [76, GOLD, 3], [138, '#ff9d84', 2]].map(([y, c, n]) => R(84, y, 108, n === 3 ? 50 : 40, c, 4) + range(n, i => S(`M94 ${y + 13 + i * 14}h${i === n - 1 ? 60 : 88}`, INK, 4))).join('') + [[24, 40, '#8fb4ff', '1'], [76, 50, GOLD, '2'], [138, 40, '#ff9d84', '3']].map(([y, h, c, n]) => S(`M210 ${y + 3}q12 0 12 12V${y + h / 2 - 5}q0 5 8 5q-8 0 -8 5V${y + h - 14}q0 11 -12 11`, '#fff', 4) + C(252, y + h / 2, 16, c) + T(252, y + h / 2 + 7, n, 21, INK, SERIF + ' text-anchor="middle"')).join(''),
+    cross: cast('M8 196L40 182H304L282 196z') + G('rotate(-5 84 110)', page(22, 30, 122, 156, R(36, 44, 26, 26, ROYAL, 4) + T(49, 64, '1', 20, '#fff', SERIF + ' text-anchor="middle"') + S('M72 52h54M72 64h36', '#94a1bd', 4) + lines(36, 90, 6, 92))) + G('rotate(5 236 110)', page(176, 30, 122, 156, R(190, 44, 26, 26, CORAL, 4) + T(203, 64, '2', 20, '#fff', SERIF + ' text-anchor="middle"') + S('M226 52h54M226 64h36', '#94a1bd', 4) + lines(190, 90, 6, 92))) + C(160, 104, 31, INK) + C(160, 102, 28, GOLD) + S('M144 96h30l-8-8M176 110h-30l8 8', INK, 5),
+    words: ART.craft,
+    synthesis: ART.expr,
+    transitions: cast('M60 196L92 182H262L240 196z') + R(151, 14, 18, 176, '#8a5526', 4) + R(163, 14, 6, 176, '#b97b3f', 3) + P('M70 26H232L262 52L232 78H70z', INK) + P('M66 22H228L258 48L228 74H66z', GOLD) + T(146, 59, 'however', 32, INK, SERIF + ' text-anchor="middle"') + P('M254 90H98L68 114L98 138H254z', INK) + P('M250 86H94L64 110L94 134H250z', '#fff') + T(168, 120, 'therefore', 30, INK, SERIF + ' text-anchor="middle"') + P('M108 190c4-16 14-20 20-8 6-18 18-14 18 8z', '#5fbf72') + P('M176 190c2-12 12-18 18-6 8-10 18-4 18 6z', '#3f9c56'),
+    boundaries: ART.sec,
+    form: cast('M10 196L42 182H308L286 196z') + box(26, 112, 118, 78, 16, '#cfd9ee', '#fff', '#eef2fb') + T(85, 165, 'they', 44, INK, SERIF + ' text-anchor="middle"') + box(176, 112, 104, 78, 16, GOLD, '#ffe89f', '#fff2c6') + T(228, 165, 'are', 44, INK, SERIF + ' text-anchor="middle"') + G('rotate(-9 210 52)', box(166, 14, 76, 62, 14, '#f0a08e', '#ffd2c6', '#ffe2da') + T(204, 57, 'is', 40, INK, SERIF + ' text-anchor="middle"') + S('M172 70L240 22', '#a92a18', 7)) + S('M146 152h28', '#fff', 6),
+    lin1: ART.alg,
+    linfunc: board(P(`M${at(-2, -1)}L${at(2, -1)}L${at(2, 1)}z`, '#ffc93c', 'opacity=".3"') + S(`M${at(-2, -1)}H${gx(2)}V${gy(1)}`, GOLD, 4, 'stroke-dasharray="2 8"') + S(`M${at(-4.6, -2.3)}L${at(4.6, 2.3)}`, '#7fb0ff', 7) + dot(-2, -1) + dot(2, 1) + T(gx(0) + 8, gy(-1) + 22, 'run', 17, '#fff', 'font-family="Georgia, serif" font-style="italic"') + T(gx(2) + 11, gy(0) + 20, 'rise', 17, '#fff', 'font-family="Georgia, serif" font-style="italic"')),
+    lin2: board(S(`M${at(-2, 3.2)}L${at(4.6, -1.75)}`, '#ff9d84', 7) + dot(0, 1.7) + dot(2.27, 0) + R(gx(1) + 16, 28, 82, 28, '#fff', 14) + T(gx(1) + 57, 48, '3x+4y=7', 17, INK, SERIF + ' text-anchor="middle"')),
+    systems: board(S(`M${at(-4.4, -2.6)}L${at(4.4, 2.7)}`, '#7fb0ff', 7) + S(`M${at(-3, 3.2)}L${at(4.4, -2.7)}`, '#ff9d84', 7) + dot(.75, .5, GOLD, 10)),
+    ineq: board(P(`M${at(-5.18, -3.0)}L${at(3.4, 3.4)}H${gx(-5.18)}z`, '#7fb0ff', 'opacity=".5"') + range(6, i => S(`M${gx(-4.6 + i * 1.15)} ${gy(2.9)}L${gx(-5 + i * .75)} ${gy(1.6 - i * .02)}`, '#fff', 2, 'opacity=".35"')) + S(`M${at(-5, -2.86)}L${at(3.2, 3.25)}`, GOLD, 6, 'stroke-dasharray="14 11"') + dot(-2.4, 1.2, '#fff')),
+    nonlinfunc: board(curve(x => .55 * x * x - 2.2, -3.1, 3.1, '#ff9d84', 7) + curve(x => Math.pow(1.7, x) - .4, -4.9, 2.35, '#7fb0ff', 5) + dot(0, -2.2)),
+    nonlineq: board(curve(x => 2.6 - .6 * x * x, -3, 3, '#7fb0ff', 7) + S(`M${at(-4.6, -1.7)}L${at(4, 2.6)}`, '#ff9d84', 6) + dot(-2.27, -.54) + dot(1.44, 1.35)),
+    equiv: cast('M50 196L84 182H268L246 196z') + R(80, 24, 92, 92, ROYAL, 4) + R(178, 24, 52, 92, '#7fb0ff', 4) + R(80, 122, 92, 62, CORAL, 4) + R(178, 122, 52, 62, GOLD, 4) + T(126, 86, 'x²', 46, '#fff', SERIF + ' text-anchor="middle"') + T(204, 81, '2x', 30, INK, SERIF + ' text-anchor="middle"') + T(126, 164, '3x', 32, INK, SERIF + ' text-anchor="middle"') + T(204, 164, '6', 32, INK, SERIF + ' text-anchor="middle"') + S('M80 14H172M178 14H230M68 24V116M68 122V184', '#fff', 4),
+    ratios: cast('M30 196L62 182H290L268 196z') + gear(120, 108, 62, 16, GOLD, '#ffe89f') + gear(224, 146, 36, 9, '#ff9d84', '#ffd2c6') + S('M56 60A78 78 0 0 1 104 30', '#fff', 5) + P('M110 22l4 16-18-6z', '#fff') + R(206, 28, 88, 44, '#fff', 12) + T(250, 60, '16 : 9', 30, INK, SERIF + ' text-anchor="middle"'),
+    percent: cast('M40 196L72 182H282L260 196z') + R(54, 14, 172, 174, '#f3f6ff', 8) + range(100, i => R(63 + (i % 10) * 15.6, 24 + Math.floor(i / 10) * 15.6, 13, 13, i < 65 ? '#c8d3ea' : i < 90 ? GOLD : '#c8d3ea', 2.5)) + C(238, 60, 42, INK) + C(236, 57, 41, CORAL) + T(236, 71, '%', 46, '#fff', SERIF + ' text-anchor="middle"'),
+    onevar: board(S('M62 150H262', '#d6e2ff', 3) + range(9, i => S(`M${70 + i * 23} 145v10`, '#d6e2ff', 3)) + [[1, 1], [2, 2], [3, 4], [4, 3], [5, 2], [6, 1], [8, 1]].map(([x, n]) => range(n, k => C(70 + x * 23, 134 - k * 14, 6, x === 3 ? GOLD : '#7fb0ff'))).join('') + S('M76 46H248M76 38v16M248 38v16', '#fff', 4) + R(116, 32, 76, 28, CORAL, 4) + S('M148 32v28', '#fff', 5), false),
+    twovar: board(S('M66 156V32M66 156H262', '#d6e2ff', 4) + [[84, 136], [96, 144], [108, 118], [122, 128], [138, 106], [150, 114], [166, 88], [180, 98], [198, 72], [212, 84], [228, 54], [244, 62]].map(([x, y]) => C(x, y, 6, '#7fb0ff')).join('') + S('M76 146L254 46', GOLD, 6) + S('M108 118v10M198 72v5M244 62v-10', '#ff9d84', 3), false),
+    prob: cast('M30 196L62 182H290L268 196z') + G('rotate(-10 100 140)', face(62, 106, [[-1, -1], [1, 1], [0, 0], [1, -1], [-1, 1]])) + face(152, 114, [[-1, -1], [1, 1], [0, 0]]) + G('rotate(14 150 52)', face(112, 14, [[-1, -1], [1, 1], [-1, 0], [1, 0], [1, -1], [-1, 1]])) + C(258, 162, 28, INK) + C(262, 160, 28, CORAL) + C(254, 150, 7, '#fff', 'opacity=".7"') + C(258, 94, 20, INK) + C(261, 92, 20, GOLD) + C(255, 86, 5, '#fff', 'opacity=".8"'),
+    'infer-stats': cast('M30 196L62 182H290L268 196z') + R(32, 16, 178, 172, '#f3f6ff', 10) + range(63, i => C(50 + (i % 9) * 17.7, 34 + Math.floor(i / 9) * 22.5, 6.5, [0, 4, 9, 11, 14, 20, 23, 25, 31, 34, 38, 41, 47, 50, 54, 58].includes(i) ? CORAL : '#aebcd8')) + glassAt(220, 88, 48) + range(7, i => C(192 + (i % 3) * 28 + (i > 5 ? 28 : 0), 66 + Math.floor(i / 3) * 24, 8.5, [1, 3, 5].includes(i) ? CORAL : '#6f83ad')),
+    claims: cast('M22 196L54 182H300L278 196z') + [[92, '#7fb0ff', 'A'], [226, '#ff9d84', 'B']].map(([x, c, t]) => P(`M${x - 17} 14h34v56l38 96q8 24-18 24h-74q-26 0-18-24l38-96z`, '#eaf3ff') + P(`M${x - 38} 118h76l18 47q7 20-15 20h-82q-22 0-15-20z`, c) + R(x - 22, 8, 44, 12, '#fff', 5) + P(`M${x + 12} 20h5v50l38 96q6 16-4 22-2-8-8-22L${x + 12} 72z`, '#fff', 'opacity=".75"') + C(x - 14, 140, 6, '#fff', 'opacity=".7"') + C(x + 6, 128, 4, '#fff', 'opacity=".7"') + T(x, 172, t, 34, INK, SERIF + ' text-anchor="middle"')).join('') + T(159, 78, 'vs', 30, '#fff', SERIF + ' text-anchor="middle"'),
+    area: cast('M20 196L52 182H304L282 196z') + box(34, 84, 100, 106, 34, ROYAL, '#a9c6ff', '#7fb0ff') + S('M34 190H134V84', '#fff', 3, 'opacity=".7"') + P('M196 66V168c0 30 92 30 92 0V66z', GOLD) + P('M262 60V188c16-4 26-11 26-20V66z', '#ffe08a') + `<ellipse cx="242" cy="66" rx="46" ry="17" fill="#fff2c6"/>` + S('M242 66H288', INK, 4) + C(242, 66, 5, INK) + T(264, 61, 'r', 18, INK, SERIF + ' font-style="italic" text-anchor="middle"'),
+    angles: board(S('M58 62H262M58 128H262', '#7fb0ff', 7) + S('M98 166L222 24', '#ff9d84', 7) + P('M188.800 62H222A33 33 0 0 0 210.500 37z', GOLD) + P('M131.200 128H98A33 33 0 0 0 109.500 153z', GOLD) + P('M150 57l12 5-12 5zM150 123l12 5-12 5z', '#fff') + T(232, 50, 'a', 24, '#fff', SERIF + ' font-style="italic"') + T(78, 156, 'a', 24, '#fff', SERIF + ' font-style="italic"'), false),
+    trig: cast('M30 196L62 182H290L268 196z') + P('M44 186L262 186L262 40z', INK) + P('M40 182L258 182L258 34z', '#7fb0ff') + P('M112 162L238 162L238 77z', '#1d46a8') + P('M40 182H104A64 64 0 0 0 93 146z', GOLD) + S('M232 182V156H258', '#fff', 5) + range(9, i => S(`M${128 + i * 13} 182v-${i % 2 ? 7 : 12}`, INK, 3)) + T(118, 170, 'θ', 28, '#fff', SERIF) + T(272, 116, 'o', 28, '#fff', SERIF + ' font-style="italic"') + T(130, 96, 'h', 28, '#fff', SERIF + ' font-style="italic"'),
+    circles: cast('M64 196L96 182H266L244 196z') + C(164, 104, 86, INK) + C(160, 100, 86, '#f3f6ff') + P('M160 100L160 14A86 86 0 0 1 234.500 143z', CORAL) + S('M160 100V14M160 100L234.500 143', '#fff', 5) + S('M160 72A28 28 0 0 1 184.200 114', '#fff', 4) + `<circle cx="160" cy="100" r="86" fill="none" stroke="${ROYAL}" stroke-width="8"/>` + S('M160 14A86 86 0 0 1 234.500 143', GOLD, 10) + S('M160 100H74', ROYAL, 5) + C(160, 100, 7, INK) + T(112, 92, 'r', 28, INK, SERIF + ' font-style="italic"')
+  });
+  // ---------- a drawing on its desk: the colour of the page runs on past it, with the rows of an answer sheet behind ----------
+  const FIELD = { info: '#b34414', craft: '#ad2f50', expr: '#8f6100', sec: '#86458a', alg: '#2b5fd6', adv: '#5a55c8', psda: '#147884', geo: '#24754a', practice: '#1f49b0' };
+  const PAGE = { timer: 'info', cards: 'craft', lesson: 'geo', glass: 'adv', steps: 'psda', jar: 'info', pause: 'craft', binder: 'practice', grid: 'practice', laptop: 'alg' };
+  let HOME = {};   // skill -> domain, set by the page
+  const field = k => Array.isArray(k) ? field(k[0]) : FIELD[FIELD[k] ? k : HOME[k] || PAGE[k] || 'practice'];
+  // the rows of bubbles, a few filled in; the pattern is one tile, so a wide header costs no more than a card
+  let made = 0;
+  const sheetOf = (n, u) => { return `<defs><pattern id="${u}" width="152" height="68" patternUnits="userSpaceOnUse" patternTransform="translate(8 ${n * 3 % 20})">${range(8, i => { const x = 16 + (i % 4) * 30, y = 17 + (i > 3 ? 34 : 0), on = i === n % 4 || i === 4 + (n * 7 + 1) % 4; return C(x, y, 10.5, on ? '#fff' : 'none', on ? 'opacity=".24"' : 'stroke="#fff" stroke-width="1.8" opacity=".22"') + (on ? '' : T(x, y + 4.500, 'ABCD'[i % 4], 12, '#fff', 'text-anchor="middle" opacity=".34" font-family="Jost, sans-serif"')); })}</pattern></defs>`; };
+  const seed = k => [...k].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 97, 7);
+  function scene(k, cls = '') {   // wide: the drawing at the right of a header; strip: in the middle of a card's picture
+    const many = Array.isArray(k), n = seed(many ? k.join('') : k), u = 'sb' + ++made, wide = cls.includes('wide');
+    return `<svg class="scene ${cls}" viewBox="0 0 400 240" preserveAspectRatio="${wide ? 'xMaxYMax meet' : 'xMidYMax meet'}" aria-hidden="true" focusable="false">${sheetOf(n, u)}<rect x="-3000" y="-400" width="6400" height="598" fill="url(#${u})"/><rect x="-3000" y="198" width="6400" height="42" fill="#061233" opacity=".34"/><rect x="-3000" y="198" width="6400" height="3" fill="#fff" opacity=".28"/>${many ? k.map((x, i) => G(`translate(${wide ? -6 + i * 124 : -33 + i * 150} ${wide ? 114 : 108}) scale(${wide ? .5 : .53})`, ART[x])).join('') : G(wide ? 'translate(52 9) scale(1.06)' : 'translate(40 20)', ART[k] || ART.laptop)}</svg>`;
+  }
   const art = (k, cls = '') => `<svg class="art ${cls}" viewBox="0 0 320 200" aria-hidden="true" focusable="false">${ART[k] || ART.laptop}</svg>`;
   // progress as a row of answer bubbles, filled from the left
   const row = (share, n = 20) => `<span class="bubs" aria-hidden="true">${range(n, i => `<i style="--f:${Math.round(Math.max(0, Math.min(1, share * n - i)) * 100)}%"></i>`)}</span>`;
@@ -130,5 +186,5 @@
     const total = list.reduce((t, s) => t + s.min * (s.two ? 2 : 1), 0), w = s => `style="flex-grow:${(s.min / total * 100).toFixed(1)}"`;
     return `<span class="mods" aria-hidden="true">${list.map(s => `<i class="${s.sec}" ${w(s)}></i>${s.two ? `<i class="${s.sec} split" ${w(s)}><u></u><u></u></i>` : ''}`).join('')}</span>`;
   }
-  window.SATArt = { art, row, score, modules, keys: Object.keys(ART) };
+  window.SATArt = { art, scene, field, homes: h => { HOME = h; }, row, score, modules, keys: Object.keys(ART) };
 })();
