@@ -37,18 +37,27 @@ const pathDone=()=>{try{return JSON.parse(localStorage.getItem(PATH_KEY))||{};}c
 function pathSection(l){
  const steps=typeof PATHS!=='undefined'&&PATHS[l.id];
  if(!steps||!steps.length)return '';
- const done=pathDone()[l.id]||[];
- return '<section class="lp" id="learning-path" data-chapter="'+l.id+'"><div class="lp-head"><div><p class="kicker">Learning path</p><h2>Step by step, '+steps.length+' steps</h2><p class="small muted">Read each step, look and listen, then answer its check to tick it off.</p></div><div class="lp-meter"><span id="lp-count">'+done.length+' of '+steps.length+' done</span><div class="meter"><i id="lp-bar" style="width:'+Math.round(done.length/steps.length*100)+'%"></i></div></div></div>'+
+ const done=pathDone()[l.id]||[],first=Math.max(0,steps.findIndex((_,i)=>!done.includes(i)));
+ return '<section class="lp" id="learning-path" data-chapter="'+l.id+'"><div class="lp-head"><div><p class="kicker">Learning path</p><h2>Step by step, '+steps.length+' steps</h2><p class="small muted">Read a step, look and listen, then answer its check to tick it off.</p></div><div class="lp-meter"><span id="lp-count">'+done.length+' of '+steps.length+' done</span><div class="meter"><i id="lp-bar" style="width:'+Math.round(done.length/steps.length*100)+'%"></i></div></div></div>'+
+  '<nav class="lp-pick" aria-label="Steps">'+steps.map((s,i)=>'<button type="button" data-lp-go-step="'+i+'" aria-label="Step '+(i+1)+': '+s.h.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')+'"'+(done.includes(i)?' class="done"':'')+(i===first?' aria-current="step"':'')+'>'+(i+1)+'</button>').join('')+'</nav>'+
   '<ol class="lp-steps">'+steps.map((s,i)=>{
    const vis=(s.staff?xStaff(s.staff):'')+(s.hear?xHear(s):'');
    const tbl=s.table?'<div class="lp-table"><table><thead><tr>'+s.table[0].map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+s.table.slice(1).map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
    const [q,opts]=s.check;
-   return '<li class="lp-step'+(done.includes(i)?' done':'')+'" id="lp-'+i+'"><div class="lp-n" aria-hidden="true">'+(i+1)+'</div><div class="lp-body"><h3>'+s.h+'</h3>'+s.p.map(p=>'<p>'+p+'</p>').join('')+
+   return '<li class="lp-step'+(done.includes(i)?' done':'')+'" id="lp-'+i+'"'+(i===first?'':' hidden')+'><div class="lp-n" aria-hidden="true">'+(i+1)+'</div><div class="lp-body"><h3>'+s.h+'</h3>'+s.p.map(p=>'<p>'+p+'</p>').join('')+
     (vis?'<div class="x-box">'+vis+'</div>':'')+tbl+(s.tip?'<p class="lp-tip"><b>Exam tip</b> '+s.tip+'</p>':'')+
-    '<div class="lp-check"><p><b>Check:</b> '+q+'</p><div class="lp-opts">'+opts.map((o,j)=>'<button type="button" data-lp="'+i+'" data-opt="'+j+'">'+o+'</button>').join('')+'</div><p class="lp-fb" aria-live="polite"></p></div></div></li>';
+    '<div class="lp-check"><p><b>Check:</b> '+q+'</p><div class="lp-opts">'+opts.map((o,j)=>'<button type="button" data-lp="'+i+'" data-opt="'+j+'">'+o+'</button>').join('')+'</div><p class="lp-fb" aria-live="polite"></p></div>'+(i<steps.length-1?'<button type="button" class="lp-next secondary" data-lp-go-step="'+(i+1)+'">Next step</button>':'')+'</div></li>';
   }).join('')+'</ol></section>';
 }
 document.addEventListener('click',e=>{
+ const go=e.target.closest('[data-lp-go-step]');
+ if(go){
+  const lp=go.closest('.lp'),n=+go.dataset.lpGoStep;SR.stop();
+  lp.querySelectorAll('.lp-step').forEach((x,i)=>{x.hidden=i!==n;});
+  lp.querySelectorAll('.lp-pick button').forEach((x,i)=>{if(i===n)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current');});
+  if(go.classList.contains('lp-next'))lp.scrollIntoView();
+  return;
+ }
  const b=e.target.closest('[data-lp]');if(!b)return;
  const sec=b.closest('.lp'),id=sec.dataset.chapter,steps=PATHS[id],i=+b.dataset.lp,j=+b.dataset.opt,[q,opts,right,why]=steps[i].check;
  const li=b.closest('.lp-step'),fb=li.querySelector('.lp-fb'),ok=j===right;
@@ -56,7 +65,7 @@ document.addEventListener('click',e=>{
  fb.className='lp-fb '+(ok?'good':'bad');fb.textContent=(ok?'Correct. ':'Not quite. Try again, or read the step once more. ')+(ok?why:'');
  if(ok){
   const all=pathDone(),list=new Set(all[id]||[]);list.add(i);all[id]=[...list];localStorage.setItem(PATH_KEY,JSON.stringify(all));
-  li.classList.add('done');
+  li.classList.add('done');sec.querySelectorAll('.lp-pick button')[i].classList.add('done');
   sec.querySelector('#lp-count').textContent=list.size+' of '+steps.length+' done';sec.querySelector('#lp-bar').style.width=Math.round(list.size/steps.length*100)+'%';
  }else if(typeof recordAttempt==='function'){const l=lessons.find(x=>x.id===id);recordAttempt((l?.title||'Chapter')+' · learning path',q,opts[j],0,1,opts[right]+'. '+why);}
 });
