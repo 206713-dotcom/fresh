@@ -28,6 +28,7 @@
   addEventListener('popstate', () => { back = Date.now() - click > 500; });
   function went() { at = location.hash; hideSheet(); const to = back && Y[at] > 40; if (to) { want = Y[at]; tries = 0; setTimeout(goBack, 40); } back = false; return to ? Y[at] : 0; }
   addEventListener('hashchange', went);
+  const rs = history.replaceState; history.replaceState = function () { const r = rs.apply(this, arguments); at = location.hash; return r; };   // a site that renames the address it is on
   for (const t of ['wheel', 'touchstart']) addEventListener(t, () => { want = null; }, { passive: true });
   addEventListener('pagehide', keep);
 
@@ -63,7 +64,7 @@
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Escape' && sheet && !sheet.hidden) { hideSheet(true); return; }
     const t = e.composedPath()[0] || e.target; if (t.closest && t.closest('input, textarea, select, [contenteditable], [role=slider], [role=tab], [role=radiogroup], dialog[open], video, canvas')) return;
     if (e.key === '/') { const s = [...document.querySelectorAll('.bar input[type=search], #bar input, .search input, input[type=search]')].find(x => x.getClientRects().length); if (s) { e.preventDefault(); s.focus(); } return; }
-    if (!cur || e.shiftKey) return; const to = e.key === 'ArrowLeft' ? cur.prev : e.key === 'ArrowRight' ? cur.next : null; if (to) { click = Date.now(); location.href = to.href; }
+    if (!cur || e.shiftKey) return; const to = e.key === 'ArrowLeft' ? cur.prev : e.key === 'ArrowRight' ? cur.next : null; if (to) { const a = document.createElement('a'); a.href = to.href; a.hidden = true; document.body.append(a); a.click(); a.remove(); }   // a real tap, so the site's own link rules apply
   });
 
   window.FreshNav = {
