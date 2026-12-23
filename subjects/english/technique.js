@@ -1,85 +1,92 @@
-/* Exam technique (subjects/english/technique.html): one lesson per question part of Cambridge IGCSE First Language
-   English 0500 (2027–2029), from technique/*.json (format in technique/FORMAT.md).
-   Routes: #  (all lessons)  #p/<paper>  #l/<id>
+/* Lessons (subjects/english/technique.html): one lesson per question part of Cambridge IGCSE First Language English 0500
+   (2027–2029), from technique/*.json (format in technique/FORMAT.md). Which topic and paper each belongs to is in site.js.
+   Routes: #  (every lesson)  #p/<paper>  #q/<topic>  #l/<id>
    Progress, in this browser only: localStorage "fresh-english-0500:technique"
-     { done: {id: ms}, best: {id: right of 4}, draft: {id: text} }
+     { done: {id: ms}, best: {id: right of 4}, draft: {id: text} };  "last-open" is what the first page carries on with
    A lesson is done when its Check yourself gets 3 or 4 right (or the student marks it done). The Fresh Planner reads
    `done` to tick English Language sessions (planner-links.js), and a first pass earns GIS Points once per lesson. */
 (() => {
   'use strict';
-  const S = window.Studio, A = window.EnglishArt;   // look.js and look-art.js: the bar, the drawings and which one each lesson has
+  const S = window.Studio, { esc, PAPERS } = S;
   const FILES = ['p1a', 'p1b', 'p2a', 'p2b'], V = '3';
   const KEY = 'fresh-english-0500:technique';
-  const PAPER = {
-    1: { name: 'Paper 1 · Reading', blurb: '2 hours · 80 marks · three texts, four questions of 20 marks' },
-    2: { name: 'Paper 2 · Directed writing and composition', blurb: '2 hours · 80 marks · directed writing (40) and one composition (40)' },
-    0: { name: 'Accuracy in both papers', blurb: 'Spelling, punctuation and grammar: the marks you keep by being careful' },
-  };
-  const TASK = { comprehension: 'Comprehension', summary: 'Summary', attitude: 'Writer’s attitude', 'short-language': 'Short language questions', language: 'Writer’s effects', extended: 'Extended response', directed: 'Directed writing', evaluation: 'Evaluating ideas', descriptive: 'Descriptive writing', narrative: 'Narrative writing' };
   const root = document.getElementById('xt');
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const paras = (s) => String(s || '').split(/\n\s*\n/).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   const words = (s) => (String(s).trim().match(/\S+/g) || []).length;
+  const label = (t) => (t.id === 'spag' ? '' : t.q + ' · ');
 
   const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '{}'); return Object.assign({ done: {}, best: {}, draft: {} }, v && typeof v === 'object' ? v : {}); } catch { return { done: {}, best: {}, draft: {} }; } };
   const save = (f) => { const s = read(); f(s); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* not saved */ } return s; };
 
   let ALL = [];
   const byId = (id) => ALL.find((l) => l.id === id);
-  const ofPaper = (p) => ALL.filter((l) => l.paper === p);
-
-  const look = (l) => S.LESSON[l.id] || ['all', 'clock'];
-  function card(l, s) {
-    return `<a class="xt-card${s.done[l.id] ? ' is-done' : ''}${/overview/.test(l.id) ? ' is-wide' : ''}" data-part="${look(l)[0]}" href="#l/${esc(l.id)}"><span class="ls-pic">${A.tile(look(l)[1], look(l)[2], true)}</span><span class="xt-q">${esc(l.q)}</span><b>${esc(l.title)}</b><small>${esc(l.marks)}</small>${s.done[l.id] ? '<i aria-label="done">✓</i>' : ''}</a>`;
-  }
-  function home(only) {
-    const s = read(), papers = only != null ? [only] : [1, 2, 0];
-    const done = ALL.filter((l) => s.done[l.id]).length;
-    delete root.dataset.part;
-    root.innerHTML = `<header class="ls-band is-scene" data-part="all"><div class="ls-in"><div class="ls-txt xt-head"><p class="ls-k">Cambridge IGCSE 0500 · 2027–2029</p>
-      <h1>${only != null ? esc(PAPER[only].name) : 'Exam technique, part by part'}</h1>
-      <p>${only != null ? esc(PAPER[only].blurb) + '.' : 'What each question part is really asking, a method you can follow under time, an annotated model answer, the mistakes that cost marks, and a short check.'}</p>
-      <p class="ls-done"><span class="ls-meter" aria-hidden="true">${ALL.map((l) => `<i data-part="${look(l)[0]}"${s.done[l.id] ? ' class="is-on"' : ''}></i>`).join('')}</span><b>${done} of ${ALL.length} lessons done</b></p></div><div class="ls-art" data-scene="learn"></div></div></header>
-      <div class="ls-in"><nav class="ls-seg xt-tabs" aria-label="Exam technique">${[['', 'All lessons'], ['p/1', 'Paper 1'], ['p/2', 'Paper 2'], ['p/0', 'Accuracy']].map(([h, n]) => `<a href="#${h}"${h === (only != null ? `p/${only}` : '') ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-      ${papers.map((p) => `<section class="xt-paper${only != null ? ' is-only' : ''}">${only != null ? '' : `<div class="xt-ptop"><h2>${esc(PAPER[p].name)}</h2><span>${esc(PAPER[p].blurb)}</span></div>`}
-        <div class="xt-grid">${ofPaper(p).map((l) => card(l, s)).join('')}</div></section>`).join('')}</div>`;
-    S.fill(root);
+  /* ---- a paper (a stage of the course), or every lesson ---- */
+  function paper(p) {
+    const s = read(), P = p === null ? { name: 'All lessons', title: 'All lessons', line: 'A lesson for every question on both papers: the method, a model answer and a short check.', art: ['book'] } : PAPERS[p];
+    const topics = p === null ? S.TOPICS : S.ofPaper(p).concat(p ? S.ofPaper(0) : []);
+    const own = p === null ? S.ORDER : S.ofPaper(p).flatMap((t) => t.lessons);
+    root.className = 'page'; root.dataset.part = p ? `p${p}start` : p === 0 ? 'spag' : 'p2narr';
+    root.innerHTML = `<div class="stage-head">${S.crumbs([P.name])}<header class="page-head has-qa">${S.pic(P.art)}<p class="kicker">Cambridge IGCSE 0500</p><h1 tabindex="-1">${P.title}</h1><p>${P.line}</p>
+        ${p ? `<p class="hm-row">${S.chip('Exam guide', 'english-language.html#course-guide')}${S.chip('Sit a mock paper', 'english-language.html#paper-mocks')}</p>` : ''}</header>
+        <p class="stage-meta">${S.meter(own.filter((l) => s.done[l]).length, own.length, 'lessons done')}</p></div>
+      ${topics.map(S.topicBlock).join('')}`;
+    S.mark(p ? `paper-${p}` : '');
   }
 
+  /* ---- a question part ---- */
+  function topicPage(t) {
+    const s = read(), P = PAPERS[t.paper], list = S.TOPICS, k = list.indexOf(t), prev = list[k - 1], next = list[k + 1], n = S.tasksOf(t.id).length;
+    root.className = 'page'; root.dataset.part = t.id;
+    const step = (x, word, cls = '') => (x ? `<a class="${cls}" href="#q/${x.id}"><small>${word}</small><b>${label(x)}${x.name}</b></a>` : '<span></span>');
+    root.innerHTML = `${S.crumbs([P.name, `#p/${t.paper}`], [t.name])}
+      <header class="page-head has-qa">${S.pic(t.art)}<p class="kicker">${P.name}${t.id === 'spag' ? '' : ` · ${t.q}`} · ${t.marks}</p><h1 tabindex="-1">${t.name}</h1><p>${t.lessons.length > 1 ? `${t.lessons.length} lessons. Work through them in order${n ? ', then practise' : ''}.` : `One lesson${n ? ', then practise' : ''}.`}</p></header>
+      <div class="cards">${t.lessons.map(byId).filter(Boolean).map((l, i) => `<a class="lcard panel" href="#l/${l.id}"><div class="lcard-top"><b>${i + 1}</b>${s.done[l.id] ? S.tick(true) + '<span class="sr">Done</span>' : ''}</div><h3>${esc(l.title)}</h3><p>${esc(l.tests)}</p>
+        <ul>${l.asks.slice(0, 4).map((a) => `<li>${esc(a)}</li>`).join('')}</ul><div class="lcard-foot"><span>${esc(l.marks)}</span><span>${esc(l.time)}</span></div></a>`).join('')}</div>
+      ${n ? `<div class="resume panel"><div><p class="kicker">Practise ${t.q} on the desk</p><b>${n} original tasks with mark schemes and model answers · ${S.marked(t.id)} marked</b></div><a class="btn" href="desk.html#p/${t.id}">Open the tasks ${S.svg(S.ICON.go)}</a></div>` : ''}
+      <nav class="lect-nav" aria-label="Other topics">${step(prev, 'Previous topic')}${step(next, 'Next topic', 'is-next')}</nav>`;
+    S.mark(t.paper ? `paper-${t.paper}` : '');
+  }
+
+  /* ---- a lesson: the paper's lessons on the left, the sheet, its sections on the right ---- */
   function lesson(l) {
-    const s = read(), list = ofPaper(l.paper), k = list.indexOf(l), next = list[k + 1] || ALL[ALL.indexOf(l) + 1];
-    const draft = s.draft[l.id] || '';
-    const [part, art, arg] = look(l);
-    root.dataset.part = part;
-    root.innerHTML = `<header class="ls-band"><div class="ls-in"><div class="ls-txt xt-lhead"><p class="ls-k">${esc(PAPER[l.paper].name)} · ${esc(l.q)}</p><h1 tabindex="-1">${esc(l.title)}</h1>
-          <p class="xt-chips"><span>${esc(l.marks)}</span><span>${esc(l.time)}</span>${s.done[l.id] ? '<span class="is-ok">Done ✓</span>' : ''}</p></div><div class="ls-art">${A.alone(art, arg)}</div></div></header>
-      <div class="xt-lesson ls-in">
-      <aside class="xt-rail" aria-label="${esc(PAPER[l.paper].name)}"><h4><a href="#p/${l.paper}">${esc(PAPER[l.paper].name)}</a></h4>
-        ${list.map((x) => `<a href="#l/${esc(x.id)}" class="${x === l ? 'is-on' : ''}${s.done[x.id] ? ' is-done' : ''}"${x === l ? ' aria-current="page"' : ''} data-part="${look(x)[0]}"><span>${esc(x.q)}</span><span>${esc(x.title)}</span></a>`).join('')}</aside>
-      <article class="xt-body">
-        <section class="xt-sec"><h2>What it tests</h2><p class="xt-lead">${esc(l.tests)}</p>
-          <p class="xt-sub">How the question is usually worded</p><ul class="xt-asks">${l.asks.map((a) => `<li>“${esc(a)}”</li>`).join('')}</ul></section>
-        <section class="xt-sec"><h2>The method</h2><ol class="xt-steps">${l.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>
-        ${l.text ? `<section class="xt-sec"><h2>The text</h2><figure class="xt-text"><figcaption><b>${esc(l.text.title)}</b>${l.text.kind ? `<span>${esc(l.text.kind)}</span>` : ''}</figcaption>${paras(l.text.body)}</figure></section>` : ''}
-        <section class="xt-sec"><h2>A model answer, annotated</h2><p class="xt-qbox"><b>Question</b>${esc(l.question)}</p>
-          <ol class="xt-model">${l.model.map((m) => `<li><p>${esc(m.line)}</p><small>${esc(m.note)}</small></li>`).join('')}</ol></section>
-        <section class="xt-sec"><h2>Not this, write this</h2><div class="xt-weak">${l.weak.map((w) => `<div class="xt-w"><p class="xt-not"><b>Not this</b>${esc(w.not)}</p><p class="xt-yes"><b>Write this</b>${esc(w.write)}</p><small>${esc(w.why)}</small></div>`).join('')}</div></section>
-        <section class="xt-sec"><h2>What earns the marks</h2><ul class="xt-earns">${l.earns.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></section>
-        <section class="xt-sec xt-try"><h2>Your turn</h2><p class="xt-qbox"><b>Try it</b>${esc(l.tryit.question)}</p>
-          <label class="xt-sr" for="xt-draft">Your answer</label><textarea id="xt-draft" rows="7" placeholder="Write your answer here. It is kept in this browser.">${esc(draft)}</textarea>
+    const s = read(), t = S.topicOf(l.id), P = PAPERS[t.paper], k = S.ORDER.indexOf(l.id), next = S.ORDER[k + 1], prev = S.ORDER[k - 1];
+    const draft = s.draft[l.id] || '', short = (x) => x.q.replace('(a)–(c)', '(a–c)');
+    S.put('last-open', 'l/' + l.id);
+    root.className = 'lecture'; root.dataset.part = t.id;
+    const secs = [
+      ['How it is asked', `<p class="xt-sub">How the question is usually worded</p><ul class="xt-asks">${l.asks.map((a) => `<li>${/^(Q\d|Question|Section|Any task|Accuracy|The top)/.test(a) ? esc(a) : `“${esc(a)}”`}</li>`).join('')}</ul>`],
+      ['The method', `<ol class="xt-steps">${l.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`],
+      l.text && ['The text', `<figure class="xt-text"><figcaption><b>${esc(l.text.title)}</b>${l.text.kind ? `<span>${esc(l.text.kind)}</span>` : ''}</figcaption>${paras(l.text.body)}</figure>`],
+      ['A model answer, annotated', `<p class="xt-qbox"><b>Question</b>${esc(l.question)}</p><ol class="xt-model">${l.model.map((m) => `<li><p>${esc(m.line)}</p><small>${esc(m.note)}</small></li>`).join('')}</ol>`],
+      ['Not this, write this', `<div class="xt-weak">${l.weak.map((w) => `<div class="xt-w"><p class="xt-not"><b>Not this</b>${esc(w.not)}</p><p class="xt-yes"><b>Write this</b>${esc(w.write)}</p><small>${esc(w.why)}</small></div>`).join('')}</div>`],
+      ['What earns the marks', `<ul class="xt-earns">${l.earns.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>`],
+      ['Your turn', `<p class="xt-qbox"><b>Try it</b>${esc(l.tryit.question)}</p>
+          <label class="sr" for="xt-draft">Your answer</label><textarea id="xt-draft" rows="7" placeholder="Write your answer here. It is kept in this browser.">${esc(draft)}</textarea>
           <p class="xt-count" aria-live="polite">${words(draft)} words</p>
           <p class="xt-sub">Check your answer</p><ul class="xt-check">${l.tryit.checklist.map((c, i) => `<li><label><input type="checkbox" data-tick="${i}"> ${esc(c)}</label></li>`).join('')}</ul>
-          <details class="xt-sample"><summary>Show a sample answer</summary><div>${paras(l.tryit.sample)}</div></details>
-          ${l.practice ? `<p class="xt-more">More like this: <a href="desk.html#t/${esc(l.practice)}">${esc(TASK[l.practice] || 'Exam practice')} on the Practice Desk</a>, marked against the mark scheme.</p>` : ''}</section>
-        <section class="xt-sec xt-quiz"><h2>Check yourself</h2><p class="xt-sub">Get three of four right and this lesson is marked done.</p>
+          <details class="fold"><summary>Show a sample answer</summary><div class="xt-sample">${paras(l.tryit.sample)}</div></details>
+          ${l.practice ? `<p class="xt-more">More like this: <a href="desk.html#t/${esc(l.practice)}">a full task on the Practice Desk</a>, marked against the mark scheme.</p>` : ''}`, 'xt-try'],
+      ['Check yourself', `<p class="xt-sub">Get three of four right and this lesson is marked done.</p>
           ${l.check.map((c, i) => `<div class="xt-mcq" data-i="${i}"><p>${i + 1}. ${esc(c.q)}</p><div class="xt-opts">${c.options.map((o, j) => `<button type="button" data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="xt-why" hidden>${esc(c.why)}</p></div>`).join('')}
-          <p class="xt-score" aria-live="polite"></p><button type="button" class="xt-btn ghost" data-retry hidden>Try again</button></section>
-        <nav class="xt-next">${s.done[l.id] ? '' : '<button type="button" class="xt-btn ghost" data-done>Mark this lesson done</button>'}${next ? `<a class="xt-btn" href="#l/${esc(next.id)}">Next: ${esc(next.q)} · ${esc(next.title)} →</a>` : `<a class="xt-btn" href="#">All lessons</a>`}</nav>
-      </article></div>`;
+          <p class="xt-score" aria-live="polite"></p><button type="button" class="btn ghost" data-retry hidden>Try again</button>`, 'xt-quiz'],
+    ].filter(Boolean);
+    const box = (name, list) => `<h4>${name}</h4>${list.map((x) => { const o = S.topicOf(x), L = byId(x); return L ? `<a href="#l/${x}" class="${x === l.id ? 'is-on' : ''}${s.done[x] ? ' is-done' : ''}"${x === l.id ? ' aria-current="page"' : ''} data-part="${o.id}"><b>${o.id === 'spag' ? '' : short(o)}</b><span>${esc(L.title)}</span></a>` : ''; }).join('')}`;
+    root.innerHTML = `<aside class="rail side" aria-label="Lessons in ${P.name}"><div class="rail-box">${box(P.title, S.ofPaper(t.paper).flatMap((x) => x.lessons))}</div>
+        <div class="rail-box"><h4>Go to</h4><a href="#q/${t.id}">${t.id === 'spag' ? 'Accuracy' : t.q === 'Start' ? P.name : t.q} overview</a>${S.tasksOf(t.id).length ? `<a href="desk.html#p/${t.id}">Practise ${t.q}</a>` : ''}<a href="#p/${t.paper || 1}">All ${t.paper === 2 ? 'Paper 2' : 'Paper 1'} topics</a></div></aside>
+      <article class="sheet"><header class="lect-head has-qa">${S.crumbs([P.name, `#p/${t.paper}`], [t.id === 'spag' ? t.name : `${t.q === 'Start' ? '' : t.q + ' '}${t.name}`, `#q/${t.id}`])}
+          <p class="lect-tags"><span class="tag">${esc(l.q)}</span><span>${esc(l.marks)}</span><span>${esc(l.time)}</span>${s.done[l.id] ? '<span class="is-ok">Done</span>' : ''}</p><h1 tabindex="-1">${esc(l.title)}</h1>
+          ${S.pic(S.artOf(l.id))}<div class="first-look"><b class="lbl">First look</b><p class="xt-lead">${esc(l.tests)}</p></div></header>
+        ${secs.map(([name, html, cls], i) => `<section class="block xt-sec${cls ? ' ' + cls : ''}" id="sec-${i + 1}"><h2><i>${i + 1}</i>${name}</h2>${html}</section>`).join('')}
+        ${s.done[l.id] ? '' : '<p class="done-row"><button type="button" class="btn ghost" data-done>Mark this lesson done</button></p>'}
+        <nav class="lect-nav" aria-label="Other lessons">${prev ? `<a href="#l/${prev}"><small>Previous</small><b>${esc(byId(prev).title)}</b></a>` : '<span></span>'}${next ? `<a class="is-next" href="#l/${next}"><small>Next</small><b>${esc(byId(next).title)}</b></a>` : '<a class="is-next" href="#"><small>Finished</small><b>All lessons</b></a>'}</nav>
+      </article>
+      <aside class="rail toc" aria-label="In this lesson"><div class="rail-box"><h4>In this lesson</h4>${secs.map(([name], i) => `<button type="button" data-to="sec-${i + 1}">${i + 1}. ${name}</button>`).join('')}</div></aside>`;
+    S.mark(t.paper ? `paper-${t.paper}` : '');
+    toc();
 
     const ta = root.querySelector('#xt-draft'), cnt = root.querySelector('.xt-count');
-    let t = 0;
-    ta.addEventListener('input', () => { cnt.textContent = `${words(ta.value)} words`; clearTimeout(t); t = setTimeout(() => save((x) => { if (ta.value.trim()) x.draft[l.id] = ta.value.slice(0, 6000); else delete x.draft[l.id]; }), 400); });
+    let wait = 0;
+    ta.addEventListener('input', () => { cnt.textContent = `${words(ta.value)} words`; clearTimeout(wait); wait = setTimeout(() => save((x) => { if (ta.value.trim()) x.draft[l.id] = ta.value.slice(0, 6000); else delete x.draft[l.id]; }), 400); });
     const answered = new Map();
     root.querySelector('.xt-quiz').addEventListener('click', (e) => {
       if (e.target.closest('[data-retry]')) { answered.clear(); root.querySelectorAll('.xt-mcq').forEach((q) => { q.querySelectorAll('button').forEach((b) => { b.disabled = false; delete b.dataset.r; }); q.querySelector('.xt-why').hidden = true; }); root.querySelector('.xt-score').textContent = ''; delete root.querySelector('.xt-score').dataset.r; e.target.hidden = true; return; }
@@ -95,26 +102,36 @@
         root.querySelector('.xt-score').dataset.r = pass ? 'right' : 'wrong';
         root.querySelector('.xt-score').textContent = `${got} out of 4. ${got === 4 ? 'Full marks.' : pass ? 'Good: this lesson is marked done.' : 'Reread the method and the model, then try again.'}`;
         root.querySelector('[data-retry]').hidden = false;
-        if (first) { root.querySelector('[data-done]')?.remove(); points(l); }
+        if (first) { root.querySelector('.done-row')?.remove(); points(l); }
       }
     });
-    root.querySelector('[data-done]')?.addEventListener('click', (e) => { save((x) => { x.done[l.id] = x.done[l.id] || Date.now(); }); e.target.remove(); });
-    root.querySelector('h1').focus({ preventScroll: true });
-    const on = root.querySelector('.xt-rail .is-on'), rail = root.querySelector('.xt-rail');
-    if (on && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = on.offsetLeft - rail.offsetLeft - 12;   // phones: the rail shows this lesson
+    root.querySelector('[data-done]')?.addEventListener('click', (e) => { save((x) => { x.done[l.id] = x.done[l.id] || Date.now(); }); e.target.closest('p').innerHTML = '<span class="is-ok">This lesson is marked done.</span>'; });
+  }
+  // the right-hand list goes to a section and lights the one being read
+  let seen = null;
+  function toc() {
+    seen?.disconnect();
+    const links = [...root.querySelectorAll('.toc button')], at = (id) => root.querySelector('#' + id);
+    links.forEach((b) => b.addEventListener('click', () => { at(b.dataset.to).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }));
+    seen = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) links.forEach((b) => b.classList.toggle('is-on', b.dataset.to === e.target.id)); }, { rootMargin: '-22% 0px -70% 0px' });
+    links.forEach((b) => seen.observe(at(b.dataset.to)));
   }
   // GIS Points: once per lesson, the first time its Check yourself is passed
   function points(l) { try { window.FreshPoints?.earn('First Language English', 5, `Exam technique: ${l.q} ${l.title}`, `technique:${l.id}`); } catch { /* points are a bonus */ } }
 
+  let first = true;
   function route() {
     const h = location.hash.slice(1);
     let m;
     if ((m = /^l\/([\w-]+)$/.exec(h)) && byId(m[1])) lesson(byId(m[1]));
-    else if ((m = /^p\/([012])$/.exec(h))) home(+m[1]);
-    else home(null);
+    else if ((m = /^q\/(\w+)$/.exec(h)) && S.topic(m[1])) topicPage(S.topic(m[1]));
+    else if ((m = /^p\/([012])$/.exec(h))) paper(+m[1]);
+    else paper(null);
     scrollTo(0, 0);
+    if (!first) root.querySelector('h1').focus({ preventScroll: true });
+    first = false;
   }
   Promise.all(FILES.map((f) => fetch(`technique/${f}.json?v=${V}`).then((r) => (r.ok ? r.json() : [])).catch(() => [])))
-    .then((lists) => { ALL = lists.flat().filter((l) => l && l.id); if (!ALL.length) { root.innerHTML = '<p class="xt-loading">The lessons could not be loaded. Check your connection and reload.</p>'; return; } route(); });
+    .then((lists) => { ALL = lists.flat().filter((l) => l && l.id); if (!ALL.length) { root.innerHTML = '<p class="note">The lessons could not be loaded. Check your connection and reload.</p>'; return; } route(); });
   addEventListener('hashchange', route);
 })();

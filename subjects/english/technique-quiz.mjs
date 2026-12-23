@@ -56,12 +56,13 @@ export function setupTechniqueQuiz({read,write}) {
   let items;
   const bestKey = () => 'technique-best:' + select.value + (set.value === '0' ? '' : ':' + set.value);
   select.replaceChildren(...techniqueTopics.map(({title}, i)=>new Option(title,i)));
-  // the topics as cards: under the two ways in on the Quizzes page, and beside the questions once a set is open
+  // the topics as cards on the Quizzes page, and as a list beside the questions once a set is open
   const topics = techniqueTopics.map(({title}, i) => {
     const [part, art] = TOPIC_ART[i], card = document.createElement('a');
     card.href = '#technique-quiz';
     card.dataset.part = part;
-    card.innerHTML = '<span class="ls-pic">' + (window.EnglishArt?.tile(art, undefined, true) ?? '') + '</span>';
+    card.className = 'ps-topic panel';
+    card.innerHTML = window.EnglishArt?.pic(art) ?? '';
     card.append(Object.assign(document.createElement('b'), {textContent:title}));
     card.addEventListener('click', () => { if (select.value !== String(i)) { select.value = String(i); showTopic(); } });
     return card;
