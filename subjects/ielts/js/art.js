@@ -228,5 +228,5 @@
   const tool = k => svg(TOOL[k][0], TOOL[k][1]());
   const cover = id => COVER[id] ? svg(CBOX[id], COVER[id]()) : tool('room');
 
-  root.IELTSArt = { climb, moveTo, room: () => tool("room"), skill, mark, lesson, topic, cover, tool, key };
+  root.IELTSArt = { climb, moveTo, skill, mark, lesson, topic, cover, tool, key };
 })(window);
