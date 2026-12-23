@@ -23,4 +23,4 @@ The tests use a pretend Roblox (`test/sim.luau`), so press Play in Studio before
 
 Rules for this game: no links, website names or school name inside it, because Roblox does not allow links out and players can be any age. Sparks are not GIS Points: Roblox and the website cannot talk to each other.
 
-When it is published, put its link in `ROBLOX` at the top of `world/js/tour.js`. Every "Opening on Roblox soon" then becomes a Play button.
+When it is published, put its link in `ROBLOX` at the top of `world/js/tour.js`. Every "Opening on Roblox soon" then becomes a Play button. Then change "opening on Roblox soon" where the rest of Fresh says it: `showcase/data.js`, `index.html` and `scripts/build-freshly-index.mjs` (run that script after).
