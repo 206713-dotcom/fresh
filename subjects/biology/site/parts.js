@@ -40,7 +40,6 @@ export function mountParts(root, { id, names, store, start, open, whole }) {
     $('.pb-m i', bar).style.width = (at + 1) / names.length * 100 + '%';
     $$('[data-go]', bar).forEach(a => { const n = at + +a.dataset.go; if (n < 0 || n >= names.length) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); } else { a.href = `#${id}/${n + 1}`; a.removeAttribute('aria-disabled'); } });
     root.classList.toggle('is-later', at > 0);
-    root.style.setProperty('--v', Math.round(seen.length / names.length * 100));   // the ring round the picture in the header
   }
   function show(n, moved) {
     at = Math.max(0, Math.min(names.length - 1, n - 1)); shut();
