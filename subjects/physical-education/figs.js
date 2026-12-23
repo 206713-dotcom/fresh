@@ -925,8 +925,8 @@ export function figHtml(f) {
     <div class="fig-scroll">${f.draw()}</div><p class="fig-cap">${f.cap}${f.quiz ? ' <span class="fig-how">Hide the labels to test yourself, then tap a blank to check it.</span>' : ''}</p></figure>`;
 }
 
-export function wireFigs(root) {
-  root.querySelectorAll('.pe-fig').forEach((fig) => {
+export function wireFigs(root, which = '.pe-fig') {
+  root.querySelectorAll(which).forEach((fig) => {
     const svgEl = fig.querySelector('svg'); svgEl.setAttribute('aria-label', fig.querySelector('figcaption b').textContent);
     // on a narrow screen a wide diagram scrolls inside its box: say so
     const box = fig.querySelector('.fig-scroll');

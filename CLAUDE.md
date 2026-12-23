@@ -210,6 +210,7 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - The Planner ticks from the questions answered in each lesson (`dr.q`). Drama has no contact form of its own: Report a mistake opens "Anything else".
 
 ### GCSE PE (subjects/physical-education)
+- Laid out like Chemistry (asked for by Linze, December 2026) in pitch green: Paper 1 and Paper 2 as the stages, each part of a paper as a topic (`#/s/<AQA section>`, such as `#/s/3.1.1`), each topic as a lesson with Notes, Quick quiz and Exam questions. CSS loads in order: ../format-kit.css (shared with SAT), ../format.css, pe.css, which also holds the colours the opening track film needs (`--gallery-…`; it does not play if one is missing). Pictures are cut-outs from art.js (`qa(id)`). The first diagram on a page is open and the rest fold.
 - Labelled diagrams (figs.js, drawn in code as inline SVG, loaded only on a Learn tab that has one) sit under their note by heading, with Hide labels to test yourself; `FIGGED` in pe.js counts them per topic, and tests/pe-study.test.mjs checks both. Every topic has at least one. New ones are drawn 360 wide with `tall()`, so they fit a phone without swiping.
 - `ck` in a note (data/topics/*.json) is the number of the quiz question shown under it as a Quick check; add quiz questions at the end so these keep pointing at the right one.
 
