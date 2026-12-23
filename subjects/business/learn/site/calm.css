@@ -107,3 +107,7 @@ html.dark:root body :is(.bt-dr-wrong, .bt-dr-head, .bt-pg, .bt-cl-rail button, .
 html.dark .bnav :is(.is-on, .is-open) svg { background: #2b3d35; } html.dark .town-in #town { background: #f4f1e8; }
 /* progress is green everywhere outside a section; the AI download note on two lines, not five */
 .page:not([style*="--hue"]) .meter i { background: var(--good); } @media (min-width: 761px) { #view .ai-act small { max-width: 420px; } }
+/* reading text in a lesson: 17 px, notes under a figure 16 */
+.sheet :is(.cmp-grid li, .sh-col li, .kp > span, .sh-take, .mark-scheme, .am-card-note, .wq-case p, .syl-group label > span) { font-size: 17px; line-height: 1.5; } .sheet :is(.sh-note, .sh-card > span, .sh-point > div > span, .ctl label > span) { font-size: 16px; line-height: 1.45; }
+/* the list of command words at the end of a lesson stands in the middle, not against the edge of the screen */
+#view > .cc-coach-list { display: block; width: fit-content; max-width: calc(100% - 36px); margin: 0 auto 20px; }

@@ -850,7 +850,8 @@
       shadow.append(nudge); lastPlace = ''; place();
       if (!nudge) return;   // place() found it over a control and tries again later
       const r = nudge.getBoundingClientRect();
-      if (controlUnder({ l: r.left, t: r.top, r: r.right, b: r.bottom })) { dropNudge(); return later(); }
+      const box = { l: r.left, t: r.top, r: r.right, b: r.bottom };
+      if (controlUnder(box) || (!smallMQ.matches && tries < 8 && wordsUnder(box))) { dropNudge(); return later(); }
       store.write({ nudged: true });
       setTimeout(dropNudge, 9000);
     }, tries ? 4000 : 3500);
