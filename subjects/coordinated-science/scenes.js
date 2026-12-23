@@ -13,11 +13,13 @@ export const SCENES = [
 ];
 
 const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+let least = 12;      // letters are never drawn under 12 px on the screen
 let small = false;   // on a phone the drawing is about half size, so its words are drawn bigger and kept inside the frame
-function txt(g, s, x, y, {size = 13, color = C.ink, align = 'center', weight = 600} = {}) {
-  if (small) size = Math.max(size, 20);
+function txt(g, s, x, y, {size = 13, color = C.ink, align = 'center', weight = 600, halo = ''} = {}) {
+  size = Math.max(size, least);
   g.font = `${weight} ${size}px ${C.sans}`; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle';
   if (small) { const w = g.measureText(s).width, l = align === 'left' ? x : align === 'right' ? x - w : x - w / 2; x += Math.max(0, 6 - l) - Math.max(0, l + w - (W - 6)); }
+  if (halo) { g.strokeStyle = halo; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeText(s, x, y); }
   g.fillText(s, x, y);
 }
 function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); }
@@ -56,7 +58,7 @@ function particles(g, t) {
   g.strokeStyle = C.chem; g.beginPath(); let last = pts[0];
   for (let i = 0; i < pts.length; i++) { const [a, b] = pts[i]; if (a <= cyc || !i) { i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b)); last = pts[i]; } else { const [a0, b0] = pts[i - 1]; const v = b0 + (b - b0) * (cyc - a0) / (a - a0); g.lineTo(X(cyc), Y(v)); last = [cyc, v]; break; } }
   g.stroke(); dot(g, X(last[0]), Y(last[1]), 6, C.chem);
-  txt(g, small ? 'melts' : 'melting point', gx + gw - 2, Y(.3) + 12, {size: 10, color: C.dim, align: 'right'}); txt(g, small ? 'boils' : 'boiling point', gx + gw - 2, Y(.7) + 12, {size: 10, color: C.dim, align: 'right'});
+  txt(g, small ? 'melts' : 'melting point', gx + gw - 2, Y(.3) + (small ? 17 : 12), {size: 10, color: C.dim, align: 'right'}); txt(g, small ? 'boils' : 'boiling point', gx + gw - 2, Y(.7) + (small ? 17 : 12), {size: 10, color: C.dim, align: 'right'});
 }
 
 /* ---------- diffusion across a membrane ---------- */
@@ -131,7 +133,7 @@ function wave(g, t) {
     g.strokeStyle = C.ink; g.lineWidth = 1.5; g.beginPath(); g.moveTo(c1, y0 - A - 26); g.lineTo(c1 + lam, y0 - A - 26); g.moveTo(c1, y0 - A - 32); g.lineTo(c1, y0 - A - 20); g.moveTo(c1 + lam, y0 - A - 32); g.lineTo(c1 + lam, y0 - A - 20); g.stroke();
     txt(g, 'wavelength λ', c1 + lam / 2, y0 - A - 42, {size: 12, weight: 800});
   }
-  g.strokeStyle = C.ink; g.beginPath(); g.moveTo(x0 + 20, y0); g.lineTo(x0 + 20, y0 - A); g.stroke(); txt(g, 'amplitude', x0 + 26, y0 - A / 2, {size: 11, color: C.dim, align: 'left'});
+  g.strokeStyle = C.ink; g.beginPath(); g.moveTo(x0 + 20, y0); g.lineTo(x0 + 20, y0 - A); g.stroke(); txt(g, 'amplitude', x0 + 26, y0 - A / 2, {size: 11, color: C.dim, align: 'left', halo: '#fbfdfc'});
   txt(g, 'energy →', x1 - 10, 336, {size: 14, color: C.phys, align: 'right', weight: 800});
   txt(g, 'v = f × λ', 120, 336, {size: 16, color: C.ink, weight: 800});
 }
@@ -175,10 +177,10 @@ function paint(sec) {
   const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
   if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
   const s = Math.min(w / W, h / H);
-  small = s / dpr < .75;
+  small = s / dpr < .75; least = 12 * dpr / s;
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
   g.setTransform(s, 0, 0, s, (w - W * s) / 2, (h - H * s) / 2);
-  DRAW[id](g, sec - t0);
+  DRAW[id](g, Math.max(0, sec - t0)); // the first frame can be stamped a moment before the start
 }
 const kick = () => { if (!raf && active?.on && !RM.matches) raf = requestAnimationFrame(frame); };
 document.addEventListener('visibilitychange', kick);

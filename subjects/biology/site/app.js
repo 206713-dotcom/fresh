@@ -118,7 +118,7 @@ function cardKey(t, c) { let h = 5381; for (const ch of String(c.sub + '|' + c.f
 const sqOf = (d, code) => (d && d.questions || []).filter(q => (!code || (q.subs || []).includes(code)) && eligible(q));
 const sqMeta = q => { const t = TOPIC[q.id.split('-')[1]]; return `${t ? 'Topic ' + t.n + ' · ' : ''}${(q.subs || []).map(c => esc(c + ' ' + ((SUBS()[c]) || ''))).join(', ')}${q.tier === 'supplement' ? ' · Extended' : ''}`; };
 function sqBlock(qs, start) { return qs.map((q, i) => sqHtml(q, (start || 0) + i + 1, sqParts(q, subId(q.subs[0])).filter(p => SQP.has(p.id)).map(p => SQP.get(p.id)), p => qHtml(p), sqMeta(q))).join(''); }
-const artGet = keys => import('./art/index.js?v=1').then(m => m.get(keys));
+const artGet = keys => import('./art/index.js?v=2').then(m => m.get(keys));
 // a model an older lesson brings to a subtopic it is not about
 const MODEL_NOT = { '3.3': ['sav'], '7.5': ['enzyme'], '12.2': ['heart'], '17.1': ['cross'], '19.3': ['energy'], '21.1': ['enzyme'], '21.3': ['enzyme'] };
 // the words that say which section of the notes a live model belongs with (its name, where not listed)
@@ -220,7 +220,7 @@ function vSub(l, o = {}) {
     const box = document.createElement('details'); box.className = 'more-figs'; box.innerHTML = `<summary>${plural(figs.length - 1, 'more diagram')}</summary><div></div>`;
     slot.after(box); box.lastChild.append(...figs.slice(1));
   });
-  if (artKeys.length) import('./art/index.js?v=1').then(m => m.get(artKeys).then(list => { const where = placeFigs(secs, list.map(a => `${a.title} ${a.caption || ''}`)); list.forEach((a, j) => { const slot = slots[where[j]]; if (slot && slot.isConnected) slot.insertAdjacentHTML('beforeend', m.figure(a)); }); tidy(); enhance(view); })).catch(tidy); else tidy();
+  if (artKeys.length) import('./art/index.js?v=2').then(m => m.get(artKeys).then(list => { const where = placeFigs(secs, list.map(a => `${a.title} ${a.caption || ''}`)); list.forEach((a, j) => { const slot = slots[where[j]]; if (slot && slot.isConnected) slot.insertAdjacentHTML('beforeend', m.figure(a)); }); tidy(); enhance(view); })).catch(tidy); else tidy();
   const msb = $('[data-mstest]', view); if (msb) msb.addEventListener('click', () => { const on = msb.getAttribute('aria-pressed') !== 'true'; msb.setAttribute('aria-pressed', String(on)); $('.ms', view).classList.toggle('is-test', on); $$('.ms dd', view).forEach(dd => dd.classList.remove('is-shown')); });
   const ms = $('.ms', view); if (ms) ms.addEventListener('click', e => { const dt = e.target.closest('div'); if (dt && ms.classList.contains('is-test')) $('dd', dt).classList.toggle('is-shown'); });
   let nt = 0; $('#bioNotes').addEventListener('input', e => { clearTimeout(nt); nt = setTimeout(() => { S = loadState(); S.notes[l.id] = e.target.value; saveState(S); }, 400); });
@@ -642,7 +642,7 @@ function vLesson(l) {
   $$('[data-still]', view).forEach(cv => { cv._scene = diags[+cv.dataset.still]; cleanups.push(BioFilms.still(cv, cv._scene)); });
   deckWire(view, lcards);
   $$('[data-fig]', view).forEach(el => Models.mount(el.dataset.fig, el));
-  if (artKeys.length) { const host = $('[data-art]', view); import('./art/index.js?v=1').then(m => m.fill(host, l.id)).then(() => host.removeAttribute('aria-busy'), () => { host.hidden = true; }); }
+  if (artKeys.length) { const host = $('[data-art]', view); import('./art/index.js?v=2').then(m => m.fill(host, l.id)).then(() => host.removeAttribute('aria-busy'), () => { host.hidden = true; }); }
   if ($('#lessonQs')) wirePractice($('#lessonQs'), id => qs.find(q => q.id === id));
   let nt = 0; $('#bioNotes').addEventListener('input', e => { clearTimeout(nt); nt = setTimeout(() => { S = loadState(); S.notes[l.id] = e.target.value; saveState(S); }, 400); });
   if (window.IntersectionObserver) { const links = $$('.rail.toc a'), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: '-80px 0px -70% 0px' }); $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect()); }
@@ -962,7 +962,7 @@ try { const m = await bootTools; TOOLS = m.createTools({ view, $, $$, esc, crumb
     sqPool: () => Object.values(SUBD).flatMap(d => d.questions || []), sqPartsOf: q => (q.parts || []).map((p, i) => SQP.get(sqParts(q, '')[i].id)).filter(Boolean), sqMarks,
     sqContext: id => { const q = Object.values(SUBD).flatMap(d => d.questions || []).find(x => x.id === id); return q ? `<p class="sq-intro">${inline(q.intro)}</p>${(q.figs || []).map(figHtml).join('')}` : ''; },
     fillArt: root => fillArt(root, artGet).catch(() => { }),
-    artAll: () => import('./art/index.js?v=1').then(m => m.all().then(list => { ART_FIG = m.figure; return list; })), artFigure: a => ART_FIG ? ART_FIG(a) : '' });
+    artAll: () => import('./art/index.js?v=2').then(m => m.all().then(list => { ART_FIG = m.figure; return list; })), artFigure: a => ART_FIG ? ART_FIG(a) : '' });
 let ART_FIG = null; } catch (e) { console.warn('tools not loaded', e); }
 stagePick();
 $('#tabs').innerHTML = `<button type="button" data-tier="core" style="--hue:var(--ch0)" title="Core: Papers 1 and 3">Core</button><button type="button" data-tier="extended" style="--hue:var(--ch2)" title="Extended: Papers 2 and 4, with the Supplement">Extended</button>`;
