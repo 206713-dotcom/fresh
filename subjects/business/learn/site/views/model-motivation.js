@@ -82,7 +82,7 @@
     const padX = 12, topY = 14, baseY = h - 16, bh = (baseY - topY) / 5;
     const pw = small ? w * 0.44 : Math.min(w * 0.42, 260);
     const cx = padX + pw / 2, lx = padX + pw + (small ? 14 : 28);
-    const half = y => (pw / 2) * (baseY - y) / (baseY - topY);
+    const half = y => (pw / 2) * (y - topY) / (baseY - topY);
     /* Draw the selected band last so its outline sits cleanly over its neighbours. */
     const order = [];
     for (let i = 0; i < 5; i++) if (i !== idx) order.push(i);
