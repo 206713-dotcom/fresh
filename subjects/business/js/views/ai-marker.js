@@ -1673,7 +1673,8 @@
   }
 
   function extractFinalParagraph(answer) {
-    var paras = splitEssayParagraphs(answer);
+    var hasBlankParagraphs = /\n\s*\n/.test(String(answer || ""));
+    var paras = hasBlankParagraphs ? splitEssayParagraphs(answer) : [String(answer || "").replace(/\n+/g, " ").trim()];
     if (paras.length >= 2) return paras[paras.length - 1];
     var single = paras[0] || "";
     if (!single) return "";
@@ -1749,7 +1750,7 @@
      * answers commonly say "The disadvantages are greater because ...",
      * "I think ...", "therefore ...", "on balance ..." or "the advantages
      * outweigh ..." — all of these state which side wins. */
-    var DECISION_PATTERN = /\b(?:overall|therefore|thus|i think|i believe|i conclude|in my (?:opinion|view)|i recommend|recommend(?:ation)?|advantages (?:are greater|outweigh)|disadvantages (?:are greater|outweigh)|benefits (?:are greater|outweigh)|costs (?:are greater|outweigh)|(?:advantages|benefits|disadvantages|costs) outweigh|outweighs?|should choose|should use|should select|should adopt|should invest|should focus|must choose|i choose|we choose|in conclusion|to conclude|on balance|is best|are best|best option|better option|better choice|is better|the better|is greater|are greater|preferable|most suitable|more suitable|worthwhile|worth it|i would (?:choose|recommend|go with|pick|argue|say)|should (?:go with|take|pick)|should|must)\b/i;
+    var DECISION_PATTERN = /\b(?:overall|therefore|thus|i think|i bel(?:ie|ei|i|e)ve|more important (?:than|then)|more significant (?:than|then)|matters more (?:than|then)|i conclude|in my (?:opinion|view)|i recommend|recommend(?:ation)?|advantages (?:are greater|outweigh)|disadvantages (?:are greater|outweigh)|benefits (?:are greater|outweigh)|costs (?:are greater|outweigh)|(?:advantages|benefits|disadvantages|costs) outweigh|outweighs?|should choose|should use|should select|should adopt|should invest|should focus|must choose|i choose|we choose|in conclusion|to conclude|on balance|is best|are best|best option|better option|better choice|is better|the better|is greater|are greater|preferable|most suitable|more suitable|worthwhile|worth it|i would (?:choose|recommend|go with|pick|argue|say)|should (?:go with|take|pick)|should|must)\b/i;
     var clearDecision = DECISION_PATTERN.test(finalP) ||
       /* a headed Conclusion / Recommendation paragraph states the decision ("Conclusion: Invest while ...") */
       (/^(?:conclusion|recommendation|in conclusion|overall|decision)\s*[:,.-]/i.test(finalP) && finalWords >= 6);
@@ -1767,9 +1768,8 @@
     var weighing = /\b(?:outweigh\w*|offset\w*|greater than|more important than|even though|despite|although|however|on the other hand|whereas)\b/i.test(finalP) ||
       (/\bshort[\s-]+term\b/i.test(finalP) && /\blong[\s-]+term\b/i.test(finalP)) ||
       /\bwhile\b[^.!?;]{4,110}\b(?:cost\w*|expensive|fee\w*|time|delay\w*|risk\w*|drawback\w*|disadvantage\w*|limit\w*|interest|overdraft|training|capital|burden|loss|strain)\b/i.test(finalP);
-    var weighsBoth = (contrastFinal || weighing) && drawback && benefit;
-
-    var causalMarker = /\b(?:because|since|so|therefore|as a result|which means|this means|given\s+(?:that|the|its|their)|as\s+(?:the|it|this|they|there|demand|sales|costs?))\b/i.test(finalP);
+    var causalMarker = /\b(?:because|since|so|therefore|as a result|which means|this means|given\s+(?:that|the|its|their)|as\s+(?:the|it|this|they|there|demand|sales|costs?)|as(?!\s+(?:well|such|long|soon|many|much|far)\b))\b/i.test(String(finalP).replace(/\bas\s+(?:well|long|soon|many|much|far)\s+as\b/ig, " "));
+    var weighsBoth = ((contrastFinal || weighing) && drawback && benefit) || (weighing && causalMarker);
     var caseCheck = detectCaseContext(finalP, opts.effectiveAppWords || []);
     var number = /(?:\$\s*\d[\d,.]*(?:k|m|million)?|\b\d+(?:\.\d+)?%|\b\d+(?:\.\d+)?:1\b|\b\d[\d,]*\s*(?:units?|million)\b)/i.test(finalP);
     /* Context means THIS case: a figure counts when the answer applies this
@@ -1788,6 +1788,7 @@
      * elsewhere does not zero a justified recommendation. */
     var ao3Gate = opts.ao3Score;
     if (!ao3Gate && finalWords >= 15 && hasClearBusinessConsequenceChain(finalP).passed) ao3Gate = 1;
+    if (!ao3Gate && clearDecision && weighing && causalMarker) ao3Gate = 1;
     if (ao3Gate === 0 || (marks === 12 && opts.ao2Score === 0)) {
       return { score: 0, max: max, quote: "", feedback: "AO4 score: 0/" + max + " (Level 1 Gate: AO3 analysis and case application required before earning evaluation marks)." };
     }
@@ -1828,7 +1829,7 @@
     /* An outweighing judgement says which point wins and why. "Overall" and
      * "Although" are not reasoning and never earn a mark on their own. */
     var outweighing = /\b(?:outweigh\w*|more important than|matters more|more significant|greater than|bigger than|is greater|are greater|greater\b|the main reason|the strongest reason|more valuable|worth more than|counts for more|defeats the whole point|rather than increase)\b/i.test(finalP);
-    var justification = /\b(?:because|since|as a result|which means|this means|therefore|so that|given that)\b/i.test(finalP);
+    var justification = /\b(?:because|since|as a result|which means|this means|therefore|so that|given that|as(?!\s+(?:well|such|long|soon|many|much|far)\b))\b/i.test(String(finalP).replace(/\bas\s+(?:well|long|soon|many|much|far)\s+as\b/ig, " "));
     /* New information: a figure the answer has not used before. A conclusion
      * may weigh what has been said; it may not introduce a new fact. */
     var bodyText = String(opts.answer || "").replace(finalP, " ");
@@ -3462,10 +3463,10 @@
    * The quantized GGUF model runs entirely on the CPU through llama.cpp/WASM.
    * It avoids the 650 MB WebGPU ONNX download and its shader-compile stall, and
    * the streamed completion is usually quicker on modest hardware.             */
-  var GGUF_BASE = "https://huggingface.co/SemiLunarz/qwen3-0.6b-igcse-0264-gguf-v2/resolve/main/";
+  var GGUF_BASE = "https://huggingface.co/SemiLunarz/0264-marker-v5-gguf/resolve/main/";
   var WLLAMA_PATH = "https://cdn.jsdelivr.net/npm/@wllama/wllama@3.13.0/esm/";
-  var GGUF_CACHE = "ecbiz-business-qwen3-gguf-v2";
-  var GGUF_CACHED_KEY = "qwen3_gguf_cached_v2";
+  var GGUF_CACHE = "ecbiz-business-qwen3-gguf-v5";
+  var GGUF_CACHED_KEY = "qwen3_gguf_cached_v5";
 
   function dynamicImport(url) {
     return new Promise(function (resolve, reject) {
@@ -3487,7 +3488,7 @@
    * Parts already saved in Cache Storage are kept, so a dropped connection, a
    * closed tab or iOS suspending the page resumes from the next part.         */
   var GGUF_PART_BYTES = 50331648;           /* 48 MiB per part in the pinned repo */
-  var GGUF_TOTAL_BYTES = 804753344;         /* 15 x 48 MiB + a 47.5 MiB last part */
+  var GGUF_TOTAL_BYTES = 639446912;         /* 12 x 48 MiB + a 33.8 MiB last part */
   var IDLE_MS = 60000;                      /* a part that sends no data for 60 s is retried */
   var GGUF_MANIFEST_URL = GGUF_BASE + "SHA256SUMS";
   function namedError(message, kind) { var e = new Error(message); e.kind = kind; return e; }
@@ -3596,13 +3597,13 @@
   function cachedGgufParts() {
     if (typeof caches === "undefined" || !caches || typeof caches.open !== "function") return Promise.resolve({ parts: 0, bytes: 0, total: 0 });
     return caches.has(GGUF_CACHE).then(function (has) { return has ? caches.open(GGUF_CACHE) : null; }).then(function (cache) {
-      if (!cache) return { parts: 0, bytes: 0, total: 16 };
+      if (!cache) return { parts: 0, bytes: 0, total: 13 };
       return cache.keys().then(function (reqs) {
         var n = 0;
         for (var i = 0; i < reqs.length; i++) if (/model\.part-\d{2}$/.test(String(reqs[i].url))) n++;
-        return { parts: n, bytes: Math.min(GGUF_TOTAL_BYTES, n * GGUF_PART_BYTES), total: 16 };
+        return { parts: n, bytes: Math.min(GGUF_TOTAL_BYTES, n * GGUF_PART_BYTES), total: 13 };
       });
-    })["catch"](function () { return { parts: 0, bytes: 0, total: 16 }; });
+    })["catch"](function () { return { parts: 0, bytes: 0, total: 13 }; });
   }
   function gatherDeviceFacts() {
     var nav = (typeof navigator !== "undefined" && navigator) || {};
@@ -3788,7 +3789,7 @@
           parts.push({ hash: m[1], url: GGUF_BASE + m[2] });
         }
         if (!parts.length) throw new Error("model manifest is empty");
-        var total = parts.length === 16 ? GGUF_TOTAL_BYTES : parts.length * GGUF_PART_BYTES;
+        var total = parts.length === 13 ? GGUF_TOTAL_BYTES : parts.length * GGUF_PART_BYTES;
         var blobs = _ggufBlobs = [], index = 0, doneBytes = 0, current = 0;
         function tell(phase) {
           progressCb({ status: "gguf_progress", phase: phase, progress: Math.min(1, (doneBytes + current) / total), index: index, total: parts.length, loaded: doneBytes + current, bytes: total });
@@ -4050,7 +4051,7 @@
       updateDownloadBanner();
       probeGpuAdapter();
       loadChatTemplate(); /* prefetch the exact Qwen3 template while the model loads */
-      releaseWake = keepScreenAwake();
+      releaseWake = opts.auto ? function () { } : keepScreenAwake();   /* a background start never holds the screen awake */
       if (!opts.auto) {
         /* asks the browser not to clear the model when space runs low (user-started only) */
         try { if (navigator.storage && navigator.storage.persist) within(navigator.storage.persist(), 5000, false); } catch (e) {}

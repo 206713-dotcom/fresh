@@ -1,0 +1,7 @@
+/* What MindBridge needs to sit inside Fresh. scripts/build-sel.mjs puts this after the app's own styles. */
+/* The buddy keeps one place, above GIS Points and the Game button, instead of roaming over the page and Fresh's buttons. */
+.wellbeing-buddy { animation: none; bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px)); will-change: auto; }
+.buddy-orb { width: 3.25rem; height: 3.25rem; }
+.buddy-face { transform: scale(.78); }
+/* On narrow screens the Back to Fresh button stands at the top left: start the page below it. */
+@media (max-width: 1100px) { #root main { padding-top: 4.5rem; } }
