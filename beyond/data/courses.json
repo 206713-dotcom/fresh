@@ -4,7 +4,7 @@
       "id": "discover",
       "title": "Discover",
       "kicker": "No maths needed to begin",
-      "sub": "Big ideas from computers, space, money, life and the mind. Every lesson is short and has a machine you can play with. Start anywhere."
+      "sub": "Big ideas from computers, space, the Earth, money, life and the mind. Every lesson is short and has a machine you can play with. Start anywhere."
     },
     {
       "id": "university",
@@ -74,6 +74,39 @@
       ],
       "sub": "Evolution, epidemics, nerve cells and the tricks your own eyes play on you.",
       "level": "Life · 12 short lessons"
+    },
+    {
+      "id": "ea",
+      "track": "discover",
+      "title": "Restless Earth",
+      "short": "Earth",
+      "parts": [
+        "ea-a"
+      ],
+      "sub": "Earthquakes, storms, tides, climate, and how anyone can know what happened 4 billion years ago.",
+      "level": "Earth · 12 short lessons"
+    },
+    {
+      "id": "ht",
+      "track": "discover",
+      "title": "How Things Work",
+      "short": "How it works",
+      "parts": [
+        "ht-a"
+      ],
+      "sub": "Planes, bridges, headphones, GPS, fridges, and the jam that nobody caused.",
+      "level": "Engineering · 12 short lessons"
+    },
+    {
+      "id": "pa",
+      "track": "discover",
+      "title": "Paradoxes and Infinity",
+      "short": "Paradoxes",
+      "parts": [
+        "pa-a"
+      ],
+      "sub": "True things that sound impossible: full hotels with room, dice with no best one, sentences nobody can say.",
+      "level": "Puzzles · 12 short lessons"
     },
     {
       "id": "calc1",

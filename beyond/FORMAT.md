@@ -284,7 +284,7 @@ first ones and gives a lecture its picture on the course map. In a lesson, `!lab
   `node scripts/beyond-play-pictures.mjs http://localhost:8000 <name>` (writes img/play/<name>.webp).
 
 **Discover** (`track: "discover"` in data/courses.json) has short lessons for anyone, with no mathematics needed to begin: `ai` (src/ai1.txt),
-`al` (src/al1.txt), `st` (src/st1.txt), `gm` (src/gm1.txt), `br` (src/br1.txt). A lesson has a `!guess`, at least one machine, short sections
+`al` (src/al1.txt), `st` (src/st1.txt), `gm` (src/gm1.txt), `br` (src/br1.txt), `ea` (src/ea1.txt), `ht` (src/ht1.txt), `pa` (src/pa1.txt). A lesson has a `!guess`, at least one machine, short sections
 in plain words, and at least eight questions; no proofs, worked examples or formula list needed. Facts that can change carry their date.
 - `!guess Question | wrong | *right | wrong | why`: a puzzle to guess before reading. Older lectures have theirs in js/guess.js.
 - They have no films yet. When films/<part>.json exist, take the Discover filter off `Films.load` in js/app.js.

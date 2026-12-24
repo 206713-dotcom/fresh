@@ -1,0 +1,445 @@
+# Fresh Beyond, Discover: Restless Earth.
+
+== ea-1-1
+S: A clock on the wall stops. A lamp swings. Somewhere, the ground has broken. Three machines, hundreds of kilometres apart, felt it too, and together they can say exactly where.
+<<<
+!guess An earthquake sends out two kinds of waves, a fast one and a slow one. You feel ten seconds between them. Your friend in another town feels thirty. Who was nearer? | *You | Your friend | Both the same | You cannot know | Like lightning and thunder: the longer the gap, the further away it was.
+## Two waves in a race
+Both waves start together. The first, called P, squeezes and stretches the rock as it goes, like sound. It runs at about 6 km a second in the crust. The second, called S, shakes the rock from side to side. It is slower, about 3.5 km a second, and does more damage.
+The further they run, the bigger the lead of the first one. So the time between them tells you the distance. A good rule: 8 km for every second.
+!def Epicentre | The place on the surface right above the point where the rock broke.
+!lab quake
+## Why three?
+One station knows how far away it was, but not in which direction. So the place lies somewhere on a circle. A second circle crosses the first in two points. The third one decides.
+!key One distance gives a circle. Two give two points. Three give the place.
+Real stations are not perfect, and the ground is not the same everywhere. So hundreds of them are used, and a computer finds the point that fits all of them best.
+## A few seconds are worth a lot
+Nobody can say on which day an earthquake will come. But once it has begun, radio is much faster than any wave in rock. Japan, Mexico and California send a warning to phones when the first wave reaches the nearest stations. That may give you ten seconds. It is enough to stop a train, to close a gas pipe, or to get under a table.
+!note The slow wave cannot pass through liquid. In the shadow of the Earth's core no S waves arrive. That is how we know, without ever having been there, that the outer core is liquid.
+!warn The scale goes up in big steps. One more on the scale means ten times the shaking on the paper and about 32 times the energy.
+>>>
+F: d\approx 8\,\Delta t :: distance in km, from the seconds between the first and the second wave
+W: Thinking that one station can tell the direction.
+W: Thinking that magnitude 8 is a little more than 7. It is about 32 times the energy.
+N: [1] There are 25 s between the two waves. How far away was it, in km, with the rule of 8? = 200 ~ 0
+A: $8\times25=200$ km.
+C: [1] Which wave comes first? | The slow S wave | *The P wave, which squeezes and stretches | Both at once | The one that does more damage | It runs at about 6 km a second, the other at about 3.5.
+C: [1] You have two stations and two circles that cross. What do you know? | The exact place | Nothing | *Two possible places | Only the time | The third station tells you which of the two it is.
+N: [2] P runs at 6 km/s and S at 3.5 km/s. How many seconds after P does S arrive, 84 km away? = 10 ~ 0.01
+A: $84\div3.5-84\div6=24-14=10$ s.
+N: [2] One step on the scale is 32 times the energy. How many times the energy is two steps? = 1024 ~ 30
+A: $32\times32=1024$, about a thousand times.
+C: [2] How can a phone warn you before the shaking comes? | It knows the day in advance | *Radio runs far faster than waves in rock | Animals tell it | It feels the ground at your feet | The nearest stations feel it first, and their message overtakes the wave.
+C: [2] Behind the Earth's core no S waves arrive. What does that show? | The core is hollow | *Part of the core is liquid | The core is cold | S waves are too fast | S waves need something stiff to run through.
+Q: [2] Explain how three stations find the place of an earthquake.
++ the time between the two waves gives the distance :: time|gap|seconds|between|delay
++ each station gives a circle round itself :: circle|ring|radius
++ all three circles meet in one point :: meet|cross|one point|same point|intersect
+A: Each station measures the time between the fast and the slow wave. That tells it how far away the earthquake was, but not the direction, so the place is somewhere on a circle. Where all three circles cross, there it was.
+
+== ea-1-2
+S: Look at a map. South America and Africa look like two pieces of a torn page. In 1912 a man who studied the weather said: they are. For fifty years most people laughed.
+<<<
+!guess The Atlantic gets wider every year. By how much? | About a hair | *About as much as your fingernails grow | About a metre | About a kilometre | Two to five centimetres a year, depending on the place. Satellites can measure it.
+## Rewind the ocean
+!lab drift
+Slow things become huge when they have time. Four centimetres a year is nothing. In a million years it is 40 km. In 130 million years it is an ocean.
+!def Plate | One of the big pieces of the Earth's stiff outer shell. There are about seven big ones and many small ones, and all of them move.
+## What was the evidence?
+Alfred Wegener did not only look at the coast. He found the same fossils on both sides, of animals that could never have swum across. He found the same rocks and the same mountains, which stopped at one shore and went on at the other. He found marks of old ice in places that are hot today.
+But he could not say what force would move a continent. So he was not believed. He died in 1930, on the ice of Greenland.
+!key Evidence that something happens and an explanation of how it happens are two different things. You can have the first without the second.
+## The proof was at the bottom of the sea
+In the 1950s Marie Tharp drew a map of the floor of the Atlantic from thousands of depth soundings. Down the middle she found a range of mountains, with a deep split along it. Her colleague called it "girl talk" at first. The map was right.
+There, hot rock wells up, hardens and becomes new sea floor. And when it hardens, it keeps the direction of the Earth's magnetic field in it. That field has flipped many times. So there are stripes on both sides of the ridge, and the left side is the mirror picture of the right.
+!note The new floor has to go somewhere. Round the Pacific, old sea floor sinks back into the deep. That is where the strongest earthquakes and many volcanoes are.
+!warn The plates do not swim on a sea of lava. The rock underneath is hot and almost all solid, but over long times it can flow, a bit like very stiff toffee.
+>>>
+F: 1\ \text{cm a year}=10\ \text{km in a million years} :: the only sum you need
+W: Thinking that the continents swim on liquid rock.
+W: Thinking that only the land moves. A plate carries sea floor as well.
+N: [1] A plate moves 6 cm a year. How many km is that in one million years? = 60 ~ 0
+A: $6\ \text{cm}\times10^6=6\times10^6\ \text{cm}=60$ km.
+C: [1] What spoke against Wegener in his time? | The coasts do not fit | *He could not name a force that moves continents | He had no fossils | He had no map | The evidence was good, the explanation was missing.
+N: [2] Two places are 3,000 km apart and move apart at 3 cm a year. How many million years ago were they together? = 100 ~ 0.01
+A: 3 cm a year is 30 km in a million years. $3000\div30=100$.
+C: [1] Where in the Atlantic is the sea floor youngest? | At the coast of Africa | At the coast of Brazil | *At the ridge in the middle | It is the same age everywhere | It is made there, and then carried away on both sides.
+C: [2] Why are the magnetic stripes on both sides mirror pictures? | Currents in the water draw them | *New floor is made in the middle and moves away to both sides | The Earth is round | The compass was turned round | Each stripe is split in two as soon as it exists.
+C: [2] Why does the Earth not get bigger, although new floor is made? | It does get bigger | The new floor is very thin | *Elsewhere old floor sinks back into the deep | The new floor melts at once | Above all round the Pacific.
+N: [2] Fingernails grow about 3.5 cm a year. A plate moves as fast. How many metres does it move in 80 years? = 2.8 ~ 0.01
+A: $3.5\times80=280$ cm, so 2.8 m.
+Q: [3] Give three pieces of evidence that South America and Africa were once together.
++ the coasts fit together :: coast|shape|fit|jigsaw|puzzle
++ the same fossils on both sides :: fossil|animals|plants
++ the same rocks or mountains, or the magnetic stripes on the sea floor :: rock|mountain|stripe|magnet|ridge|sea floor
+A: The coasts fit like pieces of a puzzle. On both sides there are the same fossils of animals that could not swim across an ocean. Rocks and mountain ranges stop on one side and go on at the other. Later the stripes on the sea floor showed that it is still spreading.
+
+== ea-1-3
+S: Hawaii is the tip of a line of islands and sunken mountains thousands of kilometres long, in the middle of a plate where no volcano should be. Each island is a stamp on a moving sheet of paper.
+<<<
+!guess On Hawaii's big island volcanoes are active today. The islands north-west of it get older and older. Why? | The volcanoes walk | *The sea floor moves over a hot place that stays | The sea cools them one by one | The wind blows the ash there | The hot place prints an island, the plate carries it off, and it prints the next.
+## Print your own
+!lab hotspot
+!def Hot spot | A place where hot rock rises from deep down and melts through the plate above it. It hardly moves, while the plate slides across.
+Now read the chain backwards. If an island is 500 km away and 5 million years old, the plate moved 100 km in a million years. That is 10 cm a year. The islands are a speedometer.
+!key Distance divided by age gives the speed of the plate.
+## The life of an island
+A volcano grows from the sea floor, about 5,000 m deep. Mauna Kea, measured from its foot, is higher than Mount Everest: more than 9,000 m. Then the plate carries it off, and it goes out. Rain and waves wear it down. And it sinks, because the sea floor under it cools, shrinks and gets heavier.
+In warm water corals grow round the shore. As the island sinks, they keep growing upwards. In the end there is only a ring of coral with a lagoon in it. Charles Darwin worked this out in the 1830s, before he wrote about evolution.
+## The bend
+Follow the chain far enough and it suddenly turns. That corner is about 47 million years old. For a long time every book said: that is when the Pacific plate changed direction. Now many think that the hot spot itself moved too, before that time.
+!note Under Yellowstone in the USA lies a hot spot too. Its track is a line of old craters that runs south-west across Idaho.
+!warn Not all volcanoes are like this. Most of them stand along the edges of the plates.
+>>>
+F: v=\frac{d}{t} :: speed of the plate, from the distance and the age of an island
+W: Thinking that the volcano moves along the chain. The plate moves, the hot place stays.
+W: Mixing up units: 100 km in a million years is 10 cm a year.
+N: [1] An island is 240 km from the hot spot and 3 million years old. How fast is the plate, in cm a year? = 8 ~ 0.01
+A: 80 km in a million years, so 8 cm a year.
+C: [1] Which island of the chain is the oldest? | The one with the active volcano | The biggest one | *The one furthest from the hot spot | All are the same age | It has been travelling the longest.
+C: [1] Why do the old islands sink? | They are washed under by storms | *The sea floor under them cools and gets heavier | The sea gets fuller | The hot spot pulls them down | And rain and waves wear them down at the same time.
+N: [2] A plate moves 7 cm a year. A volcano grows on it every 1.5 million years. How many km are there between two volcanoes? = 105 ~ 0.01
+A: $70\times1.5=105$ km.
+C: [2] Two islands lie close together, two others far apart. All were made one million years after each other. What does that tell you? | The hot spot was sometimes off | *The plate was not always equally fast | The islands swim | One was bigger | Far apart means: it moved far in the same time.
+C: [2] How does a ring of coral form? | A crater fills with coral | Divers build it | *Corals grow up round an island that sinks | The waves pile it up | They must stay near the light, so they keep building upwards.
+C: [2] What does a bend in the chain mean? | A storm | *The movement between plate and hot spot changed its direction | Two hot spots met | The Earth stopped | One of the two, or both, changed.
+Q: [2] Explain how a chain of islands shows how fast a plate moves.
++ the hot spot stays in its place while the plate moves over it :: stay|fixed|still|same place|moves over
++ you measure an island's distance from the hot spot and its age :: distance|far|age|old
++ distance divided by age is the speed :: divide|÷|/|per|speed
+A: The hot spot stays where it is, and the plate moves over it. So each island was over the hot spot when it was made. Measure how far away it is now and how old its rocks are. The distance divided by the age is the speed.
+
+== ea-2-1
+S: On one side of a mountain it is green and wet. An hour's drive further, on the other side, there is a desert. It is the same wind. What happened to it on the way?
+<<<
+!guess A cold can from the fridge gets wet on the outside. Where does the water come from? | Out of the can | *Out of the air | Off your hands | It is melted ice | There is always water in the air, unseen. Cool the air and it cannot hold so much of it.
+## Send the wind over
+!lab rain
+Warm air can hold much more water than cold air. At 30° a cubic metre can carry about 30 g, at 0° only about 5 g. So when air cools, there comes a moment when it is full. From there on the water comes out, as mist, cloud or dew.
+!def Dew point | The temperature at which the air is full and its water starts to come out.
+## Why does it get colder up there?
+Not because it is "further from the ground heater". Rising air meets less and less pressure. It spreads out, and to do that it must push the other air aside. That costs energy, and the energy comes from its own heat. Dry air loses about 10° in each kilometre.
+Once there are drops, it loses only about 6°. When water turns from gas to drops it gives back the heat it once took to dry it. So the air is warmed from inside.
+!key Up through cloud it loses 6° a kilometre, down through dry air it gains 10°. That is why it arrives warmer than it left.
+## Rain shadow
+The rain fell on the near side. What goes down on the far side is dry and warm. Such winds have names: Föhn in the Alps, Chinook in the Rocky Mountains, where people call it "snow eater". Behind the Andes, behind the Himalaya and behind the Sierra Nevada lie some of the driest places on Earth.
+!note Thunderclouds work with the same trick. The heat given back by the drops drives the air up further and further, sometimes to more than 15 km.
+!warn "Warm air rises" is only half of it. A mountain can push cold air up as well, and it rains all the same.
+>>>
+F: \Delta T\approx-10^\circ\ \text{for each km, dry} :: and only about 6° for each km inside a cloud
+W: Thinking that clouds are steam, or a gas. They are tiny drops or bits of ice. Water as a gas cannot be seen.
+W: Thinking that the far side is warm because more sun shines there.
+N: [1] Dry air at 24° is pushed up 1.5 km. It loses 10° for each km. How warm is it then? = 9 ~ 0
+A: $24-15=9$ degrees.
+C: [1] Why does rising air cool down? | It comes nearer to space | The sun is weaker there | *It spreads out and uses up its own heat for that | The mountain cools it | With less pressure round it, it pushes the other air aside.
+C: [1] Where does most of the rain fall? | *On the side the wind comes from | On the far side | On both equally | Only in the valley | There the air is pushed up and cools.
+N: [2] Air at 20° climbs 1 km dry (−10°), then 2 km in cloud (−6° for each km). How warm is it at the top? = -2 ~ 0
+A: $20-10-12=-2$ degrees.
+N: [2] From there (−2°) it goes down 3 km, dry (+10° for each km). How warm is it at the bottom? = 28 ~ 0
+A: $-2+30=28$. Eight degrees warmer than when it started.
+C: [2] Why does it lose less in a cloud? | The cloud keeps the wind off | *Water gives off heat when it turns to drops | Drops are warm | It rises more slowly there | The heat that once dried it comes back.
+C: [2] A mountain of 3,000 m, and no cloud on it. What must the air have been like? | Very warm | Very cold | *Very dry | Very still | Then it does not get cold enough for its little water to come out.
+Q: [3] Explain why there is often a desert behind high mountains.
++ the air is pushed up and cools :: rise|up|cool|cold
++ its water comes out and falls as rain on the near side :: rain|water|cloud|condens
++ on the far side the air sinks, gets warmer and is dry :: sink|down|warm|dry
+A: Wind from the sea is pushed up by the mountain. It cools, clouds form, and the rain falls on the near side. The air that comes down on the far side has lost its water. On the way down it gets warmer, so it can hold even more, and hardly any rain falls there.
+
+== ea-2-2
+S: From space a hurricane is a white wheel. In the north they all turn one way, in the south they all turn the other way. Nobody tells them to.
+<<<
+!guess You stand on a roundabout that is turning, and throw a ball straight to a friend across from you. What do you both see? | It flies straight | *It bends to one side | It comes back | It stops | Somebody beside the roundabout sees it fly straight. It is you who are turning.
+## Let the air go
+Where air is warm and rises, there is a gap: a low. From all sides, air rushes in to fill it. But the Earth turns under it.
+!lab storm
+!def Coriolis effect | On a turning planet moving things drift to one side: to the right in the north, to the left in the south.
+The air wants to go to the middle, and is turned to the right on the way. So it misses. It is pulled back in, misses again, and ends up going round. In the north that makes a wheel that turns anticlockwise.
+!key Pulled in, and pushed aside: together that makes a wheel.
+## What feeds a hurricane
+A hurricane lives on warm water. It needs sea of about 26° or more. Water dries off the surface, rises, turns to drops, and gives off its heat. That lifts even more air. The low gets deeper, the wind gets stronger, and the wind dries even more water.
+Over land or cold water it has nothing to eat, and it dies within days.
+In the middle is the eye: 30 to 60 km of almost still air, often with a blue sky. Many have walked out into it and thought it was over. Then comes the other side, with the wind from the opposite direction.
+!note Hurricane, typhoon, cyclone: three names for the same thing. It depends on which ocean you are in.
+!warn It is not true that the water in your sink turns the other way in Australia. A sink is far too small, and it drains far too fast. There, the way you filled it decides.
+>>>
+W: Thinking that the wind blows straight from high pressure to low. Over long ways it is turned aside.
+W: Believing the story about the sink.
+C: [1] A storm in the south of the Indian Ocean, seen from above. Which way does it turn? | Anticlockwise | *Clockwise | It does not turn | It changes every day | In the south moving air is turned to the left.
+C: [1] Why are there no hurricanes on the equator itself? | The water is too cold | There is too much land | *There is no turning aside there, so no wheel can form | It is too light | The air flows straight in and fills the low.
+C: [1] What does a hurricane live on? | Wind from the poles | *Warm sea water | Lightning | The pull of the Moon | The heat comes free when its water turns into drops.
+N: [2] A hurricane moves at 20 km/h. Its eye is 40 km wide and passes right over you. For how many hours is it calm? = 2 ~ 0
+A: $40\div20=2$ hours.
+C: [2] The eye has passed over you. What comes now? | Good weather | *Wind just as strong, from the other side | Snow | Only rain, no wind | You are only half way through the wheel.
+C: [2] Why does a hurricane die over land? | Trees stop it at once | *It gets no more warm water | The land turns more slowly | It is too heavy | Friction helps too, but above all it runs out of food.
+N: [2] At its edge a storm has wind of 60 km/h. The push of the wind grows with the square of its speed. How many times stronger is the push at 180 km/h? = 9 ~ 0
+A: Three times the speed, so $3^2=9$ times the push.
+Q: [3] Explain why a storm in the north turns anticlockwise.
++ air flows from all sides towards the low pressure in the middle :: low|middle|centre|in
++ because the Earth turns, moving air is turned to the right :: right|turn|coriolis|spin
++ so it misses the middle and goes round it :: miss|round|circle|around
+A: Air flows in from all sides to the low in the middle. Because the Earth turns, in the north it is turned to the right on the way. So it passes the middle on one side and is pulled round it. Seen from above, that is anticlockwise.
+
+== ea-2-3
+S: Twice a day the sea climbs up the beach and goes away again. In one bay in Canada it does so by up to 16 metres. And the thing that pulls it is 384,000 km away.
+<<<
+!guess The Moon pulls on the sea. So on the side facing the Moon the water is high. What about the opposite side of the Earth? | It is lowest there | It is normal there | *It is high there too | It depends on the wind | That is the surprise, and it is the reason why there are two tides a day.
+## Two hills of water
+!lab tide
+The Moon pulls most strongly on the water nearest to it, a bit less on the Earth itself, and least on the water on the far side. So the near water is pulled ahead of the Earth. And the Earth is pulled ahead of the far water, which is left behind. Both sides bulge.
+The Earth turns under these two hills. So most beaches pass through both, once each, in a little more than a day.
+!def Tide | The slow rise and fall of the sea, made by the unequal pull of Moon and Sun.
+!key It is not the pull that makes the tide. It is the difference between the pull here and there.
+## And the Sun?
+The Sun pulls on us far more strongly than the Moon. But it is so far away that it pulls on the near and the far side almost equally. The difference is small. So it makes a tide a bit less than half as high as the Moon's.
+At new moon and at full moon all three stand in one line, and the two effects add up: a spring tide. At half moon they work across each other: a neap tide.
+## Why not 24 hours?
+While the Earth turns once, the Moon goes on a bit. So the Earth needs about 50 minutes more to catch up. High water comes 50 minutes later every day.
+!note The tides rub on the Earth and slow it down. The day gets about 2 milliseconds longer in a hundred years, and the Moon moves away by 3.8 cm a year. We know that exactly, because the astronauts left mirrors there, and we shine lasers at them.
+!warn "Spring tide" has nothing to do with spring. It comes about twice every month.
+>>>
+F: 24\,\text{h}+50\,\text{min} :: from one high water to the one after next
+W: Thinking that there is only one high water a day.
+W: Thinking that spring tides come only in spring.
+C: [1] How many times a day is there high water at most coasts? | Once | *Twice | Four times | Every hour | There are two hills of water, and you pass through both.
+C: [1] When is the difference between high and low water biggest? | At half moon | *At new moon and at full moon | In summer | At noon | Then Sun, Moon and Earth stand in one line.
+C: [2] Why is there high water on the side away from the Moon? | The Sun pulls there | The water is thrown off | *The Earth is pulled more strongly than the water behind it | The wind blows it there | The water on the far side is left behind.
+N: [1] Today it is high water at 10:00. At what hour, as a decimal, is the matching one tomorrow? (10:50 would be 10.83) = 10.83 ~ 0.02
+A: 24 h 50 min later, so at 10:50, which is 10.83.
+N: [2] The Moon moves away by 3.8 cm a year. How many metres is that in 50 years? = 1.9 ~ 0.01
+A: $3.8\times50=190$ cm.
+C: [2] The Sun pulls on the Earth more strongly than the Moon does. Why is its tide smaller? | It shines | *It is so far away that near and far side are pulled almost equally | It pulls only by day | It is made of gas | Only the difference counts.
+C: [2] It is half moon. What do you expect at the beach? | A very big tide | No tide at all | *A small difference between high and low water | High water all day | Sun and Moon work across each other.
+Q: [2] Explain why there are two high waters a day and not one.
++ the water facing the Moon is pulled most, so there is a hill there :: near|facing|closest|pulled more
++ the water on the far side is pulled least and is left behind, a second hill :: far|other side|opposite|behind|least
++ the Earth turns through both hills :: turn|spin|rotat|pass
+A: The Moon pulls the near water more than the Earth, so it rises there. It pulls the Earth more than the far water, which is left behind and rises too. The Earth turns under these two hills once a day, so each beach passes through both.
+
+== ea-2-4
+S: The 26th of December 2004. In Thailand a girl of ten sees the sea begin to foam and pull back. Two weeks before, she had learned about it at school. She makes her parents clear the beach. Everyone on it lives.
+<<<
+!guess Far out at sea, a tsunami passes under a ship. What do the people on board notice? | A wall of water | A strong pull downwards | *Nothing | A loud bang | Out there it is often less than a metre high, and hundreds of kilometres long.
+## Set it off
+!lab tsunami
+An ordinary wave stirs only the top of the sea. A tsunami moves all the water, from the surface to the bottom. And its speed depends only on the depth.
+!def Tsunami | A series of very long waves, set off when a lot of water is moved at once, mostly by an earthquake under the sea.
+In water 4,000 m deep it runs at about 700 km/h, as fast as a plane. In 10 m of water it is only as fast as a cyclist going flat out: about 36 km/h.
+## Why it grows
+Near the coast the front of the wave is already slow, while the back still comes on fast. The wave is squeezed together like cars before a jam. The water has only one way to go: up.
+!key Deep means fast and flat. Shallow means slow and high.
+## What to do
+Often the low part of the wave comes first. Then the sea draws back, further than at any low tide. Fish lie on the sand. People walk out to look. That is the most dangerous moment.
+1. A strong earthquake at the coast, or one that goes on for very long: go up, at once. Do not wait for a warning.
+2. The sea draws back or roars strangely: go up, at once.
+3. Stay up. There are several waves, and often the first is not the biggest. They can come for hours.
+!note The girl was Tilly Smith. In 2004 more than 225,000 people died in 14 countries. There was no warning system in the Indian Ocean. Since then there has been one.
+!warn It does not break like a wave at the beach. Mostly it comes as a flood that rises fast and does not stop. Water up to your knees can already sweep you off your feet.
+>>>
+F: v=\sqrt{g\,h} :: speed in m/s, from the depth h in metres and g = 9.8
+W: Thinking that a tsunami has something to do with the tides. The old name "tidal wave" is wrong.
+W: Going back down after the first wave.
+N: [1] The sea is 1,000 m deep. How fast is the wave, in m/s? Take g = 10. = 100 ~ 0.5
+A: $\sqrt{10\times1000}=100$ m/s, which is 360 km/h.
+N: [2] At 200 m/s it has 1,440 km to go. How many hours does it take? = 2 ~ 0.01
+A: 200 m/s is 720 km/h. $1440\div720=2$ hours.
+C: [1] The sea suddenly draws back very far. What do you do? | Look at the fish | Take a photo | *Run to high ground at once | Wait for the siren | The water that has gone is coming back.
+C: [1] Why does it grow near the coast? | The wind pushes it | *The front slows down and the back catches up | More water flows in from rivers | The Moon pulls it up | The same water is squeezed into a shorter wave.
+C: [2] The sea is four times as deep. The wave is then … | four times as fast | *twice as fast | as fast as before | half as fast | The root of 4 is 2.
+C: [2] The first wave has passed. What is right? | It is over | Go and help at the beach at once | *Stay up, because more can come for hours | Go into the cellar | Often a later one is the biggest.
+N: [2] The depth falls from 1,600 m to 100 m. How many times slower is the wave there? = 4 ~ 0
+A: The depth is 16 times smaller, and $\sqrt{16}=4$.
+Q: [3] Explain why nobody notices a tsunami on a ship far out, although it destroys towns on the coast.
++ in deep water it is low and very long :: low|small|flat|long|metre
++ in shallow water it becomes slow :: slow|shallow
++ so the water behind catches up and piles up high :: catch|pile|squeez|high|grow|up
+A: In deep water the wave is only about a metre high and hundreds of kilometres long, so a ship rises and falls very slowly. In shallow water the front gets slow. The rest of the water catches up and is piled up, so the wave becomes high just at the coast.
+
+== ea-3-1
+S: The Moon is as far from the Sun as we are. By day it is 120° there, by night −130°. We have the same Sun and mild evenings. The difference is a thin layer of air, and a very small part of it at that.
+<<<
+!guess Nearly all of the air, 99%, is nitrogen and oxygen. How much do these two add to keeping the Earth warm by catching heat? | Nearly everything | Half | *Almost nothing | All, except at night | It is done by the rest: water vapour, carbon dioxide and a few others.
+## In must equal out
+The Sun shines on the Earth. If no heat left it, it would get hotter for ever. But everything warm gives off heat, as light you cannot see: infrared. The warmer it is, the more. So the temperature settles where as much leaves as comes in.
+!lab climate
+!def Greenhouse gas | A gas that lets sunlight through but catches heat on its way out, and sends part of it back down.
+Three things decide:
+1. How strong the Sun is.
+2. How much light is thrown straight back by clouds, ice and sand: about 30%.
+3. How much of the heat on its way out is caught in the air.
+!key Without gases that catch heat it would be about −18° here on average. With them it is about 15°. We could not live without the greenhouse effect. The trouble is that it is getting stronger.
+## How long have we known?
+In 1856 Eunice Foote put glass tubes with different gases in the sun. The one with carbon dioxide got hottest. She wrote that an atmosphere of that gas would give the Earth a high temperature. In 1896 Svante Arrhenius worked out, with pencil and paper, what would happen if there were twice as much of it.
+!note Venus shows where it can lead. Its air is nearly all carbon dioxide, and very thick. The ground there is about 465° hot, hotter than on Mercury, which is much nearer to the Sun.
+!warn It has nothing to do with the hole in the ozone layer. That lets through more ultraviolet light. It is another problem, and it is slowly healing, because the world agreed on what to do.
+>>>
+W: Thinking that the greenhouse effect is bad in itself. Without it the seas would be frozen.
+W: Mixing it up with the ozone hole.
+C: [1] What happens if more comes in than goes out? | Nothing | *It gets warmer, until as much goes out again | It gets colder | The Sun gets weaker | Warmer things give off more, so a new balance is reached.
+C: [1] What catches most of the heat on its way out? | Oxygen | Nitrogen | *Water vapour and carbon dioxide | Dust | They make up only a small part of the air.
+N: [1] Without the greenhouse effect it would be −18°, with it it is 15°. How many degrees does it add? = 33 ~ 0
+A: $15-(-18)=33$.
+C: [2] Venus is further from the Sun than Mercury, and hotter. Why? | It turns faster | *Its thick air of carbon dioxide catches the heat | It has volcanoes | It is bigger | Mercury has almost no air.
+N: [2] 340 units of sunlight arrive, and 30% is thrown straight back. How many units stay? = 238 ~ 0
+A: $0.7\times340=238$.
+C: [2] The white ice melts and dark sea appears. What follows? | It gets cooler | *Less light is thrown back, so it gets warmer still | Nothing | The Sun shines less | Warming makes more warming.
+C: [2] Water vapour catches more heat than carbon dioxide. Why do we still worry about the second? | It smells | *It stays for centuries, and more of it brings more water vapour as well | It is heavier | It is easier to measure | Too much water rains out within days.
+Q: [3] Explain how a gas can let light in and still keep heat from leaving.
++ sunlight is mostly visible light and passes through :: visible|light|through|pass
++ the warm ground gives off infrared, which is something else :: infrared|heat|warm|ground
++ the gas catches the infrared and sends part of it back :: catch|absorb|trap|back
+A: Sunlight is mostly visible, and the gas lets that through. The ground gets warm and gives off heat as infrared. That is another kind of light, and the gas catches it. It sends it off again in all directions, so part of it comes back down.
+
+== ea-3-2
+S: About 700 million years ago there was ice on the equator. Perhaps the whole Earth was white, for millions of years. How does a planet get into that, and how does it ever get out?
+<<<
+!guess It gets a bit colder. More snow stays. Snow throws light back. What follows? | It gets warmer | It stays as it is | *It gets even colder | The snow melts | And then even more snow stays. This is a loop that feeds itself.
+## Turn the Sun down
+!lab snowball
+Did you see it? You turn the Sun down slowly, and for a long time hardly anything happens. Then it takes one small step more, and everything freezes. You turn the Sun back to where it was, and the ice stays.
+!def Feedback | When the result of a change acts on the change itself. It can make it stronger or weaker.
+!def Tipping point | The point from which it runs on by itself, even if nobody pushes any more.
+!key Same Sun, two possible Earths. Which one you get depends on where you come from.
+## Loops that hold, loops that run
+Not every feedback runs away. When you get hot, you sweat, and that cools you. This one holds you steady. A microphone too near its speaker hears itself, louder and louder, until it screams. That one runs away.
+The climate has both. The most important one that holds: a warmer Earth gives off more heat. The ones that push: less ice, more water vapour, thawing ground that gives off gas.
+## The way out
+How did the Earth thaw? Volcanoes do not mind ice. They went on giving off carbon dioxide. Normally rain washes it out of the air, and rocks bind it. But under ice there is no rain on rocks. So it piled up for millions of years, until it was enough. Then it all melted quickly, and it became hot.
+The evidence lies in the rocks: rubble dropped by glaciers, in places that lay near the equator, and right on top of it limestone that forms in warm seas.
+!note Not long after that came the first big animals. Whether the one had to do with the other, nobody knows for sure.
+!warn The model here is very simple, and its numbers are only roughly right. And whether the ocean was frozen all over or some of it stayed open is still being argued about.
+>>>
+W: Thinking that "positive feedback" is something good. It only means that a change is made stronger.
+W: Thinking that you just go back the way you came. Behind a tipping point the way back is longer.
+C: [1] Which of these holds a thing steady? | A microphone near its speaker | *Sweating when you are hot | Snow that makes it colder | A fire in dry grass | It works against the change.
+C: [1] Why does ice make it colder? | It gives off cold | *It throws the sunlight back | It is heavy | It makes wind | Fresh snow throws back 80% or more, dark sea only about 6%.
+C: [2] In the model the Sun is back at 100% and the Earth stays white. Why? | The Sun is broken | *The white planet throws most of the light away | Volcanoes cool it | It takes only a few days | It takes much more than before to melt the ice.
+N: [2] Dark sea takes in 94% of the light and fresh snow 20%. How many times as much does the sea take in? = 4.7 ~ 0.05
+A: $94\div20=4.7$.
+C: [2] What freed the Earth from the ice? | A stronger Sun overnight | Warm currents | *Carbon dioxide from volcanoes that piled up | Animals | Under the ice nothing took it out of the air.
+N: [2] Each round of a loop adds half of the change before: first 1°, then 0.5°, then 0.25°, and so on. How many degrees is that altogether in the end? = 2 ~ 0.01
+A: $1+0.5+0.25+\dots=2$. A loop can push and still come to a stop.
+C: [2] How do we know that there was ice near the equator? | From old drawings | *From rubble that glaciers left in the rocks there | From the stars | From tree rings | Rocks also keep the magnetic direction, which shows how far from the equator they lay.
+Q: [3] Explain what a tipping point is, with ice as your example.
++ more ice throws back more light, so it gets colder and there is more ice :: throw|reflect|colder|more ice
++ from a certain point on it goes on by itself :: itself|own|point|stop|runs
++ turning the cause back does not bring back the old state at once :: back|return|stay|still
+A: Ice throws light back, so it gets colder and there is even more ice. At first this comes to rest. But from a certain amount of ice on, it runs by itself until all is frozen. Even if the Sun is then as strong as before, the ice stays.
+
+== ea-3-3
+S: "We are burning less than last year, so the air is getting better." It sounds right. It is one of the most common mistakes about the climate, and even clever adults make it. A bath will show you why.
+<<<
+!guess A bath is filling. You turn the tap down a little. What happens to the water level? | It falls | It stays the same | *It goes on rising, only more slowly | It falls slowly | As long as more runs in than out, it rises.
+## You hold the tap
+!lab tub
+!def Stock and flow | The stock is how much is there. The flow is how much comes in or goes out in a given time.
+In 1750 there were about 280 ppm of carbon dioxide in the air: 280 parts in a million. Today there are more than 420. We put in about 40 billion tonnes a year. Sea and forests take out about half of that. The rest stays.
+!key It rises as long as more comes in than goes out. To stop the rise it is not enough to stop the growth of the tap.
+## Net zero
+"Net zero" means: not more in than we take out. It does not mean that nobody may ever burn anything again. But whatever is still put in must be taken out somewhere else. That is hard and dear, and trees alone are not enough.
+And then? The best models say: when we get to net zero, it more or less stops getting warmer. That is good news. It is not yet lost, and it does not run on by itself for ever. But it does not get cooler again soon either.
+## How do we know what it was like in 1750?
+In the ice of Antarctica there are little bubbles of old air. Drill down, and you can measure them. They go back 800,000 years. In all that time there were never more than about 300 ppm.
+!note How do we know that the new carbon is ours? Coal and oil are so old that they hold no more carbon-14. As we burn them, the share of carbon-14 in the air gets smaller. It is like a fingerprint.
+!warn The same mistake is easy to make with money. If a country's debt "grows more slowly", it is still growing.
+>>>
+F: \text{change}=\text{in}-\text{out} :: true for baths, bank accounts and the air
+W: Mixing up "less than last year" and "less than runs out".
+W: Thinking that everything is lost or that everything is fine. Every tenth of a degree counts.
+C: [1] We put in a little less this year than last. What does the amount in the air do? | It falls | *It rises, a bit more slowly | It stays | It halves | Far more still goes in than comes out.
+N: [1] 40 units a year go in, 20 go out. How much more is there after 5 years? = 100 ~ 0
+A: $(40-20)\times5=100$.
+N: [2] It rises by 2.5 ppm a year and is at 425 now. In how many years will it be at 450, if nothing changes? = 10 ~ 0
+A: $25\div2.5=10$ years.
+C: [2] When does the level in the bath stay the same? | When the tap is off | *When as much runs in as out | When the drain is shut | Never | The tap may be open, as long as the drain keeps up.
+C: [2] How do we know what the air was like 100,000 years ago? | From old books | *From air bubbles in the ice of Antarctica | From the trees | Nobody can know | The deeper, the older.
+N: [2] From 280 to 420 ppm: by how many per cent has it risen? = 50 ~ 0.5
+A: $140\div280=0.5$, so 50%.
+C: [2] What does "net zero" mean? | Nobody burns anything any more | The air has no carbon dioxide left | *No more goes in than is taken out | It is as cold as in 1750 | In minus out is zero.
+Q: [3] A friend says: "We now burn a bit less, so the amount in the air is falling." Explain the mistake with a bath.
++ the amount in the air is like the water in the bath :: bath|water|level|amount
++ what we burn is the tap, and sea and forests are the drain :: tap|drain|in|out
++ as long as more comes in than goes out, it goes on rising :: more|rising|rise|still
+A: The amount in the air is like the water in a bath. What we burn is the tap, and sea and forests are the drain. If you turn the tap down a little and it still gives more than the drain takes, the water goes on rising. It falls only when less comes in than goes out.
+
+== ea-4-1
+S: Two walkers find a dead man in the ice of the Alps. They call the police. He has an axe made of copper. He has been dead for 5,300 years, and we know that because atoms can count.
+<<<
+!guess You have 80 unstable atoms. After one hour 40 are left. How many are left after another hour? | 0 | *About 20 | 40 | 30 | Not the same number goes each hour, but the same share: half.
+## Count what is left
+!lab dating
+!def Half-life | The time in which half of the atoms of one kind change into others. Nothing speeds it up: not heat, not pressure, not age.
+You never know when one single atom will go. But with billions of them it is as sure as anything. It is like coins: throw 1,000 coins, take away the heads, throw the rest again. Each time about half are left.
+!key Half, then a quarter, then an eighth. What is left tells you the time.
+## Which clock?
+| Clock | Half-life | Good for |
+| Carbon-14 | about 5,730 years | wood, bones, cloth, up to about 50,000 years |
+| Potassium-40 | about 1.25 billion years | volcanic rock |
+| Uranium-238 | about 4.5 billion years | the oldest crystals |
+Living things take in carbon all the time, so their share of carbon-14 stays the same. When they die, no more comes in, and the clock starts.
+For old rocks you do not count what is left alone, but also what it has turned into. Uranium turns to lead. A crystal called zircon takes in uranium when it grows, but no lead. So any lead in it was made there.
+## How old is the Earth?
+The oldest bits of the Earth are tiny zircons from Australia, about 4.4 billion years old. The oldest things in the solar system that we can hold are bits in meteorites: 4.57 billion years. The Earth formed soon after: it is about 4.54 billion years old.
+!note Who first measured it well was Clair Patterson, in 1956. On the way he noticed that there was lead everywhere, even in his laboratory. It came from petrol. He fought for decades to have it taken out, and won.
+!warn Carbon-14 cannot date dinosaurs. After 66 million years none of it would be left. For them you date the layers of volcanic ash above and below.
+>>>
+F: \text{left}=\left(\tfrac12\right)^n :: after n half-lives
+W: Thinking that after two half-lives nothing is left. A quarter is.
+W: Using carbon-14 for stones or dinosaurs.
+N: [1] After three half-lives, how many per cent are left? = 12.5 ~ 0.01
+A: $100\to50\to25\to12.5$.
+N: [2] A piece of wood has a quarter of its carbon-14 left. The half-life is 5,730 years. How old is it? = 11460 ~ 20
+A: Two half-lives: $2\times5730=11\,460$ years.
+C: [1] Why does the carbon clock start only at death? | Atoms get old only then | *Until then new carbon comes in with the food | The body kills them | The cold starts it | While it lives, the share stays the same.
+C: [2] Which clock do you use for a volcanic rock that is about 100 million years old? | Carbon-14 | *Potassium-40 | A tree ring | None can do it | Carbon-14 would be long gone.
+C: [2] You heat a radioactive stone. What happens to its half-life? | It gets shorter | It gets longer | *It stays the same | It drops to zero | That is why it makes such a good clock.
+N: [2] At the start there were 1,000 atoms, now there are 125. How many half-lives have passed? = 3 ~ 0
+A: $1000\to500\to250\to125$.
+C: [2] Why is zircon so useful? | It is pretty | *When it grows it takes in uranium but no lead | It has no uranium | It is always equally old | So all the lead in it must come from the uranium.
+Q: [2] Explain how you can tell from a bone how long ago the animal died.
++ while it lives, carbon-14 is always replaced, by food :: food|eat|replac|living|alive|constant
++ after death it gets less, half in about 5,730 years :: half|less|decay|death|dies
++ what is left is measured and gives the time :: measure|left|compare|remain
+A: While it lives, the animal eats, and its share of carbon-14 stays the same. When it dies, no more comes in, and the carbon-14 gets less: half of it goes in about 5,730 years. You measure how much is left and work out how long that took.
+
+== ea-4-2
+S: Take the whole life of the Earth and squeeze it into one day. It begins at midnight. When do the dinosaurs come? Most people say in the morning.
+<<<
+!guess The Earth is 24 hours old. At what time do people like us arrive? | At noon | At six in the evening | At one minute to midnight | *In the last six seconds | We have been here for about 300,000 years, out of 4.5 billion.
+## Put them in place
+!lab oneday
+!def Deep time | The idea that the Earth's past is so long that all of human history is hardly a line at its edge.
+| What | When | On the clock |
+| first signs of life | 3.7 billion years ago or more | about 04:30 |
+| oxygen in the air | 2.4 billion | about 11:20 |
+| first cells with a nucleus | roughly 1.7 billion | about 15:00 |
+| many kinds of animals | 540 million | about 21:10 |
+| plants on land | 470 million | about 21:30 |
+| dinosaurs die out | 66 million | about 23:39 |
+| people like us | 300,000 years | 23:59:54 |
+!key For most of its life the Earth was a world of single cells. Everything you can see without a microscope came in the last few hours.
+## Five times nearly over
+At least five times, a large part of all species died out in a short time. The worst was 252 million years ago: perhaps nine out of ten species in the sea were lost, when giant volcanoes in Siberia changed the air and the ocean. The best known was 66 million years ago, when a rock about 10 km wide hit what is now Mexico.
+Each time it took millions of years until there were as many kinds as before. And each time others got their chance. Without that rock we would hardly be here.
+## How can anyone grasp it?
+In 1788 James Hutton showed his friends a cliff in Scotland. Standing layers of rock, and lying flat on top of them, other layers. First sand had to settle, turn to stone, be tipped up, be worn down, sink again, and then all over again. One of his friends wrote: "The mind seemed to grow giddy by looking so far into the abyss of time."
+!note Between Stegosaurus and Tyrannosaurus lie about 80 million years. Between Tyrannosaurus and you, 66. T. rex lived nearer to you than to Stegosaurus.
+!warn No human ever saw a dinosaur, except for birds: they are the dinosaurs that made it.
+>>>
+F: \text{time of day}=24\,\text{h}\times\left(1-\frac{\text{age}}{4540}\right) :: with the age in million years
+W: Putting dinosaurs and people in the same time.
+W: Thinking that life is young. It is nearly as old as the Earth. Only big animals are young.
+N: [1] 24 hours stand for 4,540 million years. How many million years is one hour? = 189 ~ 1
+A: $4540\div24\approx189$.
+C: [1] For most of the time, what lived on the Earth? | Dinosaurs | Fish | *Single cells | Nothing | For about three billion years there was nothing you could see without a microscope, apart from mats of slime.
+N: [2] At what hour of the day, as a decimal, did something happen 2,270 million years ago? = 12 ~ 0.01
+A: That is half of 4,540, so at noon.
+C: [1] Which of these are dinosaurs that live today? | Crocodiles | Lizards | *Birds | Turtles | They come from small dinosaurs with feathers.
+C: [2] What do we know about the big die-offs? | There was only one | They were always rocks from space | *There were at least five, with different causes | They killed everything | Mostly it was volcanoes and what they did to the air and the sea.
+N: [2] Writing is about 5,200 years old. 4,540 million years are 86,400 seconds. How many seconds is writing old, to one decimal place? = 0.1 ~ 0.01
+A: $5200\div4.54\times10^9\times86\,400\approx0.1$ s.
+C: [2] What did Hutton's cliff show? | That the Earth is flat | *That it took an unthinkably long time to make it | That there were once giants | That the sea was once hot | Settle, harden, tip up, wear down, and all over again.
+Q: [2] "Dinosaurs lived at the beginning of the Earth." Explain what is wrong with it.
++ the Earth is about 4.5 billion years old :: 4.5|4.54|billion
++ dinosaurs came only about 230 million years ago, very late :: million|late|last|evening|230|recent
++ before them there were billions of years with only single cells :: cell|bacteria|microb|before
+A: The Earth is about 4.5 billion years old, and the dinosaurs came only about 230 million years ago. On a clock of 24 hours that is nearly eleven at night. Before them there was life for billions of years, almost all of it single cells.

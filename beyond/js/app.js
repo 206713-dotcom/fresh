@@ -5,7 +5,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../', VER = 'b6', SUBJECT = 'Beyond';
+  const FRESH_HOME = '../', VER = 'b7', SUBJECT = 'Beyond';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar');
   let filmsP = Promise.resolve(), IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], CUR = null, cleanups = [];
@@ -144,7 +144,7 @@
     'oly-ps': '<path d="M110 100 L210 100 L160 18 Z" stroke="#e4eeb2" stroke-width="2" fill="none"/><circle cx="160" cy="72" r="28" stroke="#e8bd62" stroke-width="1.6" fill="none"/><circle cx="160" cy="72" r="3" fill="#f5dca2"/>',
     'oly-proof': [0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="${60 + i * 30}" y="${30 + i * 2}" width="10" height="64" rx="2" fill="${i < 3 ? '#e8bd62' : '#e4eeb2'}" opacity="${i < 3 ? .9 : .4}" transform="rotate(${i < 3 ? 28 - i * 4 : 0} ${70 + i * 30} 94)"/>`).join(''),
   };
-  const PIC = { ai: 'brain', al: 'route', st: 'darkhole', gm: 'ballot', br: 'moths' };   // the Discover courses show one of their machines
+  const PIC = { ai: 'brain', al: 'route', st: 'darkhole', gm: 'ballot', br: 'moths', ea: 'hotspot', ht: 'truss', pa: 'flake' };   // the Discover courses show one of their machines
   const art = id => `<span class="course-art" aria-hidden="true">${PIC[id] ? `<img src="img/play/${PIC[id]}.webp" width="480" height="300" alt="" loading="lazy">` : `<svg viewBox="0 0 320 118" preserveAspectRatio="xMidYMid slice" fill="none">${ART[id] || ART.calc1}</svg>`}</span>`;
   // the Riemann Hypothesis card: its page is ../riemann/, its looks and live board are ../riemann/beyond-card.css and .js
   const RIEMANN = `<section class="rh-home" id="riemann" aria-labelledby="rh-home-title">
