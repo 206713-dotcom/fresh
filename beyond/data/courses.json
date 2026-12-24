@@ -1,6 +1,12 @@
 {
   "tracks": [
     {
+      "id": "discover",
+      "title": "Discover",
+      "kicker": "No maths needed to begin",
+      "sub": "Big ideas from computers, space, money, life and the mind. Every lesson is short and has a machine you can play with. Start anywhere."
+    },
+    {
       "id": "university",
       "title": "University",
       "kicker": "First-year university mathematics and physics",
@@ -14,6 +20,61 @@
     }
   ],
   "courses": [
+    {
+      "id": "ai",
+      "track": "discover",
+      "title": "How AI Works",
+      "short": "AI",
+      "parts": [
+        "ai-a"
+      ],
+      "sub": "From one tiny neuron to a program that writes. Train everything yourself.",
+      "level": "Computers · 11 short lessons"
+    },
+    {
+      "id": "al",
+      "track": "discover",
+      "title": "Algorithms and Secret Codes",
+      "short": "Codes",
+      "parts": [
+        "al-a"
+      ],
+      "sub": "Find, sort, pack, squash and hide things. How computers do it, and how to break it.",
+      "level": "Computers · 12 short lessons"
+    },
+    {
+      "id": "st",
+      "track": "discover",
+      "title": "Stars and the Universe",
+      "short": "Universe",
+      "parts": [
+        "st-a"
+      ],
+      "sub": "Shrink the Sun, build a planet, make a black hole, and run the universe backwards.",
+      "level": "Space · 12 short lessons"
+    },
+    {
+      "id": "gm",
+      "track": "discover",
+      "title": "Games, Money and Choices",
+      "short": "Games",
+      "parts": [
+        "gm-a"
+      ],
+      "sub": "Beat a machine, fix a price, share a cake, and see why a new road can make traffic worse.",
+      "level": "People · 12 short lessons"
+    },
+    {
+      "id": "br",
+      "track": "discover",
+      "title": "Life and the Brain",
+      "short": "Life",
+      "parts": [
+        "br-a"
+      ],
+      "sub": "Evolution, epidemics, nerve cells and the tricks your own eyes play on you.",
+      "level": "Life · 12 short lessons"
+    },
     {
       "id": "calc1",
       "track": "university",

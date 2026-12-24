@@ -1,0 +1,454 @@
+# Fresh Beyond, Discover: Stars and the Universe.
+
+== st-1-1
+S: Every picture of the planets in a book is wrong. It has to be. If the planets were drawn as large as you see them there, the next one would be in another town.
+<<<
+!guess The Sun is as big as a football, 22 cm. How big is the Earth, and how far away? | A tennis ball, 1 m | A marble, 5 m | *A peppercorn, 24 m | A grain of sand, 2 km | The Sun is 109 times as wide as the Earth. So the Earth is 2 mm wide, and it circles the football at a distance of about 24 big steps.
+## Shrink everything
+The Sun is 1.39 million km wide and 150 million km away. Such numbers mean nothing to anyone. So shrink everything by the same amount until the Sun fits in your hands.
+!lab tinysun
+With a football for the Sun, Jupiter is a large cherry 120 m away. Neptune, the last planet, is a pea at 700 m. In between there is nothing. All the planets together would fit in one hand, spread over a circle more than a kilometre wide.
+## And then the next star
+The next star after the Sun is Proxima Centauri. In the model it is a small ball more than 6,000 km away. Between the football and that ball: a few peas and peppercorns, and otherwise nothing.
+!def Light year | The way that light goes in one year, about 9.5 million million km. A light year is a distance, not a time.
+Light needs 8 minutes from the Sun to us, about 4 hours to Neptune, and 4.2 years to Proxima.
+!key Space is mostly space. Stars and planets are tiny specks in it.
+## Looking is looking back
+Because light takes time, you never see things as they are now. You see the Sun as it was 8 minutes ago. The Andromeda galaxy, which you can just make out with the naked eye on a very dark night, you see as it was 2.5 million years ago.
+!note Voyager 1, launched in 1977, is the farthest thing people have ever sent out. It has flown for almost fifty years and has come about one light day. At this speed it would need more than 70,000 years for the distance to the next star.
+>>>
+F: \text{model size}=\dfrac{\text{real size}}{\text{scale}} :: the same scale for everything
+W: Using "light year" for a time. It is a distance.
+W: Believing the pictures in books. Either the sizes or the distances are right, never both.
+C: [1] What is a light year? | A year with much sunshine | *The distance that light travels in a year | The time light needs from the Sun | The age of a star | About 9.5 million million km.
+N: [1] The Sun is 1,390,000 km wide, the Earth 12,742 km. How many Earths fit side by side across the Sun? Give a whole number. = 109 ~ 0.6
+A: $1\,390\,000\div12\,742\approx109$.
+N: [2] In a model the Sun is 1.39 m wide. How far away, in metres, is the Earth (150 million km)? = 150 ~ 1
+A: The scale is 1 to 1,000,000,000, so 1 million km is 1 m.
+N: [2] Light goes 300,000 km in a second. How many seconds does it need from the Moon, 384,000 km away? One decimal place. = 1.3 ~ 0.05
+A: $384\,000\div300\,000=1.28$.
+C: [1] You look at a star 100 light years away. What do you see? | The star as it is today | *The star as it was 100 years ago | The star as it will be | Its light from last night | The light has been on its way for 100 years.
+C: [2] Could a star you see tonight no longer exist? | No, then you would not see it | *Yes, its last light may still be on its way | Yes, but only with a telescope | No, stars live for ever | For most stars you see it is very unlikely though: they are near, and live very long.
+C: [2] Why do books not show the planets to scale? | Nobody knows the scale | *On one page they would be too small to see | It is forbidden | The planets move | On a page 20 cm wide that shows the way to Neptune, even the Sun would be a dot far thinner than a hair.
+Q: [2] A film shows a spaceship weaving between closely packed planets. What is wrong with that?
++ the planets are tiny compared with the distances :: far|distance|empty|space between|apart
++ you would hardly ever come near one, or see another as more than a dot :: dot|hardly|never|nothing|speck|point|tiny|small
+A: The distances between planets are huge compared with their size. If the Earth were a peppercorn, the Sun would be 24 m away. From one planet the others are only bright dots.
+
+== st-1-2
+S: Ask ten adults why it is hot in summer. Most will say: because the Earth is closer to the Sun. In fact it is closest in early January, in the middle of the northern winter.
+<<<
+!guess When it is summer in London, what is it in Sydney? | Summer too | *Winter | Spring | Sydney has no seasons | If distance were the reason, the whole Earth would have summer at the same time. It does not. So the reason must be something else.
+## A tilted top
+The Earth spins about an axis that is not upright. It is tilted by 23.4 degrees, and it keeps pointing the same way all year, towards the Pole Star. The Earth goes round the Sun, but its tilt does not turn with it.
+So in June the northern half leans towards the Sun. In December, on the other side of the orbit, it leans away.
+!lab seasons
+## Two things happen at once
+1. The day gets longer. In London the longest day has more than 16 hours of light, the shortest not even 8.
+2. The Sun stands higher. Its light falls more steeply, so the same light warms a smaller patch of ground.
+!analogy Point a torch straight down at a table: a small, bright circle. Tilt it: a large, pale one. It is the same light, spread out thinner.
+If the Sun is 90 degrees high, a patch gets everything. At 30 degrees, it gets only half, because $\sin30^\circ=0.5$.
+!key Seasons come from the tilt, not from the distance.
+## In Kuala Lumpur
+Near the equator the day is about 12 hours long all year, and the Sun is always high at noon. So there is no summer and no winter. There are rainy and drier times instead, which come from the winds.
+At the far north, the Sun does not set for weeks in summer, and does not rise for weeks in winter.
+!note Twice a year, around 20 March and 23 September, day and night are about equally long everywhere on Earth. Those are the equinoxes.
+!warn Without the tilt every day would be like an equinox. No seasons at all. On Uranus, which is tipped by 98 degrees, a pole has 42 years of light and then 42 years of darkness.
+>>>
+F: \text{sunlight on the ground}\propto\sin(\text{height of the Sun}) :: steep light is strong light
+W: Explaining summer by the distance to the Sun.
+W: Thinking that the axis swings to and fro during the year. It keeps pointing the same way. It is the Earth that goes round.
+C: [1] When is the Earth closest to the Sun? | June | *January | March | It is always equally far | Early January. The difference is only about 3%.
+C: [1] What causes the seasons? | The distance to the Sun | Clouds | *The tilt of the Earth's axis | The Moon | It decides how long the day is and how high the Sun stands.
+C: [1] It is December. Which half of the Earth leans towards the Sun? | The northern | *The southern | Both | Neither | So it is summer in Australia at Christmas.
+N: [2] The Sun stands 30 degrees high. What percentage of the light does a level patch of ground get, compared with the Sun straight above? = 50 ~ 0.5
+A: $\sin30^\circ=0.5$.
+C: [2] What would happen if the Earth's axis were not tilted? | Summer all year in the north | Stronger seasons | *No seasons, and 12 hours of day everywhere | No day and night | Day and night come from spinning, not from the tilt.
+C: [2] Why is the hottest time in most of Europe in July or August, though the longest day is in June? | The Sun comes closer | *Land and sea take time to warm up | The Sun is higher in August | August has more days | Like a pot of water: it goes on getting hotter as long as more heat comes in than goes out.
+C: [2] A place has 24 hours of light on 21 June. Where can it be? | Kuala Lumpur | London | Sydney | *Northern Norway | You must be north of the Arctic Circle, at about 66.6 degrees.
+Q: [2] Give two reasons why it is warmer in London in June than in December.
++ the day is longer, so the Sun shines for more hours :: longer|hours|more daylight|long day
++ the Sun is higher, so its light is less spread out :: higher|steep|spread|overhead|angle|concentrated
+A: In June the day is much longer, so the Sun warms the ground for more hours. And it stands higher in the sky, so its light falls steeply and is less spread out.
+
+== st-1-3
+S: The Moon has looked down on every person who ever lived. And still most people, asked why it changes its shape, give an answer that is wrong.
+<<<
+!guess Why do we sometimes see only a thin slice of the Moon? | The Earth's shadow covers it | Clouds | *We are looking mostly at its night side | The Moon shrinks | Half of the Moon is always lit by the Sun. How much of that half we can see depends on where the Moon stands.
+## Half is always lit
+The Moon is a dark ball of rock. The Sun lights one half of it, always. The Moon goes round us once in about a month, and so we see that bright half from the front, from the side or from behind.
+!lab moon
+| Where is the Moon? | What we see | When is it up? |
+| Between us and the Sun | nothing: new moon | in the day |
+| At a right angle | half, growing | afternoon and evening |
+| Opposite the Sun | full moon | all night |
+| At a right angle, other side | half, shrinking | from midnight to noon |
+You can check this. At full moon, the Moon rises just when the Sun goes down. It has to: it stands opposite.
+!warn The Earth's shadow has nothing to do with the phases. It falls on the Moon only during an eclipse of the Moon, and that lasts a few hours, not two weeks.
+## Why not an eclipse every month?
+At new moon the Moon is on the Sun's side. Why does it not cover the Sun each time? Because its path is tilted by about 5 degrees. Mostly it passes a little above or below. Only when new moon happens near one of the two crossing points is there an eclipse of the Sun somewhere on Earth.
+!key The phase is how much of the bright half we can see. An eclipse is a shadow.
+## A stroke of luck
+The Sun is 400 times as wide as the Moon, and it is also about 400 times as far away. So in the sky they look equally big, and the Moon can just cover the Sun. It is chance, and it will not last. The Moon moves away from us by almost 4 cm a year. In some hundreds of millions of years there will be no total eclipse any more.
+!note We always see the same side of the Moon, because it turns once on its axis in exactly the time it needs to go round us. The far side was first seen in 1959, in photos from the probe Luna 3. It is not dark: it gets as much sun as the near side.
+>>>
+W: Explaining the phases by the shadow of the Earth.
+W: Calling the far side the dark side. It has day and night just as the near side has.
+C: [1] How much of the Moon is lit by the Sun when we see a half moon? | A quarter | *Half | All | None | Always half. We see half of the lit half.
+C: [1] Where does the Moon stand at full moon? | Between Earth and Sun | *On the side of the Earth away from the Sun | Next to the Sun in the sky | Behind the Sun | Then we look straight at its bright side.
+C: [1] When does a full moon rise? | At noon | At midnight | *About sunset | About sunrise | It stands opposite the Sun.
+C: [2] A film shows a full moon close beside the setting Sun. What is wrong? | Nothing | *A full moon stands opposite the Sun, not beside it | The Moon should be larger | The Moon is never up at sunset | Close to the Sun you can see only a thin crescent.
+C: [2] During an eclipse of the Sun, what phase does the Moon have? | Full | Half | *New | Any | It stands between us and the Sun, with its dark side to us.
+N: [2] The Moon is 3,475 km wide and 384,000 km away. The Sun is 1,390,000 km wide. How far away, in million km, must it be to look just as big? A whole number. = 154 ~ 1.5
+A: $1\,390\,000\times384\,000\div3\,475\approx153.6$ million km. It is really about 150 million: nearly the same.
+C: [2] You stand on the Moon at new moon and look at the Earth. What do you see? | A new Earth | *A full Earth | A half Earth | Nothing | The phases are swapped. The lit side of the Earth faces you.
+Q: [2] Someone says: "The Moon changes because the Earth's shadow falls on it." How can you show that this is wrong?
++ a crescent moon is seen near the Sun in the sky, or in the day, so the Earth is not between them :: near the sun|same side|day|not between|opposite
++ the shadow falls on it only at full moon, in an eclipse :: eclipse|full moon
+A: The Earth's shadow points away from the Sun, so it can only touch the Moon at full moon, and then we get an eclipse. But a thin crescent stands close to the Sun in the sky, where the Earth's shadow never is.
+
+== st-2-1
+S: We cannot touch a star, visit one or bring a piece home. All we have is a point of light. It turns out that this is enough to know how hot it is, how big, and what it is made of.
+<<<
+!guess Three stars: a red one, a yellow one and a blue one. Which is the hottest? | The red one | The yellow one | *The blue one | They are equally hot | It is the other way round from the taps in your bathroom.
+## Colour is temperature
+Heat a piece of iron. First it glows red, then orange, then yellow-white. If it could get hotter without melting, it would glow blue-white. The hotter a thing, the bluer its light. It does not matter whether it is iron or a star.
+$$\text{peak wavelength in nm}=\dfrac{2\,900\,000}{\text{temperature in K}}$$
+!lab starlight
+Our Sun is about 5,800 K at the surface, which puts its peak at 500 nm, in the middle of the light we can see. That is no accident: our eyes grew up with it.
+## Size from brightness
+Twice as hot does not mean twice as bright. Every patch gives $2^4=16$ times the light. And a star that is twice as wide has four times as many patches.
+$$L=R^2\times\left(\dfrac{T}{5\,800}\right)^4$$
+Here $L$ and $R$ are compared with the Sun. So if a star is red, and therefore cool, and yet very bright, there is only one way: it must be enormous. Betelgeuse in Orion is like that. In the place of our Sun, it would swallow the Earth.
+!def Red giant, white dwarf | A red giant is cool but huge, and so bright. A white dwarf is hot but as small as the Earth, and so faint.
+## What it is made of
+Spread starlight into a rainbow and you find thin dark lines in it. Every element takes out its own set of colours, like a fingerprint. In 1925 Cecilia Payne worked out from these lines that stars are almost entirely hydrogen and helium. Everyone "knew" they were made of the same stuff as the Earth, and she was talked into writing that her own result was probably not real. She was right.
+!key Colour gives the temperature. Temperature and brightness give the size. Dark lines give the stuff.
+!note Helium was found in the light of the Sun, in 1868, before anyone had found it on Earth. That is where its name comes from: helios is Greek for Sun.
+>>>
+F: L=R^2\left(\dfrac{T}{5800}\right)^4 :: light of a star compared with the Sun
+F: \lambda_{\text{peak}}=\dfrac{2\,900\,000\ \text{nm K}}{T} :: hotter means bluer
+W: Thinking red means hot, as on a tap. Among stars red is cool.
+W: Taking a bright star for a near one, or a faint one for a far one. It may simply be a different kind.
+N: [1] A star is twice as wide as the Sun and equally hot. How many times as much light does it give? = 4 ~ 0
+A: Twice as wide means $2^2=4$ times the surface.
+N: [1] A star is as big as the Sun but twice as hot. How many times as much light? = 16 ~ 0
+A: $2^4=16$.
+N: [2] A star has a surface of 2,900 K, half as hot as the Sun, and is 40 times as wide. How many times as much light does it give? = 100 ~ 1
+A: $40^2\times0.5^4=1600\div16=100$.
+N: [2] The light of a star peaks at 290 nm. How hot is it, in K? = 10000 ~ 50
+A: $2\,900\,000\div290=10\,000$.
+C: [1] A star is cool and very bright. What must it be? | Very near to nothing | *Very large | Very small | Very young | Each patch gives little light, so there must be a great many patches.
+C: [1] How do we know what stars are made of? | From probes that landed there | *From dark lines in their light | From their colour alone | We only guess | Each element takes out its own colours.
+C: [2] A white dwarf has the same colour as a large hot star but is thousands of times fainter. Why? | It is colder | *It is far smaller | It is older | It is behind clouds | Same colour, same temperature, so the surface must be smaller.
+Q: [2] Two stars are equally far away. One is blue and faint, the other red and bright. What can you say about their sizes?
++ the blue one is hot, so it must be small :: blue & small|smaller|tiny
++ the red one is cool, so it must be large :: red & large|big|giant|huge|larger|bigger
+A: The blue star is hot, so each patch is bright. Since it is still faint, it must be small. The red star is cool, so each patch is dim. Since it is bright, it must be very large.
+
+== st-2-2
+S: Stars are born, live and die. How long they live and how they end was decided on the day they were born, by one thing only: how much gas they got.
+<<<
+!guess A star has ten times the fuel of our Sun. How long does it live? | Ten times as long | Just as long | *About three hundred times shorter | For ever | It has ten times the fuel, but burns it thousands of times faster. A big spender with a big purse still runs out first.
+## A tug of war
+Gravity pulls a star together. The heat in the middle pushes it apart. As long as both are equally strong, the star is steady. The heat comes from squeezing hydrogen together until it becomes helium. A little mass is lost on the way, and turns into light: in the Sun about 4 million tonnes in every second.
+!def Fusion | Light nuclei join into heavier ones. In the Sun, four hydrogen nuclei become one helium nucleus.
+The heavier a star, the harder it is squeezed, the hotter it gets inside, and the faster it burns. A simple rule of thumb:
+$$\text{life}\approx10\ \text{billion years}\times m^{-2.5}$$
+!lab starlife
+## Three endings
+| Born with | Ends as |
+| up to about 8 Suns | a red giant, then a white dwarf the size of the Earth |
+| about 8 to 20 Suns or so | an explosion, then a neutron star about 20 km wide |
+| more than that | often a black hole |
+The limits are only roughly known, and there are exceptions.
+When the Sun runs low on hydrogen, in about 5 billion years, it will swell to a red giant and swallow Mercury and Venus, and maybe the Earth. Then it blows off its outer layers, and the glowing core that is left slowly cools down.
+A spoonful of a neutron star would weigh billions of tonnes.
+## You are made of this
+Just after the beginning there was only hydrogen, helium and a trace of lithium. The carbon in your body, the oxygen you breathe and the iron in your blood were made later, in stars, and thrown out when they died. New stars and planets grew out of that dust.
+!key Heavy stars live fast and die young. And what they leave behind is what we are made of.
+!note Small red stars are so thrifty that they can shine for hundreds of billions of years or more. The universe is only 13.8 billion years old, so not a single one of them has yet died of old age.
+>>>
+F: \text{life}\approx10\times m^{-2.5}\ \text{billion years} :: $m$ is the mass in Suns
+W: Thinking more fuel means a longer life.
+W: Expecting the Sun to explode. It is too light for that.
+C: [1] What keeps a star from falling in on itself? | It is solid inside | *The pressure of its hot middle | Its magnetism | It spins too fast | When the fuel runs out, gravity wins.
+C: [1] What will be left of our Sun in the end? | A black hole | A neutron star | *A white dwarf | Nothing | For the other two it is too light.
+N: [2] Use the rule of thumb. How many billion years does a star with 4 Suns live? Three decimal places. = 0.313 ~ 0.002
+A: $4^{-2.5}=\tfrac1{32}$, so $10\div32=0.3125$ billion years.
+C: [1] Where did the iron in your blood come from? | From the beginning of the universe | From the Sun | *From stars that died before the Sun was born | It is made in the Earth | The Sun makes helium only. The iron was there before.
+C: [2] A group of stars was born together. All the heavy blue ones are gone, stars like the Sun are still there. What does that tell you? | The group is moving | *Roughly how old it is | How far away it is | Nothing | The heaviest stars that are left show how much time has passed.
+N: [2] The Sun turns 4 million tonnes into light every second. How many million tonnes is that in a minute? = 240 ~ 0
+A: $4\times60=240$ million tonnes. The Sun hardly notices: it is a tiny part of its mass.
+C: [2] Why has nobody ever seen a small red star die of old age? | They are too faint | *They live much longer than the universe has existed | They never die | They turn into planets | Even the first ones are still shining.
+Q: [2] "A bigger star has more fuel, so it lives longer." Explain why this is wrong.
++ it is squeezed more and is hotter inside :: hotter|squeez|pressure|gravity
++ so it burns the fuel very much faster, and runs out earlier :: faster|quick|runs out|uses
+A: A heavier star is squeezed much harder by its own gravity, so it is hotter inside and burns its fuel very much faster. Although it has more, it runs out far earlier.
+
+== st-2-3
+S: How far away is a star? No ruler reaches there. But you have known the trick since you were a baby. It is why you have two eyes.
+<<<
+!guess Hold up your thumb and look at it with one eye, then with the other. It jumps against the wall. What happens if you hold it further away? | It jumps more | *It jumps less | The same | It does not jump | The size of the jump tells you the distance. Your brain does this sum all day long.
+## A pair of very wide eyes
+For a star, your two eyes are far too close together. So use the largest distance we have: look in January, then again in July, when the Earth is on the other side of the Sun, 300 million km away. A near star has then moved a tiny bit against the far ones behind it.
+!lab parallax
+This shift is called parallax. The rule could not be simpler.
+$$\text{distance in light years}=\dfrac{3.26}{p}$$
+Here $p$ is half of the whole swing, in arc seconds. Half the angle, twice the distance.
+!def Arc second | A degree has 60 arc minutes, and each of them 60 arc seconds. One arc second is a coin seen from about 5 km.
+## Why it was so hard
+The ancient Greeks already thought of it. If the Earth moves, they said, the stars must shift. They saw no shift. So many concluded that the Earth stands still. The other explanation seemed mad: that the stars are so unbelievably far away that the shift is too small to see.
+It was the mad one that was right. Only in 1838 did Friedrich Bessel manage it, for a faint star in the Swan. Its $p$ is about 0.3 arc seconds, a distance of about 11 light years.
+## The best eyes so far
+The space telescope Gaia measured more than a billion stars like this, from 2014 to 2025, for the brightest ones to about 0.00002 arc seconds. That is like seeing a hair from 1,000 km away.
+!key Near things shift more. Measure the shift, and you have the distance.
+!note For distant galaxies this no longer works. There we look for things whose real brightness we know, such as certain exploding stars, and see how faint they look. Each method is checked against the one before it. People call it the distance ladder.
+>>>
+F: d=\dfrac{3.26}{p} :: distance in light years, $p$ in arc seconds (half of the whole swing)
+W: Using the whole swing instead of half of it.
+W: Thinking that a star with a big shift is far away. It is the other way round.
+N: [1] A star has $p=0.1$ arc seconds. How many light years away is it? = 32.6 ~ 0.1
+A: $3.26\div0.1=32.6$.
+N: [2] Proxima has $p=0.768$. How far is it? One decimal place. = 4.2 ~ 0.06
+A: $3.26\div0.768=4.24$.
+N: [2] A star swings by 0.4 arc seconds in all, from one side to the other. How far away is it, in light years? = 16.3 ~ 0.1
+A: Half of the swing is 0.2, and $3.26\div0.2=16.3$.
+C: [1] Star A shifts three times as much as star B. What follows? | A is three times as far | *B is three times as far | A is brighter | Both are equally far | Large shift, small distance.
+C: [1] Why do we wait half a year between the two looks? | The weather gets better | *The Earth is then on the other side of the Sun | The star has moved on | The telescope must cool | That gives the widest pair of eyes we can get from here.
+C: [2] The Greeks saw no shift. What were the two possible reasons? | Bad eyes or clouds | *The Earth does not move, or the stars are extremely far away | The stars move with us, or are very near | There are none | They chose the first, and it was wrong.
+C: [2] With the same telescope, but from Jupiter's wider orbit, what would change? | Nothing | *The shifts would be larger, so we could measure further | The stars would look closer together | It would be too dark | The wider your eyes are apart, the bigger the jump.
+Q: [2] Explain with your thumb how the distance to a star is measured.
++ looking from two places, the near thing moves against the background :: two|eye|jump|shift|move
++ the smaller the jump, the further away it is :: smaller|less|further|farther
+A: If I look at my thumb with one eye and then the other, it jumps against the wall. The further away it is, the less it jumps. A star is looked at from two sides of the Earth's path, and from its small jump you get the distance.
+
+== st-2-4
+S: Throw a ball up and it comes back. Throw it at 11 km a second and it never does. What if a thing were so tightly packed that even light were too slow?
+<<<
+!guess The Sun is suddenly replaced by a black hole with the same mass. What happens to the Earth? | It is sucked in | *It goes on circling as before | It flies away | It explodes | At the same distance the same mass pulls exactly as hard. It would get dark and very cold, but we would not fall in.
+## How fast to get away?
+To leave the Earth you need 11.2 km/s. For the Sun it is 618 km/s. The more mass, and the closer you stand to it, the more speed you need.
+$$v=\sqrt{\dfrac{2GM}{r}}$$
+Now squeeze the thing. The mass stays the same, but you can get closer to all of it at once. Make it four times smaller, and you need twice the speed.
+!lab crush
+!def Black hole | Something squeezed so tightly that at its edge you would need the speed of light to get away. Since nothing is faster, nothing comes out.
+The size where that happens is easy to work out: about 3 km for every Sun of mass. The Sun would have to fit into a ball 6 km wide, the Earth into a ball smaller than a grape.
+$$r=\dfrac{2GM}{c^2}\approx3\ \text{km}\times m$$
+## Not a vacuum cleaner
+Films get this wrong. From far away, a black hole is just a mass like any other. You can circle it for ever. It is dangerous only close by.
+## What happens near the edge
+Your feet would be pulled harder than your head, and you would be drawn out like a noodle. Scientists really do call it spaghettification. Seen from outside, your clock would run slower and slower, and your light would become redder and fainter, until you were gone.
+!warn What is in the middle, nobody knows. Our formulas give "infinitely dense" there. That is probably not nature speaking, but the formulas telling us that they no longer work.
+## How do you see something black?
+By what it does to others. In the middle of our galaxy, stars race round a point where there is nothing to see. From their paths we know that 4 million Suns must sit there. In 2019 astronomers showed the first picture of a black hole's shadow, in the galaxy M87, and in 2022 one of our own.
+!key It is not the mass that makes a black hole, it is how small it is.
+!note When two black holes meet, space itself trembles. This was measured for the first time in 2015. The lengths changed by less than a thousandth of the width of a proton.
+>>>
+F: r=\dfrac{2GM}{c^2}\approx3\ \text{km}\times m :: the size at which $m$ Suns become a black hole
+F: v=\sqrt{\dfrac{2GM}{r}} :: the speed you need to get away
+W: Thinking a black hole sucks in everything around it like a vacuum cleaner.
+W: Thinking that you need a very large mass. Anything would do, if you could squeeze it enough.
+N: [1] How wide, in km, is a black hole with 10 Suns? Use 3 km for the radius of one Sun. = 60 ~ 0.5
+A: The radius is 30 km, so it is 60 km across.
+N: [2] You squeeze the Earth to a hundredth of its radius. The speed you need was 11.2 km/s. What is it now? = 112 ~ 0.5
+A: $\sqrt{100}=10$ times as much.
+C: [1] Why can no light leave a black hole? | It is painted black | *You would have to be faster than light | Light is too heavy | It is too cold | At the edge, the speed you need reaches the speed of light.
+C: [1] The Sun becomes a black hole of the same mass. What do we notice on Earth? | We are pulled in at once | *It gets dark, but our path stays the same | Nothing | We fly off into space | Same mass, same distance, same pull. (It will not happen: the Sun is too light.)
+C: [2] How do we know that there is a black hole in the middle of our galaxy? | It is a dark spot in photos of the Milky Way | *From stars that race round an invisible mass | A probe was there | From old books | Their speeds tell us how much mass must be inside their paths.
+N: [2] The black hole in our galaxy has about 4 million Suns. What is its radius, in million km? = 12 ~ 0.3
+A: $4\,000\,000\times3$ km $=12$ million km. That is much smaller than the path of Mercury.
+C: [2] Why is your body stretched when you fall feet first? | It gets hot | *Your feet are closer, so they are pulled harder than your head | You fall too fast | Light pulls you | The same kind of difference makes the tides on Earth.
+Q: [2] A friend is afraid that a black hole far out in the galaxy will suck us in. What do you say?
++ from far away it pulls like any other thing of the same mass :: same|like any|star|mass|normal
++ it is dangerous only when you come very close :: close|near
+A: From far away a black hole pulls no harder than a star with the same mass. Things can circle it for ever. It is dangerous only if you come very close, and none is anywhere near us.
+
+== st-3-1
+S: In 1995 we knew of not one planet round a star like the Sun, except our own. Today we know thousands. Hardly any of them has ever been seen.
+<<<
+!guess A planet as big as the Earth passes in front of a star like the Sun. By how much does the star get fainter? | By half | By 1% | *By less than 0.01% | Not at all | The Sun is 109 times as wide, so its disc is almost 12,000 times as large as the Earth's.
+## Watch the light, not the planet
+Next to its star, a planet is like a firefly beside a lighthouse. So do not look for the firefly. Look at the lighthouse. If the planet passes in front of it, the light drops a little. After one round it drops again, by the same amount.
+!lab transit
+From this one curve you get three things.
+1. How deep the drop is tells you the size: a planet a tenth as wide as its star takes away $0.1^2=1\%$.
+2. The time between two drops is its year.
+3. From the year you get how far out it is, and so roughly how hot.
+$$\text{drop}=\left(\dfrac{\text{width of the planet}}{\text{width of the star}}\right)^2$$
+!key Same drop, same time between drops, at least three times: then you can begin to believe it.
+## Most are missed
+The planet must pass exactly between us and its star. For an Earth in front of a Sun, the chance is about 1 in 200. For every one we find like this, there are many we will never see. The space telescope Kepler stared at about 150,000 stars at once for four years, and found more than 2,600 planets.
+## The other way: wobble
+A planet and its star both swing round a common point. The star does it only a little. When it comes towards us its light gets a trace bluer, when it goes away, redder. The first planet round a star like our Sun was found in this way in 1995, by Michel Mayor and Didier Queloz. From the wobble you get the mass. With the size from the drop you get the density, and then you know: rock or gas.
+!note In September 2025, NASA's list of confirmed planets round other stars passed 6,000. On average there is at least one planet for every star.
+!warn A drop alone is not yet a planet. Dark spots on the star, or two stars that circle each other, can look very much like it.
+>>>
+F: \text{drop}=\left(\dfrac{R_{\text{planet}}}{R_{\text{star}}}\right)^2 :: how much of the light goes missing
+W: Forgetting the square. A planet a tenth as wide takes away a hundredth, not a tenth.
+W: Thinking no drop means no planet. It may just pass above or below.
+N: [1] A planet is a fifth as wide as its star. By what percentage does the light drop? = 4 ~ 0.01
+A: $0.2^2=0.04$.
+N: [2] A star gets 0.25% fainter. The planet is what percentage of the star's width? = 5 ~ 0.01
+A: $\sqrt{0.0025}=0.05$.
+C: [1] Drops come on day 3, day 13 and day 23. How long is a year on the planet? | 3 days | *10 days | 13 days | 23 days | From one drop to the next is once round.
+C: [1] Which planets are easiest to find with this method? | Small ones far out | *Large ones close in | Those like the Earth | All the same | A deep drop, and many of them.
+C: [2] The same planet passes in front of a small red star instead of a Sun. What changes? | Nothing | *The drop is much deeper | The drop is smaller | It becomes a star | It covers a larger share of a smaller disc. That is one reason why people like to search there.
+C: [2] What do you need besides the size to know if it is rock or gas? | Its colour | *Its mass | Its name | Its age | Mass and size give the density.
+C: [2] A star shows drops that are deep, shallow, deep, shallow in turn. What might it be? | Two planets like ours | *Two stars circling and covering each other | A comet | A mistake in the clock | When the brighter one is covered, the drop is deeper. A classic false alarm.
+Q: [2] Why must you see the drop at least three times?
++ one drop could be something else, by chance :: chance|something else|spot|accident|once|mistake|other
++ equal times between them show that something circles :: same time|equal|regular|repeat|period|again|pattern
+A: One drop could be a dark spot or a mistake. Two drops give you a time between them. If the third comes exactly after the same time, something really is circling the star.
+
+== st-3-2
+S: Our Earth is just right. Venus is hot enough to melt lead, Mars is a desert of ice. What decides whether a world can have an ocean?
+<<<
+!guess Which planet is the hottest? | Mercury, it is closest to the Sun | *Venus | The Earth | Jupiter | Venus is almost twice as far from the Sun as Mercury, and still hotter: about 465 °C, day and night. The reason is its air.
+## Warm in, warm out
+A planet gets light from its star and sends heat back into space. It gets warmer until both are equal. Twice as far away it gets only a quarter of the light. This gives a first temperature, without any air.
+For the Earth it comes out as −18 °C. A ball of ice! But the average is about 15 °C. The air is worth 33 degrees.
+!def Greenhouse effect | Sunlight comes in through the air easily. The heat that goes out is partly caught by gases such as water vapour and carbon dioxide, and some of it is sent back down.
+!lab water
+## The green belt
+Round every star there is a distance where water can be liquid. For the Sun it reaches from just inside our path to somewhere near Mars. Round a hot bright star it lies far out, round a faint red one very close in.
+!key Not only the distance counts. The air decides as well.
+Venus had about as much carbon as the Earth. Here most of it is locked up in limestone, there it is all in the air. Mars is too small: it could not hold on to its air, and has only a hundredth of ours left. But there are dry river beds on it. Once it had water.
+## And here?
+With more carbon dioxide in the air, more heat is caught. People have raised the amount by about half since around 1750, by burning coal, oil and gas. The Earth has warmed by more than 1.2 degrees since the late 1800s. It is the same physics that makes Venus hot, in a far milder form.
+!warn "In the green belt" does not mean "somebody lives there". It means that water could be liquid, if there is water, and air.
+!note Some moons far outside the belt have oceans under their ice. Europa, a moon of Jupiter, is kneaded by the planet's pull, and that keeps it warm inside. It may have more water than all the seas on Earth.
+>>>
+F: \text{light}\propto\dfrac{1}{\text{distance}^2} :: twice as far, a quarter of the light
+W: Thinking the closest planet must be the hottest.
+W: Mixing up the greenhouse effect and the ozone hole. They are two different things.
+N: [1] A planet is three times as far from its star as another. What fraction of the light does it get? Write it as a decimal, two places. = 0.11 ~ 0.005
+A: $1\div3^2=0.111$.
+C: [1] How cold would the Earth be without its air, on average? | 15 °C | 0 °C | *−18 °C | −150 °C | The air adds about 33 degrees.
+C: [1] Where does the green belt of a faint red star lie? | Far out | *Close in | It has none | Where ours is | You must sit closer to a small fire.
+N: [2] A star gives 4 times the light of the Sun. At how many times the Earth's distance does a planet get as much light as we do? = 2 ~ 0.01
+A: $4\div2^2=1$.
+C: [2] Why did Mars lose most of its air? | It is too hot | *It is small, so its pull is weak | It is too close to the Sun | People used it up | It also has no strong magnetic field left. Both helped the air to escape into space.
+C: [2] Mercury is boiling hot by day and at −170 °C by night. Venus is equally hot day and night. Why? | Venus spins faster | *Venus has thick air that holds and spreads the heat | Venus has no night | Mercury is made of ice | Without air, the heat is gone as soon as the Sun sets.
+C: [2] A planet lies in the green belt. What do we know? | It has an ocean | It has life | *Water could be liquid there, if it has water and air | It is like the Earth | The Moon is in the Sun's green belt as well, and is bone dry.
+Q: [2] Venus is further from the Sun than Mercury. Explain why it is hotter.
++ Venus has a very thick atmosphere of carbon dioxide :: carbon dioxide|co2|thick|atmosphere|air
++ it keeps the heat from escaping :: trap|keep|catch|hold|escape|greenhouse
+A: Venus has very thick air, almost all carbon dioxide. Sunlight warms the ground, but the heat cannot easily escape back into space. Mercury has practically no air, so it loses its heat.
+
+== st-3-3
+S: There are a few hundred billion stars in our galaxy, and most have planets. So where is everybody?
+<<<
+!guess Nobody has ever found life anywhere but on Earth. What can we say about life elsewhere? | There is none | There must be | *We do not know, but we can say what it depends on | It is on Mars | "I don't know" is a proper answer in science. The next question is: what would I need to find out?
+## Cut a big question into small ones
+In 1961 Frank Drake prepared a meeting about signals from other worlds. As a plan for the talks he wrote a chain of questions on the board. Multiply the answers and you get the number of civilisations we could hear today.
+1. How many stars are born in the galaxy each year?
+2. How many of them have planets where life could be?
+3. On how many of those does life begin?
+4. Where does it become clever enough to build a radio?
+5. How long does it go on sending?
+!lab drake
+## What we know and what we don't
+The first is measured: a few new stars a year. The second we have learned since 1995: perhaps one star in five has a planet of about the right size and warmth, though this is still uncertain. For all the others we have exactly one example. Ours. With one example you can prove nothing.
+!key The chain does not give an answer. It shows where our knowledge ends.
+Look at the last slider. If a civilisation goes silent after 200 years, hardly two ever exist at the same time. If it lasts a million years, the galaxy is full. The answer tells you as much about us as about them.
+## Where is everybody?
+The galaxy is over 10 billion years old. Even with slow ships one could cross it in some tens of millions of years. So, asked the physicist Enrico Fermi in 1950, where are they? People have thought of many answers: life is very rare. Clever life is rare. They do not last. The distances are too large. They are there, and we do not notice.
+!warn Beware of anyone who is sure, in either direction. A dot in the sky that nobody can explain is just that: something nobody can explain yet.
+## How we look
+Radio telescopes listen for signals. Others study the air of distant planets. Oxygen together with methane would be a strong hint, because they destroy each other, so something must keep making them. And robots search on Mars for traces of tiny life from long ago.
+!note In 1974 a message was sent from Arecibo towards a group of stars about 25,000 light years away. If someone answers at once, the reply will be here in about 50,000 years.
+>>>
+F: N=R\times f_{\text{planet}}\times f_{\text{life}}\times f_{\text{clever}}\times f_{\text{signal}}\times L :: a chain of questions, multiplied
+W: Treating the result as a measurement. It is only as good as the most uncertain number in it.
+W: Thinking that a huge number of planets proves that there is life. If the chance is tiny enough, even billions are not enough.
+C: [1] What is Drake's chain good for? | It proves that there are aliens | *It shows what we would have to know | It gives their address | It counts the stars | It cuts one question too big to answer into smaller ones.
+N: [1] 2 stars a year, 0.5 have a good planet, on 0.1 life begins, 0.1 becomes clever, 0.5 sends signals, for 10,000 years. How many can we hear? = 50 ~ 0.01
+A: $2\times0.5\times0.1\times0.1\times0.5\times10\,000=50$.
+N: [2] All as before, but they last only 200 years. How many now? = 1 ~ 0.001
+A: Fifty times shorter, so $50\div50=1$.
+C: [1] Of which number in the chain do we know most? | How often life begins | How long civilisations last | *How many stars are born | How often life becomes clever | It can be measured with telescopes.
+C: [2] Why does our own existence not prove that life is common? | We are not alive | *Wherever life begins, someone would ask this, even if it happened only once | We are too young | The Earth is typical | We could not find ourselves on a planet without life.
+C: [2] Why would oxygen together with methane be exciting? | Both smell | *They react with each other, so something must keep making them | Both are poisonous | Both come from stars | On Earth, that something is mostly life.
+C: [2] A signal comes from a planet 500 light years away. We answer today. When can their reply to our answer arrive? | In 500 years | *In 1,000 years at the earliest | Tomorrow | Never | 500 years there and 500 back.
+Q: [2] Someone says: "There are billions of planets, so there must be other people out there." What is missing in this argument?
++ we do not know how likely it is that life begins, or becomes clever :: how likely|chance|probab|don't know|do not know|unknown
++ if it is tiny enough, even billions of planets are not enough :: tiny|small|rare|billion|not enough|even
+A: We do not know how likely it is that life begins and becomes clever. We have only one example. If the chance is smaller than one in many billions, then even billions of planets are not enough.
+
+== st-4-1
+S: In the 1970s Vera Rubin measured how fast galaxies turn. The stars far out were much too fast. Either gravity is different from what we think, or most of the galaxy is invisible.
+<<<
+!guess Neptune is 30 times as far from the Sun as the Earth. How fast does it move, compared with us? | Faster | Equally fast | *More than five times slower | It stands still | Nearly all the mass is in the middle, and far out the pull is weak. A planet moving too fast there would simply fly away.
+## What you would expect
+Out to 30 thousand light years or so there are many stars, further out hardly any. So far outside, stars should move like Neptune: the further, the slower.
+$$v=\sqrt{\dfrac{GM}{r}}$$
+$M$ is all the mass inside the star's path. So from the speed you can work out how much is inside. You weigh a galaxy by watching something circle round it.
+!lab darkhalo
+## What you see
+Rubin and her colleague Kent Ford measured the Andromeda galaxy and many others. The speed does not fall. It stays nearly the same, as far out as one can measure. So there must be more and more mass the further out you go, where there is almost nothing to see.
+!def Dark matter | Something that has mass and pulls, but gives off no light, takes none away and shows no shadow. About five times as much as all ordinary matter.
+## Not just one clue
+One strange measurement could be a mistake. But the same answer comes from other sides.
+- Galaxies in groups move so fast that the groups should fly apart. Fritz Zwicky noticed this already in 1933.
+- Groups of galaxies bend the light from behind them much more than their stars could.
+- The oldest light in the universe has a pattern of spots that fits only if this extra stuff is there.
+!key Different methods, the same answer. That is what makes a strange idea believable.
+## What is it?
+Not dust, not dark planets, not black holes from old stars: all of these have been looked for, and there are too few. Perhaps it is a kind of particle we have not found. People search for it in tanks deep under the ground. So far, nothing. A few researchers think that we should change the law of gravity instead. That explains many galaxies well, but has trouble with the groups.
+!note Vera Rubin was not allowed to use the big telescope on Mount Palomar at first, because it was for men only. There was no women's toilet, they said. She cut a small skirt out of paper and stuck it on the figure on the door.
+!warn Dark matter and dark energy are two different riddles. The first pulls together. The second pushes the universe apart.
+>>>
+F: M=\dfrac{v^2r}{G} :: the mass inside a path, from the speed
+W: Mixing up dark matter and black holes. Black holes are only a tiny part of a galaxy.
+W: Mixing up dark matter and dark energy.
+C: [1] What was strange about the stars far out in galaxies? | They were too slow | *They were too fast | They were blue | They stood still | With only the mass we see, they should fly away.
+C: [1] What does dark matter do? | It shines weakly | It takes away light | *It pulls, and that is all we have noticed so far | It pushes galaxies apart | We know it only by its gravity.
+N: [2] A star circles twice as fast as you expected at this distance. How many times as much mass as expected must be inside its path? = 4 ~ 0
+A: $M$ grows with $v^2$: $2^2=4$.
+N: [2] The speed stays the same from 10,000 to 30,000 light years. How many times as much mass lies inside 30,000 as inside 10,000? = 3 ~ 0
+A: $M=v^2r/G$. With the same $v$ it grows like $r$.
+C: [1] Why do outer planets of the Sun move slowly? | They are heavy | *Far out the Sun's pull is weak, and little extra mass is added | They are cold | They have more moons | A planet at Neptune's distance with the Earth's speed would leave.
+C: [2] Why do most scientists believe in dark matter although nobody has caught any? | A famous person said so | *Several quite different measurements need the same amount | It is a nice idea | It is in the textbooks | One clue may be a mistake. Many that agree are hard to explain away.
+C: [2] What would be a good reason to doubt it? | Nobody can see it | *Another idea that explains all the measurements at least as well | It sounds odd | It is expensive to look for | That is how science changes its mind.
+Q: [2] How can you find out how much mass is inside a galaxy without seeing it?
++ measure how fast stars or gas circle, and how far out :: speed|fast|velocity|circle|orbit
++ faster means more mass inside, by gravity :: mass & gravity|more|pull
+A: Measure how fast a star or a cloud of gas circles far out, and how far from the middle it is. Gravity must hold it on its path, so the faster it is, the more mass there must be inside.
+
+== st-4-2
+S: In 1929 Edwin Hubble noticed that nearly all galaxies are running away from us. Do we smell? No. Everybody runs away from everybody.
+<<<
+!guess You bake a cake with raisins. While it rises, each raisin moves away from all others. Which raisin is in the middle? | The largest | The one you sit on | *Every raisin sees the same thing, so none can tell | The first one | Whichever raisin you ride on, all others move away, the far ones faster.
+## Twice as far, twice as fast
+Say space becomes twice as large. A galaxy that was 1 step away is now 2 away: it moved by 1. One that was 3 away is now 6 away: it moved by 3 in the same time. So it seemed three times as fast. The galaxies are not flying through space. The space between them is growing.
+!lab expand
+$$v=H\times d$$
+!def Hubble's law | The speed at which a galaxy moves away grows with its distance: about 70 km/s for every 3.26 million light years (that is, for each megaparsec).
+How do we know the speed? The light is stretched on its way, together with space. Longer waves are redder. This is called the redshift.
+## Run the film backwards
+If everything is moving apart, then it was closer together before. Go back far enough, and all we can see was packed in a tiny, unbelievably hot space. That was 13.8 billion years ago. We call it the Big Bang.
+!warn It was not an explosion at one place, with pieces flying out into empty space. It happened everywhere. The place where you are sitting was there as well.
+## You can still see the glow
+Just 380,000 years after the beginning, the universe became clear, like fog that lifts. The light from then is still on its way. Stretched about 1,100 times, it now reaches us as microwaves from every direction. In 1964 Arno Penzias and Robert Wilson found it as a hiss in their antenna that would not go away. They even cleaned out the pigeon droppings. The hiss stayed. It won them a Nobel prize.
+!key Space is growing. Backwards in time that means hot, dense and small, and we can still see the afterglow.
+## Faster and faster
+Gravity should slow it all down. In 1998 two teams wanted to measure by how much, and found the opposite: it is getting faster. Whatever causes this is called dark energy. That is a name for something we do not understand. New measurements since 2024 hint that it may be changing with time. It is not settled.
+!note Do we grow too? No. Your body, the Earth and the whole Milky Way are held together by much stronger forces. Only between groups of galaxies does space win.
+>>>
+F: v=H\times d :: Hubble's law, with $H\approx70$ km/s for each megaparsec
+W: Thinking that we are in the middle because everything moves away from us.
+W: Picturing the Big Bang as an explosion in empty space.
+N: [1] $H=70$ km/s for each megaparsec. How fast, in km/s, does a galaxy 100 megaparsecs away move off? = 7000 ~ 0
+A: $70\times100=7\,000$.
+N: [2] A galaxy moves away at 2,100 km/s. How many megaparsecs away is it, with $H=70$? = 30 ~ 0.01
+A: $2\,100\div70=30$.
+C: [1] What does it mean that light from a galaxy is redder than it should be? | It is hot | *It is moving away: its light has been stretched | It is on fire | It is made of iron | Longer waves are redder.
+C: [1] Where did the Big Bang happen? | In the middle of the universe | Where the Milky Way is | *Everywhere | Outside the universe | All of space was small and hot then.
+C: [2] Astronomers in a distant galaxy look at us. What do they see? | We are coming towards them | *We are moving away from them | We stand still | They cannot see us | Everybody sees the others moving away.
+C: [2] Why does your own body not grow with space? | It does, a little | *Much stronger forces hold it together | We are too light | It is too young | Space only wins where nothing holds things together.
+C: [2] What was the hiss in Penzias and Wilson's antenna? | Pigeons | A radio station | *The oldest light there is, stretched to microwaves | A broken cable | It comes from every direction, day and night.
+Q: [2] Explain with a raisin cake why we need not be in the middle of the universe, although all galaxies move away from us.
++ when the cake rises, every raisin sees all the others move away :: every|each|all the other|any
++ so what we see is the same from everywhere :: same|not special|no middle|everywhere|no centre|no center
+A: When the cake rises, the dough grows between all the raisins. Whichever raisin you sit on, all the others move away from you. So what we see would look the same from any galaxy, and it does not show that we are in the middle.

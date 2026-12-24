@@ -58,25 +58,26 @@ for (const id of Object.keys(REC)) { if (!BY.has(id)) note(`${id}: in ${REC[id].
 /* ---------- each lecture ---------- */
 for (const [id, rec] of Object.entries(REC)) {
   if (!BY.has(id)) continue; stats.lectures++;
-  const at = `${id} (${rec.file})`;
+  const at = `${id} (${rec.file})`, light = BY.get(id).c.track === 'discover';   // Discover lessons are short: a guess first, a machine to play with, at least 8 questions
   if (!rec.s) note(`${at}: no S: first look`); texIn(at + ' S:', rec.s);
   if (!rec.b.length) note(`${at}: no notes (<<< … >>>)`);
   const wx = rec.b.filter(b => b[0] === 'h3' && /^worked example\b/i.test(b[1])).length;
-  if (wx < MIN_WX) note(`${at}: ${wx} worked examples ("### Worked example …"), at least ${MIN_WX} needed`);
+  if (light) { if (!rec.b.some(b => b[0] === 'guess')) note(`${at}: no !guess question`); if (!rec.b.some(b => b[0] === 'lab')) note(`${at}: no !lab machine`); } else if (wx < MIN_WX) note(`${at}: ${wx} worked examples ("### Worked example …"), at least ${MIN_WX} needed`);
   if (!rec.b.some(b => b[0] === 'h2')) note(`${at}: no ## sections in the notes`);
   for (const b of rec.b) {
     if (b[0] === 'eq') { const e = texErr(b[1], true); if (e) note(`${at}: KaTeX cannot render $$${b[1].slice(0, 60)}$$ (${e})`); }
     else if (b[0] === 'ul' || b[0] === 'ol') b[1].forEach(x => texIn(at, x));
     else if (b[0] === 'tb') b[1].forEach(r => r.forEach(x => texIn(at + ' table', x)));
     else if (b[0] === 'fig') { const k = b[1].lastIndexOf('} | '); try { JSON.parse(k < 0 ? b[1] : b[1].slice(0, k + 1)); } catch (e) { note(`${at}: figure is not valid JSON (${e.message}) ${b[1].slice(0, 60)}`); } if (k >= 0) texIn(at, b[1].slice(k + 4)); }
+    else if (b[0] === 'guess') { texIn(at + ' !guess', b[1].q); b[1].o.forEach(o => texIn(at + ' !guess', o)); texIn(at + ' !guess', b[1].y); }
     else if (b[0] === 'def' || b[0] === 'thm') { texIn(at, b[1]); texIn(at, b[2]); }
     else texIn(at, b[1]);
   }
-  if (!rec.f.length) note(`${at}: no F: formulas`);
+  if (!rec.f.length && !light) note(`${at}: no F: formulas`);
   rec.f.forEach(f => { if (f[2]) { texIn(at + ' F:', f[0]); texIn(at + ' F:', f[1]); return; } const e = texErr(f[0], false); if (e) note(`${at}: F: KaTeX cannot render "${f[0].slice(0, 60)}" (${e})`); texIn(at + ' F:', f[1]); });
   if (rec.w.length < MIN_W) note(`${at}: ${rec.w.length} W: watch-outs, at least ${MIN_W} needed`); rec.w.forEach(w => texIn(at + ' W:', w));
   const nq = Guide.nQ(rec); stats.q += nq; stats.c += rec.c.length; stats.n += rec.n.length; stats.x += rec.x.length; stats.w += rec.q.length;
-  if (nq < MIN_Q) note(`${at}: ${nq} questions, at least ${MIN_Q} needed`);
+  if (nq < (light ? 8 : MIN_Q)) note(`${at}: ${nq} questions, at least ${light ? 8 : MIN_Q} needed`);
   rec.c.forEach((q, i) => { texIn(`${at} C${i + 1}`, q.q); q.o.forEach(o => texIn(`${at} C${i + 1} option`, o)); texIn(`${at} C${i + 1} reason`, q.y); if (new Set(q.o.map(o => o.trim())).size !== 4) note(`${at} C${i + 1}: two options are the same`); });
   rec.n.forEach((q, i) => {
     const w = `${at} N${i + 1}`; texIn(w, q.q); (q.st || []).forEach(s => texIn(w + ' step', s)); texIn(w + ' A:', q.m);
@@ -106,6 +107,7 @@ const EXTRA = new Set(readdirSync(path.join(B, 'js')).filter(f => f.endsWith('.j
 const spoken = (v, s, lo, hi) => { s = String(s || ''); const n = s.split(/\s+/).filter(Boolean).length; stats.words += n; if (n < lo || n > hi) note(`${v}: ${n} spoken words, ${lo}–${hi} expected`); const m = /[$\\^_=+*/<>|{}\d√²³π∞×−]/.exec(s); if (m) note(`${v}: the voice would have to read "${m[0]}" (write it in words): "${s.slice(Math.max(0, m.index - 20), m.index + 20)}"`); };
 const SHOW = /^(tangent -?[\d.]+|secant -?[\d.]+ -?[\d.]+|area -?[\d.]+ -?[\d.]+|riemann -?[\d.]+ -?[\d.]+ \d+ (left|right|mid)|point -?[\d.]+|asymptote [xy] ?= ?-?[\d./a-z()]+|hole -?[\d.]+|limit -?[\d.]+|taylor -?[\d.]+ \d+|slopefield)$/;
 for (const [c, p] of partsOf) {
+  if (c.track === 'discover' && !existsSync(path.join(B, `films/${p}.json`))) { notices.push(`${c.title}: no films yet`); continue; }
   const F = readJSON(path.join(B, `films/${p}.json`)); if (!F) continue;
   if (F.part !== p) note(`films/${p}.json: "part" is ${JSON.stringify(F.part)}, expected "${p}"`);
   const mine = [...BY.values()].filter(x => x.p === p).map(x => x.L.id), seen = new Set();

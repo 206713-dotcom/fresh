@@ -1,0 +1,457 @@
+# Fresh Beyond, Discover: Life and the Brain.
+
+== br-1-1
+S: No moth ever decided to be black. No bird planned it. And yet, within fifty years, the moths round the smoky cities of England had turned from pale to black. This is evolution, and you can watch it.
+<<<
+!guess Birds eat the moths they see. How does the next generation become harder to see? | The moths try harder to hide | The moths change colour when they see a bird | *The ones that were not seen have more children | The birds get worse at it | No single moth changes. The group changes, because of who is left to have children.
+## Be the bird
+!lab moths
+You needed three things, and nothing else.
+1. The moths are different from each other.
+2. Children look roughly like their parents, but not exactly.
+3. Some have more children than others, and it is not all luck.
+!def Natural selection | Those that fit their surroundings better leave more children, so what they have becomes more common.
+Wherever these three come together, things change by themselves. Nobody has to want it.
+## What really happened
+The peppered moth sits on trees by day. Before 1800 in England it was pale with dark specks, like the lichen on the bark. In 1848 a black one was noticed near Manchester. Then came the soot from the factories: the lichen died and the bark turned black. By the end of the century, nearly all the moths round the city were black.
+From the 1950s on, laws made the air cleaner. And the moths? They turned pale again. The black ones are now rare.
+In 2016 scientists found the cause in the moth's DNA: one single piece that had jumped into the wrong place, around the year 1819.
+!key Chance makes the differences. Selection is not chance: it keeps what works here and now.
+## What it does not mean
+Evolution has no goal and does not climb a ladder. Black was not "better" than pale. It was better on black bark. When the bark changed, so did the answer.
+!warn "Survival of the fittest" does not mean the strongest. It means the one that fits best, and that can be the smallest, the slowest or the best hidden.
+!note This happens in hospitals too. Antibiotics kill most bacteria, but a few happen to be able to bear them. Those have the place to themselves, and soon all of them can. That is why you should take antibiotics only when a doctor says so.
+>>>
+W: Saying that animals change because they need to or want to.
+W: Thinking that one moth turns black during its life. The group changes, from parents to children.
+C: [1] What three things are needed for natural selection? | Time, luck and money | *Differences, children that take after their parents, and unequal numbers of children | Strength, speed and size | A plan, a goal and a helper | If one is missing, nothing changes in a direction.
+C: [1] All children are exact copies of their parents, and all moths look the same. What will happen? | They adapt faster | *Nothing can change | They turn black | They turn white | Without differences there is nothing to choose from.
+N: [1] In a wood there are 200 moths, 50 of them black. What percentage is black? = 25 ~ 0
+A: $50\div200=25\%$.
+N: [2] Of 100 pale moths 40 survive, and of 100 black ones 60. Survivors have equally many children, which look like them. What percentage of the next generation is black? = 60 ~ 0.01
+A: $60\div(40+60)=60\%$.
+C: [2] The air became clean and the bark pale again. What happened to the black moths? | They stayed | *They became rare | They turned into another animal | They flew to cities | Now the birds could see them best.
+C: [2] "Giraffes have long necks because they kept stretching." What is a better way to say it? | They wanted leaves | *Those born with slightly longer necks had more children | Long necks look good | They grew quickly | What you train does not go into your children.
+C: [2] Why should you not take antibiotics for every cold? | They taste bad | They make you tired | *Bacteria that can bear them get an advantage | They make viruses stronger | And colds come from viruses, on which they do not work at all.
+Q: [2] Explain how the moths round Manchester turned black.
++ there were a few black ones by chance, a difference between moths :: chance|some|few|differen|mutation|already
++ on sooty bark birds saw the pale ones and ate them :: seen|see|eat|ate|birds
++ so the black ones had more children, which were black too :: children|offspring|generation|inherit|pass
+A: By chance a few moths were black. When soot made the bark dark, birds could see the pale ones better and ate more of them. More of the black ones survived and had children, and those were mostly black too. After many generations nearly all were black.
+
+== br-1-2
+S: The plan for you is written in an alphabet with four letters. It is three billion letters long. In one place, a single changed letter bends your red blood cells.
+<<<
+!guess DNA has four letters. Groups of three letters each stand for one building block. How many different groups of three are there? | 12 | 24 | *64 | 256 | $4\times4\times4=64$. More than enough for the 20 building blocks.
+## Reading by threes
+Your body is mostly built and run by proteins: long chains of beads, 20 different kinds. The order of the beads decides how the chain folds, and how it folds decides what it can do.
+DNA gives the order. Three letters are a word, and each word means one bead. ATG means begin. TAA, TAG and TGA mean stop.
+!def Gene | A stretch of DNA that says how to build something, usually a protein.
+!lab codon
+## Three kinds of slip
+| What changes | What happens |
+| One letter, same bead | nothing: several words mean the same |
+| One letter, another bead | sometimes nothing, sometimes a disease |
+| One letter, suddenly "stop" | the chain is cut off too early |
+| One letter lost | everything after it is read wrongly |
+Take the sentence THE CAT ATE THE RAT. Lose the first C and still read by threes: THE ATA TET HER AT. That is why a lost letter is usually much worse than a changed one.
+!key Not every mistake does harm. It depends on which letter, and on what it does to the beads.
+## One letter
+In the gene for haemoglobin, which carries oxygen in your blood, one A becomes a T. Bead 7 on the list, the 6th in the finished protein, is then Val instead of Glu. That is all. If you have it from both parents, your red blood cells bend into sickles and get stuck in small vessels.
+And yet the change is common in parts of Africa and elsewhere. Why has it not died out? People who have it from only one parent are mostly healthy, and much better protected against severe malaria. In places with malaria, that is a great advantage. So selection keeps it.
+!note In late 2023 the first treatment that edits genes with CRISPR was approved, and it is for sickle cell disease. Doctors take out blood-making cells, change them outside the body, and put them back.
+!warn Hardly anything about you hangs on one gene. Hundreds or thousands of places in your DNA have a say in how tall you are, and so does what you eat.
+>>>
+F: 4^3=64 :: words of three letters from an alphabet of four
+W: Thinking that every mutation is bad. Most do nothing at all, a few help.
+W: Thinking that there is "a gene for" everything about you.
+N: [1] How many letters do you need for a chain of 100 beads, without the stop? = 300 ~ 0
+A: $3\times100=300$.
+C: [1] Why can a changed letter leave the protein just as it was? | DNA repairs itself every time | *Several words of three mean the same bead | Letters do not matter | The body notices it | 64 words, but only 20 kinds of bead.
+C: [1] What is usually worst? | A changed letter at the end of a word | *A lost letter near the beginning of the gene | A changed letter between two genes | Three letters added together | From there on everything is read wrongly.
+N: [2] If words had only two letters, how many different ones would there be? = 16 ~ 0
+A: $4^2=16$. Too few for 20 kinds of bead.
+C: [2] Exactly three letters in a row are lost, one whole word. What happens? | All later beads are wrong | *One bead is missing, the rest is right | The chain stops | Nothing | The reading stays in step.
+C: [2] Why is the sickle cell change common where there is malaria? | Mosquitoes bring it | *Those who have it from one parent are protected against severe malaria | It is infectious | It is chance | They had more children who survived.
+C: [2] Both parents have the change from one parent only. What is the chance that a child gets it from both? | None | *1 in 4 | 1 in 2 | Certain | $\tfrac12\times\tfrac12$.
+Q: [2] Why does losing one letter usually do more harm than changing one?
++ the letters are read in threes :: three|threes|triplet
++ after a lost letter all the following groups are shifted :: shift|after|all|following|rest|every
+A: The letters are read in groups of three. If one is changed, only that group is different. If one is lost, all the groups after it shift, and nearly every bead from there on is wrong.
+
+== br-1-3
+S: For almost a hundred years a fur company in Canada wrote down how many skins it bought. Lynx and hares, up and down, about every ten years. Nobody steers it. They steer each other.
+<<<
+!guess There are very many rabbits this year. What happens to the foxes? | Nothing | They become fewer at once | *They become more, but a little later | They move away | More food means that more cubs live. But growing up takes time, and so the foxes lag behind.
+## Round and round
+Many rabbits: the foxes do well and become more. Many foxes: the rabbits become fewer. Few rabbits: the foxes go hungry and become fewer. Few foxes: the rabbits recover. And from the beginning.
+!lab foxes
+!def Feedback | What something does comes back to itself by a detour. Foxes eat rabbits, and by that they take away their own food.
+Alfred Lotka and Vito Volterra both found the mathematics for it in the 1920s. Volterra's future son-in-law had noticed something odd: during the First World War hardly anyone fished in the Adriatic Sea, and afterwards there were not more small fish than before but more sharks.
+!key Two that depend on each other, with a delay, make waves.
+## When someone is missing
+Sea otters eat sea urchins, and urchins eat kelp. When otters were hunted for their fur, the urchins took over and grazed the kelp forests bare. With the forests, fish and many others disappeared. When the otters came back, so did the forests.
+!def Keystone species | One that many others depend on, although there are not many of it.
+In 1995 wolves were brought back to Yellowstone Park. The elk became fewer, and in places willows grew again. How much of that was really due to the wolves is still argued about. In nature there is hardly ever just one cause.
+## A model is not the forest
+In the box there is no winter, no disease and no other food. The model does not tell you how many foxes there will be next year. It shows that waves can come from the animals themselves, without anything from outside.
+!warn If you see waves, do not look only for somebody who makes them. They may come from inside.
+!note You know such delays: the water in the shower is cold, so you turn it to hot. Nothing. Turn more. Suddenly it is boiling. The delay makes you overshoot.
+>>>
+F: \text{more prey}\to\text{more hunters}\to\text{less prey}\to\text{fewer hunters} :: the circle
+W: Expecting that foxes and rabbits are most numerous at the same time. The foxes come later.
+W: Taking a model for a forecast.
+C: [1] In the waves, what comes first? | *The peak of the rabbits | The peak of the foxes | Both together | There is no order | The foxes need the many rabbits before they can become many.
+C: [1] All foxes disappear. What happens to the rabbits in the model? | They die out | *They become many, until food runs short | They go on in waves | Nothing | Then only the grass sets a limit.
+C: [1] What makes a species a keystone? | It is very large | It is very common | *Many others depend on it | It lives on stones | Take it away, and much falls down.
+C: [2] Otters are hunted. What happens next to the kelp? | More kelp | *Less kelp | No change | It turns brown | Fewer otters, more urchins, less kelp.
+N: [2] 100 foxes each eat 12 rabbits a month. Every month 1,000 rabbits are born and nothing else kills any. By how many does the number of rabbits change? = -200 ~ 0
+A: $1\,000-1\,200=-200$.
+C: [2] A farmer poisons insects. The poison kills the pests and also the ladybirds that eat them. What may happen a few weeks later? | No insects for ever | *More pests than before | More ladybirds | Nothing | Pests multiply faster, and nobody is left to eat them.
+C: [2] What in the shower makes you turn too far? | Cold water | *The delay between turning and feeling | The tap | Soap | You go on turning because nothing seems to happen yet.
+Q: [2] Explain why the number of foxes goes up and down, although nobody interferes.
++ many rabbits lead to more foxes, and more foxes to fewer rabbits :: more foxes|eat|fewer rabbits|less rabbits
++ then foxes go hungry and become fewer, and the rabbits recover :: hungry|starv|fewer foxes|recover|less food|again
+A: With many rabbits there is much food, and the foxes become more. They eat so many rabbits that food runs short. Then foxes starve and become fewer, the rabbits recover, and it begins again.
+
+== br-1-4
+S: One ill person infects three others. Those infect nine. Then 27. After ten rounds it is 59,049. How do you stop something like this? Not by catching everybody.
+<<<
+!guess Each ill person would infect 3 others. You vaccinate enough people so that 2 of every 3 are protected. What happens? | The illness goes on as before | It grows more slowly | *It no longer grows | All are healthy at once | Of the 3 people met, 2 are protected. So each infects only 1 other. Vaccinate a few more, and it dies out.
+## One number
+!def R | How many others one ill person infects on average. $R_0$ is this number at the start, when nobody is protected yet.
+Above 1 it grows, below 1 it fades. That is all. Everything we do against an outbreak has one aim: to push $R$ below 1.
+| Illness | $R_0$, about |
+| Seasonal flu | 1 to 2 |
+| The first form of COVID-19 | 2 to 3 |
+| Measles | 12 to 18 |
+!lab epidemic
+## How many are enough?
+If each infects $R_0$ others and a share $p$ is protected, only $R_0(1-p)$ are left. That must be below 1:
+$$p>1-\dfrac{1}{R_0}$$
+With 3 that is two thirds, about 67%. With 15 it is more than 93%. That is why measles come back as soon as a few parents stop vaccinating.
+!def Herd immunity | So many are protected that the illness cannot spread any more. This also shields those who cannot be vaccinated, such as newborn babies.
+!key You do not have to protect everyone to protect everyone.
+## Flatten it
+If you cannot stop it, slowing it down helps a lot. The hospital has 20 beds. 200 ill people at once is a disaster. The same 200 spread over ten weeks are not. Masks, distance, fresh air and staying at home when you are ill all make $R$ smaller.
+!note Smallpox killed about 300 million people in the 20th century alone. After a worldwide vaccination campaign the last natural case was in Somalia in 1977. In 1980 it was declared gone. It is the only human disease that has ever been wiped out.
+!warn The model mixes everybody with everybody. Real people have families, classes and offices. So illnesses spread in bursts, and a few people infect many while most infect nobody.
+>>>
+F: p>1-\dfrac{1}{R_0} :: the share that must be protected
+F: \text{ill in round }n=R^n :: as long as hardly anybody is immune
+W: Thinking that everyone must be vaccinated for it to help.
+W: Expecting it to stop the moment you do something. The people infected earlier fall ill only later.
+N: [1] One ill person infects 2 others, each of those 2 again. How many are infected in the 6th round? = 64 ~ 0
+A: $2^6=64$.
+N: [1] $R_0=4$. What share, in percent, must be protected at least? = 75 ~ 0
+A: $1-\tfrac14=75\%$.
+N: [2] $R_0=5$, and 60% are protected. How large is $R$ now? = 2 ~ 0.001
+A: $5\times0.4=2$. It still grows.
+C: [1] $R$ is 0.8. What happens? | It grows | It stays the same | *It fades away | It stops at once | 100 ill people infect 80, those infect 64, and so on.
+C: [2] Why do measles come back so easily? | The vaccine is weak | *They are so catching that well over 90% must be protected | They are new | They come from animals | $1-1/15$ is about 93%.
+C: [2] A vaccine works for 9 of every 10 people who get it. For $R_0=4$, how many percent must be vaccinated? | 75% | 67.5% | *about 83% | 100% | You need 75% protected, and $75\div0.9\approx83$.
+C: [2] Why does an outbreak end, even if nobody does anything? | The germs get tired | It gets warm | *There are fewer and fewer people left who can catch it | Everyone has died | So $R$ falls below 1. But by then very many have had it.
+Q: [2] A newborn baby is too young for the measles vaccine. How can other people protect it?
++ they get vaccinated themselves :: vaccin|immune|protected
++ then the illness cannot spread and does not reach the baby :: spread|reach|pass|chain|herd|around
+A: The people round the baby get vaccinated. If enough are protected, the illness cannot spread, and so it does not reach the baby.
+
+== br-2-1
+S: In films, giant ants trample cities. In truth, an ant the size of a bus could not take one step. It would break its own legs just by standing up.
+<<<
+!guess You make an animal ten times as long, wide and high. How much heavier is it? | 10 times | 100 times | *1,000 times | 10,000 times | Ten times in each of three directions: $10\times10\times10$.
+## Square and cube
+Length times 10: surface times 100, volume times 1,000. Weight goes with the volume. The strength of a leg does not. A leg breaks across its section, and that is an area. So it becomes 100 times as strong and has to carry 1,000 times as much.
+!lab giant
+!def Square-cube law | If something grows by a factor $s$ and keeps its shape, areas grow by $s^2$ and volumes by $s^3$.
+Galileo saw this almost 400 years ago, and drew the bone of a giant beside a normal one. It is not longer and thicker in the same way: it is far too thick, and looks like a club. Look at an elephant's legs and then at a deer's.
+## It works for everything
+- An ant falls from a roof and walks on. It has much surface for its weight, and the air brakes it. The biologist J. B. S. Haldane wrote in 1926: from a great height a mouse gets a slight shock and walks away, "a rat is killed, a man is broken, a horse splashes".
+- A mouse loses heat through its skin, and has very much skin for its size. It must eat all the time. A small shrew eats about its own weight every day.
+- A cell cannot get as large as you like, because everything must come in through its skin. That is why you are made of trillions of small ones, and not of one large one.
+- Small bits of potato are done sooner than one big potato.
+!key Small and large things live in different worlds. Do not just scale: think again.
+!note Large animals live in slow motion. A mouse's heart beats about 600 times a minute, an elephant's about 30. In a whole life both reach very roughly a billion beats.
+!warn The strength of an ant is no wonder. If you were that small, you too could carry many times your weight.
+>>>
+F: \text{area}\times s^2,\quad\text{volume}\times s^3 :: when all lengths grow by $s$
+W: Thinking twice as tall means twice as heavy. It is eight times.
+W: Comparing the strength of animals of very different size by "times its own weight".
+N: [1] A cube gets three times as long on each side. By what factor does its volume grow? = 27 ~ 0
+A: $3^3=27$.
+N: [1] And its surface? = 9 ~ 0
+A: $3^2=9$.
+N: [2] A person 1.80 m tall weighs 80 kg. How much would a giant with the same shape and 3.60 m weigh, in kg? = 640 ~ 0
+A: $80\times2^3=640$.
+N: [2] How many times as much must each square centimetre of the giant's bones carry? = 2 ~ 0
+A: 8 times the weight on 4 times the area.
+C: [1] Why does an elephant have thicker legs, for its size, than a deer? | It walks more | *Its weight has grown faster than the strength of its legs would | It is older | For kicking | So it needs legs of another shape.
+C: [2] Why does a mouse eat so much for its size? | It is greedy | *It has much skin for its weight and loses a lot of heat | It runs a lot | Its food is bad | Surface to volume is what counts.
+C: [2] Which cools down faster, and why? | A large pot of soup, it has more surface | *A cup of soup, it has more surface for its volume | Both the same | The pot, it is heavier | The same reason as for the mouse.
+Q: [2] A film shows a spider as big as a house. Why could it not live?
++ its weight would grow with the cube, its legs' strength only with the square :: weight|heavy|heavier|cube|volume & square|legs|strength|area
++ so its legs would break, or it could not get enough air through its body :: break|collapse|snap|cannot stand|air|breathe|give way
+A: If it keeps its shape, its weight grows much faster than the strength of its legs. A spider as big as a house would be so heavy that its thin legs would snap. It would also not get enough oxygen into its body.
+
+== br-2-2
+S: Thousands of starlings turn in the evening sky as if they were one animal. Who gives the signal? Nobody. And that can be proved with three rules and a computer.
+<<<
+!guess How does a flock of starlings decide when to turn? | The oldest leads | They all have the same plan | *Each one only watches a few neighbours | They follow a call | In Rome, scientists filmed large flocks with several cameras. Each bird goes by the six or seven nearest to it.
+## Three rules
+In 1986 Craig Reynolds wanted to make birds fly in a computer film without steering each one. He gave each bird only three rules.
+1. Do not bump into anybody.
+2. Fly the same way as your neighbours.
+3. Stay close to them.
+That was enough.
+!lab flock
+Turn each rule down to zero and see what it was for. Without the second one they stay together, but no direction wins. Now be a hawk. The flock splits and closes again behind you, and nobody has told it to.
+!def Emergence | Many simple parts together do something that none of them can do, and that none of them knows about.
+!key You will not find the flock in any single bird. It is in what goes on between them.
+## It is everywhere
+- One ant knows almost nothing. A colony finds the shortest way to the sugar: on the shorter way ants come back sooner, so its scent gets stronger, so more ants take it.
+- Traffic jams come out of nowhere. One driver brakes a little, the next a bit more, and further back all of them stand still. The jam itself moves backwards.
+- An audience claps wildly, and suddenly in time.
+- A nerve cell does not think. Eighty-six billion of them do.
+!note Reynolds' birds soon flew in films: the bats in "Batman Returns" (1992) were made in this way.
+!warn Such crowds have a dark side. When too many people press into one place, waves run through the crowd that nobody can resist. Then it is not panic that kills, but tightness. If it gets so tight that you cannot move your arms, leave early, sideways.
+>>>
+W: Looking for the leader. There often is none.
+W: Thinking that something complicated must have complicated rules.
+C: [1] What does a bird in the flock look at? | The leader | The whole flock | *Its nearest neighbours | The ground | That is enough for the whole flock.
+C: [1] Which rule makes them all fly in one direction? | Do not bump | *Fly the same way as your neighbours | Stay close | None | Set it to zero, and they never agree.
+C: [1] What is emergence? | Birds coming out of their eggs | *Many simple parts together do something none can do alone | A leader who appears | An emergency exit | Flocks, jams and thoughts are examples.
+C: [2] A jam on a motorway without an accident: which way does the jam itself move? | Forwards with the cars | *Backwards, against the traffic | Not at all | Sideways | Cars leave at the front and others arrive at the back.
+C: [2] Why do ants end up on the shorter way? | One measures it | The queen tells them | *Ants return sooner on it, so its scent gets stronger faster | They see the sugar | A little advantage that feeds itself.
+C: [2] What would you change to turn the flock into a swarm of flies that buzzes about in one spot? | More "do not bump" | *Less "fly the same way", keep "stay close" | Less "stay close" | Add a leader | Together, but without a direction.
+N: [2] Each of 5,000 birds watches 7 others. How many looks is that? = 35000 ~ 0
+A: $5\,000\times7=35\,000$. If each watched all the others, it would be about 25 million.
+Q: [2] Your little sister asks: "Who is the boss of the flock?" What do you tell her?
++ there is none :: no|none|nobody|no one|isn't
++ each bird only looks at its neighbours and does as they do :: neighbour|neighbor|near|next|close
+A: There is no boss. Each bird only looks at the few birds next to it, flies the same way, stays close and does not bump into them. The rest happens by itself.
+
+== br-2-3
+S: Take squared paper, some counters and four rules a child can learn. What comes out is so rich that mathematicians have been playing with it for over fifty years.
+<<<
+!guess You know all the rules of a small world exactly. Can you always tell what will happen in it, without trying it out? | Yes, of course | *No, not even then | Only with a computer | Only on paper | For this game it has been proved that there is no general way of telling. You have to let it run.
+## The Game of Life
+Each square is alive or empty, and has eight neighbours.
+1. Fewer than two living neighbours: it dies of loneliness.
+2. Two or three: it lives on.
+3. More than three: it dies, too crowded.
+4. An empty square with exactly three gets born.
+All squares at the same moment. Then again. John Conway made these rules up in 1970, after trying very many others that were either boring or exploded.
+!lab cells
+!def Cellular automaton | A grid of cells that all follow the same simple rule and look only at their neighbours.
+## A small zoo
+Four cells in a square stand still for ever. Three in a row turn to and fro. The walker, five cells, looks the same after four steps, but has moved one square down and one across. Nothing walks there. Cells are born at the front and die at the back. Yet you see something walk.
+And the "Five cells"? They look harmless. On an endless board they need 1,103 steps before things calm down.
+!key Simple rules do not mean simple results.
+## A computer made of counters
+People have built patterns that send out walkers, one after another. A walker that comes is a 1, one that does not is a 0. With this you can add, multiply, and in fact build a whole computer. Somebody has even built the Game of Life inside the Game of Life.
+!note Is our world like this too? A few simple rules, and everything else, stars and starlings and you, comes out of them by itself? Physicists hope so. They have not found the rules yet.
+!warn It is a game and not a picture of real cells. Its name comes from the fact that things in it are born, move and die.
+>>>
+F: \text{alive next}\iff 3\text{ neighbours, or }2\text{ and alive now} :: the whole game in one line
+W: Changing the squares one after another. All must change at the same moment.
+W: Forgetting the squares at the corners. Each square has eight neighbours, not four.
+C: [1] A living cell has exactly one living neighbour. What happens? | It lives on | *It dies | It moves | It divides | Fewer than two.
+C: [1] An empty square has exactly two living neighbours. What happens? | A cell is born | *It stays empty | It dies | It fills the next one | For a birth it takes exactly three.
+N: [1] Three in a row. How many living cells are there after one step? = 3 ~ 0
+A: The ends die, the middle one lives on, and two are born above and below it.
+N: [2] Four cells in a square: how many living neighbours has each one? = 3 ~ 0
+A: The other three. So all live on, and nothing is born outside.
+N: [2] The walker moves one square down and one across every 4 steps. How many squares down has it moved after 40 steps? = 10 ~ 0
+A: $40\div4=10$.
+C: [2] What moves when the walker walks? | The five cells | *Only the pattern | The board | Nothing changes at all | Like a wave in a stadium: people stay in their seats.
+C: [2] You know the rules exactly. How do you find out if a pattern will die out? | With a formula | You count the cells | *In general only by letting it run | By asking someone | It has been proved that no method works for all patterns.
+Q: [2] What does this game teach us about the real world?
++ very simple rules can lead to very complicated things :: simple & complicat|complex|rich|surpris|unexpected
++ or: knowing the rules does not mean you can foretell the result :: predict|foretell|know|rules|tell
+A: Very simple rules can lead to very complicated and surprising things. And even if you know all the rules, you often cannot tell what will happen without trying it out.
+
+== br-3-1
+S: Everything you have ever seen, felt or thought was made of the same thing: tiny electric spikes, all alike, a thousandth of a second long.
+<<<
+!guess You touch something warm, then something burning hot. What does the nerve do differently? | It sends higher spikes | *It sends more spikes a second | It sends longer spikes | It sends heat | A spike is a spike. It is either there or not. Only how often it comes can say "more".
+## A battery with doors
+Inside, a nerve cell has about 70 millivolts less than outside. It keeps this up by pumping sodium out all the time, and that takes a good part of all the energy your brain uses.
+If other cells push it, the voltage rises. A little push: it falls back. But if it rises above a certain line, about −55 millivolts, tiny doors open. Sodium rushes in, the voltage shoots up to about +40, that opens the next doors, and so the spike runs along the cell like a flame along a fuse.
+!lab spike
+!def All or nothing | A nerve cell fires completely or not at all. There is no half spike.
+After a spike the doors need a short rest. So a spike cannot run back, and a cell can hardly fire more than a few hundred times a second.
+!key The size of a spike says nothing. How many there are, and in which nerve, says everything.
+And how does the brain know if it was light or sound? By the wire on which it arrives. Press gently on the corner of your closed eye: you see a spot of light, though there is none. The eye's nerve can only say "light".
+## How fast?
+In thin fibres, about 1 metre a second. In thick ones with a fatty cover, up to about 100. The cover has gaps, and the spike jumps from gap to gap. When you stub your toe you feel the bump first and the pain a moment later: they travel on different fibres.
+## The gap
+At its end the cell does not touch the next one. The spike sets free tiny amounts of a chemical, which drifts across a gap of about 20 millionths of a millimetre. Some of them say "fire!", others "don't!". The next cell adds it all up. You have about 86 billion such cells, and each has thousands of these connections.
+!note Alan Hodgkin and Andrew Huxley worked this out around 1950 with squid, because a squid has a nerve fibre almost a millimetre thick.
+!warn "We use only 10% of our brain" is nonsense. Every part does something, and over a day you use all of them.
+>>>
+W: Thinking that a strong feeling makes a taller spike.
+W: Thinking the current flows along a nerve as in a copper wire. The spike is made anew at every place.
+C: [1] A push is just too weak. What does the nerve cell send? | A small spike | *Nothing | A long spike | Half a spike | All or nothing.
+C: [1] How does a nerve say "louder"? | With taller spikes | With faster spikes | *With more spikes a second | With another chemical | Taller and faster do not exist for it.
+N: [1] A spike runs at 50 m/s from the toe to the back, 1 m away. How many milliseconds does it take? = 20 ~ 0.1
+A: $1\div50=0.02$ s.
+N: [2] A cell needs at least 4 ms from one spike to the next. How many can it send in a second at most? = 250 ~ 0
+A: $1\,000\div4=250$.
+C: [2] Why can the spike not run backwards? | The cell is too narrow | *The doors behind it need a rest | It is too heavy | Gravity | Where it has just been, nothing can be opened yet.
+C: [2] You press on your closed eye and see light. Why? | Light comes through the lid | *Whatever sets off this nerve, the brain takes it for light | You are dreaming | The eye glows | What counts is the wire on which it arrives.
+C: [2] In one disease the fatty cover of the nerves is damaged. What follows? | Signals get louder | *Signals get slower or do not arrive | Nothing | Nerves grow | This happens in multiple sclerosis.
+Q: [2] Two people touch your hand, one gently and one hard. The spikes look the same. How does your brain know the difference?
++ the hard touch makes more spikes in a second :: more|often|rate|frequen|second
++ or more nerve cells fire :: cells|nerves|fire|more
+A: With the hard touch, the nerves send more spikes in a second, and more nerve cells join in. The size of each spike is the same.
+
+== br-3-2
+S: You live in the past. By the time you know that the ball is coming, it is already somewhere else. About a fifth of a second lies between the world and you.
+<<<
+!guess Which is faster: pressing when you see a light, or pressing when you hear a beep? | The light, because light is faster | *The beep | Both the same | It depends on your hand | By about 40 thousandths of a second. Light travels faster, but your eye needs longer to turn it into nerve signals.
+## Where does the time go?
+| Step | About |
+| Eye turns light into signals | 50 ms |
+| Signals reach the brain, and it notices | 50 to 100 ms |
+| The brain gives the order | 50 ms |
+| Order runs to the finger, muscle pulls | 50 ms |
+Together about 200 to 250 thousandths of a second. That is fast, if all you have to do is press.
+!lab reflex
+## Choosing costs extra
+Press only for green: now it takes longer. Your eye and your finger are the same. The extra time is thinking. In 1868 Franciscus Donders had the idea of taking one from the other: with choice, minus without choice. For the first time, someone had measured how long a thought takes.
+!def Hick's law | The more choices, the longer you need. But not twice as long for twice as many: each doubling adds about the same amount.
+That is why a menu with eight clear points is better than one with sixty.
+## On the road
+At 50 km/h you go 14 metres every second. Seeing a child, understanding, moving your foot: about one second in all. 14 metres before you even begin to brake! With a phone in your hand you may look away for two seconds. Those are 28 metres with your eyes shut.
+!key You cannot train away the delay. You can only look earlier.
+Good tennis players are hardly faster than you at pressing a button. A serve arrives in less than half a second. They read the shoulder and the racket before the ball is hit.
+!note In sprints a start less than 100 ms after the gun counts as a false start, because nobody can hear and react that quickly. The runner must have guessed.
+!warn Tiredness slows you down a lot. After a night without sleep you react about as badly as with a good deal of alcohol in your blood.
+>>>
+F: \text{distance}=\text{speed}\times\text{reaction time} :: how far you go before you do anything
+W: Judging yourself by one try. Do several and take the middle one.
+W: Thinking that sportspeople simply have faster nerves. They mostly see earlier what is coming.
+N: [1] A car goes 14 m/s, and the driver needs 1 second. How many metres does it go before braking begins? = 14 ~ 0
+A: $14\times1=14$.
+N: [2] A car goes at 108 km/h, that is 30 m/s. The driver looks at a phone for 2 seconds. How many metres is that? = 60 ~ 0
+A: $30\times2=60$.
+N: [2] Five tries: 310, 240, 255, 610, 248 ms. What is the middle one (the median)? = 255 ~ 0
+A: In order: 240, 248, 255, 310, 610. The one slip with 610 does not spoil it.
+C: [1] Why do you take longer if you may press only for green? | The eye is slower for green | *Your brain has to decide first | The finger gets tired | The light is weaker | Everything else is the same.
+C: [1] A runner starts 0.06 s after the gun. What does the judge say? | A great start | *A false start | Too slow | Nothing | Nobody can hear and react in this time.
+C: [2] Why take the middle of five tries and not the average? | It is easier to say | *One bad slip hardly changes it | It is always smaller | The average is wrong | One 610 pulls the average up by a lot.
+C: [2] How do top tennis players get to a very fast serve? | Faster nerves | Stronger eyes | *They read the movement before the ball is hit | Luck | That wins them time that no nerve can give.
+Q: [2] Drop a ruler between a friend's fingers. How can you tell their reaction time from it?
++ measure how far it falls before they catch it :: far|fall|distance|caught|catch|cm
++ the further, the longer the time, because it falls ever faster in a known way :: longer|time|further|more|known|formula|gravity
+A: Measure how far the ruler falls before your friend catches it. The further it falls, the longer it took. Since we know how things fall, you can work out the time: about 20 cm mean about 0.2 seconds.
+
+== br-3-3
+S: Lemon yellow on this screen contains no yellow light. Not a trace. The screen has only red, green and blue. The yellow is made by you.
+<<<
+!guess Which of these colours is not in the rainbow? | Yellow | Violet | *Pink | Blue | There is no light with "the colour pink". Your brain makes it when red and blue arrive together with less green.
+## Three kinds of cells
+At the back of your eye there are about six million cones, the cells for colour. There are only three kinds: one responds most to long waves, one to middle ones, one to short ones. We call them red, green and blue cones for short.
+Every colour you see is just three numbers: how strongly each kind responds. If two kinds of light give the same three numbers, you cannot tell them apart.
+!lab cones
+Real yellow light from a lamp sets off the red cones and the green cones. Red and green light together do the same. So it looks yellow. The screen does not make the light. It makes the numbers.
+!def Metamers | Two different mixtures of light that look exactly the same to us.
+!key Colour is not only in the light. It is what your eyes and brain make of it.
+## Others see otherwise
+About 1 man in 12 and 1 woman in 200, in many European countries, have red or green cones that work differently. For some of them ripe and unripe tomatoes look much alike. The genes for these cones lie on the X chromosome. Men have only one, so there is no spare.
+Dogs have two kinds of cones. Many birds have four, and see ultraviolet light: to them, blackbirds that look the same to us can look quite different. The mantis shrimp has twelve or more kinds, and is still worse than we are at telling similar colours apart.
+## Light and paint
+With light, everything together gives white. With paint, everything together gives a muddy brown. Light adds something, paint takes something away. That is why printers use cyan, magenta and yellow, and not red, green and blue.
+!note In the evening the colours go. In weak light only the rods work, and there is just one kind of them. One number, no colour: at night all cats are grey.
+!warn Do not show something important by colour alone. One boy in twelve may miss it. Add a sign or a word.
+>>>
+F: \text{colour}=(\text{red},\ \text{green},\ \text{blue}) :: three numbers are enough for our eyes
+W: Mixing up light and paint. Red and green light give yellow, red and green paint give brown.
+W: Thinking that animals see the world as we do.
+C: [1] How many kinds of colour cells does a person normally have? | Two | *Three | Seven, like the rainbow | Millions | From three numbers we make millions of colours.
+C: [1] Red and green light fall on the same white wall. What do you see? | Brown | *Yellow | Blue | Purple | Both cones respond, just as for yellow light.
+C: [1] Why do you see no colours in weak light? | Colours sleep at night | *Only the rods work, and there is just one kind | The eye is closed | The light is blue | With one number you can tell bright from dark, but not red from green.
+N: [2] A screen has 256 steps for each of red, green and blue. How many million colours is that? One decimal place. = 16.8 ~ 0.05
+A: $256^3=16\,777\,216$.
+C: [2] Why are more men than women colour-blind? | They look less carefully | *The genes are on the X chromosome, and men have only one | It comes from work | Men have fewer cones | If one copy is faulty, women usually have another.
+C: [2] Two shirts look the same colour in the shop and different outside. How can that be? | They have faded | *They reflect different mixtures that look alike only in the shop's light | The sun paints them | You are tired | With other light, the three numbers come out differently.
+C: [2] A chart shows "good" in green and "bad" in red. How do you make it better for everyone? | Make the colours stronger | *Add a tick and a cross | Use smaller letters | Leave out the good ones | Then you do not need the colour.
+Q: [2] A TV has only red, green and blue dots. How can it show yellow?
++ it lights red and green dots together :: red & green
++ this sets off the same cones as yellow light :: cone|same|eye|brain|cells
+A: It lights up the red and the green dots together. That sets off the red and green cones in your eye just as real yellow light would, and so you see yellow.
+
+== br-3-4
+S: Your eyes do not show you the world. They send some hints, and your brain guesses the rest. Mostly it guesses so well that you never notice. Here you catch it.
+<<<
+!guess You measure two lines and they are equally long. You look again. What do you see now? | Two equal lines | *One still looks longer | Both have disappeared | It depends on how clever you are | Knowing better does not help. The part of your brain that sees does not listen to the part that knows.
+## Catch yourself
+!lab illusion
+## Why does it do that?
+A picture on the back of your eye is flat, small and upside down. From this the brain must work out how large something is, how far away, and what colour. That has no single answer: a small thing close by and a large one far away give the same picture. So the brain uses rules that have nearly always been right.
+!def Perception | Not taking a photo, but making the best guess about what is out there.
+- Compare with what is next to it. A grey square on a dark ground looks lighter. Usually that is useful: a white shirt stays white for you, even in the shade.
+- Far things look small. So if two things look equally large, and one seems further away, it must be larger.
+- The light comes from above. So a dent and a bump swap when you turn the picture over.
+!key Illusions are not mistakes of a bad eye. They are what good rules do in strange cases.
+## There is a hole in your eye
+Where the nerve leaves the eye there are no cells for light. In each eye there is a hole in the picture, about as large as an orange at arm's length... and you have never noticed. The brain fills it in with whatever is round about.
+Try it: draw a cross, and a dot about 8 cm to the right of it. Shut your left eye and look at the cross with your right. Now move the paper slowly nearer. At about 25 cm the dot is gone.
+## Not seeing what is there
+In a well-known experiment by Daniel Simons and Christopher Chabris, people counted how often a ball was passed. About half of them did not notice a person in a gorilla suit who walked right through the picture. We see what we attend to, and are sure that we have seen everything.
+!note So think twice before you say "But I saw it with my own eyes!" Witnesses are often honest, quite sure, and wrong.
+!warn What people see also depends on what they have learned. Such pictures have been tested in many countries, and the arrow lines do not fool everyone equally.
+>>>
+W: Thinking that only silly people fall for it. Nearly everybody does, experts included.
+W: Trusting a measurement by eye when it matters. Use a ruler.
+C: [1] What does the brain do with the picture from the eye? | It stores it like a photo | *It guesses what is out there | It turns it off | It colours it in | Mostly correctly, thanks to good rules.
+C: [1] A grey square lies on a white sheet, the same grey on a black one. Which looks lighter? | On white | *On black | Both the same | Neither can be seen | The brain compares with what is next to it.
+C: [1] You know that the two lines are equal. What does that change? | Everything | *Almost nothing, you still see a difference | The lines get equal | You see three lines | Seeing and knowing are two different things.
+C: [2] Why do you normally not notice the blind spot? | It is very small | It does not exist | *The brain fills it in, and the other eye sees that place | It moves | That is why you have to shut one eye for the test.
+C: [2] The full moon looks huge near the horizon. How can you check if it really is larger? | Look for longer | *Compare it with a small thing held at arm's length, now and later | Ask someone | Take off your glasses | It is the same size. The brain makes it larger.
+N: [2] In a test the right line was set to 118 mm, and the left one was 100 mm. By how many percent was the person fooled? = 18 ~ 0
+A: $18\div100=18\%$.
+C: [2] What does the gorilla show? | People have bad eyes | *We easily miss what we do not attend to | Gorillas are quiet | The film was too short | And we do not even notice that we have missed something.
+Q: [2] "Your eyes lie to you." Say it better.
++ the eyes only give hints, and the brain makes a best guess :: brain|guess|interpret|hint
++ the rules are usually right, and go wrong only in unusual cases :: usually|mostly|normally|rules|unusual|strange|special
+A: The eyes only give hints, and the brain makes the best guess from them. It uses rules that are nearly always right. Only in unusual pictures do they lead to a wrong result.
+
+== br-3-5
+S: You study for three hours the evening before, and know everything. Two weeks later nearly all of it has gone. The same three hours, cut up differently, would have lasted for months.
+<<<
+!guess What helps you to remember a page for longest? | Reading it four times | Marking it in colour | *Closing the book and trying to say what was in it | Copying it out neatly | Reading again feels good because it seems familiar. But trying to remember is what builds the memory.
+## The curve
+In the 1880s Hermann Ebbinghaus learned long lists of nonsense syllables and tested himself, for years, all alone. He found that you forget most in the first hours and days, then more and more slowly. People have repeated it since, last in 2015, and got nearly the same curve.
+!lab forget
+Each review lifts you up again, and afterwards you forget more slowly. How much more slowly depends on when. Right after learning, a review does almost nothing. If you have nearly forgotten, it does a lot.
+!def Spacing effect | The same study time, spread over several days, lasts much longer than all of it at once.
+!key Wait until it is a little hard to remember. That effort is what does the work.
+## A plan for 30 days
+| Review | Day |
+| First | 1 to 3 |
+| Second | about 7 to 10 |
+| Third | about 20 |
+The gaps get longer. That is what the flashcards on Fresh do: if you know a card it comes back later, if not, sooner.
+## Test yourself
+In 2006 Henry Roediger and Jeffrey Karpicke had students either read a text four times, or read it once and try to write it down three times. After five minutes the readers were ahead. After a week they remembered about 40%, and the others about 60%. And the readers had been surer that they would do well!
+That is the trap. What feels easy is often what does not stick.
+## And sleep
+While you sleep, your brain goes through the day again and stores what matters. A night without sleep before the exam costs you more than you can learn in it.
+!note Also mix your topics. If you do twenty sums of one kind, you do not have to think which method fits. In the exam you do.
+!warn The curve in the box is a simple model. How fast you forget depends on you, and on whether it means something to you. A good joke you need to hear only once.
+>>>
+W: Mixing up "it looks familiar" and "I know it".
+W: Reviewing everything equally often. What you know well can wait.
+C: [1] When do you forget most? | After a month | *In the first hours and days | Equally all the time | Never | Then the curve gets flatter.
+C: [1] You have three hours for a test in three weeks. What is best? | Three hours on the last evening | Three hours today | *One hour on three days, with growing gaps | Six half hours tomorrow | The same time, but it lasts.
+C: [1] Which is the best way of revising? | Reading the page again | *Answering questions with the book shut | Underlining | Listening to music while reading | Getting it out of your head makes it stay in.
+C: [2] Why does a review right after learning help so little? | You are tired | *You still know it all, so there is no effort | It is forbidden | You have no time | The effort of remembering is what counts.
+N: [2] 100 words. After a week a group that only read knows 40%, a group that tested itself 61%. How many words more does the second group know? = 21 ~ 0
+A: $61-40=21$.
+C: [2] Students who had read a text four times were surer of themselves, and did worse later. Why? | They were lazy | *Reading made it feel familiar, and they took that for knowing | The text was wrong | They slept too much | Test yourself, and you will see what you really know.
+C: [2] You answer a flashcard at once and easily. When should it come back? | In a minute | Tomorrow, and every day after | *Later than last time | Never | Your time is better spent on the hard ones.
+Q: [2] Your friend says: "I learn best the night before, it always works for the test." What do you answer?
++ it may work for the next day, but it is soon forgotten :: forget|forgot|gone|soon|week|later|short
++ spread out over several days the same time lasts much longer, and you can sleep :: spread|days|space|gap|sleep|longer
+A: It may be enough for the next morning, but most of it is gone after a week or two. For the final exam you have to learn it all again. If you spread the same time over several days, you remember it much longer, and you can sleep before the test.
