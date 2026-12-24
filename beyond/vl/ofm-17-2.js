@@ -28,7 +28,7 @@
             { t: 'text', x: 480, y: 495, s: '$1\\,\\text{A}$, $1\\,\\text{m}$ apart: $2\\times10^{-7}\\,\\text{N}$ per metre', col: 'gold', al: 'c', at: 5 } ] },
         { k: 'pts', h: 'By the end of this lesson you can',
           p: ['Find the field of a wire, a loop and a solenoid', 'Use the Biot–Savart law for segments and arcs', 'Use Ampère\'s law when symmetry allows', 'Find forces between wires and zero-field points', 'Olympiad: the field in a drilled hole'],
-          n: 'By the end, you will build these fields from small pieces, get them in two lines with Ampère\'s law, and explain this pull.' },
+          n: "By the end, you'll build these fields from small pieces, get them in two lines with Ampère's law, and explain this pull." },
       ] },
 
       { t: 'The field round a straight wire', sub: 'The right-hand grip rule', s: [
@@ -87,10 +87,10 @@
         { k: 'eq', h: 'The field of a loop',
           lines: ['B_{\\text{centre}} = \\frac{\\mu_0}{4\\pi}\\,\\frac{I(2\\pi R)}{R^2} = \\frac{\\mu_0 I}{2R}', 'N \\text{ turns:}\\quad B = \\frac{\\mu_0 N I}{2R}', 'B_{\\text{axis}} = \\frac{\\mu_0 I R^2}{2(R^2+x^2)^{3/2}}'], box: 0,
           note: 'An arc of angle $\\theta$ gives its share, $\\dfrac{\\theta}{2\\pi}$ of the loop. Far along the axis, $B \\propto 1/x^3$.',
-          n: 'At the centre, every element is R away and adds along the axis: mu nought over four pi, times I two pi R, over R squared. That is mu nought I over two R, times N for N turns. An arc gives its share. On the axis, sideways parts cancel, leaving this formula.' },
+          n: "At the centre, every element is R away and adds along the axis: mu nought over four pi, times I two pi R, over R squared. That's mu nought I over two R, times N for N turns. An arc gives its share. On the axis, sideways parts cancel, leaving this formula." },
         { k: 'tip', warn: true, h: 'A loop is not a straight wire', wrong: '$B_{\\text{centre}} = \\dfrac{\\mu_0 I}{2\\pi R}$',
           p: 'That is a straight wire at distance $R$. The loop gives $\\dfrac{\\mu_0 I}{2R}$, $\\pi$ times bigger: all of it wraps closely round the centre.',
-          n: 'A common slip: mu nought I over two pi R for the centre of a loop. That is wrong; it is the straight wire. The loop gives mu nought I over two R, pi times bigger.', strikeAt: 1 },
+          n: "A common slip: mu nought I over two pi R for the centre of a loop. That's wrong; it's the straight wire. The loop gives mu nought I over two R, pi times bigger.", strikeAt: 1 },
         { k: 'q', q: 'A loop is a semicircle of radius $R$ closed by its diameter, carrying current $I$. The field at $P$, the centre of the semicircle, is',
           qn: 'A loop is a semicircle of radius R, closed by its diameter, carrying current I. What is the field at P, the centre of the semicircle?',
           o: ['$\\dfrac{\\mu_0 I}{2R}$', '$\\dfrac{\\mu_0 I}{4R}$', '$\\dfrac{\\mu_0 I}{4R} + \\dfrac{\\mu_0 I}{2\\pi R}$', '$0$'], c: 1, a: '$B = \\dfrac{\\mu_0 I}{4R}$',
@@ -160,7 +160,7 @@
           w: ['$B \\propto \\dfrac{I_{\\text{enc}}}{r}$: a quarter of the current, half the radius', '$\\dfrac{1/4}{1/2} = \\dfrac12$, the straight line inside', '$\\tfrac14$ forgets the smaller circumference; $0$ is only on the axis'],
           an: 'One half. The circle at half the radius encloses a quarter of the current, but its length is halved too. A quarter over a half is a half. One quarter forgets the shorter circle, and zero is only on the axis.' },
         { k: 'draw', h: 'The long solenoid',
-          n: 'A long solenoid has n turns per metre. Inside, the field is strong, uniform and along the axis. Outside, it is almost zero. Take a rectangle with one side, length L, inside. Only that side counts, enclosing n L turns. So B L equals mu nought n L I, and B equals mu nought n I. At either end, it is half that.',
+          n: "A long solenoid has n turns per metre. Inside, the field is strong, uniform and along the axis. Outside, it's almost zero. Take a rectangle with one side, length L, inside. Only that side counts, enclosing n L turns. So B L equals mu nought n L I, and B equals mu nought n I. At either end, it's half that.",
           items: [
             { t: 'solenoid', x: 200, y: 240, w: 560, h: 160, turns: 12, field: true, fcol: 'blue', col: 'gold', at: 0, dur: 2.5 },
             { t: 'text', x: 808, y: 320, s: 'N', col: 'blue', at: 1 },
@@ -238,7 +238,7 @@
 
       { t: 'Olympiad corner and exam practice', sub: 'A drilled rod and a solenoid', s: [
         { k: 'draw', h: 'A hole drilled off centre',
-          n: 'Here is an Olympiad gem. A long rod carries current out of the screen, spread evenly through it. A hole is drilled along it, off centre by a distance d. What is the field inside the hole? The surprise: it is perfectly uniform.',
+          n: "Here is an Olympiad gem. A long rod carries current out of the screen, spread evenly through it. A hole is drilled along it, off centre by a distance d. What's the field inside the hole? The surprise: it's perfectly uniform.",
           items: [
             { t: 'circle', x: 380, y: 320, r: 180, col: 'gold', fill: 'rgba(232,189,98,.10)', w: 2.4, at: 0.5 },
             ...rodDots,

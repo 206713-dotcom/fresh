@@ -29,12 +29,12 @@
             { t: 'text', x: 480, y: 505, s: 'same lap time: $T = 65.6\\,\\text{ns}$ at $1\\,\\text{T}$', col: 'gold', al: 'c', at: 5 } ] },
         { k: 'pts', h: 'By the end of this lesson you can',
           p: ['Find the force on a moving charge and on a wire', 'Find the torque on a coil', 'Work out circles and the cyclotron frequency', 'Explain the velocity selector, mass spectrometer and Hall effect', 'Solve two Olympiad problems: a field strip and a cycloid'],
-          n: 'One rule explains this, and today you will use it everywhere: charges, wires, coils, circles, crossed fields, and two Olympiad problems.' },
+          n: "One rule explains this, and today you'll use it everywhere: charges, wires, coils, circles, crossed fields, and two Olympiad problems." },
       ] },
 
       { t: 'The force on a moving charge', sub: 'F = qv × B', s: [
         { k: 'draw', h: 'Only moving charges feel it',
-          n: 'Here are charges in a field pointing into the screen. First, a charge at rest. It feels no magnetic force. Now a positive charge moving right. It is pushed up, at right angles to its velocity. An electron moving the same way. Its force is reversed: down.',
+          n: "Here are charges in a field pointing into the screen. First, a charge at rest. It feels no magnetic force. Now a positive charge moving right. It's pushed up, at right angles to its velocity. An electron moving the same way. Its force is reversed: down.",
           items: [
             { t: 'bfield', x: 80, y: 110, w: 800, h: 410, dir: 'in', step: 64, col: 'blue', at: 0 },
             { t: 'text', x: 680, y: 340, s: '$\\vec B$ into the page', col: 'blue', px: 18, at: 0 },
@@ -110,7 +110,7 @@
 
       { t: 'Torque on a coil', sub: 'How motors and meters turn', s: [
         { k: 'draw', h: 'A coil in a field: a couple',
-          n: 'Now a coil, seen end on along its axle. Current comes out on the left, and goes in on the right. Out, crossed with B, gives a force up. In gives a force down. They cancel, but are not in line. They are b sine theta apart: a couple. It turns until its normal lines up with B.',
+          n: "Now a coil, seen end on along its axle. Current comes out on the left, and goes in on the right. Out, crossed with B, gives a force up. In gives a force down. They cancel, but aren't in line. They are b sine theta apart: a couple. It turns until its normal lines up with B.",
           items: [
             { t: 'arrow', x1: 110, y1: 125, x2: 850, y2: 125, col: 'blue', w: 2.4, at: 0 },
             { t: 'arrow', x1: 110, y1: 525, x2: 850, y2: 525, col: 'blue', w: 2.4, at: 0 },
@@ -138,7 +138,7 @@
           n: 'Each long side feels N B I a, and the short sides give no torque. Times the separation, b sine theta, that is N B I A sine theta, or m cross B, with m equal to N I A. A meter\'s radial field keeps sine theta at one, so deflection is proportional to current.' },
         { k: 'tip', warn: true, h: 'The angle trap', wrong: '$\\theta$ is the angle between $\\vec B$ and the plane of the coil.',
           p: '$\\theta$ is measured from the normal. Plane at $25^\\circ$ to $\\vec B$ means $\\theta = 65^\\circ$. Check: plane along $\\vec B$ gives the largest torque.',
-          n: 'The trap: taking theta between B and the plane of the coil. That is wrong. Theta is measured from the normal, so a plane at twenty five degrees means theta is sixty five.', strikeAt: 1 },
+          n: "The trap: taking theta between B and the plane of the coil. That's wrong. Theta is measured from the normal, so a plane at twenty five degrees means theta is sixty five.", strikeAt: 1 },
         { k: 'q', q: 'A coil of 60 turns, $3.0\\,\\text{cm}\\times5.0\\,\\text{cm}$, carries $0.25\\,\\text{A}$ in a uniform field of $0.20\\,\\text{T}$. The plane of the coil is at $25^\\circ$ to the field. The torque on it is',
           qn: 'A sixty turn coil, three by five centimetres, carries zero point two five amps in zero point two tesla, its plane at twenty five degrees to B. Find the torque.',
           o: ['$1.9\\times10^{-3}\\,\\text{N m}$', '$4.1\\times10^{-3}\\,\\text{N m}$', '$4.5\\times10^{-3}\\,\\text{N m}$', '$6.8\\times10^{-5}\\,\\text{N m}$'], c: 1, a: '$\\tau = 4.1\\times10^{-3}\\,\\text{N m}$',
@@ -199,7 +199,7 @@
         { k: 'eq', h: 'The balance',
           lines: ['qE = qvB', 'v = \\frac{E}{B}'], box: 1,
           note: 'No $q$ and no $m$: the same speed passes for any charge, of either sign.',
-          n: 'So q E equals q v B, and v equals E over B. There is no charge or mass in it, so any charge of that speed gets through.' },
+          n: "So q E equals q v B, and v equals E over B. There's no charge or mass in it, so any charge of that speed gets through." },
         { k: 'tip', h: 'STPM: say the balance in words',
           p: '"The electric force $qE$ on the ion is equal in size and opposite in direction to the magnetic force $qvB$, so there is no resultant force." That sentence carries a mark.',
           n: 'Exam tip: write the balance in words. The electric force is equal and opposite to the magnetic force, so there is no resultant force. That sentence earns a mark.' },
@@ -271,7 +271,7 @@
             { t: 'text', x: 664, y: 245, s: '$\\varphi$', col: 'violet', step: 2 } ],
           steps: [
             { s: '$r = \\dfrac{m_p v}{eB} = \\dfrac{(1.67\\times10^{-27})(3.0\\times10^{6})}{(1.60\\times10^{-19})(0.60)} = 5.22\\times10^{-2}\\,\\text{m}$', why: 'inside the strip it moves on a circle', n: 'In the strip it moves on a circle of radius m v over e B: five point two two centimetres.' },
-            { s: '$r > d = 4.0\\,\\text{cm}$: it gets across', why: 'if $r \\le d$ it turns back on a semicircle', n: 'That is more than the width, so it crosses. A smaller circle would turn back.' },
+            { s: '$r > d = 4.0\\,\\text{cm}$: it gets across', why: 'if $r \\le d$ it turns back on a semicircle', n: "That's more than the width, so it crosses. A smaller circle would turn back." },
             { s: 'Centre on the entry edge: $\\sin\\varphi = \\dfrac{d}{r} = \\dfrac{0.040}{0.0522} = 0.766$, so $\\varphi = 50.0^\\circ$', why: 'the velocity turns through the same angle as the radius', n: 'It enters at right angles, so the centre lies on the entry edge. The radius, and so the velocity, turns through phi, with sine phi equal to d over r. So phi is fifty point zero degrees.' },
             { s: 'Just across when $r = d$: $v_{\\min} = \\dfrac{eBd}{m_p} = 2.30\\times10^{6}\\,\\text{m s}^{-1}$', why: 'the circle just touches the far edge', n: 'It just crosses when r equals d. Then v equals e B d over m: two point three zero times ten to the six metres per second.' } ] },
         { k: 'xq', ctx: 'In a mass spectrometer, singly charged ions pass through a velocity selector with $E = 5.0\\times10^{4}\\,\\text{V m}^{-1}$ and $B_1 = 0.10\\,\\text{T}$, then enter a region where only a field $B_2 = 0.40\\,\\text{T}$ acts. ($e = 1.60\\times10^{-19}\\,\\text{C}$, $u = 1.66\\times10^{-27}\\,\\text{kg}$)',
@@ -289,7 +289,7 @@
               w: 'Using the difference in radii, not diameters, gives half the answer and loses the A1.',
               an: 'Each lands a diameter from the slit, so the gap is twice the difference in radii: two point five nine centimetres. Radii alone would halve it.' } ] },
         { k: 'sum', p: ['$\\vec F = q\\vec v\\times\\vec B$: no work, speed unchanged; reverse for negative charges', '$\\vec F = I\\vec L\\times\\vec B$; coil: $\\tau = NBIA\\sin\\theta$, $\\theta$ from the normal', '$r = \\dfrac{mv}{qB}$, $T = \\dfrac{2\\pi m}{qB}$: the same period at every speed', 'Selector $v = E/B$; Hall voltage $V_H = \\dfrac{BI}{nqt}$', 'Crossed fields from rest: a cycloid drifting at $E/B$'],
-          n: 'To sum up. The force q v cross B does no work, and reverses for negative charges. Wires feel I L cross B, and coils N B I A sine theta. Circles have radius m v over q B, at a period that ignores speed. Crossed fields give the selector, the Hall voltage and the cycloid.' },
+          n: "OK, let's put it all together. The force q v cross B does no work, and reverses for negative charges. Wires feel I L cross B, and coils N B I A sine theta. Circles have radius m v over q B, at a period that ignores speed. Crossed fields give the selector, the Hall voltage and the cycloid." },
       ] },
     ],
   });
