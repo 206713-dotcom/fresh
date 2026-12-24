@@ -4,54 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Showcase | Fresh</title>
-<meta name="description" content="Games, space worlds, 3D labs and study sites, all built with AI by students at GIS. Play them, see how they were made, and send in your own.">
-<meta name="theme-color" content="#0b1d1a">
+<meta name="description" content="Games, space worlds, 3D labs and study sites, all built with AI by students at GIS. Pick one and its island opens, see how it was made, and send in your own.">
+<meta name="theme-color" content="#070a1c">
 <link rel="canonical" href="https://gisfresh.me/showcase/">
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../gis-points.css?v=9">
 <link rel="stylesheet" href="../community/look.css?v=4">
-<link rel="stylesheet" href="showcase.css?v=1">
+<link rel="stylesheet" href="showcase.css?v=2">
 <script src="../gis-points.js?v=25"></script>
 <script src="../fresh-lite.js?v=1"></script>
 </head>
 <body class="fc">
 <main id="main">
-<section class="fc-hero sc-hero" aria-label="The Fresh Showcase">
-  <img class="fc-still" src="img/sky.webp" alt="" width="1600" height="900">
-  <canvas id="sky" aria-hidden="true"></canvas>
+<section class="fc-hero sc-hero" id="sky" aria-label="The Fresh Showcase">
+  <div class="sc-still" id="still" aria-hidden="true"></div>
+  <canvas id="isles" aria-hidden="true"></canvas>
   <div class="fc-wrap">
-    <div class="fc-say">
-      <h1>Look what <em>we made.</em></h1>
-      <p class="fc-lede">Games, space worlds, 3D labs and study sites, all built with AI by students at GIS.</p>
-      <div class="fc-row"><a class="fc-btn" href="#all">See everything</a><a class="fc-btn is-quiet" href="#send">Send us your build</a></div>
+    <div class="sc-say" id="say">
+      <div id="hello">
+        <h1>Look what <em>we made.</em></h1>
+        <p class="fc-lede"><span id="count">Games</span> worlds, games and study sites, all built with AI by students at GIS. Every one has its own island.</p>
+        <div class="fc-row"><button type="button" class="fc-btn" id="start">Start exploring</button><a class="fc-btn is-quiet" href="#all">See them all</a></div>
+      </div>
+      <div id="pick" aria-live="polite" hidden>
+        <p class="sc-win" id="p-win" hidden></p>
+        <h2 id="p-name"></h2>
+        <p class="fc-lede" id="p-line"></p>
+        <div class="fc-row"><a class="fc-btn" id="p-open" href="#all">Open it</a><a class="fc-btn is-quiet" id="p-how" href="#all">How we made it</a></div>
+      </div>
     </div>
   </div>
-  <div class="sc-now" id="now" hidden>
-    <button type="button" class="sc-arrow" id="prev" aria-label="Previous island">‹</button>
-    <div class="sc-card" aria-live="polite"><b id="now-name"></b><p id="now-line"></p><a class="fc-btn" id="now-go" href="#all">Open it</a></div>
+  <div class="sc-dock" role="group" aria-label="Pick an island">
+    <button type="button" class="sc-arrow" id="prev" aria-label="Island before">‹</button>
+    <ul id="dock"></ul>
     <button type="button" class="sc-arrow" id="next" aria-label="Next island">›</button>
   </div>
 </section>
-<section class="fc-sec fc-paper" id="all" aria-labelledby="all-title">
+<section class="fc-sec sc-all" id="all" aria-labelledby="all-title">
   <div class="fc-wrap">
-    <div class="fc-top"><h2 id="all-title">Everything so far</h2><div class="sc-kinds" id="kinds" role="group" aria-label="Show"></div></div>
-    <ul class="sc-grid" id="grid"></ul>
+    <h2 id="all-title">All of them</h2>
+    <div class="sc-find"><div class="sc-kinds" id="kinds" role="group" aria-label="Show"></div><input id="find" type="search" placeholder="Find one" aria-label="Find a build" autocomplete="off" enterkeyhint="search"></div>
+    <ul class="sc-wall" id="wall"></ul>
+    <p class="sc-none" id="none" role="status" hidden></p>
     <noscript><p>The list needs JavaScript. Everything is also on the <a href="../">Fresh homepage</a>.</p></noscript>
   </div>
 </section>
-<section class="fc-sec sc-add" aria-labelledby="add-title">
-  <div class="fc-wrap">
-    <img src="img/yours.webp" width="900" height="760" alt="An empty floating island, with the outline of a house drawn in light" loading="lazy">
-    <div>
-      <h2 id="add-title">This island is <em>yours.</em></h2>
-      <p class="fc-p">Made a game, a site or something weird with AI? Send it in. If it works and it’s safe for school, it goes up here with your name or a nickname.</p>
-      <div class="fc-row"><a class="fc-btn" href="#send">Send us your build</a><a class="fc-btn is-quiet" href="../jam/">Join the next Jam</a></div>
-    </div>
-  </div>
-</section>
 </main>
-<dialog id="how" aria-labelledby="how-name"></dialog>
+<dialog id="about" aria-labelledby="a-name"></dialog>
 <dialog id="send-box" aria-labelledby="send-title">
   <button type="button" class="fc-x" data-close aria-label="Close">×</button>
   <h2 id="send-title">Send us your build</h2>
@@ -68,7 +68,7 @@
   <div id="send-done" hidden><p id="send-say" role="status"></p><textarea id="send-text" rows="8" readonly aria-label="Your message"></textarea><div class="fc-row"><a class="fc-btn" id="send-go" target="_blank" rel="noopener">Open the form</a><button type="button" class="fc-btn is-quiet" id="send-back">Change something</button></div></div>
 </dialog>
 <script src="../community/bar.js?v=3" data-page="showcase"></script>
-<script src="data.js?v=2"></script>
-<script src="showcase.js?v=1"></script>
+<script src="data.js?v=3"></script>
+<script src="showcase.js?v=2"></script>
 </body>
 </html>

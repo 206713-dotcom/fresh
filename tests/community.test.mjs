@@ -5,16 +5,19 @@ import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const at = (p) => new URL('../' + p, import.meta.url), read = (p) => readFileSync(at(p), 'utf8');
 const run = (p) => { const w = {}; vm.runInNewContext(read(p), { window: w }); return w; };
-const builds = run('showcase/data.js').FRESH_BUILDS, jam = run('jam/data.js').FRESH_JAM, isle = read('community/isle.js');
+const builds = run('showcase/data.js').FRESH_BUILDS, jam = run('jam/data.js').FRESH_JAM, isle = read('community/isle.js') + read('showcase/isles.js');
 
 test('every build on the Showcase is complete and opens', () => {
-  const ids = new Set();
+  const ids = new Set(), isles = new Set();
   for (const b of builds) {
-    for (const k of ['id', 'name', 'kind', 'href', 'by', 'line', 'made']) assert.ok(b[k], `${b.id || b.name}: no ${k}`);
+    for (const k of ['id', 'name', 'kind', 'href', 'by', 'line', 'made', 'isle', 'sky']) assert.ok(b[k], `${b.id || b.name}: no ${k}`);
     assert.ok(!ids.has(b.id), `${b.id} is listed twice`); ids.add(b.id);
     assert.ok(['Games', 'Space', 'Labs and tools', 'Study sites'].includes(b.kind), `${b.id}: unknown kind ${b.kind}`);
-    assert.ok(existsSync(at(`showcase/img/${b.id}.webp`)), `${b.id}: showcase/img/${b.id}.webp is missing`);
-    if (b.isle) assert.match(isle, new RegExp(`\\n    ${b.isle}\\(\\) \\{`), `${b.id}: no island "${b.isle}" in community/isle.js`);
+    if (b.shot !== false) assert.ok(existsSync(at(`showcase/img/${b.id}.webp`)), `${b.id}: showcase/img/${b.id}.webp is missing`);
+    for (const p of [b.id, 's-' + b.id]) assert.ok(existsSync(at(`showcase/posters/${p}.webp`)), `${b.id}: no poster ${p}.webp. Run node showcase/posters.mjs ${b.id}`);
+    assert.match(isle, new RegExp(`\\n\\s+${b.isle}\\(\\) \\{`), `${b.id}: no island "${b.isle}" in community/isle.js or showcase/isles.js`);
+    assert.ok(!isles.has(b.isle), `${b.id}: "${b.isle}" is another build's island`); isles.add(b.isle);
+    assert.equal(b.sky.filter((c) => /^#[\da-f]{6}$/i.test(c)).length, 4, `${b.id}: sky needs four colours, from the horizon up and then the sun`);
     if (/^https:/.test(b.href)) continue;
     assert.match(b.href, /^\.\.\//, `${b.id}: ${b.href}`);
     const p = b.href.slice(3).split(/[?#]/)[0]; assert.ok(existsSync(at(p.endsWith('/') ? p + 'index.html' : p)), `${b.id}: ${p} does not exist`);

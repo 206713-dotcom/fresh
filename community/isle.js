@@ -1,7 +1,7 @@
 // Fresh · the floating islands of the community pages, drawn with three.js r128 (practical/vendor/three.min.js, load it first).
 //   const G = FreshIsle.kit()                      a builder: every part goes into one mesh, coloured by vertex, so an island is one draw call
 //   FreshIsle.make.<id>(THREE)                     -> { group, tick(t) }   an island about 5 wide, its ground at y = 0
-//   FreshIsle.stage(canvas, { horizon, sun, light, shade, clouds, low })               -> renderer, scene, camera, lights, sky and clouds, with sizing and a draw loop that sleeps off screen
+//   FreshIsle.stage(canvas, { horizon, sun, light, shade, clouds, low, look })               -> renderer, scene, camera, lights, sky and clouds, with sizing and a draw loop that sleeps off screen
 // Colours are Fresh's: forest, moss, lime, cream, peach. A new island: add it to `make`.
 (() => {
   const T = window.THREE; if (!T) return;
@@ -179,38 +179,60 @@
     },
   };
 
-  // the dusk: night above, a peach horizon, stars, a low sun, and slow bands of cloud
-  const SKY = { v: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,.9999,1.);}', f: `varying vec2 u;uniform float t,a,h;uniform vec2 sun;
+  // the dusk: night above, a horizon below, stars, a low sun, and slow bands of cloud. The colours and the cloud bands are the costly part and
+  // change slowly, so they are painted small (a quarter of the size, a few times a second); the sun and the stars go on top at full size.
+  const VERT = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,.9999,1.);}';
+  const WASH = `varying vec2 u;uniform float t,a,h;uniform vec2 sun;uniform vec3 p[7];
 float r(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(r(i),r(i+vec2(1,0)),f.x),mix(r(i+vec2(0,1)),r(i+vec2(1,1)),f.x),f.y);}
 float b(vec2 p){return n(p)*.5+n(p*2.1+7.)*.27+n(p*4.3+3.)*.15+n(p*8.7)*.08;}
-void main(){float y=u.y-h;vec3 c=mix(vec3(.941,.698,.486),vec3(.62,.62,.47),smoothstep(-.02,.17,y));c=mix(c,vec3(.19,.40,.34),smoothstep(.1,.38,y));c=mix(c,vec3(.07,.205,.18),smoothstep(.3,.62,y));c=mix(c,vec3(.036,.10,.092),smoothstep(.52,.98,y));
-vec2 d=(u-sun)*vec2(a,1.);float l=length(d);c+=vec3(1.,.66,.36)*exp(-l*3.6)*.42;c=mix(c,vec3(1.,.90,.66),smoothstep(.0745,.0725,l)*.9);
-float q=b(vec2(u.x*a*1.5+t*.006,y*9.+t*.002));float k=smoothstep(.5,.78,q)*smoothstep(.62,.12,y)*smoothstep(-.12,.05,y);c=mix(c,mix(vec3(1.,.83,.63),vec3(.52,.56,.47),smoothstep(.0,.4,y)),k*.6);
-vec2 g=u*vec2(a,1.)*46.;vec2 i=floor(g);float s=r(i);vec2 o=vec2(r(i+3.),r(i+9.))*.7+.15;float m=smoothstep(.075*(.5+s),0.,length(fract(g)-o))*step(.8,s);c+=vec3(1.,.96,.82)*m*smoothstep(.3,.7,y)*(.6+.4*sin(t*1.4+s*90.));
-c+=(r(u*917.+t)-.5)*.012;gl_FragColor=vec4(c,1.);}` };
+void main(){float y=u.y-h;vec3 c=mix(p[0],p[1],smoothstep(-.02,.17,y));c=mix(c,p[2],smoothstep(.1,.38,y));c=mix(c,p[3],smoothstep(.3,.62,y));c=mix(c,p[4],smoothstep(.52,.98,y));
+vec2 d=(u-sun)*vec2(a,1.);c+=p[6]*exp(-length(d)*3.6)*.42;
+float q=b(vec2(u.x*a*1.5+t*.006,y*9.+t*.002));float k=smoothstep(.5,.78,q)*smoothstep(.62,.12,y)*smoothstep(-.12,.05,y);c=mix(c,mix(min(p[0]*1.12+.05,1.),mix(p[1],p[2],.25),smoothstep(.0,.4,y)),k*.6);
+gl_FragColor=vec4(c,1.);}`;
+  const TOP = `varying vec2 u;uniform float t,a,h,stars;uniform vec2 sun;uniform vec3 disc;uniform sampler2D wash;
+float r(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){float y=u.y-h;vec3 c=texture2D(wash,u).rgb;float l=length((u-sun)*vec2(a,1.));c=mix(c,disc,smoothstep(.0745,.0725,l)*.9);
+if(y>.3){vec2 g=u*vec2(a,1.)*46.;vec2 i=floor(g);float s=r(i);if(s>stars){vec2 o=vec2(r(i+3.),r(i+9.))*.7+.15;float m=smoothstep(.075*(.5+s),0.,length(fract(g)-o));c+=vec3(1.,.96,.82)*m*smoothstep(.3,.7,y)*(.6+.4*sin(t*1.4+s*90.));}}
+c+=(r(gl_FragCoord.xy*.13+t)-.5)*.012;gl_FragColor=vec4(c,1.);}`;
 
+  // a sky in other colours: [horizon, middle, top, sun], from light to dark. Words stand on the middle, so keep it dark enough for cream.
+  // Fresh's own dusk is written out in full: horizon, low, middle, high, top, sun, the light round it; then the clouds and how many stars.
+  const DUSK = { sky: ['#f0b27c', '#9e9e78', '#306657', '#12342e', '#091a17', '#ffe6a8', '#ffa85c'], puff: '#d9a27c', under: '#7d5a4c', stars: .8 };
+  const look = (n) => { const c = (v) => new T.Color(v), vec = (k) => new T.Vector3(k.r, k.g, k.b); let s = DUSK;
+    if (Array.isArray(n)) { const [h, m, t, d] = n.map(c); s = { sky: [h, h.clone().lerp(m, .52), m, m.clone().lerp(t, .62), t, d || c('#ffe9b8'), h.clone().lerp(m, .2)], puff: h.clone().lerp(m, .1), under: m.clone().lerp(h, .35), stars: .8 }; }
+    return { p: s.sky.map((v) => vec(c(v))), puff: c(s.puff), under: c(s.under), stars: s.stars }; };
   function stage(canvas, o = {}) {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
     let R; try { R = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch { return null; }
     R.outputEncoding = T.LinearEncoding; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
-    let dpr = Math.min(devicePixelRatio || 1, touch ? 1.75 : 2);
+    let dpr = Math.min(devicePixelRatio || 1, touch ? 1.5 : 1.75);
     const scene = new T.Scene(), camera = new T.PerspectiveCamera(34, 1, .5, 140);
     scene.fog = new T.Fog(o.fog || '#5d7c66', 26, 130);
-    const sky = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ vertexShader: SKY.v, fragmentShader: SKY.f, depthWrite: false, depthTest: false, fog: false, uniforms: { t: { value: 0 }, a: { value: 1 }, h: { value: o.horizon === undefined ? .16 : o.horizon }, sun: { value: new T.Vector2(...(o.sun || [.8, .3])) } } })); sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
+    const first = look(o.look), sunAt = { value: new T.Vector2(...(o.sun || [.8, .3])) }, hor = { value: o.horizon === undefined ? .16 : o.horizon }, asp = { value: 1 }, flat = { vertexShader: VERT, depthWrite: false, depthTest: false, fog: false };
+    const wash = new T.WebGLRenderTarget(8, 8, { minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false }), small = new T.Scene(), eye = new T.Camera(), washM = new T.ShaderMaterial({ ...flat, fragmentShader: WASH, uniforms: { p: { value: first.p.map((v) => v.clone()) }, t: { value: 0 }, a: asp, h: hor, sun: sunAt } }), sheet = new T.Mesh(new T.PlaneGeometry(2, 2), washM); sheet.frustumCulled = false; small.add(sheet);
+    const sky = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ ...flat, fragmentShader: TOP, uniforms: { wash: { value: wash.texture }, disc: { value: washM.uniforms.p.value[5] }, stars: { value: first.stars }, t: { value: 0 }, a: asp, h: hor, sun: sunAt } })); sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
     scene.add(new T.HemisphereLight('#c4ddd0', '#7d5a48', .78));
     const sun = new T.DirectionalLight('#ffd3a0', .92); sun.position.set(...(o.light || [9, 10, 9])); sun.castShadow = true; const sh = sun.shadow, w = o.shade || 9; sh.mapSize.set(touch ? 1024 : 2048, touch ? 1024 : 2048); Object.assign(sh.camera, { left: -w, right: w, top: w, bottom: -w, near: 1, far: 60 }); sh.bias = -.0006; sh.normalBias = .03; sh.radius = 3; scene.add(sun, sun.target);
     // clouds: soft low-poly puffs, all one mesh
     let puffs = null;
-    if (o.clouds !== 0) { const k = seed(77), n = o.clouds || 200, puff = new T.IcosahedronGeometry(1, 1), m = new T.InstancedMesh(puff, new T.MeshLambertMaterial({ color: '#7d5a4c', emissive: '#d9a27c', emissiveIntensity: .74, fog: false }), n), at = []; for (let i = 0; i < n; i++) { const c = Math.floor(i / 6), kk = seed(c * 97 + 13); const z = -22 - kk() * 40 + (k() - .5) * 4; at.push({ x: (kk() - .5) * 140 + (k() - .5) * 8, z, y: 3.4 - (18.5 - z) * (o.low || .43) + (k() - .5) * 1.6, s: 1.6 + k() * 2.2, v: .1 + kk() * .16 }); } puff.computeVertexNormals(); puffs = { m, at }; m.frustumCulled = false; scene.add(m); }
+    if (o.clouds !== 0) { const k = seed(77), n = o.clouds || (touch ? 130 : 200), puff = new T.IcosahedronGeometry(1, 1), m = new T.InstancedMesh(puff, new T.MeshLambertMaterial({ color: '#7d5a4c', emissive: '#d9a27c', emissiveIntensity: .74, fog: false }), n), at = []; for (let i = 0; i < n; i++) { const c = Math.floor(i / 6), kk = seed(c * 97 + 13); const z = -22 - kk() * 40 + (k() - .5) * 4; at.push({ x: (kk() - .5) * 140 + (k() - .5) * 8, z, y: 3.4 - (18.5 - z) * (o.low || .43) + (k() - .5) * 1.6, s: 1.6 + k() * 2.2, v: .1 + kk() * .16 }); } puff.computeVertexNormals(); puffs = { m, at }; m.frustumCulled = false; scene.add(m); }
     const api = { R, scene, camera, sun, sky, still, touch, frame: null, size: null, w: 1, h: 1 };
     function clouds(t) { if (!puffs) return; puffs.at.forEach((p, i) => { const x = ((p.x + t * p.v + 75) % 150 + 150) % 150 - 75; M.compose(P.set(x, p.y, p.z), Q.set(0, 0, 0, 1), S.set(p.s * 1.35, p.s * .85, p.s)); puffs.m.setMatrixAt(i, M); }); puffs.m.instanceMatrix.needsUpdate = true; }
-    function fit() { const r = canvas.getBoundingClientRect(); if (!r.width || !r.height) return; api.w = r.width; api.h = r.height; R.setPixelRatio(dpr); R.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; sky.material.uniforms.a.value = camera.aspect; api.size && api.size(r.width, r.height); camera.updateProjectionMatrix(); draw(); }
+    function paint(t) { washM.uniforms.t.value = t; R.setRenderTarget(wash); R.render(small, eye); R.setRenderTarget(null); }
+    // api.look([horizon, middle, top, sun]) turns the sky to other colours, a little at a time (at once with `now`)
+    let want = first, away = 1;
+    function tint(dt) { if (away < .002) return false; const e = dt ? 1 - Math.exp(-dt * 3) : 1, u = washM.uniforms.p.value, m = puffs && puffs.m.material; away *= 1 - e; want.p.forEach((v, i) => u[i].lerp(v, e)); sky.material.uniforms.stars.value += (want.stars - sky.material.uniforms.stars.value) * e; if (m) { m.emissive.lerp(want.puff, e); m.color.lerp(want.under, e); } if (want !== first || o.look) scene.fog.color.setRGB(u[2].x, u[2].y, u[2].z).lerp(K.setRGB(u[1].x, u[1].y, u[1].z), .55); return true; }
+    api.look = (n, now) => { want = look(n); away = 1; if (now || still) { tint(0); api.draw && api.draw(); } }; tint(0);
+    function fit() { const r = canvas.getBoundingClientRect(); if (!r.width || !r.height) return; api.w = r.width; api.h = r.height; R.setPixelRatio(dpr); R.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; asp.value = camera.aspect; wash.setSize(Math.ceil(r.width / 4), Math.ceil(r.height / 4)); api.size && api.size(r.width, r.height); camera.updateProjectionMatrix(); draw(); }
     let on = false, raf = 0, last = 0, time = o.start || 6, slow = 0, n = 0;
-    function draw() { sky.material.uniforms.t.value = time; clouds(time); api.frame && api.frame(time, 0); R.render(scene, camera); }
-    function loop(now) { raf = requestAnimationFrame(loop); const gap = now - last; if (gap < 14) return; last = now; const dt = Math.min(.05, gap / 1000); time += dt; sky.material.uniforms.t.value = time; clouds(time); api.frame && api.frame(time, dt); R.render(scene, camera);
-      if (++n > 20) { slow = slow * .95 + gap * .05; if (n % 60 === 0 && slow > 26 && dpr > .8) { dpr = Math.max(.8, dpr * .8); if (dpr < 1.2) R.shadowMap.autoUpdate = n % 2 === 0; R.setPixelRatio(dpr); R.setSize(api.w, api.h, false); } } }
-    const go = (v) => { if (v === on) return; on = v; cancelAnimationFrame(raf); if (on) { last = performance.now(); n = 0; slow = 0; raf = requestAnimationFrame(loop); } };
+    // shadows: api.shadows = n redraws them every n-th frame (2 unless a page asks for something else; 0 only when api.shade() is called)
+    api.shadows = 2; api.shade = () => { R.shadowMap.needsUpdate = true; }; R.shadowMap.autoUpdate = false;
+    function draw() { sky.material.uniforms.t.value = time; clouds(time); api.frame && api.frame(time, 0); api.shade(); paint(time); R.render(scene, camera); }
+    function loop(now) { raf = requestAnimationFrame(loop); const gap = now - last; if (gap < 14) return; last = now; const dt = Math.min(.05, gap / 1000); time += dt; n++; sky.material.uniforms.t.value = time;
+      if (n % 2) clouds(time); if (tint(dt) || n % 8 === 0) paint(time); api.frame && api.frame(time, dt); if (api.shadows && n % api.shadows === 0) R.shadowMap.needsUpdate = true; R.render(scene, camera);
+      if (n > 20) { slow = slow * .95 + Math.min(gap, 100) * .05; if (n % 45 === 0 && slow > 21) { if (dpr > .8) { dpr = Math.max(.8, dpr * .82); R.setPixelRatio(dpr); R.setSize(api.w, api.h, false); } else if (api.shadows === 2) api.shadows = 4; slow = 17; } } }
+    const go = (v) => { if (v === on) return; on = v; cancelAnimationFrame(raf); if (on) { last = performance.now(); n = 0; slow = 17; raf = requestAnimationFrame(loop); } };
     let seen = true; const ask = () => go(seen && !document.hidden && !still);
     new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; ask(); }).observe(canvas); document.addEventListener('visibilitychange', ask); new ResizeObserver(fit).observe(canvas);
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); go(false); canvas.dispatchEvent(new Event('isle-lost', { bubbles: true })); });
