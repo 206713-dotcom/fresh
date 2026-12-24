@@ -9,7 +9,7 @@ function wedge() {      // tall at +z, nothing at -z, like a Roblox wedge
   for (const t of ['abc', 'acd', 'dcf', 'dfe', 'aeb', 'bef', 'ade', 'bfc']) for (const k of t) v.push(...p[k]);
   g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); return g;
 }
-const shapes = () => [new THREE.BoxGeometry(), wedge(), new THREE.IcosahedronGeometry(.5, 3), new THREE.CylinderGeometry(.5, .5, 1, 20).rotateZ(Math.PI / 2)];
+const shapes = () => [new THREE.BoxGeometry(), wedge(), new THREE.IcosahedronGeometry(.5, 2), new THREE.CylinderGeometry(.5, .5, 1, 20).rotateZ(Math.PI / 2)];
 
 const FACE = { Back: [0, 0, 1, 0, 0, 0], Front: [0, 0, -1, 0, Math.PI, 0], Left: [-1, 0, 0, 0, -Math.PI / 2, 0], Right: [1, 0, 0, 0, Math.PI / 2, 0], Top: [0, 1, 0, -Math.PI / 2, 0, 0] };
 const FONT = { FredokaOne: '700 {s}px Fredoka, "Arial Rounded MT Bold", system-ui', Gotham: '700 {s}px system-ui', GothamSSm: '700 {s}px system-ui', Inconsolata: '600 {s}px ui-monospace, monospace' };
@@ -39,12 +39,17 @@ function words(size, face, rows) {
 }
 const matrix = (c) => new THREE.Matrix4().set(c[3], c[4], c[5], c[0], c[6], c[7], c[8], c[1], c[9], c[10], c[11], c[2], 0, 0, 0, 1);
 
-export function build(parts) {
+// Built a little at a time, so the page never stops answering while it loads.
+let since = 0;
+const breathe = async () => { if (performance.now() - since > 10) { await new Promise((ok) => setTimeout(ok)); since = performance.now(); } };
+
+export async function build(parts) {
+  since = performance.now(); const signs = [];
   const root = new THREE.Group(), geo = shapes(), groups = new Map(), turning = new Map();
-  const add = (parent, list) => {
+  const add = async (parent, list) => {
     const m4 = new THREE.Matrix4(), col = new THREE.Color();
     const mats = {
-      solid: new THREE.MeshStandardMaterial({ roughness: .82, metalness: 0 }),
+      solid: new THREE.MeshLambertMaterial(),
       neon: new THREE.MeshBasicMaterial(),
       glass: new THREE.MeshStandardMaterial({ roughness: .12, metalness: .1, transparent: true, depthWrite: false }),
     };
@@ -63,23 +68,26 @@ export function build(parts) {
         col.set('#' + p[3]); if (mat === 1) col.multiplyScalar(1.5); mesh.setColorAt(i, col);
       });
       mesh.castShadow = !!shadow && !see; mesh.receiveShadow = mat !== 1; mesh.frustumCulled = true; mesh.computeBoundingSphere();
-      parent.add(mesh);
+      parent.add(mesh); await breathe();
     }
-    for (const p of list) if (p[9]) { const g = new THREE.Group(); g.applyMatrix4(p.m); for (const [face, rows] of p[9]) g.add(words(p[1], face, rows)); parent.add(g); }
+    for (const p of list) if (p[9]) { const g = new THREE.Group(); g.applyMatrix4(p.m); for (const [face, rows] of p[9]) { const s = words(p[1], face, rows); g.add(s); signs.push(s); await breathe(); } parent.add(g); }
   };
   for (const p of parts) {
     p.m = matrix(p[2]);
     if (p[8]) (turning.get(p[8]) || turning.set(p[8], []).get(p[8])).push(p);
     else (groups.get(p[7]) || groups.set(p[7], []).get(p[7])).push(p);
   }
-  for (const [name, list] of groups) { const g = new THREE.Group(); g.name = name; add(g, list); root.add(g); }
+  for (const [name, list] of groups) { const g = new THREE.Group(); g.name = name; await add(g, list); root.add(g); }
   const spinners = [];
   for (const list of turning.values()) {                        // things that turn about their first part
     const g = new THREE.Group(), at = new THREE.Vector3().setFromMatrixPosition(list[0].m), back = new THREE.Matrix4().makeTranslation(-at.x, -at.y, -at.z);
     for (const p of list) p.m = back.clone().multiply(p.m);
-    add(g, list); g.position.copy(at); root.add(g); spinners.push(g);
+    await add(g, list); g.position.copy(at); root.add(g); spinners.push(g);
   }
-  return { root, spinners };
+  root.updateMatrixWorld(true);                                 // only the things that turn are worked out again each frame
+  root.traverse((o) => { o.matrixAutoUpdate = false; }); for (const g of spinners) g.matrixAutoUpdate = true;
+  for (const s of signs) { s.userData.at = new THREE.Vector3().setFromMatrixPosition(s.matrixWorld); s.userData.wide = Math.max(s.geometry.parameters.width, s.geometry.parameters.height); }
+  return { root, spinners, signs };
 }
 
 export function dusk(scene) {
@@ -88,7 +96,7 @@ export function dusk(scene) {
     vertexShader: 'varying vec3 v; void main(){ v = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `varying vec3 v; float h(vec3 p){ return fract(sin(dot(p, vec3(12.9, 78.2, 37.7))) * 43758.5); }
       void main(){ float y = v.y; vec3 c = mix(vec3(.965,.70,.47), vec3(.74,.56,.46), smoothstep(-.02,.16,y)); c = mix(c, vec3(.20,.36,.36), smoothstep(.1,.42,y)); c = mix(c, vec3(.043,.114,.11), smoothstep(.38,.95,y));
-      c = mix(c, vec3(.60,.46,.46), smoothstep(0.,-.35,y)); float s = dot(normalize(v), normalize(vec3(-.55,.1,-.8))); c += vec3(1.,.55,.25) * (pow(max(s,0.),18.)*.35 + pow(max(s,0.),260.)*.8);
+      c = mix(c, vec3(.60,.46,.46), smoothstep(0.,-.35,y)); float s = dot(normalize(v), normalize(vec3(-.55,.1,-.8))); c += vec3(1.,.55,.25) * (pow(max(s,0.),18.)*.2 + pow(max(s,0.),260.)*.8);
       vec3 q = floor(v*190.); float st = step(.9975, h(q)) * smoothstep(.22,.6,y); c += st*.75; gl_FragColor = vec4(pow(c, vec3(2.2))*1.02, 1.); 
 #include <colorspace_fragment>
 }` }));

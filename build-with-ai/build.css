@@ -4,10 +4,10 @@
 .fc-btn svg { flex: none; }
 
 /* a word you can change: the words show, a real menu lies over them */
-.bw-word { position: relative; display: inline-block; padding: 0 .12em .02em; border-radius: .22em; background: #e4eeb2; color: #203e32; white-space: nowrap; transition: background-color .15s, transform .15s; } .bw-word:hover { background: #fff; transform: translateY(-1px); }
+.bw-word { position: relative; display: inline-block; padding: 0 .12em .02em; border-radius: .22em; line-height: 1.3; background: #e4eeb2; color: #203e32; white-space: nowrap; transition: background-color .15s, transform .15s; } .bw-word:hover { background: #fff; transform: translateY(-1px); }
 .bw-word::after { content: ""; display: inline-block; width: .34em; height: .34em; margin: 0 .12em .16em .26em; border: solid currentColor; border-width: 0 .1em .1em 0; transform: rotate(45deg); }
 .bw-word select { position: absolute; inset: -8px 0; width: 100%; height: calc(100% + 16px); opacity: 0; font-size: 16px; cursor: pointer; color: #172b23; background: #fff; } .bw-word:focus-within { outline: 3px solid var(--peach); outline-offset: 3px; }
-.bw-sentence { line-height: 1.62; text-wrap: pretty; }
+.bw-keep { white-space: nowrap; } .bw-sentence { line-height: 1.74; text-wrap: pretty; }
 
 /* the opening */
 .bw-hero { touch-action: pan-y; cursor: grab; background: #0b1d1a; } .bw-hero:active { cursor: grabbing; }
@@ -16,7 +16,7 @@
 [data-time="night"] .bw-sky::before, [data-time="morning"] .bw-sky::after { opacity: 1; }
 .bw-still { position: absolute; z-index: -1; right: 3%; top: 50%; width: min(56%, 980px); height: auto; transform: translateY(-46%); } .is-live .bw-still { display: none; } .bw-hero > canvas { opacity: 0; transition: opacity .7s; } .bw-hero.is-live > canvas { opacity: 1; }
 .fc .bw-hero h1 { font-size: clamp(3.4rem, 7.4vw, 7.6rem); }
-.bw-toy { margin-top: 1.5rem !important; max-width: 17.5em; font: 700 clamp(1.6rem, 2.75vw, 2.7rem)/1.5 var(--display); letter-spacing: -.02em; }
+.bw-toy { margin-top: 1.5rem !important; max-width: 17.5em; font: 700 clamp(1.6rem, 2.75vw, 2.7rem)/1.62 var(--display); letter-spacing: -.02em; }
 .bw-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .6rem; margin-top: .7rem !important; color: var(--say); }
 .fc .bw-hero .fc-lede { margin: .9rem 0 1.5rem !important; max-width: 30rem; }
 

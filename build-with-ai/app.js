@@ -12,13 +12,13 @@
   const find = (id) => id === 'free' ? free : list.find((q) => q.id === id), href = (q, n) => q === free ? `#free-${n || 1}` : `#q-${q.id}-${n || 1}`;
   const text = (say, c) => say.map((p) => Array.isArray(p) ? c[p[0]] : p).join('');
   const word = (s, now, cls = '') => `<span class="bw-word ${cls}"><span aria-hidden="true">${esc(now)}</span><select data-slot="${s[0]}" aria-label="Change “${esc(now)}”">${s.slice(1).map((o) => `<option${o === now ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>`;
-  const sentence = (say, c) => say.map((p) => Array.isArray(p) ? word(p, c[p[0]]) : `<span>${esc(p)}</span>`).join('');
+  const sentence = (say, c) => say.map((p, i) => { if (!Array.isArray(p)) return `<span>${esc(i ? p.replace(/^[.,!?]+/, '') : p)}</span>`; const end = (/^[.,!?]+/.exec(typeof say[i + 1] === 'string' ? say[i + 1] : '') || [''])[0]; return end ? `<span class="bw-keep">${word(p, c[p[0]])}${esc(end)}</span>` : word(p, c[p[0]]); }).join('');   // a full stop never starts a line
 
   /* ---------- the first page: the sentence that builds the world ---------- */
   const TOY = { thing: [['castle', 'a castle'], ['rocket', 'a rocket'], ['treehouse', 'a treehouse'], ['lighthouse', 'a lighthouse'], ['ship', 'a pirate ship'], ['arcade', 'an arcade'], ['shop', 'a cupcake shop']], place: [['snow', 'in the snow'], ['meadow', 'in a meadow'], ['desert', 'in the desert'], ['moon', 'on the moon'], ['sweets', 'in candy land']], time: [['sunset', 'at sunset'], ['night', 'at night'], ['morning', 'in the morning']], friend: [['dragon', 'a dragon'], ['whale', 'a flying whale'], ['balloon', 'a hot-air balloon'], ['ufo', 'a UFO']] };
   const toy = { thing: 'castle', place: 'snow', time: 'sunset', friend: 'dragon' }; let world = null, opening = null;
   const toyWord = (k) => { const now = TOY[k].find((o) => o[0] === toy[k])[1]; return `<span class="bw-word"><span aria-hidden="true">${now}</span><select data-toy="${k}" aria-label="Change “${now}”">${TOY[k].map(([v, n]) => `<option value="${v}"${v === toy[k] ? ' selected' : ''}>${n}</option>`).join('')}</select></span>`; };
-  function drawToy() { $('#toy').innerHTML = `<span>Make me </span>${toyWord('thing')} ${toyWord('place')} ${toyWord('time')}<span>, with </span>${toyWord('friend')}<span>.</span>`; $('.fc-hero', home).dataset.time = toy.time; }
+  function drawToy() { $('#toy').innerHTML = `<span>Make me </span>${toyWord('thing')} ${toyWord('place')} <span class="bw-keep">${toyWord('time')},</span><span> with </span><span class="bw-keep">${toyWord('friend')}.</span>`; $('.fc-hero', home).dataset.time = toy.time; }
   const script = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
   async function openWorld() { if (world || opening) return; opening = 1; try { if (!window.THREE) await script('../practical/vendor/three.min.js'); world = World.open($('#world'), $('.fc-hero', home)); if (!world) return; world.set({ ...toy }); $('.fc-hero', home).classList.add('is-live'); window.bwWorld = world; } catch { /* the picture stays */ } }
 
