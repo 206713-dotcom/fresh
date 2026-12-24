@@ -43,11 +43,11 @@
   }
   function inline(s) {
     if (!s) return ''; const math = [];
-    s = String(s).replace(/\$([^$]+)\$/g, (m, t) => { math.push(t); return '\u0001' + (math.length - 1) + '\u0002'; });
+    s = String(s).replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g, (m, d, t) => { math.push(d ? [d, true] : [t, false]); return '\u0001' + (math.length - 1) + '\u0002'; });
     s = esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, '$1<em>$2</em>').replace(/`([^`\n]+)`/g, '<code>$1</code>');
-    return s.replace(/\u0001(\d+)\u0002/g, (m, i) => tex(math[+i], false));
+    return s.replace(/\u0001(\d+)\u0002/g, (m, i) => tex(...math[+i]));
   }
-  const plain = s => String(s || '').replace(/\$([^$]+)\$/g, '$1').replace(/\*\*/g, '').replace(/\\(?:left|right)/g, '').replace(/\\[a-zA-Z]+/g, m => ({ '\\pi': 'π', '\\to': '→', '\\infty': '∞', '\\theta': 'θ', '\\varepsilon': 'ε', '\\epsilon': 'ε', '\\delta': 'δ' }[m] || ' ')).replace(/[{}_^]/g, '').replace(/\s+/g, ' ').trim();
+  const plain = s => String(s || '').replace(/\$\$?([^$]+)\$\$?/g, '$1').replace(/\*\*/g, '').replace(/\\(?:left|right)/g, '').replace(/\\[a-zA-Z]+/g, m => ({ '\\pi': 'π', '\\to': '→', '\\infty': '∞', '\\theta': 'θ', '\\varepsilon': 'ε', '\\epsilon': 'ε', '\\delta': 'δ' }[m] || ' ')).replace(/[{}_^]/g, '').replace(/\s+/g, ' ').trim();
   const LBL = { key: 'Key idea', warn: 'Watch out', exam: 'Exam tip', note: 'Note', analogy: 'Picture it' };
   function table(rows) {
     const head = rows[0], body = rows.slice(1);
