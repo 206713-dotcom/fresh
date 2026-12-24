@@ -228,15 +228,17 @@ c+=(r(gl_FragCoord.xy*.13+t)-.5)*.012;gl_FragColor=vec4(c,1.);}`;
     let on = false, raf = 0, last = 0, time = o.start || 6, slow = 0, n = 0;
     // shadows: api.shadows = n redraws them every n-th frame (2 unless a page asks for something else; 0 only when api.shade() is called)
     api.shadows = 2; api.shade = () => { R.shadowMap.needsUpdate = true; }; R.shadowMap.autoUpdate = false;
-    function draw() { sky.material.uniforms.t.value = time; clouds(time); api.frame && api.frame(time, 0); api.shade(); paint(time); R.render(scene, camera); }
+    // another picture in place of the islands: api.view = { scene, camera } (null for the islands), and api.over is a sheet drawn on top of either
+    api.view = api.over = null; const shot = () => { const v = api.view; R.render(v ? v.scene : scene, v ? v.camera : camera); if (api.over && api.over.visible) { R.autoClear = false; R.render(api.over, eye); R.autoClear = true; } };
+    function draw() { sky.material.uniforms.t.value = time; api.frame && api.frame(time, 0); if (!api.view) { clouds(time); api.shade(); paint(time); } shot(); }
     function loop(now) { raf = requestAnimationFrame(loop); const gap = now - last; if (gap < 14) return; last = now; const dt = Math.min(.05, gap / 1000); time += dt; n++; sky.material.uniforms.t.value = time;
-      if (n % 2) clouds(time); if (tint(dt) || n % 8 === 0) paint(time); api.frame && api.frame(time, dt); if (api.shadows && n % api.shadows === 0) R.shadowMap.needsUpdate = true; R.render(scene, camera);
+      api.frame && api.frame(time, dt); if (!api.view) { if (n % 2) clouds(time); if (tint(dt) || n % 8 === 0) paint(time); if (api.shadows && n % api.shadows === 0) R.shadowMap.needsUpdate = true; } shot();
       if (n > 20) { slow = slow * .95 + Math.min(gap, 100) * .05; if (n % 45 === 0 && slow > 21) { if (dpr > .8) { dpr = Math.max(.8, dpr * .82); R.setPixelRatio(dpr); R.setSize(api.w, api.h, false); } else if (api.shadows === 2) api.shadows = 4; slow = 17; } } }
     const go = (v) => { if (v === on) return; on = v; cancelAnimationFrame(raf); if (on) { last = performance.now(); n = 0; slow = 17; raf = requestAnimationFrame(loop); } };
     let seen = true; const ask = () => go(seen && !document.hidden && !still);
     new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; ask(); }).observe(canvas); document.addEventListener('visibilitychange', ask); new ResizeObserver(fit).observe(canvas);
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); go(false); canvas.dispatchEvent(new Event('isle-lost', { bubbles: true })); });
-    Object.assign(api, { fit, draw, pause: () => go(false), get time() { return time; }, set time(v) { time = v; } });
+    Object.assign(api, { fit, draw, pause: () => go(false) }); Object.defineProperty(api, 'time', { get: () => time, set: (v) => { time = v; } });
     return api;
   }
   window.FreshIsle = { C, kit, make, stage, part, put, seed };

@@ -11,7 +11,7 @@
 <link rel="preload" href="../assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../gis-points.css?v=9">
 <link rel="stylesheet" href="../community/look.css?v=4">
-<link rel="stylesheet" href="showcase.css?v=3">
+<link rel="stylesheet" href="showcase.css?v=4">
 <script src="../gis-points.js?v=25"></script>
 <script src="../fresh-lite.js?v=1"></script>
 <script>if (window.WebGL2RenderingContext && CSS.supports('height', '100svh') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('sc-film')</script>
@@ -34,12 +34,12 @@
         <p class="sc-win" id="p-win" hidden></p>
         <h2 id="p-name"></h2>
         <p class="fc-lede" id="p-line"></p>
-        <div class="fc-row"><a class="fc-btn" id="p-open" href="#all">Open it</a><a class="fc-btn is-quiet" id="p-how" href="#all">How we made it</a></div>
+        <div class="fc-row"><a class="fc-btn" id="p-open" href="#all">Open it</a><a class="fc-btn is-quiet" id="p-how" href="#all">How we made it</a><span class="sc-swap"><button type="button" id="p-prev" aria-label="The one before">‹</button><button type="button" id="p-next" aria-label="The next one">›</button></span></div>
       </div>
-      <div id="whole" hidden>
-        <h2>Pick <em>any one.</em></h2>
-        <p class="fc-lede">That’s everything we’ve made so far. Spin it round, then tap a poster to open it.</p>
-        <div class="fc-row"><a class="fc-btn" href="#all">See them all</a></div>
+      <div id="act" hidden>
+        <h2 id="act-h"></h2>
+        <p class="fc-lede" id="act-p"></p>
+        <div class="fc-row" id="act-row"></div>
       </div>
     </div>
   </div>
@@ -48,6 +48,8 @@
     <ul id="dock"></ul>
     <button type="button" class="sc-arrow" id="next" aria-label="Next island">›</button>
   </div>
+  <div class="sc-names" id="names"></div>
+  <nav class="sc-acts" id="acts" aria-label="Parts of the Showcase"></nav>
   <span class="sc-tag" id="tag" aria-hidden="true" hidden></span>
 </section>
 </div>
@@ -79,6 +81,6 @@
 </dialog>
 <script src="../community/bar.js?v=3" data-page="showcase"></script>
 <script src="data.js?v=3"></script>
-<script src="showcase.js?v=3"></script>
+<script src="showcase.js?v=4"></script>
 </body>
 </html>

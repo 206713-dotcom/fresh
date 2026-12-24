@@ -34,13 +34,16 @@ test('the bar links only to pages that exist', () => {
 });
 test('the Showcase film: the page is as long as its stops, and it only plays where it can', () => {
   const sky = read('showcase/sky.js'), css = read('showcase/showcase.css'), page = read('showcase/index.html'), js = read('showcase/showcase.js');
-  const [, list, wall, long] = sky.match(/STOPS = \[([\d., ]+)\], WALL = ([\d.]+), LONG = ([\d.]+)/), stops = [...list.split(',').map(Number), +wall, +long];
+  const film = read('showcase/film.js'), long = sky.match(/LONG = ([\d.]+)/)[1], scenes = [...film.matchAll(/^    \{ id: '(\w+)',[^\n]*?\bat: ([\d.]+)/gm)].map((m) => [m[1], +m[2]]);
+  const stops = [...sky.match(/STOPS = \[([\d., ]+)\]/)[1].split(',').map(Number), ...scenes.slice(1).map((s) => s[1]), +long];
+  assert.deepEqual(scenes.map((s) => s[0]), ['sky', 'dust', 'float', 'spine', 'wall', 'hand']);
+  for (const [id] of scenes.slice(1)) assert.match(read(`showcase/scenes/${id}.js`), new RegExp(`FreshScenes\\.${id} = async`), id);
   stops.forEach((s, i) => assert.ok(!i || s > stops[i - 1], `stop ${i} comes before the one above it`));
   assert.equal(+css.match(/--film: ([\d.]+)/)[1], +long, 'the track in showcase.css (--film) and LONG in sky.js must be the same');
-  assert.ok(stops.length - 2 < builds.length);
+  assert.equal(film.match(/LONG = ([\d.]+)/)[1], long, 'LONG in film.js and sky.js must be the same');
   assert.match(page, /<script>if \(window\.WebGL2RenderingContext[^\n]*prefers-reduced-motion[^\n]*classList\.add\('sc-film'\)/, 'the page must be still for reduced motion and low graphics mode');
   assert.ok(page.indexOf('fresh-lite.js') < page.indexOf("add('sc-film')"), 'low graphics mode is known only after fresh-lite.js');
-  for (const f of ['isles.js', 'blocks.js', 'sky.js']) { assert.ok(js.includes(`${f}?v=`), `showcase.js does not load ${f}`); assert.ok(existsSync(at('showcase/' + f)), f); }
+  for (const f of ['isles.js', 'blocks.js', 'sky.js', 'film.js']) { assert.ok(js.includes(`${f}?v=`), `showcase.js does not load ${f}`); assert.ok(existsSync(at('showcase/' + f)), f); }
   assert.match(js, /classList\.remove\('sc-film'\)/, 'if the sky breaks, the long track must go');
-  for (const id of ['hello', 'pick', 'whole', 'tag', 'dock', 'isles']) assert.ok(page.includes(`id="${id}"`), id);
+  for (const id of ['hello', 'pick', 'act', 'act-h', 'act-p', 'act-row', 'acts', 'names', 'tag', 'dock', 'isles']) assert.ok(page.includes(`id="${id}"`), id);
 });

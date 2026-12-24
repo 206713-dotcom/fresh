@@ -1,5 +1,5 @@
 // Fresh Showcase. One sky with an island for every build (data.js, ../community/isle.js, isles.js): pick one along the bottom and it flies to the front,
-// and the sky and the words become its own. Below it, a wall of posters (posters/, drawn by posters.mjs); #<id> opens a build's own card. #send is the form.
+// and the sky and the words become its own. Scrolling goes on through the scenes of film.js. Below them, a wall of posters (posters/, drawn by posters.mjs); #<id> opens a build's own card. #send is the form.
 (() => {
   const B = window.FRESH_BUILDS, $ = (id) => document.getElementById(id), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfYV1USCUhzJ-70F1oUxAFJ9J42jsDEeH8C8OhPeyzFAtFntg/viewform';   // Fresh's general message form
@@ -29,10 +29,11 @@
   }
   const LAUREL = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor"><path d="m24 13 3.1 6.6 7.2.9-5.3 5 1.4 7.1L24 29.1l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/><path id="lf" d="M12 38c-4-1-6-3-7-6 4 0 6 2 7 6ZM7 30c-3-2-4-5-4-8 3 1 5 4 4 8ZM5.500 21c-2-3-2-6 0-9 2 3 2 6 0 9ZM8 13c0-4 1-6 4-8 1 3 0 6-4 8Z"/><path transform="matrix(-1 0 0 1 48 0)" d="M12 38c-4-1-6-3-7-6 4 0 6 2 7 6ZM7 30c-3-2-4-5-4-8 3 1 5 4 4 8ZM5.500 21c-2-3-2-6 0-9 2 3 2 6 0 9ZM8 13c0-4 1-6 4-8 1 3 0 6-4 8Z"/></svg>'.replace(' id="lf"', '');
   const mod = (n) => ((n % N) + N) % N;
-  const pick = (i, step) => { i = mod(i); if (sky) { if (!sky.wall) sky.go(i, step); } else front(i); };
+  const pick = (i, step) => { i = mod(i); if (sky && sky.act && sky.act()) sky.turn(step); else if (sky) sky.go(i, step); else front(i); };
   const only = (id) => { for (const x of say.children) x.hidden = x.id !== id; };
   const hello = (i = Math.max(0, now), first) => { clearTimeout(swap); if (first || !$('hello').hidden) only('hello'); else { say.classList.add('is-off'); swap = setTimeout(() => { only('hello'); say.classList.remove('is-off'); }, 190); } front(i, true); };       // back at the top
-  const whole = () => { clearTimeout(swap); say.classList.add('is-off'); swap = setTimeout(() => { only('whole'); say.classList.remove('is-off'); }, 190); };                    // every poster at once
+  const act = (w) => { clearTimeout(swap); $('act-h').innerHTML = w.h; $('act-p').textContent = w.p; $('act-row').innerHTML = w.row; only('act'); };                                    // a scene's own words
+  $('p-prev').onclick = () => pick(now - 1, -1); $('p-next').onclick = () => pick(now + 1, 1);
   dock.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); });
   $('prev').onclick = () => pick(now - 1, -1); $('next').onclick = () => pick(now + 1, 1); $('start').onclick = () => { if (root.classList.contains('sc-film')) scrollTo({ top: hero.parentNode.offsetTop + innerHeight * .55, behavior: 'smooth' }), setTimeout(() => $('p-open').focus({ preventScroll: true }), 900); else { pick(now); $('p-open').focus({ preventScroll: true }); } };
   addEventListener('keydown', (e) => { if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || hero.getBoundingClientRect().bottom < innerHeight * .5) return; e.preventDefault(); const d = e.key === 'ArrowLeft' ? -1 : 1; pick(now + d, d); });
@@ -90,12 +91,13 @@
 
   /* the sky itself: sky.js, once the page is up. Without it (no WebGL, or it breaks) the front build's poster stands there and everything else works */
   const load = (s) => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = no; document.head.append(e); });
-  const flat = () => { root.classList.remove('sc-film'); hero.classList.remove('is-live', 'is-wall'); say.classList.remove('is-fly'); sky = null; if ($('hello').hidden && $('pick').hidden) hello(); front(Math.max(0, now), !$('hello').hidden); };
+  const flat = () => { root.classList.remove('sc-film'); hero.classList.remove('is-live', 'is-act', 'is-pale', 'is-cut'); document.body.classList.remove('sc-act', 'sc-pale', 'sc-full'); say.classList.remove('is-fly'); if (sky) sky.st.frame = sky.st.size = null; sky = null; if ($('hello').hidden && $('pick').hidden) hello(); front(Math.max(0, now), !$('hello').hidden); };
   async function start() {
     try {
-      await load('../practical/vendor/three.min.js'); await load('../community/isle.js?v=2'); await Promise.all([`isles.js?v=${V}`, 'blocks.js?v=1', 'sky.js?v=1'].map(load));
-      sky = await FreshSky({ list: L, now: () => [now, $('hello').hidden], front, hello, whole, poster: (b) => `posters/${b.id}.webp?v=${V}`, busy: () => document.hidden || !!document.querySelector('dialog[open]'), open: (i) => { if (L[i] === YOURS) openSend(); else location.hash = L[i].id; } });
-    } catch (e) { console.warn('Showcase sky:', e); sky = null; }
+      await load('../practical/vendor/three.min.js'); await load('../community/isle.js?v=3'); await Promise.all([`isles.js?v=${V}`, 'blocks.js?v=2', 'sky.js?v=2', 'film.js?v=1'].map(load));
+      const give = { v: 1, list: L, now: () => [now, $('hello').hidden], front, hello, act, pic: (b) => `img/${b.id}.webp?v=${V}`, poster: (b) => `posters/${b.id}.webp?v=${V}`, busy: () => document.hidden || !!document.querySelector('dialog[open]'), open: (i) => { if (L[i] === YOURS) openSend(); else location.hash = L[i].id; } };
+      sky = await FreshSky(give); if (sky && sky.film) sky = await FreshFilm(sky, give);
+    } catch (e) { console.warn('Showcase sky:', e); return flat(); }
     if (!sky) return flat(); window.__sky = sky; $('isles').addEventListener('isle-lost', flat);
   }
   if (document.readyState === 'complete') start(); else addEventListener('load', start);
