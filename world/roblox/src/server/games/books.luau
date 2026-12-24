@@ -17,7 +17,7 @@ return function(Host)
 	end
 	function M.step(run, gate, answer)
 		if gate == "top" then
-			if run.at < GATES or not Host.near(run.player, Host.spot("books", "Top").Position, 16) then return end
+			if run.at < GATES or run.gold and run.right < GATES or not Host.near(run.player, Host.spot("books", "Top").Position, 16) then return end
 			local t = Host.elapsed(run)
 			local stars = if run.right == GATES and t <= 90 then 3 elseif run.right >= 4 then 2 else 1
 			Host.finish(run.player, "books", stars, ("%d of 5 right, at the top in %d seconds."):format(run.right, math.ceil(t)))
@@ -30,6 +30,13 @@ return function(Host)
 		local good = q[3] == answer
 		if good then run.right += 1 end
 		Host.tell(run.player, "step", "gate", gate, good, q[3], q[4])
+		if run.gold and not good then
+			task.delay(2.4, function()
+				if run.over or not Host.playing(run.player, "books") then return end
+				run.over = true
+				Host.finish(run.player, "books", 0, ("Gate %d caught you. %s"):format(gate, q[4]))
+			end)
+		end
 	end
 	function M.timeout(run) Host.finish(run.player, "books", 0, ("You got through %d of 5 gates."):format(run.at)) end
 	return M

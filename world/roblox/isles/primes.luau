@@ -22,6 +22,16 @@ return function(b, place, R)
 		b:box(cx, 0.24, cz, q[3] * k, 0.12, q[3] * k, "8f6f34", { shadow = false })
 		b:box(cx, 0.28, cz, q[3] * k - 0.5, 0.14, q[3] * k - 0.5, tints[i], { shadow = false })
 	end
+	-- a knot of light over it: the trefoil, the simplest knot that cannot be undone
+	local knot = b:sub(0, 27, -4):group("Knot", { "Turn" })
+	knot.p:SetAttribute("Speed", 12)
+	knot.p.PrimaryPart = knot:box(0, 0, 0, 0.2, 0.2, 0.2, "ffffff", { t = 1 })
+	local function at(t) return V3.new((math.sin(t) + 2 * math.sin(2 * t)) * 4.1, (math.cos(t) - 2 * math.cos(2 * t)) * 4.1, -math.sin(3 * t) * 4.1) end
+	for i = 0, 59 do
+		local t = i / 60 * math.pi * 2
+		knot:bar(at(t), at(t + math.pi / 28), 1.5, K.shade("ffc94f", 0.25 + 0.25 * math.sin(t * 3)), { m = i % 2 == 0 and "Neon" or "Foil" })
+	end
+	K.light(knot.p.PrimaryPart, "ffd36b", 50, 2)
 	-- pillars with symbols
 	for i, s in { { -30, 20, "π" }, { 30, 20, "∞" }, { -38, -6, "Σ" }, { 38, -6, "∫" }, { -28, -32, "ζ" }, { 28, -32, "√" } } do
 		local p = b:sub(s[1], 0, s[2], math.deg(math.atan2(s[1], s[2])) + 180)

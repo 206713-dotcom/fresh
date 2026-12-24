@@ -4,7 +4,10 @@ local TweenService = game:GetService("TweenService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Fresh = ReplicatedStorage:WaitForChild("Fresh")
 local World = require(Fresh:WaitForChild("World"))
+local Looks = require(Fresh:WaitForChild("Looks"))
+local Wardrobe = require(script.Parent:WaitForChild("Wardrobe"))
 local C = World.Colours
+local GOLD = Color3.fromRGB(255, 205, 84)
 
 local Hud = {}
 local TITLE, BOLD, SAY = Enum.Font.FredokaOne, Enum.Font.GothamBold, Enum.Font.GothamMedium
@@ -80,7 +83,7 @@ local function fit()
 	end
 	-- the goal line sits at the very top when there is room beside the Map button, otherwise just under it
 	if Hud.goalFrame then
-		local beside = size.X / 2 - (470 / 2 + 270 + 28) * k > 0
+		local beside = size.X / 2 - (470 / 2 + 258 + 28) * k > 0
 		local down = if beside then 8 else math.ceil(48 * k) + 16
 		Hud.goalFrame.Position = UDim2.new(0.5, 0, 0, down)
 		Hud.bigFrame.Position = UDim2.new(0.5, 0, 0, math.max(down + 112 * k + 6, size.Y * 0.42 - 75 * k)) -- big words never cover the goal
@@ -93,13 +96,16 @@ end
 Hud.scaled = scaled
 
 ---------------------------------------------------------------- top right: Sparks and Map
-local top = scaled(make("Frame", { Name = "Top", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 8), Size = UDim2.fromOffset(290, 48), BackgroundTransparency = 1, Parent = gui }, {
+local top = scaled(make("Frame", { Name = "Top", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 8), Size = UDim2.fromOffset(506, 48), BackgroundTransparency = 1, Parent = gui }, {
 	make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }),
 }))
 local pill = make("Frame", { Size = UDim2.fromOffset(158, 48), BackgroundColor3 = C.night, BackgroundTransparency = 0.15, LayoutOrder = 1, Parent = top }, { round(24), edge(C.lime) })
-local sparks = text({ Name = "Sparks", Text = "0 " .. World.PointsName, Font = TITLE, TextSize = 22, TextColor3 = C.peach, Size = UDim2.fromScale(1, 1), Parent = pill })
+local sparks = text({ Name = "Sparks", Text = "0 " .. World.PointsName, Font = TITLE, TextSize = 22, TextWrapped = false, TextColor3 = C.peach, Size = UDim2.fromScale(1, 1), Parent = pill })
 local openMap
-Hud.button({ Name = "MapButton", Text = "Map", Size = UDim2.fromOffset(92, 48), LayoutOrder = 2, Parent = top }, function() openMap() end)
+local openDaily, openStyle
+local daily = Hud.button({ Name = "DailyButton", Text = "Quests", TextSize = 18, Size = UDim2.fromOffset(124, 48), LayoutOrder = 2, BackgroundColor3 = C.peach, Parent = top }, function() openDaily() end)
+local style = Hud.button({ Name = "StyleButton", Text = "Style", TextSize = 18, Size = UDim2.fromOffset(88, 48), LayoutOrder = 3, BackgroundColor3 = Color3.fromRGB(196, 178, 246), Parent = top }, function() openStyle() end)
+Hud.button({ Name = "MapButton", Text = "Map", Size = UDim2.fromOffset(92, 48), LayoutOrder = 4, Parent = top }, function() openMap() end)
 
 ---------------------------------------------------------------- top middle: what to do now
 local goal = scaled(make("Frame", { Name = "Goal", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 64), Size = UDim2.fromOffset(470, 92), BackgroundColor3 = C.night, BackgroundTransparency = 0.12, Visible = false, Parent = gui }, { round(20), edge(C.lime) }))
@@ -112,6 +118,7 @@ local stop = Hud.button({ Name = "Stop", Text = "Stop", TextSize = 16, AnchorPoi
 local ticking = nil
 function Hud.goal(title, say, colour)
 	goal.Visible = true
+	daily.Visible, style.Visible = false, false -- one thing at a time
 	goalTitle.Text, goalTitle.TextColor3 = title, colour or C.cream
 	local long = #title > 26 -- a question gets two lines
 	goal.Size = UDim2.fromOffset(470, if long then 112 else 92)
@@ -121,6 +128,7 @@ function Hud.goal(title, say, colour)
 end
 function Hud.noGoal()
 	goal.Visible, ticking, clock.Text = false, nil, ""
+	daily.Visible, style.Visible = true, true
 end
 -- counts down from `seconds`, or up when there is no number
 function Hud.clock(seconds)
@@ -179,11 +187,17 @@ local function starRow(parent, y, size, n)
 	return row
 end
 
+-- a card with a title, a note on the right and a way to close it
+local function card(name, title, w, h, close)
+	local c = scaled(make("Frame", { Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(w, h), BackgroundColor3 = C.forest, Visible = false, ZIndex = 21, Parent = gui }, { round(26), edge(C.lime) }))
+	text({ Text = title, Font = TITLE, TextSize = 32, Position = UDim2.fromOffset(28, 16), Size = UDim2.fromOffset(300, 40), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = c })
+	local note = text({ Text = "", Font = BOLD, TextSize = 17, TextColor3 = C.peach, Position = UDim2.fromOffset(w - 430, 20), Size = UDim2.fromOffset(330, 34), TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 22, Parent = c })
+	Hud.button({ Name = "Close", Text = "×", Font = BOLD, TextSize = 28, Position = UDim2.fromOffset(w - 68, 14), Size = UDim2.fromOffset(48, 48), BackgroundColor3 = C.brand, TextColor3 = C.cream, ZIndex = 22, Parent = c }, close or Hud.close)
+	return c, note
+end
+
 -- the map: every island in one tap
-local map = scaled(make("Frame", { Name = "Map", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(760, 484), BackgroundColor3 = C.forest, Visible = false, ZIndex = 21, Parent = gui }, { round(26), edge(C.lime) }))
-text({ Text = "Where to?", Font = TITLE, TextSize = 32, Position = UDim2.fromOffset(28, 16), Size = UDim2.fromOffset(300, 40), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = map })
-local total = text({ Text = "", Font = BOLD, TextSize = 17, TextColor3 = C.peach, Position = UDim2.fromOffset(330, 20), Size = UDim2.fromOffset(330, 34), TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 22, Parent = map })
-Hud.button({ Text = "×", Font = BOLD, TextSize = 28, Position = UDim2.fromOffset(692, 14), Size = UDim2.fromOffset(48, 48), BackgroundColor3 = C.brand, TextColor3 = C.cream, ZIndex = 22, Parent = map }, Hud.close)
+local map, total = card("Map", "Where to?", 760, 484)
 local grid = make("Frame", { Position = UDim2.fromOffset(24, 72), Size = UDim2.fromOffset(712, 326), BackgroundTransparency = 1, ZIndex = 21, Parent = map }, {
 	make("UIGridLayout", { CellSize = UDim2.fromOffset(230, 102), CellPadding = UDim2.fromOffset(11, 10), SortOrder = Enum.SortOrder.LayoutOrder }),
 })
@@ -201,6 +215,10 @@ for i, place in World.Places do
 	end)
 	cards[place.id] = stars
 end
+local music
+music = Hud.button({ Name = "Music", Text = "Music: on", TextSize = 17, AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -24, 1, -18), Size = UDim2.fromOffset(140, 50), BackgroundColor3 = C.brand, TextColor3 = C.cream, ZIndex = 22, Parent = map }, function()
+	music.Text = if Hud.onMusic() then "Music: on" else "Music: off"
+end)
 Hud.button({ Text = "Back to the plaza", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -18), Size = UDim2.fromOffset(260, 50), ZIndex = 22, Parent = map }, function()
 	show(nil)
 	Hud.onGo("plaza")
@@ -208,21 +226,120 @@ end)
 openMap = function() show(if open == map then nil else map) end
 Hud.toggleMap = function() openMap() end
 
+---------------------------------------------------------------- today's quests, and the hidden cubes
+local quests, questNote = card("Quests", "Today's quests", 620, 452)
+local rows = {}
+for i = 1, 3 do
+	local f = make("Frame", { Position = UDim2.fromOffset(24, 74 + (i - 1) * 86), Size = UDim2.fromOffset(572, 76), BackgroundColor3 = C.night, ZIndex = 22, Parent = quests }, { round(16) })
+	local say = text({ Text = "", Font = BOLD, TextSize = 19, Position = UDim2.fromOffset(20, 10), Size = UDim2.fromOffset(410, 28), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 23, Parent = f })
+	local pays = text({ Text = "", Font = TITLE, TextSize = 19, TextColor3 = C.peach, Position = UDim2.fromOffset(430, 10), Size = UDim2.fromOffset(122, 28), TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 23, Parent = f })
+	local track = make("Frame", { Position = UDim2.fromOffset(20, 48), Size = UDim2.fromOffset(532, 14), BackgroundColor3 = C.brand, ZIndex = 23, Parent = f }, { round(7) })
+	local bar = make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = C.lime, ZIndex = 24, Parent = track }, { round(7) })
+	rows[i] = { say = say, pays = pays, bar = bar }
+end
+local cubesFound = text({ Text = "", Font = BOLD, TextSize = 18, TextColor3 = GOLD, Position = UDim2.fromOffset(28, 338), Size = UDim2.fromOffset(564, 28), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22, Parent = quests })
+text({ Text = "Every star anyone wins charges the big cube on the plaza. When it is full, stars fall!", TextSize = 17, TextColor3 = C.say, Position = UDim2.fromOffset(28, 370), Size = UDim2.fromOffset(564, 54), TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 22, Parent = quests })
+openDaily = function() show(if open == quests then nil else quests) end
+
+---------------------------------------------------------------- style: what Sparks buy
+local wardrobe, purse = card("Style", "Style", 760, 484)
+local shelf = make("Frame", { Position = UDim2.fromOffset(24, 128), Size = UDim2.fromOffset(712, 336), BackgroundTransparency = 1, ZIndex = 21, Parent = wardrobe }, {
+	make("UIGridLayout", { CellSize = UDim2.fromOffset(170, 162), CellPadding = UDim2.fromOffset(10, 10), SortOrder = Enum.SortOrder.LayoutOrder }),
+})
+local tabs, cells, kind = {}, {}, "pet"
+local function preview(id, parent) -- the real thing, small
+	local look = Looks.ById[id]
+	if look.bits then
+		local view = make("ViewportFrame", { Position = UDim2.fromOffset(10, 8), Size = UDim2.fromOffset(150, 84), BackgroundColor3 = C.brand, Ambient = Color3.fromRGB(190, 190, 200), LightColor = Color3.fromRGB(255, 244, 226), ZIndex = 23, Parent = parent }, { round(12) })
+		local cam = Instance.new("Camera")
+		local far = if look.kind == "glider" then 9.6 else 4.3
+		cam.FieldOfView = 45
+		cam.CFrame = CFrame.lookAt(Vector3.new(-0.55, 0.45, -1).Unit * far, Vector3.zero)
+		cam.Parent = view
+		view.CurrentCamera = cam
+		Wardrobe.model(id, true).Parent = view
+	else
+		local strip = make("Frame", { Position = UDim2.fromOffset(10, 8), Size = UDim2.fromOffset(150, 84), BackgroundColor3 = C.brand, ZIndex = 23, Parent = parent }, { round(12) })
+		local n = #look.colours
+		for i, c in look.colours do
+			make("Frame", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new((i - 1) / n * 0.84 + 0.08, 0, 0.5, 0), Size = UDim2.new(0.84 / n, 0, 0, 44 - (i - 1) * 24 / n), BackgroundColor3 = Wardrobe.colour(c), BorderSizePixel = 0, ZIndex = 24, Parent = strip })
+		end
+	end
+end
+for i, look in Looks.All do
+	local b = make("TextButton", { Name = look.id, Text = "", LayoutOrder = i, BackgroundColor3 = C.night, AutoButtonColor = true, Visible = look.kind == kind, ZIndex = 22, Parent = shelf }, { round(16) })
+	local rim = make("UIStroke", { Color = C.lime, Thickness = 2.5, Transparency = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Parent = b })
+	preview(look.id, b)
+	text({ Text = look.name, Font = BOLD, TextSize = 16, Position = UDim2.fromOffset(6, 97), Size = UDim2.fromOffset(158, 24), ZIndex = 23, Parent = b })
+	local tag = text({ Text = "", Font = TITLE, TextSize = 17, TextColor3 = C.peach, Position = UDim2.fromOffset(6, 124), Size = UDim2.fromOffset(158, 26), ZIndex = 23, Parent = b })
+	b.Activated:Connect(function() Hud.onWear(look.id) end)
+	cells[look.id] = { button = b, rim = rim, tag = tag, look = look }
+end
+local function tab(k)
+	kind = k
+	for id, t in tabs do
+		t.BackgroundColor3, t.TextColor3 = if id == k then C.lime else C.brand, if id == k then C.brand else C.cream
+	end
+	for _, c in cells do c.button.Visible = c.look.kind == k end
+end
+for i, k in Looks.Kinds do
+	tabs[k[1]] = Hud.button({ Name = "Tab_" .. k[1], Text = k[2], TextSize = 18, Position = UDim2.fromOffset(24 + (i - 1) * 146, 70), Size = UDim2.fromOffset(136, 44), ZIndex = 22, Parent = wardrobe }, function() tab(k[1]) end)
+end
+tab("pet")
+openStyle = function() show(if open == wardrobe then nil else wardrobe) end
+Hud.toggleStyle = function() openStyle() end
+Hud.toggleQuests = function() openDaily() end
+
 -- how a game went
 local result = scaled(make("Frame", { Name = "Result", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(460, 356), BackgroundColor3 = C.forest, Visible = false, ZIndex = 21, Parent = gui }, { round(26), edge(C.lime) }))
 local resTitle = text({ Text = "", Font = TITLE, TextSize = 32, Position = UDim2.fromOffset(20, 18), Size = UDim2.new(1, -40, 0, 40), ZIndex = 22, Parent = result })
 local resStars = starRow(result, 60, 74, 0)
 local resLine = text({ Text = "", TextSize = 19, TextColor3 = C.say, Position = UDim2.fromOffset(30, 150), Size = UDim2.new(1, -60, 0, 52), ZIndex = 22, Parent = result })
 local resPaid = text({ Text = "", Font = TITLE, TextSize = 25, TextColor3 = C.peach, Position = UDim2.fromOffset(20, 204), Size = UDim2.new(1, -40, 0, 34), ZIndex = 22, Parent = result })
-local lastGame = nil
-Hud.button({ Text = "Play again", Position = UDim2.new(0.5, -196, 1, -96), Size = UDim2.fromOffset(190, 56), ZIndex = 22, Parent = result }, function()
+local lastGame, lastGold, nextId = nil, false, nil
+local again = Hud.button({ Name = "Again", Text = "Play again", Position = UDim2.new(0.5, -206, 1, -96), Size = UDim2.fromOffset(200, 56), ZIndex = 22, Parent = result }, function()
 	show(nil)
-	Hud.onPlay(lastGame)
+	Hud.onPlay(lastGame, lastGold)
 end)
-Hud.button({ Text = "Look around", Position = UDim2.new(0.5, 6, 1, -96), Size = UDim2.fromOffset(190, 56), BackgroundColor3 = C.brand, TextColor3 = C.cream, ZIndex = 22, Parent = result }, Hud.close)
+local onward = Hud.button({ Name = "Next", Text = "", TextSize = 18, Position = UDim2.new(0.5, 6, 1, -96), Size = UDim2.fromOffset(200, 56), BackgroundColor3 = C.brand, TextColor3 = C.cream, ZIndex = 22, Parent = result }, function()
+	show(nil)
+	if nextId then Hud.onGo(nextId) end
+end)
+local try = Hud.button({ Name = "Gold", Text = "Try the gold round", Position = UDim2.new(0.5, -206, 1, -168), Size = UDim2.fromOffset(412, 58), BackgroundColor3 = GOLD, ZIndex = 22, Parent = result }, function()
+	show(nil)
+	Hud.onPlay(lastGame, true)
+end)
+Hud.button({ Name = "Close", Text = "×", Font = BOLD, TextSize = 26, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 12), Size = UDim2.fromOffset(44, 44), BackgroundColor3 = C.brand, TextColor3 = C.cream, ZIndex = 23, Parent = result }, Hud.close)
+
+-- paper falling over the whole screen
+local paper = make("Frame", { Name = "Paper", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 30, Active = false, Parent = gui })
+function Hud.confetti(n, colours)
+	for i = 1, n do
+		local x, long = math.random(), 1.3 + math.random() * 1.1
+		local bit = make("Frame", { Position = UDim2.fromScale(x, -0.05 - math.random() * 0.25), Size = UDim2.fromOffset(8 + math.random() * 6, 13), Rotation = math.random(0, 180), BorderSizePixel = 0, BackgroundColor3 = colours[i % #colours + 1], ZIndex = 30, Parent = paper })
+		TweenService:Create(bit, TweenInfo.new(long, Enum.EasingStyle.Sine, Enum.EasingDirection.In), { Position = UDim2.fromScale(x + (math.random() - 0.5) * 0.25, 1.1), Rotation = bit.Rotation + math.random(-500, 500) }):Play()
+		task.delay(long, bit.Destroy, bit)
+	end
+end
+local mine = { stars = {}, gold = {} }
 function Hud.result(r)
-	lastGame = r.id
-	resTitle.Text = if r.stars == 3 then "Perfect!" elseif r.stars == 2 then "So close!" elseif r.stars == 1 then "You did it!" else "Good try!"
+	lastGame, lastGold = r.id, r.gold == true
+	local place = World.ById[r.id]
+	-- the next island without a star, then the next without three
+	nextId = nil
+	local here = table.find(World.Order, r.id)
+	for _, want in { 1, 3 } do
+		for k = 1, #World.Order - 1 do
+			local id = World.Order[(here + k - 1) % #World.Order + 1]
+			if not nextId and (mine.stars[id] or 0) < want then nextId = id end
+		end
+	end
+	nextId = nextId or World.Order[here % #World.Order + 1]
+	onward.Text = "Next: " .. World.ById[nextId].game
+	try.Visible = place.gold ~= nil and r.best == 3 and not mine.gold[r.id] and not r.gold
+	result.Size = UDim2.fromOffset(460, if try.Visible then 426 else 356)
+	resTitle.TextColor3 = if r.gold then GOLD else C.cream
+	resTitle.Text = if r.crown then "Gold crown!" elseif r.won then "Golden!" elseif r.gold then "Not this time" elseif r.stars == 3 then "Perfect!" elseif r.stars == 2 then "So close!" elseif r.stars == 1 then "You did it!" else "Good try!"
 	resLine.Text = r.line
 	resPaid.Text = if r.paid > 0 then ("+%d %s"):format(r.paid, World.PointsName) else ""
 	for _, s in resStars do s.TextColor3 = C.moss end
@@ -235,18 +352,75 @@ function Hud.result(r)
 			Hud.tune({ 1 + i * 0.25 })
 		end
 		if r.stars == 0 then Hud.sound("bad") end
+		if r.crown then Hud.confetti(70, { GOLD, C.cream, C.peach }) Hud.tune({ 1, 1.25, 1.5, 2, 1.5, 2 })
+		elseif r.stars >= 2 and not r.gold then Hud.confetti(if r.stars == 3 then 46 else 22, { place.colour, C.lime, C.peach, C.cream }) end
 	end)
 end
 
+local had = nil
 function Hud.state(data)
+	mine = data
 	sparks.Text = data.points .. " " .. World.PointsName
-	local sum = 0
+	if had and data.points > had then -- the pill jumps when you earn something
+		sparks.TextSize = 30
+		TweenService:Create(sparks, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { TextSize = 22 }):Play()
+	end
+	had = data.points
+	local sum, crowns = 0, 0
 	for id, label in cards do
 		local n = data.stars[id] or 0
 		sum += n
-		label.Text = ('<font color="#f6bb83">%s</font><font color="#486e57">%s</font>'):format(string.rep("★", n), string.rep("★", 3 - n))
+		local extra = ""
+		if data.gold[id] then
+			crowns += 1
+			extra = '  <font color="#ffcd54">Gold</font>'
+		elseif n == 3 and World.ById[id].gold then
+			extra = '  <font color="#c9d8ca">Gold round open</font>'
+		end
+		label.Text = ('<font color="#f6bb83">%s</font><font color="#486e57">%s</font><font size="15">%s</font>'):format(string.rep("★", n), string.rep("★", 3 - n), extra)
 	end
-	total.Text = ("%d of %d stars"):format(sum, #World.Places * 3)
+	total.Text = ("%d of %d stars"):format(sum, #World.Places * 3) .. (if crowns > 0 then (", %d gold"):format(crowns) else "")
+	local done = 0
+	for i, row in rows do
+		local q = data.quests[i]
+		local full = q.did >= q.goal
+		if full then done += 1 end
+		row.say.Text = q.text
+		row.pays.Text = if full then "Done" else ("%d of %d"):format(q.did, q.goal)
+		row.pays.TextColor3 = if full then C.lime else C.peach
+		row.bar.Size = UDim2.fromScale(math.clamp(q.did / q.goal, 0, 1), 1)
+	end
+	daily.Text = if done == 3 then "Quests" else ("Quests %d/3"):format(done)
+	questNote.Text = if done == 3 then "All done. New ones tomorrow!" else ("%d %s each, %d more for all 3"):format(World.QuestPay, World.PointsName, World.DayPay)
+	local all = (#World.Places + 1) * World.CubesEach
+	cubesFound.Text = ("Hidden golden cubes: %d of %d"):format(data.found, all)
+	purse.Text = ("%d %s to spend"):format(data.points, World.PointsName)
+	for id, c in cells do
+		local on = data.wear[c.look.kind] == id or c.look.kind == "glider" and id == "leaf" and not Looks.ById[data.wear.glider or ""]
+		local earned = data.owned[id] or c.look.price == 0 and not c.look.needs or c.look.needs == "cubes" and data.found >= all or c.look.needs == "crowns" and crowns >= 5
+		c.rim.Transparency = if on then 0 else 1
+		c.tag.Text = if on then "Wearing" elseif earned then "Wear" elseif c.look.needs == "cubes" then "Find every cube" elseif c.look.needs == "crowns" then "Win 5 gold rounds" else ("%d %s"):format(c.look.price, World.PointsName)
+		c.tag.TextSize = if c.look.needs and not earned then 15 else 17
+		c.tag.TextColor3 = if on then C.lime elseif earned then C.cream elseif c.look.needs or data.points >= c.look.price then C.peach else C.moss
+	end
+end
+function Hud.canBuy(id) -- so a tap you cannot afford says why
+	local c = cells[id]
+	return c.tag.Text ~= "Find every cube" and c.tag.Text ~= "Win 5 gold rounds" and (c.tag.Text == "Wear" or c.tag.Text == "Wearing" or mine.points >= c.look.price)
+end
+
+---------------------------------------------------------------- small news at the bottom of the screen
+local news = scaled(make("Frame", { Name = "News", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -18), Size = UDim2.fromOffset(440, 46), BackgroundColor3 = C.night, BackgroundTransparency = 0.12, Visible = false, ZIndex = 25, Parent = gui }, { round(23), edge(C.peach) }))
+local newsText = text({ Text = "", Font = BOLD, TextSize = 18, Size = UDim2.fromScale(1, 1), ZIndex = 26, Parent = news })
+local told = 0
+function Hud.tip(words, seconds, colour)
+	told += 1
+	local this = told
+	newsText.Text, newsText.TextColor3, news.Visible = words, colour or C.cream, true
+	task.delay(seconds or 3.2, function() if told == this then news.Visible = false end end)
+end
+function Hud.gliding(on)
+	if on then Hud.tip("Gliding! Fly into a column of wind to rise.", 3) end
 end
 
 ---------------------------------------------------------------- a panel along the bottom for games that need buttons
@@ -260,7 +434,7 @@ function Hud.drop(panel)
 	panel:Destroy()
 end
 function Hud.fit() fit() end
-Hud.onStop, Hud.onGo, Hud.onPlay = function() end, function(_) end, function(_) end
+Hud.onStop, Hud.onGo, Hud.onPlay, Hud.onWear, Hud.onMusic = function() end, function(_) end, function(_, _) end, function(_) end, function() return true end
 
 fit()
 workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fit)

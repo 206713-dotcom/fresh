@@ -89,7 +89,7 @@ const cards = [...home.matchAll(/<li class="card (\w+)"[^>]*?(?:data-aliases="([
   .map(m => ({ group: m[1], aliases: (m[2] || '').split('|').filter(Boolean), url: m[3], code: m[4], name: decode(m[5]).trim(), desc: decode(m[6]).trim(), label: decode(m[7]).trim() }));
 if (cards.length < 13) throw new Error('index.html: expected 13 subject cards, found ' + cards.length);
 const GROUP = { technology: 'Maths & technology', science: 'Sciences', humanities: 'English & humanities', business: 'Business & economics' };
-const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Coordinated Science': 'coordinated-science', 'GCSE PE': 'physical-education', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Music': 'music', 'Drama': 'drama', 'Economics': 'economics', 'Business': 'business', 'Chinese': 'mandarin', 'IELTS': 'ielts', 'Design and Technology Graphics Product': 'dt-graphics', 'SEL & Wellbeing': 'sel' };
+const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Coordinated Science': 'coordinated-science', 'GCSE PE': 'physical-education', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Music': 'music', 'Drama': 'drama', 'Economics': 'economics', 'Business': 'business', 'Chinese': 'mandarin', 'IELTS': 'ielts', 'Design and Technology Graphics Product': 'dt-graphics', 'SEL & Wellbeing': 'sel', 'French': 'french', 'Spanish': 'spanish', 'Malay': 'malay', 'English as a Second Language': 'esl', 'Psychology': 'psychology', 'Art & Design': 'art', 'Photography': 'photography' };
 // Extra facts per subject the homepage card does not carry: the site's own name, where its pages live (to know "this page"),
 // more names students use, and the levels or tiers it covers.
 const SITE = {
@@ -114,6 +114,13 @@ const SITE = {
   mandarin: { site: 'Xinyu', prefix: ['subjects/mandarin/', 'subjects/mandarin.html'], aka: ['chinese', 'mandarin', 'mandarin chinese', 'xinyu', 'first language chinese', 'chinese as a second language', 'second language chinese', '0509', '0523', '0547'], levels: 'Cambridge IGCSE First Language Chinese 0509, Chinese as a Second Language 0523 and Mandarin Chinese 0547, Year 9 to Year 11, chosen on the start screen.' },
   ielts: { site: 'IELTS', prefix: ['subjects/ielts/', 'subjects/ielts-test/'], aka: ['ielts', 'ielts academic', 'band score', 'test room', 'ielts test room'], levels: 'IELTS Academic: lessons for every question type, and full practice tests in the IELTS Test Room.' },
   'dt-graphics': { site: 'Graphics Product', prefix: ['subjects/dt-graphics/'], aka: ['dt graphics', 'graphics', 'graphic products', 'graphics product', 'design and technology graphics'], levels: 'Cambridge IGCSE Design & Technology 0445, Graphic Products: Paper 1, Paper 4 and the project.' },
+  french: { site: 'French', prefix: ['subjects/french/'], aka: ['french', 'igcse french', '0520'], levels: 'Cambridge IGCSE Foreign Language French 0520: grammar, topic words, trainers and practice papers.' },
+  spanish: { site: 'Spanish', prefix: ['subjects/spanish/'], aka: ['spanish', 'igcse spanish', '0530'], levels: 'Cambridge IGCSE Foreign Language Spanish 0530: grammar, topic words, trainers and practice papers.' },
+  malay: { site: 'Malay', prefix: ['subjects/malay/'], aka: ['malay', 'bahasa melayu', 'bahasa malaysia', 'bm', 'igcse malay', '0546'], levels: 'Cambridge IGCSE Foreign Language Malay 0546: grammar, topic words, trainers and practice papers.' },
+  esl: { site: 'English as a Second Language', prefix: ['subjects/esl/'], aka: ['esl', 'english as a second language', 'second language english', '0510', '0511'], levels: 'Cambridge IGCSE English as a Second Language 0510 and 0511: reading, writing, listening, speaking, grammar and practice papers.' },
+  psychology: { site: 'Psychology', prefix: ['subjects/psychology/'], aka: ['psychology', 'psych', 'a level psychology', '9990', 'core studies'], levels: 'Cambridge International AS & A Level Psychology 9990: the twelve core studies, research methods and four options.' },
+  art: { site: 'Art & Design', prefix: ['subjects/art/'], aka: ['art', 'art and design', 'igcse art', 'drawing', 'painting', 'sketchbook'], levels: 'Cambridge IGCSE Art & Design 0400: drawing, colour, print, sculpture, artists and coursework.' },
+  photography: { site: 'Photography', prefix: ['subjects/photography/'], aka: ['photography', 'photo', 'camera', 'igcse photography', 'darkroom'], levels: 'Cambridge IGCSE Art & Design 0400, Photography: camera, light, composition, editing and the portfolio.' },
   sel: { site: 'MindBridge', prefix: ['subjects/sel/'], aka: ['sel', 'wellbeing', 'mental health', 'mindbridge', 'social emotional learning', 'coping toolkit'], levels: 'For every year group: guides, a coping toolkit, a wellbeing check-in and who to talk to at school.' },
   business: { site: 'EcBiz Business', prefix: ['subjects/business/', 'subjects/business.html'], aka: ['business', 'business studies', 'biz', 'bs', 'ecbiz business', 'ecbiz', '0450', '0264'] },
 };
@@ -257,6 +264,15 @@ feature('design-and-technology', 'lab', 'Workshop', D + '#lab', 'Hands-on tools:
 feature('design-and-technology', 'progress', 'Me', D + '#me', 'Your progress, syllabus checklist, challenge, leaderboard, shop and profile.', 'Tap Me.');
 feature('design-and-technology', 'search', 'Search', D + '#search', 'Search lessons, terms, questions and notes.', 'Press the Search button in the menu, or Ctrl+K or / on a keyboard.');
 // Drama
+// The course kit's sites (subjects/course-kit): their pages, tools and papers come from data/tree.json
+const KIT = ['french', 'spanish', 'malay', 'esl', 'psychology', 'art', 'photography'];
+for (const k of KIT) {
+  const T = json(`subjects/${k}/data/tree.json`), at = `subjects/${k}/index.html`;
+  feature(k, 'lessons', 'Lessons', `${at}#${T.stages[0].hash}`, clip(T.stages.map(s => s.name).join(', '), 120) + '.', 'Pick a part, then a lesson. Each ends in Check yourself.');
+  for (const t of T.tools) feature(k, 'practice', t[1], `${at}#tool/${t[0]}`, t[4], `Open ${T.toolsName} and choose ${t[1]}.`);
+  if (T.mocks.length) feature(k, 'mock', 'Practice papers', `${at}#mocks`, clip(T.mocks.map(m => m.t).join(', '), 120) + '.', 'Open Practice papers and choose one. You can pause it and come back.');
+  feature(k, 'flashcards', 'Flashcards', `${at}#flashcards`, 'Every card from the lessons. The ones you miss come back sooner.', 'Open Flashcards and tap a card to turn it over.');
+}
 const DM = 'subjects/drama/index.html';
 feature('drama', 'lessons', 'Lessons', DM + '#drama', 'Forty lessons in syllabus order, from structure and voice to lighting, devising and the written exam.', 'Open Drama and pick a part, then a topic, then a lesson. Each ends in Check yourself.');
 feature('drama', 'practice', 'Practice extracts', DM + '#extracts', 'Two original scenes with numbered lines and notes for actors, directors and designers.', 'Open Extracts, choose a scene, and tap a line to add your own note.');
@@ -472,6 +488,22 @@ for (const f of readdirSync(join(ROOT, 'subjects/drama/src')).filter(f => f.ends
   for (const line of read('subjects/drama/src/' + f).split(/\r?\n/)) {
     const h = /^== (\S+)/.exec(line); if (h) { les = drIds.has(h[1]) ? h[1] : null; continue; }
     const d = les && /^!def ([^|]+)\|(.+)$/.exec(line); if (d) add('T', 'drama', d[1].trim(), d[2].trim(), `${DM}#${les}`, 130);
+  }
+}
+
+// The course kit's sites: tree.json lessons, plus the !def terms in src/*.txt
+for (const k of KIT) {
+  const ids = new Set(), at = `subjects/${k}/index.html`;
+  for (const st of json(`subjects/${k}/data/tree.json`).stages) for (const t of st.topics) {
+    add('P', k, `${st.label}: ${t.title}`, `${t.lectures.length} lessons.`, `${at}#${st.hash}`);
+    for (const l of t.lectures) { ids.add(l.id); add('L', k, l.title, l.blurb || t.title, `${at}#${l.id}`); }
+  }
+  for (const f of readdirSync(join(ROOT, `subjects/${k}/src`)).filter(f => f.endsWith('.txt')).sort()) {
+    let les = null;
+    for (const line of read(`subjects/${k}/src/${f}`).split(/\r?\n/)) {
+      const h = /^==\+? (\S+)/.exec(line); if (h) { les = ids.has(h[1]) ? h[1] : null; continue; }
+      const d = les && /^!def ([^|]+)\|(.+)$/.exec(line); if (d) add('T', k, d[1].trim(), d[2].trim(), `${at}#${les}`, 130);
+    }
   }
 }
 

@@ -51,6 +51,17 @@ return function(b, place, R)
 		d:cyl(13, 5.8, 0, 1.2, 0.6, "3c4f4b") d:cyl(13, 6.4, 0, 0.45, 3, "aab6b2")
 		local fl = d:cone(13, 9.4, 0, 0.7, 0, 3, 6, s == 1 and "7fb6ff" or "ffb45c", { m = "Neon", flat = true, shadow = false })
 	end
+	-- a strand of DNA as tall as the flask
+	local dna = b:sub(-40, 0, 30):group("Strand", { "Turn" })
+	dna.p:SetAttribute("Speed", 14)
+	dna.p.PrimaryPart = dna:cyl(0, 0, 0, 5, 1, "3c4f4b", { solid = true })
+	for i = 0, 20 do
+		local a, y = i * 0.42, 2.6 + i * 1.7
+		local p, q = V3.new(math.cos(a) * 4.2, y, math.sin(a) * 4.2), V3.new(-math.cos(a) * 4.2, y, -math.sin(a) * 4.2)
+		dna:ball(p.X, p.Y, p.Z, 1.15, "7fd3e0") dna:ball(q.X, q.Y, q.Z, 1.15, "f08096")
+		local pair = i % 2 == 0 and { "f6bb83", "a896e8" } or { "7fd6a4", "f6e07a" }
+		dna:bar(p, V3.new(0, y, 0), 0.6, pair[1], { shadow = false }) dna:bar(V3.new(0, y, 0), q, 0.6, pair[2], { shadow = false })
+	end
 	-- periodic tiles along the back
 	local E = { { "H", "f6bb83" }, { "Li", "f08096" }, { "C", "a7b5ad" }, { "N", "7fb6e8" }, { "O", "7fd3e0" }, { "Na", "f08096" }, { "Cl", "7fd6a4" }, { "Fe", "d8b45e" }, { "Cu", "ee8f6b" } }
 	for i, e in E do
@@ -59,7 +70,7 @@ return function(b, place, R)
 		local tile = s:box(0, 0, -47, 8, 8 + (i % 3) * 2, 2.4, e[2], { solid = true, ry = 0 })
 		K.words(tile, "Back", { { e[1], 0.14, 0.84, "13241f" } })
 	end
-	b:scatter(5, 44, 54, { { -44, 44, -60, -36 }, { -46, -30, -32, 4 }, { 30, 46, -32, 4 } }, function(x, z) b:tree(x, 0, z, K.rand(0.8, 1.1), "8fc08a") end)
+	b:scatter(8, 44, 54, { { -52, -30, 18, 42 }, { -44, 44, -60, -36 }, { -46, -30, -32, 4 }, { 30, 46, -32, 4 } }, function(x, z) b:tree(x, 0, z, K.rand(0.8, 1.1), "8fc08a") end)
 	b:scatter(14, 40, 55, { { -46, -30, -32, 4 }, { 30, 46, -32, 4 } }, function(x, z) b:tuft(x, 0, z) end)
 	b:mark("Start", 0, 2.4, 12)
 end

@@ -3,6 +3,7 @@
 local roblox = require("@lune/roblox")
 local Instance, Vector3, CFrame, Color3, Enum, UDim2, Vector2 =
 	roblox.Instance, roblox.Vector3, roblox.CFrame, roblox.Color3, roblox.Enum, roblox.UDim2, roblox.Vector2
+local NumberSequence, NumberSequenceKeypoint, NumberRange, ColorSequence = roblox.NumberSequence, roblox.NumberSequenceKeypoint, roblox.NumberRange, roblox.ColorSequence
 
 local Kit = {}
 local seed = 7
@@ -37,6 +38,8 @@ function B:group(name, tags)
 end
 
 local CLASS = { Wedge = "WedgePart" }
+-- these colours are always the same stuff, so it looks like it: bark, planks, iron, stone
+local STUFF = { ["5a4336"] = "Wood", ["6a4d3b"] = "Wood", ["8a5f45"] = "WoodPlanks", ["9b7452"] = "WoodPlanks", ["8a6547"] = "WoodPlanks", ["2b3f39"] = "Metal", ["8d9489"] = "Slate", ["c9d2cc"] = "Metal", ["aab6b2"] = "Metal", ["b8954a"] = "Metal", ["d8b45e"] = "Metal", ["f3efe2"] = "SmoothPlastic", ["3c4f4b"] = "Metal" }
 -- o: solid (can be stood on; off by default), m (material), t (see-through), n (name), rx ry rz (degrees), shadow, tag, attr
 local function make(self, shape, cf, size, colour, o)
 	o = o or {}
@@ -47,7 +50,7 @@ local function make(self, shape, cf, size, colour, o)
 	part.Size = size
 	part.CFrame = cf
 	part.Color = hue(colour)
-	part.Material = Enum.Material[o.m or "SmoothPlastic"]
+	part.Material = Enum.Material[o.m or STUFF[colour] or "SmoothPlastic"]
 	part.Transparency = o.t or 0
 	part.Reflectance = o.refl or 0
 	part.TopSurface = Enum.SurfaceType.Smooth
@@ -70,6 +73,14 @@ end
 function B:box(x, y, z, w, h, d, c, o) return make(self, "Block", self.cf * CFrame.new(x, y + h / 2, z) * turn(o), Vector3.new(w, h, d), c, o) end
 function B:cyl(x, y, z, r, h, c, o) return make(self, "Cylinder", self.cf * CFrame.new(x, y + h / 2, z) * turn(o) * CFrame.Angles(0, 0, math.pi / 2), Vector3.new(h, r * 2, r * 2), c, o) end
 function B:ball(x, y, z, r, c, o) return make(self, "Ball", self.cf * CFrame.new(x, y, z), Vector3.new(r * 2, r * 2, r * 2), c, o) end
+-- a smooth egg shape: x, y, z is its middle
+function B:blob(x, y, z, w, h, d, c, o)
+	local p = make(self, "Block", self.cf * CFrame.new(x, y, z) * turn(o), Vector3.new(w, h, d), c, o)
+	local mesh = Instance.new("SpecialMesh")
+	mesh.MeshType = Enum.MeshType.Sphere
+	mesh.Parent = p
+	return p
+end
 -- a ramp: tall at +z, nothing at -z
 function B:wedge(x, y, z, w, h, d, c, o) return make(self, "Wedge", self.cf * CFrame.new(x, y + h / 2, z) * turn(o), Vector3.new(w, h, d), c, o) end
 -- a bar from one point to another
@@ -160,6 +171,23 @@ function Kit.light(part, c, range, bright)
 	return l
 end
 
+-- specks in the air, from a texture every Roblox client already has. o: rate, life, size, speed, rise, colour, see
+function Kit.specks(part, c, o)
+	local e = Instance.new("ParticleEmitter")
+	e.Texture = "rbxasset://textures/particles/" .. (o.tex or "sparkles_main") .. ".dds"
+	e.Color = ColorSequence.new(hue(c), hue(o.to or c))
+	e.Rate, e.Lifetime = o.rate or 8, NumberRange.new((o.life or 6) * 0.7, o.life or 6)
+	e.Speed, e.SpreadAngle = NumberRange.new(o.slow or 0.4, o.speed or 1.4), Vector2.new(o.spread or 180, o.spread or 180)
+	e.Acceleration = Vector3.new(0, o.rise or 0, 0)
+	e.LightEmission, e.LightInfluence = o.glow or 1, 0
+	local s, see = o.size or 0.5, o.see or 0.1
+	e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, s * (o.from or 0.3)), NumberSequenceKeypoint.new(0.3, s), NumberSequenceKeypoint.new(1, s * (o.grow or 0.2)) })
+	e.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, see), NumberSequenceKeypoint.new(0.75, see), NumberSequenceKeypoint.new(1, 1) })
+	e.Rotation, e.RotSpeed = NumberRange.new(0, 360), NumberRange.new(-20, 20)
+	e.Parent = part
+	return e
+end
+
 -- words on a face of a part. rows: { {text, y0, y1, colour, font?, name?, align?} } with y from 0 (top) to 1
 Kit.Fonts = { title = "FredokaOne", say = "GothamMedium", bold = "GothamBold", code = "Code" }
 function Kit.words(part, face, rows, o)
@@ -201,19 +229,20 @@ function B:island(r, o)
 	end
 	local function pt(i, k, y) local e = top[i % n] return Vector3.new(math.cos(e[1]) * e[2] * k, y, math.sin(e[1]) * e[2] * k) end
 	local T = 3
+	local stuff, rock = o.top or "Grass", o.under or "Slate"
 	for i = 0, n - 1 do
 		local g = Kit.vary(o.grass, 0.05)
 		if o.hole then
 			local k = o.hole / r
-			self:tri(pt(i, 1, -T / 2), pt(i + 1, 1, -T / 2), pt(i, k, -T / 2), T, g, { solid = true })
-			self:tri(pt(i, k, -T / 2), pt(i + 1, 1, -T / 2), pt(i + 1, k, -T / 2), T, Kit.vary(o.grass, 0.05), { solid = true })
+			self:tri(pt(i, 1, -T / 2), pt(i + 1, 1, -T / 2), pt(i, k, -T / 2), T, g, { solid = true, m = stuff })
+			self:tri(pt(i, k, -T / 2), pt(i + 1, 1, -T / 2), pt(i + 1, k, -T / 2), T, Kit.vary(o.grass, 0.05), { solid = true, m = stuff })
 		else
-			self:tri(pt(i, 1, -T / 2), pt(i + 1, 1, -T / 2), Vector3.new(0, -T / 2, 0), T, g, { solid = true })
+			self:tri(pt(i, 1, -T / 2), pt(i + 1, 1, -T / 2), Vector3.new(0, -T / 2, 0), T, g, { solid = true, m = stuff })
 		end
 		-- grass hanging over the edge
 		local a, b = pt(i, 1.0, 0), pt(i + 1, 1.0, 0)
-		self:tri(a, b, pt(i, 0.985, -rand(5, 8)), 0.8, Kit.shade(o.grass, -0.12), { shadow = false })
-		self:tri(b, a, pt(i + 1, 0.985, -rand(4, 7)), 0.8, Kit.shade(o.grass, -0.2), { shadow = false })
+		self:tri(a, b, pt(i, 0.985, -rand(5, 8)), 0.8, Kit.shade(o.grass, -0.12), { shadow = false, m = stuff })
+		self:tri(b, a, pt(i + 1, 0.985, -rand(4, 7)), 0.8, Kit.shade(o.grass, -0.2), { shadow = false, m = stuff })
 	end
 	local depth = o.depth or r * 0.95
 	local rings = { { 0.97, -2.5 }, { 0.8, -depth * 0.3 }, { 0.46, -depth * 0.66 }, { 0.13, -depth } }
@@ -228,13 +257,13 @@ function B:island(r, o)
 			local j = (i + 1) % n
 			local a, b = pt(i, jit[k][i][1], jit[k][i][2]), pt(j, jit[k][j][1], jit[k][j][2])
 			local c, d = pt(i, jit[k + 1][i][1], jit[k + 1][i][2]), pt(j, jit[k + 1][j][1], jit[k + 1][j][2])
-			self:tri(a, b, c, 0.6, Kit.vary(cols[k], 0.1), { shadow = false })
-			self:tri(c, b, d, 0.6, Kit.vary(cols[k], 0.1), { shadow = false })
+			self:tri(a, b, c, 0.6, Kit.vary(cols[k], 0.1), { shadow = false, m = rock })
+			self:tri(c, b, d, 0.6, Kit.vary(cols[k], 0.1), { shadow = false, m = rock })
 		end
 	end
 	for i = 0, n - 1 do
 		local j = (i + 1) % n
-		self:tri(pt(i, jit[4][i][1], jit[4][i][2]), pt(j, jit[4][j][1], jit[4][j][2]), Vector3.new(0, -depth * 1.22, 0), 0.6, Kit.vary(cols[3], 0.1), { shadow = false })
+		self:tri(pt(i, jit[4][i][1], jit[4][i][2]), pt(j, jit[4][j][1], jit[4][j][2]), Vector3.new(0, -depth * 1.22, 0), 0.6, Kit.vary(cols[3], 0.1), { shadow = false, m = rock })
 	end
 	-- loose rocks floating below
 	for _ = 1, o.loose or 4 do
@@ -249,12 +278,90 @@ function B:pine(x, y, z, s, c)
 	self:cone(x, y + 5.2 * s, z, 3.2 * s, 0, 5.4 * s, 5, Kit.shade(c or "3f7358", 0.08), { spin = t + 0.6, vary = 0.12 })
 	self:cone(x, y + 8.2 * s, z, 2.1 * s, 0, 4.6 * s, 5, Kit.shade(c or "3f7358", 0.16), { spin = t + 1.2, vary = 0.12 })
 end
+-- a round, full tree: balls of leaves, light on top and dark below
 function B:tree(x, y, z, s, c)
 	c = c or "7fa05e"
-	self:cyl(x, y, z, 0.8 * s, 6 * s, "6a4d3b", { solid = true })
-	self:box(x, y + 4.5 * s, z, 7 * s, 5.5 * s, 7 * s, Kit.vary(c, 0.08), { ry = rand(0, 90), rx = 8 })
-	self:box(x + 1.6 * s, y + 7.5 * s, z - 1 * s, 5 * s, 4.6 * s, 5 * s, Kit.shade(c, 0.12), { ry = rand(0, 90), rz = 12 })
-	self:box(x - 2 * s, y + 6 * s, z + 1.4 * s, 4.4 * s, 4 * s, 4.4 * s, Kit.shade(c, -0.1), { ry = rand(0, 90), rx = -14 })
+	local lean = rand(-0.5, 0.5) * s
+	self:cyl(x, y, z, 0.75 * s, 3.4 * s, "6a4d3b", { solid = true })
+	self:cyl(x + lean * 0.4, y + 3.2 * s, z, 0.6 * s, 2.6 * s, "6a4d3b")
+	local a = rand(0, 6.28)
+	self:ball(x + lean, y + 6.6 * s, z, 3.5 * s, Kit.vary(c, 0.05), { m = "LeafyGrass" })
+	for i = 0, 3 do
+		local t = a + i * 1.57 + rand(-0.3, 0.3)
+		self:ball(x + lean + math.cos(t) * 2.7 * s, y + rand(5, 6.4) * s, z + math.sin(t) * 2.7 * s, rand(2, 2.6) * s, Kit.shade(c, i % 2 == 0 and -0.1 or 0.04), { m = "LeafyGrass", shadow = i % 2 == 0 })
+	end
+	self:ball(x + lean * 1.4 + 0.5 * s, y + 9 * s, z - 0.4 * s, 2.5 * s, Kit.shade(c, 0.16), { m = "LeafyGrass" })
+end
+function B:bush(x, y, z, s, c)
+	c = c or "7fa05e"
+	self:ball(x, y + 0.7 * s, z, 1.7 * s, Kit.vary(c, 0.06), { m = "LeafyGrass" })
+	self:ball(x + 1.5 * s, y + 0.4 * s, z + 0.4 * s, 1.2 * s, Kit.shade(c, 0.12), { m = "LeafyGrass", shadow = false })
+	self:ball(x - 1.3 * s, y + 0.4 * s, z - 0.5 * s, 1.25 * s, Kit.shade(c, -0.1), { m = "LeafyGrass", shadow = false })
+end
+-- a stream that runs to the edge and over it. a: which way (degrees, 0 is +z)
+function B:waterfall(a, r, w, drop, c)
+	local s = self:sub(0, 0, 0, a)
+	c = c or "8fdde4"
+	s:box(0, 0, r - 8, w + 1.6, 0.35, 17, "8d9489", { solid = true, shadow = false })
+	s:box(0, 0.1, r - 8, w, 0.4, 17.4, c, { m = "Glass", t = 0.15, shadow = false })
+	s:gem(0, 0.6, r - 17, w * 0.62, 7, "8d9489", { rings = 3, m = "Slate" })
+	for k = -1, 1 do -- three sheets, each a little apart
+		local x, z, h = k * w * 0.32, r + 1 + math.abs(k) * -0.4, drop * (1 - math.abs(k) * 0.14)
+		s:box(x, -h + 0.3, z, w * 0.36, h, 0.5, Kit.shade(c, k == 0 and 0.25 or 0.05), { m = "Glass", t = 0.3, shadow = false })
+	end
+	for k = 0, 5 do
+		s:box((k % 3 - 1) * w * 0.3, -1.6, r + 1.3, w * 0.3, 2.6, 0.5, "ffffff", { t = 0.4, shadow = false, tag = "Foam", attr = { K = k / 6, Drop = drop } })
+	end
+	local mist = s:box(0, -drop, r + 2, w, 1, 3, "ffffff", { t = 1 })
+	Kit.specks(mist, "ffffff", { tex = "smoke_main", rate = 5, life = 4, size = 9, speed = 4, slow = 2, see = 0.75, glow = 0.3, grow = 1.6 })
+end
+-- crystals under an island, glowing in its colour
+function B:roots(r, depth, c, n)
+	for i = 1, n or 7 do
+		local a, d = i * 2.4, r * rand(0.2, 0.62)
+		local y, h = -depth * (1 - d / r) * 0.92, rand(7, 15)
+		local x, z, w = math.cos(a) * d, math.sin(a) * d, rand(1.3, 2.2)
+		local tip, col = Vector3.new(x + rand(-1, 1), y - h, z + rand(-1, 1)), Kit.shade(c, rand(-0.1, 0.3))
+		for k = 0, 3 do
+			local p, q = k * 1.5708, (k + 1) * 1.5708
+			self:tri(Vector3.new(x + math.cos(p) * w, y, z + math.sin(p) * w), Vector3.new(x + math.cos(q) * w, y, z + math.sin(q) * w), tip, 0.3, col, { m = "Neon", shadow = false })
+		end
+	end
+end
+-- little lights on a string that hangs between two points
+function B:string(a, b, sag, n, colours)
+	local last = a
+	for i = 1, n do
+		local t = i / n
+		local p = a:Lerp(b, t) - Vector3.new(0, math.sin(t * math.pi) * sag, 0)
+		self:bar(last, p, 0.12, "2b3f39", { shadow = false, m = "SmoothPlastic" })
+		if i < n then self:ball(p.X, p.Y - 0.55, p.Z, 0.5, colours[(i - 1) % #colours + 1], { m = "Neon" }) end
+		last = p
+	end
+end
+-- a pad that throws you to another island. name: where to ("plaza" or an island)
+function B:launcher(x, y, z, to, c)
+	self:cyl(x, y, z, 4.4, 0.7, "2b3f39", { solid = true })
+	self:cyl(x, y + 0.1, z, 4, 0.75, c, { m = "Neon", solid = true, shadow = false })
+	self:cyl(x, y + 0.15, z, 3.1, 0.8, Kit.shade(c, -0.55), { solid = true, shadow = false })
+	for i = 0, 2 do self:sub(x, y + 0.98, z, i * 120):box(0, 0, 1.5, 0.7, 0.1, 1.7, c, { m = "Neon", shadow = false }) end
+	local ring = self:sub(x, y + 4.6, z):group("Ring", { "Bob" })
+	for i = 0, 11 do ring:sub(0, 0, 0, i * 30):box(0, 0, 3.6, 2, 0.35, 0.5, Kit.shade(c, 0.2), { m = "Neon", shadow = false }) end
+	local p = self:cyl(x, y + 0.6, z, 4, 2, c, { t = 1, n = "Launch", tag = "Launch", attr = { To = to } })
+	p.CanQuery = false
+	Kit.specks(p, c, { rate = 9, life = 1.6, size = 0.7, speed = 9, slow = 5, spread = 8, rise = 6 })
+	return p
+end
+-- one of the hidden cubes
+function B:cube(n, x, y, z)
+	local g = self:sub(x, y, z):group("Cube" .. n, { "Turn" })
+	g.p:SetAttribute("Speed", 70)
+	g.p.PrimaryPart = g:box(0, -0.9, 0, 1.8, 1.8, 1.8, "ffd36b", { m = "Neon", ry = 0 })
+	for _, e in { { 1, 1 }, { 1, -1 }, { -1, 1 }, { -1, -1 } } do
+		g:box(e[1] * 0.95, -1.05, e[2] * 0.95, 0.3, 2.1, 0.3, "fff6dc", { shadow = false })
+	end
+	Kit.light(g.p.PrimaryPart, "ffd36b", 14, 1.4)
+	Kit.specks(g.p.PrimaryPart, "ffe39e", { rate = 5, life = 1.6, size = 0.5, speed = 2 })
 end
 function B:rock(x, y, z, s, c)
 	self:box(x, y - 0.4 * s, z, 3 * s, 2.4 * s, 2.6 * s, Kit.vary(c or "8d9489", 0.08), { ry = rand(0, 90), rx = rand(-15, 15), rz = rand(-15, 15), solid = true })
@@ -282,7 +389,7 @@ function B:scatter(n, r0, r1, clear, f)
 		tries += 1
 		local a, r = rand(0, math.pi * 2), rand(r0, r1)
 		local x, z = math.cos(a) * r, math.sin(a) * r
-		local ok = not (math.abs(x) < 11 and z > 0)
+		local ok = not (math.abs(x) < 11 and z > 0) and not (x > 8 and x < 24 and z > 30 and z < 50) -- the way in, and the launch pad
 		for _, c in clear or {} do
 			if x > c[1] and x < c[2] and z > c[3] and z < c[4] then ok = false end
 		end
@@ -291,6 +398,34 @@ function B:scatter(n, r0, r1, clear, f)
 			done += 1
 		end
 	end
+end
+-- a soft green edge: grass, flowers and vines that hang over the side
+function B:rim(r, c, n, colours)
+	for i = 1, n do
+		local a, d = i / n * 6.283 + rand(-0.06, 0.06), r * rand(0.86, 0.94)
+		local x, z = math.cos(a) * d, math.sin(a) * d
+		if math.abs(x) < 13 and z > 0 then continue end
+		if i % 3 == 0 then
+			self:ball(x, -0.5, z, rand(1.6, 3), Kit.vary(c, 0.12), { m = "LeafyGrass", shadow = false })
+		elseif i % 3 == 1 then
+			for _ = 1, 3 do self:flower(x + rand(-1.6, 1.6), 0, z + rand(-1.6, 1.6), colours[math.floor(rand(1, #colours + 0.99))]) end
+		else
+			local long, s = rand(7, 17), self:sub(0, 0, 0, 90 - math.deg(a))
+			s:box(rand(-1, 1), -long, r * 0.985, 1, long, 0.35, Kit.shade(c, rand(-0.25, 0)), { m = "LeafyGrass", shadow = false })
+			s:box(rand(-2.4, 2.4), -long * 0.6, r * 0.99, 0.8, long * 0.6, 0.35, Kit.shade(c, rand(-0.15, 0.1)), { m = "LeafyGrass", shadow = false })
+		end
+	end
+end
+-- a glowing jellyfish, floating
+function B:jelly(x, y, z, s, c)
+	local g = self:sub(x, y, z):group("Jelly", { "Bob" })
+	g.p.PrimaryPart = g:blob(0, 0, 0, 7 * s, 5 * s, 7 * s, c, { m = "Glass", t = 0.25, shadow = false })
+	g:blob(0, 0.2 * s, 0, 4 * s, 3 * s, 4 * s, Kit.shade(c, 0.4), { m = "Neon", shadow = false })
+	for i = 0, 6 do
+		local a, h = i * 0.9, rand(5, 9) * s
+		g:box(math.cos(a) * 2.2 * s, -h - 1.2 * s, math.sin(a) * 2.2 * s, 0.35 * s, h, 0.35 * s, Kit.shade(c, 0.2), { m = "Neon", t = 0.35, shadow = false, rx = rand(-6, 6), rz = rand(-6, 6) })
+	end
+	Kit.light(g.p.PrimaryPart, c, 26, 1.2)
 end
 -- the way in: an arch with the island's name, and the pad where its game starts
 function B:gate(place, R)
@@ -317,9 +452,20 @@ function B:playPad(place, x, z, y)
 	self:cyl(x, y, z, 6.4, 0.5, "2b3f39", { solid = true })
 	self:cyl(x, y + 0.1, z, 5.9, 0.6, c, { m = "Neon", solid = true, n = "PadGlow" })
 	self:cyl(x, y + 0.2, z, 5, 0.65, Kit.shade(c, -0.6), { solid = true, n = "PadTop" })
+	-- a column of light, so the pad is found from the bridge
+	self:cone(x, y + 0.6, z, 5.6, 6.4, 16, 12, c, { m = "Neon", t = 0.8, flat = true, shadow = false, th = 0.1 })
 	local pad = self:box(x, y + 1, z, 9, 7, 9, c, { t = 1, n = "Play" })
 	pad.CanQuery = false
+	Kit.specks(pad, c, { rate = 10, life = 3, size = 0.6, speed = 3, slow = 1, spread = 20 })
+	if place.gold then
+		local gold = Instance.new("ProximityPrompt")
+		gold.Name, gold.ActionText, gold.ObjectText = "GoldPrompt", "Gold round", place.game
+		gold.HoldDuration, gold.MaxActivationDistance, gold.RequiresLineOfSight, gold.KeyboardKeyCode, gold.GamepadKeyCode = 0, 12, false, Enum.KeyCode.G, Enum.KeyCode.ButtonB
+		gold.UIOffset, gold.Exclusivity, gold.Enabled = Vector2.new(0, 84), Enum.ProximityPromptExclusivity.AlwaysShow, false
+		gold.Parent = pad
+	end
 	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name, prompt.Exclusivity = "PlayPrompt", Enum.ProximityPromptExclusivity.AlwaysShow
 	prompt.ActionText, prompt.ObjectText = "Play", place.game
 	prompt.HoldDuration, prompt.MaxActivationDistance, prompt.RequiresLineOfSight = 0, 12, false
 	prompt.Parent = pad

@@ -6,8 +6,8 @@ return function(Host)
 		return {}
 	end
 	function M.step(run, level, program)
-		local L = Host.Rules.RobotLevels[run.level]
-		if level ~= run.level or type(program) ~= "string" or #program < 1 or #program > L.slots or string.find(program, "[^FLRO]") then return end
+		local L = Host.Rules.levels(run.gold)[run.level]
+		if not L or level ~= run.level or type(program) ~= "string" or #program < 1 or #program > L.slots or string.find(program, "[^FLRO]") then return end
 		if string.find(program, "O") and not L.loop then return end
 		local now = os.clock()
 		if now - (run.last or 0) < 0.5 then return end
@@ -15,8 +15,8 @@ return function(Host)
 		local _, how = Host.Rules.robot(L, program)
 		if how == "goal" then
 			run.level += 1
-			Host.tell(run.player, "step", "solved", level, run.level > #Host.Rules.RobotLevels)
-			if run.level > #Host.Rules.RobotLevels then
+			Host.tell(run.player, "step", "solved", level, run.level > #Host.Rules.levels(run.gold))
+			if run.level > #Host.Rules.levels(run.gold) then
 				local tries = run.tries
 				run.limit = nil
 				task.delay(0.35 * 24, function() -- time for the robot to walk there on the player's screen

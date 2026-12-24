@@ -67,16 +67,14 @@ end
 
 ---------------------------------------------------------------- extra members on instances
 local slots = {} -- values the file format does not know
-local function store(i)
-	for k, s in slots do
-		if s.i == i then
-			if k > 8 then table.insert(slots, 1, table.remove(slots, k)) end -- the busy ones stay at the front
-			return s.v
-		end
+local function store(i) -- each instance that has some carries its number (an Instance cannot be a table key here)
+	local id = i:GetAttribute("SimId")
+	if not id then
+		id = #slots + 1
+		slots[id] = {}
+		i:SetAttribute("SimId", id)
 	end
-	local s = { i = i, v = {} }
-	table.insert(slots, s)
-	return s.v
+	return slots[id]
 end
 local function event(class, name)
 	roblox.implementProperty(class, name, function(self)
@@ -113,11 +111,27 @@ roblox.implementMethod("PVInstance", "PivotTo", function(self, cf)
 end)
 event("ProximityPrompt", "Triggered") event("RemoteEvent", "OnServerEvent") event("RemoteEvent", "OnClientEvent")
 event("Players", "PlayerAdded") event("Players", "PlayerRemoving") event("Player", "CharacterAdded")
-event("GuiButton", "Activated") event("GuiObject", "InputBegan") event("UserInputService", "InputBegan") event("UserInputService", "InputEnded")
+event("GuiButton", "Activated") event("GuiObject", "InputBegan") event("UserInputService", "InputBegan") event("UserInputService", "InputEnded") event("UserInputService", "JumpRequest")
 field("Player", "Character") field("Players", "LocalPlayer") field("Player", "DisplayName", "Player")
 roblox.implementProperty("Player", "UserId", function(self) return store(self).UserId or 1 end, function(self, v) store(self).UserId = v end)
 roblox.implementProperty("RunService", "Heartbeat", function() return heartbeat end)
 field("ProximityPromptService", "Enabled", true)
+field("Humanoid", "PlatformStand", false)
+field("ViewportFrame", "CurrentCamera") field("Workspace", "DistributedGameTime", 0)
+roblox.implementMethod("Workspace", "GetServerTimeNow", function() return 1000 + Sim.now end)
+local changed = {}
+roblox.implementMethod("Instance", "GetAttributeChangedSignal", function(self, name)
+	local s = signal()
+	table.insert(changed, { i = self, name = name, s = s, was = self:GetAttribute(name) })
+	return s
+end)
+heartbeat:Connect(function()
+	for _, c in changed do
+		local now = c.i:GetAttribute(c.name)
+		if now ~= c.was then c.was = now c.s:Fire() end
+	end
+end)
+event("Instance", "Destroying")
 roblox.implementMethod("RemoteEvent", "FireClient", function(self, player, ...)
 	table.insert(Sim.sent, { player = player, args = table.pack(...) })
 	if Sim.client == player then self.OnClientEvent:Fire(...) end
@@ -179,7 +193,10 @@ local loaded = {}
 local env = {}
 -- Lune cannot read a part's Position (the file format keeps only its CFrame), so here every `thing.Position` becomes __at(thing)
 function env.__at(x) return if typeof(x) == "Instance" and x:IsA("BasePart") then x.CFrame.Position else x.Position end
+-- nor a Humanoid's FloorMaterial: a pretend player stands on the ground unless its body says it is in the air
+function env.__floor(human) return if human.Parent:GetAttribute("InAir") then roblox.Enum.Material.Air else roblox.Enum.Material.Grass end
 local function readable(source)
+	source = source:gsub("human%.FloorMaterial", "__floor(human)"):gsub("human%.MoveDirection", "Vector3.zero")
 	local from = 1
 	while true do
 		local dot, last = source:find("%.Position%f[%W]", from)
@@ -220,7 +237,7 @@ end
 for k, v in { math = math, string = string, table = table, os = setmetatable({ clock = function() return Sim.now end }, { __index = os }), coroutine = coroutine, type = type, typeof = typeof, tostring = tostring, tonumber = tonumber, pairs = pairs, ipairs = ipairs, next = next, pcall = pcall, error = error, assert = assert, select = select, setmetatable = setmetatable, print = print, task = task, require = requireModule, Random = Random } do env[k] = v end
 env.pcall = pcall
 env.warn = function(...) table.insert(Sim.warnings, table.concat({ ... }, " ")) end
-for _, k in { "Instance", "Vector3", "Vector2", "CFrame", "Color3", "UDim", "UDim2", "Enum" } do env[k] = roblox[k] end
+for _, k in { "Instance", "Vector3", "Vector2", "CFrame", "Color3", "UDim", "UDim2", "Enum", "ColorSequence", "ColorSequenceKeypoint", "NumberSequence", "NumberSequenceKeypoint", "NumberRange" } do env[k] = roblox[k] end
 env.TweenInfo = { new = function(t) return { time = t or 1 } end }
 env.RaycastParams = { new = function() return {} end }
 

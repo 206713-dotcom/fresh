@@ -21,18 +21,20 @@ end
 Rules.PrimeRows = 12
 -- Twelve rows of three numbers, exactly one prime in each, slowly getting harder. No even numbers after the third row, and
 -- the tempting ones (51, 57, 87, 91) are left in on purpose.
-function Rules.primeRows(seed: number): { { number } }
+-- gold: every number is over 100, and none ends in 0, 2, 4, 5, 6 or 8.
+function Rules.primeRows(seed: number, gold: boolean?): { { number } }
 	local rng = Random.new(seed)
 	local rows = {}
 	for r = 1, Rules.PrimeRows do
 		local low, high = 2 + (r - 1) * 7, 14 + (r - 1) * 8
+		if gold then low, high = 101 + (r - 1) * 8, 141 + (r - 1) * 9 end
 		local row, primeAt = {}, rng:NextInteger(1, 3)
 		for c = 1, 3 do
 			local n
 			repeat
 				n = rng:NextInteger(low, high)
 			until Rules.isPrime(n) == (c == primeAt) and not table.find(row, n)
-				and (c == primeAt or r <= 3 or n % 2 == 1)
+				and (c == primeAt or (r <= 3 and not gold) or n % 2 == 1) and not (gold and n % 5 == 0)
 			row[c] = n
 		end
 		rows[r] = row
@@ -50,14 +52,15 @@ function Rules.knightMoves(square: number): { number }
 	end
 	return out
 end
-function Rules.knightDistance(from: number, to: number): number
+-- how many moves apart, going round any squares in `shut`; nil if there is no way
+function Rules.knightDistance(from: number, to: number, shut: { [number]: boolean }?): number?
 	local seen, edge, steps = { [from] = true }, { from }, 0
-	while true do
+	while #edge > 0 do
 		if seen[to] then return steps end
 		local nextEdge = {}
 		for _, s in edge do
 			for _, m in Rules.knightMoves(s) do
-				if not seen[m] then
+				if not seen[m] and not (shut and shut[m]) then
 					seen[m] = true
 					table.insert(nextEdge, m)
 				end
@@ -66,21 +69,35 @@ function Rules.knightDistance(from: number, to: number): number
 		edge = nextEdge
 		steps += 1
 	end
+	return nil
 end
--- Three stars to reach, 2, 3 and then 4 moves away from where the last one was.
-function Rules.knightRun(seed: number): { start: number, targets: { number }, best: number }
+-- Three stars to reach, 2, 3 and then 4 moves away from where the last one was. gold: 3, 4 and 4, with 14 guarded squares.
+export type Knight = { start: number, targets: { number }, best: number, shut: { number } }
+function Rules.knightRun(seed: number, gold: boolean?): Knight
 	local rng = Random.new(seed)
-	local at = rng:NextInteger(1, 64)
-	local run = { start = at, targets = {}, best = 9 }
-	for want = 2, 4 do
-		local fits = {}
-		for s = 1, 64 do
-			if Rules.knightDistance(at, s) == want then table.insert(fits, s) end
+	while true do
+		local at = rng:NextInteger(1, 64)
+		local run: Knight = { start = at, targets = {}, best = 0, shut = {} }
+		local shut = {}
+		while gold and #run.shut < 14 do
+			local s = rng:NextInteger(1, 64)
+			if s ~= at and not shut[s] then
+				shut[s] = true
+				table.insert(run.shut, s)
+			end
 		end
-		at = fits[rng:NextInteger(1, #fits)]
-		table.insert(run.targets, at)
+		for _, want in if gold then { 3, 4, 4 } else { 2, 3, 4 } do
+			local fits = {}
+			for s = 1, 64 do
+				if Rules.knightDistance(at, s, shut) == want then table.insert(fits, s) end
+			end
+			if #fits == 0 then break end
+			at = fits[rng:NextInteger(1, #fits)]
+			table.insert(run.targets, at)
+			run.best += want
+		end
+		if #run.targets == 3 then return run end
 	end
-	return run
 end
 
 ---------------------------------------------------------------- Code the Robot
@@ -95,6 +112,18 @@ Rules.RobotLevels = {
 	{ tip = "Only 5 steps this time! Repeat starts your steps again.", slots = 5, start = { 1, 1, 0 }, goal = { 5, 5 }, loop = true,
 		walls = { { 1, 3 }, { 2, 4 }, { 3, 5 }, { 3, 1 }, { 4, 2 }, { 5, 3 } }, answer = "FRFLO" },
 } :: { Level }
+-- the gold round
+Rules.GoldLevels = {
+	{ tip = "Up two, across one, again and again. 6 steps.", slots = 6, start = { 1, 1, 0 }, goal = { 3, 5 }, loop = true,
+		walls = { { 1, 4 }, { 2, 2 }, { 3, 3 }, { 4, 5 }, { 2, 6 }, { 3, 1 } }, answer = "FFRFLO" },
+	{ tip = "No Repeat here. Plan the whole way first.", slots = 11, start = { 1, 1, 0 }, goal = { 5, 5 },
+		walls = { { 1, 4 }, { 2, 2 }, { 4, 3 }, { 2, 4 }, { 4, 4 }, { 3, 1 } }, answer = "FFRFFLFFRFF" },
+	{ tip = "Now the long way is across. 6 steps, with Repeat.", slots = 6, start = { 1, 1, 0 }, goal = { 5, 4 }, loop = true,
+		walls = { { 1, 3 }, { 4, 2 }, { 2, 1 }, { 3, 4 }, { 6, 3 }, { 2, 3 } }, answer = "FRFFLO" },
+	{ tip = "Going left this time. Can you see the pattern?", slots = 7, start = { 6, 1, 0 }, goal = { 2, 5 }, loop = true,
+		walls = { { 6, 4 }, { 5, 2 }, { 3, 3 }, { 4, 6 }, { 5, 4 }, { 4, 2 } }, answer = "FFLFFRO" },
+} :: { Level }
+function Rules.levels(gold: boolean?): { Level } return if gold then Rules.GoldLevels else Rules.RobotLevels end
 local AHEAD = { [0] = { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } }
 -- Runs a program. Gives back every place the robot stood ({x, y, facing}) and how it ended: "goal", "wall" or "short".
 function Rules.robot(level: Level, program: string): ({ { number } }, string)
@@ -132,12 +161,12 @@ end
 
 ---------------------------------------------------------------- Perfect Pour
 -- Each flask turns pink at `turn` (0 to 1 of the flask) and fills at `rate` a second.
-function Rules.pours(seed: number): { { turn: number, rate: number } }
-	local rng = Random.new(seed)
+function Rules.pours(seed: number, gold: boolean?): { { turn: number, rate: number } }
+	local rng, fast = Random.new(seed), if gold then 2 else 1
 	return {
-		{ turn = rng:NextNumber(0.42, 0.62), rate = 0.16 },
-		{ turn = rng:NextNumber(0.35, 0.75), rate = 0.22 },
-		{ turn = rng:NextNumber(0.4, 0.85), rate = 0.3 },
+		{ turn = rng:NextNumber(0.42, 0.62), rate = 0.16 * fast },
+		{ turn = rng:NextNumber(0.35, 0.75), rate = 0.22 * fast },
+		{ turn = rng:NextNumber(0.4, 0.85), rate = 0.3 * fast },
 	}
 end
 function Rules.pourScore(turn: number, poured: number): number
