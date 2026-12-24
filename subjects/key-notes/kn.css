@@ -69,6 +69,8 @@ body::before { background: linear-gradient(180deg, color-mix(in srgb, var(--hue)
 @media (min-width: 1000px) {
   .kn-areas { grid-template-columns: repeat(5, minmax(0, 1fr)); } .kn-area { grid-column: 1 / -1; } .kn-area[data-n="3"]:not(:last-child) { grid-column: span 3; } .kn-area[data-n="2"] { grid-column: span 2; }
   .kn-tiles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .kn-tiles .kn-drawer.kn-drawer { grid-column: auto; } .kn-plate { flex-wrap: wrap; gap: 0 10px; min-height: 66px; align-content: center; }
+  /* nine languages: five, then four, so no plate is squeezed */
+  [data-n="9"] .kn-tiles { grid-auto-flow: row; grid-template-columns: repeat(20, minmax(0, 1fr)); } [data-n="9"] .kn-tiles .kn-drawer.kn-drawer { grid-column: span 4; } [data-n="9"] .kn-tiles .kn-drawer.kn-drawer:nth-child(n+6) { grid-column: span 5; }
 }
 .kn-areas.is-found .kn-area { grid-column: 1 / -1; } .kn-areas.is-found .kn-tiles { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); } .kn-areas.is-found .kn-drawer.kn-drawer { grid-column: auto; }
 
