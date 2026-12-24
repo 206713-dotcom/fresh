@@ -230,7 +230,7 @@ $n$ red and $n$ blue points are given, no three on a line. Prove that you can jo
 Step 1. There are finitely many ways to pair them up. Take the one with the smallest total length.
 Step 2. Assume two segments $R_1B_1$ and $R_2B_2$ cross at $X$. Swap partners: $R_1B_2$ and $R_2B_1$.
 Step 3. By the triangle inequality $R_1B_2<R_1X+XB_2$ and $R_2B_1<R_2X+XB_1$. So the new total is smaller. Contradiction. So nothing crosses.
-!fig {"t":"graph","h":380,"size":9,"nodes":[{"x":-170,"y":-90,"col":"rose","lab":"R₁"},{"x":-170,"y":90,"col":"rose","lab":"R₂","ly":28},{"x":170,"y":-90,"col":"blue","lab":"B₂"},{"x":170,"y":90,"col":"blue","lab":"B₁","ly":28}],"edges":[{"a":0,"b":3,"col":"dim","dash":1},{"a":1,"b":2,"col":"dim","dash":1},{"a":0,"b":2,"col":"gold","t":1.6},{"a":1,"b":3,"col":"gold","t":1.6}],"play":1,"end":3.5} | Uncrossing makes the total shorter. So the shortest pairing has no crossing.
+!fig {"t":"graph","h":380,"size":7,"nodes":[{"x":-170,"y":-90,"col":"rose","lab":"R₁"},{"x":-170,"y":90,"col":"rose","lab":"R₂","ly":28},{"x":170,"y":-90,"col":"blue","lab":"B₂"},{"x":170,"y":90,"col":"blue","lab":"B₁","ly":28}],"edges":[{"a":0,"b":3,"col":"dim","dash":1},{"a":1,"b":2,"col":"dim","dash":1},{"a":0,"b":2,"col":"gold","t":1.6},{"a":1,"b":3,"col":"gold","t":1.6}],"play":1,"end":3.5} | Uncrossing makes the total shorter. So the shortest pairing has no crossing.
 ### Worked example 6: a tournament has a king
 In a tournament every pair plays once, and there are no draws. Prove that there is a team $K$ such that every other team was beaten by $K$ or by a team that $K$ beat.
 Step 1. Let $K$ be a team with the most wins, $w$.

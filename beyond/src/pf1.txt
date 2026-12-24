@@ -543,7 +543,7 @@ Step 3. The longest distance inside a unit square is its diagonal, $\sqrt2$.
 ### Worked example 5: six people at a party
 Any two people either know each other or they do not. Prove that among any 6 people there are 3 who all know each other, or 3 who are all strangers.
 !lab party
-Step 1. Pick one person, $A$. The other five are holes and pigeons at once: each is a friend or a stranger of $A$. By the general version, at least 3 are of the same kind, say friends $B,C,D$.
+Step 1. Pick one person, $A$. The other five people are the pigeons, and there are two holes: friend of $A$, stranger to $A$. By the general version, at least 3 are of the same kind, say friends $B,C,D$.
 Step 2. If two of $B,C,D$ know each other, they and $A$ are three friends.
 Step 3. If no two of them know each other, $B,C,D$ are three strangers. (If the three were strangers of $A$, the same argument works with the words swapped.)
 !fig {"t":"graph","h":430,"ring":6,"r":160,"labs":["A","B","C","D","E","F"],"size":19,"full":1,"edges":[{"a":0,"b":1,"col":"rose","t":0.6},{"a":0,"b":2,"col":"rose","t":1.2},{"a":0,"b":3,"col":"rose","t":1.8},{"a":1,"b":2,"col":"blue","t":3},{"a":2,"b":3,"col":"blue","t":3.6},{"a":1,"b":3,"col":"blue","t":4.2}],"play":1,"end":6} | A knows B, C and D (rose). If those three are strangers to each other, the blue triangle is there.

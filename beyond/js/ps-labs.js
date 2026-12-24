@@ -30,7 +30,7 @@
   function trominoLab(el) {
     let k = 3, hole = [2, 5]; const F = frame(el, 'One square missing', 'Tap any square to take it away. The board is cut into four, one L goes in the middle, and each quarter is the same problem again.', id => slider(id + 'k', 'Size: 2 to the power k, k =', 1, 5, 1, 3) + btns(['play', 'Show it step by step']));
     const S = () => Math.min(B.w - 20, B.h - 20) / 2 ** k, B = board(F.canvas, (g, w, h, t) => { ITEMS.tromino(g, { k, hole, s: S(), cx: w / 2, cy: h / 2, wait: .4, per: 1.3 }, 1, B.on ? t : 99); if (B.on && t > .4 + k * 1.3 + 1) setTimeout(() => B.stop(), 0); }, .8);
-    function upd() { const n = 2 ** k; F.read.innerHTML = `${n} × ${n} squares, one missing: ${n * n - 1} = 3 × <b>${(n * n - 1) / 3}</b> L-shapes.`; B.draw(); }
+    function upd() { const n = 2 ** k; $('#' + F.uid + 'k-v', el).textContent = k; F.read.innerHTML = `${n} × ${n} squares, one missing: ${n * n - 1} = 3 × <b>${(n * n - 1) / 3}</b> L-shapes.`; B.draw(); }
     tap(F.canvas, (x, y) => { const s = S(), n = 2 ** k, c = Math.floor((x - B.w / 2) / s + n / 2), r = Math.floor((y - B.h / 2) / s + n / 2); if (r < 0 || c < 0 || r >= n || c >= n) return; hole = [r, c]; if (B.on) B.stop(); upd(); });
     $('#' + F.uid + 'k', el).addEventListener('input', e => { k = +e.target.value; const n = 2 ** k; hole = hole.map(v => Math.min(v, n - 1)); if (B.on) B.stop(); upd(); });
     F.ctl.addEventListener('click', e => { if (e.target.closest('[data-do]') && !L.STILL) B.play(); }); upd(); return () => B.destroy();

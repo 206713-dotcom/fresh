@@ -1,1 +1,2586 @@
-{"part":"proof-b","films":[]}
+{
+ "part": "proof-b",
+ "films": [
+  {
+   "lecture": "pf-3-1",
+   "title": "Invariants",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Invariants",
+     "sub": "Find the one thing that does not change",
+     "t": "flips",
+     "s": 48,
+     "up": "U",
+     "down": "D",
+     "cx": 700,
+     "cy": 270,
+     "seq": [
+      {
+       "v": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "v": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "at": 1
+      },
+      {
+       "v": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+       ],
+       "at": 2
+      },
+      {
+       "v": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+       ],
+       "at": 3
+      }
+     ],
+     "say": "Seven cups stand on a table. In every move, you turn over exactly four of them. Can you get all seven upside down? You can try all evening. Or you can find the one thing that never changes."
+    },
+    {
+     "kind": "la",
+     "h": "Watch the number that stand up",
+     "t": "flips",
+     "side": [
+      "$7,3,3,5,\\dots$",
+      "Always odd"
+     ],
+     "s": 62,
+     "up": "U",
+     "down": "D",
+     "sat": [
+      2,
+      5
+     ],
+     "seq": [
+      {
+       "v": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "lab": "7 up"
+      },
+      {
+       "v": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "at": 1,
+       "lab": "3 up"
+      },
+      {
+       "v": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+       ],
+       "at": 2,
+       "lab": "3 up"
+      },
+      {
+       "v": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+       ],
+       "at": 3.4,
+       "lab": "5 up"
+      }
+     ],
+     "say": "Seven stand up at the start. Turn four, and three are left. Turn four again, and maybe it's three once more, or five, or one. Do you see it? Seven, three, five, one. They're all odd."
+    },
+    {
+     "kind": "equation",
+     "h": "Why it stays odd",
+     "lines": [
+      "a\\text{ go down},\\;4-a\\text{ go up}",
+      "\\text{change}=-a+(4-a)=4-2a",
+      "\\text{always even}"
+     ],
+     "say": "Is that luck? Say that some of your four cups were standing, and the others weren't. The standing ones go down, and the others come up. Work out the change, and it's four minus twice something. That's even. Odd plus even stays odd."
+    },
+    {
+     "kind": "list",
+     "h": "So it's impossible",
+     "items": [
+      "Start: $7$ up, odd",
+      "Target: $0$ up, even",
+      "You never get from odd to even"
+     ],
+     "say": "Now compare. You start at seven, which is odd. You want to reach nought, which is even. But no move ever takes you from odd to even. So nobody will ever do it, however long they try. We call that an invariant: something that every move leaves alone."
+    },
+    {
+     "k": "q",
+     "q": "Six cups stand up, and each move turns exactly four. Does the same argument show that it is impossible?",
+     "qn": "Now take six cups, and turn exactly four each time. Does the same argument show that it's impossible?",
+     "o": [
+      "Yes",
+      "No: $6$ is even, and so is $0$",
+      "Yes, because $6$ is not a multiple of $4$"
+     ],
+     "c": 1,
+     "a": "No: $6$ is even, and so is $0$",
+     "w": [
+      "Start and target agree, so the invariant forbids nothing",
+      "And three moves do it"
+     ],
+     "an": "No. Six is even and nought is even, so there's nothing in the way. In fact, three moves are enough. An invariant can say never. It can't say yes."
+    },
+    {
+     "kind": "la",
+     "h": "Rub out two numbers",
+     "t": "flips",
+     "side": [
+      "Rub out $a$ and $b$",
+      "Write $|a-b|$",
+      "Can the last one be $0$?"
+     ],
+     "s": 46,
+     "sat": [
+      1,
+      1.5,
+      3
+     ],
+     "seq": [
+      {
+       "v": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      },
+      {
+       "v": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "·",
+        "1"
+       ],
+       "at": 2,
+       "lab": "10 and 9 become 1"
+      },
+      {
+       "v": [
+        "1",
+        "·",
+        "5",
+        "4",
+        "5",
+        "6",
+        "7",
+        "·",
+        "·",
+        "1"
+       ],
+       "at": 4,
+       "lab": "8 and 3 become 5"
+      }
+     ],
+     "say": "The numbers one to ten are on the board. Rub out any two, and write down their difference. Keep going until one number is left. Can that last number be nought? Here's one way it might begin."
+    },
+    {
+     "kind": "equation",
+     "h": "Watch the sum",
+     "lines": [
+      "a+b\\;\\to\\;|a-b|",
+      "(a+b)-|a-b|=2\\cdot\\text{the smaller one}",
+      "1+2+\\dots+10=55"
+     ],
+     "say": "What happens to the sum of all the numbers? It drops by twice the smaller one, so it drops by something even. It starts at fifty-five, which is odd. So it stays odd right to the end, and the last number can't be nought."
+    },
+    {
+     "k": "q",
+     "q": "Now the numbers $1$ to $20$ are on the board. What do you know about the last number?",
+     "qn": "Now the numbers one to twenty are on the board. What do you know about the last number?",
+     "o": [
+      "It is odd",
+      "It is even",
+      "Nothing"
+     ],
+     "c": 1,
+     "a": "It is even",
+     "w": [
+      "$1+2+\\dots+20=210$",
+      "The sum stays even"
+     ],
+     "an": "It's even. The sum is two hundred and ten, and it stays even all the way down. You don't know which even number it is, but you do know that much."
+    },
+    {
+     "kind": "la",
+     "h": "Three colours of chameleons",
+     "t": "holes",
+     "side": [
+      "$13$ grey, $15$ brown, $17$ green",
+      "Differences change by $0$ or $3$",
+      "Modulo $3$ nothing changes"
+     ],
+     "boxes": 3,
+     "labs": [
+      "13 grey",
+      "15 brown",
+      "17 green"
+     ],
+     "w": 480,
+     "bh": 200,
+     "br": 13,
+     "hot": 99,
+     "sat": [
+      0,
+      4,
+      5
+     ],
+     "balls": [
+      {
+       "b": 0,
+       "col": "dim",
+       "t": 0.3
+      },
+      {
+       "b": 0,
+       "col": "dim",
+       "t": 0.33
+      },
+      {
+       "b": 0,
+       "col": "dim",
+       "t": 0.36
+      },
+      {
+       "b": 0,
+       "col": "dim",
+       "t": 0.39
+      },
+      {
+       "b": 0,
+       "col": "dim",
+       "t": 0.42
+      },
+      {
+       "b": 0,
+       "col": "dim",
+       "t": 0.45
+      },
+      {
+       "b": 0,
+       "col": "dim",
+       "t": 0.48
+      },
+      {
+       "b": 0,
+       "col": "dim",
+       "t": 0.51
+      },
+      {
+       "b": 0,
+       "col": "dim",
+       "t": 0.54
+      },
+      {
+       "b": 0,
+       "col": "dim",
+       "t": 0.57
+      },
+      {
+       "b": 0,
+       "col": "dim",
+       "t": 0.6
+      },
+      {
+       "b": 0,
+       "col": "dim",
+       "t": 0.63
+      },
+      {
+       "b": 0,
+       "col": "dim",
+       "t": 0.66
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 0.7
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 0.73
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 0.76
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 0.79
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 0.82
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 0.85
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 0.88
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 0.91
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 0.94
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 0.97
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 1.0
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 1.03
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 1.06
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 1.09
+      },
+      {
+       "b": 1,
+       "col": "gold",
+       "t": 1.12
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.1
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.13
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.16
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.19
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.22
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.25
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.28
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.31
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.34
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.37
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.4
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.43
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.46
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.49
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.52
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.55
+      },
+      {
+       "b": 2,
+       "col": "green",
+       "t": 1.58
+      }
+     ],
+     "say": "On an island there are grey, brown and green chameleons. When two of different colours meet, both change to the third colour. Can they all end up the same? Watch the differences between the groups. They change by nought or by three. So look at remainders."
+    },
+    {
+     "kind": "equation",
+     "h": "Never one colour",
+     "lines": [
+      "13-15\\equiv1,\\quad15-17\\equiv1,\\quad17-13\\equiv1\\pmod3",
+      "\\text{one colour: two groups are }0,\\text{ difference }0"
+     ],
+     "say": "If everybody had the same colour, the other two groups would be empty. Their difference would be nought. But every difference here leaves one when you divide by three, and that never changes. So it can't happen, not in a thousand years."
+    },
+    {
+     "kind": "la",
+     "h": "Things that only go one way",
+     "t": "numline",
+     "side": [
+      "Whole numbers, going down",
+      "Never below $0$",
+      "So it must stop"
+     ],
+     "a": 0,
+     "b": 10,
+     "step": 1,
+     "w": 480,
+     "sat": [
+      0,
+      1,
+      2
+     ],
+     "hops": [
+      {
+       "from": 10,
+       "to": 7,
+       "at": 0.3
+      },
+      {
+       "from": 7,
+       "to": 6,
+       "at": 0.8
+      },
+      {
+       "from": 6,
+       "to": 2,
+       "at": 1.2
+      },
+      {
+       "from": 2,
+       "to": 0,
+       "at": 1.7,
+       "col": "rose"
+      }
+     ],
+     "say": "Sometimes nothing stays the same, but something always goes down. A whole number that keeps going down, and can't go below nought, has to stop. So your game must end. That's how you prove that something can't go on for ever."
+    },
+    {
+     "k": "q",
+     "q": "You break a chocolate bar with $48$ squares, one piece at a time, until all squares are single. How many breaks?",
+     "qn": "You break a chocolate bar with forty-eight squares, one piece at a time, until every square is on its own. How many breaks do you need?",
+     "o": [
+      "It depends how you do it",
+      "$47$",
+      "$48$"
+     ],
+     "c": 1,
+     "a": "$47$",
+     "w": [
+      "Every break makes exactly one more piece",
+      "From $1$ piece to $48$"
+     ],
+     "an": "Forty-seven, and it doesn't matter how you do it. Every break gives you exactly one more piece. You go from one piece to forty-eight. That's it."
+    },
+    {
+     "kind": "list",
+     "h": "Where to look",
+     "items": [
+      "Odd or even",
+      "The remainder of a sum",
+      "A colour",
+      "The product, or the number of minus signs"
+     ],
+     "say": "So what should you look for? Try odd or even first, because it costs nothing. Then try the sum, and its remainder when you divide by three or by nine. Then colours. And if there are plus and minus signs, try the product."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Every move leaves it alone",
+      "Different at the start and the end: impossible",
+      "Equal: you still know nothing"
+     ],
+     "say": "Find what every move leaves alone. If the start and the target don't agree, you're done, and it can't be reached. But if they do agree, don't celebrate yet. Then you have to go and find a way."
+    }
+   ]
+  },
+  {
+   "lecture": "pf-3-2",
+   "title": "Colouring and tiling",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Colouring and tiling",
+     "sub": "Paint the board, and the answer jumps out",
+     "t": "board",
+     "n": 8,
+     "chess": 1,
+     "out": [
+      [
+       0,
+       0
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "s": 42,
+     "cx": 745,
+     "cy": 280,
+     "tiles": [
+      {
+       "cells": [
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "at": 2
+      },
+      {
+       "cells": [
+        [
+         3,
+         4
+        ],
+        [
+         4,
+         4
+        ]
+       ],
+       "at": 2.3
+      },
+      {
+       "cells": [
+        [
+         5,
+         1
+        ],
+        [
+         6,
+         1
+        ]
+       ],
+       "at": 2.6
+      },
+      {
+       "cells": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         6
+        ]
+       ],
+       "at": 2.9
+      }
+     ],
+     "say": "Take a chessboard and cut off two opposite corners. Sixty-two squares are left. You've got thirty-one dominoes, and each one covers two squares. So it should just fit. Shouldn't it?"
+    },
+    {
+     "kind": "la",
+     "h": "Try it first",
+     "t": "board",
+     "side": [
+      "$62$ squares",
+      "$31$ dominoes",
+      "And yet …"
+     ],
+     "n": 8,
+     "s": 48,
+     "out": [
+      [
+       0,
+       0
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "sat": [
+      0,
+      0.5,
+      2
+     ],
+     "tiles": [
+      {
+       "cells": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ],
+       "at": 0.23,
+       "col": "blue"
+      },
+      {
+       "cells": [
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ],
+       "at": 0.27,
+       "col": "green"
+      },
+      {
+       "cells": [
+        [
+         1,
+         4
+        ],
+        [
+         1,
+         5
+        ]
+       ],
+       "at": 0.32,
+       "col": "violet"
+      },
+      {
+       "cells": [
+        [
+         1,
+         6
+        ],
+        [
+         1,
+         7
+        ]
+       ],
+       "at": 0.36,
+       "col": "gold"
+      },
+      {
+       "cells": [
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ]
+       ],
+       "at": 0.41,
+       "col": "green"
+      },
+      {
+       "cells": [
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         3
+        ]
+       ],
+       "at": 0.45,
+       "col": "violet"
+      },
+      {
+       "cells": [
+        [
+         2,
+         4
+        ],
+        [
+         2,
+         5
+        ]
+       ],
+       "at": 0.5,
+       "col": "gold"
+      },
+      {
+       "cells": [
+        [
+         2,
+         6
+        ],
+        [
+         2,
+         7
+        ]
+       ],
+       "at": 0.55,
+       "col": "blue"
+      },
+      {
+       "cells": [
+        [
+         3,
+         0
+        ],
+        [
+         3,
+         1
+        ]
+       ],
+       "at": 0.59,
+       "col": "violet"
+      },
+      {
+       "cells": [
+        [
+         3,
+         2
+        ],
+        [
+         3,
+         3
+        ]
+       ],
+       "at": 0.64,
+       "col": "gold"
+      },
+      {
+       "cells": [
+        [
+         3,
+         4
+        ],
+        [
+         3,
+         5
+        ]
+       ],
+       "at": 0.68,
+       "col": "blue"
+      },
+      {
+       "cells": [
+        [
+         3,
+         6
+        ],
+        [
+         3,
+         7
+        ]
+       ],
+       "at": 0.72,
+       "col": "green"
+      },
+      {
+       "cells": [
+        [
+         4,
+         0
+        ],
+        [
+         4,
+         1
+        ]
+       ],
+       "at": 0.77,
+       "col": "gold"
+      },
+      {
+       "cells": [
+        [
+         4,
+         2
+        ],
+        [
+         4,
+         3
+        ]
+       ],
+       "at": 0.82,
+       "col": "blue"
+      },
+      {
+       "cells": [
+        [
+         4,
+         4
+        ],
+        [
+         4,
+         5
+        ]
+       ],
+       "at": 0.86,
+       "col": "green"
+      },
+      {
+       "cells": [
+        [
+         4,
+         6
+        ],
+        [
+         4,
+         7
+        ]
+       ],
+       "at": 0.91,
+       "col": "violet"
+      },
+      {
+       "cells": [
+        [
+         5,
+         0
+        ],
+        [
+         5,
+         1
+        ]
+       ],
+       "at": 0.95,
+       "col": "blue"
+      },
+      {
+       "cells": [
+        [
+         5,
+         2
+        ],
+        [
+         5,
+         3
+        ]
+       ],
+       "at": 0.99,
+       "col": "green"
+      },
+      {
+       "cells": [
+        [
+         5,
+         4
+        ],
+        [
+         5,
+         5
+        ]
+       ],
+       "at": 1.04,
+       "col": "violet"
+      },
+      {
+       "cells": [
+        [
+         5,
+         6
+        ],
+        [
+         5,
+         7
+        ]
+       ],
+       "at": 1.08,
+       "col": "gold"
+      },
+      {
+       "cells": [
+        [
+         6,
+         0
+        ],
+        [
+         6,
+         1
+        ]
+       ],
+       "at": 1.13,
+       "col": "green"
+      },
+      {
+       "cells": [
+        [
+         6,
+         2
+        ],
+        [
+         6,
+         3
+        ]
+       ],
+       "at": 1.18,
+       "col": "violet"
+      },
+      {
+       "cells": [
+        [
+         6,
+         4
+        ],
+        [
+         6,
+         5
+        ]
+       ],
+       "at": 1.22,
+       "col": "gold"
+      },
+      {
+       "cells": [
+        [
+         6,
+         6
+        ],
+        [
+         6,
+         7
+        ]
+       ],
+       "at": 1.26,
+       "col": "blue"
+      },
+      {
+       "cells": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ],
+       "at": 1.2,
+       "col": "gold"
+      },
+      {
+       "cells": [
+        [
+         0,
+         3
+        ],
+        [
+         0,
+         4
+        ]
+       ],
+       "at": 1.25,
+       "col": "blue"
+      },
+      {
+       "cells": [
+        [
+         0,
+         5
+        ],
+        [
+         0,
+         6
+        ]
+       ],
+       "at": 1.3,
+       "col": "green"
+      },
+      {
+       "cells": [
+        [
+         7,
+         0
+        ],
+        [
+         7,
+         1
+        ]
+       ],
+       "at": 1.35,
+       "col": "violet"
+      },
+      {
+       "cells": [
+        [
+         7,
+         2
+        ],
+        [
+         7,
+         3
+        ]
+       ],
+       "at": 1.4,
+       "col": "gold"
+      },
+      {
+       "cells": [
+        [
+         7,
+         4
+        ],
+        [
+         7,
+         5
+        ]
+       ],
+       "at": 1.45,
+       "col": "blue"
+      }
+     ],
+     "marks": [
+      {
+       "r": 0,
+       "c": 7,
+       "s": "?",
+       "col": "rose",
+       "at": 1.6
+      },
+      {
+       "r": 7,
+       "c": 6,
+       "s": "?",
+       "col": "rose",
+       "at": 1.6
+      }
+     ],
+     "say": "You start laying dominoes, and it goes well for a while. Then two squares are left, and they're never next to each other. You try again, and the same thing happens. After the tenth time, you begin to wonder whether something's stopping you."
+    },
+    {
+     "kind": "la",
+     "h": "Now look at the colours",
+     "t": "board",
+     "n": 8,
+     "chess": 1,
+     "out": [
+      [
+       0,
+       0
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "s": 48,
+     "side": [
+      "Every domino: $1$ light, $1$ dark",
+      "So always equally many"
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "tiles": [
+      {
+       "cells": [
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "at": 1
+      },
+      {
+       "cells": [
+        [
+         3,
+         4
+        ],
+        [
+         4,
+         4
+        ]
+       ],
+       "at": 1.3
+      },
+      {
+       "cells": [
+        [
+         5,
+         1
+        ],
+        [
+         6,
+         1
+        ]
+       ],
+       "at": 1.6
+      },
+      {
+       "cells": [
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         6
+        ]
+       ],
+       "at": 1.9
+      }
+     ],
+     "say": "Put the colours back. Wherever you lay a domino, it covers one light square and one dark one. It can't do anything else, because neighbours always differ. So dominoes always cover the same number of light and dark."
+    },
+    {
+     "k": "q",
+     "q": "Two opposite corners of a chessboard are missing. What is true about their colours?",
+     "qn": "Two opposite corners are missing. What do you know about their colours?",
+     "o": [
+      "One is light, one is dark",
+      "They have the same colour",
+      "It depends on the board"
+     ],
+     "c": 1,
+     "a": "They have the same colour",
+     "w": [
+      "From one corner to the other: $7+7=14$ steps",
+      "After an even number of steps you are back on the same colour"
+     ],
+     "an": "They've got the same colour. Go from one to the other, step by step. That's fourteen steps, and after an even number of steps you're back on the colour where you started."
+    },
+    {
+     "kind": "equation",
+     "h": "And that's the end of it",
+     "lines": [
+      "32-2=30\\text{ of one colour}",
+      "32\\text{ of the other}",
+      "\\text{dominoes need }31\\text{ and }31"
+     ],
+     "say": "So you've got thirty squares of one colour and thirty-two of the other. Dominoes would need thirty-one of each. It's impossible, and nobody ever has to try again. One word did it. Colour."
+    },
+    {
+     "kind": "compare",
+     "h": "What a colouring can do",
+     "left": {
+      "title": "It can forbid",
+      "items": [
+       "Colours don't match: impossible",
+       "For every way of laying the tiles"
+      ]
+     },
+     "right": {
+      "title": "It can't promise",
+      "items": [
+       "Colours match: maybe",
+       "You still have to find a tiling"
+      ]
+     },
+     "say": "Be careful, though. If the colours don't match, you know it's impossible. If they do match, you know nothing yet. Then you have to show how it's done, with a real tiling. Forbidding and building are two different jobs."
+    },
+    {
+     "kind": "la",
+     "h": "A new shape: the T",
+     "t": "board",
+     "n": 6,
+     "s": 62,
+     "chess": 1,
+     "side": [
+      "$3$ of one colour, $1$ of the other",
+      "Both are odd"
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "tiles": [
+      {
+       "cells": [
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         2
+        ]
+       ],
+       "at": 1,
+       "col": "gold"
+      },
+      {
+       "cells": [
+        [
+         3,
+         3
+        ],
+        [
+         4,
+         3
+        ],
+        [
+         5,
+         3
+        ],
+        [
+         4,
+         4
+        ]
+       ],
+       "at": 2,
+       "col": "blue"
+      }
+     ],
+     "say": "Now try T-shapes. Put one on the chessboard, and it covers three of one colour and one of the other. Turn it, or move it, and that's still true. So a T always covers an odd number of light squares."
+    },
+    {
+     "k": "q",
+     "q": "Can $25$ T-shapes cover a $10\\times10$ board?",
+     "qn": "Can twenty-five T-shapes cover a board that's ten by ten?",
+     "o": [
+      "Yes, $25\\cdot4=100$",
+      "No: $25$ odd numbers add up to an odd number"
+     ],
+     "c": 1,
+     "a": "No: $25$ odd numbers add up to an odd number",
+     "w": [
+      "There are $50$ light squares, an even number",
+      "$25$ odd numbers can't make $50$"
+     ],
+     "an": "No. Each T covers an odd number of light squares, and twenty-five odd numbers add up to something odd. But the board has fifty light squares. The area was fine. The colours weren't."
+    },
+    {
+     "kind": "la",
+     "h": "Two colours aren't always enough",
+     "t": "board",
+     "n": 10,
+     "s": 40,
+     "cols": [
+      [
+       "gold",
+       "blue",
+       "rose",
+       "green"
+      ],
+      [
+       "blue",
+       "rose",
+       "green",
+       "gold"
+      ],
+      [
+       "rose",
+       "green",
+       "gold",
+       "blue"
+      ],
+      [
+       "green",
+       "gold",
+       "blue",
+       "rose"
+      ]
+     ],
+     "side": [
+      "Four colours along the diagonals",
+      "Each tile: one of each",
+      "The board: $25,26,25,24$"
+     ],
+     "sat": [
+      2,
+      3,
+      5
+     ],
+     "tiles": [
+      {
+       "cells": [
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         4
+        ]
+       ],
+       "at": 3,
+       "col": "ink"
+      },
+      {
+       "cells": [
+        [
+         4,
+         7
+        ],
+        [
+         5,
+         7
+        ],
+        [
+         6,
+         7
+        ],
+        [
+         7,
+         7
+        ]
+       ],
+       "at": 3.5,
+       "col": "ink"
+      }
+     ],
+     "say": "What about straight tiles of four? On a chessboard, each covers two and two, and that's no help. So use four colours, painted along the diagonals. Now every straight tile takes one of each, whichever way it lies. So you'd need twenty-five of every colour. Count them, and you'll find twenty-six of one."
+    },
+    {
+     "kind": "la",
+     "h": "Change your seat",
+     "side": [
+      "$13$ of one colour, $12$ of the other",
+      "Everybody changes colour",
+      "$13$ people, $12$ desks"
+     ],
+     "sat": [
+      4,
+      4.5,
+      5
+     ],
+     "items": [
+      {
+       "t": "board",
+       "n": 5,
+       "s": 76,
+       "cx": 290,
+       "cy": 295,
+       "at": 0,
+       "cols": [
+        [
+         "gold",
+         "green"
+        ],
+        [
+         "green",
+         "gold"
+        ]
+       ]
+      }
+     ],
+     "say": "A classroom has five rows of five desks. Everybody has to move to the desk next to them, forwards, backwards, left or right. Can it work? Colour the desks. There are thirteen dark ones and twelve light ones, and everybody changes colour. So thirteen people want twelve desks."
+    },
+    {
+     "kind": "list",
+     "h": "Which colouring?",
+     "items": [
+      "Dominoes, moves by one step: chessboard",
+      "Straight tiles of $n$: $n$ colours on the diagonals",
+      "Square blocks: only every second row **and** column"
+     ],
+     "say": "How do you find the right paint? Start with the chessboard. For long straight tiles, take as many colours as the tile is long, along the diagonals. And if that says nothing, colour only some of the squares. You want every tile to behave the same way, wherever it lies."
+    },
+    {
+     "k": "q",
+     "q": "Dominoes are laid on an $8\\times8$ board with one light and one dark square missing. What do the colours tell you?",
+     "qn": "Now take away one light square and one dark square. What do the colours tell you?",
+     "o": [
+      "That it is always possible",
+      "That it is impossible",
+      "Nothing yet"
+     ],
+     "c": 2,
+     "a": "Nothing yet",
+     "w": [
+      "$31$ and $31$: nothing is forbidden",
+      "It **is** always possible, but that needs a construction"
+     ],
+     "an": "Nothing yet. Thirty-one and thirty-one match, so nothing's forbidden. It does turn out to be possible every time. But to prove that, you need a way to lay them, and you'll find one in the notes."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Paint so that every tile takes the same colours",
+      "Count the colours on the whole board",
+      "Compare. No match: impossible"
+     ],
+     "say": "Three steps, then. Paint the board so that every tile takes the same mix. Count the colours on the whole board. Compare. If they don't match, you've proved that something is impossible, and nobody had to try all the ways."
+    }
+   ]
+  },
+  {
+   "lecture": "pf-3-3",
+   "title": "The extremal principle",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The extremal principle",
+     "sub": "Start with the biggest one",
+     "t": "graph",
+     "size": 6,
+     "cx": 700,
+     "cy": 280,
+     "nodes": [
+      {
+       "x": -160,
+       "y": -90
+      },
+      {
+       "x": -120,
+       "y": 60
+      },
+      {
+       "x": -60,
+       "y": -140
+      },
+      {
+       "x": -40,
+       "y": 110
+      },
+      {
+       "x": 10,
+       "y": -30
+      },
+      {
+       "x": 60,
+       "y": -110
+      },
+      {
+       "x": 90,
+       "y": 40
+      },
+      {
+       "x": 120,
+       "y": 130
+      },
+      {
+       "x": 170,
+       "y": -60
+      },
+      {
+       "x": 30,
+       "y": 160
+      },
+      {
+       "x": -170,
+       "y": 150
+      },
+      {
+       "x": -95,
+       "y": -20
+      }
+     ],
+     "edges": [
+      {
+       "a": 4,
+       "b": 11,
+       "col": "gold",
+       "at": 2,
+       "dash": 1
+      },
+      {
+       "a": 2,
+       "b": 5,
+       "col": "rose",
+       "at": 3
+      }
+     ],
+     "say": "You've got a hundred points on a page and no idea where to begin. Here's a piece of advice that works far too often. Take the biggest. Or the smallest, or the closest, or the first. The extreme one always knows something the others don't."
+    },
+    {
+     "kind": "list",
+     "h": "What you get for free",
+     "items": [
+      "Choose the **largest** number $M$",
+      "Nothing else is larger",
+      "That is new information"
+     ],
+     "say": "Why does it help? If I hand you any number from a list, you know nothing about it. But if I hand you the largest one, you know that nothing beats it. You've learned something without doing any work. Now use it."
+    },
+    {
+     "kind": "la",
+     "h": "Every number is an average",
+     "t": "board",
+     "n": 5,
+     "s": 74,
+     "side": [
+      "Each number: the average of its neighbours",
+      "Look at the largest, $M$"
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "marks": [
+      {
+       "r": 2,
+       "c": 2,
+       "s": "M",
+       "col": "gold",
+       "at": 3,
+       "px": 30
+      },
+      {
+       "r": 1,
+       "c": 2,
+       "s": "?",
+       "col": "dim",
+       "at": 3.5
+      },
+      {
+       "r": 3,
+       "c": 2,
+       "s": "?",
+       "col": "dim",
+       "at": 3.5
+      },
+      {
+       "r": 2,
+       "c": 1,
+       "s": "?",
+       "col": "dim",
+       "at": 3.5
+      },
+      {
+       "r": 2,
+       "c": 3,
+       "s": "?",
+       "col": "dim",
+       "at": 3.5
+      }
+     ],
+     "say": "Here's a board with a number on each square. Every number is the average of its neighbours. What can the board look like? Don't start with just any square. Start with the largest number, and call it M."
+    },
+    {
+     "k": "q",
+     "q": "The largest number $M$ is the average of its neighbours. What are the neighbours?",
+     "qn": "So M is the largest number, and it's also the average of its neighbours. What are the neighbours?",
+     "o": [
+      "Some are bigger, some smaller",
+      "All equal to $M$",
+      "All smaller than $M$"
+     ],
+     "c": 1,
+     "a": "All equal to $M$",
+     "w": [
+      "None is bigger than $M$",
+      "If one were smaller, the average would be below $M$"
+     ],
+     "an": "They're all equal to M. None can be bigger. And if even one was smaller, the average would drop below M. So the neighbours are M, and their neighbours too, and it spreads over the whole board."
+    },
+    {
+     "kind": "la",
+     "h": "Water balloons",
+     "t": "graph",
+     "side": [
+      "Everybody throws at the nearest",
+      "The closest pair hit **each other**"
+     ],
+     "size": 9,
+     "sat": [
+      1,
+      4
+     ],
+     "nodes": [
+      {
+       "x": -190,
+       "y": -100
+      },
+      {
+       "x": -130,
+       "y": -60
+      },
+      {
+       "x": 60,
+       "y": -130
+      },
+      {
+       "x": 140,
+       "y": -60
+      },
+      {
+       "x": 20,
+       "y": 110
+      }
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "col": "gold",
+       "w": 6,
+       "at": 4
+      }
+     ],
+     "say": "An odd number of people stand in a field, and all the distances are different. At a signal, everybody throws a water balloon at the nearest person. Will somebody stay dry? Don't look at just anybody. Look at the two who are closest of all."
+    },
+    {
+     "kind": "la",
+     "h": "Take them away",
+     "t": "graph",
+     "side": [
+      "A pair hits each other: remove it",
+      "Still an odd number",
+      "One is left, and stays dry"
+     ],
+     "size": 9,
+     "sat": [
+      2,
+      3,
+      4
+     ],
+     "nodes": [
+      {
+       "x": -190,
+       "y": -100
+      },
+      {
+       "x": -130,
+       "y": -60
+      },
+      {
+       "x": 60,
+       "y": -130
+      },
+      {
+       "x": 140,
+       "y": -60
+      },
+      {
+       "x": 20,
+       "y": 110,
+       "col": "green"
+      }
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "col": "gold",
+       "w": 6,
+       "at": 0,
+       "off": 2.4
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "col": "blue",
+       "w": 6,
+       "at": 2.6
+      },
+      {
+       "a": 4,
+       "b": 3,
+       "col": "rose",
+       "dash": 1,
+       "at": 4
+      }
+     ],
+     "say": "Those two throw at each other. If anyone else hits one of them too, that's a wasted balloon, and somebody stays dry. If not, take the two away, and look at the rest. It's an odd number again. In the end, one person is alone, and nobody's left to throw."
+    },
+    {
+     "kind": "la",
+     "h": "No crossing roads",
+     "t": "graph",
+     "side": [
+      "Finitely many pairings",
+      "Take the **shortest** total"
+     ],
+     "size": 9,
+     "sat": [
+      3,
+      4
+     ],
+     "nodes": [
+      {
+       "x": -170,
+       "y": -110,
+       "col": "rose"
+      },
+      {
+       "x": -170,
+       "y": 20,
+       "col": "rose"
+      },
+      {
+       "x": -170,
+       "y": 140,
+       "col": "rose"
+      },
+      {
+       "x": 170,
+       "y": -110,
+       "col": "blue"
+      },
+      {
+       "x": 170,
+       "y": 20,
+       "col": "blue"
+      },
+      {
+       "x": 170,
+       "y": 140,
+       "col": "blue"
+      }
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 4,
+       "at": 1,
+       "col": "dim",
+       "off": 4
+      },
+      {
+       "a": 1,
+       "b": 5,
+       "at": 1.1,
+       "col": "dim",
+       "off": 4
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "at": 1.2,
+       "col": "dim",
+       "off": 4
+      },
+      {
+       "a": 0,
+       "b": 3,
+       "at": 4.3,
+       "col": "gold"
+      },
+      {
+       "a": 1,
+       "b": 4,
+       "at": 4.4,
+       "col": "gold"
+      },
+      {
+       "a": 2,
+       "b": 5,
+       "at": 4.5,
+       "col": "gold"
+      }
+     ],
+     "say": "Red houses and blue houses, the same number of each. Join them in pairs with straight roads, so that no two roads cross. Can you always do it? There are only so many ways to pair them. So take the one with the shortest total length."
+    },
+    {
+     "kind": "la",
+     "h": "Uncross two roads",
+     "t": "graph",
+     "side": [
+      "Two roads cross at $X$",
+      "Swap: both get shorter",
+      "Shorter than the shortest?"
+     ],
+     "size": 10,
+     "sat": [
+      1,
+      3,
+      5
+     ],
+     "nodes": [
+      {
+       "x": -170,
+       "y": -100,
+       "col": "rose"
+      },
+      {
+       "x": -170,
+       "y": 100,
+       "col": "rose"
+      },
+      {
+       "x": 170,
+       "y": -100,
+       "col": "blue"
+      },
+      {
+       "x": 170,
+       "y": 100,
+       "col": "blue"
+      }
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 3,
+       "col": "ink",
+       "at": 1
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "col": "ink",
+       "at": 1
+      },
+      {
+       "a": 0,
+       "b": 2,
+       "col": "gold",
+       "at": 2
+      },
+      {
+       "a": 1,
+       "b": 3,
+       "col": "gold",
+       "at": 2
+      }
+     ],
+     "arcs": [
+      {
+       "x": 0,
+       "y": 0,
+       "r": 16,
+       "col": "rose",
+       "at": 1.4,
+       "off": 9
+      }
+     ],
+     "say": "Why can't the shortest one have a crossing? Suppose two roads cross. Swap the partners, and the crossing's gone. Going straight is always shorter than going round by the crossing point. So the new total is shorter. But we already had the shortest. That can't be."
+    },
+    {
+     "k": "q",
+     "q": "In that proof, what was the extreme object?",
+     "qn": "In that proof, what was the extreme thing we chose?",
+     "o": [
+      "The longest road",
+      "The pairing with the smallest total length",
+      "The point where the roads cross"
+     ],
+     "c": 1,
+     "a": "The pairing with the smallest total length",
+     "w": [
+      "A crossing would let you make the total smaller",
+      "So the smallest total has no crossing"
+     ],
+     "an": "The pairing with the smallest total length. That's the trick. You choose something extreme, and then you show that any fault would make it even more extreme."
+    },
+    {
+     "kind": "equation",
+     "h": "The smallest counterexample",
+     "lines": [
+      "x^2+y^2=3z^2",
+      "x=3a,\\;y=3b,\\;z=3c",
+      "a^2+b^2=3c^2,\\quad c<z"
+     ],
+     "say": "This also works against numbers. Suppose this equation has a solution, and take the smallest one. Remainders by three force all three numbers to be multiples of three. Divide by three, and there's another solution, even smaller. But you had the smallest. So there never was one."
+    },
+    {
+     "kind": "compare",
+     "h": "Does the extreme one exist?",
+     "left": {
+      "title": "Yes",
+      "items": [
+       "Finitely many things",
+       "Positive whole numbers: a smallest"
+      ]
+     },
+     "right": {
+      "title": "Not always",
+      "items": [
+       "$1,\\tfrac12,\\tfrac13,\\dots$ has no smallest",
+       "Points without end"
+      ]
+     },
+     "say": "One warning. A finite collection always has a biggest and a smallest. And positive whole numbers always have a smallest. But one, a half, a third and so on has no smallest at all. So before you say take the smallest, make sure that there is one."
+    },
+    {
+     "k": "q",
+     "q": "Which of these sets has **no** smallest element?",
+     "qn": "Which of these sets has no smallest element?",
+     "o": [
+      "The primes",
+      "The positive fractions",
+      "All squares bigger than $1000$"
+     ],
+     "c": 1,
+     "a": "The positive fractions",
+     "w": [
+      "Half of a positive fraction is a smaller positive fraction",
+      "Sets of positive whole numbers always have a smallest"
+     ],
+     "an": "The positive fractions. Whichever one you pick, half of it is smaller. The other two are sets of whole numbers, and there you can always find the smallest."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "No order? Make one: biggest, closest, first",
+      "Say why it exists",
+      "Show that a fault would beat it"
+     ],
+     "say": "So when you're lost, ask who's the extreme one. Say why there is one. Then show that if anything was wrong, you could find something even more extreme. And if your proof never used that it was the biggest, you probably picked the wrong one."
+    }
+   ]
+  },
+  {
+   "lecture": "pf-3-4",
+   "title": "Finding a proof",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Finding a proof",
+     "sub": "What to do when you have no idea",
+     "t": "flips",
+     "s": 36,
+     "up": "●",
+     "down": "",
+     "cx": 735,
+     "cy": 270,
+     "seq": [
+      {
+       "v": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "v": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "at": 0.6
+      },
+      {
+       "v": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       "at": 1.2
+      },
+      {
+       "v": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       "at": 1.8
+      },
+      {
+       "v": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       "at": 2.6
+      }
+     ],
+     "say": "Every solution in a book looks as if it fell from the sky. It didn't. Somebody tried small cases, drew bad pictures, and threw most of it away. They just don't print that part. So let's talk about it."
+    },
+    {
+     "kind": "list",
+     "h": "Four questions for a blank page",
+     "items": [
+      "What is given, and what is asked?",
+      "What happens for small numbers?",
+      "What would the last step be?",
+      "Have I used everything?"
+     ],
+     "say": "When you stare at an empty page, ask four things. What exactly do they give me, and what do they want? What happens for small numbers? What would the very last step look like? And have I used everything they told me?"
+    },
+    {
+     "kind": "la",
+     "h": "A hundred lockers",
+     "t": "flips",
+     "side": [
+      "Student $1$: all",
+      "Student $2$: every second",
+      "Student $3$: every third"
+     ],
+     "s": 44,
+     "up": "●",
+     "down": "",
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "seq": [
+      {
+       "v": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "lab": "all shut"
+      },
+      {
+       "v": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "at": 1,
+       "lab": "student 1"
+      },
+      {
+       "v": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       "at": 2,
+       "lab": "student 2"
+      },
+      {
+       "v": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       "at": 3,
+       "lab": "student 3"
+      },
+      {
+       "v": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+       ],
+       "at": 4,
+       "lab": "student 4"
+      }
+     ],
+     "say": "A corridor has a hundred closed lockers. The first student opens them all. The second changes every second one. The third changes every third one, shut to open or open to shut. After a hundred students, which ones are open? Let's just try ten."
+    },
+    {
+     "k": "q",
+     "q": "After all ten students, the open lockers are $1$, $4$ and $9$. What do you guess?",
+     "qn": "After all ten students, lockers one, four and nine are open. What would you guess?",
+     "o": [
+      "The odd numbers",
+      "The squares",
+      "The primes"
+     ],
+     "c": 1,
+     "a": "The squares",
+     "w": [
+      "$1=1^2,\\;4=2^2,\\;9=3^2$",
+      "A guess is not a proof yet, but now you know what to prove"
+     ],
+     "an": "The squares. It's only a guess so far, but look at what it's worth. Two minutes ago you had no idea. Now you know what to prove."
+    },
+    {
+     "kind": "la",
+     "h": "Why the squares?",
+     "items": [
+      {
+       "t": "graph",
+       "size": 22,
+       "cx": 300,
+       "cy": 210,
+       "at": 0,
+       "nodes": [
+        {
+         "x": -215,
+         "y": 0,
+         "lab": "1",
+         "col": "gold"
+        },
+        {
+         "x": -129,
+         "y": 0,
+         "lab": "2",
+         "col": "gold"
+        },
+        {
+         "x": -43,
+         "y": 0,
+         "lab": "3",
+         "col": "gold"
+        },
+        {
+         "x": 43,
+         "y": 0,
+         "lab": "4",
+         "col": "gold"
+        },
+        {
+         "x": 129,
+         "y": 0,
+         "lab": "6",
+         "col": "gold"
+        },
+        {
+         "x": 215,
+         "y": 0,
+         "lab": "12",
+         "col": "gold"
+        }
+       ],
+       "arcs": [],
+       "edges": []
+      },
+      {
+       "t": "text",
+       "s": "12: three pairs",
+       "x": 300,
+       "y": 270,
+       "col": "dim",
+       "px": 20,
+       "al": "center",
+       "at": 2
+      },
+      {
+       "t": "graph",
+       "size": 22,
+       "cx": 300,
+       "cy": 370,
+       "at": 3,
+       "nodes": [
+        {
+         "x": -160,
+         "y": 0,
+         "lab": "1",
+         "col": "gold"
+        },
+        {
+         "x": -80,
+         "y": 0,
+         "lab": "2",
+         "col": "gold"
+        },
+        {
+         "x": 0,
+         "y": 0,
+         "lab": "4",
+         "col": "rose"
+        },
+        {
+         "x": 80,
+         "y": 0,
+         "lab": "8",
+         "col": "gold"
+        },
+        {
+         "x": 160,
+         "y": 0,
+         "lab": "16",
+         "col": "gold"
+        }
+       ],
+       "edges": []
+      },
+      {
+       "t": "text",
+       "s": "16: the 4 is its own partner",
+       "x": 300,
+       "y": 430,
+       "col": "dim",
+       "px": 20,
+       "al": "center",
+       "at": 4
+      }
+     ],
+     "side": [
+      "Locker $n$ changes once per divisor",
+      "Divisors come in pairs: $d\\cdot\\tfrac nd=n$",
+      "Odd number of them: only squares"
+     ],
+     "sat": [
+      0,
+      1,
+      4
+     ],
+     "say": "A locker changes once for every number that divides it. Divisors come in pairs, like three and four for twelve. So twelve has an even number of them, and it ends up shut. Sixteen is different. Four times four is sixteen, so the four is its own partner. That happens only for squares."
+    },
+    {
+     "kind": "equation",
+     "h": "Work backwards",
+     "lines": [
+      "\\text{left: }1",
+      "\\text{before: }2\\cdot(1+1)=4",
+      "\\text{before: }2\\cdot(4+1)=10",
+      "\\text{before: }2\\cdot(10+1)=22"
+     ],
+     "say": "Three sailors each take half of the coconuts, and one more. At the end there's one left. How many were there? Going forwards, you need algebra. So start at the end. Add one and double it. Do that three times, and you get four, ten, twenty-two."
+    },
+    {
+     "kind": "la",
+     "h": "Use the symmetry",
+     "t": "graph",
+     "side": [
+      "Tiny table: first player wins",
+      "Bigger table: start in the middle"
+     ],
+     "size": 1,
+     "sat": [
+      4,
+      6
+     ],
+     "nodes": [],
+     "edges": [],
+     "arcs": [
+      {
+       "x": 0,
+       "y": 0,
+       "r": 175,
+       "col": "lime",
+       "at": 0
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "r": 30,
+       "col": "gold",
+       "fill": 1,
+       "at": 6
+      }
+     ],
+     "say": "Here's a game. We put coins on a round table in turn, and they may not overlap. Whoever can't move loses. Imagine a tiny table, with room for one coin. Then the first player wins. Now make the table bigger. Put your first coin right in the middle."
+    },
+    {
+     "kind": "la",
+     "h": "Answer every coin",
+     "t": "graph",
+     "side": [
+      "Always play **opposite**",
+      "Room for theirs, room for yours"
+     ],
+     "size": 1,
+     "sat": [
+      1,
+      2
+     ],
+     "nodes": [],
+     "edges": [],
+     "arcs": [
+      {
+       "x": 0,
+       "y": 0,
+       "r": 175,
+       "col": "lime",
+       "t": 0
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "r": 30,
+       "col": "gold",
+       "fill": 1,
+       "t": 0
+      },
+      {
+       "x": 90,
+       "y": -70,
+       "r": 30,
+       "col": "blue",
+       "fill": 1,
+       "at": 1
+      },
+      {
+       "x": -90,
+       "y": 70,
+       "r": 30,
+       "col": "gold",
+       "fill": 1,
+       "at": 1.6
+      },
+      {
+       "x": -60,
+       "y": -105,
+       "r": 30,
+       "col": "blue",
+       "fill": 1,
+       "at": 2
+      },
+      {
+       "x": 60,
+       "y": 105,
+       "r": 30,
+       "col": "gold",
+       "fill": 1,
+       "at": 2.5
+      },
+      {
+       "x": 135,
+       "y": 25,
+       "r": 30,
+       "col": "blue",
+       "fill": 1,
+       "at": 3
+      },
+      {
+       "x": -135,
+       "y": -25,
+       "r": 30,
+       "col": "gold",
+       "fill": 1,
+       "at": 3.3
+      }
+     ],
+     "say": "And from now on, just copy. Wherever the other player puts a coin, put yours exactly opposite. If there was room for theirs, there's room for yours. So you always have an answer, and you're never the one who gets stuck."
+    },
+    {
+     "k": "q",
+     "q": "You have shown that $\\tfrac1a+\\tfrac1b\\ge4$ whenever $a+b=1$. Is $4$ the smallest value?",
+     "qn": "You've shown that the answer is always at least four. Is four the smallest value?",
+     "o": [
+      "Yes, that's what it says",
+      "Not yet: show a case that gives $4$",
+      "No, it is bigger"
+     ],
+     "c": 1,
+     "a": "Not yet: show a case that gives $4$",
+     "w": [
+      "At least $3$ would be true as well",
+      "$a=b=\\tfrac12$ gives exactly $4$. Now it is proved"
+     ],
+     "an": "Not yet. At least three would be just as true. You also have to show a case that really gives four. Here, a half and a half does it. You need a bound, and an example that reaches it."
+    },
+    {
+     "kind": "compare",
+     "h": "From an idea to a proof",
+     "left": {
+      "title": "The idea",
+      "items": [
+       "On average, two people have $19$",
+       "So some have at least $19$"
+      ]
+     },
+     "right": {
+      "title": "The proof",
+      "items": [
+       "Five pairs of neighbours, together $95$",
+       "At most $18$ each would give only $90$"
+      ]
+     },
+     "say": "Ten people sit round a table, and their numbers add up to ninety-five. Do two neighbours have at least nineteen together? The first version is an idea. The second is a proof, because it says which pairs, and why. Can you feel the difference? The second one doesn't ask you to trust me."
+    },
+    {
+     "kind": "list",
+     "h": "When you're stuck",
+     "items": [
+      "Make it smaller",
+      "Drop a condition, and see what breaks",
+      "Give things names",
+      "Look for symmetry, or an extreme case"
+     ],
+     "say": "And if nothing works? Make the problem smaller. Leave out a condition, and see what goes wrong without it. Give things names. Look for symmetry. If you can't solve this one, there's an easier one that you can't solve yet either. Find that one first."
+    },
+    {
+     "k": "q",
+     "q": "Which sentence belongs in a finished proof?",
+     "qn": "Last one. Which of these belongs in a finished proof?",
+     "o": [
+      "It is obvious that this works",
+      "Let $n=4k$ for a whole number $k$",
+      "Take $n=12$, for example"
+     ],
+     "c": 1,
+     "a": "Let $n=4k$ for a whole number $k$",
+     "w": [
+      "It covers every multiple of $4$, and nothing else",
+      "Obvious is where the gaps hide"
+     ],
+     "an": "Let n be four times a whole number. It covers every case at once. And be careful with the word obvious. That's usually exactly where the missing idea is hiding."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Small cases first",
+      "Think backwards, write forwards",
+      "A bound needs a case that reaches it",
+      "Stay stuck a little longer than you like"
+     ],
+     "say": "So try small cases. Think backwards, and write forwards. Check that you've used everything. And don't look at the solution too soon. Being stuck is not a sign that you're bad at this. It's what doing mathematics feels like, for everybody."
+    }
+   ]
+  }
+ ]
+}
