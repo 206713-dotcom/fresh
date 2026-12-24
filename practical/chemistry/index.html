@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chemistry practicals in 3D | Fresh Practical</title>
-<meta name="description" content="Do the IGCSE chemistry practicals in a 3D lab: flame tests, tests for ions and gases, indicators, titration and displacement reactions.">
+<title>Chemistry lab | Fresh Practical</title>
+<meta name="description" content="A 3D chemistry lab you walk round. Take any apparatus and any chemical, mix what you like, and see what really happens. Guides for flame tests, ion tests, titration and making salts, for IGCSE Chemistry 0620.">
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-<link rel="stylesheet" href="lab.css?v=2">
+<link rel="stylesheet" href="../lab3d/room.css?v=3">
 <link rel="stylesheet" href="../../gis-points.css?v=9">
 <script src="../../gis-points.js?v=25"></script>
 <script src="../../fresh-class.js?v=3" data-subject="chemistry" defer></script>
@@ -16,52 +16,93 @@
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../../" aria-label="Back to the Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <a class="fresh-subject-title" href="../">Practical · Chemistry</a>
-  <a class="fresh-subject-action" href="../">All practicals</a>
+  <a class="fresh-subject-action" href="../hall/#chemistry">Hallway</a>
 </nav>
-<div class="lab">
-  <section class="stage" id="stage" aria-label="3D chemistry classroom">
-    <canvas id="scene" tabindex="0" aria-label="3D chemistry classroom. Walk with the arrow keys or WASD, drag to look around, tap apparatus to use it."></canvas>
-    <div class="tag" id="tag" hidden></div>
-    <p class="hint" id="hint"><span class="k-desk">Walk with WASD or the arrow keys · drag to look · click the floor to walk there · click things to use them</span><span class="k-touch">Walk with the joystick or tap the floor · drag to look · tap things to use them</span></p>
-    <div class="stage-btns">
-      <button type="button" class="chip-btn" id="bView" title="Walk back to your bench">My bench</button>
-      <button type="button" class="chip-btn" id="bSound" aria-pressed="true" title="Sound on or off">Sound on</button>
-    </div>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <div class="nogl">Your browser could not start 3D graphics. Try another browser, or turn on hardware acceleration.</div>
-  </section>
-  <aside class="panel" id="panel">
-    <header class="p-head">
-      <button type="button" class="p-menu" id="bMenu" aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        All practicals
-      </button>
-      <h1 id="pTitle">Chemistry practicals</h1>
-      <p id="pAim" class="p-aim"></p>
-    </header>
-    <div class="p-modes" id="pModes" role="group" aria-label="Choose a sample"></div>
-    <div class="p-now" id="pNow" aria-live="polite"></div>
-    <div class="p-extra" id="pExtra"></div>
-    <details class="p-method" id="pMethodBox" open>
-      <summary>Method</summary>
-      <ol id="pMethod"></ol>
-    </details>
-    <section class="p-obs">
-      <h2>Observations</h2>
-      <ol id="pObs" class="obs"></ol>
-      <p class="obs-empty" id="pObsEmpty">What you see will be written here, in the words the mark scheme wants.</p>
-    </section>
-  </aside>
-</div>
-<dialog class="menu" id="menu" aria-labelledby="menuT">
-  <div class="menu-in">
-    <div class="menu-top"><h2 id="menuT">Chemistry practicals</h2><button type="button" class="menu-x" id="menuX" aria-label="Close">&times;</button></div>
-    <p class="menu-lede">Pick a practical. Everything you see matches the Cambridge IGCSE mark scheme.</p>
-    <div class="menu-grid" id="menuGrid"></div>
+<main class="stage" id="stage" aria-label="3D chemistry lab">
+  <canvas id="scene" tabindex="0" aria-label="3D chemistry lab. Walk with W A S D, look with the mouse or the arrow keys, press E to use what you are looking at, 1 to 8 to choose from your tray."></canvas>
+  <div class="labels" id="labels" aria-hidden="true"></div>
+  <div class="cross" aria-hidden="true"></div>
+  <div class="tag" id="tag" hidden></div>
+  <div class="edge" id="edge" hidden></div>
+
+  <div class="top">
+    <button type="button" class="pri" id="bGuides">Guides</button>
+    <button type="button" id="bMap">Map</button>
+    <button type="button" id="bFind">Find</button>
+    <button type="button" id="bExam">Exam</button>
+    <button type="button" id="bNotes" aria-expanded="false" aria-controls="notes">Notebook <b id="noteN"></b></button>
+    <button type="button" id="bMore">Help</button>
   </div>
-</dialog>
+
+  <aside class="guide" id="guide" aria-label="Guide" aria-live="polite" hidden></aside>
+
+  <p class="hint" id="hint" hidden></p>
+  <div class="seen" id="seen" role="status" aria-live="polite" hidden></div>
+  <figure class="lens" id="lens" aria-hidden="true" hidden><div class="lens-v"></div><figcaption></figcaption></figure>
+  <figure class="map" id="map" aria-label="Map of the lab"></figure>
+  <div class="tip" id="tip" role="status" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="choice" id="choice" role="group" aria-label="What do you want to do?" hidden></div>
+
+  <section class="burette" id="burette" aria-label="Burette" hidden>
+    <header><h2>Burette reading</h2><button type="button" id="buX" aria-label="Close">×</button></header>
+    <output id="buRead">empty</output>
+    <p id="buHint"></p>
+    <div class="run"><button type="button" data-run="5">5 cm³</button><button type="button" data-run="1">1 cm³</button><button type="button" data-run="0.05">1 drop</button></div>
+    <button type="button" id="buRec">Record the titre</button>
+    <p id="buT"></p>
+  </section>
+
+  <button type="button" class="mouse" id="mouse">Look with the mouse</button>
+  <div class="stick" id="stick" aria-hidden="true"><i></i></div>
+  <div class="dock">
+    <div class="held"><p id="heldN">Your hands are free</p><small id="gog" hidden>Goggles on</small><button type="button" id="bBack" hidden>Put back <kbd class="k-desk">Q</kbd></button></div>
+    <div class="tray" id="tray" role="toolbar" aria-label="Your tray"></div>
+  </div>
+
+  <aside class="notes" id="notes" aria-label="Notebook" hidden>
+    <header><h2>Notebook</h2><button type="button" id="notesX" aria-label="Close the notebook">×</button></header>
+    <ol></ol>
+  </aside>
+
+  <div class="start" id="start">
+    <div>
+      <h1>Chemistry lab</h1>
+      <p>Take anything off the shelves, mix anything with anything, and see what really happens.</p>
+      <button type="button" class="pri" id="sGuide">Guide me through a flame test</button>
+      <button type="button" id="sFree">Explore on my own</button>
+      <button type="button" id="sAll">See all the guides</button>
+      <button type="button" id="sExam">Answer exam questions</button>
+      <p class="how"><span class="k-desk"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to walk, move the mouse to look, click to take or use things. <kbd>Esc</kbd> frees the mouse.</span><span class="k-touch">Walk with the round stick, swipe to look, tap to take or use things.</span></p>
+    </div>
+  </div>
+  <div class="nogl">Your browser could not start 3D graphics. Try another browser, or turn on hardware acceleration.</div>
+</main>
+
+<dialog id="book" aria-labelledby="bookT"><div class="d-in"><div class="d-top"><h2 id="bookT">Guides</h2><button type="button" class="x" aria-label="Close">×</button></div><div id="bookL"></div></div></dialog>
+<dialog id="mapD" aria-labelledby="mapT"><div class="d-in"><div class="d-top"><h2 id="mapT">Where do you want to go?</h2><button type="button" class="x" aria-label="Close">×</button></div><div class="map" id="mapB"></div></div></dialog>
+<dialog id="finder" aria-labelledby="findT"><div class="d-in"><div class="d-top"><h2 id="findT">Find something</h2><button type="button" class="x" aria-label="Close">×</button></div><input id="fq" type="search" placeholder="Name or formula" aria-label="Name or formula" autocomplete="off"><div id="fk" class="chips"></div><div id="fl"></div></div></dialog>
+<dialog id="more" aria-labelledby="moreT"><div class="d-in"><div class="d-top"><h2 id="moreT">Help</h2><button type="button" class="x" aria-label="Close">×</button></div>
+  <dl class="keys k-desk"><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Walk (hold <kbd>Shift</kbd> to run)</dd><dt>Mouse or arrows</dt><dd>Look around</dd><dt>Click or <kbd>E</kbd></dt><dd>Take or use what you point at</dd><dt><kbd>1</kbd>–<kbd>8</kbd> or wheel</dt><dd>Choose from your tray</dd><dt><kbd>F</kbd></dt><dd>Follow the guide: walk there and fetch it</dd><dt><kbd>M</kbd></dt><dd>Map: pick a place and walk there</dd><dt><kbd>C</kbd></dt><dd>Find anything in the lab</dd><dt><kbd>G</kbd> <kbd>N</kbd></dt><dd>Guides, notebook</dd><dt><kbd>Q</kbd></dt><dd>Put it back on its shelf</dd><dt><kbd>Z</kbd></dt><dd>Look closer</dd><dt><kbd>Esc</kbd></dt><dd>Free the mouse</dd></dl>
+  <dl class="keys k-touch"><dt>Round stick</dt><dd>Walk (push it fully to run)</dd><dt>Swipe</dt><dd>Look around</dd><dt>Tap</dt><dd>Take or use something, or walk there</dd><dt>Pinch</dt><dd>Look closer</dd></dl>
+  <button type="button" class="opt" id="oLights" aria-pressed="true">Lights <kbd class="k-desk">L</kbd></button>
+  <button type="button" class="opt" id="oSound" aria-pressed="true">Sound</button>
+  <button type="button" class="opt" id="oLabels" aria-pressed="true">Name labels on apparatus</button>
+  <button type="button" class="opt" id="oTidy">Tidy up: wash everything and put it away</button>
+</div></dialog>
 <script src="../vendor/three.min.js"></script>
-<script src="lab.js?v=6"></script>
-<script src="practicals.js?v=3"></script>
+<script src="stock.js?v=2"></script>
+<script src="../lab3d/chem.js?v=2"></script>
+<script src="../lab3d/engine.js?v=2"></script>
+<script src="../lab3d/classroom.js?v=2"></script>
+<script src="extra.js?v=1"></script>
+<script src="../lab3d/kit.js?v=3"></script>
+<script src="../lab3d/play.js?v=3"></script>
+<script src="../lab3d/lens.js?v=1"></script>
+<script src="../lab3d/exam.js?v=1"></script>
+<script src="../lab3d/guides.js?v=3"></script>
+<script src="guides.js?v=2"></script>
+<script src="exam.js?v=2"></script>
+<script src="../lab3d/map.js?v=1"></script>
 </body>
 </html>
