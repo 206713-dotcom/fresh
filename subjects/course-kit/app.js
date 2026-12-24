@@ -154,7 +154,7 @@
   /* ---------- the tools of a site (its tools.js): CKTool.def(id, { t, s: one sentence, pic, draw(el, h) }); draw may return a function run on leaving ---------- */
   function tools(root) {
     const T = $$('.ctool[data-tool]', root); if (!T.length) return;
-    (LANG ? script(KIT + 'langtools.js') : Promise.resolve(true)).then(() => script('tools.js')).then(ok => T.forEach(el => { if (!el.isConnected) return; const d = ok && window.CKTool.all[el.dataset.tool]; if (!d) { el.innerHTML = '<p class="def-wait">This tool did not load.</p>'; return; }
+    script(KIT + 'langtools.js').then(() => script('tools.js')).then(ok => T.forEach(el => { if (!el.isConnected) return; const d = ok && window.CKTool.all[el.dataset.tool]; if (!d) { el.innerHTML = '<p class="def-wait">This tool did not load.</p>'; return; }
       el.innerHTML = `<figcaption><b>${esc(d.t)}</b><span>${esc(d.s)}</span></figcaption><div class="ctool-in"></div>`; try { const f = d.draw($('.ctool-in', el), { $, $$, esc, inline, plural, store, earn, NS, KW, Say, LANG, IDX, ALL, allData, allWords, pic, script, KEYS }); if (f) cleanups.push(f); } catch (e) { console.error(e); el.innerHTML = '<p class="def-wait">This tool did not load.</p>'; } }));
   }
   function vTools() {

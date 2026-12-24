@@ -1,0 +1,13 @@
+/* Fresh Psychology: midnight violet, coral and teal. Topics are laid like case files, with a folder tab at the top. Loaded last. */
+:root { --tone: #6a55b8; --accent: #553fa3; --accent-2: #c2452f; --stud: #5b43ad; --meth: #0d7a7f; --opts: #b8432f; --exam: #2f5596; --motif: none; }
+body::before { background: linear-gradient(180deg, #e2dcf5 0, #f0edf9 460px, #f8f7fb 1100px, #f8f7fb 100%); }
+#view .wow { --wow-sky: #1c1838; --wow-go: #ffb68f; --wow-go-ink: #2a1230; --wow-sky-chip: #120e28; }
+/* a case file: the topic hangs from a coloured folder tab */
+.topic.panel { position: relative; margin-top: 26px; border: 0; border-top: 6px solid var(--hue); border-radius: 0 22px 22px 22px; overflow: visible; }
+.topic.panel::before { content: ""; position: absolute; left: 0; top: -24px; width: min(230px, 46%); height: 20px; border-radius: 14px 26px 0 0; background: var(--hue); }
+.topic .topic-no:has(> .is-scene) b { border-radius: 8px; background: var(--hue); color: #fff; outline: 3px solid #fff; }
+.stg { border-top: 9px solid var(--hue); border-radius: 6px 24px 24px 24px; } .lcard { border-radius: 4px 20px 20px 20px; }
+.file { border-radius: 4px 18px 18px 18px; }
+/* its experiments */
+.ch2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 640px; margin-inline: auto; } .ctool .ch2 button { padding: 8px; border-radius: 18px; }
+.pl { display: grid; gap: 5px; } .pl b { font-weight: 600; } .pl span { color: var(--ink-2); font-size: 16px; } .ctool .pl input { min-height: 46px; width: 100%; }

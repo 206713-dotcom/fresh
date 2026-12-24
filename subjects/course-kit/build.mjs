@@ -84,14 +84,14 @@ const page = (name, C) => { const v = C.v, tool = (h, icon, t) => `<a class="too
   ${tool('#tools', 'tools', C.toolsName)}
   ${C.mocks.length ? tool('#mocks', 'mocks', 'Papers') : ''}
   ${tool('#flashcards', 'cards', 'Flashcards')}
-  ${tool('../../planner.html', 'plan', 'Planner')}
+  ${C.planner === false ? '' : tool('../../planner.html', 'plan', 'Planner')}
   <button type="button" class="tool menu-btn" id="menuBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">${I(ICON.menu)}<span>Menu</span></button>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Everything in ${esc(C.name)}" hidden>
   <div class="menu-in">
     <section><h2>Learn</h2><a href="#course">All lessons</a>${C.stages.map(S => `<a href="#${S.hash}">${esc(S.name)}</a>`).join('')}</section>
     <section><h2>Practise</h2><a href="#tools">${esc(C.toolsName)}</a>${C.mocks.length ? '<a href="#mocks">Practice papers</a>' : ''}<a href="#flashcards">Flashcards</a></section>
-    <section><h2>Look up</h2>${C.keynotes ? `<a href="../key-notes/#${C.keynotes}">Key notes</a>` : ''}<a href="#glossary">${C.langName ? 'Word list' : 'Glossary'}</a><a href="../../planner.html">Planner</a><a href="#about">About this site</a></section>
+    <section><h2>Look up</h2>${C.keynotes ? `<a href="../key-notes/#${C.keynotes}">Key notes</a>` : ''}<a href="#glossary">${C.langName ? 'Word list' : 'Glossary'}</a>${C.planner === false ? '' : '<a href="../../planner.html">Planner</a>'}<a href="#about">About this site</a></section>
     <p><a href="../../">All Fresh subjects</a><button type="button" class="chip" data-close>Close</button></p>
   </div>
 </div>
