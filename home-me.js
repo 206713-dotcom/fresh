@@ -93,7 +93,7 @@
           h('button', { type: 'button', class: 'me-btn me-btn-quiet', onclick: () => tour() }, 'Show me around'))));
       return;
     }
-    const meta = [me.year ? `Year ${me.year}` : '', levelName(me.level)].filter(Boolean).join(' · ');
+    const meta = [me?.year ? `Year ${me.year}` : '', levelName(me?.level)].filter(Boolean).join(' · ');
     mine.append(
       h('div', { class: 'me-head' },
         h('div', {},
