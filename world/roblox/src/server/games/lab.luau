@@ -2,7 +2,7 @@
 return function(Host)
 	local M = {}
 	function M.begin(run)
-		run.pours, run.k, run.total = Host.Rules.pours(run.seed), 1, 0
+		run.pours, run.k, run.total = Host.Rules.pours(run.seed, run.gold), 1, 0
 		return { pours = run.pours }
 	end
 	function M.step(run, k, poured)

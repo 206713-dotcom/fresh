@@ -7,7 +7,7 @@ return function(Host)
 		Host.put(run.player, if run.row > 0 then top(run.row, run.col).CFrame else Host.spot("primes", "Start").CFrame)
 	end
 	function M.begin(run)
-		run.rows, run.row, run.col, run.miss = Rules.primeRows(run.seed), 0, 0, 0
+		run.rows, run.row, run.col, run.miss = Rules.primeRows(run.seed, run.gold), 0, 0, 0
 		return { rows = run.rows }
 	end
 	function M.floor(run) return (if run.row > 0 then top(run.row, run.col).Position.Y else Host.spot("primes", "Start").Position.Y) - 18 end

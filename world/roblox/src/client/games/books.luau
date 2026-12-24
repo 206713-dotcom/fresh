@@ -16,7 +16,7 @@ return function(ctx, info)
 		local g = gates[at + 1]
 		if g then
 			ctx.point((g.yes.Position + g.no.Position) / 2, "Gate " .. at + 1)
-			Hud.goal(info.ask[at + 1][2], "True or false? Walk into a door.")
+			Hud.goal(info.ask[at + 1][2], if ctx.gold then "One wrong door and the climb is over." else "True or false? Walk into a door.")
 		else
 			ctx.point(ctx.find("Top").Position, "The top")
 			Hud.goal("Run to the top!", "The last book is open for you.")

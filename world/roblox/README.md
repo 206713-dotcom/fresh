@@ -3,17 +3,20 @@
 The whole game is made here, without opening Roblox Studio: the islands, the nine games, the points and the screens.
 
 - `isles/` draws the plaza and each island with the kit in `kit.luau`.
-- `src/shared/World.luau` holds every name, colour and rule sentence. `src/shared/Questions.luau` holds the questions.
-- `src/server/` runs the games and saves Sparks and stars. `src/client/` is what a player sees.
+- `src/shared/World.luau` holds every name, colour and rule sentence. `src/shared/Questions.luau` holds the questions, `src/shared/Looks.luau` the pets, trails and gliders with their prices.
+- `src/server/` runs the games and saves Sparks and stars (`Extras.luau`: daily quests, the shop, hidden cubes, star showers). The server decides every payment; a player's device only asks. Saved numbers only go up (earned, spent), so two servers can never undo each other.
+- `src/client/` is what a player sees: `Fly.luau` (double jump, glide, launch pads, wind), `Wardrobe.luau` (pets, trails, gliders), `Sky.luau` (day and night, the music, falling stars).
+- Seven games have a harder gold round, opened by three stars: `gold` in `World.luau`, its levels in `Rules.luau`. Winning one pays once.
 - `build.luau` turns it into `FreshWorld.rbxl`, the file Studio opens.
 
 You need [Lune](https://github.com/lune-org/lune) (made with 0.11.2). From this folder:
 
 ```sh
 lune run build out                      # out/FreshWorld.rbxl, out/world.json, out/places.js
-lune run test/play out out/screens.json # pretend players play every game, well, badly and by cheating (about 50 s)
+lune run test/play out out/screens.json # pretend players play every game, well, badly and by cheating (about a minute)
+lune run test/extras out out/screens2.json # gold rounds, quests, the shop, flying, cubes, star showers (about a minute)
 node test/bank.mjs                      # Deep Answer's rarities agree with Krillion's
-node test/screens.mjs out/screens.json <folder>   # draws the game's screens at phone and iPad sizes
+node test/screens.mjs out/screens2.json <folder>  # draws the game's screens at phone and iPad sizes
 node test/pictures.mjs <folder>         # the web page's pictures, the Roblox icon and thumbnail
 ```
 

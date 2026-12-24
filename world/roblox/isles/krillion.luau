@@ -4,7 +4,7 @@ local K = require("../kit")
 
 return function(b, place, R)
 	K.seed(41)
-	b:island(R, { grass = "d9c490", hole = 35, rock = { "a58a63", "4b6a70", "2c4a55" }, depth = 60, n = 15 })
+	b:island(R, { top = "Sand", grass = "d9c490", hole = 35, rock = { "a58a63", "4b6a70", "2c4a55" }, depth = 60, n = 15 })
 	-- the pool
 	b:cone(0, -15, 0, 27, 35.5, 14, 15, "3a7f8a", { th = 1.4, solid = true, vary = 0.1 })
 	b:cyl(0, -16, 0, 28, 1.4, "1d5564", { solid = true })
@@ -54,6 +54,7 @@ return function(b, place, R)
 	f:tri(V3.new(0, 10, -4), V3.new(0, 17, -7), V3.new(0, 8, -9), 0.7, "4b97a0")
 	f:bar(V3.new(0, 10, 3), V3.new(0, 18, 8), 0.6, "3d808a") f:bar(V3.new(0, 18, 8), V3.new(0, 15.6, 15), 0.6, "3d808a")
 	K.light(f:ball(0, 14.4, 15.6, 1.8, "e4ffb0", { m = "Neon" }), "dfff9e", 44, 2)
+	for i, j in { { -44, 20, 20, 1, "f0a8d8" }, { 46, 27, 12, 1.3, "8fe6f0" }, { -40, 30, -30, 1.5, "b8a4f8" }, { 20, 36, 34, 0.9, "ffd0a0" } } do b:jelly(j[1], j[2], j[3], j[4], j[5]) end
 	-- depth pole
 	b:box(38, 0, -20, 2.6, 30, 2.6, "0f3a44", { solid = true })
 	for i, c in { "9ff0ec", "7fd6e0", "5eb4d6", "4a8fd0", "4a6cc4", "5c50b4", "7a44a6", "f6bb83" } do

@@ -1,5 +1,5 @@
 // Small block people for the preview: strolling round the plaza, crossing the bridges, jumping on the Colour Floor.
-import { THREE } from './scene.js?v=2';
+import { THREE } from './scene.js?v=3';
 
 const TOPS = ['#ee8f6b', '#a896e8', '#58bec4', '#7ed6a4', '#f6bb83', '#78a0f0', '#f0c860', '#f08096', '#e4eeb2'], LEGS = ['#2f4a6b', '#3f3660', '#33514a', '#5a4336', '#4b4f63'], SKIN = ['#f2c9a0', '#d99f74', '#a8744f', '#7a5238', '#f7dcbf'], HAIR = ['#2a211d', '#4b3325', '#7a4a2a', '#1d1d26'];
 //            size             middle          swings from

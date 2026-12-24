@@ -2,12 +2,12 @@
 return function(Host)
 	local M = {}
 	function M.begin(run)
-		run.game = Host.Rules.knightRun(run.seed)
+		run.game = Host.Rules.knightRun(run.seed, run.gold)
 		run.at, run.k, run.moves = run.game.start, 1, 0
-		return { start = run.at, targets = run.game.targets, best = run.game.best }
+		return { start = run.at, targets = run.game.targets, shut = run.game.shut, best = run.game.best }
 	end
 	function M.step(run, square)
-		if run.k > 3 or type(square) ~= "number" or not table.find(Host.Rules.knightMoves(run.at), square) then return end
+		if run.k > 3 or type(square) ~= "number" or not table.find(Host.Rules.knightMoves(run.at), square) or table.find(run.game.shut, square) then return end
 		run.at = square
 		run.moves += 1
 		local got = square == run.game.targets[run.k]

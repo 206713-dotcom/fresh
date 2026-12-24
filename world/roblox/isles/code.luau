@@ -4,7 +4,7 @@ local K = require("../kit")
 
 return function(b, place, R)
 	K.seed(71)
-	b:island(R, { grass = "6b86a8", rock = { "5a5f7c", "474a66", "33354f" } })
+	b:island(R, { top = "Concrete", grass = "6b86a8", rock = { "5a5f7c", "474a66", "33354f" } })
 	-- glowing tracks in the ground, like a circuit board
 	for i = 0, 11 do
 		local s = b:sub(0, 0, -4, i * 30 + 15)
