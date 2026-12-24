@@ -103,3 +103,10 @@
 @media print { .menu, .bar { display: none !important; } }
 .formulas .pat { font: 500 18px/1.4 var(--display); color: var(--ink); }
 /* a sentence to sort, on a site that is not about a language */ .ctool .big.is-long { font-size: clamp(20px, 2.4vw, 28px); line-height: 1.35; }
+
+/* canvas tools, and the tools of the sites marked by portfolio (studio.js) */
+.pcv { display: block; width: 100%; border-radius: 6px; touch-action: none; background: #14161c; } .pcv.is-tap { cursor: grab; } .ctool .phist { height: 74px; background: #14161c; }
+.pdials { display: grid; gap: 10px; } @media (min-width: 900px) { .ctool .ptwo { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; align-items: start; } }
+.pnote { display: grid; gap: 6px; } .pnote b { font-weight: 600; } .pnote span { color: var(--ink-2); font-size: 16px; } .ctool .pnote textarea { width: 100%; min-height: 84px; }
+.pspark { display: grid; gap: 12px; } .pspark > div { padding: 14px 18px; border-left: 6px solid var(--hue); background: color-mix(in srgb, var(--hue) 8%, #fff); border-radius: 0 10px 10px 0; } .pspark small { display: block; color: var(--ink-2); font-size: 15px; } .pspark b { font-size: 21px; font-weight: 600; }
+.ctool .pao { grid-template-columns: minmax(0, 1fr); } @media (min-width: 700px) { .ctool .pao { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); } }

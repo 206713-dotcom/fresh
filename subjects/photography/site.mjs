@@ -1,6 +1,6 @@
 // Fresh Photography: Cambridge IGCSE Art & Design 0400, the photography area of study. What each field does is described at the top of ../course-kit/build.mjs.
 export default {
-  v: '1', name: 'Photography', code: '0400', ns: 'pho', lang: 'en-GB', earn: 'Photography', label: 'Cambridge IGCSE Art & Design 0400, Photography', theme: '#14161c', planner: true, minQ: 5,
+  v: '1', name: 'Photography', code: '0400', ns: 'pho', lang: 'en-GB', earn: 'Photography', label: 'Cambridge IGCSE Art & Design 0400, Photography', theme: '#14161c', planner: true, minQ: 5, studio: true,
   desc: 'Fresh Photography for Cambridge IGCSE Art & Design 0400: the camera, light, composition, subjects, darkroom and digital work, and building a portfolio, with tools to try each idea.',
   keys: [], task: 'Go and shoot', searchEg: 'aperture', keynotes: '',
   home: { h1: 'Photography', line: 'Learn to see light, choose what stays sharp, and build a portfolio that could only be yours.', h2: 'The whole course', sub: 'How the camera works, how to look, what to make, and how it is marked.', hint: 'Drag to open the lens, tap to take the photo' },
