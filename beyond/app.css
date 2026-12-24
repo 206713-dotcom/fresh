@@ -91,6 +91,7 @@ main { display: block; outline: none; }
 .meter { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; } .meter i { display: block; height: 100%; width: var(--v, 0%); background: linear-gradient(90deg, var(--gold), var(--lime)); border-radius: 99px; transition: width .4s; }
 .tick { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: inline-grid; place-items: center; flex: none; color: transparent; } .is-done > .tick, .tick.is-done { background: var(--lime); border-color: var(--lime); color: var(--ink-0); } .tick svg { width: 12px; height: 12px; }
 .dot-film, .dot-lab { display: inline-flex; align-items: center; gap: 5px; font: 500 11px var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); } .dot-film::before, .dot-lab::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; } .dot-lab { color: #9fd3ff; }
+.dot-film + .dot-lab { margin-left: 10px; }
 .sheet .dot-film { color: var(--gold-deep); } .sheet .dot-lab { color: var(--blue); }
 .hm-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
 .fine { font: 400 14px/1.5 var(--body); color: var(--text-3); } .sheet .fine, .fb .fine { color: var(--p-ink-3); }
@@ -113,7 +114,9 @@ main { display: block; outline: none; }
 .hero-cap { position: absolute; right: 0; bottom: 18px; font: italic 400 14px var(--body); color: var(--text-3); }
 .track { margin: 34px 0 54px; scroll-margin-top: calc(var(--stick) + 20px); }
 .track-head { display: grid; gap: 8px; margin-bottom: 22px; max-width: 780px; } .track-head h2 { font-size: clamp(34px, 4vw, 50px); font-weight: 300; } .track-head > p:not(.kicker) { font: 400 17.5px/1.55 var(--body); color: var(--text-2); }
-.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+@media (min-width: 640px) { .course-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; } }   /* four cards: two by two, never three and one */
+@media (min-width: 1240px) { .course-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); } }
 .course { padding: 0 0 20px; display: grid; gap: 12px; align-content: start; color: var(--text); transition: border-color .2s, transform .2s, box-shadow .2s; position: relative; overflow: hidden; }
 .course > *:not(.course-art) { margin: 0 22px; }
 a.course:hover { border-color: rgba(228, 238, 178, .5); color: var(--text); transform: translateY(-3px); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .6); }
@@ -403,6 +406,10 @@ html.rv-on body { overflow: hidden; }
 @media (min-width: 1900px) { .notes { --measure: 80ch; } .lecture { grid-template-columns: 300px minmax(0, 1fr) 280px; gap: 34px; } .page, .hub { max-width: 1680px; } }
 @media (max-width: 1440px) { .lecture { grid-template-columns: 244px minmax(0, 1fr) 224px; gap: 22px; } .tool span { display: none; } .tool { padding: 0 11px; } }
 @media (max-width: 1200px) { .lecture { grid-template-columns: 230px minmax(0, 1fr); } .rail.toc { display: none; } .lab-body { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1361px) { .icon-btn.search-btn { display: none; } }   /* the search box itself is in the bar here */
+/* seven courses in the bar: on a sideways tablet the search opens under it and GIS Points shows only its number */
+@media (min-width: 1101px) and (max-width: 1360px) { .bar { flex-wrap: wrap; column-gap: 10px; } .tabs a { padding: 0 11px; } .search { display: none; order: 12; flex: 1 1 100%; margin: 4px 0 8px; } .bar.search-open .search { display: block; } .bx-points span:not(.gisp-star) { display: none; } }
+@media (min-width: 1101px) and (max-width: 1160px) { .bar { column-gap: 6px; } .tabs a { padding: 0 8px; } }
 @media (max-width: 1100px) {
   :root { --stick: 0px; } .bar { position: relative; } .read-line { display: none; }   /* the bar may take two rows here, so the lecture strip is the sticky one */
   .search { display: none; order: 12; flex: 1 1 100%; margin: 4px 0 8px; } .bar.search-open .search { display: block; } .bar { flex-wrap: wrap; } .search-btn { display: inline-grid; }

@@ -118,6 +118,8 @@
   const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}${l.missing ? ' is-soon' : ''}"><span class="tick">${TICK}</span><b>${esc(l.code)}</b><span>${esc(l.title)}</span><i>${l.missing ? 'being written' : tagsOf(l) || `${l.mins || ''}${l.mins ? ' min' : ''}`}</i></a></li>`;
   const resumeCard = () => { const last = BY[store.get('bx.last', '')]; return last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>${esc(last.stage.label)} ${esc(last.code)} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : ''; };
 
+  // lectures with a video, a film or a longer video lesson
+  const videosOf = list => list.filter(L => window.BVL && BVL.has(L.id) || window.Films && Films.has(L.id)).length;
   /* ---------- the hub: two tracks ---------- */
   // a small drawing for each course card: lime and gold strokes on green
   const ART = {
@@ -125,6 +127,7 @@
     calc2: '<path d="M20 100 C80 100 110 30 170 30 S260 70 300 60" stroke="#e4eeb2" stroke-width="2.6" fill="none"/>' + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const x = 60 + i * 26, y = 100 - (i < 4 ? 18 + i * 17 : 70 - (i - 4) * 6); return `<rect x="${x}" y="${y}" width="24" height="${100 - y}" fill="rgba(232,189,98,.22)" stroke="#e8bd62" stroke-width="1"/>`; }).join(''),
     calc3: [0, 1, 2, 3, 4, 5].map(i => `<path d="M${40 + i * 8} ${30 + i * 12} Q 160 ${80 - i * 10} ${280 - i * 8} ${30 + i * 12}" stroke="${i % 2 ? '#e8bd62' : '#e4eeb2'}" stroke-width="1.4" fill="none" opacity="${0.5 + i * 0.08}"/>`).join('') + [0, 1, 2, 3, 4].map(i => `<path d="M${70 + i * 45} 18 Q ${160} 70 ${70 + i * 45} 104" stroke="#e4eeb2" stroke-width="1" fill="none" opacity=".35"/>`).join(''),
     linalg: '<g stroke="#e4eeb2" stroke-width="1" opacity=".35">' + [0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${40 + i * 40} 10 l40 100"/>`).join('') + [0, 1, 2, 3].map(i => `<path d="M20 ${20 + i * 28} h280"/>`).join('') + '</g><path d="M120 90 L200 40" stroke="#e8bd62" stroke-width="2.6"/><path d="M120 90 L230 84" stroke="#e4eeb2" stroke-width="2.6"/><circle cx="120" cy="90" r="4" fill="#f5dca2"/>',
+    ofm: '<ellipse cx="160" cy="60" rx="112" ry="40" stroke="#e4eeb2" stroke-width="2" transform="rotate(-8 160 60)"/><circle cx="92" cy="69" r="13" fill="#e8bd62"/><path d="M92 69 L256 27" stroke="#e4eeb2" stroke-width="1.2" stroke-dasharray="4 5" opacity=".6"/><circle cx="256" cy="27" r="6" fill="#f5dca2"/><path d="M256 27 L214 9 m9 -2 l-9 2 l5 8" stroke="#e8bd62" stroke-width="2.2"/>',
     'oly-ps': '<path d="M110 100 L210 100 L160 18 Z" stroke="#e4eeb2" stroke-width="2" fill="none"/><circle cx="160" cy="72" r="28" stroke="#e8bd62" stroke-width="1.6" fill="none"/><circle cx="160" cy="72" r="3" fill="#f5dca2"/>',
     'oly-proof': [0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="${60 + i * 30}" y="${30 + i * 2}" width="10" height="64" rx="2" fill="${i < 3 ? '#e8bd62' : '#e4eeb2'}" opacity="${i < 3 ? .9 : .4}" transform="rotate(${i < 3 ? 28 - i * 4 : 0} ${70 + i * 30} 94)"/>`).join(''),
   };
@@ -164,7 +167,7 @@
           if (c.soon || !S) return `<div class="course panel is-soon" aria-label="${esc(c.title)}, coming soon">${art(c.id)}<div class="course-top"><span class="course-level">${esc(c.level || '')}</span><span class="soon-tag">Coming soon</span></div><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p></div>`;
           const d = stageDone(S), n = S.all.length;
           return `<a class="course panel" href="#${S.hash}">${art(c.id)}<div class="course-top"><span class="course-level">${esc(c.level || '')}</span>${n ? `<span class="course-n">${d} / ${n}</span>` : '<span class="soon-tag">Being written</span>'}</div><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p>
-            <div class="course-stats"><span>${plural(S.topics.length, 'topic')}</span><span>${plural(n, 'lecture')}</span>${window.Films && Films.inCourse(S) ? `<span>${plural(Films.inCourse(S), 'film')}</span>` : ''}</div><div class="meter"><i style="--v:${pc(d, n)}%"></i></div><span class="go">Open the course map ${ARROW}</span></a>`;
+            <div class="course-stats"><span>${plural(S.topics.length, 'topic')}</span><span>${plural(n, 'lecture')}</span>${videosOf(S.all) ? `<span>${plural(videosOf(S.all), 'video')}</span>` : ''}</div><div class="meter"><i style="--v:${pc(d, n)}%"></i></div><span class="go">Open the course map ${ARROW}</span></a>`;
         }).join('')}</div></section>`;
     }).join('');
     view.innerHTML = `<div class="hub">
@@ -172,7 +175,7 @@
         <div class="hero-copy"><p class="eyebrow">Fresh Beyond · University and Olympiad</p><h1 id="heroH">Mathematics and physics, <em>beyond</em> the syllabus.</h1>
           <p class="lede">University calculus and linear algebra, the art of proof, olympiad problem solving and olympiad physics: every definition, every theorem and its proof, worked examples, pictures you can drag, and problems marked as you type.</p>
           <div class="hero-cta"><a class="btn" href="#${(STAGE.calc1 || IDX.stages[0] || { hash: 'start' }).hash}">Start Calculus 1 ${ARROW}</a><a class="btn ghost" href="#track-university" data-jump="track-university">Browse the courses</a></div>
-          <div class="hero-facts">${[[IDX.stages.filter(S => S.all.length).length, IDX.stages.filter(S => S.all.length).length === 1 ? 'course' : 'courses'], [ALL.length, 'lectures'], [window.Films ? Films.count : 0, 'narrated films']].filter(x => x[0]).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
+          <div class="hero-facts">${[[IDX.stages.filter(S => S.all.length).length, IDX.stages.filter(S => S.all.length).length === 1 ? 'course' : 'courses'], [ALL.length, 'lectures'], [videosOf(ALL), 'narrated videos']].filter(x => x[0]).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
         <p class="hero-cap" id="heroCap" aria-hidden="true"></p></section>
       ${resumeCard()}
       ${tracks}
