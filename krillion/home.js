@@ -11,6 +11,7 @@
     }
     window.KrillSurface.mount(box.querySelector('.krill-surf'), ['Krillion'], { sky: css.getPropertyValue('--paper').trim() || undefined, ink: css.getPropertyValue('--brand').trim() || undefined, face: getComputedStyle(box.querySelector('h2')).fontFamily });
     box.classList.add('is-on');
+    if (window.IntersectionObserver) new IntersectionObserver((es) => box.classList.toggle('is-away', !es[es.length - 1].isIntersecting)).observe(box);   // the creatures rest off screen
   }
   if (!window.IntersectionObserver) return go();
   const eye = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { eye.disconnect(); go(); } }, { rootMargin: '900px 0px' }); eye.observe(box);

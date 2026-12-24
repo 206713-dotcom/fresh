@@ -462,7 +462,7 @@
   if (G.top !== G || G.__freshlyLoaded) return;   // never inside frames (Economics' tools open old pages in frames)
   G.__freshlyLoaded = true;
 
-  const VERSION = '17';
+  const VERSION = '18';
   const me = document.currentScript || document.getElementById('freshly-boot') || document.querySelector('script[src*="freshly/freshly.js"]');
   if (!me || !me.src) return;
   const BASE = new URL('./', me.src);           // …/freshly/
@@ -1068,7 +1068,7 @@
   // in their caches) and links to their pages. It never downloads them.
   const OTHER = [
     { name: 'Economics marker', cache: 'ecbiz-economics-qwen-v1', parts: 11, re: /model\.part-\d{2}$/, url: 'subjects/economics/index.html#practice', open: 'Open Economics exam practice' },
-    { name: 'Business marker', cache: 'ecbiz-business-qwen3-gguf-v2', parts: 13, re: /model\.part-\d{2}$/, url: 'subjects/business/learn/index.html#tool/marker', open: 'Open the Business AI marker' },
+    { name: 'Business marker', cache: 'ecbiz-business-qwen3-gguf-v5', parts: 13, re: /model\.part-\d{2}$/, url: 'subjects/business/learn/index.html#tool/marker', open: 'Open the Business AI marker' },
   ];
   async function otherState(o) {
     try {
