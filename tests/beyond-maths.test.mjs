@@ -1,4 +1,4 @@
-// Fresh Beyond: the drawing kits behind Linear Algebra, Probability, Differential Equations and Chaos, Relativity and Quantum Physics, The Proof Toolkit and Olympiad Problem Solving are exact.
+// Fresh Beyond: the drawing kits behind Linear Algebra, Probability, Differential Equations and Chaos, Relativity and Quantum Physics, Complex Numbers and Symmetry, The Proof Toolkit and Olympiad Problem Solving are exact.
 // node --test tests/beyond-maths.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const B = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'beyond');
 const read = f => readFileSync(path.join(B, f), 'utf8');
 const box = vm.createContext({ console, Math }); box.globalThis = box;
-for (const f of ['js/la-kit.js', 'js/ps-kit.js', 'js/geo-kit.js', 'js/pr-kit.js', 'js/de-kit.js', 'js/rq-kit.js']) vm.runInContext(read(f), box, { filename: f });
+for (const f of ['js/la-kit.js', 'js/ps-kit.js', 'js/geo-kit.js', 'js/pr-kit.js', 'js/de-kit.js', 'js/rq-kit.js', 'js/cx-kit.js']) vm.runInContext(read(f), box, { filename: f });
 const LA = box.LA, near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
 const plain = x => JSON.parse(JSON.stringify(x));
 
@@ -84,6 +84,22 @@ test('rq-kit: black holes, wave packets and hydrogen come out of the equations',
   near(R.passes(2, 2.5, 1), .317, 2e-3);
 });
 
+test('cx-kit: integrals, groups, rings, wallpaper and moving roots are exact', () => {
+  const X = LA.cx, F = X.F, end = (f, z) => plain(X.integral(f, z, 2000)).at(-1), round = z => Array.from({ length: 2001 }, (_, i) => z(i / 2000));
+  let v = end(F.inv, X.circle([0, 0], 1)); near(v[0], 0, 1e-5); near(v[1], 2 * Math.PI, 1e-5);
+  v = end(F.inv, X.circle([1.1, .4], .7)); near(Math.hypot(...v), 0, 1e-9);
+  v = end(z => F.rat(z, { p: [[0, 1], [0, -1]] }), X.half(4)); near(v[0], Math.PI, 1e-5); near(v[1], 0, 1e-5);   // the line and the big arc round i
+  near(X.winding(round(s => F.rat(X.circle([0, 0], 1.2)(s), { z: [[.4, .3], [-.5, -.2]] }))), 2, 1e-9); near(X.winding(round(s => F.inv(X.circle([0, 0], 1)(s)))), -1, 1e-9);
+  for (const g of ['D3', 'D4', 'D6', 'Z6', 'U7', 'V4']) { const G = X.group(g), n = G.names.length, all = [...Array(n).keys()]; for (const a of all) { assert.equal(G.op(0, a), a); assert.equal(new Set(all.map(b => G.op(a, b))).size, n); for (const b of all) for (const c of all) assert.equal(G.op(G.op(a, b), c), G.op(a, G.op(b, c))); } }
+  assert.deepEqual(plain(X.cosets(X.group('Z6'), [0, 3])), [0, 1, 2, 0, 1, 2]);
+  for (const [n, c, flip, k] of [[4, 2, 0, 6], [6, 2, 0, 14], [6, 2, 1, 13], [5, 3, 1, 39], [6, 3, 0, 130]]) { assert.equal(X.count(n, c, flip), k); const R = plain(X.rings(n, c, flip)); assert.equal(R.length, k); assert.equal(R.reduce((s, r) => s + r.size, 0), c ** n); }
+  assert.equal(X.sign([3, 0, 4, 1, 2]), 5);
+  // the moves of each of the 17 patterns, one after the other, give a move of the pattern again
+  const W = plain(X.WALL), m1 = x => +(((x % 1) + 1 + 1e-9) % 1).toFixed(6), key = o => [o[0], o[1], o[2], o[3], m1(o[4]), m1(o[5])].map(x => x + 0).join(); assert.equal(Object.keys(W).length, 17);
+  for (const [g, [, ops]] of Object.entries(W)) { const S = new Set(ops.map(key)); assert.equal(S.size, ops.length, g); for (const a of ops) for (const b of ops) assert.ok(S.has(key([a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3], a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3], a[0] * b[4] + a[1] * b[5] + a[4], a[2] * b[4] + a[3] * b[5] + a[5]])), g); }
+  const moved = (f, l) => plain(X.track(f, l).perm).filter((p, i) => p !== i).length; assert.equal(moved('sq', [1]), 2); assert.equal(moved('quint', [1]), 2); assert.equal(moved('quint', [1, -1]), 0); assert.equal(moved('quint', [1, 2, -1, -2]), 3);
+});
+
 // What a caption or a voice says about a picture made by chance must be what the picture shows.
 test('Probability: the pictures made by chance show what is said about them', () => {
   const films = JSON.parse(read('films/prob-b.json')).films, items = f => f.scenes.flatMap(s => (s.items || [s]).filter(q => q.t === 'nets' || q.t === 'paths')), of = id => items(films.find(f => f.lecture === id));
@@ -92,7 +108,7 @@ test('Probability: the pictures made by chance show what is said about them', ()
 });
 
 test('a lecture with a lab says so in its tree, so its Lab tag shows and no other lab is guessed from its title', () => {
-  for (const part of ['linalg-a', 'linalg-b', 'proof-a', 'proof-b', 'ps-a', 'ps-b', 'prob-a', 'prob-b', 'de-a', 'de-b', 'rq-a', 'rq-b']) {
+  for (const part of ['linalg-a', 'linalg-b', 'proof-a', 'proof-b', 'ps-a', 'ps-b', 'prob-a', 'prob-b', 'de-a', 'de-b', 'rq-a', 'rq-b', 'cx-a', 'cx-b']) {
     const t = JSON.parse(read(`data/tree-${part}.json`)), text = t.files.map(read).join('\n');
     for (const l of t.topics.flatMap(q => q.lectures)) { const body = text.split(`== ${l.id}\n`)[1].split('\n== ')[0], m = body.match(/^!lab (\w+)/m); if (m) assert.ok([].concat(l.lab || []).includes(m[1]), `${l.id} has the lab ${m[1]}`); }
   }
