@@ -6,15 +6,18 @@
 // speakers carry it) and encoded as 24 kHz mono 48 kb/s MP3, like the short films.
 // Setup once: bash .beyond-narration/setup.sh (or point KOKORO at a folder with deps/ and models/ from it).
 // Run: node .beyond-narration/vl-render.mjs <id> [<id> ...]      (THREADS=4 by default)
+// The short films (beyond/films/<part>.json) are recorded the same way: film:<lecture> for one, film:all for every film
+// whose recording is missing or no longer matches its script. Timing goes to beyond/audio/films/<lecture>.json, the MP3 to
+// beyond/audio/films2/<lecture>.mp3 (upload it to fresh-media at that path; never commit it here).
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
 const require = createRequire(import.meta.url);
 const HERE = fileURLToPath(new URL('./', import.meta.url)), ROOT = fileURLToPath(new URL('../', import.meta.url));
-const KOK = process.env.KOKORO || HERE, OUT = ROOT + 'beyond/audio/vl/', CACHE = process.env.VL_CACHE || KOK + 'vl-cache/';
+const KOK = process.env.KOKORO || HERE, CACHE = process.env.VL_CACHE || KOK + 'vl-cache/';
 export const VOICE = 'af_heart', SPEED = 1.0, RATE = 24000;
 const LEAD = 0.30, GAP = 0.34, TAIL = 0.55, TITLE_TAIL = 0.85;
 const FFMPEG = [KOK + 'ffmpeg/ffmpeg', KOK + 'deps/node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe', KOK + 'deps/node_modules/@ffmpeg-installer/linux-x64/ffmpeg'].find(existsSync) || 'ffmpeg';
@@ -22,11 +25,16 @@ const FFMPEG = [KOK + 'ffmpeg/ffmpeg', KOK + 'deps/node_modules/@ffmpeg-installe
 // the scripts, read exactly as the page reads them
 const BMath = require(ROOT + 'beyond/js/mathexpr.js');
 const win = { BMath }; const ctx = vm.createContext(Object.assign(win, { window: win, location: { hostname: 'localhost' }, console, Math, JSON, Object, Array, String, Number, Map, Set, isFinite, Infinity, NaN, Promise }));
-for (const f of ['beyond/js/vl-core.js', 'beyond/js/video-lessons.js']) vm.runInContext(readFileSync(ROOT + f, 'utf8'), ctx);
+for (const f of ['beyond/js/vl-core.js', 'beyond/js/video-lessons.js', 'beyond/js/films.js']) vm.runInContext(readFileSync(ROOT + f, 'utf8'), ctx);
 const LIB = {}; win.BVL.add = (id, v) => { LIB[id] = v; };
 export function script(id) { vm.runInContext(readFileSync(ROOT + `beyond/vl/${id}.js`, 'utf8'), ctx); const v = win.BVLCore.prepare(LIB[id]); return { v, cues: win.BVLCore.cues(v), sig: win.BVLCore.sig(v) }; }
+const FILMS = {}; for (const f of readdirSync(ROOT + 'beyond/films').filter(f => f.endsWith('.json'))) for (const x of JSON.parse(readFileSync(ROOT + 'beyond/films/' + f, 'utf8')).films) if (!win.BVL.has(x.lecture)) FILMS[x.lecture] = x;
+export function film(id) { if (!FILMS[id]) throw Error('no film for ' + id); const v = win.Films.lesson(FILMS[id]); return { v, cues: win.BVLCore.cues(v), sig: win.BVLCore.sig(v) }; }
+const stale = id => { const f = ROOT + `beyond/audio/films/${id}.json`; if (!existsSync(f)) return true; const r = JSON.parse(readFileSync(f, 'utf8')); return r.sig !== film(id).sig || r.voice !== VOICE; };
+// where a recording goes: [timing JSON, MP3]
+const where = (id, isFilm) => isFilm ? [ROOT + `beyond/audio/films/${id}.json`, ROOT + `beyond/audio/films2/${id}.mp3`] : [ROOT + `beyond/audio/vl/${id}.json`, ROOT + `beyond/audio/vl/${id}.mp3`];
 
-const ids = process.argv.slice(2);
+const ids = process.argv.slice(2).flatMap(a => a === 'film:all' ? Object.keys(FILMS).filter(stale).map(x => 'film:' + x) : [a]);
 if (ids.length) {
   const dep = p => pathToFileURL(KOK + 'deps/node_modules/' + p).href;
   const { KokoroTTS } = await import(dep('kokoro-js/dist/kokoro.js'));
@@ -35,7 +43,7 @@ if (ids.length) {
   const MID = 'onnx-community/Kokoro-82M-v1.0-ONNX', TH = +(process.env.THREADS || 4);
   const [model, tok] = await Promise.all([StyleTextToSpeech2Model.from_pretrained(MID, { dtype: 'q8', device: 'cpu', session_options: { intraOpNumThreads: TH, interOpNumThreads: 1 } }), AutoTokenizer.from_pretrained(MID)]);
   const tts = new KokoroTTS(model, tok);
-  mkdirSync(OUT, { recursive: true }); mkdirSync(CACHE, { recursive: true });
+  for (const d of ['vl', 'films', 'films2']) mkdirSync(ROOT + 'beyond/audio/' + d, { recursive: true }); mkdirSync(CACHE, { recursive: true });
   // one sentence → samples, kept in a cache so a small script edit re-records only what changed
   async function speak(text) {
     const key = createHash('sha1').update(`${VOICE}|${SPEED}|${text}`).digest('hex').slice(0, 20), f = CACHE + key + '.f32';
@@ -49,8 +57,9 @@ if (ids.length) {
   }
   // cut the model's silence at each end (keep 40 ms, so no consonant is clipped)
   function trim(a) { const th = 0.006, pad = Math.round(0.04 * RATE); let i = 0, j = a.length - 1; while (i < j && Math.abs(a[i]) < th) i++; while (j > i && Math.abs(a[j]) < th) j--; return a.slice(Math.max(0, i - pad), Math.min(a.length, j + pad)); }
-  for (const id of ids) {
-    const t0 = Date.now(), { v, cues, sig } = script(id), pieces = [], d = [], s = []; let words = 0;
+  for (const arg of ids) {
+    const isFilm = arg.startsWith('film:'), id = arg.replace(/^film:/, ''), [json, mp3] = where(id, isFilm);
+    const t0 = Date.now(), { v, cues, sig } = isFilm ? film(id) : script(id), pieces = [], d = [], s = []; let words = 0;
     for (const [k, cue] of cues.entries()) {
       const sec = [LEAD], ss = []; let at = LEAD; const clips = [];
       for (const text of cue.say) { const c = await speak(text); clips.push(c); ss.push([+at.toFixed(3), +(at + c.length / RATE).toFixed(3)]); at += c.length / RATE + GAP; words += text.split(/\s+/).length; }
@@ -61,7 +70,7 @@ if (ids.length) {
       process.stdout.write(`\r${id}: scene ${k + 1}/${cues.length}   `);
     }
     const N = pieces.reduce((a, p) => a + p.length, 0), track = new Float32Array(N); let o = 0; for (const p of pieces) { track.set(p, o); o += p.length; }
-    const wav = OUT + id + '.tmp.wav', mp3 = OUT + id + '.mp3';
+    const wav = mp3.replace(/mp3$/, 'tmp.wav');
     writeFileSync(wav, Buffer.from(new RawAudio(track, RATE).toWav()));
     // two-pass loudness normalisation: measure, then apply linearly (no pumping), then encode
     const pre = 'highpass=f=70,lowpass=f=11000';
@@ -69,7 +78,7 @@ if (ids.length) {
     const af = `${pre},loudnorm=I=-16:TP=-2.5:LRA=11:measured_I=${meas.input_i}:measured_TP=${meas.input_tp}:measured_LRA=${meas.input_lra}:measured_thresh=${meas.input_thresh}:offset=${meas.target_offset}:linear=true,alimiter=limit=0.7:attack=5:release=60:level=0`;
     execFileSync(FFMPEG, ['-nostdin', '-loglevel', 'error', '-y', '-i', wav, '-af', af, '-map_metadata', '-1', '-ac', '1', '-ar', String(RATE), '-c:a', 'libmp3lame', '-b:a', '48k', mp3]);
     rmSync(wav, { force: true });
-    writeFileSync(OUT + id + '.json', JSON.stringify({ sig, voice: VOICE, speed: SPEED, d, s }) + '\n');
+    writeFileSync(json, JSON.stringify({ sig, voice: VOICE, speed: SPEED, d, s }) + '\n');
     console.log(`\r${id}: ${cues.length} scenes, ${(N / RATE / 60).toFixed(2)} min, ${words} words (${Math.round(words / (N / RATE / 60))} wpm overall), in ${Math.round((Date.now() - t0) / 1000)} s`);
   }
 }

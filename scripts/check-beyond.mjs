@@ -2,7 +2,7 @@
 // Reads beyond/data/courses.json, every tree-<part>.json, the src files they list and beyond/films/<part>.json, with the
 // site's own beyond/js/parse.js and beyond/js/mathexpr.js, and KaTeX from beyond/js/katex.min.js. Prints "No problems"
 // when everything is clean; otherwise lists each problem and exits with status 1.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL('../', import.meta.url)), B = path.join(root,
 const require = createRequire(import.meta.url);
 const Guide = require(path.join(B, 'js/parse.js')), M = require(path.join(B, 'js/mathexpr.js')), katex = require(path.join(B, 'js/katex.min.js'));
 const warn0 = console.warn; console.warn = (...a) => { if (!/No character metrics/.test(String(a[0]))) warn0(...a); };   // KaTeX's note about characters such as ¼ (they still render)
-const MIN_Q = 20, MIN_WX = 4, MIN_W = 2, FILM_COVER = 0.8, SCENES = [8, 14], SAY = [15, 40];
+const MIN_Q = 20, MIN_WX = 4, MIN_W = 2, FILM_COVER = 0.8, SCENES = [8, 16], SAY = [14, 95], HEAD = 44;
 const problems = [], note = s => problems.push(s);
 const readJSON = f => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch (e) { note(`${path.relative(root, f)}: ${existsSync(f) ? 'not valid JSON (' + e.message + ')' : 'missing'}`); return null; } };
 
@@ -98,6 +98,10 @@ for (const [id, rec] of Object.entries(REC)) {
 /* ---------- films ---------- */
 const nums2 = v => Array.isArray(v) && v.length === 2 && v.every(x => typeof x === 'number' && isFinite(x)) && v[0] < v[1];
 const fnOk = (w, s, vars) => { try { M.fn(String(s), vars); return true; } catch (e) { note(`${w}: cannot read "${s}" (${e.message})`); return false; } };
+// kinds of scene added by other files with Films.kind('name', …): their own files check them, here only the words
+const EXTRA = new Set(readdirSync(path.join(B, 'js')).filter(f => f.endsWith('.js')).flatMap(f => [...readFileSync(path.join(B, 'js', f), 'utf8').matchAll(/Films\.kind\('([a-z]+)'/g)].map(m => m[1])));
+// what the voice reads is written in words: no symbols, no digits
+const spoken = (v, s, lo, hi) => { s = String(s || ''); const n = s.split(/\s+/).filter(Boolean).length; stats.words += n; if (n < lo || n > hi) note(`${v}: ${n} spoken words, ${lo}–${hi} expected`); const m = /[$\\^_=+*/<>|{}\d√²³π∞×−]/.exec(s); if (m) note(`${v}: the voice would have to read "${m[0]}" (write it in words): "${s.slice(Math.max(0, m.index - 20), m.index + 20)}"`); };
 const SHOW = /^(tangent -?[\d.]+|secant -?[\d.]+ -?[\d.]+|area -?[\d.]+ -?[\d.]+|riemann -?[\d.]+ -?[\d.]+ \d+ (left|right|mid)|point -?[\d.]+|asymptote [xy] ?= ?-?[\d./a-z()]+|hole -?[\d.]+|limit -?[\d.]+|taylor -?[\d.]+ \d+|slopefield)$/;
 for (const [c, p] of partsOf) {
   const F = readJSON(path.join(B, `films/${p}.json`)); if (!F) continue;
@@ -107,11 +111,18 @@ for (const [c, p] of partsOf) {
     const w = `films/${p}.json film ${k + 1} (${f.lecture})`; stats.films++;
     if (!BY.has(f.lecture)) note(`${w}: lecture "${f.lecture}" does not exist`); else if (BY.get(f.lecture).p !== p) note(`${w}: lecture "${f.lecture}" belongs to part ${BY.get(f.lecture).p}`);
     seen.add(f.lecture); if (!f.title) note(`${w}: no title`);
+    const unseen = existsSync(path.join(B, `vl/${f.lecture}.js`));   // a lecture with a video lesson shows that instead: only its pictures are checked
     const S = f.scenes || []; if (S.length < SCENES[0] || S.length > SCENES[1]) note(`${w}: ${S.length} scenes, ${SCENES[0]}–${SCENES[1]} expected`);
     S.forEach((s, j) => {
-      const v = `${w} scene ${j + 1} (${s.kind})`; stats.scenes++;
-      const n = String(s.say || '').split(/\s+/).filter(Boolean).length; stats.words += n;
-      if (n < SAY[0] || n > SAY[1]) note(`${v}: "say" has ${n} words, ${SAY[0]}–${SAY[1]} expected`);
+      const v = `${w} scene ${j + 1} (${s.kind || s.k})`; stats.scenes++;
+      if (s.k === 'q') {   // a question the player stops at
+        for (const k of ['q', 'a']) if (!s[k]) note(`${v}: no "${k}"`); else texIn(v, s[k]);
+        if (!Array.isArray(s.w) || !s.w.length) note(`${v}: needs w, the reasons why`); (s.w || []).forEach(x => texIn(v, x));
+        spoken(v + ' qn', s.qn, 3, SAY[1]); spoken(v + ' an', s.an, 8, SAY[1]); return;
+      }
+      if (!unseen) spoken(v, s.say, SAY[0], SAY[1]);
+      if (!unseen && s.kind !== 'title' && !s.h) note(`${v}: no heading h`); if (s.h) { texIn(v, s.h); if (s.h.length > HEAD) note(`${v}: the heading is longer than ${HEAD} characters`); }
+      if (s.at != null && !(Array.isArray(s.at) && s.at.every(x => x == null || typeof x === 'number'))) note(`${v}: at must be a list of sentence numbers`);
       switch (s.kind) {
         case 'title': if (!s.title) note(`${v}: no title`); texIn(v, s.title); texIn(v, s.sub); break;
         case 'list': if (!Array.isArray(s.items) || !s.items.length) note(`${v}: no items`); (s.items || []).forEach(x => texIn(v, x)); break;
@@ -155,7 +166,7 @@ for (const [c, p] of partsOf) {
           else { fnOk(v, s.lower, ['x']); fnOk(v, s.upper, ['x']); if (!nums2(s.x)) note(`${v}: x must be [a, b]`); if (s.show && !['strips-x', 'strips-y'].includes(String(s.show))) note(`${v}: show must be strips-x or strips-y`); }
           break;
         }
-        default: note(`${v}: unknown kind "${s.kind}"`);
+        default: if (!EXTRA.has(s.kind)) note(`${v}: unknown kind "${s.kind}"`);
       }
     });
   }

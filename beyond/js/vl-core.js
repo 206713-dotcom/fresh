@@ -22,7 +22,7 @@
       (c.s || []).forEach(x => {
         if (x.k === 'q') {   // your turn: the question and a pause, then the answer with every reason
           qn++;
-          scenes.push(Object.assign({}, x, { ch: ci, phase: 0, qi: qn, pause: 1, min: x.min || 7, n: `Question ${qn}. ${x.qn || x.q} ${x.o ? 'Pause the video and choose your answer.' : 'Pause the video and work it out.'}` }));
+          scenes.push(Object.assign({}, x, { ch: ci, phase: 0, qi: qn, pause: 1, min: x.min || 7, n: `${v.bare ? 'Your turn.' : `Question ${qn}.`} ${x.qn || x.q} ${x.o ? 'Pause the video and choose your answer.' : 'Pause the video and work it out.'}` }));
           scenes.push(Object.assign({}, x, { ch: ci, phase: 1, qi: qn, n: x.an || x.a }));
         } else if (x.k === 'calc') {   // a worked example: try it first, then one step at a time on the board
           en++;

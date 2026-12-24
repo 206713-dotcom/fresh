@@ -9,7 +9,7 @@
      "kind": "title",
      "title": "The OFM guide",
      "sub": "From two online papers to the IPhO team",
-     "say": "Olimpiad Fizik Malaysia is how Malaysia chooses its five students for the International Physics Olympiad. This film shows how the rounds work and the checks that win marks in multiple-choice papers."
+     "say": "Every year, Malaysia picks five students to go to the Physics Olympiad. They all started the same way, with twenty-five questions on a screen. So let's look at how it works, and how to pick up marks you'd otherwise lose."
     },
     {
      "kind": "steps",
@@ -20,7 +20,8 @@
       "Selection camp at Disted College, Penang",
       "Top 5 represent Malaysia at IPhO"
      ],
-     "say": "The competition is a ladder. Two online multiple-choice rounds at STPM level come first, then harder rounds, then the selection camp in Penang, and finally the team of five. Dates change, so check amiso.my."
+     "say": "It's a ladder. Two rounds online, with twenty-five questions each. Then harder ones. Then a camp in Penang, and five people get on the plane. The dates move, so check the website yourself.",
+     "h": "A ladder"
     },
     {
      "kind": "compare",
@@ -40,7 +41,8 @@
        "a five-hour experiment"
       ]
      },
-     "say": "The online rounds test STPM physics under time pressure, at two point four minutes per question. The camp and IPhO test long problems and experiments, where you must build answers yourself."
+     "say": "The online rounds are about being quick, and being careful. You get a bit over two minutes a question. The camp's a different game. There you get long problems, and a real experiment. So you train for them differently.",
+     "h": "Two different games"
     },
     {
      "kind": "list",
@@ -51,7 +53,8 @@
       "Estimation with round numbers",
       "Time: two passes through the paper"
      ],
-     "say": "These are the five tools for multiple choice. Check dimensions, try limiting cases, use symmetry and simple numbers, estimate with round values, and plan your time in two passes."
+     "say": "Here are five tools for multiple choice. Check the units. Push something to nought, or to infinity. Look for symmetry. Guess with round numbers. And don't get stuck. Let me show you a few.",
+     "h": "Five tools"
     },
     {
      "kind": "equation",
@@ -61,7 +64,20 @@
       "\\left[\\sqrt{k/m}\\right] = \\mathrm{T^{-1}},\\quad [m/k] = \\mathrm{T^2}",
       "T = 2\\pi\\sqrt{m/k}"
      ],
-     "say": "Which option is the period of a mass on a spring? The spring constant has dimensions mass per time squared, so only the square root of m over k is a time."
+     "say": "Which of these is a time? You don't need to know any physics about springs. Just look at the units. Only one of them comes out in seconds. That's a mark, in about ten seconds.",
+     "h": "Check the units"
+    },
+    {
+     "k": "q",
+     "q": "A formula says speed $=\\sqrt{2h/g}$. Can it be right?",
+     "qn": "A formula says that speed is the root of two h over g. Can it be right?",
+     "a": "No",
+     "m": 1,
+     "w": [
+      "$[h/g]=\\mathrm{T^2}$",
+      "$\\sqrt{\\mathrm{T^2}}=\\mathrm T$"
+     ],
+     "an": "No, it can't. Metres divided by metres per second squared is seconds squared. The root of that's a time, and not a speed."
     },
     {
      "kind": "graph",
@@ -78,7 +94,8 @@
       "point 1"
      ],
      "label": "a/g against M/m: correct (M − m)/(M + m) and wrong (M − m)/M",
-     "say": "Two Atwood formulas for a over g, against the mass ratio. Both give zero for equal masses and one for a huge ratio, but as the ratio goes to zero only the correct one tends to minus one."
+     "say": "Two weights over a pulley. Two formulas, and only one's right. Make one weight vanish. The other should just fall, at g. The right one does that. The wrong one goes off to infinity. You didn't need to work anything out.",
+     "h": "Push it to the edge"
     },
     {
      "kind": "graph",
@@ -92,7 +109,8 @@
       1.4
      ],
      "label": "a/g against slope angle in rad, μ = 0.3",
-     "say": "Three candidates for a block on a rough slope with mu equal to zero point three. At a vertical slope the answer must be g, and friction must lower it: only sine minus mu cosine passes both."
+     "say": "A block on a rough slope, and three answers to choose from. Tip the slope until it's straight up. Now it should fall at g. And friction should always make it less. Only one of these does both.",
+     "h": "Stand it on end"
     },
     {
      "kind": "equation",
@@ -101,7 +119,8 @@
       "N = \\dfrac{pV}{k_BT} = \\dfrac{(1.01\\times10^{5})(240)}{(1.38\\times10^{-23})(300)}",
       "N \\approx 5.9\\times10^{27}"
      ],
-     "say": "Estimation in action: a classroom of two hundred and forty cubic metres of air at room conditions holds about six times ten to the twenty seven molecules."
+     "say": "How many molecules are in your classroom? Say ten metres, by eight, by three. Put it in the gas law. You get about six, with twenty-seven noughts after it. If one of the answers says ten to the twelve, cross it out.",
+     "h": "A quick guess"
     },
     {
      "kind": "graph",
@@ -118,7 +137,8 @@
       "point 0.005"
      ],
      "label": "g(h)/g(0) against h/R: exact and 1 − 2h/R",
-     "say": "For small heights the exact inverse square curve and the straight line one minus two h over R are almost identical. At thirty two kilometres both give a one percent drop in g."
+     "say": "When something's small, curves turn into straight lines. Go up a bit from the ground, and gravity drops by about two h over R. You could go up thirty kilometres, and it's only one per cent less.",
+     "h": "Small numbers"
     },
     {
      "kind": "steps",
@@ -129,7 +149,8 @@
       "Second pass: marked questions, easiest first",
       "Final minutes: every answer entered"
      ],
-     "say": "A timing plan: answer what you can in about two minutes each, mark what stalls, come back in a second pass, and make sure every answer is entered before time runs out."
+     "say": "Go through the paper twice. The first time, two minutes each, and if you're stuck, mark it and move on. The second time, go back to the marked ones. And leave no gaps at the end.",
+     "h": "Go through it twice"
     },
     {
      "kind": "list",
@@ -139,7 +160,8 @@
       "Check dimensions, limits and magnitude",
       "Keep a log of every mistake"
      ],
-     "say": "To prepare, master STPM, then climb towards IPhO with the syllabus, problem collections and a good textbook. Check every answer three ways, and learn from a log of your mistakes."
+     "say": "Get really good at the school syllabus first. Then go further. Check every answer in three ways. And keep a notebook of your mistakes. It sounds boring, but it's what the good ones do.",
+     "h": "What to do now"
     }
    ]
   },
@@ -151,7 +173,7 @@
      "kind": "title",
      "title": "Units and dimensions",
      "sub": "Seven base units, and the checks they give you for free",
-     "say": "Every physical quantity is a number times a unit. In this film we build every unit from seven SI base units, and use dimensions to check and even predict formulas."
+     "say": "In nineteen ninety-nine, a spacecraft was lost at Mars, because one team used pounds and the other used newtons. More than a hundred million dollars, gone. So yes, units matter. And they can do a lot more for you than that."
     },
     {
      "kind": "list",
@@ -164,7 +186,8 @@
       "amount: mole, mol",
       "luminous intensity: candela, cd"
      ],
-     "say": "These are the seven SI base quantities. Notice that current is a base quantity but charge is not: one coulomb is one ampere second. Every other unit is built from these."
+     "say": "There are only seven basic units. Everything else is made out of them. Notice that current's in there, but charge isn't. A coulomb is just an amp for one second.",
+     "h": "Only seven"
     },
     {
      "kind": "equation",
@@ -173,7 +196,8 @@
       "[G] = \\dfrac{(\\mathrm{kg\\,m\\,s^{-2}})(\\mathrm{m^2})}{\\mathrm{kg^2}}",
       "[G] = \\mathrm{kg^{-1}\\,m^{3}\\,s^{-2}}"
      ],
-     "say": "To find the units of a constant, make it the subject of its equation and replace each quantity by its base units. The gravitational constant comes out as kilogram to the minus one, metre cubed, second to the minus two."
+     "say": "What are the units of big G? Get it on its own in the equation. Then swap each thing for its units. It looks strange at the end, but that doesn't matter. You'll always get there.",
+     "h": "Units of anything"
     },
     {
      "kind": "compare",
@@ -193,7 +217,8 @@
        "s = ut + at² is wrong"
       ]
      },
-     "say": "A correct equation must be homogeneous, but a homogeneous equation need not be correct. Both of these distance formulas pass the dimensional check, yet only the one with a half is right."
+     "say": "Look at these two. Both have the right units. But one of them's wrong, because there's a half missing. So wrong units mean it's wrong. But right units don't mean that it's right.",
+     "h": "Right units, wrong answer"
     },
     {
      "kind": "steps",
@@ -205,7 +230,8 @@
       "Solve for the exponents",
       "Find k from theory or experiment"
      ],
-     "say": "Here is the recipe for predicting a formula. Choose the variables, write a product of powers, equate the powers of mass, length and time, solve, and leave the constant to experiment."
+     "say": "Now for something clever. You can guess a formula, just from units. Decide what it could depend on. Give each one a power you don't know. Then make the units match.",
+     "h": "Guess a formula"
     },
     {
      "kind": "equation",
@@ -215,7 +241,8 @@
       "a = 0,\\quad b + c = 0,\\quad -2c = 1",
       "T = k\\sqrt{L/g}"
      ],
-     "say": "For a pendulum, the period might depend on mass, length and g. Matching powers forces the mass exponent to be zero, so the period goes as the square root of length over g."
+     "say": "What decides how long a swing takes? Maybe the mass, the length, and gravity. Make the units match, and the mass has to go. There's nothing to cancel the kilograms! So it's the root of length over g.",
+     "h": "A pendulum"
     },
     {
      "kind": "graph",
@@ -232,7 +259,19 @@
       "point 1"
      ],
      "label": "T = 2π√(L/9.81), period in s against length in m",
-     "say": "Here is that law with the constant two pi and g equal to nine point eight one. A one metre pendulum has a period of almost exactly two seconds, and quartering the length halves the period."
+     "say": "Units can't give you the two pi. That's from theory, or from an experiment. With it, a string one metre long takes two seconds. If you want half the time, make it a quarter as long.",
+     "h": "How long is a second?"
+    },
+    {
+     "k": "q",
+     "q": "A quantity depends on speed $v$ and length $r$ only, as $v^2/r$. What are its units?",
+     "qn": "Something is v squared over r. What are its units?",
+     "a": "m s$^{-2}$",
+     "m": 1,
+     "w": [
+      "$\\dfrac{(\\mathrm{m\\,s^{-1}})^2}{\\mathrm m}$"
+     ],
+     "an": "Metres per second squared. So it's an acceleration, and that's a big hint about what it means."
     },
     {
      "kind": "equation",
@@ -242,7 +281,8 @@
       "a = \\tfrac12,\\quad b = -\\tfrac12,\\quad c = -\\tfrac32",
       "f = k\\sqrt{\\dfrac{\\gamma}{\\rho r^3}}"
      ],
-     "say": "The same recipe works for a quivering liquid drop held together by surface tension. The frequency must go as the square root of surface tension over density times radius cubed."
+     "say": "Watch a drop of water fall, in slow motion. It wobbles. How fast? The skin of the drop pulls it back, and the mass resists. It's the same method, and it gives you this.",
+     "h": "A wobbling drop"
     },
     {
      "kind": "graph",
@@ -260,7 +300,8 @@
       "point 2"
      ],
      "label": "f ∝ r^(−3/2), relative frequency against relative radius",
-     "say": "So frequency falls as radius to the power minus three halves. Doubling the radius divides the frequency by two root two, about two point eight three, without knowing any constant."
+     "say": "So bigger drops wobble more slowly. Twice as wide, and it's nearly three times slower. We found that without knowing the constant. That's often all the question's asking.",
+     "h": "Bigger is slower"
     },
     {
      "kind": "equation",
@@ -269,7 +310,8 @@
       "\\text{slow: } \\varphi \\propto \\dfrac{1}{\\mathrm{Re}}\\ \\Rightarrow\\ F \\propto \\eta r v",
       "\\text{fast: } \\varphi \\to \\text{const}\\ \\Rightarrow\\ F \\propto \\rho v^2 r^2"
      ],
-     "say": "With five quantities and three dimensions there are two dimensionless groups, so drag is a function of the Reynolds number. Physics in each limit then fixes the function and gives the two drag laws."
+     "say": "With drag, there are five things, and only three units. So units can't decide everything. You get one number, called the Reynolds number, and it tells you which kind of flow you've got.",
+     "h": "When there are too many"
     },
     {
      "kind": "graph",
@@ -283,7 +325,8 @@
       9
      ],
      "label": "drag ∝ v (slow) and drag ∝ v² (fast)",
-     "say": "The straight line is slow, viscous drag, proportional to speed. The parabola is fast, turbulent drag, proportional to speed squared. Real drag curves bend from one to the other as speed rises."
+     "say": "If it's slow, like a ball bearing in honey, drag goes with the speed. If it's fast, like a cyclist, it goes with the speed squared. That's why going twice as fast is so much harder.",
+     "h": "Slow or fast"
     },
     {
      "kind": "list",
@@ -293,7 +336,8 @@
       "Homogeneous is necessary, not sufficient",
       "Dimensional analysis cannot find 2π or ½"
      ],
-     "say": "To finish: in a multiple choice paper check dimensions first, remember that function arguments are dimensionless, and never trust a formula just because it is homogeneous."
+     "say": "In a test, look at the units first. Anything inside a sine or a log can't have units. If the units are wrong, it's wrong. But a half, or a two pi, you'll never see that way.",
+     "h": "What to remember"
     }
    ]
   },
@@ -305,7 +349,7 @@
      "kind": "title",
      "title": "Scalars, vectors and uncertainties",
      "sub": "How quantities add, and how sure we are of them",
-     "say": "Some quantities need only a size, others a size and a direction. In this film we add and multiply vectors, then learn how measurement uncertainties combine and how to quote a result honestly."
+     "say": "Three plus four is seven. Unless they're forces. Then it could be seven, or five, or one, depending on which way they're pulling. So today, how to add things that point. And how to say how sure you are."
     },
     {
      "kind": "compare",
@@ -327,7 +371,8 @@
        "add by the triangle rule"
       ]
      },
-     "say": "Scalars have only a magnitude and add like ordinary numbers. Vectors have a direction as well and add head to tail. Current has a sense along a wire, but it still adds as a scalar."
+     "say": "Some things only have a size. Mass, time, energy. Others point somewhere too. Force, velocity. Be careful with current. You draw it with an arrow, but at a junction you just add the numbers. So it doesn't count.",
+     "h": "Does it point?"
     },
     {
      "kind": "graph",
@@ -344,7 +389,8 @@
       "point 1.5708"
      ],
      "label": "R in N against the angle θ in rad, for forces of 3 N and 4 N",
-     "say": "The resultant of a three newton and a four newton force depends on the angle between them. It falls from seven newtons when parallel, through five at a right angle, to one newton when opposite."
+     "say": "Here's three newtons and four newtons. Pull the same way, and it's seven. Pull opposite ways, and it's one. At a right angle, it's five. All of those are three plus four.",
+     "h": "Three and four"
     },
     {
      "kind": "equation",
@@ -353,7 +399,8 @@
       "R^2 = A^2 + 2AB\\cos\\theta + B^2(\\cos^2\\theta + \\sin^2\\theta)",
       "R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}"
      ],
-     "say": "To see why, put the first vector along x and resolve the second. Add the components, square, and use cos squared plus sin squared equals one. The cosine rule for the resultant drops out."
+     "say": "Put one of them along x. Split the other into along and up. Add the parts, and use Pythagoras. There's a two A B cosine in the middle. If you know the cosine rule, watch out, because the sign's the other way.",
+     "h": "Where that comes from"
     },
     {
      "kind": "graph",
@@ -370,7 +417,8 @@
       "point 0.5236"
      ],
      "label": "components of a 5 N force in N against its angle θ to the x-axis in rad",
-     "say": "Resolving a five newton force: the x component falls as the cosine and the y component rises as the sine. At thirty degrees the components are four point three three and two point five newtons."
+     "say": "You can go backwards, and split one into two. As it tips up, the sideways part gets smaller, and the upwards part grows. At thirty degrees, five newtons gives you four point three along, and two and a half up.",
+     "h": "Splitting one up"
     },
     {
      "kind": "equation",
@@ -380,7 +428,19 @@
       "\\lvert\\mathbf{A}\\times\\mathbf{B}\\rvert = AB\\sin\\theta,\\qquad \\mathbf{i}\\times\\mathbf{j} = \\mathbf{k}",
       "\\boldsymbol{\\tau} = \\mathbf{r}\\times\\mathbf{F}"
      ],
-     "say": "The dot product gives a scalar, largest for parallel vectors, and gives work. The cross product gives a vector perpendicular to both, largest for perpendicular vectors, and gives torque by the right-hand rule."
+     "say": "There are two ways to multiply them. Dot gives you a number, and it's biggest when they line up. That's work. Cross gives you a new arrow, and it's biggest at a right angle. That's turning.",
+     "h": "Two ways to multiply"
+    },
+    {
+     "k": "q",
+     "q": "Two forces of $6$ N and $8$ N act at right angles. Find the resultant.",
+     "qn": "Two forces, six newtons and eight newtons, act at right angles. Find the resultant.",
+     "a": "$10$ N",
+     "m": 1,
+     "w": [
+      "$\\sqrt{6^2+8^2}$"
+     ],
+     "an": "Ten newtons. Use Pythagoras. Thirty-six plus sixty-four is a hundred, and the root is ten."
     },
     {
      "kind": "compare",
@@ -401,7 +461,8 @@
        "must be found and corrected"
       ]
      },
-     "say": "Random errors scatter readings both ways and spoil precision, and averaging reduces them. Systematic errors such as a zero error shift every reading the same way and spoil accuracy, so averaging cannot help."
+     "say": "If you miss the dartboard all over the place, that's random. If you always miss to the left, that's systematic. Throwing more darts and taking the average fixes the first one. It'll never fix the second.",
+     "h": "Two kinds of wrong"
     },
     {
      "kind": "steps",
@@ -412,7 +473,8 @@
       "Round the uncertainty to 1 s.f.",
       "Round the value to the same decimal place"
      ],
-     "say": "Here are the simple rules. Sums and differences add absolute uncertainties, products and quotients add fractional ones, a power multiplies by the power, and the result is rounded to match its uncertainty."
+     "say": "If you add or subtract, add the errors. If you multiply or divide, add the percentages. If it's squared, count it twice. Then round the error to one figure, and match your answer to it.",
+     "h": "How errors add up"
     },
     {
      "kind": "equation",
@@ -421,7 +483,8 @@
       "\\dfrac{\\Delta g}{g} = \\dfrac{\\Delta L}{L} + 2\\dfrac{\\Delta T}{T} = 0.0025 + 0.0111",
       "g = (9.8 \\pm 0.1)\\ \\text{m s}^{-2}"
      ],
-     "say": "For the pendulum, the period is squared, so its fractional uncertainty counts twice. With these readings the timing dominates, and g is quoted as nine point eight plus or minus zero point one."
+     "say": "Here's g from a pendulum. The time's squared, so its error counts double. That's where nearly all the trouble is. So don't buy a better ruler. Time more swings.",
+     "h": "Measuring gravity"
     },
     {
      "kind": "graph",
@@ -435,7 +498,8 @@
       5
      ],
      "label": "T² in s² against L in m: best fit and the two worst-fit lines",
-     "say": "On a graph of T squared against length, the best line has gradient four point zero two. The steepest and shallowest lines through the error bars have gradients four point one four and three point nine zero."
+     "say": "It's better to take lots of readings, and draw a line. Then draw the steepest one that you could get away with, and the shallowest. Now you know how sure you are of the slope.",
+     "h": "Use a graph"
     },
     {
      "kind": "equation",
@@ -444,7 +508,8 @@
       "g = \\dfrac{4\\pi^2}{m} = 9.82\\ \\text{m s}^{-2},\\qquad \\dfrac{\\Delta g}{g} = \\dfrac{\\Delta m}{m} = 3\\%",
       "\\Delta z = \\sqrt{\\left(\\dfrac{\\partial f}{\\partial x}\\Delta x\\right)^2 + \\left(\\dfrac{\\partial f}{\\partial y}\\Delta y\\right)^2}"
      ],
-     "say": "Half the spread of the worst-fit gradients is the uncertainty, about three percent, so g is nine point eight plus or minus zero point three. For independent errors, olympiads combine partial derivative terms in quadrature."
+     "say": "Half the difference between those two is your error. Three per cent. In the olympiad, there's a better way, if the errors have nothing to do with each other. Square them, add, and take the root.",
+     "h": "Three per cent"
     },
     {
      "kind": "list",
@@ -455,7 +520,8 @@
       "Multiply by the power for squares and cubes",
       "Independent errors: add in quadrature"
      ],
-     "say": "To finish: work in components, check the quadrant of angles, never subtract uncertainties, remember the power, and in olympiad work combine independent uncertainties in quadrature."
+     "say": "Split vectors into parts. Never just add the sizes. Check which quarter the angle's in. Errors always add up, even when you're subtracting. And if it's squared, double it.",
+     "h": "What to remember"
     }
    ]
   },
@@ -467,7 +533,7 @@
      "kind": "title",
      "title": "Motion in a straight line",
      "sub": "Displacement, velocity, acceleration and their graphs",
-     "say": "Kinematics describes motion without asking what causes it. In this film we read motion graphs by their gradients and areas, derive the constant acceleration equations, and use calculus when the acceleration changes."
+     "say": "Usain Bolt ran a hundred metres in nine point five eight seconds. But how fast was he at the start? Or half way? One number doesn't tell you. A graph does. So let's learn to read them."
     },
     {
      "kind": "list",
@@ -478,7 +544,8 @@
       "gradient goes down: x to v to a",
       "area goes up: a to change in v, v to change in x"
      ],
-     "say": "Each quantity is the rate of change of the one before. So a gradient takes you from displacement to velocity to acceleration, and an area takes you back up, always giving a change."
+     "say": "Position, velocity, acceleration. Take the slope, and you go down the list. Take the area, and you go back up. But an area only tells you how much it changed. You still need to know where you started.",
+     "h": "Down and up"
     },
     {
      "kind": "graph",
@@ -495,7 +562,8 @@
       "tangent 1.333"
      ],
      "label": "x in m against t in s, for x = t³ − 2t²",
-     "say": "This particle starts from rest with acceleration six t minus four. Its position first goes negative, turns round where the tangent is horizontal at four thirds of a second, then reaches nine metres at three seconds."
+     "say": "This one starts off backwards. Then it stops, just for a moment, where the line's flat. Then it goes forwards. After three seconds, it's nine metres in front of where it began.",
+     "h": "There and back"
     },
     {
      "kind": "graph",
@@ -512,7 +580,8 @@
       "area 0 3"
      ],
      "label": "v in m s⁻¹ against t in s, for v = 3t² − 4t",
-     "say": "Its velocity graph dips below the axis until four thirds of a second. The area below counts as negative, so the total signed area from zero to three seconds is nine metres, the displacement."
+     "say": "Here's how fast it's going. At first, it's below the line, so it's going backwards. That area counts as minus. Add it all up, and you get nine. If you want the whole distance it ran, count them both as plus.",
+     "h": "Below the line"
     },
     {
      "kind": "equation",
@@ -522,7 +591,8 @@
       "s = ut + \\tfrac12 at^2",
       "v^2 = u^2 + 2as"
      ],
-     "say": "For constant acceleration the velocity graph is a straight line. Its gradient gives v equals u plus a t, the trapezium area gives the average velocity times time, and eliminating gives the other two."
+     "say": "If the acceleration's steady, this graph is a straight line. The slope gives you the first equation, and the area gives you the second. The other two are just those, mixed together.",
+     "h": "Four equations"
     },
     {
      "kind": "equation",
@@ -531,7 +601,8 @@
       "\\int_u^v v'\\,dv' = \\int_0^s a\\,dx",
       "\\tfrac12 v^2 - \\tfrac12 u^2 = as"
      ],
-     "say": "By calculus, the chain rule turns the acceleration into v times dv by dx. This identity holds for any motion, and with constant acceleration it integrates straight to v squared equals u squared plus two a s."
+     "say": "Here's a trick worth having. Acceleration is also v dv by dx. So if you know the force at each place, you don't need the time at all. Integrate, and you've got v squared equals u squared plus two a s.",
+     "h": "A better way"
     },
     {
      "kind": "graph",
@@ -548,7 +619,19 @@
       "point 1.529"
      ],
      "label": "height in m against t in s, ball thrown up at 15 m s⁻¹",
-     "say": "A ball thrown straight up at fifteen metres per second, with g equal to nine point eight one. It reaches eleven point five metres after one point five three seconds and lands after about three point zero six."
+     "say": "Throw a ball straight up. It slows down, stops, and comes back. At the top, its speed's nought. What about its acceleration? Still nine point eight, downwards. If that was nought too, it'd just stay up there.",
+     "h": "Throw a ball up"
+    },
+    {
+     "k": "q",
+     "q": "A car goes from $10$ to $20$ m/s in $5$ s, steadily. How far does it go?",
+     "qn": "A car goes from ten to twenty metres a second in five seconds, steadily. How far does it go?",
+     "a": "$75$ m",
+     "m": 1,
+     "w": [
+      "$s=\\tfrac12(10+20)\\times5$"
+     ],
+     "an": "Seventy-five metres. The average speed's fifteen, and it lasts for five seconds."
     },
     {
      "kind": "graph",
@@ -565,7 +648,8 @@
       "point 16"
      ],
      "label": "position in m against t in s: car x = t², lorry x = 16t",
-     "say": "A car accelerating at two metres per second squared chases a lorry at sixteen metres per second. The curves meet at sixteen seconds and two hundred and fifty six metres, when the car is going twice as fast."
+     "say": "A car sets off just as a lorry goes past. The lorry's steady, and the car's speeding up. They're level when the graphs cross, at sixteen seconds. And right then, the car's going exactly twice as fast. That always happens.",
+     "h": "Catching a lorry"
     },
     {
      "kind": "compare",
@@ -585,7 +669,8 @@
        "dx = v dv / a for the distance"
       ]
      },
-     "say": "When the acceleration varies, the equations of uniform motion fail. If it depends on time, integrate twice. If it depends on position or speed, separate variables using v dv by dx."
+     "say": "If the acceleration changes, forget those four equations. Ask what it depends on. If it's time, just integrate. If it's place, or speed, use v dv by dx.",
+     "h": "If it's not steady"
     },
     {
      "kind": "equation",
@@ -594,7 +679,8 @@
       "\\int_0^v \\dfrac{dv'}{g - kv'} = t",
       "v = \\dfrac{g}{k}\\left(1 - e^{-kt}\\right),\\qquad v_T = \\dfrac{g}{k}"
      ],
-     "say": "Olympiad corner: with linear drag the acceleration is g minus k v. Separating variables and integrating from rest gives an exponential approach to the terminal speed g over k."
+     "say": "When you fall through air, the faster you go, the more it pushes back. So the acceleration shrinks. In the end, it's nought, and you're at a steady speed. That's called terminal velocity.",
+     "h": "Falling through air"
     },
     {
      "kind": "graph",
@@ -611,7 +697,8 @@
       "point 2"
      ],
      "label": "v in m s⁻¹ against t in s, linear drag with k = 0.50 per second",
-     "say": "With k equal to zero point five per second the terminal speed is nineteen point six metres per second. The curve starts along the free fall line and reaches twelve point four after two seconds."
+     "say": "Here it is. For a moment, it's just like falling freely. Then it bends over, and levels off. Without the air, it'd keep going up this straight line. Raindrops would hurt.",
+     "h": "Levelling off"
     },
     {
      "kind": "list",
@@ -622,7 +709,8 @@
       "Use the uniform equations only for constant a",
       "Otherwise separate variables with v dv/dx"
      ],
-     "say": "To finish: choose a sign convention, count areas below the axis as negative, remember the acceleration at the top is still g, and use calculus whenever the acceleration is not constant."
+     "say": "Choose which way is plus, and stick to it. Below the line is backwards. At the top, the speed's nought, but the acceleration isn't. And only use the four equations if the acceleration's steady.",
+     "h": "What to remember"
     }
    ]
   },
@@ -634,7 +722,7 @@
      "kind": "title",
      "title": "Projectiles and relative motion",
      "sub": "Two simple motions tied together by time, and velocities seen from moving frames",
-     "say": "A projectile is two simple motions at once: steady sideways motion and free fall, tied together by the time. Then we turn to relative velocity: rivers, rain and ships that pass."
+     "say": "Drop a coin, and flick another one sideways off the table, at the same moment. Which one lands first? Try it. You'll hear one click. They land together. And that's the secret of everything in this lesson."
     },
     {
      "kind": "equation",
@@ -643,7 +731,8 @@
       "y = ut\\sin\\theta - \\tfrac12gt^2,\\qquad v_y = u\\sin\\theta - gt",
       "y = x\\tan\\theta - \\dfrac{gx^2}{2u^2\\cos^2\\theta}"
      ],
-     "say": "Horizontally there is no acceleration, so the horizontal velocity never changes. Vertically the motion is free fall. Eliminating the time between them gives the path, a parabola opening downwards."
+     "say": "Sideways, nothing pushes it, so it never speeds up or slows down. Up and down, it's just falling. The two don't know about each other. The only thing they share is the time.",
+     "h": "Two things at once"
     },
     {
      "kind": "param",
@@ -653,7 +742,8 @@
       0,
       2.339
      ],
-     "say": "A ball kicked at twenty metres per second, thirty five degrees above level ground. It is in the air for two point three four seconds, rises six point seven one metres and lands thirty eight point three metres away."
+     "say": "Kick a ball at twenty metres a second. It goes up nearly seven metres, and lands thirty-eight metres away. It's in the air for a bit over two seconds.",
+     "h": "Kick a ball"
     },
     {
      "kind": "equation",
@@ -661,7 +751,8 @@
       "T = \\dfrac{2u\\sin\\theta}{g},\\qquad H = \\dfrac{u^2\\sin^2\\theta}{2g}",
       "R = \\dfrac{u^2\\sin2\\theta}{g},\\qquad R_{\\max} = \\dfrac{u^2}{g}\\ \\text{at}\\ 45^\\circ"
      ],
-     "say": "Setting y to zero gives the time of flight, the top gives the greatest height, and the range is u squared sine two theta over g, greatest at forty five degrees. These hold only on level ground."
+     "say": "On flat ground, there are some quick formulas. How long, how high, how far. The furthest you can go is at forty-five degrees. But they only work if it lands at the height that it started.",
+     "h": "Flat ground"
     },
     {
      "kind": "graph",
@@ -675,7 +766,20 @@
       16
      ],
      "label": "height in m against horizontal distance x in m, u = 20 m s⁻¹ at 30° and 60°",
-     "say": "At twenty metres per second, launches at thirty and sixty degrees land at the same point, thirty five point three metres away. The steeper path rises three times as high: fifteen point three against five point one metres."
+     "say": "Here's thirty degrees, and sixty. They land in the same place. One's quick and low, and the other's high and slow. Any two angles that add up to ninety do that.",
+     "h": "Two ways to get there"
+    },
+    {
+     "k": "q",
+     "q": "A ball rolls off a $5$ m high table-top cliff at $4$ m/s. How far out does it land? ($g=10$)",
+     "qn": "A ball rolls off a ledge five metres high, at four metres a second. How far out does it land? Take g as ten.",
+     "a": "$4$ m",
+     "m": 1,
+     "w": [
+      "$5=\\tfrac12\\cdot10\\,t^2\\Rightarrow t=1$",
+      "$x=4\\times1$"
+     ],
+     "an": "Four metres. It takes one second to fall five metres, and it's going sideways at four the whole time."
     },
     {
      "kind": "param",
@@ -685,7 +789,8 @@
       0,
       3.148
      ],
-     "say": "From a cliff twenty five metres high, a stone is thrown at fifteen metres per second, thirty degrees up. The quadratic for the time gives three point one five seconds and a landing forty point nine metres out."
+     "say": "From a cliff, forget the quick formulas. Find the time first, from the up and down part. You'll get a quadratic. Then multiply by the sideways speed. It's always the time that joins them.",
+     "h": "Off a cliff"
     },
     {
      "kind": "compare",
@@ -705,7 +810,8 @@
        "t = 60/2.0 = 30 s"
       ]
      },
-     "say": "A river sixty metres wide flows at one point five metres per second, and a boat moves at two point five. Heading straight across is quickest, twenty four seconds; landing exactly opposite takes thirty seconds."
+     "say": "You want to row across a river. If you point straight across, you'll be quickest, but you'll drift. If you want to land straight opposite, you have to point upstream. That's slower. So read the question. Quickest, or shortest?",
+     "h": "Crossing a river"
     },
     {
      "kind": "equation",
@@ -714,7 +820,8 @@
       "\\vec v_{\\text{rain}} - \\vec v_c = (-4.0,\\ -6.0)\\ \\text{m s}^{-1}",
       "\\lvert\\vec v\\rvert = 7.2\\ \\text{m s}^{-1},\\qquad \\tan^{-1}\\tfrac{4.0}{6.0} = 33.7^\\circ"
      ],
-     "say": "The velocity of A relative to B is A's velocity minus B's. Rain falling at six metres per second, seen by a cyclist riding at four, arrives at seven point two, thirty three point seven degrees from vertical."
+     "say": "The rain's coming straight down. Get on your bike, and it hits you in the face. That's relative velocity. Take away your own velocity from the rain's. That's why you tilt your umbrella forward.",
+     "h": "Rain in your face"
     },
     {
      "kind": "param",
@@ -724,7 +831,8 @@
       0,
       1200
      ],
-     "say": "In ship A's frame, ship B starts ten kilometres east and moves in a straight line at ten metres per second. The closest point, eight kilometres from A, is reached after six hundred seconds."
+     "say": "Two ships. Will they hit each other? Sit on one of them, and watch the other. It goes past in a straight line. So just find how close that line gets to you. Eight kilometres. We're fine.",
+     "h": "Will they crash?"
     },
     {
      "kind": "graph",
@@ -738,7 +846,8 @@
       22
      ],
      "label": "height in m against x in m: safety parabola and paths at 30°, 45° and 60°, u = 20 m s⁻¹",
-     "say": "At twenty metres per second, every path touches one outer curve, the safety parabola. Its top is twenty point four metres up and it meets the ground at forty point eight metres, the maximum range."
+     "say": "If you throw a ball at twenty metres a second, in any direction, there are places that you can't reach. This curve's the edge. Outside it, you're safe. Every throw just touches it once.",
+     "h": "Where you can't be hit"
     },
     {
      "kind": "equation",
@@ -747,7 +856,8 @@
       "\\theta_{\\text{best}} = 45^\\circ - \\tfrac12\\beta,\\qquad R_{\\max} = \\dfrac{u^2}{g(1 + \\sin\\beta)}",
       "u = 20\\ \\text{m s}^{-1},\\ \\beta = 30^\\circ:\\ R_{\\max} = 27.2\\ \\text{m}"
      ],
-     "say": "On a slope, take axes along and across it. The best launch bisects the angle between the slope and the vertical. At twenty metres per second up a thirty degree slope, the best range is twenty seven point two metres."
+     "say": "On a slope, tilt your axes to match the hill. The best angle is half way between the hill and straight up. That's easy to remember. On flat ground, it gives you forty-five.",
+     "h": "Up a hill"
     },
     {
      "kind": "list",
@@ -758,7 +868,8 @@
       "v_AB = v_A − v_B",
       "Two projectiles see each other move in straight lines"
      ],
-     "say": "To finish: split the motion and connect the parts by time, use level ground formulas only on level ground, and subtract velocities for relative motion. Two projectiles always see each other moving in straight lines."
+     "say": "Split it into sideways, and up and down. The time joins them. At the top, it's still moving sideways. For relative motion, subtract. And if two things are both falling, each one sees the other go in a straight line.",
+     "h": "What to remember"
     }
    ]
   },
@@ -770,7 +881,7 @@
      "kind": "title",
      "title": "Forces change motion",
      "sub": "Newton's laws, friction and bodies joined by strings",
-     "say": "A force is needed to change a velocity, not to keep it. In this film we turn Newton's three laws into a method: isolate each body, draw its forces, and write the second law."
+     "say": "Slide a book across a table, and it stops. So you'd think that things need a push to keep going. People thought that for two thousand years. But they were wrong. It stopped because something was pushing it back."
     },
     {
      "kind": "list",
@@ -779,7 +890,8 @@
       "Second law: resultant force = ma, in an inertial frame",
       "Third law: A on B equals minus B on A, same type, different bodies"
      ],
-     "say": "These are the three laws. The first defines inertial frames, the second links resultant force to acceleration, and the third pairs forces that act on two different bodies, so they never cancel."
+     "say": "If nothing pushes, nothing changes. If something does push, it speeds up, and more mass means less. And if I push you, you push me, just as hard. But those two are on different people, so they don't cancel.",
+     "h": "Three laws"
     },
     {
      "kind": "steps",
@@ -791,7 +903,8 @@
       "Choose axes along the acceleration",
       "Write the second law on each axis"
      ],
-     "say": "Here is the free-body recipe. Draw the body alone, add the weight, then a normal reaction and friction at every contact and a tension at every string, and resolve along the acceleration."
+     "say": "Here's how to do every one of these. Choose one thing. Draw it by itself. Put on its weight. Then go round, and wherever something touches it, there's a force. Only then write an equation.",
+     "h": "Draw one thing"
     },
     {
      "kind": "graph",
@@ -808,7 +921,8 @@
       "point 80"
      ],
      "label": "friction in N against horizontal push in N, 20 kg box",
-     "say": "Push a 20 kg box with mu s 0.45 and mu k 0.30. Static friction matches the push up to 88.3 newtons, then the box slips and friction drops to 58.9 newtons."
+     "say": "You push a heavy box. Nothing happens. Push harder. Still nothing. The floor's pushing back exactly as hard as you are. Then suddenly it goes, and it gets easier. You've felt that. This is the graph of it.",
+     "h": "Pushing a box"
     },
     {
      "kind": "equation",
@@ -818,7 +932,8 @@
       "a = g(\\sin\\theta - \\mu_k\\cos\\theta)",
       "\\text{on the point of slipping: } \\tan\\theta_{\\max} = \\mu_s"
      ],
-     "say": "On an incline, resolve along and across the slope. The normal reaction is mg cos theta, friction subtracts mu k g cos theta from the acceleration, and a block just slips when tan theta equals mu s."
+     "say": "On a slope, tilt your axes. Part of the weight pulls it down the slope, and part pushes it into the surface. Friction takes some away. And the mass cancels. When it's just about to slip, tan of the angle is mu.",
+     "h": "On a slope"
     },
     {
      "kind": "equation",
@@ -828,7 +943,19 @@
       "a = \\dfrac{(m_2 - \\mu_k m_1)g}{m_1 + m_2}",
       "T = \\dfrac{m_1 m_2 g(1 + \\mu_k)}{m_1 + m_2}"
      ],
-     "say": "For a block on a rough table pulled by a hanging mass, write one equation per body. Adding them removes the tension: net driving force over total mass gives the acceleration."
+     "say": "A block on a table, joined to a weight that's hanging. Write one equation for each. The string pulls both of them equally. Add the equations, and the tension's gone.",
+     "h": "Joined by a string"
+    },
+    {
+     "k": "q",
+     "q": "A $2$ kg and a $3$ kg mass hang over a light, smooth pulley. Find the acceleration ($g=10$).",
+     "qn": "A two kilogram mass and a three kilogram mass hang over a light, smooth pulley. Find the acceleration, with g as ten.",
+     "a": "$2$ m s$^{-2}$",
+     "m": 1,
+     "w": [
+      "$a=\\dfrac{(3-2)\\times10}{3+2}$"
+     ],
+     "an": "Two metres per second squared. The difference is one kilogram, so ten newtons. And that has to move five kilograms."
     },
     {
      "kind": "graph",
@@ -846,7 +973,8 @@
       "asymptote y=1"
      ],
      "label": "Atwood machine: a/g against the mass ratio m1/m2",
-     "say": "The Atwood acceleration as a fraction of g, against the mass ratio. Masses of 3 and 2 kilograms, ratio 1.5, give one fifth of g. However large the ratio, the acceleration never reaches g."
+     "say": "If the two weights are nearly the same, it hardly moves. That's what it was invented for, so you could measure g slowly. If one's much heavier, it nearly falls freely. But never quite.",
+     "h": "Two weights and a pulley"
     },
     {
      "kind": "graph",
@@ -865,7 +993,8 @@
       "point -9.81"
      ],
      "label": "scale reading in N against lift acceleration in m s⁻², upward positive",
-     "say": "For a 60 kg student the scale reading is a straight line in the upward acceleration: 589 newtons at rest, 679 at 1.5 metres per second squared, and zero in free fall."
+     "say": "Stand on some scales in a lift. When it sets off upwards, you feel heavier. And the scales agree. If the cable snapped, they'd read nought. Your weight hasn't changed. It's the push from the floor that has.",
+     "h": "In a lift"
     },
     {
      "kind": "compare",
@@ -885,7 +1014,8 @@
        "same type, act on different bodies"
       ]
      },
-     "say": "Weight and normal reaction on a book balance only because the book is not accelerating. A true third-law pair involves two bodies swapping roles, is always equal, and is one type of force."
+     "say": "A book's lying on a table. Its weight's down, and the table pushes up. Is that a third-law pair? No! They're both on the book. The partner of the book's weight is the book, pulling up on the Earth.",
+     "h": "The classic mistake"
     },
     {
      "kind": "equation",
@@ -894,7 +1024,8 @@
       "T = m_A a_A,\\qquad m_B g - 2T = m_B a_B",
       "a_B = \\dfrac{m_B g}{m_B + 4m_A}"
      ],
-     "say": "With a movable pulley, fixed string length makes block A move twice as far as block B. Two strands hold the pulley, and A behaves as if its mass were four times larger."
+     "say": "If a pulley can move, one end goes twice as far as the other. So it goes twice as fast, and speeds up twice as much. Get that from the length of the string, because that doesn't change.",
+     "h": "A pulley that moves"
     },
     {
      "kind": "graph",
@@ -911,7 +1042,8 @@
       "point 0.5236"
      ],
      "label": "free wedge acceleration in m s⁻² against angle in rad, 1 kg block, 3 kg wedge",
-     "say": "For a 1 kg block on a smooth 3 kg wedge that can slide, the wedge's acceleration against angle in radians. At thirty degrees it is 1.31 metres per second squared; it vanishes at both ends."
+     "say": "And what if the slope can slide as well? The block pushes it backwards as it comes down. If it's flat, or straight up, nothing happens. Somewhere in between, it moves the most.",
+     "h": "A slope that slides"
     },
     {
      "kind": "list",
@@ -922,7 +1054,8 @@
       "Movable pulleys: use the string-length constraint",
       "Accelerating frame: add the pseudo-force minus m a0"
      ],
-     "say": "To finish: friction is only as large as it needs to be, the normal reaction is not always mg, third-law partners never cancel, and constraints and pseudo-forces handle the olympiad cases."
+     "say": "Friction only does as much as it has to. The push from the floor isn't always m g. Partners act on different things. With pulleys, look at the string. And if you're in a lift, add a pretend force.",
+     "h": "What to remember"
     }
    ]
   },
@@ -934,7 +1067,7 @@
      "kind": "title",
      "title": "Momentum and collisions",
      "sub": "Impulse, conservation, restitution and the centre-of-mass frame",
-     "say": "Momentum is mass times velocity, a vector. In this film we see how impulse changes it, why an isolated system keeps its total, and how collisions share it out."
+     "say": "Why do you bend your knees when you land? You're going to stop anyway. But you can stop in a tenth of a second, or in a thousandth. One of those breaks your legs. That's what this is about."
     },
     {
      "kind": "equation",
@@ -943,7 +1076,8 @@
       "\\vec F = \\dfrac{d\\vec p}{dt}",
       "\\vec J = \\int \\vec F\\,dt = \\Delta\\vec p"
      ],
-     "say": "Momentum is m v. Newton's second law in full says force is the rate of change of momentum, and integrating over time shows that impulse, the integral of force, equals the change of momentum."
+     "say": "Momentum is how hard something is to stop. Mass times velocity. To change it, you need a force, for some time. A small push for a long time does the same as a big push for a short time.",
+     "h": "Force times time"
     },
     {
      "kind": "graph",
@@ -960,7 +1094,8 @@
       "area 0 5"
      ],
      "label": "force in N against time in ms",
-     "say": "The force on a 0.15 kg ball rises to 1200 newtons in 2 milliseconds and falls to zero at 5. The shaded area is an impulse of 3.0 newton seconds, so the ball leaves at 20 metres per second."
+     "say": "Here's a bat hitting a ball. The force shoots up, and drops back, in five thousandths of a second. The area is what counts. Three newton seconds. So the ball leaves at twenty.",
+     "h": "Hitting a ball"
     },
     {
      "kind": "graph",
@@ -974,7 +1109,8 @@
       3.3
      ],
      "label": "force in kN against time in ms, hard and soft impacts",
-     "say": "Two impacts with the same impulse: a hard one lasting about a millisecond and a soft one four times longer. Equal areas give equal momentum change, but the soft impact's peak force is four times smaller."
+     "say": "Two ways to stop. Hard and quick, or soft and slow. They've got the same area. But look at how high the peak is. That's why cars have airbags, and why you bend your knees.",
+     "h": "Hard or soft"
     },
     {
      "kind": "list",
@@ -984,7 +1120,8 @@
       "One component: no external force along that direction",
       "Internal forces cancel in third-law pairs"
      ],
-     "say": "Total momentum is conserved when the external force is zero, when a collision is so short that external impulses are negligible, or along any direction in which no external force acts."
+     "say": "When can you say that the total momentum doesn't change? If nothing outside is pushing. Or if it's all over so quickly that it doesn't matter. Or just in one direction, if nothing pushes that way.",
+     "h": "When it stays the same"
     },
     {
      "kind": "compare",
@@ -1004,7 +1141,8 @@
        "bodies move off together"
       ]
      },
-     "say": "Momentum is conserved in both. An elastic collision also keeps kinetic energy and reverses the relative velocity; a perfectly inelastic one loses as much kinetic energy as momentum allows, and the bodies stick."
+     "say": "Some things bounce, and some things stick. Momentum's the same before and after, both times. But energy isn't. If they stick, you lose as much as you possibly can. If it's perfectly bouncy, you lose none.",
+     "h": "Bouncy or sticky"
     },
     {
      "kind": "equation",
@@ -1014,7 +1152,8 @@
       "v_2 - v_1 = u_1 - u_2",
       "v_1 = \\dfrac{m_1 - m_2}{m_1 + m_2}u_1,\\quad v_2 = \\dfrac{2m_1}{m_1 + m_2}u_1\\quad (u_2 = 0)"
      ],
-     "say": "Write momentum and kinetic energy, factorise the difference of squares and divide. The relative velocity reverses, and with the target at rest the two final velocities follow."
+     "say": "For a perfect bounce, write both equations, and divide one by the other. You get something simple. However fast they came together, that's how fast they go apart. It's much easier than using the squares.",
+     "h": "A perfect bounce"
     },
     {
      "kind": "graph",
@@ -1031,7 +1170,19 @@
       "point 1"
      ],
      "label": "final velocities divided by u against the mass ratio m2/m1, target at rest",
-     "say": "Final velocities over the incoming speed, against the mass ratio. At ratio one the first body stops and the second takes all the speed; a very light target leaves at twice u, a heavy one throws the first body back."
+     "say": "If they weigh the same, the first one stops dead, and the other one goes. You've seen that in snooker. If the target's light, it shoots off at up to twice the speed. If it's a wall, you bounce back.",
+     "h": "Who wins?"
+    },
+    {
+     "k": "q",
+     "q": "A $2$ kg trolley at $6$ m/s hits a still $4$ kg trolley and they stick. Find their speed.",
+     "qn": "A two kilogram trolley at six metres a second hits a still four kilogram trolley, and they stick. Find their speed.",
+     "a": "$2$ m/s",
+     "m": 1,
+     "w": [
+      "$2\\times6=(2+4)v$"
+     ],
+     "an": "Two metres a second. The momentum's twelve, and now it's six kilograms that's moving."
     },
     {
      "kind": "equation",
@@ -1040,7 +1191,8 @@
       "\\text{swing: } \\tfrac12(m + M)V^2 = (m + M)gh",
       "v = \\dfrac{m + M}{m}\\sqrt{2gh}"
      ],
-     "say": "The ballistic pendulum has two stages. The short impact conserves momentum but not energy; the swing conserves energy but not momentum. Together they give the bullet's speed from the height of the swing."
+     "say": "Fire a bullet into a hanging block, and it swings up. It's two problems, one after the other. When it hits, use momentum. When it swings, use energy. If you use energy for the hit, you'll be miles out.",
+     "h": "A bullet in a block"
     },
     {
      "kind": "graph",
@@ -1058,7 +1210,8 @@
       "asymptote y=1"
      ],
      "label": "fraction of kinetic energy lost against M/m, body sticking to a target at rest",
-     "say": "When a body sticks to a stationary target, the fraction of kinetic energy lost is M over m plus M. Equal masses lose half, and a bullet in a block a hundred times heavier loses ninety-nine percent."
+     "say": "When things stick, how much energy goes? If they weigh the same, half of it. For a bullet in a heavy block, ninety-nine per cent. It turns into heat and splinters.",
+     "h": "How much is lost?"
     },
     {
      "kind": "equation",
@@ -1067,7 +1220,8 @@
       "\\mu = \\dfrac{m_1 m_2}{m_1 + m_2}",
       "\\Delta K_{\\max} = \\tfrac12\\mu u_{\\text{rel}}^2"
      ],
-     "say": "In the centre-of-mass frame, kinetic energy splits into the motion of the centre of mass, fixed by momentum, and an internal part. Only the internal part, a half mu u rel squared, can ever be lost."
+     "say": "Watch a crash from the centre of mass, and it all gets simpler. Some of the energy belongs to the whole thing moving along. You can't lose that. Only the rest is up for grabs.",
+     "h": "Watch it from the middle"
     },
     {
      "kind": "list",
@@ -1078,7 +1232,8 @@
       "Equal-mass elastic glancing collision: paths at 90 degrees",
       "Explosion: lighter piece takes more kinetic energy"
      ],
-     "say": "To finish: reversing velocities add, impulse is an area, momentum comes first in every collision, equal elastic balls part at right angles, and in an explosion the lighter piece takes most energy."
+     "say": "If it bounces back, add the speeds. Impulse is an area. Always write the momentum equation first. If two equal balls hit off-centre, they part at a right angle. And in an explosion, the light bit gets most of the energy.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1090,7 +1245,7 @@
      "kind": "title",
      "title": "Work, energy and power",
      "sub": "Forces through distances, stored energy, and the rate of transfer",
-     "say": "Work moves energy from one place to another. In this film we measure work, store it as potential energy, track it with conservation laws, and find the rate of transfer, which is power."
+     "say": "Hold a heavy bag for ten minutes, without moving. You're tired. How much work did you do on the bag? None at all. Physics is a bit mean like that. So what does count?"
     },
     {
      "kind": "equation",
@@ -1098,7 +1253,8 @@
       "W = \\vec F\\cdot\\vec s = Fs\\cos\\theta",
       "W = 150\\times12\\times\\cos35^\\circ = 1.47\\times10^3\\ \\text{J}"
      ],
-     "say": "Work is force times displacement times the cosine of the angle between them. A rope at thirty five degrees with tension one hundred fifty newtons, dragging a crate twelve metres, does about fourteen hundred seventy joules."
+     "say": "Work is force times distance, but only the part that's pointing the right way. Pull a crate with a rope at an angle, and some of your pull is wasted, lifting. That's what the cosine's for.",
+     "h": "Only what helps"
     },
     {
      "kind": "graph",
@@ -1115,7 +1271,8 @@
       "area 0 0.5"
      ],
      "label": "force in N against displacement x in m",
-     "say": "Work is the area under a force displacement graph. The force rises to forty newtons over twenty centimetres, then stays there. Four joules plus twelve gives sixteen, so a two kilogram trolley reaches four metres per second."
+     "say": "If the force changes, work is the area under the graph. A triangle, and then a rectangle. Four joules, and twelve. All of it goes into the trolley's speed. So it's doing four metres a second at the end.",
+     "h": "It's an area"
     },
     {
      "kind": "graph",
@@ -1132,7 +1289,8 @@
       "area 0.1 0.2"
      ],
      "label": "spring force in N against extension x in m, k = 800 N m⁻¹",
-     "say": "For a spring the force is k x, so the stored energy is a triangle, half k x squared. Stretching from ten to twenty centimetres costs the shaded twelve joules, three times the first four joules."
+     "say": "The first ten centimetres of this spring cost you four joules. The next ten cost you twelve. The same distance, but three times the work. It pulls harder and harder.",
+     "h": "Springs fight back"
     },
     {
      "kind": "equation",
@@ -1141,7 +1299,8 @@
       "W = \\displaystyle\\int F\\,dx = \\int_u^v mv\\,dv",
       "W_{\\text{total}} = \\tfrac12mv^2 - \\tfrac12mu^2"
      ],
-     "say": "Writing the acceleration as v times d v by d x turns the integral of force over distance into an integral of m v d v. So the total work equals the change in kinetic energy."
+     "say": "Why does work turn into a half m v squared? Swap the acceleration for v dv by dx, and integrate. It just falls out. And it's true whatever the force is, even if it's changing all the time.",
+     "h": "Where it goes"
     },
     {
      "kind": "graph",
@@ -1155,7 +1314,8 @@
       110
      ],
      "label": "energy in J against height x in m, 2.0 kg ball dropped from 5.0 m",
-     "say": "A two kilogram ball is dropped from five metres. As the height falls, potential energy turns into kinetic energy, but their sum stays at ninety eight point one joules while only gravity does work."
+     "say": "Drop a ball. What it loses in height, it gains in speed. At every moment, the two add up to the same. Before it hits the floor, anyway.",
+     "h": "Swapping"
     },
     {
      "kind": "compare",
@@ -1177,7 +1337,8 @@
        "K₁ + U₁ = K₂ + U₂ + f d"
       ]
      },
-     "say": "Conservative forces do work that depends only on the end points, so they have a potential energy. Friction does not: the longer the path, the more mechanical energy it turns into internal energy."
+     "say": "With gravity, it doesn't matter which way you go. Down the stairs, or down the slide. With friction, it does. Drag something the long way round, and you lose more. You never get that back.",
+     "h": "Two kinds of force"
     },
     {
      "kind": "graph",
@@ -1195,7 +1356,20 @@
       "point 25"
      ],
      "label": "acceleration in m s⁻² against speed x in m s⁻¹, 1200 kg car at 60 kW",
-     "say": "A twelve hundred kilogram car at sixty kilowatts against a resistance of twenty four hundred newtons. Its acceleration is one point three three at fifteen metres per second and zero at twenty five, the top speed."
+     "say": "Why does a car have a top speed? Power's force times speed. So if the power's fixed, the faster you go, the less it can push. In the end, it only just matches the air, and that's it.",
+     "h": "Top speed"
+    },
+    {
+     "k": "q",
+     "q": "A car's engine gives $30$ kW. The resistance is $1000$ N. What is its top speed?",
+     "qn": "A car's engine gives thirty kilowatts, and the resistance is a thousand newtons. What's its top speed?",
+     "a": "$30$ m/s",
+     "m": 1,
+     "w": [
+      "$P=Fv$",
+      "$v=\\dfrac{30000}{1000}$"
+     ],
+     "an": "Thirty metres a second. At top speed, the push equals the resistance, so it's power over force."
     },
     {
      "kind": "graph",
@@ -1213,7 +1387,8 @@
       "point -1"
      ],
      "label": "potential energy U in J against x in m",
-     "say": "For U equals x cubed minus three x, the force is minus the slope. The minimum at x equals one, where U is minus two joules, is stable; the maximum at minus one, U two joules, is unstable."
+     "say": "Think of this curve as a track, with a marble on it. In the valley, it stays put. On top of the hill, it could balance, but breathe on it, and it's gone. The force is always downhill.",
+     "h": "Hills and valleys"
     },
     {
      "kind": "equation",
@@ -1222,7 +1397,8 @@
       "k_{\\text{eff}} = U''(x_0),\\qquad \\omega = \\sqrt{U''(x_0)/m}",
       "U = x^3 - 3x:\\quad U''(1) = 6\\ \\text{J m}^{-2}"
      ],
-     "say": "Near a stable minimum every potential looks like a spring, with stiffness equal to the second derivative. Here it is six joules per metre squared, so a one point five kilogram body oscillates at two radians per second."
+     "say": "Zoom in on the bottom of any valley, and it looks like the same U shape. So everything wobbles like a spring, if the wobble's small enough. How stiff? That's the second derivative. This is one of the most useful ideas in physics.",
+     "h": "Every valley's a spring"
     },
     {
      "kind": "equation",
@@ -1231,7 +1407,8 @@
       "\\tfrac12Mv^2 - \\dfrac{Mgx^2}{2L} = -\\dfrac{Mgd^2}{2L}",
       "v = \\sqrt{\\dfrac{g(L^2 - d^2)}{L}}"
      ],
-     "say": "For a chain sliding off a smooth table the hanging part's potential energy is minus M g x squared over two L. With half a metre hanging, a two metre chain leaves at four point two nine metres per second."
+     "say": "A chain's sliding off a table. More and more of it hangs down, so it goes faster and faster. With forces, that's horrible. With energy, it's three lines.",
+     "h": "A chain off a table"
     },
     {
      "kind": "list",
@@ -1243,7 +1420,8 @@
       "P = Fv; top speed P/R",
       "F = −dU/dx; minima stable, maxima unstable"
      ],
-     "say": "To finish: work is the area under force against displacement, total work changes kinetic energy, mechanical energy is conserved without friction, power is force times velocity, and an energy curve shows every equilibrium."
+     "say": "Work is an area. It all goes into speed. A spring gets harder. If there's no friction, energy just swaps about. Power's force times speed. And things roll downhill, so look for the valleys.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1255,7 +1433,7 @@
      "kind": "title",
      "title": "Circular motion",
      "sub": "Constant speed, changing velocity, and the force that bends the path",
-     "say": "A body moving in a circle is always accelerating, because its velocity keeps changing direction. In this film we find that acceleration and see which real forces supply it."
+     "say": "You're in a car, going round a bend, and you get thrown against the door. What's pushing you outwards? Nothing. You're trying to go straight, and the door gets in the way. It's pushing you inwards."
     },
     {
      "kind": "param",
@@ -1265,7 +1443,8 @@
       0,
       6.283
      ],
-     "say": "Here a point goes once round a circle of radius two as the angle runs from zero to two pi radians. Its velocity is always along the tangent, at right angles to the radius."
+     "say": "Here's something going round a circle. The speed stays the same. But the direction doesn't, so the velocity's changing. And if that's changing, you're accelerating. Even at a steady speed.",
+     "h": "Always turning"
     },
     {
      "kind": "equation",
@@ -1274,7 +1453,8 @@
       "\\omega = \\dfrac{2\\pi}{T} = 2\\pi f",
       "1200\\ \\text{rev min}^{-1} = 1200\\times\\dfrac{2\\pi}{60} = 126\\ \\text{rad s}^{-1}"
      ],
-     "say": "Arc length is radius times angle in radians, so speed is radius times angular velocity. Angular velocity is two pi over the period. Revolutions per minute must be converted, multiplying by two pi over sixty."
+     "say": "You can count in metres a second, or in radians a second. The link's just the radius. If you're given turns a minute, change it first. Times two pi, over sixty. Forgetting that loses a lot of marks.",
+     "h": "How fast it turns"
     },
     {
      "kind": "equation",
@@ -1283,7 +1463,8 @@
       "a = \\dfrac{v\\,\\delta\\theta}{\\delta t} = v\\omega",
       "a = \\dfrac{v^2}{r} = r\\omega^2 \\quad \\text{towards the centre}"
      ],
-     "say": "In a short time the velocity turns through the same small angle as the radius, so its change is v times that angle, pointing inwards. Dividing by the time gives v squared over r."
+     "say": "In a tiny moment, the velocity swings round a little. Draw the change, and it points at the middle. So the acceleration's v squared over r, inwards. Go twice as fast, and it's four times as much.",
+     "h": "Towards the middle"
     },
     {
      "kind": "compare",
@@ -1305,7 +1486,19 @@
        "tension plus weight, both downwards"
       ]
      },
-     "say": "Centripetal force is never a new force. On the left are four situations; on the right is the real force, or the component of it, that points towards the centre in each."
+     "say": "Centripetal isn't a new kind of force. It's a job. Something real has to do it. The road, or a string, or gravity. So never draw an extra arrow with that name on it.",
+     "h": "Who's doing it?"
+    },
+    {
+     "k": "q",
+     "q": "A $0.5$ kg ball goes round a circle of radius $2$ m at $4$ m/s. Find the force towards the centre.",
+     "qn": "A half kilogram ball goes round a circle of radius two metres, at four metres a second. Find the force towards the centre.",
+     "a": "$4$ N",
+     "m": 1,
+     "w": [
+      "$F=\\dfrac{mv^2}{r}=\\dfrac{0.5\\times16}{2}$"
+     ],
+     "an": "Four newtons. v squared over r is eight, times half a kilogram."
     },
     {
      "kind": "equation",
@@ -1314,7 +1507,8 @@
       "N\\sin\\theta = \\dfrac{mv^2}{r}",
       "\\tan\\theta = \\dfrac{v^2}{rg}"
      ],
-     "say": "On a frictionless banked track the vertical part of the normal force holds up the car and the horizontal part bends its path. Dividing gives tan theta equals v squared over r g, independent of mass."
+     "say": "If the road's icy, how can you get round a bend? Tilt it. Then the road's own push leans inwards, and does the job. And the mass cancels. So it's the same for a lorry and for a bike.",
+     "h": "Tilt the road"
     },
     {
      "kind": "graph",
@@ -1331,7 +1525,8 @@
       "point 20"
      ],
      "label": "design banking angle in degrees against speed in m/s, r = 50 m",
-     "say": "This graph shows the banking angle needed on a bend of radius fifty metres. At twenty metres per second the angle is about thirty nine degrees, and it creeps towards ninety at high speed."
+     "say": "The faster you want to go, the more tilt you need. At twenty metres a second, on this bend, it's nearly forty degrees. That's steep! Racing tracks for bikes really are like that.",
+     "h": "How much tilt?"
     },
     {
      "kind": "equation",
@@ -1340,7 +1535,8 @@
       "T\\sin\\theta = m\\omega^2 L\\sin\\theta \\;\\Rightarrow\\; T = m\\omega^2L",
       "\\cos\\theta = \\dfrac{g}{\\omega^2L},\\qquad T_{\\text{rev}} = 2\\pi\\sqrt{\\dfrac{L\\cos\\theta}{g}}"
      ],
-     "say": "For a conical pendulum the radius is L sine theta, so the horizontal equation gives the tension as m omega squared L. The vertical equation then fixes the angle and the period."
+     "say": "Swing a ball round so that the string makes a cone. Faster, and it lifts up. Could you get the string perfectly flat? No. Something has to hold the ball up, so there's always a bit of a slope.",
+     "h": "A ball on a string"
     },
     {
      "kind": "equation",
@@ -1349,7 +1545,8 @@
       "\\text{bottom: } T_b - mg = \\dfrac{mv_b^2}{r}",
       "v_b^2 = v_t^2 + 4gr \\;\\Rightarrow\\; T_b - T_t = 6mg"
      ],
-     "say": "In a vertical circle, weight helps at the top and opposes at the bottom. Energy links the two speeds through a drop of two r, and the tensions always differ by six m g."
+     "say": "Now swing it over your head, up and down. At the top, its weight helps to pull it in. At the bottom, the string has to do it all, and hold it up too. The difference is always six times the weight.",
+     "h": "Up and over"
     },
     {
      "kind": "graph",
@@ -1366,7 +1563,8 @@
       "point 3.14"
      ],
      "label": "T/mg against angle from the bottom in rad, slowest motion on a string",
-     "say": "For the slowest motion that completes the circle, tension divided by m g is three plus three cos theta. It is six at the bottom and falls to exactly zero at the top, at pi radians."
+     "say": "What's the slowest you can swing it, and still get over the top? When the string goes slack just at that moment. The tension's six times the weight at the bottom, and nought at the top.",
+     "h": "Just making it"
     },
     {
      "kind": "graph",
@@ -1383,7 +1581,8 @@
       "point 0.841"
      ],
      "label": "N/mg against angle from the vertical in rad, particle on a smooth hemisphere",
-     "say": "A particle sliding from rest on a smooth hemisphere has normal force m g times three cos theta minus two. It reaches zero at cos theta equals two thirds, about forty eight degrees, where the particle leaves."
+     "say": "Sit on top of a big, smooth dome, and slide. When do you leave it? Not at the bottom. After about forty-eight degrees, you're in the air. And it doesn't matter how big the dome is, or how heavy you are.",
+     "h": "Sliding off a dome"
     },
     {
      "kind": "graph",
@@ -1400,7 +1599,8 @@
       "point 2"
      ],
      "label": "bead angle in degrees against ω/√(g/R), rotating hoop",
-     "say": "A bead on a spinning hoop stays at the bottom until omega reaches root g over R. Faster, it sits where cos theta is g over omega squared R; at twice that rate the angle is seventy five degrees."
+     "say": "Put a bead on a hoop, and spin the hoop. At first, the bead just sits at the bottom. Then, at one special speed, it starts to climb. Nothing, nothing, and then suddenly something. You see that a lot in physics.",
+     "h": "A bead on a hoop"
     },
     {
      "kind": "list",
@@ -1411,7 +1611,8 @@
       "String: v at top at least √(gr); rod: just above zero",
       "Loop-the-loop: release from at least 2.5R"
      ],
-     "say": "To finish: the acceleration is v squared over r towards the centre, supplied by real forces. Use the radial equation at a point and energy between points, and remember the string, rod and loop results."
+     "say": "You move along the edge, but you accelerate inwards. Find the real force that does it. At a point, use the force. Between two points, use energy. A string can go slack, but a rod can push.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1423,7 +1624,7 @@
      "kind": "title",
      "title": "Gravitational field and potential",
      "sub": "Force per kilogram, work per kilogram, and how they are linked",
-     "say": "A mass fills the space around it with a gravitational field. In this film we describe it two ways: by the field strength, a vector, and by the potential, a single number at each point."
+     "say": "Gravity reaches out and grabs you, without touching you. How does the Earth even know that you're there? It doesn't. It fills all the space around it with a field, and you're standing in it."
     },
     {
      "kind": "field",
@@ -1440,7 +1641,8 @@
      "show": [
       "flow"
      ],
-     "say": "These arrows show the field of a point mass at the origin. Every arrow points inwards, and the arrows grow quickly near the centre because the field strength falls as one over r squared."
+     "say": "Here's what that looks like. At every place there's an arrow, and it points in. Near the middle, they're long. Further out, they shrink fast. Go twice as far away, and it's only a quarter.",
+     "h": "Arrows everywhere"
     },
     {
      "kind": "equation",
@@ -1449,7 +1651,8 @@
       "g = \\dfrac{F}{m} = \\dfrac{GM}{r^2}",
       "g_0 = \\dfrac{GM}{R^2} \\;\\Rightarrow\\; GM = g_0R^2"
      ],
-     "say": "Dividing Newton's law by the test mass gives the field strength, G M over r squared. At the Earth's surface this is nine point eight one, so G M can always be replaced by g nought R squared."
+     "say": "So take the force, and divide by your mass. Now it doesn't depend on you at all. And here's a trick. G M is the same as g R squared. You nearly always know those two, so you can skip big G.",
+     "h": "Force per kilogram"
     },
     {
      "kind": "graph",
@@ -1466,7 +1669,8 @@
       "point 1"
      ],
      "label": "g/g₀ against r/R for a uniform sphere",
-     "say": "For a uniform sphere the field rises in a straight line from zero at the centre to its greatest value at the surface, marked at r equals R, and then falls away as one over r squared."
+     "say": "Go away from the Earth, and gravity gets weaker. You knew that. But go down inside, and it gets weaker as well! It's strongest right at the surface. In the middle, there isn't any.",
+     "h": "Inside and outside"
     },
     {
      "kind": "equation",
@@ -1475,7 +1679,19 @@
       "g(r) = \\dfrac{GM(r)}{r^2} = \\dfrac{GM}{R^3}\\,r",
       "g_d = g_0\\left(1 - \\dfrac{d}{R}\\right),\\qquad g_h = g_0\\dfrac{R^2}{(R+h)^2}"
      ],
-     "say": "Inside, the outer shells give no net pull, so only the mass within radius r counts. That makes g proportional to r, and gives the formulas for g at a depth d and at a height h."
+     "say": "Why? When you're deep inside, only the rock below you counts. The shell above you pulls every way at once, and it cancels. So g drops in a straight line. If the rock's the same all through, that is.",
+     "h": "Why it drops inside"
+    },
+    {
+     "k": "q",
+     "q": "How far from the centre of a planet of radius $R$ is $g$ one ninth of its surface value (outside)?",
+     "qn": "How far from the centre of a planet is g one ninth of its value at the surface, if you're outside?",
+     "a": "$3R$",
+     "m": 1,
+     "w": [
+      "$\\dfrac{R^2}{r^2}=\\dfrac19$"
+     ],
+     "an": "Three times the radius. It goes like one over the distance squared, and three squared is nine."
     },
     {
      "kind": "equation",
@@ -1484,7 +1700,8 @@
       "V = -\\dfrac{GM}{r},\\qquad U = -\\dfrac{GMm}{r}",
       "g = -\\dfrac{dV}{dr}"
      ],
-     "say": "Bringing a mass in from infinity, the agent holds it back and does negative work. So the potential is minus G M over r, zero at infinity, and the field is minus the potential gradient."
+     "say": "Instead of the pull, ask how much energy it'd take to get away. Far away, call it nought. So down here, you're in a hole, and it's minus. That's potential. Minus G M over r.",
+     "h": "How deep is the hole?"
     },
     {
      "kind": "graph",
@@ -1501,7 +1718,8 @@
       "tangent 2"
      ],
      "label": "V/(GM/R) against r/R outside the planet",
-     "say": "Outside the planet the potential is minus one over r in these units. It starts at minus one on the surface and rises towards zero. The tangent at r equals two R has slope one quarter, the field there."
+     "say": "Here's the hole. At the surface, you're right down at the bottom. Climb out, and it gets flatter and flatter. How steep it is at each place, that's g.",
+     "h": "The shape of the hole"
     },
     {
      "kind": "equation",
@@ -1510,7 +1728,8 @@
       "\\dfrac{x}{D - x} = \\sqrt{\\dfrac{M_E}{M_M}} = 9.01",
       "x = 0.900\\,D = 3.46\\times10^{8}\\ \\text{m}"
      ],
-     "say": "Between the Earth and the Moon the two fields cancel where the distances are in the ratio nine to one, the square root of the mass ratio. That neutral point is nine tenths of the way to the Moon."
+     "say": "Between the Earth and the Moon, there's a place where they pull just as hard. It isn't in the middle. The Earth's eighty-one times heavier, and the root of that's nine. So it's nine tenths of the way there.",
+     "h": "Between Earth and Moon"
     },
     {
      "kind": "graph",
@@ -1527,7 +1746,8 @@
       "point 0.9"
      ],
      "label": "potential along the Earth–Moon line (arbitrary units) against x/D",
-     "say": "Here is the potential along the Earth Moon line. It is negative everywhere, but it has a maximum at nine tenths of the distance, where the field is zero. Past that hilltop a spacecraft falls to the Moon."
+     "say": "Think of it as a hill that you have to get over. The top's at that same place. Give a rocket just enough to get there, and after that, it falls to the Moon for free.",
+     "h": "Over the hill"
     },
     {
      "kind": "steps",
@@ -1538,7 +1758,8 @@
       "So a = −(g₀/R) x: simple harmonic motion",
       "T = 2π√(R/g₀) ≈ 84 min for every chord"
      ],
-     "say": "For a straight tunnel through a uniform Earth, the component of the field along the tunnel is proportional to the distance from its midpoint. That is simple harmonic motion with a period of about eighty four minutes."
+     "say": "Dig a tunnel right through the Earth, and jump in. You speed up, go past the middle, slow down, and just reach the other side. Then you come back. It takes eighty-four minutes. And any straight tunnel takes just as long.",
+     "h": "A tunnel through the Earth"
     },
     {
      "kind": "graph",
@@ -1552,7 +1773,8 @@
       1.2
      ],
      "label": "displacement / half-chord against t in min, tunnel through the Earth",
-     "say": "The object released at one end reaches the other end after about forty two minutes and returns after eighty four. This graph shows two full oscillations, the same for a short chord or a diameter."
+     "say": "So it's forty-two minutes to anywhere. Kuala Lumpur to London, or to the next town. It's the same time, with no fuel. It's a shame about the melted rock.",
+     "h": "Forty-two minutes"
     },
     {
      "kind": "equation",
@@ -1560,7 +1782,8 @@
       "\\vec g = -\\tfrac43\\pi G\\rho\\,\\vec r + \\tfrac43\\pi G\\rho\\,(\\vec r - \\vec d)",
       "\\vec g = -\\tfrac43\\pi G\\rho\\,\\vec d"
      ],
-     "say": "A sphere with a cavity is a full sphere plus a small sphere of negative density. Adding their fields, the position cancels, leaving a uniform field inside the cavity, parallel to the line between the centres."
+     "say": "Here's a pretty one. Cut a round hole out of a ball, away from the middle. What's the gravity inside the hole? Think of the hole as minus a ball. Add the two, and it's exactly the same everywhere in there.",
+     "h": "A hole in a ball"
     },
     {
      "kind": "list",
@@ -1571,7 +1794,8 @@
       "g = −dV/dr; work = m ΔV",
       "Field zero does not mean potential zero"
      ],
-     "say": "To finish: the field falls as one over r squared outside and grows linearly inside, the potential is negative and zero at infinity, and the field is minus its gradient. Use potential for every energy question."
+     "say": "Outside, one over r squared. Inside, a straight line. G M is g R squared. Potential's always minus, and nought far away. And if there's no pull somewhere, that doesn't mean that the potential's nought.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1583,7 +1807,7 @@
      "kind": "title",
      "title": "Orbits, escape speed and Kepler's laws",
      "sub": "Falling round a planet, and getting away from it",
-     "say": "A satellite is a projectile that falls all the time while the ground curves away beneath it. Here we find orbital speeds, periods, energies and escape speed, and then Kepler's three laws."
+     "say": "Throw a ball, and it lands. Throw it harder, and it lands further away. Now throw it so hard that the ground curves away as fast as it falls. It never lands. You've just put it in orbit."
     },
     {
      "kind": "equation",
@@ -1592,7 +1816,8 @@
       "v = \\sqrt{\\dfrac{GM}{r}}",
       "r \\approx R:\\quad v = \\sqrt{g_0R} = 7.91\\ \\text{km s}^{-1}"
      ],
-     "say": "Gravity supplies the centripetal force, so the satellite's mass cancels and the orbital speed is root G M over r. Just above the Earth's surface that is seven point nine one kilometres per second."
+     "say": "Gravity's doing the job of keeping it in a circle. Set the two equal, and the satellite's mass cancels. A spanner and a space station go at the same speed. Close to the ground, it's nearly eight kilometres a second.",
+     "h": "How fast?"
     },
     {
      "kind": "param",
@@ -1602,7 +1827,8 @@
       0,
       92.5
      ],
-     "say": "The space station, four hundred kilometres up, circles at six point seven seven million metres from the Earth's centre at seven point six seven kilometres per second, and laps the Earth in ninety two point five minutes."
+     "say": "Here's the Space Station. It goes round in about ninety-two minutes. So the people on board see a sunrise every hour and a half. They're not beyond gravity. They're falling, all the time.",
+     "h": "The Space Station"
     },
     {
      "kind": "equation",
@@ -1610,7 +1836,8 @@
       "T = \\dfrac{2\\pi r}{v} = 2\\pi\\sqrt{\\dfrac{r^3}{GM}}",
       "T^2 = \\dfrac{4\\pi^2}{GM}\\,r^3"
      ],
-     "say": "The period is the circumference divided by the speed. Squaring gives Kepler's third law: T squared is proportional to r cubed, with a constant fixed by the central mass alone."
+     "say": "Further out, you go slower, and you've got further to go. So it takes a lot longer. T squared goes with r cubed. Kepler found that from numbers, and here it takes us two lines.",
+     "h": "How long is a trip?"
     },
     {
      "kind": "graph",
@@ -1627,7 +1854,20 @@
       "point 4.22"
      ],
      "label": "period T in h against orbit radius x in units of 10⁷ m, Earth",
-     "say": "The period grows as the radius to the power three halves. The marked point, four point two two times ten to the seven metres, gives twenty four hours: the geostationary orbit, above the equator, turning west to east."
+     "say": "Go out far enough, and one trip takes exactly a day. So does the Earth. So that satellite looks as if it's hanging still. Your TV dish can point at it, and never move.",
+     "h": "Hanging still"
+    },
+    {
+     "k": "q",
+     "q": "A satellite's orbit radius is made $4$ times bigger. What happens to its period?",
+     "qn": "A satellite's orbit is made four times bigger. What happens to its period?",
+     "a": "$8$ times longer",
+     "m": 1,
+     "w": [
+      "$T\\propto r^{3/2}$",
+      "$4^{3/2}=8$"
+     ],
+     "an": "It's eight times longer. T squared goes with r cubed. Four cubed is sixty-four, and the root of that is eight."
     },
     {
      "kind": "graph",
@@ -1641,7 +1881,8 @@
       0.6
      ],
      "label": "K, U and E in units of GMm/R against r/R, circular orbits",
-     "say": "For circular orbits the kinetic energy is positive, the potential energy is twice the total, and the total is minus the kinetic. A lower orbit has less total energy but more speed."
+     "say": "Look at these three. Kinetic is plus, potential is minus, and it's twice as big. So the total's minus. That's what being stuck to a planet means. You haven't got enough to leave.",
+     "h": "Energy in orbit"
     },
     {
      "kind": "compare",
@@ -1663,7 +1904,8 @@
        "U rises by 2W"
       ]
      },
-     "say": "Drag lowers the total energy, so the orbit shrinks and the satellite speeds up: gravity does twice the work that drag removes. Energy added to raise a circular orbit leaves the satellite slower."
+     "say": "Here's something weird. A satellite brushes the top of the air, and gets dragged back. So does it slow down? No, it speeds up! It drops lower, and gravity gives it more than the air took away.",
+     "h": "Slow down to speed up"
     },
     {
      "kind": "equation",
@@ -1672,7 +1914,8 @@
       "v_{\\text{esc}} = \\sqrt{\\dfrac{2GM}{R}} = 11.2\\ \\text{km s}^{-1}",
       "v_{\\text{esc}} = \\sqrt2\\,v_{\\text{circ}}"
      ],
-     "say": "To escape, the total energy must reach zero. From the Earth's surface that needs eleven point two kilometres per second, root two times the circular speed at the same radius, in any direction."
+     "say": "How fast do you have to go to leave for good? You need just enough energy to climb out of the hole. Eleven point two kilometres a second. And it doesn't matter which way you're pointing. As long as it isn't at the ground.",
+     "h": "Getting away"
     },
     {
      "kind": "param",
@@ -1682,7 +1925,8 @@
       0,
       6.283
      ],
-     "say": "A forward burn raising the speed by ten percent turns a circle of radius r into this ellipse, with the planet at a focus. The burn point is the perigee; the apogee is one point five three r away."
+     "say": "You're in a circle, and you fire your engine for a moment. You don't go to a bigger circle. You go into an ellipse, and you come back to exactly the same spot. To make it round again, fire again on the other side.",
+     "h": "A little push"
     },
     {
      "kind": "equation",
@@ -1691,7 +1935,8 @@
       "r_pv_p = r_av_a",
       "v^2 = GM\\left(\\dfrac2r - \\dfrac1a\\right)"
      ],
-     "say": "Equal areas in equal times is conservation of angular momentum, so a planet is fastest at perihelion. Together with energy it gives the vis viva equation for the speed anywhere on an ellipse."
+     "say": "When a planet's close to the Sun, it's fast. Far away, it's slow. What stays the same is r times v, at the two ends. It's like a skater pulling their arms in.",
+     "h": "Equal areas"
     },
     {
      "kind": "equation",
@@ -1700,7 +1945,8 @@
       "\\Delta v_1 = \\sqrt{\\dfrac{GM}{r_1}}\\left(\\sqrt{\\dfrac{2r_2}{r_1 + r_2}} - 1\\right)",
       "t = \\pi\\sqrt{a^3/GM} = 5.28\\ \\text{h}"
      ],
-     "say": "A Hohmann transfer uses half an ellipse touching both circles. From a three hundred kilometre orbit to geostationary radius, forward burns of two point four three and one point four seven kilometres per second take five point two eight hours."
+     "say": "So here's how to get up high cheaply. One push, to get on to the ellipse. Coast for five hours. One more push at the top. Two burns, both of them forwards, and you end up going slower than you started.",
+     "h": "Changing orbit"
     },
     {
      "kind": "equation",
@@ -1708,7 +1954,8 @@
       "r_1 = \\dfrac{m_2a}{m_1 + m_2},\\qquad r_2 = \\dfrac{m_1a}{m_1 + m_2}",
       "T^2 = \\dfrac{4\\pi^2a^3}{G(m_1 + m_2)}"
      ],
-     "say": "Two stars orbit their common centre of mass, the heavier one on the smaller circle. Kepler's third law then holds with the total mass and the separation, which is how stellar masses are weighed."
+     "say": "Two stars go round each other. Round what? The balance point between them. The heavy one hardly moves. Time them, and measure how far apart they are, and you've weighed two stars.",
+     "h": "Two stars"
     },
     {
      "kind": "list",
@@ -1720,7 +1967,8 @@
       "Equal areas: r_p v_p = r_a v_a",
       "Binary stars: total mass and separation"
      ],
-     "say": "To finish: speed falls as one over root r, the period squared goes as r cubed, kinetic energy is minus the total, escape needs root two times orbital speed, and angular momentum fixes speeds round an ellipse."
+     "say": "Speed goes down as you go out. T squared goes with r cubed. The total energy's minus. To escape, you need root two times as much speed. And drag makes a satellite faster.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1732,7 +1980,7 @@
      "kind": "title",
      "title": "Turning bodies",
      "sub": "Angles, torques and the moment of inertia",
-     "say": "A rigid body turning about a fixed axis needs only one coordinate, an angle. In this film we copy linear motion into rotation, then use torque and moment of inertia to solve pulleys."
+     "say": "Why's the handle on the opposite side of the door from the hinge? Try pushing a door near the hinge. You can hardly move it. It isn't just how hard you push. It's where."
     },
     {
      "kind": "compare",
@@ -1756,7 +2004,8 @@
        "torque τ, with τ = Iα"
       ]
      },
-     "say": "Here is the dictionary. Every linear quantity has a rotational partner, and Newton's second law F equals m a becomes torque equals moment of inertia times angular acceleration."
+     "say": "Good news. You already know nearly all of this. Swap distance for angle. Swap mass for moment of inertia. Swap force for torque. The equations are the same ones, with new letters.",
+     "h": "A dictionary"
     },
     {
      "kind": "equation",
@@ -1766,7 +2015,8 @@
       "\\omega^2 = \\omega_0^2 + 2\\alpha\\theta",
       "\\theta = \\tfrac12(\\omega_0 + \\omega)t"
      ],
-     "say": "With constant angular acceleration, the four equations of uniform motion carry over letter for letter. Angles must be in radians, so convert revolutions per minute by multiplying by two pi over sixty."
+     "say": "So here are the same four equations, in Greek. Use them in the same way. Just make sure that it's radians, and not turns.",
+     "h": "The same four"
     },
     {
      "kind": "graph",
@@ -1783,7 +2033,8 @@
       "area 0 8"
      ],
      "label": "ω in rad s⁻¹ against t in s",
-     "say": "A fan reaches 1200 rpm, about 126 radians per second, in eight seconds. The gradient of this line is the angular acceleration, 15.7, and the shaded area is the angle turned, about 503 radians."
+     "say": "A fan gets up to full speed in eight seconds. The slope's how quickly it's speeding up. The area's how far it's turned. That's eighty turns.",
+     "h": "A fan starts up"
     },
     {
      "kind": "graph",
@@ -1800,7 +2051,8 @@
       "tangent 4"
      ],
      "label": "θ in rad against t in s",
-     "say": "The angle grows as a parabola, reaching about 503 radians, or 80 revolutions, at eight seconds. The tangent at four seconds has gradient 62.8, the angular velocity at that moment."
+     "say": "And here's the angle. It starts off slowly, and it gets steeper. The slope at any point tells you how fast it's spinning right then.",
+     "h": "How far it's turned"
     },
     {
      "kind": "equation",
@@ -1810,7 +2062,8 @@
       "a_c = r\\omega^2",
       "a = \\sqrt{a_t^2 + a_c^2}"
      ],
-     "say": "A point at distance r from the axis has speed r omega, tangential acceleration r alpha and centripetal acceleration r omega squared. The last two are perpendicular, so they combine by Pythagoras."
+     "say": "If you're sitting on the rim, you feel two things. One pushes you along, because it's speeding up. The other pulls you in, because you're going round. They're at right angles, so use Pythagoras.",
+     "h": "Two accelerations"
     },
     {
      "kind": "equation",
@@ -1819,7 +2072,19 @@
       "\\vec\\tau = \\vec r \\times \\vec F",
       "I = \\sum m_i r_i^2"
      ],
-     "say": "Torque is force times the perpendicular distance from the axis to its line of action. The moment of inertia adds each mass times its distance squared, so mass far from the axis counts most."
+     "say": "Torque is force times distance from the hinge. That's the door. And how hard it is to turn depends on where the weight is. Distance squared. So weight at the edge counts for much more.",
+     "h": "Turning and lazy"
+    },
+    {
+     "k": "q",
+     "q": "A $10$ N force acts at right angles to a spanner $0.3$ m long. Find the torque.",
+     "qn": "A ten newton force acts at right angles to a spanner nought point three metres long. Find the torque.",
+     "a": "$3$ N m",
+     "m": 1,
+     "w": [
+      "$\\tau=rF\\sin90^\\circ=0.3\\times10$"
+     ],
+     "an": "Three newton metres. It's at right angles, so you just multiply."
     },
     {
      "kind": "list",
@@ -1830,7 +2095,8 @@
       "rod about one end: ML²/3",
       "solid sphere: 2MR²/5"
      ],
-     "say": "These standard results are worth knowing by heart. The ring is largest because all of its mass is at the rim, and the same rod has four times more inertia about its end than about its centre."
+     "say": "Here are the ones to learn. A ring's got all its weight at the edge, so it's one. A disc's a half. A ball's two fifths. And turning a rod about its end is four times harder than about its middle.",
+     "h": "Some to learn"
     },
     {
      "kind": "equation",
@@ -1839,7 +2105,8 @@
       "I_{end} = \\tfrac{1}{12}ML^2 + M\\left(\\tfrac{L}{2}\\right)^2 = \\tfrac13 ML^2",
       "I_z = I_x + I_y \\ \\text{(flat bodies only)}"
      ],
-     "say": "The parallel-axis theorem shifts an axis away from the centre of mass by adding M d squared. The perpendicular-axis theorem, for flat bodies only, adds the two in-plane moments."
+     "say": "What if it isn't turning about its middle? Take the number for the middle, and add M d squared. So the middle's always the easiest place to spin something. Try it with a ruler.",
+     "h": "Move the axis"
     },
     {
      "kind": "steps",
@@ -1850,7 +2117,8 @@
       "Eliminate T and α",
       "a = mg / (m + I/R²)"
      ],
-     "say": "For a mass hanging from a string wound on a pulley, write one equation for the mass and one for the pulley, link them with a equals R alpha, and eliminate the tension."
+     "say": "Wind a string round a wheel, and hang a weight on it. Write one equation for the weight, and one for the wheel. The string joins them. Then get rid of the tension.",
+     "h": "A weight and a wheel"
     },
     {
      "kind": "graph",
@@ -1867,7 +2135,8 @@
       "point 2"
      ],
      "label": "a in m s⁻² against pulley mass M in kg, for a 1 kg hanging mass",
-     "say": "For a one kilogram mass on a disc pulley, a light pulley gives free fall at 9.81. A two kilogram pulley halves this to 4.91 metres per second squared, and heavier pulleys slow it further."
+     "say": "If the wheel hardly weighs anything, the weight just falls. If the wheel's twice as heavy as the weight, it falls half as fast. The wheel's soaking up some of the energy.",
+     "h": "A heavy wheel slows it"
     },
     {
      "kind": "equation",
@@ -1876,7 +2145,8 @@
       "a = \\dfrac{F_{drive}}{m_{eff}}",
       "\\text{Atwood: } a = \\dfrac{(m_1 - m_2)g}{m_1 + m_2 + I/R^2}"
      ],
-     "say": "The olympiad shortcut: write the kinetic energy, read off the effective mass, and divide the driving force by it. Each pulley simply adds I over R squared to the mass being accelerated."
+     "say": "Here's a quicker way. Write down the energy of everything. It'll be a half, something, v squared. That something's the effective mass. Now it's just force over mass. It works for a whole mess of pulleys.",
+     "h": "A short cut"
     }
    ]
   },
@@ -1888,7 +2158,7 @@
      "kind": "title",
      "title": "Angular momentum and rolling",
      "sub": "What spinning bodies keep, and what rolling bodies share",
-     "say": "A spinning body carries angular momentum, which only an external torque can change, and kinetic energy, which a rolling body shares between moving and turning. This film shows when each one is conserved."
+     "say": "A skater's spinning slowly with their arms out. They pull them in, and suddenly they're a blur. Nobody pushed them. So where did the extra speed come from?"
     },
     {
      "kind": "equation",
@@ -1897,7 +2167,8 @@
       "\\tau_{\\text{ext}} = \\dfrac{dL}{dt}",
       "\\tau_{\\text{ext}} = 0\\ \\Rightarrow\\ I_1\\omega_1 = I_2\\omega_2"
      ],
-     "say": "Angular momentum is moment of inertia times angular velocity. External torque is its rate of change, so with no external torque the product I omega stays fixed, whatever happens inside the system."
+     "say": "If nothing outside twists you, your angular momentum can't change. It's how hard you are to turn, times how fast you're turning. So if one goes down, the other has to go up.",
+     "h": "It doesn't change"
     },
     {
      "kind": "equation",
@@ -1905,7 +2176,19 @@
       "3.6\\times2.0 = 1.2\\,\\omega_2\\ \\Rightarrow\\ \\omega_2 = 6.0\\ \\text{rev s}^{-1}",
       "K = \\dfrac{L^2}{2I}\\ \\Rightarrow\\ \\dfrac{K_2}{K_1} = \\dfrac{I_1}{I_2} = 3"
      ],
-     "say": "A skater spinning at two revolutions per second pulls her arms in, cutting her moment of inertia from three point six to one point two. She spins at six, and her muscles triple her kinetic energy."
+     "say": "They get three times easier to turn, so they spin three times as fast. But look at the energy. That's gone up three times as well. It came from their muscles. It's hard work pulling your arms in.",
+     "h": "The skater"
+    },
+    {
+     "k": "q",
+     "q": "A turntable with $I=4$ spins at $3$ rad/s. A lump makes it $I=6$. Find the new speed.",
+     "qn": "A turntable with moment of inertia four spins at three radians a second. A lump lands on it, and makes it six. Find the new speed.",
+     "a": "$2$ rad/s",
+     "m": 1,
+     "w": [
+      "$4\\times3=6\\,\\omega$"
+     ],
+     "an": "Two radians a second. Four times three is twelve, and twelve over six is two."
     },
     {
      "kind": "equation",
@@ -1914,7 +2197,8 @@
       "K:\\ 9.0\\ \\text{J} \\to 6.0\\ \\text{J}",
       "\\dfrac{\\Delta K}{K_0} = \\dfrac{I_2}{I_1 + I_2} = \\dfrac13"
      ],
-     "say": "A still disc is dropped onto a spinning one. Angular momentum gives a common twenty radians per second. Kinetic energy falls from nine to six joules: one third is lost as heat while they slip."
+     "say": "Now drop a still disc on to a spinning one. They rub, and end up going round together. The angular momentum's the same. But a third of the energy has gone, as heat. It's just like two trolleys sticking together.",
+     "h": "Drop one on another"
     },
     {
      "kind": "compare",
@@ -1934,7 +2218,8 @@
        "falls when discs lock together"
       ]
      },
-     "say": "Angular momentum survives any internal forces, however violent. Kinetic energy does not: it rises when the skater pulls in her arms and falls when two discs grip each other."
+     "say": "So one of them's safe, and the other isn't. Whatever goes on inside, angular momentum stays put. Energy can go up, or it can go down. Don't use energy unless you're sure nothing's rubbing or pulling.",
+     "h": "Don't mix them up"
     },
     {
      "kind": "param",
@@ -1944,7 +2229,8 @@
       0,
       12.566
      ],
-     "say": "A point on the rim of a rolling wheel of radius one traces this cycloid over two turns. It stops for an instant each time it touches the ground, and moves at twice the centre's speed at the top."
+     "say": "Follow a spot on a rolling wheel. When it's on the ground, it's stopped. Really stopped, for an instant. At the top, it's going twice as fast as the bike. That's why photos of wheels are blurry at the top.",
+     "h": "A rolling wheel"
     },
     {
      "kind": "equation",
@@ -1953,7 +2239,8 @@
       "K = \\tfrac12Mv^2 + \\tfrac12I_{cm}\\omega^2 = \\tfrac12(1 + \\beta)Mv^2",
       "\\text{cylinder, } 4.0\\ \\text{kg at } 3.0\\ \\text{m s}^{-1}:\\ 18 + 9.0 = 27\\ \\text{J}"
      ],
-     "say": "Rolling without slipping links speed and spin by v equals omega R. With I equal to beta M R squared, a four kilogram cylinder at three metres per second has eighteen joules of translation and nine of rotation."
+     "say": "Something that's rolling is doing two things. It's moving along, and it's turning. So it's got two lots of energy. For a cylinder, a third of it's in the spin.",
+     "h": "Two kinds of energy"
     },
     {
      "kind": "steps",
@@ -1965,7 +2252,8 @@
       "Friction needed: f = β/(1 + β) × Mg sin θ",
       "No work: the contact point is at rest"
      ],
-     "say": "Down the slope gravity pulls and static friction holds back, while the torque of friction spins the body up. Eliminating friction gives g sine theta over one plus beta, and friction does no work at all."
+     "say": "Roll something down a slope. Friction holds it back, and that's also what makes it spin. Work it out, and the mass cancels, and so does the size. Only the shape matters.",
+     "h": "Down a slope"
     },
     {
      "kind": "graph",
@@ -1979,7 +2267,8 @@
       2.5
      ],
      "label": "distance in m down a 30° slope against t in s: sphere, disc, ring",
-     "say": "Down a thirty degree slope the sphere covers two metres in one point zero seven seconds, the disc comes next, and the ring takes one point two eight seconds, a ratio of one point two zero."
+     "say": "So have a race. A ball, a disc, and a ring. The ball always wins, and the ring always comes last. Big or small, heavy or light. You can try it, with a marble and a roll of tape.",
+     "h": "A race"
     },
     {
      "kind": "graph",
@@ -1996,7 +2285,8 @@
       "point 1.02"
      ],
      "label": "v and ωR in m s⁻¹ against t in s, bowling ball with μ = 0.20",
-     "say": "A bowling ball is launched at seven metres per second with no spin. Friction slows the centre and spins it up until omega R meets v after one point zero two seconds, at five metres per second."
+     "say": "Throw a bowling ball without any spin. First it slides. Friction slows it down, and starts it turning. And then the two match, and it rolls. It always ends up at five sevenths of the speed you threw it.",
+     "h": "A bowling ball"
     },
     {
      "kind": "equation",
@@ -2005,7 +2295,8 @@
       "Jx = \\tfrac13ML^2\\omega",
       "x = \\tfrac23L"
      ],
-     "say": "Strike a hanging rod so the pivot feels no jolt. Linear impulse and angular impulse about the pivot together put the blow two thirds of the length below the pivot: the centre of percussion."
+     "say": "If you hit a ball with a bat, and it stings your hands, you hit it in the wrong place. There's one spot where you feel nothing. For a rod held at its end, it's two thirds of the way down.",
+     "h": "The sweet spot"
     },
     {
      "kind": "list",
@@ -2017,7 +2308,8 @@
       "Static friction on a rolling body does no work",
       "A sliding ball ends up rolling at 5v₀/7"
      ],
-     "say": "To finish: angular momentum is conserved without external torque while kinetic energy often is not, rolling shares energy between translation and rotation, and the smallest shape factor wins the race."
+     "say": "If nothing twists it, angular momentum stays the same. Energy might not. If it's rolling, v is omega R. The friction doesn't do any work. And in a race, the one with its weight in the middle wins.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2029,7 +2321,7 @@
      "kind": "title",
      "title": "Statics",
      "sub": "Zero net force, zero net torque, and a clever choice of pivot",
-     "say": "A body that stays still obeys two conditions at once. In this film we use them on beams, hinged rods, ladders and crates, and then ask when a balance is stable."
+     "say": "You're half way up a ladder, and you wonder, is this going to slip? It's a fair question. It depends on the floor, the angle, and how high you've gone. You can work it out. Preferably before you go up."
     },
     {
      "kind": "list",
@@ -2039,7 +2331,8 @@
       "At most three unknowns can be found",
       "Choose the pivot where unknown forces act"
      ],
-     "say": "Equilibrium needs the forces to add to zero and the torques to add to zero. In a plane that gives three equations, so choose the pivot to remove the unknowns you do not want."
+     "say": "If something's keeping still, two things are true. The forces cancel, and so do the twists. So that's three equations on a flat page. If you've got four unknowns, you're stuck.",
+     "h": "Two things"
     },
     {
      "kind": "equation",
@@ -2048,7 +2341,8 @@
       "= \\vec\\tau_P + \\vec a\\times\\sum\\vec F_i",
       "\\sum\\vec F_i = 0\\ \\Rightarrow\\ \\vec\\tau_Q = \\vec\\tau_P"
      ],
-     "say": "Moving the reference point by a vector a adds a cross product of a with the net force. When the net force is zero, the torque is the same about every point, so any pivot will do."
+     "say": "Which point should you use for the twists? If it's not moving, any point will do. They all give you nought. So be clever, and choose one that gets rid of the forces you don't know.",
+     "h": "Turn about any point"
     },
     {
      "kind": "graph",
@@ -2065,7 +2359,8 @@
       "point 1"
      ],
      "label": "support forces in N against the person's distance from the left end in m",
-     "say": "A three metre plank of weight two hundred newtons carries a six hundred newton person. Moments about the left end give the rising line for the right support: three hundred newtons when the person is one metre in."
+     "say": "Somebody walks along a plank, resting on two supports. As they go right, the right one takes more, and the left one takes less. The total never changes. It's just shared out differently.",
+     "h": "Walking on a plank"
     },
     {
      "kind": "steps",
@@ -2076,7 +2371,8 @@
       "Resolve horizontally and vertically",
       "Check with moments about a second point"
      ],
-     "say": "Here is the method. Draw the forces, remember that a hinge brings two unknowns, take moments where they act, resolve for the rest, and check with a second pivot."
+     "say": "So, draw it. If there's a hinge, it can push two ways at once, so give it two letters. Take the twists about the hinge, and both of those disappear. Then check it with another point.",
+     "h": "How to do it"
     },
     {
      "kind": "equation",
@@ -2085,7 +2381,19 @@
       "T = 98.1\\ \\text{N}",
       "H = T\\cos30^\\circ = 85.0\\ \\text{N},\\quad V = 49.05\\ \\text{N}"
      ],
-     "say": "A two metre, ten kilogram rod is held horizontal by a string at thirty degrees. Moments about the hinge give a tension of ninety eight point one newtons, and resolving gives both hinge components."
+     "say": "Think of a shop sign on a rod, held up by a wire. Take twists about the wall. The wire's at thirty degrees, so only half of its pull helps. So it has to pull as hard as the whole weight.",
+     "h": "A shop sign"
+    },
+    {
+     "k": "q",
+     "q": "A $4$ m plank rests on supports at its ends. A $300$ N child stands $1$ m from the left. Ignoring the plank's weight, find the right support force.",
+     "qn": "A four metre plank rests on supports at its ends. A three hundred newton child stands one metre from the left. Ignore the plank's weight, and find the force from the right support.",
+     "a": "$75$ N",
+     "m": 1,
+     "w": [
+      "$300\\times1=F\\times4$"
+     ],
+     "an": "Seventy-five newtons. Take twists about the left end. Three hundred times one is four times the force."
     },
     {
      "kind": "compare",
@@ -2105,7 +2413,8 @@
        "so its line passes through that point"
       ]
      },
-     "say": "If only three non-parallel forces act, they must be concurrent. Take moments about the crossing point of two of them: the third then has zero moment, so it passes through that point too."
+     "say": "If there are only three forces, and they're not parallel, they all go through one point. Why? If two of them cross here, the third one can't twist about here. So it has to come through here too. It's a lovely short cut.",
+     "h": "Three forces meet"
     },
     {
      "kind": "equation",
@@ -2115,7 +2424,8 @@
       "f = \\dfrac{W}{2\\tan\\theta} \\le \\mu W",
       "\\tan\\theta_{min} = \\dfrac{1}{2\\mu}"
      ],
-     "say": "For a ladder on a rough floor against a smooth wall, moments about the foot give the friction needed. It must not exceed mu times the weight, which sets the least angle."
+     "say": "Now that ladder. The wall's smooth, so it only pushes sideways. The floor holds the weight, and friction stops the slip. Twists about the foot. And the ladder's own weight cancels out.",
+     "h": "The ladder"
     },
     {
      "kind": "graph",
@@ -2132,7 +2442,8 @@
       "point 51.3"
      ],
      "label": "friction needed as a fraction of W against ladder angle in degrees, with μ = 0.40",
-     "say": "The curve is the friction needed, as a fraction of the weight. It falls as the ladder stands more upright, and crosses the line mu equals zero point four at fifty one point three degrees."
+     "say": "The steeper it is, the less friction you need. If mu's nought point four, you're safe above fifty-one degrees. That's for the ladder by itself. When you climb up it, it gets worse, not better.",
+     "h": "Is it steep enough?"
     },
     {
      "kind": "compare",
@@ -2152,7 +2463,8 @@
        "push above b/(2μ)"
       ]
      },
-     "say": "A block slides when friction runs out and topples when its weight line leaves the base. Compare mu with width over height, and push low if you want a crate to slide."
+     "say": "Push a fridge. Will it slide, or fall over? If it's tall and thin, it'll tip. If the floor's slippery, it'll slide. And if you don't want it to tip, push it low down.",
+     "h": "Slide or tip?"
     },
     {
      "kind": "graph",
@@ -2166,7 +2478,8 @@
       2.7
      ],
      "label": "height of the cube's centre against tilt in rad, cylinder radius 1: a = 0.5 and a = 3",
-     "say": "A cube rocking on a cylinder of radius one. For side zero point five its centre rises when tilted, a minimum, so it is stable. For side three the centre falls: unstable."
+     "say": "Balance a small box on a barrel, and give it a nudge. It rocks, and comes back, because its middle went up. A big box goes the other way. Its middle drops, and off it goes.",
+     "h": "Will it fall off?"
     },
     {
      "kind": "graph",
@@ -2183,7 +2496,8 @@
       "point 4"
      ],
      "label": "overhang in block lengths against number of blocks n (smooth approximation to half of H_n)",
-     "say": "The greatest overhang of a stack is half a block length times the harmonic sum. Four blocks pass one full length, but thirty blocks reach only about two lengths: unbounded, yet very slow."
+     "say": "Pile up some books at the edge of a table, each one a bit further out. How far can you go? With four, the top one's completely past the edge. And there's no limit! But thirty books only get you two lengths.",
+     "h": "How far can you lean?"
     },
     {
      "kind": "list",
@@ -2193,7 +2507,8 @@
       "Three forces in equilibrium are concurrent",
       "Stable means the centre of gravity rises when disturbed"
      ],
-     "say": "To finish: pick the pivot well, remember what smooth surfaces can do, use the three-force rule for directions, and judge stability by the height of the centre of gravity."
+     "say": "Turn about the place with the most unknowns. A smooth wall only pushes straight out. If there are three forces, they meet. And it's stable if nudging it makes its middle go up.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2205,7 +2520,7 @@
      "kind": "title",
      "title": "Deformation of solids",
      "sub": "Stress, strain, strain energy, and the atoms behind them",
-     "say": "Wires stretch, columns squash, rubber bands warm up. In this film we measure stiffness with the Young modulus, read stress-strain graphs, store strain energy, and trace it all back to atomic forces."
+     "say": "A steel cable can hold up a car, and it stretches so little that you can't see it. A rubber band can hardly hold an apple, and it stretches to the floor. What's the difference, really?"
     },
     {
      "kind": "list",
@@ -2215,7 +2530,8 @@
       "Young modulus E = σ/ε, in Pa",
       "spring constant of a wire k = EA/L"
      ],
-     "say": "Stress is force per area, strain is extension per original length, and their ratio is the Young modulus, a property of the material. A wire's spring constant is E times A over L."
+     "say": "A thick wire's harder to stretch than a thin one. A long one's easier than a short one. So divide those out. Force over area is stress, and stretch over length is strain. One over the other's the Young modulus, and now it only depends on what it's made of.",
+     "h": "Make it fair"
     },
     {
      "kind": "graph",
@@ -2233,7 +2549,8 @@
       "point 0.15"
      ],
      "label": "force in N against extension in m for a spring with k = 400 N m⁻¹",
-     "say": "Within Hooke's law the graph is a straight line. Stretched by fifteen centimetres this spring pulls with sixty newtons, and the shaded triangle, four point five joules, is the strain energy stored."
+     "say": "For a spring, pull twice as hard, and it goes twice as far. The energy you've put in is this triangle. So it's a half F x, not F x, because you weren't pulling that hard at the start.",
+     "h": "A spring"
     },
     {
      "kind": "graph",
@@ -2251,7 +2568,8 @@
       "point 1.65"
      ],
      "label": "sketch: stress against strain for a ductile metal (arbitrary units)",
-     "say": "A ductile metal: a steep straight start whose slope is the Young modulus, then yielding and plastic flow. The highest point is the ultimate tensile stress; after it the wire necks and breaks."
+     "say": "Now pull a copper wire, until it breaks. At first, it's a straight line, and it'd spring back. Then it gives, and it starts to flow like toffee. It gets a thin neck. And then it snaps.",
+     "h": "Pull until it breaks"
     },
     {
      "kind": "compare",
@@ -2271,7 +2589,8 @@
        "breaks suddenly when a crack spreads"
       ]
      },
-     "say": "Copper and mild steel flow plastically and keep a permanent extension after unloading. Glass and cast iron stay straight right up to fracture, then snap when a small crack runs through them."
+     "say": "Bend a paper clip, and it stays bent. That's ductile. Bend a biscuit, and it snaps. That's brittle. Glass is like the biscuit. One little scratch, and the crack goes all the way through.",
+     "h": "Bendy or brittle"
     },
     {
      "kind": "graph",
@@ -2285,7 +2604,8 @@
       7
      ],
      "label": "sketch: force against extension for rubber, loading (upper) and unloading (lower)",
-     "say": "Rubber is soft at first as its chains uncoil, then stiffens. The unloading curve lies below the loading curve, and the area between them is energy turned into internal energy each cycle."
+     "say": "Rubber's odd. It's easy, and then it's hard, as the long chains get pulled straight. And on the way back, it gives you less than you put in. Stretch one against your lip, lots of times, and you'll feel it warm up.",
+     "h": "A rubber band"
     },
     {
      "kind": "equation",
@@ -2294,7 +2614,19 @@
       "u = \\dfrac{\\tfrac12Fx}{AL} = \\tfrac12\\sigma\\varepsilon",
       "u = \\dfrac{\\sigma^2}{2E} = \\tfrac12E\\varepsilon^2"
      ],
-     "say": "The work done in stretching is the area under the force-extension line, a half F x. Dividing by the volume A L gives the energy per unit volume, a half stress times strain."
+     "say": "The energy's the area again. If you divide by the volume, you get a half, stress times strain. Now you can compare a bridge with a bow.",
+     "h": "How much energy?"
+    },
+    {
+     "k": "q",
+     "q": "A wire of area $2\\times10^{-6}$ m² carries $100$ N. Find the stress.",
+     "qn": "A wire with an area of two times ten to the minus six square metres carries a hundred newtons. Find the stress.",
+     "a": "$5\\times10^7$ Pa",
+     "m": 1,
+     "w": [
+      "$\\sigma=\\dfrac{100}{2\\times10^{-6}}$"
+     ],
+     "an": "Five times ten to the seven pascals. It's the force divided by the area."
     },
     {
      "kind": "compare",
@@ -2314,7 +2646,8 @@
        "k = k₁ + k₂"
       ]
      },
-     "say": "Springs in series share the same force, so their extensions add and the reciprocals of stiffness add. Springs in parallel share the same extension, so their forces and stiffnesses add."
+     "say": "End to end, both springs get the same pull, and the stretches add up. So it's floppier. Side by side, they share the pull. So it's stiffer. Careful, it's the opposite way round from resistors.",
+     "h": "Two springs"
     },
     {
      "kind": "graph",
@@ -2331,7 +2664,8 @@
       "tangent 1"
      ],
      "label": "force between two atoms (positive = repulsion) against r/r₀, Lennard-Jones model",
-     "say": "The force between two atoms is repulsive at short range and attractive further out. It crosses zero at the equilibrium separation, and the steep tangent there is the bond stiffness."
+     "say": "Why does metal spring back? Look at two atoms. Push them too close, and they shove back. Pull them apart, and they tug. There's one distance where they're happy. And near it, the line's nearly straight. That's where Hooke's law comes from.",
+     "h": "Why does it spring back?"
     },
     {
      "kind": "graph",
@@ -2348,7 +2682,8 @@
       "point 1"
      ],
      "label": "potential energy of the pair in units of the well depth against r/r₀",
-     "say": "The matching potential energy has its minimum at the equilibrium separation, where the force is zero. Its curvature there equals the slope of the force curve, seventy two in these units."
+     "say": "Here's the energy. It's a valley, and they sit at the bottom. The sharper the valley, the stiffer the metal. It isn't the same on both sides, and that's why things get bigger when they're heated.",
+     "h": "A valley"
     },
     {
      "kind": "equation",
@@ -2357,7 +2692,8 @@
       "F \\approx k_a(r - r_0)",
       "E = \\dfrac{\\sigma}{\\varepsilon} = \\dfrac{k_a}{r_0}"
      ],
-     "say": "In a cubic lattice each bond serves an area r nought squared and stretches by r minus r nought. So the Young modulus is the bond stiffness divided by the atomic spacing."
+     "say": "So the Young modulus is the stiffness of one bond, divided by the gap between two atoms. That's quite something. You can measure a wire in a lab, and find out about a thing that's too small to see.",
+     "h": "From one atom to a bridge"
     },
     {
      "kind": "equation",
@@ -2366,7 +2702,8 @@
       "\\text{hanging rod: } T(y) = \\rho A g y",
       "\\Delta L = \\int_0^L \\dfrac{\\rho g y}{E}\\,dy = \\dfrac{\\rho gL^2}{2E}"
      ],
-     "say": "Two olympiad favourites. A clamped rod heated by theta carries stress E alpha theta, whatever its size. A rod hanging under its own weight stretches by rho g L squared over two E."
+     "say": "These two turn up a lot. If you clamp a rail and heat it, it can't grow, so it pushes. That's why railway lines can buckle. And a long rod that's hanging up stretches under its own weight. Each bit only holds what's below it.",
+     "h": "Two favourites"
     },
     {
      "kind": "list",
@@ -2376,7 +2713,8 @@
       "Series: reciprocals add; parallel: k adds",
       "E is set by the slope of the force curve at r₀"
      ],
-     "say": "To finish: watch the area conversion, remember the half in strain energy, combine springs the right way, and picture the atomic force curve whenever you meet the Young modulus."
+     "say": "Use the radius, and not the diameter. Square millimetres are ten to the minus six. The energy's a half F x. End to end is floppier. And stiffness comes from how steep that line is between two atoms.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2388,7 +2726,7 @@
      "kind": "title",
      "title": "Kinetic theory of gases",
      "sub": "Pressure and temperature from molecules in motion",
-     "say": "A gas is a huge swarm of molecules flying about and bouncing off the walls. In this film we build pressure, temperature and internal energy out of that simple picture."
+     "say": "Right now, air molecules are hitting your skin, billions of billions of them every second. You don't feel each one. You feel a steady push. That's pressure. So let's get it from the molecules."
     },
     {
      "kind": "list",
@@ -2399,7 +2737,8 @@
       "all collisions perfectly elastic",
       "collision time negligible compared with time between collisions"
      ],
-     "say": "These are the assumptions of the kinetic model. Random motion, tiny molecules, no forces between collisions and perfectly elastic collisions are all we need to derive the gas laws."
+     "say": "We'll pretend a few things. They're tiny. They fly about at random. They don't stick to each other. When they bounce, they don't lose any speed. It isn't quite true, but it's amazingly close.",
+     "h": "What we'll pretend"
     },
     {
      "kind": "equation",
@@ -2409,7 +2748,8 @@
       "p = \\dfrac{Nm\\langle u_x^2\\rangle}{L^3},\\qquad \\langle u_x^2\\rangle = \\tfrac13\\langle c^2\\rangle",
       "pV = \\tfrac13 Nm\\langle c^2\\rangle"
      ],
-     "say": "A molecule gives the wall an impulse two m u x each time it returns, after two L over u x. Summing over all molecules and using random motion gives p V equals one third N m c squared bar."
+     "say": "Take one, bouncing between two walls. Every time it hits, it gives a little kick. Go faster, and it kicks harder, and it comes back sooner. So the push goes with the speed squared. Add them all up, and you've got p V.",
+     "h": "One molecule"
     },
     {
      "kind": "equation",
@@ -2418,7 +2758,8 @@
       "\\tfrac12 m\\langle c^2\\rangle = \\tfrac32 kT",
       "c_{\\text{rms}} = \\sqrt{\\dfrac{3kT}{m}} = \\sqrt{\\dfrac{3RT}{M}}"
      ],
-     "say": "Comparing with p V equals N k T shows that the mean translational kinetic energy of a molecule is three halves k T. Temperature measures molecular kinetic energy, and the rms speed follows at once."
+     "say": "Now put that next to the gas law. And look, temperature's just how much energy they've got, moving about. That's all that hot means. The molecules are going faster.",
+     "h": "What temperature is"
     },
     {
      "kind": "graph",
@@ -2435,7 +2776,19 @@
       "point 300"
      ],
      "label": "rms speed of nitrogen in m/s against T in K",
-     "say": "For nitrogen the rms speed grows as the square root of the absolute temperature. At three hundred kelvin it is about five hundred and seventeen metres per second, and at twelve hundred kelvin it is doubled."
+     "say": "How fast are they going? For the air in your room, about five hundred metres a second. That's faster than sound. To make them go twice as fast, you need four times the temperature. In kelvin, of course.",
+     "h": "How fast?"
+    },
+    {
+     "k": "q",
+     "q": "The kelvin temperature of a gas is made $9$ times bigger. What happens to the rms speed?",
+     "qn": "The kelvin temperature of a gas is made nine times bigger. What happens to the r m s speed?",
+     "a": "$3$ times bigger",
+     "m": 1,
+     "w": [
+      "$c_{\\text{rms}}\\propto\\sqrt T$"
+     ],
+     "an": "It's three times bigger. The speed goes with the root of the temperature."
     },
     {
      "kind": "graph",
@@ -2449,7 +2802,8 @@
       0.25
      ],
      "label": "Maxwell distribution for nitrogen at 300 K and 900 K, speed in units of 100 m/s",
-     "say": "For nitrogen at three hundred kelvin the peak is near four hundred and twenty metres per second. At nine hundred kelvin it moves to about seven hundred and thirty and is lower, keeping the same area."
+     "say": "They don't all go at the same speed. Some crawl, and a few are really quick. Heat the gas, and the hump moves right, and gets flatter. The area stays the same, because you haven't lost any molecules.",
+     "h": "Not all the same"
     },
     {
      "kind": "graph",
@@ -2463,7 +2817,8 @@
       0.22
      ],
      "label": "nitrogen and helium at 300 K, speed in units of 100 m/s",
-     "say": "At the same temperature of three hundred kelvin, light helium atoms have a much wider distribution peaked near eleven hundred metres per second, while heavy nitrogen molecules crowd into a tall, narrow peak."
+     "say": "At the same temperature, light ones go faster. That's why there's hardly any helium in the air. Some of it goes so fast that it gets away from the Earth for good. So a lost balloon really is gone.",
+     "h": "Light ones are quicker"
     },
     {
      "kind": "compare",
@@ -2483,7 +2838,8 @@
        "U = (5/2)nRT"
       ]
      },
-     "say": "Equipartition gives every degree of freedom half k T. A monatomic gas only translates, so U is three halves n R T. A diatomic dumbbell also rotates two ways, so U is five halves n R T."
+     "say": "One atom can only move, three ways. Two joined together can tumble as well, in two more ways. Each way gets the same share of energy. So it takes more heat to warm up nitrogen than helium.",
+     "h": "Ways to hold energy"
     },
     {
      "kind": "equation",
@@ -2491,7 +2847,8 @@
       "\\lambda = \\dfrac{1}{\\sqrt2\\,\\pi d^2 n_V},\\qquad n_V = \\dfrac{p}{kT}",
       "\\lambda \\approx 6.7\\times10^{-8}\\ \\text{m}\\ \\text{(nitrogen, 300 K, 1 atm)}"
      ],
-     "say": "In the olympiad corner, a molecule of diameter d sweeps a cylinder of cross-section pi d squared. The mean free path in air at room conditions is only about sixty-seven nanometres."
+     "say": "How far does a molecule get, before it hits another one? About seventy millionths of a millimetre. So it goes at five hundred metres a second, and gets nowhere. That's why a smell takes time to cross a room.",
+     "h": "How far till it hits?"
     },
     {
      "kind": "graph",
@@ -2508,7 +2865,8 @@
       "point 5.87"
      ],
      "label": "p/p₀ against height in km, isothermal air at 290 K",
-     "say": "In an isothermal atmosphere the pressure falls exponentially with height. With a scale height of eight point four seven kilometres, the pressure halves at about five point nine kilometres."
+     "say": "Go up a mountain, and the air gets thinner. Each step up, you lose the same fraction. At nearly six kilometres, half of the air's below you. That's why climbers get out of breath.",
+     "h": "Up a mountain"
     },
     {
      "kind": "list",
@@ -2519,7 +2877,8 @@
       "hotter: Maxwell peak moves right and drops",
       "U = (f/2)nRT with f = 3 or 5"
      ],
-     "say": "To finish: use kelvin and kilograms per mole, remember that temperature fixes the mean kinetic energy, and count degrees of freedom to find the internal energy."
+     "say": "Always use kelvin. Always use kilograms per mole. The energy of a molecule only depends on the temperature. The speed goes with the root. And count the ways it can move, three or five.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2531,7 +2890,7 @@
      "kind": "title",
      "title": "The first law of thermodynamics",
      "sub": "Heat, work, internal energy and heat capacities of gases",
-     "say": "A gas gains energy by being heated or by having work done on it. In this film we write energy conservation for a gas and use it to find its heat capacities."
+     "say": "Pump up a bike tyre, and feel the pump. It's hot. You didn't light a fire. You did work on the air, and it got warmer. Work and heat are two ways of doing the same thing. Let's put that in an equation."
     },
     {
      "kind": "equation",
@@ -2539,7 +2898,8 @@
       "dW = F\\,dx = pA\\,dx = p\\,dV",
       "W = \\displaystyle\\int_{V_1}^{V_2} p\\,dV"
      ],
-     "say": "A gas pushing a piston of area A with pressure p through a distance d x does work p d V. Adding up the small steps gives the work as an integral of p with respect to V."
+     "say": "A gas pushes a piston. Force is pressure times area, so the work's pressure times how much the volume grows. A bit of p, times a bit of V. And you know what adding those up gives.",
+     "h": "Pushing a piston"
     },
     {
      "kind": "graph",
@@ -2556,7 +2916,8 @@
       "area 1.5 4"
      ],
      "label": "p in 10⁵ Pa against V in 10⁻³ m³, constant pressure",
-     "say": "At a constant two times ten to the five pascals, the gas expands from one point five to four litres. The shaded rectangle is the work done by the gas, five hundred joules."
+     "say": "It's the area under the graph. Here the pressure's steady, so it's just a rectangle. Five hundred joules. If the gas gets smaller, it goes the other way, and the work's minus.",
+     "h": "It's an area"
     },
     {
      "kind": "graph",
@@ -2573,7 +2934,8 @@
       "area 1 3"
      ],
      "label": "three paths from A (1, 1) to B (3, 3): p in 10⁵ Pa against V in 10⁻³ m³",
-     "say": "Three routes join the same two states. Under the straight line the area is four hundred joules. The upper route does six hundred joules of work and the lower one only two hundred."
+     "say": "Here are three ways to get from A to B. They start and finish in the same place. But the areas are different. So the work depends on the route. The internal energy doesn't. It only cares where you are.",
+     "h": "The route matters"
     },
     {
      "kind": "compare",
@@ -2593,7 +2955,19 @@
        "expansion: W negative"
       ]
      },
-     "say": "Both forms of the first law say the same thing with opposite signs for work. In this course, as in STPM, W is the work done by the gas, positive when it expands."
+     "say": "Books don't agree about the sign. Here, W is work done by the gas. So the heat you put in goes two ways. Some warms it, and some pushes the piston. In another book, you might see a plus somewhere else. It's the same physics.",
+     "h": "Mind the sign"
+    },
+    {
+     "k": "q",
+     "q": "A gas takes in $500$ J of heat and does $200$ J of work. Find $\\Delta U$.",
+     "qn": "A gas takes in five hundred joules of heat, and does two hundred joules of work. Find the change in internal energy.",
+     "a": "$300$ J",
+     "m": 1,
+     "w": [
+      "$\\Delta U=Q-W=500-200$"
+     ],
+     "an": "Three hundred joules. Whatever didn't go into pushing the piston stayed inside."
     },
     {
      "kind": "equation",
@@ -2602,7 +2976,8 @@
       "nC_p\\,dT = nC_V\\,dT + nR\\,dT",
       "C_p - C_V = R"
      ],
-     "say": "Heat the gas at constant pressure. The internal energy rises by n C V d T as in any process, and the expansion work is n R d T, so C p minus C V equals R."
+     "say": "If you hold the piston still, all of the heat goes into warming it. If you let it move, some of the heat's spent on pushing. So it takes more heat to get it just as hot. How much more? Exactly R, for each mole.",
+     "h": "Two heat capacities"
     },
     {
      "kind": "graph",
@@ -2619,7 +2994,8 @@
       "point 50"
      ],
      "label": "heat in J against temperature rise in K, one mole of helium",
-     "say": "For one mole of helium, a fifty kelvin rise takes six hundred and twenty three joules at constant volume but one thousand and thirty nine at constant pressure. The gap is the work of expansion."
+     "say": "Here's a mole of helium, warmed by fifty degrees. The low line's with the piston stuck, and the high one's with it free. The gap between them is the work it did, pushing back the air.",
+     "h": "See the gap"
     },
     {
      "kind": "list",
@@ -2629,7 +3005,8 @@
       "polyatomic: C_V = 3R, C_p = 4R, γ = 4/3",
       "in general γ = 1 + 2/f"
      ],
-     "say": "Equipartition gives C V as f over two times R, and C p is R larger. So gamma is five thirds for a monatomic gas, seven fifths for a diatomic gas, and closer to one with more degrees of freedom."
+     "say": "You can get these numbers by counting. Each way of moving is worth half an R. Three for helium, and five for nitrogen. Then add R. Gamma's just one over the other, and it'll be important soon.",
+     "h": "Count the ways"
     },
     {
      "kind": "equation",
@@ -2638,7 +3015,8 @@
       "p\\,dV = -\\dfrac{\\nu R\\,dT}{n - 1}",
       "C = C_V + \\dfrac{R}{1 - n}"
      ],
-     "say": "In the olympiad corner, a polytropic process p V to the n is constant. Using the first law along it gives the molar heat capacity C V plus R over one minus n."
+     "say": "What if you're not holding anything still? If p V to the n stays the same, there's one formula that covers it all. Different n, different process.",
+     "h": "Something in between"
     },
     {
      "kind": "graph",
@@ -2656,7 +3034,8 @@
       "point 1.667"
      ],
      "label": "C/R against polytropic index n, monatomic gas",
-     "say": "For a monatomic gas the heat capacity is infinite at n equals one, the isothermal, and zero at five thirds, the adiabatic. Between them it is negative: the gas absorbs heat yet cools."
+     "say": "Look at this. Between one and five thirds, it's below nought. So you put heat in, and the gas gets colder! It isn't a trick. It's working so hard on the piston that it uses up more than you gave it.",
+     "h": "Hotter by losing heat"
     },
     {
      "kind": "graph",
@@ -2673,7 +3052,8 @@
       "point 2"
      ],
      "label": "pV in 100 J against V in 10⁻³ m³ along the line p = 4 − V",
-     "say": "Along the straight line from three to one times ten to the five pascals, the product p V, and so the temperature, is greatest at the middle volume of two litres."
+     "say": "Go down a straight line on the graph. Where's the gas hottest? Not at the beginning, and not at the end. It's where p times V is biggest. Here, that's in the middle.",
+     "h": "Where's it hottest?"
     },
     {
      "kind": "graph",
@@ -2691,7 +3071,8 @@
       "point 2.5"
      ],
      "label": "dQ/dV in 10⁵ J m⁻³ against V in 10⁻³ m³, monatomic gas",
-     "say": "But heat keeps flowing in until two point five litres, five eighths of a over b. The shaded area is the four hundred and fifty joules absorbed; fifty joules leave afterwards."
+     "say": "But it's still taking in heat, even after it's started to cool. That goes on until two and a half. After that, it gives some back. So don't just use the two ends. This is a classic olympiad trap.",
+     "h": "Heat's still going in"
     },
     {
      "kind": "list",
@@ -2701,7 +3082,8 @@
       "ΔU = nC_V ΔT for every process",
       "C_p − C_V = R, γ = C_p/C_V"
      ],
-     "say": "To finish: write down the sign convention, find work as an area, use n C V delta T for the internal energy in every process, and remember that C p minus C V is R."
+     "say": "Say what W means before you start. Work's an area. The change in internal energy is always n C V delta T. Always, whatever the process is. And C p's just R more than C V.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2713,7 +3095,7 @@
      "kind": "title",
      "title": "Isothermal, adiabatic, and round in a cycle",
      "sub": "Two limiting processes of an ideal gas, and the engines built from them",
-     "say": "Compress a gas slowly and it stays at room temperature; compress it fast and it heats up. In this film we calculate both limits and join them into heat engines."
+     "say": "Squeeze a gas slowly, and it stays cool. Squeeze it fast, and it gets hot enough to light a fire. A diesel engine works like that, with no spark at all. Slow and fast. Those are the two we need."
     },
     {
      "kind": "compare",
@@ -2735,7 +3117,8 @@
        "fast, or perfectly insulated"
       ]
      },
-     "say": "In an isothermal change the internal energy is fixed, so the heat taken in equals the work done. In an adiabatic change no heat flows, so the work comes out of the internal energy."
+     "say": "If it's slow, heat has time to leak out, so the temperature stays the same. If it's fast, there's no time. So any work that you do stays inside, and it heats up. Two extremes, and real life's in between.",
+     "h": "Slow or fast"
     },
     {
      "kind": "equation",
@@ -2744,7 +3127,8 @@
       "W = \\displaystyle\\int_{V_1}^{V_2}\\frac{nRT}{V}\\,dV",
       "W = nRT\\ln\\dfrac{V_2}{V_1} = Q"
      ],
-     "say": "On an isothermal the pressure is n R T over V with T fixed. Integrating p d V gives the work n R T times the natural log of the volume ratio, and the heat absorbed is the same."
+     "say": "For the slow one, pressure's a number over V. Integrate that, and you get a log. And since the temperature didn't change, all of the heat went straight into work.",
+     "h": "The slow one"
     },
     {
      "kind": "graph",
@@ -2761,7 +3145,8 @@
       "area 1 3"
      ],
      "label": "isothermal: p in units of p₁ against V in units of V₁",
-     "say": "The isothermal is a hyperbola. The shaded area from one to three times the starting volume is the log of three, about one point one times p one V one, the work done by the gas."
+     "say": "Here it is, from one to three times as big. The area's log three, about one point one. It doesn't matter how big you started. Only how many times bigger you got.",
+     "h": "A log"
     },
     {
      "kind": "equation",
@@ -2771,7 +3156,8 @@
       "C_p\\,p\\,dV + C_V\\,V\\,dp = 0",
       "\\gamma\\dfrac{dV}{V} + \\dfrac{dp}{p} = 0\\ \\Rightarrow\\ pV^\\gamma = \\text{const}"
      ],
-     "say": "For the adiabatic, set the heat to zero in the first law, eliminate d T using the gas law, divide by C V times p V and integrate. The result is p V to the gamma equals a constant."
+     "say": "For the fast one, there's no heat. Put that into the first law, and get rid of the temperature. You end up with p V to the gamma. That's where gamma comes in.",
+     "h": "The fast one"
     },
     {
      "kind": "graph",
@@ -2789,7 +3175,20 @@
       "point 2"
      ],
      "label": "isothermal p = 1/V and adiabatic p = V^(−1.4), relative units",
-     "say": "Both curves start from the same state at one, one. The adiabatic for air is steeper: at double the volume the isothermal pressure is one half, but the adiabatic pressure is only zero point three eight."
+     "say": "Here are the two of them, starting from the same place. The fast one drops quicker. Why? Because the gas is getting colder as well as bigger. So the pressure falls for two reasons.",
+     "h": "Steeper"
+    },
+    {
+     "k": "q",
+     "q": "A diatomic gas ($\\gamma=1.4$) is squeezed to $\\tfrac1{32}$ of its volume, fast. By what factor does its temperature rise? ($32^{0.4}=4$)",
+     "qn": "A gas with gamma one point four is squeezed very fast, to a thirty-second of its volume. How many times hotter does it get? Thirty-two to the nought point four is four.",
+     "a": "$4$ times",
+     "m": 1,
+     "w": [
+      "$TV^{\\gamma-1}$ constant",
+      "$32^{0.4}=4$"
+     ],
+     "an": "It's four times hotter. T V to the gamma minus one stays the same."
     },
     {
      "kind": "equation",
@@ -2798,7 +3197,8 @@
       "\\text{adiabatic: } \\dfrac{dp}{dV} = -\\gamma\\dfrac{p}{V}",
       "W_{\\text{adiabatic}} = \\dfrac{p_1V_1 - p_2V_2}{\\gamma - 1}"
      ],
-     "say": "Differentiating each curve shows the adiabatic is steeper by the factor gamma where they cross. The work done in an adiabatic change is p one V one minus p two V two, over gamma minus one."
+     "say": "Exactly gamma times steeper, where they cross. And for the work, there's no need for logs. Just the p V at the start, minus the p V at the end, over gamma minus one.",
+     "h": "How much steeper?"
     },
     {
      "kind": "steps",
@@ -2810,7 +3210,8 @@
       "Check ΔU sums to zero round the cycle",
       "η = W_net / (sum of the positive Q only)"
      ],
-     "say": "To analyse any cycle, tabulate each step. Find the work as an area, the internal energy change from the temperatures, and the heat from the first law. Divide the net work by the heat absorbed."
+     "say": "An engine goes round in a loop, and comes back to where it started. To work one out, make a table. The temperature at every corner. Then the work, and the heat, for each side. Then, what you got out, over the heat that you put in.",
+     "h": "Round and round"
     },
     {
      "kind": "graph",
@@ -2828,7 +3229,8 @@
       "point 2"
      ],
      "label": "Carnot cycle for a monatomic gas: two isothermals and two adiabatics, p against V",
-     "say": "A Carnot cycle is the curved four-sided region between a hot isothermal, a cold isothermal and two steeper adiabatics. Here the hot reservoir is one and a half times as hot as the cold one."
+     "say": "This is Carnot's engine. Two slow curves, and two fast ones. Nobody's ever built one. But no engine working between these two temperatures can beat it.",
+     "h": "The perfect one"
     },
     {
      "kind": "equation",
@@ -2837,7 +3239,8 @@
       "\\dfrac{V_B}{V_A} = \\dfrac{V_C}{V_D}\\ \\Rightarrow\\ \\dfrac{Q_c}{Q_h} = \\dfrac{T_c}{T_h}",
       "\\eta_{\\text{Carnot}} = 1 - \\dfrac{T_c}{T_h}"
      ],
-     "say": "The adiabatics force the two volume ratios to be equal, so the logarithms cancel and the heats are in the ratio of the temperatures. For the cycle just drawn the efficiency is one third."
+     "say": "How good is it? One, minus cold over hot. That's all. It doesn't matter what's inside, or how clever you are. Here, it's a third. The other two thirds have to be thrown away.",
+     "h": "You can't have it all"
     },
     {
      "kind": "graph",
@@ -2855,7 +3258,8 @@
       "point 10"
      ],
      "label": "Otto efficiency 1 − r^(1−γ) against compression ratio r, γ = 1.40",
-     "say": "The Otto cycle of a petrol engine has efficiency one minus r to the power one minus gamma. For air, a compression ratio of eight gives fifty six percent, and ten gives sixty percent."
+     "say": "For a petrol engine, it depends on how much you squeeze. At ten times, it could be sixty per cent. Real ones get much less than that. And if you squeeze too hard, the petrol goes off by itself. That's the knocking you hear.",
+     "h": "Your car"
     },
     {
      "kind": "list",
@@ -2866,7 +3270,8 @@
       "cycle: net work = enclosed area",
       "η = W/Q_in, Carnot limit 1 − T_c/T_h in kelvin"
      ],
-     "say": "To finish: isothermal work is a logarithm, reversible adiabatics obey p V to the gamma, a free expansion keeps the temperature, and every engine efficiency uses the heat absorbed and kelvin temperatures."
+     "say": "Slow means a log. Fast means p V to the gamma. If a gas rushes into empty space, it doesn't cool, because it's got nothing to push. The work's the area of the loop. And kelvin, always kelvin.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2878,7 +3283,7 @@
      "kind": "title",
      "title": "How heat travels",
      "sub": "Conduction, convection and radiation, from a metal bar to a whole planet",
-     "say": "Heat always flows from hot to cold. In this film we follow its three routes: through a solid by conduction, with a moving fluid by convection, and across empty space by radiation."
+     "say": "Put a metal spoon and a wooden spoon in the same drawer. Pick them up. The metal one feels colder. But it isn't. They're at the same temperature. So what are you feeling? How fast the heat's leaving your hand."
     },
     {
      "kind": "list",
@@ -2887,7 +3292,8 @@
       "convection: the warm fluid itself moves, natural or forced",
       "radiation: electromagnetic waves, no medium needed"
      ],
-     "say": "A spoon handle warms by conduction, warm air rises above a cup by convection, and your hand beside the cup feels its infrared radiation. Only radiation can cross a vacuum."
+     "say": "Heat's got three ways to travel. Through something, like up a spoon. With something, like warm air going up. Or across nothing at all, like sunshine. Only the last one can cross empty space.",
+     "h": "Three ways out"
     },
     {
      "kind": "equation",
@@ -2896,7 +3302,8 @@
       "\\text{steady, uniform slab: } P = \\dfrac{kA\\,\\Delta T}{L}",
       "k_{\\text{Cu}} \\approx 390,\\quad k_{\\text{glass}} \\approx 0.8,\\quad k_{\\text{air}} \\approx 0.025\\ \\text{W m}^{-1}\\,\\text{K}^{-1}"
      ],
-     "say": "Fourier's law: the heat current is proportional to the area and to the temperature gradient, with a minus sign because heat flows downhill. Copper conducts about fifteen thousand times better than still air."
+     "say": "To go through a slab, it depends on how big it is, how thin it is, and how different the two sides are. And what it's made of. Copper's thousands of times better than air. That's why a woolly jumper works. It's mostly air.",
+     "h": "Through something"
     },
     {
      "kind": "graph",
@@ -2913,7 +3320,8 @@
       "point 0.5"
      ],
      "label": "temperature in °C against distance x in m from the hot end: lagged line, unlagged curve",
-     "say": "A one metre bar runs from one hundred to zero degrees. Lagged, it falls in a straight line. Unlagged in cold air, the curve is steepest at the hot end and the middle is only about twenty one degrees."
+     "say": "Heat one end of a bar. If it's wrapped up, the temperature drops in a straight line. If it isn't, heat leaks out of the sides, and it curves. So half way along, it's only twenty-one degrees.",
+     "h": "Along a bar"
     },
     {
      "kind": "equation",
@@ -2922,7 +3330,20 @@
       "\\text{series: } R = R_1 + R_2",
       "\\text{parallel: } \\dfrac{1}{R} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2}"
      ],
-     "say": "Written as temperature difference equals heat current times thermal resistance, Fourier's law is Ohm's law. So resistances add in series, and their reciprocals add in parallel, just as in a circuit."
+     "say": "Now look at it another way. Temperature difference is like voltage. Heat flow's like current. So there's a resistance too. In a line, add them up. You already know how to do these.",
+     "h": "Just like a circuit"
+    },
+    {
+     "k": "q",
+     "q": "Two layers have thermal resistances $0.2$ and $0.3$ K/W, one behind the other, with $10$ K across them. Find the heat flow.",
+     "qn": "Two layers, one behind the other, have thermal resistances of nought point two and nought point three. There are ten degrees across them. Find the heat flow.",
+     "a": "$20$ W",
+     "m": 1,
+     "w": [
+      "$R=0.2+0.3=0.5$",
+      "$P=\\dfrac{10}{0.5}$"
+     ],
+     "an": "Twenty watts. Add the resistances to get a half, and ten over a half is twenty."
     },
     {
      "kind": "graph",
@@ -2939,7 +3360,8 @@
       "point 0.05"
      ],
      "label": "temperature in °C against distance x in m into a wall: 5 cm polystyrene, then 10 cm brick",
-     "say": "Across this wall, five centimetres of foam take the temperature from twenty two down to three point eight degrees, and ten centimetres of brick take only the last one point eight. The best insulator takes the biggest drop."
+     "say": "Here's a wall, with foam, and then brick. Nearly all of the drop's across the foam. It's only half as thick as the brick, and it does ten times the work. The layer that resists most gets the biggest drop.",
+     "h": "A warm wall"
     },
     {
      "kind": "graph",
@@ -2957,7 +3379,8 @@
       "point 13.5"
      ],
      "label": "tea temperature in °C against time x in min, room at 20 °C",
-     "say": "Newton's law of cooling makes the excess over room temperature decay exponentially. The tea falls from eighty to sixty degrees in five minutes, but needs about eight and a half more to reach forty."
+     "say": "Your tea starts at eighty. After five minutes, it's sixty. When's it forty? You'd think another five. But it's more like eight and a half, because the closer it gets to the room, the slower it cools.",
+     "h": "A cup of tea"
     },
     {
      "kind": "equation",
@@ -2966,7 +3389,8 @@
       "P_{\\text{net}} = e\\sigma A\\left(T^4 - T_0^4\\right)",
       "\\lambda_{\\max}T = 2.90\\times10^{-3}\\ \\text{m K}"
      ],
-     "say": "A surface radiates e sigma A T to the fourth and absorbs e sigma A T nought to the fourth from its surroundings. Wien's law says the peak wavelength is inversely proportional to the absolute temperature."
+     "say": "Everything glows. Even you. It goes with the fourth power of the temperature, so twice as hot is sixteen times as much. And the hotter it is, the shorter the wavelength. That's why a hot poker goes red, and then yellow.",
+     "h": "Glowing"
     },
     {
      "kind": "graph",
@@ -2983,7 +3407,8 @@
       "point 0.58"
      ],
      "label": "black-body spectra at 5000 K and 4000 K: relative intensity against wavelength x in μm",
-     "say": "Here are black-body spectra at five thousand and four thousand kelvin. The hotter body is brighter at every wavelength, and its peak moves from zero point seven two five to zero point five eight micrometres."
+     "say": "Here are two stars. The hotter one's brighter at every colour, not just some. And its peak has moved to the left, towards the blue. So blue stars are the hot ones. Taps have got it the wrong way round.",
+     "h": "Two stars"
     },
     {
      "kind": "equation",
@@ -2992,7 +3417,8 @@
       "T = \\left(\\dfrac{(1 - a)S}{4\\sigma}\\right)^{1/4}",
       "a = 0.30:\\ T = 255\\ \\text{K};\\qquad a = 0:\\ T = 278\\ \\text{K}"
      ],
-     "say": "A planet absorbs sunlight over a disc and radiates from its whole sphere, four times the area. For the Earth, with albedo zero point three, the balance gives two hundred and fifty five kelvin."
+     "say": "The Sun warms one side of us, like a disc. But we lose heat from all over, and that's four times as much. Balance the two, and you get minus eighteen degrees. But it's really about fifteen. The difference is the air. That's the greenhouse effect.",
+     "h": "How warm is the Earth?"
     },
     {
      "kind": "graph",
@@ -3010,7 +3436,8 @@
       "point 77.6"
      ],
      "label": "ice thickness in cm against time x in h, air at −10 °C",
-     "say": "Ice on a pond insulates the water below, so it grows as the square root of time. Ten centimetres forms in about nineteen hours, but twenty centimetres takes four times as long, about seventy eight hours."
+     "say": "Ice grows on a pond. But the thicker it gets, the better it keeps the cold out. So it gets slower and slower. Twice as thick takes four times as long. The fish are grateful.",
+     "h": "Ice on a pond"
     },
     {
      "kind": "list",
@@ -3021,7 +3448,8 @@
       "radiation: eσA(T⁴ − T₀⁴) and λ_max T = 2.90 × 10⁻³ m K, kelvin only",
       "planet: T = ((1 − a)S/4σ)^(1/4)"
      ],
-     "say": "To finish: add thermal resistances like electrical ones, remember the curved profile of an unlagged bar, use kelvin in every radiation law, and keep the factor four in a planet's energy balance."
+     "say": "Through a slab, think of a circuit. If a bar isn't wrapped up, it curves. Cooling slows down. If it's radiation, use kelvin, and the fourth power. And a planet gives out four times the area that it takes in.",
+     "h": "What to remember"
     }
    ]
   }

@@ -6,7 +6,7 @@
    Another file can add a kind of scene: Films.kind(name, { build(st), overlay(st), paint(g, st, u, T) }). */
 (function () {
   'use strict';
-  const W = 960, H = 540, TAU = Math.PI * 2, V = 'f2', MORE = {};
+  const W = 960, H = 540, TAU = Math.PI * 2, V = 'f3', MORE = {};
   const C = { bg0: '#0a1914', bg1: '#11302a', grid: 'rgba(228,238,178,.07)', axis: 'rgba(228,238,178,.4)', tick: 'rgba(228,238,178,.62)', ink: '#f0f4e8', dim: '#9fb3a4', gold: '#e8bd62', gold2: '#f5dca2', lime: '#e4eeb2', blue: '#8cc8ff', rose: '#f6a58a', green: '#9fe0b6', fill: 'rgba(232,189,98,.22)' };
   const LINE = [C.lime, C.gold, C.blue, C.rose];
   const KINDS = ['title', 'list', 'steps', 'compare', 'equation', 'graph', 'series', 'param', 'polar', 'surface', 'contour', 'field', 'space', 'region'];
@@ -21,7 +21,9 @@
   const fmt = v => { if (!isFinite(v)) return '–'; const a = Math.abs(v); if (a < 5e-4) return '0'; return (a >= 1e5 || a < 0.01 ? v.toExponential(2) : String(+v.toFixed(a < 1 ? 3 : 2))).replace('-', '−'); };
   const mexpr = (s, vars) => { try { return BMath.fn(s, vars || ['x']); } catch (e) { return null; } };
   // a label may be LaTeX ("y = x^2", "\\frac{1}{x}") or plain text ("y = x²")
-  const label = s => !s ? '' : /[\\^_{}]/.test(s) ? tx(s, false) : esc(s);
+  // a plain label may have a power or an index in it ("half of H_n", "x = 9e^(−t/22) volts"): the words stay words, the index is set small
+  const small = s => esc(s).replace(/([\^_])(\{[^}]*\}|\([^)]*\)|[-−]?[\w.]+)/g, (m, k, x) => `<${k === '^' ? 'sup' : 'sub'}>${x.replace(/^[{(]|[})]$/g, '')}</${k === '^' ? 'sup' : 'sub'}>`);
+  const label = s => !s ? '' : !/[\\^_{}]/.test(s) ? esc(s) : !/\\/.test(s) ? small(s) : tx(s, false);
 
   /* ---------- loading ---------- */
   let FILMS = [], BYL = {};
@@ -157,7 +159,7 @@
       case 'title': return `<div class="fm-title"><p class="fm-kick" data-at="0">Fresh Beyond</p><h3 data-at="0">${inl(s.title)}</h3>${s.sub ? `<p class="fm-sub" data-at="0.4">${inl(s.sub)}</p>` : ''}</div>`;
       case 'list': { const L = s.items || [], n = L.length; return `${head}<div class="fm-list${s.h ? ' has-h' : ''} vl-fit">${s.title && !s.h ? `<h4 data-at="0">${inl(s.title)}</h4>` : ''}<ul>${L.map((x, i) => `<li data-cur${at(i, n, lead(n))}>${inl(x)}</li>`).join('')}</ul></div>`; }
       case 'steps': { const L = (s.steps || []).slice(0, 6), n = L.length; return `${head}<div class="fm-steps${s.h ? ' has-h' : ''} vl-fit"><ol>${L.map((x, i) => `<li data-cur${at(i, n, lead(n))}><b>${i + 1}</b><span>${inl(x)}</span></li>`).join('')}</ol></div>`; }
-      case 'compare': { const col = (c, k) => `<div class="fm-col" data-cur${at(k, 2, M > 2 ? lead(2) : 0)}><h4>${inl((c || {}).title || '')}</h4><ul>${((c || {}).items || []).map(x => `<li>${inl(x)}</li>`).join('')}</ul></div>`; return `${head}<div class="fm-compare${s.h ? ' has-h' : ''}">${col(s.left, 0)}${col(s.right, 1)}</div>`; }
+      case 'compare': { const col = (c, k) => `<div class="fm-col" data-cur${at(k, 2, M > 2 ? lead(2) : 0)}><h4>${inl((c || {}).title || '')}</h4><ul>${((c || {}).items || []).map(x => `<li>${inl(x)}</li>`).join('')}</ul></div>`; return `${head}<div class="fm-compare${s.h ? ' has-h' : ''} vl-fit">${col(s.left, 0)}${col(s.right, 1)}</div>`; }
       case 'equation': { const L = s.lines || [], n = L.length; return `${head}<div class="fm-eq n${n}${s.h ? ' has-h' : ''} vl-fit">${s.title && !s.h ? `<h4 data-at="0">${inl(s.title)}</h4>` : ''}${L.map((x, i) => `<div class="fm-line${i === (s.box != null ? s.box : n > 1 ? n - 1 : -1) ? ' is-box' : ''}" data-cur data-w="1"${at(i, n, 0)}>${tx(x, true)}</div>`).join('')}</div>`; }
       case 'graph': return head + (s.label ? `<div class="fm-label" data-at="0">${keyed(st)}</div>` : '');
       case 'series': return `${head}<div class="fm-label" data-at="0">${st.tex ? tx('a_n = ' + st.tex, false) : ''}${s.limit != null && s.show !== 'terms' ? ` <span class="fm-lim">${tx('\\sum a_n \\to ' + fmt(s.limit).replace('−', '-'), false)}</span>` : ''}</div><div class="fm-read" data-at="0"><span data-live="sn"></span></div>`;
@@ -195,7 +197,8 @@
       return;
     }
     if (['list', 'compare', 'equation', 'steps'].includes(s.kind)) return;
-    inner(g, st, u, T);
+    // where the label had to go under the heading (a phone), the picture is drawn a little smaller, clear of it
+    const k = cl((H - (st.clear || 0)) / (H - 70), .74, 1); g.save(); if (k < 1) { g.translate(W / 2 * (1 - k), H * (1 - k)); g.scale(k, k); } inner(g, st, u, T); g.restore();
   }
   function inner(g, st, u, T) {
     const s = st.s;
