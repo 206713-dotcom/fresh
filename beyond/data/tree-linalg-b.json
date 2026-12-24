@@ -1,0 +1,118 @@
+{
+ "course": "linalg",
+ "part": "linalg-b",
+ "files": [
+  "src/la2.txt"
+ ],
+ "topics": [
+  {
+   "n": "5",
+   "title": "Orthogonality",
+   "lectures": [
+    {
+     "id": "la-5-1",
+     "code": "5.1",
+     "title": "Projections",
+     "blurb": "The nearest point, the right angle, and the matrix that casts a shadow.",
+     "mins": 50,
+     "lab": [
+      "proj"
+     ]
+    },
+    {
+     "id": "la-5-2",
+     "code": "5.2",
+     "title": "Least squares",
+     "blurb": "When a system has no solution, find the best one. Fitting lines and curves to data.",
+     "mins": 55,
+     "lab": [
+      "lsq"
+     ]
+    },
+    {
+     "id": "la-5-3",
+     "code": "5.3",
+     "title": "Gram–Schmidt and QR",
+     "blurb": "Turn any basis into one with right angles, and why everything gets easier.",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "title": "Eigenvalues",
+   "lectures": [
+    {
+     "id": "la-6-1",
+     "code": "6.1",
+     "title": "Eigenvalues and eigenvectors",
+     "blurb": "The directions that a map only stretches, and how to find them.",
+     "mins": 55,
+     "lab": [
+      "lin"
+     ]
+    },
+    {
+     "id": "la-6-2",
+     "code": "6.2",
+     "title": "Diagonalisation and powers",
+     "blurb": "Use the eigenvectors as axes, take huge powers, and get a formula for Fibonacci numbers.",
+     "mins": 55
+    },
+    {
+     "id": "la-6-3",
+     "code": "6.3",
+     "title": "Markov chains and PageRank",
+     "blurb": "Chances that settle down, and the eigenvector that built a search engine.",
+     "mins": 50,
+     "lab": [
+      "rank"
+     ]
+    },
+    {
+     "id": "la-6-4",
+     "code": "6.4",
+     "title": "Systems of differential equations",
+     "blurb": "Things that change together: nodes, saddles, spirals and the exponential of a matrix.",
+     "mins": 55,
+     "lab": [
+      "phase"
+     ]
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "title": "Symmetric matrices and the SVD",
+   "lectures": [
+    {
+     "id": "la-7-1",
+     "code": "7.1",
+     "title": "The spectral theorem and quadratic forms",
+     "blurb": "Symmetric matrices have perpendicular eigenvectors, and that sorts every bowl and saddle.",
+     "mins": 55
+    },
+    {
+     "id": "la-7-2",
+     "code": "7.2",
+     "title": "The singular value decomposition",
+     "blurb": "Every matrix is a turn, a stretch and a turn. The best theorem in the subject.",
+     "mins": 55,
+     "lab": [
+      "svd"
+     ]
+    },
+    {
+     "id": "la-7-3",
+     "code": "7.3",
+     "title": "PCA and image compression",
+     "blurb": "Find the direction that matters most in data, and rebuild a picture from a few pieces.",
+     "mins": 50,
+     "lab": [
+      "svd"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -54,8 +54,9 @@
       "id": "linalg",
       "track": "university",
       "title": "Linear Algebra",
-      "soon": true,
-      "sub": "Vectors, matrices, linear maps, determinants, eigenvalues and the geometry behind them.",
+      "short": "Lin Alg",
+      "parts": ["linalg-a", "linalg-b"],
+      "sub": "Vectors, matrices as movements of space, determinants, eigenvalues, least squares and the SVD, with grids and spaces you can drag.",
       "level": "Year 1"
     },
     {

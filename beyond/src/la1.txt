@@ -643,3 +643,665 @@ Q: [4] $N$ is a square matrix with $N^3=O$. Prove that $I-N$ is invertible with 
 + uses $N^3=O$ to get $I$ :: = I|=I|identity
 + compares with $\frac1{1-x}=1+x+x^2+\cdots$, which stops here :: 1/(1-x)|1/(1 - x)|geometric|1 + x
 A: $(I-N)(I+N+N^2)=I+N+N^2-N-N^2-N^3=I-N^3=I$. One side is enough for square matrices. It is the series $\frac1{1-x}=1+x+x^2+\cdots$ with $x$ replaced by $N$. The series stops, because every power from $N^3$ on is zero.
+
+== la-2-4
+S: Elimination throws away its own work: you see the staircase at the end, but not the moves that made it. Write the moves down in a second matrix and you get $A=LU$, a matrix split into two easy triangles. This is how software solves large systems, again and again, with different right-hand sides.
+<<<
+## Two easy triangles
+A system whose matrix is a triangle needs no elimination. You solve it from one end to the other.
+$$\begin{pmatrix}1&0\\3&1\end{pmatrix}\begin{pmatrix}y_1\\y_2\end{pmatrix}=\begin{pmatrix}2\\7\end{pmatrix}:\quad y_1=2,\;y_2=7-6=1.$$
+From the top down, this is forward substitution. With an upper triangle you begin at the bottom: back substitution.
+!def LU factorisation | $A=LU$, where $L$ is lower triangular with 1s on its diagonal and $U$ is upper triangular (the staircase that elimination produces).
+!thm Where the numbers of $L$ come from | If $A$ can be reduced to $U$ using only moves of the form $R_i\to R_i-\ell_{ij}R_j$ with $i>j$, done column by column, then $A=LU$, where $L$ has the multiplier $\ell_{ij}$ in row $i$, column $j$.
+So you do nothing extra. You write each multiplier in the place of the zero that it made.
+### Worked example 1: a 3 by 3 factorisation
+Factorise $A=\begin{pmatrix}2&1&1\\4&3&3\\8&7&9\end{pmatrix}$.
+Step 1. Column 1: $\ell_{21}=4/2=2$ and $\ell_{31}=8/2=4$. New rows: $(0,1,1)$ and $(0,3,5)$.
+Step 2. Column 2: $\ell_{32}=3/1=3$. New row 3: $(0,0,5-3)=(0,0,2)$.
+$$L=\begin{pmatrix}1&0&0\\2&1&0\\4&3&1\end{pmatrix},\qquad U=\begin{pmatrix}2&1&1\\0&1&1\\0&0&2\end{pmatrix}.$$
+Step 3. Check a row: row 3 of $LU$ is $4(2,1,1)+3(0,1,1)+(0,0,2)=(8,7,9)$. Good.
+!fig {"t":"matmul","h":380,"A":[[1,0,0],[2,1,0],[4,3,1]],"B":[[2,1,1],[0,1,1],[0,0,2]],"y":90,"per":1.1,"end":11} | L times U gives A back. Watch how the zeros save work.
+### Proof: why the multipliers go straight into $L$
+Each new row is the old row minus multiples of rows of $U$ that are already finished. So the final row 3 of $U$ is $U_3=A_3-\ell_{31}U_1-\ell_{32}U_2$. Turn it round: $A_3=\ell_{31}U_1+\ell_{32}U_2+1\cdot U_3$. The right side is exactly row 3 of $LU$. The same argument works for every row.
+## Using it
+To solve $A\mathbf x=\mathbf b$, write $L(U\mathbf x)=\mathbf b$ and take two easy steps: solve $L\mathbf y=\mathbf b$ for $\mathbf y$, then $U\mathbf x=\mathbf y$ for $\mathbf x$.
+### Worked example 2: two triangles
+With the $A$ above, solve $A\mathbf x=(4,10,24)$.
+Step 1. $L\mathbf y=\mathbf b$: $y_1=4$, $y_2=10-2\cdot4=2$, $y_3=24-4\cdot4-3\cdot2=2$.
+Step 2. $U\mathbf x=\mathbf y$: $2x_3=2$ so $x_3=1$; $x_2=2-1=1$; $2x_1=4-1-1=2$, so $x_1=1$.
+Step 3. $\mathbf x=(1,1,1)$. Check: the rows of $A$ add up to $4$, $10$, $24$.
+Why bother? Factorising an $n\times n$ matrix costs about $\tfrac23n^3$ steps of arithmetic. Solving the two triangles costs about $2n^2$. For $n=1000$ that is 670 million against 2 million. A weather model, a bridge simulation or a circuit solver uses the same matrix with thousands of right-hand sides, so it factorises once and then every answer is almost free.
+### Worked example 3: counting the cost
+A computer does $10^{9}$ operations a second. $A$ is $3000\times3000$ and there are 500 right-hand sides. Compare elimination from scratch each time with one factorisation.
+Step 1. One elimination: $\tfrac23(3000)^3=1.8\times10^{10}$ operations, which is 18 s. Five hundred of them take 9000 s, or two and a half hours.
+Step 2. Factorise once: 18 s. Each solve costs $2(3000)^2=1.8\times10^7$ operations, or 0.018 s. All of them take 9 s.
+Step 3. Total: 27 s instead of two and a half hours.
+## When a pivot is zero
+$\begin{pmatrix}0&1\\1&1\end{pmatrix}$ has no $LU$ factorisation: the first pivot is 0 and nothing can be divided by it. Yet the matrix is invertible. The cure is to swap rows.
+!def Permutation matrix | A matrix $P$ with a single 1 in every row and every column and 0s elsewhere. $PA$ is $A$ with its rows in a new order. $P^{-1}=P^{\mathsf T}$.
+!thm $PA=LU$ | For every square matrix $A$ there is a permutation matrix $P$ such that $PA$ has an $LU$ factorisation.
+### Worked example 4: a swap is needed
+Factorise $A=\begin{pmatrix}0&2\\3&6\end{pmatrix}$ with a swap, and solve $A\mathbf x=(4,3)$.
+Step 1. Swap the rows: $P=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $PA=\begin{pmatrix}3&6\\0&2\end{pmatrix}$. This is already upper triangular, so $L=I$.
+Step 2. Swap the right-hand side as well: $P\mathbf b=(3,4)$.
+Step 3. $2x_2=4$, $x_2=2$, and $3x_1=3-12$, so $x_1=-3$.
+!warn In $PA=LU$ the right-hand side must be reordered too: solve $L\mathbf y=P\mathbf b$, not $L\mathbf y=\mathbf b$.
+### Going deeper: small pivots are dangerous
+Computers round. Solve $10^{-20}x+y=1$, $x+y=2$ with 16 digits. The true answer is very near $x=1$, $y=1$. Elimination with the tiny pivot uses the multiplier $10^{20}$. The second row becomes $(1-10^{20})y=2-10^{20}$, and rounding makes both numbers $-10^{20}$. So $y=1$. Back in the first row, $10^{-20}x=1-1=0$, so $x=0$. A completely wrong answer from a harmless system.
+Swap the rows first and the multiplier is $10^{-20}$: the answer comes out as $x=1$, $y=1$. That is why software always moves the largest available number into the pivot place. This is called partial pivoting, and it is the real reason for the $P$ in $PA=LU$.
+!exam If the question says "hence solve", it wants the two triangles and not a new elimination. And check your $L$: 1s on the diagonal, multipliers below with the sign of $R_i-\ell R_j$. If you did $R_2+3R_1$, the multiplier is $-3$.
+>>>
+F: A=LU,\quad L\mathbf y=\mathbf b,\;U\mathbf x=\mathbf y :: factorise once, then two easy solves
+F: \ell_{ij}=\text{entry}/\text{pivot} :: multiplier in $R_i\to R_i-\ell_{ij}R_j$
+F: PA=LU :: with row swaps, always possible
+W: Writing the multipliers with the wrong sign. For $R_2\to R_2-2R_1$ the entry of $L$ is $+2$.
+W: Dividing the rows of $U$ by their pivots. In $LU$ the pivots stay in $U$, and $L$ has the 1s.
+C: [1] In $A=LU$, which is right? | $L$ has the pivots on its diagonal | *$U$ has the pivots on its diagonal | both have 1s on the diagonal | $U$ is lower triangular | The 1s are in $L$ and the pivots stay in $U$.
+M: [2] $A=\begin{pmatrix}2&3\\6&5\end{pmatrix}=LU$. Find $L$. = [[1,0],[3,1]]
+M: [2] $A=\begin{pmatrix}2&3\\6&5\end{pmatrix}=LU$. Find $U$. = [[2,3],[0,-4]]
+M: [2] Solve $\begin{pmatrix}1&0&0\\2&1&0\\-1&3&1\end{pmatrix}\mathbf y=\begin{pmatrix}1\\5\\6\end{pmatrix}$. = [[1],[3],[-2]]
+M: [2] Solve $\begin{pmatrix}3&1&-1\\0&2&4\\0&0&5\end{pmatrix}\mathbf x=\begin{pmatrix}4\\2\\5\end{pmatrix}$. = [[2],[-1],[1]]
+C: [2] You did $R_3\to R_3+4R_1$. The entry of $L$ in row 3, column 1 is | $4$ | *$-4$ | $\tfrac14$ | $0$ | $R_3-(-4)R_1$, so $\ell_{31}=-4$.
+M: [3] Find $L$ for $\begin{pmatrix}1&2&1\\2&5&3\\-1&0&4\end{pmatrix}$. = [[1,0,0],[2,1,0],[-1,2,1]]
+M: [3] Find $U$ for $\begin{pmatrix}1&2&1\\2&5&3\\-1&0&4\end{pmatrix}$. = [[1,2,1],[0,1,1],[0,0,3]]
+M: [3] $L=\begin{pmatrix}1&0\\2&1\end{pmatrix}$, $U=\begin{pmatrix}1&3\\0&5\end{pmatrix}$. Solve $LU\mathbf x=\begin{pmatrix}4\\13\end{pmatrix}$. = [[1],[1]]
+A: $y=(4,5)$, then $x_2=1$, $x_1=4-3=1$.
+C: [1] Which matrix has no $LU$ factorisation without a swap? | $\begin{pmatrix}1&0\\0&1\end{pmatrix}$ | $\begin{pmatrix}2&4\\1&2\end{pmatrix}$ | *$\begin{pmatrix}0&3\\1&2\end{pmatrix}$ | $\begin{pmatrix}5&0\\1&1\end{pmatrix}$ | Its first pivot place holds 0 with a non-zero entry below.
+M: [2] Write the permutation matrix $P$ that puts the rows of a $3\times3$ matrix in the order 3, 1, 2. = [[0,0,1],[1,0,0],[0,1,0]]
+C: [2] For a permutation matrix $P$, the inverse is | $-P$ | $P$ always | *$P^{\mathsf T}$ | it has none | The rows are perpendicular unit vectors, so $PP^{\mathsf T}=I$. $P^{-1}=P$ holds only when doing it twice changes nothing.
+N: [2] How many times longer does an $LU$ factorisation take if $n$ is doubled (for large $n$)? = 8 ~ 0
+N: [3] A factorisation of a $2000\times2000$ matrix takes 6 s. The cost of a factorisation is $\tfrac23n^3$ and of a pair of triangle solves $2n^2$. How long does one pair of solves take, in milliseconds? = 9 ~ 0.01 ms
+A: The ratio is $2n^2/(\tfrac23n^3)=3/n=0.0015$, and $6\times0.0015=0.009$ s.
+C: [2] You already have $A=LU$ and need to solve $A\mathbf x=\mathbf b$ for a new $\mathbf b$. The best plan is | compute $A^{-1}$ | eliminate again | *solve $L\mathbf y=\mathbf b$ and then $U\mathbf x=\mathbf y$ | solve $U\mathbf y=\mathbf b$ and then $L\mathbf x=\mathbf y$ | $LU\mathbf x=\mathbf b$, so the outer factor $L$ is undone first.
+N: [2] For what value of $k$ does elimination on $\begin{pmatrix}1&2\\3&k\end{pmatrix}$ give a zero as the second pivot? = 6 ~ 0
+X: [3] $\begin{pmatrix}a&b\\c&d\end{pmatrix}=LU$ with $a\neq0$. Find the second pivot. (in a,b,c,d) = d - b*c/a
+Q: [3] Show that $\begin{pmatrix}0&1\\1&1\end{pmatrix}$ cannot be written as $LU$ with $L$ lower and $U$ upper triangular, even if $L$ may have any diagonal.
++ writes the top left entry of $LU$ as $l_{11}u_{11}=0$ :: l11|l_11|u11|u_11|top left
++ if $l_{11}=0$ the first row of $LU$ is zero, which contradicts the 1 :: first row|row 1|top row
++ if $u_{11}=0$ the first column is zero, which contradicts the 1 below :: first column|column 1
+A: The top left entry of $LU$ is $l_{11}u_{11}$ and must be 0. If $l_{11}=0$, the whole first row of $LU$ is 0, but the matrix has a 1 there. If $u_{11}=0$, the whole first column is 0, but it has a 1 there. Both are impossible.
+Q: [3] An invertible matrix has $A=L_1U_1=L_2U_2$, with 1s on the diagonals of $L_1$ and $L_2$. Prove that $L_1=L_2$ and $U_1=U_2$.
++ rearranges to $L_2^{-1}L_1=U_2U_1^{-1}$ :: L2^-1 L1|L_2^{-1}|U2 U1|U_1^{-1}|rearrang
++ says the left is lower triangular with 1s and the right is upper triangular :: lower|upper
++ so both are $I$ :: identity|= I|=I
+A: The $U$s are invertible, so $L_2^{-1}L_1=U_2U_1^{-1}$. The left side is lower triangular with 1s on the diagonal, and the right side is upper triangular. A matrix that is both is diagonal, and with 1s on the diagonal it is $I$. So $L_1=L_2$ and $U_1=U_2$.
+Q: [3] Explain why software uses the largest available entry of the column as the pivot, even when the entry already there is not zero.
++ a small pivot gives a very large multiplier :: large multiplier|big multiplier|multiplier
++ large multiples swamp the other numbers, which are lost to rounding :: round|swamp|lost|precision
++ with the largest entry every multiplier is at most 1 in size :: at most 1|less than 1|at most one|smaller than 1|<= 1
+A: Dividing by a small pivot gives a huge multiplier. Subtracting a huge multiple of a row makes the original entries so small in comparison that they disappear in the rounding, and the answer can be completely wrong. If the pivot is the largest entry in its column, every multiplier has size at most 1, so nothing is swamped.
+
+== la-3-1
+S: Arrows can be added and stretched. So can polynomials, sound waves, pictures and solutions of equations. Anything that follows the same few rules is a vector, and every theorem you prove for vectors is then true for all of them at once.
+<<<
+## What is a vector, really?
+Up to now a vector was a list of numbers. But look at what we used: we added vectors and multiplied them by numbers, and the usual rules held. Nothing else. So turn it round and let the rules be the definition.
+!def Vector space | A set $V$ of objects (called vectors) that can be added and multiplied by real numbers, with answers again in $V$, such that for all $\mathbf u,\mathbf v,\mathbf w\in V$ and all numbers $c,d$: $\mathbf u+\mathbf v=\mathbf v+\mathbf u$; $(\mathbf u+\mathbf v)+\mathbf w=\mathbf u+(\mathbf v+\mathbf w)$; there is a $\mathbf 0$ with $\mathbf v+\mathbf 0=\mathbf v$; every $\mathbf v$ has a $-\mathbf v$; $c(\mathbf u+\mathbf v)=c\mathbf u+c\mathbf v$; $(c+d)\mathbf v=c\mathbf v+d\mathbf v$; $c(d\mathbf v)=(cd)\mathbf v$; $1\mathbf v=\mathbf v$.
+Do not learn this as a list to recite. It says: you can do algebra with these things and nothing strange will happen.
+| Space | Its vectors | Its zero |
+| $\mathbb R^n$ | lists of $n$ numbers | $(0,\dots,0)$ |
+| $P_n$ | polynomials of degree at most $n$ | the polynomial 0 |
+| $M_{m\times n}$ | $m\times n$ matrices | the zero matrix |
+| $C[a,b]$ | continuous functions on $[a,b]$ | the function that is 0 everywhere |
+| all sequences | $(a_1,a_2,a_3,\dots)$ | $(0,0,0,\dots)$ |
+Your headphones use the fourth line every second. A sound is a function of time, two sounds played together are the sum, and turning the volume up is multiplying by a number.
+### Worked example 1: a set that fails
+Is the set of polynomials of degree exactly 2 a vector space?
+Step 1. Try adding: $(x^2+x)+(-x^2+1)=x+1$. Its degree is 1.
+Step 2. The sum has left the set, so the answer is no. (It does not contain the zero polynomial either.)
+Step 3. "Degree at most 2" repairs both problems: that is $P_2$.
+## Subspaces
+Most vector spaces we meet live inside a bigger one, so the rules are inherited. Only three things are left to check.
+!def Subspace | A subset $H$ of a vector space $V$ is a subspace if (1) $\mathbf 0\in H$; (2) $\mathbf u,\mathbf v\in H$ implies $\mathbf u+\mathbf v\in H$; (3) $\mathbf v\in H$ implies $c\mathbf v\in H$ for every number $c$.
+!key A subspace is a place you cannot leave by adding or stretching.
+The subspaces of $\mathbb R^3$ are: the origin alone, every line through the origin, every plane through the origin, and all of $\mathbb R^3$. A plane that misses the origin is not a subspace.
+!fig {"t":"space3","h":420,"u":92,"R":2,"spin":0.18,"planes":[{"n":[1,1,-1],"d":0,"col":"green"}],"vecs":[{"v":[1.2,0.3,1.5],"lab":"u"},{"v":[-0.8,1.4,0.6],"lab":"v","col":"rose"},{"v":[0.4,1.7,2.1],"lab":"u+v","col":"gold2","dash":1}],"end":10} | The plane z = x + y goes through the origin. Add two arrows in it and you are still in it.
+### Worked example 2: three subsets of the plane
+Which are subspaces of $\mathbb R^2$: (a) $y=3x$, (b) $y=3x+1$, (c) the first quadrant $x\ge0,\,y\ge0$?
+Step 1. (a) It holds $\mathbf 0$. If $(a,3a)$ and $(b,3b)$ are in it, so are $(a+b,3(a+b))$ and $(ca,3ca)$. Subspace.
+Step 2. (b) $(0,0)$ is not on the line. Not a subspace.
+Step 3. (c) It holds $\mathbf 0$ and sums stay inside, but $-1\cdot(1,1)=(-1,-1)$ is outside. Not a subspace.
+!thm Spans are subspaces | For any $\mathbf v_1,\dots,\mathbf v_k$ in $V$, the set $\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_k\}$ is a subspace of $V$, and it is the smallest one that holds all of them.
+### Proof: spans are subspaces
+All weights 0 gives $\mathbf 0$. Adding $\sum a_i\mathbf v_i$ and $\sum b_i\mathbf v_i$ gives $\sum(a_i+b_i)\mathbf v_i$, which is again a combination. Multiplying by $c$ gives $\sum ca_i\mathbf v_i$. So all three conditions hold. A subspace that contains every $\mathbf v_i$ must contain their multiples and the sums of those, so it contains the whole span.
+## Two subspaces for every matrix
+!def Null space and column space | For an $m\times n$ matrix $A$: $\operatorname{Nul}A=\{\mathbf x\in\mathbb R^n:A\mathbf x=\mathbf 0\}$, everything that $A$ crushes to $\mathbf 0$; and $\operatorname{Col}A=\{A\mathbf x:\mathbf x\in\mathbb R^n\}$, everything that $A$ can reach, which is the span of its columns.
+Notice where they live: $\operatorname{Nul}A$ is on the side of the inputs, $\operatorname{Col}A$ on the side of the outputs.
+### Worked example 3: the null space is a subspace
+Prove that $\operatorname{Nul}A$ is a subspace, and find it for $A=\begin{pmatrix}1&2&-1\\2&4&-2\end{pmatrix}$.
+Step 1. $A\mathbf 0=\mathbf 0$. If $A\mathbf u=\mathbf 0$ and $A\mathbf v=\mathbf 0$, then $A(\mathbf u+\mathbf v)=\mathbf 0+\mathbf 0=\mathbf 0$ and $A(c\mathbf u)=c\mathbf 0=\mathbf 0$. Done.
+Step 2. For this $A$ there is one equation, $x+2y-z=0$, with $y$ and $z$ free: $(x,y,z)=y(-2,1,0)+z(1,0,1)$.
+Step 3. $\operatorname{Nul}A=\operatorname{span}\{(-2,1,0),(1,0,1)\}$, a plane through the origin.
+### Worked example 4: functions that solve an equation
+Show that the solutions of $y''=-y$ form a vector space, and say what this gives you.
+Step 1. The zero function is a solution. If $f''=-f$ and $g''=-g$, then $(f+g)''=f''+g''=-(f+g)$ and $(cf)''=cf''=-(cf)$. So they form a subspace of the space of functions.
+Step 2. $\sin x$ and $\cos x$ are solutions, so every $a\cos x+b\sin x$ is one as well. You get infinitely many from two.
+Step 3. This works because taking a derivative is linear: $(f+g)'=f'+g'$ and $(cf)'=cf'$. The derivative is a linear map on a space of functions.
+!warn The solutions of $A\mathbf x=\mathbf b$ with $\mathbf b\neq\mathbf 0$ are not a subspace: $\mathbf 0$ is not one of them. They form a subspace that has been shifted, as you saw in lecture 1.3.
+### Going deeper: does it have to be real numbers?
+The numbers that we multiply by can come from any system where you can add, subtract, multiply and divide. With complex numbers you get the spaces of quantum mechanics. With only the two numbers 0 and 1, where $1+1=0$, you get spaces with finitely many vectors, and they are extremely useful: the error-correcting codes in QR codes and in satellite signals are subspaces of such spaces. A received word that does not lie in the subspace must contain an error, and the way it misses tells you where.
+!exam To show that something is a subspace, take two general elements and prove all three conditions with letters. To show that it is not, one example that fails is enough, and the zero vector is the first thing to try.
+>>>
+F: \operatorname{Nul}A=\{\mathbf x:A\mathbf x=\mathbf 0\} :: null space (inputs)
+F: \operatorname{Col}A=\{A\mathbf x\}=\operatorname{span}(\text{columns}) :: column space (outputs)
+F: \mathbf 0\in H,\;\mathbf u+\mathbf v\in H,\;c\mathbf v\in H :: the three tests for a subspace
+W: Forgetting negative numbers in the third test. The first quadrant fails only there.
+W: Thinking that $\operatorname{Nul}A$ holds outputs. It holds the inputs that are sent to $\mathbf 0$.
+C: [1] Which is a subspace of $\mathbb R^3$? | the plane $x+y+z=1$ | *the plane $x+y+z=0$ | the ball $x^2+y^2+z^2\le1$ | the points with $xyz=0$ | It is the only one that holds $\mathbf 0$ and is closed under both operations. In the last one, $(1,0,0)+(0,1,1)$ leaves the set.
+C: [1] The zero vector of the space of $2\times2$ matrices is | the number 0 | $I$ | *$\begin{pmatrix}0&0\\0&0\end{pmatrix}$ | $(0,0)$ | It is the matrix that changes nothing when added.
+C: [2] Which set of polynomials is a subspace of $P_3$? | those with $p(0)=1$ | *those with $p(2)=0$ | those of degree exactly 3 | those with $p(0)\ge0$ | If $p(2)=q(2)=0$, then $(p+q)(2)=0$ and $(cp)(2)=0$.
+C: [2] Which set of $2\times2$ matrices is not a subspace? | symmetric matrices | diagonal matrices | matrices with trace 0 | *matrices with no inverse | $\begin{pmatrix}1&0\\0&0\end{pmatrix}+\begin{pmatrix}0&0\\0&1\end{pmatrix}=I$ has an inverse.
+C: [1] $A$ is $3\times5$. $\operatorname{Nul}A$ is a subspace of | $\mathbb R^3$ | *$\mathbb R^5$ | $\mathbb R^{15}$ | $\mathbb R^2$ | Its vectors are inputs, and they have 5 entries.
+M: [2] $\operatorname{Nul}\begin{pmatrix}1&3\\2&6\end{pmatrix}$ is a line. Give a vector that spans it, as a column. = [[-3],[1]] ~ multiple
+M: [3] Give a vector that spans $\operatorname{Nul}\begin{pmatrix}1&0&2\\0&1&-3\end{pmatrix}$. = [[-2],[3],[1]] ~ multiple
+C: [2] Is $(1,2,3)$ in $\operatorname{Col}\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$? | *yes | no | only if the matrix is square | it is in the null space instead | $1(1,0,1)+2(0,1,1)=(1,2,3)$.
+N: [2] $(4,k,-2)$ lies in $\operatorname{Col}\begin{pmatrix}2\\3\\-1\end{pmatrix}$. Find $k$. = 6 ~ 0
+N: [2] $(1,1,k)$ is in the null space of $\begin{pmatrix}2&1&-1\\4&-1&-1\end{pmatrix}$. Find $k$. = 3 ~ 0
+C: [2] The intersection of two subspaces of $V$ is | *always a subspace | a subspace only if one contains the other | never a subspace | empty | $\mathbf 0$ is in both, and sums and multiples stay in both.
+C: [2] The union of the $x$-axis and the $y$-axis in $\mathbb R^2$ fails to be a subspace because | it does not hold $\mathbf 0$ | *it is not closed under addition | it is not closed under multiplication by numbers | it is infinite | $(1,0)+(0,1)=(1,1)$ is on neither axis.
+C: [2] Which vectors span the space of solutions of $x-y+2z=0$? | $(1,1,0)$ and $(2,2,0)$ | *$(1,1,0)$ and $(-2,0,1)$ | $(1,-1,2)$ | $(1,1,0)$ and $(1,0,1)$ | Both satisfy the equation, and they are not parallel.
+X: [2] In the space of polynomials, find the combination $2p-3q$ for $p=x^2+1$ and $q=x-1$. (in x) = 2*x^2 - 3*x + 5
+C: [2] $T$ takes the derivative: $T(p)=p'$ on $P_3$. The null space of $T$ is | only the zero polynomial | *the constant polynomials | $P_2$ | all polynomials with $p(0)=0$ | $p'=0$ exactly for constants.
+N: [2] Every function $a\cos x+b\sin x$ solves $y''=-y$. Find $a+b$ for the solution with $y(0)=3$ and $y'(0)=-5$. = -2 ~ 0
+N: [2] Work with 0 and 1 only, where $1+1=0$. How many vectors are there in the space of lists of length 5? = 32 ~ 0
+Q: [3] Prove that the set of $2\times2$ symmetric matrices is a subspace of the space of $2\times2$ matrices, and give three matrices that span it.
++ checks the zero matrix :: zero
++ shows sums and multiples stay symmetric :: (A+B)^T|A^T + B^T|sum|transpose
++ gives three spanning matrices, such as $\begin{pmatrix}1&0\\0&0\end{pmatrix}$, $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\begin{pmatrix}0&0\\0&1\end{pmatrix}$ :: span|0 1; 1 0|0,1,1,0|(0 1|[0,1
+A: $O^{\mathsf T}=O$. If $A^{\mathsf T}=A$ and $B^{\mathsf T}=B$, then $(A+B)^{\mathsf T}=A+B$ and $(cA)^{\mathsf T}=cA$. And $\begin{pmatrix}a&b\\b&d\end{pmatrix}=a\begin{pmatrix}1&0\\0&0\end{pmatrix}+b\begin{pmatrix}0&1\\1&0\end{pmatrix}+d\begin{pmatrix}0&0\\0&1\end{pmatrix}$, so these three span the space.
+Q: [3] $H$ and $K$ are subspaces of $V$. Prove that $H\cap K$ is a subspace.
++ $\mathbf 0$ is in both :: 0 is in|zero|0 in both
++ if $\mathbf u,\mathbf v$ are in both, then $\mathbf u+\mathbf v$ is in $H$ and in $K$ :: u + v|u+v|sum
++ the same for $c\mathbf u$ :: cu|c u|multiple|scalar
+A: $\mathbf 0\in H$ and $\mathbf 0\in K$. Let $\mathbf u,\mathbf v\in H\cap K$. Both lie in $H$, so $\mathbf u+\mathbf v$ and $c\mathbf u$ lie in $H$. Both lie in $K$, so $\mathbf u+\mathbf v$ and $c\mathbf u$ lie in $K$. So both lie in $H\cap K$.
+Q: [4] Show that the set of sequences with $a_{n+2}=a_{n+1}+a_n$ for all $n$ is a vector space, and that two numbers decide each sequence.
++ the zero sequence works :: zero
++ shows a sum satisfies the rule :: a_n + b_n|a+b|sum|add
++ shows a multiple satisfies the rule :: c a|ca|multiple|scalar
++ the first two terms decide all the others :: first two|a_1 and a_2|a1 and a2|a_1, a_2
+A: The zero sequence satisfies the rule. If $a$ and $b$ do, then $(a+b)_{n+2}=a_{n+1}+a_n+b_{n+1}+b_n=(a+b)_{n+1}+(a+b)_n$, and $(ca)_{n+2}=c(a_{n+1}+a_n)=(ca)_{n+1}+(ca)_n$. So they form a subspace of all sequences. Once $a_1$ and $a_2$ are chosen, the rule gives every other term. The Fibonacci sequence is the one with $a_1=a_2=1$.
+
+== la-3-2
+S: How many arrows do you need to reach everything, and when is one of them wasted? A basis is a set with nothing missing and nothing extra. It gives every vector an address, and every basis of the same space has the same number of vectors. That number is what we mean by dimension.
+<<<
+## Wasted vectors
+Take $\mathbf v_1=(1,0)$, $\mathbf v_2=(0,1)$ and $\mathbf v_3=(2,3)$. The third one brings nothing new, because $\mathbf v_3=2\mathbf v_1+3\mathbf v_2$. Move everything to one side: $2\mathbf v_1+3\mathbf v_2-\mathbf v_3=\mathbf 0$. A combination with weights that are not all zero gives $\mathbf 0$. That is the mark of waste.
+!def Linear independence | Vectors $\mathbf v_1,\dots,\mathbf v_k$ are linearly independent if $c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0$ forces $c_1=\dots=c_k=0$. Otherwise they are dependent, and at least one of them is a combination of the others.
+!key Independent means: no walk along these arrows brings you back to the start, unless you never left.
+To test columns of numbers, put them into a matrix $A$. The question becomes whether $A\mathbf x=\mathbf 0$ has only the solution $\mathbf 0$, which means a pivot in every column.
+### Worked example 1: testing three vectors
+Are $(1,2,1)$, $(2,5,0)$, $(1,0,5)$ independent?
+Step 1. As columns: $\begin{pmatrix}1&2&1\\2&5&0\\1&0&5\end{pmatrix}\to\begin{pmatrix}1&2&1\\0&1&-2\\0&-2&4\end{pmatrix}\to\begin{pmatrix}1&2&1\\0&1&-2\\0&0&0\end{pmatrix}$.
+Step 2. Column 3 has no pivot, so they are dependent.
+Step 3. The relation: put $x_3=1$. Then $x_2=2$ and $x_1=-2\cdot2-1=-5$. So $-5\mathbf v_1+2\mathbf v_2+\mathbf v_3=\mathbf 0$. Check the first entries: $-5+4+1=0$.
+!fig {"t":"space3","h":420,"u":78,"R":2,"spin":0.2,"planes":[{"n":[10,-4,2],"d":0,"col":"blue"}],"vecs":[{"v":[0.4,0.8,-0.4],"lab":"v₁","col":"green"},{"v":[0.4,1.4,0.8],"lab":"v₂","col":"rose"},{"v":[0.8,2.2,0.4],"lab":"v₃"}],"end":10} | Three dependent arrows in space: they all lie in one plane, so the third is wasted.
+## Basis: enough, and no more
+!def Basis | A basis of $V$ is a list of vectors that is linearly independent and spans $V$.
+!thm Every vector has one address | $\mathbf b_1,\dots,\mathbf b_n$ is a basis of $V$ if and only if every $\mathbf v\in V$ can be written as $\mathbf v=c_1\mathbf b_1+\dots+c_n\mathbf b_n$ in exactly one way. The numbers $c_i$ are the coordinates of $\mathbf v$ in this basis.
+### Proof: one address
+If it is a basis, some $c_i$ exist because it spans. If also $\mathbf v=\sum d_i\mathbf b_i$, subtract: $\mathbf 0=\sum(c_i-d_i)\mathbf b_i$, and independence gives $c_i=d_i$. In the other direction, existence means that it spans, and since $\mathbf 0$ can be written in only one way (all zeros), it is independent.
+The standard basis of $\mathbb R^3$ is $\mathbf e_1,\mathbf e_2,\mathbf e_3$. The standard basis of $P_2$ is $1,x,x^2$, and the coordinates of $5-3x+x^2$ in it are $(5,-3,1)$. So for all questions about adding and stretching, a polynomial of degree at most 2 is a list of three numbers.
+### Worked example 2: a different basis for polynomials
+Show that $1,\;x-1,\;(x-1)^2$ is a basis of $P_2$ and find the coordinates of $x^2$.
+Step 1. Suppose $a+b(x-1)+c(x-1)^2=0$ for all $x$. The coefficient of $x^2$ gives $c=0$, then the one of $x$ gives $b=0$, and then $a=0$. Independent.
+Step 2. It spans, because any $p$ can be written in powers of $x-1$: put $x=(x-1)+1$.
+Step 3. $x^2=((x-1)+1)^2=1+2(x-1)+(x-1)^2$. The coordinates are $(1,2,1)$. This is a Taylor polynomial at $x=1$, seen as a change of basis.
+## Dimension
+!thm All bases have the same size | If $V$ has a basis with $n$ vectors, then every basis of $V$ has $n$ vectors. The number $n$ is the dimension of $V$, written $\dim V$.
+### Proof: the exchange argument
+It is enough to show that in a space spanned by $n$ vectors $\mathbf b_1,\dots,\mathbf b_n$, any $m>n$ vectors $\mathbf w_1,\dots,\mathbf w_m$ are dependent. Then of two bases neither can be longer than the other.
+Write $\mathbf w_j=\sum_ia_{ij}\mathbf b_i$. Then $\sum_jx_j\mathbf w_j=\sum_i\bigl(\sum_ja_{ij}x_j\bigr)\mathbf b_i$. The system $\sum_ja_{ij}x_j=0$ has $n$ equations and $m>n$ unknowns, so it has a free unknown and a non-zero solution. With that $\mathbf x$ we get $\sum x_j\mathbf w_j=\mathbf 0$, so the $\mathbf w_j$ are dependent.
+| Space | Dimension |
+| $\mathbb R^n$ | $n$ |
+| $P_n$ | $n+1$ |
+| $M_{m\times n}$ | $mn$ |
+| a plane through the origin in $\mathbb R^3$ | 2 |
+| $\{\mathbf 0\}$ | 0 (its basis is empty) |
+| all polynomials | infinite |
+Knowing the dimension saves half the work: if $\dim V=n$, then $n$ independent vectors automatically span $V$, and $n$ vectors that span $V$ are automatically independent.
+### Worked example 3: a basis of a plane
+Find a basis and the dimension of $H=\{(x,y,z,w):x+y=0,\;z=2w\}$.
+Step 1. Free unknowns: $y$ and $w$. $(x,y,z,w)=y(-1,1,0,0)+w(0,0,2,1)$.
+Step 2. These two span $H$, and neither is a multiple of the other.
+Step 3. Basis: $(-1,1,0,0)$, $(0,0,2,1)$. $\dim H=2$.
+### Worked example 4: throw away or add
+(a) Cut $\{(1,1,0),(2,2,0),(0,1,1),(1,2,1)\}$ down to a basis of its span. (b) Extend it to a basis of $\mathbb R^3$.
+Step 1. As columns, reduce: $\begin{pmatrix}1&2&0&1\\1&2&1&2\\0&0&1&1\end{pmatrix}\to\begin{pmatrix}1&2&0&1\\0&0&1&1\\0&0&0&0\end{pmatrix}$. The pivots are in columns 1 and 3.
+Step 2. Keep the original vectors 1 and 3: $(1,1,0)$ and $(0,1,1)$ are a basis of the span. The dimension is 2.
+Step 3. To extend it, add any vector outside this plane. $(1,0,0)$ is not a combination: $a(1,1,0)+b(0,1,1)=(1,0,0)$ would need $b=0$ and $a=1$, and then the second entry is 1. So $(1,1,0),(0,1,1),(1,0,0)$ is a basis of $\mathbb R^3$.
+!warn Two vectors are dependent only if one is a multiple of the other. For three or more this test is not enough: $(1,0)$, $(0,1)$, $(1,1)$ has no two parallel vectors, and still it is dependent.
+### Going deeper: a strange basis
+The real numbers form a vector space if you only allow rational numbers as weights. Then $1$ and $\sqrt2$ are independent: $a+b\sqrt2=0$ with $a,b$ rational and $b\ne0$ would make $\sqrt2=-a/b$ rational. In the same way $1,\sqrt2,\sqrt3$ are independent, and so are $\log2,\log3,\log5,\dots$, which is the unique factorisation of whole numbers in disguise: $a\log2+b\log3=0$ with whole numbers says $2^a3^b=1$, so $a=b=0$. This space is so large that no list of its vectors, even an infinite one, can span it.
+!exam When you cut a list down to a basis, reduce the matrix to find which columns have pivots, but then give the original vectors and not the reduced columns. In a proof of independence, begin with "suppose $c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0$" and show that all $c_i=0$.
+>>>
+F: c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0\;\Rightarrow\;\text{all }c_i=0 :: linear independence
+F: \dim\mathbb R^n=n,\;\dim P_n=n+1,\;\dim M_{m\times n}=mn :: dimensions to know
+W: Giving the columns of the reduced matrix as the basis. Go back to the original vectors.
+W: Forgetting that any list with $\mathbf 0$ in it is dependent: give $\mathbf 0$ the weight 1.
+C: [1] Which list is independent? | $(1,2),(2,4)$ | $(1,0),(0,1),(1,1)$ | *$(1,2),(2,1)$ | $(3,1),(0,0)$ | Neither is a multiple of the other, and there are only two.
+C: [1] Four vectors in $\mathbb R^3$ are | sometimes independent | *always dependent | always a basis | always spanning | Three rows can hold at most three pivots.
+N: [1] What is the dimension of $P_4$? = 5 ~ 0
+A: The basis is $1,x,x^2,x^3,x^4$.
+N: [1] What is the dimension of the space of $2\times3$ matrices? = 6 ~ 0
+N: [2] For what $k$ are $(1,2)$ and $(3,k)$ dependent? = 6 ~ 0
+N: [3] For what $k$ are $(1,0,1)$, $(0,1,1)$, $(1,2,k)$ dependent? = 3 ~ 0
+A: $(1,2,k)=1(1,0,1)+2(0,1,1)$ needs $k=3$.
+M: [2] Give the coordinates of $(5,1)$ in the basis $(1,1),(1,-1)$, as a column. = [[3],[2]]
+M: [3] Give the coordinates of $x^2$ in the basis $1,\;x+1,\;(x+1)^2$ of $P_2$, as a column. = [[1],[-2],[1]]
+A: $x^2=((x+1)-1)^2=1-2(x+1)+(x+1)^2$.
+C: [2] $\dim V=5$. A list of 5 vectors in $V$ that spans $V$ is | possibly dependent | *a basis | too short | never a basis | $n$ vectors that span an $n$-dimensional space are independent.
+N: [2] What is the dimension of $\{(x,y,z):x+y+z=0\}$? = 2 ~ 0
+N: [2] What is the dimension of the space of symmetric $3\times3$ matrices? = 6 ~ 0
+A: Three on the diagonal and three above it.
+N: [3] What is the dimension of $\{p\in P_3:p(1)=0\}$? = 3 ~ 0
+A: One condition in a 4-dimensional space. A basis is $x-1$, $(x-1)^2$, $(x-1)^3$.
+M: [3] $(1,2,1)$, $(1,3,2)$ and $(1,0,-1)$ satisfy $c_1\mathbf v_1+c_2\mathbf v_2+c_3\mathbf v_3=\mathbf 0$. Give $(c_1,c_2,c_3)$ as a column. = [[-3],[2],[1]] ~ multiple
+C: [2] The pivots of $(\mathbf v_1\;\mathbf v_2\;\mathbf v_3\;\mathbf v_4)$ are in columns 1, 2 and 4. A basis of the span is | the first three rows | $\mathbf v_1,\mathbf v_2,\mathbf v_3$ | *$\mathbf v_1,\mathbf v_2,\mathbf v_4$ | the pivot columns of the reduced matrix | Take the original vectors in the pivot places.
+C: [2] Which functions are linearly dependent? | $1,x,x^2$ | $\sin x,\cos x$ | *$1,\sin^2x,\cos^2x$ | $e^x,e^{2x}$ | $\sin^2x+\cos^2x-1=0$ for every $x$.
+C: [2] A subspace $H$ of $\mathbb R^4$ has dimension 4. Then $H$ is | a line | a basis | *all of $\mathbb R^4$ | not possible | Four independent vectors in $\mathbb R^4$ span it.
+Q: [3] $\mathbf u,\mathbf v,\mathbf w$ are independent. Prove that $\mathbf u+\mathbf v$, $\mathbf v+\mathbf w$, $\mathbf w+\mathbf u$ are independent.
++ starts with a combination equal to $\mathbf 0$ :: suppose|= 0|=0|let
++ collects: $(a+c)\mathbf u+(a+b)\mathbf v+(b+c)\mathbf w=\mathbf 0$ :: a+c|a + c|c+a|c + a
++ solves $a+c=a+b=b+c=0$ to get $a=b=c=0$ :: a = b = c = 0|a=b=c=0|all zero|all 0
+A: Suppose $a(\mathbf u+\mathbf v)+b(\mathbf v+\mathbf w)+c(\mathbf w+\mathbf u)=\mathbf 0$. Then $(a+c)\mathbf u+(a+b)\mathbf v+(b+c)\mathbf w=\mathbf 0$, so $a+c=a+b=b+c=0$. Adding all three gives $a+b+c=0$, and subtracting each one gives $b=c=a=0$.
+Q: [3] Show that $e^x$ and $e^{2x}$ are linearly independent functions.
++ supposes $ae^x+be^{2x}=0$ for all $x$ :: for all x|every x|for all
++ gets two equations, from two values of $x$ or by dividing by $e^x$ :: x = 0|x=0|divid|e^x
++ concludes $a=b=0$ :: a = b = 0|a=b=0|b = 0|b=0
+A: Suppose $ae^x+be^{2x}=0$ for all $x$. Dividing by $e^x$ gives $a+be^x=0$ for all $x$. The function $e^x$ is not constant, so $b=0$, and then $a=0$.
+Q: [4] Prove that if $\dim V=n$, then any $n$ independent vectors in $V$ span $V$.
++ supposes some $\mathbf w$ is not in the span :: not in the span|outside|suppose
++ then the $n$ vectors together with $\mathbf w$ are independent :: with w|n+1|n + 1|together
++ but $n+1$ vectors in a space spanned by $n$ are dependent: contradiction :: contradiction|dependent
+A: Let $\mathbf v_1,\dots,\mathbf v_n$ be independent and suppose that $\mathbf w$ is not in their span. If $\sum c_i\mathbf v_i+d\mathbf w=\mathbf 0$, then $d=0$, since otherwise $\mathbf w$ would be a combination, and then all $c_i=0$. So these $n+1$ vectors are independent. But $V$ is spanned by $n$ vectors, so any $n+1$ vectors in it are dependent. Contradiction.
+N: [3] $U$ and $W$ are planes through the origin in $\mathbb R^4$ that meet only at $\mathbf 0$. What is the dimension of the span of $U$ and $W$ together? = 4 ~ 0
+A: Put a basis of each together. A relation between them would give a vector in both planes, so it is $\mathbf 0$, and the four vectors are independent.
+
+== la-3-3
+S: Every matrix comes with four subspaces: what it can reach, what it crushes, and the same two for its transpose. Their sizes are tied together by one number, the rank. This is the theorem that turns counting pivots into understanding.
+<<<
+## Rank
+!def Rank and nullity | The rank of $A$ is $\dim\operatorname{Col}A$, the dimension of what $A$ can reach. The nullity of $A$ is $\dim\operatorname{Nul}A$, the dimension of what $A$ crushes to $\mathbf 0$.
+Both can be read from an echelon form. The pivot columns of $A$ form a basis of $\operatorname{Col}A$, so the rank is the number of pivots. Each free unknown gives one basis vector of $\operatorname{Nul}A$, so the nullity is the number of columns without a pivot. Every column is one or the other:
+!thm Rank–nullity theorem | If $A$ has $n$ columns, then $\operatorname{rank}A+\dim\operatorname{Nul}A=n$.
+Read it as a budget. You put in $n$ dimensions. Some are crushed, and the rest arrive.
+!fig {"t":"plane","h":400,"u":62,"basis":true,"shape":{"p":"square"},"seq":[{"m":[1,0.5,0.5,0.25],"t":1,"dur":2.6}],"lines":[{"d":[1,0.5],"col":"gold","t":3.6},{"d":[-0.5,1],"col":"blue","dash":[8,7],"t":0.2}],"end":6} | A map of rank 1. The whole plane lands on the gold line (the column space). The dashed blue line (the null space) is crushed to the origin. 1 + 1 = 2.
+### Worked example 1: a budget
+$A$ is a $5\times7$ matrix and the solutions of $A\mathbf x=\mathbf 0$ form a 3-dimensional space. Does $A\mathbf x=\mathbf b$ have a solution for every $\mathbf b\in\mathbb R^5$?
+Step 1. rank $=7-3=4$.
+Step 2. $\operatorname{Col}A$ is a 4-dimensional subspace of $\mathbb R^5$, so it is not everything.
+Step 3. No. For most $\mathbf b$ there is no solution.
+## The rows have a rank too
+!def Row space and left null space | The row space $\operatorname{Row}A=\operatorname{Col}A^{\mathsf T}$ is the span of the rows. The left null space is $\operatorname{Nul}A^{\mathsf T}$, the vectors $\mathbf y$ with $\mathbf y^{\mathsf T}A=\mathbf 0^{\mathsf T}$: the combinations of the rows that cancel to zero.
+Row moves replace rows by combinations of rows, and they can be undone. So they do not change the row space. In an echelon form the non-zero rows are independent, because each begins further to the right than the one above it. So the dimension of the row space is again the number of pivots.
+!thm Row rank equals column rank | $\operatorname{rank}A=\operatorname{rank}A^{\mathsf T}$ for every matrix $A$.
+Think how surprising this is. Take a table of 1000 rows and 7 columns. If there are only 4 truly different columns, then there are only 4 truly different rows.
+### Worked example 2: all four, by hand
+Find bases of the four subspaces of $A=\begin{pmatrix}1&2&0&1\\2&4&1&4\\3&6&1&5\end{pmatrix}$.
+Step 1. Reduce: $R_2-2R_1=(0,0,1,2)$ and $R_3-3R_1=(0,0,1,2)$, so $R_3-R_2$ is zero. The RREF is $\begin{pmatrix}1&2&0&1\\0&0&1&2\\0&0&0&0\end{pmatrix}$. The rank is 2, with pivots in columns 1 and 3.
+Step 2. $\operatorname{Col}A$: columns 1 and 3 of $A$: $(1,2,3)$ and $(0,1,1)$.
+Step 3. $\operatorname{Row}A$: $(1,2,0,1)$ and $(0,0,1,2)$.
+Step 4. $\operatorname{Nul}A$: $x_2$ and $x_4$ are free: $(-2,1,0,0)$ and $(-1,0,-2,1)$.
+Step 5. Left null space: which combination of the rows is zero? The reduction says $(R_3-3R_1)-(R_2-2R_1)=\mathbf 0$, so $-R_1-R_2+R_3=\mathbf 0$. The basis is $(-1,-1,1)$.
+Step 6. The sizes: $2+2=4$ columns and $2+1=3$ rows.
+## The big picture
+| Subspace | Lives in | Dimension |
+| row space | $\mathbb R^n$ (inputs) | $r$ |
+| null space | $\mathbb R^n$ (inputs) | $n-r$ |
+| column space | $\mathbb R^m$ (outputs) | $r$ |
+| left null space | $\mathbb R^m$ (outputs) | $m-r$ |
+!thm Right angles | Every vector in the null space is perpendicular to every vector in the row space, and every vector in the left null space is perpendicular to every vector in the column space.
+### Proof: the right angles
+$A\mathbf x=\mathbf 0$ says, row by row, that (row $i$)$\,\cdot\,\mathbf x=0$. So $\mathbf x$ is perpendicular to each row, and therefore to each combination of rows. Use the same argument on $A^{\mathsf T}$ for the other pair.
+So the input space splits into two perpendicular parts: the null space, which is lost, and the row space, which gets through. On the row space the map is one-to-one, and it carries it onto the column space.
+### Worked example 3: when is a system solvable?
+For the $A$ of example 2, for which $\mathbf b=(b_1,b_2,b_3)$ does $A\mathbf x=\mathbf b$ have a solution?
+Step 1. $\mathbf b$ must lie in $\operatorname{Col}A$, a plane in $\mathbb R^3$.
+Step 2. The plane is perpendicular to the left null space, spanned by $(-1,-1,1)$.
+Step 3. The condition is $-b_1-b_2+b_3=0$, or $b_3=b_1+b_2$. This makes sense: in $A$ itself, row 3 is row 1 plus row 2.
+### Worked example 4: rank of a product
+Show that $\operatorname{rank}(AB)\le\operatorname{rank}A$ and $\operatorname{rank}(AB)\le\operatorname{rank}B$.
+Step 1. Everything that $AB$ reaches has the form $A(B\mathbf x)$, so $\operatorname{Col}(AB)$ lies inside $\operatorname{Col}A$. This gives the first one.
+Step 2. If $B\mathbf x=\mathbf 0$, then $AB\mathbf x=\mathbf 0$, so $\operatorname{Nul}B$ lies inside $\operatorname{Nul}(AB)$. Both matrices have the same number of columns $n$, so $n-\operatorname{rank}B\le n-\operatorname{rank}(AB)$. This gives the second.
+Once a map has flattened space, no later map can bring the dimension back.
+!warn The column space changes under row moves, but its dimension does not. For the matrix of example 2, $(1,0,0)$ and $(0,1,0)$ span the column space of the reduced matrix, not that of $A$.
+### Going deeper: rank one, and tables with a pattern
+A matrix has rank 1 exactly when it is a column times a row, $\mathbf u\mathbf v^{\mathsf T}$. Every row is then a multiple of the same row. A multiplication table has rank 1. A film service with a million viewers and ten thousand films has a giant table of ratings, mostly unknown. If taste really depends on only a few things (how funny, how scary, how long), that table is close to one of small rank, and then the few known entries are enough to guess the others. This idea won the famous Netflix Prize in 2009. You will meet the tool for it in lecture 7.2.
+!exam For "find a basis of the column space" use columns of $A$. For "find a basis of the row space" use the non-zero rows of the echelon form. Always finish with a check of sizes: $r+(n-r)=n$ and $r+(m-r)=m$.
+>>>
+F: \operatorname{rank}A+\dim\operatorname{Nul}A=n :: $n$ is the number of columns
+F: \operatorname{rank}A=\operatorname{rank}A^{\mathsf T} :: row rank equals column rank
+F: \operatorname{Nul}A\perp\operatorname{Row}A,\quad\operatorname{Nul}A^{\mathsf T}\perp\operatorname{Col}A :: the right angles
+W: Using the number of rows in the rank–nullity theorem. It is the number of columns, the dimension of the inputs.
+W: Taking the pivot columns of the echelon form as a basis of $\operatorname{Col}A$. Take those columns of $A$.
+N: [1] $A$ has 8 columns and rank 5. What is $\dim\operatorname{Nul}A$? = 3 ~ 0
+N: [1] What is the rank of $\begin{pmatrix}1&2&3\\2&4&6\end{pmatrix}$? = 1 ~ 0
+N: [2] What is the rank of $\begin{pmatrix}1&1&0\\0&1&1\\1&2&1\end{pmatrix}$? = 2 ~ 0
+C: [1] The largest rank that a $4\times9$ matrix can have is | $9$ | *$4$ | $5$ | $36$ | At most one pivot in each row and in each column.
+N: [2] $A$ is $6\times4$ and its columns are independent. What is the dimension of the left null space? = 2 ~ 0
+A: The rank is 4, and $m-r=6-4=2$.
+C: [2] $A$ is $3\times5$ with rank 3. Then $A\mathbf x=\mathbf b$ has | no solution for some $\mathbf b$ | exactly one solution for every $\mathbf b$ | *infinitely many solutions for every $\mathbf b$ | no solution for any $\mathbf b$ | The column space is all of $\mathbb R^3$, and there are $5-3=2$ free unknowns.
+M: [2] The rows of $\begin{pmatrix}1&2\\3&1\\4&3\end{pmatrix}$ have one relation. Give a vector that spans the left null space, as a column. = [[1],[1],[-1]] ~ multiple
+A: Row 3 is row 1 plus row 2.
+C: [2] The null space of $A$ is perpendicular to | the column space of $A$ | *the row space of $A$ | the left null space of $A$ | itself | $A\mathbf x=\mathbf 0$ says that $\mathbf x$ is perpendicular to every row.
+C: [2] Row moves on $A$ can change | the null space | the row space | *the column space | the rank | They keep the solutions of $A\mathbf x=\mathbf 0$ and the span of the rows, but the columns move.
+N: [2] $A$ is $10\times10$ and $A\mathbf x=\mathbf 0$ has a 1-dimensional space of solutions. What is the rank of $A^{\mathsf T}$? = 9 ~ 0
+N: [3] $A\mathbf x=\mathbf b$ has a solution for the matrix $A=\begin{pmatrix}1&2\\3&1\\4&3\end{pmatrix}$ and $\mathbf b=(5,k,11)$. Find $k$. = 6 ~ 0
+A: The entries of $\mathbf b$ must follow the same relation as the rows: $5+k=11$.
+C: [2] $A$ is $5\times3$ with rank 1. $A=\mathbf u\mathbf v^{\mathsf T}$, where | $\mathbf u\in\mathbb R^3,\mathbf v\in\mathbb R^5$ | *$\mathbf u\in\mathbb R^5,\mathbf v\in\mathbb R^3$ | both are in $\mathbb R^5$ | both are in $\mathbb R^3$ | A column with 5 entries times a row with 3 entries is $5\times3$.
+M: [2] Write the matrix $\mathbf u\mathbf v^{\mathsf T}$ for $\mathbf u=(1,-2)$ and $\mathbf v=(3,0,1)$. = [[3,0,1],[-6,0,-2]]
+N: [3] $A$ is $4\times6$, $B$ is $6\times4$, $\operatorname{rank}A=2$ and $\operatorname{rank}B=3$. What is the largest rank that $AB$ can have? = 2 ~ 0
+N: [3] For what $k$ does $\begin{pmatrix}1&2&1\\2&1&5\\1&-1&k\end{pmatrix}$ have rank 2? = 4 ~ 0
+A: $R_2-R_1=(1,-1,4)$, so row 3 is a combination of the others exactly when $k=4$.
+C: [2] A linear map from $\mathbb R^5$ to $\mathbb R^2$ | can be one-to-one | *always crushes a space of dimension at least 3 | always reaches all of $\mathbb R^2$ | has no null space | The rank is at most 2, so the nullity is at least $5-2=3$.
+M: [3] Find a vector that spans the null space of $\begin{pmatrix}1&2&1\\2&1&5\\1&-1&4\end{pmatrix}$. = [[-3],[1],[1]] ~ multiple
+Q: [3] $A$ is a $7\times5$ matrix, and $A\mathbf x=\mathbf 0$ has only the solution $\mathbf 0$. Find the dimensions of all four subspaces, and say whether $A\mathbf x=\mathbf b$ always has a solution.
++ rank 5 :: rank is 5|rank 5|rank = 5|r = 5|r=5
++ null space 0, row space 5, column space 5 :: 0
++ left null space 2 :: 2
++ no, because the column space is only a 5-dimensional part of $\mathbb R^7$ :: no|not always|not every
+A: The nullity is 0, so the rank is $5-0=5$. The row space has dimension 5, the column space 5, the null space 0 and the left null space $7-5=2$. $A\mathbf x=\mathbf b$ is not always solvable, because $\operatorname{Col}A$ is a 5-dimensional subspace of $\mathbb R^7$. When there is a solution, it is the only one.
+Q: [4] Prove that $\operatorname{Nul}(A^{\mathsf T}A)=\operatorname{Nul}A$, and deduce that $A^{\mathsf T}A$ has the same rank as $A$.
++ if $A\mathbf x=\mathbf 0$ then $A^{\mathsf T}A\mathbf x=\mathbf 0$ :: Ax = 0|ax=0|A x = 0
++ if $A^{\mathsf T}A\mathbf x=\mathbf 0$, multiply by $\mathbf x^{\mathsf T}$ :: x^T A^T|x^T|multiply
++ gets $|A\mathbf x|^2=0$, so $A\mathbf x=\mathbf 0$ :: |Ax|^2|length|(Ax)^T|(Ax).(Ax)|squared
++ same number of columns, so rank–nullity gives the same rank :: columns|rank-nullity|nullity|same n
+A: If $A\mathbf x=\mathbf 0$, then $A^{\mathsf T}A\mathbf x=\mathbf 0$. If $A^{\mathsf T}A\mathbf x=\mathbf 0$, then $0=\mathbf x^{\mathsf T}A^{\mathsf T}A\mathbf x=(A\mathbf x)^{\mathsf T}(A\mathbf x)=|A\mathbf x|^2$, so $A\mathbf x=\mathbf 0$. So the null spaces are equal. Both matrices have $n$ columns, so by the rank–nullity theorem both ranks are $n$ minus the same number.
+Q: [3] Show that a matrix has rank 1 if and only if it can be written as $\mathbf u\mathbf v^{\mathsf T}$ with non-zero $\mathbf u$ and $\mathbf v$.
++ if the rank is 1, every column is a multiple of one $\mathbf u$ :: multiple of|multiples of
++ the multiples are the entries of $\mathbf v$ :: entries of v|v_1|v1|v_j
++ in the other direction the columns of $\mathbf u\mathbf v^{\mathsf T}$ are $v_j\mathbf u$, so the column space is the line of $\mathbf u$ :: line|span|v_j u|column space
+A: If the rank is 1, $\operatorname{Col}A$ is a line, spanned by some $\mathbf u$. So column $j$ is $v_j\mathbf u$ for some number $v_j$, which says $A=\mathbf u\mathbf v^{\mathsf T}$, and $\mathbf v\ne\mathbf 0$ because $A\neq O$. In the other direction the columns of $\mathbf u\mathbf v^{\mathsf T}$ are $v_j\mathbf u$, not all zero, so they span the line of $\mathbf u$ and the rank is 1.
+
+== la-3-4
+S: "Three steps east and one north" and "four blocks along the river road" can describe the same walk. A basis is a language for vectors. This lecture translates between languages, and shows that a map which looks messy in one basis can be perfectly simple in another.
+<<<
+## Two languages for one vector
+Let $\mathcal B=\{\mathbf b_1,\mathbf b_2\}$ with $\mathbf b_1=(2,1)$ and $\mathbf b_2=(-1,1)$. A friend who uses this basis says "the point $(1,2)$", and means $1\mathbf b_1+2\mathbf b_2=(2,1)+(-2,2)=(0,3)$. The same place has two names.
+!def Coordinate vector | $[\mathbf v]_{\mathcal B}$ is the column of weights $c_i$ with $\mathbf v=c_1\mathbf b_1+\dots+c_n\mathbf b_n$.
+!thm Changing the language | Let $P=(\mathbf b_1\;\cdots\;\mathbf b_n)$ be the matrix with the basis vectors as columns, written in ordinary coordinates. Then $\mathbf v=P[\mathbf v]_{\mathcal B}$ and $[\mathbf v]_{\mathcal B}=P^{-1}\mathbf v$.
+The first formula is nothing but the definition of matrix times vector. The second undoes it.
+!warn $P$ is built from the new basis, but it translates from the new language into the ordinary one. To go to the new language you need $P^{-1}$. Almost everybody gets this the wrong way round once.
+!fig {"t":"plane","h":420,"u":48,"m0":[1,0,0,1],"m":[2,-1,1,1],"move":2.4,"wait":1,"basis":true,"vecs":[{"v":[1,2],"lab":"v"}],"end":5} | The friend's grid laid over ours. Walk 1 along the green arrow and 2 along the rose arrow of the slanted grid, and you stand at (0, 3).
+### Worked example 1: translating both ways
+With $\mathbf b_1=(2,1)$, $\mathbf b_2=(-1,1)$: (a) which vector has $[\mathbf v]_{\mathcal B}=(3,-1)$? (b) find $[(4,5)]_{\mathcal B}$.
+Step 1. (a) $3(2,1)-(-1,1)=(7,2)$.
+Step 2. (b) $P=\begin{pmatrix}2&-1\\1&1\end{pmatrix}$, $ad-bc=3$, so $P^{-1}=\tfrac13\begin{pmatrix}1&1\\-1&2\end{pmatrix}$.
+Step 3. $P^{-1}(4,5)=\tfrac13(9,6)=(3,2)$. Check: $3(2,1)+2(-1,1)=(4,5)$.
+## From one basis to another
+If you have two bases $\mathcal B$ and $\mathcal C$ with matrices $P_{\mathcal B}$ and $P_{\mathcal C}$, go through the ordinary coordinates: $[\mathbf v]_{\mathcal C}=P_{\mathcal C}^{-1}P_{\mathcal B}[\mathbf v]_{\mathcal B}$. In practice, reduce $(P_{\mathcal C}\mid P_{\mathcal B})$ to $(I\mid P_{\mathcal C}^{-1}P_{\mathcal B})$.
+### Worked example 2: basis to basis
+$\mathcal B=\{(1,1),(1,-1)\}$ and $\mathcal C=\{(1,0),(1,1)\}$. Find $[\mathbf v]_{\mathcal C}$ if $[\mathbf v]_{\mathcal B}=(2,3)$.
+Step 1. $\left(\begin{array}{cc|cc}1&1&1&1\\0&1&1&-1\end{array}\right)\to\left(\begin{array}{cc|cc}1&0&0&2\\0&1&1&-1\end{array}\right)$.
+Step 2. $[\mathbf v]_{\mathcal C}=\begin{pmatrix}0&2\\1&-1\end{pmatrix}\begin{pmatrix}2\\3\end{pmatrix}=\begin{pmatrix}6\\-1\end{pmatrix}$.
+Step 3. Check: $2(1,1)+3(1,-1)=(5,-1)$, and $6(1,0)-1(1,1)=(5,-1)$.
+## The same map in another language
+A map $T$ has the matrix $A$ in ordinary coordinates. Your friend asks: what is its matrix in my language? Take the friend's column, translate it into ours ($P$), apply the map ($A$), and translate back ($P^{-1}$).
+!thm Change of basis for a map | In the basis $\mathcal B$ the map $\mathbf x\mapsto A\mathbf x$ has the matrix $B=P^{-1}AP$. Its $j$th column is $[A\mathbf b_j]_{\mathcal B}$.
+!def Similar matrices | $A$ and $B$ are similar if $B=P^{-1}AP$ for some invertible $P$. Similar matrices are the same movement described in two languages.
+### Worked example 3: a reflection made easy
+Reflect in the line $y=2x$. Use the basis $\mathbf b_1=(1,2)$ (along the line) and $\mathbf b_2=(-2,1)$ (perpendicular to it).
+Step 1. In this language the map is obvious: $\mathbf b_1\mapsto\mathbf b_1$ and $\mathbf b_2\mapsto-\mathbf b_2$. So $B=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+Step 2. From $B=P^{-1}AP$ we get $A=PBP^{-1}$, with $P=\begin{pmatrix}1&-2\\2&1\end{pmatrix}$ and $P^{-1}=\tfrac15\begin{pmatrix}1&2\\-2&1\end{pmatrix}$.
+Step 3. $PB=\begin{pmatrix}1&2\\2&-1\end{pmatrix}$, and $A=\tfrac15\begin{pmatrix}1&2\\2&-1\end{pmatrix}\begin{pmatrix}1&2\\-2&1\end{pmatrix}=\tfrac15\begin{pmatrix}-3&4\\4&3\end{pmatrix}$, as in lecture 2.1.
+!key Choose the basis that suits the map. Then translate. This one idea is behind eigenvectors, the spectral theorem and the SVD.
+### What similar matrices share
+Because $\operatorname{tr}(XY)=\operatorname{tr}(YX)$, we get $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr}A$. The rank is the same too, since $P$ and $P^{-1}$ only change the names of the vectors. Later we will add the determinant and the eigenvalues to this list. These numbers belong to the movement and not to the language.
+### Worked example 4: the derivative as a matrix
+Find the matrix of $D(p)=p'$ on $P_2$ in the basis $1,x,x^2$, and use it to differentiate $4-x+3x^2$.
+Step 1. $D(1)=0$, $D(x)=1$, $D(x^2)=2x$. As coordinates: $(0,0,0)$, $(1,0,0)$, $(0,2,0)$.
+Step 2. These are the columns: $D=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}$.
+Step 3. $D(4,-1,3)=(-1,6,0)$, which is the polynomial $-1+6x$. Correct.
+Notice that $D^3=O$: differentiate a quadratic three times and nothing is left.
+### Going deeper: how a picture is stored
+A JPEG file is a change of basis. The picture is cut into blocks of $8\times8$ pixels, so each block is a vector with 64 entries. In the ordinary basis every entry matters. The file uses another basis of 64 patterns, waves of different speeds across and down. In that language most photographs have a few large coordinates, for the slow waves, and many tiny ones that the eye does not notice. Round the tiny ones to zero, and there is much less to store. Nothing about the picture changed except the language, and in the better language it is clear what can be thrown away.
+!exam Write down the sentence "$P$ takes $\mathcal B$-coordinates to ordinary coordinates" before you begin. Then test your answer: rebuild the vector from its new coordinates.
+>>>
+F: \mathbf v=P[\mathbf v]_{\mathcal B},\qquad[\mathbf v]_{\mathcal B}=P^{-1}\mathbf v :: $P$ has the basis vectors as columns
+F: [\mathbf v]_{\mathcal C}=P_{\mathcal C}^{-1}P_{\mathcal B}[\mathbf v]_{\mathcal B} :: from one basis to another
+F: B=P^{-1}AP :: the same map in the basis $\mathcal B$
+W: Using $P$ where $P^{-1}$ is needed. $P$ turns new coordinates into ordinary ones.
+W: Writing $PAP^{-1}$ for $P^{-1}AP$. Read from the right: translate in, move, translate back.
+M: [1] $\mathcal B=\{(1,2),(3,1)\}$ and $[\mathbf v]_{\mathcal B}=(2,-1)$. Find $\mathbf v$. = [[-1],[3]]
+M: [2] $\mathcal B=\{(1,2),(3,1)\}$. Find $[(7,4)]_{\mathcal B}$. = [[1],[2]]
+C: [1] If $P$ has the vectors of $\mathcal B$ as columns, then $P^{-1}$ | turns $\mathcal B$-coordinates into ordinary ones | *turns ordinary coordinates into $\mathcal B$-coordinates | moves $\mathbf b_1$ to $\mathbf b_2$ | is the transpose of $P$ | $\mathbf v=P[\mathbf v]_{\mathcal B}$, so $[\mathbf v]_{\mathcal B}=P^{-1}\mathbf v$.
+M: [2] $\mathcal B=\{(2,0),(0,5)\}$. Find $[(6,-10)]_{\mathcal B}$. = [[3],[-2]]
+C: [1] $[\mathbf b_2]_{\mathcal B}$, for a basis $\mathcal B=\{\mathbf b_1,\mathbf b_2,\mathbf b_3\}$, is | $\mathbf b_2$ itself | *$(0,1,0)$ | $(1,1,1)$ | $(0,2,0)$ | $\mathbf b_2=0\mathbf b_1+1\mathbf b_2+0\mathbf b_3$.
+M: [3] $\mathcal B=\{(1,0),(1,1)\}$, $\mathcal C=\{(1,1),(0,1)\}$. Find the matrix that turns $\mathcal B$-coordinates into $\mathcal C$-coordinates. = [[1,1],[-1,0]]
+A: $(1,0)=(1,1)-(0,1)$ and $(1,1)=(1,1)+0(0,1)$.
+M: [3] $A=\begin{pmatrix}3&1\\0&2\end{pmatrix}$ and $\mathcal B=\{(1,0),(1,-1)\}$. Find the matrix of the map in the basis $\mathcal B$. = [[3,0],[0,2]]
+A: $A(1,0)=3(1,0)$ and $A(1,-1)=(2,-2)=2(1,-1)$.
+M: [3] In the basis $(1,1),(1,-1)$ a map has the matrix $\begin{pmatrix}2&0\\0&0\end{pmatrix}$. Find its ordinary matrix. = [[1,1],[1,1]]
+C: [2] Similar matrices always have the same | entries | columns | *trace | first row | $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(A)$.
+C: [2] Which can not be similar to $\begin{pmatrix}2&1\\0&3\end{pmatrix}$? | $\begin{pmatrix}3&0\\0&2\end{pmatrix}$ | $\begin{pmatrix}2&0\\0&3\end{pmatrix}$ | *$\begin{pmatrix}4&0\\0&2\end{pmatrix}$ | $\begin{pmatrix}3&1\\0&2\end{pmatrix}$ | Its trace is 6 instead of 5.
+M: [2] Give the matrix of $D(p)=p'$ on $P_2$ in the basis $1,x,x^2$. = [[0,1,0],[0,0,2],[0,0,0]]
+M: [3] Give the matrix of $T(p)(x)=p(x+1)$ on $P_2$ in the basis $1,x,x^2$. = [[1,1,1],[0,1,2],[0,0,1]]
+A: $T(1)=1$, $T(x)=1+x$, $T(x^2)=1+2x+x^2$. These are the columns.
+N: [2] $A$ is similar to $\begin{pmatrix}5&2\\0&-1\end{pmatrix}$. What is the trace of $A$? = 4 ~ 0
+M: [2] Give the coordinates of $3+2x-x^2$ in the basis $1,\;1+x,\;x^2$, as a column. = [[1],[2],[-1]]
+C: [2] If $B=P^{-1}AP$, then $B^{10}$ is | $P^{-10}A^{10}P^{10}$ | *$P^{-1}A^{10}P$ | $A^{10}$ | $10P^{-1}AP$ | In $P^{-1}AP\,P^{-1}AP\cdots$ every $PP^{-1}$ in the middle is $I$.
+M: [3] In the basis $(1,1),(-1,1)$, find the matrix of the reflection that swaps $x$ and $y$. = [[1,0],[0,-1]]
+C: [2] Which matrices are similar to $I$? | all invertible ones | all diagonal ones | *only $I$ | none | $P^{-1}IP=I$ for every $P$.
+Q: [3] Prove that if $A$ is similar to $B$, and $B$ is similar to $C$, then $A$ is similar to $C$.
++ writes $B=P^{-1}AP$ and $C=Q^{-1}BQ$ :: P^-1 A P|P^{-1}AP|Q^{-1}|Q^-1
++ substitutes: $C=Q^{-1}P^{-1}APQ$ :: Q^{-1}P^{-1}|Q^-1 P^-1|APQ|A P Q
++ recognises $(PQ)^{-1}A(PQ)$ :: (PQ)^{-1}|(PQ)^-1|(PQ)
+A: $B=P^{-1}AP$ and $C=Q^{-1}BQ$, so $C=Q^{-1}P^{-1}APQ=(PQ)^{-1}A(PQ)$, and $PQ$ is invertible.
+Q: [4] $T$ is the projection of space onto the plane $x+y+z=0$ along its perpendicular. Choose a basis in which $T$ has a diagonal matrix, and use it to find the trace and the rank of the ordinary matrix of $T$.
++ takes two independent vectors in the plane, such as $(1,-1,0)$ and $(0,1,-1)$ :: (1,-1,0)|(1, -1, 0)|two vectors in the plane|in the plane
++ and the normal $(1,1,1)$ :: (1,1,1)|(1, 1, 1)|normal
++ the matrix is diagonal with $1,1,0$ :: 1,1,0|1, 1, 0|diag
++ trace 2 and rank 2, the same for the ordinary matrix :: 2
+A: Take $\mathbf b_1=(1,-1,0)$, $\mathbf b_2=(0,1,-1)$, both in the plane, and $\mathbf b_3=(1,1,1)$. Then $T\mathbf b_1=\mathbf b_1$, $T\mathbf b_2=\mathbf b_2$, $T\mathbf b_3=\mathbf 0$, so the matrix is $\operatorname{diag}(1,1,0)$. Trace and rank are the same for similar matrices, so the ordinary matrix also has trace 2 and rank 2.
+Q: [3] Show that $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ is not similar to a diagonal matrix. You may use that it leaves only the multiples of $(1,0)$ in their own direction.
++ if it were, there would be a basis of two vectors that are each only stretched :: basis|two independent|two directions
++ but only the direction $(1,0)$ is kept, so two independent ones cannot be found :: only one|(1,0)|(1, 0)|not enough|one direction
+A: If $P^{-1}AP=\operatorname{diag}(d_1,d_2)$, then $A\mathbf p_1=d_1\mathbf p_1$ and $A\mathbf p_2=d_2\mathbf p_2$ for the two independent columns of $P$. So $A$ would keep two different directions. But the shear keeps only the direction of $(1,0)$. So it is not similar to a diagonal matrix.
+
+== la-4-1
+S: Take the unit square and let a matrix move it. It becomes a parallelogram. The determinant is its area, with a sign that says whether the plane was flipped over. One number tells you whether the map stretches, squeezes, turns over, or crushes everything flat.
+<<<
+## How much does area grow?
+A linear map takes a grid of equal squares to a grid of equal parallelograms. So every small square grows by the same factor, and so does every shape, because a shape is made of tiny squares. That factor is one number for the whole map.
+!def Determinant, in a picture | $|\det A|$ is the factor by which the map $A$ multiplies area (in the plane) or volume (in space). The sign is negative if the map turns the plane over, so that anticlockwise becomes clockwise.
+!fig {"t":"plane","h":420,"u":62,"ox":400,"oy":290,"basis":true,"shape":{"p":"square"},"read":"det","seq":[{"m":[2,1,0.5,1.5],"t":1,"dur":2.4}],"end":5} | The unit square becomes a parallelogram. Its area is 2 × 1.5 − 1 × 0.5 = 2.5.
+!thm The $2\times2$ determinant | $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$.
+### Proof: the area of the parallelogram
+Let the columns be $(a,c)$ and $(b,d)$, both in the first quadrant, with the second anticlockwise from the first. Put the parallelogram into the rectangle with sides $a+b$ and $c+d$. The left-over pieces are two rectangles $b\times c$ and four triangles: two with legs $a,c$ and two with legs $b,d$. So the area is
+$$(a+b)(c+d)-2bc-ac-bd=ac+ad+bc+bd-2bc-ac-bd=ad-bc.$$
+Other positions follow from the rules below.
+!lab lin
+### Worked example 1: reading a determinant
+What do these maps do to area: $A=\begin{pmatrix}3&1\\0&2\end{pmatrix}$, $B=\begin{pmatrix}1&2\\2&1\end{pmatrix}$, $C=\begin{pmatrix}2&4\\1&2\end{pmatrix}$?
+Step 1. $\det A=6$: areas are multiplied by 6, and nothing is turned over.
+Step 2. $\det B=1-4=-3$: areas are multiplied by 3, and the plane is turned over.
+Step 3. $\det C=4-4=0$: the plane is crushed onto the line of $(2,1)$. All areas become 0.
+## Three rules that decide everything
+Think of the determinant as a function of the columns $\mathbf a_1,\dots,\mathbf a_n$.
+!thm The three properties | (1) It is linear in each column separately: stretching one column by $c$ multiplies the determinant by $c$, and if a column is a sum, the determinant is the sum of two determinants. (2) If two columns are equal, it is 0. (3) $\det I=1$. Exactly one function has these three properties.
+Each one is geometry. Stretch one side of a box, and the volume grows by the same factor. If two sides are the same, the box is flat. The unit cube has volume 1.
+### What follows from the three rules
+Swapping two columns changes the sign. To see this put $\mathbf u+\mathbf v$ in both places: $0=\det(\mathbf u+\mathbf v,\mathbf u+\mathbf v)=\det(\mathbf u,\mathbf u)+\det(\mathbf u,\mathbf v)+\det(\mathbf v,\mathbf u)+\det(\mathbf v,\mathbf v)$. The first and last are 0, so $\det(\mathbf v,\mathbf u)=-\det(\mathbf u,\mathbf v)$.
+Adding a multiple of one column to another changes nothing: $\det(\mathbf u,\mathbf v+c\mathbf u)=\det(\mathbf u,\mathbf v)+c\det(\mathbf u,\mathbf u)=\det(\mathbf u,\mathbf v)$. In the picture the parallelogram leans over, but its base and height stay the same.
+## Composition and inverses
+!thm The product rule | $\det(AB)=\det A\,\det B$.
+In words: if $B$ makes areas 3 times as large and then $A$ makes them 5 times as large, together they make them 15 times as large. From this one line you get:
+- $\det(A^{-1})=\dfrac1{\det A}$, because $\det A\det A^{-1}=\det I=1$.
+- $\det(A^n)=(\det A)^n$.
+- $\det(P^{-1}AP)=\det A$: the determinant belongs to the movement and not to the basis.
+!thm Invertible means not flat | A square matrix $A$ is invertible if and only if $\det A\neq0$.
+### Proof: invertible means not flat
+If $A$ is invertible, $\det A\det A^{-1}=1$, so $\det A\ne0$. If $A$ is singular, its columns are dependent, so one column is a combination of the others. Subtract that combination from it. The determinant does not change, and there is now a column of zeros, so the determinant is 0.
+### Worked example 2: an ellipse for free
+Find the area inside the ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$.
+Step 1. The map $\begin{pmatrix}a&0\\0&b\end{pmatrix}$ takes the unit circle to this ellipse.
+Step 2. Its determinant is $ab$, and the area of the unit disc is $\pi$.
+Step 3. The area is $\pi ab$. No integral.
+### Worked example 3: a volume in space
+Find the volume of the box (parallelepiped) with edges $(1,0,2)$, $(0,3,1)$, $(1,1,0)$.
+Step 1. Expand along the first row (more on this in lecture 4.2): $\det\begin{pmatrix}1&0&1\\0&3&1\\2&1&0\end{pmatrix}=1(0-1)-0+1(0-6)=-7$.
+Step 2. The volume is $|-7|=7$. The minus sign says that the three edges, in this order, are left-handed.
+!fig {"t":"space3","h":420,"u":74,"R":2,"spin":0.25,"boxes":[{"v":[[0.7,0,1.4],[0,2.1,0.7],[0.7,0.7,0]],"col":"gold"}],"vecs":[{"v":[0.7,0,1.4],"lab":"a₁","col":"green"},{"v":[0,2.1,0.7],"lab":"a₂","col":"rose"},{"v":[0.7,0.7,0],"lab":"a₃","col":"blue"}],"end":10} | The columns of a 3 × 3 matrix are the edges of a box. The determinant is its volume, with a sign.
+### Worked example 4: using the rules
+$A$ is $3\times3$ with $\det A=4$. Find $\det(2A)$, $\det(A^{-1})$ and $\det(A^{\mathsf T}A)$.
+Step 1. $2A$ stretches all three columns by 2, so $\det(2A)=2^3\cdot4=32$.
+Step 2. $\det(A^{-1})=\tfrac14$.
+Step 3. $\det A^{\mathsf T}=\det A$ (proved in lecture 4.2), so $\det(A^{\mathsf T}A)=16$.
+!warn $\det(cA)=c^n\det A$, not $c\det A$. And $\det(A+B)$ is not $\det A+\det B$: try $A=B=I$.
+### Going deeper: where the Jacobian comes from
+In Calculus 3, changing variables in a double integral needs a factor $\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right|$. Now you can see why. Close to a point, any smooth map looks like a linear one, whose matrix holds the partial derivatives. A tiny square in the $uv$-plane becomes a tiny parallelogram, and its area grows by the determinant of that matrix. For polar coordinates $x=r\cos\theta$, $y=r\sin\theta$:
+$$\det\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix}=r\cos^2\theta+r\sin^2\theta=r,$$
+and there is the $r$ in $r\,dr\,d\theta$.
+!exam If a question asks for an area or a volume, give the absolute value. If it asks for a determinant, keep the sign.
+>>>
+F: \det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc :: signed area of the parallelogram
+F: \det(AB)=\det A\det B,\quad\det(A^{-1})=1/\det A :: products and inverses
+F: \det(cA)=c^n\det A :: for an $n\times n$ matrix
+F: A\text{ invertible}\iff\det A\neq0 :: the flatness test
+W: Writing $\det(3A)=3\det A$. All $n$ columns are stretched, so the factor is $3^n$.
+W: Dropping the sign too early. A negative determinant means that the map turns the plane over.
+N: [1] Find $\det\begin{pmatrix}4&3\\2&5\end{pmatrix}$. = 14 ~ 0
+N: [1] Find the area of the parallelogram with sides $(3,1)$ and $(1,4)$. = 11 ~ 0
+C: [1] $\det A=0$ means that the map $A$ | is a rotation | does nothing | *crushes the plane onto a line or a point | turns the plane over | The unit square lands on something with no area.
+N: [2] What is the determinant of the reflection in the line $y=5x$? = -1 ~ 0
+A: Areas are kept and the plane is turned over.
+N: [1] What is the determinant of the turn by $37^\circ$? = 1 ~ 0
+N: [2] $\det A=3$ and $\det B=-2$. Find $\det(A^2B)$. = -18 ~ 0
+N: [2] $A$ is $4\times4$ with $\det A=5$. Find $\det(-2A)$. = 80 ~ 0
+A: $(-2)^4\cdot5$.
+N: [2] A triangle has corners $(0,0)$, $(4,1)$, $(2,5)$. Find its area. = 9 ~ 0
+A: Half of the parallelogram: $\tfrac12|4\cdot5-1\cdot2|$.
+N: [3] A triangle has corners $(1,2)$, $(4,3)$, $(2,7)$. Find its area. = 7 ~ 0
+A: Move $(1,2)$ to the origin: the sides are $(3,1)$ and $(1,5)$, and $\tfrac12(15-1)=7$.
+C: [2] Which move on the columns changes the value of a determinant? | adding twice column 1 to column 2 | *swapping two columns | adding column 3 to column 1 | subtracting column 2 from column 3 | It changes the sign.
+N: [2] The map $\begin{pmatrix}2&1\\1&3\end{pmatrix}$ is applied to a disc of area 6. What is the area of the image? = 30 ~ 0
+N: [2] For which positive $k$ does $\begin{pmatrix}k&4\\1&k\end{pmatrix}$ crush the plane? = 2 ~ 0
+N: [2] Find the volume of the box with edges $(2,0,0)$, $(5,3,0)$, $(1,7,4)$. = 24 ~ 0
+A: The matrix is triangular, so the determinant is the product of the diagonal.
+X: [2] Find $\det\begin{pmatrix}\cos t&-r\sin t\\\sin t&r\cos t\end{pmatrix}$ in simplest form. (in r,t) = r
+C: [2] $A^3=I$ for a real matrix $A$. Then $\det A$ is | $3$ | $\pm1$ | *$1$ | $0$ | $(\det A)^3=1$, and the only real solution is 1.
+C: [2] $P^{-1}AP=B$ and $\det A=7$. Then $\det B$ is | $7\det P$ | $\tfrac17$ | *$7$ | $7(\det P)^2$ | $\det P^{-1}\cdot7\cdot\det P=7$.
+N: [3] $\det(\mathbf a,\mathbf b,\mathbf c)=5$. Find $\det(\mathbf a+2\mathbf b,\;3\mathbf b,\;\mathbf c-\mathbf a)$. = 15 ~ 0
+A: The 3 comes out. Adding $2\mathbf b$ to the first column changes nothing. Then $\det(\mathbf a,\mathbf b,\mathbf c-\mathbf a)=\det(\mathbf a,\mathbf b,\mathbf c)$.
+X: [3] Find the area inside the image of the unit circle under $\begin{pmatrix}a&1\\0&b\end{pmatrix}$, with $a,b>0$. (in a,b) = pi*a*b
+Q: [3] Prove that $\det(AB)=\det A\det B$ gives $\det(A^{-1})=1/\det A$, and that $AB$ is invertible exactly when both $A$ and $B$ are.
++ uses $\det(AA^{-1})=\det I=1$ :: det I|= 1|=1
++ $AB$ is invertible if and only if $\det A\det B\ne0$ :: det A det B|not zero|non-zero|nonzero|!= 0
++ a product is non-zero exactly when both factors are :: both|each factor|neither
+A: $\det A\det A^{-1}=\det(AA^{-1})=\det I=1$, so $\det A^{-1}=1/\det A$. $AB$ is invertible if and only if $\det(AB)=\det A\det B\neq0$, which holds exactly when both factors are non-zero, that is, when $A$ and $B$ are both invertible.
+Q: [3] Use areas to explain why adding a multiple of one column to the other does not change a $2\times2$ determinant.
++ takes the first column as the base :: base
++ the other side slides parallel to the base :: slide|slides|parallel|shear
++ the height does not change, so the area does not :: height
+A: Take the first column $\mathbf u$ as the base of the parallelogram. Replacing $\mathbf v$ by $\mathbf v+c\mathbf u$ slides the opposite side along a line parallel to the base. The base and the height are the same as before, so the area is the same, and the parallelogram has not been turned over, so the sign is the same too.
+Q: [4] $A$ is a $3\times3$ matrix with $A^{\mathsf T}=-A$. Prove that $A$ is not invertible.
++ takes determinants of both sides :: det
++ $\det A^{\mathsf T}=\det A$ :: det A^T|transpose
++ $\det(-A)=(-1)^3\det A=-\det A$ :: (-1)^3|-det A|-1
++ so $\det A=0$ :: det A = 0|det A=0|zero
+A: $\det A=\det A^{\mathsf T}=\det(-A)=(-1)^3\det A=-\det A$. So $2\det A=0$ and $\det A=0$, and $A$ is not invertible. The argument works for every odd size.
+
+== la-4-2
+S: Knowing what a determinant means is one thing, and getting the number is another. Here are the two ways to compute it, row reduction and cofactors, then two classics that use it: Cramer's rule and the Vandermonde product.
+<<<
+## By row reduction
+The transpose has the same determinant (proof below), so every rule for columns is also a rule for rows:
+| Row move | Effect on $\det$ |
+| $R_i\to R_i+cR_j$ | none |
+| swap two rows | changes the sign |
+| $R_i\to cR_i$ | multiplies it by $c$ |
+!thm Triangular matrices | The determinant of a triangular matrix is the product of its diagonal entries.
+So reduce to a staircase, count the swaps, and multiply the pivots: $\det A=(-1)^{\text{swaps}}\times(\text{product of the pivots})$.
+### Worked example 1: a 4 by 4 determinant
+Find $\det\begin{pmatrix}0&1&2&1\\1&2&0&1\\2&4&1&5\\1&3&2&4\end{pmatrix}$.
+Step 1. Swap $R_1$ and $R_2$ (the sign becomes $-$): rows $(1,2,0,1)$, $(0,1,2,1)$, $(2,4,1,5)$, $(1,3,2,4)$.
+Step 2. $R_3-2R_1=(0,0,1,3)$ and $R_4-R_1=(0,1,2,3)$.
+Step 3. $R_4-R_2=(0,0,0,2)$. The diagonal is $1,1,1,2$.
+Step 4. $\det=-(1\cdot1\cdot1\cdot2)=-2$.
+## By cofactors
+!def Minor and cofactor | The minor $M_{ij}$ is the determinant of what is left when row $i$ and column $j$ are crossed out. The cofactor is $C_{ij}=(-1)^{i+j}M_{ij}$.
+!thm Cofactor expansion | For any row $i$: $\det A=a_{i1}C_{i1}+a_{i2}C_{i2}+\dots+a_{in}C_{in}$. The same holds down any column.
+The signs follow a chessboard: $\begin{pmatrix}+&-&+\\-&+&-\\+&-&+\end{pmatrix}$. Choose the row or column with the most zeros.
+### Worked example 2: choose the row well
+Find $\det\begin{pmatrix}2&5&-1\\0&3&0\\4&7&6\end{pmatrix}$.
+Step 1. Row 2 has two zeros. Only the 3 counts, and its place has the sign $+$.
+Step 2. $\det=3\cdot\det\begin{pmatrix}2&-1\\4&6\end{pmatrix}=3(12+4)=48$.
+### Where the formula comes from
+Use linearity in every column to break $\det A$ into pieces with one entry from each column. A piece with two entries in the same row has parallel columns, so it is 0. What remains is one entry from each row and each column:
+$$\det A=\sum_{\sigma}\operatorname{sign}(\sigma)\,a_{\sigma(1)1}a_{\sigma(2)2}\cdots a_{\sigma(n)n},$$
+with one term for each of the $n!$ ways to place $n$ rooks on the board so that none attacks another. The sign is $+$ for an even number of swaps and $-$ for an odd number. If you group the terms by their entry in one row, you get the cofactor expansion. And if you exchange rows and columns, the same terms appear with the same signs, so $\det A^{\mathsf T}=\det A$.
+### Proof: the product rule
+If $\det A=0$, then $A$ is singular, so $AB$ is singular as well and both sides are 0. Otherwise look at $f(B)=\det(AB)/\det A$ as a function of the columns of $B$. The columns of $AB$ are $A\mathbf b_j$, so $f$ is linear in each column, it is 0 when two columns are equal, and $f(I)=1$. Only one function has these properties: the determinant. So $f(B)=\det B$.
+## Cramer's rule
+!thm Cramer's rule | If $\det A\ne0$, the solution of $A\mathbf x=\mathbf b$ has $x_i=\dfrac{\det A_i(\mathbf b)}{\det A}$, where $A_i(\mathbf b)$ is $A$ with column $i$ replaced by $\mathbf b$.
+### Proof: Cramer's rule
+$\mathbf b=x_1\mathbf a_1+\dots+x_n\mathbf a_n$. Put this in place of column $i$. All the parts $x_j\mathbf a_j$ with $j\neq i$ repeat another column and give 0. What remains is $x_i\det A$.
+### Worked example 3: only one unknown is wanted
+Find $y$ if $2x+y-z=3$, $x-y+2z=1$, $3x+2y+z=4$.
+Step 1. $\det A=\det\begin{pmatrix}2&1&-1\\1&-1&2\\3&2&1\end{pmatrix}=2(-1-4)-1(1-6)-1(2+3)=-10+5-5=-10$.
+Step 2. Replace column 2: $\det\begin{pmatrix}2&3&-1\\1&1&2\\3&4&1\end{pmatrix}=2(1-8)-3(1-6)-1(4-3)=-14+15-1=0$.
+Step 3. $y=0/(-10)=0$. Check: $2x-z=3$ and $x+2z=1$ give $x=\tfrac75$, $z=-\tfrac15$, and $3\cdot\tfrac75-\tfrac15=4$. Good.
+Cramer's rule is a beautiful formula and a terrible method for large systems: elimination is much faster. Its value is in proofs, and in seeing how a solution depends on the data.
+!thm The inverse by cofactors | $A^{-1}=\dfrac1{\det A}\operatorname{adj}A$, where $(\operatorname{adj}A)_{ij}=C_{ji}$ (notice the transpose).
+One consequence: if $A$ has whole-number entries and $\det A=\pm1$, then $A^{-1}$ has whole-number entries as well.
+### Worked example 4: the Vandermonde determinant
+Show that $\det\begin{pmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{pmatrix}=(b-a)(c-a)(c-b)$.
+Step 1. Subtract column 1 from the others: $\begin{pmatrix}1&0&0\\a&b-a&c-a\\a^2&b^2-a^2&c^2-a^2\end{pmatrix}$.
+Step 2. Expand along row 1 and take out the factors $b-a$ and $c-a$: $(b-a)(c-a)\det\begin{pmatrix}1&1\\b+a&c+a\end{pmatrix}$.
+Step 3. The last determinant is $(c+a)-(b+a)=c-b$. Done.
+So it is non-zero exactly when $a,b,c$ are different. In other words, through three points with different $x$-values there is exactly one parabola or line $y=p+qx+rx^2$.
+!warn Expanding a big determinant by cofactors is hopeless: a $20\times20$ one has $20!\approx2.4\times10^{18}$ products, which is about 77 years at a billion a second. Row reduction needs about 2700 multiplications.
+### Going deeper: counting with determinants
+Remove one row and the matching column from a certain matrix of a network, and its determinant counts something that seems to have nothing to do with volume. For a network with $n$ points, put the number of links of point $i$ at place $(i,i)$, and $-1$ at $(i,j)$ if $i$ and $j$ are linked. Cross out any one row and the same column. The determinant of the rest is the number of spanning trees: the ways to keep just enough links to hold everything together without a loop. For a triangle: $\det\begin{pmatrix}2&-1\\-1&2\end{pmatrix}=3$, and indeed there are 3 ways to leave out one link. This is Kirchhoff's theorem from 1847, found while he was studying electric circuits.
+!exam Mix the two methods. Make zeros in one column with row moves that cost nothing ($R_i+cR_j$), then expand along that column. If you see a common factor in a row, take it out and write it in front.
+>>>
+F: \det A=(-1)^{\text{swaps}}\prod\text{pivots} :: by row reduction
+F: \det A=\sum_ja_{ij}(-1)^{i+j}M_{ij} :: expansion along row $i$
+F: x_i=\dfrac{\det A_i(\mathbf b)}{\det A} :: Cramer's rule
+F: (b-a)(c-a)(c-b) :: the $3\times3$ Vandermonde determinant
+W: Doing $R_i\to2R_i-R_j$ and thinking that it costs nothing. The 2 in front of $R_i$ doubles the determinant.
+W: Forgetting the chessboard signs in a cofactor expansion.
+N: [1] Find $\det\begin{pmatrix}2&7&1\\0&3&5\\0&0&-4\end{pmatrix}$. = -24 ~ 0
+N: [2] Find $\det\begin{pmatrix}1&2&3\\4&5&6\\7&8&10\end{pmatrix}$. = -3 ~ 0
+A: $1(50-48)-2(40-42)+3(32-35)=2+4-9$.
+N: [2] Find $\det\begin{pmatrix}3&0&1\\2&0&5\\7&4&6\end{pmatrix}$. = -52 ~ 0
+A: Expand down column 2: the 4 is in row 3, column 2, with sign $-$, so $-4(15-2)$.
+C: [1] The cofactor sign in row 2, column 3 is | $+$ | *$-$ | $0$ | it depends on the entry | $(-1)^{2+3}=-1$.
+C: [2] You reduced $A$ with two swaps and got pivots $2,-1,3$. Then $\det A$ is | $6$ | *$-6$ | $4$ | $-4$ | Two swaps cancel, and the product is $-6$.
+N: [2] Find $\det\begin{pmatrix}0&0&2\\0&3&0\\4&0&0\end{pmatrix}$. = -24 ~ 0
+A: One swap of rows 1 and 3 gives $\operatorname{diag}(4,3,2)$.
+N: [2] Find $\det\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$. = 1 ~ 0
+A: Two swaps bring it to $I$.
+N: [3] Find $\det\begin{pmatrix}1&1&1&1\\1&2&2&2\\1&2&3&3\\1&2&3&4\end{pmatrix}$. = 1 ~ 0
+A: Subtract each row from the next, starting at the bottom. The result is triangular with 1s on the diagonal.
+N: [2] Use Cramer's rule to find $x$: $5x+2y=1$, $3x+4y=9$. = -1 ~ 0
+A: $\det A=14$ and $\det\begin{pmatrix}1&2\\9&4\end{pmatrix}=-14$.
+X: [2] Use Cramer's rule to find $x$: $ax+y=1$, $x+ay=2$. (in a) = (a-2)/(a^2-1)
+N: [3] Find $\det\begin{pmatrix}1&1&1\\2&3&5\\4&9&25\end{pmatrix}$. = 6 ~ 0
+A: It is a Vandermonde determinant: $(3-2)(5-2)(5-3)$.
+X: [3] Find $\det\begin{pmatrix}x&1&1\\1&x&1\\1&1&x\end{pmatrix}$ as a polynomial in $x$. (in x) = x^3 - 3*x + 2
+A: It factorises as $(x-1)^2(x+2)$. For $x=1$ all rows are equal, and for $x=-2$ the rows add up to zero.
+C: [2] A $3\times3$ determinant is 10. Row 2 is replaced by $R_2+4R_3$, and then row 1 is multiplied by 3. The new determinant is | $10$ | *$30$ | $120$ | $270$ | The first move changes nothing and the second gives a factor 3.
+N: [3] $A=\begin{pmatrix}1&2&0\\0&1&3\\2&0&1\end{pmatrix}$. Find the entry of $A^{-1}$ in row 1, column 2, to 3 significant figures. = -0.1538 ~ 0.001
+A: $\det A=1(1)-2(0-6)=13$, and $C_{21}=-(2\cdot1-0\cdot0)=-2$, so the entry is $-\tfrac2{13}$.
+N: [3] A square network has four points and the four links $1$–$2$–$3$–$4$–$1$. Use $\det\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}$ to count its spanning trees. = 4 ~ 0
+A: $2(4-1)+1(-2)=4$: leave out any one of the four links.
+C: [2] $A$ has whole-number entries. $A^{-1}$ has only whole-number entries exactly when | $\det A\neq0$ | $\det A=1$ | *$\det A=\pm1$ | $A$ is triangular | If both are whole, $\det A\det A^{-1}=1$ is a product of whole numbers. The other direction uses the adjugate.
+N: [3] Each row of a $4\times4$ matrix adds up to 0. What is its determinant? = 0 ~ 0
+A: $A(1,1,1,1)=\mathbf 0$, so $A$ is singular.
+Q: [3] Show that $\det\begin{pmatrix}1&a&b+c\\1&b&c+a\\1&c&a+b\end{pmatrix}=0$ without expanding.
++ adds column 2 to column 3 :: add|column 2|column 3
++ column 3 is now $(a+b+c)(1,1,1)$ :: a+b+c|a + b + c
++ it is a multiple of column 1, so the determinant is 0 :: multiple|same as column 1|parallel|proportional
+A: Add column 2 to column 3. This does not change the determinant. Column 3 is now $(a+b+c)$ in every place, a multiple of column 1. So the columns are dependent and the determinant is 0.
+Q: [4] Let $D_n$ be the determinant of the $n\times n$ matrix with 2 on the diagonal, $-1$ next to it on both sides, and 0 elsewhere. Show that $D_n=2D_{n-1}-D_{n-2}$ and find $D_n$.
++ expands along the first row: $2D_{n-1}+1\cdot(\dots)$ :: first row|expand|2 D_{n-1}|2D
++ the second minor has $-1$ alone in its first column and gives $D_{n-2}$ :: D_{n-2}|D(n-2)|second minor
++ $D_1=2$, $D_2=3$ :: D_1 = 2|D1 = 2|2, 3|D_2 = 3
++ $D_n=n+1$ :: n+1|n + 1
+A: Expanding along the first row: $D_n=2D_{n-1}-(-1)M_{12}$. In $M_{12}$ the first column is $(-1,0,\dots,0)$, so $M_{12}=-D_{n-2}$. Then $D_n=2D_{n-1}-D_{n-2}$, which says $D_n-D_{n-1}=D_{n-1}-D_{n-2}$: the steps are all equal. With $D_1=2$ and $D_2=3$ the step is 1, so $D_n=n+1$.
+Q: [3] Prove that a triangular matrix has the product of its diagonal entries as its determinant.
++ expands along the first column (or row) :: expand|first column|first row
++ only one term is not zero: $a_{11}$ times a smaller triangular determinant :: a11|a_11|smaller|only one
++ repeats, or uses induction :: induction|repeat|again
+A: Let $A$ be upper triangular. Down the first column only $a_{11}$ can be non-zero, so $\det A=a_{11}M_{11}$, and $M_{11}$ is the determinant of a smaller upper triangular matrix. By induction it is $a_{22}\cdots a_{nn}$. So $\det A=a_{11}a_{22}\cdots a_{nn}$. For a lower triangular matrix use the first row.
