@@ -1673,7 +1673,8 @@
   }
 
   function extractFinalParagraph(answer) {
-    var paras = splitEssayParagraphs(answer);
+    var hasBlankParagraphs = /\n\s*\n/.test(String(answer || ""));
+    var paras = hasBlankParagraphs ? splitEssayParagraphs(answer) : [String(answer || "").replace(/\n+/g, " ").trim()];
     if (paras.length >= 2) return paras[paras.length - 1];
     var single = paras[0] || "";
     if (!single) return "";
@@ -1767,9 +1768,8 @@
     var weighing = /\b(?:outweigh\w*|offset\w*|greater than|more important than|even though|despite|although|however|on the other hand|whereas)\b/i.test(finalP) ||
       (/\bshort[\s-]+term\b/i.test(finalP) && /\blong[\s-]+term\b/i.test(finalP)) ||
       /\bwhile\b[^.!?;]{4,110}\b(?:cost\w*|expensive|fee\w*|time|delay\w*|risk\w*|drawback\w*|disadvantage\w*|limit\w*|interest|overdraft|training|capital|burden|loss|strain)\b/i.test(finalP);
-    var weighsBoth = (contrastFinal || weighing) && drawback && benefit;
-
-    var causalMarker = /\b(?:because|since|so|therefore|as a result|which means|this means|given\s+(?:that|the|its|their)|as\s+(?:the|it|this|they|there|demand|sales|costs?))\b/i.test(finalP);
+    var causalMarker = /\b(?:because|since|so|therefore|as a result|which means|this means|given\s+(?:that|the|its|their)|as\s+(?:the|it|this|they|there|demand|sales|costs?)|as(?!\s+(?:well|such|long|soon|many|much|far)\b))\b/i.test(String(finalP).replace(/\bas\s+(?:well|long|soon|many|much|far)\s+as\b/ig, " "));
+    var weighsBoth = ((contrastFinal || weighing) && drawback && benefit) || (weighing && causalMarker);
     var caseCheck = detectCaseContext(finalP, opts.effectiveAppWords || []);
     var number = /(?:\$\s*\d[\d,.]*(?:k|m|million)?|\b\d+(?:\.\d+)?%|\b\d+(?:\.\d+)?:1\b|\b\d[\d,]*\s*(?:units?|million)\b)/i.test(finalP);
     /* Context means THIS case: a figure counts when the answer applies this
@@ -1788,6 +1788,7 @@
      * elsewhere does not zero a justified recommendation. */
     var ao3Gate = opts.ao3Score;
     if (!ao3Gate && finalWords >= 15 && hasClearBusinessConsequenceChain(finalP).passed) ao3Gate = 1;
+    if (!ao3Gate && clearDecision && weighing && causalMarker) ao3Gate = 1;
     if (ao3Gate === 0 || (marks === 12 && opts.ao2Score === 0)) {
       return { score: 0, max: max, quote: "", feedback: "AO4 score: 0/" + max + " (Level 1 Gate: AO3 analysis and case application required before earning evaluation marks)." };
     }
