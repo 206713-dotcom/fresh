@@ -112,7 +112,7 @@ Fit $y=c+mx$ to $(0,1)$, $(1,3)$, $(2,4)$, $(3,4)$.
 Step 1. $A^{\mathsf T}A=\begin{pmatrix}n&\sum x\\\sum x&\sum x^2\end{pmatrix}=\begin{pmatrix}4&6\\6&14\end{pmatrix}$ and $A^{\mathsf T}\mathbf b=\begin{pmatrix}\sum y\\\sum xy\end{pmatrix}=\begin{pmatrix}12\\23\end{pmatrix}$.
 Step 2. $4c+6m=12$ and $6c+14m=23$. From the first, $c=3-1.5m$. Then $18-9m+14m=23$, so $m=1$ and $c=1.5$.
 Step 3. The line is $y=1.5+x$. The errors are $-0.5,\,0.5,\,0.5,\,-0.5$. They add up to 0, and so do the errors multiplied by $x$: $0+0.5+1-1.5=0$. That is the right angle.
-!fig {"t":"scatter","h":420,"x":60,"y":20,"w":840,"h2":380,"u":80,"ox":290,"oy":350,"pts":[[0,1],[1,3],[2,4],[3,4]],"axes":true,"line":[1,1.5],"res":true,"sq":true,"end":6} | The line y = 1.5 + x. The total area of the squares is 1. No other line has less.
+!fig {"t":"scatter","h":420,"w":960,"u":78,"ox":330,"oy":385,"pts":[[0,1],[1,3],[2,4],[3,4]],"axes":1e9,"line":[1,1.5],"res":true,"sq":true,"end":6} | The line y = 1.5 + x. The total area of the squares is 1. No other line has less.
 ### Proof: the calculus way gives the same equations
 Let $E(c,m)=\sum(y_i-c-mx_i)^2$. At the smallest value both partial derivatives are zero: $\sum(y_i-c-mx_i)=0$ and $\sum x_i(y_i-c-mx_i)=0$. These are the two rows of $A^{\mathsf T}(\mathbf b-A\mathbf x)=\mathbf 0$. The right angle and the derivative say the same thing.
 ## Not only lines
@@ -418,7 +418,7 @@ Step 2. The eigenvectors are $(\varphi,1)$ and $(\psi,1)$. The start is $\begin{
 Step 3. After $k$ steps, read the second entry: $F_k=\dfrac{\varphi^k-\psi^k}{\sqrt5}$.
 Step 4. Check: $F_{10}=(122.992-0.008)/2.236=55$.
 A formula full of $\sqrt5$ that always gives whole numbers. And since $|\psi|<1$, the second part dies away: $F_k$ is simply $\varphi^k/\sqrt5$ rounded to the nearest whole number, and $F_{k+1}/F_k\to\varphi$, the golden ratio.
-!fig {"t":"plane","h":430,"u":50,"ox":200,"oy":370,"grid":false,"lines":[{"d":[1.618,1],"col":"gold","dash":[9,7]}],"vecs":[{"v":[1,0],"lab":"(1,0)","col":"dim","t":0.4,"ly":18},{"v":[1,1],"lab":"(1,1)","col":"blue","t":1.2},{"v":[2,1],"lab":"(2,1)","col":"green","t":2,"side":-1},{"v":[3,2],"lab":"(3,2)","col":"rose","t":2.8},{"v":[5,3],"lab":"(5,3)","col":"gold2","t":3.6,"side":-1},{"v":[8,5],"lab":"(8,5)","col":"lime","t":4.4}],"end":6.5} | Pairs of Fibonacci numbers, and the line of the eigenvector (φ, 1). Each step lands on the other side of the line, and nearer to its direction.
+!fig {"t":"plane","h":430,"u":50,"ox":200,"oy":370,"grid":false,"lines":[{"d":[1.618,1],"col":"gold","dash":[9,7]}],"vecs":[{"v":[1,0],"lab":"(1,0)","col":"dim","t":0.4,"ly":18},{"v":[1,1],"lab":"(1,1)","col":"blue","t":1.2,"side":-1},{"v":[2,1],"lab":"(2,1)","col":"green","t":2},{"v":[3,2],"lab":"(3,2)","col":"rose","t":2.8,"side":-1},{"v":[5,3],"lab":"(5,3)","col":"gold2","t":3.6},{"v":[8,5],"lab":"(8,5)","col":"lime","t":4.4,"side":-1}],"end":6.5} | Pairs of Fibonacci numbers, and the line of the eigenvector (φ, 1). Each step lands on the other side of the line, and nearer to its direction.
 ## When there are not enough eigenvectors
 ### Worked example 4: a matrix that refuses
 Can $S=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ be diagonalised?

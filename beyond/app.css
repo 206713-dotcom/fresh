@@ -612,7 +612,7 @@ main#view:focus, main#view:focus-visible { outline: none; }
 .rk-t .chip { min-width: 44px; min-height: 44px; justify-content: center; color: var(--p-ink); border-color: var(--p-line); background: #fff; } .rk-t .chip.is-on { background: var(--p-ink); color: var(--lime); border-color: var(--p-ink); }
 .mt-ans { display: inline-grid; margin: 4px 0 10px; } .mt-ans input.is-right { border-color: var(--leaf); background: #eef7e6; } .mt-ans input.is-wrong { border-color: #b9483c; background: #fbeeea; }
 @media (max-width: 700px) { .mt-in { grid-template-columns: repeat(var(--mc), minmax(0, 64px)); padding: 8px 9px; } .el-op b { min-width: 100%; } }
-.la-fig { position: relative; margin: 8px 0 14px; grid-column: full; } .la-fig canvas { display: block; width: 100%; border-radius: 16px; background: #0e221b; } .la-fig figcaption { font: 400 15px/1.5 var(--ui); color: var(--p-ink-2); padding: 8px 4px 0; }
+.la-fig { position: relative; margin: 8px 0 14px; grid-column: full; column-span: all; } .wex .la-fig { grid-column: 1 / -1; } .la-fig canvas { display: block; width: 100%; border-radius: 16px; background: #0e221b; } .la-fig figcaption { font: 400 15px/1.5 var(--ui); color: var(--p-ink-2); padding: 8px 4px 0; }
 .la-play { position: absolute; right: 12px; top: 12px; min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid rgba(228, 238, 178, .45); background: rgba(10, 25, 20, .82); color: var(--lime); font: 500 14px var(--ui); cursor: pointer; } .la-play span { font-size: 11px; margin-right: 4px; } .la-fig.is-run .la-play { opacity: .25; }
 @media (pointer: coarse) { .la-play { min-height: 44px; } }
 
