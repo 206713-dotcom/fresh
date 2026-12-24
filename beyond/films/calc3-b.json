@@ -1400,7 +1400,7 @@
      "kind": "title",
      "title": "Vector fields",
      "sub": "An arrow at every point",
-     "say": "Wind, water and gravity are not numbers but arrows that change from place to place. Today we draw such vector fields, recognise gradient fields, and follow fields along their flow lines."
+     "say": "Look at a weather map with lots of little arrows on it. Each one shows you which way the wind's blowing there, and how hard. That's a vector field. An arrow at every place."
     },
     {
      "kind": "field",
@@ -1417,7 +1417,8 @@
      "show": [
       "flow"
      ],
-     "say": "The rotation field, minus y comma x. Each arrow is perpendicular to the position vector and as long as the distance from the origin, so particles carried along circle counterclockwise."
+     "say": "Here's one that goes round. Drop a leaf in, and it goes round in a circle. The further out it is, the faster it goes. Like a roundabout in a playground.",
+     "h": "Round and round"
     },
     {
      "kind": "field",
@@ -1435,7 +1436,8 @@
       "curve cos(t);sin(t) 0 6.2832",
       "curve 1.5*cos(t);1.5*sin(t) 0 6.2832"
      ],
-     "say": "Two flow lines of the rotation field: the circles of radius one and one and a half. Along each, x equals a cos t minus b sin t, and y equals a sin t plus b cos t."
+     "say": "If you follow one leaf, you get a flow line. Here they're circles. At every moment, it's going the way its arrow points. So a flow line's just a differential equation that you can see.",
+     "h": "Follow one leaf"
     },
     {
      "kind": "field",
@@ -1452,7 +1454,8 @@
      "show": [
       "flow"
      ],
-     "say": "The radial field x comma y points straight away from the origin, with length equal to the distance. Particles stream outward along rays, faster and faster."
+     "say": "This one goes straight out from the middle. Every arrow's as long as its distance from the centre. So things get faster and faster as they leave.",
+     "h": "Straight out"
     },
     {
      "kind": "field",
@@ -1469,7 +1472,8 @@
      "show": [
       "flow"
      ],
-     "say": "A shear field, y comma zero. Every arrow is horizontal, pointing right above the x axis and left below it, like layers of fluid sliding past one another."
+     "say": "Here everything goes sideways. Fast at the top, and the other way at the bottom. Think of a pack of cards, when you push the top one. Remember this picture, because there's a surprise in it later.",
+     "h": "Sliding layers"
     },
     {
      "kind": "field",
@@ -1483,7 +1487,8 @@
       0.5,
       3
      ],
-     "say": "The inverse-square field of a mass just below this window, at the origin. Every arrow points towards the mass, and its length falls off like one over distance squared."
+     "say": "And this is gravity. There's a planet, just below the picture. Everything points at it. And close to it, the arrows are much longer. One over the distance squared.",
+     "h": "Gravity"
     },
     {
      "kind": "contour",
@@ -1500,7 +1505,8 @@
      "show": [
       "gradients"
      ],
-     "say": "Level curves of x squared plus four y squared, with its gradient field. The arrows cross the ellipses at right angles, point uphill, and are longest where the ellipses crowd together."
+     "say": "Some fields come from a hill. At every point, draw the steepest way up. That's a gradient field. The arrows go straight across the rings.",
+     "h": "Arrows from a hill"
     },
     {
      "kind": "contour",
@@ -1518,7 +1524,8 @@
       "point 1 1",
       "gradient 1 1"
      ],
-     "say": "At the point one, one the gradient is two, eight. It is perpendicular to the ellipse through that point, and its length, root sixty-eight, is the fastest rate of increase."
+     "say": "Take the point one, one. The arrow there's two, eight. It's at right angles to the ring. And its length tells you how steep it is there.",
+     "h": "One arrow"
     },
     {
      "kind": "equation",
@@ -1527,7 +1534,8 @@
       "P_y=f_{xy}=f_{yx}=Q_x\\quad(\\text{Clairaut})",
       "\\langle-y,x\\rangle:\\ P_y=-1\\ne1=Q_x"
      ],
-     "say": "If a continuously differentiable field is a gradient, Clairaut's theorem forces P sub y to equal Q sub x. The rotation field fails this test, so it has no potential."
+     "say": "If I give you some arrows, do they come from a hill? Here's a quick test. The slope of P in y has to match the slope of Q in x. For the roundabout, one's minus one, and the other's one. So no.",
+     "h": "Does it come from a hill?"
     },
     {
      "kind": "equation",
@@ -1536,7 +1544,20 @@
       "f=x^2y+x+g(y),\\quad f_y=x^2+g'(y)",
       "g'(y)=3y^2\\ \\Rightarrow\\ f=x^2y+x+y^3"
      ],
-     "say": "This field passes the test. Integrate the first component in x, allow a function of y as the constant, and match the second component. The potential is x squared y plus x plus y cubed."
+     "say": "This one passes. So let's find its hill. Integrate the first part in x. You get a constant, but it could have y's in it. So use the second part to find them. There it is.",
+     "h": "Find the hill"
+    },
+    {
+     "k": "q",
+     "q": "Is $\\mathbf F=\\langle y,\\ x\\rangle$ a gradient field?",
+     "qn": "Is y, x a gradient field?",
+     "a": "Yes: $f=xy$",
+     "m": 1,
+     "w": [
+      "$P_y=1=Q_x$",
+      "$\\nabla(xy)=\\langle y,x\\rangle$"
+     ],
+     "an": "Yes, it is. Both slopes are one, so it passes. And it comes from x y."
     },
     {
      "kind": "field",
@@ -1555,7 +1576,8 @@
       "curve -exp(t);-exp(-t) -1 1",
       "curve 2*exp(t);-exp(-t) -1 0.4"
      ],
-     "say": "The saddle field x comma minus y. Its flow lines are x equals a e to the t and y equals b e to the minus t, so they run along the hyperbolas x y equals a constant."
+     "say": "Here things come in from the top and the bottom, and go out at the sides. The flow lines are hyperbolas. x times y never changes along one of them.",
+     "h": "In and out"
     },
     {
      "kind": "contour",
@@ -1572,7 +1594,8 @@
      "show": [
       "gradients"
      ],
-     "say": "Equipotentials of x y are hyperbolas with the axes as asymptotes. Its gradient field y comma x crosses them at right angles, and its field lines are the hyperbolas x squared minus y squared equals constant."
+     "say": "The hill x y has hyperbolas for its rings. And the arrows cross them at right angles, all over. So you get two families of curves, and they always meet square. Electric fields look like that.",
+     "h": "Rings and arrows"
     },
     {
      "kind": "compare",
@@ -1592,7 +1615,8 @@
        "locally $\\nabla\\theta$; no global potential (5.3)"
       ]
      },
-     "say": "On the left, the rotation field fails the test and is not conservative. On the right, the angle field passes it on the punctured plane, yet the hole at the origin prevents a global potential."
+     "say": "On the left, it fails the test, so there's no hill. On the right, it passes the test, and there's still no hill. How's that possible? There's a hole in the middle. We'll get to that very soon.",
+     "h": "A trap"
     }
    ]
   },
@@ -1604,7 +1628,7 @@
      "kind": "title",
      "title": "Line integrals",
      "sub": "Mass, work and flux along a curve",
-     "say": "An ordinary integral adds things up along an interval. Today we add things up along a curve: the mass of a wire, the work done by a force, and the flow across a fence."
+     "say": "You carry a shopping bag home. How much work does it take? If the hill keeps changing, so does the effort. So chop the walk into little steps, and add them up. That's a line integral."
     },
     {
      "kind": "list",
@@ -1614,7 +1638,8 @@
       "Work of a force: $\\sum\\mathbf F(\\mathbf r(t_i^*))\\cdot\\Delta\\mathbf r_i$",
       "Flux across $C$: $\\sum\\mathbf F\\cdot\\mathbf n\\,\\Delta s_i$"
      ],
-     "say": "Every line integral starts the same way. Cut the curve into short arcs, multiply a value on each arc by a small length or a small displacement, add, and let the arcs shrink."
+     "say": "It's always the same start. Cut the path into tiny bits. If it's a wire, multiply the density by the length. If it's a force, dot it with the step. Then add up.",
+     "h": "Little steps"
     },
     {
      "kind": "equation",
@@ -1622,7 +1647,8 @@
       "\\int_C f\\,ds=\\int_a^b f(\\mathbf r(t))\\,\\lVert\\mathbf r'(t)\\rVert\\,dt",
       "\\int_C\\mathbf F\\cdot d\\mathbf r=\\int_a^b\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)\\,dt"
      ],
-     "say": "With a parametrisation, arc length ds becomes the speed times dt, and the displacement d r becomes r prime of t times dt. Both line integrals become ordinary integrals in t."
+     "say": "To work one out, you need a clock. Say where you are at time t. The length of a step is speed times dt. The step itself is velocity times dt. Now it's just an ordinary integral.",
+     "h": "Put it on a clock"
     },
     {
      "kind": "space",
@@ -1636,7 +1662,8 @@
      "show": [
       "tangent 1.5"
      ],
-     "say": "One turn of the helix cos t, sin t, t, with a tangent vector drawn. Its speed is the square root of two everywhere, so ds is root two times dt."
+     "say": "This is a spring made of wire. The speed's root two, all the way. So one turn is two pi, times root two. If the wire was thicker in places, you'd put the density in as well.",
+     "h": "A spring"
     },
     {
      "kind": "field",
@@ -1653,7 +1680,8 @@
      "show": [
       "curve t;t 0 1"
      ],
-     "say": "The field y squared, x, with the straight segment from the origin to one one. Along this path the work comes to five sixths."
+     "say": "Here's a force that changes from place to place. Go from the corner to one, one, in a straight line. The work comes to five sixths.",
+     "h": "Straight there"
     },
     {
      "kind": "field",
@@ -1670,7 +1698,8 @@
      "show": [
       "curve t;t^2 0 1"
      ],
-     "say": "The same field and the same endpoints, but now along the parabola y equals x squared. The work is thirteen fifteenths: a different path gives a different answer."
+     "say": "Now go between the same two points, but along a curve. It's thirteen fifteenths. That's different! It's the same start, and the same finish.",
+     "h": "Go round"
     },
     {
      "kind": "equation",
@@ -1678,7 +1707,19 @@
       "\\text{segment: }\\int_0^1(t^2+t)\\,dt=\\tfrac56",
       "\\text{parabola: }\\int_0^1(t^4+2t^2)\\,dt=\\tfrac{13}{15}"
      ],
-     "say": "Here are the two computations side by side. In general work depends on the path. Fields where it never does are the conservative fields of the next lecture."
+     "say": "Here are the two of them. For the first, put y equal to t. For the second, y is t squared, and dy is two t dt. So for most forces, it matters which way you go.",
+     "h": "Side by side"
+    },
+    {
+     "k": "q",
+     "q": "Find $\\displaystyle\\int_C\\langle y,\\ 0\\rangle\\cdot d\\mathbf r$ along $\\langle t,t\\rangle$, $0\\le t\\le1$.",
+     "qn": "Find the work done by y, nought, along t, t, from nought to one.",
+     "a": "$\\tfrac12$",
+     "m": 1,
+     "w": [
+      "$\\int_0^1t\\,dt$"
+     ],
+     "an": "It's a half. On the path y is t, and dx is dt. So integrate t, from nought to one."
     },
     {
      "kind": "field",
@@ -1695,7 +1736,8 @@
      "show": [
       "curve cos(t);sin(t) 0 6.2832"
      ],
-     "say": "The rotation field minus y, x, and the unit circle traversed anticlockwise. The arrows run along the circle, so the circulation is two pi, the length of the circle."
+     "say": "Walk once round a circle, in the roundabout wind. It's behind you all the way. So you just add up the length. Two pi. That's called circulation.",
+     "h": "With the wind"
     },
     {
      "kind": "field",
@@ -1712,7 +1754,8 @@
      "show": [
       "curve cos(t);sin(t) 0 6.2832"
      ],
-     "say": "Now the radial field x, y and the same circle. The arrows cross the circle at right angles: this field does no work around it, but its outward flux is two pi."
+     "say": "Now the wind that blows outwards. It never helps you, because it's always from the side. So there's no work. But plenty of it goes through the circle. That's called flux.",
+     "h": "Straight through"
     },
     {
      "kind": "equation",
@@ -1720,7 +1763,8 @@
       "\\mathbf n=\\frac{\\langle y',\\,-x'\\rangle}{\\lVert\\mathbf r'\\rVert}",
       "\\int_C\\mathbf F\\cdot\\mathbf n\\,ds=\\int_C P\\,dy-Q\\,dx"
      ],
-     "say": "The right-hand normal turns the tangent clockwise through a right angle. For an anticlockwise closed curve it points outward, and the flux becomes P dy minus Q dx."
+     "say": "To measure what goes through, turn your walking direction by a right angle, clockwise. If you're going round the other way from a clock, that points out. So flux is P dy, minus Q dx.",
+     "h": "Which way's out?"
     },
     {
      "kind": "compare",
@@ -1740,7 +1784,8 @@
        "changes sign if $C$ is reversed"
       ]
      },
-     "say": "Work adds up the tangential component of the field, flux adds up the normal component. Both change sign when the curve is reversed, while an arc length integral does not."
+     "say": "So there are two questions you can ask about a field and a path. How much goes along it? How much goes across it? Walk the other way, and both change sign.",
+     "h": "Along or across"
     },
     {
      "kind": "steps",
@@ -1750,7 +1795,8 @@
       "Replace $ds$ by $\\lVert\\mathbf r'\\rVert\\,dt$ or $d\\mathbf r$ by $\\mathbf r'\\,dt$",
       "Integrate in $t$; add the pieces"
      ],
-     "say": "The recipe: parametrise the curve and note its direction, substitute for x, y and z, replace ds or d r, integrate in t, and add up the smooth pieces."
+     "say": "Put a clock on the path, and mind which way it goes. Swap in for x and y. Turn ds into speed, or dr into velocity. If there's a corner, do each piece by itself.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1762,7 +1808,7 @@
      "kind": "title",
      "title": "Conservative fields",
      "sub": "The fundamental theorem for line integrals",
-     "say": "For some fields the work done depends only on where you start and where you finish. Today we find out which fields these are, and why a hole in the domain can spoil everything."
+     "say": "Climb a mountain by the steep path, or by the long winding one. Either way, you end up just as high. Some forces work like that. They don't care how you got there. Which ones?"
     },
     {
      "kind": "contour",
@@ -1779,7 +1825,8 @@
      "show": [
       "gradients"
      ],
-     "say": "Level curves of f equals x squared y plus y cubed, with its gradient arrows. Each arrow crosses the level curves at right angles and points uphill."
+     "say": "If the arrows come from a hill, then the work you get is just how much you've climbed. Here's a hill, and its arrows.",
+     "h": "Arrows from a hill"
     },
     {
      "kind": "field",
@@ -1797,7 +1844,8 @@
       "curve 1+t;t 0 1",
       "curve 1+t;t^2*exp(t-1) 0 1"
      ],
-     "say": "That gradient field, with two different paths from one zero to two one. Along both of them the work is five, the change in f between the endpoints."
+     "say": "Here are two quite different ways to get from one place to another. The work's five along both. It's the height at the end, minus the height at the start.",
+     "h": "Two paths, one answer"
     },
     {
      "kind": "equation",
@@ -1805,7 +1853,19 @@
       "\\frac{d}{dt}f(\\mathbf r(t))=\\nabla f(\\mathbf r(t))\\cdot\\mathbf r'(t)",
       "\\int_C\\nabla f\\cdot d\\mathbf r=f(B)-f(A)"
      ],
-     "say": "The proof is one line. By the chain rule the integrand is the derivative of f along the curve, so the ordinary fundamental theorem gives f at the end minus f at the start."
+     "say": "Why does that work? Along the path, gradient dot velocity is how fast your height's changing. Add up all the changes, and you've got the total change. It's the fundamental theorem again, on a bendy road.",
+     "h": "Why?"
+    },
+    {
+     "k": "q",
+     "q": "$f=x^2+y^3$. Find $\\displaystyle\\int_C\\nabla f\\cdot d\\mathbf r$ from $(0,0)$ to $(2,1)$.",
+     "qn": "f is x squared plus y cubed. Find the work done by its gradient, from the origin to two, one.",
+     "a": "$5$",
+     "m": 1,
+     "w": [
+      "$f(2,1)-f(0,0)=4+1-0$"
+     ],
+     "an": "It's five. You don't need the path. It's just f at the end, minus f at the start."
     },
     {
      "kind": "list",
@@ -1815,7 +1875,8 @@
       "$\\oint_C\\mathbf F\\cdot d\\mathbf r=0$ for every closed $C$ in $D$",
       "($D$ open and connected, $\\mathbf F$ continuous)"
      ],
-     "say": "On an open connected domain, three conditions are the same: having a potential, path independence, and zero circulation around every closed curve."
+     "say": "So these three say the same thing. It comes from a hill. The path doesn't matter. And if you go round in a loop, you get nought. If you've got one, you've got them all.",
+     "h": "Three ways to say it"
     },
     {
      "kind": "equation",
@@ -1823,7 +1884,8 @@
       "f(x,y)=\\int_{\\mathbf p_0}^{(x,y)}\\mathbf F\\cdot d\\mathbf r",
       "\\frac{f(x+h,y)-f(x,y)}{h}=\\frac1h\\int_0^hP(x+u,y)\\,du\\to P(x,y)"
      ],
-     "say": "To build a potential from path independence, integrate from a base point. A short horizontal step at the end shows that the x derivative of f is P."
+     "say": "If the path doesn't matter, you can build the hill yourself. Pick a place to start, and call that nought. The height anywhere else is the work it takes to get there.",
+     "h": "Build the hill"
     },
     {
      "kind": "equation",
@@ -1831,7 +1893,8 @@
       "\\mathbf F=\\nabla f\\ \\Rightarrow\\ P_y=f_{xy}=f_{yx}=Q_x",
       "\\text{in space: }\\nabla\\times\\mathbf F=\\mathbf 0"
      ],
-     "say": "A quick test. If F is a gradient, Clairaut's theorem forces P sub y to equal Q sub x. In space, all three components of the curl must vanish."
+     "say": "You don't want to check every path. So use the quick test. The slopes have to match. In three dimensions, there are three pairs to check. That's the curl.",
+     "h": "The quick test"
     },
     {
      "kind": "steps",
@@ -1842,7 +1905,8 @@
       "Match $f_z=R$ to find $h$",
       "Fix the constant and check $\\nabla f=\\mathbf F$"
      ],
-     "say": "To find a potential in practice: test the field, integrate P in x with an unknown function of the other variables, match the other components one at a time, then fix the constant and check."
+     "say": "To find the hill, integrate the first part. What you add on can have the other letters in it. Match it with the second part, and then the third. At the end, differentiate, to be sure.",
+     "h": "Find the hill"
     },
     {
      "kind": "field",
@@ -1859,7 +1923,8 @@
      "show": [
       "curve cos(t);sin(t) 0 6.2832"
      ],
-     "say": "The vortex field on the plane with the origin removed. It passes the test everywhere, yet its circulation around the unit circle is two pi, not zero."
+     "say": "Now for that strange one. It goes round a hole. The test says it's fine, everywhere you look. But walk round once, and you get two pi, not nought. You've climbed, and you're back where you started.",
+     "h": "Something strange"
     },
     {
      "kind": "compare",
@@ -1879,7 +1944,8 @@
        "the vortex: closed but not a gradient"
       ]
      },
-     "say": "On simply connected domains, such as the plane or space with one point removed, the test is enough. Around a hole, like the punctured plane or the space around a wire, it is not."
+     "say": "It's like a spiral staircase. Each step looks fine. But go round the pole, and you're on the next floor. If there's no hole to go round, the test's enough. If there is one, it isn't.",
+     "h": "It's the hole"
     },
     {
      "kind": "equation",
@@ -1888,7 +1954,8 @@
       "\\mathbf F=-\\nabla U:\\ \\int_C\\mathbf F\\cdot d\\mathbf r=U(t_0)-U(t_1)",
       "\\tfrac12m\\lVert\\mathbf r'\\rVert^2+U(\\mathbf r)=\\text{const}"
      ],
-     "say": "Work equals the gain in kinetic energy. For a conservative force it also equals the loss of potential energy, so kinetic plus potential energy stays constant: conservation of energy."
+     "say": "This is why energy's conserved. For these forces, what you gain in speed, you lose in height. The total never changes. So a roller coaster can't go higher than where it started.",
+     "h": "Why it matters"
     }
    ]
   },
@@ -1900,7 +1967,7 @@
      "kind": "title",
      "title": "Green's theorem",
      "sub": "Circulation around the edge, rotation inside",
-     "say": "Green's theorem connects a line integral around a closed curve with a double integral over the region inside. It is the fundamental theorem of calculus for regions in the plane."
+     "say": "There's a little tool with a wheel on it. You run it round the edge of a shape on a map, and it tells you the area inside. It never goes inside! How does it know? Green's theorem."
     },
     {
      "kind": "field",
@@ -1917,7 +1984,8 @@
      "show": [
       "curve cos(t);sin(t) 0 6.2832"
      ],
-     "say": "The rotation field minus y, x has scalar curl two everywhere. Its circulation around the unit circle is two pi, which is two times the area of the disc."
+     "say": "Take the roundabout wind. Walk round the edge, and you get two pi. Now look inside. It's spinning at two, everywhere, and the area's pi. Two times pi. That isn't a coincidence.",
+     "h": "Spin inside"
     },
     {
      "kind": "equation",
@@ -1925,7 +1993,8 @@
       "\\oint_{\\partial D}P\\,dx+Q\\,dy=\\iint_D\\left(Q_x-P_y\\right)dA",
       "P,Q\\in C^1\\text{ near }D,\\ \\ \\partial D\\text{ positively oriented}"
      ],
-     "say": "The statement: circulation around the boundary equals the double integral of Q sub x minus P sub y, provided P and Q are continuously differentiable on the whole region and the boundary keeps the region on the left."
+     "say": "So this is what it says. What you collect round the edge is the same as all the spin inside, added up. Keep the shape on your left as you walk.",
+     "h": "Edge and inside"
     },
     {
      "kind": "region",
@@ -1936,7 +2005,8 @@
       1
      ],
      "show": "strips-x",
-     "say": "A region between y equals x squared and y equals x, cut into vertical strips. Integrating P sub y up each strip gives P on the top curve minus P on the bottom curve."
+     "say": "Why's it true? Cut the shape into strips. On each one, add up a slope from the bottom to the top. That's just the top minus the bottom.",
+     "h": "Slice it"
     },
     {
      "kind": "equation",
@@ -1944,7 +2014,8 @@
       "\\iint_D P_y\\,dA=\\int_a^b\\big[P(x,g_2(x))-P(x,g_1(x))\\big]dx",
       "\\oint_{\\partial D}P\\,dx=\\int_a^b\\big[P(x,g_1(x))-P(x,g_2(x))\\big]dx"
      ],
-     "say": "Around the boundary, the bottom curve is traversed left to right and the top curve right to left, while vertical sides contribute nothing. So the integral of P dx is minus the double integral of P sub y."
+     "say": "Now walk round the edge. Along the bottom, you're going right. Along the top, you're coming back. So it's bottom minus top. The same thing, with a minus sign.",
+     "h": "Same thing round the edge"
     },
     {
      "kind": "region",
@@ -1955,7 +2026,20 @@
       1
      ],
      "show": "strips-y",
-     "say": "The same region in horizontal strips. Integrating Q sub x across each strip, and going up the right side and down the left, gives the other half: the integral of Q dy."
+     "say": "Do it again with sideways strips, and you get the other half, with a plus. Put them together, and that's the whole theorem. It was only top minus bottom, twice.",
+     "h": "The other half"
+    },
+    {
+     "k": "q",
+     "q": "Find $\\displaystyle\\oint -y\\,dx+3x\\,dy$ round a circle of area $5$, anticlockwise.",
+     "qn": "Find the line integral of minus y dx plus three x dy, anticlockwise round a circle of area five.",
+     "a": "$20$",
+     "m": 1,
+     "w": [
+      "$Q_x-P_y=3-(-1)=4$",
+      "$4\\times5$"
+     ],
+     "an": "It's twenty. The spin is three minus minus one, which is four, and the area's five."
     },
     {
      "kind": "equation",
@@ -1963,7 +2047,8 @@
       "\\operatorname{area}(D)=\\oint x\\,dy=-\\oint y\\,dx",
       "=\\tfrac12\\oint(x\\,dy-y\\,dx)"
      ],
-     "say": "Choose a field whose scalar curl is one, and the double integral is the area. Walking once around the boundary measures the area inside, which is how a planimeter works."
+     "say": "So choose a wind with a spin of one. Then what you get round the edge is the area. That's how the little tool works. It's called a planimeter.",
+     "h": "Area from the edge"
     },
     {
      "kind": "param",
@@ -1973,7 +2058,8 @@
       0,
       6.2832
      ],
-     "say": "The astroid, x equals cos cubed t, y equals sin cubed t, traced anticlockwise. It has four cusps, but it is piecewise smooth, so the area formula applies."
+     "say": "Let's try it on the star. We only need to go round the outside. It's got four sharp points, but that's all right, as long as there aren't too many corners.",
+     "h": "Try the star"
     },
     {
      "kind": "equation",
@@ -1981,7 +2067,8 @@
       "x\\,dy-y\\,dx=3\\sin^2t\\cos^2t\\,dt",
       "\\operatorname{area}=\\tfrac32\\int_0^{2\\pi}\\sin^2t\\cos^2t\\,dt=\\tfrac{3\\pi}{8}"
      ],
-     "say": "For the astroid, x dy minus y dx simplifies to three sine squared cosine squared dt. Half its integral gives the area, three pi over eight."
+     "say": "It tidies up to something short. Integrate round, and halve it. Three pi over eight. That's the same as we got before, and it was less work.",
+     "h": "Quick"
     },
     {
      "kind": "field",
@@ -1999,7 +2086,8 @@
       "curve 1.6*cos(t);0.9*sin(t) 0 6.2832",
       "curve 0.3*cos(t);0.3*sin(t) 0 6.2832"
      ],
-     "say": "The vortex field with an ellipse around the origin and a small circle cut out. Between them the scalar curl is zero, so both curves have the same circulation, two pi."
+     "say": "Remember the one with the hole? You can't just use Green on it, because it blows up in the middle. So cut out a little circle. In between, there's no spin. So the big loop and the little one give the same. Two pi.",
+     "h": "Mind the hole"
     },
     {
      "kind": "compare",
@@ -2019,7 +2107,8 @@
        "sources inside"
       ]
      },
-     "say": "Green's theorem has two faces. Tangentially, circulation around the edge is total rotation inside. Normally, the outward flux across the edge is the total divergence inside."
+     "say": "There are two versions. Along the edge matches the spin inside. Across the edge matches whatever's being made inside. If there are taps in there, the water has to come out somewhere.",
+     "h": "Two versions"
     },
     {
      "kind": "list",
@@ -2029,7 +2118,8 @@
       "Region always on the left, outward normal on the right",
       "Singularity inside? Excise a small circle"
      ],
-     "say": "Orientation rules: outer boundaries anticlockwise, inner boundaries clockwise, so the region is always on your left. If the field blows up inside, cut out a small circle around the bad point."
+     "say": "Keep the shape on your left. Outside edges go anticlockwise, and holes go clockwise. And always look for a place where it blows up. If there is one, cut round it.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2041,7 +2131,7 @@
      "kind": "title",
      "title": "Curl and divergence",
      "sub": "Spreading and spinning",
-     "say": "Two derivatives tell us what a vector field does near a point: the divergence measures how much it spreads out, and the curl measures how much and about which axis it spins."
+     "say": "Put a drop of ink in a stream. Does it spread out? Does it spin? Those are two different questions. So there are two different numbers, and they've got names. Divergence and curl."
     },
     {
      "kind": "equation",
@@ -2050,7 +2140,8 @@
       "\\nabla\\cdot\\mathbf F=P_x+Q_y+R_z",
       "\\nabla\\times\\mathbf F=\\langle R_y-Q_z,\\ P_z-R_x,\\ Q_x-P_y\\rangle"
      ],
-     "say": "Treat del as a vector of partial derivatives. Dotting it with F gives the divergence, a scalar. Crossing it with F gives the curl, a vector."
+     "say": "Del's a sort of vector, made of slopes. Dot it with the field, and you get a number. That's divergence. Cross it with the field, and you get an arrow. That's curl.",
+     "h": "Two ways to use it"
     },
     {
      "kind": "field",
@@ -2067,7 +2158,8 @@
      "show": [
       "flow"
      ],
-     "say": "The radial field x, y, with particles carried outward. Every small region loses fluid: the divergence is two everywhere, and the curl is zero."
+     "say": "Here, everything's rushing outwards. Take any little circle you like. More goes out than comes in. So the divergence is positive. But a leaf wouldn't spin. The curl's nought.",
+     "h": "Spreading"
     },
     {
      "kind": "field",
@@ -2084,7 +2176,8 @@
      "show": [
       "flow"
      ],
-     "say": "The rotation field minus y, x. Particles circle without spreading: the divergence is zero, and the scalar curl is two, twice the angular velocity of one."
+     "say": "This one's the opposite. Everything goes round. Nothing's getting further away. So there's no divergence, but there is curl. It's two, which is twice as fast as it's turning.",
+     "h": "Spinning"
     },
     {
      "kind": "equation",
@@ -2092,7 +2185,8 @@
       "\\text{flux out of a box}=\\iiint_B\\nabla\\cdot\\mathbf F\\,dV",
       "\\nabla\\cdot\\mathbf F(\\mathbf p)=\\lim\\frac{\\text{flux out of }B}{\\operatorname{vol}B}"
      ],
-     "say": "For a small box, pairing opposite faces and using the fundamental theorem shows the outward flux is the integral of the divergence. So divergence is flux per unit volume."
+     "say": "Take a tiny box. How much comes out, minus how much goes in? Divide that by the size of the box. That's divergence. Think of it as how strong a tap there is at that point.",
+     "h": "What divergence means"
     },
     {
      "kind": "equation",
@@ -2100,7 +2194,8 @@
       "\\mathbf n\\cdot(\\nabla\\times\\mathbf F)(\\mathbf p)=\\lim_{\\varepsilon\\to0}\\frac{1}{\\pi\\varepsilon^2}\\oint_{C_\\varepsilon}\\mathbf F\\cdot d\\mathbf r",
       "\\text{paddle wheel spins at }\\tfrac12\\,\\mathbf n\\cdot(\\nabla\\times\\mathbf v)"
      ],
-     "say": "The component of the curl along a unit vector n is the circulation per unit area around small circles perpendicular to n. A paddle wheel with that axis spins at half of it."
+     "say": "Put in a tiny paddle wheel. If it turns, there's curl. Point its axle different ways, until it turns the fastest. That's the direction of the curl. It turns at half the size of it.",
+     "h": "What curl means"
     },
     {
      "kind": "field",
@@ -2117,7 +2212,19 @@
      "show": [
       "flow"
      ],
-     "say": "The shear flow y, zero. The streamlines are straight lines, yet the curl is minus one: faster fluid on top turns a paddle wheel clockwise at one half."
+     "say": "Remember the sliding layers? Everything's going in straight lines. So there's no spin, right? Put in the paddle wheel. The top gets pushed harder than the bottom. So it turns! Straight lines can still have curl.",
+     "h": "Here's the surprise"
+    },
+    {
+     "k": "q",
+     "q": "Find the divergence of $\\langle x^2,\\ xy,\\ z\\rangle$.",
+     "qn": "Find the divergence of x squared, x y, z.",
+     "a": "$3x+1$",
+     "m": 1,
+     "w": [
+      "$2x+x+1$"
+     ],
+     "an": "It's three x plus one. Two x from the first, x from the second, and one from the last."
     },
     {
      "kind": "equation",
@@ -2125,7 +2232,8 @@
       "\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r=\\langle bz-cy,\\ cx-az,\\ ay-bx\\rangle",
       "\\nabla\\times\\mathbf v=\\langle2a,2b,2c\\rangle=2\\boldsymbol\\omega,\\quad\\nabla\\cdot\\mathbf v=0"
      ],
-     "say": "For a rigid rotation with angular velocity omega, the velocity is omega cross r. Its curl is exactly twice omega, and its divergence is zero."
+     "say": "If something solid's spinning, what's the curl? It's exactly twice how fast it's spinning, along the axle. And the divergence is nought, because a solid thing isn't spreading.",
+     "h": "A spinning top"
     },
     {
      "kind": "steps",
@@ -2136,7 +2244,8 @@
       "they cancel in pairs: $0$",
       "Gradients do not spin; curls have no sources"
      ],
-     "say": "Two identities. The curl of a gradient and the divergence of a curl are both zero, because by Clairaut's theorem the mixed partial derivatives cancel in pairs."
+     "say": "If it comes from a hill, it can't have any curl. You can't walk round in a circle and be going up all the way. And if it's a curl itself, it's got no divergence. Each time, the slopes cancel in pairs.",
+     "h": "Two things that are always nought"
     },
     {
      "kind": "contour",
@@ -2153,7 +2262,8 @@
      "show": [
       "gradients"
      ],
-     "say": "The harmonic function x squared minus y squared, with its gradient field. Its Laplacian is two minus two, zero, so the gradient field neither spins nor spreads."
+     "say": "This one doesn't spin, and it doesn't spread. It's as calm as a field can be. The function behind it is called harmonic. Heat settles down into one of those.",
+     "h": "Neither"
     },
     {
      "kind": "compare",
@@ -2173,7 +2283,8 @@
        "example: $\\langle x,y,-2z\\rangle$"
       ]
      },
-     "say": "Irrotational fields have zero curl, and on all of space they are gradients. Incompressible fields have zero divergence, and on all of space they are curls of vector potentials."
+     "say": "No curl, and it comes from a hill, as long as there aren't any holes. No divergence, and it's like water, which you can't squash. Lots of physics is about which one you've got.",
+     "h": "Two families"
     },
     {
      "kind": "equation",
@@ -2181,7 +2292,8 @@
       "\\nabla\\cdot\\frac{\\mathbf r}{\\lVert\\mathbf r\\rVert^3}=0\\quad(\\mathbf r\\neq\\mathbf 0)",
       "\\text{flux out of any sphere about }\\mathbf 0=4\\pi"
      ],
-     "say": "A warning for later. The inverse-square field has zero divergence away from the origin, yet its flux out of every sphere around the origin is four pi. All the source sits at one point."
+     "say": "Here's a puzzle. Gravity has no divergence anywhere, except at the planet. But through any ball round the planet, four pi comes out. So where does it all come from? One point. Keep that in mind.",
+     "h": "A puzzle"
     }
    ]
   },
@@ -2193,7 +2305,7 @@
      "kind": "title",
      "title": "Parametric surfaces",
      "sub": "Two parameters, one surface, and its area",
-     "say": "A curve needs one parameter. A surface needs two. Today we wrap a flat parameter domain onto spheres, tori and spiral ramps, and learn how to measure their areas."
+     "say": "How do you print a round world on a flat map? Every point on the map goes to a point on the ball. Two numbers on the paper, one place on the Earth. That's exactly how we describe surfaces."
     },
     {
      "kind": "list",
@@ -2204,7 +2316,8 @@
       "Torus: $\\langle(R+a\\cos u)\\cos v,(R+a\\cos u)\\sin v,a\\sin u\\rangle$",
       "Graph: $\\langle x,y,f(x,y)\\rangle$"
      ],
-     "say": "A gallery of parametrisations: a plane through a point spanned by two vectors, a cylinder, the sphere in spherical angles, a torus, and any graph, using x and y themselves as the parameters."
+     "say": "For a curve, you needed one clock. For a surface, you need two. Here are the useful ones. A flat sheet, a tube, a ball, a doughnut. You'll use the ball the most.",
+     "h": "Some to know"
     },
     {
      "kind": "space",
@@ -2215,7 +2328,8 @@
       0,
       6.2832
      ],
-     "say": "A grid curve on the unit sphere. Freeze the angle phi at one radian and let theta run all the way round. The curve is a horizontal circle of latitude."
+     "say": "Hold one of the numbers still, and let the other one run. On a ball, you get a line of latitude. Like the Arctic Circle.",
+     "h": "Hold one still"
     },
     {
      "kind": "space",
@@ -2229,7 +2343,8 @@
      "show": [
       "tangent 1"
      ],
-     "say": "Now freeze theta and let phi run from zero to pi. This is a meridian from the north pole to the south pole, and its velocity is the tangent vector r sub phi."
+     "say": "Hold the other one still, and you go from the North Pole to the South Pole. The arrow shows how fast you're moving. So each number gives you its own arrow.",
+     "h": "Hold the other"
     },
     {
      "kind": "space",
@@ -2240,7 +2355,8 @@
       0,
       62.832
      ],
-     "say": "Letting phi grow slowly while theta spins traces a spiral that sweeps over the whole sphere, from pole to pole. Every point of the sphere comes from some pair of angles."
+     "say": "Now let both of them move. You wind down and round, from pole to pole, like peeling an orange in one go. You can get to every point that way.",
+     "h": "Cover it all"
     },
     {
      "kind": "equation",
@@ -2249,7 +2365,8 @@
       "\\lvert\\mathbf r_\\varphi\\times\\mathbf r_\\theta\\rvert=a^2\\sin\\varphi",
       "A=\\int_0^{2\\pi}\\!\\int_0^\\pi a^2\\sin\\varphi\\,d\\varphi\\,d\\theta=4\\pi a^2"
      ],
-     "say": "For the sphere, the cross product of the two tangent vectors is a sine phi times the position vector, so it points outward. Its length a squared sine phi integrates to four pi a squared."
+     "say": "Take the two arrows, and cross them. You get one that points straight out of the ball. Its length is how much each little patch gets stretched. Add it all up. Four pi a squared.",
+     "h": "The ball"
     },
     {
      "kind": "surface",
@@ -2269,7 +2386,8 @@
      "show": [
       "tangentplane 0.5 0.5"
      ],
-     "say": "A piece of a sphere of radius two, drawn as a graph with parameters x and y. The tangent plane at one point is spanned by r sub x and r sub y."
+     "say": "At any point, the two arrows give you the flat sheet that touches it. So this isn't anything new. It's what we did before, only now we're not stuck with x and y.",
+     "h": "Two arrows make a sheet"
     },
     {
      "kind": "equation",
@@ -2278,7 +2396,20 @@
       "\\Delta S\\approx\\lvert\\mathbf r_u\\times\\mathbf r_v\\rvert\\,\\Delta u\\,\\Delta v",
       "A(S)=\\iint_D\\lvert\\mathbf r_u\\times\\mathbf r_v\\rvert\\,dA"
      ],
-     "say": "A small parameter rectangle becomes a curved patch that is almost the parallelogram on delta u r sub u and delta v r sub v. Its area is the length of their cross product, and adding gives the area integral."
+     "say": "A tiny rectangle on the paper turns into a tiny slanted patch on the surface. Its area is the length of the cross product. And that's the formula. Everything else is just doing it.",
+     "h": "A little patch"
+    },
+    {
+     "k": "q",
+     "q": "If $\\mathbf r_u\\times\\mathbf r_v=\\langle2,1,2\\rangle$ everywhere, what area comes from a parameter region of area $4$?",
+     "qn": "If r u cross r v is two, one, two everywhere, what area comes from a parameter region of area four?",
+     "a": "$12$",
+     "m": 1,
+     "w": [
+      "$\\sqrt{4+1+4}=3$",
+      "$3\\times4$"
+     ],
+     "an": "It's twelve. The cross product has length three, so everything's stretched three times."
     },
     {
      "kind": "equation",
@@ -2286,7 +2417,8 @@
       "\\mathbf R_s\\times\\mathbf R_t=\\frac{\\partial(u,v)}{\\partial(s,t)}\\,\\mathbf r_u\\times\\mathbf r_v",
       "\\iint_{D'}\\lvert\\mathbf R_s\\times\\mathbf R_t\\rvert\\,ds\\,dt=\\iint_D\\lvert\\mathbf r_u\\times\\mathbf r_v\\rvert\\,du\\,dv"
      ],
-     "say": "Change the parameters and the cross product is multiplied by the Jacobian determinant. The change of variables theorem then cancels that factor, so the area does not depend on the parametrisation."
+     "say": "What if you used a different map of the same surface? Then you'd get a different stretch, but a different piece of paper too. They cancel. The surface hasn't changed, so its area can't.",
+     "h": "Any map will do"
     },
     {
      "kind": "space",
@@ -2297,7 +2429,8 @@
       0,
       6.2832
      ],
-     "say": "This knotted curve lies on a torus with centre radius two and tube radius one. It winds twice round the axis while circling the tube three times, showing the shape of the torus."
+     "say": "Now a doughnut. This line's wrapped round it. Twice one way, and three times the other. You can nearly see the doughnut, even though I haven't drawn it.",
+     "h": "A doughnut"
     },
     {
      "kind": "equation",
@@ -2306,7 +2439,8 @@
       "\\lvert\\mathbf r_u\\times\\mathbf r_v\\rvert=a(R+a\\cos u)",
       "A=\\int_0^{2\\pi}\\!\\int_0^{2\\pi}a(R+a\\cos u)\\,du\\,dv=4\\pi^2Ra"
      ],
-     "say": "For the torus the grid curves cross at right angles, so the area factor is a times R plus a cosine u. The cosine integrates to zero, leaving four pi squared R a."
+     "say": "The two arrows meet at right angles, so it's easy. The outside gets stretched more, and the inside less, and it averages out. It's just one circle times the other one.",
+     "h": "Its area"
     },
     {
      "kind": "space",
@@ -2317,7 +2451,8 @@
       0,
       6.2832
      ],
-     "say": "A helix of radius one: the grid curve u equals one on the helicoid, the spiral ramp swept by horizontal lines through the axis. One turn of this helix has length two pi root two."
+     "say": "Think of a spiral ramp in a car park. This is its outside edge. The ramp goes from the pole in the middle out to here, climbing all the time.",
+     "h": "A spiral ramp"
     },
     {
      "kind": "equation",
@@ -2326,7 +2461,8 @@
       "dS=\\sqrt{EG-F^2}\\,du\\,dv",
       "ds^2=E\\,du^2+2F\\,du\\,dv+G\\,dv^2"
      ],
-     "say": "Lagrange's identity turns the area element into the square root of E G minus F squared. The same three dot products measure lengths of curves on the surface: the first fundamental form."
+     "say": "You can skip the cross product. Dot the arrows with each other, three times. E, F and G. The area comes from E G minus F squared. An ant living on the surface could measure those, without ever leaving it.",
+     "h": "A handy shortcut"
     }
    ]
   },
@@ -2338,7 +2474,7 @@
      "kind": "title",
      "title": "Surface integrals and flux",
      "sub": "Adding over a surface, and counting what flows through it",
-     "say": "A line integral adds along a curve. A surface integral adds over a surface, and the flux integral measures how much of a flowing field passes through it, from one side to the other."
+     "say": "Hold a fishing net in a river. How much water goes through it? It depends how fast the river is, and how big the net is. And which way you're holding it. Turn it sideways, and nothing goes through at all."
     },
     {
      "kind": "surface",
@@ -2355,7 +2491,8 @@
       0,
       2.2
      ],
-     "say": "Think of this curved piece of a sphere of radius two as a thin metal shell. Cut it into small patches, multiply the density at each patch by its area, and add."
+     "say": "Start with something easier. Here's a thin metal shell. How heavy is it? Cut it into little patches. Weigh each one, and add.",
+     "h": "A thin shell"
     },
     {
      "kind": "equation",
@@ -2364,7 +2501,8 @@
       "\\Delta S_{ij}\\approx\\lvert\\mathbf r_u\\times\\mathbf r_v\\rvert\\,\\Delta u\\,\\Delta v",
       "\\iint_S f\\,dS=\\iint_D f(\\mathbf r(u,v))\\,\\lvert\\mathbf r_u\\times\\mathbf r_v\\rvert\\,dA"
      ],
-     "say": "The surface integral is the limit of those sums. Each patch has area close to the length of r u cross r v times delta u delta v, so the integral becomes a double integral over the parameter domain."
+     "say": "Each patch is the cross product's length, times a little rectangle. So it all turns into a double integral. Put in the density, and the stretch, and off you go.",
+     "h": "The formula"
     },
     {
      "kind": "equation",
@@ -2373,7 +2511,8 @@
       "\\iint_S z\\,\\delta\\,dS=\\delta\\int_0^{2\\pi}\\!\\int_0^{\\pi/2}a^3\\cos\\varphi\\sin\\varphi\\,d\\varphi\\,d\\theta=\\pi a^3\\delta",
       "\\bar z=\\tfrac a2"
      ],
-     "say": "For a uniform hemispherical shell of radius a, the mass is two pi a squared times the density, the moment about the base is pi a cubed times the density, and the centre of mass sits halfway up."
+     "say": "Where does an empty half shell balance? Exactly half way up. For a solid one, it's lower. Isn't that neat? It's because every level band of a ball has the same area, like the peel of our orange.",
+     "h": "Half a ball"
     },
     {
      "kind": "space",
@@ -2384,7 +2523,8 @@
       0,
       12.5664
      ],
-     "say": "This is the edge of a Möbius strip. Follow it once and you go twice round the centre circle before closing up. The strip has one edge and only one side."
+     "say": "Now, to talk about through, you need two sides. Here's something that hasn't got two. Take a strip of paper, twist it once, and tape the ends. This is its edge. There's only one.",
+     "h": "Something with one side"
     },
     {
      "kind": "compare",
@@ -2404,7 +2544,8 @@
        "no flux is defined"
       ]
      },
-     "say": "An orientable surface carries a continuous unit normal, and a closed surface is oriented outward by convention. On a Möbius strip a normal carried once round comes back reversed, so flux has no meaning there."
+     "say": "On a ball, you can say outside, and everybody knows what you mean. On that twisted strip, take an arrow for a walk. When it gets home, it's upside down. So there's no such thing as through.",
+     "h": "Which side?"
     },
     {
      "kind": "field",
@@ -2421,7 +2562,8 @@
      "show": [
       "curve cos(t);sin(t) 0 6.2832"
      ],
-     "say": "Slice the radial field x, y, z through the unit sphere with the plane z equals zero. The arrows cross the circle straight outward, so the outward normal component is as large as possible everywhere."
+     "say": "Here's wind blowing out through a ball, cut down the middle. Every arrow goes straight through. So you get as much as you possibly can.",
+     "h": "Straight through"
     },
     {
      "kind": "equation",
@@ -2430,7 +2572,19 @@
       "\\mathbf n\\,dS=(\\mathbf r_u\\times\\mathbf r_v)\\,du\\,dv",
       "\\iint_S\\mathbf F\\cdot\\mathbf n\\,dS=\\iint_D\\mathbf F(\\mathbf r(u,v))\\cdot(\\mathbf r_u\\times\\mathbf r_v)\\,dA"
      ],
-     "say": "Flux integrates the normal component of F. When the parametrisation gives the chosen orientation, n d S is just r u cross r v d u d v, the lengths cancel, and no square roots are needed."
+     "say": "Take the part of the field that goes straight through, and add it up. And here's a nice surprise. The square root cancels. So flux is usually easier than area.",
+     "h": "How much goes through?"
+    },
+    {
+     "k": "q",
+     "q": "$\\mathbf F=\\langle0,0,5\\rangle$. Find the upward flux through a flat horizontal disc of area $3$.",
+     "qn": "F is nought, nought, five. Find the flux upwards through a flat, level disc of area three.",
+     "a": "$15$",
+     "m": 1,
+     "w": [
+      "$\\mathbf F\\cdot\\mathbf n=5$"
+     ],
+     "an": "It's fifteen. It all goes straight through, so it's just five times three."
     },
     {
      "kind": "surface",
@@ -2450,7 +2604,8 @@
      "show": [
       "tangentplane 0.3 0.3"
      ],
-     "say": "The paraboloid z equals one minus x squared minus y squared, a graph. Its upward normal is minus f x, minus f y, one, perpendicular to the tangent plane shown."
+     "say": "Here's a dome, with a flat sheet touching it. The arrow out of the top is minus one slope, minus the other slope, one. The one at the end means that it's pointing up.",
+     "h": "A dome"
     },
     {
      "kind": "equation",
@@ -2458,7 +2613,8 @@
       "\\iint_S\\mathbf F\\cdot\\mathbf n\\,dS=\\iint_D(-Pf_x-Qf_y+R)\\,dA",
       "\\mathbf F=\\langle y,x,z\\rangle:\\ \\iint_D(4xy+1-x^2-y^2)\\,dA=\\tfrac\\pi2"
      ],
-     "say": "For a graph with upward normal, the flux is the double integral of minus P f x minus Q f y plus R. For the field y, x, z through the paraboloid this gives pi over two."
+     "say": "So put it together. Minus P times one slope, minus Q times the other, plus R. The four x y cancels out, because it's as much plus as minus. You're left with pi over two.",
+     "h": "Do one"
     },
     {
      "kind": "equation",
@@ -2467,7 +2623,8 @@
       "\\mathbf F\\cdot(\\mathbf r_\\varphi\\times\\mathbf r_\\theta)=\\sin\\varphi",
       "\\int_0^{2\\pi}\\!\\int_0^\\pi\\sin\\varphi\\,d\\varphi\\,d\\theta=4\\pi"
      ],
-     "say": "For the inverse square field through a sphere of radius a, the integrand reduces to sine phi, whatever the radius. The flux is always four pi: weaker field, larger sphere, exact balance."
+     "say": "For gravity through a ball, look what happens. If the ball's bigger, the pull's weaker, but there's more ball. They cancel exactly. It's always four pi. Any size.",
+     "h": "Always four pi"
     },
     {
      "kind": "list",
@@ -2477,7 +2634,8 @@
       "Cone, $\\langle x,y,0\\rangle$, normal away from axis: $\\frac{2\\pi}3$",
       "Reverse the orientation: the flux changes sign"
      ],
-     "say": "Three more fluxes from the lecture: four pi through the side of a cylinder, six through the faces of the unit cube, and two pi over three through a cone. Reversing the orientation flips each sign."
+     "say": "Here are a few more to practise on. For the cube, do each face by itself. And if you turn the surface over, the sign changes. So always say which way you've chosen.",
+     "h": "A few more"
     }
    ]
   },
@@ -2489,7 +2647,7 @@
      "kind": "title",
      "title": "Stokes' theorem",
      "sub": "Circulation round the edge equals the flux of the curl",
-     "say": "Green's theorem related circulation round a plane curve to the curl inside it. Stokes' theorem does the same for any oriented surface in space, flat or curved."
+     "say": "Dip a wire loop in soapy water. You get a film across it. Blow gently, and the film bulges. The loop hasn't changed. Stokes says that the spin going through the film hasn't changed either."
     },
     {
      "kind": "field",
@@ -2506,7 +2664,8 @@
      "show": [
       "curve cos(t);sin(t) 0 6.2832"
      ],
-     "say": "The rotating field minus y, x circulates around the unit circle. Its circulation is two pi, and its curl is two everywhere, times the area pi of the disc: Green's theorem."
+     "say": "In the plane, going round the edge matches the spin inside. The circle gives two pi. A spin of two, over an area of pi. That's Green.",
+     "h": "What we know"
     },
     {
      "kind": "equation",
@@ -2515,7 +2674,8 @@
       "\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_D(\\nabla\\times\\mathbf F)\\cdot\\mathbf k\\,dA",
       "\\oint_{\\partial S}\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS"
      ],
-     "say": "Written with the curl, Green's theorem uses the normal k of the flat region. Replace the flat region by a curved surface with unit normal n, and we have Stokes' theorem."
+     "say": "Now let the flat disc bulge out into a dome. We need the curl going straight through the surface, so dot it with the arrow sticking out. That's all that changes. That's Stokes.",
+     "h": "Let it bulge"
     },
     {
      "kind": "steps",
@@ -2525,7 +2685,8 @@
       "Walk along $\\partial S$, head along $\\mathbf n$: surface on your left",
       "Upward cap: edge counterclockwise from above"
      ],
-     "say": "The orientations must match. Point your right thumb along the normal and your fingers curl in the direction of the edge. For an upward cap the edge runs counterclockwise seen from above."
+     "say": "Point your right thumb the way the surface faces. Your fingers curl the way that you should walk. Get this wrong, and you're out by a minus sign. It happens to everybody.",
+     "h": "Which way round?"
     },
     {
      "kind": "list",
@@ -2535,7 +2696,8 @@
       "$\\mathbf F$ of class $C^1$ on an open set containing $S$",
       "Then $\\oint_{\\partial S}\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS$"
      ],
-     "say": "The hypotheses: an oriented piecewise smooth surface, a simple closed piecewise smooth boundary with the matching orientation, and a field with continuous first partial derivatives on an open set containing the surface."
+     "say": "It has to be a surface with two sides. The edge has to be one loop, that doesn't cross itself. And the field has to behave itself on all of the surface.",
+     "h": "The small print"
     },
     {
      "kind": "steps",
@@ -2546,7 +2708,8 @@
       "Chain rule, Clairaut: $g_{xy}=g_{yx}$",
       "Both integrands agree"
      ],
-     "say": "The proof for a graph: write the flux of the curl by the graph formula, push the line integral down to the shadow, apply Green's theorem there, and compare using the chain rule."
+     "say": "Here's why. Squash everything flat on to the floor. Down there, it's Green's theorem, and we've done that. The chain rule takes care of the slopes. It isn't short, but there's no new idea in it.",
+     "h": "Why it's true"
     },
     {
      "kind": "space",
@@ -2560,7 +2723,8 @@
      "show": [
       "tangent 0"
      ],
-     "say": "This tilted ellipse is where the plane z equals one plus x cuts the unit cylinder. Parametrising the line integral is messy, so we cap the ellipse with the flat piece of plane inside it."
+     "say": "Here's a ring, where a sloping cut goes through a tube. Walking round it would be a mess. But we can choose any surface with that edge. So choose the flat one inside.",
+     "h": "A tilted ring"
     },
     {
      "kind": "equation",
@@ -2568,7 +2732,19 @@
       "\\mathbf F=\\langle y^2,x,z^2\\rangle,\\quad \\nabla\\times\\mathbf F=\\langle0,0,1-2y\\rangle",
       "\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_D(1-2y)\\,dA=\\pi"
      ],
-     "say": "For the field y squared, x, z squared the curl is zero, zero, one minus two y. Over the unit disc the y term cancels by symmetry, and the circulation is pi."
+     "say": "The curl only points up, and it's one minus two y. On a round disc, the y part cancels. So you're left with the area. Pi. Compare that with doing it the long way.",
+     "h": "Pi"
+    },
+    {
+     "k": "q",
+     "q": "$\\nabla\\times\\mathbf F=\\langle0,0,4\\rangle$. Find the circulation round the circle $x^2+y^2=9$, $z=2$, anticlockwise from above.",
+     "qn": "The curl of F is nought, nought, four. Find the circulation round a circle of radius three, at height two, anticlockwise from above.",
+     "a": "$36\\pi$",
+     "m": 1,
+     "w": [
+      "$4\\times9\\pi$"
+     ],
+     "an": "It's thirty-six pi. Use the flat disc. Four, times an area of nine pi."
     },
     {
      "kind": "equation",
@@ -2577,7 +2753,8 @@
       "\\iint_{\\text{hemisphere}}=\\iint_{\\text{disc}}3r^2\\,dA=\\frac{3\\pi}2",
       "\\oint_{\\text{circle}}(\\sin^4t+\\cos^4t)\\,dt=\\frac{3\\pi}2"
      ],
-     "say": "Surface independence: the hemisphere and the flat disc share the same edge, so the flux of the curl through either is the same, three pi over two, and so is the circulation round the circle."
+     "say": "Dome or disc, it's the same edge, so it's the same answer. Three pi over two. So if you're given a horrible surface, look at its edge. You can swap it for a nice one.",
+     "h": "Any surface you like"
     },
     {
      "kind": "field",
@@ -2594,7 +2771,8 @@
      "show": [
       "flow"
      ],
-     "say": "A shear flow moving right above the axis and left below it. The streamlines are straight, yet the curl is minus one everywhere: a small paddle wheel placed anywhere turns clockwise."
+     "say": "Here are our sliding layers. All the lines are straight. But walk round a little square, and the top and the bottom don't cancel. So there's curl. Stokes knew that all along.",
+     "h": "The sliding layers again"
     },
     {
      "kind": "space",
@@ -2605,7 +2783,8 @@
       0,
       6.2832
      ],
-     "say": "The unit circle in the tilted plane x plus y plus z equals zero. For the field y, z, x the curl is constant, and the circulation is the curl's normal component times pi."
+     "say": "Here's a circle, tilted. The curl's the same everywhere. So just ask how much of it goes straight through, and multiply by pi. You don't have to go round at all.",
+     "h": "A tilted circle"
     },
     {
      "kind": "equation",
@@ -2614,7 +2793,8 @@
       "\\mathbf B=\\frac{\\mu_0I}{2\\pi}\\,\\frac{\\langle -y,x,0\\rangle}{x^2+y^2}",
       "\\nabla\\times\\mathbf B=\\mu_0\\mathbf J"
      ],
-     "say": "Ampère's law: the circulation of the magnetic field round a loop is mu nought times the current through it. For a straight wire the field circles the wire, and Stokes turns the law into curl B equals mu nought J."
+     "say": "Put a compass near a wire with a current in it, and the needle swings round. The field goes round the wire. How much, all the way round, tells you the current. That's Ampere's law, and it's Stokes.",
+     "h": "Electric wires"
     }
    ]
   },
@@ -2626,7 +2806,7 @@
      "kind": "title",
      "title": "The divergence theorem",
      "sub": "Flux out of a closed surface equals the sources inside",
-     "say": "What flows out through the skin of a solid must be produced by the sources inside it. Today that idea becomes a theorem, and it unifies all the fundamental theorems of calculus."
+     "say": "You're in a room full of people, and you count everyone who leaves, minus everyone who comes in. More are leaving than you'd expect. So there must be another door inside, or somebody's making people. That's this theorem."
     },
     {
      "kind": "field",
@@ -2644,7 +2824,8 @@
       "curve cos(t);sin(t) 0 6.2832",
       "flow"
      ],
-     "say": "The radial field x, y spreads out from every point: its divergence is positive everywhere. Particles carried by the flow stream out across the circle, and the outward flux is positive."
+     "say": "Here, stuff's being made everywhere, and it all flows out. So a lot has to go through the circle. How much? Exactly as much as is being made inside.",
+     "h": "Out through the edge"
     },
     {
      "kind": "equation",
@@ -2652,7 +2833,8 @@
       "\\big[P(x+\\Delta x)-P(x)\\big]\\Delta y\\,\\Delta z\\approx P_x\\,\\Delta V",
       "\\text{flux out of a small box}\\approx(P_x+Q_y+R_z)\\,\\Delta V=(\\nabla\\cdot\\mathbf F)\\,\\Delta V"
      ],
-     "say": "Two opposite faces of a small box contribute the change in P times the face area, about P x times the volume. Adding all three pairs, the outward flux is the divergence times the volume."
+     "say": "Take a tiny box. What goes out on the right, minus what comes in on the left, is a slope times the volume. Do that three ways, and add. It's the divergence times the volume.",
+     "h": "A tiny box"
     },
     {
      "kind": "list",
@@ -2662,7 +2844,8 @@
       "$\\mathbf F$ of class $C^1$ on an open set containing $E$",
       "Then $\\oiint_{\\partial E}\\mathbf F\\cdot\\mathbf n\\,dS=\\iiint_E\\nabla\\cdot\\mathbf F\\,dV$"
      ],
-     "say": "The theorem: for a bounded solid with a closed piecewise smooth boundary, oriented outward, and a field with continuous first partial derivatives on the solid, the outward flux equals the integral of the divergence."
+     "say": "Now put lots of little boxes together. Where two of them touch, what leaves one goes into the next. So inside, it all cancels. Only the outside's left. That's the theorem.",
+     "h": "Put boxes together"
     },
     {
      "kind": "steps",
@@ -2674,7 +2857,8 @@
       "Side: $n_3=0$, nothing",
       "Same for $P$ and $Q$ with types 3 and 2"
      ],
-     "say": "The proof for the R part: integrate R z up each vertical line to get R on the top minus R on the bottom. The top and bottom fluxes give exactly that, and the vertical sides give nothing."
+     "say": "For a proper proof, go up a stick. Add up the slope from the bottom to the top. That's top minus bottom, which is what comes out of the lid and the base. The sides give nothing. Then do the other two directions.",
+     "h": "A proper proof"
     },
     {
      "kind": "equation",
@@ -2683,7 +2867,20 @@
       "\\text{ball},\\ \\langle x^3,y^3,z^3\\rangle:\\ \\iiint3\\rho^2\\,dV=\\tfrac{12\\pi a^5}5",
       "\\text{can},\\ \\langle x,y,z^2\\rangle:\\ \\iiint(2+2z)\\,dV=8\\pi"
      ],
-     "say": "Three fluxes, each now a single triple integral: three for the unit cube, twelve pi a to the fifth over five for a ball, and eight pi for the closed can, matching the six or three surface integrals."
+     "say": "Look how quick these are. A cube has six faces, but we only do one integral. Three. For a ball, use spherical. And for the can, it's eight pi.",
+     "h": "Three quick ones"
+    },
+    {
+     "k": "q",
+     "q": "Find the outward flux of $\\langle x,\\ y,\\ z\\rangle$ through a closed surface of volume $10$.",
+     "qn": "Find the flux of x, y, z out of a closed surface with volume ten.",
+     "a": "$30$",
+     "m": 1,
+     "w": [
+      "$\\nabla\\cdot\\mathbf F=3$",
+      "$3\\times10$"
+     ],
+     "an": "It's thirty. The divergence is three everywhere, so it's three times the volume."
     },
     {
      "kind": "region",
@@ -2694,7 +2891,8 @@
       0,
       6.2832
      ],
-     "say": "A cross-section of a hollow solid, the shell between spheres of radius one and two. Its boundary has two parts, and on the inner sphere the outward normal points into the cavity, toward the centre."
+     "say": "What if it's hollow? Then there are two edges. On the inside one, out means towards the middle, because that's out of the solid. It's strange, but it's right.",
+     "h": "A hollow ball"
     },
     {
      "kind": "equation",
@@ -2703,7 +2901,8 @@
       "\\oiint_S\\mathbf F\\cdot\\mathbf n\\,dS-\\oiint_{S_a}\\mathbf F\\cdot\\mathbf n\\,dS=0",
       "\\oiint_S\\frac{\\mathbf r}{\\lvert\\mathbf r\\rvert^3}\\cdot\\mathbf n\\,dS=4\\pi"
      ],
-     "say": "Gauss's law. The inverse square field has zero divergence away from the origin. Cut out a small ball round the origin: the flux through any enclosing surface equals the flux through the small sphere, four pi."
+     "say": "Now we can solve that puzzle about gravity. There's no divergence, except at one point. So cut a tiny ball round it. What goes through the tiny ball has to go through everything outside it. Four pi, whatever shape it is.",
+     "h": "Solve the puzzle"
     },
     {
      "kind": "equation",
@@ -2711,7 +2910,8 @@
       "4\\pi r^2E(r)=\\frac{Q_{\\text{enc}}}{\\varepsilon_0}",
       "E(r)=\\frac{Qr}{4\\pi\\varepsilon_0a^3}\\ (r\\le a),\\qquad E(r)=\\frac{Q}{4\\pi\\varepsilon_0r^2}\\ (r\\ge a)"
      ],
-     "say": "For a uniformly charged ball, a Gaussian sphere of radius r gives four pi r squared E equals the enclosed charge over epsilon nought. Inside, the field grows linearly; outside, it is that of a point charge."
+     "say": "Gauss's law is this theorem for electricity. Inside a charged ball, you only feel the charge that's further in than you. So the field grows in a straight line. Outside, it falls away.",
+     "h": "A charged ball"
     },
     {
      "kind": "field",
@@ -2728,7 +2928,8 @@
      "show": [
       "flow"
      ],
-     "say": "The flow x, minus y has divergence zero. Fluid squeezed in vertically is pushed out sideways, so the area of any patch of fluid is preserved: an incompressible flow."
+     "say": "Here, water comes in at the top and the bottom, and goes out at the sides. Nothing's made, and nothing's lost. If you put in a blob of ink, it gets long and thin, but it always covers the same area.",
+     "h": "Water"
     },
     {
      "kind": "equation",
@@ -2736,7 +2937,8 @@
       "\\frac{d}{dt}\\iiint_E\\rho\\,dV=-\\oiint_{\\partial E}\\rho\\,\\mathbf v\\cdot\\mathbf n\\,dS=-\\iiint_E\\nabla\\cdot(\\rho\\mathbf v)\\,dV",
       "\\frac{\\partial\\rho}{\\partial t}+\\nabla\\cdot(\\rho\\mathbf v)=0"
      ],
-     "say": "Conservation of mass: the mass in a region falls at the rate fluid flows out. The divergence theorem turns the outflow into a volume integral, and since the region is arbitrary we get the continuity equation."
+     "say": "If there's less water in a box than there was, it must've gone out through the sides. Put that into this theorem, and you get one equation. Weather forecasts are built on it.",
+     "h": "Nothing gets lost"
     },
     {
      "kind": "list",
@@ -2747,7 +2949,8 @@
       "Stokes: $\\oint_{\\partial S}\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS$",
       "Divergence: $\\oiint_{\\partial E}\\mathbf F\\cdot\\mathbf n\\,dS=\\iiint_E\\nabla\\cdot\\mathbf F\\,dV$"
      ],
-     "say": "One theorem in five disguises: the integral of a derivative over a region equals an integral over its boundary, for intervals, curves, plane regions, surfaces and solids."
+     "say": "Now look at them all together. Each one says the same thing. Add up the change inside, and you get what's happening on the edge. You learned the first one when you started calculus.",
+     "h": "One idea, five times"
     },
     {
      "kind": "equation",
@@ -2756,7 +2959,8 @@
       "\\nabla\\times(\\nabla f)=\\mathbf 0",
       "\\nabla\\cdot(\\nabla\\times\\mathbf G)=0"
      ],
-     "say": "A closed curve has no endpoints and a closed surface has no edge: the boundary of a boundary is empty. Through the theorems, that fact becomes curl of grad equals zero and div of curl equals zero."
+     "say": "One last thing. The edge of a disc is a circle. And what's the edge of a circle? It hasn't got one. That's why curl of a gradient is nought, and why the divergence of a curl is nought. The edge of an edge is nothing.",
+     "h": "A last thought"
     }
    ]
   }
