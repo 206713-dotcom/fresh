@@ -297,7 +297,7 @@
      "kind": "steps",
      "steps": [
       "Room ≈ 9 × 7 × 3 ≈ 200 m³",
-      "N = pV/k_BT ≈ 5 × 10²⁷",
+      "N = pV/k_B T ≈ 5 × 10²⁷",
       "Breathing ≈ 0.45 m³ per hour",
       "Fraction ≈ 2 × 10⁻³ of the room",
       "About 10²⁵ molecules per lesson"
@@ -1361,7 +1361,7 @@
     {
      "kind": "list",
      "items": [
-      "½ k_BT per quadratic term",
+      "½ k_B T per quadratic term",
       "Monatomic gas: C_V = 3/2 R, γ = 5/3",
       "Diatomic at room temperature: C_V = 5/2 R, γ = 7/5",
       "Vibrations frozen out until thousands of kelvin",
@@ -1404,7 +1404,7 @@
       "Total entropy of an isolated system never falls",
       "η ≤ 1 − T_c/T_h, always in kelvin",
       "Reversible two-body work: T_f = √(T₁T₂)",
-      "Populations follow e^(−E/k_BT)",
+      "Populations follow e^(−E/k_B T)",
       "P = εσAT⁴ and λ_max T = b"
      ],
      "say": "The total entropy never goes down. Nobody beats Carnot. If you squeeze all of the work out of two hot and cold blocks, they end up at the root of T one T two. And when you want to know how many, it's e to the minus E over k T.",

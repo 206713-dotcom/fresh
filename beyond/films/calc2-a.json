@@ -28,7 +28,7 @@
       "Split the integrand into u and dv",
       "Differentiate u to get du",
       "Integrate dv to get v",
-      "Write uv minus the integral of v du",
+      "Write $uv-\\int v\\,du$",
       "Finish the new, simpler integral"
      ],
      "say": "Split what you've got into two parts. One you'll differentiate, that's u. The other you'll integrate, that's dv. Work out du and v, and put them into the formula. The hard part is the first line, choosing which is which.",

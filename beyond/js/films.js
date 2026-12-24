@@ -22,7 +22,9 @@
   const mexpr = (s, vars) => { try { return BMath.fn(s, vars || ['x']); } catch (e) { return null; } };
   // a label may be LaTeX ("y = x^2", "\\frac{1}{x}") or plain text ("y = x²")
   // a plain label may have a power or an index in it ("half of H_n", "x = 9e^(−t/22) volts"): the words stay words, the index is set small
-  const small = s => esc(s).replace(/([\^_])(\{[^}]*\}|\([^)]*\)|[-−]?[\w.]+)/g, (m, k, x) => `<${k === '^' ? 'sup' : 'sub'}>${x.replace(/^[{(]|[})]$/g, '')}</${k === '^' ? 'sup' : 'sub'}>`);
+  const small = s => { let o = '', t = String(s), m; while ((m = /([\^_])(\{[^}]*\}|\((?:[^()]|\([^()]*\))*\)|[-−]?[\p{L}\p{N}.]*[\p{L}\p{N}])/u.exec(t))) { const k = m[1] === '^' ? 'sup' : 'sub'; o += esc(t.slice(0, m.index)) + `<${k}>${small(m[2].replace(/^[{(]|[})]$/g, ''))}</${k}>`; t = t.slice(m.index + m[0].length); } return o + esc(t); };
+  // a board's line: maths between $ signs, and plain words in which E_n or e^(kt) is set small too
+  const said = s => String(s || '').split(/(\$[^$]*\$)/).map(x => x[0] === '$' && x.length > 1 ? inl(x) : /[\^_]/.test(x) ? small(x) : inl(x)).join('');
   const label = s => !s ? '' : !/[\\^_{}]/.test(s) ? esc(s) : !/\\/.test(s) ? small(s) : tx(s, false);
 
   /* ---------- loading ---------- */
@@ -157,9 +159,9 @@
     if (MORE[s.kind]) return head + (MORE[s.kind].overlay ? MORE[s.kind].overlay(st) || '' : '');
     switch (s.kind) {
       case 'title': return `<div class="fm-title${s.title.length > 26 ? ' is-long' : ''}"><p class="fm-kick" data-at="0">Fresh Beyond</p><h3 data-at="0">${inl(s.title)}</h3>${s.sub ? `<p class="fm-sub" data-at="0.4">${inl(s.sub)}</p>` : ''}</div>`;
-      case 'list': { const L = s.items || [], n = L.length; return `${head}<div class="fm-list${s.h ? ' has-h' : ''} vl-fit">${s.title && !s.h ? `<h4 data-at="0">${inl(s.title)}</h4>` : ''}<ul>${L.map((x, i) => `<li data-cur${at(i, n, lead(n))}>${inl(x)}</li>`).join('')}</ul></div>`; }
-      case 'steps': { const L = (s.steps || []).slice(0, 6), n = L.length; return `${head}<div class="fm-steps${s.h ? ' has-h' : ''} vl-fit"><ol>${L.map((x, i) => `<li data-cur${at(i, n, lead(n))}><b>${i + 1}</b><span>${inl(x)}</span></li>`).join('')}</ol></div>`; }
-      case 'compare': { const col = (c, k) => `<div class="fm-col" data-cur${at(k, 2, M > 2 ? lead(2) : 0)}><h4>${inl((c || {}).title || '')}</h4><ul>${((c || {}).items || []).map(x => `<li>${inl(x)}</li>`).join('')}</ul></div>`; return `${head}<div class="fm-compare${s.h ? ' has-h' : ''} vl-fit">${col(s.left, 0)}${col(s.right, 1)}</div>`; }
+      case 'list': { const L = s.items || [], n = L.length; return `${head}<div class="fm-list${s.h ? ' has-h' : ''} vl-fit">${s.title && !s.h ? `<h4 data-at="0">${inl(s.title)}</h4>` : ''}<ul>${L.map((x, i) => `<li data-cur${at(i, n, lead(n))}>${said(x)}</li>`).join('')}</ul></div>`; }
+      case 'steps': { const L = (s.steps || []).slice(0, 6), n = L.length; return `${head}<div class="fm-steps${s.h ? ' has-h' : ''} vl-fit"><ol>${L.map((x, i) => `<li data-cur${at(i, n, lead(n))}><b>${i + 1}</b><span>${said(x)}</span></li>`).join('')}</ol></div>`; }
+      case 'compare': { const col = (c, k) => `<div class="fm-col" data-cur${at(k, 2, M > 2 ? lead(2) : 0)}><h4>${said((c || {}).title || '')}</h4><ul>${((c || {}).items || []).map(x => `<li>${said(x)}</li>`).join('')}</ul></div>`; return `${head}<div class="fm-compare${s.h ? ' has-h' : ''} vl-fit">${col(s.left, 0)}${col(s.right, 1)}</div>`; }
       case 'equation': { const L = s.lines || [], n = L.length; return `${head}<div class="fm-eq n${n}${s.h ? ' has-h' : ''} vl-fit">${s.title && !s.h ? `<h4 data-at="0">${inl(s.title)}</h4>` : ''}${L.map((x, i) => `<div class="fm-line${i === (s.box != null ? s.box : n > 1 ? n - 1 : -1) ? ' is-box' : ''}" data-cur data-w="1"${at(i, n, 0)}>${tx(x, true)}</div>`).join('')}</div>`; }
       case 'graph': return head + (s.label ? `<div class="fm-label" data-at="0">${keyed(st)}</div>` : '');
       case 'series': return `${head}<div class="fm-label" data-at="0">${st.tex ? tx('a_n = ' + st.tex, false) : ''}${s.limit != null && s.show !== 'terms' ? ` <span class="fm-lim">${tx('\\sum a_n \\to ' + fmt(s.limit).replace('−', '-'), false)}</span>` : ''}</div><div class="fm-read" data-at="0"><span data-live="sn"></span></div>`;
@@ -263,7 +265,7 @@
       }
       g.restore();
       if (k > .95) {
-        if (it.k === 'tangent' && isFinite(it.m)) tag(g, `slope = ${fmt(Math.abs(it.m) < .01 ? 0 : it.m)}`, B.X(it.a) + 14, B.Y(it.y) - 26, C.gold2);
+        if (it.k === 'tangent' && isFinite(it.m)) tag(g, `slope = ${fmt(Math.abs(it.m) < .01 ? 0 : it.m)}`, B.X(it.a) + 14, B.Y(it.y) + (st.items.some(o => o.k === 'point' && o.a === it.a) ? 28 : -26), C.gold2);
         if (it.k === 'secant') tag(g, `slope = ${fmt((sec.yb - sec.ya) / (sec.b - sec.a))}`, B.X(sec.b) + 14, B.Y(sec.yb) + 28, C.rose);
         if (it.k === 'point' && isFinite(it.y)) tag(g, `(${fmt(it.a)}, ${fmt(it.y)})`, B.X(it.a) + 14, B.Y(it.y) - 24, C.gold2);
         if (it.k === 'hole' && isFinite(it.y)) tag(g, `hole at (${fmt(it.a)}, ${fmt(it.y)})`, B.X(it.a) + 14, B.Y(it.y) - 26, C.gold2);
@@ -395,14 +397,14 @@
     });
   }
   function buildField(st) {
-    const s = st.s, p = mexpr(s.p, ['x', 'y']), q = mexpr(s.q, ['x', 'y']); st.p = p; st.q = q; st.B = box({ x: s.x || [-3, 3], y: s.y || [-2, 2] });
+    const s = st.s, p = mexpr(s.p, ['x', 'y']), q = mexpr(s.q, ['x', 'y']); st.p = p; st.q = q; { const b = box({ x: s.x || [-3, 3], y: s.y || [-2, 2] }), ux = (b.x1 - b.x0) / b.Wd, uy = (b.y1 - b.y0) / b.Hd, m = Math.max(ux, uy), cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2; st.B = box({ x: [cx - m * b.Wd / 2, cx + m * b.Wd / 2], y: [cy - m * b.Hd / 2, cy + m * b.Hd / 2] }); }   // equal scales, so that a circle looks like one
     const F = (x, y) => [p ? p(x, y) : NaN, q ? q(x, y) : NaN]; st.F = F; let mx = 0;
     st.arrows = []; for (let a = 0; a < 18; a++) for (let b = 0; b < 10; b++) { const x = st.B.x0 + (st.B.x1 - st.B.x0) * (a + .5) / 18, y = st.B.y0 + (st.B.y1 - st.B.y0) * (b + .5) / 10, v = F(x, y), m = Math.hypot(v[0], v[1]); if (isFinite(m)) { mx = Math.max(mx, m); st.arrows.push([x, y, v, m]); } }
     st.mx = mx || 1; st.items = [];
     showList(s).forEach(t => {
       if (t === 'flow') {   // particles carried along the field, worked out once so that any moment can be drawn
         const r = (k => () => { k = (k * 16807) % 2147483647; return k / 2147483647; })(7), paths = [], span = Math.max(st.B.x1 - st.B.x0, st.B.y1 - st.B.y0), dt = span / 900 / (st.mx || 1) * 6;
-        for (let k = 0; k < 70; k++) { let x = st.B.x0 + (st.B.x1 - st.B.x0) * r(), y = st.B.y0 + (st.B.y1 - st.B.y0) * r(); const pts = []; for (let n = 0; n < 160; n++) { pts.push([x, y]); const v1 = F(x, y), v2 = F(x + v1[0] * dt / 2, y + v1[1] * dt / 2); if (!isFinite(v2[0]) || !isFinite(v2[1])) break; x += v2[0] * dt; y += v2[1] * dt; } paths.push(pts); }
+        for (let k = 0; k < 70; k++) { let x = st.B.x0 + (st.B.x1 - st.B.x0) * r(), y = st.B.y0 + (st.B.y1 - st.B.y0) * r(); const pts = []; for (let n = 0; n < 160; n++) { if (n > 9 && (x < st.B.x0 || x > st.B.x1 || y < st.B.y0 || y > st.B.y1)) break; pts.push([x, y]); const v1 = F(x, y), v2 = F(x + v1[0] * dt / 2, y + v1[1] * dt / 2); if (!isFinite(v2[0]) || !isFinite(v2[1]) || Math.hypot(v2[0], v2[1]) * dt > span / 30) break; x += v2[0] * dt; y += v2[1] * dt; } pts.off = Math.floor(r() * pts.length); paths.push(pts); }
         st.items.push({ k: 'flow', paths });
       } else if (t.startsWith('curve')) {
         const body = t.slice(5).trim(), sc = body.indexOf(';'); if (sc < 0) return; const xs = body.slice(0, sc).trim(), rest = words3(body.slice(sc + 1)), t1 = num(rest.pop()), t0 = num(rest.pop()), fx = mexpr(xs, ['t']), fy = mexpr(rest.join(' '), ['t']);
@@ -416,7 +418,7 @@
     st.arrows.forEach(([x, y, v, m], i) => { if (i / st.arrows.length > k) return; const X = B.X(x), Y = B.Y(y), dx = v[0] * sx, dy = -v[1] * sy, dm = Math.hypot(dx, dy); if (dm < 1e-9) { dot(g, X, Y, 2, C.dim); return; } const L = 8 + 18 * Math.sqrt(m / st.mx); g.save(); g.globalAlpha = .45 + .55 * m / st.mx; arrow2(g, X - dx / dm * L / 2, Y - dy / dm * L / 2, X + dx / dm * L / 2, Y + dy / dm * L / 2, C.lime, 1.6, 6); g.restore(); });
     st.items.forEach((it, i) => {
       const a0 = Math.max(.25, when(st, i, st.items.length, 1)), a = seg(u, a0, Math.max(a0 + .3, .92)); if (a <= 0) return;
-      if (it.k === 'flow') { g.save(); clipBox(g, B); const n = Math.floor(a * 159); it.paths.forEach(pts => { const m = Math.min(n, pts.length - 1); g.strokeStyle = 'rgba(245,220,162,.5)'; g.lineWidth = 1.6; g.beginPath(); for (let j = Math.max(0, m - 10); j <= m; j++) { const X = B.X(pts[j][0]), Y = B.Y(pts[j][1]); if (j > Math.max(0, m - 10)) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke(); const e = pts[m]; dot(g, B.X(e[0]), B.Y(e[1]), 3.2, C.gold2); }); g.restore(); }
+      if (it.k === 'flow') { g.save(); clipBox(g, B); const n = Math.floor(a * 159); it.paths.forEach(pts => { const m = (n + pts.off) % pts.length, fade = cl(Math.min(m / 8, (pts.length - 1 - m) / 8)); g.globalAlpha = fade; g.strokeStyle = 'rgba(245,220,162,.5)'; g.lineWidth = 1.6; g.beginPath(); for (let j = Math.max(0, m - 10); j <= m; j++) { const X = B.X(pts[j][0]), Y = B.Y(pts[j][1]); if (j > Math.max(0, m - 10)) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke(); const e = pts[m]; dot(g, B.X(e[0]), B.Y(e[1]), 3.2, C.gold2); }); g.restore(); }
       if (it.k === 'curve') { g.save(); clipBox(g, B); g.strokeStyle = C.gold; g.lineWidth = 3.2; g.beginPath(); const m = Math.floor(a * 300); for (let j = 0; j <= m; j++) { const p = it.pts[j]; if (!isFinite(p[0]) || !isFinite(p[1])) continue; if (j) g.lineTo(B.X(p[0]), B.Y(p[1])); else g.moveTo(B.X(p[0]), B.Y(p[1])); } g.stroke(); g.restore(); const e = it.pts[m]; if (e && isFinite(e[0])) dot(g, B.X(e[0]), B.Y(e[1]), 6, C.gold2); }
     });
   }
