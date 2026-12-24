@@ -89,8 +89,8 @@ symbols; the voice says what they mean, and never reads the board out. Write num
 the checker refuses digits and symbols. Accurate maths and physics only, and it must fit exactly what the scene shows.
 
 **The recording** is one MP3 per film, `beyond/audio/films2/<lecture>.mp3` in the fresh-media repo, with its timing in
-`beyond/audio/films/<lecture>.json` here ({sig, voice, d, s}, as for video lessons). Record with
-`node .beyond-narration/vl-render.mjs film:<lecture>` (or `film:all` for those that need it). A film whose words changed no longer
+`beyond/audio/films/<lecture>.json` here ({sig, voice, d, s}, as for video lessons). How to record:
+`.beyond-narration/README.md`. A film whose words changed no longer
 matches its `sig`, so the device's voice reads it until it is recorded again. Raise `V` in js/films.js when a film changes.
 
 ## 4. Check
@@ -154,11 +154,10 @@ Rules for physics lectures (in place of the maths rules in section 1 where they 
 ## 7. Video lessons — `beyond/vl/<lecture id>.js`
 A video lesson is one long narrated lesson (10 minutes or more, aim for 11–14) for a lecture, drawn live by
 `js/video-lessons.js` (scene expansion and timing in `js/vl-core.js`). It is listed in `READY` in `js/video-lessons.js`
-(`id: minutes`) and opens at `#video/<id>`; the Videos tool in the bar lists them. Narration is recorded as MP3 by
-`.beyond-narration/vl-render.mjs` (the woman's voice of Quilio's short films: Kokoro `af_heart` at speed 1.0, 24 kHz mono
-48 kb/s MP3, loudness-normalised so phone speakers carry it) into `audio/vl/<id>.mp3` with each scene's and
-each sentence's timing in `<id>.json`. Only the JSON is committed to Fresh: the MP3 goes to the fresh-media repo
-(github.com/Junyi-chai/fresh-media, path `beyond/audio/vl/<id>.mp3`) and the page plays it from there (`MEDIA`; a local copy on
+(`id: minutes`) and opens at `#video/<id>`; the Videos tool in the bar lists them. Narration is recorded as MP3 by the
+voice of every Beyond video (`.beyond-narration/README.md`), with each scene's and each sentence's timing in
+`audio/vl/<id>.json`. Only the JSON is committed to Fresh: the MP3 goes to the fresh-media repo
+(github.com/Junyi-chai/fresh-media, path `beyond/audio/vl2/<id>.mp3`) and the page plays it from there (`MEDIA`; a local copy on
 localhost). Until the recording matches the script the device's voice reads it. Check a script with
 `node .beyond-narration/vl-check.mjs <id>` (it must print "No problems"). A complete example of every kind:
 `.beyond-narration/vl-example.js`.
