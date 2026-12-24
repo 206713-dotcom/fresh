@@ -1,0 +1,9 @@
+/* Fresh Malay: rainforest green, batik indigo and wau red. Topics are laid like woven songket, with a gold thread down the side. Loaded last. */
+:root { --tone: #23806a; --accent: #14695a; --accent-2: #b8352b; --gram: #14796a; --topi: #b8352b; --exam: #3a4fa3; --motif: none; }
+body::before { background: linear-gradient(180deg, #dcefe8 0, #eef6ee 460px, #f8f7f0 1100px, #f8f7f0 100%); }
+#view .wow { --wow-sky: #a9ddea; --wow-go: #0d5a4c; --wow-go-ink: #fff; --wow-ink: #0c2f2b; }
+/* songket: a woven gold border along the left of a topic, a kite-shaped number */
+.topic.panel { border: 0; border-left: 14px solid transparent; border-radius: 6px 24px 24px 6px; background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(135deg, #e3b04b 0 5px, var(--hue) 5px 11px, #e3b04b 11px 16px, color-mix(in srgb, var(--hue) 70%, #000) 16px 22px) border-box; }
+.topic .topic-no:has(> .is-scene) b { border-radius: 4px 50% 50% 50%; background: var(--hue); color: #fff; outline: 3px solid #fff; }
+.stg { border-top: 9px solid var(--hue); border-image: repeating-linear-gradient(135deg, #e3b04b 0 6px, var(--hue) 6px 13px) 9; } .lcard { border-radius: 6px 20px 20px 6px; }
+@media (max-width: 620px) { .topic.panel { border-left-width: 9px; } }

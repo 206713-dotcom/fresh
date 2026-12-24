@@ -1,0 +1,9 @@
+/* Fresh French: a railway line across France. Colours, the ground, and topics laid out as stations on a line. Loaded last. */
+:root { --tone: #3f7fb8; --accent: #1f5f97; --accent-2: #c8443a; --gram: #2c6fae; --topi: #c8503a; --exam: #6a5aa8; --motif: none; }
+body::before { background: linear-gradient(180deg, #dcebf6 0, #eef3f6 420px, #f7f3ea 1100px, #f7f3ea 100%); }
+#view .wow { --wow-sky: #bfe0f2; --wow-go: #b93a30; --wow-go-ink: #fff; --wow-ink: #10243c; }
+/* the line: each topic is a stop, joined by the track */
+.topic.panel { position: relative; overflow: visible; } .topic.panel > .topic-no { border-radius: 20px 0 0 20px; } .topic.panel::before { content: ""; position: absolute; z-index: 1; left: 30px; top: 34px; bottom: -56px; width: 7px; background: var(--hue); box-shadow: 0 0 0 2px #fff; } .topic.panel:nth-last-of-type(1)::before { bottom: 34px; }
+.topic .topic-no:has(> .is-scene) b { box-sizing: border-box; border: 5px solid var(--hue); border-radius: 50%; width: 44px; height: 44px; color: #10243c; font-size: 20px; font-weight: 500; } .topic .topic-no { z-index: auto; }
+.stg h3 small { display: inline-grid; place-items: center; box-sizing: border-box; width: 28px; height: 28px; align-self: center; border: 3px solid var(--hue); border-radius: 50%; background: #fff; color: #10243c; }
+@media (max-width: 620px) { .topic.panel > .topic-no { border-radius: 20px 20px 0 0; } .topic.panel::before { display: none; } }
