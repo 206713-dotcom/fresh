@@ -22,7 +22,7 @@
   };
   let ready = null; const subs = new Set();
   function load() {
-    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-18'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
+    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-20'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
   }
   const ai = () => (window.EC && EC.ai) || null;
   /* The engine persists an explicit Instant Examiner choice under this raw
@@ -362,6 +362,79 @@
     });
   }
   document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('[data-wq] textarea, [data-bt-answer]')) setTimeout(offerAI, 0, e.target); });   // after the browser has finished moving the focus
+
+  /* Background start for a model that is already saved on this device: the student writes an answer with
+     the local AI ready instead of waiting for a load the browser has already paid for. This NEVER starts
+     the 639 MB download - if the model is not fully saved, it does nothing. */
+  const GGUF_CACHE = 'ecbiz-business-qwen3-gguf-v5';   /* mirrors GGUF_CACHE in ../js/views/ai-marker.js */
+  const GGUF_PARTS = 13;                               /* 12 x 48 MiB + the last part */
+  function savedModelParts() {
+    if (typeof caches === 'undefined' || !caches || typeof caches.open !== 'function') return Promise.resolve(0);
+    return caches.has(GGUF_CACHE)
+      .then(has => has ? caches.open(GGUF_CACHE) : null)
+      .then(c => !c ? 0 : c.keys().then(reqs => reqs.filter(r => /model\.part-\d{2}$/.test(String(r.url))).length))
+      .catch(() => 0);
+  }
+  let preloading = false;
+  function preloadSavedAI() {
+    if (preloading) return;
+    preloading = true;
+    if (location.protocol === 'file:') return;
+    const conn = navigator.connection || {};
+    if (conn.saveData) return;            /* Data Saver: leave this device alone */
+    if (instantPreferred()) return;       /* the student chose the Instant Examiner on purpose */
+    savedModelParts().then(n => {
+      if (n < GGUF_PARTS) return;         /* not fully saved: never start the 639 MB download here */
+      return load().then(() => {
+        const A = ai();
+        if (!A || typeof A.load !== 'function' || A.isReady() || A.isLoading()) return;
+        const check = typeof A.checkDevice === 'function' ? A.checkDevice() : Promise.resolve(null);
+        return check.then(() => {
+          const dev = typeof A.device === 'function' ? A.device() : null;
+          if (A.isReady() || A.isLoading()) return;
+          if (dev && dev.verdict !== 'ok') return;   /* the engine's own device check declines */
+          if (!savedOnDevice()) return;              /* belt and braces */
+          A.load({ auto: true });
+          try { console.log('[Local AI] preloading the saved model'); } catch (e) { }
+        });
+      });
+    }).catch(() => { });                  /* a missing marker must never break practice */
+  }
+
+  /* Wait until the page has really finished: the load event, then an idle slot, and never while the tab
+     is hidden. If the entrance film is playing, let it finish first (12 s cap). */
+  function whenPageSettled(fn) {
+    let fired = false;
+    function fire() {
+      if (fired) return;
+      if (document.visibilityState === 'hidden') {
+        document.addEventListener('visibilitychange', function once() {
+          if (document.visibilityState !== 'visible') return;
+          document.removeEventListener('visibilitychange', once);
+          fire();
+        });
+        return;
+      }
+      fired = true;
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 6000 });
+      else setTimeout(fn, 2000);
+    }
+    function afterIntro() {
+      if (!document.documentElement.classList.contains('eb-intro')) return fire();
+      const t0 = Date.now();
+      const timer = setInterval(() => {
+        if (!document.documentElement.classList.contains('eb-intro') || Date.now() - t0 > 12000) {
+          clearInterval(timer);
+          fire();
+        }
+      }, 400);
+    }
+    if (document.readyState === 'complete') afterIntro();
+    else window.addEventListener('load', afterIntro, { once: true });
+  }
+
+  whenPageSettled(preloadSavedAI);
+
   function mountPanel(root) {
     paint(root); const f = () => paint(root); subs.add(f);
     load().then(() => {

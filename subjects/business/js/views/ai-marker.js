@@ -4051,7 +4051,7 @@
       updateDownloadBanner();
       probeGpuAdapter();
       loadChatTemplate(); /* prefetch the exact Qwen3 template while the model loads */
-      releaseWake = keepScreenAwake();
+      releaseWake = opts.auto ? function () { } : keepScreenAwake();   /* a background start never holds the screen awake */
       if (!opts.auto) {
         /* asks the browser not to clear the model when space runs low (user-started only) */
         try { if (navigator.storage && navigator.storage.persist) within(navigator.storage.persist(), 5000, false); } catch (e) {}
