@@ -1,0 +1,518 @@
+# Fresh Beyond, Probability, topics 3 and 4: curves, and the long run.
+
+== pr-3-1
+S: How likely is it that the next person you meet is exactly 170 centimetres tall? Exactly, to every decimal place? Zero. And yet everybody has some height. For things you measure rather than count, probability stops sitting on points. It spreads out, like butter.
+<<<
+## From bars to a curve
+!def Density | A function $f\ge0$ with $\int_{-\infty}^\infty f(x)\,dx=1$ is a **density** of $X$ if $P(a\le X\le b)=\displaystyle\int_a^bf(x)\,dx$ for all $a\le b$.
+Probability is **area** under the curve. The height is not a probability. It says how thickly the probability lies there, and it may well be greater than 1.
+!fig {"t":"pdf","h":400,"f":["hump"],"x":[-0.15,1.15],"w":560,"hh":270,"ticks":[0,0.2,0.5,1],"runs":[{"a":[0.2,0.2],"b":[0.2,0.5],"t":0.8,"dur":2}],"end":4} | The density 6x(1 − x). The gold area is the probability of a value between 0.2 and 0.5. Make the strip thinner, and the probability shrinks to nothing.
+!warn A single point has probability 0, because its strip has no width. So $P(X<b)=P(X\le b)$. For things you count, that would be wrong.
+### Worked example 1: find the constant
+$f(x)=cx(1-x)$ for $0\le x\le1$, and 0 elsewhere. Find $c$ and $P(0.2\le X\le0.5)$.
+Step 1. $\int_0^1x(1-x)\,dx=\tfrac12-\tfrac13=\tfrac16$. The total must be 1, so $c=6$.
+Step 2. $\int_{0.2}^{0.5}6x(1-x)\,dx=\left[3x^2-2x^3\right]_{0.2}^{0.5}=0.5-0.104=0.396$.
+## Collecting from the left
+!def Distribution function | $F(x)=P(X\le x)=\displaystyle\int_{-\infty}^xf(t)\,dt$. It grows from 0 to 1, and $F'(x)=f(x)$ wherever $f$ is continuous.
+Whenever you are stuck with a density, go to $F$ first. $F$ is a probability, and you can reason about probabilities.
+### Worked example 2: squaring
+$X$ is uniform on $[0,1]$: its density is 1 there. Find the density of $Y=X^2$.
+Step 1. $F_Y(y)=P(X^2\le y)=P(X\le\sqrt y)=\sqrt y$ for $0\le y\le1$.
+Step 2. Differentiate: $f_Y(y)=\dfrac1{2\sqrt y}$. Small values have become very likely: squaring makes small numbers smaller.
+!key Never change variables inside a density. Go through $F$: write the event in terms of $X$, then differentiate.
+## Mean and variance
+The sums become integrals, and nothing else changes: $E(X)=\int xf(x)\,dx$, $E(g(X))=\int g(x)f(x)\,dx$, $\operatorname{Var}(X)=E(X^2)-E(X)^2$. Linearity and the rules for sums stay true.
+### Worked example 3: uniform
+$X$ is uniform on $[a,b]$. Find mean and variance.
+Step 1. The density is $\tfrac1{b-a}$. The mean is the middle, $\tfrac{a+b}2$, by symmetry.
+Step 2. For $[0,1]$: $E(X^2)=\tfrac13$, so $\operatorname{Var}(X)=\tfrac13-\tfrac14=\tfrac1{12}$.
+Step 3. $[a,b]$ is $[0,1]$ stretched by $b-a$ and moved: $\operatorname{Var}=\dfrac{(b-a)^2}{12}$.
+### Worked example 4: leaning to one side
+$f(x)=2x$ on $[0,1]$. Find the mean and the median.
+Step 1. $E(X)=\int_0^12x^2\,dx=\tfrac23$.
+Step 2. The **median** $m$ has half the area on each side: $F(m)=m^2=\tfrac12$, so $m=0.707$.
+Step 3. Not the same number. The mean is where the shape balances, the median is where it is cut in two equal areas.
+!fig {"t":"pdf","h":390,"f":["lin"],"x":[-0.1,1.1],"w":540,"hh":270,"ticks":[0,1],"runs":[{"a":[0,0],"b":[0,0.7071],"t":0.6}],"pts":[{"x":0.6667,"lab":"mean 0.667","col":"rose","lx":-62},{"x":0.7071,"lab":"median 0.707","col":"blue","lx":-74,"ly":-26}],"end":4} | The gold area is exactly one half. The balance point lies a little further left.
+### Worked example 5: the best of three
+Three numbers are chosen independently and uniformly from $[0,1]$. Find the expected value of the largest, $M$.
+Step 1. $M\le x$ means that all three are at most $x$: $F(x)=x^3$.
+Step 2. $f(x)=3x^2$, so $E(M)=\int_0^13x^3\,dx=\tfrac34$.
+Step 3. In general, the largest of $n$ has mean $\tfrac n{n+1}$. The $n$ numbers cut the interval into $n+1$ pieces that are equally long on average.
+### Going deeper: every distribution from one
+A computer gives you uniform numbers $U$ on $[0,1]$. How do you get numbers with another distribution function $F$? If $F$ is continuous and strictly increasing, put $X=F^{-1}(U)$. Then $P(X\le x)=P(U\le F(x))=F(x)$. Done. For $F(x)=1-e^{-x}$ this gives $X=-\ln(1-U)$. One machine makes all distributions. The labs in this course work exactly like that. And backwards, $F(X)$ is always uniform. This is used to test whether data fit a theory: put them through the supposed $F$, and see if the result looks flat.
+!exam Write down where the density is not 0, and split your integrals there. Most lost marks are lost at the ends of the interval.
+>>>
+F: P(a\le X\le b)=\int_a^bf(x)\,dx :: probability is area
+F: F(x)=P(X\le x),\quad F'(x)=f(x) :: collect from the left
+F: E(X)=\int x\,f(x)\,dx :: the balance point
+F: \operatorname{Var}=\frac{(b-a)^2}{12} :: uniform on $[a,b]$
+W: Reading the height of a density as a probability.
+W: Changing the variable in $f$ without the derivative.
+W: Forgetting that the total area must be 1.
+N: [1] $f(x)=cx^2$ on $[0,2]$ and 0 elsewhere. Find $c$. = 0.375 ~ 0.0005
+N: [2] For the same density, find $P(X>1)$. = 0.875 ~ 0.0005
+N: [2] For the same density, find $E(X)$. = 1.5 ~ 0.0005
+N: [1] $X$ is uniform on $[3,9]$. Find $\operatorname{Var}(X)$. = 3 ~ 0
+N: [2] $f(x)=\tfrac12x$ on $[0,2]$. Find the median, to 3 significant figures. = 1.4142 ~ 0.006
+N: [2] $F(x)=1-\tfrac1{x^2}$ for $x\ge1$. Find $P(X>3)$, to 3 significant figures. = 0.11111 ~ 0.0006
+N: [2] For the same distribution, find $E(X)$. = 2 ~ 0
+N: [2] A bus comes every 12 minutes and you arrive at random. Find the probability that you wait more than 9 minutes. = 0.25 ~ 0.0005
+N: [3] A stick of length 1 is broken at a random point. Find the expected length of the longer piece. = 0.75 ~ 0.0005
+N: [3] $X$ is uniform on $[0,1]$. Find $E(e^X)$, to 3 significant figures. = 1.71828 ~ 0.006
+N: [3] Four numbers are chosen independently and uniformly from $[0,1]$. Find the expected value of the smallest. = 0.2 ~ 0.0005
+C: [1] A density has the height 3 at some point. That is | impossible | *possible | possible only for negative $x$ | a probability of 3 | Uniform on $[0,\tfrac13]$ has height 3 everywhere.
+C: [1] $X$ has a density. Then $P(X=2)$ is | $f(2)$ | *0 | $F(2)$ | between 0 and 1 but unknown | No width, no area.
+C: [2] $F$ is the distribution function of $X$. Then $P(X>5)$ is | $F(5)$ | *$1-F(5)$ | $f(5)$ | $F(-5)$ | The complement.
+C: [2] A density has a long tail to the right. Usually | mean = median | *mean > median | mean < median | the mean is 0 | Far values pull the balance point, but not the halfway point.
+C: [2] $X$ is uniform on $[0,1]$. The density of $2X$ on $[0,2]$ is | 2 | 1 | *$\tfrac12$ | $\tfrac14$ | Twice as wide, half as high.
+X: [2] $X$ is uniform on $[0,1]$ and $Y=X^3$. Find the density of $Y$ for $0<y<1$. (in y) = y^(-2/3)/3
+X: [2] $F(x)=1-e^{-x^2}$ for $x\ge0$. Find the density. = 2*x*exp(-x^2)
+Q: [3] $X$ is uniform on $[0,1]$. Find the distribution function of $Y=-\ln X$, and its density.
++ $P(-\ln X\le y)=P(X\ge e^{-y})$ :: X\ge e^{-y}|X>e^{-y}|X≥e^{-y}|e^{-y}|e^(-y)
++ $F(y)=1-e^{-y}$ for $y\ge0$ :: 1-e^{-y}|1 - e^{-y}|1-e^(-y)
++ $f(y)=e^{-y}$ :: f(y)=e^{-y}|density|derivative|differentiat
+A: For $y\ge0$: $P(-\ln X\le y)=P(\ln X\ge-y)=P(X\ge e^{-y})=1-e^{-y}$. Differentiating gives the density $e^{-y}$ for $y\ge0$, and 0 for $y<0$. That is the exponential distribution of the next lecture.
+Q: [4] $X\ge0$ has a density. Prove that $E(X)=\int_0^\infty P(X>t)\,dt$.
++ writes $P(X>t)=\int_t^\infty f(x)\,dx$ :: \int_t|integral from t|int_t
++ swaps the order of integration :: swap|order|fubini|double integral|region
++ inner integral $\int_0^xdt=x$ :: = x|=x|\int_0^x|length x
+A: $\int_0^\infty P(X>t)\,dt=\int_0^\infty\int_t^\infty f(x)\,dx\,dt$. The region is $0\le t\le x$. Integrate over $t$ first: $\int_0^\infty\left(\int_0^xdt\right)f(x)\,dx=\int_0^\infty xf(x)\,dx=E(X)$. The order may be swapped because nothing is negative. It is the same formula as $\sum P(X\ge k)$ for whole numbers.
+Q: [4] A point is chosen at random in a disc of radius 1 (equal areas are equally likely). Find the density of its distance $R$ from the centre, and $E(R)$. Why is it not $\tfrac12$?
++ $P(R\le r)=\tfrac{\pi r^2}\pi=r^2$ :: r^2|r²
++ density $2r$ :: 2r|2 r
++ $E(R)=\tfrac23$ :: 2/3|\frac23|\tfrac23|\frac{2}{3}
++ there is more area further out :: more area|more room|outer|further out|ring
+A: $R\le r$ means the point lies in a disc of radius $r$, so $F(r)=\tfrac{\pi r^2}\pi=r^2$, and $f(r)=2r$ on $[0,1]$. $E(R)=\int_0^12r^2\,dr=\tfrac23$. It would be $\tfrac12$ if every distance were equally likely, but a thin ring further out has more area than one near the centre.
+
+== pr-3-2
+S: Two curves rule the world of chance. One describes waiting for something that can come at any moment, and it forgets everything. The other appears whenever many small influences add up: heights, errors, marks, the noise in your headphones. Let us get to know them.
+<<<
+## Waiting without a memory
+!def Exponential distribution | $X\ge0$ is **exponential** with rate $\lambda>0$ if $f(x)=\lambda e^{-\lambda x}$ for $x\ge0$. Then $P(X>x)=e^{-\lambda x}$, $E(X)=\tfrac1\lambda$ and $\operatorname{Var}(X)=\tfrac1{\lambda^2}$.
+It is the time until the next call, the next click of a Geiger counter, the decay of an atom. If events come like Poisson's with $\lambda$ a minute, then "no event in $x$ minutes" has probability $e^{-\lambda x}$. That is exactly $P(X>x)$.
+!fig {"t":"pdf","h":400,"f":["exp",0.5],"x":[0,9],"w":580,"hh":270,"ticks":[0,2,4,6,8],"runs":[{"a":[0,0],"b":[0,2],"t":0.6,"col":"gold"}],"pts":[{"x":2,"lab":"mean 2","col":"rose","lx":42}],"end":4} | Mean waiting time 2 minutes. Yet 63 per cent of the waits are shorter than 2 minutes. A few very long ones make up for it.
+### Worked example 1: the lamp that does not age
+A lamp lasts 1000 hours on average, exponentially. (a) How likely does it last 1500 hours? (b) It has already lasted 1000. How likely are another 1500?
+Step 1. $\lambda=\tfrac1{1000}$. (a) $e^{-1.5}=0.223$.
+Step 2. (b) $\dfrac{P(X>2500)}{P(X>1000)}=e^{-2.5+1}=e^{-1.5}$. The same.
+Step 3. An old one is as good as new. That is right for atoms, and wrong for people.
+### Worked example 2: whichever comes first
+Two independent lamps have rates $\lambda$ and $\mu$. When does the first one fail, and which one is it?
+Step 1. Neither has failed by $x$: $e^{-\lambda x}e^{-\mu x}=e^{-(\lambda+\mu)x}$. Exponential again, and the rates add.
+Step 2. Lamp 1 fails first with probability $\int_0^\infty\lambda e^{-\lambda x}e^{-\mu x}\,dx=\dfrac\lambda{\lambda+\mu}$.
+## The bell
+!def Normal distribution | $X$ is **normal** with mean $\mu$ and standard deviation $\sigma$, written $N(\mu,\sigma^2)$, if $f(x)=\dfrac1{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}}$. For $\mu=0$, $\sigma=1$ it is the **standard normal** $Z$, with distribution function $\Phi$.
+!fig {"t":"pdf","h":420,"f":["normal",0,1],"x":[-3.6,3.6],"w":620,"hh":290,"ticks":[[-3,"μ−3σ"],[-2,"μ−2σ"],[-1,"μ−σ"],[0,"μ"],[1,"μ+σ"],[2,"μ+2σ"],[3,"μ+3σ"]],"runs":[{"a":[0,-3],"b":[0,3],"col":"violet","t":3.8},{"a":[0,-2],"b":[0,2],"col":"blue","t":2.2},{"a":[0,-1],"b":[0,1],"col":"gold","t":0.6}],"end":6} | Gold: 68 per cent lie within one standard deviation. With the blue part, 95 per cent within two. With the violet, 99.7 per cent within three.
+There is no elementary formula for the area. So everybody uses the same table, for $Z$, after changing to standard units.
+!key $P(X\le x)=\Phi\!\left(\dfrac{x-\mu}\sigma\right)$, and $\Phi(-z)=1-\Phi(z)$.
+| $z$ | 0 | 0.5 | 1 | 1.5 | 1.645 | 1.96 | 2 | 2.5 | 3 |
+| $\Phi(z)$ | 0.5 | 0.6915 | 0.8413 | 0.9332 | 0.9500 | 0.9750 | 0.9772 | 0.9938 | 0.9987 |
+### Worked example 3: heights
+Heights are normal with mean 172 cm and standard deviation 8 cm. What share is taller than 184 cm? And between 164 and 188?
+Step 1. $z=\tfrac{184-172}8=1.5$. So $1-0.9332=0.0668$, about 7%.
+Step 2. $z=-1$ and $z=2$. $\Phi(2)-\Phi(-1)=0.9772-0.1587=0.8185$.
+### Worked example 4: backwards
+How tall must a door be so that 97.5% of these people fit through upright?
+Step 1. $\Phi(z)=0.975$ gives $z=1.96$.
+Step 2. $172+1.96\cdot8=187.7$ cm.
+!thm Sums of normals | If $X\sim N(\mu_1,\sigma_1^2)$ and $Y\sim N(\mu_2,\sigma_2^2)$ are independent, then $X+Y\sim N(\mu_1+\mu_2,\,\sigma_1^2+\sigma_2^2)$. The bell stays a bell.
+### Worked example 5: does it fit?
+Bolts have a mean of 9.9 mm and holes one of 10 mm, both normal with standard deviation 0.03 mm, independent. How likely does a bolt not fit?
+Step 1. Look at the difference $D$, hole minus bolt: mean $0.1$, variance $2\cdot0.03^2$, standard deviation $0.0424$.
+Step 2. It does not fit if $D<0$: $z=\tfrac{-0.1}{0.0424}=-2.36$. The probability is about $0.009$.
+### Going deeper: where does the root of 2π come from?
+Why is $I=\int_{-\infty}^\infty e^{-x^2/2}\,dx=\sqrt{2\pi}$, with a circle's number in it? Nobody can find an antiderivative. So square it: $I^2=\iint e^{-(x^2+y^2)/2}\,dx\,dy$. The function depends only on the distance from the origin, so the picture is perfectly round. In polar coordinates, $I^2=\int_0^{2\pi}\!\int_0^\infty e^{-r^2/2}\,r\,dr\,d\theta=2\pi\left[-e^{-r^2/2}\right]_0^\infty=2\pi$. The extra $r$ makes the integral easy. And the $\pi$ is there because two independent bells together are round: seen from above, their hill has no corners and no preferred direction. No other independent pair of densities has this property.
+!exam Always write the step $z=\tfrac{x-\mu}\sigma$, and make a small sketch with the area shaded. Then you see whether you need $\Phi$ or $1-\Phi$.
+>>>
+F: P(X>x)=e^{-\lambda x} :: exponential, mean $\frac1\lambda$
+F: z=\frac{x-\mu}\sigma :: standard units
+F: \Phi(-z)=1-\Phi(z) :: the bell is symmetric
+F: X\pm Y\sim N(\mu_1\pm\mu_2,\ \sigma_1^2+\sigma_2^2) :: independent normals
+W: Dividing by the variance instead of the standard deviation.
+W: Using $\Phi(z)$ where the area to the right was asked.
+W: Thinking that a machine without memory is "due" to fail.
+N: [2] $X$ is exponential with mean 5. Find $P(X>10)$, to 3 significant figures. = 0.13534 ~ 0.0006
+N: [2] $X$ is exponential with rate 2. Find its median, to 3 significant figures. = 0.34657 ~ 0.0006
+N: [2] Calls come at 6 an hour, Poisson. Find the probability that the next one comes within 5 minutes, to 3 significant figures. = 0.39347 ~ 0.0006
+N: [2] $X\sim N(50,10^2)$. Use the table to find $P(X>65)$. = 0.0668 ~ 0.0002
+N: [2] $X\sim N(50,10^2)$. Use the table to find $P(40<X<70)$. = 0.8185 ~ 0.0004
+N: [2] $X\sim N(20,\sigma^2)$ and $P(X<23.29)=0.95$. Find $\sigma$. = 2 ~ 0.006
+N: [2] Marks are normal with mean 58 and standard deviation 12. The best 2.5% get a prize. Find the lowest mark for a prize, to 3 significant figures. = 81.52 ~ 0.06
+N: [3] $X\sim N(10,3^2)$ and $Y\sim N(6,4^2)$ are independent. Find $P(X>Y)$ to 3 decimal places ($\Phi(0.8)=0.7881$). = 0.788 ~ 0.0006
+N: [3] Two independent machines fail after exponential times with means 2 and 6 years. Find the expected time until the first failure, in years. = 1.5 ~ 0.0005
+N: [3] In the same story, find the probability that the machine with mean 6 fails first. = 0.25 ~ 0.0005
+N: [3] Eggs weigh 60 g on average with standard deviation 4 g, normal and independent. Find the standard deviation of the weight of 16 eggs, in grams. = 16 ~ 0
+C: [1] About what share of a normal population lies more than two standard deviations **above** the mean? | 5% | *2.3% | 0.3% | 16% | Half of the 4.6% outside.
+C: [2] You have waited 20 minutes for something exponential with mean 10 minutes. The expected further wait is | 0 | less than 10 minutes | *10 minutes | 20 minutes | No memory.
+C: [2] Which cannot be exactly normal? | Measurement errors | *The number of goals in a match | The voltage of noise | A difference of two normals | Goals are whole numbers and not negative.
+C: [2] The bell of $N(0,2^2)$ compared with $N(0,1)$ is | higher and wider | *lower and wider | higher and narrower | moved to the right | The area must stay 1.
+C: [2] $\Phi(1)=0.8413$. Then $P(-1<Z<1)$ is | $0.8413$ | *$0.6826$ | $0.1587$ | $0.3174$ | $2\cdot0.8413-1$.
+X: [2] $X$ is exponential with rate $a$. Find $P(1<X<2)$. (in a) = exp(-a) - exp(-2*a)
+X: [2] $X$ is exponential with mean $m$. Find the time by which half of them have ended. (in m) = m*ln(2)
+Q: [3] Derive the mean of the exponential distribution with rate $\lambda$ from its density.
++ sets up $\int_0^\infty x\lambda e^{-\lambda x}\,dx$ :: \int_0|integral|x\lambda|lambda x
++ integrates by parts, or uses $\int P(X>x)\,dx$ :: parts|P(X>x)|-xe|- x e
++ $\tfrac1\lambda$ :: 1/\lambda|\frac1\lambda|\tfrac1\lambda|1/lambda|\frac{1}{\lambda}
+A: $E(X)=\int_0^\infty x\,\lambda e^{-\lambda x}\,dx$. By parts, $=\left[-xe^{-\lambda x}\right]_0^\infty+\int_0^\infty e^{-\lambda x}\,dx=0+\tfrac1\lambda$. Or quicker: $E(X)=\int_0^\infty P(X>x)\,dx=\int_0^\infty e^{-\lambda x}\,dx=\tfrac1\lambda$.
+Q: [4] Prove that a waiting time $X>0$ without memory, $P(X>s+t)=P(X>s)P(X>t)$ for all $s,t\ge0$, must be exponential. You may use that $G(t)=P(X>t)$ is continuous and that $0<G(1)<1$.
++ $G(s+t)=G(s)G(t)$, so $G(n)=G(1)^n$ :: G(n)|G(1)^n|power
++ $G(\tfrac mn)=G(1)^{m/n}$ :: m/n|rational|\frac mn|fraction
++ continuity gives all real $t$ :: continu|limit|all real
++ $G(t)=e^{-\lambda t}$ with $\lambda=-\ln G(1)$ :: e^{-\lambda|\ln G(1)|ln G(1)|e^(-
+A: From the equation, $G(n)=G(1)^n$ for whole $n$. Also $G(\tfrac1n)^n=G(1)$, so $G(\tfrac1n)=G(1)^{1/n}$, and $G(\tfrac mn)=G(1)^{m/n}$. Since $G$ is continuous and every real number is a limit of fractions, $G(t)=G(1)^t$ for all $t\ge0$. Put $\lambda=-\ln G(1)>0$. Then $P(X>t)=e^{-\lambda t}$, which is the exponential distribution.
+Q: [4] Show that the standard normal density has its two turning points of curvature (inflexions) at $x=\pm1$, and that $E(Z)=0$ and $\operatorname{Var}(Z)=1$.
++ $f'=-xf$ and $f''=(x^2-1)f$ :: x^2-1|x²-1|-xf|- x f|f''
++ changes sign at $\pm1$ :: \pm1|\pm 1|±1|sign
++ $E(Z)=0$ by symmetry :: symmetr|odd
++ by parts $\int x^2f=\int f=1$ :: parts|\int f|=1|= 1
+A: With $f(x)=\tfrac1{\sqrt{2\pi}}e^{-x^2/2}$, $f'=-xf$ and $f''=(x^2-1)f$. Since $f>0$, the sign of $f''$ changes exactly at $x=\pm1$. $xf(x)$ is odd, and its integral exists, so $E(Z)=0$. And $\int x\cdot xf\,dx=\int x\cdot(-f')\,dx=[-xf]+\int f\,dx=0+1$. So $\operatorname{Var}(Z)=1$. That is why $\sigma$ can be seen in the picture: it is where the bell stops bending one way and begins to bend the other.
+
+== pr-3-3
+S: Height and weight. Two friends who want to meet. The first and the second break of a stick. As soon as two random numbers appear together, one question is always there: how much does one tell you about the other? The answer is a landscape.
+<<<
+## A hill over the plane
+!def Joint density | $X$ and $Y$ have the **joint density** $f(x,y)\ge0$ if $P\big((X,Y)\in A\big)=\displaystyle\iint_Af(x,y)\,dx\,dy$ for every region $A$. The total volume is 1.
+If you only care about $X$, add up over all $y$: the **marginal** density is $f_X(x)=\int f(x,y)\,dy$. It is the shadow of the hill on one wall.
+!thm Independence | $X$ and $Y$ are independent exactly when $f(x,y)=f_X(x)\,f_Y(y)$.
+In particular the region where $f>0$ must then be a rectangle (perhaps an infinite one). If $x$ limits the possible values of $y$, they are not independent. You see that without any calculation.
+### Worked example 1: a triangle
+$f(x,y)=2$ on the triangle $0<y<x<1$. Find the marginal densities. Are $X$ and $Y$ independent?
+Step 1. $f_X(x)=\int_0^x2\,dy=2x$ on $[0,1]$.
+Step 2. $f_Y(y)=\int_y^12\,dx=2(1-y)$.
+Step 3. $2x\cdot2(1-y)\ne2$. Not independent. Of course not: if you know $X=0.1$, then $Y<0.1$.
+!fig {"t":"square","h":410,"w":300,"rule":"less","d":1,"dots":260,"ax":["x","y"],"count":0,"play":1,"end":7} | Random points in a square. Keep only the gold ones below the diagonal, and you have this density. Far right, tall columns: X likes to be large.
+## Uniform in a square: draw it
+If $X$ and $Y$ are independent and uniform on $[0,1]$, then the joint density is 1 on the unit square, and every probability is an area. Draw the region first.
+### Worked example 2: a sum and a product
+Find $P(X+Y<\tfrac12)$ and $P(XY<\tfrac14)$.
+Step 1. $x+y<\tfrac12$ is a triangle with legs $\tfrac12$: $\tfrac18$.
+Step 2. $xy<\tfrac14$: for $x<\tfrac14$ every $y$ is good, area $\tfrac14$. For $x>\tfrac14$ we need $y<\tfrac1{4x}$: area $\int_{1/4}^1\tfrac{dx}{4x}=\tfrac14\ln4$.
+Step 3. Together $\tfrac14(1+\ln4)=0.597$.
+!fig {"t":"square","h":420,"w":310,"rule":"prod","d":0.25,"dots":400,"ax":["x","y"],"play":1,"end":7} | The region xy < 1/4. The share of the points comes close to 0.597.
+### Worked example 3: a broken stick
+A stick of length 1 is broken at two independent random places. How likely can the three pieces form a triangle?
+Step 1. A triangle needs every piece shorter than $\tfrac12$ (each side less than the other two together).
+Step 2. Say $x<y$. The pieces are $x$, $y-x$ and $1-y$. The conditions are $x<\tfrac12$, $y-x<\tfrac12$ and $y>\tfrac12$.
+Step 3. In the half square $x<y$ (area $\tfrac12$) this is a triangle with corners $(0,\tfrac12)$, $(\tfrac12,\tfrac12)$, $(\tfrac12,1)$, with area $\tfrac18$.
+Step 4. $\tfrac18:\tfrac12=\tfrac14$. The other half, $y<x$, gives the same. So $P=\tfrac14$.
+## The sum of two
+!thm Convolution | If $X$ and $Y$ are independent, then $X+Y$ has the density $f_{X+Y}(s)=\displaystyle\int f_X(x)\,f_Y(s-x)\,dx$.
+### Why it is true: slide along a line
+The sum is $s$ on the line $x+y=s$. Along it, the height of the hill is $f_X(x)f_Y(s-x)$. Precisely: $P(X+Y\le s)=\int f_X(x)F_Y(s-x)\,dx$, and you differentiate with respect to $s$.
+### Worked example 4: two uniforms
+Find the density of $X+Y$ for two independent uniforms on $[0,1]$.
+Step 1. $f_X(x)f_Y(s-x)$ is 1 when $0<x<1$ and $s-1<x<s$, and 0 otherwise. So the density is the length of the overlap.
+Step 2. For $0<s<1$ the length is $s$, for $1<s<2$ it is $2-s$. A triangle.
+!fig {"t":"pdf","h":400,"f":["tri",0,2],"x":[-0.4,2.4],"w":580,"hh":270,"ticks":[0,1,2],"max":1.1,"marks":[{"f":["unif",0,1],"col":"blue","lab":"one number","lx":0.25,"t":0}],"end":2} | Blue: one uniform number is flat. Green: the sum of two is a tent. Middle values have many ways to happen, just as with two dice.
+## Do they go together?
+!def Covariance and correlation | $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$. The **correlation** $\rho=\dfrac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}$ has no units, and $-1\le\rho\le1$.
+$\rho=1$ or $-1$ means that all points lie on a straight line. $\rho=0$ means no **linear** connection.
+### Worked example 5: the triangle again
+Find $\rho$ for $f=2$ on $0<y<x<1$.
+Step 1. $E(X)=\int_0^12x^2\,dx=\tfrac23$, $E(Y)=\tfrac13$, $E(XY)=\int_0^1\!\int_0^x2xy\,dy\,dx=\int_0^1x^3\,dx=\tfrac14$.
+Step 2. $\operatorname{Cov}=\tfrac14-\tfrac29=\tfrac1{36}$.
+Step 3. $\operatorname{Var}(X)=\tfrac12-\tfrac49=\tfrac1{18}$, and $\operatorname{Var}(Y)=\tfrac1{18}$ too. So $\rho=\tfrac{1/36}{1/18}=\tfrac12$.
+!warn Correlation is not cause. Ice cream sales and sunburn rise together because of a third thing. And $\rho=0$ does not mean independent: a circle of points has no slope, but plenty of structure.
+### Going deeper: why the correlation stays between −1 and 1
+Take means 0. For every real $t$, $0\le E\big((X+tY)^2\big)=E(X^2)+2tE(XY)+t^2E(Y^2)$. A quadratic in $t$ that is never negative has no two different roots, so its discriminant is at most 0: $4E(XY)^2\le4E(X^2)E(Y^2)$. That says $\operatorname{Cov}^2\le\operatorname{Var}(X)\operatorname{Var}(Y)$. It is the Cauchy–Schwarz inequality again, and there is a reason. Think of random variables with mean 0 as arrows. The covariance is their dot product, the standard deviation is the length, and the correlation is the cosine of the angle between them. Uncorrelated means at right angles. That is why standard deviations add like Pythagoras.
+!exam Sketch the region before you write an integral. The limits come from the drawing, not from your memory.
+>>>
+F: f_X(x)=\int f(x,y)\,dy :: the marginal density
+F: f(x,y)=f_X(x)\,f_Y(y) :: independent, and only then
+F: f_{X+Y}(s)=\int f_X(x)\,f_Y(s-x)\,dx :: independent sum
+F: \rho=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\,\sigma_Y} :: between $-1$ and $1$
+W: Taking constant limits for a region that is not a rectangle.
+W: Concluding "independent" from correlation 0.
+W: Adding densities to get the density of a sum.
+N: [2] $f(x,y)=c\,(x+y)$ on the unit square. Find $c$. = 1 ~ 0
+N: [2] For the same density, find $P(X<\tfrac12)$. = 0.375 ~ 0.0005
+N: [2] $X$ and $Y$ are independent and uniform on $[0,1]$. Find $P(X+Y<1.5)$. = 0.875 ~ 0.0005
+N: [2] $X$ and $Y$ are independent and uniform on $[0,1]$. Find $P(Y>2X)$. = 0.25 ~ 0.0005
+N: [2] $X$ and $Y$ are independent and uniform on $[0,1]$. Find $P(X^2+Y^2<1)$, to 3 significant figures. = 0.7854 ~ 0.0006
+N: [3] $X$ and $Y$ are independent and uniform on $[0,1]$. Find $E|X-Y|$, to 3 significant figures. = 0.33333 ~ 0.0006
+N: [2] $\operatorname{Cov}(X,Y)=6$, $\sigma_X=3$ and $\sigma_Y=4$. Find the correlation. = 0.5 ~ 0
+N: [2] $X$ and $Y$ have standard deviations 3 and 4 and correlation $-0.5$. Find the standard deviation of $X+Y$, to 3 significant figures. = 3.60555 ~ 0.006
+N: [3] $f(x,y)=8xy$ on $0<y<x<1$. Find $E(X)$. = 0.8 ~ 0.0005
+N: [3] $X$ and $Y$ are independent and exponential with rate 1. Find $P(X+Y>2)$, to 3 significant figures. = 0.40601 ~ 0.0006
+N: [3] Ann comes at a random time between 12 and 1, Ben at one between 12 and 2, independently. Find the probability that Ann comes first. = 0.75 ~ 0.0005
+C: [1] $f(x,y)>0$ exactly for $x^2+y^2<1$. Then $X$ and $Y$ are | independent | *not independent | independent only if $f$ is constant | equal | If $X$ is near 1, then $Y$ is near 0.
+C: [2] $X$ and $Y=-2X+3$ have the correlation | $-2$ | *$-1$ | 0 | 1 | All on one falling line.
+C: [2] The correlation of two variables changes when you | *square one of them | measure one in cm instead of m | add 5 to one | swap them | Units and shifts cancel, bending does not.
+C: [2] $X$ and $Y$ are independent and uniform on $[0,1]$. The most likely region for $X+Y$ is near | 0 | *1 | 2 | everywhere the same | The top of the tent.
+C: [2] Two shares have correlation $+1$ and the same variance. Half of your money in each brings | half the variance | *no less variance | no variance | twice the variance | Nothing ever balances.
+X: [2] $f(x,y)=x+y$ on the unit square. Find the marginal density $f_X(x)$. = x + 1/2
+X: [2] $X$ and $Y$ are independent and exponential with rate 1. Find the density of $X+Y$ at $s>0$. (in s) = s*exp(-s)
+Q: [3] $X$ and $Y$ are independent with the same density. Explain without an integral why $P(X<Y)=\tfrac12$.
++ symmetric: swapping changes nothing :: symmetr|swap|exchange|same
++ $P(X=Y)=0$ :: P(X=Y)|equal|zero|0
++ so both are $\tfrac12$ :: 1/2|half|\frac12|\tfrac12
+A: The pair $(X,Y)$ has the same distribution as $(Y,X)$, because the joint density $f(x)f(y)$ is symmetric. So $P(X<Y)=P(Y<X)$. The line $x=y$ has no area, so $P(X=Y)=0$. The two equal probabilities add up to 1, and each is $\tfrac12$.
+Q: [4] Three points are chosen independently and uniformly on a circle. How likely does the triangle contain the centre? Prove it.
++ the centre is outside exactly when all lie on some half circle :: half circle|semicircle|half-circle|half
++ point $i$ is the first, the other two within the next half turn: $\tfrac14$ :: 1/4|\frac14|\tfrac14|\tfrac12\cdot\tfrac12|(1/2)^2
++ three disjoint cases: $\tfrac34$ :: 3/4|\frac34|\tfrac34|three cases|disjoint
++ $\tfrac14$ :: 1-|1 -|1/4|\tfrac14|\frac14
+A: The centre lies outside exactly when all three points lie on a half circle. In that case exactly one point is "first" going anticlockwise, with both others within the next half turn (up to events with probability 0). For a given point this has probability $\tfrac12\cdot\tfrac12=\tfrac14$. The three cases are disjoint, so $\tfrac34$. The centre is inside with probability $\tfrac14$.
+Q: [4] $X$ and $Y$ are independent standard normal variables. Show that the joint density depends only on the distance $r$ from the origin, and find $P(R>r)$.
++ $f(x,y)=\tfrac1{2\pi}e^{-(x^2+y^2)/2}$ :: x^2+y^2|2\pi|x²+y²
++ polar coordinates with the factor $r$ :: polar|r\,dr|r dr|rdr|s\,ds|d\theta
++ $e^{-r^2/2}$ :: e^{-r^2/2}|e^(-r^2/2)|e^{-\frac{r^2}2}
+A: $f(x,y)=\tfrac1{2\pi}e^{-x^2/2}e^{-y^2/2}=\tfrac1{2\pi}e^{-r^2/2}$. So $P(R>r)=\int_0^{2\pi}\!\int_r^\infty\tfrac1{2\pi}e^{-s^2/2}\,s\,ds\,d\theta=e^{-r^2/2}$. So $R^2$ is exponential with mean 2. Turn it round and you have a way to make normal numbers from uniform ones: $R=\sqrt{-2\ln U}$ and a random angle. It is called the Box–Muller method.
+
+== pr-4-1
+S: Toss a coin a million times and you will get very nearly half heads. Everybody knows that. But why? The coin has no memory and never tries to make up for anything. The proof takes four lines, and it is one of the great bargains of mathematics.
+<<<
+## Averages settle down
+!fig {"t":"paths","h":430,"w":640,"hh":330,"src":"die","avg":1,"n":400,"m":4,"y":[1,6],"base":1,"mu":3.5,"env":3.416,"lines":[{"v":3.5,"lab":"3.5","col":"lime"}],"ticks":[100,200,300,400],"dur":6,"play":1,"end":8,"wide":1} | Four people each throw a die 400 times and keep the average so far. The start is wild. Then all of them are drawn to 3.5. Dashed: two standard deviations, which shrink like one over the root of n.
+Let $X_1,X_2,\dots$ be independent copies of $X$ with mean $\mu$ and variance $\sigma^2$, and let $\bar X_n=\tfrac1n(X_1+\dots+X_n)$. We know that $E(\bar X_n)=\mu$ and $\operatorname{Var}(\bar X_n)=\tfrac{\sigma^2}n$. The spread goes to 0. What does that say about probabilities?
+## Two inequalities that cost nothing
+!thm Markov's inequality | If $X\ge0$ and $a>0$, then $P(X\ge a)\le\dfrac{E(X)}a$.
+### Why it is true: a floor under X
+Let $I=1$ if $X\ge a$, and 0 if not. Then always $X\ge aI$: if $I=0$ because $X\ge0$, and if $I=1$ because $X\ge a$. Take expectations: $E(X)\ge a\,P(X\ge a)$. $\blacksquare$
+If the average wage is £3000, then at most a third of the people can earn £9000 or more. You need to know nothing else.
+!thm Chebyshev's inequality | $P\big(|X-\mu|\ge k\sigma\big)\le\dfrac1{k^2}$ for every $k>0$, whatever the distribution.
+### Why it is true: Markov for the square
+$(X-\mu)^2\ge0$ has the expectation $\sigma^2$. Markov with $a=k^2\sigma^2$ gives $P\big((X-\mu)^2\ge k^2\sigma^2\big)\le\tfrac{\sigma^2}{k^2\sigma^2}=\tfrac1{k^2}$. $\blacksquare$
+### Worked example 1: how good is it?
+What does Chebyshev say about being two standard deviations away? And what is the truth for a normal variable?
+Step 1. Chebyshev: at most $\tfrac14=25\%$.
+Step 2. Normal: about $4.6\%$.
+Step 3. The inequality is generous because it must also hold for the worst distribution there is. That is the price of knowing nothing.
+## The law
+!thm Law of large numbers | For every $\varepsilon>0$, $P\big(|\bar X_n-\mu|\ge\varepsilon\big)\to0$ as $n\to\infty$.
+### Why it is true: one line now
+Chebyshev for $\bar X_n$, whose variance is $\tfrac{\sigma^2}n$: $P\big(|\bar X_n-\mu|\ge\varepsilon\big)\le\dfrac{\sigma^2}{n\varepsilon^2}\to0$. $\blacksquare$
+!key The average comes close to the mean because variances add while the average divides by $n$. No force pulls it back.
+### Worked example 2: the gambler's mistake
+A fair coin shows 60 heads in the first 100 tosses. "Now tails must catch up." What do you expect after 1000 tosses?
+Step 1. The next 900 tosses bring 450 heads on average, whatever happened before. So 510 in all.
+Step 2. The surplus of 10 (over 50) is expected to stay. But its **share** falls from $60\%$ to $51\%$.
+Step 3. Chance does not correct its mistakes. It drowns them.
+### Worked example 3: asking people
+How many people must a poll ask, so that the share who say yes is within 3 percentage points of the truth with probability at least 95%, by Chebyshev?
+Step 1. One answer has variance $p(1-p)\le\tfrac14$, whatever $p$ is.
+Step 2. $\dfrac{1/4}{n\cdot0.03^2}\le0.05$, so $n\ge\dfrac{0.25}{0.0009\cdot0.05}=5556$.
+Step 3. The next lecture brings it down to about 1070. Either way, the size of the country does not appear. A thousand people are enough for Malta and for India, if they are truly chosen at random.
+## Probability as a machine
+### Worked example 4: rain on a circle
+Throw random points into the unit square and count those with $x^2+y^2<1$. What do you get, and how exactly?
+Step 1. The share comes close to the area, $\tfrac\pi4$. Multiply by 4, and you have $\pi$.
+Step 2. One point has standard deviation $\sqrt{\tfrac\pi4(1-\tfrac\pi4)}=0.41$, times 4 is $1.64$. With $n$ points the error is about $\tfrac{1.64}{\sqrt n}$.
+Step 3. For two correct decimals you need some $100\,000$ points. It is slow in one dimension, but in a hundred dimensions nothing else works. This is the **Monte Carlo method**.
+!fig {"t":"square","h":430,"w":320,"rule":"circle","dots":1000,"seed":3,"play":1,"end":7} | A thousand random points. Four times the share of gold ones is an estimate of π. It gets better, but it takes its time.
+## An average that never settles
+The law needs a mean. Take a lamp at distance 1 from a long wall, turned to a random angle, and let $X$ be the place its beam hits. This **Cauchy** distribution has the density $\tfrac1{\pi(1+x^2)}$, a harmless bell to look at. But $\int|x|f(x)\,dx=\infty$: there is no mean. Now and then the beam goes almost along the wall, and one enormous value throws the average far away. Astonishingly, the average of a million such values has exactly the same distribution as a single one. Averaging helps nothing at all.
+!fig {"t":"paths","h":400,"w":640,"hh":310,"src":"cauchy","avg":1,"n":400,"m":3,"seed":21,"y":[-8,8],"dur":6,"play":1,"end":8,"wide":1} | Running averages of three Cauchy samples. Each one looks calm for a while, and then a single value knocks it over.
+!exam State what is independent, and check that a mean and a variance exist. Then Chebyshev is one line.
+>>>
+F: P(X\ge a)\le\frac{E(X)}a :: Markov, for $X\ge0$
+F: P(|X-\mu|\ge k\sigma)\le\frac1{k^2} :: Chebyshev, for any distribution
+F: P(|\bar X_n-\mu|\ge\varepsilon)\le\frac{\sigma^2}{n\varepsilon^2} :: so averages settle
+W: Believing that chance makes up for the past.
+W: Using Markov for a variable that can be negative.
+W: Taking Chebyshev's bound for the exact probability.
+N: [1] $X\ge0$ has the mean 4. Give Markov's upper bound for $P(X\ge20)$. = 0.2 ~ 0
+N: [1] Give Chebyshev's upper bound for a distance of at least 5 standard deviations. = 0.04 ~ 0
+N: [2] $X$ has mean 50 and variance 25. Give Chebyshev's upper bound for $P(|X-50|\ge10)$. = 0.25 ~ 0
+N: [2] A coin is tossed 400 times. Find the standard deviation of the share of heads. = 0.025 ~ 0.00005
+N: [2] A coin is tossed 400 times. Give Chebyshev's upper bound for the probability that the share of heads is 0.1 or more away from 0.5. = 0.0625 ~ 0.00005
+N: [2] A coin shows 80 heads in the first 100 tosses. Find the expected number of heads after 500 tosses. = 280 ~ 0
+N: [3] By Chebyshev, how many tosses of a coin are enough so that the share of heads is within 0.05 of 0.5 with probability at least 0.9? = 1000 ~ 0
+N: [2] 10 000 random points in the unit square give 7901 with $x^2+y^2<1$. What estimate for $\pi$ is that? = 3.1604 ~ 0.00005
+N: [3] $X$ is uniform on $[0,12]$. Give Chebyshev's upper bound for $P(|X-6|\ge4)$. = 0.75 ~ 0.0005
+N: [2] In the last question, find the exact probability, to 3 significant figures. = 0.33333 ~ 0.0006
+N: [3] A quantity is estimated from 100 random points with an error of about 0.2. About how many points give an error of 0.01? = 40000 ~ 0
+C: [1] The law of large numbers says that after many tosses | the numbers of heads and tails are equal | *the share of heads is close to $\tfrac12$ | tails follow heads | the difference is 0 | The difference itself usually grows, like $\sqrt n$.
+C: [2] After 20 reds at roulette, black is | due | *as likely as ever | less likely | impossible | In Monte Carlo in 1913, black came 26 times in a row, and people lost millions on red.
+C: [2] A poll of 1000 people, chosen at random, is about as exact for a country of 1 million as for one of 100 million. That is | false | *true | true only for yes or no | true only if everybody answers the same | Only $n$ is in the formula.
+C: [2] A magazine asked 2.4 million of its readers and got the election wrong. The reason: | too few people | *not a random sample | bad luck | Chebyshev | It happened in 1936. Size does not repair a crooked sample.
+C: [2] For which distribution does the law of large numbers fail? | uniform | exponential | *Cauchy | Poisson | It has no mean.
+X: [2] $X$ has variance $v$. Give Chebyshev's bound for the average of $n$ independent copies to be at least $e$ away from the mean. (in v,n,e) = v/(n*e^2)
+X: [1] $X\ge0$ has the mean $m$. Give Markov's bound for $P(X\ge3m)$ as a number. (in m) = 1/3
+Q: [3] Give a variable for which Markov's inequality is an equality, and say why.
++ takes only the values 0 and $a$ :: 0 and|two values|only 0|values|0 otherwise|either 0
++ $E(X)=a\,P(X=a)$ :: a P|aP|ap|a\cdot|a\,P|E(X)
++ so the bound is reached :: equal|equality|reached|exactly
+A: Let $X$ be $a$ with probability $p$ and 0 otherwise. Then $E(X)=ap$, so $\tfrac{E(X)}a=p=P(X\ge a)$. In the proof, $X\ge aI$ became an equality, because $X$ is never strictly between: it is either 0 or exactly $a$.
+Q: [4] Show that after $n$ tosses of a fair coin, the expected **square** of the difference $D$ between heads and tails is $n$. What does it say about "they even out"?
++ $D=\sum\pm1$ :: \pm1|\pm 1|±1|+1|sum|$-1$|Y_i
++ mean 0, each variance 1, independent :: variance|independent|Var
++ $E(D^2)=n$ :: = n|=n|E(D^2)
++ the difference grows like $\sqrt n$, its share goes to 0 :: \sqrt n|sqrt(n)|√n|share|grows
+A: $D=Y_1+\dots+Y_n$ with $Y_i=1$ for heads and $-1$ for tails. $E(Y_i)=0$ and $\operatorname{Var}(Y_i)=1$. By independence $E(D^2)=\operatorname{Var}(D)=n$. So the difference is typically about $\sqrt n$ and grows without end. Only the share $\tfrac Dn$, typically $\tfrac1{\sqrt n}$, goes to 0. They do not even out. They become unimportant.
+Q: [4] $f$ is continuous on $[0,1]$. Let $S_n$ be binomial with parameters $n$ and $x$. Explain why $E\big(f(\tfrac{S_n}n)\big)$ is a polynomial in $x$, and why it comes close to $f(x)$.
++ $\sum_kf(\tfrac kn)\binom nkx^k(1-x)^{n-k}$ :: \binom nk|binom|x^k|sum
++ $\tfrac{S_n}n$ is close to $x$ with high probability :: law of large|Chebyshev|close to x|high probability
++ continuity: then $f(\tfrac{S_n}n)$ is close to $f(x)$ :: continu
++ the rest is bounded and unlikely :: bounded|maximum|unlikely|small probability|tiny|2\max
+A: $E\big(f(\tfrac{S_n}n)\big)=\sum_{k=0}^nf(\tfrac kn)\binom nkx^k(1-x)^{n-k}$, a polynomial in $x$. By Chebyshev, $\tfrac{S_n}n$ is within $\delta$ of $x$ except with probability at most $\tfrac1{4n\delta^2}$. Where it is within $\delta$, continuity makes $|f(\tfrac{S_n}n)-f(x)|$ small. In the rare other case the difference is at most $2\max|f|$, times a tiny probability. So the expectation comes close to $f(x)$, and even at the same speed for all $x$. This is Bernstein's proof that every continuous function on $[0,1]$ can be approximated by polynomials.
+
+== pr-4-2
+S: Take any distribution you like. Lopsided, lumpy, ugly. Add up many independent copies. The result is always the same bell. It does not matter where you start, and that is why one curve appears in heights, in errors, in exam marks and on banknotes.
+<<<
+## Watch it happen
+!fig {"t":"hist","h":430,"w":620,"hh":300,"seq":[{"p":[0.4,0.1,0.05,0.05,0.4],"lab":"one number"},{"p":[0.16,0.08,0.05,0.05,0.3325,0.085,0.0425,0.04,0.16],"lab":"the sum of 2","t":2},{"p":[0.0256,0.0256,0.0224,0.024,0.1169,0.0854,0.063,0.0614,0.1809,0.0904,0.0555,0.0498,0.115,0.0306,0.0152,0.0128,0.0256],"lab":"the sum of 4","t":4.2}],"lx":-170,"labs":0,"fit":1,"end":6.5} | One number: nearly always at an end, hardly ever in the middle. Already the sum of four has its highest bar in the middle. Try more in the lab below.
+!lab clt
+!thm Central limit theorem | Let $X_1,X_2,\dots$ be independent copies of $X$ with mean $\mu$ and variance $\sigma^2>0$. Let $S_n$ be their sum. Then $P\left(\dfrac{S_n-n\mu}{\sigma\sqrt n}\le z\right)\to\Phi(z)$ for every $z$.
+In words: for large $n$, the sum is nearly normal with mean $n\mu$ and standard deviation $\sigma\sqrt n$, and the average is nearly normal with mean $\mu$ and standard deviation $\tfrac\sigma{\sqrt n}$. The law of large numbers says **that** the average settles. This theorem says **how** it wobbles on the way.
+!key Mean and variance of $X$ are all that survives. Everything else about its shape is washed away.
+### Worked example 1: a hundred dice
+How likely is a total of more than 370 with 100 dice?
+Step 1. Mean 350, standard deviation $\sqrt{100\cdot\tfrac{35}{12}}=17.08$.
+Step 2. More than 370 means at least 371. The bar over 371 begins at 370.5, so take 370.5: $z=\tfrac{20.5}{17.08}=1.20$.
+Step 3. $1-\Phi(1.20)=0.115$.
+!def Continuity correction | When a sum of whole numbers is replaced by a curve, the bar over $k$ stands from $k-\tfrac12$ to $k+\tfrac12$. So start or stop at a half.
+### Worked example 2: is this coin fair?
+A coin shows 60 heads in 100 tosses. How likely are 60 or more with a fair coin?
+Step 1. Mean 50, standard deviation $\sqrt{100\cdot\tfrac14}=5$.
+Step 2. From 59.5: $z=1.9$. $1-\Phi(1.9)=0.0287$. The exact binomial value is $0.0284$.
+Step 3. Unusual, but one fair coin in 35 does it. Would you call it a fake? The same **share** in 1000 tosses, 600 heads, has $z=6.3$, and then nobody would doubt it.
+!fig {"t":"hist","h":410,"w":640,"hh":290,"x0":35,"p":[0.0009,0.0016,0.0027,0.0045,0.0071,0.0108,0.0159,0.0223,0.0301,0.039,0.0485,0.058,0.0666,0.0735,0.078,0.0796,0.078,0.0735,0.0666,0.058,0.0485,0.039,0.0301,0.0223,0.0159,0.0108,0.0071,0.0045,0.0027,0.0016,0.0009],"curve":1,"marks":[{"from":25,"to":30,"col":"rose","t":0}],"step":5,"wide":1} | The number of heads in 100 tosses, with the normal curve on top. Rose: 60 or more, about three per cent.
+## How sure are you?
+Turn it round. You know the average $\bar x$ of your sample, and want to say where the true $\mu$ lies. With probability $95\%$, $\bar X$ is within $1.96\,\tfrac\sigma{\sqrt n}$ of $\mu$. Then $\mu$ is within the same distance of $\bar X$.
+!def Confidence interval | $\bar x\pm1.96\,\dfrac\sigma{\sqrt n}$ is a **95% confidence interval** for $\mu$. Of all the intervals made in this way, 95% catch the true value.
+### Worked example 3: a poll
+In a poll, 520 of 1000 people say yes. Give a 95% confidence interval for the true share.
+Step 1. The share is $0.52$, and the standard deviation about $\sqrt{\tfrac{0.52\cdot0.48}{1000}}=0.0158$.
+Step 2. $0.52\pm0.031$, so from $48.9\%$ to $55.1\%$.
+Step 3. "A majority" is not proven. For $\pm1\%$ you would need about 9600 people.
+### Worked example 4: how many people?
+How many must be asked for $\pm3\%$, with 95%?
+Step 1. In the worst case the standard deviation is $\tfrac{0.5}{\sqrt n}$. So $1.96\cdot\tfrac{0.5}{\sqrt n}\le0.03$.
+Step 2. $\sqrt n\ge32.7$, so $n\ge1068$. That is why polls ask about a thousand people.
+!warn $95\%$ does not mean that $\mu$ is in **this** interval with probability $95\%$. $\mu$ does not move. The intervals do. And one in twenty misses.
+### Going deeper: why the bell and nothing else?
+Move and stretch so that $X$ has mean 0 and variance 1, and look at $M(t)=E(e^{tX})$, if it exists near 0. Its series begins $M(t)=1+\tfrac{t^2}2+\cdots$. For independent variables, $E(e^{t(X+Y)})=E(e^{tX})E(e^{tY})$: sums become products. So for $\tfrac{S_n}{\sqrt n}$ you get $M\!\left(\tfrac t{\sqrt n}\right)^n=\left(1+\tfrac{t^2}{2n}+\cdots\right)^n\to e^{t^2/2}$. All the later terms, which hold the shape of $X$, have higher powers of $\tfrac1{\sqrt n}$ and die. And $e^{t^2/2}$ belongs to exactly one distribution, the standard normal: $\int e^{tx}\tfrac1{\sqrt{2\pi}}e^{-x^2/2}\,dx=e^{t^2/2}$ by completing the square. (That convergence of $M$ is enough is a theorem of its own.)
+!exam Three lines: the mean of the sum, its standard deviation, the $z$. Say "by the central limit theorem, approximately". Without the word approximately, it is wrong.
+>>>
+F: S_n\approx N(n\mu,\ n\sigma^2) :: the sum of many independent copies
+F: \bar X_n\approx N\left(\mu,\ \frac{\sigma^2}n\right) :: their average
+F: \bar x\pm1.96\,\frac\sigma{\sqrt n} :: 95% confidence interval
+W: Dividing by $n$ instead of $\sqrt n$ in the standard deviation of an average.
+W: Thinking that the single values $X$ become normal. Only sums and averages do.
+W: Forgetting the half for whole-number sums.
+N: [2] 48 independent numbers are uniform on $[0,1]$. Find the standard deviation of their sum. = 2 ~ 0
+N: [2] Use $\Phi(1)=0.8413$ to find the probability that the sum in the last question is more than 26. = 0.1587 ~ 0.0004
+N: [2] A sample of 64 comes from a distribution with $\mu=20$ and $\sigma=4$. Find the standard deviation of its average. = 0.5 ~ 0
+N: [2] For that sample, use the central limit theorem to find $P(\bar X>21)$. = 0.0228 ~ 0.0004
+N: [2] A coin is tossed 400 times. Find the $z$ value for "at most 190 heads", with the continuity correction. = -0.95 ~ 0.0005
+N: [2] 100 measurements have the average 7.3, with $\sigma=0.5$. Find the upper end of the 95% confidence interval, to 4 significant figures. = 7.398 ~ 0.0006
+N: [3] How many measurements with $\sigma=0.5$ are needed for a 95% confidence interval of $\pm0.02$? = 2401 ~ 0
+N: [3] A lift takes 16 people, who weigh 75 kg on average with standard deviation 12 kg. The limit is 1280 kg. Find the $z$ value for the total weight at the limit, to 3 significant figures. = 1.6667 ~ 0.006
+N: [2] A die is thrown 420 times. Find the standard deviation of the total. = 35 ~ 0
+N: [3] 60% of people like a drink. 150 are asked at random. Find the probability that at most 99 like it, to 2 significant figures ($\Phi(1.583)=0.943$). = 0.943 ~ 0.006
+N: [2] 20 people independently compute a 95% confidence interval. How many of these are expected to miss the true value? = 1 ~ 0
+C: [1] The central limit theorem says that for large $n$ | every $X$ is normal | *the sum of $n$ copies is nearly normal | the average is exactly $\mu$ | $n$ is normal | It is about sums.
+C: [2] You ask four times as many people. The confidence interval becomes | four times shorter | *half as long | the same | twice as long | $\sqrt4=2$.
+C: [2] Wages are not normal at all. The average wage of 500 random people is | also far from normal | *nearly normal | exactly normal | always $\mu$ | If the variance is finite and no single wage rules the sum.
+C: [2] Which is best for deciding whether a coin is fair? | 6 heads in 10 | 60 in 100 | *600 in 1000 | all the same | $z=0.6$, $2$ and $6.3$ (without the correction).
+C: [2] What do you need for a 99% interval instead of a 95% one, from the same data? | A shorter interval | *A longer interval | A new sample | Nothing | More certain, less exact.
+X: [2] $X$ is 1 with probability $p$, else 0. Find the standard deviation of the sum of $n$ independent copies. (in n,p) = sqrt(n*p*(1-p))
+X: [2] $\sigma=s$ is known. Find the total length of the 95% confidence interval from $n$ measurements. (in s,n) = 3.92*s/sqrt(n)
+Q: [3] The log of a product: explain why a quantity that grows by many small independent random **percentages** is not normal, but its logarithm nearly is.
++ the logarithm turns the product into a sum :: log|sum|product
++ central limit theorem for the logarithms :: central limit|CLT|normal
++ the quantity itself is skew, or cannot be negative :: skew|lopsided|positive|negative|right tail|not symmetric
+A: $Y=Y_0F_1F_2\cdots F_n$ with random factors. $\ln Y=\ln Y_0+\ln F_1+\dots+\ln F_n$ is a sum of many independent terms, so it is nearly normal. $Y=e^{\ln Y}$ is then lopsided: never negative, with a long tail to the right. This is the log-normal distribution, and it fits incomes, city sizes and share prices much better than the bell.
+Q: [4] Use Poisson variables with mean 1 and the central limit theorem to show that $e^{-n}\sum_{k=0}^n\dfrac{n^k}{k!}\to\dfrac12$.
++ sum of $n$ independent Poisson(1) is Poisson($n$) :: Poisson|sum of n|adds
++ the expression is $P(S_n\le n)$ :: P(S_n|S_n\le n|S_n ≤ n|probability that
++ mean $n$, variance $n$, so $z=0$ :: z = 0|z=0|mean n|\Phi(0)|variance n
++ $\Phi(0)=\tfrac12$ :: 1/2|\tfrac12|\frac12|half
+A: Let $S_n$ be the sum of $n$ independent Poisson variables with mean 1. It is Poisson with mean $n$, so $P(S_n\le n)=e^{-n}\sum_{k=0}^n\tfrac{n^k}{k!}$. And $P(S_n\le n)=P\left(\tfrac{S_n-n}{\sqrt n}\le0\right)\to\Phi(0)=\tfrac12$. A limit from analysis, solved with no analysis at all.
+Q: [4] A drug is no better than sugar. A company runs 20 independent studies and publishes any with a result that chance alone gives with probability at most 5%. How likely do they have something to publish? What should be done?
++ $1-0.95^{20}$ :: 0.95^{20}|0.95^20|1-0.95|1 - 0.95
++ about $0.64$ :: 0.64|64%|64 %|0.642
++ publish all studies, or register them, or use a stricter limit :: all studies|register|stricter|repeat|replicat|bonferroni|publish all
+A: Each study succeeds by chance with probability about $0.05$. At least one: $1-0.95^{20}=0.642$. So they probably will have something to show, although the drug does nothing. All studies should be announced beforehand and published whatever comes out, the limit should be stricter when many tests are made, and the result should be repeated by others.
+
+== pr-4-3
+S: A drunk man leaves the pub. Each step goes left or right, with equal chance. Where is he after a hundred steps? Will he ever find the door again? This little walk describes dust in the air, share prices and the money in a gambler's pocket. And it holds the best argument against casinos that was ever found.
+<<<
+## One step at a time
+!def Random walk | $S_0=0$ and $S_n=X_1+\dots+X_n$, where the $X_i$ are independent and $\pm1$. The walk is **symmetric** if both have probability $\tfrac12$.
+!fig {"t":"paths","h":430,"w":640,"hh":340,"n":400,"m":6,"y":[-55,55],"env":2,"ticks":[100,200,300,400],"dur":6,"play":1,"end":8,"wide":1,"seed":280} | Six symmetric walks of 400 steps. Dashed: two standard deviations, that is twice the root of n. Most walks stay inside, and the typical distance grows like a root.
+!thm How far? | For the symmetric walk, $E(S_n)=0$ and $E(S_n^2)=n$. The typical distance from the start is $\sqrt n$.
+### Proof
+Each $X_i$ has mean 0 and variance 1. They are independent, so $E(S_n^2)=\operatorname{Var}(S_n)=n$. $\blacksquare$
+### Worked example 1: across the room
+A molecule of scent makes steps of a tenth of a micrometre in random directions, ten billion of them a second (in one dimension, for simplicity). How long does it need for a metre?
+Step 1. A metre is $10^7$ steps. A random walk needs about $(10^7)^2=10^{14}$ of them.
+Step 2. At $10^{10}$ a second, that is $10^4$ seconds, almost three hours.
+Step 3. Walking straight, it would take a thousandth of a second. When you smell the cake at once, it is the draught that carries it, not diffusion.
+### Worked example 2: back at the start
+How likely is the walk at 0 after 10 steps? After $2m$?
+Step 1. Five steps each way: $\binom{10}5\tfrac1{2^{10}}=\tfrac{252}{1024}=0.246$.
+Step 2. In general $\binom{2m}m\tfrac1{4^m}\approx\tfrac1{\sqrt{\pi m}}$, by Stirling's formula. It falls, but slowly.
+## All or nothing
+A gambler has $a$ pounds. In each round she wins or loses £1. She stops when she has $N$, or nothing. How likely does she reach $N$?
+!thm Gambler's ruin | With $p$ the chance to win a round, $q=1-p$ and $r=\tfrac qp$: $P_a=\dfrac aN$ if $p=\tfrac12$, and $P_a=\dfrac{1-r^a}{1-r^N}$ if $p\ne\tfrac12$.
+### Why it is true: look one step ahead
+Let $P_a$ be her chance with $a$ pounds. After one round she has $a+1$ or $a-1$, and the game starts anew: $P_a=pP_{a+1}+qP_{a-1}$, with $P_0=0$ and $P_N=1$.
+Since $p+q=1$, this is $p(P_{a+1}-P_a)=q(P_a-P_{a-1})$. So each difference is $r$ times the one before: $P_{a+1}-P_a=r^aP_1$.
+Add them up: $P_a=P_1(1+r+\dots+r^{a-1})$. For $r=1$ that is $aP_1$, and $P_N=1$ gives $P_a=\tfrac aN$. For $r\ne1$ it is $P_1\tfrac{1-r^a}{1-r}$, and $P_N=1$ gives the formula. $\blacksquare$
+!lab ruin
+### Worked example 3: a small disadvantage
+You have £10 and want £20, betting £1 on red each time: $p=\tfrac{18}{37}$. How likely do you succeed? And with £100, wanting £200?
+Step 1. $r=\tfrac{19}{18}$. When $N=2a$ the formula simplifies: $\dfrac{1-r^a}{1-r^{2a}}=\dfrac1{1+r^a}$.
+Step 2. $r^{10}=1.717$, so $0.368$. A fair game would give $0.5$.
+Step 3. $r^{100}=222.9$, so $0.0045$. The same tiny disadvantage, and now you lose 223 times out of 224.
+!key A small disadvantage, repeated often enough, is as good as certain ruin. If you must play an unfair game, play it once, with everything: then your chance is $0.486$.
+!fig {"t":"paths","h":420,"w":620,"hh":320,"p":0.4865,"n":900,"m":5,"from":50,"wall":[0,100],"y":[0,100],"base":0,"lines":[{"v":100,"lab":"100","col":"green"},{"v":0,"lab":"0","col":"red"}],"dur":7,"play":1,"end":9,"wide":1,"seed":9} | Five evenings at a roulette table, £50 each, one pound at a time on red. The paths look almost fair. The slope is hardly visible, and it decides everything.
+## Does it always come home?
+!thm Pólya's theorem | The symmetric walk on a line returns to its start with probability 1, and so does the one on a square grid in the plane. In space it does not: there the probability is only about $0.34$.
+### Why it is true: on the line
+From 1, the walk reaches 0 before $N$ with probability $1-\tfrac1N$, by the ruin formula. That is true for every $N$, so the probability to reach 0 at some time is at least $1-\tfrac1N$ for every $N$, and so it is 1. From $-1$ it is the same. So whatever the first step is, the walk comes back. $\blacksquare$
+"A drunk man finds his way home. A drunk bird may be lost for ever."
+### Worked example 4: how long does the game last?
+In a fair game, let $D_a$ be the expected number of rounds from $a$ until 0 or $N$. Find it.
+Step 1. One step ahead: $D_a=1+\tfrac12D_{a+1}+\tfrac12D_{a-1}$, with $D_0=D_N=0$.
+Step 2. Try a quadratic, $D_a=a(N-a)$. Then $\tfrac12\big((a+1)(N-a-1)+(a-1)(N-a+1)\big)=a(N-a)-1$. It fits. (Two solutions with the same end values are equal, because their difference is a straight line that is 0 at both ends.)
+Step 3. From 10 with $N=20$: 100 rounds on average.
+Step 4. Now a surprise. Against an endlessly rich bank, $N\to\infty$: you are ruined for certain, but the expected time $a(N-a)$ goes to infinity. The walk comes home for sure, and it takes for ever on average.
+### Going deeper: the reflection trick
+How many paths go from height $a>0$ to height $b>0$ in $n$ steps and touch 0 on the way? Take such a path and reflect the part before the first touch. It becomes a path from $-a$ to $b$. Backwards too: every path from $-a$ to $b$ must cross 0, and can be reflected up to its first touch. So the "bad" paths from $a$ are exactly as many as **all** paths from $-a$ to $b$, and those are counted by one binomial coefficient. A nice result: in an election where A gets $x$ votes and B gets $y<x$, and the votes are counted in random order, A is ahead during the whole count with probability $\tfrac{x-y}{x+y}$.
+!exam Call the unknown "the chance from here", look one step ahead, and write the end values. Three lines, and most problems on walks and games are solved.
+>>>
+F: E(S_n^2)=n :: so the distance is about $\sqrt n$
+F: P_a=\frac aN :: fair game, from $a$ to $N$ before 0
+F: P_a=\frac{1-r^a}{1-r^N},\ r=\frac qp :: unfair game
+F: D_a=a(N-a) :: expected length of a fair game
+W: Saying that the walk is near 0 because its mean is 0.
+W: Turning $r$ upside down. Check: with $p>\tfrac12$ your chance must be larger than $\tfrac aN$.
+W: Forgetting the end values $P_0=0$, $P_N=1$.
+N: [2] A symmetric walk makes 900 steps. Find the standard deviation of its position. = 30 ~ 0
+N: [2] Find the probability that a symmetric walk is at 0 after 6 steps. = 0.3125 ~ 0.0005
+N: [2] Find the probability that a symmetric walk is at 2 after 6 steps, to 3 significant figures. = 0.234375 ~ 0.0006
+N: [1] In a fair game you have £30 and stop at £0 or £120. Find the probability to reach £120. = 0.25 ~ 0
+N: [2] In the same game, find the expected number of rounds of £1. = 2700 ~ 0
+N: [3] You win each round with probability 0.6. You have £2 and stop at £0 or £4. Find the probability to reach £4, to 3 significant figures. = 0.69231 ~ 0.0006
+N: [3] You win each round with probability 0.4 and have £3. Find the probability to reach £5 before £0, to 3 significant figures. = 0.36019 ~ 0.0006
+N: [2] A walk goes right with probability 0.6 and left with 0.4. Find its expected position after 50 steps. = 10 ~ 0
+N: [3] Find the standard deviation of that position, to 3 significant figures. = 6.9282 ~ 0.006
+N: [3] In an election A gets 60 votes and B gets 40. Find the probability that A is ahead during the whole count. = 0.2 ~ 0
+N: [3] A spider sits at one corner of a triangle. Each second it moves to one of the other two corners at random. Find the expected number of moves until it is back for the first time. = 3 ~ 0
+C: [1] After $n$ steps a symmetric walk is typically at a distance of about | $n$ | $\tfrac n2$ | *$\sqrt n$ | 0 | $E(S_n^2)=n$.
+C: [2] After an odd number of steps from 0, the walk is | at 0 with probability $\tfrac12$ | *never at 0 | sometimes at 0 | always at 1 | Even and odd places take turns.
+C: [2] In an unfair casino game with the goal of doubling your money, the best chance comes from | many small bets | *one large bet | stopping after a win | doubling after losses | Fewer rounds, less time for the disadvantage.
+C: [2] A symmetric walk starts at 1. It reaches 0 | with probability $\tfrac12$ | *with probability 1 | never | with probability $\tfrac23$ | $1-\tfrac1N$ for every $N$.
+C: [2] In space, a symmetric walk | surely returns | *may never return | returns after 6 steps | stays near the start | Pólya: about 0.34.
+X: [2] A fair game stops at 0 or $n$. You start with $a$. Find the probability that you end with nothing. (in a,n) = 1 - a/n
+X: [2] A walk goes right with probability $p$, else left. Find the variance of its position after $n$ steps. (in n,p) = 4*n*p*(1-p)
+Q: [3] Use $E(S_n^2)=n$ to explain why four times the time is needed for twice the distance.
++ distance about $\sqrt n$ :: \sqrt n|sqrt(n)|√n|root
++ $\sqrt{4n}=2\sqrt n$ :: 4n|2\sqrt|twice|2√n
++ says where diffusion is quick (small distances) or slow :: cell|small|slow|short|diffusion|large
+A: The typical distance is $\sqrt n$. For twice the distance you need $\sqrt m=2\sqrt n$, so $m=4n$. This is why diffusion is quick inside a cell and hopeless across a room, and why large animals need a heart and lungs.
+Q: [4] Six points lie on a circle. A walk starts at point 0 and moves to a neighbour at random. Prove that each of the other five points is equally likely to be the **last** one visited.
++ looks at the first time a neighbour of point $k$ is reached :: neighbour|neighbor|next to|adjacent
++ then $k$ is last exactly if the walk reaches the other neighbour before $k$ :: other neighbour|other neighbor|before k|other side|all the way round
++ this is a ruin problem with the same numbers for each $k$ :: ruin|same for|does not depend|\tfrac15|1/5
++ $\tfrac15$ :: 1/5|\tfrac15|\frac15|equal
+A: Fix $k\ne0$. At some time the walk reaches a neighbour of $k$ for the first time. Point $k$ has not been visited yet. Now $k$ is the last one exactly if the walk goes all the way round to the other neighbour before it steps on $k$. On the line that is a ruin problem: from 1, reach 5 before 0, with probability $\tfrac15$. That does not depend on $k$. So all five are equally likely. Even the point right next to the start.
+Q: [4] In the unfair game with $p<\tfrac12$, show that even an endless goal does not help: for $p>\tfrac12$ find the probability that you are **never** ruined when you start with $a$, against an endlessly rich bank.
++ lets $N\to\infty$ in the formula :: N\to\infty|limit|N goes|N → ∞|infinity
++ for $p>\tfrac12$, $r<1$ and $r^N\to0$ :: r<1|r < 1|r^N|goes to 0|\to0
++ $1-\left(\tfrac qp\right)^a$ :: 1-r^a|1 - r^a|(q/p)^a|\frac qp|1-(q/p)
++ for $p\le\tfrac12$ ruin is certain :: certain|probability 1|= 0|=0|surely|always ruined
+A: Never ruined means: for every $N$, reaching $N$ before 0. So let $N\to\infty$. If $p>\tfrac12$, then $r=\tfrac qp<1$ and $r^N\to0$, so $P_a\to1-r^a$. With $p=0.55$ and £10 that is $87\%$. If $p<\tfrac12$, then $r>1$, $r^N\to\infty$ and $P_a\to0$. And for $p=\tfrac12$, $\tfrac aN\to0$ too. Against an endlessly rich bank, only a real advantage saves you.

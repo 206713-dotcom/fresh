@@ -234,22 +234,24 @@ appeared, e.g. `'480+90*sin(1.2*t)'` (functions: sin cos tan exp ln sqrt abs sig
   mₑ = 9.11 × 10⁻³¹ kg, g = 9.81 m s⁻²), answers to sensible significant figures; every number computed, not guessed.
 - Original words and problems: never copy textbooks, past papers, OFM papers or Khan Academy.
 
-## 8. Linear Algebra, The Proof Toolkit and Olympiad Problem Solving
-Courses `linalg` (`src/la*.txt`), `oly-proof` (`src/pf*.txt`) and `oly-ps` (`src/ps*.txt`). They use everything above, and:
+## 8. Linear Algebra, Probability, The Proof Toolkit and Olympiad Problem Solving
+Courses `linalg` (`src/la*.txt`), `prob` (`src/pr*.txt`), `oly-proof` (`src/pf*.txt`) and `oly-ps` (`src/ps*.txt`). They use everything above, and:
 - **Matrix answers**: `M: [marks] question = [[1],[2]]` (rows first; a column is a list of one-number rows). The student fills in a
   grid, one box an entry; an entry may be typed as a fraction or an expression.
 - **Pictures in the notes**: `!fig {json} | caption`, on a board 960 wide and `h` high (default 380). One item, or
   `{"items":[…],"h":…}`. Times are `t` in seconds; `"play":1` and `"end"` give a Play button. On a phone a picture centred in the
   middle is cropped to its middle 600 (`"wide":1` keeps all of it, `"crop":1` crops several items too).
-- **Labs**: `!lab <name>`, some with choices after the name (`!lab geo inscribed cyclic`). They are in js/la-labs.js, js/ps-labs.js
+- **Labs**: `!lab <name>`, some with choices after the name (`!lab geo inscribed cyclic`). They are in js/la-labs.js, js/ps-labs.js, js/pr-labs.js
   and at the end of js/geo-kit.js.
-- Folded headings (`### Proof…`, `### Going deeper…`) fold everything up to the next heading, so a proof that is followed by a
-  picture or a key line is headed `### Why it is true: …` instead.
+- Folded headings (`### Proof…`, `### Going deeper…`) fold everything up to the next heading, so a proof with a picture, a
+  lab or a key line in it is headed `### Why it is true: …` instead.
 
 **Items**, the same in the notes and in films. The list at the top of each file says what every field does:
 - js/la-kit.js: `plane`, `space3`, `matmul`, `pix`, `net`, `scatter`, `flow2`, `bars`, `mat`. i-hat green, j-hat rose, k-hat blue, the
   vector in question gold, the moved grid lime.
 - js/ps-kit.js: `board`, `tromino`, `gnomon`, `stairs`, `graph`, `holes`, `fall`, `flips`, `numline`. Centred on (`cx`, `cy`).
+- js/pr-kit.js: `dice`, `tree`, `crowd`, `hist`, `pdf`, `galton`, `paths`, `square`, `doors`, `mosaic`, `darts`, `cloud`, `nets`. Chance comes from a
+  `seed`, so a picture is the same every time: look at it before writing what it shows. Also centred on (`cx`, `cy`).
 - js/geo-kit.js: `geo`, an exact construction. `def` lists the points and circles in order, each worked out from the ones before;
   `draw` says what is shown; `runs` moves a point and the whole figure follows. Never type in a coordinate that can be constructed.
 

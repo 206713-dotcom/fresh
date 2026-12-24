@@ -4,7 +4,7 @@
       "id": "university",
       "title": "University",
       "kicker": "First-year university mathematics",
-      "sub": "The calculus and linear algebra every science and engineering degree begins with, taught with the rigour of a top university course: definitions, theorems, proofs and problems."
+      "sub": "The calculus, linear algebra and probability every science and engineering degree begins with, taught with the rigour of a top university course: definitions, theorems, proofs and problems."
     },
     {
       "id": "olympiad",
@@ -60,6 +60,18 @@
         "linalg-b"
       ],
       "sub": "Vectors, matrices as movements of space, determinants, eigenvalues, least squares and the SVD, with grids and spaces you can drag.",
+      "level": "Year 1"
+    },
+    {
+      "id": "prob",
+      "track": "university",
+      "title": "Probability",
+      "short": "Prob",
+      "parts": [
+        "prob-a",
+        "prob-b"
+      ],
+      "sub": "Chance, conditions, expectation, the famous distributions, the bell curve and random walks, with experiments you can run ten thousand times.",
       "level": "Year 1"
     },
     {

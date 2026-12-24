@@ -313,7 +313,7 @@ Step 2. $9\cdot PB=144$, so $PB=16$ and $AB=7$.
 You stand on a mountain, $h=2$ km high. The Earth has diameter 12740 km. How far is the horizon?
 Step 1. Your line of sight is a tangent. The line through the centre of the Earth meets it at distances $h$ and $h+12740$.
 Step 2. $d^2=2\cdot12742=25484$, so $d\approx160$ km.
-### Going deeper: a line that nobody expects
+## A line that nobody expects
 Take a triangle and a point $P$ on its circumcircle. Drop the three perpendiculars from $P$ to the sides. The three feet always lie on one line, the Simson line. The proof is pure angle chasing: the right angles give two hidden circles, and with them the angles on both sides of the middle foot add up to $180^\circ$. (William Wallace published it in 1799. Robert Simson, whose name it has, seems to have had nothing to do with it.)
 !lab geo simson
 !exam Mark equal angles in the same colour, and give a reason for each step: "same arc", "opposite angles", "tangent and chord", "isosceles". A chain of angles without reasons earns very little.
