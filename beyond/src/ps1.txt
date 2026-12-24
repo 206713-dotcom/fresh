@@ -1,0 +1,550 @@
+# Fresh Beyond, Olympiad Problem Solving, topics 1 and 2: algebra and number theory.
+
+== ps-1-1
+S: Competition algebra is not about longer calculations. It is about seeing that something ugly is something simple in disguise. Two or three ways of looking, factorising, substituting and using symmetry, open most of the doors.
+<<<
+## Make it a product
+A sum tells you little. A product tells you a lot: if it is 0, one factor is 0, and if it is a whole number, the factors divide it. So the first reflex is always the same: can I factorise?
+!thm Two that you must know | $a^2-b^2=(a-b)(a+b)$ and $a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)$.
+### Worked example 1: a big difference
+Find $2027^2-2026^2+2025^2-2024^2$.
+Step 1. Each pair is a difference of squares with $a-b=1$.
+Step 2. $2027+2026+2025+2024=8102$.
+### Worked example 2: the missing corner
+Find all whole numbers $x,y\ge1$ with $xy=3x+5y$.
+Step 1. Move everything: $xy-3x-5y=0$. It is nearly $(x-5)(y-3)$, which is $xy-3x-5y+15$.
+Step 2. So add 15 on both sides: $(x-5)(y-3)=15$.
+Step 3. The factors are $1\cdot15,3\cdot5,5\cdot3,15\cdot1$. (Two negative factors would need $x-5\ge-4$ and $y-3\ge-2$, with a product of at most 8.) So $(x,y)=(6,18),(8,8),(10,6),(20,4)$.
+!fig {"items":[{"t":"board","n":1,"m":1,"s":170,"cx":420,"cy":180,"cols":[["blue"]]},{"t":"text","s":"xy","x":420,"y":180,"px":30},{"t":"text","s":"− 3x","x":420,"y":295,"px":22,"col":"gold"},{"t":"text","s":"− 5y","x":550,"y":180,"px":22,"col":"gold"},{"t":"board","n":1,"m":1,"s":60,"cx":545,"cy":302,"cols":[["rose"]]},{"t":"text","s":"+ 15","x":545,"y":302,"px":22}],"h":370,"crop":1} | The product (x − 5)(y − 3) has four parts. Three are given. Add the missing corner, and the equation factorises.
+!key An equation with $xy$, $x$ and $y$ wants to be a product. Add the corner that is missing.
+## Give the ugly thing a name
+### Worked example 3: a substitution
+Solve $(x^2-3x)^2-2(x^2-3x)-8=0$.
+Step 1. Put $u=x^2-3x$. Then $u^2-2u-8=0$, so $(u-4)(u+2)=0$.
+Step 2. $x^2-3x=4$ gives $x=4$ or $x=-1$. $x^2-3x=-2$ gives $x=1$ or $x=2$.
+Step 3. Four solutions: $-1,1,2,4$.
+### Worked example 4: centre it
+Solve $(x+1)(x+2)(x+3)(x+4)=24$.
+Step 1. Pair the outer and the inner factors: $(x^2+5x+4)(x^2+5x+6)=24$.
+Step 2. Let $u=x^2+5x+5$, the one in the middle. Then $(u-1)(u+1)=24$, so $u^2=25$.
+Step 3. $u=5$: $x^2+5x=0$, so $x=0$ or $-5$. $u=-5$: $x^2+5x+10=0$ has no real solution, since $25<40$.
+## Symmetry: work with sum and product
+If swapping $x$ and $y$ changes nothing, everything can be written with $s=x+y$ and $p=xy$.
+!thm Sums of powers | $x^2+y^2=s^2-2p$, and $x^3+y^3=s^3-3sp$.
+!thm Vieta | If $r_1,r_2$ are the roots of $x^2-sx+p=0$, then $r_1+r_2=s$ and $r_1r_2=p$. For $x^3-ax^2+bx-c=0$ the sum is $a$, the sum of the products in pairs is $b$, and the product is $c$.
+### Worked example 5: never find the roots
+$r$ and $q$ are the roots of $x^2-7x+3=0$. Find $r^3+q^3$ and $\tfrac1r+\tfrac1q$.
+Step 1. $s=7$, $p=3$.
+Step 2. $r^3+q^3=343-3\cdot7\cdot3=280$.
+Step 3. $\tfrac1r+\tfrac1q=\tfrac{r+q}{rq}=\tfrac73$.
+### Worked example 6: a reciprocal
+$x+\tfrac1x=3$. Find $x^4+\tfrac1{x^4}$.
+Step 1. Square: $x^2+2+\tfrac1{x^2}=9$, so $x^2+\tfrac1{x^2}=7$.
+Step 2. Square again: $x^4+\tfrac1{x^4}=49-2=47$.
+!warn You did not need $x$. If you start solving $x^2-3x+1=0$, you are doing far too much work.
+### Going deeper: Sophie Germain's identity
+$a^4+4b^4$ does not look as if it could be factorised. But add and take away $4a^2b^2$: $(a^2+2b^2)^2-(2ab)^2=(a^2+2b^2-2ab)(a^2+2b^2+2ab)$. So $n^4+4$ is never prime for $n>1$, since both factors, $(n-1)^2+1$ and $(n+1)^2+1$, are bigger than 1. Sophie Germain worked around 1800. She signed her letters to Gauss as Monsieur Le Blanc, because she was afraid that he would not take a woman seriously. When he found out, he admired her all the more.
+!exam In multiple-choice papers, look for the disguise first. If your calculation fills half a page, stop: there is nearly always a factor, a substitution or a symmetry that you missed.
+>>>
+F: a^2-b^2=(a-b)(a+b) :: the most useful identity of all
+F: xy+ax+by+ab=(x+b)(y+a) :: add the missing corner
+F: x^2+y^2=s^2-2p,\quad x^3+y^3=s^3-3sp :: with $s=x+y$ and $p=xy$
+F: a^4+4b^4=(a^2-2ab+2b^2)(a^2+2ab+2b^2) :: Sophie Germain
+W: Dividing by something that could be 0. You lose a solution.
+W: Forgetting negative factors, or forgetting to say why they cannot occur.
+W: Squaring an equation and not checking the solutions.
+N: [1] Find $1001^2-999^2$. = 4000 ~ 0
+N: [1] $x+y=10$ and $xy=21$. Find $x^2+y^2$. = 58 ~ 0
+N: [2] $x+y=5$ and $x^2+y^2=13$. Find $x^3+y^3$. = 35 ~ 0
+N: [2] $x-\tfrac1x=4$. Find $x^2+\tfrac1{x^2}$. = 18 ~ 0
+N: [2] $x+\tfrac1x=4$. Find $x^3+\tfrac1{x^3}$. = 52 ~ 0
+N: [2] How many pairs of whole numbers $x,y\ge1$ solve $xy=2x+2y$? = 3 ~ 0
+N: [2] Find the largest whole number $x$ for which $\tfrac1x+\tfrac1y=\tfrac16$ with a whole number $y\ge1$. = 42 ~ 0
+N: [2] Find the sum of the squares of the roots of $x^2-6x+4=0$. = 28 ~ 0
+N: [2] The roots of $x^3-6x^2+11x-6=0$ are $a,b,c$. Find $a^2+b^2+c^2$. = 14 ~ 0
+N: [2] Find $\sqrt{100\cdot101\cdot102\cdot103+1}$. = 10301 ~ 0
+C: [2] Which factorisation of $x^4+4$ is right? | $(x^2+2)^2$ | *$(x^2-2x+2)(x^2+2x+2)$ | $(x^2+2x+2)^2$ | it has none | Sophie Germain with $b=1$.
+C: [1] $x^2=5x$. The solutions are | $x=5$ | *$x=0$ and $x=5$ | $x=0$ | $x=\pm5$ | $x(x-5)=0$. Dividing by $x$ loses the solution 0.
+C: [2] For how many real $x$ is $(x^2-5x+5)^2=1$? | 2 | 3 | *4 | 1 | $x^2-5x+5=1$ gives 1 and 4, and $=-1$ gives 2 and 3.
+C: [2] $a+b+c=0$. Then $a^3+b^3+c^3$ is | 0 | $abc$ | *$3abc$ | $(abc)^3$ | The factor $a+b+c$ in the identity is 0.
+C: [2] Which is a good first step for $(x-1)(x-3)(x-5)(x-7)=9$? | multiply everything out | *put $u=x-4$ | divide by $x-1$ | take the square root | It becomes $(u^2-9)(u^2-1)=9$, a quadratic in $u^2$.
+X: [2] $s=x+y$ and $p=xy$. Write $(x-y)^2$ with $s$ and $p$. (in s,p) = s^2 - 4*p
+X: [2] $s=x+y$ and $p=xy$. Write $x^4+y^4$ with $s$ and $p$. (in s,p) = (s^2-2*p)^2 - 2*p^2
+X: [2] Simplify $\dfrac{x^3-1}{x-1}$ for $x\ne1$. (in x) = x^2 + x + 1
+N: [3] $a,b,c$ are real with $a+b+c=6$, $ab+bc+ca=11$ and $abc=6$. Find $\tfrac1a+\tfrac1b+\tfrac1c$ to 3 d.p. = 1.833 ~ 0.001
+Q: [3] Show that $n^4+4$ is not prime for any whole number $n>1$.
++ adds and takes away $4n^2$ :: 4n^2|(n^2+2)^2|(n^2 + 2)^2
++ factorises :: n^2-2n+2|n^2 - 2n + 2|(n-1)^2
++ both factors are bigger than 1 for $n>1$ :: bigger than 1|greater than 1|> 1|>1
+A: $n^4+4=(n^2+2)^2-(2n)^2=(n^2-2n+2)(n^2+2n+2)$. The smaller factor is $(n-1)^2+1$, which is at least 2 for $n>1$. So the number is a product of two factors bigger than 1.
+Q: [4] Find all pairs of positive whole numbers with $\dfrac1x+\dfrac1y=\dfrac17$.
++ multiplies out: $7x+7y=xy$ :: 7x|7y
++ adds 49: $(x-7)(y-7)=49$ :: 49
++ factors 1, 7, 49; explains negative ones :: 1 and 49|1\cdot49|negative|1, 7, 49
++ $(8,56),(14,14),(56,8)$ :: 56|14
+A: $7x+7y=xy$, so $(x-7)(y-7)=49$. Both $x$ and $y$ are bigger than 7, since $\tfrac1x<\tfrac17$. So the factors are $1\cdot49$, $7\cdot7$ or $49\cdot1$, and the pairs are $(8,56)$, $(14,14)$ and $(56,8)$.
+Q: [4] Real numbers satisfy $x+y=4$ and $x^3+y^3=28$. Find $x$ and $y$.
++ uses $s$ and $p$ :: s^3|xy|p =|product
++ $64-12p=28$, so $p=3$ :: 3|12
++ roots of $t^2-4t+3$ :: 1 and 3|1, 3|3 and 1|t-1
+A: With $s=4$ and $p=xy$: $s^3-3sp=64-12p=28$, so $p=3$. So $x$ and $y$ are the roots of $t^2-4t+3=0$, which are 1 and 3, in either order.
+
+== ps-1-2
+S: To prove that something is always bigger, you do not need luck. There is one source for nearly every inequality in school competitions: a square is never negative. From it you get two tools, AM–GM and Cauchy–Schwarz, and with those two you can go very far.
+<<<
+## Everything comes from a square
+!thm The source | $(a-b)^2\ge0$ for all real $a,b$, so $a^2+b^2\ge2ab$. They are equal only if $a=b$.
+### Worked example 1: three variables
+Prove that $a^2+b^2+c^2\ge ab+bc+ca$ for all real $a,b,c$.
+Step 1. Double it: $2a^2+2b^2+2c^2-2ab-2bc-2ca\ge0$.
+Step 2. The left side is $(a-b)^2+(b-c)^2+(c-a)^2$. A sum of squares is never negative.
+Step 3. Equality only if all three are 0, so $a=b=c$.
+!key Collect everything on one side and look for squares. Doubling often helps.
+## Two means
+!thm AM–GM | For $a_1,\dots,a_n\ge0$: $\dfrac{a_1+\dots+a_n}n\ge\sqrt[n]{a_1a_2\cdots a_n}$. Equality only if all of them are equal.
+### Why it is true: a picture for two numbers
+Take a half circle with diameter $a+b$. The radius is $\tfrac{a+b}2$. The height above the point that divides the diameter into $a$ and $b$ is $\sqrt{ab}$, by similar triangles. No height in a half circle is longer than the radius.
+!fig {"t":"geo","h":330,"cy":240,"def":[["L","xy",-230,0],["R","xy",230,0],["O","mid","L","R"],["c","circ","O","R"],["H","on","c",55],["D","foot","H","L","R"],["T","on","c",90]],"draw":[{"s":"circ","c":"c","col":"lime","w":2},{"s":"seg","a":"L","b":"D","col":"ink","lab":"a","side":-1},{"s":"seg","a":"D","b":"R","col":"ink","lab":"b","side":-1},{"s":"seg","a":"D","b":"H","col":"gold","w":4,"lab":"√ab","side":1},{"s":"seg","a":"O","b":"T","col":"blue","w":4,"lab":"(a+b)/2","side":1,"px":17}],"labs":{"L":"","R":"","O":"","H":"","D":"","T":""},"runs":[{"p":"H","to":90,"t":1.5,"dur":3},{"p":"H","to":140,"t":5.5,"dur":3}],"end":9,"play":1} | The gold height is the geometric mean, the blue radius the arithmetic mean. Gold is never longer than blue, and they are equal only in the middle.
+### Worked example 2: the smallest value
+Find the smallest value of $x+\dfrac{16}x$ for $x>0$.
+Step 1. AM–GM: $x+\tfrac{16}x\ge2\sqrt{x\cdot\tfrac{16}x}=8$.
+Step 2. Equality if $x=\tfrac{16}x$, so $x=4$. The smallest value is 8.
+### Worked example 3: split the terms first
+Find the smallest value of $x^2+\dfrac{16}x$ for $x>0$.
+Step 1. The product of the two is $16x$, not a constant. AM–GM would give nothing.
+Step 2. Split: $x^2+\tfrac8x+\tfrac8x\ge3\sqrt[3]{x^2\cdot\tfrac8x\cdot\tfrac8x}=3\sqrt[3]{64}=12$.
+Step 3. Equality if $x^2=\tfrac8x$, so $x=2$. Check: $4+8=12$.
+!warn The product (or the sum) must be constant. And equality must really be possible for all terms at the same time.
+### Worked example 4: a product with a fixed sum
+A box without a lid is made from a square of side 12 by cutting squares of side $x$ from the corners. How big can the volume be?
+Step 1. $V=x(12-2x)^2$. The factors $4x$, $12-2x$, $12-2x$ have the constant sum 24.
+Step 2. So $4V=4x(12-2x)(12-2x)\le\left(\tfrac{24}3\right)^3=512$. So $V\le128$.
+Step 3. Equality if $4x=12-2x$, so $x=2$: $2\cdot8^2=128$. No calculus.
+## Cauchy–Schwarz
+!thm Cauchy–Schwarz | $(a_1b_1+\dots+a_nb_n)^2\le(a_1^2+\dots+a_n^2)(b_1^2+\dots+b_n^2)$. Equality only if the two lists are proportional.
+### Proof: for two pairs
+$(a^2+b^2)(x^2+y^2)-(ax+by)^2=a^2y^2+b^2x^2-2axby=(ay-bx)^2\ge0$.
+### Worked example 5: a line and a circle
+$3x+4y=25$. How small can $x^2+y^2$ be?
+Step 1. $25^2=(3x+4y)^2\le(9+16)(x^2+y^2)$.
+Step 2. So $x^2+y^2\ge25$. Equality if $x:y=3:4$, so $x=3$, $y=4$.
+### Worked example 6: fractions
+For positive $a,b,c$ with $a+b+c=1$ prove that $\tfrac1a+\tfrac4b+\tfrac9c\ge36$.
+Step 1. Cauchy with $\sqrt a,\sqrt b,\sqrt c$ and $\tfrac1{\sqrt a},\tfrac2{\sqrt b},\tfrac3{\sqrt c}$: $(1+2+3)^2\le(a+b+c)\left(\tfrac1a+\tfrac4b+\tfrac9c\right)$.
+Step 2. $a+b+c=1$, so the bracket is at least 36. Equality for $a=\tfrac16$, $b=\tfrac13$, $c=\tfrac12$.
+### Going deeper: the order of the lists
+You have banknotes of 1, 5 and 10, and you may take 2, 3 and 4 of them, in whichever way you like. Of course you take the most of the biggest. The **rearrangement inequality** says just that: for two sorted lists, $a_1b_1+\dots+a_nb_n$ is largest if both are sorted the same way, and smallest if they are sorted in opposite ways. The proof is an extremal argument: if two are in the wrong order, swap them, and the sum changes by $(a_i-a_j)(b_i-b_j)$. It proves $a^2+b^2+c^2\ge ab+bc+ca$ in one line.
+!exam Say which inequality you use, why its conditions hold (numbers $\ge0$), and when there is equality. If the question asks for the smallest value, the case of equality is part of the answer.
+>>>
+F: a^2+b^2\ge2ab :: always, equal only if $a=b$
+F: \frac{a_1+\dots+a_n}n\ge\sqrt[n]{a_1\cdots a_n} :: AM–GM, for numbers $\ge0$
+F: (ax+by)^2\le(a^2+b^2)(x^2+y^2) :: Cauchy–Schwarz
+F: x+\frac kx\ge2\sqrt k :: for $x>0$ and $k>0$
+W: Using AM–GM with negative numbers.
+W: Using it when the product and the sum both change.
+W: Two inequalities in a row whose cases of equality do not fit together.
+N: [1] Find the smallest value of $x+\tfrac{25}x$ for $x>0$. = 10 ~ 0
+N: [1] $a+b=14$ with $a,b>0$. Find the largest value of $ab$. = 49 ~ 0
+N: [2] $ab=36$ with $a,b>0$. Find the smallest value of $a+b$. = 12 ~ 0
+N: [2] $ab=50$ with $a,b>0$. Find the smallest value of $a+2b$. = 20 ~ 0
+N: [2] A rectangle has perimeter 48. Find its largest area. = 144 ~ 0
+N: [2] Find the smallest value of $x^2+\tfrac2x$ for $x>0$. = 3 ~ 0
+N: [2] $x^2+y^2=20$. Find the largest value of $x+2y$. = 10 ~ 0
+N: [2] $x+2y+2z=18$. Find the smallest value of $x^2+y^2+z^2$. = 36 ~ 0
+N: [2] $a,b,c>0$ with $a+b+c=3$. Find the smallest value of $\tfrac1a+\tfrac1b+\tfrac1c$. = 3 ~ 0
+N: [3] $x,y>0$ with $x+y=1$. Find the smallest value of $\tfrac1x+\tfrac9y$. = 16 ~ 0
+N: [3] Find the largest value of $x^2(6-x)$ for $0\le x\le6$. = 32 ~ 0
+N: [3] $a,b,c>0$ and $abc=8$. Find the smallest value of $(1+a)(1+b)(1+c)$. = 27 ~ 0
+C: [1] Which is true for all real $x$? | $x+\tfrac1x\ge2$ | *$x^2+1\ge2x$ | $x^2>x$ | $x^3\ge0$ | $(x-1)^2\ge0$. The first fails for negative $x$.
+C: [2] When is $a^2+b^2+c^2=ab+bc+ca$ for real numbers? | never | *only if $a=b=c$ | if $a+b+c=0$ | always | A sum of three squares is 0 only if each is.
+C: [2] $x>0$. Why does AM–GM not give the smallest value of $x^3+\tfrac5x$ directly? | it needs three terms | *the product $5x^2$ is not constant | 5 is not a square | the terms are not positive | Split it as $x^3+\tfrac5{3x}+\tfrac5{3x}+\tfrac5{3x}$.
+C: [2] Notes of 1, 5, 10 and 50. You may take 1, 2, 3 and 4 of them. The most money is | 126 | *241 | 200 | 165 | $1\cdot1+2\cdot5+3\cdot10+4\cdot50$.
+C: [2] Which is bigger, $\sqrt{10}+\sqrt{12}$ or $2\sqrt{11}$? | the first | *the second | they are equal | it cannot be told without a calculator | Square both: $22+2\sqrt{120}$ and $44=22+2\sqrt{121}$.
+X: [2] $a,b>0$. Write the difference $\left(\tfrac{a+b}2\right)^2-ab$ as one square. (in a,b) = ((a-b)/2)^2
+X: [2] $x>0$ and $k>0$. For which $x$ is $x+\tfrac kx$ smallest? (in k) = sqrt(k)
+Q: [3] Prove that $\dfrac ab+\dfrac ba\ge2$ for $a,b>0$.
++ brings it to $\tfrac{a^2+b^2}{ab}$ or uses AM–GM :: a^2+b^2|a^2 + b^2|AM-GM|AM–GM|mean
++ uses $(a-b)^2\ge0$ or that the product is 1 :: (a-b)^2|(a - b)^2|product is 1|= 1
++ positive, so nothing turns round :: positive|> 0|>0
+A: $(a-b)^2\ge0$, so $a^2+b^2\ge2ab$. Divide by $ab$, which is positive: $\tfrac ab+\tfrac ba\ge2$. Equality only if $a=b$.
+Q: [4] $a,b,c>0$. Prove that $(a+b+c)\left(\dfrac1a+\dfrac1b+\dfrac1c\right)\ge9$.
++ uses Cauchy, or AM–GM twice, or multiplies out :: Cauchy|AM|a/b|\frac ab
++ does it correctly: $(1+1+1)^2$, or $3+2+2+2$ :: 9|3+2|3 + 2|(1+1+1)
++ equality for $a=b=c$ :: a=b=c|a = b = c|equal
+A: Cauchy–Schwarz with $\sqrt a,\sqrt b,\sqrt c$ and $\tfrac1{\sqrt a},\tfrac1{\sqrt b},\tfrac1{\sqrt c}$ gives $(1+1+1)^2\le(a+b+c)(\tfrac1a+\tfrac1b+\tfrac1c)$. Or multiply out: $3+(\tfrac ab+\tfrac ba)+(\tfrac bc+\tfrac cb)+(\tfrac ca+\tfrac ac)\ge3+2+2+2=9$. Equality for $a=b=c$.
+Q: [5] $a,b,c>0$. Prove that $\dfrac a{b+c}+\dfrac b{c+a}+\dfrac c{a+b}\ge\dfrac32$.
++ adds 1 to each fraction :: add|+1|+ 1|a+b+c
++ gets $(a+b+c)\left(\tfrac1{b+c}+\tfrac1{c+a}+\tfrac1{a+b}\right)-3$ :: - 3|-3|minus 3
++ uses the inequality with 9 for $x=b+c$ and so on :: 9
++ $\tfrac92-3=\tfrac32$ :: 9/2|\frac92|\tfrac92|3/2|4.5
+A: Add 1 to each fraction: $\tfrac a{b+c}+1=\tfrac{a+b+c}{b+c}$. So the left side is $(a+b+c)S-3$ with $S=\tfrac1{b+c}+\tfrac1{c+a}+\tfrac1{a+b}$. The three denominators add up to $2(a+b+c)$, so by the inequality before, $2(a+b+c)S\ge9$. So the left side is at least $\tfrac92-3=\tfrac32$. This is Nesbitt's inequality, from 1903.
+
+== ps-1-3
+S: A sum with a hundred terms where ninety-eight cancel. A function that nobody gives you, only a rule that it follows. Both look frightening, and both are won by the same move: put in something clever and watch things disappear.
+<<<
+## Sums that eat themselves
+!def Telescoping | If every term can be written as $f(k)-f(k+1)$, then everything in the middle cancels: $\sum_{k=1}^n\big(f(k)-f(k+1)\big)=f(1)-f(n+1)$.
+### Worked example 1: the classic
+Find $\dfrac1{1\cdot2}+\dfrac1{2\cdot3}+\dots+\dfrac1{99\cdot100}$.
+Step 1. $\tfrac1{k(k+1)}=\tfrac1k-\tfrac1{k+1}$.
+Step 2. $\left(1-\tfrac12\right)+\left(\tfrac12-\tfrac13\right)+\dots+\left(\tfrac1{99}-\tfrac1{100}\right)=1-\tfrac1{100}=\tfrac{99}{100}$.
+!fig {"t":"numline","h":290,"a":0,"b":1,"step":0.25,"w":560,"hops":[{"from":0,"to":0.5,"lab":"1/2","t":0.5},{"from":0.5,"to":0.6667,"lab":"1/6","t":1.4,"col":"blue"},{"from":0.6667,"to":0.75,"lab":"1/12","t":2.3,"col":"rose"},{"from":0.75,"to":0.8,"t":3.1,"col":"green"},{"from":0.8,"to":0.8333,"t":3.6,"col":"violet"},{"from":0.8333,"to":0.8571,"t":4,"col":"lime"},{"from":0.8571,"to":0.875,"t":4.3},{"from":0.875,"to":0.8889,"t":4.6,"col":"blue"}],"play":1,"end":6} | Each jump takes you from 1 − 1/k to 1 − 1/(k + 1). You get as close to 1 as you like, and never there.
+### Worked example 2: a gap of two
+Find $\dfrac1{1\cdot3}+\dfrac1{3\cdot5}+\dots+\dfrac1{19\cdot21}$.
+Step 1. $\tfrac1{k(k+2)}=\tfrac12\left(\tfrac1k-\tfrac1{k+2}\right)$.
+Step 2. $\tfrac12\left(1-\tfrac1{21}\right)=\tfrac{10}{21}$.
+### Worked example 3: products telescope too
+Find $\left(1-\tfrac1{2^2}\right)\left(1-\tfrac1{3^2}\right)\cdots\left(1-\tfrac1{10^2}\right)$.
+Step 1. $1-\tfrac1{k^2}=\tfrac{(k-1)(k+1)}{k\cdot k}$.
+Step 2. Split it into two products: $\left(\tfrac12\cdot\tfrac23\cdots\tfrac9{10}\right)\left(\tfrac32\cdot\tfrac43\cdots\tfrac{11}{10}\right)$.
+Step 3. $\tfrac1{10}\cdot\tfrac{11}2=\tfrac{11}{20}$.
+!key Write the general term. Then try to split it into a difference or into a quotient of neighbours.
+## Sequences with a rule
+### Worked example 4: look for the period
+$a_1=2$ and $a_{n+1}=\dfrac1{1-a_n}$. Find $a_{2026}$.
+Step 1. $a_2=-1$, $a_3=\tfrac12$, $a_4=2$. It repeats after 3.
+Step 2. $2026=3\cdot675+1$, so $a_{2026}=a_1=2$.
+### Worked example 5: shift it to make it geometric
+$a_1=1$ and $a_{n+1}=2a_n+3$. Find $a_n$.
+Step 1. Look for the value that stays: $c=2c+3$ gives $c=-3$.
+Step 2. So $a_{n+1}+3=2(a_n+3)$. The numbers $a_n+3$ double each time and start at 4.
+Step 3. $a_n=4\cdot2^{n-1}-3=2^{n+1}-3$.
+## Functional equations
+You are told a rule such as $f(x+y)=f(x)+f(y)$ for all $x,y$, and you must find $f$. You may put in anything you like. So put in things that make terms vanish.
+### Worked example 6: put in zero, put in one
+$f$ is a function on the real numbers with $f(x+y)=f(x)+f(y)+2xy$ for all $x,y$, and $f(1)=1$. Find $f(10)$.
+Step 1. $x=y=0$: $f(0)=2f(0)$, so $f(0)=0$.
+Step 2. $y=1$: $f(x+1)=f(x)+1+2x$. So $f(2)=1+1+2=4$, $f(3)=4+1+4=9$.
+Step 3. For whole numbers it is $n^2$, by induction: $n^2+2n+1=(n+1)^2$. So $f(10)=100$. And $f(x)=x^2$ really satisfies the rule: $(x+y)^2=x^2+y^2+2xy$.
+### Worked example 7: a system in disguise
+$f(x)+2f\left(\tfrac1x\right)=3x$ for all $x\ne0$. Find $f(x)$.
+Step 1. Replace $x$ by $\tfrac1x$: $f\left(\tfrac1x\right)+2f(x)=\tfrac3x$.
+Step 2. Two equations for two unknowns, $f(x)$ and $f\left(\tfrac1x\right)$. Take twice the second minus the first: $3f(x)=\tfrac6x-3x$.
+Step 3. $f(x)=\tfrac2x-x$. Check: $\tfrac2x-x+2\left(2x-\tfrac1x\right)=3x$. Right.
+!warn What you find by putting in special values is only what $f$ **must** be. Always check at the end that it really works.
+### Going deeper: Cauchy's equation
+$f(x+y)=f(x)+f(y)$. With $y=0$ you get $f(0)=0$. For whole numbers $f(n)=n\,f(1)$. Then $q\,f\left(\tfrac pq\right)=f(p)=p\,f(1)$, so $f(x)=x\,f(1)$ for every fraction. Is it true for all real $x$? Only with an extra condition, for example that $f$ is increasing. In 1905 Georg Hamel showed that without one there are wild solutions, whose graphs come close to every point of the plane. Olympiad problems give you that extra condition, somewhere, on purpose. Look for it.
+!exam In a functional equation try, in this order: $x=y=0$, then $y=0$, then $y=x$, $y=-x$, $y=1$. Write down each result. Then check your answer in the original rule: that is worth a mark.
+>>>
+F: \frac1{k(k+1)}=\frac1k-\frac1{k+1} :: the mother of all telescopes
+F: \frac1{k(k+d)}=\frac1d\left(\frac1k-\frac1{k+d}\right) :: with a gap of $d$
+F: \frac1{\sqrt k+\sqrt{k+1}}=\sqrt{k+1}-\sqrt k :: roots telescope as well
+F: a_{n+1}=ra_n+b\Rightarrow a_n+\tfrac b{r-1}\text{ is geometric} :: for $r\ne1$
+W: Cancelling one term too many at the start or at the end. Write out the first two and the last two.
+W: Finding $f$ from special values and not checking it.
+N: [2] Find $\tfrac1{1\cdot2}+\tfrac1{2\cdot3}+\dots+\tfrac1{49\cdot50}$. = 0.98 ~ 0
+N: [2] Find $\tfrac1{1\cdot4}+\tfrac1{4\cdot7}+\dots+\tfrac1{22\cdot25}$. = 0.32 ~ 0
+N: [2] Find $\left(1+\tfrac11\right)\left(1+\tfrac12\right)\left(1+\tfrac13\right)\cdots\left(1+\tfrac1{99}\right)$. = 100 ~ 0
+N: [2] Find $\left(1-\tfrac1{4}\right)\left(1-\tfrac1{9}\right)\cdots\left(1-\tfrac1{400}\right)$. = 0.525 ~ 0
+N: [2] Find $\log_{10}\tfrac21+\log_{10}\tfrac32+\dots+\log_{10}\tfrac{1000}{999}$. = 3 ~ 0
+N: [2] Find $1\cdot1!+2\cdot2!+3\cdot3!+4\cdot4!+5\cdot5!$. = 719 ~ 0
+N: [2] $a_1=3$ and $a_{n+1}=\tfrac1{1-a_n}$. Find $a_{100}$. = 3 ~ 0
+N: [2] $a_1=1$, $a_2=2$ and $a_{n+2}=a_{n+1}-a_n$. Find $a_{2026}$. = -1 ~ 0
+N: [2] $a_1=2$ and $a_{n+1}=3a_n-2$. Find $a_6$. = 244 ~ 0
+N: [2] $f(x+y)=f(x)f(y)$ for all real $x,y$, and $f(1)=2$. Find $f(6)$. = 64 ~ 0
+N: [2] $f(x+y)=f(x)+f(y)$ for all real $x,y$, and $f(3)=12$. Find $f(\tfrac12)$. = 2 ~ 0
+N: [3] $f(x)+3f(-x)=8x$ for all real $x$. Find $f(5)$. = -20 ~ 0
+N: [3] $f(xy)=f(x)+f(y)$ for all $x,y>0$, $f(2)=3$ and $f(3)=5$. Find $f(72)$. = 19 ~ 0
+C: [2] $f(x+y)=f(x)f(y)$ for all $x,y$, and $f$ is not always 0. Then $f(0)$ is | 0 | *1 | 2 | $f(1)$ | $f(0)=f(0)^2$. If it were 0, then $f(x)=f(x)f(0)=0$ always.
+C: [2] $f(x+y)=f(x)+f(y)$ for all $x,y$. Then $f(-x)$ is | $f(x)$ | *$-f(x)$ | $\tfrac1{f(x)}$ | 0 | Put in $y=-x$ and use $f(0)=0$.
+C: [2] Which term telescopes? | $\tfrac1{k^2}$ | $\tfrac1k$ | *$k\cdot k!$ | $k!$ | $k\cdot k!=(k+1)!-k!$.
+X: [2] Find $\sum_{k=1}^n\dfrac1{k(k+1)}$. (in n) = n/(n+1)
+X: [3] Find $\sum_{k=1}^n k\cdot k!$ divided by $(n+1)!$, for $m=(n+1)!$. (in m) = 1 - 1/m
+X: [3] $f(x)+2f(1-x)=3x$ for all real $x$. Find $f(x)$. (in x) = 2 - 3*x
+Q: [3] Prove that $\dfrac1{2^2}+\dfrac1{3^2}+\dots+\dfrac1{n^2}<1$ for all $n\ge2$.
++ compares with $\tfrac1{(k-1)k}$ :: (k-1)k|k(k-1)|1 \cdot 2|1\cdot2|1*2
++ telescopes :: telescop|cancel|1/(k-1)|\frac1{k-1}
++ gets $1-\tfrac1n<1$ :: 1 - 1/n|1-\frac1n|1-1/n|1 - \frac1n
+A: $\tfrac1{k^2}<\tfrac1{(k-1)k}=\tfrac1{k-1}-\tfrac1k$ for $k\ge2$. Add from 2 to $n$: the sum is less than $1-\tfrac1n<1$.
+Q: [4] Find all functions $f$ on the real numbers with $f(x-y)=f(x)+f(y)-2xy$ for all $x,y$.
++ puts in $x=y=0$: $f(0)=0$ :: f(0)
++ puts in $y=x$: $0=2f(x)-2x^2$ :: y = x|y=x|x = y|x=y
++ so $f(x)=x^2$ :: x^2
++ checks it :: check|(x-y)^2|(x - y)^2|works
+A: $x=y=0$: $f(0)=2f(0)$, so $f(0)=0$. $y=x$: $f(0)=2f(x)-2x^2$, so $f(x)=x^2$. Check: $(x-y)^2=x^2+y^2-2xy$. So $f(x)=x^2$ is the only solution.
+Q: [4] $a_1=1$ and $a_{n+1}=a_n+\dfrac1{a_n}$. Prove that $a_{100}>14$.
++ squares: $a_{n+1}^2=a_n^2+2+\tfrac1{a_n^2}$ :: square|^2
++ so $a_{n+1}^2>a_n^2+2$ :: + 2|+2
++ $a_{100}^2>1+2\cdot99=199>196$ :: 199|196
+A: $a_{n+1}^2=a_n^2+2+\tfrac1{a_n^2}>a_n^2+2$. After 99 steps $a_{100}^2>1+2\cdot99=199>196=14^2$. All terms are positive, so $a_{100}>14$.
+
+== ps-2-1
+S: Take a number apart into its primes and it has no secrets left. How many divisors it has, whether it is a square, how many zeros it ends in: everything is written in the exponents. This is where number theory begins, and many competition problems never need more.
+<<<
+## Every number is a list of exponents
+!thm Unique factorisation | Every whole number $n\ge2$ is a product of primes in exactly one way, apart from the order.
+$360=2^3\cdot3^2\cdot5$. So 360 is the list $(3,2,1)$. A divisor takes at most that many of each prime.
+!thm Number of divisors | If $n=p^aq^br^c\cdots$, then $n$ has $(a+1)(b+1)(c+1)\cdots$ divisors.
+!fig {"t":"graph","h":360,"size":21,"nodes":[{"x":-190,"y":100,"lab":"1"},{"x":-65,"y":100,"lab":"2"},{"x":60,"y":100,"lab":"4"},{"x":185,"y":100,"lab":"8"},{"x":-190,"y":0,"lab":"3"},{"x":-65,"y":0,"lab":"6"},{"x":60,"y":0,"lab":"12"},{"x":185,"y":0,"lab":"24"},{"x":-190,"y":-100,"lab":"9"},{"x":-65,"y":-100,"lab":"18"},{"x":60,"y":-100,"lab":"36"},{"x":185,"y":-100,"lab":"72","col":"rose"}],"edges":[{"a":0,"b":1,"col":"gold","t":0.4},{"a":1,"b":2,"col":"gold","t":0.6},{"a":2,"b":3,"col":"gold","t":0.8},{"a":4,"b":5,"col":"gold","t":1},{"a":5,"b":6,"col":"gold","t":1.2},{"a":6,"b":7,"col":"gold","t":1.4},{"a":8,"b":9,"col":"gold","t":1.6},{"a":9,"b":10,"col":"gold","t":1.8},{"a":10,"b":11,"col":"gold","t":2},{"a":0,"b":4,"col":"blue","t":2.4},{"a":4,"b":8,"col":"blue","t":2.6},{"a":1,"b":5,"col":"blue","t":2.8},{"a":5,"b":9,"col":"blue","t":3},{"a":2,"b":6,"col":"blue","t":3.2},{"a":6,"b":10,"col":"blue","t":3.4},{"a":3,"b":7,"col":"blue","t":3.6},{"a":7,"b":11,"col":"blue","t":3.8}],"play":1,"end":5} | The divisors of 72 = 2³ · 3². Gold steps multiply by 2, blue steps by 3. Four columns and three rows make twelve divisors.
+### Worked example 1: count and add
+How many divisors does 360 have, and what is their sum?
+Step 1. $(3+1)(2+1)(1+1)=24$.
+Step 2. Every divisor is one choice from each bracket of $(1+2+4+8)(1+3+9)(1+5)$. So the sum is $15\cdot13\cdot6=1170$.
+### Worked example 2: exactly 15 divisors
+Find the smallest number with exactly 15 divisors.
+Step 1. $15=15$ or $15=5\cdot3$. So the exponents are $14$, or $4$ and $2$.
+Step 2. $2^{14}=16384$, or $2^4\cdot3^2=144$. The bigger exponent goes to the smaller prime.
+Step 3. 144.
+!key A number is a square exactly when all its exponents are even. It is a cube when all are multiples of 3.
+### Worked example 3: make it a square
+Find the smallest $n\ge1$ for which $540n$ is a square.
+Step 1. $540=2^2\cdot3^3\cdot5$.
+Step 2. 3 and 5 have odd exponents. So you need one more of each: $n=15$. $540\cdot15=8100=90^2$.
+## The greatest common divisor
+!thm gcd and lcm | For each prime, $\gcd(a,b)$ takes the smaller exponent and $\text{lcm}(a,b)$ the bigger one. So $\gcd(a,b)\cdot\text{lcm}(a,b)=ab$.
+For big numbers factorising is slow. Euclid knew something better 2300 years ago.
+!thm Euclid's step | $\gcd(a,b)=\gcd(a-b,b)$. So you may replace $a$ by its remainder when divided by $b$.
+### Why it is true: the same common divisors
+If $d$ divides $a$ and $b$, it divides $a-b$. If $d$ divides $a-b$ and $b$, it divides their sum $a$. So both pairs have exactly the same common divisors, and the same greatest one.
+### Worked example 4: Euclid at work
+Find $\gcd(1071,462)$.
+Step 1. $1071=2\cdot462+147$. $462=3\cdot147+21$. $147=7\cdot21+0$.
+Step 2. The last remainder that is not 0 is 21.
+!fig {"items":[{"t":"board","n":7,"m":17,"s":32,"cy":170,"tiles":[{"cells":[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[3,0],[3,1],[3,2],[3,3],[3,4],[3,5],[3,6],[4,0],[4,1],[4,2],[4,3],[4,4],[4,5],[4,6],[5,0],[5,1],[5,2],[5,3],[5,4],[5,5],[5,6],[6,0],[6,1],[6,2],[6,3],[6,4],[6,5],[6,6]],"col":"gold","t":0.4},{"cells":[[0,7],[0,8],[0,9],[0,10],[0,11],[0,12],[0,13],[1,7],[1,8],[1,9],[1,10],[1,11],[1,12],[1,13],[2,7],[2,8],[2,9],[2,10],[2,11],[2,12],[2,13],[3,7],[3,8],[3,9],[3,10],[3,11],[3,12],[3,13],[4,7],[4,8],[4,9],[4,10],[4,11],[4,12],[4,13],[5,7],[5,8],[5,9],[5,10],[5,11],[5,12],[5,13],[6,7],[6,8],[6,9],[6,10],[6,11],[6,12],[6,13]],"col":"blue","t":1},{"cells":[[0,14],[0,15],[0,16],[1,14],[1,15],[1,16],[2,14],[2,15],[2,16]],"col":"rose","t":1.8},{"cells":[[3,14],[3,15],[3,16],[4,14],[4,15],[4,16],[5,14],[5,15],[5,16]],"col":"green","t":2.4},{"cells":[[6,14]],"col":"violet","t":3.2},{"cells":[[6,15]],"col":"lime","t":3.5},{"cells":[[6,16]],"col":"violet","t":3.8}],"play":1}],"h":340,"end":5.5} | Euclid as a picture: cut the largest possible squares off a 17 by 7 rectangle. The last squares have side 1, so gcd(17, 7) = 1.
+### Worked example 5: a fraction that never cancels
+Prove that $\dfrac{21n+4}{14n+3}$ is in lowest terms for every whole number $n$. (This was the first problem of the first International Mathematical Olympiad, in 1959.)
+Step 1. $\gcd(21n+4,14n+3)=\gcd(7n+1,14n+3)$: subtract the second from the first.
+Step 2. $=\gcd(7n+1,1)$: subtract $2(7n+1)$ from $14n+3$.
+Step 3. That is 1. Done.
+## How often does a prime appear?
+!thm Legendre | The exponent of the prime $p$ in $n!$ is $\left\lfloor\tfrac np\right\rfloor+\left\lfloor\tfrac n{p^2}\right\rfloor+\left\lfloor\tfrac n{p^3}\right\rfloor+\dots$
+### Worked example 6: zeros at the end
+How many zeros does $100!$ end in?
+Step 1. Each zero needs a 2 and a 5. There are plenty of twos, so count the fives.
+Step 2. $\left\lfloor\tfrac{100}5\right\rfloor+\left\lfloor\tfrac{100}{25}\right\rfloor=20+4=24$.
+### Going deeper: Bézout
+Euclid's steps can be read backwards. $21=462-3\cdot147=462-3(1071-2\cdot462)=7\cdot462-3\cdot1071$. In general there are always whole numbers $x,y$ with $ax+by=\gcd(a,b)$. That is why 5-litre and 3-litre jugs can measure any number of litres, and why a prime $p$ that divides $ab$ but not $a$ must divide $b$: write $ax+py=1$, multiply by $b$, and $p$ divides both terms of $abx+pby=b$. Unique factorisation itself rests on this step.
+!exam Write the prime factorisation first, always. Then translate the question: "square", "number of divisors" and "ends in zeros" are all questions about exponents.
+>>>
+F: n=p^aq^b\cdots\Rightarrow(a+1)(b+1)\cdots\text{ divisors} :: choose an exponent for each prime
+F: \gcd(a,b)=\gcd(b,a\bmod b) :: Euclid's algorithm
+F: \gcd(a,b)\cdot\text{lcm}(a,b)=ab :: for two numbers
+F: ax+by=\gcd(a,b) :: always has whole-number solutions
+W: Forgetting the divisors 1 and $n$.
+W: Counting only $\lfloor n/5\rfloor$ zeros and forgetting that 25 gives two fives.
+W: Using $\gcd\cdot\text{lcm}=abc$ for three numbers. It is false.
+N: [1] How many divisors does 200 have? = 12 ~ 0
+N: [1] Find $\gcd(252,198)$. = 18 ~ 0
+N: [1] Find the least common multiple of 84 and 90. = 1260 ~ 0
+N: [2] Find the sum of all divisors of 200. = 465 ~ 0
+N: [2] Find the smallest whole number with exactly 10 divisors. = 48 ~ 0
+N: [2] Find the smallest $n\ge1$ for which $126n$ is a square. = 14 ~ 0
+N: [2] How many zeros does $250!$ end in? = 62 ~ 0
+N: [2] Find the largest $k$ for which $3^k$ divides $50!$. = 22 ~ 0
+N: [2] How many divisors of $10^6$ are squares? = 16 ~ 0
+N: [2] Find $\gcd(2^{12}-1,2^{18}-1)$. = 63 ~ 0
+N: [2] Two numbers have gcd 6 and lcm 180. One of them is 36. Find the other. = 30 ~ 0
+N: [3] For how many whole numbers $1\le n\le100$ is $\gcd(n,100)=1$? = 40 ~ 0
+C: [1] Which numbers have exactly 3 divisors? | primes | *squares of primes | cubes of primes | all squares | $3=2+1$, so there is one prime with exponent 2.
+C: [2] $p$ and $q$ are different primes. How many divisors does $p^2q^3$ have? | 5 | 6 | *12 | 13 | $(2+1)(3+1)$.
+C: [2] $\gcd(n,n+2)$ for a whole number $n$ is | always 1 | always 2 | *1 or 2 | 1, 2 or 4 | It divides the difference 2.
+C: [2] For which amounts of water can you use a 6-litre and a 10-litre jug (with a big tank)? | all | *exactly the even ones | multiples of 6 | multiples of 30 | $6x+10y$ gives exactly the multiples of $\gcd(6,10)=2$.
+C: [2] $n$ has an odd number of divisors. Then $n$ is | prime | odd | *a square | a power of 2 | All factors $a+1$ are odd, so all exponents are even.
+X: [2] $p$ is a prime. Find the sum of the divisors of $p^2$. (in p) = 1 + p + p^2
+X: [2] $n=p^3q$ for two different primes. What is the product of the number of divisors of $n$ and $x$? (in x) = 8*x
+Q: [3] Prove that $\gcd(3n+2,5n+3)=1$ for every whole number $n$.
++ combines to get rid of $n$ :: 5(3n+2)|3(5n+3)|15n|subtract|gcd
++ gets 1 :: 1
++ a common divisor divides 1 :: divides 1|divisor|common
+A: Let $d$ divide both. Then $d$ divides $5(3n+2)-3(5n+3)=15n+10-15n-9=1$. So $d=1$.
+Q: [4] Prove that if $a$ and $b$ have no common factor and $ab$ is a square, then $a$ and $b$ are both squares (all positive).
++ looks at the prime factors of $a$ :: prime
++ each prime of $a$ does not appear in $b$ :: not appear|does not divide b|not in b|no common|only in
++ so its exponent in $a$ is the exponent in $ab$, which is even :: even
+A: Let $p$ be a prime that divides $a$. It does not divide $b$, so its exponent in $a$ is the same as in $ab$. $ab$ is a square, so that exponent is even. So all exponents in $a$ are even, and $a$ is a square. The same for $b$.
+Q: [4] Find all whole numbers $n\ge1$ for which $n+3$ divides $n^2+7$.
++ divides: $n^2+7=(n+3)(n-3)+16$ :: 16|(n-3)
++ so $n+3$ divides 16 :: divides 16|16
++ $n+3\ge4$: 4, 8, 16 :: 4, 8|4,8|8, 16|4 or 8
++ $n=1,5,13$ :: 1, 5|1,5|13
+A: $n^2+7=(n+3)(n-3)+16$. So $n+3$ divides $n^2+7$ exactly if it divides 16. As $n+3\ge4$, it is 4, 8 or 16. So $n=1$, $5$ or $13$.
+
+== ps-2-2
+S: What is the last digit of $7^{2026}$? You will never write that number down, and you do not have to. Remainders of powers run round in circles, and Fermat and Euler can tell you how long the circle is.
+<<<
+## Powers go round in circles
+The remainders of $3^1,3^2,3^3,\dots$ modulo 7 are $3,2,6,4,5,1$, and then it starts again. There are only finitely many remainders, so sooner or later one comes back, and from there everything repeats.
+!fig {"t":"graph","h":400,"ring":7,"r":150,"labs":["0","1","2","3","4","5","6"],"size":21,"edges":[{"a":1,"b":3,"t":0.5,"col":"gold"},{"a":3,"b":2,"t":1.2,"col":"gold"},{"a":2,"b":6,"t":1.9,"col":"gold"},{"a":6,"b":4,"t":2.6,"col":"gold"},{"a":4,"b":5,"t":3.3,"col":"gold"},{"a":5,"b":1,"t":4,"col":"gold"}],"play":1,"end":5.5} | Multiply by 3 again and again, modulo 7. You visit every remainder except 0 and come back to 1 after six steps.
+!def Order | The order of $a$ modulo $m$ is the smallest $k\ge1$ with $a^k\equiv1\pmod m$. It exists exactly when $\gcd(a,m)=1$.
+!thm Fermat's little theorem | If $p$ is a prime that does not divide $a$, then $a^{p-1}\equiv1\pmod p$.
+### Why it is true: shuffle the remainders
+Take $1,2,\dots,p-1$ and multiply each by $a$. No two become equal modulo $p$, since $a(i-j)$ is a multiple of $p$ only if $i=j$. So you get the same remainders in another order. Multiply them all: $a^{p-1}\cdot(p-1)!\equiv(p-1)!$. $(p-1)!$ has no factor $p$, so you may cancel it.
+### Worked example 1: a big power
+Find the remainder when $5^{2026}$ is divided by 13.
+Step 1. Fermat: $5^{12}\equiv1$.
+Step 2. $2026=12\cdot168+10$, so $5^{2026}\equiv5^{10}$.
+Step 3. $5^2=25\equiv-1$, so $5^{10}=(5^2)^5\equiv-1\equiv12$.
+!key Reduce the base modulo $m$. Reduce the exponent modulo the length of the circle. Never mix the two.
+## When the modulus is not prime
+!def Euler's function | $\varphi(n)$ is the number of whole numbers from 1 to $n$ that have no common factor with $n$. $\varphi(p)=p-1$, $\varphi(p^k)=p^k-p^{k-1}$, and $\varphi(ab)=\varphi(a)\varphi(b)$ if $\gcd(a,b)=1$.
+!thm Euler | If $\gcd(a,n)=1$, then $a^{\varphi(n)}\equiv1\pmod n$.
+### Worked example 2: the last two digits
+Find the last two digits of $3^{2026}$.
+Step 1. $\varphi(100)=\varphi(4)\varphi(25)=2\cdot20=40$. So $3^{40}\equiv1\pmod{100}$.
+Step 2. $2026=40\cdot50+26$. So we need $3^{26}$.
+Step 3. $3^5=243\equiv43$, $3^{10}\equiv43^2=1849\equiv49$, $3^{20}\equiv49^2=2401\equiv1$. So $3^{26}\equiv3^6=729\equiv29$.
+!warn Euler's number is a period, but not always the shortest one. Here 20 was enough.
+### Worked example 3: a tower
+Find the last digit of $7^{7^7}$.
+Step 1. The last digits of the powers of 7 have period 4: $7,9,3,1$.
+Step 2. So we need the exponent $7^7$ modulo 4. $7\equiv-1$, so $7^7\equiv-1\equiv3$.
+Step 3. So the last digit is that of $7^3$: it is 3.
+## Dividing, and several conditions at once
+!def Inverse | If $\gcd(a,m)=1$, there is exactly one $b$ modulo $m$ with $ab\equiv1$. Multiplying by $b$ does the job of dividing by $a$.
+### Worked example 4: solve a congruence
+Solve $7x\equiv4\pmod{15}$.
+Step 1. $7\cdot13=91=6\cdot15+1$. So the inverse of 7 is 13.
+Step 2. $x\equiv4\cdot13=52\equiv7\pmod{15}$. Check: $49=3\cdot15+4$.
+!thm Chinese remainder theorem | If $m$ and $n$ have no common factor, then for any $a,b$ there is exactly one $x$ modulo $mn$ with $x\equiv a\pmod m$ and $x\equiv b\pmod n$.
+### Worked example 5: soldiers in rows
+In rows of 3, two are left over. In rows of 5, three are left over. In rows of 7, two are left over. How many are there at least? (This is from a Chinese book, about 1600 years old.)
+Step 1. Modulo 3 and modulo 7 the remainder is 2 both times. So modulo 21 it is 2: $2,23,44,\dots$
+Step 2. Which of these is 3 modulo 5? $23$. So 23 soldiers, or 128, or 233, and so on.
+### Worked example 6: Wilson
+What is the remainder when $18!$ is divided by 19?
+Step 1. In $1\cdot2\cdots18$ every number has its inverse in the product as well. They cancel in pairs.
+Step 2. Only the numbers that are their own inverse are left: $x^2\equiv1$ means that 19 divides $(x-1)(x+1)$, so $x=1$ or $x=18$.
+Step 3. So $18!\equiv1\cdot18\equiv-1$. The remainder is 18. In general, $(p-1)!\equiv-1\pmod p$ for every prime.
+### Going deeper: the secret of the internet
+Take two huge primes $p,q$ and publish $n=pq$ and a number $e$. Anybody can turn a message $x$ into $x^e\bmod n$. To undo it, you need $d$ with $ed\equiv1\pmod{\varphi(n)}$, because then $x^{ed}\equiv x$, by Euler. But $\varphi(n)=(p-1)(q-1)$, and to know that you must factorise $n$. For numbers with 600 digits nobody can do that in any sensible time. This is RSA, from 1977. Fermat's theorem, from 1640, had no use at all for more than three hundred years.
+!exam For "last digit" work modulo 10, for "last two digits" modulo 100, or modulo 4 and 25 separately. Write down the period before you use it.
+>>>
+F: a^{p-1}\equiv1\pmod p :: Fermat, if the prime $p$ does not divide $a$
+F: a^{\varphi(n)}\equiv1\pmod n :: Euler, if $\gcd(a,n)=1$
+F: \varphi(n)=n\prod_{p\mid n}\left(1-\frac1p\right) :: over the primes that divide $n$
+F: (p-1)!\equiv-1\pmod p :: Wilson
+W: Reducing the exponent modulo $m$. It must be the period, not $m$.
+W: Using Fermat with a modulus that is not prime.
+W: Cancelling a factor that has something in common with the modulus.
+N: [1] Find the remainder when $2^{10}$ is divided by 11. = 1 ~ 0
+N: [2] Find the remainder when $3^{100}$ is divided by 7. = 4 ~ 0
+N: [2] Find the last digit of $8^{2025}$. = 8 ~ 0
+N: [2] Find the last two digits of $7^{100}$ as a number. = 1 ~ 0
+N: [2] Find $\varphi(60)$. = 16 ~ 0
+N: [2] Find $\varphi(343)$. = 294 ~ 0
+N: [2] Find the order of 2 modulo 17. = 8 ~ 0
+N: [2] Find the inverse of 5 modulo 17, between 1 and 16. = 7 ~ 0
+N: [2] Find the smallest $x\ge0$ with $x\equiv1\pmod4$ and $x\equiv3\pmod7$. = 17 ~ 0
+N: [2] Find the smallest $x\ge0$ with $x\equiv2\pmod5$, $x\equiv4\pmod7$ and $x\equiv1\pmod2$. = 67 ~ 0
+N: [2] Find the remainder when $30!$ is divided by 31. = 30 ~ 0
+N: [3] Find the remainder when $2^{2026}+3^{2026}$ is divided by 11. = 1 ~ 0
+N: [3] Find the last digit of $3^{3^{3^3}}$. = 7 ~ 0
+C: [1] For which $a$ does Fermat's theorem **not** say that $a^6\equiv1\pmod7$? | 2 | 6 | 10 | *14 | 7 divides 14.
+C: [2] $a$ has order 6 modulo $m$. Then $a^{100}$ is equal to | $a$ | $1$ | *$a^4$ | $a^{16}\ne a^4$ | $100=6\cdot16+4$.
+C: [2] How many solutions modulo 12 does $4x\equiv8$ have? | 1 | 2 | *4 | 0 | Divide by 4: $x\equiv2\pmod3$, so $2,5,8,11$.
+C: [2] Does $6x\equiv3\pmod9$ have a solution? | no | yes, one modulo 9 | *yes, three modulo 9 | yes, all $x$ | $2x\equiv1\pmod3$, so $x\equiv2\pmod3$: $2,5,8$.
+X: [2] $p$ is a prime. Find $\varphi(p^2)$. (in p) = p^2 - p
+X: [2] $p$ and $q$ are different primes. Find $\varphi(pq)$. (in p,q) = (p-1)*(q-1)
+Q: [3] Prove that $n^7-n$ is a multiple of 42 for every whole number $n$.
++ $42=2\cdot3\cdot7$, and it is enough to check each prime :: 2|3|7
++ Fermat for 7: $n^7\equiv n$ :: Fermat|n^7
++ for 2 and 3 :: mod 2|mod 3|even|n^3
+A: $42=2\cdot3\cdot7$, so check each prime. Modulo 7: $n^7\equiv n$ by Fermat (for multiples of 7 it is clear). Modulo 3: $n^3\equiv n$, so $n^7=(n^3)^2n\equiv n^2\cdot n=n^3\equiv n$. Modulo 2: $n^7$ and $n$ are both even or both odd. So 2, 3 and 7 all divide it, and so does 42.
+Q: [4] $p>5$ is a prime. Prove that $p$ divides a number that is written only with ones and has $p-1$ digits.
++ the number is $\tfrac{10^{p-1}-1}9$ :: /9|frac|10^
++ Fermat: $10^{p-1}\equiv1$ :: Fermat
++ $p$ does not divide 10 or 9 :: not divide 9|does not divide|no common|3
+A: The number is $R=\tfrac{10^{p-1}-1}9$. $p>5$ does not divide 10, so by Fermat $p$ divides $10^{p-1}-1=9R$. $p$ does not divide 9, so it divides $R$.
+Q: [5] Prove that there is no whole number $n>1$ for which $n$ divides $2^n-1$.
++ takes the smallest prime factor $p$ of $n$ :: smallest prime
++ the order $d$ of 2 modulo $p$ divides $n$ :: order
++ $d$ also divides $p-1$ :: p-1|p - 1|Fermat
++ so $d$ is smaller than $p$ and divides $n$: $d=1$, impossible :: d = 1|d=1|gcd|contradiction
+A: Let $p$ be the smallest prime factor of $n$, and $d$ the order of 2 modulo $p$ ($p$ is odd, since $2^n-1$ is odd). $2^n\equiv1$, so $d$ divides $n$. By Fermat $d$ divides $p-1$. So $d<p$, and as $n$ has no divisor between 1 and $p$, $d=1$. But then $2\equiv1\pmod p$. Impossible.
+
+== ps-2-3
+S: An equation, but only whole numbers count. Suddenly you cannot just solve for $x$. You need to squeeze, factorise or look at remainders until only a few candidates are left. These puzzles are 2000 years old, and one of them took 358 years to finish.
+<<<
+## Three weapons
+An equation in whole numbers is called a **Diophantine equation**, after Diophantus of Alexandria. There is no recipe that solves all of them. (That itself is a theorem, from 1970.) But three ideas solve most of those in competitions.
+| Weapon | When to try it |
+| factorise | products, differences of squares |
+| remainders | to show that there is no solution |
+| squeeze | one side is trapped between two squares |
+## Straight lines
+!thm Linear equations | $ax+by=c$ has whole-number solutions exactly when $\gcd(a,b)$ divides $c$. If $(x_0,y_0)$ is one of them, all are $x=x_0+\tfrac bgt$, $y=y_0-\tfrac agt$ with $g=\gcd(a,b)$ and $t$ a whole number.
+### Worked example 1: pens and notebooks
+A pen costs 5 and a notebook 7. You spend exactly 100. What could you have bought?
+Step 1. $5x+7y=100$. Modulo 5: $7y\equiv0$, so $y$ is a multiple of 5.
+Step 2. $y=0,5,10$ give $x=20,13,6$. $y=15$ costs more than 100.
+Step 3. Three possibilities: $(20,0),(13,5),(6,10)$.
+!fig {"t":"plane","h":380,"u":24,"ox":240,"oy":350,"w":1400,"lines":[{"p":[20,0],"d":[-7,5],"col":"lime"}],"vecs":[{"v":[20,0],"dot":8,"lab":"(20, 0)","lx":20,"ly":-22},{"v":[13,5],"dot":8,"lab":"(13, 5)","lx":32,"ly":-16},{"v":[6,10],"dot":8,"lab":"(6, 10)","lx":28,"ly":-22}]} | The line 5x + 7y = 100 passes through infinitely many points, but only three of them have whole numbers that are not negative.
+## Factorise
+### Worked example 2: a difference of squares
+Find all positive whole numbers with $x^2-y^2=45$.
+Step 1. $(x-y)(x+y)=45$. The factors are $1\cdot45$, $3\cdot15$, $5\cdot9$, the smaller one first.
+Step 2. Add and halve: $x=23,9,7$ and $y=22,6,2$.
+Step 3. Both factors must be even or both odd, or $x$ is not whole. Here that is always so.
+!key $N$ is a difference of two squares exactly when it is odd or a multiple of 4. A number like $4k+2$ never is.
+## Remainders say no
+### Worked example 3: three squares
+Prove that $x^2+y^2+z^2=8007$ has no solution.
+Step 1. Squares are 0, 1 or 4 modulo 8.
+Step 2. Three of them never add up to 7: the possible sums are $0,1,2,3,4,5,6$ (for example $4+1+1=6$ and $4+4+1=9\equiv1$).
+Step 3. $8007=8\cdot1000+7$. No solution.
+### Worked example 4: a power and a square
+Find all $n\ge0$ and $x\ge0$ with $2^n+7=x^2$.
+Step 1. $n=0$: 8, no. $n=1$: $9=3^2$. Yes.
+Step 2. $n\ge2$: the left side is $\equiv3\pmod4$, and a square never is.
+Step 3. The only solution is $n=1$, $x=3$.
+## Squeeze it
+### Worked example 5: between two squares
+Find all whole numbers $n\ge0$ for which $n^2+3n+1$ is a square.
+Step 1. Compare with the squares nearby: $(n+1)^2=n^2+2n+1$ and $(n+2)^2=n^2+4n+4$.
+Step 2. $n^2+3n+1\ge(n+1)^2$, and $n^2+3n+1<(n+2)^2$.
+Step 3. So it must be $(n+1)^2$, and that needs $n=0$. Only $n=0$.
+!fig {"t":"numline","h":250,"a":30,"b":50,"step":2,"w":560,"pts":[{"v":36,"lab":"(n+1)²","col":"blue"},{"v":41,"lab":"n²+3n+1","col":"gold"},{"v":49,"lab":"(n+2)²","col":"blue"}]} | For n = 5: 41 lies strictly between the neighbouring squares 36 and 49. There is no room for a square.
+### Worked example 6: order the unknowns
+Find all whole numbers $1\le a\le b\le c$ with $\dfrac1a+\dfrac1b+\dfrac1c=1$.
+Step 1. $\tfrac1a$ is the biggest, so $\tfrac3a\ge1$ and $a\le3$. $a=1$ is too much already.
+Step 2. $a=2$: $\tfrac1b+\tfrac1c=\tfrac12$, so $\tfrac2b\ge\tfrac12$ and $b\le4$. $b=3$ gives $c=6$, $b=4$ gives $c=4$. ($b=2$ is too much.)
+Step 3. $a=3$: $b\ge3$, so all are 3. The solutions are $(2,3,6),(2,4,4),(3,3,3)$. They are the three ways to tile a floor with equal triangles that you get by reflecting.
+## The oldest one
+!thm Pythagorean triples | All solutions of $x^2+y^2=z^2$ without a common factor are $x=m^2-n^2$, $y=2mn$, $z=m^2+n^2$ (or $x$ and $y$ swapped), with $m>n\ge1$, no common factor, and not both odd.
+$m=2,n=1$ gives $3,4,5$. $m=3,n=2$ gives $5,12,13$. $m=4,n=1$ gives $15,8,17$.
+### Going deeper: the margin that was too small
+Around 1637 Pierre de Fermat read in his copy of Diophantus about $x^2+y^2=z^2$. He wrote in the margin that $x^n+y^n=z^n$ has no solution for $n>2$, and that he had a wonderful proof, but the margin was too small for it. For $n=4$ we have his proof: it is a descent, the smaller and smaller solutions that you know from The Proof Toolkit. For all $n$ it was finished only in 1994, by Andrew Wiles, with help from Richard Taylor, after seven years of work in secret and one gap that nearly destroyed it. Hardly anybody believes that Fermat really had a proof.
+!exam Try small numbers first, and write down the solutions that you find. Then prove that there are no more. The first half is worth marks as well.
+>>>
+F: ax+by=c\text{ solvable}\iff\gcd(a,b)\mid c :: linear equations
+F: x^2-y^2=(x-y)(x+y) :: both factors even, or both odd
+F: k^2<N<(k+1)^2\Rightarrow N\text{ is not a square} :: the squeeze
+F: (m^2-n^2)^2+(2mn)^2=(m^2+n^2)^2 :: Pythagorean triples
+W: Listing some solutions and not proving that there are no more.
+W: Factors of different parity in $x^2-y^2$: then $x$ is not whole.
+W: Assuming $a\le b\le c$ and then forgetting the other orders in the count.
+N: [1] How many pairs of whole numbers $x,y\ge0$ satisfy $2x+3y=30$? = 6 ~ 0
+N: [2] How many pairs of whole numbers $x,y\ge1$ satisfy $4x+6y=70$? = 6 ~ 0
+N: [2] How many pairs of positive whole numbers satisfy $x^2-y^2=105$? = 4 ~ 0
+N: [2] How many pairs of positive whole numbers satisfy $x^2-y^2=72$? = 3 ~ 0
+N: [2] $x$ and $y$ are positive whole numbers with $x^2-y^2=2027$, and 2027 is prime. Find $x$. = 1014 ~ 0
+N: [2] Find the largest amount that you cannot pay with coins of 5 and 8. = 27 ~ 0
+N: [2] A right-angled triangle has whole-number sides, and one of the short sides is 9. Find the longest possible hypotenuse. = 41 ~ 0
+N: [2] Find the only $n\ge1$ for which $n^2+19$ is a square. = 9 ~ 0
+N: [3] How many ordered triples of positive whole numbers satisfy $\tfrac1a+\tfrac1b+\tfrac1c=1$? = 10 ~ 0
+N: [3] Find the sum of all whole numbers $n\ge1$ for which $n^2+24$ is a square. = 6 ~ 0
+C: [1] Which equation has no whole-number solution? | $3x+5y=1$ | $4x+6y=10$ | *$6x+9y=100$ | $7x+7y=49$ | $\gcd(6,9)=3$ does not divide 100.
+C: [2] Which number is not a difference of two squares? | 15 | 16 | *18 | 21 | $18=4\cdot4+2$.
+C: [2] $x^2+y^2=z^2$ in whole numbers. Can $x$ and $y$ both be odd? | yes, often | *no: the sum would be 2 modulo 4 | only if $z$ is odd | only once | Squares are 0 or 1 modulo 4.
+C: [2] For $n\ge1$, $n^2+n$ is | sometimes a square | *never a square | always a square | a square if $n$ is even | It lies strictly between $n^2$ and $(n+1)^2$.
+C: [2] $x^2=3y^2+2$ has no solution, because | squares are positive | *squares are never 2 modulo 3 | $3y^2$ is odd | 2 is prime | Look at both sides modulo 3.
+C: [2] $m=5$ and $n=2$ give the Pythagorean triple | 5, 12, 13 | 7, 24, 25 | *20, 21, 29 | 8, 15, 17 | $25-4=21$, $2\cdot10=20$, $25+4=29$.
+X: [2] Write the general solution for $x$ of $3x+5y=1$, starting from $x_0=2$, $y_0=-1$. (in t) = 2 + 5*t
+X: [2] $x-y=1$ and $x+y=N$ for an odd $N$. Find $x$. (in N) = (N+1)/2
+N: [3] Find the number of solutions of $xy+x+y=99$ in whole numbers $x,y\ge0$. = 9 ~ 0
+Q: [3] Prove that $x^2-3y^2=17$ has no whole-number solution.
++ looks at it modulo 3 :: mod 3|modulo 3|divided by 3|remainder
++ $x^2\equiv2$ :: 2
++ but squares are 0 or 1 :: 0 or 1|0, 1|never 2
+A: Modulo 3 the equation says $x^2\equiv17\equiv2$. But a square is 0 or 1 modulo 3. So there is no solution.
+Q: [4] Find all positive whole numbers with $x^2+5x+7=y^2$, or prove that there are none.
++ compares with $(x+2)^2=x^2+4x+4$ and $(x+3)^2=x^2+6x+9$ :: (x+2)^2|(x + 2)^2|(x+3)^2|(x + 3)^2
++ $x^2+5x+7$ lies strictly between them for $x\ge1$ :: between
++ no square there :: no square|none|no solution
+A: For $x\ge1$: $x^2+5x+7-(x+2)^2=x+3>0$ and $(x+3)^2-(x^2+5x+7)=x+2>0$. So the number lies strictly between two neighbouring squares and is not a square. There are no solutions.
+Q: [5] Find all positive whole numbers with $2^x+1=y^2$. Then do the same for $2^x-1=y^2$.
++ $2^x=(y-1)(y+1)$ :: (y-1)(y+1)|(y - 1)(y + 1)
++ both are powers of 2 that differ by 2: 2 and 4 :: 2 and 4|powers of 2|powers of two
++ $x=3$, $y=3$ :: 3
++ second: modulo 4 only $x=1$, $y=1$ :: mod 4|modulo 4|x = 1|x=1
+A: $2^x=(y-1)(y+1)$. Both factors are powers of 2, and they differ by 2, so they are 2 and 4. So $y=3$ and $x=3$. For $2^x-1=y^2$: if $x\ge2$, the left side is 3 modulo 4, and no square is. So $x=1$ and $y=1$.

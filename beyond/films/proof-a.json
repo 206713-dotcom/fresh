@@ -1,0 +1,3150 @@
+{
+ "part": "proof-a",
+ "films": [
+  {
+   "lecture": "pf-1-1",
+   "title": "Statements and direct proof",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "What a proof is",
+     "sub": "Why a million checks are not enough",
+     "t": "gnomon",
+     "n": 7,
+     "per": 0.8,
+     "labs": false,
+     "cx": 700,
+     "cy": 280,
+     "s": 52,
+     "say": "Imagine a pattern that's true for the first number, the second, the hundredth, and every number a computer can reach. You'd believe it, wouldn't you? So would I. And we could both be wrong."
+    },
+    {
+     "kind": "la",
+     "h": "A pattern that holds forty times",
+     "t": "numline",
+     "side": [
+      "$n^2+n+41$",
+      "$n=0,1,2,3$: $41,43,47,53$",
+      "All prime, up to $n=39$"
+     ],
+     "a": 0,
+     "b": 40,
+     "step": 10,
+     "w": 460,
+     "sat": [
+      0,
+      2,
+      3
+     ],
+     "pts": [
+      {
+       "v": 0,
+       "at": 1
+      },
+      {
+       "v": 1,
+       "at": 1.3
+      },
+      {
+       "v": 2,
+       "at": 1.6
+      },
+      {
+       "v": 3,
+       "at": 1.9
+      },
+      {
+       "v": 4,
+       "at": 3.0
+      },
+      {
+       "v": 5,
+       "at": 3.022
+      },
+      {
+       "v": 6,
+       "at": 3.044
+      },
+      {
+       "v": 7,
+       "at": 3.066
+      },
+      {
+       "v": 8,
+       "at": 3.088
+      },
+      {
+       "v": 9,
+       "at": 3.11
+      },
+      {
+       "v": 10,
+       "at": 3.132
+      },
+      {
+       "v": 11,
+       "at": 3.154
+      },
+      {
+       "v": 12,
+       "at": 3.176
+      },
+      {
+       "v": 13,
+       "at": 3.198
+      },
+      {
+       "v": 14,
+       "at": 3.22
+      },
+      {
+       "v": 15,
+       "at": 3.242
+      },
+      {
+       "v": 16,
+       "at": 3.264
+      },
+      {
+       "v": 17,
+       "at": 3.286
+      },
+      {
+       "v": 18,
+       "at": 3.308
+      },
+      {
+       "v": 19,
+       "at": 3.33
+      },
+      {
+       "v": 20,
+       "at": 3.352
+      },
+      {
+       "v": 21,
+       "at": 3.374
+      },
+      {
+       "v": 22,
+       "at": 3.396
+      },
+      {
+       "v": 23,
+       "at": 3.418
+      },
+      {
+       "v": 24,
+       "at": 3.44
+      },
+      {
+       "v": 25,
+       "at": 3.462
+      },
+      {
+       "v": 26,
+       "at": 3.484
+      },
+      {
+       "v": 27,
+       "at": 3.506
+      },
+      {
+       "v": 28,
+       "at": 3.528
+      },
+      {
+       "v": 29,
+       "at": 3.55
+      },
+      {
+       "v": 30,
+       "at": 3.572
+      },
+      {
+       "v": 31,
+       "at": 3.594
+      },
+      {
+       "v": 32,
+       "at": 3.616
+      },
+      {
+       "v": 33,
+       "at": 3.638
+      },
+      {
+       "v": 34,
+       "at": 3.66
+      },
+      {
+       "v": 35,
+       "at": 3.682
+      },
+      {
+       "v": 36,
+       "at": 3.704
+      },
+      {
+       "v": 37,
+       "at": 3.726
+      },
+      {
+       "v": 38,
+       "at": 3.748
+      },
+      {
+       "v": 39,
+       "at": 3.77
+      }
+     ],
+     "say": "Take a number, multiply it by itself, add the number, and add forty-one. Try nought, one, two, three. You get a prime every single time. It keeps working for forty numbers in a row. By now most people would stop checking."
+    },
+    {
+     "kind": "equation",
+     "h": "And then it breaks",
+     "lines": [
+      "n=40:\\quad 40^2+40+41",
+      "=40\\cdot41+41",
+      "=41\\cdot41"
+     ],
+     "say": "Now put in forty. Forty squared plus forty is forty times forty-one. Add one more forty-one, and you have forty-one times forty-one. That's not a prime at all. Forty good examples, and the pattern was still false."
+    },
+    {
+     "k": "q",
+     "q": "How many counterexamples do you need to show that a statement about **all** numbers is false?",
+     "qn": "How many counterexamples do you need, to show that a statement about all numbers is false?",
+     "o": [
+      "One",
+      "Two, to be sure",
+      "Infinitely many"
+     ],
+     "c": 0,
+     "a": "One",
+     "w": [
+      "The statement promises something for every number",
+      "One failure breaks the promise"
+     ],
+     "an": "Just one. The statement made a promise about every number. If a single number breaks it, the promise is broken, and you're finished."
+    },
+    {
+     "kind": "list",
+     "h": "What does if, then promise?",
+     "items": [
+      "If $P$ then $Q$: $\\;P\\Rightarrow Q$",
+      "Square $\\Rightarrow$ four equal sides. True.",
+      "Four equal sides $\\Rightarrow$ square. False: a rhombus."
+     ],
+     "say": "Most theorems say, if this, then that. The arrow points one way only. If a shape is a square, then it has four equal sides. Turn it round, and it's false, because a rhombus has four equal sides too. So always ask which way your arrow points."
+    },
+    {
+     "kind": "equation",
+     "h": "First, say what the words mean",
+     "lines": [
+      "\\text{even: }n=2k",
+      "\\text{odd: }n=2k+1"
+     ],
+     "say": "Now let's build a real proof. The first move is nearly always the same. Write down what the words mean. Even means two times a whole number. Odd means two times a whole number, plus one."
+    },
+    {
+     "kind": "la",
+     "h": "Odd plus odd",
+     "t": "graph",
+     "side": [
+      "$2a+1$",
+      "$2b+1$",
+      "$2(a+b+1)$ is even"
+     ],
+     "size": 7,
+     "cx": 290,
+     "sat": [
+      1,
+      1.5,
+      3
+     ],
+     "nodes": [
+      {
+       "x": -200,
+       "y": -90,
+       "col": "gold"
+      },
+      {
+       "x": -200,
+       "y": -46,
+       "col": "gold"
+      },
+      {
+       "x": -156,
+       "y": -90,
+       "col": "gold"
+      },
+      {
+       "x": -156,
+       "y": -46,
+       "col": "gold"
+      },
+      {
+       "x": -112,
+       "y": -90,
+       "col": "gold"
+      },
+      {
+       "x": -112,
+       "y": -46,
+       "col": "gold"
+      },
+      {
+       "x": -68,
+       "y": -90,
+       "col": "gold"
+      },
+      {
+       "x": -68,
+       "y": -46,
+       "col": "gold"
+      },
+      {
+       "x": -24,
+       "y": -90,
+       "col": "rose"
+      },
+      {
+       "x": 20,
+       "y": 30,
+       "col": "blue"
+      },
+      {
+       "x": 20,
+       "y": 74,
+       "col": "blue"
+      },
+      {
+       "x": 64,
+       "y": 30,
+       "col": "blue"
+      },
+      {
+       "x": 64,
+       "y": 74,
+       "col": "blue"
+      },
+      {
+       "x": 108,
+       "y": 30,
+       "col": "blue"
+      },
+      {
+       "x": 108,
+       "y": 74,
+       "col": "blue"
+      },
+      {
+       "x": 152,
+       "y": 30,
+       "col": "blue"
+      },
+      {
+       "x": 152,
+       "y": 74,
+       "col": "blue"
+      },
+      {
+       "x": -24,
+       "y": 74,
+       "col": "rose"
+      }
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "col": "gold",
+       "at": 0.4,
+       "w": 2
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "col": "gold",
+       "at": 0.4,
+       "w": 2
+      },
+      {
+       "a": 4,
+       "b": 5,
+       "col": "gold",
+       "at": 0.4,
+       "w": 2
+      },
+      {
+       "a": 6,
+       "b": 7,
+       "col": "gold",
+       "at": 0.4,
+       "w": 2
+      },
+      {
+       "a": 9,
+       "b": 10,
+       "col": "blue",
+       "at": 0.6,
+       "w": 2
+      },
+      {
+       "a": 11,
+       "b": 12,
+       "col": "blue",
+       "at": 0.6,
+       "w": 2
+      },
+      {
+       "a": 13,
+       "b": 14,
+       "col": "blue",
+       "at": 0.6,
+       "w": 2
+      },
+      {
+       "a": 15,
+       "b": 16,
+       "col": "blue",
+       "at": 0.6,
+       "w": 2
+      },
+      {
+       "a": 8,
+       "b": 17,
+       "col": "rose",
+       "at": 2,
+       "w": 4
+      }
+     ],
+     "say": "Here are two odd numbers, drawn as dots in pairs. Each one has a single dot left over. Push them together, and the two lonely dots find each other. Nobody is left out, so the sum is even."
+    },
+    {
+     "kind": "compare",
+     "h": "One small trap",
+     "left": {
+      "title": "Good",
+      "items": [
+       "$2a+1$ and $2b+1$",
+       "Any two odd numbers"
+      ]
+     },
+     "right": {
+      "title": "Not enough",
+      "items": [
+       "$2a+1$ and $2a+1$",
+       "Only two **equal** odd numbers"
+      ]
+     },
+     "say": "Did you notice the two different letters? If you write both numbers with the same letter, you've only proved it for a number added to itself. Two things that may be different need two names. It's the most common slip in a first proof."
+    },
+    {
+     "kind": "la",
+     "h": "A picture that wants a reason",
+     "t": "gnomon",
+     "side": [
+      "$1=1^2$",
+      "$1+3=2^2$",
+      "$1+3+5=3^2$"
+     ],
+     "n": 6,
+     "per": 1.9,
+     "s": 54,
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "say": "Add up the odd numbers. One. One plus three is four. Add five, and you have nine. You always seem to get a square. Look at how the next colour wraps round the square that's already there."
+    },
+    {
+     "kind": "equation",
+     "h": "The reason, in one line",
+     "lines": [
+      "(k-1)^2\\;+\\;\\underbrace{(k-1)+(k-1)+1}_{2k-1}",
+      "=k^2"
+     ],
+     "say": "Why does it always fit? To go round a square you need one full side, then another full side, and one dot for the corner. That's exactly the next odd number. The picture helped you find it, but that sentence is the proof."
+    },
+    {
+     "k": "q",
+     "q": "Someone starts with $a+b\\ge2\\sqrt{ab}$, works down to $0\\ge0$ and says: proved. What is wrong?",
+     "qn": "Someone starts with the thing they want to prove, works down to nought is at least nought, and says it's proved. What's wrong?",
+     "o": [
+      "Nothing",
+      "The arrows point the wrong way",
+      "$0\\ge0$ is false"
+     ],
+     "c": 1,
+     "a": "The arrows point the wrong way",
+     "w": [
+      "They showed: the claim $\\Rightarrow$ something true",
+      "A false claim can also lead to something true"
+     ],
+     "an": "The arrows point the wrong way. They showed that the claim leads to something true. But false things can lead to true things as well. You have to start from what's true, and arrive at the claim."
+    },
+    {
+     "kind": "list",
+     "h": "Think backwards, write forwards",
+     "items": [
+      "Scrap paper: start at the goal and work back",
+      "Then turn it round",
+      "Start from a fact: $(\\sqrt a-\\sqrt b)^2\\ge0$",
+      "End at the goal: $\\frac{a+b}2\\ge\\sqrt{ab}$"
+     ],
+     "say": "Working backwards is a great way to think. Do it on scrap paper. Then turn the whole thing round and write it forwards. Start with something nobody can doubt, like a square that's never negative. And finish at the thing you wanted."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Examples suggest. A proof explains.",
+      "Say what the words mean, in symbols",
+      "One counterexample kills a claim"
+     ],
+     "say": "So here's what to remember. Examples tell you what to believe, and a proof tells you why. Begin by writing what the words mean. And if you think a claim is false, don't argue. Just find one case where it breaks."
+    }
+   ]
+  },
+  {
+   "lecture": "pf-1-2",
+   "title": "Contradiction and the contrapositive",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Proof by contradiction",
+     "sub": "Assume the opposite, and watch it fall apart",
+     "t": "fall",
+     "n": 9,
+     "stop": 6,
+     "wait": 2,
+     "w": 400,
+     "cx": 720,
+     "cy": 330,
+     "say": "A detective says, suppose the butler did it. Then he was in the library at nine. But at nine, someone saw him at the station. So he didn't do it. You've just heard one of the strongest arguments in mathematics."
+    },
+    {
+     "kind": "list",
+     "h": "How it works",
+     "items": [
+      "You want to prove $S$",
+      "Suppose $S$ is false",
+      "Follow it until something is impossible",
+      "So $S$ is true"
+     ],
+     "say": "You want to show that something is true. So you pretend, just for a moment, that it's false. Then you follow that honestly, step by step. If you crash into something impossible, the pretending was the mistake."
+    },
+    {
+     "kind": "la",
+     "h": "Is there a smallest positive fraction?",
+     "t": "numline",
+     "side": [
+      "Suppose $q$ is the smallest",
+      "$0<\\tfrac q2<q$",
+      "Contradiction"
+     ],
+     "a": 0,
+     "b": 1,
+     "step": 0.25,
+     "w": 460,
+     "sat": [
+      1,
+      3,
+      5
+     ],
+     "pts": [
+      {
+       "v": 0.5,
+       "lab": "q",
+       "at": 1
+      },
+      {
+       "v": 0.25,
+       "lab": "q/2",
+       "col": "rose",
+       "at": 3
+      }
+     ],
+     "hops": [],
+     "say": "Let's try it. Suppose there's a smallest positive fraction, and call it q. Now cut it in half. Half of q is still a positive fraction, and it's smaller. But q was supposed to be the smallest. So there isn't one."
+    },
+    {
+     "kind": "la",
+     "h": "The most famous one",
+     "t": "graph",
+     "side": [
+      "Side $1$",
+      "Diagonal $\\sqrt2$",
+      "Is $\\sqrt2=\\tfrac ab$?"
+     ],
+     "size": 6,
+     "sat": [
+      0,
+      1,
+      2
+     ],
+     "nodes": [
+      {
+       "x": -130,
+       "y": 130
+      },
+      {
+       "x": 130,
+       "y": 130
+      },
+      {
+       "x": 130,
+       "y": -130
+      },
+      {
+       "x": -130,
+       "y": -130
+      }
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "at": 0,
+       "lab": "1",
+       "ly": 26
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "at": 0,
+       "lab": "1",
+       "lx": 22,
+       "ly": 1
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "at": 0
+      },
+      {
+       "a": 3,
+       "b": 0,
+       "at": 0
+      },
+      {
+       "a": 0,
+       "b": 2,
+       "col": "gold",
+       "at": 1,
+       "lab": "√2",
+       "lx": -24,
+       "ly": -12
+      }
+     ],
+     "say": "Draw a square with side one, and measure the diagonal. By Pythagoras, it's the square root of two. The Greeks were sure that it must be some fraction. They looked for that fraction for a very long time."
+    },
+    {
+     "kind": "equation",
+     "h": "Suppose it is a fraction",
+     "lines": [
+      "\\sqrt2=\\tfrac ab\\quad\\text{(lowest terms)}",
+      "a^2=2b^2\\;\\Rightarrow\\;a\\text{ even: }a=2c",
+      "4c^2=2b^2\\;\\Rightarrow\\;b^2=2c^2\\;\\Rightarrow\\;b\\text{ even}"
+     ],
+     "say": "So suppose it is a fraction, cancelled down as far as it goes. Square it, and a squared is twice something, so a must be even. Write it as two c and put that back in. Now b squared is twice something as well, so b is even too."
+    },
+    {
+     "k": "q",
+     "q": "Both $a$ and $b$ are even. Why is that impossible?",
+     "qn": "So a and b are both even. Why is that impossible?",
+     "o": [
+      "Two even numbers can't form a fraction",
+      "The fraction was in lowest terms",
+      "$\\sqrt2$ is odd"
+     ],
+     "c": 1,
+     "a": "The fraction was in lowest terms",
+     "w": [
+      "Both even: you could cancel a $2$",
+      "But we had already cancelled everything"
+     ],
+     "an": "Because we'd already cancelled everything we could. If both are even, there's still a two to cancel. That can't be. So there never was such a fraction."
+    },
+    {
+     "kind": "compare",
+     "h": "Test the proof on something false",
+     "left": {
+      "title": "$\\sqrt3$",
+      "items": [
+       "$3$ divides $a^2$, so $3$ divides $a$",
+       "It works: irrational"
+      ]
+     },
+     "right": {
+      "title": "$\\sqrt4$",
+      "items": [
+       "$4$ divides $a^2$, but $a=2$ is allowed",
+       "It stops, and it should: $\\sqrt4=2$"
+      ]
+     },
+     "say": "Here's a habit worth stealing. Try your proof on something you know is false. For the root of three, it works again. For the root of four, one step breaks, because four can divide a square without dividing the number. Good. A proof that proves everything proves nothing."
+    },
+    {
+     "kind": "la",
+     "h": "Do the primes ever stop?",
+     "t": "holes",
+     "side": [
+      "$N=2\\cdot3\\cdot5\\cdots13+1$",
+      "Every prime leaves remainder $1$",
+      "So a new prime is hiding in $N$"
+     ],
+     "boxes": 6,
+     "labs": [
+      "2",
+      "3",
+      "5",
+      "7",
+      "11",
+      "13"
+     ],
+     "balls": [
+      {
+       "b": 0,
+       "lab": "1",
+       "col": "gold",
+       "at": 2.6
+      },
+      {
+       "b": 1,
+       "lab": "1",
+       "col": "gold",
+       "at": 2.8
+      },
+      {
+       "b": 2,
+       "lab": "1",
+       "col": "gold",
+       "at": 3.0
+      },
+      {
+       "b": 3,
+       "lab": "1",
+       "col": "gold",
+       "at": 3.2
+      },
+      {
+       "b": 4,
+       "lab": "1",
+       "col": "gold",
+       "at": 3.4
+      },
+      {
+       "b": 5,
+       "lab": "1",
+       "col": "gold",
+       "at": 3.6
+      }
+     ],
+     "w": 520,
+     "bh": 110,
+     "sat": [
+      1,
+      3,
+      4
+     ],
+     "say": "Suppose they do, and this is the complete list. Multiply them all together, and add one. Now divide the result by any prime on your list. You always have one left over. So none of them divides it, and some new prime must."
+    },
+    {
+     "kind": "equation",
+     "h": "Careful: the number itself",
+     "lines": [
+      "2\\cdot3\\cdot5\\cdot7\\cdot11\\cdot13+1=30031",
+      "30031=59\\cdot509"
+     ],
+     "say": "People love to say that this new number is always prime. It isn't. With the first six primes you get fifty-nine times five hundred and nine. Euclid never claimed it was prime. He only said that whatever divides it isn't on your list."
+    },
+    {
+     "kind": "la",
+     "h": "Turn the arrow round",
+     "t": "graph",
+     "side": [
+      "$P\\Rightarrow Q$",
+      "not $Q\\Rightarrow$ not $P$",
+      "The same statement"
+     ],
+     "size": 30,
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "nodes": [
+      {
+       "x": -150,
+       "y": -80,
+       "lab": "P",
+       "col": "blue"
+      },
+      {
+       "x": 150,
+       "y": -80,
+       "lab": "Q",
+       "col": "gold"
+      },
+      {
+       "x": 150,
+       "y": 90,
+       "lab": "not Q",
+       "col": "gold",
+       "at": 2
+      },
+      {
+       "x": -150,
+       "y": 90,
+       "lab": "not P",
+       "col": "blue",
+       "at": 2
+      }
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "at": 1,
+       "lab": "rain, so wet",
+       "ly": -22
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "at": 2,
+       "col": "rose",
+       "lab": "dry, so no rain",
+       "ly": -22
+      }
+     ],
+     "say": "Sometimes there's an even simpler trick. If it rains, the grass is wet. So if the grass is dry, it didn't rain. That's the same statement, read from the other end. We call it the contrapositive, and you may prove whichever one is easier."
+    },
+    {
+     "k": "q",
+     "q": "What is the contrapositive of: if $n^2$ is even, then $n$ is even?",
+     "qn": "What's the contrapositive of this one: if n squared is even, then n is even?",
+     "o": [
+      "If $n$ is even, then $n^2$ is even",
+      "If $n$ is odd, then $n^2$ is odd",
+      "If $n^2$ is odd, then $n$ is even"
+     ],
+     "c": 1,
+     "a": "If $n$ is odd, then $n^2$ is odd",
+     "w": [
+      "Swap the two parts and turn each into its opposite",
+      "And odd times odd is easy: $(2k+1)^2=2(2k^2+2k)+1$"
+     ],
+     "an": "If n is odd, then n squared is odd. Swap the two parts, and flip each one. And that version is easy, because you only have to square an odd number. No square roots anywhere."
+    },
+    {
+     "kind": "list",
+     "h": "How to write it down",
+     "items": [
+      "Begin: Assume, for contradiction, that …",
+      "Work towards something impossible",
+      "Say **what** is contradicted",
+      "Never used the assumption? Then it was a direct proof"
+     ],
+     "say": "When you write one of these, say out loud what you're assuming. At the end, say exactly what went wrong. And look back once. If you never used the assumption, you had a direct proof all along, so take the wrapping off."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Suppose the opposite, and be honest",
+      "Great for: never, none, infinitely many",
+      "Contrapositive: flip both, swap the order"
+     ],
+     "say": "This method is at its best when a claim says never, or none, or that something goes on for ever. A statement like that gives you nothing to hold. Its opposite hands you an object, and then you can break it."
+    }
+   ]
+  },
+  {
+   "lecture": "pf-1-3",
+   "title": "Cases and remainders",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Cases and remainders",
+     "sub": "Infinitely many numbers, a handful of kinds",
+     "t": "graph",
+     "ring": 12,
+     "r": 170,
+     "size": 18,
+     "cx": 690,
+     "cy": 290,
+     "per": 0.55,
+     "edges": [
+      {
+       "a": 0,
+       "b": 7,
+       "t": 0.8
+      },
+      {
+       "a": 7,
+       "b": 2,
+       "t": 1.35
+      },
+      {
+       "a": 2,
+       "b": 9,
+       "t": 1.9
+      },
+      {
+       "a": 9,
+       "b": 4,
+       "t": 2.45
+      },
+      {
+       "a": 4,
+       "b": 11,
+       "t": 3.0
+      },
+      {
+       "a": 11,
+       "b": 6,
+       "t": 3.55
+      },
+      {
+       "a": 6,
+       "b": 1,
+       "t": 4.1
+      },
+      {
+       "a": 1,
+       "b": 8,
+       "t": 4.65
+      },
+      {
+       "a": 8,
+       "b": 3,
+       "t": 5.2
+      },
+      {
+       "a": 3,
+       "b": 10,
+       "t": 5.75
+      },
+      {
+       "a": 10,
+       "b": 5,
+       "t": 6.3
+      },
+      {
+       "a": 5,
+       "b": 0,
+       "t": 6.85
+      }
+     ],
+     "say": "There are infinitely many whole numbers, and you've got one evening. So don't check them one by one. Sort them into a few kinds, deal with each kind once, and you've dealt with all of them."
+    },
+    {
+     "kind": "compare",
+     "h": "Two cases are enough",
+     "left": {
+      "title": "$n$ is even",
+      "items": [
+       "$n^2$ is even",
+       "even $+$ even $=$ even"
+      ]
+     },
+     "right": {
+      "title": "$n$ is odd",
+      "items": [
+       "$n^2$ is odd",
+       "odd $+$ odd $=$ even"
+      ]
+     },
+     "say": "Is n squared plus n always even? Let's split it. If n is even, you're adding two even numbers. If n is odd, you're adding two odd ones. Either way the answer is even, and every number is one or the other. Done."
+    },
+    {
+     "kind": "list",
+     "h": "Two questions to ask",
+     "items": [
+      "Do my cases cover **everything**?",
+      "Does each case give me something new?"
+     ],
+     "say": "Before you trust a proof by cases, ask two things. Have I really covered everything? Nought and equal numbers love to go missing. And does each case hand me something I didn't have before? If not, I've split it in the wrong place."
+    },
+    {
+     "kind": "la",
+     "h": "A clock forgets",
+     "t": "graph",
+     "side": [
+      "$9+7=16$",
+      "$16\\equiv4\\pmod{12}$"
+     ],
+     "ring": 12,
+     "r": 165,
+     "size": 20,
+     "labs": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "edges": [
+      {
+       "a": 9,
+       "b": 10,
+       "t": 0,
+       "at": 1.0,
+       "col": "gold",
+       "w": 5
+      },
+      {
+       "a": 10,
+       "b": 11,
+       "t": 0,
+       "at": 1.16,
+       "col": "gold",
+       "w": 5
+      },
+      {
+       "a": 11,
+       "b": 0,
+       "t": 0,
+       "at": 1.32,
+       "col": "gold",
+       "w": 5
+      },
+      {
+       "a": 0,
+       "b": 1,
+       "t": 0,
+       "at": 1.48,
+       "col": "gold",
+       "w": 5
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "t": 0,
+       "at": 1.64,
+       "col": "gold",
+       "w": 5
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "t": 0,
+       "at": 1.8,
+       "col": "gold",
+       "w": 5
+      },
+      {
+       "a": 3,
+       "b": 4,
+       "t": 0,
+       "at": 1.96,
+       "col": "gold",
+       "w": 5
+      }
+     ],
+     "say": "A clock is a machine for remainders. Start at nine and go on for seven hours. You don't end up at sixteen. You end up at four, because the clock throws away every full turn. It keeps the remainder and nothing else."
+    },
+    {
+     "kind": "equation",
+     "h": "You may swap a number for its remainder",
+     "lines": [
+      "17\\equiv2,\\quad 23\\equiv3\\pmod5",
+      "17\\cdot23\\equiv2\\cdot3=6\\equiv1\\pmod5"
+     ],
+     "say": "Here's why that's so useful. When you add or multiply, you can swap a number for its remainder at any time. Seventeen times twenty-three, divided by five? Use two and three instead. That's six, so the remainder is one."
+    },
+    {
+     "k": "q",
+     "q": "What is the last digit of $7^{2026}$? (The last digits of the powers go $7,9,3,1$ and repeat.)",
+     "qn": "What's the last digit of seven to the power two thousand and twenty-six? The last digits go seven, nine, three, one, and then they repeat.",
+     "o": [
+      "$7$",
+      "$9$",
+      "$3$",
+      "$1$"
+     ],
+     "c": 1,
+     "a": "$9$",
+     "w": [
+      "$2026=4\\cdot506+2$",
+      "So it is the second in the list: $9$"
+     ],
+     "an": "It's nine. The pattern has length four, and two thousand and twenty-six leaves two when you divide by four. So you take the second one in the list."
+    },
+    {
+     "kind": "la",
+     "h": "What can a square look like?",
+     "t": "holes",
+     "side": [
+      "$0^2\\equiv0$",
+      "$1^2\\equiv1$",
+      "$2^2=4\\equiv1$",
+      "Never $2$"
+     ],
+     "boxes": 3,
+     "labs": [
+      "remainder 0",
+      "remainder 1",
+      "remainder 2"
+     ],
+     "w": 480,
+     "lpx": 17,
+     "hot": 9,
+     "balls": [
+      {
+       "b": 0,
+       "lab": "0²",
+       "at": 4
+      },
+      {
+       "b": 1,
+       "lab": "1²",
+       "at": 4.4
+      },
+      {
+       "b": 1,
+       "lab": "2²",
+       "at": 4.8
+      }
+     ],
+     "br": 26,
+     "px": 18,
+     "sat": [
+      4,
+      4.4,
+      4.8,
+      5
+     ],
+     "say": "Now the best trick in this lecture. Divide by three. A number leaves nought, one or two. Square each of those. Nought stays nought, one stays one, and two gives four, which is one again. So a square never leaves two."
+    },
+    {
+     "k": "q",
+     "q": "Without a calculator: is $2\\,000\\,000\\,000\\,000\\,003$ a square?",
+     "qn": "Without a calculator: is two quadrillion and three a square number?",
+     "o": [
+      "Yes",
+      "No",
+      "You can't tell"
+     ],
+     "c": 1,
+     "a": "No",
+     "w": [
+      "Its digits add up to $5$, so it leaves remainder $2$ when divided by $3$",
+      "Squares never do that"
+     ],
+     "an": "No, it can't be. The digits add up to five, so it leaves two when you divide by three. And we've just seen that no square does that. One line, and no calculator."
+    },
+    {
+     "kind": "equation",
+     "h": "An equation that can't be solved",
+     "lines": [
+      "x^2+y^2=4003",
+      "\\text{Left: }0,1\\text{ or }2\\pmod4",
+      "\\text{Right: }4003\\equiv3\\pmod4"
+     ],
+     "say": "Look for whole numbers whose squares add up to four thousand and three. You could search all night. Or divide by four. A square leaves nought or one, so two squares can never leave three. But the right side does. Go to bed."
+    },
+    {
+     "kind": "la",
+     "h": "Every third number",
+     "t": "numline",
+     "side": [
+      "$p,\\;p+2,\\;p+4$",
+      "One of them is a multiple of $3$"
+     ],
+     "a": 0,
+     "b": 18,
+     "step": 3,
+     "w": 470,
+     "sat": [
+      1,
+      3
+     ],
+     "pts": [
+      {
+       "v": 7,
+       "lab": "p",
+       "at": 2,
+       "col": "gold"
+      },
+      {
+       "v": 9,
+       "lab": "p+2",
+       "at": 2.3,
+       "col": "rose"
+      },
+      {
+       "v": 11,
+       "lab": "p+4",
+       "at": 2.6,
+       "col": "gold"
+      }
+     ],
+     "say": "Here's one more. Find all primes where the number two later and the number four later are prime as well. Look at these three spots on the number line. Whatever you start with, exactly one of the three is a multiple of three."
+    },
+    {
+     "k": "q",
+     "q": "$p$, $p+2$ and $p+4$ are all prime. What can $p$ be?",
+     "qn": "So p, p plus two and p plus four are all prime. What can p be?",
+     "o": [
+      "Only $3$",
+      "$3$ and $5$",
+      "Infinitely many primes"
+     ],
+     "c": 0,
+     "a": "Only $3$",
+     "w": [
+      "One of the three is a multiple of $3$, and prime, so it **is** $3$",
+      "$3,5,7$ works. If $p+2$ or $p+4$ were $3$, $p$ would be $1$ or less"
+     ],
+     "an": "Only three. One of them is a multiple of three and a prime, so it's three itself. It can only be the first one. And three, five, seven really does work."
+    },
+    {
+     "kind": "list",
+     "h": "Which number should you divide by?",
+     "items": [
+      "Squares: try $3$, $4$, $5$, $8$",
+      "Last digits: use $10$",
+      "Digit sums: use $9$",
+      "Then make a small table"
+     ],
+     "say": "How do you know which remainder to look at? You try. With squares, begin with three, four, five and eight. For last digits, use ten. If digit sums turn up, use nine. A little table takes half a minute, and very often the answer is sitting in it."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Few cases, and none missing",
+      "Remainders survive $+$, $-$ and $\\times$",
+      "No solution? Find a remainder that can't match"
+     ],
+     "say": "So that's the idea. You turned infinitely many numbers into a few boxes. Remember that remainders are safe when you add, subtract and multiply, but not when you divide. And if an equation seems to have no solution, look for a remainder that can't match."
+    }
+   ]
+  },
+  {
+   "lecture": "pf-2-1",
+   "title": "Induction",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Induction",
+     "sub": "Two steps, infinitely many statements",
+     "t": "fall",
+     "n": 9,
+     "wait": 3,
+     "w": 400,
+     "cx": 720,
+     "cy": 330,
+     "say": "Did you ever stand up a long row of dominoes? You push the first one, and then you can walk away. You don't have to watch the last one fall. You already know that it will."
+    },
+    {
+     "kind": "la",
+     "h": "What has to be true?",
+     "t": "fall",
+     "side": [
+      "The first one falls",
+      "Each one knocks over the next",
+      "So they all fall"
+     ],
+     "n": 9,
+     "w": 440,
+     "cx": 280,
+     "go": 4,
+     "sat": [
+      2,
+      3,
+      4
+     ],
+     "say": "So what do you need, for all of them to fall? Two things. Somebody has to push the first one. And each one has to be close enough to knock over the next. That's all. It doesn't matter how long the row is."
+    },
+    {
+     "kind": "list",
+     "h": "Now with statements",
+     "items": [
+      "Base case: $P(1)$ is true",
+      "Step: if $P(k)$ is true, so is $P(k+1)$",
+      "So $P(n)$ is true for every $n$"
+     ],
+     "say": "Now swap the dominoes for statements. The first statement is true, because you check it. Then you show that whenever one is true, the next is true as well. Two short jobs, and you've proved infinitely many things. That's called induction."
+    },
+    {
+     "kind": "la",
+     "h": "One, two, three, up to n",
+     "t": "stairs",
+     "side": [
+      "$1+2+\\dots+n$",
+      "$=\\dfrac{n(n+1)}2$"
+     ],
+     "n": 6,
+     "s": 54,
+     "flip2": 9,
+     "sat": [
+      0,
+      4
+     ],
+     "say": "Take the numbers from one up to n, and stack them as a staircase. How many squares is that? Make a second staircase, turn it round, and push the two together. You get a rectangle, with n rows and n plus one columns. The staircase is half of it."
+    },
+    {
+     "kind": "equation",
+     "h": "The same thing by induction",
+     "lines": [
+      "1+\\dots+k=\\tfrac{k(k+1)}2",
+      "1+\\dots+k+(k+1)=\\tfrac{k(k+1)}2+(k+1)",
+      "=\\tfrac{(k+1)(k+2)}2"
+     ],
+     "say": "Pictures are lovely, but let's do it with dominoes. Suppose the formula works for k. Add the next number to both sides. Tidy up the right side, and there it is: the same formula, one step further on. The next domino has fallen."
+    },
+    {
+     "k": "q",
+     "q": "In the step you assume $P(k)$. Isn't that assuming what you want to prove?",
+     "qn": "In the step, we assume the statement for k. Isn't that assuming the very thing we want to prove?",
+     "o": [
+      "Yes, but it is allowed",
+      "No: we only show that **if** $P(k)$ holds, $P(k+1)$ follows",
+      "Yes, that's why induction is only a guess"
+     ],
+     "c": 1,
+     "a": "No: we only show that **if** $P(k)$ holds, $P(k+1)$ follows",
+     "w": [
+      "The step says nothing about whether $P(k)$ is true",
+      "The base case does that job"
+     ],
+     "an": "No, and it's a good question. You only show that if one domino falls, the next one falls too. You're not saying that it does fall. The push at the start takes care of that."
+    },
+    {
+     "kind": "la",
+     "h": "One gap is enough",
+     "t": "fall",
+     "side": [
+      "The step must work for **every** $k$"
+     ],
+     "n": 10,
+     "w": 440,
+     "cx": 280,
+     "stop": 5,
+     "go": 1,
+     "sat": [
+      3
+     ],
+     "say": "Now suppose that one domino is missing. The first few fall, and then nothing happens. Everything after the gap stays up for ever. So your step has to work every single time, from the very first k onwards."
+    },
+    {
+     "kind": "list",
+     "h": "All horses have the same colour",
+     "items": [
+      "One horse has one colour. Fine.",
+      "Take $k+1$ horses: the first $k$ match, the last $k$ match",
+      "The two groups overlap, so all match?"
+     ],
+     "say": "Here's a famous joke. Any group of horses has one colour. One horse is easy. For more, the first ones match, and the last ones match, and the groups overlap. So they all match. You know it's nonsense. But can you find the hole?"
+    },
+    {
+     "kind": "la",
+     "h": "Try it with two horses",
+     "t": "graph",
+     "side": [
+      "First group: horse $1$",
+      "Last group: horse $2$",
+      "No overlap"
+     ],
+     "size": 34,
+     "nodes": [
+      {
+       "x": -90,
+       "y": 0,
+       "lab": "1",
+       "col": "gold"
+      },
+      {
+       "x": 90,
+       "y": 0,
+       "lab": "2",
+       "col": "blue"
+      }
+     ],
+     "arcs": [
+      {
+       "x": -90,
+       "y": 0,
+       "r": 72,
+       "col": "gold",
+       "dash": 1,
+       "at": 1
+      },
+      {
+       "x": 90,
+       "y": 0,
+       "r": 72,
+       "col": "blue",
+       "dash": 1,
+       "at": 2
+      }
+     ],
+     "edges": [],
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "say": "Go from one horse to two. The first group is just this horse. The last group is just that one. There's no horse in the middle that belongs to both. So the very first step fails, and one missing domino ruins everything."
+    },
+    {
+     "kind": "equation",
+     "h": "It isn't only for sums",
+     "lines": [
+      "4^k-1=3m",
+      "4^{k+1}-1=4\\,(3m+1)-1",
+      "=12m+3=3\\,(4m+1)"
+     ],
+     "say": "Take four to some power and subtract one. Is that always a multiple of three? Suppose it is for k. Then four to the k is three m plus one. Multiply by four, subtract one, and tidy up. There's a factor of three again, so it carries on for ever."
+    },
+    {
+     "k": "q",
+     "q": "$2^n>n^2$ is false for $n=2,3,4$ and true for $n=5$. Where do you start the induction?",
+     "qn": "Two to the n is bigger than n squared. That's false for two, three and four, but true for five. Where do you start the induction?",
+     "o": [
+      "At $1$",
+      "At $5$",
+      "You can't use induction"
+     ],
+     "c": 1,
+     "a": "At $5$",
+     "w": [
+      "Any first domino will do",
+      "You prove it for all $n\\ge5$"
+     ],
+     "an": "At five. You can push any domino you like. Then everything after it falls, and that's exactly what you claim: it's true from five onwards."
+    },
+    {
+     "kind": "list",
+     "h": "Write all four parts",
+     "items": [
+      "Base case",
+      "Assume it for $n=k$",
+      "The step, and **where** you used the assumption",
+      "So it is true for all $n\\ge1$"
+     ],
+     "say": "When you write one down, there are four parts. Check the first case. Say what you assume. Do the step, and point to the place where you used the assumption. Then finish with a sentence that says what you've proved."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Push the first one",
+      "Show that each one knocks over the next",
+      "No gaps"
+     ],
+     "say": "That's induction. Push the first one, make sure that each knocks over the next, and look for gaps. If you never used the assumption, stop and look again. Either something's wrong, or you didn't need induction at all."
+    }
+   ]
+  },
+  {
+   "lecture": "pf-2-2",
+   "title": "Strong induction and recursion",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Strong induction",
+     "sub": "Cut the problem into smaller copies",
+     "items": [
+      {
+       "t": "tromino",
+       "k": 3,
+       "hole": [
+        2,
+        5
+       ],
+       "per": 2.2,
+       "wait": 3,
+       "s": 40,
+       "cx": 700,
+       "cy": 280
+      }
+     ],
+     "say": "Here's a board with one square missing, and you may only use L-shapes of three squares. Can you cover the rest? It looks like a puzzle for a rainy afternoon. But in a minute, you'll be able to do it for a board with a million squares."
+    },
+    {
+     "kind": "la",
+     "h": "Lean on everything behind you",
+     "t": "fall",
+     "side": [
+      "$P(1),P(2),\\dots,P(k)$ **together**",
+      "give you $P(k+1)$"
+     ],
+     "n": 9,
+     "w": 440,
+     "cx": 280,
+     "go": 0,
+     "sat": [
+      1,
+      2
+     ],
+     "say": "When a domino falls, all the ones before it have fallen as well. So in your step, you don't have to use only the last one. You may use any of them, or several at once. That's strong induction. It's the same idea with more to lean on."
+    },
+    {
+     "kind": "list",
+     "h": "When you need it",
+     "items": [
+      "$99=3\\cdot3\\cdot11$",
+      "What does that tell you about $100$? Nothing.",
+      "But $100=10\\cdot10$, and you know $10=2\\cdot5$"
+     ],
+     "say": "Every number is a product of primes. Try to prove that with ordinary induction, and you're stuck, because knowing ninety-nine doesn't help you with a hundred. But a hundred is ten times ten, and you've met ten long ago. You need the earlier ones, not the last one."
+    },
+    {
+     "kind": "la",
+     "h": "Four-cent and five-cent stamps",
+     "t": "numline",
+     "side": [
+      "$12=4+4+4$",
+      "$13,14,15$ work too",
+      "From then on: add $4$"
+     ],
+     "a": 11,
+     "b": 20,
+     "step": 1,
+     "w": 470,
+     "sat": [
+      1,
+      1.5,
+      3
+     ],
+     "pts": [
+      {
+       "v": 12,
+       "at": 1,
+       "col": "gold"
+      },
+      {
+       "v": 13,
+       "at": 1.3,
+       "col": "gold"
+      },
+      {
+       "v": 14,
+       "at": 1.5,
+       "col": "gold"
+      },
+      {
+       "v": 15,
+       "at": 1.7,
+       "col": "gold"
+      }
+     ],
+     "hops": [
+      {
+       "from": 12,
+       "to": 16,
+       "at": 3,
+       "col": "blue"
+      },
+      {
+       "from": 13,
+       "to": 17,
+       "at": 3.2,
+       "col": "blue"
+      },
+      {
+       "from": 14,
+       "to": 18,
+       "at": 3.4,
+       "col": "blue"
+      },
+      {
+       "from": 15,
+       "to": 19,
+       "at": 3.6,
+       "col": "blue"
+      }
+     ],
+     "say": "You've got four-cent and five-cent stamps. Twelve works, and so do thirteen, fourteen and fifteen. Now you're done for ever. For any bigger amount, go back by four, and stick on one more four-cent stamp."
+    },
+    {
+     "k": "q",
+     "q": "The step goes back by $4$. How many base cases do you need?",
+     "qn": "The step goes back by four. How many base cases do you need?",
+     "o": [
+      "$1$",
+      "$2$",
+      "$4$"
+     ],
+     "c": 2,
+     "a": "$4$",
+     "w": [
+      "From $16$ you land on $12$, from $17$ on $13$ and so on",
+      "Each of the four must have been checked"
+     ],
+     "an": "Four of them. From sixteen you land on twelve, and from seventeen you land on thirteen. Each of those has to be solid ground. So count how far back you reach."
+    },
+    {
+     "kind": "la",
+     "h": "The smallest board",
+     "side": [
+      "$2\\times2$ without one square",
+      "$=$ one L"
+     ],
+     "items": [
+      {
+       "t": "tromino",
+       "k": 1,
+       "hole": [
+        0,
+        1
+       ],
+       "s": 130,
+       "wait": 7,
+       "cx": 290,
+       "cy": 290
+      }
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "say": "Back to the board. Start as small as you can, with two by two and one square gone. What's left is exactly one L. So the smallest case is free. That's your base case."
+    },
+    {
+     "kind": "la",
+     "h": "One L in the middle",
+     "t": "board",
+     "side": [
+      "Four quarters",
+      "One has the hole",
+      "One L gives the others a hole too"
+     ],
+     "n": 8,
+     "s": 48,
+     "out": [
+      [
+       2,
+       5
+      ]
+     ],
+     "sat": [
+      1,
+      2,
+      4
+     ],
+     "cols": [
+      [
+       "green",
+       "green",
+       "green",
+       "green",
+       "blue",
+       "blue",
+       "blue",
+       "blue"
+      ],
+      [
+       "green",
+       "green",
+       "green",
+       "green",
+       "blue",
+       "blue",
+       "blue",
+       "blue"
+      ],
+      [
+       "green",
+       "green",
+       "green",
+       "green",
+       "blue",
+       "blue",
+       "blue",
+       "blue"
+      ],
+      [
+       "green",
+       "green",
+       "green",
+       "green",
+       "blue",
+       "blue",
+       "blue",
+       "blue"
+      ],
+      [
+       "gold",
+       "gold",
+       "gold",
+       "gold",
+       "rose",
+       "rose",
+       "rose",
+       "rose"
+      ],
+      [
+       "gold",
+       "gold",
+       "gold",
+       "gold",
+       "rose",
+       "rose",
+       "rose",
+       "rose"
+      ],
+      [
+       "gold",
+       "gold",
+       "gold",
+       "gold",
+       "rose",
+       "rose",
+       "rose",
+       "rose"
+      ],
+      [
+       "gold",
+       "gold",
+       "gold",
+       "gold",
+       "rose",
+       "rose",
+       "rose",
+       "rose"
+      ]
+     ],
+     "tiles": [
+      {
+       "cells": [
+        [
+         3,
+         3
+        ],
+        [
+         4,
+         3
+        ],
+        [
+         4,
+         4
+        ]
+       ],
+       "col": "gold",
+       "at": 4
+      }
+     ],
+     "say": "Now a bigger board. Cut it into four quarters. One quarter has the missing square, and the other three are complete. Here's the clever bit. Put a single L right in the middle, so that it takes one corner from each of those three."
+    },
+    {
+     "kind": "la",
+     "h": "And now it runs by itself",
+     "side": [
+      "The same puzzle, four times",
+      "And again, and again",
+      "$\\frac{4^k-1}3$ pieces"
+     ],
+     "items": [
+      {
+       "t": "tromino",
+       "k": 3,
+       "hole": [
+        2,
+        5
+       ],
+       "s": 48,
+       "per": 4.5,
+       "wait": 2,
+       "cut": 1,
+       "cx": 290,
+       "cy": 290
+      }
+     ],
+     "sat": [
+      1,
+      3,
+      3.5
+     ],
+     "say": "Look at what you've got. Four smaller boards, and every one of them has exactly one square missing. That's the same puzzle again, only smaller. So do the same thing in each quarter, and again inside those, until only single L-shapes are left."
+    },
+    {
+     "k": "q",
+     "q": "What is hidden in that picture? The board has $4^k$ squares, and each L takes $3$.",
+     "qn": "What's hidden in that picture? The board has four to the k squares, and each L takes three.",
+     "o": [
+      "$4^k$ is a multiple of $3$",
+      "$4^k-1$ is a multiple of $3$",
+      "$k$ is a multiple of $3$"
+     ],
+     "c": 1,
+     "a": "$4^k-1$ is a multiple of $3$",
+     "w": [
+      "One square is missing: $4^k-1$ are covered",
+      "They are covered in threes"
+     ],
+     "an": "Four to the k, minus one, is always a multiple of three. One square is missing, and the rest is covered in threes. You've just proved a fact about numbers with a floor pattern."
+    },
+    {
+     "kind": "la",
+     "h": "Look at the last tile",
+     "side": [
+      "Last tile a square: $f_{n-1}$",
+      "Last tile a domino: $f_{n-2}$",
+      "$f_n=f_{n-1}+f_{n-2}$"
+     ],
+     "sat": [
+      4,
+      5,
+      6
+     ],
+     "items": [
+      {
+       "t": "board",
+       "n": 1,
+       "m": 8,
+       "s": 58,
+       "cx": 290,
+       "cy": 230,
+       "at": 0,
+       "tiles": [
+        {
+         "cells": [
+          [
+           0,
+           0
+          ]
+         ],
+         "col": "gold",
+         "at": 1
+        },
+        {
+         "cells": [
+          [
+           0,
+           1
+          ],
+          [
+           0,
+           2
+          ]
+         ],
+         "col": "blue",
+         "at": 1.1
+        },
+        {
+         "cells": [
+          [
+           0,
+           3
+          ],
+          [
+           0,
+           4
+          ]
+         ],
+         "col": "blue",
+         "at": 1.2
+        },
+        {
+         "cells": [
+          [
+           0,
+           5
+          ]
+         ],
+         "col": "gold",
+         "at": 1.3
+        },
+        {
+         "cells": [
+          [
+           0,
+           6
+          ]
+         ],
+         "col": "gold",
+         "at": 1.4
+        },
+        {
+         "cells": [
+          [
+           0,
+           7
+          ]
+         ],
+         "col": "rose",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "t": "board",
+       "n": 1,
+       "m": 8,
+       "s": 58,
+       "cx": 290,
+       "cy": 350,
+       "at": 0,
+       "tiles": [
+        {
+         "cells": [
+          [
+           0,
+           0
+          ],
+          [
+           0,
+           1
+          ]
+         ],
+         "col": "blue",
+         "at": 1
+        },
+        {
+         "cells": [
+          [
+           0,
+           2
+          ]
+         ],
+         "col": "gold",
+         "at": 1.1
+        },
+        {
+         "cells": [
+          [
+           0,
+           3
+          ]
+         ],
+         "col": "gold",
+         "at": 1.2
+        },
+        {
+         "cells": [
+          [
+           0,
+           4
+          ],
+          [
+           0,
+           5
+          ]
+         ],
+         "col": "blue",
+         "at": 1.3
+        },
+        {
+         "cells": [
+          [
+           0,
+           6
+          ],
+          [
+           0,
+           7
+          ]
+         ],
+         "col": "rose",
+         "at": 5
+        }
+       ]
+      }
+     ],
+     "say": "Another favourite. Cover a strip with squares and dominoes. In how many ways? Look only at the last tile. If it's a square, a strip one shorter is left. If it's a domino, the strip is two shorter. So you add the two numbers before."
+    },
+    {
+     "kind": "la",
+     "h": "Four coins, and you lose",
+     "t": "flips",
+     "side": [
+      "$4$ coins, your move: you lose",
+      "$8,12,16,\\dots$ the same",
+      "Leave a multiple of $4$"
+     ],
+     "s": 54,
+     "up": "",
+     "down": "",
+     "sat": [
+      2,
+      4,
+      4.5
+     ],
+     "seq": [
+      {
+       "v": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "lab": "8 coins"
+      },
+      {
+       "v": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       "at": 2,
+       "lab": "you take 3"
+      },
+      {
+       "v": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       "at": 3,
+       "lab": "I leave 4"
+      }
+     ],
+     "say": "A quick game. You and I take one, two or three coins in turn, and whoever takes the last one wins. If there are four coins and it's your move, you've lost. Whatever you leave me, I take the rest. So I always try to leave you a multiple of four."
+    },
+    {
+     "k": "q",
+     "q": "There are $22$ coins and it is your move. You may take $1$, $2$ or $3$. How many do you take?",
+     "qn": "There are twenty-two coins, and it's your move. You may take one, two or three. How many do you take?",
+     "o": [
+      "$1$",
+      "$2$",
+      "$3$"
+     ],
+     "c": 1,
+     "a": "$2$",
+     "w": [
+      "$22-2=20=5\\cdot4$",
+      "From then on, always complete the other player's move to $4$"
+     ],
+     "an": "Take two. That leaves twenty, a multiple of four. After that, whatever the other player takes, you complete it to four, and you'll get the last coin."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Strong: use **all** earlier cases",
+      "Count how far back you reach: that many base cases",
+      "Look at the last step, or cut into copies"
+     ],
+     "say": "So strong induction lets you lean on every earlier case. Check as many first cases as you reach back. And when you meet a big problem, ask what the last step looks like, or how to cut it into smaller copies of itself. That's how computers think, too."
+    }
+   ]
+  },
+  {
+   "lecture": "pf-2-3",
+   "title": "The pigeonhole principle",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The pigeonhole principle",
+     "sub": "Sure, without knowing who",
+     "t": "holes",
+     "boxes": 6,
+     "balls": [
+      {
+       "b": 2
+      },
+      {
+       "b": 0
+      },
+      {
+       "b": 4
+      },
+      {
+       "b": 5
+      },
+      {
+       "b": 1
+      },
+      {
+       "b": 3
+      },
+      {
+       "b": 4
+      }
+     ],
+     "per": 1.3,
+     "w": 440,
+     "cx": 700,
+     "cy": 270,
+     "say": "Get thirteen people into a room. I've never met them. But I'll bet anything you like that two of them have a birthday in the same month. I can't tell you who, and I can't tell you when. I'm just certain."
+    },
+    {
+     "kind": "la",
+     "h": "More pigeons than holes",
+     "t": "holes",
+     "side": [
+      "$n$ boxes",
+      "$n+1$ balls",
+      "Some box has at least two"
+     ],
+     "boxes": 6,
+     "w": 500,
+     "balls": [
+      {
+       "b": 2,
+       "at": 1.0
+      },
+      {
+       "b": 0,
+       "at": 1.28
+      },
+      {
+       "b": 4,
+       "at": 1.56
+      },
+      {
+       "b": 5,
+       "at": 1.84
+      },
+      {
+       "b": 1,
+       "at": 2.12
+      },
+      {
+       "b": 3,
+       "at": 2.4
+      },
+      {
+       "b": 4,
+       "at": 4,
+       "col": "rose"
+      }
+     ],
+     "sat": [
+      1,
+      1.4,
+      4
+     ],
+     "say": "Here's the whole idea. Six boxes, and seven balls. Drop them in any way you like. If every box had only one ball, there would be six at most. So the seventh has to share. That's really all there is to it."
+    },
+    {
+     "kind": "la",
+     "h": "Socks in the dark",
+     "t": "holes",
+     "side": [
+      "$3$ colours, $3$ socks: maybe no pair",
+      "$4$ socks: always a pair"
+     ],
+     "boxes": 3,
+     "labs": [
+      "black",
+      "white",
+      "grey"
+     ],
+     "w": 460,
+     "br": 24,
+     "balls": [
+      {
+       "b": 1,
+       "at": 2,
+       "col": "ink"
+      },
+      {
+       "b": 0,
+       "at": 2.3,
+       "col": "violet"
+      },
+      {
+       "b": 2,
+       "at": 2.6,
+       "col": "dim"
+      },
+      {
+       "b": 1,
+       "at": 3,
+       "col": "ink"
+      }
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "say": "It's dark, and your drawer has black, white and grey socks. How many do you have to grab to be sure of a pair? With three you could be unlucky, one of each. The fourth sock has no choice. So the answer is four, even if there are a thousand socks in there."
+    },
+    {
+     "k": "q",
+     "q": "A drawer has $10$ red and $10$ blue socks. How many must you take to be sure of two **red** ones?",
+     "qn": "A drawer has ten red and ten blue socks. How many must you take to be sure of two red ones?",
+     "o": [
+      "$3$",
+      "$4$",
+      "$12$"
+     ],
+     "c": 2,
+     "a": "$12$",
+     "w": [
+      "The unlucky case: all $10$ blue ones first",
+      "Then two more, and both are red"
+     ],
+     "an": "Twelve. Three only gives you some pair, maybe a blue one. In the worst case you pull out all ten blue socks first. After that, the next two have to be red. Always think of the unluckiest person in the world."
+    },
+    {
+     "kind": "list",
+     "h": "The only hard question",
+     "items": [
+      "What are the pigeons?",
+      "What are the holes?",
+      "Why does sharing a hole help?"
+     ],
+     "say": "The idea is so simple that a five-year-old believes it. So why does it solve olympiad problems? Because nobody tells you what the pigeons are, or what the holes are. You have to invent them. That's the art, and we'll practise it now."
+    },
+    {
+     "kind": "la",
+     "h": "Invent the holes",
+     "t": "holes",
+     "side": [
+      "Holes: pairs that make $11$",
+      "$6$ numbers, $5$ pairs",
+      "One pair is complete"
+     ],
+     "boxes": 5,
+     "labs": [
+      "1, 10",
+      "2, 9",
+      "3, 8",
+      "4, 7",
+      "5, 6"
+     ],
+     "w": 500,
+     "lpx": 17,
+     "balls": [
+      {
+       "b": 0,
+       "lab": "1",
+       "at": 5
+      },
+      {
+       "b": 3,
+       "lab": "4",
+       "at": 5.1
+      },
+      {
+       "b": 4,
+       "lab": "6",
+       "at": 5.2
+      },
+      {
+       "b": 1,
+       "lab": "9",
+       "at": 5.3
+      },
+      {
+       "b": 2,
+       "lab": "3",
+       "at": 5.4
+      },
+      {
+       "b": 3,
+       "lab": "7",
+       "at": 5.7
+      }
+     ],
+     "sat": [
+      3,
+      5,
+      5.7
+     ],
+     "say": "Pick any six numbers from one to ten. Two of them add up to eleven, always. Where are the holes? Make them pairs. One with ten, two with nine, and so on. Six numbers go into five pairs, so one pair gets filled, and that pair adds up to eleven."
+    },
+    {
+     "kind": "la",
+     "h": "Five points in a square",
+     "side": [
+      "Four small squares, side $1$",
+      "Two darts share one",
+      "Their distance is at most $\\sqrt2$"
+     ],
+     "sat": [
+      3,
+      4,
+      5
+     ],
+     "items": [
+      {
+       "t": "board",
+       "n": 2,
+       "s": 170,
+       "cx": 290,
+       "cy": 295,
+       "at": 3,
+       "cols": [
+        [
+         "green",
+         "blue"
+        ],
+        [
+         "gold",
+         "rose"
+        ]
+       ]
+      },
+      {
+       "t": "board",
+       "n": 1,
+       "s": 340,
+       "cx": 290,
+       "cy": 295,
+       "at": 0
+      },
+      {
+       "t": "graph",
+       "size": 8,
+       "cx": 290,
+       "cy": 295,
+       "at": 0,
+       "nodes": [
+        {
+         "x": -110,
+         "y": -90,
+         "at": 0.2
+        },
+        {
+         "x": 40,
+         "y": -120,
+         "at": 0.4
+        },
+        {
+         "x": 110,
+         "y": -40,
+         "at": 0.6
+        },
+        {
+         "x": -60,
+         "y": 100,
+         "at": 0.8
+        },
+        {
+         "x": 90,
+         "y": 70,
+         "at": 1
+        }
+       ],
+       "edges": [
+        {
+         "a": 1,
+         "b": 2,
+         "col": "ink",
+         "at": 4
+        }
+       ]
+      }
+     ],
+     "say": "Throw five darts at a square with side two. Two of them must land close together, at most root two apart. Can you see the holes? Cut the square into four. Five darts, four small squares, so two share one. And inside a small square, nothing is further apart than the diagonal."
+    },
+    {
+     "k": "q",
+     "q": "You take $11$ whole numbers. Why do two of them differ by a multiple of $10$?",
+     "qn": "Take any eleven whole numbers. Why must two of them differ by a multiple of ten?",
+     "o": [
+      "Because $11>10$ numbers are given",
+      "Two have the same remainder modulo $10$",
+      "Two of them are equal"
+     ],
+     "c": 1,
+     "a": "Two have the same remainder modulo $10$",
+     "w": [
+      "$10$ possible remainders are the holes, $11$ numbers the pigeons",
+      "Same remainder: the difference is a multiple of $10$"
+     ],
+     "an": "Because there are only ten remainders when you divide by ten, so two of the numbers share one. Subtract them, and the remainder cancels. What's left is a multiple of ten."
+    },
+    {
+     "kind": "la",
+     "h": "Six people at a party",
+     "t": "graph",
+     "side": [
+      "Rose: they know each other",
+      "Blue: they don't",
+      "Is there always a triangle?"
+     ],
+     "ring": 6,
+     "r": 165,
+     "size": 20,
+     "full": 1,
+     "labs": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "sat": [
+      2,
+      2.5,
+      3
+     ],
+     "edges": [],
+     "say": "Now the classic. Six people at a party. Any two either know each other or they don't. I claim that you'll find three who all know each other, or three who are complete strangers. Start with one person, and look at the other five."
+    },
+    {
+     "kind": "la",
+     "h": "Three lines of one colour",
+     "t": "graph",
+     "side": [
+      "$5$ lines, $2$ colours: $3$ alike",
+      "Two of $B,C,D$ are friends: done",
+      "None are: $B,C,D$ are strangers"
+     ],
+     "ring": 6,
+     "r": 165,
+     "size": 20,
+     "full": 1,
+     "labs": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "sat": [
+      1,
+      3,
+      4
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "col": "rose",
+       "at": 2
+      },
+      {
+       "a": 0,
+       "b": 2,
+       "col": "rose",
+       "at": 2.3
+      },
+      {
+       "a": 0,
+       "b": 3,
+       "col": "rose",
+       "at": 2.6
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "col": "blue",
+       "at": 4
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "col": "blue",
+       "at": 4.2
+      },
+      {
+       "a": 1,
+       "b": 3,
+       "col": "blue",
+       "at": 4.4
+      }
+     ],
+     "say": "Five lines leave from A, in two colours. So at least three have the same colour. Say A knows B, C and D. If any two of those know each other, there's a triangle of friends. And if none of them do, then those three are the strangers. There's no way out."
+    },
+    {
+     "kind": "la",
+     "h": "With five people it can fail",
+     "t": "graph",
+     "side": [
+      "$5$ people: it can go wrong",
+      "$6$ people: never"
+     ],
+     "ring": 5,
+     "r": 165,
+     "size": 20,
+     "labs": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "col": "rose",
+       "at": 2.0
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "col": "rose",
+       "at": 2.12
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "col": "rose",
+       "at": 2.24
+      },
+      {
+       "a": 3,
+       "b": 4,
+       "col": "rose",
+       "at": 2.36
+      },
+      {
+       "a": 4,
+       "b": 0,
+       "col": "rose",
+       "at": 2.48
+      },
+      {
+       "a": 0,
+       "b": 2,
+       "col": "blue",
+       "at": 3.0
+      },
+      {
+       "a": 1,
+       "b": 3,
+       "col": "blue",
+       "at": 3.1
+      },
+      {
+       "a": 2,
+       "b": 4,
+       "col": "blue",
+       "at": 3.2
+      },
+      {
+       "a": 3,
+       "b": 0,
+       "col": "blue",
+       "at": 3.3
+      },
+      {
+       "a": 4,
+       "b": 1,
+       "col": "blue",
+       "at": 3.4
+      }
+     ],
+     "say": "Is six really needed? Yes. Put five people in a circle, and let everybody know only their two neighbours. Look at the rose lines, and then at the blue ones. You won't find a single triangle in one colour."
+    },
+    {
+     "k": "q",
+     "q": "$100$ people are in a room. At least how many must share a birth month?",
+     "qn": "There are a hundred people in a room. At least how many must share a birth month?",
+     "o": [
+      "$2$",
+      "$8$",
+      "$9$"
+     ],
+     "c": 2,
+     "a": "$9$",
+     "w": [
+      "$100=12\\cdot8+4$",
+      "Eight in every month makes only $96$"
+     ],
+     "an": "Nine. If every month had eight at most, that would be ninety-six people. You've got a hundred. So take the average, and round it up."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Name the pigeons. Name the holes.",
+      "More pigeons than holes: two share",
+      "You never learn **which** ones"
+     ],
+     "say": "So write three sentences. These are my pigeons, these are my holes, and there are more pigeons than holes. Then say what it means that two of them share. And don't ever claim to know which hole it is. You only know that it's there."
+    }
+   ]
+  },
+  {
+   "lecture": "pf-2-4",
+   "title": "Counting in two ways",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Counting in two ways",
+     "sub": "Two right answers must be equal",
+     "t": "gnomon",
+     "n": 7,
+     "per": 0.7,
+     "labs": false,
+     "s": 50,
+     "cx": 700,
+     "cy": 280,
+     "say": "Add up a table of numbers row by row. I'll add up the same table column by column. If neither of us slips, we get the same total. That sounds almost too obvious to say. And yet it proves some beautiful things."
+    },
+    {
+     "kind": "la",
+     "h": "Hands and handshakes",
+     "t": "graph",
+     "side": [
+      "Each number: hands shaken",
+      "Every handshake adds $1+1$",
+      "Total $=2\\times$ handshakes"
+     ],
+     "ring": 6,
+     "r": 160,
+     "size": 22,
+     "deg": 1,
+     "sat": [
+      1,
+      3,
+      4
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "at": 2
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "at": 2.4
+      },
+      {
+       "a": 2,
+       "b": 4,
+       "at": 2.8
+      },
+      {
+       "a": 4,
+       "b": 0,
+       "at": 3.2
+      },
+      {
+       "a": 0,
+       "b": 3,
+       "at": 3.6
+      },
+      {
+       "a": 3,
+       "b": 5,
+       "at": 4
+      },
+      {
+       "a": 5,
+       "b": 2,
+       "at": 4.4
+      }
+     ],
+     "say": "People at a party shake hands. Ask everybody how many hands they shook, and add up the answers. Watch the numbers while the handshakes come in. Every new one adds one here, and one there. So the total goes up by two, every time."
+    },
+    {
+     "kind": "equation",
+     "h": "The handshake lemma",
+     "lines": [
+      "\\text{sum of all the numbers}=2\\times\\text{handshakes}",
+      "\\text{so the number of people with an odd number is even}"
+     ],
+     "say": "So the total is always even. Now think of the people who shook an odd number of hands. Their numbers have to add up to something even as well. That only works if there's an even number of those people. Nobody planned it. It just can't be otherwise."
+    },
+    {
+     "k": "q",
+     "q": "Can you connect $15$ computers so that each one has exactly $3$ cables?",
+     "qn": "Can you connect fifteen computers, so that each one has exactly three cables to others?",
+     "o": [
+      "Yes",
+      "No: $15\\cdot3$ is odd",
+      "Only with a computer to help"
+     ],
+     "c": 1,
+     "a": "No: $15\\cdot3$ is odd",
+     "w": [
+      "The sum would be $45$",
+      "It must be twice the number of cables"
+     ],
+     "an": "No. Fifteen times three is forty-five, and that would have to be twice the number of cables. Forty-five isn't twice anything. You don't have to try a single wiring."
+    },
+    {
+     "kind": "la",
+     "h": "A football",
+     "t": "graph",
+     "side": [
+      "$12\\cdot5=60$ corners",
+      "At each: $2$ hexagons"
+     ],
+     "size": 5,
+     "cx": 290,
+     "cy": 295,
+     "sat": [
+      3,
+      3.5
+     ],
+     "nodes": [
+      {
+       "x": 0,
+       "y": -80
+      },
+      {
+       "x": 76,
+       "y": -25
+      },
+      {
+       "x": 47,
+       "y": 65
+      },
+      {
+       "x": -47,
+       "y": 65
+      },
+      {
+       "x": -76,
+       "y": -25
+      },
+      {
+       "x": 0,
+       "y": -175
+      },
+      {
+       "x": 166,
+       "y": -54
+      },
+      {
+       "x": 103,
+       "y": 142
+      },
+      {
+       "x": -103,
+       "y": 142
+      },
+      {
+       "x": -166,
+       "y": -54
+      }
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "col": "gold",
+       "w": 5,
+       "at": 0
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "col": "gold",
+       "w": 5,
+       "at": 0
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "col": "gold",
+       "w": 5,
+       "at": 0
+      },
+      {
+       "a": 3,
+       "b": 4,
+       "col": "gold",
+       "w": 5,
+       "at": 0
+      },
+      {
+       "a": 4,
+       "b": 0,
+       "col": "gold",
+       "w": 5,
+       "at": 0
+      },
+      {
+       "a": 0,
+       "b": 5,
+       "col": "lime",
+       "at": 1
+      },
+      {
+       "a": 1,
+       "b": 6,
+       "col": "lime",
+       "at": 1
+      },
+      {
+       "a": 2,
+       "b": 7,
+       "col": "lime",
+       "at": 1
+      },
+      {
+       "a": 3,
+       "b": 8,
+       "col": "lime",
+       "at": 1
+      },
+      {
+       "a": 4,
+       "b": 9,
+       "col": "lime",
+       "at": 1
+      }
+     ],
+     "arcs": [
+      {
+       "x": 0,
+       "y": -80,
+       "r": 22,
+       "col": "rose",
+       "at": 2
+      }
+     ],
+     "say": "A football has twelve pentagons and some hexagons. How many? At every corner, one pentagon meets two hexagons. The pentagons have sixty corners altogether, and that's all the corners there are."
+    },
+    {
+     "kind": "equation",
+     "h": "Count pairs: corner and hexagon",
+     "lines": [
+      "\\text{by corners: }60\\cdot2=120",
+      "\\text{by hexagons: }6h",
+      "6h=120\\;\\Rightarrow\\;h=20"
+     ],
+     "say": "Now count the pairs, a corner together with a hexagon that touches it. By corners, it's sixty times two, a hundred and twenty. By hexagons, it's six for each one. So there are twenty hexagons. And you never had to turn the ball round."
+    },
+    {
+     "k": "q",
+     "q": "$100$ players, knockout: whoever loses is out. How many matches until there is a winner?",
+     "qn": "A hundred players in a knockout tournament. Whoever loses is out. How many matches until there's a winner?",
+     "o": [
+      "$50$",
+      "$99$",
+      "$100$"
+     ],
+     "c": 1,
+     "a": "$99$",
+     "w": [
+      "Every match has exactly one loser",
+      "Every player except the winner loses exactly once"
+     ],
+     "an": "Ninety-nine. Every match throws out exactly one player, and ninety-nine have to go. No adding up of rounds. You matched each game with its loser, and then you counted the losers."
+    },
+    {
+     "kind": "la",
+     "h": "Choose a team",
+     "t": "graph",
+     "side": [
+      "$5\\cdot4=20$ ends",
+      "$\\binom52=\\dfrac{20}2=10$"
+     ],
+     "ring": 5,
+     "r": 165,
+     "size": 20,
+     "labs": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "sat": [
+      2,
+      4
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "at": 1.0,
+       "col": "gold"
+      },
+      {
+       "a": 0,
+       "b": 2,
+       "at": 1.1,
+       "col": "gold"
+      },
+      {
+       "a": 0,
+       "b": 3,
+       "at": 1.2,
+       "col": "gold"
+      },
+      {
+       "a": 0,
+       "b": 4,
+       "at": 1.3,
+       "col": "gold"
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "at": 1.4,
+       "col": "gold"
+      },
+      {
+       "a": 1,
+       "b": 3,
+       "at": 1.5,
+       "col": "gold"
+      },
+      {
+       "a": 1,
+       "b": 4,
+       "at": 1.6,
+       "col": "gold"
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "at": 1.7,
+       "col": "gold"
+      },
+      {
+       "a": 2,
+       "b": 4,
+       "at": 1.8,
+       "col": "gold"
+      },
+      {
+       "a": 3,
+       "b": 4,
+       "at": 1.9,
+       "col": "gold"
+      }
+     ],
+     "say": "How many ways are there to choose two people from five? Draw a line for each pair, and count the lines. Everybody has four partners, so that looks like twenty. But you've counted each pair from both ends. So it's ten."
+    },
+    {
+     "kind": "equation",
+     "h": "With Mei, or without her",
+     "lines": [
+      "\\binom nk=\\underbrace{\\binom{n-1}{k-1}}_{\\text{with Mei}}+\\underbrace{\\binom{n-1}k}_{\\text{without Mei}}"
+     ],
+     "say": "You're picking a team, and one of the people is called Mei. Some teams have Mei in them. Then you only choose the others. Some teams don't. Then you choose everybody from the rest. Add the two, and you've got Pascal's triangle, without a line of algebra."
+    },
+    {
+     "k": "q",
+     "q": "Find $\\binom50+\\binom51+\\binom52+\\binom53+\\binom54+\\binom55$ by counting something in another way.",
+     "qn": "Add up all the ways to choose nought, one, two, three, four or five things out of five. Can you count that in another way?",
+     "o": [
+      "$25$",
+      "$31$",
+      "$32$"
+     ],
+     "c": 2,
+     "a": "$32$",
+     "w": [
+      "All subsets of $5$ things, sorted by size",
+      "Or decide for each thing: in or out. $2^5=32$"
+     ],
+     "an": "Thirty-two. It's every possible selection, sorted by size. But you could also go through the five things and say in or out, five times. That's two to the power five."
+    },
+    {
+     "kind": "la",
+     "h": "Paths through a grid",
+     "side": [
+      "Half way: the diagonal",
+      "$k$ steps right: $\\binom nk$ ways there",
+      "and $\\binom nk$ ways on"
+     ],
+     "sat": [
+      2,
+      3,
+      4
+     ],
+     "items": [
+      {
+       "t": "board",
+       "n": 4,
+       "s": 88,
+       "cx": 290,
+       "cy": 295,
+       "at": 0
+      },
+      {
+       "t": "graph",
+       "size": 7,
+       "cx": 290,
+       "cy": 295,
+       "at": 1,
+       "nodes": [
+        {
+         "x": -176,
+         "y": 176
+        },
+        {
+         "x": -88,
+         "y": 176
+        },
+        {
+         "x": -88,
+         "y": 88
+        },
+        {
+         "x": -88,
+         "y": 0
+        },
+        {
+         "x": 0,
+         "y": 0
+        },
+        {
+         "x": 0,
+         "y": -88
+        },
+        {
+         "x": 88,
+         "y": -88
+        },
+        {
+         "x": 176,
+         "y": -88
+        },
+        {
+         "x": 176,
+         "y": -176
+        }
+       ],
+       "edges": [
+        {
+         "a": 0,
+         "b": 1,
+         "col": "gold",
+         "w": 6,
+         "at": 1.1
+        },
+        {
+         "a": 1,
+         "b": 2,
+         "col": "gold",
+         "w": 6,
+         "at": 1.23
+        },
+        {
+         "a": 2,
+         "b": 3,
+         "col": "gold",
+         "w": 6,
+         "at": 1.36
+        },
+        {
+         "a": 3,
+         "b": 4,
+         "col": "gold",
+         "w": 6,
+         "at": 1.49
+        },
+        {
+         "a": 4,
+         "b": 5,
+         "col": "gold",
+         "w": 6,
+         "at": 1.62
+        },
+        {
+         "a": 5,
+         "b": 6,
+         "col": "gold",
+         "w": 6,
+         "at": 1.75
+        },
+        {
+         "a": 6,
+         "b": 7,
+         "col": "gold",
+         "w": 6,
+         "at": 1.88
+        },
+        {
+         "a": 7,
+         "b": 8,
+         "col": "gold",
+         "w": 6,
+         "at": 2.01
+        }
+       ]
+      },
+      {
+       "t": "graph",
+       "size": 9,
+       "cx": 290,
+       "cy": 295,
+       "at": 2,
+       "nodes": [
+        {
+         "x": -176,
+         "y": -176,
+         "col": "rose"
+        },
+        {
+         "x": -88,
+         "y": -88,
+         "col": "rose"
+        },
+        {
+         "x": 0,
+         "y": 0,
+         "col": "rose"
+        },
+        {
+         "x": 88,
+         "y": 88,
+         "col": "rose"
+        },
+        {
+         "x": 176,
+         "y": 176,
+         "col": "rose"
+        }
+       ],
+       "edges": [
+        {
+         "a": 0,
+         "b": 4,
+         "col": "rose",
+         "dash": 1,
+         "at": 2
+        }
+       ]
+      }
+     ],
+     "say": "One more, because it's so pretty. Walk from the bottom left corner to the top right, only going right or up. Stop half way, on the diagonal. Every path crosses it exactly once. So sort the paths by where they cross."
+    },
+    {
+     "kind": "equation",
+     "h": "What falls out",
+     "lines": [
+      "\\binom n0^2+\\binom n1^2+\\dots+\\binom nn^2=\\binom{2n}n"
+     ],
+     "say": "On one side, you've got the squares of a whole row of Pascal's triangle. On the other side, a single number from the middle, much further down. Try that with algebra, and you'll fill a page. Here, it's a walk."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Say exactly **what** you count",
+      "Count it by one part, then by the other",
+      "Set the two answers equal"
+     ],
+     "say": "So here's the plan. Say very clearly what you're counting, often pairs of two things. Count it by the first part. Count it by the second. Then set the two answers equal, and read off your theorem."
+    }
+   ]
+  }
+ ]
+}

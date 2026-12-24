@@ -1,0 +1,545 @@
+# Fresh Beyond, Relativity and Quantum Physics, topics 1 and 2: space and time, gravity and black holes.
+== rq-1-1
+S: Light has the same speed for everybody, however fast they move. Take that one sentence seriously, and draw it. Two people who pass each other can no longer agree on what "now" means.
+<<<
+## A map of where and when
+!def Event | A place and a moment together: $(x,t)$. A clap of your hands is an event. The path of an object through all its events is its **worldline**.
+In relativity you draw time upwards and space across. To make the two axes fit together, measure time as $ct$, in the same unit as $x$. If $x$ is in light-seconds, $ct$ is just the number of seconds. Then light always runs at $45°$. An object at rest is a vertical line, and nothing can lean over by more than $45°$.
+!key From here on we often use units with $c=1$. A speed $0.6$ then means $0.6c$, and distances and times have the same unit.
+## A clock made of light
+Put two mirrors face to face, a distance $d$ apart, and let a flash run between them. Every hit is a tick. Now let the clock fly past you at speed $v$.
+!fig {"t":"lclock","h":330,"w":560,"end":14} | Left: a light clock at rest. Right: the same clock flying past. Its light has a longer way, so it ticks more slowly.
+### Worked example 1: how much slower?
+Step 1. In the clock's own frame, one crossing takes $\Delta\tau=\frac dc$.
+Step 2. For you the light runs along a slanted path. In the time $\Delta t$ the clock moves $v\Delta t$, so $(c\Delta t)^2=d^2+(v\Delta t)^2$.
+Step 3. Solve: $\Delta t=\frac{d/c}{\sqrt{1-v^2/c^2}}=\gamma\,\Delta\tau$.
+Step 4. For $v=0.6c$ you get $\gamma=\frac1{\sqrt{1-0.36}}=1.25$. While the moving clock shows 4 seconds, yours shows 5.
+!def Lorentz factor | $\gamma=\frac1{\sqrt{1-v^2/c^2}}\ge1$.
+!thm Time dilation | A clock that moves at speed $v$ ticks more slowly by the factor $\gamma$: $\Delta t=\gamma\,\Delta\tau$. Here $\Delta\tau$ is the time the clock itself shows, its **proper time**.
+This is not a fault of light clocks. If a heartbeat did not slow down in the same way, you could compare the two and find out that you are moving, although your motion is perfectly steady. Nature does not allow that.
+!fig {"t":"fn","h":380,"w":480,"hh":280,"f":[{"f":"gamma"}],"x":[0,1],"y":[0,7],"ticks":[0.5,1],"yticks":[1,5],"lx":"v/c","ly":"γ"} | $\gamma$ stays close to 1 for a long time. That is why nobody noticed before 1905. Near $c$ it grows without limit.
+### Worked example 2: a particle that should not be here
+Muons are born about 10 km up, where cosmic rays hit the air. They live for $2.2\,\mu s$ on average and fly at $0.995c$.
+Step 1. Without relativity: $0.995\cdot3\times10^5\cdot2.2\times10^{-6}\approx0.66$ km. Hardly any would reach the ground.
+Step 2. $\gamma=\frac1{\sqrt{1-0.995^2}}\approx10.0$, so for us they live ten times longer.
+Step 3. Now they fly about $6.6$ km on average, and many arrive. They are passing through your hand right now.
+Step 4. What does the muon say? Its own clock is fine. But for the muon, the 10 km of air are only 1 km thick. Lengths along the motion shrink by the same factor: $L=\frac{L_0}\gamma$.
+## Whose now?
+Here is the part that hurts. You stand in the middle of a platform, and two lamps to your left and right flash. Both flashes reach you at the same moment, so you say: they flashed together. A friend rides past to the right. In your picture she runs towards the right flash, so it reaches her first. But for her, too, light has the speed $c$, and the lamps were equally far away. So she must say: the right lamp flashed first.
+!thm Simultaneity is relative | Two events a distance $\Delta x$ apart that are simultaneous for you are $\Delta t'=-\gamma\frac{v\Delta x}{c^2}$ apart for somebody moving at speed $v$. The event further ahead happens earlier.
+!fig {"t":"st","h":440,"w":440,"hh":330,"x":[-4,4],"ct":[0,4.5],"boost":1,"vlab":1,"cone":[0,0],"end":8,"seq":[{"b":0},{"b":0.5,"t":2,"dur":4}],"pts":[{"x":-1.5,"t":2.5,"lab":"A","flash":1},{"x":1.5,"t":2.5,"lab":"B","col":"rose","flash":1}]} | A and B are simultaneous. Now change to the view of somebody moving to the right: B happens first. The light lines stay where they are.
+### Can cause and effect change places?
+Could somebody see the glass break before it falls? No. If a signal can get from A to B, then B lies inside the **light cone** of A: $|\Delta x|\le c\,\Delta t$. For such events everybody agrees on the order. Only for events so far apart that not even light can connect them does the order depend on who looks. They cannot influence each other, so nothing goes wrong.
+!fig {"t":"st","h":430,"w":440,"hh":330,"x":[-3,3],"ct":[-3,3],"cone":[0,0],"pts":[{"x":0,"t":0,"lab":"here, now","dy":26},{"x":0.6,"t":2.2,"lab":"future","col":"green"},{"x":-0.6,"t":-1.9,"lab":"past","col":"blue"},{"x":2.2,"t":0.5,"lab":"elsewhere","col":"rose"}]} | The light cone of one event. Inside above: what you can still change. Inside below: what could have changed you. Outside: neither.
+### Worked example 3: cause or not?
+A happens at $x=0$, $t=0$. B happens 4 light-seconds away and 3 seconds later. C happens 3 light-seconds away and 5 seconds later.
+Step 1. B: $4>3$, so light could not get there. A cannot be the cause of B, and some observers see B first.
+Step 2. C: $3<5$. A signal with speed $\frac35c$ would be enough. Everybody agrees that A comes first.
+### Worked example 4: when does it start to matter?
+At which speed is a clock slow by one per cent?
+Step 1. $\gamma=1.01$, so $1-\frac{v^2}{c^2}=\frac1{1.01^2}\approx0.980$.
+Step 2. $v\approx0.14c$, about 42 000 km/s. Once round the Earth in a second.
+Step 3. The fastest things people have built fly at less than $0.001c$. There $\gamma-1\approx\frac{v^2}{2c^2}$ is below one millionth. That is why Newton's physics works so well for spacecraft.
+!warn "It only looks that way because the light needs time to reach us" is wrong. All these times are what is left after everybody has carefully taken the travel time of light into account.
+### Going deeper: the barn and the ladder
+A 10 m ladder is carried so fast that $\gamma=2$. A barn is 6 m long, with a door at each end. For the farmer the ladder is 5 m long, so for a moment he can close both doors with the ladder inside. For the runner the barn is 3 m long, and the ladder is 10 m. How can it ever be inside? The answer is the word "both". The farmer closes the two doors at the same time. For the runner the far door closes and opens first, and the near door closes later, after the end of the ladder has passed it. Both describe the same events. They only disagree about which of them happened together.
+!exam Ask first: whose clock is present at both events? That one shows the proper time, and it is always the shortest. Everybody else gets $\gamma$ times more.
+>>>
+F: \gamma=\dfrac1{\sqrt{1-v^2/c^2}} :: Lorentz factor
+F: \Delta t=\gamma\,\Delta\tau :: moving clocks run slowly
+F: L=\dfrac{L_0}\gamma :: moving lengths are shorter, along the motion
+F: |\Delta x|\le c\,\Delta t :: one event can be the cause of the other
+W: Using $\gamma$ the wrong way round. The clock that is present at both events shows the smallest time.
+W: Shrinking the width as well. Only the length along the motion changes.
+W: Taking "at the same time" for granted for events at different places.
+N: [1] Find $\gamma$ for $v=0.6c$. = 1.25 ~ 0
+N: [1] Find $\gamma$ for $v=0.8c$ to 3 significant figures. = 1.66667 ~ 0.006
+N: [2] At which speed, as a fraction of $c$, is $\gamma=2$? Give 3 significant figures. = 0.866025 ~ 0.0006
+N: [1] A spaceship is 100 m long at rest. It passes you at $0.6c$. How long is it for you, in metres? = 80 ~ 0
+N: [2] A star is 10 light-years away. You fly there at $0.8c$. How many years pass on your own clock? = 7.5 ~ 0.005
+N: [1] An object moves at $0.25c$. How steep is its worldline in a diagram with $x$ across and $ct$ up? = 4 ~ 0
+N: [2] A is at $x=0$, $t=0$. C is 3 light-seconds away and 5 seconds later. Which speed, as a fraction of $c$, takes you from A to C? = 0.6 ~ 0
+N: [2] A muon lives for $2.2\,\mu s$ and flies at $0.995c$, with $c=3\times10^5$ km/s. How many km does it fly for us, to 3 significant figures? = 6.57512 ~ 0.03
+N: [3] A plane flies at 300 m/s for $10^5$ seconds. By how many nanoseconds is its clock behind? Use $\gamma\approx1+\frac{v^2}{2c^2}$ and $c=3\times10^8$ m/s, and ignore gravity. = 50 ~ 0.5
+N: [3] Two events are simultaneous for you and 4 light-seconds apart. How many seconds apart are they for somebody moving at $0.5c$ from one place to the other? Give 3 significant figures. = 2.3094 ~ 0.006
+N: [3] A ladder is 10 m long at rest. How fast, as a fraction of $c$, must it move to fit into a barn of 6 m? = 0.8 ~ 0
+C: [1] In a spacetime diagram with $x$ and $ct$, light runs | upwards | sideways | *at $45°$ | along a curve | In the time $t$ it covers the distance $ct$.
+C: [1] A friend flies past you at high speed. You see that her clock is slow. She sees that your clock is | fast | *slow too | right | standing still | For her, you are the one who moves. Neither is wrong, because they compare different pairs of events.
+C: [2] A is 5 light-minutes away from B and happens 3 minutes earlier. Which is true? | A may be the cause of B | *Some observers see B before A | Everybody sees A first | They are at the same place for somebody | $5>3$: outside the light cone.
+C: [2] A cube flies past at $0.8c$. What do you measure? | It is smaller in every direction | *It is shorter only along its motion | It is higher | It is still a cube | Across the motion nothing changes.
+C: [3] Why can the length across the motion not change? | *Two equal rings that meet would disagree about which one passes through the other | The mass would change | Light would be slower | It can, but only a little | If moving things became narrower, each ring would have to fit through the other. That is a contradiction.
+X: [1] Use units with $c=1$. Write $\gamma$ as a function of the speed. (in v) = 1/sqrt(1-v^2)
+X: [2] Use units with $c=1$. Write the speed as a function of $\gamma=g$. (in g) = sqrt(1-1/g^2)
+Q: [3] Use the light clock to derive $\Delta t=\gamma\,\Delta\tau$.
++ own frame: $d=c\Delta\tau$ :: d=c|c\Delta\tau|c\tau|d/c|own frame|at rest
++ slanted path of length $c\Delta t$ :: c\Delta t|slant|diagonal|longer path
++ Pythagoras with $v\Delta t$ :: pythagoras|v\Delta t|^2=d^2|squares
++ same $c$ for both :: same speed|speed of light is the same|same c|c is the same
+A: For somebody who flies with the clock, the light runs straight across: $d=c\,\Delta\tau$. For us, the clock moves $v\Delta t$ sideways while the light crosses, so the light covers a slanted path. Light has the same speed $c$ for us too, so this path has length $c\,\Delta t$. Pythagoras: $(c\Delta t)^2=(c\Delta\tau)^2+(v\Delta t)^2$, so $\Delta t^2(1-\frac{v^2}{c^2})=\Delta\tau^2$ and $\Delta t=\gamma\Delta\tau$. The distance $d$ is the same for both, because it is across the motion.
+Q: [3] A and B are simultaneous for you, at different places. Explain, without a formula, why they are not simultaneous for somebody who moves along the line from A to B.
++ light from both meets you in the middle at once :: middle|same moment|reach you|at once
++ she moves towards B and meets its light first :: towards B|first|meets
++ for her, light also has speed $c$ and equal distances :: speed c|same speed|equal distance|equally far
++ so B happened earlier for her :: earlier|B first|before A
+A: Stand in the middle between A and B. The light from both reaches you at the same moment. Now somebody passes you, moving towards B, and is beside you when the flashes happen in your frame. She moves towards the light of B and away from the light of A, so the light of B reaches her first. Everybody agrees on that, since it happens at one place. But for her, light also has speed $c$ in both directions, and A and B happened equally far from her. So she has to conclude that B happened earlier.
+Q: [4] Show that if $|\Delta x|>c\,\Delta t$ for two events, then somebody with $v<c$ sees them happen at the same time.
++ $\Delta t'=\gamma(\Delta t-\tfrac{v\Delta x}{c^2})$ :: \Delta t'|gamma|v\Delta x|lorentz
++ sets it to 0 :: =0|equals 0|set to 0|zero
++ $v=\tfrac{c^2\Delta t}{\Delta x}$ :: c^2\Delta t|v=
++ this is less than $c$ :: <c|less than c|smaller than c
+A: For an observer with speed $v$ the time between them is $\Delta t'=\gamma\left(\Delta t-\frac{v\,\Delta x}{c^2}\right)$. It is 0 when $v=\frac{c^2\Delta t}{\Delta x}=c\cdot\frac{c\Delta t}{\Delta x}$. Since $|\Delta x|>c\,\Delta t$, the fraction is smaller than 1 in size, so $|v|<c$ and such an observer is possible. A slightly faster one even sees the opposite order. That is why no signal may be faster than light: for somebody it would arrive before it was sent.
+
+== rq-1-2
+S: Turn a picture by 30 degrees and every coordinate changes, but no distance does. Changing your speed is a turn too, in space and time together. And here as well there is one quantity that nobody can change.
+<<<
+## The transformation
+You use $(x,t)$. Somebody moves past you at speed $v$ and uses $(x',t')$. Let the two origins be the same event. In units with $c=1$:
+!thm Lorentz transformation | $x'=\gamma(x-vt)$ and $t'=\gamma(t-vx)$, with $\gamma=\frac1{\sqrt{1-v^2}}$. To go back, change the sign of $v$.
+### Why it is true: two lines that must stay
+The transformation must be linear, since steady motion must stay steady. Use the coordinates $p=t+x$ and $q=t-x$ instead. Light to the left has constant $p$, light to the right constant $q$. Light must stay light, so $p'=\frac pk$ and $q'=kq$, with some factor $k>0$. (The two factors must be inverse to each other: going back means the same thing with left and right swapped.) The moving person sits at $x=vt$, which must become $x'=0$, so $p'=q'$ there: $\frac{(1+v)t}k=k(1-v)t$, and $k=\sqrt{\frac{1+v}{1-v}}$. Now $x'=\frac{p'-q'}2$ and $t'=\frac{p'+q'}2$ give exactly the formulas above. $\blacksquare$
+!fig {"t":"st","h":440,"w":440,"hh":330,"x":[-1,5],"ct":[0,4.5],"end":8,"seq":[{"b":0},{"b":0.6,"t":2,"dur":4}],"pts":[{"x":3,"t":3,"lab":"P"}],"cone":[0,0]} | The axes of a moving observer close like a pair of scissors round the light line. The event P stays where it is. Only its coordinates change.
+!lab warp
+### Worked example 1: the same event for two people
+An event has $x=3$ and $t=5$. Where is it for somebody with $v=0.6$?
+Step 1. $\gamma=1.25$.
+Step 2. $x'=1.25(3-0.6\cdot5)=0$. It happens right beside them.
+Step 3. $t'=1.25(5-0.6\cdot3)=4$.
+Step 4. Look: $5^2-3^2=16$ and $4^2-0^2=16$. That is no accident.
+## What nobody can change
+!thm The interval | $s^2=t^2-x^2$ is the same for all observers. If $s^2>0$, then $s$ is the time on a clock that flies straight from one event to the other.
+### Why it is true: multiply
+$t^2-x^2=(t+x)(t-x)=pq$. And $p'q'=\frac pk\cdot kq=pq$. $\blacksquare$
+Compare it with Pythagoras. In a plane, $x^2+y^2$ stays the same when you turn, and points at an equal distance form a circle. Here the sign is a minus, and the events at an equal "distance" from the origin form a **hyperbola**. All clocks that leave the origin at different speeds show one second when they cross the first dashed curve.
+!fig {"t":"st","h":440,"w":440,"hh":330,"x":[-3,3],"ct":[0,4],"cone":[0,0],"hyper":[1,2,3],"lines":[{"p":[[0,0],[0,4]],"tick":1,"col":"gold","t":1},{"p":[[0,0],[2,4]],"tick":1,"col":"blue","t":2},{"p":[[0,0],[-3,4]],"tick":1,"col":"rose","t":3}]} | Three clocks with different speeds. The dots are their ticks. Every first tick lies on the first dashed curve, every second tick on the second.
+## The twins
+One twin stays at home. The other flies to a star 3 light-years away at $0.6c$, turns round, and comes back. Who is older?
+!fig {"t":"st","h":460,"w":360,"hh":360,"x":[-0.8,4],"ct":[0,10.6],"end":8,"lines":[{"p":[[0,0],[0,10]],"tick":1,"col":"gold","t":1},{"p":[[0,0],[3,5],[0,10]],"tick":1,"col":"blue","t":2.5,"dur":3}]} | Every dot is a birthday. The one at home has ten of them, the traveller only eight.
+### Worked example 2: count the birthdays
+Step 1. At home the trip takes $2\cdot\frac3{0.6}=10$ years.
+Step 2. The way out goes from $(0,0)$ to $(3,5)$: $s=\sqrt{25-9}=4$ years. The way back is the same. Together 8 years.
+Step 3. So the traveller comes home two years younger.
+Step 4. But could the traveller not say that the other one was moving? Not for the whole trip. One of the two worldlines is straight and the other has a corner. You feel a corner: at the turn, everything flies off the table.
+!key In ordinary geometry the straight line is the shortest way. In spacetime the straight worldline has the **longest** time.
+### Worked example 3: what the twins see
+During the trip each twin watches the other's clock through a telescope. On the way out, light stretches by the factor $k=\sqrt{\frac{1.6}{0.4}}=2$, on the way back it is squeezed by the same factor.
+Step 1. For the traveller, the way out takes 4 years. In this time they see the clock at home run at half speed: 2 years.
+Step 2. On the way back, again 4 years, it runs at double speed: 8 years. Together 10.
+Step 3. At home it is different. The news of the turn, 3 light-years away, arrives only after $5+3=8$ years. Until then they see half speed: 4 years. In the last 2 years they see double speed: 4 more. Together 8.
+Step 4. So both see the same result, and you also see what makes the two different: the traveller sees the change at once, the other one only much later.
+## Adding speeds
+### Worked example 4: 0.6 and 0.6
+A ship flies at $0.6c$ and fires a probe forwards at $0.6c$. How fast is the probe for you?
+Step 1. The probe has $x'=ut'$ in the ship's frame. Back to yours: $x=\gamma(x'+vt')$ and $t=\gamma(t'+vx')$.
+Step 2. Divide: $w=\frac{x}{t}=\frac{u+v}{1+uv}$.
+Step 3. $\frac{1.2}{1.36}\approx0.882$. Not $1.2$.
+!thm Adding speeds | $w=\dfrac{u+v}{1+uv/c^2}$. Two speeds below $c$ always give one below $c$. And if $u=c$, then $w=c$ too.
+### Going deeper: a turn by an imaginary angle
+Put $k=e^\varphi$. Then $v=\tanh\varphi$, $\gamma=\cosh\varphi$ and $\gamma v=\sinh\varphi$, so
+$$x'=x\cosh\varphi-t\sinh\varphi,\qquad t'=t\cosh\varphi-x\sinh\varphi.$$
+That is a rotation, with $\cos$ and $\sin$ replaced by $\cosh$ and $\sinh$. The number $\varphi$ is called the **rapidity**, and rapidities simply add: two boosts multiply the factors $k$. The factor $k=\sqrt{\frac{1+v}{1-v}}$ is also what you see: a star that flies away from you at speed $v$ shows its light with all wavelengths stretched by $k$. That is how we know that distant galaxies are moving away.
+!exam Before you use the transformation, try the interval. It often gives the answer in one line, without any $\gamma$.
+>>>
+F: x'=\gamma(x-vt),\quad t'=\gamma(t-vx) :: Lorentz transformation, $c=1$
+F: s^2=t^2-x^2 :: the same for everybody
+F: w=\dfrac{u+v}{1+uv} :: adding speeds, $c=1$
+F: k=\sqrt{\dfrac{1+v}{1-v}} :: stretch of the wavelength when a source flies away
+W: Forgetting the term $vx$ in $t'$. It is the whole point.
+W: Measuring lengths in a spacetime diagram with a ruler. The minus sign makes long-looking lines short.
+W: Adding speeds near $c$ in the ordinary way.
+N: [1] An event has $x=3$, $t=5$. Find $t'$ for $v=0.6$, with $c=1$. = 4 ~ 0.0005
+N: [1] Two events: 4 light-years apart in space and 5 years in time. How many years does a clock show that flies from one to the other? = 3 ~ 0
+N: [2] A ship at $0.6c$ fires a probe forwards at $0.6c$. Find the probe's speed as a fraction of $c$, to 3 significant figures. = 0.882353 ~ 0.0006
+N: [2] Add $0.5c$ and $0.8c$. Give the result as a fraction of $c$, to 3 significant figures. = 0.928571 ~ 0.0006
+N: [2] A twin flies to a star 4 light-years away at $0.8c$ and straight back. By how many years is this twin younger than the one at home? = 4 ~ 0.0005
+N: [2] A twin travels for 20 years, measured at home, always at $0.6c$. How many years older is this twin afterwards? = 16 ~ 0.0005
+N: [2] Two events are 5 light-seconds and 3 seconds apart. At which speed, as a fraction of $c$, are they simultaneous? = 0.6 ~ 0
+N: [3] How far apart, in light-seconds, are those two events for that observer? = 4 ~ 0.0005
+N: [3] A galaxy flies away at $0.6c$. By which factor are its wavelengths stretched? = 2 ~ 0
+N: [3] Find the rapidity for $v=0.6$ to 3 significant figures. = 0.693147 ~ 0.0006
+N: [3] You take the speed $0.5c$, and then once more $0.5c$ in the new frame, and once more. How fast are you as a fraction of $c$, to 3 significant figures? = 0.928571 ~ 0.0006
+C: [1] Which quantity is the same for all observers? | $x$ | $t$ | $x^2+t^2$ | *$t^2-x^2$ | It is $(t+x)(t-x)$, and one factor grows as the other shrinks.
+C: [2] A clock flies along a light ray, as nearly as you like. The time it shows between two events on the ray | becomes infinite | *goes to 0 | is $t$ | is $\gamma t$ | $t^2-x^2\to0$.
+C: [2] Why is the twin puzzle no contradiction? | Time dilation is only an illusion | *Only one of the two worldlines has a corner | The traveller's clock breaks | Both are equally old | The two are not in the same situation, and one of them feels it.
+C: [2] In the diagram, the axes of a fast observer look | turned like a cross | *folded towards the light line | longer but straight | unchanged | Both axes lean towards $45°$.
+C: [3] The interval between two events is negative: $t^2-x^2<0$. Then | nobody can see both | one is the cause of the other | *for somebody they are simultaneous | time runs backwards | Take $v=\frac tx$, which is less than 1.
+X: [2] A ship has speed $v$ and fires a probe forwards with the same speed $v$. Find the probe's speed, with $c=1$. (in v) = 2*v/(1+v^2)
+X: [2] A clock moves with $x=vt$. Find the time it shows after your time 1, with $c=1$. (in v) = sqrt(1-v^2)
+Q: [3] Show from the Lorentz transformation that $t'^2-x'^2=t^2-x^2$.
++ squares both :: ^2|square
++ the terms with $xt$ cancel :: cancel|2vxt|xt
++ $\gamma^2(1-v^2)=1$ :: \gamma^2(1-v^2)|1-v^2|gamma^2
+A: $t'^2-x'^2=\gamma^2\left[(t-vx)^2-(x-vt)^2\right]=\gamma^2\left[t^2-2vxt+v^2x^2-x^2+2vxt-v^2t^2\right]$. The mixed terms cancel, and what is left is $\gamma^2(1-v^2)(t^2-x^2)=t^2-x^2$.
+Q: [3] Show that adding two speeds below $c$ always gives a speed below $c$.
++ $1-w=\tfrac{(1-u)(1-v)}{1+uv}$ :: (1-u)(1-v)|1-w|1+uv-u-v
++ every factor is positive for $0\le u,v<1$ :: positive|>0|both factors
++ so $w<1$ :: w<1|less than 1|below c|smaller than
+A: Use $c=1$ and $w=\frac{u+v}{1+uv}$. Then $1-w=\frac{1+uv-u-v}{1+uv}=\frac{(1-u)(1-v)}{1+uv}$. For speeds between 0 and 1 all three factors are positive, so $1-w>0$ and $w<1$. With rapidities it is even shorter: they add to a finite number, and $\tanh$ of a finite number is less than 1.
+Q: [4] Show that of all worldlines between two events at the same place, the one that stays at rest shows the longest time.
++ time on a clock is $\int\sqrt{1-v(t)^2}\,dt$ :: sqrt(1-v|\sqrt{1-v|integral|\int
++ $\sqrt{1-v^2}\le1$ :: \le1|\le 1|at most 1|<=1|not more than
++ equality only for $v=0$ :: v=0|only if|equality|at rest
+A: In a short time $dt$ a clock with speed $v(t)$ shows $\sqrt{dt^2-dx^2}=\sqrt{1-v(t)^2}\,dt$. Altogether it shows $\int_0^T\sqrt{1-v(t)^2}\,dt$. The root is at most 1, so the integral is at most $T$, and it equals $T$ only if $v=0$ all the time. For events at different places, change to the frame in which they happen at the same place, which is possible if a clock can connect them at all. So the straight worldline always wins.
+
+== rq-1-3
+S: The most famous formula in the world says that a thing has energy just by being there. You can derive it from one demand: momentum must still be conserved when somebody flies past and watches.
+<<<
+## A better momentum
+With the old $p=mv$, a collision that conserves momentum for you does not conserve it for somebody who flies past, because speeds no longer add up simply. There is an elegant way out. In $p=m\frac{dx}{dt}$, everybody has a different $dt$. So divide by the time on the particle's own clock, $d\tau=\frac{dt}\gamma$, on which everybody agrees.
+!def Energy and momentum | $p=m\dfrac{dx}{d\tau}=\gamma mv$ and $E=mc^2\dfrac{dt}{d\tau}=\gamma mc^2$.
+Since $(t,x)$ follows the Lorentz transformation and $\tau$ is the same for everybody, $(E,pc)$ follows it too. If both are conserved for one observer, they are conserved for all.
+!thm What a particle has | $E^2=(pc)^2+(mc^2)^2$. The mass is what is left of the energy when the particle is at rest: $E_0=mc^2$.
+### Why it is true: the interval again
+Divide $c^2\,d\tau^2=c^2\,dt^2-dx^2$ by $d\tau^2$ and multiply by $m^2c^2$: $m^2c^4=E^2-p^2c^2$. $\blacksquare$
+### Why is it called energy?
+For small speeds $\gamma\approx1+\frac{v^2}{2c^2}$, so $E\approx mc^2+\frac12mv^2$. The second part is the energy of motion that you know. The first part was always there, and nobody had noticed, because in ordinary life it never changes.
+!def Kinetic energy | $K=E-mc^2=(\gamma-1)mc^2$.
+!fig {"t":"fn","h":400,"w":500,"hh":290,"f":[{"f":"kin"},{"f":"newt","dash":1,"col":"blue"}],"x":[0,1],"y":[0,3],"ticks":[0.5,1],"yticks":[1,2],"lx":"v/c","ly":"K / mc²","v":[[0.866,"rose","0.87c"]]} | Gold: the true kinetic energy. Dashed: $\frac12mv^2$. At $0.87c$ the energy of motion is as large as $mc^2$, and it still has no upper limit.
+That is why nothing with a mass reaches $c$: it would take an infinite amount of energy.
+### Worked example 1: an electron in a tube
+An electron ($mc^2=0.511$ MeV) runs through a voltage of one million volts. How fast is it?
+Step 1. $K=1$ MeV, so $\gamma=1+\frac1{0.511}\approx2.957$.
+Step 2. $v=c\sqrt{1-\frac1{\gamma^2}}\approx0.941c$.
+Step 3. The old formula would give $v=c\sqrt{\frac{2}{0.511}}\approx1.98c$. In 1964 William Bertozzi measured it with a clock and a beam: the electrons stay below $c$, whatever the voltage.
+## Light
+For $m=0$ we get $E=pc$. A particle without mass has momentum, and it must always fly at $c$. In general $v=\frac{pc^2}E$.
+!def Units of particle physics | Give energies in MeV or GeV, momenta in MeV$/c$, masses in MeV$/c^2$. Then $c$ disappears from all formulas: $E^2=p^2+m^2$. It is Pythagoras: a right-angled triangle with the sides $p$ and $m$.
+### Worked example 2: two lumps that stick together
+Two lumps of clay, each with mass 1, hit each other at $0.6c$ from opposite sides and stick. What is the mass of the result?
+Step 1. The momentum is 0 before, so the new lump is at rest.
+Step 2. Energy before: $2\gamma m=2\cdot1.25=2.5$.
+Step 3. So the new lump has mass $M=2.5$, not 2.
+Step 4. The energy of motion has become mass. The lump is hotter, and heat weighs something. A hot cup of tea is heavier than a cold one, by less than a billionth of a gram.
+!key The mass of a thing is not the sum of the masses of its parts. It is the total energy, measured where the total momentum is 0.
+### Worked example 3: why the Sun shines
+Four hydrogen nuclei become one helium nucleus. The mass goes down by about $0.7\%$.
+Step 1. From 1 kg of hydrogen: $0.007\cdot(3\times10^8)^2\approx6.3\times10^{14}$ J.
+Step 2. Burning 1 kg of coal gives about $3\times10^7$ J. That is twenty million times less.
+Step 3. The Sun gives out $3.8\times10^{26}$ W. So every second it becomes about 4.2 million tonnes lighter. It has done so for 4.6 billion years, and has lost only about $0.03\%$ of its mass in this way.
+### Worked example 4: making something new
+Fire a proton at a proton at rest. How much energy do you need to make one more proton and an antiproton, $p+p\to p+p+p+\bar p$?
+Step 1. The quantity $E^2-p^2$ of the whole system is the same for everybody and the same before and after.
+Step 2. Before, in the laboratory: $(E+m)^2-p^2=E^2-p^2+2Em+m^2=2m^2+2Em$.
+Step 3. After, at the least energy, all four sit still in their common frame: $(4m)^2=16m^2$.
+Step 4. So $E=7m$, which means a kinetic energy of $6m\approx5.6$ GeV, to make only $2m$ of new mass. The Bevatron in Berkeley was built for this number, and in 1955 it found the antiproton.
+!warn "Mass is turned into energy" is a sloppy way to say it. The total energy never changes. In a closed box full of light, even the total mass stays the same.
+### Going deeper: better to collide head-on
+With one particle at rest, the energy that is free for new things grows only like $\sqrt{2Em}$. The rest is wasted on motion. If two particles hit each other head-on with the same energy, the total momentum is 0 and all of $2E$ is free. At CERN two protons with 6800 GeV each meet. To get the same with a target at rest you would need a proton of about $10^8$ GeV. This is why modern machines are rings with two beams. It also explains why it was so hard to build them: hitting a beam with a beam is like throwing needles at each other across the Atlantic.
+!exam Write down $E$ and $p$ of the whole system before and after. Then use $E^2-p^2=M^2$ in the frame that is easiest. Speeds and $\gamma$ often never appear.
+>>>
+F: E=\gamma mc^2,\quad p=\gamma mv :: energy and momentum
+F: E^2=(pc)^2+(mc^2)^2 :: the same mass for everybody
+F: K=(\gamma-1)mc^2 :: kinetic energy
+F: v=\dfrac{pc^2}E :: speed from energy and momentum
+W: Using $\frac12mv^2$ for fast particles.
+W: Adding masses instead of energies in a collision.
+W: Forgetting the rest energy of a target that does not move.
+N: [1] How much rest energy has 1 g? Give your answer in units of $10^{13}$ J, with $c=3\times10^8$ m/s. = 9 ~ 0
+N: [1] A particle has $E=5$ and $m=3$, in units with $c=1$. Find its momentum. = 4 ~ 0
+N: [1] A proton has $mc^2=938$ MeV and $\gamma=2$. Find its total energy in MeV. = 1876 ~ 0
+N: [2] A particle has $E=13$ and $p=5$, with $c=1$. Find its speed as a fraction of $c$, to 3 significant figures. = 0.384615 ~ 0.0006
+N: [2] Find $\frac K{mc^2}$ for $v=0.8c$ to 3 significant figures. = 0.666667 ~ 0.0006
+N: [2] The kinetic energy equals $mc^2$. Find the speed as a fraction of $c$, to 3 significant figures. = 0.866025 ~ 0.0006
+N: [2] An electron ($mc^2=0.511$ MeV) has a kinetic energy of 1 MeV. Find its speed as a fraction of $c$, to 3 significant figures. = 0.941079 ~ 0.0006
+N: [2] Two lumps of mass 3 hit each other head-on at $0.8c$ and stick. Find the mass of the result. = 10 ~ 0.0005
+N: [3] A particle of mass 10 at rest breaks into two particles of mass 3 each. Find the momentum of each, with $c=1$. = 4 ~ 0
+N: [3] A lump of mass 1 with speed $0.6c$ hits another of mass 1 at rest and sticks. Find the mass of the result to 3 significant figures. = 2.12132 ~ 0.006
+N: [3] The Sun loses $4.2\times10^9$ kg every second. Find its power in units of $10^{26}$ W, with $c=3\times10^8$ m/s. = 3.78 ~ 0.005
+C: [1] The energy of a particle with mass, as $v\to c$, | goes to $mc^2$ | goes to $\frac12mc^2$ | *grows without limit | goes to 0 | $\gamma\to\infty$.
+C: [1] A particle without mass | has no momentum | can rest | *always has the speed of light | has no energy | $E=pc$, and $v=\frac{pc^2}E=c$.
+C: [2] You heat a closed box. Its mass | stays the same | *grows a little | shrinks a little | depends on the material | More energy in its rest frame is more mass.
+C: [2] A photon flies through empty space. Can it turn into an electron and a positron all by itself? | Yes, if it has enough energy | *No, never | Yes, but only slowly | Only near $c$ | The pair has a frame with total momentum 0. A photon has none.
+C: [3] The energy of a proton beam on a target at rest becomes 100 times larger. The energy for making new particles grows about | 100 times | *10 times | 2 times | not at all | It goes like $\sqrt{2Em}$.
+X: [1] Find $E$ for a particle with mass 1 and momentum $p$, with $c=1$. (in p) = sqrt(1+p^2)
+X: [2] Find the speed of a particle with mass 1 and momentum $p$, with $c=1$. (in p) = p/sqrt(1+p^2)
+Q: [3] Show that $E=\gamma mc^2$ gives $mc^2+\frac12mv^2$ for small speeds.
++ $\gamma=(1-\tfrac{v^2}{c^2})^{-1/2}$ :: ^{-1/2}|-1/2|gamma=
++ binomial series: $1+\tfrac{v^2}{2c^2}+\dots$ :: v^2}{2c^2}|v^2/(2c^2)|binomial|taylor|1+
++ multiplies by $mc^2$ :: mc^2+|mc^2 +|times mc^2|\tfrac12mv^2|1/2mv^2
+A: $\gamma=\left(1-\frac{v^2}{c^2}\right)^{-1/2}\approx1+\frac{v^2}{2c^2}+\frac{3v^4}{8c^4}$ by the binomial series. Times $mc^2$: $E\approx mc^2+\frac12mv^2+\frac{3mv^4}{8c^2}$. The first term is a constant, the second is the ordinary kinetic energy, and the third is tiny for small speeds. For a car it is smaller than the second by a factor of about $10^{-14}$.
+Q: [4] Show that an electron that flies through empty space cannot give off a photon.
++ goes to the electron's rest frame :: rest frame|at rest
++ energy before is $m$ :: energy before|=m|mc^2
++ after: $\sqrt{m^2+p^2}+p>m$ :: sqrt(m^2+p^2)|\sqrt{m^2+p^2}|+p|larger|more energy
++ contradiction :: contradiction|impossible|cannot|not conserved
+A: Look at it in the frame in which the electron is at rest before. The energy there is $m$ (with $c=1$), the momentum is 0. Afterwards the photon has momentum $p$ and energy $p$, and the electron has momentum $-p$ and energy $\sqrt{m^2+p^2}$. Together that is $\sqrt{m^2+p^2}+p$, which is more than $m$ for every $p>0$. So energy would not be conserved. An electron needs something else to push against, such as an atom. That is how X-rays are made.
+Q: [4] A photon with energy $E$ hits an electron of mass $m$ at rest and bounces straight back. Find its new energy, with $c=1$.
++ energy: $E+m=E'+E_e$ :: E+m|energy
++ momentum: $E=-E'+p_e$, so $p_e=E+E'$ :: E+E'|momentum
++ $E_e^2-p_e^2=m^2$ :: m^2|E_e^2
++ $E'=\tfrac{mE}{m+2E}$ :: mE}{m+2E}|mE/(m+2E)|m+2E
+A: Let $E'$ be the new energy. The electron gets the energy $E_e=E+m-E'$ and the momentum $p_e=E+E'$, since the photon's momentum changes from $E$ to $-E'$. Now $E_e^2-p_e^2=m^2$: $(E-E'+m)^2-(E+E')^2=m^2$, which gives $-4EE'+2m(E-E')=0$. So $E'=\frac{mE}{m+2E}$. For large $E$ it is about $\frac m2$: however energetic the photon was, it comes back with only half the rest energy of an electron. Compton measured this in 1923, and it convinced people that light really comes in particles.
+
+== rq-2-1
+S: Climb a flight of stairs and you age faster. Only by a hair, but clocks can measure it, and the map on your phone would be wrong by kilometres if nobody corrected for it. Gravity is not a force that pulls. It is time running at different speeds.
+<<<
+## The happiest thought
+Einstein called it the happiest thought of his life: somebody who falls from a roof does not feel their own weight. If you let go of a coin while you fall, it floats beside you. A falling lift is a place without gravity. And it works the other way round: in a rocket in empty space that speeds up with $9.8\ \text{m/s}^2$, you stand on the floor as if you were at home.
+!thm Equivalence principle | In a small room, for a short time, nothing can tell you whether the room stands still in a gravitational field or speeds up in empty space.
+### Worked example 1: light must fall
+A flash enters the rocket from the side.
+Step 1. Seen from outside, the light goes straight and the rocket moves up, faster and faster.
+Step 2. So seen from inside, the light follows a curve down to the floor.
+Step 3. By the principle, light must also bend in a room on Earth.
+Step 4. How much? A room 3 m wide takes light $10^{-8}$ s. In this time it falls $\frac12gt^2\approx5\times10^{-16}$ m, less than the size of an atomic nucleus. Nobody could see that. Near a star it is another matter.
+!fig {"t":"lift","h":420,"w":560,"hh":320,"home":1,"r":"at home on a planet","end":9} | Left: a rocket that speeds up. The light runs straight, and the rocket rises past it. Right: the same thing from inside. So light must fall in a room on a planet too.
+## Clocks on the stairs
+!thm Gravity and time | A clock that is higher by $h$ runs faster by the fraction $\dfrac{gh}{c^2}$.
+### Why it is true: send a flash up the rocket
+The rocket has length $h$ and the acceleration $g$. A lamp at the back sends flashes to the front. While the light travels for the time $\frac hc$, the front gains the speed $v=\frac{gh}c$. So it runs away from every flash, and the flashes arrive further apart, by the fraction $\frac vc=\frac{gh}{c^2}$. The person at the front says: the clock at the back is slow. By the equivalence principle the same happens in a tower on Earth. $\blacksquare$
+In 1959 Pound and Rebka tested it in a tower at Harvard, over a height of 22.5 m. The fraction is $2.5\times10^{-15}$, and they found it. Today the best clocks notice when you lift them by a centimetre, or less.
+### Worked example 2: your phone and Einstein
+The GPS satellites fly about 20 200 km up, at 3.87 km/s. How do their clocks run, compared with yours?
+Step 1. They are fast, so they run slowly: $\frac{v^2}{2c^2}$ gives $7\,\mu s$ less in a day.
+Step 2. They are high, so they run fast. Gravity gets weaker on the way up, so use $\frac{GM}{c^2}\left(\frac1R-\frac1r\right)$ instead of $\frac{gh}{c^2}$. That gives $46\,\mu s$ more in a day.
+Step 3. Together the satellites gain about $38\,\mu s$ a day.
+Step 4. Your phone finds your place from the travel time of signals at the speed of light. $38\,\mu s$ mean about 11 km, every day. So the clocks are set a little slow before they are launched.
+!key Newton said that an apple falls because a force pulls it. Einstein said that it follows the straightest worldline it can, and that the straightest one bends towards the place where clocks run slowly.
+## Why things fall
+In the last lecture but one, the straight worldline between two events had the longest time. Keep that rule. Throw a ball up and catch it again after two seconds. Which way should it take, so that its own clock shows as much as possible?
+- High up, clocks run faster. So it is good to go up.
+- But to get far up, it must move fast, and moving clocks run slowly. So it must not go too far.
+The best compromise is a parabola. That is the way a ball flies.
+### Worked example 3: find the parabola
+Try the height $y(t)=at(T-t)$ and choose $a$.
+Step 1. Compared with a clock on the ground, the ball gains $\int_0^T\left(\frac{gy}{c^2}-\frac{y'^2}{2c^2}\right)dt$.
+Step 2. $\int_0^Tt(T-t)\,dt=\frac{T^3}6$ and $\int_0^T(T-2t)^2\,dt=\frac{T^3}3$.
+Step 3. So the gain is $\frac{T^3}{6c^2}(ga-a^2)$, and it is largest for $a=\frac g2$.
+Step 4. $y=\frac g2t(T-t)$ has $y''=-g$. That is Galileo's law, from nothing but clocks.
+### Worked example 4: a life in the mountains
+Somebody lives for 50 years in a village 3000 m above the sea. How much older do they get than at the coast?
+Step 1. $\frac{gh}{c^2}=\frac{9.81\cdot3000}{9\times10^{16}}\approx3.3\times10^{-13}$.
+Step 2. 50 years are $1.58\times10^9$ s, so the difference is about $0.0005$ s. Half a millisecond in a lifetime.
+## Close to a star
+!thm Clocks near a mass | Outside a round mass $M$, a clock at rest at distance $r$ runs slowly by the factor $\sqrt{1-\dfrac{r_s}r}$, where $r_s=\dfrac{2GM}{c^2}$ is the **Schwarzschild radius**.
+!fig {"t":"fn","h":390,"w":500,"hh":280,"f":[{"f":"redshift","from":2}],"x":[0,20],"y":[0,1.05],"ticks":[2,10,20],"yticks":[1],"lx":"r in units of GM/c²","ly":"speed of a clock","v":[[2,"rose"]],"hs":[[1,"blue"]],"pts":[{"x":2,"y":0,"lab":"horizon","col":"rose","al":"left","dx":14,"dy":-16}]} | Far away a clock runs at full speed. Near the horizon, at $r=2$, it nearly stops, as seen from far away.
+For the Sun $r_s$ is 3 km, for the Earth 9 mm. Both are far inside the body, where the formula does not hold. What happens if something is really that small? That is the next lecture.
+!warn A person near a black hole does not feel that time is slow. Their heart beats 70 times in a minute of their own clock. Only when they come back do they find that everybody else is older.
+### Going deeper: tides are the real gravity
+You can make gravity disappear by falling, but only in a small room. In a big falling room, two balls at the left and right drift together, because both fall towards the centre of the Earth. Two balls above each other drift apart, because the lower one is pulled more. This difference cannot be removed. It is the **curvature** of spacetime, and it is what makes the tides of the sea. On a globe, two ships that start side by side and both sail straight north will meet at the pole, though nobody turned the wheel. That is what Einstein's equation is about: matter tells spacetime how to curve, and spacetime tells matter how to move.
+!exam For a height near the ground use $\frac{gh}{c^2}$. For satellites use $\frac{GM}{c^2}\left(\frac1R-\frac1r\right)$. Then add the effect of speed, with its sign.
+>>>
+F: \dfrac{\Delta t}{t}=\dfrac{gh}{c^2} :: a higher clock runs faster
+F: \sqrt{1-\dfrac{r_s}r} :: speed of a clock at rest at distance $r$
+F: r_s=\dfrac{2GM}{c^2} :: Schwarzschild radius
+F: \dfrac{v^2}{2c^2} :: fraction lost by a slow moving clock
+W: Saying that there is no gravity in the space station. It is falling all the time, and that is why things float.
+W: Using $\frac{gh}{c^2}$ for heights that are not small compared with the Earth.
+W: Mixing up the signs: high makes a clock fast, speed makes it slow.
+N: [1] A scale in a freely falling lift. What does it show for a person of 60 kg, in kg? = 0 ~ 0
+N: [2] By how many $\mu s$ in a year ($3.156\times10^7$ s) is a clock ahead that is 1000 m higher? Take $g=9.81$ m/s², $c=3\times10^8$ m/s. Give 3 significant figures. = 3.44004 ~ 0.02
+N: [2] A room is 3 m wide. How far does a light ray fall in it? Give the answer in units of $10^{-16}$ m, with $g=9.81$ m/s². = 4.905 ~ 0.03
+N: [2] Find the Schwarzschild radius of the Sun in km, with $GM=1.327\times10^{20}$ m³/s² and $c=3\times10^8$ m/s. Give 3 significant figures. = 2.94889 ~ 0.02
+N: [2] Find the Schwarzschild radius of the Earth in mm, with $GM=3.986\times10^{14}$ m³/s² and $c=3\times10^8$ m/s. Give 3 significant figures. = 8.85778 ~ 0.03
+N: [1] How fast does a clock at rest at $r=2r_s$ run, compared with one far away? Give 3 significant figures. = 0.707107 ~ 0.0006
+N: [2] At which $r$, in units of $r_s$, does a clock at rest run at half speed? Give 3 significant figures. = 1.33333 ~ 0.006
+N: [2] A GPS satellite flies at 3870 m/s. How many $\mu s$ does it lose in a day of 86 400 s because of its speed? Take $c=3\times10^8$ m/s and give 3 significant figures. = 7.18891 ~ 0.03
+N: [3] And how many $\mu s$ does it gain in a day because of its height? Use $GM=3.986\times10^{14}$ m³/s², $R=6371$ km and $r=26560$ km, and give 3 significant figures. = 45.6546 ~ 0.3
+N: [3] Nobody corrects the clocks. They gain $38.5\,\mu s$ a day. How many km does the distance go wrong in one day, with $c=3\times10^5$ km/s? Give 3 significant figures. = 11.55 ~ 0.06
+N: [3] A white dwarf has $r_s=2.95$ km and a radius of 5900 km. By which fraction is its light stretched? Give it in units of $10^{-4}$, to 2 significant figures. = 2.5 ~ 0.05
+C: [1] You live on the top floor and your friend on the ground floor. Who ages faster? | *You | Your friend | Both the same | It depends on the clock | A higher clock runs faster. In 80 years, 30 m make some microseconds.
+C: [1] Why do astronauts float in the space station? | There is no gravity up there | *They are falling round the Earth all the time | The air holds them | They are too light | At 400 km, gravity is still nearly $90\%$ as strong.
+C: [2] In a closed room you see a ball fall with 9.8 m/s². You can conclude | that the room stands on Earth | that the room speeds up | *neither of the two | that light goes straight | That is the equivalence principle.
+C: [2] A ball is thrown and caught. Compared with all other ways between the two events, its own clock shows | the shortest time | *the longest time | the same time | exactly the time on the ground | Free fall is the straight worldline.
+C: [3] What can you not remove by falling? | Your weight | The fall of light | The slow clock | *The difference of gravity between two places | That is curvature, or tides.
+X: [1] How fast does a clock at rest run at distance $r$, if $r_s=2$? (in r) = sqrt(1-2/r)
+X: [2] A ball gains the time $ga-a^2$, up to a constant factor. For which $a$ is it largest? (in g) = g/2
+Q: [3] Explain with a rocket why a clock at the back runs slowly compared with one at the front.
++ flashes from the back to the front :: flash|light|signal
++ the front speeds up while the light is on its way :: speeds up|faster|gains speed|accelerat
++ so flashes arrive further apart :: further apart|later|stretched|longer
++ equivalence principle: same in gravity :: equivalence|gravity|same on earth
+A: A lamp at the back sends a flash every second. While a flash is on its way, the rocket gains speed, so the front runs away from it a little faster than the back did when the flash was sent. Each flash therefore needs longer than the one before to catch up, and at the front they arrive more than a second apart. The person there says that the clock at the back is slow. This is not an effect of growing distance: it stays the same for ever, with the same factor. By the equivalence principle, the clock on the ground runs slowly compared with the one on the tower.
+Q: [4] Show that for small heights $\sqrt{1-\frac{r_s}r}$ gives the rule $\frac{gh}{c^2}$.
++ $\sqrt{1-x}\approx1-\tfrac x2$ :: 1-\tfrac|x/2|approx|taylor|r_s}{2r
++ difference $\tfrac{GM}{c^2}(\tfrac1r-\tfrac1{r+h})$ :: 1}{r+h}|1/(r+h)|difference
++ $\approx\tfrac{GMh}{r^2c^2}$ :: h}{r^2|h/r^2|GMh
++ $g=\tfrac{GM}{r^2}$ :: g=|GM/r^2|GM}{r^2}
+A: On Earth $\frac{r_s}r$ is tiny, so $\sqrt{1-\frac{r_s}r}\approx1-\frac{r_s}{2r}=1-\frac{GM}{rc^2}$. The clock at $r+h$ is faster by $\frac{GM}{c^2}\left(\frac1r-\frac1{r+h}\right)=\frac{GM}{c^2}\cdot\frac h{r(r+h)}\approx\frac{GM}{r^2}\cdot\frac h{c^2}$. Since $g=\frac{GM}{r^2}$, this is $\frac{gh}{c^2}$.
+Q: [4] A satellite on a circle of radius $r$ round the Earth (radius $R$) is both fast and high. At which $r$ do the two effects cancel, compared with a clock on the ground at rest?
++ $v^2=\tfrac{GM}r$ :: v^2|GM}{r}|GM/r
++ loss $\tfrac{GM}{2rc^2}$ :: 2r|2rc^2|half
++ gain $\tfrac{GM}{c^2}(\tfrac1R-\tfrac1r)$ :: 1}{R}|1/R
++ $r=\tfrac32R$ :: 3}{2}R|\tfrac32R|1.5R|1.5 R|3/2
+A: On a circle $v^2=\frac{GM}r$, so the speed costs the fraction $\frac{v^2}{2c^2}=\frac{GM}{2rc^2}$. The height gains $\frac{GM}{c^2}\left(\frac1R-\frac1r\right)$. They are equal when $\frac1R-\frac1r=\frac1{2r}$, so $\frac1R=\frac3{2r}$ and $r=\frac32R$. That is about 3200 km above the ground. Lower satellites, such as the space station, age more slowly than we do. Higher ones, such as GPS, age faster.
+
+== rq-2-2
+S: Press the Sun into a ball three kilometres in radius, and something new appears: a surface made of nothing, that you can only cross once. It is not a wall. If you fell in, you might not even notice the moment.
+<<<
+## Measuring space round a mass
+Units for this lecture and the next: $c=1$ and $G=1$. Then a mass is a length: the Sun has $M=1.48$ km, and as a time $4.9\,\mu s$.
+!thm Schwarzschild metric (1916) | Outside a round mass at rest, $$d\tau^2=\left(1-\frac{2M}r\right)dt^2-\frac{dr^2}{1-\frac{2M}r}-r^2\,d\varphi^2.$$
+Read it like a price list for a short step in the plane $\theta=90°$. $d\tau$ is what your own clock shows. $t$ is the time of somebody far away. And $r$ is defined by circles: the circle at $r$ has the circumference $2\pi r$.
+- **Time**: at rest, $d\tau=\sqrt{1-\frac{2M}r}\,dt$. That is the slow clock of the last lecture.
+- **Space**: between two circles there is **more** room than $r_2-r_1$. A small step outwards has the true length $\frac{dr}{\sqrt{1-2M/r}}$.
+!fig {"t":"funnel","h":430,"w":520,"end":30,"play":1} | How much space there is round a black hole. Going down the funnel is not a direction in space. It only makes the drawn lengths as long as the real ones.
+### Worked example 1: more room than you think
+How far is it from the circle $r=10M$ to the horizon at $r=2M$?
+Step 1. The length is $\int_2^{10}\frac{dr}{\sqrt{1-2/r}}$, in units of $M$.
+Step 2. An antiderivative is $\sqrt{r(r-2)}+2\ln\left(\sqrt r+\sqrt{r-2}\right)$.
+Step 3. That gives $8.94+2.89\approx11.8$, not 8. But it is finite. The horizon is not infinitely far away.
+## The horizon
+!def Horizon | The surface $r=2M$. From there on, nothing gets out, not even light.
+At $r=2M$ two things in the metric go wrong: one factor becomes 0 and the other infinite. For years people thought that spacetime ends there. But it is only the map that is bad, just as all lines of longitude meet at the pole and nothing special happens to somebody standing there.
+### Worked example 2: light that hardly moves
+Step 1. For light $d\tau=0$. Straight outwards: $\frac{dr}{dt}=1-\frac{2M}r$.
+Step 2. Far away that is 1. At $r=4M$ it is $\frac12$. At $r=2M$ it is 0.
+Step 3. So in the time of somebody far away, light needs for ever to leave the horizon. And whatever falls in seems to them to get slower and redder, and never quite to cross.
+### Worked example 3: space as a river
+Here is another map of the same spacetime, found by Painlevé and Gullstrand. Think of space itself flowing inwards, with the speed $\sqrt{\frac{2M}r}$. That is the speed of something that falls from rest far away. Light swims through this river with speed 1.
+Step 1. At $r=8M$ the river flows with $\frac12$. Light outwards gets away with $1-\frac12$.
+Step 2. At $r=2M$ the river flows with 1. Light that swims outwards stays in place.
+Step 3. Inside, the river is faster than light. Every fish is carried in, whatever it does.
+Step 4. A rock on this river feels nothing special at $r=2M$. The river is smooth there.
+!key Inside the horizon, "inwards" is no longer a direction. It is the future. You can no more avoid the centre than you can avoid tomorrow.
+### Worked example 4: how much time is left?
+Step 1. Falling from rest far away, $\frac{dr}{d\tau}=-\sqrt{\frac{2M}r}$ on your own clock.
+Step 2. $\tau=\int_0^{2M}\sqrt{\frac r{2M}}\,dr=\frac43M$.
+Step 3. For a black hole of 10 Suns, $M=49\,\mu s$, so you have $66\,\mu s$. For the one in the middle of our galaxy, with 4.3 million Suns, it is 28 seconds.
+## Tides
+What would kill you is the difference between your head and your feet. For a body of height $h$ it is about $\frac{2GMh}{r^3}$.
+### Worked example 5: where are you torn apart?
+Step 1. At the horizon $r=\frac{2GM}{c^2}$, so the difference is $\frac{2GMh}{r^3}=\frac{c^6h}{4G^2M^2}$.
+Step 2. It goes like $\frac1{M^2}$. A **bigger** black hole is gentler at its edge.
+Step 3. With 10 Suns, a body of 2 m gets a difference of about $2\times10^8\ \text{m/s}^2$ at the horizon. You would be a long thread long before.
+Step 4. With 4.3 million Suns it is about $10^{-3}\ \text{m/s}^2$. You would not notice that you crossed.
+!warn A black hole does not suck. If the Sun became one, the Earth would go on in the same orbit. It would only get dark.
+### Going deeper: black holes are not quite black
+In 1974 Stephen Hawking combined this lecture with the second half of this course, and found that a black hole glows. Its temperature is $T=\frac{\hbar c^3}{8\pi GMk}$, about $6\times10^{-8}$ K for the mass of the Sun. That is far colder than the sky, so such a hole takes in more than it gives. But in a very distant future it would shrink. As it gets smaller it gets hotter, and in the end it goes out in a flash. Nobody has seen this. And nobody knows what happens to the information about everything that fell in. That is one of the great open questions of physics.
+!exam Always say which time you mean: the time $\tau$ on the falling clock is finite, and the time $t$ far away is infinite. Both are right.
+>>>
+F: r_s=2M=\dfrac{2GM}{c^2} :: horizon
+F: d\tau=\sqrt{1-\tfrac{2M}r}\,dt :: a clock at rest
+F: \dfrac{dr}{\sqrt{1-2M/r}} :: the true length of a step outwards
+F: \tau=\tfrac43M :: own time from the horizon to the centre, falling from far away
+W: Thinking that $r$ is the distance to the centre. It is the circumference divided by $2\pi$.
+W: Thinking that something special can be felt at the horizon.
+W: Thinking that a big black hole tears you apart at its edge. The small ones do.
+N: [1] The Sun would have a horizon at 2.95 km. Find the radius of the horizon of a black hole with 10 solar masses, in km. = 29.5 ~ 0
+N: [2] How fast, in units of $c$, does light run outwards at $r=4M$ in the time of somebody far away? = 0.5 ~ 0
+N: [2] Something falls from rest far away. Find its speed $\sqrt{\frac{2M}r}$ at $r=8M$, in units of $c$. = 0.5 ~ 0
+N: [2] A clock stands at $r=2.5M$. How fast does it run, compared with one far away? Give 3 significant figures. = 0.447214 ~ 0.0006
+N: [2] $M$ is $4.915\,\mu s$ for one solar mass. How many $\mu s$ pass on your clock from the horizon to the centre of a black hole of 10 solar masses? Give 3 significant figures. = 65.5333 ~ 0.4
+N: [3] And how many seconds for $4.3\times10^6$ solar masses? Give 3 significant figures. = 28.1793 ~ 0.15
+N: [2] The black hole in the galaxy M87 has $6.5\times10^9$ solar masses. Find the radius of its horizon in units of the distance from the Earth to the Sun, $1.5\times10^8$ km. Give 3 significant figures. = 127.833 ~ 0.7
+N: [2] A black hole gets three times the mass. How many times as large is the area of its horizon? = 9 ~ 0
+N: [2] A black hole has 10 times the mass of another. By which factor are the tides at its horizon weaker? = 100 ~ 0
+N: [3] Find the true length from $r=2M$ to $r=10M$ in units of $M$, to 3 significant figures. = 11.8315 ~ 0.06
+N: [3] A black hole with the mass of the Sun has $T=6.17\times10^{-8}$ K. Find the mass, in units of $10^{-8}$ solar masses, of one that is as warm as 2.7 K, the temperature of the sky. Give 3 significant figures. = 2.28519 ~ 0.012
+C: [1] The Sun suddenly becomes a black hole of the same mass. The Earth | falls in | flies away | *keeps its orbit | is torn apart | Outside, the metric depends only on $M$.
+C: [2] You watch a clock fall into a black hole from far away. You see it | disappear suddenly | *get slower and redder, and never quite cross | get faster | come out again | Its light needs longer and longer to reach you.
+C: [2] And what does the clock itself show when it crosses? | Infinity | *An ordinary, finite time | 0 | Nothing, it stops | $\tau$ is finite. Nothing special happens there.
+C: [2] Why can nothing turn back inside the horizon? | The force is infinite | The wall is too hard | *The centre lies in the future, not in a direction | Time stops there | Smaller $r$ is later.
+C: [3] What does the funnel picture show? | A hole in space that points downwards | *How much room there is between the circles | The strength of the force | The path of a falling ball | The direction down is only a help for the drawing.
+X: [1] How fast does light run straight outwards at distance $r$, in far-away time, for $M=1$? (in r) = 1-2/r
+X: [2] $M=1$. Two circles are at $r$ and $r+dr$. The true distance is $f(r)\,dr$. Find $f(r)$. (in r) = 1/sqrt(1-2/r)
+Q: [3] Show that somebody who falls from rest far away needs the finite time $\frac43M$ on their own clock from the horizon to the centre.
++ $\tfrac{dr}{d\tau}=-\sqrt{2M/r}$ :: sqrt(2M/r)|\sqrt{2M/r}|\sqrt{\tfrac{2M}r}|\sqrt{\frac{2M}
++ $\tau=\int_0^{2M}\sqrt{r/2M}\,dr$ :: integral|\int|integrat
++ $=\tfrac{1}{\sqrt{2M}}\cdot\tfrac23(2M)^{3/2}$ :: 3/2|2/3|\tfrac23
+A: The speed is $\frac{dr}{d\tau}=-\sqrt{\frac{2M}r}$. So $\tau=\int_0^{2M}\sqrt{\frac r{2M}}\,dr=\frac1{\sqrt{2M}}\cdot\frac23(2M)^{3/2}=\frac23\cdot2M=\frac43M$. Struggling does not help. With the engine on you can stretch the time a little if you were too fast, but nobody has more than $\pi M$ from the horizon on.
+Q: [3] In the river picture, light has $\frac{dr}{dT}=\pm1-\sqrt{\frac{2M}r}$. Use this to explain the horizon.
++ outside, outwards light has $\tfrac{dr}{dT}>0$ :: positive|>0|outside|gets away
++ at $r=2M$ it is 0 :: r=2M|=0|stays|stands still
++ inside, both signs give $\tfrac{dr}{dT}<0$ :: negative|<0|both|inwards
++ nothing is faster than light :: faster than light|slower than light|everything else|nothing
+A: With the plus sign, light tries to get out. For $r>2M$ the river is slower than 1, so $\frac{dr}{dT}>0$ and the light escapes. At $r=2M$ it is exactly 0: the light stays there for ever. For $r<2M$ the root is larger than 1, so even the outgoing light has $\frac{dr}{dT}<0$. Everything else is slower than light, so it too can only get closer to the centre. That is why $r=2M$ is a border that you can cross only one way.
+Q: [4] A body of height $h$ falls feet first. Show that the tide at the horizon goes like $\frac1{M^2}$, and find the mass for which a person ($h=2$ m) feels a difference of $10\ \text{m/s}^2$. Use $\frac{GM}{c^2}=1480$ m for one solar mass.
++ $\Delta g\approx\tfrac{2GMh}{r^3}$ :: 2GMh|r^3|derivative
++ puts in $r=\tfrac{2GM}{c^2}$ :: r=2GM|2GM}{c^2}|r_s
++ $\tfrac{c^6h}{4G^2M^2}$ :: M^2|1/M^2|\frac1{M^2}
++ about $4.5\times10^4$ solar masses :: 4.5|45 000|45000|10^4
+A: Gravity is $\frac{GM}{r^2}$, and over the height $h$ it changes by about $\frac{2GM}{r^3}h$. At $r=\frac{2GM}{c^2}$ this is $\frac{2GMh\,c^6}{8G^3M^3}=\frac{c^6h}{4G^2M^2}=\frac{c^2h}{4m^2}$ with $m=\frac{GM}{c^2}$. Put it equal to 10: $m=c\sqrt{\frac h{40}}=3\times10^8\cdot0.2236\approx6.7\times10^7$ m. Divide by 1480 m: about $4.5\times10^4$ solar masses. Above that, you could cross the horizon and feel no more than your ordinary weight.
+
+== rq-2-3
+S: Newton's planets run round and round on the same ellipse. Einstein's do not quite come back. Go closer and the ellipse becomes a flower, then there is a last circle, and then even light runs in rings.
+<<<
+## One hill decides
+As in Newton's theory, two things are conserved when something moves freely round a mass: the energy $E$ and the angular momentum $L$ (both per unit of mass). Put them into the metric, and the motion in $r$ becomes a ball on a hill.
+!thm The hill for a planet | With $M=1$: $\left(\dfrac{dr}{d\tau}\right)^2=E^2-V^2(r)$, where $V^2(r)=\left(1-\dfrac2r\right)\left(1+\dfrac{L^2}{r^2}\right)$.
+### Why it is true: put in what is conserved
+Divide the metric by $d\tau^2$: $1=\left(1-\frac2r\right)\dot t^2-\frac{\dot r^2}{1-2/r}-r^2\dot\varphi^2$. The metric does not depend on $t$ or $\varphi$, so $E=\left(1-\frac2r\right)\dot t$ and $L=r^2\dot\varphi$ stay constant. Put them in and multiply by $1-\frac2r$. $\blacksquare$
+Multiply out: $V^2=1-\frac2r+\frac{L^2}{r^2}-\frac{2L^2}{r^3}$. The first three terms are Newton's: gravity pulls in, and the turning pushes out. The last one is new. Close in, it wins over everything else, and it pulls **in**.
+!fig {"t":"fn","h":410,"w":540,"hh":300,"f":[{"f":"veff","p":4.2,"lab":"Einstein","at2":13,"dy":26},{"f":"vnewt","p":4.2,"dash":1,"col":"blue","lab":"Newton","at2":9,"dy":-20,"dx":60}],"x":[2,30],"y":[0.85,1.12],"ticks":[3,6,12,24],"lx":"r","ly":"V²"} | The hill for $L=4.2$. In Newton's world there is always a wall that keeps you out. In Einstein's the wall has a top, and behind it you fall in.
+!lab orbits
+### Worked example 1: circles
+Step 1. A circle needs $\frac{d(V^2)}{dr}=0$: $\frac2{r^2}-\frac{2L^2}{r^3}+\frac{6L^2}{r^4}=0$, so $r^2-L^2r+3L^2=0$.
+Step 2. $r=\frac{L^2}2\left(1\pm\sqrt{1-\frac{12}{L^2}}\right)$. The larger one is a valley (stable), the smaller one a hilltop (unstable).
+Step 3. For $L=4$: $r=12$ and $r=4$.
+Step 4. For $L^2<12$ there is no circle at all. At $L^2=12$ the two meet at $r=6$.
+!key The last stable circle is $r=6M$, three times as far out as the horizon. Closer in, no planet can stay. You have seen this before: a valley and a hilltop meet and vanish. It is a tipping point.
+### Worked example 2: the brightest engines there are
+Gas spirals inwards from circle to circle, and shines.
+Step 1. On the last circle, $E^2=V^2(6)=\frac23\left(1+\frac{12}{36}\right)=\frac89$.
+Step 2. So $E=0.943$. The gas started with $E=1$ far away. It has given out $5.7\%$ of its rest energy.
+Step 3. Fusion in the Sun gives $0.7\%$. This is why the brightest things in the sky are not stars. They are discs of gas round black holes.
+## Ellipses that turn
+!thm Precession | A planet on an ellipse with semi-major axis $a$ and eccentricity $e$ passes its closest point later by the angle $\Delta\varphi=\dfrac{6\pi M}{a(1-e^2)}$ each time round.
+!fig {"t":"geod","h":440,"w":520,"hh":380,"R":26,"end":14,"isco":1,"orbit":{"L":4.2,"r":24,"T":3400}} | A planet that starts 24 from a black hole. Dashed: the last stable circle. The ellipse turns by a large angle every time round.
+### Why it is true: two rhythms
+Near a circle, $r$ swings in and out with a frequency given by the curvature of the hill, and $\varphi$ goes round with its own. In Newton's theory the two are exactly equal, and that is why his ellipses close. With the new term, the ratio is $\sqrt{1-\frac{6M}r}$. So from one closest point to the next the planet turns by $\frac{2\pi}{\sqrt{1-6M/r}}\approx2\pi\left(1+\frac{3M}r\right)$. The extra angle is $\frac{6\pi M}r$. $\blacksquare$
+### Worked example 3: Mercury
+For decades astronomers had known that Mercury's ellipse turns by 43 seconds of arc in a century more than the other planets can explain. Some looked for a hidden planet, and had already named it Vulcan.
+Step 1. $M=1.475$ km for the Sun, $a=57.9$ million km, $e=0.2056$.
+Step 2. $\Delta\varphi=\frac{6\pi\cdot1.475}{5.545\times10^7}\approx5.01\times10^{-7}$ for each time round.
+Step 3. Mercury goes round 415 times in a century: $2.08\times10^{-4}$, or $42.9$ seconds of arc.
+Step 4. Einstein found this in November 1915. He wrote that he was beside himself with joy for days.
+## Light
+For light the hill is $V^2=\frac1{r^2}\left(1-\frac2r\right)$. It has one top, at $r=3$, and no valley.
+!thm Light round a black hole | At $r=3M$ light can run in a circle, but only on a knife's edge. Light that comes in from far away, aimed to miss the centre by $b$, is caught if $b<3\sqrt3\,M\approx5.2M$. Light that passes far away is bent by $\dfrac{4M}b$.
+!fig {"t":"geod","h":430,"w":560,"hh":380,"R":14,"end":12,"sphere":1,"rays":[-13,-11,-9,-7.5,-6.2,-5.5,-5.22,-4.8,-3.5,-2,-0.7,0.7,2,3.5,4.8,5.22,5.5,6.2,7.5,9,11,13]} | Light from the right. The red rays are caught. The dashed ring is where light can circle.
+In 1919 Arthur Eddington photographed stars beside the Sun during an eclipse. They stood $1.75$ seconds of arc from their usual places, as the formula says. When the result came out, Einstein was famous overnight.
+### Worked example 4: how big does it look?
+Step 1. Every ray that comes closer than $b=5.2M$ ends in the hole. So the black disc you see has radius $5.2M$, much more than the horizon at $2M$.
+Step 2. For M87, $M=9.6\times10^9$ km, so the shadow is $10^{11}$ km across.
+Step 3. It is $5.2\times10^{20}$ km away: about 40 millionths of a second of arc. That is an orange on the Moon.
+Step 4. In 2019 radio telescopes all over the Earth, working together as one, took its picture. The bright ring was as large as calculated.
+!lab darkhole
+!warn The shadow is not the horizon. It is larger, and it is made by light that was bent on its way.
+### Going deeper: why the arch?
+Look at the disc in the lab from nearly the side. Its far half should be hidden behind the hole. But light from there goes up, over the hole, and is bent down to you. So you see the back of the disc standing up as an arch. A second image, from light that went underneath, lies below. The left half is brighter, because there the gas comes towards you at a third of the speed of light or more. Jean-Pierre Luminet calculated this picture first, in 1979, with a computer that used punched cards. He put the dots on paper by hand, with ink.
+!exam For planets and gas, look for the points where $V^2$ is flat. For light, compare $b$ with $5.2M$.
+>>>
+F: V^2=\left(1-\tfrac2r\right)\left(1+\tfrac{L^2}{r^2}\right) :: the hill for a body, $M=1$
+F: r=6M :: last stable circle
+F: r=3M,\quad b=3\sqrt3M :: circle of light, and the edge of the shadow
+F: \Delta\varphi=\dfrac{6\pi M}{a(1-e^2)} :: turning of the ellipse, each time round
+F: \dfrac{4M}b :: bending of light, far from the mass
+W: Taking the horizon for the last orbit. Stable circles end at $6M$.
+W: Taking the shadow for the horizon. It is 2.6 times as large.
+W: Forgetting that precession is counted for each time round, not for each year.
+N: [1] $M=1$ and $L=4$. Find the radius of the stable circle. = 12 ~ 0
+N: [2] Find the smallest $L$ for which a circle is possible, with $M=1$. Give 3 significant figures. = 3.4641 ~ 0.006
+N: [2] Find the radius of the shadow of a black hole in units of $M$, to 3 significant figures. = 5.19615 ~ 0.006
+N: [2] How many per cent of its rest energy does gas give out on its way to the last stable circle? Give 3 significant figures. = 5.7191 ~ 0.03
+N: [2] On a circle the speed, measured by somebody standing there, is $\sqrt{\frac M{r-2M}}$. Find it on the last stable circle, in units of $c$. = 0.5 ~ 0
+N: [2] Light passes the edge of the Sun: $b=696000$ km, $M=1.475$ km. Find the bending in seconds of arc ($1\text{ rad}=206265''$), to 3 significant figures. = 1.7485 ~ 0.012
+N: [3] Use $M=1.475$ km, $a=57.9\times10^6$ km and $e=0.2056$ for Mercury, and 415 times round in a century. By how many seconds of arc does its ellipse turn in a century? Give 3 significant figures. = 42.918 ~ 0.1
+N: [3] For somebody far away, one time round a circle takes $2\pi\sqrt{\frac{r^3}M}$. Find it on the last stable circle of a black hole with $M=49.15\,\mu s$, in milliseconds, to 3 significant figures. = 4.53873 ~ 0.025
+N: [3] $M=1$ and $L=5$. Find the radius of the unstable circle to 3 significant figures. = 3.48612 ~ 0.006
+N: [3] The shadow of M87 is $2\cdot3\sqrt3\,M$ across, with $M=9.59\times10^9$ km. It is $5.2\times10^{20}$ km away. How many millionths of a second of arc is that? Give 3 significant figures. = 39.5323 ~ 0.2
+N: [3] For which $r$, in units of $M$, does $\frac{2\pi}{\sqrt{1-6M/r}}$ equal $4\pi$, so that a planet turns twice from one closest point to the next? = 8 ~ 0
+C: [1] Which term is new in Einstein's hill? | $-\frac2r$ | $\frac{L^2}{r^2}$ | *$-\frac{2L^2}{r^3}$ | $1$ | It pulls inwards and wins at small $r$.
+C: [2] A ship without an engine is on a circle at $r=5M$, and a small dust grain hits it. It | stays there | *spirals in or flies outwards | becomes a photon | stops | $5M<6M$: that circle is a hilltop.
+C: [2] Light is aimed at $b=5M$. What happens? | It is bent a little | It circles for ever | *It is caught | It comes straight back | $5<3\sqrt3\approx5.196$.
+C: [2] Why do Newton's ellipses close? | The planets are heavy | *In and out takes exactly as long as once round | The Sun holds them | $L=0$ | With the extra term the two rhythms differ.
+C: [3] In the picture of the disc, one side is brighter because | the gas there is hotter | it is closer | *the gas there comes towards us | the hole is not round | Light from a source that comes towards you is stronger and bluer.
+X: [1] The hill for light is $\frac1{r^2}-\frac2{r^3}$. Find its derivative. (in r) = -2/r^3+6/r^4
+X: [2] $M=1$. Find $L^2$ for a circle of radius $r$. (in r) = r^2/(r-3)
+Q: [3] Show that light can run in a circle only at $r=3M$, and that this circle is unstable.
++ $V^2=\tfrac1{r^2}-\tfrac{2M}{r^3}$ :: 1}{r^2}|1/r^2|hill
++ derivative $=0$ gives $r=3M$ :: derivative|r=3M|3M
++ it is a maximum :: maximum|top|second derivative|hilltop|negative
++ so unstable :: unstable|knife|falls|leaves
+A: The hill is $V^2=\frac1{r^2}-\frac{2M}{r^3}$. Its derivative $-\frac2{r^3}+\frac{6M}{r^4}=\frac{2(3M-r)}{r^4}$ is 0 only at $r=3M$. It is positive before and negative after, so $r=3M$ is a maximum. Light on a hilltop stays only if it is placed exactly. The smallest push sends it into the hole or out to infinity. Its height is $\frac1{9M^2}-\frac2{27M^2}=\frac1{27M^2}$, and a ray gets over if $\frac1{b^2}>\frac1{27M^2}$, which gives $b<3\sqrt3M$.
+Q: [4] Show that the last stable circle is at $r=6M$.
++ $r^2-L^2r+3L^2=0$ :: L^2r|L^2 r|3L^2|quadratic
++ needs $L^2\ge12$ :: 12|discriminant
++ double root $r=\tfrac{L^2}2=6$ :: r=6|L^2/2|\tfrac{L^2}2
++ the stable root is never smaller than 6 :: larger root|stable|grows with|not smaller|outer
+A: With $M=1$ circles satisfy $r^2-L^2r+3L^2=0$. Real solutions need $L^4\ge12L^2$, so $L^2\ge12$. The stable circle is the larger root $r=\frac{L^2}2\left(1+\sqrt{1-\frac{12}{L^2}}\right)$, which grows with $L$. So the smallest stable circle belongs to $L^2=12$, where $r=\frac{12}2=6$. There the valley and the hilltop merge, and for smaller $L$ the hill only goes down.
+Q: [4] Light that passes far from a mass is bent by $\frac{4M}b$. Newton's theory, for a particle with speed $c$, gives only $\frac{2M}b$. Explain in words where the other half comes from.
++ time part: clocks are slow near the mass :: time|clocks
++ gives Newton's half :: newton|half
++ space part: there is more room near the mass :: space|room|length|curved
++ for light both count the same, for slow things only time :: fast|slow|planet|equally|same size
+A: Two things change near a mass. Clocks run slowly, by about $\frac Mr$, and there is more room, also by about $\frac Mr$. The first gives Newton's gravity: it is the reason why apples fall. The second only matters for something that covers a lot of space in a short time. For an apple or a planet, $dx$ is tiny compared with $c\,dt$, so the bending of space hardly counts. For light the two are equal, so both effects have the same size, and together they give twice Newton's value. The eclipse of 1919 was a decision between the two numbers, $0.87''$ and $1.75''$.

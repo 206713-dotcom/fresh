@@ -1,0 +1,140 @@
+{
+ "course": "linalg",
+ "part": "linalg-a",
+ "files": [
+  "src/la1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Vectors and systems of equations",
+   "lectures": [
+    {
+     "id": "la-1-1",
+     "code": "1.1",
+     "title": "Vectors and linear combinations",
+     "blurb": "Arrows, lists and data: adding, scaling, and everything you can reach by combining a few vectors.",
+     "mins": 50,
+     "lab": [
+      "combo"
+     ]
+    },
+    {
+     "id": "la-1-2",
+     "code": "1.2",
+     "title": "Systems of equations and elimination",
+     "blurb": "Rows as planes, columns as arrows, and the three moves that solve any system.",
+     "mins": 55,
+     "lab": [
+      "planes",
+      "elim"
+     ]
+    },
+    {
+     "id": "la-1-3",
+     "code": "1.3",
+     "title": "Echelon form and solution sets",
+     "blurb": "Pivots, free unknowns, and why there are none, one or infinitely many solutions.",
+     "mins": 50,
+     "lab": [
+      "elim"
+     ]
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Matrices as movements",
+   "lectures": [
+    {
+     "id": "la-2-1",
+     "code": "2.1",
+     "title": "Matrices as linear maps",
+     "blurb": "A matrix moves space. Its columns tell you where the basic arrows land.",
+     "mins": 55,
+     "lab": [
+      "lin"
+     ]
+    },
+    {
+     "id": "la-2-2",
+     "code": "2.2",
+     "title": "Multiplying matrices",
+     "blurb": "One movement after another, and why the order matters.",
+     "mins": 55
+    },
+    {
+     "id": "la-2-3",
+     "code": "2.3",
+     "title": "Inverses",
+     "blurb": "Undoing a movement: when it is possible, how to find it, and the great list of equivalent conditions.",
+     "mins": 55
+    },
+    {
+     "id": "la-2-4",
+     "code": "2.4",
+     "title": "LU factorisation",
+     "blurb": "Elimination remembered as two triangular matrices: how computers really solve systems.",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Vector spaces",
+   "lectures": [
+    {
+     "id": "la-3-1",
+     "code": "3.1",
+     "title": "Vector spaces and subspaces",
+     "blurb": "Polynomials, functions and sequences are vectors too. The rules that make it work.",
+     "mins": 50
+    },
+    {
+     "id": "la-3-2",
+     "code": "3.2",
+     "title": "Independence, basis and dimension",
+     "blurb": "The fewest vectors that reach everything, and why every basis has the same size.",
+     "mins": 55
+    },
+    {
+     "id": "la-3-3",
+     "code": "3.3",
+     "title": "The four subspaces",
+     "blurb": "Column space, null space, row space and left null space, and the theorem that ties their sizes together.",
+     "mins": 55
+    },
+    {
+     "id": "la-3-4",
+     "code": "3.4",
+     "title": "Change of basis",
+     "blurb": "The same vector in another language, and the same map seen from another side.",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "title": "Determinants",
+   "lectures": [
+    {
+     "id": "la-4-1",
+     "code": "4.1",
+     "title": "The determinant as area and volume",
+     "blurb": "One number that says how much a map stretches, and whether it flips or flattens.",
+     "mins": 50,
+     "lab": [
+      "lin"
+     ]
+    },
+    {
+     "id": "la-4-2",
+     "code": "4.2",
+     "title": "Computing determinants",
+     "blurb": "Row reduction, cofactors, Cramer's rule and a famous product.",
+     "mins": 55
+    }
+   ]
+  }
+ ]
+}

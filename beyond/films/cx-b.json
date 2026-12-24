@@ -1,0 +1,1259 @@
+{
+ "part": "cx-b",
+ "films": [
+  {
+   "lecture": "cx-3-1",
+   "title": "Six moves of a triangle",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Six moves of a triangle",
+     "sub": "What symmetry really is",
+     "items": [
+      {
+       "t": "shape",
+       "w": 300,
+       "hh": 300,
+       "cx": 745,
+       "cy": 300,
+       "n": 3,
+       "seq": [
+        {
+         "r": 0
+        },
+        {
+         "r": 1,
+         "at": 1
+        },
+        {
+         "s": 1,
+         "at": 4
+        }
+       ]
+      }
+     ],
+     "say": "Close your eyes for a second. I've got a cardboard triangle here. I pick it up, I do something with it, and I put it back into its outline. Now look. You can't tell what I did. So here's my question. How many different things could I've done?"
+    },
+    {
+     "kind": "la",
+     "h": "Let's count",
+     "side": [
+      "$3$ turns, with doing nothing",
+      "$3$ flips",
+      "$3\\cdot2=6$"
+     ],
+     "items": [
+      {
+       "t": "shape",
+       "w": 380,
+       "hh": 360,
+       "cx": 290,
+       "cy": 295,
+       "n": 3,
+       "axes": 1,
+       "seq": [
+        {
+         "r": 1,
+         "at": 0,
+         "lab": "turn"
+        },
+        {
+         "r": 1,
+         "at": 1,
+         "lab": "turn again"
+        },
+        {
+         "s": 0,
+         "at": 2,
+         "lab": "flip"
+        },
+        {
+         "s": 0,
+         "at": 5,
+         "lab": "flip back"
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      2,
+      6
+     ],
+     "say": "I can turn it by a third. Or by two thirds. And I can flip it over, in three ways, each time one corner stays. That's five. And the sixth? Doing nothing. It counts too, and it's even the most important one. There can't be more. The first corner has three places to go, the next one two, and then it's fixed."
+    },
+    {
+     "k": "q",
+     "q": "Turn, then flip. Or flip, then turn. Is that the same?",
+     "qn": "First turn, then flip. Or first flip, then turn. Does it matter?",
+     "o": [
+      "No, it's the same",
+      "Yes, it matters"
+     ],
+     "c": 1,
+     "a": "Yes, it matters",
+     "w": [
+      "Turn, flip: A lands on the right",
+      "Flip, turn: A lands on the left"
+     ],
+     "an": "It matters. In one case the corner at the top ends up on the right, in the other on the left. With numbers, three times five is five times three. Here it isn't. And that's no accident. The world's full of things where the order counts. Try it with socks and shoes."
+    },
+    {
+     "kind": "la",
+     "h": "A times table",
+     "side": [
+      "Row = first or second move",
+      "Each one exactly once"
+     ],
+     "items": [
+      {
+       "t": "table",
+       "w": 390,
+       "hh": 390,
+       "cx": 290,
+       "cy": 300,
+       "g": "D3"
+      }
+     ],
+     "sat": [
+      2,
+      4
+     ],
+     "say": "One move after another gives another move. So let's make a table of it, like in primary school. Six moves across, six moves down. And look at it closely. In each row, each move stands exactly once. In each column too. It's a sudoku, and nobody had to try."
+    },
+    {
+     "kind": "equation",
+     "h": "Four rules, and that's all",
+     "lines": [
+      "ab\\in G,\\qquad(ab)c=a(bc)",
+      "ea=a=ae",
+      "a\\,a^{-1}=e"
+     ],
+     "say": "If you've got a set like that, it's called a group. Two things give a third. Brackets don't matter. There's one that does nothing. And everything can be undone. That's all. It's one of the shortest lists in mathematics. And people have been busy with it for two hundred years."
+    },
+    {
+     "k": "q",
+     "q": "Which of these is a group?",
+     "qn": "So which one of these is a group?",
+     "o": [
+      "Whole numbers, multiplying",
+      "Whole numbers, adding",
+      "Positive whole numbers, adding"
+     ],
+     "c": 1,
+     "a": "Whole numbers, adding",
+     "w": [
+      "Undo $+5$ with $-5$",
+      "Undo $\\cdot5$? $\\frac15$ is not whole"
+     ],
+     "an": "The whole numbers with adding. Nought does nothing, and minus five undoes plus five. If you multiply, you can't undo the five, a fifth isn't a whole number. And with positive numbers only, you can add, but you never get back."
+    },
+    {
+     "kind": "la",
+     "h": "A square, and its eight",
+     "side": [
+      "$n$-gon: $2n$ moves",
+      "$sr=r^{-1}s$"
+     ],
+     "items": [
+      {
+       "t": "shape",
+       "w": 360,
+       "hh": 360,
+       "cx": 290,
+       "cy": 300,
+       "n": 4,
+       "axes": 1,
+       "seq": [
+        {
+         "r": 1,
+         "at": 0,
+         "lab": "r"
+        },
+        {
+         "s": 0,
+         "at": 1,
+         "lab": "s"
+        },
+        {
+         "r": 1,
+         "at": 3,
+         "lab": "r"
+        },
+        {
+         "s": 0,
+         "at": 5,
+         "lab": "s"
+        }
+       ]
+      }
+     ],
+     "sat": [
+      0,
+      3
+     ],
+     "say": "A square has eight of them. Four turns, four flips. And there's one little rule that lets you calculate everything. A flip turns turns around. If you look at a clock in a mirror, it runs backwards. That's it. With this rule, you don't need the cardboard any more."
+    },
+    {
+     "k": "q",
+     "q": "Flip a shape over twice, with two different axes. What is the result?",
+     "qn": "Flip it over one axis, and then over a different one. What do you get in the end?",
+     "o": [
+      "Another flip",
+      "A turn",
+      "Nothing at all"
+     ],
+     "c": 1,
+     "a": "A turn",
+     "w": [
+      "Flipped twice: right side up again",
+      "So it can only be a turn"
+     ],
+     "an": "A turn. After two flips the right side's up again. So it can't be a flip. And you'll find that it's turned by twice the angle between the two axes. Hairdressers know that. With two mirrors, you see yourself the way that others do."
+    },
+    {
+     "kind": "la",
+     "h": "The same thing in another dress",
+     "side": [
+      "Rectangle: $x^2=e$ for all",
+      "Turns of a square: not",
+      "Two groups with $4$ elements"
+     ],
+     "items": [
+      {
+       "t": "table",
+       "w": 380,
+       "hh": 380,
+       "cx": 290,
+       "cy": 300,
+       "g": "V4"
+      }
+     ],
+     "sat": [
+      3,
+      5,
+      6
+     ],
+     "say": "Take a rectangle that's not a square. Doing nothing, two flips, and a half turn. Here's its table. Look at the diagonal. Everything done twice is nothing. The four turns of a square are four things as well. But there, a quarter turn done twice isn't nothing. So they're really different, not just in name."
+    },
+    {
+     "kind": "equation",
+     "h": "Why physicists care",
+     "lines": [
+      "\\text{same tomorrow}\\;\\Rightarrow\\;\\text{energy}",
+      "\\text{same over there}\\;\\Rightarrow\\;\\text{momentum}"
+     ],
+     "say": "In nineteen eighteen, Emmy Noether found something breathtaking. The laws of nature are the same today and tomorrow. That's a symmetry, in time. And because of it, energy's never lost. They're the same here and over there. And that's why momentum's kept. Every symmetry gives you a law."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Symmetry: a move that can't be seen",
+      "Four rules make a group",
+      "The order can matter",
+      "Flips turn turns around"
+     ],
+     "say": "So symmetry isn't a property that something has. It's something you can do. And what you can do, you can calculate with. Rubik's cube, crystals, elementary particles, they're all tables like this one. Some of them are just a bit bigger."
+    }
+   ]
+  },
+  {
+   "lecture": "cx-3-2",
+   "title": "Why your messages are safe",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Why your messages are safe",
+     "sub": "Subgroups, and one very short argument",
+     "items": [
+      {
+       "t": "table",
+       "w": 330,
+       "hh": 330,
+       "cx": 745,
+       "cy": 300,
+       "g": "U7",
+       "sub": [
+        0,
+        5
+       ]
+      }
+     ],
+     "say": "Every time you pay with your phone, two gigantic numbers get multiplied, and nobody in the world can pull them apart again. Why does that work? It goes back to an idea that fits on a napkin. If you cut something into equal parts, the size of a part has to divide the whole."
+    },
+    {
+     "kind": "la",
+     "h": "A group inside a group",
+     "side": [
+      "$H=\\{0,3\\}$",
+      "Shift it: $\\{1,4\\}$, $\\{2,5\\}$"
+     ],
+     "items": [
+      {
+       "t": "table",
+       "w": 390,
+       "hh": 390,
+       "cx": 290,
+       "cy": 300,
+       "g": "Z6",
+       "sub": [
+        0,
+        3
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      5
+     ],
+     "say": "Take a clock with six hours. Start at nought, and go in steps of three. Nought, three, and you're back. So nought and three are a little group of their own, inside the big one. It's called a subgroup. Now I'll sort the whole table by it. And look, it falls into blocks."
+    },
+    {
+     "kind": "equation",
+     "h": "The napkin",
+     "lines": [
+      "|gH|=|H|",
+      "\\text{two copies: equal or nothing in common}",
+      "\\Rightarrow\\;|H|\\text{ divides }|G|"
+     ],
+     "say": "Take the subgroup, and shift it. You get a copy with the same size. Shift it differently, and you get another one. And two copies either are the same, or they don't touch at all. So the whole group's cut into equal slices. So the size of a slice divides the whole. That's Lagrange's theorem."
+    },
+    {
+     "k": "q",
+     "q": "A group has 20 elements. Can there be a subgroup with 8?",
+     "qn": "A group with twenty elements. Could there be a subgroup with eight in it?",
+     "o": [
+      "Yes",
+      "No",
+      "Only if it's commutative"
+     ],
+     "c": 1,
+     "a": "No",
+     "w": [
+      "$8$ does not divide $20$"
+     ],
+     "an": "No, never. Eight doesn't divide twenty. You don't know anything else about this group. Not what it's made of, not what it does. And still you know this. I like that a lot."
+    },
+    {
+     "k": "q",
+     "q": "A group has 7 elements. What can you say about it?",
+     "qn": "And now a group with seven elements. What do you know about that one?",
+     "o": [
+      "Nothing",
+      "It is a clock with 7 hours",
+      "It has exactly 7 subgroups"
+     ],
+     "c": 1,
+     "a": "It is a clock with 7 hours",
+     "w": [
+      "Order of an element: $1$ or $7$",
+      "So one element makes everything"
+     ],
+     "an": "It's a clock with seven hours. Take any element that isn't the neutral one, and repeat it. The number of steps till you're back has to divide seven. So it's seven. So that one element runs through the whole group. There's no other way to be a group with seven elements."
+    },
+    {
+     "kind": "la",
+     "h": "Multiply on a clock",
+     "side": [
+      "$3\\cdot5=15\\to1$",
+      "$a^6=1$ for every $a$"
+     ],
+     "items": [
+      {
+       "t": "table",
+       "w": 390,
+       "hh": 390,
+       "cx": 290,
+       "cy": 300,
+       "g": "U7",
+       "sub": [
+        0,
+        1,
+        3
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      4
+     ],
+     "say": "Now multiply, but only keep the remainder when you divide by seven. Three times five is fifteen, so that's one. The numbers from one to six are a group like that. Six elements. So whatever number you take, after six steps you're back at one."
+    },
+    {
+     "kind": "equation",
+     "h": "Fermat's little theorem",
+     "lines": [
+      "a^{\\,p-1}\\equiv1\\pmod p",
+      "3^{1000}\\to3^4=81\\to4\\quad(p=7)"
+     ],
+     "say": "That's Fermat's little theorem. And it does magic. What's the remainder of three to the thousand, divided by seven? Every six steps you're back at one. So throw them away. A thousand's a hundred and sixty-six times six, and four left over. So it's just three to the four."
+    },
+    {
+     "k": "q",
+     "q": "What is the remainder of $2^{100}$ divided by $11$?",
+     "qn": "Now you. Two to the hundred, divided by eleven. What's the remainder?",
+     "o": [
+      "$1$",
+      "$2$",
+      "$10$"
+     ],
+     "c": 0,
+     "a": "$1$",
+     "w": [
+      "$2^{10}\\equiv1$",
+      "$100=10\\cdot10$"
+     ],
+     "an": "One. Eleven's prime, so after ten steps you're back at one. And a hundred's just ten times ten. Two to the hundred has thirty-one digits. You haven't seen a single one of them."
+    },
+    {
+     "kind": "equation",
+     "h": "A lock that everyone can close",
+     "lines": [
+      "\\text{lock}:\\;c=m^e\\bmod n",
+      "\\text{open}:\\;c^d=m^{ed}\\equiv m"
+     ],
+     "say": "And here's the lock. Your message is a number. Raise it to a power, and keep the remainder. Everyone may know how. To open it, raise it to another power. Together, they take you round the circle, and one step more. So the message comes back. But the second power, only you know."
+    },
+    {
+     "k": "q",
+     "q": "Everybody knows $n=pq$. What must a thief find to open the lock?",
+     "qn": "Everybody may see n, the product of two primes. So what does a thief have to find?",
+     "o": [
+      "The message",
+      "The two primes",
+      "The number $e$"
+     ],
+     "c": 1,
+     "a": "The two primes",
+     "w": [
+      "The circle has $(p-1)(q-1)$ steps",
+      "For that you need $p$ and $q$"
+     ],
+     "an": "The two primes. Only with them can you tell how long the circle is. Fifteen's three times five, fine. But if n has six hundred digits, all the computers in the world couldn't do it before the Sun burns out. At least, nobody has found a way so far."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Subgroups cut a group into equal slices",
+      "$|H|$ divides $|G|$",
+      "$a^{p-1}=1$ on the clock of a prime",
+      "Closing is easy, opening needs the primes"
+     ],
+     "say": "Fermat found this in the seventeenth century, just for fun. For three hundred years it was the most useless thing you could think of. And now it guards all the money in the world. So if somebody asks you what this is good for, say, ask me again in three hundred years."
+    }
+   ]
+  },
+  {
+   "lecture": "cx-3-3",
+   "title": "The prize nobody could win",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The prize nobody could win",
+     "sub": "Even and odd",
+     "items": [
+      {
+       "t": "fifteen",
+       "w": 300,
+       "cx": 745,
+       "cy": 300,
+       "b": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        14,
+        0
+       ],
+       "hot": [
+        14,
+        15
+       ]
+      }
+     ],
+     "say": "Fifteen tiles and one empty place. Everything's in order. Only the last two are the wrong way round. A thousand dollars for the one who puts them right. People sat over this at night, they missed their trains. And the man with the money slept very well."
+    },
+    {
+     "kind": "la",
+     "h": "Count the crossings",
+     "side": [
+      "Crossings: $5$",
+      "It stays odd, however you pull"
+     ],
+     "items": [
+      {
+       "t": "strands",
+       "w": 460,
+       "hh": 330,
+       "cx": 295,
+       "cy": 300,
+       "p": [
+        3,
+        0,
+        4,
+        1,
+        2
+       ],
+       "cross": 1
+      }
+     ],
+     "sat": [
+      5,
+      8
+     ],
+     "say": "Let's look at shuffling first. Five things, in a new order. Draw a string from each old place to the new one. Some of the strings cross. Count them. Here it's five. Now pull the strings about as you like. A crossing can vanish, but only together with another one. Always in twos."
+    },
+    {
+     "k": "q",
+     "q": "You swap two things that stand next to each other. How does the number of crossings change?",
+     "qn": "Now swap two neighbours. What happens to the number of crossings?",
+     "o": [
+      "It doesn't change",
+      "By exactly one",
+      "It depends"
+     ],
+     "c": 1,
+     "a": "By exactly one",
+     "w": [
+      "One pair has changed its order",
+      "All others are as before"
+     ],
+     "an": "By exactly one, up or down. Only one pair has changed its order. All the other pairs are as they were. So even becomes odd, and odd becomes even. And if they stand further apart? Then it's an odd number of such little swaps. So the same thing happens."
+    },
+    {
+     "kind": "equation",
+     "h": "Every shuffle has a colour",
+     "lines": [
+      "\\text{even}:\\;+1\\qquad\\text{odd}:\\;-1",
+      "\\text{every swap: the other colour}"
+     ],
+     "say": "So each order of things is either even or odd. As if it had a colour, black or white. And every swap, any swap, changes the colour. You can't make the same order once with four swaps, and once with five. Remember that. That's what beats the puzzle."
+    },
+    {
+     "k": "q",
+     "q": "You mix up a pack of cards with 7 swaps. Can your friend put it right with 4?",
+     "qn": "You mix up a pack of cards with seven swaps. Can your friend sort it with exactly four?",
+     "o": [
+      "With luck, yes",
+      "No, never"
+     ],
+     "c": 1,
+     "a": "No, never",
+     "w": [
+      "$7$ is odd, $4$ is even",
+      "Together $11$: not back at the start"
+     ],
+     "an": "Never. Seven's odd. To get home, they need an odd number too. They could do it with five, maybe, or with seven. But not with four, and not with six. However clever they are. You don't have to try."
+    },
+    {
+     "kind": "la",
+     "h": "Now the puzzle",
+     "side": [
+      "One move = one swap",
+      "The hole: black, white, black …"
+     ],
+     "items": [
+      {
+       "t": "fifteen",
+       "w": 340,
+       "cx": 290,
+       "cy": 300,
+       "b": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        0
+       ],
+       "moves": [
+        12,
+        11,
+        15,
+        12
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      5
+     ],
+     "say": "Look what a move really is. A tile slides into the empty place. So the tile and the hole swap. That's one swap. So every move changes the colour. And it also takes the hole one step on, from a black square to a white one, or back, like on a chessboard."
+    },
+    {
+     "kind": "equation",
+     "h": "And that's the end of it",
+     "lines": [
+      "\\text{hole back home}:\\;\\text{even number of moves}",
+      "14\\leftrightarrow15:\\;\\text{one swap, odd}"
+     ],
+     "say": "At the end, the hole should be back in its corner. So it went up as often as down, and left as often as right. An even number of moves. So an even number of swaps. But fourteen and fifteen the wrong way round, that's one swap. That's odd. So it can't be done. Not in a million years."
+    },
+    {
+     "k": "q",
+     "q": "Somebody took out 14 and 15 and put them back swapped. What has happened to the puzzle?",
+     "qn": "So you take two tiles out, and put them back the wrong way round. What have you done to the puzzle?",
+     "o": [
+      "Nothing much",
+      "It can never be solved again",
+      "It takes twice as long"
+     ],
+     "c": 1,
+     "a": "It can never be solved again",
+     "w": [
+      "Two worlds of $\\frac{16!}2$ positions",
+      "No move leads across"
+     ],
+     "an": "You've ruined it for ever. There are two worlds, with ten trillion positions each. And no move leads from one to the other. It's a mean little present for somebody you don't like. It works with Rubik's cube too. Turn one corner by hand."
+    },
+    {
+     "k": "q",
+     "q": "A cycle: 1 goes to 2, 2 to 3, 3 to 4, 4 to 1. Even or odd?",
+     "qn": "One goes to two, two to three, three to four, and four to one. Even or odd?",
+     "o": [
+      "Even, four is even",
+      "Odd"
+     ],
+     "c": 1,
+     "a": "Odd",
+     "w": [
+      "Four things in a ring: $3$ swaps"
+     ],
+     "an": "Odd. That's a trap that everyone walks into. Four things in a ring need three swaps. So a ring with an even number of things is odd. And one with three things is even. Remember the ring of three. It'll break the quintic later on."
+    },
+    {
+     "kind": "equation",
+     "h": "Why you don't fall through the floor",
+     "lines": [
+      "\\psi(1,2)=-\\psi(2,1)",
+      "\\text{same state}:\\;\\psi=-\\psi\\;\\Rightarrow\\;\\psi=0"
+     ],
+     "say": "And nature knows this too. Swap two electrons, and the wave gets a minus sign. As if it were counting swaps. Now put two of them in the same state. Swapping changes nothing. So the wave equals minus itself. So it's nought. It can't happen. That's why matter takes up room."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Every order is even or odd",
+      "Every swap changes that",
+      "Look for what the moves can't change"
+     ],
+     "say": "And that's how you prove that something's impossible. You don't try everything. You find one thing that no move can ever change. Then you compare the start with the goal. If it isn't the same, you can put your money on the table, and sleep well."
+    }
+   ]
+  },
+  {
+   "lecture": "cx-4-1",
+   "title": "How many bracelets?",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "How many bracelets?",
+     "sub": "Counting without counting twice",
+     "items": [
+      {
+       "t": "beads",
+       "w": 350,
+       "hh": 330,
+       "cx": 740,
+       "cy": 300,
+       "n": 4,
+       "c": 2
+      }
+     ],
+     "say": "You've got blue beads and gold beads, and you're making bracelets with four of them. How many different ones are there? Sixteen, you say. Two colours, four places. But then you turn one round your wrist, and it looks just like another. So how many are there really?"
+    },
+    {
+     "kind": "la",
+     "h": "Look, only six",
+     "side": [
+      "$16$ patterns",
+      "$6$ bracelets",
+      "$1+4+4+2+4+1=16$"
+     ],
+     "items": [
+      {
+       "t": "beads",
+       "w": 490,
+       "hh": 370,
+       "cx": 295,
+       "cy": 300,
+       "n": 4,
+       "c": 2,
+       "num": 1
+      }
+     ],
+     "sat": [
+      0,
+      1,
+      6
+     ],
+     "say": "Here they are. Six. The little numbers tell you how many of the sixteen have fallen together. Four and four and four. But then there's a two. And all in one colour, that's just a one. Add them up, and you've got your sixteen back."
+    },
+    {
+     "k": "q",
+     "q": "There are 4 ways to turn. So why is it not $16:4=4$?",
+     "qn": "There are four ways to turn it. So why isn't it just sixteen divided by four?",
+     "o": [
+      "It is, we counted wrong",
+      "Some patterns are not changed by a turn",
+      "Because of the clasp"
+     ],
+     "c": 1,
+     "a": "Some patterns are not changed by a turn",
+     "w": [
+      "All gold: $1$ pattern, not $4$"
+     ],
+     "an": "Because some of them have a symmetry of their own. All gold stays all gold, however you turn it. So it doesn't stand for four patterns, only for one. If you divide by four, you've short-changed the pretty ones."
+    },
+    {
+     "kind": "equation",
+     "h": "A beautiful way out",
+     "lines": [
+      "\\text{different ones}=\\frac1{|G|}\\sum_g\\text{Fix}(g)"
+     ],
+     "say": "And here's the way out. Take every move, one after the other. Ask, how many patterns does it leave as they are? And then take the average. That's it. That average is the number of different bracelets. It's called Burnside's lemma. And it sounds much too simple to be true."
+    },
+    {
+     "k": "q",
+     "q": "A quarter turn. How many of the 16 patterns does it leave unchanged?",
+     "qn": "Let's try it. Take a quarter turn. How many of the sixteen patterns look just the same after it?",
+     "o": [
+      "None",
+      "Two",
+      "Four"
+     ],
+     "c": 1,
+     "a": "Two",
+     "w": [
+      "Each bead takes its neighbour's place",
+      "So all must be equal"
+     ],
+     "an": "Two. Every bead goes to its neighbour's place. So if nothing's to change, all of them must have the same colour. All blue, or all gold. What about half a turn? Then only opposite beads must agree. That's four patterns."
+    },
+    {
+     "kind": "equation",
+     "h": "Take the average",
+     "lines": [
+      "\\frac{16+2+4+2}{4}=\\frac{24}4=6"
+     ],
+     "say": "Now put it together. Doing nothing leaves all sixteen as they are. Don't forget that one. A quarter turn, two. Half a turn, four. Three quarters, two again. That's twenty-four in all. Divided by four moves, that's six. And that's just what we saw."
+    },
+    {
+     "kind": "equation",
+     "h": "Why does that work?",
+     "lines": [
+      "\\text{orbit}\\times\\text{own symmetries}=|G|"
+     ],
+     "say": "Think of it like this. A pattern with many symmetries has few different positions. A pattern with none has many. Multiply the two, and it's always the same number. So the pretty ones come up more often in the average. And exactly as much more as they'd been short-changed before."
+    },
+    {
+     "kind": "la",
+     "h": "Six beads, turned and flipped",
+     "side": [
+      "$12$ moves",
+      "$13$ with turning over",
+      "$14$ without"
+     ],
+     "items": [
+      {
+       "t": "beads",
+       "w": 500,
+       "hh": 390,
+       "cx": 295,
+       "cy": 300,
+       "n": 6,
+       "c": 2,
+       "flip": 1
+      }
+     ],
+     "sat": [
+      2,
+      3,
+      4
+     ],
+     "say": "Now six beads. And I may take the bracelet off, and turn it over. That's twelve moves. Then there are thirteen. Without turning it over, there'd be fourteen. So there's exactly one pair of bracelets that are each other's mirror images. Can you find them? They're in the notes."
+    },
+    {
+     "k": "q",
+     "q": "You paint the six faces of a cube, each red or white. How many different cubes are there?",
+     "qn": "Now a cube. Each face is red or white, and you may turn it as you like. How many different cubes are there?",
+     "o": [
+      "$64$",
+      "$10$",
+      "$24$"
+     ],
+     "c": 1,
+     "a": "$10$",
+     "w": [
+      "$24$ turns, $5$ kinds",
+      "$\\dfrac{64+48+96+32}{24}=10$"
+     ],
+     "an": "Ten. A cube has twenty-four turns, of five kinds. For each kind, count how many groups of faces move together. Two to that power is what stays. Add it all up, that's two hundred and forty. Divide by twenty-four. You can also find them by hand, and it's fun."
+    },
+    {
+     "kind": "equation",
+     "h": "Chords and molecules",
+     "lines": [
+      "2^{12}=4096\\;\\to\\;352\\text{ kinds of chord}"
+     ],
+     "say": "Is it good for anything but beads? There are twelve notes in an octave. That's a ring with twelve beads. Play it, or don't. If you count chords as the same when they're only shifted, you get three hundred and fifty-two. Every chord that's ever been played is one of those. And chemists count molecules like that."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Equal after a move: count only once",
+      "Don't divide. Take the average",
+      "Doing nothing counts too"
+     ],
+     "say": "So if you want to know how many things are really different, don't look at the things. Look at the moves. Ask each one what it leaves alone. The average gives you the answer. Of all the formulas in this course, this is the one I'd take to a desert island."
+    }
+   ]
+  },
+  {
+   "lecture": "cx-4-2",
+   "title": "Seventeen wallpapers",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Seventeen wallpapers",
+     "sub": "Every pattern there can be",
+     "items": [
+      {
+       "t": "wall",
+       "w": 360,
+       "hh": 320,
+       "cx": 740,
+       "cy": 300,
+       "g": "p6m"
+      }
+     ],
+     "say": "Tiles in a bathroom. Bricks in a wall. The Alhambra in Spain. Your grandmother's curtains. There must be millions of patterns. But if you only ask how they repeat, there are seventeen. Nobody'll ever find another one. It's proved."
+    },
+    {
+     "kind": "la",
+     "h": "Four ways to move",
+     "side": [
+      "Shift, turn, mirror",
+      "Glide: like footprints"
+     ],
+     "items": [
+      {
+       "t": "wall",
+       "w": 500,
+       "hh": 360,
+       "cx": 295,
+       "cy": 300,
+       "seq": [
+        {
+         "g": "p1",
+         "at": 0
+        },
+        {
+         "g": "p2",
+         "at": 2
+        },
+        {
+         "g": "pm",
+         "at": 3
+        },
+        {
+         "g": "pg",
+         "at": 5
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      8
+     ],
+     "say": "What can you do to a sheet of paper without stretching it? You can shift it. You can turn it. You can flip it in a mirror. And then there's a fourth one that everybody forgets. Look at your footprints in the snow. Left, right, left, right. Each one's the mirror image of the last, one step on. That's a glide."
+    },
+    {
+     "k": "q",
+     "q": "You look into two mirrors that stand at $60°$. What do the two reflections do together?",
+     "qn": "Two mirrors stand at an angle of sixty degrees. You're reflected in one, and then in the other. What happens to you?",
+     "o": [
+      "You're turned by $60°$",
+      "You're turned by $120°$",
+      "You're flipped"
+     ],
+     "c": 1,
+     "a": "You're turned by $120°$",
+     "w": [
+      "Two mirrors: a turn",
+      "by twice the angle"
+     ],
+     "an": "You're turned by a hundred and twenty degrees. Twice the angle between them. And if you go on like that, you get a pretty flower with six petals. That's all there is in a kaleidoscope. Two mirrors and some rubbish."
+    },
+    {
+     "kind": "la",
+     "h": "Two, three, four, six",
+     "side": [
+      "$2$, $3$, $4$, $6$",
+      "Never $5$"
+     ],
+     "items": [
+      {
+       "t": "wall",
+       "w": 500,
+       "hh": 360,
+       "cx": 295,
+       "cy": 300,
+       "seq": [
+        {
+         "g": "p2",
+         "at": 0
+        },
+        {
+         "g": "p3",
+         "at": 2
+        },
+        {
+         "g": "p4",
+         "at": 3
+        },
+        {
+         "g": "p6",
+         "at": 4
+        }
+       ]
+      }
+     ],
+     "sat": [
+      4,
+      5
+     ],
+     "say": "Now look for the points that you can turn the pattern about. Half turns, you find everywhere. Thirds, in the honeycomb. Quarters, on squared paper. And sixths. But never fifths. No wallpaper in the world lets you turn it by a fifth. Isn't that odd? What's wrong with five?"
+    },
+    {
+     "kind": "equation",
+     "h": "What's wrong with five",
+     "lines": [
+      "\\text{whole numbers}\\;\\Rightarrow\\;2\\cos\\alpha\\in\\{-2,-1,0,1,2\\}",
+      "2\\cos72°=0.618\\dots"
+     ],
+     "say": "Here's the reason, in three lines. Measure in steps of the pattern. Then a turn's a little table of whole numbers. Add up its diagonal, and you get a whole number too. But for a turn, that sum's twice the cosine of the angle. And for a fifth of a turn, that's nought point six one eight. Not whole. So, no."
+    },
+    {
+     "k": "q",
+     "q": "Which turn passes the test $2\\cos\\alpha$ = whole number?",
+     "qn": "So which of these turns passes the test?",
+     "o": [
+      "$45°$",
+      "$60°$",
+      "$72°$"
+     ],
+     "c": 1,
+     "a": "$60°$",
+     "w": [
+      "$2\\cos60°=1$",
+      "$2\\cos45°=1.41\\dots$"
+     ],
+     "an": "Sixty degrees. Twice its cosine's exactly one. Forty-five doesn't work, so there's no pattern with eighths either. Only five angles in the whole world pass this test. And from these few, you can build only seventeen patterns."
+    },
+    {
+     "kind": "la",
+     "h": "How to tell which one",
+     "side": [
+      "Biggest turn?",
+      "Mirrors?",
+      "Glides?"
+     ],
+     "items": [
+      {
+       "t": "wall",
+       "w": 500,
+       "hh": 360,
+       "cx": 295,
+       "cy": 300,
+       "seq": [
+        {
+         "g": "p4m",
+         "at": 0
+        },
+        {
+         "g": "p4g",
+         "at": 2.5
+        },
+        {
+         "g": "p3m1",
+         "at": 5
+        },
+        {
+         "g": "p6m",
+         "at": 6.5
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "say": "If you see a pattern, ask three questions. What's the biggest turn? Are there mirrors? And are there glides that don't lie on a mirror? That's enough. It's like finding out the name of a flower. Look at these four. They're all made of the same little figure. Only the rules are different."
+    },
+    {
+     "k": "q",
+     "q": "An ordinary brick wall, each row shifted by half a brick. What is the largest turn?",
+     "qn": "Go outside, and look at a brick wall. What's the biggest turn that it allows?",
+     "o": [
+      "A quarter turn",
+      "A half turn",
+      "None at all"
+     ],
+     "c": 1,
+     "a": "A half turn",
+     "w": [
+      "Half a turn about a brick's middle",
+      "A quarter: bricks would stand upright"
+     ],
+     "an": "Half a turn. After a quarter turn, all the bricks would stand on end. It has mirrors as well, upright ones and level ones. And in between, there are points where you can turn, but no mirror runs through them. So it's called cmm. Now you can greet it by its name."
+    },
+    {
+     "kind": "equation",
+     "h": "Conway's shop",
+     "lines": [
+      "\\tfrac56+\\tfrac23+\\tfrac12=2",
+      "\\text{every pattern costs exactly }2"
+     ],
+     "say": "John Conway found a proof that a child can play with. Every symmetry has a price. A turn by a sixth costs five sixths. By a third, two thirds. By a half, one half. A mirror costs one. And every pattern costs exactly two euros. Not a cent more. So how many ways are there to spend two euros? Seventeen."
+    },
+    {
+     "kind": "equation",
+     "h": "And yet, five",
+     "lines": [
+      "1982:\\;\\text{a crystal with five}",
+      "2011:\\;\\text{the Nobel prize}"
+     ],
+     "say": "In nineteen eighty-two, Dan Shechtman saw a crystal with a fivefold pattern. Impossible, said everyone. He was asked to leave his group. But the theorem only speaks about patterns that repeat. His never did. It was ordered, and it never came back to itself. In twenty eleven, he got the Nobel prize for it."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Shift, turn, mirror, glide",
+      "Only $2,3,4,6$ can repeat",
+      "$17$ patterns, and no more"
+     ],
+     "say": "From now on, you'll see them everywhere. On floors, on fences, on the bus. Ask for the biggest turn, look for the mirrors, and you'll know its name. There's a lab in the notes where you can paint your own. Just don't try it with five."
+    }
+   ]
+  },
+  {
+   "lecture": "cx-4-3",
+   "title": "Why there is no formula",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Why there is no formula",
+     "sub": "The end of a search of 300 years",
+     "items": [
+      {
+       "t": "braid",
+       "w": 370,
+       "hh": 230,
+       "cx": 740,
+       "cy": 300,
+       "fam": "quint",
+       "loops": [
+        1,
+        2,
+        -1,
+        -2
+       ]
+      }
+     ],
+     "say": "For quadratic equations, there's a formula. You had to learn it. For degree three, there's one too. It's long. For degree four, it fills a page. And for degree five? There isn't one. Not, nobody's found it. There can't be one. And you're about to see why."
+    },
+    {
+     "kind": "la",
+     "h": "Let the number go for a walk",
+     "side": [
+      "$z^2=c$",
+      "$c$ is back, but the solutions",
+      "have swapped"
+     ],
+     "items": [
+      {
+       "t": "braid",
+       "w": 530,
+       "hh": 290,
+       "cx": 300,
+       "cy": 300,
+       "fam": "sq",
+       "loops": [
+        1
+       ]
+      }
+     ],
+     "sat": [
+      0,
+      6,
+      7
+     ],
+     "say": "Take z squared equals c. Two solutions. Now let c go for a walk. Slowly, once round nought, and back to where it was. Watch the solutions on the right. They move along. Now c's back home. The equation's exactly the same as before. But the two solutions have changed places."
+    },
+    {
+     "k": "q",
+     "q": "Could there be a formula for these two solutions without any root sign in it?",
+     "qn": "So could there be a formula for the two solutions that doesn't have a root sign in it?",
+     "o": [
+      "Yes, a clever one",
+      "No"
+     ],
+     "c": 1,
+     "a": "No",
+     "w": [
+      "Without roots: same $c$, same value",
+      "It could never swap"
+     ],
+     "an": "No. With plus and minus and times and divided by, the same c always gives you the same number. When c comes home, the formula comes home. But the solutions don't. So no such formula can follow them. We've just proved that you need roots. By going for a walk."
+    },
+    {
+     "k": "q",
+     "q": "$c$ walks once round $0$. What happens to $\\sqrt[3]c$?",
+     "qn": "And a cube root? If c goes once round nought, how far does the cube root go?",
+     "o": [
+      "All the way round",
+      "A third of the way round",
+      "Nowhere"
+     ],
+     "c": 1,
+     "a": "A third of the way round",
+     "w": [
+      "Angles are divided by $3$"
+     ],
+     "an": "A third of the way. A root divides the angle. That's why roots can swap things. So roots are good at this game. If we want to beat a formula with roots in it, we need a sneakier walk."
+    },
+    {
+     "kind": "equation",
+     "h": "A sneaky walk",
+     "lines": [
+      "a,\\;b,\\;a^{-1},\\;b^{-1}",
+      "\\sqrt[n]{w}:\\;+\\alpha+\\beta-\\alpha-\\beta=0"
+     ],
+     "say": "Here it is. Take two walks. Do the first, then the second. Then the first one backwards, and the second one backwards. What does any root do? It turns by something, then by something else, then back, and back. So it's home again. Always. With this walk, no simple root notices anything."
+    },
+    {
+     "kind": "la",
+     "h": "But the solutions notice",
+     "side": [
+      "$z^5-z=c$",
+      "Simple roots: home",
+      "Three solutions: not home"
+     ],
+     "items": [
+      {
+       "t": "braid",
+       "w": 530,
+       "hh": 290,
+       "cx": 300,
+       "cy": 300,
+       "fam": "quint",
+       "loops": [
+        1,
+        2,
+        -1,
+        -2
+       ]
+      }
+     ],
+     "sat": [
+      0,
+      6,
+      7
+     ],
+     "say": "Now degree five. Do the sneaky walk. Two walks, and then both of them backwards. Watch the solutions. Two swap. Then another two. And then back, but the order's got mixed up. And at the end, c's at home, every simple root's at home. But three of the solutions aren't. They've moved on, in a ring."
+    },
+    {
+     "k": "q",
+     "q": "The order of swaps matters, the order of turns about a point does not. What follows?",
+     "qn": "For turns about a point, the order doesn't matter. For swapping things, it does. So what does that mean?",
+     "o": [
+      "Nothing",
+      "A formula with simple roots can't keep up",
+      "All equations are unsolvable"
+     ],
+     "c": 1,
+     "a": "A formula with simple roots can't keep up",
+     "w": [
+      "Turns: $aba^{-1}b^{-1}=e$",
+      "Swaps: not"
+     ],
+     "an": "A formula with simple roots can't keep up. It's at home, and they aren't. That's true for degree three as well. And that's why the formula there has roots inside of roots. It needs a second layer. So let's be even sneakier."
+    },
+    {
+     "kind": "equation",
+     "h": "Sneakier and sneakier",
+     "lines": [
+      "S_2:1\\qquad S_3:2\\qquad S_4:3",
+      "S_5:\\;\\infty"
+     ],
+     "say": "Make a sneaky walk out of sneaky walks. That fools two layers of roots. Out of those, another one. That fools three. But for two, three or four solutions, this runs dry after a while. At some point nothing moves any more. That's when the formula wins. And the depth tells you how many layers it needs."
+    },
+    {
+     "kind": "equation",
+     "h": "Five is different",
+     "lines": [
+      "a=(1\\,2\\,3),\\quad b=(3\\,4\\,5)",
+      "a\\,b\\,a^{-1}b^{-1}=(1\\,4\\,3)"
+     ],
+     "say": "Now five. Take a ring of three. And another ring of three, that shares just one with the first. For that, you need five things. Do the sneaky trick with them. And what do you get? A ring of three. The same kind of thing again. So you can go on, and on. It never runs dry."
+    },
+    {
+     "k": "q",
+     "q": "Somebody shows you a formula for degree 5, with seven layers of roots. What do you do?",
+     "qn": "Somebody comes along with a formula for degree five. It has seven layers of roots inside of roots. What do you say?",
+     "o": [
+      "Check it with a computer",
+      "Do a walk that is seven layers sneaky"
+     ],
+     "c": 1,
+     "a": "Do a walk that is seven layers sneaky",
+     "w": [
+      "Every root in it: back home",
+      "The solutions: not",
+      "So the formula is wrong"
+     ],
+     "an": "You go for a walk that's seven layers deep. Everything in their formula comes home. The solutions don't. So it's wrong. You don't even have to read it. And if they come back with a hundred layers, you go a hundred layers deep."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Let the numbers walk, watch the solutions",
+      "A sneaky walk fools a layer of roots",
+      "With five things, it never runs dry"
+     ],
+     "say": "The solutions are there, all five of them. You can calculate them as exactly as you like. Only, you can't write them down with roots. Abel proved it when he was twenty-one. Galois found out the reason behind it, and died in a duel at twenty. And you've just understood it. Not bad for one film."
+    }
+   ]
+  }
+ ]
+}

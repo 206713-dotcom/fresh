@@ -1,0 +1,63 @@
+{
+ "course": "oly-ps",
+ "part": "ps-a",
+ "files": [
+  "src/ps1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Algebra",
+   "lectures": [
+    {
+     "id": "ps-1-1",
+     "code": "1.1",
+     "title": "Factorising, substitution and symmetry",
+     "blurb": "See the simple thing inside the ugly one, and never find a root you do not need.",
+     "mins": 50
+    },
+    {
+     "id": "ps-1-2",
+     "code": "1.2",
+     "title": "Inequalities",
+     "blurb": "A square is never negative. From that one fact: AM–GM and Cauchy–Schwarz.",
+     "mins": 50
+    },
+    {
+     "id": "ps-1-3",
+     "code": "1.3",
+     "title": "Telescopes, sequences and functions",
+     "blurb": "Sums that cancel themselves, and functions of which you only know a rule.",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Number theory",
+   "lectures": [
+    {
+     "id": "ps-2-1",
+     "code": "2.1",
+     "title": "Divisors, primes and Euclid",
+     "blurb": "Read a number by its exponents: divisors, squares, zeros at the end.",
+     "mins": 50
+    },
+    {
+     "id": "ps-2-2",
+     "code": "2.2",
+     "title": "Remainders of powers",
+     "blurb": "Fermat, Euler, inverses and the Chinese remainder theorem.",
+     "mins": 55
+    },
+    {
+     "id": "ps-2-3",
+     "code": "2.3",
+     "title": "Equations in whole numbers",
+     "blurb": "Factorise, squeeze or look at remainders until only a few candidates are left.",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

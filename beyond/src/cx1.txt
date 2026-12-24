@@ -1,0 +1,534 @@
+# Fresh Beyond, Complex Numbers and Symmetry, topics 1 and 2: complex functions, integrals round a loop, residues, Möbius maps.
+== cx-1-1
+S: Everybody learns that $i^2=-1$ and wonders what that can mean. Here is the answer in one line: $i$ is a quarter turn. Two quarter turns are a half turn, and a half turn is $-1$. Everything else grows out of that.
+<<<
+## A number with a direction
+Draw $a+bi$ as the point $(a,b)$, or as the arrow from 0 to it. Its length is $|z|=\sqrt{a^2+b^2}$, and its angle to the right is called the argument.
+!def Polar form | $z=r(\cos\theta+i\sin\theta)$ with the length $r=|z|$ and the angle $\theta=\arg z$. Angles that differ by $2\pi$ give the same number.
+Adding is easy: put one arrow behind the other. Multiplying is where it gets good.
+!thm Multiplying is turning and stretching | $|zw|=|z|\,|w|$ and $\arg(zw)=\arg z+\arg w$. So multiplying by $w$ turns the whole plane by $\arg w$ and stretches it by $|w|$.
+### Why it is true: two old friends
+Multiply out $(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)$. The real part is $\cos\alpha\cos\beta-\sin\alpha\sin\beta=\cos(\alpha+\beta)$, the other is $\sin\alpha\cos\beta+\cos\alpha\sin\beta=\sin(\alpha+\beta)$. The two addition formulas you once had to learn by heart are one single fact: **turns add up**.
+!fig {"t":"cplane","h":420,"w":470,"hh":360,"R":2.4,"mul":{"by":[0.7,1]},"play":1,"end":4} | Every point of the F is multiplied by the same number $w$. The F is turned and enlarged, and it stays an F.
+### Worked example 1: one multiplication, two ways
+Find $(1+i)(\sqrt3+i)$.
+Step 1. Multiply out: $\sqrt3-1+(\sqrt3+1)i$.
+Step 2. With arrows: $1+i$ has length $\sqrt2$ and angle $45°$, $\sqrt3+i$ has length 2 and angle $30°$. The product has length $2\sqrt2$ and angle $75°$.
+Step 3. Compare: $\cos75°=\frac{\sqrt3-1}{2\sqrt2}$. You have just found an exact value, for free.
+## Euler's formula
+!thm Euler | $$e^{i\theta}=\cos\theta+i\sin\theta.$$ So every number is $z=re^{i\theta}$, and $e^{i\pi}=-1$.
+### Why it is true: a point that always turns left
+Let a point move so that $z'=iz$ and start at 1. Its velocity is always its own position, turned by a quarter. So it never gets nearer or further away: it runs round the unit circle with speed 1. After the time $\theta$ it has covered the angle $\theta$, so it is at $\cos\theta+i\sin\theta$. But the solution of $z'=iz$, $z(0)=1$ is also $e^{i\theta}$. Both describe the same point.
+### Worked example 2: a big power
+Find $(1+i)^{20}$.
+Step 1. Length: $(\sqrt2)^{20}=2^{10}=1024$.
+Step 2. Angle: $20\cdot45°=900°=2\cdot360°+180°$.
+Step 3. So $(1+i)^{20}=-1024$. Try that by multiplying out.
+### Worked example 3: a formula you never have to learn again
+Step 1. $(\cos\theta+i\sin\theta)^3=\cos3\theta+i\sin3\theta$, because three turns by $\theta$ make one by $3\theta$.
+Step 2. Multiply out the left side and take the real part: $\cos^3\theta-3\cos\theta\sin^2\theta$.
+Step 3. With $\sin^2\theta=1-\cos^2\theta$: $\cos3\theta=4\cos^3\theta-3\cos\theta$.
+!fig {"t":"cplane","h":420,"w":470,"hh":360,"R":1.5,"pow":{"z":[0.72,0.56],"n":16,"lab":1},"play":1,"end":13} | The powers of one number $z$ with $|z|<1$. Every step turns by the same angle and shrinks by the same factor, so they run into 0 on a spiral.
+## Roots of unity
+Which numbers satisfy $z^n=1$? The length must be 1, and $n$ times the angle must be a whole number of turns.
+!thm Roots of unity | $z^n=1$ has exactly $n$ solutions, $e^{2\pi ik/n}$ for $k=0,\dots,n-1$. They are the corners of a regular $n$-gon. For $n\ge2$ their sum is 0.
+### Proof
+Lengths and angles give the list. The $n$-gon goes over into itself when you turn it by $\frac{2\pi}n$. So the sum $S$ of its corners must stay the same: $e^{2\pi i/n}S=S$. As $e^{2\pi i/n}\ne1$, only $S=0$ is left.
+!fig {"t":"cplane","h":420,"w":470,"hh":360,"R":1.4,"nth":7,"play":1,"end":7} | The seven solutions of $z^7=1$.
+### Worked example 4: the cube roots of $8i$
+Step 1. $8i$ has length 8 and angle $90°$.
+Step 2. So the roots have length 2, and the angles $30°$, $150°$, $270°$.
+Step 3. That is $\sqrt3+i$, $-\sqrt3+i$ and $-2i$. Their sum is 0, as it should be.
+!warn $\sqrt{a}\sqrt{b}=\sqrt{ab}$ is wrong as soon as negative numbers join in: $\sqrt{-1}\sqrt{-1}=-1$, but $\sqrt{(-1)(-1)}=1$. A root always has several values, and you may not switch between them in the middle of a calculation.
+### Going deeper: why the numbers stop here
+You could hope for numbers with three parts, for turning space. Hamilton looked for them for more than ten years. There are none. In 1843, on a walk along a canal in Dublin, he saw that you need **four** parts, and that you must give up $ab=ba$. That is no accident: turns in space really do depend on their order. Take a book, turn it forwards and then to the left, and then try it the other way round. His quaternions steer spacecraft and computer games today.
+!exam Powers, roots and products: polar form. Sums: $a+bi$. Most mistakes come from the wrong choice.
+>>>
+F: |zw|=|z||w|,\ \arg(zw)=\arg z+\arg w :: multiplying turns and stretches
+F: e^{i\theta}=\cos\theta+i\sin\theta :: Euler's formula
+F: z^n=1:\ z=e^{2\pi ik/n} :: roots of unity
+F: z\bar z=|z|^2 :: a number times its mirror image
+W: Taking $\arctan\frac ba$ without a look at the picture. $-1-i$ has the angle $225°$, not $45°$.
+W: Giving only one $n$-th root. There are always $n$ of them.
+W: Forgetting that angles count only up to $360°$.
+N: [1] Find $|3+4i|$. = 5 ~ 0
+N: [1] Find the angle of $-1+i$ in degrees, between $0°$ and $360°$. = 135 ~ 0
+N: [1] $|z|=3$ and $|w|=4$. Find $|zw|$. = 12 ~ 0
+N: [2] Find the real part of $(1+i)^8$. = 16 ~ 0
+N: [2] Find the real part of $\left(\frac{\sqrt3}2+\frac i2\right)^{12}$. = 1 ~ 0
+N: [2] Find $\left|\frac{3+4i}{1-2i}\right|^2$. = 5 ~ 0
+N: [2] What is the smallest $n\ge1$ for which $\left(\frac{1+i}{\sqrt2}\right)^n=1$? = 8 ~ 0
+N: [2] How many of the 12 solutions of $z^{12}=1$ are real? = 2 ~ 0
+N: [3] Find $\cos20°\cos40°\cos80°$. = 0.125 ~ 0.0005
+N: [3] $w=e^{2\pi i/5}$. Find $(1-w)(1-w^2)(1-w^3)(1-w^4)$. = 5 ~ 0
+N: [3] $z+\frac1z=1$. Find $z^{100}+\frac1{z^{100}}$. = -1 ~ 0
+C: [1] What does multiplying by $i$ do? | It flips the plane | *It turns by a quarter to the left | It turns by a half | It moves one step up | $i$ has length 1 and angle $90°$.
+C: [1] $e^{i\pi}$ is | $1$ | *$-1$ | $i$ | about $22.1i$ | Half a turn round the unit circle.
+C: [2] $z$ has length 0.9. Then the powers $z^n$ | run away to infinity | *spiral into 0 | stay on a circle | come back to 1 | The lengths are $0.9^n$.
+C: [2] The product $z\bar z$ is | always imaginary | *always real and not negative | always 1 | $z^2$ | The angles cancel, the lengths multiply.
+C: [3] The points $a,b,c$ form an equilateral triangle, counted anticlockwise. Then $c-a$ is | $i(b-a)$ | *$e^{i\pi/3}(b-a)$ | $e^{2\pi i/3}(b-a)$ | $-(b-a)$ | From $a$ you see $c$ turned by $60°$ against $b$, at the same distance.
+X: [2] Find the real part of $\frac1{1+ix}$ for real $x$. = 1/(1+x^2)
+X: [2] Let $x=\cos t$. Write $\cos4t$ in terms of $x$. = 8*x^4-8*x^2+1
+Q: [3] Show that $|z+w|^2+|z-w|^2=2|z|^2+2|w|^2$, and say what this means for a parallelogram.
++ $|z+w|^2=(z+w)(\bar z+\bar w)$ :: \bar|conjugate|times
++ the mixed parts cancel :: cancel|mixed|z\bar w
++ the two diagonals and the four sides :: diagonal|sides
+A: $|z+w|^2=(z+w)(\bar z+\bar w)=|z|^2+|w|^2+z\bar w+\bar zw$ and $|z-w|^2=|z|^2+|w|^2-z\bar w-\bar zw$. In the sum the mixed parts cancel, and $2|z|^2+2|w|^2$ is left. In the parallelogram with the sides $z$ and $w$, the diagonals are $z+w$ and $z-w$. So the squares of the two diagonals add up to the squares of all four sides.
+Q: [4] Show that $\cos\theta+\cos3\theta+\cos5\theta+\dots+\cos(2n-1)\theta=\frac{\sin2n\theta}{2\sin\theta}$.
++ real part of a sum of $e^{i(2k-1)\theta}$ :: real part|Re|e^{i
++ geometric series :: geometric|series|\frac{e
++ $e^{i\alpha}-1$ split as $e^{i\alpha/2}\cdot2i\sin\frac\alpha2$ :: 2i\sin|\sin
++ result :: 2\sin\theta|\sin2n
+A: The sum is the real part of $\sum_{k=1}^ne^{i(2k-1)\theta}=e^{i\theta}\frac{e^{2in\theta}-1}{e^{2i\theta}-1}$, a geometric series. Now $e^{2in\theta}-1=e^{in\theta}\cdot2i\sin n\theta$ and $e^{2i\theta}-1=e^{i\theta}\cdot2i\sin\theta$. So the sum is $e^{in\theta}\frac{\sin n\theta}{\sin\theta}$, and its real part is $\frac{\cos n\theta\sin n\theta}{\sin\theta}=\frac{\sin2n\theta}{2\sin\theta}$.
+Q: [5] On the sides of any quadrilateral, squares are drawn outwards. Show that the two lines joining the centres of opposite squares are equally long and at right angles.
++ corners $a,b,c,d$ and centre $p=\frac{a+b}2\pm i\frac{b-a}2$ :: centre|center|\frac{a+b}|i
++ the same for the others :: q=|other|same way|similar
++ $r-p$ and $s-q$ :: r-p|difference|minus
++ one is $\pm i$ times the other :: i times|\pm i|=i(|=-i(|quarter
+A: Let the corners be $a,b,c,d$, anticlockwise. Outwards from the side $ab$ is $-i(b-a)$, so the centre of its square is $p=\frac{a+b}2-i\frac{b-a}2$. In the same way $q=\frac{b+c}2-i\frac{c-b}2$, $r=\frac{c+d}2-i\frac{d-c}2$ and $s=\frac{d+a}2-i\frac{a-d}2$. Then $2(r-p)=(c+d-a-b)-i(d-c-b+a)$ and $2(s-q)=(d+a-b-c)-i(a-d-c+b)$. Multiply the first by $i$: $i(c+d-a-b)+(d-c-b+a)$. That is exactly $2(s-q)$. So $s-q=i(r-p)$: the same length, and a quarter turn between them. This is Van Aubel's theorem.
+
+== cx-1-2
+S: The graph of an ordinary function is a line on paper. A complex function takes a point of the plane to a point of the plane, so its graph would need four dimensions. We do not have them. But we have colours.
+<<<
+## Paint every point with its value
+Every point $z$ gets a colour that tells you the **value** $f(z)$. The angle of the value is the hue: gold for positive numbers, green for $i$, blue for negative ones, violet for $-i$. The size shows in rings: at every edge from dark to bright the size has doubled.
+!fig {"t":"colour","h":420,"w":440,"hh":340,"f":"id","key":1,"cx":440} | The plane itself, $f(z)=z$. Round 0 every colour comes by once. The small wheel shows what the colours mean.
+Read this picture well. At 0 all colours meet, for only 0 has no angle. A point where all colours meet is a **zero**, or something wilder.
+!lab colour
+## Zeros and poles
+!def Zero and pole | $f$ has a **zero of order** $n$ at $a$ if near $a$ it behaves like $c\,(z-a)^n$, with $c\neq0$. It has a **pole of order** $n$ if it behaves like $\frac c{(z-a)^n}$: the values run to infinity.
+Round a zero of order $n$ every colour comes by $n$ times, in the same order as in the wheel. Round a pole it is $n$ times too, but **backwards**, because $\frac1z$ has the angle $-\theta$.
+!fig {"t":"colour","h":420,"w":560,"hh":340,"span":5,"seq":[{"f":"unity","p":3,"lab":"z³ − 1: three zeros"},{"f":"rat","p":{"z":[[1,0],[-1,0]],"p":[[0,1],[0,-1]]},"lab":"(z² − 1) / (z² + 1): two zeros, two poles","t":3}],"play":1,"end":5} | Look for the points where all the colours meet, and check in which direction they go round.
+### Worked example 1: reading a picture
+In a picture, two points have all colours in the usual direction, one of them twice over. A third point has them backwards, once.
+Step 1. So there is a simple zero, a double zero and a simple pole.
+Step 2. If that is all, $f(z)=c\,\frac{(z-a)(z-b)^2}{z-p}$.
+Step 3. Far out $f$ behaves like $cz^2$. So round the edge of the picture every colour comes by $1+2-1=2$ times.
+## Counting without solving
+What you did in step 3 always works.
+!thm Argument principle | Walk once round a closed loop, anticlockwise. Then $f(z)$ turns round 0 exactly $N-P$ times: the number of zeros inside minus the number of poles inside, each counted with its order.
+### Why it is true: turns add up
+For $f(z)=c\,\frac{(z-a_1)\cdots}{(z-p_1)\cdots}$ the angle of $f$ is the sum of the angles of the factors above minus those below. Walk round the loop. The arrow from $a_1$ to $z$ makes one full turn if $a_1$ is inside, and comes back without a turn if it is outside. So each zero inside gives $+1$, each pole $-1$. For other functions the same follows from the residue theorem in lecture 2.2.
+!fig {"t":"loop","h":400,"w":540,"f":"rat","p":{"z":[[0.4,0.3],[-0.5,-0.2]],"p":[]},"r":1.2,"R":1.7,"marks":[{"z":[0.4,0.3],"col":"rose"},{"z":[-0.5,-0.2],"col":"rose"}],"play":1,"end":8} | Left: a walk round two zeros. Right: $f(z)$ goes round 0 twice.
+### Worked example 2: how many zeros inside?
+How many solutions does $z^5+3z+1=0$ have with $|z|<1$?
+Step 1. On the circle $|z|=1$ the part $3z$ has length 3, and the rest $|z^5+1|\le2$ is smaller.
+Step 2. Think of a dog on a lead of 2 m, and a person who walks round a tree at a distance of 3 m. The dog goes round the tree just as often as the person.
+Step 3. $3z$ goes round once. So $f$ does too, and there is exactly **one** solution inside. (This is called Rouché's theorem.)
+Step 4. On $|z|=2$ the part $z^5$ wins: $32>7$. So all five solutions lie in $|z|<2$.
+## The fundamental theorem of algebra
+!thm Every polynomial has a root | A polynomial of degree $n\ge1$ has exactly $n$ complex zeros, counted with their order.
+### Why it is true: the lead again
+On a very big circle, $z^n$ is larger than all the rest of $p(z)$ together. So $p$ goes round 0 exactly $n$ times, like $z^n$. By the argument principle there are $n$ zeros inside.
+### Worked example 3: how big is big enough?
+For $z^3-2z+5$, find a circle that contains all the zeros.
+Step 1. We need $|z|^3>2|z|+5$.
+Step 2. With $|z|=2$: $8<9$. Not enough. With $|z|=2.1$: $9.26>9.2$. That is enough.
+Step 3. So all three zeros lie in $|z|<2.1$. (In truth the largest has the length 2.09.)
+## Points that are worse than poles
+!fig {"t":"colour","h":420,"w":560,"hh":340,"span":1,"f":"ess"} | $f(z)=e^{1/z}$ near 0. From the right it races to infinity, from the left to 0, and from above and below it spins.
+At 0, $e^{1/z}$ has an **essential singularity**. Picard proved in 1879: however close you look, the function takes **every** value there infinitely often, with at most one exception. Here the exception is 0.
+### Worked example 4: find one of these points
+Where near 0 is $e^{1/z}=i$?
+Step 1. $\frac1z=i\left(\frac\pi2+2\pi k\right)$ for whole numbers $k$.
+Step 2. So $z=\frac{-i}{\pi/2+2\pi k}$.
+Step 3. For $k=100$: $|z|\approx0.0016$. For larger $k$ you come as close as you like.
+!warn A dark spot is not yet a zero. Only where **all** the colours meet, the value is really 0.
+!exam To count zeros in a disc: find the largest part on its edge. If it is larger than all the others together, the function has just as many zeros inside as that part.
+>>>
+F: N-P=\text{turns of }f(z)\text{ round }0 :: argument principle
+F: |g|<|f|\text{ on the loop: }f,\,f+g\text{ have equally many zeros inside} :: Rouché
+F: f\sim c(z-a)^n :: zero of order n
+F: f\sim\dfrac c{(z-a)^n} :: pole of order n
+W: Counting a double zero only once.
+W: Reading the direction the wrong way round. Poles turn backwards.
+W: Using Rouché with parts that are equal in size somewhere on the loop.
+N: [1] $f(z)=z^4(z-1)$. How often does $f(z)$ go round 0 when $z$ walks once round $|z|=\frac12$? = 4 ~ 0
+N: [1] $f(z)=\frac{(z-1)^2}{z^3}$. How often does $f(z)$ go round 0 when $z$ walks round $|z|=2$? = -1 ~ 0
+N: [1] How many zeros does $z^7-5z^3+12$ have in the whole plane, counted with order? = 7 ~ 0
+N: [2] How many zeros of $z^7-5z^3+1$ satisfy $|z|<1$? = 3 ~ 0
+N: [2] How many zeros of $z^4+6z+3$ satisfy $|z|<2$? = 4 ~ 0
+N: [2] How many zeros of $z^4+6z+3$ satisfy $1<|z|<2$? = 3 ~ 0
+N: [2] How many zeros does $\sin z$ have with $|z|<10$? = 7 ~ 0
+N: [2] In a picture, a point has every colour three times, backwards. What is the order of the pole? = 3 ~ 0
+N: [3] How many zeros of $e^z-4z^2$ satisfy $|z|<1$? = 2 ~ 0
+N: [3] How many solutions of $z^6+z+1=0$ have a positive real part and a positive imaginary part? = 1 ~ 0
+N: [3] $e^{1/z}=-1$. What is the largest possible $|z|$, to 4 decimal places? = 0.3183 ~ 0.0002
+C: [1] In the colour picture, a point where all colours meet and go round in the usual direction is | a pole | *a zero | a maximum | a corner | Near it $f$ behaves like $(z-a)^n$.
+C: [1] The picture of $e^z$ has | one zero | infinitely many zeros | *no zeros | one pole | $|e^z|=e^x>0$.
+C: [2] $f$ goes round 0 minus twice. Inside the loop there are | two zeros | *two more poles than zeros | exactly two poles | no zeros | Only the difference can be read off.
+C: [2] The picture of $z^2$ and of $\frac1{z^2}$ differ | not at all | only in the brightness | *in the order of the colours round 0 | only far from 0 | One goes round twice forwards, the other twice backwards.
+C: [3] Why can a nonconstant polynomial never have a largest $|p(z)|$ on the whole plane, but still a smallest one? | It can have both | *It grows on all sides, and its smallest value is 0 | It has poles | Only for even degree | Far out $z^n$ wins, and a zero exists.
+X: [2] Find a polynomial with leading coefficient 1, a double zero at 0 and simple zeros at $i$ and $-i$. (in x, for z) = x^2*(x^2+1)
+X: [2] $f(z)=\frac{z-a}{1-az}$ with real $a$. Find $f(x)$ at $x=1$. (in a) = 1
+Q: [3] Use Rouché's theorem to show that $z^4+6z+3$ has exactly one zero with $|z|<1$.
++ on $|z|=1$: $|6z|=6$ :: 6
++ $|z^4+3|\le4$ :: 4|\le4|1+3
++ so as many zeros inside as $6z$ :: same|as many|equally|6z
++ $6z$ has one :: one|1
+A: On $|z|=1$ we have $|6z|=6$ and $|z^4+3|\le1+3=4<6$. So by Rouché $z^4+6z+3$ has just as many zeros in $|z|<1$ as $6z$, and $6z$ has exactly one, at 0.
+Q: [4] Explain with the picture of the dog on a lead why Rouché's theorem is true.
++ $f(z)$ is the person, $f(z)+g(z)$ the dog, 0 the tree :: person|dog|tree
++ the lead is $|g|$, shorter than the distance to the tree $|f|$ :: lead|shorter|<|smaller
++ the lead never reaches across the tree, so equal turns :: same number|equal|as often|turns
++ argument principle :: argument principle|zeros
+A: Let $f(z)$ be the place of a person, $f(z)+g(z)$ the place of the dog, and 0 a tree. The lead has the length $|g(z)|$, and that is always shorter than the distance $|f(z)|$ from the person to the tree. So the tree is never between person and dog, and the angle between them, seen from the tree, always stays below $90°$. When $z$ has gone round the loop, both are back where they started, and the dog has gone round the tree exactly as often as the person. By the argument principle $f$ and $f+g$ have equally many zeros inside (neither has poles).
+Q: [5] Let $p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$ with $|a_{n-1}|+\dots+|a_0|<1$. Show that all $n$ zeros lie in $|z|<1$, and give an example in which the sum is exactly 1 and a zero lies on $|z|=1$.
++ on $|z|=1$: rest $\le\sum|a_k|<1=|z^n|$ :: rest|<1|\sum
++ Rouché with $z^n$ :: Rouch|z^n
++ $n$ zeros inside, so all :: all|n zeros
++ example like $z-1$ or $z^2-1$ :: z-1|z^n-1|z^2-1
+A: On $|z|=1$ the length of $a_{n-1}z^{n-1}+\dots+a_0$ is at most $|a_{n-1}|+\dots+|a_0|<1=|z^n|$. So by Rouché $p$ has as many zeros in $|z|<1$ as $z^n$, that is $n$. A polynomial of degree $n$ has no more than that. For the sum 1 it can go wrong: $z^n-1$ has all its zeros on $|z|=1$.
+
+== cx-1-3
+S: Take a grid of tiny squares, and let a function move every point. In most cases you get a grid of tiny parallelograms. But some functions leave the squares as squares, everywhere. They draw maps for sailors, and they have designed wings.
+<<<
+## The derivative, again
+$f'(a)$ is defined just as in school: $f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h$. But now $h$ is a complex number, and it may come from **every direction**. The limit must always be the same.
+What does that mean? Close to $a$ we have
+$$f(a+h)\approx f(a)+f'(a)\cdot h.$$
+And you know what multiplying by a number does: it turns and stretches. So near $a$, the function turns everything by the angle of $f'(a)$ and stretches it by $|f'(a)|$. A tiny square stays a square.
+!thm Angles stay | If $f$ has a derivative at $a$ and $f'(a)\ne0$, then two curves that cross at $a$ under some angle are mapped to curves that cross under the same angle, in the same direction. Such maps are called **conformal**.
+!fig {"t":"cmap","h":440,"w":560,"hh":370,"f":"sq","x":[0,1.7],"y":[0,1.7],"st":0.2,"R":3.2,"play":1,"end":5} | $f(z)=z^2$ carries a quarter of the plane onto a half. All the lines still cross at right angles. Only at 0, where $f'(0)=0$, the angle is doubled.
+!lab mapper
+### Worked example 1: how much is it turned?
+$f(z)=z^2$ at $a=1+i$.
+Step 1. $f'(a)=2a=2+2i$.
+Step 2. Its length is $2\sqrt2\approx2.83$ and its angle $45°$.
+Step 3. So a tiny square at $1+i$ is turned by $45°$ and gets $2.83$ times as long, and 8 times as large in area.
+## The test
+Write $f=u+iv$, with $z=x+iy$. Come once from the right ($h$ real) and once from above ($h=ik$):
+$$f'=u_x+iv_x\qquad\text{and}\qquad f'=\frac{u_y+iv_y}i=v_y-iu_y.$$
+Both must be equal.
+!thm Cauchy–Riemann equations | $f=u+iv$ has a complex derivative exactly if $u_x=v_y$ and $u_y=-v_x$ (with continuous partial derivatives). A function that has one everywhere in a region is called **analytic** there.
+### Worked example 2: allowed or not?
+Step 1. $z^2=x^2-y^2+2ixy$: $u_x=2x=v_y$ and $u_y=-2y=-v_x$. Allowed.
+Step 2. $\bar z=x-iy$: $u_x=1$, but $v_y=-1$. Not allowed, at no point at all. It flips the plane, and a flip is not a turn.
+Step 3. $|z|^2=x^2+y^2$: $u_x=2x$, $v_y=0$. Only at the one point 0.
+!key Polynomials, $e^z$, $\sin z$ and everything you build from them by adding, multiplying, dividing and putting into each other is analytic, with the rules of differentiation you know. But no $\bar z$, no $|z|$, no real part.
+### Going deeper: every analytic function solves the heat problem
+Differentiate the equations once more: $u_{xx}=v_{yx}=v_{xy}=-u_{yy}$. So $u_{xx}+u_{yy}=0$, and the same holds for $v$. This is **Laplace's equation**. A metal plate whose edge is kept at fixed temperatures ends up with exactly such a $u$. So do electric fields between plates, and still water flowing round a stone. Every analytic function is the solution of such a problem, twice.
+## A flow round a stone
+!def Joukowski's function | $J(z)=z+\frac1z$. It turns the unit circle into the straight piece from $-2$ to $2$, and the outside of the circle into everything else.
+### Worked example 3: what becomes of a circle?
+Step 1. Put in $z=re^{i\theta}$: $J=\left(r+\frac1r\right)\cos\theta+i\left(r-\frac1r\right)\sin\theta$.
+Step 2. For $r=1$ this is $2\cos\theta$: the piece from $-2$ to 2, there and back.
+Step 3. For $r=2$ it is an ellipse with the half axes $2.5$ and $1.5$.
+Now shift the circle a little, so that it still runs through $z=1$ but contains $-1$. At $z=1$ is $J'(1)=1-1=0$. There the angles double, and the smooth circle gets a sharp edge at the back. It has become a wing.
+!fig {"t":"cmap","h":440,"w":600,"hh":370,"f":"jouk","polar":1,"rmax":2.6,"rings":8,"R":3,"circ":[{"c":[-0.1,0.12],"r":1.1065}],"play":1,"end":6} | A circle through $z=1$ and its picture under $z+\frac1z$. The flow of air round a circle is known exactly. The function carries it over to the wing.
+### Worked example 4: how the sailors did it
+The logarithm carries circles round 0 to vertical lines, and rays to horizontal ones.
+Step 1. $\log(re^{i\theta})=\ln r+i\theta$.
+Step 2. First take the globe to the plane by shining from the pole (lecture 2.3). Its circles of latitude become circles round 0, its meridians become rays.
+Step 3. Then take the logarithm, and turn it by a quarter. You get a rectangle with a square grid. This is Mercator's map of 1569. All angles are right, and so a ship with a fixed compass course sails along a straight line.
+Step 4. The price: the stretching is $\frac1{\cos\varphi}$ at latitude $\varphi$. At $60°$ everything is twice as long, so 4 times as large. Greenland looks as big as Africa. In truth Africa is 14 times larger.
+!warn "Conformal" does not mean that shapes stay. Only very small ones do. Larger ones are bent, because the stretching is different from place to place.
+!exam If a question asks whether $f$ is analytic, look for $\bar z$, $|z|$, $\text{Re}\,z$ first. If one of them is really in there, the answer is no.
+>>>
+F: f(a+h)\approx f(a)+f'(a)h :: the derivative turns and stretches
+F: u_x=v_y,\ u_y=-v_x :: Cauchy–Riemann
+F: u_{xx}+u_{yy}=0 :: real and imaginary part of an analytic function
+F: |f'(a)|^2 :: how much areas grow near a
+W: Thinking that differentiable in $x$ and in $y$ is enough. $\bar z$ is, and has no complex derivative.
+W: Forgetting that angles are not kept where $f'=0$.
+W: Mixing up the sign: $u_y=-v_x$, not $+v_x$.
+N: [1] $f(z)=z^3$. Find $|f'(2i)|$. = 12 ~ 0
+N: [1] $f(z)=z^2$. By how many degrees is a small square at $a=i$ turned? = 90 ~ 0
+N: [1] $f(z)=e^z$. How many times as large is a small area at $z=0$ afterwards? = 1 ~ 0
+N: [2] $f(z)=z^2$. How many times as large is a small area at $z=2+i$ afterwards? = 20 ~ 0
+N: [2] $u=x^2-y^2+3x$ and $v=2xy+cy$ belong to an analytic function. Find $c$. = 3 ~ 0
+N: [2] $u=x^3+axy^2$ solves Laplace's equation. Find $a$. = -3 ~ 0
+N: [2] $J(z)=z+\frac1z$ carries the circle $|z|=3$ to an ellipse. Find the longer half axis, to 2 decimal places. = 3.33 ~ 0.004
+N: [2] $f(z)=\frac1z$. By how many degrees (between 0 and 360) is a small figure at $a=1+i$ turned? = 90 ~ 0
+N: [3] By which factor does Mercator's map enlarge areas at $45°$ latitude, compared with the equator? = 2 ~ 0
+N: [3] At how many points is $J'(z)=1-\frac1{z^2}$ equal to 0? = 2 ~ 0
+N: [3] The lines $y=x$ and $y=0$ cross at 0. Under which angle, in degrees, do their pictures cross under $f(z)=z^3$? = 135 ~ 0
+C: [1] Which function has no complex derivative anywhere? | $z^3$ | $e^z$ | *$\bar z$ | $\sin z$ | It flips the plane.
+C: [1] $f'(a)=2i$. Near $a$, small figures are | flipped and doubled | *turned by a quarter and doubled | shifted by $2i$ | only doubled | $2i$ has length 2 and angle $90°$.
+C: [2] Where does $f(z)=z^2-2z$ not keep angles? | At 0 | *At 1 | At 2 | Everywhere it does | $f'(z)=2z-2=0$.
+C: [2] An analytic function takes only real values in a whole region. Then it is | a polynomial | $x$ | *constant | impossible | $v=0$ gives $u_x=u_y=0$.
+C: [3] Why is there no map of the whole Earth with right angles **and** right areas? | Nobody has found one yet | *Then all small lengths would be right, and a sphere is curved | Because of the poles | There is one, the Mercator map | Stretching by 1 in all directions would mean a flat Earth.
+X: [2] Find the imaginary part $v$, with $v(0,0)=0$, that belongs to $u=x^2-y^2$. (in x,y) = 2*x*y
+X: [2] $f(z)=e^z$ with $z=x+iy$. Find the real part. (in x,y) = exp(x)*cos(y)
+Q: [3] Show that $e^z=e^x(\cos y+i\sin y)$ satisfies the Cauchy–Riemann equations, and find its derivative.
++ $u=e^x\cos y$, $v=e^x\sin y$ :: e^x\cos|e^x cos
++ $u_x=v_y=e^x\cos y$ :: u_x|v_y
++ $u_y=-v_x=-e^x\sin y$ :: u_y|-v_x
++ $f'=u_x+iv_x=e^z$ :: e^z
+A: $u=e^x\cos y$ and $v=e^x\sin y$. Then $u_x=e^x\cos y=v_y$ and $u_y=-e^x\sin y=-v_x$. The partial derivatives are continuous, so $f$ is analytic, and $f'=u_x+iv_x=e^x\cos y+ie^x\sin y=e^z$. The exponential function is its own derivative here too.
+Q: [4] Show that an analytic function with constant length, $|f|=c$, is itself constant (in a connected region).
++ $u^2+v^2=c^2$ differentiated :: uu_x|u u_x|differentiat
++ Cauchy–Riemann put in :: Cauchy|-v_x|v_y
++ determinant $u^2+v^2$ :: u^2+v^2|determinant
++ so all derivatives 0 (or $c=0$) :: =0|zero
+A: If $c=0$, then $f=0$. Otherwise differentiate $u^2+v^2=c^2$: $uu_x+vv_x=0$ and $uu_y+vv_y=0$. With $u_y=-v_x$ and $v_y=u_x$ the second one becomes $-uv_x+vu_x=0$. These are two linear equations for $u_x$ and $v_x$, with the determinant $\pm(u^2+v^2)=\pm c^2\neq0$. So $u_x=v_x=0$, and then $u_y=v_y=0$ too. So $f$ is constant. In pictures: a small square cannot be mapped to a small square on a thin circle line.
+Q: [4] A flow round a unit circle is described by $W(z)=z+\frac1z$. Its stream lines are the lines on which the imaginary part of $W$ is constant. Show that the unit circle and the real axis outside it are stream lines, and find where the flow stands still.
++ imaginary part $\left(r-\tfrac1r\right)\sin\theta$ :: \sin\theta|sin
++ $r=1$: 0 :: r=1|circle
++ $\theta=0,\pi$: 0 :: axis|\theta=0|y=0
++ $W'=0$ at $z=\pm1$ :: \pm1|1 and -1|z^2=1
+A: With $z=re^{i\theta}$ the imaginary part of $W$ is $\left(r-\frac1r\right)\sin\theta$. It is 0 for $r=1$, so on the whole circle, and for $\theta=0$ and $\theta=\pi$, so on the real axis. The water comes along the axis, divides, and runs round the circle. The velocity has the length $|W'|=\left|1-\frac1{z^2}\right|$, and that is 0 at $z=\pm1$, at the front and at the back of the stone.
+
+== cx-2-1
+S: Integrate a function along a path that ends where it began. You would expect that something comes out. For analytic functions nothing does. Never. And from this one zero follows nearly everything else, even how to know a function inside a circle when you only see its edge.
+<<<
+## Adding up along a path
+!def Path integral | $\int_\gamma f(z)\,dz$: cut the path $\gamma$ into tiny steps $dz$, multiply each by $f(z)$, and add up all the arrows. With $z(t)$ for $a\le t\le b$ that is $\int_a^bf(z(t))\,z'(t)\,dt$.
+Each part $f(z)\,dz$ is an arrow, turned and stretched by $f(z)$. The integral puts all these arrows one behind the other.
+### Worked example 1: $\bar z$ round the unit circle
+Step 1. $z=e^{it}$, so $dz=ie^{it}dt$ and $\bar z=e^{-it}$.
+Step 2. $\int_0^{2\pi}e^{-it}\,ie^{it}\,dt=\int_0^{2\pi}i\,dt=2\pi i$.
+Step 3. In general $\oint\bar z\,dz=2i\cdot$ area. So $\bar z$ measures areas. It is not analytic, remember.
+### Worked example 2: the most important integral of all
+Find $\oint z^n\,dz$ round the unit circle, for every whole number $n$.
+Step 1. $\int_0^{2\pi}e^{int}\,ie^{it}\,dt=i\int_0^{2\pi}e^{i(n+1)t}\,dt$.
+Step 2. For $n\neq-1$ the arrows $e^{i(n+1)t}$ go round a whole number of times and cancel: 0.
+Step 3. For $n=-1$ every arrow is 1: $\oint\frac{dz}z=2\pi i$.
+!key $\oint z^n\,dz=0$ for all $n$, with a single exception: $\oint\frac{dz}z=2\pi i$.
+!fig {"t":"loop","h":400,"w":540,"int":1,"f":"inv","r":1,"R":1.7,"marks":[{"z":[0,0],"col":"rose"}],"play":1,"end":8} | $\frac1z$ round the pole. Every small step points the same way, straight up. In the end $2\pi i$ is there.
+!fig {"t":"loop","h":400,"w":540,"int":1,"f":"inv","c":[1.1,0.4],"r":0.7,"R":1.9,"marks":[{"z":[0,0],"col":"rose"}],"play":1,"end":8} | The same function on a loop that does not go round 0. The sum wanders off and comes home: 0.
+## Cauchy's theorem
+!thm Cauchy | If $f$ is analytic on a loop and everywhere inside it, then $\oint f(z)\,dz=0$.
+### Why it is true: tiny squares
+Cut the inside into tiny squares and go round each one anticlockwise. Every inner edge is used twice, in opposite directions, and cancels. So the big integral is the sum of all the small ones. In a tiny square at $a$ is $f(z)\approx f(a)+f'(a)(z-a)$. A constant and a linear function give exactly 0 round any closed loop, since they are the derivatives of $f(a)z$ and $\frac12f'(a)(z-a)^2$. The mistake for a square with the side $\varepsilon$ is much smaller than its area $\varepsilon^2$. There are about $\frac1{\varepsilon^2}$ squares. So the total mistake goes to 0, and the integral was 0 all the time.
+!thm You may bend the path | As long as you do not cross a point where $f$ is not analytic, you can pull a path about like a rubber band. The integral stays the same.
+### Worked example 3: a square instead of a circle
+Find $\oint\frac{dz}z$ round the square with the corners $\pm1\pm i$.
+Step 1. Between the square and the unit circle $\frac1z$ is analytic. (Only 0 is forbidden.)
+Step 2. So pull the square in until it is the circle.
+Step 3. $2\pi i$. Without a single new integral.
+## Cauchy's integral formula
+!thm The edge knows everything | If $f$ is analytic on and inside a loop, then for every point $a$ inside
+$$f(a)=\frac1{2\pi i}\oint\frac{f(z)}{z-a}\,dz.$$
+### Proof
+Pull the loop together to a tiny circle round $a$. There $f(z)\approx f(a)$, and what is left is $f(a)\oint\frac{dz}{z-a}=f(a)\cdot2\pi i$. The difference is at most $2\pi\cdot\max|f(z)-f(a)|$ on the tiny circle, and that goes to 0.
+Think about what this says. The values on the edge fix every value inside. For ordinary functions that is absurd: you can bend a graph in the middle and leave the ends as they are. Analytic functions are **rigid**.
+### Worked example 4: use it
+Find $\oint\frac{e^z}{z-1}\,dz$ round $|z|=2$, and then round $|z|=\frac12$.
+Step 1. $|z|=2$: the point 1 is inside. $2\pi i\,e^1\approx17.08i$.
+Step 2. $|z|=\frac12$: 1 is outside, and the whole function is analytic inside. 0.
+## What follows from it
+- **The value in the middle is the mean.** Take a circle round $a$: $f(a)=\frac1{2\pi}\int_0^{2\pi}f(a+re^{it})\,dt$. So $|f|$ can never have a peak inside. The largest value is always on the edge (**maximum principle**).
+- **One derivative gives you all of them.** Differentiate under the integral: $f^{(n)}(a)=\frac{n!}{2\pi i}\oint\frac{f(z)}{(z-a)^{n+1}}\,dz$. And $f$ equals its Taylor series.
+- **Liouville.** A function that is analytic on the whole plane and bounded is constant.
+### Proof: Liouville's theorem
+Take a circle with a huge radius $R$ round $a$. If $|f|\le M$ everywhere, then $|f'(a)|=\left|\frac1{2\pi i}\oint\frac{f(z)}{(z-a)^2}\,dz\right|\le\frac1{2\pi}\cdot\frac M{R^2}\cdot2\pi R=\frac MR$. That holds for every $R$. So $f'(a)=0$, at every point.
+!warn $\sin x$ is bounded, and it is not constant. Is Liouville wrong? No: $\sin(iy)=i\sinh y$ grows without limit. You have to look at the whole plane, not only at the real numbers.
+!exam First ask: which bad points lie **inside** the loop? If there are none, write 0 and give the reason.
+>>>
+F: \oint\dfrac{dz}{z-a}=2\pi i :: once round a, anticlockwise
+F: \oint f(z)\,dz=0 :: f analytic on and inside the loop (Cauchy)
+F: f(a)=\dfrac1{2\pi i}\oint\dfrac{f(z)}{z-a}dz :: Cauchy's integral formula
+F: f^{(n)}(a)=\dfrac{n!}{2\pi i}\oint\dfrac{f(z)}{(z-a)^{n+1}}dz :: derivatives from the edge
+W: Writing 0 although there is a pole inside.
+W: Forgetting $dz=ie^{it}dt$ when you put in the circle.
+W: Going round clockwise without changing the sign.
+N: [1] $\oint\frac{dz}z$ round $|z|=5$ is $k\pi i$. Find $k$. = 2 ~ 0
+N: [1] Find $\oint z^3\,dz$ round $|z|=1$. = 0 ~ 0
+N: [1] $\oint\frac{dz}{z-3}$ round $|z|=2$. = 0 ~ 0
+N: [2] $\oint\bar z\,dz$ round $|z|=3$ is $k\pi i$. Find $k$. = 18 ~ 0
+N: [2] $\oint\frac{z^2+1}{z-2}\,dz$ round $|z|=3$ is $k\pi i$. Find $k$. = 10 ~ 0
+N: [2] $\oint\frac{\cos z}z\,dz$ round $|z|=1$ is $k\pi i$. Find $k$. = 2 ~ 0
+N: [2] $f$ is analytic. On the circle $|z|=1$ its real part is $3+\cos t$ at $e^{it}$. Find the real part of $f(0)$. = 3 ~ 0
+N: [2] $\oint\frac{e^{2z}}{z^2}\,dz$ round $|z|=1$ is $k\pi i$. Find $k$. = 4 ~ 0
+N: [3] Find the largest value of $|z^2-1|$ for $|z|\le1$. = 2 ~ 0
+N: [3] $\oint\frac{\sin z}{z^4}\,dz$ round $|z|=1$ is $k\pi i$. Find $k$, to 4 decimal places. = -0.3333 ~ 0.0002
+N: [3] $\int_0^{2\pi}e^{\cos t}\cos(\sin t)\,dt=k\pi$. Find $k$. = 2 ~ 0
+C: [1] $\oint e^z\,dz$ round any closed loop is | $2\pi i$ | $e$ | *0 | depends on the loop | $e^z$ is analytic everywhere.
+C: [1] You go round 0 twice, anticlockwise. $\oint\frac{dz}z$ is | $2\pi i$ | *$4\pi i$ | 0 | $-2\pi i$ | Each round gives $2\pi i$.
+C: [2] Two paths lead from $-1$ to 1, one above 0 and one below. For $\frac1z$ the integrals | are equal | *differ by $2\pi i$ | are both 0 | do not exist | Together they make a loop round 0.
+C: [2] $f$ is analytic and $|f|=1$ on the whole edge of a disc. Then inside | $|f|=1$ | *$|f|\le1$ | $|f|\ge1$ | $f=0$ | Maximum principle.
+C: [3] $f$ is analytic on the whole plane, and its real part is always positive. Then $f$ is | $e^z$ | a polynomial | *constant | impossible | $e^{-f}$ is bounded, so Liouville applies.
+X: [2] $f(z)=z^2$. Find the mean of $f$ over the circle with radius $r$ round $x$ (for real $x$). = x^2
+X: [2] $\frac1{2\pi i}\oint\frac{z^3}{(z-x)^2}\,dz$ round a big circle. Find it. = 3*x^2
+Q: [3] Show from the definition that $\oint(z-a)^{-1}dz=2\pi i$ for a circle of any radius $r$ round $a$.
++ $z=a+re^{it}$ :: re^{it}|a+r
++ $dz=ire^{it}dt$ :: ire|i r e
++ $r$ and $e^{it}$ cancel :: cancel|i\,dt|i dt
++ $2\pi i$ :: 2\pi i
+A: On the circle $z=a+re^{it}$, $dz=ire^{it}\,dt$, for $0\le t\le2\pi$. So $\oint\frac{dz}{z-a}=\int_0^{2\pi}\frac{ire^{it}}{re^{it}}\,dt=\int_0^{2\pi}i\,dt=2\pi i$. The radius cancels, as the rubber band says.
+Q: [4] Use Liouville's theorem to show that every polynomial of degree at least 1 has a zero.
++ suppose not, then $\tfrac1p$ is analytic everywhere :: 1/p|\frac1p|1}{p
++ $|p|\to\infty$, so $\tfrac1p$ is bounded :: bounded|\infty|infinity
++ Liouville: constant :: constant|Liouville
++ contradiction :: contradiction|cannot|impossible|but p is not
+A: Suppose $p(z)\neq0$ for all $z$. Then $\frac1p$ is analytic on the whole plane. Far out $|p(z)|\to\infty$, so $\frac1p\to0$. Inside a big disc $\left|\frac1p\right|$ is continuous and so bounded as well. All in all it is bounded, and by Liouville constant. But then $p$ would be constant, a contradiction.
+Q: [4] Show that if $f$ is analytic on $|z|\le1$ and $f(z)=0$ on the whole circle $|z|=1$, then $f=0$ inside. Why is that not true for ordinary functions of $x$ and $y$?
++ integral formula :: integral formula|\frac1{2\pi i}|Cauchy
++ numerator 0, so $f(a)=0$ :: =0|zero
++ counterexample like $1-x^2-y^2$ :: 1-x^2-y^2|1-r^2|z\bar z
+A: For $|a|<1$ Cauchy's formula gives $f(a)=\frac1{2\pi i}\oint\frac{f(z)}{z-a}\,dz$. On the circle $f(z)=0$, so the integral is 0. For ordinary functions it is wrong: $1-x^2-y^2$ is 0 on the circle and 1 in the middle. But it is $1-z\bar z$, and that is not analytic.
+
+== cx-2-2
+S: A loop through the plane, a few poles inside, and the integral is a simple sum. That sounds like a game. Yet with it you can work out integrals over real numbers on which every other method breaks down.
+<<<
+## What is left over
+Near a pole $a$ you can write $f$ as a series that also has negative powers, a **Laurent series**:
+$$f(z)=\dots+\frac{c_{-2}}{(z-a)^2}+\frac{c_{-1}}{z-a}+c_0+c_1(z-a)+\dots$$
+Integrate round $a$. You know from the last lecture that every power gives 0, except one: $\frac1{z-a}$ gives $2\pi i$. So of the whole series only the number $c_{-1}$ is left. That is why it is called the **residue**, what is left over.
+!def Residue | $\text{Res}_a f=c_{-1}$, the coefficient of $\frac1{z-a}$.
+!thm Residue theorem | $$\oint f(z)\,dz=2\pi i\cdot(\text{sum of the residues at all poles inside the loop}).$$
+### Proof
+Pull the loop together until only tiny circles round the poles are left, joined by bridges that are used once there and once back. The bridges cancel, and each circle gives $2\pi i$ times its residue.
+!fig {"t":"loop","h":400,"w":540,"int":1,"f":"rat","p":{"z":[],"p":[[0,1],[0,-1]]},"c":[0,0.6],"r":1.1,"R":2,"marks":[{"z":[0,1],"lab":"i","dx":18,"dy":0},{"z":[0,-1],"lab":"−i","dx":22,"dy":0}],"play":1,"end":8} | $\frac1{z^2+1}$ round the pole $i$ only. The sum ends at $2\pi i\cdot\frac1{2i}=\pi$.
+!lab contour
+## How to find residues
+!thm Three ways | **Simple pole:** $\text{Res}_a f=\lim_{z\to a}(z-a)f(z)$. **Quotient** with $g(a)\ne0$, $h(a)=0$, $h'(a)\neq0$: $\text{Res}_a\frac gh=\frac{g(a)}{h'(a)}$. **Pole of order** $n$: $\text{Res}_a f=\frac1{(n-1)!}\lim_{z\to a}\frac{d^{n-1}}{dz^{n-1}}\big[(z-a)^nf(z)\big]$.
+### Worked example 1: one of each
+Step 1. $\frac{z}{z^2-1}$ at 1: $\frac{g}{h'}=\frac z{2z}=\frac12$.
+Step 2. $\frac{e^z}{z^3}$ at 0: write the series $\frac1{z^3}\left(1+z+\frac{z^2}2+\dots\right)$. The coefficient of $\frac1z$ is $\frac12$.
+Step 3. $\frac{1}{z^2(z-2)}$ at 0, order 2: differentiate $\frac1{z-2}$: $-\frac1{(z-2)^2}$, at 0: $-\frac14$.
+## Real integrals, for free
+### Worked example 2: a half circle
+Find $\int_{-\infty}^\infty\frac{dx}{1+x^4}$.
+Step 1. Close the path: along the real axis from $-R$ to $R$, and back on the half circle above it.
+Step 2. On the half circle the function is about $\frac1{R^4}$, and the way is $\pi R$ long. So that part goes to 0.
+Step 3. Poles in the upper half: $a=e^{i\pi/4}$ and $b=e^{3i\pi/4}$. The residue of $\frac1{1+z^4}$ at $a$ is $\frac1{4a^3}=\frac a{4a^4}=-\frac a4$.
+Step 4. Sum: $-\frac{a+b}4=-\frac{i\sqrt2}4$. Times $2\pi i$: $\frac{\pi}{\sqrt2}\approx2.22$.
+### Worked example 3: a wave
+Find $\int_{-\infty}^\infty\frac{\cos x}{1+x^2}\,dx$.
+Step 1. Take $\frac{e^{iz}}{1+z^2}$, not $\cos z$. For $z=x+iy$ is $|e^{iz}|=e^{-y}$, small in the upper half. ($\cos z$ would explode there.)
+Step 2. The residue at $i$ is $\frac{e^{i\cdot i}}{2i}=\frac{e^{-1}}{2i}$.
+Step 3. Times $2\pi i$: $\frac\pi e\approx1.156$. The real part is our integral.
+You will not find this one with the substitutions from school.
+### Worked example 4: once round the circle
+Find $\int_0^{2\pi}\frac{dt}{2+\cos t}$.
+Step 1. Put $z=e^{it}$: $\cos t=\frac12\left(z+\frac1z\right)$ and $dt=\frac{dz}{iz}$.
+Step 2. You get $\oint\frac{2}{i(z^2+4z+1)}\,dz$. The poles are $-2\pm\sqrt3$, and only $-2+\sqrt3\approx-0.27$ is inside.
+Step 3. Residue: $\frac2i\cdot\frac1{2z+4}=\frac2i\cdot\frac1{2\sqrt3}$. Times $2\pi i$: $\frac{2\pi}{\sqrt3}\approx3.63$.
+### Going deeper: Basel once more
+Take $f(z)=\frac{\pi\cot\pi z}{z^2}$. The function $\pi\cot\pi z$ has a pole with the residue 1 at every whole number. So $f$ has the residue $\frac1{n^2}$ at $n\ne0$. At 0 the series $\pi\cot\pi z=\frac1z-\frac{\pi^2z}3-\dots$ gives $-\frac{\pi^2}3$. On huge squares the integral goes to 0. So the sum of all residues is 0: $2\sum\frac1{n^2}-\frac{\pi^2}3=0$, and
+$$\frac1{1^2}+\frac1{2^2}+\frac1{3^2}+\dots=\frac{\pi^2}6.$$
+The same idea, with much more work, leads to the zeros of Riemann's zeta function and to the primes.
+!warn You must say **why** the big half circle gives nothing. For $\frac1{1+x}$, or for $e^{-iz}$ in the upper half, it is wrong.
+!exam For a rational function, the degree below must be larger than above by at least 2. With a factor $e^{iz}$, 1 is enough.
+>>>
+F: \oint f\,dz=2\pi i\sum\text{Res} :: residue theorem
+F: \text{Res}_a\dfrac gh=\dfrac{g(a)}{h'(a)} :: simple zero of h
+F: \text{Res}_a f=\lim_{z\to a}(z-a)f(z) :: simple pole
+F: \int_{-\infty}^\infty f\,dx=2\pi i\sum_{\text{above}}\text{Res} :: if the half circle gives nothing
+W: Adding the residues of poles that lie outside the loop.
+W: Using the rule for simple poles at a double pole.
+W: Closing above with $e^{-iz}$. There it grows. Close below, and change the sign.
+N: [1] Find the residue of $\frac5{z-2}$ at 2. = 5 ~ 0
+N: [1] Find the residue of $\frac3z+\frac7{z^2}$ at 0. = 3 ~ 0
+N: [1] $\oint\frac{dz}{z(z-3)}$ round $|z|=1$ is $k\pi i$. Find $k$, to 4 decimal places. = -0.6667 ~ 0.0002
+N: [2] Find the residue of $\frac{z^2}{z^2-4}$ at 2. = 1 ~ 0
+N: [2] Find the residue of $z^3e^{1/z}$ at 0, to 4 decimal places. = 0.0417 ~ 0.0002
+N: [2] $\int_{-\infty}^\infty\frac{dx}{x^2+4}=k\pi$. Find $k$. = 0.5 ~ 0
+N: [2] $\int_{-\infty}^\infty\frac{dx}{(x^2+1)^2}=k\pi$. Find $k$. = 0.5 ~ 0
+N: [2] Find the residue of $\frac{1}{\sin z}$ at $\pi$. = -1 ~ 0
+N: [3] Find $\int_0^{2\pi}\frac{dt}{5+4\cos t}$, to 3 decimal places. = 2.094 ~ 0.002
+N: [3] Find $\int_{-\infty}^\infty\frac{\cos2x}{x^2+1}\,dx$, to 3 decimal places. = 0.425 ~ 0.001
+N: [3] Find $\int_{-\infty}^\infty\frac{dx}{1+x^6}$, to 3 decimal places. = 2.094 ~ 0.002
+C: [1] The residue is | the value at the pole | *the coefficient of $\frac1{z-a}$ | the order of the pole | the largest coefficient | All other powers integrate to 0.
+C: [1] The residue of $\frac1{z^2}$ at 0 is | 1 | *0 | 2 | $\infty$ | There is no $\frac1z$ in it.
+C: [2] A loop contains two poles with the residues 2 and $-2$. The integral is | $4\pi i$ | *0 | $8\pi i$ | it does not exist | Add first.
+C: [2] Why do we take $e^{iz}$ and not $\cos z$ for $\int\frac{\cos x}{1+x^2}dx$? | It is shorter | *$\cos z$ is huge on the upper half circle | $\cos z$ has poles | $\cos z$ is not analytic | $\cos(iy)=\cosh y$.
+C: [3] The integral $\int_{-\infty}^\infty\frac{x}{x^2+1}\,dx$ with a half circle: what goes wrong? | There are no poles | *The half circle does not go to 0 | The residue is infinite | Nothing, it is $\pi i$ | Size about $\frac1R$, length $\pi R$.
+X: [2] Find $\int_{-\infty}^\infty\frac{dt}{t^2+x^2}$ for $x>0$. = pi/x
+X: [2] Find $\int_{-\infty}^\infty\frac{\cos(xt)}{1+t^2}\,dt$ for $x>0$. = pi*exp(-x)
+Q: [3] Find $\int_{-\infty}^\infty\frac{dx}{(x^2+1)(x^2+4)}$ with residues.
++ poles $i$ and $2i$ above :: 2i
++ residues $\tfrac1{6i}$ and $-\tfrac1{12i}$ :: 6i|12i
++ half circle goes to 0 :: half circle|R^4|\to0|goes to 0|arc
++ $\tfrac\pi6$ :: \pi}6|\pi6|\pi/6|\pi}{6
+A: The function falls like $\frac1{R^4}$, so the half circle with the length $\pi R$ gives nothing. Above the axis are the poles $i$ and $2i$. Residue at $i$: $\frac1{2i(i^2+4)}=\frac1{6i}$. At $2i$: $\frac1{((2i)^2+1)\cdot4i}=-\frac1{12i}$. Sum: $\frac1{12i}$. Times $2\pi i$: $\frac\pi6$.
+Q: [4] Show that $\int_0^{2\pi}\frac{dt}{a+\cos t}=\frac{2\pi}{\sqrt{a^2-1}}$ for $a>1$.
++ $z=e^{it}$ :: e^{it}|z+1/z|z+\frac1z
++ $\oint\tfrac{2\,dz}{i(z^2+2az+1)}$ :: z^2+2az
++ only $-a+\sqrt{a^2-1}$ inside, the product is 1 :: inside|\sqrt{a^2-1}
++ residue :: residue|Res|2z+2a
+A: With $z=e^{it}$, $\cos t=\frac12\left(z+\frac1z\right)$ and $dt=\frac{dz}{iz}$, the integral is $\oint\frac{2\,dz}{i(z^2+2az+1)}$. The zeros below are $-a\pm\sqrt{a^2-1}$. Their product is 1, so exactly one of them lies inside, $z_0=-a+\sqrt{a^2-1}$. Residue there: $\frac2i\cdot\frac1{2z_0+2a}=\frac1{i\sqrt{a^2-1}}$. Times $2\pi i$: $\frac{2\pi}{\sqrt{a^2-1}}$.
+Q: [5] Show that $\int_0^\infty\frac{dx}{1+x^n}=\frac{\pi/n}{\sin(\pi/n)}$ for whole $n\ge2$. Use a slice of cake with the angle $\frac{2\pi}n$.
++ path: axis, arc, ray $xe^{2\pi i/n}$ back :: ray|slice|arc
++ on the ray $z^n=x^n$, so $-e^{2\pi i/n}I$ :: e^{2\pi i/n}I|1-e^{2\pi
++ one pole $e^{i\pi/n}$, residue $-\tfrac{e^{i\pi/n}}n$ :: e^{i\pi/n}|residue
++ simplify to the sine :: \sin
+A: Call the integral $I$. Go from 0 to $R$, along the arc to $Re^{2\pi i/n}$, and back to 0. The arc has the length $\frac{2\pi R}n$ and the function is about $\frac1{R^n}$, so it gives nothing. On the way back $z=xe^{2\pi i/n}$ and $z^n=x^n$, so this part is $-e^{2\pi i/n}I$. Inside lies only the pole $a=e^{i\pi/n}$, with the residue $\frac1{na^{n-1}}=\frac a{na^n}=-\frac an$. So $\left(1-e^{2\pi i/n}\right)I=-\frac{2\pi i}ne^{i\pi/n}$. Divide by $e^{i\pi/n}$: $\left(e^{-i\pi/n}-e^{i\pi/n}\right)I=-\frac{2\pi i}n$, that is $-2i\sin\frac\pi n\cdot I=-\frac{2\pi i}n$. So $I=\frac{\pi/n}{\sin(\pi/n)}$.
+
+== cx-2-3
+S: Put a glass ball on the table, and a light on its top. Every point on the ball throws a shadow, and only the top itself has none. So the ball is the plane, with one point more. Call it infinity. Now turn the ball, and look what the shadows do.
+<<<
+## The sphere above the plane
+!def Riemann sphere | Take the plane and add a single point $\infty$. The **stereographic projection** joins every number with a point of a sphere: draw the straight line from the top $N$ through the point on the sphere, to the plane. $N$ itself stands for $\infty$.
+!fig {"t":"riem","h":430} | The light sits on the top of the sphere. The circles of latitude have circles as shadows, the meridians have rays.
+Two things are remarkable: the projection keeps all **angles**, and it takes circles to circles. Only a circle through $N$ has a straight line as its shadow. So a straight line is a circle through infinity.
+### Worked example 1: where is the shadow?
+A sphere of radius 1 stands on the plane at 0. A point on it has the height $h$ and the distance $\rho$ from the axis.
+Step 1. The light is at height 2. By similar triangles $\frac{r}{2}=\frac{\rho}{2-h}$.
+Step 2. On the equator $h=1$, $\rho=1$: $r=2$.
+Step 3. For the point at $60°$ latitude: $h=1+\frac{\sqrt3}2$, $\rho=\frac12$, so $r=\frac{1}{2-h}\approx7.46$. Close to the top the shadows run away.
+## Möbius maps
+!def Möbius map | $f(z)=\dfrac{az+b}{cz+d}$ with $ad-bc\neq0$. In addition $f(\infty)=\frac ac$ and $f\left(-\frac dc\right)=\infty$.
+!thm What Möbius maps do | 1. They map the sphere one to one onto itself. 2. They keep angles. 3. They map circles and lines to circles and lines. 4. One after the other they are again a Möbius map, and you find it by multiplying the matrices $\begin{pmatrix}a&b\\c&d\end{pmatrix}$.
+### Why it is true: four simple parts
+For $c\ne0$ is $\frac{az+b}{cz+d}=\frac ac-\frac{ad-bc}{c}\cdot\frac1{cz+d}$. So every Möbius map is made of shifts, turns with stretching, and $\frac1z$. For the first two kinds everything is clear. And $\frac1z$? The equation $A z\bar z+Bz+\bar B\bar z+D=0$ with real $A$, $D$ describes all circles ($A\neq0$) and lines ($A=0$). Put $z=\frac1w$ and multiply by $w\bar w$: $A+B\bar w+\bar Bw+Dw\bar w=0$. The same kind of equation. So circles and lines again.
+!fig {"t":"cmap","h":440,"w":560,"hh":370,"f":"inv","x":[-2,2],"y":[-2,2],"st":0.25,"R":2.8,"play":1,"end":5} | $\frac1z$ bends every line that misses 0 into a circle through 0. The right angles stay.
+### Worked example 2: one after the other
+$f(z)=\frac{z-1}{z+1}$. What is $f(f(z))$?
+Step 1. $\begin{pmatrix}1&-1\\1&1\end{pmatrix}^2=\begin{pmatrix}0&-2\\2&0\end{pmatrix}$.
+Step 2. So $f(f(z))=\frac{-2}{2z}=-\frac1z$.
+Step 3. And four times: $-\frac1{-1/z}=z$. So $f$ is a quarter turn of the sphere.
+!fig {"t":"riem","h":430,"seq":[{"a":0},{"a":1.5708,"t":1,"dur":5}],"play":1,"end":7} | Turn the sphere by a quarter. Its shadow performs a Möbius map. Watch the red equator become a straight line, and then remember that a line is a circle through infinity.
+## Three points decide
+!thm Three points | For three different points $z_1,z_2,z_3$ and three different targets there is exactly one Möbius map that takes one to the other.
+### Proof
+$f(z)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}$ takes $z_1,z_2,z_3$ to $0,1,\infty$. Do this for the targets as well, and go back. If there were two solutions, one followed by the inverse of the other would leave three points fixed. But $\frac{az+b}{cz+d}=z$ is a quadratic equation, with at most two solutions, unless the map leaves everything fixed.
+### Worked example 3: a half plane becomes a disc
+Find a Möbius map from the upper half plane to the disc $|w|<1$.
+Step 1. $f(z)=\frac{z-i}{z+i}$. For real $z$ the points $i$ and $-i$ are equally far away, so $|f|=1$.
+Step 2. Above the axis you are nearer to $i$, so $|f|<1$.
+Step 3. $f(i)=0$: the point $i$ becomes the centre. So a whole half plane fits into a disc, without hurting a single angle.
+### Worked example 4: find the centre of a circle
+Where does $\frac1z$ take the line $x=\frac12$?
+Step 1. Three points: $\frac12\mapsto2$, $\infty\mapsto0$, $\frac12+\frac i2\mapsto\frac{2}{1+i}=1-i$.
+Step 2. The circle through $0$, $2$ and $1-i$ has the centre 1 and the radius 1.
+### Going deeper: a world inside a disc
+Take the disc, and call only those Möbius maps "movements" that take it to itself: $e^{i\alpha}\frac{z-a}{1-\bar az}$ with $|a|<1$. What do creatures measure who move like that? For them the edge is infinitely far away. Their straight lines are arcs that meet the edge at right angles. Through a point beside a line there are infinitely many lines that never meet it. This is **hyperbolic geometry**, where Euclid's axiom of parallels is wrong. Escher drew it with angels and devils. And the speeds of relativity add up in just the same way: $\frac{u+v}{1+uv}$.
+!warn $\infty$ is one single point here, not two. If you walk to the left or to the right or upwards, you always come to the same one.
+!exam To find where a circle goes, take three of its points. That is enough. If one of them goes to $\infty$, the picture is a line.
+>>>
+F: f(z)=\dfrac{az+b}{cz+d},\ ad-bc\ne0 :: Möbius map
+F: f(\infty)=\dfrac ac,\ f\left(-\dfrac dc\right)=\infty :: with infinity
+F: \dfrac{z-i}{z+i} :: upper half plane to the unit disc
+F: \dfrac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)} :: takes three points to 0, 1, ∞
+W: Thinking that the centre of a circle goes to the centre of the new circle. In general it does not.
+W: Allowing $ad-bc=0$. Then everything lands on a single point.
+W: Multiplying the matrices in the wrong order. First $g$, then $f$: matrix of $f$ times matrix of $g$.
+N: [1] $f(z)=\frac{2z+1}{z-3}$. Find $f(\infty)$. = 2 ~ 0
+N: [1] $f(z)=\frac{2z+1}{z-3}$. Which $z$ goes to $\infty$? = 3 ~ 0
+N: [1] How many fixed points does $f(z)=\frac1z$ have on the sphere? = 2 ~ 0
+N: [2] $f(z)=\frac{z}{z+1}$. Find $f(f(f(1)))$. = 0.25 ~ 0
+N: [2] $\frac1z$ takes the circle $|z-3|=1$ to a circle. Find its centre. = 0.375 ~ 0
+N: [2] $\frac1z$ takes the line $x=1$ to a circle. Find its radius. = 0.5 ~ 0
+N: [2] $f(z)=\frac{az+1}{z+2}$ is not a Möbius map for one value of $a$. Which one? = 0.5 ~ 0
+N: [2] $f$ is a Möbius map with $f(0)=1$, $f(1)=\infty$ and $f(\infty)=0$. Find $f(2)$. = -1 ~ 0
+N: [3] $f(z)=\frac{z-1}{z+1}$ is applied 10 times to $z=2$. What comes out? = -0.5 ~ 0
+N: [3] The cross ratio $\frac{(z_1-z_3)(z_2-z_4)}{(z_1-z_4)(z_2-z_3)}$ is not changed by Möbius maps. Find it for $0,1,2,3$, to 4 decimal places. = 1.3333 ~ 0.0002
+N: [3] In the hyperbolic disc $z\mapsto\frac{z+a}{1+az}$ with $a=0.5$ is applied three times to 0. Where are you, to 4 decimal places? = 0.9286 ~ 0.0002
+C: [1] Under a Möbius map, a straight line becomes | always a line | always a circle | *a circle or a line | any curve | A line is a circle through $\infty$.
+C: [1] The shadow of the top of the sphere is | 0 | *$\infty$ | 1 | the whole plane | The line from the light through itself never meets the plane.
+C: [2] $f(z)=\frac{z-i}{z+i}$ takes the real axis to | itself | the imaginary axis | *the unit circle | a point | Real points are equally far from $i$ and $-i$.
+C: [2] Two lines cross at 5 under $30°$. Under $\frac1z$ their pictures cross at $\frac15$ under | $60°$ | *$30°$ | $6°$ | $150°$ | Angles stay, and $f'(5)\ne0$.
+C: [3] The pictures of the two lines also meet in a second point. Which one? | They do not | *0 | $\infty$ | $-\frac15$ | The lines also meet at $\infty$, and $\frac1\infty=0$.
+X: [2] $f(z)=\frac{z}{z+1}$. Find $f(f(x))$. = x/(2*x+1)
+X: [2] Find the inverse of $f(x)=\frac{2x+1}{x+1}$. = (x-1)/(2-x)
+Q: [3] Find the Möbius map with $f(0)=i$, $f(1)=1$ and $f(\infty)=-i$.
++ $a/c=-i$ :: -i
++ $b/d=i$ :: =i|i d|id
++ third condition :: f(1)|1+
++ result, checked :: \frac|/
+A: Take $c=1$: $f(\infty)=a=-i$. $f(0)=\frac bd=i$, so $b=id$. $f(1)=\frac{-i+id}{1+d}=1$ gives $-i+id=1+d$, so $d(i-1)=1+i$ and $d=\frac{1+i}{i-1}=-i$. Then $b=id=1$. So $f(z)=\frac{-iz+1}{z-i}$. Check: $f(0)=\frac1{-i}=i$, $f(1)=\frac{1-i}{1-i}=1$, $f(\infty)=-i$.
+Q: [4] Show that $f(z)=\frac{z-a}{1-\bar az}$ with $|a|<1$ takes the unit circle to itself and $a$ to 0.
++ $f(a)=0$ :: f(a)=0|a-a|to 0
++ on the circle $1=z\bar z$ :: z\bar z|\bar z=
++ $|1-\bar az|=|z||\bar z-\bar a|$ :: \bar z-\bar a|\overline{z-a}
++ so $|f|=1$ :: =1
+A: $f(a)=0$ is clear. For $|z|=1$ we have $1=z\bar z$. So $1-\bar az=z\bar z-\bar az=z(\bar z-\bar a)=z\,\overline{(z-a)}$. Its length is $1\cdot|z-a|$. So $|f(z)|=\frac{|z-a|}{|z-a|}=1$. As $f$ is one to one on the sphere and takes $a$ from the inside to 0 on the inside, the inside goes to the inside.
+Q: [4] Two circles touch each other. Show with $\frac1z$ that you can fit a chain of circles between them, each touching both and its neighbours, and say where they all go.
++ put the touching point at 0 :: touch|at 0
++ $\tfrac1z$ makes two parallel lines :: parallel|lines
++ equal circles between the lines :: equal|between
++ go back: a chain that runs into the touching point :: back|chain|touching point
+A: Put the touching point at 0. Both circles run through 0, so $\frac1z$ turns them into straight lines. The circles meet only at 0, so the lines meet only at $\infty$: they are parallel. Between two parallel lines you can put a row of equal circles, each touching both lines and its two neighbours. Now apply $\frac1z$ again. The lines become the two circles, the row becomes a chain of circles, and touching stays touching. On both sides the row runs to $\infty$, so the chain gets smaller and smaller and runs into the touching point from both sides. The ancient Greeks knew such a chain in the arbelos of Pappus.

@@ -1,0 +1,1482 @@
+{
+ "part": "rq-b",
+ "films": [
+  {
+   "lecture": "rq-3-1",
+   "title": "One at a time",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "One at a time",
+     "sub": "The experiment with the two slits",
+     "items": [
+      {
+       "t": "slits",
+       "w": 370,
+       "hh": 270,
+       "cx": 735,
+       "cy": 300,
+       "n": 700,
+       "cnt": 0,
+       "go": 0,
+       "dur": 12
+      }
+     ],
+     "say": "Shoot tiny balls at a wall with two openings, and you get two heaps behind it. That's clear. Now do it with electrons. One at a time, with a long break after each. You don't get two heaps. And you can't explain what you get. Nobody can, not really."
+    },
+    {
+     "kind": "la",
+     "h": "First, just wait",
+     "side": [
+      "Each one: a single dot",
+      "All together: stripes"
+     ],
+     "items": [
+      {
+       "t": "slits",
+       "w": 530,
+       "hh": 350,
+       "cx": 300,
+       "cy": 300,
+       "go": 0,
+       "dur": 15,
+       "curve": 0
+      }
+     ],
+     "sat": [
+      0,
+      5
+     ],
+     "say": "Every electron makes one dot, in one place. No half ones. The first few look like pure chance. A few more, still chance. But keep going. After some hundreds you see it. Stripes. There are places where nearly none of them ever land."
+    },
+    {
+     "k": "q",
+     "q": "You close one of the two slits. What happens in the dark places?",
+     "qn": "Take one of the dark places. Now close one of the two slits. What happens there?",
+     "o": [
+      "It stays dark",
+      "It gets brighter",
+      "The electrons bounce back"
+     ],
+     "c": 1,
+     "a": "It gets brighter",
+     "w": [
+      "One slit: electrons arrive",
+      "Both slits: they don't"
+     ],
+     "an": "It gets brighter. Think about that for a moment. You close a door, and more people come in. With balls that's impossible. So an electron doesn't just take one of the slits, and we don't know which. It's something else."
+    },
+    {
+     "kind": "equation",
+     "h": "The rule",
+     "lines": [
+      "\\psi:\\;\\text{an arrow for each way}",
+      "P=|\\psi_1+\\psi_2|^2"
+     ],
+     "say": "Here's the rule that works. For each way something can happen, there's an arrow. A complex number. Add the arrows first, and then square. If they point the same way, you get a lot. If they point in opposite directions, you get nothing. That's all the stripes are."
+    },
+    {
+     "k": "q",
+     "q": "Two arrows, $0.3$ and $0.4$, point in opposite directions. How likely is it?",
+     "qn": "Two arrows with the lengths three tenths and four tenths point in opposite directions. How likely's the result?",
+     "o": [
+      "$0.25$",
+      "$0.49$",
+      "$0.01$"
+     ],
+     "c": 2,
+     "a": "$0.01$",
+     "w": [
+      "$0.4-0.3=0.1$",
+      "$0.1^2=0.01$"
+     ],
+     "an": "One in a hundred. Alone, each way would give nine or sixteen. Together, nearly nothing. And if both pointed the same way, it'd be forty-nine. That's more than the two together. So the ways help each other, or they stand in each other's way."
+    },
+    {
+     "kind": "la",
+     "h": "Now have a look",
+     "side": [
+      "You know the way",
+      "$P=|\\psi_1|^2+|\\psi_2|^2$",
+      "No stripes"
+     ],
+     "items": [
+      {
+       "t": "slits",
+       "w": 530,
+       "hh": 350,
+       "cx": 300,
+       "cy": 300,
+       "which": 1,
+       "go": 2,
+       "dur": 11,
+       "curve": 0
+      }
+     ],
+     "sat": [
+      3,
+      5,
+      5.6
+     ],
+     "say": "You want to know which slit they take. So you put a little detector there. And it works. Every electron's found at one slit, a whole one. But look at the screen. The stripes are gone. All that's left is one broad hill."
+    },
+    {
+     "k": "q",
+     "q": "Nobody reads the detector. It just stores its note. Do the stripes come back?",
+     "qn": "Now nobody looks at the detector. It just keeps its note in a drawer. Do the stripes come back?",
+     "o": [
+      "Yes",
+      "No"
+     ],
+     "c": 1,
+     "a": "No",
+     "w": [
+      "A trace in the world is enough",
+      "No person needed"
+     ],
+     "an": "No. It's not about people, and it's not about looking. As soon as a trace is left anywhere, the two ways lead to two different worlds. Then there's nothing to add. That's also why tables don't make stripes. The air itself keeps notes on them all the time."
+    },
+    {
+     "kind": "equation",
+     "h": "How long is the wave?",
+     "lines": [
+      "\\lambda=\\dfrac hp",
+      "\\text{electron}:\\;0.1\\text{ nm}",
+      "\\text{tennis ball}:\\;10^{-34}\\text{ m}"
+     ],
+     "say": "Louis de Broglie found it in his doctoral thesis. The more momentum, the shorter the wave. For an electron it's about the size of an atom. For a tennis ball it's so short that there's no word for it. So you'll never see a ball make stripes. But molecules of two thousand atoms still do."
+    },
+    {
+     "k": "q",
+     "q": "The electrons get faster. What happens to the stripes?",
+     "qn": "You make the electrons faster. What happens to the stripes?",
+     "o": [
+      "They get closer together",
+      "They get wider",
+      "They vanish"
+     ],
+     "c": 0,
+     "a": "They get closer together",
+     "w": [
+      "More $p$, smaller $\\lambda$",
+      "Distance: $\\dfrac{\\lambda L}d$"
+     ],
+     "an": "They move closer together. More momentum, shorter wave, finer stripes. It's exactly the same as with light. With this trick, people take pictures of single atoms. Their microscopes use fast electrons, because light's just too coarse."
+    },
+    {
+     "kind": "equation",
+     "h": "All ways at once",
+     "lines": [
+      "\\text{every path: one arrow}",
+      "\\text{near Newton's path they agree}"
+     ],
+     "say": "And why's the world so ordinary? Richard Feynman said, a thing takes every way at once. Each way gets an arrow. For big things, the arrows of neighbouring ways point all over the place, and cancel. Only near one way do they agree. And that's the way Newton found."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "One dot each, stripes together",
+      "No trace: add the arrows, then square",
+      "A trace: add the chances"
+     ],
+     "say": "Richard Feynman said that this experiment has the whole mystery in it. If you can live with it, the rest is only calculating. So don't ask which slit it took. Ask if anything in the world knows. If nothing does, add the arrows."
+    }
+   ]
+  },
+  {
+   "lecture": "rq-3-2",
+   "title": "Why energy comes in steps",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Why energy comes in steps",
+     "sub": "A wave in a box",
+     "items": [
+      {
+       "t": "qbox",
+       "w": 250,
+       "hh": 320,
+       "cx": 735,
+       "cy": 300,
+       "lev": 4
+      }
+     ],
+     "say": "A guitar string can only play certain notes. Why? Because it's tied down at both ends, and only some waves fit. Now tie down an electron. The same thing happens. But here a note is an energy. And that's the whole secret behind the word quantum."
+    },
+    {
+     "kind": "equation",
+     "h": "The equation",
+     "lines": [
+      "i\\hbar\\,\\dfrac{\\partial\\psi}{\\partial t}=-\\dfrac{\\hbar^2}{2m}\\dfrac{\\partial^2\\psi}{\\partial x^2}+V\\psi"
+     ],
+     "say": "In the winter of nineteen twenty-five, Erwin Schrödinger went to the mountains with a pile of paper. He came back with this. On the left, how the wave changes in time. On the right, how much it bends, and what hills it runs over. He couldn't prove it. He guessed it. It's been right ever since."
+    },
+    {
+     "kind": "la",
+     "h": "What the wave means",
+     "side": [
+      "$|\\psi|^2$: how likely, at each place",
+      "All places together: $1$"
+     ],
+     "items": [
+      {
+       "t": "qbox",
+       "w": 480,
+       "hh": 300,
+       "cx": 300,
+       "cy": 300,
+       "mix": [
+        [
+         2,
+         1
+        ]
+       ],
+       "show": "re"
+      }
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "say": "Here's a wave that turns. The gold line and the blue line are its two parts. They swing up and down. And yet, if you ask where the electron is, you need the square of both together. And that doesn't move at all. It stands still, though everything inside it turns."
+    },
+    {
+     "k": "q",
+     "q": "In this state, where is the electron never found?",
+     "qn": "This is the second state in the box. Where will you never find the electron?",
+     "o": [
+      "At one quarter",
+      "Exactly in the middle",
+      "Nowhere, it can be anywhere"
+     ],
+     "c": 1,
+     "a": "Exactly in the middle",
+     "w": [
+      "$\\sin\\pi=0$",
+      "It is a node"
+     ],
+     "an": "Exactly in the middle. And still it's on the left just as often as on the right. So how does it get across? That's a question about a little ball. A wave doesn't have to get across. It's in both halves at the same time."
+    },
+    {
+     "kind": "la",
+     "h": "Only some waves fit",
+     "side": [
+      "$E_n=\\dfrac{n^2h^2}{8mL^2}$",
+      "Steps, not a slope"
+     ],
+     "items": [
+      {
+       "t": "qbox",
+       "w": 400,
+       "hh": 360,
+       "cx": 270,
+       "cy": 300,
+       "lev": 4
+      }
+     ],
+     "sat": [
+      4,
+      5
+     ],
+     "say": "The wave must be nought at both walls. So half a wave fits, or two halves, or three. Nothing in between. More bends mean more energy, and it goes with the square. One, four, nine, sixteen. That's all there is to it."
+    },
+    {
+     "k": "q",
+     "q": "The box gets half as long. What happens to the energies?",
+     "qn": "You make the box half as long. What happens to the energies?",
+     "o": [
+      "Half as large",
+      "Twice as large",
+      "Four times as large"
+     ],
+     "c": 2,
+     "a": "Four times as large",
+     "w": [
+      "$E\\propto\\dfrac1{L^2}$"
+     ],
+     "an": "Four times as large. If you squeeze a wave, it has to bend more. You can buy this in a shop. Some screens have tiny crystals in them, a few millionths of a millimetre across. Big ones glow red, small ones glow blue. It's the same stuff. Only the size of the box is different."
+    },
+    {
+     "k": "q",
+     "q": "Can the electron in the box have no energy at all?",
+     "qn": "Can you cool the electron down until it has no energy at all?",
+     "o": [
+      "Yes, at absolute zero",
+      "No, never"
+     ],
+     "c": 1,
+     "a": "No, never",
+     "w": [
+      "A flat wave does not fit",
+      "$E_1>0$, always"
+     ],
+     "an": "No. To be nought at both walls, and still be there in between, the wave has to bend. And bending costs energy. So it can never lie still. That's why helium doesn't freeze, however cold you make it. It just can't calm down."
+    },
+    {
+     "kind": "la",
+     "h": "Mix two, and it moves",
+     "side": [
+      "$\\psi=\\varphi_1+\\varphi_2$",
+      "$f=\\dfrac{E_2-E_1}h$"
+     ],
+     "items": [
+      {
+       "t": "qbox",
+       "w": 500,
+       "hh": 300,
+       "cx": 300,
+       "cy": 300,
+       "mix": [
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         1
+        ]
+       ],
+       "mean": 1
+      }
+     ],
+     "sat": [
+      1,
+      4
+     ],
+     "say": "Each state alone stands still. Now add the first and the second. Look, the hill swings from one side to the other. The red dot's the average place. And how fast does it swing? With exactly the frequency of the light that comes out. An atom that shines is a tiny aerial."
+    },
+    {
+     "k": "q",
+     "q": "$\\psi=0.6\\,\\varphi_1+0.8\\,\\varphi_2$. You measure the energy. What do you get?",
+     "qn": "The electron's in a mixture. Nought point six of the first, nought point eight of the second. You measure its energy. What do you get?",
+     "o": [
+      "Something in between",
+      "$E_1$ or $E_2$",
+      "Always $E_2$"
+     ],
+     "c": 1,
+     "a": "$E_1$ or $E_2$",
+     "w": [
+      "$E_1$: $0.6^2=36\\%$",
+      "$E_2$: $0.8^2=64\\%$"
+     ],
+     "an": "One or the other. Never something in between. Thirty-six per cent for the first, sixty-four for the second. And after that, it's no longer a mixture. If you measure again, you get the same answer. You've changed it by asking."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Tie a wave down: steps",
+      "More bends, more energy",
+      "One state stands still, a mixture swings",
+      "Ask for the energy: one step, never between"
+     ],
+     "say": "So nature doesn't like jumps more than you do. The equation's perfectly smooth. The steps come from the walls. Whenever a wave's shut in, in a box, in an atom, or on a guitar, only some of them fit. Everything else in this course is a box with a nicer shape."
+    }
+   ]
+  },
+  {
+   "lecture": "rq-3-3",
+   "title": "Through the wall",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Through the wall",
+     "sub": "What a ball can never do",
+     "items": [
+      {
+       "t": "packet",
+       "w": 370,
+       "hh": 220,
+       "cx": 735,
+       "cy": 300,
+       "E": 2,
+       "V": 2.5,
+       "a": 1,
+       "el": 0,
+       "go": 2,
+       "dur": 9
+      }
+     ],
+     "say": "Roll a ball at a hill that's too high for it. It comes back. Every time. Try it a billion times, it always comes back. An electron doesn't. Now and then, it's just on the other side. And if that weren't true, the Sun would go dark."
+    },
+    {
+     "kind": "la",
+     "h": "Somewhere about here",
+     "side": [
+      "One wave: everywhere",
+      "Many waves: here",
+      "It spreads"
+     ],
+     "items": [
+      {
+       "t": "packet",
+       "w": 520,
+       "hh": 290,
+       "cx": 300,
+       "cy": 300,
+       "V": 0,
+       "E": 2,
+       "s": 1.2,
+       "x0": -14,
+       "T": 13,
+       "re": 1,
+       "max": 0.42,
+       "go": 2,
+       "dur": 12
+      }
+     ],
+     "sat": [
+      0,
+      4,
+      6
+     ],
+     "say": "If you have one pure wave, it's everywhere. So where's the electron? Anywhere. To say about here, you add many waves. They agree in one place, and cancel in all the others. That's a wave packet. It runs along. And look, it gets wider on the way."
+    },
+    {
+     "kind": "la",
+     "h": "The price of here",
+     "side": [
+      "$\\Delta x\\cdot\\Delta p\\ge\\dfrac\\hbar2$",
+      "Narrow here, wide there"
+     ],
+     "items": [
+      {
+       "t": "fn",
+       "f": [
+        {
+         "f": "gauss",
+         "p": 0.35,
+         "at": 0
+        },
+        {
+         "f": "gauss",
+         "p": 1.4,
+         "col": "blue",
+         "at": 1
+        }
+       ],
+       "x": [
+        -4,
+        4
+       ],
+       "y": [
+        0,
+        1.2
+       ],
+       "w": 480,
+       "hh": 290,
+       "cx": 300,
+       "cy": 300,
+       "lx": " ",
+       "ly": " ",
+       "pts": [
+        {
+         "x": 0.5,
+         "y": 0.75,
+         "lab": "where",
+         "dx": 22,
+         "dy": 0,
+         "al": "left",
+         "at": 0
+        },
+        {
+         "x": 2,
+         "y": 0.103,
+         "col": "blue",
+         "lab": "how fast",
+         "dx": 10,
+         "al": "left",
+         "at": 1
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "say": "To make it narrow, you need many different waves. But different waves mean different speeds. So the better you know where, the less you know how fast. That's not because your tools are bad. It's like a clap. A clap is short, so it has no pitch. There's nothing there to measure."
+    },
+    {
+     "k": "q",
+     "q": "Two packets start, one narrow, one wide. Which of them is wider after a long time?",
+     "qn": "Two packets start off. One's narrow, the other one's wide. Which one's wider after a long time?",
+     "o": [
+      "The one that started wide",
+      "The one that started narrow",
+      "They stay the same"
+     ],
+     "c": 1,
+     "a": "The one that started narrow",
+     "w": [
+      "Narrow: many speeds",
+      "The fast parts run ahead"
+     ],
+     "an": "The narrow one. It's made of many speeds, so it falls apart quickly. The wide one hardly changes. So squeezing it only helps for a moment. That's how it is with electrons. The harder you hold them, the faster they run."
+    },
+    {
+     "kind": "la",
+     "h": "Now the wall",
+     "side": [
+      "Energy: below the top",
+      "Back: $67\\%$",
+      "Through: $33\\%$"
+     ],
+     "items": [
+      {
+       "t": "packet",
+       "w": 520,
+       "hh": 310,
+       "cx": 300,
+       "cy": 300,
+       "E": 2,
+       "V": 2.5,
+       "a": 1,
+       "re": 1,
+       "cnt": 1,
+       "go": 1,
+       "dur": 12
+      }
+     ],
+     "sat": [
+      0,
+      5,
+      6
+     ],
+     "say": "The wall's higher than the energy. A ball has no chance. The packet hits it. There's chaos for a moment, because what comes meets what goes. And then there are two hills. Most of it comes back. But a third is on the other side."
+    },
+    {
+     "k": "q",
+     "q": "You catch the electron on the other side. What do you find?",
+     "qn": "Then you catch the electron on the other side. What do you find?",
+     "o": [
+      "A third of an electron",
+      "A whole one, with less energy",
+      "A whole one, with the same energy"
+     ],
+     "c": 2,
+     "a": "A whole one, with the same energy",
+     "w": [
+      "$33\\%$ is a chance, not a piece",
+      "Nothing took energy away"
+     ],
+     "an": "A whole one, with all of its energy. A third is the chance, not a piece. In one out of three tries it's there, in the others it isn't. And it didn't borrow any energy to climb over. It never was on top. It went through."
+    },
+    {
+     "kind": "equation",
+     "h": "Why it works",
+     "lines": [
+      "\\text{outside}:\\;\\sin kx",
+      "\\text{inside}:\\;e^{-\\kappa x}"
+     ],
+     "say": "What does the wave do inside the wall? It can't swing there. But it can't just stop either, because a wave has no edges. So it fades. If the wall ends before it's faded away, something's left over. And from there on it's an ordinary wave again."
+    },
+    {
+     "k": "q",
+     "q": "The wall lets through one in a hundred. You make it twice as thick. How many now?",
+     "qn": "A wall lets one in a hundred through. Now you make it twice as thick. How many get through?",
+     "o": [
+      "One in two hundred",
+      "One in ten thousand",
+      "None"
+     ],
+     "c": 1,
+     "a": "One in ten thousand",
+     "w": [
+      "$T\\approx e^{-2\\kappa a}$",
+      "$0.01^2=0.0001$"
+     ],
+     "an": "One in ten thousand. The width's in the exponent. So twice as thick means squared. A little more wall, and it's hopeless. A little less, and they pour through. Tunnelling's incredibly touchy. And that's just what makes it useful."
+    },
+    {
+     "kind": "equation",
+     "h": "Feeling atoms",
+     "lines": [
+      "0.1\\text{ nm closer}:\\;\\times 7.7"
+     ],
+     "say": "Bring a needle very close to a metal, without touching it. Electrons tunnel across the gap. Go closer by the tenth of an atom's size, and the current jumps up. So move the needle along, and keep the current steady. It goes up and down over every single atom. That's how people first saw them, one by one."
+    },
+    {
+     "k": "q",
+     "q": "One nucleus lives for a millisecond, another for a billion years. The walls are nearly the same. How can that be?",
+     "qn": "One kind of nucleus lives for a thousandth of a second. Another one for a billion years. But their walls are nearly the same. How can that be?",
+     "o": [
+      "Different forces",
+      "A small change in the exponent",
+      "It's an error"
+     ],
+     "c": 1,
+     "a": "A small change in the exponent",
+     "w": [
+      "$e^{-2\\kappa a}$ again",
+      "A bit less energy: far longer"
+     ],
+     "an": "It's the exponent again. The particle inside runs against the wall, a billion times a billion times each second. And one day it's out. If its energy's just a little lower, that day comes a billion billion times later. Nothing in there gets old. It just tries again."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Sharp place, unsharp speed",
+      "A wave fades in the wall, it doesn't stop",
+      "Twice the wall: square the chance"
+     ],
+     "say": "In the Sun it's the other way round. The nuclei want to get in to each other, and they're far too slow for that wall. They tunnel. Each one has to wait for billions of years. But there are a lot of them. So the next time the Sun warms your face, thank a wave that went through a wall."
+    }
+   ]
+  },
+  {
+   "lecture": "rq-4-1",
+   "title": "The shapes inside an atom",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The shapes inside an atom",
+     "sub": "One proton, one electron, one equation",
+     "items": [
+      {
+       "t": "orbital",
+       "w": 330,
+       "cx": 745,
+       "cy": 295,
+       "lab": 0,
+       "seq": [
+        {
+         "n": 3,
+         "l": 2,
+         "m": 0
+        },
+        {
+         "n": 4,
+         "l": 1,
+         "m": 0,
+         "at": 2
+        },
+        {
+         "n": 4,
+         "l": 2,
+         "m": 1,
+         "at": 3.4
+        }
+       ]
+      }
+     ],
+     "say": "Forget the little planets that circle round a tiny sun. That's not what an atom looks like. It looks like this. These shapes aren't made up. They come out of one equation, and nobody saw them coming. And they decide what everything around you is made of."
+    },
+    {
+     "kind": "la",
+     "h": "It's a box again",
+     "side": [
+      "$n$: energy",
+      "$l$: how much it turns",
+      "$m$: how it lies"
+     ],
+     "items": [
+      {
+       "t": "orbital",
+       "w": 350,
+       "cx": 290,
+       "cy": 290,
+       "seq": [
+        {
+         "n": 1,
+         "l": 0
+        },
+        {
+         "n": 2,
+         "l": 1,
+         "m": 0,
+         "at": 3
+        },
+        {
+         "n": 3,
+         "l": 2,
+         "m": 0,
+         "at": 5
+        }
+       ]
+      }
+     ],
+     "sat": [
+      4,
+      4.7,
+      5
+     ],
+     "say": "An atom's a box with a nicer shape. The electron's shut in by the pull of the proton. So only some waves fit. But this time in three dimensions. And you need three numbers to count them. How much energy, how much turning, and which way it lies."
+    },
+    {
+     "k": "q",
+     "q": "The two colours are the two signs of the wave. What is between them?",
+     "qn": "Gold's where the wave is positive, blue's where it's negative. What's in between?",
+     "o": [
+      "The electron's path",
+      "Places where it's never found",
+      "The nucleus"
+     ],
+     "c": 1,
+     "a": "Places where it's never found",
+     "w": [
+      "From $+$ to $-$: through $0$",
+      "There $|\\psi|^2=0$"
+     ],
+     "an": "In between the wave's nought, so the electron's never there. Count these places, and you've got the energy. One more of them means one more step up. It's just like the string. More nodes, higher note."
+    },
+    {
+     "kind": "equation",
+     "h": "The energies",
+     "lines": [
+      "E_n=-\\dfrac{13.6\\text{ eV}}{n^2}"
+     ],
+     "say": "And these are the steps. The lowest is thirteen point six below nought. The next one's only a quarter of that. Then a ninth. They get closer and closer, up to nought. And there the electron's free. Notice that only the first number counts. The shape doesn't matter, and that's a small miracle."
+    },
+    {
+     "kind": "la",
+     "h": "The colours of the sky",
+     "side": [
+      "$\\lambda=\\dfrac{1240}{\\Delta E}$ nm",
+      "$3\\to2$: $656$ nm, red"
+     ],
+     "items": [
+      {
+       "t": "levels",
+       "w": 330,
+       "hh": 340,
+       "cx": 300,
+       "cy": 290,
+       "E": [
+        [
+         -13.6,
+         "n = 1",
+         ""
+        ],
+        [
+         -3.4,
+         "n = 2",
+         ""
+        ],
+        [
+         -1.51,
+         "n = 3",
+         ""
+        ],
+        [
+         -0.544,
+         "n = 5",
+         ""
+        ]
+       ],
+       "top": 0,
+       "jumps": [
+        [
+         1,
+         0,
+         "violet",
+         "122 nm"
+        ],
+        [
+         2,
+         0,
+         "violet",
+         "103 nm"
+        ],
+        [
+         2,
+         1,
+         "rose",
+         "656 nm"
+        ],
+        [
+         3,
+         1,
+         "blue",
+         "434 nm"
+        ]
+       ],
+       "go": 0,
+       "gap": 1.6
+      }
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "say": "An electron falls down a step, and a bit of light flies out. It has exactly that energy. So exactly that colour. From three to two, it's a deep red. Have you seen pictures of glowing red clouds in space? That's this one jump, again and again."
+    },
+    {
+     "k": "q",
+     "q": "Helium was discovered 27 years before anybody found it on Earth. How?",
+     "qn": "People discovered helium twenty-seven years before anybody found any on Earth. How?",
+     "o": [
+      "In a meteorite",
+      "In the light of the Sun",
+      "By calculation"
+     ],
+     "c": 1,
+     "a": "In the light of the Sun",
+     "w": [
+      "Every element: its own lines",
+      "One set belonged to nobody"
+     ],
+     "an": "In the light of the Sun. Every element has its own colours, like a fingerprint. In eighteen sixty-eight there was one in the sunlight that belonged to nobody. So they named it after the Sun, helios. You can read the stars without going there."
+    },
+    {
+     "kind": "la",
+     "h": "How far out?",
+     "side": [
+      "Best point: the nucleus",
+      "Best distance: $1$ Bohr radius"
+     ],
+     "items": [
+      {
+       "t": "fn",
+       "f": [
+        {
+         "f": "radial",
+         "p": [
+          1,
+          0
+         ],
+         "at": 2
+        },
+        {
+         "f": "radial",
+         "p": [
+          2,
+          0
+         ],
+         "at": 4
+        },
+        {
+         "f": "radial",
+         "p": [
+          2,
+          1
+         ],
+         "at": 4.6
+        }
+       ],
+       "x": [
+        0,
+        15
+       ],
+       "y": [
+        0,
+        0.6
+       ],
+       "w": 490,
+       "hh": 320,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        1,
+        4,
+        10
+       ],
+       "lx": "distance",
+       "ly": "how likely"
+      }
+     ],
+     "sat": [
+      1,
+      5
+     ],
+     "say": "Where's the electron most likely? If you ask for a point, it's the nucleus itself. If you ask for a distance, it's something else. There's only one middle, but there's a lot of room further out. Put both together, and you get these curves. The first one's highest at exactly one Bohr radius."
+    },
+    {
+     "k": "q",
+     "q": "How many places are there in the first three shells, with two spins for each state?",
+     "qn": "Each state has room for two electrons. How many places are there in the first three shells?",
+     "o": [
+      "$2,4,6$",
+      "$2,8,18$",
+      "$1,2,3$"
+     ],
+     "c": 1,
+     "a": "$2,8,18$",
+     "w": [
+      "$1+3+5+\\dots=n^2$",
+      "Times two: $2n^2$"
+     ],
+     "an": "Two, eight, eighteen. The number of shapes is one, then one plus three, then one plus three plus five. Those are the squares. Times two for the spin. And if you've ever looked at the table of the elements, these numbers should ring a bell."
+    },
+    {
+     "kind": "equation",
+     "h": "Nobody shares",
+     "lines": [
+      "\\text{one state, one electron}",
+      "2,\\;8,\\;8,\\;18,\\;18,\\dots"
+     ],
+     "say": "There's one more rule. No two electrons may be in the same state. So they can't all sit at the bottom. They fill up the places from below. If a shell's full, the atom's content, and reacts with nothing. If there's one too many, it's given away at the first chance. That's chemistry. All of it."
+    },
+    {
+     "k": "q",
+     "q": "What if electrons did not obey this rule?",
+     "qn": "And what if electrons didn't obey that rule?",
+     "o": [
+      "Nothing much",
+      "All atoms would be small and alike",
+      "Atoms would be larger"
+     ],
+     "c": 1,
+     "a": "All atoms would be small and alike",
+     "w": [
+      "All in the lowest state",
+      "No table, no molecules, no us"
+     ],
+     "an": "They'd all fall into the lowest state. Every atom would be small, and one much like the other. No water, no salt, no you. The reason you don't fall through your chair is that electrons won't share a state."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "An atom is a box for waves",
+      "Nodes count the energy",
+      "A jump down: one colour",
+      "One state, one electron"
+     ],
+     "say": "So there's no little planet running round in there. There's a standing wave, with a shape. Its steps make the colours of the stars. And because no two electrons want the same one, there are elements, and stones, and trees, and somebody who asks how it works."
+    }
+   ]
+  },
+  {
+   "lecture": "rq-4-2",
+   "title": "Up, down, and nothing between",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Up, down, and nothing between",
+     "sub": "Spin, and what a qubit is",
+     "items": [
+      {
+       "t": "bloch",
+       "s": 120,
+       "cx": 745,
+       "cy": 300,
+       "seq": [
+        {
+         "th": 30,
+         "ph": 0
+        },
+        {
+         "th": 100,
+         "ph": 40,
+         "at": 2
+        },
+        {
+         "th": 60,
+         "ph": 200,
+         "at": 4
+        }
+       ]
+      }
+     ],
+     "say": "Ask an electron which way it's pointing. Ask it in any direction you like. It only ever says yes or no. Up or down. Never a bit to the left. It's the simplest thing in all of physics, and it's completely mad. People build computers from it."
+    },
+    {
+     "kind": "la",
+     "h": "Two spots",
+     "side": [
+      "First: half and half",
+      "Again: all say up"
+     ],
+     "items": [
+      {
+       "t": "magnets",
+       "w": 520,
+       "cx": 300,
+       "cy": 290,
+       "a": [
+        0,
+        0
+       ],
+       "go": 2,
+       "gap": 3.5
+      }
+     ],
+     "sat": [
+      3,
+      5
+     ],
+     "say": "In nineteen twenty-two, two physicists in Frankfurt sent silver atoms through a magnet. Little magnets that point anywhere should've made a smear. They got two spots. Half went up, half went down. Let's take the ones that went up, and ask them again. All of them say up. So the answer's reliable."
+    },
+    {
+     "kind": "la",
+     "h": "Ask something else",
+     "side": [
+      "$0°$: up",
+      "$90°$: a coin toss",
+      "$0°$ again: a coin toss!"
+     ],
+     "items": [
+      {
+       "t": "magnets",
+       "w": 490,
+       "cx": 285,
+       "cy": 290,
+       "a": [
+        0,
+        90,
+        0
+       ],
+       "go": 0,
+       "gap": 3.4
+      }
+     ],
+     "sat": [
+      0,
+      1,
+      5
+     ],
+     "say": "Now ask them left or right. Half and half. Fine. Take the ones that said right, and ask once more, up or down? Remember, every single one of them had said up. And now half of them say down. The question in the middle has wiped out the first answer."
+    },
+    {
+     "k": "q",
+     "q": "So did the atoms have both, an answer to “up?” and one to “right?”",
+     "qn": "So did those atoms carry both answers, one for up and one for right?",
+     "o": [
+      "Yes, but we disturbed them",
+      "No, never both at once",
+      "Only the slow ones"
+     ],
+     "c": 1,
+     "a": "No, never both at once",
+     "w": [
+      "A sharp answer to one question",
+      "means no answer to the other"
+     ],
+     "an": "No. Never both at once. If it's sure about up, then it has nothing to say about right. It isn't hiding it from you. It's like asking a pure note at which second it was played. There's no answer to give."
+    },
+    {
+     "kind": "la",
+     "h": "A map of all states",
+     "side": [
+      "$P(\\text{up})=\\cos^2\\frac\\theta2$",
+      "Half the angle!"
+     ],
+     "items": [
+      {
+       "t": "bloch",
+       "s": 140,
+       "cx": 290,
+       "cy": 280,
+       "p": 1,
+       "seq": [
+        {
+         "th": 0
+        },
+        {
+         "th": 60,
+         "at": 4,
+         "dur": 1.5
+        },
+        {
+         "th": 90,
+         "at": 5,
+         "dur": 1.5
+        },
+        {
+         "th": 90,
+         "ph": 140,
+         "at": 6.2,
+         "dur": 4
+        }
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "say": "Here's every state on one ball. Up's at the top, down's at the bottom. The arrow's what it is right now. If you ask up or down, only the height counts. At sixty degrees it's three to one. On the equator it's fifty-fifty. And going round the equator changes something, but not that."
+    },
+    {
+     "k": "q",
+     "q": "A spin points up. You measure along a direction $120°$ away. How often is the answer “yes”?",
+     "qn": "A spin's pointing up. You ask along a direction that's a hundred and twenty degrees away. How often does it say yes?",
+     "o": [
+      "Never",
+      "One time in four",
+      "Half of the time"
+     ],
+     "c": 1,
+     "a": "One time in four",
+     "w": [
+      "$\\cos^260°=\\frac14$"
+     ],
+     "an": "One time in four. Take half of the angle, that's sixty. The cosine's a half, and squared it's a quarter. Always take half of the angle. Opposite directions on the ball are as different as two states can be."
+    },
+    {
+     "k": "q",
+     "q": "$0°$ and then $180°$: nothing gets through. Now you put more magnets in between. What happens?",
+     "qn": "From up to down, nothing gets through. Now you put ten more magnets in between, each turned a little further. What gets through?",
+     "o": [
+      "Still nothing",
+      "Even less than nothing",
+      "Nearly four fifths"
+     ],
+     "c": 2,
+     "a": "Nearly four fifths",
+     "w": [
+      "Ten steps of $18°$",
+      "$(\\cos^29°)^{10}=0.78$"
+     ],
+     "an": "Nearly eighty per cent. You put more in the way, and more gets through. Each question turns the spin a little, and it follows. If you've got three pairs of polarised sunglasses, you can try something like it. Two crossed ones are black. Push the third in between, and it gets lighter."
+    },
+    {
+     "kind": "equation",
+     "h": "Toss it twice",
+     "lines": [
+      "H|0\\rangle=\\tfrac1{\\sqrt2}(|0\\rangle+|1\\rangle)",
+      "H\\,H|0\\rangle=|0\\rangle"
+     ],
+     "say": "This gate makes a perfect coin. Do it once, and look, it's half and half. Now don't look, and do it a second time. It's nought, for certain. No coin does that. The two ways to one have cancelled, just like at the two slits. That's all a quantum computer does. It lets wrong answers cancel."
+    },
+    {
+     "k": "q",
+     "q": "Is $\\frac1{\\sqrt2}(|0\\rangle+|1\\rangle)$ the same as “it's 0 or 1, we just don't know”?",
+     "qn": "So is this state just a coin under a cup, where we don't know yet?",
+     "o": [
+      "Yes",
+      "No, and you can test it"
+     ],
+     "c": 1,
+     "a": "No, and you can test it",
+     "w": [
+      "Ask the other question: right or left",
+      "The state: always right. The coin: half."
+     ],
+     "an": "No. Ask it the other question, right or left, and it says right every single time. A coin under a cup would still say half and half. So a qubit isn't something we don't know. It knows exactly. We only asked the wrong question."
+    },
+    {
+     "kind": "equation",
+     "h": "Once round is not enough",
+     "lines": [
+      "360°:\\;\\psi\\to-\\psi",
+      "720°:\\;\\psi\\to\\psi"
+     ],
+     "say": "And one for the pub. Turn a spin once all the way round, and it's not the same as before. It's got a minus sign. Alone, you can't see it. But let it meet one that wasn't turned, and bright becomes dark. You have to turn it twice. It was measured with neutrons, in the seventies."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Two answers, whatever you ask",
+      "One sharp answer wipes out the other",
+      "$\\cos^2$ of half the angle",
+      "Wrong ways can cancel"
+     ],
+     "say": "So the smallest thing in the world is a ball with an arrow. You can turn it, you can mix it, and in the end you get one single yes or no. Everything a quantum computer can do lies between those two moments. After the start, and before you look."
+    }
+   ]
+  },
+  {
+   "lecture": "rq-4-3",
+   "title": "The question that Einstein lost",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The question that Einstein lost",
+     "sub": "Entanglement, and how to test it",
+     "items": [
+      {
+       "t": "fn",
+       "f": [
+        {
+         "f": "lcorr",
+         "dash": 1,
+         "col": "blue"
+        },
+        {
+         "f": "qcorr"
+        }
+       ],
+       "x": [
+        0,
+        180
+       ],
+       "y": [
+        -1.1,
+        1.1
+       ],
+       "w": 320,
+       "hh": 260,
+       "cx": 745,
+       "cy": 300,
+       "lx": " ",
+       "ly": " "
+      }
+     ],
+     "say": "Two particles fly apart. One goes to Alice, one to Bob, as far away as you like. Alice measures hers, and at that moment she knows what Bob will get. Einstein said, that proves your theory isn't finished. Thirty years later, somebody found a way to ask nature."
+    },
+    {
+     "kind": "la",
+     "h": "Two that are one",
+     "side": [
+      "$\\frac1{\\sqrt2}\\big(|01\\rangle-|10\\rangle\\big)$",
+      "Together: opposite",
+      "Alone: a coin toss"
+     ],
+     "items": [
+      {
+       "t": "bars",
+       "x": 50,
+       "y": 200,
+       "w": 480,
+       "h": 210,
+       "vs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         50,
+         50,
+         0
+        ]
+       ],
+       "wait": 2,
+       "labs": [
+        "↑ ↑",
+        "↑ ↓",
+        "↓ ↑",
+        "↓ ↓"
+       ],
+       "cols": [
+        "gold"
+       ],
+       "max": 60
+      }
+     ],
+     "sat": [
+      0,
+      1,
+      5
+     ],
+     "say": "This is a pair. If one's up, the other's down. But neither of them is up or down. Not yet. We know everything there is to know about the two together. And about each one alone, we know nothing at all. That's new. That doesn't exist in ordinary life."
+    },
+    {
+     "k": "q",
+     "q": "One red glove, one green glove, in two boxes. You open yours and see red. Is that the same thing?",
+     "qn": "Put a red glove in one box and a green one in the other. Send them away. You open yours, and it's red. So the other's green, at once. Is this the same thing?",
+     "o": [
+      "Yes, exactly the same",
+      "Einstein thought so",
+      "No, gloves are too big"
+     ],
+     "c": 1,
+     "a": "Einstein thought so",
+     "w": [
+      "Gloves had their colour all the time",
+      "Did the particles?"
+     ],
+     "an": "Einstein thought it must be. The answers were in there all along, and the theory just can't see them. That's a perfectly sensible idea. For thirty years people said, that's a matter of taste. You can't ever test it."
+    },
+    {
+     "kind": "equation",
+     "h": "Bell's little sum",
+     "lines": [
+      "A(B-B')+A'(B+B')=\\pm2"
+     ],
+     "say": "But you can. In nineteen sixty-four, John Bell did a sum that you could do at school. Say each particle carries its answers, plus one or minus one. Alice has two questions, Bob has two. Now look at this. One of the brackets is always nought. The other's plus or minus two. So the whole thing's two at most."
+    },
+    {
+     "k": "q",
+     "q": "Each pair gives $+2$ or $-2$. What can the average over many pairs be?",
+     "qn": "So every single pair gives plus two or minus two. What can the average over a million pairs be?",
+     "o": [
+      "Anything",
+      "At most $2$",
+      "At most $4$"
+     ],
+     "c": 1,
+     "a": "At most $2$",
+     "w": [
+      "$|S|\\le2$",
+      "No physics needed, only counting"
+     ],
+     "an": "Two at most. An average can't be bigger than the biggest number in it. That's Bell's inequality. There's no quantum theory in it at all. If the answers are carried along, like gloves, then it holds. Full stop."
+    },
+    {
+     "kind": "la",
+     "h": "What the theory says",
+     "side": [
+      "$E=-\\cos\\theta$",
+      "At $45°$: $0.71$, not $0.5$"
+     ],
+     "items": [
+      {
+       "t": "fn",
+       "f": [
+        {
+         "f": "qcorr",
+         "at": 0
+        },
+        {
+         "f": "lcorr",
+         "dash": 1,
+         "col": "blue",
+         "at": 2
+        }
+       ],
+       "x": [
+        0,
+        180
+       ],
+       "y": [
+        -1.1,
+        1.1
+       ],
+       "w": 490,
+       "hh": 340,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        45,
+        90,
+        135,
+        180
+       ],
+       "yticks": [
+        -1,
+        1
+       ],
+       "lx": "angle",
+       "ly": "agree or not",
+       "pts": [
+        {
+         "x": 45,
+         "y": -0.7071,
+         "at": 4
+        },
+        {
+         "x": 135,
+         "y": 0.7071,
+         "at": 4.3
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      4
+     ],
+     "say": "Quantum theory gives this gold curve. It says how often the two agree, for every angle between the questions. The dashed line's a simple glove model. They touch at the ends and in the middle. But in between, the gold one's further out. Not much. But you can measure it."
+    },
+    {
+     "kind": "la",
+     "h": "Put in the best angles",
+     "side": [
+      "$4\\cdot0.5=2$: gloves",
+      "$4\\cdot0.707=2.83$"
+     ],
+     "items": [
+      {
+       "t": "bars",
+       "x": 50,
+       "y": 190,
+       "w": 480,
+       "h": 220,
+       "vs": [
+        [
+         0.5,
+         0.5,
+         0.5,
+         0.5
+        ],
+        [
+         0.5,
+         0.5,
+         0.5,
+         0.5
+        ],
+        [
+         0.707,
+         0.707,
+         0.707,
+         0.707
+        ]
+       ],
+       "wait": 0.1,
+       "per": 7,
+       "labs": [
+        "0°, 45°",
+        "0°, 135°",
+        "90°, 45°",
+        "90°, 135°"
+       ],
+       "cols": [
+        "gold"
+       ],
+       "max": 0.8,
+       "dp": 2
+      }
+     ],
+     "sat": [
+      1.5,
+      3
+     ],
+     "say": "Alice takes nought and ninety degrees. Bob takes forty-five and a hundred and thirty-five. Then all four numbers have the same size, and they add up. You get two point eight three. That's more than two. So now it's not a matter of taste any more. One of them's wrong. You only have to measure."
+    },
+    {
+     "k": "q",
+     "q": "People measured. What did they find?",
+     "qn": "And then people did it. In the seventies, in the eighties, and really watertight in twenty fifteen. What did they find?",
+     "o": [
+      "At most $2$",
+      "More than $2$",
+      "Exactly $4$"
+     ],
+     "c": 1,
+     "a": "More than $2$",
+     "w": [
+      "Theory: $2.83$. Lab: close to it.",
+      "Clauser, Aspect, Zeilinger",
+      "Nobel Prize 2022"
+     ],
+     "an": "More than two. Again and again. So the answers weren't in there before. Or something's faster than light. One of the two sensible ideas has to go, and nobody knows for sure which. Einstein had asked exactly the right question. He just didn't like the answer."
+    },
+    {
+     "k": "q",
+     "q": "Can Alice use this to send Bob a message faster than light?",
+     "qn": "So could Alice send a message in this way, faster than light?",
+     "o": [
+      "Yes, with a code",
+      "No"
+     ],
+     "c": 1,
+     "a": "No",
+     "w": [
+      "Bob always sees half and half",
+      "The pattern is only in both lists together"
+     ],
+     "an": "No. Whatever she does, Bob sees heads or tails, half and half. He notices nothing. Only when they meet and put their lists side by side do they see the pattern. And for that, somebody has to travel. So relativity gets away with it. Only just."
+    },
+    {
+     "kind": "equation",
+     "h": "What is it good for?",
+     "lines": [
+      "n\\text{ qubits}:\\;2^n\\text{ numbers}",
+      "300\\text{ qubits}:\\text{ more than all atoms}"
+     ],
+     "say": "You can make secret keys that nobody can steal, because they didn't exist before they were measured. You can move a state from here to there without knowing it. And with three hundred entangled qubits, you'd have more numbers than there are atoms in the sky. That's what those computers are after."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Together known, alone unknown",
+      "Gloves: at most $2$",
+      "Nature: up to $2.83$",
+      "No messages faster than light"
+     ],
+     "say": "So the world isn't made of small things that know what they are. At least not in the way we'd like. We know that for sure, from four numbers and a bit of adding up. I think that's one of the best things people ever found out. Tell somebody about it tonight."
+    }
+   ]
+  }
+ ]
+}

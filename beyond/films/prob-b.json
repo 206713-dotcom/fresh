@@ -1,0 +1,1779 @@
+{
+ "part": "prob-b",
+ "films": [
+  {
+   "lecture": "pr-3-1",
+   "title": "From bars to a curve",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "From bars to a curve",
+     "sub": "Densities, for things you measure",
+     "items": [
+      {
+       "t": "pdf",
+       "f": [
+        "hump"
+       ],
+       "x": [
+        -0.1,
+        1.1
+       ],
+       "w": 400,
+       "hh": 210,
+       "cx": 725,
+       "cy": 300
+      }
+     ],
+     "say": "How likely is it that you'll meet someone exactly one metre seventy tall? I mean exactly, to every decimal place. The answer is nought. And yet everybody has some height. So for things you measure, probability needs a new idea."
+    },
+    {
+     "kind": "la",
+     "h": "Area, not height",
+     "side": [
+      "$P(a\\le X\\le b)=\\displaystyle\\int_a^bf(x)\\,dx$",
+      "All the area: $1$"
+     ],
+     "items": [
+      {
+       "t": "pdf",
+       "f": [
+        "hump"
+       ],
+       "x": [
+        -0.1,
+        1.1
+       ],
+       "w": 520,
+       "hh": 270,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        0,
+        0.2,
+        0.5,
+        1
+       ],
+       "runs": [
+        {
+         "a": [
+          0.2,
+          0.2
+         ],
+         "b": [
+          0.2,
+          0.5
+         ],
+         "at": 2,
+         "dur": 2
+        }
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "say": "Here's the idea. Spread the probability out under a curve, like butter. How likely is a value between two marks? Measure the area. All the area together is one. And the height? It isn't a probability. It only says how thickly the butter lies."
+    },
+    {
+     "kind": "la",
+     "h": "A single point has no width",
+     "side": [
+      "$P(X=a)=0$",
+      "So $P(X<b)=P(X\\le b)$"
+     ],
+     "items": [
+      {
+       "t": "pdf",
+       "f": [
+        "hump"
+       ],
+       "x": [
+        -0.1,
+        1.1
+       ],
+       "w": 520,
+       "hh": 270,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        0,
+        0.35,
+        1
+       ],
+       "runs": [
+        {
+         "a": [
+          0.2,
+          0.344
+         ],
+         "b": [
+          0.5,
+          0.356
+         ],
+         "at": 0.4,
+         "dur": 5
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "say": "Now make the strip narrower. And narrower still. The area shrinks to nothing. That's why exactly one seventy has probability nought. But between one sixty-nine and one seventy-one? That's a strip, and a strip has area."
+    },
+    {
+     "k": "q",
+     "q": "Can a density be bigger than $1$?",
+     "qn": "Can the height of a density be bigger than one?",
+     "o": [
+      "Yes",
+      "No, a probability is at most $1$"
+     ],
+     "c": 0,
+     "a": "Yes",
+     "w": [
+      "The height is not a probability",
+      "Only the area must be $1$"
+     ],
+     "an": "Yes, it can. Take a number chosen evenly between nought and one third. The strip is narrow, so it has to be three high to have the area one. The height isn't a probability. The area is."
+    },
+    {
+     "kind": "equation",
+     "h": "Find the constant",
+     "lines": [
+      "f(x)=c\\,x(1-x),\\quad0\\le x\\le1",
+      "\\int_0^1x(1-x)\\,dx=\\tfrac16",
+      "c=6"
+     ],
+     "say": "You'll often see a density with an unknown constant in front. Don't panic. There's just one thing you know for sure. The whole area is one. So integrate, and you get c over six. That has to be one. So c is six."
+    },
+    {
+     "kind": "la",
+     "h": "Mean or median?",
+     "side": [
+      "Median: half the area on each side",
+      "Mean: $\\displaystyle\\int x\\,f(x)\\,dx$"
+     ],
+     "items": [
+      {
+       "t": "pdf",
+       "f": [
+        "lin"
+       ],
+       "x": [
+        -0.1,
+        1.1
+       ],
+       "w": 520,
+       "hh": 250,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        0,
+        1
+       ],
+       "runs": [
+        {
+         "a": [
+          0,
+          0
+         ],
+         "b": [
+          0,
+          0.7071
+         ],
+         "at": 1
+        }
+       ],
+       "pts": [
+        {
+         "x": 0.7071,
+         "lab": "median",
+         "col": "blue",
+         "lx": -52,
+         "ly": -26,
+         "at": 1.5
+        },
+        {
+         "x": 0.6667,
+         "lab": "mean",
+         "col": "rose",
+         "lx": -44,
+         "at": 2
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "say": "This one leans to the right. The gold part is exactly half the area, so that line is the median. But the balance point, the mean, lies a little to the left of it. The long thin side pulls it. Think of incomes. A few very rich people pull the mean up, and the median doesn't care."
+    },
+    {
+     "kind": "equation",
+     "h": "Collect from the left",
+     "lines": [
+      "F(x)=P(X\\le x)",
+      "F'(x)=f(x)"
+     ],
+     "say": "Here's a tool that makes hard questions easy. Call it capital F. It collects all the probability from the left, up to x. It starts at nought and climbs to one. And its slope is the density. So whenever you're stuck with a density, go to capital F first. That's a real probability, and you can think about it in words."
+    },
+    {
+     "kind": "equation",
+     "h": "The best of three",
+     "lines": [
+      "M\\le x:\\text{ all three are}\\le x",
+      "F(x)=x^3,\\quad f(x)=3x^2",
+      "E(M)=\\int_0^13x^3\\,dx=\\tfrac34"
+     ],
+     "say": "Pick three random numbers between nought and one. How big is the biggest, on average? Say it in words. The biggest is below x only if all three are. So capital F is x cubed. Take the slope, then the mean, and you get three quarters. So three numbers split the line into four equal pieces, on average. Pretty, isn't it?"
+    },
+    {
+     "k": "q",
+     "q": "$X$ is uniform on $[0,1]$. Where does $X^2$ like to be?",
+     "qn": "X is spread evenly between nought and one. Now square it. Where are most of the values?",
+     "o": [
+      "Near $0$",
+      "Near $1$",
+      "Evenly spread"
+     ],
+     "c": 0,
+     "a": "Near $0$",
+     "w": [
+      "$P(X^2\\le\\frac14)=P(X\\le\\frac12)=\\frac12$"
+     ],
+     "an": "Near nought. Squaring makes small numbers even smaller. Half of all the values now lie below one quarter, because that's where the numbers below a half have gone."
+    },
+    {
+     "kind": "compare",
+     "h": "Not this. This.",
+     "left": {
+      "title": "Change $x$ inside $f$",
+      "items": [
+       "$Y=X^2$",
+       "so $f_Y(y)=f(\\sqrt y)$",
+       "Area is no longer $1$"
+      ]
+     },
+     "right": {
+      "title": "Go through $F$",
+      "items": [
+       "$P(X^2\\le y)=P(X\\le\\sqrt y)$",
+       "$F_Y(y)=\\sqrt y$",
+       "$f_Y(y)=\\dfrac1{2\\sqrt y}$"
+      ]
+     },
+     "say": "And here's the classic mistake. People just put the new variable into the old density. But when you stretch the line, the butter gets thinner. So go through capital F. Write the question in terms of X, answer it, and then take the slope."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Probability is area",
+      "The whole area is $1$",
+      "Stuck? Go to $F$ first",
+      "The mean balances, the median halves"
+     ],
+     "say": "So with things you measure, probability is an area. A single point has none. The whole area is one, and that gives you the constant. And whenever a density confuses you, go to capital F, and ask your question in plain words."
+    }
+   ]
+  },
+  {
+   "lecture": "pr-3-2",
+   "title": "The bell and the waiting curve",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The bell and the waiting curve",
+     "sub": "Two curves that rule the world",
+     "items": [
+      {
+       "t": "pdf",
+       "f": [
+        "normal",
+        0,
+        1
+       ],
+       "x": [
+        -3.4,
+        3.4
+       ],
+       "w": 400,
+       "hh": 210,
+       "cx": 725,
+       "cy": 300
+      }
+     ],
+     "say": "Two curves turn up everywhere. One forgets everything. The other appears whenever a lot of little things add up. Your height, the noise in your headphones, your next exam mark. Let's meet them both."
+    },
+    {
+     "kind": "la",
+     "h": "Waiting for a bus that never plans",
+     "side": [
+      "$f(x)=\\lambda e^{-\\lambda x}$",
+      "$P(X>x)=e^{-\\lambda x}$",
+      "Mean $\\dfrac1\\lambda$"
+     ],
+     "items": [
+      {
+       "t": "pdf",
+       "f": [
+        "exp",
+        0.5
+       ],
+       "x": [
+        0,
+        9
+       ],
+       "w": 520,
+       "hh": 270,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        0,
+        2,
+        4,
+        6,
+        8
+       ],
+       "runs": [
+        {
+         "a": [
+          0,
+          0
+         ],
+         "b": [
+          0,
+          2
+         ],
+         "at": 4
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      3,
+      4
+     ],
+     "say": "Imagine calls that can come at any moment, one every two minutes on average. How long until the next one? Usually not long. The curve is highest right at the start. And look, nearly two thirds of the waits are shorter than the average. Now and then you wait for ages, and that makes up for it."
+    },
+    {
+     "k": "q",
+     "q": "You have waited $20$ minutes. The mean is $10$. How much longer, on average?",
+     "qn": "You've already waited twenty minutes, and the mean's ten. How much longer do you wait, on average?",
+     "o": [
+      "It must come any moment",
+      "$10$ minutes",
+      "$20$ minutes"
+     ],
+     "c": 1,
+     "a": "$10$ minutes",
+     "w": [
+      "$P(X>s+t\\mid X>s)=P(X>t)$",
+      "No memory"
+     ],
+     "an": "Ten minutes, as if you'd only just arrived. This curve has no memory. That's exactly right for an atom. It doesn't get old. It's wrong for buses with a timetable, and it's wrong for people."
+    },
+    {
+     "kind": "la",
+     "h": "The bell",
+     "side": [
+      "$\\mu$: where",
+      "$\\sigma$: how wide"
+     ],
+     "items": [
+      {
+       "t": "pdf",
+       "f": [
+        "normal",
+        0,
+        1
+       ],
+       "x": [
+        -3.6,
+        3.6
+       ],
+       "w": 540,
+       "hh": 270,
+       "ticks": [
+        [
+         -2,
+         "−2σ"
+        ],
+        [
+         -1,
+         "−σ"
+        ],
+        [
+         0,
+         "μ"
+        ],
+        [
+         1,
+         "σ"
+        ],
+        [
+         2,
+         "2σ"
+        ]
+       ],
+       "cx": 300,
+       "cy": 300
+      }
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "say": "And here's the famous one. Most values lie near the middle, and far out there's almost nothing. Two numbers tell you everything about it. The mean says where the middle is. The standard deviation says how wide it is. All the bells in the world are this one, moved and stretched."
+    },
+    {
+     "kind": "la",
+     "h": "Sixty-eight, ninety-five",
+     "side": [
+      "$1\\sigma$: $68\\%$",
+      "$2\\sigma$: $95\\%$",
+      "$3\\sigma$: $99.7\\%$"
+     ],
+     "items": [
+      {
+       "t": "pdf",
+       "f": [
+        "normal",
+        0,
+        1
+       ],
+       "x": [
+        -3.6,
+        3.6
+       ],
+       "w": 540,
+       "hh": 270,
+       "ticks": [
+        [
+         -2,
+         "−2σ"
+        ],
+        [
+         -1,
+         "−σ"
+        ],
+        [
+         0,
+         "μ"
+        ],
+        [
+         1,
+         "σ"
+        ],
+        [
+         2,
+         "2σ"
+        ]
+       ],
+       "cx": 300,
+       "cy": 300,
+       "runs": [
+        {
+         "a": [
+          0,
+          -3
+         ],
+         "b": [
+          0,
+          3
+         ],
+         "col": "violet",
+         "at": 2
+        },
+        {
+         "a": [
+          0,
+          -2
+         ],
+         "b": [
+          0,
+          2
+         ],
+         "col": "blue",
+         "at": 1
+        },
+        {
+         "a": [
+          0,
+          -1
+         ],
+         "b": [
+          0,
+          1
+         ],
+         "col": "gold",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "sat": [
+      0,
+      1,
+      2
+     ],
+     "say": "Within one standard deviation, that's the gold part, you find about sixty-eight per cent. Within two, about ninety-five. And within three, nearly everybody. If you remember only one thing about the bell, remember these numbers."
+    },
+    {
+     "kind": "equation",
+     "h": "How many are taller?",
+     "lines": [
+      "\\mu=172,\\quad\\sigma=8",
+      "z=\\dfrac{184-172}8=1.5",
+      "P=1-\\Phi(1.5)\\approx0.067"
+     ],
+     "say": "Heights here have the mean one hundred and seventy-two, and the standard deviation eight. How many people are taller than one eighty-four? Count in standard deviations. That's one and a half above the middle. Look it up in the table, and take it away from one. About seven per cent."
+    },
+    {
+     "k": "q",
+     "q": "The table gives $\\Phi(1)=0.84$. What is $P(Z>1)$?",
+     "qn": "The table says nought point eight four for one. How likely is a value above one?",
+     "o": [
+      "$0.84$",
+      "$0.16$",
+      "$0.68$"
+     ],
+     "c": 1,
+     "a": "$0.16$",
+     "w": [
+      "The table collects from the left",
+      "$1-0.84$"
+     ],
+     "an": "Nought point one six. The table always collects from the left. So for the right side, take it away from one. Make a small sketch every time, and you'll never get it the wrong way round."
+    },
+    {
+     "kind": "la",
+     "h": "Does the bolt fit?",
+     "side": [
+      "$D=$ hole $-$ bolt",
+      "$\\sigma_D^2=\\sigma^2+\\sigma^2$",
+      "$P(D<0)\\approx0.009$"
+     ],
+     "items": [
+      {
+       "t": "pdf",
+       "f": [
+        "normal",
+        0.1,
+        0.0424
+       ],
+       "x": [
+        -0.05,
+        0.25
+       ],
+       "w": 520,
+       "hh": 270,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        0,
+        0.1,
+        0.2
+       ],
+       "runs": [
+        {
+         "a": [
+          -0.05,
+          -0.05
+         ],
+         "b": [
+          -0.05,
+          0
+         ],
+         "col": "rose",
+         "at": 6
+        }
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      5,
+      6
+     ],
+     "say": "A factory makes bolts, and holes that are a little wider. Both vary a bit. When does a bolt not fit? When the hole minus the bolt is below nought. That difference is a bell again. The means subtract, but the spreads add, like Pythagoras. So the rose part, less than one per cent, goes in the bin."
+    },
+    {
+     "kind": "la",
+     "h": "Why is there a circle in it?",
+     "side": [
+      "$\\displaystyle\\int_{-\\infty}^\\infty e^{-x^2/2}\\,dx=\\sqrt{2\\pi}$"
+     ],
+     "items": [
+      {
+       "t": "darts",
+       "cx": 300,
+       "cy": 300,
+       "r": 175,
+       "n": 500,
+       "at": 2
+      }
+     ],
+     "sat": [
+      5
+     ],
+     "say": "The formula for the bell has pi in it. What's a circle doing there? Throw darts at a point, with a bell's error to the side, and another one up and down. Now look at the cloud. It's round. No direction is special. And that's where the circle's been hiding all the time."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Waiting without memory: $e^{-\\lambda x}$",
+      "$z=\\dfrac{x-\\mu}\\sigma$",
+      "$68$, $95$, $99.7$",
+      "The table collects from the left"
+     ],
+     "say": "So, two curves. One for waiting, with no memory. One for lots of small things added up. For the bell, count in standard deviations, make a sketch, and use the table. And remember sixty-eight, ninety-five, and nearly everybody."
+    }
+   ]
+  },
+  {
+   "lecture": "pr-3-3",
+   "title": "Two at a time",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Two at a time",
+     "sub": "Chance becomes a landscape",
+     "items": [
+      {
+       "t": "square",
+       "rule": "sum",
+       "d": 0.5,
+       "dots": 180,
+       "w": 250,
+       "cx": 725,
+       "cy": 285,
+       "count": 0
+      }
+     ],
+     "say": "Break a stick in two random places. Can you make a triangle with the three pieces? How likely is that? You could think about it all day. Or you could draw one square, and just look. Let's do that."
+    },
+    {
+     "kind": "la",
+     "h": "Two numbers, one point",
+     "side": [
+      "Pairs become points",
+      "Chance becomes area",
+      "$P(X+Y<\\frac12)=\\frac18$"
+     ],
+     "items": [
+      {
+       "t": "square",
+       "rule": "sum",
+       "d": 0.5,
+       "dots": 300,
+       "w": 320,
+       "cx": 290,
+       "cy": 310,
+       "ax": [
+        "x",
+        "y"
+       ],
+       "region": {
+        "at": 5
+       },
+       "go": 2,
+       "dur": 5
+      }
+     ],
+     "sat": [
+      2,
+      4,
+      6
+     ],
+     "say": "Take two random numbers between nought and one. Put the first across, and the second up. Then every pair is one point in this square. No point is more likely than another. So every probability is an area. Here's the question, is the sum less than a half? It's a corner. One eighth."
+    },
+    {
+     "kind": "la",
+     "h": "The broken stick",
+     "side": [
+      "Every piece $<\\frac12$",
+      "$P=\\frac14$"
+     ],
+     "items": [
+      {
+       "t": "square",
+       "rule": "stick",
+       "dots": 400,
+       "w": 320,
+       "cx": 290,
+       "cy": 310,
+       "ax": [
+        "first break",
+        "second break"
+       ],
+       "region": {
+        "at": 3
+       },
+       "go": 1,
+       "dur": 6
+      }
+     ],
+     "sat": [
+      2,
+      4
+     ],
+     "say": "Now for the stick. The two breaks are two random numbers. For a triangle, no piece may be longer than a half. Write that down, and in the square, you get two small triangles. Together they fill exactly one quarter. So once in four, it works."
+    },
+    {
+     "k": "q",
+     "q": "$f(x,y)>0$ only inside a circle. Are $X$ and $Y$ independent?",
+     "qn": "The points only land inside a circle. Are the two numbers independent?",
+     "o": [
+      "Yes",
+      "No"
+     ],
+     "c": 1,
+     "a": "No",
+     "w": [
+      "$X$ near the edge: $Y$ must be near $0$",
+      "Independent needs a rectangle"
+     ],
+     "an": "No. If X is close to the edge, then Y has to be near nought. So one tells you something about the other. For independence, the region must be a rectangle. You can see it without calculating anything."
+    },
+    {
+     "kind": "equation",
+     "h": "The shadow on the wall",
+     "lines": [
+      "f(x,y)=2,\\quad0<y<x<1",
+      "f_X(x)=\\int_0^x2\\,dy=2x"
+     ],
+     "say": "Think of the joint density as a hill over the plane. If you only care about X, shine a light from the side, and look at the shadow. In other words, add up over all the y. Here, that gives two x. Always draw the region first, and then the limits are easy."
+    },
+    {
+     "kind": "la",
+     "h": "Adding two flat ones",
+     "side": [
+      "Blue: one number",
+      "Green: the sum of two"
+     ],
+     "items": [
+      {
+       "t": "pdf",
+       "f": [
+        "tri",
+        0,
+        2
+       ],
+       "x": [
+        -0.3,
+        2.3
+       ],
+       "w": 520,
+       "hh": 270,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        0,
+        1,
+        2
+       ],
+       "max": 1.12,
+       "marks": [
+        {
+         "f": [
+          "unif",
+          0,
+          1
+         ],
+         "col": "blue",
+         "lab": "one number",
+         "lx": 0.45,
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "sat": [
+      0,
+      5
+     ],
+     "say": "One random number is flat. Every value is equally likely. Now add two of them. You'd think that's flat too. It isn't. It's a tent. To get close to two, both must be big. But to get one, there are lots of ways. It's the same as with two dice."
+    },
+    {
+     "k": "q",
+     "q": "$X$ and $Y$ are uniform on $[0,1]$. Where is $X+Y$ most likely?",
+     "qn": "You add two such numbers. Which sum is the most likely?",
+     "o": [
+      "Near $0$",
+      "Near $1$",
+      "Near $2$"
+     ],
+     "c": 1,
+     "a": "Near $1$",
+     "w": [
+      "The top of the tent",
+      "Most ways to make it"
+     ],
+     "an": "Near one. There, the first number can be anything, and the second one can still make up the rest. Near nought or two, there's hardly any choice."
+    },
+    {
+     "kind": "la",
+     "h": "Do they go together?",
+     "side": [
+      "$\\rho=\\dfrac{\\operatorname{Cov}(X,Y)}{\\sigma_X\\sigma_Y}$",
+      "$-1\\le\\rho\\le1$"
+     ],
+     "items": [
+      {
+       "t": "cloud",
+       "cx": 135,
+       "cy": 300,
+       "w": 150,
+       "r": 0.85,
+       "n": 110,
+       "at": 1
+      },
+      {
+       "t": "cloud",
+       "cx": 310,
+       "cy": 300,
+       "w": 150,
+       "r": 0,
+       "n": 110,
+       "col": "blue",
+       "at": 2
+      },
+      {
+       "t": "cloud",
+       "cx": 485,
+       "cy": 300,
+       "w": 150,
+       "r": -0.85,
+       "n": 110,
+       "col": "rose",
+       "at": 3
+      }
+     ],
+     "sat": [
+      4,
+      4.4
+     ],
+     "say": "Look at these three clouds. On the left, more of one means more of the other. In the middle, nothing. On the right, more of one means less of the other. The correlation puts a number on it, between minus one and one. At one, all the points lie on a line."
+    },
+    {
+     "kind": "compare",
+     "h": "Careful with this number",
+     "left": {
+      "title": "It does not mean",
+      "items": [
+       "One causes the other",
+       "$\\rho=0$: independent"
+      ]
+     },
+     "right": {
+      "title": "It does mean",
+      "items": [
+       "How close to a straight line",
+       "Ice cream and sunburn: the sun"
+      ]
+     },
+     "say": "Two warnings. When ice cream sales go up, so does sunburn. Does ice cream burn your skin? No, it's the sun. And correlation nought doesn't mean independent. Points on a circle have correlation nought, and still, they're anything but random."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Two numbers: draw the square",
+      "Limits come from the picture",
+      "Independent: the region is a rectangle",
+      "Correlation is not cause"
+     ],
+     "say": "So when two random things meet, draw a square. Let every point be one possible world, and measure the area. If one number limits the other, they're not independent. And when two things go together, always ask what else could be behind it."
+    }
+   ]
+  },
+  {
+   "lecture": "pr-4-1",
+   "title": "Why averages settle",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Why averages settle",
+     "sub": "The law of large numbers",
+     "items": [
+      {
+       "t": "paths",
+       "src": "coin",
+       "avg": 1,
+       "n": 200,
+       "m": 3,
+       "y": [
+        0,
+        1
+       ],
+       "w": 320,
+       "hh": 230,
+       "cx": 765,
+       "cy": 300,
+       "base": 0,
+       "lines": [
+        {
+         "v": 0.5
+        }
+       ]
+      }
+     ],
+     "say": "Throw a coin a million times, and you'll get very nearly half heads. Everybody knows that. But why? The coin has no memory. It never tries to make up for anything. So who's keeping it in line? Nobody. And we can prove it."
+    },
+    {
+     "kind": "la",
+     "h": "Four people, one die each",
+     "side": [
+      "$\\bar X_n$: the average so far",
+      "Spread $\\dfrac\\sigma{\\sqrt n}$"
+     ],
+     "items": [
+      {
+       "t": "paths",
+       "src": "die",
+       "avg": 1,
+       "n": 400,
+       "m": 4,
+       "y": [
+        1,
+        6
+       ],
+       "base": 1,
+       "w": 480,
+       "hh": 330,
+       "cx": 305,
+       "cy": 305,
+       "mu": 3.5,
+       "env": 3.416,
+       "lines": [
+        {
+         "v": 3.5,
+         "lab": "3.5"
+        }
+       ],
+       "go": 0.6,
+       "dur": 9
+      }
+     ],
+     "sat": [
+      1,
+      4
+     ],
+     "say": "Four people throw a die four hundred times, and each writes down the average so far. At the start it's wild. Then watch. All four are drawn to three and a half. The dashed lines show how far off they should be. They close in, but slower and slower."
+    },
+    {
+     "kind": "equation",
+     "h": "A bargain called Markov",
+     "lines": [
+      "P(X\\ge a)\\le\\dfrac{E(X)}a",
+      "E(X)=3000:\\;P(X\\ge9000)\\le\\tfrac13"
+     ],
+     "say": "To prove it, we need one tiny fact. If the average wage is three thousand, how many people can earn nine thousand or more? At most a third. Otherwise they alone would push the average too high. That's all. It's called Markov's inequality, and you need to know nothing else about the wages."
+    },
+    {
+     "kind": "equation",
+     "h": "And one called Chebyshev",
+     "lines": [
+      "P(|X-\\mu|\\ge k\\sigma)\\le\\dfrac1{k^2}",
+      "k=2:\\;\\le25\\%"
+     ],
+     "say": "Now use the same fact on the squared distance to the mean. Its average is the variance. So being k standard deviations away has at most the chance one over k squared. Two standard deviations, at most a quarter. For any distribution at all. Even the ugliest one you can think of."
+    },
+    {
+     "k": "q",
+     "q": "For a bell curve, about $5\\%$ lie more than $2\\sigma$ away. Chebyshev says at most $25\\%$. Who is right?",
+     "qn": "For the bell, about five per cent lie more than two standard deviations away. Chebyshev says at most twenty-five. Who's right?",
+     "o": [
+      "Only the bell",
+      "Only Chebyshev",
+      "Both"
+     ],
+     "c": 2,
+     "a": "Both",
+     "w": [
+      "At most $25\\%$ includes $5\\%$",
+      "It must hold for every shape"
+     ],
+     "an": "Both. Five is at most twenty-five. Chebyshev has to be right for every shape in the world, so he's careful. That's the price of knowing nothing."
+    },
+    {
+     "kind": "equation",
+     "h": "Now it's one line",
+     "lines": [
+      "\\operatorname{Var}(\\bar X_n)=\\dfrac{\\sigma^2}n",
+      "P(|\\bar X_n-\\mu|\\ge\\varepsilon)\\le\\dfrac{\\sigma^2}{n\\,\\varepsilon^2}\\to0"
+     ],
+     "say": "Here comes the proof. The average of n throws has the variance divided by n. Put that into Chebyshev. The more throws, the smaller the right side. It goes to nought. So the average ends up as close to the mean as you like. Nobody pulls it. It simply can't get away."
+    },
+    {
+     "k": "q",
+     "q": "$60$ heads in the first $100$ tosses. How many do you expect after $1000$?",
+     "qn": "You've had sixty heads in the first hundred tosses. How many do you expect after a thousand?",
+     "o": [
+      "$500$, it evens out",
+      "$510$",
+      "$600$"
+     ],
+     "c": 1,
+     "a": "$510$",
+     "w": [
+      "$60+\\frac{900}2=510$",
+      "Share: $51\\%$"
+     ],
+     "an": "Five hundred and ten. The coin owes you nothing. The ten extra heads stay. But in a thousand tosses, they hardly matter. Sixty per cent has become fifty-one. Chance doesn't fix its mistakes. It drowns them."
+    },
+    {
+     "kind": "la",
+     "h": "Pi out of rain",
+     "side": [
+      "Gold $\\div$ all $\\approx\\dfrac\\pi4$",
+      "Error about $\\dfrac{1.6}{\\sqrt n}$"
+     ],
+     "items": [
+      {
+       "t": "square",
+       "rule": "circle",
+       "dots": 1000,
+       "w": 320,
+       "cx": 290,
+       "cy": 310,
+       "seed": 3,
+       "go": 0.4,
+       "dur": 9
+      }
+     ],
+     "sat": [
+      2,
+      5
+     ],
+     "say": "Let it rain on a square. Count the drops inside the quarter circle, and divide by all of them. That comes close to the area. Multiply by four, and you've got pi. Out of pure chance! It's slow, but this trick works where nothing else does, from weather to films. It's called the Monte Carlo method."
+    },
+    {
+     "kind": "la",
+     "h": "When it fails",
+     "side": [
+      "No mean, no law"
+     ],
+     "items": [
+      {
+       "t": "paths",
+       "src": "cauchy",
+       "avg": 1,
+       "n": 400,
+       "m": 3,
+       "seed": 21,
+       "y": [
+        -8,
+        8
+       ],
+       "w": 480,
+       "hh": 320,
+       "cx": 305,
+       "cy": 305,
+       "go": 1,
+       "dur": 8
+      }
+     ],
+     "sat": [
+      5
+     ],
+     "say": "Does this always work? No. These three averages never settle down. They look calm for a while, and then one enormous value throws them away. It's called the Cauchy distribution, and it has no mean at all. So there's nothing to settle on. Always check that first."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "The average settles, the sum does not",
+      "Error like $\\dfrac1{\\sqrt n}$",
+      "The past is never paid back",
+      "Check that there is a mean"
+     ],
+     "say": "So the average settles because spreads add slowly and you divide by n. That's all the magic there is. The coin never pays back. If somebody tells you that red is due, smile, and keep your money."
+    }
+   ]
+  },
+  {
+   "lecture": "pr-4-2",
+   "title": "The bell appears",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The bell appears",
+     "sub": "The central limit theorem",
+     "items": [
+      {
+       "t": "hist",
+       "cx": 725,
+       "cy": 300,
+       "w": 400,
+       "hh": 230,
+       "p": [
+        0.0,
+        0.0,
+        2e-05,
+        0.00012,
+        0.00063,
+        0.00253,
+        0.00802,
+        0.02063,
+        0.04384,
+        0.07793,
+        0.1169,
+        0.14878,
+        0.16118,
+        0.14878,
+        0.1169,
+        0.07793,
+        0.04384,
+        0.02063,
+        0.00802,
+        0.00253,
+        0.00063,
+        0.00012,
+        2e-05,
+        0.0,
+        0.0
+       ],
+       "labs": 0,
+       "curve": 1
+      }
+     ],
+     "say": "Take any distribution you like. Crooked, lumpy, as ugly as you want. Add up lots of copies. And you always get the same curve. Always. It's maybe the most surprising fact in all of probability. Come and watch."
+    },
+    {
+     "kind": "la",
+     "h": "Start with something ugly",
+     "side": [
+      "$1$, then $2$, $4$, $16$",
+      "What is left is the bell"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 305,
+       "w": 500,
+       "hh": 290,
+       "labs": 0,
+       "fit": 1,
+       "seq": [
+        {
+         "p": [
+          0.4,
+          0.1,
+          0.05,
+          0.05,
+          0.4
+         ]
+        },
+        {
+         "p": [
+          0.16,
+          0.08,
+          0.05,
+          0.05,
+          0.3325,
+          0.085,
+          0.0425,
+          0.04,
+          0.16
+         ],
+         "at": 3
+        },
+        {
+         "p": [
+          0.0256,
+          0.0256,
+          0.0224,
+          0.024,
+          0.1169,
+          0.0854,
+          0.06295,
+          0.06135,
+          0.18091,
+          0.09038,
+          0.05549,
+          0.04983,
+          0.11501,
+          0.0306,
+          0.0152,
+          0.0128,
+          0.0256
+         ],
+         "at": 5
+        },
+        {
+         "p": [
+          0.0,
+          0.0,
+          0.0,
+          1e-05,
+          2e-05,
+          4e-05,
+          8e-05,
+          0.00013,
+          0.00025,
+          0.00044,
+          0.00069,
+          0.00101,
+          0.00159,
+          0.00242,
+          0.0034,
+          0.00455,
+          0.00639,
+          0.00868,
+          0.01109,
+          0.01365,
+          0.01747,
+          0.02164,
+          0.0254,
+          0.02901,
+          0.03428,
+          0.03909,
+          0.04245,
+          0.04519,
+          0.04968,
+          0.05242,
+          0.05288,
+          0.05261,
+          0.05403,
+          0.05286,
+          0.04956,
+          0.04613,
+          0.04435,
+          0.04017,
+          0.03496,
+          0.03043,
+          0.02739,
+          0.02286,
+          0.0184,
+          0.01495,
+          0.01258,
+          0.00958,
+          0.00709,
+          0.00535,
+          0.00419,
+          0.00286,
+          0.00192,
+          0.00134,
+          0.00097,
+          0.00057,
+          0.00035,
+          0.00022,
+          0.00015,
+          7e-05,
+          4e-05,
+          2e-05,
+          1e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ],
+         "at": 7
+        }
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      6
+     ],
+     "say": "This one is really ugly. Nearly always at one end or the other, and hardly ever in the middle. Nothing like a bell. Now add two of them. A bump comes up in the middle. Add four. Still wild. Now sixteen. Where did the ugliness go?"
+    },
+    {
+     "kind": "la",
+     "h": "Why does it happen?",
+     "side": [
+      "Far out: hardly any ways",
+      "In the middle: lots of ways"
+     ],
+     "items": [
+      {
+       "t": "galton",
+       "rows": 10,
+       "n": 260,
+       "cx": 300,
+       "cy": 305,
+       "s": 42,
+       "hh": 150,
+       "go": 0.4,
+       "gap": 0.045,
+       "dt": 0.13,
+       "curve": 1,
+       "seed": 8
+      }
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "say": "Why? To get a very big sum, all of them have to be big at once. That's rare. For a sum in the middle, some are big and some are small, and there are so many more ways to mix them. The details cancel out. Only two numbers survive, the mean and the spread."
+    },
+    {
+     "kind": "equation",
+     "h": "What it says",
+     "lines": [
+      "\\dfrac{S_n-n\\mu}{\\sigma\\sqrt n}\\;\\longrightarrow\\;N(0,1)"
+     ],
+     "say": "In symbols, it looks like this. Take the sum. Take away its mean, and divide by its standard deviation. Then for large n, you get the standard bell. It doesn't matter what you started with. It only needs a mean and a variance, and independent copies."
+    },
+    {
+     "k": "q",
+     "q": "You add up $50$ dice. Which shape does the total have?",
+     "qn": "You throw fifty dice and add them all up. Which shape do the totals have?",
+     "o": [
+      "Flat, like one die",
+      "A tent, like two dice",
+      "Very nearly a bell"
+     ],
+     "c": 2,
+     "a": "Very nearly a bell",
+     "w": [
+      "Mean $175$",
+      "$\\sigma=\\sqrt{50\\cdot\\frac{35}{12}}\\approx12$"
+     ],
+     "an": "Very nearly a bell. One die is flat, two make a tent, and with three you can already see it bend. With fifty, you couldn't tell the difference by eye."
+    },
+    {
+     "kind": "equation",
+     "h": "A hundred dice",
+     "lines": [
+      "n\\mu=350,\\quad\\sigma\\sqrt n\\approx17.1",
+      "z=\\dfrac{370.5-350}{17.1}\\approx1.2",
+      "P\\approx0.115"
+     ],
+     "say": "Throw a hundred dice. How likely is a total above three hundred and seventy? The mean is three hundred and fifty. The standard deviation is about seventeen. So you're one point two above the middle. The table says, about eleven and a half per cent. Three lines. Try doing that by counting."
+    },
+    {
+     "kind": "la",
+     "h": "Is this coin fair?",
+     "side": [
+      "$60$ of $100$: $3\\%$",
+      "$600$ of $1000$: $z=6.3$"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 305,
+       "w": 520,
+       "hh": 280,
+       "x0": 35,
+       "step": 5,
+       "p": [
+        0.00086,
+        0.00156,
+        0.0027,
+        0.00447,
+        0.00711,
+        0.01084,
+        0.01587,
+        0.02229,
+        0.03007,
+        0.03895,
+        0.04847,
+        0.05796,
+        0.06659,
+        0.07353,
+        0.07803,
+        0.07959,
+        0.07803,
+        0.07353,
+        0.06659,
+        0.05796,
+        0.04847,
+        0.03895,
+        0.03007,
+        0.02229,
+        0.01587,
+        0.01084,
+        0.00711,
+        0.00447,
+        0.0027,
+        0.00156,
+        0.00086
+       ],
+       "curve": 1,
+       "marks": [
+        {
+         "from": 25,
+         "to": 30,
+         "col": "rose",
+         "at": 3
+        }
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      6
+     ],
+     "say": "Someone tosses a coin a hundred times, and gets sixty heads. Is it fake? Look at a fair coin. Sixty or more is the rose part, about three per cent. Unusual, but it happens. Would you accuse somebody because of that? But six hundred out of a thousand? That's more than six standard deviations. Now I would."
+    },
+    {
+     "kind": "la",
+     "h": "How sure are you?",
+     "side": [
+      "$\\bar x\\pm1.96\\,\\dfrac\\sigma{\\sqrt n}$"
+     ],
+     "items": [
+      {
+       "t": "nets",
+       "cx": 300,
+       "cy": 305,
+       "n": 20,
+       "w": 480,
+       "hh": 360,
+       "at": 1,
+       "dur": 5,
+       "seed": 30
+      }
+     ],
+     "sat": [
+      1
+     ],
+     "say": "Now turn it round. Twenty people each ask a sample, and each gives an interval. The line is the truth. Most of them catch it. But one in twenty misses, and that person doesn't know it. That's what ninety-five per cent means. The truth doesn't move. The intervals do."
+    },
+    {
+     "k": "q",
+     "q": "A poll wants an error of at most $3$ points. How many people?",
+     "qn": "A poll wants to be right to about three points. How many people does it have to ask?",
+     "o": [
+      "About $100$",
+      "About $1000$",
+      "A tenth of the country"
+     ],
+     "c": 1,
+     "a": "About $1000$",
+     "w": [
+      "$1.96\\cdot\\dfrac{0.5}{\\sqrt n}\\le0.03$",
+      "$n\\ge1068$"
+     ],
+     "an": "About a thousand. And it doesn't matter how big the country is. Look at the formula, the country isn't in it. What matters is that you really choose them at random."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Sums of many become a bell",
+      "Mean of the sum, spread of the sum, $z$",
+      "Whole numbers: start at a half",
+      "$95\\%$: one in twenty misses"
+     ],
+     "say": "So add up lots of independent things, and you'll get a bell. Find the mean of the sum, find its spread, and count how far out you are. And when a poll gives you a number, ask how many people they asked, and how they chose them."
+    }
+   ]
+  },
+  {
+   "lecture": "pr-4-3",
+   "title": "The walk of chance",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The walk of chance",
+     "sub": "And why the casino always wins",
+     "items": [
+      {
+       "t": "paths",
+       "n": 150,
+       "m": 3,
+       "y": [
+        -30,
+        30
+       ],
+       "w": 320,
+       "hh": 260,
+       "cx": 765,
+       "cy": 300,
+       "seed": 3
+      }
+     ],
+     "say": "Someone takes a step to the left, or to the right. A coin decides. Then another step, and another. Where are they after a hundred steps? It sounds like a silly game. But it's how dust moves in the air, and how people lose their money."
+    },
+    {
+     "kind": "la",
+     "h": "How far do you get?",
+     "side": [
+      "$E(S_n)=0$",
+      "Typical distance: $\\sqrt n$"
+     ],
+     "items": [
+      {
+       "t": "paths",
+       "n": 400,
+       "m": 6,
+       "y": [
+        -55,
+        55
+       ],
+       "env": 2,
+       "w": 490,
+       "hh": 340,
+       "cx": 300,
+       "cy": 305,
+       "seed": 280,
+       "go": 0.4,
+       "dur": 8
+      }
+     ],
+     "sat": [
+      1,
+      4
+     ],
+     "say": "Here are six of these walks. On average, they're still at the start. But that's not where they are. They've spread out, inside the dashed curve. And that curve is a root. A hundred steps take you about ten steps away. For twenty, you need four hundred."
+    },
+    {
+     "k": "q",
+     "q": "A smell drifts $1$ metre in $3$ hours by diffusion alone. How long for $2$ metres?",
+     "qn": "Without any draught, a smell drifts one metre in about three hours. How long does it need for two metres?",
+     "o": [
+      "$6$ hours",
+      "$12$ hours",
+      "$24$ hours"
+     ],
+     "c": 1,
+     "a": "$12$ hours",
+     "w": [
+      "Distance $\\sim\\sqrt{\\text{time}}$",
+      "Twice as far, four times as long"
+     ],
+     "an": "Twelve hours. Twice as far takes four times as long, because of the root. So if you can smell the cake straight away, thank the draught."
+    },
+    {
+     "kind": "la",
+     "h": "All or nothing",
+     "side": [
+      "Fair game: $P=\\dfrac aN$",
+      "$\\frac3{10}$"
+     ],
+     "items": [
+      {
+       "t": "paths",
+       "n": 60,
+       "m": 5,
+       "y": [
+        0,
+        10
+       ],
+       "from": 3,
+       "wall": [
+        0,
+        10
+       ],
+       "base": 0,
+       "w": 460,
+       "hh": 320,
+       "cx": 315,
+       "cy": 305,
+       "seed": 8,
+       "go": 1,
+       "dur": 7,
+       "lines": [
+        {
+         "v": 10,
+         "lab": "goal",
+         "col": "green"
+        },
+        {
+         "v": 0,
+         "lab": "0",
+         "col": "red"
+        }
+       ]
+      }
+     ],
+     "sat": [
+      5,
+      6
+     ],
+     "say": "Now with money. You've got a few pounds, and you play a fair game, a pound at a time. You stop when you've got nothing left, or when you've reached your goal. Start at three, and aim for ten. How likely do you make it? Three tenths. Exactly how far along you already are."
+    },
+    {
+     "kind": "equation",
+     "h": "Look one step ahead",
+     "lines": [
+      "P_a=\\tfrac12P_{a+1}+\\tfrac12P_{a-1}",
+      "P_0=0,\\quad P_N=1"
+     ],
+     "say": "How do you find that? Here's the trick for every problem like it. Look just one step ahead. After one round, you've a pound more or a pound less, and the game starts again. So your chance now is the average of those two. That makes a straight line, from nought to one. And that's it."
+    },
+    {
+     "kind": "la",
+     "h": "Red at roulette",
+     "side": [
+      "Red: $\\frac{18}{37}\\approx48.6\\%$"
+     ],
+     "items": [
+      {
+       "t": "paths",
+       "p": 0.4865,
+       "n": 900,
+       "m": 5,
+       "from": 50,
+       "wall": [
+        0,
+        100
+       ],
+       "y": [
+        0,
+        100
+       ],
+       "base": 0,
+       "w": 470,
+       "hh": 320,
+       "cx": 315,
+       "cy": 305,
+       "seed": 9,
+       "go": 2,
+       "dur": 8,
+       "lines": [
+        {
+         "v": 100,
+         "lab": "100",
+         "col": "green"
+        },
+        {
+         "v": 0,
+         "lab": "0",
+         "col": "red"
+        }
+       ]
+      }
+     ],
+     "sat": [
+      0
+     ],
+     "say": "At roulette, red comes a little less than half the time. Hardly any difference, right? Here are five evenings, fifty pounds each, a pound at a time. They look almost fair. But every path is tilted a tiny bit, and the evening is long."
+    },
+    {
+     "kind": "la",
+     "h": "The longer you play",
+     "side": [
+      "$P=\\dfrac1{1+r^a}$",
+      "$r=\\frac{19}{18}$"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 300,
+       "w": 460,
+       "hh": 280,
+       "p": [
+        0.486,
+        0.368,
+        0.063,
+        0.0045
+       ],
+       "labs": [
+        "£1",
+        "£10",
+        "£50",
+        "£100"
+       ],
+       "vals": [
+        "48.6%",
+        "36.8%",
+        "6.3%",
+        "0.45%"
+       ],
+       "max": 0.55,
+       "marks": [
+        {
+         "i": 3,
+         "col": "rose",
+         "at": 3
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      1.4
+     ],
+     "say": "You want to double your money, a pound at a time. With ten pounds, you make it in about thirty-seven per cent of cases. With fifty, about six. With a hundred, less than half a per cent. It's the same wheel. Just more rounds. Small and often beats everything."
+    },
+    {
+     "k": "q",
+     "q": "You must double your money at an unfair game. What is best?",
+     "qn": "You have to double your money at an unfair game. What's the best plan?",
+     "o": [
+      "Many small bets",
+      "One big bet",
+      "It makes no difference"
+     ],
+     "c": 1,
+     "a": "One big bet",
+     "w": [
+      "Fewest rounds, least disadvantage",
+      "$48.6\\%$ at best"
+     ],
+     "an": "One big bet. Each round costs you a little, so play as few as you can. That gives you nearly forty-nine per cent. The best plan of all, of course, is to go home."
+    },
+    {
+     "kind": "la",
+     "h": "Will you ever come home?",
+     "side": [
+      "Pólya, $1921$"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 300,
+       "w": 440,
+       "hh": 280,
+       "p": [
+        1,
+        1,
+        0.3405
+       ],
+       "labs": [
+        "line",
+        "plane",
+        "space"
+       ],
+       "vals": [
+        "100%",
+        "100%",
+        "34%"
+       ],
+       "max": 1.15,
+       "marks": [
+        {
+         "i": 2,
+         "col": "rose",
+         "at": 3
+        }
+       ]
+      }
+     ],
+     "sat": [
+      4
+     ],
+     "say": "Let the walk go on for ever. On a line, it comes back to the start, for certain. On a flat street map, too. But in space, only about once in three. There's a saying. A drunk man finds his way home, but a drunk bird may be lost for ever."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Distance grows like $\\sqrt n$",
+      "Look one step ahead",
+      "Fair: $\\dfrac aN$",
+      "A small edge, often enough, wins"
+     ],
+     "say": "So a random walk gets away like a root. When you don't know a chance, call it P, and look one step ahead. And remember what the casino knows. A small edge, repeated often enough, always wins. That's true for the bank. And it's true for you, if you do a little maths every day."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3069 @@
+{
+ "part": "linalg-b",
+ "films": [
+  {
+   "lecture": "la-5-1",
+   "title": "Projections",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Projections",
+     "sub": "The nearest point has a right angle",
+     "t": "plane",
+     "u": 76,
+     "ox": 600,
+     "oy": 380,
+     "grid": false,
+     "lines": [
+      {
+       "d": [
+        3,
+        1
+       ],
+       "col": "gold",
+       "w": 3
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1.5,
+        3
+       ]
+      },
+      {
+       "v": [
+        2.25,
+        0.75
+       ],
+       "col": "green"
+      },
+      {
+       "v": [
+        -0.75,
+        2.25
+       ],
+       "from": [
+        2.25,
+        0.75
+       ],
+       "col": "rose",
+       "dash": 1
+      }
+     ],
+     "say": "You're standing in a field, and there's a straight road. What's the shortest way to the road? You already know. Walk at a right angle to it. Today that one idea gives us a formula, a matrix, and later half of data science."
+    },
+    {
+     "kind": "equation",
+     "h": "One product, two jobs",
+     "lines": [
+      "\\mathbf u\\cdot\\mathbf v=u_1v_1+u_2v_2+\\dots+u_nv_n",
+      "\\mathbf u\\cdot\\mathbf v=|\\mathbf u|\\,|\\mathbf v|\\cos\\theta",
+      "\\mathbf u\\cdot\\mathbf v=0\\iff\\text{right angle}"
+     ],
+     "say": "The dot product does two jobs at once. Multiply in pairs and add, and you get a number. That number knows about lengths and angles. And if it's zero, the two vectors are at a right angle. That works in three dimensions, and in three hundred."
+    },
+    {
+     "kind": "la",
+     "h": "The shadow",
+     "t": "plane",
+     "side": [
+      "$\\mathbf p$: the shadow",
+      "$\\mathbf e=\\mathbf b-\\mathbf p$: the error",
+      "$\\mathbf e\\perp$ the line"
+     ],
+     "sat": [
+      2,
+      3,
+      4
+     ],
+     "u": 88,
+     "ox": 150,
+     "oy": 410,
+     "grid": false,
+     "lines": [
+      {
+       "d": [
+        3,
+        1
+       ],
+       "col": "gold",
+       "at": 0,
+       "w": 3
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1.5,
+        3
+       ],
+       "lab": "b",
+       "at": 0,
+       "side": -1
+      },
+      {
+       "v": [
+        2.25,
+        0.75
+       ],
+       "lab": "p",
+       "col": "green",
+       "at": 2,
+       "ly": 20
+      },
+      {
+       "v": [
+        -0.75,
+        2.25
+       ],
+       "from": [
+        2.25,
+        0.75
+       ],
+       "lab": "e",
+       "col": "rose",
+       "dash": 1,
+       "at": 3,
+       "lx": 52,
+       "ly": 96
+      }
+     ],
+     "say": "Here's a line, and a point b that isn't on it. Drop b straight down, like a shadow at noon. The place where it lands is called the projection, p. And the drop itself is the error, e. The two of them make a right angle."
+    },
+    {
+     "kind": "equation",
+     "h": "The formula falls out",
+     "lines": [
+      "\\mathbf a\\cdot(\\mathbf b-\\hat x\\,\\mathbf a)=0",
+      "\\hat x=\\frac{\\mathbf a\\cdot\\mathbf b}{\\mathbf a\\cdot\\mathbf a},\\qquad\\mathbf p=\\hat x\\,\\mathbf a"
+     ],
+     "say": "Now just write down that right angle. The shadow is some multiple of a. The error is what's left. Set their dot product to zero, solve for the multiple, and it falls right out. A dot b over a dot a. That's the whole derivation."
+    },
+    {
+     "kind": "equation",
+     "h": "Try it",
+     "lines": [
+      "\\mathbf a=(1,2,2),\\quad\\mathbf b=(4,1,5)",
+      "\\mathbf a\\cdot\\mathbf b=16,\\qquad\\mathbf a\\cdot\\mathbf a=9",
+      "\\mathbf p=\\tfrac{16}9\\,(1,2,2)"
+     ],
+     "say": "Take the direction one, two, two, and the point four, one, five. A dot b is four plus two plus ten, so sixteen. A dot a is nine. So the nearest point is sixteen ninths of one, two, two. No calculus, no minimising."
+    },
+    {
+     "kind": "la",
+     "h": "Why is it the nearest?",
+     "t": "plane",
+     "side": [
+      "Any other point",
+      "The longest side of a right triangle"
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "u": 88,
+     "ox": 150,
+     "oy": 410,
+     "grid": false,
+     "lines": [
+      {
+       "d": [
+        3,
+        1
+       ],
+       "col": "gold",
+       "at": 0,
+       "w": 3
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        -0.75,
+        2.25
+       ],
+       "from": [
+        2.25,
+        0.75
+       ],
+       "lab": "e",
+       "col": "rose",
+       "at": 0,
+       "lx": 14,
+       "ly": 120
+      },
+      {
+       "v": [
+        -2.1,
+        1.8
+       ],
+       "from": [
+        3.6,
+        1.2
+       ],
+       "col": "blue",
+       "at": 1,
+       "dash": 1
+      },
+      {
+       "v": [
+        1.35,
+        0.45
+       ],
+       "from": [
+        2.25,
+        0.75
+       ],
+       "col": "gold",
+       "at": 2
+      },
+      {
+       "v": [
+        1.5,
+        3
+       ],
+       "dot": 7,
+       "lab": "b",
+       "at": 0
+      }
+     ],
+     "say": "How do we know that nothing on the line is nearer? Take any other point on it. Now you've got a triangle with a right angle, and the way to the other point is the longest side. Pythagoras says that it's longer than the drop. Always."
+    },
+    {
+     "k": "q",
+     "q": "Project $\\mathbf b=(3,4)$ onto the line of $\\mathbf a=(1,0)$. What is $\\mathbf p$?",
+     "qn": "Project three, four onto the line of one, zero. What do you get?",
+     "o": [
+      "$(0,4)$",
+      "$(3,0)$",
+      "$(5,0)$"
+     ],
+     "c": 1,
+     "a": "$(3,0)$",
+     "w": [
+      "$\\hat x=\\tfrac{3}{1}=3$",
+      "$\\mathbf p=3\\,(1,0)$"
+     ],
+     "an": "Three, zero. The dot product is three, and a dot a is one. The shadow on the horizontal axis is just the horizontal part."
+    },
+    {
+     "kind": "la",
+     "h": "Onto a plane",
+     "t": "space3",
+     "side": [
+      "$\\mathbf p$ in the plane",
+      "$\\mathbf e\\perp$ both columns of $A$"
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "u": 88,
+     "R": 2,
+     "spin": 0.14,
+     "floor": false,
+     "planes": [
+      {
+       "n": [
+        0,
+        0,
+        1
+       ],
+       "d": 0,
+       "col": "green",
+       "at": 0
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1.3,
+        1.1,
+        1.6
+       ],
+       "lab": "b",
+       "at": 0
+      },
+      {
+       "v": [
+        1.3,
+        1.1,
+        0
+       ],
+       "lab": "p",
+       "col": "green",
+       "at": 1
+      },
+      {
+       "v": [
+        0,
+        0,
+        1.6
+       ],
+       "from": [
+        1.3,
+        1.1,
+        0
+       ],
+       "lab": "e",
+       "col": "rose",
+       "dash": 1,
+       "at": 1,
+       "lx": -16,
+       "ly": 66
+      }
+     ],
+     "say": "The same idea works for a plane. The shadow p lies in the plane, and the error stands straight up from it. So the error is at a right angle to every arrow in the plane at once. Two arrows are enough to check."
+    },
+    {
+     "kind": "equation",
+     "h": "The normal equations",
+     "lines": [
+      "A^{\\mathsf T}(\\mathbf b-A\\hat{\\mathbf x})=\\mathbf 0",
+      "A^{\\mathsf T}A\\,\\hat{\\mathbf x}=A^{\\mathsf T}\\mathbf b",
+      "\\mathbf p=A\\hat{\\mathbf x}"
+     ],
+     "say": "Put the arrows of the plane in the columns of A. Saying that the error is perpendicular to all of them is one short equation. Tidy it up, and you get the normal equations. They're the most used equations in all of statistics, and they're just a right angle."
+    },
+    {
+     "kind": "equation",
+     "h": "A matrix that makes shadows",
+     "lines": [
+      "P=A(A^{\\mathsf T}A)^{-1}A^{\\mathsf T}",
+      "P^2=P,\\qquad P^{\\mathsf T}=P"
+     ],
+     "say": "You can put it all into one matrix P that turns every b into its shadow. And think about this. What's the shadow of a shadow? It's already on the plane, so it stays where it is. That's why P squared is P. You can see it without any algebra."
+    },
+    {
+     "k": "q",
+     "q": "$P$ projects onto a plane in $\\mathbb R^3$. What is $P\\mathbf v$ if $\\mathbf v$ is perpendicular to the plane?",
+     "qn": "P projects onto a plane in space. What does it do to a vector that's perpendicular to the plane?",
+     "o": [
+      "$\\mathbf 0$",
+      "$\\mathbf v$",
+      "$-\\mathbf v$"
+     ],
+     "c": 0,
+     "a": "$\\mathbf 0$",
+     "w": [
+      "looking straight down, its shadow is a point",
+      "so $\\mathbf v$ is in the null space of $P$"
+     ],
+     "an": "It sends it to zero. An arrow that points straight up has no shadow at noon. All that's left is a single point, the origin."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "The error makes a right angle",
+      "On a line: $\\hat x=\\dfrac{\\mathbf a\\cdot\\mathbf b}{\\mathbf a\\cdot\\mathbf a}$",
+      "On a space: $A^{\\mathsf T}A\\hat{\\mathbf x}=A^{\\mathsf T}\\mathbf b$",
+      "A shadow of a shadow is the same shadow"
+     ],
+     "say": "Okay, let's put it all together. The nearest point is where the error makes a right angle. Everything else today was just writing that down. Next time, we'll use it to draw the best line through messy data."
+    }
+   ]
+  },
+  {
+   "lecture": "la-5-2",
+   "title": "Least squares",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Least squares",
+     "sub": "The best answer when there is no answer",
+     "t": "scatter",
+     "u": 70,
+     "ox": 520,
+     "oy": 400,
+     "pts": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5.2
+      ]
+     ],
+     "line": true,
+     "say": "In eighteen oh one, astronomers found a new little planet, Ceres, and lost it again behind the Sun. A twenty-four year old called Gauss had a few shaky measurements, and told them where to look. This is the method he used."
+    },
+    {
+     "kind": "la",
+     "h": "Too many equations",
+     "t": "scatter",
+     "side": [
+      "4 equations, 2 unknowns",
+      "No exact solution"
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "u": 78,
+     "ox": 130,
+     "oy": 420,
+     "pts": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "say": "You've measured four points, and you want one line through all of them. That's four equations and only two unknowns. And of course they don't fit, because real measurements never do. So there's no solution. Do we give up?"
+    },
+    {
+     "kind": "la",
+     "h": "Make the squares small",
+     "t": "scatter",
+     "side": [
+      "gap = measured − predicted",
+      "Make the sum of the squares smallest"
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "u": 78,
+     "ox": 130,
+     "oy": 420,
+     "pts": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "line": [
+      1,
+      1.5
+     ],
+     "line0": [
+      0.2,
+      2.6
+     ],
+     "res": true,
+     "sq": true,
+     "settle": {
+      "at": 3
+     },
+     "say": "No. We look for the line that misses by the least. Measure how far each point is above or below the line, and build a square on each gap. Now tilt the line until the total area of the squares is as small as it can be."
+    },
+    {
+     "kind": "equation",
+     "h": "It's just a projection",
+     "lines": [
+      "A=\\begin{pmatrix}1&0\\\\1&1\\\\1&2\\\\1&3\\end{pmatrix},\\quad\\mathbf b=\\begin{pmatrix}1\\\\3\\\\4\\\\4\\end{pmatrix}",
+      "A^{\\mathsf T}A\\,\\hat{\\mathbf x}=A^{\\mathsf T}\\mathbf b"
+     ],
+     "say": "And here's the surprising part. You've already solved this. All the results a line could give make up a plane in four dimensional space. Your measurements are a point that isn't in it. The best fit is the shadow. So use the normal equations."
+    },
+    {
+     "kind": "equation",
+     "h": "Put the numbers in",
+     "lines": [
+      "\\begin{pmatrix}4&6\\\\6&14\\end{pmatrix}\\begin{pmatrix}c\\\\m\\end{pmatrix}=\\begin{pmatrix}12\\\\23\\end{pmatrix}",
+      "m=1,\\qquad c=1.5",
+      "y=1.5+x"
+     ],
+     "say": "Four points, so there's a four. The x values add up to six, and their squares to fourteen. On the right, the y values add up to twelve, and x times y adds up to twenty-three. Solve those two, and the line is y equals one and a half plus x."
+    },
+    {
+     "k": "q",
+     "q": "The gaps of that line are $-0.5,\\;0.5,\\;0.5,\\;-0.5$. What do they add up to, and why?",
+     "qn": "The gaps of that line are minus a half, a half, a half, and minus a half. They add up to zero. Is that luck?",
+     "o": [
+      "Luck",
+      "No, it always happens with a constant term",
+      "No, but only for four points"
+     ],
+     "c": 1,
+     "a": "No, it always happens with a constant term",
+     "w": [
+      "the first column of $A$ is all ones",
+      "the error is perpendicular to it: the sum is $0$"
+     ],
+     "an": "It isn't luck. The error is perpendicular to each column, and the first column is all ones. So the gaps always add up to zero, as long as your line has a constant in it."
+    },
+    {
+     "kind": "equation",
+     "h": "Not only lines",
+     "lines": [
+      "y=c+mx+ax^2",
+      "A=\\begin{pmatrix}1&x_1&x_1^2\\\\1&x_2&x_2^2\\\\\\vdots&\\vdots&\\vdots\\end{pmatrix}"
+     ],
+     "say": "Does it have to be a line? Not at all. If you want a parabola, add a column with the squares of x. The curve bends, but the unknown numbers still come in linearly. So nothing about the method changes. That's what linear really means here."
+    },
+    {
+     "kind": "compare",
+     "h": "When it isn't linear",
+     "left": {
+      "title": "Growth",
+      "items": [
+       "$y=Ce^{kt}$",
+       "$\\ln y=\\ln C+kt$"
+      ]
+     },
+     "right": {
+      "title": "Power law",
+      "items": [
+       "$y=Cx^{p}$",
+       "$\\ln y=\\ln C+p\\ln x$"
+      ]
+     },
+     "say": "What about growth, like a virus or money in a bank? The unknown is in the exponent, so it isn't linear. Take logs, and it becomes a straight line. Fit the line, and then go back. It's a trick you'll use in every science lab."
+    },
+    {
+     "kind": "equation",
+     "h": "How good is it?",
+     "lines": [
+      "R^2=1-\\frac{\\text{squares left over}}{\\text{squares around the mean}}",
+      "R^2=1-\\frac{1}{6}\\approx0.83"
+     ],
+     "say": "How well does the line fit? Compare what's left over with what you'd have if you just guessed the average every time. Here that's one against six. So the line explains about eighty-three per cent of what the points do."
+    },
+    {
+     "kind": "la",
+     "h": "One wild point",
+     "t": "scatter",
+     "side": [
+      "Squares love outliers",
+      "Plot it first"
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "u": 62,
+     "ox": 130,
+     "oy": 430,
+     "pts": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       0.4
+      ]
+     ],
+     "line": true,
+     "res": true,
+     "sq": true,
+     "say": "A warning, though. The gaps are squared, so one point that's far off has enormous power. Look what a single bad measurement does to the line. So always plot your data first. Never trust a fit that you haven't looked at."
+    },
+    {
+     "k": "q",
+     "q": "You fit only a constant $y=c$ to $2,\\,3,\\,7$. What is the best $c$?",
+     "qn": "You fit just a constant to the numbers two, three and seven. What is the best constant?",
+     "o": [
+      "$3$",
+      "$4.5$",
+      "$4$"
+     ],
+     "c": 2,
+     "a": "$4$",
+     "w": [
+      "$A^{\\mathsf T}A=3$ and $A^{\\mathsf T}\\mathbf b=12$",
+      "$c=12\\div3$"
+     ],
+     "an": "It's four, the average. That's what least squares gives when you have only one number to choose. So you've been doing least squares since primary school."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Too many equations: no exact answer",
+      "Smallest sum of squares: project",
+      "$A^{\\mathsf T}A\\hat{\\mathbf x}=A^{\\mathsf T}\\mathbf b$",
+      "Look at the picture before you trust it"
+     ],
+     "say": "Let's put it all together. When there's no exact answer, take the closest one. Closest means a shadow, and a shadow means the normal equations. Gauss used it to find a lost planet. You can use it for your physics homework. Same method."
+    }
+   ]
+  },
+  {
+   "lecture": "la-5-3",
+   "title": "Gram–Schmidt and QR",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Gram–Schmidt",
+     "sub": "Straighten the axes",
+     "t": "plane",
+     "u": 80,
+     "ox": 600,
+     "oy": 380,
+     "grid": false,
+     "vecs": [
+      {
+       "v": [
+        3,
+        1
+       ],
+       "col": "green"
+      },
+      {
+       "v": [
+        1.2,
+        2.4
+       ]
+      },
+      {
+       "v": [
+        -0.6,
+        1.8
+       ],
+       "col": "rose"
+      }
+     ],
+     "say": "Why do we all draw our axes at right angles? Nobody forces us to. It's because everything becomes easier. So if your vectors are leaning, let's straighten them up. There's a recipe for that, and it's just one shadow after another."
+    },
+    {
+     "kind": "la",
+     "h": "Why right angles help",
+     "t": "plane",
+     "side": [
+      "$\\mathbf b=(\\mathbf q_1\\cdot\\mathbf b)\\,\\mathbf q_1+(\\mathbf q_2\\cdot\\mathbf b)\\,\\mathbf q_2$",
+      "No system to solve"
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "u": 88,
+     "ox": 190,
+     "oy": 370,
+     "grid": false,
+     "lines": [
+      {
+       "d": [
+        4,
+        3
+       ],
+       "col": "green",
+       "dash": [
+        4,
+        8
+       ],
+       "w": 1.4,
+       "at": 0
+      },
+      {
+       "d": [
+        -3,
+        4
+       ],
+       "col": "rose",
+       "dash": [
+        4,
+        8
+       ],
+       "w": 1.4,
+       "at": 0
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        0.8,
+        0.6
+       ],
+       "lab": "q₁",
+       "col": "green",
+       "at": 0,
+       "side": -1,
+       "stay": 1
+      },
+      {
+       "v": [
+        -0.6,
+        0.8
+       ],
+       "lab": "q₂",
+       "col": "rose",
+       "at": 0,
+       "side": -1
+      },
+      {
+       "v": [
+        1,
+        3.2
+       ],
+       "lab": "b",
+       "at": 1
+      },
+      {
+       "v": [
+        2.18,
+        1.63
+       ],
+       "col": "green",
+       "dash": 1,
+       "at": 2
+      },
+      {
+       "v": [
+        -1.18,
+        1.57
+       ],
+       "from": [
+        2.18,
+        1.63
+       ],
+       "col": "rose",
+       "dash": 1,
+       "at": 2
+      }
+     ],
+     "say": "Say you have two arrows of length one, at a right angle. To find how much of each you need for b, don't solve anything. Just take the dot product with each. Each arrow works on its own, and never gets in the other's way."
+    },
+    {
+     "kind": "equation",
+     "h": "Orthogonal matrices",
+     "lines": [
+      "Q^{\\mathsf T}Q=I\\quad\\Longrightarrow\\quad Q^{-1}=Q^{\\mathsf T}",
+      "|Q\\mathbf x|=|\\mathbf x|"
+     ],
+     "say": "Put such arrows into the columns of a matrix, and call it Q. Then Q transposed times Q is the identity. So if you want the inverse, you just turn the matrix on its side. And it never changes a length. It's a rotation, or a mirror."
+    },
+    {
+     "k": "q",
+     "q": "Is $\\begin{pmatrix}0.6&-0.8\\\\0.8&0.6\\end{pmatrix}$ orthogonal?",
+     "qn": "Is this matrix orthogonal? The columns are nought point six, nought point eight, and minus nought point eight, nought point six.",
+     "o": [
+      "Yes",
+      "No, the entries are not whole numbers",
+      "No, the columns are too short"
+     ],
+     "c": 0,
+     "a": "Yes",
+     "w": [
+      "$0.36+0.64=1$: length $1$",
+      "$-0.48+0.48=0$: a right angle"
+     ],
+     "an": "Yes. Each column has length one, and their dot product is zero. It's a rotation by about fifty-three degrees."
+    },
+    {
+     "kind": "la",
+     "h": "Straighten the second arrow",
+     "t": "plane",
+     "side": [
+      "Keep $\\mathbf a_1$",
+      "Find the shadow of $\\mathbf a_2$",
+      "Subtract it"
+     ],
+     "sat": [
+      1,
+      2,
+      2
+     ],
+     "u": 92,
+     "ox": 190,
+     "oy": 400,
+     "grid": false,
+     "vecs": [
+      {
+       "v": [
+        3,
+        1
+       ],
+       "lab": "a₁",
+       "col": "green",
+       "at": 0,
+       "ly": 18
+      },
+      {
+       "v": [
+        1.2,
+        2.4
+       ],
+       "lab": "a₂",
+       "at": 0
+      },
+      {
+       "v": [
+        1.8,
+        0.6
+       ],
+       "lab": "shadow",
+       "col": "blue",
+       "at": 2,
+       "ly": 26
+      },
+      {
+       "v": [
+        -0.6,
+        1.8
+       ],
+       "from": [
+        1.8,
+        0.6
+       ],
+       "col": "rose",
+       "dash": 1,
+       "at": 2
+      },
+      {
+       "v": [
+        -0.6,
+        1.8
+       ],
+       "lab": "u₂",
+       "col": "rose",
+       "at": 3,
+       "side": -1
+      }
+     ],
+     "say": "Now, here are two arrows that lean. Leave the first one alone. Take the shadow of the second one on the first, and subtract it. What's left is at a right angle. That's the whole idea. You take away the part you've already got."
+    },
+    {
+     "kind": "equation",
+     "h": "The recipe",
+     "lines": [
+      "\\mathbf u_1=\\mathbf a_1",
+      "\\mathbf u_2=\\mathbf a_2-\\frac{\\mathbf u_1\\cdot\\mathbf a_2}{\\mathbf u_1\\cdot\\mathbf u_1}\\mathbf u_1",
+      "\\mathbf u_3=\\mathbf a_3-\\operatorname{proj}_{\\mathbf u_1}\\mathbf a_3-\\operatorname{proj}_{\\mathbf u_2}\\mathbf a_3"
+     ],
+     "say": "In symbols, it looks like this. Keep the first. From the second, take away its shadow on the first. From the third, take away both shadows. And so on, for as many as you have. At the end, divide each one by its length."
+    },
+    {
+     "kind": "equation",
+     "h": "Do it once",
+     "lines": [
+      "\\mathbf a_1=(1,1,0),\\quad\\mathbf a_2=(1,0,1)",
+      "\\mathbf u_2=(1,0,1)-\\tfrac12(1,1,0)=(\\tfrac12,-\\tfrac12,1)",
+      "\\mathbf q_1=\\tfrac1{\\sqrt2}(1,1,0),\\quad\\mathbf q_2=\\tfrac1{\\sqrt6}(1,-1,2)"
+     ],
+     "say": "Take one, one, zero and one, zero, one. The dot product is one, and the first one's length squared is two. So take away half of the first. You get a half, minus a half, one. Check it with the first. A half minus a half is zero. Good."
+    },
+    {
+     "k": "q",
+     "q": "$\\mathbf a_1=(2,0)$, $\\mathbf a_2=(3,5)$. What is $\\mathbf u_2$?",
+     "qn": "The first vector is two, zero, and the second is three, five. What is u two?",
+     "o": [
+      "$(3,0)$",
+      "$(0,5)$",
+      "$(1,5)$"
+     ],
+     "c": 1,
+     "a": "$(0,5)$",
+     "w": [
+      "shadow: $\\tfrac{6}{4}(2,0)=(3,0)$",
+      "$(3,5)-(3,0)$"
+     ],
+     "an": "Zero, five. The shadow on the horizontal arrow is three, zero. Take that away, and only the upright part is left."
+    },
+    {
+     "kind": "equation",
+     "h": "Keep the receipt again: QR",
+     "lines": [
+      "A=QR",
+      "Q:\\text{ straight columns},\\qquad R:\\text{ upper triangle}"
+     ],
+     "say": "Do you remember L U, where we kept a receipt? It's the same here. Write down what you took away, and you get a triangle, R. So every matrix with independent columns is a straight one times a triangle."
+    },
+    {
+     "kind": "equation",
+     "h": "Why computers love it",
+     "lines": [
+      "A^{\\mathsf T}A\\hat{\\mathbf x}=A^{\\mathsf T}\\mathbf b",
+      "R\\,\\hat{\\mathbf x}=Q^{\\mathsf T}\\mathbf b"
+     ],
+     "say": "And it pays off at once. Put Q R into the normal equations, and nearly everything cancels. You're left with a triangle, so you just climb up the stairs. It's also far more accurate. This is what your calculator's best fit button really does, more or less."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Right angles: each coordinate on its own",
+      "$Q^{-1}=Q^{\\mathsf T}$",
+      "Gram–Schmidt: take away every shadow",
+      "$A=QR$ makes least squares easy"
+     ],
+     "say": "So let's put it all together. Leaning axes get in each other's way, and straight ones don't. Take away the shadows one by one, and any basis can be made straight. Three lectures, and all of them were about one right angle."
+    }
+   ]
+  },
+  {
+   "lecture": "la-6-1",
+   "title": "Eigenvalues and eigenvectors",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Eigenvalues",
+     "sub": "The directions that stay",
+     "t": "plane",
+     "u": 56,
+     "ox": 640,
+     "oy": 290,
+     "basis": false,
+     "m0": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "m": [
+      2,
+      1,
+      1,
+      2
+     ],
+     "move": 5,
+     "wait": 1,
+     "eig": [
+      2,
+      1,
+      1,
+      2
+     ],
+     "say": "Spin a ball any way you like. When it comes to rest, two points on it are exactly where they started. They mark the axis. Nearly every movement has special directions like that, and once you know them, you know nearly everything about it."
+    },
+    {
+     "kind": "la",
+     "h": "Most arrows turn",
+     "t": "plane",
+     "side": [
+      "Gold: stretched by $3$",
+      "Violet: stretched by $1$",
+      "They stay on their lines"
+     ],
+     "sat": [
+      2,
+      4,
+      5
+     ],
+     "u": 56,
+     "oy": 300,
+     "m": [
+      2,
+      1,
+      1,
+      2
+     ],
+     "move": 4,
+     "wait": 1.5,
+     "eig": [
+      2,
+      1,
+      1,
+      2
+     ],
+     "vecs": [
+      {
+       "v": [
+        1,
+        1
+       ],
+       "lab": "v₁"
+      },
+      {
+       "v": [
+        -1,
+        1
+       ],
+       "lab": "v₂",
+       "col": "violet",
+       "side": -1
+      },
+      {
+       "v": [
+        0.4,
+        1.6
+       ],
+       "lab": "x",
+       "col": "dim"
+      }
+     ],
+     "say": "Watch the matrix at work. The grey arrow gets turned to a new direction, like most arrows do. But look at the gold one. It gets three times longer, and it stays on its own line. The violet one doesn't change at all. Those two are special."
+    },
+    {
+     "kind": "equation",
+     "h": "The equation",
+     "lines": [
+      "A\\mathbf v=\\lambda\\mathbf v,\\qquad\\mathbf v\\neq\\mathbf 0"
+     ],
+     "say": "In symbols, A times v is just a number times v. The whole matrix acts like a single number, in that one direction. The number is called the eigenvalue, lambda, and v is the eigenvector. Eigen is German, and it means its own."
+    },
+    {
+     "kind": "equation",
+     "h": "How do you find them?",
+     "lines": [
+      "(A-\\lambda I)\\mathbf v=\\mathbf 0",
+      "\\det(A-\\lambda I)=0"
+     ],
+     "say": "Bring everything to one side. Now you want a matrix that sends some v to zero, and v isn't zero itself. So that matrix has to flatten space. And you know the test for that. Its determinant must be zero. That gives you an equation for lambda."
+    },
+    {
+     "kind": "equation",
+     "h": "Let's do it",
+     "lines": [
+      "\\det\\begin{pmatrix}2-\\lambda&1\\\\1&2-\\lambda\\end{pmatrix}=(2-\\lambda)^2-1",
+      "\\lambda^2-4\\lambda+3=0",
+      "\\lambda=3,\\qquad\\lambda=1"
+     ],
+     "say": "Take two, one, one, two. Subtract lambda on the diagonal, and take the determinant. Two minus lambda, squared, minus one. So two minus lambda is one or minus one, and lambda is one or three. Those are the numbers we saw in the picture."
+    },
+    {
+     "kind": "equation",
+     "h": "Now the vectors",
+     "lines": [
+      "\\lambda=3:\\;\\begin{pmatrix}-1&1\\\\1&-1\\end{pmatrix}\\mathbf v=\\mathbf 0\\;\\Rightarrow\\;\\mathbf v=\\begin{pmatrix}1\\\\1\\end{pmatrix}",
+      "\\lambda=1:\\;\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}\\mathbf v=\\mathbf 0\\;\\Rightarrow\\;\\mathbf v=\\begin{pmatrix}1\\\\-1\\end{pmatrix}"
+     ],
+     "say": "For each lambda, find the null space. With three, you get one, one. With one, you get one, minus one. If you ever get only zero here, stop, because your lambda is wrong. There has to be a direction."
+    },
+    {
+     "k": "q",
+     "q": "$A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$ and $\\mathbf v=(1,1)$. Is $\\mathbf v$ an eigenvector?",
+     "qn": "The matrix is four, one, two, three, and v is one, one. Is v an eigenvector?",
+     "o": [
+      "No",
+      "Yes, with $\\lambda=5$",
+      "Yes, with $\\lambda=1$"
+     ],
+     "c": 1,
+     "a": "Yes, with $\\lambda=5$",
+     "w": [
+      "$A\\mathbf v=(5,5)$",
+      "$(5,5)=5\\,(1,1)$"
+     ],
+     "an": "Yes, with eigenvalue five. Just multiply and look. You get five, five, which is five times one, one. Checking an eigenvector is always that quick."
+    },
+    {
+     "kind": "equation",
+     "h": "Two checks for free",
+     "lines": [
+      "\\lambda_1+\\lambda_2+\\dots=\\operatorname{tr}A",
+      "\\lambda_1\\lambda_2\\cdots=\\det A"
+     ],
+     "say": "Here's something that will save you marks. The eigenvalues add up to the trace, which is the sum of the diagonal. And they multiply to the determinant. For our matrix, three plus one is four, and three times one is three. Check that every time."
+    },
+    {
+     "k": "q",
+     "q": "A $2\\times2$ matrix has trace $7$ and determinant $10$. What are its eigenvalues?",
+     "qn": "A two by two matrix has trace seven and determinant ten. What are its eigenvalues?",
+     "o": [
+      "$7$ and $10$",
+      "$1$ and $6$",
+      "$2$ and $5$"
+     ],
+     "c": 2,
+     "a": "$2$ and $5$",
+     "w": [
+      "two numbers with sum $7$ and product $10$",
+      "$2+5=7$, $\\;2\\cdot5=10$"
+     ],
+     "an": "Two and five. You need two numbers that add up to seven and multiply to ten. You didn't even need to know the matrix."
+    },
+    {
+     "kind": "la",
+     "h": "What if nothing stays?",
+     "t": "plane",
+     "side": [
+      "$\\lambda^2+1=0$",
+      "$\\lambda=\\pm i$: a rotation"
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "u": 64,
+     "oy": 300,
+     "basis": true,
+     "shape": "F",
+     "seq": [
+      {
+       "m": [
+        0,
+        -1,
+        1,
+        0
+       ],
+       "at": 0,
+       "dur": 3
+      }
+     ],
+     "say": "Think of a quarter turn. Every arrow turns, so no direction can stay. And if you do the sum, you get lambda squared equals minus one. The eigenvalues are i and minus i. So complex eigenvalues are the matrix telling you that it rotates."
+    },
+    {
+     "kind": "compare",
+     "h": "Read a matrix at a glance",
+     "left": {
+      "title": "Triangle",
+      "items": [
+       "Eigenvalues stand on the diagonal"
+      ]
+     },
+     "right": {
+      "title": "Projection",
+      "items": [
+       "$1$ on the plane, $0$ across it"
+      ]
+     },
+     "say": "Often you don't need to calculate at all. For a triangle, the eigenvalues are the numbers on the diagonal. For a projection, everything in the plane stays, so that's one, and the drop goes to zero. Think about the movement first, and calculate second."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "$A\\mathbf v=\\lambda\\mathbf v$: the direction stays",
+      "$\\det(A-\\lambda I)=0$ gives $\\lambda$",
+      "Its null space gives $\\mathbf v$",
+      "Check with trace and determinant"
+     ],
+     "say": "Okay, let's put it all together. Find the lambdas with a determinant, find the vectors with a null space, and check with the trace. But hold on to the picture. An eigenvector is a direction that stays. Everything after this is built on it."
+    }
+   ]
+  },
+  {
+   "lecture": "la-6-2",
+   "title": "Diagonalisation and powers",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Diagonalisation",
+     "sub": "A hundred steps in one",
+     "t": "plane",
+     "u": 54,
+     "ox": 560,
+     "oy": 440,
+     "grid": false,
+     "lines": [
+      {
+       "d": [
+        1.618,
+        1
+       ],
+       "col": "gold",
+       "dash": [
+        9,
+        7
+       ]
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1,
+        1
+       ],
+       "col": "blue"
+      },
+      {
+       "v": [
+        2,
+        1
+       ],
+       "col": "green"
+      },
+      {
+       "v": [
+        3,
+        2
+       ],
+       "col": "rose"
+      },
+      {
+       "v": [
+        5,
+        3
+       ],
+       "col": "gold2"
+      }
+     ],
+     "say": "One, one, two, three, five, eight. To get the next one, add the last two. Now tell me the hundredth. You could add ninety-eight times. Or you could find the right axes, and jump there in a single step."
+    },
+    {
+     "kind": "la",
+     "h": "Use the special directions",
+     "t": "plane",
+     "side": [
+      "Axes along the eigenvectors",
+      "$D=\\begin{pmatrix}3&0\\\\0&1\\end{pmatrix}$"
+     ],
+     "sat": [
+      1,
+      5
+     ],
+     "u": 54,
+     "oy": 300,
+     "basis": "bare",
+     "m0": [
+      1,
+      -1,
+      1,
+      1
+     ],
+     "seq": [
+      {
+       "m": [
+        3,
+        -1,
+        3,
+        1
+       ],
+       "at": 3,
+       "dur": 3.4
+      }
+     ],
+     "say": "Last time we found directions that only get stretched. So use them as your axes. Look at this grid. Under the matrix, one side gets three times longer, and the other stays the same. Nothing turns. In this language, the matrix is just two numbers."
+    },
+    {
+     "kind": "equation",
+     "h": "In one line",
+     "lines": [
+      "A=P\\,D\\,P^{-1}",
+      "P:\\text{ eigenvectors},\\qquad D:\\text{ eigenvalues}"
+     ],
+     "say": "You know this formula. Translate, act, translate back. The eigenvectors go into the columns of P, and the eigenvalues go onto the diagonal of D. Keep them in the same order. That's called diagonalising the matrix."
+    },
+    {
+     "kind": "equation",
+     "h": "Now take powers",
+     "lines": [
+      "A^2=PDP^{-1}\\,PDP^{-1}=PD^2P^{-1}",
+      "A^k=P\\,D^k\\,P^{-1}",
+      "D^k=\\begin{pmatrix}\\lambda_1^k&0\\\\0&\\lambda_2^k\\end{pmatrix}"
+     ],
+     "say": "Watch what happens when you multiply it by itself. In the middle, P inverse meets P, and they cancel. That happens every time. So a hundred multiplications become a single one, and you only need the hundredth power of two ordinary numbers."
+    },
+    {
+     "kind": "equation",
+     "h": "With numbers",
+     "lines": [
+      "\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}^k=\\frac12\\begin{pmatrix}3^k+1&3^k-1\\\\3^k-1&3^k+1\\end{pmatrix}",
+      "k=2:\\quad\\begin{pmatrix}5&4\\\\4&5\\end{pmatrix}"
+     ],
+     "say": "For our matrix with eigenvalues three and one, you get this neat formula. Always test it with a small power. For two, three squared is nine. Nine plus one, over two, is five. Nine minus one, over two, is four. And that's what you get by hand."
+    },
+    {
+     "k": "q",
+     "q": "$A$ has eigenvalues $2$ and $-1$. What are the eigenvalues of $A^{10}$?",
+     "qn": "A has eigenvalues two and minus one. What are the eigenvalues of A to the ten?",
+     "o": [
+      "$20$ and $-10$",
+      "$1024$ and $1$",
+      "$1024$ and $-1$"
+     ],
+     "c": 1,
+     "a": "$1024$ and $1$",
+     "w": [
+      "the directions stay, the numbers are raised to the power",
+      "$2^{10}=1024$, $\\;(-1)^{10}=1$"
+     ],
+     "an": "One thousand and twenty-four, and one. The eigenvectors don't change, and each eigenvalue is just raised to the tenth power."
+    },
+    {
+     "kind": "equation",
+     "h": "Fibonacci as a matrix",
+     "lines": [
+      "\\begin{pmatrix}F_{n+1}\\\\F_n\\end{pmatrix}=\\begin{pmatrix}1&1\\\\1&0\\end{pmatrix}\\begin{pmatrix}F_n\\\\F_{n-1}\\end{pmatrix}",
+      "\\lambda^2-\\lambda-1=0,\\qquad\\lambda=\\frac{1\\pm\\sqrt5}2"
+     ],
+     "say": "So let's go back to the rabbits. Put two neighbours into a vector. One step is a matrix. The top is the sum, and the bottom moves along. Its eigenvalues are the golden ratio, about one point six one eight, and minus nought point six one eight."
+    },
+    {
+     "kind": "la",
+     "h": "Watch the arrows",
+     "t": "plane",
+     "side": [
+      "Slope of the line: golden ratio",
+      "The rest dies out"
+     ],
+     "sat": [
+      5,
+      6
+     ],
+     "u": 62,
+     "ox": 80,
+     "oy": 420,
+     "grid": false,
+     "lines": [
+      {
+       "d": [
+        1.618,
+        1
+       ],
+       "col": "gold",
+       "dash": [
+        9,
+        7
+       ],
+       "at": 5
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1,
+        1
+       ],
+       "lab": "(1, 1)",
+       "col": "blue",
+       "at": 1,
+       "side": -1
+      },
+      {
+       "v": [
+        2,
+        1
+       ],
+       "lab": "(2, 1)",
+       "col": "green",
+       "at": 2
+      },
+      {
+       "v": [
+        3,
+        2
+       ],
+       "lab": "(3, 2)",
+       "col": "rose",
+       "at": 3,
+       "side": -1
+      },
+      {
+       "v": [
+        5,
+        3
+       ],
+       "lab": "(5, 3)",
+       "at": 4
+      }
+     ],
+     "say": "Here are the pairs as arrows. One, one. Two, one. Three, two. Five, three. They swing from side to side, and get closer and closer to this gold line. It's the eigenvector of the golden ratio. The other part dies out."
+    },
+    {
+     "kind": "equation",
+     "h": "The formula nobody expects",
+     "lines": [
+      "F_n=\\frac{\\varphi^n-\\psi^n}{\\sqrt5},\\qquad\\varphi=\\tfrac{1+\\sqrt5}2,\\;\\;\\psi=\\tfrac{1-\\sqrt5}2",
+      "F_{100}\\approx3.54\\times10^{20}"
+     ],
+     "say": "And there it is. A formula full of square roots of five, and it gives a whole number every single time. The second part is so small that you can ignore it and just round. The hundredth one has twenty-one digits. You didn't add once."
+    },
+    {
+     "k": "q",
+     "q": "Which matrix **cannot** be diagonalised?",
+     "qn": "Which of these three matrices cannot be diagonalised?",
+     "o": [
+      "$\\begin{pmatrix}2&0\\\\0&2\\end{pmatrix}$",
+      "$\\begin{pmatrix}1&5\\\\0&3\\end{pmatrix}$",
+      "$\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$"
+     ],
+     "c": 2,
+     "a": "$\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$",
+     "w": [
+      "the first is already diagonal",
+      "the second has two different eigenvalues",
+      "the third has only one direction, $(1,0)$"
+     ],
+     "an": "The third one. It has the eigenvalue two twice, but only one direction that stays. You need two for a pair of axes. The first is diagonal already, and the second has two different eigenvalues, which is always enough."
+    },
+    {
+     "kind": "list",
+     "h": "When does it work?",
+     "items": [
+      "$n$ different eigenvalues: always",
+      "Repeated eigenvalue: count the directions",
+      "A shear: never enough"
+     ],
+     "say": "So when does it work? If all the eigenvalues are different, always. If one is repeated, you have to count its directions. A shear is the typical case that fails. It pushes everything sideways, and only one direction stays put."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Eigenvectors as axes",
+      "$A=PDP^{-1}$",
+      "$A^k=PD^kP^{-1}$",
+      "The biggest eigenvalue wins in the end"
+     ],
+     "say": "Let's put it all together. In the right axes, a matrix is only stretching. So powers are easy, and in the long run the biggest eigenvalue takes over. That last sentence is how search engines were born, and it's what we do next."
+    }
+   ]
+  },
+  {
+   "lecture": "la-6-3",
+   "title": "Markov chains and PageRank",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Markov chains",
+     "sub": "What happens in the long run?",
+     "t": "net",
+     "nodes": [
+      {
+       "x": 560,
+       "y": 200,
+       "col": "gold"
+      },
+      {
+       "x": 820,
+       "y": 150,
+       "col": "blue"
+      },
+      {
+       "x": 700,
+       "y": 400,
+       "col": "green"
+      }
+     ],
+     "P": [
+      [
+       0.2,
+       0.5,
+       0.4
+      ],
+      [
+       0.5,
+       0.1,
+       0.4
+      ],
+      [
+       0.3,
+       0.4,
+       0.2
+      ]
+     ],
+     "p0": [
+      1,
+      0,
+      0
+     ],
+     "per": 1.4,
+     "say": "In nineteen ninety-eight, two students had an idea for ranking every page on the web. Imagine somebody clicking links at random, for ever. Which pages do they visit most? That question is an eigenvector, and it became Google."
+    },
+    {
+     "kind": "la",
+     "h": "Sun and rain",
+     "t": "net",
+     "nodes": [
+      {
+       "x": 290,
+       "y": 250,
+       "lab": "Sun",
+       "col": "gold"
+      },
+      {
+       "x": 670,
+       "y": 250,
+       "lab": "Rain",
+       "col": "blue"
+      }
+     ],
+     "P": [
+      [
+       0.8,
+       0.4
+      ],
+      [
+       0.2,
+       0.6
+      ]
+     ],
+     "p0": [
+      0,
+      1
+     ],
+     "per": 1.7,
+     "run": 8,
+     "labels": true,
+     "read": true,
+     "r": 62,
+     "wait": 5,
+     "say": "Let's start small. After a sunny day, it's sunny again eight times out of ten. After a rainy day, there's a forty per cent chance of sun. Start with rain, and follow the chances from day to day. Watch them settle."
+    },
+    {
+     "kind": "equation",
+     "h": "One day is one matrix",
+     "lines": [
+      "P=\\begin{pmatrix}0.8&0.4\\\\0.2&0.6\\end{pmatrix}",
+      "\\mathbf p_{k+1}=P\\,\\mathbf p_k",
+      "\\text{every column adds up to }1"
+     ],
+     "say": "Write the chances into a matrix. The first column says what can follow a sunny day, and the second says what can follow rain. Each column adds up to one, because something has to happen. Then tomorrow is the matrix times today."
+    },
+    {
+     "kind": "equation",
+     "h": "Three days",
+     "lines": [
+      "\\begin{pmatrix}0\\\\1\\end{pmatrix}\\to\\begin{pmatrix}0.4\\\\0.6\\end{pmatrix}\\to\\begin{pmatrix}0.56\\\\0.44\\end{pmatrix}\\to\\begin{pmatrix}0.624\\\\0.376\\end{pmatrix}"
+     ],
+     "say": "Start with certain rain. After one day the chance of sun is nought point four. Then nought point five six, and then nought point six two four. The steps get smaller each time. So it's heading somewhere. But where?"
+    },
+    {
+     "kind": "equation",
+     "h": "Where it stops",
+     "lines": [
+      "P\\,\\boldsymbol\\pi=\\boldsymbol\\pi",
+      "0.2\\,\\pi_1=0.4\\,\\pi_2,\\qquad\\pi_1+\\pi_2=1",
+      "\\boldsymbol\\pi=\\left(\\tfrac23,\\;\\tfrac13\\right)"
+     ],
+     "say": "It stops at a vector that the matrix doesn't change any more. You know what that is. It's an eigenvector with eigenvalue one. Solve it, and make the entries add up to one. Two thirds sun, and one third rain."
+    },
+    {
+     "k": "q",
+     "q": "$P=\\begin{pmatrix}0.9&0.3\\\\0.1&0.7\\end{pmatrix}$. What is the long-run vector?",
+     "qn": "The matrix is nought point nine, nought point three, nought point one, nought point seven. What does it settle to?",
+     "o": [
+      "$(\\tfrac12,\\tfrac12)$",
+      "$(\\tfrac34,\\tfrac14)$",
+      "$(\\tfrac9{10},\\tfrac1{10})$"
+     ],
+     "c": 1,
+     "a": "$(\\tfrac34,\\tfrac14)$",
+     "w": [
+      "$0.1\\,\\pi_1=0.3\\,\\pi_2$",
+      "the first is three times the second"
+     ],
+     "an": "Three quarters and one quarter. What leaves the first has to equal what comes in. So nought point one of the first equals nought point three of the second. The first is three times as big."
+    },
+    {
+     "kind": "equation",
+     "h": "The start is forgotten",
+     "lines": [
+      "\\mathbf p_k=\\boldsymbol\\pi+c\\,\\lambda_2^k\\,\\mathbf v_2",
+      "\\lambda_2=0.4:\\quad0.4^5\\approx0.01"
+     ],
+     "say": "Does it matter that we started with rain? No. The start only appears in the part with the second eigenvalue. Here that's nought point four. After five days it has shrunk to one hundredth. The weather has forgotten what day it began on."
+    },
+    {
+     "kind": "compare",
+     "h": "When it doesn't settle",
+     "left": {
+      "title": "Goes round for ever",
+      "items": [
+       "$\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$",
+       "always swaps: $\\lambda_2=-1$"
+      ]
+     },
+     "right": {
+      "title": "Falls apart",
+      "items": [
+       "$\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$",
+       "no way from one to the other"
+      ]
+     },
+     "say": "Is it always like that? Not quite. If the chain just swaps two places, it goes back and forth for ever. If it falls into two separate parts, the start does matter. But if some power of the matrix has only positive entries, it always settles."
+    },
+    {
+     "kind": "la",
+     "h": "Now the web",
+     "t": "net",
+     "nodes": [
+      {
+       "x": 230,
+       "y": 190,
+       "lab": "A",
+       "col": "gold"
+      },
+      {
+       "x": 700,
+       "y": 180,
+       "lab": "B",
+       "col": "blue"
+      },
+      {
+       "x": 250,
+       "y": 430,
+       "lab": "C",
+       "col": "green"
+      },
+      {
+       "x": 720,
+       "y": 430,
+       "lab": "D",
+       "col": "rose"
+      }
+     ],
+     "P": [
+      [
+       0,
+       0.5,
+       1,
+       0.5
+      ],
+      [
+       0.34,
+       0,
+       0,
+       0.5
+      ],
+      [
+       0.33,
+       0,
+       0,
+       0
+      ],
+      [
+       0.33,
+       0.5,
+       0,
+       0
+      ]
+     ],
+     "p0": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "per": 1.8,
+     "run": 10,
+     "size": true,
+     "wait": 4,
+     "r": 44,
+     "say": "Now let every web page be a circle, and every link an arrow. A bored surfer clicks a random link, again and again. The bigger the circle, the more time they spend there. A page is important if important pages link to it."
+    },
+    {
+     "kind": "equation",
+     "h": "Google's little trick",
+     "lines": [
+      "G=0.85\\,P+0.15\\cdot\\tfrac1N\\begin{pmatrix}1&\\cdots&1\\\\\\vdots&&\\vdots\\\\1&\\cdots&1\\end{pmatrix}"
+     ],
+     "say": "There's one problem. The surfer could get stuck in a corner of the web. So, fifteen per cent of the time, they get bored and jump to any page at all. Now all the entries are positive, and it's certain to settle. Each click multiplies the error by nought point eight five at most."
+    },
+    {
+     "k": "q",
+     "q": "The second eigenvalue is $0.5$. Roughly how many steps until its part is below $\\tfrac1{1000}$ of its start?",
+     "qn": "The second eigenvalue is a half. About how many steps until its part is below one thousandth?",
+     "o": [
+      "About $10$",
+      "About $100$",
+      "About $500$"
+     ],
+     "c": 0,
+     "a": "About $10$",
+     "w": [
+      "$0.5^{10}=\\tfrac1{1024}$"
+     ],
+     "an": "About ten. A half to the tenth power is one over a thousand and twenty-four. The smaller the second eigenvalue, the faster the start is forgotten."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Each column adds up to $1$",
+      "Tomorrow is the matrix times today",
+      "Long run: $P\\boldsymbol\\pi=\\boldsymbol\\pi$",
+      "Speed: the second eigenvalue"
+     ],
+     "say": "So let's put it all together. Chances flow round, and in the end they settle on an eigenvector. It works for weather, for board games, and for billions of web pages. One for the comments. Which square on a Monopoly board do people land on most?"
+    }
+   ]
+  },
+  {
+   "lecture": "la-6-4",
+   "title": "Systems of differential equations",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Systems of differential equations",
+     "sub": "Two things that push each other",
+     "t": "flow2",
+     "m": [
+      -0.2,
+      -1.4,
+      1.4,
+      -0.2
+     ],
+     "x": 380,
+     "y": 0,
+     "w": 580,
+     "hh": 540,
+     "u": 80,
+     "ox": 670,
+     "say": "Foxes eat rabbits. More rabbits means more foxes, and more foxes means fewer rabbits. When two things push each other like that, you can't solve for one alone. But eigenvectors can pull them apart."
+    },
+    {
+     "kind": "equation",
+     "h": "You know the single one",
+     "lines": [
+      "x'=ax\\quad\\Longrightarrow\\quad x=Ce^{at}",
+      "\\mathbf x'=A\\mathbf x\\quad\\Longrightarrow\\quad\\text{?}"
+     ],
+     "say": "You already know the simple case. If the rate of change is a times x, then x grows like e to the a t. Now let x be a vector and a be a matrix. The two parts are mixed up with each other. So what do we do?"
+    },
+    {
+     "kind": "la",
+     "h": "Every point has a velocity",
+     "t": "flow2",
+     "side": [
+      "Each path is one solution",
+      "Straight roads: eigenvectors"
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "m": [
+      1,
+      2,
+      2,
+      1
+     ],
+     "x": 0,
+     "y": 0,
+     "w": 620,
+     "hh": 540,
+     "u": 80,
+     "eig": true,
+     "say": "Here's the picture. At each point, the matrix gives you an arrow, and the arrow says which way to go. Drop a leaf into this stream, and just follow it. Each path is a solution. Do you see two straight roads in there?"
+    },
+    {
+     "kind": "equation",
+     "h": "The straight roads",
+     "lines": [
+      "\\mathbf x=e^{\\lambda t}\\mathbf v",
+      "\\mathbf x'=\\lambda e^{\\lambda t}\\mathbf v=A\\mathbf x"
+     ],
+     "say": "The straight roads are the eigenvectors. If you start on one, the push is along the road, so you stay on it. And there it's only the simple case, with lambda as the rate. Try it, and you'll see that both sides agree."
+    },
+    {
+     "kind": "equation",
+     "h": "Add them up",
+     "lines": [
+      "\\mathbf x(t)=c_1e^{\\lambda_1t}\\mathbf v_1+c_2e^{\\lambda_2t}\\mathbf v_2"
+     ],
+     "say": "And since the equation is linear, you can add solutions. So write your starting point with the eigenvectors, and let each part grow at its own rate. That's the general solution. The two constants come from where you start."
+    },
+    {
+     "kind": "equation",
+     "h": "With numbers",
+     "lines": [
+      "A=\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}:\\;\\;\\lambda=3,\\,(1,1);\\;\\;\\lambda=-1,\\,(1,-1)",
+      "\\mathbf x(0)=(3,1)=2\\,(1,1)+1\\,(1,-1)",
+      "\\mathbf x(t)=2e^{3t}\\binom11+e^{-t}\\binom1{-1}"
+     ],
+     "say": "Take this one. The eigenvalues are three and minus one. Start at three, one. That's two of the first direction, and one of the second. So the answer is two e to the three t, plus one e to the minus t. The second part soon dies away."
+    },
+    {
+     "k": "q",
+     "q": "$A$ has eigenvalues $-1$ and $-4$. What happens to every solution as $t\\to\\infty$?",
+     "qn": "The eigenvalues are minus one and minus four. What happens to every solution in the end?",
+     "o": [
+      "It goes to $\\mathbf 0$",
+      "It grows without limit",
+      "It goes round for ever"
+     ],
+     "c": 0,
+     "a": "It goes to $\\mathbf 0$",
+     "w": [
+      "both $e^{-t}$ and $e^{-4t}$ go to $0$"
+     ],
+     "an": "It goes to zero. Both parts have a negative rate, so both die out. Zero is a stable point, and we call that kind a node."
+    },
+    {
+     "kind": "la",
+     "h": "The signs tell you the picture",
+     "items": [
+      {
+       "t": "flow2",
+       "m": [
+        1,
+        2,
+        2,
+        1
+       ],
+       "x": 0,
+       "y": 0,
+       "w": 474,
+       "h": 540,
+       "u": 62,
+       "eig": true
+      },
+      {
+       "t": "flow2",
+       "m": [
+        -0.4,
+        -1.6,
+        1.6,
+        -0.4
+       ],
+       "x": 486,
+       "y": 0,
+       "w": 474,
+       "h": 540,
+       "u": 62
+      }
+     ],
+     "say": "On the left, one eigenvalue is positive and one is negative. Things come in along one road and shoot out along the other. That's a saddle. On the right, the eigenvalues are complex, so there are no straight roads, and everything spirals in."
+    },
+    {
+     "kind": "compare",
+     "h": "Complex eigenvalues",
+     "left": {
+      "title": "$\\lambda=a\\pm bi$",
+      "items": [
+       "$a$: grows or shrinks",
+       "$b$: how fast it turns"
+      ]
+     },
+     "right": {
+      "title": "So",
+      "items": [
+       "$a<0$: spirals in",
+       "$a=0$: goes round",
+       "$a>0$: spirals out"
+      ]
+     },
+     "say": "With complex eigenvalues, read the two parts separately. The real part says if it grows or shrinks. The imaginary part says how fast it goes round. A swing with friction spirals in. Without friction, it'd go round for ever."
+    },
+    {
+     "k": "q",
+     "q": "The eigenvalues are $0.2\\pm3i$. What does the picture look like?",
+     "qn": "The eigenvalues are nought point two, plus or minus three i. What does the picture look like?",
+     "o": [
+      "Spirals in",
+      "A saddle",
+      "Spirals out"
+     ],
+     "c": 2,
+     "a": "Spirals out",
+     "w": [
+      "the real part $0.2$ is positive: it grows",
+      "the $3$ makes it turn"
+     ],
+     "an": "It spirals out. The three i makes it turn, and the nought point two makes it grow slowly. A positive real part always means unstable."
+    },
+    {
+     "kind": "equation",
+     "h": "The exponential of a matrix",
+     "lines": [
+      "e^{At}=I+At+\\frac{(At)^2}{2!}+\\frac{(At)^3}{3!}+\\cdots",
+      "\\mathbf x(t)=e^{At}\\,\\mathbf x(0)"
+     ],
+     "say": "And here's the boldest idea in this lecture. In the simple case, the answer was e to the a t. So can you put a matrix up there? Yes. Use the power series. It always works, and it gives you the whole solution in one short line."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Eigenvectors are the straight roads",
+      "Each part grows like $e^{\\lambda t}$",
+      "Negative real parts: everything dies out",
+      "Imaginary parts: it turns"
+     ],
+     "say": "Okay, let's put it all together. Split the start into eigenvectors, let each part run at its own speed, and add them up again. And even without solving, the signs of the eigenvalues tell you the picture. That's how engineers check whether a plane is stable."
+    }
+   ]
+  },
+  {
+   "lecture": "la-7-1",
+   "title": "Symmetric matrices",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Symmetric matrices",
+     "sub": "The best matrices there are",
+     "t": "plane",
+     "u": 62,
+     "ox": 650,
+     "oy": 280,
+     "grid": false,
+     "shape": "circle",
+     "m": [
+      2.5,
+      1,
+      1,
+      1
+     ],
+     "move": 4,
+     "wait": 1,
+     "eig": [
+      2.5,
+      1,
+      1,
+      1
+     ],
+     "say": "Some matrices have no real eigenvalues. Some haven't got enough eigenvectors. But if a matrix is symmetric, nothing can go wrong. You always get real numbers, and always a full set of directions, all at right angles. It feels like cheating."
+    },
+    {
+     "kind": "la",
+     "h": "Two lines at a right angle",
+     "t": "plane",
+     "side": [
+      "Circle to ellipse",
+      "Eigenvectors: the axes",
+      "A right angle, always"
+     ],
+     "sat": [
+      1,
+      3,
+      3
+     ],
+     "u": 64,
+     "oy": 290,
+     "grid": false,
+     "shape": "circle",
+     "eig": [
+      2.5,
+      1,
+      1,
+      1
+     ],
+     "seq": [
+      {
+       "m": [
+        2.5,
+        1,
+        1,
+        1
+       ],
+       "at": 1,
+       "dur": 3
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        0.894,
+        0.447
+       ],
+       "lab": "q₁"
+      },
+      {
+       "v": [
+        -0.447,
+        0.894
+       ],
+       "lab": "q₂",
+       "col": "violet",
+       "side": -1
+      }
+     ],
+     "say": "Take the circle, and let a symmetric matrix pull on it. You get an ellipse. Now look at the two eigenvector lines. They're the long axis and the short axis of the ellipse, and they're at a right angle. Every single time."
+    },
+    {
+     "kind": "equation",
+     "h": "The spectral theorem",
+     "lines": [
+      "A=A^{\\mathsf T}\\quad\\Longrightarrow\\quad A=Q\\,\\Lambda\\,Q^{\\mathsf T}",
+      "Q^{-1}=Q^{\\mathsf T}"
+     ],
+     "say": "This is called the spectral theorem. A symmetric matrix can always be diagonalised, and you can choose the eigenvectors at right angles. So P becomes an orthogonal matrix Q, and you get the inverse for nothing. Just turn it on its side."
+    },
+    {
+     "kind": "equation",
+     "h": "Why a right angle?",
+     "lines": [
+      "\\lambda\\,(\\mathbf u\\cdot\\mathbf v)=(A\\mathbf u)\\cdot\\mathbf v=\\mathbf u\\cdot(A\\mathbf v)=\\mu\\,(\\mathbf u\\cdot\\mathbf v)",
+      "(\\lambda-\\mu)(\\mathbf u\\cdot\\mathbf v)=0"
+     ],
+     "say": "Why does that happen? The proof is one line. Because A is symmetric, you can move it from u over to v. One side gives lambda, and the other gives mu. If those are different, the dot product has to be zero. And that's a right angle."
+    },
+    {
+     "kind": "equation",
+     "h": "Do one",
+     "lines": [
+      "A=\\begin{pmatrix}5&2\\\\2&2\\end{pmatrix}:\\quad\\lambda^2-7\\lambda+6=0",
+      "\\lambda=6:\\;\\tfrac1{\\sqrt5}(2,1)\\qquad\\lambda=1:\\;\\tfrac1{\\sqrt5}(1,-2)"
+     ],
+     "say": "Here's one. The trace is seven, and the determinant is six. So the eigenvalues are six and one. The directions are two, one and one, minus two. Multiply them. Two minus two is zero. There's your right angle, and you've checked your work as well."
+    },
+    {
+     "k": "q",
+     "q": "$A$ is symmetric, and $(1,2)$ is an eigenvector for $\\lambda=4$. The other eigenvalue is $9$. Which vector goes with it?",
+     "qn": "A is symmetric. One, two goes with the eigenvalue four. Which vector goes with the other eigenvalue, nine?",
+     "o": [
+      "$(1,-2)$",
+      "$(2,-1)$",
+      "$(2,1)$"
+     ],
+     "c": 1,
+     "a": "$(2,-1)$",
+     "w": [
+      "it must be perpendicular to $(1,2)$",
+      "$1\\cdot2+2\\cdot(-1)=0$"
+     ],
+     "an": "Two, minus one. It has to be at a right angle to one, two. You didn't need to know the matrix at all."
+    },
+    {
+     "kind": "equation",
+     "h": "Quadratic forms",
+     "lines": [
+      "5x^2+4xy+2y^2=\\begin{pmatrix}x&y\\end{pmatrix}\\begin{pmatrix}5&2\\\\2&2\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}",
+      "=6u^2+v^2"
+     ],
+     "say": "Now, where do symmetric matrices come from? From expressions like this one. Split the four x y evenly into the two corners. Turn to the eigenvector axes, and the mixed term disappears. You're left with six u squared plus v squared."
+    },
+    {
+     "kind": "la",
+     "h": "So what shape is it?",
+     "t": "plane",
+     "side": [
+      "A tilted ellipse",
+      "Its axes: the eigenvectors",
+      "Big $\\lambda$: short axis"
+     ],
+     "sat": [
+      0,
+      2,
+      3
+     ],
+     "u": 96,
+     "ox": 300,
+     "oy": 280,
+     "grid": false,
+     "lines": [
+      {
+       "d": [
+        2,
+        1
+       ],
+       "col": "gold",
+       "at": 2,
+       "dash": [
+        9,
+        7
+       ]
+      },
+      {
+       "d": [
+        1,
+        -2
+       ],
+       "col": "violet",
+       "at": 2,
+       "dash": [
+        9,
+        7
+       ]
+      }
+     ],
+     "shape": {
+      "p": [
+       [
+        0.894,
+        0.447
+       ],
+       [
+        1.004,
+        0.216
+       ],
+       [
+        1.103,
+        -0.018
+       ],
+       [
+        1.189,
+        -0.252
+       ],
+       [
+        1.263,
+        -0.482
+       ],
+       [
+        1.322,
+        -0.708
+       ],
+       [
+        1.367,
+        -0.926
+       ],
+       [
+        1.397,
+        -1.133
+       ],
+       [
+        1.412,
+        -1.329
+       ],
+       [
+        1.412,
+        -1.509
+       ],
+       [
+        1.396,
+        -1.673
+       ],
+       [
+        1.364,
+        -1.819
+       ],
+       [
+        1.318,
+        -1.945
+       ],
+       [
+        1.257,
+        -2.05
+       ],
+       [
+        1.183,
+        -2.132
+       ],
+       [
+        1.095,
+        -2.19
+       ],
+       [
+        0.996,
+        -2.225
+       ],
+       [
+        0.885,
+        -2.235
+       ],
+       [
+        0.765,
+        -2.221
+       ],
+       [
+        0.637,
+        -2.183
+       ],
+       [
+        0.501,
+        -2.121
+       ],
+       [
+        0.36,
+        -2.035
+       ],
+       [
+        0.215,
+        -1.927
+       ],
+       [
+        0.068,
+        -1.798
+       ],
+       [
+        -0.08,
+        -1.649
+       ],
+       [
+        -0.227,
+        -1.482
+       ],
+       [
+        -0.372,
+        -1.299
+       ],
+       [
+        -0.512,
+        -1.102
+       ],
+       [
+        -0.647,
+        -0.893
+       ],
+       [
+        -0.775,
+        -0.674
+       ],
+       [
+        -0.894,
+        -0.447
+       ],
+       [
+        -1.004,
+        -0.216
+       ],
+       [
+        -1.103,
+        0.018
+       ],
+       [
+        -1.189,
+        0.252
+       ],
+       [
+        -1.263,
+        0.482
+       ],
+       [
+        -1.322,
+        0.708
+       ],
+       [
+        -1.367,
+        0.926
+       ],
+       [
+        -1.397,
+        1.133
+       ],
+       [
+        -1.412,
+        1.329
+       ],
+       [
+        -1.412,
+        1.509
+       ],
+       [
+        -1.396,
+        1.673
+       ],
+       [
+        -1.364,
+        1.819
+       ],
+       [
+        -1.318,
+        1.945
+       ],
+       [
+        -1.257,
+        2.05
+       ],
+       [
+        -1.183,
+        2.132
+       ],
+       [
+        -1.095,
+        2.19
+       ],
+       [
+        -0.996,
+        2.225
+       ],
+       [
+        -0.885,
+        2.235
+       ],
+       [
+        -0.765,
+        2.221
+       ],
+       [
+        -0.637,
+        2.183
+       ],
+       [
+        -0.501,
+        2.121
+       ],
+       [
+        -0.36,
+        2.035
+       ],
+       [
+        -0.215,
+        1.927
+       ],
+       [
+        -0.068,
+        1.798
+       ],
+       [
+        0.08,
+        1.649
+       ],
+       [
+        0.227,
+        1.482
+       ],
+       [
+        0.372,
+        1.299
+       ],
+       [
+        0.512,
+        1.102
+       ],
+       [
+        0.647,
+        0.893
+       ],
+       [
+        0.775,
+        0.674
+       ]
+      ]
+     },
+     "say": "So five x squared plus four x y plus two y squared equals six is an ellipse. It looks tilted to us. But along its own axes it's perfectly straight. The big eigenvalue belongs to the short axis, because growing fast means you reach six sooner."
+    },
+    {
+     "kind": "compare",
+     "h": "Up, down, or a saddle",
+     "left": {
+      "title": "All $\\lambda>0$",
+      "items": [
+       "A bowl",
+       "The bottom is a minimum"
+      ]
+     },
+     "right": {
+      "title": "Mixed signs",
+      "items": [
+       "A saddle",
+       "Up one way, down the other"
+      ]
+     },
+     "say": "This finishes a story from calculus. At a flat point, the second derivatives make a symmetric matrix. If all its eigenvalues are positive, you're at the bottom of a bowl. All negative, and you're on a hilltop. Mixed signs, and it's a saddle."
+    },
+    {
+     "k": "q",
+     "q": "What is the largest value of $5x^2+4xy+2y^2$ on the circle $x^2+y^2=1$?",
+     "qn": "What is the largest value of that expression on the circle with radius one?",
+     "o": [
+      "$6$",
+      "$5$",
+      "$7$"
+     ],
+     "c": 0,
+     "a": "$6$",
+     "w": [
+      "on the axes it is $6u^2+v^2$ with $u^2+v^2=1$",
+      "best: put everything into $u$"
+     ],
+     "an": "It's six, the biggest eigenvalue. On the circle, u squared and v squared add up to one. So put it all on the one that counts six times. And you get there in the direction two, one."
+    },
+    {
+     "kind": "list",
+     "h": "Where you meet them",
+     "items": [
+      "Stress in a beam: the directions of pure pull",
+      "Spinning things: the axes that do not wobble",
+      "Data: the directions of most spread"
+     ],
+     "say": "And they turn up all over the place. In a steel beam, the eigenvectors are the directions of pure pull. In a spinning satellite, they're the axes that don't wobble. And in a cloud of data, they point where the data spreads the most. That's the last lecture."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Symmetric: real eigenvalues, always",
+      "Eigenvectors at right angles",
+      "$A=Q\\Lambda Q^{\\mathsf T}$",
+      "The signs of $\\lambda$ give the shape"
+     ],
+     "say": "Let's put it all together. If you see a symmetric matrix, smile. The eigenvalues are real, the directions are at right angles, and nothing's missing. Next we ask the obvious question. Can we have something this good for every matrix?"
+    }
+   ]
+  },
+  {
+   "lecture": "la-7-2",
+   "title": "The singular value decomposition",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The singular value decomposition",
+     "sub": "Every matrix is a turn, a stretch and a turn",
+     "t": "plane",
+     "u": 70,
+     "ox": 650,
+     "oy": 290,
+     "grid": false,
+     "shape": "circle",
+     "m": [
+      2,
+      1,
+      0,
+      1.5
+     ],
+     "move": 4,
+     "wait": 1.2,
+     "say": "Here's a fact that sounds far too good. Take any matrix at all. Any size, any numbers. All it does is rotate, stretch along the axes, and rotate again. There's nothing else. This is the best theorem in the course."
+    },
+    {
+     "kind": "la",
+     "h": "What happens to a circle?",
+     "items": [
+      {
+       "t": "plane",
+       "x": 0,
+       "w": 474,
+       "u": 66,
+       "oy": 300,
+       "grid": false,
+       "shape": {
+        "p": "circle",
+        "stay": 1
+       },
+       "vecs": [
+        {
+         "v": [
+          0.77,
+          0.639
+         ],
+         "lab": "v₁",
+         "stay": 1,
+         "at": 3
+        },
+        {
+         "v": [
+          -0.639,
+          0.77
+         ],
+         "lab": "v₂",
+         "col": "violet",
+         "stay": 1,
+         "at": 3,
+         "side": -1
+        }
+       ]
+      },
+      {
+       "t": "plane",
+       "x": 486,
+       "w": 474,
+       "u": 66,
+       "oy": 300,
+       "grid": false,
+       "m0": [
+        1,
+        0,
+        0,
+        1
+       ],
+       "shape": "circle",
+       "seq": [
+        {
+         "m": [
+          2,
+          1,
+          0,
+          1.5
+         ],
+         "at": 0,
+         "dur": 3
+        }
+       ],
+       "vecs": [
+        {
+         "v": [
+          0.77,
+          0.639
+         ],
+         "lab": "σ₁u₁",
+         "at": 3
+        },
+        {
+         "v": [
+          -0.639,
+          0.77
+         ],
+         "lab": "σ₂u₂",
+         "col": "violet",
+         "at": 3,
+         "side": -1
+        }
+       ]
+      }
+     ],
+     "say": "Give a matrix the unit circle, and you always get an ellipse. Now go backwards. Which arrows on the circle became the long axis and the short axis? Here they are. And they were at a right angle before the matrix even touched them."
+    },
+    {
+     "kind": "equation",
+     "h": "In one line",
+     "lines": [
+      "A\\mathbf v_i=\\sigma_i\\mathbf u_i",
+      "A=U\\,\\Sigma\\,V^{\\mathsf T}"
+     ],
+     "say": "So there are straight arrows v going in, and straight arrows u coming out, and each one is stretched by a number sigma. Those are the singular values. Write it for all of them at once, and you've got U, sigma, V transposed."
+    },
+    {
+     "kind": "la",
+     "h": "Three steps",
+     "t": "plane",
+     "side": [
+      "Turn: $V^{\\mathsf T}$",
+      "Stretch: $\\Sigma$",
+      "Turn: $U$"
+     ],
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "u": 72,
+     "oy": 290,
+     "grid": false,
+     "shape": "circle",
+     "seq": [
+      {
+       "m": [
+        0.77,
+        0.639,
+        -0.639,
+        0.77
+       ],
+       "at": 1,
+       "dur": 2.2
+      },
+      {
+       "m": [
+        1.857,
+        1.541,
+        -0.795,
+        0.958
+       ],
+       "at": 2,
+       "dur": 2.4
+      },
+      {
+       "m": [
+        2,
+        1,
+        0,
+        1.5
+       ],
+       "at": 3,
+       "dur": 2.4
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        0.77,
+        0.639
+       ],
+       "lab": "v₁"
+      },
+      {
+       "v": [
+        -0.639,
+        0.77
+       ],
+       "lab": "v₂",
+       "col": "violet",
+       "side": -1
+      }
+     ],
+     "say": "Let's watch it slowly. First a turn, which puts the special arrows on the axes. Then a stretch along the axes, and the circle becomes an ellipse. Then a second turn, and the ellipse is where it belongs. That's all any matrix ever does."
+    },
+    {
+     "kind": "equation",
+     "h": "How do you find it?",
+     "lines": [
+      "A^{\\mathsf T}A=V\\,\\Sigma^{\\mathsf T}\\Sigma\\,V^{\\mathsf T}",
+      "\\sigma_i=\\sqrt{\\lambda_i(A^{\\mathsf T}A)},\\qquad\\mathbf u_i=\\tfrac1{\\sigma_i}A\\mathbf v_i"
+     ],
+     "say": "And how do you find it? A transposed times A is symmetric, whatever A is. So the last lecture applies. Its eigenvectors are the v's. The square roots of its eigenvalues are the sigmas. Then multiply by A to get the u's."
+    },
+    {
+     "kind": "equation",
+     "h": "Do one",
+     "lines": [
+      "A=\\begin{pmatrix}3&0\\\\4&5\\end{pmatrix},\\quad A^{\\mathsf T}A=\\begin{pmatrix}25&20\\\\20&25\\end{pmatrix}",
+      "\\lambda=45,\\;5\\quad\\Rightarrow\\quad\\sigma_1=3\\sqrt5,\\;\\;\\sigma_2=\\sqrt5"
+     ],
+     "say": "Take three, zero, four, five. A transposed A has twenty-five on the diagonal and twenty in the corners. Its eigenvalues are forty-five and five. Take the roots. And check it. The two sigmas multiply to fifteen, which is the determinant."
+    },
+    {
+     "k": "q",
+     "q": "$A^{\\mathsf T}A$ has eigenvalues $16$ and $9$. What are the singular values of $A$?",
+     "qn": "A transposed A has eigenvalues sixteen and nine. What are the singular values of A?",
+     "o": [
+      "$16$ and $9$",
+      "$256$ and $81$",
+      "$4$ and $3$"
+     ],
+     "c": 2,
+     "a": "$4$ and $3$",
+     "w": [
+      "take square roots",
+      "singular values are never negative"
+     ],
+     "an": "Four and three. The singular values are the square roots, and they're never negative."
+    },
+    {
+     "kind": "list",
+     "h": "Everything is in there",
+     "items": [
+      "Rank: how many $\\sigma$ are not zero",
+      "Column space: the first $\\mathbf u$'s",
+      "Null space: the last $\\mathbf v$'s",
+      "$|\\det A|=\\sigma_1\\sigma_2\\cdots\\sigma_n$"
+     ],
+     "say": "Once you have it, you can read off everything from this course. The rank is the number of sigmas that aren't zero. The first u's are a basis of the column space, and the last v's are one of the null space. All of them already at right angles."
+    },
+    {
+     "kind": "equation",
+     "h": "A sum of simple layers",
+     "lines": [
+      "A=\\sigma_1\\mathbf u_1\\mathbf v_1^{\\mathsf T}+\\sigma_2\\mathbf u_2\\mathbf v_2^{\\mathsf T}+\\cdots"
+     ],
+     "say": "You can also write it as a sum. Each piece is a column times a row, so it's as simple as a matrix can be. And the pieces come in order of size. The first is the most important, and then the second, and so on."
+    },
+    {
+     "kind": "la",
+     "h": "Throw the small ones away",
+     "t": "pix",
+     "items": [
+      {
+       "t": "pix",
+       "k": 1,
+       "x": 70,
+       "y": 130,
+       "s": 6.4
+      },
+      {
+       "t": "pix",
+       "k": 4,
+       "x": 350,
+       "y": 130,
+       "s": 6.4
+      },
+      {
+       "t": "pix",
+       "k": 40,
+       "x": 630,
+       "y": 130,
+       "s": 6.4,
+       "lab": "all 40"
+      }
+     ],
+     "say": "So what if you keep only the first few? Here's a picture made of numbers. With one layer you see nearly nothing. With four, you can already tell what it is. And there's a theorem that says no other matrix of that rank comes closer."
+    },
+    {
+     "k": "q",
+     "q": "The singular values are $10,\\;6,\\;0.01$. What does that tell you?",
+     "qn": "The singular values are ten, six, and nought point nought one. What does that tell you?",
+     "o": [
+      "The rank is really $2$, up to a tiny error",
+      "The matrix has no inverse",
+      "The determinant is $16.01$"
+     ],
+     "c": 0,
+     "a": "The rank is really $2$, up to a tiny error",
+     "w": [
+      "the third layer hardly matters",
+      "the determinant is $\\pm0.6$, so an inverse exists"
+     ],
+     "an": "The matrix is nearly rank two. The third layer hardly matters. It does have an inverse, because no sigma is zero. But that inverse stretches by a hundred, so small errors get huge."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Every matrix: turn, stretch, turn",
+      "$\\sigma^2$ are the eigenvalues of $A^{\\mathsf T}A$",
+      "It shows rank, column space, null space",
+      "Keep the big layers: the best simple copy"
+     ],
+     "say": "Okay, all together. Any matrix is a turn, a stretch and a turn. The stretches are the singular values, in order of importance. Keep the big ones, and you keep nearly everything. In the last lecture we'll use exactly that on real data."
+    }
+   ]
+  },
+  {
+   "lecture": "la-7-3",
+   "title": "PCA and image compression",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "PCA and image compression",
+     "sub": "Finding what matters",
+     "t": "scatter",
+     "u": 74,
+     "ox": 650,
+     "oy": 280,
+     "pts": [
+      [
+       -3.1,
+       -1.9
+      ],
+      [
+       -2.4,
+       -0.9
+      ],
+      [
+       -2,
+       -1.6
+      ],
+      [
+       -1.5,
+       -0.4
+      ],
+      [
+       -1.1,
+       -1.1
+      ],
+      [
+       -0.6,
+       0.1
+      ],
+      [
+       -0.3,
+       -0.6
+      ],
+      [
+       0.2,
+       0.4
+      ],
+      [
+       0.5,
+       -0.2
+      ],
+      [
+       0.9,
+       0.9
+      ],
+      [
+       1.3,
+       0.3
+      ],
+      [
+       1.7,
+       1.4
+      ],
+      [
+       2.2,
+       0.8
+      ],
+      [
+       2.7,
+       1.9
+      ],
+      [
+       3.2,
+       1.6
+      ]
+     ],
+     "axes": true,
+     "say": "A photo on your phone is millions of numbers. A school's exam results are thousands. Most of it is repetition. Today is the last lecture, and we'll use everything you've learned to find the few numbers that really matter."
+    },
+    {
+     "kind": "la",
+     "h": "A cloud with a direction",
+     "t": "scatter",
+     "side": [
+      "Two marks for each student",
+      "Mostly one direction"
+     ],
+     "sat": [
+      0,
+      2
+     ],
+     "u": 62,
+     "ox": 300,
+     "oy": 290,
+     "pts": [
+      [
+       -3.1,
+       -1.9
+      ],
+      [
+       -2.4,
+       -0.9
+      ],
+      [
+       -2,
+       -1.6
+      ],
+      [
+       -1.5,
+       -0.4
+      ],
+      [
+       -1.1,
+       -1.1
+      ],
+      [
+       -0.6,
+       0.1
+      ],
+      [
+       -0.3,
+       -0.6
+      ],
+      [
+       0.2,
+       0.4
+      ],
+      [
+       0.5,
+       -0.2
+      ],
+      [
+       0.9,
+       0.9
+      ],
+      [
+       1.3,
+       0.3
+      ],
+      [
+       1.7,
+       1.4
+      ],
+      [
+       2.2,
+       0.8
+      ],
+      [
+       2.7,
+       1.9
+      ],
+      [
+       3.2,
+       1.6
+      ]
+     ],
+     "say": "Each point here is one student, with a maths mark and a physics mark, measured from the average. They don't fill the plane evenly. They lie along a slanted cloud, because people who are good at one are often good at the other."
+    },
+    {
+     "kind": "la",
+     "h": "The two directions",
+     "t": "scatter",
+     "side": [
+      "$\\mathbf v_1$: most spread",
+      "$\\mathbf v_2$: what is left"
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "u": 62,
+     "ox": 300,
+     "oy": 290,
+     "pts": [
+      [
+       -3.1,
+       -1.9
+      ],
+      [
+       -2.4,
+       -0.9
+      ],
+      [
+       -2,
+       -1.6
+      ],
+      [
+       -1.5,
+       -0.4
+      ],
+      [
+       -1.1,
+       -1.1
+      ],
+      [
+       -0.6,
+       0.1
+      ],
+      [
+       -0.3,
+       -0.6
+      ],
+      [
+       0.2,
+       0.4
+      ],
+      [
+       0.5,
+       -0.2
+      ],
+      [
+       0.9,
+       0.9
+      ],
+      [
+       1.3,
+       0.3
+      ],
+      [
+       1.7,
+       1.4
+      ],
+      [
+       2.2,
+       0.8
+      ],
+      [
+       2.7,
+       1.9
+      ],
+      [
+       3.2,
+       1.6
+      ]
+     ],
+     "axes": true,
+     "say": "So turn the axes to fit the cloud. The first direction is where the points spread out the most. The second is at a right angle to it. The first could be called ability. The second says whether you lean towards maths or physics."
+    },
+    {
+     "kind": "equation",
+     "h": "How to find them",
+     "lines": [
+      "X:\\text{ one row per student, averages taken away}",
+      "S=\\frac1{n-1}X^{\\mathsf T}X",
+      "S\\,\\mathbf v_i=\\lambda_i\\,\\mathbf v_i"
+     ],
+     "say": "First take away the averages. Then multiply X transposed by X, and divide by n minus one. That's the covariance matrix. It's symmetric. So it has eigenvectors at right angles, and those are our directions. It's called principal component analysis, or P C A."
+    },
+    {
+     "kind": "equation",
+     "h": "How much does each explain?",
+     "lines": [
+      "\\text{share of direction }i=\\frac{\\lambda_i}{\\lambda_1+\\lambda_2+\\cdots}",
+      "\\lambda=9,\\;1:\\qquad90\\%\\text{ and }10\\%"
+     ],
+     "say": "Each eigenvalue is the spread in its direction. So divide by the total, and you know how much of the story it tells. If they're nine and one, the first direction gives you ninety per cent. You could forget the second and lose very little."
+    },
+    {
+     "k": "q",
+     "q": "The eigenvalues of $S$ are $12,\\;6,\\;2$. How much do the first two directions explain?",
+     "qn": "The eigenvalues are twelve, six and two. How much do the first two directions explain together?",
+     "o": [
+      "$60\\%$",
+      "$90\\%$",
+      "$75\\%$"
+     ],
+     "c": 1,
+     "a": "$90\\%$",
+     "w": [
+      "total: $20$",
+      "$\\tfrac{12+6}{20}=0.9$"
+     ],
+     "an": "Ninety per cent. The total is twenty, and the first two make eighteen. So three numbers for each person become two, and you've lost only a tenth."
+    },
+    {
+     "kind": "la",
+     "h": "Pictures are matrices too",
+     "t": "pix",
+     "x": 300,
+     "y": 100,
+     "s": 9,
+     "seq": [
+      {
+       "k": 1,
+       "at": 2
+      },
+      {
+       "k": 2,
+       "at": 2
+      },
+      {
+       "k": 4,
+       "at": 3
+      },
+      {
+       "k": 8,
+       "at": 4
+      },
+      {
+       "k": 40,
+       "at": 4
+      }
+     ],
+     "say": "Now a picture. Every dot is a number, so the picture is a matrix, forty rows and forty columns. Add the layers one at a time, biggest first. Watch how quickly you can see what it is. After that, each layer only adds small details."
+    },
+    {
+     "kind": "equation",
+     "h": "How much do you save?",
+     "lines": [
+      "\\text{full picture: }m\\cdot n\\text{ numbers}",
+      "k\\text{ layers: }k\\,(m+n+1)\\text{ numbers}",
+      "1000\\times1000,\\;k=50:\\quad\\frac{100\\,050}{1\\,000\\,000}\\approx10\\%"
+     ],
+     "say": "Each layer costs one column, one row and one number. For a thousand by a thousand picture with fifty layers, that's about a hundred thousand numbers in place of a million. A tenth of the space. The files on your phone use a cousin of this idea."
+    },
+    {
+     "k": "q",
+     "q": "A $200\\times300$ picture is stored with $k=10$ layers. How many numbers is that?",
+     "qn": "A picture has two hundred rows and three hundred columns. You store ten layers. How many numbers is that?",
+     "o": [
+      "$5010$",
+      "$60\\,000$",
+      "$6000$"
+     ],
+     "c": 0,
+     "a": "$5010$",
+     "w": [
+      "$k(m+n+1)$",
+      "$10\\cdot501=5010$"
+     ],
+     "an": "Five thousand and ten. Ten times two hundred plus three hundred plus one. The full picture has sixty thousand, so you're down to about a twelfth."
+    },
+    {
+     "kind": "list",
+     "h": "Seeing through noise",
+     "items": [
+      "The real pattern sits in a few big layers",
+      "Noise is spread thinly over all of them",
+      "Keep the big ones: the noise mostly goes"
+     ],
+     "say": "There's a bonus. The real pattern is in a few big layers, but noise is spread thinly over all of them. So if you throw the small ones away, you throw away most of the noise. The copy can be better than the original. Doctors use this on scans."
+    },
+    {
+     "kind": "compare",
+     "h": "Be careful",
+     "left": {
+      "title": "Units matter",
+      "items": [
+       "Height in mm would beat everything",
+       "Scale each column first"
+      ]
+     },
+     "right": {
+      "title": "Meaning is yours",
+      "items": [
+       "PCA gives directions",
+       "It does not tell you why"
+      ]
+     },
+     "say": "Two warnings, though. If you measure height in millimetres, it'll look enormously important. So put everything on the same scale first. And P C A only gives you directions. It can't tell you what they mean. That part is your job."
+    },
+    {
+     "kind": "list",
+     "h": "The whole course on one page",
+     "items": [
+      "Combine, solve, undo",
+      "Rank: what survives",
+      "Right angles: the nearest answer",
+      "Eigenvectors: what stays",
+      "SVD: what matters"
+     ],
+     "say": "So that's the course. We began with two arrows and two simple moves. We solved, we undid, we measured, we looked for what stays, and we ended with what matters. You can now read the mathematics behind search, sound, pictures and machine learning. I think that's worth a cup of tea. Well done."
+    }
+   ]
+  }
+ ]
+}

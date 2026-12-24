@@ -3,14 +3,14 @@
     {
       "id": "university",
       "title": "University",
-      "kicker": "First-year university mathematics",
-      "sub": "The calculus sequence every science and engineering degree begins with, taught with the rigour of a top university course: definitions, theorems, proofs and problems."
+      "kicker": "First-year university mathematics and physics",
+      "sub": "The calculus, linear algebra, probability and differential equations every science and engineering degree begins with, and the physics of the twentieth century, taught with the rigour of a top university course: definitions, theorems, proofs and problems."
     },
     {
       "id": "olympiad",
       "title": "Olympiad",
       "kicker": "Competition mathematics and physics",
-      "sub": "Problem solving for the olympiads: the Malaysian Physics Olympiad (OFM) and the road to IPhO, and soon the mathematics olympiads. Careful arguments, elegant ideas and hard problems that reward patience."
+      "sub": "Problem solving for the olympiads: how to write a proof, the ideas behind olympiad mathematics, and the Malaysian Physics Olympiad (OFM) on the road to IPhO. Careful arguments, elegant ideas and hard problems that reward patience."
     }
   ],
   "courses": [
@@ -54,9 +54,61 @@
       "id": "linalg",
       "track": "university",
       "title": "Linear Algebra",
-      "soon": true,
-      "sub": "Vectors, matrices, linear maps, determinants, eigenvalues and the geometry behind them.",
+      "short": "Lin Alg",
+      "parts": [
+        "linalg-a",
+        "linalg-b"
+      ],
+      "sub": "Vectors, matrices as movements of space, determinants, eigenvalues, least squares and the SVD, with grids and spaces you can drag.",
       "level": "Year 1"
+    },
+    {
+      "id": "prob",
+      "track": "university",
+      "title": "Probability",
+      "short": "Prob",
+      "parts": [
+        "prob-a",
+        "prob-b"
+      ],
+      "sub": "Chance, conditions, expectation, the famous distributions, the bell curve and random walks, with experiments you can run ten thousand times.",
+      "level": "Year 1"
+    },
+    {
+      "id": "de",
+      "track": "university",
+      "title": "Differential Equations and Chaos",
+      "short": "Chaos",
+      "parts": [
+        "de-a",
+        "de-b"
+      ],
+      "sub": "Everything that moves and changes: tipping points, pendulums, epidemics, the Lorenz butterfly, the Mandelbrot set, heat and the sound of a string.",
+      "level": "Year 1–2"
+    },
+    {
+      "id": "rq",
+      "track": "university",
+      "title": "Relativity and Quantum Physics",
+      "short": "Quantum",
+      "parts": [
+        "rq-a",
+        "rq-b"
+      ],
+      "sub": "Spacetime, black holes, two slits, the hydrogen atom, qubits and Bell’s test: the two ideas that changed physics, with everything you need to work them out yourself.",
+      "level": "Year 1–2 · physics"
+    },
+    {
+      "id": "cx",
+      "track": "university",
+      "title": "Complex Numbers and Symmetry",
+      "short": "Complex",
+      "parts": [
+        "cx-a",
+        "cx-b"
+      ],
+      "sub": "Functions you can see in colour, integrals round a loop, groups, the seventeen wallpaper patterns, and why there is no formula for equations of degree five.",
+      "level": "Year 1–2 · pure maths"
     },
     {
       "id": "ofm",
@@ -83,17 +135,25 @@
       "id": "oly-ps",
       "track": "olympiad",
       "title": "Olympiad Problem Solving",
-      "soon": true,
-      "sub": "UKMT and BMO style problems in algebra, number theory, combinatorics and geometry, with full solutions.",
-      "level": "UKMT · BMO"
+      "sub": "Algebra, number theory, counting and geometry for UKMT and BMO style problems, with full solutions, games and figures you can drag.",
+      "level": "UKMT · BMO",
+      "short": "Olympiad",
+      "parts": [
+        "ps-a",
+        "ps-b"
+      ]
     },
     {
       "id": "oly-proof",
       "track": "olympiad",
       "title": "The Proof Toolkit",
-      "soon": true,
-      "sub": "Induction, contradiction, the pigeonhole principle, invariants and extremal arguments, practised on real competition problems.",
-      "level": "Foundations"
+      "sub": "What a proof is and how to find one: contradiction, induction, the pigeonhole principle, counting twice, invariants, colourings and extremal arguments, on competition problems.",
+      "level": "Foundations → UKMT · BMO",
+      "short": "Proof",
+      "parts": [
+        "proof-a",
+        "proof-b"
+      ]
     }
   ]
 }

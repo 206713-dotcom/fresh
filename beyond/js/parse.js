@@ -1,6 +1,6 @@
 /* Fresh Beyond: reads lecture text files into records (forked from Quilio's parse.js; the format is in beyond/FORMAT.md).
    A file holds many lectures. Each starts with "== id" and has: S: first look; <<< notes >>>; F: formulas; W: watch-outs;
-   C: multiple choice; N: numeric (= value ~ tolerance); X: expression answer (Beyond); Q: written (+ marking points, A: model answer).
+   C: multiple choice; N: numeric (= value ~ tolerance); X: expression answer (Beyond); M: matrix answer (Beyond); Q: written (+ marking points, A: model answer).
    Beyond keeps the order the questions are written in (easy to hard), in rec.o, and lets A: give the worked model answer to
    the N:, X: or Q: line just above it. Used by the page and by scripts/check-beyond.mjs, so both read the text the same way. */
 (function (root) {
@@ -37,7 +37,7 @@
       if (L.trim() === '$$') { const body = []; i++; while (i < lines.length && lines[i].trim() !== '$$') { body.push(lines[i]); i++; } i++; B.push(['eq', body.join('\n').trim()]); continue; }
       if (L.startsWith('!def ')) { const s = L.slice(5), k = s.indexOf('|'); if (k < 0) { if (warn) warn.push(id + ': !def without |'); B.push(['p', s.trim()]); } else B.push(['def', s.slice(0, k).trim(), s.slice(k + 1).trim()]); i++; continue; }
       if (L.startsWith('!thm ')) { const s = L.slice(5), k = s.indexOf('|'); B.push(k < 0 ? ['thm', '', s.trim()] : ['thm', s.slice(0, k).trim(), s.slice(k + 1).trim()]); i++; continue; }
-      const m = /^!(key|warn|exam|note|analogy|lab)\s+(.*)$/.exec(L);
+      const m = /^!(key|warn|exam|note|analogy|lab|fig)\s+(.*)$/.exec(L);
       if (m) { B.push([m[1], m[2].trim()]); i++; continue; }
       if (warn && L.startsWith('!')) warn.push(id + ': unknown block ' + L.slice(0, 30));
       B.push(['p', L.trim()]); i++;
@@ -51,7 +51,7 @@
       const L = lines[i];
       if ((m = /^==\s+(\S+)/.exec(L))) {
         if (G[m[1]] && warn && !G[m[1]].dup) { warn.push(m[1] + ': lecture id used twice'); G[m[1]].dup = true; }
-        cur = G[m[1]] || (G[m[1]] = { id: m[1], s: '', b: [], f: [], w: [], c: [], n: [], x: [], q: [], o: [] }); lastQ = null; i++; continue;
+        cur = G[m[1]] || (G[m[1]] = { id: m[1], s: '', b: [], f: [], w: [], c: [], n: [], x: [], q: [], m: [], o: [] }); lastQ = null; i++; continue;
       }
       if (!cur) { i++; continue; }
       if (L.trim() === '<<<') { const body = []; i++; while (i < lines.length && lines[i].trim() !== '>>>') { body.push(lines[i]); i++; } if (i >= lines.length) note('notes not closed with >>>'); i++; cur.b = cur.b.concat(parseNotes(body, cur.id, warn)); continue; }
@@ -85,6 +85,11 @@
         let vs = null; q = q.replace(/\s*\(in ([A-Za-zθ](?:\s*,\s*[A-Za-zθ]){0,7})\)/, (s, x) => { vs = x.split(',').map(t => t.trim()); v = vs[0]; return ''; }).replace(/\s*\(\+\s*C\)/i, () => { c = true; return ''; }).trim();
         lastQ = { k: +mm[1], q, a: parts[0], v, vs: vs || [v], c, st: parts.slice(1), m: '' };   // v: the first variable, vs: all of them
         cur.x.push(lastQ); cur.o.push(['x', cur.x.length - 1]);
+      } else if (L.startsWith('M: ')) {   // a matrix or a vector, typed entry by entry: = [[1,2],[3,4]], or = [[1],[2]] ~ multiple (any non-zero multiple counts)
+        const mm = /^M:\s*\[(\d+)\]\s*(.*)$/.exec(L); lastQ = null; const k = mm ? lastEq(mm[2]) : -1;
+        const parts = k < 0 ? [] : splitOut(mm[2].slice(k + 3), ' | ').map(s => s.trim()), vt = (parts[0] || '').split(' ~ '), rows = (vt[0].match(/\[[^\[\]]*\]/g) || []).map(r => r.slice(1, -1).split(',').map(s => s.trim()));
+        if (!rows.length || rows.some(r => r.length !== rows[0].length || r.some(x => !x))) { note('bad matrix answer "' + L.slice(0, 60) + '"'); i++; continue; }
+        lastQ = { k: +mm[1], q: mm[2].slice(0, k).trim(), a: rows, up: (vt[1] || '').trim() === 'multiple', st: parts.slice(1), m: '' }; cur.m.push(lastQ); cur.o.push(['m', cur.m.length - 1]);
       } else if (L.startsWith('Q: ')) { const mm = /^Q:\s*\[(\d+)\]\s*(.*)$/.exec(L); if (mm) { lastQ = { k: +mm[1], q: mm[2], p: [], a: '', m: '' }; cur.q.push(lastQ); cur.o.push(['q', cur.q.length - 1]); } else note('bad Q (no [marks])'); }
       else if (L.startsWith('+ ') && lastQ && lastQ.p) { const k = L.indexOf(' :: '); lastQ.p.push(k < 0 ? [L.slice(2).trim(), ''] : [L.slice(2, k).trim(), L.slice(k + 4).trim()]); }
       else if (L.startsWith('A: ')) { if (!lastQ) note('A: without a question above it'); else if (lastQ.p) lastQ.a = L.slice(3).trim(); else lastQ.m = L.slice(3).trim(); }
@@ -93,9 +98,9 @@
     }
     return G;
   }
-  // every question of a lecture, in the order it was written: [{ k: 'c'|'n'|'x'|'q', i, q }]
+  // every question of a lecture, in the order it was written: [{ k: 'c'|'n'|'x'|'m'|'q', i, q }]
   const questions = rec => (rec && rec.o ? rec.o : []).map(([k, i]) => ({ k, i, q: rec[k][i] }));
-  const nQ = rec => rec ? rec.c.length + rec.n.length + rec.x.length + rec.q.length : 0;
+  const nQ = rec => rec ? rec.c.length + rec.n.length + rec.x.length + rec.q.length + (rec.m ? rec.m.length : 0) : 0;
   const api = { parseGuides, parseNotes, questions, nQ, splitOut, patch: G => G };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Guide = api;
 })(typeof window !== 'undefined' ? window : globalThis);

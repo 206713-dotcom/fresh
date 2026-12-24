@@ -49,7 +49,7 @@
     const Ls = ids.map(id => GC.BY[id]).filter(Boolean); if (!Ls.length) return [];
     await GC.lectData(Ls); const used = new Set();
     // wrong last time first, then never tried, then right last time; quick questions before long ones
-    const rank = it => { const p = ((R.L[it.src] || {}).q || {})[it.k + it.i]; return (p ? (p[0] ? 1 : 3) : 2) + (it.k === 'c' ? .6 : it.k === 'x' ? .5 : it.k === 'n' ? .4 : 0) + Math.random() * .5; };
+    const rank = it => { const p = ((R.L[it.src] || {}).q || {})[it.k + it.i]; return (p ? (p[0] ? 1 : 3) : 2) + (it.k === 'c' ? .6 : it.k === 'x' ? .5 : it.k === 'n' || it.k === 'm' ? .4 : 0) + Math.random() * .5; };
     const pools = Ls.map(L => itemsOf(L, GC.REC[L.id]).map(it => [rank(it), it]).sort((a, b) => b[0] - a[0]).map(x => x[1]));
     const out = []; let moved = true;
     while (out.length < n && moved) { moved = false; for (const p of pools) { while (p.length && used.has(p[0].src + p[0].k + p[0].i)) p.shift(); if (p.length && out.length < n) { const it = p.shift(); used.add(it.src + it.k + it.i); out.push(it); moved = true; } } }

@@ -1,0 +1,1689 @@
+{
+ "part": "rq-a",
+ "films": [
+  {
+   "lecture": "rq-1-1",
+   "title": "Nobody can agree on now",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Nobody can agree on now",
+     "sub": "One speed of light, and what it costs",
+     "items": [
+      {
+       "t": "lclock",
+       "w": 360,
+       "hh": 150,
+       "b": 0.6,
+       "cx": 735,
+       "cy": 300,
+       "lab": 0
+      }
+     ],
+     "say": "Run towards a wave on the sea, and it comes at you faster. Run towards a beam of light, and it doesn't. It always has the same speed. For everybody. People tested that again and again, because it sounds impossible. Let's believe it, and see what breaks."
+    },
+    {
+     "kind": "la",
+     "h": "A clock made of light",
+     "side": [
+      "Same speed of light",
+      "Longer way",
+      "So: a slower tick"
+     ],
+     "items": [
+      {
+       "t": "lclock",
+       "w": 520,
+       "hh": 170,
+       "cx": 300,
+       "cy": 300
+      }
+     ],
+     "sat": [
+      1,
+      5,
+      5.6
+     ],
+     "say": "Take two mirrors, and let a flash run up and down between them. Every round trip is a tick. On the left it's standing still. On the right the same clock flies past you. Now look at the path of its light. It's slanted. So it's longer."
+    },
+    {
+     "kind": "equation",
+     "h": "How much slower?",
+     "lines": [
+      "(c\\,\\Delta t)^2=(c\\,\\Delta\\tau)^2+(v\\,\\Delta t)^2",
+      "\\Delta t=\\gamma\\,\\Delta\\tau,\\quad\\gamma=\\dfrac1{\\sqrt{1-v^2/c^2}}"
+     ],
+     "say": "It's only Pythagoras. The slanted way is the long side of a triangle. The clock's own motion is one short side, and the distance of the mirrors is the other. Solve it, and you get this factor. We call it gamma. It tells you how much a moving clock lags behind."
+    },
+    {
+     "k": "q",
+     "q": "$v=0.6c$. Its clock shows 4 seconds. How much does yours show?",
+     "qn": "Somebody passes you at six tenths of the speed of light. Their clock moves on by four seconds. How much does yours?",
+     "o": [
+      "$3.2$ seconds",
+      "$4$ seconds",
+      "$5$ seconds"
+     ],
+     "c": 2,
+     "a": "$5$ seconds",
+     "w": [
+      "$\\gamma=\\frac1{\\sqrt{1-0.36}}=1.25$",
+      "$1.25\\cdot4=5$"
+     ],
+     "an": "Five seconds. Gamma's one and a quarter. And it's not only clocks. Their heart beats more slowly too, and they think more slowly. So on board, nobody notices anything."
+    },
+    {
+     "kind": "la",
+     "h": "Why did nobody notice?",
+     "side": [
+      "Rocket: $\\gamma=1.000\\,000\\,001$",
+      "At $0.995c$: $\\gamma=10$"
+     ],
+     "items": [
+      {
+       "t": "fn",
+       "f": [
+        {
+         "f": "gamma"
+        }
+       ],
+       "x": [
+        0,
+        1
+       ],
+       "y": [
+        0,
+        7
+       ],
+       "w": 480,
+       "hh": 320,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        0.5,
+        1
+       ],
+       "yticks": [
+        1,
+        5
+       ],
+       "lx": "v / c",
+       "ly": "gamma"
+      }
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "say": "Here's gamma for every speed. For a long time it's practically one. Even for a rocket, you'd hardly find the difference. Only near the speed of light does it shoot up. And it never stops. That's also why you can't get there."
+    },
+    {
+     "k": "q",
+     "q": "Muons are born 10 km up and live for $2.2\\,\\mu$s. They fly $0.66$ km in that time. Why do we find so many on the ground?",
+     "qn": "Muons are made high up in the air. They live so briefly that they should fall apart after a few hundred metres. Still, they rain down on us. Why?",
+     "o": [
+      "They're faster than light",
+      "Their clock runs ten times slower",
+      "The air pushes them"
+     ],
+     "c": 1,
+     "a": "Their clock runs ten times slower",
+     "w": [
+      "$v=0.995c$, $\\gamma=10$",
+      "$10\\cdot0.66=6.6$ km"
+     ],
+     "an": "Their clock runs ten times slower for us. So they live ten times longer, and they make it. A few of them are going through your hand right now. You're looking at relativity, for free."
+    },
+    {
+     "kind": "la",
+     "h": "Draw it",
+     "side": [
+      "Light: $45°$",
+      "Inside: cause and effect"
+     ],
+     "items": [
+      {
+       "t": "st",
+       "x": [
+        -3,
+        3
+       ],
+       "ct": [
+        -3,
+        3
+       ],
+       "w": 430,
+       "hh": 350,
+       "cx": 300,
+       "cy": 300,
+       "cone": [
+        0,
+        0
+       ],
+       "pts": [
+        {
+         "x": 0,
+         "t": 0,
+         "lab": "here, now",
+         "dy": 26,
+         "at": 2
+        },
+        {
+         "x": 0.6,
+         "t": 2.2,
+         "lab": "future",
+         "col": "green",
+         "at": 3
+        },
+        {
+         "x": -0.6,
+         "t": -1.9,
+         "lab": "past",
+         "col": "blue",
+         "at": 4
+        },
+        {
+         "x": 2.2,
+         "t": 0.5,
+         "lab": "elsewhere",
+         "col": "rose",
+         "at": 5
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      4
+     ],
+     "say": "Let's put space across, and time up. Then light always runs at forty-five degrees. The spot where you are, right now, is a dot. Everything you can still change lies in the upper cone. Everything that could've changed you lies in the lower one. And the rest? It's simply elsewhere."
+    },
+    {
+     "kind": "la",
+     "h": "Two lamps",
+     "side": [
+      "For you: together",
+      "For her: B first",
+      "There is no one “now”"
+     ],
+     "items": [
+      {
+       "t": "st",
+       "x": [
+        -4,
+        4
+       ],
+       "ct": [
+        0,
+        4.5
+       ],
+       "w": 460,
+       "hh": 300,
+       "cx": 300,
+       "cy": 300,
+       "boost": 1,
+       "vlab": 1,
+       "cone": [
+        0,
+        0
+       ],
+       "seq": [
+        {
+         "b": 0
+        },
+        {
+         "b": 0.5,
+         "at": 2.5,
+         "dur": 5
+        }
+       ],
+       "pts": [
+        {
+         "x": -1.5,
+         "t": 2.5,
+         "lab": "A",
+         "flash": 1,
+         "at": 0
+        },
+        {
+         "x": 1.5,
+         "t": 2.5,
+         "lab": "B",
+         "col": "rose",
+         "flash": 1,
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      4,
+      6
+     ],
+     "say": "Now it gets strange. Two lamps flash at the same moment, one on your left, one on your right. A friend rides past to the right. Watch what her picture looks like. The right one comes first! She's not wrong. She's just as careful as you are."
+    },
+    {
+     "k": "q",
+     "q": "Could somebody see a glass break before it falls?",
+     "qn": "If order depends on who's looking, could somebody see the glass break before it falls?",
+     "o": [
+      "Yes, if they are fast enough",
+      "No, never",
+      "Only near a black hole"
+     ],
+     "c": 1,
+     "a": "No, never",
+     "w": [
+      "The fall can reach the break",
+      "Then everybody agrees on the order"
+     ],
+     "an": "No. If one thing can be the cause of another, light can get from the first to the second. And then everybody agrees which came first. Only things that can't touch each other may change places. So the world stays sane. Just."
+    },
+    {
+     "k": "q",
+     "q": "A ladder of 10 m flies through a barn of 6 m at $\\gamma=2$. Does it fit inside?",
+     "qn": "A ten metre ladder flies through a six metre barn, with gamma two. For the farmer, does it fit inside?",
+     "o": [
+      "No, never",
+      "Yes, for a moment",
+      "Only if it bends"
+     ],
+     "c": 1,
+     "a": "Yes, for a moment",
+     "w": [
+      "For the farmer: $10/2=5$ m",
+      "For the runner: the barn is $3$ m"
+     ],
+     "an": "For the farmer, yes. The ladder's only five metres long, and he can shut both doors at once. But for the runner, the barn's only three metres! How's that possible? She says he didn't shut them at the same time. It's always the word now."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Light: the same speed for all",
+      "Moving clocks run slowly",
+      "Moving lengths are shorter",
+      "Now is a matter of view"
+     ],
+     "say": "So one sentence about light, and time falls apart. Not into chaos, though. There are clear rules for how your picture turns into mine. If something looks like a contradiction, look for the words at the same time. That's nearly always where it hides."
+    }
+   ]
+  },
+  {
+   "lecture": "rq-1-2",
+   "title": "The younger twin",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The younger twin",
+     "sub": "How space turns into time",
+     "items": [
+      {
+       "t": "st",
+       "x": [
+        -0.6,
+        4
+       ],
+       "ct": [
+        0,
+        10.4
+       ],
+       "w": 260,
+       "hh": 330,
+       "cx": 745,
+       "cy": 300,
+       "lines": [
+        {
+         "p": [
+          [
+           0,
+           0
+          ],
+          [
+           0,
+           10
+          ]
+         ],
+         "tick": 1,
+         "col": "gold",
+         "at": 1
+        },
+        {
+         "p": [
+          [
+           0,
+           0
+          ],
+          [
+           3,
+           5
+          ],
+          [
+           0,
+           10
+          ]
+         ],
+         "tick": 1,
+         "col": "blue",
+         "at": 2,
+         "dur": 3
+        }
+       ]
+      }
+     ],
+     "say": "Two twins say goodbye. One stays at home. The other flies to a star, turns round, and comes back. They hug. And one of them has grey hair, and the other hasn't. It's not a story. It's been done, with clocks in aeroplanes. How does it work?"
+    },
+    {
+     "kind": "la",
+     "h": "Turn a picture",
+     "side": [
+      "$x'=\\gamma(x-vt)$",
+      "$t'=\\gamma(t-vx)$"
+     ],
+     "items": [
+      {
+       "t": "st",
+       "x": [
+        -1,
+        5
+       ],
+       "ct": [
+        0,
+        4.5
+       ],
+       "w": 440,
+       "hh": 340,
+       "cx": 300,
+       "cy": 300,
+       "cone": [
+        0,
+        0
+       ],
+       "seq": [
+        {
+         "b": 0
+        },
+        {
+         "b": 0.6,
+         "at": 4,
+         "dur": 4
+        }
+       ],
+       "pts": [
+        {
+         "x": 3,
+         "t": 3,
+         "lab": "P",
+         "at": 1
+        }
+       ]
+      }
+     ],
+     "sat": [
+      4,
+      5
+     ],
+     "say": "You know what it means to turn a picture. Every point gets new coordinates. But the distances stay. Now, going faster is a turn as well. In space and time together. Only that the axes don't turn like a cross. They close like scissors, round the line of light."
+    },
+    {
+     "k": "q",
+     "q": "An event has $x=3$, $t=5$. For somebody with $v=0.6$, where is it?",
+     "qn": "Something happens three light-seconds away, after five seconds. Somebody flies with six tenths of the speed of light. Where does it happen for them?",
+     "o": [
+      "Right beside them",
+      "Three light-seconds away",
+      "Five light-seconds away"
+     ],
+     "c": 0,
+     "a": "Right beside them",
+     "w": [
+      "$x'=1.25\\,(3-0.6\\cdot5)=0$",
+      "$t'=1.25\\,(5-0.6\\cdot3)=4$"
+     ],
+     "an": "Right beside them. They flew there, after all. And on their clock it's four seconds, not five. Keep these numbers in mind. Three, four, five. You've seen them before."
+    },
+    {
+     "kind": "equation",
+     "h": "What nobody can change",
+     "lines": [
+      "t^2-x^2=t'^2-x'^2",
+      "5^2-3^2=4^2-0^2"
+     ],
+     "say": "Five squared minus three squared. That's sixteen. And four squared minus nothing, that's sixteen too. It always works. It's like Pythagoras, but with a minus. And the root of it is the time on the clock that was there. On that, everybody agrees."
+    },
+    {
+     "kind": "la",
+     "h": "One second, for everybody",
+     "side": [
+      "Every clock is right",
+      "Equal “distance”: a hyperbola"
+     ],
+     "items": [
+      {
+       "t": "st",
+       "x": [
+        -3,
+        3
+       ],
+       "ct": [
+        0,
+        4
+       ],
+       "w": 430,
+       "hh": 350,
+       "cx": 300,
+       "cy": 300,
+       "cone": [
+        0,
+        0
+       ],
+       "hyper": [
+        1,
+        2,
+        3
+       ],
+       "lines": [
+        {
+         "p": [
+          [
+           0,
+           0
+          ],
+          [
+           0,
+           4
+          ]
+         ],
+         "tick": 1,
+         "col": "gold",
+         "at": 0
+        },
+        {
+         "p": [
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           4
+          ]
+         ],
+         "tick": 1,
+         "col": "blue",
+         "at": 0.5
+        },
+        {
+         "p": [
+          [
+           0,
+           0
+          ],
+          [
+           -3,
+           4
+          ]
+         ],
+         "tick": 1,
+         "col": "rose",
+         "at": 1
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      5
+     ],
+     "say": "Let three clocks start together, at different speeds. Every dot's a tick. Look, the first ticks don't lie on a straight line. They lie on a curve. And so do the second ones. In ordinary space that'd be a circle. Here it's a hyperbola."
+    },
+    {
+     "kind": "la",
+     "h": "Count the birthdays",
+     "side": [
+      "Home: $10$ years",
+      "Out: $\\sqrt{5^2-3^2}=4$",
+      "On board: $8$ years"
+     ],
+     "items": [
+      {
+       "t": "st",
+       "x": [
+        -0.8,
+        4
+       ],
+       "ct": [
+        0,
+        10.6
+       ],
+       "w": 330,
+       "hh": 370,
+       "cx": 290,
+       "cy": 300,
+       "lines": [
+        {
+         "p": [
+          [
+           0,
+           0
+          ],
+          [
+           0,
+           10
+          ]
+         ],
+         "tick": 1,
+         "col": "gold",
+         "at": 2,
+         "dur": 3
+        },
+        {
+         "p": [
+          [
+           0,
+           0
+          ],
+          [
+           3,
+           5
+          ],
+          [
+           0,
+           10
+          ]
+         ],
+         "tick": 1,
+         "col": "blue",
+         "at": 4,
+         "dur": 4
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      4,
+      6
+     ],
+     "say": "Back to the twins. The star's three light-years away, and the ship does six tenths of the speed of light. At home it takes ten years. Count the golden dots. And on board? Four years out, and four years back. Count the blue ones. Eight."
+    },
+    {
+     "k": "q",
+     "q": "The traveller says: “For me, you were the one who moved.” Why does that not work?",
+     "qn": "The traveller says, for me, you were moving. So you should be younger. What's wrong with that?",
+     "o": [
+      "Nothing, both are younger",
+      "Only the traveller turned round",
+      "The ship was too slow"
+     ],
+     "c": 1,
+     "a": "Only the traveller turned round",
+     "w": [
+      "One path is straight, one has a corner",
+      "You can feel a corner"
+     ],
+     "an": "Only one of them turned round. You can feel that. Everything flies off the table. So the two weren't in the same situation at all. One had a straight path through spacetime. The other one had a corner."
+    },
+    {
+     "kind": "equation",
+     "h": "Straight is longest",
+     "lines": [
+      "\\text{space: straight}=\\text{shortest}",
+      "\\text{spacetime: straight}=\\text{longest time}"
+     ],
+     "say": "On a map, the straight way's the shortest. In spacetime it's the other way round, because of that minus. The straight way takes the longest on your own clock. If you want to stay young, make detours. Fast ones. And remember this rule. In two lectures, it'll make an apple fall."
+    },
+    {
+     "k": "q",
+     "q": "A ship at $0.6c$ fires a probe forwards at $0.6c$. How fast is the probe?",
+     "qn": "A ship flies with six tenths of the speed of light, and fires something forwards, again with six tenths. How fast is that for you?",
+     "o": [
+      "$1.2c$",
+      "$0.88c$",
+      "$0.6c$"
+     ],
+     "c": 1,
+     "a": "$0.88c$",
+     "w": [
+      "$\\dfrac{0.6+0.6}{1+0.36}=0.88$"
+     ],
+     "an": "Not one point two. You have to divide by one plus the product. That gives nought point eight eight. And if you put in light itself, you get light again. You can add as often as you like. You never get past it."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Going faster: a turn in spacetime",
+      "$t^2-x^2$ is the same for all",
+      "Straight path: oldest twin",
+      "Speeds: $\\frac{u+v}{1+uv}$"
+     ],
+     "say": "So space and time aren't two things. They're two sides of one, and your speed decides how you cut it. What's left for everybody is one number, with a minus in it. And your age? That's just the length of your way through spacetime."
+    }
+   ]
+  },
+  {
+   "lecture": "rq-1-3",
+   "title": "What E equals m c squared really says",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "What E = mc² really says",
+     "sub": "Why a hot cup of tea is heavier",
+     "items": [
+      {
+       "t": "fn",
+       "f": [
+        {
+         "f": "kin"
+        }
+       ],
+       "x": [
+        0,
+        1
+       ],
+       "y": [
+        0,
+        3
+       ],
+       "w": 320,
+       "hh": 260,
+       "cx": 745,
+       "cy": 300,
+       "lx": " ",
+       "ly": " "
+      }
+     ],
+     "say": "You've seen it on T-shirts and mugs. It's the most famous formula there is. But what does it say? Not that you can turn things into bombs. It says something quieter, and stranger. A hot cup of tea is heavier than a cold one."
+    },
+    {
+     "kind": "equation",
+     "h": "The old momentum fails",
+     "lines": [
+      "p=mv\\quad\\text{does not work}",
+      "p=m\\,\\dfrac{\\text{way}}{\\text{own time}}=\\gamma mv"
+     ],
+     "say": "In every collision, momentum's conserved. But try that with fast particles, and with somebody who flies past. The old formula doesn't add up for them. The way out's simple. Don't divide by your time. Divide by the time on the particle's own clock. Everybody agrees on that one."
+    },
+    {
+     "kind": "equation",
+     "h": "And its partner",
+     "lines": [
+      "E=\\gamma mc^2",
+      "E\\approx mc^2+\\tfrac12mv^2"
+     ],
+     "say": "Space has a partner, time. So momentum has a partner too. It's this. For small speeds, look at the second line. The last part's the energy of motion that you know from school. But there's something in front of it. It's there even when nothing moves. That's the famous one."
+    },
+    {
+     "k": "q",
+     "q": "How much energy is in 1 g of anything?",
+     "qn": "One gram of anything. Sand, butter, it doesn't matter. How much energy is that?",
+     "o": [
+      "As much as a chocolate bar",
+      "As much as a full tank of petrol",
+      "As much as a big power station makes in a day"
+     ],
+     "c": 2,
+     "a": "As much as a big power station makes in a day",
+     "w": [
+      "$0.001\\cdot(3\\cdot10^8)^2=9\\cdot10^{13}$ J",
+      "$1$ GW for $25$ hours"
+     ],
+     "an": "A big power station needs a whole day for that. It's always there. We just never notice, because in daily life it never changes. It's like money in a bank that nobody can open."
+    },
+    {
+     "kind": "la",
+     "h": "Why you can't reach light",
+     "side": [
+      "$K=(\\gamma-1)\\,mc^2$",
+      "No upper limit"
+     ],
+     "items": [
+      {
+       "t": "fn",
+       "f": [
+        {
+         "f": "newt",
+         "dash": 1,
+         "col": "blue",
+         "at": 0
+        },
+        {
+         "f": "kin",
+         "col": "gold",
+         "at": 1
+        }
+       ],
+       "x": [
+        0,
+        1
+       ],
+       "y": [
+        0,
+        3
+       ],
+       "w": 480,
+       "hh": 330,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        0.5,
+        1
+       ],
+       "yticks": [
+        1,
+        2
+       ],
+       "lx": "v / c",
+       "ly": "energy of motion"
+      }
+     ],
+     "sat": [
+      1,
+      5
+     ],
+     "say": "The dashed line's what Newton thought. The gold one's true. Push something, and at first it gets faster. Later it hardly gets any faster. It just gets more energy. And there's no top. To reach the speed of light, you'd need an infinite amount."
+    },
+    {
+     "kind": "la",
+     "h": "Pythagoras again",
+     "side": [
+      "$E^2=p^2+m^2$",
+      "$m=0$: $E=p$"
+     ],
+     "items": [
+      {
+       "t": "plane",
+       "x": 0,
+       "y": 60,
+       "w": 560,
+       "h": 450,
+       "u": 72,
+       "ox": 130,
+       "oy": 430,
+       "grid": false,
+       "vecs": [
+        {
+         "v": [
+          4,
+          0
+         ],
+         "lab": "m",
+         "col": "blue",
+         "at": 1,
+         "lx": -130,
+         "ly": 16
+        },
+        {
+         "v": [
+          0,
+          3
+         ],
+         "from": [
+          4,
+          0
+         ],
+         "lab": "p",
+         "col": "rose",
+         "at": 3,
+         "lx": 16,
+         "ly": 100
+        },
+        {
+         "v": [
+          4,
+          3
+         ],
+         "lab": "E",
+         "at": 2,
+         "lx": -130,
+         "ly": 55
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      5
+     ],
+     "say": "If you measure in clever units, the speed of light drops out. Then it's a triangle with a right angle. The energy's the long side. Momentum and mass are the short ones. And if there's no mass? Then energy and momentum are equal. That's light. It weighs nothing, and still it can push."
+    },
+    {
+     "k": "q",
+     "q": "Two lumps of mass 1 crash at $0.6c$ and stick together. What is the new mass?",
+     "qn": "Two lumps of clay, each with mass one, crash head on, each at six tenths of the speed of light. They stick. What's the mass now?",
+     "o": [
+      "$2$",
+      "$2.5$",
+      "$1.6$"
+     ],
+     "c": 1,
+     "a": "$2.5$",
+     "w": [
+      "Energy: $2\\cdot1.25=2.5$",
+      "It is at rest, so $M=2.5$"
+     ],
+     "an": "Two and a half. The new lump's lying still, so all of its energy is mass. It's become hot. And heat weighs something. So that's the tea. The warmer the cup, the faster its atoms, and the more it weighs. By far too little for your kitchen scales."
+    },
+    {
+     "kind": "equation",
+     "h": "Why the Sun shines",
+     "lines": [
+      "4\\text{ H}\\to\\text{He}:\\quad\\text{mass}-0.7\\%",
+      "4.2\\text{ million tonnes a second}"
+     ],
+     "say": "In the Sun, four hydrogen nuclei become one helium nucleus. And the result's a tiny bit lighter than the parts. What's missing flies away as light. Every second the Sun gets four million tonnes lighter. Don't worry. It has enough for billions of years."
+    },
+    {
+     "k": "q",
+     "q": "A photon flies alone through empty space. Can it turn into an electron and a positron?",
+     "qn": "A photon's flying through empty space, all alone. It's got plenty of energy. Can it turn into an electron and its antiparticle?",
+     "o": [
+      "Yes, with enough energy",
+      "No, never"
+     ],
+     "c": 1,
+     "a": "No, never",
+     "w": [
+      "The pair: there is a view with $p=0$",
+      "The photon: there is none"
+     ],
+     "an": "Never. You could fly along with the pair, so that together they have no momentum. But there's no view in which light stands still. So the two can't be the same thing. It needs an atom nearby, to push against."
+    },
+    {
+     "k": "q",
+     "q": "Beam on a fixed target, or two beams head-on. Which is better for making new particles?",
+     "qn": "You want to make new, heavy particles. Do you shoot at a target that lies still, or let two beams crash head on?",
+     "o": [
+      "Fixed target",
+      "Head-on",
+      "Both the same"
+     ],
+     "c": 1,
+     "a": "Head-on",
+     "w": [
+      "Head-on: all of $2E$ is free",
+      "Fixed: only about $\\sqrt{2Em}$"
+     ],
+     "an": "Head on. If the target lies still, everything has to keep flying forward afterwards, and that motion eats up nearly all of the energy. Two beams just stop each other. It's like throwing two needles at each other across an ocean. But at CERN they manage."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Mass is energy at rest",
+      "Near $c$: more energy, not more speed",
+      "$E^2-p^2=m^2$ for everybody",
+      "The whole is not the sum of its parts"
+     ],
+     "say": "So the formula isn't about bombs. It says that mass is energy that's sitting still. Every spring you press, every tea you warm gets a little heavier. And most of your own weight isn't even stuff. It's the energy of tiny things racing about inside your protons. You're mostly motion."
+    }
+   ]
+  },
+  {
+   "lecture": "rq-2-1",
+   "title": "Why the apple falls",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Why the apple falls",
+     "sub": "Gravity is time that runs at two speeds",
+     "items": [
+      {
+       "t": "lift",
+       "w": 360,
+       "hh": 300,
+       "cx": 740,
+       "cy": 300,
+       "home": 1,
+       "l": " ",
+       "r": " "
+      }
+     ],
+     "say": "Your head's older than your feet. Really. Not by much, but you can measure it. Clocks run faster when they're higher up. And that's not a side effect of gravity. That's what gravity is. By the end of this, you'll see why an apple falls."
+    },
+    {
+     "kind": "la",
+     "h": "The happiest thought",
+     "side": [
+      "Falling: no gravity",
+      "Speeding up: gravity",
+      "Nobody inside can tell"
+     ],
+     "items": [
+      {
+       "t": "lift",
+       "w": 520,
+       "hh": 330,
+       "cx": 300,
+       "cy": 290,
+       "home": 1,
+       "l": "a rocket",
+       "r": "a room at home",
+       "speed": 0.2
+      }
+     ],
+     "sat": [
+      1,
+      3,
+      5
+     ],
+     "say": "Einstein imagined somebody falling off a roof. While they fall, they don't feel any weight. Let go of a coin, and it floats beside you. And now the other way round. In a rocket that gets faster and faster, you're pressed to the floor. Just like at home. So who can tell the difference?"
+    },
+    {
+     "kind": "la",
+     "h": "So light must fall",
+     "side": [
+      "Outside: straight",
+      "Inside: a curve",
+      "At home: the same"
+     ],
+     "items": [
+      {
+       "t": "lift",
+       "w": 520,
+       "hh": 330,
+       "cx": 300,
+       "cy": 290,
+       "home": 1,
+       "l": "from outside",
+       "r": "at home",
+       "speed": 0.2
+      }
+     ],
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "say": "A flash goes across the rocket. From outside, it runs dead straight, and the rocket moves up past it. So from inside, it bends down. But a room at home is just the same. So here, too, light has to fall. In your room it's less than the size of an atom. Near a star, you can see it."
+    },
+    {
+     "kind": "equation",
+     "h": "Clocks on the stairs",
+     "lines": [
+      "\\dfrac{\\Delta t}{t}=\\dfrac{gh}{c^2}",
+      "1\\text{ m higher}:\\;10^{-16}"
+     ],
+     "say": "Now send flashes from the floor of the rocket to the top. While they're on their way, the top runs away. So they arrive further apart. The person up there says, your clock's slow. And at home it has to be the same. The higher clock runs faster."
+    },
+    {
+     "k": "q",
+     "q": "The satellites for your phone's map gain 38 millionths of a second a day. What if nobody corrected that?",
+     "qn": "The satellites that tell your phone where you are gain thirty-eight millionths of a second a day. What if nobody corrected for it?",
+     "o": [
+      "Nobody would notice",
+      "The map would be wrong by 11 km after a day",
+      "The phone would break"
+     ],
+     "c": 1,
+     "a": "The map would be wrong by 11 km after a day",
+     "w": [
+      "$38\\,\\mu s\\cdot c\\approx11$ km"
+     ],
+     "an": "After one day your map would be eleven kilometres off. They're fast, so they lose a bit. But they're high up, so they gain even more. Somebody had to set these clocks wrong before the launch, so that they'd be right up there."
+    },
+    {
+     "k": "q",
+     "q": "Throw a ball up, and catch it after 2 s. Which way shows the most time on its own clock?",
+     "qn": "Remember the twins. The straight way has the longest time. So throw a ball up, and catch it again after two seconds. Which way gives its clock the most time?",
+     "o": [
+      "Staying down",
+      "Going up a bit, and coming back",
+      "Racing up as far as possible"
+     ],
+     "c": 1,
+     "a": "Going up a bit, and coming back",
+     "w": [
+      "High up: clock runs faster",
+      "But moving fast makes it slow"
+     ],
+     "an": "Up a bit, and back. High up, clocks are faster, so it's good to go up. But if you race, your clock gets slow. So there's a best way in between. Work it out, and it's a parabola. The ball doesn't get pulled. It just takes the way on which it gets oldest."
+    },
+    {
+     "kind": "la",
+     "h": "And out comes Galileo",
+     "side": [
+      "$\\text{gain}\\propto ga-a^2$",
+      "Best: $a=\\frac g2$",
+      "$y''=-g$"
+     ],
+     "items": [
+      {
+       "t": "fn",
+       "f": [
+        {
+         "f": "gain",
+         "p": 9.81,
+         "at": 0
+        }
+       ],
+       "x": [
+        0,
+        10
+       ],
+       "y": [
+        0,
+        28
+       ],
+       "w": 480,
+       "hh": 310,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        5,
+        10
+       ],
+       "lx": "a",
+       "ly": "gain",
+       "pts": [
+        {
+         "x": 4.905,
+         "y": 24.06,
+         "lab": "oldest",
+         "dy": -18,
+         "at": 4
+        }
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      4,
+      5
+     ],
+     "say": "Try all the parabolas. The letter a says how high you throw. The gain from being high goes up with a. The loss from being fast goes with a squared. The best one's in the middle. And that's exactly how things fall. Four hundred years old, and now from nothing but clocks."
+    },
+    {
+     "kind": "la",
+     "h": "Closer to something heavy",
+     "side": [
+      "$\\sqrt{1-\\dfrac{r_s}r}$",
+      "Sun: $r_s=3$ km",
+      "Earth: $r_s=9$ mm"
+     ],
+     "items": [
+      {
+       "t": "fn",
+       "f": [
+        {
+         "f": "redshift",
+         "from": 2
+        }
+       ],
+       "x": [
+        0,
+        16
+       ],
+       "y": [
+        0,
+        1.05
+       ],
+       "w": 480,
+       "hh": 320,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        2,
+        8,
+        16
+       ],
+       "yticks": [
+        1
+       ],
+       "lx": "distance",
+       "ly": "speed of a clock",
+       "hs": [
+        [
+         1,
+         "blue"
+        ]
+       ],
+       "pts": [
+        {
+         "x": 2,
+         "y": 0,
+         "col": "rose",
+         "at": 4
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      4,
+      5
+     ],
+     "say": "How slowly does a clock run near a star? Here's the curve. Far away, full speed. Closer in, slower and slower. And at one distance it goes down to nought. For the Earth that'd be nine millimetres from the centre. But what if something's really that small?"
+    },
+    {
+     "k": "q",
+     "q": "Astronauts float in the space station. Is there no gravity up there?",
+     "qn": "In the space station everything floats. So there's no gravity up there. Right?",
+     "o": [
+      "Right",
+      "Wrong, it is nearly as strong as here",
+      "It pushes upwards"
+     ],
+     "c": 1,
+     "a": "Wrong, it is nearly as strong as here",
+     "w": [
+      "Still $90\\%$ of $g$",
+      "They fall round the Earth"
+     ],
+     "an": "Wrong. It's still about ninety per cent. They float because they're falling. All the time, round the Earth, and always past it. They're the ones with the straight way. You, on your chair, are the one who's being pushed."
+    },
+    {
+     "kind": "equation",
+     "h": "What is left of gravity",
+     "lines": [
+      "\\text{falling hides gravity}",
+      "\\text{but only in a small room}"
+     ],
+     "say": "If you can make gravity vanish by falling, is there anything left? Yes. In a very big falling room, two balls drift together, because each falls towards the middle of the Earth. You can't get rid of that. That's the curvature of spacetime. It pulls the sea up twice a day."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Falling is floating",
+      "Higher clocks run faster",
+      "Things take the way with the longest time",
+      "What is left is curvature"
+     ],
+     "say": "So matter tells spacetime how to bend. And spacetime tells matter how to move. An apple falls because down here time runs a bit more slowly than up there. That's all. And next time, we'll go where time nearly stands still."
+    }
+   ]
+  },
+  {
+   "lecture": "rq-2-2",
+   "title": "The border you cross only once",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The border you cross only once",
+     "sub": "What a black hole really is",
+     "items": [
+      {
+       "t": "funnel",
+       "w": 330,
+       "cx": 745,
+       "cy": 300,
+       "lab": " "
+      }
+     ],
+     "say": "There's a place in our galaxy where you could cross a line and not feel a thing. No wall, no light, no sound. And from then on, everything you do leads to the same spot. You wouldn't even know it had happened. Let's go there, on paper."
+    },
+    {
+     "kind": "la",
+     "h": "More room than you'd think",
+     "side": [
+      "Circle at $r$: length $2\\pi r$",
+      "Between them: more than $r_2-r_1$"
+     ],
+     "items": [
+      {
+       "t": "funnel",
+       "w": 490,
+       "cx": 300,
+       "cy": 300
+      }
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "say": "A round mass doesn't only slow down clocks. It also makes room. Between two circles there's more space than there should be. This funnel shows how much. Don't read it as a hole that goes down. Down isn't a direction here. It just makes the lines as long as they really are."
+    },
+    {
+     "kind": "equation",
+     "h": "The two effects",
+     "lines": [
+      "\\text{time}\\times\\sqrt{1-\\tfrac{2M}r}",
+      "\\text{length}\\div\\sqrt{1-\\tfrac{2M}r}"
+     ],
+     "say": "Both come from the same root. Time gets multiplied by it, and lengths get divided. At one distance, two M, it's nought. For the Sun that'd be three kilometres. People looked at this formula and thought, here the world ends. It took them almost fifty years to see that it doesn't."
+    },
+    {
+     "k": "q",
+     "q": "The Sun becomes a black hole of the same mass, right now. What happens to the Earth?",
+     "qn": "Imagine that the Sun turned into a black hole. Same mass, but tiny. What happens to the Earth?",
+     "o": [
+      "It gets sucked in",
+      "It flies away",
+      "It stays in its orbit"
+     ],
+     "c": 2,
+     "a": "It stays in its orbit",
+     "w": [
+      "Outside, only $M$ counts"
+     ],
+     "an": "It stays exactly where it is. It'd just get dark, and rather cold. A black hole doesn't suck. From far away, it's a mass like any other. You have to come really close before it gets strange."
+    },
+    {
+     "kind": "la",
+     "h": "A river of space",
+     "side": [
+      "River: $\\sqrt{2M/r}$ inwards",
+      "Light: speed $1$"
+     ],
+     "items": [
+      {
+       "t": "fn",
+       "f": [
+        {
+         "f": "river",
+         "from": 0.35,
+         "at": 1
+        }
+       ],
+       "x": [
+        0,
+        12
+       ],
+       "y": [
+        0,
+        2.2
+       ],
+       "w": 480,
+       "hh": 320,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        2,
+        6,
+        12
+       ],
+       "yticks": [
+        1,
+        2
+       ],
+       "lx": "distance",
+       "ly": "speed of the river",
+       "hs": [
+        [
+         1,
+         "blue",
+         "",
+         5
+        ]
+       ],
+       "pts": [
+        {
+         "x": 2,
+         "y": 1,
+         "col": "rose",
+         "lab": "horizon",
+         "dx": 50,
+         "at": 5
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "say": "Here's the best picture I know. Think of space as a river that flows inwards. The closer you get, the faster it flows. Light's a fish in this river, and it swims with speed one. Far out, it gets away easily. Closer in, it struggles."
+    },
+    {
+     "k": "q",
+     "q": "Where does the river flow as fast as light?",
+     "qn": "At which distance does the river flow exactly as fast as light swims?",
+     "o": [
+      "At $r=M$",
+      "At $r=2M$",
+      "At $r=4M$"
+     ],
+     "c": 1,
+     "a": "At $r=2M$",
+     "w": [
+      "$\\sqrt{2M/r}=1$",
+      "That is the horizon"
+     ],
+     "an": "At two M. There, light that tries to get out swims as hard as it can, and stays in the same place. And further in, the river wins. It carries everything along. Not because a force pulls. There's just no way back up that's fast enough."
+    },
+    {
+     "kind": "la",
+     "h": "What your friend sees",
+     "side": [
+      "From outside: never",
+      "On her own clock: a moment"
+     ],
+     "items": [
+      {
+       "t": "funnel",
+       "w": 490,
+       "cx": 300,
+       "cy": 300,
+       "ball": 7,
+       "speed": 9
+      }
+     ],
+     "sat": [
+      4,
+      5.5
+     ],
+     "say": "You stay outside, and watch a brave friend orbit further down. Her clock's slow. If she went closer, it'd be slower still. And if she fell in, you'd see her get redder and dimmer. You'd never see her cross. The light from the edge needs for ever to reach you."
+    },
+    {
+     "k": "q",
+     "q": "And what does she feel when she crosses the horizon of a really big black hole?",
+     "qn": "And she herself? What does she feel when she crosses the edge of a really big one?",
+     "o": [
+      "A hard blow",
+      "Nothing special",
+      "Great heat"
+     ],
+     "c": 1,
+     "a": "Nothing special",
+     "w": [
+      "Tide at the edge: $\\propto\\dfrac1{M^2}$",
+      "Big hole: gentle"
+     ],
+     "an": "Nothing at all. The river's smooth there. What kills you is that your feet are pulled harder than your head. At a big one that's tiny at the edge. At a small one it'd pull you into a thread, long before you arrive. So if you ever choose, take a big one."
+    },
+    {
+     "kind": "equation",
+     "h": "How much time is left?",
+     "lines": [
+      "\\tau=\\tfrac43M",
+      "10\\text{ Suns}:\\;66\\,\\mu s",
+      "\\text{our galaxy's}:\\;28\\text{ s}"
+     ],
+     "say": "From the edge to the middle, on her own clock, it doesn't take long. For ten Suns, it's less than a blink. For the big one in the middle of our galaxy, it's twenty-eight seconds. And she can't stretch it by much. The centre's no longer a place ahead of her. It's tomorrow."
+    },
+    {
+     "kind": "equation",
+     "h": "Not quite black",
+     "lines": [
+      "T=\\dfrac{\\hbar c^3}{8\\pi GMk}",
+      "1\\text{ Sun}:\\;0.000\\,000\\,06\\text{ K}"
+     ],
+     "say": "One more surprise. Stephen Hawking found that black holes glow, very, very faintly. The bigger, the colder. So over an endless time they shrink, get hotter, and go out with a flash. Nobody's ever seen it. And nobody knows what happens to everything that fell in. That one's still open."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Not a wall: a one-way line",
+      "From far away: a mass like any other",
+      "Outside: never. Inside: seconds.",
+      "Big ones are gentle"
+     ],
+     "say": "So a black hole isn't a thing. It's a place where the future points in only one direction. From outside you'd wait for ever. From inside it's over in seconds. And both are right. If that bothers you, good. It bothered Einstein too."
+    }
+   ]
+  },
+  {
+   "lecture": "rq-2-3",
+   "title": "Seeing the back of a black hole",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Seeing the back of a black hole",
+     "sub": "Flowers, rings, and a famous picture",
+     "items": [
+      {
+       "t": "hole",
+       "w": 380,
+       "hh": 240,
+       "cx": 725,
+       "cy": 300,
+       "tilt": 80
+      }
+     ],
+     "say": "This isn't a painting. It's calculated, ray by ray, with one equation. A flat disc of gas goes round a black hole. But why does it stand up at the back, like a hat? The answer starts with a planet that couldn't close its circle."
+    },
+    {
+     "kind": "la",
+     "h": "A planet that never comes back",
+     "side": [
+      "Newton: the same ellipse for ever",
+      "Einstein: it turns"
+     ],
+     "items": [
+      {
+       "t": "geod",
+       "w": 500,
+       "hh": 390,
+       "cx": 300,
+       "cy": 300,
+       "R": 26,
+       "isco": 1,
+       "orbit": {
+        "L": 4.2,
+        "r": 24,
+        "T": 3400
+       },
+       "go": 1,
+       "dur": 12
+      }
+     ],
+     "sat": [
+      0,
+      5
+     ],
+     "say": "Newton's planets run on ellipses. Round and round, always the same one. Close to a black hole that's no longer true. Look. The planet goes out, comes back in, and has already turned a bit too far. The ellipse becomes a flower."
+    },
+    {
+     "kind": "equation",
+     "h": "The case of Mercury",
+     "lines": [
+      "\\Delta\\varphi=\\dfrac{6\\pi M}{a(1-e^2)}",
+      "43''\\text{ in a century}"
+     ],
+     "say": "Mercury does it too, but only a tiny bit. The angle's like a coin seen from a hundred metres, and that's after a hundred years. Astronomers knew it, and looked for a hidden planet. They'd even given it a name. Then Einstein put the numbers into his formula, and out came exactly the missing bit."
+    },
+    {
+     "kind": "la",
+     "h": "The hill",
+     "side": [
+      "Valley: a stable circle",
+      "Top: the point of no return"
+     ],
+     "items": [
+      {
+       "t": "fn",
+       "f": [
+        {
+         "f": "vnewt",
+         "p": 4.2,
+         "dash": 1,
+         "col": "blue",
+         "at": 1.5
+        },
+        {
+         "f": "veff",
+         "p": 4.2,
+         "col": "gold",
+         "at": 3
+        }
+       ],
+       "x": [
+        2,
+        30
+       ],
+       "y": [
+        0.85,
+        1.12
+       ],
+       "w": 500,
+       "hh": 330,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        3,
+        6,
+        12,
+        24
+       ],
+       "lx": "distance",
+       "ly": "hill"
+      }
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "say": "Here's the reason. Think of a ball rolling along this curve. In Newton's world, the dashed one, there's always a wall that keeps you out. In Einstein's, the wall has a top. Behind it, it goes down for ever. If you've got enough energy, you roll over it, and you're gone."
+    },
+    {
+     "k": "q",
+     "q": "Less and less spin, and the valley and the top come closer. What happens when they meet?",
+     "qn": "If the planet has less spin, the valley and the top come closer together. What happens when they meet?",
+     "o": [
+      "The planet stops",
+      "There is no stable circle any more",
+      "The hole gets bigger"
+     ],
+     "c": 1,
+     "a": "There is no stable circle any more",
+     "w": [
+      "It happens at $r=6M$",
+      "The last stable circle"
+     ],
+     "an": "Then there's no valley left, and nothing can stay. You know this from the lake with the fish. It's a tipping point. It happens at six M. Every bit of gas gets that far, and then it falls."
+    },
+    {
+     "kind": "equation",
+     "h": "The brightest engines",
+     "lines": [
+      "\\text{fusion}:\\;0.7\\%",
+      "\\text{gas falling to }6M:\\;5.7\\%"
+     ],
+     "say": "On its way to that last circle, gas gives away nearly six per cent of its mass as light. The Sun manages less than one. That's why the brightest things in the whole sky aren't stars. They're discs of gas, just before they disappear."
+    },
+    {
+     "kind": "la",
+     "h": "Now light",
+     "side": [
+      "Far out: bent by $\\dfrac{4M}b$",
+      "Ring of light: $3M$",
+      "Caught: closer than $5.2M$"
+     ],
+     "items": [
+      {
+       "t": "geod",
+       "w": 520,
+       "hh": 390,
+       "cx": 300,
+       "cy": 300,
+       "R": 14,
+       "sphere": 1,
+       "go": 1,
+       "dur": 11,
+       "rays": [
+        -13,
+        -11,
+        -9,
+        -7.5,
+        -6.2,
+        -5.5,
+        -5.22,
+        -4.8,
+        -3.5,
+        -2,
+        -0.7,
+        0.7,
+        2,
+        3.5,
+        4.8,
+        5.22,
+        5.5,
+        6.2,
+        7.5,
+        9,
+        11,
+        13
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      5,
+      4
+     ],
+     "say": "Light bends as well. These rays come from the left. The ones far out are bent a little. Closer in, they turn right round. And the red ones never come out again. On the dashed ring, light could go in circles. But only on a knife's edge."
+    },
+    {
+     "k": "q",
+     "q": "The horizon has radius $2M$. How big does the black disc look?",
+     "qn": "The horizon has radius two M. So how big does the black spot look, from far away?",
+     "o": [
+      "Smaller than $2M$",
+      "Exactly $2M$",
+      "$5.2M$"
+     ],
+     "c": 2,
+     "a": "$5.2M$",
+     "w": [
+      "All rays inside $b=3\\sqrt3M$ are caught"
+     ],
+     "an": "More than five. Every ray that aims closer than that gets caught. So what you see isn't the hole itself. It's its shadow. In twenty nineteen, telescopes all over the Earth worked together and photographed one. It was just the right size."
+    },
+    {
+     "kind": "la",
+     "h": "Put on the hat",
+     "side": [
+      "The arch: the far side",
+      "Below: the underside"
+     ],
+     "items": [
+      {
+       "t": "hole",
+       "w": 520,
+       "hh": 330,
+       "cx": 300,
+       "cy": 300,
+       "seq": [
+        {
+         "tilt": 12
+        },
+        {
+         "tilt": 83,
+         "at": 1,
+         "dur": 9
+        }
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "say": "Now watch the disc as we go down to its edge. From above, it's just a ring. But the lower we get, the more the back stands up. That's light from behind the hole. It went up, and it was bent down to us. So you can see what's behind it."
+    },
+    {
+     "k": "q",
+     "q": "Why is the left side so much brighter?",
+     "qn": "And why's the left side so much brighter than the right?",
+     "o": [
+      "It is hotter there",
+      "The gas there comes towards us",
+      "The camera is on the left"
+     ],
+     "c": 1,
+     "a": "The gas there comes towards us",
+     "w": [
+      "Up to half the speed of light",
+      "Coming: brighter. Going: darker."
+     ],
+     "an": "On the left, the gas comes towards us, at up to half the speed of light. Its light's pushed together, so it's bluer and stronger. On the right it flies away, and it fades. The first one to work out this picture was Jean-Pierre Luminet. He drew it by hand, dot by dot, with ink."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Ellipses turn",
+      "Last circle: $6M$",
+      "Ring of light: $3M$",
+      "Shadow: $5.2M$"
+     ],
+     "say": "So close to a black hole nothing stays on its old track. Ellipses turn into flowers. Circles run out. And light brings you the back of things. It's all in one short formula, from nineteen fifteen. The photograph came a hundred years later. It fitted."
+    }
+   ]
+  }
+ ]
+}

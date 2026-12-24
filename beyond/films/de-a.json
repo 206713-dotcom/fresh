@@ -1,0 +1,2088 @@
+{
+ "part": "de-a",
+ "films": [
+  {
+   "lecture": "de-1-1",
+   "title": "A plane full of directions",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "A plane full of directions",
+     "sub": "What a differential equation really says",
+     "items": [
+      {
+       "t": "slopes",
+       "f": "sin",
+       "x": [
+        0,
+        12
+       ],
+       "y": [
+        -2.6,
+        2.6
+       ],
+       "w": 360,
+       "hh": 280,
+       "nx": 14,
+       "cx": 735,
+       "cy": 300,
+       "sols": [
+        {
+         "x": 0,
+         "y": 2,
+         "at": 3
+        }
+       ]
+      }
+     ],
+     "say": "Imagine you're lost in the fog. You can't see the goal. But wherever you stand, there's a small sign that says, go this way. That's a differential equation. It never tells you where you are. It only tells you which way to go next."
+    },
+    {
+     "kind": "la",
+     "h": "A slope at every point",
+     "side": [
+      "$y'=x-y$",
+      "At $(2,1)$: slope $1$",
+      "At $(0,2)$: slope $-2$"
+     ],
+     "items": [
+      {
+       "t": "slopes",
+       "f": "line",
+       "x": [
+        -4,
+        4
+       ],
+       "y": [
+        -3,
+        3
+       ],
+       "w": 500,
+       "hh": 360,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        -2,
+        2
+       ]
+      }
+     ],
+     "sat": [
+      0,
+      2,
+      3
+     ],
+     "say": "Take the equation on the right. At each point it gives you a slope. So go to a point, work it out, and draw a tiny line. Then do that everywhere. Now you can see the whole equation at once. It's called a slope field."
+    },
+    {
+     "kind": "la",
+     "h": "Now let go",
+     "side": [
+      "Each start: one curve",
+      "All of them join $y=x-1$"
+     ],
+     "items": [
+      {
+       "t": "slopes",
+       "f": "line",
+       "x": [
+        -4,
+        4
+       ],
+       "y": [
+        -3,
+        3
+       ],
+       "w": 500,
+       "hh": 360,
+       "cx": 300,
+       "cy": 300,
+       "sols": [
+        {
+         "x": -3,
+         "y": 2,
+         "at": 0
+        },
+        {
+         "x": -3,
+         "y": -2.2,
+         "at": 3
+        },
+        {
+         "x": -1,
+         "y": 2.8,
+         "at": 3.6
+        },
+        {
+         "x": 0,
+         "y": -1,
+         "at": 5
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      5
+     ],
+     "say": "Drop a leaf into this river. It follows the little lines. That curve is a solution. Drop another one somewhere else, and another. Look where they all go. They end up beside the same straight line, wherever they started."
+    },
+    {
+     "k": "q",
+     "q": "$y'=x-y$. Where are the solutions flat?",
+     "qn": "The slope is x minus y. Where do the solutions run flat?",
+     "o": [
+      "Where $x=0$",
+      "Where $y=x$",
+      "Where $y=0$"
+     ],
+     "c": 1,
+     "a": "Where $y=x$",
+     "w": [
+      "Flat: slope $0$",
+      "$x-y=0$"
+     ],
+     "an": "Where y equals x. Flat means slope nought, and x minus y is nought exactly on that diagonal. Find those places first, and your sketch is half done."
+    },
+    {
+     "kind": "equation",
+     "h": "The formula agrees",
+     "lines": [
+      "y=x-1+Ce^{-x}",
+      "Ce^{-x}\\to0"
+     ],
+     "say": "You can solve this one. The answer's a straight line, plus something that dies out. And the something is the only place where the start matters. So the start gets forgotten. You saw that in the picture, before anyone wrote down a formula."
+    },
+    {
+     "kind": "la",
+     "h": "Can two curves cross?",
+     "side": [
+      "One point, one slope",
+      "So: one solution through each point"
+     ],
+     "items": [
+      {
+       "t": "slopes",
+       "f": "logistic",
+       "p": 1,
+       "x": [
+        0,
+        8
+       ],
+       "y": [
+        -0.4,
+        1.7
+       ],
+       "w": 500,
+       "hh": 360,
+       "cx": 300,
+       "cy": 300,
+       "yticks": [
+        1
+       ],
+       "sols": [
+        {
+         "x": 0,
+         "y": 0.03,
+         "at": 0
+        },
+        {
+         "x": 0,
+         "y": 0.15,
+         "at": 0
+        },
+        {
+         "x": 0,
+         "y": 1.5,
+         "at": 1
+        },
+        {
+         "x": 0,
+         "y": -0.02,
+         "at": 2
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      5
+     ],
+     "say": "Could two solutions ever cross? At the crossing there'd be two directions. But the equation only gives one. So they can't. They can come closer and closer, but they never meet. That's a big promise. One start, one future."
+    },
+    {
+     "kind": "la",
+     "h": "Read the small print",
+     "side": [
+      "$y'=3y^{2/3}$, $y(0)=0$",
+      "$y=0$ works",
+      "$y=x^3$ works too"
+     ],
+     "items": [
+      {
+       "t": "slopes",
+       "f": "root",
+       "x": [
+        -1.5,
+        1.5
+       ],
+       "y": [
+        -2,
+        2
+       ],
+       "w": 460,
+       "hh": 360,
+       "cx": 300,
+       "cy": 300,
+       "sols": [
+        {
+         "x": 1,
+         "y": 1,
+         "at": 5
+        },
+        {
+         "x": 1.2,
+         "y": 0.216,
+         "at": 5.6,
+         "col": "blue"
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      4,
+      5
+     ],
+     "say": "There's a catch. The slopes must change smoothly. Look at this field. You're sitting on the flat line, at nought. You may stay there for ever. But you may also leave, whenever you like, along a curve. Two futures from one start. Here the promise is broken."
+    },
+    {
+     "k": "q",
+     "q": "$y'=y^2$ and $y(0)=1$. How long does the solution live?",
+     "qn": "The slope is y squared, and you start at one. How long does the solution live?",
+     "o": [
+      "For ever",
+      "Only until $x=1$",
+      "Until $y=0$"
+     ],
+     "c": 1,
+     "a": "Only until $x=1$",
+     "w": [
+      "$y=\\dfrac1{1-x}$",
+      "At $x=1$ it is infinite"
+     ],
+     "an": "Only until one. The bigger it gets, the faster it grows, and that makes it bigger still. It reaches infinity in a finite time. The equation looked completely harmless. That's why we say, a solution exists for a while."
+    },
+    {
+     "kind": "equation",
+     "h": "What a computer does",
+     "lines": [
+      "y_{\\text{new}}=y+h\\cdot\\text{slope}",
+      "\\text{half the step}\\approx\\text{half the error}"
+     ],
+     "say": "Most equations have no nice formula at all. So a computer does just what you'd do in the fog. Look at the sign. Take one small step. Look again. That's Euler's method. Half the step, and you make about half the error."
+    },
+    {
+     "k": "q",
+     "q": "You halve the step in Euler's method. How much work is it?",
+     "qn": "You make the steps half as long. What does it cost you?",
+     "o": [
+      "Half the work",
+      "The same",
+      "Twice the work"
+     ],
+     "c": 2,
+     "a": "Twice the work",
+     "w": [
+      "Twice as many steps"
+     ],
+     "an": "Twice the work, because you need twice as many steps. There are cleverer methods that look at four slopes before every step. They're the ones that fly spacecraft. But they still only follow the arrows."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "A slope at every point",
+      "Flat where the slope is $0$",
+      "Curves do not cross",
+      "No formula? Follow the arrows"
+     ],
+     "say": "So don't rush to solve it. Draw the slopes first. Find out where they're flat, and which way they point on each side. Then put down your pen, let a leaf float through, and watch. Most of the answer's already there."
+    }
+   ]
+  },
+  {
+   "lecture": "de-1-2",
+   "title": "The lake that suddenly died",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The lake that suddenly died",
+     "sub": "Balance points and tipping points",
+     "items": [
+      {
+       "t": "flowline",
+       "f": "harvest",
+       "y": [
+        -0.05,
+        1.15
+       ],
+       "v": [
+        -0.32,
+        0.28
+       ],
+       "w": 360,
+       "hh": 250,
+       "cx": 735,
+       "cy": 300,
+       "n": 16,
+       "seq": [
+        {
+         "p": 0
+        },
+        {
+         "p": 0.2,
+         "at": 1,
+         "dur": 4
+        },
+        {
+         "p": 0.3,
+         "at": 4,
+         "dur": 3
+        }
+       ],
+       "lx": " ",
+       "ly": " "
+      }
+     ],
+     "say": "For years, people take a few more fish out of a lake each summer. Nothing happens. The lake looks fine. Then one year they take just a little more, and the fish are gone. For good. Nobody did anything big. So what happened?"
+    },
+    {
+     "kind": "la",
+     "h": "Read this picture carefully",
+     "side": [
+      "$y'=y(1-y)$",
+      "Above: grows",
+      "Below: shrinks"
+     ],
+     "items": [
+      {
+       "t": "flowline",
+       "f": "harvest",
+       "p": 0,
+       "y": [
+        -0.1,
+        1.2
+       ],
+       "v": [
+        -0.3,
+        0.3
+       ],
+       "w": 500,
+       "hh": 300,
+       "cx": 300,
+       "cy": 300,
+       "n": 24,
+       "ticks": [
+        1
+       ],
+       "lx": "fish",
+       "ly": "speed",
+       "go": 4
+      }
+     ],
+     "sat": [
+      0,
+      2,
+      3
+     ],
+     "say": "Across, that's how many fish there are. Up, that's how fast the number changes. Above the line, it grows. Below, it shrinks. So draw arrows on the line. With no fishing, every start runs to the same place. One, a full lake."
+    },
+    {
+     "k": "q",
+     "q": "At $y=1$ the speed is $0$, and also at $y=0$. Which one comes back after a small push?",
+     "qn": "The speed is nought at two places, at nought and at one. Which of them comes back if you give it a small push?",
+     "o": [
+      "$y=0$",
+      "$y=1$",
+      "Both"
+     ],
+     "c": 1,
+     "a": "$y=1$",
+     "w": [
+      "Arrows point towards it: stable",
+      "Arrows point away: unstable"
+     ],
+     "an": "One. The arrows on both sides point towards it, so it's stable. At nought they point away. A single pair of fish, and the lake fills up again. Both are resting points, but only one's safe."
+    },
+    {
+     "kind": "la",
+     "h": "Now go fishing",
+     "side": [
+      "$y'=y(1-y)-h$",
+      "$h=0.16$: rest at $0.8$ and $0.2$"
+     ],
+     "items": [
+      {
+       "t": "flowline",
+       "f": "harvest",
+       "y": [
+        -0.1,
+        1.2
+       ],
+       "v": [
+        -0.3,
+        0.3
+       ],
+       "w": 500,
+       "hh": 300,
+       "cx": 300,
+       "cy": 300,
+       "ticks": [
+        1
+       ],
+       "lx": "fish",
+       "ly": "speed",
+       "seq": [
+        {
+         "p": 0
+        },
+        {
+         "p": 0.16,
+         "at": 1,
+         "dur": 5
+        }
+       ]
+      }
+     ],
+     "sat": [
+      0,
+      4
+     ],
+     "say": "Take out the same number every year. The whole curve sinks. Watch the two resting points. The good one moves down, and the bad one moves up. They come closer. In between is your safety. Below the open point, the fish die out, even if you'd stop asking for more."
+    },
+    {
+     "kind": "la",
+     "h": "The point of no return",
+     "side": [
+      "$h=\\frac14$: they meet",
+      "$h>\\frac14$: nothing holds"
+     ],
+     "items": [
+      {
+       "t": "flowline",
+       "f": "harvest",
+       "y": [
+        -0.1,
+        1.2
+       ],
+       "v": [
+        -0.3,
+        0.3
+       ],
+       "w": 500,
+       "hh": 300,
+       "cx": 300,
+       "cy": 300,
+       "n": 24,
+       "rate": 0.8,
+       "go": 3,
+       "ticks": [
+        1
+       ],
+       "lx": "fish",
+       "ly": "speed",
+       "seq": [
+        {
+         "p": 0.2
+        },
+        {
+         "p": 0.25,
+         "at": 0,
+         "dur": 2
+        },
+        {
+         "p": 0.31,
+         "at": 2,
+         "dur": 2
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "say": "Now a little more. The two points touch. And then they're gone. There's no resting point left, and all the arrows point down. It doesn't matter how many fish you had. They all go. This is a tipping point."
+    },
+    {
+     "k": "q",
+     "q": "The lake is dying at $h=0.26$. You go back to $h=0.24$. Is it saved?",
+     "qn": "The lake's dying, and you go back to slightly less fishing. Is it saved?",
+     "o": [
+      "Yes, at once",
+      "Only if enough fish are left",
+      "No, never"
+     ],
+     "c": 1,
+     "a": "Only if enough fish are left",
+     "w": [
+      "Resting points: $0.6$ and $0.4$",
+      "You need more than $0.4$"
+     ],
+     "an": "Only if enough fish are left. The resting points are back, but if you're already below the lower one, you still slide down. That's the cruel thing about tipping points. Undoing the last step isn't enough."
+    },
+    {
+     "kind": "la",
+     "h": "Which way will it bend?",
+     "side": [
+      "$y'=ay-y^3$",
+      "$a<0$: straight is stable",
+      "$a>0$: left or right"
+     ],
+     "items": [
+      {
+       "t": "flowline",
+       "f": "cubic",
+       "y": [
+        -1.5,
+        1.5
+       ],
+       "v": [
+        -0.9,
+        0.9
+       ],
+       "w": 500,
+       "hh": 300,
+       "cx": 300,
+       "cy": 300,
+       "n": 24,
+       "go": 5,
+       "seq": [
+        {
+         "p": -0.7
+        },
+        {
+         "p": 1,
+         "at": 2,
+         "dur": 3
+        }
+       ],
+       "lx": "bend",
+       "ly": "speed"
+      }
+     ],
+     "sat": [
+      0,
+      1,
+      2.5
+     ],
+     "say": "Press on a ruler from both ends. At first it stays straight. Press harder, and it has to bend. But left, or right? The middle's still a resting point, but it isn't stable any more. The smallest breath decides. One road has become three."
+    },
+    {
+     "kind": "la",
+     "h": "A switch that remembers",
+     "side": [
+      "Jump up at $c=0.385$",
+      "Back only at $c=-0.385$"
+     ],
+     "items": [
+      {
+       "t": "flowline",
+       "f": "push",
+       "y": [
+        -1.6,
+        1.6
+       ],
+       "v": [
+        -1,
+        1
+       ],
+       "w": 500,
+       "hh": 300,
+       "cx": 300,
+       "cy": 300,
+       "n": 20,
+       "rate": 1.2,
+       "from": [
+        -1.55,
+        -0.5
+       ],
+       "seq": [
+        {
+         "p": -0.2
+        },
+        {
+         "p": 0.2,
+         "at": 1,
+         "dur": 3
+        },
+        {
+         "p": 0.5,
+         "at": 3,
+         "dur": 2
+        }
+       ],
+       "lx": " ",
+       "ly": "speed"
+      }
+     ],
+     "sat": [
+      4,
+      6
+     ],
+     "say": "Push this system slowly. The dots sit in the left valley, and nothing happens. Nothing. And then the valley's gone, and they all jump. Now if you push back just a little, they don't return. You'd have to go much further back. It remembers where it came from."
+    },
+    {
+     "k": "q",
+     "q": "How can you tell that a resting point $y^*$ is stable?",
+     "qn": "How can you see from the curve that a resting point's stable?",
+     "o": [
+      "The curve rises there",
+      "The curve falls there",
+      "The curve is highest there"
+     ],
+     "c": 1,
+     "a": "The curve falls there",
+     "w": [
+      "$f'(y^*)<0$",
+      "Left: grows. Right: shrinks."
+     ],
+     "an": "The curve falls there. Then it's positive on the left, so you move right. And it's negative on the right, so you move left. Both ways you come home. If it rises, it's the other way round."
+    },
+    {
+     "kind": "equation",
+     "h": "It gets slow before it falls",
+     "lines": [
+      "\\text{return}\\sim e^{-\\sqrt{1-4h}\\;t}",
+      "h\\to\\tfrac14:\\quad\\sqrt{1-4h}\\to0"
+     ],
+     "say": "Is there really no warning? There's a quiet one. The closer you get to the edge, the longer the lake needs to recover from every small bump. Scientists look for this slowing in the climate, in lakes, even in the heart. It says, you're close. It doesn't say how close."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Where is the speed $0$?",
+      "Curve falls: stable",
+      "Two points meet: a tipping point",
+      "Going back is harder than going on"
+     ],
+     "say": "So when somebody says, it was always fine until now, be careful. Draw the speed. Look for the resting points, and ask what happens to them when you push. If two of them are getting closer, then stop. Don't wait for a sign."
+    }
+   ]
+  },
+  {
+   "lecture": "de-1-3",
+   "title": "Push at the right moment",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Push at the right moment",
+     "sub": "Springs, friction and resonance",
+     "items": [
+      {
+       "t": "pend",
+       "th": [
+        0.75,
+        0
+       ],
+       "T": 30,
+       "s": 190,
+       "cx": 735,
+       "cy": 290,
+       "trail": 0,
+       "go": 0
+      }
+     ],
+     "say": "You're pushing a child on a swing. You don't push hard. You just push at the right moment, every time. And the swing goes higher and higher. Push at the wrong moments, and nothing happens. Why does the moment matter more than the force?"
+    },
+    {
+     "kind": "la",
+     "h": "The simplest swing",
+     "side": [
+      "$mx''=-kx$",
+      "$x=A\\cos\\omega_0t$",
+      "$\\omega_0=\\sqrt{k/m}$"
+     ],
+     "items": [
+      {
+       "t": "spring",
+       "k": 4,
+       "x0": -1,
+       "T": 12,
+       "w": 520,
+       "hh": 260,
+       "cx": 300,
+       "cy": 310,
+       "go": 1,
+       "dur": 12
+      }
+     ],
+     "sat": [
+      1,
+      3,
+      4
+     ],
+     "say": "Pull a weight down on a spring, and let go. The further it's away, the harder the spring pulls back. So it rushes through the middle, and out on the other side. Draw its place against time, and you get a cosine. Always."
+    },
+    {
+     "k": "q",
+     "q": "You pull it down twice as far. How long does one swing take now?",
+     "qn": "You pull the weight down twice as far. How long does one full swing take now?",
+     "o": [
+      "Twice as long",
+      "The same time",
+      "Half as long"
+     ],
+     "c": 1,
+     "a": "The same time",
+     "w": [
+      "$\\omega_0=\\sqrt{k/m}$",
+      "No $A$ in it"
+     ],
+     "an": "The same time. It has twice as far to go, but it's pulled twice as hard, so it's twice as fast. It cancels perfectly. That's why a clock can count on a spring."
+    },
+    {
+     "kind": "la",
+     "h": "Add some friction",
+     "side": [
+      "$mx''+cx'+kx=0$",
+      "Height: $e^{-ct/2m}$"
+     ],
+     "items": [
+      {
+       "t": "spring",
+       "c": 0.4,
+       "k": 4,
+       "env": 1,
+       "T": 14,
+       "w": 520,
+       "hh": 260,
+       "cx": 300,
+       "cy": 310,
+       "go": 0,
+       "dur": 9
+      }
+     ],
+     "sat": [
+      0,
+      1
+     ],
+     "say": "In real life the swinging dies out. The heights shrink like an exponential. That's the dashed line. The rhythm hardly changes, though. Each swing's smaller, but it takes the same time as the last."
+    },
+    {
+     "kind": "la",
+     "h": "How much is best?",
+     "side": [
+      "Little friction: bounces",
+      "Just right: $c^2=4mk$"
+     ],
+     "items": [
+      {
+       "t": "spring",
+       "c": 0.6,
+       "k": 9,
+       "T": 5,
+       "w": 480,
+       "hh": 100,
+       "cx": 300,
+       "cy": 190,
+       "plot": 1,
+       "go": 1,
+       "dur": 5
+      },
+      {
+       "t": "spring",
+       "c": 6,
+       "k": 9,
+       "T": 5,
+       "w": 480,
+       "hh": 100,
+       "cx": 300,
+       "cy": 400,
+       "plot": 1,
+       "at": 5,
+       "go": 5.4,
+       "dur": 4
+      }
+     ],
+     "sat": [
+      1,
+      5
+     ],
+     "say": "You're designing the springs of a car. Too little friction, and it bounces for ever. That's the top one. But too much is bad as well. It creeps back so slowly that the next bump comes first. In between there's one perfect value. Fast, and no bounce."
+    },
+    {
+     "k": "q",
+     "q": "$m=1$ and $k=25$. Which friction $c$ is just right?",
+     "qn": "The mass is one, and k is twenty-five. Which friction's just right?",
+     "o": [
+      "$5$",
+      "$10$",
+      "$100$"
+     ],
+     "c": 1,
+     "a": "$10$",
+     "w": [
+      "$c^2=4mk=100$"
+     ],
+     "an": "Ten. C squared must be four times m times k, and that's a hundred. Less than ten, and it swings. More than ten, and it creeps."
+    },
+    {
+     "kind": "la",
+     "h": "Now push it, gently",
+     "side": [
+      "Push: $\\omega=\\omega_0$",
+      "Height: $\\dfrac{F_0}{c\\,\\omega_0}$"
+     ],
+     "items": [
+      {
+       "t": "spring",
+       "c": 0.2,
+       "k": 4,
+       "F": 0.6,
+       "w0": 2,
+       "x0": 0,
+       "T": 30,
+       "max": 1.7,
+       "w": 520,
+       "hh": 290,
+       "cx": 300,
+       "cy": 310,
+       "go": 1,
+       "dur": 13
+      }
+     ],
+     "sat": [
+      1,
+      5
+     ],
+     "say": "Here's a weight that hangs still. Give it tiny pushes, but in its own rhythm. Each push comes when it's already moving that way. So nothing's wasted. It grows, and grows, until friction eats as much as you put in. This is resonance."
+    },
+    {
+     "kind": "la",
+     "h": "The same push, too fast",
+     "side": [
+      "$\\omega=2$: height $1.5$",
+      "$\\omega=4$: height $0.05$"
+     ],
+     "items": [
+      {
+       "t": "spring",
+       "c": 0.2,
+       "k": 4,
+       "F": 0.6,
+       "w0": 4,
+       "x0": 0,
+       "T": 30,
+       "max": 1.7,
+       "w": 520,
+       "hh": 290,
+       "cx": 300,
+       "cy": 310,
+       "go": 0,
+       "dur": 11
+      }
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "say": "And now the very same force, but twice as fast. Half of the pushes come at the wrong moment. They brake what the others have built. Look, it hardly moves at all. The same strength, and thirty times less."
+    },
+    {
+     "kind": "equation",
+     "h": "One formula for all of it",
+     "lines": [
+      "A=\\dfrac{F_0}{\\sqrt{(k-m\\omega^2)^2+(c\\omega)^2}}",
+      "k=m\\omega^2:\\quad A=\\dfrac{F_0}{c\\,\\omega}"
+     ],
+     "say": "Here's the height for any rhythm. Look at the first bracket. In the right rhythm it's nought. Then only friction's left to hold it back. And if there's nearly no friction, the height is enormous. That's how a singer can break a glass."
+    },
+    {
+     "k": "q",
+     "q": "A radio hears hundreds of stations at once. How does it pick one?",
+     "qn": "Your radio's hit by hundreds of stations at the same time. How does it pick just one?",
+     "o": [
+      "It listens to the strongest",
+      "It swings in the rhythm of one station",
+      "It blocks the others with metal"
+     ],
+     "c": 1,
+     "a": "It swings in the rhythm of one station",
+     "w": [
+      "Turn the knob: change $\\omega_0$",
+      "Only one station is in tune"
+     ],
+     "an": "It has a little electric swing inside. When you turn the knob, you change its own rhythm. Then only one station pushes at the right moments. All the others hardly move it."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Own rhythm: $\\omega_0=\\sqrt{k/m}$",
+      "Friction: swing, just right, or creep",
+      "Right rhythm: small push, big swing"
+     ],
+     "say": "So everything that swings has its own rhythm. Friction decides how it comes to rest. And if you push in that rhythm, a little is enough. That's true for swings, for glasses, and for radios. And maybe a bit for people too."
+    }
+   ]
+  },
+  {
+   "lecture": "de-2-1",
+   "title": "The phase plane",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The phase plane",
+     "sub": "When two things push each other",
+     "items": [
+      {
+       "t": "phase",
+       "A": [
+        [
+         0,
+         1
+        ],
+        [
+         -1,
+         0
+        ]
+       ],
+       "x": [
+        -3,
+        3
+       ],
+       "y": [
+        -2.6,
+        2.6
+       ],
+       "w": 330,
+       "hh": 290,
+       "cx": 745,
+       "cy": 300,
+       "nx": 11,
+       "T": 30,
+       "go": 1,
+       "dur": 14,
+       "starts": [
+        [
+         2,
+         0,
+         "rose"
+        ]
+       ],
+       "heads": 1
+      }
+     ],
+     "say": "Romeo loves Juliet more when she loves him. But the more he loves her, the more she runs away. What will become of them? You can answer that with a two by two matrix. Honestly. And the answer's a circle."
+    },
+    {
+     "kind": "la",
+     "h": "Two numbers, one dot",
+     "side": [
+      "$R'=J$",
+      "$J'=-R$"
+     ],
+     "items": [
+      {
+       "t": "phase",
+       "A": [
+        [
+         0,
+         1
+        ],
+        [
+         -1,
+         0
+        ]
+       ],
+       "x": [
+        -3,
+        3
+       ],
+       "y": [
+        -2.4,
+        2.4
+       ],
+       "w": 450,
+       "hh": 360,
+       "cx": 300,
+       "cy": 300,
+       "T": 13,
+       "go": 3,
+       "dur": 12,
+       "starts": [
+        [
+         0.6,
+         2,
+         "rose"
+        ]
+       ],
+       "heads": 1,
+       "lx": "Romeo",
+       "ly": "Juliet"
+      }
+     ],
+     "sat": [
+      0,
+      0.5
+     ],
+     "say": "Say Romeo's love goes across, and Juliet's up. Then how they feel right now is one dot. And the equations give every dot an arrow. So the dot moves. Watch it. First both are happy. Then she's cold, then both are. Then she warms up again. For ever."
+    },
+    {
+     "k": "q",
+     "q": "What does one point of the phase plane tell you?",
+     "qn": "What does a single point of this picture tell you?",
+     "o": [
+      "Where something is and at what time",
+      "The whole state at one moment",
+      "The speed of the solution"
+     ],
+     "c": 1,
+     "a": "The whole state at one moment",
+     "w": [
+      "Two values at once",
+      "Time is hidden"
+     ],
+     "an": "The whole state at one moment, both values together. Time isn't on any axis. It only runs along the curve. That takes a while to get used to, but then you never want to go back."
+    },
+    {
+     "kind": "la",
+     "h": "Look for the straight roads",
+     "side": [
+      "$A\\mathbf u=\\lambda\\mathbf u$",
+      "Then $e^{\\lambda t}\\mathbf u$ is a solution"
+     ],
+     "items": [
+      {
+       "t": "phase",
+       "A": [
+        [
+         -2,
+         1
+        ],
+        [
+         1,
+         -2
+        ]
+       ],
+       "x": [
+        -4.4,
+        4.4
+       ],
+       "y": [
+        -3.5,
+        3.5
+       ],
+       "w": 450,
+       "hh": 360,
+       "cx": 300,
+       "cy": 300,
+       "T": 6,
+       "go": 1,
+       "dur": 7,
+       "starts": [
+        [
+         3.2,
+         3.2,
+         "gold"
+        ],
+        [
+         -3.2,
+         -3.2,
+         "gold"
+        ],
+        [
+         2.4,
+         -2.4,
+         "blue"
+        ],
+        [
+         -2.4,
+         2.4,
+         "blue"
+        ]
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "say": "In a linear system, some directions are special. If you start on them, you go straight in, or straight out. They're the eigenvectors, and the eigenvalue tells you how fast. A minus means in. Everything else is a mixture of the two."
+    },
+    {
+     "kind": "la",
+     "h": "Everybody comes home",
+     "side": [
+      "$\\lambda=-1$ and $\\lambda=-3$",
+      "The slow one wins"
+     ],
+     "items": [
+      {
+       "t": "phase",
+       "A": [
+        [
+         -2,
+         1
+        ],
+        [
+         1,
+         -2
+        ]
+       ],
+       "x": [
+        -4.4,
+        4.4
+       ],
+       "y": [
+        -3.5,
+        3.5
+       ],
+       "w": 450,
+       "hh": 360,
+       "cx": 300,
+       "cy": 300,
+       "T": 6,
+       "go": 1,
+       "dur": 8,
+       "starts": [
+        [
+         4,
+         0,
+         "gold"
+        ],
+        [
+         -1,
+         3.2,
+         "rose"
+        ],
+        [
+         -4,
+         -0.8,
+         "green"
+        ],
+        [
+         1.4,
+         -3.2,
+         "blue"
+        ]
+       ],
+       "heads": 1
+      }
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "say": "Now start somewhere else. The blue part dies three times as fast. So the dot first runs to the gold road, and then slides home along it. Every path arrives the same way. We call it a stable node."
+    },
+    {
+     "kind": "la",
+     "h": "In here, out there",
+     "side": [
+      "One $\\lambda<0$, one $\\lambda>0$",
+      "Saddle"
+     ],
+     "items": [
+      {
+       "t": "phase",
+       "A": [
+        [
+         1,
+         0.5
+        ],
+        [
+         0.5,
+         -1
+        ]
+       ],
+       "x": [
+        -3,
+        3
+       ],
+       "y": [
+        -2.4,
+        2.4
+       ],
+       "w": 450,
+       "hh": 360,
+       "cx": 300,
+       "cy": 300,
+       "T": 3.6,
+       "go": 2,
+       "dur": 8,
+       "starts": [
+        [
+         -0.75,
+         2.3,
+         "gold"
+        ],
+        [
+         0.45,
+         -2.3,
+         "blue"
+        ],
+        [
+         -0.35,
+         2.3,
+         "rose"
+        ],
+        [
+         0.85,
+         -2.3,
+         "green"
+        ]
+       ],
+       "heads": 1
+      }
+     ],
+     "sat": [
+      0,
+      3
+     ],
+     "say": "One minus and one plus. Along one road you come in, and along the other you're thrown out. Look, they come close, slow down, and then they're carried away. It's a saddle, like a mountain pass. Almost nobody stays."
+    },
+    {
+     "kind": "la",
+     "h": "When there is no road",
+     "side": [
+      "$\\lambda=p\\pm qi$",
+      "$p<0$: in. $p>0$: out.",
+      "$q$: how fast it turns"
+     ],
+     "items": [
+      {
+       "t": "phase",
+       "A": [
+        [
+         -0.2,
+         1.3
+        ],
+        [
+         -1.3,
+         -0.2
+        ]
+       ],
+       "x": [
+        -3,
+        3
+       ],
+       "y": [
+        -2.4,
+        2.4
+       ],
+       "w": 450,
+       "hh": 360,
+       "cx": 300,
+       "cy": 300,
+       "T": 16,
+       "go": 1,
+       "dur": 11,
+       "starts": [
+        [
+         2.6,
+         0.6,
+         "gold"
+        ],
+        [
+         -2.6,
+         -0.6,
+         "blue"
+        ]
+       ],
+       "heads": 1
+      }
+     ],
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "say": "And if there are no straight roads at all? Then the eigenvalues are complex, and everything turns. The real part tells you if it winds in or out. The imaginary part tells you how fast it goes round."
+    },
+    {
+     "k": "q",
+     "q": "$\\lambda=0.1\\pm4i$. What do you see?",
+     "qn": "The eigenvalues are nought point one, plus or minus four i. What do you see?",
+     "o": [
+      "A fast spiral in",
+      "A spiral slowly winding out",
+      "A saddle"
+     ],
+     "c": 1,
+     "a": "A spiral slowly winding out",
+     "w": [
+      "$p=0.1>0$: out, slowly",
+      "$q=4$: many turns"
+     ],
+     "an": "It turns quickly, because of the four. And it winds out slowly, because the real part's small, but positive. So many turns, and each a bit wider than the last."
+    },
+    {
+     "kind": "equation",
+     "h": "You do not even need eigenvalues",
+     "lines": [
+      "T=a+d=\\lambda_1+\\lambda_2",
+      "D=ad-bc=\\lambda_1\\lambda_2",
+      "D<0:\\;\\text{saddle}\\qquad T<0<D:\\;\\text{stable}"
+     ],
+     "say": "There's a shortcut. Add the diagonal, and take the determinant. If the determinant's negative, the signs are different, so it's a saddle. If it's positive and the sum's negative, everything comes home. Five seconds, and you know."
+    },
+    {
+     "k": "q",
+     "q": "$\\begin{pmatrix}-3&1\\\\2&-1\\end{pmatrix}$. Is it stable?",
+     "qn": "The matrix has minus three, one, two, and minus one. Is it stable?",
+     "o": [
+      "Yes",
+      "No, a saddle",
+      "No, a centre"
+     ],
+     "c": 0,
+     "a": "Yes",
+     "w": [
+      "$T=-4<0$",
+      "$D=3-2=1>0$"
+     ],
+     "an": "Yes. The sum of the diagonal's minus four. The determinant's three minus two, which is one. Negative sum, positive determinant. Everything comes home."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "One dot: the whole state",
+      "Eigenvectors: the straight roads",
+      "Minus in, plus out, complex turns",
+      "$T$ and $D$ are enough"
+     ],
+     "say": "So put your two things on two axes, and let the dot run. Find the straight roads. Check the signs. Then you know the whole story, for every start at once. And Romeo and Juliet? They go round, and round, and round."
+    }
+   ]
+  },
+  {
+   "lecture": "de-2-2",
+   "title": "Everything a pendulum can do",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Everything a pendulum can do",
+     "sub": "One picture for every motion",
+     "items": [
+      {
+       "t": "pend",
+       "ths": [
+        1,
+        2.6,
+        3.05
+       ],
+       "n": 3,
+       "th": [
+        1,
+        0
+       ],
+       "T": 40,
+       "s": 150,
+       "cx": 740,
+       "cy": 300,
+       "trail": 0,
+       "go": 0
+      }
+     ],
+     "say": "Give a pendulum a small push, and it swings. Give it a big one, and it goes right over the top. In between there's one speed where it can't decide. Today we'll draw all of that in a single picture. And we won't solve anything."
+    },
+    {
+     "kind": "la",
+     "h": "Angle and speed",
+     "side": [
+      "$x'=y$",
+      "$y'=-\\sin x$"
+     ],
+     "items": [
+      {
+       "t": "phase",
+       "f": "pend",
+       "x": [
+        -4.6,
+        4.6
+       ],
+       "y": [
+        -3,
+        3
+       ],
+       "w": 500,
+       "hh": 330,
+       "cx": 300,
+       "cy": 300,
+       "nx": 16,
+       "T": 13,
+       "go": 2,
+       "dur": 10,
+       "starts": [
+        [
+         -0.8,
+         0,
+         "blue"
+        ],
+        [
+         -1.5,
+         0,
+         "gold"
+        ]
+       ],
+       "heads": 1,
+       "lx": "angle",
+       "ly": "speed"
+      }
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "say": "For every moment, note two things. How far it's turned, and how fast it's turning. That's one dot. Small swings give small loops. Out to one side, back through the middle, and out to the other. It's nearly a circle, like the spring."
+    },
+    {
+     "k": "q",
+     "q": "Where can a pendulum rest?",
+     "qn": "Without friction, where can a pendulum rest?",
+     "o": [
+      "Only hanging down",
+      "Hanging down, or standing on its head",
+      "Anywhere"
+     ],
+     "c": 1,
+     "a": "Hanging down, or standing on its head",
+     "w": [
+      "$y=0$ and $\\sin x=0$",
+      "$x=0,\\;\\pi$"
+     ],
+     "an": "At two places. Hanging down, of course. But also exactly upside down. There's nothing pulling it to either side. You'll never see it, because the smallest breath tips it over."
+    },
+    {
+     "kind": "la",
+     "h": "Zoom in on each one",
+     "side": [
+      "Bottom: centre",
+      "Top: saddle"
+     ],
+     "items": [
+      {
+       "t": "phase",
+       "f": "pend",
+       "x": [
+        -1.7,
+        4.8
+       ],
+       "y": [
+        -2.6,
+        2.6
+       ],
+       "w": 500,
+       "hh": 330,
+       "cx": 300,
+       "cy": 300,
+       "nx": 16,
+       "T": 9,
+       "go": 3,
+       "dur": 10,
+       "starts": [
+        [
+         -0.9,
+         0,
+         "blue"
+        ],
+        [
+         1.2,
+         1.62,
+         "rose"
+        ],
+        [
+         5,
+         -2.3,
+         "green"
+        ]
+       ],
+       "pts": [
+        {
+         "x": 0,
+         "y": 0,
+         "lab": "hanging",
+         "at": 3
+        },
+        {
+         "x": 3.1416,
+         "y": 0,
+         "lab": "standing",
+         "open": 1,
+         "at": 5
+        }
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      5
+     ],
+     "say": "Close to a resting point, curves look straight. So zoom in, and it's a linear system, and you know those. At the bottom it's a centre. Round and round. At the top it's a saddle. You come up, slow down, and fall to one side."
+    },
+    {
+     "kind": "equation",
+     "h": "Energy draws the map",
+     "lines": [
+      "E=\\tfrac12y^2-\\cos x",
+      "E'=yy'+\\sin x\\cdot x'=0"
+     ],
+     "say": "And here's the trick that saves all the work. The energy never changes. So every path is just a line of equal energy, like the lines of equal height on a hiking map. You don't solve the equation. You just draw the lines."
+    },
+    {
+     "kind": "la",
+     "h": "The whole map",
+     "side": [
+      "Loops: swinging",
+      "Waves: over the top",
+      "The border: $E=1$"
+     ],
+     "items": [
+      {
+       "t": "phase",
+       "f": "pend",
+       "x": [
+        -7,
+        7
+       ],
+       "y": [
+        -3.2,
+        3.2
+       ],
+       "w": 510,
+       "hh": 330,
+       "cx": 300,
+       "cy": 300,
+       "nx": 18,
+       "T": 14,
+       "go": 1,
+       "dur": 11,
+       "starts": [
+        [
+         -1,
+         0,
+         "blue"
+        ],
+        [
+         -2.3,
+         0,
+         "gold"
+        ],
+        [
+         -7,
+         2.5,
+         "rose"
+        ],
+        [
+         7,
+         -2.5,
+         "green"
+        ],
+        [
+         -3.13,
+         0.0092,
+         "lime"
+        ],
+        [
+         3.13,
+         -0.0092,
+         "lime"
+        ]
+       ],
+       "pts": [
+        {
+         "x": -3.1416,
+         "y": 0,
+         "open": 1,
+         "t": 0
+        },
+        {
+         "x": 3.1416,
+         "y": 0,
+         "open": 1,
+         "t": 0
+        }
+       ],
+       "lx": "angle",
+       "ly": "speed"
+      }
+     ],
+     "sat": [
+      1,
+      3,
+      5
+     ],
+     "say": "Here it is. Inside, the closed loops. It swings. Outside, the waves. It goes over the top, again and again, always the same way. And between them there's a border, from one standing point to the next."
+    },
+    {
+     "k": "q",
+     "q": "It hangs still. You give it exactly the speed that carries it to the top. When does it get there?",
+     "qn": "You give it exactly the speed it needs to reach the top. When does it arrive?",
+     "o": [
+      "After half a swing",
+      "Never",
+      "After a very long, but finite time"
+     ],
+     "c": 1,
+     "a": "Never",
+     "w": [
+      "Standing is a solution too",
+      "Two solutions cannot meet"
+     ],
+     "an": "Never. It gets slower and slower, and comes as close as you like. But standing on the top's a solution of its own, and two solutions can't meet. So it climbs for ever."
+    },
+    {
+     "kind": "equation",
+     "h": "How fast is that?",
+     "lines": [
+      "\\tfrac12y^2-1=0+1",
+      "y=2\\quad\\Rightarrow\\quad v=2\\sqrt{gL}"
+     ],
+     "say": "How fast must you push? Compare the energy at the bottom and at the top. You get exactly two, in the right units. For a pendulum of one metre, that's about six metres a second. A little less, and it falls back. A little more, and it goes round."
+    },
+    {
+     "kind": "la",
+     "h": "Now add friction",
+     "side": [
+      "$y'=-\\sin x-cy$",
+      "$E'=-cy^2\\le0$"
+     ],
+     "items": [
+      {
+       "t": "phase",
+       "f": "pend",
+       "p": 0.25,
+       "x": [
+        -7,
+        10
+       ],
+       "y": [
+        -3,
+        3.6
+       ],
+       "w": 510,
+       "hh": 330,
+       "cx": 300,
+       "cy": 300,
+       "nx": 18,
+       "T": 30,
+       "go": 1,
+       "dur": 13,
+       "starts": [
+        [
+         -7,
+         3.4,
+         "gold"
+        ],
+        [
+         -1,
+         2.7,
+         "blue"
+        ]
+       ],
+       "heads": 1,
+       "lx": "angle",
+       "ly": "speed"
+      }
+     ],
+     "sat": [
+      0,
+      1
+     ],
+     "say": "A real one loses energy all the time. So it can't stay on its line. It slides inwards. It might go over the top once or twice. But then it's caught, and it winds into one of the hanging points. Which one? That depends on the start, and it's a very fine line."
+    },
+    {
+     "k": "q",
+     "q": "A big swing and a small swing, no friction. Which takes longer?",
+     "qn": "A very big swing, or a small one. Which one takes longer?",
+     "o": [
+      "The big one",
+      "The small one",
+      "Both the same"
+     ],
+     "c": 0,
+     "a": "The big one",
+     "w": [
+      "Near the top it hardly moves",
+      "At $90°$: $18\\%$ longer"
+     ],
+     "an": "The big one. In school you learn that they're the same, but that's only true for small swings. A big one gets slow near the top, and loses time there. That's why clocks with a pendulum only swing a little."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Find the resting points",
+      "Zoom in at each one",
+      "Energy constant: draw its lines",
+      "Join the pieces"
+     ],
+     "say": "So you've just understood an equation that nobody can solve with ordinary functions. Find the resting points. Zoom in at each. Use the energy to join them up. It works for pendulums, for planets, and for a ball in a bowl."
+    }
+   ]
+  },
+  {
+   "lecture": "de-2-3",
+   "title": "Foxes, an illness, and a heart",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Foxes, an illness, and a heart",
+     "sub": "Three stories in one plane",
+     "items": [
+      {
+       "t": "phase",
+       "f": "lv",
+       "x": [
+        0,
+        3.4
+       ],
+       "y": [
+        0,
+        3.4
+       ],
+       "w": 320,
+       "hh": 290,
+       "cx": 745,
+       "cy": 300,
+       "nx": 11,
+       "T": 30,
+       "go": 0,
+       "dur": 16,
+       "starts": [
+        [
+         1,
+         0.35,
+         "gold"
+        ]
+       ],
+       "heads": 1,
+       "lx": "rabbits",
+       "ly": "foxes"
+      }
+     ],
+     "say": "First there are lots of rabbits. So the foxes do well. Then there are lots of foxes, and hardly any rabbits. So the foxes starve. And then the rabbits come back. Who's in charge here? Nobody. It's a circle."
+    },
+    {
+     "kind": "la",
+     "h": "Chasing in a circle",
+     "side": [
+      "$x'=x(a-by)$",
+      "$y'=y(-c+dx)$"
+     ],
+     "items": [
+      {
+       "t": "phase",
+       "f": "lv",
+       "x": [
+        0,
+        3.6
+       ],
+       "y": [
+        0,
+        3.6
+       ],
+       "w": 420,
+       "hh": 340,
+       "cx": 300,
+       "cy": 295,
+       "nx": 14,
+       "T": 8,
+       "go": 3,
+       "dur": 11,
+       "starts": [
+        [
+         1,
+         0.7,
+         "blue"
+        ],
+        [
+         1,
+         0.4,
+         "gold"
+        ],
+        [
+         1,
+         0.15,
+         "rose"
+        ]
+       ],
+       "pts": [
+        {
+         "x": 1,
+         "y": 1,
+         "at": 5
+        }
+       ],
+       "heads": 1,
+       "lx": "rabbits",
+       "ly": "foxes"
+      }
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "say": "Rabbits go across, and foxes up. Alone, rabbits multiply, and foxes starve. When they meet, that's bad for the rabbit, and good for the fox. And look, every path comes back to where it began. Start further out, and the swings are wilder. But they never stop."
+    },
+    {
+     "k": "q",
+     "q": "You feed the rabbits. What do you get in the long run?",
+     "qn": "You put out more food for the rabbits. What do you get in the long run?",
+     "o": [
+      "More rabbits",
+      "More foxes, the same number of rabbits",
+      "More of both"
+     ],
+     "c": 1,
+     "a": "More foxes, the same number of rabbits",
+     "w": [
+      "Average rabbits: $\\frac cd$",
+      "Average foxes: $\\frac ab$"
+     ],
+     "an": "More foxes. That surprises everybody. The average number of rabbits depends only on the foxes. So every extra rabbit gets eaten. You're really feeding the foxes."
+    },
+    {
+     "kind": "equation",
+     "h": "A strange law",
+     "lines": [
+      "\\text{rabbits}=\\tfrac cd\\qquad\\text{foxes}=\\tfrac ab",
+      "\\text{fishing: }a-h,\\;c+h"
+     ],
+     "say": "It has a famous use. In the First World War, there was less fishing in the Adriatic. And the share of sharks went up. Volterra found out why. If you catch both kinds, it's the hunters that suffer, and the hunted that gain. Stop fishing, and it turns round."
+    },
+    {
+     "kind": "la",
+     "h": "Now an illness",
+     "side": [
+      "$R_0=3$: one infects three",
+      "Peak at $s=\\frac13$",
+      "In the end $6\\%$ are left"
+     ],
+     "items": [
+      {
+       "t": "phase",
+       "f": "sir",
+       "p": [
+        3,
+        1
+       ],
+       "x": [
+        0,
+        1
+       ],
+       "y": [
+        0,
+        0.4
+       ],
+       "w": 460,
+       "hh": 320,
+       "cx": 300,
+       "cy": 295,
+       "nx": 15,
+       "T": 26,
+       "go": 2,
+       "dur": 10,
+       "starts": [
+        [
+         0.99,
+         0.01,
+         "gold"
+        ]
+       ],
+       "heads": 1,
+       "ticks": [
+        1
+       ],
+       "pts": [
+        {
+         "x": 0.3333,
+         "y": 0,
+         "lab": "1/3",
+         "col": "lime",
+         "at": 4
+        }
+       ],
+       "lx": "can still catch it",
+       "ly": "ill"
+      }
+     ],
+     "sat": [
+      2,
+      4,
+      6
+     ],
+     "say": "Across, the people who can still catch it. Up, the people who have it. We start on the right, nearly everybody's healthy. The number of ill people climbs. Then it turns. And it dies out, before everyone's had it. Look, some people are left over."
+    },
+    {
+     "k": "q",
+     "q": "$R_0=3$. When does the number of ill people begin to fall?",
+     "qn": "At the start, each ill person infects three others. When does the number of ill people begin to fall?",
+     "o": [
+      "When everybody has had it",
+      "When only a third can still catch it",
+      "When a third has had it"
+     ],
+     "c": 1,
+     "a": "When only a third can still catch it",
+     "w": [
+      "$R_0\\cdot s<1$",
+      "$s<\\frac13$"
+     ],
+     "an": "When only a third can still catch it. Then two out of three people you meet are already safe. So your three infections shrink to one. After that, each ill person infects less than one other, and it dies down."
+    },
+    {
+     "kind": "equation",
+     "h": "So how many must be vaccinated?",
+     "lines": [
+      "R_0(1-p)<1",
+      "p>1-\\dfrac1{R_0}",
+      "R_0=3:\\;67\\%\\qquad R_0=15:\\;93\\%"
+     ],
+     "say": "That tells you how to stop it before it starts. Make sure that enough people can't catch it. If one infects three, two thirds are enough. For measles, one infects about fifteen, so you need over ninety per cent. You're also protecting the ones who can't be vaccinated."
+    },
+    {
+     "kind": "la",
+     "h": "A beat that comes back",
+     "side": [
+      "Small swings are fed",
+      "Big swings are braked"
+     ],
+     "items": [
+      {
+       "t": "phase",
+       "f": "vdp",
+       "p": 1,
+       "x": [
+        -3.6,
+        3.6
+       ],
+       "y": [
+        -4,
+        4
+       ],
+       "w": 440,
+       "hh": 340,
+       "cx": 300,
+       "cy": 295,
+       "nx": 14,
+       "T": 20,
+       "go": 2,
+       "dur": 12,
+       "starts": [
+        [
+         0.1,
+         0,
+         "gold"
+        ],
+        [
+         3.3,
+         3.6,
+         "blue"
+        ],
+        [
+         -3,
+         -3.6,
+         "rose"
+        ]
+       ],
+       "heads": 1
+      }
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "say": "A heart needs something better than rabbits and foxes. If it's disturbed, it must come back to the same beat. Here's how that looks. Start inside, and you wind out. Start outside, and you wind in. In the end everyone's on the same loop. It's called a limit cycle."
+    },
+    {
+     "k": "q",
+     "q": "What is the difference between the foxes' circles and a limit cycle?",
+     "qn": "What's the difference between the foxes' circles and this loop?",
+     "o": [
+      "None",
+      "The loop pulls its neighbours in",
+      "The loop is rounder"
+     ],
+     "c": 1,
+     "a": "The loop pulls its neighbours in",
+     "w": [
+      "Foxes: a push moves you to another circle",
+      "Heart: a push is forgotten"
+     ],
+     "an": "The loop pulls its neighbours in. With the foxes, one hard winter puts you on another circle, and there you stay. The heart forgets the push. After a few beats, it's as if nothing had happened."
+    },
+    {
+     "kind": "la",
+     "h": "Why there is no chaos here",
+     "side": [
+      "Poincaré and Bendixson",
+      "Plane: a point or a loop",
+      "Space: next time"
+     ],
+     "items": [
+      {
+       "t": "phase",
+       "A": [
+        [
+         -0.12,
+         1
+        ],
+        [
+         -1,
+         -0.12
+        ]
+       ],
+       "x": [
+        -3,
+        3
+       ],
+       "y": [
+        -2.5,
+        2.5
+       ],
+       "w": 440,
+       "hh": 340,
+       "cx": 300,
+       "cy": 295,
+       "nx": 14,
+       "T": 26,
+       "go": 2,
+       "dur": 12,
+       "starts": [
+        [
+         2.8,
+         0,
+         "gold"
+        ]
+       ],
+       "heads": 1
+      }
+     ],
+     "sat": [
+      1,
+      4,
+      5
+     ],
+     "say": "Here's one more thing. In a plane, two paths can't cross. So when a path comes round, it's built a wall for itself. It can only go on inside, or outside. In the end there's nothing left but a point, or a loop. For real chaos, you need one more dimension."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Hunter and hunted: circles",
+      "Illness: falls when $R_0s<1$",
+      "Heart: a loop that pulls you in",
+      "No chaos in a plane"
+     ],
+     "say": "So with two numbers, you get circles, waves that die, and beats that come back. That's already foxes, an epidemic, and your own heart. But it's always tidy. If you want to see something really wild, come along to the next topic."
+    }
+   ]
+  }
+ ]
+}
