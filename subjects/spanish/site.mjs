@@ -1,6 +1,6 @@
 // Fresh Spanish: Cambridge IGCSE Foreign Language Spanish 0530. What each field does is described at the top of ../course-kit/build.mjs.
 export default {
-  v: '1', name: 'Spanish', code: '0530', ns: 'es', lang: 'es-ES', langName: 'Spanish', earn: 'Spanish', label: 'Cambridge IGCSE 0530, exams 2025 to 2030', theme: '#f6e6cf',
+  v: '2', name: 'Spanish', code: '0530', ns: 'es', lang: 'es-ES', langName: 'Spanish', earn: 'Spanish', label: 'Cambridge IGCSE 0530, exams 2025 to 2030', theme: '#f6e6cf',
   desc: 'Fresh Spanish for Cambridge IGCSE 0530: grammar, topic words with sound, role plays, practice papers and flashcards.',
   persons: ['yo', 'tú', 'él, ella, usted', 'nosotros', 'vosotros', 'ellos, ellas, ustedes'], keys: ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'], task: 'Say it out loud', searchEg: 'pretérito', keynotes: 'spanish',
   home: { h1: 'Spanish', line: 'Step into the patio. Every tile on its walls is a lesson.', h2: 'The whole wall', sub: 'Three walls: how Spanish works, what to talk about, and how the exam is marked.', hint: 'Drag the sun', light: true },

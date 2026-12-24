@@ -1,6 +1,6 @@
 // Fresh Malay: Cambridge IGCSE Foreign Language Malay 0546. What each field does is described at the top of ../course-kit/build.mjs.
 export default {
-  v: '1', name: 'Malay', code: '0546', ns: 'my', lang: 'ms-MY', langName: 'Malay', earn: 'Malay', label: 'Cambridge IGCSE 0546, exams 2025 to 2030', theme: '#dff0ea',
+  v: '2', name: 'Malay', code: '0546', ns: 'my', lang: 'ms-MY', langName: 'Malay', earn: 'Malay', label: 'Cambridge IGCSE 0546, exams 2025 to 2030', theme: '#dff0ea',
   desc: 'Fresh Malay for Cambridge IGCSE 0546: word building, grammar, topic words with sound, role plays, practice papers and flashcards.',
   persons: ['saya', 'kamu', 'dia', 'kita', 'kami', 'mereka'], keys: [], task: 'Say it out loud', searchEg: 'imbuhan', keynotes: 'malay',
   home: { h1: 'Malay', line: 'Build words like bricks, then let them fly. Everything for your exam is here.', h2: 'The whole course', sub: 'How Malay builds its words, what to talk about, and how the exam is marked.', hint: 'Drag to fly the wau', light: true },
