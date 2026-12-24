@@ -34,7 +34,7 @@
           { name: 'Paper 1 practice', hrefs: { workspace: '?open=practice', learn: '#practice' }, sites: ['workspace', 'learn'] },
           { name: 'Paper 2 case studies', hrefs: { workspace: '?open=paper2', learn: '#practice/p2' }, sites: ['workspace', 'learn'] },
           { name: 'Mock exams', hrefs: { workspace: '?open=mocks', learn: '#tool/mocks' }, sites: ['workspace', 'learn'] },
-          { name: 'Past papers', hrefs: { workspace: '?open=archive', learn: '#pastpapers' }, sites: ['workspace', 'learn'] },
+          { name: 'Verified past papers', hrefs: { workspace: '?open=archive', learn: '#pastpapers' }, sites: ['workspace', 'learn'] },
           { name: 'Mark an answer', hrefs: { workspace: '?open=ai-marker', learn: '#tool/marker' }, sites: ['workspace', 'learn'] },
           { name: 'Quick quiz', hrefs: { workspace: '?open=quiz', learn: '#quiz' }, sites: ['workspace', 'learn'] },
           { name: 'Multiple-choice drill', hrefs: { workspace: '?open=drill', learn: '#tool/drill' }, sites: ['workspace', 'learn'] },
