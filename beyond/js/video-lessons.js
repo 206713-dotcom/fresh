@@ -37,15 +37,17 @@
       const s = document.createElement('script'); s.src = `vl/${id}.js?v=${V}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
     });
   }
-  async function withAudio(id, raw) {
-    const v = Core.prepare(raw); v.audio = null;
+  // the recording's timing, used only when it was made from exactly these words
+  async function withRec(v, json, mp3) {
+    v.audio = null;
     try {
-      const r = await fetch(`audio/vl/${id}.json?v=${V}`, { cache: 'no-cache' }); if (!r.ok) return v;
+      const r = await fetch(`${json}?v=${V}`, { cache: 'no-cache' }); if (!r.ok) return v;
       const j = await r.json(), h = Core.sig(v);
-      if (j.sig === h && Array.isArray(j.d) && j.d.length === v.scenes.length && Array.isArray(j.s)) { Core.timeWith(v, j); v.audio = `${MEDIA}audio/vl/${id}.mp3?h=${h}`; }
+      if (j.sig === h && Array.isArray(j.d) && j.d.length === v.scenes.length && Array.isArray(j.s)) { Core.timeWith(v, j); v.audio = `${MEDIA}${mp3}?h=${h}`; }
     } catch (e) { }
     return v;
   }
+  const withAudio = (id, raw) => withRec(Core.prepare(raw), `audio/vl/${id}.json`, `audio/vl/${id}.mp3`);
 
   /* ---------- expressions in t (seconds since an item appeared), for anything that moves ---------- */
   const FN = new Map();
@@ -272,6 +274,7 @@
   function overlay(s, v, pick) {
     const L = Core.LETTER;
     switch (s.k) {
+      case 'film': return Films.overlay(s.st);
       case 'title': return `<div class="vt-title"><p${A(0)}>Chapter ${s.ch + 1} of ${v.chapters.length}</p><h3${A(0.02)}>${inl(s.t)}</h3>${s.sub ? `<p class="vt-sub"${A(0.5)}>${inl(s.sub)}</p>` : ''}</div>`;
       case 'pts': return `<div class="vt-pts vl-fit">${HEAD(s)}<ul>${s.p.map((x, i) => `<li${A(atOf(s, s.p, i))}>${inl(x)}</li>`).join('')}</ul></div>`;
       case 'sum': return `<div class="vt-pts vt-sum vl-fit"><h4 class="vh"${A(0)}>${inl(s.h || 'Summary')}</h4><ul>${s.p.map((x, i) => `<li${A(atOf(s, s.p, i))}>${inl(x)}</li>`).join('')}</ul></div>`;
@@ -306,14 +309,14 @@
   let stopActive = null;
   function player(root, v, id, opt) {
     const S = v.scenes, KEY = 'bx.vl.pos.' + id, picks = {};
-    root.innerHTML = `<div class="vl-player film"><div class="film-stage vl-stage" tabindex="0" role="group" aria-roledescription="video" aria-label="Video lesson: ${esc(v.title)}. Space plays or pauses; the arrow keys skip 10 seconds."><canvas width="${W}" height="${H}" aria-hidden="true"></canvas><div class="fm-ov vl-ov" aria-hidden="true"></div><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vl-try" hidden><p><b>Your turn.</b> Take as long as you need.</p><button type="button" class="btn small vl-go">Show me ▶</button></div></div>
+    root.innerHTML = `<div class="vl-player film"><div class="film-stage vl-stage" tabindex="0" role="group" aria-roledescription="video" aria-label="${opt && opt.film ? 'Film' : 'Video lesson'}: ${esc(v.title)}. Space plays or pauses; the arrow keys skip 10 seconds."><canvas width="${W}" height="${H}" aria-hidden="true"></canvas><div class="fm-ov vl-ov" aria-hidden="true"></div><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vl-try" hidden><p><b>Your turn.</b> Take as long as you need.</p><button type="button" class="btn small vl-go">Show me ▶</button></div></div>
       <div class="vl-cap" aria-live="off"><span></span></div>
       <div class="vl-bar"><div class="vl-track"><i class="vl-fill"></i>${v.chapters.map(c => `<b style="left:${(c.t0 / v.dur * 100).toFixed(2)}%"></b>`).join('')}</div><input type="range" min="0" max="${v.dur.toFixed(2)}" step="0.1" value="0" aria-label="Position in the video"></div>
       <div class="film-ctl"><button type="button" class="film-pp" aria-label="Play">▶</button><button type="button" class="chip vl-sk" data-sk="-1" aria-label="Previous scene">⏮</button><button type="button" class="chip vl-sk" data-sk="1" aria-label="Next scene">⏭</button><span class="film-time">0:00 / ${mmss(v.dur)}</span><span class="vl-sp"></span><button type="button" class="chip vl-stop" aria-pressed="true" title="Stop at each question and worked example so you can try it first">Stop to try</button><button type="button" class="chip film-rate" aria-label="Playback speed">1×</button><button type="button" class="chip vl-cc" aria-pressed="true" title="Captions">CC</button><button type="button" class="chip vl-voice" aria-pressed="true">Voice</button><button type="button" class="chip vl-fs" aria-label="Full screen">⛶</button></div>
-      <details class="film-script"><summary>Read the script</summary>${v.chapters.map((c, ci) => `<h5>${ci + 1}. ${esc(c.t)}</h5><ol>${S.filter(s => s.ch === ci && s.k !== 'title').map(s => `<li>${esc(s.n)}</li>`).join('')}</ol>`).join('')}</details></div>`;
+      <details class="film-script"><summary>Read the script</summary>${v.chapters.map((c, ci) => `${opt && opt.film ? '' : `<h5>${ci + 1}. ${esc(c.t)}</h5>`}<ol>${S.filter(s => s.ch === ci && s.k !== 'title').map(s => `<li>${esc(s.n)}</li>`).join('')}</ol>`).join('')}</details></div>`;
     const $ = q => root.querySelector(q), c = $('canvas'), g = c.getContext('2d'), ov = $('.vl-ov'), stage = $('.vl-stage'), big = $('.film-big'), pp = $('.film-pp'), bar = $('input[type=range]'), fill = $('.vl-fill'), time = $('.film-time'), rateB = $('.film-rate'), voiceB = $('.vl-voice'), ccB = $('.vl-cc'), stopB = $('.vl-stop'), tryEl = $('.vl-try'), capEl = $('.vl-cap'), capTx = capEl.firstChild;
     let T = cl(store.get(KEY, 0), 0, Math.max(0, v.dur - 1)), playing = false, last = 0, lastDraw = 0, raf = 0, dead = false, rate = 1, at = -1, revs = [], strikes = [], fitK = 1, needFit = false, saveAt = 0;
-    let narr = store.get('bx.vl.voice', true), cc = store.get('bx.vl.cc', true), stopTry = store.get('bx.vl.stop', true), stoppedAt = -1, capNow = null, lastCh = -1;
+    let narr = store.get('bx.vl.voice', true), cc = store.get('bx.vl.cc', true), stopTry = store.get('bx.vl.stop', true), begun = false, stoppedAt = -1, capNow = null, lastCh = -1;
     const Vx = window.BeyondVoice; let speaking = false, spoken = -1, token = 0, spokeAt = 0;
     const tog = (b, on) => { b.setAttribute('aria-pressed', on); };
     tog(ccB, cc); tog(voiceB, narr); tog(stopB, stopTry); capEl.hidden = !cc;
@@ -327,7 +330,7 @@
     // shrink a crowded board until it fits the frame
     function fit() { if (!c.clientWidth) { needFit = true; return; } needFit = false; const box = ov.querySelector('.vl-fit'); fitK = 1; size(); if (!box) return; for (let i = 0; i < 10 && box.scrollHeight > box.clientHeight + 1 && fitK > .6; i++) { fitK *= .94; size(); } }
     function enter(i) {
-      at = i; const s = S[i], items = figOf(s) || []; stoppedAt = stoppedAt === i ? i : -1;
+      at = i; const s = S[i], items = figOf(s) || []; if (s.k === 'film') { s.st = Films.build(s.f, s, s.film); } stoppedAt = stoppedAt === i ? i : -1;
       // a board's items appear with the sentence that names them; a figure beside a question or a worked example is drawn
       // once, at the start, and stays drawn through the steps (an item with "step: k" is added at step k)
       const later = s.si != null || s.phase;
@@ -360,15 +363,16 @@
     function draw() {
       size(); if (needFit) fit(); const k = c.width / W; g.setTransform(k, 0, 0, k, 0, 0);
       const i = sceneAt(T); if (i !== at) enter(i);
-      const s = S[i], t = cl(T - s.t0, 0, s.d), u = t / s.d; bgd(g);
+      const s = S[i], t = !begun && opt && opt.poster && T === 0 ? s.d * .93 : cl(T - s.t0, 0, s.d), u = t / s.d; if (s.k === 'film') { try { Films.paint(g, s.st, u, T, TXT); } catch (e) { if (window.BVL_DEBUG) BVL_DEBUG.push(['film', String(e)]); } } else bgd(g);
       if (s.k === 'title') { const kk = ease(t / 1.6); g.save(); g.strokeStyle = 'rgba(232,189,98,.8)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(W / 2 - 140 * kk, 318); g.lineTo(W / 2 + 140 * kk, 318); g.stroke(); g.restore(); }
-      else if (s.k !== 'draw' && s.k !== 'fx' && !s.fig) { g.save(); g.globalAlpha = .08; g.fillStyle = C.gold; g.fillRect(40, 44, 4, H - 100); g.restore(); }
+      else if (s.k !== 'draw' && s.k !== 'fx' && s.k !== 'film' && !s.fig) { g.save(); g.globalAlpha = .08; g.fillStyle = C.gold; g.fillRect(40, 44, 4, H - 100); g.restore(); }
       g.save(); paintItems(g, s, figOf(s), t); if (s.k === 'fx' && s.d2) { try { s.d2(g, u, t, T, KITAPI); } catch (e) { if (window.BVL_DEBUG) BVL_DEBUG.push(['fx', String(e)]); } } g.restore();
       if (s.pause && t > s.say + 0.2) { const left = s.d - t, tot = s.d - s.say - 0.2; ring(g, 1 - left / tot, left, s.k === 'q' ? C.rose : s.k === 'xq' ? C.gold : C.blue, W - 62, H - 62, 26); }
       revs.forEach(r => { const dt = t - r[1], it = r[5]; let o = +cl(dt / 0.35).toFixed(2); if (it && it._t1 != null && t > it._t1) o = +Math.max(it.dim ? .25 : 0, cl(1 - (t - it._t1) / .4)).toFixed(2); if (o !== r[2]) { r[2] = o; r[0].style.opacity = o; r[0].style.transform = r[5] ? r[0].style.transform : (o < 1 ? `translateY(${((1 - o) * 0.5).toFixed(2)}em)` : ''); } if (r[3]) { const w = +cl(dt / r[3]).toFixed(3); if (w !== r[4]) { r[4] = w; r[0].style.clipPath = w < 1 ? `inset(-0.4em ${((1 - w) * 100).toFixed(1)}% -0.4em -0.4em)` : ''; } } });
+      if (s.k === 'film') Films.live(ov, s.st, t);
       strikes.forEach(r => { const o = t >= r[1]; if (o !== r[2]) { r[2] = o; r[0].classList.toggle('is-struck', o); } });
-      const fade = Math.min(1, t / 0.3, (s.d - t) / 0.25 + 0.001); if (fade < 1) { g.fillStyle = `rgba(10,25,20,${((1 - cl(fade)) * 0.75).toFixed(3)})`; g.fillRect(0, 0, W, H); }
-      g.fillStyle = 'rgba(240,244,232,.42)'; g.font = '500 13px Jost, system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText(v.chapters[s.ch].t, 20, H - 14);
+      const fade = opt && opt.film && (i === 0 && t < 1 || i === S.length - 1) ? 1 : Math.min(1, t / 0.3, (s.d - t) / 0.25 + 0.001); if (fade < 1) { g.fillStyle = `rgba(10,25,20,${((1 - cl(fade)) * 0.75).toFixed(3)})`; g.fillRect(0, 0, W, H); }
+      g.fillStyle = 'rgba(240,244,232,.42)'; g.font = '500 13px Jost, system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; if (!(opt && opt.film)) g.fillText(v.chapters[s.ch].t, 20, H - 14);
       caption(s, t);
       if (s.ch !== lastCh) { lastCh = s.ch; root.dispatchEvent(new CustomEvent('vl-chapter', { detail: s.ch })); }
       bar.value = T; fill.style.width = (T / v.dur * 100) + '%'; time.textContent = `${mmss(T)} / ${mmss(v.dur)}`;
@@ -393,12 +397,12 @@
     }
     function set(on) {
       playing = on; pp.textContent = on ? '❚❚' : '▶'; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); root.classList.toggle('is-playing', on);
-      if (on) { if (stopActive && stopActive !== stopMe) stopActive(); stopActive = stopMe; tryEl.hidden = true; big.hidden = true; if (T >= v.dur - 0.05) T = 0; last = lastDraw = performance.now(); kickAt = last; cancelAnimationFrame(raf); if (au && narr) kick(); raf = requestAnimationFrame(tick); }
+      if (on) { begun = true; if (stopActive && stopActive !== stopMe) stopActive(); stopActive = stopMe; tryEl.hidden = true; big.hidden = true; if (T >= v.dur - 0.05) T = 0; last = lastDraw = performance.now(); kickAt = last; cancelAnimationFrame(raf); if (au && narr) kick(); raf = requestAnimationFrame(tick); }
       else { hush(); cancelAnimationFrame(raf); store.set(KEY, T); }
     }
     const go = () => { if (stoppedAt >= 0 && sceneAt(T) === stoppedAt) T = Math.max(T, S[stoppedAt].t0 + S[stoppedAt].d - 0.6); set(true); };
     function stopMe() { if (playing) set(false); }
-    const seek = t => { T = cl(t, 0, v.dur - 0.01); stoppedAt = -1; tryEl.hidden = true; hush(); if (au && playing) { if (au.readyState > 0) { try { au.currentTime = T; } catch (e) { } } kickAt = performance.now(); kick(); } store.set(KEY, T); draw(); };
+    const seek = t => { begun = true; big.hidden = true; T = cl(t, 0, v.dur - 0.01); stoppedAt = -1; tryEl.hidden = true; hush(); if (au && playing) { if (au.readyState > 0) { try { au.currentTime = T; } catch (e) { } } kickAt = performance.now(); kick(); } store.set(KEY, T); draw(); };
     const toggle = () => playing ? set(false) : go();
     big.addEventListener('click', () => { big.hidden = true; go(); }); pp.addEventListener('click', toggle); c.addEventListener('click', toggle); ov.addEventListener('click', toggle); $('.vl-go').addEventListener('click', e => { e.stopPropagation(); go(); });
     bar.addEventListener('input', () => seek(+bar.value));
@@ -468,5 +472,5 @@
   }
   const banner = id => READY[id] ? `<a class="panel vl-banner" href="#video/${id}"><span class="vl-play" aria-hidden="true">▶</span><span><b>Watch the video lesson</b><small>${READY[id]} minutes, narrated, with worked examples, questions and an exam-style question</small></span></a>` : '';
   if (window.LA) Object.assign(KIT, LA.ITEMS);   // planes, space, matrices, networks (js/la-kit.js)
-  window.BVL = { cur: () => current, add, load, page, stop, banner, embed, has: id => !!READY[id], READY, KIT, _prepare: Core.prepare, _overlay: overlay, _paint: paintItems, _player: player };
+  window.BVL = { audio: (id, v, json, mp3) => withRec(v, json, mp3), cur: () => current, add, load, page, stop, banner, embed, has: id => !!READY[id], READY, KIT, _prepare: Core.prepare, _overlay: overlay, _paint: paintItems, _player: player };
 })();

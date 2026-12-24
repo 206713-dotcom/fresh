@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL('../', import.meta.url)), B = path.join(root,
 const require = createRequire(import.meta.url);
 const Guide = require(path.join(B, 'js/parse.js')), M = require(path.join(B, 'js/mathexpr.js')), katex = require(path.join(B, 'js/katex.min.js'));
 const warn0 = console.warn; console.warn = (...a) => { if (!/No character metrics/.test(String(a[0]))) warn0(...a); };   // KaTeX's note about characters such as ¼ (they still render)
-const MIN_Q = 20, MIN_WX = 4, MIN_W = 2, FILM_COVER = 0.8, SCENES = [8, 14], SAY = [15, 40];
+const MIN_Q = 20, MIN_WX = 4, MIN_W = 2, FILM_COVER = 0.8, SCENES = [8, 16], SAY = [15, 75], LAK = ['plane', 'space3', 'matmul', 'pix', 'net', 'scatter', 'flow2', 'bars', 'mat'];
 const problems = [], note = s => problems.push(s);
 const readJSON = f => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch (e) { note(`${path.relative(root, f)}: ${existsSync(f) ? 'not valid JSON (' + e.message + ')' : 'missing'}`); return null; } };
 
@@ -112,6 +112,7 @@ for (const [c, p] of partsOf) {
     const S = f.scenes || []; if (S.length < SCENES[0] || S.length > SCENES[1]) note(`${w}: ${S.length} scenes, ${SCENES[0]}–${SCENES[1]} expected`);
     S.forEach((s, j) => {
       const v = `${w} scene ${j + 1} (${s.kind})`; stats.scenes++;
+      if (s.k === 'q') { texIn(v, s.q); (s.o || []).forEach(x => texIn(v, x)); [].concat(s.w || []).forEach(x => texIn(v, x)); if (!s.o || !(s.c >= 0 && s.c < s.o.length) || !s.w) note(`${v}: a question needs o, c and w`); return; }
       const n = String(s.say || '').split(/\s+/).filter(Boolean).length; stats.words += n;
       if (n < SAY[0] || n > SAY[1]) note(`${v}: "say" has ${n} words, ${SAY[0]}–${SAY[1]} expected`);
       switch (s.kind) {
@@ -157,7 +158,7 @@ for (const [c, p] of partsOf) {
           else { fnOk(v, s.lower, ['x']); fnOk(v, s.upper, ['x']); if (!nums2(s.x)) note(`${v}: x must be [a, b]`); if (s.show && !['strips-x', 'strips-y'].includes(String(s.show))) note(`${v}: show must be strips-x or strips-y`); }
           break;
         }
-        case 'plane': case 'space3': case 'matmul': case 'pix': case 'net': case 'scatter': case 'flow2': case 'bars': if (s.label) { const e = texErr(s.label, false); if (e) note(`${v}: label ${e}`); } break;   // drawn by js/la-kit.js
+        case 'la': { const L = s.items || [s]; L.forEach(it => { if (it.t !== 'text' && !LAK.includes(it.t)) note(`${v}: unknown picture "${it.t}"`); }); [].concat(s.side || [], s.title || [], s.sub || [], s.h || [], s.label || []).forEach(x => texIn(v, x)); break; }   // drawn by js/la-kit.js
         default: note(`${v}: unknown kind "${s.kind}"`);
       }
     });

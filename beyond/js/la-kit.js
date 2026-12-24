@@ -114,7 +114,7 @@
       if (v.comp) { const q = app(M, [V[0], 0]); g.globalAlpha = GA * a * .8; line(g, X(0), Y(0), X(q[0]), Y(q[1]), C.green, 2.2, [6, 6]); line(g, X(q[0]), Y(q[1]), tip[0], tip[1], C.rose, 2.2, [6, 6]); g.globalAlpha = GA * a; }
       if (v.lab && a > .7) { const dx = tip[0] - from[0], dy = tip[1] - from[1], L = Math.hypot(dx, dy) || 1, s = v.side || 1; text(g, v.lab, tip[0] + dx / L * 13 - s * dy / L * 14 + (v.lx || 0), tip[1] + dy / L * 13 + s * dx / L * 14 + (v.ly || 0), c, v.px || 20); }
     });
-    if (it.read) { g.globalAlpha = GA * cl(k * 3 - 2); matrix(g, M, F.x + 24, F.y + F.h - 88, 30, [C.green, C.rose]); if (it.read === 'det') text(g, 'det = ' + num(det2(M)), F.x + 150, F.y + F.h - 58, C.gold2, 20, 'left', '500'); }
+    if (it.read) { g.globalAlpha = GA * cl(k * 3 - 2) * .82; g.fillStyle = '#0c211b'; g.beginPath(); g.rect(F.x + 12, F.y + F.h - 102, it.read === 'det' ? 250 : 130, 88); g.fill(); g.globalAlpha = GA * cl(k * 3 - 2); matrix(g, M, F.x + 24, F.y + F.h - 88, 30, [C.green, C.rose]); if (it.read === 'det') text(g, 'det = ' + num(det2(M)), F.x + 150, F.y + F.h - 58, C.gold2, 20, 'left', '500'); }
     g.restore();
   }
   // a matrix as numbers in brackets, its columns coloured as the basis vectors they are
@@ -214,7 +214,7 @@
   };
   Object.keys(ITEMS).forEach(n => { const f = ITEMS[n]; ITEMS[n] = (g, it, k, t) => { GA = g.globalAlpha; try { f(g, it, k, t); } finally { GA = 1; } }; });
   // inside a video, "at" (a sentence number) on a move, a vector, a shape or a plane becomes seconds from the item's start
-  function timing(it, toT) { ['seq', 'vecs', 'planes', 'boxes', 'lines', 'dots'].forEach(f => (Array.isArray(it[f]) ? it[f] : []).forEach(q => { if (q && q.at != null) q._t = toT(q.at) - it._t0; })); [].concat(it.shape || []).forEach(q => { if (q && q.at != null) q._t = toT(q.at) - it._t0; }); if (it.eigAt != null) it.eigT = toT(it.eigAt) - it._t0; ['line', 'res', 'sq', 'axes', 'settle'].forEach(f => { if (it.t === 'scatter' && it[f] && typeof it[f] === 'object' && it[f].at != null) it[f] = toT(it[f].at) - it._t0; }); }
+  function timing(it, toT) { ['seq', 'vecs', 'planes', 'boxes', 'lines', 'dots'].forEach(f => (Array.isArray(it[f]) ? it[f] : []).forEach(q => { if (q && q.at != null) q._t = toT(q.at) - it._t0; })); [].concat(it.shape || []).forEach(q => { if (q && typeof q === 'object' && q.at != null) q._t = toT(q.at) - it._t0; }); if (it.eigAt != null) it.eigT = toT(it.eigAt) - it._t0; ['line', 'res', 'sq', 'axes', 'settle'].forEach(f => { if (it.t === 'scatter' && it[f] && typeof it[f] === 'object' && it[f].at != null) it[f] = toT(it[f].at) - it._t0; }); }
   /* ---------- a figure in the notes: { items, h } on a board 960 wide, drawn finished; Play again shows it move ---------- */
   function figure(el) {
     let F; try { F = JSON.parse(el.dataset.fig); } catch (e) { el.remove(); return () => { }; }
@@ -231,5 +231,31 @@
   }
 
   root.LA = { figure, C, col, alpha, STILL, cl, lerp, ease, mul, app, det2, det3, inv2, eig2, rot, between, mat, expm2, svd, matAt, line, arrow, text, num, frame2, plane, matrix, cam, cut, meet, space3, matmul, picture, picSvd, picRank, drawPix, tone, net, fit, scatter, flow2, bars, ITEMS, timing, KINDS: ['plane', 'space3', 'matmul', 'pix', 'net', 'scatter', 'flow2', 'bars'], setText: v => { TXT = v; } };
+
+  /* ---------- a film scene (beyond/films/*.json): { kind: 'la', …one item, or items: […], side: [lines], sat: [sentences], title, sub }
+     The pictures on the left (or all over the board), lines of text beside them; `at` inside an item is a sentence, from 0. ---------- */
+  if (root.Films && Films.kind) Films.kind('la', {
+    build(st) {
+      const s = st.s, L = JSON.parse(JSON.stringify(s.items || [s])); if (!s.items) { delete L[0].h; if (s.hh) L[0].h = s.hh; } st.la = L;   // h is the scene's heading, hh a picture's height
+      if (s.side && L.length === 1) { const it = L[0]; if (it.t === 'plane') { if (it.ox == null) it.ox = 300; } else if (it.t === 'flow2' && it.w == null) { it.x = 0; it.y = 0; it.w = 600; it.h = 540; } else if (it.t === 'space3' && it.x == null) it.x = 300; }
+    },
+    overlay(st) {
+      const s = st.s, M = ((st.sc || {}).sen || []).length || 1, inl = x => root.GC ? GC.inline(x) : x, n = (s.side || []).length;
+      if (s.title) return `<div class="fm-title"><p class="fm-kick" data-at="0">Fresh Beyond</p><h3 data-at="0">${inl(s.title)}</h3>${s.sub ? `<p class="fm-sub" data-at="0.4">${inl(s.sub)}</p>` : ''}</div>`;
+      const f = M > n ? 1 : 0, at = i => s.sat && s.sat[i] != null ? s.sat[i] : Math.min(M - 1, f + Math.floor(i * (M - f) / n));
+      return (n ? `<div class="la-side vl-fit"><ul>${s.side.map((x, i) => `<li data-cur data-at="${at(i)}">${inl(x)}</li>`).join('')}</ul></div>` : '') + (s.label ? `<div class="fm-label" data-at="0">${inl(s.label)}</div>` : '');
+    },
+    paint(g, st, u, T, still) {
+      const s = st.s, d = (st.sc || {}).d || 10, t = u * d;
+      if (st.laD !== d && root.BVLCore) { st.laD = d; st.la.forEach(it => { it._t0 = it.at != null ? BVLCore.uAt(st.sc, it.at) * d : 0; timing(it, k => BVLCore.uAt(st.sc, k) * d); }); }
+      GA = 1; st.la.forEach(it => { const a = t - (it._t0 || 0); if (a <= 0) return; g.save(); if (it.t === 'text') { g.globalAlpha = cl(a / .6); text(g, it.s, it.x, it.y, col(it.col), it.px || 22, it.al, it.wt || '500'); } else if (ITEMS[it.t]) ITEMS[it.t](g, it, cl(a / 1.2), a); g.restore(); });
+      const fade = (x0, x1) => { const G = g.createLinearGradient(x0, 0, x1, 0); G.addColorStop(0, 'rgba(12,30,25,.96)'); G.addColorStop(1, 'rgba(12,30,25,0)'); g.fillStyle = G; g.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), 540); };
+      if (s.title) { g.fillStyle = 'rgba(12,30,25,.55)'; g.fillRect(0, 0, 960, 540); fade(180, 800); g.fillStyle = 'rgba(12,30,25,.96)'; g.fillRect(0, 0, 180.5, 540); }
+      else {
+        if (s.side) fade(960, 520);
+        if (s.h) { const G = g.createLinearGradient(0, 0, 0, 92); G.addColorStop(0, 'rgba(14,38,32,.95)'); G.addColorStop(.55, 'rgba(14,38,32,.8)'); G.addColorStop(1, 'rgba(14,38,32,0)'); g.fillStyle = G; g.fillRect(0, 0, 960, 92); }
+      }
+    }
+  });
   if (typeof module !== 'undefined' && module.exports) module.exports = root.LA;
 })(typeof window !== 'undefined' ? window : globalThis);

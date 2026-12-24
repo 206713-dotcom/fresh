@@ -1,0 +1,279 @@
+{
+ "part": "linalg-a",
+ "films": [
+  {
+   "lecture": "la-2-1",
+   "title": "Matrices as linear maps",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Matrices as linear maps",
+     "sub": "What a matrix really does",
+     "t": "plane",
+     "u": 62,
+     "ox": 640,
+     "oy": 330,
+     "basis": "bare",
+     "shape": "F",
+     "seq": [
+      {
+       "m": [
+        1.2,
+        0.7,
+        -0.5,
+        1.1
+       ],
+       "t": 1.5,
+       "dur": 3.2
+      },
+      {
+       "m": [
+        0.4,
+        -1.1,
+        1.2,
+        0.6
+       ],
+       "t": 6,
+       "dur": 3.2
+      }
+     ],
+     "say": "Four numbers in a box. That's how most people meet a matrix, and honestly, it looks like the most boring thing in mathematics. But watch what happens when you let those four numbers loose on the plane."
+    },
+    {
+     "kind": "la",
+     "h": "Every point gets an address",
+     "t": "plane",
+     "side": [
+      "Green arrow $\\hat\\imath=(1,0)$",
+      "Rose arrow $\\hat\\jmath=(0,1)$",
+      "$\\mathbf v=3\\hat\\imath+2\\hat\\jmath$"
+     ],
+     "u": 66,
+     "ox": 190,
+     "oy": 400,
+     "basis": true,
+     "vecs": [
+      {
+       "v": [
+        3,
+        2
+       ],
+       "lab": "v",
+       "at": 3,
+       "comp": 1
+      }
+     ],
+     "say": "Start with an ordinary grid. The green arrow is one step to the right, and the rose arrow is one step up. Every point is just some amount of green plus some amount of rose. This gold one is three greens and two roses."
+    },
+    {
+     "kind": "la",
+     "h": "Now move only the two arrows",
+     "t": "plane",
+     "side": [
+      "$\\hat\\imath$ lands on $(1,1)$",
+      "$\\hat\\jmath$ lands on $(-1,2)$",
+      "$\\mathbf v$ is still $3$ greens and $2$ roses"
+     ],
+     "u": 46,
+     "ox": 250,
+     "oy": 470,
+     "basis": true,
+     "vecs": [
+      {
+       "v": [
+        3,
+        2
+       ],
+       "lab": "v",
+       "comp": 1
+      }
+     ],
+     "seq": [
+      {
+       "m": [
+        1,
+        -1,
+        1,
+        2
+       ],
+       "at": 1,
+       "dur": 6
+      }
+     ],
+     "say": "Here's the trick. Pick up the green arrow and drop it somewhere new. Then do the same with the rose one. Now ask the whole grid to follow, so that three greens and two roses is still three greens and two roses. The gold arrow has no choice. It has to land right there."
+    },
+    {
+     "kind": "equation",
+     "h": "So where did it land?",
+     "lines": [
+      "\\begin{pmatrix}\\color{#9fe0b6}1&\\color{#f6a58a}-1\\\\\\color{#9fe0b6}1&\\color{#f6a58a}2\\end{pmatrix}\\begin{pmatrix}3\\\\2\\end{pmatrix}",
+      "=3\\begin{pmatrix}\\color{#9fe0b6}1\\\\\\color{#9fe0b6}1\\end{pmatrix}+2\\begin{pmatrix}\\color{#f6a58a}-1\\\\\\color{#f6a58a}2\\end{pmatrix}",
+      "=\\begin{pmatrix}1\\\\7\\end{pmatrix}"
+     ],
+     "say": "Write the two landing places side by side, as columns, and you have built a matrix. Multiplying it by a vector means exactly what we just did. Take three of the first column and two of the second. Three minus two is one, and three plus four is seven."
+    },
+    {
+     "kind": "la",
+     "h": "Read the columns",
+     "t": "plane",
+     "side": [
+      "Column 1: where $\\hat\\imath$ lands",
+      "Column 2: where $\\hat\\jmath$ lands"
+     ],
+     "sat": [
+      1,
+      1
+     ],
+     "u": 70,
+     "ox": 250,
+     "oy": 330,
+     "basis": true,
+     "shape": "F",
+     "read": true,
+     "seq": [
+      {
+       "m": [
+        1,
+        1,
+        0,
+        1
+       ],
+       "at": 4,
+       "dur": 2.6
+      }
+     ],
+     "say": "So here is the only sentence you need to remember. The columns of a matrix tell you where the two basic arrows land. Look at this one. The first column says that green stays put. The second says that rose leans over to the right. That is a shear."
+    },
+    {
+     "k": "q",
+     "q": "Which matrix turns the plane by $90^\\circ$ anticlockwise?",
+     "qn": "Which matrix turns the plane by ninety degrees, anticlockwise?",
+     "o": [
+      "$\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$",
+      "$\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$",
+      "$\\begin{pmatrix}-1&0\\\\0&-1\\end{pmatrix}$"
+     ],
+     "c": 1,
+     "a": "$\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$",
+     "w": [
+      "$(1,0)$ swings up to $(0,1)$: the first column",
+      "$(0,1)$ swings left to $(-1,0)$: the second column"
+     ],
+     "an": "It's the second one. The arrow that pointed right swings up, so the first column is zero, one. The arrow that pointed up swings to the left, so the second column is minus one, zero."
+    },
+    {
+     "kind": "la",
+     "h": "Turning by any angle",
+     "t": "plane",
+     "side": [
+      "$\\begin{pmatrix}\\cos\\theta\\\\\\sin\\theta\\end{pmatrix}$ for $\\hat\\imath$",
+      "$\\begin{pmatrix}-\\sin\\theta\\\\\\cos\\theta\\end{pmatrix}$ for $\\hat\\jmath$",
+      "$\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}$"
+     ],
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "u": 120,
+     "oy": 330,
+     "basis": true,
+     "shape": [
+      {
+       "p": "circle",
+       "stay": 1,
+       "col": "dim"
+      }
+     ],
+     "seq": [
+      {
+       "m": [
+        0.8,
+        -0.6,
+        0.6,
+        0.8
+       ],
+       "at": 1,
+       "dur": 3
+      }
+     ],
+     "say": "The same question works for every angle. Turn the green arrow and its tip is at cosine, sine. The rose arrow is a quarter turn ahead, so it lands at minus sine, cosine. Nobody has to memorise the rotation matrix. You just ask where the arrows go."
+    },
+    {
+     "kind": "compare",
+     "h": "What is allowed?",
+     "left": {
+      "title": "Linear",
+      "items": [
+       "Grid lines stay straight",
+       "They stay parallel and evenly spaced",
+       "The origin does not move"
+      ]
+     },
+     "right": {
+      "title": "Not linear",
+      "items": [
+       "Bending the grid",
+       "Shifting everything sideways",
+       "$f(x)=3x+2$, because $f(0)\\neq0$"
+      ]
+     },
+     "say": "Not every movement is a matrix. The grid lines have to stay straight, parallel and evenly spaced, and the origin has to stay where it is. If you bend the grid, or slide the whole thing sideways, no matrix can do that."
+    },
+    {
+     "kind": "la",
+     "h": "Flattening the plane",
+     "t": "plane",
+     "side": [
+      "$\\begin{pmatrix}2&1\\\\1&\\tfrac12\\end{pmatrix}$",
+      "Both columns lie on one line",
+      "The plane becomes a line"
+     ],
+     "u": 62,
+     "basis": true,
+     "shape": "square",
+     "seq": [
+      {
+       "m": [
+        2,
+        1,
+        1,
+        0.5
+       ],
+       "at": 1,
+       "dur": 3.4
+      }
+     ],
+     "say": "Some matrices do something drastic. Here both columns point along the same line. So the green arrow and the rose arrow end up on top of each other, and the whole plane is squashed flat. Once that happens you can't undo it. Remember this one, because it comes back in every topic."
+    },
+    {
+     "k": "q",
+     "q": "A matrix sends $(1,0)$ to $(2,1)$ and $(1,1)$ to $(1,3)$. Where does it send $(0,1)$?",
+     "qn": "A matrix sends one, zero to two, one. It sends one, one to one, three. Where does it send zero, one?",
+     "o": [
+      "$(3,4)$",
+      "$(1,-2)$",
+      "$(-1,2)$"
+     ],
+     "c": 2,
+     "a": "$(-1,2)$",
+     "w": [
+      "$(0,1)=(1,1)-(1,0)$",
+      "so it lands on $(1,3)-(2,1)=(-1,2)$"
+     ],
+     "an": "Up is the same as one, one take away one, zero. The map respects that, so take the two landing places away as well. One minus two is minus one, and three minus one is two."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "A matrix is a movement of space",
+      "Its columns are where $\\hat\\imath$ and $\\hat\\jmath$ land",
+      "$A\\mathbf x$ is $\\mathbf x$'s recipe, cooked with the new arrows"
+     ],
+     "say": "Okay, let's put it all together. A matrix is a movement. Its columns are where the basic arrows land. And multiplying by a vector means following the same recipe with the new arrows. Next time you see four numbers in a box, try to see the grid move."
+    }
+   ]
+  }
+ ]
+}
