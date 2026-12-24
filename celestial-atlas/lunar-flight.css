@@ -1,0 +1,345 @@
+dialog.flight-deck {
+  --sans: SpaceSans, system-ui, sans-serif;
+  --flight-label: #b6cadd;
+  --flight-text: #f5faff;
+  --flight-line: #aec8e746;
+  --flight-panel: #091523f2;
+  --flight-accent: #89e8f5;
+  --flight-gold: #ffcf93;
+}
+.flight-deck [hidden] { display: none !important; }
+.flight-deck .instrument label { font-weight: 650; color: var(--flight-label); }
+.flight-deck .flight-msg { letter-spacing: -.015em; font-weight: 650; }
+.flight-deck .flight-help h2 { font-size: 2rem; letter-spacing: -.045em; }
+.flight-deck .flight-help p { font-size: 1rem; line-height: 1.65; }
+.flight-deck .flight-help strong { color: var(--flight-accent); }
+.flight-deck .moon-options {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(var(--panel) + 49px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--flight-line);
+  border-radius: 32px;
+  background: #061221ed;
+  box-shadow: 0 6px 22px #02081377;
+}
+.flight-deck .moon-options button {
+  height: 40px;
+  border-radius: 24px;
+  border: none;
+  color: #ebf8ff;
+  background: transparent;
+  box-shadow: none;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+.flight-deck .moon-options button:hover { background: #264a64; }
+.flight-deck .moon-options .moon-go {
+  background: #154256;
+  border: 1px solid #84d6ef75;
+}
+/* Full mission and late entry share one launch selector. */
+@media (max-width: 410px), (max-height: 540px) {
+  .flight-deck .moon-options button { padding: 0 10px; height: 34px; font-size: 13px; }
+}
+.moon-go::before {
+  content: "";
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at 34% 32%, #f4fbff, #9fbed7);
+  box-shadow: -5px -1px 0 #385773 inset;
+}
+.flight-deck.exterior .moon-options { bottom: calc(4vh + 45px); }
+.flight-deck.taking-photo .moon-options,
+.offer-moon .flight-msg,
+.moon-hud,
+.lunar-fade,
+.on-moon .flight-hud,
+.on-moon .mission-strip,
+.flight-deck.on-moon .flight-dash,
+.on-moon .deck-rim { display: none; }
+.on-moon .lunar-fade {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: #030813;
+  pointer-events: none;
+}
+.on-moon:not(.taking-photo) .moon-hud {
+  display: block;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  color: var(--flight-text);
+}
+.flight-deck.on-moon .deck-top,
+.flight-deck.on-moon .flight-help { z-index: 4; }
+.moon-heading {
+  position: absolute;
+  inset: clamp(77px, 12vh, 110px) 20% auto;
+  text-align: center;
+  text-shadow: 0 2px 12px #01050d, 0 2px 3px #01050d;
+}
+.moon-heading p { margin: 0; }
+.moon-heading .moon-destination {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--flight-accent);
+  font: 650 .84rem var(--sans);
+  letter-spacing: .075em;
+}
+.moon-destination i {
+  width: 20px;
+  height: 1px;
+  background: var(--flight-accent);
+  opacity: .66;
+}
+.moon-heading h2 {
+  font: 620 clamp(1.95rem, 3.8vw, 3.55rem)/1.02 var(--sans);
+  letter-spacing: -.055em;
+  margin: 6px 0 8px;
+  text-wrap: balance;
+}
+.moon-heading .moon-mode {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--flight-line);
+  border-radius: 20px;
+  color: var(--flight-gold);
+  background: var(--flight-panel);
+  font: 650 .83rem/1.25 var(--sans);
+}
+.moon-readings { margin: 0; display: grid; }
+.moon-instruments.recorded .moon-readings::before {
+  content: "Final readings";
+  color: var(--flight-accent);
+  font: 650 .76rem var(--sans);
+  padding: 10px 14px 2px;
+  grid-column: 1 / -1;
+}
+.moon-instruments {
+  position: absolute;
+  margin: 0;
+  left: 3.4%;
+  top: 31%;
+  width: clamp(152px, 13vw, 196px);
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--flight-line);
+  border-radius: 16px;
+  background: var(--flight-panel);
+  box-shadow: 0 9px 25px #01081544;
+}
+.moon-readings > div { padding: 9px 14px; }
+.moon-readings > div + div { border-top: 1px solid var(--flight-line); }
+.moon-readings dt {
+  font: 560 .86rem/1.15 var(--sans);
+  color: var(--flight-label);
+}
+.moon-readings dd {
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+  margin: 3px 0 0;
+  color: var(--flight-text);
+}
+.moon-readings b {
+  font: 620 clamp(1.15rem, 2.2vw, 1.72rem)/1 var(--sans);
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+.moon-readings small { font: 560 .84rem var(--sans); color: var(--flight-accent); }
+.moon-readings .unsafe dd, .moon-readings .unsafe small { color: var(--flight-gold); }
+.moon-radar {
+  position: absolute;
+  right: 3.4%;
+  top: 36%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 143px;
+  padding: 11px;
+  background: var(--flight-panel);
+  border: 1px solid var(--flight-line);
+  border-radius: 16px;
+  color: var(--flight-label);
+  font: 650 .88rem var(--sans);
+}
+.moon-radar small { font: 500 .78rem var(--sans); }
+.moon-hud canvas { position: static; display: block; height: auto; width: 100%; }
+.moon-sight {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  border-radius: 50%;
+  border: 1px solid #c0ecfb8c;
+  background:
+    linear-gradient(#89deff55,#89deff55) center / 1px 100% no-repeat,
+    linear-gradient(#89deff55,#89deff55) center / 100% 1px no-repeat,
+    radial-gradient(circle, #95e4f911 55%, #0006);
+}
+.moon-braking, .moon-profile {
+  font-size: .8rem;
+  color: var(--flight-label);
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid var(--flight-line);
+}
+.moon-braking { text-align: center; width: 100%; padding-top: 8px; }
+.moon-braking strong { display: block; color: var(--flight-accent); font-size: 1.05rem; }
+.moon-braking.urgent strong { color: #ffae65; }
+.moon-profile { padding: 10px 14px; }
+.moon-profile div { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.moon-profile canvas { background: repeating-linear-gradient(0deg, #93def72b 0 1px, transparent 1px 33%); }
+@media (max-width: 820px), (max-height: 705px) {
+  .moon-profile { display: none; }
+  .moon-braking { font-size: .73rem; }
+}
+@media (min-width: 821px) and (max-height: 780px) {
+  .moon-readings > div { padding: 6px 12px; }
+  .moon-radar { top: 31%; }
+}
+.moon-marker {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  transform: translate(-50%, -50%);
+  width: 33px;
+  height: 23px;
+  border: 2px solid #a3f8f4;
+  border-radius: 7px;
+  filter: drop-shadow(0 2px 4px #030913);
+}
+.moon-marker span {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: #defcff;
+  background: #071526e8;
+  white-space: nowrap;
+  font: 650 .84rem var(--sans);
+}
+.moon-bottom { display: contents; }
+.moon-board {
+  position: absolute;
+  bottom: max(14px, 3vh);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(92vw, 860px);
+  padding: 13px 17px;
+  border: 1px solid var(--flight-line);
+  border-radius: 17px;
+  background: var(--flight-panel);
+  box-shadow: inset 0 1px #f8fdff22, 0 6px 24px #0007;
+}
+.moon-board-row { display: flex; align-items: center; gap: 18px; }
+.moon-note {
+  font: 570 .95rem/1.35 var(--sans);
+  color: var(--flight-label);
+  text-align: center;
+  margin: 0;
+}
+.moon-board-row:not(:has(button:not([hidden]))) { display: none; }
+.moon-board-row:has(button:not([hidden])) { margin-top: 11px; }
+.moon-controls { width: clamp(180px, 24vw, 290px); }
+.moon-controls label, .moon-controls output { font: 650 .96rem/1.2 var(--sans); }
+.moon-controls output { float: right; color: var(--flight-accent); font-variant-numeric: tabular-nums; }
+.moon-controls input { width: 100%; height: 25px; accent-color: var(--flight-accent); pointer-events: auto; margin: 4px 0 0; }
+.thrust-scale { display: flex; justify-content: space-between; color: var(--flight-label); font-size: .78rem; }
+.thrust-scale span:nth-child(2) { color: var(--flight-gold); }
+.moon-keys { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; }
+.moon-keys button { min-height: 42px; padding: 0 13px; white-space: nowrap; pointer-events: auto; }
+.moon-keys [data-f=assist] { color: #14202b; background: linear-gradient(#d3f5fa,#9bdbe8); border-color: #d0f3f9; }
+.moon-keys [data-f=assist]:hover { color: #081622; background: #edfcff; }
+@media (max-width: 820px) and (min-height: 546px) {
+  .flight-deck.exterior .moon-options { bottom: calc(4vh + 135px); }
+  .moon-heading { top: 117px; left: 5%; right: 5%; }
+  .moon-radar { top: 32%; width: 105px; padding: 8px; gap: 4px; font-size: .75rem; }
+  .moon-radar small { display: none; }
+  .moon-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    width: min(94%, 435px);
+    transform: translateX(-50%);
+  }
+  .moon-board { position: static; width: 100%; max-width: none; transform: none; padding: 11px 12px; }
+  .moon-board-row { flex-wrap: wrap; gap: 11px; justify-content: center; }
+  .moon-controls { width: 100%; }
+  .moon-note { font-size: .87rem; }
+  .moon-keys { gap: 6px; }
+  .moon-keys button { font-size: .81rem; padding: 0 9px; min-height: 35px; height: 35px; }
+  .moon-instruments { display: contents; }
+  .moon-readings {
+    border: 1px solid var(--flight-line);
+    background: var(--flight-panel);
+    position: static;
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-radius: 12px;
+  }
+  .moon-readings > div { padding: 7px 4px; }
+  .moon-readings > div + div { border-top: 0; border-left: 1px solid var(--flight-line); }
+  .moon-readings dt { font-size: .71rem; }
+  .moon-readings dd { gap: 3px; }
+  .moon-readings b { font-size: 1.06rem; }
+  .moon-readings small { font-size: .67rem; }
+}
+@media (max-width: 390px) {
+  .moon-note { font-size: .78rem; }
+  .moon-keys button { font-size: .77rem; padding-inline: 7px; }
+}
+@media (max-width: 820px) and (min-height: 546px) and (max-height: 700px) {
+  .moon-heading { top: 112px; }
+  .moon-heading .moon-destination, .moon-radar > span { display: none; }
+  .moon-heading h2 { font-size: 1.32rem; margin: 0 0 5px; }
+  .moon-radar { top: 31%; width: 86px; gap: 3px; padding: 5px; }
+  .moon-braking { font-size: .63rem; padding-top: 4px; }
+  .moon-braking strong { font-size: .8rem; }
+  .moon-bottom { bottom: 6px; gap: 4px; }
+  .moon-controls input { height: 21px; }
+  .moon-board { padding: 7px; }
+  .moon-board-row:has(button:not([hidden])) { margin-top: 5px; gap: 6px; }
+  .moon-note { font-size: .74rem; }
+  .moon-readings > div { padding: 5px 3px; }
+}
+@media (max-height: 545px) {
+  .moon-heading { top: 55px; }
+  .moon-heading h2 { font-size: 1.55rem; }
+  .moon-heading .moon-destination { display: none; }
+  .moon-board { bottom: 8px; padding: 8px 12px; }
+  .moon-board-row { gap: 9px; }
+  .moon-controls { flex: 1; min-width: 150px; }
+  .moon-note { display: none; }
+  .moon-instruments { left: 2%; top: 31%; width: 156px; }
+  .moon-readings { grid-template-columns: repeat(2,1fr); }
+  .moon-readings > div { border: 0; padding: 6px; }
+  .moon-radar { width: 98px; top: 27%; }
+  .moon-radar small, .moon-radar > span { display: none; }
+  .moon-radar { padding: 7px; gap: 4px; }
+  .moon-braking { padding-top: 4px; font-size: .68rem; }
+  .moon-braking strong { font-size: .84rem; }
+  .moon-readings dt { font-size: .73rem; }
+  .moon-readings b { font-size: 1rem; }
+  .moon-readings small { font-size: .65rem; }
+  .flight-deck .moon-options, .flight-deck.exterior .moon-options { bottom: 113px; }
+}
+@media (max-width: 660px) and (max-height: 545px) {
+  .moon-heading { top: 98px; }
+  .moon-heading h2 { font-size: 1.2rem; }
+  .moon-board { width: 97%; max-width: 97%; padding-inline: 8px; }
+  .moon-keys button { font-size: .75rem; padding-inline: 7px; min-height: 36px; }
+}

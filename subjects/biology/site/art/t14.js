@@ -1,5 +1,5 @@
 // Fresh Biology · Topic 14 Coordination and response: drawn, labelled diagrams (kit.js; see index.js).
-import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, mitoG, orgDefs, f, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, mitoG, orgDefs, f, INK, LEAD, NOTE, ACC} from './kit.js?v=2';
 
 const ART = {};
 const CNS = '#7a5bb0', PNS = '#e0a82e', RED = '#d0433a', BLUE = '#4a74c9';
@@ -301,7 +301,7 @@ ART['t14-temperature'] = (() => {
   b += T(256, 58, 'heat lost', 'start', {size: 13, fill: '#b8372e', w: 600});
   b += T(36, 56, 'sweat', 'start', {size: 13, fill: '#1f6fa8', w: 600});
   // cold extras: air trapped by hair
-  b += `<path d="M${375 + 236} 50Q${375 + 270} 70 ${375 + 300} 52" fill="none" stroke="#8fb6cc" stroke-width="1.5" stroke-dasharray="3 3"/>` + T(375 + 300, 46, 'trapped air', 'end', {size: 12.5, fill: '#2f5a96', w: 600}).replace('x="675"', 'x="700"');
+  b += `<path d="M${375 + 236} 50Q${375 + 270} 70 ${375 + 300} 52" fill="none" stroke="#8fb6cc" stroke-width="1.5" stroke-dasharray="3 3"/>` + T(375 + 300, 46, 'trapped air', 'end', {size: 12.5, fill: '#2f5a96', w: 600}).replace('x="675"', 'x="709"');
   // labels on the panels
   b += N(150, 300, 'arteriole to the surface widens', 'middle', {fill: INK});
   b += N(510, 300, 'arteriole to the surface narrows', 'middle', {fill: INK});
@@ -378,7 +378,7 @@ ART['t14-tropisms'] = (() => {
   b += `<path d="M${cx - 20} ${cy + 2}H${cx - 66}" stroke="${ROOT}" stroke-width="4" stroke-linecap="round"/>`;
   b += AQ(cx + 52, cy - 70, cx + 88, cy - 40, cx + 92, cy + 8, '#5a6f8f', 2.2, 9);
   b += T(cx + 46, cy - 82, 'turns slowly', 'start', {size: 12.5, fill: '#5a6f8f', w: 600}).replace(`x="${cx + 46}"`, `x="${cx + 10}"`);
-  b += N(600, 312, 'gravity acts on all sides equally,', 'middle', {fill: INK}) + N(600, 330, 'so shoot and root grow straight:', 'middle', {fill: INK}) + T(600, 348, 'a control', 'middle', {w: 600, size: 14});
+  b += N(600, 319, 'gravity acts on all sides equally,', 'middle', {fill: INK}) + N(600, 336, 'so shoot and root grow straight:', 'middle', {fill: INK}) + T(600, 354, 'a control', 'middle', {w: 600, size: 14});
   const defs = lin(p + 'box', '#fbf4ea', '#f1e2cc') + rad(p + 'seed', '#f6e2b8', '#d8b276') + rad(p + 'disc', '#f6f8fa', '#dde4e9', .45, .4, .8);
   return {title: 'Phototropism and gravitropism', caption: 'A tropism is a growth response to the direction of a stimulus. Shoots grow towards light (positive phototropism) and away from gravity (negative gravitropism); roots grow towards gravity (positive gravitropism). On a clinostat, gravity acts on all sides, so seedlings grow straight: a control.',
     svg: svg(364, 'Seedlings in a box lit through a slit on one side bending towards the light; a seedling laid on its side with the shoot curving up and the root curving down; a seedling on a slowly turning clinostat growing straight', defs, b),
@@ -402,7 +402,7 @@ ART['t14-auxin'] = (() => {
   };
   const tipY = base - n * ch;
   b += H(120, 26, '1  Auxin is made in the tip') + H(360, 26, '2  Light from one side') + H(600, 26, '3  The shoot bends');
-  b += `<path d="M240 16V430M480 16V430" stroke="#e3ece6" stroke-width="1.2"/>`;
+  b += `<path d="M240 16V406M464 16V406" stroke="#e3ece6" stroke-width="1.2"/>`;
   // 1: even
   const R = rng(3), even = [], shade = [];
   for (let i = 0; i < 12; i++) even.push([(R() - .5) * 30, tipY - 24 + R() * 60 + i * 9]);
@@ -414,7 +414,7 @@ ART['t14-auxin'] = (() => {
   b += straight(360, shade);
   b += A(460, tipY - 20, 396, tipY - 20, '#e9a91c', 2.4, 9) + A(460, tipY + 10, 396, tipY + 10, '#e9a91c', 2.4, 9) + T(464, tipY - 30, 'light', 'end', {size: 12.5, fill: '#9a6a08', w: 600});
   b += AQ(372, tipY - 22, 362, tipY - 40, 346, tipY - 22, AUX, 1.8, 7);
-  b += L(290, tipY + 90, 'end', 348, tipY + 80, 'shaded side', {size: 13.5, note: 'more auxin'});
+  b += L(326, tipY + 90, 'end', 348, tipY + 80, 'shaded side', {size: 13.5, note: 'more auxin'});
   b += N(360, 368, 'auxin moves to the shaded side,', 'middle', {fill: INK}) + N(360, 386, 'away from the light', 'middle', {fill: INK});
   // 3: bent shoot, cells on the shaded side longer
   const Rc = 260, Cx = 560 + Rc, Cy = base, dth = ch / Rc;
@@ -432,7 +432,7 @@ ART['t14-auxin'] = (() => {
   // shift so the base sits at x = 600
   b += g3;
   b += A(706, 120, 662, 130, '#e9a91c', 2.4, 9) + A(706, 156, 662, 160, '#e9a91c', 2.4, 9) + T(704, 108, 'light', 'end', {size: 12.5, fill: '#9a6a08', w: 600});
-  b += L(530, 250, 'end', ...P(Rc + 14, .36), 'longer cells', {size: 13.5, note: 'shaded side'});
+  b += L(539, 250, 'end', ...P(Rc + 14, .36), 'longer cells', {size: 13.5, note: 'shaded side'});
   b += N(600, 368, 'auxin makes cells on the shaded side', 'middle', {fill: INK}) + N(600, 386, 'elongate more, so the shoot bends', 'middle', {fill: INK}) + N(600, 404, 'towards the light', 'middle', {fill: INK});
   b += N(360, 424, 'Auxin causes cell elongation, not cell division.', 'middle', {size: 12.5});
   const defs = lin(p + 'cell', '#e8f6e0', '#c9e8b8');

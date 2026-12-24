@@ -141,7 +141,7 @@ const SR=(()=>{
   const acc={'-2':'𝄫','-1':'♭','0':'','1':'♯','2':'𝄪'}[d]??'';
   return {midi:root+semis,step,acc,label:LET[li]+acc+oct};
  }
- const clefs={treble:{glyph:'\u{1D11E}',bottom:30,gy:4.17,size:4.42},bass:{glyph:'\u{1D122}',bottom:18,gy:2.08,size:4.42},alto:{glyph:'\u{1D121}',bottom:24,gy:3.42,size:4.42}};
+ const clefs={treble:{glyph:'\u{1D11E}',bottom:30,gy:4.17,size:4.42},bass:{glyph:'\u{1D122}',bottom:18,gy:3.87,size:4.42},alto:{glyph:'\u{1D121}',bottom:24,gy:4.21,size:4.42}};
  // Draw one staff. notes: [{midi, flats, color, label}] or [{step, acc}] ; chord: notes at the same x
  function staff({clef='treble',notes=[],chord=false,key=0,width=420,gap=10,showNames=false,highlight=-1,lead=0,slots=0}={}){
   const c=clefs[clef],top=gap*5,bottomY=top+gap*4,h=bottomY+gap*5;

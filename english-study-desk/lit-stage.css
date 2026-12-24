@@ -1,0 +1,26 @@
+/* The opening picture of the Literature Desk (lit-stage.js, ../subjects/wow.css): a library at night, and the set texts standing up
+   out of one great book as a paper theatre. */
+#page .wow { --wow-sky: #071c12; --wow-ink: #fff5e0; --wow-go: #ffd36b; --wow-go-ink: #16301f; --wow-sky-chip: #04140c; --wow-face: "Source Serif 4"; --wow-top: 112px; zoom: calc(1 / var(--z, 1)); }
+#page .wow h1 { font-weight: 600; letter-spacing: -.02em; }
+@media (min-width: 861px), (min-width: 621px) and (orientation: landscape) { #page .wow-copy { width: min(48%, 1180px); } #page .wow h1 { font-size: clamp(44px, 6.4vw, 140px); } }
+#lit-stage { cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.lt text { fill: #5d3f22; text-anchor: middle; font-family: "Source Serif 4", Georgia, serif; } .lt-name { font-size: 27px; font-weight: 600; transform: translate(-262px, 22px) skewX(14deg) rotate(-1.500deg); } .lt-by { font-size: 21px; font-style: italic; transform: translate(262px, 22px) skewX(-14deg) rotate(1.500deg); } .lt-title { transition: opacity .3s; } .lt-title.is-off { opacity: 0; }
+/* the pictures fold flat and stand up again, one layer after another */
+.lt-pop { transform-origin: 0 0; } .is-up .lt-pop { transform: scaleY(0); } .lt-scene:not(.is-up, .is-set) .lt-pop { transform: scaleY(0); }
+.lt-scene.is-up:not(.is-down) .lt-pop { transform: none; transition: transform .72s cubic-bezier(.3, 1.5, .5, 1) var(--d); } .lt-scene.is-down .lt-pop { transform: scaleY(0) skewX(-6deg); transition: transform .34s cubic-bezier(.6, 0, .9, .5) calc((.5s - var(--d)) * .2); }
+.lt-flip { visibility: hidden; } .lt-flip :is(path) { vector-effect: none; } .lt-leaf { transform-origin: 0 0; } .lt-flip.is-on, .lt-flip.is-back { visibility: visible; } .is-on .lt-leaf { animation: lt-flip 1s cubic-bezier(.45, .05, .5, .95) both; } .is-back .lt-leaf { animation: lt-flip 1s cubic-bezier(.45, .05, .5, .95) reverse both; }
+@keyframes lt-flip { 0% { transform: none; } 25% { transform: scale(.8, 1.5) skewY(-22deg); } 50% { transform: scale(.02, 3) skewY(-60deg); } 75% { transform: scale(-.8, 1.5) skewY(-22deg); } 100% { transform: scaleX(-1); } }
+.lt :is(.lt-drift, .lt-fire, .lt-flame, .lt-flick, .lt-smoke, .lt-fairy, .lt-flap, .lt-sway, .lt-corner, .lt-drape) { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .lt-turn { animation: lt-turn 90s linear infinite; } @keyframes lt-turn { to { transform: rotate(360deg); } }
+  .lt-drift { animation: lt-drift var(--t) ease-in-out infinite alternate; } @keyframes lt-drift { from { transform: translateX(-24px); } to { transform: translateX(34px); } }
+  :is(.lt-fire, .lt-flame) { animation: lt-fire .9s ease-in-out infinite alternate; } @keyframes lt-fire { 0% { transform: scale(1, .94) skewX(-2deg); } 40% { transform: scale(.95, 1.07) skewX(3deg); } 100% { transform: scale(1.04, .98) skewX(-3deg); } } .lt-flick { animation: lt-flick .7s ease-in-out infinite alternate; } @keyframes lt-flick { to { opacity: .2; } }
+  .lt-smoke { animation: lt-smoke 6s ease-in-out infinite alternate; } @keyframes lt-smoke { from { transform: skewX(-3deg); } to { transform: skewX(5deg) scaleY(1.06); opacity: .75; } }
+  .lt-sway { animation: lt-sway 6s ease-in-out infinite alternate; } @keyframes lt-sway { from { transform: skewX(-.8deg); } to { transform: skewX(.8deg); } } .lt .lt-drape { transform-origin: 100% 0; animation: lt-drape 7s ease-in-out infinite alternate; } @keyframes lt-drape { to { transform: scaleX(1.05); } }
+  .lt-fairy { animation: lt-fairy var(--t) ease-in-out infinite; } @keyframes lt-fairy { 0%, 100% { transform: translate(0, 0); opacity: .5; } 25% { transform: translate(26px, -30px); opacity: 1; } 50% { transform: translate(52px, 6px); opacity: .7; } 75% { transform: translate(20px, 26px); opacity: 1; } }
+  .lt-swing { animation: lt-swing 6s ease-in-out infinite alternate; } @keyframes lt-swing { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+  .lt-fly { animation: lt-fly var(--t) linear infinite; } @keyframes lt-fly { 0% { transform: translate(-160px, 60px) rotate(4deg); opacity: 0; } 8% { opacity: 1; } 35% { transform: translate(40px, -40px) rotate(-6deg); } 65% { transform: translate(230px, 20px) rotate(5deg); } 92% { opacity: 1; } 100% { transform: translate(420px, -90px) rotate(-6deg); opacity: 0; } } .lt-flap { animation: lt-flap 1.1s ease-in-out infinite alternate; } @keyframes lt-flap { to { transform: scaleY(.35); } }
+  .lt .lt-corner { transform-origin: 100% 100%; animation: lt-corner 4.5s ease-in-out infinite; } @keyframes lt-corner { 0%, 60%, 100% { transform: none; } 80% { transform: scale(1.5, 1.7); } }
+}
+/* under the picture: how far the student is, and the key notes */
+.home-page { padding-top: 20px; } .home-meta { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 12px 16px; margin: 0 4px 22px; } .home-meta .stage-meta { display: grid; gap: 6px; flex: 0 1 460px; font-size: 15px; color: var(--ink-2); }

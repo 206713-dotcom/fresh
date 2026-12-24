@@ -1,22 +1,15 @@
-/* EcBiz Business — a short, skippable first-time tour.
+/* EcBiz Business — a short, skippable tour, opened from Tools.
  *
  * Four steps, each pointing at something that is really on the page: the search
- * box (or Explore on the home screen), the Lessons / Videos / Practice links,
- * the Practice marking, and Tools (progress, mocks, checklist).
+ * box, the Lessons / Videos links, Practice and the Menu.
  *
- * Shown once per browser, remembered in localStorage under `biz.tour.v1`
- * ("seen" once it has been finished or skipped). It never shows itself again
- * after that; `window.BizTour.start()` and any `[data-tour-start]` element
- * replay it on demand (the "Take the tour" card in Tools does this).
+ * It opens only when asked: `window.BizTour.start()` or any `[data-tour-start]`
+ * element (the "Take the tour" card in Tools). `biz.tour.v1` still records that
+ * it has been seen.
  *
  * It is deliberately non-modal: `role="dialog"` with `aria-modal="false"`, a
  * dimmed spotlight that lets the page scroll and click, a Skip button on every
  * step, and Esc at any time. Nothing is left on the page after it closes.
- *
- * It waits for the entrance film (`html.eb-intro`) and the site's boot
- * (`fresh-science-ready`) before starting, and only starts by itself on the
- * home routes (`#start`, empty hash, `#business`). A deep link such as
- * `#practice` is never interrupted.
  *
  * No dependencies, no fetch, classic IIFE — the same shape as chrome.js.
  *
@@ -30,45 +23,35 @@
 
   var KEY = 'biz.tour.v1';
   var SEEN = 'seen';
-  var HOME = { '': 1, start: 1, business: 1, enter: 1 };
 
-  /* The four steps. `sel` lists the real targets in preference order: the
-     header control first, then the home-screen equivalent that is visible
-     when the header is hidden (the home route hides the bar, and on phones it
-     also hides the three hero links, so some steps pick their own target). */
+  /* The four steps. `sel` lists the real targets in preference order: the bar on
+     computers first, then the bar along the bottom on phones. */
   var STEPS = [
     {
-      sel: ['#q', '.start-top .biz-explore'],
-      title: 'Search and explore',
-      body: 'Search lessons and terms, or open Explore to jump anywhere on the site.'
+      sel: ['#q'],
+      title: 'Search',
+      body: 'Search every lesson, key idea and key term.'
     },
     {
-      pick: function () {
-        var tabs = $('#tabs');
-        if (visible(tabs)) return tabs;
-        var links = document.querySelectorAll('.start-top .tool.on-sky'), vis = [];
-        for (var i = 0; i < links.length; i++) if (visible(links[i])) vis.push(links[i]);
-        if (vis.length) return vis;
-        return $('#stagePick');
-      },
-      title: 'Lessons, videos, practice',
-      body: 'Jump to a section, or switch between Lessons, Videos and Practice; each one keeps your place.'
+      sel: ['.bar a[data-tool="business"]', '.bnav a[data-tool="business"]'],
+      title: 'Lessons',
+      body: 'Six sections in syllabus order. Each lesson ends with questions.'
     },
     {
-      sel: ['.start-cta .btn[href="#practice"]', 'a[data-tool="practice"]', 'a[href="#practice"]'],
+      sel: ['.bar a[data-tool="practice"]', '.bnav a[data-tool="practice"]'],
       title: 'Marked by the local AI',
-      body: 'Practice answers are marked on this device with the Cambridge rules and feedback to full marks.'
+      body: 'Paper 1 and Paper 2 answers are marked on this device, with feedback on how to reach full marks.'
     },
     {
-      sel: ['a[data-tool="tools"]', '#homeMore .toolrow a[href="#tool/progress"]', '#homeMore .toolrow'],
-      title: 'Tools, all in one place',
-      body: 'Tools keeps your progress, mock exams and the syllabus checklist, all saved on this device.'
+      sel: ['.bar .biz-explore-btn', '.bnav .biz-explore-btn'],
+      title: 'The Menu',
+      body: 'Everything else: mock exams, formulas, the checklist, your progress and more.'
     }
   ];
 
   var state = {
     open: false, i: 0, live: [], root: null, ring: null, card: null, shades: null,
-    targets: null, lastFocus: null, raf: 0, autoDone: false, booted: !!window.BIZ
+    targets: null, lastFocus: null, raf: 0
   };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -76,9 +59,6 @@
   function reduce() {
     try { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
     catch (e) { return false; }
-  }
-  function seen() {
-    try { return localStorage.getItem(KEY) === SEEN; } catch (e) { return false; }
   }
   function remember() {
     try { localStorage.setItem(KEY, SEEN); } catch (e) { }
@@ -97,17 +77,6 @@
     }
     return null;
   }
-  function homeRoute() {
-    var h = '';
-    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = location.hash.slice(1); }
-    return !!HOME[h];
-  }
-  function interactive() {
-    var bar = document.getElementById('bar');
-    var start = document.getElementById('start');
-    return (bar && !bar.hidden) || (start && !start.hidden);
-  }
-
   /* ------------------------------------------------------------------ *
    * Build / tear down
    * ------------------------------------------------------------------ */
@@ -361,59 +330,18 @@
     start();
   }
 
-  /* ------------------------------------------------------------------ *
-   * Automatic first visit
-   * ------------------------------------------------------------------ */
-  function maybeAuto() {
-    if (state.open) return;
-    if (seen()) { state.autoDone = true; return; }
-    /* The site dispatches "fresh-science-ready" once, and app.js sets window.BIZ
-       at the end of the same boot. tour.js is deferred after app.js, so on a slow
-       first paint the event can land before the listener below is attached; treat
-       an already-booted site as booted so the first visit is not silently lost. */
-    if (!state.booted && window.BIZ) state.booted = true;
-    if (!state.booted || !interactive()) return;
-    if (document.documentElement.classList.contains('eb-intro')) return;
-    if (!homeRoute()) return; /* stay armed for a later visit to the home screen */
-    /* start() needs a painted screen with live targets; an attempt made while the
-       boot loader still covers the view does nothing. Only call it done once it
-       actually opened, so the caller can try again. */
-    start();
-    if (state.open) state.autoDone = true;
-  }
-
-  window.addEventListener('fresh-science-ready', function () {
-    state.booted = true;
-    setTimeout(mountToolsEntry, 0);
-    maybeAuto();
-  });
-  window.addEventListener('ecbiz-intro-done', maybeAuto);
+  /* It never opens itself (Linze, December 2026: keep the first page simple). Tools has the way in. */
+  window.addEventListener('fresh-science-ready', function () { setTimeout(mountToolsEntry, 0); });
   window.addEventListener('hashchange', function () {
     if (state.open) finish();
     /* app.js's own hashchange listener draws the page; a 0 ms timeout runs
        after every listener, so the new view exists by then. */
     setTimeout(mountToolsEntry, 0);
-    maybeAuto();
   });
 
   document.addEventListener('click', onEntryClick);
 
-  /* The script is deferred; the boot may already have happened by the time it
-     runs, and the home screen may already be painted. */
-  function ready() {
-    mountToolsEntry();
-    maybeAuto();
-    /* A single boot event is not enough: it can fire before this file's listener
-       is attached, and nothing else would ever ask again. Re-check for a few
-       seconds (cheap: no DOM work once autoDone or the tour has been seen). */
-    var tries = 0;
-    var timer = setInterval(function () {
-      if (state.autoDone || state.open || ++tries > 40) { clearInterval(timer); return; }
-      maybeAuto();
-    }, 400);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
-  else ready();
+  mountToolsEntry();
 
   window.BizTour = {
     start: start,

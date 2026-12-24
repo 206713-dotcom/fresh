@@ -4,6 +4,14 @@
 (function () {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* A model answer labels what each phrase earns: [k], [app], [an], [eval]. Shown as words when every mark is labelled;
+     where a machine-made answer labels only some, the labels are taken out, as they would teach the wrong count. */
+  const AO_TAG = { k: 'Knowledge', app: 'Application', an: 'Analysis', eval: 'Evaluation' };
+  const modelHtml = (text, marks) => {
+    const t = String(text || ''), re = /\s*\[(k|app|an|eval)\]/g, n = (t.match(re) || []).length;
+    if (!n) return para(t);
+    return n === +marks ? para(t).replace(/\s*\[(k|app|an|eval)\]([.,;]?)/g, (m, k, stop) => `${stop} <i class="ao-tag">${AO_TAG[k]}</i>`) : para(t.replace(re, ''));
+  };
   const para = s => String(s || '').split(/\n\s*\n|\n/).filter(x => x.trim()).map(p => `<p>${esc(p)}</p>`).join('');
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
 
@@ -14,7 +22,7 @@
   };
   let ready = null; const subs = new Set();
   function load() {
-    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-11'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
+    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-15'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
   }
   const ai = () => (window.EC && EC.ai) || null;
   /* The engine persists an explicit Instant Examiner choice under this raw
@@ -38,7 +46,8 @@
     (document.head || document.documentElement).appendChild(l);
   }
   ensureCss();
-  function getLayout() { const v = store.get(LAYOUT_KEY, 'stacked'); return v === 'split' ? 'split' : 'stacked'; }
+  /* Until the student chooses, a computer shows the case beside its questions and a phone shows it above them. */
+  function getLayout() { const v = store.get(LAYOUT_KEY, typeof innerWidth === 'number' && innerWidth >= 1100 ? 'split' : 'stacked'); return v === 'split' ? 'split' : 'stacked'; }
   function setLayout(v) { if (v !== 'stacked' && v !== 'split') return false; store.set(LAYOUT_KEY, v); return true; }
 
   function drafts() { const v = store.get(DRAFTS_KEY, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
@@ -397,10 +406,12 @@
     return [c.main_stem, caseText(c.appendix_1_marketing_ops), sum, caseText(c.appendix_3_external_environment)].filter(x => String(x || '').trim()).join('\n');
   }
   function table(t) { return t && t.rows ? `${t.title ? `<h6>${esc(t.title)}</h6>` : ''}<table>${t.headers ? `<thead><tr>${t.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${t.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : para(caseText(t)); }
+  /* the sign over a case: the firm's name and what it sells (rooms.js) */
+  const sign = t => window.BizRooms ? BizRooms.sign(t) : '';
   function caseHtml(sc, paper) {
-    if (paper === 1) return `<div class="wq-case">${para(sc.scenario_stem)}</div>`;
+    if (paper === 1) return `<div class="wq-case">${sign(sc.scenario_stem)}${para(sc.scenario_stem)}</div>`;
     const c = sc.case_study_insert || {};
-    return `<div class="wq-case">${para(c.main_stem)}${c.appendix_1_marketing_ops ? `<h6>Appendix 1</h6>${para(caseText(c.appendix_1_marketing_ops))}` : ''}${c.appendix_2_financial_data ? `<h6>Appendix 2</h6>${table(c.appendix_2_financial_data)}` : ''}${c.appendix_3_external_environment ? `<h6>Appendix 3</h6>${para(caseText(c.appendix_3_external_environment))}` : ''}</div>`;
+    return `<div class="wq-case">${sign(c.main_stem)}${para(c.main_stem)}${c.appendix_1_marketing_ops ? `<h6>Appendix 1</h6>${para(caseText(c.appendix_1_marketing_ops))}` : ''}${c.appendix_2_financial_data ? `<h6>Appendix 2</h6>${table(c.appendix_2_financial_data)}` : ''}${c.appendix_3_external_environment ? `<h6>Appendix 3</h6>${para(caseText(c.appendix_3_external_environment))}` : ''}</div>`;
   }
   const qid = (sc, q) => sc.scenario_id + ':' + (q.part || q.number);
   /* A Paper 2 question in parts is marked as its numbered parts; a part with no text is left out, and a
@@ -474,7 +485,7 @@
       <p class="wq-q"><b>${esc(label)}</b> ${esc(shown(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>${mv('helpChip', questionText(q))}${window.BizExaminerPanel ? '<div data-ep-slot></div>' : ''}
       <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}${window.BizPhotoAnswer?.markup() || ''}
       <div class="wq-row">${window.SelfMark ? '<button type="button" class="btn small" data-wq-self>Mark it myself</button>' : ''}<button type="button" class="${window.SelfMark ? 'chip' : 'btn small'}" data-wq-mark>Mark it for me</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><button type="button" class="chip" data-bp-clear-draft${draft ? '' : ' hidden'}>Clear draft</button>${hint}<span class="wq-status" aria-live="polite"></span></div>
-      <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(k.replace(/_/g, ' ').replace(/\bmax (\d+)/, '(max $1)'))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}${String(q.model_answer || '').trim() ? `<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${para(q.model_answer)}</details>` : ''}</div><div class="wq-result"></div>${historyHtml(id)}</div>`;
+      <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(schemeName(k))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}${String(q.model_answer || '').trim() ? `<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${modelHtml(q.model_answer, q.mark_value)}</details>` : ''}</div><div class="wq-result"></div>${historyHtml(id)}</div>`;
   }
   function setHtml(sc, paper) {
     const key = String((sc && sc.scenario_id) || '') + ':' + paper;
@@ -606,12 +617,17 @@
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
       ${Array.isArray(r.marksAwarded) && r.marksAwarded.length ? `<div class="wr-sec wr-marks"><h5>Mark by mark</h5><p style="margin:0 0 6px"><small>Each quote is copied exactly from your answer. A mark with no quote is not awarded.</small></p><ol>${r.marksAwarded.map(m => `<li><b>${esc(m.ao)} +${esc(m.mark)}</b><blockquote>${esc(m.quote)}</blockquote><small>${esc(m.why)}</small></li>`).join('')}</ol></div>` : ''}
       ${Array.isArray(r.marksWithheld) && r.marksWithheld.length ? `<div class="wr-sec wr-held"><h5>Marks withheld</h5><ul>${r.marksWithheld.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-      ${model ? `<details class="wr-model"><summary>Model answer</summary>${para(model)}</details>` : ''}</div>`;
+      ${model ? `<details class="wr-model"><summary>Model answer</summary>${modelHtml(model, max)}</details>` : ''}</div>`;
   }
   /* Mark it myself (../../../self-mark.js): one part per assessment objective, with its points to tick or, where the
      scheme only describes them, the marks to choose. A levels scheme is shown as it is, with one mark for the answer.
      Cambridge past papers (pastpapers.js) hold no scheme here, so the student opens the official one. */
   const PART = { knowledge: 'Knowledge', application: 'Application', analysis: 'Analysis', evaluation: 'Evaluation', application_analysis: 'Application and analysis' };
+  function schemeName(k) {
+    const m = /^(.*)_max_(\d+)$/.exec(k);
+    if (m) return (PART[m[1]] || m[1].replace(/_/g, ' ')) + ' (up to ' + m[2] + (m[2] === '1' ? ' mark)' : ' marks)');
+    return k.replace(/^level_(\d+)_(\d+)_to_(\d+)$/, 'Level $1 ($2 to $3 marks)').replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+  }
   function selfMarkHtml(id, q, done, official) {
     if (official) {
       const pdf = /^https:\/\//.test(official.mark_scheme_pdf || '') ? official.mark_scheme_pdf : '';
@@ -620,10 +636,9 @@
     }
     const entries = Object.entries(q.mark_scheme || {}), parts = entries.map(([k, v]) => { const m = /^(.*)_max_(\d+)$/.exec(k); return m && Array.isArray(v) ? { title: PART[m[1]] || m[1].replace(/_/g, ' '), max: +m[2], points: v.map(esc) } : null; });
     const split = parts.length && parts.every(Boolean) && parts.reduce((n, p) => n + p.max, 0) === q.mark_value;
-    const name = k => k.replace(/^level_(\d+)_(\d+)_to_(\d+)$/, 'Level $1 ($2 to $3 marks)').replace(/_/g, ' ');
     return window.SelfMark.html('biz:' + id, {
-      max: q.mark_value, save: done, model: para(q.model_answer),
-      ...(split ? { groups: parts } : { scheme: entries.map(([k, v]) => `<p><b>${esc(name(k))}</b><br>${[].concat(v).map(esc).join('<br>')}</p>`).join('') }),
+      max: q.mark_value, save: done, model: modelHtml(q.model_answer, q.mark_value),
+      ...(split ? { groups: parts } : { scheme: entries.map(([k, v]) => `<p><b>${esc(schemeName(k))}</b><br>${[].concat(v).map(esc).join('<br>')}</p>`).join('') }),
     });
   }
   function payload(sc, q, paper, answer) {
@@ -881,6 +896,22 @@
     if (Array.isArray(pos) && pos[i] != null) return +pos[i];
     return i + 1;
   };
+  /* The bank check (tools/check-paper1.mjs) lists Paper 1 cases with a real defect in the index's left_out. They stay in
+     the bank, so a saved answer or bookmark still opens them, but the sections, Random and search step over them.
+     kept(unit): the unit-local indexes that are offered, in order. */
+  LazyBank.prototype.kept = function (unit) {
+    const memo = this.keptBy || (this.keptBy = {});
+    if (memo[unit]) return memo[unit];
+    const out = this.leftOut || (this.leftOut = new Set((this.index && this.index.left_out) || [])), a = [];
+    for (let i = 0, n = this.caseCount(unit); i < n; i++) if (!out.has(this.globalCase(unit, i))) a.push(i);
+    return (memo[unit] = a);
+  };
+  /* A case's id gives its place in the bank: P1_U3_SET_12 is (12 - 1) * 6 + 3; P1_SET_2001 and P2_SET_12 are 2001 and 12. */
+  const placeOf = id => { const m = /^P[12]_(?:U(\d)_)?SET_(\d+)$/.exec(String(id || '')); return m ? (m[1] ? (+m[2] - 1) * 6 + +m[1] : +m[2]) : 0; };
+  LazyBank.prototype.caseById = function (id) {
+    const g = placeOf(id);
+    return g ? this.caseAtGlobal(g).then(sc => sc && sc.scenario_id === id ? sc : null) : Promise.resolve(null);
+  };
   /* Fetch exactly the chunk that holds one global case, then that case. */
   LazyBank.prototype.caseAtGlobal = function (g) {
     const self = this, cfg = this.cfg, total = Number(this.total) || 0;
@@ -919,7 +950,11 @@
     this.all = out;
     this.full = this.sections.length > 0 && this.sections.every(sec => !!cfg.cache[sec.n]);
   };
-  LazyBank.prototype.filter = function (fn) { this.prefetch(); return Array.prototype.filter.call(this.all, fn); };
+  LazyBank.prototype.filter = function (fn) {
+    this.prefetch(); if (this.cfg.paper === 1) this.kept('1');
+    const out = this.leftOut || new Set();
+    return Array.prototype.filter.call(this.all, sc => !out.has(placeOf(sc.scenario_id)) && fn(sc));
+  };
   LazyBank.prototype.forEach = function (fn) { return Array.prototype.forEach.call(this.all, fn); };
   LazyBank.prototype.map = function (fn) { return Array.prototype.map.call(this.all, fn); };
   LazyBank.prototype.find = function (fn) { return Array.prototype.find.call(this.all, fn); };
@@ -1057,6 +1092,7 @@
   }
 
   window.BizPractice = {
+    modelHtml,
     panelHtml, mountPanel, offerAI, setHtml, questionHtml, caseHtml, wire, qid, load, loadPaper1: p1LazyBank, loadPaper2: p2LazyBank,
     payload, resultHtml,
     /* how the answer arrived (paste / typing speed) -> the AI-tool notice; it never changes a mark */

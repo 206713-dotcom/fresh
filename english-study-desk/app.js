@@ -13,7 +13,7 @@ const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+
 const $ = selector => document.querySelector(selector);
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 
-const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",quotes:"Quote and line practice",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",poem:"Line by line",timed:"Writing practice",writing:"Writing help & samples",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress",mistakes:"Mistakes to fix",videos:"Video lessons",video:"Video lesson"};
+const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice",quotes:"Quote practice",mcq:"MCQs",anthology:"Songs of Ourselves",poem:"Line by line",timed:"Exam practice",writing:"Model answers",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress",mistakes:"Mistakes to fix",videos:"Video lessons",video:"Video lesson","history-settings":"Course settings"};
 const key = "english-study-desk-v1";
 let saved = {lessons:[],scores:{},large:false,activity:{},examYear:2027};
 try { saved = {...saved,...JSON.parse(localStorage.getItem(key))}; } catch {}
@@ -39,11 +39,11 @@ function updateTextSize() {
 updateTextSize();
 $("#type").onclick = () => { saved.large = !saved.large; persist(); updateTextSize(); };
 function applyTheme() {
-  const dark = saved.theme ? saved.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const dark = saved.theme === "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   $("#theme").textContent = dark ? "Light" : "Dark";
   $("#theme").setAttribute("aria-label",dark ? "Switch to light theme" : "Switch to dark theme");
-  $('meta[name="theme-color"]').content = dark ? "#0c1f15" : "#e4f5e7";
+  $('meta[name="theme-color"]').content = dark ? "#0f2118" : "#e3f3ea";
 }
 applyTheme();
 $("#theme").onclick = () => {
@@ -51,15 +51,10 @@ $("#theme").onclick = () => {
   persist();
   applyTheme();
 };
-$(".progress-link").setAttribute("aria-label","My progress");
 
 const cat = id => categories.find(item => item.id === id);
 const lesson = id => lessons.find(item => item[1] === id);
-const categoryCards = (base) => '<div class="cards">'+categories.map(c => {
-  const total = base === 'practice' ? quizzes[c.id].length+' questions' : lessons.filter(l=>l[0]===c.id).length+' lessons';
-  return '<a class="card" href="#'+base+'/'+c.id+'"><span class="tile '+c.color+'">'+icon(c.icon)+'</span><h3>'+c.title+'</h3><p>'+c.desc+'</p><small>'+total+'</small></a>';
-}).join("")+'</div>';
-$("#home-cards").outerHTML = skillsCards();
+const categoryCards = (base) => '<div class="hm-row">'+categories.map(c => LitLook.chip('#'+base+'/'+c.id, c.title)).join("")+'</div>';
 
 const panel = (title,body) => '<section class="panel"><h2>'+title+'</h2>'+body+'</section>';
 const list = (items,tag="ul") => '<'+tag+'>'+items.map(item=>'<li>'+item+'</li>').join("")+'</'+tag+'>';
@@ -94,13 +89,13 @@ function lessonView(id) {
 // Long pages get a row of jump links to their sections.
 function addPageJumps() {
   const page = $("#page");
-  const heads = [...page.querySelectorAll(":scope > .panel > h2, :scope > section > h2, :scope > .panel > header > h2")].filter(h=>h.textContent.trim());
+  const heads = [...page.querySelectorAll(".page > .panel > h2, .page > section > h2, .page > .panel > header > h2")].filter(h=>h.textContent.trim());
   if (heads.length < 4) return;
   const links = heads.map((h,i)=>{
     h.id ||= "part-"+i+"-"+h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40);
     return '<a href="#'+location.hash.slice(1)+'" data-jump="'+h.id+'">'+h.textContent.trim()+'</a>';
   }).join("");
-  page.querySelector(".page-title").insertAdjacentHTML("afterend",'<nav class="page-jumps" aria-label="On this page"><span>On this page</span>'+links+'</nav>');
+  page.querySelector(".page-head").insertAdjacentHTML("afterend",'<nav class="page-jumps" aria-label="On this page"><span>On this page</span>'+links+'</nav>');
   page.querySelector(".page-jumps").addEventListener("click",event=>{
     const jump = event.target.closest("[data-jump]");
     if (!jump) return;
@@ -169,7 +164,11 @@ function lessonList(category) {
   }).join("")+'</ol>';
 }
 function practice(category) {
-  if (!category) return panel("Quote and line practice",'<p>Write a short analysis of a single quote or line and mark it out of three.</p><a class="primary" href="#quotes">Practise a quote</a>')+panel("Writing practice",'<p>Practise a poetry or set-text response with a timer and word counter.</p><div class="actions"><a class="primary" href="#timed/poetry">Poetry skills</a><a class="secondary" href="#timed/texts">Set-text skills</a><a class="secondary" href="#timed/unseen">Unseen prose</a><a class="secondary" href="#anthology">Songs of Ourselves</a><a class="secondary" href="#mcq">Multiple-choice practice</a></div>')+categoryCards("practice")+panel("Exam-style practice",'<p>Start with a topic quiz, then apply the skill to an original timed prompt or a Cambridge paper from your exam series.</p>'+list([download("timed-practice.txt","Timed practice prompts by topic"),link("#resources","Official past papers and mark schemes")]));
+  // the ways to practise, then the short quizzes on each skill
+  if (!category) return '<div class="ps-cta">'+LitMenu.pick(["#timed","#mcq","#quotes","#cards","#mistakes","../subjects/key-notes/#english-literature"])+'</div>'+
+    panel("Write on one text",'<div class="hm-row">'+[["timed/volume-1","Set poems"],["timed/hullabaloo","Hullabaloo"],["timed/bank-hullabaloo","Hullabaloo, by chapter"],["timed/midsummer","A Midsummer Night’s Dream"],["timed/poetry","Poetry skills"],["timed/unseen","Unseen prose"]].map(([to,name])=>LitLook.chip("#"+to,name)).join("")+'</div>')+
+    '<section class="panel"><h2>Short skills quizzes</h2>'+categoryCards("practice")+'</section>'+
+    panel("On paper",list([download("timed-practice.txt","Timed practice prompts by topic, to print"),link("#resources","Official past papers and mark schemes")]));
   return quizForm(quizzes[category]);
 }
 
@@ -188,12 +187,12 @@ function progress() {
     return prompt && records.length ? [link("#timed/" + id, prompt) + " · " + records.length + " saved"] : [];
   });
   const revisionPanel = revisions.length ? panel("Paragraph revisions",list(revisions)) : "";
-  const count = saved.lessons.length;
+  const course = LitCourse.progress();
   const recallScores = Object.entries(recallTopics).filter(([id])=>saved.scores["recall/"+id]!==undefined);
   const recallPanel = recallScores.length ? panel("Text and poetry recall scores",list(recallScores.map(([id,topic])=>
     link("#mcq/"+id,topic.title)+" · "+saved.scores["recall/"+id]+" / "+topic.questions.length))) : "";
-  const poems = Object.entries(anthologySets).filter(([,set])=>set.years.includes(saved.examYear)).flatMap(([id,set])=>set.poems.map(([author,title],i)=>({key:id+"/"+i,author,title})));
   const mine = typeof poemProgress === "function" ? poemProgress() : {};
+  const poems = Object.entries(anthologySets).filter(([id,set])=>set.years.includes(saved.examYear) && (id==="volume-1" || Object.keys(mine).some(key=>key.startsWith(id+"/")))).flatMap(([id,set])=>set.poems.map(([author,title],i)=>({key:id+"/"+i,author,title})));
   const studied = poems.filter(p=>mine[p.key]);
   const poemPanel = panel("Poems line by line",'<p>'+studied.length+' of '+poems.length+' poems in your anthology studied.</p><progress aria-label="Poems studied" max="'+poems.length+'" value="'+studied.length+'"></progress>'+
     (studied.length?list(studied.map(p=>link("#poem/"+p.key,p.title)+" · "+(mine[p.key].out?"best quiz "+mine[p.key].best+" / "+mine[p.key].out:"quiz not tried yet"))):'<p><a href="#anthology">Open the anthology to start</a>.</p>'));
@@ -201,9 +200,17 @@ function progress() {
   const average = quizzed.length ? Math.round(100*quizzed.reduce((sum,p)=>sum+mine[p.key].best/mine[p.key].out,0)/quizzed.length) : null;
   const stat = (value,label,href) => '<a class="review-stat" href="'+href+'"><b>'+value+'</b><span>'+label+'</span></a>';
   const toFix = window.LitMistakes ? LitMistakes.count() : 0;
-  const stats = '<div class="review-stats">'+stat(toFix,toFix===1?"mistake to fix":"mistakes to fix","#mistakes")+stat(count+"/"+lessons.length,"lessons done","#lessons")+stat(studied.length+"/"+poems.length,"poems studied","#anthology")+
+  const stats = '<div class="review-stats">'+stat(toFix,toFix===1?"mistake to fix":"mistakes to fix","#mistakes")+stat(course.done+"/"+course.total,"lessons done","#course")+stat(studied.length+"/"+poems.length,"poems studied","#anthology")+
     stat(quizzed.length,"poem quizzes taken","#anthology")+stat(average===null?"–":average+"%","average best poem quiz","#anthology")+'</div>';
-  return stats+practicePanel+revisionPanel+recallPanel+poemPanel+panel("Lesson progress",'<p>'+count+' of '+lessons.length+' lessons completed.</p><progress aria-label="Completed lessons" max="'+lessons.length+'" value="'+count+'"></progress>'+ (count?list(saved.lessons.map(id=>lesson(id)).filter(Boolean).map(l=>link("#lesson/"+l[1],l[2]))):'<p><a href="#lessons">Choose a lesson to get started</a>.</p>'))+
+  const topicPanel = panel("Your topics",'<ul class="lit-topics">'+course.topics.map(t=>'<li><a href="#t/'+t.id+'"><b>'+t.name+'</b><span>'+t.done+' / '+t.total+'</span><i style="--w:'+Math.round(t.done/t.total*100)+'%"></i></a>'+
+    (t.next?'<small>'+(t.done?"Next: ":"Start with: ")+link("#l/"+t.next.id,t.next.title)+'</small>':'<small>All done. '+link("#cards/"+t.id,"Go over its flashcards")+'</small>')+'</li>').join("")+'</ul>');
+  const timedStarted = Object.keys(timedDrafts).reverse().flatMap(id=>{
+    const [topic, number] = id.split("/"), q = timedTopics[topic]?.questions[number];
+    return q ? [link("#timed/"+id,q.prompt)] : [];
+  }).slice(0,8);
+  const drafts = [...course.drafts.map(d=>link("#l/"+d.id,d.title)+" · "+d.words+(d.words===1?" word":" words")),...timedStarted];
+  const draftPanel = drafts.length ? panel("Answers you have started",list(drafts)) : "";
+  return stats+topicPanel+draftPanel+practicePanel+revisionPanel+recallPanel+poemPanel+
     panel("Best quiz scores",list(categories.map(c=>link("#practice/"+c.id,c.title)+" · "+(saved.scores[c.id]===undefined?"Awaiting first attempt":saved.scores[c.id]+" / "+quizzes[c.id].length)))+'<p>'+(storageFailed?"Browser storage is unavailable. Progress will last for this session.":"Progress and study activity are stored in this browser.")+'</p><p>Lessons opened: '+(saved.activity.lessonViews||0)+' · Quizzes submitted: '+(saved.activity.quizSubmissions||0)+'</p>');
 }
 
@@ -222,18 +229,24 @@ function resources() {
 }
 
 const descriptions = {
-  syllabus:"Find the assessment route and official syllabus for Literature in English (0475) and your exam year.",
+  syllabus:"The papers for your exam year, what they ask, and Cambridge’s own files.",
+  anthology:"Every set poem. Open one to read it a few lines at a time, with the meaning, methods and themes.",
+  texts:"The novel and the play: every chapter and scene, the key moments and practice questions.",
+  mcq:"Quick recall on the poems, the novel, the play and the techniques. Misses go to Mistakes to fix.",
+  skills:"Poetry, prose, drama and unseen texts, one skill at a time.",
   lessons:"Study a skill, read a worked example and try it yourself.",
-  timed:"Choose a poetry or set-text question and write a timed response. Check your exam-year syllabus for your set texts.",
-  quotes:"Analyse one detail at a time and check your evidence, explanation and interpretation.",
-  practice:"Answer topic questions and get feedback as soon as you submit.",
-  reference:"Look up literary techniques, analytical vocabulary and structures for different essay tasks.",
-  writing:"See how a task becomes a structured response, then use a template to draft your own.",
-  strategies:"Make a revision plan and practise the decisions you will face under exam conditions.",
-  resources:"Find official exam materials and print study resources for offline revision.",
-  about:"English Study Desk is an independent revision site for students, teachers and families.",
-  progress:"Review your completed lessons and best quiz scores on this device.",
-  mistakes:"Every multiple-choice question you got wrong, in the quizzes, lesson checks and poem quizzes. Get one right and it leaves the list."
+  timed:"Choose a question, write against the clock, then mark your answer.",
+  quotes:"One quotation at a time: say what it shows, how, and check.",
+  practice:"Write, recall and fix. Choose one.",
+  reference:"Techniques, words for analysis and paragraph plans to look up.",
+  writing:"Sample answers with why they work, and templates to start your own.",
+  strategies:"What to do before and during the exam.",
+  resources:"Official exam materials, printable study sheets and the glossary.",
+  about:"An independent revision site for students, teachers and families.",
+  progress:"What you have done, topic by topic, and what to open next. Saved on this device.",
+  mistakes:"Every question you got wrong. Get one right and it leaves the list.",
+  videos:"A film for every chapter of the novel and every scene of the play. Work through them in order.",
+  "history-settings":"Your exam year, text size and colours. Saved on this device."
 };
 const views = {
   syllabus,
@@ -264,6 +277,9 @@ const views = {
   about:() => panel("About the study desk",'<p>English Study Desk was created as an independent, self-paced resource for Literature in English (0475). Cambridge International provides the official syllabus, specimen papers and mark schemes linked here.</p>')+panel("Share feedback",'<p>Prepare a feedback draft to share with a teacher or the person who gave you this site link.</p><p>Questions, ideas or a mistake to report? '+link("https://docs.google.com/forms/d/e/1FAIpQLSf57McBEJnYkM99qsrUHeWS54umPlMcRUQtXr7GAxyG388Tew/viewform","Send feedback with the Literature in English contact form")+'</p><p>'+link("https://www.youtube.com/@CambridgeInt","Cambridge International on YouTube")+'</p>')
 };
 
+const pictures = {syllabus:"exam",anthology:["v1-9","v1-14","v1-5"],texts:["hb-2","md-3"],mcq:"practise",skills:"unseen",lessons:"more",timed:"exam",quotes:"quotes",practice:"practise",reference:"more",writing:"essays",strategies:"exam",resources:"more",about:"more",progress:"mistakes",mistakes:"mistakes",videos:"film","history-settings":"more"};
+const textPictures = {hullabaloo:"novel",midsummer:"play"};
+
 function updateExamYear(event) {
   saved.examYear = Number(event.target.value);
   persist();
@@ -277,6 +293,7 @@ function render() {
   const [raw, sub, detail] = location.hash.slice(1).split("/");
   if (typeof LitCourse === "object" && LitCourse.render(raw, sub, detail)) return;
   const route = raw === "lesson" && lesson(sub) ? "lesson" : Object.hasOwn(titles,raw) ? raw : "home";
+  if (route === "home") return void LitCourse.render("home");   // an address the site does not know
   const currentLesson = route === "lesson" ? lesson(sub) : null;
   const category = ["practice","lessons"].includes(route) ? cat(sub) : null;
   const guide = route === "texts" && Object.hasOwn(setTextGuides, sub) ? setTextGuides[sub] : null;
@@ -284,40 +301,24 @@ function render() {
   const videoTitle = route === "video" && typeof LitVideo === "object" ? LitVideo.titleFor(sub, Number(detail)) : null;
   if (route === "video" && !videoTitle) { location.replace("#videos"); return; }
   const title = currentLesson?.[2] || category?.title || guide?.title || poemEntry?.poem[1] || videoTitle || titles[route];
-  document.title = route==="home" ? "Literature Desk · IGCSE Literature in English (0475) | Fresh" : title+" | Literature Desk";
-  document.querySelectorAll(".nav nav a").forEach(a=>{
-    if (a.hash==="#"+(route==="lesson"?"lessons":route==="video"?"videos":["timed","quotes"].includes(route)?"practice":route)) a.setAttribute("aria-current","page");
-    else a.removeAttribute("aria-current");
-  });
-  // On narrow screens, slide the section strip so the current tab is in view.
-  setTimeout(()=>{
-    const strip = document.querySelector("nav.gallery-links");
-    const on = strip?.querySelector(route === "poem" ? 'a[href="#anthology"]' : route === "video" ? 'a[href="#videos"]' : 'a[aria-current="page"]');
-    if (strip && on && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = on.offsetLeft - strip.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
-  }, 80);
-  document.body.dataset.litRoute = route; // lets CSS mark Anthology as the current tab on poem pages
-  $("#home").hidden = route !== "home";
-  $("#page").hidden = route === "home";
-  $("#home-progress").textContent = saved.lessons.length ? saved.lessons.length+" of "+lessons.length+" lessons completed." : "Your lesson and quiz progress will appear here.";
-  const lastPoem = typeof poemProgress === "function" ? Object.entries(poemProgress()).filter(([,mine])=>mine.seen).sort((a,b)=>b[1].seen-a[1].seen)[0] : null;
-  const lastEntry = lastPoem && anthologySets[lastPoem[0].split("/")[0]]?.poems[lastPoem[0].split("/")[1]];
-  const resume = $("#lit-resume");
-  if (resume) {
-    resume.hidden = !lastEntry;
-    if (lastEntry) { resume.href = "#poem/"+lastPoem[0]; resume.querySelector("b").textContent = lastEntry[1]+" · "+lastEntry[0]; }
-  }
+  document.title = title+" | Literature Desk";
+  document.body.dataset.litRoute = route;
+  $("#page").hidden = false;
+  $("#history-settings").hidden = route !== "history-settings";
   $("#home-exam-year").innerHTML = examYearPicker();
   $("#home-exam-year .exam-year").onchange = updateExamYear;
-  updateResume();
-  if (route === "home") return;
-  const trail = currentLesson
-    ? " / "+link("#lessons","Lessons")+" / "+link("#lessons/"+currentLesson[0],cat(currentLesson[0]).title)
-    : category || guide ? " / "+link("#"+route,titles[route])
-    : route === "poem" ? " / "+link("#anthology",titles.anthology)
-    : route === "video" ? " / "+link("#videos",titles.videos)+" / "+link("#texts/"+sub,setTextGuides[sub].title) : "";
+  const text = textPictures[sub], shown = title.replace(/&/g,"&amp;");
+  const trail = currentLesson ? [["#course/skills","Unseen & essays"]]
+    : category || guide ? [["#"+route,titles[route]]]
+    : route === "poem" ? [["#course/poetry","Poetry"],["#anthology",titles.anthology]]
+    : route === "video" ? [["#videos",titles.videos],["#texts/"+sub,setTextGuides[sub].title]] : [];
   if (currentLesson) count("lessonViews");
-  $("#page").innerHTML = '<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1>'+(guide || ["poem","video","videos"].includes(route) ? '' : '<p class="intro">'+(descriptions[route] || '')+'</p>')+
-    (currentLesson ? lessonView(sub) : route === "poem" ? poemLinesView(sub, detail) : route === "videos" ? LitVideo.hub() : route === "video" ? LitVideo.lessonView(sub, Number(detail)) : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id));
+  const head = LitLook.head({crumbs:[["#course","Literature"],...trail,["",title]],title:shown,
+    text:guide || poemEntry || category || route === "video" ? "" : descriptions[route] || "",
+    pic:poemEntry ? LitLook.lessonPlate({"volume-1":"v1-","volume-2-part-3":"v2-","volume-3":"v3-"}[sub]+Number(detail)) : route === "video" ? "film" : ["texts","timed","mcq"].includes(route) && text || pictures[route] || "",
+    kicker:poemEntry ? poemEntry.poem[0] : guide ? textLibrary[sub].author : route === "video" ? setTextGuides[sub].title : ""});
+  const body = currentLesson ? lessonView(sub) : route === "poem" ? poemLinesView(sub, detail) : route === "videos" ? LitVideo.hub(sub) : route === "video" ? LitVideo.lessonView(sub, Number(detail)) : route === "history-settings" ? "" : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id);
+  $("#page").innerHTML = '<div class="page">'+head+body+'</div>';
   if (currentLesson) wireLessonCheck(sub);
   if (currentLesson) $("#complete").onclick = () => {
     saved.lessons.push(sub);
@@ -362,13 +363,17 @@ async function wireQuiz(category,questions = quizzes[category]) {
       }
       const response = $("#feedback-"+i);
       response.dataset.result = right ? "correct" : "incorrect";
-      response.textContent = (right ? "Correct. " : "Incorrect. Correct answer: "+options[correct]+" — ") + explanation;
+      response.textContent = (right ? "Correct. " : "Incorrect. Correct answer: "+options[correct]+" ") + explanation;
+      response.parentNode.querySelectorAll(".choice").forEach((label,j)=>{ if (j === correct) label.dataset.result = "right"; else if (answer !== null && j === Number(answer)) label.dataset.result = "wrong"; else delete label.dataset.result; });
     });
     saved.scores[category] = Math.max(saved.scores[category] || 0,score);
     count("quizSubmissions");
     $("#quiz-result").textContent = "You scored "+score+" out of "+questions.length+". "+(storageFailed?"Score saved for this session.":"Your best score is saved.");
   };
+  // a new answer to a marked question takes its marks away until it is checked again
+  form.onchange = event => event.target.closest("fieldset")?.querySelectorAll(".choice").forEach(label => delete label.dataset.result);
   form.onreset = () => {
+    form.querySelectorAll(".choice").forEach(label => delete label.dataset.result);
     form.querySelectorAll(".feedback").forEach(el=>{
       el.textContent="";
       delete el.dataset.result;
@@ -379,7 +384,7 @@ async function wireQuiz(category,questions = quizzes[category]) {
 const search = $("#search");
 const dialog = $("#search-dialog");
 const index = [
-  ...Object.entries(titles).filter(([id])=>id!=="poem").map(([id,title])=>[id,title,descriptions[id]||""]),
+  ...Object.entries(titles).filter(([id])=>!["poem","home","video"].includes(id)).map(([id,title])=>[id,title,descriptions[id]||""]),
   ...Object.keys(textLibrary).map(id=>["texts/"+id,timedTopics[id].title,textLibrary[id].author+" plot characters themes chapters scenes analysis video"]),
   ...Object.entries(anthologySets).flatMap(([id,set])=>set.poems.map(([author,title],i)=>["poem/"+id+"/"+i,title+" · line by line",author+" Songs of Ourselves "+set.title+" poem notes analysis"])),
   ["mcq/bank","Literature question bank","Multiple-choice poetry prose drama unseen"],
@@ -411,6 +416,6 @@ window.addEventListener("hashchange",()=>{
   if (location.hash === "#main") return;
   render();
   window.scrollTo(0,0);
-  ($("#page").hidden ? $("#main") : $(".page-title"))?.focus({preventScroll:true});
+  ($(".page-title") || $("#main"))?.focus({preventScroll:true});
 });
 literatureSectionBank.then(render, render);

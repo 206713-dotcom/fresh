@@ -15,6 +15,7 @@ const chapterExtensions={
  ensemble:{terms:['heterophony','rāga','tāla','ālāp','jor','jhālā','gat','maqām','taksīm','drone'],tip:'Describe the role before guessing the instrument. Ask which instrument carries melody, repeats a drone, or marks a rhythmic cycle.',challenge:'Compare the Hindustani and sizhu simulations. Which one separates drone and melody, and which illustrates variants of a shared tune?',link:['ensembles','Mix the small ensembles']},
  screen:{terms:['leitmotif','diegetic','ostinato','vertical layering','horizontal resequencing','timbre'],tip:'Name a feature and its effect. “A repeated low string figure increases tension” is stronger than “the music is dramatic.”',challenge:'Imagine the same character arriving in a different mood. Change one element of their theme and explain why it fits the new scene.',link:['examcoach','Practise a longer description']}
 };
+// the notes of a chapter, one section for each part, and the exam skill that goes with them
 function studyCards(lesson){
  const extension=chapterExtensions[lesson.id];
  const terms=[...extension.terms].sort((a,b)=>b.length-a.length).map(word=>word.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&'));
@@ -29,7 +30,6 @@ function studyCards(lesson){
   for(let i=0;i<sentences.length;i+=2)chunks.push(sentences.slice(i,i+2).join(' '));
   return chunks.map(chunk=>'<p>'+highlight(chunk)+'</p>').join('');
  }
- return '<section class="study-outline"><h2>In this chapter</h2><div class="study-jumps">'+lesson.cards.map(([title],i)=>'<button class="secondary" data-study-jump="lesson-section-'+i+'">'+htmlEscape(title)+'</button>').join('')+'</div></section>'+
-  '<div class="study-notes">'+lesson.cards.map(([title,body],i)=>'<section class="panel study-note" id="lesson-section-'+i+'" tabindex="-1"><h2>'+htmlEscape(title)+'</h2>'+sections(body)+'</section>').join('')+'</div>'+
-  '<section class="study-apply"><div><p class="eyebrow">Write it like an examiner</p><h2>What to listen or look for</h2><p>'+htmlEscape(extension.tip)+'</p></div><div><p class="eyebrow">Try it</p><p>'+htmlEscape(extension.challenge)+'</p><a href="#'+extension.link[0]+'">'+extension.link[1]+'</a></div></section>';
+ return {notes:lesson.cards.map(([title,body],i)=>'<section class="panel study-note" id="lesson-section-'+i+'"><h2>'+htmlEscape(title)+'</h2>'+sections(body)+'</section>'),
+  apply:'<section class="study-apply"><div><p class="eyebrow">Write it like an examiner</p><h2>What to listen or look for</h2><p>'+htmlEscape(extension.tip)+'</p></div><div><p class="eyebrow">Try it</p><p>'+htmlEscape(extension.challenge)+'</p><a href="#'+extension.link[0]+'">'+extension.link[1]+'</a></div></section>'};
 }

@@ -2,7 +2,7 @@
 // same thing (one drawing, kept in one place: subjects/coordinated-science/diagrams-bio.js).
 // lessons: the Biology lessons each one belongs in; replaces: the older Biology labelled diagrams (gis-diagrams.js)
 // it stands in for in those lessons (they stay on the Diagrams page for labelling practice).
-import {BIO_DG} from '../../../coordinated-science/diagrams-bio.js?v=2';
+import {BIO_DG} from '../../../coordinated-science/diagrams-bio.js?v=3';
 
 const USE = {
   'B1.1': [['lesson-t01', 'lesson-t01-detail-life', 'lesson-t01-batch-life-processes', 'lesson-t01-batch-metabolism']],

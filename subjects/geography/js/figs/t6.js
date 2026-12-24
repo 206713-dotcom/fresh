@@ -25,11 +25,11 @@
       const P = a => a.map(q => [X(q[0]), Y(q[1])]);
       f.path(f.smooth(P(proj)), { stroke: C.teal, 'stroke-width': 2.4, 'stroke-dasharray': '6 6' });
       f.path(f.smooth(P(past)), { stroke: C.teal, 'stroke-width': 3 });
-      f.label(X(1720), Y(0.66), 'Slow growth', { at: [100, 238], al: 'start', d: 'for most of history high death rates almost cancelled out high birth rates, so the population grew very slowly.' });
-      f.label(X(1800), Y(1), '1 bn by 1800', { at: [X(1800), 158], al: 'middle', d: 'the world reached about 1 billion people around 1800.' });
+      f.label(X(1720), Y(0.66), 'Slow growth', { at: [100, 204], al: 'start', d: 'for most of history high death rates almost cancelled out high birth rates, so the population grew very slowly.' });
+      f.label(X(1800), Y(1), '1 bn by 1800', { at: [216, 230], al: 'start', d: 'the world reached about 1 billion people around 1800.' });
       f.label(X(1927), Y(2), '2 bn by 1930', { at: [420, 254], al: 'start', d: 'about 2 billion in the late 1920s: the second billion took only about 130 years.' });
-      f.label(X(1970), Y(3.7), 'Population explosion', { at: [376, 196], al: 'end', d: 'the very rapid rise in the 20th century, caused mainly by falling death rates while birth rates stayed high.' });
-      f.label(X(2011), Y(7), '7 bn in 2011', { at: [468, 150], al: 'end', d: 'the UN estimates the world passed 7 billion in 2011.' });
+      f.label(X(1970), Y(3.7), 'Population explosion', { at: [376, 170], al: 'end', d: 'the very rapid rise in the 20th century, caused mainly by falling death rates while birth rates stayed high.' });
+      f.label(X(2011), Y(7), '7 bn in 2011', { at: [504, 160], al: 'start', d: 'the UN estimates the world passed 7 billion in 2011.' });
       f.label(X(2022), Y(8), '8 bn in 2022', { at: [482, 102], al: 'end', d: 'the UN estimates the world passed 8 billion in November 2022.' });
       f.label(X(2075), Y(10.25), 'UN projection', { at: [598, 22], al: 'end', d: 'growth is expected to slow and level off at around 10 billion later this century. It is an estimate that depends on how fast fertility falls.' });
     }
@@ -165,7 +165,7 @@
       f.label(X(0.3), Y(BR(0.3)), 'Birth rate', { at: [X(0.3) + 30, 76], al: 'start', d: 'live births per 1,000 people a year. It stays high in stage 2 and falls in stage 3.', col: C.teal });
       f.label(X(0.27), Y(DR(0.27)), 'Death rate', { at: [X(0.2), 226], al: 'start', d: 'deaths per 1,000 people a year. It falls first, in stage 2, with better food, water, sanitation and medicine.', col: C.warm });
       f.label(X(0.5), Y(26), 'Natural increase', { dot: false, cls: 'sm', d: 'the gap between the birth rate and the death rate. The wider the gap, the faster the population grows.' });
-      f.label(X(0.8), PY(PP[Math.round(0.8 * N)]), 'Total population', { at: [X(0.66), 38], al: 'middle', d: 'small in stage 1, it grows rapidly in stages 2 and 3, levels off in stage 4 and starts to fall in stage 5.' });
+      f.label(X(0.8), PY(PP[Math.round(0.8 * N)]), 'Total population', { at: [X(0.73), 38], al: 'middle', d: 'small in stage 1, it grows rapidly in stages 2 and 3, levels off in stage 4 and starts to fall in stage 5.' });
       const cx = 552, top = 64, bh = 23, hw = 66;
       f.text(cx, top - 16, 'Pyramid shape', { cls: 'sm b', al: 'middle' });
       f.line(cx, top - 4, cx, top + bh * 8 + 2, { stroke: C.line, 'stroke-width': 1 });

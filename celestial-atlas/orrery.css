@@ -1,0 +1,133 @@
+/* Full-width orbit map */
+.map-chrome,.map-timeline{display:none}
+.space-site #app[data-scene=solar]:has(.solar-ui[data-view=overview]) #exploration-page{
+ position:relative;isolation:isolate;height:calc(100svh - 80px);min-height:530px;padding:0;overflow:hidden
+}
+#app[data-scene=solar]:has(.solar-ui[data-view=overview]) #viewport,
+#app[data-scene=solar] .solar-ui[data-view=overview]{
+ position:absolute;inset:0;margin:0;padding:0;width:100%;height:100%;max-height:none
+}
+#app[data-scene=solar]:has(.solar-ui[data-view=overview]) .scene-vignette{
+ position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(145deg,var(--bg),transparent 32%),linear-gradient(0deg,var(--bg),transparent 22%)
+}
+#app[data-scene=solar]:has(.solar-ui[data-view=overview]) .viewport-toolbar,
+#app .solar-ui[data-view=overview] :is(.solar-intro,.solar-status,.solar-breadcrumb,.reading-toggle),
+#app .solar-ui[data-view=overview]:not(.map-guide) :is(.solar-desk,.map-close),
+#app.focus .solar-ui[data-view=overview] :is(.solar-clock,.solar-labels,.map-chrome){display:none!important}
+#app .solar-ui[data-view=overview] .map-chrome{display:block;pointer-events:none}
+.map-id{position:absolute;left:4%;top:5%}
+#app .map-id h1{font:500 clamp(45px,4.5vw,94px)/1.08 var(--sans);letter-spacing:-.061em;color:var(--text);margin:.24em 0 .42em -.04em}
+#app .map-id .planet-kicker{font:600 12px var(--sans);letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+#app .map-views{display:flex;align-items:center;width:max-content;gap:3px;border-radius:40px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 73%,transparent);padding:4px;backdrop-filter:blur(10px)}
+#app .map-chrome button,#app .map-timeline button{line-height:1.3;color:var(--muted);font:500 14px var(--sans);display:flex;align-items:center;justify-content:center;gap:9px}
+#app .map-views button{border-radius:34px;padding:9px 16px}
+#app .map-views button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+#app .map-chrome button:hover,#app .map-timeline button:hover{color:var(--gold)}
+#app .map-tools{position:absolute;right:4%;top:5%;display:grid;justify-items:end;gap:10px}
+#app .map-tools button,#app .map-chrome .to-planet,#app .map-timeline button{
+ border:1px solid var(--line);height:44px;min-width:44px;background:color-mix(in srgb,var(--bg) 78%,transparent);border-radius:36px;color:var(--text);backdrop-filter:blur(10px)
+}
+#app .map-tools button:first-child{padding:0 17px;margin-bottom:9px}
+#app .map-tools [aria-expanded=true],#app .map-timeline [aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#app .map-chrome .to-planet{position:absolute;left:4%;bottom:122px;padding:0 18px}
+#app .map-hint{position:absolute;bottom:135px;right:4%;font:400 14px var(--sans);color:var(--muted)}
+#app .map-options{position:absolute;top:calc(5% + 54px);right:4%;width:min(320px,91vw);z-index:5;max-height:calc(95% - 76px);overflow:auto;pointer-events:auto;border-radius:18px;background:var(--desk,var(--panel));border:1px solid var(--line);padding:20px 22px;backdrop-filter:blur(22px)}
+#app .map-options :is(label,header){display:flex;justify-content:space-between;align-items:center;font:500 15px var(--sans);padding:7px 0}
+#app .map-options header{font-size:19px;border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:10px}
+#app .map-options input{width:18px;height:18px;accent-color:var(--gold)}
+#app .map-options p{font:400 14px/1.45 var(--sans);color:var(--muted);margin:14px 0}
+#app .map-options button[data-map=science]{color:var(--gold)}
+#app .solar-ui.map-guide[data-view=overview] .solar-desk{position:absolute;z-index:6;right:3%;top:22px;bottom:108px;width:min(385px,94vw);overflow:auto;margin:0;padding:30px 22px 18px}
+#app .map-chrome .map-close{z-index:7;position:absolute;right:calc(3% + 9px);top:30px;width:32px;height:32px;font-size:24px;background:var(--panel);border-radius:50%}
+#app .map-options header button{font-size:22px}
+#app .solar-ui[data-view=overview] .solar-object-label{
+ padding:3px 6px;gap:0;background:transparent;backdrop-filter:none;border:0;box-shadow:none;color:var(--text);font:500 14px var(--sans);text-shadow:0 1px 5px var(--bg),0 0 8px var(--bg),0 0 3px var(--bg)
+}
+#app .solar-ui[data-view=overview] .solar-object-label:hover{color:var(--gold);text-decoration:underline}
+#app .solar-ui[data-view=overview] .solar-object-label i{display:none}
+#app .solar-ui[data-view=overview] .solar-clock{
+ position:absolute;inset:auto 0 0;min-height:92px;width:100%;padding:12px 4%;display:flex;gap:22px;align-items:center;justify-content:flex-start;pointer-events:auto;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px)
+}
+#app .solar-ui[data-view=overview] .solar-clock :is(select,input[type=date]){
+ color:var(--text);font:500 15px var(--sans);border:0;padding:0;letter-spacing:0;min-width:124px;max-width:145px;cursor:pointer
+}
+#app .solar-ui[data-view=overview] .solar-clock label,#app .solar-ui[data-view=overview] .solar-scale-note{font:550 11px/1.35 var(--sans);color:var(--muted);letter-spacing:.085em}
+#app .solar-ui[data-view=overview] .solar-scale-note{max-width:155px;white-space:normal}
+#app .solar-scale-note small{display:none}
+#app .solar-ui[data-view=overview] .map-timeline{display:flex;gap:22px;align-items:center;flex:1}
+#app .map-timeline>div:first-child{display:flex;align-items:center;gap:7px}
+#app .map-timeline button{height:36px;min-width:36px;font-size:13px}
+#app .map-timeline button+button{padding-inline:14px}
+#app .map-timeline svg{width:16px;height:16px}
+#app .map-scrub{flex:1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:12px}
+#app .map-scrub input{appearance:none;height:4px;border:0;background:linear-gradient(90deg,var(--gold) var(--pct),var(--line) var(--pct));width:100%;margin:10px 0;padding:0;cursor:pointer;accent-color:var(--gold)}
+@media(max-width:1100px){#app .solar-ui[data-view=overview] .solar-scale-note{display:none}}
+@media(max-width:760px){
+ .space-site #app[data-scene=solar]:has(.solar-ui[data-view=overview]) #exploration-page{height:calc(100svh - 104px)}
+ #app .map-id{top:18px;left:5%}
+ #app .map-id h1{font-size:32px;margin-top:0}
+ #app .map-id .planet-kicker,#app .map-hint,#app .map-tools span{display:none}
+ #app .map-views button{padding:6px 12px;font-size:13px}
+ #app .map-tools{top:16px;right:4%;gap:6px}
+ #app .map-tools button,#app .map-tools button:first-child{height:36px;min-width:36px;padding:0;margin-bottom:0}
+ #app .solar-ui[data-view=overview] .solar-object-label{font-size:12px;padding:3px}
+ #app .solar-ui[data-view=overview] .solar-clock{display:grid;grid-template-columns:38px 1fr 1fr;gap:6px 12px;padding:10px 4%;min-height:116px}
+ #app .solar-ui[data-view=overview] .map-timeline{grid-column:1/-1;gap:12px}
+ #app .map-scrub{font-size:10px}
+ #app .map-scrub span:nth-child(3),#app .map-scrub span:nth-child(5){display:none}
+ #app .solar-ui[data-view=overview] .solar-clock :is(select,input[type=date]){font-size:13px;min-width:103px;max-width:122px}
+ #app .map-chrome .to-planet{height:34px;font-size:13px;bottom:133px;padding:0 12px}
+ #app .solar-ui[data-view=overview] .solar-scale-note{display:block;position:absolute;bottom:13px;right:5%;top:auto;transform:translateY(-110px);max-width:135px;letter-spacing:.025em;font-size:10px;text-align:right}
+ #app .solar-ui[data-view=overview] .solar-labels{display:block}
+}
+
+
+#app .map-views button[aria-pressed=true]:hover{color:var(--bg)}
+@media(max-width:760px){
+ #app[data-scene=solar]:not(.portraits) .solar-ui[data-view=overview] .solar-clock{min-height:116px;height:auto;padding:9px 4%}
+}
+
+#app .map-timeline .map-scrub{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;text-align:center}
+#app .map-timeline .map-scrub input{grid-column:1/-1;width:100%!important;min-width:0}
+#app .map-timeline .map-scrub span:first-of-type{text-align:left}
+#app .map-timeline .map-scrub span:last-of-type{text-align:right}
+#app .lens-settings .moon-toggle{display:flex;gap:10px;align-items:center;justify-content:flex-start}
+#app .lens-settings .moon-toggle[hidden],#app .moon-note:empty{display:none}
+#app .moon-note{font:400 14px/1.5 var(--sans);color:var(--muted)}
+#app .lens-settings{max-height:calc(100% - 28px);overflow:auto}
+@media(max-width:760px){#app .map-timeline .map-scrub{grid-template-columns:repeat(4,1fr)}}
+
+#app .lunar-control{display:none}
+#app[data-scene=solar] .solar-ui.has-moons[data-view=body]:not([data-depth=inside]) .solar-clock>:not(.lunar-control){display:none!important}
+#app[data-scene=solar] .solar-ui.has-moons[data-view=body]:not([data-depth=inside]) .lunar-control{
+ display:flex;align-items:center;gap:20px;width:100%;font:500 15px/1.35 var(--sans);pointer-events:auto
+}
+#app .lunar-control small,#app .lunar-control span{display:block;font:500 12px/1.45 var(--sans);color:var(--muted)}
+#app .lunar-control output{display:block;min-width:100px;font-variant-numeric:tabular-nums}
+#app .lunar-control .lunar-seek{flex:1}
+#app .lunar-control input{display:block;padding:0;width:100%;height:22px;accent-color:var(--accent);cursor:ew-resize}
+#app .lunar-control .lunar-restart{color:inherit;background:none;border:1px solid var(--line);font-size:19px}
+@media(max-width:760px){
+ #app[data-scene=solar] .solar-ui.has-moons[data-view=body]:not([data-depth=inside]) .lunar-control{display:grid;grid-template-columns:auto 1fr auto auto;gap:5px 10px}
+ #app .solar-ui.has-moons[data-view=body]:not([data-depth=inside]) .solar-clock{height:106px;padding:8px 16px}
+ #app .lunar-control .lunar-seek{grid-area:2/1/3/5}
+ #app .solar-ui[data-view=body][data-depth=moons] .solar-labels{display:block}
+}
+
+#app .lunar-control .lunar-play{background:var(--gold);color:var(--bg);border-radius:100%;width:38px;height:38px}
+#app .lunar-control .lunar-seek input{margin:0;accent-color:var(--gold)}
+.atlas-search{border:1px solid var(--line);padding:0;width:min(560px,92vw);border-radius:22px;background:var(--bg);color:var(--text);box-shadow:0 25px 100px #0007;overflow:hidden}
+.atlas-search::backdrop{background:#02070db5;backdrop-filter:blur(7px)}
+.atlas-search header{display:flex;align-items:center;padding:18px 22px;gap:12px;border-bottom:1px solid var(--line)}
+.atlas-search input{min-width:0;flex:1;border:none;outline:none;background:transparent;color:inherit;font:500 clamp(15px,3.4vw,19px) var(--sans)}
+.atlas-search header button{font:400 26px var(--sans);width:34px;height:34px;color:var(--muted);border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer}
+.atlas-list{max-height:min(55dvh,470px);padding:10px;overflow:auto;overscroll-behavior:contain;font:500 15px/1.5 var(--sans)}
+.atlas-list button{display:flex;align-items:center;gap:14px;padding:12px 14px;width:100%;border:none;border-radius:12px;background:none;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.atlas-list button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--gold) 13%,transparent);outline:none;color:var(--gold)}
+.atlas-list img,.atlas-list i{width:34px;height:34px;flex-shrink:0;object-fit:contain;font:normal 24px/34px var(--sans);text-align:center;color:var(--gold)}
+.atlas-list small{margin-left:auto;color:var(--muted);font-weight:400;text-align:right}
+@media(max-width:440px){.atlas-list button{gap:9px;padding:10px 6px}.atlas-list small{font-size:11px}.atlas-search header{padding:12px}}
+
+
+#app .solar-ui .solar-clock .lunar-control .lunar-seek input[type=range]{width:100%!important;max-width:none;min-width:0}
+#app .solar-ui[data-view=overview].map-guide .solar-desk{padding-top:40px}

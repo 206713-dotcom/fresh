@@ -13,7 +13,7 @@ test('every practice task has a unique ID, known paper and consistent mark alloc
   // the ids the Fresh Planner and older links open
   for (const id of ['comprehension', 'summary', 'language', 'extended', 'directed', 'evaluation', 'descriptive', 'narrative'])
     assert.ok(tasks.some(task => task.id === id), id);
-  assert.equal(tasks.filter(task => task.marks === 40).length, 8);
+  assert.equal(tasks.filter(task => task.marks === 40).length, 16);
 });
 
 test('the Practice Desk bank passes its own check (marks, quotations, model answers, point-spotting)', async () => {
@@ -154,7 +154,7 @@ test('generated English passages have enough material for multi-point analysis',
 test('every Question 1 task has short parts that total 20 marks, each with a model answer', async () => {
   const { TASKS } = await import('../subjects/english/desk-bank.mjs');
   const bank = TASKS.filter(task => task.part === 'p1q1');
-  assert.ok(bank.length >= 3);
+  assert.ok(bank.length >= 6);
   for (const task of bank) {
     assert.equal(task.parts.reduce((total, part) => total + part.m, 0), 20);
     assert.ok(task.parts.every(part => part.a && part.pts.length >= part.m));

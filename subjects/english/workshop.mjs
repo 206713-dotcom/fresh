@@ -109,7 +109,7 @@ export function setupWorkshop(read, write) {
     if (step === 'compare') {
       get('map-your-draft').textContent = draft.value.trim() ? 'Your revision: ' + draft.value.trim() : 'Write a revision to compare it here.';
     }
-    if (focus) get('map-' + step).querySelector('h3').focus();
+    if (focus) get('map-' + step).querySelector('[tabindex]').focus();
   }
 
   for (const button of steps) {

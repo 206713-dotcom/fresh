@@ -1,5 +1,5 @@
 import { chooseDifferent, groupedQuestions, setupClearWriting, setupNewQuestion } from './question-controls.mjs?v=question-bank';
-import { countWords, tasks } from './practice.mjs?v=desk-1';
+import { countWords, tasks } from './practice.mjs?v=desk-2';
 import { labPassages, notebookExercises } from './tool-questions.mjs?v=question-bank';
 
 const objectives = [
@@ -14,6 +14,9 @@ const objectives = [
   ['W4','Adapt language to purpose and audience','directed'],
   ['W5','Use accurate spelling, punctuation and grammar','narrative'],
 ];
+
+// each objective's object and colour: those of the question part that tests it most
+const OBJECTIVE_ART = {R1:['p1q1','mag'],R2:['p1q2b','specs'],R3:['p2q1a','ab'],R4:['p1q3d','high'],R5:['p1q2a','scis'],W1:['p2narr','book'],W2:['p2desc','window'],W3:['p1q3abc','type'],W4:['p2q1b','mic'],W5:['spag','ink']};
 
 const get = id => document.getElementById(id);
 const element = (tag, text) => {
@@ -432,6 +435,10 @@ export function setupLearningTools({ read, write }) {
     link.href = 'english/desk.html#t/' + encodeURIComponent(exercise);
     link.setAttribute('aria-label','Practise ' + title.toLowerCase());
     const row = document.createElement('div');
+    const [part, art] = OBJECTIVE_ART[id];
+    row.className = 'panel';
+    row.dataset.part = part;
+    row.innerHTML = window.EnglishArt?.pic(art) ?? '';
     row.append(box,label,link);
     get('objectives').append(row);
   }

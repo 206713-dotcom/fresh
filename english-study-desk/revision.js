@@ -330,7 +330,7 @@ function anthologyView() {
   ${selections.map(([id,selection])=>`<section class="anthology-volume" data-volume="${id}">
     <header><h2>${selection.title}</h2>${link("#mcq/"+id,"Poet and title quiz")}</header>
     <ul class="poem-cards">
-      ${selection.poems.map(([author,title],i)=>`<li><a href="#poem/${id}/${i}"><strong>${title}</strong><span>${author}</span><small>${poemCardStatus(id+"/"+i)}<span aria-hidden="true">→</span></small></a><a class="poem-card-essay" href="#timed/${id}/${i}" aria-label="Practise an essay on ${title}">Essay</a></li>`).join("")}
+      ${selection.poems.map(([author,title],i)=>`<li><a href="#poem/${id}/${i}">${LitLook.poem(id+"/"+i)}<strong>${title}</strong><span>${author}</span><small>${poemCardStatus(id+"/"+i)}<span aria-hidden="true">→</span></small></a><a class="poem-card-essay" href="#timed/${id}/${i}" aria-label="Practise an essay on ${title}">Essay</a></li>`).join("")}
     </ul>
   </section>`).join("")}`;
 }
@@ -386,7 +386,7 @@ function mcqView(id) {
   if (id==="bank") return '<p>'+link("#mcq","All quiz topics")+'</p>'+mcqBankView();
   if (Object.hasOwn(recallTopics,id)) {
     const topic = recallTopics[id];
-    return '<p>'+link("#mcq","All quiz topics")+'</p><h2>'+topic.title+'</h2>'+quizForm(topic.questions);
+    return '<h2 class="part-head">'+topic.title+'</h2>'+quizForm(topic.questions);
   }
   const bankSections = [
     ["poetry","Poetry","Sound, imagery and form.","blue","book"],
@@ -397,8 +397,8 @@ function mcqView(id) {
     ["technique-meanings","Technique meanings","Match literary terms to their definitions.","green","book"],
   ];
   const cards = bankSections.map(([key,title,description,color,symbol])=>
-    `<a class="card skill-${color}" href="#mcq/bank/${key}"><span class="tile ${color}" aria-hidden="true">${icon(symbol)}</span><h3>${title}</h3><p>${description}</p></a>`);
-  return '<section class="mcq-bank-topics"><h2>Passage and technique banks</h2><div class="cards">'+cards.join("")+'</div></section>'+
-    panel("Text and poetry recall",'<div class="cards recall-cards">'+Object.entries(recallTopics).filter(([key])=>!anthologySets[key] || anthologySets[key].years.includes(saved.examYear)).map(([key,topic])=>'<a class="card" href="#mcq/'+key+'"><h3>'+topic.title+'</h3><p>'+topic.questions.length+' questions</p></a>').join("")+'</div>')+
-    panel("Skills quizzes",list(categories.map(c=>link("#practice/"+c.id,c.title))));
+    `<a class="ps-topic" href="#mcq/bank/${key}" style="--hue:${LitLook.HUE[{poetry:"poems",prose:"novel",drama:"play"}[key] || "essays"]}">${LitLook.qa({poetry:"poems",prose:"novel",drama:"play",unseen:"unseen","technique-lines":"quotes","technique-meanings":"more"}[key])}<b>${title}</b><small>${description}</small></a>`);
+  return '<section class="mcq-bank-topics"><h2 class="part-head">Passages and techniques</h2><div class="ps-topics">'+cards.join("")+'</div></section>'+
+    panel("The poems, the novel and the play",'<div class="hm-row">'+Object.entries(recallTopics).filter(([key])=>!anthologySets[key] || anthologySets[key].years.includes(saved.examYear)).map(([key,topic])=>LitLook.chip("#mcq/"+key,topic.title)).join("")+'</div>')+
+    panel("Skills quizzes",'<div class="hm-row">'+categories.map(c=>LitLook.chip("#practice/"+c.id,c.title)).join("")+'</div>');
 }

@@ -56,11 +56,11 @@
     return { g, w, h };
   }
   function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', wt = 500) {
-    g.fillStyle = col; g.font = `${wt} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y);
+    g.fillStyle = col; g.font = `${wt} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y);
   }
   /* A value label that may sit over a line: the canvas colour behind the glyphs keeps it readable. */
   function txtOn(g, s, x, y, col, px, al = 'center', wt = 700) {
-    g.save(); g.font = `${wt} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle';
+    g.save(); g.font = `${wt} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle';
     g.lineWidth = 3.4; g.lineJoin = 'round'; g.strokeStyle = C.surface; g.strokeText(s, x, y);
     g.fillStyle = col; g.fillText(s, x, y); g.restore();
   }
@@ -69,8 +69,8 @@
   }
   /* Shrink a label until it fits the space it has, so long names never clip on a phone. */
   function fitPx(g, s, maxW, px, wt = 500) {
-    let p = px; g.font = `${wt} ${p}px Jost, system-ui, sans-serif`;
-    while (p > 9 && g.measureText(s).width > maxW) { p -= 0.5; g.font = `${wt} ${p}px Jost, system-ui, sans-serif`; }
+    let p = px; g.font = `${wt} ${Math.max(12, p)}px Jost, system-ui, sans-serif`;
+    while (p > 12 && g.measureText(s).width > maxW) { p -= 0.5; g.font = `${wt} ${Math.max(12, p)}px Jost, system-ui, sans-serif`; }
     return p;
   }
 
@@ -82,7 +82,7 @@
     const padX = 12, topY = 14, baseY = h - 16, bh = (baseY - topY) / 5;
     const pw = small ? w * 0.44 : Math.min(w * 0.42, 260);
     const cx = padX + pw / 2, lx = padX + pw + (small ? 14 : 28);
-    const half = y => (pw / 2) * (baseY - y) / (baseY - topY);
+    const half = y => (pw / 2) * (y - topY) / (baseY - topY);
     /* Draw the selected band last so its outline sits cleanly over its neighbours. */
     const order = [];
     for (let i = 0; i < 5; i++) if (i !== idx) order.push(i);

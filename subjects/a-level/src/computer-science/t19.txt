@@ -1,0 +1,338 @@
+# 19 | A2 | Computational thinking and problem-solving
+
+== 19.1a | Searching, sorting and Big O | Same result, very different speed. (Syllabus 19.1, first part)
+S: Algorithms can be compared by the time and the memory they need as the data grows. Big O gives that growth in a few symbols.
+<<<
+## Binary search
+!def Binary search | Finding an item in an ordered list by comparing with the middle item and throwing away half of the list each time.
+**The list must be in order.**
+```python
+def binary_search(items, wanted):
+    low = 0
+    high = len(items) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if items[mid] == wanted:
+            return mid
+        if items[mid] < wanted:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+```
+A list of 1 000 needs at most **10** looks, and a list of 1 000 000 at most **20**. A linear search could need all of them.
+
+## Insertion sort
+!def Insertion sort | Taking each item in turn and putting it in its right place among those already sorted.
+```python
+def insertion_sort(items):
+    for i in range(1, len(items)):
+        value = items[i]
+        pos = i
+        while pos > 0 and items[pos - 1] > value:
+            items[pos] = items[pos - 1]
+            pos = pos - 1
+        items[pos] = value
+```
+!eg 6 2 9 4: then 2 6 9 4, 2 6 9 4, **2 4 6 9**.
+On a list that is **nearly sorted**, insertion sort is very fast: each item moves only a little. A bubble sort with a "swapped" flag is also fast there. In reverse order both do the most work.
+
+## Big O
+!def Big O notation | A way to describe how the time or memory an algorithm needs grows with the size of the data, n, in the worst case.
+| Order | Name | Example |
+| **O(1)** | constant | read one element of an array, push on a stack |
+| **O(log n)** | logarithmic | binary search |
+| **O(n)** | linear | linear search |
+| **O(n^{2})** | quadratic | bubble sort, insertion sort |
+| **O(2^{n})** | exponential | trying every subset |
+!eg If n doubles: O(1) does not change, O(n) takes twice as long, O(n^{2}) takes **four times** as long.
+**Finding it:** one loop over the data is O(n). A loop inside a loop is O(n^{2}). Halving each time is O(log n). Ignore constants and small terms: 3n^{2} + 5n is O(n^{2}).
+
+## Memory
+Bubble and insertion sorts work inside the array and need only a few extra variables: O(1) extra memory. A recursive algorithm also uses stack space for each call.
+
+## Worked example: binary search
+Find 37 in: 4, 9, 15, 22, 31, 37, 45, 58, 63 (positions 1 to 9).
+| Low | High | Middle | Value | Next |
+| 1 | 9 | 5 | 31 | 37 is larger, so Low = 6 |
+| 6 | 9 | 7 | 45 | 37 is smaller, so High = 6 |
+| 6 | 6 | 6 | **37** | found |
+Three looks, not six. If Low becomes greater than High, the item is **not there**.
+
+## Feeling Big O
+| n | log₂n | n | n² |
+| 10 | 3 | 10 | 100 |
+| 1000 | 10 | 1000 | 1 000 000 |
+| 1 000 000 | 20 | 1 000 000 | 10¹² |
+For a million items, a linear search may take a million looks, and a binary search takes 20.
+Insertion sort is O(n²) at worst, but O(**n**) on a list that is **already almost in order**.
+>>>
+W: Binary search needs an ordered list. If it is not sorted, the answer may be wrong.
+W: Big O says how time grows. It does not give a time in seconds.
+W: After a comparison, use mid + 1 or mid − 1. Using mid can loop for ever.
+M: Condition for binary search :: the data must be **in order**
+M: Why insertion sort is good for nearly sorted data :: **few comparisons and moves** are needed for each item
+M: O(log n) :: the time grows **slowly**, as the list is **halved** each time
+C: How many looks at most does a binary search of 500 items need? | 500 | 250 | *9 | 22 | 2 to the power 9 is 512.
+C: An O(n²) sort takes 3 s for 10 000 items. About how long for 20 000? | 6 s | 9 s | *12 s | 3 s | Four times as long.
+C: Two loops, one after the other, each run n times. What is the order? | O(n²) | *O(n) | O(2) | O(log n) | 2n; the constant is ignored.
+C: The list 3 8 1 5 is sorted by insertion. What is it after two items have been inserted (8, then 1)? | 1 3 5 8 | 3 1 8 5 | *1 3 8 5 | 3 8 1 5 | 1 moves to the front.
+C: How many looks at most does a binary search of 1000 items need? | 500 | 1000 | *10 | 100 | 2¹⁰ = 1024.
+C: When does a binary search end without success? | after one look | *when Low is greater than High | when the middle is 0 | when the list is sorted | No positions are left.
+C: Which is needed for a binary search? | *a sorted list | an even number of items | a linked list of names only | no repeats | Half is thrown away each time.
+C: On which list is insertion sort fastest? | one in reverse order | a random one | *one that is almost in order | the longest one | Few items have to move.
+C: An algorithm has a loop inside a loop, each of n turns. What is its order? | O(2n) | *O(n²) | O(n) | O(log n) | n × n steps.
+Q: [5] A school searches a sorted list of 1 200 students by student number. Compare a linear search and a binary search for this, with reference to Big O.
++ linear checks each item in turn :: each|one by one|in turn
++ O(n), up to 1 200 comparisons :: 1 200 comparisons|1200 comparisons|~o(n)
++ binary compares with the middle and discards half :: half|halves|middle
++ O(log n), about 11 comparisons :: log|11
++ binary is possible as the list is in order; adding students means keeping the order :: because & order|sorted|must be & order|kept in order
+A: A linear search checks each student in turn, so it is O(n) and may need 1 200 comparisons. A binary search compares with the middle item and discards half of the list each time. It is O(log n) and needs at most 11. It can be used because the list is in order, so it is the better choice, though new students must be inserted in the right place.
+Q: [6] Write pseudocode for a binary search of the sorted array List[1:100] for the value Wanted, which outputs its position or "Not found".
++ Low and High set to 1 and 100 :: ~<-100|~=100|~←100
++ loop while Low <= High and not found :: ~low<=high|~low>high
++ Mid = (Low + High) DIV 2 :: ~(low+high)div2|~(low+high)//2
++ compare List[Mid] :: ~list[mid]
++ Low = Mid + 1 or High = Mid − 1 :: ~mid+1 & ~mid-1
++ output position or Not found :: ~output"notfound"|~outputmid
+A: Low <- 1
+A: High <- 100
+A: Found <- FALSE
+A: WHILE Low <= High AND Found = FALSE
+A:    Mid <- (Low + High) DIV 2
+A:    IF List[Mid] = Wanted THEN
+A:       Found <- TRUE
+A:    ELSE
+A:       IF List[Mid] < Wanted THEN
+A:          Low <- Mid + 1
+A:       ELSE
+A:          High <- Mid - 1
+A:       ENDIF
+A:    ENDIF
+A: ENDWHILE
+A: IF Found = TRUE THEN
+A:    OUTPUT Mid
+A: ELSE
+A:    OUTPUT "Not found"
+A: ENDIF
+
+== 19.1b | Implementing data structures | Stacks, queues, lists, trees and dictionaries in code. (Syllabus 19.1, second part)
+S: Abstract data types are built from arrays, pointers or objects. Trees keep data in order and make searching fast, and dictionaries find a value from its key.
+<<<
+## Stack and queue
+```python
+stack = [None] * 10
+top = -1
+
+def push(item):
+    global top
+    if top == 9:
+        return False        # full
+    top = top + 1
+    stack[top] = item
+    return True
+
+def pop():
+    global top
+    if top == -1:
+        return None         # empty
+    item = stack[top]
+    top = top - 1
+    return item
+```
+A circular queue moves its pointers with `rear = (rear + 1) % 10` and keeps a count of items.
+
+## Linked list
+Find an item by following the pointers:
+```python
+def find(wanted):
+    current = start
+    while current != -1:
+        if data[current] == wanted:
+            return current
+        current = pointer[current]
+    return -1
+```
+Insertion takes a node from the free list and changes two pointers. Deletion makes the node before point past it.
+
+## Binary tree
+!def Binary tree | A structure in which each node has data and at most two children, left and right.
+In an **ordered** binary tree, smaller values go left and larger ones go right.
+!fig bintree | Values inserted in the order 50, 30, 70, 20, 40, 80.
+```python
+def insert(value):
+    new = Node(value)
+    current = root
+    while True:
+        if value < current.data:
+            if current.left is None:
+                current.left = new
+                return
+            current = current.left
+        else:
+            if current.right is None:
+                current.right = new
+                return
+            current = current.right
+```
+**Searching** a balanced tree is O(log n). If the values arrive in order, the tree becomes one long branch, and searching is O(n).
+**Traversals:** in-order (left, node, right) gives sorted data: 20 30 40 50 70 80. Pre-order (node, left, right): 50 30 20 40 70 80. Post-order (left, right, node): 20 40 30 80 70 50.
+
+## Dictionary
+!def Dictionary | A collection of key and value pairs, in which each value is found by its key.
+It can be built with a hash table: the key is hashed to an index. Finding a value is about O(1).
+
+## Graph
+A graph is stored as an **adjacency matrix** (a 2D array with the weight between each pair) or an **adjacency list** (for each node, its neighbours). A matrix is quick to look up, and a list saves space when there are few edges.
+
+## Worked example: a tree in a table
+Insert 40, 20, 60, 30, 50.
+| Index | Left | Data | Right |
+| 1 | 2 | 40 | 3 |
+| 2 | −1 | 20 | 4 |
+| 3 | 5 | 60 | −1 |
+| 4 | −1 | 30 | −1 |
+| 5 | −1 | 50 | −1 |
+To find 50: 50 > 40, go right to 60; 50 < 60, go left: **found in three looks**.
+In-order: 20, 30, 40, 50, 60. Pre-order: 40, 20, 30, 60, 50. Post-order: 30, 20, 50, 60, 40.
+
+## A tree can go wrong
+Insert 10, 20, 30, 40 in order and each goes to the right. The tree becomes a **line**, and searching is as slow as a linked list, O(n). A balanced tree gives O(log n).
+>>>
+W: Test for full before push and for empty before pop.
+W: In a tree, the shape depends on the order in which values arrive.
+W: In-order traversal of an ordered tree gives sorted data. Pre-order does not.
+M: Binary tree :: each node has **data** and **left and right pointers**; **smaller** values left, **larger** right
+M: Why an ordered tree may be slow :: data added **in order** makes a tree with **one long branch**, so searching is linear
+M: Dictionary :: a set of **key-value pairs**, where the **key** gives access to the **value**
+C: 45 is added to the tree in the figure. Where does it go? | left of 40 | *right of 40 | left of 50 | right of 30 | 45 is less than 50, more than 30 and more than 40.
+C: Which traversal prints an ordered tree in rising order? | pre-order | *in-order | post-order | none | Left, node, right.
+C: A circular queue of size 8 uses indexes 0 to 7. Rear is 7 and an item is added. What is Rear now? | 8 | 7 | *0 | 1 | (7 + 1) MOD 8.
+C: Which structure finds a phone number from a name most directly? | stack | queue | *dictionary | linked list | The name is the key.
+C: 40, 20, 60, 30 are inserted in a tree. Where does 30 go? | to the left of 20 | to the left of 60 | *to the right of 20 | to the right of 40 directly | 30 < 40, then 30 > 20.
+C: What is the pre-order traversal of a root 5 with left 3 and right 8? | 3, 5, 8 | 3, 8, 5 | *5, 3, 8 | 8, 5, 3 | Root, left, right.
+C: Values are inserted in rising order. What happens to the tree? | it stays balanced | it is empty | it sorts faster | *it becomes a line to the right | Searches are then O(n).
+C: How are links stored when a tree is kept in an array of nodes? | *as index numbers of the left and right nodes | as names of files | as the values of the two child nodes | as Boolean values | −1 or 0 shows that there is none.
+C: A circular queue has 6 places, Front = 5, Rear = 1 (indexes 0 to 5). How many items are in it? | 4 | 2 | *3 | 6 | Places 5, 0 and 1.
+Q: [4] The values 60, 25, 75, 30, 10 are inserted in this order into an empty ordered binary tree. Describe the tree and give its in-order traversal.
++ 60 is the root :: 60 is the root|root is 60|root 60|60 at the root
++ 25 left and 75 right of 60 :: 25 & 75 & left & right
++ 30 is right of 25 and 10 is left of 25 :: right of 25|right child of 25|left of 25
++ in-order: 10, 25, 30, 60, 75 :: 10, 25, 30, 60, 75|10 25 30 60 75
+A: 60 is the root. 25 is its left child and 75 its right child. 30 is the right child of 25, and 10 is the left child of 25. The in-order traversal is 10, 25, 30, 60, 75.
+Q: [5] Values M, F, T, B, H, W are inserted in this order into an empty binary tree in alphabetical order. Describe the tree, and list the nodes visited in a search for H and for P.
++ M root, F left, T right :: root
++ B left of F, H right of F :: left of f|right of f
++ W right of T :: right of t
++ search H: M, F, H :: m, f, h|m, f and h|m f h
++ search P: M, T, then nothing on the left, so not there :: m, t|m and t|m t
+A: M is the root, with F on its left and T on its right. B is on the left of F and H on the right of F. W is on the right of T. A search for H visits M, F, H. A search for P visits M, T and then goes left, where there is nothing, so P is not in the tree.
+
+== 19.2 | Recursion | A function that calls itself, and knows when to stop.
+S: A recursive solution is defined in terms of a smaller version of itself. It needs a base case, and each call waits on the stack until the one it made returns.
+<<<
+## The essential features
+!def Recursion | A process in which a procedure or function calls itself.
+1. A **base case**, which gives an answer without another call.
+2. A **general case**, in which it calls itself with a changed value.
+3. Each call must move **towards** the base case.
+```python
+def factorial(n):
+    if n == 0:                       # base case
+        return 1
+    return n * factorial(n - 1)      # general case
+```
+
+## Tracing
+| Call | Waiting to work out | Returns |
+| factorial(3) | 3 * factorial(2) | 6 |
+| factorial(2) | 2 * factorial(1) | 2 |
+| factorial(1) | 1 * factorial(0) | 1 |
+| factorial(0) | base case | 1 |
+Read down while the calls are made (**winding**), and up as the values return (**unwinding**).
+
+## What the compiler does
+For each call, a **stack frame** with the return address, the parameters and the local variables is pushed on the stack. At the base case the frames are popped one by one and each value is given to the call that was waiting.
+!def Stack overflow | Too many calls fill the stack, usually because the base case is missing or never reached.
+
+## Recursion or iteration?
+| Recursion | Iteration |
+| shorter and closer to the problem: trees, sorting by division | often longer |
+| uses the stack for every call | uses little memory |
+| slower, because of the calls | faster |
+!eg In-order traversal of a tree:
+```python
+def in_order(node):
+    if node is not None:
+        in_order(node.left)
+        print(node.data)
+        in_order(node.right)
+```
+With loops this would need its own stack.
+
+## Trace another
+```python
+def mystery(a, b):
+    if b == 1:
+        return a
+    return a + mystery(a, b - 1)
+```
+mystery(4, 3) = 4 + mystery(4, 2) = 4 + 4 + mystery(4, 1) = **12**. It multiplies by adding again and again.
+
+## Worked example: powers
+```
+FUNCTION Power(b, n) RETURNS INTEGER
+   IF n = 0 THEN
+      RETURN 1
+   ELSE
+      RETURN b * Power(b, n - 1)
+   ENDIF
+ENDFUNCTION
+```
+| Call | Waits for | Returns |
+| Power(2, 3) | 2 × Power(2, 2) | **8** |
+| Power(2, 2) | 2 × Power(2, 1) | 4 |
+| Power(2, 1) | 2 × Power(2, 0) | 2 |
+| Power(2, 0) | nothing: base case | 1 |
+Go **down** the table for the calls, then **up** for the answers.
+
+## The three tests of a good recursion
+1. Is there a **base case**?
+2. Does each call move **closer** to it?
+3. Does it **unwind**, using the answers that come back?
+Call Power(2, −1) and test 2 fails: n goes −2, −3… until the stack overflows.
+>>>
+W: Without a base case the calls never end and the stack overflows.
+W: Values are returned in the reverse order of the calls.
+W: Recursion is not always better. It is often slower and uses more memory.
+M: Essential features of recursion :: a **base case**, a **general case that calls itself**, and progress **towards the base case**
+M: What is put on the stack at each call :: the **return address, parameters and local variables**
+M: Unwinding :: once the base case is reached, **values are returned** to each waiting call **in reverse order**
+C: What does factorial(4) return? | 10 | *24 | 4 | 120 | 4 × 3 × 2 × 1.
+C: Which is the base case in mystery? | return a + mystery(a, b − 1) | *b == 1 | a == 1 | there is none | It returns without another call.
+C: What is the usual cause of a stack overflow? | too many variables | *the base case is never reached | a syntax error | a full disk | Calls go on without end.
+C: Which problem suits recursion best? | adding two numbers | counting to 10 | *visiting every node of a tree | reading one line | A tree is made of smaller trees.
+C: What does Power(3, 2) return? | 6 | 8 | *9 | 5 | 3 × 3 × 1.
+C: What happens with Power(2, −1) as written? | it returns 0.5 | it returns 1 | *it never reaches the base case | it gives a syntax error | n moves away from 0.
+C: What is put on the stack at each call? | *local variables and the return address | the whole program | the source code of the function | the source code | They are needed when the call ends.
+C: How many calls in total are made for Power(2, 5)? | 5 | *6 | 10 | 32 | n = 5, 4, 3, 2, 1, 0.
+C: What is unwinding? | *returning through the calls in reverse order | deleting the function | opening a loop | entering the base case twice | Each waiting call finishes its work.
+Q: [6] Write a recursive function total(n) that returns 1 + 2 + … + n, and trace total(3).
++ function header with parameter n :: def total|returns integer|endfunction
++ base case, n = 0 or 1, returns that value :: ~==0:|~==1:|~n=0|~n=1
++ general case: n + total(n − 1) :: ~n+total(n-1)|~total(n-1)+n|~n+total(n−1)
++ calls: 3 + total(2), 2 + total(1) :: ~3+total(2)
++ base case reached and values returned :: base case|returns 0|returned
++ result 6 :: 6
+A: `def total(n):`
+A: `if n == 0: return 0`
+A: `return n + total(n - 1)`
+A: Trace: total(3) = 3 + total(2). total(2) = 2 + total(1). total(1) = 1 + total(0). The base case returns 0. Then the values are returned: 1, 3 and 6. The answer is 6.
+Q: [5] A function is defined: if n < 10, return n; otherwise return (n MOD 10) + Sum(n DIV 10). Trace Sum(472) and say what the function does.
++ Sum(472) = 2 + Sum(47) :: ~2+sum(47)
++ Sum(47) = 7 + Sum(4) :: ~7+sum(4)|~7+4
++ Sum(4) = 4, base case :: base|returns 4|= 4
++ result 13 :: 13
++ adds the digits :: digits
+A: Sum(472) returns 2 + Sum(47). Sum(47) returns 7 + Sum(4). Sum(4) is the base case and returns 4. So Sum(47) = 11 and Sum(472) = 13. The function adds the digits of a number.

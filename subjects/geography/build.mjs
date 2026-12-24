@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const here = new URL('.', import.meta.url), require = createRequire(import.meta.url), Guide = require('./js/parse.js');
-const V = '3';   // bump with app.js's fetch of data/tree.json when the lesson text changes, so browsers fetch it again
+const V = '4';   // bump with app.js's fetch of data/tree.json when the lesson text changes, so browsers fetch it again
 
 globalThis.window = {}; (0, eval)(readFileSync(new URL('data/index.js', here), 'utf8')); const GEO = globalThis.window.GEO;
 const GLYPH = { 1: '≈', 2: '∿', 3: '❦', 4: '△', 5: '☀', 6: '◔', 7: '▦', 8: '↗', 9: '⇄', 10: '◆' };
@@ -67,7 +67,8 @@ const tree = { v: V, stages: OUTLINE.map(S => {
   Object.keys(G).forEach(id => { if (!ids.has(id)) warn.push(id + ': in the text but not in the outline'); });
   return { id: S.id, hash: S.hash, label: S.label, name: S.name, years: S.years, spec: S.spec, sub: S.sub, source: S.source, files: S.files.map(f => f + '?v=' + V), topics };
 }) };
-Object.keys(figFile).forEach(id => { if (!figUsed.has(id)) warn.push('figure ' + id + ' is not placed in any lesson (!fig ' + id + ')'); });
+Object.keys(figFile).forEach(id => { if (!/^m\d$/.test(figFile[id]) && !figUsed.has(id))   // m1, m2 and m4 are the mock papers' figures (test/mocks.js checks them)
+    warn.push('figure ' + id + ' is not placed in any lesson (!fig ' + id + ')'); });
 dseRefs.forEach(r => { if (!caseSeen.has(r)) warn.push('detailed specific example ' + r + ' is not placed in any lesson (!case ' + r + ')'); });
 writeFileSync(new URL('data/tree.json', here), JSON.stringify(tree));
 const all = tree.stages.flatMap(s => s.topics.flatMap(t => t.lectures));

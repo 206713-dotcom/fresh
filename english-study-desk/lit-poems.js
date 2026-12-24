@@ -35,14 +35,14 @@ const LitPoems = (() => {
   const SCHOOL = "volume-1";   // the set GIS studies (Linze, December 2026)
   function head(set, sets, y) {
     const name = s => anthologySets[s].title || anthologySets[s].label || s;
-    return `<header class="lc-head"><p class="lc-kicker">Paper 1 · Poetry · Songs of Ourselves</p><h1 class="page-title" tabindex="-1">Review the set poems</h1>
-      <p>For ${y} exams Cambridge sets the poems below. You answer on <b>one</b> poem from the set your school studies, so know all fifteen: what each says, how it says it, and which others it links to.</p>
-      ${sets.length > 1 ? `<nav class="lp-sets" aria-label="Poem sets">${sets.map(s => `<a href="#poems/${s}"${s === set ? ' aria-current="page"' : ""}>${esc(name(s))}${s === SCHOOL ? " · GIS" : ""}</a>`).join("")}</nav><p class="lc-small">${sets.includes(SCHOOL) ? `GIS studies ${esc(name(SCHOOL))}, the set with The Cockroach. The other set for ${y} is here too.` : `Two sets are listed for ${y}. Ask your teacher which one your class studies.`}</p>` : ""}
-      ${sets.length ? "" : `<p class="lc-small">No set is listed for ${y}. Change the exam year in the <a href="#syllabus">Exam guide</a>.</p>`}</header>`;
+    return LitLook.head({ crumbs: [["#course", "Literature"], ["#course/poetry", "Poetry"], ["", "Review the set poems"]], k: "poems", pic: { "volume-1": ["v1-9", "v1-14", "v1-5"], "volume-2-part-3": ["v2-0", "v2-3", "v2-8"], "volume-3": ["v3-6", "v3-1", "v3-10"] }[set],
+      kicker: `Songs of Ourselves · ${esc(name(set))}${set === SCHOOL ? " · GIS" : ""}`, title: "Review the set poems",
+      text: sets.includes(set) ? `You write about <b>one</b> of these poems in the exam, so know all of them: what each says, how it says it, and what it links to.` : `No set is listed for ${y}. Change your exam year in the <a href="#syllabus">Exam guide</a>.`,
+      row: sets.length > 1 ? sets.map(s => `<a class="chip${s === set ? " is-on" : ""}" href="#poems/${s}"${s === set ? ' aria-current="page"' : ""}>${esc(name(s))}${s === SCHOOL ? " · GIS" : ""}</a>`).join("") : "" });
   }
 
   function glance(P, done) {
-    return `<ol class="lp-grid">${P.map(p => `<li><a href="#poems/${p.key.split("/")[0]}" data-jump="${p.i}" class="lp-card${done[p.lesson] ? " is-done" : ""}"><span class="lp-n">${p.i + 1}</span><b>${esc(p.title)}</b><small>${esc(p.poet)}</small><span class="lp-one">${inl(firstLine(p.o.first || p.n.summary))}</span><span class="lp-chips">${p.big.map(b => `<i>${esc(b)}</i>`).join("")}</span></a></li>`).join("")}</ol>`;
+    return `<ol class="lp-grid">${P.map(p => `<li><a href="#poems/${p.key.split("/")[0]}" data-jump="${p.i}" class="lp-card${done[p.lesson] ? " is-done" : ""}">${LitLook.poem(p.key)}<span class="lp-n">${p.i + 1}</span><b>${esc(p.title)}</b><small>${esc(p.poet)}</small><span class="lp-one">${inl(firstLine(p.o.first || p.n.summary))}</span></a></li>`).join("")}</ol>`;
   }
 
   function grid(P) {
@@ -54,7 +54,7 @@ const LitPoems = (() => {
 
   function review(p, best) {
     const n = p.n, o = p.o, q = (o.quotes || []).slice(0, 5);
-    return `<details class="lp-poem" id="lp-${p.i}"><summary><span class="lp-n">${p.i + 1}</span><b>${esc(p.title)}</b><small>${esc(p.poet)}</small>${best !== undefined ? `<em>${best} right</em>` : ""}</summary>
+    return `<details class="lp-poem" id="lp-${p.i}"><summary>${LitLook.poem(p.key)}<span class="lp-n">${p.i + 1}</span><b>${esc(p.title)}</b><small>${esc(p.poet)}</small>${best !== undefined ? `<em>${best} right</em>` : ""}</summary>
       <div class="lp-body">
         <p class="lp-first">${inl(o.first || n.summary)}</p>
         <div class="lp-cols">
@@ -73,7 +73,7 @@ const LitPoems = (() => {
   function pairs(P) {
     const seen = new Set(), out = [];
     P.forEach(p => (p.o.links || []).forEach(([k, why]) => { const [s, i] = k.split("/"); if (s !== p.key.split("/")[0]) return; const id = [p.i, +i].sort((a, b) => a - b).join("-"); if (seen.has(id)) return; seen.add(id); const q = P[+i]; if (q) out.push([p, q, why]); }));
-    return out.length ? `<ul class="lp-pairs">${out.map(([a, b, why]) => `<li><span class="lp-pair"><a href="#" data-jump="${a.i}">${esc(a.title)}</a><i aria-hidden="true">+</i><a href="#" data-jump="${b.i}">${esc(b.title)}</a></span><p>${inl(why)}</p></li>`).join("")}</ul>` : "";
+    return out.length ? `<ul class="lp-pairs">${out.map(([a, b, why]) => `<li>${LitLook.poem(a.key)}${LitLook.poem(b.key)}<span class="lp-pair"><a href="#" data-jump="${a.i}">${esc(a.title)}</a><i aria-hidden="true">+</i><a href="#" data-jump="${b.i}">${esc(b.title)}</a></span><p>${inl(why)}</p></li>`).join("")}</ul>` : "";
   }
 
   // Which poem? a quotation, four poems to choose from
@@ -93,21 +93,21 @@ const LitPoems = (() => {
     if (one) sub = Object.keys(SETS).find(k => SETS[k][0] === one[1]) || "";
     const y = year(), sets = setsFor(y), set = SETS[sub] ? sub : (sets.includes(SCHOOL) ? SCHOOL : sets[0]) || SCHOOL;
     document.title = "Review the set poems | Literature Desk";
-    root.innerHTML = `<div class="lc-page lp-page"><p class="lc-small">Loading the poems…</p></div>`;
+    const top = head(set, sets, y);
+    root.innerHTML = `<div class="page lp-page">${top}<p class="lc-small">Loading the poems…</p></div>`;
     const want = location.hash;
-    let P; try { P = await data(set); } catch { root.firstChild.innerHTML = `<p>The poems could not load. Check your connection and <a href="#poems">try again</a>.</p>`; return; }
+    let P; try { P = await data(set); } catch { $(".lc-small", root).outerHTML = `<p>The poems could not load. Check your connection and <a href="#poems">try again</a>.</p>`; return; }
     if (location.hash !== want) return;
     const s = typeof LitCourse === "object" ? LitCourse.st() : { done: {}, best: {} };
-    const crumbs = `<nav class="lc-crumbs" aria-label="Breadcrumb"><a href="#course">Literature</a><i aria-hidden="true">›</i><a href="#course/poetry">Poetry</a><i aria-hidden="true">›</i><span>Review the set poems</span></nav>`;
-    const sec = (n, h, html) => `<section class="lc-sec"><h2><span>${n}</span>${esc(h)}</h2>${html}</section>`;
-    root.innerHTML = `<div class="lc-page lp-page">${crumbs}${head(set, sets.length ? sets : [set], y)}
-      ${sec(1, "The poems at a glance", `<p>Fifteen poems. Tap one to jump to its review.</p>${glance(P, s.done)}`)}
+    const sec = (n, h, html) => `<section class="lc-sec panel"><h2><span>${n}</span>${esc(h)}</h2>${html}</section>`;
+    root.innerHTML = `<div class="page lp-page">${top}
+      ${sec(1, "The poems at a glance", `<p>Tap one to jump to its review.</p>${glance(P, s.done)}`)}
       ${sec(2, "Themes across the poems", grid(P))}
       ${sec(3, "Poem by poem", `<p>Open a poem for its review: what happens, form, context, key quotations with their methods, themes, what to do in the exam and the poems it links to.</p><div class="lc-row"><button type="button" class="lc-btn ghost small" data-all="1">Open all</button><button type="button" class="lc-btn ghost small" data-all="0">Close all</button></div>${P.map(p => review(p, s.best[p.lesson])).join("")}`)}
       ${sec(4, "Pairs to compare", `<p>Poems the notes link, for comparing ideas and methods.</p>${pairs(P)}`)}
       ${sec(5, "Which poem?", `<div data-quiz>${quizHtml(P, quizItems(P))}</div>`)}</div>`;
     let items = null;
-    root.firstChild.addEventListener("click", e => {
+    $(".lp-page", root).addEventListener("click", e => {
       const j = e.target.closest("[data-jump]");
       if (j && j.dataset.jump !== "") { e.preventDefault(); const d = $(`#lp-${j.dataset.jump}`, root); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
       const all = e.target.closest("[data-all]"); if (all) { $$(".lp-poem", root).forEach(d => { d.open = all.dataset.all === "1"; }); return; }

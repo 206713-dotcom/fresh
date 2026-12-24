@@ -83,8 +83,7 @@
   /* ---------- pages ---------- */
   function shell(inner) {
     const x = X();
-    $('#view').innerHTML = `<div class="page lv-page">${x.crumbs([['#mandarin', 'Mandarin'], ['', 'Level test']])}
-      <header class="page-head"><h1>Level test <span class="zh-h" lang="zh-CN">水平测试</span></h1><p>Find out where you are, from your first words to an A*. Up to ${MAXQ} questions, about ten minutes.</p></header><div id="lvBody">${inner}</div></div>`;
+    $('#view').innerHTML = `<div class="page lv-page">${x.band({ crumbs: [['#mandarin', 'Mandarin'], ['', 'Level test']], h1: 'Level test <span class="zh-s" lang="zh-CN">水平测试</span>', p: `Find out where you are, from your first words to an A*. Up to ${MAXQ} questions, about ten minutes.`, art: XYArt.tool('level') })}<div id="lvBody">${inner}</div></div>`;
   }
   function vStart() {
     const x = X(), past = x.store.get(RES, []), saved = x.store.get(RUN, null);
@@ -93,7 +92,7 @@
     shell(`${tr && tr.lang === 'fl' ? '<p class="panel lv-card lv-note">This test is made for students learning Chinese as a second or foreign language. As a First Language student you will probably reach the top level quickly; your own course is <a href="#first">First Language</a>.</p>' : ''}<section class="panel lv-card">
       <p class="kicker">Step 1</p><h2>How confident do you feel in Mandarin?</h2>
       <p class="sub">1 is "I'm new", 10 is "I could teach it". Your test starts at the level you choose, so each number gives a different test. Then every answer moves it: right answers bring harder questions, wrong ones easier questions.</p>
-      <div class="lv-conf" role="radiogroup" aria-label="Confidence from 1 to 10">${Array.from({ length: 10 }, (_, i) => `<button type="button" role="radio" data-conf="${i + 1}" aria-checked="${i + 1 === conf}">${i + 1}</button>`).join('')}</div>
+      <div class="lv-conf" role="radiogroup" aria-label="Confidence from 1 to 10">${Array.from({ length: 10 }, (_, i) => `<button type="button" role="radio" data-conf="${i + 1}" style="--k:${i}" aria-checked="${i + 1 === conf}">${i + 1}</button>`).join('')}</div>
       <p class="lv-desc" id="lvDesc"></p>
       <div class="lv-go"><button type="button" class="btn" data-lv="start">Start at level <span id="lvStartN">${conf}</span> ${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}</button>${saved && saved.ans && saved.ans.length ? `<button type="button" class="btn ghost" data-lv="resume">Carry on with your test (${saved.ans.length} answered)</button>` : ''}</div>
       <ul class="lv-rules"><li>No marks are shown until the end, and you can't go back.</li><li>If you don't know, press <b>I don't know</b>: guessing makes the result less accurate.</li><li>You can leave and come back: your test is kept on this device.</li></ul>

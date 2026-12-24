@@ -1,62 +1,68 @@
-// Score Room's home, laid out like Quilio's: the title and the five sections on the left,
-// a keyboard and grand staff you can play on the right, then the main tools, the exam and the seven areas.
+// Score Room's first page and its five section pages. The first page: you sit at the piano on stage (the hall
+// is drawn in hall.js, and the keyboard plays), one button to start or carry on, and the six places of the bar. A section page is a list of blocks: a picture, a title, a sentence and its parts as links.
 const ODE=[[64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[64,1.5],[62,.5],[62,2]];
-const HUE={learn:'#3f51d6',areas:'#c0405e',listen:'#219a7f',create:'#d07a14',exam:'#7a4fc4'};
-function hubKeyRange(){const w=Math.min(innerWidth,1200);return w<520?[60,76]:w<1000?[55,79]:[48,79];}
-function sectionCount(k){
- if(k==='learn')return lessons.filter(l=>l.group==='Theory essentials').length+' chapters';
- if(k==='areas')return '7 areas';
- if(k==='listen')return Object.keys(DRILLS).length+AURAL_DRILLS.length+' drills · extracts';
- if(k==='create')return 'Compose · perform';
- return 'Paper 1 · 70 marks';
+function hubKeyRange(){const w=innerWidth;return w<520?[60,76]:w<1000?[55,79]:w<1700?[43,84]:[41,88];}
+const tick=on=>'<i class="tick'+(on?' on':'')+'"'+(on?' title="Opened"':' aria-hidden="true"')+'></i>';
+const roman=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][n]||n;
+// one block of a section page, set like a concert programme: its stage, then its parts numbered as movements. rows: [address, name, done?]
+function block({h,n='',title,kick='',lede='',rows=[],chip='',btn=''}){
+ return '<section class="tb" style="--wall:'+SRART.wall(h)+'"><a class="tb-pic" href="#'+h+'" tabindex="-1" aria-hidden="true"><span class="set-pic">'+SRART.scene(h,'fit')+'</span></a><div class="tb-body">'+
+  (kick?'<p class="kicker">'+kick+'</p>':'')+'<h2>'+(n?'<span class="n">'+n+'</span>':'')+'<a href="#'+h+'">'+title+'</a>'+(chip?'<em class="chip done">'+chip+'</em>':'')+'</h2>'+(lede?'<p>'+lede+'</p>':'')+
+  (rows.length?'<ol class="tb-rows">'+rows.map(([a,t,on],i)=>'<li><a href="#'+a+'">'+(on?tick(on):'<em aria-hidden="true">'+roman(i+1)+'</em>')+'<span>'+t+'</span></a></li>').join('')+'</ol>':'')+
+  (btn?'<a class="button" href="#'+h+'">'+btn+'</a>':'')+'</div></section>';
 }
-const TILE_ART={
- desk:'<g>'+Array.from({length:10},(_,i)=>'<rect x="'+(20+i*26)+'" y="40" width="24" height="100" rx="3" fill="#fff" stroke="rgba(19,32,74,.25)"/>').join('')+[1,2,4,5,6,8,9].map(i=>'<rect x="'+(20+i*26-8)+'" y="40" width="15" height="60" rx="2" fill="#13204a"/>').join('')+'<rect x="72" y="40" width="24" height="100" rx="3" fill="#ffd27a"/><rect x="124" y="40" width="24" height="100" rx="3" fill="#ffd27a"/><rect x="176" y="40" width="24" height="100" rx="3" fill="#ffd27a"/></g>',
- ear:'<g fill="none" stroke="#219a7f" stroke-width="4" stroke-linecap="round">'+[0,1,2,3].map(i=>'<path d="M'+(150+i*22)+' '+(50-i*4)+'q'+(30+i*8)+' '+(40+i*4)+' 0 '+(80+i*8)+'" opacity="'+(1-i*.2)+'"/>').join('')+'</g><circle cx="110" cy="90" r="26" fill="#219a7f"/><path d="M104 78v24l18-12z" fill="#fff"/>',
- sims:'<path d="M10 90q20-60 40 0t40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#3f51d6" stroke-width="4"/><path d="M10 90q10-30 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#c0405e" stroke-width="3" opacity=".6"/>',
- aural:'<g stroke="rgba(19,32,74,.55)" stroke-width="1.6">'+[0,1,2,3,4].map(i=>'<path d="M18 '+(58+i*14)+'h264"/>').join('')+'<path d="M100 58v56M190 58v56M282 58v56"/></g><g fill="#13204a">'+[[40,107],[62,100],[124,93],[146,86],[210,93],[250,100]].map(([x,y])=>'<ellipse cx="'+x+'" cy="'+y+'" rx="7" ry="5" transform="rotate(-18 '+x+' '+y+')"/><path d="M'+(x+6)+' '+y+'v-34" stroke="#13204a" stroke-width="2"/>').join('')+'</g><rect x="156" y="44" width="28" height="84" rx="7" fill="#fff6df" stroke="#d0880c" stroke-width="2" stroke-dasharray="5 4"/><text x="170" y="94" text-anchor="middle" font-size="22" fill="#d0880c" font-family="Jost,sans-serif">?</text><circle cx="236" cy="150" r="20" fill="#219a7f"/><path d="M231 140v20l15-10z" fill="#fff"/>',
- exam:'<rect x="70" y="24" width="150" height="130" rx="10" fill="#fff" stroke="rgba(19,32,74,.2)"/><g stroke="rgba(19,32,74,.3)" stroke-width="5" stroke-linecap="round"><path d="M92 56h90M92 80h70M92 104h84M92 128h50"/></g><circle cx="214" cy="140" r="26" fill="#7a4fc4"/><path d="M202 140l8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
-};
+const cards=list=>'<div class="cards">'+list.map(([h,t,d])=>'<a href="#'+h+'" style="--wall:'+SRART.wall(h)+'"><span class="set-pic">'+SRART.scene(h)+'</span><strong>'+t+'</strong><small>'+d+'</small></a>').join('')+'</div>';
+function chapterBlock(l,n){
+ const area=AREAS[l.id],seen=(place().seen||{})[l.id]||[];
+ return block({h:l.id,n,title:l.title,kick:area?area.years:'',lede:(area?'<b>Focus</b> '+area.focus:l.intro),chip:saved[l.id]?'Best '+saved[l.id].best+'/'+l.practice.length:'',
+  rows:l.cards.map((c,i)=>[l.id+'/'+(i+1),partName(c[0]),seen.includes(String(i+1))])});
+}
+const HOME_DOORS=[['learn','8 chapters'],['areas','7 areas, Baroque to film'],['listen','Practice papers and drills'],['create','Your two coursework parts'],['exam','How it works, quizzes'],['a-level','Lessons and practice']];
 function hubHome(){
- const done=lessons.filter(l=>saved[l.id]).length;
- const next=lessons.find(l=>!saved[l.id])??lessons[0];
- return '<section class="home-hero"><div class="home-copy"><p class="eyebrow">Cambridge IGCSE Music 0410</p><h1>Score Room</h1><p class="lede">Read the score, hear the detail and explain what makes music work. Everything here plays the moment you press it.</p>'+
-  '<nav class="stage-pick" aria-label="Sections">'+Object.entries(SECTIONS).map(([k,s])=>'<a href="#'+k+'" style="--hue:'+HUE[k]+'"><b>'+s.name+'</b><i>'+sectionCount(k)+'</i></a>').join('')+'</nav>'+
-  '<div class="start-cta"><a class="btn" href="#'+next.id+'">'+(done?'Continue: '+next.title:'Start learning')+'</a><a class="btn ghost" href="#quiz">Quiz yourself</a><a class="btn ghost" href="#ear">Train your ear</a></div></div>'+
-  '<div class="home-play panel"><div class="play-head"><p class="kicker">Try it</p><button type="button" class="sr-link" id="hub-tune">▶ Hear a tune</button></div><div id="hub-staff"></div><p id="hub-read" aria-live="polite">Press any key. Each one is a recorded piano note, shown on the grand staff.</p><div id="hub-kb"></div></div></section>'+
- '<section class="home-block"><div class="tiles">'+[
-   ['desk','Theory desk','Keyboard, staff, chords in any key and the circle of fifths.','Learn','desk'],
-   ['ear','Ear gym','Seven drills from intervals to texture, with explanations.','Listen','ear'],
-   ['aural','Listening workshop','New music every time, with Paper 1’s question types: rhythm, notes, cadences, keys, devices.','Listen','aural'],
-   ['exam','Exam','How Paper 1 works, exam technique and exam-style listening.','Exam','exam']
-  ].map(([h,t,d,k,a])=>'<a class="tile" href="#'+h+'"><div class="tile-art"><svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+TILE_ART[a]+'</svg></div><div class="tile-body"><small>'+k+'</small><h2>'+t+'</h2><p>'+d+'</p><span class="go">Open →</span></div></a>').join('')+'</div></section>'+
- '<section class="home-block"><div class="block-head"><h2>The exam at a glance</h2><a href="#exam">How it works</a></div><div class="weights">'+
-  '<a href="#technique" style="flex:40;--hue:#3f51d6"><strong>40%</strong><span>Listening</span><small>Paper 1 · about 1 h 15 min · 70 marks · eight extracts from all seven areas</small></a>'+
-  '<a href="#performing" style="flex:30;--hue:#219a7f"><strong>30%</strong><span>Performing</span><small>Coursework · 50 marks · a solo and an ensemble piece</small></a>'+
-  '<a href="#composing" style="flex:30;--hue:#d07a14"><strong>30%</strong><span>Composing</span><small>Coursework · 50 marks · two contrasting pieces</small></a></div></section>'+
- '<section class="home-block"><div class="block-head"><h2>Seven areas of study</h2><a href="#areas">All areas</a></div><ol class="area-row">'+
-  AREA_ORDER.map(id=>{const a=AREAS[id],l=lessons.find(x=>x.id===id);return '<li><a href="#'+id+'" style="--c:'+a.color+'"><span class="n">'+a.n+'</span><strong>'+l.title+'</strong><small>'+a.years+'</small>'+(saved[id]?'<i class="chip done">'+saved[id].best+'/'+l.practice.length+'</i>':'')+'</a></li>';}).join('')+'</ol></section>'+
- '<section class="home-block"><div class="block-head"><h2>Theory, step by step</h2><span class="small muted">'+done+' of '+lessons.length+' chapters practised</span></div><ol class="chapter-row">'+
-  lessons.filter(l=>l.group==='Theory essentials').map((l,i)=>'<li><a href="#'+l.id+'"><span class="n">'+(i+1)+'</span><strong>'+l.title+'</strong><small>'+l.intro+'</small>'+(saved[l.id]?'<em class="chip done">'+saved[l.id].best+'/'+l.practice.length+'</em>':'')+'</a></li>').join('')+'</ol></section>';
+ const at=place().at,[cid,part]=String(at||'').split('/'),l=lessons.find(x=>x.id===cid);
+ return '<section class="wow mu-wow"><div class="wow-scene" aria-hidden="true">'+SRHALL.html()+'</div>'+
+  '<div class="wow-copy"><p class="wow-label">Cambridge IGCSE and A Level Music</p><h1>Score Room</h1><p class="wow-line">Read the score, hear the detail and explain what makes music work.</p>'+
+  '<a class="wow-go" href="#'+(l?at:'learn')+'"><span>'+(l?'<b>Carry on</b> <i>'+l.title+'</i>':'Start learning')+'</span></a>'+
+  '<nav class="wow-pick" aria-label="Courses"><a href="#learn">Theory</a><a href="#areas">Areas of study</a><a href="#a-level">A Level</a></nav></div>'+
+  '<div class="wow-keys"><div class="fall"><p id="hub-read" aria-live="polite">Press any key and watch where it lands.</p><button type="button" class="sr-link" id="hub-tune">▶ Hear a tune</button></div><div id="hub-kb"></div></div></section>'+
+ '<nav class="doors" aria-label="Sections">'+HOME_DOORS.map(([k,d])=>'<a href="#'+k+'" style="--wall:'+SRART.wall(k==='a-level'?'mock':k)+'"><span class="set-pic">'+SRART.scene(k==='a-level'?'mock':k)+'</span><b>'+(SECTIONS[k]?.name||'A Level')+'</b><i>'+d+'</i></a>').join('')+'</nav>'+
+ '<p class="home-more"><a href="../key-notes/#music">Key notes: one card for each topic</a></p>';
+}
+function sectionPage(key){
+ const s=SECTIONS[key],group=g=>lessons.filter(l=>l.group===g),more=(t,ids)=>'<h2 class="more">'+t+'</h2>'+cards(ids.map(id=>[id,...PAGES[id]]));
+ let body='';
+ const programme=html=>'<div class="programme">'+html+'</div>';
+ if(key==='learn')body=programme(group('Theory essentials').map((l,i)=>chapterBlock(l,i+1)).join(''))+more('Tools for theory',['desk','notation','forms','glossary']);
+ if(key==='areas')body=programme(AREA_ORDER.map(id=>chapterBlock(lessons.find(l=>l.id===id),AREAS[id].n)).join(''))+more('Hear the styles',['timeline','world','eras','ensembles']);
+ if(key==='listen')body=programme(block({h:'listening',title:'Listening practice',lede:'Paper 1 with real recordings, the exam’s number of hearings and a mark scheme. Sit all eight extracts, or one area.',btn:'Open'})+
+  block({h:'aural',title:'Listening workshop',lede:'New music every time, with printed music and the exam’s question types.',rows:[['aural.x','A full exam-style extract'],...AURAL_DRILLS.map(([k,t])=>['aural.'+k,t])]})+
+  block({h:'ear',title:'Ear gym',lede:'Short drills, one skill at a time, with an explanation after each answer.',rows:Object.entries(DRILLS).map(([k,d])=>['ear.'+k,d.name])})+
+  block({h:'sims',title:'Simulations',lede:'See what you hear, and change it yourself.',rows:Object.entries(SIMS).map(([k,v])=>[k,v.name])}))+
+  more('Listening rooms',['instruments','lab','challenges','eras','ensembles']);
+ if(key==='create')body=programme(block({h:'composing',title:'Composing guide',kick:'Component 3 · 30%',lede:'From the brief to the final score, step by step.',rows:COMPOSE_STEPS.map((c,i)=>['composing.'+(i+1),c[0]])})+
+  block({h:'compose',title:'Write your score',lede:'Write on a grand staff, add instruments and hear them play.',btn:'Open the score writer'})+
+  block({h:'performing',title:'Performing guide',kick:'Component 2 · 30%',lede:'Choosing pieces, rehearsing and recording.',rows:PERFORM_STEPS.map((c,i)=>['performing.'+(i+1),c[0]])}))+
+  more('Tools',['repertoire','sim-chords','sim-beats','sim-form']);
+ if(key==='exam')body=exam()+
+  programme(block({h:'listening',title:'Sit Paper 1',lede:'Eight extracts with real recordings, 75 minutes, 70 marks, marked at the end.',btn:'Open listening practice'})+
+  block({h:'technique',title:'Exam technique',lede:'Command words, timing and model answers.',rows:TECHNIQUE.map((t,i)=>['technique.'+(i+1),t[0]])})+
+  block({h:'quiz',title:'Quiz room',lede:'Hundreds of questions on every chapter, in rounds of ten.',btn:'Open the Quiz room'}))+
+  more('More practice',['aural','mock','examcoach','practice','review'])+examExtras();
+ return '<article class="hub-page"><h1>'+s.name+'</h1><p class="lede">'+s.lede+'</p>'+body+'</article>';
 }
 function setupHub(){
- const staffEl=document.querySelector('#hub-staff'),read=document.querySelector('#hub-read');
- if(!staffEl)return;
- let recent=[];
- // a grand staff: notes from middle C up on the treble staff, the rest on the bass staff
- const draw=()=>{
-  const part=up=>recent.map(m=>({midi:m,skip:up?m<60:m>=60}));
-  staffEl.innerHTML=SR.staff({clef:'treble',notes:part(true),width:520,gap:9,highlight:recent.length-1,slots:7})+SR.staff({clef:'bass',notes:part(false),width:520,gap:9,highlight:recent.length-1,slots:7});
- };
+ const hall=document.querySelector('.mu-wow .wow-scene'),read=document.querySelector('#hub-read');
+ if(!hall)return;
+ let last=0;
+ SRHALL.mount(hall);window.WOW?.find();
  const [from,to]=hubKeyRange();
  const kb=SR.keyboard(document.querySelector('#hub-kb'),{from,to,keysFor:matchMedia('(hover:hover)').matches&&innerWidth>700?SR.computerKeys(60):null,onPlay:m=>{
-  recent=[...recent,m].slice(-7);draw();
-  const sp=SR.spell(m);read.innerHTML='<strong>'+sp.label+'</strong>'+(sp.acc?' or '+SR.spell(m,true).label:'')+(m===60?' · middle C':'')+(recent.length>1?' · '+intervalName(recent[recent.length-2],m):'')+' · '+(m<60?'bass':'treble')+' staff';
+  SRHALL.play(m);
+  const sp=SR.spell(m);read.innerHTML='<strong>'+sp.label+'</strong>'+(sp.acc?' or '+SR.spell(m,true).label:'')+(m===60?' · middle C':'')+(last?' · '+intervalName(last,m):'')+' · '+(m<60?'bass':'treble')+' staff';last=m;
  }});
- draw();
  document.querySelector('#hub-tune').onclick=()=>{
-  recent=[];let t=0;
-  SR.play(ODE.map(([m,d])=>{const e={t,midi:m,dur:d*.42,vol:.6,on:()=>{kb.light(m,true);setTimeout(()=>kb.light(m,false),d*380);recent=[...recent,m].slice(-7);draw();}};t+=d*.42;return e;}),{onEnd:()=>{read.innerHTML='Beethoven, “Ode to Joy” from Symphony No. 9: mostly <strong>conjunct</strong> (stepwise) movement.';}});
+  let t=0;last=0;
+  SR.play(ODE.map(([m,d])=>{const e={t,midi:m,dur:d*.42,vol:.6,on:()=>{kb.light(m,true);setTimeout(()=>kb.light(m,false),d*380);SRHALL.play(m);}};t+=d*.42;return e;}),{onEnd:()=>{read.innerHTML='Beethoven, “Ode to Joy” from Symphony No. 9: mostly <strong>conjunct</strong> (stepwise) movement.';}});
   read.textContent='Listen, and watch the keys.';
  };
  const map=SR.computerKeys(60),inv=Object.fromEntries(Object.entries(map).map(([m,k])=>[k.toLowerCase(),+m]));

@@ -66,13 +66,13 @@ function drawMarket(id, shifted = true) {
   if (id===2875 || id===2877) {
     markers = '<path d="M54 118H230.5M174.5 118V195M230.5 118V195" class="graph-guide"/><circle cx="174.5" cy="118" r="4"/><circle cx="230.5" cy="118" r="4"/><text x="165" y="211">Q₀</text><text x="222" y="211">Q₁</text>';
   } else if (curves.includes('d') && curves.includes('s')) {
-    markers = '<path d="M54 118H174.5V195" class="graph-guide"/><circle cx="174.5" cy="118" r="4"/><text x="182" y="121">E</text>';
-    if (curves.includes('dRight')) markers += '<circle cx="202.5" cy="103.1" r="4"/><text x="207" y="94">E₁</text>';
-    if (curves.includes('sLeft')) markers += '<circle cx="146.4" cy="103" r="4"/><text x="136" y="92">E₁</text>';
+    markers = '<path d="M54 118H174.5V195" class="graph-guide"/><circle cx="174.5" cy="118" r="4"/><text x="196" y="123">E</text>';
+    if (curves.includes('dRight')) markers += '<circle cx="202.5" cy="103.1" r="4"/><text x="224" y="108">E₁</text>';
+    if (curves.includes('sLeft')) markers += '<circle cx="146.4" cy="103" r="4"/><text x="146.4" y="91" text-anchor="middle">E₁</text>';
     if (id===2888 || id===2898) {
       const floor = id===2898;
       const y = floor ? 86 : 150;
-      markers += '<path d="M54 '+y+'H345M114.5 '+y+'V195M234.5 '+y+'V195" class="graph-guide"/><circle cx="114.5" cy="'+y+'" r="4"/><circle cx="234.5" cy="'+y+'" r="4"/><text x="270" y="'+(y-7)+'">'+(floor?'Wage floor':'Price ceiling')+'</text><text x="105" y="211">'+(floor?'Qd':'Qs')+'</text><text x="225" y="211">'+(floor?'Qs':'Qd')+'</text>';
+      markers += '<path d="M54 '+y+'H345M114.5 '+y+'V195M234.5 '+y+'V195" class="graph-guide"/><circle cx="114.5" cy="'+y+'" r="4"/><circle cx="234.5" cy="'+y+'" r="4"/><text x="270" y="'+(floor?y+17:y-7)+'">'+(floor?'Wage floor':'Price ceiling')+'</text><text x="105" y="211">'+(floor?'Qd':'Qs')+'</text><text x="225" y="211">'+(floor?'Qs':'Qd')+'</text>';
     }
   }
   return '<figure><svg class="figure" viewBox="0 0 380 245" role="img" aria-label="'+escapeHtml(note)+'"><path d="M54 36v159h300" stroke="#394d80" stroke-width="2" fill="none"/><text x="48" y="25">'+vertical+'</text><text x="216" y="231">'+horizontal+'</text>'+lines+markers+'</svg><figcaption><strong>Reading the diagram</strong><p>'+escapeHtml(note)+'</p></figcaption></figure>';

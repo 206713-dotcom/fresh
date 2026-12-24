@@ -10,7 +10,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Change the output to show your name and the result of 6 * 7 on separate lines. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Change the output to show your name and the result of 6 * 7 on separate lines. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "Coder\n42",
       "hint": "Watch out for this common mistake: Confusing print(\"3 + 4\") with print(3 + 4): the first displays text while the second calculates 7."
@@ -26,7 +26,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Track a points total starting at 10. Add 5, subtract 3 and print the result. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Track a points total starting at 10. Add 5, subtract 3 and print the result. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "12",
       "hint": "Watch out for this common mistake: Writing score + 2 without reassigning it; that expression does not update score."
@@ -42,7 +42,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Turn 250 seconds into full minutes and remaining seconds with // and %. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Turn 250 seconds into full minutes and remaining seconds with // and %. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "4 10",
       "hint": "Watch out for this common mistake: Treating ^ as exponentiation. In Python use **; ^ has a different bitwise meaning."
@@ -58,7 +58,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Write a grade checker with A for 80+, B for 60+, otherwise C. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Write a grade checker with A for 80+, B for 60+, otherwise C. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "B",
       "hint": "Watch out for this common mistake: Using = instead of == inside a comparison, or forgetting the colon or indentation."
@@ -74,7 +74,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Print every even number from 2 to 12 using range, without writing six separate print calls. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Print every even number from 2 to 12 using range, without writing six separate print calls. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "2\n4\n6\n8\n10\n12",
       "hint": "Watch out for this common mistake: Expecting range(1, 5) to include 5 or forgetting to indent the body."
@@ -90,7 +90,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Build a shopping list, append an item, replace the first item and print the last. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Build a shopping list, append an item, replace the first item and print the last. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "apples",
       "hint": "Watch out for this common mistake: Using scores[3] when a three-item list only has indexes 0, 1 and 2."
@@ -106,7 +106,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Define area_rectangle(w, h) returning w*h; call it twice with different sizes. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Define area_rectangle(w, h) returning w*h; call it twice with different sizes. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "15\n14",
       "hint": "Watch out for this common mistake: Using print() inside a function when another part of the program needs the returned result."
@@ -122,7 +122,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Create a dictionary of subject scores; update one subject and print an average. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Create a dictionary of subject scores; update one subject and print an average. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "85",
       "hint": "Watch out for this common mistake: Trying to use a numeric position instead of the key or reading a missing key with brackets."
@@ -138,7 +138,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Take \"  hello WORLD  \", trim the spaces and print it in title case. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Take \"  hello WORLD  \", trim the spaces and print it in title case. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "Hello World",
       "hint": "Watch out for this common mistake: Thinking text.upper() changes text automatically; save or use the returned string."
@@ -240,7 +240,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Create a condition that allows access only when a student has a pass and has completed the safety check. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Create a condition that allows access only when a student has a pass and has completed the safety check. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "True",
       "hint": "Watch out for this common mistake: Writing and when you really mean or, or comparing strings and numbers without conversion."
@@ -256,7 +256,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Store three RGB values in a tuple and unpack them into red, green and blue. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Store three RGB values in a tuple and unpack them into red, green and blue. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "120 60 240",
       "hint": "Watch out for this common mistake: Writing (5) and expecting a tuple; the one-item tuple is (5,)."
@@ -272,7 +272,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Find how many different letters appear in the word \"banana\". Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Find how many different letters appear in the word \"banana\". Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "3",
       "hint": "Watch out for this common mistake: Assuming elements always print in the order they were added."
@@ -288,7 +288,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Use slicing to extract the middle three characters of \"ABCDEFG\" and reverse \"PYTHON\". Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Use slicing to extract the middle three characters of \"ABCDEFG\" and reverse \"PYTHON\". Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "CDE\nNOHTYP",
       "hint": "Watch out for this common mistake: Thinking the stop position is included or confusing a slice with a single index."
@@ -304,7 +304,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Print a receipt with a product, quantity and price formatted to two decimal places. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Print a receipt with a product, quantity and price formatted to two decimal places. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "Book: 2 x $3.50",
       "hint": "Watch out for this common mistake: Forgetting the f prefix and printing braces literally."
@@ -320,7 +320,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Print a 4 × 3 rectangle of # characters without writing 12 separate prints. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Print a 4 × 3 rectangle of # characters without writing 12 separate prints. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "###\n###\n###\n###",
       "hint": "Watch out for this common mistake: Putting a line intended for the inner loop at the wrong indentation level."
@@ -336,7 +336,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Sort some names alphabetically, then sort the same names in reverse. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Sort some names alphabetically, then sort the same names in reverse. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "['Amy', 'Kai', 'Zoe']\n['Zoe', 'Kai', 'Amy']",
       "hint": "Watch out for this common mistake: Writing values = values.sort(); sort() returns None."
@@ -352,7 +352,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Build a list of cubes of the odd numbers from 1 to 9. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Build a list of cubes of the odd numbers from 1 to 9. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "[1, 27, 125, 343, 729]",
       "hint": "Watch out for this common mistake: Confusing the filter condition with the transformation expression."
@@ -407,7 +407,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Use math.pi to calculate the area of a circle with radius 3. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Use math.pi to calculate the area of a circle with radius 3, rounded to 2 decimal places. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "28.27",
       "hint": "Watch out for this common mistake: Naming your own file math.py and unintentionally hiding the standard library math module."
@@ -423,7 +423,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Make a repeatable simulation of ten coin flips and count heads. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Make a repeatable simulation of ten coin flips and count heads. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "7",
       "hint": "Watch out for this common mistake: Assuming a seeded sequence is secure for passwords or security tokens."
@@ -439,7 +439,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Display a numbered to-do list starting at 1. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Display a numbered to-do list starting at 1. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "1 code\n2 test\n3 save",
       "hint": "Watch out for this common mistake: Using for item in names then assuming item is its numeric position."
@@ -455,7 +455,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Pair three products with three prices and print a formatted receipt. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Pair three products with three prices and print a formatted receipt. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "pen 2\nbook 7\nbag 12",
       "hint": "Watch out for this common mistake: Expecting zip to keep extra items from a longer list automatically."
@@ -471,7 +471,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Find students who joined both clubs and those who joined only the first club. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Find students who joined both clubs and those who joined only the first club. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "['B']\n['A', 'C']",
       "hint": "Watch out for this common mistake: Confusing difference (a-b) with symmetric difference (a^b)."
@@ -487,7 +487,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Write a recursive function that sums the first n nonnegative integers. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Write a recursive function that sums the first n nonnegative integers. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "15",
       "hint": "Watch out for this common mistake: Writing a recursive call without returning its result or without a base case."
@@ -503,7 +503,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Create a Student class holding a name and a method that introduces them. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Create a Student class holding a name and a method that introduces them. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "Hi, I am Mia",
       "hint": "Watch out for this common mistake: Forgetting self in a method or using a local variable instead of self.value."
@@ -519,7 +519,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Build Shape and Rectangle classes where Rectangle has an area() method. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Build Shape and Rectangle classes where Rectangle has an area() method. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "20",
       "hint": "Watch out for this common mistake: Assuming a child method and parent method both run automatically after an override."
@@ -535,7 +535,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Sort a list of (name, score) pairs from highest to lowest score. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Sort a list of (name, score) pairs from highest to lowest score. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "[('Ben', 9), ('Cara', 6), ('Alex', 4)]",
       "hint": "Watch out for this common mistake: Trying to put assignments, loops or many statements inside one lambda expression."
@@ -551,7 +551,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Create a generator yielding even numbers below 10, then iterate through them. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Create a generator yielding even numbers below 10, then iterate through them. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "[0, 2, 4, 6, 8]",
       "hint": "Watch out for this common mistake: Trying to index a generator as if it were a list, or forgetting it can be exhausted."
@@ -567,7 +567,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Extract every three-digit number from a string using a suitable pattern. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Extract every three-digit number from a string using a suitable pattern. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "['123', '999']",
       "hint": "Watch out for this common mistake: Assuming . matches only a literal full stop; it normally matches many characters."
@@ -583,7 +583,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Read a JSON string holding a game score and print the score. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Read a JSON string holding a game score and print the score. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "12",
       "hint": "Watch out for this common mistake: Using single quotes for keys inside JSON text; JSON requires double-quoted string keys."
@@ -599,7 +599,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Write three asserts for a function that returns the larger of two numbers. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Write three asserts for a function that returns the larger of two numbers. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "3 tests passed",
       "hint": "Watch out for this common mistake: Testing only one successful input while missing zero, negative values and invalid input."
@@ -615,7 +615,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Read three CSV rows and calculate the average score in the final column. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Read three CSV rows and calculate the average score in the final column. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "10",
       "hint": "Watch out for this common mistake: Parsing quoted fields using text.split(\",\") instead of csv.reader."
@@ -631,7 +631,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Write a function returning -1 when the target is absent from a sorted list. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Write a function returning -1 when the target is absent from a sorted list. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "-1",
       "hint": "Watch out for this common mistake: Applying binary search to unsorted data or updating left/right without excluding mid."
@@ -647,7 +647,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Annotate a function that takes a string and returns its length as an integer. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Annotate a function that takes a string and returns its length as an integer. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "6",
       "hint": "Watch out for this common mistake: Believing a type hint automatically converts strings to integers."
@@ -663,7 +663,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Calculate the bitwise OR of 0b1010 and 0b0101 and write the result in binary. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Calculate the bitwise OR of 0b1010 and 0b0101 and write the result in binary. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "0b1111",
       "hint": "Watch out for this common mistake: Confusing bitwise & with boolean and; they operate differently and have different precedence."
@@ -679,7 +679,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Convert 29 to binary and verify by converting back. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Convert 29 to binary and verify by converting back. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "0b11101\n29",
       "hint": "Watch out for this common mistake: Writing a binary-looking sequence without specifying base 2 when converting it."
@@ -695,7 +695,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Convert 0b11110000 to hexadecimal and back. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Convert 0b11110000 to hexadecimal and back. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "0xf0\n240",
       "hint": "Watch out for this common mistake: Assuming hexadecimal 10 means ten in denary; it means sixteen."
@@ -711,7 +711,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Format a computed percentage to one decimal place. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Format a computed percentage to one decimal place. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "43.8%",
       "hint": "Watch out for this common mistake: Using rounded intermediate values for financial totals and expecting exact results."
@@ -727,7 +727,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Sort words by their lengths, shortest first. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Sort words by their lengths, shortest first. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "['cat', 'dog', 'banana', 'elephant']",
       "hint": "Watch out for this common mistake: Trying to call the key function immediately, e.g. key=str.lower() instead of key=str.lower."
@@ -743,7 +743,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Check if any test score is below 40 and whether all scores are nonnegative. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Check if any test score is below 40 and whether all scores are nonnegative. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "True\nTrue",
       "hint": "Watch out for this common mistake: Mixing up any and all, especially when checking whether everyone passed."
@@ -759,7 +759,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Use a lambda to sort pairs by their second number. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Use a lambda to sort pairs by their second number. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "[('B', 3), ('C', 5), ('A', 6)]",
       "hint": "Watch out for this common mistake: Writing lambda as if it were a multi-statement block."
@@ -775,7 +775,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Create a dictionary mapping numbers 1–5 to their squares. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Create a dictionary mapping numbers 1–5 to their squares. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}",
       "hint": "Watch out for this common mistake: Forgetting the colon between key and value expressions."
@@ -791,7 +791,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Find all words ending in \"ing\" in a sentence. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Find all words ending in \"ing\" in a sentence. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "['coding', 'reading']",
       "hint": "Watch out for this common mistake: Using \\d when you mean a literal letter d, or forgetting raw string notation."
@@ -807,7 +807,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Make a Book class with title and pages attributes, then create two books. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Make a Book class with title and pages attributes, then create two books. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "200\nMaths",
       "hint": "Watch out for this common mistake: Forgetting to assign self.coins and creating only a local variable coins."
@@ -866,7 +866,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Trace the middle values when searching for 40 in [10,20,30,40,50]. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Trace the middle values when searching for 40 in [10,20,30,40,50]. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "30\n40",
       "hint": "Watch out for this common mistake: Using a middle index based on the full list after changing the search boundaries."
@@ -882,7 +882,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Display a scoreboard numbered 1, 2, 3 with enumerate(). Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Display a scoreboard numbered 1, 2, 3 with enumerate(). Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "1 Mia\n2 Jo\n3 Kai",
       "hint": "Watch out for this common mistake: Assuming enumerate changes the underlying list or its indexes."
@@ -898,7 +898,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Create a dictionary from names and marks with dict(zip(names, marks)). Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Create a dictionary from names and marks with dict(zip(names, marks)). Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "{'Mia': 9, 'Kai': 7}",
       "hint": "Watch out for this common mistake: Expecting an unpaired third item to be preserved."
@@ -914,7 +914,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Swap two variables without creating a temporary one. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Swap two variables without creating a temporary one. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "9 5",
       "hint": "Watch out for this common mistake: Trying to unpack three values into two variables without a starred target."
@@ -930,7 +930,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Compare round(1.234, 1) with formatting it to one decimal place. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Compare round(1.234, 1) with formatting it to one decimal place. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "1.2\n1.2",
       "hint": "Watch out for this common mistake: Assuming round() always behaves like decimal rounding learned in primary school."
@@ -946,7 +946,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Find the name of the longest word in a list using max(..., key=len). Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Find the name of the longest word in a list using max(..., key=len). Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "elephant",
       "hint": "Watch out for this common mistake: Calling min([]) without handling the empty-list case."
@@ -962,7 +962,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Count how often \"py\" occurs in text without caring about letter case. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Count how often \"py\" occurs in text without caring about letter case. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "4",
       "hint": "Watch out for this common mistake: Assuming count(\"ana\") counts overlapping appearances separately."
@@ -978,7 +978,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Find the two most common letters in a short word. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Find the two most common letters in a short word. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "[('a', 3), ('n', 2)]",
       "hint": "Watch out for this common mistake: Assuming Counter preserves the order of counts when several items tie."
@@ -994,7 +994,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Parse a JSON list of scores and find its maximum. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Parse a JSON list of scores and find its maximum. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "9",
       "hint": "Watch out for this common mistake: Confusing loads (string input) with load (file input)."
@@ -1010,7 +1010,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Serialize a dictionary with two fields and an indent of 2. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Serialize a dictionary with two fields and an indent of 2. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "{\n  \"level\": 2,\n  \"ready\": true\n}",
       "hint": "Watch out for this common mistake: Expecting dumps() to return a dictionary instead of a string."
@@ -1026,7 +1026,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Compute the date 30 days after a chosen starting date. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Compute the date 30 days after a chosen starting date. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "2026-12-17",
       "hint": "Watch out for this common mistake: Treating weekday() as Sunday=0 or trying to add a plain integer to a date."
@@ -1042,7 +1042,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "List all teams of two from four names and count them. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Make all the teams of two from four names and print how many there are. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "6",
       "hint": "Watch out for this common mistake: Mistaking combinations for permutations, where order matters."
@@ -1058,7 +1058,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Convert 42 to binary, then check that the conversion back gives 42. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Convert 42 to binary, then check that the conversion back gives 42. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "0b101010\n42",
       "hint": "Watch out for this common mistake: Reading 10010 as a base-ten number during conversion."
@@ -1074,7 +1074,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Convert hexadecimal 3F to denary and binary. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Convert hexadecimal 3F to denary and binary. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "63\n0b111111",
       "hint": "Watch out for this common mistake: Reading hex 2A as decimal 2+10 rather than 2×16+10."
@@ -1090,7 +1090,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Make a list of the squares of numbers 1–20 that are multiples of 4. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Make a list of the squares of numbers 1–20 that are multiples of 4. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "[16, 64, 144, 256, 400]",
       "hint": "Watch out for this common mistake: Placing the condition before for when you intend a simple filter."
@@ -1106,7 +1106,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Extract the suffix and parent of \"projects/python/main.py\". Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Extract the suffix and parent of \"projects/python/main.py\". Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": ".py\nprojects/python",
       "hint": "Watch out for this common mistake: Thinking PurePosixPath can read files by itself; it only describes paths."
@@ -1122,7 +1122,7 @@ export const EXTRA_EXERCISES = {
     },
     {
       "title": "Independent challenge",
-      "prompt": "Write a function rejecting negative ages with ValueError and test the catch. Open Visualize task for the starting values and the output to match. Work the answer out with code: a program that only prints the answer is not accepted.",
+      "prompt": "Write a function rejecting negative ages with ValueError and test the catch. Use the starting values below and match the expected output. Work the answer out with code: a program that only prints the answer is not accepted.",
       "starter": "# Independent practice: write your complete solution here.\n",
       "expected": "Invalid age",
       "hint": "Watch out for this common mistake: Silently returning an unrelated value instead of explaining invalid input, or catching every error."

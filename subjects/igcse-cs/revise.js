@@ -1,6 +1,9 @@
 // Revision: build a flashcard deck from chosen topics or your weak spots and test yourself.
 // Every key term, multiple-choice question and written question on the site becomes a card.
 // Cards you know come back later (spaced repetition); cards you miss come back soon.
+import {shownParts} from './question-parts.js?v=1';
+import {pageHead} from './page.js?v=3';
+
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const inline = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 const KEY = 'fresh:igcse-cs:rev', DAY = 864e5, GAPS = [0, 1, 3, 7, 16, 35];
@@ -20,8 +23,8 @@ function build(TOPICS) {
   CARDS = [];
   for (const t of TOPICS) {
     for (const s of t.subtopics) (s.keyTerms || []).forEach(([k, v], i) => CARDS.push({id: `k:${s.id}:${i}`, kind: 'term', t, sub: s.id, term: k, def: v}));
-    t.questions.forEach((q, i) => CARDS.push({id: `q:${t.id}:${i}`, kind: 'mcq', t, sub: q.sub, front: q.q, options: q.options || [], correct: q.correct, why: q.why}));
-    t.written.forEach((w, i) => CARDS.push({id: `w:${t.id}:${i}`, kind: 'written', t, sub: w.sub, front: w.q, marks: w.marks, scheme: w.markScheme || []}));
+    t.questions.forEach((q, i) => CARDS.push({id: `q:${t.id}:${i}`, kind: 'mcq', t, sub: q.sub, front: q.q, options: q.options || [], correct: q.correct, why: q.why, show: q}));
+    t.written.forEach((w, i) => CARDS.push({id: `w:${t.id}:${i}`, kind: 'written', t, sub: w.sub, front: w.q, marks: w.marks, scheme: w.markScheme || [], show: w}));
   }
   return CARDS;
 }
@@ -57,7 +60,6 @@ const plural = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`;
 const isNum = t => /^\d+$/.test(String(t.id));
 const topicLabel = t => isNum(t) ? `Topic ${t.id}` : String(t.id);
 const hue = t => t.strand ? ` s-${esc(t.strand)}` : ` t-${esc(t.id)}`;   // the class that gives a topic its own colour
-const siteName = () => (document.querySelector('.fresh-subject-title')?.textContent || '').trim() || 'IGCSE revision';
 
 // progress ring: m% in green, then l% more in amber
 const arc = (cls, v) => v > 0 ? `<circle class="arc ${cls}" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="${Math.min(100, v).toFixed(1)} 100"/>` : '';
@@ -102,11 +104,8 @@ function setup(TOPICS, all, weakTopics) {
   const seg = (label, attr, list, isOn, multi) => `<div class="rvx-opt"><span>${label}</span><div class="rvx-seg${multi ? ' multi' : ''}" role="group" aria-label="${label}">${list.map(([k, l]) => `<button type="button" data-${attr}="${k}" class="${isOn(k) ? 'on' : ''}" aria-pressed="${isOn(k)}">${l}</button>`).join('')}</div></div>`;
   const startLabel = preview ? `Start ${plural(preview, 'card')} <span aria-hidden="true">→</span>` : pref.mode === 'topics' && !chosen.length ? 'Choose a deck first' : pref.mode === 'topics' ? 'No cards of these types' : 'Nothing due yet: try Everything';
   const start = `<button type="button" class="fcx-go rvx-start" data-start ${preview ? '' : 'disabled'}>${startLabel}</button>`;
-  const site = siteName();
-  return `<section class="fcx fcx-page rvx-setup">
-    <nav class="fcx-crumbs" aria-label="Breadcrumb"><a href="#/">${esc(site.replace(/^IGCSE\s+/, ''))}</a><span aria-hidden="true">›</span><span aria-current="page">Flashcards</span></nav>
-    <header class="fcx-head"><p class="fcx-kicker">Cambridge ${esc(site)}</p><h1>Flashcards</h1>
-      <p class="fcx-lead">Recall first, then flip and rate yourself honestly. Cards you miss come back soon; cards you know come back later.</p></header>
+  return `${pageHead({path: ['Flashcards'], kicker: `${num(all.length)} cards on all ten topics`, title: 'Flashcards', lead: 'Recall first, then flip and rate yourself. Cards you miss come back soon; cards you know come back later.', pic: 'cards'})}
+  <section class="fcx fcx-page rvx-setup">
     <div class="fcx-progress">
       <div class="fcx-side">
         <div class="fcx-sum">${ring(pc(c.mastered), pc(c.learning), Math.round(pc(c.mastered)) + '%', 'mastered')}
@@ -161,6 +160,9 @@ function faces(c) {
   };
 }
 const TAG = {new: 'New', learning: 'Learning', tricky: 'Tricky', mastered: 'Mastered'};
+// the code, circuit or table a question is about, under its card
+let draw = null;
+const given = c => { const html = draw && c.show ? shownParts(c.show, draw) : ''; return html ? `<div class="rvx-given">${html}</div>` : ''; };
 function card() {
   const d = run.deck, c = d[run.at], s = st(c), f = faces(c);
   const tag = s ? (s[0] >= 4 ? 'mastered' : s[2] >= 2 ? 'tricky' : 'learning') : 'new';
@@ -179,7 +181,7 @@ function card() {
           <span class="fcx-face fcx-front"><small class="fcx-kick">${f.kick}</small>${f.front}<span class="fcx-meta"><i class="fcx-dot ${tag}"></i>${TAG[tag]} · ${where}</span><small class="fcx-hint">${f.hint}</small></span>
           <span class="fcx-face fcx-back"><small class="fcx-kick">${f.label}</small>${f.back}<span class="fcx-meta">${f.foot ? f.foot + ' · ' : ''}${where}</span></span>
         </button>
-        ${choices}
+        ${given(c)}${choices}
         <div class="fcx-rate" data-when="back" ${run.flipped ? '' : 'hidden'}>
           <button type="button" data-rate="0" class="fcx-r again${sug === 0 ? ' sug' : ''}"><b>Missed it</b><small>back soon</small></button>
           <button type="button" data-rate="1" class="fcx-r hard"><b>Shaky</b><small>tomorrow</small></button>
@@ -211,7 +213,8 @@ function done() {
 export function revisePage() { return '<div id="rv-root"></div>'; }
 
 let hashHooked = false;
-export function mountRevise(root, TOPICS, weakTopics, earn) {
+export function mountRevise(root, TOPICS, weakTopics, earn, H) {
+  draw = H;
   const box = root.querySelector('#rv-root'); if (!box) return;
   const all = build(TOPICS);
   const playing = () => !!run && run.at < run.deck.length;

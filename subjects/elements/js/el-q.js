@@ -246,19 +246,30 @@
     if (s.got < s.of) EL.sets.mistake(key); else EL.sets.fixed(key);
     return ok;
   };
+  /* a typed inequality (x > 4, or 4 < x) must point the right way; a number on its own is read as the end value */
+  const FLIP = { '<': '>', '>': '<', '≤': '≥', '≥': '≤' };
+  const relWrong = EL.relWrong = (p, src) => {
+    const want = EL.relOf && EL.relOf(p), m = want && /^(.*?)(<=|>=|=<|=>|≤|≥|<|>)/.exec(String(src)); if (!m) return false;
+    let r = { '<=': '≤', '=<': '≤', '>=': '≥', '=>': '≥' }[m[2]] || m[2]; if (/\d/.test(m[1])) r = FLIP[r];
+    return r !== want.r;
+  };
   function checkPart(p, src) {
     src = String(src).trim(); if (!src) return false;
     if (p.e) {
-      const s = src.replace(/^\s*[a-z]\s*(\(\s*[a-z]\s*\))?\s*=/i, '').replace(/^\s*(f'|dy\/dx)\s*\(?x?\)?\s*=/i, '').replace(p.diffConst ? /\+\s*c\s*$/i : /$^/, '');
+      const s = EL.bareExpr(src, p);
       if (EL.sameExpr(s, p.e, p.vars || ['x'])) return !EL.formIssue(p, s);
       if (p.diffConst) { const f = EL.parse(s), g = EL.parse(p.e); if (!f || !g) return false; const d = []; for (const x of [0.4, 0.9, 1.3, 1.8]) { try { d.push(f({ x }) - g({ x })); } catch (e) { return false; } } return d.every((v) => isFinite(v) && Math.abs(v - d[0]) < 1e-6); }
       return false;
     }
-    if (p.n) return EL.checkNums({ nums: p.n, sf: p.sf, dp: p.dp, tol: p.tol, pm: p.pm, ordered: p.ord }, src);
+    if (p.n && relWrong(p, src)) return false;
+    if (p.n) return EL.checkNums({ nums: p.n, sf: p.sf, dp: p.dp, tol: p.tol, pm: p.pm, ordered: p.ord, q: p.q, a: p.a }, src);
     return false;
   }
   EL.checkPart = checkPart;
   const label = (i, n) => (n > 1 ? `(${String.fromCharCode(97 + i)})` : '');
+
+  /* where the row has a sign to choose, the question need not say to type the end value */
+  EL.askText = (p, boxed, t) => (boxed && EL.relOf(p) ? String(t).replace(/\s*Type the (?:boundary|end) value of \$[a-z]\$[^)]*\)\./, '') : t);
 
   /* mode: 'practise' (check as you go), 'test' (answers kept until the end), 'review' (marked, with mark schemes) */
   EL.qcard = function (host, it, o = {}) {
@@ -271,8 +282,10 @@
     /* typed: answers typed and checked (o.typed, else every course but A Level); boxed: answer boxes (IGCSE) */
     const typed = o.typed != null ? !!o.typed : !(lesson && EL.selfOnly(lesson.b)), boxed = !!(lesson && EL.boxed(lesson.b));
     const autoP = (p) => typed && !!(p.n || p.e);
+    /* the part with its question in full, so the feedback can read what was asked */
+    const asked = (i) => Object.assign({}, parts[i], { q: [single ? stem : '', parts[i].q].filter(Boolean).join(' ') });
     st.box = st.box || parts.map(() => null);
-    const rows = parts.map((p, i) => (autoP(p) ? EL.ansRow(p, { id: `qi-${o.uid || ''}${i}`, boxed }) : null));
+    const rows = parts.map((p, i) => (autoP(p) ? EL.ansRow(asked(i), { id: `qi-${o.uid || ''}${i}`, boxed }) : null));
     const howOf = (p, i) => (rows[i].kind === 'boxes' ? EL.boxHow(p) : rows[i].kind === 'line' && p.e ? p.how || 'Use the keys for powers, roots and π. The line under the box shows how your answer reads.' : p.how || hintOf(p));
     const tidy = (s) => (boxed ? String(s || '').replace(/,? separated by commas/g, '') : s);
     /* worked on paper: "Type a, then b" is not needed */
@@ -292,7 +305,7 @@
         ${x.h && mode !== 'test' ? `<details class="qc-hint"><summary>A hint</summary><div>${EL.mtext(x.h)}</div></details>` : ''}
         <ol class="qc-parts${single ? ' one' : ''}">${parts.map((p, i) => `
           <li class="qp" data-i="${i}">
-            <div class="qp-q">${label(i, parts.length) ? `<span class="qp-l">${label(i, parts.length)}</span>` : ''}<div class="qp-t">${EL.mtext(say(single ? [stem, p.q].filter(Boolean).join(' ') : p.q))}</div><span class="qp-m">[${p.m || 1}]</span></div>
+            <div class="qp-q">${label(i, parts.length) ? `<span class="qp-l">${label(i, parts.length)}</span>` : ''}<div class="qp-t">${EL.mtext(EL.askText(asked(i), typed && boxed, say(single ? [stem, p.q].filter(Boolean).join(' ') : p.q)))}</div><span class="qp-m">[${p.m || 1}]</span></div>
             ${autoP(p) ? `<form class="qp-f${rows[i].kind === 'plain' ? '' : ' qa-f'}" autocomplete="off"><label class="sr" for="qi-${o.uid || ''}${i}">Answer${label(i, parts.length) ? ' to part ' + label(i, parts.length) : ''}</label>${rows[i].html}${mode === 'practise' ? '<button class="pill" type="submit">Check</button>' : ''}</form><label class="sr" for="qw-${o.uid || ''}${i}">Working</label><textarea class="q-work" id="qw-${o.uid || ''}${i}" rows="2" spellcheck="false" placeholder="Working, one step per line (optional: it can earn method marks)">${esc((st.work || [])[i] || '')}</textarea>${howOf(p, i) ? `<p class="qp-how">${esc(howOf(p, i))}</p>` : ''}` : mode === 'test' ? '<p class="qp-how">Work this part on paper. You will mark it yourself against the mark scheme at the end.</p>' : ''}
             <div class="qp-fb" aria-live="polite"></div>
             <div class="qp-ms" hidden></div>
@@ -345,8 +358,6 @@
       selfMark(i);
       if (st.got[i] != null) finish();
     }
-    /* the part with its question in full, so the feedback can read what was asked */
-    const asked = (i) => Object.assign({}, parts[i], { q: [single ? stem : '', parts[i].q].filter(Boolean).join(' ') });
     /* right first time earns every mark; right on the second try loses one */
     const right = (i, v) => {
       const p = parts[i], m = p.m || 1, second = st.tries[i] > 1, el = P[i], note = v ? EL.ansNote(p, v) : '';
@@ -361,6 +372,8 @@
         f.onsubmit = (e) => {
           e.preventDefault(); if (C[i].locked()) return; const v = C[i].value();
           if (!v) { if (C[i].partial()) el.querySelector('.qp-fb').innerHTML = '<p class="fb try">Fill in every box first.</p>'; return; }
+          const un = tidy(EL.unread(asked(i), v));   /* a slip of typing does not use up a try */
+          if (un) { el.querySelector('.qp-fb').innerHTML = `<p class="fb try">${un}</p>`; return; }
           st.ans[i] = v; st.box[i] = C[i].raw(); st.tries[i]++;
           if (checkPart(asked(i), v)) { right(i, v); finish(); return; }
           const why = tidy(EL.diagnose(asked(i), v));

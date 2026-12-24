@@ -1,0 +1,145 @@
+// The picture that fills the first screen: the lake at night where the three sciences meet. Biology is the water and what lives
+// in it, chemistry the laboratory on the island (and the lens that shows what water is made of), physics the observatory, the
+// dam and the power it sends to the laboratory. Look: wow.css beside this file, shared part: ../wow.css and ../wow.js.
+// It is drawn in layers, back to front: the sky, two curtains of aurora, the far shore, the land and water, and everything that
+// lives and moves. Only the last one is redrawn while it plays. Tap the water and a fish leaps; tap the sky for a shooting star.
+const n = v => Math.round(v * 10) / 10;
+const P = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`;
+const S = (d, c, w = 2, x = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const C = (x, y, r, f, e = '') => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${f}" ${e}/>`;
+const E = (x, y, a, b, f, t = 0, e = '') => `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(a)}" ry="${n(b)}" fill="${f}" ${t ? `transform="rotate(${t} ${n(x)} ${n(y)})"` : ''} ${e}/>`;
+const R = (x, y, w, h, f, r = 0, e = '') => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${r}" fill="${f}" ${e}/>`;
+const G = (t, ...k) => `<g transform="${t}">${k.join('')}</g>`;
+const at = (x, y, s, ...k) => G(`translate(${n(x)} ${n(y)}) scale(${s})`, ...k);
+const move = (cls, style, ...k) => `<g class="${cls}" style="${style}">${k.join('')}</g>`;
+const rep = (k, f) => Array.from({length: k}, (_, i) => f(i)).join('');
+const seed = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const ball = (x, y, r, a, b) => C(x, y, r, b) + C(x - r * .12, y - r * .14, r * .82, a) + E(x - r * .35, y - r * .4, r * .22, r * .16, 'rgba(255,255,255,.75)', -35);
+const K = '#12211d', W = '#fdfaf0', br2 = '#643d27', y1 = '#f8cb52', y2 = '#dc9b25', r1 = '#e2604f', r2 = '#b23a36';
+
+/* ---------- the pieces ---------- */
+const pine = (h, a, b) => { const x = k => n(h * k), half = `M0 ${-h}L${x(.13)} ${x(-.7)}H${x(.07)}L${x(.21)} ${x(-.42)}H${x(.12)}L${x(.29)} ${x(-.06)}H${x(.035)}V0H`; return P(`${half}${x(-.035)}V${x(-.06)}H${x(-.29)}L${x(-.12)} ${x(-.42)}H${x(-.21)}L${x(-.07)} ${x(-.7)}H${x(-.13)}z`, a) + P(`${half}0z`, b); };
+const heron = () => S('M-6-62L-8-30L-12 4M8-60L12-30L10 4', '#d9a441', 4) + P('M52-78C30-104-14-104-30-78c-4 16 22 26 44 20 16-4 28-10 38-20z', '#dbe8ec') + P('M52-78c-18-6-44-2-56 14 6 6 12 7 18 6 16-4 28-10 38-20z', '#8ba4b2') + P('M74-70C52-86 22-84 6-72c18 6 42 6 68 2z', '#4c6475') + P('M66-66C46-72 26-72 14-66c14 6 34 6 52 0z', '#38505f')
+  + move('nod', 'transform-origin: -24px -82px', S('M-24-84C-52-96-10-128-30-150', '#eef5f6', 10) + S('M-20-84c-24-12 14-42-5-64', '#a9bfc9', 3) + P('M-40-158c4-8 18-8 21 1 1 7-5 11-12 10-6 0-10-5-9-11z', '#eef5f6') + P('M-39-157l-46 11 46 2z', '#ffc14a') + P('M-39-152l-46 6 46 2z', '#d18a22') + S('M-26-161c10-5 20-2 32 7', K, 3.600) + C(-31, -154, 2.400, K));
+const fin = (a, b, c) => `<g class="tail">${P('M54 0l38-26c-8 18-8 34 0 52z', b) + P('M54 0l38 26c-7-9-8-17-7-26z', c)}</g>`;
+const fish = (a, b, c) => fin(a, b, c) + P('M-14-30C0-52 26-50 34-28z', b) + P('M-10 26c6 14 18 16 28 14l-4-16z', c) + P('M-72 2C-44-40 28-42 64 0 28 42-44 40-72 2z', a) + P('M-72 2C-30 18 30 18 64 0 28 42-44 40-72 2z', 'rgba(12,22,50,.2)') + [-16, 6, 28].map(x => P(`M${x}-31c8 12 9 26 2 40-6-12-8-26-2-40z`, c)).join('') + P('M-34-6c10 8 10 18 0 26 16 0 24-10 24-14s-10-12-24-12z', b) + C(-50, -6, 6.500, W) + C(-51, -6, 3.600, K);
+const KOI = ['#ffb63d', '#f07b2a', '#c04a1d'], SILVER = ['#cfe6ea', '#8fb4c2', '#5f8a9a'], ROSE = ['#f49a8c', '#d8604f', '#a93c39'];
+const weed = (h, f, d = 1) => S(`M0 0C${10 * d} ${n(-h * .3)} ${-10 * d} ${n(-h * .6)} ${4 * d} ${-h}`, f, 4) + rep(Math.floor(h / 17), i => P('M0 0c10-10 22-10 30-4-8 8-20 10-30 4z', f, `transform="translate(${n(Math.sin(i * .9 + .4) * 4 * d)} -${12 + i * 17}) rotate(${i % 2 ? -28 : 205})"`));
+const reeds = () => [[0, 96, 0], [14, 128, 3], [30, 110, -4], [44, 78, 5]].map(([x, h, t]) => G(`translate(${x} 0) rotate(${t})`, S(`M0 14V-${h}`, '#2f7a48', 4) + R(-4.500, -h - 4, 9, 28, '#7a4a2c', 4.500) + R(0, -h - 4, 4.500, 28, '#4e2c19', 3))).join('') + P('M6 14C4-30-8-60-24-78-12-44-8-20-8 14zM24 14c2-40 10-66 28-90-6 38-10 60-12 90zM40 14c2-24 12-44 30-56-8 22-12 38-14 56z', '#4b9c55');
+const lily = () => E(0, 0, 38, 7, '#4fae5b') + E(3, 3, 35, 5, '#1f6a40') + P('M0-3l-12-3 24-1z', '#1f6a40');
+const bloom = () => P('M0 0c-18 0-24-10-22-18 10 2 18 8 22 18zM0 0c18 0 24-10 22-18-10 2-18 8-22 18z', '#e98aa0') + P('M0 0c-12-6-14-18-8-26C0-20 4-10 0 0zM0 0c12-6 14-18 8-26C0-20-4-10 0 0z', '#fbd3dc') + C(0, -8, 4, y1);
+const frog = () => P('M-26 0c-4-12 4-18 12-18 4-12 26-14 34-2 10 4 12 14 8 20z', '#86cc66') + P('M28 0c4-6 2-16-8-20 2 10-8 18-46 20z', '#3f8f45') + C(-8, -24, 6.500, '#86cc66') + C(-9, -25, 3.600, W) + C(-10, -25, 2.200, K) + P('M-26 0c0-8 10-10 18-6l2 6z', '#b4e88c') + `<g class="gulp">${E(-15, -6, 7, 5, '#c9f0a4')}</g>` + S('M-22-11c6 3 14 3 20 0', '#2d6b38', 1.600);
+// the laboratory: a lit glass front with the benches showing. Its corner is at 0, 0
+const lab = () => R(150, -276, 26, 60, '#b84e1c') + R(165, -276, 11, 60, '#7f3110') + R(146, -284, 34, 10, '#f7e6cd', 1) + P('M230-210l46 22V0h-46z', '#8f3a14') + R(0, -210, 230, 210, '#d9682a') + R(0, -210, 7, 210, '#ef8a45') + P('M240-226l48 23v17l-48-23z', '#c9a884') + R(-12, -226, 252, 18, '#f7e6cd', 2) + R(-12, -213, 252, 5, '#d8bd97') + R(14, -196, 202, 88, '#ffe09a') + R(14, -94, 202, 78, '#ffd47e')
+  + P('M20-196h44L20-148z', '#fff1c9') + P('M115-196l-14 22h28z', '#fff6db') + S('M115-208v14', br2, 2.4) + P('M115-94l-12 18h24z', '#fff6db') + S('M115-108v16', br2, 2.4)
+  + R(14, -122, 202, 14, '#a94a1a') + R(14, -32, 202, 16, '#a94a1a') + R(14, -122, 202, 4, '#c9662c') + R(14, -32, 202, 4, '#c9662c')
+  + R(156, -178, 48, 5, '#b06a2c') + [['#e2604f', 160], ['#2f7fc0', 171], ['#45a056', 182], ['#8a5fc0', 193]].map(([c, x], i) => R(x, -192 + i % 2 * 3, 8, 14 - i % 2 * 3, c, 2)).join('')
+  + at(56, -174, .74, P('M-7 0h14v22l20 38a6 6 0 0 1-5 9h-44a6 6 0 0 1-5-9l20-38z', '#fff6dd'), P('M-15.500 38h31l11.500 22a6 6 0 0 1-5 9h-44a6 6 0 0 1-5-9z', '#d2465c'), P('M8 38h7.500l11.500 22a6 6 0 0 1-5 9H10z', '#a82f48'), S('M-7 0v22l-20 38a6 6 0 0 0 5 9h44a6 6 0 0 0 5-9L7 22V0', br2, 3))
+  + [['#3b8f7c', 0], ['#5f58c8', 1], ['#f0702b', 2], ['#2f7fc0', 3]].map(([c, i]) => R(96 + i * 14, -160, 9, 38, '#fff6dd', 4) + R(96 + i * 14, -146 + i % 2 * 5, 9, 24 - i % 2 * 5, c, 4)).join('') + R(92, -150, 60, 4, br2)
+  + C(70, -76, 10, '#7a4a2c') + C(68, -72, 8, '#f0c49c') + P('M60-80c2-8 18-9 20 1-8-1-14 0-20-1z', '#5a321a') + P('M54-32c0-22 4-34 16-34s16 12 16 34z', W) + P('M72-66c10 1 14 13 14 34H74z', '#dcd5c2') + S('M80-54l20 9', W, 6) + C(101, -45, 3.4, '#f0c49c')
+  + C(124, -50, 15, '#fff6dd') + P('M109-48a15 15 0 0 0 30 0z', '#45a056') + R(120, -76, 8, 16, '#fff6dd') + S('M112-32l12-8 12 8', br2, 3) + S('M128-74c20-6 30 6 34 24', br2, 3) + R(155, -52, 14, 20, '#fff6dd', 2) + R(155, -44, 14, 12, '#45a056', 2)
+  + S('M81-196v74M148-196v74M81-94v62M148-94v62', 'rgba(122,60,24,.5)', 3) + rep(3, i => P(`M240 ${-170 + i * 52}l26 12v26l-26-12z`, '#ffcf6e') + P(`M240 ${-170 + i * 52}l26 12v7l-26-12z`, '#ffe6a3'));
+const dome = () => R(-44, -46, 88, 46, '#eceaf6') + P('M10-46h34V0H10z', '#a9a4d2') + R(-12, -28, 18, 28, '#5f58c8', 2) + R(-34, -32, 12, 14, '#ffd766', 1) + R(22, -32, 12, 14, '#f2b340', 1)
+  + `<g class="scope" style="transform-origin: 0px -58px">${G('rotate(-34 -4 -58)', R(-11, -122, 17, 68, '#f7bd4e', 3), R(-1, -122, 7, 68, '#c9831f', 3), R(-15, -128, 25, 11, '#fdfbff', 3), R(-11, -92, 17, 5, '#8a5a12'))}</g>`
+  + P('M-50-46a50 50 0 0 1 100 0z', '#fdfbff') + P('M18-92c20 8 32 24 32 46H14c10-14 11-32 4-46z', '#bbb6df') + P('M-38-79l17-12 21 45H-20z', '#2c2875') + `<g class="scope" style="transform-origin: 0px -58px">${G('rotate(-34 -4 -58)', R(-11, -122, 17, 66, '#f7bd4e', 3), R(-1, -122, 7, 66, '#c9831f', 3), R(-15, -128, 25, 11, '#fdfbff', 3), R(-11, -92, 17, 5, '#8a5a12'))}</g>` + P('M-22-46h24l-6-13h-22z', '#2c2875') + R(-53, -51, 106, 8, '#8f8ac4', 2) + R(-53, -51, 106, 3, '#c9c5ea', 1.500);
+const pylon = () => S('M-16 0L-4-110M16 0L4-110M-14-20L10-50M14-20L-10-50M-9-60L6-86M9-60L-6-86', '#d9d7f3', 3) + S('M-26-92h52M-20-72h40M0-112L-26-92M0-112L26-92', '#d9d7f3', 3) + [-26, 26].map(x => R(x - 2, -92, 4, 9, y1)).join('');
+// a dam cut through: thicker towards the bottom, where the water pushes harder. The water's surface is at y = 0
+const dam = h => P(`M0-46h46v52l${n(h * .46)} ${h}H0z`, '#d9d6ea') + P(`M24-46h22v52l${n(h * .46)} ${h}h-52z`, '#9d98ca') + R(-6, -60, 60, 15, '#f7f5fd', 2) + R(-6, -49, 60, 4, '#b9b5da') + S('M2-60v-16M24-60v-16M46-60v-16M-4-76h56', '#cfcbe8', 2.6) + C(24, -80, 4.500, y1) + S('M10-20V0M10 14v20', 'rgba(80,72,150,.25)', 2);
+const turbine = () => R(-40, -62, 80, 62, '#6a63d2', 3) + R(6, -62, 34, 62, '#38318f', 3) + R(-46, -72, 92, 12, '#d5d1f0', 2) + C(-9, -29, 20, '#ecebff') + `<g class="spin" style="transform-origin: -9px -29px">${rep(6, i => S('M-9-29v-15', '#5f58c8', 4.600, `transform="rotate(${i * 60} -9 -29)"`))}</g>` + C(-9, -29, 5, y1) + R(16, -48, 14, 12, '#ffd766', 1.500);
+// what a chemist sees in the same water
+const lens = r => C(0, 0, r + 10, '#fdf6e6') + C(0, 0, r, '#ffdfba') + P(`M${-r} 0a${r} ${r} 0 0 0 ${r * 2} 0c-${n(r * .3)} ${n(r * .5)}-${n(r * 1.6)} ${n(r * .6)}-${r * 2} 0z`, '#fbcf9d') + [[-.42, -.4, 20], [.44, -.46, -40], [.02, .08, 100], [-.5, .5, -10], [.5, .5, 60]].map(([x, y, t], i) => G(`translate(${n(x * r)} ${n(y * r)}) scale(${n(r / 7.500) / 10})`, move('jig', `animation-delay: ${-i * 1.3}s`, G(`rotate(${t})`, ball(-14, 11, 9, W, '#c9d3cf'), ball(14, 11, 9, W, '#c9d3cf'), ball(0, 0, 14, r1, r2))))).join('') + `<circle r="${r + 5}" fill="none" stroke="#fdf6e6" stroke-width="10"/><circle r="${r}" fill="none" stroke="#d8b98c" stroke-width="2"/>` + S(`M${n(r * .5 - r)} ${n(-r * .74)}A${n(r * .9)} ${n(r * .9)} 0 0 1 ${n(r * .1)} ${n(-r * .89)}`, 'rgba(255,255,255,.9)', 6);
+const boat = () => P('M-70-14c30 10 110 10 142-2-8 24-24 34-44 34h-60c-18 0-32-10-38-32z', '#a5522a') + P('M-66-6c36 10 100 10 134-2-8 20-22 30-40 30h-60c-16 0-28-8-34-28z', '#7d3a1c') + S('M-70-14c30 10 110 10 142-2', '#e8a868', 4) + S('M-58-16V-86h-16', '#4e2c19', 3.400) + C(-74, -68, 21, 'rgba(255,214,110,.22)') + R(-81, -80, 14, 21, '#ffe696', 3) + R(-83, -83, 18, 5, '#4e2c19', 2) + R(-83, -61, 18, 4, '#4e2c19', 2)
+  // a student looking up at the stars
+  + P('M-34-12c-2-18 2-34 16-36 14 0 20 14 18 38z', '#f0b43c') + P('M-14-48c12 2 16 16 14 38h-12c4-14 4-26-2-38z', '#c98620') + S('M-12-34l16-8 10-12', '#f0b43c', 6.500) + C(-21, -58, 10.500, '#f0c49c') + P('M-32-56c-4-14 10-20 20-13-8 1-12 6-13 15z', '#3b2415') + G('rotate(-42 12 -56)', R(2, -61, 32, 9, '#3a5f73', 2), R(28, -63, 12, 13, '#27424f', 2));
+const cable = tall => tall ? 'M640 838C610 830 560 780 505 716' : 'M1262 436C1220 440 1180 396 1130 338';
+
+/* ---------- light in the sky ---------- */
+const stars = (w, h, k, no) => { const r = seed(21); return rep(k, i => { const x = r() * w, y = Math.pow(r(), 1.35) * h, s = r() > .93 ? 2.6 : r() > .7 ? 1.7 : 1.05; return no && no(x, y) ? '' : C(x, y, s, r() > .8 ? '#ffe6b8' : '#eafff6', `opacity="${n(.35 + r() * .65)}"`); }); };
+// a curtain of aurora: thin upright rays standing on a waving edge
+function aurora(x0, x1, base, high, s, id) {
+  const r = seed(s), k = 74, w = (x1 - x0) / k; let h = .6; return rep(k, i => { const u = i / k, x = x0 + i * w, y = base(u), e = Math.pow(Math.sin(Math.PI * u), .7); h += (r() - h) * .5; const t = high * (.45 + h * .75) * (.5 + e * .5), y3 = base((i + 1.7) / k); return P(`M${n(x)} ${n(y)}L${n(x + w * 1.7)} ${n(y3)}L${n(x + w * 1.7 + t * .1)} ${n(y3 - t)}L${n(x + t * .1)} ${n(y - t)}z`, `url(#${id})`, `opacity="${n((.2 + h * .8) * e * 100) / 100}"`); });
+}
+const grad = (id, q, v = 'x1="0" y1="0" x2="0" y2="1"') => `<linearGradient id="${id}" ${v}>${q.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a === undefined ? '' : ` stop-opacity="${a}"`}/>`).join('')}</linearGradient>`;
+const moon = (x, y, r) => C(x, y, r * 2.5, 'rgba(255,214,120,.08)') + C(x, y, r * 1.7, 'rgba(255,214,120,.14)') + C(x, y, r * 1.26, 'rgba(255,220,140,.26)') + C(x, y, r, '#ffe08c') + P(`M${x + r * .1} ${n(y - r * .995)}a${r} ${r} 0 0 1 ${n(r * .2)} ${n(r * 1.96)}a${n(r * 1.25)} ${n(r * 1.25)} 0 0 0-${n(r * .2)}-${n(r * 1.96)}z`, 'rgba(240,170,70,.35)') + [[-.38, -.4, .2], [-.05, -.62, .1], [.3, -.36, .15], [-.55, .05, .12], [.05, -.12, .09]].map(([a, b, c]) => C(x + a * r, y + b * r, c * r, 'rgba(226,160,70,.38)')).join('');
+
+/** The picture. tall: the upright version, where the words stand above it. */
+export function lake(tall = false) {
+  const VW = tall ? 800 : 1600, VH = tall ? 1180 : 900, Y = tall ? 872 : 612;   // Y: the water's surface
+  const svg = (cls, inner, extra = '') => `<svg class="${cls}" viewBox="0 ${tall ? 0 : 40} ${VW} ${tall ? VH : VH - 40}" preserveAspectRatio="${VW > VH ? "xMidYMid" : "xMidYMax"} slice" ${extra}>${inner}</svg>`;
+  const part = (href, name, x, y, ...k) => `<a href="#/${href}" class="part" aria-label="${name}">${k.join('')}<g class="name" transform="translate(${x} ${y})"><rect x="-66" y="-23" width="132" height="44" rx="22" fill="#06201c"/><text text-anchor="middle" y="7">${name}</text></g></a>`;
+  const rnd = seed(5);
+  const mx = tall ? 470 : 1015, my = tall ? 690 : 392, mr = tall ? 112 : 158;
+  const sky = svg('lk-sky', `<defs>${grad('lkSky', [[0, '#04121f'], [.34, '#062b38'], [.62, '#0c5650'], [.84, '#3b9068'], [1, '#c9cf78']], `gradientUnits="userSpaceOnUse" x1="0" y1="${tall ? 100 : 0}" x2="0" y2="${Y}"`)}</defs>${R(0, 0, VW, Y + 20, 'url(#lkSky)')}${stars(VW, Y - 120, tall ? 120 : 190, (x, y) => Math.hypot(x - mx, y - my) < mr * 1.3 || (tall ? y > 90 && y < 430 && x < 640 : y > 95 && x < 740))}${moon(mx, my, mr)}
+    ${[[-.8, .3, .7], [.1, .12, .72], [-.55, .56, .5]].map(([a, b, l]) => R(mx + a * mr, my + b * mr, l * mr, mr * .055, 'rgba(255,238,190,.32)', 6)).join('')}`);
+  const au = `<defs>${grad('lkAu', [[0, '#4de3c0', 0], [.5, '#5df0b0', .34], [.9, '#b6ffc4', .85], [1, '#e6ffd0', .3]])}${grad('lkAv', [[0, '#a478ff', 0], [.55, '#6fd0f0', .22], [.93, '#8dffcf', .6], [1, '#c4ffe0', .15]])}</defs>`;
+  const north1 = svg('lk-north a', au + (tall ? aurora(250, 860, u => 420 + Math.sin(u * 5.4) * 46 - u * 90, 300, 9, 'lkAu') : aurora(560, 1660, u => 322 + Math.sin(u * 6.6 + .4) * 48 - u * 150, 330, 9, 'lkAu')));
+  const north2 = svg('lk-north b', au + (tall ? aurora(-40, 620, u => 560 + Math.sin(u * 4.6 + 2) * 40 - u * 120, 260, 31, 'lkAv') : aurora(420, 1400, u => 400 + Math.sin(u * 5.2 + 2) * 46 - u * 170, 270, 31, 'lkAv')));
+
+  /* the far shore */
+  const trees = (list, a, b) => list.map(([x, y, h]) => at(x, y, 1, pine(h, a, b))).join('');
+  const row = (x0, x1, k, y, h0, h1) => Array.from({length: k}, (_, i) => [x0 + (x1 - x0) * (i + rnd() * .7) / k, y + (rnd() - .5) * 8, h0 + rnd() * (h1 - h0)]);
+  const far = tall ? svg('lk-far', P(`M-20 790l90-70 60 34 90-66 80 40 60-26 110 80 90-60 260 100v90H-20z`, '#1f6b5c') + P('M220 688l44 38-22-2-16 12-14-18-22 14z', '#cfe9d6', 'opacity=".4"') + P('M-20 812c120-40 220-30 330 0s200 10 510 30v60H-20z', '#135244') + trees(row(-10, 330, 12, 852, 54, 104), '#0f4a3b', '#0a3a30') + P(`M-20 842c110-24 240-18 380 14v30H-20z`, '#0b3f33'), 'data-depth="2"')
+    : svg('lk-far', P('M-20 560l130-76 80 34 170-108 100 66 80-34 150 110 130-66 120 70 200-30 460 40v80H-20z', '#1d6a5c') + P('M360 410l52 42-26-2-20 14-22-20-20 12-14-8z', '#d6efd8', 'opacity=".4"') + P('M680 446l40 28-22 0-18 10-18-14-14 4z', '#d6efd8', 'opacity=".34"') + P('M-20 566c200-54 380-40 560-12s360 6 560-16 300 10 520 30v70H-20z', '#135244') + trees(row(-10, 860, 30, 590, 50, 104), '#10503f', '#0b4033') + P('M-20 590c220-26 420-20 620 4s260 0 300 0v30H-20z', '#0c4335') + trees(row(-20, 420, 13, 616, 70, 128), '#0a3a2e', '#062b24') + P('M-20 604c140-12 300-10 480 12H-20z', '#083228'), 'data-depth="2"');
+
+  /* the land and the water */
+  const defs = `<defs>${grad('lkSea', [[0, '#1f9a92'], [.16, '#157a80'], [.55, '#0c5163'], [1, '#062c42']])}${grad('lkRay', [[0, '#c8ffd8', .3], [1, '#c8ffd8', 0]])}${grad('lkHill', [[0, '#7a74dc'], [1, '#3d3796']])}${grad('lkHill2', [[0, '#4b45aa'], [1, '#262068']])}</defs>`;
+  const rays = (list, h) => list.map(([x, w, d, o]) => P(`M${x} ${Y}h${w}l${d + w * .7} ${h}h-${n(w * 2)}z`, 'url(#lkRay)', `opacity="${o}"`)).join('');
+  const bed = `M-20 ${VH + 20}V${VH - 34}c${VW * .12} -26 ${VW * .2} 8 ${VW * .32} -4s${VW * .16}-20 ${VW * .3} -6 ${VW * .2} 12 ${VW * .44} -6v70z`;
+  const stones = list => list.map(([x, y, r, c]) => P(`M${x - r} ${y}c0-${n(r * .9)} ${n(r * .5)}-${n(r * 1.1)} ${r}-${n(r * 1.05)}s${r} ${n(r * .3)} ${r} ${n(r * 1.05)}z`, c) + P(`M${x} ${n(y - r * 1.05)}c${n(r * .6)} 0 ${r} ${n(r * .3)} ${r} ${n(r * 1.05)}h-${n(r * .7)}c${n(r * .1)}-${n(r * .4)} 0-${n(r * .8)}-${n(r * .3)}-${n(r * 1.05)}z`, 'rgba(3,20,34,.28)')).join('');
+  const island = (x, y, w, h) => { const q = (a, b) => `${n(x + a * w)} ${n(y + b * h)}`; return P(`M${q(.17, 0)}C${q(.24, -.1)} ${q(.4, -.11)} ${q(.52, -.105)}C${q(.7, -.12)} ${q(.82, -.09)} ${q(.88, 0)}C${q(.94, .3)} ${q(.99, .7)} ${q(1.06, 1.05)}H${n(x - .05 * w)}C${q(.05, .7)} ${q(.12, .3)} ${q(.17, 0)}z`, '#a7663a')
+    + P(`M${q(.125, .26)}C${q(.35, .16)} ${q(.7, .14)} ${q(.92, .24)}L${q(.95, .42)}C${q(.7, .31)} ${q(.35, .33)} ${q(.09, .46)}z`, '#cd8950') + P(`M${q(.05, .66)}C${q(.35, .54)} ${q(.7, .53)} ${q(.985, .63)}L${q(1.01, .77)}C${q(.7, .66)} ${q(.35, .67)} ${q(.02, .8)}z`, '#7b4529') + P(`M${q(.74, -.09)}C${q(.82, -.075)} ${q(.85, -.05)} ${q(.88, 0)}C${q(.94, .3)} ${q(.99, .7)} ${q(1.06, 1.05)}H${n(x + .84 * w)}C${q(.85, .6)} ${q(.84, .25)} ${q(.74, -.09)}z`, 'rgba(50,16,30,.28)')
+    + P(`M${q(.17, 0)}C${q(.24, -.1)} ${q(.4, -.11)} ${q(.52, -.105)}C${q(.7, -.12)} ${q(.82, -.09)} ${q(.88, 0)}l${n(w * .02)} ${n(h * .05)}C${q(.7, -.02)} ${q(.35, -.02)} ${q(.155, .06)}z`, '#5cad5a') + P(`M${q(.17, 0)}C${q(.24, -.1)} ${q(.4, -.11)} ${q(.52, -.105)}C${q(.6, -.11)} ${q(.68, -.11)} ${q(.72, -.1)}C${q(.5, -.07)} ${q(.32, -.05)} ${q(.17, 0)}z`, '#8bcf6c') + [[.3, .53, 13], [.5, .5, 9], [.24, .9, 16], [.62, .86, 12], [.44, .24, 8], [.68, .4, 10]].map(([a, b, r]) => E(x + a * w, y + b * h, r, r * .6, 'rgba(60,26,16,.3)', -8)).join(''); };
+  const [px2, ps] = tall ? [610, .92] : [1392, 1.22];
+  const hill = tall ? P('M470 880L560 742l46-20 52-104 50-16 60 60 60-16v240H470z', 'url(#lkHill)') + P('M658 618l50-16 22 92-34 52 56 134H590l62-140-28-40z', '#8a84ea') + P('M708 602l22 92-34 52-10-62z', '#a7a2f6') + P('M520 880l100-92 66 24 134-86v154z', 'url(#lkHill2)')
+    : P(`M1090 616l130-170 62-32 96-126 76-24 70 60 46-14 60 40v276z`, 'url(#lkHill)') + P('M1378 288l76-24 34 122-54 66 74 164H1214l98-186-20-46z', '#837ce6') + P('M1454 264l34 122-54 66-22-86z', '#a49ff5') + P('M1190 616l150-118 84 26 200-128v220z', 'url(#lkHill2)');
+  const main = svg('lk-main', defs + hill + (tall ? at(640, 896, .82, pylon()) + S(cable(true), 'rgba(228,226,255,.75)', 2) : S('M1314 436c70 70 150 74 260 36', 'rgba(228,226,255,.6)', 2) + S(cable(), 'rgba(228,226,255,.8)', 2.2) + at(1288, 530, 1.02, pylon()))
+    + `<g class="sea">${R(-20, Y, VW + 40, VH - Y + 20, 'url(#lkSea)')}${rays(tall ? [[60, 40, -50, .7], [200, 60, -40, .8], [610, 30, 30, .5]] : [[90, 60, -120, .5], [330, 90, -90, .7], [560, 60, -60, .8], [1210, 40, 40, .6]], VH - Y)}${P(bed, '#0a4150')}${stones(tall ? [[90, 1160, 34, '#0e5563'], [150, 1166, 22, '#0b4857'], [640, 1164, 30, '#0c4a5a']] : [[70, 884, 44, '#0f5866'], [150, 890, 28, '#0b4857'], [420, 888, 36, '#0e5261'], [482, 892, 22, '#0b4453'], [650, 890, 26, '#0e5261']])}${R(-20, Y - 2, VW + 40, 5, 'rgba(226,255,238,.75)')}${R(-20, Y + 3, VW + 40, 9, 'rgba(200,255,232,.16)')}</g>`
+    + (tall ? part('chem', 'Chemistry', 420, 624, island(196, 878, 440, 330) + at(330, 852, .94, lab())) : part('chem', 'Chemistry', 1000, 268, island(724, 616, 520, 310) + at(878, 588, 1.06, lab())))
+    + (tall ? '' : part('phys', 'Physics', 1470, 566, P(`M1340 616h280v300h-280z`, '#262068') + P('M1340 760c60-20 150-10 280-26v180h-280z', '#332c86') + R(1360, 838, 260, 80, '#2a7fae') + R(1360, 838, 260, 5, '#a9e2f4') + at(1318, Y, 1, dam(296)) + S('M1328 706h44c24 0 40 14 44 34l10 40', '#8fdcf4', 16) + S('M1328 706h44c24 0 40 14 44 34l10 40', '#4aa9d4', 9))));
+
+  /* everything that lives and moves */
+  const swim = (x, y, s, cls, dur, delay, f, dir = 1) => G(`translate(${x} ${y})`, move('swim ' + cls, `animation-duration: ${dur}s; animation-delay: ${delay}s`, G(`scale(${s * dir} ${s})`, f)));
+  const shoal = (x, y, dur, delay, list) => G(`translate(${x} ${y})`, move('swim far', `animation-duration: ${dur}s; animation-delay: ${delay}s`, list.map(([a, b, s]) => at(a, b, s, fish(...SILVER))).join('')));
+  const sway = (x, y, i, k) => G(`translate(${x} ${y})`, move('sway', `animation-delay: ${-i * .9}s`, k));
+  const rise = (x, y, r, d, h) => G(`translate(${x} ${y})`, move('rise', `--h: ${-h}px; animation-duration: ${d}s; animation-delay: ${-d * rnd()}s`, C(0, 0, r, 'rgba(255,255,255,.28)', 'stroke="rgba(255,255,255,.8)" stroke-width="1.500"')));
+  const puff = (x, y, i, s) => G(`translate(${x} ${y}) scale(${s})`, move('puff', `animation-delay: ${-i * 2}s`, C(0, 0, 13, '#dff3e6', 'opacity=".5"') + C(9, -7, 10, '#f4fff4', 'opacity=".5"')));
+  const fly = (x, y, i) => G(`translate(${x} ${y})`, move('fly', `animation-delay: ${-i * 1.7}s; animation-duration: ${7 + i % 5}s`, C(0, 0, 7.500, 'rgba(255,233,120,.28)') + C(0, 0, 2.900, '#fff3a0')));
+  const glim = (x, w, k, deep) => rep(k, i => { const u = i / k, W2 = w * (1 - u * .35) * (.55 + rnd() * .5), y = Y + 9 + u * u * deep; return G(`translate(${n(x + (rnd() - .5) * w * .3)} ${n(y)})`, move('glim', `animation-delay: ${-n(rnd() * 5)}s`, R(-W2 / 2, 0, W2, 3.4 + u * 2, `rgba(255,226,140,${n((.8 - u * .55) * 100) / 100})`, 2))); });
+  const cab = cable(tall), flow = `<path class="flow" d="${cab}" fill="none" stroke="#fff0a8" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 46"/>`;
+  const life = tall ? svg('lk-life', glim(170, 120, 6, 90)
+      + part('phys', 'Physics', 640, 560, at(700, 606, .92, dome())) + flow + puff(330 + 153, 852 - 270, 0, .8) + puff(330 + 153, 852 - 270, 1, .8) + puff(330 + 153, 852 - 270, 2, .8)
+      + shoal(150, 940, 34, -6, [[0, 0, .3], [46, 18, .26], [70, -10, .22]]) + part('bio', 'Biology', 170, 700, G('translate(214 878)', reeds()) + at(168, 884, 1.16, heron())) + at(58, Y + 3, .95, lily()) + at(52, Y, .9, frog())
+      + sway(36, 1168, 0, weed(150, '#3c9a58')) + sway(76, 1172, 1, weed(100, '#24774d', -1)) + sway(706, 1172, 2, weed(150, '#3c9a58', -1)) + sway(744, 1174, 3, weed(96, '#24774d'))
+      + part('chem', 'Chemistry', 300, 968, S('M222 1000v-24c0-12 7-18 20-18h42', '#fdf6e6', 5) + C(286, 958, 6, '#fdf6e6') + at(222, 1064, 1, lens(66))) + swim(690, 1000, .8, 'mid', 26, -4, fish(...KOI)) + rise(60, 1130, 5, 7, 240) + rise(110, 1120, 3.500, 9, 230) + rise(718, 1120, 5, 8, 230) + rep(9, i => fly(40 + rnd() * 330, 700 + rnd() * 160, i)))
+    : svg('lk-life', glim(610, 230, 9, 120) + glim(1240, 60, 4, 60)
+      + part('phys', 'Physics', 1560 - 30, 226, at(1432, 280, 1.24, dome())) + flow + [0, 1, 2].map(i => puff(878 + 173, 588 - 306, i, 1)).join('')
+      + shoal(330, 690, 46, -10, [[0, 0, .42], [62, 26, .36], [104, -14, .32], [150, 14, .3]]) + swim(350, 800, 1.12, 'near', 32, -3, fish(...KOI)) + swim(560, 742, .62, 'mid', 24, -14, fish(...ROSE))
+      + `<g class="bob">${at(582, Y + 1, 1.05, boat())}</g>` + part('bio', 'Biology', 740, 408, G(`translate(812 622)`, reeds()) + at(748, 630, 1.36, heron()))
+      + G('translate(166 616)', lily()) + at(256, 620, .8, lily()) + at(160, 613, 1.05, frog()) + at(262, 617, .95, bloom()) + at(66, 622, .7, lily())
+      + sway(56, 890, 0, weed(170, '#3c9a58')) + sway(104, 894, 1, weed(110, '#24774d', -1)) + sway(452, 894, 2, weed(150, '#2f8a53')) + sway(500, 894, 3, weed(200, '#3c9a58', -1)) + sway(546, 894, 4, weed(104, '#24774d')) + sway(1262, 894, 5, weed(130, '#2f8a53'))
+      + part('chem', 'Chemistry', 690, 868, S('M690 690v-14c0-12 7-18 20-18h62', '#fdf6e6', 6) + C(774, 658, 7, '#fdf6e6') + at(690, 768, 1, lens(76))) + at(1436, 846, 1, turbine())
+      + rise(76, 850, 6, 8, 230) + rise(120, 860, 4, 10, 240) + rise(470, 860, 5, 9, 240) + rise(526, 840, 6, 7.5, 220) + rise(1256, 850, 4, 9, 230) + rep(16, i => fly(i < 9 ? 30 + rnd() * 560 : 740 + rnd() * 130, i < 9 ? 540 + rnd() * 66 : 470 + rnd() * 120, i)));
+  return sky + north2 + north1 + far + main + life;
+}
+
+/** Makes the picture answer: a tap on the water, a tap on the sky, and now and then by itself. */
+export function mountLake(host) {
+  const NS = 'http://www.w3.org/2000/svg', still = matchMedia('(prefers-reduced-motion: reduce)'), scene = host.querySelector('.wow-scene'), shape = matchMedia('(max-width: 860px) and (orientation: portrait), (max-width: 620px)'); let life, tall, timer = 0, on = true, turn = 0;
+  const paint = () => { tall = shape.matches; scene.innerHTML = lake(tall); life = scene.querySelector('.lk-life'); window.WOW?.find(); };
+  const put = (html, ms) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = html; g.setAttribute('pointer-events', 'none'); life.append(g); setTimeout(() => g.remove(), ms); return g; };
+  const Y = () => tall ? 872 : 612, ease = 'cubic-bezier(.2,.7,.3,1)';
+  function rings(x, y, k = 1) { const g = put(rep(3, i => `<ellipse cx="0" cy="0" rx="46" ry="9" fill="none" stroke="#e9fff2" stroke-width="3" opacity="0"/>`), 1900); g.setAttribute('transform', `translate(${x} ${y})`); [...g.children].forEach((e, i) => e.animate([{transform: 'scale(.15)', opacity: .9}, {transform: `scale(${1.5 * k + i * .5})`, opacity: 0}], {duration: 1300, delay: i * 190, easing: ease, fill: 'both'})); }
+  function splash(x) { const g = put(rep(9, i => C(0, 0, 3 + i % 3 * 1.6, '#e9fff6')), 900); g.setAttribute('transform', `translate(${x} ${Y()})`); [...g.children].forEach((e, i) => { const a = (i - 4) * 15, h = 46 + (i * 37 % 40); e.animate([{transform: 'translate(0, 0)', opacity: 1}, {transform: `translate(${a * .6}px, ${-h}px)`, opacity: 1, offset: .45, easing: 'ease-in'}, {transform: `translate(${a * 1.1}px, 6px)`, opacity: .2}], {duration: 760, easing: 'ease-out', fill: 'both'}); }); }
+  // a fish leaps: up out of the water and over, nose first
+  function leap(x, dir) {
+    const y = Y(), len = tall ? 130 : 210, high = tall ? 110 : 150, k = tall ? .62 : .8, col = [KOI, SILVER, ROSE][turn++ % 3], g = put(`<g>${G(`scale(${-dir * k} ${k})`, fish(...col))}</g>`, 1700), F = []; g.setAttribute('transform', `translate(${x} ${y})`);
+    for (let i = 0; i <= 20; i++) { const u = i / 20, X = dir * len * (u - .5), Z = 46 - (high + 46) * 4 * u * (1 - u), s = Math.atan2(-(high + 46) * 4 * (1 - 2 * u), len) * 180 / Math.PI; F.push({transform: `translate(${n(X)}px, ${n(Z)}px) rotate(${n(dir * s)}deg)`, opacity: u < .04 || u > .96 ? 0 : 1}); }
+    g.firstChild.animate(F, {duration: 1150, fill: 'both'}); const a = x - dir * len * .4, b = x + dir * len * .4; splash(a); rings(a, y + 2, .8); setTimeout(() => { splash(b); rings(b, y + 2, 1.1); }, 1000);
+  }
+  function star(x, y) { const g = put(`<defs>${grad('lkTrail', [[0, '#fff8d8', 0], [1, '#fff8d8', 1]], 'x1="0" y1="0" x2="1" y2="0"')}</defs><g><path d="M-260-2.500L0-3.500a3.500 3.500 0 0 1 0 7L-260 2.500z" fill="url(#lkTrail)"/><circle r="5" fill="#fffdf0"/></g>`, 1500); g.setAttribute('transform', `translate(${x} ${y}) rotate(28)`); g.lastChild.animate([{transform: 'translateX(-260px) scaleX(.1)', opacity: 0}, {transform: 'translateX(-40px) scaleX(1)', opacity: 1, offset: .3}, {transform: 'translateX(300px) scaleX(.6)', opacity: 0}], {duration: 1150, easing: 'cubic-bezier(.3,.3,.5,1)', fill: 'both'}); }
+  const at = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(life.getScreenCTM().inverse()); return [p.x, p.y]; };
+  scene.addEventListener('click', e => { if (e.target.closest('a')) return; const [x, y] = at(e); if (still.matches) return; if (y > Y() - 12) { rings(x, y, .8); const w = tall ? 800 : 1600, free = tall ? [70, 150] : [130, 640]; leap(Math.max(free[0] + 60, Math.min(free[1] - 60, x)), x < w * .2 ? 1 : -1); } else star(x, y); });
+  function tick() { clearTimeout(timer); if (!on || still.matches || !host.isConnected) return; timer = setTimeout(() => { if (!document.hidden && on && host.isConnected) { if (turn++ % 2) leap(tall ? 120 : 330 + Math.random() * 140, Math.random() > .5 ? 1 : -1); else star((tall ? 300 : 700) + Math.random() * (tall ? 300 : 500), 60 + Math.random() * 120); } tick(); }, 6500); }
+  const change = () => { if (host.isConnected) paint(); else shape.removeEventListener('change', change); }; shape.addEventListener('change', change); paint(); setTimeout(tick, 900);
+  return v => { on = v; tick(); };
+}

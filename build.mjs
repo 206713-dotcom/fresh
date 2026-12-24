@@ -29,7 +29,7 @@ const subjectsDir = path.join(root, "subjects");
 const distSubjects = path.join(dist, "subjects");
 mkdirSync(distSubjects, { recursive: true });
 for (const f of readdirSync(subjectsDir)) {
-  if (f.endsWith(".html") || ["fresh-home-link.css", "science.css", "science-loading.css", "science-loading.js", "study-tracks.css", "fresh-embed.js", "fresh-cards.js"].includes(f)) {
+  if (f.endsWith(".html") || ["fresh-home-link.css", "science.css", "science-loading.css", "science-loading.js", "study-tracks.css", "fresh-embed.js", "fresh-cards.js", "format.css", "format-kit.css", "start.css", "start.js"].includes(f)) {
     cpSync(path.join(subjectsDir, f), path.join(distSubjects, f));
   }
 }
@@ -37,7 +37,7 @@ for (const f of readdirSync(subjectsDir)) {
 // Static subject apps and their lesson data. The plain-file subject
 // folders are copied as-is; subjects/business/ is assembled separately below
 // so its React source/build tooling is never included in dist/.
-for (const subject of ["astronomy", "biology", "chemistry", "coordinated-science", "design-and-technology", "economics", "elements", "english", "igcse-cs", "mathquest", "music", "physical-education", "physics", "pyquest", "sat", "sociology", "vertex-maths"]) {
+for (const subject of ["astronomy", "biology", "chemistry", "coordinated-science", "design-and-technology", "drama", "economics", "elements", "english", "igcse-cs", "mathquest", "music", "physical-education", "physics", "pyquest", "sat", "sociology", "vertex-maths"]) {
   const subjectDir = path.join(subjectsDir, subject);
   if (existsSync(subjectDir)) {
     cpSync(subjectDir, path.join(distSubjects, subject), { recursive: true });
@@ -51,7 +51,7 @@ if (existsSync(englishStudyDesk)) {
 }
 
 // freshly/ (the site helper) and beyond/ (university and olympiad courses) are plain static folders
-for (const d of ["freshly", "beyond", "photo-ocr", "krillion"]) {
+for (const d of ["freshly", "beyond", "photo-ocr", "krillion", "celestial-atlas"]) {
   const src = path.join(root, d);
   if (existsSync(src)) cpSync(src, path.join(dist, d), { recursive: true });
 }

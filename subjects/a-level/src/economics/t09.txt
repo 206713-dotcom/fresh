@@ -1,0 +1,345 @@
+# 9 | A2 | The macroeconomy
+
+== 9.1 | The circular flow of income | How $1 of new spending can become $2 of income.
+S: An injection passes from hand to hand, so income rises by more than the first spending. The multiplier measures how much more, and it depends on what leaks out at each round.
+<<<
+## The multiplier
+!def Multiplier | The ratio of the final change in national income to the change in injections that caused it.
+!flow Rounds of spending | firms invest $100m | workers earn and spend part | shops earn and spend part | each round is smaller | income has risen by a multiple of $100m
+!eq k = [[1|mpw]] = [[1|mps + mrt + mpm]] | mpw: marginal propensity to withdraw (saved, taxed or spent on imports)
+| Economy | Multiplier |
+| closed, no government | 1 ÷ mps, which is 1 ÷ (1 − mpc) |
+| closed, with government | 1 ÷ (mps + mrt) |
+| open, with government | 1 ÷ (mps + mrt + mpm) |
+!eg mps = 0.1, mrt = 0.2 and mpm = 0.2, so mpw = 0.5 and k = 2. If government spending rises by $50bn, national income rises by **$100bn**.
+
+## Average and marginal propensities
+| | Average: out of all income | Marginal: out of extra income |
+| **consume** | APC = C ÷ Y | MPC = ΔC ÷ ΔY |
+| **save** | APS = S ÷ Y | MPS = ΔS ÷ ΔY |
+| **import** | APM = M ÷ Y | MPM = ΔM ÷ ΔY |
+| **tax** | ART = T ÷ Y | MRT = ΔT ÷ ΔY |
+!eg Income rises from $400bn to $500bn and consumption from $360bn to $435bn. APC = 435 ÷ 500 = 0.87. MPC = 75 ÷ 100 = **0.75**.
+
+## Components of aggregate demand
+!def Autonomous spending | Spending that does not depend on income.
+!def Induced spending | Spending that changes when income changes.
+!eq C = a + bY | a: autonomous consumption, b: MPC. The savings function is S = −a + (1 − b)Y
+**Investment** also has two parts: autonomous (new technology, confidence) and induced. The **accelerator** says that induced investment depends on the **rate of change** of income.
+!eq I = a(ΔY) | a: the capital–output ratio. If each $1 of output needs $3 of capital, a rise in output of $10m needs $30m of new capital
+So investment can fall when growth only **slows down**. This makes it the most unstable part of AD. **Government spending** depends on policy, and **net exports** on incomes at home and abroad, prices and the exchange rate.
+
+## Equilibrium income and full employment
+Income is in equilibrium where **planned AD = output**: where the AE line meets the 45° line, or where injections equal leakages. That may not be **full-employment** income.
+!fig keynes | AE meets the 45° line at the equilibrium income Ye. Here it is below full employment, Yf.
+| Gap | Meaning |
+| **Deflationary gap** | planned spending is too low to buy full-employment output: unemployment |
+| **Inflationary gap** | planned spending is more than full-employment output: prices rise |
+
+## Worked example: the multiplier
+Out of each extra $100, a country saves $10, pays $20 in tax and spends $20 on imports. mps + mrt + mpm = 0.1 + 0.2 + 0.2 = 0.5, so the multiplier is 1 ÷ 0.5 = **2**. A new $30bn railway raises income by **$60bn**.
+| Round | Extra income | Leaks | Spent again |
+| 1 | 30 | 15 | 15 |
+| 2 | 15 | 7.5 | 7.5 |
+| 3 | 7.5 | 3.75 | 3.75 |
+| all rounds | **60** | 30 | |
+The process stops when total leakages equal the first injection.
+
+## Why the real figure is smaller
+Estimates for open economies are often close to 1. Much spending goes on imports, people save more in uncertain times, and near full employment extra spending raises **prices** in place of output.
+
+## The accelerator
+Investment depends on how **fast** income is growing, not on how large it is. If a factory needs one machine for each 100 units, a rise in orders from 1000 to 1200 calls for two new machines. If orders then stay at 1200, no new machines are needed, and net investment falls to zero even though sales are high.
+>>>
+W: The multiplier acts on the change in injections, not on total income.
+W: The accelerator depends on the change in income, not its level.
+W: A gap is measured vertically, in spending. To close it the government changes injections by the gap, not by the whole difference in income.
+M: Multiplier formula :: **1 ÷ (mps + mrt + mpm)**
+M: Why the multiplier is small in open economies :: more **leaks out** as **imports** at each round
+M: Accelerator :: investment depends on the **rate of change** of **national income**
+C: mps = 0.15, mrt = 0.15, mpm = 0.1. What is the multiplier? | 0.4 | 4 | *2.5 | 6.7 | 1 ÷ 0.4.
+C: The multiplier is 1.6 and exports fall by $20bn. What happens to income? | falls by $12.5bn | *falls by $32bn | falls by $20bn | rises by $32bn | 1.6 × 20.
+C: Growth slows from 5% to 2%. What does the accelerator predict for net investment? | it rises | *it falls | it is unchanged | it doubles | It depends on the change in income.
+C: Which raises the multiplier? | higher tax rates | *a lower propensity to save | a higher propensity to import | a higher exchange rate | Less leaks out at each round.
+C: mps is 0.1, mrt is 0.25 and mpm is 0.15. Exports rise by $15bn. What is the rise in income? | $15bn | *$30bn | $7.5bn | $60bn | The multiplier is 1 ÷ 0.5 = 2.
+C: Income rises by $400 and spending by $300. What is the marginal propensity to consume? | 1.33 | 0.25 | *0.75 | 100 | 300 ÷ 400.
+C: Why is the multiplier small in a very open economy? | exports are zero | exports fall whenever income at home rises | *much of the extra spending goes on imports | saving is impossible | The marginal propensity to import is high.
+C: Orders stop growing but stay high. What does the accelerator predict? | *net investment falls to zero | net investment rises | output doubles | saving falls | No extra machines are needed when output is steady.
+C: AD exceeds full-employment output. What is this called? | a deflationary gap | a trade gap | *an inflationary gap | a savings gap | Spending is more than the economy can produce.
+C: Which is autonomous spending? | spending that rises with income | *exports, which depend on income abroad | imports bought from extra income | tax paid on extra income | It does not depend on home income.
+Q: [6] Explain why an increase in government spending may raise national income by more than the original amount.
++ the spending becomes income for workers or firms :: income for|earn|wages|paid
++ part of it is spent again :: they spend|spend part|spent again|spend some|consum
++ creating income for others in further rounds :: round|others|again
++ each round is smaller because of leakages :: leak|withdraw|saving|saved|imports
++ size depends on the multiplier, 1/mpw :: multiplier
++ smaller if little spare capacity, as prices rise :: spare capacity|full employment|prices rise|inflation
+A: The money the government spends becomes income for workers and firms. They spend part of it, which becomes income for others, and so on in further rounds. Each round is smaller because some leaks out as savings, taxes and imports. The total effect is given by the multiplier, 1 divided by the marginal propensity to withdraw. If there is little spare capacity, prices rise instead and real income rises by less.
+Q: [6] A country has a multiplier of 2.5 and a deflationary gap of $50bn. Explain what this means and how the government could close the gap.
++ AD is too low for full employment :: full employment|full capacity
++ equilibrium income is below potential :: below|less than
++ spending must rise :: raise|increase|higher
++ this extra spending works through the multiplier :: then raises
++ income rises by 125bn if spending rises by 50bn :: 125
++ by higher G or lower taxes :: tax|government spending|public works|infrastructure
+A: Aggregate demand is $50bn too low for full employment, so equilibrium income is below potential output. The government could increase its own spending by $50bn, for example on infrastructure. The multiplier process then raises income by 2.5 × 50 = $125bn. It could also cut taxes, though part of a tax cut is saved.
+
+== 9.2 | Economic growth and sustainability | Ups and downs around a trend, and growth that everyone can share for a long time.
+S: Actual growth can run above or below what the economy is able to sustain. Good growth is steady, reaches poorer people and does not use up the future.
+<<<
+## Actual and potential growth
+!def Actual growth | The percentage increase in real GDP in a period.
+!def Potential growth | The increase in what the economy could produce with all its resources fully used: a shift of LRAS.
+!def Output gap | The difference between actual output and potential output.
+| Gap | Actual output is | Signs |
+| **Negative** | below potential | unemployment, spare capacity, weak inflation |
+| **Positive** | above potential, for a time | overtime, shortages, rising inflation |
+
+## The business cycle
+!plot The business cycle | time | real GDP | actual: 0,2 1.4,4.2 2.6,3.9 3.8,3.4 5.2,5.8 6.6,7.4 7.6,7 8.6,6.6 10,8.8 | trend: 0,2.2 10,8.4
+| Phase | What happens |
+| **Boom** | high demand, low unemployment, rising inflation |
+| **Recession** | output falls, often defined as two quarters in a row; confidence drops |
+| **Slump (trough)** | output at its lowest, high unemployment |
+| **Recovery** | spending, jobs and confidence return |
+**Causes:** changes in confidence, the multiplier and accelerator working together, credit and house prices, policy mistakes, shocks from abroad.
+!def Automatic stabilisers | Taxes and benefits that change by themselves to soften the cycle: in a recession tax revenue falls and benefit spending rises.
+
+## Policies to promote growth
+Demand-side policy closes a negative output gap. Only supply-side policy raises potential growth: education, infrastructure, research, competition. The best choice depends on whether the problem is too little demand or too little capacity.
+
+## Inclusive growth
+!def Inclusive growth | Growth that creates opportunities for all and shares its benefits fairly across society.
+Growth can widen gaps if it rewards mostly the owners of capital and the highly skilled. Policies: wider access to schools and health care, support for poorer regions, progressive tax, help for small businesses.
+
+## Sustainable growth
+!def Sustainable growth | Growth that meets today's needs without reducing the ability of future generations to meet theirs.
+**Using** resources: oil and minerals are non-renewable; forests and fish renew only if used slowly. **Conserving** them needs prices or rules that count the future. Growth also adds to pollution and climate change, whose costs fall on others and on later generations. **Mitigation:** carbon taxes, permits, subsidies for clean energy, bans, planting trees, agreements between countries.
+!exam Growth and the environment need not always conflict. New technology can cut the pollution from each unit of output. Say when that is likely.
+
+## Reading the business cycle
+| Phase | Output gap | Unemployment | Inflation | Tax revenue |
+| boom | positive | low | rising | high |
+| slowdown | shrinking | starts to rise | easing | falling |
+| recession | negative | high | low | low |
+| recovery | closing | falling | starts to rise | rising |
+
+## Worked example: the output gap
+!eg Actual GDP is $1230bn and potential GDP is $1200bn. The gap is +$30bn, or 30 ÷ 1200 × 100 = **+2.5%**. The economy is working beyond its normal capacity, with overtime and rising prices.
+
+## Can growth be green?
+| Policy | Growth now | Environment |
+| carbon tax | may slow heavy industry | cuts emissions |
+| support for solar and wind | new jobs | cuts emissions |
+| clearing forest for farms | rises quickly | lasting damage |
+| better insulation | jobs, lower bills | cuts energy use |
+Growth and pollution need not rise together, if each unit of output uses less energy and fewer materials.
+>>>
+W: A positive output gap does not mean output above the PPC for ever. It cannot last.
+W: A recession is falling output, not slow growth.
+W: Automatic stabilisers work without any new decision by the government.
+M: Negative output gap :: **actual output below potential output**
+M: Automatic stabilisers :: **tax revenue falls** and **benefits rise** in a recession, without a change in policy
+M: Sustainable growth :: meets present needs **without harming future generations'** ability to meet theirs
+C: Actual output is $980bn and potential output is $1 000bn. What is the output gap? | +2% | *−2% | 0 | −20% | −20 ÷ 1 000.
+C: Which is an automatic stabiliser? | a new road programme | a cut in interest rates | *unemployment benefit | a one-off tax cut | Spending on it rises by itself in a recession.
+C: Which raises potential growth? | higher consumer confidence | *more spending on research | a weaker currency for a month | higher house prices | It improves technology.
+C: Which policy most directly supports inclusive growth? | cutting tax on dividends | *better schools in poor regions | subsidies for luxury cars | higher VAT on food | It widens opportunity.
+C: Actual GDP is $950bn and potential is $1000bn. What is the output gap? | +5% | −50% | *−5% | −0.5% | −50 ÷ 1000 × 100.
+C: In which phase of the cycle is inflation most likely to rise? | *boom | recession | trough | slowdown | Spending presses against capacity.
+C: How do automatic stabilisers act in a recession? | the central bank prints notes | firms are told to hire | exports are banned | *benefits rise and tax revenue falls without new laws | This softens the fall in AD.
+C: Which would help output grow while pollution falls? | *investment in clean energy | cheaper coal | clearing forests | longer working hours | Each unit of output causes less harm.
+C: Growth of 6% goes mostly to the richest tenth. What is it not? | actual | nominal | positive | *inclusive | The gains are not widely shared.
+E: [20] Assess whether economic growth can be both rapid and sustainable.
++ Define actual and potential growth, and sustainable growth
++ Conflicts: resource use, emissions, inflation if AD outruns capacity
++ How growth can help: income for clean technology, services use fewer materials
++ Policies: carbon price, regulation, subsidies, international agreement; limits of each
++ Differences between developing and developed economies
++ Judgement: possible if growth comes from productivity and clean technology, unlikely if it depends on using up natural resources
+A: Rapid growth driven by burning coal and clearing forests raises GDP now but leaves fewer resources and a warmer climate for later generations, so it is not sustainable. However, growth that comes from better technology and skills can raise output per unit of resources, and richer countries can afford cleaner energy. A carbon tax would push firms that way by making them pay the external cost. Growth can therefore be both rapid and sustainable, but only when policy makes prices include environmental costs.
+Q: [6] Explain the difference between actual growth and potential growth, using a positive output gap in your answer.
++ actual: rise in real GDP :: real gdp|real output
++ potential: rise in the capacity to produce :: capacity|productive potential|lras
++ caused by better or more resources :: resources|technology|investment|skills
++ positive gap: actual output is above potential :: above|exceeds|greater than
++ overtime and inflation :: overtime|inflation
++ cannot last without more capacity :: cannot last|temporar|not sustain|for long
+A: Actual growth is a rise in real GDP. Potential growth is a rise in the economy's capacity to produce, caused by more or better resources. If actual growth is faster for a while, output rises above potential, so there is a positive gap. Firms use overtime and inflation rises. This cannot last unless capacity grows as well.
+
+== 9.3 | Employment and unemployment | Why some unemployment stays even in a boom.
+S: Full employment still leaves some people without jobs. The natural rate is the unemployment that remains when the labour market is in balance, and only supply-side changes can lower it.
+<<<
+## Full employment and two kinds of unemployment
+!def Full employment | The level of employment at which everyone who wants a job at the going wage can find one, apart from those moving between jobs.
+| | Meaning | Includes |
+| **Equilibrium unemployment** | exists even when labour demand equals supply | frictional, structural, seasonal |
+| **Disequilibrium unemployment** | labour supply is greater than demand at the current wage | cyclical; wages stuck above equilibrium |
+!def Hysteresis | High unemployment leads to more unemployment in the long run, because people out of work lose skills, confidence and contacts.
+A deep recession can therefore raise the **equilibrium** rate for years afterwards.
+
+## Voluntary and involuntary
+**Voluntary** unemployment: a person chooses not to accept a job at the going wage. **Involuntary**: a person would accept the going wage but there is no job.
+
+## The natural rate
+!def Natural rate of unemployment | The unemployment that remains when the labour market is in equilibrium and inflation is steady.
+| It is higher when | Policy to lower it |
+| benefits are high compared with wages | reform benefits, cut tax on low pay |
+| workers lack skills that are wanted | education and retraining |
+| people cannot move to where jobs are | housing, transport, information on vacancies |
+| unions or rules keep wages high | labour market reform |
+**Policy implication:** raising AD cannot keep unemployment below the natural rate; it only brings more inflation. Supply-side policy is needed.
+
+## Mobility of labour
+| | What it is | What limits it |
+| **Geographical** | moving to another area for work | housing costs, family ties, lack of information, language |
+| **Occupational** | moving to a different kind of job | lack of skills, long training, qualifications not recognised |
+
+## Patterns and policies
+Unemployment is usually higher among the young, the low-skilled and some regions, and it rises after output falls, with a delay. **Policies:** expansionary fiscal and monetary policy for cyclical; retraining, wage subsidies and better information for equilibrium unemployment. Each depends on the correct diagnosis.
+
+## Two kinds of unemployment on one diagram
+In the market for all labour, equilibrium is where demand meets supply. People who still have no job at that wage are out of work by choice, by search or by lack of the right skills: this is the **natural rate**. If the wage is stuck **above** equilibrium, extra people want to work and cannot: this is **disequilibrium** unemployment.
+
+## Matching policy
+| Cause | Policy | Side |
+| recession | lower interest rates, higher spending | demand |
+| wages held too high | more flexible pay | supply |
+| wrong skills | training | supply |
+| people cannot move | cheaper housing, better transport | supply |
+| little reward from working | tax and benefit reform | supply |
+
+## Hysteresis
+!flow How a slump leaves a scar | job lost | skills fade | employers prefer others | person stops searching | natural rate rises
+This is why economists urge action **early** in a recession.
+>>>
+W: Full employment does not mean 0% unemployment.
+W: The natural rate is not fixed. It changes with skills, benefits and mobility.
+W: Voluntary unemployment does not mean lazy. It means declining work at the going wage, often for good reasons.
+M: Natural rate :: unemployment when the **labour market is in equilibrium**
+M: Hysteresis :: long periods out of work cause **loss of skills**, so unemployment stays **high** after a recession
+M: Occupational immobility :: workers **lack the skills** for the jobs available
+C: Unemployment is 5% when labour demand equals supply. What is this 5%? | cyclical | *the natural rate | disequilibrium | zero | It is equilibrium unemployment.
+C: Which policy lowers the natural rate? | a cut in interest rates | higher government spending on pensions | *retraining schemes | a rise in the money supply | It improves the working of the labour market.
+C: House prices stop workers moving to a growing city. What is this? | occupational immobility | *geographical immobility | hysteresis | voluntary unemployment | They cannot change area.
+C: Why may unemployment stay high after output recovers? | automatic stabilisers | the multiplier | *hysteresis | a positive output gap | Workers have lost skills.
+C: Wages are held above the market level by law. What type of unemployment may follow? | frictional unemployment | *disequilibrium unemployment | seasonal unemployment | voluntary unemployment only | More people want work than firms will hire.
+C: A nurse cannot take a job in another city because rent is too high. What does this show? | *geographical immobility | occupational immobility | cyclical unemployment | hysteresis | It is place, not skill, that stops the move.
+C: Which policy would best reduce occupational immobility? | cheaper housing | lower interest rates | a weaker currency | *retraining schemes | It helps people to move between types of job.
+C: Why may long-term unemployment raise the natural rate? | wages fall to zero | pensions rise | *skills and habits of work are lost | exports increase | This is hysteresis.
+C: What is the employment rate? | the share of the labour force without a job | *the share of working-age people who have a job | the number of vacancies | the wage of the average worker | It differs from 100 minus the unemployment rate, because some people are outside the labour force.
+Q: [6] Explain why expansionary monetary policy may fail to reduce unemployment in the long run.
++ it raises AD :: ad |aggregate demand
++ which helps cyclical unemployment :: cyclical|demand-deficient
++ but some unemployment is structural or frictional :: structural|frictional|equilibrium
++ caused by lack of skills or mobility :: skill|mobil
++ below the natural rate, wages and prices rise instead :: natural rate|prices rise|inflation|wages rise
++ so supply-side policy is needed :: supply-side|supply side|retraining
+A: Expansionary monetary policy raises AD, which reduces cyclical unemployment. But some unemployment is structural or frictional, caused by a lack of skills or mobility, and more spending does not change this. Once unemployment is at the natural rate, higher AD only leads to inflation. Supply-side policy, such as retraining, is needed to lower the natural rate.
+Q: [6] Explain why the natural rate of unemployment may differ between countries.
++ training or education differ :: training|education|skill
++ mobility of labour :: mobil|move
++ level of benefits and incentives :: benefit|incentive
++ minimum wages or trade unions :: minimum wage|union
++ job information :: information|job centre|website
++ rules on hiring and firing or change in industry :: hiring|firing|dismiss|industr
+A: A country with good training has workers whose skills match its vacancies. Where housing is cheap, labour is more mobile, so people move to jobs. Generous benefits may weaken the incentive to work, and strong unions or high minimum wages may keep pay above equilibrium. Better job information shortens search. Strict rules on dismissing workers make firms slower to hire.
+E: [20] Assess whether supply-side policies are the most effective way to reduce unemployment.
++ types of unemployment: cyclical, structural, frictional, natural rate
++ how training, mobility and incentives lower the natural rate, with a diagram
++ strength: no trade-off with inflation, and lasting effect
++ limits: slow, costly, uncertain, and useless without demand
++ alternative: demand-side policy for cyclical unemployment, with its inflation risk
++ hysteresis links the two
++ judgement: depends on the main cause and the time available
+A: If people lack the skills that firms want, no amount of extra spending will place them, so training is the better answer. But in a deep recession even skilled people are out of work, and by the time a training scheme has ended their skills may have faded. The two kinds of policy therefore work best together. Supply-side policy is most effective against the natural rate, and demand-side policy against the rest.
+
+== 9.4 | Money and banking | What money is, how banks create it and what sets the rate of interest.
+S: Banks create most money when they lend. The central bank influences how much, and the demand for and supply of money, or of loans, set the rate of interest.
+<<<
+## Money
+| Function | Meaning |
+| **medium of exchange** | used to buy and sell, so there is no need to barter |
+| **measure of value** (unit of account) | prices can be compared |
+| **store of value** | can be saved and used later |
+| **standard for deferred payment** | debts can be agreed now and paid later |
+Good money is **acceptable, durable, portable, divisible, scarce** and hard to copy.
+!def Money supply | The total stock of money in an economy: notes and coins, bank deposits and other liquid assets.
+
+## Quantity theory of money
+!eq MV = PT | money supply × velocity of circulation = price level × transactions (or real output)
+If V and T are constant, a rise in M raises P by the same percentage. **Monetarists** use this to argue that inflation is caused by money growth. **Keynesians** reply that V changes, and that with spare capacity T can rise instead.
+
+## How banks work and create money
+Commercial banks take deposits, make loans and handle payments. They balance three aims: **liquidity** (cash to repay depositors), **security** (loans that will be repaid) and **profitability** (loans at good interest). A **reserve ratio** is the share of deposits kept in cash or liquid form. A **capital ratio** is the bank's own funds as a share of its risky loans.
+!eq Bank credit multiplier = [[1|reserve ratio]] | with a 10% ratio, a new deposit of $1 000 can support total deposits of up to $10 000
+!flow Credit creation | $1 000 deposited | 10% kept, $900 lent | $900 spent and deposited in a bank | 10% kept, $810 lent | and so on
+In practice it is less, as people hold cash and banks may choose to keep more reserves.
+
+## What else changes the money supply?
+| Cause | Effect |
+| **Central bank** policy on interest rates and reserves | makes lending easier or harder |
+| **Government deficit** financed by borrowing from the banking system | increases it |
+| **Quantitative easing**: the central bank creates money to buy bonds | increases it and lowers long-term interest rates |
+| **Balance of payments** surplus under a managed exchange rate | increases it, as the bank sells its own currency |
+
+## Demand for money and the rate of interest
+**Liquidity preference** (Keynes): people hold money for three motives.
+| Motive | Depends on |
+| **transactions** | income |
+| **precautionary** | income |
+| **speculative** | the rate of interest: when it is high, people hold bonds instead |
+!plot Keynesian theory of interest | quantity of money | rate of interest | demand (liquidity preference): 1,9 2.4,5.4 4.6,3 7,2 9.6,1.7 | supply of money: 4.2,0.3 4.2,9.6
+At very low rates demand is flat: the **liquidity trap**. Extra money is held, not lent, so interest stops falling.
+**Loanable funds theory:** interest is set by the demand for loans (for investment) and the supply of loans (from saving).
+
+## Reducing inflation
+Contractionary monetary or fiscal policy suits demand-pull inflation; supply-side policy and a stronger currency suit cost-push. A clear inflation target can also lower **expectations**. The price is often slower growth for a while.
+
+## Worked example: creating credit
+A bank keeps 10% of deposits as reserves. Someone deposits $1000.
+| Bank | Deposit | Reserve | New loan |
+| 1 | 1000 | 100 | 900 |
+| 2 | 900 | 90 | 810 |
+| 3 | 810 | 81 | 729 |
+| all | **10 000** | 1000 | 9000 |
+Multiplier = 1 ÷ 0.1 = **10**. In practice it is smaller: banks hold extra reserves, people keep cash, and few may want to borrow.
+
+## MV = PT with numbers
+!eg M = $300bn, V = 5 and T = 500bn units, so P = 300 × 5 ÷ 500 = **3**. If M rises to $330bn with V and T unchanged, P = 3.3: a **10%** rise in money gives 10% inflation. Critics reply that V changes, and that T can rise when there is spare capacity.
+
+## Liquidity preference
+People hold money to **spend** (transactions), to be **safe** (precautionary) and to wait for a better moment to buy bonds (**speculative**). When the interest rate rises, holding idle money costs more, so demand for money falls.
+>>>
+W: Banks do not simply lend out coins from a vault. Lending creates new deposits.
+W: MV = PT is always true by definition. The theory is the claim that V and T are stable.
+W: Income is not money. Income is a flow; money is a stock.
+M: Functions of money :: **medium of exchange**, **measure of value**, **store of value**, **standard for deferred payment**
+M: Quantity theory :: with **V and T constant**, a rise in **M** causes a **proportional rise in P**
+M: Liquidity trap :: at **very low** interest rates extra money is **held**, so the rate does **not fall** further
+C: The reserve ratio is 5%. What is the bank credit multiplier? | 5 | *20 | 0.05 | 95 | 1 ÷ 0.05.
+C: Money supply $200bn, velocity 4, transactions 160bn. What is the price level? | 3.2 | *5 | 0.2 | 8 | 200 × 4 ÷ 160.
+C: Which motive for holding money depends most on the interest rate? | transactions | precautionary | *speculative | deferred payment | Interest is the cost of not holding bonds.
+C: What is quantitative easing? | raising taxes to pay off debt | *the central bank creating money to buy bonds | banning bank loans | printing more notes for shops | It raises the money supply when rates are already low.
+C: The reserve ratio is 20% and $500 is deposited. What is the largest total of deposits that can result? | $500 | *$2500 | $10 000 | $600 | 500 × 1 ÷ 0.2.
+C: M rises by 6% with V and T constant. What does the quantity theory predict? | output rises by 6% | *prices rise by 6% | prices do not change | velocity falls by 6% | P must rise to keep MV = PT.
+C: Why may the bank credit multiplier be smaller in practice? | people never use cash | *banks keep extra reserves | reserve ratios are zero | loans are never repaid | Less is lent out at each stage.
+C: Interest rates rise. What happens to the amount of money people want to hold? | it rises | *it falls | it stays fixed | it becomes infinite | The opportunity cost of idle money has gone up.
+C: Bond prices rise. What happens to the rate of interest on them? | it rises | *it falls | it does not change | it doubles | A fixed payment is now a smaller share of the price.
+C: Why can money lose its role as a store of value? | because it is portable | because it is accepted by shops | because it is divisible | *because of high inflation | It buys less each month.
+Q: [6] Explain how commercial banks can create money.
++ customers deposit money :: deposit
++ banks keep a fraction as reserves or liquid assets :: reserve|fraction|liquid|ratio
++ and lend the rest :: lend|loan
++ the loan is spent and deposited in another bank :: spent|redeposit|another bank|deposited again
++ which can lend again, so total deposits are a multiple :: multipl|again|process
++ limited by the reserve ratio, cash holding or lack of borrowers :: limit|smaller the|higher the|less if
+A: When customers deposit money, a bank keeps a fraction as reserves and lends the rest. The loan is spent and is then deposited in another bank, which keeps a fraction and lends again. The process repeats, so total deposits rise to a multiple of the first deposit. The amount is limited by the reserve ratio and by how much cash people choose to hold.
+Q: [6] Explain how quantitative easing is meant to raise aggregate demand.
++ central bank creates money to buy bonds :: bond
++ banks and investors hold more cash :: cash|deposits|money|liquid
++ bond prices rise and yields or interest rates fall :: yield|interest
++ borrowing becomes cheaper :: borrow|loan|lend
++ so consumption and investment rise :: consumption|investment|spend
++ but banks may not lend, or people may save :: may fail|may not|might not
+A: The central bank creates money and uses it to buy bonds from banks and other holders, who now have more cash. Bond prices rise, so interest rates fall. Borrowing is cheaper, so consumption and investment should rise. It may fail if banks prefer to keep the money and do not lend it.

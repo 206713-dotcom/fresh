@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 
 const DIR = new URL('../subjects/coordinated-science/', import.meta.url);
 const STRANDS = [['content-bio.js', 'BIO', 'B'], ['content-chem.js', 'CHEM', 'C'], ['content-phys.js', 'PHYS', 'P']];
@@ -103,5 +104,29 @@ test('practicals follow the schema and link to real lessons', async t => {
     assert.ok(p.method.length >= 3 && p.method.every(str), `${at}: method steps`);
     if (p.variables) assert.ok(str(p.variables.ind) && str(p.variables.dep), `${at}: variables`);
     assert.ok(p.exam.length >= 1 && p.exam.every(x => str(x.q) && str(x.a)), `${at}: exam questions`);
+  }
+});
+
+test('every lesson has enough practice, and every topic has questions for Core', async () => {
+  for (const [file, name] of STRANDS) for (const tp of (await import(new URL(file, DIR).href))[name]) {
+    for (const s of tp.subtopics) {
+      assert.ok(tp.questions.filter(q => q.sub === s.id).length >= 6, `${s.id}: at least 6 multiple-choice questions`);
+      assert.ok(tp.written.filter(w => w.sub === s.id).length >= 2, `${s.id}: at least 2 written questions`);
+    }
+    // the Planner asks Core students for 4 right answers in a topic
+    assert.ok(tp.questions.filter(q => !q.sup).length >= 8 && tp.written.some(w => !w.sup), `${tp.id}: enough Core questions`);
+  }
+});
+
+test('the key-word marker gives every model answer full marks, and nothing for the question copied out', async () => {
+  const ctx = vm.createContext({setTimeout, clearTimeout, AbortController, console, Promise});
+  for (const f of ['../subjects/chemistry/js/ai-marker.js', '../subjects/local-marker.js']) vm.runInContext(fs.readFileSync(new URL(f, import.meta.url), 'utf8'), ctx);
+  const topics = [];
+  for (const [file, name] of STRANDS) topics.push(...(await import(new URL(file, DIR).href))[name]);
+  const L = ctx.LocalMarker, subject = L.subjectOf(topics);
+  for (const w of topics.flatMap(t => t.written).filter(w => w.model)) {
+    const r = L.instant(w, w.model, {subject});
+    assert.equal(r.score, w.marks, `${w.sub} "${w.q.slice(0, 60)}": missed ${w.markScheme.filter((p, i) => !r.hits[i]).join(' | ')}`);
+    assert.equal(L.instant(w, w.q, {subject}).score, 0, `${w.sub} "${w.q.slice(0, 60)}": the question itself must not score`);
   }
 });

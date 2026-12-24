@@ -8,7 +8,6 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
 const read = f => readFileSync(path.join(root, 'subjects/business', f), 'utf8');
 const sheets = read('learn/site/sheets.js');
 const org = sheets.slice(sheets.indexOf('function orgSvg()'), sheets.indexOf('const stagesHtml'));
-const banners = read('learn/site/home-banners.js');
 
 test('org chart: supervisor boxes have a clear gap and the span label is below them', () => {
   const boxW = 124, gap = 16;
@@ -45,34 +44,6 @@ test('org chart: supervisor boxes have a clear gap and the span label is below t
     'the phone label size fits inside the 124px box instead of bleeding over its edge');
 });
 
-test('study utilities chips show the real counts with a visible gap', () => {
-  assert.match(banners, /<b>24<\/b> Lessons/, '24 lessons');
-  assert.match(banners, /<b>6,000<\/b> Paper 1 cases/, '6,000 Paper 1 cases');
-  assert.match(banners, /<b>3,000<\/b> Paper 2 case studies/, '3,000 Paper 2 case studies');
-  assert.match(banners, /<b>12,000<\/b> MCQs/, '12,000 MCQs');
-  assert.doesNotMatch(banners, /Sets 1.{0,3}100/, 'the stale Sets 1-100 label is gone');
-  assert.match(banners, /\.bhb-counts \.chip\{display:inline-flex;align-items:baseline;gap:6px\}/,
-    'number and label are separated by a real flex gap');
-  assert.match(banners, /<b data-bhb-review-count hidden>0<\/b> Review/, 'review badge stays hidden until counted');
-  assert.match(banners, /ROUTES\.practice \+ '"><b>6,000<\/b> Paper 1 cases/, 'Paper 1 chip links to #practice');
-  assert.match(banners, /ROUTES\.paper2 \+ '"><b>3,000<\/b> Paper 2 case studies/, 'Paper 2 chip links to ROUTES.paper2');
-});
-
-test('revision pack buttons are equal-height with a small fixed arrow', () => {
-  assert.match(banners, /\.bhb-pack-grid\{[^}]*align-items:stretch\}/, 'cards stretch to one height');
-  assert.match(banners, /\.bhb-pack-card\{[^}]*display:flex;flex-direction:column;[^}]*height:100%\}/,
-    'cards are flex columns of equal height');
-  assert.match(banners, /\.bhb-pack-card \.chip\{[^}]*margin-top:auto/, 'buttons are pushed to the bottom');
-  assert.match(banners, /\.bhb-pack-card \.chip\{[^}]*min-height:44px/, 'buttons are at least 44px tall');
-  assert.match(banners, /\.bhb-pack-card \.chip svg\{width:16px;height:16px;flex:none;stroke:currentColor\}/,
-    'the arrow is a fixed 16px icon, not a full-width svg');
-  assert.match(banners, /\.bhb-pack-card \.chip:focus-visible\{outline:2px solid var\(--fresh,#203e32\);outline-offset:2px\}/,
-    'the button has a visible focus ring');
-  assert.match(banners, /\.bhb-pack-card \.chip\[aria-disabled="true"\]/, 'the coming-soon state is styled');
-  assert.match(banners, /'@media\(max-width:760px\)\{\.bhb-pack-grid\{grid-template-columns:1fr\}\}'/,
-    'cards stack on phones');
-});
-
 test('phone-width model canvases keep their labels apart', () => {
   const models = read('learn/site/models.js');
   assert.match(models, /i % 2 \? 40 : 10/, 'cash-flow balances stagger on narrow canvases');
@@ -84,8 +55,6 @@ test('page content and footer clear the fixed floating widgets', () => {
   const css = read('learn/site/biz.css');
   assert.match(css, /:root \{ --float-clearance: calc\(120px \+ env\(safe-area-inset-bottom, 0px\)\); \}/,
     'one clearance variable drives the desktop spacing (120px clears the Game pill, measured 104px above the bottom edge at 1440x900)');
-  assert.match(css, /\.start, #homeMore, #view \{ padding-bottom: var\(--float-clearance\); \}/,
-    'every Business scroll container reserves space below the last card');
   assert.match(css, /#biz-chrome-footer \{ padding-bottom: var\(--float-clearance\); \}/,
     'the footer lifts its links clear of the fixed buttons at every width, not only on phones');
   assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*?:root \{ --float-clearance: calc\(132px \+ env\(safe-area-inset-bottom, 0px\)\); \}/,

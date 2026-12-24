@@ -1,0 +1,162 @@
+# 6 | AS | Security, privacy and data integrity
+
+== 6.1 | Data security | Threats to data and systems, and what stops them.
+S: Security keeps data from being lost, changed or seen by the wrong people. Each threat has its own defence, and most systems need several at once.
+<<<
+## Three words that are not the same
+!def Data security | Protecting data against loss, damage and unauthorised access.
+!def Data privacy | Keeping personal data from being seen by people who have no right to it.
+!def Data integrity | Data is accurate, complete and up to date.
+Both **data** and the **system** need protection: an attacker who controls the system can reach all the data.
+
+## Threats
+| Threat | What it does |
+| **Virus** | malware that copies itself and attaches to other files; may delete or change data |
+| **Spyware** | records what the user does, such as key presses, and sends it to someone else |
+| **Hacker** | gains unauthorised access to a system |
+| **Phishing** | a message that looks genuine and leads the user to give personal details |
+| **Pharming** | code or a changed DNS entry sends the user to a fake website, even with the right address typed |
+
+## Defences for the system
+| Measure | How it helps |
+| **User accounts and passwords** | only known users can log in |
+| **Biometrics** | fingerprint or face, which cannot be forgotten or easily copied |
+| **Digital signature** | shows who sent a message and that it was not changed |
+| **Firewall** | checks traffic in and out against rules, and blocks what breaks them |
+| **Anti-virus, anti-spyware** | scan files and memory, quarantine or remove malware |
+| **Updates** | close known weaknesses |
+
+## Defences for the data
+**Encryption** turns data into cipher text that has no meaning without the key. It does not stop data being taken, only being understood.
+**Access rights** decide who can read, change or delete each file.
+**Backup** in another place lets lost data be recovered.
+!eg At a school, a teacher may read and change marks for their own classes, a student may read only their own, and office staff may see addresses but not marks.
+
+## Matching threat and defence
+| Threat | Best defence |
+| phishing | training, email filters, never follow links that ask for passwords |
+| pharming | check the address and the padlock, anti-virus, trusted DNS |
+| hacker | firewall, strong passwords, two-step login |
+| laptop stolen | encryption |
+
+## Case: how one careless click spread
+A worker opened an email "from the boss" with an attachment. It installed **ransomware**, which locked the shared files.
+| What would have helped | How |
+| training | the address was spelt wrongly |
+| anti-malware, kept up to date | might have caught the file |
+| access rights | the worker could not have changed every folder |
+| backup kept **offline** | files restored without paying |
+No single measure is enough. This is called **defence in layers**.
+
+## Authentication: three kinds of proof
+Something you **know** (password), something you **have** (phone, card), something you **are** (fingerprint). Two-factor uses two **different** kinds. Two passwords are not two factors.
+>>>
+W: Encryption does not prevent hacking. It makes stolen data useless.
+W: Phishing uses a message. Pharming redirects the browser.
+W: Security, privacy and integrity are three different ideas. Define the one you are asked for.
+M: Difference between security and privacy :: security **protects data from loss and access**; privacy **controls who may see personal data**
+M: Firewall :: **monitors incoming and outgoing traffic** and **blocks** what does not meet set **rules**
+M: Encryption :: data **cannot be understood** without the **decryption key**
+C: A user types the correct bank address but reaches a fake site. What is this? | phishing | *pharming | spyware | a virus | The redirection happens without a message.
+C: A laptop with patient data is stolen. Which measure protects the data most? | firewall | anti-virus | *encryption | a backup | The thief cannot read it.
+C: Which malware records key presses? | *spyware | a firewall | a cookie | a worm that deletes files | It sends them to an attacker.
+C: Which protects against data being lost in a fire? | password | encryption | *a backup kept elsewhere | access rights | The copy is safe.
+C: Which pair is two-factor authentication? | a password and a PIN | a fingerprint and a face | two passwords | *a password and a code sent to a phone | One is known and one is a thing you have.
+C: Which malware locks files and asks for money? | spyware | *ransomware | adware | a cookie | A good backup lowers the damage.
+C: Why should a backup be kept away from the main computer? | *fire or ransomware could reach both | it copies faster | it needs no password | it is a legal rule everywhere | One event should not destroy all copies.
+C: What does a firewall do? | *checks traffic against rules and blocks what is not allowed | repairs damaged files | encrypts the disk | copies important files to another place every night | It stands between the network and outside.
+C: How does a worm differ from a virus? | *it spreads by itself, with no host file | it is always harmless | it needs a USB stick | it only shows adverts | A virus is attached to a program or file.
+Q: [6] A doctors' clinic stores patient records on a server. Describe three different measures it should use, and explain what each protects against.
++ access rights or user accounts :: access rights|user account|log in|password
++ so receptionists cannot see medical details, or outsiders cannot get in :: receptionist|only doctors|cannot see|outsiders|unauthorised
++ encryption :: encrypt
++ so stolen data cannot be understood :: understood|meaningless|cannot be read|without the key
++ backup or firewall or anti-virus :: backup|back up|firewall|anti-virus|antivirus
++ so data can be restored, or attacks are blocked :: restore|recover|block|malware|lost
+A: The clinic should give each person a user account with access rights, so a receptionist can see appointments but only doctors can read medical notes. The data should be encrypted, so that if it is stolen it cannot be understood without the key. A daily backup should be kept in another building, so that records can be restored after a fire or a virus.
+Q: [4] An email asks a user to "confirm your password" on a page that looks like their bank's. Name the threat, and explain how the user could recognise it and what the bank could do to reduce harm.
++ phishing :: phishing
++ wrong address, link, spelling or urgency :: address|spelling|link|url|urgent
++ bank never asks for passwords, warns customers :: never ask|warn|educat
++ two-factor so a stolen password is not enough :: two-factor|two factor|code|2fa
+A: This is phishing. The user can check the sender and the web address, which will not be the bank's, and look for spelling mistakes or urgent words. The bank can warn customers that it never asks for passwords by email. It can also use two-factor login, so a stolen password is not enough.
+
+== 6.2 | Data integrity | Checks that catch mistakes on the way in and on the way across.
+S: Validation asks whether data is reasonable. Verification asks whether it is the same as the original. Neither can prove that it is true.
+<<<
+## Validation
+!def Validation | An automatic check by a computer that data is reasonable and follows set rules.
+| Check | Example |
+| **Range** | month is from 1 to 12 |
+| **Format** | code has two letters then four digits |
+| **Length** | password has at least 8 characters |
+| **Presence** | the name has not been left empty |
+| **Existence** | the product code is in the database |
+| **Limit** | age is not below 18 (one boundary only) |
+| **Check digit** | extra digit worked out from the others, as in an ISBN |
+
+## Check digit, modulo 11
+!eg Digits 4 2 7 5 with weights 5 4 3 2: 20 + 8 + 21 + 10 = 59. 59 ÷ 11 leaves 4. Check digit = 11 − 4 = **7**, so the code is 42757. When it is typed, the computer works out the digit again. If the two do not match, there is a mistake.
+If the answer is 10, X is often used.
+
+## Verification on entry
+!def Verification | Checking that data has been copied or entered the same as the original.
+**Double entry:** typed twice and compared by the computer. **Visual check:** the user compares the screen with the original.
+
+## Verification in transfer
+!def Parity check | An extra bit makes the number of 1s in each byte even (or odd), so that a change of one bit can be found.
+!eg Even parity: 101 1010 has four 1s, so the parity bit is 0 and the byte is **0101 1010**.
+A **parity block** adds a parity byte for a whole block: one bit for each column. The row and the column with wrong parity cross at the changed bit, so it can be **corrected**.
+| Received | Parity | Data |
+| Byte 1 | 0 | 1 0 1 1 0 1 0 |
+| Byte 2 | 0 | 0 1 1 **0** 1 0 0 |
+| Byte 3 | 1 | 1 1 0 0 0 0 1 |
+| Parity byte | 1 | 0 0 0 0 1 1 1 |
+!eg Even parity. Byte 2 has an **odd** number of 1s, and so does the fourth data column. They cross at the bit in bold, which should be **1**.
+!def Checksum | A value worked out from a block of data and sent with it. The receiver works it out again and compares.
+If they differ, the block is sent again. Parity misses two changed bits in one byte, and a checksum misses changes that cancel out, but this is rare.
+
+## Worked example: finding the wrong bit
+Even parity is used in both directions. The last row and the last column are parity bits.
+| | b1 | b2 | b3 | b4 | P |
+| byte 1 | 1 | 0 | 1 | 0 | 0 |
+| byte 2 | 0 | 1 | **0** | 0 | 0 |
+| byte 3 | 1 | 1 | 0 | 0 | 0 |
+| P | 0 | 0 | 0 | 0 | 0 |
+Byte 2 has one 1, which is **odd**. Column b3 has one 1, which is **odd**. They cross at byte 2, b3, so that bit should be 1.
+If **two** bits in the same byte change, its parity looks right, and the error may be missed in that direction.
+
+## Worked example: a check digit
+Code 5 0 7 with weights 4, 3, 2: 20 + 0 + 14 = 34. 34 ÷ 11 = 3 remainder 1. 11 − 1 = **10**, written as **X**.
+
+## Valid is not the same as true
+A birthday typed as 12/05/2008 instead of 21/05/2008 passes every validation check. Only **verification**, or asking the person, finds it.
+>>>
+W: Validation does not check that data is correct. An age of 34 passes a range check even if the person is 43.
+W: Double entry is verification, not validation.
+W: Parity cannot find an even number of changed bits in the same byte.
+M: Validation :: checks that data is **reasonable** or **follows rules**
+M: Why parity may fail :: if **two bits** in a byte change, the **parity is still correct**
+M: Checksum :: **calculated by sender and receiver** and **compared**; if different, the data is **resent**
+C: Which check finds that a date of birth has been left empty? | range | format | *presence | check digit | It checks that something was entered.
+C: Odd parity is used. What is the parity bit for 110 0101? | 0 | *1 | 4 | either | There are four 1s, so one more is needed.
+C: "Type your new password again." What is this? | validation | *verification by double entry | a checksum | a visual check | The two entries are compared.
+C: Weights 4 3 2 and digits 3 1 6. What is the modulo 11 check digit? | 5 | *6 | 27 | 11 | 12 + 3 + 12 = 27, remainder 5, and 11 − 5 = 6.
+C: Weights are 4, 3, 2 and digits 2 5 1. What is the modulo 11 check digit? | 3 | 25 | *8 | 0 | 8 + 15 + 2 = 25, remainder 3, and 11 − 3 = 8.
+C: Two bits in one byte are changed. What does a single parity bit show? | an error in bit 1 | two errors | *no error | the correct byte | The number of 1s is still even or odd as before.
+C: Which check finds letters typed in a phone number? | presence check | *format or character check | length check | existence check | It tests which characters are allowed.
+C: What does ARQ use to make sure that data arrives? | encryption keys | parity bits only | *acknowledgements and timeouts | a check digit | Data is sent again if no reply comes in time.
+C: A user types 21 for an age that is really 12. Which check would find it? | range check of 0 to 120 | presence check | type check | *none of the usual validation checks | Both values are reasonable.
+Q: [4] Explain how a parity block can find and correct one bit changed during transmission.
++ each byte has a parity bit :: parity bit
++ an extra parity byte has a parity bit for each column :: column
++ the receiver finds the row and the column with wrong parity :: row|byte with
++ the bit where they cross is wrong, so it is flipped :: cross|intersect|meet|flip|invert
+A: Each byte has a parity bit, and an extra parity byte holds a parity bit for each column. The receiver checks every row and every column. The changed bit makes one row and one column fail. The bit where they cross is the wrong one, so it is flipped.
+Q: [5] An 8-digit order number is typed by hand into a form. Name three validation checks that suit it, and explain why it could still be wrong afterwards.
++ presence check, not empty :: presence
++ length check, 8 :: length
++ type or format check, digits only :: type check|format|character|digits only
++ check digit finds swapped digits :: check digit
++ a valid number may be another order, so verification needed :: another order|different order|verif|someone else
+A: A presence check makes sure that it is not empty. A length check makes sure that there are 8 characters. A format check allows digits only. A check digit could also find two digits that were swapped. However, the user might type a valid number that belongs to another order, so it should be verified by showing the order on screen.

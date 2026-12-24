@@ -1,0 +1,267 @@
+/* Celestial Atlas — one shared instrument panel for the four scenes. */
+.space-site #app{--gutter:clamp(30px,5.55vw,125px);--gold:#f4c994;--type:#fafaff}
+.space-site .topbar{padding-inline:4%;background:var(--bg);min-height:76px}
+.space-site .brand{font-size:21px;gap:12px}
+.space-site .brand b{font-weight:400}
+.space-site .brand svg{width:44px;height:44px}
+.space-site .topbar .chapters{gap:clamp(17px,2.35vw,46px)}
+.space-site .topbar .chapters a[data-scene]{font-size:15px;font-weight:550;letter-spacing:-.02em}
+.space-site .topbar .chapters a[aria-current]::after{box-shadow:0 -1px 17px #ffc47d66}
+.space-site #app[data-scene] #exploration-page{height:calc(100svh - 80px);min-height:615px}
+.space-site #app #viewport{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.space-site #app:not(.portraits) .scene-vignette{opacity:1;background:linear-gradient(90deg,var(--bg),color-mix(in srgb,var(--bg) 73%,transparent) 21%,transparent 51%),linear-gradient(0deg,var(--bg),transparent 33%)}
+#app:is([data-scene=future],[data-scene=universe],:is([data-scene=motion],[data-scene=learn])) #exploration-page{overflow:hidden}
+#app .vista{position:absolute;inset:0;height:100%;width:100%;padding:0;pointer-events:none;--dock:clamp(150px,18vh,184px)}
+#app .vista:not(.motion-ui,.future-ui,.learn-ui){--dock:clamp(108px,13.8vh,155px)}
+#app .vista>:is(.motion-intro,.cosmic-intro,.motion-caption,.cosmic-breadcrumb,.cosmic-status,.cosmic-scale-bar,.future-era-banner,.motion-home,.motion-status),
+#app .vista:not(.labels-on) :is(.motion-labels,.cosmic-labels),#app .future-ui:not(.wide-system) .future-labels{display:none!important}
+#app .vista :is(button,select,input,aside,nav){pointer-events:auto}
+#app .vista-story{position:absolute;inset:0 auto var(--dock) var(--gutter);width:33.6vw;max-width:610px;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;pointer-events:none}
+#app .vista-story .planet-kicker{--accent:var(--gold);font-size:clamp(10px,.8vw,14px);gap:12px;letter-spacing:.145em}
+#app .vista-story h1{font:500 clamp(52px,min(6.4vw,10.8vh),115px)/1.01 var(--sans);letter-spacing:-.065em;text-wrap:balance;margin:clamp(12px,2vh,24px) 0 clamp(16px,2.4vh,30px) -.05em;color:var(--text)}
+#app .vista-story>p{font:400 clamp(16px,1.23vw,21px)/1.55 var(--sans);max-width:24em;margin:0;color:var(--muted);text-wrap:pretty}
+#app .vista-story>.live-data{margin:clamp(18px,3.7vh,40px) 0;width:100%}
+#app .vista-story :is(.future-readouts,.motion-stats){background:none;position:static;display:flex;justify-content:flex-start;align-items:stretch;gap:0;padding:0;text-align:left;width:auto;border:none}
+#app .live-data :is(.future-readouts,.motion-stats)>div{padding:0 clamp(12px,1.3vw,34px);border-left:1px solid var(--line);text-align:left}
+#app .live-data :is(.future-readouts,.motion-stats)>div:first-child{padding-left:0;border:none}
+#app .live-data :is(.future-readouts,.motion-stats)>div:last-child{padding-right:0}
+#app .live-data :is(.future-readouts,.motion-stats,.distance) span{display:block;color:var(--muted);margin:0 0 6px;font:450 clamp(12px,.94vw,16px)/1.3 var(--sans);text-transform:none;letter-spacing:0;white-space:nowrap}
+#app .live-data :is(.future-readouts,.motion-stats,.distance) strong{display:block;font:500 clamp(19px,1.52vw,32px)/1.25 var(--sans);letter-spacing:-.045em;color:var(--text);margin:0;white-space:nowrap}
+#app .live-data .motion-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px 0;max-width:360px}
+#app .live-data .motion-stats div:nth-child(3){padding-left:0;border:none}
+#app .live-data .motion-stats strong small{display:inline;margin-left:6px;font:400 14px var(--sans);letter-spacing:0;color:var(--muted)}
+#app .story-actions{display:flex;gap:12px;white-space:nowrap}
+#app .story-actions button{height:48px;font:550 15px var(--sans);display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:30px;background:color-mix(in srgb,var(--panel) 60%,transparent);padding:0 21px;transition:transform .2s}
+#app .story-actions button.open-notes{background:var(--gold);color:#19120f}
+#app .story-actions button:hover{transform:translateY(-2px);border-color:var(--gold)}
+#app .scene-footnote{color:var(--muted);display:block;font-size:13px;margin-top:19px;opacity:.87}
+#app .vista-dock{display:flex;flex-direction:column;justify-content:center;position:absolute;bottom:0;left:0;right:0;padding:0 4%;height:var(--dock);width:100%;background:linear-gradient(transparent 0%,color-mix(in srgb,var(--bg) 90%,transparent) 38%);pointer-events:auto}
+#app .vista-dock .scene-strip{flex:1;min-height:0;display:flex;align-items:stretch;gap:.8vw;overflow:auto;scrollbar-width:none;position:relative;border-top:1px solid var(--line)}
+#app .vista-dock .scene-choice{font:550 clamp(14px,1.06vw,17px)/1.22 var(--sans);color:var(--muted);display:flex;align-items:center;justify-content:center;flex:1;gap:14px;text-align:left;position:relative;border:none;background:none;border-radius:0;white-space:nowrap}
+#app .vista-dock .scene-choice small{display:block;font:450 clamp(11px,.88vw,14px)/1.2 var(--sans);color:var(--muted);margin-top:6px}
+#app .vista-dock .scene-choice[aria-pressed=true]{color:var(--gold);background:linear-gradient(180deg,#f2c58816,transparent 90%)}
+#app .vista-dock .scene-choice[aria-pressed=true]:before{content:'';position:absolute;top:0;left:12%;right:12%;height:2px;background:var(--gold);box-shadow:0 0 18px #f0bc7880}
+#app .vista-dock .scene-choice:hover{color:var(--text)}
+#app .thumb{width:44px;height:44px;border-radius:100%;position:relative;display:block;flex-shrink:0;transition:transform .3s}
+#app .scene-choice:hover .thumb{transform:scale(1.14)}
+#app .future-ui .thumb{background:center/cover url(./assets/worlds/sun-mini.png);filter:drop-shadow(0 0 7px #ff99277a);width:clamp(27px,2.7vw,52px);height:auto;aspect-ratio:1}
+#app .future-ui .t1{filter:brightness(1.4) drop-shadow(0 0 8px #ffa84180)}
+#app .future-ui .t2{filter:brightness(1.3) hue-rotate(-12deg) drop-shadow(0 0 8px #ff762880);scale:1.12}
+#app .future-ui .t3{filter:hue-rotate(-24deg) drop-shadow(0 0 8px #ff52178c);scale:1.37}
+#app .future-ui .t4{background:radial-gradient(white 3%,#9cf 6%,#7cf3 30%,#96d5 45%,#82beff70 52%,transparent 70%);filter:drop-shadow(0 0 9px #588aff)}
+#app .future-ui :is(.t5,.t6){background:radial-gradient(white 12%,#edf6ff 16%,#79b7ff77 21%,transparent 64%);filter:drop-shadow(0 0 8px #8acbff)}
+#app .future-ui .t6{opacity:.55;scale:.78}
+#app .cosmic-ui:not(.future-ui) .thumb{width:54px;height:54px;background:center/cover url('./assets/worlds/stars_milky_way.jpg');box-shadow:inset -8px -7px 12px #0008}
+#app .cosmic-ui:not(.future-ui) .t0{background:radial-gradient(circle at 23% 35%,white 2%,#80aeff88 4%,transparent 20%),radial-gradient(circle at 64% 66%,white 4%,#ffd29899 7%,transparent 27%),radial-gradient(circle at 74% 28%,white 1%,#a3bfff88 4%,transparent 14%)}
+#app .cosmic-ui:not(.future-ui) .t1{rotate:-27deg;scale:1.18 .65;background:radial-gradient(white,#ffd99ccc 10%,#8ecbff40 28%,#25478d88 43%,transparent 70%),repeating-conic-gradient(#82aff500 2deg,#558aec99 30deg,#ffffff88 36deg,transparent 44deg);mask-image:radial-gradient(black 15%,transparent 70%)}
+#app .cosmic-ui:not(.future-ui) .t2{background:radial-gradient(ellipse 38% 10% at 49% 45%,white,#83b9fa88,transparent),radial-gradient(ellipse 24% 8% at 72% 70%,#fca,#84c4ef55,transparent),radial-gradient(ellipse 23% 9% at 25% 23%,white,#8bafff99,transparent);rotate:-25deg}
+#app .cosmic-ui:not(.future-ui) .t3{background:repeating-linear-gradient(26deg,transparent 3px,#83a8fb99 4px,transparent 6px 13px),repeating-linear-gradient(142deg,transparent 2px,#fb957988 5px,transparent 7px 11px);mask-image:radial-gradient(black 16%,transparent 70%)}
+#app .motion-ui .thumb{background:radial-gradient(white 5%,#88eaff 13%,#358dca44 24%,transparent 60%),linear-gradient(120deg,transparent 44%,#72caff 49%,white 50%,#8ad6ff 52%,transparent 56%)}
+#app .motion-ui .t1{background:radial-gradient(#01030a 30%,#ffedc1 33%,#ff8b3355 42%,transparent 66%);rotate:-15deg}
+#app .motion-ui .t1:before{position:absolute;content:'';inset:43% -10%;border-radius:100%;border-top:2px solid #ffde91;box-shadow:0 0 9px #fe8315}
+#app .motion-ui .t2{background:center/cover url('./assets/worlds/earth-mini.png');box-shadow:0 -2px 8px #33eebc99}
+#app .motion-ui .t3{background:radial-gradient(circle at 28% 74%,white 6%,#82eeff81 9%,transparent 24%),linear-gradient(120deg,transparent 41%,#84dafa94 50%,transparent 55%);mask-image:radial-gradient(circle at 28% 74%,black 22%,transparent 79%)}
+
+#app .vista-dock :is(.motion-clock,.future-clock){display:flex;position:static;align-items:center;gap:20px;height:45%;border:0;width:100%;min-height:0;margin:0;padding:0;background:none;backdrop-filter:none}
+#app .vista-dock :is(.motion-clock,.future-clock)>small,#app .vista-dock .future-track div,#app .vista-dock #motion-ticks{display:none}
+#app .vista-dock :is(.future-track,.motion-phase-label){flex:1}
+#app .vista-dock :is(#future-play,#motion-play){width:42px;height:42px;border:none;background:var(--gold);border-radius:50%;color:#100e0c;font-size:15px;flex-shrink:0}
+#app .vista-dock :is(#motion-restart,#future-restart){border-radius:50%;width:38px;height:38px;border:1px solid var(--line);color:var(--text);font-size:19px}
+#app .vista-dock :is(.motion-time,.future-time-value){min-width:135px;width:auto}
+#app .vista-dock :is(.motion-time,.future-time-value)>span{font:500 10px var(--sans);letter-spacing:.12em;color:var(--muted)}
+#app .vista-dock :is(.motion-time,.future-time-value)>strong{font:500 17px var(--sans);letter-spacing:0;display:block;margin-top:1px}
+#app .vista-dock label:has(select){font-size:0}
+#app .vista-dock select{border:1px solid var(--line);border-radius:24px;color:var(--text);background:var(--panel);padding:8px 13px;font:500 13px var(--sans);margin:0}
+#app .vista-dock input[type=range]{display:block;width:100%;height:5px;cursor:pointer;margin:0;accent-color:var(--gold)}
+#app .vista :is(.cosmic-desk,.motion-desk){position:absolute;inset:18px 3.8% calc(var(--dock) + 10px) auto;width:clamp(355px,31vw,495px);height:auto;max-height:none;z-index:8;pointer-events:auto;overflow:auto;border-radius:22px;padding:0 26px 26px;box-shadow:0 25px 80px #0005;background:color-mix(in srgb,var(--panel) 95%,transparent);backdrop-filter:blur(28px)}
+#app .vista:not(.notes-open) :is(.cosmic-desk,.motion-desk){display:none!important}
+#app .close-row{position:sticky;top:0;z-index:4;height:0;display:flex;justify-content:flex-end}
+#app .close-row button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font:400 24px/1 var(--sans);margin-top:14px}
+#app .vista :is(.cosmic-guide-top,.motion-desk-top){font:600 12px var(--sans);letter-spacing:.13em;padding:24px 40px 18px 0;color:var(--gold)}
+#app .vista :is(.cosmic-guide-top,.motion-desk-top)>span{display:none}
+#app .vista aside :is(label,summary,select,input,button){font-size:14px}
+#app .vista aside :is(h2,h3){margin-top:22px}
+#app .vista aside :is(.cosmic-small,.motion-source,.cosmic-source,.cosmic-facts small){font-size:13px;line-height:1.5}
+#app .vista aside :is(.cosmic-tabs,.motion-tabs){background:var(--surface);border-radius:12px;padding:4px}
+#app .vista aside [role=tab][aria-selected=true]{background:var(--bg);border-radius:9px;border:none}
+#app:is(:is([data-scene=motion],[data-scene=learn]),[data-scene=universe],[data-scene=future]) .viewport-toolbar{display:flex;position:absolute;left:auto;right:3.8%;bottom:auto;top:34px;background:var(--panel);z-index:2}
+#app.focus .vista :is(.vista-dock,.vista-story,aside,.future-labels,.motion-labels,.cosmic-labels){display:none!important}
+#app.focus .scene-vignette{opacity:0!important}
+#app .vista .cosmic-object-label,#app .vista .motion-object-label{background:var(--panel);color:var(--text);font-size:12px}
+#app .vista-dock .scene-choice:focus-visible{outline-offset:-3px}
+#app .solar-ui:not([data-view=portrait]) .solar-desk{border-radius:22px;padding:26px}
+#app .solar-ui:not([data-view=portrait]) .solar-intro h1{font-size:clamp(33px,3vw,61px)}
+#app .solar-catalog button{border-radius:10px}
+#app .solar-catalog i{width:20px;height:20px;background-size:cover;background-color:transparent}
+#app .solar-clock button,#app .solar-clock input,#app .solar-clock select{border-radius:22px}
+:root[data-theme=light] .space-site #app{--gold:#9b5c20;--surface:#e8e3d9}
+:root[data-theme=light] #app :is(.story-actions .open-notes,#future-play,#motion-play){color:white}
+@media(max-width:1100px) and (min-width:761px){
+ #app .vista-story{left:4%;width:37vw}
+ #app .story-actions{gap:8px}
+ #app .story-actions button{height:42px;font-size:13px;padding:0 14px;gap:6px}
+ #app .vista-story .planet-kicker{font-size:10px}
+ #app .vista-story h1{font-size:clamp(47px,5.8vw,65px)}
+ #app .vista-dock .scene-choice{font-size:13px;gap:10px}
+ #app .live-data .future-readouts span{font-size:11px}
+ #app .live-data .future-readouts strong{font-size:16px}
+ #app .live-data .future-readouts>div{padding:0 9px}
+ .space-site .brand{font-size:17px;gap:8px}
+ .space-site .topbar{padding:0 20px}
+ .space-site .topbar .chapters{gap:17px}
+ .space-site .topbar .chapters a[data-scene]{font-size:14px}
+ #app .vista-story>p{font-size:15px}
+}
+@media(max-height:800px){
+ #app .vista-story h1{font-size:clamp(44px,5.3vw,73px)}
+ #app .vista-story>.live-data{margin:19px 0}
+ #app .vista-story .scene-footnote{margin-top:11px}
+ #app .vista-story>p{font-size:15px}
+ #app .vista-story .motion-stats{gap:10px 0}
+}
+@media(max-width:760px){
+ .space-site .topbar{height:104px;padding:7px 15px 0}
+ .space-site .brand{font-size:18px;gap:7px}
+ .space-site .brand svg{width:36px}
+ .space-site .topbar .chapters{gap:13px}
+ .space-site .topbar .chapters a[data-scene]{font-size:clamp(11px,3.16vw,14px)}
+ .space-site #app:is(:is([data-scene=motion],[data-scene=learn]),[data-scene=future],[data-scene=universe]) #exploration-page{height:calc(100svh - 104px);min-height:705px}
+ #app .vista{--dock:140px}
+ #app .vista:not(.motion-ui,.future-ui,.learn-ui){--dock:89px}
+ #app .vista .vista-story{inset:auto 5% calc(var(--dock) + 16px);width:auto}
+ #app .vista .vista-story h1{font-size:clamp(35px,10vw,50px);margin:9px 0}
+ #app .vista-story .planet-kicker{font-size:10px}
+ #app .vista-story>p{font-size:14px;line-height:1.43}
+ #app .vista-story>.live-data{margin:14px 0}
+ #app .live-data .motion-stats{display:flex;gap:0;max-width:none}
+ #app .live-data .motion-stats>div:nth-child(n+3){display:none}
+ #app .live-data :is(.future-readouts,.motion-stats,.distance) span{font-size:11px}
+ #app .live-data :is(.future-readouts,.motion-stats,.distance) strong{font-size:16px}
+ #app .story-actions button{font-size:14px;gap:7px;height:41px;padding:0 15px}
+ #app .scene-footnote{display:none}
+ #app .vista-dock .scene-choice{gap:9px}
+ #app .vista-dock :is(.motion-clock,.future-clock){gap:11px}
+ #app .vista-dock :is(.motion-time,.future-time-value){min-width:80px}
+ #app .vista-dock :is(.motion-time,.future-time-value) strong{font-size:13px}
+ #app .vista-dock :is(.motion-time,.future-time-value) span{font-size:8px}
+ #app .vista-dock select{max-width:55px;padding:5px;font-size:12px}
+ #app .vista-dock :is(#motion-restart,#future-restart){display:none}
+ #app .vista-dock :is(#motion-play,#future-play){width:34px;height:34px}
+ #app .vista-dock .scene-strip{gap:15px}
+ #app .vista-dock .scene-choice{font-size:13px;text-align:left;min-width:max-content}
+ #app .vista :is(.cosmic-desk,.motion-desk){inset:10px 12px calc(var(--dock) + 4px);width:auto;margin:0}
+ #app:is(:is([data-scene=motion],[data-scene=learn]),[data-scene=universe],[data-scene=future]) .viewport-toolbar{top:16px}
+ #app .vista .cosmic-labels,#app .vista .motion-labels,#app .vista .future-labels{display:block}
+ .space-site #app[data-scene=solar]:not(.portraits) #viewport{height:525px}
+ .space-site #app[data-scene=solar]:not(.portraits) #exploration-page{height:auto}
+}
+
+
+#app .vista-dock input[type=range]{appearance:none;background:linear-gradient(to right,var(--gold) 0 var(--progress,0%),var(--line) var(--progress,0%) 100%);height:4px;border-radius:12px}
+#app .vista-dock input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--gold);width:15px;height:15px;border-radius:100%;box-shadow:0 0 0 4px #d8ab6b26}
+#app .vista-dock input[type=range]::-moz-range-thumb{background:var(--gold);border:none;width:15px;height:15px;border-radius:100%}
+
+#app .cosmic-ui:not(.future-ui) .thumb.t4{background:radial-gradient(ellipse at 37% 35%,#fae0cf66,#839cf933 42%,#6872a320 64%,#1b3866),url('./assets/worlds/stars_milky_way.jpg') 45% 46%/720%;box-shadow:inset 0 0 5px #bed7ff8a}
+#app .vista .close-row button{font-size:21px;display:grid;place-items:center;padding:0}
+#app .vista.notes-open .vista-story{visibility:hidden}
+#app .vista.notes-open .scene-footnote{visibility:hidden}
+#app .vista .close-row button:hover{color:var(--gold)}
+#app .solar-intro .solar-catalog button{font-size:14px;gap:8px}
+#app .solar-ui:not([data-view=portrait]) .solar-intro{max-height:calc(100% - 125px)}
+#app .solar-catalog button i{display:inline-block;flex-shrink:0;width:22px;height:22px;border:0;background-size:contain;box-shadow:none}
+#app .solar-ui .solar-intro h1{font-weight:500}
+#app .solar-ui .solar-clock{padding-inline:4%}
+#app .solar-ui .solar-clock #solar-play{background:var(--gold);color:var(--bg);width:41px;height:41px}
+#app .solar-ui .solar-breadcrumb{font:500 13px var(--sans)}
+#app .solar-ui .solar-desk .solar-small,#app .solar-ui .solar-desk .solar-source{font-size:13px}
+#app .solar-ui .solar-desk .solar-tabs button{font-size:14px}
+@media(min-width:761px){
+ #app .vista :is(.cosmic-desk,.motion-desk){inset:18px auto calc(var(--dock) + 12px) 3.8%;width:min(40vw,470px)}
+ #app .vista .close-row button{font-size:23px}
+}
+@media(max-width:760px){
+ #app:is(:is([data-scene=motion],[data-scene=learn]),[data-scene=universe],[data-scene=future]) :is(#viewport,.scene-vignette){height:100%;inset:0}
+ #app:is(:is([data-scene=motion],[data-scene=learn]),[data-scene=universe],[data-scene=future]) .scene-vignette{background:linear-gradient(0deg,var(--bg),color-mix(in srgb,var(--bg) 88%,transparent) 42%,transparent 64%)}
+ #app .vista .motion-labels .motion-object-label,#app .vista .cosmic-object-label{display:flex;font-size:11px}
+ #app .vista-dock .motion-clock .motion-phase-label{order:unset;flex:1;width:auto}
+ #app .vista-dock .motion-clock .motion-speed{margin:0}
+ #app .solar-ui:not([data-view=portrait]) .solar-intro{max-height:none}
+}
+
+@media(max-width:760px){
+ #app[data-scene=solar]:not(.portraits) .solar-ui .solar-catalog{position:absolute;top:393px;left:0;padding:9px 0;pointer-events:auto}
+ #app[data-scene=solar]:not(.portraits) :is(.solar-breadcrumb,.solar-status){display:none}
+ #app[data-scene=solar]:not(.portraits) .viewport-toolbar{top:85px;right:16px;left:auto;width:max-content;height:max-content}
+ #app[data-scene=solar]:not(.portraits) .solar-ui .solar-intro h1{font-size:24px;margin:0}
+ #app[data-scene=solar]:not(.portraits) .solar-ui .solar-intro .eyebrow{display:none}
+ #app[data-scene=solar]:not(.portraits) .solar-ui .solar-clock{height:72px;min-height:0;padding:8px 16px}
+ #app[data-scene=solar]:not(.portraits) .solar-ui .solar-scale-note{display:none}
+ #app .vista .motion-clock,#app .vista .future-clock{height:47%;flex-wrap:nowrap}
+ #app .vista-dock .motion-phase-label,#app .vista-dock .future-track{min-width:42px;flex-basis:0}
+ #app .vista .motion-clock .motion-time{min-width:88px;width:105px}
+ #app .vista .motion-clock #motion-time-label{font-size:8px;line-height:1.05}
+}
+@media(min-width:761px) and (max-width:1050px){
+ #app[data-scene=solar]:not(.portraits) .solar-ui .solar-intro{width:170px;left:15px}
+ #app[data-scene=solar]:not(.portraits) .solar-ui .solar-catalog{grid-template-columns:1fr}
+ #app[data-scene=solar]:not(.portraits) .solar-ui .solar-desk{width:280px;right:14px;padding:18px}
+ #app[data-scene=solar]:not(.portraits) .solar-ui .solar-tabs button{font-size:12px}
+ #app .solar-ui:not([data-view=portrait]) .solar-breadcrumb{left:200px}
+}
+
+#app .future-ui .future-track{position:relative}
+#app .vista-dock .future-track>.era-rail{display:block;position:absolute;inset:0 7px auto;height:4px;margin:0;pointer-events:none}
+#app .era-rail i{position:absolute;top:50%;left:69%;width:15%;height:15px;transform:translateY(-50%);border-radius:10px;background:linear-gradient(90deg,#76b6f422,#9b86ff36,#f995af19);border:1px solid #a0aeff66}
+#app .future-ui .replay-wind{display:none;font:550 14px var(--sans);align-items:center;gap:8px;color:var(--gold);margin:14px 0 0;padding:6px 0}
+#app .future-ui:is([data-era="4"],[data-era="5"],[data-era="6"]) .replay-wind{display:flex}
+#app .future-ui .replay-wind svg{width:14px}
+#app .future-ui .replay-wind:hover{color:var(--text)}
+#app .future-ui .replay-wind+.scene-footnote{margin-top:6px}
+#app .future-ui.in-wind .future-time-value span{color:#9ecbff}
+#app .future-ui .t4{background:radial-gradient(ellipse at 50% 50%,#fff 3%,#51e7ff 6%,#31b1ff75 28%,#ff9062a6 43%,transparent 63%),radial-gradient(ellipse,#e254ff5c 15%,transparent 70%)}
+#app .future-ui .future-track input{position:relative;z-index:1}
+@media(max-width:760px){
+ #app .future-ui .replay-wind{margin-top:7px}
+ #app .future-ui.in-wind .vista-story>p{font-size:13px}
+ #app .future-ui .future-clock select{max-width:52px}
+}
+
+#app .planet-gallery .solar-tour{
+ position:absolute;left:6.3vw;bottom:calc(var(--shelf) + 2vh - 8px);display:flex;align-items:center;gap:10px;
+ padding:0;pointer-events:auto;color:var(--gold);font:550 14px var(--sans);background:none;border:0
+}
+#app .solar-tour svg{width:36px;height:36px;fill:currentColor}
+#app .solar-tour circle{fill:#101a2c80;stroke:#e8edf455;stroke-width:1.1}
+#app .solar-tour circle+circle{fill:none;stroke:currentColor;stroke-width:2.4;transform:rotate(-90deg);transform-origin:center}
+#app .planet-gallery .solar-tour:hover{color:white}
+@media(max-width:760px),(max-height:680px){
+ #app .planet-gallery .solar-tour{left:4vw;top:18px;bottom:auto}
+ #app .solar-tour span{display:none}
+}
+
+@media(max-width:760px) and (max-height:809px){
+ .space-site #app:is(:is([data-scene=motion],[data-scene=learn]),[data-scene=future],[data-scene=universe]) #exploration-page{min-height:590px}
+ #app .vista{--dock:116px}
+ #app .vista .vista-story{bottom:calc(var(--dock) + 10px)}
+ #app .vista .vista-story h1{font-size:32px;margin:5px 0}
+ #app .vista-story>.live-data{margin:9px 0}
+ #app .vista .vista-story>p{font-size:13px;line-height:1.35}
+ #app .future-ui .replay-wind{padding:2px 0}
+ #app .story-actions button{height:36px}
+ #app .vista-dock .thumb{scale:.83}
+ #app .planet-copy dl{margin:10px 0}
+ #app .planet-copy p{font-size:14px}
+ #app .planet-copy h1{font-size:42px}
+ #app .planet-copy{bottom:calc(var(--shelf) + 14px)}
+}
+
+#app .vista-story .pan-control{display:flex;align-items:center;gap:9px;font:550 14px var(--sans);color:var(--gold);padding:7px 0;margin-top:12px}
+#app .pan-control svg{width:15px}
+#app .pan-control:hover{color:var(--text)}
+@media(max-width:760px){#app .vista-story .pan-control{margin-top:5px}}
+
+#app .motion-ui:not(.tracking-view) .vista-story .comet-lens{display:none}
+#app .motion-ui.tracking-view .scene-footnote{display:none}
+@media(max-width:760px){
+ #app .motion-ui.tracking-view .comet-lens{padding:1px 0;margin-top:6px}
+}

@@ -19,6 +19,7 @@
     this.cv = cv; this.g = cv.getContext('2d'); this.opt = opt || {}; this.set_ = 0; this.tone = 1; this.p = 1; this.t0 = 0; this.run = false; this.raf = 0; this.reduce = still; this.ctx = null;
     this.onResize = () => this.draw(); window.addEventListener('resize', this.onResize);
     // pinyin is set in Source Serif 4, which has every tone mark; draw again once it has loaded
+    if (document.fonts) document.fonts.load('400 90px "XY Brush"', '妈麻马骂').then(() => this.draw(), () => {});
     if (document.fonts) document.fonts.load('400 20px "Source Serif 4"', 'āǎ').then(() => this.draw(), () => {});
   }
   View.prototype.cur = function () { const s = SETS[this.set_][this.tone]; return { tone: this.tone, zh: s[0], py: s[1], en: s[2], name: NAMES[this.tone] }; };
@@ -46,29 +47,28 @@
     } catch (e) { }
   };
   View.prototype.box = function (W, H) {
-    if (W >= 980) return { x: W * .55, y: H * .17, w: Math.min(W * .4, 640), h: H * .46 };
-    return { x: W * .06, y: H * .085, w: W * .88, h: Math.min(H * .3, W * .55) };
+    const h = Math.min(H * .86, W * .68); return { x: W * .03, y: Math.max(0, (H - h * 1.06) / 2), w: W * .93, h };   // the paper of the hand scroll it is drawn on
   };
   View.prototype.draw = function () {
     const cv = this.cv, g = this.g, d = Math.min(window.devicePixelRatio || 1, 1.5), W = cv.clientWidth, H = cv.clientHeight;
     if (!W || !H) return;
     if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
     g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
-    const B = this.box(W, H), s = SETS[this.set_][this.tone];
+    const z = Math.max(1, W / 560), B = this.box(W, H), s = SETS[this.set_][this.tone];
     // the character, large, and its pinyin
     const cw = Math.min(B.h * .78, B.w * .36), cx = B.x + cw * .5, cy = B.y + B.h * .44;
     g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = `400 ${cw * .92}px "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "PingFang SC", serif`; g.globalAlpha = .9; g.fillText(s[0], cx, cy);
+    g.font = `400 ${cw * .92}px "XY Brush", "Kaiti SC", "KaiTi", "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "PingFang SC", serif`; g.globalAlpha = .9; g.fillText(s[0], cx, cy);
     g.globalAlpha = 1; g.font = `400 ${Math.max(18, cw * .22)}px "Source Serif 4", Georgia, serif`; g.fillStyle = RED; g.fillText(s[1], cx, cy + cw * .66);
     // the scale: five levels
     const gx = B.x + cw * 1.18, gw = B.x + B.w - gx, gy = B.y + B.h * .06, gh = B.h * .76, Y = lv => gy + gh * (5 - lv) / 4, X = t => gx + 24 + t * (gw - 30);
-    g.font = '500 12px Jost, system-ui, sans-serif'; g.textAlign = 'right';
-    for (let lv = 1; lv <= 5; lv++) { g.strokeStyle = 'rgba(43,21,16,.16)'; g.lineWidth = 1; g.beginPath(); g.moveTo(gx + 20, Y(lv)); g.lineTo(gx + gw, Y(lv)); g.stroke(); g.fillStyle = 'rgba(43,21,16,.55)'; g.fillText(String(lv), gx + 12, Y(lv)); }
+    g.font = `500 ${13 * z}px Jost, system-ui, sans-serif`; g.textAlign = 'right';
+    for (let lv = 1; lv <= 5; lv++) { g.strokeStyle = 'rgba(43,21,16,.16)'; g.lineWidth = 1; g.beginPath(); g.moveTo(gx + 20, Y(lv)); g.lineTo(gx + gw, Y(lv)); g.stroke(); g.fillStyle = 'rgba(43,21,16,.75)'; g.fillText(String(lv), gx + 12, Y(lv)); }
     // the other tones, faint
     const path = (sh, upto) => { const pts = []; const n = 48; for (let i = 0; i <= n; i++) { const u = i / n; if (u > upto) break; pts.push(at(sh, u)); } return pts; };
-    ORDER.forEach(k => { if (k === this.tone) return; const pts = path(SHAPE[k], 1); g.strokeStyle = 'rgba(43,21,16,.13)'; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke(); });
+    ORDER.forEach(k => { if (k === this.tone) return; const pts = path(SHAPE[k], 1); g.strokeStyle = 'rgba(43,21,16,.13)'; g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke(); });
     // this tone, written as a brush stroke: pressed at the start, lighter in the middle, lifted at the end
-    const pts = path(SHAPE[this.tone], ease(this.p)), wMax = Math.max(7, B.h * .035);
+    const pts = path(SHAPE[this.tone], ease(this.p)), wMax = Math.max(9, B.h * .062);
     g.fillStyle = RED;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], b = pts[i], u = i / 48, w = wMax * (1.15 - .35 * Math.sin(u * Math.PI) - (u > .85 ? (u - .85) * 3 : 0));
@@ -77,8 +77,8 @@
     }
     if (pts.length === 1) { const p = pts[0]; g.beginPath(); g.arc(X(p[0]), Y(p[1]), wMax / 2, 0, 6.283); g.fill(); }
     // the contour's number, under the scale
-    g.textAlign = 'left'; g.fillStyle = 'rgba(43,21,16,.6)'; g.font = '400 14px "Source Serif 4", Georgia, serif';
-    g.fillText(this.tone ? `${['', '55', '35', '214', '51'][this.tone]}  ·  tone mark: ${['', 'ā', 'á', 'ǎ', 'à'][this.tone]}` : 'no tone mark: a', gx + 24, gy + gh + 22);
+    g.textAlign = 'left'; g.fillStyle = 'rgba(43,21,16,.8)'; g.font = `400 ${15 * z}px "Source Serif 4", Georgia, serif`;
+    g.fillText(this.tone ? `${['', '55', '35', '214', '51'][this.tone]}  ·  tone mark: ${['', 'ā', 'á', 'ǎ', 'à'][this.tone]}` : 'no tone mark: a', gx + 24, gy + gh + 24 * z);
   };
   const ease = x => 1 - Math.pow(1 - x, 2);
   function at(sh, u) {

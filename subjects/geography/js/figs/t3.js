@@ -163,8 +163,8 @@
       const rays = f.g();
       f.text(296, 316, 'Sea', { cls: 'sm mute', al: 'end' });
       const B = [[480, 48, 'Warmer air\nand sea'], [562, 166, 'Ice and snow\nmelt'], [480, 284, 'Darker sea and\nrock uncovered'], [398, 166, 'More sunlight\nabsorbed']];
-      const boxes = B.map(([x, y, s]) => { const r = f.rect(x - 70, y - 28, 140, 56, { fill: '#fff', stroke: C.ink3, 'stroke-width': 1.3, rx: 10 }); const t = f.text(x, y - 4, s, { cls: 'sm', al: 'middle' }); return { r, t }; });
-      ['M550 56 Q600 66 598 136', 'M598 196 Q600 270 552 282', 'M410 282 Q362 270 364 196', 'M364 136 Q364 62 408 54'].forEach(d => f.arrowPath(d, { stroke: C.clay, 'stroke-width': 1.8 }));
+      const boxes = B.map(([x, y, s]) => { const w = y > 200 ? 170 : 140, r = f.rect(x - w / 2, y - 30, w, 60, { fill: '#fff', stroke: C.ink3, 'stroke-width': 1.3, rx: 10 }); const t = f.text(x, y - 4, s, { cls: 'sm', al: 'middle' }); return { r, t }; });
+      ['M552 56 Q600 66 598 134', 'M598 198 Q602 256 568 274', 'M392 274 Q358 256 364 198', 'M364 136 Q364 62 408 54'].forEach(d => f.arrowPath(d, { stroke: C.clay, 'stroke-width': 1.8 }));
       const IW = [250, 250, 170, 170, 170, 96];
       f.steps([
         ['Start.', 'Bright <b>ice and snow</b> reflect most of the sun’s energy back to space: a high <b>albedo</b>.'],
@@ -318,7 +318,7 @@
       lay(Y(15), 'Under canopy', 'the understorey: younger trees and smaller species growing in shade.');
       lay(Y(4), 'Shrub layer', 'shrubs and young plants a few metres high, in deep shade.');
       f.label(476, Y(0) + 1, 'Forest floor', { at: [500, Y(0) + 16], d: 'dark and damp, as very little sunlight gets through. Covered in a thin layer of leaf litter that decomposes quickly.' });
-      f.label(178, Y(0.6), 'Buttress roots', { at: [204, 410], al: 'start', d: 'large roots that spread out from the base of a tall tree to support it in shallow soil.' });
+      f.label(178, Y(0.6), 'Buttress roots', { at: [204, 410], al: 'start', d: 'large roots that spread out from the base of a tall tree to support it, as its other roots are shallow.' });
       f.label(240, Y(12), 'Liana', { at: [300, Y(9)], al: 'start', d: 'a woody climber rooted in the ground that grows up trees to reach the light.' });
       f.label(194, Y(44), 'Epiphyte', { at: [262, Y(41.5)], al: 'start', d: 'a plant, such as an orchid or bromeliad, that grows on a branch high up to reach light and takes water from the air.' });
     }

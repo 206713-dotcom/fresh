@@ -385,7 +385,7 @@ const PATHS={
    hear:[[60,1.5],[60,1.5],[60,1],[null,1],[60,1],[60,2],[60,1.5],[60,1.5],[60,1],[null,1],[60,1],[60,2]],tempo:100,inst:'clave',
    check:['In 3–2 son clave, where are the strokes in the two-stroke bar?',['Beats 1 and 3','Beats 2 and 3','Beats 2 and 4','The “and” of 1 and 3'],1,'The two-side has strokes on beats 2 and 3.']},
   {h:'Tumbao, montuno and salsa form',
-   p:['The salsa bass plays a tumbao that avoids beat 1: it lands on the “and” of 2 and on 4, then holds into the next bar. Hear a high tick on every beat and the low bass entering between them. The piano plays a syncopated repeating montuno.','El Cantante (1979), sung by Héctor Lavoe, follows a typical salsa plan: an introduction, the sung verses, then a montuno section where the lead singer improvises against a repeated coro, and brass mambo sections.'],
+   p:['The salsa bass plays a tumbao that avoids beat 1: it lands on the “and” of 2 and on 4, then holds into the next bar. Hear a high tick on every beat and the low bass entering between them. The piano plays a syncopated repeating montuno.','El Cantante (1978), sung by Héctor Lavoe, follows a typical salsa plan: an introduction, the sung verses, then a montuno section where the lead singer improvises against a repeated coro, and brass mambo sections.'],
    hear:[[84,1],[84,.5],[43,.5],[84,1],[[84,48],1],[84,1],[84,.5],[43,.5],[84,1],[[84,48],1],[84,1],[84,.5],[43,.5],[84,1],[[84,48],1]],tempo:100,inst:'piano',
    check:['Where does a salsa tumbao bass usually avoid playing?',['The “and” of 2','Beat 4','Beat 1','Between beats'],2,'The tumbao anticipates: it plays on the “and” of 2 and on 4, and leaves beat 1 empty.']},
   {h:'Inside an EDM build-up',

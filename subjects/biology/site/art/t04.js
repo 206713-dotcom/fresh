@@ -1,5 +1,5 @@
 // Fresh Biology · drawn diagrams for topic 4, Biological molecules.
-import {T, N, H, L, A, AQ, pill, rad, lin, svg, f, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, AQ, pill, rad, lin, svg, f, INK, LEAD, NOTE, ACC} from './kit.js?v=2';
 
 const ART = {};
 

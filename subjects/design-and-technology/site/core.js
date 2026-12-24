@@ -15,7 +15,7 @@ export const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
   del(k) { try { localStorage.removeItem(k); } catch (e) { } },
 };
-export const KEYS = { edition: 'dt.edition', read: 'dt.read', mcq: 'dt.mcq', written: 'dt.written', drafts: 'dt.drafts', papers: 'dt.papers', cards: 'dt.cards', legacy: 'dt.legacy', ui: 'dt.ui', mocks: 'dt.mocks', mockrun: 'dt.mockrun' };
+export const KEYS = { edition: 'dt.edition', read: 'dt.read', mcq: 'dt.mcq', written: 'dt.written', drafts: 'dt.drafts', papers: 'dt.papers', cards: 'dt.cards', legacy: 'dt.legacy', ui: 'dt.ui', place: 'dt.place', mocks: 'dt.mocks', mockrun: 'dt.mockrun' };
 export const points = (amount, label, claim) => { try { if (window.FreshPoints) return window.FreshPoints.earn('Design & Technology', amount, label, claim); } catch (e) { } };
 
 /* ---------- the exam year ---------- */
@@ -38,7 +38,7 @@ export const UNITS = [
   { key: 'design', n: 1, paper: 'p1', title: 'Designing', short: 'Designing', blurb: 'Influences on design, the designing principles and communicating ideas.', hue: '#1f6fd1' },
   { key: 'systems', n: 2, paper: 'p1', title: 'Making principles and systems', short: 'Systems', blurb: 'Making principles, material classes, structures, mechanisms and electronics.', hue: '#138a7e' },
   { key: 'materials', n: 3, paper: 'p3', title: 'Materials', short: 'Materials', blurb: 'Polymers, timbers and boards, metals, composites, smart and modern materials.', hue: '#e8771a' },
-  { key: 'making', n: 4, paper: 'p3', title: 'Making and manufacture', short: 'Making', blurb: 'Processes, joining, finishing, safe working, manufacture and technology.', hue: '#6a52d6' },
+  { key: 'making', n: 4, paper: 'p3', title: 'Making and manufacture', short: 'Making', blurb: 'Processes, joining, finishing, safe working, manufacture and technology.', hue: '#b4325a' },
 ];
 export const UNIT = Object.fromEntries(UNITS.map(u => [u.key, u]));
 export const PAPERS = () => [

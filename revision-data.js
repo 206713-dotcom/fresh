@@ -130,7 +130,7 @@ window.FRESH_REVISION_SUBJECTS = [
     papers: ['Paper 1 (reading)', 'Paper 2 (writing)'],
     topics: ['Reading comprehension', 'Summary writing', 'Language analysis: writer’s effects', 'Directed writing', 'Argumentative and discursive writing', 'Descriptive and narrative writing',
       'Grammar, spelling and vocabulary'] },
-  { id: 'drama', name: 'Drama', code: '0411', hue: '#7b3fa0', url: '', cam: 'drama-0411',
+  { id: 'drama', name: 'Drama', code: '0411', hue: '#7b3fa0', url: 'subjects/drama/index.html', cam: 'drama-0411',
     papers: ['Paper 1 (written exam)'],
     topics: ['Pre-release extracts: plot, characters and context', 'Acting: voice, movement and characterisation', 'Directing: staging, pacing and use of space', 'Design: set, costume, lighting and sound',
       'Devising: structure, style and intention', 'Evaluating your devised piece', 'Written exam technique', 'Coursework: individual piece', 'Coursework: group scripted piece', 'Coursework: group devised piece'] },

@@ -55,8 +55,8 @@ test('every linked topic is a Planner topic, and every link is a page in Fresh',
     }
   }
   assert.ok(links > 300);
-  // the twenty subjects with a Fresh site are linked, Mandarin and the two Chinese courses on Xinyu (the rest are timetable only: url is '')
-  assert.equal(P.subjects.filter((s) => s.url).length, 20);
+  // the twenty-one subjects with a Fresh site are linked, Mandarin and the two Chinese courses on Xinyu (the rest are timetable only: url is '')
+  assert.equal(P.subjects.filter((s) => s.url).length, 21);
   assert.equal(P.subjects.filter((s) => !!s.url !== !!P.links[s.id]).map((s) => s.id).join(), '');
   // topics without a page yet: some of Geography, and the practical work and coursework added at the end of a list
   const bare = Object.fromEntries(P.subjects.filter((s) => s.url).map((s) => [s.id, s.topics.map((_, i) => i).filter((i) => !P.links[s.id].topics[i])]).filter(([, v]) => v.length));
@@ -161,6 +161,14 @@ test('a task already reviewed before is left for the student to tick', () => {
   assert.equal(P.go.state('a', 'english:1').before, true); assert.deepEqual(P.ticked, []);
   P.put('fresh-english-0500:review:language', '1'); P.go.check();
   assert.deepEqual(P.ticked, ['b']);
+});
+
+test('another Practice Desk task for the same question part ticks an English session, once marked after the link was opened', () => {
+  const P = page([session('a', 'english', ['english:1'])], { 'fresh-english-0500:desk-marks': { 'summary-walking': [[9, 15, 1]] } });
+  P.open('a', 'english:1'); P.go.check();
+  assert.deepEqual(P.ticked, []);
+  P.put('fresh-english-0500:desk-marks', { 'summary-walking': [[9, 15, 1]], 'summary-garden': [[12, 15, Date.now() + 60000]] }); P.go.check();
+  assert.deepEqual(P.ticked, ['a']);
 });
 
 test('a link can set the pane its page opens on, and old links are forgotten', () => {

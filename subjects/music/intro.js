@@ -11,7 +11,7 @@
   try { sessionStorage.setItem(KEY, '1'); } catch { return; }
 
   const root = document.documentElement;
-  root.classList.add('mu-intro'); // look.css covers the page in the stage colour until the layer is up
+  root.classList.add('mu-intro'); // score.css covers the page in the stage colour until the layer is up
 
   const STEPS = [-4, -2, 0, -1, 1, 3, 2, 4]; // E G B A C E D F: staff steps from the middle line
   const FIRST = 0.95, EACH = 0.17;            // when the notes land
@@ -25,7 +25,7 @@
     const layer = document.createElement('div');
     layer.className = 'mu-intro-layer';
     layer.setAttribute('aria-hidden', 'true');
-    layer.innerHTML = '<canvas></canvas><div class="mu-intro-word"><b>Score Room</b><span>IGCSE Music</span></div><div class="mu-intro-skip">Tap to skip</div>';
+    layer.innerHTML = '<canvas></canvas><div class="mu-intro-word"><b>Score Room</b><span>Music</span></div><div class="mu-intro-skip">Tap to skip</div>';
     document.body.appendChild(layer);
     const canvas = layer.firstChild, word = canvas.nextSibling;
     const ctx = canvas.getContext('2d');

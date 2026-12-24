@@ -64,16 +64,18 @@
 
   /* ================= question cards (used by the window and by "More example questions") ================= */
   const REG = new Map(), PP = new Map();
+  // a part of an exam question (js/exam-questions.js) counts in the activity tracker only: its marks are kept with the question
+  const record = (it, ok) => { if (it.exam) { act('q', it.src, ok ? 1 : 0); save(); } else answer(it.src, it.k + it.i, ok); };
   const itemsOf = (L, rec) => { const out = []; if (!rec) return out; rec.c.forEach((q, i) => out.push({ src: L.id, k: 'c', i, q })); rec.n.forEach((q, i) => out.push({ src: L.id, k: 'n', i, q })); rec.q.forEach((q, i) => out.push({ src: L.id, k: 'q', i, q })); ((window.QDiagrams || {})[L.id] || []).forEach((q, i) => out.push({ src: L.id, k: 'd', i, q })); return out; };
   const ltItems = () => ((window.LevelTest || {}).Q || []).map((q, i) => ({ src: q.lec, k: 'lt', i, q })).filter(x => GC.BY[x.src]);
   function card(it, tag) {
     const L = GC.BY[it.src], q = it.q, mc = it.k === 'c' || (it.k === 'lt' && q.o), marks = it.k === 'n' || it.k === 'q' || it.k === 'd' ? q.k : 1;
     REG.set(it.src + '|' + it.k + '|' + it.i, it);
-    const src = `<a class="q-src" href="#${L.id}" style="${hue(L)}">${tag ? `<b>${esc(tag)}</b>` : ''}${L.stage.label} ${L.code} · ${esc(L.title)}</a>`;
+    const src = it.exam ? '' : `<a class="q-src" href="#${L.id}" style="${hue(L)}">${tag ? `<b>${esc(tag)}</b>` : ''}${L.stage.label} ${L.code} · ${esc(L.title)}</a>`;
     const body = it.k === 'd' ? (window.QDiagram ? QDiagram.render(it) : '') : mc ? `<div class="opts">${q.o.map((o, k) => `<button type="button" data-o="${k}">${il(o)}</button>`).join('')}</div>`
       : it.k === 'q' ? `<textarea aria-label="Your answer" placeholder="Write your answer here…"></textarea><div class="q-in"><button type="button" class="btn small" data-rv="self">Mark it myself</button><button type="button" class="chip" data-rv="mark">Mark with AI</button><button type="button" class="chip" data-rv="model">Show mark scheme</button></div>`
         : `<div class="q-in"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer, as a number" placeholder="your answer${q.u ? ' in ' + esc(q.u) : ''}"><button type="button" class="btn small" data-rv="check">Check</button><button type="button" class="chip" data-rv="work">Show working</button></div>`;
-    return `<div class="q xq" data-src="${it.src}" data-k="${it.k}" data-i="${it.i}">${src}<div class="q-top"><p>${il(q.q)}</p><i>${plural(marks, 'mark')}</i></div>${body}<div class="fb" hidden></div></div>`;
+    return `<div class="q xq" data-src="${it.src}" data-k="${it.k}" data-i="${it.i}">${src}<div class="q-top"><p>${it.l ? `<b class="eq-l">${esc(it.l)}</b> ` : ''}${il(q.q)}</p><i>${plural(marks, 'mark')}</i></div>${body}<div class="fb" hidden></div></div>`;
   }
   function reward(it, amount, label) { try { if (window.FreshPoints && it.k !== 'lt') void window.FreshPoints.earn('Chemistry', amount, label, 'practice:' + it.src + ':' + it.k + ':' + it.i); } catch (e) { } }
   // homework mode: the answer is saved and marked for the teacher, but nothing tells the student whether it was right
@@ -110,14 +112,18 @@
       if (!QDiagram.placed(el)) { show('', 'Drag the cards into place first.'); return; }
       const r = QDiagram.grade(el, it); ok = r.ok; el.dataset.pts = r.bits.join(''); el.dataset.score = r.score; act.disabled = true;
       show(ok ? 'ok' : r.score ? '' : 'no', QDiagram.show(el, it, r)); if (ok) reward(it, 3, 'Correct diagram question');
-      answer(it.src, 'd' + it.i, ok); el.dataset.res = ok ? '1' : '0'; el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true })); return;
+      record(it, ok); el.dataset.res = ok ? '1' : '0'; el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true })); return;
     }
     if (o && !o.disabled) {
       const pick = +o.dataset.o; ok = pick === q.a; $$('.opts button', el).forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); });
       show(ok ? 'ok' : 'no', `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${il(it.k === 'lt' ? q.w : q.y)}`); if (ok) reward(it, 3, 'Correct quiz answer');
     } else if (a && it.k === 'n') {
       const steps = `<ol class="steps">${q.st.map(s => `<li>${il(s.replace(/^[A-Z]\d\s+/, ''))}</li>`).join('')}</ol>`;
-      if (a === 'work') { show('', `<b>Working</b>${steps}<b>Answer: ${esc(q.a[0])}</b>`); seen = true; }
+      if (a === 'work' && it.exam && window.SelfMark && $('input', el).value.trim() && el.dataset.res !== '1') {   // a wrong answer can still earn marks for its working
+        const id = 'eq:' + it.i; window.SelfMark.start(id); $('input', el).readOnly = true; $('[data-rv="check"]', el).disabled = true;
+        const near = q.k > 1; delete el.dataset.pts;
+        show('', near ? window.SelfMark.html(id, { max: q.k, points: q.st.map(il), save: v => { el.dataset.pts = '1'.repeat(v.score); el.dataset.res = v.score === q.k ? '1' : '0'; record(it, v.score === q.k); el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true })); } }) : `<b>Working</b>${steps}`); seen = true; }
+      else if (a === 'work') { if (it.exam) { $('input', el).readOnly = true; $('[data-rv="check"]', el).disabled = true; } show('', `<b>Working</b>${steps}<b>Answer: ${esc(q.a[0])}</b>`); seen = true; }
       else { const u = GC.num($('input', el).value); if (isNaN(u)) show('', 'Type a number first, for example 0.25 or 2.4 × 10^3.'); else { ok = q.a.some(x => { const v = GC.num(x); return Math.abs(u - v) <= Math.abs(v) * 0.011 + 1e-12; }); show(ok ? 'ok' : 'no', ok ? `<b>Correct: ${esc(q.a[0])}.</b> ${plural(q.k, 'mark')}.${steps}` : '<b>Not yet.</b> Check your working and the sign, then try again, or press Show working.'); if (ok) reward(it, 5, 'Calculation solved'); } }
     } else if (a && it.k === 'lt') {
       const ans = `<b>Answer: ${esc(String(q.a))}${q.u ? ' ' + esc(q.u) : ''}.</b> ${il(q.w)}`;
@@ -128,16 +134,16 @@
       if (a === 'self' && window.SelfMark) {   // ../self-mark.js: the student ticks their own points
         if (!txt) { show('', 'Write your answer first.'); $('textarea', el).focus(); return; }
         const id = 'rv:' + el.dataset.src + ':' + it.i; window.SelfMark.start(id);
-        show('', window.SelfMark.html(id, { max: q.k, points: q.p.map(p => il(p[0])), model: il(q.a), save: v => { const full = v.score === q.k; if (v.score > 0) reward(it, 10, 'Written practice marked'); answer(it.src, 'q' + it.i, full); el.dataset.res = full ? '1' : '0'; el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true })); } }));
+        show('', window.SelfMark.html(id, { max: q.k, points: q.p.map(p => il(p[0])), model: il(q.a), save: v => { const full = v.score === q.k; el.dataset.pts = '1'.repeat(v.score); if (v.score > 0) reward(it, 10, 'Written practice marked'); record(it, full); el.dataset.res = full ? '1' : '0'; el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true })); } }));
         return;
       }
       if (a === 'model' || !txt) { show('', `<b>Mark scheme${q.p.length > q.k ? `: any ${q.k} from` : ''}</b><ul class="pts">${q.p.map(p => `<li>${il(p[0])}</li>`).join('')}</ul>${model}`); seen = true; }
       else { const t = GC.norm(txt), QM = window.QuilioMarker, hits = QM ? QM.instant(q, txt).hits : q.p.map(p => GC.hit(t, p[1])), score = Math.min(q.k, hits.filter(Boolean).length); ok = score === q.k;
         show(ok ? 'ok' : score ? '' : 'no', `<b>${score} out of ${q.k}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}<ul class="pts">${q.p.map((p, k) => `<li class="${hits[k] ? 'hit' : 'miss'}">${il(p[0])}</li>`).join('')}</ul>${model}<p style="margin-top:6px;color:var(--ink-3);font-size:14px">Marked by looking for key words, so check your answer against the model as well.</p>`); if (score > 0) reward(it, 10, 'Written practice marked');
         // js/ai-marker.js: who marked it; when the local AI checks the answer, it finishes the card (and tells the page) when done
-        if (QM && QM.follow(el, q, txt, hits, { il, done: r => { if (r.score > 0 && !score) reward(it, 10, 'Written practice marked'); answer(it.src, it.k + it.i, r.ok); el.dataset.res = r.ok ? '1' : '0'; el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true })); } })) return; }
+        if (QM && QM.follow(el, q, txt, hits, { il, done: r => { if (r.score > 0 && !score) reward(it, 10, 'Written practice marked'); record(it, r.ok); el.dataset.res = r.ok ? '1' : '0'; el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true })); } })) return; }
     }
-    if (ok !== null) { answer(it.src, it.k + it.i, ok); el.dataset.res = ok ? '1' : '0'; } else if (seen && !el.dataset.res) el.dataset.res = 's';
+    if (ok !== null) { record(it, ok); el.dataset.res = ok ? '1' : '0'; } else if (seen && !el.dataset.res) el.dataset.res = 's';
     if (ok !== null || seen) el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true }));
   }
   // in the capture phase, so that app.js (which would mark the card against the open lecture) never sees these clicks
@@ -201,14 +207,14 @@
   let tried = false;
   async function welcome() {
     if (tried || M || !GC.IDX) return; const loading = document.getElementById('science-loading'), h = location.hash.slice(1);
-    if (html.classList.contains('intro') || (window.GCIntro && window.GCIntro.playing) || (loading && !loading.hidden) || $('.lt-pop') || h === 'level-test' || h === 'record' || h === 'mistakes' || h.startsWith('hw=') || h.startsWith('teach')) return;
+    if (html.classList.contains('intro') || (window.GCIntro && window.GCIntro.playing) || (loading && !loading.hidden) || ['', 'start', 'enter', 'home', 'level-test'].includes(h) || h === 'record' || h === 'mistakes' || h.startsWith('hw=') || h.startsWith('teach')) return;
     if (/[?&]from=planner\b/.test(location.search)) { tried = true; return; }   // a topic link from the Fresh Planner opens the topic itself
     tried = true; let seen = false; try { seen = sessionStorage.getItem('gc.rv') === '1'; sessionStorage.setItem('gc.rv', '1'); } catch (e) { }
     const ids = recent([...BEFORE], 3); if (seen || !ids.length) return;
     html.classList.add('rv-pending');
     try {
       const items = await build(ids, 5); if (!items.length) return;
-      if (html.classList.contains('intro') || $('.lt-pop')) return;
+      if (html.classList.contains('intro') || ['', '#start', '#enter', '#home'].includes(location.hash)) { tried = false; try { sessionStorage.removeItem('gc.rv'); } catch (e) { } return; }
       openWindow(items, { kick: 'Welcome back', title: 'Do you still <b>remember</b> this?', sub: `${plural(items.length, 'quick question')} on what you studied last time. Answer them before you carry on.` });
     } catch (e) { } finally { html.classList.remove('rv-pending'); }
   }

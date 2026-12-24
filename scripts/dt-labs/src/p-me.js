@@ -17,7 +17,7 @@ function banners() {
 /* ---------------- PROGRESS ---------------- */
 page('progress', 'My progress', 'Your GIS Points, XP, streak, goals and announcements from your teacher, all in one place.', 'Me', ctx => meReady(ctx, () => {
   const R = ctx.root, u = Auth.S.user, s = u.stats || {}, S = Auth.S.settings || {}, sy = sylCount();
-  R.innerHTML = `${H.head('Me', 'My progress', 'Everything you have done on this device. It is saved in this browser only: make a sync link in My Space to carry it to another device.')}${banners()}
+  R.innerHTML = `${H.head('Me', 'Points and streak', 'Your GIS Points, streak and goals. They are saved in this browser only: make a sync link in My Space to carry it to another device.')}${banners()}
   <div class="dl-card dl-hero"><div class="dl-hero-me">${Game.avatar(u.equipped, u.name, 72)}<div><h2>${esc(u.name)}</h2>${Game.title(u.equipped)}<p class="dl-small dl-muted">Revising since ${new Date(u.joined).toLocaleDateString([], { month: 'long', year: 'numeric' })}</p></div></div>
    <div class="dl-hero-pts"><span class="dl-kicker">GIS Points</span><b class="dl-points" data-bal>${fmt(u.coins)}</b><span class="dl-pill dl-pill-warm">${u.streak}-day streak</span></div></div>
   ${statTiles([[fmt(u.xp), 'total XP'], [fmt(u.weekXp), 'XP this week'], [u.streak, 'day streak'], [s.quizzes || 0, 'quizzes'], [s.perfect || 0, 'perfect 10/10s'], [sy.n + '/' + sy.all, 'syllabus ticks'], [s.wqHigh || 0, 'written marks'], [s.speedBest || 0, 'speed-round best'], [u.chal && u.chal.main ? u.chal.main.score + '/' + u.chal.main.total : '–', 'challenge']])}

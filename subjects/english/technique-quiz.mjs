@@ -40,6 +40,9 @@ export const techniqueTopics = [
   ]},
 ];
 
+// each topic's question part (its colour) and object, as everywhere else on the site
+const TOPIC_ART = [['p1q1','mag'],['p1q2a','scis'],['p1q3d','high'],['p1q4','typewriter'],['p2q1b','mic'],['p2desc','window']];
+
 export function setupTechniqueQuiz({read,write}) {
   const get = id => document.getElementById(id);
   const select = get('quiz-topic');
@@ -53,6 +56,18 @@ export function setupTechniqueQuiz({read,write}) {
   let items;
   const bestKey = () => 'technique-best:' + select.value + (set.value === '0' ? '' : ':' + set.value);
   select.replaceChildren(...techniqueTopics.map(({title}, i)=>new Option(title,i)));
+  // the topics as cards on the Quizzes page, and as a list beside the questions once a set is open
+  const topics = techniqueTopics.map(({title}, i) => {
+    const [part, art] = TOPIC_ART[i], card = document.createElement('a');
+    card.href = '#technique-quiz';
+    card.dataset.part = part;
+    card.className = 'ps-topic panel';
+    card.innerHTML = window.EnglishArt?.pic(art) ?? '';
+    card.append(Object.assign(document.createElement('b'), {textContent:title}));
+    card.addEventListener('click', () => { if (select.value !== String(i)) { select.value = String(i); showTopic(); } });
+    return card;
+  });
+  get('quiz-topics').append(...topics);
 
   function render() {
     const topic = techniqueTopics[Number(select.value)];
@@ -93,6 +108,8 @@ export function setupTechniqueQuiz({read,write}) {
   }
   function showTopic() {
     const count = techniqueSetCount(techniqueTopics[Number(select.value)]);
+    get('quiz-title').textContent = techniqueTopics[Number(select.value)].title;
+    topics.forEach((card, i) => { if (i === Number(select.value)) card.setAttribute('aria-current', 'true'); else card.removeAttribute('aria-current'); });
     set.replaceChildren(...Array.from({length:count},(_,i)=>new Option(String(i+1),i)));
     render();
   }
@@ -103,6 +120,7 @@ export function setupTechniqueQuiz({read,write}) {
   next.addEventListener('click', () => { set.value = Number(set.value) + 1; render(); });
   form.addEventListener('reset',()=>{
     for (const item of questions.querySelectorAll('.technique-explanation')) item.hidden = true;
+    for (const item of questions.querySelectorAll('[data-result]')) delete item.dataset.result;
     score.textContent = '';
   });
   form.addEventListener('submit',event=>{
@@ -116,6 +134,12 @@ export function setupTechniqueQuiz({read,write}) {
       const entry = questions.children[i].querySelector('.technique-explanation');
       entry.textContent = (right ? 'Correct. ' : 'Answer: '+choices[answer]+'. ') + reason;
       entry.hidden = false;
+      entry.dataset.result = right ? 'correct' : 'incorrect';
+      questions.children[i].querySelectorAll('label').forEach((label, j) => {
+        if (j === answer) label.dataset.result = 'correct';
+        else if (value !== null && Number(value) === j) label.dataset.result = 'incorrect';
+        else delete label.dataset.result;
+      });
     });
     const key = bestKey();
     const best = Math.max(Number(read(key)) || 0,correct);

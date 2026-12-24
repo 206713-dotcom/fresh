@@ -77,6 +77,7 @@
 
   /* the marker (js/views/ai-marker.js) through the practice module, which loads it unchanged */
   const BP = () => window.BizPractice || null;
+  const modelHtml = (t, marks) => BP() && BP().modelHtml ? BP().modelHtml(t, marks) : para(t);
   const loadMarker = () => BP() ? BP().load() : Promise.reject(new Error('The marker is not available on this page.'));
   const aiPanel = (host, cleanups) => { const P = BP(); if (!P || !host) return; host.innerHTML = P.panelHtml(); const off = P.mountPanel(host); if (typeof off === 'function') cleanups.push(off); };
   const aiBusyText = () => { const A = window.EC && window.EC.ai; return A && A.isReady && A.isReady() && A.getMode && A.getMode() !== 'instant' ? 'The local AI is marking… this can take a minute an answer.' : 'Marking…'; };
@@ -97,7 +98,7 @@
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
       ${Array.isArray(r.marksAwarded) && r.marksAwarded.length ? `<div class="wr-sec wr-marks"><h5>Mark by mark</h5><p style="margin:0 0 6px"><small>Each quote is copied exactly from your answer. A mark with no quote is not awarded.</small></p><ol>${r.marksAwarded.map(m => `<li><b>${esc(m.ao)} +${esc(m.mark)}</b><blockquote>${esc(m.quote)}</blockquote><small>${esc(m.why)}</small></li>`).join('')}</ol></div>` : ''}
       ${Array.isArray(r.marksWithheld) && r.marksWithheld.length ? `<div class="wr-sec wr-held"><h5>Marks withheld</h5><ul>${r.marksWithheld.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-      ${(r.modelAnswerSnippet || model) ? `<details class="wr-model"><summary>Model answer</summary>${para(r.modelAnswerSnippet || model)}</details>` : ''}</div>`;
+      ${(r.modelAnswerSnippet || model) ? `<details class="wr-model"><summary>Model answer</summary>${modelHtml(r.modelAnswerSnippet || model, max)}</details>` : ''}</div>`;
   }
   const mark = payload => loadMarker().then(EC => Promise.resolve(EC.autoMark(payload))).then(r => { if (!r) throw new Error('The answer could not be marked.'); return r; });
   /* one submission record in the shape the old progress dashboard reads (ecbiz_submissions) */
@@ -154,7 +155,8 @@
   const ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' };
   const info = name => list.find(t => t[0] === name);
   const crumbs = title => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a><span><a href="#tools">Tools</a></span><span>${esc(title)}</span></nav>`;
-  const jump = name => `<nav class="bt-jump" aria-label="Tools">${list.map(t => `<a class="chip${t[0] === name ? ' is-on' : ''}" href="${t[4] || '#tool/' + t[0]}"${t[0] === name ? ' aria-current="page"' : ''}>${esc(CHIP[t[0]] || t[1])}</a>`).join('')}<a class="chip bt-jump-all" href="#tools">All tools</a></nav>`;
+  /* the tools of the same group; the rest are in the Menu and on the Tools page */
+  const jump = name => `<nav class="bt-jump" aria-label="Tools">${list.map(t => `<a class="chip${t[0] === name ? ' is-on' : ''}${t[3] === (info(name) || [])[3] ? '' : ' is-far'}" href="${t[4] || '#tool/' + t[0]}"${t[0] === name ? ' aria-current="page"' : ''}>${esc(CHIP[t[0]] || t[1])}</a>`).join('')}<a class="chip bt-jump-all" href="#tools">All tools</a></nav>`;
   const navHtml = name => {
     const t = info(name);
     if (!t) return '';
@@ -877,6 +879,7 @@
     CHUNK_J[path] = attempt(CHUNK_TRIES).catch(err => { delete CHUNK_J[path]; throw err; });
     return CHUNK_J[path];
   }
+  const P1_LEFT_OUT = new Set();
   const P1_CHUNKS = chunkJSON('paper1-index.json').then(idx => {
     const size = idx.chunkSize || 100, byUnit = {};
     Object.keys(idx.unit_positions || {}).forEach(unit => {
@@ -885,8 +888,12 @@
          without downloading the whole interleaved bank for a mock. */
       byUnit[unit] = seen.slice(0, 10);
     });
+    /* cases the bank check left out (tools/check-paper1.mjs): a new paper does not use them */
+    (idx.left_out || []).forEach(pos => P1_LEFT_OUT.add(Number(pos)));
     return byUnit;
   }).catch(() => ({}));
+  const p1Pos = id => { const m = /^P1_(?:U(\d)_)?SET_(\d+)$/.exec(String(id)); return m ? (m[1] ? (+m[2] - 1) * 6 + +m[1] : +m[2]) : 0; };
+  const p1UnitOf = s => (/Unit\s+(\d)/.exec(s.unit || '') || [])[1] || '';
   const P2_CHUNKS = chunkJSON('paper2-index.json').then(idx => {
     const size = idx.sectionSize || 55;
     return Array.from({ length: Math.ceil((idx.total || 3000) / size) }, (_, i) => i + 1);
@@ -932,11 +939,15 @@
       return { id: c.id, paper: c.paper, title: c.title, durationSeconds: c.secs, totalMarks: qs.reduce((s, q) => s + q.marks, 0), questions: qs, scenarioId: c.id === 'paper1_full_exam' ? '4 cases · Full Paper 1' : sc0.scenario_id, unit: c.id === 'paper1_full_exam' ? 'Cambridge IGCSE Business 0264' : sc0.unit, sc: c.id === 'paper1_full_exam' ? null : sc0 };
     }
     function choose(c, pool) {
+      /* the chunks hold every section, so keep the cases of the section the student chose */
+      if (c.paper === 1) { const keep = pool.filter(s => !P1_LEFT_OUT.has(p1Pos(s.scenario_id)) && (p1Unit === 'mixed' || p1UnitOf(s) === p1Unit)); if (keep.length >= 4) pool = keep; }
       const done = doneIds(), isDone = (sid, q) => done.includes(c.paper === 1 ? sid + '_' + q.part : sid + '-' + q.number);
       if (c.id === 'paper1_full_exam') {
         const M = { a: 2, b: 4, c: 6, d: 8 }, full = s => ['a', 'b', 'c', 'd'].every(p => (s.questions || []).some(q => q.part === p && q.mark_value === M[p]));
         let P = pool.filter(s => full(s) && s.questions.every(q => !isDone(s.scenario_id, q))); if (P.length < 4) P = pool.filter(s => s.questions.some(q => !isDone(s.scenario_id, q))); if (P.length < 4) P = pool;
-        const picks = []; pick(P, 4).forEach(s => ['a', 'b', 'c', 'd'].forEach(p => { const f = s.questions.find(q => q.part === p && q.mark_value === M[p] && !isDone(s.scenario_id, q)) || s.questions.find(q => q.part === p && q.mark_value === M[p]); if (f) picks.push([s.scenario_id, f.part]); })); return picks;
+        /* a mixed paper takes its four cases from four different sections */
+        const spread = () => { const by = {}; P.forEach(s => (by[p1UnitOf(s)] = by[p1UnitOf(s)] || []).push(s)); const us = Object.keys(by); return p1Unit === 'mixed' && us.length >= 4 ? pick(us, 4).sort().map(u => pick(by[u], 1)[0]) : pick(P, 4); };
+        const picks = []; spread().forEach(s => ['a', 'b', 'c', 'd'].forEach(p => { const f = s.questions.find(q => q.part === p && q.mark_value === M[p] && !isDone(s.scenario_id, q)) || s.questions.find(q => q.part === p && q.mark_value === M[p]); if (f) picks.push([s.scenario_id, f.part]); })); return picks;
       }
       if (c.paper === 1) {
         const el = pool.filter(s => s.questions.some(q => !isDone(s.scenario_id, q))), s = (el.length ? el : pool)[Math.floor(Math.random() * (el.length || pool.length))];
@@ -1027,7 +1038,7 @@
         <div class="bt-stats bt-gap">${[['Time used', clock(exam.durationSeconds - left)], ['Questions answered', exam.questions.filter(answered).length + ' / ' + exam.questions.length], ['Marks available', exam.totalMarks], ['Words written', totalWords()]].map(s => `<div class="bt-stat panel"><span class="kicker">${s[0]}</span><b>${esc(s[1])}</b></div>`).join('')}</div>
         ${exam.sc ? caseHtml(null).replace(' open>', '>') : ''}
         <div class="bt-review">${exam.questions.map(q => `<article class="panel bt-pad bt-rq" style="${secHue(secOfId(q.sc.scenario_id) || 1)}"><div class="bt-row-between"><h3>${esc(q.number)}</h3><span class="tag">${qScore(q)} / ${q.marks} marks</span></div>${q.caseStem ? `<details class="bt-rec"><summary><b>${esc(q.caseLabel)}</b></summary><div class="wq-case">${para(q.caseStem)}</div></details>` : ''}
-          ${q.parts.map(p => { const r = results[p.id], a = String(answers[p.id] || '').trim(); return `<div class="bt-part"><p class="wq-q">${p.label ? `<b>${esc(p.label)}</b> ` : ''}${esc(p.text)} <span class="mk">[${p.marks}]</span></p><div class="bt-box"><h5>Your answer</h5><p class="bt-answer">${a ? esc(a) : '<em>Not answered · 0 marks</em>'}</p></div>${r ? resultHtml(r, p.marks, p.model) : `<details class="wr-model"><summary>Model answer</summary>${para(p.model)}</details>`}</div>`; }).join('')}
+          ${q.parts.map(p => { const r = results[p.id], a = String(answers[p.id] || '').trim(); return `<div class="bt-part"><p class="wq-q">${p.label ? `<b>${esc(p.label)}</b> ` : ''}${esc(p.text)} <span class="mk">[${p.marks}]</span></p><div class="bt-box"><h5>Your answer</h5><p class="bt-answer">${a ? esc(a) : '<em>Not answered · 0 marks</em>'}</p></div>${r ? resultHtml(r, p.marks, p.model) : `<details class="wr-model"><summary>Model answer</summary>${modelHtml(p.model, p.marks)}</details>`}</div>`; }).join('')}
           ${q.scheme.length ? `<details class="bt-rec"><summary><b>Mark scheme</b></summary>${q.scheme.map(s => `<p class="hm-note"><b>${esc(s.label)}</b></p><ul class="bt-ul">${s.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>` : ''}</article>`).join('')}</div>
         <div class="hm-row bt-center bt-gap"><button type="button" class="btn small" data-bt="retake">Retake with new questions</button><button type="button" class="chip" data-bt="choose">Choose another paper</button><a class="chip" href="#tool/progress">My progress ${ARROW}</a></div>`;
     }
@@ -1158,7 +1169,7 @@
     const recent = () => S.arr('submissions').filter(s => isObj(s) && String(s.id || '').indexOf('marker-') === 0).slice(0, 8);
     function drawRecent() { const R = recent(), box = body.querySelector('[data-bt-recent]'); if (!box) return; box.innerHTML = R.length ? `<h2 class="bt-h3">Recently marked here</h2><div class="bt-hist">${R.map(r => { const p = num(r.result && r.result.percentage), g = gradeFor(p); return `<div class="bt-hist-row"><div><b>${esc(r.questionTitle)}</b><small>${esc(dateLabel(r.timestamp))} · ${num(r.wordCount)} words${r.result && r.result.level ? ' · ' + esc(r.result.level) : ''}</small></div><span>${num(r.result && r.result.totalScore)} / ${num(r.result && r.result.maxMarks)}</span><i class="bt-grade" data-g="${g.grade}">${g.grade}</i></div>`; }).join('')}</div><p class="hm-note">These are saved to <a href="#tool/progress">My progress</a> with the full feedback.</p>` : ''; }
     body.innerHTML = `<div class="bt-warn panel"><b>Practice feedback only, not an official grade.</b> The marker uses the instant examiner (the Cambridge 0264 rules) and, if you download it, a local AI model that runs on your device. Marks are indicative: always check the mark scheme and your teacher’s judgement.</div><div data-bt-ai></div>
-      <section class="panel bt-pad bt-marker"><div class="bt-row-between"><label class="bt-inline">Question type <select class="bt-input" data-bt-type>${QTYPES.map(t => `<option value="${t[0]}"${t[0] === 'paper1_8m' ? ' selected' : ''}>${t[1]}</option>`).join('')}</select></label><button type="button" class="chip" data-bt="example">Use a real question</button></div>
+      <section class="panel bt-pad bt-marker"><div class="bt-row-between"><label class="bt-inline">Question type <select class="bt-input" data-bt-type>${QTYPES.map(t => `<option value="${t[0]}"${t[0] === 'paper1_8m' ? ' selected' : ''}>${t[1]}</option>`).join('')}</select></label><button type="button" class="chip" data-bt="example">Use a practice question</button></div>
         <label class="bt-label">Question <span class="bt-muted">(optional, but it makes the marking more accurate)</span><input type="text" class="bt-input" data-bt-qtext placeholder="For example: Explain two benefits of division of labour for this business."></label>
         <details class="bt-box" data-bt-more><summary>Case facts, case study and model answer (optional)</summary>
           <label class="bt-label">Case facts for application, separated by commas<input type="text" class="bt-input" data-bt-app placeholder="For example: mill, loggers, £250,000, 4%"></label>
@@ -1175,7 +1186,7 @@
       if (b.dataset.bt === 'example') {
         try { const LP = await fetch('data/lesson-practice.json').then(r => { if (!r.ok) throw new Error('not found'); return r.json(); }), ks = Object.keys(LP), sets = LP[ks[Math.floor(Math.random() * ks.length)]], sc = sets[Math.floor(Math.random() * sets.length)], q = sc.questions[Math.floor(Math.random() * sc.questions.length)];
           $b('[data-bt-type]').value = 'paper1_' + q.mark_value + 'm'; $b('[data-bt-qtext]').value = q.question_text || ''; $b('[data-bt-case]').value = sc.scenario_stem || ''; $b('[data-bt-model]').value = q.model_answer || ''; $b('[data-bt-app]').value = ((q.qwen_marking_keys || {}).valid_app_words || []).join(', '); scheme = q.mark_scheme || {}; $b('[data-bt-more]').open = true; $b('[data-bt-status]').textContent = `Loaded ${sc.scenario_id} (${q.part}). Write your answer, then mark it.`; $b('[data-bt-answer]').focus();
-        } catch (er) { $b('[data-bt-status]').textContent = 'A real question did not load. Check your connection.'; }
+        } catch (er) { $b('[data-bt-status]').textContent = 'A practice question did not load. Check your connection.'; }
         return;
       }
       if (b.dataset.bt !== 'mark') return;
@@ -1278,7 +1289,7 @@
     const d0 = (() => { const d = S.get('quickquiz_state', null); return isObj(d) && Array.isArray(d.questions) && d.questions.length ? d : null; })();
     cleanup(() => { if (window.BizFlagBookmark) window.BizFlagBookmark.unmount(); });
     let bmMounted = false;
-    const st = { section: SECS.includes(arg) ? arg : (d0 && typeof d0.selectedSection === 'string' && !arg ? d0.selectedSection : '1'), chapter: 'all', size: 3, wrong: arg === 'wrong', qs: [], i: 0, answered: false, sel: null, score: 0, streak: 0, best: 0, hist: [], done: false, notice: '' };
+    const st = { section: SECS.includes(arg) ? arg : arg === 'wrong' ? 'all' : (d0 && typeof d0.selectedSection === 'string' && !arg ? d0.selectedSection : '1'), chapter: 'all', size: 3, wrong: arg === 'wrong', qs: [], i: 0, answered: false, sel: null, score: 0, streak: 0, best: 0, hist: [], done: false, notice: '' };
     let items = [], token = 0;
     const saveDraft = () => { if (st.done || !st.qs.length || !st.hist.length) return; S.set('quickquiz_state', { questions: st.qs, currentIndex: st.i, score: st.score, streak: st.streak, maxStreak: st.best, answersHistory: st.hist, quizSize: st.size, selectedSection: st.section, selectedSubTopic: st.chapter }); };
     const clearDraft = () => S.del('quickquiz_state');
@@ -1336,7 +1347,7 @@
     const onKey = e => { if (!body.isConnected || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '') || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toUpperCase(), m = { 1: 'A', 2: 'B', 3: 'C', 4: 'D' }[k] || (LETTERS.includes(k) ? k : null); if (m && !st.answered && st.qs.length && !st.done) { e.preventDefault(); answer(m); } else if (e.key === 'Enter' && st.answered && document.activeElement === document.body) next(); };
     document.addEventListener('keydown', onKey);
     body.innerHTML = `<p class="bt-lede">Active recall drills from the 0264 question bank, by section and topic. Every answer explains why each option is right or wrong. Questions you miss go to <b>Wrong Only</b> until you get them right on ${MASTERY_DAYS} different days.</p><div class="bt-dr"><aside class="bt-dr-side panel" aria-label="Sections"></aside><div class="bt-dr-main panel"></div></div>`;
-    if (d0 && !arg && d0.selectedSection === st.section) {
+    if (d0 && arg !== 'wrong' && d0.selectedSection === st.section) {
       Object.assign(st, { qs: mFilter(d0.questions || []), i: Math.max(0, num(d0.currentIndex)), score: num(d0.score), streak: num(d0.streak), best: num(d0.maxStreak), hist: Array.isArray(d0.answersHistory) ? d0.answersHistory : [], size: num(d0.quizSize) || 3, chapter: typeof d0.selectedSubTopic === 'string' ? d0.selectedSubTopic : 'all' });
       if (st.i >= st.qs.length) st.i = st.qs.length - 1; if (st.hist.length > st.i) { st.answered = true; const h = st.hist[st.i]; st.sel = LETTERS.find(k => st.qs[st.i].options[k] === h.selected) || null; }
       load(() => draw());

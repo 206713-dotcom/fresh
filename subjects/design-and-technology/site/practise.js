@@ -1,13 +1,13 @@
 /* Blueprint practise: multiple-choice sets, written exam questions marked on the device, timed mini papers in the
    style of Paper 1 and Paper 3, and RM Revise's challenge questions. */
-import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, paperOf, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow, legacyBests, points, still } from './core.js?v=9';
-import { cleanups, mcqHtml, answerMcq, writtenHtml, markWritten, renderResult, crumbs, head, where, countWords, MCQ } from './ui.js?v=9';
-import { vMock } from './mock.js?v=9';
-import { vWeak, weakSummary } from './weak.js?v=9';
+import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, paperOf, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow, legacyBests, points, still } from './core.js?v=12';
+import { cleanups, mcqHtml, answerMcq, writtenHtml, markWritten, renderResult, crumbs, head, where, countWords, MCQ } from './ui.js?v=12';
+import { vMock } from './mock.js?v=12';
+import { vWeak, weakSummary } from './weak.js?v=12';
 
 const qPaper = q => q.lesson && D.byId[q.lesson] ? paperOf(D.byId[q.lesson]) : q.paper || (UNIT[q.unit] || {}).paper || 'p1';
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const crumbP = t => crumbs([['#practise', 'Practise'], ['', t]]);
+const crumbP = t => crumbs([['#practise', 'Questions'], ['', t]]);
 let V = null;
 
 /* Today's 10: mistakes first, then questions from the weakest lessons, then ones never tried. One set a day keeps a streak. */
@@ -45,15 +45,14 @@ function vHub() {
   document.title = 'Practise · Blueprint';
   const M = mcqMap(), qs = mcqNow(), tried = qs.filter(q => M[q.id]), right = tried.filter(q => M[q.id].lastOk).length, W = writtenMap(), wq = writtenNow(), wd = wq.filter(q => (W[q.id] || []).length), P = store.get(KEYS.papers, []), best = legacyBests();
   const ch = qs.filter(q => q.src === 'challenge').length;
-  V.innerHTML = `<div class="page">${head('Practise', 'Exam practice', `Questions for <b>${esc(EDITIONS[ed()].label)}</b>. Written answers are marked on this device against the mark scheme; nothing is sent anywhere.`)}
-    <a class="ex-hint" href="#exams"><b>Got mocks coming up?</b><span>Exams &amp; mocks has a countdown, a four-step plan and every exam tool in one place.</span></a>
+  V.innerHTML = `<div class="page">${head(esc(EDITIONS[ed()].label), 'Questions', 'Answer first, then see why. Everything is marked on this device.')}
     <div class="job-grid">
-      <a class="job" href="#practise/mcq"><span class="job-n">A</span><b>Quick questions</b><span>${plural(qs.length, 'multiple-choice question')} by unit or lesson, with the reason for every answer.</span><small>${tried.length ? `${right} / ${tried.length} right last time` : 'Not started'}</small></a>
-      <a class="job" href="#practise/written"><span class="job-n">B</span><b>Written answers</b><span>${plural(wq.length, 'exam-style question')}. Write, then see which mark-scheme points you hit.</span><small>${wd.length ? `${wd.length} answered` : 'Not started'}</small></a>
-      <a class="job" href="#practise/paper"><span class="job-n">C</span><b>Mini papers</b><span>Timed sets in the style of Paper 1 and Paper 3, marked at the end.</span><small>${P.length ? plural(P.length, 'paper') + ' done' : 'None yet'}</small></a>
-      <a class="job" href="#practise/mock"><span class="job-n">D</span><b>Mock papers</b><span>Full papers in the real format for your exam year, against the clock, with a sketch area for the design question.</span><small>${(() => { const m = store.get(KEYS.mocks, []); const mine = Array.isArray(m) ? m.filter(x => x && x.edition === ed()) : []; return mine.length ? plural(mine.length, 'paper') + ' sat' : 'None yet'; })()}</small></a>
-      ${(() => { const w = weakSummary(), n = w.S.filter(x => x.st === 'weak' || x.st === 'mid').length; return `<a class="job" href="#practise/weak"><span class="job-n">${ch ? 'F' : 'E'}</span><b>Weak spots</b><span>The lessons to fix first, the questions you got wrong and a map of every lesson, from your own answers.</span><small>${w.mistakes ? plural(w.mistakes, 'mistake') + ' to redo' : n ? plural(n, 'lesson') + ' to work on' : 'Answer a few questions first'}</small></a>`; })()}
-      ${ch ? `<a class="job" href="#practise/challenge"><span class="job-n">E</span><b>Challenge</b><span>${plural(ch, 'harder question')} that make you apply what you know.</span><small>From RM Revise</small></a>` : ''}
+      <a class="job" href="#practise/mcq"><span class="job-n">A</span><b>Quick questions</b><span>${plural(qs.length, 'multiple-choice question')}, each with the reason.</span><small>${tried.length ? `${right} / ${tried.length} right last time` : 'Not started'}</small></a>
+      <a class="job" href="#practise/written"><span class="job-n">B</span><b>Written answers</b><span>${plural(wq.length, 'exam-style question')}, marked point by point.</span><small>${wd.length ? `${wd.length} answered` : 'Not started'}</small></a>
+      <a class="job" href="#practise/paper"><span class="job-n">C</span><b>Mini papers</b><span>Short timed sets, marked at the end.</span><small>${P.length ? plural(P.length, 'paper') + ' done' : 'None yet'}</small></a>
+      <a class="job" href="#practise/mock"><span class="job-n">D</span><b>Mock papers</b><span>Full papers in the real format, against the clock.</span><small>${(() => { const m = store.get(KEYS.mocks, []); const mine = Array.isArray(m) ? m.filter(x => x && x.edition === ed()) : []; return mine.length ? plural(mine.length, 'paper') + ' sat' : 'None yet'; })()}</small></a>
+      ${(() => { const w = weakSummary(), n = w.S.filter(x => x.st === 'weak' || x.st === 'mid').length; return `<a class="job" href="#practise/weak"><span class="job-n">${ch ? 'F' : 'E'}</span><b>Weak spots</b><span>The lessons to fix first, from your own answers.</span><small>${w.mistakes ? plural(w.mistakes, 'mistake') + ' to redo' : n ? plural(n, 'lesson') + ' to work on' : 'Answer a few questions first'}</small></a>`; })()}
+      ${ch ? `<a class="job" href="#practise/challenge"><span class="job-n">E</span><b>Challenge</b><span>${plural(ch, 'harder question')} to make you think.</span></a>` : ''}
     </div>
     <h2 class="sec-h">By unit</h2>
     <div class="unit-strip">${UNITS.map(u => { const uq = qs.filter(q => q.unit === u.key), ut = uq.filter(q => M[q.id]), ur = ut.filter(q => M[q.id].lastOk).length; return `<a class="unit-tile" href="#practise/mcq/${u.key}" style="--hue:${u.hue}"><b>${u.n} · ${esc(u.title)}</b><span>${plural(uq.length, 'question')}</span><span class="meter"><i style="width:${uq.length ? ur / uq.length * 100 : 0}%"></i></span><small>${ur} right of ${uq.length}</small></a>`; }).join('')}</div>
@@ -68,15 +67,15 @@ function vMcq(arg) {
   const ls = lessonsNow(), all = mcqNow();
   const nMis = (() => { const M = mcqMap(); return all.filter(q => M[q.id] && !M[q.id].lastOk).length; })();
   const scopeOpts = `<option value="all">Every unit</option><option value="daily">Today’s 10</option><option value="mistakes">My mistakes (${nMis})</option>${UNITS.map(u => `<optgroup label="${u.n} · ${esc(u.title)}"><option value="${u.key}">All of unit ${u.n}</option>${ls.filter(l => l.unit === u.key && (l.mcq || []).length).map(l => `<option value="${esc(l.id)}">${sheetNo(l)} ${esc(l.title)}</option>`).join('')}</optgroup>`).join('')}${all.some(q => q.src === 'challenge') ? '<option value="challenge">Challenge questions</option>' : ''}`;
-  V.innerHTML = `<div class="page">${crumbP(arg === 'challenge' ? 'Challenge' : 'Quick questions')}${head('Practise', arg === 'challenge' ? 'Challenge questions' : 'Quick questions', 'Choose what to practise, then answer one at a time. Keys: 1–4 or A–D to answer, Enter for the next question.')}
+  V.innerHTML = `<div class="page">${crumbP(arg === 'challenge' ? 'Challenge' : 'Quick questions')}${head('Practise', arg === 'challenge' ? 'Challenge questions' : 'Quick questions', 'Choose what to practise, then answer one at a time.')}
     <form class="setup panel" id="mcqSetup">
       <label><span>Questions on</span><select id="mScope">${scopeOpts}</select></label>
-      <label><span>From</span><select id="mSrc"><option value="all">Lessons and the RM Revise bank</option><option value="lesson">Lessons only</option><option value="rm">RM Revise bank only</option></select></label>
+      <label><span>From</span><select id="mSrc"><option value="all">All questions</option><option value="lesson">Lessons only</option><option value="rm">RM Revise bank only</option></select></label>
       <label><span>How many</span><select id="mN"><option>10</option><option>20</option><option>40</option></select></label>
       <label class="chk"><input type="checkbox" id="mNew"> <span>Only ones I have not tried or got wrong</span></label>
       <button class="btn" type="submit">Start ${ARROW}</button><span class="setup-n" id="mCount" aria-live="polite"></span>
     </form>
-    <div id="session"></div></div>`;
+    <div id="session"><h2 class="sec-h">Or start with a unit</h2><div class="unit-strip">${UNITS.map(u => `<a class="unit-tile" href="#practise/mcq/${u.key}" style="--hue:${u.hue}"><b>${u.n} · ${esc(u.title)}</b><span>${plural(all.filter(q => q.unit === u.key).length, 'question')}</span></a>`).join('')}</div></div></div>`;
   const sc = $('#mScope'), src = $('#mSrc'), nn = $('#mN'), nw = $('#mNew');
   sc.value = [...sc.options].some(o => o.value === pre) ? pre : 'all'; src.value = (ui.mcq || {}).src || 'all'; nn.value = String((ui.mcq || {}).n || 10); nw.checked = !!(ui.mcq || {}).fresh;
   const pool = () => { const M = mcqMap(), s = sc.value; if (s === 'daily') return dailySet(); return all.filter(q => (s === 'all' ? q.src !== 'challenge' : s === 'mistakes' ? !!(M[q.id] && !M[q.id].lastOk) : s === 'challenge' ? q.src === 'challenge' : UNIT[s] ? q.unit === s && q.src !== 'challenge' : q.lesson === s) && (s === 'challenge' || s === 'mistakes' || src.value === 'all' || q.src === src.value) && (!nw.checked || !M[q.id] || !M[q.id].lastOk)); };
@@ -122,9 +121,9 @@ function session(list, daily) {
 function vWritten(arg) {
   document.title = 'Written answers · Blueprint';
   const ui = store.get(KEYS.ui, {}), f = { unit: UNIT[arg] ? arg : (ui.wr || {}).unit || '', src: (ui.wr || {}).src || '', st: (ui.wr || {}).st || '' };
-  V.innerHTML = `<div class="page">${crumbP('Written answers')}${head('Practise', 'Written answers, marked', 'Pick a question, write your answer, then press <b>Mark my answer</b>. The marker looks for each mark-scheme point in your words (it knows common synonyms) and ticks the ones you made. You can change any tick.')}
+  V.innerHTML = `<div class="page">${crumbP('Written answers')}${head('Practise', 'Written answers, marked', 'Pick a question and write your answer. The marker ticks each mark-scheme point you made, and you can change any tick.')}
     <div class="filterbar"><label><span class="sr">Unit</span><select id="wU"><option value="">Every unit</option>${UNITS.map(u => `<option value="${u.key}">${u.n} · ${esc(u.title)}</option>`).join('')}</select></label>
-    <label><span class="sr">Source</span><select id="wS"><option value="">Lessons and RM Revise</option><option value="lesson">Lessons only</option><option value="rm">RM Revise bank only</option></select></label>
+    <label><span class="sr">Source</span><select id="wS"><option value="">All questions</option><option value="lesson">Lessons only</option><option value="rm">RM Revise bank only</option></select></label>
     <label><span class="sr">Status</span><select id="wT"><option value="">Any status</option><option value="new">Not answered yet</option><option value="part">Not full marks yet</option></select></label><span class="hm-note" id="wN" aria-live="polite"></span></div>
     <ol class="wlist" id="wList"></ol></div>`;
   const u = $('#wU'), s = $('#wS'), t = $('#wT'); u.value = f.unit; s.value = f.src; t.value = f.st;
@@ -140,7 +139,7 @@ function vWritten(arg) {
 function vWrittenOne(id) {
   const q = D.written.find(x => x.id === id); document.title = 'Written answer · Blueprint';
   const W = writtenMap(), att = W[q.id] || [], same = writtenNow().filter(x => x.unit === q.unit), k = same.indexOf(q), nx = same[k + 1] || same[0];
-  V.innerHTML = `<div class="page wq-page">${crumbs([['#practise', 'Practise'], ['#practise/written', 'Written answers'], ['', 'Question']])}
+  V.innerHTML = `<div class="page wq-page">${crumbs([['#practise', 'Questions'], ['#practise/written', 'Written answers'], ['', 'Question']])}
     <h1 class="sr">Written question, ${q.marks} marks</h1><p class="kicker">${esc(where(q))} · ${UNIT[q.unit].n} · ${esc(UNIT[q.unit].title)}${inEd(q) ? '' : ' · not in your exam year'}</p>
     ${writtenHtml(q)}
     ${att.length ? `<details class="history"><summary>Your earlier attempts (${att.length})</summary><ol>${att.slice().reverse().map(a => `<li><b>${a.score} / ${a.max}</b> <span>${new Date(a.t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}${a.from ? ' · ' + esc(a.from) : ''}${a.adjusted ? ' · ticks changed by you' : ''}</span>${a.a ? `<p>${esc(a.a)}</p>` : ''}</li>`).join('')}</ol></details>` : ''}
@@ -159,7 +158,7 @@ function vPapers() {
   document.title = 'Mini papers · Blueprint';
   const P = store.get(KEYS.papers, []);
   const bank = p => writtenNow().filter(q => qPaper(q) === PAPER[p].key || PAPER[p].units.includes(q.unit));
-  V.innerHTML = `<div class="page">${crumbP('Mini papers')}${head('Practise', 'Mini papers', 'A timed set of about 25 marks of written questions, about one and a quarter minutes a mark, like a section of the real paper. You see your marks at the end. For a whole paper in the real format, sit a <a href="#practise/mock">mock paper</a>.')}
+  V.innerHTML = `<div class="page">${crumbP('Mini papers')}${head('Practise', 'Mini papers', 'A timed set of about 25 marks, like a section of the real paper. For a whole paper, sit a <a href="#practise/mock">mock paper</a>.')}
     <div class="job-grid">${['1', '3'].map(p => { const n = bank(p); return `<a class="job" href="#practise/paper/${p}"><span class="job-n">${p}</span><b>${esc(ptitle(p))}</b><span>${esc(PAPER[p].blurb)}</span><small>${plural(n.length, 'question')} in the bank · ${plural(n.reduce((a, q) => a + q.marks, 0), 'mark')}</small></a>`; }).join('')}</div>
     ${P.length ? `<h2 class="sec-h">Your papers</h2><ol class="paper-log">${P.slice().reverse().slice(0, 20).map(x => `<li><b>${Math.round(x.score / Math.max(1, x.max) * 100)}%</b><span>${esc(x.title || 'Paper ' + x.paper)} · ${x.score} / ${x.max} · ${Math.round(x.secs / 60)} min</span><small>${new Date(x.t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small></li>`).join('')}</ol>` : ''}</div>`;
 }
@@ -178,7 +177,7 @@ function vPaper(p) {
   function save() { try { sessionStorage.setItem('dt.paper', JSON.stringify(S)); } catch (e) { } }
   const qs = S.ids.map(id => D.written.find(q => q.id === id)), total = qs.reduce((a, q) => a + q.marks, 0), limit = Math.round(total * 1.25) * 60;
   if (!qs.length) { V.innerHTML = `<div class="page">${crumbP('Mini papers')}<div class="empty-sheet"><b>Not enough questions yet.</b><p>The question bank for this paper is still being written.</p></div></div>`; return; }
-  V.innerHTML = `<div class="page paper" data-paper>${crumbs([['#practise', 'Practise'], ['#practise/paper', 'Mini papers'], ['', ptitle(p)]])}
+  V.innerHTML = `<div class="page paper" data-paper>${crumbs([['#practise', 'Questions'], ['#practise/paper', 'Mini papers'], ['', ptitle(p)]])}
     <header class="paper-head"><div><p class="kicker">${esc(EDITIONS[ed()].label)}</p><h1>${esc(ptitle(p))}</h1></div>
       <div class="clock" role="timer" aria-live="off"><b id="clk">--:--</b><span>left</span></div></header>
     <p class="paper-intro">${plural(qs.length, 'question')} · ${total} marks · ${Math.round(limit / 60)} minutes. Answer every question, then press <b>Finish and mark</b>.</p>
@@ -194,7 +193,7 @@ function vPaper(p) {
   twoStep($('#restart'), 'Press again to clear this paper', () => { S = build(p); save(); vPaper(p); });
   const fin = $('#finish'); let armed = 0;
   fin.addEventListener('click', () => {
-    const empty = $('.wq textarea', V).filter(t => !t.value.trim()).length;
+    const empty = $$('.wq textarea', V).filter(t => !t.value.trim()).length;
     if (empty && Date.now() - armed > 4000) { armed = Date.now(); fin.textContent = `${plural(empty, 'question')} without an answer: press again to finish`; return; }
     clearInterval(tm); const secs = Math.round((Date.now() - S.start) / 1000); let score = 0; const items = [];
     $$('.wq', V).forEach(box => { const q = D.written.find(x => x.id === box.dataset.wq), ta = $('textarea', box); let a; if (ta.value.trim().split(/\s+/).length >= 2) a = markWritten(box, true); else { a = { t: Date.now(), a: '', ticks: q.scheme.map(() => false), score: 0, max: q.marks }; renderResult(box, q, null, a); } ta.readOnly = true; score += a.score; items.push({ id: q.id, score: a.score, max: q.marks }); });

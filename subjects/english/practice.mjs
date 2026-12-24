@@ -1,7 +1,7 @@
 /* The Practice Desk tasks in the shape the Language Studio's older modules read (Reading Lab, mocks, tool pages,
    scripts/build-freshly-packs-sources.mjs, tests/english-0500.test.mjs). The tasks themselves live in desk-bank.mjs
    and are practised on desk.html. */
-import { TASKS, PARTS, LEVELS, texts } from './desk-bank.mjs?v=1';
+import { TASKS, PARTS, LEVELS, texts } from './desk-bank.mjs?v=2';
 
 export const papers = [
   { id: 'p1', title: 'Reading', markScheme: 'https://www.cambridgeinternational.org/Images/718838-2027-specimen-paper-1-mark-scheme.pdf' },
@@ -35,4 +35,4 @@ export const tasks = TASKS.map((t) => {
   };
 });
 
-export { countWords } from './desk-mark.mjs?v=1';
+export { countWords } from './desk-mark.mjs?v=2';

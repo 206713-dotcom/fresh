@@ -89,10 +89,10 @@ const EconTools = (() => {
     'study-tools.js?v=paper1-rebuild-1',
     'written-retries.js?v=1',
     'daily-revision.js?v=paper1-rebuild-1',
-    'source-drills.js?v=1',
+    'source-drills.js?v=3',
     'mock-workspace.js?v=full-extracts-1',
     'mock-corrections.js?v=prepared-answers-1',
-    'revision-lab.js?v=paper1-rebuild-3',
+    'revision-lab.js?v=chem-1',
     'progress.js?v=paper1-rebuild-1'
   ];
   const gameFiles = ['games-campaign.js?v=1', 'games-missions.js?v=1', 'games.js?v=native-tools-1', 'games-guis.js?v=native-tools-1'];

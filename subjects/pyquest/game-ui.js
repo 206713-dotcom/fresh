@@ -1,9 +1,11 @@
 import {CRATES,ITEMS,RARITIES,SLOTS,itemById,slotBuff,checkpointQuestions} from './game-items.js';
-import {gameState} from './game-state.js?v=balanced';
+import {gameState} from './game-state.js?v=open1';
 import {renderEquippedAvatar,equippedItemsDescription} from './game-avatar.js';
-import {teamState,GAME_QUESTIONS,teamScore} from './team-rooms.js?v=balanced';
+import {teamState,GAME_QUESTIONS,teamScore} from './team-rooms.js?v=open1';
 import {localPreview,primaryLocalUid} from './local-preview.js';
 import {crateOdds, gearQuantities, gearResalePrice} from './shared/gear-crates.js';
+import {pic, stage, UNIT_ART} from './pq-art.js?v=3';
+import {codeHTML} from './pq-look.js?v=1';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ownedItem(wallet,slot){return itemById(wallet?.equipped?.[slot]);}
 function rarityMeta(id){return RARITIES.find(x=>x.id===id)||RARITIES[0];}
@@ -66,7 +68,7 @@ export function gameShopHTML(tab = 'closet', crateId = 'helmet', style = 'boy') 
   if(s.error)return `<div class="panel"><h2>GIS Points unavailable</h2><p class="feedback bad">${e(s.error)}</p></div>`;
   const quantities = gearQuantities(w);
   const crate = CRATES.find(c => c.id === crateId) || CRATES[0];
-  return `<div class="page-head"><div><h1>Game Zone</h1><p>Open crates with earned GIS Points, equip your character, or play a two-person quiz.</p></div><span class="coin-pill">${Number(w.coins||0).toLocaleString()} GIS Points</span></div>
+  return `<header class="pq-head is-stage low"><div class="pq-head-in"><div><h1>Game Zone</h1><p>Open crates with the GIS Points you earn, dress your character, or play a two-person quiz.</p></div>${stage(['dice','joystick','trophy'])}</div></header>
     ${localPreview?'':'<div class="coin-sync-actions"><button type="button" class="btn btn-primary" data-sync-coins="1">Sync earned GIS Points</button><span class="muted">Each completed activity earns GIS Points once.</span></div>'}
     ${s.rewardError?`<div class="feedback bad coin-reward-warning">GIS Points aren't syncing yet: ${e(s.rewardError)} <strong>Your lesson progress is still saved.</strong></div>`:''}
     <div class="game-tabs" role="group" aria-label="Game Zone sections"><button type="button" data-game-tab="closet" aria-pressed="${tab==='closet'}" class="${tab==='closet'?'selected':''}">My character</button><button type="button" data-game-tab="crates" aria-pressed="${tab==='crates'}" class="${tab==='crates'?'selected':''}">Cosmetic crates</button><button type="button" data-game-tab="teams" aria-pressed="${tab==='teams'}" class="${tab==='teams'?'selected':''}">Team games</button></div>
@@ -95,7 +97,7 @@ function shopCrates(crate, quantities, w) {
   const odds = crateOdds(crate.id, localPreview ? [] : Object.keys(quantities));
   const canAfford=Number(w.coins||0)>=crate.cost;
   const allOwned=odds.pool.length===0;
-  return `<section class="crate-intro"><h2>Random cosmetic crates</h2><p>Choose a category and open a crate for one of six items.${localPreview ? ' You can collect multiple copies and sell them for GIS Points from My character.' : ' GIS Points are earned through learning.'}</p></section>
+  return `<section class="crate-intro"><h2>Cosmetic crates</h2><p>Choose a category and open a crate for one of six items.${localPreview ? ' You can collect multiple copies and sell them for GIS Points from My character.' : ' GIS Points are earned through learning.'}</p></section>
   <div class="crate-nav">${CRATES.map(c=>`<button class="crate-chip ${c.id===crate.id?'selected':''}" data-crate="${e(c.id)}"><img class="crate-chip-picture" src="assets/cosmetics/crate-${e(c.theme)}.png" alt="" loading="lazy">${e(c.name)}</button>`).join('')}</div>
   <section class="crate-banner crate-${crate.theme}"><img class="crate-giant-picture" src="assets/cosmetics/crate-${e(crate.theme)}.png" alt="${e(crate.name)} illustration"><div><h2>${e(crate.name)}</h2><p>${e(crate.desc)}</p>
   <div class="crate-cost-line"><span>${crate.cost} GIS Points per opening</span><button type="button" class="btn btn-primary" data-open-crate="${e(crate.id)}" ${allOwned||!canAfford?'disabled':''}>${allOwned?'All items collected':canAfford?'Open random crate':`Need ${crate.cost-Number(w.coins||0)} more GIS Points`}</button></div>
@@ -111,15 +113,47 @@ function shopCrates(crate, quantities, w) {
     return `<article class="shop-item" style="--rarity:${rarity.tone}"><span class="rarity-tag">${e(rarity.name)}</span>${itemArt(item,'large')}<h3>${e(item.name)}</h3><p>${e(slot.label)} · +${item.bonus}${slot.suffix} ${e(slot.bonus)}</p><div class="drop-foot"><span class="tag">${ownership}</span></div></article>`;
   }).join('')}</div></div></section>`;
 }
-export function checkpointHTML(group,lessons,answers,feedback=''){
-  const q=checkpointQuestions(group,lessons);const state=gameState();const passed=(state.passedCheckpoints||[]).includes(group)||(state.wallet?.claimed||[]).includes('checkpoint:'+group);
-  const groupStart=group*4+1;const end=Math.min(groupStart+3,lessons.length);const nextStart=end+1;const nextEnd=Math.min(nextStart+3,lessons.length);const finalGroup=end>=64;
-  return `<div class="page-head"><div><div class="eyebrow">CHECKPOINT ${group+1} · AFTER LESSON ${end}</div><h1>Knowledge checkpoint</h1><p>Eight questions about lessons ${groupStart}–${end}. Score at least 6/8 to ${finalGroup?'complete the Python pathway':`unlock lessons ${nextStart}–${nextEnd}`}.</p></div><button type="button" class="btn btn-light" data-nav="learn">Learning path</button></div>
-    ${passed?`<div class="feedback">Checkpoint ${group+1} completed. ${finalGroup?'You completed the Python pathway.':`Lessons ${nextStart}–${nextEnd} are unlocked.`}</div>`:''}
-    <section class="panel checkpoint-panel"><div class="checkpoint-progress"><strong>${answers.filter(x=>x!==null).length}/${q.length} answered</strong><span>Pass mark: 6/8</span></div>${q.map((x,i)=>`<div class="checkpoint-question"><span class="tag">Question ${i+1}/${q.length}</span><h3>${e(x.q)}</h3><div class="checkpoint-options">${x.a.map((v,j)=>`<button type="button" data-cp-choice="${i}-${j}" class="${answers[i]===j?'chosen':''}" ${passed?'disabled':''}>${String.fromCharCode(65+j)}. ${e(v)}</button>`).join('')}</div></div>`).join('')}
-    ${feedback?`<div class="feedback ${/^(Passed|Checkpoint)/.test(feedback)?'':'bad'}">${e(feedback)}</div>`:''}
-    ${passed?`<button type="button" class="btn btn-primary" data-nav="learn">${finalGroup?'Back to learning path':'Continue to next lessons'}</button>`:`<button type="button" class="btn btn-primary" data-action="checkpoint-submit" ${answers.some(x=>x===null)?'disabled':''}>Grade my checkpoint</button>`}
-    <p class="muted fineprint">You can retry after reviewing the lessons. The checkpoint unlock is saved to your ${localPreview?'local profile':'account'}.</p></section>`;
+export function checkpointHTML(group, lessons, answers, result, lessonsDone, unitTitle) {
+  const questions = checkpointQuestions(group, lessons);
+  const state = gameState();
+  const passed = (state.passedCheckpoints || []).includes(group) || (state.wallet?.claimed || []).includes('checkpoint:' + group);
+  const from = group * 4;
+  const next = lessons[from + 4];
+  const final = from + 4 >= 64;
+  const intro = result?.saved ? '' : passed ? ' You have passed it, so this is just for practice.' :
+    lessonsDone === 4 ? ' Get at least 6 right to pass.' :
+    ` This is practice: a pass counts once all four lessons are done (${lessonsDone} of 4 so far).`;
+  // After a failed attempt that counts, only the marks are shown, so that trying again means going back to the lessons.
+  const explain = result && !(result.counts && !result.saved);
+  let summary = '';
+  if (result) {
+    const said = result.saved ? (final ? 'You passed the last checkpoint.' : 'You passed. The checkpoint is saved.') :
+      result.counts ? 'You need 6 to pass. Go back to the lessons named under the questions you missed, then try again.' :
+      result.score === questions.length ? 'All correct. This was practice, so nothing is saved.' : 'This was practice, so nothing is saved. Each answer is explained below.';
+    summary = `<div class="checkpoint-result${result.saved || result.score >= 6 ? ' good' : ' not-yet'}" id="checkpoint-result" tabindex="-1" role="status">${result.saved ? pic('trophy', 'checkpoint-art') : ''}<div class="pq-segs" aria-hidden="true">${questions.map((q, i) => `<i class="${answers[i] === q.correct ? 'on' : 'miss'}"></i>`).join('')}</div><strong>${result.score} out of ${questions.length}</strong><p>${said}</p>
+      <div class="checkpoint-actions">${result.saved && next && !final ? `<button type="button" class="btn btn-primary" data-lesson="${from + 4}">Next lesson: ${e(next.title)}</button>` : ''}
+        <button type="button" class="btn ${result.saved ? 'btn-light' : 'btn-primary'}" data-action="checkpoint-retry">Try again</button></div></div>`;
+  }
+  const question = (item, i) => {
+    const lesson = lessons[from + Math.floor(i / 2)];
+    const right = answers[i] === item.correct;
+    const options = item.a.map((option, j) => {
+      const mark = !result ? (answers[i] === j ? 'chosen' : '') : explain && j === item.correct ? 'right' : answers[i] === j ? (right ? 'right' : 'wrong') : '';
+      return `<button type="button" data-cp-choice="${i}-${j}" class="${mark}" aria-pressed="${answers[i] === j}" ${result ? 'disabled' : ''}><span class="cp-letter">${'ABCD'[j]}</span><span${item.code ? ' class="cp-output"' : ''}>${e(option)}</span></button>`;
+    }).join('');
+    return `<div class="checkpoint-question${result ? (right ? ' is-right' : ' is-wrong') : answers[i] !== null ? ' is-answered' : ''}" role="group" aria-labelledby="cp-question-${i}">
+      <span class="tag">Question ${i + 1} of ${questions.length}${result ? (right ? ' · Correct' : ' · Not right') : ''}</span>
+      <h2 id="cp-question-${i}">${e(item.q)}</h2>
+      ${item.code ? `<pre class="sample" tabindex="0" aria-label="Program">${codeHTML(item.code)}</pre>` : ''}
+      <div class="checkpoint-options">${options}</div>
+      ${explain ? `<p class="cp-why">${e(item.why)}</p>` : ''}
+      ${result && !right ? `<button type="button" class="text-link" data-lesson="${from + Math.floor(i / 2)}">Go back to Lesson ${from + Math.floor(i / 2) + 1}: ${e(lesson.title)}</button>` : ''}
+    </div>`;
+  };
+  return `<header class="pq-head is-stage low"><div class="pq-head-in"><div><nav class="pq-crumb" aria-label="You are here"><a href="#learn" data-nav="learn">Lessons</a><span aria-hidden="true">›</span><a href="#unit/${group + 1}">${e(unitTitle ?? `Unit ${group + 1}`)}</a></nav><h1>Checkpoint ${group + 1}</h1><p>Eight questions on lessons ${from + 1} to ${from + 4}.${intro}</p></div>${stage(['quiz', UNIT_ART[group] ?? 'quiz', 'trophy'])}</div></header>
+    <section class="panel checkpoint-panel">${summary}<div class="checkpoint-questions">${questions.map(question).join('')}</div>
+    ${result ? '' : `<div class="checkpoint-actions"><button type="button" class="btn btn-primary" data-action="checkpoint-submit" ${answers.some(x => x === null) ? 'disabled' : ''}>Check my answers</button><span class="muted">${answers.filter(x => x !== null).length} of ${questions.length} answered</span></div>`}
+    </section>`;
 }
 
 export function teamGamesHTML(user, selectedId) {
@@ -150,7 +184,7 @@ function teamRoomHTML(room,user){const questions=GAME_QUESTIONS[room.mode]||[];c
   const claimed=(gameState().wallet?.claimed||[]).includes('team:'+room.id);
   return `<section class="panel team-stage"><div class="section-head"><div><h2>${room.mode==='python'?'Python Sprint':'Computer Science Blitz'}</h2><p>Both players answer eight questions. Team score = combined correct answers.</p></div><span class="coin-pill">Room code ${e(room.joinCode||room.id)}</span></div>
    ${room.status==='waiting'?`<div class="team-wait"><h3>Waiting for another player</h3><p>Share this join code: <strong class="join-code-big">${e(room.joinCode||room.id)}</strong></p></div>`:''}
-   ${room.status==='done'?`<div class="team-complete"><h3>Team game complete</h3><p>Combined score: <strong>${myScore+theirScore}/${questions.length*2}</strong></p><button class="btn btn-primary" data-team-claim="${e(room.id)}" ${claimed?'disabled':''}>${claimed?'GIS Points claimed':'Claim team-game GIS Points'}</button></div>`:''}
+   ${room.status==='done'?`<div class="team-complete">${pic('trophy')}<h3>Team game complete</h3><p>Combined score: <strong>${myScore+theirScore}/${questions.length*2}</strong></p><button class="btn btn-primary" data-team-claim="${e(room.id)}" ${claimed?'disabled':''}>${claimed?'GIS Points claimed':'Claim team-game GIS Points'}</button></div>`:''}
    ${room.status==='playing'?(canPlay?`<p class="team-progress">Your question ${mine.length+1}/${questions.length} · Partner answered ${them.length}/${questions.length}</p><h3>${e(q.q)}</h3><div class="team-options">${q.a.map((v,i)=>`<button type="button" data-team-answer="${e(room.id)}:${mine.length}:${i}">${String.fromCharCode(65+i)} · ${e(v)}</button>`).join('')}</div>`:`<div class="team-wait"><h3>Your questions are done</h3><p>Waiting for your partner (${them.length}/${questions.length}).</p></div>`):''}
    ${mine.length>0?`<p class="muted fineprint">Last answer: ${mine[mine.length-1]===questions[mine.length-1]?.right?'Correct':'Hint: '+e(questions[mine.length-1]?.why||'Keep practicing.')}</p>`:''}</section>`;
 }

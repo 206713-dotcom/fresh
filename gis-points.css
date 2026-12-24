@@ -17,9 +17,16 @@
 }
 .gisp-star { color: #087458; font-size: 1.05rem; }
 .gisp-button:hover, .gisp-practice:hover { background: #dff5ec; }
-/* on touch phones Freshly tucks the floating buttons away while you read down the page or type (html.fresh-tuck),
-   and this one alone while it would cover one of the page's controls (html.fresh-cover-gp) */
-html.fresh-tuck .gisp-floating, html.fresh-cover-gp .gisp-floating { transform: translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; }
+/* the floating one is small at rest, the star and the number; its name slides out under the mouse and on keyboard focus */
+.gisp-floating { gap: 0; min-height: 40px; }
+.gisp-floating .gisp-star { margin-right: .4rem; }
+.gisp-word { max-width: 0; overflow: hidden; opacity: 0; transition: max-width .2s ease, padding .2s ease, opacity .16s ease; }
+.gisp-floating:focus-visible .gisp-word { max-width: 7rem; padding-left: .4rem; opacity: 1; }
+@media (hover: hover) { .gisp-floating:hover .gisp-word { max-width: 7rem; padding-left: .4rem; opacity: 1; } }
+/* Freshly (freshly/freshly.js) tucks the floating buttons away while you scroll down on a touch screen or type
+   (html.fresh-tuck), and this one alone while it would cover the page's words or controls (html.fresh-cover-gp);
+   the keyboard always reaches it */
+html.fresh-tuck .gisp-floating:not(:focus-visible), html.fresh-cover-gp .gisp-floating:not(:focus-visible) { transform: translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; }
 .gisp-floating { transition: transform .22s ease, opacity .22s ease; }
 .gisp-floating {
   position: fixed;
@@ -139,6 +146,8 @@ html.fresh-tuck .gisp-floating, html.fresh-cover-gp .gisp-floating { transform: 
   @media (pointer: coarse) { .gisp-button.gisp-floating { min-height: 44px; padding: .5rem .75rem; font-size: .8rem; } }
   .gisp-floating { bottom: max(.55rem, env(safe-area-inset-bottom)); right: max(.55rem, env(safe-area-inset-right)); }
 }
+
+@media (prefers-reduced-motion: reduce) { .gisp-floating, .gisp-word { transition: none; } }
 
 /* touch: the dialog close button at full finger size */
 @media (pointer: coarse) { .gisp-close { width: 44px; height: 44px; } }

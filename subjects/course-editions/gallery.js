@@ -457,7 +457,7 @@ if (home) {
   const stock = desktopLinks.slice(1);
   const item = (index, copy, icon) => [stock[index].textContent.trim(), copy, stock[index].getAttribute('href'), icon];
   const byText = (selector, label, copy, icon) => [label, copy, home.querySelector(selector).getAttribute('href'), icon];
-  const shortcuts = [
+  const shortcuts = window.LitMenu ? window.LitMenu.explore : [
     ['Learn', 'var(--gallery-action)', [
       item(0, 'Open the course notes', 'topics'),
       item(1, 'Practise the skills behind each topic', 'skills'),

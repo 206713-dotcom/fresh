@@ -1,4 +1,4 @@
-import {CHECKPOINT_BANK} from './checkpoint-bank.js';
+import {CHECKPOINT_BANK} from './checkpoint-bank.js?v=2';
 export const RARITIES = [
   {id:'common',name:'Common',tone:'#8ca0b8',mult:1,chance:46.25},
   {id:'uncommon',name:'Uncommon',tone:'#38b87d',mult:2,chance:30},

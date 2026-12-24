@@ -22,7 +22,7 @@
     return { g, w, h };
   }
   function txt(g, s, x, y, col, px = 12, al = 'left', w = 500) {
-    g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y);
+    g.fillStyle = col; g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y);
   }
   function rrect(g, x, y, w, h, r) {
     const rr = Math.min(r, w / 2, h / 2);

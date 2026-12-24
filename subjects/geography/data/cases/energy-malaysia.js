@@ -262,11 +262,11 @@ GEO.cases["energy-malaysia"] = {
     "Comprehensive description of the energy mix with figures and dates, and a clear evaluation of several strategies, including named sustainable ones, saying what worked, what did not and for whom."
    ],
    [
-    "Level 2 (4–5 marks)",
+    "Level 2 (3–5 marks)",
     "Developed points on the energy mix and strategies, with some reference to the named country. Evaluation is limited or one-sided."
    ],
    [
-    "Level 1 (1–3 marks)",
+    "Level 1 (1–2 marks)",
     "Simple statements such as “it uses gas and solar power”. Little or no place-specific detail."
    ],
    [

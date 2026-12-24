@@ -123,6 +123,13 @@ tbody tr:last-child td{border-bottom:0}
 .drill{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
 .drill .burner svg{width:96px}
 @media(prefers-reduced-motion:reduce){.drop.go,.bub,.fl{animation:none}}
+/* readable labels, and a game that fills a big screen */
+.stat span,.ph,.mxl,.rg,.ind,.readout .t,th,.rbtn .d{font-size:13px;letter-spacing:0;text-transform:none}
+
+@media(min-width:1500px){.wrap{max-width:1360px}}
+@media(min-width:1700px){.wrap{zoom:1.28} .over>*{zoom:1.28}}
+@media(min-width:2200px){.wrap{zoom:1.6} .over>*{zoom:1.6}}
+@media(min-width:3000px){.wrap,.over>*{zoom:2}}
 </style>
 </head><body>
 <div class="wrap">

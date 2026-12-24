@@ -1,5 +1,5 @@
 // Fresh Biology · Topic 10 Diseases and immunity: drawn, labelled diagrams (kit.js; see index.js).
-import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js?v=2';
 
 // smooth closed curve through points (Catmull-Rom)
 const smooth = pts => {
@@ -124,7 +124,7 @@ ART['t10-immune-response'] = (() => {
   // exposures
   for (const [x, l1, l2, a] of [[150, 'first exposure', 'infection or vaccine', 'middle'], [392, 'second exposure', 'same antigen', 'end']]) {
     b += `<line x1="${x}" y1="${Y0 + 4}" x2="${x}" y2="${Y0 + 14}" stroke="${INK}" stroke-width="1.8"/>` + A(x, Y0 - 76, x, Y0 - 16, '#c8443a', 2.2, 9);
-    const tx = a === 'end' ? x + 8 : x;
+    const tx = a === 'end' ? x + 8 : x + 14;
     b += T(tx, Y0 - 98, l1, a, {w: 600, size: 14}) + N(tx, Y0 - 82, l2, a);
   }
   b += T(150, Y0 + 30, 'antigen enters', 'middle', {size: 13, fill: NOTE}) + T(392, Y0 + 30, 'antigen enters again', 'middle', {size: 13, fill: NOTE});
@@ -144,7 +144,7 @@ ART['t10-vaccination'] = (() => {
   cards.forEach(([x, t, n1, n2], i) => {
     b += `<rect x="${x}" y="34" width="158" height="196" rx="16" fill="#fff" stroke="#cfe0d6" stroke-width="1.5"/>`;
     b += `<circle cx="${x + 22}" cy="56" r="12" fill="${ACC}"/>` + T(x + 22, 61, String(i + 1), 'middle', {w: 700, fill: '#fff', size: 14});
-    b += T(x + 79, 176, t, 'middle', {w: 600}) + N(x + 79, 196, n1, 'middle', {size: 12.5}) + N(x + 79, 212, n2, 'middle', {size: 12.5});
+    b += T(x + 79, 183, t, 'middle', {w: 600}) + N(x + 79, 201, n1, 'middle', {size: 12.5}) + N(x + 79, 217, n2, 'middle', {size: 12.5});
   });
   for (const x of [178, 352, 526]) b += A(x - 2, 132, x + 18, 132, ACC, 2.4, 9);
   // 1 syringe with antigen particles
@@ -158,9 +158,9 @@ ART['t10-vaccination'] = (() => {
   b += N(300, 136, 'antigen', 'middle');
   // 3 lymphocyte making antibodies
   b += `<circle cx="408" cy="112" r="30" fill="url(#${p}ly)" stroke="#8f78bb" stroke-width="1.8"/><circle cx="409" cy="113" r="22" fill="url(#${p}lyn)"/>`;
-  b += antibody(462, 80, 70) + antibody(474, 114, 95) + antibody(458, 146, 120) + antibody(496, 90, 80, 's', AB, .8) + antibody(498, 136, 110, 's', AB, .8);
+  b += antibody(462, 80, 70) + antibody(474, 114, 95) + antibody(456, 138, 120) + antibody(496, 90, 80, 's', AB, .8) + antibody(498, 132, 110, 's', AB, .8);
   // 4 memory cells
-  b += lympho(600, 96, 24, p, 'M') + lympho(660, 112, 24, p, 'M') + lympho(616, 146, 22, p, 'M');
+  b += lympho(600, 96, 24, p, 'M') + lympho(660, 112, 24, p, 'M') + lympho(618, 143, 21, p, 'M');
   // later infection and passive immunity
   b += `<rect x="20" y="254" width="332" height="164" rx="16" fill="#eef6f0" stroke="#bcd9c5" stroke-width="1.2"/>`;
   b += T(36, 282, 'Later, the real pathogen enters', 'start', {w: 600});

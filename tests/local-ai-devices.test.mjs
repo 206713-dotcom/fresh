@@ -283,7 +283,7 @@ function businessHarness({ savedParts = 0, putError = null, offline = false } = 
   const parts = Array.from({ length: 13 }, (_, i) => 'model.part-' + String(i).padStart(2, '0'));
   const hashOf = i => (i + 1).toString(16).padStart(2, '0').repeat(32);
   const manifest = parts.map((p, i) => hashOf(i) + '  ' + p).join('\n');
-  const BASE = 'https://huggingface.co/SemiLunarz/qwen3-0.6b-igcse-0264-gguf/resolve/main/';
+  const BASE = 'https://huggingface.co/SemiLunarz/qwen3-0.6b-igcse-0264-gguf-v2/resolve/main/';
   class FakeBlob { constructor(bits) { this.bits = bits; this.size = 10; } arrayBuffer() { return Promise.resolve(Uint8Array.from(this.bits[0]).buffer); } }
   class FakeResponse { constructor(body) { this.body0 = body; } blob() { return Promise.resolve(this.body0); } text() { return Promise.resolve(String(this.body0)); } }
   const store = new Map();

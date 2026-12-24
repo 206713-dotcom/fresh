@@ -181,7 +181,7 @@
     return { g, w, h };
   }
   function txt(g, s, x, y, col, px, al, wt) {
-    g.fillStyle = col; g.font = `${wt || 500} ${px}px Jost, system-ui, sans-serif`;
+    g.fillStyle = col; g.font = `${wt || 500} ${Math.max(12, px)}px Jost, system-ui, sans-serif`;
     g.textAlign = al || 'left'; g.textBaseline = 'middle'; g.fillText(s, x, y);
   }
   function rr(g, x, y, w, h, r) { if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }

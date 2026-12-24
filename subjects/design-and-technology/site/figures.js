@@ -350,8 +350,8 @@
     var near = [[60, 40, 0], [60, 40, 20], [30, 40, 40], [30, 40, 20]];
     near.forEach(function (q) { var p = pr(q[0], q[1], q[2]); s += L(p[0], p[1], v1, hy, { s: BLUE, w: 0.6, d: '3 3', o: 0.7 }) + L(p[0], p[1], v2, hy, { s: BLUE, w: 0.6, d: '3 3', o: 0.7 }); });
     s += blockDraw(pr);
-    s += C(v1, hy, 4.5, { f: WARM, s: 'none' }) + T(v1 + 2, hy + 18, 'VP1', { c: WARMD, b: 700 });
-    s += C(v2, hy, 4.5, { f: WARM, s: 'none' }) + T(v2 - 2, hy + 18, 'VP2', { a: 'e', c: WARMD, b: 700 });
+    s += C(v1, hy, 4.5, { f: WARM, s: 'none' }) + T(v1 + 2, hy - 11, 'VP1', { c: WARMD, b: 700 });
+    s += C(v2, hy, 4.5, { f: WARM, s: 'none' }) + T(v2 - 2, hy - 11, 'VP2', { a: 'e', c: WARMD, b: 700 });
     var c = pr(60, 40, 0);
     s += LD(c[0], c[1] - 14, 200, 222, 'nearest vertical edge is the tallest', { a: 'm', dy: 12 });
     return s;
@@ -375,8 +375,8 @@
     return s;
   });
 
-  def('draw-crating', 'drawing', 'Crating: drawing a box first, then the shape inside it', 400, 230, function () {
-    var s = '', A = ISO(100, 62, 1.25), B = ISO(290, 62, 1.25);
+  def('draw-crating', 'drawing', 'Crating: drawing a box first, then the shape inside it', 400, 270, function () {
+    var s = '', A = ISO(100, 106, 1.25), B = ISO(290, 106, 1.25);
     /* cylinder in a crate */
     var crate = function (I, dz) {
       var q = '', pts = [[0, 0, 0], [60, 0, 0], [60, 60, 0], [0, 60, 0]];
@@ -395,8 +395,8 @@
     s += B.poly([[0, 0, 70], [60, 0, 20], [60, 60, 20], [0, 60, 70]], { f: PAPER, s: INK, w: 2.2 });
     s += B.poly([[60, 0, 0], [60, 60, 0], [60, 60, 20], [60, 0, 20]], { f: BLUEL, s: INK, w: 2.2 });
     s += B.poly([[0, 60, 0], [60, 60, 0], [60, 60, 20], [0, 60, 70]], { f: BLUELL, s: INK, w: 2.2 });
-    s += VT(100, 214, '1 · crate, then cylinder') + VT(290, 214, '2 · crate, then wedge');
-    s += LD(A.pt(60, 0, 70)[0], A.pt(60, 0, 70)[1], 196, 24, 'faint crate lines', { a: 's', c: BLUED });
+    s += VT(100, 258, '1 · crate, then cylinder') + VT(290, 258, '2 · crate, then wedge');
+    s += LD(A.pt(60, 0, 70)[0], A.pt(60, 0, 70)[1], 168, 14, 'faint crate lines', { a: 's', c: BLUED });
     return s;
   });
 
@@ -410,7 +410,7 @@
     s += C(30, 30, 9, { f: WARML, s: WARM, w: 1.6 });
     for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; s += L(30 + Math.cos(a) * 12, 30 + Math.sin(a) * 12, 30 + Math.cos(a) * 17, 30 + Math.sin(a) * 17, { s: WARM, w: 1.4 }); }
     s += AR(44, 40, 76, 62, { c: WARM, w: 1.3, sz: 7 }) + T(14, 58, 'light', { c: WARMD, sz: 11 });
-    s += LD(I.pt(30, 25, 60)[0], I.pt(30, 25, 60)[1], 168, 40, 'lightest', { a: 's' });
+    s += LD(I.pt(30, 25, 60)[0], I.pt(30, 25, 60)[1], 190, 24, 'lightest', { a: 's' });
     s += LD(I.pt(30, 50, 25)[0], I.pt(30, 50, 25)[1], 36, 190, 'mid tone', { a: 's' });
     s += LD(I.pt(60, 25, 20)[0], I.pt(60, 25, 20)[1], 172, 190, 'darkest', { a: 's' });
     /* cylinder */
@@ -480,7 +480,7 @@
     s += faint(x0 + b.w * k + 4, pt, ex + b.d * k, pt) + faint(x0 + b.w * k + 4, py, ex, py);
     s += L(ex, py, ex + b.d * k, pt, { s: LN2, w: 0.9 });
     s += faint(ex, py, ex, fb - b.h * k - 4) + faint(ex + b.d * k, pt, ex + b.d * k, fb - b.h * k - 4);
-    s += faint(x0 + b.w * k + 4, fb - b.sz * k, ex - 4, fb - b.sz * k) + faint(x0 + b.sx * k, fb - b.h * k - 4, x0 + b.sx * k, py + 4);
+    s += faint(x0 + b.w * k + 4, fb - b.sz * k, ex - 4, fb - b.sz * k) + faint(x0 + b.sx * k, fb - b.h * k - 4, x0 + b.sx * k, py + 22);
     s += VT(x0 + b.w * k / 2, pt + b.d * k + 16, 'Plan') + VT(x0 + b.w * k / 2, fb + 22, 'Front elevation') + VT(ex + b.d * k / 2, fb + 22, 'End elevation');
     s += T(ex + b.d * k / 2, fb + 37, '(seen from the right)', { a: 'm', sz: 11, c: INK3 });
     s += projSymbol(296, 250, 1.25, true) + VT(332, 285, 'Third angle');
@@ -492,7 +492,7 @@
     var s = '', k = 1.9, x0 = 34, b = BLK, ft = 26, fb = ft + b.h * k, pt = fb + 34, ex = 190;
     s += viewFront(x0, fb, k) + viewPlan(x0, pt, k, false) + viewEnd(ex, fb, k, false);
     s += faint(x0 + b.w * k + 4, fb - b.h * k, ex - 4, fb - b.h * k) + faint(x0 + b.w * k + 4, fb, ex - 4, fb);
-    s += faint(x0, fb + 4, x0, pt - 4) + faint(x0 + b.w * k, fb + 4, x0 + b.w * k, pt - 4) + faint(x0 + b.sx * k, fb + 4, x0 + b.sx * k, pt - 4);
+    s += faint(x0, fb + 4, x0, pt - 4) + faint(x0 + b.w * k, fb + 4, x0 + b.w * k, pt - 4) + faint(x0 + b.sx * k, fb + 23, x0 + b.sx * k, pt - 4);
     s += VT(x0 + b.w * k / 2, fb + 18, 'Front elevation') + VT(x0 + b.w * k / 2, pt + b.d * k + 16, 'Plan') + VT(ex + b.d * k / 2, fb + 18, 'End elevation');
     s += T(ex + b.d * k / 2, fb + 33, '(seen from the left)', { a: 'm', sz: 11, c: INK3 });
     s += projSymbol(296, 250, 1.25, false) + VT(332, 285, 'First angle');
@@ -754,7 +754,7 @@
       s += L(x, yb + 4, x, y(m[0]) - (m[1] === '50th' ? 6 : 0), { s: m[1] === '50th' ? INK3 : WARM, w: 1.4, d: m[1] === '50th' ? '4 3' : null });
       s += T(x, yb + 18, m[1], { a: 'm', sz: 12, c: m[1] === '50th' ? INK : WARMD, b: 700 });
     });
-    s += T(x0 + (x1 - x0) * 0.5, 150, '90% of users', { a: 'm', sz: 12, c: BLUED, b: 650 });
+    s += R(156, 137, 88, 18, { f: BLUEL, s: 'none' }) + T(x0 + (x1 - x0) * 0.5, 150, '90% of users', { a: 'm', sz: 12, c: BLUED, b: 650 });
     s += DIM(x0 + (x1 - x0) * t5, 168, x0 + (x1 - x0) * t95, 168, '');
     s += T(200, 236, 'body measurement (e.g. hand length) →', { a: 'm', sz: 11, c: INK3 });
     s += T(x0, 34, 'number of people', { sz: 11, c: INK3 });
@@ -780,15 +780,16 @@
     return s;
   });
 
-  def('body-dimensions', 'design', 'Key body measurements, standing and seated', 400, 280, function () {
-    var s = '', yb = 250, h = 210, x = 92;
+  def('body-dimensions', 'design', 'Key body measurements, standing and seated', 400, 292, function () {
+    var s = '', yb = 262, h = 210, x = 92;
     s += GROUND(20, yb, 360);
+    s += EXT(x - 7, yb - h * 0.8, x - 7, yb - h - 14) + EXT(x + h * 0.42, yb - h * 0.82 - 8, x + h * 0.42, yb - h - 14);
     s += MAN(x, yb, h, { arm: 'fwd' });
     s += DIM(36, yb - h, 36, yb, 'stature', { off: 5 });
     s += EXT(42, yb - h, x - 6, yb - h);
     s += DIM(60, yb - h * 0.93, 60, yb, 'eye height', { off: 5 });
     s += EXT(64, yb - h * 0.93, x - 10, yb - h * 0.93);
-    s += DIM(x, yb - h * 0.82 - 14, x + h * 0.42, yb - h * 0.82 - 14, 'forward reach');
+    s += DIM(x - 7, yb - h - 10, x + h * 0.42, yb - h - 10, 'forward reach');
     s += DIM(x + 18, yb - h * 0.52, x + 18, yb, 'hip', { off: -12 });
     /* seated figure */
     var sx = 262, seat = yb - 72, c = INK;
@@ -796,9 +797,9 @@
     s += C(sx - 6, seat - 104, 12, { f: PAPER, s: c, w: 1.6 }) + L(sx - 8, seat - 90, sx - 10, seat, { s: c, w: 7.5, cap: 'round' });
     s += L(sx - 10, seat - 2, sx + 52, seat - 2, { s: c, w: 5.5, cap: 'round' }) + L(sx + 52, seat - 2, sx + 52, yb, { s: c, w: 5.5, cap: 'round' }) + L(sx + 52, yb - 2, sx + 64, yb - 2, { s: c, w: 4, cap: 'round' });
     s += L(sx - 8, seat - 74, sx + 26, seat - 46, { s: c, w: 4.5, cap: 'round' }) + L(sx + 26, seat - 46, sx + 48, seat - 58, { s: c, w: 4.5, cap: 'round' });
-    s += DIM(sx + 80, seat - 2, sx + 80, yb, 'popliteal', { off: -7 });
+    s += DIM(sx + 80, seat - 2, sx + 80, yb, 'popliteal', { off: -14 });
     s += DIM(sx - 46, seat - 116, sx - 46, seat, 'sitting height', { off: 5 });
-    s += DIM(sx - 10, seat + 24, sx + 56, seat + 24, '', {}) + T(sx + 23, seat + 40, 'buttock–knee', { a: 'm', sz: 11, c: INK });
+    s += DIM(sx - 14, seat + 22, sx + 55, seat + 22, '', {}) + T(sx + 10, seat + 37, 'buttock\nto knee', { a: 'm', sz: 11, c: INK });
     s += VT(x, 18, 'Standing') + VT(sx + 10, 18, 'Seated');
     return s;
   });
@@ -872,7 +873,7 @@
 
   def('inclusive-design', 'design', 'Inclusive design: easier controls for more people', 400, 250, function () {
     var s = '';
-    s += VT(100, 20, 'Harder to use') + VT(300, 20, 'Inclusive') + L(200, 12, 200, 236, { s: LN, w: 1 });
+    s += VT(100, 20, 'Harder to use') + VT(300, 20, 'Inclusive') + L(200, 12, 200, 196, { s: LN, w: 1 });
     /* round knob on a door */
     s += R(20, 36, 70, 110, { f: BLUELL, s: INK, w: 1.4 }) + C(74, 92, 11, { f: PAPER, s: INK, w: 1.8 }) + C(74, 92, 4, { f: BLUEL, s: INK, w: 1 }) + ROT(74, 92, 19, -60, 60, { c: WARM, w: 1.5, sz: 7 });
     s += T(100, 168, 'knob: needs grip\nand a twist', { a: 'm', sz: 11, c: INK2 });
@@ -1137,8 +1138,8 @@
       if (i === 0) { s += R(cx - 30, cy - 9, 60, 18, { f: BLUELL, s: INK, w: 1.5 }) + AR(cx - 32, cy, cx - 54, cy, { c: WARM, w: 2.2, sz: 10 }) + AR(cx + 32, cy, cx + 54, cy, { c: WARM, w: 2.2, sz: 10 }); }
       if (i === 1) { s += R(cx - 24, cy - 9, 48, 18, { f: BLUELL, s: INK, w: 1.5 }) + AR(cx - 54, cy, cx - 27, cy, { c: WARM, w: 2.2, sz: 10 }) + AR(cx + 54, cy, cx + 27, cy, { c: WARM, w: 2.2, sz: 10 }); }
       if (i === 2) { s += R(cx - 40, cy - 22, 36, 18, { f: BLUELL, s: INK, w: 1.5 }) + R(cx - 4, cy - 22, 36, 18, { f: BLUELL, s: INK, w: 1.5 }) + R(cx - 22, cy - 4, 36, 18, { f: BLUEL, s: INK, w: 1.5 }); s += AR(cx + 4, cy - 40, cx + 4, cy - 24, { c: WARM, w: 2.2, sz: 9 }) + AR(cx - 4, cy + 38, cx - 4, cy + 16, { c: WARM, w: 2.2, sz: 9 }) + L(cx - 4, cy - 26, cx - 4, cy + 18, { s: WARM, w: 1, d: '3 2' }); }
-      if (i === 3) { s += P('M' + (cx - 48) + ' ' + (cy - 8) + ' Q' + cx + ' ' + (cy + 14) + ' ' + (cx + 48) + ' ' + (cy - 8) + ' L' + (cx + 48) + ' ' + (cy + 6) + ' Q' + cx + ' ' + (cy + 28) + ' ' + (cx - 48) + ' ' + (cy + 6) + ' Z', { f: BLUELL, s: INK, w: 1.5 }) + PG([[cx - 48, cy + 6], [cx - 54, cy + 18], [cx - 42, cy + 18]], { f: INK, s: 'none' }) + PG([[cx + 48, cy + 6], [cx + 42, cy + 18], [cx + 54, cy + 18]], { f: INK, s: 'none' }) + AR(cx, cy - 36, cx, cy + 2, { c: WARM, w: 2.2, sz: 10 }); s += T(cx, cy - 12, 'C', { a: 'm', sz: 9, c: BLUED, b: 700 }) + T(cx, cy + 36, 'T', { a: 'm', sz: 9, c: BLUED, b: 700 }); }
-      if (i === 4) { s += R(cx - 40, cy - 9, 80, 18, { f: BLUELL, s: INK, w: 1.5 }) + E(cx - 40, cy, 4, 9, { f: BLUEL, s: INK, w: 1.2 }); for (var k = 0; k < 4; k++) s += L(cx - 30 + k * 18, cy - 9, cx - 22 + k * 18, cy + 9, { s: INK3, w: 0.8 }); s += ROT(cx - 46, cy, 16, 220, 140, { c: WARM, w: 2, sz: 9 }) + ROT(cx + 46, cy, 16, -40, 40, { c: WARM, w: 2, sz: 9 }); }
+      if (i === 3) { s += P('M' + (cx - 48) + ' ' + (cy - 8) + ' Q' + cx + ' ' + (cy + 14) + ' ' + (cx + 48) + ' ' + (cy - 8) + ' L' + (cx + 48) + ' ' + (cy + 6) + ' Q' + cx + ' ' + (cy + 28) + ' ' + (cx - 48) + ' ' + (cy + 6) + ' Z', { f: BLUELL, s: INK, w: 1.5 }) + PG([[cx - 48, cy + 6], [cx - 54, cy + 18], [cx - 42, cy + 18]], { f: INK, s: 'none' }) + PG([[cx + 48, cy + 6], [cx + 42, cy + 18], [cx + 54, cy + 18]], { f: INK, s: 'none' }) + AR(cx, cy - 36, cx, cy + 2, { c: WARM, w: 2.2, sz: 10 }); s += T(cx - 11, cy - 6, 'C', { a: 'm', sz: 9, c: BLUED, b: 700 }) + T(cx, cy + 36, 'T', { a: 'm', sz: 9, c: BLUED, b: 700 }); }
+      if (i === 4) { s += R(cx - 40, cy - 9, 80, 18, { f: BLUELL, s: INK, w: 1.5 }) + E(cx - 40, cy, 4, 9, { f: BLUEL, s: INK, w: 1.2 }); for (var k = 0; k < 4; k++) s += L(cx - 30 + k * 18, cy - 9, cx - 22 + k * 18, cy + 9, { s: INK3, w: 0.8 }); s += ROT(cx - 41, cy, 16, 220, 140, { c: WARM, w: 2, sz: 9 }) + ROT(cx + 41, cy, 16, -40, 40, { c: WARM, w: 2, sz: 9 }); }
     });
     return s;
   });
@@ -1671,7 +1672,7 @@
     s += R(60, 80, 80, 10, { f: 'url(#' + h2 + ')', s: INK, w: 1.2 }) + R(60, 120, 80, 10, { f: 'url(#' + h2 + ')', s: INK, w: 1.2 });
     s += R(20, 90, 160, 30, { f: BLUELL, s: INK, w: 1.6 }) + L(14, 105, 186, 105, { s: INK, w: 0.8, d: '10 3 2 3' });
     s += LD(140, 85, 100, 190, 'bronze or nylon bush:\nlow friction, replaceable', { a: 'm', dy: 0, sz: 10.5 });
-    s += T(30, 72, 'housing', { sz: 10.5, c: INK }) + T(100, 110, 'shaft', { a: 'm', sz: 10.5, c: INK });
+    s += T(100, 44, 'housing', { a: 'm', sz: 10.5, c: INK }) + T(100, 101, 'shaft', { a: 'm', sz: 10.5, c: INK });
     /* ball: front view */
     var cx = 300, cy = 112;
     s += C(cx, cy, 70, { f: BLUEL, s: INK, w: 1.6 }) + C(cx, cy, 54, { f: PAPER, s: INK, w: 1.2 });
@@ -1823,7 +1824,7 @@
     s += R(x0 - 10, y0 - 12, cols * pitch + 14, 186, { f: '#f7f9fc', s: INK, w: 1.4 }, 6);
     /* rails */
     [y0, y0 + 12, y0 + 150, y0 + 162].forEach(function (y, k) { for (i = 0; i < cols; i++) s += R(x0 + i * pitch - 2, y - 2, 4, 4, { f: INK3, s: 'none' }); s += L(x0 - 4, y + (k % 2 ? 7 : -7), x0 + cols * pitch - 8, y + (k % 2 ? 7 : -7), { s: k % 2 ? INK : WARM, w: 1.2 }); });
-    s += T(x0 - 6, y0 - 4, '+', { a: 'e', sz: 10, c: WARMD, b: 700 }) + T(x0 - 6, y0 + 16, '−', { a: 'e', sz: 10, c: INK, b: 700 });
+    s += T(x0 - 13, y0 - 3, '+', { a: 'e', sz: 10, c: WARMD, b: 700 }) + T(x0 - 13, y0 + 23, '−', { a: 'e', sz: 10, c: INK, b: 700 });
     /* main strips: 5 holes per column, top and bottom half */
     for (i = 0; i < cols; i++) for (j = 0; j < 5; j++) { s += R(x0 + i * pitch - 2, y0 + 34 + j * 10 - 2, 4, 4, { f: INK3, s: 'none' }); s += R(x0 + i * pitch - 2, y0 + 92 + j * 10 - 2, 4, 4, { f: INK3, s: 'none' }); }
     s += R(x0 + 6 * pitch - 5, y0 + 28, 10, 52, { f: 'none', s: BLUE, w: 1.6 }, 3);
@@ -2092,7 +2093,7 @@
       if (i === 1) { s += I.box(0, 0, 0, 60, 40, th, 'g'); }
       if (i === 2) { s += I.box(0, 0, 0, 60, 40, 2, 'n') + I.box(0, 0, 2, 60, 40, th - 4, 'w') + I.box(0, 0, th - 2, 60, 40, 2, 'n'); for (var q = 0; q < 16; q++) { var p = I.pt(60, 3 + (q * 7) % 36, 4 + (q * 5) % 14); s += R(p[0] - 1.6, p[1] - 1, 3.2, 2, { f: WARMD, s: 'none', o: 0.7 }); } }
       if (i === 3) { s += I.box(0, 0, 0, 60, 40, 2.5, 'n'); for (var m = 0; m < 5; m++) s += I.box(0, m * 8, 2.5, 60, 8, 17, 'w', { w: 0.9 }); s += I.box(0, 0, 19.5, 60, 40, 2.5, 'n'); }
-      if (i === 4) { s += I.box(0, 0, 0, 60, 40, th, 'g'); var t1 = I.pt(30, 20, th); s += T(t1[0], t1[1] - 12, 'smooth', { a: 'm', sz: 9, c: INK3 }); }
+      if (i === 4) { s += I.box(0, 0, 0, 60, 40, th, 'g'); var t1 = I.pt(30, 20, th); s += T(t1[0], t1[1] + 3, 'smooth', { a: 'm', sz: 9, c: INK3 }); }
     });
     return s;
   });
@@ -2118,7 +2119,7 @@
     rows.forEach(function (r, i) {
       var y = 24 + i * 44, x = x0;
       s += T(x0 - 8, y + 17, r[0], { a: 'e', sz: 11.5, c: INK, b: 700, sans: true });
-      r[1].forEach(function (p) { var ww = w * p[0] / 100; s += R(x, y, ww, 24, { f: p[2], s: INK, w: 1 }); if (p[1]) s += T(x + ww / 2, y + 16, p[1] + (r[0] === 'Pewter' || r[0] === 'Duralumin' || p[1] === 'iron' ? '' : ' ' + p[0] + '%'), { a: 'm', sz: 10, c: INK, b: 600 }); x += ww; });
+      r[1].forEach(function (p) { var ww = w * p[0] / 100; s += R(x, y, ww, 24, { f: p[2], s: INK, w: 1 }); if (p[1]) s += T(x + ww / 2, ww < 34 ? y - 4 : y + 16, p[1] + (r[0] === 'Pewter' || r[0] === 'Duralumin' || p[1] === 'iron' ? '' : ' ' + p[0] + '%'), { a: 'm', sz: 10, c: INK, b: 600 }); x += ww; });
     });
     s += T(14, 240, 'Duralumin: about 4% copper plus a little Mg and Mn.\nPewter: tin with a little copper and antimony, lead-free.', { sz: 9.5, c: INK3 });
     return s;
@@ -2585,7 +2586,7 @@
     s += LD(60, 70, 60, 30, 'headstock', { a: 'm', dy: -4, sz: 10.5 });
     s += LD(112, 86, 150, 30, 'three-jaw chuck', { a: 'm', dy: -4, sz: 10.5 });
     s += LD(196, 110, 240, 54, 'tool post', { a: 'm', dy: -4, sz: 10.5 });
-    s += LD(170, 124, 130, 66, 'cross slide', { a: 'm', dy: -4, sz: 10.5 });
+    s += LD(170, 124, 168, 68, 'cross slide', { a: 'm', dy: -4, sz: 10.5 });
     s += LD(320, 100, 330, 54, 'tailstock', { a: 'm', dy: -4, sz: 10.5 });
     s += LD(230, 104, 270, 80, 'work', { a: 's', dy: 0, sz: 10.5 });
     s += LD(200, 176, 200, 246, 'saddle and apron', { a: 'm', dy: 0, sz: 10.5 });
@@ -2641,21 +2642,21 @@
     return s;
   });
 
-  def('cnc-router', 'tools', 'A CNC router: three axes under computer control', 400, 260, function () {
-    var s = '', I = ISO(196, 60, 1.05);
+  def('cnc-router', 'tools', 'A CNC router: three axes under computer control', 400, 274, function () {
+    var s = '', I = ISO(196, 74, 1.05);
     s += I.box(0, 0, 0, 150, 100, 10, 'g');
     s += I.box(30, 20, 10, 90, 60, 6, 'w');
     s += I.box(-6, 40, 10, 8, 10, 60, 'n') + I.box(148, 40, 10, 8, 10, 60, 'n') + I.box(-6, 40, 70, 162, 10, 10, 'b');
     s += I.box(70, 36, 34, 16, 18, 40, 'n') + I.cylZ(78, 45, 22, 3, 12, 'g');
     var o = I.pt(0, 100, 10);
-    s += AR(o[0], o[1], o[0] + 40, o[1] + 23, { c: WARM, w: 1.8, sz: 8 }) + T(o[0] + 44, o[1] + 34, 'X', { sz: 12, c: WARMD, b: 700 });
+    s += AR(o[0], o[1], o[0] + 40, o[1] + 23, { c: WARM, w: 1.8, sz: 8 }) + T(o[0] + 20, o[1] + 40, 'X', { sz: 12, c: WARMD, b: 700 });
     s += AR(o[0], o[1], o[0] - 36, o[1] - 21, { c: WARM, w: 1.8, sz: 8 }) + T(o[0] - 46, o[1] - 24, 'Y', { sz: 12, c: WARMD, b: 700 });
     var z = I.pt(110, 46, 74);
     s += AR(z[0] + 26, z[1] + 20, z[0] + 26, z[1] - 16, { c: WARM, w: 1.8, sz: 8, both: true }) + T(z[0] + 32, z[1] + 4, 'Z', { sz: 12, c: WARMD, b: 700 });
     s += LD(I.pt(78, 45, 50)[0] - 6, I.pt(78, 45, 50)[1], 14, 40, 'spindle and cutter', { a: 's', sz: 10.5 });
-    s += LD(I.pt(75, 50, 16)[0], I.pt(75, 50, 16)[1] + 6, 120, 236, 'sheet clamped to the bed', { a: 'm', dy: 0, sz: 10.5 });
+    s += LD(I.pt(75, 50, 16)[0], I.pt(75, 50, 16)[1] + 6, 120, 250, 'sheet clamped to the bed', { a: 'm', dy: 0, sz: 10.5 });
     s += LD(I.pt(150, 45, 76)[0], I.pt(150, 45, 76)[1], 330, 40, 'gantry', { sz: 10.5 });
-    s += T(386, 236, 'wood, MDF, plastics', { a: 'e', sz: 10, c: INK3 });
+    s += T(386, 250, 'wood, MDF, plastics', { a: 'e', sz: 10, c: INK3 });
     return s;
   });
 
@@ -2759,7 +2760,7 @@
     s += P('M40 170 L62 70 Q64 62 72 62 L148 62 Q156 62 158 70 L180 170 Z', { f: WOOD, s: INK, w: 1.6 }) + GROUND(28, 170, 164);
     s += L(62, 70, 62, 170, { s: INK3, w: 0.8, d: '3 2' }) + P('M62 120 A50 50 0 0 0 51 121', { s: WARM, w: 1.4 }) + T(66, 132, 'draft\nangle', { sz: 9.5, c: WARMD, b: 650 });
     s += C(110, 120, 3, { f: PAPER, s: INK, w: 1 }) + L(110, 123, 110, 170, { s: INK, w: 0.8, d: '2 2' });
-    s += LD(150, 64, 168, 40, 'rounded corners', { sz: 9.5 }) + LD(110, 140, 120, 196, 'vent hole in a hollow', { a: 'm', dy: 0, sz: 9.5 });
+    s += LD(70, 64, 84, 44, 'rounded corners', { sz: 9.5 }) + LD(110, 140, 120, 196, 'vent hole in a hollow', { a: 'm', dy: 0, sz: 9.5 });
     s += P('M240 170 L250 140 L238 120 L262 62 L338 62 L362 120 L350 140 L360 170 Z', { f: WOOD, s: INK, w: 1.6 }) + GROUND(228, 170, 164);
     s += P('M228 170 L240 170 L250 140 L238 120 L262 62 L338 62 L362 120 L350 140 L360 170 L372 170', { s: BLUE, w: 2.4 });
     s += L(246, 132, 256, 142, { s: WARM, w: 3 }) + L(256, 132, 246, 142, { s: WARM, w: 3 });
@@ -2775,7 +2776,7 @@
     s += T(110, 102, 'bend line over the element', { a: 'm', sz: 9.5, c: INK3 }) + T(110, 186, 'turn the sheet over often', { a: 'm', sz: 9.5, c: INK3 });
     s += P('M250 170 L330 170 L330 90 Z', { f: WOOD, s: INK, w: 1.4 }) + P('M240 166 L326 166 Q330 166 330 160 L330 76', { s: PLAS, w: 6 }) + P('M240 166 L326 166 Q330 166 330 160 L330 76', { s: INK, w: 0.8, f: 'none', d: '1 0' });
     s += P('M250 170 L330 170 L330 90', { s: INK, w: 1.4 });
-    s += P('M330 110 A40 40 0 0 0 292 166', { s: WARM, w: 1.2, d: '3 2' }) + T(300, 120, '90°', { sz: 10, c: WARMD, b: 650 });
+    s += P('M330 110 A40 40 0 0 0 292 166', { s: WARM, w: 1.2, d: '3 2' }) + T(305, 154, '90°', { sz: 10, c: WARMD, b: 650 });
     s += T(300, 200, 'wooden jig (former) sets the angle', { a: 'm', sz: 9.5, c: INK3 });
     return s;
   });
@@ -2811,10 +2812,10 @@
     s += P('M292 62 q6 -8 12 0 M332 62 q6 -8 12 0', { s: BLUE, w: 1.6 });
     s += ROT(24, 120, 12, -120, 120, { c: BLUE, w: 1.6, sz: 7 });
     s += LD(80, 34, 120, 24, 'hopper: polymer granules', { sz: 10 });
-    s += LD(160, 92, 196, 66, 'heaters melt the polymer', { sz: 10 });
+    s += LD(160, 92, 150, 50, 'heaters melt the polymer', { a: 's', sz: 10 });
     s += LD(100, 132, 100, 172, 'screw turns, then rams forward', { a: 'm', dy: 0, sz: 10 });
-    s += LD(316, 160, 300, 200, 'split steel mould,\nwater cooled', { a: 'm', dy: 0, sz: 10 });
-    s += LD(374, 140, 372, 186, 'ejector pins', { a: 'e', dy: 0, sz: 10 });
+    s += LD(316, 160, 288, 204, 'split steel mould,\nwater cooled', { a: 'm', dy: 0, sz: 10 });
+    s += LD(374, 140, 392, 188, 'ejector pins', { a: 'e', dy: 0, sz: 10 });
     s += T(14, 238, 'melt · inject under pressure · cool · open · eject', { sz: 9.5, c: INK3 });
     return s;
   });
@@ -2906,10 +2907,10 @@
     s += P('M108 60 L114 124 L126 124 L132 60 Z', { f: MOLTEN, s: INK, w: 1.2 }) + R(114, 118, 52, 10, { f: MOLTEN, s: INK, w: 1.2 });
     s += P('M276 60 L280 112 L256 112 L260 120 L290 120 L292 60 Z', { f: MOLTEN, s: INK, w: 1.2 });
     s += P('M70 20 L126 20 L118 44 L78 44 Z', { f: '#5f6b7a', s: INK, w: 1.2, t: 'rotate(22 98 32)' }) + P('M124 46 Q124 54 120 60', { s: MOLTEN, w: 6 });
-    s += T(350, 96, 'cope', { a: 'e', sz: 11, c: INK, b: 700 }) + T(350, 170, 'drag', { a: 'e', sz: 11, c: INK, b: 700 });
+    s += T(333, 100, 'cope', { a: 'e', sz: 11, c: INK, b: 700 }) + T(333, 174, 'drag', { a: 'e', sz: 11, c: INK, b: 700 });
     s += LD(120, 70, 36, 90, 'sprue', { a: 'e', sz: 10 }) + LD(140, 123, 100, 222, 'runner', { a: 'm', dy: 0, sz: 10 }) + LD(210, 140, 210, 222, 'mould cavity', { a: 'm', dy: 0, sz: 10 });
-    s += LD(284, 70, 330, 40, 'riser', { sz: 10 }) + LD(330, 130, 372, 130, 'parting line', { a: 'e', dy: -6, sz: 10 });
-    s += T(60, 16, 'ladle', { sz: 10, c: INK3 });
+    s += LD(284, 70, 330, 40, 'riser', { sz: 10 }) + LD(340, 130, 354, 124, 'parting\nline', { sz: 10 });
+    s += T(24, 32, 'ladle', { sz: 10, c: INK3 });
     s += T(14, 250, 'pattern (with draft) rammed in sand, removed, metal poured in', { sz: 9.5, c: INK3 });
     return s;
   });
@@ -2933,8 +2934,8 @@
     [0, 1, 2, 3, 4].forEach(function (i) { s += P('M50 ' + (110 + i * 6) + ' Q200 ' + (70 + i * 6) + ' 350 ' + (110 + i * 6), { s: i % 2 ? '#d8b47f' : '#a8763e', w: 5 }); });
     s += P('M50 150 Q200 110 350 150 L350 186 L50 186 Z', { f: WOOD2, s: INK, w: 1.6 });
     [90, 200, 310].forEach(function (x) { s += R(x - 8, 40, 16, 156, { f: 'none', s: BLUE, w: 3 }) + L(x - 14, 200, x + 14, 200, { s: BLUE, w: 3 }); });
-    s += T(14, 52, 'male former', { sz: 10, c: INK }) + T(14, 204, 'female former', { sz: 10, c: INK });
-    s += LD(260, 104, 236, 24, 'veneers with PVA or\nUF glue between', { sz: 10 });
+    s += T(108, 74, 'male former', { sz: 10, c: INK }) + T(108, 176, 'female former', { sz: 10, c: INK });
+    s += LD(260, 104, 216, 17, 'veneers with PVA or\nUF glue between', { a: 's', sz: 10 });
     s += T(14, 224, 'clamped until set: chair backs, salad servers, skateboards', { sz: 9.5, c: INK3 });
     return s;
   });
@@ -2978,9 +2979,9 @@
     s += P('M40 70 Q200 230 360 70 L360 190 L40 190 Z', { f: WOOD2, s: INK, w: 1.6 });
     s += P('M40 70 Q200 230 360 70', { s: '#c9a227', w: 2 }) + P('M44 66 Q200 222 356 66', { s: WARM, w: 4 }) + P('M48 60 Q200 212 352 60', { s: BLUE, w: 5, d: '2 2' }) + P('M52 54 Q200 202 348 54', { s: '#a8c5e6', w: 4 });
     s += R(170, 110, 60, 14, { f: '#5f6b7a', s: INK, w: 1.2 }, 6) + L(200, 110, 230, 60, { s: INK, w: 3 });
-    s += LD(84, 98, 30, 30, 'release agent (wax)', { a: 's', sz: 10 }) + LD(110, 112, 30, 50, 'gel coat (coloured)', { a: 's', sz: 10 });
-    s += LD(310, 108, 250, 30, 'glass fibre mat', { a: 's', sz: 10 }) + LD(290, 112, 250, 50, 'resin + catalyst', { a: 's', sz: 10 });
-    s += T(236, 84, 'roller removes air', { sz: 10, c: INK });
+    s += LD(70, 97, 14, 42, 'release agent (wax)', { a: 's', sz: 10 }) + LD(120, 123, 100, 18, 'gel coat (coloured)', { a: 's', sz: 10 });
+    s += LD(285, 112, 222, 18, 'glass fibre mat', { a: 's', sz: 10 }) + LD(330, 71, 300, 42, 'resin + catalyst', { a: 's', sz: 10 });
+    s += T(206, 82, 'roller removes air', { a: 'e', sz: 10, c: INK });
     s += T(14, 214, 'layers built up, cured, removed and trimmed: boats, canoes', { sz: 9.5, c: INK3 });
     return s;
   });
@@ -2992,9 +2993,9 @@
     s += AR(150, 100, 196, 100, { c: INK, w: 1.4, sz: 7 });
     s += R(206, 90, 140, 100, { f: '#eef2f7', s: INK, w: 1.6 }) + R(206, 110, 140, 80, { f: '#dbe8fa', s: 'none' });
     for (var k = 0; k < 40; k++) s += C(212 + (k * 23) % 128, 114 + (k * 17) % 70, 1.5, { f: BLUE, s: 'none', o: 0.6 });
-    s += R(256, 104, 40, 30, { f: BLUEL, s: BLUE, w: 2.4 }) + L(276, 104, 276, 60, { s: INK, w: 1.4 });
+    s += R(256, 104, 40, 30, { f: BLUEL, s: BLUE, w: 2.4 }) + L(276, 104, 276, 54, { s: INK, w: 1.4 });
     s += L(206, 190, 346, 190, { s: INK, w: 1 }) + AR(276, 214, 276, 194, { c: BLUE, w: 1.6, sz: 7 }) + T(286, 212, 'air in', { sz: 9.5, c: BLUED });
-    s += T(276, 52, '2 · dip in the bed of\npowder: it melts on', { a: 'm', sz: 9.5, c: INK2, b: 650 });
+    s += T(276, 34, '2 · dip in the bed of\npowder: it melts on', { a: 'm', sz: 9.5, c: INK2, b: 650 });
     s += T(14, 186, '3 · return to the oven\nto smooth the coat', { sz: 9.5, c: INK3 });
     return s;
   });
@@ -3007,7 +3008,7 @@
     s += R(160, 128, 80, 20, { f: HOT, fo: 0.35, s: 'none' }, 6);
     s += L(240, 40, 214, 124, { s: '#c9a227', w: 3 }) + T(244, 36, 'brass spelter rod', { sz: 10, c: INK });
     s += P('M90 60 L150 110', { s: INK, w: 6 }) + P('M150 110 L172 128', { s: HOT, w: 8, o: 0.7 }) + T(60, 50, 'gas torch', { sz: 10, c: INK });
-    s += LD(200, 130, 286, 84, 'joint cleaned,\nflux added,\nheated red', { sz: 10 });
+    s += LD(200, 130, 286, 66, 'joint cleaned,\nflux added,\nheated red', { sz: 10 });
     s += T(200, 198, 'firebricks reflect the heat; about 850 to 900 °C', { a: 'm', sz: 9.5, c: INK3 });
     s += T(200, 214, 'the parent metal does not melt', { a: 'm', sz: 9.5, c: INK3 });
     return s;
@@ -3096,10 +3097,10 @@
     s += jointTile(8, 8, 124, 194, 'Frame', 'door, picture frame');
     s += R(30, 36, 80, 104, { f: 'none', s: INK, w: 10 }) + R(30, 36, 80, 104, { f: 'none', s: '#ffe3c6', w: 7 }) + R(40, 46, 60, 84, { f: BLUELL, s: INK, w: 1 });
     s += jointTile(138, 8, 124, 194, 'Carcase', 'box, cabinet, drawer');
-    I = ISO(196, 46, 0.8);
+    I = ISO(196, 98, 0.8);
     s += I.box(0, 0, 0, 70, 50, 8, 'w') + I.box(0, 0, 8, 8, 50, 70, 'w') + I.box(62, 0, 8, 8, 50, 70, 'w') + I.box(8, 0, 40, 54, 50, 6, 'w') + I.box(0, 0, 78, 70, 50, 8, 'w');
     s += jointTile(268, 8, 124, 194, 'Stool', 'legs, rails: tables');
-    I = ISO(330, 60, 0.8);
+    I = ISO(330, 90, 0.8);
     [[0, 0], [60, 0], [0, 50], [60, 50]].forEach(function (p, i) { if (i === 3) return; s += I.box(p[0], p[1], 0, 8, 8, 70, 'w'); });
     s += I.box(0, 0, 54, 68, 8, 8, 'w') + I.box(0, 0, 54, 8, 58, 8, 'w') + I.box(60, 0, 54, 8, 58, 8, 'w') + I.box(0, 50, 54, 68, 8, 8, 'w') + I.box(60, 50, 0, 8, 8, 70, 'w') + I.box(-4, -4, 70, 76, 66, 8, 'n');
     return s;
@@ -3223,7 +3224,7 @@
     rows.forEach(function (r, i) {
       var y = 20 + i * 52;
       s += R(150, y, 230 * r[3], 20, { f: i === 3 ? WARM : WARM, fo: 0.25 + 0.2 * i, s: INK, w: 1 }, 3);
-      s += T(14, y + 14, r[0], { sz: 11, c: INK, b: 700, sans: true }) + T(156, y + 14, r[1], { sz: 10, c: INK, b: 650 }) + T(14, y + 32, r[2], { sz: 9.5, c: INK3 });
+      s += T(14, y + 14, r[0], { sz: 11, c: INK, b: 700, sans: true }) + T(i ? 156 : 214, y + 14, r[1], { sz: 10, c: INK, b: 650 }) + T(14, y + 32, r[2], { sz: 9.5, c: INK3 });
     });
     s += T(150, 232, 'joining temperature →', { sz: 9.5, c: INK3 });
     s += T(14, 244, 'solder and braze: filler melts, parent metal does not', { sz: 9.5, c: INK2 });
@@ -3387,7 +3388,7 @@
     list.forEach(function (it, i) {
       var x = 8 + (i % 2) * 196, y = 8 + Math.floor(i / 2) * 146, cx = x + 94, cy = y + 52;
       s += R(x, y, 188, 140, { f: PAPER, s: LN2, w: 1 }, 10) + T(cx, y + 110, it[0], { a: 'm', sz: 12, c: INK, b: 700, sans: true }) + T(cx, y + 125, it[1], { a: 'm', sz: 9, c: INK3 });
-      if (i === 0) s += R(cx - 60, cy + 6, 120, 18, { f: WOOD, s: INK, w: 1.2 }) + R(cx - 64, cy - 8, 128, 14, { f: BLUEL, s: INK, w: 1.4 }) + R(cx - 68, cy - 8, 6, 34, { f: BLUEM, s: INK, w: 1.2 }) + R(cx - 30, cy - 10, 10, 18, { f: STEEL, s: INK, w: 1 }) + R(cx + 20, cy - 10, 10, 18, { f: STEEL, s: INK, w: 1 }) + L(cx - 25, cy - 40, cx - 25, cy - 12, { s: INK, w: 3 }) + T(cx + 30, cy - 22, 'hardened bushes', { sz: 8.5, c: INK3 }) + T(cx - 66, cy + 40, 'end stop', { sz: 8.5, c: INK3 });
+      if (i === 0) s += R(cx - 60, cy + 6, 120, 18, { f: WOOD, s: INK, w: 1.2 }) + R(cx - 64, cy - 8, 128, 14, { f: BLUEL, s: INK, w: 1.4 }) + R(cx - 68, cy - 8, 6, 34, { f: BLUEM, s: INK, w: 1.2 }) + R(cx - 30, cy - 10, 10, 18, { f: STEEL, s: INK, w: 1 }) + R(cx + 20, cy - 10, 10, 18, { f: STEEL, s: INK, w: 1 }) + L(cx - 25, cy - 40, cx - 25, cy - 12, { s: INK, w: 3 }) + T(x + 182, cy - 22, 'hardened bushes', { a: 'e', sz: 8.5, c: INK3 }) + T(cx - 66, cy + 40, 'end stop', { sz: 8.5, c: INK3 });
       if (i === 1) s += R(cx - 60, cy - 18, 120, 50, { f: WOOD, s: INK, w: 1.2 }) + P('M' + (cx - 40) + ' ' + (cy + 20) + ' Q' + (cx - 40) + ' ' + (cy - 24) + ' ' + cx + ' ' + (cy - 24) + ' Q' + (cx + 40) + ' ' + (cy - 24) + ' ' + (cx + 40) + ' ' + (cy + 20) + ' Z', { f: BLUEL, s: INK, w: 1.4 }) + P('M' + (cx - 44) + ' ' + (cy + 22) + ' Q' + (cx - 44) + ' ' + (cy - 28) + ' ' + cx + ' ' + (cy - 28) + ' Q' + (cx + 44) + ' ' + (cy - 28) + ' ' + (cx + 44) + ' ' + (cy + 22), { s: WARM, w: 1.4, d: '3 2' });
       if (i === 2) s += P('M' + (cx - 50) + ' ' + (cy + 26) + ' L' + (cx - 38) + ' ' + (cy - 20) + ' L' + (cx + 38) + ' ' + (cy - 20) + ' L' + (cx + 50) + ' ' + (cy + 26) + ' Z', { f: WOOD, s: INK, w: 1.4 }) + P('M' + (cx - 64) + ' ' + (cy + 26) + ' L' + (cx - 52) + ' ' + (cy + 26) + ' L' + (cx - 40) + ' ' + (cy - 22) + ' L' + (cx + 40) + ' ' + (cy - 22) + ' L' + (cx + 52) + ' ' + (cy + 26) + ' L' + (cx + 64) + ' ' + (cy + 26), { s: BLUE, w: 2.6 });
       if (i === 3) s += P('M' + (cx - 60) + ' ' + (cy + 26) + ' Q' + cx + ' ' + (cy - 30) + ' ' + (cx + 60) + ' ' + (cy + 26) + ' Z', { f: WOOD, s: INK, w: 1.4 }) + P('M' + (cx - 62) + ' ' + (cy + 20) + ' Q' + cx + ' ' + (cy - 38) + ' ' + (cx + 62) + ' ' + (cy + 20), { s: WARM, w: 4 });
@@ -3453,7 +3454,7 @@
     s += P(d, { s: WARM, w: 2.6 });
     ['Introduction', 'Growth', 'Maturity', 'Decline'].forEach(function (p, k) { var xx = x0 + w * [0.08, 0.3, 0.55, 0.85][k]; s += T(xx, y0 + 16, p, { a: 'm', sz: 10, c: INK, b: 650 }); if (k) s += L(x0 + w * [0, 0.2, 0.42, 0.72][k], y0, x0 + w * [0, 0.2, 0.42, 0.72][k], y0 - h, { s: LN2, w: 0.8, d: '3 3' }); });
     s += T(x0 + 4, y0 - h - 10, 'sales', { sz: 10, c: INK3 }) + T(x0 + w, y0 + 32, 'time →', { a: 'e', sz: 10, c: INK3 });
-    s += T(x0 + w * 0.58, y0 - h + 14, 'redesign or new model here', { a: 'm', sz: 9.5, c: BLUED });
+    s += T(x0 + w * 0.58, y0 - h - 6, 'redesign or new model here', { a: 'm', sz: 9.5, c: BLUED });
     return s;
   });
 

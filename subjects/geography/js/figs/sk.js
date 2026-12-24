@@ -213,7 +213,7 @@
       const bar = f.rect(x0, top + 44, 0, 10, { fill: C.teal, stroke: 'none' });
       const drop = f.line(0, top + 54, 0, 150, { stroke: C.teal, 'stroke-width': 1.4, 'stroke-dasharray': '3 3' });
       const dot = f.circle(0, 150, 4.5, { fill: C.teal, stroke: '#fff' });
-      f.text(x0, 112, 'Scale line', { cls: 'sm mute', al: 'start' });
+      f.text(x0, 112, 'Scale line', { cls: 'sm mute halo', al: 'start' });
       const sl = f.g();
       const w1 = f.text(320, 214, '', { cls: 'lg b', al: 'middle' });
       const w2 = f.text(320, 248, '', { cls: 'sm', al: 'middle' });
@@ -1060,10 +1060,10 @@
     c: 'Build a 7-mark answer and see where it might land. A rough model of best fit for illustration, not a real mark scheme.',
     draw(f) {
       const C = f.C, x0 = 60, cw = 65, sy = 76;
-      const BAND = ['#e8e6df', '#f3dfc0', '#f3dfc0', '#f3dfc0', '#d7e7cf', '#d7e7cf', '#bfd9d6', '#bfd9d6'];
+      const BAND = ['#e8e6df', '#f3dfc0', '#f3dfc0', '#d7e7cf', '#d7e7cf', '#d7e7cf', '#bfd9d6', '#bfd9d6'];
       for (let m = 0; m <= 7; m++) { f.rect(x0 + m * cw, sy, cw - 3, 30, { fill: BAND[m], stroke: 'none' }); f.text(x0 + m * cw + (cw - 3) / 2, sy + 21, String(m), { cls: 'b', al: 'middle' }); }
-      f.text(x0 + 2 * cw + 31, sy - 10, 'Level 1', { cls: 'sm b', al: 'middle', fill: '#a85d00' });
-      f.text(x0 + 5 * cw - 1.5, sy - 10, 'Level 2', { cls: 'sm b', al: 'middle', fill: C.moss });
+      f.text(x0 + 2 * cw - 1.5, sy - 10, 'Level 1', { cls: 'sm b', al: 'middle', fill: '#a85d00' });
+      f.text(x0 + 4 * cw + 31, sy - 10, 'Level 2', { cls: 'sm b', al: 'middle', fill: C.moss });
       f.text(x0 + 7 * cw - 1.5, sy - 10, 'Level 3', { cls: 'sm b', al: 'middle', fill: C.teal });
       f.text(x0 + 31, sy - 10, 'Marks', { cls: 'sm mute', al: 'middle' });
       const mark = f.path('', { fill: C.ink, stroke: 'none' });
@@ -1081,12 +1081,12 @@
         if (d >= 3 && p) return [j ? 7 : 6, j ? 'Developed points, place-specific detail and a clear judgement: the top of <b>Level 3</b>.' : 'Developed, detailed points with place-specific detail reach <b>Level 3</b>; a clear judgement, where one is asked for, would make it convincing.'];
         if (d >= 3) return [5, 'Several developed points reach <b>Level 2</b>, but without place-specific detail the answer could be about anywhere, so it cannot reach Level 3.'];
         if (d === 2) return [p ? 5 : 4, '<b>Level 2</b>: several developed points.' + (p ? ' Specific detail helps, but more development is needed for Level 3.' : ' Add place-specific detail and another developed point.')];
-        if (d === 1) return s >= 2 ? [4, 'One developed point among simple ones: just into <b>Level 2</b>. Develop more of the points.'] : [3, 'A single developed point is still thin: top of <b>Level 1</b>.'];
-        if (s >= 5 && p) return [4, 'A range of simple points with some detail: low <b>Level 2</b> at best. Simple points, however many, cannot go higher.'];
-        return [Math.min(3, s), `${s} simple point${s > 1 ? 's' : ''}: <b>Level 1</b>. ${s >= 4 ? 'More simple points do not lift the level: <b>develop</b> them with because and so.' : 'Develop each point: what happens, why, and what it leads to.'}`];
+        if (d === 1) return s >= 2 ? [4, 'One developed point among simple ones: the middle of <b>Level 2</b>. Develop more of the points.'] : [3, 'A single developed point is still thin: just into <b>Level 2</b>.'];
+        if (s >= 5 && p) return [3, 'A range of simple points with some detail: low <b>Level 2</b> at best. Simple points, however many, cannot go higher.'];
+        return [Math.min(2, s), `${s} simple point${s > 1 ? 's' : ''}: <b>Level 1</b>. ${s >= 4 ? 'More simple points do not lift the level: <b>develop</b> them with because and so.' : 'Develop each point: what happens, why, and what it leads to.'}`];
       }
       function upd() {
-        const s = sS.get(), d = sD.get(), p = cP.get(), j = cJ.get(), r = score(s, d, p, j), m = r[0], lv = m === 0 ? 0 : m <= 3 ? 1 : m <= 5 ? 2 : 3;
+        const s = sS.get(), d = sD.get(), p = cP.get(), j = cJ.get(), r = score(s, d, p, j), m = r[0], lv = m === 0 ? 0 : m <= 2 ? 1 : m <= 5 ? 2 : 3;
         const mx = x0 + m * cw + (cw - 3) / 2; f.set(mark, { d: `M${mx} ${sy + 34}l-8 12h16z` });
         f.say(res, lv ? `Level ${lv}, about ${m} mark${m > 1 ? 's' : ''}` : '0 marks');
         f.clear(blocks);

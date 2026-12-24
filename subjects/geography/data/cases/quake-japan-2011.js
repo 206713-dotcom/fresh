@@ -281,11 +281,11 @@ GEO.cases["quake-japan-2011"] = {
     "Detailed impacts with place-specific figures, and a clear evaluation of at least two strategies (for example building codes, early warning, education, sea walls), saying what worked, what did not and for whom. The example is named and located."
    ],
    [
-    "Level 2 (4–5 marks)",
+    "Level 2 (3–5 marks)",
     "Developed points about impacts and strategies with some place detail, but evaluation is limited or one-sided."
    ],
    [
-    "Level 1 (1–3 marks)",
+    "Level 1 (1–2 marks)",
     "Simple statements (a tsunami happened, people died, they had drills) that could be about any earthquake."
    ],
    [

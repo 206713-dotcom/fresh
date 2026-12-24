@@ -1,4 +1,4 @@
-/* Xinyu: mock papers (#mocks, #mock/<id>). One original full paper per paper of each course, in the Cambridge format,
+/* Xinyu: mock papers (#mocks, #mock/<id>). At least one original full paper per paper of each course (a second has the id <id>b, and both have a set number), in the Cambridge format,
    loaded only when opened. Listening is read by the device's Chinese voice (heard twice, as in the exam), or read as a
    script on a device without one. Multiple choice and matching are marked by the key; short answers by the same key
    words as the lessons (a pasted passage is not counted); writing gets a checklist and an estimate, and the student
@@ -21,10 +21,12 @@
   'use strict';
   const X = () => window.XY;
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
-  const V = '2';
+  const V = '3';
   const PAPERS = [
-    { id: '0547-1', c: 'fo', code: '0547', n: '1', t: 'Listening', mins: 40, marks: 30, how: 'Thirty questions on recordings you hear twice.' },
-    { id: '0547-2', c: 'fo', code: '0547', n: '2', t: 'Reading', mins: 75, marks: 40, how: 'Seven groups of questions, from short descriptions to an article.' },
+    { id: '0547-1', c: 'fo', code: '0547', n: '1', set: 1, t: 'Listening', mins: 40, marks: 30, how: 'Thirty questions on recordings you hear twice.' },
+    { id: '0547-1b', c: 'fo', code: '0547', n: '1', set: 2, t: 'Listening', mins: 40, marks: 30, how: 'Thirty new questions, asked in Chinese as in the real paper.' },
+    { id: '0547-2', c: 'fo', code: '0547', n: '2', set: 1, t: 'Reading', mins: 75, marks: 40, how: 'Seven groups of questions, from short descriptions to an article.' },
+    { id: '0547-2b', c: 'fo', code: '0547', n: '2', set: 2, t: 'Reading', mins: 75, marks: 40, how: 'Seven new groups, with every question in Chinese as in the real paper.' },
     { id: '0547-3', c: 'fo', code: '0547', n: '3', t: 'Speaking', mins: 10, marks: 40, sp: 1, dur: 'About 10 minutes', how: 'Practice: a role play after 10 minutes with the card, then two topic conversations. Asked aloud; you mark it.' },
     { id: '0547-4', c: 'fo', code: '0547', n: '4', t: 'Writing', mins: 75, marks: 45, how: 'A form, about 80–100 characters, then about 150.' },
     { id: '0523-1', c: 'sl', code: '0523', n: '1', t: 'Reading and Writing', mins: 120, marks: 60, how: 'Five exercises: notes, short answers, matching, an email and a longer piece.' },
@@ -35,7 +37,8 @@
   ];
   const COURSE = { fo: 'Mandarin Chinese 0547', sl: 'Chinese as a Second Language 0523', fl: 'First Language Chinese 0509' };
   const SPEAK = { fo: ['e-2-1', 'The real Speaking test is with your teacher, who gives the mark. The Speaking practice asks the questions aloud and helps you mark yourself.'], sl: ['sl-4-1', 'The real Speaking test is with your teacher, who gives the mark. The Speaking practice asks the questions aloud and helps you mark yourself.'] };
-  const by = id => PAPERS.find(p => p.id === id);
+  const PART = { fo: 'exam', sl: 'sl', fl: 'fl' };   // each course's colour
+  const by = id => PAPERS.find(p => p.id === id), named = p => `${p.lab || 'Paper'} ${p.n}${p.set ? ` · Set ${p.set}` : ''}`;
   const zhLen = s => (String(s || '').match(/[㐀-鿿]/g) || []).length;
   const mmss = s => { s = Math.max(0, Math.round(s)); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
 
@@ -123,18 +126,20 @@
   let timer = 0;
   function shell(crumb, inner) {
     const x = X();
-    $('#view').innerHTML = `<div class="page mk-page">${x.crumbs([['#mandarin', 'Mandarin'], crumb ? ['#mocks', 'Mock papers'] : ['', 'Mock papers']].concat(crumb ? [['', crumb]] : []))}${inner}</div>`;
+    const top = typeof inner === 'object' ? inner : { h1: crumb || 'Mock papers', body: inner };   // { kicker, h1, p, S, art, body }
+    $('#view').innerHTML = `<div class="page mk-page">${x.band({ art: XYArt.tool('mocks'), ...top, crumbs: [['#mandarin', 'Mandarin'], crumb ? ['#mocks', 'Mock papers'] : ['', 'Mock papers']].concat(crumb ? [['', crumb]] : []) })}${top.body}</div>`;
   }
   function hub() {
     document.title = 'Mock papers · Xinyu Mandarin';
     const x = X(), tr = window.XYTrack && XYTrack.get(), mine = tr ? tr.lang : null, res = x.store.get('xy.mocks', []);
     const order = ['fo', 'sl', 'fl'].sort((a, b) => (b === mine) - (a === mine));
-    shell('', `<header class="page-head"><p class="kicker">Exam practice</p><h1>Mock papers <span class="zh-h" lang="zh-CN">模拟试卷</span></h1><p>Full papers written for Xinyu in the Cambridge format, with the real timings and marks. Sit one in one go, then see every answer with its mark scheme. Your answers are kept on this device, so you can stop and come back.</p></header>
-      ${order.map(c => `<section class="mk-course"><h2>${COURSE[c]}${c === mine ? ' <span class="mk-badge">Your course</span>' : ''}</h2>
+    shell('', { kicker: 'Exam practice', h1: 'Mock papers <span class="zh-s" lang="zh-CN">模拟试卷</span>', p: 'Full papers written for Xinyu in the Cambridge format, with the real timings and marks. Sit one in one go, then see every answer with its mark scheme. Your answers are kept on this device, so you can stop and come back.', body: `
+      ${order.map(c => `<section class="mk-course" style="${x.hue({ id: PART[c] })}"><h2>${COURSE[c]}${c === mine ? ' <span class="mk-badge">Your course</span>' : ''}</h2>
+        <p class="mk-how">How each paper works: ${XYTrack.TRACKS[c].papers.list.map(q => `<a href="#${q[4]}">Paper ${q[0]}</a>`).join(', ')}</p>
         <div class="mk-papers">${PAPERS.filter(p => p.c === c).map(p => { const last = res.find(r => r.id === p.id), run = x.store.get('xy.mock.' + p.id, null);
-          return `<a class="panel mk-paper" href="#mock/${p.id}"><b>${p.lab || 'Paper'} ${p.n}</b><h3>${p.t}</h3><small>${p.dur ? p.dur : p.mins >= 60 ? Math.floor(p.mins / 60) + ' h' + (p.mins % 60 ? ' ' + p.mins % 60 + ' min' : '') : p.mins + ' min'} · ${p.marks} marks</small><p>${p.how}</p><span class="mk-state">${run && !run.end ? 'In progress: carry on' : last ? `Last time ${last.got} / ${last.max}` : 'Not tried yet'}</span></a>`; }).join('')}</div>
+          return `<a class="ps-cta-card panel mk-paper" href="#mock/${p.id}">${x.pic(XYArt.paper(p.t, p.c))}<b>${named(p)}</b><h3>${p.t}</h3><small>${p.dur ? p.dur : p.mins >= 60 ? Math.floor(p.mins / 60) + ' h' + (p.mins % 60 ? ' ' + p.mins % 60 + ' min' : '') : p.mins + ' min'} · ${p.marks} marks</small><p>${p.how}</p><span class="mk-state">${run && !run.end ? 'In progress: carry on' : last ? `Last time ${last.got} / ${last.max}` : 'Not tried yet'}</span></a>`; }).join('')}</div>
         ${SPEAK[c] ? `<p class="mk-note">${SPEAK[c][1]} <a href="#${SPEAK[c][0]}">Open the lesson</a></p>` : ''}</section>`).join('')}
-      <p class="mk-note">These papers are original: they copy no past paper. The marks they give are a guide, not a grade.</p>`);
+      <p class="mk-note">These papers are original: they copy no past paper. The marks they give are a guide, not a grade.</p>` });
   }
   async function paper(id, show) {
     const meta = by(id); if (!meta) return hub();
@@ -143,15 +148,15 @@
     if (location.hash.slice(1).split('/')[1] !== id) return;
     const x = X(), KEY = 'xy.mock.' + id; let run = x.store.get(KEY, null);
     if (!run) run = { ans: {}, plays: {}, read: {}, t0: 0, used: 0 };
-    document.title = `${meta.code} ${meta.lab || 'Paper'} ${meta.n} · ${meta.sp ? 'Speaking practice' : 'Mock'} · Xinyu Mandarin`;
+    document.title = `${meta.code} ${named(meta)} · ${meta.sp ? 'Speaking practice' : 'Mock'} · Xinyu Mandarin`;
     if (run.end || show === 'result') return result(meta, P, run);
     const save = () => x.store.set(KEY, run), F = flat(P);
-    const head = `<header class="page-head mk-head"><p class="kicker">${COURSE[meta.c]} · ${meta.sp ? 'Speaking practice' : 'Mock paper'}</p><h1>${meta.lab || 'Paper'} ${meta.n}: ${meta.t}${P.zh ? ` <span class="zh-h" lang="zh-CN">${P.zh}</span>` : ''}</h1><p>${meta.dur ? meta.dur : meta.mins >= 60 ? Math.floor(meta.mins / 60) + ' hour' + (meta.mins >= 120 ? 's' : '') + (meta.mins % 60 ? ' ' + meta.mins % 60 + ' minutes' : '') : meta.mins + ' minutes'} · ${meta.marks} marks</p></header>`;
+    const head = { S: x.IDX.stages.find(s => s.id === PART[meta.c]), art: XYArt.paper(meta.t, meta.c), kicker: `${COURSE[meta.c]} · ${meta.sp ? 'Speaking practice' : 'Mock paper'}${meta.set ? ` · Set ${meta.set}` : ''}`, h1: `${meta.lab || 'Paper'} ${meta.n}: ${meta.t}${P.zh && P.zh !== meta.t ? ` <span class="zh-s" lang="zh-CN">${P.zh}</span>` : ''}`, p: `${meta.dur ? meta.dur : meta.mins >= 60 ? Math.floor(meta.mins / 60) + ' hour' + (meta.mins >= 120 ? 's' : '') + (meta.mins % 60 ? ' ' + meta.mins % 60 + ' minutes' : '') : meta.mins + ' minutes'} · ${meta.marks} marks` };
     if (!run.t0) {
-      shell(meta.t, `${head}<section class="panel mk-card"><h2>Before you start</h2><ul class="mk-rules">${(P.intro || []).map(s => `<li>${x.inline(s)}</li>`).join('')}${P.speak ? '<li>The questions come one at a time. The clock shows how long you have spent on each part, against about how long it takes.</li>' : '<li>The clock shows the time used against the time allowed. It does not stop you: in the exam it would.</li>'}<li>Your answers are saved as you go. Press <b>Finish and mark</b> at the end.</li></ul>
+      shell(meta.t, { ...head, body: `<section class="panel mk-card"><h2>Before you start</h2><ul class="mk-rules">${(P.intro || []).map(s => `<li>${x.inline(s)}</li>`).join('')}${P.speak ? '<li>The questions come one at a time. The clock shows how long you have spent on each part, against about how long it takes.</li>' : '<li>The clock shows the time used against the time allowed. It does not stop you: in the exam it would.</li>'}<li>Your answers are saved as you go. Press <b>Finish and mark</b> at the end.</li></ul>
         ${P.speak ? `<p class="mk-voice">${Voice.can() ? 'The questions are asked by this device\'s Chinese voice. Turn the sound up and press <button type="button" class="chip" data-mk="test">Test sound</button>' : '<b>This device has no Chinese voice</b>, so each question is shown in writing, with pinyin. In the exam you only hear it. To hear it, add a Chinese (Mandarin) voice in your device\'s speech settings and reload.'}</p>` : ''}
         ${P.secs.some(S => S.say || S.items.some(i => i.say)) ? `<p class="mk-voice">${Voice.can() ? 'Recordings are read by this device\'s Chinese voice. Turn the sound up and press <button type="button" class="chip" data-mk="test">Test sound</button>' : '<b>This device has no Chinese voice</b>, so each recording will be shown as a script to read. That makes it easier than the real paper. To hear it, add a Chinese (Mandarin) voice in your device\'s speech settings and reload.'}</p>` : ''}
-        <div class="lv-go"><button type="button" class="btn" data-mk="begin">Start the paper</button><a class="btn ghost" href="#mocks">Back</a></div></section>`);
+        <div class="lv-go"><button type="button" class="btn" data-mk="begin">Start the paper</button><a class="btn ghost" href="#mocks">Back</a></div></section>` });
       $('#view').onclick = e => { const b = e.target.closest('[data-mk]'); if (!b) return; if (b.dataset.mk === 'test') Voice.play(['你好！这是听力考试的声音。']); if (b.dataset.mk === 'begin') { run.t0 = Date.now(); save(); paper(id); window.scrollTo(0, 0); } };
       return;
     }
@@ -172,14 +177,14 @@
       }
       return h + '</div>';
     };
-    shell(meta.t, `${head}<div class="mk-bar" id="mkBar"><span id="mkClock"></span><span id="mkDone"></span><span class="grow"></span><button type="button" class="btn small" data-mk="finish">Finish and mark</button></div>
+    shell(meta.t, { ...head, body: `<div class="mk-bar" id="mkBar"><span id="mkClock"></span><span id="mkDone" class="n"></span><span class="grow"></span><button type="button" class="btn small" data-mk="finish">Finish and mark</button></div>
       ${P.secs.map((S, si) => `<section class="panel mk-card mk-sec"><h2>${x.inline(S.h)}</h2>${S.note ? `<p class="mk-inst">${x.inline(S.note)}</p>` : ''}
         ${S.say ? rec('s' + si, S.say) : ''}${S.text ? `<div class="mk-text" lang="zh-CN">${S.text.split('\n').map(p => `<p>${x.inline(p)}</p>`).join('')}</div>` : ''}
         ${S.opts ? `<ul class="mk-opts">${S.opts.map(o => `<li><b>${o[0]}</b> ${x.inline(o[1])}</li>`).join('')}</ul>` : ''}
         ${F.filter(z => z.si === si).map(item).join('')}</section>`).join('')}
-      <div class="lv-go mk-end"><button type="button" class="btn" data-mk="finish">Finish and mark</button><a class="btn ghost" href="#mocks">Leave (it's saved)</a></div>`);
+      <div class="lv-go mk-end"><button type="button" class="btn" data-mk="finish">Finish and mark</button><a class="btn ghost" href="#mocks">Leave (it's saved)</a></div>` });
     const tick = () => { const c = $('#mkClock'); if (!c) return clearInterval(timer); const used = (Date.now() - run.t0) / 1000; c.textContent = `${mmss(used)} of ${mmss(meta.mins * 60)}`; c.classList.toggle('over', used > meta.mins * 60);
-      $('#mkDone').textContent = `${F.filter(z => z.kind === 'w' ? zhLen((ans[z.key] || {}).text) : ans[z.key] != null && ans[z.key] !== '').length} of ${F.length} answered`; };
+      $('#mkDone').innerHTML = `${F.filter(z => z.kind === 'w' ? zhLen((ans[z.key] || {}).text) : ans[z.key] != null && ans[z.key] !== '').length} of ${F.length}<span> answered</span>`; };
     clearInterval(timer); timer = setInterval(tick, 1000); tick();
     const view = $('#view');
     view.onclick = e => {
@@ -233,7 +238,7 @@
           ${nav}</section>`;
       }
       const z = st.z, n = steps.filter(s => s.z).length, k = steps.slice(0, run.step + 1).filter(s => s.z).length;
-      shell(meta.t, `${head}<div class="mk-bar" id="mkBar"><span id="mkClock"></span><span id="mkDone">${st.prep ? 'Preparation' : `Question ${k} of ${n}`}</span><span class="grow"></span><button type="button" class="btn small" data-sp="finish">Finish and mark</button></div>${body}`);
+      shell(meta.t, { ...head, body: `<div class="mk-bar" id="mkBar"><span id="mkClock"></span><span id="mkDone">${st.prep ? 'Preparation' : `Question ${k} of ${n}`}</span><span class="grow"></span><button type="button" class="btn small" data-sp="finish">Finish and mark</button></div>${body}` });
       const tick = () => {
         const c = $('#mkClock'); if (!c) return clearInterval(timer);
         if (st.prep) { const left = P.prep.mins * 60 - (Date.now() - run.prepT0) / 1000; c.textContent = 'Preparation'; const pe = $('#mkPrep'); if (pe) pe.textContent = left > 0 ? `${mmss(left)} left` : 'Time is up: start the test.'; return; }
@@ -312,8 +317,8 @@
         <label class="mk-self">Your mark <select data-self="${z.key}">${Array.from({ length: z.max + 1 }, (_, i) => `<option value="${i}"${i === r.got ? ' selected' : ''}>${i}</option>`).join('')}</select> of ${z.max}${r.self == null ? ` <small>(an estimate from the checklist and length: change it)</small>` : ''}</label>
         ${T.m ? `<details class="mk-yours" open><summary>A model answer</summary><div lang="zh-CN">${T.m.split('\n').map(p => `<p>${x.inline(p)}</p>`).join('')}</div></details>` : ''}`;
     };
-    shell(meta.t, `<header class="page-head"><p class="kicker">${COURSE[meta.c]} · ${meta.sp ? `${meta.lab || 'Paper'} ${meta.n} practice` : `Mock paper ${meta.n}`} · ${new Date(run.t0).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p><h1>${meta.t}: <b class="mk-score">${R.got}</b> / ${R.max}</h1>
-        <p>${pct}%${run.used ? ` · ${mmss(run.used)} used of ${mmss(meta.mins * 60)}` : ''}.${P.speak ? ' Every mark here is yours to give: check each one against the levels and the model answers below. Your teacher gives the real mark.' : R.self ? ' Writing marks are yours to give: check them against the levels below.' : ''}${heard ? ' Some recordings were read rather than heard, so Listening is flattered.' : ''} A guide for practice, not a grade.</p></header>
+    shell(meta.t, { S: x.IDX.stages.find(s => s.id === PART[meta.c]), art: XYArt.paper(meta.t, meta.c), kicker: `${COURSE[meta.c]} · ${meta.sp ? `${meta.lab || 'Paper'} ${meta.n} practice` : `Mock paper ${meta.n}${meta.set ? ` · Set ${meta.set}` : ''}`} · ${new Date(run.t0).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`, h1: `${meta.t}: <b class="mk-score">${R.got}</b> / ${R.max}`,
+        p: `${pct}%${run.used ? ` · ${mmss(run.used)} used of ${mmss(meta.mins * 60)}` : ''}.${P.speak ? ' Every mark here is yours to give: check each one against the levels and the model answers below. Your teacher gives the real mark.' : R.self ? ' Writing marks are yours to give: check them against the levels below.' : ''}${heard ? ' Some recordings were read rather than heard, so Listening is flattered.' : ''} A guide for practice, not a grade.`, more: `<div class="meter mk-meter"><i style="--v:${pct}%"></i></div>`, body: `
       <section class="panel mk-card"><h2>By section</h2><div class="lv-skills mk-secs">${R.secs.filter(s => s.max).map(s => `<div><span>${x.inline(s.S.h)}</span><span class="lv-bar"><i style="width:${s.max ? s.got / s.max * 100 : 0}%"></i></span><b>${s.got}</b><small>of ${s.max}</small></div>`).join('')}</div>
         ${(() => { const weak = R.secs.filter(s => s.S.L && s.max && s.got / s.max < 0.7 && x.BY[s.S.L]); return weak.length ? `<h3>Revisit</h3><div class="lv-start">${weak.map(s => { const L = x.BY[s.S.L]; return `<a href="#${L.id}"><small>${L.stage.label} ${L.code} · for ${x.plain(s.S.h)}</small><b>${x.esc(L.title)}</b></a><a class="chip" href="#video/${L.id}">Video</a>`; }).join('')}</div>` : ''; })()}
         <div class="lv-go"><button type="button" class="btn" data-mk="again">Sit it again</button><a class="btn ghost" href="#mocks">All mock papers</a></div></section>
@@ -322,7 +327,7 @@
         ${S.text ? `<details class="mk-yours"><summary>The text</summary><div class="mk-text" lang="zh-CN">${S.text.split('\n').map(p => `<p>${x.inline(p)}</p>`).join('')}</div></details>` : ''}
         ${S.opts ? `<ul class="mk-opts">${S.opts.map(o => `<li><b>${o[0]}</b> ${x.inline(o[1])}</li>`).join('')}</ul>` : ''}
         <ol class="mk-list">${R.rows.filter(z => z.x.si === si).map(({ x: z, r }) => `<li class="${!z.max ? '' : r.got >= z.max ? 'ok' : r.got ? 'part' : 'no'}"><div class="q-top"><p><b class="mk-n">${z.n == null && z.kind === 'r' ? 'Mark' : z.n}</b> ${x.inline(z.it.q || (z.kind === 'sp' ? (z.it.long ? 'Your talk' : 'Question') : ''))}</p><i>${z.max ? `${r.got} / ${z.max}` : 'not marked on its own'}</i></div>
-          ${z.it.say ? `<details class="mk-yours"><summary>The script</summary><div lang="zh-CN">${z.it.say.map(l => `<p>${x.esc(l)}</p>`).join('')}</div></details>` : ''}${ansTxt(z, r)}</li>`).join('')}</ol></section>`).join('')}`);
+          ${z.it.say ? `<details class="mk-yours"><summary>The script</summary><div lang="zh-CN">${z.it.say.map(l => `<p>${x.esc(l)}</p>`).join('')}</div></details>` : ''}${ansTxt(z, r)}</li>`).join('')}</ol></section>`).join('')}` });
     const view = $('#view');
     view.onclick = e => { const h = e.target.closest('[data-hear]'); if (h) { const z = flat(P).find(f => f.key === h.dataset.hear); if (z) Voice.play(String(z.it.m).split('\n')); return; }
       if (e.target.closest('[data-mk="again"]')) { if (!confirm('Clear your answers and sit this paper again? Your score stays in the list.')) return; x.store.set(KEY, null); paper(meta.id); window.scrollTo(0, 0); } };

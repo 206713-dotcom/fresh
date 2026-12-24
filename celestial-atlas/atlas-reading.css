@@ -1,0 +1,146 @@
+/* Shared reading hierarchy for planet profiles, cosmic guides and the lab. */
+#app {
+  --reading-rule: color-mix(in srgb, var(--muted) 26%, transparent);
+  --reading-tile: color-mix(in srgb, var(--text) 5%, transparent);
+}
+.space-site .brand { font-weight: 700; letter-spacing: -.035em; }
+.space-site .topbar .chapters a[data-scene] { font-weight: 570; }
+.space-site .topbar .chapters a[aria-current] { font-weight: 700; }
+#app .planet-copy h1 {
+  font-weight: 625;
+  letter-spacing: -.079em;
+  text-shadow: 0 6px 32px #0008;
+}
+#app .planet-copy p {
+  color: #d6deeb;
+  line-height: 1.62;
+  max-width: 29ch;
+}
+#app .planet-copy dt { color: #bdcadc; }
+#app .planet-copy dd { font-weight: 620; font-variant-numeric: tabular-nums; }
+#app .planet-copy small { font-weight: 500; }
+#app .planet-actions button { font-weight: 680; }
+#app :is(.cosmic-intro,.solar-intro,.motion-intro) h1 {
+  font-weight: 650;
+  font-size: clamp(2.1rem, 3vw, 3.25rem);
+  letter-spacing: -.056em;
+  text-wrap: balance;
+}
+#app :is(.cosmic-intro,.solar-intro,.motion-intro)>p {
+  font-size: 1.02rem;
+  line-height: 1.64;
+  text-wrap: pretty;
+}
+#app :is(.solar-desk,.cosmic-desk,.motion-desk) {
+  border-color: var(--reading-rule);
+  box-shadow: 0 9px 34px #0002;
+}
+#app :is(.cosmic-desk,.solar-desk,.motion-desk) h2 {
+  font-weight: 670;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+#app :is(.cosmic-desk,.motion-desk) h3 {
+  font-size: 1.26rem;
+  font-weight: 690;
+  letter-spacing: -.025em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+#app :is(.cosmic-desk,.motion-desk) p {
+  font-size: 1rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+#app .solar-ui[data-view=body] .guide-head {
+  min-height: 137px;
+  padding-block: 25px 18px;
+  background: linear-gradient(105deg, var(--tint), transparent 75%);
+}
+#app .solar-ui[data-view=body] .guide-head h2 {
+  font: 680 clamp(2.22rem, 3.2vw, 3.65rem)/1.02 var(--sans);
+  letter-spacing: -.065em;
+  margin-top: 7px;
+}
+#app .guide-head img { width: clamp(145px, 15vw, 224px); bottom: -87px; }
+#app .solar-ui[data-view=body] .solar-facts,
+#app .cosmic-desk .cosmic-facts { gap: 8px; }
+#app :is(.solar-facts,.cosmic-facts) > div {
+  min-width: 0;
+  padding: 10px 11px;
+  background: var(--reading-tile);
+  border: 1px solid var(--reading-rule);
+  border-radius: 12px;
+}
+#app :is(.solar-facts,.cosmic-facts) span {
+  display: block;
+  font: 570 .86rem/1.22 var(--sans);
+  color: var(--muted);
+  margin: 0 0 .35rem;
+}
+#app :is(.solar-facts,.cosmic-facts) strong {
+  font: 680 clamp(1.16rem, 1.62vw, 1.58rem)/1.16 var(--sans);
+  letter-spacing: -.039em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#app .solar-ui .solar-facts small {
+  font-size: .8rem;
+  font-weight: 570;
+  letter-spacing: 0;
+}
+#app .solar-ui[data-view=body] .solar-tabs {
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--reading-rule);
+  border-radius: 13px;
+}
+#app .solar-ui[data-view=body] .solar-desk .solar-tabs button {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 4px 3px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--muted);
+  font-weight: 650;
+  font-size: clamp(.8rem, 1.05vw, .98rem);
+}
+#app .solar-ui[data-view=body] .solar-desk .solar-tabs button[aria-selected=true] {
+  border-color: color-mix(in srgb, var(--ink) 45%, transparent);
+  background: var(--tint);
+  color: var(--text);
+}
+#app .solar-ui .solar-desk #solar-body-content h3 {
+  margin: 1.15rem 0 .48rem;
+  color: var(--text);
+  font: 680 1.27rem/1.18 var(--sans);
+  letter-spacing: -.035em;
+}
+#app .solar-ui .solar-desk #solar-body-content p {
+  font: 445 1.035rem/1.67 var(--sans);
+  color: color-mix(in srgb, var(--text) 74%, var(--muted));
+  letter-spacing: -.012em;
+}
+#app .solar-ui .solar-desk #solar-body-content :is(.solar-lead,.discovery > strong) {
+  font: 660 1.15rem/1.46 var(--sans);
+  letter-spacing: -.026em;
+  color: var(--text);
+}
+#app :is(.cosmic-desk,.motion-desk) :is(.cosmic-guide-top,.motion-desk-top) {
+  color: var(--muted);
+  font: 650 .8rem/1.25 var(--sans);
+  letter-spacing: .08em;
+}
+#app :is(.cosmic-tabs,.motion-tabs) button { font-weight: 650; min-height: 40px; }
+@media (max-width: 760px) {
+  #app .solar-ui[data-view=body] .guide-head { min-height: 116px; }
+  #app .guide-head img { bottom: -65px; }
+  #app .solar-ui .solar-desk #solar-body-content p { font-size: 1rem; }
+  #app :is(.cosmic-intro,.solar-intro,.motion-intro) h1 { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+  #app :is(.cosmic-intro,.solar-intro,.motion-intro)>p { font-size: .98rem; }
+  #app .planet-copy p { max-width: 36ch; }
+}

@@ -1,0 +1,940 @@
+# Quilio: exam questions for Cambridge IGCSE Chemistry 0620. Original structured questions in the style of Paper 4 (Extended theory):
+# one situation, then linked parts that get harder. Read by js/exam-questions.js. Check with: node --test tests/chemistry-exam-questions.test.mjs
+#
+# == <topic hash>/<number> | title        a question. The numbers never change: a finished question is saved by them.
+# > text · | a | table row | · !plot ...  the situation. The same lines later on belong to the part after them.
+# (a)(i) [marks] {lecture} text           a part. {9-6} is the lecture to read again, IGCSE 9.6.
+#    - option · -* right option · Y: why  multiple choice (1 mark)
+#    = answer ~ also right · U: unit      a calculation
+#    + point :: key words · A: model      a written answer, or the working of a calculation: one point for each mark
+# !plot x axis | y axis | x max, step | y max, step | x,y x,y ...
+
+== igcse-t1/1 | Cooling lauric acid
+> Lauric acid is a white solid at room temperature. A student melts some pure lauric acid, puts a thermometer in it and lets it cool. The graph shows the results.
+!plot time / min | temperature / °C | 10, 2 | 70, 10 | 0,62 1,54 2,47 3,44 4,44 5,44 6,44 7,40 8,35 9,30 10,26
+(a) [1] {1-1} Use the graph to find the freezing point of lauric acid, in °C.
+= 44
+U: °C
++ the graph is flat at 44 °C, so this is the temperature at which it freezes
+(b) [1] {1-1} Which states of lauric acid are present 5 minutes after the start?
+- solid only
+- liquid only
+-* solid and liquid
+- liquid and gas
+Y: The flat part of the graph is where the acid is freezing, so some is still liquid and some is already solid.
+(c) [2] {1-1} Lauric acid loses heat to the air all the time it cools. Explain why its temperature does not fall between 3 minutes and 6 minutes.
++ energy is given out as the liquid freezes (as forces of attraction form between the particles) :: energy|heat & given out|released|gives out|giving out|give out
++ this balances the energy lost to the surroundings :: balanc|equal|replac|makes up|same rate|as fast as
+A: As the liquid freezes, attractions form between the particles and energy is given out. This energy balances the energy lost to the surroundings, so the temperature stays the same.
+(d) [3] {1-1} Describe how the arrangement, separation and motion of the particles at 1 minute are different from those at 9 minutes.
++ arrangement: random at 1 minute, regular at 9 minutes :: random|irregular|no pattern & regular|lattice|pattern
++ separation: close together at both times (touching), so it hardly changes :: close|touching
++ motion: sliding past each other at 1 minute, only vibrating about fixed positions at 9 minutes :: slid|move past|moving past|move around|moving around & vibrat
+A: At 1 minute it is a liquid: the particles are close together in a random arrangement and move past each other. At 9 minutes it is a solid: the particles are still close together, but in a regular arrangement, and they only vibrate about fixed positions.
+(e) [2] {12-4} The student repeats the experiment with lauric acid that is not pure. Describe two ways in which the graph would be different.
++ it freezes at a lower temperature :: lower|below 44|less than 44
++ it freezes over a range of temperatures, so there is no flat part :: range|not flat|no flat|not constant|slop|not sharp
+A: The impure acid would start to freeze at a lower temperature, and it would freeze over a range of temperatures, so the graph would have no flat part.
+(f) [1] {12-1} The student stirs the lauric acid as it cools. Suggest why.
++ so that all of the acid is at the same temperature :: same temperature|even|uniform|throughout|all through|temperature is the same
+A: Stirring keeps the temperature the same all through the acid.
+
+== igcse-t1/2 | Gases through a tiny hole
+> Equal volumes of four gases, at the same temperature and pressure, are allowed to escape one at a time through the same tiny hole. The table shows how long each gas takes.
+| gas | relative molecular mass | time / s |
+| helium | 4 | 40 |
+| methane | 16 | 80 |
+| nitrogen | 28 | 106 |
+| carbon dioxide | 44 | 133 |
+(a) [2] {1-2} Describe and explain how the time taken depends on the relative molecular mass of the gas.
++ the greater the relative molecular mass, the longer the time :: longer|more time|time increases|slower & mass|heavier|mr|lighter
++ heavier particles move more slowly (at the same temperature) :: particle|molecule & slow|faster
+A: The greater the relative molecular mass, the longer the gas takes, because at the same temperature heavier molecules move more slowly.
+(b) [1] {1-2} Oxygen has a relative molecular mass of 32. Which time would you expect for oxygen?
+- 60 s
+- 95 s
+-* 113 s
+- 140 s
+Y: 32 is between 28 (nitrogen, 106 s) and 44 (carbon dioxide, 133 s), and nearer to nitrogen, so the time is between 106 s and 133 s.
+(c) [3] {1-2} The experiment with nitrogen is repeated at a higher temperature. State and explain how the time taken changes.
++ the time is shorter :: shorter|less time|faster|decreas|quicker|less than 106
++ the particles have more kinetic energy :: kinetic|more energy
++ so they move faster (and reach the hole more often) :: move faster|moving faster|faster|more often|more frequent|higher speed
+A: The time is shorter. At a higher temperature the nitrogen molecules have more kinetic energy, so they move faster and reach the hole more often.
+(d) [3] {1-1} Nitrogen is trapped in a sealed gas syringe at constant temperature. The plunger is pushed in until the volume is half as big. Explain, in terms of particles, what happens to the pressure.
++ the pressure increases :: pressure & increas|higher|rises|greater|doubles|goes up
++ the same number of particles is in a smaller volume (closer together) :: closer|smaller volume|less space|smaller space|half the volume
++ so they hit the walls more often :: collide|collision|hit & often|frequent|more collision
+A: The pressure increases. The same number of particles is now in a smaller volume, so they are closer together and collide with the walls more often.
+(e) [2] {1-1} Explain why the plunger could not be pushed in like this if the syringe were full of water.
++ in a liquid the particles are already touching (very close together) :: touching|close together|already close|no space|no gaps
++ so they cannot be pushed closer: only a gas has large spaces between its particles :: cannot|can not|can t|gas|space|squash|compress
+A: The particles in water are already touching, so they cannot be pushed closer together. A gas can be compressed because there are large spaces between its particles.
+
+== igcse-t2/1 | Five particles
+> The table shows the number of protons, neutrons and electrons in five different particles, A to E. The letters are not the symbols of the elements.
+| particle | protons | neutrons | electrons |
+| A | 12 | 12 | 10 |
+| B | 17 | 18 | 18 |
+| C | 17 | 20 | 17 |
+| D | 10 | 10 | 10 |
+| E | 17 | 18 | 17 |
+(a)(i) [1] {2-3} Which two particles are atoms that are isotopes of the same element?
+- A and D
+- B and C
+- B and E
+-* C and E
+Y: C and E are both atoms (equal numbers of protons and electrons) with 17 protons but different numbers of neutrons. B has 17 protons too, but it is an ion.
+(a)(ii) [2] {2-3} Explain why the two isotopes have the same chemical properties.
++ they have the same number of electrons :: same & electron
++ so they have the same electronic configuration (the same number of outer-shell electrons) :: configuration|outer|structure|arrangement|2 8 7|287
+A: They have the same number of electrons, so they have the same electronic configuration with 7 electrons in the outer shell.
+(b)(i) [1] {2-4} Which particle is a negative ion?
+- A
+-* B
+- C
+- D
+Y: B has 18 electrons but only 17 protons, so its charge is 1−. A has fewer electrons than protons, so it is a positive ion, 2+.
+(b)(ii) [2] {2-4} A and D have the same electronic configuration. Write this configuration, and explain why A is an ion but D is an atom.
++ 2,8 :: 2 8|28
++ A has more protons than electrons (12 and 10), but in D the numbers are equal (10 and 10) :: proton & electron
+A: Both are 2,8. In D the numbers of protons and electrons are equal, so there is no charge. A has 12 protons but only 10 electrons, so it has a charge of 2+.
+(c) [3] {2-4} Atoms of the element in A react with atoms of the element in E. Describe what happens to the electrons, and give the formula of the compound.
++ each magnesium atom loses two electrons :: magnesium|mg|metal & lose|gives|transfer|donat & two|2
++ each chlorine atom gains one electron :: chlorine|cl & gain|accept|receive|takes & one|1|an electron
++ MgCl₂ (two chloride ions for each magnesium ion) :: mgcl2|magnesium chloride
+A: Each magnesium atom loses two electrons to form Mg²⁺. Each chlorine atom gains one electron to form Cl⁻. Two chlorine atoms are needed for each magnesium atom, so the formula is MgCl2.
+(d) [2] {2-3} A sample of element E contains 76% of atoms with mass number 35 and 24% of atoms with mass number 37. Calculate its relative atomic mass to one decimal place.
+= 35.5
++ (76 × 35) + (24 × 37) = 3548
++ 3548 ÷ 100 = 35.48, which is 35.5
+
+== igcse-t2/2 | Which structure is it?
+> The table gives some data about four substances, P, Q, R and S.
+| | melting point / °C | boiling point / °C | conducts as a solid | conducts as a liquid |
+| P | 1085 | 2562 | yes | yes |
+| Q | −7 | 59 | no | no |
+| R | 1710 | 2230 | no | no |
+| S | 714 | 1412 | no | yes |
+(a) [1] {2-5} What is the physical state of Q at 25 °C?
+- solid
+-* liquid
+- gas
+- a mixture of solid and liquid
+Y: 25 °C is above its melting point (−7 °C) and below its boiling point (59 °C), so Q is a liquid.
+(b) [2] {2-4} State which substance has a giant ionic structure, and use the data to explain your choice.
++ S :: =s
++ it conducts electricity when liquid but not when solid :: conduct & liquid|molten|melt & solid
+A: S, because it conducts electricity when it is liquid but not when it is solid.
+(c) [2] {2-4} Explain, in terms of particles, why this ionic substance conducts in one state but not in the other.
++ in the solid the ions are held in fixed positions (cannot move) :: ion & fixed|cannot move|can t move|not move|lattice|not free
++ in the liquid the ions are free to move :: free|mobile|can move|able to move
+A: In the solid the ions are held in fixed positions and cannot move. When it melts, the ions are free to move and carry the charge.
+(d) [3] {2-7} P is a metal. Describe the bonding in a metal and explain why P conducts electricity when it is solid.
++ a giant lattice of positive ions :: positive ion|cation|metal ion
++ in a 'sea' of delocalised electrons, with electrostatic attraction between them :: delocali|sea of electron|free electron
++ the electrons are free to move through the metal :: electron & move|mobile|flow|carry
+A: A metal is a giant lattice of positive ions surrounded by a sea of delocalised electrons, and the attraction between them holds it together. The delocalised electrons can move through the solid, so it conducts.
+(e) [3] {2-5} Q is made of simple molecules. Explain why its melting point is so low.
++ there are weak forces between the molecules (intermolecular forces) :: intermolecular|between molecules|between the molecules|between its molecules
++ only a little energy is needed to overcome these forces :: little energy|less energy|small amount of energy|not much energy|low energy|easily overcome|easy to overcome
++ the covalent bonds inside the molecules are not broken :: covalent & not|no
+A: The forces between the molecules are weak, so only a little energy is needed to overcome them. The strong covalent bonds inside the molecules are not broken when it melts.
+(f) [2] {2-6} R does not conduct electricity but it has a very high melting point. Name its type of structure, and explain the high melting point.
++ giant covalent (macromolecular) :: giant covalent|macromolec|giant molecular
++ many strong covalent bonds must be broken, which needs a lot of energy :: strong|many & covalent|bond & energy|break|broken|overcome
+A: R has a giant covalent structure. To melt it, many strong covalent bonds must be broken, and this needs a lot of energy.
+
+== igcse-t3/1 | Finding x in MgSO₄·xH₂O
+> A student heats some hydrated magnesium sulfate, MgSO₄·xH₂O, in a crucible. The crucible is weighed after each heating.
+| | mass / g |
+| empty crucible | 22.40 |
+| crucible and hydrated crystals | 27.32 |
+| after first heating | 25.20 |
+| after second heating | 24.80 |
+| after third heating | 24.80 |
+(a) [1] {3-3} Explain why the student heats the crucible a third time.
++ to check that the mass is constant, so all the water has been removed :: constant|same|all the water|all of the water|no more water|stop|no longer change|does not change
+A: To check that the mass no longer changes, which shows that all the water has gone.
+(b)(i) [1] {3-3} Calculate the mass of water, in g, that was removed.
+= 2.52
+U: g
++ 27.32 − 24.80 = 2.52 g
+(b)(ii) [1] {3-3} Calculate the amount, in moles, of water removed. [$M_r$: H₂O, 18]
+= 0.14
+U: mol
++ 2.52 ÷ 18 = 0.140 mol
+(b)(iii) [2] {3-3} Calculate the amount, in moles, of anhydrous magnesium sulfate left in the crucible. [$A_r$: O, 16; Mg, 24; S, 32]
+= 0.02
+U: mol
++ mass of MgSO₄ = 24.80 − 22.40 = 2.40 g and $M_r$ = 120
++ 2.40 ÷ 120 = 0.0200 mol
+(b)(iv) [1] {3-3} Use your answers to find the value of x.
+= 7
++ 0.140 ÷ 0.0200 = 7, so the crystals are MgSO₄·7H₂O
+(c) [2] {3-3} Another student stops after the first heating. State and explain whether this student's value of x is too high or too low.
++ too low :: too low|lower|smaller|less than 7
++ some water is still in the crystals, so the mass of water removed is too small :: water & still|left|remain|not all|some|too small
+A: The value is too low, because some water is still in the crystals and so the mass of water removed is too small.
+(d) [2] {3-2} Calculate the percentage by mass of water in MgSO₄·7H₂O. Give your answer to 3 significant figures.
+= 51.2
+U: %
++ $M_r$ of MgSO₄·7H₂O = 120 + (7 × 18) = 246
++ 126 ÷ 246 × 100 = 51.2%
+(e) [1] {7-3} State the name given to the water in these crystals.
++ water of crystallisation :: crystalli
+A: It is called water of crystallisation.
+
+== igcse-t3/2 | How pure is the limestone?
+> Limestone is mostly calcium carbonate. A student adds 2.50 g of crushed limestone to 50.0 cm³ of 2.00 mol/dm³ hydrochloric acid, which is an excess. 540 cm³ of carbon dioxide is collected, measured at r.t.p.
+$$\mathrm{CaCO_3 + 2HCl \rightarrow CaCl_2 + H_2O + CO_2}$$
+(a)(i) [1] {3-3} Calculate the amount, in moles, of carbon dioxide collected. [One mole of any gas has a volume of 24 dm³ at r.t.p.]
+= 0.0225
+U: mol
++ 540 cm³ = 0.540 dm³, and 0.540 ÷ 24 = 0.0225 mol
+(a)(ii) [1] {3-3} Calculate the mass, in g, of calcium carbonate in the limestone. [$M_r$: CaCO₃, 100]
+= 2.25
+U: g
++ the ratio is 1 : 1, so 0.0225 mol of CaCO₃; 0.0225 × 100 = 2.25 g
+(a)(iii) [1] {3-3} Calculate the percentage purity of the limestone.
+= 90
+U: %
++ 2.25 ÷ 2.50 × 100 = 90.0%
+(b) [3] {3-3} Calculate the amount, in moles, of hydrochloric acid left over at the end.
+= 0.055
+U: mol
++ HCl at the start = 2.00 × 0.0500 = 0.100 mol
++ HCl used = 2 × 0.0225 = 0.0450 mol
++ HCl left = 0.100 − 0.0450 = 0.0550 mol
+(c) [2] {3-1} Write the ionic equation for the reaction between solid calcium carbonate and the acid.
++ correct formulae: CaCO₃ and H⁺ give Ca²⁺, H₂O and CO₂ :: caco3 & h & ca2|ca 2 & h2o & co2
++ balanced, with 2H⁺ :: 2h
+A: CaCO3 + 2H+ → Ca2+ + H2O + CO2
+(d) [1] {3-3} State one assumption made in this calculation about the impurities in the limestone.
++ they do not react with the acid (or do not give a gas) :: not react|none of|do not produce|not give|no gas|unreactive|inert|not form
+A: The impurities do not react with the acid to make a gas.
+(e) [2] {3-3} Suggest two reasons why the volume of carbon dioxide collected could be less than expected.
++ some gas escapes before the bung is put in the flask :: escape|leak|lost|bung
++ some carbon dioxide dissolves in the water (or acid), or the reaction had not finished :: dissolv|soluble|not finished|not complete|unreacted
+A: Some gas can escape before the bung is put in, and some carbon dioxide dissolves in the solution.
+
+== igcse-t4/1 | Two ways to electrolyse copper(II) sulfate
+> A student electrolyses aqueous copper(II) sulfate in two cells. Cell 1 has graphite electrodes. Cell 2 has copper electrodes, which are weighed before and after.
+| cell 2 | mass at start / g | mass at end / g |
+| anode (+) | 12.40 | 11.12 |
+| cathode (−) | 10.15 | 11.43 |
+(a) [2] {4-1} Describe what is seen at each electrode in cell 1.
++ cathode: a pink-brown solid forms (copper) :: pink|brown|copper|red & solid|coat|layer|deposit|form|metal|goes pink|turns pink
++ anode: bubbles of a colourless gas (oxygen) :: bubbl|fizz|effervesc|gas|oxygen
+A: At the cathode a pink-brown solid, copper, forms. At the anode bubbles of a colourless gas, oxygen, are seen.
+(b) [2] {4-1} Write the ionic half-equation for the reaction at the cathode.
++ Cu²⁺ and electrons on the left, Cu on the right :: cu2|cu 2 & 2e|=e
++ balanced with 2e⁻ :: 2e|2 e
+A: Cu2+ + 2e− → Cu
+(c) [3] {4-1} The blue colour of the solution fades in cell 1 but stays the same in cell 2. Explain why.
++ in both cells copper(II) ions are removed at the cathode :: cu2|copper ion|copper ii ion|copper 2 & cathode|removed|discharged|reduced|used
++ in cell 1 they are not replaced :: cell 1|graphite & not replaced|not being replaced|fewer|concentration|no copper|nothing replaces|none
++ in cell 2 copper atoms of the anode lose electrons and form copper(II) ions at the same rate :: anode & dissolv|lose|replac|form|oxidis & cell 2|copper electrode|same rate|copper anode|copper atom
+A: In both cells copper(II) ions are removed at the cathode. In cell 1 they are not replaced, so their concentration falls and the blue fades. In cell 2 copper atoms of the anode lose electrons and go into the solution as copper(II) ions at the same rate, so the colour does not change.
+(d)(i) [1] {4-1} Calculate the increase in mass, in g, of the cathode in cell 2.
+= 1.28
+U: g
++ 11.43 − 10.15 = 1.28 g
+(d)(ii) [2] {4-1} Use this mass to calculate the amount, in moles, of electrons that passed through cell 2. [$A_r$: Cu, 64]
+= 0.04
+U: mol
++ moles of Cu = 1.28 ÷ 64 = 0.0200
++ each Cu²⁺ ion gains 2 electrons, so 2 × 0.0200 = 0.0400 mol
+(e) [2] {4-1} In industry, copper is refined in a cell like cell 2 with an impure copper anode. The anode loses more mass than the cathode gains. Explain why.
++ the anode also contains impurities, which leave it (as anode sludge, or dissolved in the solution) :: impurit
++ only copper is deposited at the cathode :: only copper|pure copper|only the copper|just copper
+A: The anode loses its impurities as well as copper: they fall to the bottom or stay in the solution. Only copper is deposited at the cathode.
+
+== igcse-t4/2 | From salt water to a hydrogen bus
+> Concentrated aqueous sodium chloride is electrolysed with inert electrodes. The hydrogen made can be used in the fuel cells of a bus.
+(a) [2] {4-1} Write the ionic half-equation for the reaction at the anode.
++ Cl⁻ on the left; Cl₂ and electrons on the right :: cl & cl2 & 2e|=e
++ balanced: 2Cl⁻ and 2e⁻ :: 2cl & 2e|2 e
+A: 2Cl− → Cl2 + 2e−
+(b) [1] {4-1} Which change would make oxygen form at the anode instead of chlorine?
+-* using dilute aqueous sodium chloride
+- using molten sodium chloride
+- using a higher voltage
+- using graphite electrodes instead of platinum
+Y: In a very dilute solution, hydroxide ions are discharged instead of chloride ions, and oxygen forms. Molten sodium chloride contains no water, so it can only give chlorine.
+(c) [2] {4-1} The solution left at the end is alkaline. Explain why.
++ hydrogen ions (from water) are discharged at the cathode, forming hydrogen :: hydrogen|h & discharg|reduc|removed|gain|leav|form
++ sodium ions and hydroxide ions are left, which is sodium hydroxide :: hydroxide|oh|naoh
+A: Hydrogen ions from the water are discharged at the cathode. The ions left in the solution are sodium ions and hydroxide ions, which is aqueous sodium hydroxide, an alkali.
+(d) [2] {4-2} Write the balanced equation for the overall reaction in a hydrogen–oxygen fuel cell.
++ H₂ + O₂ → H₂O :: h2 & o2 & h2o
++ balanced: 2H₂ + O₂ → 2H₂O :: 2h2 & 2h2o
+A: 2H2 + O2 → 2H2O
+(e) [2] {4-2} A bus uses 480 dm³ of hydrogen, measured at r.t.p. Calculate the mass of water, in g, that forms. [$M_r$: H₂O, 18]
+= 360
+U: g
++ 480 ÷ 24 = 20.0 mol of H₂, which gives 20.0 mol of H₂O
++ 20.0 × 18 = 360 g
+(f) [3] {4-2} Give one advantage and two disadvantages of using hydrogen fuel cells instead of petrol engines in buses.
++ advantage: water is the only product, so no carbon dioxide, carbon monoxide or oxides of nitrogen are made in use :: water|no carbon|pollut|no co2|greenhouse|emission|no greenhouse
++ disadvantage: hydrogen is a gas, so it is hard to store and carry (it needs high pressure or large tanks) :: stor|pressure|tank|transport
++ disadvantage: hydrogen is very flammable, or expensive, or made using fossil fuels, or there are few filling stations :: flammable|explo|expensive|cost|fossil|filling|refuel|stations|electricity
+A: One advantage is that the only product is water, so no carbon dioxide is made in use. One disadvantage is that hydrogen is a gas, so it is difficult to store. Another is that it is very flammable, and there are few filling stations.
+
+== igcse-t5/1 | Making chloromethane
+> Methane reacts with chlorine in ultraviolet light.
+$$\mathrm{CH_4 + Cl_2 \rightarrow CH_3Cl + HCl}$$
+| bond | bond energy in kJ/mol |
+| C–H | 412 |
+| Cl–Cl | 242 |
+| C–Cl | 338 |
+| H–Cl | 431 |
+(a)(i) [2] {5-1} Three of the C–H bonds in methane do not break. Calculate the energy, in kJ, needed to break the bonds that do break in one mole of each reactant.
+= 654
+U: kJ
++ one C–H bond and one Cl–Cl bond break
++ 412 + 242 = 654 kJ
+(a)(ii) [1] {5-1} Calculate the energy, in kJ, released when the new bonds form.
+= 769
+U: kJ
++ 338 + 431 = 769 kJ
+(a)(iii) [1] {5-1} Calculate the enthalpy change, ΔH, of the reaction in kJ/mol. Include the sign.
+= -115 ~ −115
+U: kJ/mol
++ 654 − 769 = −115 kJ/mol
+(b) [2] {5-1} Explain, in terms of bonds, why this reaction is exothermic.
++ bond breaking takes in energy and bond making releases energy :: break & mak|made|form & releas|given out|gives out|exothermic
++ more energy is released making bonds than is taken in breaking bonds :: more energy|greater|less energy|exceeds|larger|more is|is more
+A: Breaking bonds takes in energy and making bonds releases energy. Here more energy is released when the new bonds form than is taken in to break the old ones.
+(c) [3] {5-1} Describe the reaction pathway diagram for this reaction.
++ the reactants are at a higher energy than the products :: reactant & product & higher|above|lower|below
++ the curve goes up to a peak; the activation energy is the arrow from the reactants to the peak :: activation|ea & peak|top|highest|maximum
++ ΔH is the arrow down from the reactants to the products (it is negative) :: enthalpy|h & down|negative|from the reactants to the products|from reactants to products|difference between
+A: The reactants are drawn higher than the products. The curve rises from the reactants to a peak, and the activation energy is the arrow from the reactants up to the peak. ΔH is the arrow from the reactants down to the products, so it is negative.
+(d) [2] {5-1} A mixture of methane and chlorine does not react in the dark at room temperature. Suggest why, and what the ultraviolet light does.
++ too few particles have the activation energy (at room temperature) :: activation|enough energy|minimum energy
++ the ultraviolet light provides this energy (to break bonds) :: light|ultraviolet|uv & provid|suppl|give|break
+A: At room temperature too few particles have the activation energy. The ultraviolet light provides the energy needed to start breaking bonds.
+(e) [1] {11-4} What type of reaction is this?
+- addition
+-* substitution
+- neutralisation
+- polymerisation
+Y: One hydrogen atom of methane is replaced by a chlorine atom.
+
+== igcse-t5/2 | Hot packs and cold packs
+> A student mixes four pairs of substances in a polystyrene cup. The table shows the temperature at the start and the highest or lowest temperature at the end of each experiment.
+| no. | mixture | start / °C | end / °C |
+| 1 | citric acid and sodium hydrogencarbonate solutions | 21.0 | 14.5 |
+| 2 | magnesium and dilute hydrochloric acid | 21.0 | 48.5 |
+| 3 | dilute hydrochloric acid and aqueous sodium hydroxide | 21.0 | 27.5 |
+| 4 | ammonium nitrate and water | 21.0 | 12.0 |
+(a) [1] {5-1} Which experiments show an endothermic change?
+- 1 only
+-* 1 and 4 only
+- 2 and 3 only
+- 1, 3 and 4 only
+Y: In an endothermic change energy is taken in from the surroundings, so the temperature falls. It falls in experiments 1 and 4.
+(b) [2] {5-1} State which mixture would be best for a cold pack for a sports injury, and use the data to explain your choice.
++ ammonium nitrate and water (experiment 4) :: ammonium nitrate|experiment 4|mixture 4
++ it has the largest fall in temperature (9.0 °C) :: largest|biggest|most|greatest|lowest|coldest|9
+A: Ammonium nitrate and water, because it gives the largest fall in temperature, 9.0 °C.
+(c) [2] {12-1} Explain why the student uses a polystyrene cup and not a glass beaker.
++ polystyrene is a good insulator (a poor conductor of heat) :: insulat|poor conductor|not conduct|bad conductor|conducts less
++ so less heat is lost to, or gained from, the surroundings, and the temperature change is more accurate :: surrounding|heat loss|heat lost|less heat|accura|less energy|air
+A: Polystyrene is a good insulator, so less heat is transferred to or from the surroundings and the temperature change measured is more accurate.
+(d) [3] {5-1} Experiment 3 is repeated with twice the volume of each solution. The concentrations are the same. State and explain what happens to the temperature change.
++ the temperature change is the same (6.5 °C) :: same|does not change|no change|6 5|unchanged
++ twice as many moles react, so twice as much energy is released :: twice|double|more & energy|heat
++ but there is twice the mass (volume) of solution to heat :: twice|double|more & volume|mass|solution|water
+A: The temperature change is the same, 6.5 °C. Twice as many moles react, so twice as much energy is released, but it heats twice the volume of solution.
+(e) [2] {5-1} Explain, in terms of bonds, why the reaction in experiment 1 is endothermic.
++ energy is taken in to break bonds and released when bonds form :: break & form|mak
++ more energy is taken in than is released :: more energy|greater|less energy|more is|exceeds|larger
+A: More energy is taken in to break the bonds in the reactants than is released when the bonds in the products form.
+(f) [2] {6-1} The student says that experiment 4 is only dissolving, so it is a physical change. Give one reason that supports this idea, and describe how the student could show it.
++ no new substance is formed :: no new|not new|new substance|same substance
++ evaporate the water to get the ammonium nitrate back :: evaporat|crystalli|get the|recover
+A: No new substance is formed. The student could show this by evaporating the water to get the solid ammonium nitrate back.
+
+== igcse-t6/1 | Marble chips and acid
+> A student adds a large excess of marble chips, CaCO₃, to 40.0 cm³ of dilute hydrochloric acid and collects the carbon dioxide. The graph shows the results.
+!plot time / s | volume of gas / cm³ | 140, 20 | 100, 20 | 0,0 20,38 40,62 60,78 80,88 100,94 120,96 140,96
+(a) [2] {6-2} In the first 20 seconds, 38 cm³ of gas is collected. Calculate the average rate of reaction in this time, in cm³/s.
+= 1.9
+U: cm³/s
++ rate = volume ÷ time
++ 38 ÷ 20 = 1.9 cm³/s
+(b) [1] {6-2} When does the reaction stop?
+- 20 s
+- 60 s
+-* 120 s
+- 140 s
+Y: The volume first reaches 96 cm³ at 120 s and does not increase after that.
+(c) [3] {6-2} Explain, using collision theory, why the rate decreases between 0 s and 100 s.
++ acid is used up, so its concentration decreases :: concentration|used up & acid|decreas|less|fall|lower
++ so there are fewer acid particles in each unit of volume :: fewer|less particles|less acid particles & particle|ion
++ so collisions are less frequent :: less frequent|less often|fewer collision|collide less|less collision|frequency of collision
+A: The acid is used up, so its concentration decreases. There are fewer acid particles in the same volume, so collisions between the particles are less frequent.
+(d)(i) [1] {3-3} Calculate the amount, in moles, of carbon dioxide made by the end. [One mole of any gas has a volume of 24 dm³ at r.t.p.]
+= 0.004
+U: mol
++ 96 ÷ 24 000 = 0.00400 mol
+> The equation is CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂.
+(d)(ii) [2] {3-3} Calculate the concentration of the hydrochloric acid in mol/dm³.
+= 0.2
+U: mol/dm³
++ moles of HCl = 2 × 0.00400 = 0.00800
++ 0.00800 ÷ 0.0400 = 0.200 mol/dm³
+(e) [4] {6-2} The experiment is repeated at a higher temperature with everything else the same. Describe how the graph would be different, and explain the change in rate.
++ the curve is steeper at the start (and levels off sooner) :: steep|sooner|earlier|faster at the start
++ it levels off at the same volume, 96 cm³ :: same volume|96|same height|same final|same amount
++ the particles have more kinetic energy, so they collide more often :: kinetic|more energy|faster & collide|collision
++ more of the particles have at least the activation energy, so more collisions are successful :: activation|successful|effective
+A: The curve is steeper at the start and levels off sooner, but at the same volume, 96 cm³, because the amount of acid is the same. The particles have more kinetic energy, so they collide more often, and more of them have at least the activation energy, so more collisions are successful.
+
+== igcse-t6/2 | Making methanol
+> Methanol is made from carbon monoxide and hydrogen in a reversible reaction.
+$$\mathrm{CO(g) + 2H_2(g) \rightleftharpoons CH_3OH(g)}$$
+> A student uses a computer model to predict the percentage yield of methanol at equilibrium.
+| temperature / °C | yield at 50 atm | yield at 100 atm |
+| 200 | 80% | 88% |
+| 250 | 45% | 65% |
+| 300 | 15% | 34% |
+(a) [2] {6-3} Use the data to explain why the forward reaction must be exothermic.
++ the yield decreases as the temperature increases :: yield & decreas|lower|fall|less|drop & temperature
++ increasing the temperature moves the equilibrium in the endothermic direction, which is the reverse reaction here :: endothermic|reverse|backward|left
+A: The yield decreases as the temperature increases. A higher temperature moves the equilibrium in the endothermic direction, so the reverse reaction is endothermic and the forward reaction is exothermic.
+(b) [3] {6-3} Describe and explain the effect of increasing the pressure on the yield.
++ the yield increases :: yield & increas|higher|greater|rises|more
++ there are fewer moles (molecules) of gas on the right: 1, compared with 3 on the left :: fewer|less & mole|molecule|gas
++ so the equilibrium moves to the right, the side with fewer gas molecules :: right|forward|product
+A: The yield increases. There are 3 moles of gas on the left but only 1 on the right, and a higher pressure moves the equilibrium to the side with fewer moles of gas, which is the right.
+(c) [2] {6-3} Suggest why a temperature of 250 °C might be used instead of 200 °C, even though the yield is lower.
++ the rate of reaction is faster at 250 °C (too slow at 200 °C) :: rate|faster|slow|quick
++ so 250 °C is a compromise between the rate and the yield :: compromise|balance|reasonable|acceptable|good yield|enough yield|still
+A: At 200 °C the reaction would be too slow. 250 °C is a compromise: it gives a faster rate and still an acceptable yield.
+(d) [2] {6-3} A catalyst is used. State the effect of the catalyst on the time taken to reach equilibrium and on the yield at equilibrium.
++ equilibrium is reached faster (less time) :: faster|less time|shorter|quick|sooner|decreas
++ the yield does not change :: no effect|not change|no change|same|unchanged|not affect
+A: Equilibrium is reached in less time, because the catalyst speeds up both the forward and the reverse reaction. The yield does not change.
+(e) [3] {3-3} A factory uses 56 kg of carbon monoxide at 250 °C and 100 atm. Use the table to calculate the mass of methanol, in kg, that forms. [$M_r$: CO, 28; CH₃OH, 32]
+= 41.6
+U: kg
++ 28 kg of CO can give 32 kg of CH₃OH
++ so 56 kg can give 64 kg (100% yield)
++ 65% of 64 kg = 41.6 kg
+
+== igcse-t6/3 | Testing for oxidising and reducing agents
+> A student adds two reagents to three colourless solutions, W, X and Y.
+| solution | with aqueous potassium iodide | with acidified aqueous potassium manganate(VII) |
+| W | colourless to brown | stays purple |
+| X | stays colourless | purple to colourless |
+| Y | stays colourless | stays purple |
+(a)(i) [1] {6-4} Which solution contains an oxidising agent?
+-* W only
+- X only
+- Y only
+- W and X
+Y: Potassium iodide turns from colourless to brown when it is oxidised to iodine, so W is an oxidising agent.
+(a)(ii) [2] {6-4} Name the brown substance, and explain why its formation is an oxidation.
++ iodine :: iodine
++ iodide ions lose electrons :: lose|loss|lost & electron
+A: The brown substance is iodine. Iodide ions lose electrons to form it, and loss of electrons is oxidation.
+(b) [1] {6-4} State what the result with potassium manganate(VII) shows about solution X.
++ X contains a reducing agent :: reducing agent|reductant|is a reducing
+A: Solution X contains a reducing agent.
+(c)(i) [1] {6-4} Deduce the oxidation number of manganese in the manganate(VII) ion, MnO₄⁻.
+= 7 ~ +7
++ Mn + 4(−2) = −1, so Mn = +7
+(c)(ii) [1] {6-4} The colourless solution made in the test with X contains Mn²⁺ ions. Has the manganese been oxidised or reduced? Explain your answer.
++ reduced, because its oxidation number decreases (from +7 to +2), or because it gains electrons :: reduc & decreas|7|gain|lower
+A: It has been reduced, because its oxidation number decreases from +7 to +2.
+(d) [2] {6-4} Aqueous iron(II) sulfate gives the same result with potassium manganate(VII) as solution X. Its iron(II) ions change to iron(III) ions. Write the ionic half-equation for this change.
++ Fe²⁺ → Fe³⁺ :: fe2|fe 2 & fe3|fe 3
++ one electron on the right :: =e|electron
+A: Fe2+ → Fe3+ + e−
+> Aluminium reacts with iron(III) oxide to make molten iron, which is used to join railway tracks: Fe₂O₃ + 2Al → Al₂O₃ + 2Fe.
+(e) [2] {6-4} Identify the oxidising agent in this reaction, and explain your answer.
++ iron(III) oxide (Fe₂O₃) :: iron iii oxide|iron oxide|fe2o3|iron 3 oxide
++ it gives oxygen to aluminium (or takes electrons from aluminium), and is itself reduced :: oxygen|electron|reduced
+A: Iron(III) oxide is the oxidising agent. It gives oxygen to the aluminium and is itself reduced to iron.
+
+== igcse-t7/1 | Preparing magnesium sulfate crystals
+> A student makes crystals of hydrated magnesium sulfate, MgSO₄·7H₂O. The student adds excess magnesium carbonate to 50.0 cm³ of 0.800 mol/dm³ sulfuric acid.
+$$\mathrm{MgCO_3 + H_2SO_4 \rightarrow MgSO_4 + H_2O + CO_2}$$
+(a) [1] {7-3} Explain why the magnesium carbonate is in excess.
++ to make sure that all the acid reacts :: all & acid|h2so4
+A: So that all of the sulfuric acid is used up and none is left in the crystals.
+(b) [1] {7-3} State one observation that shows the magnesium carbonate is in excess.
++ no more bubbles form, or some solid stays undissolved :: bubbl|fizz|effervesc|solid|undissolved|does not dissolve|no longer dissolve
+A: Some solid stays at the bottom and there are no more bubbles.
+(c) [4] {7-3} Describe how to get pure, dry crystals of magnesium sulfate from the mixture.
++ filter to remove the excess magnesium carbonate :: filter|filtrat
++ heat the filtrate to evaporate some of the water, until it is saturated (the crystallisation point) :: heat|evaporat|warm|boil & saturated|crystallisation point|some of the water|half|crystals start|start to form
++ leave it to cool so that crystals form :: cool
++ filter off the crystals and dry them between filter papers (or in a warm place) :: dry|filter paper|warm oven
+A: Filter the mixture to remove the excess magnesium carbonate. Heat the filtrate until it is a saturated solution. Leave it to cool so that crystals form. Then filter off the crystals and dry them between pieces of filter paper.
+(d)(i) [1] {3-3} Calculate the amount, in moles, of sulfuric acid used.
+= 0.04
+U: mol
++ 0.800 × 0.0500 = 0.0400 mol
+(d)(ii) [1] {3-3} Calculate the maximum mass, in g, of crystals that could form. [$M_r$: MgSO₄·7H₂O, 246]
+= 9.84
+U: g
++ the ratio is 1 : 1, so 0.0400 × 246 = 9.84 g
+(d)(iii) [1] {3-3} The student gets 7.38 g of crystals. Calculate the percentage yield.
+= 75
+U: %
++ 7.38 ÷ 9.84 × 100 = 75.0%
+(e) [1] {7-3} Suggest one reason why the yield is less than 100%.
++ some magnesium sulfate stays dissolved in the solution, or some crystals are lost when they are moved or filtered :: dissolv|lost|solution|stuck|left on|spil|transfer
+A: Some of the magnesium sulfate stays dissolved in the water that is left.
+(f) [2] {7-3} Explain why sodium sulfate cannot be made in this way from excess sodium carbonate, and name the method used instead.
++ sodium carbonate is soluble, so the excess could not be filtered off :: soluble|dissolv
++ titration :: titrat
+A: Sodium carbonate is soluble in water, so the excess could not be removed by filtering. Titration is used instead.
+
+== igcse-t7/2 | Two acids and some oxides
+> The table shows results for two acids. Both have a concentration of 0.10 mol/dm³.
+| acid | pH | reaction with magnesium |
+| hydrochloric acid | 1.0 | fast |
+| ethanoic acid | 2.9 | slow |
+(a) [3] {7-1} Explain the difference in pH and in the speed of the reaction with magnesium.
++ hydrochloric acid is a strong acid: it is completely dissociated :: hydrochloric|hcl & strong|complete|fully
++ ethanoic acid is a weak acid: it is only partially dissociated :: weak|partial
++ so ethanoic acid has a lower concentration of H⁺ ions :: h|hydrogen ion|proton & concentration|fewer|more|less
+A: Hydrochloric acid is a strong acid, so it is completely dissociated in water. Ethanoic acid is a weak acid and is only partially dissociated. So ethanoic acid has a lower concentration of H+ ions, which gives a higher pH and a slower reaction.
+(b) [2] {7-1} Write the equation for the dissociation of ethanoic acid, CH₃COOH, in water, and say what kind of arrow it needs.
++ CH₃COO⁻ and H⁺ on the right :: ch3coo & h
++ a reversible arrow, ⇌, because the acid is only partially dissociated :: reversib
+A: CH3COOH ⇌ CH3COO− + H+, with a reversible arrow (⇌).
+(c) [2] {7-1} Equal volumes of the two acids react with excess magnesium. Compare the total volume of hydrogen made, and explain your answer.
++ the volume is the same :: same|equal
++ both contain the same number of moles of acid (more ethanoic acid dissociates as the H⁺ ions react) :: mole|amount|concentration|number of
+A: The total volume of hydrogen is the same, because both acids have the same concentration and volume and so contain the same number of moles of acid.
+> Zinc oxide reacts with dilute hydrochloric acid and also with aqueous sodium hydroxide.
+(d)(i) [1] {7-2} What type of oxide is zinc oxide?
+- acidic
+- basic
+- neutral
+-* amphoteric
+Y: An amphoteric oxide reacts with both acids and bases to form a salt and water.
+(d)(ii) [2] {7-2} Write the balanced equation for the reaction of zinc oxide with hydrochloric acid.
++ ZnCl₂ and H₂O as products :: zncl2 & h2o
++ balanced, with 2HCl :: zno & 2hcl
+A: ZnO + 2HCl → ZnCl2 + H2O
+(e) [2] {7-1} Ammonium chloride is warmed with calcium hydroxide. Name the gas given off, and describe a test for it.
++ ammonia :: ammonia|nh3
++ it turns damp red litmus paper blue :: red & litmus & blue
+A: The gas is ammonia. It turns damp red litmus paper blue.
+
+== igcse-t8/1 | Predicting rubidium
+> The table shows some data for Group I. The melting point of rubidium is missing.
+| element | melting point / °C | density in g/cm³ |
+| lithium | 181 | 0.53 |
+| sodium | 98 | 0.97 |
+| potassium | 64 | 0.86 |
+| rubidium | ? | 1.53 |
+| caesium | 28 | 1.87 |
+(a) [1] {8-2} Predict the melting point of rubidium.
+- 15 °C
+-* 39 °C
+- 70 °C
+- 104 °C
+Y: Melting point decreases down the group, so it must be between potassium (64 °C) and caesium (28 °C).
+(b) [1] {8-2} Which element does not fit the trend in density?
+- lithium
+-* potassium
+- rubidium
+- caesium
+Y: Density increases down the group, but potassium (0.86) is less dense than sodium (0.97).
+(c) [2] {8-2} Potassium melts, moves quickly over the surface of water and burns with a lilac flame. Predict two ways in which the reaction of rubidium with water is different.
++ it is more violent (explodes, or bursts into flame at once) :: violent|vigorous|explo|faster|more reactive|quick|immediately
++ it sinks, because it is denser than water (1 g/cm³), or the flame has a different colour :: sink|denser|not float|colour|red|below the surface
+A: The reaction is more violent, perhaps an explosion. Rubidium sinks instead of floating, because its density is greater than that of water.
+(d) [2] {8-2} Write the balanced equation for the reaction of rubidium with water.
++ correct formulae: RbOH and H₂ as products :: rboh & h2
++ balanced: 2Rb + 2H₂O → 2RbOH + H₂ :: 2rb & 2h2o & 2rboh
+A: 2Rb + 2H2O → 2RbOH + H2
+(e) [3] {8-2} Explain, in terms of electronic structure, why rubidium is more reactive than potassium.
++ a rubidium atom has more shells (its outer electron is further from the nucleus) :: shell|further|larger|bigger|farther
++ so the attraction between the nucleus and the outer electron is weaker :: attract|held|pull|force & weak|less
++ so the outer electron is lost more easily :: los|remov|give & easi|readily|less energy
+A: A rubidium atom has more shells, so its outer electron is further from the nucleus. The attraction between the nucleus and this electron is weaker, so the electron is lost more easily.
+(f) [3] {8-2} 1.70 g of rubidium reacts completely with water. Calculate the volume of hydrogen, in cm³ at r.t.p., that forms. [$A_r$: Rb, 85]
+= 240
+U: cm³
++ moles of Rb = 1.70 ÷ 85 = 0.0200
++ 2 mol of Rb gives 1 mol of H₂, so 0.0100 mol of H₂
++ 0.0100 × 24 000 = 240 cm³
+
+== igcse-t8/2 | Halogens swapping places
+> A student adds an aqueous halogen to aqueous solutions of potassium halides. The table shows the colour of the mixture after shaking.
+| halogen added | potassium chloride | potassium bromide | potassium iodide |
+| chlorine | not tested | orange | brown |
+| bromine | stays orange | not tested | brown |
+| iodine | stays brown | stays brown | not tested |
+(a) [3] {8-3} Use the results to put the three halogens in order of reactivity, most reactive first. Explain how the results show this.
++ chlorine, bromine, iodine :: chlorine & bromine & iodine
++ chlorine displaces both bromine and iodine :: chlorine & displac|both|reacts with
++ bromine displaces iodine but not chlorine, or iodine displaces neither :: bromine displaces|bromine only|iodine displaces|neither|bromine can|bromine reacts|but not
+A: The order is chlorine, bromine, iodine. Chlorine displaces both bromine and iodine from their salts. Bromine displaces iodine but not chlorine, and iodine displaces neither.
+(b) [2] {8-3} Write the ionic equation for the reaction between chlorine and potassium bromide.
++ Cl₂ and Br⁻ give Cl⁻ and Br₂ :: cl2 & br & br2
++ balanced: Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂ :: 2br & 2cl
+A: Cl2 + 2Br− → 2Cl− + Br2
+(c) [2] {6-4} State which particle is oxidised in this reaction, and explain your answer in terms of electrons.
++ bromide ions (Br⁻) :: bromide|br
++ they lose electrons :: lose|loss|lost & electron
+A: Bromide ions are oxidised, because they lose electrons to form bromine.
+(d) [2] {8-3} Astatine, At, is below iodine in Group VII. Predict its state and its colour at room temperature.
++ solid :: solid
++ black, or darker than iodine :: black|dark
+A: It is a solid, and it is black (darker than iodine).
+(e) [1] {8-3} Which statement about astatine is correct?
+- It displaces iodine from potassium iodide.
+-* It does not react with aqueous potassium bromide.
+- Its atoms have 8 outer-shell electrons.
+- It forms At⁺ ions in potassium astatide.
+Y: Reactivity decreases down Group VII, so astatine is less reactive than bromine and iodine and cannot displace them. It has 7 outer-shell electrons and forms At⁻ ions.
+(f) [3] {8-3} Explain, in terms of electrons, why reactivity decreases down Group VII.
++ the atoms get larger (more shells), so the outer shell is further from the nucleus :: larger|bigger|more shells|further|shell
++ so the nucleus attracts an extra electron less strongly :: attract & weak|less
++ so an electron is gained less easily :: gain|accept & less|harder|difficult
+A: Down the group the atoms have more shells, so the outer shell is further from the nucleus. The nucleus attracts an extra electron less strongly, so an electron is gained less easily.
+
+== igcse-t9/1 | Extracting zinc
+> Zinc is extracted from an ore that contains zinc sulfide, ZnS. The ore is heated in air to make zinc oxide. The zinc oxide is then heated with coke (carbon) in a furnace at about 1300 °C.
+$$\mathrm{2ZnS + 3O_2 \rightarrow 2ZnO + 2SO_2}$$
+$$\mathrm{ZnO + C \rightarrow Zn + CO}$$
+(a) [1] {9-6} Explain why carbon can be used to extract zinc but not aluminium.
++ zinc is less reactive than carbon (aluminium is more reactive than carbon) :: less reactive|below carbon|lower than carbon|more reactive|above carbon|higher than carbon
+A: Zinc is below carbon in the reactivity series, but aluminium is above it.
+(b) [2] {6-4} Identify the substance reduced in the second reaction, and explain your answer.
++ zinc oxide :: zinc oxide|zno
++ it loses oxygen (or the oxidation number of zinc decreases from +2 to 0) :: loses oxygen|loss of oxygen|lost oxygen|lost its oxygen|loses its oxygen|oxygen is removed|oxygen removed|gain|oxidation number
+A: Zinc oxide is reduced, because it loses oxygen.
+(c) [2] {9-6} Zinc melts at 420 °C and boils at 907 °C. Deduce the state of the zinc when it forms in the furnace, and suggest how liquid zinc is obtained from it.
++ it is a gas (vapour), because 1300 °C is above its boiling point :: gas|vapour|vapor
++ it is cooled so that it condenses :: cool|condens
+A: The zinc is a gas, because the furnace is hotter than its boiling point. It leaves the furnace and is cooled, so that it condenses to a liquid.
+(d) [2] {10-3} Sulfur dioxide from the first reaction must not reach the air. State one harmful effect of sulfur dioxide, and name a substance that can remove it from waste gases.
++ it causes acid rain (or breathing problems) :: acid rain|breath|respirat|asthma
++ calcium oxide (flue gas desulfurisation) :: calcium oxide|lime|calcium carbonate|calcium hydroxide|cao
+A: Sulfur dioxide causes acid rain. It can be removed by reacting it with calcium oxide.
+(e) [3] {3-3} Calculate the maximum mass of zinc, in tonnes, that can be made from 485 tonnes of zinc sulfide. [$A_r$: S, 32; Zn, 65]
+= 325
+U: tonnes
++ $M_r$ of ZnS = 97
++ 97 tonnes of ZnS gives 65 tonnes of Zn
++ 485 ÷ 97 × 65 = 325 tonnes
+(f) [3] {9-5} Zinc is used to coat steel (galvanising). Explain two ways in which the zinc stops the steel from rusting, and why it still works if the zinc is scratched.
++ it is a barrier that keeps out oxygen and water :: barrier|keep|stop|prevent & oxygen|air|water
++ zinc is more reactive than iron :: more reactive
++ so zinc is oxidised (loses electrons) instead of the iron: sacrificial protection :: sacrific|instead of|in preference|loses electrons|oxidis|corrodes first
+A: The zinc is a barrier that keeps oxygen and water away from the steel. Zinc is also more reactive than iron, so it is oxidised instead of the iron, even where the coating is scratched. This is sacrificial protection.
+
+== igcse-t9/2 | Four unknown metals
+> The table shows some reactions of four metals, W, X, Y and Z.
+| metal | with cold water | with dilute hydrochloric acid | heating its oxide with carbon |
+| W | no reaction | no reaction | metal forms |
+| X | fast bubbles | not tested: too dangerous | no reaction |
+| Y | no reaction | slow bubbles | metal forms |
+| Z | very slow bubbles | fast bubbles | no reaction |
+(a) [2] {9-4} Put the four metals in order of reactivity, most reactive first, and explain how the results put Z above Y.
++ X, Z, Y, W :: x z y w|xzyw|x then z then y then w
++ Z reacts faster with acid (or reacts with cold water), or carbon cannot reduce the oxide of Z :: faster|fast|cold water|carbon|reacts with water
+A: The order is X, Z, Y, W. Z is above Y because it reacts faster with dilute acid, and carbon cannot remove the oxygen from its oxide.
+(b) [1] {9-6} How should metal X be extracted from its ore?
+- by heating its oxide with carbon monoxide
+- by heating its oxide with zinc
+-* by electrolysis of a molten compound
+- by electrolysis of an aqueous solution
+Y: X is more reactive than carbon, so electrolysis is needed. In aqueous solution hydrogen would form at the cathode instead of the metal.
+(c) [1] {9-4} Which metal could Y be?
+- calcium
+- copper
+- magnesium
+-* zinc
+Y: Y reacts slowly with dilute acid and is below carbon. Copper does not react with dilute hydrochloric acid, and calcium and magnesium are above carbon.
+> W is copper and Z is magnesium. A piece of Z is put into aqueous copper(II) sulfate.
+(d)(i) [2] {9-4} Describe two changes that would be seen.
++ a pink-brown solid forms (on the magnesium) :: pink|brown|red & solid|coat|copper|form|layer
++ the blue colour of the solution fades :: blue & fade|colourless|pal|disappear|lighter
+A: A pink-brown solid forms on the magnesium, and the blue colour of the solution fades.
+(d)(ii) [2] {9-4} Write the ionic equation for the reaction, with state symbols.
++ Mg + Cu²⁺ → Mg²⁺ + Cu :: mg & cu2|cu 2 & mg2|mg 2 & cu
++ state symbols: Mg(s), Cu²⁺(aq), Mg²⁺(aq), Cu(s) :: aq & s
+A: Mg(s) + Cu2+(aq) → Mg2+(aq) + Cu(s)
+(e) [3] {9-3} Copper is mixed with zinc to make brass. Explain, in terms of structure, why brass is harder than pure copper.
++ in pure copper the atoms (ions) are the same size, in regular layers that can slide over each other :: layer & slid|same size|regular
++ zinc atoms are a different size :: different size|different sized|larger|bigger|smaller
++ so the layers are disrupted and cannot slide easily :: disrupt|distort|not slide|cannot slide|can t slide|harder to slide|prevent|slide less|stop
+A: In pure copper all the atoms are the same size and are arranged in layers that can slide over each other. In brass, the zinc atoms are a different size, so the layers are disrupted and cannot slide easily.
+
+== igcse-t10/1 | A river next to a farm
+> Water samples are taken from a river at four places. The river flows past a farm.
+| place | dissolved oxygen in mg/dm³ | nitrate ions in mg/dm³ |
+| 1 km before the farm | 9.8 | 2 |
+| next to the farm | 9.5 | 38 |
+| 3 km after the farm | 4.1 | 29 |
+| 20 km after the farm | 8.9 | 6 |
+(a) [1] {10-1} Suggest where the extra nitrate ions come from.
++ fertilisers washed off the farmland by rain :: fertili|fertiliz|manure
+A: They come from fertilisers that rain washes from the fields into the river.
+(b) [3] {10-1} Explain why the water 3 km after the farm contains so little dissolved oxygen.
++ nitrates make algae (water plants) grow quickly :: alga|plant & grow|bloom
++ the plants die and are broken down by bacteria :: die|dead|decompos|decay|bacteria|break
++ the bacteria use up the oxygen (for respiration) :: use up|uses up|using up|take in|remove|respir|use & oxygen
+A: The nitrates make algae grow quickly. When the algae die they are decomposed by bacteria, and the bacteria use up the dissolved oxygen in the water for respiration.
+(c) [3] {12-5} Describe a test that shows that nitrate ions are present in a sample of the water.
++ add aqueous sodium hydroxide and aluminium foil :: sodium hydroxide|naoh & alumin
++ warm it carefully :: warm|heat
++ the gas (ammonia) turns damp red litmus paper blue :: litmus|ammonia & blue
+A: Add aqueous sodium hydroxide and aluminium foil and warm carefully. If nitrate ions are present, ammonia is given off, which turns damp red litmus paper blue.
+(d) [2] {10-1} River water is treated before people drink it. State why it is filtered and why chlorine is added.
++ filtering removes solids (insoluble particles) :: solid|insoluble|particle|dirt|sand
++ chlorine kills microbes (bacteria) :: microb|bacteria|germ|pathogen|microorganism
+A: Filtering removes insoluble solids. Chlorine kills microbes in the water.
+(e) [2] {10-2} The farmer uses the fertiliser diammonium hydrogenphosphate, (NH₄)₂HPO₄. Calculate the percentage by mass of nitrogen in it, to one decimal place. [$A_r$: H, 1; N, 14; O, 16; P, 31]
+= 21.2
+U: %
++ $M_r$ = (2 × 18) + 1 + 31 + 64 = 132; mass of nitrogen = 28
++ 28 ÷ 132 × 100 = 21.2%
+(f) [2] {10-2} This fertiliser gives the plants two of the three main elements they need. Name the missing element, and a salt that could be added to supply it.
++ potassium :: potassium
++ potassium nitrate, chloride or sulfate :: potassium nitrate|potassium chloride|potassium sulfate|potassium sulphate|kno3|kcl|k2so4
+A: The missing element is potassium. Potassium nitrate could be added to supply it.
+
+== igcse-t10/2 | Cleaning up car exhaust
+> The table shows the concentration of three gases in the exhaust of a petrol car, with and without a catalytic converter.
+| gas | without converter | with converter |
+| carbon monoxide | 5000 ppm | 400 ppm |
+| nitrogen monoxide | 1200 ppm | 90 ppm |
+| carbon dioxide | 13.5% | 14.0% |
+(a) [1] {10-3} Explain how carbon monoxide forms in the engine.
++ incomplete combustion of the fuel (petrol burns without enough oxygen) :: incomplete|not enough oxygen|limited oxygen|lack of oxygen|insufficient oxygen|little oxygen
+A: Carbon monoxide forms by the incomplete combustion of petrol, when there is not enough oxygen.
+(b) [2] {10-3} Petrol contains almost no nitrogen. Explain how nitrogen monoxide forms in the engine.
++ nitrogen and oxygen from the air react together :: nitrogen & oxygen & air|react
++ because of the high temperature in the engine :: high temperature|hot|heat
+A: Nitrogen and oxygen from the air react together at the high temperature inside the engine.
+(c) [2] {10-3} Write the balanced equation for the reaction of carbon monoxide with nitrogen monoxide in the converter.
++ CO₂ and N₂ as products :: co2 & n2
++ balanced: 2CO + 2NO → 2CO₂ + N₂ :: 2co & 2no & 2co2
+A: 2CO + 2NO → 2CO2 + N2
+(d) [2] {10-3} Calculate the percentage by which the converter reduces the concentration of carbon monoxide.
+= 92
+U: %
++ decrease = 5000 − 400 = 4600 ppm
++ 4600 ÷ 5000 × 100 = 92%
+(e) [1] {10-3} Explain why the concentration of carbon dioxide goes up slightly.
++ carbon monoxide is changed (oxidised) to carbon dioxide :: carbon monoxide|co & chang|convert|turn|oxidis|react|becom|made into
+A: The carbon monoxide is converted into carbon dioxide.
+(f) [2] {10-3} State one harmful effect of carbon monoxide and one harmful effect of oxides of nitrogen.
++ carbon monoxide is toxic (poisonous) :: toxic|poison
++ oxides of nitrogen cause acid rain (or photochemical smog, or breathing problems) :: acid rain|smog|breath|respirat|asthma
+A: Carbon monoxide is a toxic gas. Oxides of nitrogen cause acid rain.
+(g) [3] {10-3} The driver says, "My car has a converter, so it does not harm the climate." Explain why this is wrong.
++ the car still gives out carbon dioxide, a greenhouse gas :: carbon dioxide|co2 & greenhouse|still|releas|emit|give
++ carbon dioxide absorbs thermal energy (and emits it back towards the Earth) :: absorb|trap|reflect & heat|thermal|infrared|energy
++ so less thermal energy is lost to space and the Earth gets warmer (global warming) :: global warming|climate change|warmer|temperature|less heat|space
+A: The car still releases carbon dioxide, which is a greenhouse gas. It absorbs thermal energy and emits it back towards the Earth, so less thermal energy is lost to space and the Earth gets warmer.
+
+== igcse-t11/1 | Cracking decane
+> Decane, C₁₀H₂₂, is an alkane from petroleum. It is cracked to make smaller molecules.
+$$\mathrm{C_{10}H_{22} \rightarrow C_5H_{12} + C_3H_6 + X}$$
+(a) [1] {11-5} What is the formula of X?
+- CH₄
+-* C₂H₄
+- C₂H₆
+- C₃H₈
+Y: The carbon atoms add up: 10 − 5 − 3 = 2. The hydrogen atoms add up: 22 − 12 − 6 = 4. X is ethene.
+(b) [2] {11-5} State the two conditions needed for cracking.
++ a high temperature :: high temperature|heat|hot
++ a catalyst :: catalyst|silica|alumina|zeolite
+A: Cracking needs a high temperature and a catalyst.
+(c) [2] {11-5} Give two reasons why oil companies crack large alkanes.
++ to match supply to demand: there is more demand for small molecules (such as petrol) than petroleum supplies :: demand|more useful|petrol|fuel
++ to make alkenes (for polymers) or hydrogen :: alkene|polymer|plastic|hydrogen
+A: Smaller alkanes, such as those in petrol, are in greater demand than large ones. Cracking also makes alkenes, which are used to make polymers.
+(d) [3] {11-5} C₅H₁₂ is saturated and C₃H₆ is unsaturated. Describe a test to tell them apart, with the result for each.
++ add bromine water (aqueous bromine) :: bromine
++ C₃H₆: orange to colourless :: colourless|decolour
++ C₅H₁₂: no change (stays orange) :: no change|stays|remains|not change
+A: Shake each one with bromine water. With C₃H₆ the bromine water turns from orange to colourless. With C₅H₁₂ there is no change and it stays orange.
+(e) [2] {11-6} Propene reacts with steam to make an alcohol. State two conditions used for the reaction of an alkene with steam.
++ an acid catalyst (such as phosphoric acid) :: acid
++ a high temperature and pressure (300 °C and 60 atm) :: 300|high temperature|60|pressure
+A: An acid catalyst is used, at 300 °C and 60 atm.
+(f) [2] {11-8} Propene can be polymerised. Describe one repeat unit of poly(propene).
++ two carbon atoms joined by a single bond, with open bonds at each end :: single|no double|two carbon|2 carbon|ch2 ch|ch ch3
++ one CH₃ group and three hydrogen atoms attached to them :: ch3|methyl
+A: –CH2–CH(CH3)–: two carbon atoms joined by a single bond, with one CH3 group and three hydrogen atoms attached, and a bond going out at each end.
+(g) [2] {11-4} Calculate the volume of oxygen, in cm³, needed to burn 50 cm³ of propene completely. All volumes are measured at r.t.p. The equation is 2C₃H₆ + 9O₂ → 6CO₂ + 6H₂O.
+= 225
+U: cm³
++ 2 volumes of C₃H₆ need 9 volumes of O₂
++ 50 × 9 ÷ 2 = 225 cm³
+
+== igcse-t11/2 | From ethanol to a fruity smell
+> Ethanol can be made by fermentation, or from ethene and steam. It can be changed into ethanoic acid, which is used to make esters.
+(a) [2] {11-6} State two conditions needed for the fermentation of aqueous glucose.
++ yeast :: yeast
++ a temperature of 25 to 35 °C, or no oxygen :: 25|30|35|oxygen|anaerobic|air
+A: Yeast is needed, at a temperature of 25 to 35 °C and without oxygen.
+(b) [3] {11-6} Give one advantage and two disadvantages of making ethanol by fermentation instead of from ethene.
++ advantage: it uses a renewable raw material (sugar from plants), or a lower temperature and pressure (less energy) :: renewable|less energy|low temperature|lower temperature|sugar|plants
++ disadvantage: it is slow, or a batch process :: slow|batch|takes a long|longer
++ disadvantage: the ethanol is not pure and must be distilled, or a lot of farmland is needed :: pure|distil|land|dilute
+A: Fermentation uses a renewable raw material, sugar from plants. However, it is slow, and the ethanol is not pure, so it must be separated by fractional distillation.
+(c) [2] {11-7} Name a reagent that changes ethanol into ethanoic acid, and describe the colour change.
++ acidified (aqueous) potassium manganate(VII) :: manganate|kmno4|permanganate
++ purple to colourless :: purple & colourless
+A: Acidified aqueous potassium manganate(VII) is used. It turns from purple to colourless.
+> Ethanoic acid reacts with methanol, CH₃OH, when it is warmed with an acid catalyst. An ester forms.
+(d) [2] {11-7} Name the ester and write its structural formula.
++ methyl ethanoate :: methyl ethanoate
++ CH₃COOCH₃ :: ch3cooch3|ch3co2ch3|ch3ococh3|ch3 co2 ch3|ch3 coo ch3
+A: The ester is methyl ethanoate, CH3COOCH3.
+(e) [3] {3-3} The ester contains 48.6% carbon, 8.1% hydrogen and 43.2% oxygen by mass. Show how these data give its empirical formula. [$A_r$: H, 1; C, 12; O, 16]
++ moles: C 48.6 ÷ 12 = 4.05; H 8.1 ÷ 1 = 8.1; O 43.2 ÷ 16 = 2.7 :: 4 05|4 1|4 04 & 8 1|8 10 & 2 7|2 70
++ divide by the smallest, 2.7: 1.5 : 3 : 1 :: 1 5|smallest|2 7
++ C₃H₆O₂ :: c3h6o2
+A: C is 48.6 ÷ 12 = 4.05, H is 8.1 ÷ 1 = 8.1 and O is 43.2 ÷ 16 = 2.7. Dividing by the smallest, 2.7, gives 1.5 : 3 : 1, which is 3 : 6 : 2. The empirical formula is C3H6O2.
+(f) [2] {11-1} Another ester has the same molecular formula, C₃H₆O₂. Name it, and state the word for compounds like these two.
++ ethyl methanoate :: ethyl methanoate
++ structural isomers :: isomer
+A: It is ethyl methanoate. The two esters are structural isomers.
+
+== igcse-t11/3 | Plastic bottles, nylon and proteins
+> PET (a polyester) and nylon (a polyamide) are made by condensation polymerisation. Poly(ethene) is made by addition polymerisation.
+(a) [2] {11-8} State two differences between addition polymerisation and condensation polymerisation.
++ in condensation polymerisation a small molecule (such as water) also forms; in addition the polymer is the only product :: small molecule|water|only product
++ addition uses alkenes (monomers with a C=C bond); condensation uses monomers with two functional groups, often two different monomers :: double bond|c c|alkene|functional group|two different|two monomers|unsaturated
+A: In condensation polymerisation a small molecule such as water is made as well as the polymer, but in addition polymerisation the polymer is the only product. Addition polymerisation uses monomers with a C=C double bond, but condensation uses monomers with functional groups at each end.
+(b) [1] {11-8} Which pair of monomers makes a polyamide?
+- a dicarboxylic acid and a diol
+-* a dicarboxylic acid and a diamine
+- an alkene and a diamine
+- two different alkenes
+Y: The –COOH groups react with the –NH₂ groups to form amide links. A dicarboxylic acid and a diol make a polyester.
+(c) [2] {11-8} A molecule of poly(ethene) has a relative molecular mass of 42 000. Calculate the number of ethene molecules, C₂H₄, that joined to make it. [$A_r$: H, 1; C, 12]
+= 1500
++ $M_r$ of C₂H₄ = 28
++ 42 000 ÷ 28 = 1500
+(d) [2] {11-8} PET can be converted back into its monomers and made into new PET. Give two reasons why this is better than putting PET bottles in landfill.
++ it saves raw materials (petroleum) :: raw material|petroleum|crude oil|resource|fossil
++ plastics are non-biodegradable, so they stay in landfill for a long time and use up space :: biodegrad|decompos|break down|landfill|space|long time
+A: It saves petroleum, the raw material for new plastic. PET is non-biodegradable, so in landfill it takes up space for a very long time.
+> A protein is a natural polyamide. A student breaks a protein down into its monomers and separates them by chromatography.
+(e)(i) [1] {11-8} Name the type of monomer that proteins are made from.
++ amino acids :: amino acid
+A: Proteins are made from amino acids.
+(e)(ii) [2] {12-3} These monomers are colourless. Explain how the student can see them on the chromatogram.
++ spray it with a locating agent :: locating
++ which reacts with them to form coloured spots :: colour|visible|spots
+A: The student sprays the chromatogram with a locating agent, which makes coloured spots with the amino acids.
+(e)(iii) [2] {12-3} One spot is 6.3 cm above the baseline, and the solvent front is 10.5 cm above the baseline. Calculate the $R_f$ value of this monomer.
+= 0.6
++ $R_f$ = distance moved by the substance ÷ distance moved by the solvent
++ 6.3 ÷ 10.5 = 0.60
+
+== igcse-t12/1 | How strong is the vinegar?
+> Vinegar contains ethanoic acid. A student dilutes 25.0 cm³ of vinegar with distilled water to make 250 cm³ of solution. The student then titrates 25.0 cm³ portions of the diluted vinegar with 0.100 mol/dm³ aqueous sodium hydroxide from a burette.
+| burette reading / cm³ | rough | 1 | 2 | 3 |
+| final | 22.60 | 22.15 | 23.60 | 21.85 |
+| initial | 0.00 | 0.50 | 1.20 | 0.30 |
+$$\mathrm{CH_3COOH + NaOH \rightarrow CH_3COONa + H_2O}$$
+(a) [1] {12-1} Which apparatus is best for measuring 25.0 cm³ of vinegar?
+- beaker
+- burette
+- measuring cylinder
+-* volumetric pipette
+Y: A volumetric pipette measures one fixed volume very accurately. A burette is for adding a volume that is not known before.
+(b) [2] {12-2} Calculate the mean of the concordant titres, in cm³.
+= 21.6
+U: cm³
++ titres 1, 2 and 3 are 21.65, 22.40 and 21.55; titres 1 and 3 are concordant (within 0.20 cm³)
++ (21.65 + 21.55) ÷ 2 = 21.60 cm³
+(c)(i) [2] {12-2} Calculate the concentration of the diluted vinegar in mol/dm³.
+= 0.0864
+U: mol/dm³
++ moles of NaOH = 0.100 × 0.02160 = 0.00216, which equals the moles of CH₃COOH
++ 0.00216 ÷ 0.0250 = 0.0864 mol/dm³
+(c)(ii) [1] {12-2} Calculate the concentration of the original vinegar in mol/dm³.
+= 0.864
+U: mol/dm³
++ it was diluted 10 times, so 0.0864 × 10 = 0.864 mol/dm³
+(c)(iii) [1] {12-2} Calculate the concentration of the original vinegar in g/dm³. [$M_r$: CH₃COOH, 60]
+= 51.8
+U: g/dm³
++ 0.864 × 60 = 51.8 g/dm³
+(d) [2] {12-2} The indicator is thymolphthalein. State the colour change at the end-point.
++ colourless at the start (in acid) :: colourless
++ blue at the end-point (in alkali) :: blue
+A: It changes from colourless to blue.
+(e) [1] {12-2} The flask stands on a white tile. Explain why.
++ to see the colour change (the end-point) clearly :: see|clear|easier|visible|observ
+A: It makes the colour change easier to see.
+(f) [2] {12-2} The burette is rinsed with distilled water but not with aqueous sodium hydroxide before it is filled. Explain the effect this has on the titre.
++ the water left in the burette dilutes the sodium hydroxide :: dilut|less concentrated|lower concentration|concentration
++ so more of it is needed and the titre is too large :: larger|too large|bigger|more|too high|higher|greater
+A: Water left in the burette dilutes the sodium hydroxide, so a larger volume is needed and the titre is too large.
+
+== igcse-t12/2 | Identifying two salts
+> A student tests aqueous solutions of two salts, M and N.
+| test | result with M | result with N |
+| add a few drops of aqueous sodium hydroxide | green precipitate | no precipitate |
+| add excess aqueous sodium hydroxide and warm | green precipitate stays | gas turns damp red litmus paper blue |
+| add dilute nitric acid, then aqueous barium nitrate | white precipitate | no precipitate |
+| add dilute nitric acid, then aqueous silver nitrate | no precipitate | cream precipitate |
+(a) [2] {12-5} Identify salt M.
++ iron(II) :: iron ii|iron 2|fe2|feso4
++ sulfate :: sulfate|sulphate|feso4
+A: Salt M is iron(II) sulfate.
+(b) [2] {12-5} Identify salt N.
++ ammonium :: ammonium|nh4
++ bromide :: bromide|br
+A: Salt N is ammonium bromide.
+(c) [2] {3-1} Write the ionic equation for the formation of the green precipitate.
++ Fe²⁺ and OH⁻ give Fe(OH)₂ :: fe2|fe 2 & oh & fe oh 2|feoh2
++ balanced, with 2OH⁻ :: 2oh
+A: Fe2+ + 2OH− → Fe(OH)2
+(d) [1] {12-5} The surface of the green precipitate turns red-brown when it is left in air. Suggest why.
++ it is oxidised by oxygen in the air to iron(III) hydroxide :: oxidis|oxidiz|iron iii|fe3|oxygen|iron 3
+A: Oxygen in the air oxidises the iron(II) hydroxide to iron(III) hydroxide.
+(e) [2] {12-5} Explain why dilute nitric acid is added before the aqueous barium nitrate, and why dilute sulfuric acid cannot be used.
++ nitric acid removes carbonate ions, which would also give a white precipitate :: carbonate
++ sulfuric acid contains sulfate ions, so it would always give a white precipitate :: sulfate|sulphate
+A: The nitric acid removes any carbonate ions, which would also give a white precipitate. Sulfuric acid contains sulfate ions, so it would give a white precipitate itself.
+(f) [3] {12-5} Aqueous zinc ions and aqueous aluminium ions both give white precipitates that dissolve in excess aqueous sodium hydroxide. Describe how to tell them apart with a different reagent.
++ add aqueous ammonia, a little at first and then in excess :: ammonia
++ zinc: the white precipitate dissolves in excess, to give a colourless solution :: zinc & dissolv|soluble
++ aluminium: the white precipitate does not dissolve in excess :: alumin & not dissolve|insoluble|stays|remains|does not|doesn t
+A: Add aqueous ammonia until it is in excess. With zinc ions the white precipitate dissolves in excess to give a colourless solution. With aluminium ions the white precipitate does not dissolve in excess.
+
+== igcse-t12/3 | Which indigestion tablet is best?
+> Indigestion tablets contain a base that neutralises acid in the stomach. A student has two brands of tablet, P and Q, and dilute hydrochloric acid.
+(a) [6] {12-1} Plan an experiment to find out which tablet neutralises more acid. Include the apparatus, the measurements and how to make it a fair test.
++ crush one tablet and put it in a conical flask with water :: crush|powder|grind|conical flask|flask
++ add a few drops of a suitable indicator, such as methyl orange :: indicator|methyl orange|thymolphthalein
++ add the hydrochloric acid from a burette, with swirling :: burette
++ stop when the indicator changes colour, and record the volume of acid :: volume & chang|end point|colour
++ repeat with the other tablet: the same concentration of acid and the same volume of water :: same
++ repeat each one and take a mean; the tablet that needs the larger volume of acid neutralises more :: repeat|larger volume|greater volume|more acid|mean|average
+A: Crush one tablet of P and put it in a conical flask with water and a few drops of methyl orange. Add the hydrochloric acid from a burette and swirl until the indicator changes colour. Record the volume of acid. Do the same with one tablet of Q, using the same concentration of acid and the same volume of water. Repeat each experiment and take a mean. The tablet that needs the larger volume of acid neutralises more.
+(b) [1] {6-2} Explain why crushing the tablet makes the experiment quicker.
++ it has a larger surface area, so it reacts (or dissolves) faster :: surface area
+A: The powder has a larger surface area, so it reacts faster.
+> One tablet of P contains 0.500 g of calcium carbonate: CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂.
+(c) [3] {3-3} Calculate the volume, in cm³, of 0.200 mol/dm³ hydrochloric acid that one tablet of P neutralises. [$M_r$: CaCO₃, 100]
+= 50
+U: cm³
++ moles of CaCO₃ = 0.500 ÷ 100 = 0.00500
++ moles of HCl = 2 × 0.00500 = 0.0100
++ 0.0100 ÷ 0.200 = 0.0500 dm³ = 50.0 cm³
+(d) [1] {7-1} Some brands use magnesium hydroxide instead. Suggest one advantage for the person who takes the tablet.
++ no carbon dioxide gas is made (less burping) :: carbon dioxide|co2|gas|burp|bloat|wind
+A: It makes no carbon dioxide gas in the stomach.

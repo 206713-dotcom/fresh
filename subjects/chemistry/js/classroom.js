@@ -146,14 +146,14 @@
         <div class="cr-seg" role="group" aria-label="Stage"><button type="button" class="chip${mkStage === 'all' ? ' is-on' : ''}" data-mk="s" data-v="all">Every stage</button>${STAGE_ORDER().filter(S => all.some(m => GC.BY[m.id].stage === S)).map(S => `<button type="button" class="chip${mkStage === S.id ? ' is-on' : ''}" data-mk="s" data-v="${S.id}" style="--hue:var(--${S.id})">${S.label}</button>`).join('')}</div>
         <span class="grow"></span><button type="button" class="btn small ghost" data-mk="print">Print as a worksheet</button></div>
       <div id="mkList"><p class="cr-wait">Loading your questions…</p></div>`
-      : `<div class="panel cr-empty"><h2>Nothing here yet 🎉</h2><p>When you answer a question wrongly, anywhere on Quilio, it lands here so you can come back to it.</p><a class="btn" href="#chemistry">Go to the lectures ${ARROW}</a></div>`}</div>`;
+      : `<div class="panel cr-empty"><h2>Nothing here yet</h2><p>When you answer a question wrongly, anywhere on Quilio, it lands here so you can come back to it.</p><a class="btn" href="#chemistry">Go to the lectures ${ARROW}</a></div>`}</div>`;
     if (!all.length) return;
     const show = all.filter(m => (mkFilter === 'all' || (mkFilter === 'open') !== m.fixed) && (mkStage === 'all' || GC.BY[m.id].stage.id === mkStage));
     const items = await resolve(show.map(m => m.ref)), box = $('#mkList'); if (!box || !box.isConnected) return;
     const byL = new Map(); show.forEach((m, k) => { if (!items[k]) return; if (!byL.has(m.id)) byL.set(m.id, []); byL.get(m.id).push([m, items[k]]); });
     box.innerHTML = byL.size ? [...byL].map(([id, list]) => { const L = GC.BY[id];
       return `<section class="mk-group" style="${hue(L)}"><h2><a href="#${id}"><span class="tag">${L.stage.label} ${L.code}</span>${esc(L.title)}</a><small>${plural(list.length, 'question')}</small></h2><div class="quiz">${list.map(([m, it]) => `<div class="mk-item"><span class="mk-st ${m.fixed ? 'ok' : 'no'}">${m.fixed ? 'Fixed ✓' : m.wrongs > 1 ? `Wrong ${m.wrongs} times` : 'Wrong last time'}</span>${RV.card(it)}</div>`).join('')}</div></section>`; }).join('')
-      : `<div class="panel cr-empty"><h2>${mkFilter === 'open' ? 'All fixed 🎉' : 'Nothing to show'}</h2><p>${mkFilter === 'open' ? 'Every mistake in this view has been answered correctly since.' : 'Try another filter.'}</p></div>`;
+      : `<div class="panel cr-empty"><h2>${mkFilter === 'open' ? 'All fixed' : 'Nothing to show'}</h2><p>${mkFilter === 'open' ? 'Every mistake in this view has been answered correctly since.' : 'Try another filter.'}</p></div>`;
   }
   function printMistakes() {
     const all = mistakes().filter(m => (mkFilter === 'all' || (mkFilter === 'open') !== m.fixed) && (mkStage === 'all' || GC.BY[m.id].stage.id === mkStage));
@@ -250,7 +250,7 @@
   const sentBox = () => `<div class="hw-sent"><b>Handed in ✓</b><span>Your teacher can see your results now. You can close this page.</span></div>`;
   const codeBox = (c, copied) => HW && HW.P.sy && SYNC() ? `<div class="hw-code"><p>Backup code. You only need this if your teacher asks for it.</p><code>${esc(c)}</code><div class="hw-code-btns"><button type="button" class="btn small" data-hw="copy">Copy code</button></div></div>`
     : `<div class="hw-code hw-paste"><p class="hw-big">${copied ? '✓ Your code is copied.' : 'Copy your code with the button below.'}</p>
-      <ol class="hw-steps"><li>Go back to <b>Google Classroom</b>.</li><li>Click in the <b>answer box</b> under the question.</li><li>Press <kbd>Ctrl</kbd> + <kbd>V</kbd> (on a Mac <kbd>⌘</kbd> + <kbd>V</kbd>) to paste it.</li><li>Press <b>Turn in</b>. Done! 🎉</li></ol>
+      <ol class="hw-steps"><li>Go back to <b>Google Classroom</b>.</li><li>Click in the <b>answer box</b> under the question.</li><li>Press <kbd>Ctrl</kbd> + <kbd>V</kbd> (on a Mac <kbd>⌘</kbd> + <kbd>V</kbd>) to paste it.</li><li>Press <b>Turn in</b>. Done!</li></ol>
       <code>${esc(c)}</code><div class="hw-code-btns"><button type="button" class="btn small" data-hw="copy">${copied ? 'Copy it again' : 'Copy my code'}</button></div></div>`;
   function makeCode() {
     const { P, S, items } = HW; if (!S.anon) S.anon = rid() + rid().slice(0, 2);   // a random tag, not a name: it only stops one student's code counting twice
@@ -569,7 +569,7 @@
     return `<div class="r-stu"><h3 class="r-sub">Each student, in detail</h3><p class="sub">In the order they handed in. The codes hold no names. Press a student to open it.</p>
       ${rows.map(o => { const L = lostOf(o, items), p = pc(got(o), max), fast = med && o.s < med * 0.4, slow = med && o.s > med * 2;
         return `<details class="panel r-st"><summary><b>${esc(o.n)}</b><span class="r-pcb ${p >= 70 ? 'ok' : p >= 40 ? 'mid' : 'no'}">${p}%</span><span>${got(o)}/${max}</span><span>${mins(o.s)}${fast ? ' <em class="r-flag">very quick</em>' : slow ? ' <em class="r-flag">long</em>' : ''}</span>${late(o) ? '<em class="r-late">late</em>' : ''}<span class="r-lostn">${L.length ? `lost ${L.reduce((a, x) => a + x.m, 0)} ${L.reduce((a, x) => a + x.m, 0) === 1 ? 'mark' : 'marks'}` : 'full marks'}</span></summary>
-          ${L.length ? `<ul class="r-lost">${L.map(x => `<li>${x.h}</li>`).join('')}</ul>` : '<p class="r-note">Every mark scored. 🎉</p>'}
+          ${L.length ? `<ul class="r-lost">${L.map(x => `<li>${x.h}</li>`).join('')}</ul>` : '<p class="r-note">Every mark scored.</p>'}
           <p class="r-note">Handed in ${new Date(o.f * 60000).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · time taken ${mins(o.s)}${med ? ` (class median ${mins(med)})` : ''}.</p></details>`; }).join('')}</div>`;
   }
   function evalHtml(S, items, Q, max, got, late, med) {
@@ -808,30 +808,6 @@ Any questions, just reply to this email.` });
 
 
   /* =====================================================================
-     "ARE YOU A TEACHER?" NUDGE on the start screen
-     ===================================================================== */
-  function nudge() {
-    const old = $('.t-nudge'); if (old) old.remove(); $$('.start-top .tool[href="#teach"]').forEach(b => b.classList.remove('is-nudge'));
-    const h = location.hash.slice(1); if (h && h !== 'start') return;
-    const snooze = store.get('gc.tnudge', 0); if (snooze === 'done' || Date.now() < snooze) return;
-    const btn = $('.start-top .tool[href="#teach"]'), top = btn && btn.closest('.start-top'); if (!btn || !btn.offsetParent) return;
-    if (html.classList.contains('intro') || (window.GCIntro && window.GCIntro.playing) || $('.rv') || $('.lt-pop') || $('.tut') || $('#science-loading:not([hidden])')) { if (++nudgeTries < 40) nudgeLater(2500); return; }
-    const r = btn.getBoundingClientRect(), R = top.getBoundingClientRect(), W = Math.min(290, R.width - 24), left = Math.max(12, r.right - R.left - W);
-    const n = document.createElement('div'); n.className = 't-nudge'; n.setAttribute('role', 'dialog'); n.setAttribute('aria-label', 'For teachers');
-    const tip = Math.max(10, Math.min(W - 24, W - (r.left + r.width / 2 - R.left - left) - 7));
-    n.style.cssText = `left:${left}px;top:${r.bottom - R.top + 14}px;width:${W}px;--tip:${tip}px`;
-    n.innerHTML = `<button type="button" class="x" aria-label="Close" data-n="x">×</button><span class="k">Are you a teacher?</span><b>Set homework in 2 minutes 👩‍🏫</b>
-      <p>Pick lectures, send one link through Google Classroom, and see the whole class's results question by question, without names. Free, no sign-up.</p>
-      <div class="row"><a class="go" href="#teach" data-n="go">Try it now ${ARROW}</a><button type="button" class="later" data-n="later">Not now</button></div>`;
-    top.appendChild(n); btn.classList.add('is-nudge');
-    n.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; const a = b.dataset.n;
-      store.set('gc.tnudge', a === 'go' ? 'done' : Date.now() + (a === 'x' ? 3 : 1) * 86400000); n.remove(); btn.classList.remove('is-nudge'); });
-  }
-  let nudgeT = 0, nudgeTries = 0; const nudgeLater = ms => { clearTimeout(nudgeT); nudgeT = setTimeout(nudge, ms); };
-  window.addEventListener('gc-view', () => { const n = $('.t-nudge'); if (n && location.hash.slice(1) && location.hash.slice(1) !== 'start') n.remove(); nudgeLater(2600); });
-  window.addEventListener('gc-intro-done', () => nudgeLater(2600)); window.addEventListener('resize', () => { if ($('.t-nudge')) nudgeLater(200); }); nudgeLater(3200);
-
-  /* =====================================================================
      THE TEACHER TUTORIAL
      ===================================================================== */
   const ui = s => `<span class="ui">${s}</span>`, uil = s => `<span class="ui l">${s}</span>`;
@@ -910,7 +886,7 @@ Any questions, just reply to this email.` });
       <li><b>Can a student cheat?</b> Codes are checked, and hand-edited ones are rejected, but this is not exam security. A student could ask a friend for answers or redo the homework on another device. Use it for homework and practice, not for tests that count.</li>
       <li><b>Can I change a homework after sending it?</b> No: make a new link. The old one keeps working.</li>
       <li><b>Which questions are there?</b> Every Quilio lecture has exam-style questions in the Cambridge style, plus the Level Test questions, from KS3 to A Level.</li></ul>
-      <p class="lead" style="margin-top:16px">You are ready. Close this tour and start with step 1. 🎉</p>` }
+      <p class="lead" style="margin-top:16px">You are ready. Close this tour and start with step 1.</p>` }
   ];
   // without the hand-in service: homework goes out as a Classroom Question, and one paste brings back the whole class
   if (!SYNC()) {
@@ -938,7 +914,7 @@ Any questions, just reply to this email.` });
       <li><b>Forget everything</b> on Class results deletes the pasted codes from this browser. The codes are still on Classroom.</li>
       <li><b>Can a student cheat?</b> Codes are checked, and hand-edited ones are rejected, but this is not exam security. Use it for homework and practice, not for tests that count.</li>
       <li><b>Can I change a homework after sending it?</b> No: make a new link. The old one keeps working.</li></ul>
-      <p class="lead" style="margin-top:14px">You are ready. Close this tour and start with step 1. 🎉</p>` });
+      <p class="lead" style="margin-top:14px">You are ready. Close this tour and start with step 1.</p>` });
   }
   // anonymous homework (Nov 2026): no names anywhere. Students hand in a code without a name; the report shows Student 1, 2, 3…
   {
@@ -952,7 +928,7 @@ Any questions, just reply to this email.` });
       <li><b>Where is the data?</b> Only on each student's device, in the codes on Google Classroom, and in your browser after you paste them. Quilio has no server and no database.</li>
       <li><b>Are students named?</b> No. The codes contain no names, so the report shows Student 1, Student 2… in the order they handed in. Classroom itself still shows you who typed which code, if you need it.</li>
       <li><b>Can I change a homework after sending it?</b> No: make a new link. The old one keeps working.</li></ul>
-      <p class="lead" style="margin-top:14px">You are ready. Close this tour and start with step 1. 🎉</p>` });
+      <p class="lead" style="margin-top:14px">You are ready. Close this tour and start with step 1.</p>` });
   }
   // with the results hand-in switched on, the tour explains the teacher code instead of collecting codes by hand
   if (SYNC()) {
@@ -974,7 +950,7 @@ Any questions, just reply to this email.` });
       <li><b>Can a student cheat?</b> Results are checked, but this is not exam security: a student could ask a friend or redo it on another device. Use it for homework and practice, not for tests that count.</li>
       <li><b>Can I change a homework after sending it?</b> No: make a new link. The old one keeps working and stays in your class list.</li>
       <li><b>Which questions are there?</b> Every Quilio lecture has exam-style questions in the Cambridge style, plus the Level Test questions, from KS3 to A Level.</li></ul>
-      <p class="lead" style="margin-top:14px">You are ready. Close this tour and start with step 0. 🎉</p>` });
+      <p class="lead" style="margin-top:14px">You are ready. Close this tour and start with step 0.</p>` });
     swap('Reading the results', { t: 'Reading the results', show: '.t-open', h: `<h3>Reading the results</h3><ol class="do"><li>Open ${uil('2 · Class results')} and type your teacher code. You see <b>Hello, your name</b> and a box for each class.</li><li>Inside each class is every homework you set, newest first, with how many handed in and the class average.</li><li>Press a homework. Its report opens. Press ${ui('← All my classes')} to go back, and ${ui('↻ Refresh')} to fetch new hand-ins.</li></ol>
       <h4>What the report shows, top to bottom</h4><ul class="tips"><li><b>Cards</b>: how many handed in, the class average, the typical time, how many were late.</li><li><b>Reteach first</b>: the lectures the class found hardest.</li><li><b>The grid</b>: ✓ right · a letter = the wrong option chosen · 1/3 = some marks · 👁 = looked at the answer first.</li><li><b>Each student</b>: press a name to see every mark they lost: the option they chose, the number they wrote, or the mark-scheme points they missed, with their written answer.</li><li><b>Question by question</b>: how the class answered each one.</li><li><b>Overall class evaluation</b>: a summary, who needs support, the common mistakes, and suggested next steps, with a button to set a follow-up on the questions below 60%.</li></ul>` });
   }
@@ -1020,7 +996,7 @@ Any questions, just reply to this email.` });
         <li><b>Where is the data?</b> Your homework list is in your browser. Each student's answers stay on their own device, and their report reaches you as a screenshot on Classroom. Quilio has no server and no database.</li>
         <li><b>Can a student cheat?</b> Random order stops “what's number 5?”, but a screenshot can be edited and friends can still talk about a question. Use it for homework and practice, not for tests that count.</li>
         <li><b>Can I change a homework after sending it?</b> No: make a new link. The old one keeps working.</li></ul>
-        <p class="lead" style="margin-top:14px">You are ready. Close this tour and start with step 1. 🎉</p>` }
+        <p class="lead" style="margin-top:14px">You are ready. Close this tour and start with step 1.</p>` }
     ].filter(Boolean);
     TUT.splice(0, TUT.length, ...NEW);
   }

@@ -1,0 +1,16 @@
+.experiment-box{margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.experiment-box h3{margin:0 0 10px;font-size:16px}.experiment-box p{font-size:12px;line-height:1.65;color:var(--muted)}
+.experiment-kicker{font:10px/1.5 monospace;letter-spacing:1.8px;color:var(--gold);margin-bottom:8px}
+.experiment-actions{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.experiment-actions button{flex:1;min-width:80px;border:1px solid var(--line);border-radius:7px;padding:9px 10px;background:transparent;color:var(--text);font-family:inherit;font-size:11px;line-height:1.4;cursor:pointer}
+.experiment-actions button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan);background:color-mix(in srgb,var(--cyan) 8%,transparent)}
+.experiment-actions button:disabled{opacity:.4;cursor:wait}
+.experiment-box label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}.experiment-box label:has(input[type=checkbox]){display:flex;align-items:center;gap:9px}
+.experiment-box input[type=range]{width:100%;margin:8px 0}.experiment-box output{float:right;color:var(--cyan);font-family:monospace}
+.experiment-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.experiment-pair article{min-width:0}.experiment-pair canvas{width:100%;height:auto;border-radius:6px;background:#080e18}.experiment-pair strong{display:block;font-size:12px;margin:7px 0}.experiment-pair small{display:block;color:var(--muted);font:10px/1.6 monospace;overflow-wrap:anywhere}
+.experiment-deltas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.experiment-deltas div{padding:10px;border-radius:6px;background:color-mix(in srgb,var(--cyan) 5%,transparent)}.experiment-deltas span{display:block;font-size:10px;color:var(--muted)}.experiment-deltas b{display:block;margin-top:4px;font:15px/1.4 monospace;color:var(--cyan)}
+.experiment-box details{margin:10px 0}.experiment-box summary{cursor:pointer;color:var(--text);font-size:12px}.experiment-box select{width:100%;margin-top:7px}
+.experiment-clock{font:12px/1.8 monospace;color:var(--cyan);padding:9px 0;white-space:normal}
+@media(max-width:760px){.experiment-box{padding:14px}.experiment-actions button{min-width:72px}}
+#pyramid-panel > details{grid-column:1/-1}
+@media(min-width:761px){.inspector:has(.instrument-guide[open] #muon-comparison){width:410px}#muon-comparison{padding:13px}.inspector:has(.instrument-guide[open] #muon-comparison) .experiment-pair small{font-size:10px;line-height:1.6}}

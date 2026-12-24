@@ -1,0 +1,223 @@
+# 2 | AS | Communication
+
+== 2.1a | Networks: models and topologies | Who serves whom, and how the machines are joined. (Syllabus 2.1, first part)
+S: Networks share data and devices. Their design is a choice of size, model, shape and the media that carry the signal.
+<<<
+## LAN and WAN
+| | LAN | WAN |
+| **Area** | one building or site | cities, countries |
+| **Owned by** | the organisation | links rented from telecoms companies |
+| **Speed** | high | usually lower |
+| **Errors, security** | fewer errors, easier to secure | more errors, more risk |
+**Why network?** share files, printers and software, communicate, back up centrally, control access.
+
+## Client-server and peer-to-peer
+| | Client-server | Peer-to-peer |
+| **Roles** | server provides services; clients ask for them | every computer is equal and shares its own files |
+| **For** | central security, backup and updates | cheap, easy to set up, no single point of failure |
+| **Against** | cost of server and staff; if the server fails, services stop | hard to secure and back up; slows down when others use your files |
+| **Suits** | schools, companies | homes, very small offices |
+!def Thin client | A client that relies on the server for most of its processing and storage.
+!def Thick client | A client that does most of its own processing and can work without the server.
+
+## Topologies
+!fig topologies | Four ways to connect devices.
+| Topology | How packets travel | For and against |
+| **Bus** | along one shared cable, seen by all; only the addressed device keeps them | cheap; collisions, and one break stops all |
+| **Star** | through a central switch, sent only to the right device | few collisions, one cable can fail; if the switch fails, all stop |
+| **Mesh** | by many possible routes, each node passes data on | very reliable, private links; a lot of cable |
+| **Hybrid** | mixes of the above | fits each part of a site; complex |
+
+## Cloud computing
+!def Cloud computing | Using storage, software or processing on remote servers through the internet.
+**Public** cloud is shared by many customers of a provider. **Private** cloud is used by one organisation only.
+**Benefits:** reach files anywhere, no servers to buy, easy to grow, provider makes backups. **Drawbacks:** needs a connection, continuing cost, trust in the provider's security.
+
+## Case: three organisations, three choices
+| | Needs | A sensible choice |
+| a family | share a printer and films | peer-to-peer |
+| a secondary school | logins, backups, software on every PC | client-server, star |
+| a company with offices in six countries | shared files anywhere | WAN with cloud servers |
+
+## Thin or thick client?
+A library has 40 catalogue screens that only search. **Thin** clients are cheap, easy to manage and hold no data. An animation studio needs **thick** clients, since each artist's computer must do heavy work even if the network is slow.
+
+## Cloud: the questions to ask
+Who can read our data? In which country is it kept? What if the connection fails? What happens if the price rises, or we want to leave?
+>>>
+W: The model (client-server) is about roles. The topology (star) is about connections. A star network can use either model.
+W: In a star, a cable fault affects one device. In a bus, a break in the main cable affects everyone.
+W: Cloud storage is still a physical disk, in someone else's building.
+M: Benefit of client-server :: **centralised** management of **security and backup**
+M: Star topology packet :: goes to the **switch**, which sends it **only to the destination device**
+M: Thin client :: **processing is done by the server**, so it depends on the connection
+C: Which topology has several paths between devices, so one failure rarely matters? | bus | star | *mesh | client-server | Data can take another route.
+C: A hospital wants patient data kept on servers used by no one else. Which fits best? | public cloud | *private cloud | peer-to-peer | bus | Only one organisation uses it.
+C: What happens in a star network when one computer's cable is cut? | the network stops | *only that computer is cut off | the switch fails | collisions rise | Each device has its own cable.
+C: Which is a drawback of peer-to-peer for a large company? | one broken server stops the whole network | *security and backup must be managed on every machine | one point of failure | it needs a thin client | Nothing is central.
+C: Which topology uses one shared main cable? | star | mesh | *bus | ring of switches | All devices hear every transmission.
+C: How many cables link 5 devices in a full mesh? | 5 | 20 | 25 | *10 | 5 × 4 ÷ 2.
+C: Which is an advantage of client-server? | no server is needed | *backups are done in one place | it is the cheapest for two computers | every user manages security | Files are kept centrally.
+C: What is a hybrid topology? | a network with no cables | two servers | *a mix of two or more topologies | a very slow network | For example, star networks joined by a bus.
+C: What is a public cloud? | a server in one school only | a free WiFi point | *services used by many customers over the internet | a type of topology | The provider owns the hardware.
+Q: [4] A school with 300 computers is choosing a network model. Justify the choice of client-server.
++ central server holds files and accounts :: central server|on a server|central
++ users log on at any computer with their own access rights :: log on|log in|account|access rights|password
++ backup is done in one place :: backup|back up|backed up
++ software and updates installed from the server :: update|install
++ peer-to-peer would be hard to manage at this size :: peer|each machine|hard to manage
+A: Files and user accounts are held on a central server, so students can log in at any computer and see only what their access rights allow. Backup is done in one place and updates are installed from the server. With 300 machines, peer-to-peer would be very hard to manage and secure.
+Q: [4] A bank is deciding whether to move its customer records from its own servers to a public cloud. Give two benefits and two risks.
++ no need to buy or maintain hardware :: maintain|buy|hardware
++ storage can grow or access from anywhere :: grow|scale|anywhere|expand
++ data held by another company, security or privacy :: another company|provider|privacy|security|hack
++ needs a connection, or laws on where data is kept :: connection|internet|law|country
+A: The bank would not have to buy and maintain hardware, and storage could grow quickly when needed. However, private data would be held by another company, which may be hacked. If the internet connection fails, staff could not reach the records, and the law may not allow the data to leave the country.
+
+== 2.1b | Media, hardware and Ethernet | Cables, waves and boxes, and how to avoid talking at the same time. (Syllabus 2.1, second part)
+S: Data travels as electricity, light or radio waves. LAN hardware directs it, and Ethernet has rules for what to do when two devices send at once.
+<<<
+## Transmission media
+| Medium | Signal | For | Against |
+| **Copper cable** (twisted pair, coaxial) | electrical | cheap, easy to install | interference, weakens over distance |
+| **Fibre-optic cable** | light | very high bandwidth, long distance, no interference, hard to tap | expensive, hard to join |
+| **Radio (WiFi)** | radio waves | mobile, passes through walls | interference, less secure |
+| **Microwave** | microwaves | high bandwidth, no cable | needs line of sight |
+| **Satellite** | microwaves to orbit | reaches remote places | delay, cost, weather |
+**Wired:** faster, more reliable, safer. **Wireless:** mobile, easy to add devices, no cables to lay.
+
+## LAN hardware
+| Device | What it does |
+| **Switch** | connects devices and sends each packet only to its destination |
+| **Server** | provides files, printing, email or web pages |
+| **NIC** | network interface card: connects a device by cable and holds its MAC address |
+| **WNIC** | the wireless version |
+| **WAP** | wireless access point: lets wireless devices join a wired network |
+| **Bridge** | joins two LANs that use the same protocol |
+| **Repeater** | boosts a weakened signal so it can go further |
+| **Router** | joins different networks and sends packets on by IP address |
+A router can also give out private IP addresses, translate between private and public addresses, and act as a firewall.
+
+## Ethernet and collisions
+**Ethernet** is the usual standard for wired LANs. On a shared cable, two devices may transmit at once: a **collision**.
+!def CSMA/CD | Carrier sense multiple access with collision detection: devices listen before sending, and detect collisions while sending.
+!flow CSMA/CD | listen: is the cable busy? | if free, transmit | keep checking the voltage for a collision | collision: stop and send a jam signal | wait a random time | try again
+The **random** wait matters: with the same wait they would collide again.
+Collision **avoidance** is used in wireless networks, where a device cannot hear well while it transmits: it waits, and may ask permission before sending.
+
+## Worked example: tracing CSMA/CD
+| Time | Station A | Station B |
+| 1 | listens: quiet | listens: quiet |
+| 2 | starts to send | starts to send |
+| 3 | detects a collision, sends a jam signal | the same |
+| 4 | waits a random 3 units | waits a random 7 units |
+| 5 | listens: quiet, sends | still waiting |
+| 6 | finished | listens: busy, waits, then sends |
+The wait is **random** so that they do not collide again and again. With switches, each cable has only two devices, so collisions hardly occur.
+
+## Which device? Four short stories
+- "Join two buildings that use different protocols": **gateway**.
+- "Give each PC in a room its own link": **switch**.
+- "The signal is too weak after 90 m": **repeater**.
+- "Send traffic from our LAN to the internet": **router**.
+>>>
+W: A switch works inside a network, by MAC address. A router joins networks, by IP address.
+W: A repeater strengthens a signal. It does not choose where to send it.
+W: The wait after a collision is random, not fixed.
+M: Benefit of fibre-optic cable :: **high bandwidth** and **no electrical interference**
+M: Role of a router :: **forwards packets** between **different networks** using the **IP address**
+M: CSMA/CD after a collision :: devices **stop**, wait a **random time**, then **transmit again**
+C: Which device lets laptops join a wired network by radio? | repeater | bridge | *WAP | NIC | It is the wireless access point.
+C: Which medium suits a link between two hilltop masts with a clear view of each other? | copper | *microwave | fibre | bus cable | It needs line of sight.
+C: What does a device do first under CSMA/CD? | sends a jam signal | waits a random time | *checks whether the cable is free | asks the router | Carrier sense comes first.
+C: Which stores a MAC address? | a repeater | *a NIC | a coaxial cable | a URL | It identifies the device on the LAN.
+C: Which cable is not affected by electrical interference? | twisted pair | *fibre-optic | coaxial | all copper cable | It carries light.
+C: Why is the waiting time after a collision random? | so the router has time to restart before the next frame | to let the router restart | to check the MAC address | *so the two stations are unlikely to try at the same moment | Equal waits would cause a new collision.
+C: Which device sends a frame only to the port of its destination? | hub | repeater | modem | *switch | It keeps a table of MAC addresses.
+C: Which medium suits a ship far from land? | twisted pair | infrared | Bluetooth | *satellite | It covers areas with no cables or masts.
+C: What does a router use to choose a path? | MAC addresses only | the file name | *IP addresses | the colour of the cable | It looks in its routing table.
+Q: [4] Explain how CSMA/CD deals with two computers that transmit at the same time.
++ collision is detected, by a change in voltage :: collision|voltage
++ both stop transmitting, or send a jam signal :: stop|jam
++ each waits a random time :: random
++ then listens again and retransmits if the cable is free :: again|retransmit|resend
+A: While sending, each computer checks the voltage on the cable, so the collision is detected. Both stop and a jam signal is sent. Each waits a random time, so they are unlikely to clash again. It then listens and, if the cable is free, transmits again.
+Q: [4] A company is connecting two office blocks that are 800 m apart. Justify the use of fibre-optic cable rather than copper twisted pair.
++ signal travels far with little loss, copper needs repeaters after about 100 m :: loss|weaken|repeater|attenuat
++ greater bandwidth :: bandwidth|faster|more data
++ no interference from electricity or lightning :: interference
++ harder to tap :: tap|secure|intercept
+A: In copper the signal weakens after about 100 m, so repeaters would be needed. Fibre carries light with little loss over this distance. It has a much greater bandwidth, is not affected by electrical interference between the buildings and is harder to tap.
+
+== 2.1c | The internet, IP addresses and streaming | How a name typed into a browser becomes a page. (Syllabus 2.1, third part)
+S: The internet is a network of networks. IP addresses identify devices, the DNS turns names into addresses, and bit streaming delivers media as it plays.
+<<<
+## Internet and World Wide Web
+!def Internet | A worldwide network of interconnected networks that use the TCP/IP protocols.
+!def World Wide Web (WWW) | A collection of linked web pages and other resources reached over the internet using HTTP.
+Email and games use the internet without using the web.
+**Hardware:** a **modem** converts between digital data and the signals on a telephone line. The **PSTN** is the public telephone network. A **dedicated line** is a private, permanent connection: faster, more secure, dearer. The **cell phone network** gives mobile access.
+
+## IP addresses
+| | IPv4 | IPv6 |
+| **Size** | 32 bits | 128 bits |
+| **Written** | four denary numbers 0 to 255: 192.168.0.14 | eight groups of hex: 2001:db8:0:0:0:0:0:1 |
+| **Why** | about 4.3 billion addresses, not enough | far more addresses |
+In IPv6, one run of zero groups can be written as **::**.
+| Pair | Difference |
+| **Public** | unique on the internet, given by the internet service provider |
+| **Private** | used inside a LAN, not seen on the internet, so harder to attack |
+| **Static** | never changes: servers, printers |
+| **Dynamic** | given each time a device connects, and may change |
+
+## Subnetting
+!def Subnetting | Dividing a network into smaller networks by using part of the address as a network identifier and the rest as a host identifier.
+**Why:** less traffic in each part, better security, easier management, addresses used more efficiently.
+
+## From URL to page
+!def Uniform resource locator (URL) | The address of a resource on the web: protocol, domain name, path and file name.
+!def Domain name service (DNS) | A system of servers that finds the IP address that matches a domain name.
+!flow Opening a web page | the browser takes the domain name from the URL | it asks a DNS server | the server looks it up, or asks another DNS server | the IP address is returned | the browser asks that web server for the page | the page is sent and shown
+
+## Bit streaming
+!def Bit streaming | Sending media as a continuous flow of bits, so that it can be played before the whole file has arrived.
+Data goes first into a **buffer**, and is played from there. **On-demand:** a stored file, which can be paused or rewound. **Real-time:** a live event sent as it happens.
+The connection must be at least as fast as the **bit rate** of the media, or the buffer empties and the film stops.
+
+## Worked example: a subnet
+A school has 192.168.10.0 with the mask 255.255.255.0. The first three groups name the network and the last names the device. It can have 254 devices, since .0 is the network itself and .255 is for messages to everyone.
+Split into two subnets with the mask 255.255.255.128: one for staff (.1 to .126) and one for students (.129 to .254). Traffic of one group stays out of the other.
+
+## Worked example: how much must be buffered?
+A film of 600 s is encoded at 5 Mbps, and the line gives 4 Mbps. Total data = 3000 Mb. In the 600 s of viewing, only 2400 Mb arrives. So **600 Mb** must arrive first, which takes 150 s.
+
+## Static or dynamic?
+A web server keeps the **same** address, so people can find it. A phone gets a **new** one each time it joins, so a few addresses serve many users.
+>>>
+W: The web is not the internet. The web is one service that uses it.
+W: A private address is not secret. It just cannot be reached directly from the internet.
+W: DNS returns an IP address. It does not return the web page.
+M: Role of the DNS :: **looks up** the **IP address** for a **domain name**
+M: Why a buffer is used in streaming :: stores data **ahead of playback**, so delays **do not interrupt** the video
+M: Benefit of subnetting :: **reduces traffic** on each part and **improves security**
+C: Which is a valid IPv4 address? | 192.168.1.300 | *10.0.45.7 | 2001:db8::1 | 172.16.5 | Four numbers from 0 to 255.
+C: Which device most needs a static public address? | a phone | a home laptop | *a web server | a games console | Others must always find it at the same address.
+C: A film is encoded at 5 Mbps and the connection gives 3 Mbps. What happens? | it plays normally | *it stops while the buffer refills | the colours change | the DNS fails | Data arrives more slowly than it is played.
+C: Who can pause and rewind? | a viewer of a real-time stream | *a viewer of an on-demand stream | neither | only the server | The whole file is stored on the server.
+C: A film needs 4 Mbps for 300 s and the line gives 3 Mbps. How much data must be buffered first? | 1200 Mb | *300 Mb | 900 Mb | 100 Mb | 1200 − 900.
+C: How many bits does an IPv6 address have? | *128 | 32 | 64 | 48 | It is written as eight groups of hexadecimal.
+C: Which address could belong to a home computer behind a router? | 8.8.8.300 | *192.168.1.14 | 256.1.1.1 | 192.168.1 | It is in a private range.
+C: What does the DNS do? | stores web pages | encrypts messages | *gives the IP address for a domain name | gives out MAC addresses | People remember names and computers use numbers.
+C: Which part of https://www.example.org/faq is the domain name? | https | /faq | :// | *www.example.org | The rest gives the protocol and the file.
+Q: [4] Describe how the address of a web page typed by a user is used to find the page.
++ browser takes the domain name from the URL :: domain name
++ sends it to a DNS server :: DNS
++ DNS finds and returns the IP address, asking other servers if needed :: IP address
++ browser sends a request to the web server at that address, which sends the page :: web server|request
+A: The browser takes the domain name from the URL and sends it to a DNS server. The DNS server looks up the matching IP address, asking another DNS server if it does not have it, and returns it. The browser then sends a request to the web server at that address, which sends back the page.
+Q: [4] Compare real-time bit streaming with on-demand bit streaming.
++ on-demand: stored on a server first :: stored|server|recorded before|already recorded
++ can be paused or replayed :: pause|rewind|replay
++ real-time: sent as it happens, from a camera :: as it happens|live|camera
++ both use a buffer :: buffer
+A: On-demand video is already recorded and stored on a server, so a user can start it at any time, pause and rewind. Real-time video comes from a camera as it happens, so it cannot be paused in the same way. Both are held in a buffer to hide delays in the connection.

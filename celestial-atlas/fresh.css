@@ -1,0 +1,8 @@
+/* Only on Fresh: where Fresh's floating buttons (Freshly, GIS Points, Game) stand, above the strip of controls
+   along the bottom of the atlas. --fresh-lift is read by freshly.js. */
+body { --fresh-lift: 184px; }
+body .gisp-floating { bottom: 200px; }
+/* On phones and tablets every view but the Solar System overview has text where the buttons stand. */
+@media (max-width: 1300px) {
+  body:has(#app:not([data-scene=solar]), #app.portraits) :is(.gisp-floating, [data-fresh-float=game], #freshly-root) { display: none !important; }
+}

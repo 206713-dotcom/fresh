@@ -330,6 +330,24 @@ Some summaries give a list of words to choose from. These words are often **not*
 - Decide the part of speech first. Here the gap needs an adjective, which removes every noun and verb in the box.
 - There are more words in the box than gaps.
 - A summary may cover only one part of the passage: use its first line to find which part.
+## Sentence endings
+In one more kind of completion you get the first half of each sentence and a list of lettered endings. You choose the ending that makes the sentence **true according to the passage**. There are more endings than sentences.
+- The first halves follow the order of the passage. The endings do not.
+- Read the first half, find the place, and say how you would finish it. Then look at the endings.
+- Several endings will fit the grammar. Only one fits the passage.
+| Bamboo rots quickly … | Fits the grammar? | True in the passage? |
+| A because it is a kind of grass. | yes | no: being a grass is why it regrows after cutting |
+| B unless it has been treated. | yes | yes: "Untreated bamboo rots within a few years" |
+| C when it is used to build with. | yes | no: builders have used it for centuries |
+!def sentence endings | a task where you match the first half of a sentence to the ending that makes it true according to the passage
+!warn An ending can be true in the passage and still be wrong, because it belongs to a different first half.
+## Labelling a diagram
+Sometimes the gaps are **labels on a drawing**: a machine, a building or a natural process described in one part of the passage. It is completion with a picture. The same word limit applies.
+- Follow the **arrows** and the numbers on the drawing. They show which part of the passage to read, and in what order.
+- Find the sentence for each part with **place words**: *at the base*, *above*, *through*, *between*, *connected to*.
+- The labels usually describe one or two paragraphs only, so scan for the name of the machine or process first.
+!def diagram label completion | a completion task where you copy words from the passage onto the labels of a drawing
+!warn Leave out words the drawing already prints, such as "water" beside "______ water".
 ## Checking your answer
 - Count the words against the limit.
 - Read the whole sentence: singular or plural, and article, must fit.
@@ -351,6 +369,7 @@ M: Choose by part of speech from a box :: "light, strong and ______" needs an ad
 C: [1] Passage: "some species add almost a metre in a single day". Instruction: ONE WORD AND/OR A NUMBER. Sentence: "Certain kinds of bamboo can grow nearly a ______ per day." | *metre | a metre | single day | almost a metre | "a" is already printed before the gap, so only "metre" fits the sentence and the one-word limit.
 C: [1] Passage: "Builders in parts of Asia have used it for scaffolding for centuries because it is light and strong for its weight." Instruction: NO MORE THAN TWO WORDS. Sentence: "Bamboo suits this purpose because it is strong and ______." | heavy | weight | *light | very light weight | The gap needs an adjective beside "strong", and the passage gives "light". "Weight" is a noun and "heavy" is the opposite of what the passage says.
 C: [1] The instruction says "Choose NO MORE THAN TWO WORDS from the passage". The passage has "untreated bamboo". Which answer is acceptable? | bamboo that is untreated | raw bamboo | the untreated bamboo | *untreated bamboo | The answer must use the passage's own words and stay within two words. The others are too long or use a word that is not in the passage.
+C: [1] Using the bamboo passage, which ending completes this sentence correctly? "Builders have used bamboo for scaffolding ______" | because it grows back after it is cut. | *because it weighs little but does not break easily. | because it is not affected by moisture. | because it is stronger than steel. | The passage says "because it is light and strong for its weight". It does grow back after cutting, but that is not why builders use it, moisture is its main weakness, and it is never said to be stronger than steel.
 C: [1] A summary comes with a box of twelve words and has six gaps. Which statement is correct? | Every word in the box must be used | *The words in the box may be synonyms of words in the passage | The words in the box are always copied from the passage | Each gap can take two words from the box | Words in a box are often synonyms or a different form, and there are more words than gaps, so some are not used.
 Q: [2] The instruction is NO MORE THAN TWO WORDS. The passage says "soak the stems in a salt solution". The question is: "Before drying, producers place the stems in a ______." A student writes "a salt solution". Explain why this is marked wrong, and say how the answer should be written.
 + "a salt solution" is three words, more than the limit allows :: three|3 words|over the|exceed|too many

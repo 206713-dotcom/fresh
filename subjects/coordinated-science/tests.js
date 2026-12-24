@@ -1,5 +1,6 @@
 // Tests for IGCSE Coordinated Science: a short level test that says where to start, and timed tests built from chosen topics.
 // No hints or marks until the end, then every answer is explained. History is kept in this browser.
+import {art, pageHead} from './art.js?v=2';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const inline = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 const KEY = 'fresh:coordsci:tests:v1';
@@ -52,41 +53,40 @@ function menu() {
   const NAMES = {bio: 'Biology', chem: 'Chemistry', phys: 'Physics'};
   const paper = p => T.filter(t => t.strand === p).map(t => `<label class="ts-topic"><input type="checkbox" data-topic="${esc(t.id)}" ${setup.topics.has(t.id) ? 'checked' : ''}><span><strong>${esc(t.id)}</strong> ${esc(t.title)}</span><small>${qs(t).length}</small></label>`).join('');
   const total = T.filter(t => setup.topics.has(t.id)).reduce((n, t) => n + qs(t).length, 0);
-  return `<header class="topic-head"><p class="crumbs"><a href="#/">Coordinated Science</a><span>Tests</span></p>
-    <div class="topic-title"><span class="topic-emoji big" aria-hidden="true">⏱</span><div><h1>Tests</h1><p>Find your level, or build a timed test from the topics you have learned. No hints until the end; then every answer is explained.</p></div></div></header>
+  return `<div class="page">${pageHead({crumbs: [['Tests']], h: 'Tests', p: 'Find your level, or build a timed test. No hints until the end, then every answer is explained.', pic: art('tests')})}
   <div class="ts-grid">
-    <section class="card ts-card ts-level">
-      <p class="eyebrow">About 20 minutes</p><h2>Level test</h2>
+    <section class="card panel ts-card ts-level">
+      <p class="kicker">About 20 minutes</p><h2>Level test</h2>
       <p>${T.length} questions, one from every topic across biology, chemistry and physics. At the end you see which topics are secure and where to start.</p>
-      <button class="btn btn-sun" type="button" data-start="level">Start the level test →</button>
+      <button class="btn" type="button" data-start="level">Start the level test</button>
     </section>
-    <section class="card ts-card">
-      <p class="eyebrow">Build your own</p><h2>Timed test</h2>
+    <section class="card panel ts-card">
+      <p class="kicker">Build your own</p><h2>Timed test</h2>
       <div class="ts-quick"><button type="button" class="chip-btn" data-all="bio">Biology</button><button type="button" class="chip-btn" data-all="chem">Chemistry</button><button type="button" class="chip-btn" data-all="phys">Physics</button><button type="button" class="chip-btn" data-all="all">Everything</button></div>
-      <div class="ts-topics">${Object.entries(NAMES).map(([k, v]) => `<p class="side-head">${v}</p>${paper(k)}`).join('')}</div>
+      <div class="ts-topics">${Object.entries(NAMES).map(([k, v]) => `<h3 class="s-${k}">${v}</h3><div>${paper(k)}</div>`).join('')}</div>
       <div class="tool-inputs">
         <label>Questions<select data-set="n">${[10, 20, 30, 40].map(n => `<option ${n === setup.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         <label>Time<select data-set="mins">${[[0, 'No limit'], [10, '10 min'], [25, '25 min'], [40, '40 min'], [60, '60 min']].map(([v, l]) => `<option value="${v}" ${v === setup.mins ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       </div>
       <p class="fine">${total} questions available in the topics you chose.</p>
-      <button class="btn" type="button" data-start="timed" ${total ? '' : 'disabled'}>Start the test →</button>
+      <button class="btn" type="button" data-start="timed" ${total ? '' : 'disabled'}>Start the test</button>
     </section>
   </div>
-  ${hist.length ? `<section class="card ts-hist"><h2>Your recent tests</h2><ul>${hist.map(h => `<li><span>${esc(h.kind === 'level' ? 'Level test' : 'Timed test')} · ${esc(new Date(h.at).toLocaleDateString())}</span><strong>${h.score}/${h.of}</strong><span class="meter"><span style="width:${Math.round(h.score / h.of * 100)}%"></span></span></li>`).join('')}</ul></section>` : ''}`;
+  ${hist.length ? `<section class="card panel ts-hist"><h2>Your recent tests</h2><ul>${hist.map(h => `<li><span>${esc(h.kind === 'level' ? 'Level test' : 'Timed test')} · ${esc(new Date(h.at).toLocaleDateString())}</span><strong>${h.score}/${h.of}</strong><span class="meter"><span style="width:${Math.round(h.score / h.of * 100)}%"></span></span></li>`).join('')}</ul></section>` : ''}</div>`;
 }
 
 function question() {
   const it = st.items[st.at], q = it.q, topic = T.find(t => t.id === it.t), pick = st.answers[st.at];
-  return `<section class="card quiz ts-live">
+  return `<div class="page"><section class="card panel quiz ts-live">
     <div class="quiz-top"><span class="chip s-${topic.strand}">${esc(topic.id)} · ${esc(topic.title)}</span><span>Question ${st.at + 1} of ${st.items.length}</span>${st.mins ? '<span class="ts-clock" id="ts-clock" aria-live="off"></span>' : ''}</div>
-    <div class="dots" aria-hidden="true">${st.items.map((_, k) => `<i class="${st.answers[k] != null ? 'past' : ''} ${k === st.at ? 'now' : ''}"></i>`).join('')}</div>
-    <h2>${inline(q.q).replace(/\n/g, '<br>')}</h2>${q.code ? `<figure class="code"><figcaption>data</figcaption><pre><code>${esc(q.code)}</code></pre></figure>` : ''}
+    <div class="dots" aria-label="${st.answers.filter(a => a != null).length} of ${st.items.length} answered" role="img">${st.items.map((_, k) => `<i class="${st.answers[k] != null ? 'past' : ''} ${k === st.at ? 'now' : ''}"></i>`).join('')}</div>
+    <h2 class="q-text">${inline(q.q).replace(/\n/g, '<br>')}</h2>${q.code ? `<figure class="code"><figcaption>data</figcaption><pre><code>${esc(q.code)}</code></pre></figure>` : ''}
     <div class="options" role="radiogroup">${q.options.map((o, k) => `<button type="button" role="radio" aria-checked="${pick === k}" class="option ${pick === k ? 'picked' : ''}" data-ans="${k}"><span class="letter">${'ABCD'[k]}</span><span>${inline(o)}</span></button>`).join('')}</div>
-    <div class="row"><button class="btn btn-quiet" type="button" data-move="-1" ${st.at ? '' : 'disabled'}>← Back</button>
-      ${st.at < st.items.length - 1 ? '<button class="btn" type="button" data-move="1">Next →</button>' : ''}
-      <button class="btn ${st.at === st.items.length - 1 ? '' : 'btn-quiet'}" type="button" data-finish>Finish and mark</button></div>
+    <div class="row"><button class="btn ghost" type="button" data-move="-1" ${st.at ? '' : 'disabled'}>Back</button>
+      ${st.at < st.items.length - 1 ? '<button class="btn" type="button" data-move="1">Next</button>' : ''}
+      <button class="btn ${st.at === st.items.length - 1 ? '' : 'ghost'}" type="button" data-finish>Finish and mark</button></div>
     <p class="fine">${st.answers.filter(a => a != null).length} of ${st.items.length} answered. You can go back and change answers until you finish.</p>
-  </section>`;
+  </section></div>`;
 }
 
 function results() {
@@ -98,21 +98,21 @@ function results() {
   const advice = st.kind === 'level'
     ? (weak.length ? `Start with <a href="#/topic/${esc(weak[0].t.id)}">${esc(weak[0].t.id)}: ${esc(weak[0].t.title)}</a>, then work through the other topics marked to review.` : 'You answered something right in every topic. Move on to timed tests and the written questions.')
     : (weak.length ? `Review ${weak.map(r => `<a href="#/topic/${esc(r.t.id)}/learn">${esc(r.t.title)}</a>`).join(', ')} and then test them again.` : 'No weak topics in this test. Try the written questions for exam-style answers.');
-  return `<section class="card ts-result">
-    <p class="eyebrow">${st.kind === 'level' ? 'Level test' : 'Timed test'} · marked</p>
+  return `<div class="page"><section class="card panel ts-result">
+    <p class="kicker">${st.kind === 'level' ? 'Level test' : 'Timed test'} · marked</p>
     <div class="ts-score"><div class="ring" style="--p:${pct}"><div><strong>${pct}%</strong><small>${score}/${st.items.length}</small></div></div>
       <div><h2>${pct >= 80 ? 'Strong result.' : pct >= 55 ? 'Good base. A few gaps to close.' : 'Plenty to work on, and now you know where.'}</h2><p>${advice}</p></div></div>
     <h3>By topic</h3>
     <ul class="ts-bytopic">${rows.map(r => `<li class="${r.p < .6 ? 'weak' : ''}"><a href="#/topic/${esc(r.t.id)}">${esc(r.t.id)}. ${esc(r.t.title)}</a><span class="meter"><span style="width:${Math.round(r.p * 100)}%"></span></span><strong>${r.right}/${r.of}</strong>${r.p < .6 ? '<em>review</em>' : ''}</li>`).join('')}</ul>
-    <div class="row"><button class="btn" type="button" data-again>Another test</button><button class="btn btn-quiet" type="button" data-menu>All tests</button></div>
+    <div class="row"><button class="btn" type="button" data-again>Another test</button><button class="btn ghost" type="button" data-menu>All tests</button></div>
   </section>
   <h2 class="ts-h">Every answer, explained</h2>
-  ${st.items.map((it, k) => { const a = st.answers[k], ok = a === it.q.correct; return `<details class="card ts-review ${ok ? 'ok' : 'no'}" ${ok ? '' : 'open'}>
+  ${st.items.map((it, k) => { const a = st.answers[k], ok = a === it.q.correct; return `<details class="card panel ts-review ${ok ? 'ok' : 'no'}" ${ok ? '' : 'open'}>
     <summary><span class="ts-mark">${ok ? '✓' : a == null ? '–' : '✗'}</span> <span>${k + 1}. ${inline(it.q.q.split('\n')[0])}</span></summary>
     ${it.q.code ? `<figure class="code"><figcaption>data</figcaption><pre><code>${esc(it.q.code)}</code></pre></figure>` : ''}
     <p>${a == null ? 'Not answered.' : `Your answer: <strong>${'ABCD'[a]}</strong> ${inline(it.q.options[a])}`}</p>
     ${ok ? '' : `<p>Correct answer: <strong>${'ABCD'[it.q.correct]}</strong> ${inline(it.q.options[it.q.correct])}</p>`}
-    <div class="feedback ${ok ? 'good' : 'hint'}">${inline(it.q.why)}</div></details>`; }).join('')}`;
+    <div class="feedback ${ok ? 'good' : 'hint'}">${inline(it.q.why)}</div></details>`; }).join('')}</div>`;
 }
 
 function start(kind) {

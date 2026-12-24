@@ -1,5 +1,5 @@
 // Fresh Biology · drawn diagrams for topic 1, Characteristics and classification of living organisms.
-import {T, N, H, L, A, pill, rad, lin, svg, f, nucG, mitoG, chlG, orgDefs, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, pill, rad, lin, svg, f, nucG, mitoG, chlG, orgDefs, INK, LEAD, NOTE, ACC} from './kit.js?v=2';
 
 /* ---------- organisms, drawn in local coordinates about (0, 0) ---------- */
 const g = (x, y, s, body, flip = false) => `<g transform="translate(${f(x)} ${f(y)}) scale(${flip ? -s : s} ${s})">${body}</g>`;

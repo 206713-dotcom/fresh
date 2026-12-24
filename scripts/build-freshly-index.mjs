@@ -89,7 +89,7 @@ const cards = [...home.matchAll(/<li class="card (\w+)"[^>]*?(?:data-aliases="([
   .map(m => ({ group: m[1], aliases: (m[2] || '').split('|').filter(Boolean), url: m[3], code: m[4], name: decode(m[5]).trim(), desc: decode(m[6]).trim(), label: decode(m[7]).trim() }));
 if (cards.length < 13) throw new Error('index.html: expected 13 subject cards, found ' + cards.length);
 const GROUP = { technology: 'Maths & technology', science: 'Sciences', humanities: 'English & humanities', business: 'Business & economics' };
-const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Coordinated Science': 'coordinated-science', 'GCSE PE': 'physical-education', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Music': 'music', 'Economics': 'economics', 'Business': 'business', 'Chinese': 'mandarin', 'IELTS': 'ielts', 'Design and Technology Graphics Product': 'dt-graphics' };
+const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Coordinated Science': 'coordinated-science', 'GCSE PE': 'physical-education', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Music': 'music', 'Drama': 'drama', 'Economics': 'economics', 'Business': 'business', 'Chinese': 'mandarin', 'IELTS': 'ielts', 'Design and Technology Graphics Product': 'dt-graphics' };
 // Extra facts per subject the homepage card does not carry: the site's own name, where its pages live (to know "this page"),
 // more names students use, and the levels or tiers it covers.
 const SITE = {
@@ -105,9 +105,10 @@ const SITE = {
   python: { site: 'PyQuest', prefix: ['subjects/pyquest/', 'subjects/python.html'], aka: ['python', 'pyquest', 'coding', 'programming', 'code', 'code lab'], levels: 'Python lessons, challenges and a browser-based Code Lab.' },
   'design-and-technology': { site: 'Blueprint', prefix: ['subjects/design-and-technology/'], aka: ['dt', 'd&t', 'd and t', 'design and technology', 'design technology', 'design tech', 'blueprint', 'rm revise', 'resistant materials', 'product design', '0445'], levels: 'Cambridge IGCSE 0445: the 2027 exam (Resistant Materials) or 2028–30 (Materials), chosen with the exam-year switch in the top bar.' },
   geography: { site: 'Fresh Geography', prefix: ['subjects/geography.html'], aka: ['geography', 'geog', 'geo', '0460'] },
-  history: { site: 'The Gallery', prefix: ['subjects/history.html'], aka: ['history', 'hist', 'the gallery', '0470'] },
+  history: { site: 'History', prefix: ['subjects/history.html'], aka: ['history', 'hist', 'the gallery', '0470'] },
   sociology: { site: 'Fresh Sociology', prefix: ['subjects/sociology/', 'subjects/sociology.html'], aka: ['sociology', 'soc', 'socio', 'fresh sociology', '0495', '9699'], levels: 'KS3, IGCSE 0495, AS and A Level (9699), chosen with the stage tabs.' },
   music: { site: 'Score Room', prefix: ['subjects/music/'], aka: ['music', 'igcse music', 'score room', 'listening', 'notation', 'composing', '0410'], levels: 'Cambridge IGCSE Music 0410: notation and theory chapters, a listening lab, exam-style practice and a score writer.' },
+  drama: { site: 'Drama', prefix: ['subjects/drama/'], aka: ['drama', 'igcse drama', 'theatre', 'acting', 'devising', '0411'], levels: 'Cambridge IGCSE Drama 0411: the elements of drama, performance, staging and design, devising, the written exam and the coursework.' },
   economics: { site: 'EcBiz Economics', prefix: ['subjects/economics/', 'subjects/economics.html', 'subjects/economics-games.html'], aka: ['economics', 'econ', 'econs', 'eco', 'ecbiz economics', '0455'] },
   sat: { site: 'Fresh SAT', prefix: ['subjects/sat/'], aka: ['sat', 'digital sat', 'college board', 'bluebook', 'sat prep', 'test prep'], levels: 'The Digital SAT: Reading and Writing, and Math.' },
   mandarin: { site: 'Xinyu', prefix: ['subjects/mandarin/', 'subjects/mandarin.html'], aka: ['chinese', 'mandarin', 'mandarin chinese', 'xinyu', 'first language chinese', 'chinese as a second language', 'second language chinese', '0509', '0523', '0547'], levels: 'Cambridge IGCSE First Language Chinese 0509, Chinese as a Second Language 0523 and Mandarin Chinese 0547, Year 9 to Year 11, chosen on the start screen.' },
@@ -138,6 +139,7 @@ const ROUTER = {
   'design-and-technology': ['subjects/design-and-technology/site/app.js', 'subjects/design-and-technology/site/practise.js', 'subjects/design-and-technology/site/revise.js', 'subjects/design-and-technology/site/mock.js', 'subjects/design-and-technology/index.html'],
   physics: ['subjects/physics/js/app.js', 'subjects/physics/index.html'],
   music: ['subjects/music/app.js', 'subjects/music/index.html'],
+  drama: ['subjects/drama/js/app.js', 'subjects/drama/index.html'],
 };
 const routerText = {};
 for (const [k, files] of Object.entries(ROUTER)) routerText[k] = files.map(read).join('\n');
@@ -253,6 +255,16 @@ feature('design-and-technology', 'films', 'Films', D + '#films', 'Short narrated
 feature('design-and-technology', 'lab', 'Workshop', D + '#lab', 'Hands-on tools: sketching, projection, materials, joints, mechanisms, electronics and more.', 'Tap Workshop and pick a tool.');
 feature('design-and-technology', 'progress', 'Me', D + '#me', 'Your progress, syllabus checklist, challenge, leaderboard, shop and profile.', 'Tap Me.');
 feature('design-and-technology', 'search', 'Search', D + '#search', 'Search lessons, terms, questions and notes.', 'Press the Search button in the menu, or Ctrl+K or / on a keyboard.');
+// Drama
+const DM = 'subjects/drama/index.html';
+feature('drama', 'lessons', 'Lessons', DM + '#drama', 'Forty lessons in syllabus order, from structure and voice to lighting, devising and the written exam.', 'Open Drama and pick a part, then a topic, then a lesson. Each ends in Check yourself.');
+feature('drama', 'practice', 'Practice extracts', DM + '#extracts', 'Two original scenes with numbered lines and notes for actors, directors and designers.', 'Open Extracts, choose a scene, and tap a line to add your own note.');
+feature('drama', 'progress', 'Notebook', DM + '#notebook', 'Your notes on your two extracts and your devised piece, kept on this device.', 'Open Notebook, fill in a box, and try the Section C questions beside it.');
+feature('drama', 'mock', 'Mock papers', DM + '#mocks', 'Two full 80-mark written papers with a timer, model answers and bands.', 'Open Mock papers and choose a paper. You can pause it and come back.');
+feature('drama', 'models', 'Diagrams and tools', DM + '#diagrams', 'Light a stage, mix a storm, change the staging and move the actors.', 'Open Diagrams and choose a tool.');
+feature('drama', 'practice', 'Rehearse a part', DM + '#rehearse', 'Play a character in one of the two scenes while your device reads everybody else and waits for your lines.', 'Open Rehearse a part, choose a character and press Start. Say your line, then tap Said it.');
+feature('drama', 'flashcards', 'Flashcards', DM + '#flashcards', 'Every drama term as a card. The ones you miss come back sooner.', 'Open Flashcards and tap a card to see its meaning.');
+
 // Music (Score Room): the pages along its top bar
 const MU = 'subjects/music/index.html';
 feature('music', 'lessons', 'Chapters', MU + '#home', 'Revision chapters for theory, listening and set knowledge, starting with staff notation and clefs.', 'Open Chapters and pick a chapter. Each has notes you can hear and questions with explanations.');
@@ -292,7 +304,7 @@ feature('english-language', 'lab', 'Reading Lab', 'subjects/english-reading-lab.
 feature('english-language', 'mistakes', 'Mistake Notebook', 'subjects/english-mistake-notebook.html', 'Save mistakes and track how you fixed them.', 'Open the Mistake Notebook.');
 feature('english-literature', 'lessons', 'English Study Desk', 'english-study-desk/index.html', 'Worked examples, quizzes, exam guides and revision downloads for Literature in English 0475.', 'Open the Study Desk.');
 feature('geography', 'lessons', 'Geography', 'subjects/geography.html', 'Revision notes and quick practice for landscapes, populations and human activity.', 'Open Geography, read a topic, try the quick practice and mark it complete.');
-feature('history', 'lessons', 'The Gallery (History)', 'subjects/history.html', 'History exhibitions, topics, skills, practice, quizzes and mock papers.', 'Open The Gallery and pick an exhibition or topic.');
+feature('history', 'lessons', 'History', 'subjects/history.html', 'History topics and lessons, practice papers, quiz, flashcards, timelines and mock exams.', 'Open History and pick a topic, then a lesson.');
 
 // Biology's investigations and DT's mock papers become searchable items too (below).
 
@@ -363,6 +375,9 @@ const faqs = [
   { id: 'space', k: 'space', q: 'What is Since 1958: Beyond?', kw: 'space since 1958 beyond nasa moon mars voyager 3d planets solar system galaxies',
     a: 'Since 1958: Beyond is an interactive 3D tour of NASA’s history: every machine left on the Moon, on Mars and in deep space, placed where it really is today.',
     links: [['Since 1958: Beyond', 'since-1958/index.html']] },
+  { id: 'atlas', k: 'atlas', q: 'What is Celestial Atlas?', kw: 'celestial atlas astronomy planets stars galaxies black hole rocket moon phases seasons orbits redshift hubble space physics lessons',
+    a: 'Celestial Atlas is a 3D astronomy site: explore the planets, stars and galaxies, fly a rocket to the Moon, and take short lessons with quizzes for the space topics in IGCSE and A Level Physics.',
+    links: [['Celestial Atlas', 'celestial-atlas/index.html'], ['Space physics lessons', 'celestial-atlas/index.html#learn']] },
 ];
 
 /* ---------- 5. searchable content: lessons and key terms ---------- */
@@ -433,6 +448,20 @@ for (const f of readdirSync(join(ROOT, 'subjects/sociology/src')).filter(f => f.
   }
 }
 
+// Drama: tree.json lessons, plus the !def terms in src/*.txt
+const drIds = new Set();
+for (const st of json('subjects/drama/data/tree.json').stages) for (const t of st.topics) {
+  add('P', 'drama', `${st.label} topic ${t.n}: ${t.title}`, `${t.lectures.length} lessons.`, `${DM}#${st.hash}-t${t.n}`);
+  for (const l of t.lectures) { drIds.add(l.id); add('L', 'drama', l.title, l.blurb, `${DM}#${l.id}`); }
+}
+for (const f of readdirSync(join(ROOT, 'subjects/drama/src')).filter(f => f.endsWith('.txt')).sort()) {
+  let les = null;
+  for (const line of read('subjects/drama/src/' + f).split(/\r?\n/)) {
+    const h = /^== (\S+)/.exec(line); if (h) { les = drIds.has(h[1]) ? h[1] : null; continue; }
+    const d = les && /^!def ([^|]+)\|(.+)$/.exec(line); if (d) add('T', 'drama', d[1].trim(), d[2].trim(), `${DM}#${les}`, 130);
+  }
+}
+
 // Design & Technology (Blueprint): lessons, key words, glossary and mock papers
 const DT_UNITS = ['design', 'systems', 'materials', 'making'];
 const dtLessonIds = new Set();
@@ -459,6 +488,7 @@ const pages = [
   ['contacts', 'About Us & Contacts', 'contacts.html', 'The team and subject contacts.'],
   ['science', 'Fresh Science hub', 'subjects/science.html', 'Fresh Biology, Quilio Chemistry and Twistor Physics in one place.'],
   ['space', 'Since 1958: Beyond', 'since-1958/index.html', 'An interactive 3D tour of NASA’s machines on the Moon, Mars and in deep space.'],
+  ['atlas', 'Celestial Atlas', 'celestial-atlas/index.html', 'Planets, stars and galaxies in 3D, with IGCSE and A Level space physics lessons.'],
 ].map(([id, name, url, desc]) => { if (!has(url)) throw new Error('page missing: ' + url); return { id, name, url, desc }; });
 
 for (const s of subjects) if (s.example && !items.some(x => x[1] === s.id && plain(x[2]).toLowerCase().includes(s.example))) throw new Error(`example "${s.example}" is not among ${s.id}'s items`);

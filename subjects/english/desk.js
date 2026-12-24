@@ -1,25 +1,26 @@
 /* Practice Desk (subjects/english/desk.html): original practice for every question part of Cambridge IGCSE First
-   Language English 0500 (2027–2029), from desk-bank.mjs. Routes: #  ·  #p/<part>  ·  #t/<task>
+   Language English 0500 (2027–2029), from desk-bank.mjs. Routes: #  ·  #p/<part>  ·  #t/<task>  (each on its own page)
    Write an answer, Check it (word count, the points it seems to make, copied wording, quotations checked against the
    text, facts about the writing), then mark it yourself against the mark scheme or the levels, and compare the model.
    Saved in this browser only, under "fresh-english-0500:" (the Language Studio's prefix):
      draft:<id>     the answer (text; for a task in parts, JSON {parts: [...]})
      own-mark:<id>  "score/max", the last mark given      review:<id>  "1" once marked (the Fresh Planner ticks from it)
      submitted:<id> {task, answer, submittedAt, mark}, the answer as last marked (the Planner reads it too)
-     desk-marks     {id: [[score, max, time], …]}         last-practice  the last task opened */
-import { TASKS, PARTS, LEVELS, texts } from './desk-bank.mjs?v=1';
-import { countWords, pointsFound, keptWords, copiedRuns, quotations, writingFacts } from './desk-mark.mjs?v=1';
+     desk-marks     {id: [[score, max, time], …]}         last-practice  the last task opened (last-open: lesson or task) */
+import { TASKS, PARTS, LEVELS, texts } from './desk-bank.mjs?v=2';
+import { countWords, pointsFound, keptWords, copiedRuns, quotations, writingFacts } from './desk-mark.mjs?v=2';
 
 const PRE = 'fresh-english-0500:';
+const S = window.Studio;   // site.js: the bar, and the drawing of each question part (the same everywhere)
 const root = document.getElementById('dk');
 const get = (k) => { try { return localStorage.getItem(PRE + k); } catch { return null; } };
 const put = (k, v) => { try { if (v == null) localStorage.removeItem(PRE + k); else localStorage.setItem(PRE + k, v); return true; } catch { return false; } };
 const json = (k, d) => { try { return JSON.parse(get(k)) ?? d; } catch { return d; } };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const paras = (s) => String(s || '').split(/\n\s*\n/).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
-const italics = (s) => esc(s).replace(/\*([^*]+)\*/g, '<i>$1</i>');
-const PAPER = { 1: 'Paper 1 · Reading', 2: 'Paper 2 · Directed writing and composition' };
-const PAPER_BLURB = { 1: '2 hours · 80 marks · Text A, Text B and Text C', 2: '2 hours · 80 marks · directed writing and one composition' };
+const italics = (s) => esc(s).replace(/\*([^*]+)\*/g, '<i>$1</i>').replace(/ (?=\((?:i|ii|iii)\) )/g, '<br>');   // (i), (ii), (iii) each on a line
+const PAPER = { 1: 'Paper 1', 2: 'Paper 2' };
+const partName = (p) => (/^Q/.test(p.q) ? p.q : p.name);
 
 const partOf = (t) => PARTS.find((p) => p.id === t.part);
 const tasksOf = (p) => TASKS.filter((t) => t.part === p.id);
@@ -27,6 +28,14 @@ const srcKeys = (t) => t.texts || (t.text ? [t.text] : []);
 const source = (t) => srcKeys(t).map((k) => texts[k].body).join('\n\n');
 const title = (t) => t.title || (t.text ? texts[t.text].title : t.texts ? `${texts[t.texts[0]].title.replace(/:.*$/, '')} · ${texts[t.texts[1]].title}` : t.prompt.replace(/\s*\[\d+\]\s*$/, ''));
 const maxOf = (t) => (t.parts ? t.parts.reduce((n, p) => n + p.m, 0) : t.levels.reduce((n, k) => n + LEVELS[k].max, 0));
+// what a task card says before it is started: the kind of text, or the form to write in
+const FORMS = { letter: 'Write a letter', speech: 'Write a speech', report: 'Write a report', article: 'Write an article', journal: 'Write a journal entry', news: 'Write a newspaper report', interview: 'Write an interview' };
+const about = (t) => {
+  if (t.form) return FORMS[t.form];
+  if (t.text) { const k = texts[t.text].kind.replace(/^Text \w · /, ''); return k[0].toUpperCase() + k.slice(1); }
+  return t.texts ? 'Two texts' : /opening/i.test(t.modelNote || '') ? 'With a model opening' : 'With a full model answer';
+};
+const sameText = (t) => { const k = srcKeys(t).join(); return k ? TASKS.filter((x) => x !== t && srcKeys(x).join() === k) : []; };
 const minutes = (t) => t.minutes || partOf(t).minutes;
 const range = (s) => { const [lo, hi = lo] = String(s).split('–').map(Number); return [lo, hi]; };
 const marks = () => json('desk-marks', {}) || {};
@@ -56,28 +65,40 @@ function draftOf(t) {
 function status(t) {
   const m = lastMark(t.id) || (get('own-mark:' + t.id) || '').split('/').map(Number);
   if (m && m.length >= 2 && Number.isFinite(m[0])) return { kind: 'marked', text: `Marked ${m[0]}/${m[1]}` };
+  if (get('review:' + t.id) === '1') return { kind: 'marked', text: 'Marked' };
   const d = draftOf(t);
   if ((d.text || '').trim() || (d.parts || []).some((x) => x.trim())) return { kind: 'draft', text: 'Draft saved' };
-  return { kind: 'new', text: `${maxOf(t)} marks · ${minutes(t)} min` };
+  return { kind: 'new', text: t.warmup ? `${maxOf(t)} marks · ${minutes(t)} min` : about(t) };
 }
 
-/* ---------------- home ---------------- */
-function home(focus) {
-  const done = TASKS.filter((t) => status(t).kind === 'marked').length;
-  const old = oldDrafts();
-  root.innerHTML = `<header class="xt-head"><p class="xt-kicker">Cambridge IGCSE First Language English 0500 · 2027–2029</p>
-    <h1>Practice Desk</h1>
-    <p>Original exam-style tasks for every question part, each with its own text. Write your answer, check it, mark it yourself against the mark scheme or the levels, then compare it with a model answer. <b>${done} of ${TASKS.length} tasks marked.</b></p></header>
-    <ol class="dk-how" aria-label="How a task works"><li><b>Write</b>Timed if you like. Your draft is kept in this browser.</li><li><b>Check</b>Word count, the points you seem to make, copied wording, quotations.</li><li><b>Mark</b>Against the mark scheme or the levels, honestly.</li><li><b>Compare</b>With a model answer and its mark scheme.</li></ol>
-    ${[1, 2].map((n) => `<section class="xt-paper" id="paper-${n}"><div class="xt-ptop"><h2>${PAPER[n]}</h2><span>${PAPER_BLURB[n]}</span></div>
-      ${PARTS.filter((p) => p.paper === n).map((p) => `<div class="dk-part" id="part-${p.id}"><div class="dk-phead"><span class="dk-q">${esc(p.q)}</span><h3>${esc(p.name)}</h3><span class="dk-meta">${p.marks} marks · ${p.minutes} min · ${esc(p.on)}</span><a class="dk-les" href="technique.html#l/${esc(p.lesson)}">Lesson</a></div>
-        <div class="xt-grid dk-grid">${tasksOf(p).map((t, i) => { const s = status(t); return `<a class="xt-card dk-card is-${s.kind}" href="#t/${esc(t.id)}"><span class="dk-num">${t.warmup ? '★' : i + 1}</span><b>${esc(title(t))}</b><small>${esc(s.text)}</small></a>`; }).join('')}</div></div>`).join('')}</section>`).join('')}
-    ${old.length ? `<details class="dk-old"><summary>Your drafts from the old Practice Desk (${old.length})</summary><p>The Practice Desk used to have thousands of machine-made tasks; they were replaced by the tasks above. Your writing for them is still here. Download it, or delete it when you no longer need it.</p>
+/* ---------------- the desk: every question part ---------------- */
+function home() {
+  const old = oldDrafts(), last = TASKS.find((t) => t.id === get('last-practice')), going = last && status(last).kind === 'draft' ? last : null;
+  const count = (p) => tasksOf(p).filter((t) => status(t).kind === 'marked').length;
+  document.body.classList.remove('dk-task');
+  root.className = 'page'; root.dataset.part = 'p1q4';
+  root.innerHTML = `${S.crumbs(['Practice Desk'])}
+    <header class="page-head has-qa">${S.band(['typewriter', 'Dear Editor,'])}<h1 tabindex="-1">Practice Desk</h1><p>Exam-style tasks for every question. Write your answer, check it, mark it against the mark scheme, then compare it with a model answer.</p></header>
+    ${going ? `<div class="resume panel"><div><p class="kicker">Carry on where you stopped</p><b>${PAPER[partOf(going).paper]} ${esc(partName(partOf(going)))} · ${esc(title(going))}</b></div><a class="btn" href="#t/${esc(going.id)}">Open task ${S.svg(S.ICON.go)}</a></div>` : ''}
+    ${[1, 2].map((n) => `<h2 class="group" id="paper-${n}">${S.PAPERS[n].title}</h2><div class="ps-topics">${PARTS.filter((p) => p.paper === n).map((p) => `<a class="ps-topic panel" data-part="${p.id}" href="#p/${p.id}">${S.pic(S.topic(p.id).art)}<span class="ps-n">${esc(S.topic(p.id).q)}</span><b>${esc(p.name)}</b><small>${p.marks} marks · ${count(p)} of ${tasksOf(p).length} tasks marked</small></a>`).join('')}</div>`).join('')}
+    ${old.length ? `<details class="panel fold dk-old"><summary>Your drafts from the old Practice Desk (${old.length})</summary><p>The Practice Desk used to have thousands of machine-made tasks; they were replaced by the tasks above. Your writing for them is still here. Download it, or delete it when you no longer need it.</p>
       ${old.map(([k, v]) => `<div class="dk-oldone"><b>${esc(k)}</b><pre>${esc(v)}</pre></div>`).join('')}
-      <p class="dk-row"><button type="button" class="xt-btn ghost" data-old-dl>Download them all</button><button type="button" class="xt-btn ghost" data-old-rm>Delete them all</button></p></details>` : ''}`;
+      <p class="dk-row"><button type="button" class="btn ghost" data-old-dl>Download them all</button><button type="button" class="btn ghost" data-old-rm>Delete them all</button></p></details>` : ''}`;
   root.querySelector('[data-old-dl]')?.addEventListener('click', () => download('old-practice-drafts.txt', old.map(([k, v]) => `${k}\n\n${v}`).join('\n\n----------\n\n')));
   root.querySelector('[data-old-rm]')?.addEventListener('click', (e) => { if (!confirm('Delete these old drafts from this browser? This cannot be undone.')) return; old.forEach(([k]) => put('draft:' + k, null)); e.target.closest('details').remove(); });
-  if (focus) document.getElementById('part-' + focus)?.scrollIntoView();
+}
+
+/* ---------------- a question part: its tasks ---------------- */
+function part(p) {
+  const parts = PARTS, k = parts.indexOf(p), prev = parts[k - 1], next = parts[k + 1], q = S.topic(p.id).q;
+  document.body.classList.remove('dk-task');
+  root.className = 'page'; root.dataset.part = p.id;
+  const step = (x, word, cls = '') => (x ? `<a class="${cls}" href="#p/${x.id}"><small>${word}</small><b>${esc(S.topic(x.id).q)} · ${esc(x.name)}</b></a>` : '<span></span>');
+  root.innerHTML = `${S.crumbs(['Practice Desk', '#'], [`${PAPER[p.paper]} ${q}`])}
+    <header class="page-head has-qa">${S.band(S.topic(p.id).art)}<p class="kicker">${PAPER[p.paper]} · ${esc(q)} · ${p.marks} marks · ${p.minutes} minutes</p><h1 tabindex="-1">${esc(p.name)}</h1><p>${esc(p.look)}</p><p class="hm-row">${S.chip('Learn how first', `english/technique.html#q/${p.id}`)}</p></header>
+    <div class="tasks">${tasksOf(p).map((t, i) => { const s = status(t); return `<a class="task panel is-${s.kind}" href="#t/${esc(t.id)}"><i>${t.warmup ? '★' : i + 1}</i><span><b>${esc(title(t))}</b><small>${esc(s.text)}</small></span></a>`; }).join('')}</div>
+    <ol class="flow panel pad" aria-label="How a task works"><li><b>Write</b><p>Timed if you like. Your draft is kept in this browser.</p></li><li><b>Check</b><p>Word count, the points you seem to make, copied wording, quotations.</p></li><li><b>Mark</b><p>Against the mark scheme or the levels, honestly.</p></li><li><b>Compare</b><p>With a model answer and its mark scheme.</p></li></ol>
+    <nav class="lect-nav" aria-label="Other questions">${step(prev, 'Previous question')}${step(next, 'Next question', 'is-next')}</nav>`;
 }
 function oldDrafts() {
   const out = [];
@@ -96,41 +117,43 @@ function textBlock(k, numbered) {
 function task(t) {
   const p = partOf(t), list = tasksOf(p), k = list.indexOf(t), d = draftOf(t), s = status(t);
   put('last-practice', t.id);
+  document.body.classList.add('dk-task');
   const all = TASKS, at = all.indexOf(t), next = all[at + 1], prev = all[at - 1];
-  const keys = srcKeys(t), numbered = keys.length === 1;
-  root.innerHTML = `<div class="xt-lesson dk-lesson">
-    <aside class="xt-rail dk-rail" aria-label="Question parts"><h4><a href="#">Practice Desk</a></h4>
-      ${PARTS.map((q) => (q.paper === 2 && q === PARTS.find((x) => x.paper === 2) ? '<p class="dk-rp">Paper 2</p>' : q === PARTS[0] ? '<p class="dk-rp">Paper 1</p>' : '') + (q === p
-        ? `<a class="is-on" href="#p/${esc(q.id)}" aria-current="true"><span>${esc(q.q)}</span><span>${esc(q.name)}</span></a>${list.map((x, i) => `<a class="dk-sub${x === t ? ' is-here' : ''}${status(x).kind === 'marked' ? ' is-done' : ''}" href="#t/${esc(x.id)}"${x === t ? ' aria-current="page"' : ''}><span>${x.warmup ? '★' : i + 1}</span><span>${esc(title(x))}</span></a>`).join('')}`
-        : `<a href="#t/${esc(tasksOf(q)[0].id)}"><span>${esc(q.q)}</span><span>${esc(q.name)}</span></a>`)).join('')}</aside>
-    <article class="dk-body">
-      <header class="xt-lhead"><p class="xt-kicker">${esc(PAPER[p.paper])} · ${esc(p.q)} ${esc(p.name)}${t.warmup ? '' : ` · task ${k + 1} of ${list.filter((x) => !x.warmup).length}`}</p><h1 tabindex="-1">${esc(title(t))}</h1>
-        <p class="xt-chips"><span>${maxOf(t)} marks</span><span>${minutes(t)} minutes</span>${t.target ? `<span>${t.target[0] ? `About ${t.target[0]}–${t.target[1]}` : `No more than ${t.target[1]}`} words</span>` : ''}${s.kind === 'marked' ? `<span class="is-ok">${esc(s.text)}</span>` : ''}</p></header>
-      <section class="dk-look"><h2>First look</h2><p>${esc(p.look)}</p><ol>${p.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
-        <p class="dk-row"><a href="technique.html#l/${esc(p.lesson)}">The ${esc(p.q)} lesson in Exam technique →</a></p></section>
+  const keys = srcKeys(t), numbered = keys.length === 1, same = sameText(t);
+  S.put('last-open', 't/' + t.id);
+  root.className = 'lecture is-task'; root.dataset.part = p.id;
+  const q = S.topic(p.id).q;
+  root.innerHTML = `<aside class="rail side" aria-label="Tasks for ${esc(q)}"><div class="rail-box"><h4>${PAPER[p.paper]} · ${esc(q)} tasks</h4>
+      ${list.map((x, i) => `<a class="${x === t ? 'is-on' : ''}${status(x).kind === 'marked' ? ' is-done' : ''}" href="#t/${esc(x.id)}"${x === t ? ' aria-current="page"' : ''}><b>${x.warmup ? '★' : i + 1}</b><span>${esc(title(x))}</span></a>`).join('')}</div>
+      <div class="rail-box"><h4>Go to</h4><a href="technique.html#l/${esc(p.lesson)}">The ${esc(q)} lesson</a><a href="#p/${p.id}">All ${esc(q)} tasks</a><a href="#">Practice Desk</a></div></aside>
+    <article class="sheet"><header class="lect-head has-qa">${S.crumbs(['Practice Desk', '#'], [`${PAPER[p.paper]} ${q}`, `#p/${p.id}`], [t.warmup ? 'Warm-up' : `Task ${k + 1}`])}
+        <p class="lect-tags"><span class="tag">${esc(q)} ${esc(p.name)}</span><span>${maxOf(t)} marks</span><span>${minutes(t)} minutes</span>${t.target ? `<span>${t.target[0] ? `About ${t.target[0]}–${t.target[1]}` : `No more than ${t.target[1]}`} words</span>` : ''}${s.kind === 'marked' ? `<span class="is-ok">${esc(s.text)}</span>` : ''}</p>
+        <h1 tabindex="-1">${esc(title(t)).replaceAll(' · ', '&nbsp;· ')}</h1>${S.band(S.topic(p.id).art)}
+        <details class="first-look"><summary><b class="lbl">First look</b><span>${esc(p.look)}</span></summary><ol>${p.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></details></header>
+      <div class="dk-desk">${keys.length ? `<div class="dk-flip" role="group" aria-label="Move between the text and your answer"><button type="button" data-flip="texts">The text${keys.length > 1 ? 's' : ''}</button><button type="button" data-flip="answer">${t.parts ? 'The questions' : 'The task'}</button></div>` : ''}
       <div class="dk-work${keys.length ? '' : ' no-text'}">
         ${keys.length ? `<section class="dk-texts" aria-label="The text${keys.length > 1 ? 's' : ''}">${keys.map((x) => textBlock(x, numbered)).join('')}</section>` : ''}
         <section class="dk-answer" aria-label="Your answer">
-          <div class="dk-timer" role="group" aria-label="Timer"><span class="dk-clock" aria-live="off">${minutes(t)}:00</span><button type="button" class="xt-btn ghost sm" data-timer>Start timer</button><button type="button" class="xt-btn ghost sm" data-reset>Reset</button></div>
-          ${d.legacy ? `<details class="dk-legacy"><summary>Your earlier answer to this task</summary><pre>${esc(d.legacy)}</pre></details>` : ''}
+          <div class="dk-timer" role="group" aria-label="Timer"><span class="dk-clock" aria-live="off">${minutes(t)}:00</span><button type="button" class="btn ghost small" data-timer>Start timer</button><button type="button" class="btn ghost small" data-reset>Reset</button></div>
+          ${d.legacy ? `<details class="fold dk-legacy"><summary>Your earlier answer to this task</summary><pre>${esc(d.legacy)}</pre></details>` : ''}
           ${t.parts ? t.parts.map((q, i) => `<div class="dk-qpart"><p class="xt-qbox"><b>Question ${String.fromCharCode(97 + i)}</b>${italics(q.q.replace(/^\([a-z]\)\s*/, ''))}</p>
-            <label class="xt-sr" for="dk-a${i}">Your answer to part ${String.fromCharCode(97 + i)}</label><textarea id="dk-a${i}" data-part="${i}" rows="${q.m >= 4 ? 5 : q.m >= 2 ? 3 : 2}" spellcheck="true">${esc(d.parts[i])}</textarea></div>`).join('')
+            <label class="sr" for="dk-a${i}">Your answer to part ${String.fromCharCode(97 + i)}</label><textarea id="dk-a${i}" data-part="${i}" rows="${q.m >= 4 ? 5 : q.m >= 2 ? 3 : 2}" spellcheck="true">${esc(d.parts[i])}</textarea></div>`).join('')
             : `<p class="xt-qbox"><b>The task</b>${esc(t.prompt)}</p>${t.bullets ? `<ul class="dk-bullets">${t.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
-            ${t.plan ? `<details class="dk-plan"><summary>A plan to start from</summary><ol>${t.plan.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></details>` : ''}
-            <label class="xt-sr" for="dk-a">Your answer</label><textarea id="dk-a" rows="${t.target && t.target[1] > 200 ? 16 : 9}" spellcheck="true">${esc(d.text)}</textarea>`}
+            ${t.plan ? `<details class="fold dk-plan"><summary>A plan to start from</summary><ol>${t.plan.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></details>` : ''}
+            <label class="sr" for="dk-a">Your answer</label><textarea id="dk-a" rows="${t.target && t.target[1] > 200 ? 16 : 9}" spellcheck="true">${esc(d.text)}</textarea>`}
           <p class="dk-count" aria-live="polite"></p>
-          <p class="dk-row dk-go"><button type="button" class="xt-btn" data-check>Check my answer</button><button type="button" class="xt-btn ghost" data-model>Show the model answer</button><button type="button" class="xt-btn ghost" data-dl>Download</button></p>
+          <p class="dk-row dk-go"><button type="button" class="btn" data-check>Check my answer</button><button type="button" class="btn ghost" data-model>Show the model answer</button><button type="button" class="btn ghost" data-dl>Download</button></p>
         </section>
-      </div>
+      </div></div>
       <section class="dk-check" hidden aria-labelledby="dk-check-h"><h2 id="dk-check-h" tabindex="-1">What the page can check</h2><p class="dk-note">These checks look for key words and patterns. They cannot judge meaning, so they can miss a point you made in your own words or count one you did not really make. Use them to look again, then mark it yourself.</p><div class="dk-found"></div></section>
       <section class="dk-mark" hidden aria-labelledby="dk-mark-h"><h2 id="dk-mark-h">Mark it yourself</h2><div class="dk-scheme"></div></section>
       <section class="dk-model" hidden aria-labelledby="dk-model-h"><h2 id="dk-model-h" tabindex="-1">${t.modelNote && /opening/i.test(t.modelNote) ? 'A model opening' : 'A model answer'}</h2>${modelHtml(t)}</section>
-      <nav class="xt-next">${prev ? `<a class="xt-btn ghost" href="#t/${esc(prev.id)}">← ${esc(partOf(prev).q)} · ${esc(title(prev))}</a>` : '<a class="xt-btn ghost" href="#">All tasks</a>'}${next ? `<a class="xt-btn" href="#t/${esc(next.id)}">Next: ${esc(partOf(next).q)} · ${esc(title(next))} →</a>` : '<a class="xt-btn" href="#">All tasks</a>'}</nav>
-    </article></div>`;
+      ${same.length ? `<p class="dk-same"><b>You know ${keys.length > 1 ? 'these texts' : 'this text'} now.</b> Use ${keys.length > 1 ? 'them' : 'it'} again: ${same.map((x) => `<a href="#t/${esc(x.id)}">${esc(partOf(x).q)} ${esc(partOf(x).name)}</a>`).join(' · ')}</p>` : ''}
+      <div data-fn-end></div>
+    </article>`;
+  const link = (x) => x && { href: '#t/' + x.id, title: title(x), code: S.topic(partOf(x).id).q };
+  window.FreshNav?.lesson({ up: { href: '#p/' + p.id, title: `${q} ${p.name}` }, title: title(t), code: q, list: list.map((x, i) => ({ href: '#t/' + x.id, title: title(x), code: x.warmup ? 'Warm-up' : String(i + 1), done: status(x).kind === 'marked', on: x === t })), prev: link(prev), next: next && { ...link(next), pic: S.pic(S.topic(partOf(next).id).art).replace('<svg', `<svg data-part="${partOf(next).id}"`) } });
   wireTask(t);
-  root.querySelector('h1').focus({ preventScroll: true });
-  const here = root.querySelector('.dk-rail .is-here'), rail = root.querySelector('.dk-rail');
-  if (here && rail.scrollWidth > rail.clientWidth && here.offsetLeft - rail.offsetLeft + here.offsetWidth > rail.clientWidth) rail.scrollLeft = here.offsetLeft - rail.offsetLeft - 12;   // phones: keep this task in view
 }
 
 function modelHtml(t) {
@@ -168,6 +191,24 @@ function wireTask(t) {
   };
   areas.forEach((x) => x.addEventListener('input', () => { saved = false; showCount(); clearTimeout(timer); timer = setTimeout(save, 400); }));
   showCount();
+
+  // phones: go from the text to your answer and back, each time to the place you left
+  const flips = [...root.querySelectorAll('[data-flip]')];
+  if (flips.length) {
+    const bar = root.querySelector('.dk-flip'), box = { texts: root.querySelector('.dk-texts'), answer: root.querySelector('.dk-answer') }, at = { texts: 0, answer: 0 };
+    const under = () => bar.offsetHeight + 8, top = (k) => box[k].getBoundingClientRect().top - under();
+    const here = () => (top('answer') <= 40 ? 'answer' : 'texts');
+    const show = () => flips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.flip === here())));
+    flips.forEach((b) => b.addEventListener('click', () => {
+      const from = here(), to = b.dataset.flip;
+      if (from !== to) at[from] = Math.max(0, -top(from));
+      scrollTo({ top: scrollY + top(to) + (from === to ? 0 : at[to]), behavior: 'instant' }); show();
+    }));
+    let wait = 0; const onScroll = () => { if (!wait) wait = setTimeout(() => { wait = 0; if (bar.isConnected) show(); }, 120); };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('hashchange', () => removeEventListener('scroll', onScroll), { once: true });
+    show();
+  }
 
   // the timer: counts down from the question's time; it never locks the answer
   const clock = root.querySelector('.dk-clock'), tb = root.querySelector('[data-timer]');
@@ -284,6 +325,7 @@ function checkHtml(t, a) {
     if (t.form === 'letter') out.push(item(fm.greeting && fm.signoff ? 'ok' : 'warn', `Letter: ${fm.greeting ? 'opens with a greeting' : 'no greeting found (Dear …)'}, ${fm.signoff ? 'ends with a sign-off' : 'no sign-off found (Yours …)'}.`));
     if (t.form === 'speech') out.push(item(fm.address && fm.you ? 'ok' : 'info', `Speech: ${fm.address ? 'addresses the audience' : 'try greeting your audience'}; ${fm.you ? 'talks directly to them (you, we, our)' : 'use “you” and “we” to involve them'}${f.questions ? `; ${f.questions} question${f.questions > 1 ? 's' : ''} to the audience` : ''}.`));
     if (t.form === 'report') out.push(item(fm.title && fm.recommend ? 'ok' : 'info', `Report: ${fm.title ? 'has a title line' : 'give it a clear title'}; ${fm.headings ? 'uses headings' : 'headings would help the reader'}; ${fm.recommend ? 'makes recommendations' : 'end with clear recommendations'}.`));
+    if (t.form === 'article' || t.form === 'news') out.push(item(fm.title ? 'ok' : 'info', `${t.form === 'news' ? 'Newspaper report' : 'Article'}: ${fm.title ? 'has a headline' : 'give it a headline on its own line'}.`));
     if (p.id === 'p2narr') out.push(item('info', f.speech ? `${f.speech} piece${f.speech > 1 ? 's' : ''} of speech. Check each has its own speech marks and a new line for a new speaker.` : 'No speech found. A few lines of dialogue can bring a character to life; it is not required.'));
     if (p.id === 'p2desc' && /\b(suddenly|then|next|after that|later)\b/gi.test(ans) && (ans.match(/\b(suddenly|then|next|after that|later)\b/gi) || []).length >= 5) out.push(item('info', 'Lots of time words (then, suddenly, later): check that this is a description, not a story.'));
   }
@@ -294,7 +336,7 @@ function checkHtml(t, a) {
 function schemeHtml(t, a) {
   const last = lastMark(t.id);
   const head = `<p class="dk-note">Be strict: mark it as an examiner would, then compare with the model answer.${last ? ` Last time: <b>${last[0]}/${last[1]}</b>.` : ''}</p>
-    <details class="dk-tick"><summary>Before you mark: did you…</summary><ul class="xt-check">${t.checklist.map((c) => `<li><label><input type="checkbox"> ${esc(c)}</label></li>`).join('')}</ul></details>`;
+    <details class="fold dk-tick"><summary>Before you mark: did you…</summary><ul class="xt-check">${t.checklist.map((c) => `<li><label><input type="checkbox"> ${esc(c)}</label></li>`).join('')}</ul></details>`;
   let body;
   if (t.parts) {
     body = t.parts.map((q, i) => {
@@ -314,7 +356,7 @@ function schemeHtml(t, a) {
         <p class="dk-sub"><label>Mark <select data-exact disabled><option value="">–</option></select></label> / ${L.max}</p></fieldset>`;
     }).join('');
   }
-  return `${head}${body}<div class="dk-total"><p><b>Your mark: <output data-total>–</output> / ${maxOf(t)}</b></p><button type="button" class="xt-btn" data-save disabled>Save my mark</button><p class="dk-saved" aria-live="polite"></p></div>`;
+  return `${head}${body}<div class="dk-total"><p><b>Your mark: <output data-total>–</output> / ${maxOf(t)}</b></p><button type="button" class="btn" data-save disabled>Save my mark</button><p class="dk-saved" aria-live="polite"></p></div>`;
 }
 
 function wireScheme(t) {
@@ -351,23 +393,27 @@ function wireScheme(t) {
     const hist = (m[t.id] || []).map((x) => `${x[0]}/${x[1]}`).join(', ');
     box.querySelector('.dk-saved').innerHTML = ok ? `Saved: <b>${v}/${max}</b>.${m[t.id].length > 1 ? ` Your marks for this task: ${esc(hist)}.` : ''} Now compare your answer with the model below.` : 'Your browser is not saving data, so this mark will be lost when you leave.';
     const ms = root.querySelector('.dk-model'); ms.hidden = false;
-    root.querySelector('.xt-chips .is-ok')?.remove(); root.querySelector('.xt-chips').insertAdjacentHTML('beforeend', `<span class="is-ok">Marked ${v}/${max}</span>`);
-    root.querySelector('.dk-rail .is-here')?.classList.add('is-done');
+    root.querySelector('.lect-tags .is-ok')?.remove(); root.querySelector('.lect-tags').insertAdjacentHTML('beforeend', `<span class="is-ok">Marked ${v}/${max}</span>`);
+    root.querySelector('.rail .is-on')?.classList.add('is-done');
   });
 }
 
 /* ---------------- routes ---------------- */
+let first = true;
 function route() {
+  window.FreshNav?.page();
   const h = decodeURIComponent(location.hash.slice(1));
-  let m;
+  let m, t;
   if ((m = /^t\/([\w-]+)$/.exec(h))) {
     const id = mapOld(m[1]);
-    if (id && id !== m[1]) { history.replaceState(null, '', location.pathname + location.search + '#t/' + id); }
-    const t = TASKS.find((x) => x.id === id);
-    if (t) { task(t); scrollTo(0, 0); return; }
+    if (id && id !== m[1]) history.replaceState(null, '', location.pathname + location.search + '#t/' + id);
+    t = TASKS.find((x) => x.id === id);
   }
-  if ((m = /^p\/([\w-]+)$/.exec(h)) && PARTS.some((p) => p.id === m[1])) { home(m[1]); return; }
-  home(null); scrollTo(0, 0);
+  const p = (m = /^p\/([\w-]+)$/.exec(h)) && PARTS.find((x) => x.id === m[1]);
+  if (t) task(t); else if (p) part(p); else home();
+  scrollTo(0, 0);
+  if (!first) root.querySelector('h1').focus({ preventScroll: true });
+  first = false;
 }
 addEventListener('hashchange', route);
 route();

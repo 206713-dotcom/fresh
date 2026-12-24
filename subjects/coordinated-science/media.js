@@ -1,6 +1,6 @@
 // Films and videos for Coordinated Science lessons, borrowed from Fresh's separate-science sites so nothing is copied:
 // chemistry's narrated films (../chemistry/js/films.js), biology's topic films (../biology/site/bfilms.js) and
-// physics' short "See it" clips (../physics/svideos). The players load only when a lesson that has one is opened.
+// physics' short "See it" clips (../physics/svideos). The players load only when a student opens the strip.
 const CHEM = {
   'C1.1': ['states'], 'C1.2': ['diffusion'], 'C2.2': ['atom'], 'C2.3': ['isotopes'], 'C2.4': ['ionic'], 'C2.5': ['covalent'], 'C2.6': ['giant'], 'C2.7': ['metallic'],
   'C3.3': ['mole'], 'C4.1': ['electrolysis'], 'C4.2': ['cell'], 'C5.1': ['energy'], 'C6.2': ['rate', 'catalyst'], 'C6.3': ['redox'], 'C7.1': ['acids', 'neutral'], 'C8.2': ['group1'],
@@ -22,29 +22,39 @@ const PHYS = {
 };
 
 export const hasMedia = id => !!(CHEM[id] || BIO[id] || PHYS[id]);
-export function mediaFor(id) {
-  const out = [];
-  (CHEM[id] || []).forEach(n => out.push(`<div class="film-slot" data-cfilm="${n}"></div>`));
-  if (BIO[id]) out.push(`<div class="film-slot" data-bfilm="${BIO[id]}"></div>`);
-  (PHYS[id] || []).forEach(([n, title]) => out.push(`<figure class="film vclip"><div class="film-head"><span class="film-tag">Video</span><h3>${title}</h3></div>
-    <video src="../physics/svideos/${n}.mp4#t=1" controls preload="metadata" playsinline muted></video></figure>`));
-  return out.length ? `<section class="watch" aria-label="Watch"><h3 class="watch-h">Watch</h3>${out.join('')}</section>` : '';
+const PLAY = '<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i>';
+// one quiet strip for whatever a lesson has to watch. Nothing is loaded until it is opened.
+export function filmStrip(id, label = '') {
+  if (!hasMedia(id)) return '';
+  const clips = PHYS[id] || [], n = (CHEM[id] || []).length + (BIO[id] ? 1 : 0) + clips.length;
+  const small = BIO[id] ? 'The whole topic in a few minutes' : clips.length ? clips.map(c => c[1]).join(' · ') : 'With a voice and captions';
+  return `<details class="film-strip" data-film="${id}"><summary>${PLAY}<span><b>${label || (BIO[id] ? 'Watch the topic film' : n > 1 ? `Watch ${n} short films` : 'Watch the film')}</b><small>${small}</small></span></summary><div class="watch"></div></details>`;
+}
+function slots(id) {
+  return (CHEM[id] || []).map(n => `<div class="film-slot" data-cfilm="${n}"></div>`).join('') + (BIO[id] ? `<div class="film-slot" data-bfilm="${BIO[id]}"></div>` : '')
+    + (PHYS[id] || []).map(([n, title]) => `<figure class="film vclip"><div class="film-head"><span class="film-tag">Video</span><h3>${title}</h3></div>
+    <video src="../physics/svideos/${n}.mp4#t=1" controls preload="metadata" playsinline muted></video></figure>`).join('');
 }
 
 const loaded = {};
 const load = src => (loaded[src] = loaded[src] || new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }));
 let cleanups = [];
+const stop = () => { cleanups.forEach(f => { try { f(); } catch { /* already gone */ } }); cleanups = []; };
+// closing the strip stops the film
 export function mountMedia(root) {
-  cleanups.forEach(f => { try { f(); } catch { /* already gone */ } }); cleanups = [];
+  stop();
+  root.querySelectorAll('[data-film]').forEach(d => d.addEventListener('toggle', () => { const box = d.querySelector('.watch'); if (d.open) { box.innerHTML = slots(d.dataset.film); play(box); } else { stop(); box.textContent = ''; } }));
+}
+function play(root) {
   const chem = [...root.querySelectorAll('[data-cfilm]')], bio = [...root.querySelectorAll('[data-bfilm]')];
   if (chem.length) {
     window.FILM_AUDIO_BASE = 'https://junyi-chai.github.io/fresh-media/subjects/chemistry/audio/films/';   /* MP3 narration lives in the fresh-media repo (keeps Fresh under the GitHub Pages 1 GB limit) */
-    load('../chemistry/js/narration.js?v=1').then(() => load('../chemistry/js/films.js?v=cs1')).then(() => {
+    load('../chemistry/js/narration.js?v=1').then(() => load('../chemistry/js/films.js?v=cs2')).then(() => {
       chem.forEach(el => { if (el.isConnected && window.Films) cleanups.push(window.Films.mount(el, el.dataset.cfilm)); });
     }).catch(() => chem.forEach(el => el.remove()));
   }
   if (bio.length) {
-    load('../biology/site/bfilms.js?v=bio-14').then(() => Promise.all(bio.map(el => fetch(`../biology/site/extra/${el.dataset.bfilm}.json?v=1`).then(r => r.json()).then(d => {
+    load('../biology/site/bfilms.js?v=bio-15').then(() => Promise.all(bio.map(el => fetch(`../biology/site/extra/${el.dataset.bfilm}.json?v=3`).then(r => r.json()).then(d => {
       if (el.isConnected && window.BioFilms && d.film) cleanups.push(window.BioFilms.mount(el, d.film)); else el.remove();
     }).catch(() => el.remove())))).catch(() => bio.forEach(el => el.remove()));
   }

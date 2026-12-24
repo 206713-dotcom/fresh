@@ -6,12 +6,12 @@
 .p1-table.p1-answers tbody th { width: 1%; white-space: nowrap; }
 .p1-table.p1-answers button,
 .p1-table.p1-answers .choice { margin: 0; min-width: 2.75rem; min-height: 2.75rem; }
-.p1-table.p1-answers button { padding: .4rem .65rem; }
+.p1-table.p1-answers button { padding: .4rem .65rem; background: #fff; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); border-radius: 10px; color: inherit; }
 .p1-table.p1-answers .choice { display: flex; align-items: center; justify-content: center; gap: .3rem; padding: .35rem; }
 .p1-option-letter { font-weight: 700; }
 .p1-figure { margin: .7rem auto; max-width: 30rem; }
 .p1-figure svg { display: block; width: 100%; font: 13px system-ui, sans-serif; }
-.p1-figure text { fill: currentColor; }
+.p1-figure text { fill: currentColor; paint-order: stroke; stroke: var(--p1-paper, #fff); stroke-width: 4px; stroke-linejoin: round; }
 .p1-axis, .p1-curve, .p1-guide, .p1-control { fill: none; stroke: currentColor; }
 .p1-axis { stroke-width: 1.4; }
 .p1-curve { stroke-width: 2; }
@@ -37,6 +37,7 @@
 .p1-answers tr:has(.choice[data-outcome="incorrect"]),
 .p1-answers tr:has(.is-wrong) { background: color-mix(in srgb, #ad3131 18%, transparent); }
 @media (max-width: 580px) {
+  .p1-figure svg { font-size: 16px; }
   .p1-graph-options { grid-template-columns: minmax(0, 1fr); }
   .p1-table th, .p1-table td { padding-inline: .4em; }
 }

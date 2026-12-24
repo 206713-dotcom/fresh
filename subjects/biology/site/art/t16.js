@@ -1,6 +1,6 @@
 // Fresh Biology · drawn diagrams for topic 16, Reproduction (Cambridge IGCSE Biology 0610).
 // Built with the kit in kit.js, in the look of Coordinated Science's redrawn biology diagrams.
-import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, AQ, BA, pill, rad, lin, svg, rng, f, INK, LEAD, NOTE, ACC} from './kit.js?v=2';
 
 const card = (x, y, w, h, fill = '#f4faf5', stroke = '#cfe5d6', r = 14) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
 const gauss = (d, m, s) => Math.exp(-((d - m) ** 2) / (2 * s * s));
@@ -79,7 +79,7 @@ function control() {
   b += `<path d="M${ux - 40} ${uy - 34}H${ux + 40}L${ux + 6} ${uy + 56}H${ux - 6}Z" fill="#f7b9c8" stroke="#c95f7a" stroke-width="1.4" stroke-linejoin="round"/><path d="M${ux - 26} ${uy - 26}H${ux + 26}L${ux + 3} ${uy + 40}H${ux - 3}Z" fill="#fde9ee"/>`;
   b += H(ux, uy + 96, 'uterus') + N(ux, uy + 114, 'lining thickens and is kept', 'middle');
   // arrows
-  b += AQ(px + 24, py - 8, 236, 56, ox - 38, oy - 36, BL, 3, 11) + T(236, 76, 'FSH', 'middle', {w: 700, fill: BL}) + N(236, 94, 'a follicle develops', 'middle');
+  b += AQ(px + 24, py - 8, 236, 56, ox - 38, oy - 36, BL, 3, 11) + T(236, 66, 'FSH', 'middle', {w: 700, fill: BL}) + N(236, 82, 'a follicle develops', 'middle');
   b += AQ(px + 30, py + 30, 240, 108, ox - 60, oy - 6, PU, 3, 11) + T(236, 126, 'LH', 'middle', {w: 700, fill: PU}) + N(236, 168, 'surge: ovulation', 'middle');
   b += AQ(ox + 50, oy - 28, 480, 84, ux - 66, uy - 30, PK, 3, 11) + T(486, 82, 'oestrogen', 'middle', {w: 700, fill: PK}) + N(486, 64, 'thickens the lining', 'middle');
   b += AQ(ox + 58, oy + 8, 490, 196, ux - 46, uy + 30, OR, 3, 11) + T(492, 218, 'progesterone', 'middle', {w: 700, fill: OR}) + N(492, 236, 'keeps the lining thick', 'middle');
@@ -186,8 +186,8 @@ function pollination() {
   b += [[-34, 116], [34, 116]].map(([dx, y]) => `<path d="M${cx + dx * .4} 206C${cx + dx * .6} 170 ${cx + dx} 150 ${cx + dx} ${y + 14}" fill="none" stroke="#e7d58a" stroke-width="3" stroke-linecap="round"/><ellipse cx="${cx + dx}" cy="${y}" rx="6" ry="14" fill="url(#${p}an)" stroke="#b4791a" stroke-width="1.4"/>`).join('');
   // bee
   b += `<g transform="translate(${cx + 108} 66) rotate(-18)"><ellipse cx="-6" cy="-12" rx="11" ry="7" fill="#e8f2fa" stroke="#9cb6c6" stroke-width="1" opacity=".9"/><ellipse cx="0" cy="0" rx="17" ry="10" fill="#f3c33c" stroke="#6b4a10" stroke-width="1.4"/><path d="M-6 -9v18M4 -10v20" stroke="#3a2a10" stroke-width="3"/><circle cx="18" cy="-1" r="7" fill="#3a2a10"/></g>`;
-  b += L(40, 60, 'middle', cx - 92, 104, 'petal') + L(214, 178, 'start', cx + 18, 204, 'nectary') + L(218, 128, 'start', cx + 37, 120, 'anther');
-  b += L(54, 128, 'end', cx - 9, 100, 'stigma', {via: [70, 100]}) + N(54, 144, 'inside', 'end');
+  b += L(40, 60, 'middle', cx - 92, 104, 'petal') + L(282, 196, 'start', cx + 18, 204, 'nectary') + L(282, 146, 'start', cx + 37, 120, 'anther');
+  b += L(112, 62, 'middle', cx - 7, 97, 'stigma', {note: 'inside'});
   // wind flower: grass spikelet
   const wx = 520;
   b += `<g transform="translate(0 26)">`;
@@ -202,7 +202,7 @@ function pollination() {
   const r = rng(7);
   b += Array.from({length: 26}, () => `<circle cx="${f(wx + 60 + r() * 120)}" cy="${f(146 + r() * 60)}" r="1.6" fill="#d6c34a"/>`).join('');
   b += AQ(wx + 70, 222, wx + 120, 212, wx + 176, 226, '#9cb6c6', 1.8, 8) + AQ(wx + 70, 140, wx + 120, 128, wx + 176, 142, '#9cb6c6', 1.8, 8);
-  b += L(596, 24, 'start', wx + 50, 40, 'stigma', {note: 'feathery, outside'}) + L(420, 90, 'end', wx - 14, 96, 'small, dull', {via: [440, 90]}) + N(420, 106, 'petals', 'end') + L(430, 200, 'end', wx - 44, 190, 'anther', {via: [460, 200]}) + N(430, 216, 'hangs outside', 'end');
+  b += L(596, 24, 'start', wx + 50, 40, 'stigma', {note: 'feathery, outside'}) + L(436, 90, 'end', wx - 14, 96, 'small, dull') + N(436, 106, 'petals', 'end') + L(446, 200, 'end', wx - 44, 190, 'anther', {note: 'hangs outside'});
   b += N(wx + 120, 112, 'pollen carried by wind', 'middle') + `</g>`;
   // comparison table
   const ty = 276, rows = [['petals', 'large, brightly coloured, scented', 'small and dull, or none'], ['nectar', 'made by nectaries', 'none'], ['anthers', 'inside the flower', 'hang outside on long filaments'], ['stigma', 'inside the flower, sticky', 'large, feathery, outside'], ['pollen', 'fewer, larger, sticky or spiky', 'lots, small, light and smooth']];
@@ -210,7 +210,7 @@ function pollination() {
   rows.forEach(([a, c1, c2], i) => { const y = ty + 46 + i * 26; b += T(32, y, a, 'start', {size: 14, w: 700}) + T(130, y, c1, 'start', {size: 14, w: 400}) + T(420, y, c2, 'start', {size: 14, w: 400}); if (i) b += `<line x1="28" y1="${y - 18}" x2="692" y2="${y - 18}" stroke="#e3ece6"/>`; });
   b += T(130, ty + 22, 'insect', 'start', {size: 13, w: 700, fill: '#b84a7a'}) + T(420, ty + 22, 'wind', 'start', {size: 13, w: 700, fill: '#5f7a34'});
   // pollen grains drawn small
-  b += `<g transform="translate(392 ${ty + 150})">${Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6; return `<path d="M${f(9 * Math.cos(a))} ${f(9 * Math.sin(a))}l${f(4 * Math.cos(a))} ${f(4 * Math.sin(a))}" stroke="#b4791a" stroke-width="1.5"/>`; }).join('')}<circle r="9" fill="#f6c94c" stroke="#b4791a" stroke-width="1.2"/></g><circle cx="654" cy="${ty + 150}" r="4" fill="#e8dc8a" stroke="#9a8a3a"/><circle cx="666" cy="${ty + 146}" r="4" fill="#e8dc8a" stroke="#9a8a3a"/><circle cx="662" cy="${ty + 158}" r="4" fill="#e8dc8a" stroke="#9a8a3a"/>`;
+  b += `<g transform="translate(392 ${ty + 145})">${Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6; return `<path d="M${f(9 * Math.cos(a))} ${f(9 * Math.sin(a))}l${f(4 * Math.cos(a))} ${f(4 * Math.sin(a))}" stroke="#b4791a" stroke-width="1.5"/>`; }).join('')}<circle r="9" fill="#f6c94c" stroke="#b4791a" stroke-width="1.2"/></g><circle cx="654" cy="${ty + 150}" r="4" fill="#e8dc8a" stroke="#9a8a3a"/><circle cx="666" cy="${ty + 146}" r="4" fill="#e8dc8a" stroke="#9a8a3a"/><circle cx="662" cy="${ty + 158}" r="4" fill="#e8dc8a" stroke="#9a8a3a"/>`;
   const defs = lin(p + 'pl', '#f7a8c8', '#e0679a', false) + lin(p + 'pr', '#e0679a', '#f7a8c8', false) + rad(p + 'an', '#ffd76a', '#e59a1c') + rad(p + 'ov', '#bfe69f', '#6fb24e') + lin(p + 'br', '#c3d39a', '#8fa35a', false) + lin(p + 'br2', '#8fa35a', '#c3d39a', false) + rad(p + 'wa', '#f3ecb4', '#c9b65a');
   return {title: 'Insect- and wind-pollinated flowers',
     caption: 'Pollination is the transfer of pollen from an anther to a stigma. Insect-pollinated flowers have large, bright, scented petals and nectar, with the anthers and stigma inside the flower. Wind-pollinated flowers have small dull petals or none, anthers hanging outside on long filaments, feathery stigmas to catch pollen, and lots of small, light, smooth pollen.',
@@ -274,7 +274,7 @@ function germination() {
   b += tube(xs[0], {grow: true}) + tube(xs[1], {dry: true}) + tube(xs[2], {water: true}) + tube(xs[3], {fridge: true});
   b += H(xs[0], 34, 'Tube 1: control') + H(xs[1], 34, 'Tube 2') + H(xs[2], 34, 'Tube 3') + H(xs[3], 34, 'Tube 4');
   b += N(xs[0], 52, 'moist cotton wool, air, 20 °C', 'middle') + N(xs[1], 52, 'dry cotton wool', 'middle') + N(xs[2], 52, 'boiled water, oil layer', 'middle') + N(xs[3], 52, 'moist cotton wool', 'middle');
-  b += L(xs[2] + 92, 178, 'start', xs[2] + 20, 195, 'oil') + N(xs[2] + 92, 194, 'stops O₂', 'start') + N(xs[2] + 92, 210, 'dissolving', 'start');
+  b += L(xs[2] + 38, 178, 'start', xs[2] + 18, 193, 'oil') + N(xs[2] + 38, 194, 'stops O₂', 'start') + N(xs[2] + 38, 210, 'dissolving', 'start');
   const res = [['germinate', ACC, 'water, oxygen, warmth'], ['no germination', '#b0412e', 'no water'], ['no germination', '#b0412e', 'no oxygen'], ['no germination', '#b0412e', 'too cold']];
   res.forEach(([r, c, why], i) => { b += T(xs[i], 316, r, 'middle', {w: 700, fill: c, size: 14.5}) + N(xs[i], 334, why, 'middle'); });
   b += card(16, 354, 688, 104, '#f4faf5', '#cfe5d6', 12) + T(32, 380, 'Seeds need water, oxygen and a suitable temperature.', 'start', {w: 600});
@@ -299,7 +299,7 @@ function gametes() {
   b += `<ellipse cx="104" cy="${sy}" rx="50" ry="25" fill="url(#${p}hd)" stroke="#5a7fa8" stroke-width="1.8"/>`;
   b += `<path d="M78 ${sy - 21}C62 ${sy - 18} 54 ${sy - 10} 54 ${sy}C54 ${sy + 10} 62 ${sy + 18} 78 ${sy + 21}C70 ${sy + 8} 70 ${sy - 8} 78 ${sy - 21}Z" fill="#cbb8ee" stroke="#7a5bb0" stroke-width="1.4"/>`;
   b += `<ellipse cx="112" cy="${sy}" rx="26" ry="15" fill="url(#${p}nu)" stroke="#7a5bb0" stroke-width="1.6"/>`;
-  b += L(60, 88, 'middle', 66, sy - 10, 'acrosome', {note: ''}) + N(60, 106, 'enzymes digest', 'middle') + N(60, 120, 'the jelly coat', 'middle');
+  b += T(60, 84, 'acrosome', 'middle') + N(60, 101, 'enzymes digest', 'middle') + L(60, 116, 'middle', 66, sy - 10, 'the jelly coat', {size: 13, w: 400, fill: '#4f6a5c'});
   b += L(130, 230, 'middle', 112, sy + 6, 'haploid nucleus') + L(196, 88, 'start', 182, sy - 6, 'mitochondria', {note: 'energy for swimming'});
   b += L(330, 220, 'middle', 340, sy - 14, 'flagellum', {note: 'tail to swim'});
   b += N(200, 282, 'tiny, made in huge numbers', 'middle', {fill: INK, w: 600}) + N(200, 300, 'swims to the egg', 'middle');

@@ -168,12 +168,12 @@ export async function render(view, ctx) {
     } else {
       body = h('ul', {class: 'inv-grid'}, shown.map(item => invCard(item, gear, wallet)));
     }
-    clear(inv).append(
+    clear(inv).append(...[
       h('div', {class: 'section-head'}, h('h2', {id: 'inv-h', tabindex: '-1'}, 'Your collection'),
         h('span', {class: 'muted small tnum'}, owned.length ? `${styles} of ${ITEMS.length} styles · ${plural(totalCopies(gear), 'item')}` : '')),
       filters,
       owned.length && shown.length ? h('p', {class: 'sr-only', role: 'status'}, `Showing ${plural(shown.length, 'item')}`) : null,
-      body);
+      body].filter(Boolean));
   }
 
   function invCard(item, gear, wallet) {

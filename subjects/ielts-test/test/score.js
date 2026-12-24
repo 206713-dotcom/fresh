@@ -20,6 +20,8 @@ ok(c('Whitlock', ['Whitlock']).ok && c(' whitlock. ', ['Whitlock']).ok && c('WHI
 ok(c('Whitlok', ['Whitlock']).why === 'spelling' && c('Smith', ['Whitlock']).why === 'wrong' && c('', ['Whitlock']).why === 'blank', 'spelling, wrong, blank');
 ok(c('the bicycle', ['bicycle']).why === 'limit' && c('a red bicycle', ['bicycle']).why === 'limit', 'extra words break the limit');
 ok(c('£45', ['£45']).ok && c('45', ['£45']).ok && c('14th March', ['14 March'], { words: 1, number: true }).ok && c('1,200', ['1200']).ok, 'money, ordinals and thousands');
+ok(c('forty-five', ['45']).ok && c('twenty four', ['24']).ok && c('nine', ['9']).ok && !c('fifty-four', ['45']).ok, 'numbers written as words');
+ok(c('part-time', ['part-time'], { words: 1 }).ok, 'a hyphenated word is one word');
 ok(c('car park', ['car park'], { words: 2 }).ok && c('car-park', ['car park'], { words: 2 }).ok && !c('car park', ['park'], { words: 1 }).ok, 'two-word answers');
 
 for (const T of ctx.window.IELTS_TESTS) {
@@ -43,8 +45,8 @@ for (const T of ctx.window.IELTS_TESTS) {
   }
   // writing: the model answers against a weak answer
   const W = T.writing, weak1 = 'The chart show the numbers. Car is big. Bus is small. It go up and down. ' + 'People use car and bus. '.repeat(6), weak2 = 'I think it is good. Many people think so. It is good for people and it is bad for people. ' + 'People like it because it is good. '.repeat(10);
-  const m1 = SC.measure(W.task1.model, 'w1', { prompt: W.task1.prompt, labels: W.task1.chart.x.concat(W.task1.chart.series.map(x => x.name)) }), m2 = SC.measure(W.task2.model, 'w2', { prompt: W.task2.prompt });
-  const k1 = SC.measure(weak1, 'w1', { prompt: W.task1.prompt }), k2 = SC.measure(weak2, 'w2', { prompt: W.task2.prompt });
+  const m1 = SC.measure(W.task1.model, 'w1', { kind: W.task1.chart.type, prompt: W.task1.prompt, labels: W.task1.chart.x.concat(W.task1.chart.series.map(x => x.name)) }), m2 = SC.measure(W.task2.model, 'w2', { prompt: W.task2.prompt });
+  const k1 = SC.measure(weak1, 'w1', { kind: W.task1.chart.type, prompt: W.task1.prompt }), k2 = SC.measure(weak2, 'w2', { prompt: W.task2.prompt });
   const b = M => SC.taskBand(SC.blend(M, null));
   ok(b(m1) >= 6.5 && b(m2) >= 6.5, `${T.id}: model answers are estimated at 6.5 or above (task 1 ${b(m1)}, task 2 ${b(m2)})`);
   ok(b(k1) <= 5 && b(k2) <= 5 && b(m1) - b(k1) >= 1.5 && b(m2) - b(k2) >= 1.5, `${T.id}: weak answers are estimated at 5 or below (task 1 ${b(k1)}, task 2 ${b(k2)})`);

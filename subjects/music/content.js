@@ -91,7 +91,7 @@ function picTempo(){
 function picClefs(){
  let s='';
  [['treble','\u{1D11E}',[['E4','F5'],'Lines E G B D F · spaces F A C E']],['bass','\u{1D122}',[['G2','A3'],'Lines G B D F A · spaces A C E G']],['alto','\u{1D121}',[['F3','G4'],'Middle line is middle C (viola)']]].forEach(([n,g,[[lo,hi],txt]],i)=>{
-  const x=10+i*190;s+=D.staff(x,x+170,24,9)+'<text class="clef" x="'+(x+4)+'" y="'+(24+9*({treble:4.17,bass:2.08,alto:3.42}[n]))+'" font-size="40" fill="currentColor">'+g+'</text>'+D.text(x+85,90,n[0].toUpperCase()+n.slice(1)+' clef',13,'middle','font-weight="600"')+D.text(x+85,106,txt,10.5,'middle','class="sub"');
+  const x=10+i*190;s+=D.staff(x,x+170,24,9)+'<text class="clef" x="'+(x+4)+'" y="'+(24+9*({treble:4.17,bass:3.87,alto:4.21}[n]))+'" font-size="40" fill="currentColor">'+g+'</text>'+D.text(x+85,90,n[0].toUpperCase()+n.slice(1)+' clef',13,'middle','font-weight="600"')+D.text(x+85,106,txt,10.5,'middle','class="sub"');
  });
  return svg(580,114,s,'Treble, bass and alto clefs');
 }
@@ -195,7 +195,7 @@ function setupForms(){
 
 // ------------------------------------------------------------------ composing
 const COMPOSE_STEPS=[
- ['Know what you submit','Two contrasting compositions. Composition 1 needs a full staff-notation score and a recording. Composition 2 needs a recording and a brief you write, set in one of Areas 4–7, with either a timed commentary on Cambridge’s template or suitable notation and a statement linking the piece to your brief. Check the current syllabus and its update with your teacher before you submit.'],
+ ['Know what you submit','Two contrasting compositions. Composition 1 needs a full staff-notation score and a recording. Composition 2 needs a recording and a brief you write, set in one of Areas 4–7, with either a timed commentary on Cambridge’s template or suitable notation (staff notation, a lead sheet with the melody and chord symbols, or the tradition’s own, such as cipher notation for the guzheng) and a statement linking the piece to your brief. Check the current syllabus and its update with your teacher before you submit.'],
  ['Choose a brief that suits you','Pick forces you can hear performed or realise well: a piano piece, a duet, a song, a dance track. Write the brief as who it is for, what it should do and any limits (length, instruments, mood).'],
  ['Start from one idea','A four-bar melody, a riff, a chord progression or a rhythm. Play it many ways: faster, slower, in minor, inverted, in another instrument. One strong idea developed well beats five unrelated ones.'],
  ['Plan the structure','Choose a form before you write the middle: ternary (ABA), rondo, verse–chorus, theme and variations. Mark where the climax goes and where the music should relax.'],
@@ -209,7 +209,7 @@ const BRIEFS=[['Area 4 · Music and words','A song for a school assembly about l
 function composingPage(){
  return '<article class="inner sr-page"><h1>Composing guide</h1><p class="lede">Component 3 is 30% of the grade: two contrasting pieces, 50 marks. Work through these eight steps, and use the tools to try ideas by ear.</p>'+
  '<div class="row"><a class="button" href="#compose">Open the score writer</a><a class="button secondary" href="#sim-chords">Chord looper</a><a class="button secondary" href="#sim-beats">Beat lab</a><a class="button secondary" href="#sim-form">Form builder</a></div>'+
- '<ol class="steps">'+COMPOSE_STEPS.map(([h,t])=>'<li><h2>'+h+'</h2><p>'+t+'</p></li>').join('')+'</ol>'+
+ '<ol class="steps">'+COMPOSE_STEPS.map(([h,t],i)=>'<li id="st-composing-'+(i+1)+'"><h2>'+h+'</h2><p>'+t+'</p></li>').join('')+'</ol>'+
  '<section class="ref-card"><h2>Ten devices to develop an idea</h2><dl class="two">'+DEVICES.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></section>'+
  '<section class="ref-card"><h2>Example briefs for Composition 2</h2><ul class="briefs">'+BRIEFS.map(([a,b])=>'<li><strong>'+a+'</strong><span>'+b+'</span></li>').join('')+'</ul><p class="small muted">Examples to show the level of detail. Write your own with your teacher.</p></section>'+
  '<section class="ref-card"><h2>Before you submit</h2><ul class="checks">'+['Both pieces contrast in style, mood or forces','A clear structure you can name','At least one modulation or a deliberate change of tonality','Cadences that end phrases and sections','Each instrument written in its range','Dynamics, tempo and articulation on every part','The score and the recording match','Your brief and commentary or statement link the piece to its area'].map(c=>'<li>'+c+'</li>').join('')+'</ul></section></article>';
@@ -227,7 +227,7 @@ const PERFORM_STEPS=[
 function performingPage(){
  return '<article class="inner sr-page"><h1>Performing guide</h1><p class="lede">Component 2 is 30% of the grade, 50 marks, recorded during the course. Six steps from choosing pieces to the final take.</p>'+
  '<div class="row"><a class="button" href="#repertoire">Find sheet music</a><a class="button secondary" href="#desk">Theory desk</a></div>'+
- '<ol class="steps">'+PERFORM_STEPS.map(([h,t])=>'<li><h2>'+h+'</h2><p>'+t+'</p></li>').join('')+'</ol>'+
+ '<ol class="steps">'+PERFORM_STEPS.map(([h,t],i)=>'<li id="st-performing-'+(i+1)+'"><h2>'+h+'</h2><p>'+t+'</p></li>').join('')+'</ol>'+
  '<section class="ref-card"><h2>A practice session that works</h2><dl class="two">'+[['5 min','Warm up: scales and long notes in the key of your piece.'],['10 min','The hardest four bars, slowly, then a little faster.'],['10 min','One section with every marking in place.'],['5 min','Play the whole piece without stopping, as if recording.']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></section></article>';
 }
 
@@ -244,7 +244,7 @@ const COMMANDS=[['Identify / Name','A short, precise answer.','Identify the cade
 function techniquePage(){
  const [weak,ok,strong]=['It is a happy and exciting piece of music with lots of instruments.','The tempo is fast and the music is in a major key. The texture is thick.','Allegro tempo in a major key. A solo violin plays rapid semiquaver runs over sustained chords in the strings and harpsichord continuo. The texture thins to the soloist alone, then the full orchestra returns forte with the opening theme (ritornello).'];
  return '<article class="inner sr-page"><h1>Exam technique</h1><p class="lede">Paper 1 rewards precise listening written down precisely. Six habits, the command words, and the same answer written three ways.</p>'+
- '<ol class="steps">'+TECHNIQUE.map(([h,t])=>'<li><h2>'+h+'</h2><p>'+t+'</p></li>').join('')+'</ol>'+
+ '<ol class="steps">'+TECHNIQUE.map(([h,t],i)=>'<li id="st-technique-'+(i+1)+'"><h2>'+h+'</h2><p>'+t+'</p></li>').join('')+'</ol>'+
  '<section class="ref-card"><h2>Command words</h2><div class="cmd-table">'+COMMANDS.map(([w,m,e])=>'<div><b>'+w+'</b><span>'+m+'</span><em>'+e+'</em></div>').join('')+'</div></section>'+
  '<section class="ref-card"><h2>Describe the music you hear (6 marks): three answers</h2><div class="answers3"><div class="a-weak"><b>Scores little</b><p>'+weak+'</p><small>Opinions, no musical features.</small></div><div class="a-ok"><b>Scores some</b><p>'+ok+'</p><small>Correct but general: which instruments, and where?</small></div><div class="a-good"><b>Scores well</b><p>'+strong+'</p><small>Precise terms, located, covering several elements.</small></div></div><p class="small muted">An original illustration of the difference, not an official mark scheme.</p></section>'+
  '<div class="row"><a class="button" href="#mock">Try exam-style listening</a><a class="button secondary" href="#examcoach">Paper 1 coach</a></div></article>';

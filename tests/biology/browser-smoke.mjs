@@ -25,6 +25,8 @@ try{
  assert.equal(await page.locator('[data-gisp-count]').count(),1);
  const markDone=page.getByRole('button',{name:'Mark as done',exact:true});
  const undo=page.getByRole('button',{name:'Done ✓ (undo)',exact:true});
+ // A lesson opens one part at a time; Mark as done is at the end of the last part.
+ await page.locator('[data-part]').last().evaluate(a=>{location.hash=a.hash});
  await markDone.click();
  await page.waitForFunction(()=>window.FreshPoints.balance()===10);
  await undo.click();
@@ -58,7 +60,7 @@ try{
 
  await page.setViewportSize({width:390,height:844});
  await page.goto(biology+'#biology');
- await page.getByRole('heading',{level:1,name:'One syllabus, one straight path.'}).waitFor();
+ await page.getByRole('heading',{level:1,name:'IGCSE Biology'}).waitFor();
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),true);
  assert.deepEqual(errors,[]);
  console.log('Browser smoke passed: real Fresh homepage, Biology route, same wallet across subjects, duplicate claim, legacy deep link, lab data, timed mock and mobile overflow.');

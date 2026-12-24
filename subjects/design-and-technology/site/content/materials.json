@@ -29,36 +29,47 @@
           "p": [
             "Physical properties describe what a material is like and how it behaves when forces, heat, light or electricity act on it: its density, strength, hardness, conductivity and so on. Working properties describe how the material behaves while you make something from it: how easily it can be cut, shaped, bent, joined and finished.",
             "A designer needs both. Beech is hard and close grained, which are physical properties, and it also turns and machines well and finishes very smoothly, which are working properties. When an exam question asks why a material suits a product, the best answers name the exact property and then explain why it matters to the user or to the maker."
-          ]
+          ],
+          "ask": "mat-pr-3"
         },
         {
           "h": "Mechanical properties",
           "p": [
-            "Strength is the ability to resist a force without breaking, and it comes in several kinds. Tensile strength resists being pulled apart or stretched, while compressive strength resists being squashed. Materials must also resist shear, bending and torsion (twisting).",
-            "Hardness is resistance to scratching, wear and indentation (dents). Toughness is the ability to absorb an impact or shock without breaking, and brittleness is its opposite: a brittle material snaps or shatters without bending first. Elasticity is the ability to return to the original shape once the force is removed, as a spring does. Malleability is the ability to be hammered, pressed or rolled into shape without cracking, and ductility is the ability to be stretched or drawn into wire without breaking."
-          ]
+            "Strength is the ability to resist a force without breaking, and it comes in several kinds.",
+            "Tensile strength resists being pulled apart or stretched, while compressive strength resists being squashed.",
+            "Materials must also resist shear, bending and torsion (twisting).",
+            "- Hardness is resistance to scratching, wear and indentation (dents).",
+            "- Toughness is the ability to absorb an impact or shock without breaking, and brittleness is its opposite: a brittle material snaps or shatters without bending first.",
+            "- Elasticity is the ability to return to the original shape once the force is removed, as a spring does.",
+            "- Malleability is the ability to be hammered, pressed or rolled into shape without cracking, and ductility is the ability to be stretched or drawn into wire without breaking."
+          ],
+          "ask": "mat-pr-1"
         },
         {
           "h": "Other physical properties",
           "p": [
             "Durability means the material withstands wear, weather and decay over a long life. Conductivity is the ability to pass heat or electricity: metals are good conductors, while wood and most plastics are insulators, which is why kettle and saucepan handles are made from them.",
             "Density is mass per unit of volume. In exam answers the word lightweight really means low density, as with aluminium, which is about a third of the density of steel, or balsa. Corrosion resistance means the material does not rust or break down when exposed to water, air or chemicals; stainless steel, copper and most plastics are good examples. Optical properties matter too: acrylic is chosen for light diffusers because it is so clear."
-          ]
+          ],
+          "ask": "mat-pr-6"
         },
         {
           "h": "Hard is not the same as tough",
           "p": [
             "Hardness and toughness are the two property words students confuse most often. A hard material resists scratches and dents, but it may still be brittle. Hardened tool steel that has not been tempered is a good example: it is hard enough to cut other metals, yet it can chip or snap if it is struck.",
             "A tough material absorbs energy, usually by bending a little before it breaks. Ash is tough, so it is used for hammer and axe handles that are hit thousands of times, and polypropylene is tough enough to be dropped without cracking. Choose a hard material for a cutting edge or a surface that wears; choose a tough one for anything that is struck, dropped or flexed."
-          ]
+          ],
+          "ask": "mat-pr-5"
         },
         {
           "h": "Typical properties of each material group",
           "p": [
-            "Materials are classified into groups, and each group has a typical set of properties, so a designer often chooses the group first and then the exact material. Metals are generally dense, strong and stiff, conduct heat and electricity well, and are malleable or ductile; ferrous metals rust unless they are protected. Timbers are natural, fairly light for their strength and good insulators, but their strength depends on the grain direction: they are strong along the grain and split easily along it, and they swell and shrink as their moisture content changes.",
+            "Materials are classified into groups, and each group has a typical set of properties, so a designer often chooses the group first and then the exact material. Metals are generally dense, strong and stiff, conduct heat and electricity well, and are malleable or ductile; ferrous metals rust unless they are protected.",
+            "Timbers are natural, fairly light for their strength and good insulators, but their strength depends on the grain direction: they are strong along the grain and split easily along it, and they swell and shrink as their moisture content changes.",
             "Polymers are light, insulate heat and electricity, resist corrosion and can be moulded into complex shapes, but most soften when heated and some become brittle in the cold or after long exposure to sunlight. Composites combine two or more materials to get properties neither has alone: carbon fibre reinforced polymer is very stiff and light, and glass reinforced plastic is strong and does not corrode.",
             "Two further properties matter for making. Plasticity is the ability to be permanently reshaped without breaking, as when acrylic is bent on a strip heater. Fusibility is the ability to melt and flow, which casting and welding depend on."
-          ]
+          ],
+          "ask": 10
         },
         {
           "h": "Writing about properties in the exam",
@@ -70,7 +81,9 @@
         {
           "h": "Exam focus: explaining why a material suits a product",
           "p": [
-            "In Paper 3 (Resistant Materials for 2027, Materials for 2028) property questions appear in the short Section A questions and inside the Section B product question. A typical part reads: \"The handle of a cooking pan is made from a thermosetting polymer. Explain two reasons why this material is suitable. (4 marks)\". The command word explain means each reason must be a property plus why it matters here. A good answer earns one mark for naming a property, such as \"it is a poor conductor of heat\", and a second for linking it to the product, \"so the user can hold the handle without being burnt\". The second reason must be a different property, for example \"it does not soften when heated again, so the handle keeps its shape near the hob\".",
+            "In Paper 3 (Resistant Materials for 2027, Materials for 2028) property questions appear in the short Section A questions and inside the Section B product question.",
+            "A typical part reads: \"The handle of a cooking pan is made from a thermosetting polymer. Explain two reasons why this material is suitable. (4 marks)\".",
+            "The command word explain means each reason must be a property plus why it matters here. A good answer earns one mark for naming a property, such as \"it is a poor conductor of heat\", and a second for linking it to the product, \"so the user can hold the handle without being burnt\". The second reason must be a different property, for example \"it does not soften when heated again, so the handle keeps its shape near the hob\".",
             "If the command word is state or give, a single precise property word is enough for each mark. Marks are most often lost by writing vague words such as \"strong\", \"durable\" or \"good\" with no link to the product, by repeating the same property in different words, or by writing about cost or appearance when the question asks for properties."
           ]
         }
@@ -134,7 +147,8 @@
               "Passes heat or electricity",
               "Copper, aluminium"
             ]
-          ]
+          ],
+          "after": 1
         },
         {
           "title": "More property words",
@@ -159,7 +173,8 @@
               "How easy it is to cut, shape, join and finish",
               "Jelutong carves easily"
             ]
-          ]
+          ],
+          "after": 2
         }
       ],
       "diagrams": [
@@ -184,7 +199,8 @@
               "Used for handles",
               "Example: ash"
             ]
-          }
+          },
+          "after": 3
         },
         {
           "kind": "parts",
@@ -211,7 +227,8 @@
               "Torsion",
               "twisting"
             ]
-          ]
+          ],
+          "after": 1
         }
       ],
       "keywords": [
@@ -622,40 +639,52 @@
           "p": [
             "A fair test changes only one thing, the material, and keeps everything else the same. Cut every sample to the same length, width and thickness, and make sure the grain runs the same way in each timber sample. Apply the force in the same way and in the same place each time, for example by dropping the same weight from the same height.",
             "Repeat each test at least three times and use the average, because one result can be spoiled by a hidden knot, a crack or a mistake in reading the ruler. Record results in a table with units, then present them as a bar chart so the ranking is easy to see. Finally, write a conclusion that says which material performed best and why that matters for the product."
-          ]
+          ],
+          "ask": "mat-ts-3"
         },
         {
           "h": "Tests for hardness, toughness and strength",
           "p": [
-            "Hardness can be compared by indentation: drop a centre punch or a steel ball down a tube from a fixed height onto each sample and measure the dent. A smaller dent means a harder material. A scratch test with a file gives a quick rough ranking. Industry uses machines such as the Brinell, Vickers and Rockwell testers, which press a hard tip into the surface with a known load.",
-            "Toughness is compared with an impact test: clamp each sample in a vice and strike it with a pendulum or a hammer swung through the same arc, or count the blows needed to break it. Industrial impact tests are called Izod and Charpy. Tensile strength is tested by hanging increasing weights on a strip until it stretches or breaks; industry uses a tensile testing machine that also records how far the sample stretches."
-          ]
+            "Hardness can be compared by indentation: drop a centre punch or a steel ball down a tube from a fixed height onto each sample and measure the dent. A smaller dent means a harder material. A scratch test with a file gives a quick rough ranking.",
+            "Industry uses machines such as the Brinell, Vickers and Rockwell testers, which press a hard tip into the surface with a known load.",
+            "Toughness is compared with an impact test: clamp each sample in a vice and strike it with a pendulum or a hammer swung through the same arc, or count the blows needed to break it. Industrial impact tests are called Izod and Charpy.",
+            "Tensile strength is tested by hanging increasing weights on a strip until it stretches or breaks; industry uses a tensile testing machine that also records how far the sample stretches."
+          ],
+          "ask": "mat-ts-1"
         },
         {
           "h": "Tests for stiffness, ductility and durability",
           "p": [
-            "Stiffness in bending is easy to compare. Clamp one end of each sample to the bench as a cantilever, hang the same mass on the free end and measure how far it deflects; the stiffest material bends least. Ductility and malleability can be compared by bending a strip through 90 degrees and back, counting the bends before it cracks, or by hammering a sample and seeing whether it spreads or splits.",
-            "Durability and corrosion resistance take longer. Leave samples outdoors or in salty water for a week or more and compare the rust, staining or swelling. Conductivity can be compared with a simple circuit and a bulb or meter for electricity, or by fixing small blobs of wax along rods that are heated at one end and timing when each blob melts."
-          ]
+            "Stiffness in bending is easy to compare. Clamp one end of each sample to the bench as a cantilever, hang the same mass on the free end and measure how far it deflects; the stiffest material bends least.",
+            "Ductility and malleability can be compared by bending a strip through 90 degrees and back, counting the bends before it cracks, or by hammering a sample and seeing whether it spreads or splits.",
+            "Durability and corrosion resistance take longer. Leave samples outdoors or in salty water for a week or more and compare the rust, staining or swelling.",
+            "Conductivity can be compared with a simple circuit and a bulb or meter for electricity, or by fixing small blobs of wax along rods that are heated at one end and timing when each blob melts."
+          ],
+          "ask": "mat-ts-2"
         },
         {
           "h": "Testing joints, finishes and processes",
           "p": [
-            "Comparative testing is not only for raw materials. The same fair-test approach helps a designer choose a process. To compare joints, make each joint from the same timber, at the same size and with the same adhesive, then hang increasing weights from each, or stand on a lever arm, until it fails, and note the load and how it broke. To compare finishes, coat identical offcuts and then scratch them with a coin, drip water or hot tea on them, or leave them outdoors, and record which surface marks, stains or peels least.",
+            "Comparative testing is not only for raw materials. The same fair-test approach helps a designer choose a process. To compare joints, make each joint from the same timber, at the same size and with the same adhesive, then hang increasing weights from each, or stand on a lever arm, until it fails, and note the load and how it broke.",
+            "To compare finishes, coat identical offcuts and then scratch them with a coin, drip water or hot tea on them, or leave them outdoors, and record which surface marks, stains or peels least.",
             "Processes can be trialled too. Cutting the same curve in acrylic with a coping saw, a scroll saw and a laser cutter shows the difference in edge quality, accuracy and time taken. A test piece of a bend, a weld or a turned part shows whether the method works before the real component is made. The results are then used, with cost, time and the equipment available, to justify the process chosen."
-          ]
+          ],
+          "ask": "mat-testing-m7"
         },
         {
           "h": "From results to a reasoned choice",
           "p": [
             "Test results are only one part of choosing a material. A designer also weighs up function (the properties the product needs), aesthetics (colour, grain, texture), cost and availability, working properties and the manufacturing method, the scale of production, safety, and environmental impact across the whole life of the product.",
             "A good justification links the evidence to the specification: 'sample B deflected least in the cantilever test, so a shelf made from it will sag less under books'. If two materials perform similarly, cost, appearance or sustainability may decide. Evaluate honestly: say what the tests did not measure, for example long-term moisture movement, and suggest a further test."
-          ]
+          ],
+          "ask": 8
         },
         {
           "h": "Exam focus: describing a fair comparative test",
           "p": [
-            "Testing questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), often as a Section A part or in the Section B product question. A typical part reads: \"Describe a simple test to compare the toughness of three timbers that could be used for a mallet handle. Use sketches and notes. (5 marks)\". The command word describe means the steps of the test in a sensible order, and the marks usually come from four things: preparing identical samples, applying the same force in the same way, saying what is measured or counted, and saying how the result is judged, here that the sample needing the most blows to break is the toughest. A further mark comes from making it reliable by repeating the test and taking an average.",
+            "Testing questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), often as a Section A part or in the Section B product question.",
+            "A typical part reads: \"Describe a simple test to compare the toughness of three timbers that could be used for a mallet handle. Use sketches and notes. (5 marks)\".",
+            "The command word describe means the steps of the test in a sensible order, and the marks usually come from four things: preparing identical samples, applying the same force in the same way, saying what is measured or counted, and saying how the result is judged, here that the sample needing the most blows to break is the toughest. A further mark comes from making it reliable by repeating the test and taking an average.",
             "A clear sketch of the set-up, such as the sample held in a vice and the pendulum or hammer swinging through a fixed arc, can earn the same marks as words if it is labelled. Marks are most often lost by describing the wrong property, for example a dent test when toughness is asked for, by never saying how fairness is kept, or by stopping before stating which result is best."
           ]
         }
@@ -704,7 +733,8 @@
               "Wax blobs on heated rods; time the melting",
               "Wax melts sooner"
             ]
-          ]
+          ],
+          "after": 3
         },
         {
           "title": "Industrial test names",
@@ -725,7 +755,8 @@
               "Tensile testing machine",
               "Tensile strength and stretch"
             ]
-          ]
+          ],
+          "after": 2
         }
       ],
       "diagrams": [
@@ -739,7 +770,8 @@
             "Measure and record",
             "Repeat three times",
             "Average and compare"
-          ]
+          ],
+          "after": 1
         },
         {
           "kind": "bars",
@@ -763,7 +795,8 @@
               20
             ]
           ],
-          "unit": "mm"
+          "unit": "mm",
+          "after": 3
         }
       ],
       "keywords": [
@@ -1144,28 +1177,35 @@
           "p": [
             "Natural timbers are classified by the type of tree they come from, not by how hard they feel. Hardwoods come from deciduous, broad-leaved trees that lose their leaves in autumn, plus many tropical evergreens. Their seeds are enclosed in a fruit or nut. They grow slowly, so they are usually more expensive, and they are generally harder and more durable with an attractive grain.",
             "Softwoods come from coniferous trees with needles and cones, which are mostly evergreen. They grow quickly, often ready to fell in about 30 years, so they are cheaper and more sustainable. Their trunks are tall and straight, and the timber is often knotty and resinous. The trap: balsa is a hardwood even though it is very soft, and yew is a softwood even though it is very hard."
-          ]
+          ],
+          "ask": "mat-tb-1"
         },
         {
           "h": "Grain, heartwood and sapwood",
           "p": [
             "Grain is the direction of the wood fibres. Close-grained timbers such as beech have small, tightly packed cells and finish very smoothly; open- or coarse-grained timbers such as oak and ash show visible pores. Timber is strongest along the grain and splits most easily along it too.",
             "Each year a tree adds a growth ring. The darker heartwood at the centre is dead, harder and usually more durable; the paler sapwood near the bark carries water and is more likely to rot or be attacked by insects. A veneer is a very thin slice of wood, glued to a cheaper board for appearance or layered to make plywood."
-          ]
+          ],
+          "ask": 7
         },
         {
           "h": "Conversion: sawing the log",
           "p": [
             "Conversion is sawing a log into planks. Through and through (plain sawn) conversion makes parallel cuts straight through the log. It is quick and cheap, wastes very little and gives wide boards, but the boards tend to cup as they dry because the growth rings run across them.",
-            "Quarter sawn conversion first cuts the log into quarters, then saws each quarter roughly at right angles to the growth rings. The boards are much more stable, warping and shrinking less, and they show attractive figure such as the silver grain of oak (the medullary rays). However, there is more waste, the boards are narrower and they cost more. The reason is that timber shrinks about twice as much along the growth rings as across them, so a board with rings at about 90 degrees to its face stays flat."
-          ]
+            "Quarter sawn conversion first cuts the log into quarters, then saws each quarter roughly at right angles to the growth rings. The boards are much more stable, warping and shrinking less, and they show attractive figure such as the silver grain of oak (the medullary rays).",
+            "However, there is more waste, the boards are narrower and they cost more. The reason is that timber shrinks about twice as much along the growth rings as across them, so a board with rings at about 90 degrees to its face stays flat."
+          ],
+          "ask": "mat-tb-4"
         },
         {
           "h": "Stock forms and environmental impact",
           "p": [
-            "Timber is sold in standard stock forms: planks and boards, square and rectangular sections, strips, dowel rod and decorative mouldings, plus veneers. It is bought either rough sawn, straight from the saw with a rough surface, or planed all round (PAR), which is smooth and ready to use. Planing removes a few millimetres, so a PAR section is slightly smaller than its sawn, or nominal, size. Buying a standard size close to the finished part reduces cutting, waste and cost.",
-            "Timber can be a very sustainable material. It is renewable when forests are managed and replanted, trees absorb carbon dioxide as they grow and store it in the wood, and waste timber is biodegradable or can be chipped into boards or burnt for energy. The impact is high when forests are not managed: felling slow-growing tropical hardwoods causes deforestation and loss of habitat, and shipping timber across the world and kiln drying it both use energy. Certification schemes such as the FSC (Forest Stewardship Council) show that timber comes from a responsibly managed forest, and choosing a local, fast-growing softwood reduces transport."
-          ]
+            "Timber is sold in standard stock forms: planks and boards, square and rectangular sections, strips, dowel rod and decorative mouldings, plus veneers. It is bought either rough sawn, straight from the saw with a rough surface, or planed all round (PAR), which is smooth and ready to use.",
+            "Planing removes a few millimetres, so a PAR section is slightly smaller than its sawn, or nominal, size. Buying a standard size close to the finished part reduces cutting, waste and cost.",
+            "Timber can be a very sustainable material. It is renewable when forests are managed and replanted, trees absorb carbon dioxide as they grow and store it in the wood, and waste timber is biodegradable or can be chipped into boards or burnt for energy.",
+            "The impact is high when forests are not managed: felling slow-growing tropical hardwoods causes deforestation and loss of habitat, and shipping timber across the world and kiln drying it both use energy. Certification schemes such as the FSC (Forest Stewardship Council) show that timber comes from a responsibly managed forest, and choosing a local, fast-growing softwood reduces transport."
+          ],
+          "ask": "mat-timber-m8"
         },
         {
           "h": "Why timber is seasoned",
@@ -1175,7 +1215,8 @@
           "p": [
             "Freshly felled, or green, timber can be more than half water by weight. Seasoning is drying timber in a controlled way to reduce its moisture content, typically to about 12 to 20 percent for general use. Seasoned timber is stronger, lighter and more stable, so it shrinks, warps and splits less once it is made into a product. It is also more resistant to rot and fungal attack, and it can be glued and finished properly.",
             "Badly seasoned timber develops defects: warping such as cupping, bowing and twisting, splits and checks at the ends, and shakes, which are cracks along the growth rings. Knots are natural defects where branches grew."
-          ]
+          ],
+          "ask": 4
         },
         {
           "h": "Air and kiln seasoning",
@@ -1185,7 +1226,8 @@
           "p": [
             "In air seasoning, planks are stacked under a roof with stickers (spacers) between them so air can flow, the stack is raised off the ground, the sides are left open and the ends are painted to slow drying and stop splitting. It is cheap and uses little energy, but it is slow, about one year for every 25 mm of thickness, and only reduces the moisture content to about 15 to 20 percent, which suits outdoor use.",
             "In kiln seasoning, timber is stacked in a large oven, first steamed and then dried with hot air at a controlled temperature and humidity. It takes days to weeks, reaches about 6 to 12 percent, which suits furniture for centrally heated rooms, and kills insects and fungi, but the energy makes it expensive."
-          ]
+          ],
+          "ask": "mat-tb-2"
         },
         {
           "h": "Caring for timber in storage and construction",
@@ -1194,13 +1236,16 @@
           ],
           "p": [
             "Seasoned timber will take up moisture again if it is stored badly. Stack it flat on racks that support it along its whole length, in a dry, well-ventilated place, so it cannot sag or twist. Store manufactured boards flat or on edge in a rack so they do not bend.",
-            "During construction, keep timber indoors for a few days before use so it adjusts to the room, and seal or finish it soon after making so moisture changes slowly. Outdoor timber needs a preservative and an exterior paint or stain to stop rot, fungus and insects. Solid timber can also be shaped by steam bending, where steaming softens the lignin so ash or beech can be bent around a former, and by laminating thin veneers in a former; the making unit covers both."
+            "During construction, keep timber indoors for a few days before use so it adjusts to the room, and seal or finish it soon after making so moisture changes slowly. Outdoor timber needs a preservative and an exterior paint or stain to stop rot, fungus and insects.",
+            "Solid timber can also be shaped by steam bending, where steaming softens the lignin so ash or beech can be bent around a former, and by laminating thin veneers in a former; the making unit covers both."
           ]
         },
         {
           "h": "Exam focus: comparing conversion and seasoning methods",
           "p": [
-            "Timber questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), both in the short Section A questions and inside the Section B product question. A typical part reads: \"Compare through and through sawing with quarter sawing. (4 marks)\". The command word compare means each mark needs a difference stated for both methods, so a strong answer is built in pairs: through and through is cheap with little waste, whereas quarter sawing wastes more and costs more; through and through boards cup as they dry, whereas quarter-sawn boards are stable; plain sawing gives wide boards, while quarter sawing gives narrower boards with attractive figure. Each pair can earn a mark, and a reason, such as the growth rings running across the board, adds depth.",
+            "Timber questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), both in the short Section A questions and inside the Section B product question.",
+            "A typical part reads: \"Compare through and through sawing with quarter sawing. (4 marks)\".",
+            "The command word compare means each mark needs a difference stated for both methods, so a strong answer is built in pairs: through and through is cheap with little waste, whereas quarter sawing wastes more and costs more; through and through boards cup as they dry, whereas quarter-sawn boards are stable; plain sawing gives wide boards, while quarter sawing gives narrower boards with attractive figure. Each pair can earn a mark, and a reason, such as the growth rings running across the board, adds depth.",
             "Students taking the 2027 paper also meet explain questions on seasoning, where marks come from the reason, such as reducing moisture content so the timber does not warp, and from matching the method to the use. Common ways to lose marks are describing only one method in a compare question, saying hardwoods are simply harder timbers, and claiming seasoning removes all the water."
           ]
         }
@@ -1244,7 +1289,8 @@
               "Oak, beech, ash, mahogany, balsa",
               "Pine, spruce, cedar, larch, yew"
             ]
-          ]
+          ],
+          "after": 0
         },
         {
           "title": "Air and kiln seasoning",
@@ -1284,7 +1330,8 @@
               "Simple equipment",
               "Kills insects and fungi"
             ]
-          ]
+          ],
+          "after": 5
         }
       ],
       "diagrams": [
@@ -1309,7 +1356,8 @@
               "Shows silver grain",
               "More waste and cost"
             ]
-          }
+          },
+          "after": 2
         },
         {
           "kind": "flow",
@@ -1321,7 +1369,8 @@
             "Stack with stickers",
             "Season to target moisture",
             "Store flat and dry"
-          ]
+          ],
+          "after": 3
         }
       ],
       "keywords": [
@@ -1373,7 +1422,10 @@
             "6–12%"
           ],
           "answer": 3,
-          "why": "Kiln seasoning reaches about 6–12%, suitable for centrally heated interiors; air seasoning reaches about 15–20%."
+          "why": "Kiln seasoning reaches about 6–12%, suitable for centrally heated interiors; air seasoning reaches about 15–20%.",
+          "editions": [
+            "2027"
+          ]
         },
         {
           "id": "mat-tb-3",
@@ -1385,7 +1437,10 @@
             "Ten years for any plank"
           ],
           "answer": 0,
-          "why": "Air seasoning is slow: about one year for every 25 mm of thickness."
+          "why": "Air seasoning is slow: about one year for every 25 mm of thickness.",
+          "editions": [
+            "2027"
+          ]
         },
         {
           "id": "mat-tb-4",
@@ -1409,7 +1464,10 @@
             "Measuring moisture content"
           ],
           "answer": 1,
-          "why": "Stickers are spacers that let air circulate round every plank."
+          "why": "Stickers are spacers that let air circulate round every plank.",
+          "editions": [
+            "2027"
+          ]
         },
         {
           "id": "mat-tb-6",
@@ -1721,50 +1779,69 @@
           "h": "What hardwoods offer",
           "p": [
             "Hardwoods are generally harder, denser and more durable than softwoods, with attractive grain and colour, which is why they are chosen for quality furniture, flooring, toys and tools. They grow slowly, so they cost more, and many of the most attractive species come from tropical forests.",
-            "Hardwood is usually sold as sawn boards in random widths and lengths, cut to get the most out of each valuable log, and is then planed to size in the workshop; turning blanks, dowel and mouldings are also available. The most expensive species, such as walnut, are often sliced into thin veneers and glued to a cheaper board, so a little of the timber covers a large area. Because the trees take many decades to grow, felling them faster than they are replaced is not sustainable, so certified or local timber is the responsible choice.",
+            "Hardwood is usually sold as sawn boards in random widths and lengths, cut to get the most out of each valuable log, and is then planed to size in the workshop; turning blanks, dowel and mouldings are also available.",
+            "The most expensive species, such as walnut, are often sliced into thin veneers and glued to a cheaper board, so a little of the timber covers a large area. Because the trees take many decades to grow, felling them faster than they are replaced is not sustainable, so certified or local timber is the responsible choice.",
             "Each hardwood has a character worth learning: one main property, one working point and two typical uses. Exam questions often give a product, such as a child's toy, a garden bench or a tool handle, and ask you to name a suitable timber and justify it. The table in this lesson gives you every timber you need for that."
-          ]
+          ],
+          "ask": "mat-hardwoods-m8"
         },
         {
           "h": "Oak, beech, ash and walnut",
           "p": [
             "Oak is hard, tough, heavy and very durable, with an open, coarse grain that shows a silver figure when quarter sawn. It is fairly hard to work and blunts tools. It contains tannic acid, which corrodes steel screws and fittings and leaves blue-black stains, so brass or stainless steel fittings are used.",
-            "Beech is hard, tough and strong with a close, fine, straight grain and a light pinkish-cream colour. It turns, machines and steam-bends well and finishes very smoothly, but it rots if left wet outdoors. Ash is very tough and flexible with excellent shock resistance and an open, straight, pale grain; it works fairly easily and steam-bends and laminates very well. Walnut is hard, dense and strong, dark brown with attractive figure and expensive; it works and finishes well and is often used as a veneer."
-          ]
+            "Beech is hard, tough and strong with a close, fine, straight grain and a light pinkish-cream colour. It turns, machines and steam-bends well and finishes very smoothly, but it rots if left wet outdoors.",
+            "Ash is very tough and flexible with excellent shock resistance and an open, straight, pale grain; it works fairly easily and steam-bends and laminates very well.",
+            "Walnut is hard, dense and strong, dark brown with attractive figure and expensive; it works and finishes well and is often used as a veneer."
+          ],
+          "ask": "mat-hw-1"
         },
         {
           "h": "Tropical hardwoods: mahogany, teak and meranti",
           "p": [
-            "Mahogany is reddish-brown and attractive, fairly strong, durable and of medium weight. It is fairly easy to work, although its interlocking grain can tear out when planing, and it polishes to a high standard. Teak is golden brown, naturally oily and very durable, resisting moisture, rot and insects; silica in the wood blunts tools quickly and the oils can make gluing harder.",
-            "Meranti comes from South-East Asia, including Malaysia and Indonesia. It ranges from pale pink to dark reddish-brown, is of medium density with a fairly coarse, often interlocked grain, and is reasonably strong and moderately durable. It is easy to work and takes stains and finishes well, so it is widely used for window frames, doors, joinery, furniture and plywood veneers. Many tropical hardwoods come from rainforests, so specify timber with FSC certification from managed forests."
-          ]
+            "Mahogany is reddish-brown and attractive, fairly strong, durable and of medium weight. It is fairly easy to work, although its interlocking grain can tear out when planing, and it polishes to a high standard.",
+            "Teak is golden brown, naturally oily and very durable, resisting moisture, rot and insects; silica in the wood blunts tools quickly and the oils can make gluing harder.",
+            "Meranti comes from South-East Asia, including Malaysia and Indonesia. It ranges from pale pink to dark reddish-brown, is of medium density with a fairly coarse, often interlocked grain, and is reasonably strong and moderately durable. It is easy to work and takes stains and finishes well, so it is widely used for window frames, doors, joinery, furniture and plywood veneers.",
+            "Many tropical hardwoods come from rainforests, so specify timber with FSC certification from managed forests."
+          ],
+          "ask": "mat-hw-5"
         },
         {
           "h": "Jelutong and balsa",
           "p": [
             "Jelutong is a pale, soft hardwood with a very straight, even, fine grain and few knots. It is very easy to carve and shape accurately with hand tools, so it is ideal for school models, carving and pattern making for sand casting.",
             "Balsa is extremely light and soft with low strength, and it dents easily. It is cut with a craft knife and is used for model aircraft, prototypes, rafts and insulation. It is a favourite trick question: balsa is botanically a hardwood because it comes from a broad-leaved tree, even though it is softer than any softwood you will use."
-          ]
+          ],
+          "ask": "mat-hw-4"
         },
         {
           "h": "Choosing a hardwood for a product",
           "p": [
-            "Match the timber's key property to the product's main need. Beech is the go-to answer for children's toys and kitchen utensils: it is close grained so it does not splinter, it is non-toxic and it takes a food-safe oil finish. Ash is the answer for anything that is hit, such as hammer and axe handles, because it absorbs shock.",
-            "For outdoor furniture choose teak, because its natural oils resist water and rot. For a sand-casting pattern choose jelutong, because it can be shaped accurately. If a question mentions an oak table assembled with screws, say the screws should be brass or stainless steel, because tannic acid in oak reacts with iron when damp, staining and corroding the fixings. Mention FSC certification whenever you discuss mahogany, teak or other tropical timber."
-          ]
+            "Match the timber's key property to the product's main need.",
+            "- Beech is the go-to answer for children's toys and kitchen utensils: it is close grained so it does not splinter, it is non-toxic and it takes a food-safe oil finish.",
+            "- Ash is the answer for anything that is hit, such as hammer and axe handles, because it absorbs shock.",
+            "- For outdoor furniture choose teak, because its natural oils resist water and rot.",
+            "- For a sand-casting pattern choose jelutong, because it can be shaped accurately.",
+            "- If a question mentions an oak table assembled with screws, say the screws should be brass or stainless steel, because tannic acid in oak reacts with iron when damp, staining and corroding the fixings.",
+            "Mention FSC certification whenever you discuss mahogany, teak or other tropical timber."
+          ],
+          "ask": "mat-hw-2"
         },
         {
           "h": "Local equivalents",
           "p": [
             "The syllabus allows local equivalents, so learn the hardwoods used where you live. In South-East Asia, meranti and jelutong are both local timbers, and rubberwood is widely used for furniture, kitchenware and toys. Rubberwood comes from rubber trees that are felled when they stop producing latex, so it makes use of plantation trees that would otherwise be burned.",
             "Whatever the local timber, describe it in the same way: its colour and grain, one or two physical properties, how it works, and typical products. A strong answer explains why that property suits the product, for example 'rubberwood is light coloured and fine grained, so it finishes smoothly for a kitchen utensil'."
-          ]
+          ],
+          "ask": 9
         },
         {
           "h": "Exam focus: naming and justifying a hardwood",
           "p": [
-            "Hardwood questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), both in the short Section A questions and inside the Section B product question. A typical part reads: \"Name a suitable hardwood for a kitchen spatula and give two reasons for your choice. (3 marks)\". The first mark is for a specific timber such as beech; writing \"hardwood\" or \"wood\" scores nothing, and a softwood such as pine is wrong because it is resinous and can splinter. Each reason mark needs a property linked to the product: \"close grained, so it sands smooth and does not splinter\", \"non-toxic and takes a food-safe oil, so it is safe with food\", or \"hard and tough, so it survives daily use\".",
-            "When the question says give, short linked reasons are enough; when it says explain, each reason needs the because and the result. If a question gives a context, use it: outdoors points to teak, an impact points to ash, and an oak product with fixings points to brass or stainless steel screws. Marks are often lost by giving two reasons that are really the same idea, such as \"strong\" and \"durable\", or by naming a timber for its looks when the question asks about function."
+            "Hardwood questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), both in the short Section A questions and inside the Section B product question.",
+            "A typical part reads: \"Name a suitable hardwood for a kitchen spatula and give two reasons for your choice. (3 marks)\".",
+            "The first mark is for a specific timber such as beech; writing \"hardwood\" or \"wood\" scores nothing, and a softwood such as pine is wrong because it is resinous and can splinter. Each reason mark needs a property linked to the product: \"close grained, so it sands smooth and does not splinter\", \"non-toxic and takes a food-safe oil, so it is safe with food\", or \"hard and tough, so it survives daily use\".",
+            "When the question says give, short linked reasons are enough; when it says explain, each reason needs the because and the result. If a question gives a context, use it: outdoors points to teak, an impact points to ash, and an oak product with fixings points to brass or stainless steel screws.",
+            "Marks are often lost by giving two reasons that are really the same idea, such as \"strong\" and \"durable\", or by naming a timber for its looks when the question asks about function."
           ]
         }
       ],
@@ -1822,7 +1899,8 @@
               "Hard, dense, strong; dark brown with attractive figure; expensive",
               "High-end furniture, gun stocks, veneers, turned bowls"
             ]
-          ]
+          ],
+          "after": 3
         },
         {
           "title": "Hardwoods: working characteristics",
@@ -1867,7 +1945,8 @@
               "Walnut",
               "Works and finishes well; often used as veneer"
             ]
-          ]
+          ],
+          "after": 4
         }
       ],
       "diagrams": [
@@ -1900,7 +1979,8 @@
               "Balsa",
               "models, a hardwood"
             ]
-          ]
+          ],
+          "after": 4
         },
         {
           "kind": "compare",
@@ -1923,7 +2003,8 @@
               "Cheaper",
               "Needs galvanising or powder coat"
             ]
-          }
+          },
+          "after": 2
         }
       ],
       "keywords": [
@@ -2299,50 +2380,60 @@
         {
           "h": "Why softwoods are so widely used",
           "p": [
-            "Softwoods come from fast-growing conifers, so they are cheap, widely available and a more sustainable choice than slow-growing hardwoods. The tall, straight trunks give long, straight lengths of timber that are ideal for building construction, roof trusses, joinery and inexpensive furniture. Softwood is sold in standard sections in long lengths: rough sawn for building work where the surface is hidden, and planed all round (PAR) for joinery and furniture, as well as mouldings, dowel and cladding boards. It is also the raw material for many manufactured boards, such as spruce and pine plywood, chipboard and MDF.",
+            "Softwoods come from fast-growing conifers, so they are cheap, widely available and a more sustainable choice than slow-growing hardwoods. The tall, straight trunks give long, straight lengths of timber that are ideal for building construction, roof trusses, joinery and inexpensive furniture.",
+            "Softwood is sold in standard sections in long lengths: rough sawn for building work where the surface is hidden, and planed all round (PAR) for joinery and furniture, as well as mouldings, dowel and cladding boards. It is also the raw material for many manufactured boards, such as spruce and pine plywood, chipboard and MDF.",
             "Most softwoods are lighter and less dense than hardwoods and are easy to cut and shape with hand tools. Their main drawbacks are knots, resin and, for many species, poor durability outdoors unless they are treated with a preservative. Because they are so easy to obtain and work, softwoods are the standard timbers in school workshops.",
             "Their environmental impact is usually low because plantations are replanted and often grown close to where the timber is used, cutting transport. However, large single-species plantations support less wildlife than natural forest, and preservative chemicals can be toxic, so treated offcuts should never be burned."
-          ]
+          ],
+          "ask": "mat-sw-6"
         },
         {
           "h": "Pine and redwood",
           "p": [
             "Scots pine, sold in the timber trade as redwood or European redwood, has a straight grain with knots, is fairly strong and light, and is cheap and widely available. It is easy to work with hand tools, although knots can be loose and resin can bleed through paint, so knots are sealed with knotting before painting. It is used for construction such as roof trusses, for joinery, cheap furniture and mouldings, and it is the safe answer for cheap frames and prototypes.",
             "The name redwood is also used for the giant Californian redwood, a reddish-brown, light, naturally durable softwood used for outdoor decking, cladding and garden furniture. Many countries also grow other pines, such as radiata pine, which are used in the same way as local equivalents."
-          ]
+          ],
+          "ask": "mat-sw-2"
         },
         {
           "h": "Spruce and parana pine",
           "p": [
             "Spruce, also called whitewood, is creamy white, light and fairly strong, resists splitting and has small hard knots. It is easy to work but is not durable outdoors unless treated. It is used for construction, general joinery and crates, and because it is light and stiff it is valued for the soundboards of guitars, violins and pianos.",
             "Parana pine is hard and straight grained, almost knot-free and pale with red streaks. It works well but can warp or twist if it is not stored carefully, flat and supported. Its clean, knot-free boards make it popular for staircases, interior joinery and shelving."
-          ]
+          ],
+          "ask": "mat-sw-4"
         },
         {
           "h": "Cedar and larch: softwoods for outdoors",
           "p": [
             "Western red cedar is reddish-brown, lightweight and straight grained with few knots. Its natural oils resist rot and insects, so it can be used outside without preservative. It is easy to work but soft, so it dents easily, and its oils corrode some metal fittings, so stainless or coated fixings are used. Typical uses are external cladding, sheds, fences, beehives and saunas.",
             "Larch is tough and durable, resinous, resists water well and is heavier than most softwoods. It is fairly easy to work, although knots can be a problem. It is used for boat building, fencing, outdoor cladding and garden furniture. For an outdoor softwood that needs no preservative, the answer is western red cedar."
-          ]
+          ],
+          "ask": "mat-sw-1"
         },
         {
           "h": "Protecting softwoods",
           "p": [
             "Most softwoods, including pine and spruce, will rot outdoors if left untreated. Timber can be pressure treated with preservative, which forces chemicals deep into the cells, or brushed with preservative in the workshop. A preservative followed by an exterior paint or stain stops rot, fungus and insects.",
             "Indoors, softwood furniture can be varnished, waxed or painted. Resin in knots can bleed through a painted finish, so seal knots first. Because softwood is soft, edges and surfaces dent more easily than hardwood, which is worth mentioning when you evaluate a softwood product that will get hard use."
-          ]
+          ],
+          "ask": 9
         },
         {
           "h": "Choosing between softwood and hardwood",
           "p": [
             "Exam questions often ask you to compare a softwood with a hardwood for the same product. Softwood wins on cost, availability in long straight lengths, ease of working and sustainability, because conifers are replanted and harvested on short cycles. Hardwood wins on hardness, resistance to dents and wear, durability and appearance, which matters for quality furniture, worktops and toys.",
             "Use the product's situation to decide. A roof truss or a set of shelves inside a cupboard is hidden, so cheap, light pine or spruce is ideal. A dining table that will be knocked and wiped every day benefits from a hard, close-grained hardwood. Outdoors, a naturally durable softwood such as western red cedar or larch can match a tropical hardwood without the sustainability worries."
-          ]
+          ],
+          "ask": 7
         },
         {
           "h": "Exam focus: suggesting a softwood for an outdoor product",
           "p": [
-            "Softwood questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), often as a short Section A part or inside the Section B product question. A typical part reads: \"Suggest a suitable softwood for a garden fence panel and explain how it should be protected from the weather. (4 marks)\". The command word suggest means any sensible, correctly named answer is credited, so western red cedar, larch, or pressure-treated Scots pine can all earn the first mark; \"softwood\" or \"pine\" with no treatment for outdoors is too weak. The explain marks come from a method and its effect: a preservative soaked or forced into the timber stops rot, fungus and insect attack; an exterior paint or stain keeps water out; sealing the end grain stops water soaking in where it is absorbed fastest.",
+            "Softwood questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), often as a short Section A part or inside the Section B product question.",
+            "A typical part reads: \"Suggest a suitable softwood for a garden fence panel and explain how it should be protected from the weather. (4 marks)\".",
+            "The command word suggest means any sensible, correctly named answer is credited, so western red cedar, larch, or pressure-treated Scots pine can all earn the first mark; \"softwood\" or \"pine\" with no treatment for outdoors is too weak.",
+            "The explain marks come from a method and its effect: a preservative soaked or forced into the timber stops rot, fungus and insect attack; an exterior paint or stain keeps water out; sealing the end grain stops water soaking in where it is absorbed fastest.",
             "A short reason linking the timber to the job, such as cedar's natural oils resisting rot, often earns a further mark. Students commonly lose marks by naming a hardwood when a softwood is asked for, by naming a finish such as varnish without saying what it protects against, or by claiming every softwood rots outdoors."
           ]
         }
@@ -2393,7 +2484,8 @@
               "Easy to work",
               "Decking, cladding, garden furniture"
             ]
-          ]
+          ],
+          "after": 3
         }
       ],
       "diagrams": [
@@ -2416,7 +2508,8 @@
               "Larch",
               "Californian redwood"
             ]
-          }
+          },
+          "after": 3
         },
         {
           "kind": "list",
@@ -2427,7 +2520,8 @@
             "Cheap and widely available",
             "Long straight lengths",
             "Easy to work by hand"
-          ]
+          ],
+          "after": 0
         }
       ],
       "keywords": [
@@ -2812,28 +2906,33 @@
           "p": [
             "Manufactured boards are sheets made from wood veneers, strips, chips or fibres bonded together with adhesive, usually under heat and pressure. They make use of small, low-grade and waste timber, often from fast-growing softwoods, and they are produced in large, flat, stable sheets, usually 2440 × 1220 mm, in a range of standard thicknesses.",
             "The 2028 syllabus names plywood, chipboard and fibre-based boards including medium density fibreboard (MDF), and accepts local equivalents. The 2027 syllabus names plywood, blockboard, chipboard, hardboard and MDF. Hardboard is a fibre-based board, so it belongs to both lists. For each board learn how it is made, its properties, how it works in the workshop and typical uses."
-          ]
+          ],
+          "ask": "mat-bd-4"
         },
         {
           "h": "Plywood",
           "p": [
             "Plywood is made from an odd number of thin veneers, called plies, glued together with the grain of each layer at 90 degrees to the next. Because each layer resists the movement of its neighbours, plywood is strong in all directions and very stable: it does not warp, shrink or split like solid timber. The odd number means the grain on both faces runs the same way, so the sheet stays balanced and flat.",
             "Plywood comes in grades for interior use, exterior use (WBP, weather and boil proof, adhesive) and marine use. It is cut and shaped like timber, but its edges show the layers and can splinter. Thin plywood cuts well on a laser cutter. Uses include furniture, boat building, flooring, drawer bottoms, shelving and laser-cut models. Always explain why it is strong: the alternating grain directions resist splitting and movement in every direction."
-          ]
+          ],
+          "ask": "mat-bd-1"
         },
         {
           "h": "MDF and hardboard: fibre-based boards",
           "p": [
-            "Medium density fibreboard (MDF) is made from fine wood fibres bonded with urea formaldehyde resin and pressed into sheets. It has smooth, flat faces and no grain, so it machines very cleanly, can be routed and laser cut, and takes paint and veneer well. Because there is no grain, it can be painted to a smooth finish. It swells and breaks down if it gets wet, unless a moisture-resistant grade is used, and its fine dust is harmful, so dust extraction and a dust mask are essential. It is used for flat-pack furniture, kitchen units, panels, models and prototypes.",
+            "Medium density fibreboard (MDF) is made from fine wood fibres bonded with urea formaldehyde resin and pressed into sheets. It has smooth, flat faces and no grain, so it machines very cleanly, can be routed and laser cut, and takes paint and veneer well.",
+            "Because there is no grain, it can be painted to a smooth finish. It swells and breaks down if it gets wet, unless a moisture-resistant grade is used, and its fine dust is harmful, so dust extraction and a dust mask are essential. It is used for flat-pack furniture, kitchen units, panels, models and prototypes.",
             "Hardboard is made from wood fibres pressed under heat, giving one smooth face and one textured face. It is cheap and thin (about 3 to 6 mm) but weak and not water resistant. It is easy to cut and pin, can be painted on the smooth side, and is used for the backs of cabinets, drawer bottoms, templates and floor protection."
-          ]
+          ],
+          "ask": "mat-bd-2"
         },
         {
           "h": "Chipboard",
           "p": [
             "Chipboard, also called particle board, is made from wood chips bonded with resin under heat and pressure. It is cheap and makes good use of waste wood, but it is weak, its edges crumble and it holds screws poorly. It is usually supplied faced with melamine or a wood veneer, which gives a hard-wearing, easy-clean surface, and it blunts tools because of the resin.",
             "Because ordinary screws pull out, chipboard is joined with special chipboard screws or with knock-down (KD) fittings such as cam locks and scan fittings. KD fittings allow quick assembly, flat-pack transport and dismantling, but they are less strong than glued joints. Chipboard is used for kitchen carcases, flat-pack furniture, laminated worktops and floor panels."
-          ]
+          ],
+          "ask": "mat-bd-3"
         },
         {
           "h": "Blockboard",
@@ -2843,26 +2942,33 @@
           "p": [
             "Blockboard has a core of softwood strips glued edge to edge, sandwiched between outer veneers. The strips make it stiff and strong along its length, so it resists sagging better than chipboard, but it is heavy. It holds screws well in its face, but its edges show the core strips, so they need lipping.",
             "It is used where a long, stiff panel is needed: shelving, worktops, doors and partitions. In an exam, contrast it with chipboard for a long shelf: blockboard is stiffer and holds screws better, while chipboard is cheaper and usually comes ready faced with melamine."
-          ]
+          ],
+          "ask": 4
         },
         {
           "h": "Other boards and local equivalents",
           "p": [
-            "Several other boards are widely used and count as local equivalents. Oriented strand board (OSB) is made from large, thin wood strands bonded with resin, with the strands in each layer laid in one direction and the layers crossed, rather like plywood. It is strong and cheap and is used for roof and wall sheathing, flooring and site hoardings, but its rough surface is not attractive for furniture. Moisture-resistant MDF, often coloured green, is used in kitchens and bathrooms, and flexible plywood made from thin plies can be bent round curves for furniture and shop fittings. In many parts of Asia, boards made from bamboo strips are used for worktops and furniture.",
+            "Several other boards are widely used and count as local equivalents. Oriented strand board (OSB) is made from large, thin wood strands bonded with resin, with the strands in each layer laid in one direction and the layers crossed, rather like plywood. It is strong and cheap and is used for roof and wall sheathing, flooring and site hoardings, but its rough surface is not attractive for furniture.",
+            "Moisture-resistant MDF, often coloured green, is used in kitchens and bathrooms, and flexible plywood made from thin plies can be bent round curves for furniture and shop fittings. In many parts of Asia, boards made from bamboo strips are used for worktops and furniture.",
             "Boards have environmental benefits because they use small trees, offcuts and sawmill waste that would otherwise be burned. However, the resin adhesives make them difficult to recycle, and formaldehyde can be given off slowly, so low-emission grades are chosen for furniture used indoors. Melamine-faced chipboard is especially hard to recycle because the plastic facing and the wood are bonded together."
-          ]
+          ],
+          "ask": 9
         },
         {
           "h": "Boards compared with natural timber",
           "p": [
             "Manufactured boards have clear advantages over solid wood. They come in large sheets, usually 2440 × 1220 mm, so wide panels need no joining. They are stable and do not warp, shrink or twist, and their quality is uniform, with no knots or defects. They are cheaper, use waste wood and fast-growing timber, and can be veneered or laminated to look like an expensive wood.",
-            "There are disadvantages too. Their edges are unattractive and fragile, so they need lipping (a strip of solid wood glued to the edge) or edging tape. Most are damaged by water, except exterior and marine grades. The adhesives contain formaldehyde and the dust is harmful. They blunt tools, chipboard holds screws poorly, and boards cannot be carved or shaped like solid wood. A good answer states the advantage and links it to the product, for example 'MDF is stable and grain-free, so a painted kitchen door stays flat and smooth'."
-          ]
+            "There are disadvantages too. Their edges are unattractive and fragile, so they need lipping (a strip of solid wood glued to the edge) or edging tape. Most are damaged by water, except exterior and marine grades.",
+            "The adhesives contain formaldehyde and the dust is harmful. They blunt tools, chipboard holds screws poorly, and boards cannot be carved or shaped like solid wood. A good answer states the advantage and links it to the product, for example 'MDF is stable and grain-free, so a painted kitchen door stays flat and smooth'."
+          ],
+          "ask": "mat-bd-6"
         },
         {
           "h": "Exam focus: comparing boards with natural timber",
           "p": [
-            "Board questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), often in Section A or as part of the Section B question about a product such as a flat-pack unit. A typical part reads: \"Explain two advantages of using MDF rather than solid pine for the doors of a painted kitchen cabinet. (4 marks)\". The command word explain means each advantage needs a point and a reason linked to the product. One mark is for the advantage, such as \"MDF is stable and does not warp\", and the second for the effect, \"so the doors stay flat and close properly\". A second, different advantage, such as \"it has no grain or knots, so it paints to a smooth, even finish\", earns the other two marks.",
+            "Board questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), often in Section A or as part of the Section B question about a product such as a flat-pack unit.",
+            "A typical part reads: \"Explain two advantages of using MDF rather than solid pine for the doors of a painted kitchen cabinet. (4 marks)\".",
+            "The command word explain means each advantage needs a point and a reason linked to the product. One mark is for the advantage, such as \"MDF is stable and does not warp\", and the second for the effect, \"so the doors stay flat and close properly\". A second, different advantage, such as \"it has no grain or knots, so it paints to a smooth, even finish\", earns the other two marks.",
             "A disadvantage question works the same way: \"standard MDF swells if it gets wet, so the edges near the sink can break down\". If the question names a board, keep to that board; facts about plywood do not earn marks for MDF. Marks are often lost by giving general board advantages that do not suit the product, by saying \"strong\" for chipboard, or by forgetting that most boards are damaged by water."
           ]
         }
@@ -2907,7 +3013,8 @@
               "Stiff and strong along its length; heavy; holds screws in the face",
               "Shelving, worktops, doors, partitions"
             ]
-          ]
+          ],
+          "after": 5
         },
         {
           "title": "Working with each board",
@@ -2936,7 +3043,8 @@
               "Blockboard",
               "Holds screws well in the face; edges show the core strips and need lipping"
             ]
-          ]
+          ],
+          "after": 3
         }
       ],
       "diagrams": [
@@ -2963,7 +3071,8 @@
               "Blunt tools",
               "Cannot be carved"
             ]
-          }
+          },
+          "after": 6
         },
         {
           "kind": "parts",
@@ -2990,7 +3099,8 @@
               "Blockboard",
               "softwood strips, veneered"
             ]
-          ]
+          ],
+          "after": 0
         }
       ],
       "keywords": [
@@ -3370,55 +3480,70 @@
           "p": [
             "Metals are classified into three groups. Ferrous metals contain iron; most are magnetic and they rust when exposed to air and moisture, except stainless steel. Non-ferrous metals contain no iron; they are not magnetic and resist corrosion. Alloys are mixtures of a metal with one or more other elements, made to improve properties such as strength, hardness or corrosion resistance.",
             "Metals are extracted from ores mined from the ground, which takes a great deal of energy, but most metals can be recycled many times. In general metals are strong, good conductors of heat and electricity, and can be cast, forged, bent, machined and welded. Steel is an alloy of iron and carbon, so ferrous alloys such as stainless steel and high-speed steel appear in this lesson."
-          ]
+          ],
+          "ask": "mat-fe-8"
         },
         {
           "h": "Stock forms and environmental impact",
           "p": [
-            "Metals are supplied in standard stock forms so that little cutting or machining is needed. These include sheet and thicker plate, round, square, flat and hexagonal bar, round, square and rectangular tube, angle, channel and I-section beams, and wire. Mild steel is sold either as black mild steel, which is hot rolled and covered in a dark oxide scale, cheaper but less accurate in size, or as bright drawn mild steel, which is cold drawn to give a clean, accurate, smooth surface that is ready to machine. Choosing a stock form close to the final shape, such as tube for a frame, saves material, time and energy.",
-            "Making steel has a large environmental impact. Iron ore is mined, often in open-cast mines, and smelted with coke in a blast furnace, which uses a great deal of energy and releases carbon dioxide. On the other hand, steel is one of the most recycled materials: it can be melted and reused again and again without losing quality, and because it is magnetic it is easily separated from mixed waste. Making steel from scrap uses far less energy than making it from ore."
-          ]
+            "Metals are supplied in standard stock forms so that little cutting or machining is needed. These include sheet and thicker plate, round, square, flat and hexagonal bar, round, square and rectangular tube, angle, channel and I-section beams, and wire.",
+            "Mild steel is sold either as black mild steel, which is hot rolled and covered in a dark oxide scale, cheaper but less accurate in size, or as bright drawn mild steel, which is cold drawn to give a clean, accurate, smooth surface that is ready to machine. Choosing a stock form close to the final shape, such as tube for a frame, saves material, time and energy.",
+            "Making steel has a large environmental impact. Iron ore is mined, often in open-cast mines, and smelted with coke in a blast furnace, which uses a great deal of energy and releases carbon dioxide.",
+            "On the other hand, steel is one of the most recycled materials: it can be melted and reused again and again without losing quality, and because it is magnetic it is easily separated from mixed waste. Making steel from scrap uses far less energy than making it from ore."
+          ],
+          "ask": 10
         },
         {
           "h": "Carbon content controls steel",
           "p": [
-            "Plain carbon steels are alloys of iron and carbon, and the amount of carbon controls their properties. More carbon makes the steel harder and stronger but less ductile and more brittle. Mild steel contains about 0.15 to 0.35 percent carbon, medium carbon steel about 0.35 to 0.7 percent, and high carbon steel about 0.7 to 1.4 percent. Cast iron contains much more, about 2 to 4 percent.",
+            "Plain carbon steels are alloys of iron and carbon, and the amount of carbon controls their properties. More carbon makes the steel harder and stronger but less ductile and more brittle.",
+            "Mild steel contains about 0.15 to 0.35 percent carbon, medium carbon steel about 0.35 to 0.7 percent, and high carbon steel about 0.7 to 1.4 percent. Cast iron contains much more, about 2 to 4 percent.",
             "This matters for heat treatment. Only steels with roughly 0.4 percent carbon or more can be hardened by heating and quenching, so high carbon (tool) steel can be hardened and tempered but mild steel cannot; mild steel is case hardened instead. A memory aid: mild is mini, cast is crazy."
-          ]
+          ],
+          "ask": "mat-fe-1"
         },
         {
           "h": "Cast iron",
           "p": [
             "Cast iron is iron with 2 to 4 percent carbon. It has a hard skin but a brittle core and is strong in compression, though weak in tension. It can be cast into complex shapes and it rusts. It cannot be bent or forged, but it casts well and machines well because flakes of graphite in its structure act as a lubricant.",
             "Typical uses are vices, machine beds and bases, brake discs, manhole covers and cookware. A classic question asks why a vice body is cast iron: it is strong in compression, it absorbs vibration, and it can be cast to the complex shape needed in one piece."
-          ]
+          ],
+          "ask": "mat-fe-3"
         },
         {
           "h": "Mild steel and medium carbon steel",
           "p": [
             "Mild steel is iron with 0.15 to 0.35 percent carbon. It is tough, ductile and malleable with high tensile strength, and it is the most widely used metal in engineering. It rusts easily, so it always needs a finish such as paint, galvanising, powder coating or plastic dip coating. It is easily cut, bent, welded, brazed and machined, but it cannot be hardened by heat treatment, except by case hardening its surface.",
             "Mild steel is used for nuts and bolts, car bodies, girders (RSJs), brackets and general engineering. Medium carbon steel, with 0.35 to 0.7 percent carbon, is stronger and harder than mild steel and is used for springs, garden tools and rails."
-          ]
+          ],
+          "ask": "mat-fe-6"
         },
         {
           "h": "High carbon (tool) steel",
           "p": [
             "High carbon steel, also called tool steel, contains 0.7 to 1.4 percent carbon. It is very hard and can be hardened and tempered, but it is less ductile than mild steel and brittle when hardened. It is harder to cut and bend, and it is heat-treated to give the right balance of hardness and toughness for each tool.",
             "It is used for chisels, screwdrivers, saw blades, files, hammers, springs, and taps and dies. Silver steel, a bright, accurately ground high carbon steel rod, is used in school workshops to make scribers, punches and small tools. Remember that hardening and tempering is only for high carbon (tool) steel."
-          ]
+          ],
+          "ask": "mat-fe-5"
         },
         {
           "h": "Stainless steel and high-speed steel",
           "p": [
-            "Stainless steel is steel alloyed with about 18 percent chromium and about 8 percent nickel. It is hard, tough and corrosion resistant, hygienic and has an attractive bright finish. Its corrosion resistance comes from a thin chromium oxide layer that forms on the surface and repairs itself. It is difficult to cut, file and machine because it work hardens. It is used for cutlery, sinks, kitchen equipment, surgical instruments and outdoor fixings.",
-            "High-speed steel (HSS) is an alloy steel containing tungsten, chromium and vanadium. It is very hard and keeps its hardness even at red-hot temperatures, but it is brittle and is ground rather than filed. It is used for drill bits, lathe cutting tools, milling cutters and saw blades for machines. Drills are HSS because friction makes them hot and HSS stays hard."
-          ]
+            "Stainless steel is steel alloyed with about 18 percent chromium and about 8 percent nickel. It is hard, tough and corrosion resistant, hygienic and has an attractive bright finish. Its corrosion resistance comes from a thin chromium oxide layer that forms on the surface and repairs itself. It is difficult to cut, file and machine because it work hardens.",
+            "It is used for cutlery, sinks, kitchen equipment, surgical instruments and outdoor fixings.",
+            "High-speed steel (HSS) is an alloy steel containing tungsten, chromium and vanadium. It is very hard and keeps its hardness even at red-hot temperatures, but it is brittle and is ground rather than filed.",
+            "It is used for drill bits, lathe cutting tools, milling cutters and saw blades for machines. Drills are HSS because friction makes them hot and HSS stays hard."
+          ],
+          "ask": "mat-fe-2"
         },
         {
           "h": "Exam focus: naming the right ferrous metal",
           "p": [
-            "Ferrous metal questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), both in the short Section A questions and inside the Section B product question. A typical part reads: \"Name a suitable metal for the blade of a wood chisel and explain why it is suitable. (3 marks)\". The first mark needs a precise name, high carbon steel or tool steel; \"steel\" or \"metal\" on its own is too vague to score. The explain marks come from the properties linked to the job: \"it contains enough carbon to be hardened and tempered\", \"so the edge stays sharp\", and \"tempering makes it tough enough not to snap when struck with a mallet\".",
-            "Questions about a vice body, a drill bit, a sink or a gate follow the same pattern: cast iron, HSS, stainless steel and mild steel each have one or two properties that make them the answer. If the command word is state or give, a correct name or property is enough; if it is explain, link each property to the product. Common ways to lose marks are confusing mild steel with tool steel, saying mild steel can be hardened, and forgetting that mild steel needs a finish to stop it rusting."
+            "Ferrous metal questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), both in the short Section A questions and inside the Section B product question.",
+            "A typical part reads: \"Name a suitable metal for the blade of a wood chisel and explain why it is suitable. (3 marks)\".",
+            "The first mark needs a precise name, high carbon steel or tool steel; \"steel\" or \"metal\" on its own is too vague to score. The explain marks come from the properties linked to the job: \"it contains enough carbon to be hardened and tempered\", \"so the edge stays sharp\", and \"tempering makes it tough enough not to snap when struck with a mallet\".",
+            "Questions about a vice body, a drill bit, a sink or a gate follow the same pattern: cast iron, HSS, stainless steel and mild steel each have one or two properties that make them the answer.",
+            "If the command word is state or give, a correct name or property is enough; if it is explain, link each property to the product. Common ways to lose marks are confusing mild steel with tool steel, saying mild steel can be hardened, and forgetting that mild steel needs a finish to stop it rusting."
           ]
         }
       ],
@@ -3468,7 +3593,8 @@
               "Very hard; stays hard when red hot; brittle",
               "Drill bits, lathe tools, milling cutters, machine saw blades"
             ]
-          ]
+          ],
+          "after": 6
         },
         {
           "title": "Working ferrous metals",
@@ -3497,7 +3623,8 @@
               "HSS",
               "Ground rather than filed"
             ]
-          ]
+          ],
+          "after": 5
         }
       ],
       "diagrams": [
@@ -3523,7 +3650,8 @@
               3
             ]
           ],
-          "unit": "% carbon"
+          "unit": "% carbon",
+          "after": 2
         },
         {
           "kind": "graph",
@@ -3545,7 +3673,8 @@
               0.8,
               "Tool steel"
             ]
-          ]
+          ],
+          "after": 5
         }
       ],
       "keywords": [
@@ -3923,35 +4052,42 @@
           "p": [
             "Non-ferrous metals contain no iron. They are not magnetic and they resist corrosion much better than plain steels, because most form a protective oxide layer or do not react readily with water and air. Many are good conductors of heat and electricity, and several have low melting points, which makes them easy to cast.",
             "The 2028 syllabus lists aluminium, copper, lead, tin and zinc as pure metals and brass, duralumin and pewter as alloys. The 2027 syllabus lists aluminium, duralumin and other common casting alloys, copper and its alloys (which include brass and bronze), zinc, lead and tin. Non-ferrous metals are usually more expensive than steel, so they are chosen when their light weight, conductivity, corrosion resistance or appearance really matters."
-          ]
+          ],
+          "ask": 0
         },
         {
           "h": "Aluminium",
           "p": [
             "Aluminium is light, about a third of the density of steel, a good conductor of heat and electricity, and corrosion resistant because a thin natural oxide layer forms on its surface. It is ductile and malleable. It is easy to cut, cast, extrude and machine, but hard to weld and solder, and it can be anodised to thicken and colour its oxide layer.",
             "It is used for drinks cans, foil, window frames, ladders, saucepans and, as alloys, bike frames. Pure aluminium is soft, so it is usually alloyed, for example as duralumin, when strength is needed. Aluminium is also one of the most recycled metals because remelting it uses far less energy than extracting it from its ore, bauxite."
-          ]
+          ],
+          "ask": "mat-nf-8"
         },
         {
           "h": "Copper, zinc, lead and tin",
           "p": [
             "Copper is an excellent conductor of heat and electricity, very ductile and malleable, and corrosion resistant, forming a green patina outdoors. It work hardens, so it must be annealed regularly while it is beaten into shape; it is easily bent, beaten and soldered. Uses: electrical wire, water pipes, hot water cylinders, PCB tracks and jewellery.",
-            "Zinc has a low melting point (about 420 °C), is very corrosion resistant but weak and brittle on its own, so it is used mainly as a coating or in die-casting alloys: galvanising steel, die-cast toy cars and door handles, and batteries. Lead is very dense and very soft, very malleable, with a low melting point (about 327 °C) and good corrosion resistance, but it is toxic, so wash hands after use; it is used for roof flashing, radiation shielding, car batteries and weights, and lead-free solder is now used in electronics. Tin is soft and weak, very corrosion resistant, non-toxic, with a low melting point (about 232 °C); it is used as a coating on steel to make tinplate food cans and in solder, bronze and pewter."
-          ]
+            "Zinc has a low melting point (about 420 °C), is very corrosion resistant but weak and brittle on its own, so it is used mainly as a coating or in die-casting alloys: galvanising steel, die-cast toy cars and door handles, and batteries.",
+            "Lead is very dense and very soft, very malleable, with a low melting point (about 327 °C) and good corrosion resistance, but it is toxic, so wash hands after use; it is used for roof flashing, radiation shielding, car batteries and weights, and lead-free solder is now used in electronics.",
+            "Tin is soft and weak, very corrosion resistant, non-toxic, with a low melting point (about 232 °C); it is used as a coating on steel to make tinplate food cans and in solder, bronze and pewter."
+          ],
+          "ask": "mat-nf-4"
         },
         {
           "h": "Copper alloys: brass and bronze",
           "p": [
             "Brass is an alloy of about 65 percent copper and 35 percent zinc. It is hard, corrosion resistant and an attractive gold colour, and it casts and machines very well. It is easy to machine, solder and polish, but it tarnishes, so it is lacquered to keep it bright. It is used for door handles, plumbing fittings, ornaments, musical instruments and the screws used in oak.",
             "Bronze is an alloy of about 90 percent copper and 10 percent tin. It is hard, tough and very corrosion resistant with low friction, and it casts very well. It is used for bearings, bushes, statues, ship propellers and medals. To remember which is which: brass bands zing (zinc), the Bronze Age tins (tin)."
-          ]
+          ],
+          "ask": "mat-nf-1"
         },
         {
           "h": "Aluminium alloys: duralumin and casting alloys",
           "p": [
             "Duralumin is an aluminium alloy with about 4 percent copper plus small amounts of magnesium and manganese. Its strength is close to that of mild steel, but it is much lighter. It age hardens after heat treatment, gaining strength over several days at room temperature. It machines well and can be riveted. It is used for aircraft structures, vehicle parts and high-performance frames, so it is a good answer when a product must be 'strong and lightweight'.",
             "Aluminium casting alloys such as LM4 and LM6 contain silicon, with copper added in LM4. They melt at a relatively low temperature, about 600 to 700 °C, and flow well into moulds (good fluidity). They are used for sand casting and die casting in school and industry: cast school projects, engine parts, gearbox housings and cast car wheels."
-          ]
+          ],
+          "ask": "mat-nf-2"
         },
         {
           "h": "Pewter",
@@ -3961,26 +4097,33 @@
           "p": [
             "Pewter is a tin-based alloy, mostly tin with small amounts of copper and antimony to make it harder. Older pewter contained lead, but modern pewter is lead-free and safe to use for drinking vessels. It is soft, malleable and has a very low melting point, roughly 170 to 230 °C, so it can be melted safely with a gas torch or small furnace and cast into simple moulds cut in MDF, plaster or silicone.",
             "This makes pewter a popular material for school casting of jewellery, keyrings and badges. Commercially it is used for tankards, ornaments, trophies and decorative giftware. It polishes to a soft silver-grey shine, but it scratches and dents easily, so it is not used where it will take hard wear."
-          ]
+          ],
+          "ask": "mat-nf-6"
         },
         {
           "h": "Stock forms and environmental impact",
           "p": [
-            "Non-ferrous metals come in the same standard stock forms as steel, with some special ones. Aluminium is sold as sheet, foil, plate, round and square bar, tube, angle and complex extrusions, made by pushing hot aluminium through a shaped die, which is how window frames and heat sinks get their profiles. Copper is supplied as wire, tube and sheet; brass as round and hexagonal rod for turning, sheet and tube; and casting alloys and pewter as ingots ready to melt.",
-            "Extracting these metals has a heavy environmental cost. Aluminium comes from bauxite, mined in large open-cast pits, and is separated by electrolysis, which uses huge amounts of electricity. Copper ores contain only a little metal, so a great deal of rock is mined and processed for each tonne. Lead is toxic and must be kept out of soil and water. Recycling greatly reduces this impact: recycled aluminium needs only about five percent of the energy used to make new aluminium, and metals can be remelted again and again without losing quality."
-          ]
+            "Non-ferrous metals come in the same standard stock forms as steel, with some special ones. Aluminium is sold as sheet, foil, plate, round and square bar, tube, angle and complex extrusions, made by pushing hot aluminium through a shaped die, which is how window frames and heat sinks get their profiles.",
+            "Copper is supplied as wire, tube and sheet; brass as round and hexagonal rod for turning, sheet and tube; and casting alloys and pewter as ingots ready to melt.",
+            "Extracting these metals has a heavy environmental cost. Aluminium comes from bauxite, mined in large open-cast pits, and is separated by electrolysis, which uses huge amounts of electricity. Copper ores contain only a little metal, so a great deal of rock is mined and processed for each tonne.",
+            "Lead is toxic and must be kept out of soil and water. Recycling greatly reduces this impact: recycled aluminium needs only about five percent of the energy used to make new aluminium, and metals can be remelted again and again without losing quality."
+          ],
+          "ask": 11
         },
         {
           "h": "Choosing a non-ferrous metal",
           "p": [
             "Link the property to the need. For light weight and strength choose duralumin or another aluminium alloy, as in aircraft and bike frames. For electrical or heat conduction choose copper, as in wire and hot water cylinders. For a decorative, corrosion-resistant fitting that machines well choose brass; for bearings and propellers in salt water, bronze.",
             "For castings choose an aluminium casting alloy or, at low temperature in school, pewter. To protect steel from rust, coat it with zinc (galvanising) or tin (tinplate). Avoid lead wherever people touch or eat from the product, because it is toxic, which is why lead-free solder is used in electronics."
-          ]
+          ],
+          "ask": "mat-nf-3"
         },
         {
           "h": "Exam focus: justifying a non-ferrous metal",
           "p": [
-            "Non-ferrous metal questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), both in the short Section A questions and inside the Section B product question. A typical part reads: \"A door handle is cast in brass and lacquered. Explain two reasons why brass is suitable, and why it is lacquered. (5 marks)\". The command word explain means each reason is a property linked to the handle: \"brass is corrosion resistant, so it does not rust when touched by damp hands\" earns two marks, and \"it casts well, so the curved shape can be made in one piece\" earns two more. The final mark is for the lacquer: brass tarnishes, so the lacquer keeps it bright.",
+            "Non-ferrous metal questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), both in the short Section A questions and inside the Section B product question.",
+            "A typical part reads: \"A door handle is cast in brass and lacquered. Explain two reasons why brass is suitable, and why it is lacquered. (5 marks)\".",
+            "The command word explain means each reason is a property linked to the handle: \"brass is corrosion resistant, so it does not rust when touched by damp hands\" earns two marks, and \"it casts well, so the curved shape can be made in one piece\" earns two more. The final mark is for the lacquer: brass tarnishes, so the lacquer keeps it bright.",
             "Questions on alloys often begin with a state part, such as \"State the two main metals in brass\", where precision matters: copper and zinc. Compare questions, such as aluminium against copper for a saucepan, need a point for each metal in every mark. Students lose marks by mixing up brass and bronze, by calling aluminium magnetic or rust-prone, and by giving \"looks nice\" instead of naming the property, such as its attractive gold colour."
           ]
         }
@@ -4025,7 +4168,8 @@
               "Mainly a coating or in alloys",
               "Tinplate food cans, solder, bronze, pewter"
             ]
-          ]
+          ],
+          "after": 2
         },
         {
           "title": "Non-ferrous alloys",
@@ -4066,7 +4210,8 @@
               "Soft, very low melting point; casts well; lead-free today",
               "Tankards, ornaments, trophies, cast jewellery"
             ]
-          ]
+          ],
+          "after": 4
         }
       ],
       "diagrams": [
@@ -4092,7 +4237,8 @@
               650
             ]
           ],
-          "unit": "°C"
+          "unit": "°C",
+          "after": 2
         },
         {
           "kind": "parts",
@@ -4123,7 +4269,8 @@
               "Solder",
               "tin-based"
             ]
-          ]
+          ],
+          "after": 3
         }
       ],
       "keywords": [
@@ -4225,7 +4372,10 @@
             "aluminium"
           ],
           "answer": 2,
-          "why": "Pewter is mostly tin with small amounts of copper and antimony."
+          "why": "Pewter is mostly tin with small amounts of copper and antimony.",
+          "editions": [
+            "2028"
+          ]
         },
         {
           "id": "mat-nf-7",
@@ -4524,47 +4674,67 @@
           "p": [
             "When a metal is bent, hammered or rolled while cold, its grain structure is distorted and it becomes harder and more brittle. This is work hardening. Bend a paper clip backwards and forwards and it soon becomes stiff at the bend and then snaps. Copper and aluminium work harden quickly when they are beaten into bowls, so they must be annealed regularly during shaping or they will crack.",
             "Work hardening can be useful: cold-rolled sheet and cold-drawn wire are stronger because of it, and stainless steel is hard to machine because it work hardens as it is cut. It is also why a sheet that has been bent and straightened several times becomes brittle at the fold."
-          ]
+          ],
+          "ask": 0
         },
         {
           "h": "Annealing: to soften",
           "p": [
             "Annealing heats a metal and then cools it slowly, or in some cases quenches it, so new, unstrained grains form. It relieves internal stresses and makes the metal softer and more ductile, so it can be worked further without cracking. The method depends on the metal.",
-            "Steel is heated to cherry red (about 725 to 900 °C) and cooled very slowly, for example buried in sand or ash or left in the switched-off furnace. Copper is heated to a dull red, then quenched in water or left to cool in air. Brass is heated to a dull red and allowed to cool slowly in air. Aluminium does not glow before it melts, so soap is rubbed on the surface and the metal is heated gently until the soap turns black (about 350 to 400 °C), then cooled in air."
-          ]
+            "- Steel is heated to cherry red (about 725 to 900 °C) and cooled very slowly, for example buried in sand or ash or left in the switched-off furnace.",
+            "- Copper is heated to a dull red, then quenched in water or left to cool in air.",
+            "- Brass is heated to a dull red and allowed to cool slowly in air.",
+            "- Aluminium does not glow before it melts, so soap is rubbed on the surface and the metal is heated gently until the soap turns black (about 350 to 400 °C), then cooled in air."
+          ],
+          "ask": "mat-ht-1"
         },
         {
           "h": "Normalising",
           "p": [
             "Normalising is used on steel that has been forged, welded or heavily worked and has a coarse or uneven grain structure. The steel is heated to red heat, a little hotter than for annealing, held there briefly so the structure changes evenly, then taken out of the hearth and allowed to cool in still air.",
             "Cooling in air is faster than the slow cooling of annealing, so normalising produces a finer, more uniform grain. The steel's internal stresses are relieved and it becomes tougher and more even in its properties, though slightly harder and stronger than fully annealed steel. Compare the two clearly: annealing gives the softest result, normalising gives a refined, more uniform structure."
-          ]
+          ],
+          "ask": "mat-ht-9"
         },
         {
           "h": "Hardening tool steel",
           "p": [
             "Only steels with roughly 0.4 percent carbon or more can be hardened; mild steel cannot, because it has too little carbon. To harden high carbon (tool) steel, heat it to cherry red (about 800 °C) and then quench it rapidly in water or oil. The rapid cooling traps the carbon in a very hard structure.",
             "Water cools fastest and gives maximum hardness but risks cracking or distortion; oil cools more gently. After hardening, the steel is extremely hard but too brittle to use: a hardened, untempered scriber or chisel would chip or snap. So hardening is always followed by tempering: harden first, then temper, never the other way round."
-          ]
+          ],
+          "ask": "mat-ht-2"
         },
         {
           "h": "Tempering tool steel",
           "p": [
-            "Tempering removes some brittleness and adds toughness while keeping enough hardness. Clean the hardened steel bright with emery cloth so the colours can be seen. Reheat it gently, away from the cutting edge, and watch the oxide colours travel along the metal towards the tip. When the right colour reaches the tip, quench it.",
-            "The colours run from pale straw at about 230 °C, the hardest temper for scribers and lathe tools, through brown and purple to blue at about 300 °C, the toughest temper for springs and saws. Temperatures vary slightly between textbooks, so learn the order: straw is hardest, then brown, purple and blue is toughest. A cold chisel is hardened and tempered at its cutting end only, to about purple; its striking end is left soft so it mushrooms rather than shatters."
-          ]
+            "Tempering removes some brittleness and adds toughness while keeping enough hardness.",
+            "1. Clean the hardened steel bright with emery cloth so the colours can be seen.",
+            "2. Reheat it gently, away from the cutting edge, and watch the oxide colours travel along the metal towards the tip.",
+            "3. When the right colour reaches the tip, quench it.",
+            "The colours run from pale straw at about 230 °C, the hardest temper for scribers and lathe tools, through brown and purple to blue at about 300 °C, the toughest temper for springs and saws.",
+            "Temperatures vary slightly between textbooks, so learn the order: straw is hardest, then brown, purple and blue is toughest.",
+            "A cold chisel is hardened and tempered at its cutting end only, to about purple; its striking end is left soft so it mushrooms rather than shatters."
+          ],
+          "ask": "mat-ht-3"
         },
         {
           "h": "Case hardening mild steel",
           "p": [
-            "Mild steel has too little carbon to be hardened, so carbon is added to its surface. Heat the mild steel to red heat and dip or roll it in a carbon-rich powder such as Casenit, so carbon is absorbed into the surface. Repeat the heating and dipping several times to build up a deeper carbon case. Finally reheat to red and quench in cold water.",
-            "The result is a hard, wear-resistant outer skin with a tough, ductile core, ideal for gears, cams, bearing pins, vice jaws and hammer heads. Safety for all heat treatment: use tongs, heat-resistant gloves, a visor and a leather apron, quench away from your body because hot water and oil splash, and work on a brazing hearth with good ventilation."
-          ]
+            "Mild steel has too little carbon to be hardened, so carbon is added to its surface.",
+            "1. Heat the mild steel to red heat and dip or roll it in a carbon-rich powder such as Casenit, so carbon is absorbed into the surface.",
+            "2. Repeat the heating and dipping several times to build up a deeper carbon case.",
+            "3. Finally reheat to red and quench in cold water.",
+            "The result is a hard, wear-resistant outer skin with a tough, ductile core, ideal for gears, cams, bearing pins, vice jaws and hammer heads.",
+            "Safety for all heat treatment: use tongs, heat-resistant gloves, a visor and a leather apron, quench away from your body because hot water and oil splash, and work on a brazing hearth with good ventilation."
+          ],
+          "ask": "mat-ht-4"
         },
         {
           "h": "Exam focus: explaining a heat treatment for a named tool",
           "p": [
-            "Heat treatment is examined in Paper 3 (Resistant Materials for 2027, Materials for 2028), often in the Section B product question when a metal part such as a chisel, spring or vice jaw is shown. A typical part reads: \"Explain why the cutting end of a cold chisel is hardened and tempered but the striking end is left soft. (4 marks)\". The command word explain needs reasons, not just the names of processes. One mark comes from saying hardening by quenching makes the edge very hard so it cuts and resists wear; a second from saying hardened steel is brittle, so tempering to about purple adds toughness to stand up to hammer blows; a third and fourth from explaining that a soft head deforms or mushrooms instead of shattering, so splinters of hard steel do not fly off.",
+            "Heat treatment is examined in Paper 3 (Resistant Materials for 2027, Materials for 2028), often in the Section B product question when a metal part such as a chisel, spring or vice jaw is shown.",
+            "A typical part reads: \"Explain why the cutting end of a cold chisel is hardened and tempered but the striking end is left soft. (4 marks)\".",
+            "The command word explain needs reasons, not just the names of processes. One mark comes from saying hardening by quenching makes the edge very hard so it cuts and resists wear; a second from saying hardened steel is brittle, so tempering to about purple adds toughness to stand up to hammer blows; a third and fourth from explaining that a soft head deforms or mushrooms instead of shattering, so splinters of hard steel do not fly off.",
             "If the question says describe, as in describing how to anneal copper or case harden mild steel, the marks come from the steps in order with a temperature or colour and the cooling method. Students commonly lose marks by mixing up processes, for example saying mild steel is hardened and tempered, saying annealing makes a metal harder, or naming the right process without saying what it does to the metal's properties."
           ]
         }
@@ -4618,7 +4788,8 @@
               "Blue",
               "Springs, saws (toughest)"
             ]
-          ]
+          ],
+          "after": 5
         },
         {
           "title": "How to anneal each metal",
@@ -4643,7 +4814,8 @@
               "Aluminium",
               "Rub on soap; heat gently until the soap turns black (≈350–400 °C); cool in air"
             ]
-          ]
+          ],
+          "after": 2
         },
         {
           "title": "Heat treatments compared",
@@ -4684,7 +4856,8 @@
               "Red heat, carbon powder, repeat, quench",
               "Hard skin, tough core"
             ]
-          ]
+          ],
+          "after": 7
         }
       ],
       "diagrams": [
@@ -4698,7 +4871,8 @@
             "Clean bright with emery",
             "Reheat behind the edge",
             "Quench at purple"
-          ]
+          ],
+          "after": 4
         },
         {
           "kind": "graph",
@@ -4724,7 +4898,8 @@
               0.95,
               "Blue"
             ]
-          ]
+          ],
+          "after": 5
         },
         {
           "kind": "flow",
@@ -4735,7 +4910,8 @@
             "Dip in carbon powder",
             "Repeat several times",
             "Reheat and quench"
-          ]
+          ],
+          "after": 6
         }
       ],
       "keywords": [
@@ -5144,35 +5320,46 @@
           "p": [
             "Polymers, usually called plastics, are made of very long chain molecules built by joining many small molecules called monomers, a process called polymerisation. Most are made from crude oil, a finite resource, although some come from natural gas and a growing number, the biopolymers, come from plants. Polymers are light, often tough, good insulators of heat and electricity, resistant to water and many chemicals, and can be coloured throughout, so most are self-finishing.",
             "Polymers are classified into two groups by how their chains are linked. Thermoplastics (thermo polymers in the 2028 syllabus) soften every time they are heated. Thermosetting polymers set permanently the first time they are moulded. This lesson covers polymers in general and the thermoplastics; the next lesson covers thermosets."
-          ]
+          ],
+          "ask": 1
         },
         {
           "h": "Thermoplastics and their structure",
           "p": [
             "Thermoplastics have long polymer chains with weak forces between them and no cross-links. When heated, the chains can slide past each other, so the plastic softens and can be reshaped; when it cools it becomes rigid again. This can be repeated many times, which is why thermoplastics can be recycled. They also have plastic memory: if a formed thermoplastic is reheated, it tries to return to its original flat shape.",
             "Because they soften with heat, thermoplastics suit processes such as vacuum forming, line bending, injection moulding, blow moulding, extrusion and 3D printing. Their main weaknesses are that they soften at relatively low temperatures and some scratch easily. A memory aid: thermoplastic is like play-dough, you can reheat and reshape it again and again."
-          ]
+          ],
+          "ask": "mat-tp-5"
         },
         {
           "h": "Acrylic, polystyrene and ABS",
           "p": [
-            "Acrylic (PMMA) is hard, stiff and rigid with excellent optical clarity, transmitting about 92 percent of light, and it polishes to a high gloss, but it is brittle and scratches and cracks easily. It is line bent on a strip heater, laser cuts cleanly, and its edges are finished by filing, wet and dry paper and polishing. Drill it slowly to avoid cracking and join it with Tensol cement. It comes in a wide range of colours and is self-finishing. Uses: signs, display stands, light diffusers, car rear light lenses and school projects.",
-            "Polystyrene (PS) as High Impact Polystyrene (HIPS) sheet is rigid, light and cheap and vacuum forms very well in 0.5 to 2 mm sheet; it is cut by scoring and snapping and joined with liquid polystyrene cement. Expanded polystyrene (EPS) is a light foam that insulates and absorbs shock. Uses: vacuum-formed packaging and trays, model making, toys, and EPS packaging and insulation. ABS is tough with high impact strength, scratch resistant with a good, often glossy, surface, lightweight and chemically resistant; it injection moulds very well and is a common 3D printing filament. Uses: LEGO bricks, kitchen appliance casings, phone cases, vacuum cleaner bodies and safety helmets."
-          ]
+            "Acrylic (PMMA) is hard, stiff and rigid with excellent optical clarity, transmitting about 92 percent of light, and it polishes to a high gloss, but it is brittle and scratches and cracks easily.",
+            "It is line bent on a strip heater, laser cuts cleanly, and its edges are finished by filing, wet and dry paper and polishing. Drill it slowly to avoid cracking and join it with Tensol cement. It comes in a wide range of colours and is self-finishing. Uses: signs, display stands, light diffusers, car rear light lenses and school projects.",
+            "Polystyrene (PS) as High Impact Polystyrene (HIPS) sheet is rigid, light and cheap and vacuum forms very well in 0.5 to 2 mm sheet; it is cut by scoring and snapping and joined with liquid polystyrene cement.",
+            "Expanded polystyrene (EPS) is a light foam that insulates and absorbs shock. Uses: vacuum-formed packaging and trays, model making, toys, and EPS packaging and insulation.",
+            "ABS is tough with high impact strength, scratch resistant with a good, often glossy, surface, lightweight and chemically resistant; it injection moulds very well and is a common 3D printing filament. Uses: LEGO bricks, kitchen appliance casings, phone cases, vacuum cleaner bodies and safety helmets."
+          ],
+          "ask": "mat-tp-6"
         },
         {
           "h": "Nylon, PVC and the polyethylenes",
           "p": [
             "Nylon (polyamide) is tough and hard-wearing, has low friction so it is self-lubricating, and has a high melting point for a thermoplastic. It machines well, is injection moulded and is also made into fibres. Uses: gears, bearings, bushes, curtain-rail fittings, clothing and toothbrush bristles.",
-            "Low density polyethylene (LDPE) is soft, flexible, tough, light, chemically resistant and often translucent; it is blow moulded or extruded into film for carrier bags, squeezy bottles, cling film and cable insulation. High density polyethylene (HDPE) is stiffer, harder and stronger than LDPE, chemically resistant and food safe; it is blow and injection moulded into milk and bleach bottles, buckets, crates, pipes and chopping boards. Polyvinyl chloride (PVC) is rigid (uPVC) or flexible (plasticised PVC), weather and chemical resistant, durable and self-coloured; it is extruded into window frames, pipes and guttering, or used flexibly for cable insulation, hoses and flooring. PVC must never be laser cut because it gives off toxic chlorine gas that also corrodes the machine."
-          ]
+            "Low density polyethylene (LDPE) is soft, flexible, tough, light, chemically resistant and often translucent; it is blow moulded or extruded into film for carrier bags, squeezy bottles, cling film and cable insulation.",
+            "High density polyethylene (HDPE) is stiffer, harder and stronger than LDPE, chemically resistant and food safe; it is blow and injection moulded into milk and bleach bottles, buckets, crates, pipes and chopping boards.",
+            "Polyvinyl chloride (PVC) is rigid (uPVC) or flexible (plasticised PVC), weather and chemical resistant, durable and self-coloured; it is extruded into window frames, pipes and guttering, or used flexibly for cable insulation, hoses and flooring.",
+            "PVC must never be laser cut because it gives off toxic chlorine fumes (mainly hydrogen chloride gas) that also corrode the machine."
+          ],
+          "ask": "mat-tp-2"
         },
         {
           "h": "PET and polypropylene",
           "p": [
             "Polyethylene terephthalate (PET) is tough, clear and lightweight, a good barrier to gases and moisture, and easily recycled. It is injection stretch blow moulded into fizzy drink and water bottles and used for food packaging; recycled PET (rPET) is spun into fleece fibres, which is a strong sustainability point.",
             "Polypropylene (PP) is tough, light and flexible with excellent fatigue resistance, so it can be folded thousands of times to make a living hinge. It has good chemical resistance and a high enough melting point to be dishwasher safe. It is injection moulded into food containers, stacking chairs, bottle caps with living hinges, medical equipment and rope. A flip-top cap means polypropylene."
-          ]
+          ],
+          "ask": "mat-tp-1"
         },
         {
           "h": "Polylactic acid (PLA): a biopolymer",
@@ -5182,19 +5369,23 @@
           "p": [
             "Polylactic acid (PLA) is a thermoplastic biopolymer made by fermenting plant starch or sugar, for example from maize or sugar cane, rather than from crude oil. It is rigid and fairly strong but more brittle than ABS, and it softens at a low temperature, so it is unsuitable for hot drinks or parts left in a hot car.",
             "It is the most common filament for school 3D printers because it prints at a low temperature with little warping and little smell. It is also used for disposable cups, food packaging, tea bags and plant pots. PLA can biodegrade, but only under industrial composting conditions, not in a garden heap or the sea, and it can contaminate normal plastic recycling if it is mixed in, so it needs its own collection."
-          ]
+          ],
+          "ask": "mat-tp-7"
         },
         {
           "h": "Stock forms and recycling codes",
           "p": [
             "Thermoplastics are supplied as sheet (for example 3 mm acrylic or 1 mm HIPS), rod, tube, film, granules or pellets for moulding, powder for dip coating, filament for 3D printing and foam. Granules are the raw material of industrial moulding and extrusion.",
             "Products are marked with resin identification codes so they can be sorted for recycling: 1 PET, 2 HDPE, 3 PVC, 4 LDPE, 5 PP, 6 PS and 7 other plastics, including PLA. Using a single, labelled thermoplastic in a product makes it much easier to recycle. Thermoplastics are recyclable in principle, but in practice many end up in landfill or the environment, where they last for centuries and break into microplastics."
-          ]
+          ],
+          "ask": "mat-tp-4"
         },
         {
           "h": "Exam focus: naming a thermoplastic and justifying it",
           "p": [
-            "Thermoplastics come up in Paper 3 (Resistant Materials for 2027, Materials for 2028) both as short Section A questions and inside the Section B product question. A typical part reads: \"Name a suitable thermoplastic for a food storage box with a hinged lid moulded in one piece, and give two reasons for your choice. (3 marks)\". The first mark is for a specific polymer, here polypropylene; the word \"plastic\" alone, or a thermoset, earns nothing. Each reason mark needs a property linked to this product: \"excellent fatigue resistance, so the living hinge can be flexed thousands of times without breaking\" and \"food safe and dishwasher safe, so it can hold food and be cleaned hot\". Injection moulding in one piece would also be credited.",
+            "Thermoplastics come up in Paper 3 (Resistant Materials for 2027, Materials for 2028) both as short Section A questions and inside the Section B product question.",
+            "A typical part reads: \"Name a suitable thermoplastic for a food storage box with a hinged lid moulded in one piece, and give two reasons for your choice. (3 marks)\".",
+            "The first mark is for a specific polymer, here polypropylene; the word \"plastic\" alone, or a thermoset, earns nothing. Each reason mark needs a property linked to this product: \"excellent fatigue resistance, so the living hinge can be flexed thousands of times without breaking\" and \"food safe and dishwasher safe, so it can hold food and be cleaned hot\". Injection moulding in one piece would also be credited.",
             "Questions on environmental impact usually say explain or discuss, and want a cause and a consequence, for example made from crude oil, a finite resource, or lasting for centuries in landfill and breaking into microplastics, with a design response such as using a single coded polymer. Students lose marks by giving properties every plastic shares, such as \"waterproof\" or \"light\", without a link to the product, or by mixing up HDPE and LDPE."
           ]
         }
@@ -5239,7 +5430,8 @@
               "Prints easily at low temperature; industrially compostable",
               "3D printing, disposable cups, food packaging, tea bags"
             ]
-          ]
+          ],
+          "after": 2
         },
         {
           "title": "Thermoplastics (2)",
@@ -5271,7 +5463,7 @@
             [
               "PVC (code 3)",
               "Rigid (uPVC) or flexible; chemical and weather resistant; durable; self-coloured",
-              "Extruded into profiles and pipes; never laser cut (chlorine gas)",
+              "Extruded into profiles and pipes; never laser cut (chlorine fumes)",
               "Window frames, pipes, guttering; cable insulation, hoses, flooring"
             ],
             [
@@ -5280,7 +5472,8 @@
               "Injection moulded; folds repeatedly without breaking",
               "Food containers, stacking chairs, living-hinge caps, medical equipment, rope"
             ]
-          ]
+          ],
+          "after": 3
         }
       ],
       "diagrams": [
@@ -5305,7 +5498,8 @@
               "Chars if overheated",
               "Hard to recycle"
             ]
-          }
+          },
+          "after": 0
         },
         {
           "kind": "cycle",
@@ -5316,7 +5510,8 @@
             "Shape the soft plastic",
             "Cool: rigid again",
             "Reheat and reshape"
-          ]
+          ],
+          "after": 1
         }
       ],
       "keywords": [
@@ -5346,7 +5541,7 @@
       ],
       "mistakes": [
         "Saying all plastics can be recycled: thermoplastics can, but thermosets cannot be remelted.",
-        "Choosing PVC for laser cutting: it releases toxic chlorine gas."
+        "Choosing PVC for laser cutting: it releases toxic chlorine fumes."
       ],
       "lab": "materials",
       "mcq": [
@@ -5380,11 +5575,11 @@
           "options": [
             "It is too hard",
             "It is transparent",
-            "It gives off toxic chlorine gas",
+            "It gives off toxic chlorine fumes",
             "It is a thermoset"
           ],
           "answer": 2,
-          "why": "Chlorine gas is toxic and corrodes the machine."
+          "why": "The fumes contain chlorine, mainly as hydrogen chloride gas, which is toxic and corrodes the machine."
         },
         {
           "id": "mat-tp-4",
@@ -5432,7 +5627,10 @@
             "natural rubber"
           ],
           "answer": 2,
-          "why": "PLA is a biopolymer made by fermenting plant starch or sugar."
+          "why": "PLA is a biopolymer made by fermenting plant starch or sugar.",
+          "editions": [
+            "2028"
+          ]
         },
         {
           "id": "mat-tp-8",
@@ -5629,7 +5827,7 @@
                 "HIPS: vacuum forms",
                 "PVC: never laser cut"
               ],
-              "say": "Acrylic is clear and rigid for signs and displays. HIPS vacuum forms easily. PVC must never be laser cut because it gives off chlorine gas."
+              "say": "Acrylic is clear and rigid for signs and displays. HIPS vacuum forms easily. PVC must never be laser cut because it gives off toxic fumes containing chlorine."
             },
             {
               "kind": "list",
@@ -5703,21 +5901,24 @@
           "p": [
             "Thermosetting polymers are supplied as liquids, powders or granules that undergo a chemical reaction, called curing, when they are heated or when a hardener or catalyst is added. During curing, strong cross-links form between the polymer chains, locking them into a rigid three-dimensional network. Once set, a thermoset cannot be softened or reshaped by heating; if it is overheated it chars or burns instead of melting.",
             "This gives thermosets their useful properties: they are hard, rigid, heat resistant and good electrical insulators, and they keep their shape near heat sources where a thermoplastic would soften. The price is that they cannot be remelted, so they are not recyclable in the normal way. A memory aid: thermosets are set for life."
-          ]
+          ],
+          "ask": "mat-ts2-3"
         },
         {
           "h": "Polyester resin",
           "p": [
             "Polyester resin is a liquid that sets when a small amount of catalyst, often called hardener, is stirred in. The reaction is exothermic, so the resin gets warm as it cures. On its own the set resin is hard and brittle, but when it is reinforced with glass fibre it becomes glass reinforced polymer (GRP), a strong, light composite.",
             "It is used for casting and embedding objects in clear blocks, and as the matrix in GRP for boat hulls and car body panels. Working with it needs care: the fumes are unpleasant and harmful, so use good ventilation, wear gloves and eye protection, and measure the catalyst carefully, because too much makes the resin overheat and crack, while too little leaves it sticky."
-          ]
+          ],
+          "ask": 9
         },
         {
           "h": "Epoxy resin",
           "p": [
             "Epoxy resin is a two-part system: a resin and a hardener, usually mixed in equal amounts. It sets into a very strong, tough solid with good chemical and heat resistance, and it is a good electrical insulator. It bonds well to almost any material, which makes it the standard adhesive for joining different materials, for example metal to plastic or wood to metal; a well-known brand is Araldite.",
             "Epoxy is also used to make the laminate boards for printed circuit boards (PCBs), as the matrix for carbon fibre reinforced polymer (CFRP), and for tough surface coatings and floor paints. Compared with polyester resin it is stronger, sticks better and shrinks less as it cures, but it is more expensive."
-          ]
+          ],
+          "ask": "mat-ts2-4"
         },
         {
           "h": "Formaldehyde resins: MF, UF and PF",
@@ -5725,28 +5926,40 @@
             "2027"
           ],
           "p": [
-            "The 2027 syllabus also lists three formaldehyde thermosets. Melamine formaldehyde (MF) is hard, scratch resistant, heat resistant, food safe and odourless, and available in a good range of colours. It is compression moulded into tableware and picnic ware and made into decorative laminate sheets for kitchen worktops (for example Formica). Urea formaldehyde (UF) is hard, rigid and brittle, heat resistant, usually white and a good electrical insulator. It is compression moulded into electrical fittings such as plugs, sockets and switches, and it is used as a wood glue (for example Cascamite) and as the resin in MDF and chipboard.",
-            "Phenol formaldehyde (PF), also called Bakelite, is hard and brittle, very heat resistant and a good electrical insulator, but it is only made in dark colours. It is compression moulded into saucepan and kettle handles, electrical fittings and snooker balls. A memory aid for the thermosets is 'My Uncle Phil Eats Pies': MF, UF, PF, epoxy and polyester resin."
-          ]
+            "The 2027 syllabus also lists three formaldehyde thermosets.",
+            "Melamine formaldehyde (MF) is hard, scratch resistant, heat resistant, food safe and odourless, and available in a good range of colours. It is compression moulded into tableware and picnic ware and made into decorative laminate sheets for kitchen worktops (for example Formica).",
+            "Urea formaldehyde (UF) is hard, rigid and brittle, heat resistant, usually white and a good electrical insulator. It is compression moulded into electrical fittings such as plugs, sockets and switches, and it is used as a wood glue (for example Cascamite) and as the resin in MDF and chipboard.",
+            "Phenol formaldehyde (PF), also called Bakelite, is hard and brittle, very heat resistant and a good electrical insulator, but it is only made in dark colours. It is compression moulded into saucepan and kettle handles, electrical fittings and snooker balls.",
+            "A memory aid for the thermosets is 'My Uncle Phil Eats Pies': MF, UF, PF, epoxy and polyester resin."
+          ],
+          "ask": "mat-ts2-1"
         },
         {
           "h": "Compression moulding and casting",
           "p": [
             "Formaldehyde thermosets are shaped by compression moulding. A measured amount of moulding powder is placed in a heated mould, the two halves are pressed together, and the heat and pressure make the powder flow into shape and cure. Because the plastic sets in the mould, the product can be removed hot without losing its shape. Liquid resins such as polyester and epoxy are instead cast into moulds or laid up with fibres.",
             "Stock forms for thermosets are therefore moulding powders and granules, liquid resins with their hardeners, and ready-made laminate sheets. Products made from thermosets often show a sharp, glossy surface straight from the mould and need no further finish."
-          ]
+          ],
+          "ask": "mat-ts2-7"
         },
         {
           "h": "Choosing a thermoset, and the environment",
           "p": [
-            "Choose a thermoset when a part must stay rigid near heat or must insulate electricity. A saucepan handle is PF because it will not soften when hot. A plug or socket is UF because it insulates and will not soften if a connection gets warm. A kitchen worktop surface is MF laminate because it resists heat and scratches. A strong joint between different materials is epoxy.",
+            "Choose a thermoset when a part must stay rigid near heat or must insulate electricity.",
+            "- A saucepan handle is PF because it will not soften when hot.",
+            "- A plug or socket is UF because it insulates and will not soften if a connection gets warm.",
+            "- A kitchen worktop surface is MF laminate because it resists heat and scratches.",
+            "- A strong joint between different materials is epoxy.",
             "Environmentally, thermosets are a problem at the end of their life. They cannot be melted and remoulded, so most are sent to landfill or burned, although some are ground up and used as filler. Formaldehyde resins can also release small amounts of formaldehyde, which is why boards made with them need good ventilation when cut."
-          ]
+          ],
+          "ask": "mat-ts2-5"
         },
         {
           "h": "Exam focus: explaining why a thermoset is chosen",
           "p": [
-            "Thermosets are tested in Paper 3 (Resistant Materials for 2027, Materials for 2028), usually by asking why a thermoset rather than a thermoplastic suits a product. A typical part reads: \"Explain why the handle of a saucepan is made from a thermosetting polymer rather than a thermoplastic. (3 marks)\". The command word explain needs the property and the reason it matters. One mark is for the key idea that a thermoset will not soften when heated, a second for the reason, its cross-links lock the chains so heat cannot make them slide, and a third for the effect on the user, such as the handle stays rigid and is a poor conductor of heat, so it is safe to hold. Naming phenol formaldehyde can earn credit where a material is asked for.",
+            "Thermosets are tested in Paper 3 (Resistant Materials for 2027, Materials for 2028), usually by asking why a thermoset rather than a thermoplastic suits a product.",
+            "A typical part reads: \"Explain why the handle of a saucepan is made from a thermosetting polymer rather than a thermoplastic. (3 marks)\".",
+            "The command word explain needs the property and the reason it matters. One mark is for the key idea that a thermoset will not soften when heated, a second for the reason, its cross-links lock the chains so heat cannot make them slide, and a third for the effect on the user, such as the handle stays rigid and is a poor conductor of heat, so it is safe to hold. Naming phenol formaldehyde can earn credit where a material is asked for.",
             "Working knowledge questions for polyester and epoxy resin may ask you to describe how a resin is prepared and used: measure the resin, add the correct amount of catalyst or hardener, mix, pour or lay up, and allow to cure with ventilation, gloves and eye protection. Students lose marks by saying a thermoset melts, by treating epoxy as a single-part glue, or by answering \"it is heat resistant\" without explaining why that matters for the product."
           ]
         }
@@ -5791,7 +6004,8 @@
               "Compression moulded",
               "Saucepan and kettle handles, electrical fittings, snooker balls"
             ]
-          ]
+          ],
+          "after": 3
         }
       ],
       "diagrams": [
@@ -5804,7 +6018,8 @@
             "Close and press",
             "Heat cures, cross-links form",
             "Open and eject"
-          ]
+          ],
+          "after": 4
         },
         {
           "kind": "parts",
@@ -5831,7 +6046,8 @@
               "Boat hull",
               "polyester resin in GRP"
             ]
-          ]
+          ],
+          "after": 5
         }
       ],
       "keywords": [
@@ -5932,7 +6148,10 @@
             "Polyester"
           ],
           "answer": 0,
-          "why": "UF is a common wood adhesive and board resin."
+          "why": "UF is a common wood adhesive and board resin.",
+          "editions": [
+            "2027"
+          ]
         },
         {
           "id": "mat-ts2-7",
@@ -6207,28 +6426,38 @@
           "p": [
             "A composite is made by combining two or more different materials so that the result has better properties than any of them alone. The materials stay distinct inside the composite rather than mixing chemically like the elements in an alloy. Most engineering composites have a reinforcement, usually strong fibres, held in a matrix, usually a resin that binds the fibres together, protects them and spreads the load between them.",
             "Glass fibres on their own are strong in tension but floppy; polyester resin on its own is hard but brittle. Combined as GRP, they make a stiff, strong, light and tough material. The key exam phrase is that a composite combines materials to give improved properties, such as a high strength-to-weight ratio."
-          ]
+          ],
+          "ask": "mat-cp-3"
         },
         {
           "h": "Classifying composites",
           "p": [
-            "Composites can be classified by the form of their reinforcement. Fibre-reinforced composites, such as GRP, CFRP and Kevlar in resin, use long or chopped fibres in a polymer matrix and are the most important group for products. Laminated (layered) composites bond sheets together, such as plywood or melamine formaldehyde laminate, where decorative paper and resin layers make a hard surface. Particle composites hold particles in a matrix, such as concrete (stones in cement) or chipboard (wood chips in resin).",
+            "Composites can be classified by the form of their reinforcement.",
+            "- Fibre-reinforced composites, such as GRP, CFRP and Kevlar in resin, use long or chopped fibres in a polymer matrix and are the most important group for products.",
+            "- Laminated (layered) composites bond sheets together, such as plywood or melamine formaldehyde laminate, where decorative paper and resin layers make a hard surface.",
+            "- Particle composites hold particles in a matrix, such as concrete (stones in cement) or chipboard (wood chips in resin).",
             "There are natural composites too. Wood is cellulose fibres in a lignin matrix, and reinforced concrete combines steel bars, strong in tension, with concrete, strong in compression. Recognising the reinforcement and the matrix is the best way to explain why any composite behaves as it does."
-          ]
+          ],
+          "ask": "mat-cp-8"
         },
         {
           "h": "Glass reinforced polymer (GRP)",
           "p": [
             "GRP, also called glass reinforced plastic or fibreglass, is glass fibre mat set in polyester resin. It is strong, light, waterproof and corrosion resistant, and it can be moulded into large, complex shapes, which makes it ideal for one-off and batch production. Typical products are boat hulls, canoes, car body panels, helmets and water tanks.",
-            "It is usually made by hand lay-up in a mould. The mould is waxed with release agent, a coloured gel coat is brushed on to form the smooth outer surface, then layers of glass fibre mat are laid in and stippled with catalysed resin, and a roller squeezes out air bubbles. Several layers are built up, left to cure, then the part is removed and trimmed. The fibres are itchy and the resin gives off fumes, so gloves, a mask, eye protection and ventilation are essential."
-          ]
+            "It is usually made by hand lay-up in a mould.",
+            "1. The mould is waxed with release agent, a coloured gel coat is brushed on to form the smooth outer surface, then layers of glass fibre mat are laid in and stippled with catalysed resin, and a roller squeezes out air bubbles.",
+            "2. Several layers are built up, left to cure, then the part is removed and trimmed.",
+            "The fibres are itchy and the resin gives off fumes, so gloves, a mask, eye protection and ventilation are essential."
+          ],
+          "ask": "mat-cp-1"
         },
         {
           "h": "Carbon fibre reinforced polymer (CFRP)",
           "p": [
             "CFRP is made from carbon fibres set in epoxy resin. It has a very high strength-to-weight ratio and is very stiff, which is why it is used for Formula 1 cars, racing bicycle frames, aircraft parts, tennis rackets and drones. Its main drawback is that it is expensive, both as a material and to manufacture.",
             "Sheets of carbon fibre cloth, often already impregnated with resin, are laid up in moulds and cured, often in a heated pressure oven called an autoclave, which squeezes out air and gives a strong, void-free part. The fibres can be lined up in the directions where loads act, so the designer can put strength exactly where it is needed. CFRP is brittle under sharp impact, and damage inside the layers can be hard to see."
-          ]
+          ],
+          "ask": "mat-cp-2"
         },
         {
           "h": "Melamine formaldehyde laminate",
@@ -6238,26 +6467,31 @@
           "p": [
             "The 2028 syllabus lists melamine formaldehyde (MF) as a composite. In its most common product form, decorative laminate, layers of strong kraft paper are soaked in resin, a printed decorative paper is laid on top, and a clear overlay of melamine formaldehyde resin forms the surface. The stack is pressed under heat and pressure until the resins cure into a single hard sheet.",
             "The paper layers give the sheet strength and allow any colour, pattern or wood effect to be printed, while the MF resin gives a hard, scratch-resistant, heat-resistant, hygienic surface that is easy to wipe clean. The laminate is glued onto chipboard or MDF to make kitchen worktops, table tops, shop counters and furniture. MF is also a thermoset in its own right, moulded into tableware."
-          ]
+          ],
+          "ask": "mat-cp-7"
         },
         {
           "h": "Kevlar",
           "p": [
             "Kevlar is an aramid fibre with an extremely high tensile strength for its weight; weight for weight it is several times stronger than steel wire. It is tough, heat resistant and flexible when woven into fabric. It is woven into cloth or used as the reinforcement in a resin matrix.",
             "Uses include bullet-proof vests, helmets, sails, ropes, tyres and cut-resistant protective gloves. The 2027 syllabus lists Kevlar as a composite because it is so often used to reinforce resins, while the 2028 syllabus lists it with modern materials; learn it in both places. Kevlar weakens when exposed to ultraviolet light, so it is usually covered or coated."
-          ]
+          ],
+          "ask": "mat-cp-4"
         },
         {
           "h": "Composites and the environment",
           "p": [
             "Composites can save energy in use: a lighter car or aircraft body made from CFRP or GRP needs less fuel throughout its life, and GRP does not corrode, so it lasts a long time at sea. However, they are difficult to recycle because the fibres cannot easily be separated from the thermoset matrix, which cannot be remelted. Most waste composite is landfilled or burned.",
             "Making carbon fibre also uses a lot of energy, and the resins give off harmful fumes during manufacture. Research is developing ways to recover carbon fibres by burning or dissolving away the resin, and natural-fibre composites using flax or hemp in plant-based resins. In an evaluation, weigh the energy saved in use against the problems at the end of the product's life."
-          ]
+          ],
+          "ask": "mat-cp-6"
         },
         {
           "h": "Exam focus: defining a composite and linking it to a product",
           "p": [
-            "Composites are examined in Paper 3 (Resistant Materials for 2027, Materials for 2028), often as a two-step question in Section A or within the Section B product question. A typical question reads: \"(a) Explain what is meant by a composite material. (2 marks) (b) Give two reasons why GRP is suitable for the hull of a canoe. (2 marks)\". In part (a) one mark is for two or more different materials combined, and the second for the result having better properties than either material alone; naming a reinforcement in a matrix is a good way to show you understand. In part (b) each mark needs a property tied to the canoe: light so it is easy to carry and floats well, waterproof and corrosion resistant so it lasts in water, or mouldable into a smooth, curved shape.",
+            "Composites are examined in Paper 3 (Resistant Materials for 2027, Materials for 2028), often as a two-step question in Section A or within the Section B product question.",
+            "A typical question reads: \"(a) Explain what is meant by a composite material. (2 marks) (b) Give two reasons why GRP is suitable for the hull of a canoe. (2 marks)\".",
+            "In part (a) one mark is for two or more different materials combined, and the second for the result having better properties than either material alone; naming a reinforcement in a matrix is a good way to show you understand. In part (b) each mark needs a property tied to the canoe: light so it is easy to carry and floats well, waterproof and corrosion resistant so it lasts in water, or mouldable into a smooth, curved shape.",
             "Longer questions may ask you to compare CFRP with GRP or to discuss environmental impact, where marks come from balancing a benefit, such as fuel saved by a lighter vehicle, against a drawback, such as fibres that cannot be separated from the resin for recycling. Students most often lose marks by describing an alloy as a composite, or by writing \"strong\" without saying strong for its weight."
           ]
         }
@@ -6296,7 +6530,8 @@
               "Extremely high tensile strength for weight; tough; heat resistant; flexible fabric",
               "Bullet-proof vests, helmets, sails, ropes, tyres, protective gloves"
             ]
-          ]
+          ],
+          "after": 5
         },
         {
           "title": "Types of composite",
@@ -6321,7 +6556,8 @@
               "Natural",
               "Wood (cellulose in lignin)"
             ]
-          ]
+          ],
+          "after": 1
         }
       ],
       "diagrams": [
@@ -6335,7 +6571,8 @@
             "Lay glass mat",
             "Stipple resin, roll out air",
             "Cure, remove, trim"
-          ]
+          ],
+          "after": 2
         },
         {
           "kind": "equation",
@@ -6343,7 +6580,8 @@
           "caption": "Combining a reinforcement and a matrix gives improved properties.",
           "lhs": "Fibres + resin matrix",
           "rhs": "Composite",
-          "over": "bonded together"
+          "over": "bonded together",
+          "after": 0
         }
       ],
       "keywords": [
@@ -6455,7 +6693,10 @@
             "drill bits"
           ],
           "answer": 1,
-          "why": "It gives a hard, heat- and scratch-resistant decorative surface on chipboard or MDF."
+          "why": "It gives a hard, heat- and scratch-resistant decorative surface on chipboard or MDF.",
+          "editions": [
+            "2028"
+          ]
         },
         {
           "id": "mat-cp-8",
@@ -6723,28 +6964,36 @@
           "p": [
             "A smart material has a property that changes reversibly in response to a change in its environment, such as temperature, light, moisture or stress, and changes back when the condition is removed, without needing a power supply or control circuit. Thermochromic pigments and shape memory alloys are examples.",
             "Modern materials have been developed through new technology to give improved properties, such as graphene, Kevlar and metal foam. Alternative materials replace traditional ones, usually for sustainability, such as bamboo instead of timber or biopolymers instead of oil-based plastics. The 2027 syllabus names thermochromic materials, polymorph, shape memory alloy and shape memory polymer (acrylic). The 2028 syllabus adds photochromic and hydrochromic materials, biopolymers, bamboo, graphene, Kevlar and metal foam."
-          ]
+          ],
+          "ask": 11
         },
         {
           "h": "Colour-changing materials",
           "p": [
-            "Thermochromic materials change colour reversibly with temperature. They are available as pigments, inks and plastic sheet, need no power, and the pigments can be added to plastics and paints. They are used for baby spoons and bath ducks that warn when food or water is too hot, kettles, forehead thermometers, mugs that reveal a picture and battery testers.",
-            "Photochromic materials, a 2028 example, change colour reversibly when exposed to ultraviolet light and fade back indoors. They are used in spectacle lenses that darken in sunlight, UV-indicating beads and novelty inks and nail varnish. Hydrochromic materials, also 2028, change colour or become transparent when wet and return when dry. They are used for umbrellas and clothing whose patterns appear in the rain, wetness indicators on nappies, bath toys and safety signs that show when a surface is wet."
-          ]
+            "Thermochromic materials change colour reversibly with temperature. They are available as pigments, inks and plastic sheet, need no power, and the pigments can be added to plastics and paints.",
+            "They are used for baby spoons and bath ducks that warn when food or water is too hot, kettles, forehead thermometers, mugs that reveal a picture and battery testers.",
+            "Photochromic materials, a 2028 example, change colour reversibly when exposed to ultraviolet light and fade back indoors. They are used in spectacle lenses that darken in sunlight, UV-indicating beads and novelty inks and nail varnish.",
+            "Hydrochromic materials, also 2028, change colour or become transparent when wet and return when dry. They are used for umbrellas and clothing whose patterns appear in the rain, wetness indicators on nappies, bath toys and safety signs that show when a surface is wet."
+          ],
+          "ask": "mat-sm-4"
         },
         {
           "h": "Polymorph",
           "p": [
             "Polymorph is a thermoplastic supplied as white granules that soften at about 62 °C in hot water. When the granules turn clear they can be pressed together and moulded by hand, and on cooling they set hard, similar to nylon. It is reusable: reheat it and reshape it as often as needed.",
-            "To use it, pour hot water over the granules, wait until they turn clear, then remove them and mould them, taking care with the hot water. Polymorph is used for prototypes, models, repairs and especially ergonomic handles and grips, because a designer can squeeze it into a hand shape and test the fit. It is a great modelling material for testing ergonomics."
-          ]
+            "To use it, pour hot water over the granules, wait until they turn clear, then remove them and mould them, taking care with the hot water.",
+            "Polymorph is used for prototypes, models, repairs and especially ergonomic handles and grips, because a designer can squeeze it into a hand shape and test the fit. It is a great modelling material for testing ergonomics."
+          ],
+          "ask": "mat-sm-1"
         },
         {
           "h": "Shape memory alloys and polymers",
           "p": [
-            "A shape memory alloy (SMA), most commonly Nitinol, is a nickel–titanium alloy that can be deformed and then returns to a remembered shape when it is heated. It can act like a tiny muscle, or actuator. It is usually supplied as wire and heated by passing an electric current through it, so it contracts. Uses include spectacle frames that spring back when bent, dental braces, medical stents that open inside blood vessels, actuators in small robots and fire sprinkler triggers.",
+            "A shape memory alloy (SMA), most commonly Nitinol, is a nickel–titanium alloy that can be deformed and then returns to a remembered shape when it is heated. It can act like a tiny muscle, or actuator. It is usually supplied as wire and heated by passing an electric current through it, so it contracts.",
+            "Uses include spectacle frames that spring back when bent, dental braces, medical stents that open inside blood vessels, actuators in small robots and fire sprinkler triggers.",
             "Shape memory polymer (SMP), called smart acrylic in the 2027 syllabus, is pre-stretched acrylic sheet. When heated in an oven or with a heat gun it returns to its original smaller, thicker, flat shape. It can be laser cut and line bent, then reset by heating, so it is used for prototypes, packaging, novelty products and education."
-          ]
+          ],
+          "ask": "mat-sm-3"
         },
         {
           "h": "Biopolymers and bamboo",
@@ -6752,9 +7001,11 @@
             "2028"
           ],
           "p": [
-            "Biopolymers are polymers made from renewable plant sources such as maize starch, sugar cane or cellulose instead of crude oil. Examples are polylactic acid (PLA), starch-based plastics and cellulose films. Some are biodegradable or compostable, usually only in industrial composting, and they reduce dependence on finite oil. They are used for food packaging, disposable cutlery and cups, carrier bags, 3D printing filament and plant pots. Drawbacks include lower heat resistance and the land and water needed to grow the crops.",
+            "Biopolymers are polymers made from renewable plant sources such as maize starch, sugar cane or cellulose instead of crude oil. Examples are polylactic acid (PLA), starch-based plastics and cellulose films.",
+            "Some are biodegradable or compostable, usually only in industrial composting, and they reduce dependence on finite oil. They are used for food packaging, disposable cutlery and cups, carrier bags, 3D printing filament and plant pots. Drawbacks include lower heat resistance and the land and water needed to grow the crops.",
             "Bamboo is a grass, not a tree, and it is one of the fastest-growing plants, ready to harvest in a few years and regrowing from its roots without replanting. It has high tensile strength for its weight, is light, flexible and hard-wearing, so it is an alternative to timber. It is used for flooring, furniture, kitchenware, laminated bamboo boards, bicycle frames and scaffolding in parts of Asia."
-          ]
+          ],
+          "ask": "mat-sm-5"
         },
         {
           "h": "Modern materials: graphene, Kevlar and metal foam",
@@ -6764,12 +7015,15 @@
           "p": [
             "Graphene is a single layer of carbon atoms arranged in a hexagonal pattern. It is extremely strong for its weight, very light, flexible and almost transparent, and an excellent conductor of heat and electricity. Many uses are still being developed, but it is already added to composites in sports equipment such as tennis rackets and cycle tyres, and is being developed for batteries, sensors, flexible screens and protective coatings.",
             "Kevlar is an aramid fibre with extremely high tensile strength for its weight, used for body armour, helmets, ropes, sails, tyres and protective gloves. Metal foam is a metal, often aluminium, containing a large proportion of gas-filled pores. It is very light yet stiff and absorbs a great deal of energy when crushed, and it insulates against sound and heat. It is used in crash-absorbing car parts, lightweight panels, heat exchangers and sound insulation."
-          ]
+          ],
+          "ask": "mat-sm-7"
         },
         {
           "h": "Exam focus: suggesting a smart material for a product",
           "p": [
-            "Smart and modern materials appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), and they suit the Section B scenario question, where you apply them to an unfamiliar product. A typical part reads: \"Suggest how a smart material could be used to warn a parent that a child's drink is too hot. (3 marks)\". The command word suggest means there is more than one acceptable answer, but each mark needs a clear idea. The first mark is for naming a suitable material, a thermochromic pigment or ink in the cup's plastic; the second for how it works, changing colour at a set temperature; the third for why it suits the user, for example it changes back as the drink cools, needs no batteries and gives an instant visual warning.",
+            "Smart and modern materials appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), and they suit the Section B scenario question, where you apply them to an unfamiliar product.",
+            "A typical part reads: \"Suggest how a smart material could be used to warn a parent that a child's drink is too hot. (3 marks)\".",
+            "The command word suggest means there is more than one acceptable answer, but each mark needs a clear idea. The first mark is for naming a suitable material, a thermochromic pigment or ink in the cup's plastic; the second for how it works, changing colour at a set temperature; the third for why it suits the user, for example it changes back as the drink cools, needs no batteries and gives an instant visual warning.",
             "Definition questions are short but strict: a smart material responds to a change in its environment and changes back. Students lose marks by calling graphene, Kevlar or metal foam smart, when they are modern materials, by confusing photochromic with thermochromic, or by naming a material without the trigger. For 2027 candidates, the named materials are thermochromic materials, polymorph, shape memory alloy and smart acrylic; 2028 adds the rest of this lesson."
           ]
         }
@@ -6820,7 +7074,8 @@
               "Pre-stretched sheet returns to original smaller, thicker shape; can be reset",
               "Prototypes, packaging, novelty products, education"
             ]
-          ]
+          ],
+          "after": 1
         },
         {
           "title": "Modern and alternative materials",
@@ -6855,7 +7110,8 @@
               "Porous metal; very light, stiff; absorbs impact energy; insulates",
               "Crash structures, light panels, heat exchangers, sound insulation"
             ]
-          ]
+          ],
+          "after": 5
         }
       ],
       "diagrams": [
@@ -6888,7 +7144,8 @@
               "Polymorph",
               "hot water"
             ]
-          ]
+          ],
+          "after": 3
         },
         {
           "kind": "flow",
@@ -6899,7 +7156,8 @@
             "Wait until clear",
             "Mould by hand",
             "Cools hard like nylon"
-          ]
+          ],
+          "after": 2
         }
       ],
       "keywords": [
@@ -6951,7 +7209,10 @@
             "Polymorph"
           ],
           "answer": 0,
-          "why": "Photochromic materials respond to UV light."
+          "why": "Photochromic materials respond to UV light.",
+          "editions": [
+            "2028"
+          ]
         },
         {
           "id": "mat-sm-3",
@@ -6987,7 +7248,10 @@
             "It cannot be used for flooring"
           ],
           "answer": 1,
-          "why": "Bamboo is a grass that regrows quickly, making it a sustainable alternative to timber."
+          "why": "Bamboo is a grass that regrows quickly, making it a sustainable alternative to timber.",
+          "editions": [
+            "2028"
+          ]
         },
         {
           "id": "mat-sm-6",
@@ -7011,7 +7275,10 @@
             "a biopolymer made from maize"
           ],
           "answer": 2,
-          "why": "Graphene is a one-atom-thick carbon sheet: very strong, light and conductive."
+          "why": "Graphene is a one-atom-thick carbon sheet: very strong, light and conductive.",
+          "editions": [
+            "2028"
+          ]
         },
         {
           "id": "mat-sm-8",
@@ -7023,7 +7290,10 @@
             "is light and absorbs a lot of energy when crushed"
           ],
           "answer": 3,
-          "why": "Its pores collapse progressively, soaking up impact energy."
+          "why": "Its pores collapse progressively, soaking up impact energy.",
+          "editions": [
+            "2028"
+          ]
         }
       ],
       "written": [
@@ -7281,47 +7551,55 @@
           "p": [
             "Materials are bought from suppliers in standard forms and sizes, called stock forms or market forms. Designing around them saves money and time: standard sections are cheaper because they are made in huge quantities, they are available quickly, less material is wasted, and parts fit standard components and tools.",
             "Exam questions ask you to name a suitable stock form, or to write a material specification. A professional specification gives the material, its form and its sizes, usually length × width × thickness in millimetres, for example 'MDF 2440 × 1220 × 12 mm'. Learning the main forms for each material group lets you design products that can actually be made."
-          ]
+          ],
+          "ask": "mat-fm-5"
         },
         {
           "h": "Timber stock forms",
           "p": [
             "Timber is sold sawn or planed. Rough sawn timber comes straight from the saw, with a rough surface and nominal sizes, and is used for building work that will be hidden. Planed timber is smoother and slightly smaller than the sawn size: PAR means planed all round and PSE means planed square edge. A typical specification is 'PAR pine 20 × 45 mm'.",
             "Timber is also sold as square and rectangular sections (battens), strips, mouldings with shaped profiles for skirting and picture frames, and dowel rod. Wide boards of hardwood are sold by length, width and thickness, and veneers as thin sheets. Remember that timber cut from a log is limited in width, which is one reason manufactured boards are used for wide panels."
-          ]
+          ],
+          "ask": "mat-fm-1"
         },
         {
           "h": "Manufactured board forms",
           "p": [
             "Manufactured boards are sold as sheets, normally 2440 × 1220 mm, often with half and quarter sheets for smaller jobs. Thicknesses are standard: for example 3, 6, 9, 12, 18 and 25 mm are common for plywood and MDF, with hardboard about 3 to 6 mm.",
             "Boards are also sold ready faced, for example melamine-faced chipboard for kitchen units, veneered MDF that looks like oak, and plywood graded for interior, exterior (WBP) or marine use. Specify the board, the grade or facing and the sheet size and thickness, for example '18 mm melamine-faced chipboard, 2440 × 1220 mm'."
-          ]
+          ],
+          "ask": 3
         },
         {
           "h": "Metal stock forms",
           "p": [
             "Metals come in many sections: round bar, square bar, flat bar or strip, hexagon bar, round and square tube, angle (L section), channel (U section), I-beams and rolled steel joists (RSJs) for buildings and bridges, sheet, thicker plate and wire. Metals for casting are bought as ingots or pellets.",
             "Mild steel is sold as black mild steel, hot rolled with a dark oxide scale, cheaper and less accurate in size, or as bright drawn mild steel (BDMS), cold drawn to an accurate size with a clean, bright surface that is ready to machine. Specify like this: 'bright drawn mild steel round bar Ø10 mm × 1 m'. Tube is specified by outside diameter and wall thickness, sheet by thickness in mm."
-          ]
+          ],
+          "ask": "mat-fm-2"
         },
         {
           "h": "Polymer stock forms",
           "p": [
             "Polymers are supplied as sheet in many thicknesses and colours (for example '3 mm cast acrylic sheet 600 × 400' or 1 mm HIPS for vacuum forming), rod, tube, film, foam blocks such as expanded polystyrene, and filament for 3D printing. Industrial moulding uses granules, also called pellets; dip coating uses powder; thermosetting resins come as liquids with hardeners and as moulding powders.",
             "Acrylic is made as cast sheet, which is harder and machines and laser cuts cleanly, and as cheaper extruded sheet, which is more even in thickness and bends easily on a strip heater. Choosing the right form affects the process: you vacuum form sheet, injection mould granules and cast liquid resin."
-          ]
+          ],
+          "ask": "mat-fm-3"
         },
         {
           "h": "Writing a materials list",
           "p": [
             "When you plan a product, list every part with its material, stock form and finished size, then add a cutting allowance. Sizes are usually given as length × width × thickness in mm, diameters with the symbol Ø, and sheet material by thickness. Check that each part can be cut from a standard length or sheet with little waste.",
             "For example, a small shelf could list: two sides, PAR pine 200 × 95 × 18 mm; one shelf, 6 mm plywood 400 × 95 mm; one hanging rail, Ø10 mm beech dowel × 400 mm. A precise list lets a supplier quote prices and helps you show 'knowledge of available stock forms, types and sizes' in your project folder."
-          ]
+          ],
+          "ask": 8
         },
         {
           "h": "Exam focus: specifying a stock form",
           "p": [
-            "Stock forms are tested in Paper 3 (Resistant Materials for 2027, Materials for 2028), most often as a short part of the Section B product question, where a drawing of a product is given and you must say what each part could be made from. A typical part reads: \"Give a suitable material and stock form for the legs of the steel stool shown. (2 marks)\". One mark is for a suitable material, such as mild steel, and the second for a stock form that suits the job, such as square tube, because it is light, rigid and easy to cut and weld. Adding sensible sizes, for example 25 × 25 mm square tube with a 1.5 mm wall, shows professional knowledge and is often what separates a full answer from a partial one.",
+            "Stock forms are tested in Paper 3 (Resistant Materials for 2027, Materials for 2028), most often as a short part of the Section B product question, where a drawing of a product is given and you must say what each part could be made from.",
+            "A typical part reads: \"Give a suitable material and stock form for the legs of the steel stool shown. (2 marks)\".",
+            "One mark is for a suitable material, such as mild steel, and the second for a stock form that suits the job, such as square tube, because it is light, rigid and easy to cut and weld. Adding sensible sizes, for example 25 × 25 mm square tube with a 1.5 mm wall, shows professional knowledge and is often what separates a full answer from a partial one.",
             "Other questions ask you to state why standard sizes are used, where each mark needs a separate reason: cheaper, readily available, less waste, fits standard components. Students lose marks by naming only a material such as \"metal\" or \"plastic\", by giving a form that cannot do the job, such as sheet for a frame, or by writing sizes without units or in the wrong order."
           ]
         }
@@ -7366,7 +7644,8 @@
               "Granules, powder and liquid",
               "Plastic granules for moulding, resins, powder for dip coating"
             ]
-          ]
+          ],
+          "after": 0
         },
         {
           "title": "Specifying stock",
@@ -7391,7 +7670,8 @@
               "Polymer",
               "3 mm cast acrylic sheet 600 × 400"
             ]
-          ]
+          ],
+          "after": 5
         }
       ],
       "diagrams": [
@@ -7428,7 +7708,8 @@
               "Sheet",
               "panels, cases"
             ]
-          ]
+          ],
+          "after": 3
         },
         {
           "kind": "compare",
@@ -7451,7 +7732,8 @@
               "Accurate size",
               "Ready to machine"
             ]
-          }
+          },
+          "after": 3
         }
       ],
       "keywords": [
@@ -7877,14 +8159,16 @@
           "p": [
             "Every material has an environmental impact at each stage of its life cycle: extracting the raw material, processing it, manufacturing the product, transporting it, using it, and dealing with it at the end of its life. A designer has a responsibility to reduce that impact by choosing materials carefully and designing products that use less material, last longer and can be repaired, reused or recycled.",
             "The 6 Rs give a useful checklist: Rethink the design, Refuse unnecessary materials, Reduce the amount used, Reuse parts, Repair rather than replace, and Recycle at the end of life. Products designed for disassembly, with parts that separate easily and are labelled by material, are much easier to recycle."
-          ]
+          ],
+          "ask": 0
         },
         {
           "h": "Polymers and the environment",
           "p": [
             "Most polymers come from crude oil, a finite resource, and producing them uses energy and releases greenhouse gases. Plastic waste that is not collected can last for hundreds of years, harms wildlife and breaks down into microplastics. On the other hand, plastics are light, so they save fuel in transport, and they make durable, hygienic products.",
-            "Thermoplastics can be recycled by melting and remoulding, so they are marked with resin identification codes 1 to 7: 1 PET, 2 HDPE, 3 PVC, 4 LDPE, 5 PP, 6 PS and 7 other. Recycled PET (rPET) is made into new bottles and fleece fibres. Thermosets cannot be remelted, so they are much harder to recycle. Some polymers are toxic when burned: PVC gives off chlorine gas, which is why it must never be laser cut."
-          ]
+            "Thermoplastics can be recycled by melting and remoulding, so they are marked with resin identification codes 1 to 7: 1 PET, 2 HDPE, 3 PVC, 4 LDPE, 5 PP, 6 PS and 7 other. Recycled PET (rPET) is made into new bottles and fleece fibres. Thermosets cannot be remelted, so they are much harder to recycle. Some polymers are toxic when burned: PVC gives off fumes containing chlorine, mainly hydrogen chloride gas, which is why it must never be laser cut."
+          ],
+          "ask": "mat-su-1"
         },
         {
           "h": "Biopolymers",
@@ -7894,43 +8178,51 @@
           "p": [
             "Biopolymers are made from renewable plant sources such as maize starch or sugar cane instead of oil, so they reduce dependence on a finite resource, and the plants absorb carbon dioxide as they grow. PLA is the best-known example, used for 3D printing filament, cups and food packaging.",
             "Their environmental benefits must be judged carefully. Many only biodegrade in industrial composting at high temperatures, not in the ground or the sea. Mixed into normal plastic recycling they contaminate it, so they need separate collection. Growing the crops uses land, water and fertiliser that could grow food. A balanced answer gives the benefit and the limitation."
-          ]
+          ],
+          "ask": "mat-su-6"
         },
         {
           "h": "Timbers and boards",
           "p": [
             "Timber is renewable, because trees can be replanted, and growing trees store carbon. Softwoods grow quickly and are generally more sustainable than slow-growing hardwoods. Many tropical hardwoods such as mahogany and teak come from rainforests, where illegal or poorly managed logging causes deforestation and loss of habitat, so designers should specify timber with FSC certification, which shows it comes from responsibly managed forests that are replanted.",
             "Manufactured boards make good use of waste wood, small trees and offcuts, but their adhesives contain formaldehyde and they are hard to recycle when faced with plastic laminates. Waste timber can be reused, chipped into chipboard, composted or burned for energy. Seasoning in a kiln and transporting heavy timber around the world both use energy, which is one reason to choose local timbers."
-          ]
+          ],
+          "ask": "mat-su-2"
         },
         {
           "h": "Metals and composites",
           "p": [
             "Metals are made from ores, which are finite. Mining scars the landscape, and extracting metals from ores uses a great deal of energy; aluminium, in particular, needs huge amounts of electricity. However, most metals can be recycled again and again without losing quality, and recycling uses far less energy than extraction, so scrap metal is valuable. Steel is easy to separate from waste with magnets.",
             "Metals can be toxic: lead is avoided in products people touch, which is why lead-free solder is now used. Composites save fuel because they are light, and they resist corrosion, but separating fibres from a thermoset matrix is very difficult, so most composite waste is landfilled or burned. Designers should weigh the benefits in use against the problems at the end of life."
-          ]
+          ],
+          "ask": "mat-su-3"
         },
         {
           "h": "Smart, modern and alternative materials",
           "p": [
             "The newer materials have environmental impacts too. Bamboo is the clearest alternative: it grows very quickly, regrows from its roots without replanting and absorbs carbon dioxide as it grows. However, most bamboo is grown in Asia and shipped long distances, and laminated bamboo boards and flooring are bonded with adhesives, which makes them harder to compost or recycle.",
-            "Metal foam is usually aluminium, so it carries aluminium's high extraction energy, but it can be remelted and it saves fuel when used to lighten vehicles. Kevlar is made from oil-based chemicals and is hard to recycle, though products such as protective gloves and helmets last a long time. Shape memory alloys contain nickel and titanium, finite metals that must be mined, although only small amounts are used. Polymorph is a reusable thermoplastic, so modelling with it wastes very little material. Graphene is used in tiny amounts, but making it can be energy intensive. In an answer, state the benefit and the drawback for the specific material."
+            "Metal foam is usually aluminium, so it carries aluminium's high extraction energy, but it can be remelted and it saves fuel when used to lighten vehicles. Kevlar is made from oil-based chemicals and is hard to recycle, though products such as protective gloves and helmets last a long time.",
+            "Shape memory alloys contain nickel and titanium, finite metals that must be mined, although only small amounts are used. Polymorph is a reusable thermoplastic, so modelling with it wastes very little material. Graphene is used in tiny amounts, but making it can be energy intensive. In an answer, state the benefit and the drawback for the specific material."
           ],
           "editions": [
             "2028"
-          ]
+          ],
+          "ask": 10
         },
         {
           "h": "Choosing materials responsibly",
           "p": [
             "When you justify a material on environmental grounds, be specific. Good points include using recycled material such as rPET or recycled aluminium; choosing FSC-certified or fast-growing timber; using a single, labelled thermoplastic so the product is easy to recycle; reducing the amount of material, for example with thinner walls or ribs; avoiding toxic materials and finishes; choosing local materials to cut transport; and designing for disassembly and repair.",
             "Recycling symbols help users dispose of products correctly. The Möbius loop of three chasing arrows shows a product can be recycled; when a percentage is printed inside, it shows how much recycled material it contains. Resin codes identify the plastic. A product's environmental claim is stronger when the designer explains how it reduces impact at more than one stage of the life cycle."
-          ]
+          ],
+          "ask": "mat-su-5"
         },
         {
           "h": "Exam focus: suggesting changes to reduce environmental impact",
           "p": [
-            "Environmental questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), and are a favourite final part of the Section B product question. A typical part reads: \"Suggest two ways the design of this plastic toy could be changed to reduce its environmental impact. Explain each suggestion. (4 marks)\". Each suggestion earns one mark and each explanation a second. A strong answer might say: make every part from one labelled thermoplastic, such as polypropylene, so the toy can be sorted and recycled at the end of its life; and use snap fits instead of glue so the parts separate easily for repair or recycling.",
+            "Environmental questions appear in Paper 3 (Resistant Materials for 2027, Materials for 2028), and are a favourite final part of the Section B product question.",
+            "A typical part reads: \"Suggest two ways the design of this plastic toy could be changed to reduce its environmental impact. Explain each suggestion. (4 marks)\".",
+            "Each suggestion earns one mark and each explanation a second. A strong answer might say: make every part from one labelled thermoplastic, such as polypropylene, so the toy can be sorted and recycled at the end of its life; and use snap fits instead of glue so the parts separate easily for repair or recycling.",
             "Where the question asks you to explain a material choice, link the material to a stage of the life cycle: renewable FSC timber at the extraction stage, recycled aluminium needing less energy in processing, or lightweight composites saving fuel in use. Students lose marks with vague phrases such as \"make it eco-friendly\" or \"recycle it\" without saying how, by giving the same idea twice in different words, or by claiming biopolymers simply rot away anywhere."
           ]
         }
@@ -7979,7 +8271,8 @@
               "Energy-intensive fibres; resin fumes; save fuel in use",
               "Very hard to separate and recycle"
             ]
-          ]
+          ],
+          "after": 4
         },
         {
           "title": "Resin identification codes",
@@ -8024,7 +8317,8 @@
               "Other (including PLA)",
               "Mixed or other polymers"
             ]
-          ]
+          ],
+          "after": 1
         }
       ],
       "diagrams": [
@@ -8037,7 +8331,8 @@
             "Process and manufacture",
             "Transport and use",
             "Dispose or recycle"
-          ]
+          ],
+          "after": 0
         },
         {
           "kind": "list",
@@ -8050,7 +8345,8 @@
             "Reuse",
             "Repair",
             "Recycle"
-          ]
+          ],
+          "after": 6
         }
       ],
       "keywords": [
@@ -8150,7 +8446,10 @@
             "They are always more expensive than metal"
           ],
           "answer": 1,
-          "why": "PLA needs high-temperature industrial composting and separate collection."
+          "why": "PLA needs high-temperature industrial composting and separate collection.",
+          "editions": [
+            "2028"
+          ]
         },
         {
           "id": "mat-su-7",
@@ -8404,7 +8703,7 @@
         "Acrylic (PMMA): rigid, clear (about 92% light), polishes well but brittle; signs, displays, light diffusers. Polystyrene (HIPS) vacuum forms easily; EPS foam insulates and cushions.",
         "ABS is tough with high impact strength for casings and LEGO; nylon is self-lubricating and hard-wearing for gears and bearings.",
         "LDPE is soft and flexible for bags and film; HDPE is stiffer and food safe for milk bottles; PET is clear and recyclable for drink bottles.",
-        "PVC is rigid (uPVC window frames, pipes) or flexible (cable insulation); it releases chlorine gas, so never laser cut it. PP has living hinges and is dishwasher safe.",
+        "PVC is rigid (uPVC window frames, pipes) or flexible (cable insulation); it releases chlorine fumes, so never laser cut it. PP has living hinges and is dishwasher safe.",
         "PLA is a plant-based biopolymer used for 3D printing and packaging; it only composts in industrial facilities and must be kept out of normal recycling.",
         "Polyester resin sets with a catalyst and becomes GRP with glass fibre; epoxy resin is a two-part, equal-mix, very strong adhesive and the CFRP matrix.",
         "Environmental impact: oil is finite, waste lasts centuries and forms microplastics; resin codes 1 PET, 2 HDPE, 3 PVC, 4 LDPE, 5 PP, 6 PS, 7 other aid recycling.",

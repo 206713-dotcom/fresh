@@ -1,5 +1,5 @@
 // Fresh Biology · drawn diagrams for topic 2, Organisation of the organism.
-import {T, N, H, L, A, BA, pill, rad, lin, svg, rng, f, nucG, mitoG, chlG, orgDefs, INK, LEAD, NOTE, ACC} from './kit.js';
+import {T, N, H, L, A, BA, pill, rad, lin, svg, rng, f, nucG, mitoG, chlG, orgDefs, INK, LEAD, NOTE, ACC} from './kit.js?v=2';
 
 const ART = {};
 
@@ -91,15 +91,15 @@ ART['t02-plant-cells'] = (() => {
   const p = 't02-pla-';
   let b = H(190, 28, 'Root hair cell') + H(548, 28, 'Palisade mesophyll cell');
   // soil particles
-  const soil = [[300, 72, 22], [332, 128, 18], [296, 176, 20], [360, 186, 16], [250, 222, 14], [362, 82, 14]];
-  b += `<rect x="30" y="44" width="360" height="220" rx="14" fill="url(#${p}soil)"/>`;
+  const soil = [[238, 84, 15], [332, 128, 18], [296, 176, 20], [354, 186, 16], [262, 226, 14], [360, 98, 12]];
+  b += `<rect x="30" y="44" width="346" height="234" rx="14" fill="url(#${p}soil)"/>`;
   b += soil.map(([x, y, q]) => `<ellipse cx="${x}" cy="${y}" rx="${q}" ry="${f(q * .8)}" fill="#d3b98a" stroke="#a88a58" stroke-width="1.2"/>`).join('');
   b += `<path d="M44 210V94Q44 84 54 84H148Q158 84 158 94V118C200 118 250 128 302 140C318 144 320 156 304 158C250 160 200 158 158 158V210Q158 220 148 220H54Q44 220 44 210Z" fill="#cfe0c0" stroke="#5f8a4a" stroke-width="2.4"/>`;
   b += `<path d="M50 206V98Q50 90 58 90H144Q152 90 152 98V124C200 124 250 132 300 146C308 148 308 152 300 152C250 154 200 152 152 152V206Q152 214 144 214H58Q50 214 50 206Z" fill="#f4faee" stroke="#8fb07a" stroke-width="1.2"/>`;
   b += `<rect x="64" y="112" width="74" height="84" rx="16" fill="url(#${p}vac)" stroke="#7ea3c9" stroke-width="1.3"/>` + nucG(212, 138, 12, 8, p) + mitoG(122, 205, 8, 4, 0, p);
   b += L(232, 252, 'middle', 236, 146, 'root hair', {size: 14}) + N(232, 268, 'large surface area', 'middle');
   b += L(96, 254, 'middle', 96, 188, 'vacuole', {size: 14}) + L(160, 58, 'middle', 158, 90, 'cell wall', {size: 14});
-  b += A(330, 100, 296, 132, '#2f7fc4', 2, 8) + N(318, 66, 'water and ions', 'middle', {fill: '#2f7fc4'});
+  b += A(330, 100, 296, 132, '#2f7fc4', 2, 8) + N(316, 68, 'water and ions', 'middle', {fill: '#2f7fc4'});
   b += N(210, 306, 'absorbs water and mineral ions;', 'middle') + N(210, 322, 'no chloroplasts underground', 'middle');
   // palisade cell
   b += `<rect x="488" y="48" width="120" height="236" rx="18" fill="#c8e2ab" stroke="#4f8a34" stroke-width="2.4"/><rect x="495" y="55" width="106" height="222" rx="14" fill="#eef7e2" stroke="#7fae5f" stroke-width="1.3"/><rect x="514" y="80" width="68" height="172" rx="20" fill="url(#${p}vac)" stroke="#7ea3c9" stroke-width="1.3"/>`;

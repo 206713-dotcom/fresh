@@ -149,6 +149,12 @@ h1 small{display:block;font:500 15.5px/1.4 var(--fb);color:var(--ink);text-trans
 .row{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim)} .row b{color:var(--ink)}
 .miss{max-height:180px;overflow:auto;font-size:14.5px;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.arena *,.arena,.storm i,.arena::after,.ladder li{animation:none!important}}
+/* readable labels, and a game that fills a big screen */
+.stat span,.ph,.cap,th{font-size:13px;letter-spacing:0;text-transform:none}
+@media(min-width:1500px){.wrap{max-width:1360px}}
+@media(min-width:1700px){.wrap{zoom:1.28} .over>*{zoom:1.28}}
+@media(min-width:2200px){.wrap{zoom:1.6} .over>*{zoom:1.6}}
+@media(min-width:3000px){.wrap,.over>*{zoom:2}}
 </style></head><body>
 <div class="wrap">
   <nav class="topnav" aria-label="Back"><a href="./">← All games</a><a href="../index.html#chemistry">Quilio Chemistry</a></nav>

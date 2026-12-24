@@ -112,9 +112,9 @@ test('Practice runs the workspaces’ own markers, loaded from their original fi
   }
 });
 
-test('every lesson-practice case is an unchanged copy of a Paper 1 case', () => {
+test('every lesson-practice case is an unchanged copy of a Paper 1 case, from the bank or written for Fresh', () => {
   const picks = json('subjects/business/learn/data/lesson-practice.json');
-  const bank = new Map(json('subjects/business/data/paper1.json').map(s => [s.scenario_id, s]));
+  const bank = new Map([...json('subjects/business/data/paper1.json'), ...json('subjects/business/data/new-cases-p1.json').cases].map(s => [s.scenario_id, s]));
   assert.equal(Object.keys(picks).length, 24);
   for (const [id, sets] of Object.entries(picks)) {
     assert.ok(sets.length >= 3, `${id} has cases`);

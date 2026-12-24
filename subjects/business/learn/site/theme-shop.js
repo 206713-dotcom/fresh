@@ -60,7 +60,7 @@
     daylight: {
       '--card': '#fffefa', '--muted': '#6f877a', '--green': '#2f6b4f',
       '--paper': '#fffefa', '--glass': 'rgba(255,255,255,.82)', '--glass-2': 'rgba(255,255,255,.6)',
-      '--ink': '#132c27', '--ink-2': '#3d5a4c', '--ink-3': '#6f877a',
+      '--ink': '#132c27', '--ink-2': '#3d5a4c', '--ink-3': '#55685d',
       '--line': 'rgba(19,44,39,.13)', '--line-2': 'rgba(19,44,39,.07)',
       '--accent': '#2f6b4f', '--accent-2': '#203e32', '--tint': '#f2f7da',
       '--sun': '#e8875a', '--sun-tint': '#fdf0e3', '--good': '#2f7d4f', '--good-tint': '#e6f2dc',
@@ -82,7 +82,7 @@
     sepia: {
       '--card': '#fbf5e6', '--muted': '#8a7554', '--green': '#4c3a16',
       '--paper': '#f2e7cf', '--glass': 'rgba(251,245,230,.82)', '--glass-2': 'rgba(251,245,230,.6)',
-      '--ink': '#372a17', '--ink-2': '#6a5840', '--ink-3': '#8a7554',
+      '--ink': '#372a17', '--ink-2': '#6a5840', '--ink-3': '#6a5737',
       '--line': 'rgba(76,58,22,.22)', '--line-2': 'rgba(76,58,22,.1)',
       '--accent': '#7a5c22', '--accent-2': '#4c3a16', '--tint': '#efe2c4',
       '--sun': '#c7762f', '--sun-tint': '#f6e8cd', '--good': '#6b7a2e', '--good-tint': '#eae0bd',
@@ -93,7 +93,7 @@
     blueprint: {
       '--card': '#f4f9ff', '--muted': '#64809b', '--green': '#174a6b',
       '--paper': '#eaf2fb', '--glass': 'rgba(244,249,255,.82)', '--glass-2': 'rgba(244,249,255,.6)',
-      '--ink': '#12314a', '--ink-2': '#3a5b78', '--ink-3': '#64809b',
+      '--ink': '#12314a', '--ink-2': '#3a5b78', '--ink-3': '#466480',
       '--line': 'rgba(23,74,107,.18)', '--line-2': 'rgba(23,74,107,.08)',
       '--accent': '#2e6f9e', '--accent-2': '#174a6b', '--tint': '#e2eefb',
       '--sun': '#c2751f', '--sun-tint': '#fdf0e0', '--good': '#247a86', '--good-tint': '#dff1f3',
@@ -104,7 +104,7 @@
     sakura: {
       '--card': '#fff8fa', '--muted': '#a07785', '--green': '#7a2f45',
       '--paper': '#fdf0f4', '--glass': 'rgba(255,248,250,.82)', '--glass-2': 'rgba(255,248,250,.6)',
-      '--ink': '#3f1f2a', '--ink-2': '#7a5561', '--ink-3': '#a07785',
+      '--ink': '#3f1f2a', '--ink-2': '#7a5561', '--ink-3': '#80525f',
       '--line': 'rgba(122,47,69,.18)', '--line-2': 'rgba(122,47,69,.08)',
       '--accent': '#a84460', '--accent-2': '#7a2f45', '--tint': '#fbe8f0',
       '--sun': '#d97a4f', '--sun-tint': '#fdeee5', '--good': '#4a8062', '--good-tint': '#e6f2e9',
@@ -300,7 +300,7 @@
       '.thm .thm-coins{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid #d9a441;background:rgba(217,164,65,.12);color:#8a5a12;font:600 13px var(--display)}',
       '.thm .thm-shop{padding:10px 12px;display:grid;gap:8px}',
       '.thm .thm-shop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px}',
-      '.thm .thm-shop-lbl{font:600 11px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}',
+      '.thm .thm-shop-lbl{font:600 11px var(--display);color:var(--ink-3)}',
       '.thm .thm-bal{font:600 12px var(--display);color:var(--ink-2)}',
       '.thm .thm-list{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));max-height:420px;overflow-y:auto;overscroll-behavior:contain}',
       '.thm .thm-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:1px solid transparent;border-radius:12px;background:transparent;cursor:pointer;color:var(--ink);transition:background .15s,border-color .15s}',
@@ -339,54 +339,15 @@
     var s = document.createElement('style');
     s.id = LIVE_STYLE_ID;
     s.textContent = [
-      'html[data-theme] body{background:linear-gradient(180deg,var(--tint) 0%,var(--lime-2) 26%,var(--card) 58%,var(--paper) 100%) fixed;background-color:var(--paper);color:var(--ink)}',
-      'html[data-theme] body::before{background:radial-gradient(60vmax 60vmax at 90% -16%,rgba(255,255,255,.7),rgba(255,255,255,0) 62%),radial-gradient(50vmax 50vmax at -10% 110%,var(--ec-glow),rgba(246,187,131,0) 60%)}',
-      'html[data-theme] .bar{background:var(--glass)}',
       'html[data-theme] .btn{background:var(--fresh);border-color:var(--fresh);color:var(--card)}',
       'html[data-theme] .btn:hover{background:var(--fresh-deep);color:var(--tint)}',
       'html[data-theme] .btn.ghost{background:var(--glass-2);border-color:var(--line);color:var(--ink)}',
       'html[data-theme] .chip.is-on,html[data-theme] .seg button.is-on,html[data-theme] .orb-chips button.is-on{background:var(--fresh);border-color:var(--fresh);color:var(--tint)}',
       'html[data-theme] .notes strong,html[data-theme] .ms strong,html[data-theme] .first-look strong{font-weight:600;background-color:var(--ec-mark);padding:0 .12em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}',
-      'html[data-theme] .first-look{background:linear-gradient(135deg,var(--tint),var(--card))}',
-      'html[data-theme] .lbl,html[data-theme] .call.def .lbl{color:var(--accent)}',
-      'html[data-theme] .call{background:var(--glass-2)}',
-      'html[data-theme] .call.def{background:var(--tint);border-left-color:var(--fresh)}',
       'html[data-theme] .ms dt{background:var(--glass-2)}',
       'html[data-theme] .dia{background:linear-gradient(180deg,var(--tint),var(--card) 120px)}',
       'html[data-theme] .fig{background:linear-gradient(180deg,var(--tint),var(--card) 120px)}',
-      'html[data-theme] .tabs{background:var(--line-2)}',
-      'html[data-theme] .meter{background:var(--line)}',
-      'html[data-theme] .hm-strip div{background:var(--glass)}',
-      'html[data-theme] .hm-strip b{color:var(--accent)}',
-      'html[data-theme] .panel,html[data-theme] .toolcard{background:var(--glass);border-color:var(--line)}',
-      /* The Local AI card is a dark, video-style card in every theme. Without
-         this the generic .panel recolour above makes it pale glass while its
-         light text stays, so the heading and model info become unreadable in
-         light themes (loading included). Mirror the .vid foreground tokens so
-         every state stays AA on the dark gradient; keep the progress track and
-         fill bright enough to be seen on it. */
-      'html[data-theme] .ai-card,html[data-theme] .ai-card:hover{background:linear-gradient(120deg,var(--fresh-deep),var(--fresh));border-color:var(--line-2);color:color-mix(in srgb,var(--paper) 10%,white)}',
-      'html[data-theme] .ai-main .kicker{color:color-mix(in srgb,var(--peach) 35%,white)}',
-      'html[data-theme] .ai-main h3{color:color-mix(in srgb,var(--paper) 4%,white)}',
-      'html[data-theme] .ai-main p:not(.kicker){color:color-mix(in srgb,var(--paper) 6%,white)}',
-      'html[data-theme] .ai-act small{color:color-mix(in srgb,var(--paper) 6%,white)}',
-      'html[data-theme] .ai-act .seg button:not(.is-on){color:color-mix(in srgb,var(--paper) 6%,white)}',
-      'html[data-theme] .ai-bar{background:rgba(255,255,255,.16)}',
-      'html[data-theme] .ai-bar i{background:linear-gradient(90deg,var(--peach),var(--gold))}',
-      /* Video cards are intentionally dark in every theme: the generic .panel
-         recolor above would otherwise leave their white text on a pale card.
-         Derive foregrounds from the theme's paper token so all five palettes
-         keep a readable (WCAG AA) dark card without hardcoding one colour. */
-      'html[data-theme] .vid,html[data-theme] .vid:hover{background:linear-gradient(120deg,var(--fresh-deep),var(--fresh));border-color:var(--line-2);color:color-mix(in srgb,var(--paper) 10%,white)}',
-      'html[data-theme] .vid:focus-visible{outline:2px solid var(--accent);outline-offset:3px}',
-      'html[data-theme] .vid .vid-main b{color:color-mix(in srgb,var(--paper) 4%,white)}',
-      'html[data-theme] .vid .vid-main small{color:color-mix(in srgb,var(--peach) 35%,white)}',
-      'html[data-theme] .vid .vid-main>span{color:color-mix(in srgb,var(--paper) 6%,white)}',
-      'html[data-theme] .vid .vid-go{color:color-mix(in srgb,var(--paper) 6%,white)}',
-      'html[data-theme] .vid-sec .kicker,html[data-theme] .vid-in{color:var(--ink-2)}',
-      'html[data-theme] .start .btn{background:var(--tint);border-color:var(--tint);color:var(--fresh-deep)}',
-      'html[data-theme].dark .start{background:linear-gradient(180deg,var(--fresh-deep) 0%,var(--accent-2) 58%,var(--paper) 100%) local;background-color:var(--paper)}',
-      'html[data-theme].dark .start .stage-pick a{background:var(--glass);border-color:var(--line)}'
+      'html[data-theme] .meter{background:var(--line)}'
     ].join('\n');
     document.head.appendChild(s);
   }

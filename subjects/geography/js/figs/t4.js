@@ -571,10 +571,10 @@
       f.path(star(EX, 236, 10), { fill: C.sun, stroke: C.warm, 'stroke-width': 1.2 });
       f.line(EX, S, EX, 226, { stroke: C.ink3, 'stroke-width': 1, 'stroke-dasharray': '3 4' });
       [60, 110, 170].forEach(r => f.path(`M${EX + r} ${S + 2} A${r} ${r * 0.62} 0 0 1 ${EX + r * 0.35} ${236 + r * 0.55}`, { stroke: C.ink3, 'stroke-width': 1, opacity: 0.45 }));
-      f.text(16, 156, 'Epicentre', { cls: 'sm b' });
+      f.text(16, 132, 'Epicentre', { cls: 'sm b' }); f.line(EX, 140, EX, S - 3, { stroke: C.ink3, 'stroke-width': 1 });
       f.text(EX, 278, 'Focus', { cls: 'sm', al: 'middle' });
       const towns = TX.map((x, i) => {
-        f.text(x, S + 22, DIST[i] + ' km', { cls: 'sm mute', al: 'middle' });
+        f.text(x, S + 22, DIST[i] + ' km', { cls: 'sm mute halo', al: 'middle' });
         const num = f.text(x, 112, '', { cls: 'lg b', al: 'middle' });
         const hs = [-15, 15].map(dx => {
           const g = f.g(), body = f.g({}, g);
@@ -643,7 +643,7 @@
         const xa = TS(AL), xs = TS(sT), w = sT - AL;
         f.set(mA, { x1: xa, x2: xa }); f.set(mS, { x1: xs, x2: xs });
         f.set(band, { x: Math.min(xa, xs), width: Math.abs(xs - xa), fill: w > 0 ? C.good : C.bad });
-        if (xs >= xa) { f.set(tA, { x: xa + 2, al: 'end' }); f.set(tS, xs > 540 ? { x: xs - 3, al: 'end' } : { x: xs - 2, al: 'start' }); } else { f.set(tA, { x: xa + 2, al: 'start' }); f.set(tS, { x: xs - 2, al: 'end' }); }
+        if (xs >= xa) { f.set(tA, { x: xa + 2, al: 'end' }); f.set(tS, xs > 540 ? { x: xs - 3, al: 'end' } : { x: xs - 2, al: 'start' }); } else { f.set(tS, { x: 6, al: 'start' }); f.set(tA, { x: Math.max(xa + 2, 118), al: 'start' }); }
         f.out(w > 0.5 ? `At <b>${d} km</b> the alert arrives about <b>${Math.round(w)} seconds</b> before the strong shaking: time to stop trains, move away from windows and take cover. The fast <b>P waves</b> are detected first; the slower S and surface waves do the damage.` : `At <b>${d} km</b> the strong shaking arrives before the alert can be sent: <b>no warning</b>. Close to the epicentre, early warning gives little or no time.`);
       }
       upd();

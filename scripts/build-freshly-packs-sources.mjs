@@ -431,7 +431,7 @@ function sat(ROOT, R) {
   const SKILLS = R.literalIn(html, 'const SKILLS', S), DOMAINS = R.literalIn(html, 'const DOMAINS', S);
   let LESSONS = {}; try { LESSONS = R.literalIn(html, 'Object.assign(LESSONS,', S); } catch { /* no lesson scripts */ }
   const skill = Object.fromEntries(SKILLS.map(s => [s.id, s])), dom = Object.fromEntries(DOMAINS.map(d => [d.id, d]));
-  const uS = id => S + (skill[id] && html.includes("art.id = 's-' + s.id") ? '#s-' + id : '#revise');
+  const uS = id => S + (skill[id] && html.includes('/^s-(.+)$/.exec(id)') ? '#s-' + id : '#revise');
   // 1. what each domain and skill tests, the method and the trap
   for (const d of DOMAINS) P.add('point', `${d.name} (${d.section === 'math' ? 'Math' : 'Reading and Writing'})`, `${d.name}: about ${d.weight}% of the section, ${d.qs} questions. ${sentence(d.blurb)}`, S + '#syllabus');
   for (const s of SKILLS) P.add('note', `${s.name}: how to answer`, `${s.name} (${(dom[s.domain] || {}).name || ''}). What it tests: ${sentence(s.tests)} Method: ${sentence(s.method)} Trap: ${sentence(s.trap)}`, uS(s.id));
@@ -571,9 +571,9 @@ async function mathematics(ROOT, R) {
   return P.done();
 }
 
-/* ---------- History (The Gallery) ---------- */
+/* ---------- History ---------- */
 async function history(ROOT, R) {
-  const H = 'subjects/history.html', P = collector(ROOT, 'History', { site: 'The Gallery' });
+  const H = 'subjects/history.html', P = collector(ROOT, 'History', { site: 'History' });
   const { core, depths } = await R.imp('subjects/history-content.js');
   const { modelAnswers = {}, questions = [] } = await R.imp('subjects/history-practice.js');
   const { studyTopics = {} } = await R.imp('subjects/history-study.js');
