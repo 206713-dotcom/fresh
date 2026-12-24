@@ -1750,7 +1750,7 @@
      * answers commonly say "The disadvantages are greater because ...",
      * "I think ...", "therefore ...", "on balance ..." or "the advantages
      * outweigh ..." — all of these state which side wins. */
-    var DECISION_PATTERN = /\b(?:overall|therefore|thus|i think|i believe|i conclude|in my (?:opinion|view)|i recommend|recommend(?:ation)?|advantages (?:are greater|outweigh)|disadvantages (?:are greater|outweigh)|benefits (?:are greater|outweigh)|costs (?:are greater|outweigh)|(?:advantages|benefits|disadvantages|costs) outweigh|outweighs?|should choose|should use|should select|should adopt|should invest|should focus|must choose|i choose|we choose|in conclusion|to conclude|on balance|is best|are best|best option|better option|better choice|is better|the better|is greater|are greater|preferable|most suitable|more suitable|worthwhile|worth it|i would (?:choose|recommend|go with|pick|argue|say)|should (?:go with|take|pick)|should|must)\b/i;
+    var DECISION_PATTERN = /\b(?:overall|therefore|thus|i think|i bel(?:ie|ei|i|e)ve|more important (?:than|then)|more significant (?:than|then)|matters more (?:than|then)|i conclude|in my (?:opinion|view)|i recommend|recommend(?:ation)?|advantages (?:are greater|outweigh)|disadvantages (?:are greater|outweigh)|benefits (?:are greater|outweigh)|costs (?:are greater|outweigh)|(?:advantages|benefits|disadvantages|costs) outweigh|outweighs?|should choose|should use|should select|should adopt|should invest|should focus|must choose|i choose|we choose|in conclusion|to conclude|on balance|is best|are best|best option|better option|better choice|is better|the better|is greater|are greater|preferable|most suitable|more suitable|worthwhile|worth it|i would (?:choose|recommend|go with|pick|argue|say)|should (?:go with|take|pick)|should|must)\b/i;
     var clearDecision = DECISION_PATTERN.test(finalP) ||
       /* a headed Conclusion / Recommendation paragraph states the decision ("Conclusion: Invest while ...") */
       (/^(?:conclusion|recommendation|in conclusion|overall|decision)\s*[:,.-]/i.test(finalP) && finalWords >= 6);
@@ -1829,7 +1829,7 @@
     /* An outweighing judgement says which point wins and why. "Overall" and
      * "Although" are not reasoning and never earn a mark on their own. */
     var outweighing = /\b(?:outweigh\w*|more important than|matters more|more significant|greater than|bigger than|is greater|are greater|greater\b|the main reason|the strongest reason|more valuable|worth more than|counts for more|defeats the whole point|rather than increase)\b/i.test(finalP);
-    var justification = /\b(?:because|since|as a result|which means|this means|therefore|so that|given that)\b/i.test(finalP);
+    var justification = /\b(?:because|since|as a result|which means|this means|therefore|so that|given that|as(?!\s+(?:well|such|long|soon|many|much|far)\b))\b/i.test(String(finalP).replace(/\bas\s+(?:well|long|soon|many|much|far)\s+as\b/ig, " "));
     /* New information: a figure the answer has not used before. A conclusion
      * may weigh what has been said; it may not introduce a new fact. */
     var bodyText = String(opts.answer || "").replace(finalP, " ");
