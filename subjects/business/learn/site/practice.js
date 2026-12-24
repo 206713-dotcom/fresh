@@ -375,26 +375,55 @@
       .then(c => !c ? 0 : c.keys().then(reqs => reqs.filter(r => /model\.part-\d{2}$/.test(String(r.url))).length))
       .catch(() => 0);
   }
+  const PRELOAD_FLAG = 'biz.ai_preloaded';   /* sessionStorage: a successful preload happens at most once per browser session */
+  const preloadFlag = {
+    get() { try { return sessionStorage.getItem(PRELOAD_FLAG) === '1'; } catch (e) { return false; } },
+    set() { try { sessionStorage.setItem(PRELOAD_FLAG, '1'); } catch (e) { } },
+  };
+  function onPracticePage() {
+    return /^#practice(\/|$)/.test(location.hash || '') && !!document.getElementById('prBank');
+  }
+  function mockOrTimedOpen() {
+    return document.documentElement.classList.contains('bt-exam-on') || !!document.querySelector('[data-bp-timer][data-bp-running="1"]');
+  }
+  /* A.load() starts in the background and returns no promise, so watch for the model to
+     reach memory. Set the session flag only on success; a failure or cancel sets nothing. */
+  function flagWhenWarm(A) {
+    if (A.isReady()) { preloadFlag.set(); return; }
+    let ticks = 0;
+    const timer = setInterval(() => {
+      if (A.isReady()) { clearInterval(timer); preloadFlag.set(); return; }
+      if (!A.isLoading() || ++ticks > 1200) clearInterval(timer);   /* stopped without becoming ready, or 20-min budget spent */
+    }, 1000);
+  }
   let preloading = false;
   function preloadSavedAI() {
-    if (preloading) return;
-    preloading = true;
+    if (preloading || preloadFlag.get()) return;
+    if (!onPracticePage() || mockOrTimedOpen()) return;
     if (location.protocol === 'file:') return;
     const conn = navigator.connection || {};
     if (conn.saveData) return;            /* Data Saver: leave this device alone */
     if (instantPreferred()) return;       /* the student chose the Instant Examiner on purpose */
+    const warm = ai();
+    if (warm && typeof warm.isReady === 'function' && warm.isReady()) { preloadFlag.set(); return; }   /* already warm: never touch the model */
+    preloading = true;                    /* at most one attempt per page load: never retry in a loop */
     savedModelParts().then(n => {
       if (n < GGUF_PARTS) return;         /* not fully saved: never start the 639 MB download here */
+      if (!onPracticePage() || mockOrTimedOpen()) return;
       return load().then(() => {
         const A = ai();
-        if (!A || typeof A.load !== 'function' || A.isReady() || A.isLoading()) return;
+        if (!A || typeof A.load !== 'function' || A.isLoading()) return;
+        if (A.isReady()) { preloadFlag.set(); return; }
         const check = typeof A.checkDevice === 'function' ? A.checkDevice() : Promise.resolve(null);
         return check.then(() => {
           const dev = typeof A.device === 'function' ? A.device() : null;
-          if (A.isReady() || A.isLoading()) return;
+          if (!onPracticePage() || mockOrTimedOpen()) return;   /* navigated away, or a mock/timed test opened meanwhile */
+          if (A.isLoading()) return;
+          if (A.isReady()) { preloadFlag.set(); return; }
           if (dev && dev.verdict !== 'ok') return;   /* the engine's own device check declines */
           if (!savedOnDevice()) return;              /* belt and braces */
           A.load({ auto: true });
+          flagWhenWarm(A);
           try { console.log('[Local AI] preloading the saved model'); } catch (e) { }
         });
       });
@@ -434,6 +463,9 @@
   }
 
   whenPageSettled(preloadSavedAI);
+  /* In-app hash moves do not re-run the script: arriving on practice can preload once if this
+     session has not preloaded yet; once the flag is set, coming back never touches the model. */
+  window.addEventListener('hashchange', () => { setTimeout(preloadSavedAI, 0); });
 
   function mountPanel(root) {
     paint(root); const f = () => paint(root); subs.add(f);
